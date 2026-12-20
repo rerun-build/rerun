@@ -122,6 +122,7 @@
     },
     "policy": {
         "label": "Öffentliche Links",
+        "hint": "Darf, was deine Coworker veröffentlichen, den Workspace verlassen?",
         "people": {
             "title": "Nur Menschen können einen Link öffentlich machen",
             "hint": "Coworker veröffentlichen für {workspace} und fragen, bevor etwas öffentlich wird"

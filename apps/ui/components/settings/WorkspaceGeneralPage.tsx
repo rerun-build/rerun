@@ -10,20 +10,19 @@ import { updateWorkspaceAction } from '@/app/api/_actions/workspace.actions'
 import { PublishPolicyField, usePublishPolicyDraft } from '@/components/published/PublishPolicyField'
 import { TimezoneCombobox } from '@/components/agent/TimezoneCombobox'
 import { DeleteWorkspaceField } from '@/components/settings/DeleteWorkspaceField'
-import { Button } from '@/components/ui/button'
-import { Field } from '@/components/ui/field'
-import { FileDropzone } from '@/components/ui/file-dropzone'
+import { WorkspaceLogoPicker } from '@/components/settings/WorkspaceLogoPicker'
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { BLOB_ILLUSTRATIONS, getBlobByFile } from '@/lib/blobs/catalog'
-import { CheckIcon, GlobeIcon, UploadIcon } from '@/lib/icons'
+import { getBlobByFile } from '@/lib/blobs/catalog'
+import { ClockIcon, GlobeIcon } from '@/lib/icons'
 import { WORKSPACE_NAME_MAX } from '@/lib/naming/workspace-name'
-import { cn } from '@/lib/utils'
-import { LOGO_ACCEPT, logoLinkImageUrl, NO_LOGO_FOUND, readLogoLink, type LogoLink } from '@/lib/workspace/logo-input'
+import { logoLinkImageUrl, NO_LOGO_FOUND, readLogoLink, type LogoLink } from '@/lib/workspace/logo-input'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { DEFAULT_LOCALE, isStableLocale, localeNativeName, stableLocales, type Locale } from '@rerun/i18n'
 import { UnsavedChangesBar } from '@rerun/ui/forms'
+import { Appear } from '@rerun/ui/motion'
+import { PanelList, PanelRow, PanelSection } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
@@ -35,10 +34,9 @@ type FormValues = { name: string }
 // one of the illustrations. Sending no logo field for it is what stops a rename from replacing it.
 type LogoDraft = { kind: 'current' } | { kind: 'blob'; file: string } | { kind: 'link'; link: LogoLink } | { kind: 'upload'; file: File; previewUrl: string }
 
-const VISIBLE_ILLUSTRATIONS = 10
-
-// The General page of Settings: the workspace's name, logo, coworkers' language and time
-// zone, its public links and, last, deleting it. Saving keeps the page open.
+// The General page of Settings, as a card of the workspace: who it is (logo, name), what its coworkers
+// start from (language, time zone), whether their links may go public and, last, deleting it. Saving
+// keeps the page open.
 export function WorkspaceGeneralPage({ fallbackIconUrl, onClose }: { fallbackIconUrl?: string; onClose: () => void }) {
     const t = useTranslations('workspace.settings')
     const { workspace, refreshWorkspace } = useSession()
@@ -64,7 +62,11 @@ export function WorkspaceGeneralPage({ fallbackIconUrl, onClose }: { fallbackIco
     const extra = (
         <>
             {policyField}
-            <DeleteWorkspaceField workspaceName={workspace.name} onOpenBilling={onClose} />
+            <PanelSection label={t('delete.section')}>
+                <PanelList>
+                    <DeleteWorkspaceField workspaceName={workspace.name} onOpenBilling={onClose} />
+                </PanelList>
+            </PanelSection>
         </>
     )
 
@@ -187,90 +189,84 @@ function WorkspaceSettingsForm({
     return (
         <Form {...form}>
             <form onSubmit={onSubmit} className="flex max-h-full min-h-0 flex-1 flex-col">
-                <div className="p-4">
-                    <div className="space-y-6">
-                        <div className="flex items-end gap-4">
-                            <FileDropzone onFiles={files => upload(files[0])} accept={LOGO_ACCEPT} overlayLabel="" className="shrink-0">
-                                {({ inputId }) => (
-                                    <label htmlFor={inputId} aria-label={t('uploadLogo')} className="group relative block size-16 cursor-pointer">
-                                        {shownPreviewSrc ? <img src={shownPreviewSrc} alt="" onError={() => setBrokenPreviewSrc(previewSrc)} className="size-full rounded-2xl bg-muted object-cover" /> : <span className="block size-full rounded-2xl bg-muted" />}
-                                        <span className="absolute -end-1 -bottom-1 flex size-6 items-center justify-center rounded-full border bg-background shadow-sm transition-colors group-hover:bg-muted">
-                                            <UploadIcon className="size-3.5" />
-                                        </span>
-                                    </label>
-                                )}
-                            </FileDropzone>
-                            <FormField
-                                control={form.control}
-                                name="name"
-                                render={({ field }) => (
-                                    <FormItem className="min-w-0 flex-1">
-                                        <FormControl>
-                                            <Input label={t('name')} required placeholder={t('namePlaceholder')} {...field} />
-                                        </FormControl>
-                                        <FormMessage />
-                                    </FormItem>
-                                )}
-                            />
-                        </div>
-
-                        <Field label={t('logoLink')} error={linkBroken ? t('noLogoFound') : undefined}>
-                            <div className="relative">
-                                <span className="pointer-events-none absolute top-1/2 start-2.5 flex size-5 -translate-y-1/2 items-center justify-center overflow-hidden rounded">
-                                    {logo.kind === 'link' && !linkBroken ? <img src={logoSrc} alt="" className="size-full object-contain" onError={() => setBrokenSrc(logoSrc)} /> : <GlobeIcon className="size-4 text-muted-foreground" />}
-                                </span>
-                                <Input className="ps-10" placeholder="acme.com" inputMode="url" autoComplete="url" value={linkInput} onChange={e => changeLink(e.target.value)} />
+                <div className="flex flex-col gap-8 px-4 pt-2 pb-8">
+                    <PanelSection label={t('identity')} description={t('identityHint')}>
+                        <PanelList>
+                            <div className="flex flex-wrap items-start gap-4 p-4">
+                                <WorkspaceLogoPicker
+                                    src={shownPreviewSrc}
+                                    onBroken={() => setBrokenPreviewSrc(previewSrc)}
+                                    selectedBlobUrl={selectedBlobUrl}
+                                    onPickBlob={pickBlob}
+                                    linkInput={linkInput}
+                                    onLinkChange={changeLink}
+                                    linkImageSrc={logo.kind === 'link' && !linkBroken ? logoSrc : null}
+                                    linkError={linkBroken ? t('noLogoFound') : undefined}
+                                    onUpload={upload}
+                                    disabled={!!disabledReason}
+                                />
+                                <FormField
+                                    control={form.control}
+                                    name="name"
+                                    render={({ field }) => (
+                                        <FormItem className="min-w-48 flex-1">
+                                            <FormControl>
+                                                <Input label={t('name')} required placeholder={t('namePlaceholder')} {...field} />
+                                            </FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
                             </div>
-                        </Field>
+                            <Appear preset="collapse" show={linkBroken} initial={false}>
+                                <p className="px-4 pb-3 text-xs text-destructive">{t('noLogoFound')}</p>
+                            </Appear>
+                        </PanelList>
+                    </PanelSection>
 
-                        {BLOB_ILLUSTRATIONS.length > 0 && (
-                            <Field label={t('pickIllustration')}>
-                                <IllustrationGrid selectedUrl={selectedBlobUrl} onPick={pickBlob} />
-                            </Field>
-                        )}
+                    {showLanguage && (
+                        <PanelSection label={t('coworkers')} description={t('coworkersHint')}>
+                            <PanelList>
+                                <PanelRow icon={GlobeIcon} title={t('language')} description={t('languageHint')} actions={<CoworkersLanguageSelect value={locale} onChange={setLocale} />} />
+                                <PanelRow
+                                    icon={ClockIcon}
+                                    title={t('timeZone')}
+                                    description={t('timeZoneHint')}
+                                    actions={
+                                        <div className="w-56 max-w-full">
+                                            <TimezoneCombobox value={timezone} onChange={setTimezone} placeholder="UTC" />
+                                        </div>
+                                    }
+                                />
+                            </PanelList>
+                        </PanelSection>
+                    )}
 
-                        {showLanguage && <CoworkersLanguageField value={locale} onChange={setLocale} />}
-
-                        {showLanguage && <CoworkersTimeZoneField value={timezone} onChange={setTimezone} />}
-
-                        {extra}
-                    </div>
+                    {extra}
                 </div>
 
-                {/* Settings scroll the whole page: the bar floats at the bottom of it. */}
+                {/* The page scrolls as a whole: the bar floats at the bottom of it. */}
                 <UnsavedChangesBar dirty={dirty} saving={isSubmitting} error={form.formState.errors.root?.message} saveDisabled={!name.trim()} disabledReason={disabledReason} onDiscard={discard} />
             </form>
         </Form>
     )
 }
 
-function CoworkersLanguageField({ value, onChange }: { value: Locale; onChange: (locale: Locale) => void }) {
+function CoworkersLanguageSelect({ value, onChange }: { value: Locale; onChange: (locale: Locale) => void }) {
     const t = useTranslations('workspace.settings')
     return (
-        <Field label={t('coworkersLanguage')} htmlFor="workspace-locale" helperText={t('coworkersLanguageHint')}>
-            <Select value={value} onValueChange={next => onChange(next as Locale)}>
-                <SelectTrigger id="workspace-locale" className="w-full">
-                    <SelectValue />
-                </SelectTrigger>
-                <SelectContent position="popper">
-                    {stableLocales().map(locale => (
-                        <SelectItem key={locale} value={locale} lang={locale}>
-                            {localeNativeName(locale)}
-                        </SelectItem>
-                    ))}
-                </SelectContent>
-            </Select>
-        </Field>
-    )
-}
-
-// Empty until an admin picks one: the coworkers then stay in UTC, as they always were.
-function CoworkersTimeZoneField({ value, onChange }: { value: string; onChange: (timezone: string) => void }) {
-    const t = useTranslations('workspace.settings')
-    return (
-        <Field label={t('coworkersTimeZone')} helperText={t('coworkersTimeZoneHint')}>
-            <TimezoneCombobox value={value} onChange={onChange} placeholder="UTC" />
-        </Field>
+        <Select value={value} onValueChange={next => onChange(next as Locale)}>
+            <SelectTrigger aria-label={t('language')} className="w-44">
+                <SelectValue />
+            </SelectTrigger>
+            <SelectContent position="popper">
+                {stableLocales().map(locale => (
+                    <SelectItem key={locale} value={locale} lang={locale}>
+                        {localeNativeName(locale)}
+                    </SelectItem>
+                ))}
+            </SelectContent>
+        </Select>
     )
 }
 
@@ -285,33 +281,4 @@ function logoDraftSrc(logo: LogoDraft, currentSrc: string): string {
         case 'upload':
             return logo.previewUrl
     }
-}
-
-function IllustrationGrid({ selectedUrl, onPick }: { selectedUrl: string | undefined; onPick: (file: string) => void }) {
-    const t = useTranslations('workspace.settings')
-    const [expanded, setExpanded] = useState(false)
-    const blobs = expanded ? BLOB_ILLUSTRATIONS : BLOB_ILLUSTRATIONS.slice(0, VISIBLE_ILLUSTRATIONS)
-
-    return (
-        <div className="space-y-2">
-            <div className="grid grid-cols-5 gap-2 sm:grid-cols-10">
-                {blobs.map((blob, index) => {
-                    const selected = blob.url === selectedUrl
-                    return (
-                        <button key={blob.file} type="button" onClick={() => onPick(blob.file)} aria-pressed={selected} aria-label={t('illustrationOption', { number: index + 1 })} className={cn('relative aspect-square overflow-hidden rounded-lg border transition-colors', selected ? 'border-foreground ring-1 ring-foreground' : 'border-border hover:border-foreground/40')}>
-                            <img src={blob.url} alt="" className="size-full object-cover" />
-                            {selected && (
-                                <span className="absolute top-1 end-1 flex size-4 items-center justify-center rounded-full bg-foreground">
-                                    <CheckIcon className="size-2.5 text-background" />
-                                </span>
-                            )}
-                        </button>
-                    )
-                })}
-            </div>
-            <Button type="button" variant="ghost" size="sm" className="-ms-2 text-muted-foreground" onClick={() => setExpanded(value => !value)}>
-                {expanded ? t('showLess') : t('showAll', { count: BLOB_ILLUSTRATIONS.length })}
-            </Button>
-        </div>
-    )
 }

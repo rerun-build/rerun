@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { rerunUpstreamModel, workspaceModelKey } from '@rerun/cloud/llm'
-import { AI_REGIONS, mapWithConcurrency, RERUN_CONNECTION_ID, withSetBy, type AiDataSettings, type AiRegion } from '@rerun/contracts'
+import { agentAddress, AI_REGIONS, mapWithConcurrency, RERUN_CONNECTION_ID, withSetBy, type AiDataSettings, type AiRegion, type CoworkersOffRegion } from '@rerun/contracts'
 
 import { findWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
 import type { Database } from '@/app/api/database.types'
@@ -11,23 +11,21 @@ import { forgetWorkspaceAiData } from '@/lib/workspace/ai-data.server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany } from '@/supabase/supabase-helpers'
 
-export type CoworkersOffRegion = Partial<Record<AiRegion, string[]>>
-
 const AGENT_READS = 4
 
-// The coworkers whose model a regional route does not offer, "Nova (Grok 4)", by route. Only those on
+// The coworkers whose model a regional route does not offer, Nova on Grok 4, by route. Only those on
 // the Rerun connection: a coworker on a key of its own reaches its provider directly. A machine that
 // does not answer, or a route whose list does not come back, flags nobody.
 export async function coworkersOffRegion(workspaceId: number): Promise<CoworkersOffRegion> {
     const engine = await findWorkspaceEngine(workspaceId)
     if (!engine) return {}
-    const { data: agents } = await selectMany(createServiceRoleClient(), 'agents', ['name', 'engine_agent_id', 'disabled_at'] as const, { workspace_id: workspaceId })
+    const { data: agents } = await selectMany(createServiceRoleClient(), 'agents', ['id', 'kind', 'name', 'engine_agent_id', 'disabled_at'] as const, { workspace_id: workspaceId })
     const running = (agents ?? []).filter(agent => agent.engine_agent_id && !agent.disabled_at)
     const models = await mapWithConcurrency(running, AGENT_READS, async agent => {
         const detail = await getAgent(engine.conn, agent.engine_agent_id!).catch(() => null)
         if (detail?.resolvedConnectionId !== RERUN_CONNECTION_ID || !detail.resolvedModel) return null
         const upstream = await rerunUpstreamModel(workspaceId, detail.resolvedModel)
-        return upstream ? { name: agent.name, upstream } : null
+        return upstream ? { agentId: agentAddress(agent), name: agent.name, upstream } : null
     })
     const onCredit = models.filter(model => model !== null)
     if (!onCredit.length) return {}
@@ -37,7 +35,7 @@ export async function coworkersOffRegion(workspaceId: number): Promise<Coworkers
         if (region === 'global') continue
         const served = await routeModels(region)
         if (!served) continue
-        const missing = onCredit.filter(model => !routeServes(served, model.upstream)).map(model => `${model.name} (${shortModelName(model.upstream, global)})`)
+        const missing = onCredit.filter(model => !routeServes(served, model.upstream)).map(model => ({ agentId: model.agentId, name: model.name, model: shortModelName(model.upstream, global) }))
         if (missing.length) off[region] = missing
     }
     return off

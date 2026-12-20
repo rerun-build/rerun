@@ -17,6 +17,11 @@ export type AiDataSettings = { region: AiRegion; helpers: Record<AiHelper, boole
 // What an organization sets: the default of its workspaces, and whether their admins may change it.
 export type OrganizationAiData = AiDataSettings & { workspacesMayChange: boolean }
 
+// A coworker whose model a route does not offer; `agentId` is the one its face is drawn from (`agentAddress`).
+export type OffRegionCoworker = { agentId: string; name: string; model: string }
+
+export type CoworkersOffRegion = Partial<Record<AiRegion, OffRegionCoworker[]>>
+
 // Jev is served from the global address only. A workspace on the US route still asks it there; the
 // Europe route promises EU providers, so it asks nothing.
 export const helpersRunIn = (region: AiRegion) => region !== 'eu'

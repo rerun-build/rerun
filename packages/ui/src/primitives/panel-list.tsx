@@ -1,8 +1,9 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import type { KeyboardEvent, ReactNode } from 'react'
 import { cn } from '../cn'
 import { PANEL_CARD, PanelLayoutContext } from './panel-row'
+import { readingSign } from './reading-direction'
 
 export function PanelScroller({ children, className }: { children: ReactNode; className?: string }) {
     return <div className={cn('min-h-0 flex-1 overflow-y-auto p-3', className)}>{children}</div>
@@ -14,6 +15,30 @@ export function PanelList({ children, className }: { children: ReactNode; classN
         <PanelLayoutContext.Provider value="list">
             <div className={cn('overflow-hidden', PANEL_CARD, className)}>{children}</div>
         </PanelLayoutContext.Provider>
+    )
+}
+
+const ARROW_STEP: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }
+
+// One choice among several, each a `PanelRow` with `checked`: the arrows move to the next choice and pick
+// it, as a radio group does.
+export function PanelRadioGroup({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
+    const move = (event: KeyboardEvent<HTMLDivElement>) => {
+        const step = ARROW_STEP[event.key]
+        if (!step || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
+        const radios = [...event.currentTarget.querySelectorAll<HTMLElement>('[role="radio"]:not([aria-disabled="true"])')]
+        const from = radios.indexOf(event.target as HTMLElement)
+        if (from === -1) return
+        event.preventDefault()
+        const sideways = event.key === 'ArrowLeft' || event.key === 'ArrowRight'
+        const next = radios[(from + step * (sideways ? readingSign(event.currentTarget) : 1) + radios.length) % radios.length]
+        next.focus()
+        next.click()
+    }
+    return (
+        <div role="radiogroup" aria-label={label} onKeyDown={move} className={cn('flex w-full', className)}>
+            <PanelList className="w-full">{children}</PanelList>
+        </div>
     )
 }
 

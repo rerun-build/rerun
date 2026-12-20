@@ -1,6 +1,10 @@
 {
     "title": "Almacenamiento",
     "description": "Lo que ocupa el disco de la máquina",
+    "disk": {
+        "title": "El disco de la máquina",
+        "hint": "Todo lo que guardan tus coworkers: sus archivos, sus bases de datos, su memoria."
+    },
     "headline": {
         "label": "Disco usado",
         "of": "de {total}",
@@ -57,7 +61,8 @@
         "title": "Lo que llena el disco"
     },
     "cleanup": {
-        "freeNow": "Liberar {size} ahora",
+        "freeLossless": "Liberar {size} sin perder nada",
+        "freeLosslessHint": "Archivos que la máquina vuelve a crear sola cuando los necesita.",
         "why": {
             "caches": "Descargas de pip, npm y modelos, se vuelven a bajar si hace falta",
             "logs": "Logs antiguos del engine y de los comandos"
@@ -74,9 +79,13 @@
         "unpick": "Deseleccionar",
         "deletePicked": "Eliminar"
     },
-    "tabs": {
-        "overview": "Resumen",
-        "files": "Archivos más grandes"
+    "makeRoom": {
+        "title": "Hacer espacio",
+        "hint": "Lo que necesita tu mirada, de mayor a menor: consérvalo o bórralo, archivo por archivo.",
+        "grew": "Ocupó {size} esta semana: {count, plural, one {su archivo más grande} other {sus # archivos más grandes}} por revisar.",
+        "forgotten": "Archivos olvidados",
+        "forgottenHint": "{count, plural, one {# archivo grande} other {# archivos grandes}} sin cambios desde hace más de un mes.",
+        "see": "Ver"
     },
     "otherCoworkers": "Otros coworkers",
     "freeAdminOnly": "Solo un admin del workspace puede liberar espacio.",

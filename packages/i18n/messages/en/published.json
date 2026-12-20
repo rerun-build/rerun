@@ -156,6 +156,7 @@
     },
     "policy": {
         "label": "Public links",
+        "hint": "Can what your coworkers publish leave the workspace?",
         "people": {
             "title": "Only people can make a link public",
             "hint": "Coworkers publish for {workspace} and ask before going public"

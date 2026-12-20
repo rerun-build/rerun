@@ -228,10 +228,10 @@ export function useFreeConfirm(onFree: (target: StorageTarget) => void) {
 
 export function StorageSkeleton() {
     return (
-        <div className="flex flex-col gap-5 p-4">
-            <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-8 px-4 pt-2 pb-8">
+            <div className="flex flex-col gap-3 rounded-xl bg-muted/50 p-4">
                 <Skeleton className="h-7 w-48" />
-                <Skeleton className="h-3 w-64" />
+                <Skeleton className="h-3 w-64 max-w-full" />
                 <Skeleton className="h-2.5 w-full rounded-full" />
             </div>
             <div className="flex flex-col gap-2">

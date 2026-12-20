@@ -1,6 +1,10 @@
 {
     "title": "儲存空間",
     "description": "佔用機器磁碟的內容",
+    "disk": {
+        "title": "機器的磁碟",
+        "hint": "您的同事存放的所有內容：檔案、資料庫和記憶。"
+    },
     "headline": {
         "label": "已用磁碟",
         "of": "共 {total}",
@@ -57,7 +61,8 @@
         "title": "磁碟被什麼佔用"
     },
     "cleanup": {
-        "freeNow": "立即釋放 {size}",
+        "freeLossless": "無損釋放 {size}",
+        "freeLosslessHint": "機器需要時會自動重新產生的檔案。",
         "why": {
             "caches": "pip、npm 和模型的下載內容，需要時會重新取得",
             "logs": "引擎和指令的舊記錄"
@@ -74,9 +79,13 @@
         "unpick": "取消選取",
         "deletePicked": "刪除"
     },
-    "tabs": {
-        "overview": "總覽",
-        "files": "最大的檔案"
+    "makeRoom": {
+        "title": "騰出空間",
+        "hint": "需要您查看的內容，從大到小：逐一檔案保留或刪除。",
+        "grew": "本週多佔用 {size}：{count, plural, other {# 個最大的檔案}}待整理。",
+        "forgotten": "被遺忘的檔案",
+        "forgottenHint": "{count, plural, other {# 個大型檔案}}超過一個月無人修改。",
+        "see": "檢視"
     },
     "otherCoworkers": "其他同事",
     "freeAdminOnly": "只有工作區管理員可以釋放空間。",

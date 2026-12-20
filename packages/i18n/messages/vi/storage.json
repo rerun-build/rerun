@@ -1,6 +1,10 @@
 {
     "title": "Lưu trữ",
     "description": "Những gì đang chiếm ổ đĩa của máy",
+    "disk": {
+        "title": "Ổ đĩa của máy",
+        "hint": "Mọi thứ coworker của bạn lưu giữ: tệp, cơ sở dữ liệu, bộ nhớ của họ."
+    },
     "headline": {
         "label": "Ổ đĩa đã dùng",
         "of": "trên {total}",
@@ -57,7 +61,8 @@
         "title": "Những gì đang chiếm ổ đĩa"
     },
     "cleanup": {
-        "freeNow": "Giải phóng {size} ngay",
+        "freeLossless": "Giải phóng {size} mà không mất gì",
+        "freeLosslessHint": "Các tệp máy tự tạo lại khi cần đến.",
         "why": {
             "caches": "Tệp tải về của pip, npm và model, sẽ tải lại khi cần",
             "logs": "Nhật ký cũ của engine và các lệnh"
@@ -74,9 +79,13 @@
         "unpick": "Bỏ chọn",
         "deletePicked": "Xóa"
     },
-    "tabs": {
-        "overview": "Tổng quan",
-        "files": "Tệp lớn nhất"
+    "makeRoom": {
+        "title": "Dọn chỗ trống",
+        "hint": "Những gì cần bạn xem, lớn nhất trước: giữ hoặc xóa, từng tệp một.",
+        "grew": "Tuần này chiếm thêm {size}: {count, plural, other {# tệp lớn nhất}} cần sắp xếp.",
+        "forgotten": "Tệp bị lãng quên",
+        "forgottenHint": "{count, plural, other {# tệp lớn}} không ai sửa trong hơn một tháng.",
+        "see": "Xem"
     },
     "otherCoworkers": "Coworker khác",
     "freeAdminOnly": "Chỉ quản trị viên của workspace mới có thể giải phóng dung lượng.",

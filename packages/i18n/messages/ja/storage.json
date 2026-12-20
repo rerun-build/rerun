@@ -1,6 +1,10 @@
 {
     "title": "ストレージ",
     "description": "マシンのディスクの使用内容",
+    "disk": {
+        "title": "マシンのディスク",
+        "hint": "コワーカーが保持するすべて：ファイル、データベース、メモリ。"
+    },
     "headline": {
         "label": "ディスク使用量",
         "of": "{total}中",
@@ -57,7 +61,8 @@
         "title": "ディスクの使用内容"
     },
     "cleanup": {
-        "freeNow": "今すぐ{size}を解放",
+        "freeLossless": "何も失わずに{size}を空ける",
+        "freeLosslessHint": "マシンが必要なときに自動で作り直すファイルです。",
         "why": {
             "caches": "pip、npm、モデルのダウンロード。必要に応じて再取得されます",
             "logs": "エンジンとコマンドの古いログ"
@@ -74,9 +79,13 @@
         "unpick": "選択解除",
         "deletePicked": "削除"
     },
-    "tabs": {
-        "overview": "概要",
-        "files": "大きいファイル"
+    "makeRoom": {
+        "title": "空き容量を作る",
+        "hint": "確認が必要なものを大きい順に表示します。1ファイルずつ、残すか削除してください。",
+        "grew": "今週{size}増えました：{count, plural, other {大きい順にファイル#件}}を整理しましょう。",
+        "forgotten": "忘れられたファイル",
+        "forgottenHint": "{count, plural, other {#件の大きなファイル}}が1か月以上誰にも変更されていません。",
+        "see": "表示"
     },
     "otherCoworkers": "他のコワーカー",
     "freeAdminOnly": "空き容量を確保できるのはワークスペースの管理者のみです。",

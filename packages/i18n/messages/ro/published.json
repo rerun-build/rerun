@@ -122,6 +122,7 @@
     },
     "policy": {
         "label": "Linkuri publice",
+        "hint": "Ce publică coworkerii poate ieși din spațiul de lucru?",
         "people": {
             "title": "Doar oamenii pot face public un link",
             "hint": "Coworkerii publică pentru {workspace} și cer permisiunea înainte de a face public"

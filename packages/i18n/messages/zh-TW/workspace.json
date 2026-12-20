@@ -1,11 +1,16 @@
 {
     "settings": {
-        "coworkersLanguage": "同事的語言",
-        "coworkersLanguageHint": "同事依排程或觸發條件自行工作時所使用的語言。",
-        "coworkersTimeZone": "同事的時區",
-        "coworkersTimeZoneHint": "同事所提供日期與時間的預設時區，也是新例行工作的預設時區。每個例行工作仍可選擇自己的時區。",
         "fallbackName": "工作區",
         "adminOnly": "只有管理員可以變更工作區設定",
+        "identity": "識別",
+        "identityHint": "工作區在選單和電子郵件中呈現給成員的樣子。",
+        "changeLogo": "更換 Logo",
+        "coworkers": "同事",
+        "coworkersHint": "每位同事依排程或觸發條件自主工作時的初始設定。",
+        "language": "語言",
+        "languageHint": "您的同事自主工作時使用的語言。",
+        "timeZone": "時區",
+        "timeZoneHint": "他們的日期和時間，以及新例行工作的日期和時間。每個例行工作都可自訂時區。",
         "nameRequired": "請輸入名稱",
         "nameTooLong": "請少於 {max} 個字元",
         "uploadLogo": "上傳標誌",
@@ -13,15 +18,14 @@
         "namePlaceholder": "例如：Acme 股份有限公司",
         "logoLink": "從網站或連結取得標誌",
         "noLogoFound": "這個網址找不到標誌",
-        "pickIllustration": "或選擇一張插圖",
         "showLess": "顯示較少",
         "showAll": "顯示全部 {count} 張",
         "illustrationOption": "插圖 {number}",
         "delete": {
+            "section": "刪除工作區",
             "title": "刪除這個工作區",
-            "description": "您的帳號和其他工作區會保留。",
+            "consequence": "其同事、Brain 和機器將永久刪除。您的帳號和其他工作區會保留。",
             "button": "刪除工作區",
-            "buttonShort": "刪除",
             "openBilling": "開啟帳單",
             "blocked": {
                 "organization": "這個工作區由您的組織管理。",
@@ -41,9 +45,43 @@
     },
     "aiData": {
         "managed": "由 {organization} 設定",
+        "saved": "已儲存",
+        "lock": {
+            "member": "您可以檢視這些設定，由管理員變更。",
+            "managed": "由組織為其工作區選擇模型和功能。"
+        },
+        "machine": {
+            "title": "您的機器",
+            "hint": "您的同事的檔案、Brain 和共用資料庫存放的位置。",
+            "where": "{city} · 當地時間 {time}"
+        },
+        "route": {
+            "title": "使用 {brand} 點數的模型",
+            "hint": "以 {brand} 點數支付的 AI 呼叫只會經過此地區的供應商。",
+            "options": {
+                "global": {
+                    "title": "全球任何地區",
+                    "summary": "所有供應商，所有模型。"
+                },
+                "eu": {
+                    "title": "僅限歐洲",
+                    "summary": "歐盟的供應商。"
+                },
+                "us": {
+                    "title": "僅限美國",
+                    "summary": "美國的供應商。"
+                }
+            },
+            "confirm": {
+                "title": "{region, select, eu {要切換到歐洲嗎？以下是會變更的內容。} other {要切換到美國嗎？以下是會變更的內容。}}",
+                "helpersOff": "這些功能將關閉：它們使用的模型部署在歐洲以外。",
+                "coworkersStop": "{count, plural, other {以下同事將停止運作，直到您為其指定其他模型：}}",
+                "cta": "{region, select, eu {切換到歐洲} other {切換到美國}}"
+            },
+            "coworkerModel": "{name} ({model})"
+        },
         "region": {
             "title": "區域",
-            "hint": "{brand} 點數僅使用此區域的供應商。",
             "options": {
                 "global": {
                     "label": "任意位置",

@@ -49,9 +49,12 @@ At the top, the disk in use and what is left, with how long ago it was measured,
 | **Logs** | What the engine and the commands wrote |
 | **System** | The engine and the operating system, everything the other categories do not count |
 
-The **Overview** tab starts with **Free now**: the caches and the logs, which go without losing any work, each with a **Clear** button. Under it, **What fills the disk** lists the categories by size. Open one to see its largest files and folders, with their size and when they last changed; **Coworkers** opens on one line per coworker with the size of its parts, then on its own files. **+1.2 GB this week** says what was written there in the last 7 days, shown from 50 MB.
+The page is one list, from the quickest win to the detail:
 
-The **Largest files** tab lists the largest files and folders of the whole machine that can be deleted, filtered by **Coworkers**, **Shared**, **Uploads** or **Caches**. Tick several files to delete them at once; a cache is not ticked, it has its own **Clear** button. A database, a coworker's memory, its skills, its browser and the Brain are shown but cannot be deleted from here.
+- **Free … without losing anything**, with the size the caches and the logs hold together: the machine makes them again on its own. Each has its size, what it grew this week and a **Clear** button.
+- **Make room**: what frees room once you have looked, biggest first. A coworker that grew by 1 GB or more this week, with its largest files to sort, and **Forgotten files**, the large files nobody changed for more than 30 days. **See** opens the files, each with its own delete button.
+- **What fills the disk** lists the categories by size. Open one to see its largest files and folders, with their size and when they last changed; **Coworkers** opens on one line per coworker with the size of its parts, then on its own files. **+1.2 GB this week** says what was written there in the last 7 days, shown from 50 MB.
+- **Largest files** lists the largest files and folders of the whole machine that can be deleted, filtered by **Coworkers**, **Shared**, **Uploads** or **Caches**. Tick several files to delete them at once; a cache is not ticked, it has its own **Clear** button. A database, a coworker's memory, its skills, its browser and the Brain are shown but cannot be deleted from here.
 
 Everything that leaves the disk is confirmed first, with the space it frees, and cannot be undone. Clearing the logs empties the system journal, past entries included; on a self-hosted server whose engine cannot run `journalctl` with `sudo`, only the engine's update log is cleared. Clearing the caches never removes the Hugging Face sign-in of a coworker.
 

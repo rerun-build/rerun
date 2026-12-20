@@ -1,11 +1,16 @@
 {
     "settings": {
-        "coworkersLanguage": "Limba coworkerilor",
-        "coworkersLanguageHint": "Limba în care scriu coworkerii când lucrează singuri, după o programare sau un declanșator.",
-        "coworkersTimeZone": "Fusul orar al coworkerilor",
-        "coworkersTimeZoneHint": "Fusul orar implicit pentru datele și orele coworkerilor, și pentru rutinele noi. Fiecare rutină își poate alege în continuare propriul fus.",
         "fallbackName": "Spațiu de lucru",
         "adminOnly": "Doar un administrator poate modifica setările spațiului de lucru",
+        "identity": "Identitate",
+        "identityHint": "Cum apare spațiul de lucru pentru membrii săi, în meniu și în e-mailuri.",
+        "changeLogo": "Schimbați logoul",
+        "coworkers": "Coworkeri",
+        "coworkersHint": "De la ce pornește fiecare coworker când lucrează singur, după un program sau un declanșator.",
+        "language": "Limbă",
+        "languageHint": "Limba în care scriu coworkerii dumneavoastră când lucrează singuri.",
+        "timeZone": "Fus orar",
+        "timeZoneHint": "Datele și orele lor, precum și ale rutinelor noi. Fiecare rutină își poate alege propriul fus.",
         "nameRequired": "Numele este obligatoriu",
         "nameTooLong": "Folosiți mai puțin de {max} caractere",
         "uploadLogo": "Încărcați un logo",
@@ -13,15 +18,14 @@
         "namePlaceholder": "ex. Acme SRL",
         "logoLink": "Logo de pe un site sau dintr-un link",
         "noLogoFound": "Niciun logo găsit la această adresă",
-        "pickIllustration": "Sau alegeți o ilustrație",
         "showLess": "Afișați mai puțin",
         "showAll": "Afișați toate cele {count}",
         "illustrationOption": "Ilustrația {number}",
         "delete": {
+            "section": "Ștergeți spațiul de lucru",
             "title": "Ștergeți acest spațiu de lucru",
-            "description": "Contul dumneavoastră și celelalte spații de lucru rămân.",
+            "consequence": "Coworkerii, Brain și mașina sa dispar definitiv. Contul dumneavoastră și celelalte spații de lucru rămân.",
             "button": "Ștergeți spațiul de lucru",
-            "buttonShort": "Ștergeți",
             "openBilling": "Deschideți facturarea",
             "blocked": {
                 "organization": "Organizația dumneavoastră gestionează acest spațiu de lucru.",
@@ -41,9 +45,43 @@
     },
     "aiData": {
         "managed": "Setat de {organization}",
+        "saved": "Salvat",
+        "lock": {
+            "member": "Puteți vedea aceste setări; un administrator le modifică.",
+            "managed": "Organizația alege modelele și funcțiile spațiilor sale de lucru."
+        },
+        "machine": {
+            "title": "Mașina dumneavoastră",
+            "hint": "Unde sunt păstrate fișierele, Brain și baza de date partajată ale coworkerilor.",
+            "where": "{city} · ora locală {time}"
+        },
+        "route": {
+            "title": "Modelele creditului {brand}",
+            "hint": "Apelurile AI plătite cu creditul {brand} trec doar prin furnizori din această regiune.",
+            "options": {
+                "global": {
+                    "title": "Oriunde în lume",
+                    "summary": "Toți furnizorii, toate modelele."
+                },
+                "eu": {
+                    "title": "Doar în Europa",
+                    "summary": "Furnizori din Uniunea Europeană."
+                },
+                "us": {
+                    "title": "Doar în Statele Unite",
+                    "summary": "Furnizori din Statele Unite."
+                }
+            },
+            "confirm": {
+                "title": "{region, select, eu {Treceți la Europa? Iată ce se schimbă.} other {Treceți la Statele Unite? Iată ce se schimbă.}}",
+                "helpersOff": "Aceste funcții se dezactivează: folosesc un model găzduit în afara Europei.",
+                "coworkersStop": "{count, plural, one {Acest coworker se oprește până îi dați alt model:} few {Acești coworkeri se opresc până le dați alt model:} other {Acești coworkeri se opresc până le dați alt model:}}",
+                "cta": "{region, select, eu {Treceți la Europa} other {Treceți la Statele Unite}}"
+            },
+            "coworkerModel": "{name} ({model})"
+        },
         "region": {
             "title": "Regiune",
-            "hint": "Creditul {brand} folosește doar furnizori de aici.",
             "options": {
                 "global": {
                     "label": "Oriunde",

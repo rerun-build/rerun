@@ -1,11 +1,16 @@
 {
     "settings": {
-        "coworkersLanguage": "コワーカーの言語",
-        "coworkersLanguageHint": "コワーカーがスケジュールやトリガーで単独で作業するときに使う言語です。",
-        "coworkersTimeZone": "コワーカーのタイムゾーン",
-        "coworkersTimeZoneHint": "コワーカーが示す日時と、新しいルーティンの既定値です。ルーティンごとに個別に選ぶこともできます。",
         "fallbackName": "ワークスペース",
         "adminOnly": "ワークスペースの設定を変更できるのは管理者のみです",
+        "identity": "基本情報",
+        "identityHint": "メニューやメールで、メンバーにワークスペースがどう表示されるかです。",
+        "changeLogo": "ロゴを変更",
+        "coworkers": "コワーカー",
+        "coworkersHint": "スケジュールやトリガーで自律的に動くとき、各コワーカーが使う初期設定です。",
+        "language": "言語",
+        "languageHint": "自律的に動くとき、コワーカーが書く言語です。",
+        "timeZone": "タイムゾーン",
+        "timeZoneHint": "コワーカーの日付と時刻、新しいルーティンに使われます。ルーティンごとに個別に選べます。",
         "nameRequired": "名前は必須です",
         "nameTooLong": "{max}文字以内で入力してください",
         "uploadLogo": "ロゴをアップロード",
@@ -13,15 +18,14 @@
         "namePlaceholder": "例：Acme株式会社",
         "logoLink": "Webサイトまたはリンクからロゴを取得",
         "noLogoFound": "このアドレスにロゴが見つかりません",
-        "pickIllustration": "またはイラストを選択",
         "showLess": "表示を減らす",
         "showAll": "すべて表示（{count}件）",
         "illustrationOption": "イラスト{number}",
         "delete": {
+            "section": "ワークスペースを削除",
             "title": "このワークスペースを削除",
-            "description": "アカウントとほかのワークスペースはそのまま残ります。",
+            "consequence": "コワーカー、Brain、マシンは完全に削除されます。あなたのアカウントと他のワークスペースは残ります。",
             "button": "ワークスペースを削除",
-            "buttonShort": "削除",
             "openBilling": "請求を開く",
             "blocked": {
                 "organization": "このワークスペースは組織が管理しています。",
@@ -41,9 +45,43 @@
     },
     "aiData": {
         "managed": "{organization}が設定",
+        "saved": "保存しました",
+        "lock": {
+            "member": "これらの設定は閲覧できます。変更は管理者が行います。",
+            "managed": "組織が、ワークスペースのモデルと機能を選択します。"
+        },
+        "machine": {
+            "title": "あなたのマシン",
+            "hint": "コワーカーのファイル、Brain、共有データベースが保存される場所です。",
+            "where": "{city} · 現地時間{time}"
+        },
+        "route": {
+            "title": "{brand}クレジットのモデル",
+            "hint": "{brand}クレジットで支払うAI呼び出しは、この地域のプロバイダーのみを経由します。",
+            "options": {
+                "global": {
+                    "title": "世界中どこでも",
+                    "summary": "すべてのプロバイダー、すべてのモデル。"
+                },
+                "eu": {
+                    "title": "ヨーロッパのみ",
+                    "summary": "欧州連合のプロバイダー。"
+                },
+                "us": {
+                    "title": "米国のみ",
+                    "summary": "米国のプロバイダー。"
+                }
+            },
+            "confirm": {
+                "title": "{region, select, eu {ヨーロッパに切り替えますか？変更点は次のとおりです。} other {米国に切り替えますか？変更点は次のとおりです。}}",
+                "helpersOff": "これらの機能はオフになります：ヨーロッパ外で提供されるモデルを使うためです。",
+                "coworkersStop": "{count, plural, other {別のモデルを指定するまで、次のコワーカーは停止します：}}",
+                "cta": "{region, select, eu {ヨーロッパに切り替え} other {米国に切り替え}}"
+            },
+            "coworkerModel": "{name}（{model}）"
+        },
         "region": {
             "title": "リージョン",
-            "hint": "{brand}クレジットはここにあるプロバイダーのみ使用します。",
             "options": {
                 "global": {
                     "label": "どこでも",

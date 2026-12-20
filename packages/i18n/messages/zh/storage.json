@@ -1,6 +1,10 @@
 {
     "title": "存储",
     "description": "占用机器磁盘的内容",
+    "disk": {
+        "title": "机器的磁盘",
+        "hint": "您的同事保存的一切：文件、数据库和记忆。"
+    },
     "headline": {
         "label": "已用磁盘",
         "of": "共 {total}",
@@ -57,7 +61,8 @@
         "title": "磁盘被什么占用"
     },
     "cleanup": {
-        "freeNow": "立即释放 {size}",
+        "freeLossless": "无损释放 {size}",
+        "freeLosslessHint": "机器需要时会自动重新生成的文件。",
         "why": {
             "caches": "pip、npm 和模型的下载内容，需要时会重新获取",
             "logs": "引擎和命令的旧日志"
@@ -74,9 +79,13 @@
         "unpick": "取消选择",
         "deletePicked": "删除"
     },
-    "tabs": {
-        "overview": "概览",
-        "files": "最大的文件"
+    "makeRoom": {
+        "title": "腾出空间",
+        "hint": "需要您查看的内容，从大到小：逐个文件保留或删除。",
+        "grew": "本周多占用 {size}：{count, plural, other {# 个最大的文件}}待整理。",
+        "forgotten": "被遗忘的文件",
+        "forgottenHint": "{count, plural, other {# 个大文件}}超过一个月无人修改。",
+        "see": "查看"
     },
     "otherCoworkers": "其他同事",
     "freeAdminOnly": "只有工作区管理员可以释放空间。",

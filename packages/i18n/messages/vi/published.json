@@ -122,6 +122,7 @@
     },
     "policy": {
         "label": "Liên kết công khai",
+        "hint": "Nội dung coworker của bạn đăng có được ra ngoài workspace không?",
         "people": {
             "title": "Chỉ con người mới được công khai một liên kết",
             "hint": "Các coworker xuất bản cho {workspace} và hỏi trước khi công khai"

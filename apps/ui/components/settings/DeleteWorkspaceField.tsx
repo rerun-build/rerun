@@ -9,7 +9,7 @@ import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { Trash2Icon } from '@/lib/icons'
 import { useBillingStore } from '@/stores/billing.store'
 
-// The last row of Workspace settings: the workspace in hand goes, the account and the others stay.
+// The last row of the General page: what goes with the workspace, and that the account and the others stay.
 export function DeleteWorkspaceField({ workspaceName, onOpenBilling }: { workspaceName: string | null; onOpenBilling: () => void }) {
     const t = useTranslations('workspace.settings.delete')
     const openBilling = useBillingStore(state => state.openBilling)
@@ -31,15 +31,14 @@ export function DeleteWorkspaceField({ workspaceName, onOpenBilling }: { workspa
         ) : (
             <TooltipDisabledReason reason={blockedReason}>
                 <Button type="button" variant="outline" size="sm" className="text-destructive hover:text-destructive" disabled={!status || !!status.blocked} onClick={ask}>
-                    <span className="max-sm:hidden">{t('button')}</span>
-                    <span className="sm:hidden">{t('buttonShort')}</span>
+                    {t('button')}
                 </Button>
             </TooltipDisabledReason>
         )
 
     return (
         <>
-            <PanelRow icon={Trash2Icon} title={t('title')} description={blockedReason ?? t('description')} actions={action} />
+            <PanelRow icon={Trash2Icon} title={t('title')} description={blockedReason ?? t('consequence')} actions={action} />
             {dialog}
         </>
     )

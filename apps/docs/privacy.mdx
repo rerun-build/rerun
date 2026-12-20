@@ -3,17 +3,23 @@ title: "Privacy"
 description: "Choose where the AI Rerun pays for runs, and turn off the features that read your workspace's content."
 ---
 
-The **Privacy** page of the workspace settings decides two things: the region of the AI providers Rerun pays for, and which of Rerun's own features may read your workspace's content. Admins change it, or anyone whose [role](/teams#roles) allows the workspace settings; every member sees it.
+The **Privacy** page of the workspace settings shows where your workspace's machine stands, and decides two things: the region of the AI providers Rerun pays for, and which of Rerun's own features may read your workspace's content. Admins change it, or anyone whose [role](/teams#roles) allows the workspace settings; every member sees it, with a line at the top that says who decides. Each choice is saved as you make it: **Saved** shows beside the group's title for a moment.
 
-## Region
+## Your machine
 
-Rerun reaches its AI providers through OpenRouter. The region picks the OpenRouter route your workspace uses:
+On Rerun Cloud, **Your machine** shows the country and the city where your workspace's machine runs, and the time there. Your coworkers' files, the Brain and the shared database are kept on it. A self-hosted server has no region to show: the section is not there.
 
-| Region | Route | What it means |
+## Rerun credit models
+
+Rerun reaches its AI providers through OpenRouter. **Rerun credit models** picks the OpenRouter route your workspace uses:
+
+| Choice | Route | What it means |
 | --- | --- | --- |
-| **Anywhere** | `openrouter.ai` | Every model, from any provider. The default |
-| **Europe** | `eu.openrouter.ai` | Only providers that run in the European Union |
-| **United States** | `us.openrouter.ai` | Only providers that run in the United States |
+| **Anywhere in the world** | `openrouter.ai` | Every model, from any provider. The default |
+| **In Europe only** | `eu.openrouter.ai` | Only providers that run in the European Union |
+| **In the United States only** | `us.openrouter.ai` | Only providers that run in the United States |
+
+A route that changes something asks first. Picking **In Europe only** lists the features it turns off (see [Features](#features)) and, on either regional route, the coworkers whose model it does not offer, each with its model. **Switch to Europe** (or **Switch to the United States**) applies it, **Cancel** keeps the route you had. A route that changes nothing is applied at once.
 
 The region covers what Rerun pays for, on your workspace's behalf:
 
@@ -28,7 +34,7 @@ It does not cover the AI providers you connect yourself (your own API key, your 
 
 ### Models a region does not offer
 
-A region only offers the models one of its providers serves. When you pick **Europe** or **United States**, the page lists the coworkers whose model the region does not offer. Such a coworker stops with an error that says so on its next run: give it another model, or pick another region.
+A region only offers the models one of its providers serves. While the workspace is on **In Europe only** or **In the United States only**, the page lists the coworkers whose model the region does not offer. Such a coworker stops with an error that says so on its next run: give it another model, or pick another route.
 
 On **United States**, the embeddings run on OpenAI, a US provider, through the global route, which keeps the vectors of your memories the same.
 
@@ -44,7 +50,7 @@ Some of Rerun's features send part of your workspace's content to a decision mod
 | **Industry detection** | Your company's website or description, at setup | The board starts from the universal Boxes |
 | **Coworker suggestions** | What Rerun knows of your company | Suggested coworkers keep the order they were written in, unranked |
 
-Every feature is on by default. On **Europe**, they are all off, because the decision model has no provider in the European Union: the switches turn back to your choices when you pick another region.
+Each feature is a switch. Every feature is on by default. On **In Europe only**, they are all off, because the decision model has no provider in the European Union: the switches turn back to your choices when you pick another region.
 
 ## Organizations
 
@@ -52,4 +58,4 @@ In a workspace an [organization](/organizations#privacy) runs, the organization 
 
 ## Self-hosted
 
-The same page is there. **Europe** and **United States** need the key of an OpenRouter Business account: saving a region checks that `OPENROUTER_API_KEY` reaches its route, and refuses it otherwise. Embeddings follow the region unless you set `RERUN_EMBED_BASE_URL`. In Europe, voice messages are transcribed by `RERUN_TRANSCRIBE_EU_MODEL`: see [Configuration](/self-host/configuration#ai).
+The same page is there. **In Europe only** and **In the United States only** need the key of an OpenRouter Business account: saving a region checks that `OPENROUTER_API_KEY` reaches its route, and refuses it otherwise. Embeddings follow the region unless you set `RERUN_EMBED_BASE_URL`. In Europe, voice messages are transcribed by `RERUN_TRANSCRIBE_EU_MODEL`: see [Configuration](/self-host/configuration#ai).

@@ -122,6 +122,7 @@
     },
     "policy": {
         "label": "Herkese açık bağlantılar",
+        "hint": "Coworker'larınızın yayınladıkları çalışma alanının dışına çıkabilir mi?",
         "people": {
             "title": "Bağlantıyı yalnızca kişiler herkese açabilir",
             "hint": "Coworker'lar {workspace} için yayınlar, herkese açmadan önce sorar"

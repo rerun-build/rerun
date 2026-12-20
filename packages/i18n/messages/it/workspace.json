@@ -1,11 +1,16 @@
 {
     "settings": {
-        "coworkersLanguage": "Lingua dei coworker",
-        "coworkersLanguageHint": "La lingua in cui scrivono i tuoi coworker quando lavorano da soli, con una pianificazione o un trigger.",
-        "coworkersTimeZone": "Fuso orario dei coworker",
-        "coworkersTimeZoneHint": "Il valore predefinito per date e orari dei tuoi coworker e per le nuove routine. Ogni routine può comunque sceglierne uno suo.",
         "fallbackName": "Workspace",
         "adminOnly": "Solo un admin può modificare le impostazioni del workspace",
+        "identity": "Identità",
+        "identityHint": "Come il workspace si mostra ai suoi membri, nel menu e nelle email.",
+        "changeLogo": "Cambia il logo",
+        "coworkers": "Coworker",
+        "coworkersHint": "Da cosa parte ogni coworker quando lavora da solo, su programmazione o su trigger.",
+        "language": "Lingua",
+        "languageHint": "La lingua in cui scrivono i tuoi coworker quando lavorano da soli.",
+        "timeZone": "Fuso orario",
+        "timeZoneHint": "Le loro date e ore, e quelle delle nuove routine. Ogni routine può scegliere il proprio.",
         "nameRequired": "Il nome è obbligatorio",
         "nameTooLong": "Massimo {max} caratteri",
         "uploadLogo": "Carica un logo",
@@ -13,15 +18,14 @@
         "namePlaceholder": "es. Acme Inc.",
         "logoLink": "Logo da un sito web o da un link",
         "noLogoFound": "Nessun logo trovato a questo indirizzo",
-        "pickIllustration": "Oppure scegli un'illustrazione",
         "showLess": "Mostra meno",
         "showAll": "Mostra tutte e {count}",
         "illustrationOption": "Illustrazione {number}",
         "delete": {
+            "section": "Elimina il workspace",
             "title": "Elimina questo workspace",
-            "description": "Il tuo account e gli altri workspace restano.",
+            "consequence": "I suoi coworker, il suo Brain e la sua macchina spariscono per sempre. Il tuo account e gli altri tuoi workspace restano.",
             "button": "Elimina workspace",
-            "buttonShort": "Elimina",
             "openBilling": "Apri la fatturazione",
             "blocked": {
                 "organization": "La tua organizzazione gestisce questo workspace.",
@@ -41,9 +45,43 @@
     },
     "aiData": {
         "managed": "Impostato da {organization}",
+        "saved": "Salvato",
+        "lock": {
+            "member": "Puoi vedere queste impostazioni; le modifica un admin.",
+            "managed": "L'organizzazione sceglie i modelli e le funzionalità dei suoi workspace."
+        },
+        "machine": {
+            "title": "La tua macchina",
+            "hint": "Dove sono conservati i file, il Brain e il database condiviso dei tuoi coworker.",
+            "where": "{city} · lì sono le {time}"
+        },
+        "route": {
+            "title": "Modelli del credito {brand}",
+            "hint": "Le chiamate AI pagate con il credito {brand} passano solo da provider di questa regione.",
+            "options": {
+                "global": {
+                    "title": "Ovunque nel mondo",
+                    "summary": "Ogni provider, ogni modello."
+                },
+                "eu": {
+                    "title": "Solo in Europa",
+                    "summary": "Provider dell'Unione europea."
+                },
+                "us": {
+                    "title": "Solo negli Stati Uniti",
+                    "summary": "Provider degli Stati Uniti."
+                }
+            },
+            "confirm": {
+                "title": "{region, select, eu {Passare all'Europa? Ecco cosa cambia.} other {Passare agli Stati Uniti? Ecco cosa cambia.}}",
+                "helpersOff": "Queste funzionalità si disattivano: passano da un modello servito fuori dall'Europa.",
+                "coworkersStop": "{count, plural, one {Questo coworker si ferma finché non gli dai un altro modello:} other {Questi coworker si fermano finché non gli dai un altro modello:}}",
+                "cta": "{region, select, eu {Passa all'Europa} other {Passa agli Stati Uniti}}"
+            },
+            "coworkerModel": "{name} ({model})"
+        },
         "region": {
             "title": "Regione",
-            "hint": "Il credito {brand} usa solo provider di questa regione.",
             "options": {
                 "global": {
                     "label": "Ovunque",

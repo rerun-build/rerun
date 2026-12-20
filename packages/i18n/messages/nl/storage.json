@@ -1,6 +1,10 @@
 {
     "title": "Opslag",
     "description": "Wat de schijf van de machine vult",
+    "disk": {
+        "title": "De schijf van de machine",
+        "hint": "Alles wat je coworkers bewaren: hun bestanden, hun databases, hun geheugen."
+    },
     "headline": {
         "label": "Schijf gebruikt",
         "of": "van {total}",
@@ -57,7 +61,8 @@
         "title": "Wat de schijf vult"
     },
     "cleanup": {
-        "freeNow": "Nu {size} vrijmaken",
+        "freeLossless": "{size} vrijmaken zonder iets te verliezen",
+        "freeLosslessHint": "Bestanden die de machine zelf opnieuw maakt als ze nodig zijn.",
         "why": {
             "caches": "Downloads van pip, npm en modellen, opnieuw opgehaald als dat nodig is",
             "logs": "Oude logs van de engine en de opdrachten"
@@ -74,9 +79,13 @@
         "unpick": "Deselecteren",
         "deletePicked": "Verwijderen"
     },
-    "tabs": {
-        "overview": "Overzicht",
-        "files": "Grootste bestanden"
+    "makeRoom": {
+        "title": "Ruimte maken",
+        "hint": "Wat je aandacht nodig heeft, grootste eerst: bewaren of verwijderen, bestand voor bestand.",
+        "grew": "Deze week {size} gegroeid: {count, plural, one {het grootste bestand} other {de # grootste bestanden}} om na te lopen.",
+        "forgotten": "Vergeten bestanden",
+        "forgottenHint": "{count, plural, one {# groot bestand} other {# grote bestanden}}, al meer dan een maand door niemand gewijzigd.",
+        "see": "Bekijken"
     },
     "otherCoworkers": "Andere coworkers",
     "freeAdminOnly": "Alleen een admin van de workspace kan ruimte vrijmaken.",

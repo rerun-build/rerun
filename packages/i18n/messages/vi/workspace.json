@@ -1,11 +1,16 @@
 {
     "settings": {
-        "coworkersLanguage": "Ngôn ngữ của coworker",
-        "coworkersLanguageHint": "Ngôn ngữ coworker dùng khi tự làm việc, theo lịch hoặc theo trigger.",
-        "coworkersTimeZone": "Múi giờ của coworker",
-        "coworkersTimeZoneHint": "Mặc định cho ngày giờ của coworker và cho các tác vụ định kỳ mới. Mỗi tác vụ định kỳ vẫn có thể chọn múi giờ riêng.",
         "fallbackName": "Workspace",
         "adminOnly": "Chỉ quản trị viên mới đổi được cài đặt workspace",
+        "identity": "Nhận diện",
+        "identityHint": "Cách workspace hiển thị với thành viên, trong menu và trong email.",
+        "changeLogo": "Đổi logo",
+        "coworkers": "Coworker",
+        "coworkersHint": "Thiết lập ban đầu của mỗi coworker khi tự làm việc, theo lịch hoặc theo trigger.",
+        "language": "Ngôn ngữ",
+        "languageHint": "Ngôn ngữ coworker của bạn dùng để viết khi tự làm việc.",
+        "timeZone": "Múi giờ",
+        "timeZoneHint": "Ngày giờ của họ và của các tác vụ định kỳ mới. Mỗi tác vụ định kỳ có thể chọn múi giờ riêng.",
         "nameRequired": "Vui lòng nhập tên",
         "nameTooLong": "Tối đa {max} ký tự",
         "uploadLogo": "Tải logo lên",
@@ -13,15 +18,14 @@
         "namePlaceholder": "VD: Acme Inc.",
         "logoLink": "Logo từ website hoặc liên kết",
         "noLogoFound": "Không tìm thấy logo tại địa chỉ này",
-        "pickIllustration": "Hoặc chọn một hình minh họa",
         "showLess": "Thu gọn",
         "showAll": "Xem tất cả {count}",
         "illustrationOption": "Hình minh họa {number}",
         "delete": {
+            "section": "Xóa workspace",
             "title": "Xóa workspace này",
-            "description": "Tài khoản và các workspace khác của bạn vẫn được giữ lại.",
+            "consequence": "Coworker, Brain và máy của workspace sẽ bị xóa vĩnh viễn. Tài khoản và các workspace khác của bạn vẫn giữ nguyên.",
             "button": "Xóa workspace",
-            "buttonShort": "Xóa",
             "openBilling": "Mở thanh toán",
             "blocked": {
                 "organization": "Tổ chức của bạn đang quản lý workspace này.",
@@ -41,9 +45,43 @@
     },
     "aiData": {
         "managed": "Do {organization} đặt",
+        "saved": "Đã lưu",
+        "lock": {
+            "member": "Bạn có thể xem các cài đặt này; quản trị viên sẽ thay đổi chúng.",
+            "managed": "Tổ chức chọn model và tính năng cho các workspace của mình."
+        },
+        "machine": {
+            "title": "Máy của bạn",
+            "hint": "Nơi lưu tệp, Brain và cơ sở dữ liệu dùng chung của coworker.",
+            "where": "{city} · giờ địa phương {time}"
+        },
+        "route": {
+            "title": "Model dùng credit {brand}",
+            "hint": "Các lệnh gọi AI trả bằng credit {brand} chỉ đi qua nhà cung cấp trong khu vực này.",
+            "options": {
+                "global": {
+                    "title": "Bất kỳ đâu trên thế giới",
+                    "summary": "Mọi nhà cung cấp, mọi model."
+                },
+                "eu": {
+                    "title": "Chỉ ở châu Âu",
+                    "summary": "Nhà cung cấp tại Liên minh châu Âu."
+                },
+                "us": {
+                    "title": "Chỉ ở Hoa Kỳ",
+                    "summary": "Nhà cung cấp tại Hoa Kỳ."
+                }
+            },
+            "confirm": {
+                "title": "{region, select, eu {Chuyển sang châu Âu? Đây là những gì sẽ thay đổi.} other {Chuyển sang Hoa Kỳ? Đây là những gì sẽ thay đổi.}}",
+                "helpersOff": "Các tính năng này sẽ tắt: chúng dùng một model chạy ngoài châu Âu.",
+                "coworkersStop": "{count, plural, other {Coworker dưới đây sẽ dừng cho đến khi bạn chọn model khác:}}",
+                "cta": "{region, select, eu {Chuyển sang châu Âu} other {Chuyển sang Hoa Kỳ}}"
+            },
+            "coworkerModel": "{name} ({model})"
+        },
         "region": {
             "title": "Khu vực",
-            "hint": "Credit {brand} chỉ dùng nhà cung cấp ở đây.",
             "options": {
                 "global": {
                     "label": "Mọi nơi",

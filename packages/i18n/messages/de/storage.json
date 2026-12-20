@@ -1,6 +1,10 @@
 {
     "title": "Speicher",
     "description": "Was die Festplatte der Maschine belegt",
+    "disk": {
+        "title": "Die Festplatte der Maschine",
+        "hint": "Alles, was deine Coworker aufbewahren: ihre Dateien, ihre Datenbanken, ihr Gedächtnis."
+    },
     "headline": {
         "label": "Festplatte belegt",
         "of": "von {total}",
@@ -57,7 +61,8 @@
         "title": "Was die Festplatte füllt"
     },
     "cleanup": {
-        "freeNow": "{size} jetzt freigeben",
+        "freeLossless": "{size} freigeben, ohne etwas zu verlieren",
+        "freeLosslessHint": "Dateien, die die Maschine bei Bedarf selbst neu erstellt.",
         "why": {
             "caches": "Downloads von pip, npm und Modellen, bei Bedarf neu geladen",
             "logs": "Alte Logs der Engine und der Befehle"
@@ -74,9 +79,13 @@
         "unpick": "Auswahl aufheben",
         "deletePicked": "Löschen"
     },
-    "tabs": {
-        "overview": "Übersicht",
-        "files": "Größte Dateien"
+    "makeRoom": {
+        "title": "Platz schaffen",
+        "hint": "Was deinen Blick braucht, das Größte zuerst: behalten oder löschen, Datei für Datei.",
+        "grew": "Hat diese Woche {size} belegt: {count, plural, one {seine größte Datei} other {seine # größten Dateien}} zum Sortieren.",
+        "forgotten": "Vergessene Dateien",
+        "forgottenHint": "{count, plural, one {# große Datei} other {# große Dateien}}, seit über einem Monat von niemandem geändert.",
+        "see": "Ansehen"
     },
     "otherCoworkers": "Andere Coworker",
     "freeAdminOnly": "Nur ein Admin des Workspace kann Speicher freigeben.",

@@ -7,6 +7,10 @@
     },
     "title": "Storage",
     "description": "What takes up the machine's disk",
+    "disk": {
+        "title": "The machine’s disk",
+        "hint": "Everything your coworkers keep: their files, their databases, their memory."
+    },
     "headline": {
         "label": "Disk used",
         "of": "of {total}",
@@ -63,7 +67,8 @@
         "title": "What fills the disk"
     },
     "cleanup": {
-        "freeNow": "Free {size} now",
+        "freeLossless": "Free {size} without losing anything",
+        "freeLosslessHint": "Files the machine makes again on its own when it needs them.",
         "why": {
             "caches": "Downloads of pip, npm and models, fetched again when needed",
             "logs": "Old logs of the engine and of the commands"
@@ -80,9 +85,13 @@
         "unpick": "Unselect",
         "deletePicked": "Delete"
     },
-    "tabs": {
-        "overview": "Overview",
-        "files": "Largest files"
+    "makeRoom": {
+        "title": "Make room",
+        "hint": "What needs your eye, biggest first: keep it or delete it, one file at a time.",
+        "grew": "Took {size} this week: {count, plural, one {its largest file} other {its # largest files}} to sort.",
+        "forgotten": "Forgotten files",
+        "forgottenHint": "{count, plural, one {# large file} other {# large files}} nobody has changed for over a month.",
+        "see": "See"
     },
     "otherCoworkers": "Other coworkers",
     "freeAdminOnly": "Only an admin of the workspace can free space.",

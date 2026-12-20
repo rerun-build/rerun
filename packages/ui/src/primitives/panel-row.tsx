@@ -5,6 +5,7 @@ import { createContext, useContext, useId, type ComponentType, type KeyboardEven
 import { cn } from '../cn'
 import { AnimatedSize } from '../steps/AnimatedSize'
 import { Icon } from './icon'
+import { RadioDot } from './radio-dot'
 import { Switch } from './switch'
 import { TooltipDisabledReason } from './tooltip'
 
@@ -46,13 +47,27 @@ type PanelRowProps = {
     meta?: ReactNode
     actions?: ReactNode
     onClick?: () => void
+    // Set on a row that is one choice among several, inside a `PanelRadioGroup`: whether it is the one.
+    checked?: boolean
     disabled?: boolean
     className?: string
     children?: ReactNode
 }
 
-export function PanelRow({ title, description, footer, icon, leading, meta, actions, onClick, disabled, className, children }: PanelRowProps) {
+export function PanelRow({ title, description, footer, icon, leading, meta, actions, onClick, checked, disabled, className, children }: PanelRowProps) {
     const layout = useContext(PanelLayoutContext)
+    const choice = checked !== undefined
+    // A choice is read whole before it is picked.
+    const titleClass = choice ? 'text-sm font-medium text-pretty' : 'truncate text-sm font-medium'
+    const descriptionClass = choice ? 'text-xs text-pretty text-muted-foreground' : 'line-clamp-2 text-xs text-muted-foreground'
+    const trailing = choice ? (
+        <>
+            {actions}
+            <RadioDot on={checked} />
+        </>
+    ) : (
+        actions
+    )
     const content = (
         <>
             {icon && <Icon icon={icon} size="md" />}
@@ -61,15 +76,15 @@ export function PanelRow({ title, description, footer, icon, leading, meta, acti
                 <span className="flex min-w-0 flex-1 basis-40 flex-col gap-0.5">
                     {(title || meta) && (
                         <span className={cn('flex items-center gap-2', title && 'justify-between')}>
-                            {title && <span className="truncate text-sm font-medium">{title}</span>}
+                            {title && <span className={titleClass}>{title}</span>}
                             {meta && <span className="flex shrink-0 items-center gap-1.5">{meta}</span>}
                         </span>
                     )}
-                    {description && <span className="line-clamp-2 text-xs text-muted-foreground">{description}</span>}
+                    {description && <span className={descriptionClass}>{description}</span>}
                     {footer && <span className="text-[10px] text-muted-foreground">{footer}</span>}
                     {children}
                 </span>
-                {actions && <span className="flex shrink-0 items-center gap-1">{actions}</span>}
+                {trailing && <span className="flex shrink-0 items-center gap-1">{trailing}</span>}
             </span>
         </>
     )
@@ -78,15 +93,17 @@ export function PanelRow({ title, description, footer, icon, leading, meta, acti
 
     if (!onClick) return <div className={rootClassName}>{content}</div>
 
-    // A row carrying its own buttons cannot be a <button>: nested buttons are invalid HTML.
-    if (actions) {
+    // A row carrying its own buttons cannot be a <button>: nested buttons are invalid HTML. A choice is
+    // reached by Tab on the one picked, then by the arrows of its `PanelRadioGroup`.
+    if (actions || choice) {
         const activate = (e: KeyboardEvent<HTMLDivElement>) => {
             if (disabled || (e.key !== 'Enter' && e.key !== ' ')) return
             e.preventDefault()
             onClick()
         }
+        const tabIndex = disabled || (choice && !checked) ? -1 : 0
         return (
-            <div role="button" tabIndex={disabled ? -1 : 0} aria-disabled={disabled || undefined} onClick={disabled ? undefined : onClick} onKeyDown={activate} className={cn(rootClassName, 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset', disabled && 'opacity-60')}>
+            <div role={choice ? 'radio' : 'button'} aria-checked={choice ? checked : undefined} tabIndex={tabIndex} aria-disabled={disabled || undefined} onClick={disabled ? undefined : onClick} onKeyDown={activate} className={cn(rootClassName, 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset', disabled && 'opacity-60')}>
                 {content}
             </div>
         )

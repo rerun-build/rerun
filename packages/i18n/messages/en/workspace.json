@@ -1,14 +1,10 @@
 {
     "_context": {
-        "settings.coworkersLanguage": "Label of a setting: the language AI coworkers write in when they work alone (schedules, triggers), with nobody talking to them.",
-        "settings.coworkersTimeZone": "Label of a setting: the default time zone AI coworkers give dates and hours in, and that new scheduled routines start in.",
         "settings.fallbackName": "Shown in place of the workspace's name when it has none.",
         "settings.showAll": "Button expanding the grid of illustrations. {count} is how many there are.",
         "access.paused": "Tooltip of a disabled control while the workspace is paused (its plan ended and its machine was archived).",
         "settings.illustrationOption": "Screen reader label of one tile in a grid of abstract illustrations to pick as the workspace icon. {number} is its position in the grid.",
-        "settings.delete.buttonShort": "The same button as \"Delete workspace\", on a phone screen where the full label does not fit. Keep it one short word.",
         "settings.delete.blocked.only": "Why the button is disabled: this is the last workspace of the account, so the user should delete the whole account instead.",
-        "aiData.region.hint": "Under the title Region of the Privacy settings: the AI models paid with the workspace's credit only run at AI providers located in the region chosen below.",
         "aiData.region.options.global.label": "One of three regions where AI providers run: no restriction, any provider in the world.",
         "aiData.region.missing": "Warning: some AI coworkers run on a model no provider of the chosen region serves. {region} is eu or us.",
         "aiData.helpers.title": "Title of a list of switches: features of the product that send the workspace's content to an AI decision model.",
@@ -20,12 +16,17 @@
         "aiData.workspacesMayChange.hint": "Under the switch Workspaces can change this: when it is off, only the agency sets these settings."
     },
     "settings": {
-        "coworkersLanguage": "Coworkers' language",
-        "coworkersLanguageHint": "What your coworkers write in when they work on their own, on a schedule or a trigger.",
-        "coworkersTimeZone": "Coworkers' time zone",
-        "coworkersTimeZoneHint": "The default for your coworkers' dates and hours, and for new routines. Each routine can still pick its own.",
         "fallbackName": "Workspace",
         "adminOnly": "Only an admin can change the workspace settings",
+        "identity": "Identity",
+        "identityHint": "How the workspace shows itself to its members, in the menu and in emails.",
+        "changeLogo": "Change the logo",
+        "coworkers": "Coworkers",
+        "coworkersHint": "What each coworker starts from when it works on its own, on a schedule or a trigger.",
+        "language": "Language",
+        "languageHint": "What your coworkers write in when they work on their own.",
+        "timeZone": "Time zone",
+        "timeZoneHint": "Their dates and hours, and those of new routines. Each routine can pick its own.",
         "nameRequired": "Name is required",
         "nameTooLong": "Keep it under {max} characters",
         "uploadLogo": "Upload a logo",
@@ -33,15 +34,14 @@
         "namePlaceholder": "e.g. Acme Inc.",
         "logoLink": "Logo from a website or link",
         "noLogoFound": "No logo found at this address",
-        "pickIllustration": "Or pick an illustration",
         "showLess": "Show less",
         "showAll": "Show all {count}",
         "illustrationOption": "Illustration {number}",
         "delete": {
+            "section": "Delete the workspace",
             "title": "Delete this workspace",
-            "description": "Your account and your other workspaces stay.",
+            "consequence": "Its coworkers, its Brain and its machine go for good. Your account and your other workspaces stay.",
             "button": "Delete workspace",
-            "buttonShort": "Delete",
             "openBilling": "Open billing",
             "blocked": {
                 "organization": "Your organization manages this workspace.",
@@ -61,9 +61,43 @@
     },
     "aiData": {
         "managed": "Set by {organization}",
+        "saved": "Saved",
+        "lock": {
+            "member": "You can see these settings; an admin changes them.",
+            "managed": "The organization picks the models and the features of its workspaces."
+        },
+        "machine": {
+            "title": "Your machine",
+            "hint": "Where your coworkers’ files, Brain and shared database are kept.",
+            "where": "{city} · {time} there"
+        },
+        "route": {
+            "title": "{brand} credit models",
+            "hint": "AI calls paid with the {brand} credit only go through providers of this region.",
+            "options": {
+                "global": {
+                    "title": "Anywhere in the world",
+                    "summary": "Every provider, every model."
+                },
+                "eu": {
+                    "title": "In Europe only",
+                    "summary": "Providers of the European Union."
+                },
+                "us": {
+                    "title": "In the United States only",
+                    "summary": "Providers of the United States."
+                }
+            },
+            "confirm": {
+                "title": "{region, select, eu {Switch to Europe? Here is what changes.} other {Switch to the United States? Here is what changes.}}",
+                "helpersOff": "These features turn off: they go through a model served outside Europe.",
+                "coworkersStop": "{count, plural, one {This coworker stops until you give it another model:} other {These coworkers stop until you give them another model:}}",
+                "cta": "{region, select, eu {Switch to Europe} other {Switch to the United States}}"
+            },
+            "coworkerModel": "{name} ({model})"
+        },
         "region": {
             "title": "Region",
-            "hint": "The {brand} credit only uses providers here.",
             "options": {
                 "global": {
                     "label": "Anywhere",

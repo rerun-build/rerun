@@ -122,6 +122,7 @@
     },
     "policy": {
         "label": "Link pubblici",
+        "hint": "Ciò che pubblicano i tuoi coworker può uscire dal workspace?",
         "people": {
             "title": "Solo le persone li rendono pubblici",
             "hint": "I coworker pubblicano per {workspace} e chiedono prima di rendere pubblico"

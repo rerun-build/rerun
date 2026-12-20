@@ -64,13 +64,13 @@ The models behind the Chief of Staff and its helpers run on `OPENROUTER_API_KEY`
 | `RERUN_JOB_READER_MODEL` | `google/gemini-2.5-flash-lite` | Reading a coworker's job while you type it |
 | `RERUN_RECOMMEND_MODEL` | `anthropic/claude-haiku-4.5` | Recommending templates |
 | `RERUN_RERANK_MODEL` | `google/gemini-2.5-flash-lite` | Re-ranking the services catalog search |
-| `RERUN_RERANK_REGIONAL_MODEL` | `google/gemini-3.1-flash-lite` | Re-ranking the services catalog search of a workspace on the Europe or United States [region](/privacy#region), where `RERUN_RERANK_MODEL` is not served |
+| `RERUN_RERANK_REGIONAL_MODEL` | `google/gemini-3.1-flash-lite` | Re-ranking the services catalog search of a workspace on the Europe or United States [region](/privacy#rerun-credit-models), where `RERUN_RERANK_MODEL` is not served |
 | `RERUN_TRANSCRIBE_MODEL` | `openai/whisper-large-v3-turbo` | Transcribing voice messages |
-| `RERUN_TRANSCRIBE_EU_MODEL` | `mistralai/voxtral-mini-transcribe` | Transcribing voice messages of a workspace on the Europe [region](/privacy#region), where no provider serves Whisper |
+| `RERUN_TRANSCRIBE_EU_MODEL` | `mistralai/voxtral-mini-transcribe` | Transcribing voice messages of a workspace on the Europe [region](/privacy#rerun-credit-models), where no provider serves Whisper |
 
 The Rerun models themselves are set in code, not in `.env`: see [AI models](/self-host/models#the-rerun-models).
 
-A workspace on the Europe or United States [region](/privacy#region) calls `eu.openrouter.ai` or `us.openrouter.ai` with the same keys, which must then belong to an OpenRouter Business account. The decision models (`RERUN_DECISION_MODEL`, `RERUN_CHECKIN_TRIAGE_MODEL`, `RERUN_SCREEN_MODEL`, `RERUN_ROUTE_MODEL`) are only served on the global route: a workspace on Europe does not use them, and each one can be turned off on the [Privacy](/privacy#features) page.
+A workspace on the Europe or United States [region](/privacy#rerun-credit-models) calls `eu.openrouter.ai` or `us.openrouter.ai` with the same keys, which must then belong to an OpenRouter Business account. The decision models (`RERUN_DECISION_MODEL`, `RERUN_CHECKIN_TRIAGE_MODEL`, `RERUN_SCREEN_MODEL`, `RERUN_ROUTE_MODEL`) are only served on the global route: a workspace on Europe does not use them, and each one can be turned off on the [Privacy](/privacy#features) page.
 
 ## Admins
 

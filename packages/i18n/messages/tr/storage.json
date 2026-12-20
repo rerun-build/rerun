@@ -1,6 +1,10 @@
 {
     "title": "Depolama",
     "description": "Makinenin diskini neler dolduruyor",
+    "disk": {
+        "title": "Makinenin diski",
+        "hint": "Coworker'larınızın sakladığı her şey: dosyaları, veritabanları, hafızaları."
+    },
     "headline": {
         "label": "Kullanılan disk",
         "of": "toplam {total}",
@@ -57,7 +61,8 @@
         "title": "Diski neler dolduruyor"
     },
     "cleanup": {
-        "freeNow": "Şimdi {size} yer aç",
+        "freeLossless": "Hiçbir şey kaybetmeden {size} boşalt",
+        "freeLosslessHint": "Makinenin ihtiyaç duyduğunda kendiliğinden yeniden oluşturduğu dosyalar.",
         "why": {
             "caches": "pip, npm ve model indirmeleri, gerektiğinde yeniden alınır",
             "logs": "Altyapının ve komutların eski kayıtları"
@@ -74,9 +79,13 @@
         "unpick": "Seçimi kaldır",
         "deletePicked": "Sil"
     },
-    "tabs": {
-        "overview": "Genel bakış",
-        "files": "En büyük dosyalar"
+    "makeRoom": {
+        "title": "Yer açın",
+        "hint": "İncelemeniz gerekenler, en büyükten başlayarak: tutun ya da silin, her seferinde bir dosya.",
+        "grew": "Bu hafta {size} büyüdü: {count, plural, one {en büyük dosyası} other {en büyük # dosyası}} ayıklanmayı bekliyor.",
+        "forgotten": "Unutulmuş dosyalar",
+        "forgottenHint": "Bir aydan uzun süredir kimsenin değiştirmediği {count, plural, one {# büyük dosya} other {# büyük dosya}}.",
+        "see": "Gör"
     },
     "otherCoworkers": "Diğer coworker'lar",
     "freeAdminOnly": "Yalnızca çalışma alanının bir yöneticisi yer açabilir.",

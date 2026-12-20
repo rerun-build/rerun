@@ -1,11 +1,16 @@
 {
     "settings": {
-        "coworkersLanguage": "Idioma de los coworkers",
-        "coworkersLanguageHint": "En qué escriben tus coworkers cuando trabajan solos, con una programación o un disparador.",
-        "coworkersTimeZone": "Zona horaria de los coworkers",
-        "coworkersTimeZoneHint": "La zona predeterminada de las fechas y horas de tus coworkers, y de las rutinas nuevas. Cada rutina puede elegir la suya.",
         "fallbackName": "Workspace",
         "adminOnly": "Solo un admin puede cambiar los ajustes del workspace",
+        "identity": "Identidad",
+        "identityHint": "Cómo se presenta el workspace a sus miembros, en el menú y en los correos.",
+        "changeLogo": "Cambiar el logo",
+        "coworkers": "Coworkers",
+        "coworkersHint": "De qué parte cada coworker cuando trabaja solo, con una programación o un trigger.",
+        "language": "Idioma",
+        "languageHint": "El idioma en que escriben tus coworkers cuando trabajan solos.",
+        "timeZone": "Zona horaria",
+        "timeZoneHint": "Sus fechas y horas, y las de las nuevas rutinas. Cada rutina puede elegir la suya.",
         "nameRequired": "El nombre es obligatorio",
         "nameTooLong": "Usa menos de {max} caracteres",
         "uploadLogo": "Subir un logo",
@@ -13,15 +18,14 @@
         "namePlaceholder": "p. ej. Acme Inc.",
         "logoLink": "Logo desde un sitio web o enlace",
         "noLogoFound": "No se encontró ningún logo en esta dirección",
-        "pickIllustration": "O elige una ilustración",
         "showLess": "Ver menos",
         "showAll": "Ver las {count}",
         "illustrationOption": "Ilustración {number}",
         "delete": {
+            "section": "Eliminar el workspace",
             "title": "Eliminar este workspace",
-            "description": "Tu cuenta y tus otros workspaces se conservan.",
+            "consequence": "Sus coworkers, su Brain y su máquina se van para siempre. Tu cuenta y tus otros workspaces se quedan.",
             "button": "Eliminar workspace",
-            "buttonShort": "Eliminar",
             "openBilling": "Abrir facturación",
             "blocked": {
                 "organization": "Tu organización gestiona este workspace.",
@@ -41,9 +45,43 @@
     },
     "aiData": {
         "managed": "Definido por {organization}",
+        "saved": "Guardado",
+        "lock": {
+            "member": "Puedes ver estos ajustes; los cambia un admin.",
+            "managed": "La organización elige los modelos y las funciones de sus workspaces."
+        },
+        "machine": {
+            "title": "Tu máquina",
+            "hint": "Donde se guardan los archivos, el Brain y la base de datos compartida de tus coworkers.",
+            "where": "{city} · allí son las {time}"
+        },
+        "route": {
+            "title": "Modelos del crédito {brand}",
+            "hint": "Las llamadas de IA pagadas con el crédito {brand} solo pasan por proveedores de esta región.",
+            "options": {
+                "global": {
+                    "title": "En cualquier parte del mundo",
+                    "summary": "Cada proveedor, cada modelo."
+                },
+                "eu": {
+                    "title": "Solo en Europa",
+                    "summary": "Proveedores de la Unión Europea."
+                },
+                "us": {
+                    "title": "Solo en Estados Unidos",
+                    "summary": "Proveedores de Estados Unidos."
+                }
+            },
+            "confirm": {
+                "title": "{region, select, eu {¿Cambiar a Europa? Esto es lo que cambia.} other {¿Cambiar a Estados Unidos? Esto es lo que cambia.}}",
+                "helpersOff": "Estas funciones se desactivan: pasan por un modelo servido fuera de Europa.",
+                "coworkersStop": "{count, plural, one {Este coworker se detiene hasta que le des otro modelo:} other {Estos coworkers se detienen hasta que les des otro modelo:}}",
+                "cta": "{region, select, eu {Cambiar a Europa} other {Cambiar a Estados Unidos}}"
+            },
+            "coworkerModel": "{name} ({model})"
+        },
         "region": {
             "title": "Región",
-            "hint": "El crédito de {brand} solo usa proveedores de aquí.",
             "options": {
                 "global": {
                     "label": "En cualquier lugar",

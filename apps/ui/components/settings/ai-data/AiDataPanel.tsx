@@ -1,104 +1,54 @@
 'use client'
 
+import type { RegionPlace } from '@rerun/cloud/engines'
 import { Appear, MOTION } from '@rerun/ui/motion'
-import { PanelList, PanelRow, PanelSection } from '@rerun/ui/primitives'
+import { PanelList, PanelRow, PanelSection, PanelToggle } from '@rerun/ui/primitives'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
+import { useState } from 'react'
 
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { ChoiceCards } from '@/components/ui/choice-cards'
 import { Switch } from '@/components/ui/switch'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { BRAND_BAND_COLORS, ShaderBand } from '@/components/ui/shader-band'
-import { GlobeIcon, LockIcon, ShieldAlertIcon, TriangleAlertIcon } from '@/lib/icons'
+import { GlobeIcon, LockIcon, ShieldAlertIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
-import { AI_HELPERS, AI_REGIONS, helpersRunIn, type AiDataSettings, type AiHelper, type AiRegion } from '@rerun/contracts'
+import { AI_HELPERS, AI_REGIONS, helpersRunIn, type AiRegion } from '@rerun/contracts'
 
+import { AI_HELPER_ICON, SavedMark, useLock, type AiDataProps } from './ai-data-parts'
+import { AiRouteRows } from './AiRouteRows'
+import { MachinePlace } from './MachinePlace'
 import { RegionFlag } from './region-flags'
 
-export type AiDataProps = {
-    value: AiDataSettings
-    onChange: (next: AiDataSettings) => void
-    // A member who is not an admin.
-    disabledReason?: string
-    // A workspace whose organization decides.
-    managedBy?: string
-    // The coworkers whose model a regional route does not offer, by route.
-    offRegion?: Partial<Record<AiRegion, string[]>>
-}
+export type { AiDataProps } from './ai-data-parts'
 
-function useLock({ disabledReason, managedBy }: Pick<AiDataProps, 'disabledReason' | 'managedBy'>) {
-    const t = useTranslations('workspace.aiData')
-    return disabledReason ?? (managedBy ? t('managed', { organization: managedBy }) : undefined)
-}
-
-function ManagedLine({ managedBy }: { managedBy?: string }) {
-    const t = useTranslations('workspace.aiData')
-    if (!managedBy) return null
-    return (
-        <p className="flex items-center gap-1.5 px-4 pt-4 text-xs text-muted-foreground">
-            <LockIcon className="size-3.5" />
-            {t('managed', { organization: managedBy })}
-        </p>
-    )
-}
-
-export function AiRegionChoice({ value, onChange, disabledReason, managedBy, offRegion = {} }: AiDataProps) {
+// The route as cards, each on the grain of its flag: where an organization creates a workspace.
+export function AiRegionChoice({ value, onChange, disabledReason, managedBy }: AiDataProps) {
     const t = useTranslations('workspace.aiData')
     const lock = useLock({ disabledReason, managedBy })
-    const missing = value.region === 'global' ? [] : (offRegion[value.region] ?? [])
-    return (
-        <div>
-            <ChoiceCards
-                label={t('region.title')}
-                value={value.region}
-                disabled={!!lock}
-                onChange={region => onChange({ ...value, region })}
-                options={AI_REGIONS.map(region => ({ value: region, label: t(`region.options.${region}.label`), summary: t(`region.options.${region}.summary`), visual: <RegionBand region={region} /> }))}
-            />
-            <Appear preset="collapse" show={missing.length > 0} initial={false}>
-                <Alert variant="warning" animated={false} glow={false} className="mt-3">
-                    <TriangleAlertIcon />
-                    <AlertDescription>
-                        <span className="font-medium text-foreground">{t('region.missing', { count: missing.length, region: value.region })}</span>
-                        <span className="block truncate">{missing.join(', ')}</span>
-                    </AlertDescription>
-                </Alert>
-            </Appear>
-        </div>
-    )
+    return <ChoiceCards label={t('region.title')} value={value.region} disabled={!!lock} onChange={region => onChange({ ...value, region })} options={AI_REGIONS.map(region => ({ value: region, label: t(`region.options.${region}.label`), summary: t(`region.options.${region}.summary`), visual: <RegionBand region={region} /> }))} />
 }
 
-function AiHelperSwitches({ value, onChange, disabledReason, managedBy }: AiDataProps) {
+function AiHelperToggles({ value, onChange, disabledReason, managedBy }: AiDataProps) {
     const t = useTranslations('workspace.aiData')
     const runs = helpersRunIn(value.region)
     const lock = useLock({ disabledReason, managedBy }) ?? (runs ? undefined : t('helpers.offInEurope'))
-    const isOn = (helper: AiHelper) => runs && value.helpers[helper]
     return (
-        <PanelList>
-            {AI_HELPERS.map(helper => (
-                <div key={helper}>
-                    <PanelRow
-                        title={t(`helpers.uses.${helper}.label`)}
-                        description={t(`helpers.uses.${helper}.hint`)}
-                        actions={
-                            <TooltipDisabledReason reason={lock}>
-                                <Switch checked={isOn(helper)} disabled={!!lock} onCheckedChange={on => onChange({ ...value, helpers: { ...value.helpers, [helper]: on } })} aria-label={t(`helpers.uses.${helper}.label`)} />
-                            </TooltipDisabledReason>
-                        }
-                    />
-                    {helper === 'screen' && (
-                        <Appear preset="collapse" show={!isOn(helper)} initial={false}>
-                            <Alert variant="danger" animated={false} glow={false} className="mt-2">
-                                <ShieldAlertIcon />
-                                <AlertDescription>{t('helpers.screenOff')}</AlertDescription>
-                            </Alert>
-                        </Appear>
-                    )}
-                </div>
-            ))}
-        </PanelList>
+        <>
+            <PanelList>
+                {AI_HELPERS.map(helper => (
+                    <PanelToggle key={helper} icon={AI_HELPER_ICON[helper]} title={t(`helpers.uses.${helper}.label`)} description={t(`helpers.uses.${helper}.hint`)} checked={runs && value.helpers[helper]} onCheckedChange={on => onChange({ ...value, helpers: { ...value.helpers, [helper]: on } })} disabledReason={lock} />
+                ))}
+            </PanelList>
+            <Appear preset="collapse" show={!runs || !value.helpers.screen} initial={false}>
+                <Alert variant="danger" animated={false} glow={false} className="mt-1">
+                    <ShieldAlertIcon />
+                    <AlertDescription>{t('helpers.screenOff')}</AlertDescription>
+                </Alert>
+            </Appear>
+        </>
     )
 }
 
@@ -139,29 +89,49 @@ function SwapText({ text }: { text: string }) {
     )
 }
 
+type SavedGroup = 'route' | 'helpers'
+
+// The route of the credit, then the features that read the workspace: the workspace's Privacy page and
+// the organization's console.
 export function AiDataSections(props: AiDataProps) {
     const t = useTranslations('workspace.aiData')
+    // "Saved" shows beside the group that was just changed, once the save that follows it lands.
+    const [changed, setChanged] = useState<{ group: SavedGroup; since: number | undefined }>({ group: 'route', since: props.savedAt })
+    const savedAtOf = (group: SavedGroup) => (changed.group === group && props.savedAt !== changed.since ? props.savedAt : undefined)
+    const changeFrom = (group: SavedGroup) => (next: AiDataProps['value']) => {
+        setChanged({ group, since: props.savedAt })
+        props.onChange(next)
+    }
     return (
-        <div className="space-y-8">
-            <PanelSection label={t('region.title')} description={t('region.hint')}>
-                <AiRegionChoice {...props} />
-            </PanelSection>
-            <PanelSection label={t('helpers.title')} description={<SwapText text={helpersRunIn(props.value.region) ? t('helpers.hint') : t('helpers.offInEurope')} />}>
-                <AiHelperSwitches {...props} />
+        <div className="flex flex-col gap-8">
+            <AiRouteRows {...props} onChange={changeFrom('route')} savedAt={savedAtOf('route')} />
+            <PanelSection label={t('helpers.title')} description={<SwapText text={helpersRunIn(props.value.region) ? t('helpers.hint') : t('helpers.offInEurope')} />} aside={<SavedMark at={savedAtOf('helpers')} />}>
+                <AiHelperToggles {...props} onChange={changeFrom('helpers')} />
             </PanelSection>
         </div>
     )
 }
 
-// The Privacy page of Settings.
-export function AiDataPage(props: AiDataProps) {
+// The Privacy page of Settings: who decides, where the machine stands, then what the AI may do.
+export function AiDataPage({ machine, ...props }: AiDataProps & { machine: RegionPlace | null }) {
     return (
-        <>
-            <ManagedLine managedBy={props.managedBy} />
-            <div className="p-4">
-                <AiDataSections {...props} />
-            </div>
-        </>
+        <div className="flex flex-col gap-8 px-4 pt-2 pb-8">
+            <LockLine disabledReason={props.disabledReason} managedBy={props.managedBy} />
+            {machine && <MachinePlace place={machine} />}
+            <AiDataSections {...props} />
+        </div>
+    )
+}
+
+// Why the page reads but does not change: an organization decides, or the person is not an admin.
+function LockLine({ disabledReason, managedBy }: Pick<AiDataProps, 'disabledReason' | 'managedBy'>) {
+    const t = useTranslations('workspace.aiData.lock')
+    const tData = useTranslations('workspace.aiData')
+    if (!managedBy && !disabledReason) return null
+    return (
+        <PanelList>
+            <PanelRow icon={LockIcon} title={managedBy ? tData('managed', { organization: managedBy }) : disabledReason} description={managedBy ? t('managed') : t('member')} />
+        </PanelList>
     )
 }
 

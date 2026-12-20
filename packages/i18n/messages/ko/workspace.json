@@ -1,11 +1,16 @@
 {
     "settings": {
-        "coworkersLanguage": "동료 언어",
-        "coworkersLanguageHint": "동료가 일정이나 트리거로 혼자 일할 때 쓰는 언어예요.",
-        "coworkersTimeZone": "동료 시간대",
-        "coworkersTimeZoneHint": "동료가 날짜와 시간을 알려 줄 때와 새 루틴에 쓰는 기본 시간대예요. 루틴마다 따로 정할 수도 있어요.",
         "fallbackName": "워크스페이스",
         "adminOnly": "관리자만 워크스페이스 설정을 변경할 수 있어요",
+        "identity": "기본 정보",
+        "identityHint": "메뉴와 이메일에서 멤버에게 워크스페이스가 표시되는 방식이에요.",
+        "changeLogo": "로고 변경",
+        "coworkers": "동료",
+        "coworkersHint": "예약이나 트리거로 스스로 일할 때 각 동료가 시작하는 기본값이에요.",
+        "language": "언어",
+        "languageHint": "동료가 스스로 일할 때 쓰는 언어예요.",
+        "timeZone": "시간대",
+        "timeZoneHint": "동료의 날짜와 시간, 새 루틴에 적용돼요. 루틴마다 따로 정할 수 있어요.",
         "nameRequired": "이름을 입력하세요",
         "nameTooLong": "{max}자 미만으로 입력하세요",
         "uploadLogo": "로고 업로드",
@@ -13,15 +18,14 @@
         "namePlaceholder": "예: Acme Inc.",
         "logoLink": "웹사이트나 링크에서 로고 가져오기",
         "noLogoFound": "이 주소에서 로고를 찾지 못했어요",
-        "pickIllustration": "또는 일러스트 선택",
         "showLess": "간단히 보기",
         "showAll": "{count}개 모두 보기",
         "illustrationOption": "일러스트 {number}",
         "delete": {
+            "section": "워크스페이스 삭제",
             "title": "이 워크스페이스 삭제",
-            "description": "계정과 다른 워크스페이스는 그대로 남아요.",
+            "consequence": "동료, Brain, 머신이 영구 삭제돼요. 내 계정과 다른 워크스페이스는 그대로 남아요.",
             "button": "워크스페이스 삭제",
-            "buttonShort": "삭제",
             "openBilling": "결제 열기",
             "blocked": {
                 "organization": "조직에서 관리하는 워크스페이스예요.",
@@ -41,9 +45,43 @@
     },
     "aiData": {
         "managed": "설정한 곳: {organization}",
+        "saved": "저장됨",
+        "lock": {
+            "member": "이 설정을 볼 수 있어요. 변경은 관리자가 해요.",
+            "managed": "조직이 워크스페이스의 모델과 기능을 정해요."
+        },
+        "machine": {
+            "title": "내 머신",
+            "hint": "동료의 파일, Brain, 공유 데이터베이스가 보관되는 곳이에요.",
+            "where": "{city} · 현지 시간 {time}"
+        },
+        "route": {
+            "title": "{brand} 크레딧 모델",
+            "hint": "{brand} 크레딧으로 결제되는 AI 호출은 이 지역의 제공업체만 거쳐요.",
+            "options": {
+                "global": {
+                    "title": "전 세계 어디서나",
+                    "summary": "모든 제공업체, 모든 모델."
+                },
+                "eu": {
+                    "title": "유럽에서만",
+                    "summary": "유럽연합의 제공업체."
+                },
+                "us": {
+                    "title": "미국에서만",
+                    "summary": "미국의 제공업체."
+                }
+            },
+            "confirm": {
+                "title": "{region, select, eu {유럽으로 전환할까요? 달라지는 점은 다음과 같아요.} other {미국으로 전환할까요? 달라지는 점은 다음과 같아요.}}",
+                "helpersOff": "이 기능은 꺼져요. 유럽 밖에서 제공되는 모델을 쓰기 때문이에요.",
+                "coworkersStop": "{count, plural, other {다른 모델을 지정할 때까지 다음 동료가 멈춰요:}}",
+                "cta": "{region, select, eu {유럽으로 전환} other {미국으로 전환}}"
+            },
+            "coworkerModel": "{name} ({model})"
+        },
         "region": {
             "title": "리전",
-            "hint": "{brand} 크레딧은 이 리전의 제공업체만 사용해요.",
             "options": {
                 "global": {
                     "label": "어디서나",

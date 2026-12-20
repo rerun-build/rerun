@@ -21,7 +21,7 @@ The app only relays for engines it knows, so your key never serves anybody else.
 
 Without `OPENROUTER_API_KEY`, a coworker on a Rerun model answers with an error asking you to set the key or connect another provider. Connect one below and pick it, and the coworker works again.
 
-A workspace set to the Europe or United States [region](/privacy#region) runs them through `eu.openrouter.ai` or `us.openrouter.ai`, which only answer to the key of an OpenRouter Business account.
+A workspace set to the Europe or United States [region](/privacy#rerun-credit-models) runs them through `eu.openrouter.ai` or `us.openrouter.ai`, which only answer to the key of an OpenRouter Business account.
 
 The OpenRouter model behind each tier is set in `RERUN_UPSTREAM_MODELS`, in `apps/ui/lib/engine/constants.ts`. Change it and rebuild to run a tier on another model. The same key also transcribes voice messages: see [Configuration](/self-host/configuration#ai) for the models of the Chief of Staff and its helpers.
 

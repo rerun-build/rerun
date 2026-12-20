@@ -1,11 +1,16 @@
 {
     "settings": {
-        "coworkersLanguage": "Taal van coworkers",
-        "coworkersLanguageHint": "De taal waarin je coworkers schrijven als ze zelfstandig werken, volgens een planning of een trigger.",
-        "coworkersTimeZone": "Tijdzone van coworkers",
-        "coworkersTimeZoneHint": "De standaard voor datums en tijden van je coworkers, en voor nieuwe routines. Elke routine kan nog een eigen tijdzone kiezen.",
         "fallbackName": "Workspace",
         "adminOnly": "Alleen een admin kan de workspace-instellingen wijzigen",
+        "identity": "Identiteit",
+        "identityHint": "Hoe de workspace zich aan zijn leden toont, in het menu en in e-mails.",
+        "changeLogo": "Logo wijzigen",
+        "coworkers": "Coworkers",
+        "coworkersHint": "Waar elke coworker mee begint als hij zelfstandig werkt, volgens een schema of een trigger.",
+        "language": "Taal",
+        "languageHint": "In welke taal je coworkers schrijven als ze zelfstandig werken.",
+        "timeZone": "Tijdzone",
+        "timeZoneHint": "Hun datums en tijden, en die van nieuwe routines. Elke routine kan een eigen tijdzone kiezen.",
         "nameRequired": "Naam is verplicht",
         "nameTooLong": "Houd het onder {max} tekens",
         "uploadLogo": "Logo uploaden",
@@ -13,15 +18,14 @@
         "namePlaceholder": "bijv. Acme B.V.",
         "logoLink": "Logo van een website of link",
         "noLogoFound": "Geen logo gevonden op dit adres",
-        "pickIllustration": "Of kies een illustratie",
         "showLess": "Minder tonen",
         "showAll": "Alle {count} tonen",
         "illustrationOption": "Illustratie {number}",
         "delete": {
+            "section": "Workspace verwijderen",
             "title": "Deze workspace verwijderen",
-            "description": "Je account en je andere workspaces blijven bestaan.",
+            "consequence": "De coworkers, het Brain en de machine verdwijnen voorgoed. Je account en je andere workspaces blijven.",
             "button": "Workspace verwijderen",
-            "buttonShort": "Verwijderen",
             "openBilling": "Facturatie openen",
             "blocked": {
                 "organization": "Je organisatie beheert deze workspace.",
@@ -41,9 +45,43 @@
     },
     "aiData": {
         "managed": "Ingesteld door {organization}",
+        "saved": "Opgeslagen",
+        "lock": {
+            "member": "Je kunt deze instellingen zien; een beheerder wijzigt ze.",
+            "managed": "De organisatie kiest de modellen en functies van haar workspaces."
+        },
+        "machine": {
+            "title": "Je machine",
+            "hint": "Waar de bestanden, het Brain en de gedeelde database van je coworkers staan.",
+            "where": "{city} · daar {time}"
+        },
+        "route": {
+            "title": "Modellen van het {brand}-tegoed",
+            "hint": "AI-aanroepen betaald met het {brand}-tegoed gaan alleen via aanbieders uit deze regio.",
+            "options": {
+                "global": {
+                    "title": "Overal ter wereld",
+                    "summary": "Elke aanbieder, elk model."
+                },
+                "eu": {
+                    "title": "Alleen in Europa",
+                    "summary": "Aanbieders uit de Europese Unie."
+                },
+                "us": {
+                    "title": "Alleen in de Verenigde Staten",
+                    "summary": "Aanbieders uit de Verenigde Staten."
+                }
+            },
+            "confirm": {
+                "title": "{region, select, eu {Overstappen naar Europa? Dit verandert er.} other {Overstappen naar de Verenigde Staten? Dit verandert er.}}",
+                "helpersOff": "Deze functies gaan uit: ze gebruiken een model dat buiten Europa draait.",
+                "coworkersStop": "{count, plural, one {Deze coworker stopt tot je hem een ander model geeft:} other {Deze coworkers stoppen tot je ze een ander model geeft:}}",
+                "cta": "{region, select, eu {Overstappen naar Europa} other {Overstappen naar de Verenigde Staten}}"
+            },
+            "coworkerModel": "{name} ({model})"
+        },
         "region": {
             "title": "Regio",
-            "hint": "Het {brand}-tegoed gebruikt alleen providers in deze regio.",
             "options": {
                 "global": {
                     "label": "Overal",

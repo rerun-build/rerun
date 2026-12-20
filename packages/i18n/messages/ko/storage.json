@@ -1,6 +1,10 @@
 {
     "title": "저장 공간",
     "description": "머신 디스크를 차지하는 항목",
+    "disk": {
+        "title": "머신 디스크",
+        "hint": "동료가 보관하는 모든 것: 파일, 데이터베이스, 메모리."
+    },
     "headline": {
         "label": "디스크 사용량",
         "of": "전체 {total}",
@@ -57,7 +61,8 @@
         "title": "디스크를 채운 항목"
     },
     "cleanup": {
-        "freeNow": "지금 {size} 확보",
+        "freeLossless": "손실 없이 {size} 확보",
+        "freeLosslessHint": "머신이 필요할 때 알아서 다시 만드는 파일이에요.",
         "why": {
             "caches": "pip, npm, 모델 다운로드, 필요하면 다시 받아요",
             "logs": "엔진과 명령의 오래된 로그"
@@ -74,9 +79,13 @@
         "unpick": "선택 해제",
         "deletePicked": "삭제"
     },
-    "tabs": {
-        "overview": "개요",
-        "files": "가장 큰 파일"
+    "makeRoom": {
+        "title": "공간 확보",
+        "hint": "확인이 필요한 항목을 큰 순서대로 보여 줘요. 파일마다 유지하거나 삭제하세요.",
+        "grew": "이번 주 {size} 늘었어요. 정리할 항목: {count, plural, other {가장 큰 파일 #개}}",
+        "forgotten": "잊힌 파일",
+        "forgottenHint": "한 달 넘게 아무도 수정하지 않은 {count, plural, other {큰 파일 #개}}",
+        "see": "보기"
     },
     "otherCoworkers": "다른 동료",
     "freeAdminOnly": "워크스페이스 관리자만 공간을 확보할 수 있어요.",

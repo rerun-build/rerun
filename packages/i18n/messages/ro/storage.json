@@ -1,6 +1,10 @@
 {
     "title": "Stocare",
     "description": "Ce ocupă discul mașinii",
+    "disk": {
+        "title": "Discul mașinii",
+        "hint": "Tot ce păstrează coworkerii dumneavoastră: fișierele, bazele de date, memoria."
+    },
     "headline": {
         "label": "Disc folosit",
         "of": "din {total}",
@@ -57,7 +61,8 @@
         "title": "Ce umple discul"
     },
     "cleanup": {
-        "freeNow": "Eliberați {size} acum",
+        "freeLossless": "Eliberați {size} fără a pierde nimic",
+        "freeLosslessHint": "Fișiere pe care mașina le recreează singură când are nevoie de ele.",
         "why": {
             "caches": "Descărcări pip, npm și modele, preluate din nou la nevoie",
             "logs": "Jurnale vechi ale engine-ului și ale comenzilor"
@@ -74,9 +79,13 @@
         "unpick": "Deselectați",
         "deletePicked": "Ștergeți"
     },
-    "tabs": {
-        "overview": "Prezentare",
-        "files": "Cele mai mari fișiere"
+    "makeRoom": {
+        "title": "Faceți loc",
+        "hint": "Ce necesită atenția dumneavoastră, de la cel mai mare: păstrați sau ștergeți, câte un fișier.",
+        "grew": "A ocupat {size} săptămâna aceasta: {count, plural, one {cel mai mare fișier al său} few {cele mai mari # fișiere ale sale} other {cele mai mari # de fișiere ale sale}} de sortat.",
+        "forgotten": "Fișiere uitate",
+        "forgottenHint": "{count, plural, one {# fișier mare nemodificat} few {# fișiere mari nemodificate} other {# de fișiere mari nemodificate}} de nimeni de peste o lună.",
+        "see": "Vedeți"
     },
     "otherCoworkers": "Alți coworkeri",
     "freeAdminOnly": "Doar un administrator al spațiului de lucru poate elibera spațiu.",

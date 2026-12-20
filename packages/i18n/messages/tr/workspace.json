@@ -1,11 +1,16 @@
 {
     "settings": {
-        "coworkersLanguage": "Coworker'ların dili",
-        "coworkersLanguageHint": "Coworker'larınızın bir zamanlamayla veya tetikleyiciyle kendi başlarına çalışırken yazdığı dil.",
-        "coworkersTimeZone": "Coworker'ların saat dilimi",
-        "coworkersTimeZoneHint": "Coworker'larınızın tarih ve saatleri ile yeni rutinler için varsayılan saat dilimi. Her rutin yine de kendi saat dilimini seçebilir.",
         "fallbackName": "Çalışma alanı",
         "adminOnly": "Çalışma alanı ayarlarını yalnızca bir yönetici değiştirebilir",
+        "identity": "Kimlik",
+        "identityHint": "Çalışma alanının üyelerine menüde ve e-postalarda nasıl göründüğü.",
+        "changeLogo": "Logoyu değiştir",
+        "coworkers": "Coworker'lar",
+        "coworkersHint": "Her coworker'ın bir zamanlamayla ya da tetikleyiciyle kendi başına çalışırken temel aldığı ayarlar.",
+        "language": "Dil",
+        "languageHint": "Coworker'larınızın kendi başlarına çalışırken yazdığı dil.",
+        "timeZone": "Saat dilimi",
+        "timeZoneHint": "Onların ve yeni rutinlerin tarih ve saatleri. Her rutin kendi saat dilimini seçebilir.",
         "nameRequired": "Ad zorunludur",
         "nameTooLong": "En fazla {max} karakter olmalı",
         "uploadLogo": "Logo yükle",
@@ -13,15 +18,14 @@
         "namePlaceholder": "ör. Acme A.Ş.",
         "logoLink": "Siteden veya bağlantıdan logo",
         "noLogoFound": "Bu adreste logo bulunamadı",
-        "pickIllustration": "Veya bir illüstrasyon seçin",
         "showLess": "Daha az göster",
         "showAll": "Tümünü göster ({count})",
         "illustrationOption": "İllüstrasyon {number}",
         "delete": {
+            "section": "Çalışma alanını sil",
             "title": "Bu çalışma alanını sil",
-            "description": "Hesabınız ve diğer çalışma alanlarınız kalır.",
+            "consequence": "Coworker'ları, Brain'i ve makinesi kalıcı olarak silinir. Hesabınız ve diğer çalışma alanlarınız kalır.",
             "button": "Çalışma alanını sil",
-            "buttonShort": "Sil",
             "openBilling": "Faturalandırmayı aç",
             "blocked": {
                 "organization": "Bu çalışma alanını kuruluşunuz yönetiyor.",
@@ -41,9 +45,43 @@
     },
     "aiData": {
         "managed": "{organization} ayarladı",
+        "saved": "Kaydedildi",
+        "lock": {
+            "member": "Bu ayarları görebilirsiniz; onları bir yönetici değiştirir.",
+            "managed": "Modelleri ve çalışma alanlarının özelliklerini kuruluş seçer."
+        },
+        "machine": {
+            "title": "Makineniz",
+            "hint": "Coworker'larınızın dosyalarının, Brain'inin ve paylaşılan veritabanının tutulduğu yer.",
+            "where": "{city} · orada saat {time}"
+        },
+        "route": {
+            "title": "{brand} kredisi modelleri",
+            "hint": "{brand} kredisiyle ödenen yapay zekâ çağrıları yalnızca bu bölgedeki sağlayıcılardan geçer.",
+            "options": {
+                "global": {
+                    "title": "Dünyanın her yerinde",
+                    "summary": "Tüm sağlayıcılar, tüm modeller."
+                },
+                "eu": {
+                    "title": "Yalnızca Avrupa'da",
+                    "summary": "Avrupa Birliği sağlayıcıları."
+                },
+                "us": {
+                    "title": "Yalnızca ABD'de",
+                    "summary": "ABD sağlayıcıları."
+                }
+            },
+            "confirm": {
+                "title": "{region, select, eu {Avrupa'ya geçilsin mi? Değişecekler şunlar.} other {ABD'ye geçilsin mi? Değişecekler şunlar.}}",
+                "helpersOff": "Bu özellikler kapanır: Avrupa dışında sunulan bir modelden geçerler.",
+                "coworkersStop": "{count, plural, one {Bu coworker, ona başka bir model verene kadar durur:} other {Bu coworker'lar, onlara başka bir model verene kadar durur:}}",
+                "cta": "{region, select, eu {Avrupa'ya geç} other {ABD'ye geç}}"
+            },
+            "coworkerModel": "{name} ({model})"
+        },
         "region": {
             "title": "Bölge",
-            "hint": "{brand} kredisi yalnızca buradaki sağlayıcıları kullanır.",
             "options": {
                 "global": {
                     "label": "Her yer",

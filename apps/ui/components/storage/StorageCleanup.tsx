@@ -1,7 +1,7 @@
 'use client'
 
 import { largestStorageItems, type MachineStorage, type StorageItem, type StorageKind, type StoragePlace, type StorageTarget } from '@rerun/contracts'
-import { PANEL_CARD, PanelSection } from '@rerun/ui/primitives'
+import { PANEL_CARD, PanelList, PanelRow, PanelSection } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
@@ -22,43 +22,34 @@ const keyOf = (item: StorageItem, place: StoragePlace) => `${place.id}:${item.pa
 
 type FreeProps = { storage: MachineStorage; onFree: (target: StorageTarget) => void }
 
-// What can go right now without losing any work: the caches and the logs.
+// What can go right now without losing any work: the caches and the logs, a row each.
 export function FreeNow({ storage, onFree }: FreeProps) {
     const t = useTranslations('storage')
     const format = useStorageFormat()
     const freeable = storage.places.filter(place => place.clearable && place.bytes > 0).sort((a, b) => b.bytes - a.bytes)
     if (freeable.length === 0) return null
     return (
-        <PanelSection label={t('cleanup.freeNow', { size: format.bytes(freeable.reduce((sum, place) => sum + place.bytes, 0)) })}>
-            <div className="grid grid-cols-1 gap-2 @md:grid-cols-2 @2xl:grid-cols-3">
+        <PanelSection label={t('cleanup.freeLossless', { size: format.bytes(freeable.reduce((sum, place) => sum + place.bytes, 0)) })} description={t('cleanup.freeLosslessHint')}>
+            <PanelList>
                 {freeable.map(place => (
-                    <Suggestion key={place.id} place={place} onFree={onFree} />
+                    <PanelRow
+                        key={place.id}
+                        leading={<KindGlyph kind={place.kind} />}
+                        title={t(`kinds.${place.kind}`)}
+                        description={t(`cleanup.why.${place.kind === 'logs' ? 'logs' : 'caches'}`)}
+                        actions={
+                            <span className="flex items-center gap-3">
+                                <span className="flex flex-col items-end">
+                                    <span className="text-sm tabular-nums">{format.bytes(place.bytes)}</span>
+                                    <Grew bytes={place.grewBytes} className="max-sm:hidden" />
+                                </span>
+                                <ClearButton place={place} onFree={onFree} />
+                            </span>
+                        }
+                    />
                 ))}
-            </div>
+            </PanelList>
         </PanelSection>
-    )
-}
-
-function Suggestion({ place, onFree }: { place: StoragePlace; onFree: (target: StorageTarget) => void }) {
-    const t = useTranslations('storage')
-    const format = useStorageFormat()
-    return (
-        <div className={cn(PANEL_CARD, 'flex min-w-0 flex-col gap-3 p-4')}>
-            <div className="flex min-w-0 items-start gap-2.5">
-                <KindGlyph kind={place.kind} />
-                <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium">{t(`kinds.${place.kind}`)}</p>
-                    <p className="line-clamp-2 text-xs text-muted-foreground">{t(`cleanup.why.${place.kind === 'logs' ? 'logs' : 'caches'}`)}</p>
-                </div>
-            </div>
-            <div className="mt-auto flex items-center justify-between gap-2">
-                <span className="flex flex-col">
-                    <span className="text-sm font-medium tabular-nums">{format.bytes(place.bytes)}</span>
-                    <Grew bytes={place.grewBytes} />
-                </span>
-                <ClearButton place={place} onFree={onFree} />
-            </div>
-        </div>
     )
 }
 
@@ -83,9 +74,13 @@ export function LargestFiles({ storage, onFree }: FreeProps) {
             return next
         })
 
+    // Beside the title when there is room, under it on a phone, where the title would get squeezed.
+    const filters = (className: string) => <Segmented variant="compact" options={FILTERS.map(value => ({ value, label: t(`cleanup.filters.${value}`) }))} value={filter} onChange={setFilter} className={className} />
+
     return (
         <>
-            <PanelSection label={t('cleanup.largest')} aside={<Segmented variant="compact" options={FILTERS.map(value => ({ value, label: t(`cleanup.filters.${value}`) }))} value={filter} onChange={setFilter} className="max-w-full overflow-x-auto" />}>
+            <PanelSection label={t('cleanup.largest')} aside={filters('hidden @lg:inline-flex')}>
+                {filters('max-w-full overflow-x-auto @lg:hidden')}
                 <div className={cn(PANEL_CARD, 'divide-y divide-border/60 overflow-hidden')}>
                     {items.length === 0 ? (
                         <p className="px-3 py-3 text-sm text-muted-foreground">{t('empty')}</p>
@@ -99,7 +94,7 @@ export function LargestFiles({ storage, onFree }: FreeProps) {
                 </div>
             </PanelSection>
             {pickedItems.length > 0 && (
-                <div className="sticky bottom-0 -mx-4 -mb-4 flex flex-wrap items-center justify-between gap-2 border-t bg-background/95 px-4 py-3 backdrop-blur">
+                <div className="sticky bottom-0 -mx-4 -mb-8 flex flex-wrap items-center justify-between gap-2 border-t bg-background/95 px-4 py-3 backdrop-blur">
                     <span className="text-sm">{t('cleanup.picked', { count: pickedItems.length, size: format.bytes(pickedBytes) })}</span>
                     <div className="flex gap-2">
                         <Button size="sm" variant="ghost" onClick={() => setPicked(new Set())}>
