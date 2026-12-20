@@ -19,7 +19,7 @@ export function reportToMemberTool(ctx: RunContext): ToolSet {
                 title: z.string().min(1).max(REPORT_TITLE_MAX).describe('The title of the thread, a few words in their language, e.g. "Your invoices coworker keeps failing".'),
                 points: checkinPointsSchema
                     .optional()
-                    .describe('What they should know at a glance, one short plain sentence each, in their language, no markdown: shown as bullets under the title on the card at the top of their inbox. Usually one to three.'),
+                    .describe('What they should know at a glance, one short plain sentence each, in their language, no markdown: shown as bullets under the title on the card at the top of their inbox. Usually one to three. The title is yours to word for what you found: when it counts things, it counts these points.'),
             }),
             execute: async ({ member, about, title, points }) => {
                 if (!ctx.runId) return 'Nothing to report from here.'
