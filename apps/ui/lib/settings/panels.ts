@@ -47,6 +47,7 @@ const SETTINGS_PAGES = [
     'alerts',
     'audit_log',
     'profile',
+    'invite',
     'security',
     'emails',
     'preferences',
@@ -56,7 +57,7 @@ export type SettingsPage = (typeof SETTINGS_PAGES)[number]
 
 export type SettingsScope = 'workspace' | 'account'
 
-const ACCOUNT_PAGES: readonly SettingsPage[] = ['profile', 'security', 'emails', 'preferences']
+const ACCOUNT_PAGES: readonly SettingsPage[] = ['profile', 'invite', 'security', 'emails', 'preferences']
 
 export const settingsScopeOf = (page: SettingsPage): SettingsScope => (ACCOUNT_PAGES.includes(page) ? 'account' : 'workspace')
 

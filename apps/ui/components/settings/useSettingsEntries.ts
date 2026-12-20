@@ -6,7 +6,8 @@ import { useNeedsPlanToConnect } from '@/components/connections/NoPlanNotice'
 import type { SettingsEntry, SettingsGroup } from '@/components/settings/settings-entry'
 import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { useCan } from '@/hooks/useCan'
-import { AlertTriangle, BarChart3Icon, BellIcon, CreditCardIcon, KeyIcon, LockKeyholeIcon, MailIcon, ScrollTextIcon, ServerIcon, Settings2Icon, ShieldCheck, UserCogIcon, SunMoonIcon, UserRoundIcon, UsersIcon, WebhookIcon } from '@/lib/icons'
+import { useCanRefer } from '@/hooks/useCanRefer'
+import { AlertTriangle, BarChart3Icon, BellIcon, CreditCardIcon, KeyIcon, LockKeyholeIcon, MailIcon, ScrollTextIcon, ServerIcon, Settings2Icon, ShieldCheck, UserCogIcon, SunMoonIcon, UserPlus, UserRoundIcon, UsersIcon, WebhookIcon } from '@/lib/icons'
 import { settingsScopeOf, type SettingsPage } from '@/lib/settings/panels'
 import { useBillingStore } from '@/stores/billing.store'
 import { useSettingsStore } from '@/stores/settings.store'
@@ -15,7 +16,7 @@ import { BILLING_ENABLED, isWorkspaceApiEntitled } from '@rerun/cloud/billing'
 import { isWhiteLabel } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 
-type EntryText = 'general' | 'privacy' | 'members' | 'roles' | 'billing' | 'usage' | 'storage' | 'apiKeys' | 'webhooks' | 'auditLog' | 'profile' | 'security' | 'coworkerNotifications' | 'alerts' | 'emails' | 'preferences'
+type EntryText = 'general' | 'privacy' | 'members' | 'roles' | 'billing' | 'usage' | 'storage' | 'apiKeys' | 'webhooks' | 'auditLog' | 'profile' | 'invite' | 'security' | 'coworkerNotifications' | 'alerts' | 'emails' | 'preferences'
 
 type EntryExtra = Pick<SettingsEntry, 'disabledReason' | 'action' | 'wide'>
 
@@ -38,6 +39,7 @@ export function useSettingsEntries(): SettingsEntry[] {
     const openBilling = useBillingStore(s => s.openBilling)
     const closeSettings = useSettingsStore(s => s.setOpen)
     const whiteLabel = isWhiteLabel(useBrand())
+    const canRefer = useCanRefer()
 
     const noWorkspace = !workspace
     const managed = manager !== null
@@ -80,6 +82,8 @@ export function useSettingsEntries(): SettingsEntry[] {
 
     const accountEntries: (SettingsEntry | false)[] = [
         entry('profile', 'account', UserRoundIcon, 'profile', { wide: true }),
+        // The months come off the workspace's invoices: whoever manages its billing invites.
+        canRefer && entry('invite', 'account', UserPlus, 'invite', { disabledReason: adminOnly('billing') }),
         entry('security', 'account', ShieldCheck, 'security'),
         // The emails of the account are the same in every workspace, unlike the notifications. An
         // organization's clients get neither Rerun's news nor its billing notices.

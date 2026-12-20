@@ -26,8 +26,8 @@ import { PRICING_ICONS, switchableWorkspaces } from '@/components/layout/Workspa
 import { useIsMobile } from '@rerun/ui/primitives'
 import { useNeedsPlanToConnect } from '@/components/connections/NoPlanNotice'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import { BILLING_ENABLED, isLifetimePlan } from '@rerun/cloud/billing'
 import { useBrainProposalCount } from '@/hooks/useBrainProposalCount'
+import { useCanRefer } from '@/hooks/useCanRefer'
 import { useRerunCredit } from '@/hooks/useRerunCredit'
 import { useBrainStore } from '@/stores/brain.store'
 import { useMachineHealthStore } from '@/stores/machine-health.store'
@@ -58,6 +58,7 @@ export function WorkspaceSwitcher({ placement = 'corner', accountAtFoot = false 
     // Brain, AI providers and the Vault all live on the workspace's machine, and a workspace gets one
     // only once it is on a plan.
     const needsPlan = useNeedsPlanToConnect()
+    const canRefer = useCanRefer()
     const credit = useRerunCredit()
     const isMobile = useIsMobile()
     const [switching, setSwitching] = useState(false)
@@ -80,8 +81,6 @@ export function WorkspaceSwitcher({ placement = 'corner', accountAtFoot = false 
     const wordmark = whiteLabel && hasWordmark(brand) ? <BrandWordmark wordmark={brand.wordmark} name={brand.name} className="h-5 max-w-44" /> : null
 
     const listInPlace = isMobile && switching
-    // Refer a friend lives in the plan dialog, which only a paying Stripe subscriber gets.
-    const canRefer = !whiteLabel && !managed && BILLING_ENABLED && workspace.subscription_status === 'active' && !!workspace.stripe_customer_id && !isLifetimePlan(workspace)
     const showCredit = features.billing && !credit.none && (credit.budgetMicros > 0 || managed) && workspace.subscription_status !== 'past_due'
 
     const workspacesSection = <WorkspaceMenuWorkspaces managed={managed} onCreate={() => setCreateOpen(true)} />

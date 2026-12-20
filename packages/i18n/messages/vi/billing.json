@@ -24,24 +24,6 @@
             "creditUsage": "Mức dùng credit",
             "creditsLeft": "Còn {credits}"
         },
-        "referrals": {
-            "linkLabel": "Liên kết giới thiệu của bạn",
-            "copy": "Sao chép",
-            "copied": "Đã sao chép",
-            "capped": "Bạn đã nhận đủ {cap} tháng. Liên kết của bạn vẫn tặng bạn bè một tháng.",
-            "freeMonths": "Tháng miễn phí",
-            "monthsOf": "{earned}/{cap}",
-            "progressLabel": "Đã nhận {earned}/{cap} tháng miễn phí",
-            "friends": "Bạn bè",
-            "empty": "Bạn bè đăng ký qua liên kết của bạn sẽ hiện ở đây.",
-            "more": "+{count} nữa",
-            "status": {
-                "subscribed": "+1 tháng",
-                "trial": "Dùng thử",
-                "signed_up": "Đã đăng ký",
-                "canceled": "Đã hủy"
-            }
-        },
         "change": {
             "changeScheduledTitle": "Đã lên lịch thay đổi",
             "changeToSlots": "Đổi sang {count, plural, other {<n></n> slot {provider}}}",
@@ -963,10 +945,6 @@
                 "title": "Hóa đơn",
                 "description": "Mọi khoản trừ, sẵn sàng để tải xuống."
             },
-            "referral": {
-                "title": "Giới thiệu bạn bè",
-                "description": "Bạn bè trả phí cho Pro, cả hai cùng được tặng một tháng."
-            },
             "cancel": {
                 "title": "Hủy {brand} Pro",
                 "trialTitle": "Hủy dùng thử",
@@ -1410,5 +1388,45 @@
         "ending": "Kết thúc {date}",
         "pastDue": "Thanh toán bị từ chối",
         "manage": "Quản lý trên điện thoại của bạn."
+    },
+    "invite": {
+        "title": "Bạn bè đăng ký, cả hai được tặng một tháng",
+        "rule": "Khi bạn bè thanh toán tháng đầu qua liên kết của bạn, một tháng sẽ được trừ vào hóa đơn kế tiếp của họ và của bạn. Mời nhiều bạn: số tháng miễn phí sẽ cộng dồn.",
+        "postX": "Đăng lên X",
+        "linkedin": "Trên LinkedIn",
+        "email": "Qua email",
+        "copy": "Sao chép",
+        "copied": "Đã sao chép",
+        "copyLink": "Sao chép liên kết",
+        "tagMe": "+1 tháng cho bạn",
+        "tagFriend": "+1 tháng cho bạn bè",
+        "postText": "Các coworker AI của mình chạy trên {brand}. Đăng ký qua liên kết của mình, cả hai được tặng một tháng miễn phí.",
+        "mailSubject": "Tặng bạn một tháng {brand} miễn phí",
+        "mailBody": "Chào bạn,\n\nMình dùng {brand} cho các coworker AI của mình. Đăng ký qua liên kết của mình: khi bạn đăng ký gói, cả hai được tặng một tháng miễn phí.\n\n{link}",
+        "months": {
+            "title": "Đã nhận {count, plural, other {# tháng}} trên tối đa {cap}",
+            "none": "Tháng đầu tiên sẽ đến khi bạn bè thanh toán gói của họ.",
+            "earned": "Mỗi tháng nhận được sẽ được trừ vào một hóa đơn.",
+            "nextInvoice": "Mỗi tháng nhận được sẽ được trừ vào một hóa đơn. Hóa đơn kế tiếp ngày {date}: {amount}",
+            "capped": "Đã nhận đủ {cap} tháng. Liên kết của bạn vẫn tặng mỗi người bạn một tháng."
+        },
+        "friends": {
+            "title": "{count, plural, other {# người bạn đã đăng ký qua liên kết của bạn}}",
+            "emptyTitle": "Bạn bè của bạn",
+            "empty": "Chưa có ai. Bạn bè đăng ký qua liên kết của bạn sẽ hiện ở đây.",
+            "more": "+{count} người nữa",
+            "line": {
+                "subscribed": "Đã đăng ký gói ngày {date} · mỗi người một tháng miễn phí",
+                "trial": "Dùng thử đến {date} · nếu đăng ký gói, cả hai được một tháng",
+                "signed_up": "Đã tạo tài khoản ngày {date} · chưa bắt đầu dùng thử",
+                "canceled": "Đã rời đi ngày {date} · không đăng ký gói"
+            },
+            "badge": {
+                "subscribed": "+1 tháng",
+                "trial": "Dùng thử",
+                "signed_up": "Đã tạo tài khoản",
+                "canceled": "Đã rời đi"
+            }
+        }
     }
 }

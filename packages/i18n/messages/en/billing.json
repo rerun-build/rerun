@@ -2,8 +2,6 @@
     "_context": {
         "store.billedBy": "A plan bought in the mobile app. Keep \"App Store\" and \"Google Play\" as they are.",
         "store.manage": "Under the Billing title of a plan bought in the mobile app: it is changed and cancelled in the phone's store.",
-        "plan.referrals.status.subscribed": "Badge on a referred friend who paid: both accounts got one free month.",
-        "plan.referrals.monthsOf": "{earned} free months earned out of the {cap} maximum, like \"2 of 12\".",
         "trialOffer.limitsDuringTrial": "{agents} is how many coworkers can run during the trial, {credits} the credit it comes with.",
         "trialOffer.chargeLine": "{price} is the monthly plan price like \"$49\", {date} a short date.",
         "trialOffer.cardlessLine": "{price} is the monthly plan price like \"$49\", {date} a short date.",
@@ -117,7 +115,20 @@
         "tiles.home.credits.left": "Big figure of the credits tile: <n> wraps the number shown big, {countText} is that number already formatted.",
         "tiles.home.credits.monthOf": "Credits left of the monthly allowance, like \"740 of the month's 2,000\".",
         "tiles.home.credits.resets": "When the monthly allowance is refilled. {total} is the monthly credit count, {date} a date.",
-        "tiles.home.apps.notOn": "A paid app with no slot bought."
+        "tiles.home.apps.notOn": "A paid app with no slot bought.",
+        "invite.title": "Headline of the Invite a friend page, white on a coloured band.",
+        "invite.rule": "Under the headline: what a referral gives. The month comes off the next invoice of each side once the friend pays their first month.",
+        "invite.linkedin": "Button sharing the link on LinkedIn, beside \"Post on X\" and \"By email\".",
+        "invite.tagMe": "Small tag beside the person's avatar, next to the Chief of Staff.",
+        "invite.tagFriend": "Small tag beside an add-person icon, next to the Chief of Staff.",
+        "invite.months.title": "\"1 month earned of 12\": {cap} is the most months one can earn.",
+        "invite.months.nextInvoice": "{date} is a short date (\"Jan 2\"), {amount} a price (\"$27\").",
+        "invite.friends.line.subscribed": "{date} is a short date (\"Nov 12\"). Status line of a friend who paid.",
+        "invite.friends.line.trial": "{date} is a short date: the end of the friend's trial.",
+        "invite.friends.line.signed_up": "{date} is a short date: when the friend signed up.",
+        "invite.friends.line.canceled": "{date} is a short date: when the friend's trial ended without paying.",
+        "invite.postText": "Text of a post on X, followed by the referral link.",
+        "invite.mailBody": "Body of an email the person sends to a friend; {link} is the referral link."
     },
     "credits": "{count, plural, one {# credit} other {# credits}}",
     "plan": {
@@ -143,24 +154,6 @@
             "viewAll": "View all",
             "creditUsage": "Credit usage",
             "creditsLeft": "{credits} left"
-        },
-        "referrals": {
-            "linkLabel": "Your referral link",
-            "copy": "Copy",
-            "copied": "Copied",
-            "capped": "All {cap} months earned. Your link still gives friends a month.",
-            "freeMonths": "Free months",
-            "monthsOf": "{earned} of {cap}",
-            "progressLabel": "{earned} of {cap} free months earned",
-            "friends": "Friends",
-            "empty": "Friends who sign up with your link show up here.",
-            "more": "+{count} more",
-            "status": {
-                "subscribed": "+1 month",
-                "trial": "Trial",
-                "signed_up": "Signed up",
-                "canceled": "Canceled"
-            }
         },
         "change": {
             "changeScheduledTitle": "Change scheduled",
@@ -1083,10 +1076,6 @@
                 "title": "Invoices",
                 "description": "Every charge, ready to download."
             },
-            "referral": {
-                "title": "Refer a friend",
-                "description": "A friend pays for Pro, you both get a month free."
-            },
             "cancel": {
                 "title": "Cancel {brand} Pro",
                 "trialTitle": "Cancel trial",
@@ -1530,5 +1519,45 @@
         "ending": "Ends {date}",
         "pastDue": "Payment declined",
         "manage": "Manage it on your phone."
+    },
+    "invite": {
+        "title": "A friend subscribes, you each get a month",
+        "rule": "When a friend pays their first month with your link, a month comes off their next invoice and off yours. Invite several friends: your free months add up.",
+        "postX": "Post on X",
+        "linkedin": "On LinkedIn",
+        "email": "By email",
+        "copy": "Copy",
+        "copied": "Copied",
+        "copyLink": "Copy the link",
+        "tagMe": "+1 month for you",
+        "tagFriend": "+1 month for your friend",
+        "postText": "My AI coworkers run on {brand}. Subscribe with my link and we each get a free month.",
+        "mailSubject": "A free month of {brand}",
+        "mailBody": "Hi,\n\nI use {brand} for my AI coworkers. Sign up with my link: when you subscribe, we each get a month free.\n\n{link}",
+        "months": {
+            "title": "{count, plural, one {# month earned} other {# months earned}} of {cap}",
+            "none": "Your first month comes when a friend pays for their plan.",
+            "earned": "Each month earned comes off an invoice.",
+            "nextInvoice": "Each month earned comes off an invoice. Next invoice on {date}: {amount}",
+            "capped": "All {cap} months earned. Your link still gives each friend a month."
+        },
+        "friends": {
+            "title": "{count, plural, one {# friend signed up with your link} other {# friends signed up with your link}}",
+            "emptyTitle": "Your friends",
+            "empty": "Nobody yet. Friends who sign up with your link show up here.",
+            "more": "+{count} more",
+            "line": {
+                "subscribed": "Subscribed on {date} · a free month for each of you",
+                "trial": "On trial until {date} · if they subscribe, you each get a month",
+                "signed_up": "Signed up on {date} · has not started a trial yet",
+                "canceled": "Left on {date} · without subscribing"
+            },
+            "badge": {
+                "subscribed": "+1 month",
+                "trial": "On trial",
+                "signed_up": "Signed up",
+                "canceled": "Left"
+            }
+        }
     }
 }

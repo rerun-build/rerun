@@ -219,7 +219,7 @@ describe('a managed workspace out of credit', () => {
 
 describe('the billing dialog of a managed workspace', () => {
     it('is its credit and nothing to buy, whatever opened it', async () => {
-        for (const highlight of [undefined, 'credit_pack', 'referrals'] as const) {
+        for (const highlight of [undefined, 'credit_pack', 'storage_pack'] as const) {
             await act(async () => useBillingStore.getState().openBilling(highlight, 'manual'))
             const text = await draw(createElement(BillingDialog))
             expect(text).toContain('Provided by Nordlys')
@@ -248,7 +248,7 @@ describe('the billing dialog of a managed workspace', () => {
     it('drops what it highlights once Billing is left', async () => {
         mocks.workspace = OWN
         useSettingsStore.setState({ open: true, page: 'billing' })
-        useBillingStore.getState().openBilling('referrals', 'email_link')
+        useBillingStore.getState().openBilling('storage_pack', 'email_link')
         useBillingStore.getState().handOff()
         await draw(createElement(BillingPage), RERUN_BRAND)
         await act(async () => useSettingsStore.getState().setPage('general'))

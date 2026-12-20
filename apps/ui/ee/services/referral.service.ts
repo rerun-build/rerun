@@ -1,6 +1,6 @@
 import type { Database } from '@/app/api/database.types'
 import { resolveMemberIdentities } from '@/app/api/_services/members.service'
-import { REFERRAL_FRIENDS_SHOWN, REFERRAL_MILESTONES, REFERRAL_MONTHS_CAP, REFERRAL_STATUS_ORDER, referralLink, referralStatus, type ReferralOverview } from '@/ee/lib/billing/referral'
+import { REFERRAL_FRIENDS_SHOWN, REFERRAL_MILESTONES, REFERRAL_MONTHS_CAP, REFERRAL_STATUS_ORDER, referralLink, referralStatus, referralStepDate, type ReferralOverview } from '@/ee/lib/billing/referral'
 import { baseItemCents, idOf, intervalOfItems, stripe } from '@/ee/lib/billing/stripe'
 import { paidPlanInvoiceWorkspace } from '@/ee/services/billing'
 import { ensureReferralCode } from '@/ee/services/referral-attach.service'
@@ -47,7 +47,7 @@ export async function getReferralOverview(workspaceId: number, user: Pick<User, 
     const [code, origin, referrals] = await Promise.all([
         ensureReferralCode(workspaceId, user),
         getAppOrigin(),
-        selectMany(supabase, 'referrals', ['id', 'referee_user_id', 'referee_workspace_id', 'rewarded_at', 'referrer_credit_cents'] as const, { referrer_workspace_id: workspaceId }, { column: 'created_at', ascending: false }),
+        selectMany(supabase, 'referrals', ['id', 'referee_user_id', 'referee_workspace_id', 'rewarded_at', 'referrer_credit_cents', 'created_at'] as const, { referrer_workspace_id: workspaceId }, { column: 'created_at', ascending: false }),
     ])
     if (referrals.error) throw referrals.error
     const rows = referrals.data ?? []
@@ -55,7 +55,11 @@ export async function getReferralOverview(workspaceId: number, user: Pick<User, 
     const workspaces = rows.length ? await selectMany(supabase, 'workspaces', ['id', 'subscription_status', 'trial_ends_at'] as const, { id: rows.map(row => row.referee_workspace_id) }) : { data: [] }
     const workspaceById = new Map((workspaces.data ?? []).map(workspace => [workspace.id, workspace]))
     const ranked = rows
-        .map(row => ({ row, status: referralStatus(row.rewarded_at, workspaceById.get(row.referee_workspace_id) ?? null) }))
+        .map(row => {
+            const workspace = workspaceById.get(row.referee_workspace_id) ?? null
+            const status = referralStatus(row.rewarded_at, workspace)
+            return { row, status, since: referralStepDate(status, row.rewarded_at, row.created_at, workspace) }
+        })
         .sort((a, b) => REFERRAL_STATUS_ORDER[a.status] - REFERRAL_STATUS_ORDER[b.status])
     const shown = ranked.slice(0, REFERRAL_FRIENDS_SHOWN)
     const identities = await resolveMemberIdentities(supabase, shown.map(({ row }) => row.referee_user_id))
@@ -64,11 +68,12 @@ export async function getReferralOverview(workspaceId: number, user: Pick<User, 
         link: referralLink(origin, code),
         monthsEarned: Math.min(REFERRAL_MONTHS_CAP, rows.filter(row => (row.referrer_credit_cents ?? 0) > 0).length),
         cap: REFERRAL_MONTHS_CAP,
-        friends: shown.map(({ row, status }) => ({
+        friends: shown.map(({ row, status, since }) => ({
             id: row.id,
             name: identities.get(row.referee_user_id)?.name ?? null,
             email: identities.get(row.referee_user_id)?.email ?? null,
             status,
+            since,
         })),
         moreFriends: ranked.length - shown.length,
     }

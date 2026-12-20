@@ -24,24 +24,6 @@
             "creditUsage": "크레딧 사용량",
             "creditsLeft": "{credits} 남음"
         },
-        "referrals": {
-            "linkLabel": "내 추천 링크",
-            "copy": "복사",
-            "copied": "복사됨",
-            "capped": "최대 {cap}개월을 모두 받았어요. 친구는 여전히 내 링크로 한 달 무료예요.",
-            "freeMonths": "무료 개월 수",
-            "monthsOf": "{earned} / {cap}",
-            "progressLabel": "무료 {cap}개월 중 {earned}개월 받음",
-            "friends": "친구",
-            "empty": "내 링크로 가입한 친구가 여기에 표시돼요.",
-            "more": "+{count}명 더",
-            "status": {
-                "subscribed": "+1개월",
-                "trial": "체험 중",
-                "signed_up": "가입함",
-                "canceled": "취소됨"
-            }
-        },
         "change": {
             "changeScheduledTitle": "변경 예약됨",
             "changeToSlots": "{count, plural, other {{provider} 슬롯 <n></n>개로 변경}}",
@@ -963,10 +945,6 @@
                 "title": "청구서",
                 "description": "모든 결제 내역을 다운로드할 수 있어요."
             },
-            "referral": {
-                "title": "친구 추천",
-                "description": "친구가 Pro를 결제하면 둘 다 한 달 무료예요."
-            },
             "cancel": {
                 "title": "{brand} Pro 취소",
                 "trialTitle": "체험 취소",
@@ -1410,5 +1388,45 @@
         "ending": "{date}에 종료",
         "pastDue": "결제가 거절됐어요",
         "manage": "휴대폰에서 관리하세요."
+    },
+    "invite": {
+        "title": "친구가 구독하면 서로 한 달씩 받아요",
+        "rule": "친구가 내 링크로 첫 달을 결제하면, 친구와 내 다음 청구서에서 한 달 요금이 빠져요. 여러 친구를 초대하면 무료 개월 수가 쌓여요.",
+        "postX": "X에 게시",
+        "linkedin": "LinkedIn에 공유",
+        "email": "이메일로 보내기",
+        "copy": "복사",
+        "copied": "복사됨",
+        "copyLink": "링크 복사",
+        "tagMe": "나에게 1개월",
+        "tagFriend": "친구에게 1개월",
+        "postText": "제 AI 동료는 {brand}에서 일해요. 제 링크로 구독하면 서로 한 달 무료예요.",
+        "mailSubject": "{brand} 한 달 무료",
+        "mailBody": "안녕하세요,\n\n저는 AI 동료를 위해 {brand}를 쓰고 있어요. 제 링크로 가입해서 구독하면 서로 한 달 무료예요.\n\n{link}",
+        "months": {
+            "title": "최대 {cap}개월 중 {count, plural, other {#개월}} 받음",
+            "none": "친구가 플랜을 결제하면 첫 달을 받아요.",
+            "earned": "받은 개월 수만큼 청구서에서 빠져요.",
+            "nextInvoice": "받은 개월 수만큼 청구서에서 빠져요. 다음 청구일 {date}: {amount}",
+            "capped": "{cap}개월을 모두 받았어요. 내 링크로는 계속 친구에게 한 달이 주어져요."
+        },
+        "friends": {
+            "title": "{count, plural, other {내 링크로 가입한 친구 #명}}",
+            "emptyTitle": "내 친구",
+            "empty": "아직 없어요. 내 링크로 가입한 친구가 여기에 표시돼요.",
+            "more": "외 {count}명",
+            "line": {
+                "subscribed": "{date} 구독 · 서로 한 달 무료",
+                "trial": "{date}까지 체험 중 · 구독하면 서로 한 달씩",
+                "signed_up": "{date} 가입 · 아직 체험 전",
+                "canceled": "{date} 이탈 · 구독 안 함"
+            },
+            "badge": {
+                "subscribed": "+1개월",
+                "trial": "체험 중",
+                "signed_up": "가입함",
+                "canceled": "이탈"
+            }
+        }
     }
 }

@@ -369,6 +369,10 @@
                 "label": "Profil",
                 "description": "Yılınız, kartınız, fotoğrafınız ve giriş yönteminiz."
             },
+            "invite": {
+                "label": "Arkadaşınızı davet edin",
+                "description": "Bağlantınızla abone olan her arkadaş için size ve arkadaşınıza ücretsiz bir ay."
+            },
             "security": {
                 "label": "Güvenlik",
                 "description": "İki adımlı doğrulama, geçiş anahtarları ve bağlı cihazlar."

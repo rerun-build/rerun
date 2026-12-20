@@ -8,15 +8,18 @@ type BillingState = ReturnType<typeof import('@/stores/billing.store').useBillin
 const state = vi.hoisted(() => ({
     params: new URLSearchParams(),
     session: { workspace: { id: 1, organization_id: null as string | null } as object | null, loading: false },
+    canRefer: true,
 }))
 
 vi.mock('next/navigation', () => ({ useSearchParams: () => state.params }))
 vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => state.session }))
 vi.mock('@/app/api/_actions/apps.actions', () => ({ settleSlotsCheckoutAction: vi.fn() }))
 vi.mock('@rerun/cloud/apps.client', () => ({ usePaidAppsStore: { getState: () => ({ openApp: vi.fn() }) } }))
+vi.mock('@/hooks/useCanRefer', () => ({ useCanRefer: () => state.canRefer }))
 
 const { useBillingLinks } = await import('./useBillingLinks')
 const { useBillingStore } = await import('@/stores/billing.store')
+const { useSettingsStore } = await import('@/stores/settings.store')
 
 const settle = vi.fn(() => Promise.resolve())
 const machineCheckout = { param: 'machine_session', settle }
@@ -41,6 +44,8 @@ async function workspaceUpdatedByRealtime() {
 beforeEach(() => {
     ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
     state.session = { workspace: { id: 1, organization_id: null }, loading: false }
+    state.canRefer = true
+    useSettingsStore.setState({ open: false, page: null })
     settle.mockClear()
     openBilling = vi.fn<BillingState['openBilling']>()
     useBillingStore.setState({ openBilling })
@@ -98,11 +103,21 @@ describe('a link of an email that opens billing', () => {
         expect(openBilling).toHaveBeenCalledTimes(2)
     })
 
-    it('opens Refer a friend from the referral email', async () => {
+    it('opens Invite a friend from the referral email', async () => {
         state.params = new URLSearchParams('billing=referrals')
         render()
         await workspaceUpdatedByRealtime()
-        expect(openBilling).toHaveBeenCalledExactlyOnceWith('referrals', 'email_link')
+        expect(useSettingsStore.getState().page).toBe('invite')
+        expect(openBilling).not.toHaveBeenCalled()
+    })
+
+    it('opens billing from the referral email once the workspace can no longer refer', async () => {
+        state.canRefer = false
+        state.params = new URLSearchParams('billing=referrals')
+        render()
+        await workspaceUpdatedByRealtime()
+        expect(useSettingsStore.getState().page).toBeNull()
+        expect(openBilling).toHaveBeenCalledExactlyOnceWith(undefined, 'email_link')
     })
 
     it('opens nothing in a workspace an organization runs', async () => {

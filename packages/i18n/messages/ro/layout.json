@@ -369,6 +369,10 @@
                 "label": "Profil",
                 "description": "Anul dvs., cardul, fotografia și modul de conectare."
             },
+            "invite": {
+                "label": "Invitați un prieten",
+                "description": "O lună gratuită pentru dvs. și fiecare prieten care se abonează cu linkul dvs."
+            },
             "security": {
                 "label": "Securitate",
                 "description": "Verificare în doi pași, chei de acces și dispozitive conectate."

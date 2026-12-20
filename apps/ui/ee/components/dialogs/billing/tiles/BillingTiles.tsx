@@ -9,7 +9,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { isChargedInvoice } from '@/ee/lib/billing/invoice-items'
 import type { SubscriptionState } from '@/ee/services/billing'
 import { APP_SLUGS } from '@/lib/apps/types'
-import { BarChart3, Building2, CoinsIcon, CreditCardIcon, FileTextIcon, Grid2x2Icon, ServerIcon, TriangleAlertIcon, UserPlus } from '@/lib/icons'
+import { BarChart3, Building2, CoinsIcon, CreditCardIcon, FileTextIcon, Grid2x2Icon, ServerIcon, TriangleAlertIcon } from '@/lib/icons'
 import { useSession } from '@/supabase/session/SessionProvider'
 
 import type { CancelFlowHeader } from '../../cancel-subscription/CancelFlow'
@@ -23,7 +23,7 @@ import { AppsPanel } from './AppsPanel'
 import { CancelFlowPanel, CancelPanel } from './CancelPanels'
 import { CreditsPanel, UsagePanel } from './CreditsPanels'
 import { Home } from './Home'
-import { BusinessPanel, CardPanel, InvoicesPanel, PaymentPanel, ReferralPanel } from './PaymentPanels'
+import { BusinessPanel, CardPanel, InvoicesPanel, PaymentPanel } from './PaymentPanels'
 import { MachinePanel } from './MachinePanel'
 import { PlanPanel } from './PlanPanel'
 import { TilesFrame, type TilesHeader } from './TilesFrame'
@@ -71,8 +71,6 @@ export function usePageHeader(view: Exclude<View, 'home' | 'cancelFlow'>, state:
             return { icon: Building2, title: t('business.title'), description: t('business.description'), backLabel: t('payment.title') }
         case 'invoices':
             return { icon: FileTextIcon, title: t('invoices.title'), description: t('invoices.description'), backLabel: billing }
-        case 'referral':
-            return { icon: UserPlus, title: t('referral.title'), description: t('referral.description'), backLabel: billing }
         case 'cancel':
             return { icon: TriangleAlertIcon, title: trial ? t('cancel.trialTitle') : t('cancel.title'), description: t('cancel.description'), backLabel: billing }
     }
@@ -187,8 +185,6 @@ export function BillingTiles({ state, initialView = 'home', onChanged }: { state
         <BusinessPanel {...props} />
     ) : view === 'invoices' ? (
         <InvoicesPanel {...props} />
-    ) : view === 'referral' ? (
-        <ReferralPanel {...props} />
     ) : view === 'cancel' ? (
         <CancelPanel {...props} />
     ) : view === 'cancelFlow' ? (

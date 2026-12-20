@@ -14,6 +14,10 @@ export function BillingPage() {
     return null
 }
 
+export function InvitePage() {
+    return null
+}
+
 export function PostPaymentDialog(_props: { open: boolean; onOpenChange: (open: boolean) => void }) {
     return null
 }

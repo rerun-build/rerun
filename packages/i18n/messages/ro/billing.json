@@ -24,24 +24,6 @@
             "creditUsage": "Consum de credite",
             "creditsLeft": "{credits} rămase"
         },
-        "referrals": {
-            "linkLabel": "Linkul dvs. de recomandare",
-            "copy": "Copiați",
-            "copied": "Copiat",
-            "capped": "Ați obținut toate cele {cap} luni. Linkul tot le oferă prietenilor o lună.",
-            "freeMonths": "Luni gratuite",
-            "monthsOf": "{earned} din {cap}",
-            "progressLabel": "{earned} din {cap} luni gratuite obținute",
-            "friends": "Prieteni",
-            "empty": "Prietenii care se înscriu cu linkul dvs. apar aici.",
-            "more": "+{count}",
-            "status": {
-                "subscribed": "+1 lună",
-                "trial": "Probă",
-                "signed_up": "Înscris",
-                "canceled": "Anulat"
-            }
-        },
         "change": {
             "changeScheduledTitle": "Modificare programată",
             "changeToSlots": "Treceți la {count, plural, one {<n></n> loc {provider}} few {<n></n> locuri {provider}} other {<n></n> de locuri {provider}}}",
@@ -963,10 +945,6 @@
                 "title": "Facturi",
                 "description": "Fiecare plată, gata de descărcat."
             },
-            "referral": {
-                "title": "Recomandați unui prieten",
-                "description": "Un prieten plătește Pro, primiți amândoi o lună gratuită."
-            },
             "cancel": {
                 "title": "Anulați {brand} Pro",
                 "trialTitle": "Anulați proba",
@@ -1410,5 +1388,45 @@
         "ending": "Se încheie la {date}",
         "pastDue": "Plată respinsă",
         "manage": "Gestionați-l de pe telefon."
+    },
+    "invite": {
+        "title": "Un prieten se abonează, primiți fiecare câte o lună",
+        "rule": "Când un prieten își plătește prima lună cu linkul dumneavoastră, o lună se scade din următoarea factură a lui și din a dumneavoastră. Invitați mai mulți prieteni: lunile gratuite se adună.",
+        "postX": "Postați pe X",
+        "linkedin": "Pe LinkedIn",
+        "email": "Prin e-mail",
+        "copy": "Copiați",
+        "copied": "Copiat",
+        "copyLink": "Copiați linkul",
+        "tagMe": "+1 lună pentru dumneavoastră",
+        "tagFriend": "+1 lună pentru prieten",
+        "postText": "Coworkerii mei AI lucrează pe {brand}. Abonați-vă cu linkul meu și primim fiecare o lună gratuită.",
+        "mailSubject": "O lună gratuită de {brand}",
+        "mailBody": "Bună,\n\nFolosesc {brand} pentru coworkerii mei AI. Înscrieți-vă cu linkul meu: când vă abonați, primim fiecare o lună gratuită.\n\n{link}",
+        "months": {
+            "title": "{count, plural, one {# lună câștigată} few {# luni câștigate} other {# de luni câștigate}} din {cap}",
+            "none": "Prima lună vine când un prieten plătește planul.",
+            "earned": "Fiecare lună câștigată se scade dintr-o factură.",
+            "nextInvoice": "Fiecare lună câștigată se scade dintr-o factură. Următoarea factură pe {date}: {amount}",
+            "capped": "Toate cele {cap} luni sunt câștigate. Linkul încă oferă o lună fiecărui prieten."
+        },
+        "friends": {
+            "title": "{count, plural, one {# prieten s-a înscris cu linkul dumneavoastră} few {# prieteni s-au înscris cu linkul dumneavoastră} other {# de prieteni s-au înscris cu linkul dumneavoastră}}",
+            "emptyTitle": "Prietenii dumneavoastră",
+            "empty": "Nimeni încă. Prietenii care se înscriu cu linkul dumneavoastră apar aici.",
+            "more": "+{count} în plus",
+            "line": {
+                "subscribed": "Abonat pe {date} · o lună gratuită pentru fiecare",
+                "trial": "În probă până pe {date} · dacă se abonează, primiți fiecare o lună",
+                "signed_up": "Înscris pe {date} · nu a început încă proba",
+                "canceled": "Plecat pe {date} · fără abonare"
+            },
+            "badge": {
+                "subscribed": "+1 lună",
+                "trial": "În probă",
+                "signed_up": "Înscris",
+                "canceled": "Plecat"
+            }
+        }
     }
 }

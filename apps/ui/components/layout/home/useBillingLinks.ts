@@ -1,12 +1,14 @@
 'use client'
 
 import { settleSlotsCheckoutAction } from '@/app/api/_actions/apps.actions'
+import { useCanRefer } from '@/hooks/useCanRefer'
 import { PAID_APP_PARAM, SLOTS_CHECKOUT_PARAM, isAppSlug } from '@/lib/apps/types'
 import { clearSearchParams } from '@/lib/clear-search-params'
 import { BILLING_PARAM, billingLinkOf } from '@/lib/deep-links/billing-link'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { useBillingStore } from '@/stores/billing.store'
 import { hasPendingStart, useOnboardingStore } from '@/stores/onboarding.store'
+import { useSettingsStore } from '@/stores/settings.store'
 import { useTemplateFlowStore } from '@/stores/template-flow.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { usePaidAppsStore } from '@rerun/cloud/apps.client'
@@ -20,6 +22,7 @@ export type MachineCheckout = { param: string; settle: (sessionId: string) => Pr
 export function useBillingLinks(machineCheckout: MachineCheckout) {
     const searchParams = useSearchParams()
     const { workspace, loading } = useSession()
+    const canRefer = useCanRefer()
     const [postPaymentOpen, setPostPaymentOpen] = useState(false)
 
     // Back from Stripe with a coworker draft waiting (onboarding): offer to start it.
@@ -44,7 +47,8 @@ export function useBillingLinks(machineCheckout: MachineCheckout) {
     // Back from the Checkout of a lifetime workspace's first machine size, the size is settled first,
     // without waiting for the webhook, and billing opens on it.
     // The email about a disk filling up links to `billing=storage`, which opens on the storage.
-    // The referral email links to `billing=referrals`, which opens on Refer a friend.
+    // The referral email links to `billing=referrals`, which opens Invite a friend in My account, or
+    // billing when the workspace can no longer refer (its plan lapsed): that page is not there then.
     // Handled once: the settle rewrites the workspace row, realtime hands a new `workspace` while the
     // router may still read the URL this effect already cleaned, and each re-run settled and reopened billing (RER-1096).
     const handledBillingLink = useRef<string | null>(null)
@@ -61,9 +65,10 @@ export function useBillingLinks(machineCheckout: MachineCheckout) {
         handledBillingLink.current = key
         clearSearchParams(BILLING_PARAM, machineCheckout.param)
         if (isManagedWorkspace(workspace)) return
-        if (!machineSession) return useBillingStore.getState().openBilling(link === 'storage' ? 'storage_pack' : link === 'referrals' ? 'referrals' : undefined, 'email_link')
+        if (link === 'referrals' && canRefer) return useSettingsStore.getState().openSettings('invite')
+        if (!machineSession) return useBillingStore.getState().openBilling(link === 'storage' ? 'storage_pack' : undefined, 'email_link')
         void machineCheckout.settle(machineSession).finally(() => useBillingStore.getState().openBilling('machine', 'machine_checkout'))
-    }, [searchParams, loading, workspace, machineCheckout])
+    }, [searchParams, loading, workspace, machineCheckout, canRefer])
 
     // A trial given up from a template's page: nothing was committed, and the parked template has
     // nothing left to bring it back. Its page reopens where it was left and the entry is unparked,

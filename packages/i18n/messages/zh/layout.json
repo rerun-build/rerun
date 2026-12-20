@@ -369,6 +369,10 @@
                 "label": "个人资料",
                 "description": "您的一年、卡片、照片和登录方式。"
             },
+            "invite": {
+                "label": "邀请好友",
+                "description": "您和每位通过您的链接订阅的好友，都可获得一个月免费。"
+            },
             "security": {
                 "label": "安全",
                 "description": "两步验证、通行密钥和已连接的设备。"

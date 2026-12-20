@@ -21,7 +21,7 @@ import { accountLabel } from '@/lib/auth/placeholder-email'
 import { readProfile } from '@/lib/auth/user-profile'
 import { useBillingStore } from '@/stores/billing.store'
 import { useSettingsStore } from '@/stores/settings.store'
-import { BillingPage } from '@rerun/cloud/billing.client'
+import { BillingPage, InvitePage } from '@rerun/cloud/billing.client'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useIsMobile } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
@@ -119,6 +119,8 @@ function SettingsPageContent({ page, workspaceName, fallbackIconUrl, onClose }: 
             return <AuditLogPage workspaceName={workspaceName} />
         case 'profile':
             return <AccountProfilePage />
+        case 'invite':
+            return <InvitePage />
         case 'security':
             return <SecurityTab />
         case 'coworker_notifications':

@@ -369,6 +369,10 @@
                 "label": "Hồ sơ",
                 "description": "Năm của bạn, thẻ, ảnh và cách bạn đăng nhập."
             },
+            "invite": {
+                "label": "Mời bạn bè",
+                "description": "Một tháng miễn phí cho bạn và cho mỗi người bạn đăng ký qua liên kết của bạn."
+            },
             "security": {
                 "label": "Bảo mật",
                 "description": "Xác minh hai bước, passkey và thiết bị đã kết nối."

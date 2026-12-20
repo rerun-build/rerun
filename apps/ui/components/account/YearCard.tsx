@@ -155,7 +155,7 @@ async function cardPicture(card: HTMLElement | null): Promise<Blob> {
 
 // The card of the year, ready to post, with what posts it beside it: nothing to open, nothing to come
 // back from. Where the workspace can refer a friend, every share carries the person's referral link,
-// and the count of who signed up with it opens Refer a friend.
+// and the count of who signed up with it opens Invite a friend.
 export function YearCard({ person, year, label, topPercent, referral, onReferrals }: { person: CardPerson; year: AccountYear; label: number; topPercent: number | null; referral: ReferralView | null; onReferrals: () => void }) {
     const t = useTranslations('account.overview.share')
     const card = useRef<HTMLElement>(null)

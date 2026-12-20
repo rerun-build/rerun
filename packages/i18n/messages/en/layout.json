@@ -430,6 +430,10 @@
                 "label": "Profile",
                 "description": "Your year, your card, your photo and how you sign in."
             },
+            "invite": {
+                "label": "Invite a friend",
+                "description": "A free month for you and for every friend who subscribes with your link."
+            },
             "security": {
                 "label": "Security",
                 "description": "Two-step verification, passkeys and connected devices."

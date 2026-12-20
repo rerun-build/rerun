@@ -15,7 +15,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { useActionRead } from '@/hooks/useActionRead'
 import type { AccountCrewMember, AccountYearView } from '@/lib/account/year'
 import { CameraIcon, PencilIcon } from '@/lib/icons'
-import { useBillingStore } from '@/stores/billing.store'
+import { useSettingsStore } from '@/stores/settings.store'
 import { useRewindStore } from '@/stores/rewind.store'
 
 const STAGGER = 0.05
@@ -96,7 +96,7 @@ export function ProfileOverview({ person, email, memberSince, onEdit }: { person
     const t = useTranslations('account.overview')
     const { data, loading } = useActionRead('account-year', readYear)
     const rewindYear = useRewindStore(s => s.year)
-    const openBilling = useBillingStore(s => s.openBilling)
+    const openSettings = useSettingsStore(s => s.openSettings)
     const year = data?.year ?? null
     const label = rewindYear?.year ?? new Date().getFullYear()
 
@@ -112,7 +112,7 @@ export function ProfileOverview({ person, email, memberSince, onEdit }: { person
             {year && (
                 <>
                     <Rise index={1}>
-                        <YearCard person={person} year={year} label={label} topPercent={rewindYear?.topPercent ?? null} referral={data?.referral ?? null} onReferrals={() => openBilling('referrals', 'profile')} />
+                        <YearCard person={person} year={year} label={label} topPercent={rewindYear?.topPercent ?? null} referral={data?.referral ?? null} onReferrals={() => openSettings('invite')} />
                     </Rise>
                     <Rise index={2}>
                         <BlockTitle

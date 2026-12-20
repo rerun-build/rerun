@@ -369,6 +369,10 @@
                 "label": "Profilo",
                 "description": "Il tuo anno, la tua card, la tua foto e come accedi."
             },
+            "invite": {
+                "label": "Invita un amico",
+                "description": "Un mese gratis per te e per ogni amico che si abbona con il tuo link."
+            },
             "security": {
                 "label": "Sicurezza",
                 "description": "Verifica in due passaggi, passkey e dispositivi connessi."

@@ -24,24 +24,6 @@
             "creditUsage": "Uso de créditos",
             "creditsLeft": "Quedan {credits}"
         },
-        "referrals": {
-            "linkLabel": "Tu enlace de invitación",
-            "copy": "Copiar",
-            "copied": "Copiado",
-            "capped": "Ganaste los {cap} meses. Tu enlace sigue regalando un mes a tus amigos.",
-            "freeMonths": "Meses gratis",
-            "monthsOf": "{earned} de {cap}",
-            "progressLabel": "{earned} de {cap} meses gratis ganados",
-            "friends": "Amigos",
-            "empty": "Aquí aparecen los amigos que se registran con tu enlace.",
-            "more": "+{count} más",
-            "status": {
-                "subscribed": "+1 mes",
-                "trial": "Prueba",
-                "signed_up": "Registrado",
-                "canceled": "Cancelado"
-            }
-        },
         "change": {
             "changeScheduledTitle": "Cambio programado",
             "changeToSlots": "Cambiar a {count, plural, one {<n></n> plaza de {provider}} other {<n></n> plazas de {provider}}}",
@@ -963,10 +945,6 @@
                 "title": "Facturas",
                 "description": "Cada cobro, listo para descargar."
             },
-            "referral": {
-                "title": "Invita a un amigo",
-                "description": "Un amigo paga Pro y los dos tienen un mes gratis."
-            },
             "cancel": {
                 "title": "Cancelar {brand} Pro",
                 "trialTitle": "Cancelar prueba",
@@ -1410,5 +1388,45 @@
         "ending": "Termina el {date}",
         "pastDue": "Pago rechazado",
         "manage": "Gestiónalo desde tu teléfono."
+    },
+    "invite": {
+        "title": "Un amigo se suscribe, cada uno gana un mes",
+        "rule": "Cuando un amigo paga su primer mes con tu enlace, se descuenta un mes de su próxima factura y de la tuya. Invita a varios amigos: tus meses gratis se acumulan.",
+        "postX": "Publicar en X",
+        "linkedin": "En LinkedIn",
+        "email": "Por correo",
+        "copy": "Copiar",
+        "copied": "Copiado",
+        "copyLink": "Copiar el enlace",
+        "tagMe": "+1 mes para ti",
+        "tagFriend": "+1 mes para tu amigo",
+        "postText": "Mis coworkers de IA funcionan con {brand}. Suscríbete con mi enlace y cada uno gana un mes gratis.",
+        "mailSubject": "Un mes gratis de {brand}",
+        "mailBody": "Hola,\n\nUso {brand} para mis coworkers de IA. Regístrate con mi enlace: cuando te suscribas, cada uno gana un mes gratis.\n\n{link}",
+        "months": {
+            "title": "{count, plural, one {# mes ganado} many {# meses ganados} other {# meses ganados}} de {cap}",
+            "none": "Tu primer mes llega cuando un amigo paga su plan.",
+            "earned": "Cada mes ganado se descuenta de una factura.",
+            "nextInvoice": "Cada mes ganado se descuenta de una factura. Próxima factura el {date}: {amount}",
+            "capped": "Los {cap} meses ganados. Tu enlace sigue dando un mes a cada amigo."
+        },
+        "friends": {
+            "title": "{count, plural, one {# amigo se registró con tu enlace} many {# amigos se registraron con tu enlace} other {# amigos se registraron con tu enlace}}",
+            "emptyTitle": "Tus amigos",
+            "empty": "Nadie todavía. Los amigos que se registren con tu enlace aparecerán aquí.",
+            "more": "+{count} más",
+            "line": {
+                "subscribed": "Suscrito el {date} · un mes gratis para cada uno",
+                "trial": "En prueba hasta el {date} · si se suscribe, cada uno gana un mes",
+                "signed_up": "Registrado el {date} · aún no ha empezado una prueba",
+                "canceled": "Se fue el {date} · sin suscribirse"
+            },
+            "badge": {
+                "subscribed": "+1 mes",
+                "trial": "En prueba",
+                "signed_up": "Registrado",
+                "canceled": "Se fue"
+            }
+        }
     }
 }

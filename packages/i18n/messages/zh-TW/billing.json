@@ -24,24 +24,6 @@
             "creditUsage": "點數用量",
             "creditsLeft": "剩餘 {credits}"
         },
-        "referrals": {
-            "linkLabel": "您的推薦連結",
-            "copy": "複製",
-            "copied": "已複製",
-            "capped": "已獲得全部 {cap} 個月。您的連結仍會讓朋友獲得一個月。",
-            "freeMonths": "免費月數",
-            "monthsOf": "{earned} / {cap}",
-            "progressLabel": "已獲得 {earned} / {cap} 個免費月",
-            "friends": "朋友",
-            "empty": "透過您的連結註冊的朋友會顯示在這裡。",
-            "more": "還有 {count} 位",
-            "status": {
-                "subscribed": "+1 個月",
-                "trial": "試用中",
-                "signed_up": "已註冊",
-                "canceled": "已取消"
-            }
-        },
         "change": {
             "changeScheduledTitle": "已排定變更",
             "changeToSlots": "{count, plural, other {變更為 <n></n> 個 {provider} 名額}}",
@@ -963,10 +945,6 @@
                 "title": "發票",
                 "description": "每筆費用，隨時可下載。"
             },
-            "referral": {
-                "title": "推薦朋友",
-                "description": "朋友付費訂閱 Pro，你們雙方都能免費獲得一個月。"
-            },
             "cancel": {
                 "title": "取消 {brand} Pro",
                 "trialTitle": "取消試用",
@@ -1410,5 +1388,45 @@
         "ending": "{date} 結束",
         "pastDue": "付款遭拒",
         "manage": "請在您的手機上管理。"
+    },
+    "invite": {
+        "title": "好友訂閱，你們各得一個月",
+        "rule": "好友透過您的連結支付首月費用後，您和好友的下一張帳單都會減免一個月。邀請多位好友，免費月數可累加。",
+        "postX": "在 X 上發文",
+        "linkedin": "分享到 LinkedIn",
+        "email": "透過電子郵件",
+        "copy": "複製",
+        "copied": "已複製",
+        "copyLink": "複製連結",
+        "tagMe": "您得 1 個月",
+        "tagFriend": "好友得 1 個月",
+        "postText": "我的 AI 同事運行在 {brand} 上。透過我的連結訂閱，我們各得一個月免費。",
+        "mailSubject": "免費領取一個月 {brand}",
+        "mailBody": "你好，\n\n我用 {brand} 來管理我的 AI 同事。透過我的連結註冊，您訂閱後，我們各得一個月免費。\n\n{link}",
+        "months": {
+            "title": "已獲得 {count, plural, other {# 個月}}，上限 {cap} 個月",
+            "none": "好友支付方案費用後，您將獲得第一個月。",
+            "earned": "每獲得一個月，就減免一張帳單。",
+            "nextInvoice": "每獲得一個月，就減免一張帳單。下一張帳單日期 {date}：{amount}",
+            "capped": "已獲得全部 {cap} 個月。您的連結仍會為每位好友提供一個月。"
+        },
+        "friends": {
+            "title": "{count, plural, other {# 位好友透過您的連結註冊}}",
+            "emptyTitle": "您的好友",
+            "empty": "目前還沒有。透過您的連結註冊的好友會顯示在這裡。",
+            "more": "另有 {count} 位",
+            "line": {
+                "subscribed": "{date} 訂閱 · 雙方各得一個月免費",
+                "trial": "試用至 {date} · 若訂閱，你們各得一個月",
+                "signed_up": "{date} 註冊 · 尚未開始試用",
+                "canceled": "{date} 離開 · 未訂閱"
+            },
+            "badge": {
+                "subscribed": "+1 個月",
+                "trial": "試用中",
+                "signed_up": "已註冊",
+                "canceled": "已離開"
+            }
+        }
     }
 }

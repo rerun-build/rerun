@@ -24,24 +24,6 @@
             "creditUsage": "Kredi kullanımı",
             "creditsLeft": "{credits} kaldı"
         },
-        "referrals": {
-            "linkLabel": "Davet bağlantınız",
-            "copy": "Kopyala",
-            "copied": "Kopyalandı",
-            "capped": "{cap} ayın tamamı kazanıldı. Bağlantınız arkadaşlarınıza hâlâ bir ay kazandırıyor.",
-            "freeMonths": "Ücretsiz aylar",
-            "monthsOf": "{earned} / {cap}",
-            "progressLabel": "Kazanılan ücretsiz ay: {earned} / {cap}",
-            "friends": "Arkadaşlar",
-            "empty": "Bağlantınızla kaydolan arkadaşlarınız burada görünür.",
-            "more": "+{count} kişi daha",
-            "status": {
-                "subscribed": "+1 ay",
-                "trial": "Deneme",
-                "signed_up": "Kaydoldu",
-                "canceled": "İptal edildi"
-            }
-        },
         "change": {
             "changeScheduledTitle": "Değişiklik planlandı",
             "changeToSlots": "{count, plural, one {<n></n> {provider} yerine geç} other {<n></n> {provider} yerine geç}}",
@@ -963,10 +945,6 @@
                 "title": "Faturalar",
                 "description": "Her ödeme, indirmeye hazır."
             },
-            "referral": {
-                "title": "Arkadaşını davet et",
-                "description": "Bir arkadaşınız Pro için ödeme yaptığında ikiniz de bir ay ücretsiz kazanırsınız."
-            },
             "cancel": {
                 "title": "{brand} Pro'yu iptal et",
                 "trialTitle": "Denemeyi iptal et",
@@ -1410,5 +1388,45 @@
         "ending": "Bitiş: {date}",
         "pastDue": "Ödeme reddedildi",
         "manage": "Telefonunuzdan yönetin."
+    },
+    "invite": {
+        "title": "Bir arkadaşınız abone olur, ikiniz de bir ay kazanırsınız",
+        "rule": "Bir arkadaşınız ilk ayını bağlantınızla öderse, hem onun hem sizin sonraki faturanızdan bir ay düşülür. Birden fazla arkadaş davet edin: ücretsiz aylarınız birikir.",
+        "postX": "X'te paylaşın",
+        "linkedin": "LinkedIn'de",
+        "email": "E-postayla",
+        "copy": "Kopyala",
+        "copied": "Kopyalandı",
+        "copyLink": "Bağlantıyı kopyala",
+        "tagMe": "Size +1 ay",
+        "tagFriend": "Arkadaşınıza +1 ay",
+        "postText": "AI coworker'larım {brand} üzerinde çalışıyor. Bağlantımla abone olun, ikimiz de bir ay ücretsiz kazanalım.",
+        "mailSubject": "{brand} için ücretsiz bir ay",
+        "mailBody": "Merhaba,\n\nAI coworker'larım için {brand} kullanıyorum. Bağlantımla kaydolun: abone olduğunuzda ikimiz de bir ay ücretsiz kazanırız.\n\n{link}",
+        "months": {
+            "title": "{count, plural, one {# ay kazanıldı} other {# ay kazanıldı}} (en fazla {cap})",
+            "none": "İlk ayınız, bir arkadaşınız planı için ödeme yaptığında gelir.",
+            "earned": "Kazanılan her ay bir faturadan düşülür.",
+            "nextInvoice": "Kazanılan her ay bir faturadan düşülür. Sonraki fatura {date}: {amount}",
+            "capped": "Tüm {cap} ay kazanıldı. Bağlantınız her arkadaşa yine de bir ay veriyor."
+        },
+        "friends": {
+            "title": "{count, plural, one {# arkadaş bağlantınızla kaydoldu} other {# arkadaş bağlantınızla kaydoldu}}",
+            "emptyTitle": "Arkadaşlarınız",
+            "empty": "Henüz kimse yok. Bağlantınızla kaydolan arkadaşlar burada görünür.",
+            "more": "+{count} daha",
+            "line": {
+                "subscribed": "{date} tarihinde abone oldu · ikinize de bir ay ücretsiz",
+                "trial": "{date} tarihine kadar deneme sürümünde · abone olursa ikiniz de bir ay kazanırsınız",
+                "signed_up": "{date} tarihinde kaydoldu · deneme henüz başlamadı",
+                "canceled": "{date} tarihinde ayrıldı · abone olmadan"
+            },
+            "badge": {
+                "subscribed": "+1 ay",
+                "trial": "Deneme sürümünde",
+                "signed_up": "Kaydoldu",
+                "canceled": "Ayrıldı"
+            }
+        }
     }
 }

@@ -24,24 +24,6 @@
             "creditUsage": "Guthabennutzung",
             "creditsLeft": "{credits} übrig"
         },
-        "referrals": {
-            "linkLabel": "Dein Empfehlungslink",
-            "copy": "Kopieren",
-            "copied": "Kopiert",
-            "capped": "Alle {cap} Monate verdient. Dein Link schenkt Freunden weiterhin einen Monat.",
-            "freeMonths": "Gratismonate",
-            "monthsOf": "{earned} von {cap}",
-            "progressLabel": "{earned} von {cap} Gratismonaten verdient",
-            "friends": "Freunde",
-            "empty": "Freunde, die sich über deinen Link anmelden, erscheinen hier.",
-            "more": "+{count} weitere",
-            "status": {
-                "subscribed": "+1 Monat",
-                "trial": "Testphase",
-                "signed_up": "Angemeldet",
-                "canceled": "Gekündigt"
-            }
-        },
         "change": {
             "changeScheduledTitle": "Änderung geplant",
             "changeToSlots": "Auf {count, plural, one {<n></n> {provider}-Slot} other {<n></n> {provider}-Slots}} ändern",
@@ -963,10 +945,6 @@
                 "title": "Rechnungen",
                 "description": "Jede Abbuchung, bereit zum Download."
             },
-            "referral": {
-                "title": "Freunde empfehlen",
-                "description": "Zahlt ein Freund für Pro, bekommt ihr beide einen Monat gratis."
-            },
             "cancel": {
                 "title": "{brand} Pro kündigen",
                 "trialTitle": "Testphase kündigen",
@@ -1410,5 +1388,45 @@
         "ending": "Endet am {date}",
         "pastDue": "Zahlung abgelehnt",
         "manage": "Verwalte es auf deinem Handy."
+    },
+    "invite": {
+        "title": "Ein Freund abonniert, ihr bekommt je einen Monat",
+        "rule": "Wenn ein Freund seinen ersten Monat über deinen Link bezahlt, wird ein Monat von seiner und von deiner nächsten Rechnung abgezogen. Lade mehrere Freunde ein: Deine Gratismonate summieren sich.",
+        "postX": "Auf X posten",
+        "linkedin": "Auf LinkedIn",
+        "email": "Per E-Mail",
+        "copy": "Kopieren",
+        "copied": "Kopiert",
+        "copyLink": "Link kopieren",
+        "tagMe": "+1 Monat für dich",
+        "tagFriend": "+1 Monat für deinen Freund",
+        "postText": "Meine KI-Coworker laufen auf {brand}. Abonniere mit meinem Link und wir bekommen je einen Gratismonat.",
+        "mailSubject": "Ein Monat {brand} gratis",
+        "mailBody": "Hallo,\n\nich nutze {brand} für meine KI-Coworker. Registriere dich über meinen Link: Wenn du abonnierst, bekommen wir je einen Monat gratis.\n\n{link}",
+        "months": {
+            "title": "{count, plural, one {# Monat verdient} other {# Monate verdient}} von {cap}",
+            "none": "Dein erster Monat kommt, wenn ein Freund seinen Tarif bezahlt.",
+            "earned": "Jeder Monat geht von einer Rechnung ab.",
+            "nextInvoice": "Jeder verdiente Monat wird von einer Rechnung abgezogen. Nächste Rechnung am {date}: {amount}",
+            "capped": "Alle {cap} Monate verdient. Dein Link schenkt jedem Freund weiterhin einen Monat."
+        },
+        "friends": {
+            "title": "{count, plural, one {# Freund hat sich über deinen Link registriert} other {# Freunde haben sich über deinen Link registriert}}",
+            "emptyTitle": "Deine Freunde",
+            "empty": "Noch niemand. Freunde, die sich über deinen Link registrieren, erscheinen hier.",
+            "more": "+{count} weitere",
+            "line": {
+                "subscribed": "Abonniert am {date} · je ein Gratismonat für euch",
+                "trial": "In der Testphase bis {date} · wenn er abonniert, bekommt ihr je einen Monat",
+                "signed_up": "Registriert am {date} · hat noch keine Testphase gestartet",
+                "canceled": "Gegangen am {date} · ohne zu abonnieren"
+            },
+            "badge": {
+                "subscribed": "+1 Monat",
+                "trial": "In der Testphase",
+                "signed_up": "Registriert",
+                "canceled": "Gegangen"
+            }
+        }
     }
 }

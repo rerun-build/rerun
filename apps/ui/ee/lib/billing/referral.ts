@@ -20,7 +20,8 @@ export type ReferralStatus = 'signed_up' | 'trial' | 'subscribed' | 'canceled'
 // The friends who earned a month first, the ones who left last.
 export const REFERRAL_STATUS_ORDER: Record<ReferralStatus, number> = { subscribed: 0, trial: 1, signed_up: 2, canceled: 3 }
 
-export type ReferralFriend = { id: string; name: string | null; email: string | null; status: ReferralStatus }
+// `since`: the day of the friend's step, read with its status (paid, end of trial, sign up).
+export type ReferralFriend = { id: string; name: string | null; email: string | null; status: ReferralStatus; since: string }
 
 // The friends Refer a friend lists by name; the others are only counted.
 export const REFERRAL_FRIENDS_SHOWN = 6
@@ -34,6 +35,15 @@ export function referralStatus(rewardedAt: string | null, workspace: { subscript
     if (workspace?.subscription_status === 'trialing') return 'trial'
     if (workspace?.trial_ends_at && !isSubscriptionEntitled(workspace.subscription_status)) return 'canceled'
     return 'signed_up'
+}
+
+// The day the friend's line reads: when they paid, when their trial ends or ended, or when they signed up.
+// A friend on a plan paid outside Stripe (the mobile stores, a lifetime code) stays `signed_up` with a
+// trial end on its workspace: their line keeps the day they signed up.
+export function referralStepDate(status: ReferralStatus, rewardedAt: string | null, createdAt: string, workspace: { trial_ends_at: string | null } | null): string {
+    if (status === 'subscribed') return rewardedAt ?? createdAt
+    if (status === 'signed_up') return createdAt
+    return workspace?.trial_ends_at ?? createdAt
 }
 
 export function referralLink(origin: string, code: string): string {

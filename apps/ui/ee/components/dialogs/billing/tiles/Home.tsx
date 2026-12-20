@@ -20,6 +20,7 @@ import { ResumePauseButton } from '@/ee/components/layout/ResumePauseButton'
 import { cardBrandName } from '@/ee/lib/billing/card-brand'
 import { PLAN_PRICES_CENTS, machineDiskGib, type MachineSize } from '@/ee/lib/billing/plans'
 import type { SubscriptionState } from '@/ee/services/billing'
+import { useCanRefer } from '@/hooks/useCanRefer'
 import { useErrorText } from '@/hooks/useErrorText'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import { appInfo } from '@/lib/apps/catalog'
@@ -30,6 +31,7 @@ import { serviceIconProps } from '@/lib/services/icons'
 import { cn } from '@/lib/utils'
 import { UsagePriceLabel } from '@/components/vault/UsagePriceLabel'
 import { useCreditSoldApps } from '@/components/vault/useCreditSoldApps'
+import { useSettingsStore } from '@/stores/settings.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 
 import { usd } from '../parts'
@@ -395,6 +397,7 @@ export function Home({ state, data, go, onDone, onChanged }: HomeProps) {
     const t = useTranslations('billing.tiles.home')
     const trial = state.status === 'trialing'
     const monthsEarned = data.referrals.overview?.monthsEarned ?? 0
+    const canRefer = useCanRefer()
     const link = 'underline-offset-4 hover:text-foreground hover:underline'
 
     return (
@@ -422,8 +425,8 @@ export function Home({ state, data, go, onDone, onChanged }: HomeProps) {
             </PanelSection>
 
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 pt-1 text-xs text-muted-foreground">
-                {!trial && (
-                    <button type="button" onClick={() => go('referral')} className={link}>
+                {canRefer && (
+                    <button type="button" onClick={() => useSettingsStore.getState().openSettings('invite')} className={link}>
                         {monthsEarned ? t('referEarned', { count: monthsEarned }) : t('refer')}
                     </button>
                 )}

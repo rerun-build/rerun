@@ -24,24 +24,6 @@
             "creditUsage": "クレジットの使用状況",
             "creditsLeft": "残り{credits}"
         },
-        "referrals": {
-            "linkLabel": "あなたの紹介リンク",
-            "copy": "コピー",
-            "copied": "コピーしました",
-            "capped": "{cap}か月分をすべて獲得しました。リンクからは引き続き友だちに1か月無料が付与されます。",
-            "freeMonths": "無料期間",
-            "monthsOf": "{earned}/{cap}",
-            "progressLabel": "無料期間{cap}か月中{earned}か月を獲得",
-            "friends": "友だち",
-            "empty": "あなたのリンクから登録した友だちがここに表示されます。",
-            "more": "ほか{count}人",
-            "status": {
-                "subscribed": "+1か月",
-                "trial": "トライアル",
-                "signed_up": "登録済み",
-                "canceled": "解約済み"
-            }
-        },
         "change": {
             "changeScheduledTitle": "変更を予約しました",
             "changeToSlots": "{count, plural, other {{provider}の枠を<n></n>枠に変更}}",
@@ -963,10 +945,6 @@
                 "title": "請求書",
                 "description": "すべての請求をダウンロードできます。"
             },
-            "referral": {
-                "title": "友だちを紹介",
-                "description": "友だちがProを購入すると、お二人とも1か月無料になります。"
-            },
             "cancel": {
                 "title": "{brand} Proを解約",
                 "trialTitle": "トライアルを解約",
@@ -1410,5 +1388,45 @@
         "ending": "{date}に終了",
         "pastDue": "お支払いが拒否されました",
         "manage": "お使いのスマートフォンで管理してください。"
+    },
+    "invite": {
+        "title": "友達が登録すると、お互いに1か月分がもらえます",
+        "rule": "友達があなたのリンクから初月分を支払うと、友達とあなたの次回の請求から1か月分が差し引かれます。複数の友達を招待すると、無料の月数が積み上がります。",
+        "postX": "Xに投稿",
+        "linkedin": "LinkedInで共有",
+        "email": "メールで送る",
+        "copy": "コピー",
+        "copied": "コピーしました",
+        "copyLink": "リンクをコピー",
+        "tagMe": "あなたに1か月分",
+        "tagFriend": "友達に1か月分",
+        "postText": "私のAIコワーカーは{brand}で動いています。私のリンクから登録すると、お互いに1か月無料になります。",
+        "mailSubject": "{brand}が1か月無料になります",
+        "mailBody": "こんにちは。\n\n私はAIコワーカーのために{brand}を使っています。私のリンクから登録して購読すると、お互いに1か月無料になります。\n\n{link}",
+        "months": {
+            "title": "{cap}か月中、{count, plural, other {#か月}}獲得",
+            "none": "友達がプランの料金を支払うと、最初の1か月分がもらえます。",
+            "earned": "獲得した月数は、請求から差し引かれます。",
+            "nextInvoice": "獲得した月数は、請求から差し引かれます。次回の請求日 {date}：{amount}",
+            "capped": "{cap}か月分をすべて獲得しました。あなたのリンクからは、引き続き友達に1か月分が付きます。"
+        },
+        "friends": {
+            "title": "{count, plural, other {#人の友達がリンクから登録}}",
+            "emptyTitle": "あなたの友達",
+            "empty": "まだ誰もいません。リンクから登録した友達がここに表示されます。",
+            "more": "ほか{count}人",
+            "line": {
+                "subscribed": "{date}に登録 · お互いに1か月無料",
+                "trial": "{date}までトライアル中 · 登録すると、お互いに1か月分",
+                "signed_up": "{date}にサインアップ · トライアル未開始",
+                "canceled": "{date}に退出 · 未登録のまま"
+            },
+            "badge": {
+                "subscribed": "+1か月",
+                "trial": "トライアル中",
+                "signed_up": "サインアップ済み",
+                "canceled": "退出"
+            }
+        }
     }
 }

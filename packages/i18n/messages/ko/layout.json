@@ -369,6 +369,10 @@
                 "label": "프로필",
                 "description": "나의 한 해, 카드, 사진, 로그인 방법."
             },
+            "invite": {
+                "label": "친구 초대",
+                "description": "나와 내 링크로 구독한 친구 모두에게 한 달 무료를 드려요."
+            },
             "security": {
                 "label": "보안",
                 "description": "2단계 인증, 패스키, 연결된 기기."

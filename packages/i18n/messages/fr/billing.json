@@ -24,24 +24,6 @@
             "creditUsage": "Utilisation des crédits",
             "creditsLeft": "{credits} restants"
         },
-        "referrals": {
-            "linkLabel": "Votre lien de parrainage",
-            "copy": "Copier",
-            "copied": "Copié",
-            "capped": "Les {cap} mois sont gagnés. Votre lien offre toujours un mois à vos amis.",
-            "freeMonths": "Mois offerts",
-            "monthsOf": "{earned} sur {cap}",
-            "progressLabel": "{earned} mois offerts gagnés sur {cap}",
-            "friends": "Amis",
-            "empty": "Les amis qui s'inscrivent avec votre lien apparaissent ici.",
-            "more": "+{count} autres",
-            "status": {
-                "subscribed": "+1 mois",
-                "trial": "Essai",
-                "signed_up": "Inscrit",
-                "canceled": "Annulé"
-            }
-        },
         "change": {
             "changeScheduledTitle": "Modification programmée",
             "changeToSlots": "Passer à {count, plural, one {<n></n> place {provider}} other {<n></n> places {provider}}}",
@@ -963,10 +945,6 @@
                 "title": "Factures",
                 "description": "Chaque prélèvement, prêt à télécharger."
             },
-            "referral": {
-                "title": "Parrainer un ami",
-                "description": "Un ami paie Pro, vous recevez chacun un mois offert."
-            },
             "cancel": {
                 "title": "Résilier {brand} Pro",
                 "trialTitle": "Annuler l'essai",
@@ -1410,5 +1388,45 @@
         "ending": "Se termine le {date}",
         "pastDue": "Paiement refusé",
         "manage": "Gérez-le sur votre téléphone."
+    },
+    "invite": {
+        "title": "Un ami s'abonne, vous gagnez un mois chacun",
+        "rule": "Quand un ami paie son premier mois avec votre lien, un mois est retiré de sa prochaine facture et de la vôtre. Invitez plusieurs amis : vos mois offerts s'additionnent.",
+        "postX": "Publier sur X",
+        "linkedin": "Sur LinkedIn",
+        "email": "Par e-mail",
+        "copy": "Copier",
+        "copied": "Copié",
+        "copyLink": "Copier le lien",
+        "tagMe": "+1 mois pour vous",
+        "tagFriend": "+1 mois pour votre ami",
+        "postText": "Mes coworkers IA tournent sur {brand}. Abonnez-vous avec mon lien et nous gagnons chacun un mois offert.",
+        "mailSubject": "Un mois offert sur {brand}",
+        "mailBody": "Bonjour,\n\nJ'utilise {brand} pour mes coworkers IA. Inscrivez-vous avec mon lien : quand vous vous abonnez, nous gagnons chacun un mois offert.\n\n{link}",
+        "months": {
+            "title": "{count, plural, one {# mois gagné} many {# mois gagnés} other {# mois gagnés}} sur {cap}",
+            "none": "Votre premier mois arrive quand un ami paie son abonnement.",
+            "earned": "Chaque mois gagné est retiré d'une facture.",
+            "nextInvoice": "Chaque mois gagné est retiré d'une facture. Prochaine facture le {date} : {amount}",
+            "capped": "Les {cap} mois sont gagnés. Votre lien offre toujours un mois à chaque ami."
+        },
+        "friends": {
+            "title": "{count, plural, one {# ami inscrit avec votre lien} many {# amis inscrits avec votre lien} other {# amis inscrits avec votre lien}}",
+            "emptyTitle": "Vos amis",
+            "empty": "Personne pour l'instant. Les amis qui s'inscrivent avec votre lien apparaissent ici.",
+            "more": "+{count} de plus",
+            "line": {
+                "subscribed": "Abonné le {date} · un mois offert pour chacun de vous",
+                "trial": "En essai jusqu'au {date} · s'il s'abonne, vous gagnez chacun un mois",
+                "signed_up": "Inscrit le {date} · n'a pas encore commencé d'essai",
+                "canceled": "Parti le {date} · sans s'abonner"
+            },
+            "badge": {
+                "subscribed": "+1 mois",
+                "trial": "En essai",
+                "signed_up": "Inscrit",
+                "canceled": "Parti"
+            }
+        }
     }
 }

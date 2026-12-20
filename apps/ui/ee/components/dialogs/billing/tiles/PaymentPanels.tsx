@@ -6,7 +6,6 @@ import { useLocale, useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { PanelList } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
-import { ReadError } from '@/components/ui/read-error'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import type { InvoiceSummary, SubscriptionState } from '@/ee/services/billing'
@@ -18,7 +17,6 @@ import { countryName } from '@/lib/country-name'
 import { CardSetupForm } from '../CardSetup'
 import { invoiceStatusLabel } from '../invoices'
 import { SummaryRows, usd } from '../parts'
-import { ReferralsPane, ReferralsSkeleton } from '../referrals/ReferralsPane'
 import { billingDate, CardLine, Explain, Panel } from './bits'
 import type { PanelProps, TilesData } from './views'
 
@@ -198,16 +196,3 @@ export function InvoicesPanel({ state, data }: { state: Pick<SubscriptionState, 
     )
 }
 
-export function ReferralPanel({ state, data }: PanelProps) {
-    const { overview, error, retry } = data.referrals
-
-    if (error) return <ReadError error={error} onRetry={retry} />
-    if (!overview) {
-        return (
-            <Panel>
-                <ReferralsSkeleton />
-            </Panel>
-        )
-    }
-    return <ReferralsPane overview={overview} nextInvoice={state.nextInvoice} />
-}

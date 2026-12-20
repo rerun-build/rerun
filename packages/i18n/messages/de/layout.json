@@ -369,6 +369,10 @@
                 "label": "Profil",
                 "description": "Dein Jahr, deine Karte, dein Foto und wie du dich anmeldest."
             },
+            "invite": {
+                "label": "Freund einladen",
+                "description": "Ein Gratismonat für dich und für jeden Freund, der über deinen Link abonniert."
+            },
             "security": {
                 "label": "Sicherheit",
                 "description": "Bestätigung in zwei Schritten, Passkeys und verbundene Geräte."

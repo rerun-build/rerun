@@ -369,6 +369,10 @@
                 "label": "Profiel",
                 "description": "Je jaar, je kaart, je foto en hoe je inlogt."
             },
+            "invite": {
+                "label": "Een vriend uitnodigen",
+                "description": "Een gratis maand voor jou en voor elke vriend die zich abonneert via je link."
+            },
             "security": {
                 "label": "Beveiliging",
                 "description": "Verificatie in twee stappen, passkeys en gekoppelde apparaten."

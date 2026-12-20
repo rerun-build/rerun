@@ -240,6 +240,38 @@ describe('getReferralOverview', () => {
         ])
     })
 
+    it('dates each friend by their step, the sign up of a friend paid outside Stripe included', async () => {
+        withDb(table => {
+            if (table === 'referral_codes') return { data: { code: 'clement' } }
+            if (table === 'referrals')
+                return {
+                    data: [
+                        { id: 'r1', referee_user_id: 'u1', referee_workspace_id: 1, rewarded_at: '2026-11-12T00:00:00Z', referrer_credit_cents: 2900, created_at: '2026-10-01T00:00:00Z' },
+                        { id: 'r2', referee_user_id: 'u2', referee_workspace_id: 2, rewarded_at: null, referrer_credit_cents: null, created_at: '2026-10-02T00:00:00Z' },
+                        { id: 'r3', referee_user_id: 'u3', referee_workspace_id: 3, rewarded_at: null, referrer_credit_cents: null, created_at: '2026-10-03T00:00:00Z' },
+                    ],
+                }
+            if (table === 'workspaces')
+                return {
+                    data: [
+                        { id: 1, subscription_status: 'active', trial_ends_at: '2026-11-10T00:00:00Z' },
+                        { id: 2, subscription_status: 'trialing', trial_ends_at: '2026-11-24T00:00:00Z' },
+                        { id: 3, subscription_status: 'active', trial_ends_at: '2026-10-20T00:00:00Z' },
+                    ],
+                }
+            return undefined
+        })
+        m.getUserById.mockImplementation(async (id: string) => ({ data: { user: { id, email: `${id}@example.com`, user_metadata: {}, app_metadata: {} } } }))
+
+        const overview = await getReferralOverview(REFERRER_WS, { id: 'user-referrer', user_metadata: {}, app_metadata: {} })
+
+        expect(overview.friends.map(friend => [friend.status, friend.since])).toEqual([
+            ['subscribed', '2026-11-12T00:00:00Z'],
+            ['trial', '2026-11-24T00:00:00Z'],
+            ['signed_up', '2026-10-03T00:00:00Z'],
+        ])
+    })
+
     it('reads the identity of the friends it shows only, and counts the others', async () => {
         const rows = Array.from({ length: REFERRAL_FRIENDS_SHOWN + 2 }, (_, index) => ({ id: `r${index}`, referee_user_id: `u${index}`, referee_workspace_id: index, rewarded_at: null, referrer_credit_cents: null }))
         withDb(table => {
