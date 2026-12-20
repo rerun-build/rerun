@@ -30,7 +30,7 @@ export function ResumePauseButton(_props: { variant?: 'default' | 'outline'; siz
     return null
 }
 
-export function CreditMeter(_props: { usedMicros: number; wholeMicros: number; trial: boolean; onOpen: () => void; onAdd?: () => void; manager?: WorkspaceManager | null }) {
+export function CreditMeter(_props: { usedMicros: number; wholeMicros: number; trial: boolean; onOpen: () => void; onAdd?: () => void; manager?: WorkspaceManager | null; isMobile?: boolean }) {
     return null
 }
 

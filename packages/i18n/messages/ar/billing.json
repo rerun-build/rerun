@@ -884,7 +884,18 @@
             "noTrialCreditsLeft": "لم تتبقَّ أرصدة تجربة",
             "outOfCredits": "نفدت الأرصدة",
             "left": "متبقٍ {figure}",
-            "ariaUsed": "أرصدة {brand} المستخدمة"
+            "ariaUsed": "أرصدة {brand} المستخدمة",
+            "info": {
+                "open": "فيمَ تُستخدم الأرصدة",
+                "title": "الأرصدة اختيارية",
+                "subtitle": "يعمل زملاؤك بدونها.",
+                "ownAi": "ذكاء {brand}",
+                "bestModel": "أفضل نموذج لكل مهمة",
+                "paidData": "بيانات مدفوعة",
+                "paidDataDetail": "بريد إلكتروني، هواتف، شركات…",
+                "spends": "أرصدة",
+                "docs": "كيف تعمل الأرصدة"
+            }
         }
     },
     "creditsBar": {

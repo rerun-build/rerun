@@ -884,7 +884,18 @@
             "noTrialCreditsLeft": "לא נותרו קרדיטי ניסיון",
             "outOfCredits": "נגמרו הקרדיטים",
             "left": "נותרו {figure}",
-            "ariaUsed": "קרדיטים של {brand} שנוצלו"
+            "ariaUsed": "קרדיטים של {brand} שנוצלו",
+            "info": {
+                "open": "למה משמשים הקרדיטים",
+                "title": "הקרדיטים הם אופציונליים",
+                "subtitle": "העמיתים שלך עובדים גם בלעדיהם.",
+                "ownAi": "ה-AI של {brand}",
+                "bestModel": "המודל הטוב ביותר לכל משימה",
+                "paidData": "נתונים בתשלום",
+                "paidDataDetail": "אימיילים, טלפונים, חברות…",
+                "spends": "קרדיטים",
+                "docs": "איך הקרדיטים עובדים"
+            }
         }
     },
     "creditsBar": {

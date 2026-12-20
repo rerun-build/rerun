@@ -884,7 +884,18 @@
             "noTrialCreditsLeft": "Nu mai aveți credite de probă",
             "outOfCredits": "Credite epuizate",
             "left": "{figure} rămase",
-            "ariaUsed": "Credite {brand} folosite"
+            "ariaUsed": "Credite {brand} folosite",
+            "info": {
+                "open": "La ce folosesc creditele",
+                "title": "Creditele sunt opționale",
+                "subtitle": "Coworkerii tăi lucrează și fără ele.",
+                "ownAi": "AI-ul {brand}",
+                "bestModel": "Cel mai bun model pentru fiecare sarcină",
+                "paidData": "Date plătite",
+                "paidDataDetail": "E-mailuri, telefoane, companii…",
+                "spends": "Credite",
+                "docs": "Cum funcționează creditele"
+            }
         }
     },
     "creditsBar": {

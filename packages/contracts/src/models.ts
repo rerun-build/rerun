@@ -259,6 +259,7 @@ export const MODEL_LABEL: Record<string, string> = {
     'anthropic/claude-sonnet-5': 'Sonnet 5',
     'anthropic/claude-sonnet-5.5': 'Sonnet 5.5',
     'anthropic/claude-sonnet-5.6': 'Sonnet 5.6',
+    'anthropic/claude-haiku-5.5': 'Haiku 5.5',
     'openai/gpt-6.3-astra': 'GPT-6.3 Astra',
     'openai/gpt-6.2-astra': 'GPT-6.2 Astra',
     'openai/gpt-6.2-sol': 'GPT-6.2 Sol',

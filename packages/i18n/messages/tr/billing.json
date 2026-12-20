@@ -884,7 +884,18 @@
             "noTrialCreditsLeft": "Deneme kredisi kalmadı",
             "outOfCredits": "Kredi tükendi",
             "left": "{figure} kaldı",
-            "ariaUsed": "Kullanılan {brand} kredisi"
+            "ariaUsed": "Kullanılan {brand} kredisi",
+            "info": {
+                "open": "Krediler ne işe yarar",
+                "title": "Krediler isteğe bağlıdır",
+                "subtitle": "Coworker'larınız onlarsız da çalışır.",
+                "ownAi": "{brand} yapay zekâsı",
+                "bestModel": "Her görev için en iyi model",
+                "paidData": "Ücretli veriler",
+                "paidDataDetail": "E-postalar, telefonlar, şirketler…",
+                "spends": "Kredi",
+                "docs": "Krediler nasıl çalışır"
+            }
         }
     },
     "creditsBar": {

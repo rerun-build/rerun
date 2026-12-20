@@ -884,7 +884,18 @@
             "noTrialCreditsLeft": "トライアルのクレジットはありません",
             "outOfCredits": "クレジットがありません",
             "left": "残り{figure}",
-            "ariaUsed": "使用済みの{brand}クレジット"
+            "ariaUsed": "使用済みの{brand}クレジット",
+            "info": {
+                "open": "クレジットの用途",
+                "title": "クレジットは任意です",
+                "subtitle": "コワーカーはクレジットなしでも働けます。",
+                "ownAi": "{brand} の AI",
+                "bestModel": "タスクごとに最適なモデル",
+                "paidData": "有料データ",
+                "paidDataDetail": "メール、電話番号、企業情報…",
+                "spends": "クレジット",
+                "docs": "クレジットの仕組み"
+            }
         }
     },
     "creditsBar": {

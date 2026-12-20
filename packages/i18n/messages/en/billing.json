@@ -998,7 +998,18 @@
             "noTrialCreditsLeft": "No trial credits left",
             "outOfCredits": "Out of credits",
             "left": "{figure} left",
-            "ariaUsed": "{brand} credits used"
+            "ariaUsed": "{brand} credits used",
+            "info": {
+                "open": "What credits are for",
+                "title": "Credits are optional",
+                "subtitle": "Your coworkers work without them.",
+                "ownAi": "{brand}’s own AI",
+                "bestModel": "The best model for each task",
+                "paidData": "Paid data",
+                "paidDataDetail": "Emails, phones, companies…",
+                "spends": "Credits",
+                "docs": "How credits work"
+            }
         }
     },
     "creditsBar": {

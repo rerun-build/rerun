@@ -884,7 +884,18 @@
             "noTrialCreditsLeft": "Geen proefcredits meer",
             "outOfCredits": "Credits op",
             "left": "{figure} over",
-            "ariaUsed": "{brand}-credits verbruikt"
+            "ariaUsed": "{brand}-credits verbruikt",
+            "info": {
+                "open": "Waar credits voor zijn",
+                "title": "Credits zijn optioneel",
+                "subtitle": "Je coworkers werken ook zonder.",
+                "ownAi": "De AI van {brand}",
+                "bestModel": "Het beste model voor elke taak",
+                "paidData": "Betaalde gegevens",
+                "paidDataDetail": "E-mails, telefoonnummers, bedrijven…",
+                "spends": "Credits",
+                "docs": "Zo werken credits"
+            }
         }
     },
     "creditsBar": {

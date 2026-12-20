@@ -884,7 +884,18 @@
             "noTrialCreditsLeft": "Sin créditos de prueba",
             "outOfCredits": "Sin créditos",
             "left": "Quedan {figure}",
-            "ariaUsed": "Créditos de {brand} usados"
+            "ariaUsed": "Créditos de {brand} usados",
+            "info": {
+                "open": "Para qué sirven los créditos",
+                "title": "Los créditos son opcionales",
+                "subtitle": "Tus coworkers trabajan sin ellos.",
+                "ownAi": "La IA de {brand}",
+                "bestModel": "El mejor modelo para cada tarea",
+                "paidData": "Datos de pago",
+                "paidDataDetail": "Emails, teléfonos, empresas…",
+                "spends": "Créditos",
+                "docs": "Cómo funcionan los créditos"
+            }
         }
     },
     "creditsBar": {

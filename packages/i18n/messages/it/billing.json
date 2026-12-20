@@ -884,7 +884,18 @@
             "noTrialCreditsLeft": "Crediti di prova esauriti",
             "outOfCredits": "Crediti esauriti",
             "left": "{figure} rimasti",
-            "ariaUsed": "Crediti {brand} usati"
+            "ariaUsed": "Crediti {brand} usati",
+            "info": {
+                "open": "A cosa servono i crediti",
+                "title": "I crediti sono facoltativi",
+                "subtitle": "I tuoi coworker lavorano anche senza.",
+                "ownAi": "L’IA di {brand}",
+                "bestModel": "Il modello migliore per ogni attività",
+                "paidData": "Dati a pagamento",
+                "paidDataDetail": "Email, telefoni, aziende…",
+                "spends": "Crediti",
+                "docs": "Come funzionano i crediti"
+            }
         }
     },
     "creditsBar": {

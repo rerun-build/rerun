@@ -135,6 +135,14 @@ export const SLIDE = {
 // of blinking off one and on the next.
 export const GLIDE = TRANSITION.fast
 
+// A meter's bar grows from its start to what it measures as it comes in, then glides from one value
+// to the next. Its width moves, not its scale, so the rounded ends keep their shape at any value:
+// `<motion.span {...FILL} animate={{ width: `${percent}%` }} />`.
+export const FILL = {
+    initial: { width: '0%' },
+    transition: TRANSITION.slow,
+} as const
+
 // A row's icon answers the hover with one small gesture of its own, held while the row is lit and
 // undone when it leaves: a turn, a tilt or a lift, never a zoom.
 // `<motion.span animate={lit ? ICON_POSES.tilt : ICON_REST} transition={ICON_MOVE} />`

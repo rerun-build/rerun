@@ -160,6 +160,7 @@ export function WorkspaceMenuHeader({
                             trial={trialing}
                             onOpen={() => (canBill ? openBilling(undefined, 'workspace_menu') : undefined)}
                             manager={manager}
+                            isMobile={isMobile}
                             onAdd={canBill && !managed ? () => openBilling(trialing ? undefined : 'credit_pack', 'workspace_menu') : undefined}
                         />
                     )}

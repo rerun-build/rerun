@@ -6,7 +6,7 @@ import { useId, useState, type ComponentType, type ReactNode } from 'react'
 import { cn } from '../cn'
 import { Bell, Pencil, RefreshCw, Server, Share2, Wrench } from '../icons'
 import { useUiDirection } from '../locale'
-import { AnimatedList, AnimatedListItem, Appear, cssBezier, GLIDE, HOP, ICON_MOVE, ICON_POSES, ICON_REST, LAND, Marquee, SLIDE, type IconPose, type MotionPresetName } from '../motion'
+import { AnimatedList, AnimatedListItem, Appear, cssBezier, FILL, GLIDE, HOP, ICON_MOVE, ICON_POSES, ICON_REST, LAND, Marquee, SLIDE, type IconPose, type MotionPresetName } from '../motion'
 import { Button } from '../primitives/button'
 import { AnimatedSize, StepTransition, useStepDirection } from '../steps'
 
@@ -267,6 +267,33 @@ export function SizeDemo() {
                     )}
                 </div>
             </AnimatedSize>
+        </DemoFrame>
+    )
+}
+
+const FILL_VALUES = [66, 82, 94]
+
+// The bar fills from empty each time it comes in, and glides between two values while it stays.
+export function FillDemo() {
+    const [step, setStep] = useState(0)
+    const [mount, setMount] = useState(0)
+    return (
+        <DemoFrame
+            toolbar={
+                <>
+                    <Button size="xs" variant="outline" onClick={() => setMount(value => value + 1)}>
+                        Again
+                    </Button>
+                    <Button size="xs" variant="outline" onClick={() => setStep(value => (value + 1) % FILL_VALUES.length)}>
+                        Next value
+                    </Button>
+                    <span className="font-mono text-[11px] text-foreground/40">FILL</span>
+                </>
+            }
+        >
+            <span key={mount} className="block h-1.5 w-56 overflow-hidden rounded-full bg-muted-foreground/20">
+                <motion.span {...FILL} animate={{ width: `${FILL_VALUES[step]}%` }} className="block h-full rounded-full bg-brand" />
+            </span>
         </DemoFrame>
     )
 }

@@ -884,7 +884,18 @@
             "noTrialCreditsLeft": "试用积分已用完",
             "outOfCredits": "积分已用完",
             "left": "剩余 {figure}",
-            "ariaUsed": "已用 {brand} 积分"
+            "ariaUsed": "已用 {brand} 积分",
+            "info": {
+                "open": "积分的用途",
+                "title": "积分是可选的",
+                "subtitle": "没有积分，你的同事也能工作。",
+                "ownAi": "{brand} 自有 AI",
+                "bestModel": "每项任务的最佳模型",
+                "paidData": "付费数据",
+                "paidDataDetail": "邮箱、电话、公司信息…",
+                "spends": "积分",
+                "docs": "积分如何运作"
+            }
         }
     },
     "creditsBar": {

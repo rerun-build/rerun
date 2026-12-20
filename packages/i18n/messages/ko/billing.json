@@ -884,7 +884,18 @@
             "noTrialCreditsLeft": "체험 크레딧 없음",
             "outOfCredits": "크레딧 소진",
             "left": "{figure} 남음",
-            "ariaUsed": "사용한 {brand} 크레딧"
+            "ariaUsed": "사용한 {brand} 크레딧",
+            "info": {
+                "open": "크레딧의 용도",
+                "title": "크레딧은 선택 사항이에요",
+                "subtitle": "동료는 크레딧 없이도 일해요.",
+                "ownAi": "{brand} 자체 AI",
+                "bestModel": "작업마다 가장 알맞은 모델",
+                "paidData": "유료 데이터",
+                "paidDataDetail": "이메일, 전화번호, 회사 정보…",
+                "spends": "크레딧",
+                "docs": "크레딧 작동 방식"
+            }
         }
     },
     "creditsBar": {

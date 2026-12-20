@@ -884,7 +884,18 @@
             "noTrialCreditsLeft": "Hết credit dùng thử",
             "outOfCredits": "Hết credit",
             "left": "Còn {figure}",
-            "ariaUsed": "Credit {brand} đã dùng"
+            "ariaUsed": "Credit {brand} đã dùng",
+            "info": {
+                "open": "Credit dùng để làm gì",
+                "title": "Credit là tùy chọn",
+                "subtitle": "Coworker vẫn làm việc khi không có.",
+                "ownAi": "AI của {brand}",
+                "bestModel": "Mô hình tốt nhất cho từng tác vụ",
+                "paidData": "Dữ liệu trả phí",
+                "paidDataDetail": "Email, số điện thoại, công ty…",
+                "spends": "Credit",
+                "docs": "Cách credit hoạt động"
+            }
         }
     },
     "creditsBar": {

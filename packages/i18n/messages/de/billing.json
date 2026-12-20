@@ -884,7 +884,18 @@
             "noTrialCreditsLeft": "Kein Testguthaben mehr",
             "outOfCredits": "Kein Guthaben mehr",
             "left": "{figure} übrig",
-            "ariaUsed": "Genutztes {brand}-Guthaben"
+            "ariaUsed": "Genutztes {brand}-Guthaben",
+            "info": {
+                "open": "Wofür Credits da sind",
+                "title": "Credits sind optional",
+                "subtitle": "Deine Coworker arbeiten auch ohne sie.",
+                "ownAi": "Die KI von {brand}",
+                "bestModel": "Das beste Modell für jede Aufgabe",
+                "paidData": "Bezahldaten",
+                "paidDataDetail": "E-Mails, Telefonnummern, Firmen…",
+                "spends": "Credits",
+                "docs": "So funktionieren Credits"
+            }
         }
     },
     "creditsBar": {

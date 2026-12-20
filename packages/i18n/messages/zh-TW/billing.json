@@ -884,7 +884,18 @@
             "noTrialCreditsLeft": "試用點數已用完",
             "outOfCredits": "點數已用完",
             "left": "剩餘 {figure}",
-            "ariaUsed": "已使用的 {brand} 點數"
+            "ariaUsed": "已使用的 {brand} 點數",
+            "info": {
+                "open": "點數的用途",
+                "title": "點數是選用的",
+                "subtitle": "沒有點數，你的同事也能工作。",
+                "ownAi": "{brand} 自有 AI",
+                "bestModel": "每項任務的最佳模型",
+                "paidData": "付費資料",
+                "paidDataDetail": "電子郵件、電話、公司資料…",
+                "spends": "點數",
+                "docs": "點數如何運作"
+            }
         }
     },
     "creditsBar": {
