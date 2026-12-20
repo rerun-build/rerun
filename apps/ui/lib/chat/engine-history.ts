@@ -5,7 +5,7 @@ import { parseScheduledRun } from '@/lib/schedules/scheduled-run'
 import { encodePeaks } from '@/lib/voice/peaks'
 import { parseVoiceMessage } from '@/lib/voice/marker'
 import { hitlKindOf } from '@/lib/chat-hitl'
-import { ENGINE_MESSAGE_ID_PREFIX, PROVIDER_SWITCH_PART, ROUTE_PART, readProviderSwitchEntry, readRouteEntry, isContextPart, isUnwrittenCueMessage, visibleText, billedMicrosOf, capabilityOfCall, isPaidDataTool, paidCallReceipt, parseQuote, prependQuote, stripBridgePrefix, withHitlVersion, type ConversationAttachment, type ConversationMessage, type ConversationMessageMetadata, type MessageReaction, type ProviderSwitch, type RouteChoice } from '@rerun/contracts'
+import { ENGINE_MESSAGE_ID_PREFIX, PROVIDER_SWITCH_PART, ROUTE_PART, readProviderSwitchEntry, readRouteEntry, isContextPart, isUnwrittenCueMessage, visibleText, billedMicrosOf, capabilityOfCall, isPaidDataTool, paidCallReceipt, parseQuote, prependQuote, stripBridgePrefix, unwrapToolOutputEnvelope, withHitlVersion, type ConversationAttachment, type ConversationMessage, type ConversationMessageMetadata, type MessageReaction, type ProviderSwitch, type RouteChoice } from '@rerun/contracts'
 import { randomUuid } from '@/lib/random-uuid'
 
 type TextPart = { type: 'text'; text: string }
@@ -233,11 +233,14 @@ export function toApiMessages(messages: HistoryMessage[]): ConversationMessage[]
     return messages.filter(message => !isUnwrittenCueMessage(message)).map(message => withReactionsOf(message, message.role === 'user' ? userMessageForApi(message) : assistantMessageForApi(message)))
 }
 
+// Up to iOS 84 and Android 47, the app reads the computer card at `output.card` without unwrapping the history's envelope (RER-1483).
+const outputForApp = (toolName: string, output: unknown): unknown => (hitlKindOf(toolName) === 'computer' ? unwrapToolOutputEnvelope(output) : output)
+
 function assistantMessageForApi(message: HistoryMessage): ConversationMessage {
     return {
         id: message.id,
         role: 'assistant',
-        parts: message.parts.map(part => ('output' in part && part.output !== undefined ? { ...part, output: trimOutput(part.toolName, part.input, part.output) } : part)),
+        parts: message.parts.map(part => ('output' in part && part.output !== undefined ? { ...part, output: trimOutput(part.toolName, part.input, outputForApp(part.toolName, part.output)) } : part)),
         ...(message.metadata?.createdAt && { metadata: { createdAt: message.metadata.createdAt } }),
     }
 }

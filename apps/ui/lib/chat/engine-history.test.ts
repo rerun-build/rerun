@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildQuoteBlock, COWORKER_INTRO_MARKER, prependQuote } from '@rerun/contracts'
+import { buildQuoteBlock, computerCardFacts, COWORKER_INTRO_MARKER, prependQuote } from '@rerun/contracts'
 import { buildAttachmentsRef } from '@/lib/chat/attachments-marker'
 import { buildInstallMessage } from '@/lib/chat/install-marker'
 import { MAX_TOOL_OUTPUT_CHARS, type HistoryMessage, toApiMessages, transformEngineMessages } from '@/lib/chat/engine-history'
@@ -113,6 +113,23 @@ describe('toApiMessages', () => {
         const rows = 'r'.repeat(MAX_TOOL_OUTPUT_CHARS * 2)
         const [message] = toApiMessages([toolCall('mcp__rerun__card_table', { rows })])
         expect(message.parts[0]).toMatchObject({ output: { rows } })
+    })
+
+    describe('a computer access card', () => {
+        const delivered = { status: 'delivered', instruction: 'Delivered to the user.', card: { computerId: 'c1', always: { rule: 'program', value: 'xcodebuild', interpreter: false } } }
+
+        // Up to iOS 84 and Android 47, the app reads the computer card at `output.card` without unwrapping the history's envelope (RER-1483).
+        it.each(['request_computer_access', 'mcp__rerun__request_computer_access'])('hands %s over without its envelope, as the builds already installed read it', toolName => {
+            const [message] = toApiMessages([toolCall(toolName, { type: 'json', value: delivered })])
+            const output = message.parts[0]?.output
+            expect(output).toEqual(delivered)
+            expect(computerCardFacts(output)).toMatchObject({ computerId: 'c1', always: { rule: 'program', value: 'xcodebuild' } })
+        })
+
+        it('keeps a card that came without an envelope as it is', () => {
+            const [message] = toApiMessages([toolCall('request_computer_access', delivered)])
+            expect(message.parts[0]).toMatchObject({ output: delivered })
+        })
     })
 })
 
