@@ -22,12 +22,16 @@ import EmailAuth from './EmailAuth'
 import { DesktopSignInWaiting } from '@/components/desktop-shell/DesktopSignInWaiting'
 import { DesktopServerLink } from '@/components/desktop-shell/DesktopServerLink'
 import { useDesktopSignInWaiting } from '@/components/desktop-shell/desktop-sign-in'
+import { Button } from '@/components/ui/button'
+import { MCP_AUTHORIZE_PATH } from '@/lib/mcp/connect'
+import Link from 'next/link'
 
 const PATH_BASE = 'http://next.invalid'
 
 export function AuthPageMethods({ phoneLeadsAlone, showGoogle, skipCaptcha, invitedOnly }: { phoneLeadsAlone: boolean; showGoogle: boolean; skipCaptcha: boolean; invitedOnly: boolean }) {
     const searchParams = useSearchParams()
     const tRetry = useTranslations('auth.oauthRetry')
+    const tPassword = useTranslations('auth.password')
     // A Google or Apple sign-in that failed upstream comes back to `/`, which sends it here with the
     // error folded into `next`: it is said here, and left out of where they go once signed in.
     const asked = new URL(internalPath(searchParams.get('next'), routes.home), PATH_BASE)
@@ -102,6 +106,13 @@ export function AuthPageMethods({ phoneLeadsAlone, showGoogle, skipCaptcha, invi
                 email={beforeEmail => <EmailAuth beforeEmail={beforeEmail} onStepChange={step => funnel.setStep(signupStep('email', step === 'code'))} onSignedIn={enter} skipCaptcha={skipCaptcha} invitedOnly={invitedOnly} />}
             />
             {!invitedOnly && <DesktopServerLink />}
+            {/* An app directory's reviewer (ChatGPT's) signs in with the password an admin gave its
+                account: the way there shows only on the way to an MCP consent. */}
+            {!invitedOnly && next.startsWith(MCP_AUTHORIZE_PATH) && (
+                <Button variant="ghost" size="sm" className="w-full text-muted-foreground" asChild>
+                    <Link href={`/auth?method=password&next=${encodeURIComponent(next)}`}>{tPassword('password')}</Link>
+                </Button>
+            )}
         </>
     )
 }
