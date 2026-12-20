@@ -1,7 +1,7 @@
 import type { PlanRings, PlanWindowView } from '@rerun/contracts'
 
 // The marks a model shows under: every provider the engine runs draws one of these.
-export type ModelProvider = 'rerun' | 'claude' | 'codex' | 'google' | 'opencode' | 'grok' | 'antigravity' | 'kimi' | 'custom'
+export type ModelProvider = 'rerun' | 'claude' | 'codex' | 'google' | 'opencode' | 'grok' | 'antigravity' | 'kimi' | 'azure' | 'microsoft' | 'custom'
 
 export type ChipUsage = PlanRings<PlanWindowView>
 

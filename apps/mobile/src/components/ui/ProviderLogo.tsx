@@ -20,6 +20,14 @@ const GROK_PATH = 'M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.5
 // Moonshot's mark, for a Kimi Code plan (packages/ui/src/beams/model-logos.ts).
 const MOONSHOT_PATH = 'm1.053 16.91 9.538 2.55a21 20.981 0 0 0 .06 2.031l5.956 1.592a12 11.99 0 0 1-15.554-6.172m-1.02-5.79 11.352 3.035a21 20.981 0 0 0-.469 2.01l10.817 2.89a12 11.99 0 0 1-1.845 2.004L.658 15.918a12 11.99 0 0 1-.625-4.796m1.593-5.146L13.573 9.17a21 20.981 0 0 0-1.01 1.874l11.297 3.02a21 20.981 0 0 1-.67 2.362l-11.55-3.087L.125 10.26a12 11.99 0 0 1 1.499-4.285ZM6.067 1.58l11.285 3.016a21 20.981 0 0 0-1.688 1.719l7.824 2.091a21 20.981 0 0 1 .513 2.664L2.107 5.218a12 11.99 0 0 1 3.96-3.638M21.68 4.866 7.222 1.003A12 11.99 0 0 1 21.68 4.866'
 
+// Microsoft Azure's "A" and Microsoft's four squares, in the text colour like xAI's, as on the web.
+const AZURE_PATHS = [
+    'M18.397 15.296H7.4a.51.51 0 00-.347.882l7.066 6.595c.206.192.477.298.758.298h6.226l-2.706-7.775z',
+    'M8.295.857c-.477 0-.9.304-1.053.756L.495 21.605a1.11 1.11 0 001.052 1.466h5.43c.477 0 .9-.304 1.053-.755l1.341-3.975-2.318-2.163a.51.51 0 01.347-.882h3L15.271.857H8.295z',
+    'M17.193 1.613a1.11 1.11 0 00-1.052-.756h-7.81.035c.477 0 .9.304 1.052.756l6.748 19.992a1.11 1.11 0 01-1.052 1.466h-.12 7.895a1.11 1.11 0 001.052-1.466L17.193 1.613z',
+]
+const MICROSOFT_PATHS = ['M2 2h9.5v9.5H2z', 'M12.5 2H22v9.5h-9.5z', 'M2 12.5h9.5V22H2z', 'M12.5 12.5H22V22h-9.5z']
+
 const APP_ICON = require('../../../assets/images/icon.png')
 // iOS's continuous corner, the share of the side the app icon's own rounding takes.
 const ICON_CORNER_SHARE = 0.2237
@@ -67,6 +75,15 @@ export function ProviderLogo({ provider, size = 16, color }: { provider: Provide
         return (
             <Svg width={size} height={size} viewBox="0 0 24 24">
                 <Path d={GEMINI_PATH} fill={ink} />
+            </Svg>
+        )
+    }
+    if (provider === 'azure' || provider === 'microsoft') {
+        return (
+            <Svg width={size} height={size} viewBox="0 0 24 24">
+                {(provider === 'azure' ? AZURE_PATHS : MICROSOFT_PATHS).map(d => (
+                    <Path key={d} d={d} fill={ink} fillRule="evenodd" />
+                ))}
             </Svg>
         )
     }

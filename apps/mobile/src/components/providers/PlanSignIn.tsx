@@ -321,12 +321,13 @@ function StuckHint({ expired, workspacePlan }: { expired: boolean; workspacePlan
     )
 }
 
-export type DeviceCodeProvider = 'grok' | 'kimi'
+export type DeviceCodeProvider = 'grok' | 'kimi' | 'microsoft'
 export type DeviceCodePhase = 'idle' | 'starting' | 'waiting' | 'connected'
 
 const DEVICE_CODE_SCREENS = {
     grok: { title: 'Grok', open: 'grok.openXai' },
     kimi: { title: 'Kimi', open: 'kimi.openKimi' },
+    microsoft: { title: 'Microsoft 365 Copilot', open: 'microsoft.openMicrosoft' },
 } as const
 
 type DeviceCodeSignInProps = {
@@ -340,8 +341,9 @@ type DeviceCodeSignInProps = {
     onBack: () => void
 }
 
-// The web's GrokPlanSteps and KimiPlanSteps: get a code, approve it on the provider's page. Nothing to
-// switch on first, unlike ChatGPT: xAI and Kimi take a code from any account they sign in.
+// The web's DeviceCodePlanSteps: get a code, approve it on the provider's page. Nothing to switch on
+// first, unlike ChatGPT: xAI, Kimi and Microsoft take a code from any account they sign in (a work
+// account, two-step verification included, for Microsoft 365 Copilot).
 export function DeviceCodeSignIn({ provider, phase, pending, expired, error, onGetCode, ending, onBack }: DeviceCodeSignInProps) {
     const theme = useTheme()
     const t = useTranslations('mobileProviders')

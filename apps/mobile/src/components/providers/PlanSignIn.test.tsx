@@ -45,3 +45,19 @@ describe('the device code sign-ins of the app', () => {
         expect(screen.getByText('Open xAI')).toBeTruthy()
     })
 })
+
+describe('the Microsoft 365 Copilot sign-in of the app', () => {
+    const base = { expired: false, error: null, onGetCode: jest.fn(), ending: { kind: 'reconnect' as const }, onBack: jest.fn() }
+
+    it('shows the code to type on Microsoft once it is handed out', async () => {
+        await render(<DeviceCodeSignIn provider="microsoft" {...base} phase="waiting" pending={{ userCode: 'DN5S3DFRX', verificationUrl: 'https://login.microsoft.com/device' }} />)
+        expect(screen.getByText('DN5S3DFRX')).toBeTruthy()
+        expect(screen.getByText('Open Microsoft')).toBeTruthy()
+    })
+
+    it('offers a new code and says why the last one did not go through', async () => {
+        await render(<DeviceCodeSignIn provider="microsoft" {...base} phase="idle" pending={null} expired error="The sign-in was declined on Microsoft. Start it again to connect Microsoft 365 Copilot." />)
+        expect(screen.getByText('The sign-in was declined on Microsoft. Start it again to connect Microsoft 365 Copilot.')).toBeTruthy()
+        expect(screen.getByText('Get a new code')).toBeTruthy()
+    })
+})

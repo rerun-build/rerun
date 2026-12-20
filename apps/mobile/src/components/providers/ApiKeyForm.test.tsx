@@ -37,3 +37,24 @@ describe('the custom endpoint form', () => {
         expect(onConnect).toHaveBeenCalledTimes(1)
     })
 })
+
+const AZURE = { provider: 'azure' as const, kind: 'key' as const, title: 'Microsoft Azure', hint: 'Your company’s Azure AI Foundry resource', suggestedName: 'Microsoft Azure', guide: null }
+
+// A key Azure turned away is replaced on the connection as it is: its address is not asked again.
+describe('the Microsoft Azure form', () => {
+    it('asks for the address of a new resource', async () => {
+        const onConnect = jest.fn()
+        await render(<ApiKeyForm entry={AZURE} name="Azure" onName={jest.fn()} apiKey="key" onApiKey={jest.fn()} baseUrl="" onBaseUrl={jest.fn()} model={{ value: 'gpt-5.4-mini', onChange: jest.fn() }} busy={false} error={null} onConnect={onConnect} onBack={jest.fn()} />)
+        expect(screen.getByTestId('field-base-url')).toBeTruthy()
+        await fireEvent.press(screen.getByText('Connect'))
+        expect(onConnect).not.toHaveBeenCalled()
+    })
+
+    it('takes the key alone on a reconnect', async () => {
+        const onConnect = jest.fn()
+        await render(<ApiKeyForm entry={AZURE} name="Azure" onName={jest.fn()} apiKey="key" onApiKey={jest.fn()} baseUrl="" onBaseUrl={jest.fn()} reconnect busy={false} error={null} onConnect={onConnect} onBack={jest.fn()} />)
+        expect(screen.queryByTestId('field-base-url')).toBeNull()
+        await fireEvent.press(screen.getByText('Connect'))
+        expect(onConnect).toHaveBeenCalledTimes(1)
+    })
+})

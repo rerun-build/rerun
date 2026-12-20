@@ -18,6 +18,8 @@ import {
     type AntigravitySignInStart,
     type UpdateConnectionInput,
     type WorkspaceDefaultInput,
+    type MicrosoftSignInStart,
+    type MicrosoftSignInStatus,
 } from '@rerun/contracts'
 
 import { hub, type Caller } from '@/api/client'
@@ -92,4 +94,15 @@ export async function startAntigravitySignIn(caller: Caller): Promise<Antigravit
 
 export async function finishAntigravitySignIn(caller: Caller, input: AntigravitySignInFinishInput): Promise<string> {
     return (await hub(mobileApi.finishAntigravitySignIn, { ...caller, body: input })).connectionId
+}
+
+// The machine runs Microsoft's device code sign-in: the person types a short code on Microsoft's page in
+// their own browser, and the app polls where it stands. The machine creates the connection itself: what
+// comes back is its id, never a token.
+export async function startMicrosoftSignIn(caller: Caller, connectionId?: string): Promise<MicrosoftSignInStart> {
+    return hub(mobileApi.startMicrosoftSignIn, { ...caller, body: connectionId ? { connectionId } : {} })
+}
+
+export async function pollMicrosoftSignIn(caller: Caller, ticket: string): Promise<MicrosoftSignInStatus> {
+    return hub(mobileApi.pollMicrosoftSignIn, { ...caller, body: { ticket } })
 }

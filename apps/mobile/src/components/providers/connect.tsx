@@ -1,12 +1,12 @@
 import type { AiConnectionMethod } from '@rerun/analytics'
-import { claudeTokenIssue, GROK_SLOW_DOWN_STEP_MS, type AddableProvider, type AiConnectionsView, type AntigravitySignInStart, type ClaudeSignInStart, type CodexSignInStart, type GrokSignInPoll, type GrokSignInPollInput, type GrokSignInStart } from '@rerun/contracts'
+import { azureDeploymentNames, claudeTokenIssue, GROK_SLOW_DOWN_STEP_MS, type AddableProvider, type AiConnectionsView, type AntigravitySignInStart, type ClaudeSignInStart, type CodexSignInStart, type GrokSignInPoll, type GrokSignInPollInput, type GrokSignInStart, type MicrosoftSignInStart } from '@rerun/contracts'
 import * as Clipboard from 'expo-clipboard'
 import * as WebBrowser from 'expo-web-browser'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'use-intl'
 
 import { ApiError, type Caller } from '@/api/client'
-import { createAiConnection, finishAntigravitySignIn, finishClaudeSignIn, pollCodexSignIn, pollGrokSignIn, pollKimiSignIn, replaceAiConnectionKey, startAntigravitySignIn, startClaudeSignIn, startCodexSignIn, startGrokSignIn, startKimiSignIn, updateAiConnection } from '@/api/aiConnections'
+import { createAiConnection, finishAntigravitySignIn, finishClaudeSignIn, pollCodexSignIn, pollGrokSignIn, pollKimiSignIn, pollMicrosoftSignIn, replaceAiConnectionKey, startAntigravitySignIn, startClaudeSignIn, startCodexSignIn, startGrokSignIn, startKimiSignIn, startMicrosoftSignIn, updateAiConnection } from '@/api/aiConnections'
 import { messageOf, useAiConnections } from '@/data/useAiConnections'
 import { track } from '@/lib/analytics'
 import * as Haptics from '@/lib/haptics'
@@ -217,14 +217,16 @@ export function ChatGptConnect({ reconnectId }: { reconnectId: string | null }) 
 // The web's Grok and Kimi sign-ins: a code typed on the provider's page while the hub polls and the
 // connection is stored without the app. A refusal of the moment (a hub out of reach) is polled through,
 // so an approval given meanwhile still lands, up to this many in a row; the provider's own answers end
-// the wait. Only xAI asks to slow down.
-const DEVICE_CODE_SIGN_INS: Record<DeviceCodeProvider, { start: (caller: Caller) => Promise<GrokSignInStart>; poll: (caller: Caller, input: GrokSignInPollInput) => Promise<GrokSignInPoll>; finalRefusals: ReadonlySet<string> }> = {
+// the wait. Only xAI asks to slow down. Microsoft 365 Copilot reads a status of its own: `MicrosoftConnect`.
+type PolledDeviceCodeProvider = Exclude<DeviceCodeProvider, 'microsoft'>
+
+const DEVICE_CODE_SIGN_INS: Record<PolledDeviceCodeProvider, { start: (caller: Caller) => Promise<GrokSignInStart>; poll: (caller: Caller, input: GrokSignInPollInput) => Promise<GrokSignInPoll>; finalRefusals: ReadonlySet<string> }> = {
     grok: { start: startGrokSignIn, poll: pollGrokSignIn, finalRefusals: new Set(['grokSignInDenied', 'grokSignInExpired', 'grokSignInNotStored', 'noMachine', 'workspaceRestoring', 'grokNeedsUpdate', 'signInOtherProvider']) },
     kimi: { start: startKimiSignIn, poll: pollKimiSignIn, finalRefusals: new Set(['kimiSignInExpired', 'kimiAccountAlreadyConnected', 'kimiRuntimeUnavailable', 'noMachine', 'workspaceRestoring', 'kimiNeedsUpdate', 'signInOtherProvider']) },
 }
 const DEVICE_CODE_MAX_FAILED_POLLS = 6
 
-export function DeviceCodeConnect({ provider, reconnectId }: { provider: DeviceCodeProvider; reconnectId: string | null }) {
+export function DeviceCodeConnect({ provider, reconnectId }: { provider: PolledDeviceCodeProvider; reconnectId: string | null }) {
     const { view, caller } = useAiConnections()
     const surface: Surface = reconnectId ? 'reconnect' : 'add_provider'
     const signIn = DEVICE_CODE_SIGN_INS[provider]
@@ -390,14 +392,116 @@ export function AntigravityConnect({ reconnectId }: { reconnectId: string | null
     return <AntigravitySignIn phase={phase} error={error} code={code} onCode={setCode} onOpenGoogle={open} onPaste={paste} onSubmit={() => submit(code)} ending={ending} onBack={() => leave()} />
 }
 
-export function ApiKeyConnect({ provider, reconnectId = null }: { provider: Exclude<AddableProvider, 'claude' | 'codex' | 'grok' | 'antigravity' | 'kimi'>; reconnectId?: string | null }) {
+// A Microsoft sign-in Microsoft or the hub refused, after which only a new code helps.
+const MICROSOFT_FINAL_REFUSALS: ReadonlySet<string> = new Set(['microsoftSignInExpired', 'microsoftCodeRefused', 'microsoftCodeBlocked', 'microsoftSignInDenied', 'microsoftAccountAlreadyConnected', 'microsoftNeedsUpdate', 'signInOtherProvider', 'noMachine', 'workspaceRestoring'])
+// The machine's `failed` status carries one of its own codes; it reads in the person's language here.
+const MICROSOFT_STATUS_REFUSAL = { declined: 'microsoftSignInDenied', code_blocked: 'microsoftCodeBlocked', account_already_connected: 'microsoftAccountAlreadyConnected', expired: 'microsoftSignInExpired', code_refused: 'microsoftCodeRefused' } as const
+const MICROSOFT_MAX_FAILED_POLLS = 6
+
+export function MicrosoftConnect({ reconnectId }: { reconnectId: string | null }) {
+    const { view, caller } = useAiConnections()
+    const surface: Surface = reconnectId ? 'reconnect' : 'add_provider'
+    const [pending, setPending] = useState<MicrosoftSignInStart | null>(null)
+    const [starting, setStarting] = useState(false)
+    const [connectionId, setConnectionId] = useState<string | null>(null)
+    const [expired, setExpired] = useState(false)
+    const [error, setError] = useState<string | null>(null)
+    const ending = useEnding('microsoft', connectionId, Boolean(reconnectId), view, caller)
+    const t = useTranslations('mobileProviders.connect')
+    const tErrors = useTranslations('errors')
+
+    const getCode = async () => {
+        if (!caller || starting) return
+        setStarting(true)
+        setError(null)
+        setExpired(false)
+        try {
+            const next = await startMicrosoftSignIn(caller, reconnectId ?? undefined)
+            setPending(next)
+            // The code is what the person types on Microsoft's page: it is on the clipboard as the page opens.
+            await Clipboard.setStringAsync(next.userCode).catch(() => undefined)
+            WebBrowser.openBrowserAsync(next.verificationUrl)
+        } catch (err) {
+            const message = messageOf(err, t('startFailed'))
+            setError(message)
+            track('ai_connection_failed', { provider: 'microsoft', method: 'oauth', surface, reason: 'start_failed', error: message.slice(0, 200) })
+        } finally {
+            setStarting(false)
+        }
+    }
+
+    // Each poll is armed once the one before has answered: the one that makes the connection can outlast
+    // the interval, and a second one would read the sign-in as expired.
+    useEffect(() => {
+        if (!pending || !caller) return
+        let cancelled = false
+        let failedInARow = 0
+        let timer: ReturnType<typeof setTimeout>
+
+        const poll = async () => {
+            if (Date.now() > pending.expiresAt) {
+                setPending(null)
+                setExpired(true)
+                track('ai_connection_failed', { provider: 'microsoft', method: 'oauth', surface, reason: 'code_expired' })
+                return
+            }
+            let status: Awaited<ReturnType<typeof pollMicrosoftSignIn>>
+            try {
+                status = await pollMicrosoftSignIn(caller, pending.ticket)
+            } catch (err) {
+                if (cancelled) return
+                const final = err instanceof ApiError && err.status < 500 && (err.status === 403 || MICROSOFT_FINAL_REFUSALS.has(err.code ?? ''))
+                if (!final && ++failedInARow < MICROSOFT_MAX_FAILED_POLLS) {
+                    timer = setTimeout(poll, pending.pollIntervalMs)
+                    return
+                }
+                setPending(null)
+                setError(messageOf(err, t('startFailed')))
+                track('ai_connection_failed', { provider: 'microsoft', method: 'oauth', surface, reason: 'device_auth_failed', error: messageOf(err, '').slice(0, 200) })
+                return
+            }
+            if (cancelled) return
+            if (status.state === 'connected' && status.connectionId) {
+                setPending(null)
+                setConnectionId(status.connectionId)
+                connected('microsoft', 'oauth', surface)
+                if (reconnectId) leave()
+                return
+            }
+            if (status.state === 'failed') {
+                const key = status.error ?? ''
+                const code = key in MICROSOFT_STATUS_REFUSAL ? MICROSOFT_STATUS_REFUSAL[key as keyof typeof MICROSOFT_STATUS_REFUSAL] : 'microsoftCodeRefused'
+                setPending(null)
+                if (code === 'microsoftSignInExpired') setExpired(true)
+                else setError(tErrors(code))
+                track('ai_connection_failed', { provider: 'microsoft', method: 'oauth', surface, reason: 'oauth_exchange_failed', error: status.error ?? undefined })
+                return
+            }
+            failedInARow = 0
+            timer = setTimeout(poll, pending.pollIntervalMs)
+        }
+
+        timer = setTimeout(poll, pending.pollIntervalMs)
+        return () => {
+            cancelled = true
+            clearTimeout(timer)
+        }
+    }, [pending, caller, surface, reconnectId, t, tErrors])
+
+    const phase: DeviceCodePhase = connectionId ? 'connected' : pending ? 'waiting' : starting ? 'starting' : 'idle'
+    const shown = pending ? { userCode: pending.userCode, verificationUrl: pending.verificationUrl } : null
+    return <DeviceCodeSignIn provider="microsoft" phase={phase} pending={shown} expired={expired} error={error} onGetCode={getCode} ending={ending} onBack={() => leave()} />
+}
+
+export function ApiKeyConnect({ provider, reconnectId = null }: { provider: Exclude<AddableProvider, 'claude' | 'codex' | 'grok' | 'antigravity' | 'kimi' | 'microsoft'>; reconnectId?: string | null }) {
     const { view, caller } = useAiConnections()
     const entry = view?.addable.find(candidate => candidate.provider === provider)
     const [name, setName] = useState<string | null>(null)
     const [apiKey, setApiKey] = useState('')
     const [baseUrl, setBaseUrl] = useState('')
     // Null until a custom endpoint turns out not to list its models: the form then asks which one to run.
-    const [modelId, setModelId] = useState<string | null>(null)
+    // An Azure resource always needs its deployments named: its key cannot list them.
+    const [modelId, setModelId] = useState<string | null>(provider === 'azure' && !reconnectId ? '' : null)
     const [busy, setBusy] = useState(false)
     const [error, setError] = useState<string | null>(null)
     const t = useTranslations('mobileProviders.connect')
@@ -409,7 +513,7 @@ export function ApiKeyConnect({ provider, reconnectId = null }: { provider: Excl
         setError(null)
         try {
             if (reconnectId) await replaceAiConnectionKey(caller, reconnectId, apiKey.trim())
-            else await createAiConnection(caller, { provider, apiKey: apiKey.trim() || undefined, name: (name ?? entry.suggestedName).trim(), baseUrl: (provider === 'openrouter' || provider === 'custom') && baseUrl.trim() ? baseUrl.trim() : undefined, models: modelId?.trim() ? [modelId.trim()] : undefined })
+            else await createAiConnection(caller, { provider, apiKey: apiKey.trim() || undefined, name: (name ?? entry.suggestedName).trim(), baseUrl: (provider === 'openrouter' || provider === 'custom' || provider === 'azure') && baseUrl.trim() ? baseUrl.trim() : undefined, models: modelId?.trim() ? (provider === 'azure' ? azureDeploymentNames(modelId) : [modelId.trim()]) : undefined })
             connected(provider, 'api_key', reconnectId ? 'reconnect' : 'add_provider')
             leave()
         } catch (err) {
@@ -422,5 +526,5 @@ export function ApiKeyConnect({ provider, reconnectId = null }: { provider: Excl
         }
     }
 
-    return <ApiKeyForm entry={entry} name={name ?? entry.suggestedName} onName={setName} apiKey={apiKey} onApiKey={setApiKey} baseUrl={baseUrl} onBaseUrl={setBaseUrl} model={modelId === null ? undefined : { value: modelId, onChange: setModelId }} busy={busy} error={error} onConnect={connect} onBack={() => leave()} />
+    return <ApiKeyForm entry={entry} name={name ?? entry.suggestedName} onName={setName} apiKey={apiKey} onApiKey={setApiKey} baseUrl={baseUrl} onBaseUrl={setBaseUrl} model={modelId === null ? undefined : { value: modelId, onChange: setModelId }} reconnect={reconnectId !== null} busy={busy} error={error} onConnect={connect} onBack={() => leave()} />
 }

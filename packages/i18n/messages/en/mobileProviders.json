@@ -102,7 +102,9 @@
         "keyOptional": "API key (optional)",
         "modelLabel": "Model ID",
         "keyPlaceholder": "Paste your key",
-        "connect": "Connect"
+        "connect": "Connect",
+        "azureEndpoint": "Endpoint",
+        "azureDeployments": "Deployments"
     },
     "modelSheet": {
         "title": "Select model",
@@ -235,5 +237,17 @@
         "checking": "Checking the code…",
         "paste": "Paste",
         "connect": "Connect"
+    },
+    "microsoft": {
+        "codeStep": "Get a code from Microsoft",
+        "approveStep": "Approve it on Microsoft",
+        "getCode": "Get code",
+        "gettingCode": "Getting code…",
+        "getNewCode": "Get a new code",
+        "copyCode": "Copy code",
+        "openMicrosoft": "Open Microsoft",
+        "enterHint": "Paste the code on Microsoft's page and sign in with your work account. This screen picks it up on its own.",
+        "plans": "Works with a paid Microsoft 365 Copilot licence.",
+        "expired": "That code ran out. Get a new one."
     }
 }
