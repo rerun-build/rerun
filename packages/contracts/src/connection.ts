@@ -6,6 +6,8 @@ import { OPENCODE_SNAPSHOT } from './opencode-snapshot.js'
 import { AGY_DEFAULT_MODEL, agyModelId } from './antigravity.js'
 import { KIMI_DEFAULT_MODEL, kimiModelId } from './kimi.js'
 import { reasoningEffortSchema } from './reasoning-effort.js'
+import { azureConfigSchema } from './azure.js'
+import { COPILOT_DEFAULT_MODEL, COPILOT_TONES } from './microsoft.js'
 
 // The API a `custom` endpoint is spoken to in. Azure's reasoning models refuse tools over chat
 // completions and take them over Responses.
@@ -43,6 +45,9 @@ export const connectionConfigSchema = z.object({
     // Absent is `chat`, what every endpoint was spoken to in before the choice existed.
     wire: customWireSchema.optional(),
     ...SWEPT_CATALOG_FIELDS,
+    // The deployments of a Microsoft Azure resource, their format and their limits, and the models its
+    // subscription had no quota for. Absent on every other provider.
+    azure: azureConfigSchema.optional(),
     createdAt: z.string(),
 })
 export type ConnectionConfig = z.infer<typeof connectionConfigSchema>
@@ -123,7 +128,7 @@ export type CliModels = z.infer<typeof cliModelsSchema>
 // The 1M-context variants of a Claude model run on the same binary entry as the model itself.
 const cliModelKey = (id: string): string => id.replace(/\[1m\]$/, '')
 
-const ACCOUNT_LISTED_PROVIDERS: ReadonlySet<Provider> = new Set(['codex', 'grok', 'antigravity', 'kimi'])
+const ACCOUNT_LISTED_PROVIDERS: ReadonlySet<Provider> = new Set(['codex', 'grok', 'antigravity', 'kimi', 'microsoft'])
 
 // Without a reading nothing is refused: a probe that failed must never lock models that work.
 export function cliServesModel(provider: Provider, cliModels: CliModels | null | undefined, id: string): boolean {
@@ -215,15 +220,7 @@ export const connectionsListSchema = z.object({
 })
 export type ConnectionsList = z.infer<typeof connectionsListSchema>
 
-export const createConnectionSchema = z.object({
-    name: z.string().min(1),
-    provider: providerSchema,
-    models: z.array(z.string()).default([]),
-    baseUrl: z.url().or(z.literal('')).optional(),
-    extraModels: z.array(z.string()).default([]),
-    contextWindow: z.number().int().positive().nullable().optional(),
-    vision: z.boolean().optional(),
-    wire: customWireSchema.optional(),
+export const createConnectionSchema = connectionConfigSchema.omit({ createdAt: true }).extend({
     keys: z.record(z.string(), z.string()).default({}),
 })
 export type CreateConnectionInput = z.infer<typeof createConnectionSchema>
@@ -239,6 +236,7 @@ export const updateConnectionSchema = z.object({
     vision: z.boolean().optional(),
     wire: customWireSchema.optional(),
     ...SWEPT_CATALOG_FIELDS,
+    azure: azureConfigSchema.optional(),
 })
 export type UpdateConnectionInput = z.infer<typeof updateConnectionSchema>
 
@@ -295,6 +293,10 @@ export const CONNECTION_TOKEN_KEY: Record<z.infer<typeof providerSchema>, string
     // The Kimi refresh token `kimi` signed in with. It turns at every refresh: the engine copies the
     // CLI's latest back here after each run, and writes the CLI's file back from here after a restore.
     kimi: 'KIMI_OAUTH_REFRESH_TOKEN',
+    // The key of the Azure resource, one of the two `listKeys` gives.
+    azure: 'AZURE_API_KEY',
+    // The access token of the Microsoft 365 web app's sign-in, refreshed by the engine.
+    microsoft: 'MICROSOFT_OAUTH_TOKEN',
 }
 
 // What is wrong with a value about to be stored as a Claude subscription token, or null when it
@@ -328,6 +330,10 @@ export const CONNECTION_SATELLITE_KEYS: Record<z.infer<typeof providerSchema>, s
     antigravity: ['ANTIGRAVITY_ACCOUNT_EMAIL'],
     // The Kimi account it signed in as (one account per connection), and the region it signed in on.
     kimi: ['KIMI_ACCOUNT_ID', 'KIMI_REGION'],
+    azure: [],
+    // `ACCOUNT` is the work account it signed in as (one account per connection), `AGENT_ID` its Copilot
+    // Studio agent, `MODELS` the models its licence served when it signed in.
+    microsoft: ['MICROSOFT_OAUTH_REFRESH_TOKEN', 'MICROSOFT_OAUTH_EXPIRES_AT', 'MICROSOFT_ACCOUNT', 'MICROSOFT_AGENT_ID', 'MICROSOFT_MODELS'],
 }
 
 // Every env var name that used to live on an agent and now belongs to a connection. What the boot
@@ -427,6 +433,11 @@ export const DEFAULT_CONNECTION_MODELS: Record<z.infer<typeof providerSchema>, s
     // What Kimi Code CLI lists on every account (17/12/2026), K2.8 first: the only model every coding tier
     // serves. The HighSpeed models come with Pro; the account's own list decides what a connection runs.
     kimi: [KIMI_DEFAULT_MODEL, kimiModelId('k3.1-pro'), kimiModelId('k3.1-pro-highspeed'), kimiModelId('kimi-for-coding-highspeed')],
+    // The resource's deployments, read off it or created with it.
+    azure: [],
+    // GPT-5.6 Think first: the model that follows Rerun's tools best (16/12/2026). What the licence serves
+    // the account decides (`cliServesModel`).
+    microsoft: [COPILOT_DEFAULT_MODEL, ...Object.keys(COPILOT_TONES).filter(model => model !== COPILOT_DEFAULT_MODEL)],
 }
 
 // How a connection names itself when nobody has yet: the boot migration builds "Claude (Theo)"
@@ -444,6 +455,8 @@ export const PROVIDER_LABELS: Record<z.infer<typeof providerSchema>, string> = {
     grok: 'Grok',
     antigravity: 'Gemini',
     kimi: 'Kimi',
+    azure: 'Microsoft Azure',
+    microsoft: 'Microsoft 365 Copilot',
 }
 
 // The model the app's picker offers for one coworker, grouped and labelled by the hub with the web

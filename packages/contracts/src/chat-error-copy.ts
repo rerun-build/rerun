@@ -3,6 +3,10 @@ import {
     ANTIGRAVITY_LIMIT,
     ANTIGRAVITY_MODEL_NOT_IN_PLAN,
     ANTIGRAVITY_VERIFY_ACCOUNT,
+    AZURE_DEPLOYMENT_MISSING,
+    MICROSOFT_LIMIT,
+    MICROSOFT_MODEL_NOT_IN_LICENSE,
+    MICROSOFT_NO_LICENSE,
     ANTHROPIC_KEY_NOT_SCOPED,
     CHATGPT_SPEND_CAP,
     CHATGPT_WORKSPACE_CREDITS,
@@ -44,7 +48,7 @@ export function isBudgetExhausted(message: string): boolean {
 // credits), `spend` an organization's monthly cap, `no_subscription` an account with no plan at all,
 // `verify` an account Google holds back until its owner verifies it (`verifyUrl`, when Google gave one).
 export type SubscriptionLimit = {
-    plan: 'claude' | 'chatgpt' | 'opencode' | 'openai' | 'anthropic' | 'grok' | 'google' | 'antigravity' | 'kimi' | null
+    plan: 'claude' | 'chatgpt' | 'opencode' | 'openai' | 'anthropic' | 'grok' | 'google' | 'antigravity' | 'kimi' | 'microsoft' | null
     scope: 'session' | 'weekly' | 'monthly' | 'model' | 'not_in_plan' | 'credits' | 'spend' | 'no_subscription' | 'verify'
     modelName?: string
     resetsAt?: string
@@ -52,7 +56,7 @@ export type SubscriptionLimit = {
 }
 
 // The provider whose mark stands for a plan that ran out, on the web and in the app.
-export const SUBSCRIPTION_PLAN_PROVIDERS = { claude: 'claude', anthropic: 'anthropic', opencode: 'opencode', grok: 'grok', chatgpt: 'openai', openai: 'openai', google: 'google', antigravity: 'antigravity', kimi: 'kimi' } as const satisfies Record<NonNullable<SubscriptionLimit['plan']>, Provider>
+export const SUBSCRIPTION_PLAN_PROVIDERS = { claude: 'claude', anthropic: 'anthropic', opencode: 'opencode', grok: 'grok', chatgpt: 'openai', openai: 'openai', google: 'google', antigravity: 'antigravity', kimi: 'kimi', microsoft: 'microsoft' } as const satisfies Record<NonNullable<SubscriptionLimit['plan']>, Provider>
 
 // Claude appends " · resets 6:50pm (UTC)", Codex ends on "or try again at 4:44 PM.".
 function resetTimeOf(message: string): string | undefined {
@@ -120,6 +124,24 @@ function kimiLimit(message: string, m: string): SubscriptionLimit | null {
     return withReset({ plan: 'kimi', scope }, message)
 }
 
+// An Azure deployment that is gone is no plan of the person's: the notice names the model and offers another.
+function azureLimit(message: string, m: string): SubscriptionLimit | null {
+    if (!m.includes(AZURE_DEPLOYMENT_MISSING.toLowerCase())) return null
+    const id = /azure resource has no deployment `([^`]+)`/i.exec(message)?.[1]
+    return { plan: null, scope: 'not_in_plan', ...(id ? { modelName: modelLabel(id) } : {}) }
+}
+
+// The engine writes these in place of what Copilot answers (see `agents/microsoft/model.ts`).
+function microsoftLimit(message: string, m: string): SubscriptionLimit | null {
+    if (m.includes(MICROSOFT_NO_LICENSE.toLowerCase())) return { plan: 'microsoft', scope: 'not_in_plan' }
+    if (m.includes(MICROSOFT_MODEL_NOT_IN_LICENSE.toLowerCase())) {
+        const id = /microsoft 365 copilot does not serve `([^`]+)`/i.exec(message)?.[1]
+        return { plan: 'microsoft', scope: 'not_in_plan', ...(id ? { modelName: modelLabel(id) } : {}) }
+    }
+    if (!m.includes(MICROSOFT_LIMIT.toLowerCase())) return null
+    return withReset({ plan: 'microsoft', scope: 'session' }, message)
+}
+
 export function describeSubscriptionLimit(raw: string): SubscriptionLimit {
     const message = stripErrorPrefix(raw)
     const m = message.toLowerCase()
@@ -132,6 +154,10 @@ export function describeSubscriptionLimit(raw: string): SubscriptionLimit {
     if (antigravity) return antigravity
     const kimi = kimiLimit(message, m)
     if (kimi) return kimi
+    const azure = azureLimit(message, m)
+    if (azure) return azure
+    const microsoft = microsoftLimit(message, m)
+    if (microsoft) return microsoft
     if (OPENAI_API_CREDITS.test(message)) return { plan: 'openai', scope: 'credits' }
     if (ANTHROPIC_API_CREDITS.test(message)) return { plan: 'anthropic', scope: 'credits' }
     const google = googleQuotaOf(message)
@@ -158,7 +184,7 @@ export function describeSubscriptionLimit(raw: string): SubscriptionLimit {
 // Without a link of its own, Google's answer on its forum is the age check of the account.
 const GOOGLE_AGE_VERIFICATION_URL = 'myaccount.google.com/age-verification'
 
-const PLAN_LABELS: Record<'claude' | 'chatgpt' | 'opencode' | 'grok' | 'antigravity' | 'kimi', string> = { claude: 'Claude', chatgpt: 'ChatGPT', opencode: 'OpenCode Go', grok: 'Grok', antigravity: 'Google AI', kimi: 'Kimi Code' }
+const PLAN_LABELS: Record<'claude' | 'chatgpt' | 'opencode' | 'grok' | 'antigravity' | 'kimi' | 'microsoft', string> = { claude: 'Claude', chatgpt: 'ChatGPT', opencode: 'OpenCode Go', grok: 'Grok', antigravity: 'Google AI', kimi: 'Kimi Code', microsoft: 'Microsoft 365 Copilot' }
 
 type TitledKind = Exclude<ChatErrorKind, 'generic' | 'usage_limit'>
 type ExplainedKind = Exclude<TitledKind, 'run_in_flight'>

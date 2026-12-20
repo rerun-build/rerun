@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { featureRequestSendSchema } from './chat-hitl.js'
 import { hubForemanSideQuestionRequestSchema, hubSideQuestionRequestSchema, sideQuestionErrorSchema, sideQuestionReplySchema } from './chat-side-question.js'
 import { antigravitySignInFinishInputSchema, antigravitySignInStartSchema } from './antigravity.js'
+import { microsoftSignInPollInputSchema, microsoftSignInStartInputSchema, microsoftSignInStartSchema, microsoftSignInStatusSchema } from './microsoft.js'
 import { agentKeysListSchema, createCoworkerSchema, createdCoworkerSchema, updateAgentKeysSchema, updateCoworkerSchema } from './agent.js'
 import { accountDeletionStatusSchema, appSessionSchema, backupCodeRequestSchema, deleteAccountRequestSchema, emailCodePreparedSchema, emailCodeRequestSchema, passkeyAloneSignInRequestSchema, passkeyOptionsSchema, passkeySignInRequestSchema, phoneCodeRequestSchema, phoneCodeSentSchema, phoneSignInRequestSchema, raisedSessionSchema, signInRefusalSchema } from './app-auth.js'
 import { agentViewSchema, boardAgentSchema, boxSchema, coworkerEmailViewSchema, workspaceSummarySchema } from './board.js'
@@ -451,6 +452,8 @@ export const mobileApi = {
     finishAntigravitySignIn: hubEndpoint({ method: 'POST', path: '/api/v1/ai-connections/antigravity/finish', body: antigravitySignInFinishInputSchema, response: aiConnectionCreatedSchema, errors: { 400: hubErrorSchema, 404: hubErrorSchema, ...NO_PLAN } }),
     startKimiSignIn: hubEndpoint({ method: 'POST', path: '/api/v1/ai-connections/kimi/start', response: kimiSignInStartSchema, errors: { 400: hubErrorSchema, ...NO_PLAN } }),
     pollKimiSignIn: hubEndpoint({ method: 'POST', path: '/api/v1/ai-connections/kimi/poll', body: kimiSignInPollInputSchema, response: kimiSignInPollSchema, errors: { 400: hubErrorSchema, 404: hubErrorSchema, ...NO_PLAN } }),
+    startMicrosoftSignIn: hubEndpoint({ method: 'POST', path: '/api/v1/ai-connections/microsoft/start', body: microsoftSignInStartInputSchema, response: microsoftSignInStartSchema, errors: { 400: hubErrorSchema, ...NO_PLAN } }),
+    pollMicrosoftSignIn: hubEndpoint({ method: 'POST', path: '/api/v1/ai-connections/microsoft/poll', body: microsoftSignInPollInputSchema, response: microsoftSignInStatusSchema, errors: { 400: hubErrorSchema, 404: hubErrorSchema, ...NO_PLAN } }),
 
     // The pop-in that offers to connect an AI plan (`planNudgeDue`): when it was shown on the workspace,
     // and one more show, kept before it opens and refused while the last one is too recent.

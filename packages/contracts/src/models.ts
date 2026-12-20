@@ -160,6 +160,8 @@ const CLI_CONTEXT_WINDOW: Partial<Record<Provider, (id: string) => number>> = {
     grok: () => 256_000,
     antigravity: () => 500_000,
     kimi: () => 240_000,
+    // Copilot keeps the conversation itself and states no window: Rerun summarises well before any model's.
+    microsoft: () => 128_000,
 }
 
 // Past this many tokens of prompt, cache reads included, the model bills every token of the call at a
@@ -277,6 +279,13 @@ export const MODEL_LABEL: Record<string, string> = {
     ...Object.fromEntries(OPENCODE_SNAPSHOT.map(model => [model.id, model.label])),
     ...Object.fromEntries(Object.entries(AGY_MODELS).map(([id, model]) => [agyModelId(id), model.label])),
     ...Object.fromEntries(Object.entries(KIMI_MODELS).map(([id, model]) => [kimiModelId(id), model.label])),
+    'copilot/gpt-5.6-think': 'GPT-5.6 Think',
+    'copilot/auto': 'Auto',
+    'copilot/gpt-5.5': 'GPT-5.5',
+    'copilot/gpt-5.5-think': 'GPT-5.5 Think',
+    'copilot/gpt-6.2': 'GPT-6.2',
+    'copilot/claude-sonnet-5': 'Claude Sonnet 5',
+    'copilot/claude-opus': 'Claude Opus',
 }
 
 // Friendly label for a model id; falls back to the raw id for custom/unknown models. Rerun's own

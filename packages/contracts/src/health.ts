@@ -139,6 +139,14 @@ export const ENGINE_CAPABILITY_KIMI = 'connections.kimi'
 // both fields, so the sweep leaves it alone.
 export const ENGINE_CAPABILITY_MODEL_CATALOG = 'connections.model-catalog'
 
+// The engine runs Microsoft Azure AI Foundry connections, OpenAI and Anthropic deployments alike, and
+// probes the deployments typed by hand: the hub offers Microsoft Azure only to a box that says so.
+export const ENGINE_CAPABILITY_AZURE = 'connections.azure'
+
+// The engine runs Microsoft 365 Copilot connections and signs them in (`POST /connections/microsoft/sign-in`):
+// the hub offers the licence only to a box that says so.
+export const ENGINE_CAPABILITY_MICROSOFT = 'connections.microsoft'
+
 // The engine runs custom OpenAI-compatible connections and answers `POST /connections/probe`.
 export const ENGINE_CAPABILITY_CUSTOM = 'connections.custom'
 

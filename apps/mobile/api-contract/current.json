@@ -2594,7 +2594,9 @@
                                                                 "custom",
                                                                 "grok",
                                                                 "antigravity",
-                                                                "kimi"
+                                                                "kimi",
+                                                                "azure",
+                                                                "microsoft"
                                                             ],
                                                             "nullable": true,
                                                             "type": "string"
@@ -2900,7 +2902,9 @@
                                                         "custom",
                                                         "grok",
                                                         "antigravity",
-                                                        "kimi"
+                                                        "kimi",
+                                                        "azure",
+                                                        "microsoft"
                                                     ],
                                                     "nullable": true,
                                                     "type": "string"
@@ -4526,7 +4530,9 @@
                                                             "custom",
                                                             "grok",
                                                             "antigravity",
-                                                            "kimi"
+                                                            "kimi",
+                                                            "azure",
+                                                            "microsoft"
                                                         ],
                                                         "type": "string"
                                                     }
@@ -7394,7 +7400,9 @@
                                                             "custom",
                                                             "grok",
                                                             "antigravity",
-                                                            "kimi"
+                                                            "kimi",
+                                                            "azure",
+                                                            "microsoft"
                                                         ],
                                                         "type": "string"
                                                     },
@@ -7523,7 +7531,9 @@
                                                             "custom",
                                                             "grok",
                                                             "antigravity",
-                                                            "kimi"
+                                                            "kimi",
+                                                            "azure",
+                                                            "microsoft"
                                                         ],
                                                         "type": "string"
                                                     },
@@ -7668,7 +7678,9 @@
                                             "custom",
                                             "grok",
                                             "antigravity",
-                                            "kimi"
+                                            "kimi",
+                                            "azure",
+                                            "microsoft"
                                         ],
                                         "type": "string"
                                     }
@@ -8837,6 +8849,244 @@
                 "x-mobile-api": "startKimiSignIn"
             }
         },
+        "/api/v1/ai-connections/microsoft/poll": {
+            "post": {
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "ticket": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "ticket"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "connectionId": {
+                                            "default": null,
+                                            "nullable": true,
+                                            "type": "string"
+                                        },
+                                        "error": {
+                                            "default": null,
+                                            "nullable": true,
+                                            "type": "string"
+                                        },
+                                        "state": {
+                                            "enum": [
+                                                "waiting",
+                                                "connecting",
+                                                "connected",
+                                                "failed"
+                                            ],
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "state"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        },
+                                        "reason": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "pollMicrosoftSignIn"
+            }
+        },
+        "/api/v1/ai-connections/microsoft/start": {
+            "post": {
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "connectionId": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "expiresAt": {
+                                            "type": "number"
+                                        },
+                                        "pollIntervalMs": {
+                                            "type": "number"
+                                        },
+                                        "ticket": {
+                                            "type": "string"
+                                        },
+                                        "userCode": {
+                                            "type": "string"
+                                        },
+                                        "verificationUrl": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "ticket",
+                                        "userCode",
+                                        "verificationUrl",
+                                        "pollIntervalMs",
+                                        "expiresAt"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        },
+                                        "reason": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "startMicrosoftSignIn"
+            }
+        },
         "/api/v1/ai-connections/pins": {
             "put": {
                 "parameters": [],
@@ -8981,6 +9231,89 @@
                         "application/json": {
                             "schema": {
                                 "properties": {
+                                    "azure": {
+                                        "properties": {
+                                            "deployments": {
+                                                "additionalProperties": {
+                                                    "properties": {
+                                                        "format": {
+                                                            "enum": [
+                                                                "openai",
+                                                                "anthropic",
+                                                                "chat"
+                                                            ],
+                                                            "type": "string"
+                                                        },
+                                                        "model": {
+                                                            "type": "string"
+                                                        },
+                                                        "requestsPerMinute": {
+                                                            "maximum": 9007199254740991,
+                                                            "minimum": 0,
+                                                            "type": "integer"
+                                                        },
+                                                        "tokensPerMinute": {
+                                                            "maximum": 9007199254740991,
+                                                            "minimum": 0,
+                                                            "type": "integer"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "format"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "default": {},
+                                                "type": "object"
+                                            },
+                                            "resource": {
+                                                "properties": {
+                                                    "account": {
+                                                        "type": "string"
+                                                    },
+                                                    "region": {
+                                                        "type": "string"
+                                                    },
+                                                    "resourceGroup": {
+                                                        "type": "string"
+                                                    },
+                                                    "subscriptionId": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "subscriptionId",
+                                                    "resourceGroup",
+                                                    "account",
+                                                    "region"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "unavailable": {
+                                                "default": [],
+                                                "items": {
+                                                    "properties": {
+                                                        "model": {
+                                                            "type": "string"
+                                                        },
+                                                        "reason": {
+                                                            "enum": [
+                                                                "quota"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "model",
+                                                        "reason"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "type": "array"
+                                            }
+                                        },
+                                        "type": "object"
+                                    },
                                     "baseUrl": {
                                         "anyOf": [
                                             {
