@@ -67,18 +67,16 @@
         "clearAll": "Ștergeți tot",
         "shown": "{shownText} din {totalText} {total, plural, one {rulare} few {rulări} other {de rulări}}"
     },
-    "kpi": {
-        "runs": "Rulări",
-        "same": "La fel ca înainte",
-        "vsPrevious": "{percent}%<muted>față de perioada anterioară</muted>",
-        "tokens": "Intrare · ieșire",
-        "inOut": "{input} · {output}",
-        "tokensDetail": "Tokeni citiți și scriși",
-        "cachedDetail": "{cached} din cache",
-        "notPriced": "Fără preț",
-        "notPricedDetail": "Abonament sau model personalizat",
-        "notRecorded": "Neînregistrate",
-        "notRecordedDetail": "Inițiator necunoscut"
+    "figures": {
+        "runs": "{count, plural, one {<n>{countText}</n> rulare} few {<n>{countText}</n> rulări} other {<n>{countText}</n> de rulări}}",
+        "tokens": "<n>{tokens}</n> tokeni",
+        "tokensSplit": "{input} citiți · {output} scriși",
+        "unpriced": "{count, plural, one {<n>{countText}</n> fără preț} few {<n>{countText}</n> fără preț} other {<n>{countText}</n> fără preț}}",
+        "unpricedDetail": "Abonament sau model personalizat",
+        "unattributed": "{count, plural, one {<n>{countText}</n> fără inițiator} few {<n>{countText}</n> fără inițiator} other {<n>{countText}</n> fără inițiator}}",
+        "unattributedDetail": "Inițiator necunoscut",
+        "same": "La fel ca perioada anterioară",
+        "vsBefore": "<change>{percent}%</change> față de perioada anterioară"
     },
     "chart": {
         "spend": "Costuri",
@@ -112,7 +110,9 @@
     "rankings": {
         "coworker": "După coworker",
         "starter": "Pornită de",
-        "model": "După model"
+        "model": "După model",
+        "title": "Cine ce a consumat",
+        "hint": "Faceți clic pe o linie pentru a filtra toată pagina după ea."
     },
     "coverage": {
         "unpriced": "{count, plural, one {# rulare a folosit un model căruia {brand} nu îi poate stabili prețul (abonament, propria cheie sau un endpoint personalizat): tokenii săi sunt numărați, costul nu este inclus.} few {# rulări au folosit un model căruia {brand} nu îi poate stabili prețul (abonament, propria cheie sau un endpoint personalizat): tokenii lor sunt numărați, costul nu este inclus.} other {# de rulări au folosit un model căruia {brand} nu îi poate stabili prețul (abonament, propria cheie sau un endpoint personalizat): tokenii lor sunt numărați, costul nu este inclus.}}",

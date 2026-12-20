@@ -920,11 +920,7 @@
             "billing": "Faturalandırma",
             "home": {
                 "title": "Faturalandırma",
-                "renews": "{brand} Pro · {date} tarihinde yenilenir",
-                "offer": "{brand} Pro · {date} tarihine kadar {offer} teklifi",
-                "ends": "{brand} Pro · {date} tarihinde biter",
-                "declined": "{brand} Pro · ödeme reddedildi",
-                "trial": "Ücretsiz deneme · {count, plural, one {# gün kaldı} other {# gün kaldı}}"
+                "description": "Planınız, kredileriniz, makineniz ve faturalarınız."
             },
             "plan": {
                 "title": "Planı yönet",
@@ -1010,12 +1006,24 @@
                     "ends": "Bitiş: {date}",
                     "monthlyFrom": "{date} tarihinden itibaren aylık"
                 },
-                "monthlyRenews": "Ayda {amount} · {date} tarihinde yenilenir",
-                "monthlyEnds": "Ayda {amount} · {date} tarihinde biter",
-                "yearlyRenews": "Yılda {amount} · {date} tarihinde yenilenir",
-                "yearlyEnds": "Yılda {amount} · {date} tarihinde biter",
                 "trialLine": "{date} tarihine kadar ücretsiz, ardından ayda {amount}",
-                "offerLine": "{date} tarihine kadar {offer} teklifi, ardından ayda {amount}"
+                "offerLine": "{date} tarihine kadar {offer} teklifi, ardından ayda {amount}",
+                "lines": {
+                    "planDetail": "Çalışma alanı, coworker'ları ve Brain",
+                    "slots": "{count, plural, one {# yer} other {# yer}}",
+                    "discount": "İndirim",
+                    "adjustment": "Vergi ve krediler"
+                },
+                "sheet": {
+                    "title": "Sonraki fatura",
+                    "firstTitle": "İlk fatura",
+                    "lastTitle": "Bu dönemden sonra fatura yok",
+                    "on": "{date} tarihinde",
+                    "onCard": "{date} tarihinde, {card} kartından",
+                    "ends": "Plan {date} tarihinde sona erer: başka ücret alınmaz.",
+                    "totalMonth": "Aylık toplam",
+                    "totalYear": "Yıllık toplam"
+                }
             },
             "credits": {
                 "title": "{brand} kredisi",
@@ -1023,13 +1031,15 @@
                 "seeUsage": "Kullanımı gör",
                 "details": "Ayrıntılar",
                 "leftLabel": "Kalan kredi",
-                "month": "Bu ay {month} / {total}",
-                "monthAndPacks": "Bu ay {month} / {total} · paketlerden {packs}",
                 "trialLine": "Deneme kredileri, Pro başladığında aktarılır",
                 "locked": {
                     "pastDue": "Önce reddedilen faturayı ödeyin.",
                     "canceling": "Kredi eklemek için Pro'yu sürdürün."
-                }
+                },
+                "left": "{count, plural, one {<n>{countText}</n> kredi kaldı} other {<n>{countText}</n> kredi kaldı}}",
+                "monthOf": "Aylık {total} içinden {month}",
+                "monthOfAndPacks": "Aylık {total} içinden {month} · paketlerden {packs}",
+                "resets": "Ay, {date} tarihinde {total} ile yeniden başlar."
             },
             "machine": {
                 "title": "Makine",
@@ -1053,14 +1063,18 @@
             "apps": {
                 "title": "Ücretli uygulamalar",
                 "manage": "Yerleri yönet",
-                "off": "Kapalı",
-                "slots": "{count} · {amount}"
+                "notOn": "Kapalı",
+                "slotsMonthly": "{count, plural, one {# yer} other {# yer}} · {amount}/ay",
+                "slotsYearly": "{count, plural, one {# yer} other {# yer}} · {amount}/yıl"
             },
             "payment": {
                 "title": "Ödeme",
                 "update": "Güncelle",
                 "add": "Kart ekle",
-                "noCard": "Henüz kart yok"
+                "noCard": "Henüz kart yok",
+                "change": "Kartı değiştir",
+                "declinedOn": "{date} tarihinde reddedildi",
+                "billedTo": "Fatura alıcısı: {name}"
             },
             "history": "Geçmiş",
             "allInvoices": "Tüm faturalar",

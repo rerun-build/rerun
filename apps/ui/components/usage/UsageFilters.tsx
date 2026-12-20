@@ -139,14 +139,16 @@ export function FilterBar({ api, period, now, earliest, options, shown, total, f
     const { filters, setValues, toggle, clear, setPeriod, activeCount } = api
     return (
         <div className="flex flex-col gap-2">
-            <div className="flex flex-wrap items-center gap-2">
-                <PeriodPicker period={period} now={now} earliest={earliest} format={format} onChange={setPeriod} />
-                {DIMENSIONS.map(dimension => (
-                    <FilterSelect key={dimension} label={t(dimension)} options={options[dimension]} values={filters.values[dimension]} onChange={values => setValues(dimension, dimension === 'pricing' ? (values as Pricing[]) : values)} />
-                ))}
-                <Button variant="outline" size="sm" className="ms-auto h-9" onClick={onExport} disabled={shown === 0}>
+            <div className="flex items-start gap-2">
+                <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+                    <PeriodPicker period={period} now={now} earliest={earliest} format={format} onChange={setPeriod} />
+                    {DIMENSIONS.map(dimension => (
+                        <FilterSelect key={dimension} label={t(dimension)} options={options[dimension]} values={filters.values[dimension]} onChange={values => setValues(dimension, dimension === 'pricing' ? (values as Pricing[]) : values)} />
+                    ))}
+                </div>
+                <Button variant="outline" size="sm" className="h-9 shrink-0" onClick={onExport} disabled={shown === 0} aria-label={t('export')}>
                     <DownloadIcon className="size-3.5" />
-                    <span className="max-sm:sr-only">{t('export')}</span>
+                    <span className="@max-2xl:sr-only">{t('export')}</span>
                 </Button>
             </div>
             {activeCount > 0 && (

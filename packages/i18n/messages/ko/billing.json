@@ -920,11 +920,7 @@
             "billing": "결제",
             "home": {
                 "title": "결제",
-                "renews": "{brand} Pro · {date} 갱신",
-                "offer": "{brand} Pro · {date}까지 {offer} 혜택",
-                "ends": "{brand} Pro · {date} 종료",
-                "declined": "{brand} Pro · 결제 거절됨",
-                "trial": "무료 체험 · {count, plural, other {#일 남음}}"
+                "description": "요금제, 크레딧, 머신, 청구서"
             },
             "plan": {
                 "title": "요금제 관리",
@@ -1010,12 +1006,24 @@
                     "ends": "{date} 종료",
                     "monthlyFrom": "{date}부터 월간"
                 },
-                "monthlyRenews": "월 {amount} · {date} 갱신",
-                "monthlyEnds": "월 {amount} · {date} 종료",
-                "yearlyRenews": "연 {amount} · {date} 갱신",
-                "yearlyEnds": "연 {amount} · {date} 종료",
                 "trialLine": "{date}까지 무료, 이후 월 {amount}",
-                "offerLine": "{date}까지 {offer} 혜택, 이후 월 {amount}"
+                "offerLine": "{date}까지 {offer} 혜택, 이후 월 {amount}",
+                "lines": {
+                    "planDetail": "워크스페이스, 동료, Brain",
+                    "slots": "{count, plural, other {슬롯 #개}}",
+                    "discount": "할인",
+                    "adjustment": "세금 및 크레딧"
+                },
+                "sheet": {
+                    "title": "다음 청구서",
+                    "firstTitle": "첫 청구서",
+                    "lastTitle": "이번 기간 이후 청구 없음",
+                    "on": "{date} 청구",
+                    "onCard": "{date} 청구 · {card}",
+                    "ends": "요금제가 {date}에 종료돼요. 이후에는 청구되지 않아요.",
+                    "totalMonth": "월 합계",
+                    "totalYear": "연 합계"
+                }
             },
             "credits": {
                 "title": "{brand} 크레딧",
@@ -1023,13 +1031,15 @@
                 "seeUsage": "사용량 보기",
                 "details": "자세히",
                 "leftLabel": "남은 크레딧",
-                "month": "이번 달 {total} 중 {month}",
-                "monthAndPacks": "이번 달 {total} 중 {month} · 팩 {packs}",
                 "trialLine": "체험 크레딧, Pro를 시작해도 이어져요",
                 "locked": {
                     "pastDue": "거절된 청구서를 먼저 결제하세요.",
                     "canceling": "크레딧을 추가하려면 Pro를 다시 시작하세요."
-                }
+                },
+                "left": "{count, plural, other {<n>{countText}</n> 크레딧 남음}}",
+                "monthOf": "이번 달 {total} 중 {month}",
+                "monthOfAndPacks": "이번 달 {total} 중 {month} · 팩 {packs}",
+                "resets": "{date}에 {total} 크레딧으로 새 달이 시작돼요."
             },
             "machine": {
                 "title": "머신",
@@ -1053,14 +1063,18 @@
             "apps": {
                 "title": "유료 앱",
                 "manage": "슬롯 관리",
-                "off": "꺼짐",
-                "slots": "{count} · {amount}"
+                "notOn": "사용 안 함",
+                "slotsMonthly": "{count, plural, other {슬롯 #개}} · {amount}/월",
+                "slotsYearly": "{count, plural, other {슬롯 #개}} · {amount}/년"
             },
             "payment": {
                 "title": "결제 수단",
                 "update": "변경",
                 "add": "카드 추가",
-                "noCard": "아직 카드 없음"
+                "noCard": "아직 카드 없음",
+                "change": "카드 변경",
+                "declinedOn": "{date} 결제 거절됨",
+                "billedTo": "청구 대상: {name}"
             },
             "history": "내역",
             "allInvoices": "모든 청구서",

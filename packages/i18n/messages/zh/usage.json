@@ -67,18 +67,16 @@
         "clearAll": "全部清除",
         "shown": "{shownText} / {totalText} {total, plural, other {次运行}}"
     },
-    "kpi": {
-        "runs": "运行",
-        "same": "与之前持平",
-        "vsPrevious": "{percent}%<muted>较上期</muted>",
-        "tokens": "输入 · 输出",
-        "inOut": "{input} · {output}",
-        "tokensDetail": "读取和写入的 token",
-        "cachedDetail": "缓存 {cached}",
-        "notPriced": "未定价",
-        "notPricedDetail": "订阅或自定义模型",
-        "notRecorded": "未记录",
-        "notRecordedDetail": "发起方未知"
+    "figures": {
+        "runs": "{count, plural, other {<n>{countText}</n> 次运行}}",
+        "tokens": "<n>{tokens}</n> token",
+        "tokensSplit": "读取 {input} · 写入 {output}",
+        "unpriced": "{count, plural, other {<n>{countText}</n> 次未计价}}",
+        "unpricedDetail": "订阅或自定义模型",
+        "unattributed": "{count, plural, other {<n>{countText}</n> 次发起者未知}}",
+        "unattributedDetail": "发起者未知",
+        "same": "与上一周期持平",
+        "vsBefore": "较上一周期 <change>{percent}%</change>"
     },
     "chart": {
         "spend": "花费",
@@ -112,7 +110,9 @@
     "rankings": {
         "coworker": "按同事",
         "starter": "发起方",
-        "model": "按模型"
+        "model": "按模型",
+        "title": "谁用了多少",
+        "hint": "点击某一行，整页只看该项。"
     },
     "coverage": {
         "unpriced": "{count, plural, other {# 次运行使用了 {brand} 无法定价的模型（订阅、您自己的密钥或自定义端点）：已统计其 token，费用未计入。}}",

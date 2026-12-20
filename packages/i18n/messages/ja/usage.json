@@ -67,18 +67,16 @@
         "clearAll": "すべてクリア",
         "shown": "{totalText}件中{shownText}件の{total, plural, other {実行}}"
     },
-    "kpi": {
-        "runs": "実行",
-        "same": "前期間と同じ",
-        "vsPrevious": "{percent}%<muted>前期間比</muted>",
-        "tokens": "入力・出力",
-        "inOut": "{input} · {output}",
-        "tokensDetail": "読み込み・書き出しトークン",
-        "cachedDetail": "キャッシュ{cached}",
-        "notPriced": "価格なし",
-        "notPricedDetail": "サブスクリプションまたはカスタムモデル",
-        "notRecorded": "記録なし",
-        "notRecordedDetail": "開始元が不明"
+    "figures": {
+        "runs": "{count, plural, other {<n>{countText}</n>回の実行}}",
+        "tokens": "<n>{tokens}</n>トークン",
+        "tokensSplit": "読み取り{input} · 書き込み{output}",
+        "unpriced": "{count, plural, other {<n>{countText}</n>件は価格なし}}",
+        "unpricedDetail": "サブスクリプションまたはカスタムモデル",
+        "unattributed": "{count, plural, other {<n>{countText}</n>件は開始者不明}}",
+        "unattributedDetail": "開始者不明",
+        "same": "前の期間と同じ",
+        "vsBefore": "前の期間比<change>{percent}%</change>"
     },
     "chart": {
         "spend": "費用",
@@ -112,7 +110,9 @@
     "rankings": {
         "coworker": "コワーカー別",
         "starter": "開始元",
-        "model": "モデル別"
+        "model": "モデル別",
+        "title": "誰が何を使ったか",
+        "hint": "行をクリックすると、ページ全体をその項目だけに絞り込みます。"
     },
     "coverage": {
         "unpriced": "{count, plural, other {#件の実行で{brand}が価格を算出できないモデル（サブスクリプション、ご自身のキー、またはカスタムエンドポイント）が使われました。トークンは集計されますが、費用には含まれません。}}",

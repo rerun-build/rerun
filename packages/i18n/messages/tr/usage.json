@@ -67,18 +67,16 @@
         "clearAll": "Tümünü temizle",
         "shown": "{shownText} / {totalText} {total, plural, one {çalıştırma} other {çalıştırma}}"
     },
-    "kpi": {
-        "runs": "Çalıştırmalar",
-        "same": "Öncekiyle aynı",
-        "vsPrevious": "%{percent}<muted>önceki döneme göre</muted>",
-        "tokens": "Girdi · çıktı",
-        "inOut": "{input} · {output}",
-        "tokensDetail": "Okunan ve yazılan token",
-        "cachedDetail": "{cached} önbellekte",
-        "notPriced": "Fiyatlandırılmamış",
-        "notPricedDetail": "Abonelik veya özel model",
-        "notRecorded": "Kaydedilmedi",
-        "notRecordedDetail": "Bilinen başlatan yok"
+    "figures": {
+        "runs": "{count, plural, one {<n>{countText}</n> çalıştırma} other {<n>{countText}</n> çalıştırma}}",
+        "tokens": "<n>{tokens}</n> token",
+        "tokensSplit": "{input} okundu · {output} yazıldı",
+        "unpriced": "{count, plural, one {<n>{countText}</n> fiyatlandırılmamış} other {<n>{countText}</n> fiyatlandırılmamış}}",
+        "unpricedDetail": "Abonelik veya özel model",
+        "unattributed": "{count, plural, one {<n>{countText}</n> başlatanı bilinmiyor} other {<n>{countText}</n> başlatanı bilinmiyor}}",
+        "unattributedDetail": "Başlatan bilinmiyor",
+        "same": "Önceki dönemle aynı",
+        "vsBefore": "Önceki döneme göre <change>%{percent}</change>"
     },
     "chart": {
         "spend": "Harcama",
@@ -112,7 +110,9 @@
     "rankings": {
         "coworker": "Coworker'a göre",
         "starter": "Başlatan",
-        "model": "Modele göre"
+        "model": "Modele göre",
+        "title": "Kim ne harcadı",
+        "hint": "Sayfada yalnızca onu görmek için bir satıra tıklayın."
     },
     "coverage": {
         "unpriced": "{count, plural, one {# çalıştırma, {brand} tarafından fiyatlandırılamayan bir model kullandı (abonelik, kendi anahtarınız veya özel bir uç nokta): token'ları sayılır, maliyeti hariç tutulur.} other {# çalıştırma, {brand} tarafından fiyatlandırılamayan bir model kullandı (abonelik, kendi anahtarınız veya özel bir uç nokta): token'ları sayılır, maliyetleri hariç tutulur.}}",

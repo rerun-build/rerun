@@ -920,11 +920,7 @@
             "billing": "Abrechnung",
             "home": {
                 "title": "Abrechnung",
-                "renews": "{brand} Pro · verlängert sich am {date}",
-                "offer": "{brand} Pro · {offer}-Angebot bis {date}",
-                "ends": "{brand} Pro · endet am {date}",
-                "declined": "{brand} Pro · Zahlung abgelehnt",
-                "trial": "Kostenlose Testphase · {count, plural, one {noch # Tag} other {noch # Tage}}"
+                "description": "Dein Tarif, deine Credits, deine Maschine und deine Rechnungen."
             },
             "plan": {
                 "title": "Tarif verwalten",
@@ -1010,12 +1006,24 @@
                     "ends": "Endet am {date}",
                     "monthlyFrom": "Monatlich ab {date}"
                 },
-                "monthlyRenews": "{amount} pro Monat · verlängert sich am {date}",
-                "monthlyEnds": "{amount} pro Monat · endet am {date}",
-                "yearlyRenews": "{amount} pro Jahr · verlängert sich am {date}",
-                "yearlyEnds": "{amount} pro Jahr · endet am {date}",
                 "trialLine": "Kostenlos bis {date}, danach {amount} pro Monat",
-                "offerLine": "{offer}-Angebot bis {date}, danach {amount} pro Monat"
+                "offerLine": "{offer}-Angebot bis {date}, danach {amount} pro Monat",
+                "lines": {
+                    "planDetail": "Der Workspace, seine Coworker und das Brain",
+                    "slots": "{count, plural, one {# Slot} other {# Slots}}",
+                    "discount": "Rabatt",
+                    "adjustment": "Steuern und Guthaben"
+                },
+                "sheet": {
+                    "title": "Nächste Rechnung",
+                    "firstTitle": "Erste Rechnung",
+                    "lastTitle": "Keine Rechnung nach diesem Zeitraum",
+                    "on": "Am {date}",
+                    "onCard": "Am {date}, über {card}",
+                    "ends": "Der Tarif endet am {date}: Danach wird nichts mehr berechnet.",
+                    "totalMonth": "Gesamt pro Monat",
+                    "totalYear": "Gesamt pro Jahr"
+                }
             },
             "credits": {
                 "title": "{brand}-Guthaben",
@@ -1023,13 +1031,15 @@
                 "seeUsage": "Nutzung ansehen",
                 "details": "Details",
                 "leftLabel": "Verbleibendes Guthaben",
-                "month": "{month} von {total} diesen Monat",
-                "monthAndPacks": "{month} von {total} diesen Monat · {packs} aus Paketen",
                 "trialLine": "Testguthaben, wird übernommen, sobald Pro startet",
                 "locked": {
                     "pastDue": "Bezahle zuerst die abgelehnte Rechnung.",
                     "canceling": "Setze Pro fort, um Guthaben hinzuzufügen."
-                }
+                },
+                "left": "{count, plural, one {<n>{countText}</n> Credit übrig} other {<n>{countText}</n> Credits übrig}}",
+                "monthOf": "{month} von {total} dieses Monats",
+                "monthOfAndPacks": "{month} von {total} dieses Monats · {packs} aus Paketen",
+                "resets": "Am {date} startet der Monat wieder mit {total}."
             },
             "machine": {
                 "title": "Maschine",
@@ -1053,14 +1063,18 @@
             "apps": {
                 "title": "Kostenpflichtige Apps",
                 "manage": "Slots verwalten",
-                "off": "Aus",
-                "slots": "{count} · {amount}"
+                "notOn": "Nicht aktiv",
+                "slotsMonthly": "{count, plural, one {# Slot} other {# Slots}} · {amount}/Monat",
+                "slotsYearly": "{count, plural, one {# Slot} other {# Slots}} · {amount}/Jahr"
             },
             "payment": {
                 "title": "Zahlung",
                 "update": "Ändern",
                 "add": "Karte hinzufügen",
-                "noCard": "Noch keine Karte"
+                "noCard": "Noch keine Karte",
+                "change": "Karte ändern",
+                "declinedOn": "Abgelehnt am {date}",
+                "billedTo": "Rechnung an {name}"
             },
             "history": "Verlauf",
             "allInvoices": "Alle Rechnungen",

@@ -1,6 +1,6 @@
 'use client'
 
-import { agentAddress, modelLabel } from '@rerun/contracts'
+import { agentAddress, formatAmount, modelLabel, PLAN_CURRENCY } from '@rerun/contracts'
 import { formatDate, formatNumber, shortRelativeTime } from '@rerun/i18n/format'
 import { MODEL_ICONS, type ModelLogoSlug } from '@rerun/ui/beams'
 import { CoworkerFace, MemberAvatar } from '@rerun/ui/inbox'
@@ -22,7 +22,8 @@ export function useUsageFormat() {
     const locale = useLocale()
     const t = useTranslations('usage')
     return useMemo(() => {
-        const money = (dollars: number) => formatNumber(dollars, locale, { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        // Dollars as Billing writes them ("$21.40", "$9"), whatever the language around them.
+        const money = (dollars: number) => formatAmount(Math.round(dollars * 100), PLAN_CURRENCY)
         const tokens = (n: number) => formatNumber(n, locale, { notation: 'compact', maximumFractionDigits: 1 })
         return {
             usd: (micros: number) => {

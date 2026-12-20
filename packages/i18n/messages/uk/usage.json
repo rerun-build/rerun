@@ -67,18 +67,16 @@
         "clearAll": "Очистити все",
         "shown": "{shownText} з {totalText} {total, plural, one {запуску} few {запусків} many {запусків} other {запуску}}"
     },
-    "kpi": {
-        "runs": "Запуски",
-        "same": "Як і раніше",
-        "vsPrevious": "{percent}%<muted>порівняно з попереднім</muted>",
-        "tokens": "Вхід · вихід",
-        "inOut": "{input} · {output}",
-        "tokensDetail": "Прочитані й записані токени",
-        "cachedDetail": "{cached} з кешу",
-        "notPriced": "Без ціни",
-        "notPricedDetail": "Підписка або власна модель",
-        "notRecorded": "Не записано",
-        "notRecordedDetail": "Невідомо, хто запустив"
+    "figures": {
+        "runs": "{count, plural, one {<n>{countText}</n> запуск} few {<n>{countText}</n> запуски} many {<n>{countText}</n> запусків} other {<n>{countText}</n> запуску}}",
+        "tokens": "<n>{tokens}</n> токенів",
+        "tokensSplit": "{input} прочитано · {output} записано",
+        "unpriced": "{count, plural, one {<n>{countText}</n> без ціни} few {<n>{countText}</n> без ціни} many {<n>{countText}</n> без ціни} other {<n>{countText}</n> без ціни}}",
+        "unpricedDetail": "Підписка або власна модель",
+        "unattributed": "{count, plural, one {<n>{countText}</n> без ініціатора} few {<n>{countText}</n> без ініціатора} many {<n>{countText}</n> без ініціатора} other {<n>{countText}</n> без ініціатора}}",
+        "unattributedDetail": "Ініціатор невідомий",
+        "same": "Як у попередньому періоді",
+        "vsBefore": "<change>{percent}%</change> проти попереднього періоду"
     },
     "chart": {
         "spend": "Витрати",
@@ -112,7 +110,9 @@
     "rankings": {
         "coworker": "За колегою",
         "starter": "Хто запустив",
-        "model": "За моделлю"
+        "model": "За моделлю",
+        "title": "Хто скільки витратив",
+        "hint": "Натисніть рядок, щоб бачити на сторінці лише його."
     },
     "coverage": {
         "unpriced": "{count, plural, one {# запуск використав модель, яку {brand} не може оцінити (підписка, ваш ключ або власний endpoint): токени враховано, вартість ні.} few {# запуски використали модель, яку {brand} не може оцінити (підписка, ваш ключ або власний endpoint): токени враховано, вартість ні.} many {# запусків використали модель, яку {brand} не може оцінити (підписка, ваш ключ або власний endpoint): токени враховано, вартість ні.} other {# запуску використали модель, яку {brand} не може оцінити (підписка, ваш ключ або власний endpoint): токени враховано, вартість ні.}}",

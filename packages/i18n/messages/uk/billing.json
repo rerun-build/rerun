@@ -920,11 +920,7 @@
             "billing": "Оплата",
             "home": {
                 "title": "Оплата",
-                "renews": "{brand} Pro · поновлення {date}",
-                "offer": "{brand} Pro · пропозиція {offer} до {date}",
-                "ends": "{brand} Pro · завершується {date}",
-                "declined": "{brand} Pro · платіж відхилено",
-                "trial": "Пробний період · {count, plural, one {залишився # день} few {залишилося # дні} many {залишилося # днів} other {залишилося # дня}}"
+                "description": "Ваш план, кредити, машина й рахунки."
             },
             "plan": {
                 "title": "Керування планом",
@@ -1010,12 +1006,24 @@
                     "ends": "Завершується {date}",
                     "monthlyFrom": "Щомісяця з {date}"
                 },
-                "monthlyRenews": "{amount} на місяць · поновлення {date}",
-                "monthlyEnds": "{amount} на місяць · завершується {date}",
-                "yearlyRenews": "{amount} на рік · поновлення {date}",
-                "yearlyEnds": "{amount} на рік · завершується {date}",
                 "trialLine": "Безкоштовно до {date}, потім {amount} на місяць",
-                "offerLine": "Пропозиція {offer} до {date}, потім {amount} на місяць"
+                "offerLine": "Пропозиція {offer} до {date}, потім {amount} на місяць",
+                "lines": {
+                    "planDetail": "Робочий простір, його колеги і Brain",
+                    "slots": "{count, plural, one {# слот} few {# слоти} many {# слотів} other {# слота}}",
+                    "discount": "Знижка",
+                    "adjustment": "Податки та кредити"
+                },
+                "sheet": {
+                    "title": "Наступний рахунок",
+                    "firstTitle": "Перший рахунок",
+                    "lastTitle": "Після цього періоду рахунків немає",
+                    "on": "Дата: {date}",
+                    "onCard": "Дата: {date}, картка {card}",
+                    "ends": "План завершується {date}: більше нічого не списується.",
+                    "totalMonth": "Разом за місяць",
+                    "totalYear": "Разом за рік"
+                }
             },
             "credits": {
                 "title": "Кредити {brand}",
@@ -1023,13 +1031,15 @@
                 "seeUsage": "Використання",
                 "details": "Деталі",
                 "leftLabel": "Залишок кредитів",
-                "month": "{month} з {total} цього місяця",
-                "monthAndPacks": "{month} з {total} цього місяця · {packs} з пакетів",
                 "trialLine": "Пробні кредити, переходять у Pro, коли він почнеться",
                 "locked": {
                     "pastDue": "Спершу сплатіть відхилений рахунок.",
                     "canceling": "Відновіть Pro, щоб додати кредити."
-                }
+                },
+                "left": "{count, plural, one {<n>{countText}</n> кредит лишився} few {<n>{countText}</n> кредити лишилося} many {<n>{countText}</n> кредитів лишилося} other {<n>{countText}</n> кредиту лишилося}}",
+                "monthOf": "{month} з {total} на місяць",
+                "monthOfAndPacks": "{month} з {total} на місяць · {packs} з пакетів",
+                "resets": "{date} місячний запас оновиться до {total}."
             },
             "machine": {
                 "title": "Машина",
@@ -1053,14 +1063,18 @@
             "apps": {
                 "title": "Платні застосунки",
                 "manage": "Керувати слотами",
-                "off": "Вимкнено",
-                "slots": "{count} · {amount}"
+                "notOn": "Вимкнено",
+                "slotsMonthly": "{count, plural, one {# слот} few {# слоти} many {# слотів} other {# слота}} · {amount}/міс.",
+                "slotsYearly": "{count, plural, one {# слот} few {# слоти} many {# слотів} other {# слота}} · {amount}/рік"
             },
             "payment": {
                 "title": "Оплата",
                 "update": "Оновити",
                 "add": "Додати картку",
-                "noCard": "Картки ще немає"
+                "noCard": "Картки ще немає",
+                "change": "Змінити картку",
+                "declinedOn": "Відхилено {date}",
+                "billedTo": "Платник: {name}"
             },
             "history": "Історія",
             "allInvoices": "Усі рахунки",

@@ -67,18 +67,16 @@
         "clearAll": "Сбросить всё",
         "shown": "{shownText} из {totalText} {total, plural, one {запуска} few {запусков} many {запусков} other {запусков}}"
     },
-    "kpi": {
-        "runs": "Запуски",
-        "same": "Как и раньше",
-        "vsPrevious": "{percent}%<muted>к предыдущему</muted>",
-        "tokens": "Вход · выход",
-        "inOut": "{input} · {output}",
-        "tokensDetail": "Прочитано и записано токенов",
-        "cachedDetail": "из кэша: {cached}",
-        "notPriced": "Без цены",
-        "notPricedDetail": "Подписка или своя модель",
-        "notRecorded": "Не записано",
-        "notRecordedDetail": "Кто запустил, неизвестно"
+    "figures": {
+        "runs": "{count, plural, one {<n>{countText}</n> запуск} few {<n>{countText}</n> запуска} many {<n>{countText}</n> запусков} other {<n>{countText}</n> запуска}}",
+        "tokens": "<n>{tokens}</n> токенов",
+        "tokensSplit": "чтение {input} · запись {output}",
+        "unpriced": "{count, plural, one {<n>{countText}</n> без цены} few {<n>{countText}</n> без цены} many {<n>{countText}</n> без цены} other {<n>{countText}</n> без цены}}",
+        "unpricedDetail": "Подписка или своя модель",
+        "unattributed": "{count, plural, one {<n>{countText}</n> без инициатора} few {<n>{countText}</n> без инициатора} many {<n>{countText}</n> без инициатора} other {<n>{countText}</n> без инициатора}}",
+        "unattributedDetail": "Инициатор неизвестен",
+        "same": "Как в прошлом периоде",
+        "vsBefore": "<change>{percent}%</change> к прошлому периоду"
     },
     "chart": {
         "spend": "Расходы",
@@ -112,7 +110,9 @@
     "rankings": {
         "coworker": "По коллегам",
         "starter": "Кто запустил",
-        "model": "По моделям"
+        "model": "По моделям",
+        "title": "Кто сколько потратил",
+        "hint": "Нажмите на строку, чтобы оставить на странице только её."
     },
     "coverage": {
         "unpriced": "{count, plural, one {# запуск использовал модель, цену которой {brand} определить не может (подписка, ваш ключ или собственный эндпоинт): его токены посчитаны, стоимость не учтена.} few {# запуска использовали модель, цену которой {brand} определить не может (подписка, ваш ключ или собственный эндпоинт): их токены посчитаны, стоимость не учтена.} many {# запусков использовали модель, цену которой {brand} определить не может (подписка, ваш ключ или собственный эндпоинт): их токены посчитаны, стоимость не учтена.} other {# запуска использовали модель, цену которой {brand} определить не может (подписка, ваш ключ или собственный эндпоинт): их токены посчитаны, стоимость не учтена.}}",

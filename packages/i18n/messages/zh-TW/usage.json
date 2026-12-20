@@ -67,18 +67,16 @@
         "clearAll": "全部清除",
         "shown": "{shownText} / {totalText} {total, plural, other {次執行}}"
     },
-    "kpi": {
-        "runs": "執行",
-        "same": "與先前相同",
-        "vsPrevious": "{percent}%<muted>較上期</muted>",
-        "tokens": "輸入 · 輸出",
-        "inOut": "{input} · {output}",
-        "tokensDetail": "讀取與寫入的 token",
-        "cachedDetail": "快取 {cached}",
-        "notPriced": "未定價",
-        "notPricedDetail": "訂閱或自訂模型",
-        "notRecorded": "未記錄",
-        "notRecordedDetail": "啟動者不明"
+    "figures": {
+        "runs": "{count, plural, other {<n>{countText}</n> 次執行}}",
+        "tokens": "<n>{tokens}</n> token",
+        "tokensSplit": "讀取 {input} · 寫入 {output}",
+        "unpriced": "{count, plural, other {<n>{countText}</n> 次未計價}}",
+        "unpricedDetail": "訂閱或自訂模型",
+        "unattributed": "{count, plural, other {<n>{countText}</n> 次發起者不明}}",
+        "unattributedDetail": "發起者不明",
+        "same": "與上一期間相同",
+        "vsBefore": "較上一期間 <change>{percent}%</change>"
     },
     "chart": {
         "spend": "花費",
@@ -112,7 +110,9 @@
     "rankings": {
         "coworker": "依同事",
         "starter": "啟動者",
-        "model": "依模型"
+        "model": "依模型",
+        "title": "誰用了多少",
+        "hint": "點選某一列，整頁只檢視該項。"
     },
     "coverage": {
         "unpriced": "{count, plural, other {# 次執行使用了 {brand} 無法定價的模型（訂閱、您自己的金鑰或自訂端點）：已計算其 token，但未計入費用。}}",

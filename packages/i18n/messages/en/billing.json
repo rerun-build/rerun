@@ -92,7 +92,6 @@
         "lifetime.slots.freeThen": "{price} is a monthly price like \"$9/mo\".",
         "lifetime.slots.oneOnCheckout": "Tooltip of a disabled plus button: the first app slot is paid alone on a Stripe page.",
         "tiles.home.machine.title": "Tile title: the workspace's machine, the server its coworkers run on.",
-        "tiles.home.apps.slots": "{count} is the number of paid slots of an app, {amount} what they cost each billing period, like \"1 · $9\".",
         "tiles.home.notice.trialTitle": "Banner during a free trial: {amount} is the first charge, {date} the day it is taken.",
         "tiles.card.number": "A saved card: {network} is the card network, like Visa, {last4} its last four digits.",
         "tiles.card.expires": "{date} is the card's expiry, like 04/30.",
@@ -111,7 +110,14 @@
         "machine.cta.upgrade": "The <amount> tag is replaced by the dollar amount charged today.",
         "machine.notes.move": "A smaller machine cannot shrink in place: the workspace is copied onto a fresh one at the renewal.",
         "tiles.home.machine.specsUsed": "{used} and {disk} are gigabytes of disk, {memory} gigabytes of memory, {vcpus} processor cores.",
-        "actionLink": "The page a billing link of an email opens, signed out: it names a workspace and has one button. 'checkout' pays for the plan on Stripe's page, 'trial' starts the free trial without a card."
+        "actionLink": "The page a billing link of an email opens, signed out: it names a workspace and has one button. 'checkout' pays for the plan on Stripe's page, 'trial' starts the free trial without a card.",
+        "tiles.home.apps.slotsMonthly": "Beside a paid app on the billing page: how many slots and what they cost a month, like \"2 slots · $18/mo\". {amount} is a dollar amount.",
+        "tiles.home.plan.sheet.onCard": "Under \"Next invoice\": the day it is charged and the card, like \"On Jan 4, 2027, on the Visa •••• 4242\". {date} is a date, {card} the card name and last digits.",
+        "tiles.home.plan.lines.planDetail": "Under the name of the plan on the invoice lines: what the base plan pays for. \"the Brain\" is the product feature, keep it capitalised.",
+        "tiles.home.credits.left": "Big figure of the credits tile: <n> wraps the number shown big, {countText} is that number already formatted.",
+        "tiles.home.credits.monthOf": "Credits left of the monthly allowance, like \"740 of the month's 2,000\".",
+        "tiles.home.credits.resets": "When the monthly allowance is refilled. {total} is the monthly credit count, {date} a date.",
+        "tiles.home.apps.notOn": "A paid app with no slot bought."
     },
     "credits": "{count, plural, one {# credit} other {# credits}}",
     "plan": {
@@ -1034,11 +1040,7 @@
             "billing": "Billing",
             "home": {
                 "title": "Billing",
-                "renews": "{brand} Pro · renews {date}",
-                "offer": "{brand} Pro · {offer} offer until {date}",
-                "ends": "{brand} Pro · ends {date}",
-                "declined": "{brand} Pro · payment declined",
-                "trial": "Free trial · {count, plural, one {# day left} other {# days left}}"
+                "description": "Your plan, your credits, your machine and your invoices."
             },
             "plan": {
                 "title": "Manage plan",
@@ -1124,12 +1126,24 @@
                     "ends": "Ends {date}",
                     "monthlyFrom": "Monthly from {date}"
                 },
-                "monthlyRenews": "{amount} a month · renews {date}",
-                "monthlyEnds": "{amount} a month · ends {date}",
-                "yearlyRenews": "{amount} a year · renews {date}",
-                "yearlyEnds": "{amount} a year · ends {date}",
                 "trialLine": "Free until {date}, then {amount} a month",
-                "offerLine": "{offer} offer until {date}, then {amount} a month"
+                "offerLine": "{offer} offer until {date}, then {amount} a month",
+                "lines": {
+                    "planDetail": "The workspace, its coworkers and the Brain",
+                    "slots": "{count, plural, one {# slot} other {# slots}}",
+                    "discount": "Discount",
+                    "adjustment": "Tax and credits"
+                },
+                "sheet": {
+                    "title": "Next invoice",
+                    "firstTitle": "First invoice",
+                    "lastTitle": "No invoice after this period",
+                    "on": "On {date}",
+                    "onCard": "On {date}, on the {card}",
+                    "ends": "The plan ends on {date}: nothing more is charged.",
+                    "totalMonth": "Total a month",
+                    "totalYear": "Total a year"
+                }
             },
             "credits": {
                 "title": "{brand} credits",
@@ -1137,13 +1151,15 @@
                 "seeUsage": "See usage",
                 "details": "Details",
                 "leftLabel": "Credits left",
-                "month": "{month} of {total} this month",
-                "monthAndPacks": "{month} of {total} this month · {packs} from packs",
                 "trialLine": "Trial credits, carried over once Pro starts",
                 "locked": {
                     "pastDue": "Pay the declined invoice first.",
                     "canceling": "Resume Pro to add credits."
-                }
+                },
+                "left": "{count, plural, one {<n>{countText}</n> credit left} other {<n>{countText}</n> credits left}}",
+                "monthOf": "{month} of the month's {total}",
+                "monthOfAndPacks": "{month} of the month's {total} · {packs} from packs",
+                "resets": "The month starts again at {total} on {date}."
             },
             "machine": {
                 "title": "Machine",
@@ -1167,14 +1183,18 @@
             "apps": {
                 "title": "Paid apps",
                 "manage": "Manage slots",
-                "off": "Off",
-                "slots": "{count} · {amount}"
+                "notOn": "Not on",
+                "slotsMonthly": "{count, plural, one {# slot} other {# slots}} · {amount}/mo",
+                "slotsYearly": "{count, plural, one {# slot} other {# slots}} · {amount}/yr"
             },
             "payment": {
                 "title": "Payment",
                 "update": "Update",
                 "add": "Add card",
-                "noCard": "No card yet"
+                "noCard": "No card yet",
+                "change": "Change card",
+                "declinedOn": "Declined on {date}",
+                "billedTo": "Billed to {name}"
             },
             "history": "History",
             "allInvoices": "All invoices",

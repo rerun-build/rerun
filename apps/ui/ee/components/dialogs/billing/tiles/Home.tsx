@@ -2,13 +2,13 @@
 
 import { creditsFromMicros, type MachineReading } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
-import { Badge } from '@rerun/ui/primitives'
+import { Appear } from '@rerun/ui/motion'
+import { Badge, PanelSection } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState, type ComponentType, type ReactNode } from 'react'
 import { toast } from 'sonner'
 
 import { AppIcon } from '@/components/apps/PaidAppViews'
-import { BrandLogo } from '@/components/brand/BrandLogo'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
@@ -32,11 +32,12 @@ import { UsagePriceLabel } from '@/components/vault/UsagePriceLabel'
 import { useCreditSoldApps } from '@/components/vault/useCreditSoldApps'
 import { useSession } from '@/supabase/session/SessionProvider'
 
-import { CountFlow, usd } from '../parts'
-import { LOW_CREDITS, planBadge, planBillCents, tilesAccountState } from './account'
+import { usd } from '../parts'
+import { LOW_CREDITS, planBillCents, tilesAccountState } from './account'
 import { billingDate, CardBrand, cardExpiry, TILE_FRAME } from './bits'
 import { creditsLeftOf, creditsPercent } from './CreditsPanels'
 import { MachineUsage } from './MachineUsage'
+import { PlanBand, usePlanPause } from './PlanBand'
 import { InvoiceRows } from './PaymentPanels'
 import type { PanelProps, TilesData } from './views'
 
@@ -47,11 +48,11 @@ const HISTORY_ROWS = 4
 // `onChanged` reads the plan again after a change that shows no success screen of its own.
 type HomeProps = Pick<PanelProps, 'state' | 'data' | 'go' | 'onDone'> & { onChanged: () => Promise<void> }
 
-export function Tile({ icon, title, children, actions }: { icon: Glyph; title: string; children: ReactNode; actions?: ReactNode }) {
+export function Tile({ icon: TileIcon, title, children, actions }: { icon: Glyph; title: string; children: ReactNode; actions?: ReactNode }) {
     return (
         <section className={cn('flex min-w-0 flex-col gap-3 p-4', TILE_FRAME)}>
-            <div className="flex items-center gap-2.5 text-base text-muted-foreground">
-                <Icon size="sm" icon={icon} />
+            <div className="flex items-center gap-2 text-sm font-medium">
+                <TileIcon className="size-4 text-muted-foreground" />
                 {title}
             </div>
             <div className="flex flex-1 flex-col gap-2">{children}</div>
@@ -121,12 +122,6 @@ function PlanMachineTile({ state, go }: Pick<PanelProps, 'state' | 'go'>) {
             onChange={() => go('machine')}
         />
     )
-}
-
-// The pause of the cancel flow, set or under way: its dates, as the workspace row keeps them.
-function usePlanPause(): { startsAt: string; endsAt: string } | null {
-    const { workspace } = useSession()
-    return workspace?.pause_starts_at && workspace.pause_ends_at ? { startsAt: workspace.pause_starts_at, endsAt: workspace.pause_ends_at } : null
 }
 
 function StateNotice({ state, data, go, onDone, onChanged }: HomeProps) {
@@ -207,57 +202,16 @@ function StateNotice({ state, data, go, onDone, onChanged }: HomeProps) {
 
     if (!notice) return null
     return (
-        <Alert variant={notice.danger ? 'danger' : 'brand'} stripes className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl px-4 py-3">
-            <TriangleAlertIcon className="size-4 shrink-0" />
-            <div className="min-w-0 flex-1 basis-48">
-                <AlertTitle>{notice.title}</AlertTitle>
-                {notice.body && <AlertDescription>{notice.body}</AlertDescription>}
-            </div>
-            {notice.action}
-        </Alert>
-    )
-}
-
-function PlanCard({ state, data, go }: Pick<PanelProps, 'state' | 'data' | 'go'>) {
-    const t = useTranslations('billing.tiles.home.plan')
-    const locale = useLocale()
-    const badge = planBadge(state)
-    const trial = state.status === 'trialing'
-    const pause = usePlanPause()
-    // Every invoice is voided until the pause ends: that is the next date the plan is billed on.
-    const renewsAt = pause && !state.cancelAtPeriodEnd ? pause.endsAt : state.periodEnd
-    const date = renewsAt ? billingDate(renewsAt, locale) : ''
-    const amount = usd(planBillCents(state, state.quantities, state.interval))
-    const badgeLabel =
-        badge.kind === 'ends'
-            ? t('badge.ends', { date })
-            : badge.kind === 'monthlyFrom'
-              ? t('badge.monthlyFrom', { date: state.pendingSwitch ? billingDate(state.pendingSwitch.at, locale) : date })
-              : t(`badge.${badge.kind}`)
-    // The renewals an offer covers cost nothing: the date that matters is the first one billed in full.
-    const offer = !trial && !pause && !state.cancelAtPeriodEnd ? state.partnerOffer : null
-    const line = trial
-        ? t('trialLine', { date: data.trialEndsAt ? billingDate(data.trialEndsAt, locale) : date, amount })
-        : offer
-          ? t('offerLine', { offer: offer.name, date: billingDate(offer.endsAt, locale), amount })
-          : t(state.interval === 'yearly' ? (state.cancelAtPeriodEnd ? 'yearlyEnds' : 'yearlyRenews') : state.cancelAtPeriodEnd ? 'monthlyEnds' : 'monthlyRenews', { amount, date })
-
-    return (
-        <div className={cn('flex flex-wrap items-center gap-3 p-4', TILE_FRAME)}>
-            <BrandLogo size="md" />
-            <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                    <p className="font-medium">{t('name')}</p>
-                    <Badge size="sm" tone={badge.tone}>
-                        {badgeLabel}
-                    </Badge>
+        <Appear preset="drop">
+            <Alert variant={notice.danger ? 'danger' : 'brand'} stripes className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl px-4 py-3">
+                <TriangleAlertIcon className="size-4 shrink-0" />
+                <div className="min-w-0 flex-1 basis-48">
+                    <AlertTitle>{notice.title}</AlertTitle>
+                    {notice.body && <AlertDescription>{notice.body}</AlertDescription>}
                 </div>
-                <p className="text-sm text-muted-foreground">{line}</p>
-            </div>
-            <Button size="sm" variant="outline" onClick={() => go('plan')}>
-                {trial ? t('startPro') : t('manage')}
-            </Button>
-        </div>
+                {notice.action}
+            </Alert>
+        </Appear>
     )
 }
 
@@ -276,6 +230,8 @@ export function CreditsTile({ state, data, go }: { state: Pick<SubscriptionState
     const packCredits = creditsFromMicros(balance?.topupLeftMicros ?? 0)
     const monthlyMicros = workspace?.rerun_budget_micros ?? 0
     const monthTotal = formatNumber(creditsFromMicros(monthlyMicros), locale)
+    // A workspace that holds no credit at all (a lifetime deal before any pack) is not running low.
+    const low = !!balance && figures.whole > 0 && figures.left < LOW_CREDITS
 
     return (
         <Tile
@@ -300,16 +256,28 @@ export function CreditsTile({ state, data, go }: { state: Pick<SubscriptionState
                 )
             }
         >
-            <div className="text-3xl font-semibold tracking-tight tabular-nums">{balance ? <CountFlow value={figures.left} /> : <Skeleton className="h-9 w-24" />}</div>
-            <Progress value={creditsPercent(figures)} size="sm" tone={balance && figures.left < LOW_CREDITS ? 'destructive' : 'brand'} label={t('leftLabel')} />
+            {balance ? (
+                <p className="flex flex-wrap items-baseline gap-x-2 text-sm text-muted-foreground">
+                    {t.rich('left', { count: figures.left, countText: formatNumber(figures.left, locale), n: chunks => <span className={cn('text-3xl font-semibold tracking-tight text-foreground tabular-nums', low && 'text-destructive')}>{chunks}</span> })}
+                </p>
+            ) : (
+                <Skeleton className="h-9 w-40" />
+            )}
+            <Progress value={creditsPercent(figures)} size="sm" tone={low ? 'destructive' : 'brand'} label={t('leftLabel')} />
             <p className="text-xs text-muted-foreground tabular-nums">
                 {trial
                     ? t('trialLine')
                     : monthlyMicros === 0
                       ? tCredits('fromPacks')
                       : packCredits > 0
-                      ? t('monthAndPacks', { month: formatNumber(monthCredits, locale), total: monthTotal, packs: formatNumber(packCredits, locale) })
-                      : t('month', { month: formatNumber(monthCredits, locale), total: monthTotal })}
+                        ? t('monthOfAndPacks', { month: formatNumber(monthCredits, locale), total: monthTotal, packs: formatNumber(packCredits, locale) })
+                        : t('monthOf', { month: formatNumber(monthCredits, locale), total: monthTotal })}
+                {!trial && !state.cancelAtPeriodEnd && monthlyMicros > 0 && credit.resetsOn && (
+                    <>
+                        <br />
+                        {t('resets', { total: monthTotal, date: billingDate(credit.resetsOn, locale) })}
+                    </>
+                )}
             </p>
         </Tile>
     )
@@ -335,7 +303,7 @@ export function AppsTile({ state, data, go }: { state: Pick<SubscriptionState, '
                     <div key={slug} className="flex items-center gap-2.5 text-sm">
                         <AppIcon slug={slug} size="sm" />
                         <span className="min-w-0 flex-1 truncate">{appInfo(slug).name}</span>
-                        <span className="text-muted-foreground tabular-nums">{count ? t('slots', { count, amount: usd(trial ? 0 : count * PLAN_PRICES_CENTS[state.interval][APP_ADDON_KEYS[slug]]) }) : t('off')}</span>
+                        <span className="text-muted-foreground tabular-nums">{count ? t(state.interval === 'yearly' ? 'slotsYearly' : 'slotsMonthly', { count, amount: usd(trial ? 0 : count * PLAN_PRICES_CENTS[state.interval][APP_ADDON_KEYS[slug]]) }) : t('notOn')}</span>
                     </div>
                 )
             })}
@@ -388,15 +356,23 @@ function EmptyCard({ label, onClick }: { label: string; onClick: () => void }) {
 
 function PaymentTile({ state, go }: Pick<PanelProps, 'state' | 'go'>) {
     const t = useTranslations('billing.tiles')
+    const locale = useLocale()
     const { card, business } = state
+    const declined = state.status === 'past_due' ? state.openInvoice : null
     return (
         <Tile
             icon={CreditCardIcon}
             title={t('home.payment.title')}
             actions={
-                <Button size="sm" variant="outline" className="flex-1" onClick={() => go('payment')}>
-                    {card ? t('home.payment.update') : t('home.payment.add')}
-                </Button>
+                declined ? (
+                    <Button size="sm" className="flex-1" onClick={() => go('card')}>
+                        {t('home.payment.change')}
+                    </Button>
+                ) : (
+                    <Button size="sm" variant="outline" className="flex-1" onClick={() => go('payment')}>
+                        {card ? t('home.payment.update') : t('home.payment.add')}
+                    </Button>
+                )
             }
         >
             {card ? (
@@ -404,13 +380,13 @@ function PaymentTile({ state, go }: Pick<PanelProps, 'state' | 'go'>) {
                     <CardBrand brand={card.brand} />
                     <div className="min-w-0">
                         <p className="truncate text-base font-medium">{t('card.number', { network: cardBrandName(card.brand), last4: card.last4 })}</p>
-                        <p className="text-xs text-muted-foreground">{t('card.expires', { date: cardExpiry(card) })}</p>
+                        <p className={cn('text-xs', declined ? 'text-destructive' : 'text-muted-foreground')}>{declined ? t('home.payment.declinedOn', { date: billingDate(declined.createdAt, locale) }) : t('card.expires', { date: cardExpiry(card) })}</p>
                     </div>
                 </div>
             ) : (
                 <EmptyCard label={t('home.payment.noCard')} onClick={() => go('payment')} />
             )}
-            {business.name && <p className="truncate text-xs text-muted-foreground">{business.name}</p>}
+            {business.name && <p className="truncate text-xs text-muted-foreground">{t('home.payment.billedTo', { name: business.name })}</p>}
         </Tile>
     )
 }
@@ -424,7 +400,7 @@ export function Home({ state, data, go, onDone, onChanged }: HomeProps) {
     return (
         <div className="flex flex-col gap-4">
             <StateNotice state={state} data={data} go={go} onDone={onDone} onChanged={onChanged} />
-            <PlanCard state={state} data={data} go={go} />
+            <PlanBand state={state} data={data} go={go} />
 
             <div className="grid gap-3 @lg:grid-cols-2">
                 <CreditsTile state={state} data={data} go={go} />
@@ -433,17 +409,17 @@ export function Home({ state, data, go, onDone, onChanged }: HomeProps) {
                 <PaymentTile state={state} go={go} />
             </div>
 
-            <div className="flex items-center justify-between gap-3 pt-1">
-                <p className="text-sm font-medium">{t('history')}</p>
-                <Button size="xs" variant="ghost" onClick={() => go('invoices')}>
-                    {t('allInvoices')}
-                </Button>
-            </div>
-            {data.invoices && data.invoices.length === 0 ? (
-                <p className="text-sm text-muted-foreground">{trial ? t('noInvoiceTrial') : t('noInvoice')}</p>
-            ) : (
-                <InvoiceRows invoices={data.invoices} limit={HISTORY_ROWS} />
-            )}
+            <PanelSection
+                label={t('history')}
+                className="pt-2"
+                aside={
+                    <Button size="xs" variant="ghost" onClick={() => go('invoices')}>
+                        {t('allInvoices')}
+                    </Button>
+                }
+            >
+                {data.invoices && data.invoices.length === 0 ? <p className="text-sm text-muted-foreground">{trial ? t('noInvoiceTrial') : t('noInvoice')}</p> : <InvoiceRows invoices={data.invoices} limit={HISTORY_ROWS} />}
+            </PanelSection>
 
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 pt-1 text-xs text-muted-foreground">
                 {!trial && (

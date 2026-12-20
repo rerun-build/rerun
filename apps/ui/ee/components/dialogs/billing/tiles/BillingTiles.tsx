@@ -1,6 +1,6 @@
 'use client'
 
-import { useLocale, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
 import { BrandLogo } from '@/components/brand/BrandLogo'
@@ -27,7 +27,6 @@ import { BusinessPanel, CardPanel, InvoicesPanel, PaymentPanel, ReferralPanel } 
 import { MachinePanel } from './MachinePanel'
 import { PlanPanel } from './PlanPanel'
 import { TilesFrame, type TilesHeader } from './TilesFrame'
-import { billingDate } from './bits'
 import type { MachineDraft } from './useMachineChange'
 import type { PanelProps, Success, TilesData, View } from './views'
 
@@ -79,21 +78,9 @@ export function usePageHeader(view: Exclude<View, 'home' | 'cancelFlow'>, state:
     }
 }
 
-function useHomeHeader(state: SubscriptionState, trialDaysLeft: number | null): Header {
+function useHomeHeader(): Header {
     const t = useTranslations('billing.tiles.pages.home')
-    const locale = useLocale()
-    const date = state.periodEnd ? billingDate(state.periodEnd, locale) : ''
-    const description =
-        state.status === 'past_due'
-            ? t('declined')
-            : state.cancelAtPeriodEnd
-              ? t('ends', { date })
-              : state.status === 'trialing'
-                ? t('trial', { count: trialDaysLeft ?? 0 })
-                : state.partnerOffer
-                  ? t('offer', { offer: state.partnerOffer.name, date: billingDate(state.partnerOffer.endsAt, locale) })
-                  : t('renews', { date })
-    return { icon: CreditCardIcon, title: t('title'), description }
+    return { icon: CreditCardIcon, title: t('title'), description: t('description') }
 }
 
 // The billing of a workspace with a plan to manage: a home of tiles, and a page for each thing it
@@ -152,7 +139,7 @@ export function BillingTiles({ state, initialView = 'home', onChanged }: { state
         setReloads(count => count + 1)
     }
 
-    const homeHeader = useHomeHeader(state, data.trialDaysLeft)
+    const homeHeader = useHomeHeader()
     const viewHeader = usePageHeader(view === 'home' ? 'plan' : view === 'cancelFlow' ? 'cancel' : view, state)
     const planHeader = usePageHeader('plan', state)
     const machineHeader = usePageHeader('machine', state)

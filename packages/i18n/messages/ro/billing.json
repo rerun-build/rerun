@@ -920,11 +920,7 @@
             "billing": "Facturare",
             "home": {
                 "title": "Facturare",
-                "renews": "{brand} Pro · se reînnoiește pe {date}",
-                "offer": "{brand} Pro · oferta {offer} până pe {date}",
-                "ends": "{brand} Pro · se încheie pe {date}",
-                "declined": "{brand} Pro · plată refuzată",
-                "trial": "Probă gratuită · {count, plural, one {# zi rămasă} few {# zile rămase} other {# de zile rămase}}"
+                "description": "Planul, creditele, mașina și facturile dumneavoastră."
             },
             "plan": {
                 "title": "Gestionați planul",
@@ -1010,12 +1006,24 @@
                     "ends": "Se încheie pe {date}",
                     "monthlyFrom": "Lunar de la {date}"
                 },
-                "monthlyRenews": "{amount} pe lună · se reînnoiește pe {date}",
-                "monthlyEnds": "{amount} pe lună · se încheie pe {date}",
-                "yearlyRenews": "{amount} pe an · se reînnoiește pe {date}",
-                "yearlyEnds": "{amount} pe an · se încheie pe {date}",
                 "trialLine": "Gratuit până pe {date}, apoi {amount} pe lună",
-                "offerLine": "Oferta {offer} până pe {date}, apoi {amount} pe lună"
+                "offerLine": "Oferta {offer} până pe {date}, apoi {amount} pe lună",
+                "lines": {
+                    "planDetail": "Spațiul de lucru, coworkerii săi și Brain",
+                    "slots": "{count, plural, one {# loc} few {# locuri} other {# de locuri}}",
+                    "discount": "Reducere",
+                    "adjustment": "Taxe și credite"
+                },
+                "sheet": {
+                    "title": "Următoarea factură",
+                    "firstTitle": "Prima factură",
+                    "lastTitle": "Nicio factură după această perioadă",
+                    "on": "Pe {date}",
+                    "onCard": "Pe {date}, pe cardul {card}",
+                    "ends": "Planul se încheie pe {date}: nu se mai facturează nimic.",
+                    "totalMonth": "Total pe lună",
+                    "totalYear": "Total pe an"
+                }
             },
             "credits": {
                 "title": "Credite {brand}",
@@ -1023,13 +1031,15 @@
                 "seeUsage": "Vedeți consumul",
                 "details": "Detalii",
                 "leftLabel": "Credite rămase",
-                "month": "{month} din {total} luna aceasta",
-                "monthAndPacks": "{month} din {total} luna aceasta · {packs} din pachete",
                 "trialLine": "Credite de probă, păstrate după ce începe Pro",
                 "locked": {
                     "pastDue": "Plătiți mai întâi factura refuzată.",
                     "canceling": "Reluați Pro pentru a adăuga credite."
-                }
+                },
+                "left": "{count, plural, one {<n>{countText}</n> credit rămas} few {<n>{countText}</n> credite rămase} other {<n>{countText}</n> de credite rămase}}",
+                "monthOf": "{month} din cele {total} ale lunii",
+                "monthOfAndPacks": "{month} din cele {total} ale lunii · {packs} din pachete",
+                "resets": "Luna reîncepe de la {total} pe {date}."
             },
             "machine": {
                 "title": "Mașină",
@@ -1053,14 +1063,18 @@
             "apps": {
                 "title": "Aplicații plătite",
                 "manage": "Gestionați locurile",
-                "off": "Dezactivat",
-                "slots": "{count} · {amount}"
+                "notOn": "Inactiv",
+                "slotsMonthly": "{count, plural, one {# loc} few {# locuri} other {# de locuri}} · {amount}/lună",
+                "slotsYearly": "{count, plural, one {# loc} few {# locuri} other {# de locuri}} · {amount}/an"
             },
             "payment": {
                 "title": "Plată",
                 "update": "Actualizați",
                 "add": "Adăugați card",
-                "noCard": "Niciun card încă"
+                "noCard": "Niciun card încă",
+                "change": "Schimbați cardul",
+                "declinedOn": "Refuzat pe {date}",
+                "billedTo": "Facturat către {name}"
             },
             "history": "Istoric",
             "allInvoices": "Toate facturile",

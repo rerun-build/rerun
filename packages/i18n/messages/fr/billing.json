@@ -920,11 +920,7 @@
             "billing": "Facturation",
             "home": {
                 "title": "Facturation",
-                "renews": "{brand} Pro · renouvellement le {date}",
-                "offer": "{brand} Pro · offre {offer} jusqu'au {date}",
-                "ends": "{brand} Pro · prend fin le {date}",
-                "declined": "{brand} Pro · paiement refusé",
-                "trial": "Essai gratuit · {count, plural, one {# jour restant} other {# jours restants}}"
+                "description": "Votre formule, vos crédits, votre machine et vos factures."
             },
             "plan": {
                 "title": "Gérer l'abonnement",
@@ -1010,12 +1006,24 @@
                     "ends": "Fin le {date}",
                     "monthlyFrom": "Mensuel dès le {date}"
                 },
-                "monthlyRenews": "{amount} par mois · renouvellement le {date}",
-                "monthlyEnds": "{amount} par mois · fin le {date}",
-                "yearlyRenews": "{amount} par an · renouvellement le {date}",
-                "yearlyEnds": "{amount} par an · fin le {date}",
                 "trialLine": "Gratuit jusqu'au {date}, puis {amount} par mois",
-                "offerLine": "Offre {offer} jusqu'au {date}, puis {amount} par mois"
+                "offerLine": "Offre {offer} jusqu'au {date}, puis {amount} par mois",
+                "lines": {
+                    "planDetail": "Le workspace, ses coworkers et le Brain",
+                    "slots": "{count, plural, one {# place} other {# places}}",
+                    "discount": "Remise",
+                    "adjustment": "Taxes et crédits"
+                },
+                "sheet": {
+                    "title": "Prochaine facture",
+                    "firstTitle": "Première facture",
+                    "lastTitle": "Aucune facture après cette période",
+                    "on": "Le {date}",
+                    "onCard": "Le {date}, sur la {card}",
+                    "ends": "La formule prend fin le {date} : plus rien n'est facturé.",
+                    "totalMonth": "Total par mois",
+                    "totalYear": "Total par an"
+                }
             },
             "credits": {
                 "title": "Crédits {brand}",
@@ -1023,13 +1031,15 @@
                 "seeUsage": "Voir l'utilisation",
                 "details": "Détails",
                 "leftLabel": "Crédits restants",
-                "month": "{month} sur {total} ce mois-ci",
-                "monthAndPacks": "{month} sur {total} ce mois-ci · {packs} en packs",
                 "trialLine": "Crédits d'essai, conservés quand Pro démarre",
                 "locked": {
                     "pastDue": "Payez d'abord la facture refusée.",
                     "canceling": "Reprenez Pro pour ajouter des crédits."
-                }
+                },
+                "left": "{count, plural, one {<n>{countText}</n> crédit restant} other {<n>{countText}</n> crédits restants}}",
+                "monthOf": "{month} sur les {total} du mois",
+                "monthOfAndPacks": "{month} sur les {total} du mois · {packs} issus des packs",
+                "resets": "Le mois repart à {total} le {date}."
             },
             "machine": {
                 "title": "Machine",
@@ -1053,14 +1063,18 @@
             "apps": {
                 "title": "Apps payantes",
                 "manage": "Gérer les places",
-                "off": "Désactivé",
-                "slots": "{count} · {amount}"
+                "notOn": "Non activée",
+                "slotsMonthly": "{count, plural, one {# place} other {# places}} · {amount}/mois",
+                "slotsYearly": "{count, plural, one {# place} other {# places}} · {amount}/an"
             },
             "payment": {
                 "title": "Paiement",
                 "update": "Mettre à jour",
                 "add": "Ajouter une carte",
-                "noCard": "Aucune carte"
+                "noCard": "Aucune carte",
+                "change": "Changer de carte",
+                "declinedOn": "Refusée le {date}",
+                "billedTo": "Facturé à {name}"
             },
             "history": "Historique",
             "allInvoices": "Toutes les factures",

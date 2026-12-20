@@ -18,7 +18,8 @@ export function billingDate(date: Date | string, locale: string): string {
     return new Date(date).getFullYear() === new Date().getFullYear() ? shortDate(date, locale) : longDate(date, locale)
 }
 
-export const TILE_FRAME = 'rounded-xl bg-background/60 ring-1 ring-border'
+// The grey surface of the Settings lists, which every billing card sits on.
+export const TILE_FRAME = 'rounded-xl bg-muted/50'
 
 // A sub-page's body. Its header is the dialog's own.
 export function Panel({ children }: { children: ReactNode }) {

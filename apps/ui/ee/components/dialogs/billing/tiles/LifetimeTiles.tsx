@@ -1,5 +1,6 @@
 'use client'
 
+import { PanelSection } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 
@@ -167,13 +168,17 @@ function LifetimeHome({ state, data, machineOffered, go, onConnectAi }: { state:
 
             {state.hasCustomer && (
                 <>
-                    <div className="flex items-center justify-between gap-3 pt-1">
-                        <p className="text-sm font-medium">{tHome('history')}</p>
-                        <Button size="xs" variant="ghost" onClick={() => go('invoices')}>
-                            {tHome('allInvoices')}
-                        </Button>
-                    </div>
-                    {data.invoices && data.invoices.length === 0 ? <p className="text-sm text-muted-foreground">{tHome('noInvoice')}</p> : <InvoiceRows invoices={data.invoices} limit={HISTORY_ROWS} />}
+                    <PanelSection
+                        label={tHome('history')}
+                        className="pt-2"
+                        aside={
+                            <Button size="xs" variant="ghost" onClick={() => go('invoices')}>
+                                {tHome('allInvoices')}
+                            </Button>
+                        }
+                    >
+                        {data.invoices && data.invoices.length === 0 ? <p className="text-sm text-muted-foreground">{tHome('noInvoice')}</p> : <InvoiceRows invoices={data.invoices} limit={HISTORY_ROWS} />}
+                    </PanelSection>
                     <div className="flex justify-center pt-1 text-xs text-muted-foreground">
                         <button type="button" onClick={() => go('business')} className={link}>
                             {tPages('business.title')}

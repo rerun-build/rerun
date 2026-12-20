@@ -920,11 +920,7 @@
             "billing": "Faturamento",
             "home": {
                 "title": "Faturamento",
-                "renews": "{brand} Pro · renova em {date}",
-                "offer": "{brand} Pro · oferta {offer} até {date}",
-                "ends": "{brand} Pro · termina em {date}",
-                "declined": "{brand} Pro · pagamento recusado",
-                "trial": "Teste grátis · {count, plural, one {# dia restante} other {# dias restantes}}"
+                "description": "Seu plano, seus créditos, sua máquina e suas faturas."
             },
             "plan": {
                 "title": "Gerenciar plano",
@@ -1010,12 +1006,24 @@
                     "ends": "Termina em {date}",
                     "monthlyFrom": "Mensal a partir de {date}"
                 },
-                "monthlyRenews": "{amount} por mês · renova em {date}",
-                "monthlyEnds": "{amount} por mês · termina em {date}",
-                "yearlyRenews": "{amount} por ano · renova em {date}",
-                "yearlyEnds": "{amount} por ano · termina em {date}",
                 "trialLine": "Grátis até {date}, depois {amount} por mês",
-                "offerLine": "Oferta {offer} até {date}, depois {amount} por mês"
+                "offerLine": "Oferta {offer} até {date}, depois {amount} por mês",
+                "lines": {
+                    "planDetail": "O workspace, seus coworkers e o Brain",
+                    "slots": "{count, plural, one {# vaga} many {# vagas} other {# vagas}}",
+                    "discount": "Desconto",
+                    "adjustment": "Impostos e créditos"
+                },
+                "sheet": {
+                    "title": "Próxima fatura",
+                    "firstTitle": "Primeira fatura",
+                    "lastTitle": "Nenhuma fatura após este período",
+                    "on": "Em {date}",
+                    "onCard": "Em {date}, no cartão {card}",
+                    "ends": "O plano termina em {date}: nada mais será cobrado.",
+                    "totalMonth": "Total por mês",
+                    "totalYear": "Total por ano"
+                }
             },
             "credits": {
                 "title": "Créditos {brand}",
@@ -1023,13 +1031,15 @@
                 "seeUsage": "Ver uso",
                 "details": "Detalhes",
                 "leftLabel": "Créditos restantes",
-                "month": "{month} de {total} este mês",
-                "monthAndPacks": "{month} de {total} este mês · {packs} de pacotes",
                 "trialLine": "Créditos de teste, mantidos quando o Pro começa",
                 "locked": {
                     "pastDue": "Pague a fatura recusada primeiro.",
                     "canceling": "Retome o Pro para adicionar créditos."
-                }
+                },
+                "left": "{count, plural, one {<n>{countText}</n> crédito restante} many {<n>{countText}</n> de créditos restantes} other {<n>{countText}</n> créditos restantes}}",
+                "monthOf": "{month} dos {total} do mês",
+                "monthOfAndPacks": "{month} dos {total} do mês · {packs} de pacotes",
+                "resets": "O mês recomeça com {total} em {date}."
             },
             "machine": {
                 "title": "Máquina",
@@ -1053,14 +1063,18 @@
             "apps": {
                 "title": "Apps pagos",
                 "manage": "Gerenciar vagas",
-                "off": "Desativado",
-                "slots": "{count} · {amount}"
+                "notOn": "Desativado",
+                "slotsMonthly": "{count, plural, one {# vaga} many {# vagas} other {# vagas}} · {amount}/mês",
+                "slotsYearly": "{count, plural, one {# vaga} many {# vagas} other {# vagas}} · {amount}/ano"
             },
             "payment": {
                 "title": "Pagamento",
                 "update": "Atualizar",
                 "add": "Adicionar cartão",
-                "noCard": "Nenhum cartão ainda"
+                "noCard": "Nenhum cartão ainda",
+                "change": "Trocar cartão",
+                "declinedOn": "Recusado em {date}",
+                "billedTo": "Faturado para {name}"
             },
             "history": "Histórico",
             "allInvoices": "Todas as faturas",

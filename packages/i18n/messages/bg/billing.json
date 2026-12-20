@@ -920,11 +920,7 @@
             "billing": "Фактуриране",
             "home": {
                 "title": "Фактуриране",
-                "renews": "{brand} Pro · подновява се на {date}",
-                "offer": "{brand} Pro · оферта {offer} до {date}",
-                "ends": "{brand} Pro · свършва на {date}",
-                "declined": "{brand} Pro · плащането е отказано",
-                "trial": "Безплатен период · {count, plural, one {остава # ден} other {остават # дена}}"
+                "description": "Планът, кредитите, машината и фактурите ти."
             },
             "plan": {
                 "title": "Управление на плана",
@@ -1010,12 +1006,24 @@
                     "ends": "Свършва на {date}",
                     "monthlyFrom": "Месечно от {date}"
                 },
-                "monthlyRenews": "{amount} на месец · подновява се на {date}",
-                "monthlyEnds": "{amount} на месец · свършва на {date}",
-                "yearlyRenews": "{amount} на година · подновява се на {date}",
-                "yearlyEnds": "{amount} на година · свършва на {date}",
                 "trialLine": "Безплатно до {date}, после {amount} на месец",
-                "offerLine": "Оферта {offer} до {date}, след това {amount} на месец"
+                "offerLine": "Оферта {offer} до {date}, след това {amount} на месец",
+                "lines": {
+                    "planDetail": "Работното пространство, колегите и Brain",
+                    "slots": "{count, plural, one {# място} other {# места}}",
+                    "discount": "Отстъпка",
+                    "adjustment": "Данъци и кредити"
+                },
+                "sheet": {
+                    "title": "Следваща фактура",
+                    "firstTitle": "Първа фактура",
+                    "lastTitle": "Без фактура след този период",
+                    "on": "На {date}",
+                    "onCard": "На {date}, по {card}",
+                    "ends": "Планът свършва на {date}: нищо повече не се таксува.",
+                    "totalMonth": "Общо на месец",
+                    "totalYear": "Общо на година"
+                }
             },
             "credits": {
                 "title": "Кредити {brand}",
@@ -1023,13 +1031,15 @@
                 "seeUsage": "Използване",
                 "details": "Подробности",
                 "leftLabel": "Оставащи кредити",
-                "month": "{month} от {total} този месец",
-                "monthAndPacks": "{month} от {total} този месец · {packs} от пакети",
                 "trialLine": "Пробни кредити, пренасят се, когато започне Pro",
                 "locked": {
                     "pastDue": "Първо плати отказаната фактура.",
                     "canceling": "Поднови Pro, за да добавиш кредити."
-                }
+                },
+                "left": "{count, plural, one {Остава <n>{countText}</n> кредит} other {Остават <n>{countText}</n> кредита}}",
+                "monthOf": "{month} от {total} за месеца",
+                "monthOfAndPacks": "{month} от {total} за месеца · {packs} от пакети",
+                "resets": "Месецът започва отново с {total} на {date}."
             },
             "machine": {
                 "title": "Машина",
@@ -1053,14 +1063,18 @@
             "apps": {
                 "title": "Платени приложения",
                 "manage": "Управление на местата",
-                "off": "Изключено",
-                "slots": "{count} · {amount}"
+                "notOn": "Изключено",
+                "slotsMonthly": "{count, plural, one {# място} other {# места}} · {amount}/мес.",
+                "slotsYearly": "{count, plural, one {# място} other {# места}} · {amount}/год."
             },
             "payment": {
                 "title": "Плащане",
                 "update": "Обновяване",
                 "add": "Добавяне на карта",
-                "noCard": "Още няма карта"
+                "noCard": "Още няма карта",
+                "change": "Смяна на картата",
+                "declinedOn": "Отказано на {date}",
+                "billedTo": "Фактурира се на {name}"
             },
             "history": "История",
             "allInvoices": "Всички фактури",

@@ -920,11 +920,7 @@
             "billing": "Оплата",
             "home": {
                 "title": "Оплата",
-                "renews": "{brand} Pro · продление {date}",
-                "offer": "{brand} Pro · предложение {offer} до {date}",
-                "ends": "{brand} Pro · до {date}",
-                "declined": "{brand} Pro · платёж отклонён",
-                "trial": "Пробный период · {count, plural, one {остался # день} few {осталось # дня} many {осталось # дней} other {осталось # дня}}"
+                "description": "Тариф, кредиты, машина и счета."
             },
             "plan": {
                 "title": "Управление тарифом",
@@ -1010,12 +1006,24 @@
                     "ends": "До {date}",
                     "monthlyFrom": "Помесячно с {date}"
                 },
-                "monthlyRenews": "{amount} в месяц · продление {date}",
-                "monthlyEnds": "{amount} в месяц · до {date}",
-                "yearlyRenews": "{amount} в год · продление {date}",
-                "yearlyEnds": "{amount} в год · до {date}",
                 "trialLine": "Бесплатно до {date}, затем {amount} в месяц",
-                "offerLine": "Предложение {offer} до {date}, затем {amount} в месяц"
+                "offerLine": "Предложение {offer} до {date}, затем {amount} в месяц",
+                "lines": {
+                    "planDetail": "Рабочее пространство, его коллеги и Brain",
+                    "slots": "{count, plural, one {# слот} few {# слота} many {# слотов} other {# слота}}",
+                    "discount": "Скидка",
+                    "adjustment": "Налоги и кредиты"
+                },
+                "sheet": {
+                    "title": "Следующий счёт",
+                    "firstTitle": "Первый счёт",
+                    "lastTitle": "После этого периода счетов не будет",
+                    "on": "Списание {date}",
+                    "onCard": "Списание {date} с карты {card}",
+                    "ends": "Тариф заканчивается {date}: больше ничего не спишется.",
+                    "totalMonth": "Итого в месяц",
+                    "totalYear": "Итого в год"
+                }
             },
             "credits": {
                 "title": "Кредиты {brand}",
@@ -1023,13 +1031,15 @@
                 "seeUsage": "Расход",
                 "details": "Подробнее",
                 "leftLabel": "Осталось кредитов",
-                "month": "{month} из {total} в этом месяце",
-                "monthAndPacks": "{month} из {total} в этом месяце · {packs} из пакетов",
                 "trialLine": "Пробные кредиты, переносятся, когда начинается Pro",
                 "locked": {
                     "pastDue": "Сначала оплатите отклонённый счёт.",
                     "canceling": "Возобновите Pro, чтобы добавить кредиты."
-                }
+                },
+                "left": "{count, plural, one {Остался <n>{countText}</n> кредит} few {Осталось <n>{countText}</n> кредита} many {Осталось <n>{countText}</n> кредитов} other {Осталось <n>{countText}</n> кредита}}",
+                "monthOf": "{month} из {total} на месяц",
+                "monthOfAndPacks": "{month} из {total} на месяц · {packs} из пакетов",
+                "resets": "{date} месяц начнётся заново с {total}."
             },
             "machine": {
                 "title": "Машина",
@@ -1053,14 +1063,18 @@
             "apps": {
                 "title": "Платные приложения",
                 "manage": "Управление слотами",
-                "off": "Выкл.",
-                "slots": "{count} · {amount}"
+                "notOn": "Не подключено",
+                "slotsMonthly": "{count, plural, one {# слот} few {# слота} many {# слотов} other {# слота}} · {amount}/мес.",
+                "slotsYearly": "{count, plural, one {# слот} few {# слота} many {# слотов} other {# слота}} · {amount}/год"
             },
             "payment": {
                 "title": "Оплата",
                 "update": "Обновить",
                 "add": "Добавить карту",
-                "noCard": "Карты пока нет"
+                "noCard": "Карты пока нет",
+                "change": "Сменить карту",
+                "declinedOn": "Отклонено {date}",
+                "billedTo": "Плательщик: {name}"
             },
             "history": "История",
             "allInvoices": "Все счета",

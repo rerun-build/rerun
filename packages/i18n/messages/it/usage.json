@@ -67,18 +67,16 @@
         "clearAll": "Cancella tutto",
         "shown": "{shownText} di {totalText} {total, plural, one {esecuzione} other {esecuzioni}}"
     },
-    "kpi": {
-        "runs": "Esecuzioni",
-        "same": "Come prima",
-        "vsPrevious": "{percent}%<muted>vs precedente</muted>",
-        "tokens": "Input · output",
-        "inOut": "{input} · {output}",
-        "tokensDetail": "Token letti e scritti",
-        "cachedDetail": "{cached} in cache",
-        "notPriced": "Senza prezzo",
-        "notPricedDetail": "Abbonamento o modello personalizzato",
-        "notRecorded": "Non registrato",
-        "notRecordedDetail": "Nessun avvio noto"
+    "figures": {
+        "runs": "{count, plural, one {<n>{countText}</n> esecuzione} other {<n>{countText}</n> esecuzioni}}",
+        "tokens": "<n>{tokens}</n> token",
+        "tokensSplit": "{input} letti · {output} scritti",
+        "unpriced": "{count, plural, one {<n>{countText}</n> senza prezzo} other {<n>{countText}</n> senza prezzo}}",
+        "unpricedDetail": "Abbonamento o modello personalizzato",
+        "unattributed": "{count, plural, one {<n>{countText}</n> non attribuita} other {<n>{countText}</n> non attribuite}}",
+        "unattributedDetail": "Avvio sconosciuto",
+        "same": "Come il periodo precedente",
+        "vsBefore": "<change>{percent}%</change> rispetto al periodo precedente"
     },
     "chart": {
         "spend": "Spesa",
@@ -112,7 +110,9 @@
     "rankings": {
         "coworker": "Per coworker",
         "starter": "Avviata da",
-        "model": "Per modello"
+        "model": "Per modello",
+        "title": "Chi ha speso cosa",
+        "hint": "Clicca su una riga per vedere solo quella in tutta la pagina."
     },
     "coverage": {
         "unpriced": "{count, plural, one {# esecuzione ha usato un modello di cui {brand} non può calcolare il prezzo (abbonamento, la tua chiave o un endpoint personalizzato): i suoi token sono contati, il suo costo no.} other {# esecuzioni hanno usato un modello di cui {brand} non può calcolare il prezzo (abbonamento, la tua chiave o un endpoint personalizzato): i loro token sono contati, il loro costo no.}}",

@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { SubscriptionState } from '@/ee/services/billing'
 
+import { usd } from '../parts'
 import { billingDate } from './bits'
 import type { TilesData } from './views'
 
@@ -70,7 +71,7 @@ describe('the Billing home of a plan with a pause', () => {
         const html = home(PAUSED)
         expect(html).toContain(`Paused from ${day(STARTS)} to ${day(ENDS)}`)
         expect(html).toMatch(/>Resume now<\/button>/)
-        expect(html).toContain(`renews ${day(ENDS)}`)
+        expect(html).toContain(`On ${day(ENDS)}`)
     })
 
     it('says nothing of a pause on a plan without one, nor on one set to end', () => {
@@ -96,11 +97,40 @@ describe('the Billing home of a plan under a partner offer', () => {
     it('says until when the offer covers the plan, then its price', () => {
         const html = home(OFFER)
         expect(html).toContain(`JoinSecret offer until ${day('2027-03-19T18:28:15Z')}, then $29 a month`)
-        expect(html).not.toContain(`renews ${day('2027-01-19T18:28:15Z')}`)
+        expect(html).toContain(`On ${day('2027-03-19T18:28:15Z')}`)
+        expect(html).not.toContain(day('2027-01-19T18:28:15Z'))
     })
 
     it('keeps the renewal of a plan without an offer, and the end of a plan set to end', () => {
-        expect(home({ ...OFFER, partnerOffer: null })).toContain(`$29 a month · renews ${day('2027-01-19T18:28:15Z')}`)
-        expect(home({ ...OFFER, cancelAtPeriodEnd: true })).toContain(`$29 a month · ends ${day('2027-01-19T18:28:15Z')}`)
+        expect(home({ ...OFFER, partnerOffer: null })).toContain(`On ${day('2027-01-19T18:28:15Z')}`)
+        expect(home({ ...OFFER, cancelAtPeriodEnd: true })).toContain(`The plan ends on ${day('2027-01-19T18:28:15Z')}`)
+    })
+})
+
+// The sheet said "Next invoice · Total a month $29" on a plan Stripe was about to charge $34.80 with its
+// VAT, and kept listing the lines of a plan set to end.
+describe('the next invoice on the plan band', () => {
+    const ACTIVE: SubscriptionState = { ...PAUSED, paused: false, periodEnd: '2027-01-19T18:28:15Z' }
+
+    beforeEach(() => {
+        session.workspace = {}
+    })
+
+    it('totals what Stripe will charge, its tax as a line of its own', () => {
+        const html = home({ ...ACTIVE, nextInvoice: { at: '2027-01-19T18:28:15Z', amountCents: 3480 } })
+        expect(html).toContain('Tax and credits')
+        expect(html).toContain(usd(580))
+        expect(html).toContain(usd(3480))
+    })
+
+    it('bills the interval a switch sets for the renewal', () => {
+        const html = home({ ...ACTIVE, pendingSwitch: { at: '2027-01-19T18:28:15Z', selection: { quantities: ACTIVE.quantities, interval: 'yearly', machineSize: 'small' } } })
+        expect(html).toContain('Total a year')
+    })
+
+    it('lists nothing more on a plan set to end', () => {
+        const html = home({ ...ACTIVE, cancelAtPeriodEnd: true })
+        expect(html).not.toContain('Total a month')
+        expect(html).toContain(`The plan ends on ${day('2027-01-19T18:28:15Z')}`)
     })
 })

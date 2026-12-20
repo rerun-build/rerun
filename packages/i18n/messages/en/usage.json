@@ -5,7 +5,11 @@
         "noPrice": "Badge in place of a cost: the run used a model Rerun cannot price (a subscription billed by its provider, the customer's own API key, a custom endpoint). Never translate as \"free\".",
         "starter": "Who started a run of a coworker: a person, another coworker, a schedule, a webhook, a check-in of the Chief of Staff, a job on a linked computer, the API.",
         "starter.many.unknown": "Runs from before the app recorded who started them. Never charged to a person.",
-        "kpi.vsPrevious": "Change against the period of the same length just before. <muted> wraps the muted words.",
+        "figures.vsBefore": "Under the run count: the change against the period of the same length just before. <change> wraps the percentage, shown with an up or down arrow.",
+        "figures.runs": "A tile: the big number and its noun read together, like \"774 runs\". <n> wraps the number shown big; {countText} is the number already formatted.",
+        "figures.unpriced": "A tile: runs on a model Rerun cannot price (a subscription, your own key, a custom endpoint). <n> wraps the number shown big. Never translate as \"free\".",
+        "figures.unattributed": "A tile: runs from before the app recorded who started them. <n> wraps the number shown big.",
+        "rankings.hint": "Under \"Who spent what\": clicking a line of a ranking filters the whole page to it.",
         "chart.before": "In the pill over a bar: the value of the same slot in the previous period. <value> holds the formatted amount.",
         "chart.busiest": "Header of the chart when nothing is hovered: the day (or hour, week) with the most usage. {label} is a date.",
         "chart.soFar": "Header when hovering today: the day is not over. {label} is a date.",
@@ -80,18 +84,16 @@
         "clearAll": "Clear all",
         "shown": "{shownText} of {totalText} {total, plural, one {run} other {runs}}"
     },
-    "kpi": {
-        "runs": "Runs",
-        "same": "Same as before",
-        "vsPrevious": "{percent}%<muted>vs previous</muted>",
-        "tokens": "Input · output",
-        "inOut": "{input} · {output}",
-        "tokensDetail": "Tokens read and written",
-        "cachedDetail": "{cached} cached",
-        "notPriced": "Not priced",
-        "notPricedDetail": "Subscription or custom model",
-        "notRecorded": "Not recorded",
-        "notRecordedDetail": "No known starter"
+    "figures": {
+        "runs": "{count, plural, one {<n>{countText}</n> run} other {<n>{countText}</n> runs}}",
+        "tokens": "<n>{tokens}</n> tokens",
+        "tokensSplit": "{input} read · {output} written",
+        "unpriced": "{count, plural, one {<n>{countText}</n> without a price} other {<n>{countText}</n> without a price}}",
+        "unpricedDetail": "Subscription or custom model",
+        "unattributed": "{count, plural, one {<n>{countText}</n> without a starter} other {<n>{countText}</n> without a starter}}",
+        "unattributedDetail": "No known starter",
+        "same": "Same as the period before",
+        "vsBefore": "<change>{percent}%</change> vs the period before"
     },
     "chart": {
         "spend": "Spend",
@@ -125,7 +127,9 @@
     "rankings": {
         "coworker": "By coworker",
         "starter": "Started by",
-        "model": "By model"
+        "model": "By model",
+        "title": "Who spent what",
+        "hint": "Click a line to see only it across the page."
     },
     "coverage": {
         "unpriced": "{count, plural, one {# run used a model {brand} cannot price (subscription, your own key or a custom endpoint): its tokens are counted, its cost is left out.} other {# runs used a model {brand} cannot price (subscription, your own key or a custom endpoint): their tokens are counted, their cost is left out.}}",

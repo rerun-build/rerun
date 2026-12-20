@@ -920,11 +920,7 @@
             "billing": "חיוב",
             "home": {
                 "title": "חיוב",
-                "renews": "{brand} Pro · מתחדש ב-{date}",
-                "offer": "{brand} Pro · מבצע {offer} עד {date}",
-                "ends": "{brand} Pro · מסתיים ב-{date}",
-                "declined": "{brand} Pro · התשלום נדחה",
-                "trial": "תקופת ניסיון חינם · {count, plural, one {נותר יום אחד} two {נותרו יומיים} other {נותרו # ימים}}"
+                "description": "התוכנית, הקרדיטים, המכונה והחשבוניות שלך."
             },
             "plan": {
                 "title": "ניהול התוכנית",
@@ -1010,12 +1006,24 @@
                     "ends": "מסתיים ב-{date}",
                     "monthlyFrom": "חודשי מ-{date}"
                 },
-                "monthlyRenews": "{amount} לחודש · מתחדש ב-{date}",
-                "monthlyEnds": "{amount} לחודש · מסתיים ב-{date}",
-                "yearlyRenews": "{amount} לשנה · מתחדש ב-{date}",
-                "yearlyEnds": "{amount} לשנה · מסתיים ב-{date}",
                 "trialLine": "חינם עד {date}, ואז {amount} לחודש",
-                "offerLine": "מבצע {offer} עד {date}, ואז {amount} לחודש"
+                "offerLine": "מבצע {offer} עד {date}, ואז {amount} לחודש",
+                "lines": {
+                    "planDetail": "סביבת העבודה, העמיתים שלה וה-Brain",
+                    "slots": "{count, plural, one {משבצת אחת} two {# משבצות} other {# משבצות}}",
+                    "discount": "הנחה",
+                    "adjustment": "מסים וזיכויים"
+                },
+                "sheet": {
+                    "title": "החשבונית הבאה",
+                    "firstTitle": "החשבונית הראשונה",
+                    "lastTitle": "אין חשבונית אחרי התקופה הזו",
+                    "on": "ב-{date}",
+                    "onCard": "ב-{date}, ב-{card}",
+                    "ends": "התוכנית מסתיימת ב-{date}: לא יהיו חיובים נוספים.",
+                    "totalMonth": "סה״כ לחודש",
+                    "totalYear": "סה״כ לשנה"
+                }
             },
             "credits": {
                 "title": "קרדיטים של {brand}",
@@ -1023,13 +1031,15 @@
                 "seeUsage": "לראות שימוש",
                 "details": "פרטים",
                 "leftLabel": "קרדיטים שנותרו",
-                "month": "{month} מתוך {total} החודש",
-                "monthAndPacks": "{month} מתוך {total} החודש · {packs} מחבילות",
                 "trialLine": "קרדיטי ניסיון, עוברים הלאה כש-Pro מתחיל",
                 "locked": {
                     "pastDue": "יש לשלם קודם את החשבונית שנדחתה.",
                     "canceling": "יש לחדש את Pro כדי להוסיף קרדיטים."
-                }
+                },
+                "left": "{count, plural, one {<n>{countText}</n> קרדיט נותר} two {<n>{countText}</n> קרדיטים נותרו} other {<n>{countText}</n> קרדיטים נותרו}}",
+                "monthOf": "{month} מתוך {total} של החודש",
+                "monthOfAndPacks": "{month} מתוך {total} של החודש · {packs} מחבילות",
+                "resets": "ב-{date} החודש מתחיל מחדש עם {total}."
             },
             "machine": {
                 "title": "מכונה",
@@ -1053,14 +1063,18 @@
             "apps": {
                 "title": "אפליקציות בתשלום",
                 "manage": "לנהל משבצות",
-                "off": "כבוי",
-                "slots": "{count} · {amount}"
+                "notOn": "לא פעיל",
+                "slotsMonthly": "{count, plural, one {משבצת אחת} two {# משבצות} other {# משבצות}} · {amount}/חודש",
+                "slotsYearly": "{count, plural, one {משבצת אחת} two {# משבצות} other {# משבצות}} · {amount}/שנה"
             },
             "payment": {
                 "title": "תשלום",
                 "update": "לעדכן",
                 "add": "להוסיף כרטיס",
-                "noCard": "עדיין אין כרטיס"
+                "noCard": "עדיין אין כרטיס",
+                "change": "להחליף כרטיס",
+                "declinedOn": "נדחה ב-{date}",
+                "billedTo": "על שם {name}"
             },
             "history": "היסטוריה",
             "allInvoices": "כל החשבוניות",

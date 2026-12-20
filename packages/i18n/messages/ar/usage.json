@@ -67,18 +67,16 @@
         "clearAll": "مسح الكل",
         "shown": "{shownText} من {totalText} {total, plural, zero {تشغيل} one {تشغيل} two {تشغيل} few {عمليات تشغيل} many {تشغيلًا} other {تشغيل}}"
     },
-    "kpi": {
-        "runs": "عمليات التشغيل",
-        "same": "كما في السابق",
-        "vsPrevious": "{percent}%<muted>مقارنة بالفترة السابقة</muted>",
-        "tokens": "المدخلات · المخرجات",
-        "inOut": "{input} · {output}",
-        "tokensDetail": "الرموز المقروءة والمكتوبة",
-        "cachedDetail": "{cached} من الذاكرة المؤقتة",
-        "notPriced": "غير مسعّر",
-        "notPricedDetail": "اشتراك أو نموذج مخصص",
-        "notRecorded": "غير مسجّل",
-        "notRecordedDetail": "لا يُعرف مَن بدأه"
+    "figures": {
+        "runs": "{count, plural, zero {<n>{countText}</n> تشغيل} one {<n>{countText}</n> تشغيل} two {<n>{countText}</n> تشغيلان} few {<n>{countText}</n> عمليات تشغيل} many {<n>{countText}</n> تشغيلًا} other {<n>{countText}</n> تشغيل}}",
+        "tokens": "<n>{tokens}</n> رمز",
+        "tokensSplit": "{input} مقروءة · {output} مكتوبة",
+        "unpriced": "{count, plural, zero {<n>{countText}</n> بلا سعر} one {<n>{countText}</n> بلا سعر} two {<n>{countText}</n> بلا سعر} few {<n>{countText}</n> بلا سعر} many {<n>{countText}</n> بلا سعر} other {<n>{countText}</n> بلا سعر}}",
+        "unpricedDetail": "اشتراك أو نموذج مخصص",
+        "unattributed": "{count, plural, zero {<n>{countText}</n> دون مُطلِق} one {<n>{countText}</n> دون مُطلِق} two {<n>{countText}</n> دون مُطلِق} few {<n>{countText}</n> دون مُطلِق} many {<n>{countText}</n> دون مُطلِق} other {<n>{countText}</n> دون مُطلِق}}",
+        "unattributedDetail": "مُطلِق غير معروف",
+        "same": "مثل الفترة السابقة",
+        "vsBefore": "<change>{percent}%</change> مقارنةً بالفترة السابقة"
     },
     "chart": {
         "spend": "الإنفاق",
@@ -112,7 +110,9 @@
     "rankings": {
         "coworker": "حسب الزميل",
         "starter": "مَن بدأه",
-        "model": "حسب النموذج"
+        "model": "حسب النموذج",
+        "title": "من أنفق ماذا",
+        "hint": "انقر على سطر لعرضه وحده في الصفحة كلها."
     },
     "coverage": {
         "unpriced": "{count, plural, zero {لم تستخدم أي عملية تشغيل نموذجًا لا يستطيع {brand} تسعيره.} one {استخدمت عملية تشغيل واحدة نموذجًا لا يستطيع {brand} تسعيره (اشتراك أو مفتاحك الخاص أو نقطة نهاية مخصصة): تُحتسب رموزها وتُستبعد تكلفتها.} two {استخدمت عمليتا تشغيل نموذجًا لا يستطيع {brand} تسعيره (اشتراك أو مفتاحك الخاص أو نقطة نهاية مخصصة): تُحتسب رموزهما وتُستبعد تكلفتهما.} few {استخدمت # عمليات تشغيل نموذجًا لا يستطيع {brand} تسعيره (اشتراك أو مفتاحك الخاص أو نقطة نهاية مخصصة): تُحتسب رموزها وتُستبعد تكلفتها.} many {استخدمت # عملية تشغيل نموذجًا لا يستطيع {brand} تسعيره (اشتراك أو مفتاحك الخاص أو نقطة نهاية مخصصة): تُحتسب رموزها وتُستبعد تكلفتها.} other {استخدمت # عملية تشغيل نموذجًا لا يستطيع {brand} تسعيره (اشتراك أو مفتاحك الخاص أو نقطة نهاية مخصصة): تُحتسب رموزها وتُستبعد تكلفتها.}}",

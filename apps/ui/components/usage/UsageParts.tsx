@@ -1,12 +1,11 @@
 'use client'
 
-import { BorderBeam } from '@rerun/ui'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState, type ReactNode } from 'react'
 
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
 import { Progress } from '@/components/ui/progress'
-import { AlertTriangleIcon, ArrowDownIcon, ArrowUpIcon, SearchIcon } from '@/lib/icons'
+import { AlertTriangleIcon, ArrowDownIcon, ArrowUpIcon, CheckIcon, SearchIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 import { CostValue, LiveDot, type Labelled, type UsageFormat, type UsageLabels } from './usage-directory'
@@ -24,75 +23,102 @@ export function Section({ title, actions, children, className }: { title: ReactN
     )
 }
 
+// Tiles and tables sit on the grey surface of the Settings lists instead of a framed card.
+const SURFACE = 'rounded-xl bg-muted/50'
+
 function Delta({ now, before }: { now: number; before: number }) {
-    const t = useTranslations('usage.kpi')
+    const t = useTranslations('usage.figures')
     if (before === 0) return null
     const change = (now - before) / before
-    if (Math.abs(change) < 0.005) return <span className="text-muted-foreground">{t('same')}</span>
+    if (Math.abs(change) < 0.005) return <span>{t('same')}</span>
     const up = change > 0
     const Arrow = up ? ArrowUpIcon : ArrowDownIcon
     return (
-        <span className={cn('inline-flex items-center gap-0.5 tabular-nums', up ? 'text-warning' : 'text-success')}>
-            <Arrow className="size-3" />
-            {t.rich('vsPrevious', { percent: Math.round(Math.abs(change * 100)), muted: chunks => <span className="ms-1 text-muted-foreground">{chunks}</span> })}
+        <span>
+            {t.rich('vsBefore', {
+                percent: Math.round(Math.abs(change * 100)),
+                change: chunks => (
+                    <span className={cn('font-medium whitespace-nowrap tabular-nums', up ? 'text-warning' : 'text-success')}>
+                        <Arrow className="me-0.5 inline size-3 align-[-0.1em]" />
+                        {chunks}
+                    </span>
+                ),
+            })}
         </span>
     )
 }
 
-function Kpi({ label, value, detail }: { label: string; value: ReactNode; detail: ReactNode }) {
+// The figure carries its noun ("774 runs"), so the big text reads without the small one.
+function Figure({ figure, detail }: { figure: ReactNode; detail: ReactNode }) {
     return (
-        <div className="relative min-w-0 rounded-xl bg-card p-3 ring-1 ring-border">
-            <BorderBeam />
-            <p className="truncate text-xs text-muted-foreground">{label}</p>
-            <p className="mt-1 truncate text-xl font-semibold tracking-tight tabular-nums">{value}</p>
-            <div className="mt-1 truncate text-xs text-muted-foreground">{detail}</div>
+        <div className={cn('min-w-0 p-3 @md:p-3.5', SURFACE)}>
+            <p className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 text-sm text-muted-foreground">{figure}</p>
+            <div className="mt-1 text-xs text-pretty text-muted-foreground">{detail}</div>
         </div>
     )
 }
 
-// Spend and tokens are the chart's own headers: the row keeps what the chart does not say.
+const bigFigure = (chunks: ReactNode) => <span className="text-xl font-semibold tracking-tight text-foreground tabular-nums @md:text-2xl">{chunks}</span>
+
+// Spend is the chart's own header: the row keeps what the chart does not say.
 export function KpiRow({ totals, previous, format }: { totals: Totals; previous: Totals; format: UsageFormat }) {
-    const t = useTranslations('usage.kpi')
+    const t = useTranslations('usage.figures')
     return (
-        <div className="grid grid-cols-2 gap-2 @2xl:grid-cols-4">
-            <Kpi label={t('runs')} value={format.count(totals.runs)} detail={<Delta now={totals.runs} before={previous.runs} />} />
-            <Kpi label={t('tokens')} value={t('inOut', { input: format.tokens(totals.input), output: format.tokens(totals.output) })} detail={totals.cached > 0 ? t('cachedDetail', { cached: format.tokens(totals.cached) }) : t('tokensDetail')} />
-            <Kpi label={t('notPriced')} value={format.count(totals.unpriced)} detail={t('notPricedDetail')} />
-            <Kpi label={t('notRecorded')} value={format.count(totals.unattributed)} detail={t('notRecordedDetail')} />
+        <div className="grid grid-cols-2 gap-2 @3xl:grid-cols-4">
+            <Figure figure={t.rich('runs', { count: totals.runs, countText: format.count(totals.runs), n: bigFigure })} detail={<Delta now={totals.runs} before={previous.runs} />} />
+            <Figure figure={t.rich('tokens', { tokens: format.tokens(totals.input + totals.output), n: bigFigure })} detail={t('tokensSplit', { input: format.tokens(totals.input), output: format.tokens(totals.output) })} />
+            <Figure figure={t.rich('unpriced', { count: totals.unpriced, countText: format.count(totals.unpriced), n: bigFigure })} detail={t('unpricedDetail')} />
+            <Figure figure={t.rich('unattributed', { count: totals.unattributed, countText: format.count(totals.unattributed), n: bigFigure })} detail={t('unattributedDetail')} />
         </div>
     )
 }
 
 const share = (value: number, max: number) => (max > 0 ? (value / max) * 100 : 0)
 
-export function RankedList({ groups, labelOf, metric, onPick, picked, format }: { groups: Group[]; labelOf: (key: string) => Labelled; metric: 'cost' | 'tokens'; onPick: (key: string) => void; picked: string[]; format: UsageFormat }) {
+// A ranking filters the whole page on a click: a picked line turns white with a check.
+export function RankedList({ title, groups, labelOf, metric, onPick, picked, format }: { title: string; groups: Group[]; labelOf: (key: string) => Labelled; metric: 'cost' | 'tokens'; onPick: (key: string) => void; picked: string[]; format: UsageFormat }) {
     const t = useTranslations('usage')
     const valueOf = (group: Group) => (metric === 'cost' ? group.cost : group.input + group.output)
     const max = Math.max(...groups.map(valueOf), 0)
-    if (groups.length === 0) return <p className="px-1.5 py-2 text-sm text-muted-foreground">{t('empty.short')}</p>
     return (
-        <ul className="flex flex-col gap-0.5">
-            {groups.map(group => {
-                const row = labelOf(group.key)
-                return (
-                    <li key={group.key}>
-                        <button type="button" onClick={() => onPick(group.key)} className={cn('flex w-full items-center gap-2.5 rounded-lg px-1.5 py-1.5 text-start transition-colors hover:bg-muted/60', picked.includes(group.key) && 'bg-brand/10')}>
-                            {row.leading}
-                            <div className="min-w-0 flex-1">
-                                <div className="flex items-baseline justify-between gap-2 text-sm">
-                                    <span className="truncate">{row.label}</span>
-                                    {metric === 'cost' && !group.priced ? group.unpriced > 0 ? <CostValue micros={null} /> : <span className="shrink-0 text-muted-foreground">-</span> : <span className="shrink-0 tabular-nums">{metric === 'cost' ? format.usd(group.cost) : format.tokens(group.input + group.output)}</span>}
-                                </div>
-                                <div className="mt-1.5 flex items-center gap-2">
-                                    <Progress value={share(valueOf(group), max)} size="sm" />
-                                    <span className="shrink-0 text-[11px] text-muted-foreground tabular-nums">{t('runsCount', { count: group.runs, countText: format.count(group.runs) })}</span>
-                                </div>
-                            </div>
-                        </button>
-                    </li>
-                )
-            })}
-        </ul>
+        <section className={cn('min-w-0 p-2', SURFACE)}>
+            <h4 className="px-1.5 pt-1 pb-2 text-sm font-medium">{title}</h4>
+            {groups.length === 0 ? (
+                <p className="px-1.5 py-2 text-sm text-muted-foreground">{t('empty.short')}</p>
+            ) : (
+                <ul className="flex flex-col gap-0.5">
+                    {groups.map(group => {
+                        const row = labelOf(group.key)
+                        const on = picked.includes(group.key)
+                        return (
+                            <li key={group.key}>
+                                <button
+                                    type="button"
+                                    onClick={() => onPick(group.key)}
+                                    aria-pressed={on}
+                                    className={cn('flex w-full items-center gap-2.5 rounded-lg px-1.5 py-1.5 text-start transition-colors duration-(--motion-fast) ease-standard hover:bg-background/70', on && 'bg-background shadow-xs ring-1 ring-border/60 hover:bg-background')}
+                                >
+                                    {row.leading}
+                                    <div className="min-w-0 flex-1">
+                                        <div className="flex items-baseline justify-between gap-2 text-sm">
+                                            <span className="flex min-w-0 items-center gap-1.5">
+                                                <span className="truncate">{row.label}</span>
+                                                {on && <CheckIcon className="size-3.5 shrink-0 text-foreground" />}
+                                            </span>
+                                            {metric === 'cost' && !group.priced ? group.unpriced > 0 ? <CostValue micros={null} /> : <span className="shrink-0 text-muted-foreground">-</span> : <span className="shrink-0 tabular-nums">{metric === 'cost' ? format.usd(group.cost) : format.tokens(group.input + group.output)}</span>}
+                                        </div>
+                                        <div className="mt-1.5 flex items-center gap-2">
+                                            <Progress value={share(valueOf(group), max)} size="sm" />
+                                            <span className="shrink-0 text-[11px] text-muted-foreground tabular-nums">{t('runsCount', { count: group.runs, countText: format.count(group.runs) })}</span>
+                                        </div>
+                                    </div>
+                                </button>
+                            </li>
+                        )
+                    })}
+                </ul>
+            )}
+        </section>
     )
 }
 
@@ -150,7 +176,7 @@ export function RunsTable({ rows, now, labels, format }: { rows: UsageRow[]; now
                 </span>
             }
             actions={
-                <InputGroup className="h-8 w-full sm:w-56">
+                <InputGroup className="h-8 w-full @sm:w-56">
                     <InputGroupAddon>
                         <SearchIcon />
                     </InputGroupAddon>
@@ -158,8 +184,8 @@ export function RunsTable({ rows, now, labels, format }: { rows: UsageRow[]; now
                 </InputGroup>
             }
         >
-            <div className="@container min-w-0 overflow-hidden rounded-xl ring-1 ring-border">
-                <div className={cn('hidden gap-3 border-b bg-muted/40 px-3 py-2 text-[11px] font-medium text-muted-foreground @2xl:grid', GRID)}>
+            <div className={cn('@container min-w-0 overflow-hidden', SURFACE)}>
+                <div className={cn('hidden gap-3 px-3 pt-2.5 pb-1.5 text-[11px] font-medium text-muted-foreground @2xl:grid', GRID)}>
                     <SortHead label={t('when')} sortKey="when" sort={sort} onSort={onSort} />
                     <span>{t('coworker')}</span>
                     <span>{t('startedBy')}</span>
@@ -169,8 +195,8 @@ export function RunsTable({ rows, now, labels, format }: { rows: UsageRow[]; now
                     <SortHead label={t('output')} sortKey="output" sort={sort} onSort={onSort} end />
                     <SortHead label={t('cost')} sortKey="cost" sort={sort} onSort={onSort} end />
                 </div>
-                <ul className="divide-y">
-                    {matching.slice(0, shown).map(row => {
+                <ul>
+                    {matching.slice(0, shown).map((row, index) => {
                         const starter = labels.starter(row.starterKey, row, true)
                         const starterCell = (
                             <span className={cn('flex min-w-0 items-center gap-1.5', row.starterKind !== 'person' && 'text-muted-foreground')}>
@@ -180,7 +206,8 @@ export function RunsTable({ rows, now, labels, format }: { rows: UsageRow[]; now
                         )
                         const model = labels.model(row.modelKey, row.provider)
                         return (
-                            <li key={row.id} className={cn('px-3 py-2 text-sm', row.running && 'bg-success/5')}>
+                            <li key={row.id} className={cn('relative px-3 py-2 text-sm', row.running && 'bg-success/5')}>
+                                {index > 0 && <span aria-hidden className="absolute inset-x-3 top-0 h-px bg-border/60 @max-2xl:start-12" />}
                                 <div className={cn('hidden items-center gap-3 @2xl:grid', GRID)}>
                                     <span className="text-xs text-muted-foreground tabular-nums">{when(row)}</span>
                                     <span className="flex min-w-0 items-center gap-2">
@@ -224,7 +251,8 @@ export function RunsTable({ rows, now, labels, format }: { rows: UsageRow[]; now
                     {matching.length === 0 && <li className="px-3 py-8 text-center text-sm text-muted-foreground">{t('none')}</li>}
                 </ul>
                 {matching.length > shown && (
-                    <button type="button" onClick={() => setShown(count => count + PAGE)} className="w-full border-t px-3 py-2 text-sm text-muted-foreground hover:bg-muted/40 hover:text-foreground">
+                    <button type="button" onClick={() => setShown(count => count + PAGE)} className="relative w-full px-3 py-2.5 text-sm text-muted-foreground transition-colors duration-(--motion-fast) ease-standard hover:text-foreground">
+                        <span aria-hidden className="absolute inset-x-3 top-0 h-px bg-border/60" />
                         {t('more', { count: Math.min(PAGE, matching.length - shown) })}
                     </button>
                 )}

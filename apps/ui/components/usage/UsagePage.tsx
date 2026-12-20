@@ -1,6 +1,7 @@
 'use client'
 
 import { CHART_PALETTE } from '@rerun/ui/monitoring'
+import { Appear } from '@rerun/ui/motion'
 import { EmptyState, Skeleton } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react'
@@ -202,28 +203,35 @@ function UsageBody({ rows, now, api, period, truncated }: { rows: UsageRow[]; no
     }
 
     const ranking = (by: GroupBy, dimension: Dimension, title: string) => (
-        <Section title={title}>
-            <RankedList
-                groups={groupRows(current, by)}
-                labelOf={key => (by === 'coworker' ? labels.coworker(key) : by === 'model' ? labels.model(key, current.find(row => row.modelKey === key)?.provider) : labels.starter(key, current.find(row => row.starterKey === key)))}
-                metric="cost"
-                onPick={key => api.toggle(dimension, key)}
-                picked={values[dimension]}
-                format={format}
-            />
-        </Section>
+        <RankedList
+            title={title}
+            groups={groupRows(current, by)}
+            labelOf={key => (by === 'coworker' ? labels.coworker(key) : by === 'model' ? labels.model(key, current.find(row => row.modelKey === key)?.provider) : labels.starter(key, current.find(row => row.starterKey === key)))}
+            metric="cost"
+            onPick={key => api.toggle(dimension, key)}
+            picked={values[dimension]}
+            format={format}
+        />
     )
 
     return (
         <div className="@container flex flex-col gap-5 p-4">
             <FilterBar api={api} period={period} now={now} earliest={now - HISTORY_DAYS * DAY} options={options} shown={current.length} total={all.length} format={format} onExport={onExport} />
-            <KpiRow totals={totals} previous={previousTotals} format={format} />
+            <Appear preset="rise">
+                <KpiRow totals={totals} previous={previousTotals} format={format} />
+            </Appear>
             <ChartSection rows={current} previousRows={previous} period={period} now={now} labels={labels} />
-            <div className="grid gap-5 @xl:grid-cols-3">
-                {ranking('coworker', 'coworkers', t('rankings.coworker'))}
-                {ranking('starter', 'starters', t('rankings.starter'))}
-                {ranking('model', 'models', t('rankings.model'))}
-            </div>
+            <section className="flex min-w-0 flex-col gap-2">
+                <div>
+                    <h3 className="text-sm font-medium">{t('rankings.title')}</h3>
+                    <p className="text-xs text-muted-foreground">{t('rankings.hint')}</p>
+                </div>
+                <div className="grid items-start gap-2 @3xl:grid-cols-3">
+                    {ranking('coworker', 'coworkers', t('rankings.coworker'))}
+                    {ranking('starter', 'starters', t('rankings.starter'))}
+                    {ranking('model', 'models', t('rankings.model'))}
+                </div>
+            </section>
             <CoverageNote totals={totals} />
             {truncated && <p className="text-xs text-muted-foreground">{t('truncated')}</p>}
             <RunsTable rows={current} now={now} labels={labels} format={format} />
@@ -240,14 +248,14 @@ function UsageSkeleton() {
                     <Skeleton key={i} className="h-9 rounded-lg" style={{ width: `${width * 4}px` }} />
                 ))}
             </div>
-            <div className="grid grid-cols-2 gap-2 @2xl:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2 @3xl:grid-cols-4">
                 {[0, 1, 2, 3].map(i => (
                     <Skeleton key={i} className="h-[5.5rem] rounded-xl" />
                 ))}
             </div>
             <Skeleton className="h-8 w-40 rounded-lg" />
             <Skeleton className="h-[22rem] rounded-xl" />
-            <div className="grid gap-5 @xl:grid-cols-3">
+            <div className="grid gap-2 @3xl:grid-cols-3">
                 {[0, 1, 2].map(i => (
                     <Skeleton key={i} className="h-40 rounded-xl" />
                 ))}

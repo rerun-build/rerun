@@ -920,11 +920,7 @@
             "billing": "Thanh toán",
             "home": {
                 "title": "Thanh toán",
-                "renews": "{brand} Pro · gia hạn {date}",
-                "offer": "{brand} Pro · ưu đãi {offer} đến {date}",
-                "ends": "{brand} Pro · kết thúc {date}",
-                "declined": "{brand} Pro · thanh toán bị từ chối",
-                "trial": "Dùng thử miễn phí · {count, plural, other {còn # ngày}}"
+                "description": "Gói, credit, máy và hóa đơn của bạn."
             },
             "plan": {
                 "title": "Quản lý gói",
@@ -1010,12 +1006,24 @@
                     "ends": "Kết thúc {date}",
                     "monthlyFrom": "Hằng tháng từ {date}"
                 },
-                "monthlyRenews": "{amount} một tháng · gia hạn {date}",
-                "monthlyEnds": "{amount} một tháng · kết thúc {date}",
-                "yearlyRenews": "{amount} một năm · gia hạn {date}",
-                "yearlyEnds": "{amount} một năm · kết thúc {date}",
                 "trialLine": "Miễn phí đến {date}, sau đó {amount} một tháng",
-                "offerLine": "Ưu đãi {offer} đến {date}, sau đó {amount} mỗi tháng"
+                "offerLine": "Ưu đãi {offer} đến {date}, sau đó {amount} mỗi tháng",
+                "lines": {
+                    "planDetail": "Workspace, các coworker và Brain",
+                    "slots": "{count, plural, other {# slot}}",
+                    "discount": "Giảm giá",
+                    "adjustment": "Thuế và tín dụng"
+                },
+                "sheet": {
+                    "title": "Hóa đơn tiếp theo",
+                    "firstTitle": "Hóa đơn đầu tiên",
+                    "lastTitle": "Không có hóa đơn sau kỳ này",
+                    "on": "Ngày {date}",
+                    "onCard": "Ngày {date}, qua thẻ {card}",
+                    "ends": "Gói kết thúc vào {date}: không trừ thêm tiền.",
+                    "totalMonth": "Tổng mỗi tháng",
+                    "totalYear": "Tổng mỗi năm"
+                }
             },
             "credits": {
                 "title": "Credit {brand}",
@@ -1023,13 +1031,15 @@
                 "seeUsage": "Xem mức sử dụng",
                 "details": "Chi tiết",
                 "leftLabel": "Credit còn lại",
-                "month": "{month} trên {total} trong tháng này",
-                "monthAndPacks": "{month} trên {total} trong tháng này · {packs} từ các gói",
                 "trialLine": "Credit dùng thử, được chuyển sang khi Pro bắt đầu",
                 "locked": {
                     "pastDue": "Hãy thanh toán hóa đơn bị từ chối trước.",
                     "canceling": "Hãy tiếp tục Pro để thêm credit."
-                }
+                },
+                "left": "{count, plural, other {Còn <n>{countText}</n> credit}}",
+                "monthOf": "{month} trên {total} của tháng",
+                "monthOfAndPacks": "{month} trên {total} của tháng · {packs} từ gói credit",
+                "resets": "Tháng mới bắt đầu lại với {total} vào {date}."
             },
             "machine": {
                 "title": "Máy",
@@ -1053,14 +1063,18 @@
             "apps": {
                 "title": "Ứng dụng trả phí",
                 "manage": "Quản lý slot",
-                "off": "Tắt",
-                "slots": "{count} · {amount}"
+                "notOn": "Chưa bật",
+                "slotsMonthly": "{count, plural, other {# slot}} · {amount}/tháng",
+                "slotsYearly": "{count, plural, other {# slot}} · {amount}/năm"
             },
             "payment": {
                 "title": "Thanh toán",
                 "update": "Cập nhật",
                 "add": "Thêm thẻ",
-                "noCard": "Chưa có thẻ"
+                "noCard": "Chưa có thẻ",
+                "change": "Đổi thẻ",
+                "declinedOn": "Bị từ chối ngày {date}",
+                "billedTo": "Hóa đơn gửi {name}"
             },
             "history": "Lịch sử",
             "allInvoices": "Tất cả hóa đơn",

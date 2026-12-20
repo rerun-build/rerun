@@ -920,11 +920,7 @@
             "billing": "帳單",
             "home": {
                 "title": "帳單",
-                "renews": "{brand} Pro · {date} 續訂",
-                "offer": "{brand} Pro · {offer} 優惠至 {date}",
-                "ends": "{brand} Pro · {date} 結束",
-                "declined": "{brand} Pro · 付款遭拒",
-                "trial": "免費試用 · {count, plural, other {還剩 # 天}}"
+                "description": "您的方案、點數、機器和發票。"
             },
             "plan": {
                 "title": "管理方案",
@@ -1010,12 +1006,24 @@
                     "ends": "{date} 結束",
                     "monthlyFrom": "{date} 起改為月繳"
                 },
-                "monthlyRenews": "每月 {amount} · {date} 續訂",
-                "monthlyEnds": "每月 {amount} · {date} 結束",
-                "yearlyRenews": "每年 {amount} · {date} 續訂",
-                "yearlyEnds": "每年 {amount} · {date} 結束",
                 "trialLine": "{date} 前免費，之後每月 {amount}",
-                "offerLine": "{offer} 優惠至 {date}，之後每月 {amount}"
+                "offerLine": "{offer} 優惠至 {date}，之後每月 {amount}",
+                "lines": {
+                    "planDetail": "工作區、其同事和 Brain",
+                    "slots": "{count, plural, other {# 個名額}}",
+                    "discount": "折扣",
+                    "adjustment": "稅金與抵扣"
+                },
+                "sheet": {
+                    "title": "下一張發票",
+                    "firstTitle": "第一張發票",
+                    "lastTitle": "本期結束後不再開立發票",
+                    "on": "於 {date}",
+                    "onCard": "{date}，從 {card} 扣款",
+                    "ends": "方案將於 {date} 結束：不會再收費。",
+                    "totalMonth": "每月總計",
+                    "totalYear": "每年總計"
+                }
             },
             "credits": {
                 "title": "{brand} 點數",
@@ -1023,13 +1031,15 @@
                 "seeUsage": "查看用量",
                 "details": "詳細資訊",
                 "leftLabel": "剩餘點數",
-                "month": "本月 {month} / {total}",
-                "monthAndPacks": "本月 {month} / {total} · 點數包 {packs}",
                 "trialLine": "試用點數，Pro 開始後會保留",
                 "locked": {
                     "pastDue": "請先支付遭拒的款項。",
                     "canceling": "恢復 Pro 後即可加購點數。"
-                }
+                },
+                "left": "{count, plural, other {剩餘 <n>{countText}</n> 點數}}",
+                "monthOf": "本月 {total} 中剩餘 {month}",
+                "monthOfAndPacks": "本月 {total} 中剩餘 {month} · 點數包 {packs}",
+                "resets": "{date} 將重新恢復為每月 {total}。"
             },
             "machine": {
                 "title": "機器",
@@ -1053,14 +1063,18 @@
             "apps": {
                 "title": "付費應用程式",
                 "manage": "管理名額",
-                "off": "未啟用",
-                "slots": "{count} · {amount}"
+                "notOn": "未啟用",
+                "slotsMonthly": "{count, plural, other {# 個名額}} · {amount}/月",
+                "slotsYearly": "{count, plural, other {# 個名額}} · {amount}/年"
             },
             "payment": {
                 "title": "付款",
                 "update": "更新",
                 "add": "新增信用卡",
-                "noCard": "尚未新增信用卡"
+                "noCard": "尚未新增信用卡",
+                "change": "更換卡片",
+                "declinedOn": "{date} 遭拒",
+                "billedTo": "帳單抬頭：{name}"
             },
             "history": "紀錄",
             "allInvoices": "所有發票",

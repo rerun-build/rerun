@@ -92,7 +92,7 @@ During the trial the tile shows the trial credits left, and its page offers **St
 
 The workspace menu shows what is left under the workspace's name. The figure and its bar turn orange when less than a quarter of the credits is left, and red under a tenth. Once they run out, an admin gets an **Add credits** button right under the bar (**Start Pro now** during the trial). The **i** next to **Credits** says what they pay for: the Rerun AI, which picks the best model for each task, and the paid data. Click the meter to open **Billing**.
 
-**Billing** shows what is left on the **Rerun credits** tile: the credits of the month and those from packs. Click **See usage** for the detail: credits used each day of the current period, the split between **AI models** and **Paid data**, and the spend by coworker. The calls of X count with **Paid data**, under their own lines (**Posts on X**, **X posts read**…).
+**Billing** shows what is left on the **Rerun credits** tile: the credits of the month and those from packs, and the day the month's credits start again. Click **See usage** for the detail: credits used each day of the current period, the split between **AI models** and **Paid data**, and the spend by coworker. The calls of X count with **Paid data**, under their own lines (**Posts on X**, **X posts read**…).
 
 The **Allow spending** switch on the **Rerun credits** page stops all spending of credits. While it is off, your coworkers cannot use the Rerun models or paid data. Coworkers on your own AI keep working.
 
@@ -182,14 +182,14 @@ The same applies through the API: [`create_agent`](/api/tools/agents#create_agen
 
 Open the workspace pill in the top left corner, then **Settings**, then **Billing**: it is a page of Settings, like **Usage**. Every **Upgrade** button of the app opens the same page. Only an admin can manage billing.
 
-**Billing** opens on your plan, with its price and its next renewal, and a banner when something needs you: a declined payment, credits running low, a plan that ends, or the date your trial turns into Pro. Under it, four tiles:
+**Billing** opens on a banner when something needs you: a declined payment, credits running low, a plan that ends, or the date your trial turns into Pro. Then your plan, with what it costs a month (or a year) and **Manage plan**, and its next invoice line by line: the plan, a machine above Small, storage packs and each paid app with its slots, a promo you keep, the tax and the credits Stripe adds or takes off, the total charged, and the day and card it is charged on. During the trial it is the first invoice, on the day Pro starts; once the plan is cancelled, the sheet only says the day it ends, since nothing more is charged. Under a partner offer that covers your renewals (JoinSecret, for example), the plan says until when the offer runs, and the invoice shown is the first one billed in full, on the day the offer ends. Under it, four tiles:
 
 - **Rerun credits**: what is left, **Add credits** and **See usage**.
 - **Machine**: the size you run on, how much of its disk, memory and CPU is in use, and **Change size**.
-- **Paid apps**: your LinkedIn Pro, WhatsApp Pro and Slack Pro slots, and **Manage slots**, plus what a post on X costs in credits.
-- **Payment**: the card you are charged on and the business name on your invoices, and **Update**.
+- **Paid apps**: your LinkedIn Pro, WhatsApp Pro and Slack Pro slots and what they cost, and **Manage slots**, plus what a post on X costs in credits.
+- **Payment**: the card you are charged on and the name the invoices are billed to, and **Update**. After a declined payment, the day it was declined and **Change card**.
 
-Then the last invoices (**All invoices** lists them all, ready to download), **Refer a friend** and **Cancel plan**. Each button opens its page in the same window, and the arrow in its header brings you back.
+Then the **History** of the last invoices (**All invoices** lists them all, ready to download), **Refer a friend** and **Cancel plan**. Each button opens its page in the same window, and the arrow in its header brings you back.
 
 From there you change your machine size and your app slots, buy credits, switch between monthly and yearly (**Manage plan**), replace your card, add your business details (VAT number or tax ID) for the invoices, and cancel.
 

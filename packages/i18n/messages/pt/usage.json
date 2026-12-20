@@ -67,18 +67,16 @@
         "clearAll": "Limpar tudo",
         "shown": "{shownText} de {totalText} {total, plural, one {execução} other {execuções}}"
     },
-    "kpi": {
-        "runs": "Execuções",
-        "same": "Igual a antes",
-        "vsPrevious": "{percent}%<muted>vs. período anterior</muted>",
-        "tokens": "Entrada · saída",
-        "inOut": "{input} · {output}",
-        "tokensDetail": "Tokens lidos e escritos",
-        "cachedDetail": "{cached} em cache",
-        "notPriced": "Sem preço",
-        "notPricedDetail": "Assinatura ou modelo personalizado",
-        "notRecorded": "Não registrado",
-        "notRecordedDetail": "Sem origem conhecida"
+    "figures": {
+        "runs": "{count, plural, one {<n>{countText}</n> execução} many {<n>{countText}</n> de execuções} other {<n>{countText}</n> execuções}}",
+        "tokens": "<n>{tokens}</n> tokens",
+        "tokensSplit": "{input} lidos · {output} escritos",
+        "unpriced": "{count, plural, one {<n>{countText}</n> sem preço} many {<n>{countText}</n> sem preço} other {<n>{countText}</n> sem preço}}",
+        "unpricedDetail": "Assinatura ou modelo personalizado",
+        "unattributed": "{count, plural, one {<n>{countText}</n> sem iniciador} many {<n>{countText}</n> sem iniciador} other {<n>{countText}</n> sem iniciador}}",
+        "unattributedDetail": "Iniciador desconhecido",
+        "same": "Igual ao período anterior",
+        "vsBefore": "<change>{percent}%</change> vs. o período anterior"
     },
     "chart": {
         "spend": "Gastos",
@@ -112,7 +110,9 @@
     "rankings": {
         "coworker": "Por coworker",
         "starter": "Iniciado por",
-        "model": "Por modelo"
+        "model": "Por modelo",
+        "title": "Quem gastou o quê",
+        "hint": "Clique em uma linha para ver só ela em toda a página."
     },
     "coverage": {
         "unpriced": "{count, plural, one {# execução usou um modelo que o {brand} não consegue precificar (assinatura, sua própria chave ou um endpoint personalizado): os tokens são contados, o custo fica de fora.} other {# execuções usaram um modelo que o {brand} não consegue precificar (assinatura, sua própria chave ou um endpoint personalizado): os tokens são contados, o custo fica de fora.}}",

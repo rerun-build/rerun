@@ -920,11 +920,7 @@
             "billing": "الفوترة",
             "home": {
                 "title": "الفوترة",
-                "renews": "{brand} Pro · يتجدد في {date}",
-                "offer": "{brand} Pro · عرض {offer} حتى {date}",
-                "ends": "{brand} Pro · ينتهي في {date}",
-                "declined": "{brand} Pro · رُفضت الدفعة",
-                "trial": "تجربة مجانية · {count, plural, zero {لم يتبقَّ أي يوم} one {بقي يوم واحد} two {بقي يومان} few {بقيت # أيام} many {بقي # يومًا} other {بقي # يوم}}"
+                "description": "خطتك وأرصدتك وجهازك وفواتيرك."
             },
             "plan": {
                 "title": "إدارة الخطة",
@@ -1010,12 +1006,24 @@
                     "ends": "ينتهي في {date}",
                     "monthlyFrom": "شهري بدءًا من {date}"
                 },
-                "monthlyRenews": "{amount} شهريًا · يتجدد في {date}",
-                "monthlyEnds": "{amount} شهريًا · ينتهي في {date}",
-                "yearlyRenews": "{amount} سنويًا · يتجدد في {date}",
-                "yearlyEnds": "{amount} سنويًا · ينتهي في {date}",
                 "trialLine": "مجاني حتى {date}، ثم {amount} شهريًا",
-                "offerLine": "عرض {offer} حتى {date}، ثم {amount} شهريًا"
+                "offerLine": "عرض {offer} حتى {date}، ثم {amount} شهريًا",
+                "lines": {
+                    "planDetail": "مساحة العمل وزملاؤها وBrain",
+                    "slots": "{count, plural, zero {لا خانات} one {خانة واحدة} two {خانتان} few {# خانات} many {# خانة} other {# خانة}}",
+                    "discount": "خصم",
+                    "adjustment": "الضرائب والأرصدة"
+                },
+                "sheet": {
+                    "title": "الفاتورة التالية",
+                    "firstTitle": "الفاتورة الأولى",
+                    "lastTitle": "لا فاتورة بعد هذه الفترة",
+                    "on": "في {date}",
+                    "onCard": "في {date}، على {card}",
+                    "ends": "تنتهي الخطة في {date}: لن تُفرض أي رسوم بعدها.",
+                    "totalMonth": "الإجمالي شهريًا",
+                    "totalYear": "الإجمالي سنويًا"
+                }
             },
             "credits": {
                 "title": "أرصدة {brand}",
@@ -1023,13 +1031,15 @@
                 "seeUsage": "عرض الاستخدام",
                 "details": "التفاصيل",
                 "leftLabel": "الأرصدة المتبقية",
-                "month": "{month} من {total} هذا الشهر",
-                "monthAndPacks": "{month} من {total} هذا الشهر · {packs} من الحزم",
                 "trialLine": "أرصدة التجربة، تبقى معك عند بدء Pro",
                 "locked": {
                     "pastDue": "ادفع الفاتورة المرفوضة أولًا.",
                     "canceling": "استأنف Pro لإضافة أرصدة."
-                }
+                },
+                "left": "{count, plural, zero {<n>{countText}</n> رصيد متبقٍ} one {<n>{countText}</n> رصيد متبقٍ} two {<n>{countText}</n> رصيدان متبقيان} few {<n>{countText}</n> أرصدة متبقية} many {<n>{countText}</n> رصيدًا متبقيًا} other {<n>{countText}</n> رصيد متبقٍ}}",
+                "monthOf": "{month} من {total} لهذا الشهر",
+                "monthOfAndPacks": "{month} من {total} لهذا الشهر · {packs} من الحزم",
+                "resets": "يبدأ الشهر من جديد بـ {total} في {date}."
             },
             "machine": {
                 "title": "الجهاز",
@@ -1053,14 +1063,18 @@
             "apps": {
                 "title": "التطبيقات المدفوعة",
                 "manage": "إدارة الخانات",
-                "off": "متوقف",
-                "slots": "{count} · {amount}"
+                "notOn": "غير مفعّل",
+                "slotsMonthly": "{count, plural, zero {لا خانات} one {خانة واحدة} two {خانتان} few {# خانات} many {# خانة} other {# خانة}} · {amount}/شهريًا",
+                "slotsYearly": "{count, plural, zero {لا خانات} one {خانة واحدة} two {خانتان} few {# خانات} many {# خانة} other {# خانة}} · {amount}/سنويًا"
             },
             "payment": {
                 "title": "الدفع",
                 "update": "تحديث",
                 "add": "إضافة بطاقة",
-                "noCard": "لا توجد بطاقة بعد"
+                "noCard": "لا توجد بطاقة بعد",
+                "change": "تغيير البطاقة",
+                "declinedOn": "رُفضت في {date}",
+                "billedTo": "باسم {name}"
             },
             "history": "السجل",
             "allInvoices": "كل الفواتير",

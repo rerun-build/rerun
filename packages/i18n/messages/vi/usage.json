@@ -67,18 +67,16 @@
         "clearAll": "Xóa tất cả",
         "shown": "{shownText} trên {totalText} {total, plural, other {lượt chạy}}"
     },
-    "kpi": {
-        "runs": "Lượt chạy",
-        "same": "Như trước",
-        "vsPrevious": "{percent}%<muted>so với trước</muted>",
-        "tokens": "Đầu vào · đầu ra",
-        "inOut": "{input} · {output}",
-        "tokensDetail": "Token đã đọc và đã ghi",
-        "cachedDetail": "{cached} đã lưu đệm",
-        "notPriced": "Chưa có giá",
-        "notPricedDetail": "Gói đăng ký hoặc model tùy chỉnh",
-        "notRecorded": "Chưa ghi nhận",
-        "notRecordedDetail": "Không rõ người bắt đầu"
+    "figures": {
+        "runs": "{count, plural, other {<n>{countText}</n> lượt chạy}}",
+        "tokens": "<n>{tokens}</n> token",
+        "tokensSplit": "{input} đọc · {output} viết",
+        "unpriced": "{count, plural, other {<n>{countText}</n> chưa có giá}}",
+        "unpricedDetail": "Thuê bao hoặc model tùy chỉnh",
+        "unattributed": "{count, plural, other {<n>{countText}</n> không rõ người chạy}}",
+        "unattributedDetail": "Không rõ người chạy",
+        "same": "Bằng kỳ trước",
+        "vsBefore": "<change>{percent}%</change> so với kỳ trước"
     },
     "chart": {
         "spend": "Chi phí",
@@ -112,7 +110,9 @@
     "rankings": {
         "coworker": "Theo coworker",
         "starter": "Người bắt đầu",
-        "model": "Theo model"
+        "model": "Theo model",
+        "title": "Ai đã dùng bao nhiêu",
+        "hint": "Nhấn vào một dòng để chỉ xem dòng đó trên cả trang."
     },
     "coverage": {
         "unpriced": "{count, plural, other {# lượt chạy dùng model mà {brand} không thể tính giá (gói đăng ký, key của bạn hoặc endpoint tùy chỉnh): token được đếm, chi phí không được tính.}}",

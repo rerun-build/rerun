@@ -67,18 +67,16 @@
         "clearAll": "לנקות הכול",
         "shown": "{shownText} מתוך {totalText} {total, plural, one {הרצה} two {הרצות} other {הרצות}}"
     },
-    "kpi": {
-        "runs": "הרצות",
-        "same": "ללא שינוי",
-        "vsPrevious": "{percent}%<muted>לעומת התקופה הקודמת</muted>",
-        "tokens": "קלט · פלט",
-        "inOut": "{input} · {output}",
-        "tokensDetail": "טוקנים שנקראו ונכתבו",
-        "cachedDetail": "{cached} במטמון",
-        "notPriced": "לא מתומחר",
-        "notPricedDetail": "מינוי או מודל מותאם",
-        "notRecorded": "לא נרשם",
-        "notRecordedDetail": "אין מפעיל ידוע"
+    "figures": {
+        "runs": "{count, plural, one {<n>{countText}</n> הרצה} two {<n>{countText}</n> הרצות} other {<n>{countText}</n> הרצות}}",
+        "tokens": "<n>{tokens}</n> טוקנים",
+        "tokensSplit": "{input} נקראו · {output} נכתבו",
+        "unpriced": "{count, plural, one {<n>{countText}</n> ללא מחיר} two {<n>{countText}</n> ללא מחיר} other {<n>{countText}</n> ללא מחיר}}",
+        "unpricedDetail": "מנוי או מודל מותאם",
+        "unattributed": "{count, plural, one {<n>{countText}</n> ללא מפעיל} two {<n>{countText}</n> ללא מפעיל} other {<n>{countText}</n> ללא מפעיל}}",
+        "unattributedDetail": "מפעיל לא ידוע",
+        "same": "כמו בתקופה הקודמת",
+        "vsBefore": "<change>{percent}%</change> לעומת התקופה הקודמת"
     },
     "chart": {
         "spend": "הוצאות",
@@ -112,7 +110,9 @@
     "rankings": {
         "coworker": "לפי עמית",
         "starter": "הופעל על ידי",
-        "model": "לפי מודל"
+        "model": "לפי מודל",
+        "title": "מי הוציא מה",
+        "hint": "אפשר ללחוץ על שורה כדי לסנן לפיה את כל העמוד."
     },
     "coverage": {
         "unpriced": "{count, plural, one {הרצה אחת השתמשה במודל ש-{brand} לא יכול לתמחר (מינוי, מפתח משלך או נקודת קצה מותאמת): הטוקנים שלה נספרים, העלות שלה לא נכללת.} two {# הרצות השתמשו במודל ש-{brand} לא יכול לתמחר (מינוי, מפתח משלך או נקודת קצה מותאמת): הטוקנים שלהן נספרים, העלות שלהן לא נכללת.} other {# הרצות השתמשו במודל ש-{brand} לא יכול לתמחר (מינוי, מפתח משלך או נקודת קצה מותאמת): הטוקנים שלהן נספרים, העלות שלהן לא נכללת.}}",

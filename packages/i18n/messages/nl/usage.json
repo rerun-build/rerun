@@ -67,18 +67,16 @@
         "clearAll": "Alles wissen",
         "shown": "{shownText} van {totalText} {total, plural, one {run} other {runs}}"
     },
-    "kpi": {
-        "runs": "Runs",
-        "same": "Gelijk aan eerder",
-        "vsPrevious": "{percent}%<muted>t.o.v. vorige</muted>",
-        "tokens": "Input · output",
-        "inOut": "{input} · {output}",
-        "tokensDetail": "Gelezen en geschreven tokens",
-        "cachedDetail": "{cached} gecachet",
-        "notPriced": "Zonder prijs",
-        "notPricedDetail": "Abonnement of eigen model",
-        "notRecorded": "Niet vastgelegd",
-        "notRecordedDetail": "Geen bekende starter"
+    "figures": {
+        "runs": "{count, plural, one {<n>{countText}</n> run} other {<n>{countText}</n> runs}}",
+        "tokens": "<n>{tokens}</n> tokens",
+        "tokensSplit": "{input} gelezen · {output} geschreven",
+        "unpriced": "{count, plural, one {<n>{countText}</n> zonder prijs} other {<n>{countText}</n> zonder prijs}}",
+        "unpricedDetail": "Abonnement of eigen model",
+        "unattributed": "{count, plural, one {<n>{countText}</n> zonder bekende starter} other {<n>{countText}</n> zonder bekende starter}}",
+        "unattributedDetail": "Onbekend wie startte",
+        "same": "Gelijk aan de vorige periode",
+        "vsBefore": "<change>{percent}%</change> t.o.v. de vorige periode"
     },
     "chart": {
         "spend": "Kosten",
@@ -112,7 +110,9 @@
     "rankings": {
         "coworker": "Per coworker",
         "starter": "Gestart door",
-        "model": "Per model"
+        "model": "Per model",
+        "title": "Wie besteedde wat",
+        "hint": "Klik op een regel om de hele pagina daarop te filteren."
     },
     "coverage": {
         "unpriced": "{count, plural, one {# run gebruikte een model waar {brand} geen prijs aan kan hangen (abonnement, je eigen sleutel of een eigen endpoint): de tokens worden geteld, de kosten niet.} other {# runs gebruikten een model waar {brand} geen prijs aan kan hangen (abonnement, je eigen sleutel of een eigen endpoint): de tokens worden geteld, de kosten niet.}}",

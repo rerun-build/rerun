@@ -920,11 +920,7 @@
             "billing": "Facturatie",
             "home": {
                 "title": "Facturatie",
-                "renews": "{brand} Pro · verlengt {date}",
-                "offer": "{brand} Pro · {offer}-aanbieding tot {date}",
-                "ends": "{brand} Pro · eindigt {date}",
-                "declined": "{brand} Pro · betaling geweigerd",
-                "trial": "Gratis proefperiode · {count, plural, one {nog # dag} other {nog # dagen}}"
+                "description": "Je abonnement, je credits, je machine en je facturen."
             },
             "plan": {
                 "title": "Abonnement beheren",
@@ -1010,12 +1006,24 @@
                     "ends": "Eindigt {date}",
                     "monthlyFrom": "Maandelijks vanaf {date}"
                 },
-                "monthlyRenews": "{amount} per maand · verlengt {date}",
-                "monthlyEnds": "{amount} per maand · eindigt {date}",
-                "yearlyRenews": "{amount} per jaar · verlengt {date}",
-                "yearlyEnds": "{amount} per jaar · eindigt {date}",
                 "trialLine": "Gratis tot {date}, daarna {amount} per maand",
-                "offerLine": "{offer}-aanbieding tot {date}, daarna {amount} per maand"
+                "offerLine": "{offer}-aanbieding tot {date}, daarna {amount} per maand",
+                "lines": {
+                    "planDetail": "De workspace, de coworkers en de Brain",
+                    "slots": "{count, plural, one {# plek} other {# plekken}}",
+                    "discount": "Korting",
+                    "adjustment": "Btw en tegoed"
+                },
+                "sheet": {
+                    "title": "Volgende factuur",
+                    "firstTitle": "Eerste factuur",
+                    "lastTitle": "Geen factuur meer na deze periode",
+                    "on": "Op {date}",
+                    "onCard": "Op {date}, met {card}",
+                    "ends": "Het abonnement stopt op {date}: niets meer te betalen.",
+                    "totalMonth": "Totaal per maand",
+                    "totalYear": "Totaal per jaar"
+                }
             },
             "credits": {
                 "title": "{brand}-credits",
@@ -1023,13 +1031,15 @@
                 "seeUsage": "Verbruik bekijken",
                 "details": "Details",
                 "leftLabel": "Credits over",
-                "month": "{month} van {total} deze maand",
-                "monthAndPacks": "{month} van {total} deze maand · {packs} uit pakketten",
                 "trialLine": "Proefcredits, gaan mee zodra Pro start",
                 "locked": {
                     "pastDue": "Betaal eerst de geweigerde factuur.",
                     "canceling": "Hervat Pro om credits toe te voegen."
-                }
+                },
+                "left": "{count, plural, one {<n>{countText}</n> credit over} other {<n>{countText}</n> credits over}}",
+                "monthOf": "{month} van de {total} van deze maand",
+                "monthOfAndPacks": "{month} van de {total} van deze maand · {packs} uit pakketten",
+                "resets": "Op {date} begint de maand weer met {total}."
             },
             "machine": {
                 "title": "Machine",
@@ -1053,14 +1063,18 @@
             "apps": {
                 "title": "Betaalde apps",
                 "manage": "Plekken beheren",
-                "off": "Uit",
-                "slots": "{count} · {amount}"
+                "notOn": "Uit",
+                "slotsMonthly": "{count, plural, one {# plek} other {# plekken}} · {amount}/mnd",
+                "slotsYearly": "{count, plural, one {# plek} other {# plekken}} · {amount}/jr"
             },
             "payment": {
                 "title": "Betaling",
                 "update": "Bijwerken",
                 "add": "Kaart toevoegen",
-                "noCard": "Nog geen kaart"
+                "noCard": "Nog geen kaart",
+                "change": "Kaart wijzigen",
+                "declinedOn": "Geweigerd op {date}",
+                "billedTo": "Gefactureerd aan {name}"
             },
             "history": "Geschiedenis",
             "allInvoices": "Alle facturen",

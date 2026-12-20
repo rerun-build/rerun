@@ -4,8 +4,6 @@ import { describe, expect, it, vi } from 'vitest'
 
 import type { SubscriptionState } from '@/ee/services/billing'
 
-import { billingDate } from './bits'
-
 // The header is Settings' own: Billing reports its description to it.
 const reported = vi.hoisted(() => ({ description: '' }))
 vi.mock('@/components/settings/settings-sub-page', () => ({ useSettingsSubPage: (page: { description?: string }) => void (reported.description = page.description ?? '') }))
@@ -24,7 +22,8 @@ vi.mock('./MachineUsage', () => ({ MachineUsage: () => null }))
 
 const { BillingTiles } = await import('./BillingTiles')
 
-// RER-1482: the header of Billing said "renews" a month after a JoinSecret buyer paid for three.
+// RER-1482: the header of Billing said "renews" a month after a JoinSecret buyer paid for three. The
+// renewal is now on the plan band (home-pause.test.tsx); the header only says what Billing holds.
 const PLAN: SubscriptionState = {
     entitled: true,
     status: 'active',
@@ -58,11 +57,9 @@ const header = (state: SubscriptionState) => {
 }
 
 describe('the header of Billing', () => {
-    it('names the offer and its end while a partner offer covers the renewals, never the renewal it covers', () => {
-        expect(header({ ...PLAN, partnerOffer: { name: 'JoinSecret', endsAt: OFFER_ENDS } })).toBe(`Rerun Pro · JoinSecret offer until ${billingDate(OFFER_ENDS, 'en')}`)
-    })
-
-    it('keeps the renewal of a plan without an offer', () => {
-        expect(header(PLAN)).toBe(`Rerun Pro · renews ${billingDate(PLAN.periodEnd!, 'en')}`)
+    it('never names a renewal, so an offer that covers the renewals cannot be contradicted there', () => {
+        const description = 'Your plan, your credits, your machine and your invoices.'
+        expect(header({ ...PLAN, partnerOffer: { name: 'JoinSecret', endsAt: OFFER_ENDS } })).toBe(description)
+        expect(header(PLAN)).toBe(description)
     })
 })

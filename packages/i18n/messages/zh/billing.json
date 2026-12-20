@@ -920,11 +920,7 @@
             "billing": "账单",
             "home": {
                 "title": "账单",
-                "renews": "{brand} Pro · {date} 续订",
-                "offer": "{brand} Pro · {offer} 优惠至 {date}",
-                "ends": "{brand} Pro · {date} 结束",
-                "declined": "{brand} Pro · 付款被拒绝",
-                "trial": "免费试用 · {count, plural, other {剩余 # 天}}"
+                "description": "您的套餐、积分、机器和发票。"
             },
             "plan": {
                 "title": "管理套餐",
@@ -1010,12 +1006,24 @@
                     "ends": "{date} 结束",
                     "monthlyFrom": "{date} 起按月"
                 },
-                "monthlyRenews": "每月 {amount} · {date} 续订",
-                "monthlyEnds": "每月 {amount} · {date} 结束",
-                "yearlyRenews": "每年 {amount} · {date} 续订",
-                "yearlyEnds": "每年 {amount} · {date} 结束",
                 "trialLine": "{date} 前免费，之后每月 {amount}",
-                "offerLine": "{offer} 优惠至 {date}，之后每月 {amount}"
+                "offerLine": "{offer} 优惠至 {date}，之后每月 {amount}",
+                "lines": {
+                    "planDetail": "工作区、其同事和 Brain",
+                    "slots": "{count, plural, other {# 个席位}}",
+                    "discount": "折扣",
+                    "adjustment": "税费和抵扣"
+                },
+                "sheet": {
+                    "title": "下一张发票",
+                    "firstTitle": "首张发票",
+                    "lastTitle": "本期结束后不再开具发票",
+                    "on": "于 {date}",
+                    "onCard": "{date}，从 {card} 扣款",
+                    "ends": "套餐将于 {date} 结束：不再扣费。",
+                    "totalMonth": "每月合计",
+                    "totalYear": "每年合计"
+                }
             },
             "credits": {
                 "title": "{brand} 积分",
@@ -1023,13 +1031,15 @@
                 "seeUsage": "查看用量",
                 "details": "详情",
                 "leftLabel": "剩余积分",
-                "month": "本月 {month} / {total}",
-                "monthAndPacks": "本月 {month} / {total} · 积分包 {packs}",
                 "trialLine": "试用积分，Pro 开始后保留",
                 "locked": {
                     "pastDue": "请先支付被拒绝的款项。",
                     "canceling": "恢复 Pro 后即可添加积分。"
-                }
+                },
+                "left": "{count, plural, other {剩余 <n>{countText}</n> 积分}}",
+                "monthOf": "本月 {total} 中剩余 {month}",
+                "monthOfAndPacks": "本月 {total} 中剩余 {month} · 积分包 {packs}",
+                "resets": "{date} 将重新恢复为每月 {total}。"
             },
             "machine": {
                 "title": "机器",
@@ -1053,14 +1063,18 @@
             "apps": {
                 "title": "付费应用",
                 "manage": "管理席位",
-                "off": "未开启",
-                "slots": "{count} · {amount}"
+                "notOn": "未开通",
+                "slotsMonthly": "{count, plural, other {# 个席位}} · {amount}/月",
+                "slotsYearly": "{count, plural, other {# 个席位}} · {amount}/年"
             },
             "payment": {
                 "title": "付款",
                 "update": "更新",
                 "add": "添加银行卡",
-                "noCard": "尚未添加银行卡"
+                "noCard": "尚未添加银行卡",
+                "change": "更换卡片",
+                "declinedOn": "{date} 被拒绝",
+                "billedTo": "账单抬头：{name}"
             },
             "history": "历史记录",
             "allInvoices": "全部发票",

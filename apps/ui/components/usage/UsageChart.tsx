@@ -12,8 +12,8 @@ export type ChartPoint = { label: string; total: number; previous: number; top: 
 
 function Header({ label, value, sub, active }: { label: string; value: string; sub?: string; active?: boolean }) {
     return (
-        <div className="min-w-0 px-3 py-3 @xl:px-4">
-            <p className={cn('truncate text-xs font-medium transition-colors', active ? 'text-foreground' : 'text-muted-foreground/70')}>{label}</p>
+        <div className="flex min-w-0 flex-col justify-between px-3 py-3 @xl:px-4">
+            <p className={cn('line-clamp-2 text-xs leading-tight font-medium text-pretty transition-colors @md:truncate', active ? 'text-foreground' : 'text-muted-foreground/70')}>{label}</p>
             <p className={cn('mt-1 truncate text-base font-medium tracking-tight tabular-nums @md:text-xl @2xl:text-2xl', active ? 'text-foreground' : 'text-muted-foreground/60')}>
                 {value}
                 {sub && <span className="ms-1.5 text-sm font-normal text-muted-foreground @max-xl:hidden">{sub}</span>}

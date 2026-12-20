@@ -67,18 +67,16 @@
         "clearAll": "Borrar todo",
         "shown": "{shownText} de {totalText} {total, plural, one {ejecución} other {ejecuciones}}"
     },
-    "kpi": {
-        "runs": "Ejecuciones",
-        "same": "Igual que antes",
-        "vsPrevious": "{percent} %<muted>vs. periodo anterior</muted>",
-        "tokens": "Entrada · salida",
-        "inOut": "{input} · {output}",
-        "tokensDetail": "Tokens leídos y escritos",
-        "cachedDetail": "{cached} en caché",
-        "notPriced": "Sin precio",
-        "notPricedDetail": "Suscripción o modelo personalizado",
-        "notRecorded": "Sin registrar",
-        "notRecordedDetail": "Sin origen conocido"
+    "figures": {
+        "runs": "{count, plural, one {<n>{countText}</n> ejecución} other {<n>{countText}</n> ejecuciones}}",
+        "tokens": "<n>{tokens}</n> tokens",
+        "tokensSplit": "{input} leídos · {output} escritos",
+        "unpriced": "{count, plural, one {<n>{countText}</n> sin precio} other {<n>{countText}</n> sin precio}}",
+        "unpricedDetail": "Suscripción o modelo personalizado",
+        "unattributed": "{count, plural, one {<n>{countText}</n> sin atribuir} other {<n>{countText}</n> sin atribuir}}",
+        "unattributedDetail": "Iniciador desconocido",
+        "same": "Igual que el periodo anterior",
+        "vsBefore": "<change>{percent}%</change> frente al periodo anterior"
     },
     "chart": {
         "spend": "Gasto",
@@ -112,7 +110,9 @@
     "rankings": {
         "coworker": "Por coworker",
         "starter": "Iniciado por",
-        "model": "Por modelo"
+        "model": "Por modelo",
+        "title": "Quién gastó qué",
+        "hint": "Haz clic en una línea para ver solo eso en toda la página."
     },
     "coverage": {
         "unpriced": "{count, plural, one {# ejecución usó un modelo al que {brand} no puede poner precio (suscripción, tu propia clave o un endpoint personalizado): sus tokens se cuentan y su coste se deja fuera.} other {# ejecuciones usaron un modelo al que {brand} no puede poner precio (suscripción, tu propia clave o un endpoint personalizado): sus tokens se cuentan y su coste se deja fuera.}}",

@@ -67,18 +67,16 @@
         "clearAll": "Alle entfernen",
         "shown": "{shownText} von {totalText} {total, plural, one {Ausführung} other {Ausführungen}}"
     },
-    "kpi": {
-        "runs": "Ausführungen",
-        "same": "Wie zuvor",
-        "vsPrevious": "{percent} %<muted>ggü. Vorperiode</muted>",
-        "tokens": "Eingabe · Ausgabe",
-        "inOut": "{input} · {output}",
-        "tokensDetail": "Gelesene und geschriebene Tokens",
-        "cachedDetail": "{cached} gecacht",
-        "notPriced": "Nicht bepreist",
-        "notPricedDetail": "Abo oder eigenes Modell",
-        "notRecorded": "Nicht erfasst",
-        "notRecordedDetail": "Kein bekannter Auslöser"
+    "figures": {
+        "runs": "{count, plural, one {<n>{countText}</n> Ausführung} other {<n>{countText}</n> Ausführungen}}",
+        "tokens": "<n>{tokens}</n> Tokens",
+        "tokensSplit": "{input} gelesen · {output} geschrieben",
+        "unpriced": "{count, plural, one {<n>{countText}</n> ohne Preis} other {<n>{countText}</n> ohne Preis}}",
+        "unpricedDetail": "Abo oder eigenes Modell",
+        "unattributed": "{count, plural, one {<n>{countText}</n> ohne Auslöser} other {<n>{countText}</n> ohne Auslöser}}",
+        "unattributedDetail": "Auslöser unbekannt",
+        "same": "Wie im Zeitraum davor",
+        "vsBefore": "<change>{percent} %</change> ggü. dem Zeitraum davor"
     },
     "chart": {
         "spend": "Ausgaben",
@@ -112,7 +110,9 @@
     "rankings": {
         "coworker": "Nach Coworker",
         "starter": "Gestartet von",
-        "model": "Nach Modell"
+        "model": "Nach Modell",
+        "title": "Wer was verbraucht hat",
+        "hint": "Klicke eine Zeile an, um nur sie zu sehen."
     },
     "coverage": {
         "unpriced": "{count, plural, one {# Ausführung nutzte ein Modell, das {brand} nicht bepreisen kann (Abo, eigener Schlüssel oder eigener Endpunkt): Ihre Tokens werden gezählt, ihre Kosten bleiben außen vor.} other {# Ausführungen nutzten ein Modell, das {brand} nicht bepreisen kann (Abo, eigener Schlüssel oder eigener Endpunkt): Ihre Tokens werden gezählt, ihre Kosten bleiben außen vor.}}",

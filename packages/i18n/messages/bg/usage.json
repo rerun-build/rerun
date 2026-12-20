@@ -67,18 +67,16 @@
         "clearAll": "Изчистване на всички",
         "shown": "{shownText} от {totalText} {total, plural, one {изпълнение} other {изпълнения}}"
     },
-    "kpi": {
-        "runs": "Изпълнения",
-        "same": "Както преди",
-        "vsPrevious": "{percent}%<muted>спрямо предишния</muted>",
-        "tokens": "Вход · изход",
-        "inOut": "{input} · {output}",
-        "tokensDetail": "Прочетени и записани токени",
-        "cachedDetail": "{cached} от кеша",
-        "notPriced": "Без цена",
-        "notPricedDetail": "Абонамент или персонализиран модел",
-        "notRecorded": "Не е записано",
-        "notRecordedDetail": "Няма известен инициатор"
+    "figures": {
+        "runs": "{count, plural, one {<n>{countText}</n> изпълнение} other {<n>{countText}</n> изпълнения}}",
+        "tokens": "<n>{tokens}</n> токена",
+        "tokensSplit": "{input} прочетени · {output} написани",
+        "unpriced": "{count, plural, one {<n>{countText}</n> без цена} other {<n>{countText}</n> без цена}}",
+        "unpricedDetail": "Абонамент или свой модел",
+        "unattributed": "{count, plural, one {<n>{countText}</n> без автор} other {<n>{countText}</n> без автор}}",
+        "unattributedDetail": "Без известен автор",
+        "same": "Като предходния период",
+        "vsBefore": "<change>{percent}%</change> спрямо предходния период"
     },
     "chart": {
         "spend": "Разход",
@@ -112,7 +110,9 @@
     "rankings": {
         "coworker": "По колега",
         "starter": "Стартирано от",
-        "model": "По модел"
+        "model": "По модел",
+        "title": "Кой колко похарчи",
+        "hint": "Щракни на ред, за да видиш само него в цялата страница."
     },
     "coverage": {
         "unpriced": "{count, plural, one {# изпълнение използва модел, на който {brand} не може да определи цена (абонамент, твой ключ или персонализиран endpoint): токените му се броят, разходът му е изключен.} other {# изпълнения използват модел, на който {brand} не може да определи цена (абонамент, твой ключ или персонализиран endpoint): токените им се броят, разходът им е изключен.}}",

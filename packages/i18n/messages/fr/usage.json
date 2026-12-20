@@ -67,18 +67,16 @@
         "clearAll": "Tout effacer",
         "shown": "{shownText} sur {totalText} {total, plural, one {exécution} other {exécutions}}"
     },
-    "kpi": {
-        "runs": "Exécutions",
-        "same": "Comme avant",
-        "vsPrevious": "{percent} %<muted>vs période précédente</muted>",
-        "tokens": "Entrée · sortie",
-        "inOut": "{input} · {output}",
-        "tokensDetail": "Tokens lus et écrits",
-        "cachedDetail": "{cached} en cache",
-        "notPriced": "Non tarifé",
-        "notPricedDetail": "Abonnement ou modèle personnalisé",
-        "notRecorded": "Non enregistré",
-        "notRecordedDetail": "Origine inconnue"
+    "figures": {
+        "runs": "{count, plural, one {<n>{countText}</n> exécution} other {<n>{countText}</n> exécutions}}",
+        "tokens": "<n>{tokens}</n> tokens",
+        "tokensSplit": "{input} lus · {output} écrits",
+        "unpriced": "{count, plural, one {<n>{countText}</n> sans prix} other {<n>{countText}</n> sans prix}}",
+        "unpricedDetail": "Abonnement ou modèle personnalisé",
+        "unattributed": "{count, plural, one {<n>{countText}</n> non attribuée} other {<n>{countText}</n> non attribuées}}",
+        "unattributedDetail": "Déclencheur inconnu",
+        "same": "Comme la période précédente",
+        "vsBefore": "<change>{percent} %</change> par rapport à la période précédente"
     },
     "chart": {
         "spend": "Dépenses",
@@ -112,7 +110,9 @@
     "rankings": {
         "coworker": "Par coworker",
         "starter": "Lancé par",
-        "model": "Par modèle"
+        "model": "Par modèle",
+        "title": "Qui a dépensé quoi",
+        "hint": "Cliquez une ligne pour ne voir qu’elle."
     },
     "coverage": {
         "unpriced": "{count, plural, one {# exécution a utilisé un modèle que {brand} ne peut pas chiffrer (abonnement, votre propre clé ou un endpoint personnalisé) : ses tokens sont comptés, son coût est laissé de côté.} other {# exécutions ont utilisé un modèle que {brand} ne peut pas chiffrer (abonnement, votre propre clé ou un endpoint personnalisé) : leurs tokens sont comptés, leur coût est laissé de côté.}}",
