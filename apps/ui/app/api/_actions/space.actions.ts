@@ -1,12 +1,9 @@
 'use server'
 
-import { AppError, failureOf, type ActionFailure } from '@/lib/i18n/action-error'
-import { assertAdminUser } from '@/lib/auth/admin'
+import { failureOf, type ActionFailure } from '@/lib/i18n/action-error'
 import { actorFromContext, requireLightSessionActor } from '@/app/api/_auth/access'
-import { requireWorkspaceContext, requireWorkspaceId } from '@/app/api/_auth/ownership'
+import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { createBox, deleteBox, renameBox } from '@/app/api/_services/box.service'
-import { findWorkspaceEngine, NoEngineError } from '@/app/api/_services/workspace-engine.service'
-import { restartManagedEngine } from '@rerun/cloud/engines'
 import type { SpaceSide } from '@/lib/board/space-layout'
 import { requireFeatureContext } from '@/lib/workspace/features.server'
 
@@ -40,26 +37,5 @@ export async function deleteSpaceAction(spaceId: string): Promise<ActionResult> 
         return { ok: true }
     } catch (err) {
         return failureOf(err, 'deleteBoxFailed')
-    }
-}
-
-// The machine belongs to the workspace, so these two act on the workspace, whichever Box the
-// button was pressed from.
-async function managedInstanceId(): Promise<string> {
-    await assertAdminUser()
-    const engine = await findWorkspaceEngine(await requireWorkspaceId())
-    if (!engine) throw new NoEngineError()
-    if (!engine.managed) throw new AppError('engineNotManaged')
-    return engine.instanceId
-}
-
-// Restarts the workspace's VPS via a Trigger task: stop/start is long and the public IP changes,
-// so it is re-mapped onto engine_pool asynchronously once the box is back up.
-export async function restartWorkspaceEngineAction(): Promise<ActionResult> {
-    try {
-        await restartManagedEngine(await managedInstanceId())
-        return { ok: true }
-    } catch (err) {
-        return failureOf(err, 'restartMachineFailed')
     }
 }

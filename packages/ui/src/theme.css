@@ -82,12 +82,15 @@
   --field-rest-hover: color-mix(in oklab, var(--muted) 40%, transparent);
   --popover-foreground: oklch(0.145 0 0);
   /* A menu's own surfaces: a tint a menu can sit its groups on, the cards raised on it, the row
-     under the pointer, a chip of the menu's material, and a soft shadow in place of an outline. */
+     under the pointer, a chip of the menu's material, and a soft shadow in place of an outline.
+     A raised card or chip lifts a little more under the pointer instead of turning grey. */
   --popover-sunken: oklch(0.967 0 0);
   --popover-raised: var(--popover);
   --popover-hover: oklch(0 0 0 / 0.05);
   --popover-chip: oklch(0 0 0 / 0.035);
   --shadow-popover: 0 1px 2px oklch(0 0 0 / 0.05), 0 10px 28px -8px oklch(0 0 0 / 0.16), 0 28px 56px -20px oklch(0 0 0 / 0.14);
+  --shadow-popover-raised: 0 1px 2px oklch(0 0 0 / 0.04), 0 3px 10px -2px oklch(0 0 0 / 0.08), 0 14px 28px -14px oklch(0 0 0 / 0.16);
+  --shadow-popover-raised-hover: 0 1px 2px oklch(0 0 0 / 0.06), 0 4px 12px -2px oklch(0 0 0 / 0.12), 0 16px 30px -14px oklch(0 0 0 / 0.2);
   --primary: oklch(0.205 0 0);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.955 0 0);
@@ -242,6 +245,8 @@
   --popover-hover: oklch(1 0 0 / 0.07);
   --popover-chip: oklch(1 0 0 / 0.045);
   --shadow-popover: inset 0 1px 0 oklch(1 0 0 / 0.06), 0 0 0 1px oklch(0 0 0 / 0.55), 0 16px 40px -10px oklch(0 0 0 / 0.7);
+  --shadow-popover-raised: inset 0 1px 0 oklch(1 0 0 / 0.05), 0 1px 2px oklch(0 0 0 / 0.4), 0 8px 18px -6px oklch(0 0 0 / 0.65);
+  --shadow-popover-raised-hover: inset 0 1px 0 oklch(1 0 0 / 0.08), 0 1px 2px oklch(0 0 0 / 0.45), 0 10px 20px -6px oklch(0 0 0 / 0.7);
   --primary: oklch(0.922 0 0);
   --primary-foreground: oklch(0.205 0 0);
   --secondary: oklch(0.269 0 0);

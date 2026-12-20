@@ -4,7 +4,8 @@ import type { ComponentType } from 'react'
 import { useTranslations } from 'next-intl'
 import { Appear, staggerDelay } from '@rerun/ui/motion'
 import { LinkedInIcon, SlackIcon, WhatsAppIcon, XIcon } from '@rerun/ui/experts'
-import { DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
+import { MENU_GROUP_TITLE } from '@/components/layout/workspace-menu/menu-surface'
+import { DropdownMenuItem, DropdownMenuLabel } from '@/components/ui/dropdown-menu'
 import { ShaderBand } from '@/components/ui/shader-band'
 import { appInfo } from '@/lib/apps/catalog'
 import type { AppSlug } from '@/lib/apps/types'
@@ -38,8 +39,7 @@ export function AppsMenuSection({ apps, creditSold = [], onOpen, onOpenCreditSol
 
     return (
         <>
-            <DropdownMenuSeparator />
-            <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">{t('label')}</DropdownMenuLabel>
+            <DropdownMenuLabel className={MENU_GROUP_TITLE}>{t('label')}</DropdownMenuLabel>
             <div className="grid gap-1 px-1 pb-1" style={{ gridTemplateColumns: `repeat(${Math.min(count, 4)}, minmax(0, 1fr))` }}>
                 {apps.map((slug, index) => (
                     <Appear key={slug} preset="rise" delay={staggerDelay(index + 1)}>

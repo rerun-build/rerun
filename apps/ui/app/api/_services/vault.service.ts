@@ -15,7 +15,6 @@ import { ComposioApiError } from '@/lib/composio/client'
 import { findConnectedAccount } from '@/lib/composio/project'
 import { judgeConnection, type ConnectionVerdict } from '@/lib/services/connection-test'
 import { instanceRenames, nextServiceInstance } from '@/lib/services/instances'
-import { neverSignedIn as waitsForFirstSignIn } from '@/lib/vault/health'
 import { revokeVaultComposioAccount } from '@/lib/vault/composio'
 import { dropMigrationCopy } from '@/lib/vault/copies'
 import { emptyRetiredSignIns } from '@/lib/vault/empty-entry'
@@ -503,20 +502,6 @@ async function serverVerdict(ctx: VaultContext, item: VaultItemSummary, servers:
     const verdict = judgeConnection(probed, Object.fromEntries(servers.map(server => [server.name, server.url])), item.kind === 'mcp')
     // A refusal carries the server's answer already; an outage keeps it too, for whoever has to wait it out.
     return verdict.outcome === 'outage' ? { ...verdict, error: probed.find(server => server.status !== 'connected')?.error } : verdict
-}
-
-// How many entries wait on a sign-in, for the dot on the workspace menu. Nothing to say, rather
-// than an error, for a box without a Vault or one that cannot be reached.
-export async function vaultSignedOutCount(actor?: Actor): Promise<number> {
-    try {
-        const resolved = actor ?? (await requireLightSessionActor())
-        const engine = await findWorkspaceEngine(resolved.workspaceId)
-        if (!engine || !(await supportsVault(engine.conn))) return 0
-        // An app waiting for its first sign-in (picked at the phone's onboarding) is not signed out.
-        return (await listVaultItems(engine.conn)).filter(item => item.status === 'needs_auth' && !waitsForFirstSignIn(item)).length
-    } catch {
-        return 0
-    }
 }
 
 export async function coworkerVault(agentId: string, actor?: Actor): Promise<CoworkerVault | null> {

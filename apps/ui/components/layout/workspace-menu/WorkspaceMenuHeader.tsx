@@ -2,7 +2,8 @@
 
 import { updateWorkspaceAction } from '@/app/api/_actions/workspace.actions'
 import type { WorkspaceManager } from '@/components/brand/useWorkspaceManager'
-import { DropdownMenuItem, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger } from '@/components/ui/dropdown-menu'
+import { RAISED_CHIP } from '@/components/layout/workspace-menu/menu-surface'
+import { DropdownMenuIcon, DropdownMenuItem, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger } from '@/components/ui/dropdown-menu'
 import { EditableName } from '@/components/ui/editable-name'
 import { useCan } from '@/hooks/useCan'
 import { useErrorText } from '@/hooks/useErrorText'
@@ -19,6 +20,8 @@ import { WorkspaceLogoImage } from '@rerun/ui/chrome'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, type KeyboardEvent, type ReactNode, type RefObject, type SyntheticEvent } from 'react'
 import { toast } from 'sonner'
+
+const CHIP = 'h-8 flex-1 justify-center gap-1.5 rounded-lg text-xs font-medium text-foreground'
 
 type SessionWorkspace = NonNullable<ReturnType<typeof useSession>['workspace']>
 
@@ -111,14 +114,14 @@ export function WorkspaceMenuHeader({
 
     const identity = (
         <div className="flex min-w-0 flex-1 items-center gap-2.5 text-start">
-            <WorkspaceLogoImage src={workspace.icon_url || activeIcon} fallbackSrc={activeIcon} className="size-8 shrink-0 rounded-full object-cover" />
+            <WorkspaceLogoImage src={workspace.icon_url || activeIcon} fallbackSrc={activeIcon} className="size-9 shrink-0 rounded-[10px] object-cover" />
             <div className="min-w-0">
                 {renamable ? (
                     <span ref={nameRef} className="flex min-w-0" onPointerDown={keepFromMenu} onPointerUp={keepFromMenu} onPointerMove={keepFromMenu} onClick={keepFromMenu} onKeyDown={keepKeysFromMenu}>
-                        <EditableName name={name} onRename={next => void rename(next)} label={t('rename')} maxLength={WORKSPACE_NAME_MAX} className="text-foreground" inputClassName="h-5 rounded px-1 py-0 text-sm md:text-sm" />
+                        <EditableName name={name} onRename={next => void rename(next)} label={t('rename')} maxLength={WORKSPACE_NAME_MAX} className="font-semibold text-foreground" inputClassName="h-5 rounded px-1 py-0 text-sm md:text-sm" />
                     </span>
                 ) : (
-                    <div className="truncate text-sm font-medium text-foreground">{name}</div>
+                    <div className="truncate text-sm font-semibold text-foreground">{name}</div>
                 )}
                 <div className="truncate text-xs text-muted-foreground">{workspaceSummary(workspace, t)}</div>
             </div>
@@ -133,23 +136,23 @@ export function WorkspaceMenuHeader({
                 event.preventDefault()
                 onToggleSwitching()
             }}
-            className={cn('p-1', switching && 'bg-accent')}
+            className={cn('gap-2 rounded-xl p-1.5 pe-2', switching && 'bg-popover-hover')}
         >
             {identity}
             <ChevronsUpDownIcon className="size-4 text-muted-foreground" />
         </DropdownMenuItem>
     ) : (
         <DropdownMenuSub>
-            <DropdownMenuSubTrigger className="p-1 [&>svg:last-child]:text-muted-foreground">{identity}</DropdownMenuSubTrigger>
+            <DropdownMenuSubTrigger className="gap-2 rounded-xl p-1.5 pe-2 [&>svg:last-child]:text-muted-foreground">{identity}</DropdownMenuSubTrigger>
             <DropdownMenuSubContent className="w-60 max-h-[calc(100dvh-5rem)] overflow-y-auto" onEscapeKeyDown={keepEscapeForName}>{workspacesSection}</DropdownMenuSubContent>
         </DropdownMenuSub>
     )
 
     return (
-        <div className="flex flex-col gap-2.5 p-0.5">
+        <div className="flex flex-col gap-1.5">
             {identityTrigger}
             {!listInPlace && (
-                <div className="flex flex-col gap-2.5 px-1 pb-1">
+                <div className="flex flex-col gap-2.5 px-0.5">
                     {showCredit && (
                         <CreditMeter
                             usedMicros={credit.usedMicros}
@@ -160,14 +163,18 @@ export function WorkspaceMenuHeader({
                             onAdd={canBill && !managed ? () => openBilling(trialing ? undefined : 'credit_pack', 'workspace_menu') : undefined}
                         />
                     )}
-                    <div className="flex gap-1.5">
+                    <div className="-mx-0.5 flex gap-1">
                         {/* Open to every member: the dialog lands on the first page they may use. */}
-                        <DropdownMenuItem onSelect={() => openWorkspacePanel('workspace')} className="h-7 flex-1 justify-center gap-1.5 rounded-md border border-border text-xs text-foreground">
-                            <SettingsIcon className="size-3.5" />
+                        <DropdownMenuItem onSelect={() => openWorkspacePanel('workspace')} className={cn(CHIP, RAISED_CHIP)}>
+                            <DropdownMenuIcon pose="turn" className="text-muted-foreground [&_svg]:size-3.5">
+                                <SettingsIcon />
+                            </DropdownMenuIcon>
                             {t('settings')}
                         </DropdownMenuItem>
-                        <DropdownMenuItem onSelect={() => openWorkspacePanel('members')} className="h-7 flex-1 justify-center gap-1.5 rounded-md border border-border text-xs text-foreground">
-                            <UsersIcon className="size-3.5" />
+                        <DropdownMenuItem onSelect={() => openWorkspacePanel('members')} className={cn(CHIP, RAISED_CHIP)}>
+                            <DropdownMenuIcon pose="nudge" className="text-muted-foreground [&_svg]:size-3.5">
+                                <UsersIcon />
+                            </DropdownMenuIcon>
                             {t('members')}
                         </DropdownMenuItem>
                     </div>

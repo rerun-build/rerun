@@ -7,6 +7,7 @@
     },
     "menu": {
         "whatsNew": "Yenilikler",
+        "whatsNewUnread": "Yeni bir şey var",
         "gettingStarted": "Başlarken",
         "docs": "Belgeler",
         "community": "Topluluk",
@@ -16,18 +17,6 @@
         "hireExpert": "Uzman tut",
         "mobileApp": "Mobil uygulamayı edinin",
         "academy": "{brand} Academy"
-    },
-    "power": {
-        "menuItem": "Makineyi yeniden başlat",
-        "cancel": "İptal",
-        "failed": "Bir sorun oluştu",
-        "restart": {
-            "title": "Makine yeniden başlatılsın mı?",
-            "description": "Bu çalışma alanındaki tüm coworker'lara birkaç dakika boyunca ulaşılamayacak.",
-            "confirmLabel": "Yeniden başlat",
-            "pending": "Makine yeniden başlatılıyor…",
-            "success": "Yeniden başlatma başladı, makine birkaç dakika içinde geri gelecek."
-        }
     },
     "providerStatus": {
         "headline": {
@@ -86,18 +75,17 @@
         "webhooks": "Webhook'lar",
         "settings": "Ayarlar",
         "members": "Üyeler",
+        "tools": "Araçlar",
         "brain": "Brain",
         "brainProposals": "{count, plural, one {İncelenecek # öneri} other {İncelenecek # öneri}}",
+        "vaultAndApps": "Vault ve uygulamalar",
         "aiProviders": "Yapay zeka sağlayıcıları",
-        "vault": "Vault",
-        "vaultSignedOut": "Vault'taki bir uygulamanın oturumu kapalı",
         "computers": "Bilgisayarlar",
         "servers": "Sunucular",
+        "discover": "Keşfet",
         "inviteFriends": "Arkadaşlarını davet et",
-        "freeMonth": "Ücretsiz ay",
+        "freeMonth": "1 ay ücretsiz",
         "newWorkspace": "Yeni çalışma alanı",
-        "admin": "Yönetici",
-        "adminPanel": "Yönetim paneli",
         "account": "Hesap",
         "signOut": "Oturumu kapat"
     },

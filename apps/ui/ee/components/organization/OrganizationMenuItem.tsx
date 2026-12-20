@@ -7,7 +7,8 @@ import { useEffect, useState } from 'react'
 import { isWhiteLabel } from '@rerun/contracts'
 
 import { useBrand } from '@/components/brand/BrandProvider'
-import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
+import { MENU_ICON, MENU_ROW } from '@/components/layout/workspace-menu/menu-surface'
+import { DropdownMenuIcon, DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { inOrganizationTeamAction } from '@/ee/actions/organization-entry.actions'
 import { CONSOLE_HOME, START_PATH } from '@/ee/lib/organizations/console-routes'
 import { Building2 } from '@/lib/icons'
@@ -34,7 +35,8 @@ function remember(userId: string, inTeam: boolean): void {
 
 // Mounted with the menu, so it draws what this browser last knew, and asks once per page load behind it.
 // Someone of a team gets their console; anyone else, on Rerun's own brand and in a workspace of their
-// own (`offer`), gets the white label, once the server said they have no organization.
+// own (`offer`), gets the white label. The offer holds the row while the server answers, so the menu
+// does not grow under the pointer: only someone of a team sees it turn into their console.
 export function OrganizationMenuItem({ offer = false }: { offer?: boolean }) {
     const t = useTranslations('organization.nav')
     const { user } = useSession()
@@ -65,18 +67,22 @@ export function OrganizationMenuItem({ offer = false }: { offer?: boolean }) {
     if (!userId) return null
     if (inTeam)
         return (
-            <DropdownMenuItem asChild className="gap-2 text-muted-foreground">
+            <DropdownMenuItem asChild className={MENU_ROW}>
                 <Link href={CONSOLE_HOME}>
-                    <Building2 className="size-4" />
+                    <DropdownMenuIcon pose="lift" className={MENU_ICON}>
+                        <Building2 />
+                    </DropdownMenuIcon>
                     {t('label')}
                 </Link>
             </DropdownMenuItem>
         )
-    if (inTeam === false && offer && !isWhiteLabel(brand))
+    if (offer && !isWhiteLabel(brand))
         return (
-            <DropdownMenuItem asChild className="gap-2 text-muted-foreground">
+            <DropdownMenuItem asChild className={MENU_ROW}>
                 <Link href={START_PATH}>
-                    <Building2 className="size-4" />
+                    <DropdownMenuIcon pose="lift" className={MENU_ICON}>
+                        <Building2 />
+                    </DropdownMenuIcon>
                     {t('offer')}
                 </Link>
             </DropdownMenuItem>

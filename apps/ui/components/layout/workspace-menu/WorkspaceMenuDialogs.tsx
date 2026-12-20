@@ -4,7 +4,6 @@ import { ComputersDialog } from '@/components/computers/ComputersDialog'
 import { AiProvidersDialog } from '@/components/dialogs/AiProvidersDialog'
 import { CreateWorkspaceDialog } from '@/components/dialogs/CreateWorkspaceDialog'
 import { ServersDialog } from '@/components/dialogs/ServersDialog'
-import { WorkspacePowerDialog, type PowerAction } from '@/components/layout/WorkspacePowerControl'
 import { VaultDialog } from '@/components/vault/VaultDialog'
 import type { AppSlug } from '@/lib/apps/types'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
@@ -27,9 +26,6 @@ export function WorkspaceMenuDialogs({
     onCreateOpenChange,
     serversOpen,
     onServersOpenChange,
-    powerAction,
-    onPowerActionChange,
-    onVaultClosed,
 }: {
     features: WorkspaceFeatures
     workspaceName: string
@@ -39,9 +35,6 @@ export function WorkspaceMenuDialogs({
     onCreateOpenChange: (open: boolean) => void
     serversOpen: boolean
     onServersOpenChange: (open: boolean) => void
-    powerAction: PowerAction | null
-    onPowerActionChange: (action: PowerAction | null) => void
-    onVaultClosed: () => void
 }) {
     // Held in a store rather than in the menu: the foreman opens these panels too, from a chat that
     // does not own this menu.
@@ -68,19 +61,10 @@ export function WorkspaceMenuDialogs({
             <CreateWorkspaceDialog open={createOpen} onOpenChange={onCreateOpenChange} />
             {SERVERS_ENABLED && <ServersDialog open={serversOpen} onOpenChange={onServersOpenChange} />}
             {features.aiProviders && <AiProvidersDialog open={panel === 'ai_providers'} onOpenChange={open => setPanel(open ? 'ai_providers' : null)} />}
-            {features.vault && (
-                <VaultDialog
-                    open={panel === 'vault'}
-                    onOpenChange={open => {
-                        setPanel(open ? 'vault' : null)
-                        if (!open) onVaultClosed()
-                    }}
-                />
-            )}
+            {features.vault && <VaultDialog open={panel === 'vault'} onOpenChange={open => setPanel(open ? 'vault' : null)} />}
             <ComputersDialog open={panel === 'computers'} onOpenChange={open => setPanel(open ? 'computers' : null)} />
             {features.brain && knowledgeBaseMounted && <LazyKnowledgeBaseDialog open={panel === 'knowledge_base'} onOpenChange={open => setPanel(open ? 'knowledge_base' : null)} />}
             <PaidAppDialogs apps={paidApps} />
-            <WorkspacePowerDialog action={powerAction} onOpenChange={open => onPowerActionChange(open ? powerAction : null)} />
         </>
     )
 }

@@ -7,6 +7,7 @@
     },
     "menu": {
         "whatsNew": "ما الجديد",
+        "whatsNewUnread": "هناك جديد",
         "gettingStarted": "البدء",
         "docs": "المستندات",
         "community": "المجتمع",
@@ -16,18 +17,6 @@
         "hireExpert": "استعن بخبير",
         "mobileApp": "احصل على تطبيق الجوال",
         "academy": "أكاديمية {brand}"
-    },
-    "power": {
-        "menuItem": "إعادة تشغيل الجهاز",
-        "cancel": "إلغاء",
-        "failed": "حدث خطأ ما",
-        "restart": {
-            "title": "إعادة تشغيل الجهاز؟",
-            "description": "لن يكون أي زميل في مساحة العمل هذه متاحًا لبضع دقائق.",
-            "confirmLabel": "إعادة التشغيل",
-            "pending": "جارٍ إعادة تشغيل الجهاز…",
-            "success": "بدأت إعادة التشغيل، وسيعود الجهاز خلال بضع دقائق."
-        }
     },
     "providerStatus": {
         "headline": {
@@ -86,18 +75,17 @@
         "webhooks": "خطافات الويب",
         "settings": "الإعدادات",
         "members": "الأعضاء",
+        "tools": "الأدوات",
         "brain": "Brain",
         "brainProposals": "{count, plural, zero {لا اقتراحات للمراجعة} one {اقتراح واحد للمراجعة} two {اقتراحان للمراجعة} few {# اقتراحات للمراجعة} many {# اقتراحًا للمراجعة} other {# اقتراح للمراجعة}}",
+        "vaultAndApps": "Vault والتطبيقات",
         "aiProviders": "مزوّدو الذكاء الاصطناعي",
-        "vault": "Vault",
-        "vaultSignedOut": "تم تسجيل الخروج من أحد تطبيقات Vault",
         "computers": "أجهزة الكمبيوتر",
         "servers": "الخوادم",
+        "discover": "اكتشف",
         "inviteFriends": "ادعُ أصدقاءك",
-        "freeMonth": "شهر مجاني",
+        "freeMonth": "احصل على شهر مجانًا",
         "newWorkspace": "مساحة عمل جديدة",
-        "admin": "الإدارة",
-        "adminPanel": "لوحة الإدارة",
         "account": "الحساب",
         "signOut": "تسجيل الخروج"
     },

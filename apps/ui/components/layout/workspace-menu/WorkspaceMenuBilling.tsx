@@ -1,7 +1,8 @@
 'use client'
 
 import { DisabledWithReason } from '@/components/layout/workspace-menu/DisabledWithReason'
-import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
+import { MENU_ICON, MENU_ROW } from '@/components/layout/workspace-menu/menu-surface'
+import { DropdownMenuIcon, DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { useCan } from '@/hooks/useCan'
 import { UserPlus } from '@/lib/icons'
 import { useBillingStore } from '@/stores/billing.store'
@@ -16,8 +17,10 @@ export function WorkspaceMenuBilling({ canRefer }: { canRefer: boolean }) {
     if (!canRefer) return null
     return (
         <DisabledWithReason allowed={canBill} reason={t('adminOnly.billing')}>
-            <DropdownMenuItem disabled={!canBill} onSelect={() => openBilling('referrals', 'invite_friends')} className="gap-2 text-muted-foreground">
-                <UserPlus className="size-4" />
+            <DropdownMenuItem disabled={!canBill} onSelect={() => openBilling('referrals', 'invite_friends')} className={MENU_ROW}>
+                <DropdownMenuIcon pose="nudge" className={MENU_ICON}>
+                    <UserPlus />
+                </DropdownMenuIcon>
                 {t('inviteFriends')}
                 <Badge size="xs" tone="green" className="ms-auto">
                     {t('freeMonth')}

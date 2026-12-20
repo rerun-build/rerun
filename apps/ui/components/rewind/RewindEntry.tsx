@@ -6,7 +6,9 @@ import { useEffect } from 'react'
 
 import { useBrand } from '@/components/brand/BrandProvider'
 import { CornerCard } from '@/components/layout/CornerCard'
-import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
+import { MENU_ICON, MENU_ROW } from '@/components/layout/workspace-menu/menu-surface'
+import { DropdownMenuIcon, DropdownMenuItem } from '@/components/ui/dropdown-menu'
+import { cn } from '@/lib/utils'
 import { clearSearchParams } from '@/lib/clear-search-params'
 import { HistoryIcon } from '@/lib/icons'
 import { rewindPalettesFor } from '@/lib/rewind/palettes'
@@ -69,8 +71,10 @@ export function RewindMenuItem() {
     const year = useRewindStore(s => s.year)
     if (!year) return null
     return (
-        <DropdownMenuItem onSelect={() => useRewindStore.getState().openRewind()} className="gap-2 text-muted-foreground whitespace-nowrap">
-            <HistoryIcon className="size-4" />
+        <DropdownMenuItem onSelect={() => useRewindStore.getState().openRewind()} className={cn(MENU_ROW, 'whitespace-nowrap')}>
+            <DropdownMenuIcon pose="rewind" className={MENU_ICON}>
+                <HistoryIcon />
+            </DropdownMenuIcon>
             {t('menu', { year: year.year })}
         </DropdownMenuItem>
     )

@@ -13,11 +13,16 @@ export type CountPipTone = keyof typeof COUNT_PIP_TONES
 const RELIEF =
     'bg-linear-to-b from-[color-mix(in_oklab,var(--pip),white_14%)] to-(--pip) shadow-[inset_0_1px_0_oklch(1_0_0/0.28),inset_0_-1px_0_oklch(0_0_0/0.1),0_1px_1.5px_color-mix(in_oklab,var(--pip)_28%,transparent),0_2px_4px_-2px_color-mix(in_oklab,var(--pip)_25%,transparent)]'
 
-type CountPipProps = { count: number; pinned?: boolean; tone?: CountPipTone; className?: string }
+type CountPipProps = { tone?: CountPipTone; className?: string } & (
+    | { count: number; dot?: never; label?: never; pinned?: boolean }
+    | { dot: true; label: string; count?: never; pinned?: never }
+)
 
 // The round counter of a row, a tab or a list. `pinned` sits it on the corner of an icon or an
-// avatar: one size down, and a ring of the surface cuts it from what it covers.
-export function CountPip({ count, pinned = false, tone = 'brand', className }: CountPipProps) {
+// avatar: one size down, and a ring of the surface cuts it from what it covers. `dot` says that
+// something is new without saying how much.
+export function CountPip({ count, dot, label, pinned = false, tone = 'brand', className }: CountPipProps) {
+    if (dot) return <span role="img" aria-label={label} className={cn('size-2 shrink-0 rounded-full', COUNT_PIP_TONES[tone], RELIEF, className)} />
     if (count <= 0) return null
     return (
         <span

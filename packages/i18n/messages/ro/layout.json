@@ -7,6 +7,7 @@
     },
     "menu": {
         "whatsNew": "Noutăți",
+        "whatsNewUnread": "Ceva nou",
         "gettingStarted": "Primii pași",
         "docs": "Documentație",
         "community": "Comunitate",
@@ -16,18 +17,6 @@
         "hireExpert": "Angajați un expert",
         "mobileApp": "Descărcați aplicația mobilă",
         "academy": "{brand} Academy"
-    },
-    "power": {
-        "menuItem": "Reporniți mașina",
-        "cancel": "Anulați",
-        "failed": "Ceva nu a funcționat",
-        "restart": {
-            "title": "Reporniți mașina?",
-            "description": "Niciun coworker din acest spațiu de lucru nu va fi accesibil timp de câteva minute.",
-            "confirmLabel": "Reporniți",
-            "pending": "Se repornește mașina…",
-            "success": "Repornirea a început, mașina revine în câteva minute."
-        }
     },
     "providerStatus": {
         "headline": {
@@ -86,18 +75,17 @@
         "webhooks": "Webhook-uri",
         "settings": "Setări",
         "members": "Membri",
+        "tools": "Instrumente",
         "brain": "Brain",
         "brainProposals": "{count, plural, one {# propunere de revizuit} few {# propuneri de revizuit} other {# de propuneri de revizuit}}",
+        "vaultAndApps": "Vault și aplicații",
         "aiProviders": "Furnizori AI",
-        "vault": "Vault",
-        "vaultSignedOut": "O aplicație din Vault este deconectată",
         "computers": "Calculatoare",
         "servers": "Servere",
+        "discover": "Descoperă",
         "inviteFriends": "Invitați prieteni",
-        "freeMonth": "O lună gratuită",
+        "freeMonth": "1 lună gratuită",
         "newWorkspace": "Spațiu de lucru nou",
-        "admin": "Administrare",
-        "adminPanel": "Panou de administrare",
         "account": "Cont",
         "signOut": "Deconectați-vă"
     },

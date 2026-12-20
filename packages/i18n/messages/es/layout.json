@@ -7,6 +7,7 @@
     },
     "menu": {
         "whatsNew": "Novedades",
+        "whatsNewUnread": "Hay novedades",
         "gettingStarted": "Primeros pasos",
         "docs": "Documentación",
         "community": "Comunidad",
@@ -16,18 +17,6 @@
         "hireExpert": "Contratar a un experto",
         "mobileApp": "Descargar la app móvil",
         "academy": "{brand} Academy"
-    },
-    "power": {
-        "menuItem": "Reiniciar máquina",
-        "cancel": "Cancelar",
-        "failed": "Algo salió mal",
-        "restart": {
-            "title": "¿Reiniciar la máquina?",
-            "description": "Ningún coworker de este workspace estará disponible durante unos minutos.",
-            "confirmLabel": "Reiniciar",
-            "pending": "Reiniciando la máquina…",
-            "success": "Reinicio en marcha, la máquina volverá en unos minutos."
-        }
     },
     "providerStatus": {
         "headline": {
@@ -86,18 +75,17 @@
         "webhooks": "Webhooks",
         "settings": "Ajustes",
         "members": "Miembros",
+        "tools": "Herramientas",
         "brain": "Brain",
         "brainProposals": "{count, plural, one {# propuesta por revisar} other {# propuestas por revisar}}",
+        "vaultAndApps": "Vault y apps",
         "aiProviders": "Proveedores de IA",
-        "vault": "Vault",
-        "vaultSignedOut": "Una app del Vault está desconectada",
         "computers": "Computadoras",
         "servers": "Servidores",
+        "discover": "Descubrir",
         "inviteFriends": "Invitar amigos",
-        "freeMonth": "Mes gratis",
+        "freeMonth": "1 mes gratis",
         "newWorkspace": "Nuevo workspace",
-        "admin": "Admin",
-        "adminPanel": "Panel de admin",
         "account": "Cuenta",
         "signOut": "Cerrar sesión"
     },

@@ -22,7 +22,6 @@ import {
     shareVaultEntry,
     testVaultEntry,
     vaultEntryUsage,
-    vaultSignedOutCount,
     coworkerVault,
 } from '@/app/api/_services/vault.service'
 import { failureOf, type ActionFailure } from '@/lib/i18n/action-error'
@@ -125,10 +124,6 @@ export async function creditSoldAppsAction(): Promise<Result<VaultCatalogApp[]>>
         const actor = await requireLightSessionActor()
         return creditSoldApps(actor.workspaceId)
     })
-}
-
-export async function vaultSignedOutCountAction(): Promise<number> {
-    return vaultSignedOutCount()
 }
 
 export async function coworkerVaultAction(agentId: string): Promise<CoworkerVault | null> {

@@ -7,6 +7,7 @@
     },
     "menu": {
         "whatsNew": "Что нового",
+        "whatsNewUnread": "Есть новое",
         "gettingStarted": "Быстрый старт",
         "docs": "Документация",
         "community": "Сообщество",
@@ -16,18 +17,6 @@
         "hireExpert": "Нанять эксперта",
         "mobileApp": "Мобильное приложение",
         "academy": "Академия {brand}"
-    },
-    "power": {
-        "menuItem": "Перезапустить машину",
-        "cancel": "Отмена",
-        "failed": "Что-то пошло не так",
-        "restart": {
-            "title": "Перезапустить машину?",
-            "description": "Все коллеги этого рабочего пространства будут недоступны несколько минут.",
-            "confirmLabel": "Перезапустить",
-            "pending": "Перезапускаем машину…",
-            "success": "Перезапуск начался, машина вернётся через несколько минут."
-        }
     },
     "providerStatus": {
         "headline": {
@@ -86,18 +75,17 @@
         "webhooks": "Вебхуки",
         "settings": "Настройки",
         "members": "Участники",
+        "tools": "Инструменты",
         "brain": "Brain",
         "brainProposals": "{count, plural, one {# предложение на проверку} few {# предложения на проверку} many {# предложений на проверку} other {# предложения на проверку}}",
+        "vaultAndApps": "Vault и приложения",
         "aiProviders": "ИИ-провайдеры",
-        "vault": "Vault",
-        "vaultSignedOut": "Выполнен выход из приложения в Vault",
         "computers": "Компьютеры",
         "servers": "Серверы",
+        "discover": "Узнайте больше",
         "inviteFriends": "Пригласить друзей",
-        "freeMonth": "Бесплатный месяц",
+        "freeMonth": "1 месяц бесплатно",
         "newWorkspace": "Новое рабочее пространство",
-        "admin": "Админ",
-        "adminPanel": "Панель администратора",
         "account": "Аккаунт",
         "signOut": "Выйти"
     },

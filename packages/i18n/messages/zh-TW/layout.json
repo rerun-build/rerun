@@ -7,6 +7,7 @@
     },
     "menu": {
         "whatsNew": "最新消息",
+        "whatsNewUnread": "有新內容",
         "gettingStarted": "開始使用",
         "docs": "說明文件",
         "community": "社群",
@@ -16,18 +17,6 @@
         "hireExpert": "聘請專家",
         "mobileApp": "下載行動版 App",
         "academy": "{brand} Academy"
-    },
-    "power": {
-        "menuItem": "重新啟動機器",
-        "cancel": "取消",
-        "failed": "發生錯誤",
-        "restart": {
-            "title": "要重新啟動機器嗎？",
-            "description": "這個工作區的所有同事將有幾分鐘無法使用。",
-            "confirmLabel": "重新啟動",
-            "pending": "正在重新啟動機器…",
-            "success": "已開始重新啟動，機器幾分鐘後就會恢復。"
-        }
     },
     "providerStatus": {
         "headline": {
@@ -86,18 +75,17 @@
         "webhooks": "Webhook",
         "settings": "設定",
         "members": "成員",
+        "tools": "工具",
         "brain": "Brain",
         "brainProposals": "{count, plural, other {# 項待審核的提案}}",
+        "vaultAndApps": "Vault 與應用程式",
         "aiProviders": "AI 供應商",
-        "vault": "Vault",
-        "vaultSignedOut": "Vault 中有一個 App 已登出",
         "computers": "電腦",
         "servers": "伺服器",
+        "discover": "探索",
         "inviteFriends": "邀請朋友",
-        "freeMonth": "免費一個月",
+        "freeMonth": "免費獲得 1 個月",
         "newWorkspace": "新增工作區",
-        "admin": "管理",
-        "adminPanel": "管理後台",
         "account": "帳號",
         "signOut": "登出"
     },

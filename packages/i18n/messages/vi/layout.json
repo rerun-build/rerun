@@ -7,6 +7,7 @@
     },
     "menu": {
         "whatsNew": "Có gì mới",
+        "whatsNewUnread": "Có điều mới",
         "gettingStarted": "Bắt đầu",
         "docs": "Tài liệu",
         "community": "Cộng đồng",
@@ -16,18 +17,6 @@
         "hireExpert": "Thuê chuyên gia",
         "mobileApp": "Tải ứng dụng di động",
         "academy": "{brand} Academy"
-    },
-    "power": {
-        "menuItem": "Khởi động lại máy",
-        "cancel": "Hủy",
-        "failed": "Đã xảy ra lỗi",
-        "restart": {
-            "title": "Khởi động lại máy?",
-            "description": "Mọi coworker của workspace này sẽ không truy cập được trong vài phút.",
-            "confirmLabel": "Khởi động lại",
-            "pending": "Đang khởi động lại máy…",
-            "success": "Đã bắt đầu khởi động lại, máy sẽ hoạt động trở lại sau vài phút."
-        }
     },
     "providerStatus": {
         "headline": {
@@ -86,18 +75,17 @@
         "webhooks": "Webhook",
         "settings": "Cài đặt",
         "members": "Thành viên",
+        "tools": "Công cụ",
         "brain": "Brain",
         "brainProposals": "{count, plural, other {# đề xuất cần xem}}",
+        "vaultAndApps": "Vault và ứng dụng",
         "aiProviders": "Nhà cung cấp AI",
-        "vault": "Vault",
-        "vaultSignedOut": "Một ứng dụng trong Vault đã bị đăng xuất",
         "computers": "Máy tính",
         "servers": "Máy chủ",
+        "discover": "Khám phá",
         "inviteFriends": "Mời bạn bè",
-        "freeMonth": "Tháng miễn phí",
+        "freeMonth": "Nhận 1 tháng miễn phí",
         "newWorkspace": "Workspace mới",
-        "admin": "Quản trị",
-        "adminPanel": "Bảng quản trị",
         "account": "Tài khoản",
         "signOut": "Đăng xuất"
     },

@@ -7,6 +7,7 @@
     },
     "menu": {
         "whatsNew": "Wat is er nieuw",
+        "whatsNewUnread": "Iets nieuws",
         "gettingStarted": "Aan de slag",
         "docs": "Documentatie",
         "community": "Community",
@@ -16,18 +17,6 @@
         "hireExpert": "Een expert inhuren",
         "mobileApp": "Mobiele app downloaden",
         "academy": "{brand} Academy"
-    },
-    "power": {
-        "menuItem": "Machine herstarten",
-        "cancel": "Annuleren",
-        "failed": "Er ging iets mis",
-        "restart": {
-            "title": "Machine herstarten?",
-            "description": "Alle coworkers van deze workspace zijn een paar minuten onbereikbaar.",
-            "confirmLabel": "Herstarten",
-            "pending": "Machine wordt herstart…",
-            "success": "Herstart gestart, de machine is over een paar minuten terug."
-        }
     },
     "providerStatus": {
         "headline": {
@@ -86,18 +75,17 @@
         "webhooks": "Webhooks",
         "settings": "Instellingen",
         "members": "Leden",
+        "tools": "Tools",
         "brain": "Brain",
         "brainProposals": "{count, plural, one {# voorstel te beoordelen} other {# voorstellen te beoordelen}}",
+        "vaultAndApps": "Vault & apps",
         "aiProviders": "AI-providers",
-        "vault": "Vault",
-        "vaultSignedOut": "Een app in de Vault is uitgelogd",
         "computers": "Computers",
         "servers": "Servers",
+        "discover": "Ontdekken",
         "inviteFriends": "Vrienden uitnodigen",
-        "freeMonth": "Gratis maand",
+        "freeMonth": "1 maand gratis",
         "newWorkspace": "Nieuwe workspace",
-        "admin": "Admin",
-        "adminPanel": "Adminpaneel",
         "account": "Account",
         "signOut": "Uitloggen"
     },

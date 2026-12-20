@@ -7,6 +7,7 @@
     },
     "menu": {
         "whatsNew": "Neuigkeiten",
+        "whatsNewUnread": "Etwas Neues",
         "gettingStarted": "Erste Schritte",
         "docs": "Doku",
         "community": "Community",
@@ -16,18 +17,6 @@
         "hireExpert": "Experten buchen",
         "mobileApp": "Mobile App herunterladen",
         "academy": "{brand} Academy"
-    },
-    "power": {
-        "menuItem": "Maschine neu starten",
-        "cancel": "Abbrechen",
-        "failed": "Etwas ist schiefgelaufen",
-        "restart": {
-            "title": "Maschine neu starten?",
-            "description": "Alle Coworker dieses Workspace sind für ein paar Minuten nicht erreichbar.",
-            "confirmLabel": "Neu starten",
-            "pending": "Maschine wird neu gestartet…",
-            "success": "Neustart läuft, die Maschine ist in ein paar Minuten zurück."
-        }
     },
     "providerStatus": {
         "headline": {
@@ -86,18 +75,17 @@
         "webhooks": "Webhooks",
         "settings": "Einstellungen",
         "members": "Mitglieder",
+        "tools": "Werkzeuge",
         "brain": "Brain",
         "brainProposals": "{count, plural, one {# Vorschlag zu prüfen} other {# Vorschläge zu prüfen}}",
+        "vaultAndApps": "Vault & Apps",
         "aiProviders": "KI-Anbieter",
-        "vault": "Vault",
-        "vaultSignedOut": "Eine App im Vault ist abgemeldet",
         "computers": "Computer",
         "servers": "Server",
+        "discover": "Entdecken",
         "inviteFriends": "Freunde einladen",
-        "freeMonth": "Gratismonat",
+        "freeMonth": "1 Monat gratis",
         "newWorkspace": "Neuer Workspace",
-        "admin": "Admin",
-        "adminPanel": "Admin-Bereich",
         "account": "Konto",
         "signOut": "Abmelden"
     },

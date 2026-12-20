@@ -9,14 +9,16 @@ import { PlanNudge } from '@/components/dialogs/subscription-offer/PlanNudge'
 import { ShortcutsDialog } from '@/components/dialogs/ShortcutsDialog'
 import { MobileAppDialog } from '@/components/mobile-app/MobileAppDialog'
 import { useOfferMobileApp } from '@/components/mobile-app/MobileAppNudge'
-import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
+import { MENU_ICON, MENU_ROW } from '@/components/layout/workspace-menu/menu-surface'
+import { DropdownMenuIcon, DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { useInstallPrompt } from '@/components/pwa/useInstallPrompt'
 import { selectHasEntries, selectUnreadCount, useChangelogStore } from '@/stores/changelog.store'
 import { useForemanStore } from '@/stores/foreman.store'
 import { useMobileAppStore } from '@/stores/mobile-app.store'
 import { useShortcutsStore } from '@/stores/shortcuts.store'
 import { useAcademyStore } from '@/stores/academy.store'
-import { Badge, useClientValue } from '@rerun/ui/primitives'
+import { CountPip, useClientValue } from '@rerun/ui/primitives'
+import { cn } from '@/lib/utils'
 import { BookOpenIcon, DownloadIcon, GraduationCapIcon, KeyboardIcon, ListTodoIcon, MegaphoneIcon, MonitorIcon, Smartphone, UsersIcon } from '@/lib/icons'
 import { isDesktopShell } from '@/lib/desktop-shell/client'
 import { RERUN_CLOUD } from '@rerun/cloud/edition'
@@ -36,14 +38,12 @@ export function WhatsNewMenuItem() {
     if (!hasChangelog) return null
 
     return (
-        <DropdownMenuItem onSelect={openChangelog} className="gap-2 text-muted-foreground whitespace-nowrap">
-            <MegaphoneIcon className="size-4" />
+        <DropdownMenuItem onSelect={openChangelog} className={cn(MENU_ROW, 'whitespace-nowrap')}>
+            <DropdownMenuIcon pose="tilt" className={MENU_ICON}>
+                <MegaphoneIcon />
+            </DropdownMenuIcon>
             {t('whatsNew')}
-            {changelogUnread > 0 && (
-                <Badge size="xs" tone="brand" glow={false} className="ms-auto">
-                    {changelogUnread}
-                </Badge>
-            )}
+            {changelogUnread > 0 && <CountPip dot tone="error" label={t('whatsNewUnread')} className="ms-auto" />}
         </DropdownMenuItem>
     )
 }

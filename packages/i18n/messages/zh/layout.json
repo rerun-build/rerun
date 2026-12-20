@@ -7,6 +7,7 @@
     },
     "menu": {
         "whatsNew": "新功能",
+        "whatsNewUnread": "有新内容",
         "gettingStarted": "快速入门",
         "docs": "文档",
         "community": "社区",
@@ -16,18 +17,6 @@
         "hireExpert": "聘请专家",
         "mobileApp": "获取移动应用",
         "academy": "{brand} Academy"
-    },
-    "power": {
-        "menuItem": "重启机器",
-        "cancel": "取消",
-        "failed": "出了点问题",
-        "restart": {
-            "title": "重启机器？",
-            "description": "此工作区的所有同事将在几分钟内无法访问。",
-            "confirmLabel": "重启",
-            "pending": "正在重启机器…",
-            "success": "已开始重启，机器将在几分钟后恢复。"
-        }
     },
     "providerStatus": {
         "headline": {
@@ -86,18 +75,17 @@
         "webhooks": "Webhook",
         "settings": "设置",
         "members": "成员",
+        "tools": "工具",
         "brain": "Brain",
         "brainProposals": "{count, plural, other {# 条待审核提议}}",
+        "vaultAndApps": "Vault 与应用",
         "aiProviders": "AI 服务商",
-        "vault": "Vault",
-        "vaultSignedOut": "Vault 中有应用已退出登录",
         "computers": "电脑",
         "servers": "服务器",
+        "discover": "发现",
         "inviteFriends": "邀请好友",
-        "freeMonth": "免费一个月",
+        "freeMonth": "免费获得 1 个月",
         "newWorkspace": "新建工作区",
-        "admin": "管理",
-        "adminPanel": "管理后台",
         "account": "账号",
         "signOut": "退出登录"
     },

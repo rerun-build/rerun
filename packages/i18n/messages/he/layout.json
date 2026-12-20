@@ -7,6 +7,7 @@
     },
     "menu": {
         "whatsNew": "מה חדש",
+        "whatsNewUnread": "יש משהו חדש",
         "gettingStarted": "צעדים ראשונים",
         "docs": "תיעוד",
         "community": "קהילה",
@@ -16,18 +17,6 @@
         "hireExpert": "לשכור מומחה",
         "mobileApp": "להוריד את האפליקציה לנייד",
         "academy": "האקדמיה של {brand}"
-    },
-    "power": {
-        "menuItem": "להפעיל מחדש את המכונה",
-        "cancel": "ביטול",
-        "failed": "משהו השתבש",
-        "restart": {
-            "title": "להפעיל מחדש את המכונה?",
-            "description": "כל העמיתים של סביבת העבודה הזו לא יהיו זמינים לכמה דקות.",
-            "confirmLabel": "להפעיל מחדש",
-            "pending": "מפעיל מחדש את המכונה…",
-            "success": "ההפעלה מחדש התחילה, המכונה תחזור בעוד כמה דקות."
-        }
     },
     "providerStatus": {
         "headline": {
@@ -86,18 +75,17 @@
         "webhooks": "וובהוקים",
         "settings": "הגדרות",
         "members": "חברים",
+        "tools": "כלים",
         "brain": "Brain",
         "brainProposals": "{count, plural, one {הצעה אחת לבדיקה} two {שתי הצעות לבדיקה} other {# הצעות לבדיקה}}",
+        "vaultAndApps": "Vault ואפליקציות",
         "aiProviders": "ספקי AI",
-        "vault": "Vault",
-        "vaultSignedOut": "אפליקציה ב-Vault מנותקת",
         "computers": "מחשבים",
         "servers": "שרתים",
+        "discover": "גלו",
         "inviteFriends": "להזמין חברים",
-        "freeMonth": "חודש חינם",
+        "freeMonth": "קבלו חודש חינם",
         "newWorkspace": "סביבת עבודה חדשה",
-        "admin": "ניהול",
-        "adminPanel": "לוח ניהול",
         "account": "חשבון",
         "signOut": "להתנתק"
     },

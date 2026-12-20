@@ -7,6 +7,7 @@
     },
     "menu": {
         "whatsNew": "最新情報",
+        "whatsNewUnread": "新しいお知らせがあります",
         "gettingStarted": "はじめに",
         "docs": "ドキュメント",
         "community": "コミュニティ",
@@ -16,18 +17,6 @@
         "hireExpert": "エキスパートに依頼",
         "mobileApp": "モバイルアプリを入手",
         "academy": "{brand} Academy"
-    },
-    "power": {
-        "menuItem": "マシンを再起動",
-        "cancel": "キャンセル",
-        "failed": "問題が発生しました",
-        "restart": {
-            "title": "マシンを再起動しますか？",
-            "description": "このワークスペースのすべてのコワーカーが数分間利用できなくなります。",
-            "confirmLabel": "再起動",
-            "pending": "マシンを再起動中…",
-            "success": "再起動を開始しました。数分でマシンが復帰します。"
-        }
     },
     "providerStatus": {
         "headline": {
@@ -86,18 +75,17 @@
         "webhooks": "Webhook",
         "settings": "設定",
         "members": "メンバー",
+        "tools": "ツール",
         "brain": "Brain",
         "brainProposals": "{count, plural, other {確認待ちの提案#件}}",
+        "vaultAndApps": "Vault とアプリ",
         "aiProviders": "AIプロバイダー",
-        "vault": "Vault",
-        "vaultSignedOut": "Vaultのアプリがログアウトしています",
         "computers": "コンピューター",
         "servers": "サーバー",
+        "discover": "見つける",
         "inviteFriends": "友達を招待",
         "freeMonth": "1か月無料",
         "newWorkspace": "新しいワークスペース",
-        "admin": "管理",
-        "adminPanel": "管理パネル",
         "account": "アカウント",
         "signOut": "サインアウト"
     },

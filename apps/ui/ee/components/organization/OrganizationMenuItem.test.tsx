@@ -10,7 +10,10 @@ vi.mock('@/components/brand/BrandProvider', async () => {
     const { RERUN_BRAND } = await import('@rerun/contracts')
     return { useBrand: () => RERUN_BRAND }
 })
-vi.mock('@/components/ui/dropdown-menu', () => ({ DropdownMenuItem: ({ children }: { children: React.ReactNode }) => <div role="menuitem">{children}</div> }))
+vi.mock('@/components/ui/dropdown-menu', () => ({
+    DropdownMenuItem: ({ children }: { children: React.ReactNode }) => <div role="menuitem">{children}</div>,
+    DropdownMenuIcon: ({ children }: { children: React.ReactNode }) => <span>{children}</span>,
+}))
 
 let container: HTMLDivElement
 let root: Root
@@ -76,11 +79,20 @@ describe('OrganizationMenuItem', () => {
         expect(localStorage.getItem('rerun:organization-team:u1')).toBeNull()
     })
 
-    it('offers the white label to anyone else, in a workspace of their own, once the server answered', async () => {
+    it('offers the white label to anyone else, in a workspace of their own', async () => {
         mocks.inTeam.mockResolvedValue(false)
         await openMenu(true)
         expect(container.querySelector('a')?.getAttribute('href')).toBe('/organization/start')
         expect(container.textContent).toBe('White label')
+    })
+
+    it('holds the row with the offer while the server answers, then turns it into the console', async () => {
+        let answer: (inTeam: boolean) => void = () => {}
+        mocks.inTeam.mockReturnValue(new Promise<boolean>(resolve => (answer = resolve)))
+        await openMenu(true)
+        expect(container.textContent).toBe('White label')
+        await act(async () => answer(true))
+        expect(container.querySelector('a')?.getAttribute('href')).toBe('/organization')
     })
 
     it('never offers it inside a workspace an organization runs', async () => {

@@ -7,7 +7,7 @@ import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
 import { cn } from '../cn'
 import { Checkbox } from '../forms/checkbox'
 import { CheckIcon, ChevronRightIcon } from '../icons'
-import { GLIDE, MOTION } from '../motion'
+import { GLIDE, ICON_MOVE, ICON_POSES, ICON_REST, MOTION, type IconPose } from '../motion'
 import { unfoldFrom } from '../motion/presets'
 import { useOpenState } from './use-open-state'
 
@@ -42,12 +42,29 @@ function useGlide(enabled: boolean, lit = false) {
   }
 }
 
-function withGlide<E extends React.FocusEvent>(own: ((event: E) => void) | undefined, glide: ((event: E) => void) | undefined) {
-  if (!glide) return own
+function chain<E extends React.FocusEvent>(own: ((event: E) => void) | undefined, ...more: (((event: E) => void) | undefined)[]) {
   return (event: E) => {
     own?.(event)
-    glide(event)
+    for (const handler of more) handler?.(event)
   }
+}
+
+// Whether the row is lit, by the pointer or the keyboard: Radix moves the focus to the highlighted row.
+const ItemLitContext = React.createContext(false)
+
+function useLit() {
+  const [lit, setLit] = React.useState(false)
+  return { lit, onFocus: () => setLit(true), onBlur: () => setLit(false) }
+}
+
+// A row's icon answers the highlight with its own small gesture, held while the row is lit.
+function DropdownMenuIcon({ pose, className, children }: { pose: IconPose; className?: string; children: React.ReactNode }) {
+  const lit = React.useContext(ItemLitContext)
+  return (
+    <motion.span aria-hidden animate={lit ? ICON_POSES[pose] : ICON_REST} transition={ICON_MOVE} className={cn("flex shrink-0 [&_svg:not([class*='size-'])]:size-4", className)}>
+      {children}
+    </motion.span>
+  )
 }
 
 const ITEM_HIGHLIGHT = "transition-colors duration-(--motion-fast) ease-standard focus:bg-popover-hover"
@@ -145,30 +162,34 @@ function DropdownMenuItem({
   variant?: "default" | "destructive"
 }) {
   const glide = useGlide(!asChild)
+  const lit = useLit()
   return (
-    <DropdownMenuPrimitive.Item
-      data-slot="dropdown-menu-item"
-      data-inset={inset}
-      data-variant={variant}
-      asChild={asChild}
-      onFocus={withGlide(onFocus, glide?.onFocus)}
-      onBlur={withGlide(onBlur, glide?.onBlur)}
-      className={cn(
-        "group/dropdown-menu-item relative isolate flex cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-inset:ps-7 data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive dark:data-[variant=destructive]:focus:bg-destructive/20 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-[variant=destructive]:*:[svg]:text-destructive",
-        !glide && ITEM_HIGHLIGHT,
-        className
-      )}
-      {...props}
-    >
-      {glide ? (
-        <>
-          {glide.highlight}
-          {children}
-        </>
-      ) : (
-        children
-      )}
-    </DropdownMenuPrimitive.Item>
+    // Around the item, not in it: an `asChild` item hands its props to its one child.
+    <ItemLitContext.Provider value={lit.lit}>
+      <DropdownMenuPrimitive.Item
+        data-slot="dropdown-menu-item"
+        data-inset={inset}
+        data-variant={variant}
+        asChild={asChild}
+        onFocus={chain(onFocus, glide?.onFocus, lit.onFocus)}
+        onBlur={chain(onBlur, glide?.onBlur, lit.onBlur)}
+        className={cn(
+          "group/dropdown-menu-item relative isolate flex cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-inset:ps-7 data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive dark:data-[variant=destructive]:focus:bg-destructive/20 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-[variant=destructive]:*:[svg]:text-destructive",
+          !glide && ITEM_HIGHLIGHT,
+          className
+        )}
+        {...props}
+      >
+        {glide ? (
+          <>
+            {glide.highlight}
+            {children}
+          </>
+        ) : (
+          children
+        )}
+      </DropdownMenuPrimitive.Item>
+    </ItemLitContext.Provider>
   )
 }
 
@@ -344,13 +365,15 @@ function DropdownMenuSubTrigger({
 }: React.ComponentProps<typeof DropdownMenuPrimitive.SubTrigger> & {
   inset?: boolean
 }) {
-  const glide = useGlide(true, React.useContext(SubOpenContext) === true)
+  const open = React.useContext(SubOpenContext) === true
+  const glide = useGlide(true, open)
+  const lit = useLit()
   return (
     <DropdownMenuPrimitive.SubTrigger
       data-slot="dropdown-menu-sub-trigger"
       data-inset={inset}
-      onFocus={withGlide(onFocus, glide?.onFocus)}
-      onBlur={withGlide(onBlur, glide?.onBlur)}
+      onFocus={chain(onFocus, glide?.onFocus, lit.onFocus)}
+      onBlur={chain(onBlur, glide?.onBlur, lit.onBlur)}
       className={cn(
         "relative isolate flex cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-inset:ps-7 data-[state=open]:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         !glide && cn(ITEM_HIGHLIGHT, "data-[state=open]:bg-popover-hover"),
@@ -359,7 +382,7 @@ function DropdownMenuSubTrigger({
       {...props}
     >
       {glide?.highlight}
-      {children}
+      <ItemLitContext.Provider value={lit.lit || open}>{children}</ItemLitContext.Provider>
       <ChevronRightIcon className="ms-auto" />
     </DropdownMenuPrimitive.SubTrigger>
   )
@@ -400,6 +423,7 @@ export {
   DropdownMenuGroup,
   DropdownMenuLabel,
   DropdownMenuItem,
+  DropdownMenuIcon,
   DropdownMenuCheckboxItem,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
