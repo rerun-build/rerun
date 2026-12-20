@@ -13,7 +13,8 @@ vi.mock('../lib/logger.js', () => {
     const record = (level: string) => (...args: unknown[]) => {
         logged.push([level, ...args])
     }
-    return { logger: { debug: record('debug'), info: record('info'), warn: record('warn'), error: record('error') } }
+    const logger = { debug: record('debug'), info: record('info'), warn: record('warn'), error: record('error'), child: () => logger }
+    return { logger }
 })
 
 vi.mock('../lib/env-file.js', async importOriginal => {

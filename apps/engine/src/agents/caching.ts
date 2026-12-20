@@ -3,6 +3,7 @@ import type { ModelMessage, streamText } from 'ai'
 import type { PromptCacheTtl, Provider } from '@rerun/contracts'
 import { CLI_PROVIDERS } from './types.js'
 import { behaviourOf } from './opencode.js'
+import type { LoadedConnection } from '../connections/types.js'
 import { systemPromptText, type SystemPrompt } from './systemPrompt.js'
 
 type ProviderOptions = NonNullable<Parameters<typeof streamText>[0]['providerOptions']>
@@ -16,7 +17,7 @@ const ephemeral = (ttl: PromptCacheTtl = '1h'): ProviderOptions => ({ anthropic:
 
 // `model` only matters on OpenCode, whose caching is the one of the format the model is served on.
 // `cacheKey` routes the request to an OpenAI cache: the conversation's by default.
-type CachingInput = { system: SystemPrompt; messages: ModelMessage[]; sessionId: string; model?: string; ttl?: PromptCacheTtl; cacheKey?: string }
+type CachingInput = { system: SystemPrompt; messages: ModelMessage[]; sessionId: string; model?: string; ttl?: PromptCacheTtl; cacheKey?: string; connection?: LoadedConnection | null }
 
 /**
  * A run nobody waits on (a routine, a webhook, a coworker's call) opens a session of its own, so a key
@@ -47,8 +48,8 @@ export function withTailBreakpoint(messages: ModelMessage[], ttl?: PromptCacheTt
     })
 }
 
-export function applyCaching(runProvider: Provider, { system, messages, sessionId, model = '', ttl, cacheKey }: CachingInput): CachingOutput {
-    const provider = behaviourOf(runProvider, model)
+export function applyCaching(runProvider: Provider, { system, messages, sessionId, model = '', ttl, cacheKey, connection }: CachingInput): CachingOutput {
+    const provider = behaviourOf(runProvider, model, connection)
     if (provider === 'anthropic') return { system: systemMessages(system, ephemeral()), messages: withTailBreakpoint(messages, ttl) }
 
     // Two system messages on the OpenAI chat format: the hub (for `rerun`) and `cacheBreakpointsFetch`

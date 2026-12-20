@@ -31,6 +31,10 @@ type ProviderRuntime = {
     ownEndpoint: boolean
     // The account's answer to a real request outranks the list of models it gave.
     refusesUnlistedModels: boolean
+    // A model that reads its tools as text (Microsoft 365 Copilot) keeps these families in its list and
+    // finds every other one with tool_search, its MCP tools with mcp_search: measured, past about 22 tools
+    // listed it starts saying a tool is unavailable. Absent, every family is listed as usual.
+    keptFamilies?: ReadonlySet<string>
     // Run once the CLI process is gone: Codex only writes its rotated token to auth.json on exit.
     syncAuthAfterExit?: (connection: LoadedConnection | null) => Promise<void>
     // A 401 on a sign-in the engine renewed under the run only interrupted it.
@@ -77,6 +81,8 @@ const OWN_RUNTIMES: Partial<Record<Provider, Partial<ProviderRuntime>>> = {
         refusesUnlistedModels: true,
         syncAuthAfterExit: connection => syncKimiAuth(connection),
     },
+    // `vision` stays listed: behind tool_search, Copilot said an image held nothing without asking for it.
+    microsoft: { refusesUnlistedModels: true, keptFamilies: new Set(['filesystem', 'web', 'memory', 'skills', 'askUser', 'vision']) },
     rerun: { billsRerunCredit: true },
     custom: { ownEndpoint: true },
 }

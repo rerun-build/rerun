@@ -26,6 +26,9 @@ const schema = z.object({
     RERUN_FOREMAN_CHECKINS: z.string().optional(),
     // How long a conversation stays idle before it is summarised on the edge of its cache (54 minutes
     // by default): the token bench and a test shorten it.
+    // Sends every call to Microsoft of a Microsoft 365 Copilot connection (sign-in, chat, uploads, Copilot
+    // Studio) to this origin instead: the tests and `verify:ui` point it at scripts/verify/fake-copilot.mjs.
+    RERUN_COPILOT_TEST_ORIGIN: z.preprocess(v => (v === '' ? undefined : v), z.string().url().optional()),
     RERUN_IDLE_COMPACTION_DELAY_SEC: z.coerce.number().positive().optional().catch(undefined),
 })
 

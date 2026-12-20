@@ -349,12 +349,12 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
 
         const turnMessages: ModelMessage[] = continuing ? continuationTurn(history) : [...history, userTurn(modelTurnText(userText, shared, author), context)]
 
-        const cached = applyCaching(provider, { system: sentSystem, messages: turnMessages, sessionId, model, ttl: agent.promptCacheTtl, cacheKey: prepared.cacheKey })
-        const providerOptions = mergeProviderOptions(requestProviderOptions(provider, model, effort, cached.providerOptions), resumeThreadId ? resumeThreadOptions(provider, resumeThreadId) : undefined)
+        const cached = applyCaching(provider, { system: sentSystem, messages: turnMessages, sessionId, model, ttl: agent.promptCacheTtl, cacheKey: prepared.cacheKey, connection })
+        const providerOptions = mergeProviderOptions(requestProviderOptions(provider, model, effort, cached.providerOptions, connection), resumeThreadId ? resumeThreadOptions(provider, resumeThreadId) : undefined)
         // The screenshots go back in on each step, and on Anthropic the breakpoint of the tail moves with it.
         const sentMessages = (messages: ModelMessage[]): ModelMessage[] => {
             const shown = stepWithScreenshots(messages, ctx.screenshots, provider, model, connection).messages ?? messages
-            return behaviourOf(provider, model) === 'anthropic' ? withTailBreakpoint(shown, agent.promptCacheTtl) : shown
+            return behaviourOf(provider, model, connection) === 'anthropic' ? withTailBreakpoint(shown, agent.promptCacheTtl) : shown
         }
         // Whatever replaced the earlier results (a summary of the run or of the CLI's turn, a new CLI
         // session) leaves nothing above for a note to point at: a read again comes back whole.

@@ -84,7 +84,7 @@ export function createInRunCompactor(ctx: RunContext, { system, toolChars, overr
     const charsPerToken = modelCharsPerToken(billedModel(ctx.provider, ctx.model))
     const estimate = (messages: ModelMessage[], withPrompt = false) => estimateTokens(messages, withPrompt ? system : undefined, withPrompt ? toolChars : 0, charsPerToken)
     const turnIndex = turnIndexOf(initialMessages)
-    const behaviour = behaviourOf(ctx.provider, ctx.model)
+    const behaviour = behaviourOf(ctx.provider, ctx.model, ctx.agent.resolved.connection)
     const bindsThinking = behaviour === 'anthropic'
     // A thought the OpenAI chat format does not send back is not counted, or a run would compact long
     // before it reaches the threshold (RER-314).

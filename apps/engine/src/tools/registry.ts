@@ -153,9 +153,10 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     const tools: ToolSet = {}
     const bridged = CLI_PROVIDERS.has(ctx.provider)
     const onDemand = new Map<string, { description: string; names: string[] }>()
+    const { keptFamilies } = providerRuntime(ctx.provider)
     const add = (family: CapabilityKey, built: ToolSet): void => {
         Object.assign(tools, built)
-        const description = onDemandFamilyNote(family)
+        const description = onDemandFamilyNote(family, keptFamilies)
         if (description) onDemand.set(family, { description, names: [...(onDemand.get(family)?.names ?? []), ...Object.keys(built)] })
     }
     // Filled once the MCP servers answered: each of their tools brings text written outside the workspace.
@@ -265,7 +266,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
         // Too heavy to ride along on every step, or too many for the list a provider takes: the model
         // finds them with a search and runs them through one call, both always in its list. A refusal
         // of a tool it is not sent carries the schema it may not have read.
-        if (mcpToolsAreDeferred(mcpTools) || Object.keys(tools).length - heldOwn + ownRouting > MAX_SENT_TOOLS) {
+        if (keptFamilies || mcpToolsAreDeferred(mcpTools) || Object.keys(tools).length - heldOwn + ownRouting > MAX_SENT_TOOLS) {
             heldBackMcp = mcpToolCatalog(servers).filter(entry => !ROUTING_TOOL_NAMES.has(entry.name))
             mcpReach = { tools: heldBackMcp, held: true }
             Object.assign(tools, pooledMcpToolSet(servers, true), mcpSearchTool(heldBackMcp), mcpCallTool())

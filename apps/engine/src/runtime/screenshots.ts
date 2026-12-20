@@ -110,7 +110,7 @@ function withoutThoughtsBoundToDroppedPictures(messages: ModelMessage[], store: 
 // model would answer about a screen it never saw.
 export function stepWithScreenshots(messages: ModelMessage[], store: ScreenshotStore | undefined, provider: Provider, model = '', connection?: LoadedConnection | null): { messages?: ModelMessage[] } {
     if (!store || !modelSeesImages(provider, model, connection)) return {}
-    const behaviour = behaviourOf(provider, model)
+    const behaviour = behaviourOf(provider, model, connection)
     const replayed = behaviour === 'anthropic' ? withoutThoughtsBoundToDroppedPictures(messages, store) : messages
     return { messages: withScreenshots(replayed, store, CHAT_FORMAT_PROVIDERS.has(behaviour) ? 'user-message' : 'tool-result') }
 }

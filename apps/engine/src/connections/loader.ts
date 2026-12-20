@@ -12,6 +12,7 @@ import { opencodeProviderModels } from './opencode-catalog.js'
 import { customDiscoveredModels } from './custom-catalog.js'
 import { knownRerunCatalog } from '../agents/rerun-upstream.js'
 import { hubLinked } from '../runtime/hub-fetch.js'
+import { adoptCopilotModels } from './microsoft-models.js'
 import type { LoadedConnection } from './types.js'
 
 export function connectionExists(id: string): boolean {
@@ -26,7 +27,9 @@ export async function readConnectionConfig(id: string): Promise<ConnectionConfig
 export async function loadConnectionFromDisk(id: string): Promise<LoadedConnection> {
     const config = await readConnectionConfig(id)
     const connEnv = await readEnvFile(connectionEnvPath(id))
-    return { id, config, env: connEnv }
+    const connection = { id, config, env: connEnv }
+    adoptCopilotModels(connection)
+    return connection
 }
 
 export async function listConnectionIds(): Promise<string[]> {

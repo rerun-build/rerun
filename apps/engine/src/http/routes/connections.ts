@@ -23,11 +23,13 @@ import { refreshKimiModels, refreshStaleKimiModels } from '../../connections/kim
 import { kimiPlanLimits } from '../../connections/kimi-plan-limits.js'
 import { awaitPendingPlanLimits, refreshStalePlanLimits } from '../../connections/plan-limit-readers.js'
 import { probeConnectionBaseUrl, probeCustomEndpoint, refreshCustomCatalog, refreshStaleCustomCatalogs } from '../../connections/custom-catalog.js'
+import { withProbedAzureDeployments, withProbedAzurePatch } from '../../connections/azure-deployments.js'
 import type { LoadedConnection } from '../../connections/types.js'
 import { AgySignInError, cancelAgySignIn, finishAgySignIn, startAgySignIn } from '../../connections/agy-sign-in.js'
 import { AgyUnavailableError } from '../../runtime/agy-cli.js'
 import { KimiSignInError, cancelKimiSignIn, pollKimiSignIn, startKimiSignIn } from '../../connections/kimi-sign-in.js'
 import { KimiUnavailableError } from '../../runtime/kimi-cli.js'
+import { MicrosoftSignInError, cancelMicrosoftSignIn, microsoftSignInStatus, startMicrosoftSignIn } from '../../connections/microsoft-sign-in.js'
 import { sendNotification } from '../../runtime/notify.js'
 import { logger } from '../../lib/logger.js'
 
@@ -192,6 +194,55 @@ connectionRoutes.delete('/kimi/sign-in/:signInId', async c => {
     return c.body(null, 204)
 })
 
+const MICROSOFT_SIGN_IN_STATUS: Record<MicrosoftSignInError['code'], 400 | 409 | 410 | 429> = { expired: 410, code_refused: 400, code_blocked: 400, declined: 400, account_already_connected: 409, not_microsoft: 400, busy: 429 }
+
+function microsoftSignInFailure(error: unknown): { body: { error: string; code: string }; status: 400 | 409 | 410 | 429 } | null {
+    return error instanceof MicrosoftSignInError ? { body: { error: error.message, code: error.code }, status: MICROSOFT_SIGN_IN_STATUS[error.code] } : null
+}
+
+const microsoftStartSchema = z.object({ connectionId: z.string().optional(), name: z.string().trim().min(1).optional() })
+
+// The box polls Microsoft and makes the connection on its own: the first read that sees it connected
+// adopts the default and announces it, once.
+const announcedMicrosoftSignIns = new Set<string>()
+
+async function welcomed(connection: LoadedConnection): Promise<void> {
+    await adoptBoxDefault(connection)
+    announceConnected(connection)
+}
+
+connectionRoutes.post('/microsoft/sign-in', async c => {
+    try {
+        return c.json(await startMicrosoftSignIn(microsoftStartSchema.parse(await c.req.json().catch(() => ({})))), 201)
+    } catch (error) {
+        const failure = microsoftSignInFailure(error)
+        if (failure) return c.json(failure.body, failure.status)
+        logger.warn({ err: error }, 'microsoft sign-in did not start')
+        return c.json({ error: error instanceof Error ? error.message : 'The Microsoft sign-in did not start', code: 'code_refused' }, 503)
+    }
+})
+
+connectionRoutes.get('/microsoft/sign-in/:signInId', async c => {
+    const signInId = c.req.param('signInId')
+    try {
+        const status = microsoftSignInStatus(signInId)
+        if (status.state === 'connected' && status.connectionId && !announcedMicrosoftSignIns.has(signInId)) {
+            announcedMicrosoftSignIns.add(signInId)
+            await welcomed(await getConnection(status.connectionId))
+        }
+        return c.json(status)
+    } catch (error) {
+        const failure = microsoftSignInFailure(error)
+        if (failure) return c.json(failure.body, failure.status)
+        throw error
+    }
+})
+
+connectionRoutes.delete('/microsoft/sign-in/:signInId', async c => {
+    cancelMicrosoftSignIn(c.req.param('signInId'))
+    return c.body(null, 204)
+})
+
 // Asked from the box rather than from the hub: on a self-hosted install the endpoint sits on the
 // owner's machine or network, which only the engine can reach. The hub vets the address first.
 connectionRoutes.post('/probe', async c => {
@@ -200,7 +251,7 @@ connectionRoutes.post('/probe', async c => {
 })
 
 connectionRoutes.post('/', async c => {
-    const body = createConnectionSchema.parse(await c.req.json())
+    const body = await withProbedAzureDeployments(createConnectionSchema.parse(await c.req.json()))
     const connection = await createConnection(body)
     await readCliModelsBeforeAdopting(connection)
     await adoptBoxDefault(connection)
@@ -211,8 +262,8 @@ connectionRoutes.post('/', async c => {
 connectionRoutes.patch('/:id', async c => {
     const id = c.req.param('id')
     if (!connectionExists(id)) return c.json({ error: 'connection not found' }, 404)
-    const patch = updateConnectionSchema.parse(await c.req.json())
     const current = await getConnection(id)
+    const patch = await withProbedAzurePatch(current, updateConnectionSchema.parse(await c.req.json()))
     if (current.config.provider === 'custom' && patch.baseUrl && trimBaseUrl(patch.baseUrl) !== trimBaseUrl(current.config.baseUrl ?? '')) {
         const { probe, model, keyGiven, headersGiven } = await probeConnectionBaseUrl(current, patch.baseUrl)
         if (probe.problem) return c.json({ error: 'custom endpoint did not answer', probe, model, keyGiven, headersGiven }, 422)

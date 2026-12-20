@@ -1,6 +1,7 @@
 import type { streamText } from 'ai'
-import { effortFor, type Provider, type ReasoningEffort } from '@rerun/contracts'
+import { azureModelOf, effortFor, type Provider, type ReasoningEffort } from '@rerun/contracts'
 import { opencodeModel } from '../connections/opencode-catalog.js'
+import type { LoadedConnection } from '../connections/types.js'
 import { behaviourOf } from './opencode.js'
 import type { ModelOverride } from './providers.js'
 import type { LoadedAgent } from './types.js'
@@ -23,10 +24,11 @@ const takesAdaptiveThinking = (model: string) => !/claude-(?:haiku|sonnet|opus)-
 
 // An OpenCode model is asked the way its format asks, and only when OpenCode says it reasons: the
 // chat format has no field for it, the model reasons or not on its own.
-export function reasoningProviderOptions(provider: Provider, model = ''): ProviderOptions | undefined {
+export function reasoningProviderOptions(provider: Provider, model = '', connection?: LoadedConnection | null): ProviderOptions | undefined {
     if (provider === 'opencode' && !opencodeModel(model)?.reasoning) return undefined
-    const behaviour = behaviourOf(provider, model)
-    if (behaviour === 'anthropic' && !takesAdaptiveThinking(model)) return undefined
+    const behaviour = behaviourOf(provider, model, connection)
+    const served = provider === 'azure' ? azureModelOf(connection?.config.azure, model) : model
+    if (behaviour === 'anthropic' && !takesAdaptiveThinking(served)) return undefined
     return REASONING_OPTIONS[behaviour]
 }
 
@@ -56,9 +58,14 @@ export function runEffort(agent: Pick<LoadedAgent, 'config'>, override: ModelOve
 // reason, a list the GPT-6 ids are not on yet. Google's object is whole because the merge is one
 // level deep and would otherwise drop `includeThoughts`. A custom endpoint goes without
 // `forceReasoning` over chat, which would send the system prompt as a `developer` message most such
-// servers do not know: its Responses wire adds it (see custom-endpoint-wire.ts).
-export function effortProviderOptions(provider: Provider, effort: ReasoningEffort | null): ProviderOptions | undefined {
+// servers do not know: its Responses wire adds it (see custom-endpoint-wire.ts). An Azure deployment
+// takes the effort the way the format it is spoken to in does.
+export function effortProviderOptions(provider: Provider, effort: ReasoningEffort | null, model = '', connection?: LoadedConnection | null): ProviderOptions | undefined {
     if (!effort) return undefined
+    if (provider === 'azure') {
+        const behaviour = behaviourOf(provider, model, connection)
+        return effortProviderOptions(behaviour === 'openrouter' ? 'custom' : behaviour, effort)
+    }
     switch (provider) {
         case 'anthropic':
             return { anthropic: { effort } }
@@ -78,6 +85,6 @@ export function effortProviderOptions(provider: Provider, effort: ReasoningEffor
 
 // What every request of a run asks its provider beside the prompt: the cache key, the reasoning and the
 // effort. A summary read from the cache asks the same, or the provider would not read it.
-export function requestProviderOptions(provider: Provider, model: string, effort: ReasoningEffort | null | undefined, cachingOptions: ProviderOptions | undefined): ProviderOptions | undefined {
-    return mergeProviderOptions(mergeProviderOptions(cachingOptions, reasoningProviderOptions(provider, model)), effortProviderOptions(provider, effort ?? null))
+export function requestProviderOptions(provider: Provider, model: string, effort: ReasoningEffort | null | undefined, cachingOptions: ProviderOptions | undefined, connection?: LoadedConnection | null): ProviderOptions | undefined {
+    return mergeProviderOptions(mergeProviderOptions(cachingOptions, reasoningProviderOptions(provider, model, connection)), effortProviderOptions(provider, effort ?? null, model, connection))
 }

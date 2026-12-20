@@ -18,6 +18,7 @@ import { turnOrder } from '../../agents/turn-order.js'
 import type { LoadedAgent } from '../../agents/types.js'
 import { refreshBrand } from '../../brand/brand.js'
 import { ensureCliAuth } from '../../connections/cli-auth.js'
+import type { LoadedConnection } from '../../connections/types.js'
 import { listAgentIndex, setAgentStatus } from '../../db/repos/agents.js'
 import { getLatestCheckpoint } from '../../db/repos/checkpoints.js'
 import { lastMessage, lastMessageId, lastProviderSwitch, listSessionAuthorIds } from '../../db/repos/messages.js'
@@ -106,8 +107,8 @@ async function servedOpening(state: AttemptState, { baseAgent, override, session
 
 // Only a Claude model keeps a conversation in its cache for an hour (`agents/caching.ts`): an OpenAI or a
 // Gemini cache lives minutes, and a summary taken on its edge would read the conversation at full price.
-function cachesForAnHour(provider: Provider, model: string, answering: string): boolean {
-    return summarizesFromCache(provider) && (behaviourOf(provider, model) === 'anthropic' || /^(anthropic\/)?claude-/.test(answering))
+function cachesForAnHour(provider: Provider, model: string, answering: string, connection: LoadedConnection | null): boolean {
+    return summarizesFromCache(provider) && (behaviourOf(provider, model, connection) === 'anthropic' || /^(anthropic\/)?claude-/.test(answering))
 }
 
 // A person in the chat: the tail lives five minutes until the conversation shows a longer pause.
@@ -141,7 +142,7 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
     }
     const preparedSince = Date.now()
     const [answering] = await Promise.all([answeringModel(provider, model), refreshBrand()])
-    const cachedForAnHour = cachesForAnHour(provider, model, answering)
+    const cachedForAnHour = cachesForAnHour(provider, model, answering, resolved.connection)
     // Only where the engine chooses the lifetime of a Claude cache: a CLI and an OpenAI model keep their own.
     const promptCacheTtl = cachesBriefly(trigger) ? '5m' : trigger.source === 'chat' && cachedForAnHour ? await chatTurnCacheTtl(baseAgent.id, sessionId) : undefined
     const person = trigger.source === 'chat' || trigger.source === 'call_end' ? trigger : undefined
@@ -233,10 +234,10 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
     const heldCalls = wires.length > 0 ? heldCallMiddleware(wires) : null
     const cacheKey = stateInSystem ? unattendedCacheKey(agent.id, sentSystem.stable, sentNames ?? Object.keys(tools)) : undefined
     const lastCall = (): LastCall => {
-        const caching = (messages: ModelMessage[]) => applyCaching(provider, { system: sentSystem, messages, sessionId, model, ttl: agent.promptCacheTtl, cacheKey })
+        const caching = (messages: ModelMessage[]) => applyCaching(provider, { system: sentSystem, messages, sessionId, model, ttl: agent.promptCacheTtl, cacheKey, connection: agent.resolved.connection })
         const { system: cachedSystem, providerOptions } = caching([])
         const opened = resolveModel(agent, state.runOverride, tools, undefined, { system: systemText, sessionId, effort })
-        return { model: heldCalls ? wrapLanguageModel({ model: opened.model, middleware: heldCalls }) : opened.model, system: cachedSystem, tools, activeTools: sentNames, providerOptions: requestProviderOptions(provider, model, effort, providerOptions), messagesOf: conversation => caching(repairToolPairs(withToolResultsInToolMessages(conversation))).messages }
+        return { model: heldCalls ? wrapLanguageModel({ model: opened.model, middleware: heldCalls }) : opened.model, system: cachedSystem, tools, activeTools: sentNames, providerOptions: requestProviderOptions(provider, model, effort, providerOptions, agent.resolved.connection), messagesOf: conversation => caching(repairToolPairs(withToolResultsInToolMessages(conversation))).messages }
     }
     const stored = await prepareRunHistory(ctx, systemPromptText(system), state.runOverride, shared, toolChars, repeatId, continuing, runtime.cli ? undefined : lastCall)
     // The run is over by then: its summary streams to nobody, and its cost is added to the run's. A

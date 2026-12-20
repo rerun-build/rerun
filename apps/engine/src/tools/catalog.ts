@@ -97,10 +97,12 @@ function toolsOf(def: FamilyDef): ToolInfo[] {
 
 const shownFamilies = (): FamilyDef[] => FAMILIES.filter(def => !def.hidden?.())
 
-// What the model is told of a family it has to search for, or null for a family it is sent.
-export function onDemandFamilyNote(family: CapabilityKey): string | null {
+// What the model is told of a family it has to search for, or null for a family it is sent. A model
+// that only keeps some families in its list (`keptFamilies`) searches for every other one.
+export function onDemandFamilyNote(family: CapabilityKey, keptFamilies?: ReadonlySet<string>): string | null {
     const def = FAMILIES.find(candidate => candidate.family === family)
-    return def?.onDemand ? productText(def.description) : null
+    if (!def) return null
+    return def.onDemand || (keptFamilies && !keptFamilies.has(family)) ? productText(def.description) : null
 }
 
 export function toolCatalog(): FamilyInfo[] {

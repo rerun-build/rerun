@@ -33,6 +33,9 @@ import { runConnectionDeleting } from './connection-hooks.js'
 import { getConnection, reloadConnection, unloadConnection } from './registry.js'
 import type { LoadedConnection } from './types.js'
 import { productText } from '../brand/brand.js'
+import { forgetMicrosoftTokenState } from './microsoft-token.js'
+import { forgetCopilotThrottle } from '../agents/microsoft/throttle.js'
+import { forgetCopilotSessions } from '../agents/microsoft/model.js'
 
 async function writeConfig(id: string, config: ConnectionConfig): Promise<void> {
     const target = connectionConfigPath(id)
@@ -45,6 +48,7 @@ async function writeConfig(id: string, config: ConnectionConfig): Promise<void> 
 // connection that can never be reached.
 function assertCustomHasBaseUrl(config: ConnectionConfig): void {
     if (config.provider === 'custom' && !config.baseUrl) throw badRequest('A custom connection needs a base URL')
+    if (config.provider === 'azure' && !config.baseUrl) throw badRequest('A Microsoft Azure connection needs the address of its resource')
 }
 
 // A header fetch refuses would fail every run of the connection, long after it was saved.
@@ -57,6 +61,13 @@ function assertSendableHeaders(keys: Record<string, string>): void {
     }
 }
 
+// New keys can be another Microsoft account: its rate, its conversations and its token state start over.
+function forgetMicrosoftConnection(id: string): void {
+    forgetMicrosoftTokenState(id)
+    forgetCopilotThrottle(id)
+    forgetCopilotSessions(id)
+}
+
 export async function createConnection(input: CreateConnectionInput, id = newId()): Promise<LoadedConnection> {
     const config = connectionConfigSchema.parse({
         name: input.name,
@@ -67,6 +78,7 @@ export async function createConnection(input: CreateConnectionInput, id = newId(
         contextWindow: input.contextWindow,
         vision: input.vision,
         wire: input.wire,
+        azure: input.azure,
         createdAt: nowIso(),
     })
     assertCustomHasBaseUrl(config)
@@ -113,6 +125,7 @@ export async function updateConnectionKeys(id: string, { set, remove }: UpdateCo
         forgetGrokModelsAttempt(id)
         forgetAgyAccount(id)
         forgetKimiAccount(id)
+        forgetMicrosoftConnection(id)
         await reloadConnection(id)
         return Object.keys(next).sort()
     })
@@ -152,6 +165,7 @@ export async function deleteConnection(id: string): Promise<void> {
     forgetGrokModelsAttempt(id)
     forgetAgyAccount(id)
     forgetKimiAccount(id)
+    forgetMicrosoftConnection(id)
 }
 
 // The keyless connection every box carries. Provisioned on boot rather than special-cased at read
