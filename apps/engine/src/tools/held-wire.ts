@@ -15,8 +15,10 @@ import { canonicalBridgeName } from './builtin/hitl.js'
 // A CLI names the engine's tools after the bridge that serves them (`mcp__rerun__tool_call`): a call
 // is read under its bare name, and renamed with the prefix it came with.
 
-// The tools one call tool runs.
-export type HeldWire = { callTool: string; names: readonly string[] }
+// The tools one call tool runs. `listed`: tools of the list it also runs on the bridge of a CLI, which
+// may not show them to its model (RER-1496). Their calls are renamed on the way in only: the model
+// called them directly too, and a conversation keeps each call the way it was made.
+export type HeldWire = { callTool: string; names: readonly string[]; listed?: readonly string[] }
 
 type StreamPart = { type: string; id?: string; toolCallId?: string; toolName?: string; input?: string }
 
@@ -47,7 +49,7 @@ export function parsedInput(input: string | undefined): unknown {
 }
 
 export function heldCallMiddleware(wires: HeldWire[]): LanguageModelMiddleware {
-    const heldBy: Record<string, Record<string, true>> = Object.fromEntries(wires.map(wire => [wire.callTool, Object.fromEntries(wire.names.map(name => [name, true as const]))]))
+    const heldBy: Record<string, Record<string, true>> = Object.fromEntries(wires.map(wire => [wire.callTool, Object.fromEntries([...wire.names, ...(wire.listed ?? [])].map(name => [name, true as const]))]))
     const callToolBy: Record<string, string> = Object.fromEntries(wires.flatMap(wire => wire.names.map(name => [name, wire.callTool])))
     const callToolOf = (toolName: string): string | undefined => (Object.hasOwn(callToolBy, toolName) ? callToolBy[toolName] : undefined)
     const heldOf = (toolName: string | undefined): Record<string, true> | undefined => (toolName !== undefined && Object.hasOwn(heldBy, toolName) ? heldBy[toolName] : undefined)

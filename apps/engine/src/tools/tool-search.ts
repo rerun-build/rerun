@@ -131,9 +131,23 @@ function mcpServersLine(mcp: McpReach): string {
         : ` Your MCP servers (${listed}) are not searched here: their tools are already in your tool list, named <server>_<tool>, and are called directly.`
 }
 
-export function heldGroup(name: string, description: string, tools: ToolSet): HeldGroup {
-    return { name, description, tools: Object.entries(tools).map(([toolName, t]) => ({ name: toolName, description: t.description ?? '', inputSchema: asSchema(t.inputSchema).jsonSchema })) }
+export function heldToolOf(name: string, t: Tool): HeldTool {
+    return { name, description: t.description ?? '', inputSchema: asSchema(t.inputSchema).jsonSchema }
 }
+
+export function heldGroup(name: string, description: string, tools: ToolSet): HeldGroup {
+    return { name, description, tools: Object.entries(tools).map(([toolName, t]) => heldToolOf(toolName, t)) }
+}
+
+// A tool of the run's list asked for by its name, on the bridge of a CLI. The CLI may leave it out of
+// the list it shows its model: Antigravity drops the heaviest tools of a long list (RER-1496).
+export type ListedToolLookup = (name: string) => HeldTool | undefined
+
+const listedNote = (found: HeldTool[]) =>
+    `${found.map(listed => listed.name).join(', ')} ${found.length === 1 ? 'is' : 'are'} in your tool list. If your list does not show ${found.length === 1 ? 'it' : 'them'}, run ${found.length === 1 ? 'it' : 'them'} with ${TOOL_CALL_TOOL}, by ${found.length === 1 ? 'this name' : 'these names'}.`
+
+// The rest of the answer stays: a tool of the list found leaves the other words of the query asked.
+const withListed = (found: HeldTool[], note: string): string => (found.length > 0 ? `${listedNote(found)} ${note.trim()}` : note)
 
 // A model that knows the name of a tool held back sometimes calls it before reading its schema. The
 // tool then checks its arguments itself, and a refusal carries the schema the model did not have:
@@ -164,8 +178,8 @@ export function heldToolsOf(groups: HeldGroup[]): HeldTool[] {
     return groups.flatMap(group => group.tools)
 }
 
-export function toolWire(groups: HeldGroup[]): HeldWire {
-    return { callTool: TOOL_CALL_TOOL, names: heldToolsOf(groups).map(held => held.name) }
+export function toolWire(groups: HeldGroup[], listed?: readonly string[]): HeldWire {
+    return { callTool: TOOL_CALL_TOOL, names: heldToolsOf(groups).map(held => held.name), ...(listed?.length ? { listed } : {}) }
 }
 
 function groupNamed(groups: HeldGroup[], name: string): HeldGroup | undefined {
@@ -183,7 +197,7 @@ export function toolsOnDemandNote(groups: HeldGroup[]): string {
     return `Some of your tools are not in your tool list, to keep it short. They work in this run exactly like the ones in the list, and an instruction that names one of them means it. To use one, call ${TOOL_SEARCH_TOOL} with its name, or several names at once, to get its input schema, then run it with ${TOOL_CALL_TOOL}. Never tell the user you cannot do what one of them does, and never use another tool in its place. A schema you already got in this conversation still holds: search again only for a tool whose schema is no longer in it.\n\n${lines.join('\n')}`
 }
 
-export function toolSearchTool(groups: HeldGroup[], log?: HeldLog, mcp: McpReach = NO_MCP): ToolSet {
+export function toolSearchTool(groups: HeldGroup[], log?: HeldLog, mcp: McpReach = NO_MCP, listed?: ListedToolLookup): ToolSet {
     const all = heldToolsOf(groups)
     return {
         [TOOL_SEARCH_TOOL]: tool({
@@ -194,7 +208,7 @@ export function toolSearchTool(groups: HeldGroup[], log?: HeldLog, mcp: McpReach
                 limit: z.number().int().min(1).max(SEARCH_MAX_LIMIT).optional().describe(`How many tools to return at most, ${SEARCH_DEFAULT_LIMIT} by default.`),
             }),
             execute: async ({ query, group, limit }) => {
-                const { answer, mcpTools } = searchAnswer(groups, all, mcp, { query, group, limit })
+                const { answer, mcpTools } = searchAnswer(groups, all, mcp, { query, group, limit }, listed)
                 const pointed = mcpTools ? { mcpTools: mcpTools.slice(0, MCP_NAMES_SHOWN).map(ref => ref.name), mcpToolsTotal: mcpTools.length } : {}
                 log?.logger.info({ agent: log.agent, query: query?.trim() || undefined, group: group?.trim() || undefined, found: answer.tools?.map(found => found.name) ?? [], total: answer.total ?? 0, ...pointed }, 'held tool search')
                 return answer
@@ -206,7 +220,7 @@ export function toolSearchTool(groups: HeldGroup[], log?: HeldLog, mcp: McpReach
 type SearchAnswer = { tools?: { name: string; description: string; inputSchema: unknown }[]; total?: number; groups?: unknown[]; note?: string }
 
 // `mcpTools`, for the journal: the MCP tools the answer pointed to.
-function searchAnswer(groups: HeldGroup[], all: HeldTool[], mcp: McpReach, { query, group, limit }: { query?: string; group?: string; limit?: number }): { answer: SearchAnswer; mcpTools?: McpToolRef[] } {
+function searchAnswer(groups: HeldGroup[], all: HeldTool[], mcp: McpReach, { query, group, limit }: { query?: string; group?: string; limit?: number }, listed?: ListedToolLookup): { answer: SearchAnswer; mcpTools?: McpToolRef[] } {
     const scoped = group?.trim() ? groupNamed(groups, group) : undefined
     if (group?.trim() && !scoped) {
         const server = mcpServerNamed(mcp, group, { orItsStart: true })
@@ -226,16 +240,23 @@ function searchAnswer(groups: HeldGroup[], all: HeldTool[], mcp: McpReach, { que
     let mcpNamed: McpToolRef[] = []
     let alsoMcp = ''
     let rankedQuery = query ?? ''
+    let listedFound: HeldTool[] = []
     if (!whole && !scoped && query?.trim()) {
         const server = mcpServerNamed(mcp, query)
         if (server) return mcpServerAnswer(mcp, server)
-        const pieces = queryPiecesOf(query)
+        const allPieces = queryPiecesOf(query)
+        const listedOf = (piece: string) => listed?.(canonicalBridgeName(piece))
+        listedFound = [...new Map(allPieces.flatMap(piece => listedOf(piece) ?? []).map(found => [found.name, found])).values()]
+        const pieces = allPieces.filter(piece => !listedOf(piece))
+        if (listedFound.length > 0 && pieces.length === 0) return { answer: { tools: listedFound, note: listedNote(listedFound) } }
         const heldNames = new Set(all.map(held => held.name.toLowerCase()))
         const namedBy = pieces.map(piece => mcpToolsNamed(mcp, piece))
         mcpNamed = [...new Set(namedBy.flat())]
         // Only MCP tools named: ranked against the tools held back, their words would match unrelated ones.
         // A query with one word more ("search docs" beside a server's `search`) is still ranked.
-        if (mcpNamed.length > 0 && pieces.every((piece, i) => namedBy[i]!.length > 0 && !heldNames.has(piece.toLowerCase()))) return { answer: { tools: [], note: mcpToolsNote(mcpNamed, mcp) }, mcpTools: mcpNamed }
+        if (mcpNamed.length > 0 && pieces.every((piece, i) => namedBy[i]!.length > 0 && !heldNames.has(piece.toLowerCase()))) {
+            return { answer: { tools: listedFound, note: withListed(listedFound, mcpToolsNote(mcpNamed, mcp)) }, mcpTools: mcpNamed }
+        }
         if (mcpNamed.length > 0) alsoMcp = ` ${mcpToolsNote(mcpNamed, mcp)}`
         // The engine cannot list the tools a CLI holds back: any word that is not a tool held here
         // (`search_orders`, "gmail fetch emails") may be one of theirs, which ranking never finds.
@@ -245,15 +266,19 @@ function searchAnswer(groups: HeldGroup[], all: HeldTool[], mcp: McpReach, { que
     }
     const mcpTools = mcpNamed.length > 0 ? mcpNamed : undefined
     const ranked = whole ? { matches: whole.tools, total: whole.tools.length } : rankTools(scoped?.tools ?? all, rankedQuery, SEARCH_MAX_LIMIT)
-    if (ranked.matches.length === 0) return { answer: { tools: [], note: `No tool matches these words. Your groups and their tools: ${groupsLine(scoped ? [scoped] : groups)}.${alsoMcp || mcpServersLine(mcp)}` }, mcpTools }
+    const alsoListed = listedFound.length > 0 ? ` ${listedNote(listedFound)}` : ''
+    if (ranked.matches.length === 0) {
+        const nothing = `No tool matches these words. Your groups and their tools: ${groupsLine(scoped ? [scoped] : groups)}.${alsoMcp || mcpServersLine(mcp)}`
+        return { answer: { tools: listedFound, note: withListed(listedFound, nothing) }, mcpTools }
+    }
     const shown = ranked.matches.slice(0, limit ?? SEARCH_DEFAULT_LIMIT)
     // Named, so a tool the limit cut is not taken for one that does not exist.
     const cut = ranked.matches.slice(shown.length).map(match => match.name)
-    const note = (cut.length > 0 ? `Also match, not shown: ${cut.join(', ')}. Call ${TOOL_SEARCH_TOOL} with their exact names to get them.` : '') + alsoMcp
+    const note = (cut.length > 0 ? `Also match, not shown: ${cut.join(', ')}. Call ${TOOL_SEARCH_TOOL} with their exact names to get them.` : '') + alsoMcp + alsoListed
     return {
         answer: {
-            tools: shown.map(match => ({ name: match.name, description: match.description, inputSchema: match.inputSchema })),
-            total: ranked.total,
+            tools: [...listedFound, ...shown.map(match => ({ name: match.name, description: match.description, inputSchema: match.inputSchema }))],
+            total: ranked.total + listedFound.length,
             ...(note ? { note: note.trim() } : {}),
         },
         mcpTools,

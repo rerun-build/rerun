@@ -229,7 +229,7 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
     // The request the previous run last sent, as this run sends its own: a summary taken before the turn
     // is asked at the end of it, and the provider reads the conversation back from its cache.
     // The calls of a held tool go out under the name of the tool that runs them: the rebuilt request too.
-    const wires = [...(heldBackMcp ? [mcpWire(heldBackMcp)] : []), ...(heldBackTools ? [toolWire(heldBackTools)] : [])]
+    const wires = [...(heldBackMcp ? [mcpWire(heldBackMcp)] : []), ...(heldBackTools ? [toolWire(heldBackTools, built.listedOnBridge)] : [])]
     const heldCalls = wires.length > 0 ? heldCallMiddleware(wires) : null
     const cacheKey = stateInSystem ? unattendedCacheKey(agent.id, sentSystem.stable, sentNames ?? Object.keys(tools)) : undefined
     const lastCall = (): LastCall => {

@@ -119,3 +119,23 @@ describe('heldCallMiddleware over two call tools', () => {
         ])
     })
 })
+
+// A CLI may leave a tool of the list out of the one its model sees, which then runs it through the call
+// tool (RER-1496): a card has to reach the run under its own name, or nobody sees it.
+describe('heldCallMiddleware with the tools of the list a CLI runs through its call tool', () => {
+    const bridged = wireOf(heldCallMiddleware([{ callTool: 'tool_call', names: ['trigger_create'], listed: ['ask_user'] }]))
+
+    it('renames the call and its result, whatever name the CLI gave the tool', async () => {
+        const parts = [call('mcp__rerun__tool_call', { tool: 'mcp_rerun_ask_user', arguments: { question: 'Which one?' } }), { type: 'tool-result', toolCallId: 'c1', toolName: 'mcp__rerun__tool_call', result: { status: 'delivered' } }]
+        expect(await bridged.received(parts)).toEqual([
+            { type: 'tool-call', toolCallId: 'c1', toolName: 'mcp__rerun__ask_user', input: '{"question":"Which one?"}' },
+            { type: 'tool-result', toolCallId: 'c1', toolName: 'mcp__rerun__ask_user', result: { status: 'delivered' } },
+        ])
+    })
+
+    it('leaves a call the model made directly as it was in the conversation it is shown', async () => {
+        const output = { type: 'json', value: { status: 'delivered' } }
+        const direct = [{ role: 'assistant', content: [{ type: 'tool-call', toolCallId: 'c1', toolName: 'mcp__rerun__ask_user', input: { question: 'Which one?' } }] }, { role: 'tool', content: [{ type: 'tool-result', toolCallId: 'c1', toolName: 'mcp__rerun__ask_user', output }] }]
+        expect(await bridged.sent(direct)).toEqual(direct)
+    })
+})

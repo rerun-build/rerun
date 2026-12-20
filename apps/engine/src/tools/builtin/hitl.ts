@@ -17,8 +17,9 @@ export const HITL_TOOL_SET = new Set<string>(HITL_TOOL_NAMES)
 
 // Both CLI providers surface Rerun's builtin tools through the bridged `rerun` MCP server, which
 // namespaces them. Claude Code always prefixes `mcp__`; Codex only does when `prefix_mcp_tool_names`
-// is on, so accept the bare form too.
-const BRIDGE_PREFIX = /^(?:mcp__)?rerun__/
+// is on, so accept the bare form too. Antigravity shows them as `mcp_rerun_<tool>`, a name its model
+// hands back as it is when it names one in an argument (`tool_call`'s `tool`).
+const BRIDGE_PREFIX = /^(?:(?:mcp__)?rerun__|mcp_rerun_)/
 
 export function canonicalBridgeName(name: string | undefined): string {
     return name?.replace(BRIDGE_PREFIX, '') ?? ''

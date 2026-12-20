@@ -372,7 +372,8 @@ describe('buildTools', () => {
                 expect(await call({ tool: 'mcp__rerun__schedule_list', arguments: {} })).toEqual(await runTool(tools.schedule_list, {}, { toolCallId: 'c', messages: [] }))
                 expect(await call({ tool: 'schedule_get', arguments: { name: 12 } })).toMatchObject({ error: expect.stringContaining('These arguments do not fit schedule_get'), inputSchema: { type: 'object' } })
                 expect((await call({ tool: 'schedule_explode' })).error).toContain('None of your tools is named "schedule_explode"')
-                expect((await call({ tool: 'fs_read', arguments: { path: 'a' } })).error).toContain('"fs_read" is in your tool list')
+                // A tool of the list runs too: the CLI may not show it to its model (RER-1496).
+                await expect(call({ tool: 'fs_read', arguments: { path: 'a' } })).rejects.toThrow('ENOENT')
             }
         })
 
@@ -543,5 +544,48 @@ describe('buildTools', () => {
             await close()
             expect(state.dbClosed).toEqual(['reg-agent'])
         }
+    })
+})
+
+// Antigravity drops the heaviest tools of a long list without a word, call_agent with a long roster first:
+// the model never sees them, and the engine took them for listed (RER-1496).
+describe('a tool a CLI left out of the list it shows its model', () => {
+    const build = async (provider: string) => {
+        const built = await buildTools(ctxWith({}, { provider, callTargets: [{ id: 'peer', name: 'Peer' }] }))
+        await built.close()
+        return built.tools
+    }
+    const call = async (provider: string, tool: string) => JSON.stringify(await runTool((await build(provider))[TOOL_CALL_TOOL], { tool, arguments: { agent: 'nobody', message: 'hi' } }))
+
+    it('runs through tool_call on the bridge, under the name the CLI gives it too', async () => {
+        for (const name of ['call_agent', 'mcp__rerun__call_agent', 'mcp_rerun_call_agent']) expect(await call('antigravity', name), name).toContain('Coworker \\"nobody\\" was not found')
+    })
+
+    it('runs nothing with arguments it does not take, and hands back its input schema', async () => {
+        const refused = await runTool((await build('antigravity'))[TOOL_CALL_TOOL], { tool: 'call_agent', arguments: { agent: 'Peer' } })
+        expect(refused).toMatchObject({ error: expect.stringContaining('These arguments do not fit call_agent'), inputSchema: { required: ['agent', 'message'] } })
+    })
+
+    it('is found by its name through tool_search on the bridge', async () => {
+        const found = await runTool((await build('antigravity'))[TOOL_SEARCH_TOOL], { query: 'mcp_rerun_call_agent' })
+        expect(found.tools?.map((t: { name: string }) => t.name)).toEqual(['call_agent'])
+        expect(found.tools?.[0]?.inputSchema).toMatchObject({ required: ['agent', 'message'] })
+    })
+
+    it('is named to the wire of the bridge, which renames its calls, and only there', async () => {
+        const listedOn = async (provider: string) => {
+            const built = await buildTools(ctxWith({}, { provider, callTargets: [{ id: 'peer', name: 'Peer' }] }))
+            await built.close()
+            return built.listedOnBridge
+        }
+        const onBridge = await listedOn('antigravity')
+        expect(onBridge).toContain('call_agent')
+        expect(onBridge).not.toContain(TOOL_CALL_TOOL)
+        expect(onBridge).not.toContain(TOOL_SEARCH_TOOL)
+        expect(await listedOn('rerun')).toBeUndefined()
+    })
+
+    it('is still pointed back to the list in Rerun\'s own loop, where the list is the one the model gets', async () => {
+        expect(await call('rerun', 'call_agent')).toContain('is in your tool list: call it directly')
     })
 })

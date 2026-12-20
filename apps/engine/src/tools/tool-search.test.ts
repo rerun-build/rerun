@@ -2,7 +2,7 @@ import { createOpenAI } from '@ai-sdk/openai'
 import { asSchema, generateText, tool } from 'ai'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { TOOL_CALL_TOOL, TOOL_SEARCH_TOOL, type McpReach, bridgedToolCallTool, checkingItsArguments, heldGroup, heldToolsOf, toolCallTool, toolSearchTool, toolWire, toolsOnDemandNote } from './tool-search.js'
+import { TOOL_CALL_TOOL, TOOL_SEARCH_TOOL, type McpReach, bridgedToolCallTool, checkingItsArguments, heldGroup, heldToolOf, heldToolsOf, toolCallTool, toolSearchTool, toolWire, toolsOnDemandNote } from './tool-search.js'
 
 const built = (description: string, shape: Record<string, z.ZodType> = {}) => tool({ description, inputSchema: z.object(shape), execute: async () => 'ok' })
 const groups = [
@@ -89,6 +89,45 @@ describe('tool_search', () => {
         expect(found.tools.map((t: { name: string }) => t.name)).toEqual(['trigger_create', 'trigger_delete'])
         expect(found.note).toContain('trigger_rotate_token')
         expect((await search({ query: 'schedule' })).tools.map((t: { name: string }) => t.name)).toEqual(['schedule_create', 'schedule_list'])
+    })
+
+    // A CLI may leave a tool of the list out of the one its model sees (RER-1496).
+    describe('on the bridge of a CLI', () => {
+        const listed = { call_agent: built('Send a message to another coworker.', { agent: z.string(), message: z.string() }) }
+        const bridgedSearch = (input: Record<string, unknown>, mcp?: McpReach) =>
+            toolSearchTool(groups, undefined, mcp, name => (name in listed ? heldToolOf(name, listed[name as keyof typeof listed]) : undefined))[TOOL_SEARCH_TOOL].execute!(input, { toolCallId: 'c', messages: [] }) as Promise<{ tools: { name: string; inputSchema: unknown }[]; note?: string }>
+
+        it('gives the schema of a tool of the list asked for by its name, under the name the CLI gives it too', async () => {
+            for (const query of ['call_agent', 'mcp_rerun_call_agent', 'mcp__rerun__call_agent']) {
+                const found = await bridgedSearch({ query })
+                expect(found.tools.map((t: { name: string }) => t.name), query).toEqual(['call_agent'])
+                expect(found.tools[0].inputSchema).toMatchObject({ required: ['agent', 'message'] })
+                expect(found.note).toContain(`run it with ${TOOL_CALL_TOOL}`)
+            }
+        })
+
+        it('gives it beside the tools held back asked for in the same search', async () => {
+            const found = await bridgedSearch({ query: 'call_agent trigger_create' })
+            expect(found.tools.map((t: { name: string }) => t.name)).toEqual(['call_agent', 'trigger_create'])
+        })
+
+        it('keeps the rest of the answer when the query also names what it cannot find', async () => {
+            const found = await bridgedSearch({ query: 'call_agent xylophone' })
+            expect(found.tools.map((t: { name: string }) => t.name)).toEqual(['call_agent'])
+            expect(found.note).toContain('No tool matches these words')
+        })
+
+        it('keeps the tool of the list beside the MCP tools the query names', async () => {
+            const mcp: McpReach = { tools: [{ name: 'gmail_send_email', server: 'gmail', tool: 'send_email' }], held: true }
+            const found = await bridgedSearch({ query: 'call_agent gmail_send_email' }, mcp)
+            expect(found.tools.map((t: { name: string }) => t.name)).toEqual(['call_agent'])
+            expect(found.note).toContain(`run it with ${TOOL_CALL_TOOL}`)
+            expect(found.note).toContain('gmail_send_email')
+        })
+
+        it('ranks no tool of the list by the words of a query', async () => {
+            expect((await bridgedSearch({ query: 'message another coworker' })).tools.map((t: { name: string }) => t.name)).not.toContain('call_agent')
+        })
     })
 })
 

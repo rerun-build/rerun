@@ -712,6 +712,11 @@ closed after 5 minutes without a session.
   `mcp_rerun_<tool>`), and the coworker's servers go through the engine's relays, reached through
   Antigravity's `call_mcp_tool`. Every MCP call it asks permission for is approved, and `read_file` for
   a coworker that has the shell; nothing else.
+- Antigravity counts Rerun's tools in a budget it shares with its other customizations, and past it
+  leaves the heaviest ones out of the list its model sees, without a word (1.5.32: `call_agent` with a
+  long roster, `computer`, `table_view_save` on a coworker with many MCP servers). In a run that holds
+  tools back (most do), such a tool stays reachable: `tool_search` gives its schema by its name and
+  `tool_call` runs it, and the prompt says so.
 - Antigravity cuts a tool call at 180 s: a Rerun tool still running at 165 s answers with an id and goes
   on, and `tool_result_wait` waits for its result. A result past 10 KiB would be set aside where the
   model cannot read it: Rerun's are cut below 9,000 bytes and saved whole, read on with

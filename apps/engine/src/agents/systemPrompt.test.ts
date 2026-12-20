@@ -375,6 +375,15 @@ describe('buildSystemPrompt provider notes', () => {
         expect(prompt).toContain('mcp__rerun__ask_user')
     })
 
+    // RER-1496: Antigravity drops the heaviest tools of a long list, and the model said it had none.
+    it('tells an Antigravity model that a Rerun tool missing from its list still runs through tool_search and tool_call', async () => {
+        const heldBack = Promise.resolve({ tools: [{ name: 'trigger', description: 'Webhooks.', tools: [{ name: 'trigger_create', description: 'Create.', inputSchema: {} }] }] })
+        const note = 'A Rerun tool these instructions name still works when your list does not show it'
+        expect(await buildSystemPrompt(agent, { source: 'chat' }, 'antigravity', undefined, heldBack)).toContain(note)
+        expect(await buildSystemPrompt(agent, { source: 'chat' }, 'antigravity')).not.toContain(note)
+        expect(await buildSystemPrompt(agent, { source: 'chat' }, 'claude', undefined, heldBack)).not.toContain(note)
+    })
+
     it('tells Claude that the [Tool call: ...] lines of its history are a record, never a way to call a tool', async () => {
         expect(await buildSystemPrompt(agent, { source: 'chat' }, 'claude')).toContain('lines like [Tool call: name({...})]')
         expect(await buildSystemPrompt(agent, { source: 'chat' }, 'codex')).not.toContain('[Tool call:')

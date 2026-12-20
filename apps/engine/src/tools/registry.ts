@@ -45,7 +45,7 @@ import { guardText, type UntrustedGuard } from '../security/guard.js'
 import { untrustedSourceOf } from '../security/tool-sources.js'
 import { MCP_CALL_TOOL, MCP_SEARCH_TOOL, mcpSearchTool, mcpToolCatalog, mcpToolsAreDeferred, type McpCatalogEntry } from './mcp-search.js'
 import { mcpCallTool } from './mcp-wire.js'
-import { MAX_SENT_TOOLS, NO_MCP, TOOL_CALL_TOOL, TOOL_SEARCH_TOOL, bridgedToolCallTool, checkingItsArguments, heldGroup, heldToolsOf, toolCallTool, toolSearchTool, type HeldGroup, type McpReach } from './tool-search.js'
+import { MAX_SENT_TOOLS, NO_MCP, TOOL_CALL_TOOL, TOOL_SEARCH_TOOL, bridgedToolCallTool, checkingItsArguments, heldGroup, heldToolOf, heldToolsOf, toolCallTool, toolSearchTool, type HeldGroup, type McpReach } from './tool-search.js'
 import { onDemandFamilyNote, switchedOffFamilies, type CapabilityKey } from './catalog.js'
 import { productText } from '../brand/brand.js'
 import { CLI_PROVIDERS } from '../agents/providers.js'
@@ -145,7 +145,7 @@ const FOREMAN_ENGINE_GROUPS: Readonly<Record<string, { description: string; name
 
 // `heldBackMcp` lists the MCP tools the model is not sent, when the agent's set is too heavy to be,
 // and `heldBackTools` its own tools of the families that are reached on demand.
-export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; heldBackMcp?: McpCatalogEntry[]; heldBackTools?: HeldGroup[]; close: () => Promise<void> }> {
+export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; heldBackMcp?: McpCatalogEntry[]; heldBackTools?: HeldGroup[]; listedOnBridge?: string[]; close: () => Promise<void> }> {
     // Capped like any run: what a result leaves out is kept in its own workspace and read back from there.
     if (ctx.readOnly) return { tools: ctx.agent.config.kind === 'foreman' ? capToolSet(checkinTools(ctx), ctx.agent.id, { sourceOf: untrustedSourceOf(), guard: guardText({ caller: ctx.agent, signal: ctx.abortSignal }) }) : {}, close: async () => closeAgentDb(ctx.agent.id) }
     const config = runToolsConfig(ctx.agent.config)
@@ -280,7 +280,12 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     const inList = (name: string): boolean => Object.hasOwn(tools, name) && !heldNames.has(name) && !heldMcpNames.has(name)
     const offFamilyOf = new Map(switchedOffFamilies(config, { heldSelfImprovement: ctx.calledBy?.heldSelfImprovement === true }).flatMap(({ name: family, tools: names }) => names.map(name => [name, family] as const)))
     const switchedOff = (name: string): string | null => offFamilyOf.get(name) ?? null
-    if (heldOwn > 0) Object.assign(tools, toolSearchTool(heldBackTools, heldLog, mcpReach), bridged ? {} : toolCallTool(inList, mcpReach, switchedOff, heldLog))
+    // A CLI may leave a tool of the list out of the one its model sees (RER-1496): on the bridge, the
+    // search finds it by its name and the call tool runs it.
+    const runsListed = (name: string): boolean => inList(name) && !ROUTING_TOOL_NAMES.has(name)
+    const listedTool = bridged ? (name: string) => (runsListed(name) ? heldToolOf(name, tools[name]!) : undefined) : undefined
+    const listedOnBridge = heldOwn > 0 && bridged ? Object.keys(tools).filter(runsListed) : undefined
+    if (heldOwn > 0) Object.assign(tools, toolSearchTool(heldBackTools, heldLog, mcpReach, listedTool), bridged ? {} : toolCallTool(inList, mcpReach, switchedOff, heldLog))
 
     const sent = Object.keys(tools).length - heldOwn - (heldBackMcp?.length ?? 0)
     if (!bridged && sent > MAX_SENT_TOOLS) ctx.logger.warn({ agent: ctx.agent.id, sent }, 'more tools sent than a chat completions provider takes')
@@ -289,12 +294,18 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     // A CLI runs a tool held back through its bridge, where the call tool runs it itself: the tool it
     // runs is cut already, so the call tool is left uncut, or a long result would be cut twice and lose
     // the path of the whole one.
-    if (heldOwn > 0 && bridged) Object.assign(capped, bridgedToolCallTool(name => (heldNames.has(name) ? capped[name] : undefined), inList, switchedOff, heldLog, mcpReach))
+    const bridgedTool = (name: string): Tool | undefined => {
+        if (heldNames.has(name)) return capped[name]
+        if (!runsListed(name)) return undefined
+        return isHitlToolName(name) ? capped[name] : checkingItsArguments(name, capped[name]!, heldLog)
+    }
+    if (heldOwn > 0 && bridged) Object.assign(capped, bridgedToolCallTool(bridgedTool, inList, switchedOff, heldLog, mcpReach))
 
     return {
         tools: bridged ? capped : withoutSchemaUri(capped),
         heldBackMcp,
         ...(heldOwn > 0 ? { heldBackTools } : {}),
+        ...(listedOnBridge ? { listedOnBridge } : {}),
         // The shared database is one handle for the whole process, so it is deliberately left
         // open: closing it here would break a run another agent still has in flight.
         close: async () => {
