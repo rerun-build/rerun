@@ -8,6 +8,15 @@ export const PEAK_COUNT = 48
 
 export const MAX_RECORDING_MS = 5 * 60 * 1000
 
+// The last stretch of a recording counts down, so the cap never comes as a surprise.
+export const RECORDING_WARNING_MS = 30 * 1000
+
+/** What is left before the cap once the countdown has begun, null before it. */
+export function recordingCountdownMs(durationMs: number): number | null {
+    const left = MAX_RECORDING_MS - durationMs
+    return left <= RECORDING_WARNING_MS ? Math.max(0, left) : null
+}
+
 const MAX_LEVEL = 35 // 'z', the last base36 digit
 
 function clamp01(value: number): number {

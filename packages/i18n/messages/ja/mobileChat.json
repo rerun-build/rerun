@@ -381,6 +381,7 @@
         "pause": "一時停止",
         "play": "ボイスメッセージを再生",
         "recording": "録音中",
+        "recordingStopped": "録音を停止しました",
         "seek": "シーク",
         "sendFailed": "録音を送信できませんでした。",
         "sending": "録音を送信しています",

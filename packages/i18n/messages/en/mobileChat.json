@@ -381,6 +381,7 @@
         "pause": "Pause",
         "play": "Play voice message",
         "recording": "Recording",
+        "recordingStopped": "Recording stopped",
         "seek": "Seek",
         "sendFailed": "Could not send that recording.",
         "sending": "Sending the recording",

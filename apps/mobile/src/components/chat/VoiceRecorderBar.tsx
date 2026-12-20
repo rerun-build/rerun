@@ -1,3 +1,4 @@
+import { recordingCountdownMs } from '@rerun/contracts'
 import { formatClock } from '@rerun/i18n/format'
 import { useEffect, useState } from 'react'
 import { View } from 'react-native'
@@ -63,14 +64,18 @@ export function VoiceRecorderBar({ status, error, getLiveState }: VoiceRecorderB
         )
     }
 
+    // The last stretch counts down to the cap, where the recording stops and waits for a tap (RER-1485).
+    const countdownMs = status === 'recording' ? recordingCountdownMs(durationMs) : null
+    const clockMs = status === 'held' ? getLiveState().durationMs : durationMs
+
     return (
         <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-            <LiveWaveform processing={status === 'processing'} getLevel={() => getLiveState().level} color={theme.foreground} />
-            {status === 'recording' && (
+            <LiveWaveform processing={status === 'processing'} held={status === 'held'} getLevel={() => getLiveState().level} color={theme.foreground} />
+            {(status === 'recording' || status === 'held') && (
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                    <RecordingDot />
-                    <AppText variant="caption" style={{ fontFamily: fonts.mono, color: theme.mutedForeground, fontVariant: ['tabular-nums'] }}>
-                        {formatClock(durationMs)}
+                    {status === 'recording' && <RecordingDot />}
+                    <AppText testID="voice-clock" variant="caption" style={{ fontFamily: fonts.mono, color: countdownMs === null ? theme.mutedForeground : theme.warning, fontVariant: ['tabular-nums'] }}>
+                        {formatClock(countdownMs ?? clockMs)}
                     </AppText>
                 </View>
             )}

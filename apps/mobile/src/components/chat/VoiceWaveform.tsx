@@ -55,6 +55,8 @@ function processingFrame(last: number[], count: number, time: number, transition
 
 type LiveWaveformProps = {
     processing: boolean
+    // Stopped at the length cap and waiting for a tap: the last frame stays still.
+    held?: boolean
     // Read on every frame rather than pushed down as props, so the composer around it does not re-render.
     getLevel: () => number
     color: string
@@ -62,7 +64,7 @@ type LiveWaveformProps = {
 }
 
 /** The waveform of a recording in progress, then of the recording on its way out. */
-export function LiveWaveform({ processing, getLevel, color, height = 48 }: LiveWaveformProps) {
+export function LiveWaveform({ processing, held = false, getLevel, color, height = 48 }: LiveWaveformProps) {
     const t = useTranslations('mobileChat.voice')
     const [width, setWidth] = useState(0)
     const [bars, setBars] = useState<number[]>([])
@@ -75,7 +77,7 @@ export function LiveWaveform({ processing, getLevel, color, height = 48 }: LiveW
     })
 
     useEffect(() => {
-        if (count === 0) return
+        if (count === 0 || held) return
         let time = 0
         let transition = 0
         const timer = setInterval(() => {
@@ -92,10 +94,10 @@ export function LiveWaveform({ processing, getLevel, color, height = 48 }: LiveW
             })
         }, FRAME_MS)
         return () => clearInterval(timer)
-    }, [processing, count])
+    }, [processing, held, count])
 
     return (
-        <View accessibilityLabel={processing ? t('sending') : t('recording')} onLayout={event => setWidth(event.nativeEvent.layout.width)} style={{ flex: 1, height, flexDirection: 'row', alignItems: 'center', gap: BAR_GAP }}>
+        <View accessible accessibilityRole="image" accessibilityLabel={processing ? t('sending') : held ? t('recordingStopped') : t('recording')} onLayout={event => setWidth(event.nativeEvent.layout.width)} style={{ flex: 1, height, flexDirection: 'row', alignItems: 'center', gap: BAR_GAP }}>
             {bars.slice(0, count).map((value, i) => (
                 <View key={i} style={{ width: BAR_WIDTH, height: barHeightOf(value, height), borderRadius: BAR_RADIUS, backgroundColor: color, opacity: alphaOf(value) * edgeFade(i, count) }} />
             ))}

@@ -381,6 +381,7 @@
         "pause": "Pause",
         "play": "Écouter le message vocal",
         "recording": "Enregistrement",
+        "recordingStopped": "Enregistrement arrêté",
         "seek": "Se déplacer",
         "sendFailed": "Impossible d'envoyer cet enregistrement.",
         "sending": "Envoi de l'enregistrement",

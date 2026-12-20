@@ -381,6 +381,7 @@
         "pause": "暂停",
         "play": "播放语音消息",
         "recording": "录音中",
+        "recordingStopped": "录音已停止",
         "seek": "跳转",
         "sendFailed": "无法发送该录音。",
         "sending": "正在发送录音",

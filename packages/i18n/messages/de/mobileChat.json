@@ -381,6 +381,7 @@
         "pause": "Pause",
         "play": "Sprachnachricht abspielen",
         "recording": "Aufnahme",
+        "recordingStopped": "Aufnahme beendet",
         "seek": "Spulen",
         "sendFailed": "Diese Aufnahme konnte nicht gesendet werden.",
         "sending": "Aufnahme wird gesendet",

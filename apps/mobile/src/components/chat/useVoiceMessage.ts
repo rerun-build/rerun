@@ -4,7 +4,8 @@ import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { Platform } from 'react-native'
 
-export type VoiceMessageStatus = 'idle' | 'starting' | 'recording' | 'processing' | 'failed'
+// `held`: stopped at the length cap and kept, waiting for the person to send it or throw it away.
+export type VoiceMessageStatus = 'idle' | 'starting' | 'recording' | 'held' | 'processing' | 'failed'
 
 export type VoiceMessageError = 'silent' | 'sendFailed'
 
@@ -42,7 +43,9 @@ export function useVoiceMessage(sender: VoiceSender | undefined) {
     const liveRef = useRef<VoiceLiveState>({ level: 0, durationMs: 0 })
     const pendingRef = useRef<Recording | null>(null)
     const senderRef = useRef(sender)
-    const finishRef = useRef<() => void>(() => {})
+    const holdRef = useRef<() => void>(() => {})
+    // The recording the cap stopped, until a tap sends it or discards it.
+    const heldRef = useRef<Recording | null>(null)
     // Bumped by every start, stop and discard: an await that wakes up to a newer one gives up.
     const takeRef = useRef(0)
     const dictationRef = useRef<VoiceSender | undefined>(undefined)
@@ -89,6 +92,12 @@ export function useVoiceMessage(sender: VoiceSender | undefined) {
     // Entering 'processing' before awaiting the recorder keeps the composer from flashing back to its
     // text field for a frame between the last bar and the transcription.
     const finish = useCallback(async () => {
+        const held = heldRef.current
+        if (held) {
+            heldRef.current = null
+            await process(held)
+            return
+        }
         const take = ++takeRef.current
         setStatus('processing')
         const uri = await stopRecorder()
@@ -100,9 +109,23 @@ export function useVoiceMessage(sender: VoiceSender | undefined) {
         await process({ uri, durationMs: liveRef.current.durationMs, levels: levelsRef.current, sender: dictationRef.current })
     }, [stopRecorder, process])
 
+    // The cap stops the recorder but never sends: what was said leaves only when the person says so (RER-1485).
+    const hold = useCallback(async () => {
+        const take = ++takeRef.current
+        const uri = await stopRecorder()
+        if (take !== takeRef.current) return
+        if (!uri) {
+            setStatus('idle')
+            return
+        }
+        heldRef.current = { uri, durationMs: liveRef.current.durationMs, levels: levelsRef.current, sender: dictationRef.current }
+        liveRef.current = { level: 0, durationMs: liveRef.current.durationMs }
+        setStatus('held')
+    }, [stopRecorder])
+
     useEffect(() => {
         senderRef.current = sender
-        finishRef.current = () => void finish()
+        holdRef.current = () => void hold()
     })
 
     // A screen that goes dark sends the app to the background: Android silences its microphone and
@@ -123,7 +146,7 @@ export function useVoiceMessage(sender: VoiceSender | undefined) {
             liveRef.current = { level, durationMs: durationMillis }
             if (durationMillis >= MAX_RECORDING_MS) {
                 clearInterval(timer)
-                finishRef.current()
+                holdRef.current()
             }
         }, SAMPLE_MS)
         return () => clearInterval(timer)
@@ -131,6 +154,7 @@ export function useVoiceMessage(sender: VoiceSender | undefined) {
 
     const start = useCallback(async () => {
         const take = ++takeRef.current
+        heldRef.current = null
         dictationRef.current = senderRef.current && !senderRef.current.upload ? senderRef.current : undefined
         setStatus('starting')
         const { granted } = await requestRecordingPermissionsAsync()
@@ -162,6 +186,7 @@ export function useVoiceMessage(sender: VoiceSender | undefined) {
         takeRef.current++
         const wasRecording = status === 'recording'
         pendingRef.current = null
+        heldRef.current = null
         setError(null)
         setStatus('idle')
         if (wasRecording) await stopRecorder()

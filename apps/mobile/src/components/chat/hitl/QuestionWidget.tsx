@@ -182,7 +182,7 @@ export function QuestionWidget({ pending, onAnswer, onDismiss, upload, transcrib
     const actions = recording ? (
         <>
             <RoundButton symbol="x" label={t('question.discardRecording')} tone="plain" disabled={recorder.status === 'processing'} onPress={() => void recorder.discard()} />
-            {recorder.status === 'failed' ? <RoundButton symbol="rotate-cw" label={t('question.retryRecording')} tone="primary" onPress={recorder.retry} /> : <RoundButton symbol="check" label={t('question.useRecording')} tone="primary" busy={recorder.status !== 'recording'} onPress={() => void recorder.finish()} />}
+            {recorder.status === 'failed' ? <RoundButton symbol="rotate-cw" label={t('question.retryRecording')} tone="primary" onPress={recorder.retry} /> : <RoundButton symbol="check" label={t('question.useRecording')} tone="primary" busy={recorder.status === 'starting' || recorder.status === 'processing'} onPress={() => void recorder.finish()} />}
         </>
     ) : (
         <>

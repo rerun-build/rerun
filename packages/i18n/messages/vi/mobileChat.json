@@ -381,6 +381,7 @@
         "pause": "Tạm dừng",
         "play": "Phát tin nhắn thoại",
         "recording": "Đang ghi âm",
+        "recordingStopped": "Đã dừng ghi âm",
         "seek": "Tua",
         "sendFailed": "Không thể gửi bản ghi âm đó.",
         "sending": "Đang gửi bản ghi âm",

@@ -381,6 +381,7 @@
         "pause": "Pauzeren",
         "play": "Spraakbericht afspelen",
         "recording": "Opnemen",
+        "recordingStopped": "Opname gestopt",
         "seek": "Zoeken",
         "sendFailed": "Kon die opname niet versturen.",
         "sending": "Opname versturen",

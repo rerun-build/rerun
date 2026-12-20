@@ -381,6 +381,7 @@
         "pause": "Duraklat",
         "play": "Sesli mesajı oynat",
         "recording": "Kaydediliyor",
+        "recordingStopped": "Kayıt durduruldu",
         "seek": "Sar",
         "sendFailed": "Bu kayıt gönderilemedi.",
         "sending": "Kayıt gönderiliyor",

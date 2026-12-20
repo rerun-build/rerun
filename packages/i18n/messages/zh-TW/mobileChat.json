@@ -381,6 +381,7 @@
         "pause": "暫停",
         "play": "播放語音訊息",
         "recording": "錄音中",
+        "recordingStopped": "錄音已停止",
         "seek": "跳轉",
         "sendFailed": "無法傳送這段錄音。",
         "sending": "正在傳送錄音",

@@ -3,7 +3,19 @@ import { requestRecordingPermissionsAsync, setAudioModeAsync } from 'expo-audio'
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake'
 import { Platform } from 'react-native'
 
+import { MAX_RECORDING_MS } from '@rerun/contracts'
+
 import { useVoiceMessage, type VoiceSender } from './useVoiceMessage'
+
+// How long the recorder says it has been recording: the cap is read from it.
+let mockElapsedMs = 0
+const mockStop = jest.fn(async () => {})
+jest.mock('expo-audio', () => ({
+    RecordingPresets: { HIGH_QUALITY: {} },
+    requestRecordingPermissionsAsync: jest.fn(async () => ({ granted: true })),
+    setAudioModeAsync: jest.fn(async () => {}),
+    useAudioRecorder: () => ({ uri: 'file:///recording.m4a', record: jest.fn(), stop: mockStop, prepareToRecordAsync: jest.fn(async () => {}), getStatus: () => ({ metering: -20, durationMillis: mockElapsedMs }) }),
+}))
 
 jest.mock('expo-keep-awake', () => ({
     activateKeepAwakeAsync: jest.fn(async () => {}),
@@ -12,7 +24,10 @@ jest.mock('expo-keep-awake', () => ({
 
 const sender = { transcribe: jest.fn(async () => 'hello'), send: jest.fn(async () => {}) }
 
-beforeEach(() => jest.clearAllMocks())
+beforeEach(() => {
+    jest.clearAllMocks()
+    mockElapsedMs = 0
+})
 
 async function recording() {
     const hook = await renderHook(() => useVoiceMessage(sender))
@@ -85,5 +100,69 @@ describe('a dictation', () => {
         expect(dictation.send).toHaveBeenCalledWith('how far along?')
         expect(message.upload).not.toHaveBeenCalled()
         expect(message.send).not.toHaveBeenCalled()
+    })
+})
+
+describe('a recording that reaches the length cap (RER-1485)', () => {
+    beforeEach(() => jest.useFakeTimers())
+    afterEach(() => jest.useRealTimers())
+
+    const message = () => ({ upload: jest.fn(async () => 'chat/voice.m4a'), transcribe: jest.fn(async () => 'a long story'), send: jest.fn(async () => {}) })
+
+    async function toTheCap(current: VoiceSender) {
+        const hook = await renderHook(() => useVoiceMessage(current))
+        await act(async () => {
+            await hook.result.current.start()
+        })
+        mockElapsedMs = MAX_RECORDING_MS
+        await act(async () => {
+            jest.advanceTimersByTime(60)
+        })
+        return hook
+    }
+
+    it('stops recording and sends nothing on its own', async () => {
+        const current = message()
+        const { result } = await toTheCap(current)
+        expect(result.current.status).toBe('held')
+        expect(mockStop).toHaveBeenCalledTimes(1)
+        expect(current.transcribe).not.toHaveBeenCalled()
+        expect(current.send).not.toHaveBeenCalled()
+        expect(deactivateKeepAwake).toHaveBeenCalled()
+    })
+
+    it('sends the whole recording once the person taps send', async () => {
+        const current = message()
+        const { result } = await toTheCap(current)
+        await act(async () => {
+            await result.current.finish()
+        })
+        expect(mockStop).toHaveBeenCalledTimes(1)
+        expect(current.send).toHaveBeenCalledTimes(1)
+        expect(current.send).toHaveBeenCalledWith(expect.stringContaining(`ms="${MAX_RECORDING_MS}"`))
+        expect(result.current.status).toBe('idle')
+    })
+
+    it('leaves nothing behind once discarded', async () => {
+        const current = message()
+        const { result } = await toTheCap(current)
+        await act(async () => {
+            await result.current.discard()
+        })
+        expect(result.current.status).toBe('idle')
+        expect(mockStop).toHaveBeenCalledTimes(1)
+        expect(current.upload).not.toHaveBeenCalled()
+        expect(current.send).not.toHaveBeenCalled()
+    })
+
+    it('waits the same way for an answer dictated to a question', async () => {
+        const dictation = { transcribe: jest.fn(async () => 'my answer'), send: jest.fn(async () => {}) }
+        const { result } = await toTheCap(dictation)
+        expect(result.current.status).toBe('held')
+        expect(dictation.send).not.toHaveBeenCalled()
+        await act(async () => {
+            await result.current.finish()
+        })
+        expect(dictation.send).toHaveBeenCalledWith('my answer')
     })
 })

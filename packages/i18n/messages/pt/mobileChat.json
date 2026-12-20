@@ -381,6 +381,7 @@
         "pause": "Pausar",
         "play": "Ouvir mensagem de voz",
         "recording": "Gravando",
+        "recordingStopped": "Gravação parada",
         "seek": "Posição",
         "sendFailed": "Não foi possível enviar essa gravação.",
         "sending": "Enviando a gravação",

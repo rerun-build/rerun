@@ -381,6 +381,7 @@
         "pause": "Pauză",
         "play": "Redați mesajul vocal",
         "recording": "Se înregistrează",
+        "recordingStopped": "Înregistrare oprită",
         "seek": "Derulați",
         "sendFailed": "Înregistrarea nu a putut fi trimisă.",
         "sending": "Se trimite înregistrarea",

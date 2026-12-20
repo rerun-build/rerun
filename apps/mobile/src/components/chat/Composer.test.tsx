@@ -1,4 +1,5 @@
-import { fireEvent, render, screen } from '@testing-library/react-native'
+import { MAX_RECORDING_MS } from '@rerun/contracts'
+import { act, fireEvent, render, screen } from '@testing-library/react-native'
 import type { ComponentProps } from 'react'
 import { Platform, StyleSheet } from 'react-native'
 
@@ -21,6 +22,17 @@ jest.mock('expo', () => {
     }
     return { ...actual, fakeComposerModule: composerModule, requireOptionalNativeModule: (name: string) => (name === 'ComposerPaste' ? composerModule : actual.requireOptionalNativeModule(name)) }
 })
+
+// How long the recorder says it has been recording, for the countdown and the cap.
+let mockElapsedMs = 0
+jest.mock('expo-audio', () => ({
+    RecordingPresets: { HIGH_QUALITY: {} },
+    requestRecordingPermissionsAsync: jest.fn(async () => ({ granted: true })),
+    setAudioModeAsync: jest.fn(async () => {}),
+    useAudioRecorder: () => ({ uri: 'file:///recording.m4a', record: jest.fn(), stop: jest.fn(async () => {}), prepareToRecordAsync: jest.fn(async () => {}), getStatus: () => ({ metering: -20, durationMillis: mockElapsedMs }) }),
+    useAudioPlayer: () => ({ play: jest.fn(), pause: jest.fn(), seekTo: jest.fn(async () => {}), remove: jest.fn() }),
+    useAudioPlayerStatus: () => ({ playing: false, currentTime: 0, duration: 0, isLoaded: false }),
+}))
 
 jest.mock('react-native-svg', () => ({ __esModule: true, default: () => null, Path: () => null, G: () => null, Circle: () => null, Rect: () => null }))
 
@@ -205,5 +217,39 @@ describeOnIos('while the files of a message are on their way', () => {
         await fireEvent(screen.getByTestId('composer-input'), 'focus')
         pressHardwareReturn()
         expect(onSend).not.toHaveBeenCalled()
+    })
+})
+
+describeOnIos('a voice message near the length cap (RER-1485)', () => {
+    beforeEach(() => {
+        jest.useFakeTimers()
+        mockElapsedMs = 0
+    })
+    afterEach(() => jest.useRealTimers())
+
+    const recordFor = async (elapsedMs: number) => {
+        const voice = { upload: jest.fn(async () => 'chat/voice.m4a'), transcribe: jest.fn(async () => 'a long story'), send: jest.fn(async () => {}) }
+        await render(<Composer value="" onChangeText={() => {}} onSend={() => {}} onStop={() => {}} running={false} placeholder="Message Pulse" voice={voice} />)
+        await fireEvent.press(screen.getByLabelText('Record a voice message'))
+        await act(async () => {})
+        mockElapsedMs = elapsedMs
+        await act(async () => {
+            jest.advanceTimersByTime(120)
+        })
+        return voice
+    }
+
+    it('counts down the last seconds', async () => {
+        await recordFor(MAX_RECORDING_MS - 20_000)
+        expect(screen.getByTestId('voice-clock')).toHaveTextContent('0:20')
+    })
+
+    it('stops at the cap and keeps send for the person to tap', async () => {
+        const voice = await recordFor(MAX_RECORDING_MS)
+        expect(voice.send).not.toHaveBeenCalled()
+        expect(screen.getByTestId('voice-clock')).toHaveTextContent('5:00')
+        expect(screen.getByLabelText('Recording stopped')).toBeTruthy()
+        expect(screen.getByLabelText('Send the recording')).not.toBeBusy()
+        expect(screen.getByLabelText('Discard recording')).toBeEnabled()
     })
 })
