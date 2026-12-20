@@ -965,14 +965,11 @@
             "soul": "Suflet"
         },
         "table": {
-            "title": "Evenimente",
-            "when": "Când",
-            "who": "Cine",
-            "what": "Ce",
-            "box": "Box",
-            "from": "Din",
+            "title": "{count, plural, one {# eveniment} few {# evenimente} other {# de evenimente}}",
             "more": "Afișați încă {count}",
-            "none": "Niciun eveniment nu corespunde acestor filtre"
+            "none": "Niciun eveniment nu corespunde acestor filtre",
+            "description": "Cele mai noi primele. Deschideți o linie pentru detalii.",
+            "inBox": "{sentence} · {box}"
         },
         "sources": {
             "app": "Aplicația {brand}",
@@ -981,13 +978,10 @@
             "run": "Rularea unui coworker"
         },
         "detail": {
-            "what": "Acțiune",
             "who": "De către",
             "when": "Data",
             "change": "Modificare",
-            "box": "Box",
-            "source": "Sursă",
-            "noBox": "Tot spațiul de lucru"
+            "source": "Sursă"
         },
         "empty": {
             "title": "Nimic înregistrat încă",

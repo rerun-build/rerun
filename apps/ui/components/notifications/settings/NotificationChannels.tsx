@@ -17,16 +17,17 @@ export type ChannelPrefs = Pick<NotificationPrefs, 'scope' | Channel>
 export function NotificationChannels({ prefs, onChange }: { prefs: ChannelPrefs; onChange: (patch: Partial<Pick<NotificationPrefs, Channel>>) => void }) {
     const t = useTranslations('notifications.settings.channels')
     const silent = prefs.scope === 'nothing'
+    const silentReason = silent ? t('silentReason') : undefined
     return (
-        <PanelSection label={t('title')}>
+        <PanelSection label={t('title')} description={t(silent ? 'silentDetail' : 'detail')}>
             <PanelList>
-                <PanelToggle icon={Bell} title={t('toast.label')} description={t('toast.description')} checked={prefs.toast} disabled={silent} onCheckedChange={toast => onChange({ toast })} />
+                <PanelToggle icon={Bell} title={t('toast.label')} description={t('toast.description')} checked={prefs.toast && !silent} disabledReason={silentReason} onCheckedChange={toast => onChange({ toast })} />
                 <PanelToggle
                     icon={Volume2}
                     title={t('sound.label')}
                     description={t('sound.description')}
-                    checked={prefs.sound}
-                    disabled={silent}
+                    checked={prefs.sound && !silent}
+                    disabledReason={silentReason}
                     onCheckedChange={sound => onChange({ sound })}
                     trailing={
                         <Button type="button" variant="ghost" size="icon-sm" aria-label={t('sound.play')} disabled={silent} onClick={() => playNotificationSound()} className="text-muted-foreground hover:text-foreground">
@@ -34,7 +35,7 @@ export function NotificationChannels({ prefs, onChange }: { prefs: ChannelPrefs;
                         </Button>
                     }
                 />
-                <PanelToggle icon={MailIcon} title={t('email.label')} description={t('email.description')} checked={prefs.email} disabled={silent} onCheckedChange={email => onChange({ email })} />
+                <PanelToggle icon={MailIcon} title={t('email.label')} description={t('email.description')} checked={prefs.email && !silent} disabledReason={silentReason} onCheckedChange={email => onChange({ email })} />
             </PanelList>
         </PanelSection>
     )

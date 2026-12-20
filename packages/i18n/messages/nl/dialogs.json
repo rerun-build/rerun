@@ -965,14 +965,11 @@
             "soul": "Soul"
         },
         "table": {
-            "title": "Gebeurtenissen",
-            "when": "Wanneer",
-            "who": "Wie",
-            "what": "Wat",
-            "box": "Box",
-            "from": "Bron",
+            "title": "{count, plural, one {# gebeurtenis} other {# gebeurtenissen}}",
             "more": "{count} meer tonen",
-            "none": "Geen gebeurtenis past bij deze filters"
+            "none": "Geen gebeurtenis past bij deze filters",
+            "description": "Nieuwste eerst. Open een regel om te zien wat er veranderde.",
+            "inBox": "{sentence} · {box}"
         },
         "sources": {
             "app": "{brand}-app",
@@ -981,13 +978,10 @@
             "run": "Coworker-run"
         },
         "detail": {
-            "what": "Actie",
             "who": "Door",
             "when": "Datum",
             "change": "Wijziging",
-            "box": "Box",
-            "source": "Bron",
-            "noBox": "Hele workspace"
+            "source": "Bron"
         },
         "empty": {
             "title": "Nog niets vastgelegd",

@@ -965,14 +965,11 @@
             "soul": "Soul"
         },
         "table": {
-            "title": "Eventos",
-            "when": "Quando",
-            "who": "Quem",
-            "what": "O quê",
-            "box": "Box",
-            "from": "Origem",
+            "title": "{count, plural, one {# evento} other {# eventos}}",
             "more": "Mostrar mais {count}",
-            "none": "Nenhum evento corresponde a estes filtros"
+            "none": "Nenhum evento corresponde a estes filtros",
+            "description": "Mais recentes primeiro. Abra uma linha para o detalhe.",
+            "inBox": "{sentence} · {box}"
         },
         "sources": {
             "app": "App do {brand}",
@@ -981,13 +978,10 @@
             "run": "Execução de um coworker"
         },
         "detail": {
-            "what": "Ação",
             "who": "Por",
             "when": "Data",
             "change": "Mudança",
-            "box": "Box",
-            "source": "Origem",
-            "noBox": "Todo o workspace"
+            "source": "Origem"
         },
         "empty": {
             "title": "Nada registrado ainda",

@@ -965,14 +965,11 @@
             "soul": "소울"
         },
         "table": {
-            "title": "이벤트",
-            "when": "시간",
-            "who": "작업자",
-            "what": "내용",
-            "box": "Box",
-            "from": "출처",
+            "title": "{count, plural, other {이벤트 #개}}",
             "more": "{count}개 더 보기",
-            "none": "이 필터에 맞는 이벤트가 없어요"
+            "none": "이 필터에 맞는 이벤트가 없어요",
+            "description": "최신순입니다. 줄을 열면 무엇이 바뀌었는지 볼 수 있어요.",
+            "inBox": "{sentence} · {box}"
         },
         "sources": {
             "app": "{brand} 앱",
@@ -981,13 +978,10 @@
             "run": "동료 실행"
         },
         "detail": {
-            "what": "작업",
             "who": "작업자",
             "when": "날짜",
             "change": "변경",
-            "box": "Box",
-            "source": "출처",
-            "noBox": "워크스페이스 전체"
+            "source": "출처"
         },
         "empty": {
             "title": "아직 기록이 없어요",

@@ -67,7 +67,7 @@
         }
     },
     "settings": {
-        "scopeTitle": "Bildirim almak istediklerim",
+        "scopeTitle": "Sizi neyin bildirdiği",
         "recommended": "Önerilen",
         "notificationsFor": "Bildirimler: {name}",
         "scopes": {
@@ -111,20 +111,21 @@
             "allSettings": "Tüm bildirim ayarları"
         },
         "perCoworker": {
-            "title": "Coworker bazında",
-            "detail": "Her coworker'daki zil simgesinden de ayarlanabilir.",
+            "title": "Ayrı tutulan coworker’lar",
+            "detail": "Yukarıdaki ayarı izlemeyenler. Her coworker’ın zilinden de ayarlanır.",
             "add": "Ekle",
             "allListed": "Tüm coworker'lar zaten listede",
-            "empty": "Her coworker yukarıdaki kurala uyar.",
+            "empty": "Her biri yukarıdaki ayarı izliyor.",
             "following": "Zamanlanmış görevleri takip ediliyor",
             "alreadyDefault": "{name} zaten ayarınızı kullanıyor",
-            "reset": "Sıfırla: {name}"
+            "reset": "Sıfırla: {name}",
+            "emptyTitle": "Ayrı tutulan coworker yok"
         },
         "channels": {
-            "title": "Nasıl",
+            "title": "Nerede haberdar edilirsiniz",
             "toast": {
-                "label": "Uygulama içi bildirim",
-                "description": "{brand} açıkken gelen kutunuzun üstünde belirir."
+                "label": "Uygulamada",
+                "description": "{brand} açıkken gelen kutunuzun üstünde bir balon."
             },
             "sound": {
                 "label": "Ses",
@@ -134,7 +135,10 @@
             "email": {
                 "label": "E-posta",
                 "description": "Siz uzaktayken size ihtiyaç olduğunda. Her olay için bir e-posta, günde en fazla 3."
-            }
+            },
+            "detail": "Bir çalıştırma sizi ilgilendirdiğinde, yukarıdaki ayara göre.",
+            "silentDetail": "Yukarıda “Hiçbir şey” seçili olduğu sürece size hiçbir şey gönderilmez.",
+            "silentReason": "Yukarıda “Hiçbir şey” seçtiniz"
         },
         "accountEmails": {
             "title": "Hesap e-postaları",
@@ -151,7 +155,7 @@
         "networkError": "Ağ hatası",
         "alerts": {
             "title": "Şu durumda beni uyar",
-            "detail": "Görebildiğiniz çalıştırmalar üzerinden sayılır.",
+            "detail": "Yalnızca sizin, gördüğünüz çalıştırmalarda.",
             "kinds": {
                 "failures": {
                     "label": "Çalıştırmalar başarısız oluyor"
@@ -187,12 +191,12 @@
             "estimate": "{count, plural, =0 {Son 7 günde tetiklenmezdi.} one {Son 7 günde bir kez tetiklenirdi.} other {Son 7 günde # kez tetiklenirdi.}}",
             "rules": {
                 "add": "Yeni uyarı",
-                "toggle": "Bu uyarıyı aç veya kapat",
                 "fired": "{count, plural, =0 {Bu hafta sessiz} one {Bu hafta bir kez tetiklendi} other {Bu hafta # kez tetiklendi}}",
                 "startTitle": "Birinden başlayın",
                 "startDetail": "Birini seçin, sonra ayarlayın.",
                 "use": "Bu uyarıyı kullan",
-                "limit": "En fazla {max} uyarı ayarlayabilirsiniz. Yenisini eklemek için birini silin."
+                "limit": "En fazla {max} uyarı ayarlayabilirsiniz. Yenisini eklemek için birini silin.",
+                "off": "Kapalı"
             },
             "values": {
                 "failures": "{count, plural, one {# çalıştırma} other {# çalıştırma}}",
@@ -205,15 +209,14 @@
                 "approvals": "Bana haber verin: bir onay <countToken></countToken> geçtikten sonra hâlâ beklediğinde, <scopeToken></scopeToken> için, <channelToken></channelToken>."
             },
             "editor": {
-                "description": "Siz değiştirdikçe kaydedilir.",
-                "back": "Uyarılar",
                 "delete": "Uyarıyı sil",
                 "confirmTitle": "Bu uyarı silinsin mi?",
                 "confirmDescription": "Bu olduğunda artık haberdar edilmeyeceksiniz."
             },
             "loadFailed": "Uyarılarınız yüklenemedi.",
             "retry": "Yeniden dene"
-        }
+        },
+        "scopeDetail": "Yalnızca bu workspace’te: diğer workspace’leriniz kendi ayarını korur."
     },
     "emailPreferences": {
         "coworkerTitle": "Coworker bildirimleri",

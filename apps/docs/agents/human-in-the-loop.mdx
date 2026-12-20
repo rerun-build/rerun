@@ -111,7 +111,7 @@ Your [Chief of Staff](/chief-of-staff#answer-your-inbox) can also answer them fo
 
 Open the workspace pill, then **Settings**, then **Notifications** (under **Alerts & audit**). The settings are yours, not the workspace's, and each of your workspaces has its own: choosing **Nothing** in one leaves the others as they are. A workspace you never changed them in follows the settings you had before. **Account emails** are the same in every workspace: they live under **My account** > **Emails**.
 
-**Notify me about** sets the rule for every coworker:
+**What notifies you** sets the rule for every coworker, in this workspace only:
 
 | Choice | What reaches you |
 | --- | --- |
@@ -120,13 +120,13 @@ Open the workspace pill, then **Settings**, then **Notifications** (under **Aler
 | **Only when I am needed** | Questions, approvals and errors in your runs, and mentions. A finished run stays quiet, and out of the number on each coworker |
 | **Nothing** | You check the inbox yourself |
 
-**Per coworker** overrides that rule for one coworker: **Default** follows your setting, **All activity** sends you every run of it, **Muted** sends nothing (the board still shows it). A teammate's mention reaches you even from a muted coworker: only **Nothing** keeps it quiet, and it still waits in your inbox. Set it here with **Add**, or from the bell on the coworker card, which also offers **Follow its scheduled tasks** so they reach you like your own runs. A single scheduled task or trigger has its own **Notify me** switch in its editor.
+**Coworkers set apart** overrides that rule for one coworker, and each line says what its rule does: **Default** follows your setting, **All activity** sends you every run of it, **Muted** sends nothing (the board still shows it). A teammate's mention reaches you even from a muted coworker: only **Nothing** keeps it quiet, and it still waits in your inbox. Set it here with **Add**, or from the bell on the coworker card, which also offers **Follow its scheduled tasks** so they reach you like your own runs. A single scheduled task or trigger has its own **Notify me** switch in its editor.
 
 A coworker called for you, by the Chief of Staff or by a coworker you asked, even several calls down, counts as one of your runs when it stops on you: its question or its approval reaches you whether you follow it or not, and you answer it in the conversation the call opened. The end of its run goes to whoever follows that coworker, as for any run nobody started from a message.
 
-**How** picks the channels:
+**Where you are notified** picks the channels. While **Nothing** is chosen above, they are switched off and say why:
 
-- **Toast in the app**: pops up above your inbox while Rerun is open.
+- **In the app**: a bubble above your inbox while Rerun is open.
 - **Browser notifications**: once you allow notifications in your browser, a question, an approval, an error and whatever else your rule lets through show as a system notification, even with every Rerun tab closed. Click it to open the conversation. While a Rerun tab of that workspace is on screen, the toast shows instead (Safari shows both). They work in Chrome, Edge and Firefox while the browser runs (on Android even with it closed), and in Safari on a Mac. On an iPhone or iPad, add Rerun to your Home Screen from Safari's Share menu first, then allow notifications from it. They follow the same limits as the phone app's push notifications. Signing out of Rerun stops them in that browser.
 - **Sound**: only when a coworker needs you, a teammate mentions you, or something breaks.
 - **Email**: when a coworker asks a question, needs an approval or an app while you are away. A mention is never emailed, nor a coworker that breaks: its failures show in the app, and in the [alerts](#alerts) you set. Off until you turn it on. One email per incident, never more than 3 a day. A run that goes well is never emailed.
@@ -135,7 +135,7 @@ A coworker called for you, by the Chief of Staff or by a coworker you asked, eve
 
 **Alerts**, under **Alerts & audit** in the settings, tells you when things pile up rather than at each event: runs that keep failing, a routine that does not succeed, requests left waiting. Each alert is yours, in the workspace you set it in, and counts only the coworkers of the [Boxes](/concepts) you can see. The Chief of Staff is not counted.
 
-Click **New alert** and pick one of three kinds, or one of the suggestions when you have none yet. The alert opens as a sentence: click a value to change it. Changes are saved as you go. You can set up to 20 alerts per workspace.
+Click **New alert** and pick one of three kinds, or one of the suggestions when you have none yet. Each alert is a switch: once on, its sentence opens under it, right in the list. Click a value to change it. Changes are saved as you go. You can set up to 20 alerts per workspace.
 
 | Alert | Values | When it goes off |
 | --- | --- | --- |
@@ -145,7 +145,7 @@ Click **New alert** and pick one of three kinds, or one of the suggestions when 
 
 **For** picks **Every coworker** or the ones you tick. The last value picks **in the app** (a toast, the browser notification and the push of your phone) or **in the app and by email**. An alert's email counts in the same 3 emails a day as the others, and its unsubscribe link takes the email off every alert you set; they keep showing in the app.
 
-Under the sentence, **Would have gone off N times in the last 7 days** replays the alert on your coworkers' last week. In the list, each alert says how many times it **Went off this week**, and its switch turns it off without deleting it. The bin at the top of an alert deletes it, after a confirmation. Clicking an alert that went off opens the last failure or the oldest request it is about.
+Under the sentence, **Would have gone off N times in the last 7 days** replays the alert on your coworkers' last week. In the list, each alert says how many times it **Went off this week**, and its switch turns it off without deleting it: it then reads **Off** and its sentence folds away. The bin beside the switch deletes it, after a confirmation. Clicking an alert that went off opens the last failure or the oldest request it is about.
 
 **Account emails**, under **My account** > **Emails** in **Settings**, turns **Trial & billing** and **Product updates** on or off. **Trial & billing** includes the alerts sent to admins when something stops coworkers: an AI account that is signed out or a key its provider refuses (one email per account, until it works again), an app or MCP server of the [Vault](/vault#when-a-connection-stops-working) that stopped working (one email per entry, until it works again), Rerun credits that run out, and the disk of the machine once it is 90% full (one email a month at most, with how to free space and, on a plan that can buy them, the extra storage and the bigger machines with their prices). They are sent even when **Email** is off. A declined payment is always emailed to admins.
 

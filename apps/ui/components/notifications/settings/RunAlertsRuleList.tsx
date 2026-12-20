@@ -4,15 +4,20 @@ import { Alert, AlertAction, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { PanelList, PanelSection } from '@/components/ui/panel-list'
-import { PANEL_CARD, PANEL_CARD_INTERACTIVE, PanelRow, PANEL_ROW_SEPARATOR } from '@/components/ui/panel-row'
+import { PANEL_CARD, PANEL_CARD_INTERACTIVE, PANEL_ROW_SEPARATOR, PanelToggle } from '@/components/ui/panel-row'
 import { Skeleton } from '@/components/ui/skeleton'
-import { Switch } from '@/components/ui/switch'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { AlertCircleIcon, ChevronRight, InboxIcon, MailIcon, Plus } from '@/lib/icons'
+import { AlertCircleIcon, InboxIcon, MailIcon, Plus, Trash2 } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
+import { useEffect, useState } from 'react'
+
+import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
+import type { CoworkerOption } from '@/hooks/useCoworkerOptions'
+import { useAlertEstimate } from '@/hooks/useRunAlerts'
 
 import { AlertKindTile, AlertSummary } from './RunAlertParts'
+import { RunAlertEditor } from './RunAlertEditor'
 import { newRunAlert, RUN_ALERT_KINDS, RUN_ALERTS_MAX, upsertAlert, type RunAlert, type RunAlertKind } from '@/lib/notifications/run-alerts'
 
 import { RUN_ALERT_ICONS, type RunAlertsProps } from './run-alerts'
@@ -23,16 +28,25 @@ const SUGGESTIONS: { kind: RunAlertKind; patch: Partial<RunAlert> }[] = [
     { kind: 'routine', patch: { threshold: 1, email: true } },
 ]
 
-// Each rule reads as one line; a click opens it on a page of its own. `fired`: how many times each rule
-// went off this week, by id.
-export function RunAlertsRuleList({ alerts, coworkers, onChange, onEdit, fired }: RunAlertsProps & { onEdit: (alertId: string) => void; fired?: Record<string, number> }) {
+const rowId = (alertId: string) => `run-alert-${alertId}`
+
+// Each rule is a switch; once on, the sentence that sets it opens under it. `fired`: how many times each
+// rule went off this week, by id. `focusId`: the rule an alert that went off was opened on.
+export function RunAlertsRuleList({ alerts, coworkers, onChange, fired, focusId }: RunAlertsProps & { fired?: Record<string, number>; focusId?: string | null }) {
     const t = useTranslations('notifications.settings.alerts')
     const full = alerts.length >= RUN_ALERTS_MAX
+    // Only the rule last worked on counts its week: one estimate at a time, as the hub answers them in turn.
+    const [activeId, setActiveId] = useState<string | null>(null)
     const create = (kind: RunAlertKind, patch: Partial<RunAlert> = {}) => {
         const alert = newRunAlert(kind, patch)
-        onChange(upsertAlert(alerts, alert))
-        onEdit(alert.id)
+        setActiveId(alert.id)
+        onChange([alert, ...alerts])
     }
+    const save = (alert: RunAlert) => onChange(upsertAlert(alerts, alert))
+
+    useEffect(() => {
+        if (focusId) document.getElementById(rowId(focusId))?.scrollIntoView({ block: 'center' })
+    }, [focusId])
 
     if (alerts.length === 0) {
         return (
@@ -72,7 +86,7 @@ export function RunAlertsRuleList({ alerts, coworkers, onChange, onEdit, fired }
                             </Button>
                         </DropdownMenuTrigger>
                     </TooltipDisabledReason>
-                    <DropdownMenuContent align="end">
+                    <DropdownMenuContent align="end" className="w-auto">
                         {RUN_ALERT_KINDS.map(kind => {
                             const KindIcon = RUN_ALERT_ICONS[kind]
                             return (
@@ -87,34 +101,50 @@ export function RunAlertsRuleList({ alerts, coworkers, onChange, onEdit, fired }
             }
         >
             <PanelList>
-                {alerts.map(alert => {
-                    const ChannelIcon = alert.email ? MailIcon : InboxIcon
-                    const firedCount = fired ? (fired[alert.id] ?? 0) : null
-                    return (
-                        <PanelRow
-                            key={alert.id}
-                            onClick={() => onEdit(alert.id)}
-                            leading={<AlertKindTile kind={alert.kind} className={cn('transition-opacity duration-(--motion-fast) ease-standard', !alert.enabled && 'opacity-35')} />}
-                            actions={
-                                <>
-                                    <Switch aria-label={t('rules.toggle')} checked={alert.enabled} onCheckedChange={enabled => onChange(upsertAlert(alerts, { ...alert, enabled }))} onClick={event => event.stopPropagation()} onKeyDown={event => event.stopPropagation()} />
-                                    <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
-                                </>
-                            }
-                        >
-                            <AlertSummary alert={alert} coworkers={coworkers} />
-                            <span className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
-                                <span className="flex items-center gap-1">
-                                    <ChannelIcon className="size-3" />
-                                    {t(alert.email ? 'channel.email' : 'channel.app')}
-                                </span>
-                                {firedCount !== null && <span className={cn(firedCount > 0 && 'text-foreground')}>{t('rules.fired', { count: firedCount })}</span>}
-                            </span>
-                        </PanelRow>
-                    )
-                })}
+                {alerts.map(alert => (
+                    <RunAlertRow key={alert.id} alert={alert} coworkers={coworkers} fired={fired ? (fired[alert.id] ?? 0) : null} active={activeId === alert.id} onActive={() => setActiveId(alert.id)} onChange={save} onDelete={() => onChange(alerts.filter(other => other.id !== alert.id))} />
+                ))}
             </PanelList>
         </PanelSection>
+    )
+}
+
+function RunAlertRow({ alert, coworkers, fired, active, onActive, onChange, onDelete }: { alert: RunAlert; coworkers: CoworkerOption[]; fired: number | null; active: boolean; onActive: () => void; onChange: (alert: RunAlert) => void; onDelete: () => void }) {
+    const t = useTranslations('notifications.settings.alerts')
+    const estimate = useAlertEstimate(alert.enabled && active ? alert : undefined)
+    const ChannelIcon = alert.email ? MailIcon : InboxIcon
+    return (
+        <PanelToggle
+            id={rowId(alert.id)}
+            leading={<AlertKindTile kind={alert.kind} className={cn('transition-opacity duration-(--motion-fast) ease-standard', !alert.enabled && 'opacity-35')} />}
+            title={t(`kinds.${alert.kind}.label`)}
+            description={
+                <span className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+                    <span className="flex items-center gap-1">
+                        <ChannelIcon className="size-3" />
+                        {t(alert.email ? 'channel.email' : 'channel.app')}
+                    </span>
+                    {!alert.enabled ? <span>{t('rules.off')}</span> : fired !== null && <span className={cn(fired > 0 && 'text-foreground')}>{t('rules.fired', { count: fired })}</span>}
+                    {!alert.enabled && <AlertSummary alert={alert} coworkers={coworkers} className="basis-full text-xs" />}
+                </span>
+            }
+            checked={alert.enabled}
+            onCheckedChange={enabled => {
+                if (enabled) onActive()
+                onChange({ ...alert, enabled })
+            }}
+            trailing={
+                <ConfirmDialog title={t('editor.confirmTitle')} description={t('editor.confirmDescription')} confirmLabel={t('editor.delete')} onConfirm={onDelete}>
+                    <Button type="button" variant="ghost" size="icon-sm" aria-label={t('editor.delete')} className="text-muted-foreground hover:text-destructive">
+                        <Trash2 />
+                    </Button>
+                </ConfirmDialog>
+            }
+        >
+            <div className="rounded-lg bg-background/70 px-3 py-2" onPointerEnter={onActive} onFocusCapture={onActive}>
+                <RunAlertEditor alert={alert} coworkers={coworkers} estimate={estimate} onChange={onChange} />
+            </div>
+        </PanelToggle>
     )
 }
 

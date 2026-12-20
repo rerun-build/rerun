@@ -67,7 +67,7 @@
         }
     },
     "settings": {
-        "scopeTitle": "Notificați-mă despre",
+        "scopeTitle": "Ce vă notifică",
         "recommended": "Recomandat",
         "notificationsFor": "Notificări pentru {name}",
         "scopes": {
@@ -111,20 +111,21 @@
             "allSettings": "Toate setările de notificare"
         },
         "perCoworker": {
-            "title": "Per coworker",
-            "detail": "Se setează și din clopoțelul fiecărui coworker.",
+            "title": "Coworkeri aparte",
+            "detail": "Cei care nu urmează setarea de mai sus. Se setează și din clopoțelul fiecărui coworker.",
             "add": "Adăugați",
             "allListed": "Toți coworkerii sunt deja în listă",
-            "empty": "Fiecare coworker urmează regula de mai sus.",
+            "empty": "Fiecare urmează setarea de mai sus.",
             "following": "Urmărește sarcinile programate",
             "alreadyDefault": "{name} urmează deja setarea dumneavoastră",
-            "reset": "Resetați {name}"
+            "reset": "Resetați {name}",
+            "emptyTitle": "Niciun coworker aparte"
         },
         "channels": {
-            "title": "Cum",
+            "title": "Unde sunteți anunțat",
             "toast": {
-                "label": "Notificare în aplicație",
-                "description": "Apare deasupra inboxului cât timp {brand} este deschis."
+                "label": "În aplicație",
+                "description": "Un balon deasupra inboxului, cât timp {brand} este deschis."
             },
             "sound": {
                 "label": "Sunet",
@@ -134,7 +135,10 @@
             "email": {
                 "label": "E-mail",
                 "description": "Când are nevoie de dumneavoastră și sunteți absent. Un e-mail pe incident, niciodată mai mult de 3 pe zi."
-            }
+            },
+            "detail": "Când o rulare vă privește, după setarea de mai sus.",
+            "silentDetail": "Nu vi se trimite nimic cât timp „Nimic” este ales mai sus.",
+            "silentReason": "Ați ales „Nimic” mai sus"
         },
         "accountEmails": {
             "title": "E-mailuri despre cont",
@@ -151,7 +155,7 @@
         "networkError": "Eroare de rețea",
         "alerts": {
             "title": "Anunțați-mă dacă",
-            "detail": "Se numără din rulările pe care le puteți vedea.",
+            "detail": "Doar ale dvs., pe rulările pe care le vedeți.",
             "kinds": {
                 "failures": {
                     "label": "Rulările eșuează"
@@ -187,12 +191,12 @@
             "estimate": "{count, plural, =0 {Nu s-ar fi declanșat în ultimele 7 zile.} one {S-ar fi declanșat o dată în ultimele 7 zile.} few {S-ar fi declanșat de # ori în ultimele 7 zile.} other {S-ar fi declanșat de # de ori în ultimele 7 zile.}}",
             "rules": {
                 "add": "Alertă nouă",
-                "toggle": "Activați sau dezactivați această alertă",
                 "fired": "{count, plural, =0 {Liniște săptămâna aceasta} one {Declanșată o dată săptămâna aceasta} few {Declanșată de # ori săptămâna aceasta} other {Declanșată de # de ori săptămâna aceasta}}",
                 "startTitle": "Începeți cu una",
                 "startDetail": "Alegeți una, apoi ajustați-o.",
                 "use": "Folosiți această alertă",
-                "limit": "Puteți seta până la {max} alerte. Ștergeți una pentru a adăuga alta."
+                "limit": "Puteți seta până la {max} alerte. Ștergeți una pentru a adăuga alta.",
+                "off": "Oprită"
             },
             "values": {
                 "failures": "{count, plural, one {# rulare} few {# rulări} other {# de rulări}}",
@@ -205,15 +209,14 @@
                 "approvals": "Anunțați-mă dacă o aprobare așteaptă mai mult de <countToken></countToken>, pentru <scopeToken></scopeToken>, <channelToken></channelToken>."
             },
             "editor": {
-                "description": "Se salvează automat.",
-                "back": "Alerte",
                 "delete": "Ștergeți alerta",
                 "confirmTitle": "Ștergeți această alertă?",
                 "confirmDescription": "Nu veți mai fi anunțat când se întâmplă."
             },
             "loadFailed": "Alertele dumneavoastră nu au putut fi încărcate.",
             "retry": "Reîncercați"
-        }
+        },
+        "scopeDetail": "Doar în acest workspace: celelalte workspace-uri își păstrează setarea."
     },
     "emailPreferences": {
         "coworkerTitle": "Notificări de la coworkeri",

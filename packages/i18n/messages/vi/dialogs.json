@@ -965,14 +965,11 @@
             "soul": "Soul"
         },
         "table": {
-            "title": "Sự kiện",
-            "when": "Khi nào",
-            "who": "Ai",
-            "what": "Gì",
-            "box": "Box",
-            "from": "Từ",
+            "title": "{count, plural, other {# sự kiện}}",
             "more": "Hiện thêm {count}",
-            "none": "Không có sự kiện nào khớp với các bộ lọc này"
+            "none": "Không có sự kiện nào khớp với các bộ lọc này",
+            "description": "Mới nhất trước. Mở một dòng để xem điều gì đã thay đổi.",
+            "inBox": "{sentence} · {box}"
         },
         "sources": {
             "app": "Ứng dụng {brand}",
@@ -981,13 +978,10 @@
             "run": "Lượt chạy của coworker"
         },
         "detail": {
-            "what": "Hành động",
             "who": "Bởi",
             "when": "Ngày",
             "change": "Thay đổi",
-            "box": "Box",
-            "source": "Từ",
-            "noBox": "Toàn bộ workspace"
+            "source": "Từ"
         },
         "empty": {
             "title": "Chưa có gì được ghi lại",

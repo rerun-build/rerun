@@ -5,7 +5,7 @@
         "settings.modes.everything.label": "Per-coworker notification mode: notified of every run of this coworker.",
         "settings.bell.title": "{name} is a coworker's name.",
         "settings.bell.scheduled": "{count} is the number of scheduled tasks of the coworker.",
-        "settings.channels.title": "Heading of the notification channels (toast, sound, email): how you are notified.",
+        "settings.channels.title": "Heading of the notification channels (in the app, sound, email): where you are notified.",
         "settings.channels.toast.label": "A toast is the small popup notification in the app.",
         "inbox.rowMenu.unfollow": "Menu item on a coworker's inbox row.",
         "inbox.detail.seeAllCount": "Button that opens the whole inbox. {count} is how many items it holds.",
@@ -27,7 +27,10 @@
         "inbox.quickReply.skip": "Leaves the request waiting and moves to the next one. Nothing is sent to the coworker.",
         "inbox.quickReply.summary": "End of a Quick reply pass: how many requests were answered and how many skipped. {which} says which of the two counts show: both, answered or skipped.",
         "inbox.quickReply.passDone": "End of a Quick reply pass when some requests were skipped and still wait.",
-        "inbox.quickReply.waitingInConversation": "{agent} is a coworker. Shown when its pause (an update to read, a message) is not a form that can be answered from the inbox."
+        "inbox.quickReply.waitingInConversation": "{agent} is a coworker. Shown when its pause (an update to read, a message) is not a form that can be answered from the inbox.",
+        "settings.scopeDetail": "Line under \"What notifies you\" in Settings › Notifications: the choice applies to the current workspace only.",
+        "settings.channels.silentReason": "Tooltip on a disabled notification switch: the scope \"Nothing\" is chosen in the list above.",
+        "settings.alerts.rules.off": "Under an alert that is switched off (adjective: the alert is off)."
     },
     "toast": {
         "close": "Close notification",
@@ -97,7 +100,7 @@
         }
     },
     "settings": {
-        "scopeTitle": "Notify me about",
+        "scopeTitle": "What notifies you",
         "recommended": "Recommended",
         "notificationsFor": "Notifications for {name}",
         "scopes": {
@@ -141,20 +144,21 @@
             "allSettings": "All notification settings"
         },
         "perCoworker": {
-            "title": "Per coworker",
-            "detail": "Also set from the bell on each coworker.",
+            "title": "Coworkers set apart",
+            "detail": "Those that do not follow the setting above. Also set from the bell on each coworker.",
             "add": "Add",
             "allListed": "Every coworker is already listed",
-            "empty": "Every coworker follows the rule above.",
+            "empty": "Each one follows the setting above.",
             "following": "Following its scheduled tasks",
             "alreadyDefault": "{name} already follows your setting",
-            "reset": "Reset {name}"
+            "reset": "Reset {name}",
+            "emptyTitle": "No coworker set apart"
         },
         "channels": {
-            "title": "How",
+            "title": "Where you are notified",
             "toast": {
-                "label": "Toast in the app",
-                "description": "Pops up above your inbox while {brand} is open."
+                "label": "In the app",
+                "description": "A bubble above your inbox while {brand} is open."
             },
             "sound": {
                 "label": "Sound",
@@ -164,7 +168,10 @@
             "email": {
                 "label": "Email",
                 "description": "When it needs you while you are away. One email per incident, never more than 3 a day."
-            }
+            },
+            "detail": "When a run concerns you, following the setting above.",
+            "silentDetail": "Nothing is sent to you while “Nothing” is chosen above.",
+            "silentReason": "You chose “Nothing” above"
         },
         "accountEmails": {
             "title": "Account emails",
@@ -181,7 +188,7 @@
         "networkError": "Network error",
         "alerts": {
             "title": "Alert me when",
-            "detail": "Counted on the runs you can see.",
+            "detail": "Yours alone. Counted on the runs you can see.",
             "kinds": {
                 "failures": {
                     "label": "Runs fail"
@@ -217,12 +224,12 @@
             "estimate": "{count, plural, =0 {Would not have gone off in the last 7 days.} one {Would have gone off once in the last 7 days.} other {Would have gone off # times in the last 7 days.}}",
             "rules": {
                 "add": "New alert",
-                "toggle": "Turn this alert on or off",
                 "fired": "{count, plural, =0 {Quiet this week} one {Went off once this week} other {Went off # times this week}}",
                 "startTitle": "Start with one",
                 "startDetail": "Pick one, then adjust it.",
                 "use": "Use this alert",
-                "limit": "You can set up to {max} alerts. Delete one to add another."
+                "limit": "You can set up to {max} alerts. Delete one to add another.",
+                "off": "Off"
             },
             "values": {
                 "failures": "{count, plural, one {# run} other {# runs}}",
@@ -235,15 +242,14 @@
                 "approvals": "Tell me when an approval waits more than <countToken></countToken>, for <scopeToken></scopeToken>, <channelToken></channelToken>."
             },
             "editor": {
-                "description": "Saved as you go.",
-                "back": "Alerts",
                 "delete": "Delete alert",
                 "confirmTitle": "Delete this alert?",
                 "confirmDescription": "You will no longer be told when it happens."
             },
             "loadFailed": "Could not load your alerts.",
             "retry": "Try again"
-        }
+        },
+        "scopeDetail": "In this workspace only: your other workspaces keep their own setting."
     },
     "emailPreferences": {
         "coworkerTitle": "Coworker notifications",

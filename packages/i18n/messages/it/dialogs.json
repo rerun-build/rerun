@@ -965,14 +965,11 @@
             "soul": "Soul"
         },
         "table": {
-            "title": "Eventi",
-            "when": "Quando",
-            "who": "Chi",
-            "what": "Cosa",
-            "box": "Box",
-            "from": "Da",
+            "title": "{count, plural, one {# evento} other {# eventi}}",
             "more": "Mostra altri {count}",
-            "none": "Nessun evento corrisponde a questi filtri"
+            "none": "Nessun evento corrisponde a questi filtri",
+            "description": "Prima i più recenti. Apri una riga per i dettagli.",
+            "inBox": "{sentence} · {box}"
         },
         "sources": {
             "app": "App {brand}",
@@ -981,13 +978,10 @@
             "run": "Esecuzione"
         },
         "detail": {
-            "what": "Azione",
             "who": "Da",
             "when": "Data",
             "change": "Modifica",
-            "box": "Box",
-            "source": "Da",
-            "noBox": "Tutto il workspace"
+            "source": "Da"
         },
         "empty": {
             "title": "Ancora niente nel registro",

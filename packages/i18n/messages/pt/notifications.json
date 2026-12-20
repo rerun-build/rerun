@@ -67,7 +67,7 @@
         }
     },
     "settings": {
-        "scopeTitle": "Notifique-me sobre",
+        "scopeTitle": "O que notifica você",
         "recommended": "Recomendado",
         "notificationsFor": "Notificações de {name}",
         "scopes": {
@@ -111,20 +111,21 @@
             "allSettings": "Todas as configurações de notificação"
         },
         "perCoworker": {
-            "title": "Por coworker",
-            "detail": "Também dá para ajustar pelo sino de cada coworker.",
+            "title": "Coworkers à parte",
+            "detail": "Os que não seguem a configuração acima. Também se ajusta pelo sino de cada coworker.",
             "add": "Adicionar",
             "allListed": "Todos os coworkers já estão na lista",
-            "empty": "Todos os coworkers seguem a regra acima.",
+            "empty": "Cada um segue a configuração acima.",
             "following": "Seguindo as tarefas agendadas",
             "alreadyDefault": "{name} já segue a sua configuração",
-            "reset": "Redefinir {name}"
+            "reset": "Redefinir {name}",
+            "emptyTitle": "Nenhum coworker à parte"
         },
         "channels": {
-            "title": "Como",
+            "title": "Onde você é avisado",
             "toast": {
-                "label": "Aviso no app",
-                "description": "Aparece sobre a caixa de entrada com o {brand} aberto."
+                "label": "No app",
+                "description": "Um balão sobre sua caixa de entrada, com o {brand} aberto."
             },
             "sound": {
                 "label": "Som",
@@ -134,7 +135,10 @@
             "email": {
                 "label": "E-mail",
                 "description": "Quando precisarem de você enquanto estiver fora. Um e-mail por incidente, nunca mais de 3 por dia."
-            }
+            },
+            "detail": "Quando uma execução diz respeito a você, conforme a configuração acima.",
+            "silentDetail": "Nada é enviado a você enquanto “Nada” estiver escolhido acima.",
+            "silentReason": "Você escolheu “Nada” acima"
         },
         "accountEmails": {
             "title": "E-mails da conta",
@@ -151,7 +155,7 @@
         "networkError": "Erro de rede",
         "alerts": {
             "title": "Avise-me se",
-            "detail": "Contado sobre as execuções que você pode ver.",
+            "detail": "Só para você. Contadas sobre as execuções que você pode ver.",
             "kinds": {
                 "failures": {
                     "label": "Execuções falham"
@@ -187,12 +191,12 @@
             "estimate": "{count, plural, =0 {Não teria disparado nos últimos 7 dias.} one {Teria disparado uma vez nos últimos 7 dias.} other {Teria disparado # vezes nos últimos 7 dias.}}",
             "rules": {
                 "add": "Novo alerta",
-                "toggle": "Ativar ou desativar este alerta",
                 "fired": "{count, plural, =0 {Silencioso esta semana} one {Disparou uma vez esta semana} other {Disparou # vezes esta semana}}",
                 "startTitle": "Comece por um",
                 "startDetail": "Escolha um e depois ajuste.",
                 "use": "Usar este alerta",
-                "limit": "Você pode configurar até {max} alertas. Exclua um para adicionar outro."
+                "limit": "Você pode configurar até {max} alertas. Exclua um para adicionar outro.",
+                "off": "Desligada"
             },
             "values": {
                 "failures": "{count, plural, one {# execução} other {# execuções}}",
@@ -205,15 +209,14 @@
                 "approvals": "Avise-me se uma aprovação esperar mais de <countToken></countToken>, para <scopeToken></scopeToken>, <channelToken></channelToken>."
             },
             "editor": {
-                "description": "Salvo automaticamente.",
-                "back": "Alertas",
                 "delete": "Excluir alerta",
                 "confirmTitle": "Excluir este alerta?",
                 "confirmDescription": "Você deixará de ser avisado quando isso acontecer."
             },
             "loadFailed": "Não foi possível carregar seus alertas.",
             "retry": "Tentar de novo"
-        }
+        },
+        "scopeDetail": "Só neste workspace: seus outros workspaces mantêm a configuração deles."
     },
     "emailPreferences": {
         "coworkerTitle": "Notificações de coworkers",

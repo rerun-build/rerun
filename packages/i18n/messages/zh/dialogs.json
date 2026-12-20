@@ -965,14 +965,11 @@
             "soul": "灵魂"
         },
         "table": {
-            "title": "事件",
-            "when": "时间",
-            "who": "操作人",
-            "what": "操作",
-            "box": "Box",
-            "from": "来源",
+            "title": "{count, plural, other {# 个事件}}",
             "more": "再显示 {count} 条",
-            "none": "没有符合这些筛选条件的事件"
+            "none": "没有符合这些筛选条件的事件",
+            "description": "最新的在前。打开一行查看变更内容。",
+            "inBox": "{sentence} · {box}"
         },
         "sources": {
             "app": "{brand} 应用",
@@ -981,13 +978,10 @@
             "run": "同事运行"
         },
         "detail": {
-            "what": "操作",
             "who": "操作人",
             "when": "日期",
             "change": "更改",
-            "box": "Box",
-            "source": "来源",
-            "noBox": "整个工作区"
+            "source": "来源"
         },
         "empty": {
             "title": "暂无记录",

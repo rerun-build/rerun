@@ -965,14 +965,11 @@
             "soul": "靈魂"
         },
         "table": {
-            "title": "事件",
-            "when": "時間",
-            "who": "操作者",
-            "what": "操作",
-            "box": "Box",
-            "from": "來源",
+            "title": "{count, plural, other {# 個事件}}",
             "more": "再顯示 {count} 筆",
-            "none": "沒有符合這些篩選條件的事件"
+            "none": "沒有符合這些篩選條件的事件",
+            "description": "最新的在前。打開一行查看變更內容。",
+            "inBox": "{sentence} · {box}"
         },
         "sources": {
             "app": "{brand} 應用程式",
@@ -981,13 +978,10 @@
             "run": "同事執行"
         },
         "detail": {
-            "what": "操作",
             "who": "操作者",
             "when": "日期",
             "change": "變更",
-            "box": "Box",
-            "source": "來源",
-            "noBox": "整個工作區"
+            "source": "來源"
         },
         "empty": {
             "title": "尚無記錄",

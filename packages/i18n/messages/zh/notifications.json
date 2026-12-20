@@ -67,7 +67,7 @@
         }
     },
     "settings": {
-        "scopeTitle": "通知我以下内容",
+        "scopeTitle": "哪些内容会通知您",
         "recommended": "推荐",
         "notificationsFor": "{name} 的通知",
         "scopes": {
@@ -111,20 +111,21 @@
             "allSettings": "所有通知设置"
         },
         "perCoworker": {
-            "title": "按同事",
-            "detail": "也可通过每位同事的铃铛图标设置。",
+            "title": "单独设置的 coworker",
+            "detail": "不遵循上方设置的 coworker。也可以在每个 coworker 的铃铛中设置。",
             "add": "添加",
             "allListed": "所有同事都已列出",
-            "empty": "所有同事都遵循上述规则。",
+            "empty": "全部遵循上方设置。",
             "following": "正在关注其定时任务",
             "alreadyDefault": "{name} 已遵循您的设置",
-            "reset": "重置 {name}"
+            "reset": "重置 {name}",
+            "emptyTitle": "没有单独设置的 coworker"
         },
         "channels": {
-            "title": "方式",
+            "title": "在哪里通知您",
             "toast": {
-                "label": "应用内弹窗",
-                "description": "{brand} 打开时，在收件箱上方弹出。"
+                "label": "应用内",
+                "description": "{brand} 打开时，在收件箱上方弹出气泡。"
             },
             "sound": {
                 "label": "声音",
@@ -134,7 +135,10 @@
             "email": {
                 "label": "电子邮件",
                 "description": "当您不在时需要您处理。每个事件一封邮件，每天不超过 3 封。"
-            }
+            },
+            "detail": "当某次运行与您相关时，按上方设置通知。",
+            "silentDetail": "只要上方选择了“不通知”，就不会向您发送任何内容。",
+            "silentReason": "您在上方选择了“不通知”"
         },
         "accountEmails": {
             "title": "账号邮件",
@@ -151,7 +155,7 @@
         "networkError": "网络错误",
         "alerts": {
             "title": "在以下情况提醒我",
-            "detail": "统计您可见的运行。",
+            "detail": "仅您可见。统计您可见的运行。",
             "kinds": {
                 "failures": {
                     "label": "运行失败"
@@ -187,12 +191,12 @@
             "estimate": "{count, plural, =0 {过去 7 天内不会触发。} other {过去 7 天内会触发 # 次。}}",
             "rules": {
                 "add": "新建提醒",
-                "toggle": "开启或关闭此提醒",
                 "fired": "{count, plural, =0 {本周未触发} other {本周触发 # 次}}",
                 "startTitle": "先选一个",
                 "startDetail": "选一个，再调整。",
                 "use": "使用此提醒",
-                "limit": "最多可设置 {max} 个提醒。删除一个后才能再添加。"
+                "limit": "最多可设置 {max} 个提醒。删除一个后才能再添加。",
+                "off": "已关闭"
             },
             "values": {
                 "failures": "{count, plural, other {# 次运行}}",
@@ -205,15 +209,14 @@
                 "approvals": "当有审批等待超过 <countToken></countToken> 时，针对 <scopeToken></scopeToken>，<channelToken></channelToken>通知我。"
             },
             "editor": {
-                "description": "自动保存。",
-                "back": "提醒",
                 "delete": "删除提醒",
                 "confirmTitle": "删除此提醒？",
                 "confirmDescription": "之后将不再收到相关通知。"
             },
             "loadFailed": "无法加载您的提醒。",
             "retry": "重试"
-        }
+        },
+        "scopeDetail": "仅限此 workspace：您的其他 workspace 保留各自的设置。"
     },
     "emailPreferences": {
         "coworkerTitle": "同事通知",

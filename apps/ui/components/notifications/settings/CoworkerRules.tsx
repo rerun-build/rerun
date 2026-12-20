@@ -6,12 +6,14 @@ import { PanelRow } from '@/components/ui/panel-row'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import type { CoworkerOption } from '@/hooks/useCoworkerOptions'
-import { CalendarClock, Plus, XIcon } from '@/lib/icons'
-import { COWORKER_MODES, DEFAULT_COWORKER_RULE, hasOwnRule, resetRule, type CoworkerMode, type CoworkerRule } from '@/lib/notifications/prefs'
+import { Bell, CalendarClock, Plus, XIcon } from '@/lib/icons'
+import { COWORKER_MODES, DEFAULT_COWORKER_RULE, hasOwnRule, resetRule, type CoworkerMode, type CoworkerRule, type NotificationScope } from '@/lib/notifications/prefs'
 import { cn } from '@/lib/utils'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+
+import { COWORKER_MODE_META } from './scope-meta'
 
 export type CoworkerPickerProps = { exclude: string[]; onPick: (agentId: string) => void }
 
@@ -26,13 +28,15 @@ export function CoworkerAvatar({ id, size = 20, className }: { id: string; size?
 type CoworkerRulesProps = {
     coworkers: CoworkerOption[]
     rules: Record<string, CoworkerRule>
+    // The setting above, named by a row that follows it.
+    scope: NotificationScope
     onChange: (agentId: string, rule: CoworkerRule) => void
     /** Listed even while it has no rule of its own, and scrolled into view. */
     pinnedId?: string | null
     renderPicker: (props: CoworkerPickerProps) => ReactNode
 }
 
-export function CoworkerRules({ coworkers, rules, onChange, pinnedId, renderPicker }: CoworkerRulesProps) {
+export function CoworkerRules({ coworkers, rules, scope, onChange, pinnedId, renderPicker }: CoworkerRulesProps) {
     const t = useTranslations('notifications.settings')
     const [adding, setAdding] = useState(false)
     const list = useRef<HTMLDivElement>(null)
@@ -69,29 +73,38 @@ export function CoworkerRules({ coworkers, rules, onChange, pinnedId, renderPick
                     },
                 })}
             {listed.length === 0 ? (
-                <PanelRow description={t('perCoworker.empty')} />
+                <PanelList>
+                    <PanelRow icon={Bell} title={t('perCoworker.emptyTitle')} description={t('perCoworker.empty')} />
+                </PanelList>
             ) : (
                 <div ref={list}>
                     <PanelList>
                         {listed.map(c => {
                             const rule = ruleOf(c.id)
+                            const ModeIcon = COWORKER_MODE_META[rule.mode].icon
                             return (
                                 <PanelRow
                                     key={c.id}
                                     leading={<CoworkerAvatar id={c.id} />}
                                     title={c.name}
                                     description={
-                                        rule.follow && (
+                                        <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                                             <span className="flex items-center gap-1">
-                                                <CalendarClock className="size-3 shrink-0" />
-                                                {t('perCoworker.following')}
+                                                <ModeIcon className="size-3 shrink-0" />
+                                                {rule.mode === 'default' ? t('modes.default.yourSetting', { scope: t(`scopes.${scope}.label`) }) : t(`modes.${rule.mode}.hint`)}
                                             </span>
-                                        )
+                                            {rule.follow && (
+                                                <span className="flex items-center gap-1">
+                                                    <CalendarClock className="size-3 shrink-0" />
+                                                    {t('perCoworker.following')}
+                                                </span>
+                                            )}
+                                        </span>
                                     }
                                     actions={
                                         <>
                                             <Select value={rule.mode} onValueChange={mode => onChange(c.id, { ...rule, mode: mode as CoworkerMode })}>
-                                                <SelectTrigger size="sm" className="w-32" aria-label={t('notificationsFor', { name: c.name })}>
+                                                <SelectTrigger size="sm" className="w-36" aria-label={t('notificationsFor', { name: c.name })}>
                                                     <SelectValue />
                                                 </SelectTrigger>
                                                 <SelectContent>

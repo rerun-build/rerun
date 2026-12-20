@@ -67,7 +67,7 @@
         }
     },
     "settings": {
-        "scopeTitle": "알림 받을 항목",
+        "scopeTitle": "알림 받을 내용",
         "recommended": "추천",
         "notificationsFor": "{name} 알림",
         "scopes": {
@@ -111,20 +111,21 @@
             "allSettings": "모든 알림 설정"
         },
         "perCoworker": {
-            "title": "동료별",
-            "detail": "각 동료의 종 아이콘에서도 설정할 수 있어요.",
+            "title": "따로 설정한 coworker",
+            "detail": "위 설정을 따르지 않는 coworker예요. 각 coworker의 종 아이콘에서도 설정할 수 있어요.",
             "add": "추가",
             "allListed": "모든 동료가 이미 목록에 있어요",
-            "empty": "모든 동료가 위 규칙을 따라요.",
+            "empty": "모두 위 설정을 따라요.",
             "following": "예약 작업 팔로우 중",
             "alreadyDefault": "{name}에 이미 내 설정이 적용돼 있어요",
-            "reset": "{name} 초기화"
+            "reset": "{name} 초기화",
+            "emptyTitle": "따로 설정한 coworker가 없어요"
         },
         "channels": {
-            "title": "받는 방법",
+            "title": "알림 받는 곳",
             "toast": {
-                "label": "앱 내 토스트",
-                "description": "{brand} 앱이 열려 있을 때 받은편지함 위에 표시돼요."
+                "label": "앱에서",
+                "description": "{brand}이(가) 열려 있을 때 받은편지함 위에 말풍선이 떠요."
             },
             "sound": {
                 "label": "소리",
@@ -134,7 +135,10 @@
             "email": {
                 "label": "이메일",
                 "description": "자리를 비운 사이 내가 필요할 때. 건마다 이메일 한 통, 하루 최대 3통."
-            }
+            },
+            "detail": "실행이 나와 관련될 때, 위 설정에 따라 알려요.",
+            "silentDetail": "위에서 “받지 않음”을 선택한 동안에는 아무것도 보내지 않아요.",
+            "silentReason": "위에서 “받지 않음”을 선택했어요"
         },
         "accountEmails": {
             "title": "계정 이메일",
@@ -151,7 +155,7 @@
         "networkError": "네트워크 오류",
         "alerts": {
             "title": "알림 받을 상황",
-            "detail": "내가 볼 수 있는 실행을 기준으로 집계해요.",
+            "detail": "나만 보는 알림이에요. 내가 볼 수 있는 실행을 기준으로 집계해요.",
             "kinds": {
                 "failures": {
                     "label": "실행 실패"
@@ -187,12 +191,12 @@
             "estimate": "{count, plural, =0 {최근 7일 동안은 알림이 오지 않았을 거예요.} =1 {최근 7일 동안 1번 알림이 왔을 거예요.} other {최근 7일 동안 #번 알림이 왔을 거예요.}}",
             "rules": {
                 "add": "새 알림 규칙",
-                "toggle": "이 알림 켜기 또는 끄기",
                 "fired": "{count, plural, =0 {이번 주는 조용했어요} =1 {이번 주 1번 알림이 왔어요} other {이번 주 #번 알림이 왔어요}}",
                 "startTitle": "하나로 시작하세요",
                 "startDetail": "하나를 고른 다음 조정하세요.",
                 "use": "이 알림 사용",
-                "limit": "알림은 최대 {max}개까지 설정할 수 있어요. 새로 추가하려면 하나를 삭제하세요."
+                "limit": "알림은 최대 {max}개까지 설정할 수 있어요. 새로 추가하려면 하나를 삭제하세요.",
+                "off": "꺼짐"
             },
             "values": {
                 "failures": "{count, plural, other {실행 #개}}",
@@ -205,15 +209,14 @@
                 "approvals": "승인이 <countToken></countToken> 넘게 대기하면 <scopeToken></scopeToken> 기준으로 <channelToken></channelToken> 알려주세요."
             },
             "editor": {
-                "description": "바로 저장돼요.",
-                "back": "알림 규칙",
                 "delete": "알림 규칙 삭제",
                 "confirmTitle": "이 알림 규칙을 삭제할까요?",
                 "confirmDescription": "이 일이 생겨도 더 이상 알려드리지 않아요."
             },
             "loadFailed": "알림 규칙을 불러오지 못했어요.",
             "retry": "다시 시도"
-        }
+        },
+        "scopeDetail": "이 workspace에서만 적용돼요. 다른 workspace는 각자의 설정을 유지해요."
     },
     "emailPreferences": {
         "coworkerTitle": "동료 알림",

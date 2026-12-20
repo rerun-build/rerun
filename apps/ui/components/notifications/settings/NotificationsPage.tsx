@@ -1,18 +1,10 @@
 'use client'
 
-import { Trash2 } from '@/lib/icons'
 import { AgentCombobox } from '@/components/agent/AgentCombobox'
-import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
-import { useSettingsSubPage } from '@/components/settings/settings-sub-page'
 import { CoworkerNotificationSettings } from '@/components/notifications/settings/CoworkerNotificationSettings'
-import { RUN_ALERT_ICONS } from '@/components/notifications/settings/run-alerts'
-import { RunAlertEditor } from '@/components/notifications/settings/RunAlertEditor'
 import { RunAlertsLoadError, RunAlertsRuleList, RunAlertsSkeleton } from '@/components/notifications/settings/RunAlertsRuleList'
-import { Button } from '@/components/ui/button'
-import { PanelSteps } from '@/components/ui/panel-steps'
 import { useNotificationPrefs } from '@/hooks/useNotificationPrefs'
-import { useAlertEstimate, useRunAlerts } from '@/hooks/useRunAlerts'
-import { upsertAlert } from '@/lib/notifications/run-alerts'
+import { useRunAlerts } from '@/hooks/useRunAlerts'
 import { useBoardStore } from '@/stores/board.store'
 import { useNotificationsStore } from '@/stores/notifications.store'
 import { useTranslations } from 'next-intl'
@@ -40,13 +32,12 @@ export function CoworkerNotificationsPage() {
     )
 }
 
-// The alerts on runs: the list, then one alert as a step the header goes back from.
+// The alerts on runs, each one set in place under its switch.
 export function RunAlertsPage() {
-    const ta = useTranslations('notifications.settings.alerts')
     const agents = useBoardStore(s => s.agents)
     const runAlerts = useRunAlerts()
-    // An alert that went off lands on its rule once: going back to the list stays there.
-    const [editingId, setEditingId] = useState<string | null>(() => useNotificationsStore.getState().alertId)
+    // An alert that went off lands on its rule once.
+    const [focusId] = useState(() => useNotificationsStore.getState().alertId)
     useEffect(() => {
         useNotificationsStore.setState({ alertId: null })
     }, [])
@@ -54,44 +45,11 @@ export function RunAlertsPage() {
     // The Chief of Staff's conversations are each member's own: an alert counts the board's coworkers.
     const alertCoworkers = useMemo(() => agents.map(agent => ({ id: agent.id, name: agent.name })), [agents])
     const alerts = runAlerts.alerts
-    const editing = alerts?.find(alert => alert.id === editingId)
-    const estimate = useAlertEstimate(editing)
-
-    useSettingsSubPage(
-        editing
-            ? {
-                  key: `alert-${editing.id}`,
-                  icon: RUN_ALERT_ICONS[editing.kind],
-                  title: ta(`kinds.${editing.kind}.label`),
-                  description: ta('editor.description'),
-                  onBack: () => setEditingId(null),
-                  backLabel: ta('editor.back'),
-                  actions: (
-                      <ConfirmDialog
-                          title={ta('editor.confirmTitle')}
-                          description={ta('editor.confirmDescription')}
-                          confirmLabel={ta('editor.delete')}
-                          onConfirm={() => {
-                              runAlerts.update((alerts ?? []).filter(alert => alert.id !== editing.id))
-                              setEditingId(null)
-                          }}
-                      >
-                          <Button type="button" variant="ghost" size="icon-sm" aria-label={ta('editor.delete')} className="text-muted-foreground hover:text-destructive">
-                              <Trash2 />
-                          </Button>
-                      </ConfirmDialog>
-                  ),
-              }
-            : null
-    )
 
     return (
-        <PanelSteps stepKey={editing ? 'alert' : 'list'} depth={editing ? 1 : 0}>
-            <div className="px-4 py-5">
-                {editing && <RunAlertEditor alert={editing} coworkers={alertCoworkers} estimate={estimate} onChange={next => runAlerts.update(upsertAlert(alerts ?? [], next))} />}
-                {!editing && alerts && <RunAlertsRuleList alerts={alerts} coworkers={alertCoworkers} onChange={runAlerts.update} onEdit={setEditingId} fired={runAlerts.fired} />}
-                {!alerts && (runAlerts.loadFailed ? <RunAlertsLoadError onRetry={runAlerts.retry} /> : <RunAlertsSkeleton />)}
-            </div>
-        </PanelSteps>
+        <div className="px-4 py-5">
+            {alerts && <RunAlertsRuleList alerts={alerts} coworkers={alertCoworkers} onChange={runAlerts.update} fired={runAlerts.fired} focusId={focusId} />}
+            {!alerts && (runAlerts.loadFailed ? <RunAlertsLoadError onRetry={runAlerts.retry} /> : <RunAlertsSkeleton />)}
+        </div>
     )
 }

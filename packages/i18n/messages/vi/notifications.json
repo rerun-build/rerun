@@ -67,7 +67,7 @@
         }
     },
     "settings": {
-        "scopeTitle": "Thông báo cho tôi về",
+        "scopeTitle": "Điều gì thông báo cho bạn",
         "recommended": "Khuyên dùng",
         "notificationsFor": "Thông báo cho {name}",
         "scopes": {
@@ -111,20 +111,21 @@
             "allSettings": "Tất cả cài đặt thông báo"
         },
         "perCoworker": {
-            "title": "Theo từng coworker",
-            "detail": "Cũng có thể đặt từ biểu tượng chuông trên mỗi coworker.",
+            "title": "Coworker có quy tắc riêng",
+            "detail": "Những coworker không theo cài đặt phía trên. Cũng chỉnh được từ chuông của từng coworker.",
             "add": "Thêm",
             "allListed": "Mọi coworker đã có trong danh sách",
-            "empty": "Mọi coworker đều theo quy tắc ở trên.",
+            "empty": "Tất cả đều theo cài đặt phía trên.",
             "following": "Đang theo dõi các tác vụ theo lịch của nó",
             "alreadyDefault": "{name} đã theo cài đặt của bạn",
-            "reset": "Đặt lại {name}"
+            "reset": "Đặt lại {name}",
+            "emptyTitle": "Không có coworker riêng"
         },
         "channels": {
-            "title": "Cách thức",
+            "title": "Nơi bạn được báo",
             "toast": {
-                "label": "Thông báo nổi trong ứng dụng",
-                "description": "Hiện lên phía trên hộp thư của bạn khi {brand} đang mở."
+                "label": "Trong ứng dụng",
+                "description": "Một bong bóng phía trên hộp thư đến khi {brand} đang mở."
             },
             "sound": {
                 "label": "Âm thanh",
@@ -134,7 +135,10 @@
             "email": {
                 "label": "Email",
                 "description": "Khi cần đến bạn lúc bạn vắng mặt. Một email cho mỗi sự cố, không quá 3 email mỗi ngày."
-            }
+            },
+            "detail": "Khi một lượt chạy liên quan đến bạn, theo cài đặt phía trên.",
+            "silentDetail": "Không có gì được gửi cho bạn khi “Không có gì” đang được chọn phía trên.",
+            "silentReason": "Bạn đã chọn “Không có gì” phía trên"
         },
         "accountEmails": {
             "title": "Email tài khoản",
@@ -151,7 +155,7 @@
         "networkError": "Lỗi mạng",
         "alerts": {
             "title": "Cảnh báo tôi khi",
-            "detail": "Tính trên các lượt chạy bạn có thể thấy.",
+            "detail": "Chỉ của riêng bạn. Tính trên các lượt chạy bạn có thể thấy.",
             "kinds": {
                 "failures": {
                     "label": "Lượt chạy thất bại"
@@ -187,12 +191,12 @@
             "estimate": "{count, plural, =0 {Sẽ không kích hoạt trong 7 ngày qua.} other {Sẽ kích hoạt # lần trong 7 ngày qua.}}",
             "rules": {
                 "add": "Cảnh báo mới",
-                "toggle": "Bật hoặc tắt cảnh báo này",
                 "fired": "{count, plural, =0 {Yên ắng tuần này} other {Đã kích hoạt # lần tuần này}}",
                 "startTitle": "Bắt đầu với một cảnh báo",
                 "startDetail": "Chọn một cái, rồi điều chỉnh.",
                 "use": "Dùng cảnh báo này",
-                "limit": "Bạn có thể đặt tối đa {max} cảnh báo. Hãy xóa một cái để thêm cái khác."
+                "limit": "Bạn có thể đặt tối đa {max} cảnh báo. Hãy xóa một cái để thêm cái khác.",
+                "off": "Đã tắt"
             },
             "values": {
                 "failures": "{count, plural, other {# lượt chạy}}",
@@ -205,15 +209,14 @@
                 "approvals": "Báo cho tôi khi một phê duyệt chờ quá <countToken></countToken>, cho <scopeToken></scopeToken>, <channelToken></channelToken>."
             },
             "editor": {
-                "description": "Tự động lưu khi bạn chỉnh.",
-                "back": "Cảnh báo",
                 "delete": "Xóa cảnh báo",
                 "confirmTitle": "Xóa cảnh báo này?",
                 "confirmDescription": "Bạn sẽ không còn được báo khi việc đó xảy ra."
             },
             "loadFailed": "Không thể tải các cảnh báo của bạn.",
             "retry": "Thử lại"
-        }
+        },
+        "scopeDetail": "Chỉ trong workspace này: các workspace khác của bạn giữ cài đặt riêng."
     },
     "emailPreferences": {
         "coworkerTitle": "Thông báo của coworker",

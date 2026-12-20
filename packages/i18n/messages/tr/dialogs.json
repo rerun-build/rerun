@@ -965,14 +965,11 @@
             "soul": "Soul"
         },
         "table": {
-            "title": "Olaylar",
-            "when": "Ne zaman",
-            "who": "Kim",
-            "what": "Ne",
-            "box": "Box",
-            "from": "Kaynak",
+            "title": "{count, plural, one {# olay} other {# olay}}",
             "more": "{count} tane daha göster",
-            "none": "Bu filtrelerle eşleşen olay yok"
+            "none": "Bu filtrelerle eşleşen olay yok",
+            "description": "En yenisi önce. Ayrıntı için bir satırı açın.",
+            "inBox": "{sentence} · {box}"
         },
         "sources": {
             "app": "{brand} uygulaması",
@@ -981,13 +978,10 @@
             "run": "Coworker çalıştırması"
         },
         "detail": {
-            "what": "İşlem",
             "who": "Yapan",
             "when": "Tarih",
             "change": "Değişiklik",
-            "box": "Box",
-            "source": "Kaynak",
-            "noBox": "Tüm çalışma alanı"
+            "source": "Kaynak"
         },
         "empty": {
             "title": "Henüz kayıt yok",

@@ -965,14 +965,11 @@
             "soul": "ソウル"
         },
         "table": {
-            "title": "イベント",
-            "when": "日時",
-            "who": "ユーザー",
-            "what": "内容",
-            "box": "Box",
-            "from": "経由",
+            "title": "{count, plural, other {#件のイベント}}",
             "more": "さらに{count}件を表示",
-            "none": "これらのフィルターに一致するイベントはありません"
+            "none": "これらのフィルターに一致するイベントはありません",
+            "description": "新しい順。行を開くと変更内容が表示されます。",
+            "inBox": "{sentence} · {box}"
         },
         "sources": {
             "app": "{brand}アプリ",
@@ -981,13 +978,10 @@
             "run": "コワーカーの実行"
         },
         "detail": {
-            "what": "アクション",
             "who": "実行者",
             "when": "日時",
             "change": "変更内容",
-            "box": "Box",
-            "source": "経由",
-            "noBox": "ワークスペース全体"
+            "source": "経由"
         },
         "empty": {
             "title": "まだ記録はありません",

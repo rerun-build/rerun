@@ -67,7 +67,7 @@
         }
     },
     "settings": {
-        "scopeTitle": "通知する内容",
+        "scopeTitle": "通知の対象",
         "recommended": "おすすめ",
         "notificationsFor": "{name}の通知",
         "scopes": {
@@ -111,20 +111,21 @@
             "allSettings": "すべての通知設定"
         },
         "perCoworker": {
-            "title": "コワーカーごと",
-            "detail": "各コワーカーのベルからも設定できます。",
+            "title": "個別に設定したコワーカー",
+            "detail": "上の設定に従わないコワーカー。各コワーカーのベルからも設定できます。",
             "add": "追加",
             "allListed": "すべてのコワーカーがすでに一覧にあります",
-            "empty": "すべてのコワーカーが上のルールに従います。",
+            "empty": "すべて上の設定に従います。",
             "following": "スケジュールタスクをフォロー中",
             "alreadyDefault": "{name}はすでにあなたの設定に従っています",
-            "reset": "{name}をリセット"
+            "reset": "{name}をリセット",
+            "emptyTitle": "個別に設定したコワーカーはいません"
         },
         "channels": {
-            "title": "通知方法",
+            "title": "通知の受け取り方",
             "toast": {
-                "label": "アプリ内のトースト",
-                "description": "{brand}を開いている間、受信トレイの上に表示されます。"
+                "label": "アプリ内",
+                "description": "{brand} を開いているとき、受信トレイの上に表示されます。"
             },
             "sound": {
                 "label": "サウンド",
@@ -134,7 +135,10 @@
             "email": {
                 "label": "メール",
                 "description": "不在中にあなたの対応が必要になったとき。1件の事象につきメール1通、1日3通までです。"
-            }
+            },
+            "detail": "実行があなたに関係するとき、上の設定に従って通知します。",
+            "silentDetail": "上で「なし」を選んでいる間は何も送信されません。",
+            "silentReason": "上で「なし」を選んでいます"
         },
         "accountEmails": {
             "title": "アカウントのメール",
@@ -151,7 +155,7 @@
         "networkError": "ネットワークエラー",
         "alerts": {
             "title": "アラートの条件",
-            "detail": "あなたが閲覧できる実行を対象に集計します。",
+            "detail": "あなた専用です。あなたが閲覧できる実行を対象に集計します。",
             "kinds": {
                 "failures": {
                     "label": "実行の失敗"
@@ -187,12 +191,12 @@
             "estimate": "{count, plural, =0 {過去7日間では発生しませんでした。} other {過去7日間で#回発生していました。}}",
             "rules": {
                 "add": "新しいアラート",
-                "toggle": "このアラートのオン・オフを切り替え",
                 "fired": "{count, plural, =0 {今週は発生なし} other {今週#回発生}}",
                 "startTitle": "まずは1つから",
                 "startDetail": "1つ選んで、あとから調整してください。",
                 "use": "このアラートを使う",
-                "limit": "アラートは{max}件まで設定できます。追加するには1件削除してください。"
+                "limit": "アラートは{max}件まで設定できます。追加するには1件削除してください。",
+                "off": "オフ"
             },
             "values": {
                 "failures": "{count, plural, other {#件の実行}}",
@@ -205,15 +209,14 @@
                 "approvals": "<scopeToken></scopeToken>で承認が<countToken></countToken>以上待機したら、<channelToken></channelToken>で通知します。"
             },
             "editor": {
-                "description": "変更は自動で保存されます。",
-                "back": "アラート",
                 "delete": "アラートを削除",
                 "confirmTitle": "このアラートを削除しますか？",
                 "confirmDescription": "発生しても通知されなくなります。"
             },
             "loadFailed": "アラートを読み込めませんでした。",
             "retry": "再試行"
-        }
+        },
+        "scopeDetail": "この workspace のみ：他の workspace はそれぞれの設定を保持します。"
     },
     "emailPreferences": {
         "coworkerTitle": "コワーカーの通知",

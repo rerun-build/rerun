@@ -67,7 +67,7 @@
         }
     },
     "settings": {
-        "scopeTitle": "Benachrichtige mich über",
+        "scopeTitle": "Was dich benachrichtigt",
         "recommended": "Empfohlen",
         "notificationsFor": "Benachrichtigungen für {name}",
         "scopes": {
@@ -111,20 +111,21 @@
             "allSettings": "Alle Benachrichtigungseinstellungen"
         },
         "perCoworker": {
-            "title": "Pro Coworker",
-            "detail": "Auch über die Glocke an jedem Coworker einstellbar.",
+            "title": "Coworker mit eigener Regel",
+            "detail": "Die, die nicht der Einstellung oben folgen. Auch über die Glocke jedes Coworkers einstellbar.",
             "add": "Hinzufügen",
             "allListed": "Alle Coworker sind schon aufgeführt",
-            "empty": "Jeder Coworker folgt der Regel oben.",
+            "empty": "Alle folgen der Einstellung oben.",
             "following": "Folgt den geplanten Aufgaben",
             "alreadyDefault": "{name} folgt bereits deiner Einstellung",
-            "reset": "{name} zurücksetzen"
+            "reset": "{name} zurücksetzen",
+            "emptyTitle": "Kein Coworker mit eigener Regel"
         },
         "channels": {
-            "title": "Wie",
+            "title": "Wo du benachrichtigt wirst",
             "toast": {
-                "label": "Hinweis in der App",
-                "description": "Erscheint über deinem Posteingang, solange {brand} offen ist."
+                "label": "In der App",
+                "description": "Eine Blase über deinem Posteingang, solange {brand} geöffnet ist."
             },
             "sound": {
                 "label": "Ton",
@@ -134,7 +135,10 @@
             "email": {
                 "label": "E-Mail",
                 "description": "Wenn er dich braucht, während du weg bist. Eine E-Mail pro Vorfall, nie mehr als 3 am Tag."
-            }
+            },
+            "detail": "Wenn eine Ausführung dich betrifft, gemäß der Einstellung oben.",
+            "silentDetail": "Dir wird nichts gesendet, solange oben „Nichts“ gewählt ist.",
+            "silentReason": "Du hast oben „Nichts“ gewählt"
         },
         "accountEmails": {
             "title": "Konto-E-Mails",
@@ -151,7 +155,7 @@
         "networkError": "Netzwerkfehler",
         "alerts": {
             "title": "Warne mich, wenn",
-            "detail": "Gezählt wird bei den Ausführungen, die du sehen kannst.",
+            "detail": "Nur für dich, bei den Ausführungen, die du siehst.",
             "kinds": {
                 "failures": {
                     "label": "Ausführungen schlagen fehl"
@@ -187,12 +191,12 @@
             "estimate": "{count, plural, =0 {Hätte in den letzten 7 Tagen nicht ausgelöst.} one {Hätte in den letzten 7 Tagen einmal ausgelöst.} other {Hätte in den letzten 7 Tagen # Mal ausgelöst.}}",
             "rules": {
                 "add": "Neue Warnung",
-                "toggle": "Diese Warnung ein- oder ausschalten",
                 "fired": "{count, plural, =0 {Diese Woche ruhig} one {Diese Woche einmal ausgelöst} other {Diese Woche # Mal ausgelöst}}",
                 "startTitle": "Fang mit einer an",
                 "startDetail": "Wähle eine aus und passe sie an.",
                 "use": "Diese Warnung verwenden",
-                "limit": "Du kannst bis zu {max} Warnungen einrichten. Lösche eine, um eine neue hinzuzufügen."
+                "limit": "Du kannst bis zu {max} Warnungen einrichten. Lösche eine, um eine neue hinzuzufügen.",
+                "off": "Aus"
             },
             "values": {
                 "failures": "{count, plural, one {# Ausführung} other {# Ausführungen}}",
@@ -205,15 +209,14 @@
                 "approvals": "Sag mir Bescheid, wenn eine Freigabe länger als <countToken></countToken> wartet, für <scopeToken></scopeToken>, <channelToken></channelToken>."
             },
             "editor": {
-                "description": "Wird automatisch gespeichert.",
-                "back": "Warnungen",
                 "delete": "Warnung löschen",
                 "confirmTitle": "Diese Warnung löschen?",
                 "confirmDescription": "Du erfährst dann nicht mehr, wenn es passiert."
             },
             "loadFailed": "Deine Warnungen konnten nicht geladen werden.",
             "retry": "Erneut versuchen"
-        }
+        },
+        "scopeDetail": "Nur in diesem Workspace: Deine anderen Workspaces behalten ihre Einstellung."
     },
     "emailPreferences": {
         "coworkerTitle": "Coworker-Benachrichtigungen",

@@ -67,7 +67,7 @@
         }
     },
     "settings": {
-        "scopeTitle": "Avvisami su",
+        "scopeTitle": "Cosa ti notifica",
         "recommended": "Consigliato",
         "notificationsFor": "Notifiche per {name}",
         "scopes": {
@@ -111,20 +111,21 @@
             "allSettings": "Tutte le impostazioni di notifica"
         },
         "perCoworker": {
-            "title": "Per coworker",
-            "detail": "Si imposta anche dalla campanella di ogni coworker.",
+            "title": "Coworker a parte",
+            "detail": "Quelli che non seguono l’impostazione sopra. Si imposta anche dalla campanella di ogni coworker.",
             "add": "Aggiungi",
             "allListed": "Tutti i coworker sono già in elenco",
-            "empty": "Tutti i coworker seguono la regola qui sopra.",
+            "empty": "Ognuno segue l’impostazione sopra.",
             "following": "Segue le sue attività pianificate",
             "alreadyDefault": "{name} segue già la tua impostazione",
-            "reset": "Reimposta {name}"
+            "reset": "Reimposta {name}",
+            "emptyTitle": "Nessun coworker a parte"
         },
         "channels": {
-            "title": "Come",
+            "title": "Dove ricevi gli avvisi",
             "toast": {
-                "label": "Popup nell'app",
-                "description": "Compare sopra la posta in arrivo mentre {brand} è aperto."
+                "label": "Nell’app",
+                "description": "Una bolla sopra la tua inbox mentre {brand} è aperto."
             },
             "sound": {
                 "label": "Suono",
@@ -134,7 +135,10 @@
             "email": {
                 "label": "Email",
                 "description": "Quando serve il tuo intervento e non ci sei. Una email per incidente, mai più di 3 al giorno."
-            }
+            },
+            "detail": "Quando un’esecuzione ti riguarda, secondo l’impostazione sopra.",
+            "silentDetail": "Non ti viene inviato nulla finché è scelto “Niente” sopra.",
+            "silentReason": "Hai scelto “Niente” sopra"
         },
         "accountEmails": {
             "title": "Email dell'account",
@@ -151,7 +155,7 @@
         "networkError": "Errore di rete",
         "alerts": {
             "title": "Avvisami quando",
-            "detail": "Sulle esecuzioni che vedi.",
+            "detail": "Solo per te. Sulle esecuzioni che vedi.",
             "kinds": {
                 "failures": {
                     "label": "Esecuzioni fallite"
@@ -187,12 +191,12 @@
             "estimate": "{count, plural, =0 {Non sarebbe scattato negli ultimi 7 giorni.} one {Sarebbe scattato una volta negli ultimi 7 giorni.} other {Sarebbe scattato # volte negli ultimi 7 giorni.}}",
             "rules": {
                 "add": "Nuovo avviso",
-                "toggle": "Attiva o disattiva questo avviso",
                 "fired": "{count, plural, =0 {Silenzio questa settimana} one {Scattato una volta questa settimana} other {Scattato # volte questa settimana}}",
                 "startTitle": "Parti da uno",
                 "startDetail": "Scegline uno, poi regolalo.",
                 "use": "Usa questo avviso",
-                "limit": "Puoi impostare fino a {max} avvisi. Eliminane uno per aggiungerne un altro."
+                "limit": "Puoi impostare fino a {max} avvisi. Eliminane uno per aggiungerne un altro.",
+                "off": "Disattivata"
             },
             "values": {
                 "failures": "{count, plural, one {# esecuzione} other {# esecuzioni}}",
@@ -205,15 +209,14 @@
                 "approvals": "Avvisami quando un'approvazione resta in attesa per più di <countToken></countToken>, per <scopeToken></scopeToken>, <channelToken></channelToken>."
             },
             "editor": {
-                "description": "Salvato man mano.",
-                "back": "Avvisi",
                 "delete": "Elimina avviso",
                 "confirmTitle": "Eliminare questo avviso?",
                 "confirmDescription": "Non verrai più avvisato quando succede."
             },
             "loadFailed": "Impossibile caricare i tuoi avvisi.",
             "retry": "Riprova"
-        }
+        },
+        "scopeDetail": "Solo in questo workspace: gli altri tuoi workspace mantengono la loro impostazione."
     },
     "emailPreferences": {
         "coworkerTitle": "Notifiche dei coworker",

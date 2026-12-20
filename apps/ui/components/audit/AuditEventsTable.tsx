@@ -1,108 +1,138 @@
 'use client'
 
 import { type AuditEvent, auditCategoryOf } from '@rerun/contracts'
-import { formatDate } from '@rerun/i18n/format'
+import { calendarDaysBetween, formatDate, messageDayLabel } from '@rerun/i18n/format'
+import { PanelList, PanelSection } from '@rerun/ui/primitives'
+import { AnimatedSize } from '@rerun/ui/steps'
 import { useLocale } from 'next-intl'
-import { Fragment, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
-import { Section } from '@/components/usage/UsageParts'
-import { ChevronRightIcon, SearchIcon } from '@/lib/icons'
+import { PANEL_ROW_HOVER, PANEL_ROW_SEPARATOR } from '@/components/ui/panel-row'
+import { BoxIcon, ChevronDown, SearchIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
+import { AuditEventDetail } from './AuditEventDetail'
 import { AuditActorAvatar, CATEGORY_ICONS, useAuditText } from './audit-shared'
 
 const PAGE = 15
-const GRID = 'grid-cols-[6.5rem_minmax(0,0.9fr)_minmax(0,1.9fr)_minmax(0,0.7fr)_1rem]'
+const GRID = '@3xl:grid @3xl:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)_minmax(0,0.7fr)_4.5rem_1rem] @3xl:items-center'
 
-// The runs table of the Usage dialog, on the events of the log, broken into days.
-export function AuditEventsTable({ events, onOpen }: { events: AuditEvent[]; onOpen: (event: AuditEvent) => void }) {
+type Day = { key: string; label: string; events: AuditEvent[] }
+
+// "Today", "Yesterday", then the whole date: a day's title reads alone.
+function dayLabel(iso: string, locale: string, now: number) {
+    if (calendarDaysBetween(new Date(iso), new Date(now)) <= 1) return messageDayLabel(iso, locale, new Date(now))
+    return formatDate(iso, locale, { weekday: 'long', month: 'long', day: 'numeric' })
+}
+
+// The events of the log, one list per day, each opening in place on what changed and where from.
+export function AuditEventsTable({ events, now }: { events: AuditEvent[]; now: number }) {
     const text = useAuditText()
     const locale = useLocale()
     const [query, setQuery] = useState('')
     const [shown, setShown] = useState(PAGE)
+    const [openId, setOpenId] = useState<string | null>(null)
 
     const matching = useMemo(() => {
         const needle = query.trim().toLowerCase()
         if (!needle) return events
         return events.filter(event => [text.sentence(event), text.actorName(event.actor), event.box ?? ''].some(value => value.toLowerCase().includes(needle)))
     }, [events, query, text])
-    const visible = matching.slice(0, shown)
-    const dayOf = (iso: string) => formatDate(iso, locale, { weekday: 'long', month: 'long', day: 'numeric' })
-    const timeOf = (iso: string) => formatDate(iso, locale, { hour: '2-digit', minute: '2-digit' })
+
+    const days = useMemo(() => {
+        const groups: Day[] = []
+        for (const event of matching.slice(0, shown)) {
+            const key = new Date(event.at).toDateString()
+            const last = groups.at(-1)
+            if (last?.key === key) last.events.push(event)
+            else groups.push({ key, label: dayLabel(event.at, locale, now), events: [event] })
+        }
+        return groups
+    }, [matching, shown, locale, now])
 
     return (
-        <Section
-            title={
-                <span>
-                    {text.t('table.title')} <span className="font-normal text-muted-foreground tabular-nums">{matching.length}</span>
-                </span>
-            }
-            actions={
-                <InputGroup className="h-8 w-full sm:w-56">
-                    <InputGroupAddon>
-                        <SearchIcon />
-                    </InputGroupAddon>
-                    <InputGroupInput value={query} onChange={event => setQuery(event.target.value)} placeholder={text.t('filters.search')} />
-                </InputGroup>
-            }
-        >
-            <div className="@container min-w-0 overflow-hidden rounded-xl ring-1 ring-border">
-                <div className={cn('hidden gap-3 border-b bg-muted/40 px-3 py-2 text-[11px] font-medium text-muted-foreground @2xl:grid', GRID)}>
-                    <span>{text.t('table.when')}</span>
-                    <span>{text.t('table.who')}</span>
-                    <span>{text.t('table.what')}</span>
-                    <span>{text.t('table.box')}</span>
-                    <span />
+        <div className="@container flex flex-col gap-4">
+            <PanelSection
+                label={text.t('table.title', { count: matching.length })}
+                description={text.t('table.description')}
+                aside={
+                    <InputGroup className="h-8 w-40 @md:w-56">
+                        <InputGroupAddon>
+                            <SearchIcon />
+                        </InputGroupAddon>
+                        <InputGroupInput value={query} onChange={event => setQuery(event.target.value)} placeholder={text.t('filters.search')} aria-label={text.t('filters.search')} />
+                    </InputGroup>
+                }
+            />
+            {matching.length === 0 ? (
+                <PanelList>
+                    <p className="px-4 py-8 text-center text-sm text-muted-foreground">{text.t('table.none')}</p>
+                </PanelList>
+            ) : (
+                <div className="flex flex-col gap-5">
+                    {days.map(day => (
+                        <section key={day.key} className="flex flex-col gap-2">
+                            <h4 className="text-xs font-medium text-muted-foreground first-letter:uppercase">{day.label}</h4>
+                            <PanelList>
+                                {day.events.map(event => (
+                                    <EventRow key={event.id} event={event} open={openId === event.id} onToggle={() => setOpenId(current => (current === event.id ? null : event.id))} />
+                                ))}
+                            </PanelList>
+                        </section>
+                    ))}
+                    {matching.length > shown && (
+                        <button type="button" onClick={() => setShown(count => count + PAGE)} className="self-center rounded-lg px-3 py-1.5 text-sm text-muted-foreground transition-colors duration-(--motion-fast) ease-standard hover:bg-muted/60 hover:text-foreground">
+                            {text.t('table.more', { count: Math.min(PAGE, matching.length - shown) })}
+                        </button>
+                    )}
                 </div>
-                <ul className="divide-y">
-                    {visible.map((event, index) => {
-                        const CategoryIcon = CATEGORY_ICONS[auditCategoryOf(event)]
-                        const newDay = (index === 0 || dayOf(visible[index - 1].at) !== dayOf(event.at))
-                        return (
-                            <Fragment key={event.id}>
-                                {newDay && <li className="bg-muted/40 px-3 py-1.5 text-[11px] font-medium text-muted-foreground first-letter:uppercase">{dayOf(event.at)}</li>}
-                                <li>
-                                    <button type="button" onClick={() => onOpen(event)} className="group w-full px-3 py-2 text-start text-sm transition-colors hover:bg-muted/40">
-                                        <div className={cn('hidden items-center gap-3 @2xl:grid', GRID)}>
-                                            <span className="text-xs text-muted-foreground tabular-nums">{timeOf(event.at)}</span>
-                                            <span className="flex min-w-0 items-center gap-2">
-                                                <AuditActorAvatar actor={event.actor} size={20} />
-                                                <span className="truncate">{text.actorName(event.actor)}</span>
-                                            </span>
-                                            <span className="flex min-w-0 items-center gap-2">
-                                                <CategoryIcon className="size-3.5 shrink-0 text-muted-foreground" />
-                                                <span className="truncate">{text.sentence(event)}</span>
-                                            </span>
-                                            <span className="truncate text-xs text-muted-foreground">{event.box ?? text.t('filters.noBox')}</span>
-                                            <ChevronRightIcon className="size-4 text-muted-foreground opacity-40 transition-opacity group-hover:opacity-100" />
-                                        </div>
-                                        <div className="flex items-start gap-2.5 @2xl:hidden">
-                                            <AuditActorAvatar actor={event.actor} size={24} />
-                                            <div className="min-w-0 flex-1">
-                                                <div className="flex items-center justify-between gap-2">
-                                                    <span className="truncate font-medium">{text.actorName(event.actor)}</span>
-                                                    <span className="shrink-0 text-[11px] text-muted-foreground tabular-nums">{timeOf(event.at)}</span>
-                                                </div>
-                                                <p className="mt-0.5 flex items-start gap-1.5 text-xs text-muted-foreground">
-                                                    <CategoryIcon className="mt-px size-3.5 shrink-0" />
-                                                    <span className="min-w-0">{event.box ? `${text.sentence(event)} · ${event.box}` : text.sentence(event)}</span>
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </button>
-                                </li>
-                            </Fragment>
-                        )
-                    })}
-                    {matching.length === 0 && <li className="px-3 py-8 text-center text-sm text-muted-foreground">{text.t('table.none')}</li>}
-                </ul>
-                {matching.length > shown && (
-                    <button type="button" onClick={() => setShown(count => count + PAGE)} className="w-full border-t px-3 py-2 text-sm text-muted-foreground hover:bg-muted/40 hover:text-foreground">
-                        {text.t('table.more', { count: Math.min(PAGE, matching.length - shown) })}
-                    </button>
-                )}
-            </div>
-        </Section>
+            )}
+        </div>
+    )
+}
+
+// Columns on a wide page, the actor over the sentence on a narrow one.
+function EventRow({ event, open, onToggle }: { event: AuditEvent; open: boolean; onToggle: () => void }) {
+    const text = useAuditText()
+    const locale = useLocale()
+    const CategoryIcon = CATEGORY_ICONS[auditCategoryOf(event)]
+    const time = formatDate(event.at, locale, { hour: '2-digit', minute: '2-digit' })
+    const box = event.box ?? text.t('filters.noBox')
+
+    return (
+        <div className="group/row">
+            <button type="button" aria-expanded={open} onClick={onToggle} className={cn('flex w-full items-start gap-3 ps-4 text-start text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset @3xl:items-center', PANEL_ROW_HOVER)}>
+                <span className="mt-2.5 flex size-6 shrink-0 items-center justify-center @3xl:mt-0">
+                    <AuditActorAvatar actor={event.actor} size={24} />
+                </span>
+                <span className={cn('min-w-0 flex-1 py-2.5 pe-4', PANEL_ROW_SEPARATOR)}>
+                    <span className={cn('hidden gap-4', GRID)}>
+                        <span className="truncate">{text.actorName(event.actor)}</span>
+                        <span className="flex min-w-0 items-center gap-2">
+                            <CategoryIcon className="size-3.5 shrink-0 text-muted-foreground" />
+                            <span className={open ? 'min-w-0 break-words' : 'truncate'}>{text.sentence(event)}</span>
+                        </span>
+                        <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+                            <BoxIcon className="size-3 shrink-0" />
+                            <span className={open ? 'min-w-0 break-words' : 'truncate'}>{box}</span>
+                        </span>
+                        <span className="text-end text-xs whitespace-nowrap text-muted-foreground tabular-nums">{time}</span>
+                        <ChevronDown className={cn('size-4 text-muted-foreground opacity-50 transition-transform duration-(--motion-fast) ease-standard', open && 'rotate-180 opacity-100')} />
+                    </span>
+                    <span className="block @3xl:hidden">
+                        <span className="flex items-baseline justify-between gap-2">
+                            <span className="truncate font-medium">{text.actorName(event.actor)}</span>
+                            <span className="shrink-0 text-[11px] whitespace-nowrap text-muted-foreground tabular-nums">{time}</span>
+                        </span>
+                        <span className="mt-0.5 flex items-start gap-1.5 text-xs text-muted-foreground">
+                            <CategoryIcon className="mt-px size-3.5 shrink-0" />
+                            <span className="min-w-0">{text.t('table.inBox', { sentence: text.sentence(event), box })}</span>
+                        </span>
+                    </span>
+                </span>
+            </button>
+            <AnimatedSize>{open && <AuditEventDetail event={event} />}</AnimatedSize>
+        </div>
     )
 }

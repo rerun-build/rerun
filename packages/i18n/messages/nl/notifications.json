@@ -67,7 +67,7 @@
         }
     },
     "settings": {
-        "scopeTitle": "Meldingen over",
+        "scopeTitle": "Waarover je meldingen krijgt",
         "recommended": "Aanbevolen",
         "notificationsFor": "Meldingen voor {name}",
         "scopes": {
@@ -111,20 +111,21 @@
             "allSettings": "Alle meldingsinstellingen"
         },
         "perCoworker": {
-            "title": "Per coworker",
-            "detail": "Ook in te stellen via de bel bij elke coworker.",
+            "title": "Coworkers apart",
+            "detail": "Wie de instelling hierboven niet volgt. Ook in te stellen via de bel van elke coworker.",
             "add": "Toevoegen",
             "allListed": "Elke coworker staat al in de lijst",
-            "empty": "Elke coworker volgt de regel hierboven.",
+            "empty": "Iedereen volgt de instelling hierboven.",
             "following": "Volgt de geplande taken",
             "alreadyDefault": "{name} volgt je instelling al",
-            "reset": "{name} resetten"
+            "reset": "{name} resetten",
+            "emptyTitle": "Geen coworker apart"
         },
         "channels": {
-            "title": "Hoe",
+            "title": "Waar je gewaarschuwd wordt",
             "toast": {
-                "label": "Melding in de app",
-                "description": "Verschijnt boven je inbox terwijl {brand} open is."
+                "label": "In de app",
+                "description": "Een ballon boven je inbox zolang {brand} open is."
             },
             "sound": {
                 "label": "Geluid",
@@ -134,7 +135,10 @@
             "email": {
                 "label": "E-mail",
                 "description": "Als hij je nodig heeft terwijl je weg bent. Eén e-mail per incident, nooit meer dan 3 per dag."
-            }
+            },
+            "detail": "Als een run jou aangaat, volgens de instelling hierboven.",
+            "silentDetail": "Je krijgt niets zolang hierboven “Niets” gekozen is.",
+            "silentReason": "Je koos hierboven “Niets”"
         },
         "accountEmails": {
             "title": "Account-e-mails",
@@ -151,7 +155,7 @@
         "networkError": "Netwerkfout",
         "alerts": {
             "title": "Waarschuw me als",
-            "detail": "Geteld op de runs die je kunt zien.",
+            "detail": "Alleen voor jou. Geteld op de runs die je kunt zien.",
             "kinds": {
                 "failures": {
                     "label": "Runs mislukken"
@@ -187,12 +191,12 @@
             "estimate": "{count, plural, =0 {Zou de afgelopen 7 dagen niet zijn afgegaan.} one {Zou de afgelopen 7 dagen één keer zijn afgegaan.} other {Zou de afgelopen 7 dagen # keer zijn afgegaan.}}",
             "rules": {
                 "add": "Nieuwe waarschuwing",
-                "toggle": "Deze waarschuwing aan- of uitzetten",
                 "fired": "{count, plural, =0 {Rustig deze week} one {Deze week één keer afgegaan} other {Deze week # keer afgegaan}}",
                 "startTitle": "Begin met één",
                 "startDetail": "Kies er een en pas die aan.",
                 "use": "Deze waarschuwing gebruiken",
-                "limit": "Je kunt tot {max} waarschuwingen instellen. Verwijder er een om een nieuwe toe te voegen."
+                "limit": "Je kunt tot {max} waarschuwingen instellen. Verwijder er een om een nieuwe toe te voegen.",
+                "off": "Uit"
             },
             "values": {
                 "failures": "{count, plural, one {# run} other {# runs}}",
@@ -205,15 +209,14 @@
                 "approvals": "Laat het me weten als een goedkeuring langer dan <countToken></countToken> wacht, voor <scopeToken></scopeToken>, <channelToken></channelToken>."
             },
             "editor": {
-                "description": "Wordt meteen opgeslagen.",
-                "back": "Waarschuwingen",
                 "delete": "Waarschuwing verwijderen",
                 "confirmTitle": "Deze waarschuwing verwijderen?",
                 "confirmDescription": "Je hoort het dan niet meer als het gebeurt."
             },
             "loadFailed": "Je waarschuwingen konden niet worden geladen.",
             "retry": "Opnieuw proberen"
-        }
+        },
+        "scopeDetail": "Alleen in deze workspace: je andere workspaces houden hun instelling."
     },
     "emailPreferences": {
         "coworkerTitle": "Coworker-meldingen",

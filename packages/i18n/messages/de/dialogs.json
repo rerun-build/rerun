@@ -965,14 +965,11 @@
             "soul": "Soul"
         },
         "table": {
-            "title": "Ereignisse",
-            "when": "Wann",
-            "who": "Wer",
-            "what": "Was",
-            "box": "Box",
-            "from": "Quelle",
+            "title": "{count, plural, one {# Ereignis} other {# Ereignisse}}",
             "more": "{count} weitere anzeigen",
-            "none": "Kein Ereignis passt zu diesen Filtern"
+            "none": "Kein Ereignis passt zu diesen Filtern",
+            "description": "Neueste zuerst. Öffne eine Zeile für Details.",
+            "inBox": "{sentence} · {box}"
         },
         "sources": {
             "app": "{brand}-App",
@@ -981,13 +978,10 @@
             "run": "Coworker-Ausführung"
         },
         "detail": {
-            "what": "Aktion",
             "who": "Von",
             "when": "Datum",
             "change": "Änderung",
-            "box": "Box",
-            "source": "Quelle",
-            "noBox": "Ganzer Workspace"
+            "source": "Quelle"
         },
         "empty": {
             "title": "Noch nichts protokolliert",

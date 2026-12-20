@@ -1,24 +1,21 @@
 'use client'
 
-import { DAY_MS, AUDIT_EVENTS_LIMIT, type AuditEvent, auditCategoryOf } from '@rerun/contracts'
+import { DAY_MS, AUDIT_EVENTS_LIMIT, type AuditEvent } from '@rerun/contracts'
 import { EmptyState, Skeleton } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 
 import { readWorkspaceAuditAction, type WorkspaceAuditResult } from '@/app/api/_actions/audit.actions'
-import { useSettingsSubPage } from '@/components/settings/settings-sub-page'
-import { PanelSteps } from '@/components/ui/panel-steps'
 import { ScrollTextIcon, ServerIcon } from '@/lib/icons'
 
-import { AuditEventDetail } from './AuditEventDetail'
 import { AuditEventsTable } from './AuditEventsTable'
 import { AuditFilterBar, useAuditFilters } from './AuditFilterBar'
-import { CATEGORY_ICONS, useAuditExport, useAuditText } from './audit-shared'
+import { useAuditExport, useAuditText } from './audit-shared'
 
 // `truncated`: the machine kept more events than it sends back, the oldest are left out.
 type AuditLogProps = { events: AuditEvent[]; workspaceName: string; now: number; loading?: boolean; truncated?: boolean }
 
-// The filters cover a year at most: the log is read once, as the dialog opens, and filtered here.
+// The filters cover a year at most: the log is read once, as the page opens, and filtered here.
 const LOADED_DAYS = 365
 type Loaded = { result: WorkspaceAuditResult; now: number }
 
@@ -48,35 +45,21 @@ function AuditLogUnavailable({ reason }: { reason: 'noEngine' | 'unreachable' | 
     return <EmptyState icon={ServerIcon} title={t(`error.${reason}.title`)} description={t(`error.${reason}.description`)} className="py-24" />
 }
 
-// The Usage page's bar and table, on the events of the workspace: who changed what, day by day.
+// The filter bar over the events of the workspace: who changed what, day by day.
 function AuditLogPanel({ events, workspaceName, now, loading, truncated }: AuditLogProps) {
     const text = useAuditText()
     const api = useAuditFilters(events, now)
     const exportCsv = useAuditExport()
-    const [openId, setOpenId] = useState<string | null>(null)
-    const open = openId ? events.find(event => event.id === openId) : undefined
 
-    useSettingsSubPage(open ? { key: open.id, icon: CATEGORY_ICONS[auditCategoryOf(open)], title: text.actorName(open.actor), description: text.sentence(open), onBack: () => setOpenId(null), backLabel: text.t('title') } : null)
-
-    // Settings scroll the page: no scroll area of its own here.
+    // The Settings page scrolls: no scroll area of its own here.
+    if (loading) return <AuditLogSkeleton />
+    if (!events.length) return <EmptyState icon={ScrollTextIcon} title={text.t('empty.title')} description={text.t('empty.description')} className="py-24" />
     return (
-        <PanelSteps stepKey={open ? 'event' : 'log'} depth={open ? 1 : 0}>
-            {loading ? (
-                <AuditLogSkeleton />
-            ) : open ? (
-                <div className="p-4">
-                    <AuditEventDetail event={open} />
-                </div>
-            ) : !events.length ? (
-                <EmptyState icon={ScrollTextIcon} title={text.t('empty.title')} description={text.t('empty.description')} className="py-24" />
-            ) : (
-                <div className="flex flex-col gap-5 p-4">
-                    <AuditFilterBar api={api} events={events} now={now} onExport={() => exportCsv(api.filtered, workspaceName)} />
-                    {truncated && <p className="text-xs text-muted-foreground">{text.t('truncated', { limit: AUDIT_EVENTS_LIMIT })}</p>}
-                    <AuditEventsTable events={api.filtered} onOpen={event => setOpenId(event.id)} />
-                </div>
-            )}
-        </PanelSteps>
+        <div className="flex flex-col gap-5 p-4">
+            <AuditFilterBar api={api} events={events} now={now} onExport={() => exportCsv(api.filtered, workspaceName)} />
+            {truncated && <p className="text-xs text-muted-foreground">{text.t('truncated', { limit: AUDIT_EVENTS_LIMIT })}</p>}
+            <AuditEventsTable events={api.filtered} now={now} />
+        </div>
     )
 }
 
