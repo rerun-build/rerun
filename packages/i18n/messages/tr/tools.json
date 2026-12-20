@@ -110,6 +110,7 @@
         "list_ai_connections": "AI sağlayıcılarını listele",
         "set_default_model": "Varsayılan modeli ayarla",
         "set_backup_models": "Yedek modelleri ayarla",
+        "set_model_routes": "Rotaları ayarla",
         "enable_smart_routing_for_all": "Herkes için akıllı yönlendirme",
         "list_skills": "Skill'leri listele",
         "get_skill": "Skill oku",

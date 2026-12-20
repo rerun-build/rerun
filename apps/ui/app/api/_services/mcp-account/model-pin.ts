@@ -1,4 +1,5 @@
-import { boxDefaultModelSchema, effortFor, MAX_BOX_BACKUPS, providerSchema, RERUN_CONNECTION_ID, SELF_IMPROVEMENT_KEYS, TOOL_KEYS, verbositySchema, type ReasoningEffort } from '@rerun/contracts'
+import { boxDefaultModelSchema, effortFor, isRecord, MAX_BOX_BACKUPS, MAX_MODEL_ROUTES, modelRouteSchema, providerSchema, RERUN_CONNECTION_ID, sameRoutePick, SELF_IMPROVEMENT_KEYS, TOOL_KEYS, verbositySchema, type BoxRoutes, type ModelRoute, type ReasoningEffort } from '@rerun/contracts'
+import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
 
 import { getAgent as engineGetAgent, supportsAgentBackups, supportsAutomationEffort } from '@/lib/engine/client'
@@ -139,6 +140,66 @@ function backupChainView(chain: readonly BoxDefault[], connections: BoxConnectio
 
 export function workspaceBackupsView(backups: BoxBackupModels, connections: BoxConnection[]) {
     return { chain: backupChainView(backups.backups, connections), creditLastResort: backups.rerunCreditLastResort }
+}
+
+// The workspace's routes as the tools show them: each pick with the name of its connection, null for
+// the fallback model.
+export function routingView(routing: BoxRoutes, connections: BoxConnection[]) {
+    return {
+        enabled: routing.enabled,
+        routes: routing.routes.map(route => ({
+            id: route.id,
+            name: route.name,
+            description: route.description,
+            examples: route.examples,
+            connectionId: route.pick?.connectionId ?? null,
+            connectionName: connections.find(connection => connection.id === route.pick?.connectionId)?.name ?? null,
+            model: route.pick?.model ?? null,
+            effort: route.effort,
+        })),
+    }
+}
+
+function issueOf(error: z.ZodError): string {
+    const issue = error.issues[0]
+    if (!issue) return 'is not a valid route'
+    return issue.path.length > 0 ? `${issue.path.join('.')}: ${issue.message}` : issue.message
+}
+
+// A route without a model of its own runs on the fallback model, which differs from one coworker to the
+// next: its level is not checked against a model, each run brings it down to what its model takes.
+function fallbackRouteEffort(value: unknown, existing: ModelRoute | undefined): ReasoningEffort | null {
+    const asked = parseEffort(value)
+    return asked === undefined ? (existing?.effort ?? null) : asked
+}
+
+// `routes` of set_model_routes: the whole list, in order. A route keeps its id to be changed, and comes
+// without one to be added. A pick the saved list already holds goes through as it is, like on the engine,
+// so a connection signed out since leaves the rest of the list editable.
+export function readRoutes(value: unknown, saved: BoxRoutes, connections: BoxConnection[]): ModelRoute[] {
+    if (!Array.isArray(value) || !value.every(isRecord)) throw new Error('routes must be a list of { name, description, connectionId, model } objects, with the connections of list_ai_connections.')
+    if (value.length > MAX_MODEL_ROUTES) throw new Error(`A workspace holds up to ${MAX_MODEL_ROUTES} routes, ${value.length} were passed.`)
+    const passedIds = new Set<string>()
+    const routes = value.map((args, index) => {
+        const id = asString(args.id)
+        const existing = id ? saved.routes.find(route => route.id === id) : undefined
+        if (id && !existing) throw new Error(`routes.${index}: no route has the id "${id}". Leave id out to add a route; list_ai_connections gives the ids of the saved ones.`)
+        if (id && passedIds.has(id)) throw new Error(`routes.${index}: the id "${id}" is passed twice: each saved route appears once, a new one goes without an id.`)
+        if (id) passedIds.add(id)
+        const named = { connectionId: args.connectionId, model: args.model }
+        const kept = existing?.pick && named.connectionId === existing.pick.connectionId && named.model === existing.pick.model ? existing.pick : undefined
+        const pin = kept ? undefined : readModelPin(named, connections)
+        const pick = kept ?? (pin?.connectionId && pin.model ? { connectionId: pin.connectionId, model: pin.model } : null)
+        const provider = connections.find(connection => connection.id === pick?.connectionId)?.provider ?? null
+        const effort = pick ? readEffort(args, { connectionId: pick.connectionId, provider, model: pick.model }, { provider, model: pick.model }, sameRoutePick(existing?.pick ?? null, pick) ? (existing?.effort ?? null) : null) : fallbackRouteEffort(args.effort, existing)
+        const route = modelRouteSchema.safeParse({ id: existing?.id ?? randomUUID(), name: args.name, description: args.description, examples: args.examples ?? existing?.examples ?? [], pick, effort: effort ?? null, template: existing?.template ?? null })
+        if (!route.success) throw new Error(`routes.${index} ${issueOf(route.error)}`)
+        return route.data
+    })
+    const names = routes.map(route => route.name.toLowerCase())
+    const twice = routes.find((route, index) => names.indexOf(route.name.toLowerCase()) !== index)
+    if (twice) throw new Error(`Two routes are named "${twice.name}": each route has a name of its own.`)
+    return routes
 }
 
 // The chain the coworker's runs really move along once their subscription is out: its own, or the

@@ -299,7 +299,7 @@ When the call changed what the coworker runs on or its effort, the response also
 
 Lists the AI connections of the workspace, which is what every coworker runs on: the subscriptions and API keys plugged into it, plus the keyless Rerun one. No parameter.
 
-Each entry carries its `id`, the `name` the user gave it, its `provider`, the `models` it serves, whether it is `connected` and whether it holds the workspace default (`isDefault`). `default` is the connection and model every coworker that picked nothing runs on, as `{ connectionId, model, connectionName }`, or `null` when none is set. `backups` is the workspace chain, `{ chain, creditLastResort }`: the models every coworker without a chain of its own moves to, in order, once its subscription hits its usage limit or its model fails, each as `{ connectionId, connectionName, model }`, then the Rerun credit when `creditLastResort` is `true`.
+Each entry carries its `id`, the `name` the user gave it, its `provider`, the `models` it serves, whether it is `connected` and whether it holds the workspace default (`isDefault`). `default` is the connection and model every coworker that picked nothing runs on, as `{ connectionId, model, connectionName }`, or `null` when none is set. `backups` is the workspace chain, `{ chain, creditLastResort }`: the models every coworker without a chain of its own moves to, in order, once its subscription hits its usage limit or its model fails, each as `{ connectionId, connectionName, model }`, then the Rerun credit when `creditLastResort` is `true`. `routing` is [Smart routing](/agents/configure#smart-routing), `{ enabled, routes }`: whether it is switched on for the workspace, and its routes in order, each as `{ id, name, description, examples, connectionId, connectionName, model, effort }`. A route whose `connectionId` and `model` are `null` runs on the coworker's own model, or the workspace default.
 
 Read it before changing what a coworker runs on: the id is the only way to tell two accounts of the same provider apart. Connections are added and removed in the app, under AI providers.
 
@@ -349,11 +349,48 @@ Only an admin can call it. A key whose creator is no longer an admin is refused 
 }
 ```
 
+## set_model_routes
+
+Writes the routes of [Smart routing](/agents/configure#smart-routing): the kinds of conversation, told apart by their first message, and the model each one runs on. The whole list is written at once, in order: pass every route you keep with its `id` from `list_ai_connections`, and a new one without. A saved route left out is deleted, which needs `confirm`.
+
+Only an admin can call it ("Only an admin can manage AI providers"). A workspace whose machine does not route models yet is refused until its next update.
+
+<ParamField body="routes" type="array" required>
+  Up to 6 routes, each `{ "id", "name", "description", "examples", "connectionId", "model", "effort" }`:
+
+  - `id`: a saved route's, to change it. Left out, the route is new.
+  - `name` (required): up to 60 characters. Two routes cannot share a name, whatever the case.
+  - `description` (required): the end of the sentence "The first message…", up to 400 characters, such as `asks to write or fix code`. A route without one is never picked.
+  - `examples`: up to 5 first messages that belong to it, up to 200 characters each. Left out, a saved route keeps its own; `[]` clears them.
+  - `connectionId` and `model`: the connection and model its conversations run on, from `list_ai_connections`. Both `null`, or left out, run them on the coworker's own model, or the workspace default. An unknown connection, one that is not signed in or a model it does not serve is refused; a pick the route already had is kept even when its connection signed out since.
+  - `effort`: how long the model thinks, among the levels it takes. A route without a model of its own takes any level, brought down on each run to what the fallback model takes. Left out, a route that keeps its model, or has none, keeps its level.
+
+</ParamField>
+
+<ParamField body="enabled" type="boolean">
+  Smart routing switched on for the workspace. Left out, it stays as it is. Switched off, the routes stay saved and every coworker runs on its own model.
+</ParamField>
+
+<ParamField body="confirm" type="boolean">
+  `true` when the call deletes saved routes. Without it, a list that leaves out a saved route is refused, naming the routes it would delete, and nothing changes. See [Destructive tools](/api/protocol#destructive-tools).
+</ParamField>
+
+```json Response
+{
+  "routing": {
+    "enabled": true,
+    "routes": [{ "id": "…", "name": "Code", "description": "asks to write or fix code", "examples": [], "connectionId": "…", "connectionName": "me@example.com", "model": "claude-opus-5-5", "effort": null }]
+  }
+}
+```
+
+The routes then show in the app under **AI providers** > **Routing**. [`enable_smart_routing_for_all`](#enable_smart_routing_for_all) puts the coworkers on them.
+
 ## enable_smart_routing_for_all
 
 Puts every coworker of the workspace on [Smart routing](/agents/configure#smart-routing) at once. Each one keeps its model, which runs the conversations no route fits, and its own routes if it has some; one already on it is left as it is. [`update_agent`](#update_agent) with a model takes a coworker off Smart routing again.
 
-Only an admin can call it ("Only an admin can manage AI providers"). It is refused until the workspace has Smart routing switched on with at least one route: "Switch on Smart routing and add a route first".
+Only an admin can call it ("Only an admin can manage AI providers"). It is refused until the workspace has Smart routing switched on with at least one route: "Switch on Smart routing and add a route first". [`set_model_routes`](#set_model_routes) does both.
 
 It takes no parameter, and answers `switched` (how many moved), `alreadyOn` (how many were on it already) and `failed` (the names of the coworkers its machine did not move).
 

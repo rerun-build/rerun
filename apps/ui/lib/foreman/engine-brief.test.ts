@@ -70,6 +70,14 @@ describe('foremanEngineBrief', () => {
         expect(brief.tools.length).toBeLessThanOrEqual(FOREMAN_LEGACY_MAX_TOOLS)
     })
 
+    it('hands set_model_routes only to a box past the 64 tools, among the model tools on demand', () => {
+        expect(brief.tools.map(tool => tool.name)).not.toContain('set_model_routes')
+        const updated = foremanEngineBrief(state, { vault: true })
+        expect(updated.tools.map(tool => tool.name)).toContain('set_model_routes')
+        expect(updated.toolsOnDemand?.find(group => group.name === 'models')?.tools).toContain('set_model_routes')
+        expect(FOREMAN_ENGINE_HUB_TOOL_NAMES.has('set_model_routes')).toBe(true)
+    })
+
     it('hands move_box only to a box past the 64 tools, among the Box tools on demand', () => {
         expect(brief.tools.map(tool => tool.name)).not.toContain('move_box')
         const withBoxes = { ...state, spaces: [{ id: 'ops', name: 'Ops', col_start: 0, row_start: 0, col_end: 7, row_end: 7 }] } as unknown as ForemanState

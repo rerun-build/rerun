@@ -110,6 +110,7 @@
         "list_ai_connections": "Listare furnizori AI",
         "set_default_model": "Setare model implicit",
         "set_backup_models": "Setare modele de rezervă",
+        "set_model_routes": "Setare rute",
         "enable_smart_routing_for_all": "Rutare inteligentă pentru toți",
         "list_skills": "Listare skill-uri",
         "get_skill": "Citire skill",

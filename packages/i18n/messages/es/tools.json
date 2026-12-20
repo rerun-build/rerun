@@ -110,6 +110,7 @@
         "list_ai_connections": "Listar proveedores de IA",
         "set_default_model": "Definir modelo predeterminado",
         "set_backup_models": "Definir modelos de respaldo",
+        "set_model_routes": "Definir rutas",
         "enable_smart_routing_for_all": "Enrutamiento inteligente para todos",
         "list_skills": "Listar skills",
         "get_skill": "Leer skill",

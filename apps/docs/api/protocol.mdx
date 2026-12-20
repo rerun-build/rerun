@@ -150,6 +150,8 @@ Thirteen tools refuse to run unless you pass `confirm: true`:
 
 Without it, the call comes back as a tool error telling you to call again once the account owner has agreed. This exists so an assistant cannot delete a coworker as a side effect of a vague instruction.
 
+`set_model_routes` asks for it only when its list leaves out a saved route, which deletes that route: the error names the routes it would delete. See [set_model_routes](/api/tools/agents#set_model_routes).
+
 One more asks for the same agreement without destroying anything. `create_agent_share` needs `confirm: true` when its `include` carries data out of the workspace, because a share link is readable by anyone holding it. Sending the coworker alone needs no confirmation. See [Share link tools](/api/tools/sharing).
 
 ## Calling it with curl

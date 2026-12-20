@@ -110,6 +110,7 @@
         "list_ai_connections": "רשימת ספקי AI",
         "set_default_model": "הגדרת מודל ברירת מחדל",
         "set_backup_models": "הגדרת מודלי גיבוי",
+        "set_model_routes": "הגדרת נתיבים",
         "enable_smart_routing_for_all": "ניתוב חכם לכולם",
         "list_skills": "רשימת מיומנויות",
         "get_skill": "קריאת מיומנות",

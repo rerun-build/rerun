@@ -82,7 +82,7 @@ export function reReadAgentsChangedBy(parts: readonly { type: string }[]) {
     for (const part of parts) {
         if (!isToolPart(part) || part.state !== 'output-available') continue
         const tool = toolNameOf(part)
-        if (tool === 'set_default_model' || tool === 'enable_smart_routing_for_all') invalidateLoadedAgentContexts()
+        if (tool === 'set_default_model' || tool === 'set_model_routes' || tool === 'enable_smart_routing_for_all') invalidateLoadedAgentContexts()
         else if (tool === 'update_agent' && isRecord(part.input) && typeof part.input.agentId === 'string' && snapshots.has(part.input.agentId)) invalidateAgentContext(part.input.agentId)
     }
 }

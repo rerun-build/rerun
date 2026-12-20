@@ -136,6 +136,7 @@ const SYMBOL_OF_TOOL: Record<LabelledTool, ToolSymbol> = {
     list_ai_connections: 'list',
     set_default_model: 'pencil',
     set_backup_models: 'pencil',
+    set_model_routes: 'pencil',
     enable_smart_routing_for_all: 'pencil',
     list_skills: 'list',
     get_skill: 'book',

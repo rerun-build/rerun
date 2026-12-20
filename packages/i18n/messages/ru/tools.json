@@ -110,6 +110,7 @@
         "list_ai_connections": "Список ИИ-провайдеров",
         "set_default_model": "Выбор модели по умолчанию",
         "set_backup_models": "Выбор запасных моделей",
+        "set_model_routes": "Настройка маршрутов",
         "enable_smart_routing_for_all": "Умная маршрутизация для всех",
         "list_skills": "Список навыков",
         "get_skill": "Чтение навыка",

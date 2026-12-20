@@ -279,7 +279,7 @@
         },
         {
             "name": "list_ai_connections",
-            "description": "The AI connections of the workspace, which is what every coworker runs on: the subscriptions (Claude, ChatGPT, Grok, Google AI, OpenCode) and API keys plugged into it, plus the keyless Rerun one. For each: its `id`, the name the user gave it (often the account email), its provider, the models it serves, whether it is signed in, and whether it holds the workspace default. `default` is the connection and model every coworker that picked nothing runs on. `backups` is the workspace chain: the models a run moves to, in order, once its subscription hits its usage limit or its model fails, for every coworker without a chain of its own, then the Rerun credit when `creditLastResort` is on. Read this before changing what a coworker runs on, and whenever the user names a subscription or an account: the id is the only way to tell two accounts of the same provider apart. Connections are added and removed by the user, in AI providers. When none matches the subscription or account the user named, say which exist rather than picking the closest.",
+            "description": "The AI connections of the workspace, which is what every coworker runs on: the subscriptions (Claude, ChatGPT, Grok, Google AI, OpenCode) and API keys plugged into it, plus the keyless Rerun one. For each: its `id`, the name the user gave it (often the account email), its provider, the models it serves, whether it is signed in, and whether it holds the workspace default. `default` is the connection and model every coworker that picked nothing runs on. `backups` is the workspace chain: the models a run moves to, in order, once its subscription hits its usage limit or its model fails, for every coworker without a chain of its own, then the Rerun credit when `creditLastResort` is on. `routing` is Smart routing: whether it is switched on, and its routes, each a kind of first message (`description`) with the connection and model its conversations run on (null: the coworker's own model, else the workspace default). Read this before changing what a coworker runs on, and whenever the user names a subscription or an account: the id is the only way to tell two accounts of the same provider apart. Connections are added and removed by the user, in AI providers. When none matches the subscription or account the user named, say which exist rather than picking the closest.",
             "inputSchema": {
                 "type": "object",
                 "properties": {}
@@ -349,7 +349,7 @@
         },
         {
             "name": "enable_smart_routing_for_all",
-            "description": "Put every coworker of the workspace on Smart routing at once: each conversation then picks its model from its first message, among the workspace's routes. Each coworker keeps its model, which becomes the fallback of the conversations no route fits, and its own routes if it has some. Admins only. The workspace needs Smart routing switched on with at least one route: when it is refused for that, tell the user and open ai_providers, where the routes are set. A coworker leaves Smart routing again when update_agent gives it a model. The response says how many were `switched`, how many were `alreadyOn`, and names the ones that `failed`.",
+            "description": "Put every coworker of the workspace on Smart routing at once: each conversation then picks its model from its first message, among the workspace's routes. Each coworker keeps its model, which becomes the fallback of the conversations no route fits, and its own routes if it has some. Admins only. The workspace needs Smart routing switched on with at least one route: set_model_routes does both. A coworker leaves Smart routing again when update_agent gives it a model. The response says how many were `switched`, how many were `alreadyOn`, and names the ones that `failed`.",
             "inputSchema": {
                 "type": "object",
                 "properties": {}
@@ -2162,6 +2162,81 @@
             "serial": true
         },
         {
+            "name": "set_model_routes",
+            "description": "Write the workspace's Smart routing routes: each one is a kind of conversation, told apart by its first message, with the model it runs on. A coworker on Smart routing reads the first message of each conversation and takes the route it fits, or its own model when none does. Admins only. The whole list is written at once, in order: pass it complete, every saved route you keep with its `id`, a new one without. Never call it to read the routes: list_ai_connections does, and it comes first, for the routes saved and the connections. A saved route left out is deleted, which needs `confirm: true` once the user asked for it. The response carries `routing`, the list as saved: report that one. Then enable_smart_routing_for_all puts the coworkers on it.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "routes": {
+                        "type": "array",
+                        "description": "Up to 6 routes.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id": {
+                                    "type": "string",
+                                    "description": "The id of a saved route, from list_ai_connections, to change it. Left out, the route is new."
+                                },
+                                "name": {
+                                    "type": "string",
+                                    "description": "A short name, up to 60 characters, its own in the list (\"Code\", \"Quick answers\")."
+                                },
+                                "description": {
+                                    "type": "string",
+                                    "description": "Completes \"The first message…\", up to 400 characters: \"asks to write or fix code\". A route without one is never picked."
+                                },
+                                "examples": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    },
+                                    "description": "Up to 5 first messages that fit it, up to 200 characters each. Left out, a saved route keeps its own."
+                                },
+                                "connectionId": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "description": "The connection its conversations run on, from list_ai_connections. Null, with model null, runs them on the coworker's own model, else the workspace default."
+                                },
+                                "model": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "description": "A model that connection serves."
+                                },
+                                "effort": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "description": "How long the model thinks: low | medium | high | xhigh | max | ultra, among the levels that model takes. Without a model of its own, any level: each run brings it down to what the fallback model takes. Left out, a route that keeps its model, or has none, keeps its level."
+                                }
+                            },
+                            "required": [
+                                "name",
+                                "description"
+                            ]
+                        }
+                    },
+                    "enabled": {
+                        "type": "boolean",
+                        "description": "Smart routing switched on for the workspace. Left out, it stays as it is."
+                    },
+                    "confirm": {
+                        "type": "boolean",
+                        "description": "true when the call deletes saved routes the user asked to delete. Without it, such a call is refused and changes nothing."
+                    }
+                },
+                "required": [
+                    "routes"
+                ]
+            },
+            "kind": "hub",
+            "serial": false
+        },
+        {
             "name": "show_agents",
             "description": "Put a short list of coworkers under your message, each one a row the user clicks to open that coworker and bring the board onto it. This is how you show what you just did, never by describing where it is: give the row the tab your work landed on (`chat` after creating a coworker, `skills` after writing a skill, `scheduled` after a scheduled task, `logs` when a run went wrong). Use it too whenever your answer names several coworkers (the ones plugged into an app, in error, in a Box) rather than writing their names out. One call per answer, every row in it; a row open_connector_setup left already leads to the Apps tab. The rows sit under your message: never point at them in your text. Nothing opens until the user clicks.",
             "inputSchema": {
@@ -2310,11 +2385,12 @@
         },
         {
             "name": "models",
-            "description": "What the coworkers run on: AI connections, models, the default, the backups and Smart routing. For any question or change of a model, a subscription or an AI provider.",
+            "description": "What the coworkers run on: AI connections, models, the default, the backups, Smart routing and its routes. For any question or change of a model, a subscription or an AI provider.",
             "tools": [
                 "list_ai_connections",
                 "set_default_model",
                 "set_backup_models",
+                "set_model_routes",
                 "enable_smart_routing_for_all"
             ]
         },

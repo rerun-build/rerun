@@ -37,6 +37,9 @@ export const boxRoutesSchema = z.object({
 export type BoxRoutes = z.infer<typeof boxRoutesSchema>
 export const NO_BOX_ROUTES: BoxRoutes = { enabled: false, routes: [] }
 
+// Two picks of the same connection and model. A null pick (the fallback model) matches nothing.
+export const sameRoutePick = (a: ModelRoute['pick'], b: ModelRoute['pick']) => !!a && !!b && a.connectionId === b.connectionId && a.model === b.model
+
 // The routes a message can be sent to: one without its sentence yet is skipped.
 export function routableRoutes<Route extends Pick<ModelRoute, 'description'>>(routes: readonly Route[]): Route[] {
     return routes.filter(route => route.description.trim().length > 0)

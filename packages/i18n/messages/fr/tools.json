@@ -110,6 +110,7 @@
         "list_ai_connections": "Lister les fournisseurs d'IA",
         "set_default_model": "Définir le modèle par défaut",
         "set_backup_models": "Définir les modèles de secours",
+        "set_model_routes": "Définir les routes",
         "enable_smart_routing_for_all": "Routage intelligent pour tous",
         "list_skills": "Lister les skills",
         "get_skill": "Lire un skill",

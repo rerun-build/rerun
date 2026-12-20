@@ -41,6 +41,7 @@ const TOOL_NEEDS: Readonly<Record<string, FeatureNeed>> = {
     list_ai_connections: feature('aiProviders'),
     set_default_model: feature('modelPicker'),
     set_backup_models: feature('aiProviders'),
+    set_model_routes: feature('aiProviders'),
     enable_smart_routing_for_all: feature('aiProviders'),
 
     invite_members: feature('inviteMembers'),

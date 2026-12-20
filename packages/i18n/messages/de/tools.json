@@ -110,6 +110,7 @@
         "list_ai_connections": "KI-Anbieter auflisten",
         "set_default_model": "Standardmodell festlegen",
         "set_backup_models": "Ausweichmodelle festlegen",
+        "set_model_routes": "Routen festlegen",
         "enable_smart_routing_for_all": "Intelligentes Routing für alle",
         "list_skills": "Skills auflisten",
         "get_skill": "Skill lesen",
