@@ -48,14 +48,16 @@ export function PaidAppDialogFrame({ slug, name, hiddenDescription, open, onOpen
     )
 }
 
-// The first page has no account yet: the app is introduced whole, without the header.
-export function isPaidAppIntro(overview: AppsOverview | null): boolean {
-    return overview !== null && overview.connections.length === 0
+// The first page has no account yet: the app is introduced whole, without the header. `requested`:
+// opened to add an account, the app is introduced even with accounts connected.
+export function isPaidAppIntro(overview: AppsOverview | null, requested = false): boolean {
+    return overview !== null && (requested || overview.connections.length === 0)
 }
 
 type PaidAppAccountsStepProps = {
     presentation: AppPresentation
     overview: AppsOverview | null
+    intro: boolean
     pending: string | null
     error: string | null
     // Above the list of accounts, never over the intro.
@@ -68,13 +70,13 @@ type PaidAppAccountsStepProps = {
     onRouting?: (connection: AppConnectionView) => void
 }
 
-export function PaidAppAccountsStep({ presentation, overview, pending, error, notice, onConnectStart, onReconnect, onDisconnect, onAddSlot, onRemoveSlot, onRouting }: PaidAppAccountsStepProps) {
+export function PaidAppAccountsStep({ presentation, overview, intro, pending, error, notice, onConnectStart, onReconnect, onDisconnect, onAddSlot, onRemoveSlot, onRouting }: PaidAppAccountsStepProps) {
     return (
         <>
             {error && <p className="px-4 pt-3 text-[11px] text-destructive">{error}</p>}
             {!overview ? (
                 <AccountsSkeleton />
-            ) : isPaidAppIntro(overview) ? (
+            ) : isPaidAppIntro(overview, intro) ? (
                 <IntroScreen presentation={presentation} overview={overview} pending={pending} onConnectStart={onConnectStart} onAddSlot={onAddSlot} onRemoveSlot={onRemoveSlot} />
             ) : (
                 <>

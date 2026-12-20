@@ -1,6 +1,16 @@
 {
     "menu": {
-        "label": "應用程式"
+        "title": "附加應用",
+        "heading": "你的同事可以使用這些應用程式",
+        "connected": "{count, plural, other {已連結 # 個}}",
+        "signedOut": "{count, plural, other {已登出 # 個}}",
+        "add": "新增",
+        "hint": {
+            "linkedin": "在 LinkedIn 上開發客戶",
+            "whatsapp": "在 WhatsApp 上回覆",
+            "slack": "加入你的 Slack",
+            "x": "在 X 發文，按篇計費"
+        }
     },
     "linkedToRerun": "{provider} 已連結至 {brand}",
     "slotPrice": {

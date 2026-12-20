@@ -1,6 +1,13 @@
 {
     "_context": {
-        "menu.label": "Heading of the section of the workspace menu that lists the paid apps (LinkedIn, WhatsApp).",
+        "menu.title": "Row of the workspace menu that opens the paid apps (LinkedIn Pro, WhatsApp Pro, Slack Pro), bought one account at a time. Short, like a menu entry.",
+        "menu.heading": "Line at the top of the Add-ons submenu, above one row per paid app.",
+        "menu.connected": "Under a paid app's name in the Add-ons submenu: how many of its accounts are connected to the workspace.",
+        "menu.add": "Small button on each paid app's row of the Add-ons submenu: adds one more account of the app.",
+        "menu.hint.linkedin": "Under \"LinkedIn Pro\" when no account is connected: what the coworkers do with it. Very short (about 25 characters).",
+        "menu.hint.whatsapp": "Under \"WhatsApp Pro\" when no account is connected: the coworkers answer messages from the workspace's WhatsApp number. Very short (about 25 characters).",
+        "menu.hint.slack": "Under \"Slack Pro\" when no account is connected: the coworkers join the team's Slack. Very short (about 25 characters).",
+        "menu.hint.x": "Under \"X\" in the Add-ons submenu: the coworkers post on X, each post paid from the Rerun credit. Very short (about 25 characters).",
         "linkedToRerun": "Accessible label of a picture of the app's logo linked to Rerun's. {provider} is the app's brand (LinkedIn, WhatsApp).",
         "slots.footer": "Footer of the list of accounts. {description} is one of the slots.* sentences, starting lower case.",
         "slots.subscriberTrial": "Starts lower case: it follows a comma in slots.footer.",
@@ -23,10 +30,21 @@
         "managed.slots": "End of the sentence \"2 of 3 slots used, given by {organization}\". {organization} is the agency that runs the client workspace and gives it its WhatsApp/LinkedIn accounts and its Slack slots.",
         "managed.askMore": "{organization} is the agency (white-label partner) that runs this workspace: only it can add a paid app account.",
         "managed.askMoreCoworker": "{organization} is the agency (white-label partner) that runs this workspace: only it can add a Slack Pro slot, which lets one more coworker join the workspace's Slack.",
-        "managed.disconnectDescriptionCoworker": "Confirmation shown before taking an AI coworker out of the client's Slack, in a workspace an agency runs. The Slack Pro slot it held stays given by the agency, free for another coworker."
+        "managed.disconnectDescriptionCoworker": "Confirmation shown before taking an AI coworker out of the client's Slack, in a workspace an agency runs. The Slack Pro slot it held stays given by the agency, free for another coworker.",
+        "menu.signedOut": "Under a paid app in the workspace menu's Add-ons: how many of its accounts the provider signed out, to reconnect"
     },
     "menu": {
-        "label": "Apps"
+        "title": "Add-ons",
+        "heading": "Your coworkers can use these apps",
+        "connected": "{count, plural, other {# connected}}",
+        "signedOut": "{count, plural, other {# signed out}}",
+        "add": "Add",
+        "hint": {
+            "linkedin": "Prospect from LinkedIn",
+            "whatsapp": "Answer on WhatsApp",
+            "slack": "Join your Slack",
+            "x": "Post on X, paid per post"
+        }
     },
     "linkedToRerun": "{provider} linked to {brand}",
     "slotPrice": {

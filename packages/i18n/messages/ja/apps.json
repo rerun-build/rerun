@@ -1,6 +1,16 @@
 {
     "menu": {
-        "label": "アプリ"
+        "title": "アドオン",
+        "heading": "コワーカーはこれらのアプリを使えます",
+        "connected": "{count, plural, other {#件接続済み}}",
+        "signedOut": "{count, plural, other {#件ログアウト}}",
+        "add": "追加",
+        "hint": {
+            "linkedin": "LinkedInで見込み客探し",
+            "whatsapp": "WhatsAppで返信",
+            "slack": "Slackに参加",
+            "x": "Xに投稿、1件ごとに課金"
+        }
     },
     "linkedToRerun": "{provider}と{brand}の連携",
     "slotPrice": {

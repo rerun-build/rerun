@@ -1,6 +1,16 @@
 {
     "menu": {
-        "label": "Apps"
+        "title": "Complementos",
+        "heading": "Seus coworkers podem usar estes apps",
+        "connected": "{count, plural, one {# conectada} many {# conectadas} other {# conectadas}}",
+        "signedOut": "{count, plural, one {# desconectada} many {# desconectadas} other {# desconectadas}}",
+        "add": "Adicionar",
+        "hint": {
+            "linkedin": "Prospectar no LinkedIn",
+            "whatsapp": "Responder no WhatsApp",
+            "slack": "Entrar no seu Slack",
+            "x": "Publique no X, pago por post"
+        }
     },
     "linkedToRerun": "{provider} conectado ao {brand}",
     "slotPrice": {

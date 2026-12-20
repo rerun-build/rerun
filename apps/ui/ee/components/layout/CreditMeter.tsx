@@ -10,6 +10,7 @@ import { RerunOnly } from '@/components/brand/RerunOnly'
 import type { WorkspaceManager } from '@/components/brand/useWorkspaceManager'
 import { buttonVariants } from '@/components/ui/button'
 import { DropdownMenuItem, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger } from '@/components/ui/dropdown-menu'
+import { offsetToMenuEdge } from '@/components/layout/workspace-menu/menu-surface'
 import { formatCredits } from '@/ee/lib/billing/plans'
 import { BookOpenIcon, BotIcon, CoinsIcon, DatabaseIcon, InfoIcon, PlusIcon } from '@/lib/icons'
 import { docsUrl } from '@/lib/site'
@@ -36,21 +37,6 @@ function toneOf(leftMicros: number, wholeMicros: number): CreditTone {
 }
 
 // The "i" ends on the label's last letter in any language: it sits on an invisible copy of the label.
-// Beside the menu its panel lines up with the machine's detail, past the edge of the menu's raised
-// pieces wherever the label ends; the menu is still scaling in when the "i" is hovered, so the
-// distance is measured in its own units.
-function offsetToMenuEdge(trigger: HTMLElement): number {
-    const menu = trigger.closest<HTMLElement>('[data-slot=dropdown-menu-content]')
-    if (!menu) return 0
-    const menuBox = menu.getBoundingClientRect()
-    const triggerBox = trigger.getBoundingClientRect()
-    const scale = menuBox.width / menu.offsetWidth || 1
-    const padding = parseFloat(getComputedStyle(menu).paddingInlineEnd) || 0
-    const rtl = getComputedStyle(menu).direction === 'rtl'
-    const gap = rtl ? triggerBox.left - menuBox.left : menuBox.right - triggerBox.right
-    return Math.max(gap / scale - padding, 0)
-}
-
 const INFO_BUTTON = 'pointer-events-auto relative -my-1 ms-0.5 flex size-6 justify-center rounded-full p-0 text-muted-foreground focus:bg-transparent focus:text-foreground data-[state=open]:bg-transparent data-[state=open]:text-foreground [&_svg]:size-3.5'
 
 function CostRow({ icon, label, detail }: { icon: ReactNode; label: string; detail?: string }) {

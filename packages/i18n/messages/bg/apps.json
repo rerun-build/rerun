@@ -1,6 +1,16 @@
 {
     "menu": {
-        "label": "Приложения"
+        "title": "Добавки",
+        "heading": "Твоите колеги могат да ползват тези приложения",
+        "connected": "{count, plural, one {# свързан} other {# свързани}}",
+        "signedOut": "{count, plural, one {# излязъл} other {# излезли}}",
+        "add": "Добавяне",
+        "hint": {
+            "linkedin": "Търсене на клиенти в LinkedIn",
+            "whatsapp": "Отговори в WhatsApp",
+            "slack": "Включване в Slack",
+            "x": "Публикации в X, платени поотделно"
+        }
     },
     "linkedToRerun": "{provider} е свързан с {brand}",
     "slotPrice": {

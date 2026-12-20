@@ -18,6 +18,8 @@ export type LinkedinProDialogViewProps = {
     open: boolean
     onOpenChange: (open: boolean) => void
     overview: AppsOverview | null
+    // Opened to add an account: the app's presentation first, even with accounts connected.
+    intro?: boolean
     screen: LinkedinProScreen
     pending: string | null
     error: string | null
@@ -40,7 +42,7 @@ export type LinkedinProDialogViewProps = {
 export function LinkedinProDialogView(props: LinkedinProDialogViewProps) {
     const t = useTranslations('dialogs.linkedinPro')
     const { open, onOpenChange, overview, screen, pending, error } = props
-    const intro = screen.kind === 'accounts' && isPaidAppIntro(overview)
+    const intro = screen.kind === 'accounts' && isPaidAppIntro(overview, props.intro)
     // The intro and the success screen are shown whole, without the header; every other screen goes
     // back from it.
     const header =
@@ -58,6 +60,7 @@ export function LinkedinProDialogView(props: LinkedinProDialogViewProps) {
                 <PaidAppAccountsStep
                     presentation={LINKEDIN_PRESENTATION}
                     overview={overview}
+                    intro={intro}
                     pending={pending}
                     error={error}
                     onConnectStart={props.onConnectStart}

@@ -1,6 +1,16 @@
 {
     "menu": {
-        "label": "앱"
+        "title": "애드온",
+        "heading": "동료가 이 앱들을 사용할 수 있어요",
+        "connected": "{count, plural, other {#개 연결됨}}",
+        "signedOut": "{count, plural, other {#개 로그아웃됨}}",
+        "add": "추가",
+        "hint": {
+            "linkedin": "LinkedIn에서 잠재 고객 찾기",
+            "whatsapp": "WhatsApp에서 답장",
+            "slack": "Slack에 참여",
+            "x": "X에 게시, 게시물당 결제"
+        }
     },
     "linkedToRerun": "{brand}에 연결된 {provider}",
     "slotPrice": {

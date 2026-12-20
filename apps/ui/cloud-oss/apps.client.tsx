@@ -5,7 +5,7 @@ import { create } from 'zustand'
 import type { AppSlug } from './apps'
 
 // Never rendered: the list of paid apps is always empty in this build, and nothing is sold on the credit.
-export function AppsMenuSection(_props: { apps: AppSlug[]; creditSold?: { slug: string; name: string }[]; onOpen: (slug: AppSlug) => void; onOpenCreditSold?: (slug: string) => void }) {
+export function AppsMenuSection(_props: { apps: AppSlug[]; creditSold?: { slug: string; name: string }[]; onOpen: (slug: AppSlug, reconnectId?: string) => void; onOpenCreditSold?: (slug: string) => void }) {
     return null
 }
 
@@ -19,7 +19,7 @@ export function AppAccountPicker(_props: { slug: AppSlug; title: string; agentId
 
 type PaidAppsState = {
     revision: number
-    openApp: (slug: AppSlug, reconnectId?: string) => void
+    openApp: (slug: AppSlug, options?: { reconnectId?: string; intro?: boolean }) => void
 }
 
 export const usePaidAppsStore = create<PaidAppsState>(() => ({

@@ -1,6 +1,16 @@
 {
     "menu": {
-        "label": "Приложения"
+        "title": "Дополнения",
+        "heading": "Эти приложения доступны коллегам",
+        "connected": "{count, plural, one {# подключён} few {# подключено} many {# подключено} other {# подключено}}",
+        "signedOut": "{count, plural, one {# отключён} few {# отключено} many {# отключено} other {# отключено}}",
+        "add": "Добавить",
+        "hint": {
+            "linkedin": "Поиск клиентов в LinkedIn",
+            "whatsapp": "Ответы в WhatsApp",
+            "slack": "Работа в вашем Slack",
+            "x": "Посты в X, оплата за пост"
+        }
     },
     "linkedToRerun": "{provider} связан с {brand}",
     "slotPrice": {

@@ -1,6 +1,16 @@
 {
     "menu": {
-        "label": "אפליקציות"
+        "title": "תוספים",
+        "heading": "העמיתים שלך יכולים להשתמש באפליקציות האלה",
+        "connected": "{count, plural, one {חשבון אחד מחובר} two {# חשבונות מחוברים} other {# חשבונות מחוברים}}",
+        "signedOut": "{count, plural, one {חשבון אחד מנותק} two {# חשבונות מנותקים} other {# חשבונות מנותקים}}",
+        "add": "הוספה",
+        "hint": {
+            "linkedin": "איתור לקוחות ב-LinkedIn",
+            "whatsapp": "מענה ב-WhatsApp",
+            "slack": "הצטרפות ל-Slack שלך",
+            "x": "פרסום ב-X, תשלום לפי פוסט"
+        }
     },
     "linkedToRerun": "{provider} מקושר ל-{brand}",
     "slotPrice": {

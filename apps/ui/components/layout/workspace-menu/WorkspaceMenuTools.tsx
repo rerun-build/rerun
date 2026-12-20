@@ -81,8 +81,8 @@ export function WorkspaceMenuTools({
                     </DisabledWithReason>
                 )}
                 {servers}
+                {addOns}
             </DropdownMenuGroup>
-            {addOns}
         </div>
     )
 }

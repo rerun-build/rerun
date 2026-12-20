@@ -1,6 +1,16 @@
 {
     "menu": {
-        "label": "Uygulamalar"
+        "title": "Eklentiler",
+        "heading": "Coworker'larınız bu uygulamaları kullanabilir",
+        "connected": "{count, plural, one {# bağlı} other {# bağlı}}",
+        "signedOut": "{count, plural, one {# oturum kapandı} other {# oturum kapandı}}",
+        "add": "Ekle",
+        "hint": {
+            "linkedin": "LinkedIn'de müşteri bulun",
+            "whatsapp": "WhatsApp'ta yanıtlayın",
+            "slack": "Slack'inize katılın",
+            "x": "X'te paylaş, gönderi başına"
+        }
     },
     "linkedToRerun": "{provider}, {brand}'a bağlı",
     "slotPrice": {

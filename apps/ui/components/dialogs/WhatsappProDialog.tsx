@@ -46,6 +46,8 @@ export function WhatsappProDialog() {
     const errorText = useErrorText()
     const open = usePaidAppsStore(s => s.openSlug === SLUG)
     const reconnectId = usePaidAppsStore(s => s.reconnectId)
+    const intro = usePaidAppsStore(s => s.intro)
+    const leaveIntro = usePaidAppsStore(s => s.leaveIntro)
     const closeApp = usePaidAppsStore(s => s.closeApp)
     const bumpRevision = usePaidAppsStore(s => s.bumpRevision)
 
@@ -297,6 +299,7 @@ export function WhatsappProDialog() {
 
     const startConnect = (reconnect: { id: string; label: string | null } | null) => {
         setError(null)
+        leaveIntro()
         setDefaultMethod(preferredMethod())
         setScreen({ kind: 'connect', reconnect })
     }
@@ -306,6 +309,7 @@ export function WhatsappProDialog() {
             open={open}
             onOpenChange={close}
             overview={overview}
+            intro={intro}
             screen={screen}
             pending={pending}
             error={error}

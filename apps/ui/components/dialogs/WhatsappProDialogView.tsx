@@ -28,6 +28,8 @@ export type WhatsappProDialogViewProps = {
     open: boolean
     onOpenChange: (open: boolean) => void
     overview: AppsOverview | null
+    // Opened to add an account: the app's presentation first, even with accounts connected.
+    intro?: boolean
     screen: WhatsappProScreen
     pending: string | null
     error: string | null
@@ -104,7 +106,7 @@ export function WhatsappProDialogView(props: WhatsappProDialogViewProps) {
     const t = useTranslations('dialogs.whatsappPro')
     const { open, onOpenChange, overview, screen, pending, error, chatAccess } = props
     const routingView = props.senderRouting?.view
-    const intro = screen.kind === 'accounts' && isPaidAppIntro(overview)
+    const intro = screen.kind === 'accounts' && isPaidAppIntro(overview, props.intro)
     // The intro and the success screen are shown whole, without the header; every other screen goes
     // back from it.
     const header =
@@ -126,6 +128,7 @@ export function WhatsappProDialogView(props: WhatsappProDialogViewProps) {
                 <PaidAppAccountsStep
                     presentation={WHATSAPP_PRESENTATION}
                     overview={overview}
+                    intro={intro}
                     pending={pending}
                     error={error}
                     onConnectStart={props.onConnectStart}

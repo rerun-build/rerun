@@ -21,6 +21,8 @@ export type SlackProDialogViewProps = {
     open: boolean
     onOpenChange: (open: boolean) => void
     overview: AppsOverview | null
+    // Opened to add an account: the app's presentation first, even with accounts connected.
+    intro?: boolean
     teamName: string | null
     tokenReady: boolean
     candidates: SlackCandidate[]
@@ -42,7 +44,7 @@ export type SlackProDialogViewProps = {
 export function SlackProDialogView(props: SlackProDialogViewProps) {
     const t = useTranslations('dialogs.slackPro')
     const { open, onOpenChange, overview, screen, pending, error } = props
-    const intro = screen.kind === 'accounts' && isPaidAppIntro(overview)
+    const intro = screen.kind === 'accounts' && isPaidAppIntro(overview, props.intro)
     const header =
         screen.kind === 'token'
             ? { title: t('token.title'), description: t('token.description'), onBack: props.onBack, backLabel: 'Slack Pro' }
@@ -60,6 +62,7 @@ export function SlackProDialogView(props: SlackProDialogViewProps) {
                 <PaidAppAccountsStep
                     presentation={SLACK_PRESENTATION}
                     overview={overview}
+                    intro={intro}
                     pending={pending}
                     error={error}
                     notice={

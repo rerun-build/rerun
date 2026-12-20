@@ -27,6 +27,8 @@ export function LinkedinProDialog() {
     const errorText = useErrorText()
     const open = usePaidAppsStore(s => s.openSlug === SLUG)
     const reconnectId = usePaidAppsStore(s => s.reconnectId)
+    const intro = usePaidAppsStore(s => s.intro)
+    const leaveIntro = usePaidAppsStore(s => s.leaveIntro)
     const closeApp = usePaidAppsStore(s => s.closeApp)
     const bumpRevision = usePaidAppsStore(s => s.bumpRevision)
 
@@ -170,6 +172,7 @@ export function LinkedinProDialog() {
             open={open}
             onOpenChange={close}
             overview={overview}
+            intro={intro}
             screen={screen}
             pending={pending}
             error={error}
@@ -177,6 +180,7 @@ export function LinkedinProDialog() {
             approvalWait={approvalWait}
             onConnectStart={() => {
                 setError(null)
+                leaveIntro()
                 setScreen({ kind: 'connect', reconnect: null })
             }}
             onReconnect={connection => {

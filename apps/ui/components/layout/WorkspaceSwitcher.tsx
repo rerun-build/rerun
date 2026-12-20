@@ -125,7 +125,7 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
                         needsPlanReason={needsPlanReason}
                         brainProposals={brainProposals}
                         servers={<WorkspaceMenuDeveloper onOpenServers={() => setServersOpen(true)} />}
-                        addOns={<WorkspaceMenuApps apps={paidApps} needsPlan={needsPlan} onOpen={slug => openApp(slug)} />}
+                        addOns={<WorkspaceMenuApps apps={paidApps} needsPlan={needsPlan} onOpen={(slug, reconnectId) => openApp(slug, reconnectId ? { reconnectId } : { intro: true })} />}
                     />
                     <WorkspaceMenuDiscover canRefer={canRefer} offerWhiteLabel={!managed} nudgeMobileApp={nudgeMobileApp} />
                 </div>

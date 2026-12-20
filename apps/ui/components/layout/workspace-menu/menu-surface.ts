@@ -13,3 +13,18 @@ export const RAISED_CHIP = `${RAISED} transition-shadow ease-standard duration-(
 
 // A group, or the card holding them, steps aside when none of its rows applies to this workspace.
 export const HIDDEN_WHEN_EMPTY = 'not-has-[[role=menuitem]]:hidden'
+
+// A panel opened from a row inside the menu's raised pieces (the credits' "i", Add-ons) lines up with
+// the machine's detail, past the edge of those pieces wherever its row ends. The menu is still scaling
+// in when the row is hovered, so the distance is measured in its own units.
+export function offsetToMenuEdge(trigger: HTMLElement): number {
+    const menu = trigger.closest<HTMLElement>('[data-slot=dropdown-menu-content]')
+    if (!menu) return 0
+    const menuBox = menu.getBoundingClientRect()
+    const triggerBox = trigger.getBoundingClientRect()
+    const scale = menuBox.width / menu.offsetWidth || 1
+    const padding = parseFloat(getComputedStyle(menu).paddingInlineEnd) || 0
+    const rtl = getComputedStyle(menu).direction === 'rtl'
+    const gap = rtl ? triggerBox.left - menuBox.left : menuBox.right - triggerBox.right
+    return Math.max(gap / scale - padding, 0)
+}

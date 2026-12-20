@@ -31,7 +31,7 @@ export function VaultPaidAccountActions({ account, listing }: { account: VaultPa
             <PaidAccountStatusBadge account={account} />
             {account.status === 'needs_reconnect' && (
                 <TooltipDisabledReason reason={adminOnly} className="shrink-0">
-                    <Button size="xs" variant="outline" className="shrink-0" disabled={!!adminOnly} onClick={() => openApp(account.slug, account.connectionId)}>
+                    <Button size="xs" variant="outline" className="shrink-0" disabled={!!adminOnly} onClick={() => openApp(account.slug, { reconnectId: account.connectionId })}>
                         {t('detail.reconnect')}
                     </Button>
                 </TooltipDisabledReason>

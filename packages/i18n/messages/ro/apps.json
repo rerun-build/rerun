@@ -1,6 +1,16 @@
 {
     "menu": {
-        "label": "Aplicații"
+        "title": "Suplimente",
+        "heading": "Coworkerii pot folosi aceste aplicații",
+        "connected": "{count, plural, one {# conectat} few {# conectate} other {# conectate}}",
+        "signedOut": "{count, plural, one {# deconectat} few {# deconectate} other {# deconectate}}",
+        "add": "Adăugați",
+        "hint": {
+            "linkedin": "Prospectare pe LinkedIn",
+            "whatsapp": "Răspunsuri pe WhatsApp",
+            "slack": "Intrare în Slack-ul dvs.",
+            "x": "Postări pe X, plătite per post"
+        }
     },
     "linkedToRerun": "{provider} conectat la {brand}",
     "slotPrice": {

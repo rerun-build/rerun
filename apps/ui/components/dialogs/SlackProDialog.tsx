@@ -25,6 +25,8 @@ export function SlackProDialog() {
     const errorText = useErrorText()
     const open = usePaidAppsStore(s => s.openSlug === SLUG)
     const reconnectId = usePaidAppsStore(s => s.reconnectId)
+    const intro = usePaidAppsStore(s => s.intro)
+    const leaveIntro = usePaidAppsStore(s => s.leaveIntro)
     const closeApp = usePaidAppsStore(s => s.closeApp)
     const bumpRevision = usePaidAppsStore(s => s.bumpRevision)
     const agents = useBoardStore(s => s.agents)
@@ -93,6 +95,7 @@ export function SlackProDialog() {
 
     const startConnect = () => {
         setError(null)
+        leaveIntro()
         setScreen(slack?.tokenReady ? { kind: 'pick' } : { kind: 'token' })
     }
 
@@ -160,6 +163,7 @@ export function SlackProDialog() {
             open={open}
             onOpenChange={close}
             overview={overview}
+            intro={intro}
             teamName={slack?.teamName ?? null}
             tokenReady={!!slack?.tokenReady}
             candidates={candidates}

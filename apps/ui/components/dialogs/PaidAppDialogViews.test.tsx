@@ -244,6 +244,22 @@ describe('LinkedIn Pro dialog', () => {
         expect(title()).toContain('Confirm it is you')
         expect(backButtons().map(button => button.getAttribute('aria-label'))).toEqual(['Back to Connect LinkedIn'])
     })
+
+    // The workspace menu's Add-ons offers one more account: the app is presented again, its accounts aside.
+    it('opens on the presentation when asked, with an account already connected', () => {
+        const connected = { ...overview('linkedin'), connections: [{ id: 'c1', label: 'Léa', status: 'connected' as const, pauseReason: null, pausedUntil: null, createdAt: '2026-12-01T00:00:00Z', agents: [] }] }
+        const showConnected = (intro: boolean) =>
+            act(() =>
+                root.render(
+                    <LinkedinProDialogView open {...handlers} intro={intro} overview={connected} screen={{ kind: 'accounts' }} pending={null} error={null} defaultCountry="FR" onSubmitCredentials={noop} onSubmitCode={noop} onResend={noop} />
+                )
+            )
+        showConnected(false)
+        expect(title()).toBe('LinkedIn Pro')
+        showConnected(true)
+        expect(header()).toBeNull()
+        expect(document.querySelector('[data-slot=dialog-content] h2')?.textContent).toBe('LinkedIn Pro')
+    })
 })
 
 // A workspace on its trial may never have seen what the plan costs: every price of a slot names the

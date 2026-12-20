@@ -1,6 +1,16 @@
 {
     "menu": {
-        "label": "Ứng dụng"
+        "title": "Tiện ích bổ sung",
+        "heading": "Coworker của bạn có thể dùng các ứng dụng này",
+        "connected": "{count, plural, other {# đã kết nối}}",
+        "signedOut": "{count, plural, other {# đã đăng xuất}}",
+        "add": "Thêm",
+        "hint": {
+            "linkedin": "Tìm khách trên LinkedIn",
+            "whatsapp": "Trả lời trên WhatsApp",
+            "slack": "Tham gia Slack của bạn",
+            "x": "Đăng lên X, trả theo bài"
+        }
     },
     "linkedToRerun": "{provider} được liên kết với {brand}",
     "slotPrice": {

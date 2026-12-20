@@ -1,6 +1,16 @@
 {
     "menu": {
-        "label": "Apps"
+        "title": "Add-ons",
+        "heading": "Deine Coworker können diese Apps nutzen",
+        "connected": "{count, plural, one {# verbunden} other {# verbunden}}",
+        "signedOut": "{count, plural, one {# abgemeldet} other {# abgemeldet}}",
+        "add": "Hinzufügen",
+        "hint": {
+            "linkedin": "Auf LinkedIn akquirieren",
+            "whatsapp": "Auf WhatsApp antworten",
+            "slack": "Deinem Slack beitreten",
+            "x": "Auf X posten, pro Post bezahlt"
+        }
     },
     "linkedToRerun": "{provider} mit {brand} verbunden",
     "slotPrice": {
