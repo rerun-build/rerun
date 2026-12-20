@@ -3,7 +3,8 @@ import { personRunIn, personRunParams } from '@/app/api/_auth/permissions'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { approverOnlyRefusal, refusedForApprover, startPastDepartedApprover } from '@/app/api/_services/approver.service'
 import { claimWaitingSession, getExistingSession, recordMessageSent, resolveAgentTarget, updateSessionStatus } from '@/app/api/_services/chat.service'
-import { readSessionTranscript } from '@/app/api/_services/conversation.service'
+import { readSessionLastTurns } from '@/app/api/_services/conversation.service'
+import type { HistoryMessage } from '@/lib/chat/engine-history'
 import { messageAuthorOf } from '@/app/api/_services/me.service'
 import { ApiError } from '@/lib/api-error'
 import { QUEUED_RETRY_DELAYS_MS, refusedAsArchived, startChat } from '@/lib/chat/start-chat'
@@ -16,6 +17,28 @@ import { ENGINE_SESSION_NOT_FOUND, findPendingHitl, needsHuman, parseHitlReply, 
 import { discardBody } from '@/lib/net/discard-body'
 
 const alreadyAnswered = () => new ApiError(409, refusal('requestAlreadyAnswered'))
+
+// The card's own turn and the answer that followed it: enough to say what the conversation waits on.
+const WAITING_REQUEST_TURNS = 2
+
+// The card a conversation's last turns end on, those turns, and the status its row holds.
+async function readWaitingRequest(sessionId: string, actor: UserActor): Promise<{ status: SessionStatus | null; pending: ReturnType<typeof findPendingHitl>; messages: HistoryMessage[] }> {
+    const [{ data: row }, messages] = await Promise.all([selectMaybeSingle(createServiceRoleClient(), 'sessions', ['status'] as const, { id: sessionId }), readSessionLastTurns(sessionId, WAITING_REQUEST_TURNS, actor)])
+    const status = sessionStatusSchema.safeParse(row?.status)
+    return { status: status.success ? status.data : null, pending: findPendingHitl(messages), messages }
+}
+
+const holdsCall = (messages: HistoryMessage[], toolCallId: string) => messages.some(message => message.parts.some(part => (part as { toolCallId?: unknown }).toolCallId === toolCallId))
+
+// An answer sent from a card the conversation no longer ends on: answered meanwhile from the island,
+// the inbox, a phone or by a teammate, while the chat that sends it still showed it. While a run holds
+// the conversation, the card it just asked may not be stored yet: only a card already followed by a
+// message (a teammate's answer whose run goes on) is refused then.
+export async function cardNoLongerWaits(sessionId: string, toolCallId: string, actor: UserActor): Promise<boolean> {
+    const { status, pending, messages } = await readWaitingRequest(sessionId, actor)
+    if (pending?.toolCallId === toolCallId) return false
+    return status !== 'working' || holdsCall(messages, toolCallId)
+}
 
 // Answers a conversation without anyone watching the stream: the run goes on on the engine, which
 // keeps it apart from whoever reads it, and the person sees its end in a push or in the app.
@@ -36,10 +59,9 @@ export async function replyAs(actor: UserActor, author: MessageAuthor, sessionId
     let pending: ReturnType<typeof findPendingHitl> = null
     let waitingAs: SessionStatus | null = null
     if (toolCallId) {
-        const [{ data: row }, { messages }] = await Promise.all([selectMaybeSingle(createServiceRoleClient(), 'sessions', ['status'] as const, { id: session.sessionId }), readSessionTranscript(session.sessionId, actor)])
-        const status = sessionStatusSchema.safeParse(row?.status)
-        waitingAs = status.success && needsHuman(status.data) ? status.data : null
-        pending = waitingAs ? findPendingHitl(messages) : null
+        const waiting = await readWaitingRequest(session.sessionId, actor)
+        waitingAs = waiting.status && needsHuman(waiting.status) ? waiting.status : null
+        pending = waitingAs ? waiting.pending : null
         if (pending?.toolCallId !== toolCallId) throw alreadyAnswered()
     }
 

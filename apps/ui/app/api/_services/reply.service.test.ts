@@ -25,7 +25,7 @@ vi.mock('@/app/api/_services/chat.service', () => ({
     claimWaitingSession: vi.fn(async () => claimed),
     updateSessionStatus: vi.fn(),
 }))
-vi.mock('@/app/api/_services/conversation.service', () => ({ readSessionTranscript: vi.fn(async () => ({ messages: transcript, updatedAt: null })) }))
+vi.mock('@/app/api/_services/conversation.service', () => ({ readSessionLastTurns: vi.fn(async () => transcript) }))
 // The queue's retries are start-chat's, covered by the tests of /api/chat.
 vi.mock('@/lib/chat/start-chat', () => ({
     QUEUED_RETRY_DELAYS_MS: [],
@@ -36,9 +36,9 @@ vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle: async () => ({ data: { status } }) }))
 vi.mock('@/app/api/_auth/workspace-members', () => ({ selectWorkspaceMembers: async () => ({ data: null, error: { message: 'timeout' } }) }))
 
-const { replyAs, replyToConversation } = await import('./reply.service')
+const { cardNoLongerWaits, replyAs, replyToConversation } = await import('./reply.service')
 const { claimWaitingSession, getExistingSession, recordMessageSent, resolveAgentTarget, updateSessionStatus } = await import('@/app/api/_services/chat.service')
-const { readSessionTranscript } = await import('@/app/api/_services/conversation.service')
+const { readSessionLastTurns } = await import('@/app/api/_services/conversation.service')
 
 const ctx = {} as never
 const approvalCard = (toolCallId: string) => [{ role: 'assistant', parts: [{ type: 'tool-request_approval', toolCallId, input: { approvals: [{ action: 'Send 12 emails' }] } }] }]
@@ -127,7 +127,7 @@ describe('replyToConversation', () => {
         const member = { kind: 'user', userId: 'u-2', workspaceId: 7, role: 'member', boxScope: 'all' } as const
         await replyAs(member, { id: 'u-2', name: 'Ada', via: 'foreman' }, 'conv-1', { action: 'approve', toolCallId: 'call-1' })
         expect(getExistingSession).toHaveBeenCalledWith('conv-1', member)
-        expect(readSessionTranscript).toHaveBeenCalledWith('conv-1', member)
+        expect(readSessionLastTurns).toHaveBeenCalledWith('conv-1', 2, member)
         expect(engineChat.mock.calls[0][2]).toMatchObject({ author: { id: 'u-2', name: 'Ada', via: 'foreman' } })
         expect(recordMessageSent).toHaveBeenCalledWith('conv-1', member, expect.stringContaining('**APPROVED**'))
     })
@@ -147,5 +147,51 @@ describe('replyToConversation', () => {
         await expect(replyToConversation(ctx, 'conv-1', { action: 'approve', toolCallId: 'call-1' })).rejects.toBeInstanceOf(AuthorizationError)
         expect(claimWaitingSession).not.toHaveBeenCalled()
         expect(engineChat).not.toHaveBeenCalled()
+    })
+})
+
+// RER-1510: the chat's own card still on screen after it was answered from the island, the inbox, a
+// phone or by a teammate. The coworker went on and stopped on a new card: answering the old one again
+// would run its action a second time.
+describe('cardNoLongerWaits', () => {
+    const member = { kind: 'user', userId: 'me', workspaceId: 7, role: 'member', boxScope: 'all' } as const
+    const answered = (next: { role: string; parts: unknown[] }[] = []) => [...approvalCard('call-1'), { role: 'user', parts: [{ type: 'text', text: 'Here are my approval decisions: …' }] }, ...next]
+
+    beforeEach(() => {
+        status = 'awaiting_approval'
+        transcript = approvalCard('call-1')
+    })
+
+    it('lets the answer to the card the conversation waits on through', async () => {
+        expect(await cardNoLongerWaits('conv-1', 'call-1', member)).toBe(false)
+    })
+
+    it('stops the answer to a card the coworker moved past, onto a new card', async () => {
+        transcript = answered(approvalCard('call-2'))
+        expect(await cardNoLongerWaits('conv-1', 'call-1', member)).toBe(true)
+    })
+
+    it('stops the answer to a card answered once the run that followed ended', async () => {
+        status = 'idle'
+        transcript = answered([{ role: 'assistant', parts: [{ type: 'text', text: 'Sent.' }] }])
+        expect(await cardNoLongerWaits('conv-1', 'call-1', member)).toBe(true)
+    })
+
+    it('lets through, while the run that asked it goes on, a card not stored yet', async () => {
+        status = 'working'
+        transcript = [{ role: 'user', parts: [{ type: 'text', text: 'Send the weekly report' }] }]
+        expect(await cardNoLongerWaits('conv-1', 'call-1', member)).toBe(false)
+    })
+
+    it('stops the answer to a card a teammate answered while their run still goes on', async () => {
+        status = 'working'
+        transcript = answered()
+        expect(await cardNoLongerWaits('conv-1', 'call-1', member)).toBe(true)
+    })
+
+    it('reads the last two turns as the member who answers', async () => {
+        vi.mocked(readSessionLastTurns).mockClear()
+        await cardNoLongerWaits('conv-1', 'call-1', member)
+        expect(readSessionLastTurns).toHaveBeenCalledWith('conv-1', 2, member)
     })
 })

@@ -4,6 +4,7 @@ import { AuthorizationError } from '@/app/api/_auth/errors'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { createSessionRow, ensureSessionRow, findGeneralSession, getExistingSession, resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { messageAuthorOf } from '@/app/api/_services/me.service'
+import { cardNoLongerWaits } from '@/app/api/_services/reply.service'
 import { requestTimeZone } from '@/lib/i18n/request-locale'
 import { embedTextShared } from '@/lib/services/embed'
 import { sendTurn } from '@/lib/chat/send-turn'
@@ -15,7 +16,7 @@ import { installSessionTitle, parseInstallMessage } from '@/lib/chat/install-mar
 import { nameThreadAfter } from '@/lib/foreman/conversation'
 import { preferredLanguage } from '@/lib/foreman/language'
 import { stripVoiceMarker } from '@/lib/voice/marker'
-import { FOREMAN_AGENT_ID, MESSAGE_EDIT_ENGINE_OUTDATED, MESSAGE_NOT_FOUND, SESSION_ARCHIVED, SESSION_NOT_FOUND, engineMessageIdOf, parseHitlReply, parseQuote, reasoningEffortSchema, type MessageAuthor, type SessionKind, type SessionSource, CALL_SESSION_TITLE, isCallPickUp, voiceCallSchema } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, MESSAGE_EDIT_ENGINE_OUTDATED, MESSAGE_NOT_FOUND, REQUEST_ALREADY_ANSWERED, SESSION_ARCHIVED, SESSION_NOT_FOUND, engineMessageIdOf, parseHitlReply, parseQuote, reasoningEffortSchema, type MessageAuthor, type SessionKind, type SessionSource, CALL_SESSION_TITLE, isCallPickUp, voiceCallSchema } from '@rerun/contracts'
 import { turnRulesFor } from '@/lib/workspace/features.server'
 import { serverTiming, withServerTiming } from '@/lib/perf/server-timing'
 import { withRequestMemo } from '@/lib/server/request-memo'
@@ -36,6 +37,9 @@ type ChatRequestBody = {
     // The message this one replaces, with everything after it: an edited message, a reply asked
     // again. Its id as the chat holds it (`engine-<row id>`).
     replaceFrom?: unknown
+    // The card this message answers, by its tool call id: refused once the conversation no longer
+    // waits on it.
+    answering?: unknown
 }
 
 // A code rather than the engine's sentence: the chat turns it into a notice that opens a new
@@ -111,6 +115,7 @@ async function send(request: Request) {
     }
 
     const replaceFrom = typeof body.replaceFrom === 'string' ? engineMessageIdOf(body.replaceFrom) : null
+    const answering = typeof body.answering === 'string' && body.answering ? body.answering : null
     if (body.replaceFrom != null && (!replaceFrom || !sessionId)) {
         return Response.json({ error: MESSAGE_NOT_FOUND }, { status: 404 })
     }
@@ -191,7 +196,11 @@ async function send(request: Request) {
             general = true
             sessionId = current?.id
             engineSessionId = current?.engineSessionId ?? undefined
-        } else engineSessionId = existing.engineSessionId ?? undefined
+        } else {
+            engineSessionId = existing.engineSessionId ?? undefined
+            // A reply asked again resends an answer on purpose: only a card's own button names it.
+            if (answering && !replaceFrom && (await cardNoLongerWaits(sessionId, answering, actor))) return Response.json({ error: REQUEST_ALREADY_ANSWERED }, { status: 409 })
+        }
     }
 
     const isNew = !sessionId

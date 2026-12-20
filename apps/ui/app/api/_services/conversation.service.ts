@@ -473,6 +473,14 @@ export async function readSessionTranscript(sessionId: string, actor?: Actor): P
     return { messages: transformEngineMessages(messages), updatedAt: ctx.updatedAt ?? null }
 }
 
+// The last `turns` turns of a conversation, read as `actor`: what it waits on, without its whole history.
+export async function readSessionLastTurns(sessionId: string, turns: number, actor?: Actor): Promise<HistoryMessage[]> {
+    const ctx = await getSessionEngineContext(sessionId, actor)
+    if (!ctx || !ctx.engineSessionId) return []
+    const page = await getSessionMessagePage(ctx.conn, ctx.engineAgentId, ctx.engineSessionId, { turns })
+    return transformEngineMessages(page?.messages ?? [])
+}
+
 // The turns before `before`, a message the chat holds. Null when that message is gone.
 export async function readSessionPage(sessionId: string, before: string): Promise<TranscriptPage | null> {
     const ctx = await getSessionEngineContext(sessionId)

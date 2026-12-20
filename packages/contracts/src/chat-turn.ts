@@ -8,3 +8,9 @@ export function turnOpenerId(messages: readonly { id: string; role: string }[], 
     }
     return undefined
 }
+
+/** The conversation as it was before its last message of the user: a send the hub refused leaves nothing behind. */
+export function withoutLastTurn<M extends { role: string }>(messages: M[]): M[] {
+    const last = messages.findLastIndex(message => message.role === 'user')
+    return last === -1 ? messages : messages.slice(0, last)
+}

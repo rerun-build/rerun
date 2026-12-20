@@ -1,5 +1,6 @@
 'use client'
 
+import { withoutLastTurn } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
@@ -8,7 +9,7 @@ import type { DockChat } from '@/app/api/_services/dock-chat.service'
 import { useAgentModel } from '@/hooks/useAgentModel'
 import { useEngineConversation, type EngineConversationTransport } from '@/hooks/useEngineConversation'
 import { isForemanDockEntry } from '@/lib/desktop-shell/coworker-dock'
-import { chatAgentIdOf, dockModelOf, dockPendingRequest, dockTextOf, loadDockChat, resumeApiOf, sendApiOf, sendBodyOf, withoutLastTurn, type DockChatSession } from '@/lib/desktop-shell/dock-chat'
+import { chatAgentIdOf, dockModelOf, dockPendingRequest, dockTextOf, loadDockChat, resumeApiOf, sendApiOf, sendBodyOf, type DockChatSession } from '@/lib/desktop-shell/dock-chat'
 import { randomUuid } from '@/lib/random-uuid'
 
 export type DockChatMessage = { id: string; role: 'user' | 'assistant'; text: string }

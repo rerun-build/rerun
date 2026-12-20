@@ -2,6 +2,7 @@ import { actorFromContext, callableEngineAgentIds } from '@/app/api/_auth/access
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { createSessionRow, findGeneralSession, GeneralAlreadyOpenError, recordMessageSent, resolveAgentTarget, getExistingSession } from '@/app/api/_services/chat.service'
+import { cardNoLongerWaits } from '@/app/api/_services/reply.service'
 import { generateSessionTitle } from '@/lib/ai/generate-title'
 import { embedTextShared } from '@/lib/services/embed'
 import { buildInstallMessage } from '@/lib/chat/install-marker'
@@ -31,6 +32,7 @@ vi.mock('@/app/api/_services/chat.service', async importOriginal => ({
     findGeneralSession: vi.fn(),
     recordMessageSent: vi.fn(),
 }))
+vi.mock('@/app/api/_services/reply.service', () => ({ cardNoLongerWaits: vi.fn().mockResolvedValue(false) }))
 vi.mock('@/app/api/_services/session-preview.service', () => ({ recordSentMessage: vi.fn().mockResolvedValue(undefined) }))
 vi.mock('@/lib/ai/generate-title', () => ({ generateSessionTitle: vi.fn().mockResolvedValue('Title') }))
 // The workspace of these tests runs on the Europe route: what reads its content goes there.
@@ -161,6 +163,40 @@ describe('POST /api/chat', () => {
         expect(res.status).toBe(409)
         expect(await res.json()).toEqual({ error: 'session_archived' })
         expect(engine.chat).not.toHaveBeenCalled()
+    })
+
+    // RER-1510: a card answered from the island, the inbox, a phone or by a teammate stayed on screen in
+    // the chat, and answering it there ran its action a second time.
+    describe('an answer sent from a card', () => {
+        const answer = { text: 'Here are my approval decisions:\n\n1. **APPROVED** — Send the weekly report', answering: 'call-1' }
+
+        it('refuses an answer to a card the conversation no longer waits on, before the engine sees it', async () => {
+            vi.mocked(cardNoLongerWaits).mockResolvedValueOnce(true)
+
+            const res = await settle(POST(request(answer)))
+
+            expect(res.status).toBe(409)
+            expect(await res.json()).toEqual({ error: 'request_already_answered' })
+            expect(cardNoLongerWaits).toHaveBeenCalledWith(SESSION, 'call-1', expect.objectContaining({ userId: 'me' }))
+            expect(engine.chat).not.toHaveBeenCalled()
+        })
+
+        it('sends the answer to the card the conversation waits on', async () => {
+            vi.mocked(engine.chat).mockImplementation(async () => streaming('run-4'))
+
+            expect((await settle(POST(request(answer)))).status).toBe(200)
+            expect(engine.chat).toHaveBeenCalledOnce()
+        })
+
+        it('reads nothing more for a message that names no card: older apps, the island, a reply asked again', async () => {
+            vi.mocked(engine.chat).mockImplementation(async () => streaming('run-5'))
+
+            await settle(POST(request({ text: answer.text })))
+            await settle(POST(request({ ...answer, replaceFrom: 'engine-row-1' })))
+
+            expect(cardNoLongerWaits).not.toHaveBeenCalled()
+            expect(engine.chat).toHaveBeenCalledTimes(2)
+        })
     })
 
     it('hands the engine the coworkers the author reaches', async () => {

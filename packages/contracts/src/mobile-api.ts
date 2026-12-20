@@ -151,6 +151,9 @@ export const hubChatRequestSchema = z.object({
     // The message this one replaces with everything after it (an edited message, a reply asked
     // again), by the id the transcript gives it. 409 `engine_outdated` on a machine that predates it.
     replaceFrom: z.string().optional(),
+    // The card this message answers, by its tool call id: 409 `request_already_answered` when the
+    // conversation no longer waits on it.
+    answering: z.string().optional(),
     // A turn of a voice call.
     call: voiceCallSchema.optional(),
 })

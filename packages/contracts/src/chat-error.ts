@@ -213,6 +213,11 @@ export const SESSION_NOT_FOUND = 'session_not_found'
 // it is restored.
 export const SESSION_ARCHIVED = 'session_archived'
 
+// The hub's code for an answer sent from a card that no longer ends its conversation: answered
+// meanwhile from the island, the inbox, a phone or by a teammate. Nothing was sent: the chat reads the
+// conversation again instead.
+export const REQUEST_ALREADY_ANSWERED = 'request_already_answered'
+
 // The engine's code for a message sent under an approval card its coworker addressed to another member
 // (`approver` of its config): that member alone answers it, and nothing else lands in the conversation
 // until they do. The body names them (`approver`).

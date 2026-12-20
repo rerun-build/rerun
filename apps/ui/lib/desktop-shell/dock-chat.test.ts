@@ -6,7 +6,7 @@ import { readAgentModel } from '@/hooks/useAgentModel'
 import { transformEngineMessages } from '@/lib/chat/engine-history'
 import type { EngineMessage } from '@/lib/engine/types'
 
-import { chatAgentIdOf, dockModelOf, dockPendingRequest, dockTextOf, loadDockChat, resumeApiOf, sendApiOf, sendBodyOf, withoutLastTurn } from './dock-chat'
+import { chatAgentIdOf, dockModelOf, dockPendingRequest, dockTextOf, loadDockChat, resumeApiOf, sendApiOf, sendBodyOf } from './dock-chat'
 
 vi.mock('@/hooks/useAgentModel', () => ({ readAgentModel: vi.fn(() => ({ connectionId: 'picked', model: 'opus' })) }))
 
@@ -33,14 +33,6 @@ describe('dockModelOf', () => {
     it('opens a coworker’s new conversation on its default', () => {
         expect(dockModelOf('agent-1', null)).toEqual({})
         expect(readAgentModel).not.toHaveBeenCalled()
-    })
-})
-
-describe('withoutLastTurn', () => {
-    it('drops the message a refused send left, and what came after it', () => {
-        const kept = [message('user', 'first'), message('assistant', 'answer')]
-        expect(withoutLastTurn([...kept, message('user', 'refused'), message('assistant', '')])).toEqual(kept)
-        expect(withoutLastTurn([message('assistant', 'hello')])).toEqual([message('assistant', 'hello')])
     })
 })
 
