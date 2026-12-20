@@ -52,12 +52,9 @@
   --color-shell-surface: var(--shell-surface);
   --color-shell-hover: var(--shell-hover);
   --color-shell-selected: var(--shell-selected);
-  --color-shell-line: var(--shell-line);
-  --color-shell-composer: var(--shell-composer);
   --radius-shell: var(--shell-radius);
   --shadow-shell: var(--shell-shadow);
   --shadow-shell-selected: var(--shell-selected-shadow);
-  --shadow-shell-composer: var(--shell-composer-shadow);
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
@@ -233,11 +230,7 @@ html:not(.dark) .progress-fill {
   --shell-hover: color-mix(in oklab, var(--foreground) 5%, var(--shell-frame));
   --shell-selected: oklch(1 0 0);
   --shell-selected-shadow: 0 0 0 0.5px oklch(0 0 0 / 0.08), 0 1px 2px oklch(0 0 0 / 0.06);
-  --shell-tab-ghost: color-mix(in oklab, var(--shell-surface) 55%, transparent);
   --shell-line: color-mix(in oklab, var(--foreground) 7%, var(--shell-surface));
-  --shell-composer: oklch(1 0 0);
-  --shell-composer-ring: oklch(0 0 0 / 0.045);
-  --shell-composer-shadow: 0 2px 4px oklch(0 0 0 / 0.05), 0 14px 32px -12px oklch(0 0 0 / 0.22);
 }
 
 .dark {
@@ -269,9 +262,6 @@ html:not(.dark) .progress-fill {
   --shell-selected: oklch(0.215 0 0);
   --shell-selected-shadow: 0 1px 2px oklch(0 0 0 / 0.4), inset 0 0 0 1px oklch(1 0 0 / 0.06);
   --shell-line: oklch(1 0 0 / 0.07);
-  --shell-composer: oklch(0.225 0 0);
-  --shell-composer-ring: oklch(1 0 0 / 0.09);
-  --shell-composer-shadow: 0 2px 4px oklch(0 0 0 / 0.35), 0 16px 40px -14px oklch(0 0 0 / 0.8);
 }
 
 @keyframes agent-breathing {
@@ -773,6 +763,10 @@ html[data-desktop-shell][data-desktop-fullscreen] {
 /* The board sits in its frame: the strip takes the frame's color and reads as its top gutter. */
 html[data-desktop-shell]:has([data-foreman-split]) {
   --shell-titlebar-bg: var(--frame);
+}
+
+html[data-desktop-shell]:has([data-shell-frame]) {
+  --shell-titlebar-bg: var(--shell-frame);
 }
 
 html[data-desktop-shell] body {

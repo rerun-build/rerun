@@ -21,6 +21,9 @@ type DetailsColumnProps = {
     // middle, it is simply there or gone.
     slideIn: boolean
     onClose: () => void
+    // Beside a coworker's chat, the card is a surface of its own raised on the Simple view's frame; inside
+    // the Chief of Staff's surface it stays a column of that surface.
+    raised?: boolean
     children: ReactNode
 }
 
@@ -32,7 +35,7 @@ type DetailsColumnProps = {
  * and narrows while the column keeps its own width, cut by that room's edge: the chat follows the
  * card's edge on every frame, and nothing empty ever shows between them.
  */
-export function DetailsColumn({ label, open, slideIn, onClose, children }: DetailsColumnProps) {
+export function DetailsColumn({ label, open, slideIn, onClose, raised = false, children }: DetailsColumnProps) {
     const columnRef = useRef<HTMLElement>(null)
     const besideChat = useDetailsBesideChat()
     // Holds the column's room until it has slid out.
@@ -74,10 +77,16 @@ export function DetailsColumn({ label, open, slideIn, onClose, children }: Detai
                 inert={!open}
                 ref={columnRef}
                 style={{ '--details-width': `${DETAILS_COLUMN_WIDTH.defaultWidth}px` } as CSSProperties}
-                className="relative flex w-(--details-width) max-w-[45vw] shrink-0 flex-col border-s border-border bg-background"
+                className={cn(
+                    'relative flex w-(--details-width) max-w-[45vw] shrink-0 flex-col',
+                    raised
+                        ? 'my-2 me-2 rounded-shell bg-shell-surface shadow-shell [--background:var(--shell-surface)] [--border:var(--shell-line)]'
+                        : 'border-s border-border bg-background'
+                )}
             >
                 <SidePanelResizeHandle panelRef={columnRef} config={DETAILS_COLUMN_WIDTH} widthVar="--details-width" />
-                {children}
+                {/* The grip sits past the column's edge, so only the content is clipped to the rounded corners. */}
+                {raised ? <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[inherit]">{children}</div> : children}
             </aside>
         </motion.div>
     )

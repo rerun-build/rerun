@@ -103,7 +103,7 @@ function ComposerSlot({ aside, sessionId, framed = false, above, onComposerKeyDo
             ref={ref}
             className={cn(
                 'relative z-10',
-                framed ? cn('border-t border-border *:mx-auto *:max-w-[var(--chat-column,none)]', bare ? 'hidden' : 'p-3') : cn('px-3', bare ? 'pb-[env(safe-area-inset-bottom)] md:pb-0' : 'pb-[max(0.75rem,env(safe-area-inset-bottom))] md:pb-3')
+                framed ? cn('*:mx-auto *:max-w-[var(--chat-column,none)]', bare ? 'hidden' : 'p-3') : cn('px-3', bare ? 'pb-[env(safe-area-inset-bottom)] md:pb-0' : 'pb-[max(0.75rem,env(safe-area-inset-bottom))] md:pb-3')
             )}
         >
             {composerShown && above}

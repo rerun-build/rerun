@@ -63,10 +63,10 @@ export function PreviewPortraits({ brand, coworkerImageUrls, children }: { brand
 function AppScreen({ brand }: { brand: Brand }) {
     const t = useTranslations('organization.preview')
     return (
-        <main className="flex h-dvh overflow-hidden bg-background text-foreground">
+        <main className="flex h-dvh overflow-hidden bg-shell-frame text-foreground">
             <Sidebar brand={brand} />
-            <section className="flex min-w-0 flex-1 flex-col">
-                <header className="flex h-12 shrink-0 items-center gap-2 border-b border-border px-4">
+            <section className="m-2 ms-0 flex min-w-0 flex-1 flex-col overflow-hidden rounded-shell bg-shell-surface shadow-shell [--background:var(--shell-surface)]">
+                <header className="flex h-12 shrink-0 items-center gap-2 px-4">
                     <AgentBuddy agentId="lab-nova" mood="idle" size={28} facing="right" />
                     <span className="truncate text-sm font-medium">Nova</span>
                     <Badge size="xs" tone="brand" className="ms-auto">
@@ -83,8 +83,8 @@ function Sidebar({ brand }: { brand: Brand }) {
     const t = useTranslations('organization.preview')
     const locale = useLocale()
     return (
-        <aside className="flex h-full w-72 shrink-0 flex-col border-e border-border bg-sidebar">
-            <div className="flex h-12 shrink-0 items-center border-b border-border px-2">
+        <aside className="flex h-full w-72 shrink-0 flex-col">
+            <div className="flex h-12 shrink-0 items-center px-2">
                 <span className="flex h-8 max-w-full min-w-0 items-center gap-2 rounded-md px-1.5 text-sm font-medium">
                     <SquareLogo name={brand.name} iconUrl={brand.iconUrl} className="size-6 rounded-md" />
                     <span className="truncate">{brand.name}</span>
@@ -105,7 +105,7 @@ function Sidebar({ brand }: { brand: Brand }) {
                 </p>
             </div>
             <TeamList className="min-h-0 flex-1 overflow-hidden px-2" />
-            <div className="space-y-1.5 border-t border-border p-4 text-xs">
+            <div className="space-y-1.5 p-4 text-xs">
                 <p className="flex justify-between">
                     <span className="text-muted-foreground">{t('credits')}</span>
                     <span className="tabular-nums">{t('creditsLeft', { amount: formatCredits(CREDIT_LEFT * MICROS_PER_CREDIT, locale) })}</span>

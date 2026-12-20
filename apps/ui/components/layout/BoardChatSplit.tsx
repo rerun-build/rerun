@@ -95,12 +95,13 @@ export function BoardChatSplit({ initialOpen, initialPlacement, children }: { in
         // gesture.
         <div
             data-foreman-split
+            data-shell-frame={simple ? '' : undefined}
             style={{ '--foreman-dock-w': `${placement.dockWidth}px` } as CSSProperties}
             className={cn(
-                'relative h-dvh w-full overflow-hidden p-0 md:p-2 bg-frame flex flex-col [--board-inset:0px] md:[--board-inset:9px]',
-                // In the Simple view the list keeps the width dragged in SimpleWorkspace (--simple-list-w, written
-                // here, plus the card's border) and the column takes the rest of the frame, its padding taken off.
-                simple ? '[--simple-list-track:calc(var(--simple-list-w,288px)+2px)] [--foreman-dock-track:calc(100vw-1rem-var(--simple-list-track))]' : '[--foreman-dock-track:min(var(--foreman-dock-w),60vw)]'
+                'relative h-dvh w-full overflow-hidden p-0 flex flex-col [--board-inset:0px]',
+                // The Simple view is its own frame, edge to edge: the list on it, each chat a surface raised on it.
+                // The list keeps the width dragged in SimpleWorkspace (--simple-list-w, written here), the column the rest.
+                simple ? 'bg-shell-frame [--simple-list-track:var(--simple-list-w,288px)] [--foreman-dock-track:calc(100vw-var(--simple-list-track))]' : 'bg-frame md:p-2 md:[--board-inset:9px] [--foreman-dock-track:min(var(--foreman-dock-w),60vw)]'
             )}
         >
             <MobileAppInstallBanner />
@@ -130,8 +131,7 @@ export function BoardChatSplit({ initialOpen, initialPlacement, children }: { in
                               : 'md:grid-cols-[0px_minmax(0,1fr)_0px]')
                 )}
             >
-                {/* In the Simple view the Chief of Staff in the middle is the rest of this card: its right side is theirs. */}
-                <div className={cn('min-w-0 bg-background md:rounded-3xl md:border md:border-border md:shadow overflow-hidden md:overflow-auto h-full', visible && 'md:col-start-2 md:row-start-1', simple && open && 'md:rounded-e-none')}>{children}</div>
+                <div className={cn('min-w-0 overflow-hidden md:overflow-auto h-full', !simple && 'bg-background md:rounded-3xl md:border md:border-border md:shadow', visible && 'md:col-start-2 md:row-start-1')}>{children}</div>
                 {/* Signing in to another account without reloading starts from a fresh column,
                     which re-reads that account's phase and conversation. */}
                 {chiefOfStaff ? (

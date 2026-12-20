@@ -467,8 +467,8 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                     floating
                         ? 'end-0 md:inset-x-0 md:overflow-hidden md:rounded-xl md:border md:border-border md:shadow-2xl'
                         : pinned
-                          ? // The rest of the card the list sits on, as a coworker's chat is: the list's edge is the line between them.
-                            'end-0 [--chat-column:48rem] md:w-(--foreman-dock-track) md:overflow-hidden md:rounded-e-3xl md:border md:border-s-0 md:border-border md:shadow'
+                          ? // A surface raised on the Simple view's frame, as a coworker's chat is (SimpleChatPane).
+                            'end-0 [--chat-column:48rem] md:inset-y-2 md:end-2 md:w-[calc(var(--foreman-dock-track)-0.5rem)] md:overflow-hidden md:rounded-shell md:bg-shell-surface md:shadow-shell md:[--background:var(--shell-surface)] md:[--border:var(--shell-line)]'
                           : cn(
                                 'md:w-[calc(var(--foreman-dock-track)-8px)] md:overflow-hidden md:rounded-3xl md:border md:border-border md:shadow',
                                 dockSide === 'left' ? 'start-0' : 'end-0'

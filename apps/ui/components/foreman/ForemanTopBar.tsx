@@ -78,7 +78,7 @@ export function ForemanTopBar({ conversations, onNewTask, start, history, active
     )
 
     return (
-        <div className="flex min-h-12 shrink-0 items-center gap-1 border-b border-border px-2">
+        <div className="flex min-h-12 shrink-0 items-center gap-1 px-2">
             {start}
             <div className="min-w-0 flex-1">
                 <OpenChatsTabs tabs={shownTabs} activeIndex={activeIndex} onSelect={show} onClose={requestClose} onCloseOthers={index => closeOthers(index, tab => !!tab.id && rowById.get(tab.id)?.status === 'working')} onCreate={onNewTask} onMove={move} rename={rename} statusOf={tab => (tab.id ? rowById.get(tab.id)?.status : undefined)} unseenIds={unseenIds} onResetGeneral={onResetGeneral} />
