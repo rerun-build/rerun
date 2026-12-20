@@ -1,7 +1,7 @@
 'use client'
 
 import type { UploadTarget } from '@/lib/files/upload-url'
-import { useVoiceRecorder, type VoiceRecording } from '@/hooks/useVoiceRecorder'
+import { useVoiceRecorder, type VoiceLiveState, type VoiceRecording } from '@/hooks/useVoiceRecorder'
 import { transcribeVoiceRecording, uploadVoiceRecording } from '@/lib/voice/client'
 import { appendVoiceMarker, buildVoiceMarker } from '@/lib/voice/marker'
 import { nanoid } from 'nanoid'
@@ -9,7 +9,8 @@ import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 
-export type VoiceMessageStatus = 'idle' | 'starting' | 'recording' | 'processing' | 'failed'
+// `held`: stopped at the length cap and kept, waiting for the person to send it or throw it away.
+export type VoiceMessageStatus = 'idle' | 'starting' | 'recording' | 'held' | 'processing' | 'failed'
 
 /** A message keeps its audio in the conversation's files; a dictation (a question on the side) only keeps its words. */
 export type VoiceTake = 'message' | 'dictation'
@@ -37,18 +38,24 @@ export function useVoiceMessage({ target, dir, onSend }: Options) {
     const t = useTranslations('chat.voice')
     const [processing, setProcessing] = useState(false)
     const [failed, setFailed] = useState(false)
+    // The recording the cap stopped, until a click sends it or discards it.
+    const [held, setHeld] = useState(false)
+    const heldRef = useRef<Pending | null>(null)
+    const holdingRef = useRef<Promise<void> | null>(null)
+    // Bumped by every start and discard: a stop still settling for an older take keeps nothing.
+    const holdTakeRef = useRef(0)
     const pendingRef = useRef<Pending | null>(null)
     const takeRef = useRef<VoiceTake>('message')
 
     const onSendRef = useRef(onSend)
 
-    // The recorder needs to call finish() when it hits the length cap, and finish() needs the
+    // The recorder needs to call hold() when it hits the length cap, and hold() needs the
     // recorder to stop it. The ref is what lets the two point at each other.
-    const finishRef = useRef<() => void>(() => {})
+    const holdRef = useRef<() => void>(() => {})
 
     const recorder = useVoiceRecorder({
         onError: message => toast.error(message),
-        onLimitReached: () => finishRef.current(),
+        onLimitReached: () => holdRef.current(),
     })
 
     const process = useCallback(
@@ -76,7 +83,7 @@ export function useVoiceMessage({ target, dir, onSend }: Options) {
                 const text = path ? appendVoiceMarker(transcript, buildVoiceMarker({ src: path, durationMs: recording.durationMs, levels: recording.levels })) : transcript
                 await onSendRef.current(text, recording.take)
                 pendingRef.current = null
-            } catch (err) {
+            } catch {
                 setFailed(true)
                 toast.error(t('voiceMessageFailed'))
             } finally {
@@ -88,17 +95,44 @@ export function useVoiceMessage({ target, dir, onSend }: Options) {
 
     const { stop, cancel, start: startRecorder } = recorder
 
+    const keep = useCallback((recording: Pending | null) => {
+        heldRef.current = recording
+        setHeld(recording !== null)
+    }, [])
+
     const start = useCallback(
         (take: VoiceTake = 'message') => {
             takeRef.current = take
+            holdTakeRef.current++
+            keep(null)
             return startRecorder()
         },
-        [startRecorder]
+        [startRecorder, keep]
     )
+
+    // The cap stops the recorder but never sends: what was said leaves only when the person says so (RER-1485).
+    const hold = useCallback(() => {
+        const holdTake = holdTakeRef.current
+        holdingRef.current = (async () => {
+            const recording = await stop()
+            if (holdTake !== holdTakeRef.current) return
+            if (recording) keep({ ...recording, take: takeRef.current })
+            else toast.error(t('nothingRecorded'))
+        })().finally(() => {
+            holdingRef.current = null
+        })
+    }, [stop, keep, t])
 
     // Entering 'processing' before awaiting the recorder is what keeps the composer from flashing
     // back to its textarea for a frame between the last bar and the transcription.
     const finish = useCallback(async () => {
+        if (holdingRef.current) await holdingRef.current
+        const kept = heldRef.current
+        if (kept) {
+            keep(null)
+            await process(kept)
+            return
+        }
         setProcessing(true)
         const recording = await stop()
         if (!recording) {
@@ -107,11 +141,11 @@ export function useVoiceMessage({ target, dir, onSend }: Options) {
             return
         }
         await process({ ...recording, take: takeRef.current })
-    }, [stop, process, t])
+    }, [stop, process, t, keep])
 
     useEffect(() => {
         onSendRef.current = onSend
-        finishRef.current = () => void finish()
+        holdRef.current = hold
     })
 
     const retry = useCallback(() => {
@@ -121,16 +155,21 @@ export function useVoiceMessage({ target, dir, onSend }: Options) {
 
     const discard = useCallback(() => {
         pendingRef.current = null
+        holdTakeRef.current++
+        keep(null)
         setFailed(false)
         cancel()
-    }, [cancel])
+    }, [cancel, keep])
 
-    const status: VoiceMessageStatus = processing ? 'processing' : failed ? 'failed' : recorder.status
+    const status: VoiceMessageStatus = processing ? 'processing' : failed ? 'failed' : held ? 'held' : recorder.status
+    // Stopped, the recorder's clock would keep running: a held recording shows the length it kept.
+    const { getLiveState: recorderLiveState } = recorder
+    const getLiveState = useCallback((): VoiceLiveState => (heldRef.current ? { durationMs: heldRef.current.durationMs } : recorderLiveState()), [recorderLiveState])
 
     return {
         status,
         stream: recorder.stream,
-        getLiveState: recorder.getLiveState,
+        getLiveState,
         start,
         finish,
         retry,

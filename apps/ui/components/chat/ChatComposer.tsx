@@ -529,7 +529,7 @@ export function ChatComposer({
                         </AnimatePresence>
                     </>
                 ) : (
-                    <VoiceRecorderBar status={voice.status} stream={voice.stream} getLiveState={voice.getLiveState} />
+                    <VoiceRecorderBar status={voice.status} stream={voice.stream} getLiveState={voice.getLiveState} countsDown />
                 )}
                 <PromptInputFooter>
                     <div className="flex min-w-0 items-center gap-1">{modelSlot}</div>

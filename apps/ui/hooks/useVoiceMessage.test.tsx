@@ -9,8 +9,13 @@ const recording: VoiceRecording = { blob: new Blob(['audio']), durationMs: 1200,
 const client = vi.hoisted(() => ({ uploadVoiceRecording: vi.fn(), transcribeVoiceRecording: vi.fn() }))
 vi.mock('@/lib/voice/client', () => client)
 vi.mock('sonner', () => ({ toast: { error: vi.fn() } }))
+// The recorder's own length cap, reached by calling what the hook handed it.
+const recorder = vi.hoisted(() => ({ reachLimit: () => {}, stop: vi.fn() }))
 vi.mock('./useVoiceRecorder', () => ({
-    useVoiceRecorder: () => ({ status: 'idle', stream: null, getLiveState: () => ({ durationMs: 0 }), start: async () => {}, stop: async () => recording, cancel: () => {} }),
+    useVoiceRecorder: ({ onLimitReached }: { onLimitReached: () => void }) => {
+        recorder.reachLimit = onLimitReached
+        return { status: 'idle', stream: null, getLiveState: () => ({ durationMs: 0 }), start: async () => {}, stop: recorder.stop, cancel: () => {} }
+    },
 }))
 
 const { useVoiceMessage } = await import('./useVoiceMessage')
@@ -37,6 +42,7 @@ beforeEach(() => {
     container = document.createElement('div')
     root = createRoot(container)
     onSend.mockReset()
+    recorder.stop.mockReset().mockResolvedValue(recording)
     client.uploadVoiceRecording.mockReset().mockResolvedValue('chat/voice.webm')
     client.transcribeVoiceRecording.mockReset().mockResolvedValue('what changed in the report?')
     act(() => root.render(createElement(Harness)))
@@ -78,5 +84,55 @@ describe('useVoiceMessage', () => {
         await vi.waitFor(() => expect(onSend).toHaveBeenCalledTimes(2))
         expect(onSend).toHaveBeenLastCalledWith('what changed in the report?', 'dictation')
         expect(client.uploadVoiceRecording).not.toHaveBeenCalled()
+    })
+})
+
+describe('a recording that reaches the length cap (RER-1485)', () => {
+    async function toTheCap(take?: 'message' | 'dictation') {
+        await act(async () => {
+            await voice().start(take)
+        })
+        await act(async () => {
+            recorder.reachLimit()
+        })
+    }
+
+    it('stops recording and sends nothing on its own', async () => {
+        await toTheCap()
+        expect(recorder.stop).toHaveBeenCalledOnce()
+        expect(voice().status).toBe('held')
+        expect(voice().getLiveState().durationMs).toBe(recording.durationMs)
+        expect(client.transcribeVoiceRecording).not.toHaveBeenCalled()
+        expect(onSend).not.toHaveBeenCalled()
+    })
+
+    it('sends the recording it kept once the person clicks send', async () => {
+        await toTheCap()
+        await act(async () => {
+            await voice().finish()
+        })
+        expect(recorder.stop).toHaveBeenCalledOnce()
+        expect(onSend).toHaveBeenCalledOnce()
+        expect(onSend.mock.calls[0][0]).toContain(`ms="${recording.durationMs}"`)
+        expect(voice().status).toBe('idle')
+    })
+
+    it('leaves nothing behind once discarded', async () => {
+        await toTheCap()
+        await act(async () => {
+            voice().discard()
+        })
+        expect(voice().status).toBe('idle')
+        expect(client.uploadVoiceRecording).not.toHaveBeenCalled()
+        expect(onSend).not.toHaveBeenCalled()
+    })
+
+    it('waits the same way for a question dictated on the side', async () => {
+        await toTheCap('dictation')
+        expect(onSend).not.toHaveBeenCalled()
+        await act(async () => {
+            await voice().finish()
+        })
+        expect(onSend).toHaveBeenCalledWith('what changed in the report?', 'dictation')
     })
 })

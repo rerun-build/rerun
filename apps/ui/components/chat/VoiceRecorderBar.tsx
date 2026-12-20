@@ -3,6 +3,7 @@
 import { Shimmer } from '@/components/ai-elements/shimmer'
 import { LiveWaveform } from '@/components/ui/live-waveform'
 import type { VoiceLiveState } from '@/hooks/useVoiceRecorder'
+import { recordingCountdownMs } from '@rerun/contracts'
 import { formatClock } from '@rerun/i18n/format'
 import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
@@ -12,9 +13,10 @@ const REFRESH_MS = 50
 
 /**
  * `processing` is the composer sending a voice message, `transcribing` an answer being turned into
- * words: the first says nothing while it works, the second says so.
+ * words: the first says nothing while it works, the second says so. `held` is a recording the length
+ * cap stopped, waiting to be sent.
  */
-export type VoiceRecorderBarStatus = 'starting' | 'recording' | 'processing' | 'transcribing' | 'failed'
+type VoiceRecorderBarStatus = 'starting' | 'recording' | 'held' | 'processing' | 'transcribing' | 'failed'
 
 // The composer's bar stands on its own above the dock; the answer one sits in the row the textarea
 // was in, so it carries no padding and no height of its own.
@@ -29,6 +31,8 @@ type VoiceRecorderBarProps = {
     stream: MediaStream | null
     getLiveState: () => VoiceLiveState
     size?: keyof typeof SIZES
+    /** The caller holds the recording at the length cap: the last stretch counts down to it. */
+    countsDown?: boolean
 }
 
 /**
@@ -36,7 +40,7 @@ type VoiceRecorderBarProps = {
  * The timer is polled here rather than pushed down as props: at 20 reads a second, driving it from
  * the chat's own state would re-render the whole conversation.
  */
-export function VoiceRecorderBar({ status, stream, getLiveState, size = 'composer' }: VoiceRecorderBarProps) {
+export function VoiceRecorderBar({ status, stream, getLiveState, size = 'composer', countsDown = false }: VoiceRecorderBarProps) {
     const t = useTranslations('chat.voice')
     const [durationMs, setDurationMs] = useState(0)
     const layout = SIZES[size]
@@ -59,16 +63,21 @@ export function VoiceRecorderBar({ status, stream, getLiveState, size = 'compose
     const recording = status === 'recording'
     // Without the recorder's stream the waveform would open a microphone of its own: it idles instead.
     const hearing = recording && stream !== null
+    // The last stretch counts down to the cap, where the recording stops and waits for a click (RER-1485).
+    const countdownMs = recording && countsDown ? recordingCountdownMs(durationMs) : null
+    const clockMs = status === 'held' ? getLiveState().durationMs : durationMs
 
     return (
         <div className={cn('flex items-center', layout.box)}>
             <div className="min-w-0 flex-1">
-                <LiveWaveform active={hearing} processing={!hearing} stream={stream ?? undefined} mode="static" height={layout.waveform} barWidth={3} barGap={1} barRadius={1.5} className="w-full text-foreground" />
+                <LiveWaveform active={hearing} processing={!hearing && status !== 'held'} stream={stream ?? undefined} mode="static" height={layout.waveform} barWidth={3} barGap={1} barRadius={1.5} className="w-full text-foreground" />
             </div>
-            {recording && (
+            {(recording || status === 'held') && (
                 <div className="flex shrink-0 items-center gap-1.5">
-                    <span className="size-1.5 animate-pulse rounded-full bg-destructive" />
-                    <span className="font-mono text-xs tabular-nums text-muted-foreground">{formatClock(durationMs)}</span>
+                    {recording && <span className="size-1.5 animate-pulse rounded-full bg-destructive" />}
+                    <span data-slot="voice-clock" className={cn('font-mono text-xs tabular-nums transition-colors duration-(--motion-fast) ease-standard', countdownMs === null ? 'text-muted-foreground' : 'text-warning')}>
+                        {formatClock(countdownMs ?? clockMs)}
+                    </span>
                 </div>
             )}
             {status === 'starting' && (
