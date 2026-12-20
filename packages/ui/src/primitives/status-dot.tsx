@@ -4,6 +4,7 @@ import { cn } from '../cn'
 
 const TONES = {
     success: 'bg-success',
+    warning: 'bg-warning',
     attention: 'bg-attention',
     destructive: 'bg-destructive',
     brand: 'bg-brand',

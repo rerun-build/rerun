@@ -1,16 +1,69 @@
 "use client"
 
 import * as React from "react"
+import { AnimatePresence, motion } from "motion/react"
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
 
 import { cn } from '../cn'
 import { Checkbox } from '../forms/checkbox'
 import { CheckIcon, ChevronRightIcon } from '../icons'
+import { GLIDE, MOTION } from '../motion'
+import { unfoldFrom } from '../motion/presets'
+import { useOpenState } from './use-open-state'
+
+// The menu and each submenu keep their own open state, so their content can stay mounted while it
+// folds back into its trigger. `null`: a content placed under a bare Radix root, drawn without motion.
+const MenuOpenContext = React.createContext<boolean | null>(null)
+const SubOpenContext = React.createContext<boolean | null>(null)
+
+type Glide = { scope: string; active: string | null; setActive: React.Dispatch<React.SetStateAction<string | null>> }
+
+const GlideContext = React.createContext<Glide | null>(null)
+
+// In a `glide` group one highlight travels from row to row instead of blinking off one and on the
+// next. The row the focus leaves for another row of the group keeps it until that row takes it.
+function useGlide(enabled: boolean, lit = false) {
+  const glide = React.useContext(GlideContext)
+  const id = React.useId()
+  if (!glide || !enabled) return null
+  const shown = glide.active === id || lit
+  return {
+    highlight: (
+      <AnimatePresence>
+        {shown && <motion.span aria-hidden layoutId={glide.scope} {...MOTION.fade} transition={GLIDE} className="absolute inset-0 -z-10 rounded-[inherit] bg-popover-hover" />}
+      </AnimatePresence>
+    ),
+    onFocus: () => glide.setActive(id),
+    onBlur: (event: React.FocusEvent) => {
+      const next = event.relatedTarget
+      if (next instanceof Element && next.closest(`[data-glide-group="${glide.scope}"]`)) return
+      glide.setActive(current => (current === id ? null : current))
+    },
+  }
+}
+
+function withGlide<E extends React.FocusEvent>(own: ((event: E) => void) | undefined, glide: ((event: E) => void) | undefined) {
+  if (!glide) return own
+  return (event: E) => {
+    own?.(event)
+    glide(event)
+  }
+}
+
+const ITEM_HIGHLIGHT = "transition-colors duration-(--motion-fast) ease-standard focus:bg-popover-hover"
 
 function DropdownMenu({
+  open,
+  defaultOpen,
+  onOpenChange,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
-  return <DropdownMenuPrimitive.Root data-slot="dropdown-menu" {...props} />
+  const [isOpen, setOpen] = useOpenState(open, defaultOpen, onOpenChange)
+  return (
+    <MenuOpenContext.Provider value={isOpen}>
+      <DropdownMenuPrimitive.Root data-slot="dropdown-menu" open={isOpen} onOpenChange={setOpen} {...props} />
+    </MenuOpenContext.Provider>
+  )
 }
 
 function DropdownMenuPortal({
@@ -32,53 +85,90 @@ function DropdownMenuTrigger({
   )
 }
 
+const CONTENT = "z-50 max-h-(--radix-dropdown-menu-content-available-height) w-(--radix-dropdown-menu-trigger-width) min-w-32 origin-(--radix-dropdown-menu-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-xl bg-popover p-1 text-popover-foreground shadow-(--shadow-popover) outline-hidden"
+
 function DropdownMenuContent({
   className,
   align = "start",
+  side = "bottom",
   sideOffset = 4,
+  children,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Content>) {
+  const open = React.useContext(MenuOpenContext)
+  if (open === null)
+    return (
+      <DropdownMenuPrimitive.Portal>
+        <DropdownMenuPrimitive.Content data-slot="dropdown-menu-content" side={side} sideOffset={sideOffset} align={align} className={cn(CONTENT, className)} {...props}>
+          {children}
+        </DropdownMenuPrimitive.Content>
+      </DropdownMenuPrimitive.Portal>
+    )
   return (
-    <DropdownMenuPrimitive.Portal>
-      <DropdownMenuPrimitive.Content
-        data-slot="dropdown-menu-content"
-        sideOffset={sideOffset}
-        align={align}
-        className={cn("z-50 max-h-(--radix-dropdown-menu-content-available-height) w-(--radix-dropdown-menu-trigger-width) min-w-32 origin-(--radix-dropdown-menu-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-(--motion-fast) ease-standard data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:overflow-hidden data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95", className )}
-        {...props}
-      />
-    </DropdownMenuPrimitive.Portal>
+    <AnimatePresence>
+      {open && (
+        <DropdownMenuPrimitive.Portal forceMount>
+          <DropdownMenuPrimitive.Content forceMount asChild data-slot="dropdown-menu-content" side={side} sideOffset={sideOffset} align={align} {...props}>
+            <motion.div {...unfoldFrom(side)} className={cn(CONTENT, className)}>
+              {children}
+            </motion.div>
+          </DropdownMenuPrimitive.Content>
+        </DropdownMenuPrimitive.Portal>
+      )}
+    </AnimatePresence>
   )
 }
 
+// `glide`: its rows share one highlight that glides to the row under the pointer or the keyboard.
 function DropdownMenuGroup({
+  glide = false,
   ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.Group>) {
-  return (
-    <DropdownMenuPrimitive.Group data-slot="dropdown-menu-group" {...props} />
-  )
+}: React.ComponentProps<typeof DropdownMenuPrimitive.Group> & { glide?: boolean }) {
+  const scope = React.useId()
+  const [active, setActive] = React.useState<string | null>(null)
+  const value = React.useMemo(() => ({ scope, active, setActive }), [scope, active])
+  const group = <DropdownMenuPrimitive.Group data-slot="dropdown-menu-group" data-glide-group={glide ? scope : undefined} {...props} />
+  return <GlideContext.Provider value={glide ? value : null}>{group}</GlideContext.Provider>
 }
 
 function DropdownMenuItem({
   className,
   inset,
   variant = "default",
+  asChild,
+  children,
+  onFocus,
+  onBlur,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Item> & {
   inset?: boolean
   variant?: "default" | "destructive"
 }) {
+  const glide = useGlide(!asChild)
   return (
     <DropdownMenuPrimitive.Item
       data-slot="dropdown-menu-item"
       data-inset={inset}
       data-variant={variant}
+      asChild={asChild}
+      onFocus={withGlide(onFocus, glide?.onFocus)}
+      onBlur={withGlide(onBlur, glide?.onBlur)}
       className={cn(
-        "group/dropdown-menu-item relative flex cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-inset:ps-7 data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive dark:data-[variant=destructive]:focus:bg-destructive/20 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-[variant=destructive]:*:[svg]:text-destructive",
+        "group/dropdown-menu-item relative isolate flex cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-inset:ps-7 data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive dark:data-[variant=destructive]:focus:bg-destructive/20 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-[variant=destructive]:*:[svg]:text-destructive",
+        !glide && ITEM_HIGHLIGHT,
         className
       )}
       {...props}
-    />
+    >
+      {glide ? (
+        <>
+          {glide.highlight}
+          {children}
+        </>
+      ) : (
+        children
+      )}
+    </DropdownMenuPrimitive.Item>
   )
 }
 
@@ -99,8 +189,9 @@ function DropdownMenuCheckboxItem({
       data-slot="dropdown-menu-checkbox-item"
       data-inset={inset}
       className={cn(
-        "relative flex cursor-default items-center gap-1.5 rounded-md py-1 ps-1.5 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex cursor-default items-center gap-1.5 rounded-md py-1 ps-1.5 text-sm outline-hidden select-none focus:text-accent-foreground focus:**:text-accent-foreground data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         indicator === "check" ? "pe-8" : "gap-2 pe-1.5",
+        ITEM_HIGHLIGHT,
         className
       )}
       checked={checked}
@@ -150,7 +241,8 @@ function DropdownMenuRadioItem({
       data-slot="dropdown-menu-radio-item"
       data-inset={inset}
       className={cn(
-        "relative flex cursor-default items-center gap-1.5 rounded-md py-1 pe-8 ps-1.5 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex cursor-default items-center gap-1.5 rounded-md py-1 pe-8 ps-1.5 text-sm outline-hidden select-none focus:text-accent-foreground focus:**:text-accent-foreground data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        ITEM_HIGHLIGHT,
         className
       )}
       {...props}
@@ -229,45 +321,74 @@ function DropdownMenuShortcut({
 }
 
 function DropdownMenuSub({
+  open,
+  defaultOpen,
+  onOpenChange,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Sub>) {
-  return <DropdownMenuPrimitive.Sub data-slot="dropdown-menu-sub" {...props} />
+  const [isOpen, setOpen] = useOpenState(open, defaultOpen, onOpenChange)
+  return (
+    <SubOpenContext.Provider value={isOpen}>
+      <DropdownMenuPrimitive.Sub data-slot="dropdown-menu-sub" open={isOpen} onOpenChange={setOpen} {...props} />
+    </SubOpenContext.Provider>
+  )
 }
 
 function DropdownMenuSubTrigger({
   className,
   inset,
   children,
+  onFocus,
+  onBlur,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.SubTrigger> & {
   inset?: boolean
 }) {
+  const glide = useGlide(true, React.useContext(SubOpenContext) === true)
   return (
     <DropdownMenuPrimitive.SubTrigger
       data-slot="dropdown-menu-sub-trigger"
       data-inset={inset}
+      onFocus={withGlide(onFocus, glide?.onFocus)}
+      onBlur={withGlide(onBlur, glide?.onBlur)}
       className={cn(
-        "flex cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-inset:ps-7 data-[state=open]:bg-accent data-[state=open]:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative isolate flex cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-inset:ps-7 data-[state=open]:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        !glide && cn(ITEM_HIGHLIGHT, "data-[state=open]:bg-popover-hover"),
         className
       )}
       {...props}
     >
+      {glide?.highlight}
       {children}
       <ChevronRightIcon className="ms-auto" />
     </DropdownMenuPrimitive.SubTrigger>
   )
 }
 
+const SUB_CONTENT = "z-50 min-w-[96px] origin-(--radix-dropdown-menu-content-transform-origin) overflow-hidden rounded-xl bg-popover p-1 text-popover-foreground shadow-(--shadow-popover) outline-hidden"
+
 function DropdownMenuSubContent({
   className,
+  children,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.SubContent>) {
+  const open = React.useContext(SubOpenContext)
+  if (open === null)
+    return (
+      <DropdownMenuPrimitive.SubContent data-slot="dropdown-menu-sub-content" className={cn(SUB_CONTENT, className)} {...props}>
+        {children}
+      </DropdownMenuPrimitive.SubContent>
+    )
   return (
-    <DropdownMenuPrimitive.SubContent
-      data-slot="dropdown-menu-sub-content"
-      className={cn("z-50 min-w-[96px] origin-(--radix-dropdown-menu-content-transform-origin) overflow-hidden rounded-lg bg-popover p-1 text-popover-foreground shadow-lg ring-1 ring-foreground/10 duration-(--motion-fast) ease-standard data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95", className )}
-      {...props}
-    />
+    <AnimatePresence>
+      {open && (
+        <DropdownMenuPrimitive.SubContent forceMount asChild data-slot="dropdown-menu-sub-content" {...props}>
+          <motion.div {...MOTION.unfoldSide} className={cn(SUB_CONTENT, className)}>
+            {children}
+          </motion.div>
+        </DropdownMenuPrimitive.SubContent>
+      )}
+    </AnimatePresence>
   )
 }
 

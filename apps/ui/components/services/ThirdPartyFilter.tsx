@@ -38,7 +38,7 @@ export function CatalogSearchBar({ filters, onFilters, premium, children }: Cata
                 <DropdownMenuTrigger asChild>
                     <Button variant="outline" size="icon" aria-label={t('filter')} className={cn('relative shrink-0', activeCount > 0 && 'border-brand/40 text-brand-text')}>
                         <FilterIcon className="size-3.5" />
-                        <CountPip count={activeCount} className="absolute -top-1.5 -end-1.5 ring-background" />
+                        <CountPip count={activeCount} pinned className="absolute -top-1.5 -end-1.5 ring-background" />
                     </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-72 max-w-[calc(100vw-1.5rem)]">

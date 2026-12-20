@@ -1,6 +1,7 @@
 // The DOM of a console view under test: mounted before each test, emptied after it. Import it from a
 // test file under `// @vitest-environment happy-dom`.
 import { RERUN_BRAND, type Brand } from '@rerun/contracts'
+import { MotionGlobalConfig } from 'motion/react'
 import { act, type ReactNode } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach } from 'vitest'
@@ -13,6 +14,9 @@ let root: Root
 beforeEach(() => {
     ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
     Element.prototype.scrollIntoView ??= () => {}
+    // happy-dom rejects the animation a menu leaves on when it folds away. Set here, after the kit
+    // has read the Reduce motion setting, which writes the same flag.
+    MotionGlobalConfig.skipAnimations = true
     container = document.createElement('div')
     document.body.appendChild(container)
     root = createRoot(container)

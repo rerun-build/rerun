@@ -59,7 +59,7 @@ function draw(context: DrawContext): Drawn {
     const waiting = waitingCount(crew)
     const wings = {
         left: <MiniBuddies crew={crew} />,
-        right: waiting > 0 ? <CountPip count={waiting} className="bg-attention text-white ring-black" /> : workingCount(crew) > 0 && <CrewStateDot state="working" />,
+        right: waiting > 0 ? <CountPip count={waiting} tone="attention" /> : workingCount(crew) > 0 && <CrewStateDot state="working" />,
     }
     if (phase === 'alert' && alert) return { size: alertSize(alert, 400, notch), wings, body: alertBody(alert, context) }
     if (phase === 'open') {

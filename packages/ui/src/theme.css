@@ -10,6 +10,10 @@
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
+  --color-popover-sunken: var(--popover-sunken);
+  --color-popover-raised: var(--popover-raised);
+  --color-popover-hover: var(--popover-hover);
+  --color-popover-chip: var(--popover-chip);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -77,6 +81,13 @@
   --field-rest: color-mix(in oklab, var(--muted) 80%, transparent);
   --field-rest-hover: color-mix(in oklab, var(--muted) 40%, transparent);
   --popover-foreground: oklch(0.145 0 0);
+  /* A menu's own surfaces: a tint a menu can sit its groups on, the cards raised on it, the row
+     under the pointer, a chip of the menu's material, and a soft shadow in place of an outline. */
+  --popover-sunken: oklch(0.967 0 0);
+  --popover-raised: var(--popover);
+  --popover-hover: oklch(0 0 0 / 0.05);
+  --popover-chip: oklch(0 0 0 / 0.035);
+  --shadow-popover: 0 1px 2px oklch(0 0 0 / 0.05), 0 10px 28px -8px oklch(0 0 0 / 0.16), 0 28px 56px -20px oklch(0 0 0 / 0.14);
   --primary: oklch(0.205 0 0);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.955 0 0);
@@ -226,6 +237,11 @@
   --field-rest: color-mix(in oklab, var(--input) 40%, transparent);
   --field-rest-hover: color-mix(in oklab, var(--input) 55%, transparent);
   --popover-foreground: oklch(0.985 0 0);
+  --popover-sunken: oklch(0.195 0 0);
+  --popover-raised: oklch(0.245 0 0);
+  --popover-hover: oklch(1 0 0 / 0.07);
+  --popover-chip: oklch(1 0 0 / 0.045);
+  --shadow-popover: inset 0 1px 0 oklch(1 0 0 / 0.06), 0 0 0 1px oklch(0 0 0 / 0.55), 0 16px 40px -10px oklch(0 0 0 / 0.7);
   --primary: oklch(0.922 0 0);
   --primary-foreground: oklch(0.205 0 0);
   --secondary: oklch(0.269 0 0);

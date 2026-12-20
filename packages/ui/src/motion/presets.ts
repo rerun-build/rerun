@@ -79,6 +79,19 @@ export const MOTION = {
 
 export type MotionPresetName = keyof typeof MOTION
 
+const UNFOLD_OFFSET = {
+    bottom: { y: -DISTANCE.rise },
+    top: { y: DISTANCE.rise },
+    right: { x: -DISTANCE.rise },
+    left: { x: DISTANCE.rise },
+} as const
+
+// MOTION.unfold for a menu placed on any side of its trigger: it still grows out of the trigger.
+export function unfoldFrom(side: keyof typeof UNFOLD_OFFSET = 'bottom'): MotionPreset {
+    const { opacity, scale } = MOTION.unfold.initial
+    return { ...MOTION.unfold, initial: { opacity, scale, ...UNFOLD_OFFSET[side] } }
+}
+
 export const MOTION_PRESET_NAMES = Object.keys(MOTION) as MotionPresetName[]
 
 // The content of a tab comes in from the side of the tab that was picked, and the one it replaces

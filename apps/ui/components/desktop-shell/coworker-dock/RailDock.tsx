@@ -26,7 +26,7 @@ function FoldedTab({ coworkers, edge, onToggleCollapsed }: Pick<DockProps, 'cowo
     const Chevron = edge === 'right' ? ChevronLeftIcon : ChevronRightIcon
     return (
         <button type="button" onClick={onToggleCollapsed} aria-label={t('show')} className={cn('flex w-6 flex-col items-center gap-1.5 py-3 text-muted-foreground hover:text-foreground', SURFACE, edge === 'right' ? 'rounded-l-xl border-r-0' : 'rounded-r-xl border-l-0')}>
-            {total > 0 ? <CountPip count={total} className="ring-0" /> : <span className="size-1.5 rounded-full bg-muted-foreground/40" />}
+            {total > 0 ? <CountPip count={total} pinned /> : <span className="size-1.5 rounded-full bg-muted-foreground/40" />}
             <Chevron className="size-3.5" />
         </button>
     )
