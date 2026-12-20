@@ -87,7 +87,24 @@
         "freeMonth": "קבלו חודש חינם",
         "newWorkspace": "סביבת עבודה חדשה",
         "account": "חשבון",
-        "signOut": "להתנתק"
+        "signOut": "להתנתק",
+        "machine": {
+            "title": "מכונה",
+            "name": "{size, select, small {מכונה קטנה} medium {מכונה בינונית} large {מכונה גדולה} other {מכונה}}",
+            "specs": "{vcpus} vCPU · {memory} GB",
+            "state": {
+                "running": "פועלת",
+                "memory": "זיכרון בלחץ",
+                "disk": "הדיסק מתמלא",
+                "full": "בתפוסה מלאה",
+                "backup": "מגבה",
+                "updating": "מתעדכנת",
+                "restarting": "מופעלת מחדש",
+                "archived": "בארכיון",
+                "restoring": "מופעלת מחדש מהארכיון"
+            },
+            "upgrade": "שדרוג המכונה"
+        }
     },
     "update": {
         "reload": "לרענן",

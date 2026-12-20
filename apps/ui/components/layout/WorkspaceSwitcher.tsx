@@ -17,6 +17,7 @@ import { WorkspaceMenuDialogs } from '@/components/layout/workspace-menu/Workspa
 import { WorkspaceMenuDiscover } from '@/components/layout/workspace-menu/WorkspaceMenuDiscover'
 import { WorkspaceMenuAccount } from '@/components/layout/workspace-menu/WorkspaceMenuAccount'
 import { keepEscapeForName, WorkspaceMenuHeader } from '@/components/layout/workspace-menu/WorkspaceMenuHeader'
+import { WorkspaceMenuMachineCard } from '@/components/layout/workspace-menu/WorkspaceMenuMachineCard'
 import { WorkspaceMenuTools } from '@/components/layout/workspace-menu/WorkspaceMenuTools'
 import { WorkspaceMenuWorkspaces } from '@/components/layout/workspace-menu/WorkspaceMenuWorkspaces'
 import { WorkspaceLogoImage, WorkspacePill } from '@rerun/ui/chrome'
@@ -28,11 +29,12 @@ import { BILLING_ENABLED, isLifetimePlan } from '@rerun/cloud/billing'
 import { useBrainProposalCount } from '@/hooks/useBrainProposalCount'
 import { useRerunCredit } from '@/hooks/useRerunCredit'
 import { useBrainStore } from '@/stores/brain.store'
+import { useMachineHealthStore } from '@/stores/machine-health.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { ChevronDownIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { Appear, staggerDelay } from '@rerun/ui/motion'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
 
 // `column`: at the top of the Simple view's list, in the flow, alone: help and the offer sit at its foot.
@@ -58,6 +60,12 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
     const isMobile = useIsMobile()
     const [switching, setSwitching] = useState(false)
     const nudgeMobileApp = useNudgeMobileApp()
+    const refreshMachine = useMachineHealthStore(s => s.refreshMachine)
+    // Read ahead, so the machine's line has its size and gauges the first time the menu opens.
+    const workspaceId = workspace?.id
+    useEffect(() => {
+        if (workspaceId !== undefined && !needsPlan) void refreshMachine(workspaceId)
+    }, [workspaceId, needsPlan, refreshMachine])
 
     if (!workspace) return null
 
@@ -102,7 +110,13 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
     ) : (
         <>
             <Appear delay={staggerDelay(1)}>{headerSection}</Appear>
-            <Appear delay={staggerDelay(2)} className={HIDDEN_WHEN_EMPTY}>
+            {/* Before a plan the workspace has no machine yet. */}
+            {!needsPlan && (
+                <Appear delay={staggerDelay(2)}>
+                    <WorkspaceMenuMachineCard isMobile={isMobile} />
+                </Appear>
+            )}
+            <Appear delay={staggerDelay(3)} className={HIDDEN_WHEN_EMPTY}>
                 <div className={cn('flex flex-col gap-1.5 rounded-[10px] p-1', RAISED)}>
                     <WorkspaceMenuTools
                         features={features}
@@ -116,7 +130,7 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
                     <WorkspaceMenuDiscover canRefer={canRefer} offerWhiteLabel={!managed} nudgeMobileApp={nudgeMobileApp} />
                 </div>
             </Appear>
-            <Appear delay={staggerDelay(3)}>
+            <Appear delay={staggerDelay(4)}>
                 <WorkspaceMenuAccount onSignOut={signOut} />
             </Appear>
         </>
@@ -131,6 +145,7 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
                 onOpenChange={open => {
                     if (!open) return setSwitching(false)
                     void refreshBrainProposals()
+                    if (!needsPlan) void refreshMachine(workspace.id)
                 }}
             >
                 {placement === 'column' ? (

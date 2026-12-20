@@ -87,7 +87,24 @@
         "freeMonth": "1 maand gratis",
         "newWorkspace": "Nieuwe workspace",
         "account": "Account",
-        "signOut": "Uitloggen"
+        "signOut": "Uitloggen",
+        "machine": {
+            "title": "Machine",
+            "name": "{size, select, small {Kleine machine} medium {Middelgrote machine} large {Grote machine} other {Machine}}",
+            "specs": "{vcpus} vCPU · {memory} GB",
+            "state": {
+                "running": "Actief",
+                "memory": "Geheugen krap",
+                "disk": "Schijf raakt vol",
+                "full": "Volledig belast",
+                "backup": "Back-up bezig",
+                "updating": "Wordt bijgewerkt",
+                "restarting": "Herstart",
+                "archived": "Gearchiveerd",
+                "restoring": "Wordt heractiveerd"
+            },
+            "upgrade": "Machine upgraden"
+        }
     },
     "update": {
         "reload": "Opnieuw laden",

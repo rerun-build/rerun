@@ -87,7 +87,24 @@
         "freeMonth": "1 lună gratuită",
         "newWorkspace": "Spațiu de lucru nou",
         "account": "Cont",
-        "signOut": "Deconectați-vă"
+        "signOut": "Deconectați-vă",
+        "machine": {
+            "title": "Mașină",
+            "name": "{size, select, small {Mașină mică} medium {Mașină medie} large {Mașină mare} other {Mașină}}",
+            "specs": "{vcpus} vCPU · {memory} GB",
+            "state": {
+                "running": "Pornită",
+                "memory": "Memorie la limită",
+                "disk": "Disc aproape plin",
+                "full": "La capacitate maximă",
+                "backup": "Backup în curs",
+                "updating": "Se actualizează",
+                "restarting": "Repornește",
+                "archived": "Arhivată",
+                "restoring": "Se reactivează"
+            },
+            "upgrade": "Mașină mai mare"
+        }
     },
     "update": {
         "reload": "Reîncărcați",

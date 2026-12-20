@@ -87,7 +87,24 @@
         "freeMonth": "1か月無料",
         "newWorkspace": "新しいワークスペース",
         "account": "アカウント",
-        "signOut": "サインアウト"
+        "signOut": "サインアウト",
+        "machine": {
+            "title": "マシン",
+            "name": "{size, select, small {スモールマシン} medium {ミディアムマシン} large {ラージマシン} other {マシン}}",
+            "specs": "{vcpus} vCPU · {memory}GB",
+            "state": {
+                "running": "稼働中",
+                "memory": "メモリ不足",
+                "disk": "ディスク残りわずか",
+                "full": "フル稼働",
+                "backup": "バックアップ中",
+                "updating": "更新中",
+                "restarting": "再起動中",
+                "archived": "アーカイブ済み",
+                "restoring": "再開中"
+            },
+            "upgrade": "マシンをアップグレード"
+        }
     },
     "update": {
         "reload": "再読み込み",

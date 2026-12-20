@@ -1035,7 +1035,8 @@
                     "cpu": "CPU",
                     "used": "{total}GB 중 {used}GB",
                     "total": "{total}GB",
-                    "vcpus": "vCPU {count}개"
+                    "vcpus": "vCPU {count}개",
+                    "gauge": "{label}: {percent}"
                 }
             },
             "apps": {

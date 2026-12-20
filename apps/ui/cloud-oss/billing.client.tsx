@@ -1,5 +1,6 @@
 'use client'
 
+import type { MachineReading, MachineSize } from '@rerun/contracts'
 import type { WorkspaceManager } from '@/components/brand/useWorkspaceManager'
 import type { SubscriptionProvider } from '@/components/agent/ModelPickerProviders'
 
@@ -34,6 +35,15 @@ export function CreditMeter(_props: { usedMicros: number; wholeMicros: number; t
 }
 
 export function CreditsUsageBar(_props: { usedMicros?: number | null; budgetMicros?: number | null; resetAt?: string | null; className?: string }) {
+    return null
+}
+
+// A self-hosted server is the size of the machine it runs on: no reading of a size ever reaches them.
+export function MachineUsage(_props: { size: MachineSize; diskGib: number; machine: MachineReading | null; className?: string }) {
+    return null
+}
+
+export function MachineGauges(_props: { size: MachineSize; diskGib: number; machine: MachineReading | null; className?: string }) {
     return null
 }
 

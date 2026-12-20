@@ -23,7 +23,7 @@ const ICON_OF: Record<MachineTransition, LucideIcon> = {
     restoring: HistoryIcon,
 }
 
-function useEtaText(eta: MachineTransitionEta): string {
+export function useEtaText(eta: MachineTransitionEta): string {
     const t = useTranslations('layout.machineState')
     if (eta.minutesLeft === null) return t('etaUnknown')
     if (eta.minutesLeft < 1) return t('etaSoon')

@@ -1149,7 +1149,8 @@
                     "cpu": "CPU",
                     "used": "{used} of {total} GB",
                     "total": "{total} GB",
-                    "vcpus": "{count} vCPU"
+                    "vcpus": "{count} vCPU",
+                    "gauge": "{label}: {percent}"
                 }
             },
             "apps": {

@@ -87,7 +87,24 @@
         "freeMonth": "1 місяць безкоштовно",
         "newWorkspace": "Новий простір",
         "account": "Акаунт",
-        "signOut": "Вийти"
+        "signOut": "Вийти",
+        "machine": {
+            "title": "Машина",
+            "name": "{size, select, small {Мала машина} medium {Середня машина} large {Велика машина} other {Машина}}",
+            "specs": "{vcpus} vCPU · {memory} ГБ",
+            "state": {
+                "running": "Працює",
+                "memory": "Мало пам’яті",
+                "disk": "Диск заповнюється",
+                "full": "Повне навантаження",
+                "backup": "Резервне копіювання",
+                "updating": "Оновлюється",
+                "restarting": "Перезапускається",
+                "archived": "В архіві",
+                "restoring": "Відновлюється"
+            },
+            "upgrade": "Більша машина"
+        }
     },
     "update": {
         "reload": "Оновити",

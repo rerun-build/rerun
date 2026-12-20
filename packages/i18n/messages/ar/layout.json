@@ -87,7 +87,24 @@
         "freeMonth": "احصل على شهر مجانًا",
         "newWorkspace": "مساحة عمل جديدة",
         "account": "الحساب",
-        "signOut": "تسجيل الخروج"
+        "signOut": "تسجيل الخروج",
+        "machine": {
+            "title": "الجهاز",
+            "name": "{size, select, small {جهاز صغير} medium {جهاز متوسط} large {جهاز كبير} other {الجهاز}}",
+            "specs": "{vcpus} vCPU · {memory} GB",
+            "state": {
+                "running": "يعمل",
+                "memory": "الذاكرة ضيقة",
+                "disk": "القرص يمتلئ",
+                "full": "بكامل طاقته",
+                "backup": "نسخ احتياطي",
+                "updating": "جارٍ التحديث",
+                "restarting": "إعادة التشغيل",
+                "archived": "مؤرشف",
+                "restoring": "إعادة التفعيل"
+            },
+            "upgrade": "ترقية الجهاز"
+        }
     },
     "update": {
         "reload": "إعادة التحميل",

@@ -59,3 +59,17 @@ export function MachineUsage({ size, diskGib, machine, className }: { size: Mach
     )
 }
 
+
+// The same meters as three short bars on one line, for the machine's line of the workspace menu: what
+// each bar is and how full it is goes in its label.
+export function MachineGauges({ size, diskGib, machine, className }: { size: MachineSize; diskGib: number; machine: MachineReading | null; className?: string }) {
+    const t = useTranslations('billing.tiles.home.machine.usage')
+    const meters = useMeters(size, diskGib, machine)
+    return (
+        <div className={cn('flex items-center gap-1', className)}>
+            {meters.map(meter => (
+                <Progress key={meter.key} value={(meter.share ?? 0) * 100} size="sm" tone={toneOf(meter.share)} label={meter.percent ? t('gauge', { label: meter.label, percent: meter.percent }) : meter.label} className="w-5" />
+            ))}
+        </div>
+    )
+}

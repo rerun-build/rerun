@@ -54,7 +54,10 @@
         "machineRecap.dismiss": "Accessibility label of the cross that puts the reminder away.",
         "settings.scopes.account": "Group of the settings dialog that holds the personal settings of the signed-in person, as opposed to the workspace.",
         "controlCenter.descriptionWithoutAssistant": "Read by screen readers when the control center opens, in a workspace run by an organization, which has no Chief of Staff to ask.",
-        "menu.whatsNewUnread": "Read by screen readers for the small red dot beside \"What's new\": there is a change not seen yet."
+        "menu.whatsNewUnread": "Read by screen readers for the small red dot beside \"What's new\": there is a change not seen yet.",
+        "workspaceMenu.machine.state.running": "Short state of the workspace's machine, next to a green dot in the workspace menu.",
+        "workspaceMenu.machine.state.updating": "Short state shown in place of the machine's gauges while its engine updates.",
+        "workspaceMenu.machine.specs": "The machine's processors and memory, like \"4 vCPU · 16 GB\"."
     },
     "loading": "Loading...",
     "signIn": "Sign in",
@@ -144,7 +147,24 @@
         "freeMonth": "Get 1 month free",
         "newWorkspace": "New workspace",
         "account": "Account",
-        "signOut": "Sign out"
+        "signOut": "Sign out",
+        "machine": {
+            "title": "Machine",
+            "name": "{size, select, small {Small machine} medium {Medium machine} large {Large machine} other {Machine}}",
+            "specs": "{vcpus} vCPU · {memory} GB",
+            "state": {
+                "running": "Running",
+                "memory": "Memory tight",
+                "disk": "Disk filling up",
+                "full": "At full capacity",
+                "backup": "Backing up",
+                "updating": "Updating",
+                "restarting": "Restarting",
+                "archived": "Archived",
+                "restoring": "Reactivating"
+            },
+            "upgrade": "Upgrade machine"
+        }
     },
     "update": {
         "reload": "Reload",

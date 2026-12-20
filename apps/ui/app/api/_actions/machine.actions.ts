@@ -1,6 +1,6 @@
 'use server'
 
-import { diskAlertLevel, type DiskAlertLevel, type MachineSaturationRecap } from '@rerun/contracts'
+import { diskAlertLevel, type DiskAlertLevel, type MachineReading, type MachineSaturationRecap } from '@rerun/contracts'
 import { readMachine } from '@rerun/cloud/engines'
 import { AuthorizationError, contextPermissions, requireWorkspaceContext, UnauthenticatedError } from '@/app/api/_auth/ownership'
 import { readMachineSaturationView } from '@/app/api/_services/machine-saturation.service'
@@ -22,6 +22,18 @@ export async function getMachineDiskAlertAction(): Promise<MachineDiskAlert | nu
         return { level, usedGib: machine.usedDiskGib, diskGib: machine.diskGib, canAddStorage: contextPermissions(ctx).has('workspace.billing') && isStoragePackOffered(workspace) }
     } catch (error) {
         if (!(error instanceof UnauthenticatedError) && !(error instanceof AuthorizationError)) console.error('[machine-disk]', error)
+        return null
+    }
+}
+
+// The size of the workspace's machine and how full it is, for its line in the workspace menu. None on a
+// self-hosted install, which sells no sizes, nor before the machine has a box.
+export async function getWorkspaceMachineAction(): Promise<MachineReading | null> {
+    try {
+        const { workspace } = await requireWorkspaceContext()
+        return await readMachine(workspace.id)
+    } catch (error) {
+        if (!(error instanceof UnauthenticatedError) && !(error instanceof AuthorizationError)) console.error('[machine-reading]', error)
         return null
     }
 }

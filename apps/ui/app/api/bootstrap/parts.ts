@@ -6,7 +6,7 @@ import { listChangelogAction } from '@/app/api/_actions/changelog.actions'
 import { listAgentConnectorsAction } from '@/app/api/_actions/custom-mcp.actions'
 import { listForemanConversationsAction } from '@/app/api/_actions/foreman-conversation.actions'
 import { foremanCoworkerAction, foremanEngineFilesAction } from '@/app/api/_actions/foreman-file.actions'
-import { getMachineDiskAlertAction, getMachineSaturationRecapAction } from '@/app/api/_actions/machine.actions'
+import { getMachineDiskAlertAction, getMachineSaturationRecapAction, getWorkspaceMachineAction } from '@/app/api/_actions/machine.actions'
 import { readMobileAppNudgeAction } from '@/app/api/_actions/mobile-app-nudge.actions'
 import { listMentionComputersAction } from '@/app/api/_actions/remote-computers.actions'
 import { listAgentThreadsAction, listArchivedAgentSessionsAction } from '@/app/api/_actions/session.actions'
@@ -20,6 +20,7 @@ import { BOOT_PART_ID } from '@/lib/boot/protocol'
 const BOOT_PARTS = {
     machineDisk: () => getMachineDiskAlertAction(),
     machineSaturation: () => getMachineSaturationRecapAction(),
+    machine: () => getWorkspaceMachineAction(),
     brainProposals: () => countBrainProposalsAction(),
     changelog: () => listChangelogAction(),
     mobileNudge: () => readMobileAppNudgeAction(),

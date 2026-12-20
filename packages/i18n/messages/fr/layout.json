@@ -87,7 +87,24 @@
         "freeMonth": "1 mois offert",
         "newWorkspace": "Nouveau workspace",
         "account": "Compte",
-        "signOut": "Se déconnecter"
+        "signOut": "Se déconnecter",
+        "machine": {
+            "title": "Machine",
+            "name": "{size, select, small {Petite machine} medium {Machine moyenne} large {Grande machine} other {Machine}}",
+            "specs": "{vcpus} vCPU · {memory} Go",
+            "state": {
+                "running": "En marche",
+                "memory": "Mémoire à l’étroit",
+                "disk": "Disque presque plein",
+                "full": "Pleine capacité",
+                "backup": "Sauvegarde",
+                "updating": "Mise à jour",
+                "restarting": "Redémarrage",
+                "archived": "Archivée",
+                "restoring": "Réactivation"
+            },
+            "upgrade": "Machine plus grande"
+        }
     },
     "update": {
         "reload": "Recharger",

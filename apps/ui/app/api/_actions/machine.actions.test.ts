@@ -1,7 +1,7 @@
 import { readMachine } from '@rerun/cloud/engines'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { getMachineDiskAlertAction } from './machine.actions'
+import { getMachineDiskAlertAction, getWorkspaceMachineAction } from './machine.actions'
 
 vi.mock('@rerun/cloud/engines', () => ({ readMachine: vi.fn() }))
 vi.mock('@/app/api/_auth/ownership', async () => {
@@ -65,5 +65,32 @@ describe('getMachineDiskAlertAction', () => {
         vi.mocked(requireWorkspaceContext).mockRejectedValue(new UnauthenticatedError())
         expect(await getMachineDiskAlertAction()).toBeNull()
         expect(readMachine).not.toHaveBeenCalled()
+    })
+})
+
+describe('getWorkspaceMachineAction', () => {
+    beforeEach(() => {
+        vi.clearAllMocks()
+    })
+
+    it('reads the machine of the workspace to every member, and nothing where there is no reading', async () => {
+        as('member')
+        disk(6.4)
+        expect(await getWorkspaceMachineAction()).toEqual({ size: 'small', diskGib: 20, usedDiskGib: 6.4 })
+        expect(readMachine).toHaveBeenCalledWith(7)
+        vi.mocked(readMachine).mockResolvedValue(null)
+        expect(await getWorkspaceMachineAction()).toBeNull()
+    })
+
+    it('answers nothing to a visitor without a workspace, nor when the host cannot be read', async () => {
+        const { UnauthenticatedError } = await import('@/app/api/_auth/errors')
+        vi.mocked(requireWorkspaceContext).mockRejectedValue(new UnauthenticatedError())
+        expect(await getWorkspaceMachineAction()).toBeNull()
+        as('admin')
+        const quiet = vi.spyOn(console, 'error').mockImplementation(() => {})
+        vi.mocked(readMachine).mockRejectedValue(new Error('down'))
+        expect(await getWorkspaceMachineAction()).toBeNull()
+        expect(quiet).toHaveBeenCalled()
+        quiet.mockRestore()
     })
 })

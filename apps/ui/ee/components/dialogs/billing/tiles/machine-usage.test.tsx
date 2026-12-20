@@ -3,7 +3,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
-import { MachineUsage } from './MachineUsage'
+import { MachineGauges, MachineUsage } from './MachineUsage'
 
 const usageOf = (machine: MachineReading | null) => renderToStaticMarkup(createElement(MachineUsage, { size: 'small', diskGib: 20, machine }))
 const text = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
@@ -51,5 +51,23 @@ describe('MachineUsage', () => {
         expect(text(html)).toContain('Disk 20 GB')
         expect(text(html)).toContain('Memory 8 GB')
         expect(text(html)).not.toContain('%')
+    })
+})
+
+describe('MachineGauges', () => {
+    const gaugesOf = (machine: MachineReading | null) => renderToStaticMarkup(createElement(MachineGauges, { size: 'small', diskGib: 20, machine }))
+
+    it('draws the same three meters as short bars, what each one is and how full it is in its label', () => {
+        const html = gaugesOf({ ...LIVE, usedDiskGib: 16 })
+        expect(html).toContain('aria-label="Disk: 80%"')
+        expect(html).toContain('aria-label="Memory: 31%"')
+        expect(html).toContain('aria-label="CPU: 24%"')
+        expect(count(html, 'var(--warning))')).toBe(1)
+    })
+
+    it('names a meter without a share when the machine never reported it', () => {
+        const html = gaugesOf({ ...LIVE, usage: null })
+        expect(html).toContain('aria-label="Memory"')
+        expect(html).toContain('aria-label="CPU"')
     })
 })

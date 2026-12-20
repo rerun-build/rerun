@@ -87,7 +87,24 @@
         "freeMonth": "1 ay ücretsiz",
         "newWorkspace": "Yeni çalışma alanı",
         "account": "Hesap",
-        "signOut": "Oturumu kapat"
+        "signOut": "Oturumu kapat",
+        "machine": {
+            "title": "Makine",
+            "name": "{size, select, small {Küçük makine} medium {Orta makine} large {Büyük makine} other {Makine}}",
+            "specs": "{vcpus} vCPU · {memory} GB",
+            "state": {
+                "running": "Çalışıyor",
+                "memory": "Bellek dar",
+                "disk": "Disk doluyor",
+                "full": "Tam kapasite",
+                "backup": "Yedekleniyor",
+                "updating": "Güncelleniyor",
+                "restarting": "Yeniden başlatılıyor",
+                "archived": "Arşivlendi",
+                "restoring": "Geri geliyor"
+            },
+            "upgrade": "Makineyi yükselt"
+        }
     },
     "update": {
         "reload": "Yeniden yükle",

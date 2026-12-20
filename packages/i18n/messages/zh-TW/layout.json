@@ -87,7 +87,24 @@
         "freeMonth": "免費獲得 1 個月",
         "newWorkspace": "新增工作區",
         "account": "帳號",
-        "signOut": "登出"
+        "signOut": "登出",
+        "machine": {
+            "title": "機器",
+            "name": "{size, select, small {小型機器} medium {中型機器} large {大型機器} other {機器}}",
+            "specs": "{vcpus} vCPU · {memory} GB",
+            "state": {
+                "running": "運行中",
+                "memory": "記憶體吃緊",
+                "disk": "磁碟將滿",
+                "full": "滿載",
+                "backup": "正在備份",
+                "updating": "正在更新",
+                "restarting": "正在重新啟動",
+                "archived": "已封存",
+                "restoring": "正在重新啟用"
+            },
+            "upgrade": "升級機器"
+        }
     },
     "update": {
         "reload": "重新載入",
