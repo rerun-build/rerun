@@ -419,11 +419,11 @@ export const DEFAULT_CONNECTION_MODELS: Record<z.infer<typeof providerSchema>, s
     // Grok Build's own list for the account (`GET /v1/models`), the fast variant after the model it
     // speeds up: it spends the week's allowance twice as fast.
     grok: ['grok-4.6', 'grok-4.7', 'grok-4.7-build-fast', 'grok-4.5'],
-    // What Antigravity's `session/new` lists on Google AI Pro (16/12/2026), Hydrogen first: the only
-    // model every tier serves. Argon and GPT-OSS come with Ultra. The account's own list decides what
+    // What Antigravity's `session/new` lists on Google AI Pro (16/12/2026), Hydrogen first: with Helium
+    // (18/12/2026), the models every tier serves. Argon and GPT-OSS come with Ultra. The account's own list decides what
     // a connection runs (`cliServesModel`). The Orchestrator models drive Antigravity's own sub-agents,
     // which Rerun closes: they are never offered.
-    antigravity: [AGY_DEFAULT_MODEL, agyModelId('gemini-4-neon'), agyModelId('gemini-4-carbon'), agyModelId('claude-sonnet-5-5'), agyModelId('claude-opus-5-5'), agyModelId('gemini-4-argon'), agyModelId('gpt-oss-120b')],
+    antigravity: [AGY_DEFAULT_MODEL, agyModelId('gemini-helium'), agyModelId('gemini-4-neon'), agyModelId('gemini-4-carbon'), agyModelId('claude-sonnet-5-5'), agyModelId('claude-opus-5-5'), agyModelId('gemini-4-argon'), agyModelId('gpt-oss-120b')],
     // What Kimi Code CLI lists on every account (17/12/2026), K2.8 first: the only model every coding tier
     // serves. The HighSpeed models come with Pro; the account's own list decides what a connection runs.
     kimi: [KIMI_DEFAULT_MODEL, kimiModelId('k3.1-pro'), kimiModelId('k3.1-pro-highspeed'), kimiModelId('kimi-for-coding-highspeed')],

@@ -134,10 +134,11 @@ export const ENGINE_MODEL_CATALOG: CatalogProvider[] = [
         keyName: 'ANTIGRAVITY_OAUTH_REFRESH_TOKEN',
         section: 'subscription',
         apiKeyUrl: 'https://antigravity.google/docs/plans',
-        // What Antigravity lists for the account decides (`cliModels`): Hydrogen on every tier, Neon,
-        // Carbon and the two Claude from Google AI Pro, Argon and GPT-OSS from Ultra.
+        // What Antigravity lists for the account decides (`cliModels`): Hydrogen and Helium on every tier,
+        // Neon, Carbon and the two Claude from Google AI Pro, Argon and GPT-OSS from Ultra.
         models: [
             model(AGY_DEFAULT_MODEL, 4),
+            model(agyModelId('gemini-helium'), 4),
             model(agyModelId('gemini-4-neon'), 5),
             model(agyModelId('gemini-4-carbon'), 5),
             model(agyModelId('claude-sonnet-5-5'), 4),

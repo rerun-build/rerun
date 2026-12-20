@@ -6,8 +6,8 @@ import { z } from 'zod'
 // the plan never reads as the same model reached with a key.
 export const AGY_MODEL_PREFIX = 'agy/'
 
-// The one model every tier serves, the free one included (`session/new` on a Workspace account,
-// 16/12/2026): what a connection runs before anyone picks.
+// Served on every tier, the free one included (`session/new` on a Workspace account, 16/12/2026),
+// like Gemini Helium since 18/12/2026: what a connection runs before anyone picks.
 export const AGY_DEFAULT_MODEL = `${AGY_MODEL_PREFIX}gemini-4-hydrogen`
 
 export function agyModelId(cliModel: string): string {
@@ -19,8 +19,8 @@ export function agyCliModel(model: string): string {
     return model.startsWith(AGY_MODEL_PREFIX) ? model.slice(AGY_MODEL_PREFIX.length) : model
 }
 
-// What `_meta.antigravity.tier` names the tier of an account with no Google AI plan: Hydrogen alone, on
-// a weekly allowance. A Google Workspace account is always on it, whatever its Workspace plan.
+// What `_meta.antigravity.tier` names the tier of an account with no Google AI plan: Hydrogen and
+// Helium, on a weekly allowance. A Google Workspace account is always on it, whatever its Workspace plan.
 export const ANTIGRAVITY_FREE_TIER = 'free-tier'
 
 // Every model of the plan takes an image in the prompt (`promptCapabilities.image`), GPT-OSS aside.

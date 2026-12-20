@@ -28,7 +28,7 @@ beforeEach(async () => {
 
 const CODEX_SEALED = { name: 'Codex', provider: 'codex', models: ['gpt-6-sol'], env: 'CODEX_OAUTH_TOKEN=t' } as const
 
-async function expectSealedConnectionLeftAlone(step: (typeof DATA_DIR_MIGRATIONS)[number], sealed: { name: string; provider: 'codex' | 'google'; models: readonly string[]; env: string } = CODEX_SEALED) {
+async function expectSealedConnectionLeftAlone(step: (typeof DATA_DIR_MIGRATIONS)[number], sealed: { name: string; provider: 'codex' | 'google' | 'antigravity'; models: readonly string[]; env: string } = CODEX_SEALED) {
     const connection = await createConnection({ name: sealed.name, provider: sealed.provider, models: [...sealed.models], extraModels: [], keys: {} })
     await writeFile(connectionEnvPath(connection.id), sealContent(sealed.env, 'env', { id: '8888888888888888', key: randomBytes(32) }), 'utf8')
     resetKeyringForTests()
@@ -169,5 +169,50 @@ describe('v13 to v14: gemini-4-models', () => {
 
     it('leaves a connection whose keys are sealed as it is while the engine holds no key', async () => {
         await expectSealedConnectionLeftAlone(gemini4, { name: 'Google', provider: 'google', models: ['gemini-4-carbon'], env: 'GOOGLE_GENERATIVE_AI_API_KEY=k' })
+    })
+})
+
+describe('v14 to v15: gemini-helium', () => {
+    const helium = DATA_DIR_MIGRATIONS.find(s => s.id === 'gemini-helium')!
+    const connectionJson = async (id: string) => JSON.parse(await readFile(resolve(connectionsDir(), id, 'connection.json'), 'utf8'))
+
+    // The connections a box carried before Gemini Helium, curated the way their owners left them, the
+    // Google AI one with what the hub's sweep wrote on it.
+    async function connectionsFromV14() {
+        const agy = await createConnection({ name: 'Gemini', provider: 'antigravity', models: ['agy/gemini-4-hydrogen', 'agy/gemini-4-neon'], extraModels: [], keys: {} })
+        const swept = { ...(await connectionJson(agy.id)), modelWindows: { 'agy/gemini-4-krypton': 1_000_000 }, catalogSyncedAt: '2026-12-19T06:00:00.000Z' }
+        await writeFile(resolve(connectionsDir(), agy.id, 'connection.json'), JSON.stringify(swept), 'utf8')
+        const google = await createConnection({ name: 'Google', provider: 'google', models: ['gemini-4-hydrogen'], extraModels: [], keys: {} })
+        return { agy: agy.id, google: google.id }
+    }
+
+    it('switches Gemini Helium on after the models already there, from v14, and keeps what the sweep wrote', async () => {
+        const ids = await connectionsFromV14()
+        await writeDataVersion(14)
+        await migrateDataDir()
+        expect(readDataVersion()).toBe(DATA_DIR_VERSION)
+        expect(await modelsOf(ids.agy)).toEqual(['agy/gemini-4-hydrogen', 'agy/gemini-4-neon', 'agy/gemini-helium'])
+        expect(await connectionJson(ids.agy)).toMatchObject({ modelWindows: { 'agy/gemini-4-krypton': 1_000_000 }, catalogSyncedAt: '2026-12-19T06:00:00.000Z' })
+        expect(await modelsOf(ids.google)).toEqual(['gemini-4-hydrogen'])
+    })
+
+    it('keeps a Helium already switched on where it is, leaves one added by hand alone, and replays without harm', async () => {
+        const swept = await createConnection({ name: 'Gemini', provider: 'antigravity', models: ['agy/gemini-helium', 'agy/gemini-4-hydrogen'], extraModels: [], keys: {} })
+        const byHand = await createConnection({ name: 'Gemini 2', provider: 'antigravity', models: ['agy/gemini-4-hydrogen'], extraModels: ['agy/gemini-helium'], keys: {} })
+        await helium.up()
+        await helium.up()
+        expect(await modelsOf(swept.id)).toEqual(['agy/gemini-helium', 'agy/gemini-4-hydrogen'])
+        expect(await modelsOf(byHand.id)).toEqual(['agy/gemini-4-hydrogen'])
+    })
+
+    it('leaves a connection it cannot read as it is', async () => {
+        await writeUnreadableConnection()
+        const agy = await createConnection({ name: 'Gemini', provider: 'antigravity', models: ['agy/gemini-4-hydrogen'], extraModels: [], keys: {} })
+        await expect(helium.up()).resolves.toBeUndefined()
+        expect(await modelsOf(agy.id)).toEqual(['agy/gemini-4-hydrogen', 'agy/gemini-helium'])
+    })
+
+    it('leaves a connection whose keys are sealed as it is while the engine holds no key', async () => {
+        await expectSealedConnectionLeftAlone(helium, { name: 'Gemini', provider: 'antigravity', models: ['agy/gemini-4-hydrogen'], env: 'ANTIGRAVITY_OAUTH_REFRESH_TOKEN=t' })
     })
 })

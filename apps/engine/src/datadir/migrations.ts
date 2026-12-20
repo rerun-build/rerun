@@ -14,6 +14,7 @@ import { mcpCredentials } from './steps/11-mcp-credentials.js'
 import { boxRoutes } from './steps/12-box-routes.js'
 import { gpt63Models } from './steps/13-gpt-6-3-models.js'
 import { gemini4Models } from './steps/14-gemini-4-models.js'
+import { geminiHeliumModel } from './steps/15-gemini-helium.js'
 
 // One change to the layout of the data-dir: a file or folder moved, renamed, rewritten, or a schema
 // change of `rerun.db`. A shipped step is never edited nor removed, because an archived data-dir may
@@ -141,6 +142,17 @@ export const DATA_DIR_MIGRATIONS: DataDirMigration[] = [
         id: 'gemini-4-models',
         up: async () => {
             await gemini4Models(stepIo())
+            forgetStoreCaches()
+        },
+    },
+    {
+        // Gemini Helium (18/12/2026), switched on for the Google AI (Antigravity) connections that
+        // already exist, as a new connection has it. The id is written out rather than read from
+        // today's defaults, so a data-dir restored later gets exactly this one.
+        version: 15,
+        id: 'gemini-helium',
+        up: async () => {
+            await geminiHeliumModel(stepIo())
             forgetStoreCaches()
         },
     },

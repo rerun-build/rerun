@@ -580,6 +580,10 @@ describe('data-dir ladder', () => {
               14,
               "gemini-4-models",
             ],
+            [
+              15,
+              "gemini-helium",
+            ],
           ]
         `)
     })

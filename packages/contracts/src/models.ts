@@ -8,6 +8,7 @@ import { kimiModelId } from './kimi.js'
 // `usage_update.size` reports (1,048,576 for Gemini 4, 16/12/2026) and the name it shows.
 const AGY_MODELS: Record<string, { window: number; label: string }> = {
     'gemini-4-hydrogen': { window: 1_000_000, label: 'Gemini 4 Hydrogen' },
+    'gemini-helium': { window: 1_000_000, label: 'Gemini Helium' },
     'gemini-4-neon': { window: 1_000_000, label: 'Gemini 4 Neon' },
     'gemini-4-carbon': { window: 1_000_000, label: 'Gemini 4 Carbon' },
     'gemini-4-argon': { window: 1_000_000, label: 'Gemini 4 Argon' },
