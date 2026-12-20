@@ -1,6 +1,6 @@
 ---
 title: "AI models"
-description: "The Rerun models on your OpenRouter key, your own API keys, and your Claude, ChatGPT, Grok, Google AI, Kimi or OpenCode plan."
+description: "The Rerun models on your OpenRouter key, your own API keys, your Azure budget, and your Claude, ChatGPT, Grok, Google AI, Kimi, Microsoft 365 Copilot or OpenCode plan."
 ---
 
 import { Shot } from '/snippets/media.jsx'
@@ -35,6 +35,7 @@ Open the workspace menu, the pill in the top left corner, click **AI providers**
 | **OpenAI** | GPT models. For a project with data residency, switch on **Regional endpoint** to send its requests to that region's host, such as `https://eu.api.openai.com/v1`. The key is checked against that host, again whenever the endpoint changes on an existing connection |
 | **Google** | Gemini models |
 | **OpenRouter** | Every model OpenRouter carries. Also accepts a custom base URL and custom model ids, to point coworkers at your own router |
+| **Microsoft Azure** | The models your company deploys on its own Azure AI Foundry resource, paid on its Microsoft bill. See below |
 | **Custom endpoint** | Any server that speaks the OpenAI chat format or the Responses API: your own model, or a provider not listed here. See below |
 
 A new OpenRouter connection runs Claude Sonnet 5.5 until you pick another model. Fable and Opus are one pick away, but they cost more per step on your OpenRouter credits, Fable several times more. When the OpenRouter key is your only provider, every coworker and the Chief of Staff run on the model you pick.
@@ -44,6 +45,23 @@ New models reach every connection without a rebuild: a Trigger.dev task of the a
 <Shot src="/images/self-host/models/your-api-keys" alt="The API keys section of AI providers, with a tile for Anthropic, OpenAI, Google, OpenRouter and Custom endpoint" />
 
 Provider credentials belong to the workspace. They are stored on the workspace's server, in its data-dir, and never in Supabase. Every coworker of the workspace can use them.
+
+## Your company's Azure budget
+
+Under **API keys**, pick **Microsoft Azure** to run coworkers on an Azure AI Foundry resource of your company: the tokens are billed on its Azure subscription, and Rerun bills nothing for them.
+
+**Sign in with Microsoft** is the short way, when the server holds a Microsoft Entra app (see [Configuration](/self-host/configuration#microsoft-azure)). Sign in with the account of the Azure subscription, pick the subscription, keep **New resource, Sweden Central (EU)** or pick a resource you already have, tick the models, and click **Create**. Rerun creates the resource and its deployments, reads the resource's key, and adds the connection. Your account needs the **Contributor** role on the subscription. A tenant that keeps consent to its admin asks the admin to approve the app once.
+
+- A new subscription has no quota for most models until Microsoft grants some. Models without quota are listed greyed out, in the setup and in every model picker, with **Request quota**, which opens Microsoft's form. Once Microsoft grants it, sign in again: the connection takes the resource's deployments of the day and its key, under its own name.
+- A Claude model asks for your organization, its country and its industry, as Anthropic requires on Azure.
+- **May run outside the EU** marks a model Azure only deploys globally.
+
+**Use an endpoint and a key** adds a resource you already run: paste its endpoint (any of the three the portal shows), one of its keys, and the names of its deployments, separated by commas. The engine asks each deployment which model it serves before it saves the connection: a deployment that does not exist, or a key Azure refuses, is said there. One connection per resource: the same resource a second time is refused.
+
+- OpenAI's models are spoken to over the Responses API, Claude over Anthropic's Messages API, the others (Grok, DeepSeek, Mistral, Kimi, MAI) over chat completions.
+- OpenAI's models, Claude and Grok read images. A deployment that cannot sends its images to the first deployment of the connection that can.
+- The connection shows what each deployment may send a minute, and a deployment made in Azure since can be added by its name.
+- A key Azure refuses asks you to connect again; a deployment removed in Azure reads **Azure resource has no deployment**; Azure's content filter shows its own reason.
 
 ## Your own model
 
@@ -86,7 +104,7 @@ Small models are uneven at calling tools, which every coworker does all the time
 
 On Rerun Cloud, the address has to be a public one: a cloud machine cannot reach your computer. Expose a local server through a tunnel to use it there, as in [Your own Ollama](/agents/configure#your-own-ollama).
 
-## Your Claude, ChatGPT, Grok, Google AI or Kimi plan
+## Your Claude, ChatGPT, Grok, Google AI, Kimi or Microsoft 365 Copilot plan
 
 In the same **AI providers** dialog, under **Subscriptions**, connect a plan you already pay for:
 
@@ -95,6 +113,7 @@ In the same **AI providers** dialog, under **Subscriptions**, connect a plan you
 - **Grok**, with a plan that includes Grok Build, such as SuperGrok
 - **Gemini**, with a Google AI Pro or Ultra plan
 - **Kimi**, with a Kimi Code plan (Plus or above)
+- **Microsoft 365 Copilot**, with a Copilot Business or Enterprise licence
 
 Sign in once and your coworkers run on the plan. The engine image ships the official Claude Code and Codex command-line tools that make this work, so there is nothing to install on the server.
 
@@ -175,6 +194,28 @@ The sign-in needs `MOBILE_OAUTH_TICKET_SECRET` set: see [Secrets](/self-host/con
 
 <Note>
   The app offers Kimi on a server whose engine is recent enough to run it. On an older engine it is not listed until the engine is updated.
+</Note>
+
+### Microsoft 365 Copilot
+
+Click **Microsoft 365 Copilot**, then **Get code**. Rerun shows a short code and opens `login.microsoft.com/device` in your browser: enter the code and sign in with your work account, two-step verification included. The machine polls for the approval, reads which models your licence serves, and adds the connection; name it (**Microsoft 365 Copilot** by default). The app works the same way, with the code opened in the phone's browser. There is no key to paste: the licence only arrives through this sign-in, and its tokens stay on the machine.
+
+<Warning>
+  Microsoft offers no API for a third party to run a Copilot licence with tools. Rerun signs in as Microsoft 365's own web app and talks to its chat, as the web app does. Microsoft may change that chat, or suspend such use under its terms.
+</Warning>
+
+- One Microsoft account per connection: the same account a second time is refused.
+- The connection offers GPT-5.6 Think first, then Auto, GPT-5.5, GPT-5.5 Think, GPT-6.2, Claude Sonnet 5 and Claude Opus. Rerun reads which ones your licence serves when you sign in, with one short message each: Claude depends on a setting of your tenant, and a model it leaves out shows **Not in your Copilot licence**.
+- A coworker on Copilot uses all its tools. Copilot reads them as text: the files, the web, memory, skills, questions and images are listed, and every other tool is found with a search. The first message of a conversation sends its instructions on a turn of their own.
+- Each step of a coworker is one message to Copilot. Microsoft blocks an account for 2 to 3 hours after about a hundred steps in a short time: the chat then says **Microsoft 365 Copilot limit reached** with the hour it should lift, the connection shows the limit as spent, routines wait for it, and coworkers move to your backup models, if you set any. Rerun sends one message an hour at most while the account is blocked, and never more than two of an account at once.
+- The conversations stay out of your Copilot history. A Copilot Studio agent named `rerun-tool-agent-…` is created in your default Power Platform environment when you sign in: it carries the way Rerun's tools are written.
+- Coworkers use up to 128k tokens of context on Copilot, and Rerun compacts a conversation before it fills it.
+- A run on a Copilot licence costs no Rerun credit and shows **No price** in [Usage](/usage).
+
+The sign-in needs no screen on the machine: the code is typed in your own browser, on the web and in the app alike. A tenant that blocks the device code sign-in (a Conditional Access policy) refuses it with **Your organization blocks signing in by code**. The machine must reach login.microsoftonline.com, substrate.office.com, api.bap.microsoft.com and *.environment.api.powerplatform.com.
+
+<Note>
+  The app offers Microsoft 365 Copilot on a server whose engine is recent enough to run it. On an older engine it is not listed until the engine is updated.
 </Note>
 
 ### OpenCode

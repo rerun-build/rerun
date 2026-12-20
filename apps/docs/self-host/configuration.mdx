@@ -210,6 +210,16 @@ A few services in the catalog sign in through an OAuth app registered by the ins
 | `RERUN_FACEBOOK_CLIENT_ID`, `RERUN_FACEBOOK_CLIENT_SECRET` | Facebook, **Connect with Facebook** | `NEXT_PUBLIC_APP_URL/api/oauth/managed/facebook/callback` |
 | `RERUN_TYPEFORM_CLIENT_ID`, `RERUN_TYPEFORM_CLIENT_SECRET` | Typeform, **Connect with Typeform** | `NEXT_PUBLIC_APP_URL/api/oauth/managed/typeform/callback` |
 
+### Microsoft Azure
+
+**Sign in with Microsoft**, the short way to add [Microsoft Azure](/self-host/models#your-companys-azure-budget), needs a Microsoft Entra app of your own: register it as multi-tenant ("Accounts in any organizational directory"), give it the delegated permission **Azure Service Management** › `user_impersonation`, add the redirect URL below as a **Web** platform, and create a client secret. Without these two variables the button is not shown, and Microsoft Azure is added with the endpoint and key of a resource.
+
+| Variables | What it does | Redirect URL to register |
+| --- | --- | --- |
+| `RERUN_AZURE_CLIENT_ID`, `RERUN_AZURE_CLIENT_SECRET` | Microsoft Azure, **Sign in with Microsoft** | `NEXT_PUBLIC_APP_URL/api/oauth/azure/callback` |
+
+The token of the sign-in is kept 50 minutes at most, in an encrypted cookie of the person who signed in, and never stored. Azure Government and Azure China are added with the endpoint and key of a resource.
+
 ## Published files and pages
 
 Coworkers can publish a file or a folder and share its link.
@@ -235,6 +245,10 @@ Coworkers can publish a file or a folder and share its link.
 | `MOBILE_ANDROID_ANTIGRAVITY_BUILD` | Optional | empty | The first Android app build that knows Gemini connections signed in with a Google AI plan. Older builds, and every build while it is empty, do not list them. |
 | `MOBILE_IOS_KIMI_BUILD` | Optional | empty | The same for Kimi connections signed in with a Kimi Code plan. |
 | `MOBILE_ANDROID_KIMI_BUILD` | Optional | empty | The first Android app build that knows Kimi connections signed in with a Kimi Code plan. Older builds, and every build while it is empty, do not list them. |
+| `MOBILE_IOS_AZURE_BUILD` | Optional | empty | The same for Microsoft Azure connections. |
+| `MOBILE_ANDROID_AZURE_BUILD` | Optional | empty | The first Android app build that knows Microsoft Azure connections. Older builds, and every build while it is empty, do not list them. |
+| `MOBILE_IOS_MICROSOFT_BUILD` | Optional | empty | The same for Microsoft 365 Copilot connections. |
+| `MOBILE_ANDROID_MICROSOFT_BUILD` | Optional | empty | The first Android app build that knows Microsoft 365 Copilot connections. Older builds, and every build while it is empty, do not list them. |
 | `MOBILE_IOS_FOREMAN_RUNS_BUILD` | Optional | empty | The first iPhone app build that marks a conversation with the Chief of Staff read as it shows it. Older builds, and every build while it is empty, are not sent the runs it finished in their notifications. |
 | `MOBILE_ANDROID_FOREMAN_RUNS_BUILD` | Optional | empty | The same for the Android build of the app. |
 | `MOBILE_IOS_FREE_COLOR_BUILD` | Optional | empty | The first iPhone app build that draws a coworker in the color it was given, any `#rrggbb`. Older builds, and every build while it is empty, get the closest of the 8 colors coworkers are born with. |
@@ -292,6 +306,7 @@ An engine started by hand, on a [server](/self-host/servers), reads these. The i
 | `RERUN_CODEX_PATH` | `/usr/local/bin/codex` in the image | The Codex command-line tool that runs coworkers on a ChatGPT plan. |
 | `RERUN_AGY_PATH` | downloaded on the first Google sign-in | The Antigravity command-line tool that runs coworkers on a Google AI plan. Set it to use another binary instead of downloading one. |
 | `RERUN_KIMI_PATH` | downloaded on the first Kimi sign-in | The Kimi Code command-line tool that runs coworkers on a Kimi Code plan. Set it to use another binary instead of downloading one, or to run Kimi on a machine Kimi publishes no binary for. |
+| `RERUN_COPILOT_TEST_ORIGIN` | empty | Sends every call to Microsoft of a Microsoft 365 Copilot connection to this address instead. Only for tests, with `scripts/verify/fake-copilot.mjs`. |
 | `RERUN_LOG_LEVEL` | `info` | How much the engine logs. |
 
 ## Read only by Rerun Cloud features

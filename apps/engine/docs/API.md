@@ -110,7 +110,7 @@ version the folder is at against the one this build takes it to.
   run, `desktopViewers` the open screen connections.
 - `capabilities`: `files.stream` (`PUT .../files/raw`), `files.zip` (`GET .../files/zip`), `foreman.files` (the Chief of Staff's file
   routes), `foreman.coworker` (its memories, skills, routines and connectors, and the routes for them), `foreman.checkins` (its check-ins and their settings, see [Check-ins](#check-ins)), `foreman.checkins.clear` (`DELETE /agents/foreman/checkins`), `schedules.rename` (a schedule `PATCH` takes `name`), `schedules.script` (a schedule can be a script, `kind: "script"`, see [Script tasks](#script-tasks)), `schedules.weeks` (a cron can run one week out of N, see [Every N weeks](#every-n-weeks)), `update.artifact` (`POST /update`
-  takes a prebuilt artifact), `connections.opencode`, `connections.custom`, `connections.custom.headers` (a custom connection sends its stored headers, the probe takes `headers`), `connections.grok`, `connections.antigravity` (a Google AI plan runs on the box and signs in there, see Antigravity connections; absent on a machine Google publishes no CLI for, unless `RERUN_AGY_PATH` names one), `connections.kimi` (a Kimi Code plan runs on the box and signs in there by device code, see Kimi connections; absent on a machine Moonshot publishes no CLI for, unless `RERUN_KIMI_PATH` names one), `vault`, `vault.rename` (a
+  takes a prebuilt artifact), `connections.opencode`, `connections.custom`, `connections.custom.headers` (a custom connection sends its stored headers, the probe takes `headers`), `connections.grok`, `connections.azure`, `connections.microsoft`, `connections.antigravity` (a Google AI plan runs on the box and signs in there, see Antigravity connections; absent on a machine Google publishes no CLI for, unless `RERUN_AGY_PATH` names one), `connections.kimi` (a Kimi Code plan runs on the box and signs in there by device code, see Kimi connections; absent on a machine Moonshot publishes no CLI for, unless `RERUN_KIMI_PATH` names one), `vault`, `vault.rename` (a
   Vault item takes `customLabel`), `vault.instance` (`POST /vault/:id/instance`), `foreman.vault`, `foreman.agent` (the Chief of
   Staff answers every coworker route but what its kind does not do, see above), `messages.edit`
   (`replaceFrom` on a chat message and `DELETE .../sessions/:sid/messages/:mid`), `messages.page`
@@ -821,6 +821,43 @@ over the Agent Client Protocol:
   refused → "Kimi sign-in refused (401)"; `access_terminated_error` → "Kimi refused this version of
   Kimi Code CLI", logged as an error to move the `kimi` pin. A busy or overloaded service goes on in
   Kimi's words, retried.
+
+### Microsoft Azure connections
+
+`provider: "azure"` is an Azure AI Foundry resource of the customer's. Its `baseUrl` is the resource's
+address, its key `AZURE_API_KEY`, its models the names of its deployments, and `azure` records each
+deployment's `format` (`openai`, `anthropic`, `chat`), the model it serves and its per-minute limits.
+OpenAI deployments run over `<baseUrl>/openai/v1` (Responses, the key as a bearer), Claude over
+`https://<resource>.services.ai.azure.com/anthropic/v1` (Messages, `x-api-key`), the others over chat
+completions. `POST /connections` and `PATCH /connections/:id` ask each deployment `azure` does not
+describe what it is before writing the connection: `400 Azure refused the key of this resource: …`,
+`400 Azure resource has no deployment \`name\``, `400 Azure could not tell what this deployment is …`, and
+`400 This Azure resource is already connected here (name)` for a second connection to one resource.
+
+### Microsoft 365 Copilot connections
+
+`provider: "microsoft"` is a Microsoft 365 Copilot licence, run over the chat of Microsoft 365's own web
+app. The sign-in runs on the box with the OAuth device code flow; the tokens never leave it.
+
+- `POST /connections/microsoft/sign-in` with `{ connectionId?, name? }` answers
+  `201 { signInId, userCode, verificationUrl, pollIntervalMs, expiresAt }`. The box asks Microsoft for a
+  device code and polls for the approval on its own; the caller shows `userCode` to type on
+  `verificationUrl`. A tenant that forbids the device code flow answers `400 { code: "code_blocked" }`.
+  A sign-in lives 15 minutes, 4 at most at once (`429`).
+- `GET /connections/microsoft/sign-in/:signInId` answers `{ state, connectionId, error }`, `state` one of
+  `waiting`, `connecting`, `connected`, `failed`; a `failed` carries the code in `error` (`declined`,
+  `code_blocked`, `code_refused`, `expired`, `account_already_connected`). On `connected` the box has made
+  the connection (a new one, or `connectionId` signed in again).
+- `DELETE /connections/microsoft/sign-in/:signInId` lets it go (`204`).
+
+The connection keeps `MICROSOFT_OAUTH_TOKEN`, its refresh token (which Microsoft rotates on every use,
+renewed under the connection's lock), the account, the models the licence served at sign-in
+(`MICROSOFT_MODELS`, one short turn each) and the id of the Copilot Studio agent created with the
+account (`MICROSOFT_AGENT_ID`). Tools reach the model as text: Markdown blocks named after the tool, YAML
+arguments; the families `filesystem`, `web`, `memory`, `skills`, `askUser` and `vision` are listed, the
+rest found through `tool_search`, MCP tools through `mcp_search`. An account Microsoft throttles
+(`PerUserThrottled`) reads `Microsoft 365 Copilot limit reached · resets <time>`, two hours on, with one
+probe an hour until then. `RERUN_COPILOT_TEST_ORIGIN` sends every call to Microsoft to a test server.
 
 ### Custom connections
 

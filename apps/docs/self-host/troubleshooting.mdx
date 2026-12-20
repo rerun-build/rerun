@@ -210,6 +210,28 @@ See [Google AI](/self-host/models#google-ai).
 
 See [Kimi](/self-host/models#kimi).
 
+## A coworker on Microsoft Azure stops on "Azure refused the key" or a missing deployment
+
+- **Azure refused the key of this resource**: the key was regenerated, or its owner switched keys off. Open the connection in **AI providers** and connect again: sign in with Microsoft, or paste a key of the same resource.
+- **Azure resource has no deployment**: the deployment was removed or renamed in Azure AI Foundry. Pick another model, or add the new name on the connection.
+- A model greyed out with **Request quota**: the subscription has no quota for it. Ask Microsoft for some, then sign in with Microsoft again.
+- **This account cannot create resources in this subscription**: ask for the **Contributor** role, or pick another subscription.
+- **Your organization's admin has to approve this app first**: send your IT admin the link in the message.
+- **Sign in with Microsoft** missing: the server has no Entra app (`RERUN_AZURE_CLIENT_ID`, `RERUN_AZURE_CLIENT_SECRET`). See [Configuration](/self-host/configuration#microsoft-azure).
+
+See [Your company's Azure budget](/self-host/models#your-companys-azure-budget).
+
+## A coworker on Microsoft 365 Copilot stops on "Microsoft 365 Copilot limit reached" or a sign-in
+
+- **Microsoft 365 Copilot limit reached**: Microsoft blocked the account after many steps in a short time, usually for 2 to 3 hours. The message says when it should lift; until then coworkers move to your backup models, if you set any, and routines wait.
+- **Not in your Copilot licence**, or "Microsoft 365 Copilot does not serve" a model: your licence or a setting of your tenant (often Claude) keeps it off. Pick another model of the connection.
+- **No Microsoft 365 Copilot licence on this account**: sign in with an account that has a Copilot Business or Enterprise licence.
+- **Microsoft 365 Copilot ended this conversation**: send the message again, or start a new conversation.
+- **Sign in again**: Microsoft turned the sign-in away. Open the connection in **AI providers** and sign in again.
+- **Your organization blocks signing in by code**: a Conditional Access policy of your tenant forbids the device code flow. Ask your Microsoft administrator to allow it, then get a new code.
+
+See [Microsoft 365 Copilot](/self-host/models#microsoft-365-copilot).
+
 ## A coworker on Claude stops on "Model not in your Claude plan"
 
 The Claude plan does not serve the model picked: a **1M** variant (such as **Opus 4.6 1M**) that it only serves with usage credits turned on, or a model it does not include, such as Fable. Click **Switch** and pick a model without **1M** (Opus 5.5, Sonnet 5.5, Sonnet 4.6…), or turn on usage credits in your Claude settings. The plan itself is not spent, so the coworker does not move to your backup models nor to the Rerun credit.
