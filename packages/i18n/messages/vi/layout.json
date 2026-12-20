@@ -390,7 +390,6 @@
         "dangerZone": "Vùng nguy hiểm",
         "sections": {
             "signIn": "Đăng nhập",
-            "display": "Hiển thị",
             "desktop": "Ứng dụng máy tính",
             "photo": "Ảnh và tên"
         }

@@ -141,14 +141,23 @@
             "silentReason": "Du hast oben „Nichts“ gewählt"
         },
         "accountEmails": {
-            "title": "Konto-E-Mails",
+            "title": "E-Mails von {brand}",
+            "sentTo": "Gesendet an {email}, in jedem Workspace dieselben.",
+            "sameEverywhere": "In jedem Workspace dieselben.",
             "billing": {
                 "label": "Testphase & Abrechnung",
-                "description": "Erinnerungen zur Testphase, Abrechnungshinweise und Warnungen, wenn ein KI-Konto oder dein Guthaben deine Coworker stoppt."
+                "description": "Testende, Rechnungen und wenn Guthaben oder ein KI-Konto einen Coworker stoppt.",
+                "off": "Aus: Du erfährst nicht mehr, wenn ein Coworker mangels Guthaben stoppt."
             },
             "product": {
                 "label": "Produkt-Updates",
-                "description": "Neue Funktionen, Tipps und gelegentlich Produktneuigkeiten."
+                "description": "Neue Funktionen und ab und zu ein paar Tipps."
+            },
+            "coworkerAlerts": {
+                "title": "Hinweise deiner Coworker",
+                "description": "Eine fehlgeschlagene Ausführung, eine wartende Freigabe: Das stellst du pro Workspace ein.",
+                "row": "Workspace-Benachrichtigungen",
+                "rowHint": "In den Einstellungen des Workspace"
             }
         },
         "saveFailed": "Benachrichtigungen konnten nicht gespeichert werden",

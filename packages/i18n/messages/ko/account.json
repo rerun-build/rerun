@@ -1,16 +1,22 @@
 {
     "language": {
         "field": "언어",
+        "coworkers": "나만의 설정이에요. 동료는 워크스페이스의 언어로 말해요.",
+        "appLanguage": "앱 언어",
         "automatic": "자동",
         "automaticHint": "브라우저 설정을 따라요: {language}.",
+        "chosen": "직접 선택, 모든 기기에 적용돼요.",
         "failed": "언어를 바꾸지 못했어요. 다시 시도하세요."
     },
     "display": {
+        "title": "화면",
+        "thisDevice": "이 기기에서만, 바로 적용돼요.",
         "theme": "테마",
         "font": "글꼴",
         "fontDefault": "기본",
         "fontSystem": "시스템",
         "fontSerif": "명조",
+        "themeHint": "라이트, 다크 또는 시스템 설정을 따라요.",
         "chatTextSize": "채팅 글자 크기",
         "chatTextSizeHint": "채팅 메시지의 글자 크기만 바뀌어요.",
         "small": "작게",
@@ -21,8 +27,10 @@
         "enterKeyNewLine": "줄 바꿈",
         "enterKeySendHint": "Shift + Enter로 줄 바꿈",
         "enterKeyNewLineHint": "{mod} + Enter로 보내기",
+        "linksHint": "채팅에 올라온 링크가 열리는 곳.",
+        "animations": "애니메이션",
         "reduceMotion": "동작 줄이기",
-        "reduceMotionHint": "이 기기에서만",
+        "reduceMotionHint": "창과 목록이 움직임 없이 나타나요.",
         "reduceMotionSystem": "시스템에서 이미 동작을 줄이고 있어요",
         "holidayTheme": "연말 테마",
         "holidayThemeHint": "산타 모자와 눈, 1월 6일까지"
@@ -93,8 +101,10 @@
     },
     "security": {
         "twoStep": "2단계 인증",
-        "hint": "로그인 후 한 단계를 더 거쳐요.",
         "on": "켜짐",
+        "off": "꺼짐",
+        "onHint": "로그인할 때 코드나 키도 함께 요청해요.",
+        "offHint": "로그인은 한 단계로 끝나요. 계정을 보호하려면 방법을 추가하세요.",
         "remove": "삭제",
         "app": {
             "title": "인증 앱",
@@ -120,7 +130,8 @@
         "lastMethod": "마지막 인증 방법이에요. 2단계 인증이 꺼지고 백업 코드도 더 이상 작동하지 않아요.",
         "backup": {
             "title": "백업 코드",
-            "description": "{total, number}개 중 {left, number}개 남음.",
+            "left": "{total, number}개 중 {left, number}개 남음 · 휴대폰 없이 로그인용",
+            "few": "{total, number}개 중 {left, plural, other {#개만 남았어요}}: 새 코드를 만드세요",
             "newCodes": "새 코드",
             "newTitle": "새 백업 코드를 만들까요?",
             "newDescription": "저장해 둔 코드는 더 이상 작동하지 않아요."
@@ -134,6 +145,8 @@
             "signOutOthersDescription": "이 계정에 로그인된 다른 모든 브라우저와 앱에서 다시 로그인해야 해요.",
             "signedOut": "로그아웃됨",
             "activeNow": "지금 활동 중",
+            "lastActive": "{ago} 활동",
+            "lastActiveOn": "마지막 활동 {date}",
             "device": {
                 "browserOn": "{os}의 {browser}",
                 "browser": "{browser}",

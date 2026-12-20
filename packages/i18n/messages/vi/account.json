@@ -1,16 +1,22 @@
 {
     "language": {
         "field": "Ngôn ngữ",
+        "coworkers": "Chỉ cho bạn: coworker nói ngôn ngữ của workspace.",
+        "appLanguage": "Ngôn ngữ ứng dụng",
         "automatic": "Tự động",
         "automaticHint": "Theo trình duyệt của bạn: {language}.",
+        "chosen": "Do bạn chọn, trên mọi thiết bị của bạn.",
         "failed": "Không thể đổi ngôn ngữ. Hãy thử lại."
     },
     "display": {
+        "title": "Hiển thị",
+        "thisDevice": "Chỉ trên thiết bị này, áp dụng ngay.",
         "theme": "Giao diện",
         "font": "Phông chữ",
         "fontDefault": "Mặc định",
         "fontSystem": "Hệ thống",
         "fontSerif": "Có chân",
+        "themeHint": "Sáng, tối hoặc theo hệ thống.",
         "chatTextSize": "Cỡ chữ trong chat",
         "chatTextSizeHint": "Chỉ cỡ chữ của tin nhắn trong chat thay đổi.",
         "small": "Nhỏ",
@@ -21,8 +27,10 @@
         "enterKeyNewLine": "Xuống dòng",
         "enterKeySendHint": "Shift + Enter để xuống dòng",
         "enterKeyNewLineHint": "{mod} + Enter để gửi",
+        "linksHint": "Nơi mở liên kết được đăng trong chat.",
+        "animations": "Hiệu ứng chuyển động",
         "reduceMotion": "Giảm chuyển động",
-        "reduceMotionHint": "Chỉ trên thiết bị này",
+        "reduceMotionHint": "Cửa sổ và danh sách hiện ra không có chuyển động.",
         "reduceMotionSystem": "Hệ thống của bạn đã giảm chuyển động",
         "holidayTheme": "Chủ đề mùa lễ",
         "holidayThemeHint": "Mũ ông già Noel và tuyết, đến ngày 6 tháng 1"
@@ -93,8 +101,10 @@
     },
     "security": {
         "twoStep": "Xác minh hai bước",
-        "hint": "Thêm một bước nữa sau khi bạn đăng nhập.",
         "on": "Bật",
+        "off": "Đang tắt",
+        "onHint": "Khi đăng nhập, bạn cũng cần nhập mã hoặc dùng khóa.",
+        "offHint": "Đăng nhập chỉ cần một bước. Thêm một phương thức để bảo vệ tài khoản.",
         "remove": "Xóa",
         "app": {
             "title": "Ứng dụng xác thực",
@@ -120,7 +130,8 @@
         "lastMethod": "Đây là phương thức cuối cùng của bạn: xác minh hai bước sẽ tắt và các mã dự phòng sẽ ngừng hoạt động.",
         "backup": {
             "title": "Mã dự phòng",
-            "description": "Còn {left, number} trên {total, number} mã.",
+            "left": "Còn {left, number}/{total, number} · để đăng nhập khi không có điện thoại",
+            "few": "{left, plural, other {Chỉ còn # mã}}/{total, number}: hãy tạo mã mới",
             "newCodes": "Mã mới",
             "newTitle": "Tạo mã dự phòng mới?",
             "newDescription": "Các mã bạn đã lưu sẽ ngừng hoạt động."
@@ -134,6 +145,8 @@
             "signOutOthersDescription": "Mọi trình duyệt và ứng dụng khác đang đăng nhập vào tài khoản này sẽ phải đăng nhập lại.",
             "signedOut": "Đã đăng xuất",
             "activeNow": "Đang hoạt động",
+            "lastActive": "Hoạt động {ago}",
+            "lastActiveOn": "Hoạt động lần cuối {date}",
             "device": {
                 "browserOn": "{browser} trên {os}",
                 "browser": "{browser}",

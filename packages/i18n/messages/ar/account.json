@@ -1,16 +1,22 @@
 {
     "language": {
         "field": "اللغة",
+        "coworkers": "لك وحدك: يتحدث زملاؤك بلغة مساحة العمل.",
+        "appLanguage": "لغة التطبيق",
         "automatic": "تلقائي",
         "automaticHint": "يتبع متصفحك: {language}.",
+        "chosen": "اخترتها بنفسك، على كل أجهزتك.",
         "failed": "تعذّر تغيير اللغة. حاول مرة أخرى."
     },
     "display": {
+        "title": "العرض",
+        "thisDevice": "على هذا الجهاز فقط، ويُطبَّق فورًا.",
         "theme": "المظهر",
         "font": "الخط",
         "fontDefault": "افتراضي",
         "fontSystem": "النظام",
         "fontSerif": "مذيّل",
+        "themeHint": "فاتح أو داكن أو حسب نظامك.",
         "chatTextSize": "حجم نص المحادثة",
         "chatTextSizeHint": "يتغيّر حجم رسائل المحادثة فقط.",
         "small": "صغير",
@@ -21,8 +27,10 @@
         "enterKeyNewLine": "سطر جديد",
         "enterKeySendHint": "Shift + Enter لسطر جديد",
         "enterKeyNewLineHint": "{mod} + Enter للإرسال",
+        "linksHint": "أين يُفتح رابط منشور في محادثة.",
+        "animations": "الحركة",
         "reduceMotion": "تقليل الحركة",
-        "reduceMotionHint": "على هذا الجهاز فقط",
+        "reduceMotionHint": "تظهر النوافذ والقوائم بلا حركة.",
         "reduceMotionSystem": "نظامك يقلّل الحركة بالفعل",
         "holidayTheme": "سمة الأعياد",
         "holidayThemeHint": "قبعات بابا نويل والثلج، حتى 6 يناير"
@@ -93,8 +101,10 @@
     },
     "security": {
         "twoStep": "التحقق بخطوتين",
-        "hint": "خطوة إضافية بعد تسجيل الدخول.",
         "on": "مفعّل",
+        "off": "متوقف",
+        "onHint": "تسجيل الدخول يطلب أيضًا رمزًا أو مفتاحًا.",
+        "offHint": "تسجيل الدخول يتم بخطوة واحدة. أضف طريقة لحماية حسابك.",
         "remove": "إزالة",
         "app": {
             "title": "تطبيق المصادقة",
@@ -120,7 +130,8 @@
         "lastMethod": "هذه آخر طريقة لديك: سيتوقف التحقق بخطوتين، ولن تعمل رموزك الاحتياطية بعد الآن.",
         "backup": {
             "title": "الرموز الاحتياطية",
-            "description": "تبقّى {left, number} من {total, number}.",
+            "left": "يتبقى {left, number} من {total, number} · للدخول دون هاتفك",
+            "few": "{left, plural, zero {لم يتبقَّ أي رمز} one {يتبقى رمز واحد فقط} two {يتبقى رمزان فقط} few {يتبقى # رموز فقط} many {يتبقى # رمزًا فقط} other {يتبقى # رمز فقط}} من {total, number}: أنشئ رموزًا جديدة",
             "newCodes": "رموز جديدة",
             "newTitle": "إنشاء رموز احتياطية جديدة؟",
             "newDescription": "ستتوقف الرموز التي حفظتها عن العمل."
@@ -134,6 +145,8 @@
             "signOutOthersDescription": "سيتعيّن على كل متصفح وتطبيق آخر مسجّل الدخول إلى هذا الحساب تسجيل الدخول مجددًا.",
             "signedOut": "تم تسجيل الخروج",
             "activeNow": "نشط الآن",
+            "lastActive": "نشط {ago}",
+            "lastActiveOn": "آخر نشاط في {date}",
             "device": {
                 "browserOn": "{browser} على {os}",
                 "browser": "{browser}",

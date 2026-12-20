@@ -390,7 +390,6 @@
         "dangerZone": "Gefahrenbereich",
         "sections": {
             "signIn": "Anmeldung",
-            "display": "Anzeige",
             "desktop": "Desktop-App",
             "photo": "Foto und Name"
         }

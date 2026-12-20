@@ -141,14 +141,23 @@
             "silentReason": "Je koos hierboven “Niets”"
         },
         "accountEmails": {
-            "title": "Account-e-mails",
+            "title": "E-mails van {brand}",
+            "sentTo": "Verstuurd naar {email}, dezelfde in al je workspaces.",
+            "sameEverywhere": "Dezelfde in al je workspaces.",
             "billing": {
                 "label": "Proefperiode en facturatie",
-                "description": "Herinneringen over je proefperiode, factuurberichten en meldingen als een AI-account of je tegoed je coworkers stillegt."
+                "description": "Einde proefperiode, facturen, en wanneer tegoed of een AI-account een coworker stopt.",
+                "off": "Uit: je hoort niet meer wanneer een coworker stopt door gebrek aan tegoed."
             },
             "product": {
                 "label": "Productupdates",
-                "description": "Nieuwe functies, tips en af en toe productnieuws."
+                "description": "Nieuwe functies en af en toe een paar tips."
+            },
+            "coworkerAlerts": {
+                "title": "Meldingen van je coworkers",
+                "description": "Een run die mislukt, een goedkeuring die wacht: dat stel je per workspace in.",
+                "row": "Meldingen van de workspace",
+                "rowHint": "In de instellingen van de workspace"
             }
         },
         "saveFailed": "Kon je meldingsinstellingen niet opslaan",

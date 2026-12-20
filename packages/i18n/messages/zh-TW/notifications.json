@@ -141,14 +141,23 @@
             "silentReason": "您在上方選擇了「不通知」"
         },
         "accountEmails": {
-            "title": "帳號郵件",
+            "title": "來自 {brand} 的電子郵件",
+            "sentTo": "寄送至 {email}，在你所有工作區中都相同。",
+            "sameEverywhere": "在你所有工作區中都相同。",
             "billing": {
                 "label": "試用與帳單",
-                "description": "試用提醒、帳單通知，以及 AI 帳號或點數導致同事停止工作時的警示。"
+                "description": "試用結束、帳單，以及點數或 AI 帳戶讓同事停止時。",
+                "off": "已關閉：同事因點數不足而停止時，你將不會再收到通知。"
             },
             "product": {
                 "label": "產品更新",
-                "description": "新功能、使用訣竅與不定期的產品消息。"
+                "description": "新功能和一些小技巧，偶爾寄送。"
+            },
+            "coworkerAlerts": {
+                "title": "同事的提醒",
+                "description": "執行失敗、核准等待中：依工作區設定。",
+                "row": "工作區通知",
+                "rowHint": "在工作區設定中"
             }
         },
         "saveFailed": "無法儲存您的通知設定",

@@ -1,16 +1,22 @@
 {
     "language": {
         "field": "Sprache",
+        "coworkers": "Nur für dich: Deine Coworker sprechen die Sprache des Workspace.",
+        "appLanguage": "App-Sprache",
         "automatic": "Automatisch",
         "automaticHint": "Folgt deinem Browser: {language}.",
+        "chosen": "Von dir gewählt, auf all deinen Geräten.",
         "failed": "Sprache konnte nicht geändert werden. Versuch es erneut."
     },
     "display": {
+        "title": "Darstellung",
+        "thisDevice": "Nur auf diesem Gerät, sofort übernommen.",
         "theme": "Design",
         "font": "Schrift",
         "fontDefault": "Standard",
         "fontSystem": "System",
         "fontSerif": "Serif",
+        "themeHint": "Hell, dunkel oder wie dein System.",
         "chatTextSize": "Textgröße im Chat",
         "chatTextSizeHint": "Nur die Nachrichten im Chat ändern ihre Größe.",
         "small": "Klein",
@@ -21,8 +27,10 @@
         "enterKeyNewLine": "Neue Zeile",
         "enterKeySendHint": "Umschalt + Enter für eine neue Zeile",
         "enterKeyNewLineHint": "{mod} + Enter sendet",
+        "linksHint": "Wo sich ein Link aus einem Chat öffnet.",
+        "animations": "Animationen",
         "reduceMotion": "Bewegung reduzieren",
-        "reduceMotionHint": "Nur auf diesem Gerät",
+        "reduceMotionHint": "Fenster und Listen erscheinen ohne Bewegung.",
         "reduceMotionSystem": "Dein System reduziert Bewegungen bereits",
         "holidayTheme": "Festtags-Design",
         "holidayThemeHint": "Weihnachtsmützen und Schnee, bis zum 6. Januar"
@@ -93,8 +101,10 @@
     },
     "security": {
         "twoStep": "Bestätigung in zwei Schritten",
-        "hint": "Ein weiterer Schritt nach der Anmeldung.",
         "on": "An",
+        "off": "Aus",
+        "onHint": "Die Anmeldung verlangt auch einen Code oder Schlüssel.",
+        "offHint": "Anmelden geht in einem Schritt. Schütze dein Konto mit einer Methode.",
         "remove": "Entfernen",
         "app": {
             "title": "Authenticator-App",
@@ -120,7 +130,8 @@
         "lastMethod": "Das ist deine letzte Methode: Die Bestätigung in zwei Schritten wird ausgeschaltet und deine Backup-Codes funktionieren nicht mehr.",
         "backup": {
             "title": "Backup-Codes",
-            "description": "{left, number} von {total, number} übrig.",
+            "left": "{left, number} von {total, number} übrig · zum Anmelden ohne dein Handy",
+            "few": "{left, plural, one {Nur noch # Code} other {Nur noch # Codes}} von {total, number}: Erstelle neue",
             "newCodes": "Neue Codes",
             "newTitle": "Neue Backup-Codes erstellen?",
             "newDescription": "Die Codes, die du gespeichert hast, funktionieren nicht mehr."
@@ -134,6 +145,8 @@
             "signOutOthersDescription": "Jeder andere Browser und jede andere App, die bei diesem Konto angemeldet ist, muss sich neu anmelden.",
             "signedOut": "Abgemeldet",
             "activeNow": "Gerade aktiv",
+            "lastActive": "Aktiv {ago}",
+            "lastActiveOn": "Zuletzt aktiv am {date}",
             "device": {
                 "browserOn": "{browser} auf {os}",
                 "browser": "{browser}",

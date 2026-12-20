@@ -9,9 +9,10 @@ import { SkeletonPanelRows } from '@/components/ui/skeleton'
 import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
 import { BACKUP_CODE_COUNT } from '@/lib/auth/two-step/record'
 import type { SessionDevice } from '@/lib/auth/two-step/devices'
-import { KeyIcon, LockKeyholeIcon, MonitorIcon, PencilIcon, PlusIcon, ShieldCheckIcon, Smartphone, Trash2Icon } from '@/lib/icons'
+import { AlertTriangleIcon, KeyIcon, LockKeyholeIcon, LogOutIcon, MonitorIcon, PencilIcon, PlusIcon, ShieldCheckIcon, Smartphone, Trash2Icon } from '@/lib/icons'
 import { shortDate, timeAgo } from '@rerun/i18n/format'
 import { Badge, PanelList, PanelSection } from '@rerun/ui/primitives'
+import { AnimatedSize } from '@rerun/ui/steps'
 import { useLocale, useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
 
@@ -45,6 +46,9 @@ function useDeviceLabel() {
     }
 }
 
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000
+const FEW_BACKUP_CODES = 3
+
 function isPhone(device: SessionDevice): boolean {
     return device.app === 'ios' || device.app === 'android' || (device.app === 'browser' && device.phone)
 }
@@ -55,16 +59,6 @@ function RemoveMethod({ title, lastMethod, busy, onConfirm, children }: { title:
         <ConfirmDialog title={title} description={lastMethod ? t('lastMethod') : undefined} confirmLabel={t('remove')} pending={busy} onConfirm={onConfirm}>
             {children}
         </ConfirmDialog>
-    )
-}
-
-// Hidden on a phone, where the row's own button already says the method is on and the title needs the room.
-function OnBadge() {
-    const t = useTranslations('account.security')
-    return (
-        <Badge size="xs" tone="green" className="max-sm:hidden">
-            {t('on')}
-        </Badge>
     )
 }
 
@@ -101,15 +95,44 @@ function PasskeyItem({ passkey, lastMethod, busy, onRename, onRemove }: { passke
     )
 }
 
-function SessionRow({ session, busy, onSignOut }: { session: SecuritySession; busy: boolean; onSignOut: () => void }) {
+function useLastActive() {
     const t = useTranslations('account.security.sessions')
     const locale = useLocale()
+    return ({ activeNow, lastActiveAt }: SecuritySession): string => {
+        if (activeNow || !lastActiveAt) return t('activeNow')
+        if (Date.now() - new Date(lastActiveAt).getTime() >= WEEK_MS) return t('lastActiveOn', { date: shortDate(lastActiveAt, locale) })
+        return t('lastActive', { ago: timeAgo(lastActiveAt, locale) })
+    }
+}
+
+function BackupCodesRow({ left, busy, onNewCodes }: { left: number; busy: boolean; onNewCodes: () => void }) {
+    const t = useTranslations('account.security.backup')
+    const few = left <= FEW_BACKUP_CODES
+    return (
+        <PanelRow
+            icon={few ? AlertTriangleIcon : ShieldCheckIcon}
+            title={t('title')}
+            description={few ? <span className="text-warning">{t('few', { left, total: BACKUP_CODE_COUNT })}</span> : t('left', { left, total: BACKUP_CODE_COUNT })}
+            actions={
+                <ConfirmDialog title={t('newTitle')} description={t('newDescription')} confirmLabel={t('newCodes')} confirmVariant="default" pending={busy} onConfirm={onNewCodes}>
+                    <Button type="button" variant={few ? 'default' : 'outline'} size="sm" loading={busy}>
+                        {t('newCodes')}
+                    </Button>
+                </ConfirmDialog>
+            }
+        />
+    )
+}
+
+function SessionRow({ session, busy, onSignOut }: { session: SecuritySession; busy: boolean; onSignOut: () => void }) {
+    const t = useTranslations('account.security.sessions')
     const deviceLabel = useDeviceLabel()
+    const lastActive = useLastActive()
     return (
         <PanelRow
             icon={isPhone(session.device) ? Smartphone : MonitorIcon}
             title={deviceLabel(session.device)}
-            description={session.activeNow || !session.lastActiveAt ? t('activeNow') : timeAgo(session.lastActiveAt, locale)}
+            description={lastActive(session)}
             actions={
                 session.current ? (
                     <Badge size="xs" tone="brand">
@@ -143,73 +166,60 @@ export function SecurityPanel({ security, addPasskeyUnavailable, busy = null, on
 
     return (
         <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-4 py-5 max-sm:pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
-            <PanelSection label={t('twoStep')} description={on ? undefined : t('hint')}>
-                <PanelList>
-                    <PanelRow
-                        icon={LockKeyholeIcon}
-                        title={t('app.title')}
-                        description={app ? t('app.added', { date: shortDate(app.createdAt, locale) }) : t('app.description')}
-                        actions={
-                            app ? (
-                                <>
-                                    <OnBadge />
+            <PanelSection
+                label={t('twoStep')}
+                description={on ? t('onHint') : t('offHint')}
+                aside={
+                    <Badge size="xs" tone={on ? 'green' : 'neutral'}>
+                        {on ? t('on') : t('off')}
+                    </Badge>
+                }
+            >
+                <AnimatedSize>
+                    <PanelList>
+                        <PanelRow
+                            icon={LockKeyholeIcon}
+                            title={t('app.title')}
+                            description={app ? t('app.added', { date: shortDate(app.createdAt, locale) }) : t('app.description')}
+                            actions={
+                                app ? (
                                     <RemoveMethod title={t('app.removeTitle')} lastMethod={methodCount === 1} busy={busy === app.id} onConfirm={() => onRemoveMethod(app.id)}>
-                                        <Button type="button" variant="outline" size="sm" className="ms-1" loading={busy === app.id}>
+                                        <Button type="button" variant="outline" size="sm" loading={busy === app.id}>
                                             {t('remove')}
                                         </Button>
                                     </RemoveMethod>
-                                </>
-                            ) : (
-                                <Button type="button" variant="outline" size="sm" loading={busy === 'app'} onClick={onSetUpApp}>
-                                    {t('app.setUp')}
-                                </Button>
-                            )
-                        }
-                    />
-                    <PanelRow
-                        icon={KeyIcon}
-                        title={t('passkeys.title')}
-                        description={t('passkeys.description')}
-                        actions={
-                            <>
-                                {passkeys.length > 0 && <OnBadge />}
+                                ) : (
+                                    <Button type="button" variant="outline" size="sm" loading={busy === 'app'} onClick={onSetUpApp}>
+                                        {t('app.setUp')}
+                                    </Button>
+                                )
+                            }
+                        />
+                        <PanelRow
+                            icon={KeyIcon}
+                            title={t('passkeys.title')}
+                            description={t('passkeys.description')}
+                            actions={
                                 <TooltipDisabledReason reason={addPasskeyUnavailable}>
-                                    <Button type="button" variant="outline" size="sm" className="ms-1" disabled={!!addPasskeyUnavailable} loading={busy === 'passkey'} onClick={onAddPasskey}>
+                                    <Button type="button" variant="outline" size="sm" disabled={!!addPasskeyUnavailable} loading={busy === 'passkey'} onClick={onAddPasskey}>
                                         <PlusIcon />
                                         {t('passkeys.add')}
                                     </Button>
                                 </TooltipDisabledReason>
-                            </>
-                        }
-                    />
-                    {passkeys.map(passkey => (
-                        <PasskeyItem key={passkey.id} passkey={passkey} lastMethod={methodCount === 1} busy={busy === passkey.id} onRename={() => onRenamePasskey(passkey)} onRemove={() => onRemoveMethod(passkey.id)} />
-                    ))}
-                    {on && backupCodesLeft !== null && (
-                        <PanelRow
-                            icon={ShieldCheckIcon}
-                            title={t('backup.title')}
-                            description={t('backup.description', { left: backupCodesLeft, total: BACKUP_CODE_COUNT })}
-                            actions={
-                                <ConfirmDialog title={t('backup.newTitle')} description={t('backup.newDescription')} confirmLabel={t('backup.newCodes')} confirmVariant="default" pending={busy === 'codes'} onConfirm={onNewCodes}>
-                                    <Button type="button" variant="outline" size="sm" loading={busy === 'codes'}>
-                                        {t('backup.newCodes')}
-                                    </Button>
-                                </ConfirmDialog>
                             }
                         />
-                    )}
-                </PanelList>
+                        {passkeys.map(passkey => (
+                            <PasskeyItem key={passkey.id} passkey={passkey} lastMethod={methodCount === 1} busy={busy === passkey.id} onRename={() => onRenamePasskey(passkey)} onRemove={() => onRemoveMethod(passkey.id)} />
+                        ))}
+                        {on && backupCodesLeft !== null && <BackupCodesRow left={backupCodesLeft} busy={busy === 'codes'} onNewCodes={onNewCodes} />}
+                    </PanelList>
+                </AnimatedSize>
             </PanelSection>
 
-            <PanelSection label={t('sessions.title')}>
-                <PanelList>
-                    {sessions.map(session => (
-                        <SessionRow key={session.id} session={session} busy={busy === session.id} onSignOut={() => onSignOutSession(session.id)} />
-                    ))}
-                </PanelList>
-                {others.length > 0 && (
-                    <div className="flex justify-end">
+            <PanelSection
+                label={t('sessions.title')}
+                aside={
+                    others.length > 0 && (
                         <ConfirmDialog
                             title={t('sessions.signOutOthersTitle')}
                             description={t('sessions.signOutOthersDescription')}
@@ -217,12 +227,20 @@ export function SecurityPanel({ security, addPasskeyUnavailable, busy = null, on
                             pending={busy === 'others'}
                             onConfirm={onSignOutOthers}
                         >
-                            <Button type="button" variant="ghost" size="sm" loading={busy === 'others'}>
-                                {t('sessions.signOutOthers')}
+                            <Button type="button" variant="ghost" size="sm" className="-me-2" loading={busy === 'others'}>
+                                <LogOutIcon />
+                                {/* On a phone the icon stands alone, so the section's title keeps its line. */}
+                                <span className="max-sm:sr-only">{t('sessions.signOutOthers')}</span>
                             </Button>
                         </ConfirmDialog>
-                    </div>
-                )}
+                    )
+                }
+            >
+                <PanelList>
+                    {sessions.map(session => (
+                        <SessionRow key={session.id} session={session} busy={busy === session.id} onSignOut={() => onSignOutSession(session.id)} />
+                    ))}
+                </PanelList>
             </PanelSection>
         </div>
     )

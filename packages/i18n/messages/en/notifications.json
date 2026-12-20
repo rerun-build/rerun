@@ -174,14 +174,23 @@
             "silentReason": "You chose “Nothing” above"
         },
         "accountEmails": {
-            "title": "Account emails",
+            "title": "Emails from {brand}",
+            "sentTo": "Sent to {email}, the same in every workspace.",
+            "sameEverywhere": "The same in every workspace.",
             "billing": {
                 "label": "Trial & billing",
-                "description": "Trial reminders, billing notices, and alerts when an AI account or your credits stop your coworkers."
+                "description": "Trial end, invoices, and when credits or an AI account stop a coworker.",
+                "off": "Off: you will no longer hear when a coworker stops for lack of credits."
             },
             "product": {
                 "label": "Product updates",
-                "description": "New features, tips and occasional product news."
+                "description": "New features and a few tips, now and then."
+            },
+            "coworkerAlerts": {
+                "title": "Your coworkers' alerts",
+                "description": "A run that fails, an approval that waits: they are set per workspace.",
+                "row": "Workspace notifications",
+                "rowHint": "In the workspace's settings"
             }
         },
         "saveFailed": "Could not save your notification settings",

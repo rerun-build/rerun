@@ -1,16 +1,22 @@
 {
     "language": {
         "field": "Langue",
+        "coworkers": "Pour vous seulement : vos coworkers parlent la langue du workspace.",
+        "appLanguage": "Langue de l'app",
         "automatic": "Automatique",
         "automaticHint": "Suit votre navigateur : {language}.",
+        "chosen": "Choisie par vous, sur tous vos appareils.",
         "failed": "Impossible de changer la langue. Réessayez."
     },
     "display": {
+        "title": "Affichage",
+        "thisDevice": "Sur cet appareil seulement, appliqué tout de suite.",
         "theme": "Thème",
         "font": "Police",
         "fontDefault": "Par défaut",
         "fontSystem": "Système",
         "fontSerif": "Serif",
+        "themeHint": "Clair, sombre, ou comme votre système.",
         "chatTextSize": "Taille du texte du chat",
         "chatTextSizeHint": "Seuls les messages du chat changent de taille.",
         "small": "Petit",
@@ -21,8 +27,10 @@
         "enterKeyNewLine": "Nouvelle ligne",
         "enterKeySendHint": "Maj + Entrée pour une nouvelle ligne",
         "enterKeyNewLineHint": "{mod} + Entrée envoie",
+        "linksHint": "Où s'ouvre un lien posté dans un chat.",
+        "animations": "Animations",
         "reduceMotion": "Réduire les animations",
-        "reduceMotionHint": "Seulement sur cet appareil",
+        "reduceMotionHint": "Les fenêtres et les listes apparaissent sans mouvement.",
         "reduceMotionSystem": "Votre système réduit déjà les animations",
         "holidayTheme": "Thème des fêtes",
         "holidayThemeHint": "Bonnets de Noël et neige, jusqu’au 6 janvier"
@@ -93,8 +101,10 @@
     },
     "security": {
         "twoStep": "Validation en deux étapes",
-        "hint": "Une étape de plus après la connexion.",
         "on": "Activée",
+        "off": "Désactivée",
+        "onHint": "La connexion demande aussi un code ou une clé.",
+        "offHint": "La connexion se fait en une seule étape. Ajoutez une méthode pour protéger votre compte.",
         "remove": "Supprimer",
         "app": {
             "title": "Application d'authentification",
@@ -120,7 +130,8 @@
         "lastMethod": "C'est votre dernière méthode : la validation en deux étapes se désactive et vos codes de secours ne fonctionnent plus.",
         "backup": {
             "title": "Codes de secours",
-            "description": "{left, number} sur {total, number} restants.",
+            "left": "{left, number} sur {total, number} restants · pour entrer sans votre téléphone",
+            "few": "{left, plural, one {Plus que # code} other {Plus que # codes}} sur {total, number} : générez-en de nouveaux",
             "newCodes": "Nouveaux codes",
             "newTitle": "Générer de nouveaux codes de secours ?",
             "newDescription": "Les codes que vous avez enregistrés ne fonctionneront plus."
@@ -134,6 +145,8 @@
             "signOutOthersDescription": "Tous les autres navigateurs et apps connectés à ce compte devront se reconnecter.",
             "signedOut": "Déconnecté",
             "activeNow": "Actif maintenant",
+            "lastActive": "Actif {ago}",
+            "lastActiveOn": "Dernière activité le {date}",
             "device": {
                 "browserOn": "{browser} sur {os}",
                 "browser": "{browser}",

@@ -141,14 +141,23 @@
             "silentReason": "Elegiste “Nada” arriba"
         },
         "accountEmails": {
-            "title": "Emails de la cuenta",
+            "title": "Correos de {brand}",
+            "sentTo": "Enviados a {email}, los mismos en todos tus workspaces.",
+            "sameEverywhere": "Los mismos en todos tus workspaces.",
             "billing": {
                 "label": "Prueba y facturación",
-                "description": "Recordatorios de la prueba, avisos de facturación y alertas cuando una cuenta de IA o tus créditos detienen a tus coworkers."
+                "description": "Fin de la prueba, facturas, y cuando los créditos o una cuenta de IA detienen a un coworker.",
+                "off": "Desactivado: ya no sabrás cuándo un coworker se detiene por falta de créditos."
             },
             "product": {
                 "label": "Novedades del producto",
-                "description": "Nuevas funciones, consejos y noticias ocasionales del producto."
+                "description": "Nuevas funciones y algunos consejos, de vez en cuando."
+            },
+            "coworkerAlerts": {
+                "title": "Alertas de tus coworkers",
+                "description": "Una ejecución que falla, una aprobación que espera: se configuran por workspace.",
+                "row": "Notificaciones del workspace",
+                "rowHint": "En la configuración del workspace"
             }
         },
         "saveFailed": "No se pudieron guardar tus ajustes de notificaciones",

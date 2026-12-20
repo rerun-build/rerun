@@ -1,16 +1,22 @@
 {
     "language": {
         "field": "Lingua",
+        "coworkers": "Solo per te: i tuoi coworker parlano la lingua del workspace.",
+        "appLanguage": "Lingua dell'app",
         "automatic": "Automatica",
         "automaticHint": "Segue il browser: {language}.",
+        "chosen": "Scelta da te, su tutti i tuoi dispositivi.",
         "failed": "Impossibile cambiare la lingua. Riprova."
     },
     "display": {
+        "title": "Aspetto",
+        "thisDevice": "Solo su questo dispositivo, applicato subito.",
         "theme": "Tema",
         "font": "Font",
         "fontDefault": "Predefinito",
         "fontSystem": "Sistema",
         "fontSerif": "Serif",
+        "themeHint": "Chiaro, scuro o come il tuo sistema.",
         "chatTextSize": "Testo della chat",
         "chatTextSizeHint": "Cambia solo la dimensione dei messaggi della chat.",
         "small": "Piccolo",
@@ -21,8 +27,10 @@
         "enterKeyNewLine": "A capo",
         "enterKeySendHint": "Maiusc + Invio per andare a capo",
         "enterKeyNewLineHint": "{mod} + Invio invia",
+        "linksHint": "Dove si apre un link pubblicato in una chat.",
+        "animations": "Animazioni",
         "reduceMotion": "Riduci le animazioni",
-        "reduceMotionHint": "Solo su questo dispositivo",
+        "reduceMotionHint": "Finestre ed elenchi compaiono senza movimento.",
         "reduceMotionSystem": "Il tuo sistema riduce già le animazioni",
         "holidayTheme": "Tema delle feste",
         "holidayThemeHint": "Cappelli di Babbo Natale e neve, fino al 6 gennaio"
@@ -93,8 +101,10 @@
     },
     "security": {
         "twoStep": "Verifica in due passaggi",
-        "hint": "Un passaggio in più dopo l'accesso.",
         "on": "Attiva",
+        "off": "Disattivata",
+        "onHint": "L'accesso chiede anche un codice o una chiave.",
+        "offHint": "L'accesso richiede un solo passaggio. Aggiungi un metodo per proteggere il tuo account.",
         "remove": "Rimuovi",
         "app": {
             "title": "App di autenticazione",
@@ -120,7 +130,8 @@
         "lastMethod": "Questo è il tuo ultimo metodo: la verifica in due passaggi si disattiva e i codici di backup smettono di funzionare.",
         "backup": {
             "title": "Codici di backup",
-            "description": "{left, number} su {total, number} rimasti.",
+            "left": "{left, number} su {total, number} rimasti · per accedere senza telefono",
+            "few": "{left, plural, one {Solo # codice} other {Solo # codici}} su {total, number}: generane di nuovi",
             "newCodes": "Nuovi codici",
             "newTitle": "Creare nuovi codici di backup?",
             "newDescription": "I codici salvati non funzioneranno più."
@@ -134,6 +145,8 @@
             "signOutOthersDescription": "Ogni altro browser e app con l'accesso a questo account dovrà accedere di nuovo.",
             "signedOut": "Disconnesso",
             "activeNow": "Attivo ora",
+            "lastActive": "Attivo {ago}",
+            "lastActiveOn": "Ultima attività il {date}",
             "device": {
                 "browserOn": "{browser} su {os}",
                 "browser": "{browser}",

@@ -390,7 +390,6 @@
         "dangerZone": "Gevarenzone",
         "sections": {
             "signIn": "Inloggen",
-            "display": "Weergave",
             "desktop": "Desktop-app",
             "photo": "Foto en naam"
         }

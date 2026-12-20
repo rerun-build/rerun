@@ -1,16 +1,22 @@
 {
     "language": {
         "field": "שפה",
+        "coworkers": "רק בשבילך: העמיתים מדברים בשפה של סביבת העבודה.",
+        "appLanguage": "שפת האפליקציה",
         "automatic": "אוטומטי",
         "automaticHint": "לפי הדפדפן שלך: {language}.",
+        "chosen": "נבחרה על ידך, בכל המכשירים שלך.",
         "failed": "לא ניתן לשנות את השפה. כדאי לנסות שוב."
     },
     "display": {
+        "title": "תצוגה",
+        "thisDevice": "רק במכשיר הזה, חל מיד.",
         "theme": "ערכת נושא",
         "font": "גופן",
         "fontDefault": "ברירת מחדל",
         "fontSystem": "מערכת",
         "fontSerif": "סריף",
+        "themeHint": "בהיר, כהה או לפי המערכת.",
         "chatTextSize": "גודל הטקסט בצ'אט",
         "chatTextSizeHint": "רק ההודעות בצ'אט משנות את הגודל.",
         "small": "קטן",
@@ -21,8 +27,10 @@
         "enterKeyNewLine": "שורה חדשה",
         "enterKeySendHint": "Shift + Enter לשורה חדשה",
         "enterKeyNewLineHint": "{mod} + Enter שולח",
+        "linksHint": "איפה נפתח קישור שפורסם בצ'אט.",
+        "animations": "אנימציות",
         "reduceMotion": "הפחתת תנועה",
-        "reduceMotionHint": "רק במכשיר הזה",
+        "reduceMotionHint": "חלונות ורשימות מופיעים בלי תנועה.",
         "reduceMotionSystem": "המערכת שלך כבר מפחיתה תנועה",
         "holidayTheme": "ערכת חגים",
         "holidayThemeHint": "כובעי סנטה ושלג, עד 6 בינואר"
@@ -93,8 +101,10 @@
     },
     "security": {
         "twoStep": "אימות דו-שלבי",
-        "hint": "שלב נוסף אחרי ההתחברות.",
         "on": "פעיל",
+        "off": "כבוי",
+        "onHint": "הכניסה מבקשת גם קוד או מפתח.",
+        "offHint": "הכניסה נעשית בשלב אחד. כדאי להוסיף שיטה כדי להגן על החשבון.",
         "remove": "להסיר",
         "app": {
             "title": "אפליקציית אימות",
@@ -120,7 +130,8 @@
         "lastMethod": "זו השיטה האחרונה שלך: האימות הדו-שלבי יכובה, וקודי הגיבוי שלך יפסיקו לעבוד.",
         "backup": {
             "title": "קודי גיבוי",
-            "description": "נותרו {left, number} מתוך {total, number}.",
+            "left": "נותרו {left, number} מתוך {total, number} · לכניסה בלי הטלפון",
+            "few": "{left, plural, one {נותר רק קוד אחד} two {נותרו רק שני קודים} other {נותרו רק # קודים}} מתוך {total, number}: כדאי ליצור חדשים",
             "newCodes": "קודים חדשים",
             "newTitle": "ליצור קודי גיבוי חדשים?",
             "newDescription": "הקודים ששמרת יפסיקו לעבוד."
@@ -134,6 +145,8 @@
             "signOutOthersDescription": "כל דפדפן ואפליקציה אחרים שמחוברים לחשבון הזה יצטרכו להתחבר מחדש.",
             "signedOut": "נותקת",
             "activeNow": "פעיל עכשיו",
+            "lastActive": "פעיל {ago}",
+            "lastActiveOn": "פעילות אחרונה ב-{date}",
             "device": {
                 "browserOn": "{browser} ב-{os}",
                 "browser": "{browser}",

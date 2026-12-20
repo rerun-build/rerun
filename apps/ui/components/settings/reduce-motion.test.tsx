@@ -219,7 +219,7 @@ describe('ReduceMotionField', () => {
     it('turns Reduce motion on and off at once, on this device only', async () => {
         await render(createElement(ReduceMotionField))
         expect(container.textContent).toContain('Reduce motion')
-        expect(container.textContent).toContain('Only on this device')
+        expect(container.textContent).toContain('Windows and lists appear without movement.')
         expect(toggle().getAttribute('aria-checked')).toBe('false')
         await act(async () => toggle().click())
         expect(appReduces()).toBe(true)

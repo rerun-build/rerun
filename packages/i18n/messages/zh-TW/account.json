@@ -1,16 +1,22 @@
 {
     "language": {
         "field": "語言",
+        "coworkers": "只對你生效：同事使用工作區的語言。",
+        "appLanguage": "應用程式語言",
         "automatic": "自動",
         "automaticHint": "跟隨您的瀏覽器：{language}。",
+        "chosen": "由你選擇，在你所有裝置上生效。",
         "failed": "無法變更語言，請再試一次。"
     },
     "display": {
+        "title": "顯示",
+        "thisDevice": "只在這台裝置上，立即套用。",
         "theme": "主題",
         "font": "字型",
         "fontDefault": "預設",
         "fontSystem": "系統",
         "fontSerif": "明體",
+        "themeHint": "淺色、深色或跟隨系統。",
         "chatTextSize": "聊天文字大小",
         "chatTextSizeHint": "只有聊天訊息的文字大小會改變。",
         "small": "小",
@@ -21,8 +27,10 @@
         "enterKeyNewLine": "換行",
         "enterKeySendHint": "按 Shift + Enter 換行",
         "enterKeyNewLineHint": "按 {mod} + Enter 傳送",
+        "linksHint": "聊天中張貼的連結要在哪裡開啟。",
+        "animations": "動畫",
         "reduceMotion": "減少動態效果",
-        "reduceMotionHint": "僅限此裝置",
+        "reduceMotionHint": "視窗和清單出現時不帶動畫。",
         "reduceMotionSystem": "您的系統已開啟減少動態效果",
         "holidayTheme": "節慶主題",
         "holidayThemeHint": "聖誕帽與雪花，持續到 1 月 6 日"
@@ -93,8 +101,10 @@
     },
     "security": {
         "twoStep": "兩步驟驗證",
-        "hint": "登入後再驗證一步。",
         "on": "已開啟",
+        "off": "未啟用",
+        "onHint": "登入時也需要輸入驗證碼或使用金鑰。",
+        "offHint": "登入只需要一個步驟。新增一種方式來保護你的帳戶。",
         "remove": "移除",
         "app": {
             "title": "驗證器應用程式",
@@ -120,7 +130,8 @@
         "lastMethod": "這是您最後一種驗證方式：兩步驟驗證將會關閉，您的備用碼也會失效。",
         "backup": {
             "title": "備用碼",
-            "description": "剩下 {left, number} 組，共 {total, number} 組。",
+            "left": "剩下 {left, number}/{total, number} 組 · 用於沒有手機時登入",
+            "few": "{left, plural, other {只剩 # 組}}/{total, number}：請產生新的備用碼",
             "newCodes": "產生新備用碼",
             "newTitle": "要產生新的備用碼嗎？",
             "newDescription": "您已儲存的備用碼將會失效。"
@@ -134,6 +145,8 @@
             "signOutOthersDescription": "其他所有登入此帳號的瀏覽器與應用程式都必須重新登入。",
             "signedOut": "已登出",
             "activeNow": "目前使用中",
+            "lastActive": "{ago}活躍",
+            "lastActiveOn": "最後活躍於 {date}",
             "device": {
                 "browserOn": "{os} 上的 {browser}",
                 "browser": "{browser}",

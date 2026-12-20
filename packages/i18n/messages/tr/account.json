@@ -1,16 +1,22 @@
 {
     "language": {
         "field": "Dil",
+        "coworkers": "Yalnızca sizin için: coworker'larınız çalışma alanının dilini konuşur.",
+        "appLanguage": "Uygulama dili",
         "automatic": "Otomatik",
         "automaticHint": "Tarayıcınızı izler: {language}.",
+        "chosen": "Sizin seçiminiz, tüm cihazlarınızda.",
         "failed": "Dil değiştirilemedi. Tekrar deneyin."
     },
     "display": {
+        "title": "Görünüm",
+        "thisDevice": "Yalnızca bu cihazda, hemen uygulanır.",
         "theme": "Tema",
         "font": "Yazı tipi",
         "fontDefault": "Varsayılan",
         "fontSystem": "Sistem",
         "fontSerif": "Serif",
+        "themeHint": "Açık, koyu veya sisteminiz gibi.",
         "chatTextSize": "Sohbet metni boyutu",
         "chatTextSizeHint": "Yalnızca sohbet mesajlarının boyutu değişir.",
         "small": "Küçük",
@@ -21,8 +27,10 @@
         "enterKeyNewLine": "Yeni satır",
         "enterKeySendHint": "Yeni satır için Shift + Enter",
         "enterKeyNewLineHint": "{mod} + Enter gönderir",
+        "linksHint": "Bir sohbette paylaşılan bağlantının açıldığı yer.",
+        "animations": "Animasyonlar",
         "reduceMotion": "Hareketi azalt",
-        "reduceMotionHint": "Yalnızca bu cihazda",
+        "reduceMotionHint": "Pencereler ve listeler hareketsiz görünür.",
         "reduceMotionSystem": "Sisteminiz hareketi zaten azaltıyor",
         "holidayTheme": "Yılbaşı teması",
         "holidayThemeHint": "Noel Baba şapkaları ve kar, 6 Ocak’a kadar"
@@ -93,8 +101,10 @@
     },
     "security": {
         "twoStep": "İki adımlı doğrulama",
-        "hint": "Girişten sonra bir adım daha.",
         "on": "Açık",
+        "off": "Kapalı",
+        "onHint": "Giriş yaparken bir kod veya anahtar da istenir.",
+        "offHint": "Giriş tek adımda yapılıyor. Hesabınızı korumak için bir yöntem ekleyin.",
         "remove": "Kaldır",
         "app": {
             "title": "Kimlik doğrulama uygulaması",
@@ -120,7 +130,8 @@
         "lastMethod": "Bu son yönteminiz: iki adımlı doğrulama kapanır ve yedek kodlarınız artık çalışmaz.",
         "backup": {
             "title": "Yedek kodlar",
-            "description": "Kalan: {left, number} / {total, number}.",
+            "left": "{total, number} kodun {left, number} tanesi kaldı · telefonunuz olmadan giriş için",
+            "few": "{left, plural, other {Yalnızca # kod kaldı}} ({total, number} kodun): yenilerini oluşturun",
             "newCodes": "Yeni kodlar",
             "newTitle": "Yeni yedek kodlar oluşturulsun mu?",
             "newDescription": "Kaydettiğiniz kodlar artık çalışmaz."
@@ -134,6 +145,8 @@
             "signOutOthersDescription": "Bu hesaba giriş yapmış diğer tüm tarayıcılar ve uygulamalar yeniden giriş yapmak zorunda kalacak.",
             "signedOut": "Çıkış yapıldı",
             "activeNow": "Şu an etkin",
+            "lastActive": "{ago} aktif",
+            "lastActiveOn": "Son etkinlik: {date}",
             "device": {
                 "browserOn": "{os} üzerinde {browser}",
                 "browser": "{browser}",

@@ -1,16 +1,22 @@
 {
     "language": {
         "field": "Limbă",
+        "coworkers": "Doar pentru dumneavoastră: coworkerii vorbesc limba spațiului de lucru.",
+        "appLanguage": "Limba aplicației",
         "automatic": "Automat",
         "automaticHint": "Urmează browserul: {language}.",
+        "chosen": "Aleasă de dumneavoastră, pe toate dispozitivele.",
         "failed": "Limba nu a putut fi schimbată. Încercați din nou."
     },
     "display": {
+        "title": "Afișare",
+        "thisDevice": "Doar pe acest dispozitiv, aplicat imediat.",
         "theme": "Temă",
         "font": "Font",
         "fontDefault": "Implicit",
         "fontSystem": "Sistem",
         "fontSerif": "Serif",
+        "themeHint": "Luminos, întunecat sau ca sistemul.",
         "chatTextSize": "Dimensiunea textului din chat",
         "chatTextSizeHint": "Doar mesajele din chat își schimbă dimensiunea.",
         "small": "Mic",
@@ -21,8 +27,10 @@
         "enterKeyNewLine": "Rând nou",
         "enterKeySendHint": "Shift + Enter pentru un rând nou",
         "enterKeyNewLineHint": "{mod} + Enter trimite",
+        "linksHint": "Unde se deschide un link postat într-un chat.",
+        "animations": "Animații",
         "reduceMotion": "Reduceți animațiile",
-        "reduceMotionHint": "Doar pe acest dispozitiv",
+        "reduceMotionHint": "Ferestrele și listele apar fără mișcare.",
         "reduceMotionSystem": "Sistemul dumneavoastră reduce deja animațiile",
         "holidayTheme": "Temă de sărbători",
         "holidayThemeHint": "Căciuli de Moș Crăciun și zăpadă, până pe 6 ianuarie"
@@ -93,8 +101,10 @@
     },
     "security": {
         "twoStep": "Verificare în doi pași",
-        "hint": "Încă un pas după conectare.",
         "on": "Activată",
+        "off": "Dezactivată",
+        "onHint": "Conectarea cere și un cod sau o cheie.",
+        "offHint": "Conectarea se face într-un singur pas. Adăugați o metodă pentru a vă proteja contul.",
         "remove": "Eliminați",
         "app": {
             "title": "Aplicație de autentificare",
@@ -120,7 +130,8 @@
         "lastMethod": "Aceasta este ultima dumneavoastră metodă: verificarea în doi pași se dezactivează, iar codurile de rezervă nu mai funcționează.",
         "backup": {
             "title": "Coduri de rezervă",
-            "description": "Au rămas {left, number} din {total, number}.",
+            "left": "{left, number} din {total, number} rămase · pentru a intra fără telefon",
+            "few": "{left, plural, one {Doar # cod} few {Doar # coduri} other {Doar # de coduri}} din {total, number}: generați altele noi",
             "newCodes": "Coduri noi",
             "newTitle": "Generați coduri de rezervă noi?",
             "newDescription": "Codurile salvate nu vor mai funcționa."
@@ -134,6 +145,8 @@
             "signOutOthersDescription": "Toate celelalte browsere și aplicații conectate la acest cont vor trebui să se conecteze din nou.",
             "signedOut": "Deconectat",
             "activeNow": "Activ acum",
+            "lastActive": "Activ {ago}",
+            "lastActiveOn": "Ultima activitate pe {date}",
             "device": {
                 "browserOn": "{browser} pe {os}",
                 "browser": "{browser}",

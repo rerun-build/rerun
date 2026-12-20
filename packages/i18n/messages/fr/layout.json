@@ -390,7 +390,6 @@
         "dangerZone": "Zone de danger",
         "sections": {
             "signIn": "Connexion",
-            "display": "Affichage",
             "desktop": "App de bureau",
             "photo": "Photo et nom"
         }

@@ -390,7 +390,6 @@
         "dangerZone": "危险区域",
         "sections": {
             "signIn": "登录方式",
-            "display": "显示",
             "desktop": "桌面应用",
             "photo": "照片和姓名"
         }

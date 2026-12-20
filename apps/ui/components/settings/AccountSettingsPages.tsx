@@ -22,7 +22,7 @@ import { ProfilePanel } from '@/components/account/ProfilePanel'
 import { SignInMethodsPanel } from '@/components/account/SignInMethodsPanel'
 import { useLanguageChoice } from '@/components/account/useLanguageChoice'
 import { EmailCodeForm } from '@/components/auth/EmailCodeForm'
-import { AccountEmails } from '@/components/notifications/settings/NotificationChannels'
+import { AccountEmails, CoworkerAlertsLink } from '@/components/notifications/settings/NotificationChannels'
 import { useBrand } from '@/components/brand/BrandProvider'
 import { SettingsPageSection } from '@/components/settings/SettingsPageFrame'
 import { useSettingsSubPage } from '@/components/settings/settings-sub-page'
@@ -328,10 +328,10 @@ export function AccountPreferencesPage() {
     return (
         <>
             <SettingsPageSection>
-                <Language />
-            </SettingsPageSection>
-            <SettingsPageSection title={t('sections.display')}>
-                <DisplayPanel />
+                <div className="flex flex-col gap-5 px-4 py-5">
+                    <Language />
+                    <DisplayPanel />
+                </div>
             </SettingsPageSection>
             {showDesktop && (
                 <SettingsPageSection title={t('sections.desktop')}>
@@ -342,12 +342,16 @@ export function AccountPreferencesPage() {
     )
 }
 
-// The emails of the account itself (billing, Rerun's news): the same in every workspace.
+// The emails of the account itself (billing, Rerun's news): the same in every workspace. The coworkers'
+// alerts are looked for here too, so a row points to where each workspace sets them.
 export function AccountEmailsPage() {
     const { prefs, update } = useNotificationPrefs()
+    const { session } = useSession()
+    const openSettings = useSettingsStore(state => state.openSettings)
     return (
-        <div className="px-4 py-5">
-            <AccountEmails categories={prefs.categories} onChange={(category, value) => update({ categories: { [category]: value } })} />
+        <div className="flex flex-col gap-5 px-4 py-5">
+            <AccountEmails email={realEmail(session?.user.email)} categories={prefs.categories} onChange={(category, value) => update({ categories: { [category]: value } })} />
+            <CoworkerAlertsLink onOpen={() => openSettings('coworker_notifications')} />
         </div>
     )
 }

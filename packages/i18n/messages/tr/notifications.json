@@ -141,14 +141,23 @@
             "silentReason": "Yukarıda “Hiçbir şey” seçtiniz"
         },
         "accountEmails": {
-            "title": "Hesap e-postaları",
+            "title": "{brand} e-postaları",
+            "sentTo": "{email} adresine, tüm çalışma alanlarında aynı.",
+            "sameEverywhere": "Tüm çalışma alanlarınızda aynıdır.",
             "billing": {
                 "label": "Deneme ve faturalandırma",
-                "description": "Deneme hatırlatmaları, fatura bildirimleri ve bir yapay zeka hesabı ya da kredileriniz coworker'larınızı durdurduğunda uyarılar."
+                "description": "Deneme sonu, faturalar ve krediler ya da bir AI hesabı bir coworker'ı durdurduğunda.",
+                "off": "Kapalı: bir coworker kredi yetersizliğinden durduğunda artık haber almayacaksınız."
             },
             "product": {
                 "label": "Ürün güncellemeleri",
-                "description": "Yeni özellikler, ipuçları ve ara sıra ürün haberleri."
+                "description": "Yeni özellikler ve arada bir birkaç ipucu."
+            },
+            "coworkerAlerts": {
+                "title": "Coworker'larınızın uyarıları",
+                "description": "Başarısız bir çalıştırma, bekleyen bir onay: çalışma alanı başına ayarlanır.",
+                "row": "Çalışma alanı bildirimleri",
+                "rowHint": "Çalışma alanının ayarlarında"
             }
         },
         "saveFailed": "Bildirim ayarlarınız kaydedilemedi",

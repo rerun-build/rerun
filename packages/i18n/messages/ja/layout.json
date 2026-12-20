@@ -390,7 +390,6 @@
         "dangerZone": "危険な操作",
         "sections": {
             "signIn": "サインイン",
-            "display": "表示",
             "desktop": "デスクトップアプリ",
             "photo": "写真と名前"
         }

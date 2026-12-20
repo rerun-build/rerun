@@ -35,20 +35,28 @@
         "overview.card.topLabel": "Under 'Top N %' on the shareable card: the workspace is among the top N percent of Rerun workspaces by runs.",
         "overview.share.postText": "Text of a post on X, written in the first person, followed by the person's link.",
         "overview.share.fileName": "File name of the downloaded picture: lowercase, hyphens, no spaces, keep .png.",
-        "overview.referrals.count": "The count of friends who signed up with the person's referral link."
+        "overview.referrals.count": "The count of friends who signed up with the person's referral link.",
+        "security.sessions.lastActive": "Under a device signed in to the account. {ago} is a relative time like \"8 hours ago\".",
+        "security.backup.few": "Shown in warning colour once 3 or fewer backup codes are left."
     },
     "language": {
         "field": "Language",
+        "coworkers": "Just for you: your coworkers speak the workspace's language.",
+        "appLanguage": "App language",
         "automatic": "Automatic",
         "automaticHint": "Follows your browser: {language}.",
+        "chosen": "Chosen by you, on all your devices.",
         "failed": "Could not change the language. Try again."
     },
     "display": {
+        "title": "Display",
+        "thisDevice": "Only on this device, applied at once.",
         "theme": "Theme",
         "font": "Font",
         "fontDefault": "Default",
         "fontSystem": "System",
         "fontSerif": "Serif",
+        "themeHint": "Light, dark, or like your system.",
         "chatTextSize": "Chat text size",
         "chatTextSizeHint": "Only the messages of the chat change size.",
         "small": "Small",
@@ -59,8 +67,10 @@
         "enterKeyNewLine": "New line",
         "enterKeySendHint": "Shift + Enter for a new line",
         "enterKeyNewLineHint": "{mod} + Enter sends",
+        "linksHint": "Where a link posted in a chat opens.",
+        "animations": "Animations",
         "reduceMotion": "Reduce motion",
-        "reduceMotionHint": "Only on this device",
+        "reduceMotionHint": "Windows and lists appear without movement.",
         "reduceMotionSystem": "Your system already reduces motion",
         "holidayTheme": "Holiday theme",
         "holidayThemeHint": "Santa hats and snow, until January 6"
@@ -131,8 +141,10 @@
     },
     "security": {
         "twoStep": "Two-step verification",
-        "hint": "One more step after you sign in.",
         "on": "On",
+        "off": "Off",
+        "onHint": "Signing in also asks for a code or a key.",
+        "offHint": "Signing in takes one step. Add a method to protect your account.",
         "remove": "Remove",
         "app": {
             "title": "Authenticator app",
@@ -158,7 +170,8 @@
         "lastMethod": "This is your last method: two-step verification turns off, and your backup codes stop working.",
         "backup": {
             "title": "Backup codes",
-            "description": "{left, number} of {total, number} left.",
+            "left": "{left, number} of {total, number} left · to sign in without your phone",
+            "few": "{left, plural, one {Only # code} other {Only # codes}} of {total, number} left: make new ones",
             "newCodes": "New codes",
             "newTitle": "Make new backup codes?",
             "newDescription": "The codes you saved stop working."
@@ -172,6 +185,8 @@
             "signOutOthersDescription": "Every other browser and app signed in to this account will have to sign in again.",
             "signedOut": "Signed out",
             "activeNow": "Active now",
+            "lastActive": "Active {ago}",
+            "lastActiveOn": "Last active {date}",
             "device": {
                 "browserOn": "{browser} on {os}",
                 "browser": "{browser}",

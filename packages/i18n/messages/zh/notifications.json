@@ -141,14 +141,23 @@
             "silentReason": "您在上方选择了“不通知”"
         },
         "accountEmails": {
-            "title": "账号邮件",
+            "title": "来自 {brand} 的邮件",
+            "sentTo": "发送至 {email}，在你的所有工作区中相同。",
+            "sameEverywhere": "在你的所有工作区中相同。",
             "billing": {
                 "label": "试用与计费",
-                "description": "试用提醒、计费通知，以及 AI 账户或积分导致同事停止时的提醒。"
+                "description": "试用结束、账单，以及积分或 AI 账户导致同事停止时。",
+                "off": "已关闭：同事因积分不足而停止时，你将不再收到通知。"
             },
             "product": {
                 "label": "产品更新",
-                "description": "新功能、使用技巧和不定期的产品资讯。"
+                "description": "新功能和一些小技巧，偶尔发送。"
+            },
+            "coworkerAlerts": {
+                "title": "同事的提醒",
+                "description": "运行失败、审批等待：按工作区设置。",
+                "row": "工作区通知",
+                "rowHint": "在工作区设置中"
             }
         },
         "saveFailed": "无法保存您的通知设置",

@@ -1,16 +1,22 @@
 {
     "language": {
         "field": "言語",
+        "coworkers": "あなただけの設定です。コワーカーはワークスペースの言語で話します。",
+        "appLanguage": "アプリの言語",
         "automatic": "自動",
         "automaticHint": "ブラウザの設定に従います：{language}",
+        "chosen": "あなたが選択、すべてのデバイスに適用。",
         "failed": "言語を変更できませんでした。もう一度お試しください。"
     },
     "display": {
+        "title": "表示",
+        "thisDevice": "このデバイスのみ、すぐに反映されます。",
         "theme": "テーマ",
         "font": "フォント",
         "fontDefault": "標準",
         "fontSystem": "システム",
         "fontSerif": "明朝",
+        "themeHint": "ライト、ダーク、またはシステムに合わせる。",
         "chatTextSize": "チャットの文字サイズ",
         "chatTextSizeHint": "チャットのメッセージだけサイズが変わります。",
         "small": "小",
@@ -21,8 +27,10 @@
         "enterKeyNewLine": "改行",
         "enterKeySendHint": "Shift + Enterで改行",
         "enterKeyNewLineHint": "{mod} + Enterで送信",
+        "linksHint": "チャットに投稿されたリンクを開く場所。",
+        "animations": "アニメーション",
         "reduceMotion": "動きを減らす",
-        "reduceMotionHint": "このデバイスのみ",
+        "reduceMotionHint": "ウィンドウやリストが動きなしで表示されます。",
         "reduceMotionSystem": "システムで動きを減らす設定がすでにオンになっています",
         "holidayTheme": "ホリデーテーマ",
         "holidayThemeHint": "サンタ帽と雪、1月6日まで"
@@ -93,8 +101,10 @@
     },
     "security": {
         "twoStep": "2段階認証",
-        "hint": "サインイン後にもう1つ確認を追加します。",
         "on": "オン",
+        "off": "オフ",
+        "onHint": "サインインのときにコードかキーも求められます。",
+        "offHint": "サインインは1ステップだけです。アカウントを守るために方法を追加しましょう。",
         "remove": "削除",
         "app": {
             "title": "認証アプリ",
@@ -120,7 +130,8 @@
         "lastMethod": "これが最後の方法です。削除すると2段階認証がオフになり、バックアップコードも使えなくなります。",
         "backup": {
             "title": "バックアップコード",
-            "description": "残り{left, number}/{total, number}件。",
+            "left": "残り {left, number}/{total, number} · スマートフォンなしでサインインするため",
+            "few": "{left, plural, other {残り # 個}}/{total, number}：新しいコードを作成してください",
             "newCodes": "新しいコード",
             "newTitle": "新しいバックアップコードを作成しますか？",
             "newDescription": "保存済みのコードは使えなくなります。"
@@ -134,6 +145,8 @@
             "signOutOthersDescription": "このアカウントにサインインしているほかのブラウザやアプリはすべて、再度サインインが必要になります。",
             "signedOut": "サインアウトしました",
             "activeNow": "現在アクティブ",
+            "lastActive": "{ago}にアクティブ",
+            "lastActiveOn": "最終アクティブ：{date}",
             "device": {
                 "browserOn": "{os}の{browser}",
                 "browser": "{browser}",

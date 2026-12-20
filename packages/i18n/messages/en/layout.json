@@ -451,7 +451,6 @@
         "dangerZone": "Danger zone",
         "sections": {
             "signIn": "Sign-in",
-            "display": "Display",
             "desktop": "Desktop app",
             "photo": "Photo and name"
         }

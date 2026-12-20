@@ -1,16 +1,22 @@
 {
     "language": {
         "field": "Idioma",
+        "coworkers": "Só para você: seus coworkers falam o idioma do workspace.",
+        "appLanguage": "Idioma do app",
         "automatic": "Automático",
         "automaticHint": "Segue seu navegador: {language}.",
+        "chosen": "Sua escolha, em todos os aparelhos.",
         "failed": "Não foi possível mudar o idioma. Tente de novo."
     },
     "display": {
+        "title": "Exibição",
+        "thisDevice": "Só neste dispositivo, aplicado na hora.",
         "theme": "Tema",
         "font": "Fonte",
         "fontDefault": "Padrão",
         "fontSystem": "Sistema",
         "fontSerif": "Serifa",
+        "themeHint": "Claro, escuro ou como o seu sistema.",
         "chatTextSize": "Tamanho do texto do chat",
         "chatTextSizeHint": "Só as mensagens do chat mudam de tamanho.",
         "small": "Pequeno",
@@ -21,8 +27,10 @@
         "enterKeyNewLine": "Nova linha",
         "enterKeySendHint": "Shift + Enter para nova linha",
         "enterKeyNewLineHint": "{mod} + Enter envia",
+        "linksHint": "Onde abre um link postado em um chat.",
+        "animations": "Animações",
         "reduceMotion": "Reduzir movimento",
-        "reduceMotionHint": "Somente neste dispositivo",
+        "reduceMotionHint": "Janelas e listas aparecem sem movimento.",
         "reduceMotionSystem": "Seu sistema já reduz o movimento",
         "holidayTheme": "Tema de festas",
         "holidayThemeHint": "Gorros de Papai Noel e neve, até 6 de janeiro"
@@ -93,8 +101,10 @@
     },
     "security": {
         "twoStep": "Verificação em duas etapas",
-        "hint": "Mais uma etapa depois de entrar.",
         "on": "Ativada",
+        "off": "Desativada",
+        "onHint": "Ao entrar, também é pedido um código ou uma chave.",
+        "offHint": "Entrar leva uma única etapa. Adicione um método para proteger sua conta.",
         "remove": "Remover",
         "app": {
             "title": "App autenticador",
@@ -120,7 +130,8 @@
         "lastMethod": "Este é seu último método: a verificação em duas etapas é desativada e seus códigos de backup param de funcionar.",
         "backup": {
             "title": "Códigos de backup",
-            "description": "Restam {left, number} de {total, number}.",
+            "left": "Restam {left, number} de {total, number} · para entrar sem o seu celular",
+            "few": "{left, plural, one {Resta só # código} other {Restam só # códigos}} de {total, number}: gere novos",
             "newCodes": "Novos códigos",
             "newTitle": "Gerar novos códigos de backup?",
             "newDescription": "Os códigos que você salvou param de funcionar."
@@ -134,6 +145,8 @@
             "signOutOthersDescription": "Todos os outros navegadores e apps conectados a esta conta vão precisar entrar de novo.",
             "signedOut": "Sessão encerrada",
             "activeNow": "Ativo agora",
+            "lastActive": "Ativo {ago}",
+            "lastActiveOn": "Última atividade em {date}",
             "device": {
                 "browserOn": "{browser} no {os}",
                 "browser": "{browser}",

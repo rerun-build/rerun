@@ -141,14 +141,23 @@
             "silentReason": "Bạn đã chọn “Không có gì” phía trên"
         },
         "accountEmails": {
-            "title": "Email tài khoản",
+            "title": "Email từ {brand}",
+            "sentTo": "Gửi tới {email}, giống nhau ở mọi workspace của bạn.",
+            "sameEverywhere": "Giống nhau ở mọi workspace của bạn.",
             "billing": {
                 "label": "Dùng thử và thanh toán",
-                "description": "Nhắc nhở dùng thử, thông báo thanh toán, và cảnh báo khi một tài khoản AI hoặc credit của bạn làm các coworker dừng lại."
+                "description": "Hết dùng thử, hóa đơn, và khi credit hoặc tài khoản AI làm một coworker dừng lại.",
+                "off": "Đã tắt: bạn sẽ không còn biết khi một coworker dừng vì hết credit."
             },
             "product": {
                 "label": "Cập nhật sản phẩm",
-                "description": "Tính năng mới, mẹo và thỉnh thoảng có tin về sản phẩm."
+                "description": "Tính năng mới và vài mẹo, thỉnh thoảng."
+            },
+            "coworkerAlerts": {
+                "title": "Cảnh báo từ coworker",
+                "description": "Lượt chạy thất bại, phê duyệt đang chờ: được đặt theo từng workspace.",
+                "row": "Thông báo của workspace",
+                "rowHint": "Trong cài đặt của workspace"
             }
         },
         "saveFailed": "Không thể lưu cài đặt thông báo của bạn",

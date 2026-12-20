@@ -141,14 +141,23 @@
             "silentReason": "Ați ales „Nimic” mai sus"
         },
         "accountEmails": {
-            "title": "E-mailuri despre cont",
+            "title": "E-mailuri de la {brand}",
+            "sentTo": "Trimise la {email}, aceleași în toate spațiile de lucru.",
+            "sameEverywhere": "Aceleași în toate spațiile de lucru.",
             "billing": {
                 "label": "Perioadă de probă și facturare",
-                "description": "Mementouri despre perioada de probă, notificări de facturare și alerte când un cont de AI sau creditele vă opresc coworkerii."
+                "description": "Sfârșitul perioadei de probă, facturi și când creditele sau un cont AI opresc un coworker.",
+                "off": "Dezactivat: nu veți mai afla când un coworker se oprește din lipsă de credite."
             },
             "product": {
                 "label": "Noutăți despre produs",
-                "description": "Funcții noi, sfaturi și, ocazional, noutăți despre produs."
+                "description": "Funcții noi și câteva sfaturi, din când în când."
+            },
+            "coworkerAlerts": {
+                "title": "Alertele coworkerilor",
+                "description": "O rulare eșuată, o aprobare în așteptare: se setează pentru fiecare spațiu de lucru.",
+                "row": "Notificările spațiului de lucru",
+                "rowHint": "În setările spațiului de lucru"
             }
         },
         "saveFailed": "Setările de notificare nu au putut fi salvate",

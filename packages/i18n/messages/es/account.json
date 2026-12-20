@@ -1,16 +1,22 @@
 {
     "language": {
         "field": "Idioma",
+        "coworkers": "Solo para ti: tus coworkers hablan el idioma del workspace.",
+        "appLanguage": "Idioma de la app",
         "automatic": "Automático",
         "automaticHint": "Sigue a tu navegador: {language}.",
+        "chosen": "Elegido por ti, en todos tus dispositivos.",
         "failed": "No se pudo cambiar el idioma. Inténtalo de nuevo."
     },
     "display": {
+        "title": "Pantalla",
+        "thisDevice": "Solo en este dispositivo, se aplica al instante.",
         "theme": "Tema",
         "font": "Fuente",
         "fontDefault": "Predeterminada",
         "fontSystem": "Sistema",
         "fontSerif": "Serif",
+        "themeHint": "Claro, oscuro o como tu sistema.",
         "chatTextSize": "Tamaño del texto del chat",
         "chatTextSizeHint": "Solo cambia el tamaño de los mensajes del chat.",
         "small": "Pequeño",
@@ -21,8 +27,10 @@
         "enterKeyNewLine": "Nueva línea",
         "enterKeySendHint": "Mayús + Intro para una nueva línea",
         "enterKeyNewLineHint": "{mod} + Intro envía",
+        "linksHint": "Dónde se abre un enlace publicado en un chat.",
+        "animations": "Animaciones",
         "reduceMotion": "Reducir movimiento",
-        "reduceMotionHint": "Solo en este dispositivo",
+        "reduceMotionHint": "Las ventanas y las listas aparecen sin movimiento.",
         "reduceMotionSystem": "Tu sistema ya reduce el movimiento",
         "holidayTheme": "Tema navideño",
         "holidayThemeHint": "Gorros de Papá Noel y nieve, hasta el 6 de enero"
@@ -93,8 +101,10 @@
     },
     "security": {
         "twoStep": "Verificación en dos pasos",
-        "hint": "Un paso más después de iniciar sesión.",
         "on": "Activada",
+        "off": "Desactivada",
+        "onHint": "Al entrar también se pide un código o una llave.",
+        "offHint": "Entrar lleva un solo paso. Añade un método para proteger tu cuenta.",
         "remove": "Quitar",
         "app": {
             "title": "App de autenticación",
@@ -120,7 +130,8 @@
         "lastMethod": "Es tu último método: la verificación en dos pasos se desactiva y tus códigos de respaldo dejan de funcionar.",
         "backup": {
             "title": "Códigos de respaldo",
-            "description": "Quedan {left, number} de {total, number}.",
+            "left": "Quedan {left, number} de {total, number} · para entrar sin tu teléfono",
+            "few": "{left, plural, one {Solo queda # código} other {Solo quedan # códigos}} de {total, number}: genera nuevos",
             "newCodes": "Nuevos códigos",
             "newTitle": "¿Generar nuevos códigos de respaldo?",
             "newDescription": "Los códigos que guardaste dejan de funcionar."
@@ -134,6 +145,8 @@
             "signOutOthersDescription": "Todos los demás navegadores y apps con sesión en esta cuenta tendrán que volver a iniciar sesión.",
             "signedOut": "Sesión cerrada",
             "activeNow": "Activa ahora",
+            "lastActive": "Activo {ago}",
+            "lastActiveOn": "Última actividad el {date}",
             "device": {
                 "browserOn": "{browser} en {os}",
                 "browser": "{browser}",

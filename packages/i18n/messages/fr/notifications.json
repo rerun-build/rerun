@@ -141,14 +141,23 @@
             "silentReason": "Vous avez choisi « Rien » plus haut"
         },
         "accountEmails": {
-            "title": "E-mails du compte",
+            "title": "E-mails de {brand}",
+            "sentTo": "Envoyés à {email}, les mêmes dans tous vos workspaces.",
+            "sameEverywhere": "Les mêmes dans tous vos workspaces.",
             "billing": {
                 "label": "Essai et facturation",
-                "description": "Rappels d'essai, avis de facturation, et alertes quand un compte IA ou vos crédits arrêtent vos coworkers."
+                "description": "Fin de l'essai, factures, et quand les crédits ou un compte IA arrêtent un coworker.",
+                "off": "Coupé : un coworker arrêté faute de crédits ne vous préviendra plus."
             },
             "product": {
                 "label": "Nouveautés produit",
-                "description": "Nouvelles fonctionnalités, conseils et actualités produit occasionnelles."
+                "description": "Nouveautés et quelques conseils, de temps en temps."
+            },
+            "coworkerAlerts": {
+                "title": "Alertes de vos coworkers",
+                "description": "Une exécution qui échoue, une validation qui attend : elles se règlent par workspace.",
+                "row": "Notifications du workspace",
+                "rowHint": "Dans les paramètres du workspace"
             }
         },
         "saveFailed": "Impossible d'enregistrer vos paramètres de notification",

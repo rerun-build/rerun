@@ -1,16 +1,22 @@
 {
     "language": {
         "field": "语言",
+        "coworkers": "仅对你生效：同事使用工作区的语言。",
+        "appLanguage": "应用语言",
         "automatic": "自动",
         "automaticHint": "跟随浏览器：{language}。",
+        "chosen": "由你选择，在你的所有设备上生效。",
         "failed": "无法更改语言，请重试。"
     },
     "display": {
+        "title": "显示",
+        "thisDevice": "仅在此设备上，立即生效。",
         "theme": "主题",
         "font": "字体",
         "fontDefault": "默认",
         "fontSystem": "系统",
         "fontSerif": "宋体",
+        "themeHint": "浅色、深色或跟随系统。",
         "chatTextSize": "聊天文字大小",
         "chatTextSizeHint": "只有聊天消息的文字大小会改变。",
         "small": "小",
@@ -21,8 +27,10 @@
         "enterKeyNewLine": "换行",
         "enterKeySendHint": "Shift + Enter 换行",
         "enterKeyNewLineHint": "{mod} + Enter 发送",
+        "linksHint": "聊天中发布的链接在哪里打开。",
+        "animations": "动画",
         "reduceMotion": "减弱动态效果",
-        "reduceMotionHint": "仅限此设备",
+        "reduceMotionHint": "窗口和列表出现时不带动画。",
         "reduceMotionSystem": "您的系统已开启减弱动态效果",
         "holidayTheme": "节日主题",
         "holidayThemeHint": "圣诞帽和雪花，持续到 1 月 6 日"
@@ -93,8 +101,10 @@
     },
     "security": {
         "twoStep": "两步验证",
-        "hint": "登录后再验证一步。",
         "on": "已开启",
+        "off": "未开启",
+        "onHint": "登录时还需要输入验证码或使用密钥。",
+        "offHint": "登录只需一步。添加一种方式来保护你的账户。",
         "remove": "移除",
         "app": {
             "title": "身份验证器应用",
@@ -120,7 +130,8 @@
         "lastMethod": "这是您最后一种验证方式：两步验证将关闭，您的备用码也将失效。",
         "backup": {
             "title": "备用码",
-            "description": "剩余 {left, number} 个，共 {total, number} 个。",
+            "left": "剩余 {left, number}/{total, number} 个 · 用于在没有手机时登录",
+            "few": "{left, plural, other {仅剩 # 个}}/{total, number}：请生成新的验证码",
             "newCodes": "生成新备用码",
             "newTitle": "生成新的备用码？",
             "newDescription": "您已保存的备用码将失效。"
@@ -134,6 +145,8 @@
             "signOutOthersDescription": "已登录此账号的其他浏览器和应用都需要重新登录。",
             "signedOut": "已退出登录",
             "activeNow": "当前活跃",
+            "lastActive": "{ago}活跃",
+            "lastActiveOn": "最后活跃于 {date}",
             "device": {
                 "browserOn": "{os} 上的 {browser}",
                 "browser": "{browser}",

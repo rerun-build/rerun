@@ -1,13 +1,12 @@
 'use client'
 
 import { ThemeToggle } from '@rerun/ui/theme'
-import { useClientValue } from '@rerun/ui/primitives'
+import { PanelList, PanelSection, useClientValue } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 
 import { LinkTargetField } from '@/components/desktop-shell/browser/LinkTargetField'
 import { HolidayThemeField } from '@/components/settings/HolidayThemeField'
 import { ReduceMotionField } from '@/components/settings/ReduceMotionField'
-import { PanelList } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { Segmented } from '@/components/ui/segmented'
 import { useModKeyLabel } from '@/hooks/useModKeyLabel'
@@ -18,6 +17,7 @@ import { setChatTextSize, useChatTextSize } from '@/lib/chat/chat-text-size'
 import { isDesktopShell } from '@/lib/desktop-shell/client'
 import { CHAT_TEXT_SIZES } from '@/lib/chat/chat-text-size-keys'
 import { ENTER_KEY_MODES, setEnterKey, useEnterKey } from '@/lib/chat/enter-key'
+import { CornerDownLeftIcon, ExternalLinkIcon, SunMoonIcon, TextSizeIcon, TypeIcon } from '@/lib/icons'
 
 const OPTION_LABEL = { small: 'small', default: 'default', large: 'large' } as const
 const ENTER_KEY_LABEL = { send: 'enterKeySend', newline: 'enterKeyNewLine' } as const
@@ -36,37 +36,44 @@ export function DisplayPanel() {
     // The desktop app keeps its own choice, under Desktop app.
     const desktop = useClientValue(isDesktopShell, false)
     return (
-        <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-4 py-5">
-            <PanelList>
-                <PanelRow title={t('theme')} actions={<ThemeToggle className="shrink-0 shadow-none" />} />
-                <PanelRow
-                    title={t('font')}
-                    actions={
-                        <Segmented
-                            variant="compact"
-                            label={t('font')}
-                            value={font}
-                            onChange={setAppFont}
-                            options={APP_FONTS.map(value => ({ value, label: t(FONT_LABEL[value]), content: <span className={FONT_PREVIEW[value]}>{t(FONT_LABEL[value])}</span> }))}
-                        />
-                    }
-                />
-                <PanelRow
-                    title={t('chatTextSize')}
-                    description={t('chatTextSizeHint')}
-                    actions={<Segmented variant="compact" label={t('chatTextSize')} value={size} onChange={setChatTextSize} options={CHAT_TEXT_SIZES.map(value => ({ value, label: t(OPTION_LABEL[value]) }))} />}
-                />
-                <PanelRow
-                    title={t('enterKey')}
-                    description={enterKey === 'newline' ? t('enterKeyNewLineHint', { mod }) : t('enterKeySendHint')}
-                    actions={<Segmented variant="compact" label={t('enterKey')} value={enterKey} onChange={setEnterKey} options={ENTER_KEY_MODES.map(value => ({ value, label: t(ENTER_KEY_LABEL[value]) }))} />}
-                />
-                {!desktop && <LinkTargetField value={linkTarget} onChange={setLinkTarget} />}
-            </PanelList>
-            <PanelList>
-                <ReduceMotionField />
-                <HolidayThemeField />
-            </PanelList>
-        </div>
+        <>
+            <PanelSection label={t('title')} description={t('thisDevice')}>
+                <PanelList>
+                    <PanelRow icon={SunMoonIcon} title={t('theme')} description={t('themeHint')} actions={<ThemeToggle className="shrink-0 shadow-none" />} />
+                    <PanelRow
+                        icon={TypeIcon}
+                        title={t('font')}
+                        actions={
+                            <Segmented
+                                variant="compact"
+                                label={t('font')}
+                                value={font}
+                                onChange={setAppFont}
+                                options={APP_FONTS.map(value => ({ value, label: t(FONT_LABEL[value]), content: <span className={FONT_PREVIEW[value]}>{t(FONT_LABEL[value])}</span> }))}
+                            />
+                        }
+                    />
+                    <PanelRow
+                        icon={TextSizeIcon}
+                        title={t('chatTextSize')}
+                        description={t('chatTextSizeHint')}
+                        actions={<Segmented variant="compact" label={t('chatTextSize')} value={size} onChange={setChatTextSize} options={CHAT_TEXT_SIZES.map(value => ({ value, label: t(OPTION_LABEL[value]) }))} />}
+                    />
+                    <PanelRow
+                        icon={CornerDownLeftIcon}
+                        title={t('enterKey')}
+                        description={enterKey === 'newline' ? t('enterKeyNewLineHint', { mod }) : t('enterKeySendHint')}
+                        actions={<Segmented variant="compact" label={t('enterKey')} value={enterKey} onChange={setEnterKey} options={ENTER_KEY_MODES.map(value => ({ value, label: t(ENTER_KEY_LABEL[value]) }))} />}
+                    />
+                    {!desktop && <LinkTargetField icon={ExternalLinkIcon} description={t('linksHint')} value={linkTarget} onChange={setLinkTarget} />}
+                </PanelList>
+            </PanelSection>
+            <PanelSection label={t('animations')}>
+                <PanelList>
+                    <ReduceMotionField />
+                    <HolidayThemeField />
+                </PanelList>
+            </PanelSection>
+        </>
     )
 }
