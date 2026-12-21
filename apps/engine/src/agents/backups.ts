@@ -73,13 +73,13 @@ export type AskedOut = 'limit' | 'signedOut'
 // What a run is served on: the pair it asked for, or a backup while that pair's subscription is out or
 // signed out. `askedOut` tells a subscription that came back from one still out with no backup free to
 // take over, or a signed-out account a run tries again (`retry`, see SIGNED_OUT_RETRY_MS).
-export async function servedRunModel(agent: Pick<LoadedAgent, 'config' | 'resolved'>, override?: ModelOverride, { retry = false } = {}): Promise<{ served: RunModel; asked: RunModel; askedOut: AskedOut | null }> {
+export async function servedRunModel(agent: Pick<LoadedAgent, 'config' | 'resolved'>, override?: ModelOverride, { retry = false, backups = true } = {}): Promise<{ served: RunModel; asked: RunModel; askedOut: AskedOut | null }> {
     const asked = await resolveRunModel(agent, override)
     const connectionId = asked.connection?.id
     if (!connectionId || connectionId === RERUN_CONNECTION_ID) return { served: asked, asked, askedOut: null }
     if (isCredentialRejected(connectionId) && retry && claimCredentialRetry(connectionId)) return { served: asked, asked, askedOut: 'signedOut' }
     const askedOut: AskedOut | null = isCredentialRejected(connectionId) ? 'signedOut' : isPlanLimitLatched(connectionId, Date.now(), asked.model) ? 'limit' : null
-    if (!askedOut) return { served: asked, asked, askedOut }
+    if (!askedOut || !backups) return { served: asked, asked, askedOut }
     const backup = await pickBackup(new Set([connectionId]), agent.config.backups, backupSearchAfter(askedOut, new Set(), asked))
     return { served: backup ?? asked, asked, askedOut }
 }

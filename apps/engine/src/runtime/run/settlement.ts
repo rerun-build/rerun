@@ -21,7 +21,7 @@ import { logger } from '../../lib/logger.js'
 import { canonicalHitlName, findPendingHitl, isHitlToolName, type PendingHitl } from '../../tools/builtin/hitl.js'
 import { clearBudgetLatch } from '../budget-latch.js'
 import { keepInRunSummary } from '../compaction/in-run.js'
-import { cachesBriefly, routineOf, type PartialResult, type RunTrigger, type SkillProposalNotice } from '../context.js'
+import { cachesBriefly, routineOf, runsWithoutBackups, type PartialResult, type RunTrigger, type SkillProposalNotice } from '../context.js'
 import { wakeCallerOnCallEnd } from '../call-end-wake.js'
 import { armIdleCompaction } from '../idle-compaction.js'
 import { COMPACTION_IDLE_MIN_TOKENS } from '../compaction/config.js'
@@ -198,7 +198,7 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
         }
         const reason = switchReasonOf(errorCode)
         const failedOn = { connection: state.connection, provider: state.provider, model: state.model }
-        const backup = reason && state.connection && !controller.signal.aborted ? await pickBackup(tried, baseAgent.config.backups, backupSearchAfter(reason, triedModels, failedOn)) : null
+        const backup = reason && state.connection && !controller.signal.aborted && !runsWithoutBackups(trigger) ? await pickBackup(tried, baseAgent.config.backups, backupSearchAfter(reason, triedModels, failedOn)) : null
         // A run that carries on ends without the error the hub reads a signed-out account from.
         if (backup && reason === 'signedOut') announceSignedOut(failedOn)
         if (backup && reason) return handOver(backup, { reason })

@@ -12,7 +12,7 @@ const { migrate } = await import('../../db/migrate.js')
 const { insertAgentIndex, listAgentIndex } = await import('../../db/repos/agents.js')
 const { createSession, getSession } = await import('../../db/repos/sessions.js')
 
-type TracedEvent = { event: string; agentId?: string; sessionId?: string | null; title?: string | null; source?: string | null; originAgentId?: string | null; trigger?: unknown }
+type TracedEvent = { event: string; agentId?: string; sessionId?: string | null; title?: string | null; source?: string | null; originAgentId?: string | null; trigger?: unknown; override?: unknown }
 const traced: TracedEvent[] = []
 
 vi.doMock('../../runtime/notify.js', () => ({
@@ -23,11 +23,30 @@ vi.doMock('../../runtime/notify.js', () => ({
 }))
 
 vi.doMock('../../runtime/headless-run.js', () => ({
-    startHeadlessRun: async (_callee: unknown, sessionId: string, _prompt: string, _override: unknown, trigger: unknown) => {
-        traced.push({ event: 'run.started', sessionId, trigger })
+    startHeadlessRun: async (_callee: unknown, sessionId: string, _prompt: string, override: unknown, trigger: unknown) => {
+        traced.push({ event: 'run.started', sessionId, trigger, override })
         return { runId: 'run-1', result: { finishReason: Promise.resolve('stop'), fullStream: (async function* () {})() } }
     },
 }))
+
+// What the box can run, by connection: the routine's resolution falls back on the coworker's own pair
+// for anything else, as `resolveAutomationModel` does. Two OpenRouter keys, the oldest without the model.
+const served: Record<string, string[]> = { 'grok-1': ['grok-4.7'], 'openrouter-old': [], 'openrouter-new': ['deepseek-v3'] }
+const plugged: Record<string, string[]> = { grok: ['grok-1'], openrouter: ['openrouter-old', 'openrouter-new'] }
+const providerOf = (connectionId: string) => Object.keys(plugged).find(provider => plugged[provider].includes(connectionId))
+vi.doMock('../../agents/availability.js', async () => {
+    const original = await vi.importActual<typeof import('../../agents/availability.js')>('../../agents/availability.js')
+    return {
+        ...original,
+        isUsable: (connection: { id: string } | null, model: string) => !!connection && !!served[connection.id]?.includes(model),
+        resolveAutomationModel: async (_agent: unknown, requested?: { connectionId?: string; model?: string }) =>
+            requested?.connectionId && requested.model && served[requested.connectionId]?.includes(requested.model) ? { connectionId: requested.connectionId, provider: providerOf(requested.connectionId), model: requested.model } : { connectionId: 'claude-1', provider: 'claude', model: 'claude-opus-5-5' },
+    }
+})
+vi.doMock('../../connections/resolve.js', async () => {
+    const original = await vi.importActual<typeof import('../../connections/resolve.js')>('../../connections/resolve.js')
+    return { ...original, connectionsOfProvider: async (provider: string) => (plugged[provider] ?? []).map(id => ({ id, config: { provider } })) }
+})
 
 const brand: { whiteLabel: boolean; chiefOfStaff?: boolean } = { whiteLabel: false }
 vi.doMock('../../brand/brand.js', async () => {
@@ -292,5 +311,59 @@ describe('call_agent progress part', () => {
         expect(answer).toContain('not found')
         expect(written.at(-1)).toMatchObject({ id: '8', data: { agentName: 'ghost', status: 'error' } })
         expect(written.at(-1)?.data.error).toContain('not found')
+    })
+})
+
+// RER-1513: a routine on Grok 4.7 has the coworkers it calls run on Grok 4.7 too, when it asks.
+describe('call_agent runs the coworker on the model the call asks for', () => {
+    const onGrok = async () => ({ agent: { id: 'agent-a', config: { name: 'Alice' }, resolved: { connection: { id: 'grok-1' }, provider: 'grok', model: 'grok-4.7' } }, provider: 'grok', sessionId: 'session-1', callTargets: await agents() }) as unknown as RunContext
+    const call = async (input: Record<string, unknown>) => {
+        traced.length = 0
+        const answer = (await runTool(callAgentTools(await onGrok()).call_agent, { agent: 'agent-c', message: 'sum up the week', wait: false, ...input }, {})) as string
+        const started = traced.find(e => e.event === 'run.started') as { override?: unknown; trigger: Record<string, unknown> } | undefined
+        return { answer, started }
+    }
+
+    it('runs on its own model and backups when the call names none', async () => {
+        const { started } = await call({})
+        expect(started?.override).toBeUndefined()
+        expect(started?.trigger).not.toHaveProperty('withoutBackups')
+    })
+
+    it('runs on the account of the provider that serves the model, not only its oldest', async () => {
+        const { started } = await call({ provider: 'openrouter', model: 'deepseek-v3' })
+        expect(started?.override).toMatchObject({ connectionId: 'openrouter-new', model: 'deepseek-v3' })
+    })
+
+    it('runs on the model asked, on the connection the caller runs on, with the effort asked', async () => {
+        const { started } = await call({ model: 'grok-4.7', effort: 'high' })
+        expect(started?.override).toEqual({ connectionId: 'grok-1', provider: 'grok', model: 'grok-4.7', effort: 'high' })
+    })
+
+    it('takes an effort alone on the coworker own model', async () => {
+        const { started } = await call({ effort: 'low' })
+        expect(started?.override).toEqual({ effort: 'low' })
+    })
+
+    it('refuses a model no connection serves, naming it, instead of running the coworker own', async () => {
+        const { answer, started } = await call({ model: 'grok-9' })
+        expect(answer).toContain('grok-9')
+        expect(answer).toContain('was not called')
+        expect(started).toBeUndefined()
+    })
+
+    it('refuses a provider nobody plugged in, and a provider without a model', async () => {
+        const unplugged = await call({ provider: 'openai', model: 'gpt-6' })
+        expect(unplugged.answer).toContain('was not called: no openai connection')
+        expect(unplugged.answer).not.toContain('leave provider and model out')
+        expect(unplugged.started).toBeUndefined()
+        const alone = await call({ provider: 'grok' })
+        expect(alone.answer).toContain('was not called: provider only goes with a model')
+        expect(alone.started).toBeUndefined()
+    })
+
+    it('tells the run to stay on its model when the call cuts the backups, and only then', async () => {
+        expect((await call({ model: 'grok-4.7', backups: false })).started?.trigger).toMatchObject({ withoutBackups: true })
+        expect((await call({ model: 'grok-4.7', backups: true })).started?.trigger).not.toHaveProperty('withoutBackups')
     })
 })

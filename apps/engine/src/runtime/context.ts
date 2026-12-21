@@ -21,7 +21,7 @@ export type CalledBy = { id: string; name: string; waiting: boolean; chain: stri
 // source, which the published apps know; only the run's `trigger_source` says `checkin`. `slug` and
 // `name` are those of the routine that asked for it, or the check-in's own.
 export type RunTrigger =
-    | { source: 'chat'; author?: MessageAuthor; userLanguage?: string; callableAgentIds?: string[]; permissions?: string[]; hubToken?: string; calledBy?: CalledBy; teamRequests?: boolean; privateSetup?: boolean; call?: VoiceCall; receivedAt?: number }
+    | { source: 'chat'; author?: MessageAuthor; userLanguage?: string; callableAgentIds?: string[]; permissions?: string[]; hubToken?: string; calledBy?: CalledBy; teamRequests?: boolean; privateSetup?: boolean; call?: VoiceCall; receivedAt?: number; withoutBackups?: true }
     // `inConversation`: the run carries on the conversation the routine was created from (RER-1186), the
     // thread of a routine or a check-in someone answered in included (RER-1368). `oneOff`: a one-off
     // reminder, no check, which writes whatever it finds.
@@ -49,6 +49,10 @@ export const runsUnattended = (trigger: RunTrigger): boolean => trigger.source =
 // a request for that team. A coworker another one called has nobody to send it, and an organization's
 // clients write to the organization.
 export const offersTeamRequests = (trigger: RunTrigger): boolean => trigger.source === 'chat' && trigger.teamRequests === true && trigger.calledBy === undefined && !boxBrand().whiteLabel
+
+// A call that asked for its model only fails where it would move along the backups, the Rerun credit of
+// the box included, and so do the delegates of that run. Only this run: the coworker's chats keep its chain.
+export const runsWithoutBackups = (trigger: RunTrigger): boolean => trigger.source === 'chat' && trigger.withoutBackups === true
 
 // A check-in only reads and suggests: its tools, its CLI sandbox and its end all follow from this.
 export const runsReadOnly = (trigger: RunTrigger): boolean => trigger.source === 'checkin'
@@ -101,6 +105,8 @@ export type RunContext = {
     // Called by another coworker through call_agent, nobody of the workspace behind it.
     called?: boolean
     calledBy?: CalledBy
+    // See `runsWithoutBackups`: its delegates start without backups too.
+    withoutBackups?: boolean
     // Woken because a task sent to this coworker failed: it is not called again from this run.
     callEndedFrom?: string
     // The chain of calls a run woken by a failed call carries on, for a run with no `calledBy`.

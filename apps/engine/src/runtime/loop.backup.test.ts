@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { vi } from 'vitest'
 import type { BackupConnections } from './__fixtures__/backup-agent.js'
+import type { RunTrigger } from './context.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-backup-'))
 
@@ -285,6 +286,50 @@ describe('a turn whose subscription runs out moves to a backup', () => {
         const run = await runAgent(await getAgent('nobackup'), session, 'draft the report', undefined, undefined, undefined, { source: 'chat' })
 
         expect(await run.settled).toMatchObject({ kind: 'error', errorCode: 'provider_usage_limit' })
+    })
+
+    // RER-1513: a call_agent that asked for its model without backups fails on it, the Rerun credit of the
+    // box included, while the coworker's own chats keep moving along its chain.
+    describe('a call that cuts the backups', () => {
+        const calledWithoutBackups: RunTrigger = { source: 'chat', calledBy: { id: 'caller', name: 'Caller', waiting: true, chain: ['caller'], reply: false }, withoutBackups: true }
+        const call = async (message: string, trigger: RunTrigger = calledWithoutBackups) => {
+            const session = (await createSession(id, message)).id
+            const run = await runAgent(await getAgent(id), session, message, undefined, undefined, undefined, trigger)
+            return { run, session, outcome: await run.settled }
+        }
+
+        beforeEach(() => writeBoxBackups({ backups: [{ connectionId: backup, model: 'claude-sonnet-4-8' }], rerunCreditLastResort: true }))
+
+        it('fails on the limit instead of moving to a backup, and a chat of the same coworker still moves', async () => {
+            answers.set(primary, 'limit')
+            const called = await call('draft the report')
+            expect(called.outcome).toMatchObject({ kind: 'error', errorCode: 'provider_usage_limit' })
+            expect(await chain(called.run)).toHaveLength(1)
+            expect(prompts.map(prompt => prompt.connectionId)).toEqual([primary])
+
+            clearPlanLimitLatch(primary)
+            const chat = await send('draft the report')
+            expect(chat.outcome.kind).toBe('done')
+            expect(prompts.map(prompt => prompt.connectionId)).toEqual([primary, primary, backup])
+        })
+
+        it('runs on its subscription even while it is out, and fails there, without a switch line', async () => {
+            armPlanLimitLatch(primary)
+            answers.set(primary, 'limit')
+            const called = await call('draft the report')
+            expect(called.run.providerSwitch).toBeUndefined()
+            expect(called.outcome).toMatchObject({ kind: 'error' })
+            expect(prompts.map(prompt => prompt.connectionId)).toEqual([primary])
+        })
+
+        it('keeps a delegate of that call on its model too', async () => {
+            answers.set(primary, 'limit')
+            const delegated = await call('draft the report', { source: 'chat', withoutBackups: true })
+            expect(delegated.outcome).toMatchObject({ kind: 'error', errorCode: 'provider_usage_limit' })
+            expect(prompts.map(prompt => prompt.connectionId)).toEqual([primary])
+            // A delegate has no caller awaiting it, so it waits for the plan as it already did.
+            await forgetLimitResume(id, delegated.session)
+        })
     })
 })
 

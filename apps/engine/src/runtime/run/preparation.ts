@@ -44,7 +44,7 @@ import { agentMcpServers } from '../../vault/runtime.js'
 import { compactIdleConversation, prepareRunHistory, summarizesFromCache } from '../compaction/compact.js'
 import { repairToolPairs, withToolResultsInToolMessages } from '../compaction/repair.js'
 import type { LastCall } from '../compaction/summary-from-cache.js'
-import { cachesBriefly, offersTeamRequests, routineInConversation, routineOf, runsUnattended, type PartialResult, type RunContext, type RunTrigger, type SkillProposalNotice } from '../context.js'
+import { cachesBriefly, offersTeamRequests, routineInConversation, routineOf, runsUnattended, runsWithoutBackups, type PartialResult, type RunContext, type RunTrigger, type SkillProposalNotice } from '../context.js'
 import { isSharedConversation } from '../message-authors.js'
 import { createScreenBudget } from '../screen-budget.js'
 import type { AttemptState } from './state.js'
@@ -95,11 +95,12 @@ async function unansweredRepeatId(agentId: string, sessionId: string, userText: 
 // A subscription already out, or signed out, sends the turn straight to a backup, and the conversation
 // says so once; a turn served again by the subscription it had left says it is back. An account signed
 // out outside a run (a refresh its provider refused) is first heard of here.
-async function servedOpening(state: AttemptState, { baseAgent, override, sessionId, onBackup }: AttemptSetup): Promise<RunModel> {
-    const { served, asked, askedOut } = await servedRunModel(baseAgent, override, { retry: true })
+async function servedOpening(state: AttemptState, { baseAgent, override, sessionId, trigger, onBackup }: AttemptSetup): Promise<RunModel> {
+    const backups = !runsWithoutBackups(trigger)
+    const { served, asked, askedOut } = await servedRunModel(baseAgent, override, { retry: true, backups })
     if (served !== asked) state.runOverride = onBackup(served)
     if (served !== asked && askedOut === 'signedOut') announceSignedOut(asked)
-    if (served !== asked || (await hasBackups(baseAgent.config.backups))) {
+    if (served !== asked || (backups && (await hasBackups(baseAgent.config.backups)))) {
         const last = await lastProviderSwitch(baseAgent.id, sessionId).catch(() => null)
         state.standingSwitch = last
         state.providerSwitch = switchOpeningTurn(asked, served, last, askedOut)
@@ -156,7 +157,7 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
     const permissions = person?.permissions ? new Set(person.permissions) : undefined
     // A call answers fast on the coworker's own model: at the lowest effort it takes, whatever its own.
     const effort = (trigger.source === 'chat' && trigger.call ? effortFor(provider, model, CALL_EFFORT) : null) ?? runEffort(baseAgent, state.runOverride, provider, model)
-    const ctx: RunContext = { agent, sessionId, logger, provider, model, effort, turnOrder: order, author, writer, abortSignal: attemptSignal, callTargets: [], callableAgentIds, permissions, privateSetup: trigger.source === 'chat' ? trigger.privateSetup : undefined, hostBreaker: new HostBreaker(), partialResults: setup.partialResults, skillProposals: setup.skillProposals, unattended: runsUnattended(trigger), inConversation: trigger.source === 'schedule' && trigger.inConversation === true, readOnly, routine: routineOf(trigger), noteNothingNew: routineInConversation(trigger) ? () => void (state.nothingNew = true) : undefined, called: trigger.source === 'chat' && trigger.calledBy !== undefined, calledBy: trigger.source === 'chat' ? trigger.calledBy : undefined, callEndedFrom: trigger.source === 'call_end' && trigger.failed ? trigger.coworker : undefined, callChain: trigger.source === 'call_end' ? trigger.chain : undefined, teamRequests: offersTeamRequests(trigger), screenBudget: createScreenBudget(provider) }
+    const ctx: RunContext = { agent, sessionId, logger, provider, model, effort, turnOrder: order, author, writer, abortSignal: attemptSignal, callTargets: [], callableAgentIds, permissions, privateSetup: trigger.source === 'chat' ? trigger.privateSetup : undefined, hostBreaker: new HostBreaker(), partialResults: setup.partialResults, skillProposals: setup.skillProposals, unattended: runsUnattended(trigger), inConversation: trigger.source === 'schedule' && trigger.inConversation === true, readOnly, routine: routineOf(trigger), noteNothingNew: routineInConversation(trigger) ? () => void (state.nothingNew = true) : undefined, called: trigger.source === 'chat' && trigger.calledBy !== undefined, calledBy: trigger.source === 'chat' ? trigger.calledBy : undefined, withoutBackups: runsWithoutBackups(trigger), callEndedFrom: trigger.source === 'call_end' && trigger.failed ? trigger.coworker : undefined, callChain: trigger.source === 'call_end' ? trigger.chain : undefined, teamRequests: offersTeamRequests(trigger), screenBudget: createScreenBudget(provider) }
 
     ctx.runId = runId
     const triggerSlug = 'slug' in trigger ? trigger.slug : null
