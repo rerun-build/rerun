@@ -1,4 +1,4 @@
-import { createContext, useContext, type ReactNode } from 'react'
+import { createContext, useContext, type ReactNode, type RefObject } from 'react'
 
 import type { ManageLock } from '@/auth/access'
 import type { AgentView } from '@rerun/contracts'
@@ -23,8 +23,10 @@ export type CoworkerProfile = {
     clearError: () => void
     openScreen: () => void
     openLook: () => void
-    // The page of one tab: the card's top above `children`.
-    page: (title: string, children: ReactNode) => ReactNode
+    // Which tab last scrolled the card, how far, and where its tabs sit, so a tab opened from another keeps the tabs in place.
+    tabScrollRef: RefObject<{ tab: string; offset: number; tabsY: number }>
+    // The page of one tab: the card's top and its tabs above `children`.
+    page: (children: ReactNode) => ReactNode
 }
 
 export const ProfileContext = createContext<CoworkerProfile | null>(null)

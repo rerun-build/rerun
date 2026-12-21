@@ -43,6 +43,7 @@ export function CoworkerProfileProvider({ agentId, nameParam, from, onBack, chil
     const permissions = useWorkspacePermissions()
     // A read of the coworker sent before its error was cleared would bring the card back.
     const clears = useRef(0)
+    const tabScrollRef = useRef({ tab: '', offset: 0, tabsY: 0 })
 
     useFocusEffect(
         useCallback(() => {
@@ -155,11 +156,8 @@ export function CoworkerProfileProvider({ agentId, nameParam, from, onBack, chil
             router.push({ pathname: '/desktop', params: { agent: agentId } })
         },
         openLook: () => router.push({ pathname: '/coworker/[id]/look', params: { id: agentId } }),
-        page: (title, content) => (
-            <ProfileScreen profile={profile} title={title}>
-                {content}
-            </ProfileScreen>
-        ),
+        tabScrollRef,
+        page: content => <ProfileScreen profile={profile}>{content}</ProfileScreen>,
     }
 
     return <ProfileContext.Provider value={profile}>{children}</ProfileContext.Provider>

@@ -1,6 +1,6 @@
 import { isPlanLimitedReason } from '@rerun/contracts'
-import type { ReactNode } from 'react'
-import { Pressable, ScrollView, View } from 'react-native'
+import { useCallback, useRef, type ReactNode } from 'react'
+import { Pressable, ScrollView, useWindowDimensions, View, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
@@ -18,18 +18,17 @@ import { webHost } from '@/config/environment'
 import { useAgentModels } from '@/data/useAgentModels'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing } from '@/theme/tokens'
-import { router } from 'expo-router'
+import { router, useFocusEffect, useNavigation, useRoute } from 'expo-router'
 
 import { CoworkerEmailLine } from '../CoworkerEmailLine'
 import { RenamableName } from '../CoworkerHero'
 import type { CoworkerProfile } from './profile-context'
+import { ProfileTabs } from './ProfileTabs'
 
 const DISC = 120
 const BUDDY = 100
 const PENCIL = 34
 const ACTION_HEIGHT = 64
-// The native tab bar floats over the bottom of the page: its last row scrolls clear of it.
-const TAB_BAR_CLEARANCE = 88
 
 type ProfileTranslator = ReturnType<typeof useTranslations<'mobileCoworker.profile'>>
 
@@ -132,19 +131,71 @@ function Actions({ profile }: { profile: CoworkerProfile }) {
 }
 
 // The page of one tab of a coworker's card: its face, its name and how it is doing, Chat and Call,
-// what went wrong, then the tab itself. The scroll view comes first, so a tap on the tab scrolls up.
-export function ProfileScreen({ profile, title, children }: { profile: CoworkerProfile; title: string; children: ReactNode }) {
+// what went wrong, the tabs, then the tab itself. A tab opened from another starts scrolled where the
+// last one was, up to its tabs, so they stay under the finger.
+export function ProfileScreen({ profile, children }: { profile: CoworkerProfile; children: ReactNode }) {
     const theme = useTheme()
     const insets = useSafeAreaInsets()
+    const { height } = useWindowDimensions()
     const pane = usePaneInsets()
     const topBar = usePaneInsets({ clearWindowControls: true })
+    const navigation = useNavigation()
+    const scroll = useRef<ScrollViewInstance>(null)
     const t = useTranslations('mobileCoworker.details')
     const tAccess = useTranslations('mobileCoworker.access')
     const { models } = useAgentModels(profile.agentId)
     const lastError = profile.switchedOff ? null : (profile.view?.lastError ?? null)
     const errorActions = useErrorCardActions(profile.agentId, models, 'profile')
+    const { tabScrollRef } = profile
+
+    const tab = useRoute().name
+    const paddingTop = insets.top + spacing.xs
+    const paddingBottom = insets.bottom + spacing.xl
+
+    // A tab mounted by the switch is not laid out yet when it scrolls, and iOS leaves it short of the
+    // target (14 pt): the target is applied again as its layout lands, until the finger takes over.
+    const settling = useRef(false)
+    const settle = useCallback(() => {
+        if (!settling.current) return
+        const shared = tabScrollRef.current
+        scroll.current?.scrollTo({ y: Math.min(shared.offset, shared.tabsY), animated: false })
+    }, [tabScrollRef])
+    const release = () => {
+        settling.current = false
+    }
+
+    // Back from a page pushed over this tab, the scroll view kept its place: only a tab switch moves it.
+    useFocusEffect(
+        useCallback(() => {
+            const shared = tabScrollRef.current
+            if (shared.tab === tab) return
+            shared.tab = tab
+            settling.current = true
+            settle()
+        }, [tabScrollRef, tab, settle])
+    )
+
+    // The throttled scroll events can miss where a fling comes to rest: its end is kept too.
+    const rememberOffset = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+        if (!navigation.isFocused() || settling.current) return
+        tabScrollRef.current.tab = tab
+        tabScrollRef.current.offset = event.nativeEvent.contentOffset.y
+    }
+
     return (
-        <ScrollView style={{ backgroundColor: theme.background }} contentContainerStyle={{ paddingTop: insets.top + spacing.xs, paddingBottom: insets.bottom + TAB_BAR_CLEARANCE, paddingLeft: spacing.lg + pane.left, paddingRight: spacing.lg + pane.right, gap: spacing.xl }}>
+        <ScrollView
+            ref={scroll}
+            style={{ backgroundColor: theme.background }}
+            scrollEventThrottle={32}
+            onLayout={settle}
+            onContentSizeChange={settle}
+            onScrollBeginDrag={release}
+            onScrollToTop={release}
+            onScroll={rememberOffset}
+            onScrollEndDrag={rememberOffset}
+            onMomentumScrollEnd={rememberOffset}
+            contentContainerStyle={{ paddingTop, paddingBottom, paddingLeft: spacing.lg + pane.left, paddingRight: spacing.lg + pane.right, gap: spacing.xl }}
+        >
             <View style={{ flexDirection: 'row', marginLeft: topBar.left - pane.left, marginRight: topBar.right - pane.right }}>
                 <GlassButton symbol="chevron-left" label={t('back')} onPress={profile.back} />
             </View>
@@ -165,10 +216,15 @@ export function ProfileScreen({ profile, title, children }: { profile: CoworkerP
                     onClear={profile.clearError}
                 />
             ) : null}
-            <View style={{ gap: spacing.md }}>
-                <AppText variant="title" accessibilityRole="header" style={{ paddingHorizontal: spacing.xs }}>
-                    {title}
-                </AppText>
+            {/* At least a screen under the tabs, so a short tab can still scroll them up where the last one left them. */}
+            <View
+                style={{ minHeight: height - paddingTop - paddingBottom, gap: spacing.xl }}
+                onLayout={event => {
+                    tabScrollRef.current.tabsY = event.nativeEvent.layout.y - paddingTop
+                    settle()
+                }}
+            >
+                <ProfileTabs />
                 {children}
             </View>
         </ScrollView>

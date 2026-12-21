@@ -11,10 +11,10 @@ import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 
 // A page of a coworker, full screen under the status bar. In a tab of the coworker's card, the card's
-// top comes above it and its title is the tab's.
+// top and its tabs come above it, which name the page.
 export function CoworkerPage({ title, onBack, children }: { title: string; onBack: () => void; children: ReactNode }) {
     const profile = useCoworkerProfile()
-    if (profile) return profile.page(title, <View style={{ gap: spacing.xl }}>{children}</View>)
+    if (profile) return profile.page(<View style={{ gap: spacing.xl }}>{children}</View>)
     return <PushedPage title={title} onBack={onBack}>{children}</PushedPage>
 }
 
