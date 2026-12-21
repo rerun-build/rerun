@@ -1,5 +1,6 @@
 import { z } from 'zod'
 
+import { paidAppSlugSchema } from './paid-app.js'
 import { authMethodSummarySchema } from './service.js'
 import { VAULT_ITEM_ID_RE, vaultItemKindSchema } from './vault.js'
 
@@ -63,6 +64,9 @@ export const vaultCatalogAppSchema = z.object({
     multiInstance: z.boolean(),
     thirdParty: z.boolean(),
     authMethods: z.array(authMethodSummarySchema),
+    // A paid app (LinkedIn Pro, WhatsApp Pro, Slack Pro), connected on its own screen rather than with
+    // the methods above. Only the builds that connect paid apps get one in the catalog.
+    paidApp: paidAppSlugSchema.optional(),
 })
 export type VaultCatalogAppView = z.infer<typeof vaultCatalogAppSchema>
 
@@ -78,6 +82,25 @@ export const configureVaultEntryInputSchema = z.object({
     values: z.record(z.string(), z.string()),
     authMethodId: z.string().optional(),
 })
+
+// A server of one's own, outside the catalog: its address, and the headers that carry its key, kept in
+// the entry's secrets. One without a key of its own is offered the browser sign-in.
+export const addVaultMcpInputSchema = z.object({
+    name: z.string().trim().min(1).max(80),
+    url: z.string().trim().max(2000).regex(/^https?:\/\//i),
+    headers: z.array(z.object({ name: z.string().trim().min(1).max(100), value: z.string().min(1).max(4000) })).max(10).optional(),
+    agentIds: z.array(z.string()).optional(),
+})
+export type AddVaultMcpInputView = z.infer<typeof addVaultMcpInputSchema>
+
+// A key of a service outside the catalog: one variable the coworkers read in their shell.
+export const addVaultSecretInputSchema = z.object({
+    name: z.string().trim().min(1).max(80),
+    key: z.string().trim().min(1).max(120).regex(/^[A-Za-z_][A-Za-z0-9_]*$/),
+    value: z.string().min(1).max(10_000),
+    agentIds: z.array(z.string()).optional(),
+})
+export type AddVaultSecretInputView = z.infer<typeof addVaultSecretInputSchema>
 
 // What adding (or keying) an app left: ready, a form still to fill, or a sign-in to run.
 export const vaultAddResultSchema = z.object({

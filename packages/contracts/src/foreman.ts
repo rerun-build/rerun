@@ -176,7 +176,9 @@ export const foremanIndustryRequestSchema = z.object({ input: z.string().trim().
 export const foremanIndustryResultSchema = z.object({ industry: templateCategorySchema.nullable() })
 
 // POST /api/v1/onboarding/trial: false when the workspace cannot start one from the app (a trial already spent).
-export const foremanTrialResultSchema = z.object({ entitled: z.boolean() })
+// `purchaseRequired`: the stores sell the plan to this build, which opens its paywall instead of a
+// trial: absent for an older build, which reads `entitled: false` as a workspace the web takes further.
+export const foremanTrialResultSchema = z.object({ entitled: z.boolean(), purchaseRequired: z.boolean().optional() })
 export type ForemanTrialResult = z.infer<typeof foremanTrialResultSchema>
 
 // GET /api/v1/foreman/files: whether the engine's foreman takes files in its own workspace. A box

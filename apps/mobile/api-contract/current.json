@@ -3176,6 +3176,217 @@
                 "x-mobile-api": "renameAgent"
             }
         },
+        "/api/v1/agents/{id}/apps/{app}": {
+            "post": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "app",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "authorizeUrl": {
+                                            "type": "string"
+                                        },
+                                        "connectionId": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "connectionId",
+                                        "authorizeUrl"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        },
+                                        "reason": {
+                                            "enum": [
+                                                "needs_slot",
+                                                "not_entitled",
+                                                "paused",
+                                                "too_many_attempts",
+                                                "refused",
+                                                "trial_used",
+                                                "duplicate",
+                                                "unknown"
+                                            ],
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "addCoworkerToSlack"
+            }
+        },
+        "/api/v1/agents/{id}/apps/{app}/connections/{connectionId}": {
+            "delete": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "app",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "connectionId",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "takeBackPaidAppAccount"
+            },
+            "put": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "app",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "connectionId",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        },
+                                        "reason": {
+                                            "enum": [
+                                                "needs_slot",
+                                                "not_entitled",
+                                                "paused",
+                                                "too_many_attempts",
+                                                "refused",
+                                                "trial_used",
+                                                "duplicate",
+                                                "unknown"
+                                            ],
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "lendPaidAppAccount"
+            }
+        },
         "/api/v1/agents/{id}/clear-error": {
             "post": {
                 "parameters": [
@@ -9605,6 +9816,1828 @@
                 "x-mobile-api": "getAiConnectionUsage"
             }
         },
+        "/api/v1/apps/{app}": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "app",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "allowance": {
+                                            "enum": [
+                                                "free_slot",
+                                                "workspace_trial_slot",
+                                                "subscriber_trial",
+                                                "buy_slot"
+                                            ],
+                                            "type": "string"
+                                        },
+                                        "app": {
+                                            "enum": [
+                                                "linkedin",
+                                                "whatsapp",
+                                                "slack"
+                                            ],
+                                            "type": "string"
+                                        },
+                                        "canConnect": {
+                                            "type": "boolean"
+                                        },
+                                        "connections": {
+                                            "items": {
+                                                "properties": {
+                                                    "agents": {
+                                                        "items": {
+                                                            "properties": {
+                                                                "id": {
+                                                                    "type": "string"
+                                                                },
+                                                                "name": {
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "id",
+                                                                "name"
+                                                            ],
+                                                            "type": "object"
+                                                        },
+                                                        "type": "array"
+                                                    },
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "label": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "status": {
+                                                        "enum": [
+                                                            "connecting",
+                                                            "connected",
+                                                            "needs_reconnect",
+                                                            "paused"
+                                                        ],
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "label",
+                                                    "status",
+                                                    "agents"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "managed": {
+                                            "type": "boolean"
+                                        },
+                                        "name": {
+                                            "type": "string"
+                                        },
+                                        "paused": {
+                                            "type": "boolean"
+                                        },
+                                        "slack": {
+                                            "nullable": true,
+                                            "properties": {
+                                                "teamName": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "tokenReady": {
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "required": [
+                                                "teamName",
+                                                "tokenReady"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "subscribed": {
+                                            "type": "boolean"
+                                        },
+                                        "trialEndsAt": {
+                                            "nullable": true,
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "app",
+                                        "name",
+                                        "subscribed",
+                                        "managed",
+                                        "paused",
+                                        "allowance",
+                                        "trialEndsAt",
+                                        "canConnect",
+                                        "connections",
+                                        "slack"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        },
+                                        "reason": {
+                                            "enum": [
+                                                "needs_slot",
+                                                "not_entitled",
+                                                "paused",
+                                                "too_many_attempts",
+                                                "refused",
+                                                "trial_used",
+                                                "duplicate",
+                                                "unknown"
+                                            ],
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "getPaidApp"
+            }
+        },
+        "/api/v1/apps/{app}/connections": {
+            "post": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "app",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "anyOf": [
+                                    {
+                                        "anyOf": [
+                                            {
+                                                "properties": {
+                                                    "connectionId": {
+                                                        "format": "uuid",
+                                                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                                                        "type": "string"
+                                                    },
+                                                    "country": {
+                                                        "pattern": "^[A-Z]{2}$",
+                                                        "type": "string"
+                                                    },
+                                                    "email": {
+                                                        "format": "email",
+                                                        "maxLength": 320,
+                                                        "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                                                        "type": "string"
+                                                    },
+                                                    "password": {
+                                                        "maxLength": 500,
+                                                        "minLength": 1,
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "country",
+                                                    "email",
+                                                    "password"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            {
+                                                "properties": {
+                                                    "connectionId": {
+                                                        "format": "uuid",
+                                                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                                                        "type": "string"
+                                                    },
+                                                    "country": {
+                                                        "pattern": "^[A-Z]{2}$",
+                                                        "type": "string"
+                                                    },
+                                                    "loginToken": {
+                                                        "maxLength": 4000,
+                                                        "minLength": 10,
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "country",
+                                                    "loginToken"
+                                                ],
+                                                "type": "object"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "properties": {
+                                            "connectionId": {
+                                                "format": "uuid",
+                                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                                                "type": "string"
+                                            },
+                                            "pairingCode": {
+                                                "type": "boolean"
+                                            },
+                                            "phoneNumber": {
+                                                "pattern": "^\\+[1-9]\\d{6,14}$",
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "phoneNumber",
+                                            "pairingCode"
+                                        ],
+                                        "type": "object"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "oneOf": [
+                                        {
+                                            "properties": {
+                                                "connectionId": {
+                                                    "type": "string"
+                                                },
+                                                "label": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "status": {
+                                                    "enum": [
+                                                        "connected"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "trialEndsAt": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "status",
+                                                "connectionId",
+                                                "label",
+                                                "trialEndsAt"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        {
+                                            "properties": {
+                                                "checkpointType": {
+                                                    "type": "string"
+                                                },
+                                                "connectionId": {
+                                                    "type": "string"
+                                                },
+                                                "link": {
+                                                    "nullable": true,
+                                                    "properties": {
+                                                        "expiresInSeconds": {
+                                                            "nullable": true,
+                                                            "type": "number"
+                                                        },
+                                                        "pairingCode": {
+                                                            "nullable": true,
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "pairingCode",
+                                                        "expiresInSeconds"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "sentTo": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "status": {
+                                                    "enum": [
+                                                        "checkpoint"
+                                                    ],
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "status",
+                                                "connectionId",
+                                                "checkpointType",
+                                                "sentTo",
+                                                "link"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        },
+                                        "reason": {
+                                            "enum": [
+                                                "needs_slot",
+                                                "not_entitled",
+                                                "paused",
+                                                "too_many_attempts",
+                                                "refused",
+                                                "trial_used",
+                                                "duplicate",
+                                                "unknown"
+                                            ],
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "connectPaidAppAccount"
+            }
+        },
+        "/api/v1/apps/{app}/connections/{id}": {
+            "delete": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "app",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        },
+                                        "reason": {
+                                            "enum": [
+                                                "needs_slot",
+                                                "not_entitled",
+                                                "paused",
+                                                "too_many_attempts",
+                                                "refused",
+                                                "trial_used",
+                                                "duplicate",
+                                                "unknown"
+                                            ],
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "disconnectPaidAppAccount"
+            }
+        },
+        "/api/v1/apps/{app}/connections/{id}/checkpoint": {
+            "delete": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "app",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "cancelPaidAppSignIn"
+            },
+            "post": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "app",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "code": {
+                                        "maxLength": 20,
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "oneOf": [
+                                        {
+                                            "properties": {
+                                                "connectionId": {
+                                                    "type": "string"
+                                                },
+                                                "label": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "status": {
+                                                    "enum": [
+                                                        "connected"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "trialEndsAt": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "status",
+                                                "connectionId",
+                                                "label",
+                                                "trialEndsAt"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        {
+                                            "properties": {
+                                                "checkpointType": {
+                                                    "type": "string"
+                                                },
+                                                "connectionId": {
+                                                    "type": "string"
+                                                },
+                                                "link": {
+                                                    "nullable": true,
+                                                    "properties": {
+                                                        "expiresInSeconds": {
+                                                            "nullable": true,
+                                                            "type": "number"
+                                                        },
+                                                        "pairingCode": {
+                                                            "nullable": true,
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "pairingCode",
+                                                        "expiresInSeconds"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "sentTo": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "status": {
+                                                    "enum": [
+                                                        "checkpoint"
+                                                    ],
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "status",
+                                                "connectionId",
+                                                "checkpointType",
+                                                "sentTo",
+                                                "link"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        },
+                                        "reason": {
+                                            "enum": [
+                                                "needs_slot",
+                                                "not_entitled",
+                                                "paused",
+                                                "too_many_attempts",
+                                                "refused",
+                                                "trial_used",
+                                                "duplicate",
+                                                "unknown"
+                                            ],
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "checkPaidAppSignIn"
+            }
+        },
+        "/api/v1/apps/{app}/connections/{id}/code": {
+            "post": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "app",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "link": {
+                                            "nullable": true,
+                                            "properties": {
+                                                "expiresInSeconds": {
+                                                    "nullable": true,
+                                                    "type": "number"
+                                                },
+                                                "pairingCode": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "pairingCode",
+                                                "expiresInSeconds"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "link"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        },
+                                        "reason": {
+                                            "enum": [
+                                                "needs_slot",
+                                                "not_entitled",
+                                                "paused",
+                                                "too_many_attempts",
+                                                "refused",
+                                                "trial_used",
+                                                "duplicate",
+                                                "unknown"
+                                            ],
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "resendPaidAppCode"
+            }
+        },
+        "/api/v1/apps/{app}/connections/{id}/routing": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "app",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "connectionId": {
+                                            "type": "string"
+                                        },
+                                        "coworkers": {
+                                            "items": {
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "label": {
+                                            "nullable": true,
+                                            "type": "string"
+                                        },
+                                        "senders": {
+                                            "items": {
+                                                "properties": {
+                                                    "agentId": {
+                                                        "type": "string"
+                                                    },
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "number": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name",
+                                                    "number",
+                                                    "agentId"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "unlisted": {
+                                            "oneOf": [
+                                                {
+                                                    "properties": {
+                                                        "kind": {
+                                                            "enum": [
+                                                                "everyone"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "properties": {
+                                                        "kind": {
+                                                            "enum": [
+                                                                "nobody"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "properties": {
+                                                        "agentId": {
+                                                            "type": "string"
+                                                        },
+                                                        "kind": {
+                                                            "enum": [
+                                                                "agent"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind",
+                                                        "agentId"
+                                                    ],
+                                                    "type": "object"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "connectionId",
+                                        "label",
+                                        "senders",
+                                        "unlisted",
+                                        "coworkers"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "getWhatsappRouting"
+            },
+            "put": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "app",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "kind": {
+                                                "enum": [
+                                                    "everyone"
+                                                ],
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "kind"
+                                        ],
+                                        "type": "object"
+                                    },
+                                    {
+                                        "properties": {
+                                            "kind": {
+                                                "enum": [
+                                                    "nobody"
+                                                ],
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "kind"
+                                        ],
+                                        "type": "object"
+                                    },
+                                    {
+                                        "properties": {
+                                            "agentId": {
+                                                "format": "uuid",
+                                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                                                "type": "string"
+                                            },
+                                            "kind": {
+                                                "enum": [
+                                                    "agent"
+                                                ],
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "kind",
+                                            "agentId"
+                                        ],
+                                        "type": "object"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "connectionId": {
+                                            "type": "string"
+                                        },
+                                        "coworkers": {
+                                            "items": {
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "label": {
+                                            "nullable": true,
+                                            "type": "string"
+                                        },
+                                        "senders": {
+                                            "items": {
+                                                "properties": {
+                                                    "agentId": {
+                                                        "type": "string"
+                                                    },
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "number": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name",
+                                                    "number",
+                                                    "agentId"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "unlisted": {
+                                            "oneOf": [
+                                                {
+                                                    "properties": {
+                                                        "kind": {
+                                                            "enum": [
+                                                                "everyone"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "properties": {
+                                                        "kind": {
+                                                            "enum": [
+                                                                "nobody"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "properties": {
+                                                        "agentId": {
+                                                            "type": "string"
+                                                        },
+                                                        "kind": {
+                                                            "enum": [
+                                                                "agent"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind",
+                                                        "agentId"
+                                                    ],
+                                                    "type": "object"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "connectionId",
+                                        "label",
+                                        "senders",
+                                        "unlisted",
+                                        "coworkers"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "setWhatsappUnlisted"
+            }
+        },
+        "/api/v1/apps/{app}/connections/{id}/routing/senders": {
+            "post": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "app",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "agentId": {
+                                        "format": "uuid",
+                                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                                        "type": "string"
+                                    },
+                                    "name": {
+                                        "maxLength": 80,
+                                        "nullable": true,
+                                        "type": "string"
+                                    },
+                                    "number": {
+                                        "pattern": "^\\+[1-9]\\d{6,14}$",
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "number",
+                                    "name",
+                                    "agentId"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "connectionId": {
+                                            "type": "string"
+                                        },
+                                        "coworkers": {
+                                            "items": {
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "label": {
+                                            "nullable": true,
+                                            "type": "string"
+                                        },
+                                        "senders": {
+                                            "items": {
+                                                "properties": {
+                                                    "agentId": {
+                                                        "type": "string"
+                                                    },
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "number": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name",
+                                                    "number",
+                                                    "agentId"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "unlisted": {
+                                            "oneOf": [
+                                                {
+                                                    "properties": {
+                                                        "kind": {
+                                                            "enum": [
+                                                                "everyone"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "properties": {
+                                                        "kind": {
+                                                            "enum": [
+                                                                "nobody"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "properties": {
+                                                        "agentId": {
+                                                            "type": "string"
+                                                        },
+                                                        "kind": {
+                                                            "enum": [
+                                                                "agent"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind",
+                                                        "agentId"
+                                                    ],
+                                                    "type": "object"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "connectionId",
+                                        "label",
+                                        "senders",
+                                        "unlisted",
+                                        "coworkers"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        },
+                                        "reason": {
+                                            "enum": [
+                                                "needs_slot",
+                                                "not_entitled",
+                                                "paused",
+                                                "too_many_attempts",
+                                                "refused",
+                                                "trial_used",
+                                                "duplicate",
+                                                "unknown"
+                                            ],
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "addWhatsappSender"
+            }
+        },
+        "/api/v1/apps/{app}/connections/{id}/routing/senders/{routeId}": {
+            "delete": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "app",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "routeId",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "connectionId": {
+                                            "type": "string"
+                                        },
+                                        "coworkers": {
+                                            "items": {
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "label": {
+                                            "nullable": true,
+                                            "type": "string"
+                                        },
+                                        "senders": {
+                                            "items": {
+                                                "properties": {
+                                                    "agentId": {
+                                                        "type": "string"
+                                                    },
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "number": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name",
+                                                    "number",
+                                                    "agentId"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "unlisted": {
+                                            "oneOf": [
+                                                {
+                                                    "properties": {
+                                                        "kind": {
+                                                            "enum": [
+                                                                "everyone"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "properties": {
+                                                        "kind": {
+                                                            "enum": [
+                                                                "nobody"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "properties": {
+                                                        "agentId": {
+                                                            "type": "string"
+                                                        },
+                                                        "kind": {
+                                                            "enum": [
+                                                                "agent"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind",
+                                                        "agentId"
+                                                    ],
+                                                    "type": "object"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "connectionId",
+                                        "label",
+                                        "senders",
+                                        "unlisted",
+                                        "coworkers"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "removeWhatsappSender"
+            },
+            "patch": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "app",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "routeId",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "agentId": {
+                                        "format": "uuid",
+                                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "agentId"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "connectionId": {
+                                            "type": "string"
+                                        },
+                                        "coworkers": {
+                                            "items": {
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "label": {
+                                            "nullable": true,
+                                            "type": "string"
+                                        },
+                                        "senders": {
+                                            "items": {
+                                                "properties": {
+                                                    "agentId": {
+                                                        "type": "string"
+                                                    },
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "number": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name",
+                                                    "number",
+                                                    "agentId"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "unlisted": {
+                                            "oneOf": [
+                                                {
+                                                    "properties": {
+                                                        "kind": {
+                                                            "enum": [
+                                                                "everyone"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "properties": {
+                                                        "kind": {
+                                                            "enum": [
+                                                                "nobody"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "properties": {
+                                                        "agentId": {
+                                                            "type": "string"
+                                                        },
+                                                        "kind": {
+                                                            "enum": [
+                                                                "agent"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind",
+                                                        "agentId"
+                                                    ],
+                                                    "type": "object"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "connectionId",
+                                        "label",
+                                        "senders",
+                                        "unlisted",
+                                        "coworkers"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "setWhatsappSenderAgent"
+            }
+        },
+        "/api/v1/apps/{app}/workspace": {
+            "post": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "app",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "pasted": {
+                                        "maxLength": 2000,
+                                        "minLength": 1,
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "pasted"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "teamId": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "teamId"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        },
+                                        "reason": {
+                                            "enum": [
+                                                "needs_slot",
+                                                "not_entitled",
+                                                "paused",
+                                                "too_many_attempts",
+                                                "refused",
+                                                "trial_used",
+                                                "duplicate",
+                                                "unknown"
+                                            ],
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "connectSlackWorkspace"
+            }
+        },
         "/api/v1/auth/email/code": {
             "post": {
                 "parameters": [],
@@ -10781,6 +12814,439 @@
                     }
                 },
                 "x-mobile-api": "passkeyOptions"
+            }
+        },
+        "/api/v1/billing/store": {
+            "get": {
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "accountToken": {
+                                            "format": "uuid",
+                                            "nullable": true,
+                                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                                            "type": "string"
+                                        },
+                                        "credits": {
+                                            "type": "number"
+                                        },
+                                        "options": {
+                                            "properties": {
+                                                "linkedinSlots": {
+                                                    "type": "number"
+                                                },
+                                                "machine": {
+                                                    "enum": [
+                                                        "small",
+                                                        "medium",
+                                                        "large"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "slackSlots": {
+                                                    "type": "number"
+                                                },
+                                                "storagePacks": {
+                                                    "type": "number"
+                                                },
+                                                "storeProducts": {
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "whatsappSlots": {
+                                                    "type": "number"
+                                                }
+                                            },
+                                            "required": [
+                                                "machine",
+                                                "storagePacks",
+                                                "linkedinSlots",
+                                                "whatsappSlots",
+                                                "slackSlots",
+                                                "storeProducts"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "plan": {
+                                            "properties": {
+                                                "billedBy": {
+                                                    "enum": [
+                                                        "stripe",
+                                                        "apple",
+                                                        "google"
+                                                    ],
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "cancelAt": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "interval": {
+                                                    "enum": [
+                                                        "monthly",
+                                                        "yearly"
+                                                    ],
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "offer": {
+                                                    "enum": [
+                                                        "trial",
+                                                        "buy",
+                                                        "none"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "reason": {
+                                                    "enum": [
+                                                        "not_sold",
+                                                        "member",
+                                                        "subscribed",
+                                                        "billed_on_web",
+                                                        "other_store",
+                                                        "sandbox",
+                                                        "lifetime_plan",
+                                                        "managed"
+                                                    ],
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "renewsAt": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "status": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "trialEndsAt": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "offer",
+                                                "reason",
+                                                "billedBy",
+                                                "status",
+                                                "interval",
+                                                "trialEndsAt",
+                                                "renewsAt",
+                                                "cancelAt"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "productIds": {
+                                            "items": {
+                                                "type": "string"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "provider": {
+                                            "enum": [
+                                                "apple",
+                                                "google"
+                                            ],
+                                            "type": "string"
+                                        },
+                                        "sold": {
+                                            "type": "boolean"
+                                        },
+                                        "webCheckout": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "provider",
+                                        "sold",
+                                        "accountToken",
+                                        "productIds",
+                                        "plan",
+                                        "credits",
+                                        "options",
+                                        "webCheckout"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "getStoreBilling"
+            }
+        },
+        "/api/v1/billing/store/purchases": {
+            "post": {
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "jws": {
+                                                "maxLength": 20000,
+                                                "minLength": 1,
+                                                "type": "string"
+                                            },
+                                            "restore": {
+                                                "type": "boolean"
+                                            },
+                                            "store": {
+                                                "enum": [
+                                                    "apple"
+                                                ],
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "store",
+                                            "jws"
+                                        ],
+                                        "type": "object"
+                                    },
+                                    {
+                                        "properties": {
+                                            "productId": {
+                                                "maxLength": 200,
+                                                "minLength": 1,
+                                                "type": "string"
+                                            },
+                                            "purchaseToken": {
+                                                "maxLength": 2000,
+                                                "minLength": 1,
+                                                "type": "string"
+                                            },
+                                            "restore": {
+                                                "type": "boolean"
+                                            },
+                                            "store": {
+                                                "enum": [
+                                                    "google"
+                                                ],
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "store",
+                                            "purchaseToken",
+                                            "productId"
+                                        ],
+                                        "type": "object"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "oneOf": [
+                                        {
+                                            "properties": {
+                                                "kind": {
+                                                    "enum": [
+                                                        "plan",
+                                                        "linkedin_slot",
+                                                        "whatsapp_slot",
+                                                        "slack_slot",
+                                                        "machine",
+                                                        "storage",
+                                                        "credit"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "ok": {
+                                                    "enum": [
+                                                        true
+                                                    ],
+                                                    "type": "boolean"
+                                                },
+                                                "productId": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "ok",
+                                                "productId",
+                                                "kind"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        {
+                                            "properties": {
+                                                "ok": {
+                                                    "enum": [
+                                                        false
+                                                    ],
+                                                    "type": "boolean"
+                                                },
+                                                "reason": {
+                                                    "enum": [
+                                                        "linked_elsewhere",
+                                                        "expired",
+                                                        "pending",
+                                                        "billed_on_web",
+                                                        "other_store",
+                                                        "not_sold",
+                                                        "unknown_product"
+                                                    ],
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "ok",
+                                                "reason"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "postStorePurchase"
+            }
+        },
+        "/api/v1/billing/store/web-checkout": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "target",
+                        "required": true,
+                        "schema": {
+                            "enum": [
+                                "plan",
+                                "credit"
+                            ],
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "url": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "url"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "getStoreWebCheckout"
             }
         },
         "/api/v1/bootstrap": {
@@ -15182,6 +17648,9 @@
                             "application/json": {
                                 "schema": {
                                     "properties": {
+                                        "canLink": {
+                                            "type": "boolean"
+                                        },
                                         "computers": {
                                             "items": {
                                                 "properties": {
@@ -20821,6 +23290,9 @@
                                     "properties": {
                                         "entitled": {
                                             "type": "boolean"
+                                        },
+                                        "purchaseRequired": {
+                                            "type": "boolean"
                                         }
                                     },
                                     "required": [
@@ -22650,6 +25122,14 @@
                                             "name": {
                                                 "type": "string"
                                             },
+                                            "paidApp": {
+                                                "enum": [
+                                                    "linkedin",
+                                                    "whatsapp",
+                                                    "slack"
+                                                ],
+                                                "type": "string"
+                                            },
                                             "slug": {
                                                 "type": "string"
                                             },
@@ -22692,6 +25172,202 @@
                     }
                 },
                 "x-mobile-api": "browseVaultCatalog"
+            }
+        },
+        "/api/v1/vault/mcp": {
+            "post": {
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "agentIds": {
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "type": "array"
+                                    },
+                                    "headers": {
+                                        "items": {
+                                            "properties": {
+                                                "name": {
+                                                    "maxLength": 100,
+                                                    "minLength": 1,
+                                                    "type": "string"
+                                                },
+                                                "value": {
+                                                    "maxLength": 4000,
+                                                    "minLength": 1,
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "name",
+                                                "value"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "maxItems": 10,
+                                        "type": "array"
+                                    },
+                                    "name": {
+                                        "maxLength": 80,
+                                        "minLength": 1,
+                                        "type": "string"
+                                    },
+                                    "url": {
+                                        "maxLength": 2000,
+                                        "pattern": "^https?:\\/\\/",
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "name",
+                                    "url"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "account": {
+                                            "nullable": true,
+                                            "type": "string"
+                                        },
+                                        "itemId": {
+                                            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                                            "type": "string"
+                                        },
+                                        "status": {
+                                            "enum": [
+                                                "installed",
+                                                "needs_config",
+                                                "needs_auth"
+                                            ],
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "itemId",
+                                        "account"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "addVaultMcpServer"
+            }
+        },
+        "/api/v1/vault/secrets": {
+            "post": {
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "agentIds": {
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "type": "array"
+                                    },
+                                    "key": {
+                                        "maxLength": 120,
+                                        "minLength": 1,
+                                        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                                        "type": "string"
+                                    },
+                                    "name": {
+                                        "maxLength": 80,
+                                        "minLength": 1,
+                                        "type": "string"
+                                    },
+                                    "value": {
+                                        "maxLength": 10000,
+                                        "minLength": 1,
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "name",
+                                    "key",
+                                    "value"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "account": {
+                                            "nullable": true,
+                                            "type": "string"
+                                        },
+                                        "itemId": {
+                                            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                                            "type": "string"
+                                        },
+                                        "status": {
+                                            "enum": [
+                                                "installed",
+                                                "needs_config",
+                                                "needs_auth"
+                                            ],
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "itemId",
+                                        "account"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "addVaultSecret"
             }
         },
         "/api/v1/vault/services/{slug}": {

@@ -4,7 +4,7 @@ import { isLifetimePlan } from './plans'
 // days before giving up, so `past_due` keeps its plan, its price and its way back through the plan
 // dialog until the subscription is really over. What it loses, a few days after the first declined
 // charge (paymentFailedPauseAt), is its machine, see isMachineEntitled.
-const ENTITLED_STATUSES = new Set(['active', 'trialing', 'past_due'])
+export const ENTITLED_STATUSES: ReadonlySet<string> = new Set(['active', 'trialing', 'past_due'])
 
 export function isSubscriptionEntitled(status: string | null | undefined): boolean {
     return ENTITLED_STATUSES.has(status ?? '')

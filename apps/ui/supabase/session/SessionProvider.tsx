@@ -57,6 +57,8 @@ type Workspace = Pick<
     | 'locale'
     | 'timezone'
     | 'organization_id'
+    | 'billing_provider'
+    | 'subscription_cancel_at'
 >
 type User = Pick<Database['public']['Tables']['users']['Row'], 'id' | 'created_at' | 'workspace_id' | 'email_notification_prefs' | 'signed_up_at' | 'locale'>
 type WorkspaceAnswers = Database['public']['Tables']['workspace_onboarding']['Row']['answers']

@@ -100,6 +100,8 @@ export const CONTRACT_WORKSPACE = {
     locale: 'en',
     timezone: null,
     organization_id: null,
+    billing_provider: 'stripe',
+    subscription_cancel_at: null,
 } satisfies WorkspaceContext['workspace']
 
 type SessionUser = NonNullable<Awaited<ReturnType<typeof getSessionWorkspace>>['user']>

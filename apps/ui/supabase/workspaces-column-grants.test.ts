@@ -9,7 +9,7 @@ const MIGRATIONS = join(__dirname, '../../../supabase/migrations')
 const COLUMN_GRANTS_SINCE = '20261207120100_organization_model_catalog.sql'
 
 // Kept from the browser on purpose: the hub alone reads them.
-const HIDDEN_COLUMNS = new Set(['model_key_sealed', 'model_key_hint', 'model_key_error', 'trial_extending_until', 'attribution', 'region', 'ai_data'])
+const HIDDEN_COLUMNS = new Set(['model_key_sealed', 'model_key_hint', 'model_key_error', 'trial_extending_until', 'attribution', 'region', 'ai_data', 'store_subscription_id', 'store_account_token', 'store_environment', 'store_product_id'])
 
 const WORKSPACES = String.raw`(?:"?public"?\.)?"?workspaces"?`
 

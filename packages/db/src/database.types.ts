@@ -3984,6 +3984,89 @@ export type Database = {
           },
         ]
       }
+      store_notifications: {
+        Row: {
+          claimed_at: string
+          notification_id: string
+          payload: Json | null
+          processed_at: string | null
+          provider: string
+          type: string
+        }
+        Insert: {
+          claimed_at?: string
+          notification_id: string
+          payload?: Json | null
+          processed_at?: string | null
+          provider: string
+          type: string
+        }
+        Update: {
+          claimed_at?: string
+          notification_id?: string
+          payload?: Json | null
+          processed_at?: string | null
+          provider?: string
+          type?: string
+        }
+        Relationships: []
+      }
+      store_purchases: {
+        Row: {
+          applied_at: string | null
+          cancel_at: string | null
+          created_at: string
+          environment: string
+          expires_at: string | null
+          id: string
+          kind: string
+          product_id: string
+          provider: string
+          purchase_id: string
+          revoked_at: string | null
+          updated_at: string
+          workspace_id: number
+        }
+        Insert: {
+          applied_at?: string | null
+          cancel_at?: string | null
+          created_at?: string
+          environment: string
+          expires_at?: string | null
+          id?: string
+          kind: string
+          product_id: string
+          provider: string
+          purchase_id: string
+          revoked_at?: string | null
+          updated_at?: string
+          workspace_id: number
+        }
+        Update: {
+          applied_at?: string | null
+          cancel_at?: string | null
+          created_at?: string
+          environment?: string
+          expires_at?: string | null
+          id?: string
+          kind?: string
+          product_id?: string
+          provider?: string
+          purchase_id?: string
+          revoked_at?: string | null
+          updated_at?: string
+          workspace_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_purchases_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       stripe_events: {
         Row: {
           claimed_at: string
@@ -5469,6 +5552,7 @@ export type Database = {
           addons_current_period_end: string | null
           ai_data: Json | null
           attribution: Json | null
+          billing_provider: string | null
           boxes_archived_at: string | null
           boxes_deleted_at: string | null
           boxes_disabled_at: string | null
@@ -5513,6 +5597,10 @@ export type Database = {
           rewind_share: Json | null
           rewind_share_slug: string | null
           storage_packs: number
+          store_account_token: string | null
+          store_environment: string | null
+          store_product_id: string | null
+          store_subscription_id: string | null
           stripe_addons_subscription_id: string | null
           stripe_customer_id: string | null
           stripe_price_id: string | null
@@ -5531,6 +5619,7 @@ export type Database = {
           addons_current_period_end?: string | null
           ai_data?: Json | null
           attribution?: Json | null
+          billing_provider?: string | null
           boxes_archived_at?: string | null
           boxes_deleted_at?: string | null
           boxes_disabled_at?: string | null
@@ -5575,6 +5664,10 @@ export type Database = {
           rewind_share?: Json | null
           rewind_share_slug?: string | null
           storage_packs?: number
+          store_account_token?: string | null
+          store_environment?: string | null
+          store_product_id?: string | null
+          store_subscription_id?: string | null
           stripe_addons_subscription_id?: string | null
           stripe_customer_id?: string | null
           stripe_price_id?: string | null
@@ -5593,6 +5686,7 @@ export type Database = {
           addons_current_period_end?: string | null
           ai_data?: Json | null
           attribution?: Json | null
+          billing_provider?: string | null
           boxes_archived_at?: string | null
           boxes_deleted_at?: string | null
           boxes_disabled_at?: string | null
@@ -5637,6 +5731,10 @@ export type Database = {
           rewind_share?: Json | null
           rewind_share_slug?: string | null
           storage_packs?: number
+          store_account_token?: string | null
+          store_environment?: string | null
+          store_product_id?: string | null
+          store_subscription_id?: string | null
           stripe_addons_subscription_id?: string | null
           stripe_customer_id?: string | null
           stripe_price_id?: string | null
