@@ -91,7 +91,8 @@
         "failedKey": "{name} hat diesen Schlüssel abgelehnt. Prüfe, ob er vollständig und nicht widerrufen ist, und versuche es erneut.",
         "failedSignIn": "Die Anmeldung bei {name} wurde nicht abgeschlossen. Versuche es erneut und akzeptiere den Zugriff, den {name} verlangt.",
         "webOnly": "Diese App wählt ihr Konto im Web aus. Füge sie über {host} hinzu.",
-        "finePrintPlain": "{brand} tauscht Informationen mit {name} aus, um dein Konto zu verbinden."
+        "finePrintPlain": "{brand} tauscht Informationen mit {name} aus, um dein Konto zu verbinden.",
+        "priceTitle": "Nutzungsbasiert bezahlen"
     },
     "access": {
         "title": "Wer darf es nutzen?",
@@ -108,7 +109,9 @@
         "remove": "Aus dem Vault entfernen",
         "removeConfirm": "{name} aus dem Vault entfernen?",
         "removeConfirmBody": "Jeder Coworker, der es nutzt, verliert es.",
-        "failed": "Speichern fehlgeschlagen"
+        "failed": "Speichern fehlgeschlagen",
+        "posting": "Posten",
+        "askBeforePosting": "Vor dem Posten fragen"
     },
     "paidApp": {
         "accounts": "Konten",
@@ -201,5 +204,8 @@
         "variable": "Variable",
         "value": "Schlüssel",
         "add": "Hinzufügen"
+    },
+    "usagePrice": {
+        "post": "{count, plural, one {# Credit} other {# Credits}} pro Post"
     }
 }

@@ -91,7 +91,8 @@
         "failedKey": "{name} refused this key. Check that it is complete and has not been revoked, then try again.",
         "failedSignIn": "The sign-in to {name} did not finish. Try again, and accept the access {name} asks for.",
         "webOnly": "This app picks its account on the web. Add it from {host}.",
-        "finePrintPlain": "{brand} will exchange information with {name} to connect your account."
+        "finePrintPlain": "{brand} will exchange information with {name} to connect your account.",
+        "priceTitle": "Pay as you go"
     },
     "access": {
         "title": "Who can use it?",
@@ -108,7 +109,9 @@
         "remove": "Remove from the Vault",
         "removeConfirm": "Remove {name} from the Vault?",
         "removeConfirmBody": "Every coworker using it loses it.",
-        "failed": "Could not save the change"
+        "failed": "Could not save the change",
+        "posting": "Posting",
+        "askBeforePosting": "Ask before posting"
     },
     "paidApp": {
         "accounts": "Accounts",
@@ -201,5 +204,8 @@
         "variable": "Variable",
         "value": "Key",
         "add": "Add"
+    },
+    "usagePrice": {
+        "post": "{count, plural, one {# credit} other {# credits}} per post"
     }
 }

@@ -91,7 +91,8 @@
         "failedKey": "{name} a refusé cette clé. Vérifiez qu’elle est complète et n’a pas été révoquée, puis réessayez.",
         "failedSignIn": "La connexion à {name} ne s’est pas terminée. Réessayez, et acceptez l’accès demandé par {name}.",
         "webOnly": "Cette app choisit son compte sur le web. Ajoutez-la depuis {host}.",
-        "finePrintPlain": "{brand} échangera des informations avec {name} pour connecter votre compte."
+        "finePrintPlain": "{brand} échangera des informations avec {name} pour connecter votre compte.",
+        "priceTitle": "Paiement à l'usage"
     },
     "access": {
         "title": "Qui peut l’utiliser ?",
@@ -108,7 +109,9 @@
         "remove": "Retirer du Vault",
         "removeConfirm": "Retirer {name} du Vault ?",
         "removeConfirmBody": "Tous les coworkers qui l’utilisent la perdent.",
-        "failed": "Échec de l’enregistrement"
+        "failed": "Échec de l’enregistrement",
+        "posting": "Publication",
+        "askBeforePosting": "Demander avant de publier"
     },
     "paidApp": {
         "accounts": "Comptes",
@@ -201,5 +204,8 @@
         "variable": "Variable",
         "value": "Clé",
         "add": "Ajouter"
+    },
+    "usagePrice": {
+        "post": "{count, plural, one {# crédit} other {# crédits}} par post"
     }
 }

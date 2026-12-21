@@ -2501,6 +2501,9 @@
                                                                         },
                                                                         "type": "array"
                                                                     },
+                                                                    "askBeforeWriting": {
+                                                                        "type": "boolean"
+                                                                    },
                                                                     "command": {
                                                                         "type": "string"
                                                                     },
@@ -25237,6 +25240,9 @@
                                                         "nullable": true,
                                                         "type": "string"
                                                     },
+                                                    "askBeforeWriting": {
+                                                        "type": "boolean"
+                                                    },
                                                     "canChange": {
                                                         "type": "boolean"
                                                     },
@@ -25503,6 +25509,23 @@
                                             },
                                             "thirdParty": {
                                                 "type": "boolean"
+                                            },
+                                            "usagePrice": {
+                                                "properties": {
+                                                    "billedMicros": {
+                                                        "maximum": 9007199254740991,
+                                                        "minimum": 0,
+                                                        "type": "integer"
+                                                    },
+                                                    "operation": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "operation",
+                                                    "billedMicros"
+                                                ],
+                                                "type": "object"
                                             }
                                         },
                                         "required": [
@@ -25850,6 +25873,54 @@
                     }
                 },
                 "x-mobile-api": "deleteVaultEntry"
+            }
+        },
+        "/api/v1/vault/{id}/approval": {
+            "post": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "askBeforeWriting": {
+                                        "type": "boolean"
+                                    }
+                                },
+                                "required": [
+                                    "askBeforeWriting"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "setVaultEntryApproval"
             }
         },
         "/api/v1/vault/{id}/authorized": {

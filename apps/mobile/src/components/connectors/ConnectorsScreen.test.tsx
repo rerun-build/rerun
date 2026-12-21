@@ -8,7 +8,7 @@ jest.mock('react-native-safe-area-context', () => jest.requireActual('react-nati
 jest.mock('react-native-svg', () => ({ __esModule: true, default: () => null, Path: () => null, Defs: () => null, LinearGradient: () => null, Stop: () => null, Rect: () => null }))
 jest.mock('expo-image', () => ({ Image: () => null }))
 
-const app = (slug: string, name: string, over: Partial<Connector> = {}): Connector => ({ slug, name, category: 'productivity', summary: `${name} for the team`, can: '', icon: null, featuredRank: null, requiresSecrets: false, authMethods: null, installStatus: null, ...over })
+const app = (slug: string, name: string, over: Partial<Connector> = {}): Connector => ({ slug, name, category: 'productivity', summary: `${name} for the team`, can: '', icon: null, featuredRank: null, requiresSecrets: false, authMethods: null, installStatus: null, usagePrice: null, ...over })
 
 const CATALOG = [
     app('gmail', 'Gmail', { featuredRank: 1, installStatus: 'active' }),

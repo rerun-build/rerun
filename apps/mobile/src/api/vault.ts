@@ -51,3 +51,8 @@ export async function addOwnMcpServer(caller: Caller, input: AddVaultMcpInputVie
 export async function addOwnKey(caller: Caller, input: AddVaultSecretInputView): Promise<VaultAddResultView> {
     return hub(mobileApi.addVaultSecret, { ...caller, body: input })
 }
+
+// "Ask before posting" on an app that has it (X).
+export async function setVaultEntryApproval(caller: Caller, itemId: string, askBeforeWriting: boolean): Promise<void> {
+    await hub(mobileApi.setVaultEntryApproval, { ...caller, params: { id: itemId }, body: { askBeforeWriting } })
+}

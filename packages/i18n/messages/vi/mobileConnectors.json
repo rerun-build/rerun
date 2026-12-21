@@ -91,7 +91,8 @@
         "failedKey": "{name} đã từ chối khóa này. Kiểm tra khóa đầy đủ và chưa bị thu hồi, rồi thử lại.",
         "failedSignIn": "Chưa đăng nhập xong {name}. Hãy thử lại và chấp nhận quyền truy cập {name} yêu cầu.",
         "webOnly": "Ứng dụng này chọn tài khoản trên web. Hãy thêm từ {host}.",
-        "finePrintPlain": "{brand} sẽ trao đổi thông tin với {name} để kết nối tài khoản của bạn."
+        "finePrintPlain": "{brand} sẽ trao đổi thông tin với {name} để kết nối tài khoản của bạn.",
+        "priceTitle": "Trả theo mức dùng"
     },
     "access": {
         "title": "Ai được dùng?",
@@ -108,7 +109,9 @@
         "remove": "Gỡ khỏi Vault",
         "removeConfirm": "Gỡ {name} khỏi Vault?",
         "removeConfirmBody": "Mọi coworker đang dùng sẽ mất nó.",
-        "failed": "Không lưu được thay đổi"
+        "failed": "Không lưu được thay đổi",
+        "posting": "Đăng bài",
+        "askBeforePosting": "Hỏi trước khi đăng"
     },
     "paidApp": {
         "accounts": "Tài khoản",
@@ -201,5 +204,8 @@
         "variable": "Biến",
         "value": "Khóa",
         "add": "Thêm"
+    },
+    "usagePrice": {
+        "post": "{count, plural, other {# credit}} mỗi bài đăng"
     }
 }

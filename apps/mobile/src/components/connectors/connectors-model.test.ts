@@ -2,7 +2,7 @@ import type { WorkspaceVaultEntry } from '@rerun/contracts'
 
 import { connectorSections, coworkerRowState, featuredConnectors, fromVaultCatalog, searchConnectors, vaultRowState, type Connector } from './connectors-model'
 
-const connector = (over: Partial<Connector>): Connector => ({ slug: 'gmail', name: 'Gmail', category: 'productivity', summary: 'Read and send emails.', can: '', icon: null, featuredRank: null, requiresSecrets: false, authMethods: null, installStatus: null, ...over })
+const connector = (over: Partial<Connector>): Connector => ({ slug: 'gmail', name: 'Gmail', category: 'productivity', summary: 'Read and send emails.', can: '', icon: null, featuredRank: null, requiresSecrets: false, authMethods: null, installStatus: null, usagePrice: null, ...over })
 
 const entry = (over: Partial<WorkspaceVaultEntry>): WorkspaceVaultEntry => ({ id: 'v1', kind: 'service', slug: 'gmail', name: 'Gmail', account: null, icon: null, state: 'connected', signsIn: true, sharedWithAll: false, coworkerIds: [], hiddenCoworkers: 0, canChange: true, detail: null, ...over })
 

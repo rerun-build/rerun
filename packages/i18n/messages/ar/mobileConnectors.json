@@ -91,7 +91,8 @@
         "failedKey": "رفض {name} هذا المفتاح. تأكد من أنه كامل ولم يُلغَ، ثم أعد المحاولة.",
         "failedSignIn": "لم يكتمل تسجيل الدخول إلى {name}. أعد المحاولة ووافق على الصلاحيات التي يطلبها {name}.",
         "webOnly": "يختار هذا التطبيق حسابه على الويب. أضفه من {host}.",
-        "finePrintPlain": "سيتبادل {brand} المعلومات مع {name} لربط حسابك."
+        "finePrintPlain": "سيتبادل {brand} المعلومات مع {name} لربط حسابك.",
+        "priceTitle": "الدفع حسب الاستخدام"
     },
     "access": {
         "title": "من يمكنه استخدامه؟",
@@ -108,7 +109,9 @@
         "remove": "أزِل من Vault",
         "removeConfirm": "إزالة {name} من Vault؟",
         "removeConfirmBody": "سيفقده كل زميل يستخدمه.",
-        "failed": "تعذّر حفظ التغيير"
+        "failed": "تعذّر حفظ التغيير",
+        "posting": "النشر",
+        "askBeforePosting": "اسأل قبل النشر"
     },
     "paidApp": {
         "accounts": "الحسابات",
@@ -201,5 +204,8 @@
         "variable": "المتغير",
         "value": "المفتاح",
         "add": "إضافة"
+    },
+    "usagePrice": {
+        "post": "{count, plural, zero {# رصيد} one {رصيد واحد} two {رصيدان} few {# أرصدة} many {# رصيدًا} other {# رصيد}} لكل منشور"
     }
 }

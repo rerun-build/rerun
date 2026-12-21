@@ -91,7 +91,8 @@
         "failedKey": "{name} bu anahtarı reddetti. Eksiksiz olduğunu ve iptal edilmediğini kontrol edip tekrar deneyin.",
         "failedSignIn": "{name} girişi tamamlanmadı. Tekrar deneyin ve {name} uygulamasının istediği erişimi kabul edin.",
         "webOnly": "Bu uygulama hesabını web'de seçer. {host} üzerinden ekleyin.",
-        "finePrintPlain": "{brand}, hesabınızı bağlamak için {name} ile bilgi alışverişi yapar."
+        "finePrintPlain": "{brand}, hesabınızı bağlamak için {name} ile bilgi alışverişi yapar.",
+        "priceTitle": "Kullandıkça öde"
     },
     "access": {
         "title": "Kimler kullanabilir?",
@@ -108,7 +109,9 @@
         "remove": "Vault'tan kaldır",
         "removeConfirm": "{name} Vault'tan kaldırılsın mı?",
         "removeConfirmBody": "Kullanan her coworker erişimini kaybeder.",
-        "failed": "Değişiklik kaydedilemedi"
+        "failed": "Değişiklik kaydedilemedi",
+        "posting": "Gönderi paylaşma",
+        "askBeforePosting": "Paylaşmadan önce sor"
     },
     "paidApp": {
         "accounts": "Hesaplar",
@@ -201,5 +204,8 @@
         "variable": "Değişken",
         "value": "Anahtar",
         "add": "Ekle"
+    },
+    "usagePrice": {
+        "post": "{count, plural, one {# kredi} other {# kredi}} gönderi başına"
     }
 }

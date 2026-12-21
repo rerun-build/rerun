@@ -1,4 +1,4 @@
-import { foldText, paidAppOfService, SERVICE_CATEGORIES, type PaidAppSlug, type AgentServiceStatus, type AuthMethodSummary, type ServiceCategory, type ServiceSearchResultView, type VaultCatalogAppView, type WorkspaceVaultEntry } from '@rerun/contracts'
+import { foldText, paidAppOfService, SERVICE_CATEGORIES, type PaidAppSlug, type AgentServiceStatus, type AuthMethodSummary, type ServiceCategory, type ServiceSearchResultView, type VaultCatalogAppView, type VaultUsagePriceView, type WorkspaceVaultEntry } from '@rerun/contracts'
 
 // An app of the catalog as "Vault and connectors" lists it, whichever door it was opened from: the
 // workspace's Vault (the menu) or a coworker's apps.
@@ -18,6 +18,8 @@ export type Connector = {
     installStatus: AgentServiceStatus | null
     // A paid app (LinkedIn Pro, WhatsApp Pro, Slack Pro): connected on its own screen.
     paidApp?: PaidAppSlug | null
+    // An app Rerun pays per call (X), from the Vault's catalog: what one post costs on the credit.
+    usagePrice: VaultUsagePriceView | null
 }
 
 // The order of the sections on the page, the apps people connect most first.
@@ -31,13 +33,13 @@ const categoryOf = (category: string): ServiceCategory => ((SERVICE_CATEGORIES a
 export const isCategory = (value: string | undefined): value is ServiceCategory => (SERVICE_CATEGORIES as readonly (string | undefined)[]).includes(value)
 
 export function fromSearchResult(view: ServiceSearchResultView): Connector {
-    return { slug: view.slug, name: view.name, category: categoryOf(view.category), summary: view.summary, can: view.can ?? '', icon: view.icon, featuredRank: view.featuredRank ?? null, requiresSecrets: view.requiresSecrets, authMethods: null, installStatus: view.installStatus, paidApp: paidAppOfService(view.slug) }
+    return { slug: view.slug, name: view.name, category: categoryOf(view.category), summary: view.summary, can: view.can ?? '', icon: view.icon, featuredRank: view.featuredRank ?? null, requiresSecrets: view.requiresSecrets, authMethods: null, installStatus: view.installStatus, paidApp: paidAppOfService(view.slug), usagePrice: null }
 }
 
 export const recommendedMethod = (methods: AuthMethodSummary[]) => methods.find(method => method.recommended) ?? methods[0] ?? null
 
 export function fromVaultCatalog(app: VaultCatalogAppView): Connector {
-    return { slug: app.slug, name: app.name, category: categoryOf(app.category), summary: app.summary, can: app.can, icon: app.icon, featuredRank: app.featuredRank, requiresSecrets: recommendedMethod(app.authMethods)?.requiresSecrets ?? false, authMethods: app.authMethods, installStatus: null, paidApp: app.paidApp ?? null }
+    return { slug: app.slug, name: app.name, category: categoryOf(app.category), summary: app.summary, can: app.can, icon: app.icon, featuredRank: app.featuredRank, requiresSecrets: recommendedMethod(app.authMethods)?.requiresSecrets ?? false, authMethods: app.authMethods, installStatus: null, paidApp: app.paidApp ?? null, usagePrice: app.usagePrice ?? null }
 }
 
 export function featuredConnectors(connectors: readonly Connector[]): Connector[] {

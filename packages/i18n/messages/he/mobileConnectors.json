@@ -91,7 +91,8 @@
         "failedKey": "{name} דחתה את המפתח. בדוק שהוא שלם ולא בוטל, ונסה שוב.",
         "failedSignIn": "ההתחברות ל־{name} לא הושלמה. נסה שוב ואשר את הגישה ש־{name} מבקשת.",
         "webOnly": "האפליקציה בוחרת חשבון באינטרנט. הוסף אותה דרך {host}.",
-        "finePrintPlain": "{brand} תחליף מידע עם {name} כדי לחבר את החשבון שלך."
+        "finePrintPlain": "{brand} תחליף מידע עם {name} כדי לחבר את החשבון שלך.",
+        "priceTitle": "תשלום לפי שימוש"
     },
     "access": {
         "title": "מי יכול להשתמש בה?",
@@ -108,7 +109,9 @@
         "remove": "הסרה מה־Vault",
         "removeConfirm": "להסיר את {name} מה־Vault?",
         "removeConfirmBody": "כל עמית שמשתמש בה יאבד אותה.",
-        "failed": "השמירה נכשלה"
+        "failed": "השמירה נכשלה",
+        "posting": "פרסום",
+        "askBeforePosting": "לשאול לפני פרסום"
     },
     "paidApp": {
         "accounts": "חשבונות",
@@ -201,5 +204,8 @@
         "variable": "משתנה",
         "value": "מפתח",
         "add": "הוספה"
+    },
+    "usagePrice": {
+        "post": "{count, plural, one {קרדיט #} two {# קרדיטים} other {# קרדיטים}} לכל פוסט"
     }
 }

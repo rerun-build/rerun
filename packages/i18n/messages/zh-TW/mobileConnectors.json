@@ -91,7 +91,8 @@
         "failedKey": "{name} 拒絕了此金鑰。請確認金鑰完整且未被撤銷，然後重試。",
         "failedSignIn": "未能完成 {name} 的登入。請重試，並接受 {name} 要求的權限。",
         "webOnly": "此應用程式需在網頁上選擇帳號。請從 {host} 新增。",
-        "finePrintPlain": "{brand} 將與 {name} 交換資訊以連線您的帳號。"
+        "finePrintPlain": "{brand} 將與 {name} 交換資訊以連線您的帳號。",
+        "priceTitle": "依使用量付費"
     },
     "access": {
         "title": "誰可以使用？",
@@ -108,7 +109,9 @@
         "remove": "從 Vault 中移除",
         "removeConfirm": "要從 Vault 中移除 {name} 嗎？",
         "removeConfirmBody": "所有正在使用它的同事都將失去它。",
-        "failed": "無法儲存變更"
+        "failed": "無法儲存變更",
+        "posting": "發文",
+        "askBeforePosting": "發文前先詢問"
     },
     "paidApp": {
         "accounts": "帳號",
@@ -201,5 +204,8 @@
         "variable": "變數",
         "value": "金鑰",
         "add": "新增"
+    },
+    "usagePrice": {
+        "post": "{count, plural, other {# 點數}} / 則貼文"
     }
 }

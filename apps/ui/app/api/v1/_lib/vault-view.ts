@@ -45,7 +45,13 @@ function toVaultEntryView(entry: VaultEntryView, icons: Map<string, string | nul
         hiddenCoworkers: entry.hiddenCoworkers,
         canChange: entry.canChange,
         detail: detailOf(entry),
+        ...askBeforeWritingOf(entry),
     }
+}
+
+function askBeforeWritingOf(entry: VaultEntryView): { askBeforeWriting?: boolean } {
+    const server = entry.mcpServers.find(candidate => candidate.askBeforeWriting !== undefined)
+    return server ? { askBeforeWriting: server.askBeforeWriting === true } : {}
 }
 
 // The Vault as the phone reads it: the entries with their app's icon, the coworkers that may hold

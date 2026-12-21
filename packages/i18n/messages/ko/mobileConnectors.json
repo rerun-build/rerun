@@ -91,7 +91,8 @@
         "failedKey": "{name}에서 이 키를 거부했어요. 키가 전체인지, 취소되지 않았는지 확인한 뒤 다시 시도하세요.",
         "failedSignIn": "{name} 로그인이 끝나지 않았어요. 다시 시도하고 요청하는 권한을 허용하세요.",
         "webOnly": "이 앱은 웹에서 계정을 선택해요. {host}에서 추가하세요.",
-        "finePrintPlain": "{brand} ↔ {name}: 계정 연결을 위해 정보를 주고받아요."
+        "finePrintPlain": "{brand} ↔ {name}: 계정 연결을 위해 정보를 주고받아요.",
+        "priceTitle": "사용한 만큼 결제"
     },
     "access": {
         "title": "누가 사용할 수 있나요?",
@@ -108,7 +109,9 @@
         "remove": "Vault에서 삭제",
         "removeConfirm": "Vault에서 삭제할까요? {name}",
         "removeConfirmBody": "사용 중인 모든 동료가 사용할 수 없게 돼요.",
-        "failed": "변경 사항을 저장하지 못했어요"
+        "failed": "변경 사항을 저장하지 못했어요",
+        "posting": "게시",
+        "askBeforePosting": "게시 전에 확인"
     },
     "paidApp": {
         "accounts": "계정",
@@ -201,5 +204,8 @@
         "variable": "변수",
         "value": "키",
         "add": "추가"
+    },
+    "usagePrice": {
+        "post": "{count, plural, other {# 크레딧}} / 게시물"
     }
 }

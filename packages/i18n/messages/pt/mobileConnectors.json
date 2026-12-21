@@ -91,7 +91,8 @@
         "failedKey": "{name} recusou esta chave. Confira se está completa e não foi revogada, e tente de novo.",
         "failedSignIn": "O login em {name} não foi concluído. Tente de novo e aceite o acesso que {name} pede.",
         "webOnly": "Este app escolhe a conta pela web. Adicione em {host}.",
-        "finePrintPlain": "{brand} vai trocar informações com {name} para conectar sua conta."
+        "finePrintPlain": "{brand} vai trocar informações com {name} para conectar sua conta.",
+        "priceTitle": "Pague conforme o uso"
     },
     "access": {
         "title": "Quem pode usar?",
@@ -108,7 +109,9 @@
         "remove": "Remover do Vault",
         "removeConfirm": "Remover {name} do Vault?",
         "removeConfirmBody": "Todos os coworkers que usam perdem o acesso.",
-        "failed": "Não foi possível salvar"
+        "failed": "Não foi possível salvar",
+        "posting": "Publicação",
+        "askBeforePosting": "Perguntar antes de publicar"
     },
     "paidApp": {
         "accounts": "Contas",
@@ -201,5 +204,8 @@
         "variable": "Variável",
         "value": "Chave",
         "add": "Adicionar"
+    },
+    "usagePrice": {
+        "post": "{count, plural, one {# crédito} other {# créditos}} por post"
     }
 }

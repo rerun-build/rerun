@@ -1,5 +1,5 @@
 import { mobileApi, type VaultEntryView, type VaultItemSummary } from '@rerun/contracts'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { AccessDeniedError } from '@/app/api/_auth/access'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
@@ -7,7 +7,7 @@ import { callRoute, contractContext, expectContract } from '@/test/mobile-contra
 import { fakeSupabase } from '@/test/supabase-fake'
 
 // The workspace's Vault as the phone's "Vault and connectors" reads and changes it.
-const vault = vi.hoisted(() => ({ listVault: vi.fn(), deleteVaultEntry: vi.fn(), shareVaultEntry: vi.fn(), setVaultEntryCoworkers: vi.fn() }))
+const vault = vi.hoisted(() => ({ listVault: vi.fn(), deleteVaultEntry: vi.fn(), shareVaultEntry: vi.fn(), setVaultEntryCoworkers: vi.fn(), setVaultEntryAskBeforeWriting: vi.fn() }))
 const install = vi.hoisted(() => ({ vaultCatalog: vi.fn(), addVaultService: vi.fn(), reconfigureVaultService: vi.fn() }))
 const connect = vi.hoisted(() => ({ startVaultSignIn: vi.fn(), claimVaultSignIn: vi.fn() }))
 const services = vi.hoisted(() => ({ getCatalogCopy: vi.fn() }))
@@ -42,6 +42,9 @@ beforeEach(() => {
 })
 
 describe("the workspace's Vault", () => {
+    // The catalog route's first import takes past 5 s on a loaded machine: paid once, before the clocks run.
+    beforeAll(() => import('@/app/api/v1/vault/catalog/route'), 60_000)
+
     it('lists every entry with its state, its icon and who holds it', async () => {
         vault.listVault.mockResolvedValue({
             entries: [
@@ -126,6 +129,27 @@ describe("the workspace's Vault", () => {
 
         await expectContract(mobileApi.setVaultEntryAccess, await callRoute(POST, mobileApi.setVaultEntryAccess, { params: { id: GMAIL }, body: { agentIds: [SOCIALS], on: false } }))
         expect(vault.setVaultEntryCoworkers).toHaveBeenCalledWith(GMAIL, [SOCIALS], false, expect.anything())
+    })
+
+    it('says whether an app asks before posting, and switches it', async () => {
+        const xServer = { name: 'x', args: [], env: {}, headers: {}, askBeforeWriting: true }
+        vault.listVault.mockResolvedValue({ entries: [entry({ id: STRIPE, slug: 'x', name: 'X', managed: { provider: 'x', serverName: 'x' }, mcpServers: [xServer] }), entry({})], coworkers: [], canAdd: true, isAdmin: false, canRename: true })
+        const { GET } = await import('@/app/api/v1/vault/route')
+
+        const read = (await expectContract(mobileApi.listVault, await callRoute(GET, mobileApi.listVault))) as { entries: { askBeforeWriting?: boolean }[] }
+        expect(read.entries.map(item => item.askBeforeWriting)).toEqual([true, undefined])
+
+        const { POST } = await import('@/app/api/v1/vault/[id]/approval/route')
+        await expectContract(mobileApi.setVaultEntryApproval, await callRoute(POST, mobileApi.setVaultEntryApproval, { params: { id: STRIPE }, body: { askBeforeWriting: false } }))
+        expect(vault.setVaultEntryAskBeforeWriting).toHaveBeenCalledWith(STRIPE, false, expect.anything())
+    })
+
+    it('prices an app paid per call in the catalog', async () => {
+        install.vaultCatalog.mockResolvedValue([{ slug: 'x', name: 'X (Twitter)', icon: null, category: 'marketing', summary: '', multiInstance: true, thirdParty: false, authMethods: [], usagePrice: { operation: 'post', billedMicros: 18_750 } }])
+        const { GET } = await import('@/app/api/v1/vault/catalog/route')
+
+        const apps = (await expectContract(mobileApi.browseVaultCatalog, await callRoute(GET, mobileApi.browseVaultCatalog))) as { usagePrice?: unknown }[]
+        expect(apps[0]?.usagePrice).toEqual({ operation: 'post', billedMicros: 18_750 })
     })
 
     it('refuses a member who may not change an entry', async () => {

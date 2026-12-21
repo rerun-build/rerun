@@ -91,7 +91,8 @@
         "failedKey": "{name} ha rifiutato questa chiave. Controlla che sia completa e non revocata, poi riprova.",
         "failedSignIn": "L’accesso a {name} non è stato completato. Riprova e accetta l’accesso richiesto da {name}.",
         "webOnly": "Questa app sceglie l’account sul web. Aggiungila da {host}.",
-        "finePrintPlain": "{brand} scambierà informazioni con {name} per connettere il tuo account."
+        "finePrintPlain": "{brand} scambierà informazioni con {name} per connettere il tuo account.",
+        "priceTitle": "Paga a consumo"
     },
     "access": {
         "title": "Chi può usarla?",
@@ -108,7 +109,9 @@
         "remove": "Rimuovi dal Vault",
         "removeConfirm": "Rimuovere {name} dal Vault?",
         "removeConfirmBody": "Ogni coworker che la usa la perde.",
-        "failed": "Salvataggio non riuscito"
+        "failed": "Salvataggio non riuscito",
+        "posting": "Pubblicazione",
+        "askBeforePosting": "Chiedi prima di pubblicare"
     },
     "paidApp": {
         "accounts": "Account",
@@ -201,5 +204,8 @@
         "variable": "Variabile",
         "value": "Chiave",
         "add": "Aggiungi"
+    },
+    "usagePrice": {
+        "post": "{count, plural, one {# credito} other {# crediti}} per post"
     }
 }

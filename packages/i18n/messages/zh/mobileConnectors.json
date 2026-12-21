@@ -91,7 +91,8 @@
         "failedKey": "{name} 拒绝了此密钥。请确认密钥完整且未被撤销，然后重试。",
         "failedSignIn": "未能完成 {name} 的登录。请重试，并接受 {name} 请求的权限。",
         "webOnly": "此应用需在网页上选择账号。请从 {host} 添加。",
-        "finePrintPlain": "{brand} 将与 {name} 交换信息以连接您的账号。"
+        "finePrintPlain": "{brand} 将与 {name} 交换信息以连接您的账号。",
+        "priceTitle": "按量付费"
     },
     "access": {
         "title": "谁可以使用？",
@@ -108,7 +109,9 @@
         "remove": "从 Vault 中移除",
         "removeConfirm": "从 Vault 中移除 {name}？",
         "removeConfirmBody": "所有正在使用它的同事都将失去它。",
-        "failed": "无法保存更改"
+        "failed": "无法保存更改",
+        "posting": "发帖",
+        "askBeforePosting": "发帖前询问"
     },
     "paidApp": {
         "accounts": "账号",
@@ -201,5 +204,8 @@
         "variable": "变量",
         "value": "密钥",
         "add": "添加"
+    },
+    "usagePrice": {
+        "post": "{count, plural, other {# 积分}} / 条帖子"
     }
 }

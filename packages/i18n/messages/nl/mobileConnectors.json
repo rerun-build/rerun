@@ -91,7 +91,8 @@
         "failedKey": "{name} weigerde deze sleutel. Controleer of hij compleet is en niet is ingetrokken, en probeer het opnieuw.",
         "failedSignIn": "Het inloggen bij {name} is niet afgerond. Probeer opnieuw en accepteer de toegang die {name} vraagt.",
         "webOnly": "Deze app kiest zijn account op het web. Voeg hem toe via {host}.",
-        "finePrintPlain": "{brand} wisselt informatie uit met {name} om je account te verbinden."
+        "finePrintPlain": "{brand} wisselt informatie uit met {name} om je account te verbinden.",
+        "priceTitle": "Betalen naar gebruik"
     },
     "access": {
         "title": "Wie kan hem gebruiken?",
@@ -108,7 +109,9 @@
         "remove": "Uit de Vault verwijderen",
         "removeConfirm": "{name} uit de Vault verwijderen?",
         "removeConfirmBody": "Alle coworkers raken hem kwijt.",
-        "failed": "Opslaan mislukt"
+        "failed": "Opslaan mislukt",
+        "posting": "Posten",
+        "askBeforePosting": "Vraag voor het posten"
     },
     "paidApp": {
         "accounts": "Accounts",
@@ -201,5 +204,8 @@
         "variable": "Variabele",
         "value": "Sleutel",
         "add": "Toevoegen"
+    },
+    "usagePrice": {
+        "post": "{count, plural, one {# credit} other {# credits}} per post"
     }
 }

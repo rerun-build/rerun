@@ -91,7 +91,8 @@
         "failedKey": "{name}がこのキーを拒否しました。キーが完全で、失効していないことを確認して、再試行してください。",
         "failedSignIn": "{name}へのサインインが完了しませんでした。もう一度試し、{name}が求める権限を許可してください。",
         "webOnly": "このアプリはウェブでアカウントを選びます。{host}から追加してください。",
-        "finePrintPlain": "{brand}は、アカウントを接続するために{name}と情報をやり取りします。"
+        "finePrintPlain": "{brand}は、アカウントを接続するために{name}と情報をやり取りします。",
+        "priceTitle": "従量課金"
     },
     "access": {
         "title": "使える人",
@@ -108,7 +109,9 @@
         "remove": "Vaultから削除",
         "removeConfirm": "{name}をVaultから削除しますか？",
         "removeConfirmBody": "使用中のすべてのコワーカーが使えなくなります。",
-        "failed": "変更を保存できませんでした"
+        "failed": "変更を保存できませんでした",
+        "posting": "投稿",
+        "askBeforePosting": "投稿前に確認"
     },
     "paidApp": {
         "accounts": "アカウント",
@@ -201,5 +204,8 @@
         "variable": "変数",
         "value": "キー",
         "add": "追加"
+    },
+    "usagePrice": {
+        "post": "{count, plural, other {#クレジット}} / 投稿"
     }
 }

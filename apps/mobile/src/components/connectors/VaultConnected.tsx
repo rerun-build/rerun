@@ -28,7 +28,7 @@ function useUsedBy(vault: WorkspaceVault) {
 }
 
 const asConnector = (entry: WorkspaceVaultEntry, catalog: Map<string, Connector>): Connector =>
-    (entry.slug && catalog.get(entry.slug)) || { slug: entry.slug ?? entry.id, name: entry.name, category: 'other', summary: '', can: '', icon: entry.icon, featuredRank: null, requiresSecrets: false, authMethods: null, installStatus: null }
+    (entry.slug && catalog.get(entry.slug)) || { slug: entry.slug ?? entry.id, name: entry.name, category: 'other', summary: '', can: '', icon: entry.icon, featuredRank: null, requiresSecrets: false, authMethods: null, installStatus: null, usagePrice: null }
 
 function RepairCard({ entry, connector, usedBy, onOpen, onReconnect }: { entry: WorkspaceVaultEntry; connector: Connector; usedBy: string; onOpen: () => void; onReconnect: () => void }) {
     const theme = useTheme()
