@@ -26,7 +26,7 @@
     "chat": {
         "allConversations": "Tất cả cuộc trò chuyện",
         "pick": "Chọn một coworker ở bên trái.",
-        "card": "Thẻ coworker"
+        "cardToggle": "{open, select, yes {Đóng thẻ của {name}} other {Mở thẻ của {name}}}"
     },
     "line": {
         "paused": "Tạm dừng",

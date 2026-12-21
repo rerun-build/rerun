@@ -26,7 +26,7 @@
     "chat": {
         "allConversations": "所有對話",
         "pick": "請從左側選擇一位同事。",
-        "card": "同事卡片"
+        "cardToggle": "{open, select, yes {關閉 {name} 的卡片} other {開啟 {name} 的卡片}}"
     },
     "line": {
         "paused": "已暫停",

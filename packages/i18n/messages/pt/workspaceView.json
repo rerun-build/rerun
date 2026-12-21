@@ -26,7 +26,7 @@
     "chat": {
         "allConversations": "Todas as conversas",
         "pick": "Escolha um coworker à esquerda.",
-        "card": "Ficha do coworker"
+        "cardToggle": "{open, select, yes {Fechar a ficha de {name}} other {Abrir a ficha de {name}}}"
     },
     "line": {
         "paused": "Pausado",

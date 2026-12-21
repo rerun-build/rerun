@@ -20,6 +20,8 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { AgentSheetChat } from '@/components/agent/AgentSheetChat'
 import { useTabTravel } from '@/hooks/useTabTravel'
 import { AgentChatsList, type ChatsFilter } from '@/components/agent/sheet/AgentChatsList'
+import { PORTRAIT_HOST } from '@/components/agent/sheet/ChatPortrait'
+import { BlurVeil } from '@/components/agent/sheet/floating'
 import { OpenChatsTabs } from '@/components/agent/sheet/OpenChatsTabs'
 import { useResetGeneral } from '@/components/agent/sheet/ResetGeneralDialog'
 import { ResumeChatPill } from '@/components/agent/sheet/ResumeChatPill'
@@ -64,6 +66,8 @@ type AgentPanelChatProps = {
     // The header: `headerStart` at the left of the tabs, the conversations button then `headerEnd` at their right.
     headerStart?: ReactNode
     headerEnd?: ReactNode
+    // Over the top of the conversation, centred: the coworker's portrait. The transcript starts under it.
+    surfaceTop?: ReactNode
     // Docked on the shell's frame: the tabs stay on the frame as a browser's, the conversation and its
     // composer in a surface drawn with these classes, under the active tab.
     surfaceClassName?: string
@@ -72,7 +76,7 @@ type AgentPanelChatProps = {
     onNewThreadConsumed?: () => void
 }
 
-export function AgentPanelChat({ agentId, agentName, selected, openSessionRequest, onOpenSessionConsumed, chats, onCloseChats, onOpenChats, chatsAttention = 0, headerStart, headerEnd, surfaceClassName, newThreadRequest = false, onNewThreadConsumed }: AgentPanelChatProps) {
+export function AgentPanelChat({ agentId, agentName, selected, openSessionRequest, onOpenSessionConsumed, chats, onCloseChats, onOpenChats, chatsAttention = 0, headerStart, headerEnd, surfaceTop, surfaceClassName, newThreadRequest = false, onNewThreadConsumed }: AgentPanelChatProps) {
     const t = useTranslations('agent.agentPanelChat')
     const tView = useTranslations('workspaceView.chat')
     const sessionTabs = useSessionTabs(agentId)
@@ -376,7 +380,7 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
                         </Button>
                     </div>
                 )}
-                <div className="relative min-h-0 flex-1">
+                <div className={cn('relative min-h-0 flex-1', surfaceTop && PORTRAIT_HOST)}>
                     {tabs.map((tab, index) => {
                         if (!mountedUids.includes(tab.uid)) return null
                         const active = index === activeIndex
@@ -416,6 +420,12 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
                             </motion.div>
                         )
                     })}
+                    {surfaceTop && (
+                        <>
+                            <BlurVeil />
+                            {surfaceTop}
+                        </>
+                    )}
                 </div>
             </div>
             {generalReset.dialog}

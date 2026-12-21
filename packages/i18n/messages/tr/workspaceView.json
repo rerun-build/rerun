@@ -26,7 +26,7 @@
     "chat": {
         "allConversations": "Tüm konuşmalar",
         "pick": "Soldan bir coworker seçin.",
-        "card": "Coworker kartı"
+        "cardToggle": "{open, select, yes {{name} kartını kapat} other {{name} kartını aç}}"
     },
     "line": {
         "paused": "Duraklatıldı",

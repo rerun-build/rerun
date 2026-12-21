@@ -6,10 +6,12 @@ import { motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useImperativeHandle, useMemo, useRef, useState, type ReactElement, type ReactNode, type Ref, type RefObject } from 'react'
 import { OlderMessagesEdge } from '@/components/chat/OlderMessagesEdge'
-import { useScrollFade } from '@rerun/ui/primitives'
+import { scrollFadeMask, useScrollEdges } from '@rerun/ui/primitives'
 import { Appear } from '@rerun/ui/motion'
 
 
+import { ChatPortrait, PORTRAIT_HOST } from '@/components/agent/sheet/ChatPortrait'
+import { BlurVeil } from '@/components/agent/sheet/floating'
 import { ThreadBranch } from '@/components/agent/sheet/ThreadBranch'
 import { RoutineRunLines } from '@/components/chat/routine-runs/RoutineRunLines'
 import { RoutineStatusLine } from '@/components/chat/routine-runs/RoutineStatusLine'
@@ -42,6 +44,7 @@ import { useForemanName } from '@/hooks/useForemanName'
 import { ForemanTeamEmptyStateSlot } from './empty-state/ForemanTeamEmptyStateSlot'
 import { FloatingMessage } from './FloatingMessage'
 import { ForemanActivityIndicator } from './ForemanActivityIndicator'
+import { Orb } from './Orb'
 import { useForemanMentionAgents } from './useForemanMentionAgents'
 import { EngineRequestBlock } from './widgets/EngineRequestBlock'
 import { FeatureRequestConversationProvider } from '@/components/chat/feature-request/FeatureRequestConversation'
@@ -133,6 +136,8 @@ type ForemanChatLayerProps = {
     /** The selected message hides its own Regenerate: the bar under it holds the actions. */
     selectedId?: string | null
     handleRef?: Ref<ForemanChatLayerHandle>
+    /** Over the top of a framed conversation, centred: the Chief of Staff standing on its name, as a coworker does in the Classic view. */
+    portrait?: boolean
     className?: string
 }
 
@@ -143,7 +148,7 @@ type ForemanChatLayerProps = {
  * Scrolling is that of an agent's chat: `Conversation` sticks to the bottom and renders the same
  * back-to-bottom button.
  */
-export function ForemanChatLayer({ messages, older, streaming, runHeld = false, restored, error, limitResumesAt = null, onWidgetAnswer, onWidgetDismiss, skillProposals, pending = null, answerAttachments = null, onSuggestion, onPrefill, onStop, onRetry, onContinue, onStopTask, actions, rawUrlFor, readFile, sharedFiles, onOpenTable, threads, routineRuns, messagesOlderLeft = false, windowStart = null, onOpenThread, underCrumb = false, framed = false, onStackElement, orbPaused, wrap, selectedId = null, handleRef, className }: ForemanChatLayerProps) {
+export function ForemanChatLayer({ messages, older, streaming, runHeld = false, restored, error, limitResumesAt = null, onWidgetAnswer, onWidgetDismiss, skillProposals, pending = null, answerAttachments = null, onSuggestion, onPrefill, onStop, onRetry, onContinue, onStopTask, actions, rawUrlFor, readFile, sharedFiles, onOpenTable, threads, routineRuns, messagesOlderLeft = false, windowStart = null, onOpenThread, underCrumb = false, framed = false, onStackElement, orbPaused, wrap, selectedId = null, handleRef, portrait = false, className }: ForemanChatLayerProps) {
     const tName = useTranslations('workspaceView.foreman')
     // A reply its message ends on is sent as the user's own message, word for word.
     const sendQuickReply = useMemo(() => (onSuggestion ? ({ text }: { text: string }) => onSuggestion(text) : undefined), [onSuggestion])
@@ -159,7 +164,8 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
         setScroller(conversationRef.current?.scrollRef.current ?? null)
         onStackElement?.(conversationRef.current?.contentRef.current ?? null)
     }, [onStackElement])
-    const scrollMask = useScrollFade(scroller, { fadeSize: SCROLL_FADE })
+    const scrollEdges = useScrollEdges(scroller, { fadeSize: SCROLL_FADE })
+    const scrollMask = scrollFadeMask(scrollEdges)
     const mentionAgents = useForemanMentionAgents()
     const mentions = useMemo(() => mentionTokensOf(mentionAgents, []), [mentionAgents])
     const foremanConversationId = useForemanStore(state => state.sessionId)
@@ -238,7 +244,7 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
 
     return (
         <FeatureRequestConversationProvider value={featureRequestConversation}>
-            <div ref={setRoot} className={cn('pointer-events-auto relative w-full', className)} style={{ contain: 'paint' }}>
+            <div ref={setRoot} data-chat-scrolled={portrait && scrollEdges.top > 0 ? '' : undefined} className={cn('pointer-events-auto relative w-full', portrait && PORTRAIT_HOST, className)} style={{ contain: 'paint' }}>
                 <Conversation className="relative z-10 h-full" contextRef={conversationRef}>
                     {/* The fade applies to this layer and not to `Conversation`: the back-to-bottom
                         button is its sibling, anchored at the edge where the fade is strongest, and
@@ -257,7 +263,7 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
                         <ConversationContent
                             scrollClassName="max-md:flex max-md:flex-col md:[container-type:size]"
                             className={cn(
-                                framed ? 'mx-auto w-full max-w-[var(--chat-column,none)]' : cn('justify-end gap-4 px-3 pb-5 max-md:mt-auto max-md:shrink-0 md:min-h-full', underCrumb ? 'pt-[8.5rem]' : 'pt-24'),
+                                framed ? cn('mx-auto w-full max-w-[var(--chat-column,none)]', portrait && 'pt-[var(--chat-top)]') : cn('justify-end gap-4 px-3 pb-5 max-md:mt-auto max-md:shrink-0 md:min-h-full', underCrumb ? 'pt-[8.5rem]' : 'pt-24'),
                                 'max-md:min-h-36'
                             )}
                         >
@@ -327,6 +333,12 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
                     </div>
                     <ConversationScrollButton pending={pendingCue} />
                 </Conversation>
+                {portrait && (
+                    <>
+                        <BlurVeil />
+                        <ChatPortrait face={<Orb size={44} facing="right" />} name={tName('name', foremanName)} />
+                    </>
+                )}
             </div>
         </FeatureRequestConversationProvider>
     )

@@ -26,7 +26,7 @@
     "chat": {
         "allConversations": "모든 대화",
         "pick": "왼쪽에서 동료를 고르세요.",
-        "card": "동료 카드"
+        "cardToggle": "{open, select, yes {{name} 카드 닫기} other {{name} 카드 열기}}"
     },
     "line": {
         "paused": "일시 중지됨",

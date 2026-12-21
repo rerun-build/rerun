@@ -1,17 +1,17 @@
 'use client'
 
-import { formatNumber, shortRelativeTime } from '@rerun/i18n/format'
+import { shortRelativeTime } from '@rerun/i18n/format'
 import { coworkerDetail, coworkerLine, coworkerNeedsYou, coworkerState, type CoworkerState, type MachineTransition } from '@rerun/contracts'
 import { CoworkerFace, useCoworkerPortraits } from '@rerun/ui/inbox'
 import type { BuddyMood } from '@rerun/ui/iso-grid'
 import { MOTION, TRANSITION } from '@rerun/ui/motion'
-import { StatusDot } from '@rerun/ui/primitives'
 import { AnimatePresence, motion } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useState, type ReactNode } from 'react'
 
 import { CoworkerGlanceHover, glanceActivityState, useCoworkerGlance } from '@/components/coworker-glance/CoworkerGlance'
 import { CONTEXT_KIT, CoworkerMenuItems, DROPDOWN_KIT, type CoworkerMenuActions } from '@/components/agent/CoworkerMenuItems'
+import { CoworkerStateChip } from '@/components/workspace-view/CoworkerStateChip'
 import { Button } from '@/components/ui/button'
 import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -102,7 +102,7 @@ export function CoworkerTile({ agent, preview, viewerId, selected, unseen, unsee
                             {preview && <span className={cn('shrink-0 tabular-nums group-hover:invisible group-focus-within:invisible', large ? 'text-[15px] text-muted-foreground/60' : 'text-[11px] text-muted-foreground [@media(hover:none)]:invisible', bold && 'font-medium text-foreground')}>{shortRelativeTime(preview.updatedAt, locale)}</span>}
                         </span>
                         <span className={cn('flex items-center', large ? 'gap-2' : 'mt-0.5 gap-1.5')}>
-                            <StateChip state={state} count={unseenCount} locale={locale} large={large} />
+                            <CoworkerStateChip state={state} count={unseenCount} locale={locale} large={large} />
                             <span className={cn('min-w-0 flex-1 truncate text-muted-foreground', large ? 'text-[15px] leading-5' : 'text-[13px] leading-[18px]')}>{lineText || '\u00a0'}</span>
                         </span>
                     </span>
@@ -118,48 +118,6 @@ export function CoworkerTile({ agent, preview, viewerId, selected, unseen, unsee
             <div>{tile}</div>
         </CoworkerGlanceHover>
     )
-}
-
-const MAX_COUNT = 99
-
-// Where it stands, at the start of its line, popping in as that state begins. Asleep, paused or at rest
-// it says nothing: the line is enough.
-function StateChip({ state, count, locale, large }: { state: CoworkerState; count: number; locale: string; large: boolean }) {
-    const t = useTranslations('workspaceView')
-    const chip = chipOf(state, count, locale, t)
-    return (
-        <AnimatePresence initial={false} mode="popLayout">
-            {chip && (
-                <motion.span key={state} {...MOTION.pop} className={cn('inline-flex shrink-0 items-center gap-1 rounded-md leading-none font-medium', large ? 'h-6 px-2 text-[13px]' : 'h-[18px] px-1.5 text-[11px]', chip.className)}>
-                    {chip.content}
-                </motion.span>
-            )}
-        </AnimatePresence>
-    )
-}
-
-function chipOf(state: CoworkerState, count: number, locale: string, t: ReturnType<typeof useTranslations<'workspaceView'>>): { className: string; content: ReactNode } | null {
-    if (state === 'waiting') return { className: 'bg-attention/12 text-attention', content: t('state.waiting') }
-    if (state === 'error') return { className: 'bg-destructive/10 text-destructive', content: t('state.error') }
-    if (state === 'working')
-        return {
-            className: 'bg-success/10 text-success',
-            content: (
-                <>
-                    <StatusDot tone="success" pulse className="size-1.5 [&>span]:size-1.5" />
-                    {t('line.working')}
-                </>
-            ),
-        }
-    if (state === 'done')
-        return {
-            className: 'bg-foreground/[0.07] text-foreground',
-            content: t.rich('state.doneCount', {
-                count: count > MAX_COUNT ? `${formatNumber(MAX_COUNT, locale)}+` : formatNumber(count, locale),
-                number: chunks => <span className="text-muted-foreground tabular-nums">{chunks}</span>,
-            }),
-        }
-    return null
 }
 
 function TileMenu({ agent, actions, onOpenChange, children }: { agent: IsoAgent; actions: CoworkerMenuActions; onOpenChange?: (open: boolean) => void; children: ReactNode }) {

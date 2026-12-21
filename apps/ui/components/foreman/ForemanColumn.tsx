@@ -21,7 +21,7 @@ import { useResetGeneral } from '@/components/agent/sheet/ResetGeneralDialog'
 import { ForemanBoardRoutines } from '@/components/foreman/ForemanBoardRoutines'
 import { ForemanDetails } from '@/components/foreman/ForemanDetails'
 import { DetailsColumn } from '@/components/workspace-view/DetailsColumn'
-import { CardToggle, DetailsToggle } from '@/components/workspace-view/DetailsToggle'
+import { CardToggle } from '@/components/workspace-view/DetailsToggle'
 import { useDetailsColumn, useDetailsOpen } from '@/components/workspace-view/useDetailsOpen'
 import { ForemanAlertDock } from '@/components/foreman/ForemanAlertDock'
 import { ForemanComposerSlot } from '@/components/foreman/ForemanComposerSlot'
@@ -31,6 +31,7 @@ import { useForemanGeneralWindow, useForemanThreadOnScreen, useForemanThreads } 
 import { threadStateOf } from '@/components/agent/sheet/ThreadBranch'
 import { FLOAT_CORNER_CLASSES, FLOAT_SIZE_CLASSES, floatSizeStyle } from '@/components/foreman/placement-classes'
 import { useForemanDrag } from '@/components/foreman/useForemanDrag'
+import { useForemanEscapeClose } from '@/components/foreman/useForemanEscapeClose'
 import { useForemanChat } from '@/components/foreman/useForemanChat'
 import { useForemanDockFeed } from '@/components/foreman/useForemanDockFeed'
 import { useForemanSurface } from '@/components/foreman/useForemanSurface'
@@ -293,20 +294,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         if (open) composerRef.current?.focus()
     }, [focusRequest, open])
 
-    // The orb at the head of the column is decorative: Escape and the header button are the only
-    // two exits. Opening an agent only sets the column back (BoardChatSplit): it returns when its
-    // sheet closes.
-    useEffect(() => {
-        if (!open) return
-        // An Escape typed in a dialog opened on top (the account, the checkout) closes the dialog,
-        // not the column it was opened from.
-        const onKeyDown = (event: KeyboardEvent) => {
-            if (event.key !== 'Escape' || event.defaultPrevented || (event.target instanceof Element && event.target.closest('[role="dialog"], [role="alertdialog"], [role="menu"]'))) return
-            useForemanStore.getState().close()
-        }
-        window.addEventListener('keydown', onKeyDown)
-        return () => window.removeEventListener('keydown', onKeyDown)
-    }, [open])
+    useForemanEscapeClose(open)
 
     // The queued message this render already handed over (see useQueuedFlush).
     const flushingRef = useRef<string | null>(null)
@@ -495,7 +483,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                             onResetGeneral={generalResettable ? generalReset.request : undefined}
                             onNewTask={startNewChat}
                             active={open === true}
-                            start={pinned ? <DetailsToggle label={tView('card', foremanName)} avatar={<Orb size={24} facing="right" />} /> : <CardToggle label={tView('card', foremanName)} avatar={<Orb size={24} facing="right" />} open={onRoutines} onToggle={() => useForemanStore.getState().setTab(onRoutines ? 'assistant' : 'routines')} />}
+                            start={pinned ? undefined : <CardToggle label={tView('card', foremanName)} avatar={<Orb size={24} facing="right" />} open={onRoutines} onToggle={() => useForemanStore.getState().setTab(onRoutines ? 'assistant' : 'routines')} />}
                             history={history(true)}
                             end={!pinned && <ForemanFrameActions placement={placement} />}
                             onConversation={onRoutines ? () => useForemanStore.getState().setTab('assistant') : undefined}
@@ -520,6 +508,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                         <ForemanSteps stepKey={inThread ? sessionId : 'general'} depth={inThread ? 1 : 0} travel={framed ? conversations : null}>
                             <ForemanChatLayer
                                 orbPaused={!open}
+                                portrait={pinned}
                                 messages={messages}
                                 older={generalWindow.edge}
                                 windowStart={generalWindow.windowStart}

@@ -26,7 +26,7 @@
     "chat": {
         "allConversations": "Усі розмови",
         "pick": "Виберіть колегу ліворуч.",
-        "card": "Картка колеги"
+        "cardToggle": "{open, select, yes {Закрити картку: {name}} other {Відкрити картку: {name}}}"
     },
     "line": {
         "paused": "Призупинено",

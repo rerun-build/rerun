@@ -26,7 +26,7 @@
     "chat": {
         "allConversations": "כל השיחות",
         "pick": "אפשר לבחור עמית מצד שמאל.",
-        "card": "כרטיס העמית"
+        "cardToggle": "{open, select, yes {סגירת הכרטיס של {name}} other {פתיחת הכרטיס של {name}}}"
     },
     "line": {
         "paused": "מושהה",

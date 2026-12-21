@@ -10,10 +10,10 @@ import { AgentLockedOverlay } from '@/components/agent/AgentLockedOverlay'
 import { AgentPanelChat } from '@/components/agent/AgentPanelChat'
 import { SHELL_SURFACE } from '@/components/workspace-view/shell-surface'
 import type { ChatsFilter } from '@/components/agent/sheet/AgentChatsList'
+import { ChatPortrait } from '@/components/agent/sheet/ChatPortrait'
 import { MachineTransitionOverlay } from '@/components/machine/MachineTransitionOverlay'
 import { useMachineTransition } from '@/components/machine/useMachineTransition'
 import { Skeleton, SkeletonChat } from '@/components/ui/skeleton'
-import { DetailsToggle } from '@/components/workspace-view/DetailsToggle'
 import { useOpenedAgents } from '@/hooks/useOpenedAgents'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import { ATTENTION_STATUSES } from '@/lib/board/attention'
@@ -57,6 +57,7 @@ export const SimpleChatPane = memo(function SimpleChatPane({ chats, onChatsChang
     const attentionCount = useMemo(() => sessions.filter(s => s.agentId === selectedAgentId && ATTENTION_STATUSES.has(s.status)).length, [sessions, selectedAgentId])
     // The coworker on screen when the page opens is simply there; every one picked after fades in.
     const [firstAgentId] = useState(selectedAgentId)
+    const nameOf = (id: string) => agents.find(a => a.id === id)?.name ?? tAgent('panelsShared.yourCoworker')
 
     return (
         <section aria-label={agent?.name} className="relative isolate mx-1.5 mb-1.5 flex min-h-0 min-w-0 flex-1 flex-col [--background:var(--shell-frame)] md:ms-0 md:me-2 md:mb-2">
@@ -73,13 +74,13 @@ export const SimpleChatPane = memo(function SimpleChatPane({ chats, onChatsChang
                     <AgentPanelChat
                         surfaceClassName={SHELL_SURFACE}
                         agentId={id}
-                        agentName={agents.find(a => a.id === id)?.name ?? tAgent('panelsShared.yourCoworker')}
+                        agentName={nameOf(id)}
                         selected={selectedAgentId === id && !locked}
                         chats={selectedAgentId === id && !locked ? chats : null}
                         onCloseChats={() => onChatsChange(null)}
                         onOpenChats={() => onChatsChange('all')}
                         chatsAttention={selectedAgentId === id ? attentionCount : 0}
-                        headerStart={<DetailsToggle label={t('card')} avatar={<CoworkerFace agentId={id} size={28} alive />} />}
+                        surfaceTop={selectedAgentId === id && locked ? undefined : <ChatPortrait face={<CoworkerFace agentId={id} size={44} alive />} name={nameOf(id)} />}
                         openSessionRequest={selectedAgentId === id ? openSessionRequest : null}
                         onOpenSessionConsumed={onOpenSessionConsumed}
                         newThreadRequest={newThreadFor === id}
@@ -100,13 +101,12 @@ export const SimpleChatPane = memo(function SimpleChatPane({ chats, onChatsChang
 
 const TAB_WIDTHS = ['w-16', 'w-28']
 
-// The docked chat's frame: the card button, the tabs and the conversations button on the frame, then the
-// surface with the conversation's column and the composer.
+// The docked chat's frame: the tabs and the conversations button on the frame, then the surface with the
+// conversation's column and the composer.
 function ChatPaneSkeleton() {
     return (
         <div aria-hidden className="flex h-full flex-col">
             <div className="flex min-h-12 shrink-0 items-end gap-1 px-2 pb-1.5">
-                <Skeleton className="size-9 rounded-md" />
                 <div className="flex min-w-0 flex-1 items-center gap-1 px-3">
                     {TAB_WIDTHS.map(width => (
                         <Skeleton key={width} className={cn('h-7 rounded-md', width)} />

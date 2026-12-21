@@ -11,7 +11,7 @@ export function CoworkerEmptyState({ agentId, onSuggestion }: { agentId: string;
     const t = useTranslations('chat.agentChat')
     const buddyMood = useAgentBuddyMood(agentId)
     return (
-        <ConversationEmptyState>
+        <ConversationEmptyState data-chat-empty="">
             <CoworkerFace agentId={agentId} mood={buddyMood} size={72} alive />
             <div className="space-y-1">
                 <h3 className="font-medium text-sm">{t('emptyTitle')}</h3>

@@ -62,7 +62,7 @@
     "chat": {
         "allConversations": "All conversations",
         "pick": "Pick a coworker on the left.",
-        "card": "Coworker card"
+        "cardToggle": "{open, select, yes {Close {name}'s card} other {Open {name}'s card}}"
     },
     "line": {
         "paused": "Paused",

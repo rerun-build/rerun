@@ -26,7 +26,7 @@
     "chat": {
         "allConversations": "Toate conversațiile",
         "pick": "Alegeți un coworker din stânga.",
-        "card": "Fișa coworkerului"
+        "cardToggle": "{open, select, yes {Închideți fișa lui {name}} other {Deschideți fișa lui {name}}}"
     },
     "line": {
         "paused": "În pauză",

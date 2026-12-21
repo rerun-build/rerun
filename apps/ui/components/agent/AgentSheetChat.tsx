@@ -119,7 +119,7 @@ export function AgentSheetChat({ uid, active, onScreen, agentId, sessionId, sess
     const composerPlaceholder = kind === 'general' || !sessionId || !title || title === NEW_THREAD_TITLE ? undefined : t('agentSheetChat.replyPlaceholder', { title })
 
     const header = originAgentName ? (
-        <div className="relative flex items-center gap-2 mx-3 mt-2 p-3 rounded-md border border-border bg-muted/50">
+        <div className="relative mx-3 mt-[calc(var(--chat-top,1rem)-0.5rem)] flex items-center gap-2 rounded-md border border-border bg-muted/50 p-3">
             <Stripes className="rounded-md" fade="right" />
             {originAgentId && <AgentBuddy agentId={originAgentId} size={20} animated={false} facing="right" className="relative" />}
             <p className="relative flex-1 min-w-0 text-xs text-muted-foreground">

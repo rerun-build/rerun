@@ -65,6 +65,7 @@ import { useMentionsStore } from '@/stores/mentions.store'
 import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useApproverComposerGate } from '@/hooks/useApprovalApprover'
+import { cn } from '@/lib/utils'
 import { track } from '@rerun/analytics/client'
 import { isClaudePlanOffered } from '@rerun/cloud/billing'
 import { contextPercentOf, contextWindowOf, ORGANIZATION_AUTHOR_ID, QUOTE_FROM_USER, runUsesScreen, screenSite } from '@rerun/contracts'
@@ -452,14 +453,14 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
 
     return (
         <FeatureRequestConversationProvider value={featureRequestConversation}>
-            <div ref={chatRootRef} data-quote-enabled={canQuote || undefined} className="relative flex flex-1 flex-col overflow-hidden">
+            <div ref={chatRootRef} data-chat-scrolled={active && scrollEdges.top > 0 ? '' : undefined} data-quote-enabled={canQuote || undefined} className="relative flex flex-1 flex-col overflow-hidden">
                 {header}
                 {/* An opened conversation lands on its latest message without scrolling the history
                     in front of the user. */}
                 <QuoteReplyContext value={canQuote ? quoteReply.context : null}>
                     <Conversation className="flex-1" contextRef={conversationRef} initial="instant">
                         <div className="h-full" style={{ maskImage: scrollMask, WebkitMaskImage: scrollMask }}>
-                            <ConversationContent className="mx-auto w-full max-w-[var(--chat-column,none)]">
+                            <ConversationContent className={cn('mx-auto w-full max-w-[var(--chat-column,none)]', !header && 'pt-[var(--chat-top,1rem)]')}>
                                 {historyAwaited && <SkeletonChat className="py-2" />}
                                 <OlderMessagesEdge rootRef={scrollRef} {...generalWindow.edge} />
                                 <ChatTranscript

@@ -7,10 +7,11 @@ import { BorderBeam } from '@rerun/ui'
 import { MOTION, TRANSITION } from '@rerun/ui/motion'
 import { StatusDot, useScrollFade } from '@rerun/ui/primitives'
 import { AnimatePresence, motion } from 'motion/react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { createContext, use, useEffect, useId, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from '@/components/ui/context-menu'
+import { CoworkerStateChip } from '@/components/workspace-view/CoworkerStateChip'
 import { isGeneralTab, type SessionTab } from '@/hooks/useSessionTabs'
 import { ATTENTION_STATUSES } from '@/lib/board/attention'
 import type { SessionStatus } from '@/lib/board/types'
@@ -263,7 +264,7 @@ function ThreadTab({ tab, active, state, onSelect, onClose, onCloseOthers, onRen
         >
             {active && <ActiveFill />}
             <button type="button" onClick={onSelect} onDoubleClick={onRename} className="flex min-w-0 items-center gap-1.5 after:absolute after:-inset-x-0.5 after:inset-y-0 after:content-['']">
-                <StateDot state={state} />
+                <TabStateMark state={state} />
                 <span className="relative max-w-[160px] truncate">{tab.title}</span>
             </button>
             <button
@@ -376,6 +377,14 @@ function TabFoot({ side }: { side: 'start' | 'end' }) {
             <path d="M12.5 0A12.5 10.75 0 0 1 0 10.75" fill="none" strokeWidth={1} vectorEffect="non-scaling-stroke" className="stroke-(--shell-edge)" />
         </svg>
     )
+}
+
+// A conversation waiting for the person says so in words, the same chip as the coworker's line in the list; a live
+// one keeps its dot.
+function TabStateMark({ state }: { state: TabState }) {
+    const locale = useLocale()
+    if (state !== 'needs') return <StateDot state={state} />
+    return <CoworkerStateChip state="waiting" count={0} locale={locale} large={false} />
 }
 
 export function StateDot({ state, className }: { state: TabState; className?: string }) {

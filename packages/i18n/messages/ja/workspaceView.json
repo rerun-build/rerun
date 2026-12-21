@@ -26,7 +26,7 @@
     "chat": {
         "allConversations": "すべての会話",
         "pick": "左側でコワーカーを選んでください。",
-        "card": "コワーカーのカード"
+        "cardToggle": "{open, select, yes {{name}のカードを閉じる} other {{name}のカードを開く}}"
     },
     "line": {
         "paused": "一時停止中",
