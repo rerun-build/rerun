@@ -3,6 +3,7 @@
 import { agentKindPolicy } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useCallback, useState } from 'react'
+import { toast } from 'sonner'
 
 import { ShareAgentDialog } from '@/components/agent/share/ShareAgentDialog'
 import { DeleteAgentDialog } from '@/components/dialogs/DeleteAgentDialog'
@@ -13,8 +14,10 @@ import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { useBoxViewer, useCanOnAgent, useSpaceIdsWhereCan } from '@/hooks/useBoxAccess'
 import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
+import { useNotificationPrefs } from '@/hooks/useNotificationPrefs'
 import type { IsoAgent } from '@/lib/board/types'
-import { ArrowRightIcon, CheckCheckIcon, CopyPlusIcon, Library, Link2, PanelRightIcon, PencilIcon, PlusIcon, StarIcon, Trash2Icon } from '@/lib/icons'
+import type { CoworkerRule } from '@/lib/notifications/prefs'
+import { ArrowRightIcon, BellOff, CalendarClock, CheckCheckIcon, CopyPlusIcon, Library, Link2, PanelRightIcon, PencilIcon, PlusIcon, StarIcon, Trash2Icon } from '@/lib/icons'
 import { useBoardStore } from '@/stores/board.store'
 import { useBuilderDialogsStore } from '@/stores/builder-dialogs.store'
 
@@ -71,7 +74,7 @@ export function CoworkerMenuItems({ agent, actions, kit: { Item, Separator, Sub,
     const onMoveToBox = policy.onBoard ? actions.onMoveToBox : undefined
     const movable = !!onMoveToBox
     const deletable = policy.deletable && features.createCoworkers && !!actions.onDelete
-    const opens = !!(actions.onNewConversation || actions.onOpenCard || actions.pin || (actions.onClearError && agent.status === 'error' && !agent.disabledAt))
+    const opens = policy.onBoard || !!(actions.onNewConversation || actions.onOpenCard || actions.pin || (actions.onClearError && agent.status === 'error' && !agent.disabledAt))
     const manages = renamable || shareable || duplicable || movable || !!actions.onSaveAsTemplate
     return (
         <>
@@ -99,6 +102,7 @@ export function CoworkerMenuItems({ agent, actions, kit: { Item, Separator, Sub,
                     {actions.pin.pinned ? t('unpin') : t('pin')}
                 </Item>
             )}
+            {policy.onBoard && <NotifyItems agent={agent} Item={Item} />}
             {opens && manages && <Separator />}
             {renamable && (
                 <TooltipDisabledReason reason={canEdit ? undefined : editReason} side="right" className="flex w-full">
@@ -161,6 +165,37 @@ export function CoworkerMenuItems({ agent, actions, kit: { Item, Separator, Sub,
                         </Item>
                     </TooltipDisabledReason>
                 </>
+            )}
+        </>
+    )
+}
+
+// What reaches the person from this coworker, switched off from its menu, with an Undo. The menu's
+// content mounts only while it is open, so the preferences are read then.
+function NotifyItems({ agent, Item }: { agent: IsoAgent; Item: MenuKit['Item'] }) {
+    const t = useTranslations('workspaceView.tile')
+    const { ruleOf, setCoworkerRule } = useNotificationPrefs()
+    const rule = ruleOf(agent.id)
+
+    const apply = (next: CoworkerRule, message: string) => {
+        const previous = rule
+        setCoworkerRule(agent.id, next)
+        toast(message, { action: { label: t('undo'), onClick: () => setCoworkerRule(agent.id, previous) } })
+    }
+
+    return (
+        <>
+            {rule.mode !== 'muted' && (
+                <Item onSelect={() => apply({ ...rule, mode: 'muted' }, t('muted', { name: agent.name }))} className="gap-2 whitespace-nowrap">
+                    <BellOff className="size-4" />
+                    <span className="truncate">{t('mute', { name: agent.name })}</span>
+                </Item>
+            )}
+            {rule.follow && (
+                <Item onSelect={() => apply({ ...rule, follow: false }, t('unfollowed', { name: agent.name }))} className="gap-2 whitespace-nowrap">
+                    <CalendarClock className="size-4" />
+                    {t('unfollow')}
+                </Item>
             )}
         </>
     )

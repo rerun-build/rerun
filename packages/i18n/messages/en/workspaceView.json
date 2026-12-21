@@ -53,6 +53,11 @@
     },
     "tile": {
         "more": "More for {name}",
+        "mute": "Mute {name}",
+        "muted": "{name} is muted.",
+        "unfollow": "Stop following its scheduled tasks",
+        "unfollowed": "You no longer follow {name}'s scheduled tasks.",
+        "undo": "Undo",
         "newConversation": "New conversation",
         "card": "Coworker card",
         "pin": "Pin to top",

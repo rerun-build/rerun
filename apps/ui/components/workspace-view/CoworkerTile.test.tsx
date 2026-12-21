@@ -11,6 +11,7 @@ import type { CoworkerPreview } from '@/stores/coworker-previews.store'
 // The menu reads the Boxes from the board; the tile itself does not.
 vi.mock('@/stores/board.store', () => ({ useBoardStore: (select: (state: { spaces: never[] }) => unknown) => select({ spaces: [] }) }))
 const access = vi.hoisted(() => ({ canManage: true }))
+vi.mock('@/hooks/useNotificationPrefs', () => ({ useNotificationPrefs: () => ({ ruleOf: () => ({ mode: 'default', follow: true }), setCoworkerRule: vi.fn() }) }))
 vi.mock('@/hooks/useBoxAccess', () => ({ useCanOnAgent: () => access.canManage, useRefusalOnAgent: () => (access.canManage ? null : 'box'), useSpaceIdsWhereCan: () => new Set() }))
 vi.mock('@rerun/ui/inbox', async importOriginal => ({ ...(await importOriginal<typeof import('@rerun/ui/inbox')>()), CoworkerFace: ({ mood }: { mood: string }) => createElement('span', { 'data-mood': mood }) }))
 
@@ -173,7 +174,7 @@ describe('CoworkerTile', () => {
     it('offers the same entries as the board, in its order', async () => {
         await render({ preview: preview() })
         await openMoreMenu()
-        expect(menuItems()).toEqual(['New conversation', 'Coworker card', 'Rename', 'Share', 'Duplicate', 'Move to Box', 'Delete'])
+        expect(menuItems()).toEqual(['New conversation', 'Coworker card', 'Mute Scout', 'Stop following its scheduled tasks', 'Rename', 'Share', 'Duplicate', 'Move to Box', 'Delete'])
     })
 
     it('renames the coworker from its menu', async () => {
