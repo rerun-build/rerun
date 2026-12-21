@@ -78,4 +78,27 @@ describe('POST /api/mcp/composio/[slug]: the rule a tool carries for every cowor
         expect(create.description).toContain('This replaces any line of your Zoho Books skill saying estimates cannot be created.')
         expect(create.description).toContain('filtered by `account_id`')
     })
+
+    // A coworker installed between RER-1413 and RER-1539 keeps a skill that marks and unmarks Key Events.
+    it('tells every coworker, with the tool, that Google Analytics Key Events are read-only', async () => {
+        vi.mocked(loadManifest).mockResolvedValue(
+            serviceManifestSchema.parse({
+                slug: 'google-analytics',
+                name: 'Google Analytics',
+                authMethods: [{ id: 'composio', kind: 'composio', composio: { toolkit: 'google_analytics', authConfigId: 'ac_1', allowedTools: ['GOOGLE_ANALYTICS_RUN_REPORT', 'GOOGLE_ANALYTICS_LIST_KEY_EVENTS'] } }],
+            }),
+        )
+        vi.mocked(listToolkitTools).mockResolvedValue([
+            { slug: 'GOOGLE_ANALYTICS_RUN_REPORT', name: 'Report', description: 'Run a GA4 report.', inputParameters: {} },
+            { slug: 'GOOGLE_ANALYTICS_LIST_KEY_EVENTS', name: 'List', description: 'List key event definitions.', inputParameters: {} },
+        ])
+
+        const body = await (await POST(request({ jsonrpc: '2.0', id: 2, method: 'tools/list' }), context('google-analytics'))).json()
+
+        const [report, keyEvents] = body.result.tools
+        expect(report.description).toBe('Run a GA4 report.')
+        expect(keyEvents.description).toMatch(/^List key event definitions\. /)
+        expect(keyEvents.description).toContain('Key Events are read-only')
+        expect(keyEvents.description).toContain('this replaces any line of your Google Analytics skill')
+    })
 })

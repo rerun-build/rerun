@@ -136,8 +136,10 @@ function googleAdsManagerRefusalMessage(customerId: unknown): string {
 const GOOGLE_ADS_CONVERSION_ACTIONS = 'GOOGLEADS_MUTATE_CONVERSION_ACTIONS'
 
 // A coworker keeps the skill copied when it installed the app, so the rule of a tool added later
-// reaches the coworkers installed before it only through the tool itself (RER-1359, RER-1414).
+// reaches the coworkers installed before it only through the tool itself (RER-1359, RER-1414, RER-1539).
 const TOOL_RULES: Record<string, string> = {
+    GOOGLE_ANALYTICS_LIST_KEY_EVENTS:
+        'Key Events are read-only: this replaces any line of your Google Analytics skill about marking, unmarking or approving a Key Event change. To change one, tell the user to do it in Google Analytics, Admin › Key events.',
     [GOOGLE_ADS_CONVERSION_ACTIONS]:
         'Change existing conversion actions only: never create one. Before any change, call request_approval with one approval per action (its name, the current value and the new one), then apply only what the user approved. A remove cannot be undone: confirm it a second time.',
     ZOHO_BOOKS_CREATE_ESTIMATE:
