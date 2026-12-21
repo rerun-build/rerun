@@ -80,16 +80,16 @@
         },
         "instead": "<name>{tools}</name> yerine",
         "sources": "Kaynaklar: {sources}",
-        "note": "Pro ayda {monthlyCredits} kredi içerir, {packCredits} kredi daha {packPrice}. Coworker'ınız maliyeti gösterir, harcamadan önce sorar."
+        "note": "Pro ayda {monthlyCredits} kredi içerir; {packPrice} ile {packMaxPrice} arasındaki paketler daha fazlasını ekler. Coworker'ınız maliyeti gösterir ve harcamadan önce sorar."
     },
     "faq": {
         "1": {
             "question": "Rerun'ı kullanmak için kredi öder miyim?",
-            "answer": "Hayır. Plan Rerun'ın kendisini kapsar: coworker'larınız, uygulamaları, belleği, skill'leri, rutinleri, her çalıştırma. Krediler yalnızca Rerun modelleri ve ücretli veri içindir. Kendi Claude ya da ChatGPT planınızla veya API anahtarınızla çalışan coworker hiç kredi harcamaz."
+            "answer": "Hayır. Plan Rerun'un kendisini kapsar: coworker'larınız, uygulamaları, bellek, skill'ler, rutinler ve her çalıştırma. Krediler yalnızca Rerun modelleri ve ücretli veriler içindir; sağlayıcının fiyatına hizmet masraflarımızı karşılayan küçük bir pay eklenir. Kendi Claude veya ChatGPT planınızda ya da API anahtarınızda çalışan coworker hiç kredi harcamaz."
         },
         "2": {
             "question": "Kredim biterse ne olur?",
-            "answer": "Kendi yapay zekanızla çalışan coworker'lar sürer. Rerun modellerindekiler ve ücretli veri, bir sonraki ayın {monthlyCredits} kredisini ya da süresi dolmayan {packPrice} fiyatlı {packCredits} kredilik paketi bekler."
+            "answer": "Kendi yapay zekanızla çalışan coworker'lar çalışmaya devam eder. Rerun modellerini ve ücretli verileri kullananlar, gelecek ayın {monthlyCredits} kredisini ya da süresi hiç dolmayan, {packPrice} ile {packMaxPrice} arasındaki bir kredi paketini bekler."
         },
         "3": {
             "question": "Krediler sonraki aya devreder mi?",

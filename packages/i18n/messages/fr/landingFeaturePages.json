@@ -19,7 +19,7 @@
                 "5": "{connectors}+ apps",
                 "6": "Votre propre IA, sans surcoût"
             },
-            "extras": "LinkedIn Pro, WhatsApp Pro et Slack Pro sont des apps payantes ; des crédits en plus s’achètent par packs de {packCredits} pour {packPrice}.",
+            "extras": "LinkedIn Pro, WhatsApp Pro et Slack Pro sont des apps payantes, et des crédits en plus s'achètent en packs de {packPrice} à {packMaxPrice}.",
             "cta": "Voir les offres"
         },
         "faq": {
@@ -87,10 +87,10 @@
                 },
                 "3": {
                     "title": "Il travaille et rend compte",
-                    "body": "Chaque exécution laisse un fil de ce qu’il a fait. Il s’arrête pour demander quand il a besoin de vous, et retient chaque correction.",
+                    "body": "Chaque exécution laisse une conversation avec ce qu'elle a fait. Elle s'arrête pour vous demander quand elle a besoin de vous, et retient chaque correction.",
                     "ui": {
-                        "1": "Fils",
-                        "2": "Automatisations",
+                        "1": "Conversations",
+                        "2": "Automatiques",
                         "3": "Pour vous"
                     }
                 }
@@ -168,7 +168,7 @@
                 },
                 "3": {
                     "title": "Laissez-le faire le point",
-                    "body": "Il surveille votre workspace seul. Quand quelque chose mérite votre temps, il ouvre un fil avec une prochaine étape.",
+                    "body": "Il surveille votre workspace de lui-même. Quand quelque chose mérite votre temps, il ouvre une conversation avec une prochaine étape.",
                     "ui": {
                         "1": "Faire des check-ins de lui-même",
                         "2": "Général",
@@ -211,7 +211,7 @@
                 },
                 "4": {
                     "question": "Que se passe-t-il pendant un check-in ?",
-                    "answer": "Une fois par jour, pendant vos heures de travail, il lit vos Coworkers, leurs exécutions, le Brain et les données partagées. Il ne change rien. Si quelque chose vous concerne, il ouvre un fil avec ce qu’il a vu et une étape suggérée, et l’envoie sur votre téléphone."
+                    "answer": "Une fois par jour, pendant vos heures de travail, il lit vos coworkers, leurs exécutions, le Brain et les données partagées. Il ne modifie rien. Si quelque chose a besoin de vous, il ouvre une conversation avec ce qu'il a vu et une étape suggérée, et l'envoie sur votre téléphone."
                 },
                 "5": {
                     "question": "Validera-t-il des choses sans moi ?",
@@ -249,9 +249,9 @@
                 },
                 "3": {
                     "title": "Lisez la chaîne",
-                    "body": "Chaque relais ouvre un fil chez le Coworker qui le reçoit, listé sous Tous, avec la demande et la réponse.",
+                    "body": "Chaque passation ouvre une conversation chez le coworker visé, listée sous Toutes, avec ce qui a été demandé et ce qui est revenu.",
                     "ui": {
-                        "1": "Fils",
+                        "1": "Conversations",
                         "2": "Tous"
                     }
                 }
@@ -279,7 +279,7 @@
             "faq": {
                 "1": {
                     "question": "Comment un Coworker passe-t-il le travail à un autre ?",
-                    "answer": "Il écrit à l’autre par son @handle, comme vous le feriez, et transmet ce qu’il a trouvé. L’autre travaille dans son propre fil et répond. Un Coworker réveillé par la fin d’un travail prend le relais."
+                    "answer": "Il écrit à l'autre par son @handle, comme vous le feriez, et lui transmet ce qu'il a trouvé. L'autre travaille dans une conversation à lui et répond. Un coworker réveillé par la fin d'une tâche reprend à partir de là."
                 },
                 "2": {
                     "question": "Dois-je câbler la chaîne moi-même ?",
@@ -695,7 +695,7 @@
             "faq": {
                 "1": {
                     "question": "Comment sont facturées les données ?",
-                    "answer": "Chaque appel se paie en crédits Rerun. Pro inclut {monthlyCredits} crédits par mois, et un pack de {packCredits} crédits coûte {packPrice}, n’expire jamais et s’entame une fois les crédits du mois épuisés."
+                    "answer": "Chaque appel est payé avec vos crédits Rerun. Pro inclut {monthlyCredits} crédits par mois, et un pack de crédits, de {packPrice} à {packMaxPrice}, n'expire jamais et est utilisé une fois les crédits du mois épuisés."
                 },
                 "2": {
                     "question": "Un Coworker dépensera-t-il des crédits sans demander ?",
@@ -914,7 +914,7 @@
                 },
                 "3": {
                     "title": "Lisez l’exécution le matin",
-                    "body": "Chaque exécution automatisée ouvre son propre fil. S’il a besoin de vous à 3 h du matin, il se met en pause et attend votre réponse.",
+                    "body": "Chaque exécution automatique ouvre sa propre conversation. Si elle a besoin de vous à 3 h du matin, elle se met en pause et attend votre réponse.",
                     "ui": {
                         "1": "Automatisations",
                         "2": "Pour vous"
@@ -952,7 +952,7 @@
                 },
                 "3": {
                     "question": "Une exécution planifiée se souvient-elle de la précédente ?",
-                    "answer": "Chaque exécution ouvre un nouveau fil. Ce qui se transmet, c’est la mémoire du Coworker et sa base de données : une tâche qui doit savoir où elle en était l’y note."
+                    "answer": "Chaque exécution ouvre une nouvelle conversation. Ce qui se transmet, c'est la mémoire du coworker et sa base de données : une tâche qui doit savoir où elle en était le note là."
                 },
                 "4": {
                     "question": "Puis-je tester une routine avant sa mise en service ?",
@@ -979,7 +979,7 @@
             "steps": {
                 "1": {
                     "title": "Il s’arrête et demande",
-                    "body": "Avant une étape qui engage, il affiche une carte : une question, une validation, une dépense ou une connexion. Le fil indique Pour vous.",
+                    "body": "Avant une étape lourde de conséquences, il affiche une carte : une question, une approbation, une dépense ou une connexion. La conversation indique Vous êtes attendu.",
                     "ui": {
                         "1": "Validation requise",
                         "2": "Pour vous"
@@ -1034,7 +1034,7 @@
                 },
                 "3": {
                     "question": "Que se passe-t-il si personne ne répond ?",
-                    "answer": "L’exécution attend, et le fil garde son badge Pour vous. Une exécution lancée à 3 h du matin se met en pause de même et reprend sur votre réponse, quand vous la donnez. Rien n’est sauté faute de regard."
+                    "answer": "L'exécution attend, et la conversation garde son badge Vous êtes attendu. Une exécution lancée à 3 h du matin se met en pause de la même façon et reprend dès votre réponse, quand vous voulez. Rien n'est sauté parce que personne ne regardait."
                 },
                 "4": {
                     "question": "Le Chief of Staff peut-il répondre à ma place ?",

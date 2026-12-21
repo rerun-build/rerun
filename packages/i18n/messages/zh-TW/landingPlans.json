@@ -80,16 +80,16 @@
         },
         "instead": "取代 <name>{tools}</name>",
         "sources": "資料來源：{sources}",
-        "note": "Pro 每月包含 {monthlyCredits} 點，另外加購 {packCredits} 點為 {packPrice}。您的同事會顯示費用，並在花費前先詢問。"
+        "note": "Pro 每月含 {monthlyCredits} 點數，{packPrice} 至 {packMaxPrice} 的點數包可補充。同事會顯示費用，花費前先詢問。"
     },
     "faq": {
         "1": {
             "question": "使用 Rerun 需要付點數嗎？",
-            "answer": "不用。方案涵蓋 Rerun 本身：您的同事、他們的 App、記憶、技能、例行工作和每一次執行。點數只用於 Rerun 模型和付費資料。使用您自己的 Claude 或 ChatGPT 方案或 API 金鑰的同事不會花費任何點數。"
+            "answer": "不會。方案涵蓋 Rerun 本身：同事、應用程式、記憶、技能、例行任務和每次執行。點數只用於 Rerun 模型和付費資料，依供應商價格加少量服務費。使用您自己的 Claude 或 ChatGPT 方案或 API 金鑰的同事不消耗點數。"
         },
         "2": {
             "question": "點數用完會怎樣？",
-            "answer": "使用您自己 AI 的同事會繼續工作。使用 Rerun 模型和付費資料的同事則會等到下個月的 {monthlyCredits} 點，或購買 {packCredits} 點加購包 {packPrice}（永不過期）。"
+            "answer": "使用您自有 AI 的同事照常工作。使用 Rerun 模型和付費資料的同事，要等下月的 {monthlyCredits} 點數，或一個永不過期的點數包（{packPrice} 至 {packMaxPrice}）。"
         },
         "3": {
             "question": "點數會累積到下個月嗎？",

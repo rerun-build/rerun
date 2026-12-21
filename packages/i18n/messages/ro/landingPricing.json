@@ -54,7 +54,7 @@
     },
     "socialApps": {
         "label": "Suplimente",
-        "caption": "Acces complet la cont, exact ca dumneavoastră.",
+        "caption": "Coworkerii dumneavoastră, în aplicațiile în care lucrați",
         "lede": "Tot ce faceți de mână pot face și coworkerii.",
         "details": "Ce le permite {app} coworkerilor",
         "add": "Adăugați {app}",
@@ -70,6 +70,12 @@
                 "send": "Trimiteți mesaje, fișiere, mesaje vocale",
                 "reply": "Citiți și răspundeți la orice chat",
                 "check": "Verificați numere pe WhatsApp"
+            },
+            "slack_slot": {
+                "answer": "Preia sarcini dintr-un DM sau o mențiune",
+                "post": "Postează pe canale, trimite DM-uri",
+                "read": "Citește canale și fire de discuție",
+                "share": "Partajează fișiere și reacționează"
             }
         }
     },
@@ -285,7 +291,7 @@
             },
             "updates": {
                 "question": "Primesc funcții noi?",
-                "answer": "Da. Un spațiu de lucru pe viață rulează același Rerun ca oricare altul, actualizări incluse."
+                "answer": "Păstrați funcțiile și limitele ofertei cumpărate, funcționale, cu actualizări de securitate și mentenanță. Funcțiile noi pot fi rezervate abonamentelor sau vândute separat."
             }
         }
     },

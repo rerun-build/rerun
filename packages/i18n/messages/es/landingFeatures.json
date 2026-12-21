@@ -96,7 +96,7 @@
                 "autopilot": {
                     "eyebrow": "Piloto automático",
                     "title": "Lo que decide mientras no estás.",
-                    "body": "Escribes las reglas una vez: cuánto puede aprobar, qué no debe enviar nunca, qué hacer cuando un Coworker duda. El piloto automático responde dentro de ellas para que el trabajo termine, y todo lo que decidió está en el hilo cuando vuelves. Lo que quede fuera de ellas te sigue esperando."
+                    "body": "Escribes las reglas una vez: cuánto puede aprobar, qué nunca debe enviar, qué hacer cuando un coworker duda. El piloto automático responde dentro de ellas para que el trabajo termine, y todo lo que decidió queda en la conversación cuando vuelves. Lo que queda fuera de las reglas sigue esperándote."
                 }
             },
             "faq": {
@@ -110,7 +110,7 @@
                 },
                 "third": {
                     "question": "¿Qué hace exactamente el piloto automático?",
-                    "answer": "Cuando un Coworker se detiene para preguntar algo y no estás, el piloto automático le responde según las reglas que fijaste, para que la ejecución termine en vez de esperar. Todo lo que decidió está en el hilo cuando vuelves."
+                    "answer": "Cuando un coworker se detiene a preguntar algo y no estás, el piloto automático responde según tus reglas, así la ejecución termina en lugar de esperar. Todo lo que decidió queda en la conversación cuando vuelves."
                 }
             },
             "templatesTitle": "Dale un equipo que dirigir."
@@ -207,7 +207,7 @@
                 },
                 "third": {
                     "title": "Cada ejecución queda registrada",
-                    "body": "Qué preguntó, quién respondió y qué hizo después queda en el hilo. Nada pasa fuera de la página."
+                    "body": "Lo que preguntó, quién respondió y lo que hizo después quedan en la conversación. Nada ocurre fuera de la página."
                 }
             },
             "faq": {
@@ -365,7 +365,7 @@
                 },
                 "second": {
                     "question": "¿Todos lo ven todo?",
-                    "answer": "Dentro de un workspace, sí: el mismo tablero, los mismos Coworkers, los mismos hilos. Si algo debe quedar aparte, ponlo en su propio workspace e invita solo a quien lo necesite."
+                    "answer": "Dentro de un workspace, sí: el mismo board, los mismos coworkers, las mismas conversaciones. Si algo debe quedar aparte, ponlo en su propio workspace e invita solo a quien lo necesite."
                 },
                 "third": {
                     "question": "¿Un compañero puede hablar con un Coworker que contraté yo?",
@@ -379,7 +379,7 @@
             "title": "Tus Coworkers se pasan el trabajo.",
             "lede": "Uno encuentra los leads, el siguiente les escribe, un tercero los registra en tu CRM. Nadie copia nada entre ellos, y lees toda la cadena en un solo lugar.",
             "metaTitle": "Coworkers de IA que se pasan el trabajo",
-            "metaDescription": "Un Coworker encuentra los leads, otro les escribe, un tercero los registra en tu CRM. Se pasan el trabajo directamente y dejan un solo hilo legible.",
+            "metaDescription": "Un coworker encuentra los leads, otro les escribe, un tercero los archiva en tu CRM. Se pasan el trabajo directamente y dejan una conversación legible.",
             "stageCaption": "Tres Coworkers pasándose el mismo trabajo, uno tras otro.",
             "points": {
                 "first": {
@@ -391,14 +391,14 @@
                     "body": "Comparten las herramientas conectadas del workspace y su segundo cerebro, así que no hay que explicar nada dos veces."
                 },
                 "third": {
-                    "title": "Un solo hilo que leer",
+                    "title": "Una conversación para leer",
                     "body": "La cadena aparece en el tablero en directo: quién hizo qué, en qué orden y qué salió de ello."
                 }
             },
             "faq": {
                 "first": {
                     "question": "¿Cómo se pasan trabajo los Coworkers?",
-                    "answer": "Un Coworker puede escribir a otro como lo harías tú, pasándole lo que encontró. La cadena se ve en el tablero, y puedes seguirla sin abrir tres hilos."
+                    "answer": "Un coworker puede escribir a otro como lo harías tú, pasándole lo que encontró. La cadena se desarrolla en el board y puedes seguirla sin abrir tres conversaciones."
                 },
                 "second": {
                     "question": "¿Tengo que conectar la cadena yo mismo?",

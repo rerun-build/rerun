@@ -96,7 +96,7 @@
                 "autopilot": {
                     "eyebrow": "Piloto automático",
                     "title": "O que ele decide enquanto você está fora.",
-                    "body": "Você escreve as regras uma vez: quanto ele pode aprovar, o que nunca deve enviar, o que fazer quando um Coworker está em dúvida. O piloto automático responde dentro delas para o trabalho terminar, e tudo o que ele decidiu fica no tópico quando você volta. O que ficar fora das regras continua esperando por você."
+                    "body": "Você escreve as regras uma vez: quanto ele pode aprovar, o que nunca deve enviar, o que fazer quando um coworker tem dúvida. O piloto automático responde dentro delas para o trabalho terminar, e tudo o que decidiu está na conversa quando você voltar. O que fica fora das regras continua esperando por você."
                 }
             },
             "faq": {
@@ -110,7 +110,7 @@
                 },
                 "third": {
                     "question": "O que exatamente o piloto automático faz?",
-                    "answer": "Quando um Coworker para para perguntar algo e você não está, o piloto automático responde pelas regras que você definiu, e a execução termina em vez de esperar. Tudo o que ele decidiu fica no tópico quando você volta."
+                    "answer": "Quando um coworker para para perguntar algo e você não está, o piloto automático responde pelas regras que você definiu, e a execução termina em vez de esperar. Tudo o que ele decidiu está na conversa quando você voltar."
                 }
             },
             "templatesTitle": "Dê a ele uma equipe para gerenciar."
@@ -207,7 +207,7 @@
                 },
                 "third": {
                     "title": "Toda execução fica registrada",
-                    "body": "O que ele perguntou, quem respondeu e o que fez depois ficam no tópico. Nada acontece fora da página."
+                    "body": "O que foi perguntado, quem respondeu e o que veio depois ficam na conversa. Nada acontece fora da página."
                 }
             },
             "faq": {
@@ -365,7 +365,7 @@
                 },
                 "second": {
                     "question": "Todo mundo vê tudo?",
-                    "answer": "Dentro de um workspace, sim: mesmo quadro, mesmos Coworkers, mesmos tópicos. Se algo deve ficar separado, crie outro workspace e convide só quem precisa."
+                    "answer": "Dentro de um workspace, sim: o mesmo board, os mesmos coworkers, as mesmas conversas. Se algo deve ficar separado, coloque em um workspace próprio e convide só quem precisa."
                 },
                 "third": {
                     "question": "Um colega pode falar com um Coworker que eu contratei?",
@@ -379,7 +379,7 @@
             "title": "Seus Coworkers passam trabalho uns aos outros.",
             "lede": "Um encontra os leads, outro escreve para eles, um terceiro os registra no seu CRM. Ninguém copia nada entre eles, e você lê a cadeia inteira em um só lugar.",
             "metaTitle": "Coworkers de IA que passam trabalho uns aos outros",
-            "metaDescription": "Um Coworker encontra os leads, o próximo escreve para eles, um terceiro os registra no seu CRM. Passam o trabalho direto e deixam um só tópico claro.",
+            "metaDescription": "Um coworker encontra os leads, o seguinte escreve para eles, um terceiro os registra no seu CRM. Eles repassam o trabalho e deixam uma conversa legível.",
             "stageCaption": "Três Coworkers passando o mesmo trabalho adiante.",
             "points": {
                 "first": {
@@ -391,14 +391,14 @@
                     "body": "Eles dividem as ferramentas conectadas do workspace e o segundo cérebro, então nada precisa ser explicado duas vezes."
                 },
                 "third": {
-                    "title": "Um tópico para ler",
+                    "title": "Uma conversa para ler",
                     "body": "A cadeia aparece no quadro enquanto acontece: quem fez o quê, em que ordem e o que saiu disso."
                 }
             },
             "faq": {
                 "first": {
                     "question": "Como os Coworkers passam trabalho uns aos outros?",
-                    "answer": "Um Coworker pode mandar mensagem a outro como você faria, passando o que encontrou. A cadeia se desenrola no quadro e você acompanha sem abrir três tópicos."
+                    "answer": "Um coworker pode mandar mensagem para outro como você faria, repassando o que encontrou. A cadeia acontece no board, e você a acompanha sem abrir três conversas."
                 },
                 "second": {
                     "question": "Preciso montar a cadeia eu mesmo?",

@@ -80,16 +80,16 @@
         },
         "instead": "<name>{tools}</name>の代わりに",
         "sources": "情報源：{sources}",
-        "note": "Proには毎月{monthlyCredits}クレジットが含まれ、追加の{packCredits}クレジットは{packPrice}です。コワーカーは費用を示し、使う前に確認します。"
+        "note": "Proには毎月{monthlyCredits}クレジットが含まれ、{packPrice}から{packMaxPrice}までのパックで追加できます。コワーカーは費用を示し、使う前に確認します。"
     },
     "faq": {
         "1": {
             "question": "Rerunを使うのにクレジットは必要ですか？",
-            "answer": "いいえ。プランにRerun本体が含まれます：コワーカー、アプリ、メモリ、スキル、ルーティン、すべての実行。クレジットはRerunのモデルと有料データにだけ使います。ご自身のClaudeやChatGPTのプラン、APIキーで動くコワーカーは、クレジットを消費しません。"
+            "answer": "いいえ。プランにはRerun本体が含まれます。コワーカー、アプリ、メモリ、スキル、ルーティン、すべての実行です。クレジットはRerunのモデルと有料データにだけ使われ、価格はプロバイダー価格に、サービス手数料をまかなう少額を上乗せしたものです。ご自身のClaudeやChatGPTのプラン、APIキーで動くコワーカーは、クレジットを使いません。"
         },
         "2": {
             "question": "クレジットがなくなったらどうなりますか？",
-            "answer": "ご自身のAIで動くコワーカーは働き続けます。Rerunのモデルや有料データを使うものは、翌月の{monthlyCredits}クレジットか、期限のない{packCredits}クレジットのパック（{packPrice}）まで待機します。"
+            "answer": "ご自身のAIで動くコワーカーは動き続けます。Rerunのモデルや有料データを使うコワーカーは、翌月の{monthlyCredits}クレジットか、期限のない{packPrice}から{packMaxPrice}までのクレジットパックを待ちます。"
         },
         "3": {
             "question": "クレジットは繰り越せますか？",

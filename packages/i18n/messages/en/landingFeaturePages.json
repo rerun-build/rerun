@@ -1,7 +1,7 @@
 {
     "_context": {
         "hub.all.lead": "{count} is the number of features listed on the page.",
-        "hub.included.extras": "{packCredits} and {packPrice} are the size and the price of a pack of Rerun credits.",
+        "hub.included.extras": "{packPrice} and {packMaxPrice} are the prices of the smallest and the largest pack of Rerun credits.",
         "items.bring-your-own-ai.abilities.backups.line": "{maxBackups} is how many backup models a workspace can list.",
         "items.bring-your-own-ai.plate.job": "Job of that example Coworker, under its name on the plate.",
         "items.bring-your-own-ai.plate.name": "Name of the example Coworker on the name plate of the demo.",
@@ -62,7 +62,7 @@
         "items.human-in-the-loop.steps.3.ui.1": "The app's own UI label: the main button, shown in the strip under the step. Use the label the translated app shows.",
         "items.human-in-the-loop.steps.3.ui.2": "The app's own UI label: a button, shown in the strip under the step. Use the label the translated app shows.",
         "items.human-in-the-loop.steps.3.ui.3": "The app's own UI label: what a field holds (placeholder or example value), shown in the strip under the step. Use the label the translated app shows.",
-        "items.lead-data.faq.1.answer": "{monthlyCredits} is the credits Pro includes each month; {packCredits} and {packPrice} are the size and the price of a credit pack.",
+        "items.lead-data.faq.1.answer": "{monthlyCredits} is the credits Pro includes each month; {packPrice} and {packMaxPrice} are the prices of the smallest and the largest credit pack.",
         "items.lead-data.plate.job": "Job of that example Coworker, under its name on the plate.",
         "items.lead-data.plate.name": "Name of the example Coworker on the name plate of the demo.",
         "items.lead-data.steps.1.ui.1": "The app's own UI label: a @handle or #computer name typed in the chat (keep the @ or #, the handle may stay as is), shown in the strip under the step. Use the label the translated app shows.",
@@ -189,7 +189,7 @@
                 "5": "{connectors}+ apps",
                 "6": "Your own AI at no extra cost"
             },
-            "extras": "LinkedIn Pro, WhatsApp Pro and Slack Pro are paid apps, and more credits come in packs of {packCredits} for {packPrice}.",
+            "extras": "LinkedIn Pro, WhatsApp Pro and Slack Pro are paid apps, and more credits come in packs from {packPrice} to {packMaxPrice}.",
             "cta": "See the plans"
         },
         "faq": {
@@ -257,10 +257,10 @@
                 },
                 "3": {
                     "title": "It works and reports back",
-                    "body": "Each run leaves a thread with what it did. It stops to ask when it needs you, and remembers each correction.",
+                    "body": "Each run leaves a conversation with what it did. It stops to ask when it needs you, and remembers each correction.",
                     "ui": {
-                        "1": "Threads",
-                        "2": "Automations",
+                        "1": "Conversations",
+                        "2": "Automatic",
                         "3": "Needs you"
                     }
                 }
@@ -338,7 +338,7 @@
                 },
                 "3": {
                     "title": "Let it check in",
-                    "body": "It looks at your workspace on its own. When something deserves your time, it opens a thread with one next step.",
+                    "body": "It looks at your workspace on its own. When something deserves your time, it opens a conversation with one next step.",
                     "ui": {
                         "1": "Check in on its own",
                         "2": "General",
@@ -381,7 +381,7 @@
                 },
                 "4": {
                     "question": "What happens during a check-in?",
-                    "answer": "Once a day, during your working hours, it reads your Coworkers, their runs, the Brain and the shared data. It changes nothing. If something needs you, it opens a thread with what it saw and one suggested step, and sends it to your phone."
+                    "answer": "Once a day, during your working hours, it reads your Coworkers, their runs, the Brain and the shared data. It changes nothing. If something needs you, it opens a conversation with what it saw and one suggested step, and sends it to your phone."
                 },
                 "5": {
                     "question": "Will it approve things without me?",
@@ -419,9 +419,9 @@
                 },
                 "3": {
                     "title": "Read the chain",
-                    "body": "Each handoff opens a thread on the Coworker it reaches, listed under All, with what was asked and what came back.",
+                    "body": "Each handoff opens a conversation on the Coworker it reaches, listed under All, with what was asked and what came back.",
                     "ui": {
-                        "1": "Threads",
+                        "1": "Conversations",
                         "2": "All"
                     }
                 }
@@ -449,7 +449,7 @@
             "faq": {
                 "1": {
                     "question": "How does one Coworker hand work to another?",
-                    "answer": "It messages the other by its @handle, the way you would, and passes on what it found. The other works in a thread of its own and answers back. A Coworker woken by the end of a job picks up from there."
+                    "answer": "It messages the other by its @handle, the way you would, and passes on what it found. The other works in a conversation of its own and answers back. A Coworker woken by the end of a job picks up from there."
                 },
                 "2": {
                     "question": "Do I have to wire the chain myself?",
@@ -865,7 +865,7 @@
             "faq": {
                 "1": {
                     "question": "How is paid data billed?",
-                    "answer": "Each call is paid from your Rerun credits. Pro includes {monthlyCredits} credits every month, and a pack of {packCredits} credits costs {packPrice}, never expires and is drawn on once the month’s credits are spent."
+                    "answer": "Each call is paid from your Rerun credits. Pro includes {monthlyCredits} credits every month, and a credit pack, from {packPrice} to {packMaxPrice}, never expires and is drawn on once the month’s credits are spent."
                 },
                 "2": {
                     "question": "Will a Coworker spend credits without asking?",
@@ -1084,7 +1084,7 @@
                 },
                 "3": {
                     "title": "Read the run in the morning",
-                    "body": "Each automated run opens its own thread. If it needs you at 3am, it pauses and waits for your answer.",
+                    "body": "Each automated run opens its own conversation. If it needs you at 3am, it pauses and waits for your answer.",
                     "ui": {
                         "1": "Automations",
                         "2": "Needs you"
@@ -1122,7 +1122,7 @@
                 },
                 "3": {
                     "question": "Does a scheduled run remember the last one?",
-                    "answer": "Each run opens a fresh thread. What carries over is the Coworker’s memory and its database, so a task that must know where it left off writes it down there."
+                    "answer": "Each run opens a fresh conversation. What carries over is the Coworker’s memory and its database, so a task that must know where it left off writes it down there."
                 },
                 "4": {
                     "question": "Can I test a routine before it goes live?",
@@ -1149,7 +1149,7 @@
             "steps": {
                 "1": {
                     "title": "It stops and asks",
-                    "body": "Before a consequential step, it shows a card: a question, an approval, a spend or a sign-in. The thread reads Needs you.",
+                    "body": "Before a consequential step, it shows a card: a question, an approval, a spend or a sign-in. The conversation reads Needs you.",
                     "ui": {
                         "1": "Approval required",
                         "2": "Needs you"
@@ -1204,7 +1204,7 @@
                 },
                 "3": {
                     "question": "What happens if nobody answers?",
-                    "answer": "The run waits, and the thread keeps its Needs you badge. A run started at 3am pauses the same way and resumes from your answer whenever you give it. Nothing is skipped because nobody was watching."
+                    "answer": "The run waits, and the conversation keeps its Needs you badge. A run started at 3am pauses the same way and resumes from your answer whenever you give it. Nothing is skipped because nobody was watching."
                 },
                 "4": {
                     "question": "Can the Chief of Staff answer for me?",

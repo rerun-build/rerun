@@ -19,7 +19,7 @@
                 "5": "{connectors}+ uygulama",
                 "6": "Kendi yapay zekanız, ek ücret olmadan"
             },
-            "extras": "LinkedIn Pro, WhatsApp Pro ve Slack Pro ücretli uygulamadır; ek krediler {packCredits} kredilik paketlerle {packPrice}.",
+            "extras": "LinkedIn Pro, WhatsApp Pro ve Slack Pro ücretli uygulamalardır; daha fazla kredi {packPrice} ile {packMaxPrice} arasındaki paketlerle gelir.",
             "cta": "Planları görün"
         },
         "faq": {
@@ -87,10 +87,10 @@
                 },
                 "3": {
                     "title": "Çalışır ve rapor verir",
-                    "body": "Her çalıştırma, yaptıklarını anlatan bir konu bırakır. Size ihtiyaç duyunca durup sorar, her düzeltmeyi hatırlar.",
+                    "body": "Her çalıştırma, yaptıklarını anlatan bir konuşma bırakır. Size ihtiyaç duyduğunda durup sorar, her düzeltmeyi hatırlar.",
                     "ui": {
-                        "1": "Konular",
-                        "2": "Otomasyonlar",
+                        "1": "Konuşmalar",
+                        "2": "Otomatik",
                         "3": "Sizi bekliyor"
                     }
                 }
@@ -168,7 +168,7 @@
                 },
                 "3": {
                     "title": "Kendisi kontrol etsin",
-                    "body": "Çalışma alanınıza kendiliğinden bakar. Zamanınızı hak eden bir şey olunca tek bir sonraki adımla konu açar.",
+                    "body": "Çalışma alanınıza kendiliğinden bakar. Zamanınıza değer bir şey çıkarsa, tek bir sonraki adımla bir konuşma açar.",
                     "ui": {
                         "1": "Kendi kendine check-in yapsın",
                         "2": "Genel",
@@ -211,7 +211,7 @@
                 },
                 "4": {
                     "question": "Bir check-in sırasında ne olur?",
-                    "answer": "Günde bir kez, çalışma saatlerinizde Coworker'larınızı, çalıştırmalarını, Brain'i ve ortak verileri okur. Hiçbir şeyi değiştirmez. Size gereken bir şey varsa gördüğünü ve önerdiği tek adımı içeren bir konu açıp telefonunuza gönderir."
+                    "answer": "Günde bir kez, çalışma saatlerinizde coworker'larınızı, çalıştırmalarını, Brain'i ve ortak verileri okur. Hiçbir şeyi değiştirmez. Size ihtiyaç duyan bir şey olursa, gördüklerini ve önerdiği tek adımı içeren bir konuşma açar ve telefonunuza gönderir."
                 },
                 "5": {
                     "question": "Benim yerime bir şeyleri onaylar mı?",
@@ -249,9 +249,9 @@
                 },
                 "3": {
                     "title": "Zinciri okuyun",
-                    "body": "Her devir, ulaştığı Coworker'da Tümü altında bir konu açar: ne istendi, ne geldi.",
+                    "body": "Her devir, ulaştığı coworker'da Tümü altında listelenen bir konuşma açar; ne istendiği ve ne döndüğü orada durur.",
                     "ui": {
-                        "1": "Konular",
+                        "1": "Konuşmalar",
                         "2": "Tümü"
                     }
                 }
@@ -279,7 +279,7 @@
             "faq": {
                 "1": {
                     "question": "Bir Coworker işi diğerine nasıl devreder?",
-                    "answer": "Diğerine, sizin gibi @tanıtıcısıyla mesaj atar, bulduklarını aktarır. Diğeri kendi konusunda çalışır ve yanıt verir. Bir işin bitişiyle uyanan Coworker oradan sürdürür."
+                    "answer": "Diğerine, sizin yapacağınız gibi @handle'ı üzerinden mesaj atar ve bulduklarını iletir. Diğeri kendi konuşmasında çalışır ve yanıt verir. Bir işin bitişiyle uyanan coworker kaldığı yerden devam eder."
                 },
                 "2": {
                     "question": "Zinciri kendim mi kurmalıyım?",
@@ -695,7 +695,7 @@
             "faq": {
                 "1": {
                     "question": "Ücretli veri nasıl faturalanır?",
-                    "answer": "Her çağrı Rerun kredilerinizden ödenir. Pro her ay {monthlyCredits} kredi içerir; {packCredits} kredilik bir paket {packPrice} tutar, süresi dolmaz ve ayın kredileri bittiğinde kullanılır."
+                    "answer": "Her çağrı Rerun kredilerinizden ödenir. Pro her ay {monthlyCredits} kredi içerir; {packPrice} ile {packMaxPrice} arasındaki kredi paketi ise hiç sona ermez ve ayın kredileri bitince kullanılır."
                 },
                 "2": {
                     "question": "Bir Coworker sormadan kredi harcar mı?",
@@ -914,7 +914,7 @@
                 },
                 "3": {
                     "title": "Çalıştırmayı sabah okuyun",
-                    "body": "Her otomatik çalıştırma kendi konusunu açar. Gece 3'te size ihtiyacı olursa durur ve yanıtınızı bekler.",
+                    "body": "Her otomatik çalıştırma kendi konuşmasını açar. Gece 3'te size ihtiyaç duyarsa durur ve yanıtınızı bekler.",
                     "ui": {
                         "1": "Otomasyonlar",
                         "2": "Sizi bekliyor"
@@ -952,7 +952,7 @@
                 },
                 "3": {
                     "question": "Zamanlanmış bir çalıştırma bir öncekini hatırlar mı?",
-                    "answer": "Her çalıştırma yeni bir konu açar. Aktarılan şey Coworker'ın belleği ve veritabanıdır; kaldığı yeri bilmesi gereken bir görev bunu oraya yazar."
+                    "answer": "Her çalıştırma yeni bir konuşma açar. Sonraki çalıştırmaya geçen şey coworker'ın belleği ve veritabanıdır; kaldığı yeri bilmesi gereken görev bunu oraya yazar."
                 },
                 "4": {
                     "question": "Bir rutini yayına almadan önce test edebilir miyim?",
@@ -979,7 +979,7 @@
             "steps": {
                 "1": {
                     "title": "Durur ve sorar",
-                    "body": "Önemli bir adımdan önce bir kart gösterir: bir soru, bir onay, bir harcama ya da bir oturum açma. Konuda Sizi bekliyor yazar.",
+                    "body": "Sonucu ağır bir adımdan önce bir kart gösterir: bir soru, bir onay, bir harcama ya da bir oturum açma. Konuşmada Sizi bekliyor yazar.",
                     "ui": {
                         "1": "Onay gerekli",
                         "2": "Sizi bekliyor"
@@ -1034,7 +1034,7 @@
                 },
                 "3": {
                     "question": "Kimse yanıt vermezse ne olur?",
-                    "answer": "Çalıştırma bekler ve konu Sizi bekliyor rozetini korur. Gece 3'te başlayan bir çalıştırma da aynı şekilde durur ve yanıtı ne zaman verirseniz oradan devam eder. Kimse bakmıyor diye hiçbir şey atlanmaz."
+                    "answer": "Çalıştırma bekler, konuşma Sizi bekliyor rozetini korur. Gece 3'te başlayan çalıştırma da aynı şekilde durur ve yanıtınızı ne zaman verirseniz oradan devam eder. Kimse izlemiyor diye hiçbir şey atlanmaz."
                 },
                 "4": {
                     "question": "Chief of Staff benim yerime yanıt verebilir mi?",

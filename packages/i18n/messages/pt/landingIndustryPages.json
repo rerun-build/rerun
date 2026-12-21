@@ -305,7 +305,7 @@
                 },
                 "2": {
                     "question": "Ele responde leads em meu nome?",
-                    "answer": "Responde, e você define até onde vai: rascunho para você, ou envio direto. Em ambos os casos a conversa fica legível, e o que gerar dúvida chega até você."
+                    "answer": "Sim, e você define até onde vai: um rascunho para você, ou envio automático. Nos dois casos a conversa continua legível, e o que gerou dúvida chega até você."
                 },
                 "3": {
                     "question": "Os dados de mercado são confiáveis?",

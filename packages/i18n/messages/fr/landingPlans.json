@@ -80,16 +80,16 @@
         },
         "instead": "À la place de <name>{tools}</name>",
         "sources": "Sources : {sources}",
-        "note": "Pro inclut {monthlyCredits} crédits par mois, et {packCredits} de plus coûtent {packPrice}. Votre Coworker affiche le coût et demande avant de dépenser."
+        "note": "Pro inclut {monthlyCredits} crédits par mois, et des packs de {packPrice} à {packMaxPrice} en ajoutent. Votre coworker affiche le coût et demande avant de dépenser."
     },
     "faq": {
         "1": {
             "question": "Faut-il des crédits pour utiliser Rerun ?",
-            "answer": "Non. L’offre couvre Rerun lui-même : vos Coworkers, leurs apps, la mémoire, les skills, les routines et chaque exécution. Les crédits ne paient que les modèles Rerun et les données payantes. Un Coworker sur votre propre abonnement Claude ou ChatGPT, ou votre clé API, n’en dépense aucun."
+            "answer": "Non. Le forfait couvre Rerun lui-même : vos coworkers, leurs apps, la mémoire, les skills, les routines et chaque exécution. Les crédits ne paient que les modèles Rerun et les données payantes, au prix du fournisseur plus une petite marge qui couvre nos frais de service. Un coworker sur votre propre abonnement ou clé API Claude ou ChatGPT n'en dépense aucun."
         },
         "2": {
             "question": "Que se passe-t-il quand je n’ai plus de crédits ?",
-            "answer": "Les Coworkers sur votre propre IA continuent de travailler. Ceux sur les modèles Rerun, et les données payantes, attendent les {monthlyCredits} crédits du mois suivant ou un pack de {packCredits} à {packPrice}, qui n’expire jamais."
+            "answer": "Les coworkers sur votre propre IA continuent de travailler. Ceux qui utilisent les modèles Rerun et les données payantes attendent les {monthlyCredits} crédits du mois suivant ou un pack de crédits, de {packPrice} à {packMaxPrice}, qui n'expire jamais."
         },
         "3": {
             "question": "Les crédits sont-ils reportés ?",

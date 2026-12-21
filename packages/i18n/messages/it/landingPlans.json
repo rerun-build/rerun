@@ -80,16 +80,16 @@
         },
         "instead": "Al posto di <name>{tools}</name>",
         "sources": "Fonti: {sources}",
-        "note": "Pro include {monthlyCredits} crediti al mese, altri {packCredits} costano {packPrice}. Il coworker mostra il costo e chiede prima di spendere."
+        "note": "Pro include {monthlyCredits} crediti al mese, e i pacchetti da {packPrice} a {packMaxPrice} ne aggiungono altri. Il tuo coworker mostra il costo e chiede prima di spendere."
     },
     "faq": {
         "1": {
             "question": "Devo pagare dei crediti per usare Rerun?",
-            "answer": "No. Il piano copre Rerun stesso: coworker, app, memoria, skill, routine e ogni esecuzione. I crediti pagano solo i modelli Rerun e i dati a pagamento. Un coworker con il tuo piano Claude o ChatGPT o la tua chiave API non ne consuma."
+            "answer": "No. Il piano copre Rerun stesso: i tuoi coworker, le loro app, memoria, skill, routine e ogni esecuzione. I crediti pagano solo i modelli Rerun e i dati a pagamento, al prezzo del fornitore più un piccolo margine che copre i nostri costi di servizio. Un coworker con il tuo piano o la tua chiave API Claude o ChatGPT non ne spende."
         },
         "2": {
             "question": "Cosa succede quando finisco i crediti?",
-            "answer": "I coworker con la tua AI continuano a lavorare. Quelli sui modelli Rerun e sui dati a pagamento aspettano i {monthlyCredits} crediti del mese dopo o un pacchetto da {packCredits} a {packPrice}, che non scade mai."
+            "answer": "I coworker con la tua AI continuano a lavorare. Quelli sui modelli Rerun e sui dati a pagamento aspettano i {monthlyCredits} crediti del mese successivo o un pacchetto di crediti, da {packPrice} a {packMaxPrice}, che non scade mai."
         },
         "3": {
             "question": "I crediti si accumulano?",

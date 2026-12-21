@@ -103,7 +103,7 @@
                 "autopilot": {
                     "eyebrow": "Autopilot",
                     "title": "What it decides while you’re away.",
-                    "body": "You write the rules once: how much it may approve, what it must never send, what to do when a Coworker is unsure. Autopilot answers inside them so the work finishes, and everything it decided is in the thread when you come back. Anything outside them still waits for you."
+                    "body": "You write the rules once: how much it may approve, what it must never send, what to do when a Coworker is unsure. Autopilot answers inside them so the work finishes, and everything it decided is in the conversation when you come back. Anything outside them still waits for you."
                 }
             },
             "faq": {
@@ -117,7 +117,7 @@
                 },
                 "third": {
                     "question": "What exactly does autopilot do?",
-                    "answer": "When a Coworker stops to ask something and you are not there, autopilot answers it by the rules you set, so the run finishes instead of waiting. Everything it decided is in the thread when you come back."
+                    "answer": "When a Coworker stops to ask something and you are not there, autopilot answers it by the rules you set, so the run finishes instead of waiting. Everything it decided is in the conversation when you come back."
                 }
             },
             "templatesTitle": "Give it a team to manage."
@@ -214,7 +214,7 @@
                 },
                 "third": {
                     "title": "Every run is on the record",
-                    "body": "What it asked, who answered and what it did next stay in the thread. Nothing happens off the page."
+                    "body": "What it asked, who answered and what it did next stay in the conversation. Nothing happens off the page."
                 }
             },
             "faq": {
@@ -372,7 +372,7 @@
                 },
                 "second": {
                     "question": "Does everyone see everything?",
-                    "answer": "Inside a workspace, yes: the same board, the same Coworkers, the same threads. If something should stay apart, put it in its own workspace and invite only who needs it."
+                    "answer": "Inside a workspace, yes: the same board, the same Coworkers, the same conversations. If something should stay apart, put it in its own workspace and invite only who needs it."
                 },
                 "third": {
                     "question": "Can a colleague talk to a Coworker I hired?",
@@ -386,7 +386,7 @@
             "title": "Your Coworkers hand work to each other.",
             "lede": "One finds the leads, the next writes to them, a third files them in your CRM. Nobody copies anything between them, and you read the whole chain in one place.",
             "metaTitle": "AI Coworkers That Hand Work to Each Other",
-            "metaDescription": "One Coworker finds the leads, the next writes to them, a third files them in your CRM. They pass work directly and leave one readable thread.",
+            "metaDescription": "One Coworker finds the leads, the next writes to them, a third files them in your CRM. They pass work directly and leave one readable conversation.",
             "stageCaption": "Three Coworkers passing the same job down the line.",
             "points": {
                 "first": {
@@ -398,14 +398,14 @@
                     "body": "They share the workspace’s connected tools and its second brain, so nothing has to be explained twice."
                 },
                 "third": {
-                    "title": "One thread to read",
+                    "title": "One conversation to read",
                     "body": "The chain shows on the board as it happens: who did what, in what order, and what came out of it."
                 }
             },
             "faq": {
                 "first": {
                     "question": "How do Coworkers hand work to each other?",
-                    "answer": "One Coworker can message another the way you would, passing on what it found. The chain plays out on the board, and you can follow it without opening three threads."
+                    "answer": "One Coworker can message another the way you would, passing on what it found. The chain plays out on the board, and you can follow it without opening three conversations."
                 },
                 "second": {
                     "question": "Do I have to wire the chain myself?",

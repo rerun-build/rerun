@@ -54,7 +54,7 @@
     },
     "socialApps": {
         "label": "Options",
-        "caption": "Un accès complet à votre compte, comme vous.",
+        "caption": "Vos coworkers, dans les apps où vous travaillez.",
         "lede": "Tout ce que vous faites à la main, vos Coworkers peuvent le faire.",
         "details": "Ce que {app} permet à vos Coworkers de faire",
         "add": "Ajouter {app}",
@@ -70,6 +70,12 @@
                 "send": "Envoyer messages, fichiers, notes vocales",
                 "reply": "Lire chaque discussion et y répondre",
                 "check": "Vérifier si un numéro est sur WhatsApp"
+            },
+            "slack_slot": {
+                "answer": "Prendre une tâche d'un DM ou d'une mention",
+                "post": "Publier dans les canaux, envoyer des DM",
+                "read": "Lire les canaux et les fils",
+                "share": "Partager des fichiers et réagir"
             }
         }
     },
@@ -285,7 +291,7 @@
             },
             "updates": {
                 "question": "Ai-je droit aux nouveautés ?",
-                "answer": "Oui. Un workspace à vie fait tourner le même Rerun que les autres, mises à jour comprises."
+                "answer": "Vous gardez les fonctionnalités et limites de l'offre achetée, en état de marche, avec les mises à jour de sécurité et de maintenance. Les nouvelles fonctionnalités peuvent être réservées aux abonnements ou vendues à part."
             }
         }
     },

@@ -80,16 +80,16 @@
         },
         "instead": "In plaats van <name>{tools}</name>",
         "sources": "Bronnen: {sources}",
-        "note": "Pro bevat {monthlyCredits} credits per maand, {packCredits} extra kosten {packPrice}. Je Coworker toont de kosten en vraagt eerst."
+        "note": "Pro bevat {monthlyCredits} credits per maand en packs van {packPrice} tot {packMaxPrice} voegen er meer toe. Je coworker laat de kosten zien en vraagt het voordat die iets uitgeeft."
     },
     "faq": {
         "1": {
             "question": "Betaal ik credits om Rerun te gebruiken?",
-            "answer": "Nee. Het abonnement dekt Rerun zelf: je Coworkers, hun apps, geheugen, skills, routines en elke run. Credits betalen alleen de Rerun-modellen en betaalde data. Een Coworker op je eigen Claude- of ChatGPT-abonnement of API-sleutel verbruikt er geen."
+            "answer": "Nee. Het abonnement dekt Rerun zelf: je coworkers, hun apps, geheugen, skills, routines en elke run. Credits betalen alleen de Rerun-modellen en betaalde data, tegen de prijs van de aanbieder plus een kleine marge voor onze servicekosten. Een coworker op je eigen Claude- of ChatGPT-abonnement of API-sleutel gebruikt er geen."
         },
         "2": {
             "question": "Wat gebeurt er als mijn credits op zijn?",
-            "answer": "Coworkers op je eigen AI blijven werken. Die op de Rerun-modellen, en betaalde data, wachten op de {monthlyCredits} credits van volgende maand of op een pakket van {packCredits} voor {packPrice}, dat nooit verloopt."
+            "answer": "Coworkers op je eigen AI blijven werken. Die op de Rerun-modellen en betaalde data wachten op de {monthlyCredits} credits van volgende maand of op een creditpack van {packPrice} tot {packMaxPrice}, dat nooit verloopt."
         },
         "3": {
             "question": "Schuiven credits door?",

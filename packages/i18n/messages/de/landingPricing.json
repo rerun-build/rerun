@@ -54,7 +54,7 @@
     },
     "socialApps": {
         "label": "Add-ons",
-        "caption": "Voller Zugriff auf dein Konto, genau wie du.",
+        "caption": "Deine Coworker, in den Apps, in denen du arbeitest.",
         "lede": "Alles, was du von Hand machst, können deine Coworker machen.",
         "details": "Was {app} deinen Coworkern erlaubt",
         "add": "{app} hinzufügen",
@@ -70,6 +70,12 @@
                 "send": "Nachrichten, Dateien, Sprachnachrichten senden",
                 "reply": "Jeden Chat lesen und beantworten",
                 "check": "Nummern auf WhatsApp prüfen"
+            },
+            "slack_slot": {
+                "answer": "Arbeit aus einer DM oder Erwähnung übernehmen",
+                "post": "In Kanälen posten, DMs senden",
+                "read": "Kanäle und Threads lesen",
+                "share": "Dateien teilen und reagieren"
             }
         }
     },
@@ -285,7 +291,7 @@
             },
             "updates": {
                 "question": "Bekomme ich neue Funktionen?",
-                "answer": "Ja. Ein Lifetime-Workspace läuft auf demselben Rerun wie jeder andere, Updates inklusive."
+                "answer": "Du behältst die Funktionen und Limits des gekauften Angebots, funktionsfähig, mit Sicherheits- und Wartungsupdates. Neue Funktionen können Abos vorbehalten oder separat verkauft werden."
             }
         }
     },

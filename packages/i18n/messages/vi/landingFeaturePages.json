@@ -19,7 +19,7 @@
                 "5": "Hơn {connectors} ứng dụng",
                 "6": "AI của riêng bạn, không tốn thêm"
             },
-            "extras": "LinkedIn Pro, WhatsApp Pro và Slack Pro là ứng dụng trả phí; credit thêm bán theo gói {packCredits} giá {packPrice}.",
+            "extras": "LinkedIn Pro, WhatsApp Pro và Slack Pro là ứng dụng trả phí, còn credit thêm có trong các gói từ {packPrice} đến {packMaxPrice}.",
             "cta": "Xem các gói"
         },
         "faq": {
@@ -87,10 +87,10 @@
                 },
                 "3": {
                     "title": "Nó làm việc và báo lại",
-                    "body": "Mỗi lượt chạy để lại một luồng ghi việc đã làm. Nó dừng hỏi khi cần bạn, và nhớ từng lần bạn chỉnh.",
+                    "body": "Mỗi lượt chạy để lại một cuộc trò chuyện ghi những gì đã làm. Khi cần bạn, coworker dừng lại để hỏi và nhớ từng lần bạn chỉnh sửa.",
                     "ui": {
-                        "1": "Luồng",
-                        "2": "Tự động hóa",
+                        "1": "Cuộc trò chuyện",
+                        "2": "Tự động",
                         "3": "Cần bạn"
                     }
                 }
@@ -168,7 +168,7 @@
                 },
                 "3": {
                     "title": "Để nó tự kiểm tra",
-                    "body": "Nó tự xem workspace. Khi có việc đáng để bạn bận tâm, nó mở một luồng với một bước tiếp theo.",
+                    "body": "Nó tự xem workspace của bạn. Khi có việc đáng để bạn dành thời gian, nó mở một cuộc trò chuyện kèm một bước tiếp theo.",
                     "ui": {
                         "1": "Tự kiểm tra định kỳ",
                         "2": "Chung",
@@ -211,7 +211,7 @@
                 },
                 "4": {
                     "question": "Một lần kiểm tra diễn ra thế nào?",
-                    "answer": "Mỗi ngày một lần, trong giờ làm việc của bạn, nó đọc các coworker, lượt chạy, Brain và dữ liệu dùng chung. Nó không đổi gì. Nếu có việc cần bạn, nó mở một cuộc trò chuyện kèm điều đã thấy và một bước đề xuất, rồi gửi đến điện thoại của bạn."
+                    "answer": "Mỗi ngày một lần, trong giờ làm việc của bạn, nó đọc các coworker, lượt chạy của họ, Brain và dữ liệu dùng chung. Nó không thay đổi gì. Nếu có việc cần bạn, nó mở một cuộc trò chuyện kèm những gì đã thấy và một bước đề xuất, rồi gửi đến điện thoại của bạn."
                 },
                 "5": {
                     "question": "Nó có tự duyệt khi không có tôi không?",
@@ -249,7 +249,7 @@
                 },
                 "3": {
                     "title": "Đọc cả chuỗi",
-                    "body": "Mỗi lần chuyển việc mở một cuộc trò chuyện trên coworker nhận việc, nằm trong Tất cả, kèm điều được nhờ và kết quả trả về.",
+                    "body": "Mỗi lần bàn giao mở một cuộc trò chuyện ở coworker nhận việc, nằm trong mục Tất cả, ghi rõ đã yêu cầu gì và nhận lại gì.",
                     "ui": {
                         "1": "Cuộc trò chuyện",
                         "2": "Tất cả"
@@ -279,7 +279,7 @@
             "faq": {
                 "1": {
                     "question": "Coworker chuyển việc cho nhau thế nào?",
-                    "answer": "Nó nhắn người kia qua @handle như bạn vẫn làm, kèm kết quả đã tìm được. Người kia làm trong một cuộc trò chuyện riêng rồi trả lời lại. Coworker được đánh thức khi một việc kết thúc sẽ làm tiếp từ đó."
+                    "answer": "Nó nhắn cho coworker kia qua @handle, như bạn vẫn làm, và chuyển những gì đã tìm thấy. Coworker kia làm việc trong một cuộc trò chuyện riêng và trả lời lại. Coworker được đánh thức khi một công việc kết thúc sẽ làm tiếp từ đó."
                 },
                 "2": {
                     "question": "Tôi có phải tự nối chuỗi không?",
@@ -695,7 +695,7 @@
             "faq": {
                 "1": {
                     "question": "Dữ liệu trả phí tính tiền thế nào?",
-                    "answer": "Mỗi lượt gọi trừ vào credit Rerun của bạn. Pro có sẵn {monthlyCredits} credit mỗi tháng, còn gói {packCredits} credit giá {packPrice}, không hết hạn và chỉ dùng sau khi credit tháng cạn."
+                    "answer": "Mỗi lệnh gọi được trả bằng credit Rerun của bạn. Pro gồm {monthlyCredits} credit mỗi tháng, còn gói credit, từ {packPrice} đến {packMaxPrice}, không bao giờ hết hạn và được dùng khi credit của tháng đã hết."
                 },
                 "2": {
                     "question": "Coworker có tiêu credit mà không hỏi không?",
@@ -914,7 +914,7 @@
                 },
                 "3": {
                     "title": "Sáng ra đọc kết quả",
-                    "body": "Mỗi lượt chạy tự động mở một cuộc trò chuyện riêng. Nếu cần bạn lúc 3 giờ sáng, nó tạm dừng và chờ bạn trả lời.",
+                    "body": "Mỗi lượt chạy tự động mở một cuộc trò chuyện riêng. Nếu cần bạn lúc 3 giờ sáng, nó dừng lại và chờ câu trả lời của bạn.",
                     "ui": {
                         "1": "Tự động hóa",
                         "2": "Cần bạn"
@@ -952,7 +952,7 @@
                 },
                 "3": {
                     "question": "Lượt chạy theo lịch có nhớ lượt trước không?",
-                    "answer": "Mỗi lượt chạy mở một cuộc trò chuyện mới. Cái được giữ lại là bộ nhớ và cơ sở dữ liệu của coworker, nên tác vụ cần biết mình dừng ở đâu sẽ ghi lại ở đó."
+                    "answer": "Mỗi lượt chạy mở một cuộc trò chuyện mới. Thứ được giữ lại là bộ nhớ và cơ sở dữ liệu của coworker, nên tác vụ cần biết mình đang dừng ở đâu sẽ ghi lại ở đó."
                 },
                 "4": {
                     "question": "Tôi thử tác vụ định kỳ trước khi chạy thật được không?",
@@ -979,7 +979,7 @@
             "steps": {
                 "1": {
                     "title": "Nó dừng lại và hỏi",
-                    "body": "Trước bước hệ trọng, nó hiện một thẻ: câu hỏi, phê duyệt, khoản chi hoặc đăng nhập. Cuộc trò chuyện hiện Cần bạn.",
+                    "body": "Trước một bước quan trọng, nó hiện một thẻ: câu hỏi, phê duyệt, khoản chi hoặc đăng nhập. Cuộc trò chuyện hiện Cần bạn.",
                     "ui": {
                         "1": "Cần phê duyệt",
                         "2": "Cần bạn"
@@ -1034,7 +1034,7 @@
                 },
                 "3": {
                     "question": "Nếu không ai trả lời thì sao?",
-                    "answer": "Lượt chạy chờ, và cuộc trò chuyện giữ huy hiệu Cần bạn. Lượt chạy lúc 3 giờ sáng cũng tạm dừng như vậy và đi tiếp từ câu trả lời của bạn lúc nào bạn trả lời. Không gì bị bỏ qua chỉ vì không ai trông."
+                    "answer": "Lượt chạy chờ, và cuộc trò chuyện giữ nhãn Cần bạn. Lượt chạy bắt đầu lúc 3 giờ sáng cũng dừng như vậy và tiếp tục từ câu trả lời của bạn bất cứ khi nào bạn đưa ra. Không có gì bị bỏ qua chỉ vì không ai theo dõi."
                 },
                 "4": {
                     "question": "Chief of Staff trả lời thay tôi được không?",

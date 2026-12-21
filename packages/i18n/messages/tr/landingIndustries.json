@@ -168,7 +168,7 @@
                 },
                 "2": {
                     "question": "Adayları benim adıma yanıtlayabilir mi?",
-                    "answer": "Evet, ne kadar ileri gideceğini siz belirlersiniz: yalnızca taslak ya da gönder ve randevu al. Her iki durumda da yazışma okunabilir kalır ve emin olmadığı her şey size gelir."
+                    "answer": "Evet, ne kadar ileri gideceğini siz belirlersiniz: yalnızca taslak ya da gönder ve randevu ayarla. Hangisi olursa olsun konuşma okunabilir kalır ve emin olmadığı her şey size gelir."
                 },
                 "3": {
                     "question": "Piyasa verileri güvenilir mi?",

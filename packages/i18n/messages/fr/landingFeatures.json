@@ -96,7 +96,7 @@
                 "autopilot": {
                     "eyebrow": "Pilote automatique",
                     "title": "Ce qu’il décide pendant votre absence.",
-                    "body": "Vous écrivez les règles une fois : jusqu’où il peut valider, ce qu’il ne doit jamais envoyer, que faire quand un Coworker hésite. Le pilote automatique répond dans ce cadre pour que le travail aille au bout, et tout est dans le fil à votre retour. Hors cadre, ça vous attend."
+                    "body": "Vous écrivez les règles une fois : combien il peut approuver, ce qu'il ne doit jamais envoyer, que faire quand un coworker hésite. Le pilote automatique répond dans ce cadre pour que le travail se termine, et tout ce qu'il a décidé est dans la conversation à votre retour. Ce qui sort du cadre vous attend toujours."
                 }
             },
             "faq": {
@@ -110,7 +110,7 @@
                 },
                 "third": {
                     "question": "Que fait exactement le pilote automatique ?",
-                    "answer": "Quand un Coworker s’arrête pour poser une question et que vous n’êtes pas là, le pilote automatique répond selon vos règles : l’exécution va au bout au lieu d’attendre. Tout est dans le fil à votre retour."
+                    "answer": "Quand un coworker s'arrête pour poser une question et que vous n'êtes pas là, le pilote automatique répond selon vos règles, et l'exécution se termine au lieu d'attendre. Tout ce qu'il a décidé est dans la conversation à votre retour."
                 }
             },
             "templatesTitle": "Donnez-lui une équipe à gérer."
@@ -207,7 +207,7 @@
                 },
                 "third": {
                     "title": "Chaque exécution est tracée",
-                    "body": "Ce qu’il a demandé, qui a répondu, ce qu’il a fait ensuite : tout reste dans le fil. Rien ne se passe hors de la page."
+                    "body": "Ce qu'il a demandé, qui a répondu et ce qu'il a fait ensuite restent dans la conversation. Rien ne se passe hors de la page."
                 }
             },
             "faq": {
@@ -365,7 +365,7 @@
                 },
                 "second": {
                     "question": "Tout le monde voit-il tout ?",
-                    "answer": "Dans un workspace, oui : le même tableau, les mêmes Coworkers, les mêmes fils. Ce qui doit rester à part va dans son propre workspace, avec seulement ceux qui en ont besoin."
+                    "answer": "Dans un workspace, oui : le même board, les mêmes coworkers, les mêmes conversations. Si quelque chose doit rester à part, mettez-le dans son propre workspace et n'invitez que ceux qui en ont besoin."
                 },
                 "third": {
                     "question": "Un collègue peut-il parler à un Coworker que j’ai recruté ?",
@@ -379,7 +379,7 @@
             "title": "Vos Coworkers se passent le travail.",
             "lede": "L’un trouve les leads, le suivant leur écrit, un troisième les range dans votre CRM. Personne ne recopie rien, et vous lisez toute la chaîne au même endroit.",
             "metaTitle": "Des Coworkers IA qui se passent le travail",
-            "metaDescription": "Un Coworker trouve les leads, le suivant leur écrit, un troisième les range dans votre CRM. Ils se passent le travail et laissent un seul fil lisible.",
+            "metaDescription": "Un coworker trouve les leads, le suivant leur écrit, un troisième les range dans votre CRM. Ils se passent le travail et laissent une conversation lisible.",
             "stageCaption": "Trois Coworkers qui se passent le même travail, l’un après l’autre.",
             "points": {
                 "first": {
@@ -391,14 +391,14 @@
                     "body": "Ils partagent les outils connectés du workspace et son second cerveau : rien à expliquer deux fois."
                 },
                 "third": {
-                    "title": "Un seul fil à lire",
+                    "title": "Une conversation à lire",
                     "body": "La chaîne s’affiche en direct sur le tableau : qui a fait quoi, dans quel ordre, avec quel résultat."
                 }
             },
             "faq": {
                 "first": {
                     "question": "Comment les Coworkers se passent-ils le travail ?",
-                    "answer": "Un Coworker peut écrire à un autre comme vous le feriez, en lui transmettant ce qu’il a trouvé. La chaîne se déroule sur le tableau : vous la suivez sans ouvrir trois fils."
+                    "answer": "Un coworker peut écrire à un autre comme vous le feriez, en lui transmettant ce qu'il a trouvé. La chaîne se déroule sur le board, et vous la suivez sans ouvrir trois conversations."
                 },
                 "second": {
                     "question": "Dois-je câbler la chaîne moi-même ?",

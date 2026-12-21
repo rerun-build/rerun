@@ -80,16 +80,16 @@
         },
         "instead": "În loc de <name>{tools}</name>",
         "sources": "Surse: {sources}",
-        "note": "Pro include {monthlyCredits} de credite pe lună, iar încă {packCredits} costă {packPrice}. Coworkerul arată costul și întreabă înainte să cheltuiască."
+        "note": "Pro include {monthlyCredits} de credite pe lună, iar pachetele de la {packPrice} la {packMaxPrice} adaugă altele. Coworkerul dumneavoastră arată costul și întreabă înainte să cheltuiască."
     },
     "faq": {
         "1": {
             "question": "Plătesc credite ca să folosesc Rerun?",
-            "answer": "Nu. Planul acoperă Rerun în sine: Coworkerii, aplicațiile lor, memoria, skill-urile, rutinele și fiecare rulare. Creditele plătesc doar modelele Rerun și datele plătite. Un coworker pe propriul abonament Claude sau ChatGPT ori pe propria cheie API nu consumă niciunul."
+            "answer": "Nu. Abonamentul acoperă Rerun în sine: coworkerii, aplicațiile lor, memoria, skill-urile, rutinele și fiecare rulare. Creditele plătesc doar modelele Rerun și datele plătite, la prețul furnizorului plus un mic adaos care acoperă costurile serviciului. Un coworker pe propriul abonament Claude sau ChatGPT ori pe propria cheie API nu cheltuiește niciunul."
         },
         "2": {
             "question": "Ce se întâmplă când rămân fără credite?",
-            "answer": "Coworkerii pe propriul AI continuă să lucreze. Cei pe modelele Rerun, precum și datele plătite, așteaptă cele {monthlyCredits} de credite ale lunii următoare sau un pachet de {packCredits} pentru {packPrice}, care nu expiră niciodată."
+            "answer": "Coworkerii care folosesc propriul AI continuă să lucreze. Cei care folosesc modelele Rerun și datele plătite așteaptă cele {monthlyCredits} de credite din luna următoare sau un pachet de credite, de la {packPrice} la {packMaxPrice}, care nu expiră niciodată."
         },
         "3": {
             "question": "Creditele se reportează?",

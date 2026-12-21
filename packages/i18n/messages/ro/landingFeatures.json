@@ -96,7 +96,7 @@
                 "autopilot": {
                     "eyebrow": "Pilot automat",
                     "title": "Ce decide cât sunteți plecat.",
-                    "body": "Scrieți regulile o dată: cât poate aproba, ce nu trimite niciodată, ce face când un coworker ezită. Pilotul automat răspunde în limitele lor, ca munca să se termine, iar tot ce a decis vă așteaptă în conversație. Ce iese din reguli vă așteaptă tot pe dumneavoastră."
+                    "body": "Scrieți regulile o singură dată: cât poate aproba, ce nu trebuie să trimită niciodată, ce face când un coworker nu e sigur. Pilotul automat răspunde în limitele lor, ca munca să se termine, iar tot ce a decis se află în conversație când vă întoarceți. Ce depășește regulile tot vă așteaptă."
                 }
             },
             "faq": {
@@ -110,7 +110,7 @@
                 },
                 "third": {
                     "question": "Ce face exact pilotul automat?",
-                    "answer": "Când un coworker se oprește să întrebe ceva și nu sunteți acolo, pilotul automat răspunde după regulile dumneavoastră, așa că rularea se încheie, nu așteaptă. Tot ce a decis vă așteaptă în conversație."
+                    "answer": "Când un coworker se oprește să întrebe ceva și nu sunteți acolo, pilotul automat răspunde după regulile stabilite de dumneavoastră, iar rularea se termină în loc să aștepte. Tot ce a decis se află în conversație când vă întoarceți."
                 }
             },
             "templatesTitle": "Dați-i o echipă de condus."
@@ -207,7 +207,7 @@
                 },
                 "third": {
                     "title": "Fiecare rulare rămâne consemnată",
-                    "body": "Ce a întrebat, cine a răspuns și ce a făcut apoi rămâne în conversație. Nimic nu se petrece pe ascuns."
+                    "body": "Ce s-a întrebat, cine a răspuns și ce a urmat rămân în conversație. Nimic nu se petrece în afara paginii."
                 }
             },
             "faq": {
@@ -365,7 +365,7 @@
                 },
                 "second": {
                     "question": "Vede toată lumea totul?",
-                    "answer": "În interiorul unui spațiu de lucru, da: același panou, aceiași coworkeri, aceleași conversații. Ce trebuie ținut separat merge în propriul spațiu de lucru, cu invitați doar cei care au nevoie."
+                    "answer": "În cadrul unui spațiu de lucru, da: același panou, aceiași coworkeri, aceleași conversații. Dacă ceva trebuie să rămână separat, puneți-l într-un spațiu de lucru propriu și invitați doar persoanele care au nevoie."
                 },
                 "third": {
                     "question": "Poate un coleg să vorbească cu un coworker angajat de mine?",
@@ -379,7 +379,7 @@
             "title": "Coworkerii își predau munca unii altora.",
             "lede": "Unul găsește lead-urile, următorul le scrie, al treilea le trece în CRM. Nu copiază nimeni nimic între ei, iar tot lanțul îl citiți într-un singur loc.",
             "metaTitle": "Coworkeri AI care își predau munca unii altora",
-            "metaDescription": "Un coworker găsește lead-urile, următorul le scrie, al treilea le pune în CRM. Își predau munca direct și lasă o singură conversație ușor de citit.",
+            "metaDescription": "Un coworker găsește lead-urile, următorul le scrie, al treilea le trece în CRM. Își predau munca direct și lasă o singură conversație ușor de citit.",
             "stageCaption": "Trei coworkeri care își dau aceeași sarcină din mână în mână.",
             "points": {
                 "first": {
@@ -398,7 +398,7 @@
             "faq": {
                 "first": {
                     "question": "Cum își predau coworkerii munca unii altora?",
-                    "answer": "Un coworker îi poate scrie altuia ca dumneavoastră, transmițându-i ce a găsit. Lanțul se desfășoară pe panou și îl urmăriți fără să deschideți trei conversații."
+                    "answer": "Un coworker poate scrie altuia așa cum ați face dumneavoastră, transmițând ce a găsit. Lanțul se desfășoară pe panou și îl puteți urmări fără să deschideți trei conversații."
                 },
                 "second": {
                     "question": "Trebuie să construiesc singur lanțul?",

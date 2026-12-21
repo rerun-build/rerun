@@ -96,7 +96,7 @@
                 "autopilot": {
                     "eyebrow": "Autopilota",
                     "title": "Cosa decide mentre sei via.",
-                    "body": "Scrivi le regole una volta: quanto può approvare, cosa non deve mai inviare, cosa fare se un coworker ha un dubbio. L'autopilota risponde entro quei limiti, il lavoro si conclude e trovi tutto nel thread al ritorno. Il resto aspetta te."
+                    "body": "Scrivi le regole una volta: quanto può approvare, cosa non deve mai inviare, cosa fare quando un coworker è incerto. Il pilota automatico risponde entro quei limiti così il lavoro si chiude, e tutto ciò che ha deciso è nella conversazione quando torni. Ciò che esce dalle regole aspetta ancora te."
                 }
             },
             "faq": {
@@ -110,7 +110,7 @@
                 },
                 "third": {
                     "question": "Cosa fa esattamente l'autopilota?",
-                    "answer": "Quando un coworker si ferma per fare una domanda e tu non ci sei, l'autopilota risponde secondo le regole che hai fissato, così l'esecuzione si conclude invece di aspettare. Tutto quello che ha deciso lo trovi nel thread al tuo ritorno."
+                    "answer": "Quando un coworker si ferma a chiedere qualcosa e non ci sei, il pilota automatico risponde secondo le tue regole, così l'esecuzione si conclude invece di aspettare. Tutto ciò che ha deciso è nella conversazione quando torni."
                 }
             },
             "templatesTitle": "Dagli un team da gestire."
@@ -207,7 +207,7 @@
                 },
                 "third": {
                     "title": "Ogni esecuzione è registrata",
-                    "body": "Cosa ha chiesto, chi ha risposto e cosa ha fatto dopo restano nel thread. Niente accade fuori dalla pagina."
+                    "body": "Cosa ha chiesto, chi ha risposto e cosa ha fatto dopo restano nella conversazione. Niente accade fuori dalla pagina."
                 }
             },
             "faq": {
@@ -365,7 +365,7 @@
                 },
                 "second": {
                     "question": "Tutti vedono tutto?",
-                    "answer": "Dentro un workspace sì: la stessa board, gli stessi coworker, gli stessi thread. Se qualcosa deve restare separato, mettilo in un workspace a parte e invita solo chi serve."
+                    "answer": "Dentro un workspace sì: la stessa board, gli stessi coworker, le stesse conversazioni. Se qualcosa deve restare separato, mettilo in un workspace a parte e invita solo chi ne ha bisogno."
                 },
                 "third": {
                     "question": "Un collega può parlare con un coworker che ho assunto io?",
@@ -379,7 +379,7 @@
             "title": "I tuoi coworker si passano il lavoro.",
             "lede": "Uno trova i lead, il successivo scrive loro, un terzo li registra nel tuo CRM. Nessuno copia nulla tra loro e leggi tutta la catena in un solo posto.",
             "metaTitle": "Coworker AI che si passano il lavoro",
-            "metaDescription": "Un coworker trova i lead, il successivo scrive loro, un terzo li registra nel CRM. Si passano il lavoro e lasciano un solo thread leggibile.",
+            "metaDescription": "Un coworker trova i lead, il successivo scrive loro, un terzo li archivia nel tuo CRM. Si passano il lavoro e lasciano una conversazione leggibile.",
             "stageCaption": "Tre coworker che si passano lo stesso lavoro lungo la catena.",
             "points": {
                 "first": {
@@ -391,14 +391,14 @@
                     "body": "Condividono gli strumenti collegati del workspace e il suo second brain, quindi non serve spiegare le cose due volte."
                 },
                 "third": {
-                    "title": "Un solo thread da leggere",
+                    "title": "Una conversazione da leggere",
                     "body": "La catena compare sulla board mentre accade: chi ha fatto cosa, in che ordine e cosa ne è uscito."
                 }
             },
             "faq": {
                 "first": {
                     "question": "Come si passano il lavoro i coworker?",
-                    "answer": "Un coworker può scrivere a un altro come faresti tu, passandogli quello che ha trovato. La catena si svolge sulla board e puoi seguirla senza aprire tre thread."
+                    "answer": "Un coworker può scrivere a un altro come faresti tu, passandogli ciò che ha trovato. La catena si svolge sulla board e puoi seguirla senza aprire tre conversazioni."
                 },
                 "second": {
                     "question": "Devo costruire io la catena?",

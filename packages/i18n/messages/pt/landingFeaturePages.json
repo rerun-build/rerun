@@ -19,7 +19,7 @@
                 "5": "{connectors}+ apps",
                 "6": "Sua própria IA sem custo extra"
             },
-            "extras": "LinkedIn Pro, WhatsApp Pro e Slack Pro são apps pagos, e mais créditos vêm em pacotes de {packCredits} por {packPrice}.",
+            "extras": "LinkedIn Pro, WhatsApp Pro e Slack Pro são apps pagos, e mais créditos vêm em pacotes de {packPrice} a {packMaxPrice}.",
             "cta": "Ver os planos"
         },
         "faq": {
@@ -87,10 +87,10 @@
                 },
                 "3": {
                     "title": "Ele trabalha e reporta",
-                    "body": "Cada execução deixa um tópico com o que foi feito. Ele para e pergunta quando precisa de você, e lembra de cada correção.",
+                    "body": "Cada execução deixa uma conversa com o que foi feito. O coworker para para perguntar quando precisa de você e lembra de cada correção.",
                     "ui": {
-                        "1": "Tópicos",
-                        "2": "Automações",
+                        "1": "Conversas",
+                        "2": "Automáticas",
                         "3": "Precisa de você"
                     }
                 }
@@ -168,7 +168,7 @@
                 },
                 "3": {
                     "title": "Deixe ele fazer check-ins",
-                    "body": "Ele olha seu workspace sozinho. Quando algo merece seu tempo, abre um tópico com o próximo passo.",
+                    "body": "Ele olha seu workspace por conta própria. Quando algo merece seu tempo, abre uma conversa com um próximo passo.",
                     "ui": {
                         "1": "Check-in por conta própria",
                         "2": "Geral",
@@ -211,7 +211,7 @@
                 },
                 "4": {
                     "question": "O que acontece em um check-in?",
-                    "answer": "Uma vez por dia, no seu horário de trabalho, ele lê seus Coworkers, as execuções, o Brain e os dados compartilhados. Não muda nada. Se algo precisa de você, abre um tópico com o que viu e um passo sugerido, e manda para o seu celular."
+                    "answer": "Uma vez por dia, no seu horário de trabalho, ele lê seus coworkers, as execuções deles, o Brain e os dados compartilhados. Não altera nada. Se algo precisar de você, abre uma conversa com o que viu e um passo sugerido, e envia para o seu celular."
                 },
                 "5": {
                     "question": "Ele vai aprovar coisas sem mim?",
@@ -249,9 +249,9 @@
                 },
                 "3": {
                     "title": "Leia a cadeia",
-                    "body": "Cada repasse abre um tópico no Coworker que o recebe, listado em Todos, com o que foi pedido e o que voltou.",
+                    "body": "Cada repasse abre uma conversa no coworker que o recebe, listada em Todas, com o que foi pedido e o que voltou.",
                     "ui": {
-                        "1": "Tópicos",
+                        "1": "Conversas",
                         "2": "Todos"
                     }
                 }
@@ -279,7 +279,7 @@
             "faq": {
                 "1": {
                     "question": "Como um Coworker passa trabalho a outro?",
-                    "answer": "Manda mensagem ao outro pelo @handle, como você faria, e repassa o que encontrou. O outro trabalha num tópico próprio e responde. Um Coworker acordado pelo fim de uma tarefa continua dali."
+                    "answer": "Ele manda uma mensagem para o outro pelo @handle, como você faria, e repassa o que encontrou. O outro trabalha em uma conversa própria e responde. Um coworker acordado pelo fim de um job continua a partir daí."
                 },
                 "2": {
                     "question": "Preciso montar a cadeia sozinho?",
@@ -695,7 +695,7 @@
             "faq": {
                 "1": {
                     "question": "Como os dados pagos são cobrados?",
-                    "answer": "Cada chamada é paga com seus créditos Rerun. O Pro inclui {monthlyCredits} créditos por mês; um pacote de {packCredits} créditos custa {packPrice}, nunca expira e entra em ação quando os do mês acabam."
+                    "answer": "Cada chamada é paga com seus créditos Rerun. O Pro inclui {monthlyCredits} créditos por mês, e um pacote de créditos, de {packPrice} a {packMaxPrice}, nunca expira e é usado quando os créditos do mês acabam."
                 },
                 "2": {
                     "question": "Um Coworker vai gastar créditos sem perguntar?",
@@ -914,7 +914,7 @@
                 },
                 "3": {
                     "title": "Leia a execução de manhã",
-                    "body": "Cada execução automática abre o próprio tópico. Se precisar de você às 3h, pausa e espera sua resposta.",
+                    "body": "Cada execução automática abre sua própria conversa. Se precisar de você às 3h, ela pausa e espera sua resposta.",
                     "ui": {
                         "1": "Automações",
                         "2": "Precisa de você"
@@ -952,7 +952,7 @@
                 },
                 "3": {
                     "question": "Uma execução agendada lembra da anterior?",
-                    "answer": "Cada execução abre um tópico novo. O que passa de uma para outra é a memória do Coworker e o banco de dados dele, então uma tarefa que precisa saber onde parou anota ali."
+                    "answer": "Cada execução abre uma conversa nova. O que se mantém é a memória do coworker e o banco de dados dele, então uma tarefa que precisa saber onde parou anota isso lá."
                 },
                 "4": {
                     "question": "Posso testar uma rotina antes de ativá-la?",
@@ -979,7 +979,7 @@
             "steps": {
                 "1": {
                     "title": "Ele para e pergunta",
-                    "body": "Antes de uma etapa importante, ele mostra um card: uma pergunta, uma aprovação, um gasto ou um login. O tópico mostra Precisa de você.",
+                    "body": "Antes de um passo importante, ele mostra um card: uma pergunta, uma aprovação, um gasto ou um login. A conversa fica como Precisa de você.",
                     "ui": {
                         "1": "Aprovação necessária",
                         "2": "Precisa de você"
@@ -1034,7 +1034,7 @@
                 },
                 "3": {
                     "question": "O que acontece se ninguém responder?",
-                    "answer": "A execução espera, e o tópico mantém o selo Precisa de você. Uma execução das 3h pausa igual e retoma da sua resposta, quando você der. Nada é pulado só porque ninguém estava olhando."
+                    "answer": "A execução espera, e a conversa mantém o selo Precisa de você. Uma execução iniciada às 3h pausa do mesmo jeito e continua com sua resposta, quando você der. Nada é pulado porque ninguém estava olhando."
                 },
                 "4": {
                     "question": "O Chief of Staff pode responder por mim?",

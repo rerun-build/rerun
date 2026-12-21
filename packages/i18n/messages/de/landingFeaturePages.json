@@ -19,7 +19,7 @@
                 "5": "{connectors}+ Apps",
                 "6": "Deine eigene KI ohne Aufpreis"
             },
-            "extras": "LinkedIn Pro, WhatsApp Pro und Slack Pro sind kostenpflichtige Apps. Weitere Credits gibt es in Paketen zu {packCredits} für {packPrice}.",
+            "extras": "LinkedIn Pro, WhatsApp Pro und Slack Pro sind kostenpflichtige Apps, und mehr Credits gibt es in Paketen von {packPrice} bis {packMaxPrice}.",
             "cta": "Tarife ansehen"
         },
         "faq": {
@@ -87,10 +87,10 @@
                 },
                 "3": {
                     "title": "Er arbeitet und berichtet",
-                    "body": "Jede Ausführung hinterlässt einen Thread mit allem, was er getan hat. Braucht er dich, fragt er nach. Jede Korrektur merkt er sich.",
+                    "body": "Jede Ausführung hinterlässt eine Unterhaltung mit dem, was sie getan hat. Sie hält an und fragt nach, wenn sie dich braucht, und merkt sich jede Korrektur.",
                     "ui": {
-                        "1": "Threads",
-                        "2": "Automatisierungen",
+                        "1": "Unterhaltungen",
+                        "2": "Automatisch",
                         "3": "Braucht dich"
                     }
                 }
@@ -168,7 +168,7 @@
                 },
                 "3": {
                     "title": "Lass ihn nachsehen",
-                    "body": "Er schaut von selbst in deinen Workspace. Verdient etwas deine Zeit, öffnet er einen Thread mit einem nächsten Schritt.",
+                    "body": "Er behält deinen Workspace von selbst im Blick. Wenn etwas deine Zeit verdient, öffnet er eine Unterhaltung mit einem nächsten Schritt.",
                     "ui": {
                         "1": "Selbstständig nachsehen",
                         "2": "Allgemein",
@@ -211,7 +211,7 @@
                 },
                 "4": {
                     "question": "Was passiert bei einem Check-in?",
-                    "answer": "Einmal am Tag, in deinen Arbeitszeiten, liest er Coworker, Ausführungen, Brain und gemeinsame Daten. Er ändert nichts. Braucht dich etwas, öffnet er einen Thread mit dem, was er gesehen hat, und einem Vorschlag, und schickt ihn aufs Handy."
+                    "answer": "Einmal am Tag, während deiner Arbeitszeit, liest er deine Coworker, ihre Ausführungen, das Brain und die geteilten Daten. Er ändert nichts. Braucht dich etwas, öffnet er eine Unterhaltung mit dem, was er gesehen hat, und einem Vorschlag für den nächsten Schritt und schickt sie an dein Handy."
                 },
                 "5": {
                     "question": "Gibt er ohne mich etwas frei?",
@@ -249,9 +249,9 @@
                 },
                 "3": {
                     "title": "Die Kette lesen",
-                    "body": "Jede Übergabe öffnet beim Empfänger einen Thread unter Alle, mit Anfrage und Antwort.",
+                    "body": "Jede Übergabe öffnet beim empfangenden Coworker eine Unterhaltung, gelistet unter Alle, mit dem, was gefragt wurde und was zurückkam.",
                     "ui": {
-                        "1": "Threads",
+                        "1": "Unterhaltungen",
                         "2": "Alle"
                     }
                 }
@@ -279,7 +279,7 @@
             "faq": {
                 "1": {
                     "question": "Wie gibt ein Coworker Arbeit weiter?",
-                    "answer": "Er schreibt dem anderen per @Handle, so wie du, und gibt weiter, was er gefunden hat. Der andere arbeitet in einem eigenen Thread und antwortet. Ein Coworker, den das Ende eines Jobs weckt, macht dort weiter."
+                    "answer": "Er schreibt dem anderen über dessen @handle, so wie du es tun würdest, und gibt weiter, was er gefunden hat. Der andere arbeitet in einer eigenen Unterhaltung und antwortet. Ein Coworker, der durch das Ende eines Jobs geweckt wird, macht von dort aus weiter."
                 },
                 "2": {
                     "question": "Muss ich die Kette selbst verdrahten?",
@@ -695,7 +695,7 @@
             "faq": {
                 "1": {
                     "question": "Wie werden bezahlte Daten abgerechnet?",
-                    "answer": "Jeder Abruf geht von deinen Rerun-Credits ab. Pro enthält jeden Monat {monthlyCredits} Credits. Ein Paket mit {packCredits} Credits kostet {packPrice}, verfällt nie und kommt dran, sobald die Credits des Monats aufgebraucht sind."
+                    "answer": "Jeder Abruf wird mit deinen Rerun-Credits bezahlt. Pro enthält {monthlyCredits} Credits pro Monat, und ein Credit-Paket von {packPrice} bis {packMaxPrice} läuft nie ab und wird genutzt, sobald die Monats-Credits aufgebraucht sind."
                 },
                 "2": {
                     "question": "Gibt ein Coworker Credits ohne Nachfrage aus?",
@@ -914,7 +914,7 @@
                 },
                 "3": {
                     "title": "Morgens nachlesen",
-                    "body": "Jede automatische Ausführung öffnet ihren eigenen Thread. Braucht sie dich um 3 Uhr nachts, pausiert sie und wartet auf deine Antwort.",
+                    "body": "Jede automatische Ausführung öffnet ihre eigene Unterhaltung. Braucht sie dich um 3 Uhr nachts, pausiert sie und wartet auf deine Antwort.",
                     "ui": {
                         "1": "Automatisierungen",
                         "2": "Braucht dich"
@@ -952,7 +952,7 @@
                 },
                 "3": {
                     "question": "Erinnert sich eine geplante Ausführung an die letzte?",
-                    "answer": "Jede Ausführung öffnet einen frischen Thread. Bleiben tun das Gedächtnis des Coworkers und seine Datenbank. Wer wissen muss, wo er aufgehört hat, schreibt es dort auf."
+                    "answer": "Jede Ausführung öffnet eine neue Unterhaltung. Was bleibt, sind das Gedächtnis des Coworkers und seine Datenbank: Eine Aufgabe, die wissen muss, wo sie aufgehört hat, hält es dort fest."
                 },
                 "4": {
                     "question": "Kann ich eine Routine vor dem Start testen?",
@@ -979,7 +979,7 @@
             "steps": {
                 "1": {
                     "title": "Er hält an und fragt",
-                    "body": "Vor einem folgenreichen Schritt zeigt er eine Karte: eine Frage, eine Freigabe, eine Ausgabe oder eine Anmeldung. Der Thread zeigt Braucht dich.",
+                    "body": "Vor einem folgenreichen Schritt zeigt er eine Karte: eine Frage, eine Freigabe, eine Ausgabe oder eine Anmeldung. Die Unterhaltung zeigt Braucht dich.",
                     "ui": {
                         "1": "Freigabe erforderlich",
                         "2": "Braucht dich"
@@ -1034,7 +1034,7 @@
                 },
                 "3": {
                     "question": "Was, wenn niemand antwortet?",
-                    "answer": "Die Ausführung wartet, und der Thread behält sein Braucht-dich-Badge. Eine Ausführung um 3 Uhr nachts pausiert genauso und macht mit deiner Antwort weiter, wann immer sie kommt. Nichts wird übersprungen, nur weil keiner hinsah."
+                    "answer": "Die Ausführung wartet, und die Unterhaltung behält ihr Badge Braucht dich. Eine Ausführung um 3 Uhr nachts pausiert genauso und macht mit deiner Antwort weiter, wann immer du sie gibst. Nichts wird übersprungen, nur weil niemand zusah."
                 },
                 "4": {
                     "question": "Kann der Chief of Staff für mich antworten?",

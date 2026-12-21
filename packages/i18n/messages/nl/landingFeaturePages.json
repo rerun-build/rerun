@@ -19,7 +19,7 @@
                 "5": "{connectors}+ apps",
                 "6": "Je eigen AI, zonder extra kosten"
             },
-            "extras": "LinkedIn Pro, WhatsApp Pro en Slack Pro zijn betaalde apps. Extra credits koop je in pakketten van {packCredits} voor {packPrice}.",
+            "extras": "LinkedIn Pro, WhatsApp Pro en Slack Pro zijn betaalde apps, en extra credits koop je in packs van {packPrice} tot {packMaxPrice}.",
             "cta": "Bekijk de abonnementen"
         },
         "faq": {
@@ -87,10 +87,10 @@
                 },
                 "3": {
                     "title": "Hij werkt en rapporteert",
-                    "body": "Elke run laat een thread achter met wat hij deed. Hij stopt om te vragen als hij je nodig heeft en onthoudt elke correctie.",
+                    "body": "Elke run laat een gesprek achter met wat er gedaan is. De coworker stopt om te vragen als die je nodig heeft en onthoudt elke correctie.",
                     "ui": {
-                        "1": "Threads",
-                        "2": "Automatiseringen",
+                        "1": "Gesprekken",
+                        "2": "Automatisch",
                         "3": "Heeft je nodig"
                     }
                 }
@@ -168,7 +168,7 @@
                 },
                 "3": {
                     "title": "Laat hem inchecken",
-                    "body": "Hij kijkt uit zichzelf naar je workspace. Verdient iets je tijd, dan opent hij een thread met één volgende stap.",
+                    "body": "De Chief of Staff kijkt zelf naar je workspace. Verdient iets je tijd, dan opent die een gesprek met één voorstel voor de volgende stap.",
                     "ui": {
                         "1": "Uit zichzelf inchecken",
                         "2": "Algemeen",
@@ -211,7 +211,7 @@
                 },
                 "4": {
                     "question": "Wat gebeurt er tijdens een check-in?",
-                    "answer": "Eén keer per dag, tijdens je werktijden, leest hij je Coworkers, hun runs, het Brain en de gedeelde data. Hij wijzigt niets. Heeft iets jou nodig, dan opent hij een thread met wat hij zag en één voorgestelde stap, en stuurt die naar je telefoon."
+                    "answer": "Eén keer per dag, binnen je werktijden, leest de Chief of Staff je coworkers, hun runs, de Brain en de gedeelde data. Er verandert niets. Heb je iets te doen, dan opent die een gesprek met wat die zag en één voorgestelde stap, en stuurt het naar je telefoon."
                 },
                 "5": {
                     "question": "Keurt hij dingen goed zonder mij?",
@@ -249,9 +249,9 @@
                 },
                 "3": {
                     "title": "Lees de keten",
-                    "body": "Elke overdracht opent een thread bij de Coworker die hij bereikt, te vinden onder Alles, met wat er gevraagd werd en wat er terugkwam.",
+                    "body": "Elke overdracht opent een gesprek bij de coworker die het ontvangt, te vinden onder Alles, met wat er gevraagd is en wat er terugkwam.",
                     "ui": {
-                        "1": "Threads",
+                        "1": "Gesprekken",
                         "2": "Alles"
                     }
                 }
@@ -279,7 +279,7 @@
             "faq": {
                 "1": {
                     "question": "Hoe geeft de ene Coworker werk door aan de andere?",
-                    "answer": "Hij stuurt de ander een bericht via zijn @handle, zoals jij zou doen, en geeft door wat hij vond. De ander werkt in een eigen thread en antwoordt terug. Een Coworker die door het einde van een taak wakker wordt, gaat vanaf daar verder."
+                    "answer": "De ene coworker stuurt de ander een bericht via de @handle, zoals jij dat zou doen, en geeft door wat die vond. De ander werkt in een eigen gesprek en antwoordt terug. Een coworker die wakker wordt door het einde van een taak, gaat vanaf daar verder."
                 },
                 "2": {
                     "question": "Moet ik de keten zelf opzetten?",
@@ -695,7 +695,7 @@
             "faq": {
                 "1": {
                     "question": "Hoe betaal ik voor data?",
-                    "answer": "Elke aanroep gaat van je Rerun-credits. Pro bevat elke maand {monthlyCredits} credits; een pakket van {packCredits} credits kost {packPrice}, verloopt nooit en wordt aangesproken zodra de maandcredits op zijn."
+                    "answer": "Elke call wordt betaald met je Rerun-credits. Pro bevat elke maand {monthlyCredits} credits. Een creditpack van {packPrice} tot {packMaxPrice} verloopt nooit en wordt gebruikt zodra de credits van de maand op zijn."
                 },
                 "2": {
                     "question": "Geeft een Coworker credits uit zonder te vragen?",
@@ -914,7 +914,7 @@
                 },
                 "3": {
                     "title": "Lees de run 's ochtends",
-                    "body": "Elke geautomatiseerde run opent een eigen thread. Heeft hij je om 3 uur 's nachts nodig, dan pauzeert hij en wacht op je antwoord.",
+                    "body": "Elke geautomatiseerde run opent een eigen gesprek. Heeft die je om 3 uur 's nachts nodig, dan pauzeert die en wacht op je antwoord.",
                     "ui": {
                         "1": "Automatiseringen",
                         "2": "Heeft je nodig"
@@ -952,7 +952,7 @@
                 },
                 "3": {
                     "question": "Onthoudt een geplande run de vorige?",
-                    "answer": "Elke run opent een nieuwe thread. Wat meegaat, is het geheugen en de database van de Coworker, dus een taak die moet weten waar hij gebleven was, schrijft dat daar op."
+                    "answer": "Elke run opent een nieuw gesprek. Wat blijft, zijn het geheugen van de coworker en de database. Een taak die moet weten waar ze gebleven is, schrijft dat daar op."
                 },
                 "4": {
                     "question": "Kan ik een routine testen voordat hij live gaat?",
@@ -979,7 +979,7 @@
             "steps": {
                 "1": {
                     "title": "Hij stopt en vraagt",
-                    "body": "Voor een belangrijke stap toont hij een kaart: een vraag, een goedkeuring, een uitgave of een login. Bij de thread staat Heeft je nodig.",
+                    "body": "Voor een ingrijpende stap toont de coworker een kaart: een vraag, een goedkeuring, een uitgave of een inlog. Het gesprek staat dan op Actie nodig.",
                     "ui": {
                         "1": "Goedkeuring vereist",
                         "2": "Heeft je nodig"
@@ -1034,7 +1034,7 @@
                 },
                 "3": {
                     "question": "Wat gebeurt er als niemand antwoordt?",
-                    "answer": "De run wacht, en de thread houdt zijn badge Heeft je nodig. Een run die om 3 uur 's nachts start, pauzeert op dezelfde manier en gaat verder vanaf je antwoord, wanneer je het ook geeft. Niets wordt overgeslagen omdat niemand keek."
+                    "answer": "De run wacht en het gesprek houdt zijn badge Actie nodig. Een run die om 3 uur 's nachts start, pauzeert op dezelfde manier en gaat verder met je antwoord, wanneer je dat ook geeft. Niets wordt overgeslagen omdat niemand keek."
                 },
                 "4": {
                     "question": "Kan de Chief of Staff voor mij antwoorden?",

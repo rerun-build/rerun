@@ -54,7 +54,7 @@
     },
     "socialApps": {
         "label": "Tiện ích thêm",
-        "caption": "Toàn quyền với tài khoản của bạn, như chính bạn.",
+        "caption": "Coworker của bạn, ngay trong các ứng dụng bạn dùng.",
         "lede": "Việc gì bạn làm tay, coworker làm được.",
         "details": "{app} cho coworker làm gì",
         "add": "Thêm {app}",
@@ -70,6 +70,12 @@
                 "send": "Gửi tin nhắn, tệp, tin thoại",
                 "reply": "Đọc và trả lời mọi cuộc trò chuyện",
                 "check": "Kiểm tra số có dùng WhatsApp"
+            },
+            "slack_slot": {
+                "answer": "Nhận việc từ DM hoặc lượt nhắc",
+                "post": "Đăng vào kênh, gửi DM",
+                "read": "Đọc kênh và luồng thảo luận",
+                "share": "Chia sẻ tệp và thả cảm xúc"
             }
         }
     },
@@ -285,7 +291,7 @@
             },
             "updates": {
                 "question": "Tôi có được tính năng mới không?",
-                "answer": "Có. Workspace trọn đời chạy cùng bản Rerun như mọi workspace khác, gồm cả bản cập nhật."
+                "answer": "Bạn giữ các tính năng và giới hạn của gói đã mua, vẫn hoạt động, kèm cập nhật bảo mật và bảo trì. Tính năng mới có thể dành riêng cho gói đăng ký hoặc bán riêng."
             }
         }
     },

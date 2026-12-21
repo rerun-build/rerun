@@ -319,7 +319,7 @@
                 },
                 "2": {
                     "question": "Can it answer leads in my name?",
-                    "answer": "Yes, and you set how far it goes: a draft for you, or sent on its own. Either way the thread stays readable, and anything it was unsure about comes to you."
+                    "answer": "Yes, and you set how far it goes: a draft for you, or sent on its own. Either way the conversation stays readable, and anything it was unsure about comes to you."
                 },
                 "3": {
                     "question": "Is the market data reliable?",

@@ -54,7 +54,7 @@
     },
     "socialApps": {
         "label": "Complementos",
-        "caption": "Acesso total à sua conta, como você.",
+        "caption": "Seus coworkers, nos apps em que você trabalha.",
         "lede": "Tudo o que você faz à mão, seus Coworkers fazem.",
         "details": "O que o {app} permite aos seus Coworkers",
         "add": "Adicionar {app}",
@@ -70,6 +70,12 @@
                 "send": "Enviar mensagens, arquivos, áudios",
                 "reply": "Ler e responder todas as conversas",
                 "check": "Verificar números no WhatsApp"
+            },
+            "slack_slot": {
+                "answer": "Receber trabalho por DM ou menção",
+                "post": "Postar em canais, enviar DMs",
+                "read": "Ler canais e threads",
+                "share": "Compartilhar arquivos e reagir"
             }
         }
     },
@@ -285,7 +291,7 @@
             },
             "updates": {
                 "question": "Recebo as novidades?",
-                "answer": "Sim. Um workspace vitalício roda o mesmo Rerun dos demais, atualizações incluídas."
+                "answer": "Você mantém os recursos e limites do pacote que comprou, funcionando, com atualizações de segurança e manutenção. Novos recursos podem ficar só para assinaturas ou ser vendidos à parte."
             }
         }
     },

@@ -19,7 +19,7 @@
                 "5": "{connectors}+ aplicații",
                 "6": "AI-ul dumneavoastră, fără cost în plus"
             },
-            "extras": "LinkedIn Pro, WhatsApp Pro și Slack Pro sunt aplicații plătite, iar creditele suplimentare vin în pachete de {packCredits} la {packPrice}.",
+            "extras": "LinkedIn Pro, WhatsApp Pro și Slack Pro sunt aplicații plătite, iar mai multe credite vin în pachete de la {packPrice} la {packMaxPrice}.",
             "cta": "Vedeți planurile"
         },
         "faq": {
@@ -87,10 +87,10 @@
                 },
                 "3": {
                     "title": "Lucrează și raportează",
-                    "body": "Fiecare rulare lasă o conversație cu ce a făcut. Se oprește să întrebe când are nevoie de dumneavoastră și reține fiecare corectură.",
+                    "body": "Fiecare rulare lasă o conversație cu ce a făcut. Coworkerul se oprește să întrebe când are nevoie de dumneavoastră și ține minte fiecare corecție.",
                     "ui": {
                         "1": "Conversații",
-                        "2": "Automatizări",
+                        "2": "Automate",
                         "3": "Vă așteaptă"
                     }
                 }
@@ -168,7 +168,7 @@
                 },
                 "3": {
                     "title": "Lăsați-l să verifice",
-                    "body": "Se uită singur prin spațiul de lucru. Când ceva merită timpul dumneavoastră, deschide o conversație cu un singur pas următor.",
+                    "body": "Își urmărește singur spațiul de lucru. Când ceva merită timpul dumneavoastră, deschide o conversație cu un singur pas următor.",
                     "ui": {
                         "1": "Verificări proactive",
                         "2": "General",
@@ -211,7 +211,7 @@
                 },
                 "4": {
                     "question": "Ce se întâmplă în timpul unei verificări?",
-                    "answer": "O dată pe zi, în programul dumneavoastră, citește coworkerii, rulările lor, Brain și datele comune. Nu schimbă nimic. Dacă ceva are nevoie de dumneavoastră, deschide o conversație cu ce a văzut și un pas sugerat, apoi o trimite pe telefon."
+                    "answer": "O dată pe zi, în programul dumneavoastră de lucru, citește coworkerii, rulările lor, Brain-ul și datele partajate. Nu modifică nimic. Dacă ceva are nevoie de dumneavoastră, deschide o conversație cu ce a văzut și un pas sugerat și o trimite pe telefon."
                 },
                 "5": {
                     "question": "Va aproba lucruri fără mine?",
@@ -279,7 +279,7 @@
             "faq": {
                 "1": {
                     "question": "Cum îi predă un coworker munca altuia?",
-                    "answer": "Îi scrie celuilalt după @handle, ca dumneavoastră, și îi transmite ce a găsit. Celălalt lucrează într-o conversație proprie și răspunde. Un coworker trezit la finalul unei sarcini continuă de acolo."
+                    "answer": "Îi scrie celuilalt prin @handle, așa cum ați face dumneavoastră, și transmite ce a găsit. Celălalt lucrează într-o conversație proprie și răspunde. Un coworker trezit de finalul unei sarcini continuă de acolo."
                 },
                 "2": {
                     "question": "Trebuie să leg singur lanțul?",
@@ -695,7 +695,7 @@
             "faq": {
                 "1": {
                     "question": "Cum se facturează datele plătite?",
-                    "answer": "Fiecare apel se plătește din creditele Rerun. Pro include {monthlyCredits} de credite pe lună, iar un pachet de {packCredits} de credite costă {packPrice}, nu expiră niciodată și se consumă după ce se termină creditele lunii."
+                    "answer": "Fiecare apel se plătește din creditele Rerun. Pro include {monthlyCredits} de credite pe lună, iar un pachet de credite, de la {packPrice} la {packMaxPrice}, nu expiră niciodată și se folosește după ce s-au consumat creditele lunii."
                 },
                 "2": {
                     "question": "Cheltuiește un coworker credite fără să întrebe?",
@@ -914,7 +914,7 @@
                 },
                 "3": {
                     "title": "Citiți rularea dimineața",
-                    "body": "Fiecare rulare automată își deschide propria conversație. Dacă are nevoie de dvs. la 3 noaptea, se oprește și așteaptă răspunsul.",
+                    "body": "Fiecare rulare automată deschide propria conversație. Dacă are nevoie de dumneavoastră la 3 dimineața, se oprește și așteaptă răspunsul.",
                     "ui": {
                         "1": "Automatizări",
                         "2": "Vă așteaptă"
@@ -979,7 +979,7 @@
             "steps": {
                 "1": {
                     "title": "Se oprește și întreabă",
-                    "body": "Înaintea unui pas cu urmări, arată un card: o întrebare, o aprobare, o cheltuială sau o conectare. Conversația spune Vă așteaptă.",
+                    "body": "Înainte de un pas cu consecințe, afișează un card: o întrebare, o aprobare, o cheltuială sau o conectare. Conversația apare ca Necesită acțiune.",
                     "ui": {
                         "1": "Aprobare necesară",
                         "2": "Vă așteaptă"
@@ -1034,7 +1034,7 @@
                 },
                 "3": {
                     "question": "Ce se întâmplă dacă nu răspunde nimeni?",
-                    "answer": "Rularea așteaptă, iar conversația își păstrează insigna Vă așteaptă. O rulare pornită la 3 noaptea se oprește la fel și reia de la răspunsul dvs., oricând îl dați. Nimic nu e sărit pentru că nu se uita nimeni."
+                    "answer": "Rularea așteaptă, iar conversația păstrează insigna Necesită acțiune. O rulare pornită la 3 dimineața se oprește la fel și continuă de la răspunsul dumneavoastră, oricând îl dați. Nimic nu e omis pentru că nu s-a uitat nimeni."
                 },
                 "4": {
                     "question": "Poate Chief of Staff să răspundă în locul meu?",

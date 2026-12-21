@@ -667,7 +667,7 @@
                 },
                 "4": {
                     "question": "Brifi telefonumdan okuyabilir miyim?",
-                    "answer": "Evet. Brif coworker'ın konuşmasına düşer; yoldayken iPhone veya Android uygulamasında açarsınız. İsterse Slack'e de gönderir."
+                    "answer": "Evet. Özet, coworker'ın konuşmasına düşer; toplantıya giderken iPhone ya da Android uygulamasında açarsınız. Slack'e de gönderebilir."
                 },
                 "5": {
                     "question": "Bir brif kredi harcar mı?",

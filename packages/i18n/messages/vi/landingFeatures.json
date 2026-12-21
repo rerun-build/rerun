@@ -96,7 +96,7 @@
                 "autopilot": {
                     "eyebrow": "Autopilot",
                     "title": "Nó quyết định gì khi bạn vắng.",
-                    "body": "Bạn đặt quy tắc một lần: được duyệt đến đâu, tuyệt đối không gửi gì, coworker không chắc thì làm gì. Autopilot trả lời trong khuôn đó để việc xong, và mọi quyết định nằm trong cuộc trò chuyện khi bạn quay lại. Ngoài quy tắc thì vẫn chờ bạn."
+                    "body": "Bạn viết quy tắc một lần: được duyệt đến mức nào, không bao giờ được gửi gì, làm gì khi coworker không chắc. Autopilot trả lời trong phạm vi đó để công việc hoàn tất, và mọi quyết định của nó đều nằm trong cuộc trò chuyện khi bạn quay lại. Mọi thứ ngoài quy tắc vẫn chờ bạn."
                 }
             },
             "faq": {
@@ -110,7 +110,7 @@
                 },
                 "third": {
                     "question": "Autopilot làm chính xác điều gì?",
-                    "answer": "Khi coworker dừng lại để hỏi mà bạn không có mặt, Autopilot trả lời theo quy tắc bạn đặt, để lượt chạy xong thay vì chờ. Mọi quyết định của nó nằm trong cuộc trò chuyện khi bạn quay lại."
+                    "answer": "Khi một coworker dừng lại để hỏi và bạn không có mặt, autopilot trả lời theo quy tắc bạn đặt, nên lượt chạy hoàn tất thay vì chờ. Mọi quyết định của nó đều nằm trong cuộc trò chuyện khi bạn quay lại."
                 }
             },
             "templatesTitle": "Giao cho nó một đội để quản lý."
@@ -207,7 +207,7 @@
                 },
                 "third": {
                     "title": "Mọi lượt chạy đều có dấu vết",
-                    "body": "Nó hỏi gì, ai trả lời, rồi nó làm gì đều nằm trong cuộc trò chuyện. Không có gì diễn ra ngoài tầm mắt."
+                    "body": "Điều đã hỏi, ai đã trả lời và việc làm tiếp theo đều nằm trong cuộc trò chuyện. Không có gì xảy ra ngoài trang."
                 }
             },
             "faq": {
@@ -365,7 +365,7 @@
                 },
                 "second": {
                     "question": "Ai cũng thấy tất cả sao?",
-                    "answer": "Trong một workspace thì có: cùng board, cùng coworker, cùng cuộc trò chuyện. Cần tách riêng thì tạo workspace riêng và chỉ mời người cần."
+                    "answer": "Trong một workspace thì có: cùng một board, cùng các coworker, cùng các cuộc trò chuyện. Nếu cần tách riêng, hãy đặt vào workspace riêng và chỉ mời người cần."
                 },
                 "third": {
                     "question": "Đồng nghiệp nói chuyện được với coworker tôi thuê không?",
@@ -379,7 +379,7 @@
             "title": "Các coworker chuyển việc cho nhau.",
             "lede": "Một người tìm lead, người kế viết thư, người thứ ba ghi vào CRM. Không ai phải chép gì giữa họ, và bạn đọc cả chuỗi ở một chỗ.",
             "metaTitle": "Coworker AI chuyển việc cho nhau",
-            "metaDescription": "Một coworker tìm lead, người kế viết thư, người thứ ba ghi vào CRM. Họ chuyển việc trực tiếp và để lại một chuỗi dễ đọc.",
+            "metaDescription": "Một coworker tìm lead, coworker kế tiếp nhắn cho họ, coworker thứ ba lưu vào CRM của bạn. Họ chuyển việc trực tiếp và để lại một cuộc trò chuyện dễ đọc.",
             "stageCaption": "Ba coworker chuyền nhau cùng một công việc.",
             "points": {
                 "first": {
@@ -391,14 +391,14 @@
                     "body": "Họ dùng chung công cụ đã kết nối và bộ não thứ hai của workspace, nên không phải giải thích hai lần."
                 },
                 "third": {
-                    "title": "Một chuỗi để đọc",
+                    "title": "Một cuộc trò chuyện để đọc",
                     "body": "Chuỗi hiện trên board khi nó diễn ra: ai làm gì, theo thứ tự nào, ra kết quả gì."
                 }
             },
             "faq": {
                 "first": {
                     "question": "Các coworker chuyển việc cho nhau thế nào?",
-                    "answer": "Coworker nhắn cho coworker khác như bạn vẫn làm, kèm điều đã tìm được. Chuỗi diễn ra trên board, bạn theo dõi mà không phải mở ba cuộc trò chuyện."
+                    "answer": "Một coworker có thể nhắn cho coworker khác như bạn vẫn làm, chuyển những gì đã tìm thấy. Chuỗi việc diễn ra trên board và bạn theo dõi được mà không cần mở ba cuộc trò chuyện."
                 },
                 "second": {
                     "question": "Tôi có phải tự nối chuỗi không?",

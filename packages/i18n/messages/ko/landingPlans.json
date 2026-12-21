@@ -80,16 +80,16 @@
         },
         "instead": "<name>{tools}</name> 대신",
         "sources": "출처: {sources}",
-        "note": "Pro에는 매달 {monthlyCredits}크레딧이 포함되고, 추가 {packCredits}크레딧은 {packPrice}에 살 수 있어요. 동료는 비용을 보여주고 쓰기 전에 물어봐요."
+        "note": "Pro에는 매달 {monthlyCredits} 크레딧이 포함되고, {packPrice}~{packMaxPrice} 팩으로 더 살 수 있어요. 동료가 비용을 보여주고 쓰기 전에 물어봐요."
     },
     "faq": {
         "1": {
             "question": "Rerun을 쓰는 데 크레딧이 드나요?",
-            "answer": "아니요. 요금제가 Rerun 자체를 포함해요. 동료, 앱, 메모리, 스킬, 루틴, 모든 실행까지요. 크레딧은 Rerun 모델과 유료 데이터에만 써요. 내 Claude나 ChatGPT 요금제, API 키로 돌아가는 동료는 크레딧을 쓰지 않아요."
+            "answer": "아니요. 요금제에는 Rerun 자체가 포함돼요. 동료, 앱, 메모리, 스킬, 루틴, 모든 실행이에요. 크레딧은 Rerun 모델과 유료 데이터에만 쓰여요. 금액은 제공업체 가격에 서비스 수수료를 메우는 소액을 더한 거예요. 내 Claude나 ChatGPT 요금제, API 키로 도는 동료는 크레딧을 쓰지 않아요."
         },
         "2": {
             "question": "크레딧이 떨어지면 어떻게 되나요?",
-            "answer": "내 AI로 돌아가는 동료는 계속 일해요. Rerun 모델을 쓰는 동료와 유료 데이터는 다음 달 {monthlyCredits}크레딧이나, 만료되지 않는 {packPrice}짜리 {packCredits}크레딧 팩을 기다려요."
+            "answer": "내 AI로 도는 동료는 계속 일해요. Rerun 모델과 유료 데이터를 쓰는 동료는 다음 달 {monthlyCredits} 크레딧이나 만료되지 않는 {packPrice}~{packMaxPrice} 크레딧 팩을 기다려요."
         },
         "3": {
             "question": "크레딧은 이월되나요?",

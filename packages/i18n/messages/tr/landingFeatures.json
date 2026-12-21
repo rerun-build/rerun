@@ -96,7 +96,7 @@
                 "autopilot": {
                     "eyebrow": "Otomatik pilot",
                     "title": "Siz yokken neye karar verir.",
-                    "body": "Kuralları bir kez yazarsınız: neyi onaylayabilir, neyi asla göndermemeli, bir Coworker emin değilse ne yapmalı. Otomatik pilot bu sınırlar içinde yanıtlar, iş biter; döndüğünüzde kararların hepsi konuda durur. Sınırların dışındaki her şey sizi bekler."
+                    "body": "Kuralları bir kez yazarsınız: neyi ne kadara onaylayabileceğini, neyi asla göndermemesi gerektiğini, bir coworker emin değilse ne yapacağını. Otomatik pilot iş bitsin diye bu kuralların içinde yanıt verir; döndüğünüzde verdiği her karar konuşmada durur. Kuralların dışındaki her şey yine sizi bekler."
                 }
             },
             "faq": {
@@ -110,7 +110,7 @@
                 },
                 "third": {
                     "question": "Otomatik pilot tam olarak ne yapar?",
-                    "answer": "Bir Coworker soru sormak için durduğunda siz yoksanız, otomatik pilot koyduğunuz kurallara göre yanıtlar; çalıştırma beklemeden biter. Döndüğünüzde kararların hepsi konuda durur."
+                    "answer": "Bir coworker bir şey sormak için durduğunda ve siz yokken, otomatik pilot koyduğunuz kurallara göre yanıtlar; böylece çalıştırma beklemek yerine biter. Verdiği her karar, döndüğünüzde konuşmada durur."
                 }
             },
             "templatesTitle": "Ona yönetecek bir ekip verin."
@@ -207,7 +207,7 @@
                 },
                 "third": {
                     "title": "Her çalıştırma kayıt altında",
-                    "body": "Ne sorduğu, kimin yanıtladığı, sonra ne yaptığı konuda durur. Kayıt dışı hiçbir şey olmaz."
+                    "body": "Ne sorulduğu, kimin yanıtladığı ve sonra ne yapıldığı konuşmada kalır. Hiçbir şey sayfanın dışında olmaz."
                 }
             },
             "faq": {
@@ -365,7 +365,7 @@
                 },
                 "second": {
                     "question": "Herkes her şeyi görür mü?",
-                    "answer": "Çalışma alanının içinde, evet: aynı pano, aynı Coworker'lar, aynı konular. Ayrı kalması gereken varsa onu kendi çalışma alanına koyun, yalnızca gerekenleri davet edin."
+                    "answer": "Bir çalışma alanı içinde evet: aynı pano, aynı coworker'lar, aynı konuşmalar. Ayrı kalması gereken bir şey varsa onu kendi çalışma alanına koyun ve yalnızca gerekenleri davet edin."
                 },
                 "third": {
                     "question": "İş arkadaşım işe aldığım Coworker ile konuşabilir mi?",
@@ -379,7 +379,7 @@
             "title": "Coworker'larınız birbirine iş devreder.",
             "lede": "Biri potansiyel müşterileri bulur, sonraki onlara yazar, üçüncüsü CRM'inize kaydeder. Aralarında kimse bir şey kopyalamaz; zinciri tek yerde okursunuz.",
             "metaTitle": "Birbirine iş devreden yapay zeka Coworker'ları",
-            "metaDescription": "Bir Coworker potansiyel müşterileri bulur, sonraki yazar, üçüncüsü CRM'inize kaydeder. İşi doğrudan aktarırlar, geride okunabilir tek bir konu kalır.",
+            "metaDescription": "Bir coworker lead'leri bulur, sonraki onlara yazar, üçüncüsü CRM'inize kaydeder. İşi birbirine devreder, geride okunabilir tek bir konuşma bırakırlar.",
             "stageCaption": "Aynı işi sırayla birbirine aktaran üç Coworker.",
             "points": {
                 "first": {
@@ -391,14 +391,14 @@
                     "body": "Çalışma alanının bağlı araçlarını ve ikinci beynini paylaşırlar; hiçbir şey iki kez anlatılmaz."
                 },
                 "third": {
-                    "title": "Okunacak tek bir konu",
+                    "title": "Okunacak tek konuşma",
                     "body": "Zincir gerçekleştikçe panoda görünür: kim neyi, hangi sırayla yaptı, sonunda ne çıktı."
                 }
             },
             "faq": {
                 "first": {
                     "question": "Coworker'lar birbirine nasıl iş devreder?",
-                    "answer": "Bir Coworker, sizin yapacağınız gibi diğerine mesaj atıp bulduklarını aktarır. Zincir panoda ilerler; üç konu açmadan takip edersiniz."
+                    "answer": "Bir coworker diğerine sizin yapacağınız gibi mesaj atıp bulduklarını iletebilir. Zincir panoda ilerler ve üç konuşma açmadan takip edebilirsiniz."
                 },
                 "second": {
                     "question": "Zinciri kendim mi kurmam gerekiyor?",

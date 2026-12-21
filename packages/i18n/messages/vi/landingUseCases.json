@@ -667,7 +667,7 @@
                 },
                 "4": {
                     "question": "Đọc bản tóm tắt trên điện thoại được không?",
-                    "answer": "Có. Bản tóm tắt nằm trong cuộc trò chuyện của coworker, bạn mở trên ứng dụng iPhone hoặc Android trên đường đến cuộc họp. Nó cũng đăng được lên Slack."
+                    "answer": "Có. Bản tóm tắt nằm trong cuộc trò chuyện của coworker, bạn mở trong ứng dụng iPhone hoặc Android trên đường đến cuộc họp. Nó cũng có thể đăng lên Slack."
                 },
                 "5": {
                     "question": "Một bản tóm tắt có tốn credit không?",

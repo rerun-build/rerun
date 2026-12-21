@@ -80,16 +80,16 @@
         },
         "instead": "Statt <name>{tools}</name>",
         "sources": "Quellen: {sources}",
-        "note": "Pro enthält {monthlyCredits} Credits im Monat, {packCredits} weitere kosten {packPrice}. Dein Coworker zeigt die Kosten und fragt, bevor er etwas ausgibt."
+        "note": "Pro enthält {monthlyCredits} Credits pro Monat, und Pakete von {packPrice} bis {packMaxPrice} legen mehr drauf. Dein Coworker zeigt die Kosten und fragt, bevor er etwas ausgibt."
     },
     "faq": {
         "1": {
             "question": "Bezahle ich Credits, um Rerun zu nutzen?",
-            "answer": "Nein. Der Tarif deckt Rerun selbst ab: deine Coworker, ihre Apps, Gedächtnis, Skills, Routinen und jede Ausführung. Credits bezahlen nur die Rerun-Modelle und kostenpflichtige Daten. Ein Coworker mit eigenem Claude- oder ChatGPT-Tarif oder API-Schlüssel verbraucht keine."
+            "answer": "Nein. Der Tarif deckt Rerun selbst ab: deine Coworker, ihre Apps, Gedächtnis, Skills, Routinen und jede Ausführung. Credits bezahlen nur die Rerun-Modelle und kostenpflichtige Daten, zum Preis des Anbieters plus einem kleinen Aufschlag für unsere Servicekosten. Ein Coworker mit deinem eigenen Claude- oder ChatGPT-Tarif oder API-Schlüssel verbraucht keine."
         },
         "2": {
             "question": "Was passiert, wenn mir die Credits ausgehen?",
-            "answer": "Coworker mit eigener KI arbeiten weiter. Die auf den Rerun-Modellen und mit kostenpflichtigen Daten warten auf die {monthlyCredits} Credits des nächsten Monats oder auf ein Paket mit {packCredits} für {packPrice}, das nie verfällt."
+            "answer": "Coworker mit deiner eigenen KI arbeiten weiter. Die mit den Rerun-Modellen und kostenpflichtigen Daten warten auf die {monthlyCredits} Credits des nächsten Monats oder auf ein Credit-Paket von {packPrice} bis {packMaxPrice}, das nie abläuft."
         },
         "3": {
             "question": "Werden Credits übertragen?",

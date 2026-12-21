@@ -54,7 +54,7 @@
     },
     "socialApps": {
         "label": "Eklentiler",
-        "caption": "Hesabınıza tam erişim, tıpkı sizin gibi.",
+        "caption": "Coworker'larınız, çalıştığınız uygulamalarda.",
         "lede": "Elle yaptığınız her şeyi coworker'larınız da yapar.",
         "details": "{app} ile coworker'larınız neler yapar",
         "add": "{app} ekle",
@@ -70,6 +70,12 @@
                 "send": "Mesaj, dosya, sesli not gönderir",
                 "reply": "Tüm sohbetleri okur ve yanıtlar",
                 "check": "WhatsApp numaralarını doğrular"
+            },
+            "slack_slot": {
+                "answer": "DM'den ya da anmadan iş alır",
+                "post": "Kanallara yazar, DM gönderir",
+                "read": "Kanalları ve konuları okur",
+                "share": "Dosya paylaşır, tepki verir"
             }
         }
     },
@@ -285,7 +291,7 @@
             },
             "updates": {
                 "question": "Yeni özellikleri alacak mıyım?",
-                "answer": "Evet. Ömür boyu çalışma alanı, güncellemeler dahil, diğer tüm çalışma alanlarıyla aynı Rerun'ı çalıştırır."
+                "answer": "Satın aldığınız anlaşmanın özellikleri ve limitleri, güvenlik ve bakım güncellemeleriyle çalışır halde kalır. Yeni özellikler aboneliklere ayrılabilir ya da ayrıca satılabilir."
             }
         }
     },

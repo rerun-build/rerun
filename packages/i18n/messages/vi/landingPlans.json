@@ -80,16 +80,16 @@
         },
         "instead": "Thay cho <name>{tools}</name>",
         "sources": "Nguồn: {sources}",
-        "note": "Pro gồm {monthlyCredits} credit mỗi tháng, mua thêm {packCredits} credit giá {packPrice}. Coworker báo chi phí và hỏi bạn trước khi chi."
+        "note": "Pro gồm {monthlyCredits} credit mỗi tháng, và các gói từ {packPrice} đến {packMaxPrice} bổ sung thêm. Coworker của bạn hiển thị chi phí và hỏi trước khi chi."
     },
     "faq": {
         "1": {
             "question": "Dùng Rerun có phải trả credit không?",
-            "answer": "Không. Gói đã gồm chính Rerun: coworker, app, bộ nhớ, skill, tác vụ định kỳ và mọi lượt chạy. Credit chỉ trả cho model Rerun và dữ liệu trả phí. Coworker chạy bằng gói Claude, ChatGPT hay khóa API của riêng bạn thì không tốn credit nào."
+            "answer": "Không. Gói này bao gồm chính Rerun: coworker, ứng dụng, bộ nhớ, skill, tác vụ định kỳ và mọi lượt chạy. Credit chỉ trả cho các model của Rerun và dữ liệu trả phí, theo giá của nhà cung cấp cộng một khoản nhỏ bù phí dịch vụ của chúng tôi. Coworker dùng gói hoặc API key Claude hay ChatGPT của riêng bạn không tốn credit nào."
         },
         "2": {
             "question": "Hết credit thì sao?",
-            "answer": "Coworker dùng AI của riêng bạn vẫn chạy. Coworker dùng model Rerun và dữ liệu trả phí sẽ chờ {monthlyCredits} credit của tháng sau, hoặc một gói {packCredits} credit giá {packPrice}, không bao giờ hết hạn."
+            "answer": "Các coworker chạy trên AI của riêng bạn vẫn hoạt động. Những coworker dùng model của Rerun và dữ liệu trả phí sẽ chờ {monthlyCredits} credit của tháng sau hoặc một gói credit, từ {packPrice} đến {packMaxPrice}, không bao giờ hết hạn."
         },
         "3": {
             "question": "Credit có cộng dồn không?",

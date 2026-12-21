@@ -96,7 +96,7 @@
                 "autopilot": {
                     "eyebrow": "Autopilot",
                     "title": "Wat hij beslist terwijl jij weg bent.",
-                    "body": "Je schrijft de regels één keer: hoeveel hij mag goedkeuren, wat hij nooit mag versturen, wat te doen als een Coworker twijfelt. Autopilot antwoordt binnen die regels, zodat het werk afkomt, en alles wat hij besliste staat in de thread als je terugkomt. Wat buiten de regels valt, wacht op jou."
+                    "body": "Je schrijft de regels één keer: hoeveel autopilot mag goedkeuren, wat nooit verstuurd mag worden, wat te doen als een coworker twijfelt. Autopilot antwoordt binnen die regels, zodat het werk af komt, en alles wat is besloten staat in het gesprek als je terugkomt. Wat buiten de regels valt, wacht nog steeds op jou."
                 }
             },
             "faq": {
@@ -110,7 +110,7 @@
                 },
                 "third": {
                     "question": "Wat doet autopilot precies?",
-                    "answer": "Stopt een Coworker om iets te vragen en ben jij er niet, dan antwoordt autopilot volgens jouw regels, zodat de run afrondt in plaats van te wachten. Alles wat hij besliste staat in de thread als je terugkomt."
+                    "answer": "Als een coworker stopt om iets te vragen en jij er niet bent, antwoordt autopilot volgens de regels die je instelde, zodat de run afkomt in plaats van te wachten. Alles wat is besloten staat in het gesprek als je terugkomt."
                 }
             },
             "templatesTitle": "Geef hem een team om te managen."
@@ -207,7 +207,7 @@
                 },
                 "third": {
                     "title": "Elke run ligt vast",
-                    "body": "Wat hij vroeg, wie antwoordde en wat hij daarna deed, blijft in de thread. Niets gebeurt buiten beeld."
+                    "body": "Wat er gevraagd is, wie antwoordde en wat daarna gebeurde, blijft in het gesprek staan. Er gebeurt niets buiten beeld."
                 }
             },
             "faq": {
@@ -365,7 +365,7 @@
                 },
                 "second": {
                     "question": "Ziet iedereen alles?",
-                    "answer": "Binnen een workspace wel: hetzelfde bord, dezelfde Coworkers, dezelfde threads. Moet iets apart blijven, zet het dan in een eigen workspace en nodig alleen uit wie het nodig heeft."
+                    "answer": "Binnen een workspace wel: hetzelfde board, dezelfde coworkers, dezelfde gesprekken. Moet iets apart blijven, zet het dan in een eigen workspace en nodig alleen wie het nodig heeft uit."
                 },
                 "third": {
                     "question": "Kan een collega praten met een Coworker die ik aannam?",
@@ -379,7 +379,7 @@
             "title": "Je Coworkers geven werk aan elkaar door.",
             "lede": "Eén zoekt de leads, de volgende schrijft ze aan, een derde zet ze in je CRM. Niemand kopieert iets over, en je leest de hele keten op één plek.",
             "metaTitle": "AI-Coworkers die werk aan elkaar doorgeven",
-            "metaDescription": "Eén Coworker zoekt de leads, de volgende schrijft ze aan, een derde zet ze in je CRM. Ze geven werk direct door en laten één leesbare thread achter.",
+            "metaDescription": "De ene coworker vindt de leads, de volgende schrijft ze aan, een derde zet ze in je CRM. Ze geven werk door en laten één leesbaar gesprek achter.",
             "stageCaption": "Drie Coworkers die dezelfde taak aan elkaar doorgeven.",
             "points": {
                 "first": {
@@ -391,14 +391,14 @@
                     "body": "Ze delen de gekoppelde tools van de workspace en het tweede brein, dus niets hoeft twee keer uitgelegd."
                 },
                 "third": {
-                    "title": "Eén thread om te lezen",
+                    "title": "Eén gesprek om te lezen",
                     "body": "De keten verschijnt live op het bord: wie wat deed, in welke volgorde en wat eruit kwam."
                 }
             },
             "faq": {
                 "first": {
                     "question": "Hoe geven Coworkers werk aan elkaar door?",
-                    "answer": "Een Coworker kan een andere een bericht sturen zoals jij dat zou doen, met wat hij vond. De keten loopt over het bord en je volgt hem zonder drie threads te openen."
+                    "answer": "Een coworker kan een andere een bericht sturen zoals jij dat zou doen, en doorgeven wat die vond. De keten speelt zich af op het board en je volgt hem zonder drie gesprekken te openen."
                 },
                 "second": {
                     "question": "Moet ik de keten zelf opzetten?",

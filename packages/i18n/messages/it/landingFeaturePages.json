@@ -19,7 +19,7 @@
                 "5": "Oltre {connectors} app",
                 "6": "La tua AI senza costi extra"
             },
-            "extras": "LinkedIn Pro, WhatsApp Pro e Slack Pro sono app a pagamento, e altri crediti arrivano in pacchetti da {packCredits} a {packPrice}.",
+            "extras": "LinkedIn Pro, WhatsApp Pro e Slack Pro sono app a pagamento, e altri crediti arrivano in pacchetti da {packPrice} a {packMaxPrice}.",
             "cta": "Vedi i piani"
         },
         "faq": {
@@ -87,10 +87,10 @@
                 },
                 "3": {
                     "title": "Lavora e ti riferisce",
-                    "body": "Ogni esecuzione lascia un thread con ciò che ha fatto. Si ferma a chiedere quando ha bisogno di te e ricorda ogni correzione.",
+                    "body": "Ogni esecuzione lascia una conversazione con ciò che ha fatto. Si ferma a chiedere quando ha bisogno di te e ricorda ogni correzione.",
                     "ui": {
-                        "1": "Thread",
-                        "2": "Automazioni",
+                        "1": "Conversazioni",
+                        "2": "Automatiche",
                         "3": "Tocca a te"
                     }
                 }
@@ -168,7 +168,7 @@
                 },
                 "3": {
                     "title": "Lascia che faccia il punto",
-                    "body": "Controlla il tuo workspace da solo. Quando qualcosa merita il tuo tempo, apre un thread con un passo successivo.",
+                    "body": "Tiene d'occhio il tuo workspace da solo. Quando qualcosa merita il tuo tempo, apre una conversazione con un passo successivo.",
                     "ui": {
                         "1": "Fai il punto da solo",
                         "2": "Generale",
@@ -211,7 +211,7 @@
                 },
                 "4": {
                     "question": "Cosa succede durante un check-in?",
-                    "answer": "Una volta al giorno, nel tuo orario di lavoro, legge i tuoi Coworker, le loro esecuzioni, il Brain e i dati condivisi. Non cambia nulla. Se serve il tuo intervento, apre un thread con ciò che ha visto e un passo consigliato, e lo manda al tuo telefono."
+                    "answer": "Una volta al giorno, durante il tuo orario di lavoro, legge i tuoi coworker, le loro esecuzioni, il Brain e i dati condivisi. Non cambia nulla. Se qualcosa ha bisogno di te, apre una conversazione con ciò che ha visto e un passo suggerito, e te la manda sul telefono."
                 },
                 "5": {
                     "question": "Approverà cose senza di me?",
@@ -249,9 +249,9 @@
                 },
                 "3": {
                     "title": "Leggi la catena",
-                    "body": "Ogni passaggio apre un thread sul Coworker raggiunto, elencato in Tutti, con ciò che è stato chiesto e ciò che è tornato.",
+                    "body": "Ogni passaggio di consegne apre una conversazione sul coworker che lo riceve, elencata sotto Tutte, con ciò che è stato chiesto e ciò che è tornato.",
                     "ui": {
-                        "1": "Thread",
+                        "1": "Conversazioni",
                         "2": "Tutti"
                     }
                 }
@@ -279,7 +279,7 @@
             "faq": {
                 "1": {
                     "question": "Come passa il lavoro un Coworker a un altro?",
-                    "answer": "Scrive all'altro con il suo @handle, come faresti tu, e gli passa ciò che ha trovato. L'altro lavora in un thread suo e risponde. Un Coworker svegliato dalla fine di un job riparte da lì."
+                    "answer": "Scrive all'altro con il suo @handle, come faresti tu, e gli passa ciò che ha trovato. L'altro lavora in una conversazione tutta sua e risponde. Un coworker svegliato dalla fine di un lavoro riparte da lì."
                 },
                 "2": {
                     "question": "Devo collegare io la catena?",
@@ -695,7 +695,7 @@
             "faq": {
                 "1": {
                     "question": "Come si pagano i dati?",
-                    "answer": "Ogni chiamata si paga con i tuoi crediti Rerun. Pro include {monthlyCredits} crediti ogni mese e un pacchetto da {packCredits} crediti costa {packPrice}, non scade mai e si usa dopo aver esaurito i crediti del mese."
+                    "answer": "Ogni chiamata si paga con i tuoi crediti Rerun. Pro include {monthlyCredits} crediti al mese, e un pacchetto di crediti, da {packPrice} a {packMaxPrice}, non scade mai e si usa quando i crediti del mese sono finiti."
                 },
                 "2": {
                     "question": "Un Coworker spenderà crediti senza chiedere?",
@@ -914,7 +914,7 @@
                 },
                 "3": {
                     "title": "Leggi l'esecuzione al mattino",
-                    "body": "Ogni esecuzione automatica apre il suo thread. Se ha bisogno di te alle 3 di notte, si ferma e aspetta la tua risposta.",
+                    "body": "Ogni esecuzione automatica apre una conversazione. Alle 3 di notte, se serve, aspetta la tua risposta.",
                     "ui": {
                         "1": "Automazioni",
                         "2": "Tocca a te"
@@ -952,7 +952,7 @@
                 },
                 "3": {
                     "question": "Un'esecuzione pianificata ricorda la precedente?",
-                    "answer": "Ogni esecuzione apre un thread nuovo. Ciò che si trasferisce è la memoria del Coworker e il suo database, quindi un compito che deve sapere a che punto era arrivato lo annota lì."
+                    "answer": "Ogni esecuzione apre una conversazione nuova. Ciò che resta è la memoria del coworker e il suo database: un'attività che deve sapere dove si era fermata lo annota lì."
                 },
                 "4": {
                     "question": "Posso testare una routine prima di attivarla?",
@@ -979,7 +979,7 @@
             "steps": {
                 "1": {
                     "title": "Si ferma e chiede",
-                    "body": "Prima di un passaggio importante mostra una scheda: una domanda, un'approvazione, una spesa o un accesso. Il thread riporta Tocca a te.",
+                    "body": "Prima di un passo con conseguenze mostra una scheda: una domanda, un'approvazione, una spesa o un accesso. La conversazione riporta Ha bisogno di te.",
                     "ui": {
                         "1": "Approvazione richiesta",
                         "2": "Tocca a te"
@@ -1034,7 +1034,7 @@
                 },
                 "3": {
                     "question": "Cosa succede se nessuno risponde?",
-                    "answer": "L'esecuzione aspetta e il thread mantiene il badge Tocca a te. Un'esecuzione avviata alle 3 di notte si ferma allo stesso modo e riprende dalla tua risposta, quando la dai. Niente viene saltato perché nessuno guardava."
+                    "answer": "L'esecuzione aspetta, e la conversazione mantiene il badge Ha bisogno di te. Un'esecuzione partita alle 3 di notte si mette in pausa allo stesso modo e riprende con la tua risposta, quando vuoi. Nulla viene saltato perché nessuno guardava."
                 },
                 "4": {
                     "question": "Il Chief of Staff può rispondere per me?",

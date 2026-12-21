@@ -96,7 +96,7 @@
                 "autopilot": {
                     "eyebrow": "Autopilot",
                     "title": "Was er entscheidet, während du weg bist.",
-                    "body": "Du schreibst die Regeln einmal: wie viel er freigeben darf, was er nie senden darf, was zu tun ist, wenn ein Coworker unsicher ist. Der Autopilot antwortet innerhalb dieser Regeln, damit die Arbeit fertig wird, und alles, was er entschieden hat, steht im Thread, wenn du zurück bist. Alles außerhalb wartet weiter auf dich."
+                    "body": "Du schreibst die Regeln einmal: wie viel er freigeben darf, was er nie senden darf, was zu tun ist, wenn ein Coworker unsicher ist. Der Autopilot antwortet innerhalb davon, damit die Arbeit fertig wird, und alles, was er entschieden hat, steht in der Unterhaltung, wenn du zurückkommst. Alles außerhalb wartet weiter auf dich."
                 }
             },
             "faq": {
@@ -110,7 +110,7 @@
                 },
                 "third": {
                     "question": "Was genau macht der Autopilot?",
-                    "answer": "Wenn ein Coworker anhält, um etwas zu fragen, und du nicht da bist, antwortet der Autopilot nach deinen Regeln, damit die Ausführung fertig wird, statt zu warten. Alles, was er entschieden hat, steht im Thread, wenn du zurück bist."
+                    "answer": "Hält ein Coworker an, um etwas zu fragen, und du bist nicht da, antwortet der Autopilot nach deinen Regeln, sodass die Ausführung fertig wird, statt zu warten. Alles, was er entschieden hat, steht in der Unterhaltung, wenn du zurückkommst."
                 }
             },
             "templatesTitle": "Gib ihm ein Team zum Führen."
@@ -207,7 +207,7 @@
                 },
                 "third": {
                     "title": "Jede Ausführung ist dokumentiert",
-                    "body": "Was er gefragt hat, wer geantwortet hat und was er danach getan hat, bleibt im Thread. Nichts passiert im Verborgenen."
+                    "body": "Was er gefragt hat, wer geantwortet hat und was er danach tat, bleibt in der Unterhaltung. Nichts passiert abseits der Seite."
                 }
             },
             "faq": {
@@ -365,7 +365,7 @@
                 },
                 "second": {
                     "question": "Sieht jeder alles?",
-                    "answer": "Innerhalb eines Workspace ja: dasselbe Board, dieselben Coworker, dieselben Threads. Soll etwas getrennt bleiben, leg es in einen eigenen Workspace und lade nur ein, wer es braucht."
+                    "answer": "Innerhalb eines Workspace ja: dasselbe Board, dieselben Coworker, dieselben Unterhaltungen. Soll etwas getrennt bleiben, leg es in einen eigenen Workspace und lade nur die ein, die es brauchen."
                 },
                 "third": {
                     "question": "Kann ein Kollege mit meinem Coworker sprechen?",
@@ -379,7 +379,7 @@
             "title": "Deine Coworker übergeben sich gegenseitig Arbeit.",
             "lede": "Einer findet die Leads, der nächste schreibt sie an, ein dritter trägt sie in dein CRM ein. Niemand kopiert etwas zwischen ihnen, und du liest die ganze Kette an einem Ort.",
             "metaTitle": "KI-Coworker, die sich gegenseitig Arbeit übergeben",
-            "metaDescription": "Ein Coworker findet Leads, der nächste schreibt sie an, ein dritter trägt sie ins CRM ein. Sie geben Arbeit direkt weiter, in einem lesbaren Verlauf.",
+            "metaDescription": "Ein Coworker findet Leads, der nächste schreibt sie an, ein dritter legt sie im CRM ab. Sie reichen Arbeit weiter, alles bleibt in einer Unterhaltung.",
             "stageCaption": "Drei Coworker, die dieselbe Aufgabe weiterreichen.",
             "points": {
                 "first": {
@@ -391,14 +391,14 @@
                     "body": "Sie teilen die verbundenen Tools des Workspace und sein zweites Gehirn, also muss nichts zweimal erklärt werden."
                 },
                 "third": {
-                    "title": "Ein Thread zum Lesen",
+                    "title": "Eine Unterhaltung zum Lesen",
                     "body": "Die Kette erscheint live auf dem Board: wer was getan hat, in welcher Reihenfolge und was dabei herauskam."
                 }
             },
             "faq": {
                 "first": {
                     "question": "Wie übergeben sich Coworker Arbeit?",
-                    "answer": "Ein Coworker kann einem anderen schreiben, so wie du es tun würdest, und weitergeben, was er gefunden hat. Die Kette läuft auf dem Board ab, und du kannst ihr folgen, ohne drei Threads zu öffnen."
+                    "answer": "Ein Coworker kann einem anderen schreiben, so wie du es tätest, und weitergeben, was er gefunden hat. Die Kette läuft auf dem Board ab, und du verfolgst sie, ohne drei Unterhaltungen zu öffnen."
                 },
                 "second": {
                     "question": "Muss ich die Kette selbst verdrahten?",

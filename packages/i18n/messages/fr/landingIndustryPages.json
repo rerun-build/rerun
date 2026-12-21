@@ -305,7 +305,7 @@
                 },
                 "2": {
                     "question": "Peut-il répondre aux leads en mon nom ?",
-                    "answer": "Oui, et vous réglez jusqu’où il va : un brouillon pour vous, ou envoyé seul. Dans les deux cas le fil reste lisible, et tout ce dont il doute vous revient."
+                    "answer": "Oui, et vous réglez jusqu'où il va : un brouillon pour vous, ou un envoi autonome. Dans les deux cas la conversation reste lisible, et ce dont il doutait vous revient."
                 },
                 "3": {
                     "question": "Les données de marché sont-elles fiables ?",

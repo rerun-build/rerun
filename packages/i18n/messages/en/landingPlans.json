@@ -104,16 +104,16 @@
         },
         "instead": "Instead of <name>{tools}</name>",
         "sources": "Sources: {sources}",
-        "note": "Pro includes {monthlyCredits} credits a month, and {packCredits} more cost {packPrice}. Your Coworker shows the cost and asks before it spends."
+        "note": "Pro includes {monthlyCredits} credits a month, and packs from {packPrice} to {packMaxPrice} add more. Your Coworker shows the cost and asks before it spends."
     },
     "faq": {
         "1": {
             "question": "Do I pay credits to use Rerun?",
-            "answer": "No. The plan covers Rerun itself: your Coworkers, their apps, memory, skills, routines and every run. Credits only pay for the Rerun models and paid data. A Coworker on your own Claude or ChatGPT plan or API key spends none."
+            "answer": "No. The plan covers Rerun itself: your Coworkers, their apps, memory, skills, routines and every run. Credits only pay for the Rerun models and paid data, at the provider's price plus a small cut that covers our service fees. A Coworker on your own Claude or ChatGPT plan or API key spends none."
         },
         "2": {
             "question": "What happens when I run out of credits?",
-            "answer": "Coworkers on your own AI keep working. The ones on the Rerun models, and paid data, wait until the next month's {monthlyCredits} credits or a pack of {packCredits} for {packPrice}, which never expires."
+            "answer": "Coworkers on your own AI keep working. The ones on the Rerun models, and paid data, wait until the next month's {monthlyCredits} credits or a credit pack, from {packPrice} to {packMaxPrice}, which never expires."
         },
         "3": {
             "question": "Do credits roll over?",

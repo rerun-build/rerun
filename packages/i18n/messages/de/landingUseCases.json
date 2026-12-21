@@ -667,7 +667,7 @@
                 },
                 "4": {
                     "question": "Kann ich das Briefing auf dem Handy lesen?",
-                    "answer": "Ja. Das Briefing landet im Thread des Coworkers, den du unterwegs in der iPhone- oder Android-App öffnest. Er kann es auch in Slack posten."
+                    "answer": "Ja. Das Briefing landet in der Unterhaltung des Coworkers, die du in der iPhone- oder Android-App auf dem Weg zum Meeting öffnest. Er kann es auch in Slack posten."
                 },
                 "5": {
                     "question": "Kostet ein Briefing Credits?",

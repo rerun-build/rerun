@@ -19,7 +19,7 @@
                 "5": "{connectors}+ apps",
                 "6": "Tu propia IA sin coste extra"
             },
-            "extras": "LinkedIn Pro, WhatsApp Pro y Slack Pro son apps de pago, y hay más créditos en packs de {packCredits} por {packPrice}.",
+            "extras": "LinkedIn Pro, WhatsApp Pro y Slack Pro son apps de pago, y más créditos llegan en packs de {packPrice} a {packMaxPrice}.",
             "cta": "Ver los planes"
         },
         "faq": {
@@ -87,10 +87,10 @@
                 },
                 "3": {
                     "title": "Trabaja e informa",
-                    "body": "Cada ejecución deja un hilo con lo que hizo. Para a preguntar cuando te necesita y recuerda cada corrección.",
+                    "body": "Cada ejecución deja una conversación con lo que hizo. Se detiene a preguntar cuando te necesita y recuerda cada corrección.",
                     "ui": {
-                        "1": "Hilos",
-                        "2": "Automatizaciones",
+                        "1": "Conversaciones",
+                        "2": "Automáticas",
                         "3": "Te necesitan"
                     }
                 }
@@ -168,7 +168,7 @@
                 },
                 "3": {
                     "title": "Deja que revise",
-                    "body": "Mira tu workspace por su cuenta. Cuando algo merece tu tiempo, abre un hilo con un siguiente paso.",
+                    "body": "Revisa tu workspace por su cuenta. Cuando algo merece tu tiempo, abre una conversación con un siguiente paso.",
                     "ui": {
                         "1": "Revisar por su cuenta",
                         "2": "General",
@@ -211,7 +211,7 @@
                 },
                 "4": {
                     "question": "¿Qué pasa en una revisión?",
-                    "answer": "Una vez al día, en tu horario laboral, lee tus Coworkers, sus ejecuciones, el Brain y los datos compartidos. No cambia nada. Si algo te necesita, abre un hilo con lo que vio y un paso sugerido, y lo manda a tu móvil."
+                    "answer": "Una vez al día, en tu horario laboral, lee tus coworkers, sus ejecuciones, el Brain y los datos compartidos. No cambia nada. Si algo te necesita, abre una conversación con lo que vio y un paso sugerido, y te la envía al móvil."
                 },
                 "5": {
                     "question": "¿Aprobará cosas sin mí?",
@@ -249,9 +249,9 @@
                 },
                 "3": {
                     "title": "Lee la cadena",
-                    "body": "Cada traspaso abre un hilo en el Coworker que lo recibe, listado en Todos, con lo pedido y lo devuelto.",
+                    "body": "Cada traspaso abre una conversación en el coworker que lo recibe, listada en Todas, con lo que se pidió y lo que volvió.",
                     "ui": {
-                        "1": "Hilos",
+                        "1": "Conversaciones",
                         "2": "Todos"
                     }
                 }
@@ -279,7 +279,7 @@
             "faq": {
                 "1": {
                     "question": "¿Cómo pasa el trabajo un Coworker a otro?",
-                    "answer": "Le escribe por su @handle, como harías tú, y le pasa lo que encontró. El otro trabaja en un hilo propio y responde. Un Coworker despertado por el final de un trabajo sigue desde ahí."
+                    "answer": "Escribe al otro por su @handle, como lo harías tú, y le pasa lo que encontró. El otro trabaja en una conversación propia y responde. Un coworker despertado por el final de un trabajo sigue desde ahí."
                 },
                 "2": {
                     "question": "¿Tengo que montar la cadena yo?",
@@ -695,7 +695,7 @@
             "faq": {
                 "1": {
                     "question": "¿Cómo se facturan los datos de pago?",
-                    "answer": "Cada llamada se paga con tus créditos de Rerun. Pro incluye {monthlyCredits} créditos al mes, y un pack de {packCredits} créditos cuesta {packPrice}, no caduca y se usa cuando se agotan los del mes."
+                    "answer": "Cada llamada se paga con tus créditos de Rerun. Pro incluye {monthlyCredits} créditos al mes, y un pack de créditos, de {packPrice} a {packMaxPrice}, nunca caduca y se usa cuando se acaban los créditos del mes."
                 },
                 "2": {
                     "question": "¿Gastará un Coworker créditos sin preguntar?",
@@ -914,7 +914,7 @@
                 },
                 "3": {
                     "title": "Lee la ejecución por la mañana",
-                    "body": "Cada ejecución automática abre su propio hilo. Si te necesita a las 3:00, se pausa y espera tu respuesta.",
+                    "body": "Cada ejecución automática abre su propia conversación. Si te necesita a las 3 de la mañana, se pausa y espera tu respuesta.",
                     "ui": {
                         "1": "Automatizaciones",
                         "2": "Te necesitan"
@@ -952,7 +952,7 @@
                 },
                 "3": {
                     "question": "¿Una ejecución programada recuerda la anterior?",
-                    "answer": "Cada ejecución abre un hilo nuevo. Lo que se conserva es la memoria del Coworker y su base de datos, así que una tarea que debe saber dónde lo dejó lo anota ahí."
+                    "answer": "Cada ejecución abre una conversación nueva. Lo que se conserva es la memoria del coworker y su base de datos: una tarea que debe saber dónde se quedó lo anota ahí."
                 },
                 "4": {
                     "question": "¿Puedo probar una rutina antes de activarla?",
@@ -979,7 +979,7 @@
             "steps": {
                 "1": {
                     "title": "Se detiene y pregunta",
-                    "body": "Antes de un paso importante, muestra una tarjeta: una pregunta, una aprobación, un gasto o un inicio de sesión. El hilo marca Te necesitan.",
+                    "body": "Antes de un paso con consecuencias, muestra una tarjeta: una pregunta, una aprobación, un gasto o un inicio de sesión. La conversación indica Te necesita.",
                     "ui": {
                         "1": "Aprobación requerida",
                         "2": "Te necesitan"
@@ -1034,7 +1034,7 @@
                 },
                 "3": {
                     "question": "¿Qué pasa si nadie responde?",
-                    "answer": "La ejecución espera y el hilo mantiene su insignia Te necesitan. Una ejecución iniciada a las 3:00 se pausa igual y sigue desde tu respuesta cuando la des. Nada se salta por falta de ojos."
+                    "answer": "La ejecución espera, y la conversación mantiene su insignia Te necesita. Una ejecución iniciada a las 3 de la mañana se pausa igual y continúa con tu respuesta cuando la des. Nada se salta porque nadie miraba."
                 },
                 "4": {
                     "question": "¿Puede el Chief of Staff responder por mí?",

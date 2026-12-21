@@ -80,16 +80,16 @@
         },
         "instead": "替代 <name>{tools}</name>",
         "sources": "来源：{sources}",
-        "note": "Pro 每月含 {monthlyCredits} 积分，另购 {packCredits} 积分 {packPrice}。同事花费前会先显示费用并征求同意。"
+        "note": "Pro 每月含 {monthlyCredits} 积分，{packPrice} 至 {packMaxPrice} 的积分包可补充。同事会显示费用，花费前先询问。"
     },
     "faq": {
         "1": {
             "question": "使用 Rerun 需要付积分吗？",
-            "answer": "不需要。套餐涵盖 Rerun 本身：同事、应用、记忆、技能、例行任务和每次运行。积分只用于 Rerun 模型和付费数据。用您自己的 Claude、ChatGPT 套餐或 API 密钥的同事，不耗积分。"
+            "answer": "不会。套餐涵盖 Rerun 本身：同事、应用、记忆、技能、例行任务和每次运行。积分只用于 Rerun 模型和付费数据，按服务商价格加少量服务费。使用您自己的 Claude 或 ChatGPT 套餐或 API 密钥的同事不消耗积分。"
         },
         "2": {
             "question": "积分用完会怎样？",
-            "answer": "用您自己 AI 的同事照常工作。用 Rerun 模型的同事和付费数据，要等下月 {monthlyCredits} 积分到账，或买一个 {packPrice} 的 {packCredits} 积分包，永不过期。"
+            "answer": "使用您自有 AI 的同事照常工作。使用 Rerun 模型和付费数据的同事，要等下月的 {monthlyCredits} 积分，或一个永不过期的积分包（{packPrice} 至 {packMaxPrice}）。"
         },
         "3": {
             "question": "积分会结转吗？",

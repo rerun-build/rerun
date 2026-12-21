@@ -80,16 +80,16 @@
         },
         "instead": "En lugar de <name>{tools}</name>",
         "sources": "Fuentes: {sources}",
-        "note": "Pro incluye {monthlyCredits} créditos al mes, y {packCredits} más cuestan {packPrice}. Tu Coworker muestra el coste y pregunta antes de gastar."
+        "note": "Pro incluye {monthlyCredits} créditos al mes, y los packs de {packPrice} a {packMaxPrice} añaden más. Tu coworker muestra el coste y pregunta antes de gastar."
     },
     "faq": {
         "1": {
             "question": "¿Pago créditos por usar Rerun?",
-            "answer": "No. El plan cubre Rerun en sí: tus Coworkers, sus apps, memoria, skills, rutinas y cada ejecución. Los créditos solo pagan los modelos de Rerun y los datos de pago. Un Coworker con tu propio plan de Claude o ChatGPT, o tu clave de API, no gasta ninguno."
+            "answer": "No. El plan cubre Rerun en sí: tus coworkers, sus apps, la memoria, los skills, las rutinas y cada ejecución. Los créditos solo pagan los modelos de Rerun y los datos de pago, al precio del proveedor más un pequeño margen que cubre nuestros costes de servicio. Un coworker con tu propio plan o clave API de Claude o ChatGPT no gasta ninguno."
         },
         "2": {
             "question": "¿Qué pasa si me quedo sin créditos?",
-            "answer": "Los Coworkers con tu propia IA siguen trabajando. Los de los modelos de Rerun, y los datos de pago, esperan a los {monthlyCredits} créditos del mes siguiente o a un pack de {packCredits} por {packPrice}, que nunca caduca."
+            "answer": "Los coworkers con tu propia IA siguen trabajando. Los que usan los modelos de Rerun y los datos de pago esperan a los {monthlyCredits} créditos del mes siguiente o a un pack de créditos, de {packPrice} a {packMaxPrice}, que nunca caduca."
         },
         "3": {
             "question": "¿Los créditos se acumulan?",
