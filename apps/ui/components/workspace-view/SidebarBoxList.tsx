@@ -5,8 +5,10 @@ import { arrayMove, SortableContext, sortableKeyboardCoordinates, useSortable, v
 import { CSS } from '@dnd-kit/utilities'
 import { formatNumber } from '@rerun/i18n/format'
 import { CoworkerFace } from '@rerun/ui/inbox'
+import { TRANSITION } from '@rerun/ui/motion'
+import { motion } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
-import { useState, type KeyboardEvent, type ReactNode } from 'react'
+import { useMemo, useState, type KeyboardEvent, type ReactNode } from 'react'
 
 import { type BoxDialogKind, SidebarBoxSection } from '@/components/workspace-view/SidebarBoxSection'
 import { useBoxViewer, useSpaceIdsWhereCan } from '@/hooks/useBoxAccess'
@@ -46,6 +48,14 @@ class OwnKeyboardSensor extends KeyboardSensor {
     }))
 }
 
+const waitsOnYou = (agent: IsoAgent) => agent.status === 'waiting_human' && !agent.disabledAt
+
+// A coworker waiting on the person goes up to the top of its Box while it waits, then back to its
+// place: only what is shown moves, the order the workspace arranged stays as it is.
+function waitingFirst(sections: SidebarSection<IsoAgent, SpacePublic>[]) {
+    return sections.map(section => ({ ...section, members: [...section.members.filter(waitsOnYou), ...section.members.filter(agent => !waitsOnYou(agent))] }))
+}
+
 type SidebarBoxListProps = {
     sections: SidebarSection<IsoAgent, SpacePublic>[]
     collapsed: readonly string[]
@@ -62,6 +72,9 @@ export function SidebarBoxList({ sections, collapsed, onToggle, onDialog, render
     const [active, setActive] = useState<string | null>(null)
     const [overId, setOverId] = useState<string | null>(null)
     const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }), useSensor(OwnKeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }))
+    const shown = useMemo(() => waitingFirst(sections), [sections])
+    // The tiles glide only when who waits changes: a drop already put the tile where it lands.
+    const waitingKey = shown.flatMap(section => section.members.filter(waitsOnYou).map(member => member.id)).join()
 
     const onDragStart = ({ active: started }: DragStartEvent) => setActive(String(started.id))
     const onDragOver = ({ over }: DragOverEvent) => setOverId(over ? String(over.id) : null)
@@ -89,6 +102,8 @@ export function SidebarBoxList({ sections, collapsed, onToggle, onDialog, render
         const source = sections.find(section => section.members.some(member => member.id === moved))
         const target = kindOf(over.id) === 'agent' ? sections.find(section => section.members.some(member => member.id === idOf(over.id))) : sections.find(section => section.box.id === idOf(over.id))
         if (!source || !target) return
+        // A coworker waiting on you is held at the top of its Box: it is not a place to drop on.
+        if (kindOf(over.id) === 'agent' && target.members.some(member => member.id === idOf(over.id) && waitsOnYou(member))) return
         const overIndex = kindOf(over.id) === 'agent' ? target.members.findIndex(member => member.id === idOf(over.id)) : target.members.length
 
         if (source.box.id === target.box.id) {
@@ -125,8 +140,8 @@ export function SidebarBoxList({ sections, collapsed, onToggle, onDialog, render
 
     return (
         <DndContext sensors={sensors} collisionDetection={collision} onDragStart={onDragStart} onDragOver={onDragOver} onDragEnd={onDragEnd} onDragCancel={endDrag}>
-            <SortableContext items={sections.map(section => boxId(section.box.id))} strategy={verticalListSortingStrategy}>
-                {sections.map(section => (
+            <SortableContext items={shown.map(section => boxId(section.box.id))} strategy={verticalListSortingStrategy}>
+                {shown.map(section => (
                     <SortableBox
                         key={section.box.id}
                         section={section}
@@ -136,9 +151,11 @@ export function SidebarBoxList({ sections, collapsed, onToggle, onDialog, render
                         onToggle={() => onToggle(section.box.id)}
                         onDialog={kind => onDialog(kind, section.box.id)}
                         renderTile={agent => (
-                            <SortableTile key={agent.id} agent={agent} draggable={movable.has(agent.spaceId)} landingBefore={landingBeforeId === agent.id}>
-                                {renderTile(agent)}
-                            </SortableTile>
+                            <motion.div key={agent.id} layout="position" layoutDependency={waitingKey} transition={{ layout: TRANSITION.base }}>
+                                <SortableTile agent={agent} draggable={movable.has(agent.spaceId) && !waitsOnYou(agent)} landingBefore={landingBeforeId === agent.id}>
+                                    {renderTile(agent)}
+                                </SortableTile>
+                            </motion.div>
                         )}
                     />
                 ))}
@@ -186,8 +203,9 @@ function SortableBox({ section, draggable, collapsed, landing, onToggle, onDialo
 
 function SortableTile({ agent, draggable, landingBefore, children }: { agent: IsoAgent; draggable: boolean; landingBefore: boolean; children: ReactNode }) {
     const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: agentId(agent.id), disabled: !draggable, attributes: { role: 'group' } })
+    // dnd-kit marks a tile that does not move as `aria-disabled`: a coworker waiting on you would read as switched off.
     return (
-        <div ref={setNodeRef} style={{ transform: CSS.Translate.toString(transform), transition }} {...attributes} {...listeners} className={cn('relative rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring/50', isDragging && 'opacity-40')}>
+        <div ref={setNodeRef} style={{ transform: CSS.Translate.toString(transform), transition }} {...attributes} aria-disabled={undefined} {...listeners} className={cn('relative rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring/50', isDragging && 'opacity-40')}>
             {landingBefore && <span aria-hidden className="pointer-events-none absolute inset-x-2 -top-0.5 z-10 h-0.5 rounded-full bg-brand" />}
             {children}
         </div>
