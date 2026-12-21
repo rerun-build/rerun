@@ -1,9 +1,9 @@
 'use server'
 
-import { FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, linkedinConnectRequestSchema, whatsappConnectRequestSchema, whatsappSenderRouteRequestSchema, whatsappUnlistedRouteSchema } from '@rerun/contracts'
 import { z } from 'zod'
-import { paidAppFlag } from '@rerun/cloud/apps.server'
 import { refuseManagedSession } from '@/app/api/_auth/managed-workspace'
+import { assertPaidAppOffered } from '@/app/api/_services/paid-app-view.service'
 import { requirePermission } from '@/app/api/_auth/permissions'
 import {
     AppActionError,
@@ -26,12 +26,11 @@ import {
 import { addSenderRoute, getSenderRouting, getWhatsappChats, removeSenderRoute, setChatAccess, setSenderRouteAgent, setUnlistedRoute, type SenderRoutingView, type UnlistedRoute } from '@/app/api/_services/sender-routes.service'
 import { MAX_ALLOWED_CHATS, MAX_KEYWORD_LENGTH, MAX_KEYWORDS, MESSAGE_TYPES, type WhatsappChatAccess } from '@/lib/apps/whatsapp/chat-access'
 import type { WhatsappChat } from '@/lib/apps/whatsapp/inbox'
-import { appInfo } from '@/lib/apps/catalog'
 import { isLinkupSlug } from '@/lib/apps/registry'
 import { refreshTokenIn } from '@/lib/apps/slack/token-input'
 import { addCoworkerToSlack, connectSlackWorkspace, getSlackWorkspace, removeCoworkerFromSlack, type AddToSlackOutcome, type SlackWorkspaceView } from '@/app/api/_services/slack-apps.service'
 import type { LinkupLinkCode } from '@/lib/apps/linkup/client'
-import { APP_SLUGS, isOrganizationAppSlug, type AgentAppAccount, type AppSlug, type AppsOverview, type ConnectOutcome } from '@/lib/apps/types'
+import { APP_SLUGS, type AgentAppAccount, type AppSlug, type AppsOverview, type ConnectOutcome } from '@/lib/apps/types'
 import { failure, failureOf, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-error'
 
 type Result<T> = { ok: true; value: T } | (ActionFailure & { reason?: AppActionError['reason'] })
@@ -40,10 +39,7 @@ type Result<T> = { ok: true; value: T } | (ActionFailure & { reason?: AppActionE
 // action checks the app's flag on the server.
 async function run<T>(slug: AppSlug, fallback: ErrorCode, body: () => Promise<T>): Promise<Result<T>> {
     try {
-        const app = appSlug.parse(slug)
-        // A client workspace uses the apps its organization gives it accounts of, and never buys one.
-        if (!isOrganizationAppSlug(app)) await refuseManagedSession()
-        if (!(await paidAppFlag(app))) throw new AppActionError('not_entitled', 'appNotAvailableYet', { app: appInfo(app).name })
+        await assertPaidAppOffered(appSlug.parse(slug))
         return { ok: true, value: await body() }
     } catch (err) {
         if (err instanceof AppActionError) return { ...failureOf(err), reason: err.reason }
@@ -76,12 +72,6 @@ const linkupAppSlug = appSlug.refine(isLinkupSlug)
 const id = z.string().uuid()
 // A coworker by its row, or the Chief of Staff by its address.
 const agentRef = z.union([z.literal(FOREMAN_AGENT_ID), id])
-const country = z.string().trim().toUpperCase().regex(/^[A-Z]{2}$/)
-
-const linkedinConnectSchema = z.union([
-    z.object({ connectionId: id.optional(), country, email: z.string().trim().email().max(320), password: z.string().min(1).max(500) }),
-    z.object({ connectionId: id.optional(), country, loginToken: z.string().trim().min(10).max(4000) }),
-])
 
 export async function getAppsOverviewAction(slug: AppSlug): Promise<Result<AppsOverview>> {
     return run(slug, 'loadAppsFailed', () => getAppsOverview(slug))
@@ -104,16 +94,13 @@ export async function settleSlotsCheckoutAction(slug: AppSlug, sessionId: string
 }
 
 // The password goes to Linkup and nowhere else: it is neither stored nor logged here.
-export async function connectLinkedinAction(input: z.input<typeof linkedinConnectSchema>): Promise<Result<ConnectOutcome>> {
-    return runWithPaidApps('linkedin', 'connectLinkedinFailed', () => connectLinkedin(linkedinConnectSchema.parse(input)))
+export async function connectLinkedinAction(input: z.input<typeof linkedinConnectRequestSchema>): Promise<Result<ConnectOutcome>> {
+    return runWithPaidApps('linkedin', 'connectLinkedinFailed', () => connectLinkedin(linkedinConnectRequestSchema.parse(input)))
 }
 
-// E.164: a plus, a country code that never starts with 0, then digits.
-const e164 = z.string().trim().regex(/^\+[1-9]\d{6,14}$/)
-const whatsappConnectSchema = z.object({ connectionId: id.optional(), phoneNumber: e164, pairingCode: z.boolean() })
 
-export async function connectWhatsappAction(input: z.input<typeof whatsappConnectSchema>): Promise<Result<ConnectOutcome>> {
-    return runWithPaidApps('whatsapp', 'linkWhatsappFailed', () => connectWhatsapp(whatsappConnectSchema.parse(input)))
+export async function connectWhatsappAction(input: z.input<typeof whatsappConnectRequestSchema>): Promise<Result<ConnectOutcome>> {
+    return runWithPaidApps('whatsapp', 'linkWhatsappFailed', () => connectWhatsapp(whatsappConnectRequestSchema.parse(input)))
 }
 
 export async function submitAppCheckpointAction(slug: AppSlug, connectionId: string, code?: string): Promise<Result<ConnectOutcome>> {
@@ -193,16 +180,14 @@ export async function removeCoworkerFromSlackAction(connectionId: string): Promi
 }
 
 // Who answers on a WhatsApp number, sender by sender: a setting of the number, so an admin's.
-const senderRouteSchema = z.object({ number: e164, name: z.string().trim().max(80).nullable(), agentId: id })
-const unlistedRouteSchema = z.discriminatedUnion('kind', [z.object({ kind: z.literal('everyone') }), z.object({ kind: z.literal('nobody') }), z.object({ kind: z.literal('agent'), agentId: id })])
 
 export async function getSenderRoutingAction(connectionId: string): Promise<Result<SenderRoutingView>> {
     return runWithPaidApps('whatsapp', 'loadSenderRoutesFailed', () => getSenderRouting(id.parse(connectionId)))
 }
 
-export async function addSenderRouteAction(connectionId: string, input: z.input<typeof senderRouteSchema>): Promise<Result<SenderRoutingView>> {
+export async function addSenderRouteAction(connectionId: string, input: z.input<typeof whatsappSenderRouteRequestSchema>): Promise<Result<SenderRoutingView>> {
     return runWithPaidApps('whatsapp', 'saveSenderRoutesFailed', () => {
-        const route = senderRouteSchema.parse(input)
+        const route = whatsappSenderRouteRequestSchema.parse(input)
         return addSenderRoute(id.parse(connectionId), { ...route, name: route.name || null })
     })
 }
@@ -216,7 +201,7 @@ export async function removeSenderRouteAction(routeId: string): Promise<Result<S
 }
 
 export async function setUnlistedRouteAction(connectionId: string, unlisted: UnlistedRoute): Promise<Result<SenderRoutingView>> {
-    return runWithPaidApps('whatsapp', 'saveSenderRoutesFailed', () => setUnlistedRoute(id.parse(connectionId), unlistedRouteSchema.parse(unlisted)))
+    return runWithPaidApps('whatsapp', 'saveSenderRoutesFailed', () => setUnlistedRoute(id.parse(connectionId), whatsappUnlistedRouteSchema.parse(unlisted)))
 }
 
 // What a coworker reads on a WhatsApp number and whether it may reply: a setting of the number too.

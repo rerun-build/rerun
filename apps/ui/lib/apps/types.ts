@@ -1,4 +1,4 @@
-import type { AddonKey } from '@rerun/contracts'
+import { PAID_APP_SLUGS, type AddonKey } from '@rerun/contracts'
 import type { LinkupLinkCode } from './linkup/client'
 import type { ConnectAllowance } from './slots'
 
@@ -8,7 +8,7 @@ export type AppStatus = 'active' | 'frozen' | 'uninstalled'
 
 export type AppConnectionStatus = 'connecting' | 'connected' | 'needs_reconnect' | 'paused' | 'deleted'
 
-export const APP_SLUGS = ['linkedin', 'whatsapp', 'slack'] as const
+export const APP_SLUGS = PAID_APP_SLUGS
 
 export type AppSlug = (typeof APP_SLUGS)[number]
 
