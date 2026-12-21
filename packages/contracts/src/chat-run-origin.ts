@@ -145,6 +145,31 @@ export function parseJobEnd(text: string): JobEnd | null {
     }
 }
 
+const MEETING_WAKE_REASONS = ['heard', 'end'] as const
+export type MeetingWakeReason = (typeof MEETING_WAKE_REASONS)[number]
+
+export type MeetingWake = { meetingId: string; reason: MeetingWakeReason; report: string }
+
+// A coworker in a video call is woken in the conversation it was sent from when someone speaks to it in
+// the call, and once the call is over. The message is the engine's: the meeting card already tells the
+// call, so no client draws it. The block is the entire message.
+const MEETING_WAKE_BLOCK = /^<meeting_wake meeting="([^"]*)" reason="([^"]*)">\n?([\s\S]*?)\n?<\/meeting_wake>$/
+const MEETING_WAKE_CLOSING_TAG = '</meeting_wake>'
+const ESCAPED_MEETING_WAKE_CLOSING_TAG = '<\\/meeting_wake>'
+
+export function buildMeetingWakeMessage({ meetingId, reason, report }: MeetingWake): string {
+    const body = report.trim().replaceAll(MEETING_WAKE_CLOSING_TAG, ESCAPED_MEETING_WAKE_CLOSING_TAG)
+    return `<meeting_wake meeting="${escapeMarkerAttribute(meetingId)}" reason="${reason}">\n${body}\n${MEETING_WAKE_CLOSING_TAG}`
+}
+
+export function parseMeetingWake(text: string): MeetingWake | null {
+    const match = MEETING_WAKE_BLOCK.exec(text.trim())
+    if (!match) return null
+    const reason = (MEETING_WAKE_REASONS as readonly string[]).includes(match[2]) ? (match[2] as MeetingWakeReason) : null
+    if (!reason) return null
+    return { meetingId: unescapeMarkerAttribute(match[1]), reason, report: match[3].replaceAll(ESCAPED_MEETING_WAKE_CLOSING_TAG, MEETING_WAKE_CLOSING_TAG) }
+}
+
 export const CALL_END_STATES = ['failed', 'answered'] as const
 export type CallEndState = (typeof CALL_END_STATES)[number]
 

@@ -4,6 +4,7 @@ import { brainChangeOf, type BrainChange } from './brain.js'
 import { fileCardSchema, tableCardSchema, type FileCard, type TableCard } from './chat-card.js'
 import { mcpRegisterCardOf, type McpRegisterCard } from './chat-mcp-register-card.js'
 import { toolNameOf } from './chat-tool-name.js'
+import { JOIN_MEETING_TOOL, meetingNeedsMachineSchema, meetingProviderSchema, type MeetingNeedsMachine, type StartedMeeting } from './meeting.js'
 import { publishedAccessModeSchema, type PublishedAccessMode } from './published.js'
 import { parseHubOutput } from './tool-output.js'
 
@@ -22,6 +23,7 @@ const brainProposeOutputSchema = z.looseObject({ status: text, title: text })
 const serviceInstallOutputSchema = z.looseObject({ status: text, slug: text, name: text, toolNames: names })
 const publishFileOutputSchema = z.looseObject({ status: text, slug: text, url: text, path: text, title: text, access: text, requestedAccess: z.string().nullable().optional().catch(undefined) })
 const remoteExecOutputSchema = z.looseObject({ status: text, job: text, computer: text })
+const joinMeetingOutputSchema = z.looseObject({ status: text, meetingId: text, agentId: text, provider: meetingProviderSchema.optional().catch(undefined), title: text, url: text, joinAt: text, requiredSize: text })
 
 function outputOf<S extends z.ZodType>(schema: S, output: unknown): z.output<S> | null {
     const parsed = schema.safeParse(parseHubOutput(output))
@@ -182,4 +184,21 @@ export function startedComputerJobOf(part: ToolCallPart): StartedComputerJob | n
     if (out?.status !== 'job_started' || !out.job || !out.computer) return null
     const input = inputOf(part)
     return { computer: out.computer.replace(/^#/, ''), jobId: out.job, command: typeof input.command === 'string' ? input.command : '', label: typeof input.label === 'string' ? input.label : undefined }
+}
+
+// A coworker sent into a video call: its card follows the call live, long after the turn ended.
+export function startedMeetingOf(part: ToolCallPart): StartedMeeting | null {
+    if (doneCallName(part) !== JOIN_MEETING_TOOL) return null
+    const out = outputOf(joinMeetingOutputSchema, part.output)
+    if (out?.status !== 'joining' || !out.meetingId || !out.agentId || !out.provider || !out.url) return null
+    return { meetingId: out.meetingId, agentId: out.agentId, provider: out.provider, title: out.title ?? '', url: out.url, ...(out.joinAt ? { joinAt: out.joinAt } : {}) }
+}
+
+// A call the machine is too small for: the card names the size that runs calls.
+export function meetingNeedsMachineOf(part: ToolCallPart): MeetingNeedsMachine | null {
+    if (doneCallName(part) !== JOIN_MEETING_TOOL) return null
+    const out = outputOf(joinMeetingOutputSchema, part.output)
+    if (out?.status !== 'needs_machine') return null
+    const parsed = meetingNeedsMachineSchema.safeParse({ requiredSize: out.requiredSize })
+    return parsed.success ? parsed.data : null
 }

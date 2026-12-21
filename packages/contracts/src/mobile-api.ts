@@ -78,6 +78,7 @@ import {
     foremanTrialResultSchema,
 } from './foreman.js'
 import { hubEndpoint, hubErrorSchema, type HubEndpoint, type HubPage } from './hub-endpoint.js'
+import { meetingActionSchema, meetingSchema } from './meeting.js'
 import { devicePushRequestSchema, devicePushSchema, deviceTokenSchema, meSchema, memberProfileSchema } from './me.js'
 import { inboxMentionSchema, mentionMemberSchema } from './member-mentions.js'
 import { messageFeedbackDetailsRequestSchema, messageFeedbackEntrySchema, messageFeedbackRateRequestSchema, messageFeedbackScopeSchema } from './message-feedback.js'
@@ -315,6 +316,9 @@ export const mobileApi = {
     listAgentFiles: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/files', response: coworkerFilesSchema }),
     // The first rows of a table the coworker keeps, or of the Box database with `scope: 'shared'`: 404 for a table it does not have.
     readAgentTable: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/tables/{table}', query: coworkerTableQuerySchema, response: coworkerTableSchema, errors: { 404: hubErrorSchema } }),
+    // A call the coworker was sent into, followed live by its chat card: 404 once the meeting is gone.
+    getMeeting: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/meetings/{meetingId}', response: meetingSchema, errors: { 404: hubErrorSchema } }),
+    actOnMeeting: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/meetings/{meetingId}', body: meetingActionSchema, response: meetingSchema, errors: { 404: hubErrorSchema } }),
     listAgentServices: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/services', response: z.array(installedServiceSchema) }),
     listAgentRoutines: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/routines', response: routinesViewSchema }),
     // One routine as the phone edits it: 404 for one the coworker does not have.

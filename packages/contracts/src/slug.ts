@@ -10,6 +10,10 @@ export function foldText(text: string): string {
     return text.normalize('NFKD').replace(FOLDED_MARKS, '').toLowerCase()
 }
 
+export function escapeRegExp(text: string): string {
+    return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
 export function slugify(input: string, options: { maxLength?: number } = {}): string {
     const slug = foldText(input)
         .trim()

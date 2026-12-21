@@ -50,6 +50,8 @@ export const healthSchema = z.object({
     // Claims and controllers should move together; a gap between them is a leaked conversation.
     claimedSessions: z.number().optional(),
     desktopViewers: z.number().optional(),
+    // The video calls the machine's coworkers sit in: a restart would drop them out.
+    liveMeetings: z.number().optional(),
     remoteComputers: z.number().optional(),
     capabilities: z.array(z.string()).default([]),
     commit: z.string().nullable().optional(),

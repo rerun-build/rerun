@@ -231,6 +231,10 @@ const SYMBOL_OF_TOOL: Record<LabelledTool, ToolSymbol> = {
     remote_mac_app: 'monitor',
     notify_user: 'bell',
     install_complete: 'circle-check',
+    join_meeting: 'phone',
+    meeting_chat_send: 'send',
+    leave_meeting: 'phone',
+    meeting_recap: 'list',
 }
 
 export function toolSymbolOf(toolName: string): ToolSymbol {

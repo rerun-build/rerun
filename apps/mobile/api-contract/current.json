@@ -2787,6 +2787,10 @@
                                                                     "default": true,
                                                                     "type": "boolean"
                                                                 },
+                                                                "meetings": {
+                                                                    "default": true,
+                                                                    "type": "boolean"
+                                                                },
                                                                 "memory": {
                                                                     "default": true,
                                                                     "type": "boolean"
@@ -4442,6 +4446,362 @@
                     }
                 },
                 "x-mobile-api": "connectMcpServer"
+            }
+        },
+        "/api/v1/agents/{id}/meetings/{meetingId}": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "meetingId",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "agentId": {
+                                            "type": "string"
+                                        },
+                                        "elapsedMs": {
+                                            "type": "number"
+                                        },
+                                        "events": {
+                                            "items": {
+                                                "properties": {
+                                                    "at": {
+                                                        "type": "string"
+                                                    },
+                                                    "kind": {
+                                                        "enum": [
+                                                            "joined",
+                                                            "waiting",
+                                                            "admitted",
+                                                            "posted",
+                                                            "left",
+                                                            "recapSent",
+                                                            "failed"
+                                                        ],
+                                                        "type": "string"
+                                                    },
+                                                    "text": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "at",
+                                                    "kind"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "failure": {
+                                            "default": "unavailable",
+                                            "enum": [
+                                                "invalidLink",
+                                                "denied",
+                                                "removed",
+                                                "unavailable",
+                                                "cancelled",
+                                                "busy"
+                                            ],
+                                            "type": "string"
+                                        },
+                                        "id": {
+                                            "type": "string"
+                                        },
+                                        "provider": {
+                                            "enum": [
+                                                "meet",
+                                                "zoom",
+                                                "teams"
+                                            ],
+                                            "type": "string"
+                                        },
+                                        "recap": {
+                                            "properties": {
+                                                "actions": {
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "summary": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "summary",
+                                                "actions"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "state": {
+                                            "enum": [
+                                                "joining",
+                                                "waiting",
+                                                "live",
+                                                "ended",
+                                                "failed"
+                                            ],
+                                            "type": "string"
+                                        },
+                                        "title": {
+                                            "type": "string"
+                                        },
+                                        "url": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "agentId",
+                                        "provider",
+                                        "title",
+                                        "url",
+                                        "state",
+                                        "events"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "getMeeting"
+            },
+            "post": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "meetingId",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "action": {
+                                        "enum": [
+                                            "leave",
+                                            "retry"
+                                        ],
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "action"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "agentId": {
+                                            "type": "string"
+                                        },
+                                        "elapsedMs": {
+                                            "type": "number"
+                                        },
+                                        "events": {
+                                            "items": {
+                                                "properties": {
+                                                    "at": {
+                                                        "type": "string"
+                                                    },
+                                                    "kind": {
+                                                        "enum": [
+                                                            "joined",
+                                                            "waiting",
+                                                            "admitted",
+                                                            "posted",
+                                                            "left",
+                                                            "recapSent",
+                                                            "failed"
+                                                        ],
+                                                        "type": "string"
+                                                    },
+                                                    "text": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "at",
+                                                    "kind"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "failure": {
+                                            "default": "unavailable",
+                                            "enum": [
+                                                "invalidLink",
+                                                "denied",
+                                                "removed",
+                                                "unavailable",
+                                                "cancelled",
+                                                "busy"
+                                            ],
+                                            "type": "string"
+                                        },
+                                        "id": {
+                                            "type": "string"
+                                        },
+                                        "provider": {
+                                            "enum": [
+                                                "meet",
+                                                "zoom",
+                                                "teams"
+                                            ],
+                                            "type": "string"
+                                        },
+                                        "recap": {
+                                            "properties": {
+                                                "actions": {
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "summary": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "summary",
+                                                "actions"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "state": {
+                                            "enum": [
+                                                "joining",
+                                                "waiting",
+                                                "live",
+                                                "ended",
+                                                "failed"
+                                            ],
+                                            "type": "string"
+                                        },
+                                        "title": {
+                                            "type": "string"
+                                        },
+                                        "url": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "agentId",
+                                        "provider",
+                                        "title",
+                                        "url",
+                                        "state",
+                                        "events"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "actOnMeeting"
             }
         },
         "/api/v1/agents/{id}/mention-members": {
