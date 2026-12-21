@@ -84,6 +84,12 @@ describe('sweepTrialSequence', () => {
         })
     })
 
+    it('asks a trial the store runs for the same actions', async () => {
+        const store = database({ workspaces: { data: [{ id: 7, trial_started_at: TRIAL_STARTED_AT, trial_ends_at: TRIAL_ENDS_AT, subscription_cancel_at: null, billing_provider: 'apple' }] } })
+
+        expect(await sweepTrialSequence(store.client, DAY_ZERO_EVENING)).toEqual({ considered: 1, sent: [{ workspaceId: 7, key: 'trial_connect_ai' }], skipped: [] })
+    })
+
     it('names the tool ticked at sign-up, and what the coworker would do in it', async () => {
         const db = database({ workspace_getting_started: { data: [{ item: 'ai_provider' }] }, workspace_onboarding: { data: { answers: { tools: ['slack'] } } } })
 

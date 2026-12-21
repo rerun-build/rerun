@@ -21,7 +21,7 @@ const { accountDeletionBlockers, anonymizeAccount, ACCOUNT_DELETED_REASON } = aw
 const USER = 'user-leaving'
 const TEAMMATE = 'user-staying'
 
-type WorkspaceRow = { id: number; name: string; stripe_customer_id: string | null; stripe_subscription_id: string | null; subscription_status: string | null; organization_id?: string | null }
+type WorkspaceRow = { id: number; name: string; stripe_customer_id: string | null; stripe_subscription_id: string | null; subscription_status: string | null; organization_id?: string | null; billing_provider?: string | null }
 
 const SHARED: WorkspaceRow = { id: 1, name: 'Acme', stripe_customer_id: 'cus_acme', stripe_subscription_id: 'sub_acme', subscription_status: 'active' }
 const OWN: WorkspaceRow = { id: 2, name: 'Side project', stripe_customer_id: 'cus_side', stripe_subscription_id: 'sub_side', subscription_status: 'trialing' }
@@ -69,6 +69,15 @@ describe('accountDeletionBlockers', () => {
         const db = world([OWN], [{ workspace_id: OWN.id, user_id: USER }])
 
         await expect(accountDeletionBlockers(db.client, USER)).resolves.toEqual([{ workspaceId: OWN.id, name: OWN.name }])
+    })
+
+    it('never holds an account back over a plan a store bills, which only its subscriber cancels there', async () => {
+        mocks.subscriptionStillCharges.mockResolvedValue(true)
+        const store = { ...OWN, stripe_customer_id: null, billing_provider: 'apple', subscription_status: 'active' }
+        const db = world([store], [{ workspace_id: OWN.id, user_id: USER }])
+
+        await expect(accountDeletionBlockers(db.client, USER)).resolves.toEqual([])
+        expect(mocks.subscriptionStillCharges).not.toHaveBeenCalled()
     })
 
     it('lets a workspace whose plan no longer charges go', async () => {

@@ -81,7 +81,11 @@
             "openBilling": "Facturatie openen"
         },
         "submit": "Account verwijderen",
-        "failed": "Kan je account niet verwijderen."
+        "failed": "Kan je account niet verwijderen.",
+        "store": {
+            "title": "{store, select, apple {App Store-abonnement} other {Google Play-abonnement}}",
+            "cancel": "{store, select, apple {Het blijft verlengen: zeg het op in de instellingen van je iPhone.} other {Het blijft verlengen: zeg het op in de Play Store.}}"
+        }
     },
     "security": {
         "twoStep": "Verificatie in twee stappen",

@@ -1336,6 +1336,14 @@
             "doneTitle": "追加の3日を反映しました",
             "doneSubtitle": "トライアルが3日長くなりました。アプリを開いて、コワーカーとの作業を続けましょう。",
             "subtitleLight": "{workspace}のトライアルが無料で3日延びます。カードに請求されるのは終了時だけです。"
+        },
+        "credit": {
+            "title": "クレジットを購入",
+            "subtitle": "{workspace}の金額を選んでください。お支払いはStripeで処理されます。",
+            "button": "支払いに進む",
+            "pack": "{amount} · {credits}クレジット",
+            "doneTitle": "クレジットを追加しました",
+            "doneSubtitle": "アプリを開いて、コワーカーとの作業を続けましょう。"
         }
     },
     "moreTime": {
@@ -1352,5 +1360,13 @@
         "resumeNow": "今すぐ再開",
         "resumed": "ワークスペースが戻ってきます",
         "resumeFailed": "ワークスペースを再開できませんでした"
+    },
+    "store": {
+        "billedBy": "{store, select, apple {App Storeで請求} other {Google Playで請求}}",
+        "trialing": "{date}まで無料",
+        "renews": "{date}に更新",
+        "ending": "{date}に終了",
+        "pastDue": "お支払いが拒否されました",
+        "manage": "お使いのスマートフォンで管理してください。"
     }
 }

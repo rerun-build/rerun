@@ -81,7 +81,11 @@
             "openBilling": "Deschideți facturarea"
         },
         "submit": "Ștergeți contul",
-        "failed": "Contul nu a putut fi șters."
+        "failed": "Contul nu a putut fi șters.",
+        "store": {
+            "title": "{store, select, apple {Abonament App Store} other {Abonament Google Play}}",
+            "cancel": "{store, select, apple {Se reînnoiește în continuare: anulați-l din setările iPhone-ului.} other {Se reînnoiește în continuare: anulați-l din Play Store.}}"
+        }
     },
     "security": {
         "twoStep": "Verificare în doi pași",

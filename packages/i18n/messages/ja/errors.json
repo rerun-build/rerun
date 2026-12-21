@@ -461,6 +461,7 @@
     "checkoutNotPlan": "この購入手続きはプランの販売ではありません。",
     "trialPlanLocked": "トライアルプランは変更できません。",
     "alreadySubscribed": "ワークスペースにはすでにサブスクリプションがあります。「請求」から管理してください。",
+    "storeManaged": "{store, select, apple {このプランはApp Store経由で請求されます。Apple Accountのサブスクリプションから管理してください。} other {このプランはGoogle Play経由で請求されます。Google Playのサブスクリプションから管理してください。}}",
     "noBillingAccount": "ワークスペースにはまだ請求アカウントがありません。",
     "billingAccountClosed": "請求アカウントは閉鎖されました。",
     "addCardBeforeTaxId": "先にカードを追加してください：番号はカードの請求先住所と照合されます。",

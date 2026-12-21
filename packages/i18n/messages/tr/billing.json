@@ -1336,6 +1336,14 @@
             "doneTitle": "Fazladan 3 gününüz eklendi",
             "doneSubtitle": "Denemeniz 3 gün daha uzun sürüyor. Coworker'larınızla devam etmek için uygulamayı açın.",
             "subtitleLight": "{workspace} denemenize 3 gün daha ekleniyor, ücretsiz. Kartınızdan yalnızca deneme bittiğinde ödeme alınır."
+        },
+        "credit": {
+            "title": "Kredi satın alın",
+            "subtitle": "{workspace} için bir tutar seçin. Ödemeyi Stripe alır.",
+            "button": "Ödemeye geçin",
+            "pack": "{amount} · {credits} kredi",
+            "doneTitle": "Kredileriniz eklendi",
+            "doneSubtitle": "Coworker'larınızla devam etmek için uygulamayı açın."
         }
     },
     "moreTime": {
@@ -1352,5 +1360,13 @@
         "resumeNow": "Şimdi devam et",
         "resumed": "Çalışma alanınız geri dönüyor",
         "resumeFailed": "Çalışma alanınız devam ettirilemedi"
+    },
+    "store": {
+        "billedBy": "{store, select, apple {App Store tarafından faturalandırılır} other {Google Play tarafından faturalandırılır}}",
+        "trialing": "Ücretsiz: {date}'e kadar",
+        "renews": "Yenilenme: {date}",
+        "ending": "Bitiş: {date}",
+        "pastDue": "Ödeme reddedildi",
+        "manage": "Telefonunuzdan yönetin."
     }
 }

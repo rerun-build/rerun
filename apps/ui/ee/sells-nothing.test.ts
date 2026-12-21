@@ -13,8 +13,11 @@ import { buyOrganizationCreditAction } from '@/ee/actions/organization.actions'
 import { refuseWithoutBilling } from '@/ee/lib/billing/selling'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { getAuthUser, getServerSession, getSessionIdentity } from '@/supabase/session/getServerSession'
+import { STOREFRONT_HEADER } from '@rerun/contracts'
 
 const mocks = vi.hoisted(() => ({ stripeTouched: vi.fn() }))
+// The admin of a workspace with no plan, calling the mobile app's store routes.
+const caller = vi.hoisted(() => ({ userId: 'user-1', userEmail: 'ada@example.com', authUser: { id: 'user-1' }, workspace: { id: 7, plan: null, subscription_status: null, organization_id: null, billing_provider: null }, role: 'admin', boxScope: 'all', supabase: {} }))
 
 // The self-hosted side of every switch, with or without cloud/ in the checkout.
 vi.mock('@rerun/cloud/billing', () => vi.importActual('@/cloud-oss/billing'))
@@ -33,6 +36,8 @@ vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({
 }))
 vi.mock('@/supabase/session/getServerSession')
 vi.mock('@/supabase/serviceRole')
+vi.mock('@/app/api/_auth/ownership', async importOriginal => ({ ...(await importOriginal<typeof import('@/app/api/_auth/ownership')>()), requireWorkspaceContext: async () => caller }))
+vi.mock('@/lib/workspace/features.server', () => ({ assertContextNeeds: async () => {} }))
 
 const SELECTION = { quantities: { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' } as const
 const REQUEST_ID = '00000000-0000-4000-8000-000000000001'
@@ -98,5 +103,33 @@ describe('a self-hosted install', () => {
         const ctx = { workspace: { id: 7, subscription_status: null, organization_id: null } } as never
         expect(await startAppTrial({ req: new Request('https://app.rerun.test', { headers: { 'x-rerun-client': 'ios/200' } }), ctx })).toEqual({ entitled: true })
         expect(mocks.stripeTouched).not.toHaveBeenCalled()
+    })
+
+    describe("the mobile app's store routes", () => {
+        const segment = { params: Promise.resolve({}) }
+        const request = (path: string, init: RequestInit = {}) => new Request(`https://app.rerun.test${path}`, { ...init, headers: { [STOREFRONT_HEADER]: 'USA', 'content-type': 'application/json', ...init.headers } })
+
+        it('apply no purchase a store hands over, before reading anything', async () => {
+            const { POST } = await import('@/app/api/v1/billing/store/purchases/route')
+            const response = await POST(request('/api/v1/billing/store/purchases', { method: 'POST', body: JSON.stringify({ store: 'apple', jws: 'a.b.c' }) }), segment)
+            expect(response.status).toBe(404)
+            expect(mocks.stripeTouched).not.toHaveBeenCalled()
+            expect(createServiceRoleClient).not.toHaveBeenCalled()
+        })
+
+        it('tell the app nothing is sold through its store', async () => {
+            const { GET } = await import('@/app/api/v1/billing/store/route')
+            const response = await GET(request('/api/v1/billing/store'), segment)
+            expect(response.status).toBe(200)
+            expect(await response.json()).toMatchObject({ sold: false, webCheckout: false })
+            expect(mocks.stripeTouched).not.toHaveBeenCalled()
+        })
+
+        it('answer the link to the web checkout with a 404, even in the United States', async () => {
+            const { GET } = await import('@/app/api/v1/billing/store/web-checkout/route')
+            expect((await GET(request('/api/v1/billing/store/web-checkout?target=credit'), segment)).status).toBe(404)
+            expect((await GET(request('/api/v1/billing/store/web-checkout?target=plan'), segment)).status).toBe(404)
+            expect(mocks.stripeTouched).not.toHaveBeenCalled()
+        })
     })
 })

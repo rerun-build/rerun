@@ -1336,6 +1336,14 @@
             "doneTitle": "3 ngày thêm của bạn đã được thêm",
             "doneSubtitle": "Bản dùng thử của bạn dài thêm 3 ngày. Hãy mở ứng dụng để tiếp tục cùng các coworker của bạn.",
             "subtitleLight": "Bản dùng thử {workspace} của bạn được thêm 3 ngày, miễn phí. Thẻ của bạn chỉ bị trừ tiền khi bản dùng thử kết thúc."
+        },
+        "credit": {
+            "title": "Mua credit",
+            "subtitle": "Chọn số tiền cho {workspace}. Stripe sẽ xử lý thanh toán.",
+            "button": "Tiếp tục thanh toán",
+            "pack": "{amount} · {credits} credit",
+            "doneTitle": "Đã thêm credit của bạn",
+            "doneSubtitle": "Mở ứng dụng để tiếp tục làm việc với các coworker."
         }
     },
     "moreTime": {
@@ -1352,5 +1360,13 @@
         "resumeNow": "Tiếp tục ngay",
         "resumed": "Workspace của bạn đang quay lại",
         "resumeFailed": "Không thể tiếp tục workspace của bạn"
+    },
+    "store": {
+        "billedBy": "{store, select, apple {Thanh toán qua App Store} other {Thanh toán qua Google Play}}",
+        "trialing": "Miễn phí đến {date}",
+        "renews": "Gia hạn {date}",
+        "ending": "Kết thúc {date}",
+        "pastDue": "Thanh toán bị từ chối",
+        "manage": "Quản lý trên điện thoại của bạn."
     }
 }

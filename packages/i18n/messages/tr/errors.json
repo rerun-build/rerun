@@ -461,6 +461,7 @@
     "checkoutNotPlan": "Bu ödeme bir plan satmıyor.",
     "trialPlanLocked": "Deneme planı değiştirilemez.",
     "alreadySubscribed": "Çalışma alanınızın zaten bir aboneliği var. Faturalandırma bölümünden yönetin.",
+    "storeManaged": "{store, select, apple {Bu plan App Store üzerinden faturalandırılır. Apple Account aboneliklerinizden yönetin.} other {Bu plan Google Play üzerinden faturalandırılır. Google Play aboneliklerinizden yönetin.}}",
     "noBillingAccount": "Çalışma alanınızın henüz faturalandırma hesabı yok.",
     "billingAccountClosed": "Faturalandırma hesabınız kapatıldı.",
     "addCardBeforeTaxId": "Önce bir kart ekleyin: numara, kartın fatura adresine göre kontrol edilir.",

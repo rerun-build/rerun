@@ -461,6 +461,7 @@
     "checkoutNotPlan": "Această plată nu este pentru un plan.",
     "trialPlanLocked": "Planul perioadei de probă nu poate fi schimbat.",
     "alreadySubscribed": "Spațiul de lucru are deja un abonament. Gestionați-l din Facturare.",
+    "storeManaged": "{store, select, apple {Acest plan este facturat prin App Store. Gestionați-l din abonamentele contului Apple Account.} other {Acest plan este facturat prin Google Play. Gestionați-l din abonamentele Google Play.}}",
     "noBillingAccount": "Spațiul de lucru nu are încă un cont de facturare.",
     "billingAccountClosed": "Contul de facturare a fost închis.",
     "addCardBeforeTaxId": "Adăugați mai întâi un card: numărul este verificat cu adresa de facturare a acestuia.",

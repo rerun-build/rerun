@@ -81,7 +81,11 @@
             "openBilling": "Abrechnung öffnen"
         },
         "submit": "Konto löschen",
-        "failed": "Dein Konto konnte nicht gelöscht werden."
+        "failed": "Dein Konto konnte nicht gelöscht werden.",
+        "store": {
+            "title": "{store, select, apple {Abo im App Store} other {Abo bei Google Play}}",
+            "cancel": "{store, select, apple {Es verlängert sich weiter: Kündige es in den Einstellungen deines iPhones.} other {Es verlängert sich weiter: Kündige es im Play Store.}}"
+        }
     },
     "security": {
         "twoStep": "Bestätigung in zwei Schritten",

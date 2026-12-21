@@ -461,6 +461,7 @@
     "checkoutNotPlan": "התשלום הזה לא מוכר תוכנית.",
     "trialPlanLocked": "אי אפשר לשנות את תוכנית הניסיון.",
     "alreadySubscribed": "לסביבת העבודה שלך כבר יש מינוי. אפשר לנהל אותו מהחיוב.",
+    "storeManaged": "{store, select, apple {התוכנית הזו מחויבת דרך App Store. נהל אותה במנויים של Apple Account שלך.} other {התוכנית הזו מחויבת דרך Google Play. נהל אותה במנויים שלך ב-Google Play.}}",
     "noBillingAccount": "לסביבת העבודה שלך עדיין אין חשבון חיוב.",
     "billingAccountClosed": "חשבון החיוב שלך נסגר.",
     "addCardBeforeTaxId": "יש להוסיף כרטיס קודם: המספר נבדק מול כתובת החיוב שלו.",

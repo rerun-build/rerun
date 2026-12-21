@@ -1336,6 +1336,14 @@
             "doneTitle": "أُضيفت أيامك الثلاثة الإضافية",
             "doneSubtitle": "تستمر تجربتك 3 أيام أخرى. افتح التطبيق لتواصل العمل مع زملائك.",
             "subtitleLight": "تحصل تجربتك لـ {workspace} على 3 أيام إضافية، دون أي رسوم. لا يُخصم من بطاقتك إلا عند انتهائها."
+        },
+        "credit": {
+            "title": "شراء رصيد",
+            "subtitle": "اختر مبلغًا لـ {workspace}. تتولى Stripe الدفع.",
+            "button": "المتابعة إلى الدفع",
+            "pack": "{amount} · {credits} رصيد",
+            "doneTitle": "تمت إضافة رصيدك",
+            "doneSubtitle": "افتح التطبيق لمتابعة العمل مع زملائك."
         }
     },
     "moreTime": {
@@ -1352,5 +1360,13 @@
         "resumeNow": "استئناف الآن",
         "resumed": "مساحة العمل الخاصة بك تعود",
         "resumeFailed": "تعذّر استئناف مساحة العمل الخاصة بك"
+    },
+    "store": {
+        "billedBy": "{store, select, apple {الفوترة عبر App Store} other {الفوترة عبر Google Play}}",
+        "trialing": "مجاني حتى {date}",
+        "renews": "يتجدد في {date}",
+        "ending": "ينتهي في {date}",
+        "pastDue": "تم رفض الدفع",
+        "manage": "أدِره من هاتفك."
     }
 }

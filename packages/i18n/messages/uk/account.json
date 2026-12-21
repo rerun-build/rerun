@@ -81,7 +81,11 @@
             "openBilling": "Відкрити оплату"
         },
         "submit": "Видалити акаунт",
-        "failed": "Не вдалося видалити акаунт."
+        "failed": "Не вдалося видалити акаунт.",
+        "store": {
+            "title": "{store, select, apple {Підписка App Store} other {Підписка Google Play}}",
+            "cancel": "{store, select, apple {Вона продовжується автоматично: скасуйте її в налаштуваннях iPhone.} other {Вона продовжується автоматично: скасуйте її в Play Store.}}"
+        }
     },
     "security": {
         "twoStep": "Двоетапна перевірка",

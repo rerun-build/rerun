@@ -10,7 +10,9 @@ import { PanelList } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { SkeletonPanelRows } from '@/components/ui/skeleton'
 import type { AccountDeletionBlocker } from '@/lib/auth/account-deletion'
-import { CreditCard, LogOutIcon, Server, Users } from '@/lib/icons'
+import { CreditCard, LogOutIcon, Server, Smartphone, Users } from '@/lib/icons'
+import { useSession } from '@/supabase/session/SessionProvider'
+import { isStoreBilled } from '@rerun/cloud/billing'
 
 const CONSEQUENCES = [
     { icon: Users, key: 'shared' },
@@ -30,6 +32,9 @@ export type DeleteAccountPanelProps = {
 
 export function DeleteAccountPanel({ blockers, currentWorkspaceId, onOpenBilling, deleteAccount }: DeleteAccountPanelProps) {
     const t = useTranslations('account.delete')
+    const { workspace } = useSession()
+    // A store's subscription outlives the account until its subscriber cancels it in the store.
+    const storeRenewing = workspace && isStoreBilled(workspace) && !workspace.subscription_cancel_at ? workspace.billing_provider : null
     const [confirmOpen, setConfirmOpen] = useState(false)
     const [pending, setPending] = useState(false)
 
@@ -60,6 +65,12 @@ export function DeleteAccountPanel({ blockers, currentWorkspaceId, onOpenBilling
                         <PanelRow key={consequence.key} icon={consequence.icon} title={t(`consequences.${consequence.key}.title`)} description={t(`consequences.${consequence.key}.description`)} />
                     ))}
                 </PanelList>
+
+                {storeRenewing && (
+                    <PanelList>
+                        <PanelRow icon={Smartphone} title={t('store.title', { store: storeRenewing })} description={t('store.cancel', { store: storeRenewing })} />
+                    </PanelList>
+                )}
 
                 {blockers.length > 0 && (
                     <PanelList>

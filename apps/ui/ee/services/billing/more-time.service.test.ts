@@ -28,13 +28,13 @@ const OFFERED: MoreTimeFacts = { trialing: true, startedAt: STARTED, endsAt: END
 
 const isClaim = (calls: readonly SupabaseCall[]) => calls.some(call => call.method === 'update' && (call.args[0] as { trial_more_time_at?: string | null }).trial_more_time_at)
 
-function world({ alreadyClaimed = false } = {}) {
+function world({ alreadyClaimed = false, billingProvider = 'stripe' } = {}) {
     return withServiceRole(
         fakeSupabase((table, calls) => {
             if (table !== 'workspaces') return undefined
             if (isClaim(calls)) return { data: alreadyClaimed ? [] : [{ id: 42 }] }
             if (calls.some(call => call.method === 'update')) return { data: null }
-            return { data: { stripe_subscription_id: 'sub_1', trial_more_time_at: null } }
+            return { data: { stripe_subscription_id: 'sub_1', trial_more_time_at: null, billing_provider: billingProvider } }
         }),
     )
 }
@@ -47,6 +47,13 @@ describe('the offer of three more days', () => {
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue({ id: 'sub_1' } as never)
         vi.mocked(subscriptionHasPaymentMethod).mockResolvedValue(true)
         vi.mocked(extendTrial).mockResolvedValue(true)
+    })
+
+    it('is never offered on a trial the store runs, nor claimed there', async () => {
+        world({ billingProvider: 'apple' })
+        expect(await readMoreTimeOffer(42, 'owner', NOW)).toEqual({ offered: false })
+        await expect(claimMoreTime(42, 'owner', NOW)).rejects.toThrow()
+        expect(extendTrial).not.toHaveBeenCalled()
     })
 
     it('is offered to the owner only', async () => {

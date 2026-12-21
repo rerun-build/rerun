@@ -16,6 +16,7 @@
     },
     "paymentFailed": {
         "title": "Thanh toán {brand} của bạn không thành công",
-        "body": "Hãy cập nhật thẻ trước {date} để các coworker của bạn tiếp tục làm việc. Liên kết có trong email của chúng tôi."
+        "body": "Hãy cập nhật thẻ trước {date} để các coworker của bạn tiếp tục làm việc. Liên kết có trong email của chúng tôi.",
+        "storeBody": "{store, select, apple {Hãy cập nhật phương thức thanh toán trong App Store trước {date} để các coworker của bạn tiếp tục chạy.} other {Hãy cập nhật phương thức thanh toán trong Google Play trước {date} để các coworker của bạn tiếp tục chạy.}}"
     }
 }

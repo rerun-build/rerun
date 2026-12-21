@@ -21,8 +21,18 @@ export type BillingPeriod = 'monthly' | 'annual'
 // arm of the trial test relaunched on 2026-10-22, without one ('no_card_5d'). The other literals name
 // the trials of before and stay so those events keep a name: 'no_card_7d' between 2026-08-19 and
 // 2026-09-05, then 'card_required_7d', then three days with a card ('card_required_3d') or without
-// one ('no_card_3d').
-export type TrialType = 'card_required_5d' | 'no_card_5d' | 'no_card_3d' | 'card_required_3d' | 'card_required_7d' | 'no_card_7d'
+// one ('no_card_3d'). 'store_3d' is the trial the mobile app sells through its store (App Store,
+// Google Play), behind the store's own payment sheet, since RER-1227.
+export type TrialType = 'card_required_5d' | 'no_card_5d' | 'no_card_3d' | 'card_required_3d' | 'card_required_7d' | 'no_card_7d' | 'store_3d'
+
+// Who billed a subscription: Stripe on the web, or the store the mobile app was installed from.
+export type BillingProviderProp = 'stripe' | 'apple' | 'google'
+export type StoreProviderProp = 'apple' | 'google'
+// What a product of the stores grants, as the hub's catalogue names it.
+export type StoreProductKindProp = 'plan' | 'linkedin_slot' | 'whatsapp_slot' | 'slack_slot' | 'machine' | 'storage' | 'credit'
+// `surface`: where the app offered it (a paywall, the plan-less Home, a sheet opened by a need, the
+// Subscription page); `trial`: the plan's free days were part of the offer.
+export type StorePurchaseProps = { provider: StoreProviderProp; product_id: string; kind: StoreProductKindProp; surface?: string; trial?: boolean }
 
 export type ExpertProps = {
     expert_id: string
@@ -120,15 +130,19 @@ export function prefixedAttribution<P extends string>(prefix: P, attribution: At
     return Object.fromEntries(Object.entries(attribution).map(([key, value]) => [`${prefix}${key}`, value])) as PrefixedAttribution<P>
 }
 
-// The shared payload of every server-side Stripe lifecycle event, so any of them can be joined
+// The shared payload of every server-side subscription lifecycle event, so any of them can be joined
 // back to the workspace and the Stripe objects. `mrr` is in the currency it was billed in, not
 // normalized: a rate hardcoded here would drift, so the split lives in the PostHog dashboard.
+// A plan the mobile app's store bills carries no Stripe ids: `billing_provider` names the store, and
+// `store_subscription_id` is the store's own id. Absent on the events from before, all of them Stripe's.
 export type SubscriptionLifecycleProps = {
     plan: string
     workspace_id: number
     user_id?: string
-    stripe_customer_id: string
-    stripe_subscription_id: string
+    billing_provider?: BillingProviderProp
+    stripe_customer_id?: string
+    stripe_subscription_id?: string
+    store_subscription_id?: string
     addons: Record<string, number>
     mrr: number
     currency: string
@@ -171,6 +185,14 @@ export interface AnalyticsEventMap {
     // and is not counted here.
     checkout_started: { plan: string; source: 'template_cta' | 'billing_dialog' | 'agent_share' | 'foreman' | 'pay_now' | 'ai_providers' | 'onboarding' }
     paywall_viewed: { trigger: string; addon_shown?: string; variant?: string }
+    // A purchase through the mobile app's store, from the sheet opening to its outcome: the plan, an
+    // option or credit. The subscription itself is reported by the hub, as `trial_started` and the rest.
+    // `restored` is a purchase Restore purchases sent again and the hub tied to the workspace.
+    store_purchase_started: StorePurchaseProps
+    store_purchase_completed: StorePurchaseProps
+    store_purchase_failed: StorePurchaseProps & { reason: string }
+    store_purchase_cancelled: StorePurchaseProps
+    store_purchase_restored: { provider: StoreProviderProp; surface?: string; outcome: string }
     // `origin` is where the trial was started: the app's are all cardless, whatever the test's arm.
     trial_started: SubscriptionLifecycleProps & { trial_type: TrialType; origin?: 'web' | 'ios' | 'android' }
     // The trial turning into the plan, before its first charge: read as a funnel into `trial_converted`

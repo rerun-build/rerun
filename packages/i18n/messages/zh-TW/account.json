@@ -81,7 +81,11 @@
             "openBilling": "開啟帳單"
         },
         "submit": "刪除帳號",
-        "failed": "無法刪除您的帳號。"
+        "failed": "無法刪除您的帳號。",
+        "store": {
+            "title": "{store, select, apple {App Store 訂閱} other {Google Play 訂閱}}",
+            "cancel": "{store, select, apple {訂閱仍會自動續訂：請在 iPhone 的設定中取消。} other {訂閱仍會自動續訂：請在 Play Store 中取消。}}"
+        }
     },
     "security": {
         "twoStep": "兩步驟驗證",

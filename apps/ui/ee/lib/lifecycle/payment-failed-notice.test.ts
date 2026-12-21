@@ -147,4 +147,13 @@ describe('sendPaymentFailedNotice', () => {
 
         await expect(sendPaymentFailedNotice(database().client, 1, INVOICE, NOW)).resolves.toBeUndefined()
     })
+
+    it('names the store a plan is paid again in, by push only: the store emails its own notice', async () => {
+        const db = database({ workspaces: { data: { id: 1, name: 'Acme', trial_ends_at: '2026-06-30T00:00:00Z', first_paid_at: '2026-07-05T06:10:00.000Z', billing_provider: 'apple' } } })
+
+        await sendPaymentFailedNotice(db.client, 1, { ...INVOICE, hostedUrl: null }, NOW)
+
+        expect(sendPaymentFailedEmail).not.toHaveBeenCalled()
+        expect(pushWorkspaceNotice).toHaveBeenCalledWith(expect.anything(), { workspaceId: 1, userId: 'owner', title: "Your Rerun payment didn't go through", body: 'Update your payment method in the App Store before 10 October to keep your coworkers running.' })
+    })
 })

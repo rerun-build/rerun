@@ -107,7 +107,11 @@
             "openBilling": "Open billing"
         },
         "submit": "Delete account",
-        "failed": "Could not delete your account."
+        "failed": "Could not delete your account.",
+        "store": {
+            "title": "{store, select, apple {App Store subscription} other {Google Play subscription}}",
+            "cancel": "{store, select, apple {It keeps renewing: cancel it in your iPhone's settings.} other {It keeps renewing: cancel it in the Play Store.}}"
+        }
     },
     "security": {
         "twoStep": "Two-step verification",

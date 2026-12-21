@@ -4,6 +4,7 @@ const startCardlessTrial = vi.fn()
 const mergeForeman = vi.fn()
 const workspace = { id: 7, subscription_status: null as string | null }
 const billing = vi.hoisted(() => ({ enabled: true }))
+const store = vi.hoisted(() => ({ sells: false, buildBuys: false }))
 
 vi.mock('@rerun/cloud/billing', async () => ({
     ...(await vi.importActual<typeof import('@/ee/lib/billing/entitlement')>('@/ee/lib/billing/entitlement')),
@@ -16,6 +17,8 @@ vi.mock('@/ee/services/billing', () => ({
     ENGINE_WAITLIST_MESSAGE: 'Every machine is taken right now.',
     startCardlessTrial: (...args: unknown[]) => startCardlessTrial(...args),
 }))
+vi.mock('@/ee/lib/billing/store/catalog', () => ({ storeSells: () => store.sells }))
+vi.mock('@/app/api/v1/_lib/legacy-client', () => ({ clientBuysInStore: () => store.buildBuys }))
 vi.mock('@/lib/foreman/profile', () => ({ mergeForeman: (...args: unknown[]) => mergeForeman(...args) }))
 vi.mock('@/app/api/_auth/ownership', async importOriginal => ({
     ...(await importOriginal<typeof import('@/app/api/_auth/ownership')>()),
@@ -31,6 +34,8 @@ describe('POST /api/v1/onboarding/trial', () => {
     beforeEach(() => {
         workspace.subscription_status = null
         billing.enabled = true
+        store.sells = false
+        store.buildBuys = false
         startCardlessTrial.mockReset().mockResolvedValue(true)
         mergeForeman.mockReset().mockResolvedValue({})
     })
@@ -74,5 +79,36 @@ describe('POST /api/v1/onboarding/trial', () => {
         const res = await POST(request(), segment)
         expect(res.status).toBe(409)
         expect(await res.json()).toEqual({ error: 'Every machine is taken right now.', code: 'engineWaitlist' })
+    })
+
+    describe('where the store sells the plan', () => {
+        beforeEach(() => {
+            store.sells = true
+        })
+
+        it('sends a build that sells to its paywall, without a trial of its own', async () => {
+            store.buildBuys = true
+            expect(await (await POST(request('ios/1.9.0 (95)'), segment)).json()).toEqual({ entitled: false, purchaseRequired: true })
+            expect(startCardlessTrial).not.toHaveBeenCalled()
+            expect(mergeForeman).not.toHaveBeenCalled()
+        })
+
+        it('keeps the trial without a card for a build too old to sell', async () => {
+            expect(await (await POST(request('android/1.0.0 (3)'), segment)).json()).toEqual({ entitled: true })
+            expect(startCardlessTrial).toHaveBeenCalledWith('android')
+        })
+
+        it('leaves a workspace already on as it is', async () => {
+            store.buildBuys = true
+            workspace.subscription_status = 'active'
+            expect(await (await POST(request('ios/1.9.0 (95)'), segment)).json()).toEqual({ entitled: true })
+            expect(mergeForeman).not.toHaveBeenCalled()
+        })
+
+        it('changes nothing where nothing is sold', async () => {
+            billing.enabled = false
+            store.buildBuys = true
+            expect(await (await POST(request('ios/1.9.0 (95)'), segment)).json()).toEqual({ entitled: true })
+        })
     })
 })

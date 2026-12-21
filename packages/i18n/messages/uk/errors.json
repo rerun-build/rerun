@@ -461,6 +461,7 @@
     "checkoutNotPlan": "Ця оплата не стосується плану.",
     "trialPlanLocked": "Пробний план не можна змінити.",
     "alreadySubscribed": "У вашого робочого простору вже є підписка. Керуйте нею в розділі Billing.",
+    "storeManaged": "{store, select, apple {Цей тариф оплачується через App Store. Керуйте ним у підписках вашого Apple Account.} other {Цей тариф оплачується через Google Play. Керуйте ним у підписках Google Play.}}",
     "noBillingAccount": "У вашого робочого простору ще немає платіжного акаунта.",
     "billingAccountClosed": "Ваш платіжний акаунт закрито.",
     "addCardBeforeTaxId": "Спершу додайте картку: номер перевіряється за її платіжною адресою.",

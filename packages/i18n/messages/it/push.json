@@ -16,6 +16,7 @@
     },
     "paymentFailed": {
         "title": "Il tuo pagamento a {brand} non è andato a buon fine",
-        "body": "Aggiorna la tua carta entro il {date} perché i tuoi coworker continuino a lavorare. Il link è nella nostra email."
+        "body": "Aggiorna la tua carta entro il {date} perché i tuoi coworker continuino a lavorare. Il link è nella nostra email.",
+        "storeBody": "{store, select, apple {Aggiorna il metodo di pagamento nell'App Store entro il {date} per tenere attivi i tuoi coworker.} other {Aggiorna il metodo di pagamento in Google Play entro il {date} per tenere attivi i tuoi coworker.}}"
     }
 }

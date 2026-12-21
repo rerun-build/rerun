@@ -81,7 +81,11 @@
             "openBilling": "결제 열기"
         },
         "submit": "계정 삭제",
-        "failed": "계정을 삭제하지 못했어요."
+        "failed": "계정을 삭제하지 못했어요.",
+        "store": {
+            "title": "{store, select, apple {App Store 구독} other {Google Play 구독}}",
+            "cancel": "{store, select, apple {계속 갱신돼요. iPhone 설정에서 해지하세요.} other {계속 갱신돼요. Play 스토어에서 해지하세요.}}"
+        }
     },
     "security": {
         "twoStep": "2단계 인증",

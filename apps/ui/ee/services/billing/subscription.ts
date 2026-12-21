@@ -4,6 +4,7 @@ import { cancelFlowPhase, retentionOfferOfCoupon, type CancelPhase, type Retenti
 import { isTemplateSubscription, stripeTimestampIso } from '@/ee/lib/billing/marketplace'
 import { invoiceItemsOf, type InvoiceItems } from '@/ee/lib/billing/invoice-items'
 import { addonForPriceId, intervalOfItems, isBasePriceId, isYearlyBasePriceId, legacyBaseDiscountCents, machineOfItems, machineSizeForPriceId, quantitiesFromItems, stripe } from '@/ee/lib/billing/stripe'
+import { isStoreBilled } from '@/ee/lib/billing/ownership'
 import type { MachineReading } from '@rerun/contracts'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { AppError } from '@/lib/i18n/action-error'
@@ -109,10 +110,11 @@ export async function getSubscriptionState(): Promise<SubscriptionState | null> 
     const { data: workspace } = await selectSingle(
         supabase,
         'workspaces',
-        ['stripe_subscription_id', 'subscription_status', 'current_period_end', 'rerun_budget_micros', 'machine_size', 'storage_packs', 'gifted_storage_gib'] as const,
+        ['stripe_subscription_id', 'subscription_status', 'current_period_end', 'rerun_budget_micros', 'machine_size', 'storage_packs', 'gifted_storage_gib', 'billing_provider'] as const,
         { id: workspaceId },
     )
-    if (!workspace?.stripe_subscription_id) return null
+    // The Stripe subscription a store-billed workspace may still point at is the plan it held before.
+    if (!workspace?.stripe_subscription_id || isStoreBilled(workspace)) return null
 
     const subscription = await stripe.subscriptions.retrieve(workspace.stripe_subscription_id, {
         expand: ['discounts.source.coupon.applies_to', 'customer.invoice_settings.default_payment_method', 'customer.tax_ids', 'default_payment_method'],
@@ -220,6 +222,12 @@ function pendingRetentionOffer(subscription: Stripe.Subscription): RetentionCoup
     return null
 }
 
+// A plan the mobile app's store bills is changed and cancelled in that store only: every Stripe action
+// on the plan refuses it, before anything reaches Stripe. Credit and options stay on sale beside it.
+export function assertNotStoreBilled(workspace: { billing_provider: string | null; subscription_status: string | null } | null | undefined): void {
+    if (isStoreBilled(workspace)) throw new AppError('storeManaged', { store: workspace!.billing_provider! })
+}
+
 // Load the plan subscription the caller is allowed to edit, with the same guards for the
 // preview and the update: quoting an amount on a subscription the update would refuse is
 // worse than refusing upfront.
@@ -228,8 +236,10 @@ function pendingRetentionOffer(subscription: Stripe.Subscription): RetentionCoup
 export async function requireEditablePlanSubscription({ allowPastDue = false }: { allowPastDue?: boolean } = {}): Promise<{ workspaceId: number; subscription: Stripe.Subscription }> {
     const workspaceId = await requireWorkspaceId()
     const supabase = createServiceRoleClient()
-    const { data: workspace } = await selectSingle(supabase, 'workspaces', ['stripe_subscription_id', 'subscription_status'] as const, { id: workspaceId })
+    const { data: workspace } = await selectSingle(supabase, 'workspaces', ['stripe_subscription_id', 'subscription_status', 'billing_provider'] as const, { id: workspaceId })
 
+    // Changing, pausing or cancelling the Stripe plan it held before would bill a second plan beside the store's.
+    assertNotStoreBilled(workspace)
     if (!workspace?.stripe_subscription_id) throw new AppError('noActiveSubscription')
     const editable = workspace.subscription_status === 'active' || workspace.subscription_status === 'trialing' || (allowPastDue && workspace.subscription_status === 'past_due')
     if (!editable) throw new AppError('subscriptionNotActive')

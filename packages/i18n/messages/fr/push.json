@@ -16,6 +16,7 @@
     },
     "paymentFailed": {
         "title": "Votre paiement {brand} n'est pas passé",
-        "body": "Mettez à jour votre carte avant le {date} pour que vos coworkers continuent. Le lien est dans notre e-mail."
+        "body": "Mettez à jour votre carte avant le {date} pour que vos coworkers continuent. Le lien est dans notre e-mail.",
+        "storeBody": "{store, select, apple {Mettez à jour votre moyen de paiement dans l'App Store avant le {date} pour que vos coworkers continuent.} other {Mettez à jour votre moyen de paiement dans Google Play avant le {date} pour que vos coworkers continuent.}}"
     }
 }

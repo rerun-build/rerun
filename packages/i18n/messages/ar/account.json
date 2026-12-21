@@ -81,7 +81,11 @@
             "openBilling": "فتح الفوترة"
         },
         "submit": "حذف الحساب",
-        "failed": "تعذّر حذف حسابك."
+        "failed": "تعذّر حذف حسابك.",
+        "store": {
+            "title": "{store, select, apple {اشتراك App Store} other {اشتراك Google Play}}",
+            "cancel": "{store, select, apple {ما زال يتجدد: ألغه من إعدادات iPhone.} other {ما زال يتجدد: ألغه من Play Store.}}"
+        }
     },
     "security": {
         "twoStep": "التحقق بخطوتين",

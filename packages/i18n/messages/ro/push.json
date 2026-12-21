@@ -16,6 +16,7 @@
     },
     "paymentFailed": {
         "title": "Plata dumneavoastră {brand} nu a fost procesată",
-        "body": "Actualizați cardul înainte de {date} pentru ca coworkerii să continue să lucreze. Linkul este în e-mailul nostru."
+        "body": "Actualizați cardul înainte de {date} pentru ca coworkerii să continue să lucreze. Linkul este în e-mailul nostru.",
+        "storeBody": "{store, select, apple {Actualizați metoda de plată în App Store înainte de {date} pentru ca coworkerii să rămână activi.} other {Actualizați metoda de plată în Google Play înainte de {date} pentru ca coworkerii să rămână activi.}}"
     }
 }

@@ -1,7 +1,7 @@
 // The WhatsApp sequence between the start and the end of a trial: one message a day at most, to ask
 // its owner for the actions that make a trial pay off, then offer more days to those who need them.
 // No 'server-only', like the rest of this folder: a Trigger.dev task runs it.
-import { DAY_MS, CLIENT_PLATFORMS, errorMessage } from '@rerun/contracts'
+import { DAY_MS, CLIENT_PLATFORMS, errorMessage, isStoreProvider } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { earliestMember } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
@@ -48,7 +48,7 @@ const RUN_COLUMNS = ['kind', 'message'] as const
 
 export type TrialSequenceReport = { considered: number; sent: Array<{ workspaceId: number; key: TrialMessageKey }>; skipped: string[] }
 
-type TrialWorkspace = { id: number; trial_started_at: string | null; trial_ends_at: string | null; subscription_cancel_at: string | null }
+type TrialWorkspace = { id: number; trial_started_at: string | null; trial_ends_at: string | null; subscription_cancel_at: string | null; billing_provider: string | null }
 
 type Run = { kind: string; message: string }
 
@@ -64,7 +64,9 @@ type Context = {
     runs: Run[]
 }
 
-async function signalsOf(supabase: Client, workspace: { id: number; startedAt: Date; cancelled: boolean }, userId: string, now: Date): Promise<TrialSignals> {
+// A store's trial runs its own length and is paid in the store: it is asked for the same actions, never
+// offered the three more days.
+async function signalsOf(supabase: Client, workspace: { id: number; startedAt: Date; cancelled: boolean; storeBilled: boolean }, userId: string, now: Date): Promise<TrialSignals> {
     const [{ data: phone }, { data: sent }, { data: steps }, { data: emails }, { data: appDays }, { data: phones }] = await Promise.all([
         selectMaybeSingle(supabase, 'user_phones', ['whatsapp_replied_at'] as const, { user_id: userId }),
         selectMany(supabase, 'whatsapp_messages', ['created_at', 'template_key'] as const, { user_id: userId, created_at: { gte: workspace.startedAt.toISOString() } }, { column: 'created_at', ascending: false }),
@@ -74,7 +76,7 @@ async function signalsOf(supabase: Client, workspace: { id: number; startedAt: D
         selectCount(supabase, 'device_tokens', { user_id: userId, platform: [...CLIENT_PLATFORMS], revoked_at: { isNull: true } }),
     ])
     const done = new Set((steps ?? []).map(row => row.item))
-    const moreTime = await loadMoreTimeFacts(supabase, workspace.id, userId)
+    const moreTime = workspace.storeBilled ? null : await loadMoreTimeFacts(supabase, workspace.id, userId)
 
     return {
         cancelled: workspace.cancelled,
@@ -156,7 +158,7 @@ async function sweepWorkspace(supabase: Client, workspace: TrialWorkspace, now: 
     const recipient = await loadWhatsAppRecipient(supabase, userId, 'marketing')
     if (!recipient.ok && !isFirstSweepOfSlot(slot, now)) return { skipped: recipient.reason }
 
-    const signals = await signalsOf(supabase, { id: workspace.id, startedAt: slot.startedAt, cancelled: !!workspace.subscription_cancel_at }, userId, now)
+    const signals = await signalsOf(supabase, { id: workspace.id, startedAt: slot.startedAt, cancelled: !!workspace.subscription_cancel_at, storeBilled: isStoreProvider(workspace.billing_provider) }, userId, now)
     const pick = pickTrialMessage(signals, slot, now)
     if ('skip' in pick) return pick.skip === 'nothing_to_say' || pick.skip === 'daily_cap' ? null : { skipped: pick.skip }
 
@@ -203,7 +205,7 @@ export async function sweepTrialSequence(supabase: Client, now: Date, only?: num
     const { data } = await selectMany(
         supabase,
         'workspaces',
-        ['id', 'trial_started_at', 'trial_ends_at', 'subscription_cancel_at'] as const,
+        ['id', 'trial_started_at', 'trial_ends_at', 'subscription_cancel_at', 'billing_provider'] as const,
         {
             subscription_status: 'trialing',
             trial_started_at: { notNull: true },

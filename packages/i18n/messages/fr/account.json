@@ -81,7 +81,11 @@
             "openBilling": "Ouvrir la facturation"
         },
         "submit": "Supprimer le compte",
-        "failed": "Impossible de supprimer votre compte."
+        "failed": "Impossible de supprimer votre compte.",
+        "store": {
+            "title": "{store, select, apple {Abonnement App Store} other {Abonnement Google Play}}",
+            "cancel": "{store, select, apple {Il continue de se renouveler : annulez-le dans les réglages de votre iPhone.} other {Il continue de se renouveler : annulez-le dans le Play Store.}}"
+        }
     },
     "security": {
         "twoStep": "Validation en deux étapes",

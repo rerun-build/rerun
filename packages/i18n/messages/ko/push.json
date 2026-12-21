@@ -16,6 +16,7 @@
     },
     "paymentFailed": {
         "title": "{brand} 결제가 처리되지 않았습니다",
-        "body": "동료가 계속 일할 수 있도록 {date} 전에 카드를 업데이트하세요. 링크는 이메일에 있습니다."
+        "body": "동료가 계속 일할 수 있도록 {date} 전에 카드를 업데이트하세요. 링크는 이메일에 있습니다.",
+        "storeBody": "{store, select, apple {동료가 계속 일하도록 {date}까지 App Store에서 결제 수단을 업데이트하세요.} other {동료가 계속 일하도록 {date}까지 Google Play에서 결제 수단을 업데이트하세요.}}"
     }
 }

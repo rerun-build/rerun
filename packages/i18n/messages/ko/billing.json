@@ -1336,6 +1336,14 @@
             "doneTitle": "추가 3일이 더해졌어요",
             "doneSubtitle": "체험이 3일 더 길어졌어요. 앱을 열어 동료들과 계속 일하세요.",
             "subtitleLight": "{workspace} 체험이 3일 더 늘어나요. 무료예요. 카드는 체험이 끝날 때만 결제돼요."
+        },
+        "credit": {
+            "title": "크레딧 구매",
+            "subtitle": "{workspace}에 쓸 금액을 선택하세요. 결제는 Stripe에서 처리돼요.",
+            "button": "결제하기",
+            "pack": "{amount} · 크레딧 {credits}",
+            "doneTitle": "크레딧을 추가했어요",
+            "doneSubtitle": "앱을 열어 동료와 계속 작업하세요."
         }
     },
     "moreTime": {
@@ -1352,5 +1360,13 @@
         "resumeNow": "지금 재개",
         "resumed": "워크스페이스가 돌아오고 있어요",
         "resumeFailed": "워크스페이스를 재개하지 못했어요"
+    },
+    "store": {
+        "billedBy": "{store, select, apple {App Store에서 결제} other {Google Play에서 결제}}",
+        "trialing": "{date}까지 무료",
+        "renews": "{date}에 갱신",
+        "ending": "{date}에 종료",
+        "pastDue": "결제가 거절됐어요",
+        "manage": "휴대폰에서 관리하세요."
     }
 }

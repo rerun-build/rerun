@@ -461,6 +461,7 @@
     "checkoutNotPlan": "Deze betaling is niet voor een abonnement.",
     "trialPlanLocked": "Het proefabonnement kan niet worden gewijzigd.",
     "alreadySubscribed": "Je workspace heeft al een abonnement. Beheer het via Facturatie.",
+    "storeManaged": "{store, select, apple {Dit abonnement wordt gefactureerd via de App Store. Beheer het bij de abonnementen van je Apple Account.} other {Dit abonnement wordt gefactureerd via Google Play. Beheer het bij je abonnementen in Google Play.}}",
     "noBillingAccount": "Je workspace heeft nog geen factuuraccount.",
     "billingAccountClosed": "Je factuuraccount is gesloten.",
     "addCardBeforeTaxId": "Voeg eerst een kaart toe: het nummer wordt gecontroleerd tegen het factuuradres.",

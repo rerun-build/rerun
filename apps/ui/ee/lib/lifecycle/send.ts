@@ -270,9 +270,11 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
         case 'trial_ended': {
             if (!snapshot.trialEndsAt) return { skip: 'no trial' }
             const reason = snapshot.trialPaymentFailed ? 'payment_failed' : 'no_card'
-            const invoiceUrl = reason === 'payment_failed' ? await openInvoiceUrl(workspace?.stripe_customer_id ?? null) : null
-            // A trial without a card is often a phone's, which sells nothing: the link pays on the web,
-            // for this workspace, without signing in first.
+            // A store's declined renewal is paid again in the store, which the Billing page names: an open
+            // Stripe invoice the workspace may still carry from before is not this trial's.
+            const invoiceUrl = reason === 'payment_failed' && !snapshot.storeBilled ? await openInvoiceUrl(workspace?.stripe_customer_id ?? null) : null
+            // A trial without a card is often a phone's: the link pays on the web, for this workspace,
+            // without signing in first. A store's trial that lapsed is over, so the web may sell it.
             const payUrl = invoiceUrl ?? (reason === 'no_card' ? actionLinkUrl(appUrl, 'checkout', candidate.userId, candidate.workspaceId, now) : billingUrl)
             // Each counted the way the teardown counts it, so the time in the email is the time
             // that will be honoured: a day from the declined charge of a trial that never paid, or two

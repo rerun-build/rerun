@@ -16,6 +16,7 @@
     },
     "paymentFailed": {
         "title": "{brand} ödemeniz gerçekleşmedi",
-        "body": "Coworker'larınızın çalışmaya devam etmesi için kartınızı {date} tarihinden önce güncelleyin. Bağlantı e-postamızda."
+        "body": "Coworker'larınızın çalışmaya devam etmesi için kartınızı {date} tarihinden önce güncelleyin. Bağlantı e-postamızda.",
+        "storeBody": "{store, select, apple {Coworker'larınızın çalışmaya devam etmesi için {date} tarihinden önce App Store'da ödeme yönteminizi güncelleyin.} other {Coworker'larınızın çalışmaya devam etmesi için {date} tarihinden önce Google Play'de ödeme yönteminizi güncelleyin.}}"
     }
 }

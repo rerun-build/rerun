@@ -1,4 +1,6 @@
-import { BASE_PLAN_SLUG, perMonthCents } from '@/ee/lib/billing/plans'
+import { BASE_PLAN_SLUG, INCLUDED_MACHINE_SIZE, PLAN_CURRENCY, ZERO_QUANTITIES, perMonthCents } from '@/ee/lib/billing/plans'
+import { storePlanInterval } from '@/ee/lib/billing/store/catalog'
+import type { StoreSubscriptionState } from '@/ee/lib/billing/store/subscription-state'
 import { CANCEL_COMEBACK_METADATA_KEY, CANCEL_REASON_CHECK_METADATA_KEY } from '@/ee/lib/billing/cancel-flow'
 import { isTemplateSubscription, stripeTimestampIso } from '@/ee/lib/billing/marketplace'
 import { readOrganizationCheckoutMetadata, seatsOfSubscription, type OrganizationCheckoutMetadata } from '@/ee/lib/billing/white-label'
@@ -38,6 +40,7 @@ function lifecycleProps(subscription: Stripe.Subscription, workspaceId: number, 
         plan: BASE_PLAN_SLUG,
         workspace_id: workspaceId,
         user_id: owner.userId,
+        billing_provider: 'stripe',
         stripe_customer_id: typeof subscription.customer === 'string' ? subscription.customer : subscription.customer.id,
         stripe_subscription_id: subscription.id,
         addons: quantities,
@@ -216,6 +219,58 @@ export async function reportPlanInvoicePaid(invoice: Stripe.Invoice): Promise<vo
         )
     } catch (err) {
         console.error('[billing analytics] invoice capture failed', err)
+    }
+}
+
+// --- The plan the mobile app sells through its store (App Store, Google Play) ---
+
+// The store converts the price into the buyer's currency and keeps its commission: the MRR is the
+// plan's list price, the one the web quotes.
+function storeLifecycleProps(state: StoreSubscriptionState, workspaceId: number, owner: WorkspaceOwner): SubscriptionLifecycleProps {
+    const interval = storePlanInterval(state.productId) ?? 'monthly'
+    return {
+        plan: BASE_PLAN_SLUG,
+        workspace_id: workspaceId,
+        user_id: owner.userId,
+        billing_provider: state.provider,
+        store_subscription_id: state.subscriptionId,
+        addons: ZERO_QUANTITIES,
+        mrr: perMonthCents(ZERO_QUANTITIES, interval, INCLUDED_MACHINE_SIZE) / 100,
+        currency: PLAN_CURRENCY,
+        billing_period: interval === 'yearly' ? 'annual' : 'monthly',
+        trial_start: state.trialStartedAt ?? undefined,
+        trial_end: state.trialEndsAt ?? undefined,
+    }
+}
+
+// The store's own transitions, read against the workspace as it stood before the reading was applied,
+// with deterministic uuids so a replayed notification counts once.
+export async function reportStoreSubscriptionTransition(state: StoreSubscriptionState, workspaceId: number, previousStatus: string | null, wasPaid: boolean): Promise<void> {
+    try {
+        const wasLive = LIVE_STATUSES.has(previousStatus ?? '')
+        const owner = await resolveWorkspaceOwner(workspaceId)
+        if (!owner) return
+        const props = storeLifecycleProps(state, workspaceId, owner)
+
+        if (!wasLive && state.status === 'trialing') {
+            await captureServer(owner.email, 'trial_started', { ...props, trial_type: 'store_3d', origin: state.provider === 'apple' ? 'ios' : 'android' }, { uuid: deterministicUuid(`trial_started:${state.subscriptionId}`) })
+        } else if (!wasLive && state.status === 'active') {
+            await captureServer(owner.email, 'subscription_started', props, { uuid: deterministicUuid(`subscription_started:${state.subscriptionId}:${state.periodEnd}`) })
+        } else if (previousStatus === 'trialing' && state.status === 'active') {
+            await captureServer(owner.email, 'trial_ended', { ...props, ...(await trialCoworkerCounts(workspaceId)) }, { uuid: deterministicUuid(`trial_ended:${state.subscriptionId}`) })
+        }
+
+        // The first paid period after the free days. A plan bought without them reported
+        // `subscription_started` above instead.
+        if (state.paid && !wasPaid && previousStatus === 'trialing') {
+            await captureServer(owner.email, 'trial_converted', props, { uuid: deterministicUuid(`trial_converted:${state.subscriptionId}`) })
+        }
+
+        if (wasLive && state.status === 'canceled') {
+            await captureServer(owner.email, 'subscription_cancelled', { ...props, cancellation_reason: state.revoked ? 'refunded' : 'expired' }, { uuid: deterministicUuid(`subscription_cancelled:${state.subscriptionId}:${state.periodEnd}`) })
+        }
+    } catch (err) {
+        console.error('[billing analytics] store transition capture failed', err)
     }
 }
 

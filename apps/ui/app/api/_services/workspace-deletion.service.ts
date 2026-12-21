@@ -74,7 +74,7 @@ async function moveEveryoneOut(supabase: Client, workspaceId: number): Promise<v
 type WorkspaceDeletionBlocker = 'organization' | 'member' | 'only' | 'renews' | 'busy'
 export type WorkspaceDeletionStatus = { blocked: WorkspaceDeletionBlocker | null; lifetime: boolean }
 
-const DELETION_COLUMNS = ['id', 'name', 'plan', 'organization_id', 'stripe_customer_id', 'stripe_subscription_id', 'subscription_status'] as const
+const DELETION_COLUMNS = ['id', 'name', 'plan', 'organization_id', 'stripe_customer_id', 'stripe_subscription_id', 'subscription_status', 'billing_provider'] as const
 
 async function readDeletable(supabase: Client, workspaceId: number) {
     const { data, error } = await selectMaybeSingle(supabase, 'workspaces', DELETION_COLUMNS, { id: workspaceId })
@@ -117,7 +117,7 @@ async function blockerOf(ctx: Pick<WorkspaceContext, 'supabase' | 'userId' | 'ro
     if (workspace.organization_id) return 'organization'
     if (!contextPermissions(ctx).has('workspace.settings')) return 'member'
     if ((await anotherWorkspaceOf(supabase, userId, workspace.id)) === null) return 'only'
-    if (await stillCharges({ stripeSubscriptionId: workspace.stripe_subscription_id, subscriptionStatus: workspace.subscription_status })) return 'renews'
+    if (await stillCharges({ stripeSubscriptionId: workspace.stripe_subscription_id, subscriptionStatus: workspace.subscription_status, billingProvider: workspace.billing_provider })) return 'renews'
     if ((await machineBusy(supabase, workspace.id)) || (await coworkerRunning(supabase, workspace.id))) return 'busy'
     return null
 }

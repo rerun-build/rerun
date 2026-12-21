@@ -461,6 +461,7 @@
     "checkoutNotPlan": "此結帳並非購買方案。",
     "trialPlanLocked": "試用方案無法變更。",
     "alreadySubscribed": "您的工作區已有訂閱。請從「帳單」管理。",
+    "storeManaged": "{store, select, apple {此方案透過 App Store 扣款。請在 Apple Account 的訂閱中管理。} other {此方案透過 Google Play 扣款。請在 Google Play 的訂閱中管理。}}",
     "noBillingAccount": "您的工作區還沒有帳務帳戶。",
     "billingAccountClosed": "您的帳務帳戶已關閉。",
     "addCardBeforeTaxId": "請先新增信用卡：號碼會依據其帳單地址進行核對。",

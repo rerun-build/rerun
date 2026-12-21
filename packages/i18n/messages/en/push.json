@@ -24,6 +24,7 @@
     },
     "paymentFailed": {
         "title": "Your {brand} payment didn't go through",
-        "body": "Update your card before {date} to keep your coworkers running. The link is in our email."
+        "body": "Update your card before {date} to keep your coworkers running. The link is in our email.",
+        "storeBody": "{store, select, apple {Update your payment method in the App Store before {date} to keep your coworkers running.} other {Update your payment method in Google Play before {date} to keep your coworkers running.}}"
     }
 }

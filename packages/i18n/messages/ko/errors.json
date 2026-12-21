@@ -461,6 +461,7 @@
     "checkoutNotPlan": "요금제를 판매하는 결제가 아니에요.",
     "trialPlanLocked": "체험 요금제는 바꿀 수 없어요.",
     "alreadySubscribed": "워크스페이스에 이미 구독이 있어요. 결제에서 관리하세요.",
+    "storeManaged": "{store, select, apple {이 요금제는 App Store로 결제돼요. Apple 계정의 구독에서 관리하세요.} other {이 요금제는 Google Play로 결제돼요. Google Play 구독에서 관리하세요.}}",
     "noBillingAccount": "워크스페이스에 아직 결제 계정이 없어요.",
     "billingAccountClosed": "결제 계정이 해지되었어요.",
     "addCardBeforeTaxId": "먼저 카드를 추가하세요. 번호는 카드의 청구지 주소와 대조해 확인해요.",

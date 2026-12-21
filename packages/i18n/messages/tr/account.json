@@ -81,7 +81,11 @@
             "openBilling": "Faturalandırmayı aç"
         },
         "submit": "Hesabı sil",
-        "failed": "Hesabınız silinemedi."
+        "failed": "Hesabınız silinemedi.",
+        "store": {
+            "title": "{store, select, apple {App Store aboneliği} other {Google Play aboneliği}}",
+            "cancel": "{store, select, apple {Yenilenmeye devam ediyor: iPhone ayarlarınızdan iptal edin.} other {Yenilenmeye devam ediyor: Play Store'dan iptal edin.}}"
+        }
     },
     "security": {
         "twoStep": "İki adımlı doğrulama",

@@ -1,6 +1,7 @@
 'use client'
 
 import { track } from '@rerun/analytics/client'
+import type { StoreProvider } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
@@ -16,6 +17,7 @@ import { checkoutRouteFor, trialOffer, type CheckoutRoute, type CheckoutVariant 
 import { CreditCardIcon, FileTextIcon, RefreshCwIcon } from '@/lib/icons'
 import { isSubscriptionEntitled, offersPastInvoices } from '@/ee/lib/billing/entitlement'
 import { isChargedInvoice } from '@/ee/lib/billing/invoice-items'
+import { isStoreBilled } from '@/ee/lib/billing/ownership'
 import { isLifetimePlan } from '@/ee/lib/billing/plans'
 import { AGENT_LIMIT_TRIGGER, useBillingStore, type BillingHighlight } from '@/stores/billing.store'
 import { hasPendingStart, useOnboardingStore } from '@/stores/onboarding.store'
@@ -28,6 +30,7 @@ import { CheckoutDialog } from './CheckoutDialog'
 import { CreditPane, type CreditPurchased } from './CreditPane'
 import { useInvoices } from './invoices'
 import { SuccessPanel } from './parts'
+import { StorePlan } from './StorePlan'
 import { BillingTiles, BillingTilesSkeleton } from './tiles/BillingTiles'
 import { LifetimeTiles } from './tiles/LifetimeTiles'
 import { InvoicesPanel } from './tiles/PaymentPanels'
@@ -37,7 +40,7 @@ import type { View } from './tiles/views'
 // What the page shows, decided when it opens and held while it stays: a payment rewrites the
 // workspace through the webhook, and re-deciding then would swap the success panel for the next
 // screen under the user's eyes.
-type Resolved = { kind: 'loading' } | { kind: 'checkout'; route: CheckoutRoute } | { kind: 'plan' } | { kind: 'lifetime' } | { kind: 'credit'; route: CheckoutRoute } | { kind: 'error' }
+type Resolved = { kind: 'loading' } | { kind: 'checkout'; route: CheckoutRoute } | { kind: 'plan' } | { kind: 'lifetime' } | { kind: 'credit'; route: CheckoutRoute } | { kind: 'store'; provider: StoreProvider } | { kind: 'error' }
 
 // Opened from a button about credit or referrals, the page starts on that page.
 const HIGHLIGHT_VIEW: Partial<Record<BillingHighlight, View>> = { credit_pack: 'credits', referrals: 'referral', machine: 'machine', storage_pack: 'machine' }
@@ -130,6 +133,13 @@ export function BillingPage() {
             track('paywall_viewed', { trigger: trigger ?? 'manual', addon_shown: highlightAddon ?? undefined, variant: 'lifetime' })
             return
         }
+        // Bought in the mobile app, through its store: only the store changes or cancels it, and Stripe,
+        // which holds nothing of it, is not asked. Credit is still sold beside it.
+        if (workspace && isStoreBilled(workspace)) {
+            setResolved({ kind: 'store', provider: workspace.billing_provider as StoreProvider })
+            track('paywall_viewed', { trigger: trigger ?? 'manual', addon_shown: highlightAddon ?? undefined, variant: 'store' })
+            return
+        }
         setResolved({ kind: 'loading' })
         setPastInvoicesOffered(offersPastInvoices(workspace))
         const read = entitled ? await loadState() : null
@@ -200,6 +210,8 @@ export function BillingPage() {
                         useWorkspaceSettingsStore.getState().openAiProviders()
                     }}
                 />
+            ) : resolved.kind === 'store' && workspace ? (
+                <StorePlan provider={resolved.provider} workspace={workspace} onBuyCredit={() => setOverlay('checkout')} />
             ) : resolved.kind === 'error' ? (
                 <EmptyState
                     icon={CreditCardIcon}
@@ -224,7 +236,7 @@ export function BillingPage() {
             ) : (
                 <BillingTilesSkeleton />
             )}
-            {resolved.kind === 'credit' && overlay === 'auto' ? (
+            {(resolved.kind === 'credit' && overlay === 'auto') || (resolved.kind === 'store' && (overlay === 'checkout' || (overlay === 'auto' && highlightAddon === 'credit_pack'))) ? (
                 <Dialog open onOpenChange={next => !next && closeOverlay()}>
                     <CreditPurchaseShell onClose={closeOverlay} />
                 </Dialog>

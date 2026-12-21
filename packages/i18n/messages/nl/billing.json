@@ -1336,6 +1336,14 @@
             "doneTitle": "Je 3 extra dagen zijn toegevoegd",
             "doneSubtitle": "Je proefperiode duurt 3 dagen langer. Open de app om verder te gaan met je coworkers.",
             "subtitleLight": "Je proefperiode van {workspace} krijgt er 3 dagen bij, gratis. Je kaart wordt pas belast als hij eindigt."
+        },
+        "credit": {
+            "title": "Credits kopen",
+            "subtitle": "Kies een bedrag voor {workspace}. Stripe verwerkt de betaling.",
+            "button": "Verder naar betalen",
+            "pack": "{amount} · {credits} credits",
+            "doneTitle": "Je credits zijn toegevoegd",
+            "doneSubtitle": "Open de app om verder te gaan met je coworkers."
         }
     },
     "moreTime": {
@@ -1352,5 +1360,13 @@
         "resumeNow": "Nu hervatten",
         "resumed": "Je workspace komt terug",
         "resumeFailed": "Je workspace kon niet worden hervat"
+    },
+    "store": {
+        "billedBy": "{store, select, apple {Gefactureerd door de App Store} other {Gefactureerd door Google Play}}",
+        "trialing": "Gratis tot {date}",
+        "renews": "Verlengt op {date}",
+        "ending": "Eindigt op {date}",
+        "pastDue": "Betaling geweigerd",
+        "manage": "Beheer het op je telefoon."
     }
 }

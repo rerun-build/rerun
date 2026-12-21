@@ -16,6 +16,7 @@
     },
     "paymentFailed": {
         "title": "Je betaling aan {brand} is niet gelukt",
-        "body": "Werk je kaart bij vóór {date} zodat je coworkers blijven werken. De link staat in onze e-mail."
+        "body": "Werk je kaart bij vóór {date} zodat je coworkers blijven werken. De link staat in onze e-mail.",
+        "storeBody": "{store, select, apple {Werk je betaalmethode vóór {date} bij in de App Store, zodat je coworkers blijven draaien.} other {Werk je betaalmethode vóór {date} bij in Google Play, zodat je coworkers blijven draaien.}}"
     }
 }

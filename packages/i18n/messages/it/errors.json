@@ -461,6 +461,7 @@
     "checkoutNotPlan": "Questo checkout non vende un piano.",
     "trialPlanLocked": "Il piano di prova non può essere cambiato.",
     "alreadySubscribed": "Il tuo workspace ha già un abbonamento. Gestiscilo da Fatturazione.",
+    "storeManaged": "{store, select, apple {Questo piano è fatturato tramite l'App Store. Gestiscilo dagli abbonamenti del tuo Apple Account.} other {Questo piano è fatturato tramite Google Play. Gestiscilo dagli abbonamenti di Google Play.}}",
     "noBillingAccount": "Il tuo workspace non ha ancora un account di fatturazione.",
     "billingAccountClosed": "Il tuo account di fatturazione è stato chiuso.",
     "addCardBeforeTaxId": "Aggiungi prima una carta: il numero viene verificato con il suo indirizzo di fatturazione.",

@@ -16,6 +16,7 @@
     },
     "paymentFailed": {
         "title": "Seu pagamento do {brand} não foi aprovado",
-        "body": "Atualize seu cartão antes de {date} para que seus coworkers continuem funcionando. O link está no nosso e-mail."
+        "body": "Atualize seu cartão antes de {date} para que seus coworkers continuem funcionando. O link está no nosso e-mail.",
+        "storeBody": "{store, select, apple {Atualize sua forma de pagamento na App Store antes de {date} para manter seus coworkers em funcionamento.} other {Atualize sua forma de pagamento no Google Play antes de {date} para manter seus coworkers em funcionamento.}}"
     }
 }

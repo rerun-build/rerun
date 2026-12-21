@@ -9,6 +9,7 @@ import { stripe } from '@/ee/lib/billing/stripe'
 import { AppError } from '@/lib/i18n/action-error'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { isStoreProvider } from '@rerun/contracts'
 import { extendTrial } from './plan-change'
 import { subscriptionHasPaymentMethod } from './subscription'
 
@@ -17,11 +18,14 @@ type WorkspaceUpdate = Database['public']['Tables']['workspaces']['Update']
 export type MoreTimeOffer = { offered: false } | { offered: true; days: number; endsAt: string; tier: MoreTimeTier }
 
 // The offer as this person would see it now. Only the trial's owner is offered it: the days it
-// counts are theirs.
+// counts are theirs. A store's trial is never offered it: its length is the store's.
 export async function readMoreTimeOffer(workspaceId: number, userId: string, now = new Date()): Promise<MoreTimeOffer> {
     const owner = await resolveWorkspaceOwner(workspaceId)
     if (owner?.userId !== userId) return { offered: false }
-    const facts = await loadMoreTimeFacts(createServiceRoleClient(), workspaceId, userId)
+    const supabase = createServiceRoleClient()
+    const { data: billed } = await selectMaybeSingle(supabase, 'workspaces', ['billing_provider'] as const, { id: workspaceId })
+    if (isStoreProvider(billed?.billing_provider)) return { offered: false }
+    const facts = await loadMoreTimeFacts(supabase, workspaceId, userId)
     const tier = facts?.endsAt ? moreTimeTier(facts, now) : null
     if (!facts?.endsAt || !tier) return { offered: false }
     return { offered: true, days: MORE_TIME_DAYS, endsAt: facts.endsAt.toISOString(), tier }

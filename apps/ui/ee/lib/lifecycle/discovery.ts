@@ -12,7 +12,7 @@ import { isMachineEntitled, isPaidSubscription, isSubscriptionEntitled, isTrialL
 import { isLifetimePlan } from '@/ee/lib/billing/plans'
 import { BILLING_ENABLED } from '@rerun/cloud/billing'
 import type { ForemanAnswers } from '@/lib/foreman/phase'
-import { DAY_MS, isAgencySector } from '@rerun/contracts'
+import { DAY_MS, isAgencySector, isStoreProvider } from '@rerun/contracts'
 import { onboardingStep } from '@/lib/onboarding/step'
 import { lastActiveAt, MARKETING_INACTIVE_AFTER_MS } from '@/lib/notifications/marketing-audience'
 import { TRIAL_MAX_DAYS } from '@/lib/onboarding/trial-extension'
@@ -53,6 +53,7 @@ export type WorkspaceRow = {
     boxes_archived_at: string | null
     payment_failed_at: string | null
     organization_id: string | null
+    billing_provider: string | null
     renewal_reminder_at: string | null
     renewal_reminder_user_id: string | null
     trial_more_time_at: string | null
@@ -88,6 +89,7 @@ const WORKSPACE_COLUMNS = [
     'boxes_archived_at',
     'payment_failed_at',
     'organization_id',
+    'billing_provider',
 ] as const
 export type UserRow = { id: string; workspace_id: number; signed_up_at: string | null; email_notification_prefs: unknown }
 export type LifecycleContext = {
@@ -485,6 +487,7 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
             userId: user.id,
             workspaceId: user.workspace_id,
             isFounder: founders.get(user.workspace_id) === user.id,
+            storeBilled: isStoreProvider(workspace?.billing_provider),
             signedUpAt: user.signed_up_at ? new Date(user.signed_up_at) : null,
             // The form of an organization runs outside the app, where no presence is recorded: opening its
             // payment is a sign of life all the same.

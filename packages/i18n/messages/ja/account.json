@@ -81,7 +81,11 @@
             "openBilling": "請求設定を開く"
         },
         "submit": "アカウントを削除",
-        "failed": "アカウントを削除できませんでした。"
+        "failed": "アカウントを削除できませんでした。",
+        "store": {
+            "title": "{store, select, apple {App Storeのサブスクリプション} other {Google Playのサブスクリプション}}",
+            "cancel": "{store, select, apple {自動更新が続きます。iPhoneの設定で解約してください。} other {自動更新が続きます。Playストアで解約してください。}}"
+        }
     },
     "security": {
         "twoStep": "2段階認証",

@@ -1336,6 +1336,14 @@
             "doneTitle": "Seus 3 dias extras foram adicionados",
             "doneSubtitle": "Seu teste dura 3 dias a mais. Abra o app para continuar com seus coworkers.",
             "subtitleLight": "Seu teste de {workspace} ganha mais 3 dias, sem custo. Seu cartão só é cobrado quando ele termina."
+        },
+        "credit": {
+            "title": "Comprar créditos",
+            "subtitle": "Escolha um valor para {workspace}. O Stripe cuida do pagamento.",
+            "button": "Continuar para o pagamento",
+            "pack": "{amount} · {credits} créditos",
+            "doneTitle": "Seus créditos foram adicionados",
+            "doneSubtitle": "Abra o app para continuar com seus coworkers."
         }
     },
     "moreTime": {
@@ -1352,5 +1360,13 @@
         "resumeNow": "Retomar agora",
         "resumed": "Seu workspace está voltando",
         "resumeFailed": "Não foi possível retomar seu workspace"
+    },
+    "store": {
+        "billedBy": "{store, select, apple {Cobrado pela App Store} other {Cobrado pelo Google Play}}",
+        "trialing": "Grátis até {date}",
+        "renews": "Renova em {date}",
+        "ending": "Termina em {date}",
+        "pastDue": "Pagamento recusado",
+        "manage": "Gerencie no seu celular."
     }
 }

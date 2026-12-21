@@ -16,6 +16,7 @@
     },
     "paymentFailed": {
         "title": "Deine Zahlung an {brand} ist nicht durchgegangen",
-        "body": "Aktualisiere deine Karte vor dem {date}, damit deine Coworker weiterlaufen. Der Link steht in unserer E-Mail."
+        "body": "Aktualisiere deine Karte vor dem {date}, damit deine Coworker weiterlaufen. Der Link steht in unserer E-Mail.",
+        "storeBody": "{store, select, apple {Aktualisiere deine Zahlungsmethode im App Store vor dem {date}, damit deine Coworker weiterlaufen.} other {Aktualisiere deine Zahlungsmethode in Google Play vor dem {date}, damit deine Coworker weiterlaufen.}}"
     }
 }

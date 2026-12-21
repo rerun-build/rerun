@@ -1,5 +1,6 @@
 {
     "_context": {
+        "storeManaged": "The workspace pays for its plan through the mobile app's store. Keep \"App Store\", \"Apple Account\" and \"Google Play\" as they are: they are the stores' own names.",
         "conversationNotRenamable": "Refusal to rename General, the conversation every coworker opens on. General is a fixed name.",
         "conversationArchived": "Refusal to send a message in a conversation the person archived: it runs again only once restored from the Archived section of the list.",
         "conversationNotArchivable": "Refusal to archive or delete General, the conversation every coworker opens on.",
@@ -566,6 +567,7 @@
     "checkoutNotPlan": "This checkout does not sell a plan.",
     "trialPlanLocked": "The trial plan cannot be changed.",
     "alreadySubscribed": "Your workspace already has a subscription. Manage it from Billing.",
+    "storeManaged": "{store, select, apple {This plan is billed through the App Store. Manage it from your Apple Account subscriptions.} other {This plan is billed through Google Play. Manage it from your Google Play subscriptions.}}",
     "noBillingAccount": "Your workspace has no billing account yet.",
     "billingAccountClosed": "Your billing account was closed.",
     "addCardBeforeTaxId": "Add a card first: the number is checked against its billing address.",

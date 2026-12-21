@@ -81,7 +81,11 @@
             "openBilling": "打开账单"
         },
         "submit": "删除账号",
-        "failed": "无法删除您的账号。"
+        "failed": "无法删除您的账号。",
+        "store": {
+            "title": "{store, select, apple {App Store 订阅} other {Google Play 订阅}}",
+            "cancel": "{store, select, apple {订阅仍会自动续费：请在 iPhone 的设置中取消。} other {订阅仍会自动续费：请在 Play Store 中取消。}}"
+        }
     },
     "security": {
         "twoStep": "两步验证",

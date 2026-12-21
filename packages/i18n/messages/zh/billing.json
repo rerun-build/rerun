@@ -1336,6 +1336,14 @@
             "doneTitle": "您的 3 天额外试用已添加",
             "doneSubtitle": "您的试用延长了 3 天。打开应用，继续和您的同事一起工作。",
             "subtitleLight": "您的 {workspace} 试用再增加 3 天，免费。试用结束时才会从银行卡扣款。"
+        },
+        "credit": {
+            "title": "购买积分",
+            "subtitle": "为 {workspace} 选择金额。付款由 Stripe 处理。",
+            "button": "继续付款",
+            "pack": "{amount} · {credits} 积分",
+            "doneTitle": "积分已到账",
+            "doneSubtitle": "打开应用，继续与您的同事一起工作。"
         }
     },
     "moreTime": {
@@ -1352,5 +1360,13 @@
         "resumeNow": "立即恢复",
         "resumed": "您的工作区正在恢复",
         "resumeFailed": "无法恢复您的工作区"
+    },
+    "store": {
+        "billedBy": "{store, select, apple {由 App Store 扣费} other {由 Google Play 扣费}}",
+        "trialing": "{date} 前免费",
+        "renews": "{date} 续订",
+        "ending": "{date} 结束",
+        "pastDue": "付款被拒绝",
+        "manage": "请在您的手机上管理。"
     }
 }

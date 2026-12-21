@@ -66,6 +66,7 @@ function snapshot(overrides: Partial<LifecycleSnapshot> = {}): LifecycleSnapshot
         userId: 'user-1',
         workspaceId: 1,
         isFounder: true,
+        storeBilled: false,
         signedUpAt: null,
         lastActiveAt: null,
         trialStartedAt: null,
@@ -132,6 +133,7 @@ const workspace: WorkspaceRow = {
     pause_ends_at: null,
     plan: 'base',
     stripe_price_id: null,
+    billing_provider: 'stripe',
     boxes_archived_at: null,
     onboarding_answers: null,
 }
@@ -403,6 +405,15 @@ describe('deliverLifecycleEmail', () => {
         await deliver(input('trial_ended', { snapshot: { trialEndsAt: new Date(NOW.getTime() - HOUR), trialPaymentFailed: true } }))
 
         expect(emails.sendTrialEndedEmail).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ reason: 'payment_failed', billingUrl: 'https://pay.stripe.test/in_1' }))
+    })
+
+    it('sends a store trial whose renewal was declined to the Billing page, never to an old Stripe invoice', async () => {
+        vi.mocked(stripe.invoices.list).mockResolvedValue({ data: [{ hosted_invoice_url: 'https://pay.stripe.test/in_1' }] } as never)
+
+        await deliver(input('trial_ended', { snapshot: { trialEndsAt: new Date(NOW.getTime() - HOUR), trialPaymentFailed: true, storeBilled: true } }))
+
+        expect(stripe.invoices.list).not.toHaveBeenCalled()
+        expect(emails.sendTrialEndedEmail).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ reason: 'payment_failed', billingUrl: expect.stringMatching(/\/\?billing=1$/) }))
     })
 
     it('gives a declined first charge the day the teardown counts, from the charge and not from the send', async () => {

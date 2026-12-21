@@ -1336,6 +1336,14 @@
             "doneTitle": "Cele 3 zile suplimentare au fost adăugate",
             "doneSubtitle": "Proba dumneavoastră durează cu 3 zile mai mult. Deschideți aplicația ca să continuați cu coworkerii dumneavoastră.",
             "subtitleLight": "Proba pentru {workspace} primește încă 3 zile, fără costuri. Cardul este debitat doar când se încheie."
+        },
+        "credit": {
+            "title": "Cumpărați credite",
+            "subtitle": "Alegeți o sumă pentru {workspace}. Plata este procesată de Stripe.",
+            "button": "Continuați la plată",
+            "pack": "{amount} · {credits} credite",
+            "doneTitle": "Creditele au fost adăugate",
+            "doneSubtitle": "Deschideți aplicația pentru a continua cu coworkerii."
         }
     },
     "moreTime": {
@@ -1352,5 +1360,13 @@
         "resumeNow": "Reluați acum",
         "resumed": "Spațiul dumneavoastră de lucru revine",
         "resumeFailed": "Nu s-a putut relua spațiul dumneavoastră de lucru"
+    },
+    "store": {
+        "billedBy": "{store, select, apple {Facturat de App Store} other {Facturat de Google Play}}",
+        "trialing": "Gratuit până la {date}",
+        "renews": "Se reînnoiește la {date}",
+        "ending": "Se încheie la {date}",
+        "pastDue": "Plată respinsă",
+        "manage": "Gestionați-l de pe telefon."
     }
 }

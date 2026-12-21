@@ -59,6 +59,9 @@ export type LifecycleSnapshot = TrialCalendarFacts & {
     // Whether this account is the workspace's earliest member. What the workspace as a whole is doing,
     // its trial and its team, is told to one person only; the others hear about their agents.
     isFounder: boolean
+    // The plan was sold by the mobile app's store, which reminds of its own trial and renewals and is
+    // where the subscription is changed, cancelled or paid again (STRIPE_ONLY_SEQUENCES).
+    storeBilled: boolean
     signedUpAt: Date | null
     // The latest sign of life, web or mobile (see `lastActiveAt`). Marketing skips the inactive.
     lastActiveAt: Date | null
@@ -225,10 +228,29 @@ function alreadyReminded(snapshot: LifecycleSnapshot): boolean {
     return snapshot.sent.some(sent => sent.recipientId === snapshot.userId && ACTIVATION_SEQUENCES.has(sent.sequenceKey))
 }
 
+// What only a Stripe plan is told, each with a button to the web's billing: the charge a trial is about
+// to turn into, the countdown of a cancellation, the renewal reminder and the pause of the cancel flow,
+// the three more days, the yearly plan and the referral months taken off an invoice. A store plan has
+// none of these on the web. The end of its trial and the expiry of its archive still go out: they say
+// the workspace is being paused, and the teardown counts its grace from the first.
+const STRIPE_ONLY_SEQUENCES = new Set<LifecycleSequenceKey>([
+    'trial_ending_3d',
+    'trial_ending_2h',
+    'subscription_ending_7d',
+    'subscription_ending_3d',
+    'subscription_ending_24h',
+    'renewal_reminder_7d',
+    'pause_resuming_3d',
+    'more_time',
+    'switch_to_yearly',
+    'referral_invite',
+])
+
 // What makes each rung true, and what timestamp it is reacting to. Returning the timestamp rather
 // than testing the window here keeps the delay and the expiry in one place for all of them.
 function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: Date): Rung | null {
     if (ACTIVATION_SEQUENCES.has(key) && alreadyReminded(snapshot)) return null
+    if (snapshot.storeBilled && STRIPE_ONLY_SEQUENCES.has(key)) return null
 
     switch (key) {
         case 'subscription_ending_7d':

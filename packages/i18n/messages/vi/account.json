@@ -81,7 +81,11 @@
             "openBilling": "Mở thanh toán"
         },
         "submit": "Xóa tài khoản",
-        "failed": "Không thể xóa tài khoản của bạn."
+        "failed": "Không thể xóa tài khoản của bạn.",
+        "store": {
+            "title": "{store, select, apple {Gói đăng ký App Store} other {Gói đăng ký Google Play}}",
+            "cancel": "{store, select, apple {Gói vẫn tự động gia hạn: hãy hủy trong phần cài đặt của iPhone.} other {Gói vẫn tự động gia hạn: hãy hủy trong Play Store.}}"
+        }
     },
     "security": {
         "twoStep": "Xác minh hai bước",

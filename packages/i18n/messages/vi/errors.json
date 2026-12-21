@@ -461,6 +461,7 @@
     "checkoutNotPlan": "Phiên thanh toán này không bán gói nào.",
     "trialPlanLocked": "Không thể thay đổi gói dùng thử.",
     "alreadySubscribed": "Workspace của bạn đã có gói đăng ký. Hãy quản lý trong Thanh toán.",
+    "storeManaged": "{store, select, apple {Gói này được thanh toán qua App Store. Hãy quản lý trong phần đăng ký của Apple Account.} other {Gói này được thanh toán qua Google Play. Hãy quản lý trong phần đăng ký của Google Play.}}",
     "noBillingAccount": "Workspace của bạn chưa có tài khoản thanh toán.",
     "billingAccountClosed": "Tài khoản thanh toán của bạn đã bị đóng.",
     "addCardBeforeTaxId": "Hãy thêm thẻ trước: số này được đối chiếu với địa chỉ thanh toán của thẻ.",

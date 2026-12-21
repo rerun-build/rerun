@@ -18,6 +18,7 @@ export function snapshot(overrides: Partial<LifecycleSnapshot> = {}): LifecycleS
         userId: 'user-1',
         workspaceId: 1,
         isFounder: true,
+        storeBilled: false,
         signedUpAt: ago(30 * HOUR),
         lastActiveAt: ago(HOUR),
         trialStartedAt: null,

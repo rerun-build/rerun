@@ -461,6 +461,7 @@
     "checkoutNotPlan": "Ce paiement ne vend pas d'abonnement.",
     "trialPlanLocked": "L'abonnement d'essai ne peut pas être modifié.",
     "alreadySubscribed": "Votre workspace a déjà un abonnement. Gérez-le depuis Facturation.",
+    "storeManaged": "{store, select, apple {Ce plan est facturé par l'App Store. Gérez-le depuis les abonnements de votre compte Apple.} other {Ce plan est facturé par Google Play. Gérez-le depuis vos abonnements Google Play.}}",
     "noBillingAccount": "Votre workspace n'a pas encore de compte de facturation.",
     "billingAccountClosed": "Votre compte de facturation a été fermé.",
     "addCardBeforeTaxId": "Ajoutez d'abord une carte : le numéro est vérifié avec son adresse de facturation.",

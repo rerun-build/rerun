@@ -461,6 +461,7 @@
     "checkoutNotPlan": "عملية الدفع هذه لا تبيع خطة.",
     "trialPlanLocked": "لا يمكن تغيير الخطة التجريبية.",
     "alreadySubscribed": "لدى مساحة العمل اشتراك بالفعل. أدِره من «الفوترة».",
+    "storeManaged": "{store, select, apple {تتم فوترة هذه الخطة عبر App Store. أدِرها من اشتراكات Apple Account.} other {تتم فوترة هذه الخطة عبر Google Play. أدِرها من اشتراكاتك في Google Play.}}",
     "noBillingAccount": "ليس لمساحة العمل حساب فوترة بعد.",
     "billingAccountClosed": "أُغلق حساب الفوترة الخاص بك.",
     "addCardBeforeTaxId": "أضف بطاقة أولًا: يُتحقق من الرقم مقابل عنوان الفوترة الخاص بها.",

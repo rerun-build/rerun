@@ -54,7 +54,7 @@ describe('reportSubscriptionTransition', () => {
         expect(captureServer).toHaveBeenCalledWith(
             'owner@rerun.test',
             'trial_started',
-            expect.objectContaining({ workspace_id: WORKSPACE_ID, user_id: 'user_1', stripe_subscription_id: 'sub_1', stripe_customer_id: 'cus_1', billing_period: 'monthly', trial_type: 'card_required_5d' }),
+            expect.objectContaining({ workspace_id: WORKSPACE_ID, user_id: 'user_1', billing_provider: 'stripe', stripe_subscription_id: 'sub_1', stripe_customer_id: 'cus_1', billing_period: 'monthly', trial_type: 'card_required_5d' }),
             { uuid: deterministicUuid('trial_started:sub_1') },
         )
     })

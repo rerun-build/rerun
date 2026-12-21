@@ -16,6 +16,7 @@
     },
     "paymentFailed": {
         "title": "您的 {brand} 付款未成功",
-        "body": "請在 {date} 前更新您的信用卡，讓您的同事繼續工作。連結在我們的郵件中。"
+        "body": "請在 {date} 前更新您的信用卡，讓您的同事繼續工作。連結在我們的郵件中。",
+        "storeBody": "{store, select, apple {請在 {date} 前更新您在 App Store 的付款方式，以便您的同事繼續執行。} other {請在 {date} 前更新您在 Google Play 的付款方式，以便您的同事繼續執行。}}"
     }
 }

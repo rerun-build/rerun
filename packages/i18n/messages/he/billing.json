@@ -1336,6 +1336,14 @@
             "doneTitle": "3 הימים הנוספים שלך נוספו",
             "doneSubtitle": "הניסיון שלך נמשך 3 ימים יותר. פתח את האפליקציה כדי להמשיך עם העמיתים שלך.",
             "subtitleLight": "הניסיון שלך ב-{workspace} מקבל עוד 3 ימים, בלי חיוב. הכרטיס שלך יחויב רק כשהוא יסתיים."
+        },
+        "credit": {
+            "title": "לקנות קרדיטים",
+            "subtitle": "בחר סכום עבור {workspace}. Stripe מטפלת בתשלום.",
+            "button": "המשך לתשלום",
+            "pack": "{amount} · {credits} קרדיטים",
+            "doneTitle": "הקרדיטים שלך נוספו",
+            "doneSubtitle": "פתח את האפליקציה כדי להמשיך עם העמיתים שלך."
         }
     },
     "moreTime": {
@@ -1352,5 +1360,13 @@
         "resumeNow": "לחדש עכשיו",
         "resumed": "סביבת העבודה שלך חוזרת",
         "resumeFailed": "לא ניתן היה לחדש את סביבת העבודה שלך"
+    },
+    "store": {
+        "billedBy": "{store, select, apple {החיוב דרך App Store} other {החיוב דרך Google Play}}",
+        "trialing": "חינם עד {date}",
+        "renews": "מתחדש ב-{date}",
+        "ending": "מסתיים ב-{date}",
+        "pastDue": "התשלום נדחה",
+        "manage": "נהל אותו בטלפון שלך."
     }
 }

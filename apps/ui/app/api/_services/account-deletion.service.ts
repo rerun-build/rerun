@@ -12,6 +12,7 @@ import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
 import { auditLabelOfRole, isLastAdmin, resolveMemberIdentities, setMemberRole } from '@/app/api/_services/members.service'
 import { recordAudit } from '@/app/api/_services/audit.service'
 import { selectAll } from '@/supabase/supabase-helpers'
+import { isStoreBilled } from '@rerun/cloud/billing'
 
 type Client = SupabaseClient<Database>
 type AgentUpdate = Database['public']['Tables']['agents']['Update']
@@ -22,10 +23,10 @@ type NewsletterRecipientUpdate = Database['public']['Tables']['newsletter_recipi
 export const ACCOUNT_DELETED_REASON = 'account_deleted'
 
 const USER_AVATARS_BUCKET = 'user-avatars'
-const WORKSPACE_COLUMNS = ['id', 'name', 'stripe_customer_id', 'stripe_subscription_id', 'subscription_status', 'organization_id'] as const
+const WORKSPACE_COLUMNS = ['id', 'name', 'stripe_customer_id', 'stripe_subscription_id', 'subscription_status', 'billing_provider', 'organization_id'] as const
 const LIVE_SUBSCRIPTION_STATUSES = new Set(['active', 'trialing'])
 
-type OwnWorkspace = { id: number; name: string; stripeCustomerId: string | null; stripeSubscriptionId: string | null; subscriptionStatus: string | null; shared: boolean }
+type OwnWorkspace = { id: number; name: string; stripeCustomerId: string | null; stripeSubscriptionId: string | null; subscriptionStatus: string | null; billingProvider: string | null; shared: boolean }
 
 async function workspacesOf(admin: Client, userId: string): Promise<OwnWorkspace[]> {
     const { data: memberships, error } = await selectAll(admin, 'workspace_members', ['workspace_id'] as const, { user_id: userId, organization_staff: false })
@@ -43,13 +44,17 @@ async function workspacesOf(admin: Client, userId: string): Promise<OwnWorkspace
         stripeCustomerId: workspace.stripe_customer_id,
         stripeSubscriptionId: workspace.stripe_subscription_id,
         subscriptionStatus: workspace.subscription_status,
+        billingProvider: workspace.billing_provider,
         // An organization's workspace is the organization's: its last person leaves it as it stands.
         shared: workspace.organization_id != null || members.some(member => member.workspace_id === workspace.id && member.user_id !== userId),
     }))
 }
 
-// A subscription that has to be cancelled through the billing flow before its workspace can go.
-export async function stillCharges(workspace: { stripeSubscriptionId: string | null; subscriptionStatus: string | null }): Promise<boolean> {
+// A subscription that has to be cancelled through the billing flow before its workspace can go. A
+// store's never holds it back: only its subscriber cancels it, in the store, and the stores require
+// that an account can be deleted all the same. The screen says where to cancel it.
+export async function stillCharges(workspace: { stripeSubscriptionId: string | null; subscriptionStatus: string | null; billingProvider: string | null }): Promise<boolean> {
+    if (isStoreBilled({ billing_provider: workspace.billingProvider, subscription_status: workspace.subscriptionStatus })) return false
     if (!workspace.stripeSubscriptionId || !LIVE_SUBSCRIPTION_STATUSES.has(workspace.subscriptionStatus ?? '')) return false
     return subscriptionStillCharges(workspace.stripeSubscriptionId)
 }

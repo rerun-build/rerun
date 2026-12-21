@@ -20,7 +20,7 @@ import { resolveEngineWaitlist } from '@/app/api/_services/waitlist.service'
 import type Stripe from 'stripe'
 import { ensureCustomerEmail, ensureStripeCustomer, ensureStripeCustomerFor } from './customer'
 import { assertValidSelection, type FullPlanSelection, fullSelection, planLineItems, type PlanSelection } from './selection'
-import { requireEditablePlanSubscription } from './subscription'
+import { assertNotStoreBilled, requireEditablePlanSubscription } from './subscription'
 import { adoptCheckoutPaymentMethodAsDefault, applySubscriptionToWorkspace, checkoutPaymentMethodId } from './webhooks'
 
 // Discriminates our setup-mode Checkout sessions in the `checkout.session.completed` webhook, which
@@ -40,8 +40,10 @@ export const ENGINE_WAITLIST_MESSAGE = 'Every machine is taken right now. Your t
 async function basePlanCheckoutParams(): Promise<Omit<Stripe.Checkout.SessionCreateParams, 'line_items'>> {
     // The webhook writes the base plan over the workspace, so cancelling Pro later would take the
     // lifetime access away with it.
-    const { data: current } = await selectSingle(createServiceRoleClient(), 'workspaces', ['plan'] as const, { id: await requireWorkspaceId() })
+    const { data: current } = await selectSingle(createServiceRoleClient(), 'workspaces', ['plan', 'billing_provider', 'subscription_status'] as const, { id: await requireWorkspaceId() })
     if (isLifetimePlan(current)) throw new AppError('lifetimePlan')
+    // Before a Stripe customer is made for it.
+    assertNotStoreBilled(current)
 
     const { workspaceId, customerId } = await ensureStripeCustomer()
     const params = await planCheckoutParamsFor(workspaceId, customerId, await affiliateReferralMetadata())
@@ -52,6 +54,10 @@ async function basePlanCheckoutParams(): Promise<Omit<Stripe.Checkout.SessionCre
 // The same params for a workspace named by something other than the browser's session: the signed
 // link of an email (`/go`), which has no affiliate cookie to read.
 export async function planCheckoutParamsFor(workspaceId: number, customerId: string, referral: Record<string, string>): Promise<Omit<Stripe.Checkout.SessionCreateParams, 'line_items'>> {
+    const supabase = createServiceRoleClient()
+    const { data: workspace } = await selectSingle(supabase, 'workspaces', ['trial_ends_at', 'subscription_status', 'attribution', 'billing_provider'] as const, { id: workspaceId })
+    // One payer for the plan: a store subscription in force is never sold a Stripe one on top.
+    assertNotStoreBilled(workspace)
     if (await resolveEngineWaitlist(workspaceId)) throw new AppError('engineWaitlist')
     await refuseSecondPlanSubscription(workspaceId, customerId)
 
@@ -61,8 +67,6 @@ export async function planCheckoutParamsFor(workspaceId: number, customerId: str
     // A workspace already entitled without Stripe behind it (a retired invitation code) is
     // the other way in here, and it must be billed from day one: a redeemed code left `trial_ends_at`
     // null, so without this check it would be handed a trial on top of the plan it already has.
-    const supabase = createServiceRoleClient()
-    const { data: workspace } = await selectSingle(supabase, 'workspaces', ['trial_ends_at', 'subscription_status', 'attribution'] as const, { id: workspaceId })
     const trialEligible = !workspace?.trial_ends_at && !isSubscriptionEntitled(workspace?.subscription_status)
 
     const params: Omit<Stripe.Checkout.SessionCreateParams, 'line_items'> = {
