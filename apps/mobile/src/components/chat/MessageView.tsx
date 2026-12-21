@@ -1,4 +1,4 @@
-import { chatCardOf, connectCardOf, eventCardOf, FOREMAN_AGENT_ID, hitlKindOf, isSubRunLive, pairSubRuns, parseForkedFrom, parseHitlReply, parseCallEnd, parseInstallMessage, parseJobEnd, parseScheduledRun, parseTriggerPayload, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, isToolPart, readCompactionData, messageText, skillProposalIdOf, SUB_RUN_TOOL_NAMES, toolActivityOf, toolLabelOf, toolNameOf, type CallEnd, type ConversationMessageMetadata, type ForkedFrom, type JobEnd, type MessageFeedbackRating, type PaidTurnSources, type PublishCard, type TriggerPayload } from '@rerun/contracts'
+import { chatCardOf, connectCardOf, eventCardOf, FOREMAN_AGENT_ID, hitlKindOf, isSubRunLive, pairSubRuns, parseForkedFrom, parseHitlReply, parseCallEnd, parseInstallMessage, parseJobEnd, parseMeetingWake, parseScheduledRun, parseTriggerPayload, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, isToolPart, readCompactionData, messageText, skillProposalIdOf, startedMeetingOf, meetingNeedsMachineOf, SUB_RUN_TOOL_NAMES, toolActivityOf, toolLabelOf, toolNameOf, type CallEnd, type ConversationMessageMetadata, type ForkedFrom, type JobEnd, type MessageFeedbackRating, type PaidTurnSources, type PublishCard, type TriggerPayload } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { memo } from 'react'
 import { View } from 'react-native'
@@ -17,6 +17,7 @@ import { PublishedCardView } from './cards/PublishedCardView'
 import { SkillProposalRow } from './cards/SkillProposalRow'
 import { Sources, type Source } from './cards/Sources'
 import { FileCardView } from './cards/FileCardView'
+import { MeetingCardView, MeetingNeedsMachineView } from './cards/MeetingCardView'
 import { TableCardView } from './cards/TableCardView'
 import { ApprovalReceipt, CancelledReceipt, McpReceipt, QuestionReceipt, SecretReceipt, ServiceReceipt, SpendReceipt, TakeoverReceipt, FeatureRequestReceipt, ComputerLinkedReceipt } from './hitl/Receipts'
 import { attachmentsOf, quoteOf, userTextOf, voiceOf } from './message-text'
@@ -156,6 +157,8 @@ function MessageViewContent({ message, isLastAssistant, running, settled = false
         if (origin?.kind === 'jobEnd') return <JobEndDivider end={origin.end} owner={fileOwner} />
         if (origin?.kind === 'callEnd') return <CallEndDivider end={origin.end} owner={fileOwner} />
         if (origin?.kind === 'forkedFrom') return <ForkedFromDivider from={origin.from} onOpen={onOpenThread} />
+        // A video call woke the coworker: its card already tells the call.
+        if (parseMeetingWake(messageText(message))) return null
         const text = userTextOf(message)
         const reply = parseHitlReply(text)
         if (reply?.kind === 'question') return <QuestionReceipt answers={reply.answers} />
@@ -255,6 +258,16 @@ function MessageViewContent({ message, isLastAssistant, running, settled = false
             const proposalId = skillProposalIdOf(part.output)
             const proposal = proposalId && !skillProposals?.pinnedIds.has(proposalId) ? skillProposals?.proposals.get(proposalId) : undefined
             if (proposal && skillProposals) addBlock({ key: `k${index}`, node: <SkillProposalRow proposal={proposal} pending={skillProposals.pendingId === proposal.id} onDecide={skillProposals.decide} /> }, index)
+            return
+        }
+        const meeting = startedMeetingOf(part)
+        if (meeting) {
+            addBlock({ key: `m${index}`, node: <MeetingCardView started={meeting} /> }, index)
+            return
+        }
+        const needsMachine = meetingNeedsMachineOf(part)
+        if (needsMachine) {
+            addBlock({ key: `m${index}`, node: <MeetingNeedsMachineView requiredSize={needsMachine.requiredSize} /> }, index)
             return
         }
         const event = eventCardOf(part)
