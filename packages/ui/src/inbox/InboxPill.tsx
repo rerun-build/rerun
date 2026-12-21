@@ -15,18 +15,22 @@ const PILL_STACK_SIZE = 3
 
 const doneCountOf = (items: InboxEntry[]) => items.reduce((sum, item) => sum + (item.status === 'done' ? (item.count ?? 1) : 0), 0)
 
-function pillSummary(items: InboxEntry[], t: KitTranslator): string {
-    const needs = items.filter(item => item.status !== 'done').length
+// `recapCount`: the Chief of Staff's card pinned on top, which waits to be read as a row does.
+const needsOf = (items: InboxEntry[], recapCount: number) => items.filter(item => item.status !== 'done').length + recapCount
+
+function pillSummary(items: InboxEntry[], recapCount: number, t: KitTranslator): string {
+    const needs = needsOf(items, recapCount)
     const done = doneCountOf(items)
     return [needs > 0 && t('inbox.needsYouCount', { count: needs }), done > 0 && t('inbox.doneCount', { count: done })].filter(Boolean).join(' · ')
 }
 
-export const pillLabel = (items: InboxEntry[], t: KitTranslator) => (items.length > 0 ? t('inbox.pillLabel', { summary: pillSummary(items, t) }) : t('inbox.pillLabelEmpty'))
+export const pillLabel = (items: InboxEntry[], recapCount: number, t: KitTranslator) => (items.length + recapCount > 0 ? t('inbox.pillLabel', { summary: pillSummary(items, recapCount, t) }) : t('inbox.pillLabelEmpty'))
 
 /** The inbox folded in the board's corner. It stays in place, invisible, while the card it grew into is up. */
 export function InboxPill({
     ref,
     items,
+    recapCount,
     open,
     cardId,
     hidden,
@@ -36,6 +40,7 @@ export function InboxPill({
 }: {
     ref: Ref<HTMLButtonElement>
     items: InboxEntry[]
+    recapCount: number
     open: boolean
     cardId: string
     hidden: boolean
@@ -45,7 +50,7 @@ export function InboxPill({
 }) {
     const t = useKitTranslations()
     return (
-        <ChromePill ref={ref} start="icon" end="icon" aria-expanded={open} aria-controls={cardId} aria-label={pillLabel(items, t)} onClick={onClick} className={cn(hidden && 'invisible')}>
+        <ChromePill ref={ref} start="icon" end="icon" aria-expanded={open} aria-controls={cardId} aria-label={pillLabel(items, recapCount, t)} onClick={onClick} className={cn(hidden && 'invisible')}>
             {pulse > 0 && !reducedMotion && (
                 <motion.span
                     key={pulse}
@@ -56,21 +61,21 @@ export function InboxPill({
                     className="pointer-events-none absolute inset-0 rounded-full border border-brand"
                 />
             )}
-            <InboxPillContent items={items} compact />
+            <InboxPillContent items={items} recapCount={recapCount} compact />
         </ChromePill>
     )
 }
 
 // `compact` keeps only the bell on a phone, or on a board narrower than 56rem (the `board` container,
 // shrunk by the chat column on a wide window): the full summary would crowd the bottom bar.
-export function InboxPillContent({ items, compact = false }: { items: InboxEntry[]; compact?: boolean }) {
+export function InboxPillContent({ items, recapCount, compact = false }: { items: InboxEntry[]; recapCount: number; compact?: boolean }) {
     const t = useKitTranslations()
     const stack = [...new Set(items.map(item => item.agentId).filter(Boolean))].slice(0, PILL_STACK_SIZE)
     return (
         <span className="relative flex min-w-0 items-center gap-2 text-sm font-medium whitespace-nowrap text-foreground">
             <span className="relative flex">
                 <BellIcon className="size-4" />
-                {items.length > 0 && <span aria-hidden className="absolute -top-0.5 -end-0.5 size-2 rounded-full bg-destructive ring-2 ring-card" />}
+                {items.length + recapCount > 0 && <span aria-hidden className="absolute -top-0.5 -end-0.5 size-2 rounded-full bg-destructive ring-2 ring-card" />}
             </span>
             <span className={cn('flex min-w-0 items-center gap-2', compact && 'pe-1 max-sm:hidden @max-4xl/board:hidden')}>
                 {stack.length > 0 && (
@@ -81,8 +86,8 @@ export function InboxPillContent({ items, compact = false }: { items: InboxEntry
                         ))}
                     </span>
                 )}
-                {items.length > 0 ? (
-                    <PillCounts items={items} />
+                {items.length + recapCount > 0 ? (
+                    <PillCounts items={items} recapCount={recapCount} />
                 ) : (
                     <span className="text-muted-foreground">{t('inbox.noUpdates')}</span>
                 )}
@@ -91,10 +96,10 @@ export function InboxPillContent({ items, compact = false }: { items: InboxEntry
     )
 }
 
-function PillCounts({ items }: { items: InboxEntry[] }) {
+function PillCounts({ items, recapCount }: { items: InboxEntry[]; recapCount: number }) {
     const t = useKitTranslations()
     const bold = (chunks: ReactNode) => <span className="font-semibold tabular-nums">{chunks}</span>
-    const needs = items.filter(item => item.status !== 'done').length
+    const needs = needsOf(items, recapCount)
     const done = doneCountOf(items)
     return (
         <span className="flex items-center gap-1.5">

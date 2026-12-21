@@ -17,6 +17,7 @@ type InboxCornerCardProps = AnnouncementProps & {
     pillRef: RefObject<HTMLButtonElement | null>
     cardId: string
     items: InboxEntry[]
+    recapCount: number
     open: boolean
     cardOpen: boolean
     cardMounted: boolean
@@ -46,6 +47,7 @@ export function InboxCornerCard({
     pillRef,
     cardId,
     items,
+    recapCount,
     open,
     cardOpen,
     cardMounted,
@@ -96,7 +98,7 @@ export function InboxCornerCard({
                     )}
                 </AnimatePresence>
             </div>
-            <InboxPill ref={pillRef} items={items} open={open} cardId={cardId} hidden={cardOpen || cardMounted} pulse={pulse} reducedMotion={reducedMotion} onClick={onToggle} />
+            <InboxPill ref={pillRef} items={items} recapCount={recapCount} open={open} cardId={cardId} hidden={cardOpen || cardMounted} pulse={pulse} reducedMotion={reducedMotion} onClick={onToggle} />
 
             <AnimatePresence onExitComplete={onFolded}>
                 {cardOpen && (
@@ -125,7 +127,7 @@ export function InboxCornerCard({
 
                                         <div className="@container/inbox-footer flex h-[calc(var(--chrome-size)-2px)] shrink-0 items-center">
                                             <button type="button" aria-label={t('inbox.close')} onClick={onClose} className={cn('flex h-full min-w-0 flex-1 items-center overflow-hidden ps-[11px] transition-colors hover:bg-accent', footerAction ? 'pe-1' : 'pe-[15px]')}>
-                                                <InboxPillContent items={items} />
+                                                <InboxPillContent items={items} recapCount={recapCount} />
                                             </button>
                                             {footerAction && <div className="flex shrink-0 items-center pe-2 ps-1">{footerAction}</div>}
                                         </div>

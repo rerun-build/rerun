@@ -259,6 +259,7 @@ export function InboxSurface<T extends InboxEntry>({
         pillRef,
         cardId,
         items: waiting,
+        recapCount: pinned ? 1 : 0,
         open,
         cardOpen,
         onToggle: togglePill,

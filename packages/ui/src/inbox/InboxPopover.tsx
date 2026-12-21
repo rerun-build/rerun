@@ -16,6 +16,7 @@ type InboxPopoverProps = AnnouncementProps & {
     pillRef: RefObject<HTMLButtonElement | null>
     cardId: string
     items: InboxEntry[]
+    recapCount: number
     open: boolean
     cardOpen: boolean
     keepOpen: boolean
@@ -37,6 +38,7 @@ export function InboxPopover({
     pillRef,
     cardId,
     items,
+    recapCount,
     open,
     cardOpen,
     keepOpen,
@@ -55,7 +57,7 @@ export function InboxPopover({
     onAnnouncementHoldChange,
 }: InboxPopoverProps) {
     const t = useKitTranslations()
-    const needs = items.filter(item => item.status !== 'done').length
+    const needs = items.filter(item => item.status !== 'done').length + recapCount
     const shown = announcement && !cardOpen ? announcement : null
     return (
         <Popover open={cardOpen} onOpenChange={next => !next && onOpenChange(false)}>
@@ -70,7 +72,7 @@ export function InboxPopover({
                         active={cardOpen}
                         onClick={shown && onAnnouncementClick ? onAnnouncementClick : onToggle}
                         onHoldChange={onAnnouncementHoldChange}
-                        buttonProps={{ 'aria-expanded': open, 'aria-controls': cardId, 'aria-label': pillLabel(items, t) }}
+                        buttonProps={{ 'aria-expanded': open, 'aria-controls': cardId, 'aria-label': pillLabel(items, recapCount, t) }}
                     />
                 </div>
             </PopoverAnchor>
@@ -97,7 +99,7 @@ export function InboxPopover({
                                 {footerAction && (
                                     <div className="@container/inbox-footer flex h-[calc(var(--chrome-size)-2px)] shrink-0 items-center border-t border-border">
                                         <button type="button" aria-label={t('inbox.close')} onClick={() => onOpenChange(false)} className="flex h-full min-w-0 flex-1 items-center overflow-hidden ps-[11px] transition-colors hover:bg-accent">
-                                            <InboxPillContent items={items} />
+                                            <InboxPillContent items={items} recapCount={recapCount} />
                                         </button>
                                         <div className="flex shrink-0 items-center pe-2 ps-1">{footerAction}</div>
                                     </div>
