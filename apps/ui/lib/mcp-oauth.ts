@@ -11,6 +11,8 @@
 //   is a parent path on the same origin, authorization / token / registration endpoints on any other
 //   public domain, a protected-resource document named only in the 401, a registration that refuses
 //   the scopes we send (retried without them).
+// - Added: `offline_access` to the scopes a resource lists, when its authorization server offers it and
+//   the refresh grant, so the sign-in comes with a refresh token.
 // - Refused: a server or an endpoint on a private address or a name that does not resolve, a
 //   `resource_metadata` of another origin than the server, a client Rerun registered itself
 //   (PRE_REGISTERED_CLIENTS) used for another MCP origin than its own.
@@ -214,6 +216,15 @@ async function assertSignInHost(mcpUrl: string): Promise<URL> {
     throw new AppError(isIP(url.hostname.replace(/^\[|\]$/g, '')) ? 'signInHostPrivate' : 'signInHostNotFound', { host: url.host })
 }
 
+// A resource lists the scopes of its own API, and `offline_access` is the authorization server's: an
+// OpenID server hands out a refresh token only for it, so without it the token dies within the hour and
+// the entry is signed out (Mini Course Generator, RER-1556).
+function withOfflineAccess(resourceScopes: string[], meta: Record<string, unknown>): string[] {
+    const offered = Array.isArray(meta.scopes_supported) && meta.scopes_supported.includes('offline_access')
+    const refreshes = !Array.isArray(meta.grant_types_supported) || meta.grant_types_supported.includes('refresh_token')
+    return offered && refreshes && !resourceScopes.includes('offline_access') ? [...resourceScopes, 'offline_access'] : resourceScopes
+}
+
 // Protected-resource metadata → authorization-server metadata. Falls back to treating the
 // MCP origin as the authorization server when no protected-resource document is published.
 export async function discoverAuthServer(mcpUrl: string): Promise<DiscoveredMetadata> {
@@ -254,7 +265,7 @@ export async function discoverAuthServer(mcpUrl: string): Promise<DiscoveredMeta
         authorizationEndpoint: await publicEndpoint(meta, 'authorization_endpoint'),
         tokenEndpoint: await publicEndpoint(meta, 'token_endpoint'),
         registrationEndpoint: typeof meta.registration_endpoint === 'string' ? await publicEndpoint(meta, 'registration_endpoint') : undefined,
-        scopesSupported: resourceScopes ?? (Array.isArray(meta.scopes_supported) ? (meta.scopes_supported as string[]) : undefined),
+        scopesSupported: resourceScopes ? withOfflineAccess(resourceScopes, meta) : Array.isArray(meta.scopes_supported) ? (meta.scopes_supported as string[]) : undefined,
         clientIdMetadataDocumentSupported: meta.client_id_metadata_document_supported === true,
         ...(advertisedResource ? { resource: advertisedResource } : {}),
     }

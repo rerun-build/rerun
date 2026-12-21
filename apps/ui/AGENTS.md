@@ -96,6 +96,8 @@ spec MCP comme le SDK la lit, avec quelques écarts tolérés.
 - Toléré : le slash final du `resource`, un `resource` parent sur la même origine, des endpoints
   d'autorisation, de jeton ou d'enregistrement sur un autre domaine public, la metadata nommée par le 401,
   des scopes refusés à l'enregistrement (on réessaie sans).
+- Ajouté : `offline_access` aux scopes listés par la ressource, quand son serveur d'autorisation l'offre
+  avec le grant de rafraîchissement, pour que la connexion reçoive un jeton de rafraîchissement.
 - Refusé : un serveur ou un endpoint sur une adresse privée ou un nom qui ne résout pas, un
   `resource_metadata` d'une autre origine que le serveur, un client pré-enregistré par Rerun utilisé hors
   de son origine MCP.
