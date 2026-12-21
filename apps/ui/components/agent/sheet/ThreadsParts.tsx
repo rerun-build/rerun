@@ -35,6 +35,8 @@ export type ThreadsBodyProps = {
     // Above the chats, out of a search: the Chief of Staff's General, which has no tab of its own.
     pinned?: ReactNode
     labels?: ThreadsLabels
+    // On top of the threads, above the pinned General: what the selection offers while threads are ticked.
+    listTop?: ReactNode
 }
 
 export type ThreadsLabels = { title: string; create: string }

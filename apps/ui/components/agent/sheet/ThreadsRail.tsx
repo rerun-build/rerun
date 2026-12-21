@@ -105,6 +105,7 @@ export function ThreadsRail(props: ThreadsBodyProps) {
                     {shown === 'needs' && needsCount > 0 && <div className="flex shrink-0 justify-end px-3 pt-1.5">{markAllRead}</div>}
                     <ScrollFade scrollRef={scrollRef} className="max-h-[420px] min-h-0 flex-1 px-2 pb-2 sm:max-h-none">
                         <div className="space-y-0.5">
+                            {shown !== 'needs' && props.listTop}
                             {shown === 'needs' && (needsCount > 0 ? needs : <EmptyLine>{t('emptyNeeds')}</EmptyLine>)}
                             {shown === 'chats' && pinned}
                             {shown !== 'needs' && listed === null && skeleton}

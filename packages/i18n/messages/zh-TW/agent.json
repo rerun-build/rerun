@@ -62,6 +62,8 @@
             "archived": "對話已封存",
             "restored": "對話已還原",
             "deleted": "對話已刪除",
+            "archivedMany": "{count, plural, other {已封存#個對話}}",
+            "deletedMany": "{count, plural, other {已刪除#個對話}}",
             "undo": "復原",
             "dismiss": "關閉"
         },
@@ -69,6 +71,31 @@
             "title": "刪除此對話？",
             "description": "其中的訊息將永久刪除。若要保留，請改為封存。",
             "confirm": "刪除"
+        },
+        "selection": {
+            "selectFor": "選取{title}",
+            "all": "全選",
+            "count": "{count, plural, =0 {未選取} other {已選取#項}}",
+            "countRich": "{count, plural, other {已選取<n>#</n>項}}",
+            "clear": "取消選取",
+            "archive": "封存",
+            "delete": "刪除",
+            "olderThan": {
+                "7": "早於1週",
+                "30": "早於1個月",
+                "90": "早於3個月",
+                "trigger": "選取更早的"
+            },
+            "periods": {
+                "7": "1週",
+                "30": "1個月",
+                "90": "3個月"
+            },
+            "deleteConfirm": {
+                "title": "{count, plural, other {刪除#個對話？}}",
+                "description": "訊息將永久刪除。若要保留，請改為封存。",
+                "confirm": "刪除"
+            }
         }
     },
     "agentComputerThumbnail": {

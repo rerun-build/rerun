@@ -233,6 +233,15 @@ The toast at the bottom of the list offers **Undo** for 6 seconds. Archived conv
 
 **Delete** in the **…** menu removes a conversation for good, after you confirm: its messages, the inputs and results of its tool calls and its cards go, and it cannot be brought back. The tokens its runs used still count in [Usage](/usage). A machine that has not updated yet can archive but not delete; update it from the workspace settings. **General** is never deleted: reset it instead.
 
+### Archive or delete several at once
+
+Every row of **Conversations** starts with a box. Tick one and the list switches to selection: clicking a row ticks it instead of opening it, and <kbd>Shift</kbd>-click ticks every row from the last one you ticked. At the top of the list:
+
+- the first box ticks every conversation the list shows, or clears them;
+- **Select older than** ticks the finished conversations (nothing running, nothing waiting on you) with no new message for **1 week**, **1 month** or **3 months**, each with how many it takes. It counts every conversation of the line you are on (**Chats**, **From coworkers**, or a scheduled task), including the ones the list has not loaded yet.
+
+A bar at the bottom says how many are selected, with **Archive** and **Delete**. **Archive** archives them all at once, closes their tabs and offers **Undo**. **Delete** asks first with how many go. **General**, the rows of **Needs you** and the archived ones have no box. Changing line or searching clears the selection. The [iPhone and Android app](/iphone-app) archives and deletes one conversation at a time.
+
 ### How full a conversation is
 
 The context gauge of the message box shows how much of the model's context window the conversation fills, in every chat, the Chief of Staff's included. It stays grey, turns orange from 75% and red from 85%. Hover it (tap it in the [mobile app](/iphone-app)) to read what the last call of the model read and wrote, **Total** (the tokens the context holds out of how many it can hold) and **This conversation**: the tokens every turn of the conversation has used so far. Once the context reaches 75% of the window, and never later than 150k tokens (200k on a Claude, ChatGPT, Google AI or Kimi plan), the coworker summarizes its oldest messages to make room. The gauge then goes down again; **This conversation** keeps counting. A conversation with 200 runs or more (each message, routine run or retry starts one) does not show **This conversation**. The gauge and **This conversation** do not show when Rerun does not know the size of the model's context window, for a model typed by hand or a custom endpoint, nor on a run of Claude Code or Codex that a machine finished before it could tell how full the context was.
@@ -247,7 +256,7 @@ When a coworker's **General** grows too long, start it over: right-click the **G
 
 The [Chief of Staff](/chief-of-staff#reset-general) has the same action on your own General.
 
-The [Chief of Staff](/chief-of-staff) has the same controls in its **Conversations** list, and the [iPhone and Android app](/iphone-app) on a long press of a conversation in its **Conversations** panel. A coworker can archive its own finished conversations (tests, setups, skill installs) with its `rerun_hub_archive_thread` tool, never the one it works in nor one still running, and never the run of a scheduled task or a trigger unless you asked for exactly that. Through the API, see [`archive_conversation`](/api/tools/conversations#archive_conversation).
+The [Chief of Staff](/chief-of-staff) has the same controls in its **Conversations** list, and the [iPhone and Android app](/iphone-app) on a long press of a conversation in its **Conversations** panel. A coworker can archive its own finished conversations (tests, setups, skill installs) with its `rerun_hub_archive_thread` tool, never the one it works in nor one still running, and never the run of a scheduled task or a trigger unless you asked for exactly that. Through the API, see [`archive_conversation`](/api/tools/conversations#archive_conversation), or [`archive_conversations`](/api/tools/conversations#archive_conversations) for several at once.
 
 ## Routine
 

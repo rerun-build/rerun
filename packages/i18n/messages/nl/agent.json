@@ -62,6 +62,8 @@
             "archived": "Gesprek gearchiveerd",
             "restored": "Gesprek hersteld",
             "deleted": "Gesprek verwijderd",
+            "archivedMany": "{count, plural, one {# gesprek gearchiveerd} other {# gesprekken gearchiveerd}}",
+            "deletedMany": "{count, plural, one {# gesprek verwijderd} other {# gesprekken verwijderd}}",
             "undo": "Ongedaan maken",
             "dismiss": "Sluiten"
         },
@@ -69,6 +71,31 @@
             "title": "Dit gesprek verwijderen?",
             "description": "De berichten zijn dan voorgoed weg. Archiveer hem liever om ze te bewaren.",
             "confirm": "Verwijderen"
+        },
+        "selection": {
+            "selectFor": "{title} selecteren",
+            "all": "Alles selecteren",
+            "count": "{count, plural, =0 {Niets geselecteerd} one {# geselecteerd} other {# geselecteerd}}",
+            "countRich": "{count, plural, one {<n>#</n> geselecteerd} other {<n>#</n> geselecteerd}}",
+            "clear": "Selectie wissen",
+            "archive": "Archiveren",
+            "delete": "Verwijderen",
+            "olderThan": {
+                "7": "Ouder dan 1 week",
+                "30": "Ouder dan 1 maand",
+                "90": "Ouder dan 3 maanden",
+                "trigger": "Oudere selecteren"
+            },
+            "periods": {
+                "7": "1 week",
+                "30": "1 maand",
+                "90": "3 maanden"
+            },
+            "deleteConfirm": {
+                "title": "{count, plural, one {# gesprek} other {# gesprekken}} verwijderen?",
+                "description": "De berichten zijn definitief weg. Archiveer ze om ze te bewaren.",
+                "confirm": "Verwijderen"
+            }
         }
     },
     "agentComputerThumbnail": {

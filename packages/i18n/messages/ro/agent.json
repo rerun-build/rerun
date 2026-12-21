@@ -62,6 +62,8 @@
             "archived": "Conversație arhivată",
             "restored": "Conversație restaurată",
             "deleted": "Conversație ștearsă",
+            "archivedMany": "{count, plural, one {# conversație arhivată} few {# conversații arhivate} other {# de conversații arhivate}}",
+            "deletedMany": "{count, plural, one {# conversație ștearsă} few {# conversații șterse} other {# de conversații șterse}}",
             "undo": "Anulați",
             "dismiss": "Închideți"
         },
@@ -69,6 +71,31 @@
             "title": "Ștergeți această conversație?",
             "description": "Mesajele ei dispar definitiv. Arhivați-o în schimb pentru a le păstra.",
             "confirm": "Ștergeți"
+        },
+        "selection": {
+            "selectFor": "Selectați {title}",
+            "all": "Selectați tot",
+            "count": "{count, plural, =0 {Nimic selectat} one {# selectată} few {# selectate} other {# de selectate}}",
+            "countRich": "{count, plural, one {<n>#</n> selectată} few {<n>#</n> selectate} other {<n>#</n> de selectate}}",
+            "clear": "Ștergeți selecția",
+            "archive": "Arhivați",
+            "delete": "Ștergeți",
+            "olderThan": {
+                "7": "Mai vechi de 1 săptămână",
+                "30": "Mai vechi de 1 lună",
+                "90": "Mai vechi de 3 luni",
+                "trigger": "Selectați mai vechi de"
+            },
+            "periods": {
+                "7": "1 săptămână",
+                "30": "1 lună",
+                "90": "3 luni"
+            },
+            "deleteConfirm": {
+                "title": "Ștergeți {count, plural, one {# conversație} few {# conversații} other {# de conversații}}?",
+                "description": "Mesajele vor fi pierdute definitiv. Arhivați-le pentru a le păstra.",
+                "confirm": "Ștergeți"
+            }
         }
     },
     "agentComputerThumbnail": {

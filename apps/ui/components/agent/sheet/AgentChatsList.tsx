@@ -7,8 +7,8 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { toast as notify } from 'sonner'
 
-import { adoptEngineSessionAction, listAgentThreadPlacesAction, listArchivedAgentSessionsAction } from '@/app/api/_actions/session.actions'
-import type { SessionHistoryEntry, ThreadPlaces } from '@rerun/contracts'
+import { adoptEngineSessionAction, listAgentThreadPlacesAction, listArchivedAgentSessionsAction, listFinishedThreadsAction } from '@/app/api/_actions/session.actions'
+import { reportBestEffortFailure, type SessionHistoryEntry, type ThreadPlaces } from '@rerun/contracts'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -28,6 +28,7 @@ import { ArchivedThreads, InboxThreadActions, InboxThreadMenu, useThreadArchive,
 import { inPlace, requestOfPlace, type ThreadPlace } from './thread-groups'
 import type { ThreadsLabels } from './ThreadsParts'
 import { ThreadsRail } from './ThreadsRail'
+import { CLEANUP_AGES, finishedOlderThan, RowCheck, SelectionBar, SelectionBarSlot, SelectionPeriods, useThreadSelection, type AgeCounts, type CleanupAge } from './ThreadsSelection'
 import { useThreadPages } from './useThreadPages'
 
 // Where the list opens: on what waits for the person, or on the place that makes sense right now.
@@ -61,7 +62,6 @@ type AgentChatsListProps = {
 export function AgentChatsList({ agentId, agentName, activeSessionId, initialFilter, onSelect, onRename, onThreadGone, onCreateNew, onClose, pinned, labels }: AgentChatsListProps) {
     const t = useTranslations('agent.agentChatsList')
     const tErrors = useTranslations('errors')
-    const locale = useLocale()
     const [adopting, setAdopting] = useState<string | null>(null)
     const attention = useAttentionSessions(agentId)
     const markSessionsHandled = useBoardStore(s => s.markSessionsHandled)
@@ -76,6 +76,8 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
     const pages = useThreadPages(agentId, searched ? { filter: 'all', options: { query: searched } } : requestOfPlace(place), scrollRef)
     const { sentinelRef } = pages
 
+    // Read again after threads the list never loaded were archived or deleted at once.
+    const [readCount, setReadCount] = useState(0)
     const [places, setPlaces] = useState<ThreadPlaces | null>(null)
     useEffect(() => {
         let alive = true
@@ -83,9 +85,9 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
         return () => {
             alive = false
         }
-    }, [agentId])
+    }, [agentId, readCount])
 
-    // The archived ones fold at the bottom of Chats, read once when the list opens.
+    // The archived ones fold at the bottom of Chats, read when the list opens.
     const [archivedPage, setArchivedPage] = useState<{ entries: SessionHistoryEntry[]; total: number }>({ entries: [], total: 0 })
     useEffect(() => {
         let alive = true
@@ -93,11 +95,11 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
         return () => {
             alive = false
         }
-    }, [agentId])
+    }, [agentId, readCount])
 
     const runningIds = useMemo(() => new Set(sessions.filter(s => s.status === 'working').map(s => s.id)), [sessions])
     const adopt = (entry: SessionHistoryEntry) => adoptEngineSessionAction(agentId, entry.engineSessionId, entry.title)
-    const threads = useThreadArchive({ live: pages.entries ?? [], archived: archivedPage.entries, archivedTotal: archivedPage.total, resolveId: adopt, onGone: onThreadGone })
+    const threads = useThreadArchive({ live: pages.entries ?? [], archived: archivedPage.entries, archivedTotal: archivedPage.total, resolveId: adopt, onGone: onThreadGone, onSettled: () => setReadCount(count => count + 1) })
     const searchedIds = useMemo(() => new Set((pages.entries ?? []).map(entry => entry.engineSessionId)), [pages.entries])
     // A thread restored from Archived goes back to its own place, and a search keeps what it found. One
     // waiting on the person stays in its place too: Needs you is a shortcut to it, not where it lives.
@@ -111,6 +113,33 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
         const entry: SessionHistoryEntry = known ?? { id: item.id, agentId, engineSessionId: item.engineSessionId ?? item.id, title: item.title, status: item.status, updatedAt: item.updatedAt ?? new Date().toISOString(), source: 'dashboard', originAgentId: null, originAgentName: null, automationName: null, outcome: null, kind: 'thread', createdAt: item.updatedAt ?? new Date().toISOString(), firstMessage: null, archivedAt: null }
         return threads.actionsFor(entry)
     }
+    const selection = useThreadSelection()
+    const finished = useFinishedThreads(agentId, searched ? null : place, selection.selecting)
+    const finishedNow = (finished ?? []).filter(entry => !threads.isGone(entry.engineSessionId))
+    const ageCounts = Object.fromEntries(CLEANUP_AGES.map(days => [days, finishedOlderThan(finishedNow, days, runningIds).length])) as AgeCounts
+    const order = (listed ?? []).map(entry => entry.engineSessionId)
+    const known = new Map([...finishedNow, ...(listed ?? [])].map(entry => [entry.engineSessionId, entry]))
+    const selectedEntries = () => [...selection.selected].flatMap(key => known.get(key) ?? [])
+    const tick = (entry: SessionHistoryEntry, range: boolean) => {
+        if (!selection.selecting) threads.dismissToast()
+        selection.toggle(entry.engineSessionId, { range, order })
+    }
+    const pickOlderThan = (days: CleanupAge) => selection.pick(finishedOlderThan(finishedNow, days, runningIds).map(entry => entry.engineSessionId), days)
+    const toggleAll = () => (order.length > 0 && order.every(key => selection.selected.has(key)) ? selection.clear() : selection.pick(order))
+    const settleSelected = (act: (entries: SessionHistoryEntry[]) => Promise<void>) => {
+        const entries = selectedEntries()
+        selection.clear()
+        return act(entries)
+    }
+    const choosePlace = (next: ThreadPlace) => {
+        selection.clear()
+        setPlace(next)
+    }
+    const search = (next: string) => {
+        selection.clear()
+        setQuery(next)
+    }
+
     // The server's count, unless the place shown is all loaded: then what the list holds, archives made here included.
     const countOf = (of: ThreadPlace, counted: number | undefined) => (!searched && place === of && pages.complete && listed ? listed.length : (counted ?? null))
 
@@ -154,21 +183,16 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
             onOpen={() => void open(entry)}
             rename={rename}
             actions={threads.actionsFor(entry)}
+            selection={{ selecting: selection.selecting, selected: selection.selected.has(entry.engineSessionId), onToggle: range => tick(entry, range) }}
         />
     )
-    const byDay = (entries: SessionHistoryEntry[]) =>
-        groupByDay(entries, locale).map(({ day, entries: ofDay }) => (
-            <div key={day} className="pb-1">
-                <p className="px-2.5 pb-1 pt-2 text-[11px] font-medium text-muted-foreground">{day}</p>
-                {ofDay.map(rowOf)}
-            </div>
-        ))
+    const byDay = (entries: SessionHistoryEntry[]) => <ThreadDays entries={entries} rowOf={rowOf} />
 
     return (
         <div className="relative flex min-h-0 flex-col">
             <ThreadsRail
                 place={place}
-                onPlaceChange={setPlace}
+                onPlaceChange={choosePlace}
                 needs={inboxItems.map(item => (
                     <InboxThreadActions key={item.id} value={inboxActions}>
                         <InboxRow item={item} onOpen={() => onSelect(item.id, item.title)} onMarkRead={() => markSessionsHandled([item.id])} Menu={InboxThreadMenu} />
@@ -215,16 +239,58 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
                     ))
                 }
                 query={query}
-                onQueryChange={setQuery}
+                onQueryChange={search}
                 scrollRef={scrollRef}
                 onCreateNew={onCreateNew}
                 onClose={onClose}
                 pinned={pinned}
                 labels={labels}
+                listTop={<SelectionPeriods show={selection.selecting} count={selection.selected.size} total={order.length} counts={ageCounts} age={selection.age} onAge={pickOlderThan} onToggleAll={toggleAll} />}
             />
             {threads.dialogs}
+            <SelectionBarSlot show={selection.selecting}>
+                <SelectionBar
+                    count={selection.selected.size}
+                    onArchive={() => void settleSelected(threads.archiveMany)}
+                    onDelete={() => void settleSelected(threads.deleteMany)}
+                    onClear={selection.clear}
+                    deleteLockedReason={threads.deleteLockedReason}
+                />
+            </SelectionBarSlot>
         </div>
     )
+}
+
+// The finished threads of the place shown, however far back, read once threads are ticked: what the periods count and tick.
+function useFinishedThreads(agentId: string, place: ThreadPlace | null, selecting: boolean) {
+    const request = place ? requestOfPlace(place) : null
+    const key = request && selecting ? JSON.stringify([agentId, request]) : null
+    const [read, setRead] = useState<{ key: string; entries: SessionHistoryEntry[] } | null>(null)
+    useEffect(() => {
+        if (!key) return
+        let alive = true
+        const [, { filter, options }] = JSON.parse(key) as [string, NonNullable<ReturnType<typeof requestOfPlace>>]
+        listFinishedThreadsAction(agentId, filter, options, CLEANUP_AGES[0])
+            .then(entries => alive && setRead({ key, entries }))
+            .catch(error => {
+                reportBestEffortFailure(error, 'thread cleanup periods')
+                if (alive) setRead({ key, entries: [] })
+            })
+        return () => {
+            alive = false
+        }
+    }, [agentId, key])
+    return read && read.key === key ? read.entries : null
+}
+
+function ThreadDays({ entries, rowOf }: { entries: SessionHistoryEntry[]; rowOf: (entry: SessionHistoryEntry) => ReactNode }) {
+    const locale = useLocale()
+    return groupByDay(entries, locale).map(({ day, entries: ofDay }) => (
+        <div key={day} className="pb-1">
+            <p className="px-2.5 pb-1 pt-2 text-[11px] font-medium text-muted-foreground">{day}</p>
+            {ofDay.map(rowOf)}
+        </div>
+    ))
 }
 
 // `history` arrives most recent first, so the days come out in order too.
@@ -240,15 +306,20 @@ function groupByDay(entries: SessionHistoryEntry[], locale?: string) {
     return days
 }
 
+// `selecting`: some thread of the list is ticked.
+type RowSelection = { selecting: boolean; selected: boolean; onToggle: (range: boolean) => void }
+
 // `unseen`: a run finished in it that the reader has not opened, one of those its coworker's number counts.
 type ChatRowProps = { entry: SessionHistoryEntry; active: boolean; running: boolean; unseen?: boolean; adopting: boolean; onOpen: () => void }
+// `inset`: the row sits in a surface that already draws its hover and its state, after a box.
+type ChatRowLook = { inset?: boolean }
 
 /**
  * A row of the list with what can be done to it. The row is one button from edge to edge, so its
  * buttons sit beside it, over the time, rather than inside it: Archive in one click, and the menu.
  * Renaming turns the row into a field. An archived row offers Restore and Delete only.
  */
-export function ChatListRow({ rename, actions, ...row }: ChatRowProps & { rename: SessionRename; actions?: ThreadRowActions }) {
+export function ChatListRow({ rename, actions, selection, ...row }: ChatRowProps & { rename: SessionRename; actions?: ThreadRowActions; selection?: RowSelection }) {
     const t = useTranslations('agent.agentChatsList')
     const tRename = useTranslations('agent.sessionRename')
     const { entry, running } = row
@@ -258,9 +329,20 @@ export function ChatListRow({ rename, actions, ...row }: ChatRowProps & { rename
         return <ChatRowRenameField title={entry.title} status={renaming.status} focus={renaming.focus} onSubmit={title => void rename.submit(entry.engineSessionId, title)} onCancel={rename.cancel} />
     }
     const archiveLabel = running ? t('stopAndArchive') : t('archive')
-    return (
+    // Once a thread is ticked, a click on a row ticks it instead of opening it, and its buttons step aside.
+    const body = selection?.selecting ? (
+        <div
+            onClickCapture={event => {
+                event.preventDefault()
+                event.stopPropagation()
+                selection.onToggle(event.shiftKey)
+            }}
+        >
+            <ChatRow {...row} inset />
+        </div>
+    ) : (
         <div className={cn('group/row relative', archived || !actions ? '[@media(hover:none)]:pe-8' : '[@media(hover:none)]:pe-16 [&:focus-within>button>span:last-child]:invisible [&:hover>button>span:last-child]:invisible')}>
-            <ChatRow {...row} />
+            <ChatRow {...row} inset={!!selection} />
             <div className="absolute end-1.5 top-1/2 flex -translate-y-1/2 items-center [@media(hover:none)]:end-0">
                 {actions && !archived && (
                     <TooltipLabeled label={archiveLabel} side="top">
@@ -322,9 +404,17 @@ export function ChatListRow({ rename, actions, ...row }: ChatRowProps & { rename
             </div>
         </div>
     )
+    if (!selection) return body
+    // The box sits inside the row's surface, which carries the hover, the open thread and the tick.
+    return (
+        <div className={cn('flex items-center gap-1 rounded-lg ps-2.5 transition-colors', selection.selected || row.active ? 'bg-muted/60' : 'hover:bg-muted/40')}>
+            <RowCheck checked={selection.selected} title={entry.title} onToggle={selection.onToggle} />
+            <div className="min-w-0 flex-1">{body}</div>
+        </div>
+    )
 }
 
-function ChatRow({ entry, active, running, unseen = false, adopting, onOpen }: ChatRowProps) {
+function ChatRow({ entry, active, running, unseen = false, adopting, onOpen, inset = false }: ChatRowProps & ChatRowLook) {
     const t = useTranslations('agent.agentChatsList')
     const locale = useLocale()
     const SourceIcon = entry.source === 'trigger' ? WebhookIcon : CalendarClock
@@ -336,7 +426,7 @@ function ChatRow({ entry, active, running, unseen = false, adopting, onOpen }: C
             type="button"
             disabled={adopting}
             onClick={onOpen}
-            className={cn('flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start transition-colors disabled:opacity-50', active ? 'bg-muted/60' : 'hover:bg-muted/40')}
+            className={cn('flex w-full items-center gap-2.5 rounded-lg py-2 text-start transition-colors disabled:opacity-50', inset ? 'pe-2.5 ps-1.5' : cn('px-2.5', active ? 'bg-muted/60' : 'hover:bg-muted/40'))}
         >
             <span className="flex min-w-0 flex-1 flex-col">
                 <span className="flex min-w-0 items-center gap-1.5">

@@ -62,6 +62,8 @@
             "archived": "대화를 보관했어요",
             "restored": "대화를 복원했어요",
             "deleted": "대화를 삭제했어요",
+            "archivedMany": "{count, plural, other {대화 #개 보관됨}}",
+            "deletedMany": "{count, plural, other {대화 #개 삭제됨}}",
             "undo": "실행 취소",
             "dismiss": "닫기"
         },
@@ -69,6 +71,31 @@
             "title": "이 대화를 삭제할까요?",
             "description": "메시지가 영구적으로 사라져요. 메시지를 남기려면 대신 보관하세요.",
             "confirm": "삭제"
+        },
+        "selection": {
+            "selectFor": "{title} 선택",
+            "all": "모두 선택",
+            "count": "{count, plural, =0 {선택 없음} other {#개 선택됨}}",
+            "countRich": "{count, plural, other {<n>#</n>개 선택됨}}",
+            "clear": "선택 해제",
+            "archive": "보관",
+            "delete": "삭제",
+            "olderThan": {
+                "7": "1주보다 오래됨",
+                "30": "1개월보다 오래됨",
+                "90": "3개월보다 오래됨",
+                "trigger": "오래된 항목 선택"
+            },
+            "periods": {
+                "7": "1주",
+                "30": "1개월",
+                "90": "3개월"
+            },
+            "deleteConfirm": {
+                "title": "{count, plural, other {대화 #개}} 삭제할까요?",
+                "description": "메시지가 영구적으로 삭제돼요. 남기려면 대신 보관하세요.",
+                "confirm": "삭제"
+            }
         }
     },
     "agentComputerThumbnail": {

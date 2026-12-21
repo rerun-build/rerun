@@ -62,6 +62,8 @@
             "archived": "Conversation archivée",
             "restored": "Conversation restaurée",
             "deleted": "Conversation supprimée",
+            "archivedMany": "{count, plural, one {# conversation archivée} other {# conversations archivées}}",
+            "deletedMany": "{count, plural, one {# conversation supprimée} other {# conversations supprimées}}",
             "undo": "Annuler",
             "dismiss": "Fermer"
         },
@@ -69,6 +71,31 @@
             "title": "Supprimer cette conversation ?",
             "description": "Ses messages disparaissent pour de bon. Archivez-le plutôt pour les garder.",
             "confirm": "Supprimer"
+        },
+        "selection": {
+            "selectFor": "Sélectionner {title}",
+            "all": "Tout sélectionner",
+            "count": "{count, plural, =0 {Aucune sélection} one {# sélectionnée} other {# sélectionnées}}",
+            "countRich": "{count, plural, one {<n>#</n> sélectionnée} other {<n>#</n> sélectionnées}}",
+            "clear": "Effacer la sélection",
+            "archive": "Archiver",
+            "delete": "Supprimer",
+            "olderThan": {
+                "7": "Plus d'une semaine",
+                "30": "Plus d'un mois",
+                "90": "Plus de 3 mois",
+                "trigger": "Plus anciennes que"
+            },
+            "periods": {
+                "7": "1 semaine",
+                "30": "1 mois",
+                "90": "3 mois"
+            },
+            "deleteConfirm": {
+                "title": "Supprimer {count, plural, one {# conversation} other {# conversations}} ?",
+                "description": "Leurs messages seront définitivement perdus. Archivez-les plutôt pour les garder.",
+                "confirm": "Supprimer"
+            }
         }
     },
     "agentComputerThumbnail": {

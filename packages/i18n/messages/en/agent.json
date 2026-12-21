@@ -178,6 +178,8 @@
             "archived": "Conversation archived",
             "restored": "Conversation restored",
             "deleted": "Conversation deleted",
+            "archivedMany": "{count, plural, one {# conversation archived} other {# conversations archived}}",
+            "deletedMany": "{count, plural, one {# conversation deleted} other {# conversations deleted}}",
             "undo": "Undo",
             "dismiss": "Dismiss"
         },
@@ -185,6 +187,31 @@
             "title": "Delete this conversation?",
             "description": "Its messages are gone for good. Archive it instead to keep them.",
             "confirm": "Delete"
+        },
+        "selection": {
+            "selectFor": "Select {title}",
+            "all": "Select all",
+            "count": "{count, plural, =0 {None selected} one {# selected} other {# selected}}",
+            "countRich": "{count, plural, one {<n>#</n> selected} other {<n>#</n> selected}}",
+            "clear": "Clear selection",
+            "archive": "Archive",
+            "delete": "Delete",
+            "olderThan": {
+                "trigger": "Select older than",
+                "7": "Older than 1 week",
+                "30": "Older than 1 month",
+                "90": "Older than 3 months"
+            },
+            "periods": {
+                "7": "1 week",
+                "30": "1 month",
+                "90": "3 months"
+            },
+            "deleteConfirm": {
+                "title": "Delete {count, plural, one {# conversation} other {# conversations}}?",
+                "description": "Their messages are gone for good. Archive them instead to keep them.",
+                "confirm": "Delete"
+            }
         }
     },
     "agentComputerThumbnail": {

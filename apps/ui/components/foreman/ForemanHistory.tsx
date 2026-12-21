@@ -116,7 +116,10 @@ function GeneralRow({ active, general, busy, onOpen, onReset }: GeneralRowProps)
     return (
         <div className="group/row relative [@media(hover:none)]:pe-8">
             <button type="button" onClick={onOpen} className={cn('flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-sm transition-colors', unseen ? 'font-semibold' : 'font-medium', active ? 'bg-muted/60' : 'hover:bg-muted/40')}>
-                <MessagesSquare className="size-3.5 text-brand-text" />
+                {/* In the column of the threads' boxes, so its title lines up with theirs. */}
+                <span className="flex size-4 shrink-0 items-center justify-center">
+                    <MessagesSquare className="size-3.5 text-brand-text" />
+                </span>
                 {tThreads('general')}
                 {unseen && <StatusDot tone="brand" label={tList('notOpened')} />}
             </button>

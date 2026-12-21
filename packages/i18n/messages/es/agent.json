@@ -62,6 +62,8 @@
             "archived": "Conversación archivada",
             "restored": "Conversación restaurada",
             "deleted": "Conversación eliminada",
+            "archivedMany": "{count, plural, one {# conversación archivada} other {# conversaciones archivadas}}",
+            "deletedMany": "{count, plural, one {# conversación eliminada} other {# conversaciones eliminadas}}",
             "undo": "Deshacer",
             "dismiss": "Cerrar"
         },
@@ -69,6 +71,31 @@
             "title": "¿Eliminar esta conversación?",
             "description": "Sus mensajes desaparecen para siempre. Archívalo en su lugar para conservarlos.",
             "confirm": "Eliminar"
+        },
+        "selection": {
+            "selectFor": "Seleccionar {title}",
+            "all": "Seleccionar todo",
+            "count": "{count, plural, =0 {Ninguna seleccionada} one {# seleccionada} other {# seleccionadas}}",
+            "countRich": "{count, plural, one {<n>#</n> seleccionada} other {<n>#</n> seleccionadas}}",
+            "clear": "Quitar selección",
+            "archive": "Archivar",
+            "delete": "Eliminar",
+            "olderThan": {
+                "7": "Anteriores a 1 semana",
+                "30": "Anteriores a 1 mes",
+                "90": "Anteriores a 3 meses",
+                "trigger": "Seleccionar anteriores a"
+            },
+            "periods": {
+                "7": "1 semana",
+                "30": "1 mes",
+                "90": "3 meses"
+            },
+            "deleteConfirm": {
+                "title": "¿Eliminar {count, plural, one {# conversación} other {# conversaciones}}?",
+                "description": "Sus mensajes se perderán para siempre. Archívalas para conservarlas.",
+                "confirm": "Eliminar"
+            }
         }
     },
     "agentComputerThumbnail": {

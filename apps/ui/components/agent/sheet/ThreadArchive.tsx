@@ -6,8 +6,18 @@ import { useTranslations } from 'next-intl'
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { toast as notify } from 'sonner'
 
-import { archiveConversationAction, conversationsDeletableAction, deleteConversationAction, restoreConversationAction, type ThreadActionResult } from '@/app/api/_actions/session.actions'
-import { bestEffort, type SessionHistoryEntry } from '@rerun/contracts'
+import {
+    archiveConversationAction,
+    archiveConversationsAction,
+    conversationsDeletableAction,
+    deleteConversationAction,
+    deleteConversationsAction,
+    restoreConversationAction,
+    restoreConversationsAction,
+    type BulkThreadOutcome,
+    type ThreadActionResult,
+} from '@/app/api/_actions/session.actions'
+import { bestEffort, CONVERSATION_BULK_MAX, type ConversationTarget, type SessionHistoryEntry } from '@rerun/contracts'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -33,14 +43,30 @@ type ThreadToast = { id: number; text: string; undo?: () => void }
 // `deleteLockedReason`: Delete shows disabled, with why (a machine that predates deleting a thread).
 export type ThreadRowActions = { onArchive: () => void; onRestore: () => void; onDelete: () => void; deleteLockedReason?: string }
 
+// A thread another coworker opened has no row yet: the hub writes it first, as opening it does.
+const targetOf = (entry: SessionHistoryEntry): ConversationTarget => (entry.id ? { conversationId: entry.id } : { agentId: entry.agentId, sessionId: entry.engineSessionId, title: entry.title })
+
+// The hub takes a bounded number per call: a period can tick more, sent a batch after the other. A batch
+// that fails fails alone: the ones the hub already took stay taken.
+async function inBatches(entries: SessionHistoryEntry[], act: (targets: ConversationTarget[]) => Promise<BulkThreadOutcome[]>, failed: BulkThreadOutcome): Promise<BulkThreadOutcome[]> {
+    const outcomes: BulkThreadOutcome[] = []
+    for (let start = 0; start < entries.length; start += CONVERSATION_BULK_MAX) {
+        const batch = entries.slice(start, start + CONVERSATION_BULK_MAX)
+        outcomes.push(...(await act(batch.map(targetOf)).catch(() => batch.map(() => failed))))
+    }
+    return outcomes
+}
+
 const byNewest = (a: SessionHistoryEntry, b: SessionHistoryEntry) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
 
 // Where the server's lists put a thread. Absent from both says nothing: a list may not hold it (a row
-// of what waits on the person, another chip), so a deletion is never taken back from an absence.
+// of what waits on the person, another chip), so a deletion is never taken back from an absence. In
+// both says nothing either: one list was read again after the change, the other one before it.
 function serverStateOf(engineSessionId: string, live: SessionHistoryEntry[], archived: SessionHistoryEntry[]): ThreadState | null {
-    if (archived.some(entry => entry.engineSessionId === engineSessionId)) return 'archived'
-    if (live.some(entry => entry.engineSessionId === engineSessionId)) return 'live'
-    return null
+    const inArchived = archived.some(entry => entry.engineSessionId === engineSessionId)
+    const inLive = live.some(entry => entry.engineSessionId === engineSessionId)
+    if (inArchived === inLive) return null
+    return inArchived ? 'archived' : 'live'
 }
 
 type ThreadArchiveOptions = {
@@ -52,6 +78,8 @@ type ThreadArchiveOptions = {
     resolveId?: (entry: SessionHistoryEntry) => Promise<string>
     // Archived or deleted: its tab closes, and the column leaves it if it is on screen.
     onGone?: (sessionId: string) => void
+    // Once several threads moved at once, undo included: the counts and the archived list are read again.
+    onSettled?: () => void
 }
 
 // The lists that open together (the Chief of Staff's and its General) share one read. Nothing is kept
@@ -85,7 +113,7 @@ function useConversationsDeletable(): boolean {
  * Archive, restore and delete for one list of threads. The list moves at once and the server catches
  * up: a refusal puts the thread back where it was and says why. Undo on the toast restores it.
  */
-export function useThreadArchive({ live, archived, archivedTotal, resolveId, onGone }: ThreadArchiveOptions) {
+export function useThreadArchive({ live, archived, archivedTotal, resolveId, onGone, onSettled }: ThreadArchiveOptions) {
     const t = useTranslations('agent.agentChatsList')
     const tErrors = useTranslations('errors')
     const markSeen = useUnseenRunsStore(s => s.markSeen)
@@ -166,6 +194,71 @@ export function useThreadArchive({ live, archived, archivedTotal, resolveId, onG
         onGone?.(sessionId)
     }
 
+    // Settles many changes in one call: each thread stays where it was put, or goes back on its own.
+    const runMany = async (entries: SessionHistoryEntry[], state: ThreadState, act: (targets: ConversationTarget[]) => Promise<BulkThreadOutcome[]>): Promise<string[]> => {
+        const previous = new Map(entries.map(entry => [entry.engineSessionId, overrides.get(entry.engineSessionId)]))
+        setOverrides(current => {
+            const next = new Map(current)
+            for (const entry of entries) next.set(entry.engineSessionId, { state, entry, settled: false })
+            return next
+        })
+        const outcomes = await inBatches(entries, act, { ok: false, error: tErrors('generic'), code: 'generic', conversationId: null })
+        setOverrides(current => {
+            const next = new Map(current)
+            entries.forEach((entry, index) => {
+                const outcome = outcomes[index]
+                if (outcome?.ok) next.set(entry.engineSessionId, { state, entry: { ...entry, id: outcome.conversationId }, settled: true })
+                else if (previous.get(entry.engineSessionId)) next.set(entry.engineSessionId, previous.get(entry.engineSessionId)!)
+                else next.delete(entry.engineSessionId)
+            })
+            return next
+        })
+        const settled = outcomes.flatMap(outcome => (outcome.ok ? [outcome.conversationId] : []))
+        const refusal = outcomes.find((outcome): outcome is Exclude<BulkThreadOutcome, { ok: true }> => !outcome.ok)
+        if (refusal) refused(refusal)
+        onSettled?.()
+        return settled
+    }
+
+    const restoreMany = async (entries: SessionHistoryEntry[]) => {
+        await runMany(
+            entries.map(entry => ({ ...entry, archivedAt: null })),
+            'live',
+            restoreConversationsAction
+        )
+    }
+
+    const archiveMany = async (entries: SessionHistoryEntry[]) => {
+        if (entries.length === 0) return
+        const now = new Date().toISOString()
+        const archivedEntries = entries.map(entry => ({ ...entry, archivedAt: entry.archivedAt ?? now }))
+        const undo = () => {
+            setToast(null)
+            void restoreMany(archivedEntries)
+        }
+        show({ text: t('toast.archivedMany', { count: entries.length }), undo })
+        const settled = await runMany(archivedEntries, 'archived', archiveConversationsAction)
+        if (settled.length < entries.length) {
+            if (settled.length === 0) setToast(null)
+            else show({ text: t('toast.archivedMany', { count: settled.length }), undo })
+        }
+        if (settled.length === 0) return
+        void markSeen(settled)
+        for (const sessionId of settled) onGone?.(sessionId)
+    }
+
+    // Asked once, by the bar that holds the selection, before it calls this.
+    const deleteMany = async (entries: SessionHistoryEntry[]) => {
+        if (entries.length === 0) return
+        show({ text: t('toast.deletedMany', { count: entries.length }) })
+        const settled = await runMany(entries, 'deleted', deleteConversationsAction)
+        if (settled.length < entries.length) {
+            if (settled.length === 0) setToast(null)
+            else show({ text: t('toast.deletedMany', { count: settled.length }) })
+        }
+        for (const sessionId of settled) onGone?.(sessionId)
+    }
+
     const confirmDelete = async () => {
         const entry = deleting
         setDeleting(null)
@@ -183,9 +276,15 @@ export function useThreadArchive({ live, archived, archivedTotal, resolveId, onG
             const changed = overrides.get(entry.engineSessionId)?.entry
             return changed ? { ...entry, id: changed.id ?? entry.id, archivedAt: changed.archivedAt } : entry
         }
-        const liveNow = [...live.filter(entry => !stateOf(entry) || stateOf(entry) === 'live'), ...archived.filter(entry => stateOf(entry) === 'live')].map(latest).sort(byNewest)
-        const archivedNow = [...archived.filter(entry => !stateOf(entry) || stateOf(entry) === 'archived'), ...live.filter(entry => stateOf(entry) === 'archived')].map(latest).sort(byNewest)
-        const movedIn = live.filter(entry => stateOf(entry) === 'archived').length
+        // A thread moved here that the server's list does not hold yet comes from the change itself, loaded or not.
+        const movedInto = (state: ThreadState, list: SessionHistoryEntry[]) => {
+            const listed = new Set(list.map(entry => entry.engineSessionId))
+            return [...overrides].flatMap(([engineSessionId, override]) => (override.state === state && !listed.has(engineSessionId) ? [override.entry] : []))
+        }
+        const intoArchived = movedInto('archived', archived)
+        const liveNow = [...live.filter(entry => !stateOf(entry) || stateOf(entry) === 'live'), ...movedInto('live', live)].map(latest).sort(byNewest)
+        const archivedNow = [...archived.filter(entry => !stateOf(entry) || stateOf(entry) === 'archived'), ...intoArchived].map(latest).sort(byNewest)
+        const movedIn = intoArchived.length
         const movedOut = archived.filter(entry => stateOf(entry) === 'live' || stateOf(entry) === 'deleted').length
         return { live: liveNow, archived: archivedNow, archivedCount: Math.max(archivedTotal + movedIn - movedOut, archivedNow.length) }
     }, [overrides, live, archived, archivedTotal])
@@ -218,7 +317,7 @@ export function useThreadArchive({ live, archived, archivedTotal, resolveId, onG
         return state === 'archived' || state === 'deleted'
     }
 
-    return { ...view, actionsFor, isGone, dialogs, deletable }
+    return { ...view, actionsFor, isGone, dialogs, deletable, deleteLockedReason, archiveMany, deleteMany, dismissToast: () => setToast(null) }
 }
 
 // A row of what waits on the person is drawn by the inbox of the kit, which takes its menu as a
