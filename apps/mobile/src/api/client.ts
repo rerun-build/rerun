@@ -4,7 +4,7 @@ import * as Application from 'expo-application'
 import { readSalvaging, type ResponseSchema } from '@/api/salvage'
 import { environment } from '@/config/environment'
 import type { MobileMessages } from '@/i18n/messages'
-import { translatorFor } from '@/i18n/translator'
+import { currentLocale, translatorFor } from '@/i18n/translator'
 import { clientPlatform } from '@/lib/client-platform'
 import { deviceTimeZone } from '@/lib/time'
 
@@ -61,10 +61,12 @@ export function apiErrorOf(status: number, payload: unknown, fallback: string): 
     return new ApiError(status, translatedRefusal(code, params) ?? stringFieldOf(payload, 'error') ?? fallback, payload, code, params)
 }
 
-// What every call to the hub carries: the build, and once signed in the token, the workspace and the
-// time zone of the phone, which tells the Chief of Staff the hour of this person's day.
+// What every call to the hub carries: the build, the language the app shows, and once signed in the
+// token, the workspace and the time zone of the phone, which tells the Chief of Staff the hour of this
+// person's day. The language is named here because Android's downloads send no Accept-Language of
+// their own, and what the hub draws for the app (a share card) would come out in English.
 export function hubHeaders(clientHeader: string, { accessToken, workspaceId }: Pick<ApiRequest, 'accessToken' | 'workspaceId'>): Record<string, string> {
-    const headers: Record<string, string> = { [CLIENT_HEADER]: clientHeader }
+    const headers: Record<string, string> = { [CLIENT_HEADER]: clientHeader, 'Accept-Language': currentLocale() }
     if (accessToken) headers.Authorization = `Bearer ${accessToken}`
     const timeZone = accessToken ? deviceTimeZone() : null
     if (timeZone) headers[TIME_ZONE_HEADER] = timeZone

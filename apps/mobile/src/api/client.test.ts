@@ -1,6 +1,6 @@
 import { hubEndpoint, mobileApi } from '@rerun/contracts'
 
-import { ApiError, createApiClient, createHubClient, readAnswer } from '@/api/client'
+import { ApiError, createApiClient, createHubClient, hubHeaders, readAnswer } from '@/api/client'
 import { setCurrentLocale, translatorFor } from '@/i18n/translator'
 
 type Call = { url: string; init: RequestInit }
@@ -21,7 +21,7 @@ describe('createApiClient', () => {
         const { request, calls } = clientAnswering(json({ minBuild: 0 }))
         await request('/api/v1/client')
         expect(calls[0].url).toBe('https://staging.rerun.build/api/v1/client')
-        expect(calls[0].init.headers).toEqual({ Accept: 'application/json', 'x-rerun-client': 'ios/1.0.0 (6)' })
+        expect(calls[0].init.headers).toEqual({ Accept: 'application/json', 'Accept-Language': 'en', 'x-rerun-client': 'ios/1.0.0 (6)' })
     })
 
     it('carries the token, the workspace and a JSON body', async () => {
@@ -81,6 +81,17 @@ describe('createApiClient', () => {
             const { request } = clientAnswering(new Response(null, { status: 500 }))
             await expect(request('/api/v1/me')).rejects.toMatchObject({ status: 500, message: translatorFor('mobileCommon')('errors.requestFailed', { status: 500 }), code: null })
         })
+    })
+})
+
+describe('hubHeaders', () => {
+    afterEach(() => setCurrentLocale('en'))
+
+    // Android's downloads send only these headers: the share cards the hub draws read their language here.
+    it('names the language the app shows, signed in or not', () => {
+        setCurrentLocale('fr')
+        expect(hubHeaders('android/1.0.0 (6)', { accessToken: 'token', workspaceId: 7 })).toMatchObject({ 'Accept-Language': 'fr' })
+        expect(hubHeaders('android/1.0.0 (6)', {})).toMatchObject({ 'Accept-Language': 'fr' })
     })
 })
 

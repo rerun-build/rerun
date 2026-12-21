@@ -11,7 +11,7 @@ const STRANGER = 'e1d2c3b4-a5f6-4e7d-8c9b-0a1b2c3d4e5f'
 const LINK = 'https://app.rerun.build/c/k7f3q2'
 const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47])
 
-const state = vi.hoisted(() => ({ db: null as FakeSupabase | null, ctx: null as WorkspaceContext | null, shared: false, empty: false }))
+const state = vi.hoisted(() => ({ db: null as FakeSupabase | null, ctx: null as WorkspaceContext | null, shared: false, empty: false, drawn: [] as unknown[] }))
 
 vi.mock('@/app/api/_auth/ownership', async importOriginal => (await import('@/test/mobile-contract')).ownershipMock(state, importOriginal))
 vi.mock('@/app/api/_services/coworker-share.service', async importOriginal => {
@@ -39,7 +39,12 @@ vi.mock('@/app/api/_services/coworker-share.service', async importOriginal => {
         },
     }
 })
-vi.mock('@/lib/coworker-share/card', () => ({ coworkerCardResponse: async () => new Response(png, { headers: { 'Content-Type': 'image/png' } }) }))
+vi.mock('@/lib/coworker-share/card', () => ({
+    coworkerCardResponse: async (_req: Request, card: unknown) => {
+        state.drawn.push(card)
+        return new Response(png, { headers: { 'Content-Type': 'image/png' } })
+    },
+}))
 
 describe('sharing a coworker from the mobile app', { timeout: 30_000 }, () => {
     beforeEach(() => {
@@ -47,6 +52,7 @@ describe('sharing a coworker from the mobile app', { timeout: 30_000 }, () => {
         state.ctx = contractContext(state.db)
         state.shared = false
         state.empty = false
+        state.drawn = []
     })
 
     it('reads the cards and the address, not public yet', async () => {
@@ -57,10 +63,20 @@ describe('sharing a coworker from the mobile app', { timeout: 30_000 }, () => {
         await expectContract(mobileApi.getCoworkerShare, await callRoute(GET, mobileApi.getCoworkerShare, { params: { id: SCOUT } }), 404)
     })
 
-    it('hands a card over as a picture', async () => {
+    it('hands a card over as a picture, drawn in the language of the account', async () => {
+        state.ctx = contractContext(state.db!, { userLocale: 'fr' })
         const { GET } = await import('@/app/api/v1/agents/[id]/share/card/route')
         expect(await expectContract(mobileApi.getCoworkerShareCard, await callRoute(GET, mobileApi.getCoworkerShareCard, { params: { id: SCOUT }, query: { card: 'work', format: 'square' } }))).toEqual(png)
+        expect(state.drawn).toEqual([expect.objectContaining({ agentId: SCOUT, card: 'work', format: 'square', locale: 'fr' })])
         await expectContract(mobileApi.getCoworkerShareCard, await callRoute(GET, mobileApi.getCoworkerShareCard, { params: { id: STRANGER }, query: { card: 'work', format: 'story' } }), 404)
+    })
+
+    // Android downloads the card with only the headers the app gives, and an account that follows the
+    // phone has no language of its own.
+    it('draws the card in the language the app names when the account picked none', async () => {
+        const { GET } = await import('@/app/api/v1/agents/[id]/share/card/route')
+        await expectContract(mobileApi.getCoworkerShareCard, await callRoute(GET, mobileApi.getCoworkerShareCard, { params: { id: SCOUT }, query: { card: 'work', format: 'story' }, client: 'android/1.0.2 (38)', headers: { 'accept-language': 'fr' } }))
+        expect(state.drawn).toEqual([expect.objectContaining({ agentId: SCOUT, locale: 'fr' })])
     })
 
     it('makes the page public, then takes it down', async () => {

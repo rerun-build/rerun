@@ -28,7 +28,7 @@ const year: RewindYear = {
 const brand = { organizationId: null, name: 'Rerun', iconUrl: null, color: null, chiefOfStaffImageUrl: null }
 const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47])
 
-const state = vi.hoisted(() => ({ db: null as FakeSupabase | null, ctx: null as WorkspaceContext | null, year: null as RewindYear | null, shared: null as string | null }))
+const state = vi.hoisted(() => ({ db: null as FakeSupabase | null, ctx: null as WorkspaceContext | null, year: null as RewindYear | null, shared: null as string | null, drawn: [] as unknown[] }))
 
 vi.mock('@/app/api/_auth/ownership', async importOriginal => (await import('@/test/mobile-contract')).ownershipMock(state, importOriginal))
 vi.mock('@/app/api/_services/rewind.service', async importOriginal => {
@@ -48,7 +48,10 @@ vi.mock('@/app/api/_services/rewind.service', async importOriginal => {
     }
 })
 vi.mock('@/lib/rewind/card', () => ({
-    rewindCardResponse: async () => new Response(png, { headers: { 'Content-Type': 'image/png', 'Content-Disposition': 'attachment; filename="rewind-2026.png"' } }),
+    rewindCardResponse: async (_req: Request, card: unknown) => {
+        state.drawn.push(card)
+        return new Response(png, { headers: { 'Content-Type': 'image/png', 'Content-Disposition': 'attachment; filename="rewind-2026.png"' } })
+    },
 }))
 
 // The first call imports the routes cold, which takes a few seconds on a busy machine.
@@ -58,6 +61,7 @@ describe('the Rewind of the mobile app', { timeout: 30_000 }, () => {
         state.ctx = contractContext(state.db)
         state.year = year
         state.shared = null
+        state.drawn = []
     })
 
     it('reads the year, not shared yet, and nothing outside its weeks', async () => {
@@ -67,9 +71,11 @@ describe('the Rewind of the mobile app', { timeout: 30_000 }, () => {
         expect(await expectContract(mobileApi.getRewind, await callRoute(GET, mobileApi.getRewind))).toEqual({ year: null, shareUrl: null, brand })
     })
 
-    it('hands the card over as a picture, and refuses it without a Rewind', async () => {
+    it('hands the card over as a picture in the language of the account, and refuses it without a Rewind', async () => {
+        state.ctx = contractContext(state.db!, { userLocale: 'fr' })
         const { GET } = await import('@/app/api/v1/rewind/card/route')
         expect(await expectContract(mobileApi.getRewindCard, await callRoute(GET, mobileApi.getRewindCard, { query: { format: 'story' } }))).toEqual(png)
+        expect(state.drawn).toEqual([expect.objectContaining({ format: 'story', locale: 'fr' })])
         state.year = null
         await expectContract(mobileApi.getRewindCard, await callRoute(GET, mobileApi.getRewindCard, { query: { format: 'story' } }), 404)
     })

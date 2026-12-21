@@ -1,5 +1,6 @@
 import { readPublicRewind } from '@/app/api/_services/rewind.service'
 import { ApiError, apiRoute } from '@/app/api/v1/_lib/api-route'
+import { callerLocale } from '@/app/api/v1/_lib/caller-locale'
 import { rewindCardResponse } from '@/lib/rewind/card'
 import { mobileApi } from '@rerun/contracts'
 
@@ -11,5 +12,5 @@ export const runtime = 'nodejs'
 export const GET = apiRoute(mobileApi.getRewindCard, { auth: 'member' }, async ({ req, ctx, query }) => {
     const year = await readPublicRewind(ctx.workspace.id)
     if (!year) throw new ApiError(404, 'This workspace has no Rewind to show.')
-    return rewindCardResponse(req, ctx.workspace.id, query.format, year.year)
+    return rewindCardResponse(req, { workspaceId: ctx.workspace.id, format: query.format, locale: callerLocale(req, ctx) }, year.year)
 })
