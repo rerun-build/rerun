@@ -183,7 +183,20 @@ describe('alertSignedOutAccounts', () => {
         vi.mocked(getConnectionUsage).mockRejectedValue(new Error('down'))
         await alertSignedOutAccounts(WORKSPACE_ID, 'claude')
 
-        expect(sendAccountSignedOutEmail).toHaveBeenCalledWith(expect.objectContaining({ coworkers: [] }))
+        expect(sendAccountSignedOutEmail).toHaveBeenCalledWith(expect.objectContaining({ coworkers: [], backedUp: false }))
+    })
+
+    // RER-1500: a backup takes a signed-out account's runs over, so its coworkers did not stop.
+    it('names only the coworkers no backup carries, and says when backups carry them all', async () => {
+        vi.mocked(getAgent).mockImplementation(async (_conn, id) => ({ resolvedConnectionId: id === 'e2' ? 'conn-openai' : 'conn-claude', servedConnectionId: id === 'e1' ? 'conn-claude-work' : id === 'e2' ? 'conn-openai' : 'conn-claude' }) as never)
+        tables.workspace_members = [member('ada')]
+        await alertSignedOutAccounts(WORKSPACE_ID, 'claude')
+        expect(sendAccountSignedOutEmail).toHaveBeenLastCalledWith(expect.objectContaining({ coworkers: ['Inbox Triage'], backedUp: false }))
+
+        incidents = []
+        vi.mocked(getAgent).mockImplementation(async (_conn, id) => ({ resolvedConnectionId: id === 'e2' ? 'conn-openai' : 'conn-claude', servedConnectionId: id === 'e2' ? 'conn-openai' : 'conn-claude-work' }) as never)
+        await alertSignedOutAccounts(WORKSPACE_ID, 'claude')
+        expect(sendAccountSignedOutEmail).toHaveBeenLastCalledWith(expect.objectContaining({ coworkers: [], backedUp: true }))
     })
 })
 

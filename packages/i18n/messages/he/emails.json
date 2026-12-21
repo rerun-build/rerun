@@ -172,6 +172,7 @@
             "heading": "{account} מנותק",
             "body": "{count, plural, one {{coworkers} מ-{workspace} יחזור לפעול ברגע שתתחבר.} other {{coworkers} מ-{workspace} יחזרו לפעול ברגע שתתחבר.}}",
             "bodyUnnamed": "העמיתים של {workspace} שפועלים על {account} יחזרו לפעול ברגע שתתחבר.",
+            "bodyBackedUp": "מודלי הגיבוי שלך מפעילים את העמיתים של {workspace} עד שתתחבר.",
             "button": "להתחבר ל-{account}"
         },
         "key": {
@@ -179,6 +180,7 @@
             "heading": "{account} דחה את המפתח שלך",
             "body": "{count, plural, one {{coworkers} מ-{workspace} יחזור לפעול ברגע שתעדכן אותו.} other {{coworkers} מ-{workspace} יחזרו לפעול ברגע שתעדכן אותו.}}",
             "bodyUnnamed": "העמיתים של {workspace} שפועלים על {account} יחזרו לפעול ברגע שתעדכן אותו.",
+            "bodyBackedUp": "מודלי הגיבוי שלך מפעילים את העמיתים של {workspace} עד שתעדכן אותו.",
             "button": "לעדכן את המפתח"
         },
         "app": {

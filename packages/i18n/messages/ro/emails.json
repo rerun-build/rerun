@@ -172,6 +172,7 @@
             "heading": "{account} este deconectat",
             "body": "{count, plural, one {{coworkers} din {workspace} repornește imediat ce vă conectați.} few {{coworkers} din {workspace} repornesc imediat ce vă conectați.} other {{coworkers} din {workspace} repornesc imediat ce vă conectați.}}",
             "bodyUnnamed": "Coworkerii din {workspace} care rulează pe {account} repornesc imediat ce vă conectați.",
+            "bodyBackedUp": "Modelele de rezervă duc coworkerii din {workspace} până vă conectați.",
             "button": "Conectați-vă la {account}"
         },
         "key": {
@@ -179,6 +180,7 @@
             "heading": "{account} v-a refuzat cheia",
             "body": "{count, plural, one {{coworkers} din {workspace} repornește imediat ce o actualizați.} few {{coworkers} din {workspace} repornesc imediat ce o actualizați.} other {{coworkers} din {workspace} repornesc imediat ce o actualizați.}}",
             "bodyUnnamed": "Coworkerii din {workspace} care rulează pe {account} repornesc imediat ce actualizați cheia.",
+            "bodyBackedUp": "Modelele de rezervă duc coworkerii din {workspace} până actualizați cheia.",
             "button": "Actualizați cheia"
         },
         "app": {

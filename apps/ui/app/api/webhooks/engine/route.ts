@@ -1,12 +1,12 @@
 import { after } from 'next/server'
 
-import { closeReconnectedAccounts, releaseSignedOutSessions } from '@/app/api/_services/ai-account-alert.service'
+import { alertSignedOutAccounts, closeReconnectedAccounts, releaseSignedOutSessions } from '@/app/api/_services/ai-account-alert.service'
 import { recordGettingStartedEvent } from '@/app/api/_services/getting-started.service'
 import { followAuthorOfCreatedTask } from '@/app/api/_services/notification-audience.service'
 import { liftLimitPause, markRunInConversation, recordNotification } from '@/app/api/_services/notification.service'
 import { alertLostVaultEntry } from '@/app/api/_services/vault-alert.service'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
-import { engineCreatedEventSchema, engineVaultSignedOutSchema, engineWebhookEventSchema, notificationPayloadSchema } from '@/lib/engine/types'
+import { engineAccountSignedOutSchema, engineCreatedEventSchema, engineVaultSignedOutSchema, engineWebhookEventSchema, notificationPayloadSchema } from '@/lib/engine/types'
 import { aiAccountStateKey, emitConnectionEvent, emitEngineWebhook, emitScheduleFiredInConversation } from '@/lib/webhooks/hub-events'
 
 export async function POST(req: Request) {
@@ -61,6 +61,13 @@ export async function POST(req: Request) {
         const itemId = typeof metadata?.itemId === 'string' ? metadata.itemId : null
         // After the response: it reads the entry on the machine that is waiting for it.
         if (itemId) after(() => alertLostVaultEntry(engine.workspaceId, itemId))
+        return Response.json({ ok: true }, { status: 202 })
+    }
+
+    const accountSignedOut = engineAccountSignedOutSchema.safeParse(body)
+    if (accountSignedOut.success) {
+        // After the response: it reads the accounts on the machine that is waiting for it.
+        after(() => alertSignedOutAccounts(engine.workspaceId, accountSignedOut.data.message ?? null))
         return Response.json({ ok: true }, { status: 202 })
     }
 

@@ -230,6 +230,10 @@ export type EngineCreatedEvent = z.infer<typeof engineCreatedEventSchema>
 // is what the Vault and the coworkers using it show: the event only has to be taken, not stored.
 export const engineVaultSignedOutSchema = z.object({ event: z.literal('box.vault.signed_out'), message: z.string().nullable().optional(), metadata: z.record(z.string(), z.unknown()).nullable().optional() })
 
+// An AI account its provider signed out while a backup serves its runs, sent once per sign-out: no run
+// fails, so only this says the account needs a new sign-in. `message` is its provider.
+export const engineAccountSignedOutSchema = z.object({ event: z.literal('box.connection.signed_out'), message: z.string().nullable().optional() })
+
 // What a box tells the hub only so the workspace's outgoing webhooks hear of it: a run that started,
 // a schedule that could not start, a change proposed to the Brain. Nothing is stored nor shown.
 export const engineWebhookEventSchema = z.object({

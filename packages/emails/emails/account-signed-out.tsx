@@ -12,8 +12,10 @@ export interface AccountSignedOutProps {
   kind: AccountKind;
   /** What people call the account: "Claude", "ChatGPT", "OpenAI", or an app of the Vault: "HubSpot". */
   account: string;
-  /** The coworkers it stopped. Empty when they could not be told. */
+  /** The coworkers it stopped. Empty when they could not be told, or when backups carry them all. */
   coworkers: string[];
+  /** Backups took over every coworker that ran on it: nothing stopped, the account still wants a sign-in. */
+  backedUp?: boolean;
   workspaceName: string | null;
   reconnectUrl: string;
   /** The close-up of the account and the coworkers it stopped, signed by the sender. Without it the usual banner shows. */
@@ -36,12 +38,14 @@ function namesOf(coworkers: string[], t: EmailTranslator, locale: EmailLocale = 
   return new Intl.ListFormat(locale === "en" ? "en-GB" : locale, { type: "conjunction" }).format(names);
 }
 
-export default function AccountSignedOut({ kind, account, coworkers, workspaceName, reconnectUrl, boardUrl, appUrl, unsubscribeUrl, locale, brand }: AccountSignedOutProps) {
+export default function AccountSignedOut({ kind, account, coworkers, backedUp, workspaceName, reconnectUrl, boardUrl, appUrl, unsubscribeUrl, locale, brand }: AccountSignedOutProps) {
   const t = emailTranslator(locale, brand?.name);
   const workspace = workspaceName ?? t("common.yourWorkspace");
   const body = coworkers.length
     ? t(`accountSignedOut.${kind}.body`, { coworkers: namesOf(coworkers, t, locale), count: coworkers.length, workspace })
-    : t(`accountSignedOut.${kind}.bodyUnnamed`, { account, workspace });
+    : backedUp && kind !== "app"
+      ? t(`accountSignedOut.${kind}.bodyBackedUp`, { workspace })
+      : t(`accountSignedOut.${kind}.bodyUnnamed`, { account, workspace });
   return (
     <AlertMessage
       hero={{ variant: "failed", closeUp: boardUrl }}

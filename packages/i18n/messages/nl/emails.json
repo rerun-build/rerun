@@ -172,6 +172,7 @@
             "heading": "{account} is uitgelogd",
             "body": "{count, plural, one {{coworkers} van {workspace} start weer zodra je inlogt.} other {{coworkers} van {workspace} starten weer zodra je inlogt.}}",
             "bodyUnnamed": "De coworkers van {workspace} die op {account} draaien, starten weer zodra je inlogt.",
+            "bodyBackedUp": "Je back-upmodellen houden de coworkers van {workspace} draaiende tot je inlogt.",
             "button": "Inloggen bij {account}"
         },
         "key": {
@@ -179,6 +180,7 @@
             "heading": "{account} heeft je sleutel geweigerd",
             "body": "{count, plural, one {{coworkers} van {workspace} start weer zodra je hem bijwerkt.} other {{coworkers} van {workspace} starten weer zodra je hem bijwerkt.}}",
             "bodyUnnamed": "De coworkers van {workspace} die op {account} draaien, starten weer zodra je hem bijwerkt.",
+            "bodyBackedUp": "Je back-upmodellen houden de coworkers van {workspace} draaiende tot je hem bijwerkt.",
             "button": "Sleutel bijwerken"
         },
         "app": {

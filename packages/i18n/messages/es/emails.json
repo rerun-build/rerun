@@ -172,6 +172,7 @@
             "heading": "{account} está desconectado",
             "body": "{count, plural, one {{coworkers} de {workspace} vuelve a funcionar en cuanto inicies sesión.} other {{coworkers} de {workspace} vuelven a funcionar en cuanto inicies sesión.}}",
             "bodyUnnamed": "Los coworkers de {workspace} que usan {account} vuelven a funcionar en cuanto inicies sesión.",
+            "bodyBackedUp": "Tus modelos de respaldo llevan a los coworkers de {workspace} hasta que inicies sesión.",
             "button": "Iniciar sesión en {account}"
         },
         "key": {
@@ -179,6 +180,7 @@
             "heading": "{account} rechazó tu clave",
             "body": "{count, plural, one {{coworkers} de {workspace} vuelve a funcionar en cuanto la actualices.} other {{coworkers} de {workspace} vuelven a funcionar en cuanto la actualices.}}",
             "bodyUnnamed": "Los coworkers de {workspace} que usan {account} vuelven a funcionar en cuanto la actualices.",
+            "bodyBackedUp": "Tus modelos de respaldo llevan a los coworkers de {workspace} hasta que la actualices.",
             "button": "Actualizar la clave"
         },
         "app": {

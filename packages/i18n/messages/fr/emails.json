@@ -172,6 +172,7 @@
             "heading": "{account} est déconnecté",
             "body": "{count, plural, one {{coworkers} de {workspace} reprend dès que vous vous reconnectez.} other {{coworkers} de {workspace} reprennent dès que vous vous reconnectez.}}",
             "bodyUnnamed": "Les coworkers de {workspace} qui tournent sur {account} reprennent dès que vous vous reconnectez.",
+            "bodyBackedUp": "Vos secours font tourner les coworkers de {workspace} d'ici votre reconnexion.",
             "button": "Se connecter à {account}"
         },
         "key": {
@@ -179,6 +180,7 @@
             "heading": "{account} a refusé votre clé",
             "body": "{count, plural, one {{coworkers} de {workspace} reprend dès que vous la mettez à jour.} other {{coworkers} de {workspace} reprennent dès que vous la mettez à jour.}}",
             "bodyUnnamed": "Les coworkers de {workspace} qui tournent sur {account} reprennent dès que vous la mettez à jour.",
+            "bodyBackedUp": "Vos modèles de secours font tourner les coworkers de {workspace} jusqu'à ce que vous la mettiez à jour.",
             "button": "Mettre à jour la clé"
         },
         "app": {

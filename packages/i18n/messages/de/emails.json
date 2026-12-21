@@ -172,6 +172,7 @@
             "heading": "{account} ist abgemeldet",
             "body": "{count, plural, one {{coworkers} von {workspace} läuft wieder, sobald du dich anmeldest.} other {{coworkers} von {workspace} laufen wieder, sobald du dich anmeldest.}}",
             "bodyUnnamed": "Die Coworker von {workspace}, die {account} nutzen, laufen wieder, sobald du dich anmeldest.",
+            "bodyBackedUp": "Deine Ersatzmodelle übernehmen die Coworker von {workspace}, bis du dich anmeldest.",
             "button": "Bei {account} anmelden"
         },
         "key": {
@@ -179,6 +180,7 @@
             "heading": "{account} hat deinen Schlüssel abgelehnt",
             "body": "{count, plural, one {{coworkers} von {workspace} läuft wieder, sobald du ihn aktualisierst.} other {{coworkers} von {workspace} laufen wieder, sobald du ihn aktualisierst.}}",
             "bodyUnnamed": "Die Coworker von {workspace}, die {account} nutzen, laufen wieder, sobald du ihn aktualisierst.",
+            "bodyBackedUp": "Deine Ersatzmodelle übernehmen die Coworker von {workspace}, bis du ihn aktualisierst.",
             "button": "Schlüssel aktualisieren"
         },
         "app": {

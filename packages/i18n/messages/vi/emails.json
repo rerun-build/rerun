@@ -172,6 +172,7 @@
             "heading": "{account} đã đăng xuất",
             "body": "{count, plural, other {{coworkers} của {workspace} sẽ chạy lại ngay khi bạn đăng nhập.}}",
             "bodyUnnamed": "Các coworker của {workspace} chạy trên {account} sẽ chạy lại ngay khi bạn đăng nhập.",
+            "bodyBackedUp": "Các mô hình dự phòng chạy thay các coworker của {workspace} cho đến khi bạn đăng nhập.",
             "button": "Đăng nhập vào {account}"
         },
         "key": {
@@ -179,6 +180,7 @@
             "heading": "{account} đã từ chối khóa của bạn",
             "body": "{count, plural, other {{coworkers} của {workspace} sẽ chạy lại ngay khi bạn cập nhật khóa.}}",
             "bodyUnnamed": "Các coworker của {workspace} chạy trên {account} sẽ chạy lại ngay khi bạn cập nhật khóa.",
+            "bodyBackedUp": "Các mô hình dự phòng chạy thay các coworker của {workspace} cho đến khi bạn cập nhật khóa.",
             "button": "Cập nhật khóa"
         },
         "app": {

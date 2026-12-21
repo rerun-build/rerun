@@ -172,6 +172,7 @@
             "heading": "{account} è disconnesso",
             "body": "{count, plural, one {{coworkers} di {workspace} riparte appena accedi.} other {{coworkers} di {workspace} ripartono appena accedi.}}",
             "bodyUnnamed": "I coworker di {workspace} che usano {account} ripartono appena accedi.",
+            "bodyBackedUp": "I tuoi modelli di riserva fanno lavorare i coworker di {workspace} finché non accedi.",
             "button": "Accedi a {account}"
         },
         "key": {
@@ -179,6 +180,7 @@
             "heading": "{account} ha rifiutato la tua chiave",
             "body": "{count, plural, one {{coworkers} di {workspace} riparte appena la aggiorni.} other {{coworkers} di {workspace} ripartono appena la aggiorni.}}",
             "bodyUnnamed": "I coworker di {workspace} che usano {account} ripartono appena la aggiorni.",
+            "bodyBackedUp": "I tuoi modelli di riserva fanno lavorare i coworker di {workspace} finché non la aggiorni.",
             "button": "Aggiorna la chiave"
         },
         "app": {

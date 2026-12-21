@@ -172,6 +172,7 @@
             "heading": "تم تسجيل الخروج من {account}",
             "body": "{count, plural, one {يعود {coworkers} في {workspace} إلى العمل فور تسجيل دخولك.} other {يعود {coworkers} في {workspace} إلى العمل فور تسجيل دخولك.}}",
             "bodyUnnamed": "يعود الزملاء الذين يعملون على {account} في {workspace} إلى العمل فور تسجيل دخولك.",
+            "bodyBackedUp": "تعمل نماذجك الاحتياطية بدلاً من زملاء {workspace} حتى تسجّل الدخول.",
             "button": "سجّل الدخول إلى {account}"
         },
         "key": {
@@ -179,6 +180,7 @@
             "heading": "رفض {account} مفتاحك",
             "body": "{count, plural, one {يعود {coworkers} في {workspace} إلى العمل فور تحديثه.} other {يعود {coworkers} في {workspace} إلى العمل فور تحديثه.}}",
             "bodyUnnamed": "يعود الزملاء الذين يعملون على {account} في {workspace} إلى العمل فور تحديثه.",
+            "bodyBackedUp": "تعمل نماذجك الاحتياطية بدلاً من زملاء {workspace} حتى تحدّثه.",
             "button": "حدّث المفتاح"
         },
         "app": {

@@ -1,6 +1,7 @@
 import { afterResponse } from './route.test-mocks'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { alertSignedOutAccounts } from '@/app/api/_services/ai-account-alert.service'
 import { alertLostVaultEntry } from '@/app/api/_services/vault-alert.service'
 import { sendNotificationEmail } from '@rerun/cloud/email'
 import { captureServer } from '@rerun/analytics/server'
@@ -89,6 +90,18 @@ describe('POST /api/webhooks/engine', () => {
             await afterResponse()
 
             expect(alertLostVaultEntry).toHaveBeenCalledWith(WORKSPACE_ID, 'item-1')
+        })
+    })
+
+    // RER-1500: a backup took the run over, so no failed run tells the hub the account was signed out.
+    describe('an AI account signed out under a run a backup carried on', () => {
+        it('tells the admins about the accounts of that provider, without storing a notification', async () => {
+            const response = await POST(request({ event: 'box.connection.signed_out', kind: 'info', agentId: null, message: 'claude' }))
+            await afterResponse()
+
+            expect(response.status).toBe(202)
+            expect(db.writes('notifications')).toEqual([])
+            expect(alertSignedOutAccounts).toHaveBeenCalledWith(WORKSPACE_ID, 'claude')
         })
     })
 

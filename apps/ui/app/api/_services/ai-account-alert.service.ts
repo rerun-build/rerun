@@ -59,7 +59,7 @@ async function alertSignedOut(supabase: Client, workspaceId: number, conn: Engin
     const adminIds = await adminsToAlert(supabase, alert)
     if (!adminIds.length) return
 
-    const [{ data: workspace }, stopped] = await Promise.all([selectMaybeSingle(supabase, 'workspaces', ['name'] as const, { id: workspaceId }), stoppedCoworkers(supabase, workspaceId, conn, connection.id)])
+    const [{ data: workspace }, { stopped, backedUp }] = await Promise.all([selectMaybeSingle(supabase, 'workspaces', ['name'] as const, { id: workspaceId }), coworkersOnIt(supabase, workspaceId, conn, connection.id)])
     const board = stopped.length ? causeAlertBoard(supabase, workspaceId, connection.provider, stopped.map(agent => agent.id)) : null
     const boardUrl = await alertBanner(board, BANNER_WARM_BACKGROUND_MS, brand)
     await sendAlert(supabase, alert, adminIds, ({ to, locale, unsubscribeUrl }) =>
@@ -68,6 +68,7 @@ async function alertSignedOut(supabase: Client, workspaceId: number, conn: Engin
             kind: isSubscription(connection.provider) ? 'subscription' : 'key',
             account: planName(connection),
             coworkers: stopped.map(agent => agent.name),
+            backedUp,
             workspaceName: workspace?.name ?? null,
             reconnectUrl: `${brandAppUrl(brand)}/?${WORKSPACE_PARAM}=${workspaceId}&${RECONNECT_PARAM}=${encodeURIComponent(connection.id)}`,
             boardUrl,
@@ -80,22 +81,30 @@ async function alertSignedOut(supabase: Client, workspaceId: number, conn: Engin
 
 const isSubscription = (provider: Provider) => (PLAN_PROVIDERS as Provider[]).includes(provider)
 
-// A coworker whose own model runs on the account, or one of whose scheduled tasks or triggers does. A
-// backup connection only takes over from a usage limit, never from an account turned away.
-async function stoppedCoworkers(supabase: Client, workspaceId: number, conn: EngineConnection, connectionId: string): Promise<{ id: string; name: string }[]> {
+// The coworkers on the account: whose own model runs on it, or one of whose scheduled tasks or triggers
+// does. One is stopped unless a backup now serves its model (`servedConnectionId`, which an engine
+// older than it does not send). `backedUp`: some ran on it and backups carry every one of them.
+async function coworkersOnIt(supabase: Client, workspaceId: number, conn: EngineConnection, connectionId: string): Promise<{ stopped: { id: string; name: string }[]; backedUp: boolean }> {
     const { data: agents } = await selectMany(supabase, 'agents', ['id', 'name', 'engine_agent_id'] as const, { workspace_id: workspaceId, kind: 'coworker', disabled_at: { isNull: true } }, { column: 'created_at', ascending: true })
     const usage = await getConnectionUsage(conn, connectionId).catch(() => null)
     const automated = new Set(usage?.automations.map(automation => automation.agentId))
 
-    const runsOnIt = async (engineAgentId: string): Promise<boolean> => automated.has(engineAgentId) || (await getAgent(conn, engineAgentId).catch(() => null))?.resolvedConnectionId === connectionId
+    type OnIt = 'stopped' | 'backed-up' | null
+    const onIt = async (engineAgentId: string): Promise<OnIt> => {
+        const detail = await getAgent(conn, engineAgentId).catch(() => null)
+        if (detail?.resolvedConnectionId === connectionId) return (detail.servedConnectionId ?? connectionId) === connectionId ? 'stopped' : 'backed-up'
+        return automated.has(engineAgentId) ? 'stopped' : null
+    }
     const stopped: { id: string; name: string }[] = []
+    let backedUp = 0
     const known = (agents ?? []).filter(agent => agent.name.trim())
     for (let start = 0; start < known.length; start += AGENTS_AT_A_TIME) {
         const batch = known.slice(start, start + AGENTS_AT_A_TIME)
-        const flags = await Promise.all(batch.map(agent => (agent.engine_agent_id ? runsOnIt(agent.engine_agent_id) : false)))
-        stopped.push(...batch.filter((_, index) => flags[index]).map(agent => ({ id: agent.id, name: agent.name.trim() })))
+        const states = await Promise.all(batch.map(agent => (agent.engine_agent_id ? onIt(agent.engine_agent_id) : null)))
+        stopped.push(...batch.filter((_, index) => states[index] === 'stopped').map(agent => ({ id: agent.id, name: agent.name.trim() })))
+        backedUp += states.filter(state => state === 'backed-up').length
     }
-    return stopped
+    return { stopped, backedUp: backedUp > 0 && stopped.length === 0 }
 }
 
 /**

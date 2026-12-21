@@ -172,6 +172,7 @@
             "heading": "{account}からログアウトしました",
             "body": "{count, plural, other {ログインするとすぐに、{workspace}の{coworkers}が再開します。}}",
             "bodyUnnamed": "ログインするとすぐに、{account}で動く{workspace}のコワーカーが再開します。",
+            "bodyBackedUp": "ログインするまで、{workspace}のコワーカーはバックアップモデルで動きます。",
             "button": "{account}にログイン"
         },
         "key": {
@@ -179,6 +180,7 @@
             "heading": "{account}がキーを拒否しました",
             "body": "{count, plural, other {キーを更新するとすぐに、{workspace}の{coworkers}が再開します。}}",
             "bodyUnnamed": "キーを更新するとすぐに、{account}で動く{workspace}のコワーカーが再開します。",
+            "bodyBackedUp": "キーを更新するまで、{workspace}のコワーカーはバックアップモデルで動きます。",
             "button": "キーを更新"
         },
         "app": {

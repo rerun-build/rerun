@@ -172,6 +172,7 @@
             "heading": "{account}: нужно войти заново",
             "body": "{count, plural, one {{coworkers} из {workspace} снова заработает, как только вы войдёте.} few {{coworkers} из {workspace} снова заработают, как только вы войдёте.} many {{coworkers} из {workspace} снова заработают, как только вы войдёте.} other {{coworkers} из {workspace} снова заработают, как только вы войдёте.}}",
             "bodyUnnamed": "Коллеги из {workspace}, которые работают на {account}, снова заработают, как только вы войдёте.",
+            "bodyBackedUp": "Резервные модели ведут коллег из {workspace}, пока вы не войдёте.",
             "button": "Войти в {account}"
         },
         "key": {
@@ -179,6 +180,7 @@
             "heading": "{account}: ключ отклонён",
             "body": "{count, plural, one {{coworkers} из {workspace} снова заработает, как только вы обновите ключ.} few {{coworkers} из {workspace} снова заработают, как только вы обновите ключ.} many {{coworkers} из {workspace} снова заработают, как только вы обновите ключ.} other {{coworkers} из {workspace} снова заработают, как только вы обновите ключ.}}",
             "bodyUnnamed": "Коллеги из {workspace}, которые работают на {account}, снова заработают, как только вы обновите ключ.",
+            "bodyBackedUp": "Резервные модели ведут коллег из {workspace}, пока вы не обновите ключ.",
             "button": "Обновить ключ"
         },
         "app": {

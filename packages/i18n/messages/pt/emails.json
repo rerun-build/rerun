@@ -172,6 +172,7 @@
             "heading": "{account} está desconectado",
             "body": "{count, plural, one {{coworkers} de {workspace} volta a rodar assim que você entrar.} other {{coworkers} de {workspace} voltam a rodar assim que você entrar.}}",
             "bodyUnnamed": "Os coworkers de {workspace} que rodam no {account} voltam a rodar assim que você entrar.",
+            "bodyBackedUp": "Seus modelos de reserva mantêm os coworkers de {workspace} rodando até você entrar.",
             "button": "Entrar no {account}"
         },
         "key": {
@@ -179,6 +180,7 @@
             "heading": "{account} recusou sua chave",
             "body": "{count, plural, one {{coworkers} de {workspace} volta a rodar assim que você a atualizar.} other {{coworkers} de {workspace} voltam a rodar assim que você a atualizar.}}",
             "bodyUnnamed": "Os coworkers de {workspace} que rodam no {account} voltam a rodar assim que você a atualizar.",
+            "bodyBackedUp": "Seus modelos de reserva mantêm os coworkers de {workspace} rodando até você a atualizar.",
             "button": "Atualizar a chave"
         },
         "app": {

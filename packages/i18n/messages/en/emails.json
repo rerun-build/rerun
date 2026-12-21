@@ -196,6 +196,7 @@
             "heading": "{account} is signed out",
             "body": "{count, plural, one {{coworkers} of {workspace} starts again as soon as you sign in.} other {{coworkers} of {workspace} start again as soon as you sign in.}}",
             "bodyUnnamed": "The coworkers of {workspace} that run on {account} start again as soon as you sign in.",
+            "bodyBackedUp": "Your backup models carry the coworkers of {workspace} until you sign in.",
             "button": "Sign in to {account}"
         },
         "key": {
@@ -203,6 +204,7 @@
             "heading": "{account} refused your key",
             "body": "{count, plural, one {{coworkers} of {workspace} starts again as soon as you update it.} other {{coworkers} of {workspace} start again as soon as you update it.}}",
             "bodyUnnamed": "The coworkers of {workspace} that run on {account} start again as soon as you update it.",
+            "bodyBackedUp": "Your backup models carry the coworkers of {workspace} until you update it.",
             "button": "Update the key"
         },
         "app": {

@@ -172,6 +172,7 @@
             "heading": "{account} oturumu kapandı",
             "body": "{count, plural, one {{workspace} çalışma alanından {coworkers}, oturum açtığınız anda yeniden çalışır.} other {{workspace} çalışma alanından {coworkers}, oturum açtığınız anda yeniden çalışır.}}",
             "bodyUnnamed": "{workspace} çalışma alanında {account} ile çalışan coworker'lar, oturum açtığınız anda yeniden çalışır.",
+            "bodyBackedUp": "Oturum açana kadar {workspace} çalışma alanındaki coworker'lar yedek modellerinizle çalışır.",
             "button": "{account} oturumu aç"
         },
         "key": {
@@ -179,6 +180,7 @@
             "heading": "{account} anahtarınızı reddetti",
             "body": "{count, plural, one {{workspace} çalışma alanından {coworkers}, anahtarı güncellediğiniz anda yeniden çalışır.} other {{workspace} çalışma alanından {coworkers}, anahtarı güncellediğiniz anda yeniden çalışır.}}",
             "bodyUnnamed": "{workspace} çalışma alanında {account} ile çalışan coworker'lar, anahtarı güncellediğiniz anda yeniden çalışır.",
+            "bodyBackedUp": "Anahtarı güncelleyene kadar {workspace} çalışma alanındaki coworker'lar yedek modellerinizle çalışır.",
             "button": "Anahtarı güncelle"
         },
         "app": {

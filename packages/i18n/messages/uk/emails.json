@@ -172,6 +172,7 @@
             "heading": "Ви вийшли з {account}",
             "body": "{count, plural, one {{coworkers} з {workspace} знову запрацює, щойно ви увійдете.} few {{coworkers} з {workspace} знову запрацюють, щойно ви увійдете.} many {{coworkers} з {workspace} знову запрацюють, щойно ви увійдете.} other {{coworkers} з {workspace} знову запрацюють, щойно ви увійдете.}}",
             "bodyUnnamed": "Колеги з {workspace}, що працюють на {account}, знову запрацюють, щойно ви увійдете.",
+            "bodyBackedUp": "Резервні моделі ведуть колег з {workspace}, доки ви не увійдете.",
             "button": "Увійти в {account}"
         },
         "key": {
@@ -179,6 +180,7 @@
             "heading": "{account} відхилив ваш ключ",
             "body": "{count, plural, one {{coworkers} з {workspace} знову запрацює, щойно ви його оновите.} few {{coworkers} з {workspace} знову запрацюють, щойно ви його оновите.} many {{coworkers} з {workspace} знову запрацюють, щойно ви його оновите.} other {{coworkers} з {workspace} знову запрацюють, щойно ви його оновите.}}",
             "bodyUnnamed": "Колеги з {workspace}, що працюють на {account}, знову запрацюють, щойно ви оновите ключ.",
+            "bodyBackedUp": "Резервні моделі ведуть колег з {workspace}, доки ви не оновите ключ.",
             "button": "Оновити ключ"
         },
         "app": {

@@ -172,6 +172,7 @@
             "heading": "{account} 已登出",
             "body": "{count, plural, other {您登入後，{workspace} 的 {coworkers} 就會重新開始。}}",
             "bodyUnnamed": "您登入後，{workspace} 中使用 {account} 執行的同事就會重新開始。",
+            "bodyBackedUp": "在您登入之前，{workspace} 的同事由備用模型繼續執行。",
             "button": "登入 {account}"
         },
         "key": {
@@ -179,6 +180,7 @@
             "heading": "{account} 拒絕了您的金鑰",
             "body": "{count, plural, other {您更新金鑰後，{workspace} 的 {coworkers} 就會重新開始。}}",
             "bodyUnnamed": "您更新金鑰後，{workspace} 中使用 {account} 執行的同事就會重新開始。",
+            "bodyBackedUp": "在您更新金鑰之前，{workspace} 的同事由備用模型繼續執行。",
             "button": "更新金鑰"
         },
         "app": {
