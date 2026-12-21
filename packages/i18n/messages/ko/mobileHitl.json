@@ -172,6 +172,7 @@
             "routinesOff": "루틴은 계속 사용할 수 없어요: 이 컴퓨터는 누군가 대화 중일 때만 작동해요",
             "once": "한 번 허용",
             "longer": "더 오래 허용",
+            "allWindows": "{app}의 모든 창",
             "hour": "1시간 동안",
             "tonight": "오늘 밤까지",
             "always": "항상",

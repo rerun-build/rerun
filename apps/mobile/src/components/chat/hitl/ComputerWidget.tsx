@@ -56,13 +56,13 @@ function ScreenWidget({ pending, coworkerName, onAnswer }: HitlWidgetProps) {
         }
     }
 
+    const app = screenAppName(shown?.app ?? '')
     const chooseDuration = () =>
-        showActionSheet({ options: [...SCREEN_GRANT_LASTING.map(duration => t(`computer.screen.${duration}`)), t('computer.screen.cancel')], cancelButtonIndex: SCREEN_GRANT_LASTING.length }, index => {
+        showActionSheet({ title: t('computer.screen.allWindows', { app }), options: [...SCREEN_GRANT_LASTING.map(duration => t(`computer.screen.${duration}`)), t('computer.screen.cancel')], cancelButtonIndex: SCREEN_GRANT_LASTING.length }, index => {
             const duration = SCREEN_GRANT_LASTING[index]
             if (duration) void allow(duration)
         })
 
-    const app = screenAppName(shown?.app ?? '')
     return (
         <HitlCard symbol="shield-check" beam="orange" label={coworkerName ? t('computer.screen.titleBy', { coworker: coworkerName, app, computer: request.computer }) : t('computer.screen.title', { app, computer: request.computer })}>
             {request.reason ? <AppText variant="footnote">{request.reason}</AppText> : null}

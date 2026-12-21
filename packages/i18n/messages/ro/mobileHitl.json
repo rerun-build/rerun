@@ -172,6 +172,7 @@
             "routinesOff": "Rutinele tot nu îl vor folosi: acest computer funcționează doar cât timp cineva este într-un chat",
             "once": "Permiteți o dată",
             "longer": "Permiteți mai mult timp",
+            "allWindows": "Toate ferestrele {app}",
             "hour": "Timp de o oră",
             "tonight": "Până diseară",
             "always": "Mereu",

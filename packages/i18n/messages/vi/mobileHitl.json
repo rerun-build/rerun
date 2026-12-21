@@ -172,6 +172,7 @@
             "routinesOff": "Các tác vụ định kỳ vẫn sẽ không dùng nó: máy tính này chỉ hoạt động khi có người trong chat",
             "once": "Cho phép một lần",
             "longer": "Cho phép lâu hơn",
+            "allWindows": "Tất cả cửa sổ {app}",
             "hour": "Trong 1 giờ",
             "tonight": "Đến tối nay",
             "always": "Luôn luôn",

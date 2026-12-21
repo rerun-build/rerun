@@ -172,6 +172,7 @@
             "routinesOff": "Routinen nutzen ihn trotzdem nicht: Dieser Computer arbeitet nur, solange jemand im Chat ist",
             "once": "Einmal erlauben",
             "longer": "Länger erlauben",
+            "allWindows": "Alle {app}-Fenster",
             "hour": "Für 1 Stunde",
             "tonight": "Bis heute Abend",
             "always": "Immer",

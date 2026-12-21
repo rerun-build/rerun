@@ -172,6 +172,7 @@
             "routinesOff": "Le routine non lo useranno comunque: questo computer funziona solo mentre qualcuno è in chat",
             "once": "Consenti una volta",
             "longer": "Consenti più a lungo",
+            "allWindows": "Tutte le finestre di {app}",
             "hour": "Per 1 ora",
             "tonight": "Fino a stasera",
             "always": "Sempre",

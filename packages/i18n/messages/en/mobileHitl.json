@@ -146,6 +146,7 @@
         "computerLinked": "Linked #{handle}"
     },
     "_context": {
+        "computer.screen.allWindows": "Title of the sheet that keeps an AI coworker's access to the screen for longer (For 1 hour, Until tonight, Always): the yes then covers every window of that app on the person's computer, not just the one on the card. {app} is an app such as Chrome.",
         "actions.notNow": "Declines an ask of a coworker for now (an approval, a sign-in, an app to connect).",
         "actions.explain": "Small button next to 'Not now' on an approval: opens a field to tell the coworker why the action is refused.",
         "steps.position": "Which step of a multi-step card is shown, e.g. 3 / 8.",
@@ -191,6 +192,7 @@
             "routinesOff": "Routines still won’t use it: this computer only works while someone is in a chat",
             "once": "Allow once",
             "longer": "Allow for longer",
+            "allWindows": "All {app} windows",
             "hour": "For 1 hour",
             "tonight": "Until tonight",
             "always": "Always",

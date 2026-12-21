@@ -172,6 +172,7 @@
             "routinesOff": "Les routines ne l'utiliseront pas pour autant : cet ordinateur ne fonctionne que si quelqu'un est dans un chat",
             "once": "Autoriser une fois",
             "longer": "Autoriser plus longtemps",
+            "allWindows": "Toutes les fenêtres de {app}",
             "hour": "Pendant 1 heure",
             "tonight": "Jusqu'à ce soir",
             "always": "Toujours",

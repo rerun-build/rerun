@@ -172,6 +172,7 @@
             "routinesOff": "Routines gebruiken hem nog steeds niet: deze computer werkt alleen als er iemand in een chat is",
             "once": "Eén keer toestaan",
             "longer": "Langer toestaan",
+            "allWindows": "Alle vensters van {app}",
             "hour": "1 uur lang",
             "tonight": "Tot vanavond",
             "always": "Altijd",

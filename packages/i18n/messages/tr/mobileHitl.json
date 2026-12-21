@@ -172,6 +172,7 @@
             "routinesOff": "Rutinler yine de kullanmaz: bu bilgisayar yalnızca sohbette biri varken çalışır",
             "once": "Bir kez izin ver",
             "longer": "Daha uzun süre izin ver",
+            "allWindows": "Tüm {app} pencereleri",
             "hour": "1 saatliğine",
             "tonight": "Bu akşama kadar",
             "always": "Her zaman",

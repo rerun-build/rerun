@@ -33,13 +33,13 @@ describe('ComputerWidget for a window of the screen', () => {
         expect(allowOnComputer).not.toHaveBeenCalled()
     })
 
-    it('keeps the window until tonight before answering yes', async () => {
+    it('keeps the app until tonight before answering yes', async () => {
         jest.mocked(showActionSheet).mockImplementation((_request, onSelect) => onSelect(1))
         const card = props({ computerId: 'c1', always: null, window: WINDOW, lasting })
         await render(<ComputerWidget {...card} />)
         await fireEvent.press(screen.getByLabelText('Allow for longer'))
         await waitFor(() => expect(card.onAnswer).toHaveBeenCalled())
-        expect(jest.mocked(showActionSheet).mock.calls[0][0].options).toEqual(['For 1 hour', 'Until tonight', 'Always', 'Cancel'])
+        expect(jest.mocked(showActionSheet).mock.calls[0][0]).toMatchObject({ title: 'All Conductor windows', options: ['For 1 hour', 'Until tonight', 'Always', 'Cancel'] })
         const tonight = new Date()
         tonight.setHours(23, 59, 0, 0)
         expect(allowOnComputer).toHaveBeenCalledWith({ accessToken: 't', workspaceId: 7 }, 'c1', { kind: 'window', agentId: 'a1', agentName: 'Julia', app: 'Conductor', title: 'rerun-oss · release', until: tonight.toISOString() })
