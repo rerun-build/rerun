@@ -711,6 +711,7 @@
         "screenGrant": {
             "allowOnce": "今回のみ許可",
             "moreDurations": "より長く許可",
+            "allWindows": "{app} のすべてのウィンドウ",
             "routinesOff": "ルーティンでは引き続き使用されません：このコンピューターは誰かがチャットにいるときだけ動作します",
             "menu": {
                 "hour": "1時間",

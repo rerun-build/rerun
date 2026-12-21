@@ -711,6 +711,7 @@
         "screenGrant": {
             "allowOnce": "Eén keer toestaan",
             "moreDurations": "Langer toestaan",
+            "allWindows": "Alle vensters van {app}",
             "routinesOff": "Routines gebruiken hem nog steeds niet: deze computer werkt alleen als er iemand in een chat is",
             "menu": {
                 "hour": "1 uur lang",

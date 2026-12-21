@@ -711,6 +711,7 @@
         "screenGrant": {
             "allowOnce": "Cho phép một lần",
             "moreDurations": "Cho phép lâu hơn",
+            "allWindows": "Tất cả cửa sổ {app}",
             "routinesOff": "Các tác vụ định kỳ vẫn sẽ không dùng nó: máy tính này chỉ hoạt động khi có người trong chat",
             "menu": {
                 "hour": "Trong 1 giờ",

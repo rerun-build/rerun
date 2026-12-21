@@ -711,6 +711,7 @@
         "screenGrant": {
             "allowOnce": "Einmal erlauben",
             "moreDurations": "Länger erlauben",
+            "allWindows": "Alle {app}-Fenster",
             "routinesOff": "Routinen nutzen ihn trotzdem nicht: Dieser Computer arbeitet nur, solange jemand im Chat ist",
             "menu": {
                 "hour": "Für 1 Stunde",

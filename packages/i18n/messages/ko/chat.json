@@ -711,6 +711,7 @@
         "screenGrant": {
             "allowOnce": "한 번 허용",
             "moreDurations": "더 오래 허용",
+            "allWindows": "{app}의 모든 창",
             "routinesOff": "루틴은 계속 사용할 수 없어요: 이 컴퓨터는 누군가 대화 중일 때만 작동해요",
             "menu": {
                 "hour": "1시간 동안",

@@ -133,6 +133,7 @@
         "mentions.cantSee": "Under the name of a teammate in the @ list: the Box (a group of coworkers, a product name) {box} is closed to them, so they cannot be mentioned.",
         "message.notified": "Small grey line under a message the user sent: the teammates it mentioned got a notification. {names} is a list of first names (\"Bruno and Chloé\").",
         "screenStep": "Steps of an AI coworker using one window of a person's own computer (linked to the app) with their mouse and keyboard. #{computer} is the computer's handle, keep the #. {app} is an app such as Chrome.",
+        "computerAccess.screenGrant.allWindows": "Header of the menu that keeps an AI coworker's access to the screen for longer (For 1 hour, Until tonight, Always): the yes then covers every window of that app on the person's computer, not just the one on the card. {app} is an app such as Chrome.",
         "receipt.screen": "A line in the chat after the person allowed or denied an AI coworker ({coworker}) to use one window ({window}, e.g. 'Chrome · ChatGPT') of their computer."
     },
     "actions": {
@@ -847,6 +848,7 @@
         "screenGrant": {
             "allowOnce": "Allow once",
             "moreDurations": "Allow for longer",
+            "allWindows": "All {app} windows",
             "routinesOff": "Routines still won’t use it: this computer only works while someone is in a chat",
             "menu": {
                 "hour": "For 1 hour",

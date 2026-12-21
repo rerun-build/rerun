@@ -711,6 +711,7 @@
         "screenGrant": {
             "allowOnce": "Autoriser une fois",
             "moreDurations": "Autoriser plus longtemps",
+            "allWindows": "Toutes les fenêtres de {app}",
             "routinesOff": "Les routines ne l'utiliseront pas pour autant : cet ordinateur ne fonctionne que si quelqu'un est dans un chat",
             "menu": {
                 "hour": "Pendant 1 heure",

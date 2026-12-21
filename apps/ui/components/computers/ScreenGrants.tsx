@@ -9,14 +9,15 @@ import { Button } from '@/components/ui/button'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { MonitorIcon, XIcon } from '@/lib/icons'
 
-// A lasting yes to one window of this computer, kept by the computer's settings: which coworker, which
-// window, and until when (`until` null: until removed here).
+// A lasting yes to one app of this computer, kept by the computer's settings: which coworker, which
+// app (and, for a yes kept before RER-1540, the one window it covers), and until when (`until` null:
+// until removed here).
 type ScreenGrantItem = { id: string; coworker: string; app: string; title: string; until: string | null }
 
 type ScreenGrantsProps = { grants: ScreenGrantItem[]; reason?: string; onRemove: (id: string) => void }
 
-// In the Screen block of a computer's settings: the windows coworkers keep between sessions and in
-// their routines, each one removed with a click.
+// In the Screen block of a computer's settings: the apps coworkers keep between sessions and in their
+// routines, each one removed with a click.
 export function ScreenGrants({ grants, reason, onRemove }: ScreenGrantsProps) {
     const t = useTranslations('computers.detail.screenGrants')
     const locale = useLocale()

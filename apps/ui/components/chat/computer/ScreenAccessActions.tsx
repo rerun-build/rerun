@@ -4,10 +4,12 @@ import { SCREEN_GRANT_LASTING, type ScreenGrantDuration } from '@rerun/contracts
 import { useTranslations } from 'next-intl'
 
 import { Button } from '@/components/ui/button'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { ChevronDownIcon } from '@/lib/icons'
 
 type ScreenAccessActionsProps = {
+    // The app as people name it: a longer yes keeps every window of it (RER-1540).
+    app: string
     disabled: boolean
     // The computer only works while someone is in a chat: a lasting yes still covers the chats, not the routines.
     routinesOff?: boolean
@@ -16,7 +18,7 @@ type ScreenAccessActionsProps = {
 }
 
 // Deny, then "Allow once" in one click, the longer yes behind its arrow (RER-1098).
-export function ScreenAccessActions({ disabled, routinesOff, onDeny, onAllow }: ScreenAccessActionsProps) {
+export function ScreenAccessActions({ app, disabled, routinesOff, onDeny, onAllow }: ScreenAccessActionsProps) {
     const t = useTranslations('chat.computerAccess')
     return (
         <div className="space-y-2">
@@ -36,6 +38,7 @@ export function ScreenAccessActions({ disabled, routinesOff, onDeny, onAllow }: 
                             </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="w-max min-w-40">
+                            <DropdownMenuLabel>{t('screenGrant.allWindows', { app })}</DropdownMenuLabel>
                             {SCREEN_GRANT_LASTING.map(duration => (
                                 <DropdownMenuItem key={duration} onSelect={() => onAllow(duration)} className="whitespace-nowrap">
                                     {t(`screenGrant.menu.${duration}`)}

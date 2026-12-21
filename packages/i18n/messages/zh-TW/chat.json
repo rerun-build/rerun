@@ -711,6 +711,7 @@
         "screenGrant": {
             "allowOnce": "允許一次",
             "moreDurations": "允許更長時間",
+            "allWindows": "所有 {app} 視窗",
             "routinesOff": "例行工作仍不會使用它：這台電腦只在有人在對話中時運作",
             "menu": {
                 "hour": "1 小時",

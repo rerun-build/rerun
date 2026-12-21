@@ -98,7 +98,7 @@ export function ComputerAccessCard({ request, always, warning, window, coworkerN
             )}
             {(warning ?? always?.warning) && <p className="text-xs text-warning">{warning ?? always?.warning}</p>}
             {screen && shownWindow && screenDurations ? (
-                <ScreenAccessActions disabled={submitted} routinesOff={routinesOff} onDeny={() => decide({ decision: 'declined' })} onAllow={duration => decide({ decision: 'approved', screenFor: duration })} />
+                <ScreenAccessActions app={screenAppName(shownWindow.app)} disabled={submitted} routinesOff={routinesOff} onDeny={() => decide({ decision: 'declined' })} onAllow={duration => decide({ decision: 'approved', screenFor: duration })} />
             ) : (
                 <div className="flex flex-wrap items-center justify-end gap-2">
                     <Button size="sm" variant="destructive" disabled={submitted} onClick={() => decide({ decision: 'declined' })} data-hitl="decline">

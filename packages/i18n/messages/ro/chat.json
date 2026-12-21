@@ -711,6 +711,7 @@
         "screenGrant": {
             "allowOnce": "Permiteți o dată",
             "moreDurations": "Permiteți mai mult timp",
+            "allWindows": "Toate ferestrele {app}",
             "routinesOff": "Rutinele tot nu îl vor folosi: acest computer funcționează doar cât timp cineva este într-un chat",
             "menu": {
                 "hour": "Timp de o oră",

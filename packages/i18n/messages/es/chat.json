@@ -711,6 +711,7 @@
         "screenGrant": {
             "allowOnce": "Permitir una vez",
             "moreDurations": "Permitir por más tiempo",
+            "allWindows": "Todas las ventanas de {app}",
             "routinesOff": "Las rutinas seguirán sin usarla: esta computadora solo funciona mientras alguien está en un chat",
             "menu": {
                 "hour": "Durante 1 hora",

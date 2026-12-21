@@ -711,6 +711,7 @@
         "screenGrant": {
             "allowOnce": "Bir kez izin ver",
             "moreDurations": "Daha uzun süre izin ver",
+            "allWindows": "Tüm {app} pencereleri",
             "routinesOff": "Rutinler yine de kullanmaz: bu bilgisayar yalnızca sohbette biri varken çalışır",
             "menu": {
                 "hour": "1 saatliğine",
