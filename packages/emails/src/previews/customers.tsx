@@ -16,7 +16,7 @@ export const CUSTOMER_PREVIEWS: EmailPreview[] = [
   },
   {
     id: "referral-invite/named",
-    group: "Refer a friend",
+    group: "Invite a friend",
     label: "Three weeks into paying",
     element: <ReferralInvite firstName="Ada" link={`${APP_URL}/i/ada`} cap={12} referralsUrl={`${APP_URL}/?billing=referrals`} appUrl={APP_URL} unsubscribeUrl={`${APP_URL}/unsubscribe`} />,
   },

@@ -13,7 +13,7 @@ export interface ReferralInviteProps {
   link: string;
   /** How many free months referring can earn at most. */
   cap: number;
-  /** Refer a friend, in the workspace's Billing: the friends who joined and the months earned. */
+  /** Invite a friend, a page of My account: the friends who joined and the months earned. */
   referralsUrl: string;
   appUrl: string;
   unsubscribeUrl?: string;
