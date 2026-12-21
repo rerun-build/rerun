@@ -7,6 +7,10 @@
     },
     "display": {
         "theme": "테마",
+        "font": "글꼴",
+        "fontDefault": "기본",
+        "fontSystem": "시스템",
+        "fontSerif": "명조",
         "chatTextSize": "채팅 글자 크기",
         "chatTextSizeHint": "채팅 메시지의 글자 크기만 바뀌어요.",
         "small": "작게",

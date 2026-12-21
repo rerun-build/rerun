@@ -7,6 +7,10 @@
     },
     "display": {
         "theme": "Tema",
+        "font": "Yazı tipi",
+        "fontDefault": "Varsayılan",
+        "fontSystem": "Sistem",
+        "fontSerif": "Serif",
         "chatTextSize": "Sohbet metni boyutu",
         "chatTextSizeHint": "Yalnızca sohbet mesajlarının boyutu değişir.",
         "small": "Küçük",

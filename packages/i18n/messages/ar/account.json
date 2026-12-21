@@ -7,6 +7,10 @@
     },
     "display": {
         "theme": "المظهر",
+        "font": "الخط",
+        "fontDefault": "افتراضي",
+        "fontSystem": "النظام",
+        "fontSerif": "مذيّل",
         "chatTextSize": "حجم نص المحادثة",
         "chatTextSizeHint": "يتغيّر حجم رسائل المحادثة فقط.",
         "small": "صغير",

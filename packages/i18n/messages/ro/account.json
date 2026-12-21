@@ -7,6 +7,10 @@
     },
     "display": {
         "theme": "Temă",
+        "font": "Font",
+        "fontDefault": "Implicit",
+        "fontSystem": "Sistem",
+        "fontSerif": "Serif",
         "chatTextSize": "Dimensiunea textului din chat",
         "chatTextSizeHint": "Doar mesajele din chat își schimbă dimensiunea.",
         "small": "Mic",

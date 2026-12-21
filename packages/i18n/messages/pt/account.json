@@ -7,6 +7,10 @@
     },
     "display": {
         "theme": "Tema",
+        "font": "Fonte",
+        "fontDefault": "Padrão",
+        "fontSystem": "Sistema",
+        "fontSerif": "Serifa",
         "chatTextSize": "Tamanho do texto do chat",
         "chatTextSizeHint": "Só as mensagens do chat mudam de tamanho.",
         "small": "Pequeno",

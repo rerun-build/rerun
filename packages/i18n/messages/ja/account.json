@@ -7,6 +7,10 @@
     },
     "display": {
         "theme": "テーマ",
+        "font": "フォント",
+        "fontDefault": "標準",
+        "fontSystem": "システム",
+        "fontSerif": "明朝",
         "chatTextSize": "チャットの文字サイズ",
         "chatTextSizeHint": "チャットのメッセージだけサイズが変わります。",
         "small": "小",

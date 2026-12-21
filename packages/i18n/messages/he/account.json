@@ -7,6 +7,10 @@
     },
     "display": {
         "theme": "ערכת נושא",
+        "font": "גופן",
+        "fontDefault": "ברירת מחדל",
+        "fontSystem": "מערכת",
+        "fontSerif": "סריף",
         "chatTextSize": "גודל הטקסט בצ'אט",
         "chatTextSizeHint": "רק ההודעות בצ'אט משנות את הגודל.",
         "small": "קטן",

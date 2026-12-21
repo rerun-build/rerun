@@ -7,6 +7,10 @@
     },
     "display": {
         "theme": "Thema",
+        "font": "Lettertype",
+        "fontDefault": "Standaard",
+        "fontSystem": "Systeem",
+        "fontSerif": "Serif",
         "chatTextSize": "Tekstgrootte in de chat",
         "chatTextSizeHint": "Alleen de berichten in de chat veranderen van grootte.",
         "small": "Klein",

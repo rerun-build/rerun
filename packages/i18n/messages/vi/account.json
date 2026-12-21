@@ -7,6 +7,10 @@
     },
     "display": {
         "theme": "Giao diện",
+        "font": "Phông chữ",
+        "fontDefault": "Mặc định",
+        "fontSystem": "Hệ thống",
+        "fontSerif": "Có chân",
         "chatTextSize": "Cỡ chữ trong chat",
         "chatTextSizeHint": "Chỉ cỡ chữ của tin nhắn trong chat thay đổi.",
         "small": "Nhỏ",

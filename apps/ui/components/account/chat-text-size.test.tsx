@@ -4,7 +4,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { ChatTextSizeBootstrap } from '@/components/chat/ChatTextSizeBootstrap'
+import { DisplayPreferencesBootstrap } from '@/components/layout/DisplayPreferencesBootstrap'
 import { setChatTextSize, useChatTextSize } from '@/lib/chat/chat-text-size'
 import { CHAT_TEXT_SIZE_ATTRIBUTE, CHAT_TEXT_SIZE_STORAGE_KEY } from '@/lib/chat/chat-text-size-keys'
 import { readEnterKey } from '@/lib/chat/enter-key'
@@ -74,9 +74,9 @@ describe('setChatTextSize', () => {
     })
 })
 
-describe('ChatTextSizeBootstrap', () => {
+describe('DisplayPreferencesBootstrap', () => {
     const runScript = () => {
-        const markup = renderToStaticMarkup(createElement(ChatTextSizeBootstrap))
+        const markup = renderToStaticMarkup(createElement(DisplayPreferencesBootstrap))
         new Function(markup.replace(/^<script>|<\/script>$/g, ''))()
     }
 

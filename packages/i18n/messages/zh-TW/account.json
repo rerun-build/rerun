@@ -7,6 +7,10 @@
     },
     "display": {
         "theme": "主題",
+        "font": "字型",
+        "fontDefault": "預設",
+        "fontSystem": "系統",
+        "fontSerif": "明體",
         "chatTextSize": "聊天文字大小",
         "chatTextSizeHint": "只有聊天訊息的文字大小會改變。",
         "small": "小",

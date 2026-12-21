@@ -7,6 +7,10 @@
     },
     "display": {
         "theme": "Design",
+        "font": "Schrift",
+        "fontDefault": "Standard",
+        "fontSystem": "System",
+        "fontSerif": "Serif",
         "chatTextSize": "Textgröße im Chat",
         "chatTextSizeHint": "Nur die Nachrichten im Chat ändern ihre Größe.",
         "small": "Klein",

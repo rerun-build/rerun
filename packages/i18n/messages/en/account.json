@@ -23,6 +23,10 @@
         "display.enterKeySendHint": "Under the Enter key setting when Enter sends: Shift + Enter is the key that adds a line break. Keep 'Shift + Enter' as keys.",
         "display.enterKeyNewLineHint": "Under the Enter key setting when Enter starts a new line. {mod} is ⌘ on a Mac, Ctrl elsewhere: that key plus Enter sends the message.",
         "display.theme": "Row label of the light/dark/system theme switch.",
+        "display.font": "Row label of a setting: the typeface of the whole app, for this person on this device only.",
+        "display.fontDefault": "One of three options of the font setting: the app's usual typeface. Keep it one short word.",
+        "display.fontSystem": "One of three options of the font setting: the typeface of the person's operating system. Keep it one short word.",
+        "display.fontSerif": "One of three options of the font setting: a serif typeface (in Japanese the Mincho style, in Chinese Song/Ming, in Korean Myeongjo). Use the usual word for that style in the language. Keep it one short word.",
         "display.reduceMotion": "Label of a switch in the Display section of the Preferences settings page that stops the animations of the app, for this person on this device only."
     },
     "language": {
@@ -33,6 +37,10 @@
     },
     "display": {
         "theme": "Theme",
+        "font": "Font",
+        "fontDefault": "Default",
+        "fontSystem": "System",
+        "fontSerif": "Serif",
         "chatTextSize": "Chat text size",
         "chatTextSizeHint": "Only the messages of the chat change size.",
         "small": "Small",

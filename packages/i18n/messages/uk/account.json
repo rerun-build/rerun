@@ -7,6 +7,10 @@
     },
     "display": {
         "theme": "Тема",
+        "font": "Шрифт",
+        "fontDefault": "Стандартний",
+        "fontSystem": "Системний",
+        "fontSerif": "Із засічками",
         "chatTextSize": "Розмір тексту в чаті",
         "chatTextSizeHint": "Змінюється розмір лише повідомлень у чаті.",
         "small": "Малий",

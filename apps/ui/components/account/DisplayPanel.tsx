@@ -11,6 +11,8 @@ import { PanelList } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { Segmented } from '@/components/ui/segmented'
 import { useModKeyLabel } from '@/hooks/useModKeyLabel'
+import { setAppFont, useAppFont } from '@/lib/app-font'
+import { APP_FONTS } from '@/lib/app-font-keys'
 import { setLinkTarget, useLinkTarget } from '@/lib/browser/link-target'
 import { setChatTextSize, useChatTextSize } from '@/lib/chat/chat-text-size'
 import { isDesktopShell } from '@/lib/desktop-shell/client'
@@ -19,11 +21,15 @@ import { ENTER_KEY_MODES, setEnterKey, useEnterKey } from '@/lib/chat/enter-key'
 
 const OPTION_LABEL = { small: 'small', default: 'default', large: 'large' } as const
 const ENTER_KEY_LABEL = { send: 'enterKeySend', newline: 'enterKeyNewLine' } as const
+const FONT_LABEL = { default: 'fontDefault', system: 'fontSystem', serif: 'fontSerif' } as const
+// Each option is written in the font it picks.
+const FONT_PREVIEW = { default: 'font-default', system: 'font-[system-ui]', serif: 'font-serif' } as const
 
 // Every row applies at once and stays on this device: there is nothing to save.
 export function DisplayPanel() {
     const t = useTranslations('account.display')
     const size = useChatTextSize()
+    const font = useAppFont()
     const enterKey = useEnterKey()
     const mod = useModKeyLabel()
     const linkTarget = useLinkTarget()
@@ -33,6 +39,18 @@ export function DisplayPanel() {
         <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-4 py-5">
             <PanelList>
                 <PanelRow title={t('theme')} actions={<ThemeToggle className="shrink-0 shadow-none" />} />
+                <PanelRow
+                    title={t('font')}
+                    actions={
+                        <Segmented
+                            variant="compact"
+                            label={t('font')}
+                            value={font}
+                            onChange={setAppFont}
+                            options={APP_FONTS.map(value => ({ value, label: t(FONT_LABEL[value]), content: <span className={FONT_PREVIEW[value]}>{t(FONT_LABEL[value])}</span> }))}
+                        />
+                    }
+                />
                 <PanelRow
                     title={t('chatTextSize')}
                     description={t('chatTextSizeHint')}
