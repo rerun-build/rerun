@@ -2,6 +2,39 @@
     "agentPicker": {
         "open": "{tab, select, chat {Chat openen voor {name}} actions {Te doen openen voor {name}} services {Apps openen voor {name}} mcp {MCP openen voor {name}} skills {Skills openen voor {name}} data {Database openen voor {name}} memories {Kennis openen voor {name}} files {Bestanden openen voor {name}} scheduled {Routines openen voor {name}} triggers {Triggers openen voor {name}} other {{name}}}"
     },
+    "meeting": {
+        "event": {
+            "joined": "Deelgenomen",
+            "waiting": "Wacht om binnengelaten te worden",
+            "admitted": "Binnengelaten",
+            "posted": "Geschreven in de gespreks-chat",
+            "left": "Verlaten",
+            "recapSent": "Samenvatting verstuurd",
+            "failed": "Deelnemen mislukt"
+        },
+        "failure": {
+            "invalidLink": "Deze link opent geen gesprek",
+            "denied": "De host heeft niet binnengelaten",
+            "removed": "Uit het gesprek verwijderd",
+            "unavailable": "Gesprek niet bereikbaar",
+            "cancelled": "Grotere machine nodig",
+            "busy": "Al in een ander gesprek"
+        },
+        "open": "Gesprek openen",
+        "leave": "Verlaten",
+        "retry": "Opnieuw proberen",
+        "actions": "{count, plural, =0 {Geen acties} one {# actie} other {# acties}}",
+        "actionFailed": "Gesprek niet bereikbaar",
+        "needsMachine": {
+            "title": "Beschikbaar vanaf {size}",
+            "description": "Grotere machine nodig"
+        },
+        "sizes": {
+            "small": "Klein",
+            "medium": "Middel",
+            "large": "Groot"
+        }
+    },
     "connect": {
         "added": "{name} toegevoegd",
         "connectedNote": "Verbonden, de coworker kan het gebruiken",
@@ -97,6 +130,7 @@
         "copy": "Link kopiëren",
         "copied": "Gekopieerd",
         "open": "Openen",
+        "reload": "Opnieuw laden",
         "updateFailed": "Kon de link niet bijwerken",
         "fallbackCoworker": "Je coworker",
         "fallbackWorkspace": "Workspace",
@@ -105,8 +139,7 @@
             "workspace": "Leden van {workspace}",
             "password": "Iedereen met het wachtwoord",
             "invited": "Alleen mensen die je uitnodigt"
-        },
-        "reload": "Opnieuw laden"
+        }
     },
     "routineOffer": {
         "title": "{name} heeft de eerste taak afgerond",

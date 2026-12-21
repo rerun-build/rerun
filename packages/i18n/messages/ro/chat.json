@@ -759,6 +759,34 @@
         "answered": "A răspuns",
         "viewReport": "Vezi raportul"
     },
+    "meeting": {
+        "event": {
+            "joined": "A intrat",
+            "waiting": "Așteaptă să fie primit",
+            "admitted": "Primit în apel",
+            "posted": "A scris în chatul apelului",
+            "left": "A ieșit",
+            "recapSent": "Rezumat trimis",
+            "failed": "Nu a putut intra"
+        },
+        "failure": {
+            "invalidLink": "Acest link nu deschide un apel",
+            "denied": "Gazda nu l-a primit",
+            "removed": "Scos din apel",
+            "unavailable": "Apelul nu a putut fi accesat",
+            "cancelled": "Apelurile necesită o mașină mai mare",
+            "busy": "Deja în alt apel"
+        },
+        "open": "Deschideți apelul",
+        "leave": "Ieșiți",
+        "retry": "Reîncercați",
+        "actions": "{count, plural, =0 {Nicio acțiune} one {# acțiune} few {# acțiuni} other {# de acțiuni}}",
+        "needsMachine": {
+            "title": "Disponibil de la {size}",
+            "description": "Apelurile necesită o mașină mai mare",
+            "upgrade": "Treceți la {size}"
+        }
+    },
     "featureRequest": {
         "kinds": {
             "feature": "Funcționalitate",

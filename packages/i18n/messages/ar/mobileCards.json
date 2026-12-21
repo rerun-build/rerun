@@ -2,6 +2,39 @@
     "agentPicker": {
         "open": "{tab, select, chat {فتح المحادثة لـ {name}} actions {فتح المهام لـ {name}} services {فتح التطبيقات لـ {name}} mcp {فتح MCP لـ {name}} skills {فتح المهارات لـ {name}} data {فتح قاعدة البيانات لـ {name}} memories {فتح المعرفة لـ {name}} files {فتح الملفات لـ {name}} scheduled {فتح المهام الدورية لـ {name}} triggers {فتح المشغّلات لـ {name}} other {{name}}}"
     },
+    "meeting": {
+        "event": {
+            "joined": "انضم",
+            "waiting": "بانتظار السماح له بالدخول",
+            "admitted": "سُمح له",
+            "posted": "كتب في دردشة المكالمة",
+            "left": "غادر",
+            "recapSent": "تم إرسال الملخص",
+            "failed": "تعذر الانضمام"
+        },
+        "failure": {
+            "invalidLink": "هذا الرابط لا يفتح مكالمة",
+            "denied": "لم يسمح له المضيف بالدخول",
+            "removed": "أُزيل من المكالمة",
+            "unavailable": "تعذر الوصول إلى المكالمة",
+            "cancelled": "المكالمات تتطلب جهازًا أكبر",
+            "busy": "في مكالمة أخرى بالفعل"
+        },
+        "open": "افتح المكالمة",
+        "leave": "غادر",
+        "retry": "حاول مرة أخرى",
+        "actions": "{count, plural, =0 {لا إجراءات} zero {لا إجراءات} one {إجراء واحد} two {إجراءان} few {# إجراءات} many {# إجراءً} other {# إجراء}}",
+        "actionFailed": "تعذر الوصول إلى المكالمة",
+        "needsMachine": {
+            "title": "متاح من {size}",
+            "description": "المكالمات تتطلب جهازًا أكبر"
+        },
+        "sizes": {
+            "small": "صغير",
+            "medium": "متوسط",
+            "large": "كبير"
+        }
+    },
     "connect": {
         "added": "تمت إضافة {name}",
         "connectedNote": "متصل، يمكن للزميل استخدامه",
@@ -97,6 +130,7 @@
         "copy": "نسخ الرابط",
         "copied": "تم النسخ",
         "open": "فتح",
+        "reload": "إعادة التحميل",
         "updateFailed": "تعذّر تحديث الرابط",
         "fallbackCoworker": "زميلك",
         "fallbackWorkspace": "مساحة العمل",
@@ -105,8 +139,7 @@
             "workspace": "أعضاء {workspace}",
             "password": "أي شخص لديه كلمة المرور",
             "invited": "من تدعوهم فقط"
-        },
-        "reload": "إعادة التحميل"
+        }
     },
     "routineOffer": {
         "title": "أنهى {name} مهمته الأولى",

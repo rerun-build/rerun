@@ -431,6 +431,11 @@
                 "blurb": "Bağlı bilgisayarlarda çalışır",
                 "help": "Coworker'ın, kişilerin {brand} masaüstü uygulamasından çalışma alanına bağladığı ve # ile adlandırılan bilgisayarlarda komut çalıştırmasına, dosya okuyup yazmasına ve uzun işler başlatmasına izin verir. Bilgisayarın sahibi aksini belirtmedikçe her komut ve izin verilenlerin dışındaki her klasör, sohbetteki kişinin onayını bekler."
             },
+            "meetings": {
+                "label": "Aramalara katıl",
+                "blurb": "Google Meet",
+                "help": "Coworker'ın bir Google Meet aramasına bağlantı veya davet üzerinden kendi adıyla katılımcı olarak katılmasını sağlar. Aramada biri ona seslendiğinde arama sohbetinden yanıt verir, ardından özeti ve kararlaştırılan eylemleri yazar. Aramalar Orta veya daha büyük bir makine gerektirir."
+            },
             "paidData": {
                 "label": "Müşteri adayı, veri, medya",
                 "blurb": "{brand} kredilerinizden ödenir",

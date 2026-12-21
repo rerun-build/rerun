@@ -2,6 +2,39 @@
     "agentPicker": {
         "open": "{tab, select, chat {Mở Chat của {name}} actions {Mở Cần xử lý của {name}} services {Mở Ứng dụng của {name}} mcp {Mở MCP của {name}} skills {Mở Skill của {name}} data {Mở Cơ sở dữ liệu của {name}} memories {Mở Kiến thức của {name}} files {Mở Tệp của {name}} scheduled {Mở Tác vụ định kỳ của {name}} triggers {Mở Trigger của {name}} other {{name}}}"
     },
+    "meeting": {
+        "event": {
+            "joined": "Đã tham gia",
+            "waiting": "Đang chờ được cho vào",
+            "admitted": "Đã được cho vào",
+            "posted": "Đã viết trong chat của cuộc gọi",
+            "left": "Đã rời đi",
+            "recapSent": "Đã gửi bản tóm tắt",
+            "failed": "Không tham gia được"
+        },
+        "failure": {
+            "invalidLink": "Liên kết này không mở được cuộc gọi",
+            "denied": "Người chủ trì không cho vào",
+            "removed": "Đã bị mời ra khỏi cuộc gọi",
+            "unavailable": "Không kết nối được cuộc gọi",
+            "cancelled": "Cuộc gọi cần máy mạnh hơn",
+            "busy": "Đang ở trong cuộc gọi khác"
+        },
+        "open": "Mở cuộc gọi",
+        "leave": "Rời đi",
+        "retry": "Thử lại",
+        "actions": "{count, plural, =0 {Không có việc cần làm} other {# việc cần làm}}",
+        "actionFailed": "Không kết nối được cuộc gọi",
+        "needsMachine": {
+            "title": "Có từ {size}",
+            "description": "Cuộc gọi cần máy mạnh hơn"
+        },
+        "sizes": {
+            "small": "Nhỏ",
+            "medium": "Vừa",
+            "large": "Lớn"
+        }
+    },
     "connect": {
         "added": "Đã thêm {name}",
         "connectedNote": "Đã kết nối, coworker có thể dùng",
@@ -97,6 +130,7 @@
         "copy": "Sao chép liên kết",
         "copied": "Đã sao chép",
         "open": "Mở",
+        "reload": "Tải lại",
         "updateFailed": "Không cập nhật được liên kết",
         "fallbackCoworker": "Coworker của bạn",
         "fallbackWorkspace": "Workspace",
@@ -105,8 +139,7 @@
             "workspace": "Thành viên {workspace}",
             "password": "Bất kỳ ai có mật khẩu",
             "invited": "Chỉ những người bạn mời"
-        },
-        "reload": "Tải lại"
+        }
     },
     "routineOffer": {
         "title": "{name} đã hoàn thành tác vụ đầu tiên",

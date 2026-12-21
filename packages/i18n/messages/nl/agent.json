@@ -431,6 +431,11 @@
                 "blurb": "Werken op de pc's die mensen koppelden",
                 "help": "Laat de coworker commando's uitvoeren, bestanden lezen en schrijven en lange taken starten op de computers die mensen vanuit de {brand}-desktop-app aan de workspace koppelden, genoemd met #. Elk commando en elke map buiten de toegestane wacht op een ja van de persoon in de chat, tenzij de eigenaar van de computer anders heeft ingesteld."
             },
+            "meetings": {
+                "label": "Gesprekken joinen",
+                "blurb": "Google Meet",
+                "help": "Laat de coworker als deelnemer aan een Google Meet-gesprek meedoen, onder zijn eigen naam, via een link of een uitnodiging. Hij antwoordt in de gespreks-chat als iemand hem aanspreekt en schrijft daarna de samenvatting en de afgesproken acties. Gesprekken hebben een Medium-machine of groter nodig."
+            },
             "paidData": {
                 "label": "Leads, data & media",
                 "blurb": "Betaald met je {brand}-credits",

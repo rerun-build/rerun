@@ -547,6 +547,11 @@
                 "blurb": "Work on the PCs people linked",
                 "help": "Lets the coworker run commands, read and write files and start long jobs on the computers people linked to the workspace from the {brand} desktop app, named with #. Every command and every folder outside the allowed ones waits for the yes of the person in the chat, unless the computer's owner said otherwise."
             },
+            "meetings": {
+                "label": "Join calls",
+                "blurb": "Google Meet",
+                "help": "Lets the coworker join a Google Meet call as a participant, under its own name, from a link or an invitation. It answers in the call chat when someone speaks to it, then writes the summary and the actions agreed. Calls need a Medium machine or larger."
+            },
             "paidData": {
                 "label": "Leads, data & media",
                 "blurb": "Paid from your {brand} credits",

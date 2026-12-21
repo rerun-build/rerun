@@ -2,6 +2,39 @@
     "agentPicker": {
         "open": "{tab, select, chat {打开 {name} 的聊天} actions {打开 {name} 的待处理} services {打开 {name} 的应用} mcp {打开 {name} 的 MCP} skills {打开 {name} 的技能} data {打开 {name} 的数据库} memories {打开 {name} 的知识} files {打开 {name} 的文件} scheduled {打开 {name} 的例行任务} triggers {打开 {name} 的触发器} other {{name}}}"
     },
+    "meeting": {
+        "event": {
+            "joined": "已加入",
+            "waiting": "等待放行",
+            "admitted": "已放行",
+            "posted": "已在通话聊天中发言",
+            "left": "已离开",
+            "recapSent": "摘要已发送",
+            "failed": "无法加入"
+        },
+        "failure": {
+            "invalidLink": "此链接无法打开通话",
+            "denied": "主持人未放行",
+            "removed": "已被移出通话",
+            "unavailable": "无法连接通话",
+            "cancelled": "通话需要更大的机器",
+            "busy": "已在另一个通话中"
+        },
+        "open": "打开通话",
+        "leave": "离开",
+        "retry": "重试",
+        "actions": "{count, plural, =0 {无待办} other {# 项待办}}",
+        "actionFailed": "无法连接通话",
+        "needsMachine": {
+            "title": "{size}起可用",
+            "description": "通话需要更大的机器"
+        },
+        "sizes": {
+            "small": "小型",
+            "medium": "中型",
+            "large": "大型"
+        }
+    },
     "connect": {
         "added": "已添加 {name}",
         "connectedNote": "已连接，同事可以使用了",
@@ -97,6 +130,7 @@
         "copy": "复制链接",
         "copied": "已复制",
         "open": "打开",
+        "reload": "重新加载",
         "updateFailed": "无法更新链接",
         "fallbackCoworker": "您的同事",
         "fallbackWorkspace": "工作区",
@@ -105,8 +139,7 @@
             "workspace": "{workspace} 的成员",
             "password": "任何拥有密码的人",
             "invited": "仅限您邀请的人"
-        },
-        "reload": "重新加载"
+        }
     },
     "routineOffer": {
         "title": "{name} 完成了第一项任务",

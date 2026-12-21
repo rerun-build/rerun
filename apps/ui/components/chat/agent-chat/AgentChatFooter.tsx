@@ -15,12 +15,14 @@ type AgentChatFooterProps = {
     proposals: Omit<ComponentProps<typeof SkillProposalDock>, 'agentId'>
     // The offer to make the first real mission of a trial a routine (RoutineOfferDock).
     routineOffer?: ReactNode
+    // The video call the coworker sits in, on the composer while it lasts.
+    meeting?: ReactNode
     // The field at the bottom: the composer, the install's gate, or nothing while a request holds it.
     field: { key: 'composer' | 'install-gate'; content: ReactNode } | null
 }
 
-/** The bottom of a coworker's conversation: the unread alert, the routine offer, the pinned skill proposals, and the field. */
-export function AgentChatFooter({ agentId, alert, proposals, routineOffer, field }: AgentChatFooterProps) {
+/** The bottom of a coworker's conversation: the unread alert, the routine offer, the pinned skill proposals, the live call, and the field. */
+export function AgentChatFooter({ agentId, alert, proposals, routineOffer, meeting, field }: AgentChatFooterProps) {
     return (
         <div className="border-t border-border p-3 *:mx-auto *:max-w-[var(--chat-column,none)]">
             <AnimatePresence initial={false}>
@@ -32,6 +34,7 @@ export function AgentChatFooter({ agentId, alert, proposals, routineOffer, field
             </AnimatePresence>
             {routineOffer}
             <SkillProposalDock agentId={agentId} {...proposals} />
+            {meeting}
             <AnimatePresence initial={false} mode="popLayout">
                 {field && (
                     <motion.div key={field.key} {...SLIDE} className={field.key === 'composer' ? 'overflow-hidden pb-px' : 'overflow-hidden'}>

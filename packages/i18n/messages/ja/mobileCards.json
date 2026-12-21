@@ -2,6 +2,39 @@
     "agentPicker": {
         "open": "{tab, select, chat {{name}のチャットを開く} actions {{name}の対応待ちを開く} services {{name}のアプリを開く} mcp {{name}のMCPを開く} skills {{name}のスキルを開く} data {{name}のデータベースを開く} memories {{name}のナレッジを開く} files {{name}のファイルを開く} scheduled {{name}のルーティンを開く} triggers {{name}のトリガーを開く} other {{name}}}"
     },
+    "meeting": {
+        "event": {
+            "joined": "参加しました",
+            "waiting": "入室の許可待ち",
+            "admitted": "入室しました",
+            "posted": "通話のチャットに書き込みました",
+            "left": "退出しました",
+            "recapSent": "要約を送信しました",
+            "failed": "参加できませんでした"
+        },
+        "failure": {
+            "invalidLink": "このリンクでは通話を開けません",
+            "denied": "ホストが入室を許可しませんでした",
+            "removed": "通話から退出させられました",
+            "unavailable": "通話に接続できませんでした",
+            "cancelled": "通話にはより大きなマシンが必要です",
+            "busy": "すでに別の通話に参加中"
+        },
+        "open": "通話を開く",
+        "leave": "退出",
+        "retry": "再試行",
+        "actions": "{count, plural, =0 {アクションなし} other {#件のアクション}}",
+        "actionFailed": "通話に接続できませんでした",
+        "needsMachine": {
+            "title": "{size}から利用できます",
+            "description": "通話にはより大きなマシンが必要です"
+        },
+        "sizes": {
+            "small": "スモール",
+            "medium": "ミディアム",
+            "large": "ラージ"
+        }
+    },
     "connect": {
         "added": "{name}を追加しました",
         "connectedNote": "接続済み。コワーカーが使用できます",
@@ -97,6 +130,7 @@
         "copy": "リンクをコピー",
         "copied": "コピーしました",
         "open": "開く",
+        "reload": "再読み込み",
         "updateFailed": "リンクを更新できませんでした",
         "fallbackCoworker": "あなたのコワーカー",
         "fallbackWorkspace": "ワークスペース",
@@ -105,8 +139,7 @@
             "workspace": "{workspace}のメンバー",
             "password": "パスワードを知っている全員",
             "invited": "招待した人のみ"
-        },
-        "reload": "再読み込み"
+        }
     },
     "routineOffer": {
         "title": "{name}が最初の作業を完了しました",

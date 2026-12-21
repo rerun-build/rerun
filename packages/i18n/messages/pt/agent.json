@@ -431,6 +431,11 @@
                 "blurb": "Trabalhar nos PCs vinculados",
                 "help": "Permite que o coworker execute comandos, leia e escreva arquivos e inicie tarefas longas nos computadores que as pessoas vincularam ao workspace pelo app desktop do {brand}, chamados com #. Cada comando e cada pasta fora das permitidas aguarda o sim da pessoa no chat, a menos que o dono do computador tenha decidido o contrário."
             },
+            "meetings": {
+                "label": "Entrar em chamadas",
+                "blurb": "Google Meet",
+                "help": "Permite que o coworker entre em uma chamada do Google Meet como participante, com o próprio nome, a partir de um link ou de um convite. Ele responde no chat da chamada quando alguém fala com ele e depois escreve o resumo e as ações combinadas. As chamadas precisam de uma máquina Medium ou maior."
+            },
             "paidData": {
                 "label": "Leads, dados e mídia",
                 "blurb": "Pago com seus créditos {brand}",

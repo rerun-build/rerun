@@ -431,6 +431,11 @@
                 "blurb": "Auf verknüpften PCs arbeiten",
                 "help": "Erlaubt dem Coworker, Befehle auszuführen, Dateien zu lesen und zu schreiben und lange Aufgaben auf den Computern zu starten, die Personen über die {brand}-Desktop-App mit dem Workspace verknüpft haben, benannt mit #. Jeder Befehl und jeder Ordner außerhalb der erlaubten wartet auf das Ja der Person im Chat, es sei denn, der Besitzer des Computers hat es anders festgelegt."
             },
+            "meetings": {
+                "label": "Anrufen beitreten",
+                "blurb": "Google Meet",
+                "help": "Lässt den Coworker einem Google-Meet-Anruf als Teilnehmer beitreten, unter eigenem Namen, über einen Link oder eine Einladung. Er antwortet im Anruf-Chat, wenn ihn jemand anspricht, und schreibt danach die Zusammenfassung und die vereinbarten Aufgaben. Anrufe brauchen eine Medium-Maschine oder größer."
+            },
             "paidData": {
                 "label": "Leads, Daten & Medien",
                 "blurb": "Bezahlt aus deinem {brand}-Guthaben",

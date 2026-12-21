@@ -759,6 +759,34 @@
         "answered": "Yanıtladı",
         "viewReport": "Raporu görüntüle"
     },
+    "meeting": {
+        "event": {
+            "joined": "Katıldı",
+            "waiting": "Kabul edilmeyi bekliyor",
+            "admitted": "Kabul edildi",
+            "posted": "Arama sohbetine yazdı",
+            "left": "Ayrıldı",
+            "recapSent": "Özet gönderildi",
+            "failed": "Katılamadı"
+        },
+        "failure": {
+            "invalidLink": "Bu bağlantı bir aramayı açmıyor",
+            "denied": "Toplantı sahibi kabul etmedi",
+            "removed": "Aramadan çıkarıldı",
+            "unavailable": "Aramaya ulaşılamadı",
+            "cancelled": "Daha büyük makine gerekir",
+            "busy": "Zaten başka bir aramada"
+        },
+        "open": "Aramayı aç",
+        "leave": "Ayrıl",
+        "retry": "Tekrar dene",
+        "actions": "{count, plural, =0 {Eylem yok} one {# eylem} other {# eylem}}",
+        "needsMachine": {
+            "title": "{size} ve üzerinde kullanılabilir",
+            "description": "Daha büyük makine gerekir",
+            "upgrade": "Şuna geç: {size}"
+        }
+    },
     "featureRequest": {
         "kinds": {
             "feature": "Özellik",

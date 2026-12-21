@@ -759,6 +759,34 @@
         "answered": "Ha risposto",
         "viewReport": "Vedi rapporto"
     },
+    "meeting": {
+        "event": {
+            "joined": "Si è unito",
+            "waiting": "In attesa di essere ammesso",
+            "admitted": "Ammesso",
+            "posted": "Ha scritto nella chat",
+            "left": "È uscito",
+            "recapSent": "Riepilogo inviato",
+            "failed": "Impossibile unirsi"
+        },
+        "failure": {
+            "invalidLink": "Questo link non apre una chiamata",
+            "denied": "L'organizzatore non l'ha ammesso",
+            "removed": "Rimosso dalla chiamata",
+            "unavailable": "Chiamata non raggiungibile",
+            "cancelled": "Serve una macchina più grande",
+            "busy": "Già in un'altra chiamata"
+        },
+        "open": "Apri la chiamata",
+        "leave": "Esci",
+        "retry": "Riprova",
+        "actions": "{count, plural, =0 {Nessuna azione} one {# azione} many {# azioni} other {# azioni}}",
+        "needsMachine": {
+            "title": "Disponibile da {size}",
+            "description": "Serve una macchina più grande",
+            "upgrade": "Passa a {size}"
+        }
+    },
     "featureRequest": {
         "kinds": {
             "feature": "Funzionalità",

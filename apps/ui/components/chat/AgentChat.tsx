@@ -11,6 +11,8 @@ import { RoutineOfferDock } from '@/components/chat/RoutineOfferDock'
 import { AgentChatPendingHitl } from '@/components/chat/agent-chat/AgentChatPendingHitl'
 import { useAlertAcknowledge } from '@/components/chat/agent-chat/useAlertAcknowledge'
 import { useChatModelControls } from '@/components/chat/agent-chat/useChatModelControls'
+import { MeetingCard } from '@/components/chat/meeting/MeetingCard'
+import { latestStartedMeeting } from '@/components/chat/meeting/meeting-dock'
 import { useCoworkerConversation, type AgentChatSessionInsert } from '@/components/chat/agent-chat/useCoworkerConversation'
 import { useCoworkerHistory } from '@/components/chat/agent-chat/useCoworkerHistory'
 import { useCoworkerQueue } from '@/components/chat/agent-chat/useCoworkerQueue'
@@ -439,6 +441,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     const activityLoader = showLoader && !stepGroupShowsActivity(messages.at(-1)) ? <ChatActivityLoader agentId={agentId} message={messages.at(-1)} indicator={<AgentBuddy agentId={agentId} mood="working" size={24} facing="right" />} /> : null
     const modelSlot = <ModelSelector agentId={agentId} agentName={agentName} conversationId={conversationId} pickerKey={uid} {...models.selectorReports} />
     const switchModelAndContinue = features.modelPicker ? models.switchModelAndContinue : undefined
+    const dockedMeeting = latestStartedMeeting(messages)
 
     return (
         <FeatureRequestConversationProvider value={featureRequestConversation}>
@@ -539,6 +542,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                         alert={alert.pendingAlert ? { message: alert.pendingAlert.message, at: alert.alertAt, pending: alert.acknowledging, onAcknowledge: () => void alert.acknowledgeAlert(), onRunAnyway: alert.pendingAlert.held ? () => void alert.runHeldAnyway() : undefined, runningAnyway: alert.runningAnyway } : null}
                         proposals={{ proposals: skillProposals.pinned, pendingId: skillProposals.pendingId, onDecide: skillProposals.decide }}
                         routineOffer={<RoutineOfferDock agentId={agentId} sessionId={sessionId ?? null} runStatus={status} />}
+                        meeting={dockedMeeting && <MeetingCard key={dockedMeeting.meetingId} started={dockedMeeting} docked />}
                         field={
                             !composerKept
                                 ? null

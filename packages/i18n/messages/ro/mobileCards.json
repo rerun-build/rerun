@@ -2,6 +2,39 @@
     "agentPicker": {
         "open": "{tab, select, chat {Deschideți Chat pentru {name}} actions {Deschideți De rezolvat pentru {name}} services {Deschideți Aplicații pentru {name}} mcp {Deschideți MCP pentru {name}} skills {Deschideți Skill-uri pentru {name}} data {Deschideți Bază de date pentru {name}} memories {Deschideți Cunoștințe pentru {name}} files {Deschideți Fișiere pentru {name}} scheduled {Deschideți Rutine pentru {name}} triggers {Deschideți Declanșatoare pentru {name}} other {{name}}}"
     },
+    "meeting": {
+        "event": {
+            "joined": "A intrat",
+            "waiting": "Așteaptă să fie primit",
+            "admitted": "Primit în apel",
+            "posted": "A scris în chatul apelului",
+            "left": "A ieșit",
+            "recapSent": "Rezumat trimis",
+            "failed": "Nu a putut intra"
+        },
+        "failure": {
+            "invalidLink": "Acest link nu deschide un apel",
+            "denied": "Gazda nu l-a primit",
+            "removed": "Scos din apel",
+            "unavailable": "Apelul nu a putut fi accesat",
+            "cancelled": "Apelurile necesită o mașină mai mare",
+            "busy": "Deja în alt apel"
+        },
+        "open": "Deschideți apelul",
+        "leave": "Ieșiți",
+        "retry": "Reîncercați",
+        "actions": "{count, plural, =0 {Nicio acțiune} one {# acțiune} few {# acțiuni} other {# de acțiuni}}",
+        "actionFailed": "Apelul nu a putut fi accesat",
+        "needsMachine": {
+            "title": "Disponibil de la {size}",
+            "description": "Apelurile necesită o mașină mai mare"
+        },
+        "sizes": {
+            "small": "Mică",
+            "medium": "Medie",
+            "large": "Mare"
+        }
+    },
     "connect": {
         "added": "{name} a fost adăugat",
         "connectedNote": "Conectat, coworkerul îl poate folosi",
@@ -97,6 +130,7 @@
         "copy": "Copiați linkul",
         "copied": "Copiat",
         "open": "Deschideți",
+        "reload": "Reîncarcă",
         "updateFailed": "Linkul nu a putut fi actualizat",
         "fallbackCoworker": "Coworkerul dumneavoastră",
         "fallbackWorkspace": "Spațiu de lucru",
@@ -105,8 +139,7 @@
             "workspace": "Membrii din {workspace}",
             "password": "Oricine are parola",
             "invited": "Doar persoanele invitate"
-        },
-        "reload": "Reîncarcă"
+        }
     },
     "routineOffer": {
         "title": "{name} a terminat prima sarcină",

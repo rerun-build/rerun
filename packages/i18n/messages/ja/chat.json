@@ -759,6 +759,34 @@
         "answered": "回答済み",
         "viewReport": "レポートを見る"
     },
+    "meeting": {
+        "event": {
+            "joined": "参加しました",
+            "waiting": "入室の許可待ち",
+            "admitted": "入室しました",
+            "posted": "通話のチャットに書き込みました",
+            "left": "退出しました",
+            "recapSent": "要約を送信しました",
+            "failed": "参加できませんでした"
+        },
+        "failure": {
+            "invalidLink": "このリンクでは通話を開けません",
+            "denied": "ホストが入室を許可しませんでした",
+            "removed": "通話から退出させられました",
+            "unavailable": "通話に接続できませんでした",
+            "cancelled": "通話にはより大きなマシンが必要です",
+            "busy": "すでに別の通話に参加中"
+        },
+        "open": "通話を開く",
+        "leave": "退出",
+        "retry": "再試行",
+        "actions": "{count, plural, =0 {アクションなし} other {#件のアクション}}",
+        "needsMachine": {
+            "title": "{size}から利用できます",
+            "description": "通話にはより大きなマシンが必要です",
+            "upgrade": "{size}に切り替え"
+        }
+    },
     "featureRequest": {
         "kinds": {
             "feature": "機能",

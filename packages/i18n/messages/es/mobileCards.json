@@ -2,6 +2,39 @@
     "agentPicker": {
         "open": "{tab, select, chat {Abrir el chat de {name}} actions {Abrir Por atender de {name}} services {Abrir las apps de {name}} mcp {Abrir MCP de {name}} skills {Abrir las skills de {name}} data {Abrir la base de datos de {name}} memories {Abrir el conocimiento de {name}} files {Abrir los archivos de {name}} scheduled {Abrir las rutinas de {name}} triggers {Abrir los disparadores de {name}} other {{name}}}"
     },
+    "meeting": {
+        "event": {
+            "joined": "Se unió",
+            "waiting": "Esperando a que lo dejen entrar",
+            "admitted": "Admitido",
+            "posted": "Escribió en el chat de la llamada",
+            "left": "Salió",
+            "recapSent": "Resumen enviado",
+            "failed": "No pudo unirse"
+        },
+        "failure": {
+            "invalidLink": "Este enlace no abre una llamada",
+            "denied": "El anfitrión no lo dejó entrar",
+            "removed": "Expulsado de la llamada",
+            "unavailable": "No se pudo acceder a la llamada",
+            "cancelled": "Hace falta una máquina mayor",
+            "busy": "Ya está en otra llamada"
+        },
+        "open": "Abrir la llamada",
+        "leave": "Salir",
+        "retry": "Reintentar",
+        "actions": "{count, plural, =0 {Sin acciones} one {# acción} many {# acciones} other {# acciones}}",
+        "actionFailed": "No se pudo acceder a la llamada",
+        "needsMachine": {
+            "title": "Disponible desde {size}",
+            "description": "Hace falta una máquina mayor"
+        },
+        "sizes": {
+            "small": "Pequeña",
+            "medium": "Mediana",
+            "large": "Grande"
+        }
+    },
     "connect": {
         "added": "{name} añadida",
         "connectedNote": "Conectada, el coworker puede usarla",
@@ -97,6 +130,7 @@
         "copy": "Copiar enlace",
         "copied": "Copiado",
         "open": "Abrir",
+        "reload": "Recargar",
         "updateFailed": "No se pudo actualizar el enlace",
         "fallbackCoworker": "Tu coworker",
         "fallbackWorkspace": "Workspace",
@@ -105,8 +139,7 @@
             "workspace": "Miembros de {workspace}",
             "password": "Cualquiera con la contraseña",
             "invited": "Solo las personas que invites"
-        },
-        "reload": "Recargar"
+        }
     },
     "routineOffer": {
         "title": "{name} terminó su primera tarea",

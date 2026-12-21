@@ -2,6 +2,39 @@
     "agentPicker": {
         "open": "{tab, select, chat {{name} 대화 열기} actions {{name} 처리할 일 열기} services {{name} 앱 열기} mcp {{name} MCP 열기} skills {{name} 스킬 열기} data {{name} 데이터베이스 열기} memories {{name} 지식 열기} files {{name} 파일 열기} scheduled {{name} 루틴 열기} triggers {{name} 트리거 열기} other {{name}}}"
     },
+    "meeting": {
+        "event": {
+            "joined": "참여했어요",
+            "waiting": "입장 승인 대기 중",
+            "admitted": "입장했어요",
+            "posted": "통화 채팅에 작성했어요",
+            "left": "나갔어요",
+            "recapSent": "요약을 보냈어요",
+            "failed": "참여하지 못했어요"
+        },
+        "failure": {
+            "invalidLink": "이 링크로는 통화를 열 수 없어요",
+            "denied": "호스트가 입장을 허용하지 않았어요",
+            "removed": "통화에서 제외됐어요",
+            "unavailable": "통화에 연결하지 못했어요",
+            "cancelled": "통화에는 더 큰 머신이 필요해요",
+            "busy": "이미 다른 통화 중이에요"
+        },
+        "open": "통화 열기",
+        "leave": "나가기",
+        "retry": "다시 시도",
+        "actions": "{count, plural, =0 {액션 없음} other {액션 #개}}",
+        "actionFailed": "통화에 연결하지 못했어요",
+        "needsMachine": {
+            "title": "{size}부터 사용 가능",
+            "description": "통화에는 더 큰 머신이 필요해요"
+        },
+        "sizes": {
+            "small": "소형",
+            "medium": "중형",
+            "large": "대형"
+        }
+    },
     "connect": {
         "added": "{name} 추가됨",
         "connectedNote": "연결됨, 동료가 사용할 수 있어요",
@@ -97,6 +130,7 @@
         "copy": "링크 복사",
         "copied": "복사됨",
         "open": "열기",
+        "reload": "새로고침",
         "updateFailed": "링크를 업데이트하지 못했어요",
         "fallbackCoworker": "내 동료",
         "fallbackWorkspace": "워크스페이스",
@@ -105,8 +139,7 @@
             "workspace": "{workspace} 멤버",
             "password": "비밀번호를 아는 모든 사람",
             "invited": "초대한 사람만"
-        },
-        "reload": "새로고침"
+        }
     },
     "routineOffer": {
         "title": "{name}: 첫 작업 완료",

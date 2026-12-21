@@ -759,6 +759,34 @@
         "answered": "Respondeu",
         "viewReport": "Ver relatório"
     },
+    "meeting": {
+        "event": {
+            "joined": "Entrou",
+            "waiting": "Aguardando ser admitido",
+            "admitted": "Admitido",
+            "posted": "Escreveu no chat da chamada",
+            "left": "Saiu",
+            "recapSent": "Resumo enviado",
+            "failed": "Não conseguiu entrar"
+        },
+        "failure": {
+            "invalidLink": "Este link não abre uma chamada",
+            "denied": "O anfitrião não o admitiu",
+            "removed": "Removido da chamada",
+            "unavailable": "Não foi possível acessar a chamada",
+            "cancelled": "Precisa de uma máquina maior",
+            "busy": "Já está em outra chamada"
+        },
+        "open": "Abrir a chamada",
+        "leave": "Sair",
+        "retry": "Tentar de novo",
+        "actions": "{count, plural, =0 {Nenhuma ação} one {# ação} many {# ações} other {# ações}}",
+        "needsMachine": {
+            "title": "Disponível a partir de {size}",
+            "description": "Precisa de uma máquina maior",
+            "upgrade": "Mudar para {size}"
+        }
+    },
     "featureRequest": {
         "kinds": {
             "feature": "Recurso",

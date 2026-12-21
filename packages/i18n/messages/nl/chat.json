@@ -759,6 +759,34 @@
         "answered": "Beantwoord",
         "viewReport": "Rapport bekijken"
     },
+    "meeting": {
+        "event": {
+            "joined": "Deelgenomen",
+            "waiting": "Wacht om binnengelaten te worden",
+            "admitted": "Binnengelaten",
+            "posted": "Geschreven in de gespreks-chat",
+            "left": "Verlaten",
+            "recapSent": "Samenvatting verstuurd",
+            "failed": "Deelnemen mislukt"
+        },
+        "failure": {
+            "invalidLink": "Deze link opent geen gesprek",
+            "denied": "De host heeft niet binnengelaten",
+            "removed": "Uit het gesprek verwijderd",
+            "unavailable": "Gesprek niet bereikbaar",
+            "cancelled": "Grotere machine nodig",
+            "busy": "Al in een ander gesprek"
+        },
+        "open": "Gesprek openen",
+        "leave": "Verlaten",
+        "retry": "Opnieuw proberen",
+        "actions": "{count, plural, =0 {Geen acties} one {# actie} other {# acties}}",
+        "needsMachine": {
+            "title": "Beschikbaar vanaf {size}",
+            "description": "Grotere machine nodig",
+            "upgrade": "Overstappen naar {size}"
+        }
+    },
     "featureRequest": {
         "kinds": {
             "feature": "Functie",

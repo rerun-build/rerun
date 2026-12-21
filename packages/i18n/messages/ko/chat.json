@@ -759,6 +759,34 @@
         "answered": "응답함",
         "viewReport": "보고서 보기"
     },
+    "meeting": {
+        "event": {
+            "joined": "참여했어요",
+            "waiting": "입장 승인 대기 중",
+            "admitted": "입장했어요",
+            "posted": "통화 채팅에 작성했어요",
+            "left": "나갔어요",
+            "recapSent": "요약을 보냈어요",
+            "failed": "참여하지 못했어요"
+        },
+        "failure": {
+            "invalidLink": "이 링크로는 통화를 열 수 없어요",
+            "denied": "호스트가 입장을 허용하지 않았어요",
+            "removed": "통화에서 제외됐어요",
+            "unavailable": "통화에 연결하지 못했어요",
+            "cancelled": "통화에는 더 큰 머신이 필요해요",
+            "busy": "이미 다른 통화 중이에요"
+        },
+        "open": "통화 열기",
+        "leave": "나가기",
+        "retry": "다시 시도",
+        "actions": "{count, plural, =0 {액션 없음} other {액션 #개}}",
+        "needsMachine": {
+            "title": "{size}부터 사용 가능",
+            "description": "통화에는 더 큰 머신이 필요해요",
+            "upgrade": "{size}(으)로 전환"
+        }
+    },
     "featureRequest": {
         "kinds": {
             "feature": "기능",

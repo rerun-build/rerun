@@ -2,6 +2,39 @@
     "agentPicker": {
         "open": "{tab, select, chat {Sohbeti aç: {name}} actions {Yapılacakları aç: {name}} services {Uygulamaları aç: {name}} mcp {MCP'yi aç: {name}} skills {Skill'leri aç: {name}} data {Veritabanını aç: {name}} memories {Bilgileri aç: {name}} files {Dosyaları aç: {name}} scheduled {Rutinleri aç: {name}} triggers {Tetikleyicileri aç: {name}} other {{name}}}"
     },
+    "meeting": {
+        "event": {
+            "joined": "Katıldı",
+            "waiting": "Kabul edilmeyi bekliyor",
+            "admitted": "Kabul edildi",
+            "posted": "Arama sohbetine yazdı",
+            "left": "Ayrıldı",
+            "recapSent": "Özet gönderildi",
+            "failed": "Katılamadı"
+        },
+        "failure": {
+            "invalidLink": "Bu bağlantı bir aramayı açmıyor",
+            "denied": "Toplantı sahibi kabul etmedi",
+            "removed": "Aramadan çıkarıldı",
+            "unavailable": "Aramaya ulaşılamadı",
+            "cancelled": "Daha büyük makine gerekir",
+            "busy": "Zaten başka bir aramada"
+        },
+        "open": "Aramayı aç",
+        "leave": "Ayrıl",
+        "retry": "Tekrar dene",
+        "actions": "{count, plural, =0 {Eylem yok} one {# eylem} other {# eylem}}",
+        "actionFailed": "Aramaya ulaşılamadı",
+        "needsMachine": {
+            "title": "{size} ve üzerinde kullanılabilir",
+            "description": "Daha büyük makine gerekir"
+        },
+        "sizes": {
+            "small": "Küçük",
+            "medium": "Orta",
+            "large": "Büyük"
+        }
+    },
     "connect": {
         "added": "{name} eklendi",
         "connectedNote": "Bağlandı, coworker artık kullanabilir",
@@ -97,6 +130,7 @@
         "copy": "Bağlantıyı kopyala",
         "copied": "Kopyalandı",
         "open": "Aç",
+        "reload": "Yeniden yükle",
         "updateFailed": "Bağlantı güncellenemedi",
         "fallbackCoworker": "Coworker'ınız",
         "fallbackWorkspace": "Çalışma alanı",
@@ -105,8 +139,7 @@
             "workspace": "{workspace} üyeleri",
             "password": "Parolaya sahip herkes",
             "invited": "Yalnızca davet ettiğiniz kişiler"
-        },
-        "reload": "Yeniden yükle"
+        }
     },
     "routineOffer": {
         "title": "{name} ilk işini tamamladı",

@@ -20,6 +20,8 @@ import { OpenTableContext, TouchedTablesContext } from '@/components/chat/TableL
 import { useStableTableRefs } from '@/hooks/useTablesByTurn'
 import { ComputerJobCard } from '@/components/chat/computer/ComputerJobCard'
 import { CallEndBlock } from '@/components/chat/CallEndBlock'
+import { MeetingCard } from '@/components/chat/meeting/MeetingCard'
+import { MeetingNeedsMachineCard } from '@/components/chat/meeting/MeetingNeedsMachineCard'
 import { JobEndBlock } from '@/components/chat/computer/JobEndBlock'
 import { CompactionStep } from '@/components/chat/CompactionBlock'
 import { ExpandableMessage } from '@/components/chat/ExpandableMessage'
@@ -62,7 +64,7 @@ import { parseTriggerPayload } from '@/lib/triggers/trigger-payload'
 import { parseScheduledRun } from '@/lib/schedules/scheduled-run'
 import { parseVoiceMessage } from '@/lib/voice/marker'
 import { cn } from '@/lib/utils'
-import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, chatCardOf, connectCardOf, eventCardOf, messageText, parseCallEnd, parseForkedFrom, parseJobEnd, providerSwitchSchema, parseQuote, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, skillProposalIdOf, startedComputerJobOf, tableRefsOfParts, toolActivityOf, toolNameOf, type EventCard, type TableRef, type TableTarget, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
+import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, chatCardOf, connectCardOf, eventCardOf, messageText, parseCallEnd, parseForkedFrom, parseJobEnd, parseMeetingWake, providerSwitchSchema, parseQuote, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, skillProposalIdOf, startedComputerJobOf, startedMeetingOf, meetingNeedsMachineOf, tableRefsOfParts, toolActivityOf, toolNameOf, type EventCard, type TableRef, type TableTarget, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { BrainIcon, FoldVerticalIcon, RefreshCcwIcon, ThumbsDownIcon, ThumbsUpIcon } from '@/lib/icons'
 import { useTranslations } from 'next-intl'
@@ -219,7 +221,10 @@ function MessageViewInner({ message, isActive = false, settled = false, isLastAs
     const jobEnd = message.role === 'user' && !install && !hitlReply && !scheduledRun && !triggerPayload ? parseJobEnd(messageText(message)) : null
     const callEnd = message.role === 'user' && !install && !hitlReply && !scheduledRun && !triggerPayload && !jobEnd ? parseCallEnd(messageText(message)) : null
     const forkedFrom = message.role === 'user' && !install && !hitlReply && !scheduledRun && !triggerPayload && !jobEnd && !callEnd ? parseForkedFrom(messageText(message)) : null
+    // A video call woke the coworker: its card above already tells the call.
+    const meetingWake = message.role === 'user' && !install && !hitlReply && !scheduledRun && !triggerPayload && !jobEnd && !callEnd && !forkedFrom ? parseMeetingWake(messageText(message)) : null
     const automated = !!scheduledRun || !!triggerPayload || !!jobEnd || !!callEnd
+    if (meetingWake) return null
     // A reply opens on the passage it quotes; a voice message sent with files carries the attachments
     // marker after its voice marker.
     const spoken = message.role === 'user' && !install && !hitlReply && !automated
@@ -310,6 +315,10 @@ function MessageViewInner({ message, isActive = false, settled = false, isLastAs
                 if (published) return { kind: 'standalone', key, node: <PublishedChatCard agentId={agentId} card={published} /> }
                 const job = startedComputerJobOf(toolPart)
                 if (job) return { kind: 'standalone', key, node: <ComputerJobCard {...job} /> }
+                const meeting = startedMeetingOf(toolPart)
+                if (meeting) return { kind: 'standalone', key, node: <MeetingCard started={meeting} /> }
+                const needsMachine = meetingNeedsMachineOf(toolPart)
+                if (needsMachine) return { kind: 'standalone', key, node: <MeetingNeedsMachineCard requiredSize={needsMachine.requiredSize} /> }
                 // A card is the agent showing something to the user, so it replaces the
                 // collapsed tool step entirely. A payload we cannot read falls back to it.
                 const card = chatCardOf(toolPart)

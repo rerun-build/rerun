@@ -759,6 +759,34 @@
         "answered": "已回复",
         "viewReport": "查看报告"
     },
+    "meeting": {
+        "event": {
+            "joined": "已加入",
+            "waiting": "等待放行",
+            "admitted": "已放行",
+            "posted": "已在通话聊天中发言",
+            "left": "已离开",
+            "recapSent": "摘要已发送",
+            "failed": "无法加入"
+        },
+        "failure": {
+            "invalidLink": "此链接无法打开通话",
+            "denied": "主持人未放行",
+            "removed": "已被移出通话",
+            "unavailable": "无法连接通话",
+            "cancelled": "通话需要更大的机器",
+            "busy": "已在另一个通话中"
+        },
+        "open": "打开通话",
+        "leave": "离开",
+        "retry": "重试",
+        "actions": "{count, plural, =0 {无待办} other {# 项待办}}",
+        "needsMachine": {
+            "title": "{size}起可用",
+            "description": "通话需要更大的机器",
+            "upgrade": "切换到{size}"
+        }
+    },
     "featureRequest": {
         "kinds": {
             "feature": "新功能",

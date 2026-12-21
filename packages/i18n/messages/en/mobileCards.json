@@ -2,6 +2,39 @@
     "agentPicker": {
         "open": "{tab, select, chat {Open Chat for {name}} actions {Open To handle for {name}} services {Open Apps for {name}} mcp {Open MCP for {name}} skills {Open Skills for {name}} data {Open Database for {name}} memories {Open Knowledge for {name}} files {Open Files for {name}} scheduled {Open Routines for {name}} triggers {Open Triggers for {name}} other {{name}}}"
     },
+    "meeting": {
+        "event": {
+            "joined": "Joined",
+            "waiting": "Waiting to be let in",
+            "admitted": "Let in",
+            "posted": "Wrote in the call chat",
+            "left": "Left",
+            "recapSent": "Summary sent",
+            "failed": "Couldn't join"
+        },
+        "failure": {
+            "invalidLink": "This link doesn't open a call",
+            "denied": "The host didn't let it in",
+            "removed": "Removed from the call",
+            "unavailable": "Couldn't reach the call",
+            "cancelled": "Calls need a bigger machine",
+            "busy": "Already in another call"
+        },
+        "open": "Open the call",
+        "leave": "Leave",
+        "retry": "Try again",
+        "actions": "{count, plural, =0 {No actions} one {# action} other {# actions}}",
+        "actionFailed": "Couldn't reach the call",
+        "needsMachine": {
+            "title": "Available from {size}",
+            "description": "Calls need a bigger machine"
+        },
+        "sizes": {
+            "small": "Small",
+            "medium": "Medium",
+            "large": "Large"
+        }
+    },
     "connect": {
         "added": "{name} added",
         "connectedNote": "Connected, the coworker can use it",

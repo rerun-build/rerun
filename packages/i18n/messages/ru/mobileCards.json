@@ -2,6 +2,39 @@
     "agentPicker": {
         "open": "{tab, select, chat {Открыть чат: {name}} actions {Открыть «К решению»: {name}} services {Открыть приложения: {name}} mcp {Открыть MCP: {name}} skills {Открыть навыки: {name}} data {Открыть базу данных: {name}} memories {Открыть знания: {name}} files {Открыть файлы: {name}} scheduled {Открыть рутины: {name}} triggers {Открыть триггеры: {name}} other {{name}}}"
     },
+    "meeting": {
+        "event": {
+            "joined": "Присоединился",
+            "waiting": "Ждёт допуска",
+            "admitted": "Допущен",
+            "posted": "Написал в чате звонка",
+            "left": "Вышел",
+            "recapSent": "Итоги отправлены",
+            "failed": "Не удалось присоединиться"
+        },
+        "failure": {
+            "invalidLink": "Эта ссылка не открывает звонок",
+            "denied": "Организатор не допустил",
+            "removed": "Удалён из звонка",
+            "unavailable": "Не удалось подключиться к звонку",
+            "cancelled": "Для звонков нужна машина побольше",
+            "busy": "Уже в другом звонке"
+        },
+        "open": "Открыть звонок",
+        "leave": "Выйти",
+        "retry": "Повторить",
+        "actions": "{count, plural, =0 {Нет действий} one {# действие} few {# действия} many {# действий} other {# действия}}",
+        "actionFailed": "Не удалось подключиться к звонку",
+        "needsMachine": {
+            "title": "Доступно с {size}",
+            "description": "Для звонков нужна машина побольше"
+        },
+        "sizes": {
+            "small": "Малая",
+            "medium": "Средняя",
+            "large": "Большая"
+        }
+    },
     "connect": {
         "added": "{name} добавлено",
         "connectedNote": "Подключено, коллега может пользоваться",

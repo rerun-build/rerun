@@ -759,6 +759,34 @@
         "answered": "השיב",
         "viewReport": "הצגת הדוח"
     },
+    "meeting": {
+        "event": {
+            "joined": "הצטרף",
+            "waiting": "ממתין לאישור כניסה",
+            "admitted": "אושרה כניסתו",
+            "posted": "כתב בצ׳אט השיחה",
+            "left": "עזב",
+            "recapSent": "הסיכום נשלח",
+            "failed": "ההצטרפות נכשלה"
+        },
+        "failure": {
+            "invalidLink": "הקישור הזה לא פותח שיחה",
+            "denied": "המארח לא אישר את הכניסה",
+            "removed": "הוסר מהשיחה",
+            "unavailable": "לא ניתן להגיע לשיחה",
+            "cancelled": "שיחות דורשות מכונה גדולה יותר",
+            "busy": "כבר בשיחה אחרת"
+        },
+        "open": "לפתוח את השיחה",
+        "leave": "לעזוב",
+        "retry": "לנסות שוב",
+        "actions": "{count, plural, =0 {אין פעולות} one {פעולה אחת} two {# פעולות} other {# פעולות}}",
+        "needsMachine": {
+            "title": "זמין בגודל {size} ומעלה",
+            "description": "שיחות דורשות מכונה גדולה יותר",
+            "upgrade": "מעבר אל {size}"
+        }
+    },
     "featureRequest": {
         "kinds": {
             "feature": "פיצ'ר",

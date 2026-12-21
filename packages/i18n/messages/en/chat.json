@@ -896,6 +896,34 @@
         "answered": "Answered",
         "viewReport": "View report"
     },
+    "meeting": {
+        "event": {
+            "joined": "Joined",
+            "waiting": "Waiting to be let in",
+            "admitted": "Let in",
+            "posted": "Wrote in the call chat",
+            "left": "Left",
+            "recapSent": "Summary sent",
+            "failed": "Couldn't join"
+        },
+        "failure": {
+            "invalidLink": "This link doesn't open a call",
+            "denied": "The host didn't let it in",
+            "removed": "Removed from the call",
+            "unavailable": "Couldn't reach the call",
+            "cancelled": "Calls need a bigger machine",
+            "busy": "Already in another call"
+        },
+        "open": "Open the call",
+        "leave": "Leave",
+        "retry": "Try again",
+        "actions": "{count, plural, =0 {No actions} one {# action} other {# actions}}",
+        "needsMachine": {
+            "title": "Available from {size}",
+            "description": "Calls need a bigger machine",
+            "upgrade": "Switch to {size}"
+        }
+    },
     "featureRequest": {
         "kinds": {
             "feature": "Feature",
