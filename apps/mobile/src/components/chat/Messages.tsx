@@ -123,7 +123,7 @@ export function Action({ symbol, label, onPress, selected }: { symbol: IconName;
     )
 }
 
-// An answer drawn as a stack of bubbles, one per beat, the way the web's `MessageBubbles` cuts it: a
+// An answer drawn as a stack of bubbles, one per section, the way the web's `MessageBubbles` cuts it: a
 // code block, a table or an image alone stands bare at full width.
 function AssistantBubbles({ text, streaming, owner, messageId }: { text: string; streaming: boolean; owner: FileOwner | null; messageId?: string }) {
     const theme = useTheme()

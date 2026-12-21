@@ -207,7 +207,7 @@ export function SwipeToQuote({ side, messageId, text, maxWidth = '100%', childre
     const bubbleStyle = useAnimatedStyle(() => ({ transform: [{ translateX: READING_SIGN * offset.value }] }))
     const hintStyle = useAnimatedStyle(() => {
         const shown = Math.min(offset.value / SWIPE_ARMED, 1)
-        return { opacity: shown, transform: [{ translateY: -14 }, { scale: 0.6 + shown * 0.4 }], backgroundColor: interpolateColor(offset.value, [SWIPE_ARMED - 1, SWIPE_ARMED], [theme.muted, brand.base]) }
+        return { opacity: shown, transform: [{ scale: 0.6 + shown * 0.4 }], backgroundColor: interpolateColor(offset.value, [SWIPE_ARMED - 1, SWIPE_ARMED], [theme.muted, brand.base]) }
     })
     const mutedIconStyle = useAnimatedStyle(() => ({ opacity: interpolate(offset.value, [SWIPE_ARMED - 1, SWIPE_ARMED], [1, 0], 'clamp') }))
     const armedIconStyle = useAnimatedStyle(() => ({ opacity: interpolate(offset.value, [SWIPE_ARMED - 1, SWIPE_ARMED], [0, 1], 'clamp') }))
@@ -215,7 +215,7 @@ export function SwipeToQuote({ side, messageId, text, maxWidth = '100%', childre
     return (
         <View style={{ alignSelf: 'stretch', flexDirection: 'row', justifyContent: side === 'user' ? 'flex-end' : 'flex-start' }}>
             {reply && (
-                <Animated.View pointerEvents="none" style={[{ position: 'absolute', start: 4, top: '50%', width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' }, hintStyle]}>
+                <Animated.View pointerEvents="none" style={[{ position: 'absolute', start: 4, top: 4, width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' }, hintStyle]}>
                     <Animated.View style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center' }, mutedIconStyle]}>
                         <Icon name="reply" size={14} color={theme.mutedForeground} />
                     </Animated.View>
