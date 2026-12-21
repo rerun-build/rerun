@@ -41,8 +41,8 @@ type QuoteReply = {
     touch: (bubble: TouchedBubble | null) => void
 }
 
-// What the bubbles of a conversation reach to start a reply. Absent in the Chief of Staff's thread:
-// the bubbles then do nothing on a swipe.
+// What the bubbles of a conversation reach to start a reply. Absent outside a conversation: the bubbles
+// then do nothing on a swipe.
 export const QuoteReplyContext = createContext<QuoteReply | null>(null)
 
 export function useQuoteAuthor(): (quote: MessageQuote) => string {
@@ -61,8 +61,6 @@ export function findQuoteSource(entries: QuoteSourceEntry[], quote: MessageQuote
 }
 
 type UseQuoteReplyOptions = {
-    /** Off in the Chief of Staff's thread: its bubbles offer nothing. */
-    enabled: boolean
     /** A quote belongs to the conversation it was taken in: another one drops it. */
     sessionId: string | null
     /** Who wrote the passage, as the coworker reads it: QUOTE_FROM_USER for the person who quotes it. */
@@ -77,7 +75,7 @@ type UseQuoteReplyOptions = {
 
 // The one passage the next message replies to: swiped from a bubble, replaced by the next one, sent
 // at the head of the message. Its sources are the bubbles on screen, registered by SwipeToQuote.
-export function useQuoteReply({ enabled, sessionId, authorOf, scroll, scrollOffset, onLeaveEnd, focusComposer }: UseQuoteReplyOptions) {
+export function useQuoteReply({ sessionId, authorOf, scroll, scrollOffset, onLeaveEnd, focusComposer }: UseQuoteReplyOptions) {
     const [quote, setQuote] = useState<MessageQuote | null>(null)
     const [quoteSession, setQuoteSession] = useState(sessionId)
     if (quoteSession !== sessionId) {
@@ -112,28 +110,25 @@ export function useQuoteReply({ enabled, sessionId, authorOf, scroll, scrollOffs
     const replyTo = useStableCallback((message: UIMessage): (() => void) | null => {
         const bubble = touched.current
         const pressed = bubble?.read()
-        if (!enabled || !bubble || !pressed || pressed.messageId !== message.id || !pressed.text.trim()) return null
+        if (!bubble || !pressed || pressed.messageId !== message.id || !pressed.text.trim()) return null
         return () => {
             const { messageId, text } = bubble.read()
             take(bubble.side, messageId, text)
         }
     })
-    const context = useMemo<QuoteReply | null>(
-        () =>
-            enabled
-                ? {
-                      quote: take,
-                      showSource,
-                      register: (key, entry) => {
-                          sources.current.set(key, entry)
-                          return () => void sources.current.delete(key)
-                      },
-                      touch: bubble => {
-                          touched.current = bubble
-                      },
-                  }
-                : null,
-        [enabled, take, showSource]
+    const context = useMemo<QuoteReply>(
+        () => ({
+            quote: take,
+            showSource,
+            register: (key, entry) => {
+                sources.current.set(key, entry)
+                return () => void sources.current.delete(key)
+            },
+            touch: bubble => {
+                touched.current = bubble
+            },
+        }),
+        [take, showSource]
     )
     return { quote, setQuote, showSource, replyTo, context }
 }

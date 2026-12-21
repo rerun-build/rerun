@@ -11,10 +11,10 @@ import { useQuoteReply, type QuoteSide } from './QuoteReply'
 const answer: UIMessage = { id: 'a1', role: 'assistant', parts: [{ type: 'text', text: 'First beat.\n\nSecond beat.' }] }
 const question: UIMessage = { id: 'u1', role: 'user', parts: [{ type: 'text', text: 'Which one?' }] }
 
-const quoteReply = (enabled = true) => {
+const quoteReply = () => {
     const focusComposer = jest.fn()
     const authorOf = (side: QuoteSide) => (side === 'assistant' ? 'Ada' : QUOTE_FROM_USER)
-    const hook = renderHook(() => useQuoteReply({ enabled, sessionId: 's1', authorOf, scroll: { current: null }, scrollOffset: { current: 0 }, onLeaveEnd: () => {}, focusComposer }))
+    const hook = renderHook(() => useQuoteReply({ sessionId: 's1', authorOf, scroll: { current: null }, scrollOffset: { current: 0 }, onLeaveEnd: () => {}, focusComposer }))
     return { hook, focusComposer }
 }
 
@@ -56,19 +56,12 @@ describe('useQuoteReply, a long press on a bubble', () => {
         result.current.context?.touch(null)
         expect(result.current.replyTo(answer)).toBeNull()
     })
-
-    it('offers nothing in the Chief of Staff’s thread', async () => {
-        const { hook } = quoteReply(false)
-        const { result } = await hook
-        expect(result.current.context).toBeNull()
-        expect(result.current.replyTo(answer)).toBeNull()
-    })
 })
 
 describe('useQuoteReply, another conversation', () => {
     it('drops the quote taken in the previous one', async () => {
         const authorOf = () => 'Ada'
-        const { result, rerender } = await renderHook(({ sessionId }: { sessionId: string | null }) => useQuoteReply({ enabled: true, sessionId, authorOf, scroll: { current: null }, scrollOffset: { current: 0 }, onLeaveEnd: () => {}, focusComposer: () => {} }), { initialProps: { sessionId: 's1' } })
+        const { result, rerender } = await renderHook(({ sessionId }: { sessionId: string | null }) => useQuoteReply({ sessionId, authorOf, scroll: { current: null }, scrollOffset: { current: 0 }, onLeaveEnd: () => {}, focusComposer: () => {} }), { initialProps: { sessionId: 's1' } })
         await act(async () => result.current.context?.quote('assistant', 'a1', 'First beat.'))
         expect(result.current.quote?.text).toBe('First beat.')
 
@@ -95,8 +88,12 @@ describe('useMessageActions, the Reply action', () => {
         expect(result.current.menuOf(answer).actions).toEqual(['copy', 'select', 'share', 'regenerate', 'copyLink', 'fork', 'delete'])
     })
 
-    it('keeps the Chief of Staff’s menu to reading and passing on its words, Fork and Delete', async () => {
-        const { result } = await actionsWith(() => () => {}, true)
-        expect(result.current.menuOf(answer).actions).toEqual(['copy', 'select', 'share', 'fork', 'delete'])
+    it('quotes a bubble of the Chief of Staff too, beside reading and passing on its words, Fork and Delete', async () => {
+        const quote = jest.fn()
+        const { result } = await actionsWith(() => quote, true)
+        const menu = result.current.menuOf(answer)
+        expect(menu.actions).toEqual(['reply', 'copy', 'select', 'share', 'fork', 'delete'])
+        await act(async () => menu.run('reply'))
+        expect(quote).toHaveBeenCalledTimes(1)
     })
 })

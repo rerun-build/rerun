@@ -209,11 +209,11 @@ export function useMessageActions({ chat, caller, endpoints, agentId, coworkerNa
     }
 
     // The menu of a message held down, in its order. Reply quotes the bubble under the finger, read while
-    // it is still down. The Chief of Staff's conversation keeps what reads or passes on its words, Fork
-    // and Delete.
+    // it is still down. The Chief of Staff's conversation keeps Reply, what reads or passes on its words,
+    // Fork and Delete.
     const menuOf = useStableCallback((message: UIMessage): MessageMenu => {
         const isUser = message.role === 'user'
-        const reply = foreman ? null : (replyTo?.(message) ?? null)
+        const reply = replyTo?.(message) ?? null
         const canEdit = isUser && !foreman && editableTextOf(message) !== null
         const actions: MessageAction[] = [...(reply ? (['reply'] as const) : []), 'copy', 'select', 'share', ...(canEdit ? (['edit'] as const) : []), ...(!isUser && !foreman ? (['regenerate'] as const) : []), ...(!foreman ? (['copyLink'] as const) : []), 'fork', 'delete']
         return { actions, run: action => run(action, message, reply) }

@@ -456,7 +456,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
         if (!authorId || authorId === me?.user.id) return QUOTE_FROM_USER
         return authorShortName(authorOf(authorId) ?? FORMER_MEMBER)
     }
-    const { quote, setQuote, showSource: showQuoteSource, replyTo, context: quoteReply } = useQuoteReply({ enabled: !isForeman, sessionId: chat.sessionId, authorOf: quotedAuthorOf, scroll, scrollOffset: thread.scrollOffset, onLeaveEnd: () => stick(false), focusComposer: () => composer.current?.focus() })
+    const { quote, setQuote, showSource: showQuoteSource, replyTo, context: quoteReply } = useQuoteReply({ sessionId: chat.sessionId, authorOf: quotedAuthorOf, scroll, scrollOffset: thread.scrollOffset, onLeaveEnd: () => stick(false), focusComposer: () => composer.current?.focus() })
     const editInComposer = (text: string) => {
         setDraft(text)
         composer.current?.focus()
