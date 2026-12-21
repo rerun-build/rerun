@@ -1,4 +1,9 @@
+'use client'
+
+import { motion } from 'motion/react'
+
 import { cn } from '../cn'
+import { FILL } from '../motion'
 import { Stripes } from './stripes'
 import type { CSSProperties } from 'react'
 import { useKitTranslations } from '../locale'
@@ -37,9 +42,9 @@ export function Progress({ value, size = 'xs', tone = 'brand', label, className 
             className={cn('relative w-full overflow-hidden rounded-full bg-muted-foreground/25', HEIGHTS[size], className)}
         >
             {determinate ? (
-                <div className="progress-fill relative h-full overflow-hidden rounded-full transition-[width] duration-200 ease-out" style={{ ...fill, width: `${percent}%` }}>
+                <motion.div {...FILL} animate={{ width: `${percent}%` }} className="progress-fill relative h-full overflow-hidden rounded-full" style={fill}>
                     {stripes}
-                </div>
+                </motion.div>
             ) : (
                 <div className="progress-fill progress-indeterminate absolute inset-y-0 w-2/5 overflow-hidden rounded-full" style={fill}>
                     {stripes}
