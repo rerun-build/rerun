@@ -39,7 +39,7 @@ type ForemanRunState = { usage: UsageSeed | null; lastError: string | null; acti
 
 // `proposals`: the skill proposals still waiting in it, handed over with the transcript so the
 // column does not ask for them in a call of its own.
-// `olderCursor` only on a paged read (the web column): the app still reads the whole conversation.
+// `olderCursor` only on a paged read (`paged=1`); without it, the whole conversation.
 export type ForemanConversation = { sessionId: string; title: string | null; kind: SessionKind; messages: UIMessage[]; olderCursor?: string | null; proposals: EngineSkillProposal[] } & ForemanRunState
 
 // A paged read holds the last turns of the conversation, the older ones read as the person scrolls up.

@@ -50,9 +50,9 @@ export function sendBodyOf(entryId: string, session: DockChatSession, model: Mod
     return { agentId: entryId, sessionId: session.id ?? undefined, kind: session.kind, ...picked }
 }
 
-/** Reads a conversation back: the snapshot of a coworker's, the engine transcript of the Chief of Staff's. */
+/** Reads a conversation back: the snapshot of a coworker's, the last turns of the Chief of Staff's. */
 export async function loadDockChat(entryId: string, sessionId: string): Promise<DockChatLoad> {
-    const url = isForeman(entryId) ? `/api/chat/foreman/engine?sessionId=${encodeURIComponent(sessionId)}` : `/api/sessions/${encodeURIComponent(sessionId)}/snapshot`
+    const url = isForeman(entryId) ? `/api/chat/foreman/engine?sessionId=${encodeURIComponent(sessionId)}&paged=1` : `/api/sessions/${encodeURIComponent(sessionId)}/snapshot`
     try {
         const res = await fetch(url, { cache: 'no-store' })
         if (!res.ok) return NOTHING_LOADED

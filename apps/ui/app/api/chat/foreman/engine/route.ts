@@ -148,7 +148,8 @@ export async function POST(req: Request): Promise<Response> {
 
 // The conversation the column opens on: this person's General on the engine. With a session id,
 // that conversation, General or a thread, with its transcript and the run still going in it.
-// `paged=1` (the web column) reads its last turns only; the app, which never sends it, the whole of it.
+// `paged=1` (the web column, the desktop dock, the mobile Home) reads its last turns only; without it,
+// the whole of it.
 export async function GET(req: Request): Promise<Response> {
     const ctx = await authorize()
     if (ctx instanceof Response) return ctx

@@ -67,7 +67,7 @@ describe('loadDockChat', () => {
         vi.stubGlobal('fetch', fetchMock)
         expect(await loadDockChat('agent-1', 's 1')).toEqual({ messages: [message('user', 'hi')], activeRunId: 'run-1' })
         await loadDockChat(COWORKER_DOCK_FOREMAN_ID, 's-2')
-        expect(fetchMock.mock.calls.map(call => (call as unknown[])[0])).toEqual(['/api/sessions/s%201/snapshot', '/api/chat/foreman/engine?sessionId=s-2'])
+        expect(fetchMock.mock.calls.map(call => (call as unknown[])[0])).toEqual(['/api/sessions/s%201/snapshot', '/api/chat/foreman/engine?sessionId=s-2&paged=1'])
     })
 
     it('opens empty a conversation it cannot read', async () => {
