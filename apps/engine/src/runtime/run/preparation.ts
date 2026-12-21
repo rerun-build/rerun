@@ -35,6 +35,7 @@ import { prepareMcpServer } from '../../tools/mcp.js'
 import { MCP_TOOL_CALL_OPTIONS } from '../../tools/mcp-pool.js'
 import { serveRelaysOverHttp, withPooledRelays } from '../../tools/mcp-relay.js'
 import { readingRunServers } from '../../tools/read-only.js'
+import { askingRunServers, askingServers } from '../../tools/ask-before-writing.js'
 import { toolPayloadChars } from '../../tools/payload.js'
 import { buildTools } from '../../tools/registry.js'
 import { heldToolsOf, toolWire } from '../../tools/tool-search.js'
@@ -187,7 +188,8 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
     // cutting in) must not end the tool calls of the turns after it.
     const relaySignal = runtime.cli && trigger.source === 'chat' && trigger.call ? undefined : attemptSignal
     const pooledRelaysP = runtime.mcpRelay !== 'none' ? preparedP.then(servers => withPooledRelays(agent, servers, guardText({ caller: agent, signal: relaySignal }), declaredMcp)) : preparedP
-    const relayedP = agent.config.readOnly ? pooledRelaysP.then(readingRunServers) : pooledRelaysP
+    const readingP = agent.config.readOnly ? pooledRelaysP.then(readingRunServers) : pooledRelaysP
+    const relayedP = readingP.then(servers => askingRunServers(servers, askingServers(declaredMcp), ctx))
     const httpRelaysP = runtime.mcpRelay === 'loopback-http' ? relayedP.then(servers => serveRelaysOverHttp(servers, { ...MCP_TOOL_CALL_OPTIONS, signal: relaySignal })) : undefined
     if (httpRelaysP) state.closeRelays = () => httpRelaysP.then(relays => relays.close(), () => {})
     const mcpServersP = httpRelaysP ? httpRelaysP.then(relays => relays.servers) : relayedP

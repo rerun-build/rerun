@@ -62,6 +62,7 @@ import { remoteComputersEnabled } from '../config/env.js'
 import { readComputers } from '../remote/store.js'
 import { listComputerViews } from '../remote/registry.js'
 import { readingMcp, runToolsConfig, withoutWritingTools } from './read-only.js'
+import { askingServers, askingWhereAsked } from './ask-before-writing.js'
 
 // The engine's own search and call tools: a server's tool of one of these names is not one the model
 // reaches through them.
@@ -254,7 +255,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     let mcpReach: McpReach = NO_MCP
     if (!CLI_PROVIDERS.has(ctx.provider) && agentMcpServers(ctx.agent).length > 0) {
         const pooled = await pooledMcpServers(ctx.agent)
-        const servers = config.readOnly ? pooled.map(readingMcp) : pooled
+        const servers = askingWhereAsked(config.readOnly ? pooled.map(readingMcp) : pooled, askingServers(agentMcpServers(ctx.agent)), ctx)
         const mcpTools = pooledMcpToolSet(servers)
         const listed: McpReach['tools'] = []
         for (const server of servers) {

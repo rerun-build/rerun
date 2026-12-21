@@ -29,6 +29,8 @@ export const mcpServerSchema = z.object({
     headers: z.record(z.string(), z.string()).default({}),
     // The linked computer a stdio server runs on, by its id; absent, it runs on the workspace's machine.
     runsOn: z.string().min(1).max(64).optional(),
+    // Its tools that write run only once the person approved the call on a card (a post on X).
+    askBeforeWriting: z.boolean().optional(),
 })
 export type McpServer = z.infer<typeof mcpServerSchema>
 export const strictMcpServerSchema = mcpServerSchema.extend({ name: mcpServerNameSchema })
