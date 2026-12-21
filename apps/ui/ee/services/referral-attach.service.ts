@@ -52,10 +52,6 @@ export async function codeOwner(code: string | null | undefined): Promise<{ code
     return data ?? null
 }
 
-export async function isReferralCode(code: string | null | undefined): Promise<boolean> {
-    return !!(await codeOwner(code))
-}
-
 // A referrer's first name, null when their account has none to show (an Apple relay address).
 export type Referrer = { firstName: string | null }
 

@@ -1520,6 +1520,11 @@
         "pastDue": "Payment declined",
         "manage": "Manage it on your phone."
     },
+    "referralPreview": {
+        "title": "A friend invites you to {brand}",
+        "titleNamed": "{name} invites you to {brand}",
+        "description": "AI coworkers that work for you. Subscribe through this link and you each get a free month of {brand}."
+    },
     "invite": {
         "title": "A friend subscribes, you each get a month",
         "rule": "When a friend pays their first month with your link, a month comes off their next invoice and off yours. Invite several friends: your free months add up.",

@@ -25,8 +25,9 @@ export type AccountYear = {
 }
 
 // GET /api/account/year: the person's year on the current workspace, null without a machine that
-// counts its runs, and their referral link where the workspace can refer a friend.
-export type AccountYearView = { year: AccountYear | null; referral: ReferralView | null }
+// counts its runs, and their referral link where the workspace can refer a friend. `cardLink` is that
+// link as the card shares it: its preview shows the card.
+export type AccountYearView = { year: AccountYear | null; referral: ReferralView | null; cardLink: string | null }
 
 const isoDay = (time: number) => new Date(time).toISOString().slice(0, 10)
 

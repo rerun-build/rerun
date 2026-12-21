@@ -108,7 +108,7 @@ export function ProfileOverview({ person, email, memberSince, onEdit }: { person
             {year && (
                 <>
                     <Rise index={1}>
-                        <YearCard person={person} year={year} label={label} topPercent={rewindYear?.topPercent ?? null} referral={data?.referral ?? null} onReferrals={() => openSettings('invite')} />
+                        <YearCard person={person} year={year} label={label} topPercent={rewindYear?.topPercent ?? null} referral={data?.referral ?? null} cardLink={data?.cardLink ?? null} onReferrals={() => openSettings('invite')} />
                     </Rise>
                     <Rise index={2}>
                         <BlockTitle

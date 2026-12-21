@@ -58,9 +58,10 @@ function CardGraph({ days }: { days: ActivityDay[] }) {
     )
 }
 
-// The picture that is posted: what the person's coworkers did over the year, nothing of the workspace
-// (its name, its clients). The brand's mark and address stay on it, whoever sees it saved and posted.
-function ShareCard({ person, year, label, topPercent, host, cardRef }: { person: CardPerson; year: AccountYear; label: number; topPercent: number | null; host: string; cardRef: RefObject<HTMLElement | null> }) {
+// The picture that is posted, and the preview of the person's referral link: what their coworkers did
+// over the year, nothing of the workspace (its name, its clients). The brand's mark and address stay
+// on it, whoever sees it saved and posted.
+export function YearShareCard({ person, year, label, topPercent, host, cardRef, className }: { person: CardPerson; year: Omit<AccountYear, 'crew'>; label: number; topPercent: number | null; host: string; cardRef?: RefObject<HTMLElement | null>; className?: string }) {
     const t = useTranslations('account.overview.card')
     const locale = useLocale()
     const brand = useBrand()
@@ -72,7 +73,7 @@ function ShareCard({ person, year, label, topPercent, host, cardRef }: { person:
             : [hours, runs, { value: formatNumber(year.activeDays, locale), label: t('daysLabel', { count: year.activeDays }) }]
 
     return (
-        <figure ref={cardRef} className="@container relative isolate aspect-[1200/630] overflow-hidden rounded-xl text-white shadow-sm">
+        <figure ref={cardRef} className={cn('@container relative isolate aspect-[1200/630] overflow-hidden rounded-xl text-white shadow-sm', className)}>
             <ShaderBand colors={DEEP_BAND_COLORS} fade={false} capturable />
             <div className="relative flex h-full flex-col justify-between gap-[3.5cqw] p-[4.5cqw]">
                 <div className="flex items-center gap-[2.6cqw]">
@@ -156,7 +157,7 @@ async function cardPicture(card: HTMLElement | null): Promise<Blob> {
 // The card of the year, ready to post, with what posts it beside it: nothing to open, nothing to come
 // back from. Where the workspace can refer a friend, every share carries the person's referral link,
 // and the count of who signed up with it opens Invite a friend.
-export function YearCard({ person, year, label, topPercent, referral, onReferrals }: { person: CardPerson; year: AccountYear; label: number; topPercent: number | null; referral: ReferralView | null; onReferrals: () => void }) {
+export function YearCard({ person, year, label, topPercent, referral, cardLink, onReferrals }: { person: CardPerson; year: AccountYear; label: number; topPercent: number | null; referral: ReferralView | null; cardLink: string | null; onReferrals: () => void }) {
     const t = useTranslations('account.overview.share')
     const card = useRef<HTMLElement>(null)
     const { copied, mark } = useCopied()
@@ -197,7 +198,7 @@ export function YearCard({ person, year, label, topPercent, referral, onReferral
 
     return (
         <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-4 @3xl:grid-cols-[minmax(0,1fr)_19rem]">
-            <ShareCard person={person} year={year} label={label} topPercent={topPercent} host={host} cardRef={card} />
+            <YearShareCard person={person} year={year} label={label} topPercent={topPercent} host={host} cardRef={card} />
             <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-y-4">
                 <div>
                     <div className="mb-3">
@@ -208,7 +209,7 @@ export function YearCard({ person, year, label, topPercent, referral, onReferral
                         <div className="mb-2 flex min-w-0 items-center gap-2 rounded-lg bg-muted/50 py-1 ps-3 pe-1">
                             <LinkIcon className="size-3.5 shrink-0 text-muted-foreground" />
                             <span className="min-w-0 flex-1 truncate text-sm text-foreground">{referral.link.replace(/^https?:\/\//, '')}</span>
-                            <Button variant="ghost" size="sm" onClick={() => copyLink(referral.link)} aria-label={t('copyLink')}>
+                            <Button variant="ghost" size="sm" onClick={() => copyLink(cardLink ?? referral.link)} aria-label={t('copyLink')}>
                                 {copied === 'link' ? <GlassStatus size="xs" animated /> : <CopyIcon className="size-4" />}
                                 {copied === 'link' ? t('copied') : t('copy')}
                             </Button>
@@ -217,11 +218,11 @@ export function YearCard({ person, year, label, topPercent, referral, onReferral
                     <div className="grid grid-cols-2 gap-2">
                         {referral && (
                             <>
-                                <Button size="sm" onClick={() => post(xPostUrl(text, referral.link))}>
+                                <Button size="sm" onClick={() => post(xPostUrl(text, cardLink ?? referral.link))}>
                                     <img src="/services/x.svg" alt="" className="size-4 shrink-0 object-contain invert dark:invert-0" />
                                     {t('postX')}
                                 </Button>
-                                <Button variant="outline" size="sm" onClick={() => post(linkedInShareUrl(referral.link))}>
+                                <Button variant="outline" size="sm" onClick={() => post(linkedInShareUrl(cardLink ?? referral.link))}>
                                     <NetworkLogo src="/services/linkedin.svg" />
                                     {t('linkedin')}
                                 </Button>
