@@ -53,7 +53,17 @@ jest.mock('expo-notifications', () => ({
     setNotificationCategoryAsync: (...args: unknown[]) => mockSetCategory(...args),
 }))
 const mockPush = jest.fn((..._args: unknown[]) => void mockCalls.push('navigate'))
-jest.mock('expo-router', () => ({ router: { push: (...args: unknown[]) => mockPush(...args) } }))
+// The navigation state as the router holds it: its root slot, then the app's Stack (`app`), the Home alone by default.
+type MockRoute = { name: string; state?: { key: string; index: number; routes: MockRoute[] } }
+function appStackOf(routes: MockRoute[]) {
+    return { key: 'root', index: 0, routes: [{ name: '__root', state: { key: 'app', index: routes.length - 1, routes } }] }
+}
+const mockRoot = { state: appStackOf([{ name: 'index' }]) }
+const mockDispatch = jest.fn((..._args: unknown[]) => void mockCalls.push('dismiss'))
+jest.mock('expo-router', () => ({
+    router: { push: (...args: unknown[]) => mockPush(...args) },
+    useNavigationContainerRef: () => ({ getRootState: () => mockRoot.state, dispatch: (...args: unknown[]) => mockDispatch(...args) }),
+}))
 // The active workspace as the AuthProvider holds it. A test moves it itself, as the provider does once
 // a switch has answered (its own tests cover that part), then renders again.
 const mockAuth = { workspaceId: 18259 }
@@ -89,6 +99,8 @@ async function moveTo(workspaceId: number, { shellShown = true }: { shellShown?:
 beforeEach(() => {
     mockCalls.length = 0
     mockPush.mockClear()
+    mockDispatch.mockClear()
+    mockRoot.state = appStackOf([{ name: 'index' }])
     mockSwitchWorkspace.mockClear()
     mockAuth.workspaceId = 18259
 })
@@ -283,6 +295,37 @@ describe('push display and taps', () => {
         await settle()
         expect(mockPush).toHaveBeenCalledTimes(1)
         expect(mockPush).toHaveBeenCalledWith({ pathname: '/chat/[id]', params: { id: 'conv-2', to: 'a1' } })
+        expect(mockDispatch).not.toHaveBeenCalled()
+    })
+
+    // RER-1528: pushed above a sheet, the conversation opened inside it, its header pushed down by the sheet's top.
+    async function tapWith(routes: MockRoute[]) {
+        mockRoot.state = appStackOf(routes)
+        mockLastResponse = { notification: notification({ agentId: 'a1', conversationId: 'conv-12', kind: 'question' }, 'n19') }
+        await renderRouting()
+        expect(mockPush).toHaveBeenCalledWith({ pathname: '/chat/[id]', params: { id: 'conv-12', to: 'a1' } })
+    }
+
+    it('closes the sheet on screen before it opens the conversation', async () => {
+        await tapWith([{ name: 'index' }, { name: 'new-coworker' }])
+        expect(mockCalls).toEqual(['dismiss', 'navigate'])
+        expect(mockDispatch).toHaveBeenCalledWith({ type: 'POP', payload: { count: 1 }, target: 'app' })
+    })
+
+    it('closes a sheet from one of its own pages, not only that page', async () => {
+        await tapWith([{ name: 'index' }, { name: 'settings', state: { key: 'settings', index: 1, routes: [{ name: 'index' }, { name: 'notifications' }] } }])
+        expect(mockCalls).toEqual(['dismiss', 'navigate'])
+        expect(mockDispatch).toHaveBeenCalledWith({ type: 'POP', payload: { count: 1 }, target: 'app' })
+    })
+
+    it('keeps a call going under the conversation', async () => {
+        await tapWith([{ name: 'index' }, { name: 'call/[id]' }, { name: 'model' }])
+        expect(mockDispatch).toHaveBeenCalledWith({ type: 'POP', payload: { count: 1 }, target: 'app' })
+    })
+
+    it('closes nothing when the call is on top', async () => {
+        await tapWith([{ name: 'index' }, { name: 'call/[id]' }])
+        expect(mockCalls).toEqual(['navigate'])
     })
 
     it('opens nothing for a button that answers in place', async () => {

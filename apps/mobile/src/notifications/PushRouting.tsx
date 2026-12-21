@@ -1,6 +1,6 @@
 import { FOREMAN_AGENT_ID } from '@rerun/contracts'
 import * as Notifications from 'expo-notifications'
-import { router, type Href } from 'expo-router'
+import { router, useNavigationContainerRef, type Href } from 'expo-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { useAuth } from '@/auth/AuthProvider'
@@ -73,15 +73,35 @@ export function useShortcutTarget() {
     return useTargetInItsWorkspace(usePendingShortcut(), forgetShortcut)
 }
 
-// Mounted with the Stack, which a conversation needs to be pushed onto.
+type StackState = { key: string; index: number; routes: { name: string; state?: unknown }[] }
+
+// The app's Stack, under the router's root slot: the one that holds the Home and presents every sheet.
+// A sheet's own Stack (Settings, AI providers) sits further down the active route.
+function appStack(root: StackState | undefined): StackState | undefined {
+    for (let state = root; state; state = state.routes[state.index]?.state as StackState | undefined) {
+        if (state.routes.some(route => route.name === 'index')) return state
+    }
+    return undefined
+}
+
+// A call hangs up once its screen closes: the conversation opens above it instead.
+const KEPT_UNDER_A_PUSH = new Set(['index', 'call/[id]'])
+
+// Mounted with the Stack, which a conversation needs to be pushed onto. What is open above the Home goes
+// first, from the app's Stack itself: a conversation pushed above a sheet opens inside it, its header
+// pushed down by the sheet's top.
 export function OpenPushTarget({ href, onOpened }: { href: Href | null; onOpened: () => void }) {
+    const navigation = useNavigationContainerRef()
     useEffect(() => {
         if (!href) return
         const timer = setTimeout(() => {
+            const stack = appStack(navigation.getRootState() as StackState | undefined)
+            const kept = stack ? stack.routes.findLastIndex(route => KEPT_UNDER_A_PUSH.has(route.name)) : -1
+            if (stack && kept >= 0 && stack.index > kept) navigation.dispatch({ type: 'POP', payload: { count: stack.index - kept }, target: stack.key })
             router.push(href)
             onOpened()
         }, 0)
         return () => clearTimeout(timer)
-    }, [href, onOpened])
+    }, [href, onOpened, navigation])
     return null
 }
