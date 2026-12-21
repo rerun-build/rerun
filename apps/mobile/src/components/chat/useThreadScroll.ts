@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { NativeScrollEvent, ScrollViewInstance, ViewInstance } from 'react-native'
 
-import { placeOf, rememberPlace } from '@/chat/reading-place'
 import type { HistoryState } from '@/chat/useCoworkerChat'
 import { spacing } from '@/theme/tokens'
 
@@ -17,8 +16,6 @@ const AT_BOTTOM = 24
 const FOCUS_AFTER_MS = 350
 
 type ThreadScrollOptions = {
-    initialSessionId: string | null
-    sessionId: string | null
     history: HistoryState
     messageCount: number
     // The message a teammate mentioned the person in: the thread opens scrolled to it.
@@ -31,10 +28,9 @@ type ThreadScrollOptions = {
  * Where the thread of a conversation stands. The web's stick-to-bottom: the thread follows what
  * arrives only while the person sits at its end. Scrolling up lets go; scrolling back down, sending or
  * the arrow takes it again. Only the person's own scrolling decides, never the scrolls the pane makes
- * itself. A conversation left above its end earlier in this launch opens where it was left, and one
- * opened on a mention comes to that message.
+ * itself. A conversation opens at its end, and one opened on a mention comes to that message.
  */
-export function useThreadScroll({ initialSessionId, sessionId, history, messageCount, focusMessageId, topInset, footerHeight }: ThreadScrollOptions) {
+export function useThreadScroll({ history, messageCount, focusMessageId, topInset, footerHeight }: ThreadScrollOptions) {
     const scroll = useRef<ScrollViewInstance>(null)
     // The transcript a conversation opens on is shown already at its end; only what comes after scrolls.
     const shownTranscript = useRef(false)
@@ -42,10 +38,8 @@ export function useThreadScroll({ initialSessionId, sessionId, history, messageC
     // scroll event would otherwise draw the pane again.
     const belowFold = useRef(0)
     const [fold, setFold] = useState({ nearEnd: true, pastBlock: false })
-    const [returningTo] = useState(() => (initialSessionId ? placeOf(initialSessionId) : null))
-    const restoring = useRef(returningTo)
-    const stuck = useRef(returningTo === null)
-    const [following, setFollowing] = useState(returningTo === null)
+    const stuck = useRef(true)
+    const [following, setFollowing] = useState(true)
     const stick = (value: boolean) => {
         if (stuck.current === value) return
         stuck.current = value
@@ -112,7 +106,6 @@ export function useThreadScroll({ initialSessionId, sessionId, history, messageC
         metrics.current = { content: contentSize.height, viewport: layoutMeasurement.height }
         placeFold(below, blockHeight)
         if (touching.current) stick(below <= AT_BOTTOM)
-        if (sessionId) rememberPlace(sessionId, stuck.current ? null : below)
     }
 
     const onViewport = (height: number) => {
@@ -122,10 +115,6 @@ export function useThreadScroll({ initialSessionId, sessionId, history, messageC
     const onContentHeight = (height: number) => {
         metrics.current = { ...metrics.current, content: height }
         if (stuck.current) scroll.current?.scrollToEnd({ animated: shownTranscript.current })
-        else if (restoring.current !== null && history === 'ready' && metrics.current.viewport > 0) {
-            scroll.current?.scrollTo({ y: Math.max(0, height - metrics.current.viewport - BLUR_ABOVE_FOOTER - restoring.current), animated: false })
-            restoring.current = null
-        }
         if (history === 'ready') shownTranscript.current = true
     }
 

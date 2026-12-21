@@ -157,6 +157,9 @@ export function ChatHeader({ coworker, conversation, running, onBack, onOpenDeta
     // The capsule has the room between Back and the buttons: a width in points, which Android lays out
     // where a percentage of an animated view leaves the name no room.
     const capsuleWidth = paneWidth - pane.left - pane.right - 2 * spacing.lg - GLASS_BUTTON_SIZE * (callable ? 3 : 2) - spacing.sm * 2
+    // Back is narrower than the buttons on the right: this evens it out, so the capsule sits under the
+    // face it folds from, and gives way to a long name.
+    const evenOut = GLASS_BUTTON_SIZE * (Math.max(1, Number(callable) + Number(Boolean(conversations))) - 1)
     const general = conversation.kind === 'general'
     const title = general ? t('general') : (conversation.title ?? t('newThread'))
     const identityLabel = t('identityLabel', { name: coworker.name, title })
@@ -199,7 +202,8 @@ export function ChatHeader({ coworker, conversation, running, onBack, onOpenDeta
             <EdgeFade edge="top" height={insets.top + bandHeight + 16} solid={Platform.OS === 'android' ? insets.top + spacing.xs + PILL_HEIGHT : undefined} />
             <View pointerEvents="box-none" style={{ paddingTop: insets.top + spacing.xs, paddingLeft: spacing.lg + pane.left, paddingRight: spacing.lg + pane.right, flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm }}>
                 <View style={{ width: GLASS_BUTTON_SIZE }}>{onBack && <GlassButton symbol="chevron-left" label={t('back')} onPress={onBack} />}</View>
-                <View pointerEvents="box-none" style={{ flex: 1, height: PILL_HEIGHT, alignItems: 'flex-start', justifyContent: 'center' }}>
+                <View pointerEvents="box-none" style={{ flex: 1, height: PILL_HEIGHT, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
+                    <View style={{ width: evenOut, flexShrink: 1 }} />
                     <Animated.View pointerEvents={folded ? 'auto' : 'none'} style={capsuleStyle}>
                         <GlassShown value={capsuleShown}>
                             <Pressable onPress={onOpenDetails} disabled={!onOpenDetails} accessibilityRole={onOpenDetails ? 'button' : undefined} accessibilityLabel={identityLabel} accessibilityHint={onOpenDetails ? t('coworkerDetails') : undefined}>

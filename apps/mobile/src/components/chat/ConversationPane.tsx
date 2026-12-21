@@ -201,7 +201,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     // A tap lands before the re-render that marks the files as on their way: the ref holds them back at once.
     const uploadingRef = useRef(false)
     const [footerHeight, setFooterHeight] = useState(0)
-    const thread = useThreadScroll({ initialSessionId, sessionId: chat.sessionId, history: chat.history, messageCount: chat.messages.length, focusMessageId, topInset: insets.top, footerHeight })
+    const thread = useThreadScroll({ history: chat.history, messageCount: chat.messages.length, focusMessageId, topInset: insets.top, footerHeight })
     const { scroll, stick } = thread
 
     const keyboard = useKeyboardHeight()
