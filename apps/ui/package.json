@@ -16,6 +16,7 @@
   "dependencies": {
     "@ai-sdk/openai-compatible": "^2.0.48",
     "@ai-sdk/react": "^3.0.307",
+    "@apple/app-store-server-library": "^3.1.0",
     "@codemirror/lang-css": "^6.3.1",
     "@codemirror/lang-html": "^6.4.12",
     "@codemirror/lang-javascript": "^6.2.5",
@@ -30,6 +31,7 @@
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
     "@fal-ai/client": "^1.10.1",
+    "@googleapis/androidpublisher": "^42.5.0",
     "@hookform/resolvers": "^5.4.0",
     "@lezer/highlight": "^1.2.3",
     "@novnc/novnc": "1.5.0",
@@ -73,6 +75,7 @@
     "cronstrue": "^3.14.0",
     "emojibase-data": "18.0.0",
     "fflate": "^0.8.2",
+    "google-auth-library": "^11.4.1",
     "input-otp": "^1.5.0",
     "libphonenumber-js": "^1.13.14",
     "lucide-react": "^1.64.0",

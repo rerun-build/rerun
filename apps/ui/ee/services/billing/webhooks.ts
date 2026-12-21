@@ -1,11 +1,13 @@
 import type { Database } from '@/app/api/database.types'
-import { BASE_PLAN_SLUG, baseLimitsToColumns, type WorkspaceLimitColumns } from '@/ee/lib/billing/plans'
+import { BASE_PLAN_SLUG, baseLimitsToColumns } from '@/ee/lib/billing/plans'
+import { maxLimit, mergeHeldLimits } from '@/ee/lib/billing/held-limits'
+import { storeOptionTotals, withStoreOptions } from '@/ee/lib/billing/store/options'
 import { isMachineEntitled } from '@/ee/lib/billing/entitlement'
 import { PAUSE_STARTS_AT_METADATA_KEY } from '@/ee/lib/billing/cancel-flow'
 import { isTemplateSubscription, stripeTimestampIso, subscriptionPeriodEndIso } from '@/ee/lib/billing/marketplace'
 import { isLifetimeAddonsSubscription } from '@/ee/lib/billing/lifetime-addons'
 import { machineColumns } from '@/ee/lib/billing/plan-items'
-import { isSameSubscription, shouldAdoptSubscription } from '@/ee/lib/billing/ownership'
+import { isSameSubscription, isStoreBilled, shouldAdoptSubscription } from '@/ee/lib/billing/ownership'
 import { hasPeriodAdvanced, rerunPeriodUpdate } from '@/ee/lib/billing/period'
 import { basePriceId, isBasePriceId, quantitiesFromItems, stripe, subscriptionOfInvoice } from '@/ee/lib/billing/stripe'
 import { TRIAL_ACTIVE_AGENTS, TRIAL_DAYS } from '@rerun/contracts'
@@ -44,10 +46,15 @@ export async function findWorkspaceId(subscription: Stripe.Subscription): Promis
 // as someone else's subscription.
 async function ownsWorkspacePlan(workspaceId: number, subscription: Stripe.Subscription): Promise<boolean> {
     const supabase = createServiceRoleClient()
-    const { data, error } = await selectMaybeSingle(supabase, 'workspaces', ['stripe_subscription_id', 'organization_id'] as const, { id: workspaceId })
+    const { data, error } = await selectMaybeSingle(supabase, 'workspaces', ['stripe_subscription_id', 'organization_id', 'billing_provider', 'subscription_status'] as const, { id: workspaceId })
     if (error) throw new Error(`[billing] could not read the plan of workspace ${workspaceId}: ${error.message}`)
     // Left over from before its organization took it on: whatever becomes of it, the workspace stays.
     if (isManagedWorkspace(data)) return false
+    // Left over from before the mobile app's store took the plan on: the store moves its status now.
+    if (isStoreBilled(data)) {
+        console.warn(`[billing] ignoring ${subscription.id} for workspace ${workspaceId}, billed by ${data?.billing_provider}`)
+        return false
+    }
     const owns = isSameSubscription(data?.stripe_subscription_id, subscription.id)
     if (!owns) console.warn(`[billing] ignoring ${subscription.id} for workspace ${workspaceId}, which is billed on ${data?.stripe_subscription_id}`)
     return owns
@@ -84,22 +91,6 @@ export async function checkoutPaymentMethodId(session: Stripe.Checkout.Session |
     const fromSubscription = subscription.default_payment_method
     if (!fromSubscription) return null
     return typeof fromSubscription === 'string' ? fromSubscription : fromSubscription.id
-}
-
-// null = unlimited, so it wins any max.
-function maxLimit(a: number | null, b: number | null): number | null {
-    if (a === null || b === null) return null
-    return Math.max(a, b)
-}
-
-type ExistingWorkspaceRow = {
-    current_period_end: string | null
-    subscription_status: string | null
-    max_agents: number | null
-    max_seats: number | null
-    rerun_budget_micros: number
-    machine_size: string
-    storage_packs: number
 }
 
 // The pause of the cancel flow, as the claim wrote it: its start in the metadata, its end in
@@ -144,11 +135,16 @@ export async function applySubscriptionToWorkspace(subscription: Stripe.Subscrip
     const { data: existing } = await selectMaybeSingle(
         supabase,
         'workspaces',
-        ['current_period_end', 'subscription_status', 'stripe_subscription_id', 'max_agents', 'max_seats', 'rerun_budget_micros', 'machine_size', 'storage_packs', 'organization_id'] as const,
+        ['current_period_end', 'subscription_status', 'stripe_subscription_id', 'max_agents', 'max_seats', 'rerun_budget_micros', 'machine_size', 'storage_packs', 'organization_id', 'billing_provider'] as const,
         { id: workspaceId },
     )
     // Its organization pays for it: a subscription left over never writes a plan back over it.
     if (isManagedWorkspace(existing)) return
+    // The mobile app's store bills its plan: Stripe only gets it back once that subscription is over.
+    if (isStoreBilled(existing)) {
+        console.warn(`[billing] ignoring ${subscription.id} for workspace ${workspaceId}, billed by ${existing?.billing_provider}`)
+        return
+    }
 
     if (!adopt && !shouldAdoptSubscription({ id: existing?.stripe_subscription_id, status: existing?.subscription_status }, subscription.id)) {
         console.warn(`[billing] ignoring ${subscription.id} for workspace ${workspaceId}, which is billed on ${existing?.stripe_subscription_id}`)
@@ -161,7 +157,10 @@ export async function applySubscriptionToWorkspace(subscription: Stripe.Subscrip
 
     const trialEndsAt = stripeTimestampIso(subscription.trial_end)
     const trialStartedAt = stripeTimestampIso(subscription.trial_start)
+    // A machine or storage bought in the mobile app's store is the store's to take back, not Stripe's.
+    const storeOptions = await storeOptionTotals(supabase, workspaceId, new Date())
     const update: WorkspaceUpdate = {
+        billing_provider: 'stripe',
         stripe_subscription_id: subscription.id,
         stripe_price_id: subscription.items.data.find(item => isBasePriceId(item.price?.id))?.price.id ?? basePriceId(),
         subscription_status: subscription.status,
@@ -186,7 +185,7 @@ export async function applySubscriptionToWorkspace(subscription: Stripe.Subscrip
         ...(trialStartedAt ? { trial_started_at: trialStartedAt } : {}),
         plan: BASE_PLAN_SLUG,
         ...limits,
-        ...machineColumns(subscription.items.data, existing, { held: !advanced }),
+        ...withStoreOptions(machineColumns(subscription.items.data, existing, { held: !advanced }), quantities.storage_pack, storeOptions),
         // Spread, never Object.assign: assigning after the literal is what let these two columns
         // through unchecked, and one of them is the workspace's credit.
         ...rerunPeriodUpdate(advanced, subscription.status, new Date().toISOString()),
@@ -269,15 +268,6 @@ export async function stampFirstPlanPayment(invoice: Stripe.Invoice): Promise<vo
     if (error) throw error
 
     await reportTrialConverted(subscription, workspaceId)
-}
-
-function mergeHeldLimits(existing: ExistingWorkspaceRow, derived: WorkspaceLimitColumns): WorkspaceLimitColumns {
-    return {
-        ...derived,
-        max_agents: maxLimit(existing.max_agents, derived.max_agents),
-        max_seats: maxLimit(existing.max_seats, derived.max_seats),
-        rerun_budget_micros: Math.max(existing.rerun_budget_micros ?? 0, derived.rerun_budget_micros),
-    }
 }
 
 // Mark a workspace's subscription as canceled. Plan/limits are kept and nothing is deleted; what
