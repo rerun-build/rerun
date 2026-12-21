@@ -1,4 +1,4 @@
-import type { MessageQuote, PendingAlert } from '@rerun/contracts'
+import type { PendingAlert } from '@rerun/contracts'
 import type { ReactNode } from 'react'
 import { View } from 'react-native'
 import Animated, { FadeInDown, FadeOutDown, SlideOutDown } from 'react-native-reanimated'
@@ -16,14 +16,13 @@ import { EditingBanner } from './EditingBanner'
 import { AlertWidget } from './hitl/AlertWidget'
 import { MentionsReadOnScreen } from './MentionsReadOnScreen'
 import { QueuedMessagePill } from './QueuedMessagePill'
-import { QuoteBanner } from './QuoteReply'
 import { SideQuestionCard, SideQuestionStrip } from './SideQuestionCard'
 import { Suggestions } from './Suggestions'
 
 type ConversationFooterProps = {
     onHeight: (height: number) => void
     coworkerName: string
-    // A block answered in place of the composer hides it, and the quote and side-question strips with it.
+    // A block answered in place of the composer hides it, and the side-question strip with it.
     composerReplaced: boolean
     alert: PendingAlert | null
     onAcknowledgeAlert: (alert: PendingAlert) => Promise<void>
@@ -42,16 +41,13 @@ type ConversationFooterProps = {
     onSendQueuedNow: (id: string) => void
     editing: boolean
     onCancelEdit: () => void
-    quote: MessageQuote | null
-    onShowQuoteSource: (quote: MessageQuote) => void
-    onRemoveQuote: () => void
     sessionId: string | null
     mentionsShown: boolean
     composer: ReactNode
 }
 
 // Everything under the transcript: what waits on the person, what they are about to send, and the composer.
-export function ConversationFooter({ onHeight, coworkerName, composerReplaced, alert, onAcknowledgeAlert, skillProposals, routineOffer, aboveComposer, machineNotice, replies, onPickReply, side, queue, queued, busy, stopping, onSendQueuedNow, editing, onCancelEdit, quote, onShowQuoteSource, onRemoveQuote, sessionId, mentionsShown, composer }: ConversationFooterProps) {
+export function ConversationFooter({ onHeight, coworkerName, composerReplaced, alert, onAcknowledgeAlert, skillProposals, routineOffer, aboveComposer, machineNotice, replies, onPickReply, side, queue, queued, busy, stopping, onSendQueuedNow, editing, onCancelEdit, sessionId, mentionsShown, composer }: ConversationFooterProps) {
     return (
         <View onLayout={event => onHeight(event.nativeEvent.layout.height)} style={{ gap: spacing.md, width: '100%', maxWidth: CHAT_COLUMN_MAX_WIDTH, alignSelf: 'center', paddingTop: composerReplaced && !alert ? 0 : spacing.sm }}>
             {alert && (
@@ -85,7 +81,6 @@ export function ConversationFooter({ onHeight, coworkerName, composerReplaced, a
             {/* The composer's glass goes blank under a parent below full opacity, and when it is laid while
                 moving: it comes back in place once a block is answered, and only leaves with a slide. */}
             {editing && <EditingBanner onCancel={onCancelEdit} />}
-            {quote && !editing && !composerReplaced && <QuoteBanner quote={quote} onShowSource={() => onShowQuoteSource(quote)} onRemove={onRemoveQuote} />}
             {side.mode && !composerReplaced && (
                 <Animated.View entering={FadeInDown.duration(200)} exiting={FadeOutDown.duration(200)} style={{ paddingHorizontal: spacing.md }}>
                     <SideQuestionStrip name={coworkerName} onExit={side.exit} />

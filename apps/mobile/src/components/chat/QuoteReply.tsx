@@ -1,24 +1,22 @@
-import { QUOTE_FROM_USER, quotePreview, type MessageQuote } from '@rerun/contracts'
+import { hexContrast, normalizeHex, QUOTE_FROM_USER, quotePreview, type MessageQuote } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { createContext, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { Pressable, StyleSheet, View, type DimensionValue, type ScrollViewInstance, type ViewInstance } from 'react-native'
 import { Gesture, GestureDetector } from 'react-native-gesture-handler'
-import Animated, { FadeIn, FadeInDown, FadeOut, FadeOutDown, interpolate, interpolateColor, runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import Animated, { FadeIn, FadeOut, interpolate, runOnJS, useAnimatedStyle, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated'
 import { useTranslations } from 'use-intl'
 
 
-import { useGlassStyle } from '@/components/ui/GlassButton'
-import { GlassSurface } from '@/components/ui/GlassSurface'
 import { AppText } from '@/components/ui/AppText'
 import { Icon } from '@/components/ui/Icon'
 import { useBubbleInk } from '@/lib/chat-look'
 import * as Haptics from '@/lib/haptics'
 import { READING_SIGN } from '@/lib/reading-direction'
 import { useStableCallback } from '@/lib/use-stable-callback'
+import { EASE_OUT, MOTION } from '@/theme/motion'
 import { useTheme } from '@/theme/theme'
 import { brand, radius, spacing, withAlpha } from '@/theme/tokens'
 
-import { GLASS_SHADOW, GLASS_TINT_ALPHA } from './glass'
 
 // The web's thresholds (components/chat/quote/QuotableBubble.tsx): armed at 56, resisting past 72.
 const SWIPE_ARMED = 56
@@ -140,17 +138,41 @@ export function useQuoteReply({ enabled, sessionId, authorOf, scroll, scrollOffs
     return { quote, setQuote, showSource, replyTo, context }
 }
 
+const HINT = 30
+
+// What comes up behind a bubble while it is swiped: a grey disc that grows with the swipe, its arrow
+// darkening once letting go quotes it, as in WhatsApp and Telegram.
+function SwipeHint({ offset }: { offset: SharedValue<number> }) {
+    const theme = useTheme()
+    const shownStyle = useAnimatedStyle(() => {
+        const shown = Math.min(offset.value / SWIPE_ARMED, 1)
+        return { opacity: shown, transform: [{ scale: 0.4 + shown * 0.6 }] }
+    })
+    const mutedStyle = useAnimatedStyle(() => ({ opacity: interpolate(offset.value, [SWIPE_ARMED - 1, SWIPE_ARMED], [1, 0], 'clamp') }))
+    const armedStyle = useAnimatedStyle(() => ({ opacity: interpolate(offset.value, [SWIPE_ARMED - 1, SWIPE_ARMED], [0, 1], 'clamp') }))
+    const layer = [StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center' }] as const
+    return (
+        <Animated.View pointerEvents="none" style={[{ position: 'absolute', start: 6, top: 4, width: HINT, height: HINT, borderRadius: HINT / 2, backgroundColor: theme.muted }, shownStyle]}>
+            <Animated.View style={[layer, mutedStyle]}>
+                <Icon name="reply" size={15} color={theme.mutedForeground} />
+            </Animated.View>
+            <Animated.View style={[layer, armedStyle]}>
+                <Icon name="reply" size={15} bold color={theme.foreground} />
+            </Animated.View>
+        </Animated.View>
+    )
+}
+
 // `maxWidth` caps the bubble here, against the full-width row: a percentage set on the bubble itself
 // would resolve against this content-sized view and cut a short reply mid-word.
 type SwipeToQuoteProps = { side: QuoteSide; messageId: string; text: string; maxWidth?: DimensionValue; children: ReactNode }
 
 // One bubble, quoted on its own with a swipe toward the end of the line (to the right, to the left in
-// Arabic or Hebrew): an arrow comes up behind it, grows with the swipe and turns brand once letting go
+// Arabic or Hebrew): a grey disc comes up behind it, grows with the swipe and its arrow darkens once letting go
 // quotes it. A vertical move scrolls the thread.
 export function SwipeToQuote({ side, messageId, text, maxWidth = '100%', children }: SwipeToQuoteProps) {
     const reply = useContext(QuoteReplyContext)
     const key = useId()
-    const theme = useTheme()
     const viewRef = useRef<ViewInstance>(null)
     const offset = useSharedValue(0)
     const armed = useSharedValue(false)
@@ -205,25 +227,10 @@ export function SwipeToQuote({ side, messageId, text, maxWidth = '100%', childre
         })
 
     const bubbleStyle = useAnimatedStyle(() => ({ transform: [{ translateX: READING_SIGN * offset.value }] }))
-    const hintStyle = useAnimatedStyle(() => {
-        const shown = Math.min(offset.value / SWIPE_ARMED, 1)
-        return { opacity: shown, transform: [{ scale: 0.6 + shown * 0.4 }], backgroundColor: interpolateColor(offset.value, [SWIPE_ARMED - 1, SWIPE_ARMED], [theme.muted, brand.base]) }
-    })
-    const mutedIconStyle = useAnimatedStyle(() => ({ opacity: interpolate(offset.value, [SWIPE_ARMED - 1, SWIPE_ARMED], [1, 0], 'clamp') }))
-    const armedIconStyle = useAnimatedStyle(() => ({ opacity: interpolate(offset.value, [SWIPE_ARMED - 1, SWIPE_ARMED], [0, 1], 'clamp') }))
 
     return (
         <View style={{ alignSelf: 'stretch', flexDirection: 'row', justifyContent: side === 'user' ? 'flex-end' : 'flex-start' }}>
-            {reply && (
-                <Animated.View pointerEvents="none" style={[{ position: 'absolute', start: 4, top: 4, width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' }, hintStyle]}>
-                    <Animated.View style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center' }, mutedIconStyle]}>
-                        <Icon name="reply" size={14} color={theme.mutedForeground} />
-                    </Animated.View>
-                    <Animated.View style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center' }, armedIconStyle]}>
-                        <Icon name="reply" size={14} color="#ffffff" />
-                    </Animated.View>
-                </Animated.View>
-            )}
+            {reply && <SwipeHint offset={offset} />}
             <GestureDetector gesture={pan}>
                 <Animated.View ref={viewRef} collapsable={false} onTouchStart={touchStart} onTouchEnd={touchEnd} onTouchCancel={touchEnd} style={[{ maxWidth }, bubbleStyle]}>
                     {children}
@@ -234,48 +241,57 @@ export function SwipeToQuote({ side, messageId, text, maxWidth = '100%', childre
     )
 }
 
-// Over the composer while a reply quotes a passage, the shape of the queued message: the passage on
-// one line, a tap leads back to it, ✕ drops it.
+// Inside the composer while a reply quotes a passage: a grey block with a bar, who wrote it and its first
+// line, a tap leads back to it, ✕ drops it.
 export function QuoteBanner({ quote, onShowSource, onRemove }: { quote: MessageQuote; onShowSource: () => void; onRemove: () => void }) {
     const theme = useTheme()
-    const glass = useGlassStyle()
     const t = useTranslations('mobileChat.quote')
     const authorOf = useQuoteAuthor()
-    const accent = theme.brandText
+    const remove = (
+        <Pressable onPress={onRemove} accessibilityRole="button" accessibilityLabel={t('remove')} hitSlop={10} style={({ pressed }) => ({ width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.mutedForeground, opacity: pressed ? 0.5 : 0.55 })}>
+            <Icon name="x" size={11} bold color={theme.background} />
+        </Pressable>
+    )
     return (
-        <Animated.View entering={FadeInDown.duration(200)} exiting={FadeOutDown.duration(200)} style={{ paddingHorizontal: spacing.md }}>
-            <GlassSurface key={theme.scheme} colorScheme={theme.scheme} glassEffectStyle={glass} tintColor={withAlpha(theme.card, GLASS_TINT_ALPHA)} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingLeft: spacing.md, paddingRight: spacing.xs, paddingVertical: 4, borderRadius: radius.lg, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, borderColor: theme.border, boxShadow: GLASS_SHADOW[theme.scheme] }}>
-                <Icon name="quote" size={13} color={accent} />
-                <Pressable onPress={onShowSource} accessibilityRole="button" accessibilityLabel={t('showSource')} style={{ flex: 1 }}>
-                    <AppText variant="footnote" tone="muted" numberOfLines={1}>
-                        <AppText variant="footnote" medium>
-                            {authorOf(quote)}
-                        </AppText>
-                        {` · ${quotePreview(quote.text)}`}
+        <Animated.View entering={FadeIn.duration(MOTION.base).easing(EASE_OUT)} exiting={FadeOut.duration(MOTION.fast).easing(EASE_OUT)} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+            <Pressable onPress={onShowSource} accessibilityRole="button" accessibilityLabel={t('showSource')} style={({ pressed }) => ({ flex: 1, flexDirection: 'row', borderRadius: radius.sm + 2, borderCurve: 'continuous', overflow: 'hidden', backgroundColor: pressed ? theme.border : theme.muted })}>
+                <View style={{ width: 4, backgroundColor: brand.base }} />
+                <View style={{ flex: 1, paddingHorizontal: spacing.sm + 2, paddingVertical: 6 }}>
+                    <AppText variant="footnote" medium numberOfLines={1} style={{ color: theme.brandText }}>
+                        {authorOf(quote)}
                     </AppText>
-                </Pressable>
-                <Pressable onPress={onRemove} accessibilityRole="button" accessibilityLabel={t('remove')} hitSlop={6} style={({ pressed }) => ({ width: 30, height: 30, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.5 : 1 })}>
-                    <Icon name="x" size={15} bold color={theme.mutedForeground} />
-                </Pressable>
-            </GlassSurface>
+                    <AppText variant="footnote" tone="muted" numberOfLines={1}>
+                        {quotePreview(quote.text)}
+                    </AppText>
+                </View>
+            </Pressable>
+            {remove}
         </Animated.View>
     )
 }
 
-// At the top of the person's bubble: the passage the message answers, in the bubble's own ink.
-export function QuoteCard({ quote }: { quote: MessageQuote }) {
+// At the top of the person's bubble: the passage the message answers, a darker block of the bubble's own
+// colour with a bar, who wrote it and two lines (WhatsApp). A tap leads back to it. On a bubble nearly
+// black already (Ink in light mode), darker would not show: the block takes the bubble's ink instead.
+export function QuoteCard({ quote, fill }: { quote: MessageQuote; fill: string }) {
     const reply = useContext(QuoteReplyContext)
     const t = useTranslations('mobileChat.quote')
     const authorOf = useQuoteAuthor()
     const ink = useBubbleInk()
+    const shade = hexContrast(normalizeHex(fill) ?? '#ffffff', '#000000') < 1.5 ? ink : '#000000'
+    const press = { onPress: () => reply?.showSource(quote), disabled: !reply, accessibilityRole: 'button', accessibilityLabel: t('showSource') } as const
+
     return (
-        <Pressable onPress={() => reply?.showSource(quote)} disabled={!reply} accessibilityRole="button" accessibilityLabel={t('showSource')} style={({ pressed }) => ({ marginBottom: spacing.xs, paddingHorizontal: spacing.sm, paddingVertical: 4, borderRadius: radius.md, borderLeftWidth: 2, borderLeftColor: withAlpha(ink, 0.6), backgroundColor: withAlpha(ink, pressed ? 0.25 : 0.15) })}>
-            <AppText variant="caption" medium style={{ color: ink }}>
-                {authorOf(quote)}
-            </AppText>
-            <AppText variant="caption" numberOfLines={2} style={{ color: ink, opacity: 0.9 }}>
-                {quotePreview(quote.text)}
-            </AppText>
+        <Pressable {...press} style={({ pressed }) => ({ flexDirection: 'row', marginTop: -2, marginHorizontal: -spacing.sm, borderRadius: radius.md, borderCurve: 'continuous', overflow: 'hidden', backgroundColor: withAlpha(shade, pressed ? 0.26 : 0.18) })}>
+            <View style={{ width: 4, backgroundColor: withAlpha(ink, 0.9) }} />
+            <View style={{ flexShrink: 1, paddingHorizontal: spacing.sm + 2, paddingVertical: 6 }}>
+                <AppText variant="footnote" medium numberOfLines={1} style={{ color: ink }}>
+                    {authorOf(quote)}
+                </AppText>
+                <AppText variant="footnote" numberOfLines={2} style={{ color: withAlpha(ink, 0.8) }}>
+                    {quotePreview(quote.text)}
+                </AppText>
+            </View>
         </Pressable>
     )
 }

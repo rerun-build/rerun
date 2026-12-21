@@ -77,7 +77,7 @@ import { useScreenInThread } from './screen/useScreenInThread'
 import { useTakeoverRequest } from './screen/useTakeoverRequest'
 import type { GeneralThreadFeed } from './threads/useGeneralThreads'
 import { Transcript } from './Transcript'
-import { QuoteReplyContext, useQuoteReply, type QuoteSide } from './QuoteReply'
+import { QuoteBanner, QuoteReplyContext, useQuoteReply, type QuoteSide } from './QuoteReply'
 import { useTranscriptWindow } from './transcript-window'
 import { transcriptScrollProps } from './transcript-scroll'
 import { TranscriptScrollView } from './TranscriptScrollView'
@@ -585,9 +585,9 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                             onHeight={setFooterHeight} coworkerName={coworker.name} composerReplaced={composerReplaced} alert={alert} onAcknowledgeAlert={acknowledgeShownAlert}
                             skillProposals={skillProposals} routineOffer={routineOffer} aboveComposer={aboveComposer} machineNotice={machine.notice} replies={draft || queued ? [] : replies} onPickReply={pickReply}
                             side={side} queue={queue} queued={!!queued} busy={chat.busy} stopping={stopping} onSendQueuedNow={sendQueuedNow}
-                            editing={!!messageActions.editingId} onCancelEdit={cancelEdit} quote={quote} onShowQuoteSource={showQuoteSource} onRemoveQuote={() => setQuote(null)}
+                            editing={!!messageActions.editingId} onCancelEdit={cancelEdit}
                             sessionId={chat.sessionId} mentionsShown={focused && chat.history === 'ready'}
-                            composer={<Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} mentionPeople={mentionPeople} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={stopRun} running={chat.busy} sending={uploading} placeholder={placeholder} model={model} onOpenModel={openModel} modelOf={{ agentId: coworker.id, name: coworker.name }} context={contextFigures && <ContextRing figures={contextFigures} />} canAttach={canAttach && !answersBlock} voice={voice} autoFocus={!initialSessionId} side={messageActions.editingId ? undefined : side} sendDisabled={machine.sendBlocked || awaitedApprover !== null} />}
+                            composer={<Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} mentionPeople={mentionPeople} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={stopRun} running={chat.busy} sending={uploading} placeholder={placeholder} model={model} onOpenModel={openModel} modelOf={{ agentId: coworker.id, name: coworker.name }} context={contextFigures && <ContextRing figures={contextFigures} />} canAttach={canAttach && !answersBlock} voice={voice} autoFocus={!initialSessionId} side={messageActions.editingId ? undefined : side} sendDisabled={machine.sendBlocked || awaitedApprover !== null} header={quote && !messageActions.editingId ? <QuoteBanner quote={quote} onShowSource={() => showQuoteSource(quote)} onRemove={() => setQuote(null)} /> : undefined} />}
                         />
                     </View>
                     {press.overlay}

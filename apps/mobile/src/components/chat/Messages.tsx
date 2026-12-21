@@ -94,9 +94,9 @@ export function UserBubble({ text, media, owner = null, stamp, children, footer,
                     ))}
                     {(children || text.length > 0 || quote) && (
                         <SwipeToQuote side="user" messageId={messageId ?? ''} text={text}>
-                            <View style={{ backgroundColor: bubble.fill, borderRadius: radius.xl, borderBottomRightRadius: 6, borderCurve: 'continuous', paddingHorizontal: children ? spacing.md : spacing.lg, paddingVertical: children ? spacing.sm : spacing.md - 2 }}>
+                            <View style={{ backgroundColor: bubble.fill, borderRadius: radius.xl, borderBottomRightRadius: 6, borderCurve: 'continuous', paddingHorizontal: children ? spacing.md : spacing.lg, paddingVertical: children ? spacing.sm : spacing.md - 2, gap: spacing.sm }}>
                                 <BubbleInk value={bubble.ink}>
-                                    {quote && <QuoteCard quote={quote} />}
+                                    {quote && <QuoteCard quote={quote} fill={bubble.fill} />}
                                     {children ??
                                         (text.length > 0 && (
                                             <ExpandableText>
