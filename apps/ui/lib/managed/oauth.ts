@@ -6,6 +6,7 @@
 //
 // Server-only. Import from route handlers.
 
+import { signTokenRequest } from '@rerun/contracts'
 import type { McpTokenBundle } from '@/lib/engine/client'
 import { AppError } from '@/lib/i18n/action-error'
 import type { ManagedOAuthConfig, ManagedProvider } from '@/lib/managed/types'
@@ -62,20 +63,11 @@ export function buildManagedAuthorizeUrl(cfg: ManagedOAuthConfig, clientId: stri
 
 export type ManagedToken = { accessToken: string; refreshToken?: string; expiresAt?: number; scope?: string }
 
-export async function exchangeManagedCode(cfg: Pick<ManagedOAuthConfig, 'tokenEndpoint'>, clientId: string, clientSecret: string, ctx: Pick<ManagedOAuthContext, 'redirectUri' | 'verifier'>, code: string): Promise<ManagedToken> {
-    const body = new URLSearchParams({
-        grant_type: 'authorization_code',
-        code,
-        redirect_uri: ctx.redirectUri,
-        client_id: clientId,
-        client_secret: clientSecret,
-        code_verifier: ctx.verifier,
-    })
-    const res = await fetch(cfg.tokenEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
-        body: body.toString(),
-    })
+export async function exchangeManagedCode(cfg: Pick<ManagedOAuthConfig, 'tokenEndpoint' | 'tokenAuthMethod'>, clientId: string, clientSecret: string, ctx: Pick<ManagedOAuthContext, 'redirectUri' | 'verifier'>, code: string): Promise<ManagedToken> {
+    const body = new URLSearchParams({ grant_type: 'authorization_code', code, redirect_uri: ctx.redirectUri, code_verifier: ctx.verifier })
+    const headers: Record<string, string> = { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' }
+    signTokenRequest(body, headers, { clientId, clientSecret, tokenAuthMethod: cfg.tokenAuthMethod })
+    const res = await fetch(cfg.tokenEndpoint, { method: 'POST', headers, body: body.toString() })
     if (!res.ok) {
         const detail = await res.text().catch(() => '')
         throw new Error(`token exchange failed (${res.status})${detail ? `: ${detail.slice(0, 200)}` : ''}`)
@@ -96,7 +88,7 @@ export function managedTokenBundle(provider: ManagedProvider, token: ManagedToke
     const clientId = process.env[provider.oauth.clientIdEnv]
     const clientSecret = process.env[provider.oauth.clientSecretEnv]
     if (!clientId || !clientSecret) throw new AppError('providerNotConfigured', { provider: provider.label })
-    return { ...token, tokenEndpoint: provider.oauth.tokenEndpoint, clientId, clientSecret, obtainedAt: Date.now() }
+    return { ...token, tokenEndpoint: provider.oauth.tokenEndpoint, clientId, clientSecret, ...(provider.oauth.tokenAuthMethod ? { tokenAuthMethod: provider.oauth.tokenAuthMethod } : {}), obtainedAt: Date.now() }
 }
 
 export function encodeManagedContext(ctx: ManagedOAuthContext): string {

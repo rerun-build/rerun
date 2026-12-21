@@ -55,6 +55,15 @@ describe('exchangeManagedCode', () => {
         expect(Object.fromEntries(body)).toMatchObject({ client_secret: 'secret', code_verifier: 'ver', code: 'code' })
     })
 
+    it('proves the client in a Basic header, and only there, for a provider that takes nothing else', async () => {
+        const fetchMock = vi.fn().mockResolvedValue(Response.json({ access_token: 'at' }))
+        vi.stubGlobal('fetch', fetchMock)
+        await exchangeManagedCode({ ...CFG, tokenAuthMethod: 'client_secret_basic' }, 'cid', 'secret', CTX, 'code')
+        const init = fetchMock.mock.calls[0][1]
+        expect(init.headers.Authorization).toBe(`Basic ${btoa('cid:secret')}`)
+        expect(new URLSearchParams(init.body).has('client_secret')).toBe(false)
+    })
+
     it('cuts the error body to 200 characters', async () => {
         vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('x'.repeat(500), { status: 401 })))
         await expect(exchangeManagedCode(CFG, 'cid', 's', CTX, 'code')).rejects.toThrow(new Error(`token exchange failed (401): ${'x'.repeat(200)}`))

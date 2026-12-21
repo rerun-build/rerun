@@ -152,6 +152,16 @@ describe('compileIntoVault', () => {
         expect(patchVaultItem).toHaveBeenLastCalledWith(conn, 'item-1', expect.objectContaining({ oauth: { serverName: 'plutusdoc', url: 'https://www.plutusdoc.test/api/mcp' } }))
     })
 
+    it('keeps Ask before posting as the person left it', async () => {
+        const x = serviceManifestSchema.parse({ slug: 'x', name: 'X', authMethods: [{ id: 'managed', kind: 'managed', managed: { provider: 'x' }, mcpServers: [{ name: 'x', transport: 'http', url: 'https://rerun.test/api/mcp/managed/x', askBeforeWriting: true }] }] })
+        vi.mocked(getVaultItem).mockResolvedValueOnce({ id: 'item-1', agentIds: [], authMethodId: 'managed', envKeys: [], mcpServers: [{ name: 'x', askBeforeWriting: false }] } as never)
+        await compileIntoVault({ conn, manifest: x, values: {}, itemId: 'item-1' })
+        expect(vi.mocked(patchVaultItem).mock.lastCall?.[2].mcpServers).toMatchObject([{ name: 'x', askBeforeWriting: false }])
+
+        await compileIntoVault({ conn, manifest: x, values: {} })
+        expect(vi.mocked(createVaultItem).mock.lastCall?.[1].mcpServers).toMatchObject([{ name: 'x', askBeforeWriting: true }])
+    })
+
     it('drops the variables of the method it was compiled with before', async () => {
         vi.mocked(getVaultItem).mockResolvedValueOnce({ id: 'item-1', agentIds: [], authMethodId: 'oauth', envKeys: ['OLD_TOKEN', 'RERUN_SVC_ATLASSIAN_ATLASSIAN_API_TOKEN'] } as never)
         await compileIntoVault({ conn, manifest, values, authMethodId: 'api-token', itemId: 'item-1' })

@@ -73,6 +73,16 @@ describe('the whole catalog', () => {
         expect(tokenVar && env[tokenVar]).toBe('PIPEDRIVE_API_TOKEN-of-aaaaaa')
     })
 
+    it("connects X through Rerun's X app first, asking before it posts, and keeps the read-only token", () => {
+        const x = catalog.find(manifest => manifest.slug === 'x')
+        expect(x?.authMethods).toMatchObject([
+            { id: 'managed', kind: 'managed', recommended: true, managed: { provider: 'x' }, mcpServers: [{ name: 'x', url: '${RERUN_HUB_BASE_URL}/api/mcp/managed/x', askBeforeWriting: true }] },
+            { id: 'key', kind: 'key', inputs: [{ key: 'X_BEARER_TOKEN' }] },
+        ])
+        expect(x?.summary).not.toContain('credit')
+        expect(x?.description).toContain('On Rerun Cloud, each call is billed')
+    })
+
     // Brevo's MCP server reads a dedicated MCP key (base64 JSON, `eyJ…`); a classic `xkeysib-` key is refused as an unknown session.
     it('connects Brevo with its MCP key, never hinting at the classic xkeysib- key', () => {
         const input = catalog.find(manifest => manifest.slug === 'brevo')?.authMethods[0].inputs[0]

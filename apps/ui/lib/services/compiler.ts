@@ -80,6 +80,7 @@ function compileMcpServer(tpl: McpServerTemplate, ctx: SubstituteContext, name: 
         url: tpl.url ? substitute(tpl.url, ctx) : undefined,
         env: substituteRecord(tpl.env, ctx),
         headers: substituteRecord(tpl.headers, ctx),
+        ...(tpl.askBeforeWriting === undefined ? {} : { askBeforeWriting: tpl.askBeforeWriting }),
     }
 }
 

@@ -65,7 +65,11 @@ export async function compileIntoVault(install: VaultInstall): Promise<CompileRe
         status: compiled.status,
         authMethodId: compiled.authMethodId,
         config: compiled.config,
-        mcpServers: compiled.servers,
+        mcpServers: compiled.servers.map(server => {
+            // "Ask before posting" turned off by the person survives a recompile, which would set it back on.
+            const asked = current?.mcpServers?.find(candidate => candidate.name === server.name)?.askBeforeWriting
+            return server.askBeforeWriting === undefined || asked === undefined ? server : { ...server, askBeforeWriting: asked }
+        }),
         skills: vaultSkills(compiled.skills),
     }
     // The account an entry is connected to survives a recompile, so that signing in again can replace it.

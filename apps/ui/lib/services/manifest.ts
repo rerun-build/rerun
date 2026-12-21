@@ -35,6 +35,8 @@ const mcpServerTemplateSchema = z.object({
     env: z.record(z.string(), z.string()).default({}),
     headers: z.record(z.string(), z.string()).default({}),
     oauth: mcpOAuthSchema.optional(),
+    // The connection starts out asking the person before a tool that writes runs; they can turn it off.
+    askBeforeWriting: z.boolean().optional(),
 })
 export type McpServerTemplate = z.infer<typeof mcpServerTemplateSchema>
 
