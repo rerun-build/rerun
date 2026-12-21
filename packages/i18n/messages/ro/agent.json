@@ -879,10 +879,16 @@
         "removedFromBrain": "{name} nu mai folosește {skill}"
     },
     "shareAgentDialog": {
-        "titleLink": "Linkul de partajare",
-        "titleShare": "Partajați {name}",
-        "descriptionLink": "Trimiteți-l oricui ar trebui să primească o copie. Nu are nevoie încă de un cont.",
-        "descriptionShare": "Alegeți ce pleacă împreună cu copia. Tot ce face din el un coworker este deja inclus.",
+        "title": "Partajați {name}",
+        "description": "Ce a făcut, sau coworkerul însuși.",
+        "choice": {
+            "copy": {
+                "title": "Trimiteți coworkerul"
+            },
+            "stats": {
+                "title": "Arătați statisticile lui"
+            }
+        },
         "done": "Gata",
         "cancel": "Anulați",
         "packing": "Se pregătește coworkerul…",
@@ -901,20 +907,55 @@
         "fresh": "Oricine are acest link poate adăuga o copie a acestui coworker pe propriul panou. Îl puteți revoca oricând.",
         "copy": "Copiați linkul de partajare"
     },
-    "shareAgentOptions": {
+    "shareAgentSend": {
+        "alwaysTitle": "Mereu cu el",
+        "always": {
+            "personality": "Personalitatea lui",
+            "skills": "Skill-urile lui",
+            "routines": "Rutinele lui",
+            "webhooks": "Webhook-urile lui"
+        },
+        "dataTitle": "Datele lui, dacă doriți",
         "memories": "Amintiri",
         "memoriesCount": "{count, plural, one {# amintire} few {# amintiri} other {# de amintiri}} · {size}",
         "memoriesEmpty": "Nimic memorat încă",
         "database": "Baza de date a coworkerului",
         "databaseSize": "{size} · nescanată pentru secrete",
         "databaseEmpty": "Niciun tabel încă",
-        "files": "Fișierele spațiului de lucru",
+        "files": "Fișierele workspace",
         "filesCount": "{count, plural, one {# fișier} few {# fișiere} other {# de fișiere}} · {size}",
-        "filesEmpty": "Niciun fișier încă"
+        "filesEmpty": "Niciun fișier încă",
+        "neverTitle": "Nu pleacă niciodată",
+        "never": {
+            "keys": "{count, plural, =0 {Cheile dumneavoastră API} one {Cheia dumneavoastră API} few {Cele # chei API ale dumneavoastră} other {Cele # de chei API ale dumneavoastră}}",
+            "accounts": "{count, plural, =0 {Conturile dumneavoastră conectate} one {Contul dumneavoastră conectat} few {Cele # conturi conectate ale dumneavoastră} other {Cele # de conturi conectate ale dumneavoastră}}",
+            "conversations": "Conversațiile dumneavoastră"
+        }
     },
-    "shareAgentSafety": {
-        "title": "Datele sensibile sunt eliminate",
-        "description": "Cheile API, conturile conectate și istoricul conversațiilor nu părăsesc niciodată spațiul de lucru, orice ați alege mai sus. Fișierele care par să conțină date de acces sunt excluse, iar aplicațiile ajung deconectate, pentru ca persoana care deschide linkul să le autorizeze singură."
+    "shareAgentStats": {
+        "card": {
+            "portrait": "Meseria lui",
+            "start": "Abia sosit",
+            "work": "Munca lui",
+            "apps": "Aplicațiile lui",
+            "hour": "Ora lui",
+            "invite": "Luați-l pe al dvs."
+        },
+        "cardLabel": "{label}, cardul {index} din {count}",
+        "format": "Format",
+        "story": "Poveste",
+        "square": "Pătrat",
+        "download": "Descărcați",
+        "copyLink": "Copiați linkul",
+        "shareOn": "Partajați pe {network}",
+        "shareText": "Vi-l prezint pe {name}, coworkerul meu pe {brand}.",
+        "failed": "Nu a funcționat. Încercați din nou.",
+        "downloadFailed": "Cardul nu a putut fi descărcat. Încercați din nou.",
+        "loadFailed": "Cardurile lui nu au putut fi desenate: mașina nu a răspuns. Încercați din nou peste câteva momente.",
+        "retry": "Încercați din nou",
+        "publishTitle": "Faceți publică pagina lui {name}?",
+        "publishBody": "Oricine are linkul vede cardurile: numele, chipul și cifrele. Niciodată conversațiile.",
+        "publish": "Faceți-o publică"
     },
     "sharedLinksSection": {
         "revokeFailed": "Acest link nu a putut fi revocat",

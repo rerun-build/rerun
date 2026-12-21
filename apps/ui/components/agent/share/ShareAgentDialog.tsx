@@ -1,35 +1,39 @@
 'use client'
 
-import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
+import type { CoworkerShareFormat } from '@rerun/contracts'
+import { AnimatedSize, StepTransition } from '@rerun/ui/steps'
+import { useLocale, useTranslations } from 'next-intl'
 import * as React from 'react'
+
 import { createAgentShareAction, planAgentShareAction } from '@/app/api/_actions/agent-share.actions'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
+import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogFooter } from '@/components/ui/dialog'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useCanOnAgent } from '@/hooks/useBoxAccess'
 import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
+import type { CoworkerShareCardId } from '@/lib/coworker-share/stats'
 import { formatBytes } from '@/lib/files/format'
 import { Link2 } from '@/lib/icons'
-import { useLocale, useTranslations } from 'next-intl'
-import { ShareAgentLink } from './ShareAgentLink'
-import { ShareAgentOptions, ShareAgentOptionsSkeleton } from './ShareAgentOptions'
-import { ShareAgentSafety } from './ShareAgentSafety'
+
+import { ShareAgentSend } from './ShareAgentSend'
+import { ShareAgentStats, ShareStatsActions, type StatsPick } from './ShareAgentStats'
+import { ShareChoiceTiles, type ShareChoice } from './ShareChoiceTiles'
+import { useCoworkerShareCards } from './useCoworkerShareCards'
 import { useShareAgentFlow, type ShareActions, type ShareFlow } from './useShareAgentFlow'
 
-// Send an agent to someone, outside the marketplace. Two steps in one frame: what the copy carries,
-// then the link. The archive is built when the link is created and never again, so what is agreed
-// to here is exactly what the recipient gets, whatever the agent does afterwards.
+// One dialog for both ways of sharing a coworker: send a copy of it (the archive is built when the
+// link is created and never again, so what is agreed to here is exactly what the recipient gets), or
+// show what it did as the cards its public page tells. Sending comes first: it is what most people
+// open it for.
 export function ShareAgentDialog({ agentId, agentName, open, onOpenChange }: { agentId: string; agentName: string; open: boolean; onOpenChange: (open: boolean) => void }) {
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            {/* The frame carries no padding: the header and the footer bring their own, and the body
-                scrolls between them. `p-0` also drops the sheet's safe-area padding, which the
-                footer below puts back on its own.
-                The body is mounted only while the dialog is open: its inspection streams an archive
-                plan off the source box, and closing has to throw the answers away rather than leave
-                them staged for the next agent. */}
-            <DialogContent className="gap-0 overflow-hidden p-0 sm:max-w-xl">{open && <ShareAgentBody agentId={agentId} agentName={agentName} onClose={() => onOpenChange(false)} />}</DialogContent>
+            {/* `p-0`: the header and the footer bring their own padding and the body scrolls between
+                them. The body is mounted only while the dialog is open: its inspection streams an
+                archive plan off the machine, and closing throws the answers away. */}
+            <DialogContent className="flex max-h-[92dvh] flex-col gap-0 overflow-hidden p-0 sm:max-w-4xl">{open && <ShareAgentBody agentId={agentId} agentName={agentName} onClose={() => onOpenChange(false)} />}</DialogContent>
         </Dialog>
     )
 }
@@ -43,44 +47,38 @@ function ShareAgentBody({ agentId, agentName, onClose }: { agentId: string; agen
         [agentId],
     )
     const flow = useShareAgentFlow(actions)
+    const cards = useCoworkerShareCards(agentId)
     const t = useTranslations('agent.shareAgentDialog')
+    const [choice, setChoice] = React.useState<ShareChoice>('copy')
+    const [format, setFormat] = React.useState<CoworkerShareFormat>('story')
+    const [picked, setPicked] = React.useState<CoworkerShareCardId | null>(null)
+    const pick: StatsPick = { format, setFormat, card: picked ?? cards.cards[0] ?? null, setCard: setPicked }
 
     return (
         <>
-            <DialogHeaderBar icon={Link2} title={flow.step === 'link' ? t('titleLink') : t('titleShare', { name: agentName })} description={flow.step === 'link' ? t('descriptionLink') : t('descriptionShare')} />
+            <DialogHeaderBar icon={Link2} title={t('title', { name: agentName })} description={t('description')} />
 
-            <div className="max-h-[55dvh] overflow-y-auto p-4">
-                {flow.step === 'link' && flow.url ? (
-                    <ShareAgentLink url={flow.url} reused={flow.reused} />
-                ) : (
-                    <div className="flex flex-col gap-4">
-                        {flow.loading ? <ShareAgentOptionsSkeleton /> : flow.plan ? <ShareAgentOptions plan={flow.plan} include={flow.include} onChange={flow.setInclude} disabled={flow.busy} /> : null}
-
-                        {flow.plan && flow.plan.warnings.length > 0 && (
-                            <ul className="space-y-1.5">
-                                {flow.plan.warnings.map(warning => (
-                                    <li key={warning} className="text-xs text-muted-foreground">
-                                        {warning}
-                                    </li>
-                                ))}
-                            </ul>
-                        )}
-
-                        <ShareAgentSafety />
-                    </div>
-                )}
-
-                {flow.error && <p className="mt-4 text-xs text-destructive">{flow.error}</p>}
+            <div className="min-h-0 flex-1 overflow-y-auto">
+                <div className="px-4 pt-4">
+                    <ShareChoiceTiles agentId={agentId} choice={choice} onPick={setChoice} stats={cards.draft?.stats ?? null} />
+                </div>
+                <AnimatedSize>
+                    <StepTransition stepKey={choice} direction={choice === 'stats' ? 1 : -1}>
+                        {choice === 'stats' ? <ShareAgentStats cards={cards} pick={pick} /> : <ShareAgentSend flow={flow} />}
+                    </StepTransition>
+                </AnimatedSize>
             </div>
 
             <DialogFooter className="m-0">
-                {flow.step === 'link' ? (
-                    <Button type="button" onClick={onClose}>
+                {choice === 'stats' ? (
+                    <ShareStatsActions agentId={agentId} cards={cards} pick={pick} />
+                ) : flow.step === 'link' ? (
+                    <Button type="button" size="lg" onClick={onClose}>
                         {t('done')}
                     </Button>
                 ) : (
                     <>
-                        <Button type="button" variant="outline" onClick={onClose}>
+                        <Button type="button" variant="outline" size="lg" onClick={onClose}>
                             {t('cancel')}
                         </Button>
                         <CreateLinkButton flow={flow} agentId={agentId} agentName={agentName} />
@@ -91,7 +89,7 @@ function ShareAgentBody({ agentId, agentName, onClose }: { agentId: string; agen
     )
 }
 
-// Sending the agent alone needs no ceremony. Sending someone's memories, database or files out of
+// Sending the coworker alone needs no ceremony. Sending someone's memories, database or files out of
 // the workspace does, and the confirmation spells out what that means rather than asking twice.
 function CreateLinkButton({ flow, agentId, agentName }: { flow: ShareFlow; agentId: string; agentName: string }) {
     const locale = useLocale()
@@ -99,7 +97,8 @@ function CreateLinkButton({ flow, agentId, agentName }: { flow: ShareFlow; agent
     const canManage = useCanOnAgent('coworkers.share', agentId)
     const manageReason = useAgentPermissionReason('coworkers.share', agentId)
     const button = (
-        <Button type="button" disabled={!canManage || flow.busy || flow.loading || !flow.plan} onClick={flow.carriesData ? undefined : () => void flow.create()}>
+        <Button type="button" size="lg" disabled={!canManage || flow.busy || flow.loading || !flow.plan} onClick={flow.carriesData ? undefined : () => void flow.create()}>
+            <Link2 className="size-4" />
             {flow.busy ? t('packing') : t('createLink')}
         </Button>
     )

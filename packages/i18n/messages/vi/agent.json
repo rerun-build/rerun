@@ -879,10 +879,16 @@
         "removedFromBrain": "{name} không còn dùng {skill}"
     },
     "shareAgentDialog": {
-        "titleLink": "Liên kết chia sẻ của bạn",
-        "titleShare": "Chia sẻ {name}",
-        "descriptionLink": "Gửi cho bất kỳ ai cần một bản sao. Họ chưa cần có tài khoản.",
-        "descriptionShare": "Chọn những gì đi kèm bản sao. Mọi thứ làm nên một coworker vốn đã được kèm theo.",
+        "title": "Chia sẻ {name}",
+        "description": "Những gì nó đã làm, hoặc chính coworker đó.",
+        "choice": {
+            "copy": {
+                "title": "Gửi coworker"
+            },
+            "stats": {
+                "title": "Khoe số liệu của nó"
+            }
+        },
         "done": "Xong",
         "cancel": "Hủy",
         "packing": "Đang đóng gói coworker…",
@@ -901,7 +907,15 @@
         "fresh": "Bất kỳ ai có liên kết này đều có thể thêm một bản sao coworker này vào board của họ. Bạn có thể thu hồi bất cứ lúc nào.",
         "copy": "Sao chép liên kết chia sẻ"
     },
-    "shareAgentOptions": {
+    "shareAgentSend": {
+        "alwaysTitle": "Luôn đi cùng",
+        "always": {
+            "personality": "Tính cách",
+            "skills": "Các skill",
+            "routines": "Các tác vụ định kỳ",
+            "webhooks": "Webhook"
+        },
+        "dataTitle": "Dữ liệu của nó, nếu bạn muốn",
         "memories": "Bộ nhớ",
         "memoriesCount": "{count, plural, other {# mục ghi nhớ}} · {size}",
         "memoriesEmpty": "Chưa ghi nhớ gì",
@@ -910,11 +924,38 @@
         "databaseEmpty": "Chưa có bảng nào",
         "files": "File workspace",
         "filesCount": "{count, plural, other {# file}} · {size}",
-        "filesEmpty": "Chưa có file nào"
+        "filesEmpty": "Chưa có file nào",
+        "neverTitle": "Không bao giờ gửi đi",
+        "never": {
+            "keys": "{count, plural, =0 {Khóa API của bạn} other {# khóa API của bạn}}",
+            "accounts": "{count, plural, =0 {Tài khoản đã kết nối của bạn} other {# tài khoản đã kết nối của bạn}}",
+            "conversations": "Các cuộc trò chuyện của bạn"
+        }
     },
-    "shareAgentSafety": {
-        "title": "Dữ liệu nhạy cảm sẽ được loại bỏ",
-        "description": "Khóa API, tài khoản đã kết nối và lịch sử chat không bao giờ rời khỏi workspace của bạn, dù bạn chọn gì ở trên. Các file có vẻ chứa thông tin xác thực sẽ bị bỏ qua, và các app sẽ được gửi đi ở trạng thái chưa kết nối để người mở liên kết tự cấp quyền."
+    "shareAgentStats": {
+        "card": {
+            "portrait": "Vai trò",
+            "start": "Mới đến",
+            "work": "Công việc",
+            "apps": "Ứng dụng",
+            "hour": "Khung giờ",
+            "invite": "Nhận coworker của bạn"
+        },
+        "cardLabel": "{label}, thẻ {index} / {count}",
+        "format": "Định dạng",
+        "story": "Story",
+        "square": "Hình vuông",
+        "download": "Tải xuống",
+        "copyLink": "Sao chép liên kết",
+        "shareOn": "Chia sẻ lên {network}",
+        "shareText": "Giới thiệu {name}, coworker của tôi trên {brand}.",
+        "failed": "Không thành công. Hãy thử lại.",
+        "downloadFailed": "Không tải được thẻ. Hãy thử lại.",
+        "loadFailed": "Không vẽ được thẻ: máy không phản hồi. Hãy thử lại sau giây lát.",
+        "retry": "Thử lại",
+        "publishTitle": "Công khai trang của {name}?",
+        "publishBody": "Ai có liên kết đều xem được các thẻ: tên, gương mặt và số liệu. Không bao giờ có cuộc trò chuyện.",
+        "publish": "Công khai"
     },
     "sharedLinksSection": {
         "revokeFailed": "Không thể thu hồi liên kết này",

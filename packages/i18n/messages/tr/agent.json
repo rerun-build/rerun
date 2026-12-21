@@ -879,10 +879,16 @@
         "removedFromBrain": "{name} artık {skill} skill'ini kullanmıyor"
     },
     "shareAgentDialog": {
-        "titleLink": "Paylaşım bağlantınız",
-        "titleShare": "Paylaş: {name}",
-        "descriptionLink": "Kopyası olması gereken kişiye gönderin. Henüz bir hesaba ihtiyacı yok.",
-        "descriptionShare": "Kopyayla birlikte neyin gideceğini seçin. Onu coworker yapan her şey zaten gider.",
+        "title": "Paylaş: {name}",
+        "description": "Yaptıkları ya da coworker'ın kendisi.",
+        "choice": {
+            "copy": {
+                "title": "Coworker'ı gönderin"
+            },
+            "stats": {
+                "title": "İstatistiklerini gösterin"
+            }
+        },
         "done": "Bitti",
         "cancel": "İptal",
         "packing": "Coworker paketleniyor…",
@@ -901,7 +907,15 @@
         "fresh": "Bu bağlantıya sahip olan herkes bu coworker'ın bir kopyasını kendi panosuna ekleyebilir. İstediğiniz zaman iptal edin.",
         "copy": "Paylaşım bağlantısını kopyala"
     },
-    "shareAgentOptions": {
+    "shareAgentSend": {
+        "alwaysTitle": "Her zaman onunla",
+        "always": {
+            "personality": "Kişiliği",
+            "skills": "Skill'leri",
+            "routines": "Rutinleri",
+            "webhooks": "Webhook'ları"
+        },
+        "dataTitle": "Verileri, isterseniz",
         "memories": "Anılar",
         "memoriesCount": "{count, plural, one {# anı} other {# anı}} · {size}",
         "memoriesEmpty": "Henüz hatırlanan bir şey yok",
@@ -910,11 +924,38 @@
         "databaseEmpty": "Henüz tablo yok",
         "files": "Çalışma alanı dosyaları",
         "filesCount": "{count, plural, one {# dosya} other {# dosya}} · {size}",
-        "filesEmpty": "Henüz dosya yok"
+        "filesEmpty": "Henüz dosya yok",
+        "neverTitle": "Asla gitmez",
+        "never": {
+            "keys": "{count, plural, =0 {API anahtarlarınız} one {# API anahtarınız} other {# API anahtarınız}}",
+            "accounts": "{count, plural, =0 {Bağlı hesaplarınız} one {# bağlı hesabınız} other {# bağlı hesabınız}}",
+            "conversations": "Sohbetleriniz"
+        }
     },
-    "shareAgentSafety": {
-        "title": "Hassas veriler çıkarılır",
-        "description": "Yukarıda ne seçerseniz seçin, API anahtarları, bağlı hesaplar ve sohbet geçmişi çalışma alanınızdan asla çıkmaz. Kimlik bilgisi içeriyor gibi görünen dosyalar atılır ve uygulamalar, bağlantıyı açan kişinin kendisi yetkilendirmesi için bağlantısız gelir."
+    "shareAgentStats": {
+        "card": {
+            "portrait": "Mesleği",
+            "start": "Yeni geldi",
+            "work": "İşi",
+            "apps": "Uygulamaları",
+            "hour": "Saati",
+            "invite": "Sizinkini alın"
+        },
+        "cardLabel": "{label}, kart {index} / {count}",
+        "format": "Biçim",
+        "story": "Hikaye",
+        "square": "Kare",
+        "download": "İndir",
+        "copyLink": "Linki kopyala",
+        "shareOn": "{network} üzerinde paylaş",
+        "shareText": "{name}, {brand} üzerindeki coworker'ım.",
+        "failed": "Bu işlem tamamlanamadı. Tekrar deneyin.",
+        "downloadFailed": "Kart indirilemedi. Tekrar deneyin.",
+        "loadFailed": "Kartları çizilemedi: makine yanıt vermedi. Birazdan tekrar deneyin.",
+        "retry": "Tekrar dene",
+        "publishTitle": "{name} sayfası herkese açılsın mı?",
+        "publishBody": "Bağlantıya sahip herkes kartlarını görür: adını, yüzünü ve rakamlarını. Konuşmalarını asla.",
+        "publish": "Herkese açık yap"
     },
     "sharedLinksSection": {
         "revokeFailed": "Bu bağlantı iptal edilemedi",

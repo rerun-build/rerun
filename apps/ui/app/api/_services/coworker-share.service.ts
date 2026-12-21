@@ -9,7 +9,7 @@ import { resolveWorkspaceIdentities } from '@/app/api/_services/members.service'
 import { readWorkspaceEngineRewind, type WorkspaceRewindRead } from '@/app/api/_services/engine-rewind.service'
 import { workspaceAppUrl } from '@/lib/brand/workspace'
 import { buildCoworkerShareStats } from '@/lib/coworker-share/build'
-import { cardsOf, coworkerShareStatsSchema, type CoworkerShareStats } from '@/lib/coworker-share/stats'
+import { cardsOf, coworkerShareStatsSchema, type CoworkerShareDraft, type CoworkerShareStats } from '@/lib/coworker-share/stats'
 import { loadServiceCatalog } from '@/lib/templates/catalog'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -124,12 +124,18 @@ export class CoworkerShareUnavailableError extends Error {
     }
 }
 
-// What the share sheet shows: the cards, the page's address and whether it is public.
-export async function readCoworkerShare(ctx: WorkspaceContext, agentId: string): Promise<CoworkerShareView> {
+// The numbers the web draws its cards from, the page's address and whether it is public.
+export async function readCoworkerShareDraft(ctx: WorkspaceContext, agentId: string): Promise<CoworkerShareDraft> {
     const share = await shareRowOf(ctx, agentId)
     const stats = await liveStats({ ...share, created_by: ctx.userId })
     if (!stats) throw new CoworkerShareUnavailableError()
-    return { name: stats.name, link: await pageUrl(share.workspace_id, share.slug), shared: share.published_at !== null, cards: cardsOf(stats) }
+    return { stats, link: await pageUrl(share.workspace_id, share.slug), shared: share.published_at !== null }
+}
+
+// What the phone's share sheet shows: the cards, the page's address and whether it is public.
+export async function readCoworkerShare(ctx: WorkspaceContext, agentId: string): Promise<CoworkerShareView> {
+    const { stats, link, shared } = await readCoworkerShareDraft(ctx, agentId)
+    return { name: stats.name, link, shared, cards: cardsOf(stats) }
 }
 
 // Checks the caller reaches the coworker and fixes its address, before a card of it is drawn.

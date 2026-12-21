@@ -879,10 +879,16 @@
         "removedFromBrain": "{name} nutzt {skill} nicht mehr"
     },
     "shareAgentDialog": {
-        "titleLink": "Dein Freigabelink",
-        "titleShare": "{name} teilen",
-        "descriptionLink": "Schick ihn an alle, die eine Kopie bekommen sollen. Sie brauchen noch kein Konto.",
-        "descriptionShare": "Wähle, was mit der Kopie mitgeht. Alles, was ihn zum Coworker macht, geht ohnehin mit.",
+        "title": "{name} teilen",
+        "description": "Was er gemacht hat, oder der Coworker selbst.",
+        "choice": {
+            "copy": {
+                "title": "Coworker senden"
+            },
+            "stats": {
+                "title": "Seine Stats zeigen"
+            }
+        },
         "done": "Fertig",
         "cancel": "Abbrechen",
         "packing": "Coworker wird verpackt…",
@@ -901,7 +907,15 @@
         "fresh": "Wer diesen Link hat, kann eine Kopie dieses Coworkers zu seinem eigenen Board hinzufügen. Widerrufe ihn, wann immer du willst.",
         "copy": "Freigabelink kopieren"
     },
-    "shareAgentOptions": {
+    "shareAgentSend": {
+        "alwaysTitle": "Immer dabei",
+        "always": {
+            "personality": "Seine Persönlichkeit",
+            "skills": "Seine Skills",
+            "routines": "Seine Routinen",
+            "webhooks": "Seine Webhooks"
+        },
+        "dataTitle": "Seine Daten, wenn du willst",
         "memories": "Erinnerungen",
         "memoriesCount": "{count, plural, one {# Erinnerung} other {# Erinnerungen}} · {size}",
         "memoriesEmpty": "Noch nichts gemerkt",
@@ -910,11 +924,38 @@
         "databaseEmpty": "Noch keine Tabellen",
         "files": "Workspace-Dateien",
         "filesCount": "{count, plural, one {# Datei} other {# Dateien}} · {size}",
-        "filesEmpty": "Noch keine Dateien"
+        "filesEmpty": "Noch keine Dateien",
+        "neverTitle": "Gehen nie mit",
+        "never": {
+            "keys": "{count, plural, =0 {Deine API-Schlüssel} one {Dein API-Schlüssel} other {Deine # API-Schlüssel}}",
+            "accounts": "{count, plural, =0 {Deine verbundenen Konten} one {Dein verbundenes Konto} other {Deine # verbundenen Konten}}",
+            "conversations": "Deine Unterhaltungen"
+        }
     },
-    "shareAgentSafety": {
-        "title": "Sensible Daten werden entfernt",
-        "description": "API-Schlüssel, verbundene Konten und Chatverlauf verlassen deinen Workspace nie, egal was du oben wählst. Dateien, die nach Zugangsdaten aussehen, werden weggelassen, und Apps kommen getrennt an, damit sich jeder, der den Link öffnet, selbst autorisiert."
+    "shareAgentStats": {
+        "card": {
+            "portrait": "Sein Job",
+            "start": "Gerade angekommen",
+            "work": "Seine Arbeit",
+            "apps": "Seine Apps",
+            "hour": "Seine Stunde",
+            "invite": "Hol dir deinen"
+        },
+        "cardLabel": "{label}, Karte {index} von {count}",
+        "format": "Format",
+        "story": "Story",
+        "square": "Quadrat",
+        "download": "Herunterladen",
+        "copyLink": "Link kopieren",
+        "shareOn": "Auf {network} teilen",
+        "shareText": "Das ist {name}, mein Coworker bei {brand}.",
+        "failed": "Das hat nicht geklappt. Versuch es noch mal.",
+        "downloadFailed": "Download fehlgeschlagen. Versuch es noch mal.",
+        "loadFailed": "Seine Karten konnten nicht gezeichnet werden: Die Maschine hat nicht geantwortet. Versuch es gleich noch mal.",
+        "retry": "Erneut versuchen",
+        "publishTitle": "Seite von {name} öffentlich machen?",
+        "publishBody": "Jeder mit dem Link sieht die Karten: Name, Gesicht und Zahlen. Nie die Unterhaltungen.",
+        "publish": "Öffentlich machen"
     },
     "sharedLinksSection": {
         "revokeFailed": "Dieser Link konnte nicht widerrufen werden",

@@ -879,10 +879,16 @@
         "removedFromBrain": "{name} 不再使用 {skill}"
     },
     "shareAgentDialog": {
-        "titleLink": "您的分享連結",
-        "titleShare": "分享 {name}",
-        "descriptionLink": "傳給需要副本的人。他們目前還不需要帳號。",
-        "descriptionShare": "選擇要隨副本一起帶走的內容。構成這位同事的一切都已包含在內。",
+        "title": "分享 {name}",
+        "description": "它做過的事，或這位同事本身。",
+        "choice": {
+            "copy": {
+                "title": "傳送同事"
+            },
+            "stats": {
+                "title": "展示它的數據"
+            }
+        },
         "done": "完成",
         "cancel": "取消",
         "packing": "正在打包同事…",
@@ -901,7 +907,15 @@
         "fresh": "任何持有此連結的人都能把這位同事的副本加到自己的看板上。您可以隨時撤銷。",
         "copy": "複製分享連結"
     },
-    "shareAgentOptions": {
+    "shareAgentSend": {
+        "alwaysTitle": "永遠跟著它",
+        "always": {
+            "personality": "個性",
+            "skills": "技能",
+            "routines": "例行任務",
+            "webhooks": "Webhook"
+        },
+        "dataTitle": "它的資料（可選）",
         "memories": "記憶",
         "memoriesCount": "{count, plural, other {# 則記憶}} · {size}",
         "memoriesEmpty": "還沒有任何記憶",
@@ -910,11 +924,38 @@
         "databaseEmpty": "還沒有資料表",
         "files": "工作區檔案",
         "filesCount": "{count, plural, other {# 個檔案}} · {size}",
-        "filesEmpty": "還沒有檔案"
+        "filesEmpty": "還沒有檔案",
+        "neverTitle": "永遠不會傳送",
+        "never": {
+            "keys": "{count, plural, =0 {你的 API 金鑰} other {你的 # 組 API 金鑰}}",
+            "accounts": "{count, plural, =0 {你的已連結帳號} other {你的 # 個已連結帳號}}",
+            "conversations": "你的對話"
+        }
     },
-    "shareAgentSafety": {
-        "title": "敏感資料會被移除",
-        "description": "無論您在上方選擇什麼，API 金鑰、已連結的帳號和聊天記錄都不會離開您的工作區。看起來含有憑證的檔案會被捨棄，應用程式則會以未連結的狀態送達，由開啟連結的人自行授權。"
+    "shareAgentStats": {
+        "card": {
+            "portrait": "它的職位",
+            "start": "剛剛報到",
+            "work": "它的工作",
+            "apps": "它的應用程式",
+            "hour": "它的時段",
+            "invite": "領取你的同事"
+        },
+        "cardLabel": "{label}，第 {index} 張，共 {count} 張",
+        "format": "格式",
+        "story": "限時動態",
+        "square": "方形",
+        "download": "下載",
+        "copyLink": "複製連結",
+        "shareOn": "分享到 {network}",
+        "shareText": "來認識 {name}，我在 {brand} 上的同事。",
+        "failed": "未能完成，請再試一次。",
+        "downloadFailed": "無法下載卡片，請再試一次。",
+        "loadFailed": "無法繪製卡片：機器沒有回應。請稍後再試。",
+        "retry": "重試",
+        "publishTitle": "公開 {name} 的頁面？",
+        "publishBody": "任何拿到連結的人都能看到它的卡片：名字、頭像和數據。絕不包含對話。",
+        "publish": "設為公開"
     },
     "sharedLinksSection": {
         "revokeFailed": "無法撤銷此連結",

@@ -879,10 +879,16 @@
         "removedFromBrain": "{name} כבר לא משתמש ב-{skill}"
     },
     "shareAgentDialog": {
-        "titleLink": "קישור השיתוף שלך",
-        "titleShare": "לשתף את {name}",
-        "descriptionLink": "לשלוח אותו למי שצריך לקבל עותק. עדיין לא צריך להם חשבון.",
-        "descriptionShare": "לבחור מה עובר עם העותק. כל מה שהופך אותו לעמית כבר עובר.",
+        "title": "לשתף את {name}",
+        "description": "מה הוא עשה, או העמית עצמו.",
+        "choice": {
+            "copy": {
+                "title": "שליחת העמית"
+            },
+            "stats": {
+                "title": "הצגת הנתונים שלו"
+            }
+        },
         "done": "סיום",
         "cancel": "ביטול",
         "packing": "אורז את העמית…",
@@ -901,7 +907,15 @@
         "fresh": "כל מי שמחזיק את הקישור הזה יכול להוסיף עותק של העמית הזה ללוח שלו. אפשר לבטל אותו מתי שתרצה.",
         "copy": "להעתיק את קישור השיתוף"
     },
-    "shareAgentOptions": {
+    "shareAgentSend": {
+        "alwaysTitle": "תמיד איתו",
+        "always": {
+            "personality": "האישיות שלו",
+            "skills": "המיומנויות שלו",
+            "routines": "השגרות שלו",
+            "webhooks": "ה-webhooks שלו"
+        },
+        "dataTitle": "הנתונים שלו, אם תרצו",
         "memories": "זיכרונות",
         "memoriesCount": "{count, plural, one {זיכרון אחד} two {שני זיכרונות} other {# זיכרונות}} · {size}",
         "memoriesEmpty": "עדיין לא נשמר שום זיכרון",
@@ -910,11 +924,38 @@
         "databaseEmpty": "עדיין אין טבלאות",
         "files": "קבצים של סביבת העבודה",
         "filesCount": "{count, plural, one {קובץ אחד} two {שני קבצים} other {# קבצים}} · {size}",
-        "filesEmpty": "עדיין אין קבצים"
+        "filesEmpty": "עדיין אין קבצים",
+        "neverTitle": "אף פעם לא עוברים",
+        "never": {
+            "keys": "{count, plural, =0 {מפתחות ה-API שלכם} one {מפתח API אחד שלכם} two {שני מפתחות ה-API שלכם} other {# מפתחות ה-API שלכם}}",
+            "accounts": "{count, plural, =0 {החשבונות המחוברים שלכם} one {חשבון מחובר אחד שלכם} two {שני החשבונות המחוברים שלכם} other {# החשבונות המחוברים שלכם}}",
+            "conversations": "השיחות שלכם"
+        }
     },
-    "shareAgentSafety": {
-        "title": "נתונים רגישים מוסרים",
-        "description": "מפתחות API, חשבונות מחוברים והיסטוריית הצ'אט אף פעם לא יוצאים מסביבת העבודה שלך, לא משנה מה תבחר למעלה. קבצים שנראה שמכילים פרטי גישה מושמטים, והאפליקציות מגיעות מנותקות, כדי שמי שפותח את הקישור יאשר אותן בעצמו."
+    "shareAgentStats": {
+        "card": {
+            "portrait": "המקצוע שלו",
+            "start": "רק הגיע",
+            "work": "העבודה שלו",
+            "apps": "האפליקציות שלו",
+            "hour": "השעה שלו",
+            "invite": "קבלו אחד משלכם"
+        },
+        "cardLabel": "{label}, כרטיס {index} מתוך {count}",
+        "format": "פורמט",
+        "story": "סטורי",
+        "square": "ריבוע",
+        "download": "הורדה",
+        "copyLink": "העתקת קישור",
+        "shareOn": "שיתוף ב-{network}",
+        "shareText": "הכירו את {name}, העמית שלי ב-{brand}.",
+        "failed": "זה לא הצליח. נסו שוב.",
+        "downloadFailed": "לא ניתן היה להוריד את הכרטיס. נסו שוב.",
+        "loadFailed": "לא ניתן היה לצייר את הכרטיסים: המכונה לא ענתה. נסו שוב בעוד רגע.",
+        "retry": "ניסיון חוזר",
+        "publishTitle": "להפוך את הדף של {name} לציבורי?",
+        "publishBody": "כל מי שיש לו את הקישור רואה את הכרטיסים: השם, הפנים והמספרים. אף פעם לא את השיחות.",
+        "publish": "הפיכה לציבורי"
     },
     "sharedLinksSection": {
         "revokeFailed": "לא הצלחנו לבטל את הקישור הזה",

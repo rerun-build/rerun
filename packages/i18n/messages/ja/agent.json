@@ -879,10 +879,16 @@
         "removedFromBrain": "{name}は{skill}を使わなくなりました"
     },
     "shareAgentDialog": {
-        "titleLink": "共有リンク",
-        "titleShare": "{name}を共有",
-        "descriptionLink": "コピーを渡したい人に送ってください。相手はまだアカウントがなくてもかまいません。",
-        "descriptionShare": "コピーに含めるものを選んでください。コワーカーとして必要なものはすべて最初から含まれています。",
+        "title": "{name}を共有",
+        "description": "これまでの仕事、またはコワーカーそのもの。",
+        "choice": {
+            "copy": {
+                "title": "コワーカーを送る"
+            },
+            "stats": {
+                "title": "スタッツを見せる"
+            }
+        },
         "done": "完了",
         "cancel": "キャンセル",
         "packing": "コワーカーをまとめています…",
@@ -901,7 +907,15 @@
         "fresh": "このリンクを持っている人は誰でも、このコワーカーのコピーを自分のボードに追加できます。いつでも取り消せます。",
         "copy": "共有リンクをコピー"
     },
-    "shareAgentOptions": {
+    "shareAgentSend": {
+        "alwaysTitle": "いつも一緒に",
+        "always": {
+            "personality": "パーソナリティ",
+            "skills": "スキル",
+            "routines": "ルーティン",
+            "webhooks": "Webhook"
+        },
+        "dataTitle": "データ（必要なら）",
         "memories": "メモリ",
         "memoriesCount": "{count, plural, other {#件のメモリ}} · {size}",
         "memoriesEmpty": "まだ何も記憶していません",
@@ -910,11 +924,38 @@
         "databaseEmpty": "テーブルはまだありません",
         "files": "ワークスペースのファイル",
         "filesCount": "{count, plural, other {#件のファイル}} · {size}",
-        "filesEmpty": "ファイルはまだありません"
+        "filesEmpty": "ファイルはまだありません",
+        "neverTitle": "共有されないもの",
+        "never": {
+            "keys": "{count, plural, =0 {API キー} other {API キー # 件}}",
+            "accounts": "{count, plural, =0 {接続済みアカウント} other {接続済みアカウント # 件}}",
+            "conversations": "会話"
+        }
     },
-    "shareAgentSafety": {
-        "title": "機密データは除外されます",
-        "description": "上で何を選んでも、APIキー、接続済みのアカウント、チャット履歴がワークスペースの外に出ることはありません。認証情報を含んでいそうなファイルは除外され、アプリは未接続の状態で届くため、リンクを開いた人が自分で認可します。"
+    "shareAgentStats": {
+        "card": {
+            "portrait": "仕事",
+            "start": "着任したばかり",
+            "work": "働きぶり",
+            "apps": "アプリ",
+            "hour": "時間帯",
+            "invite": "あなたも始める"
+        },
+        "cardLabel": "{label}、カード {index}/{count}",
+        "format": "形式",
+        "story": "ストーリー",
+        "square": "正方形",
+        "download": "ダウンロード",
+        "copyLink": "リンクをコピー",
+        "shareOn": "{network} でシェア",
+        "shareText": "{brand} のコワーカー、{name} を紹介します。",
+        "failed": "うまくいきませんでした。もう一度お試しください。",
+        "downloadFailed": "カードをダウンロードできませんでした。もう一度お試しください。",
+        "loadFailed": "カードを描けませんでした。マシンが応答しません。少し待ってからお試しください。",
+        "retry": "再試行",
+        "publishTitle": "{name}のページを公開しますか？",
+        "publishBody": "リンクを知っている人は、名前、顔、数字のカードを見られます。会話は見られません。",
+        "publish": "公開する"
     },
     "sharedLinksSection": {
         "revokeFailed": "このリンクを取り消せませんでした",

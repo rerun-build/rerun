@@ -995,10 +995,16 @@
         "removedFromBrain": "{name} no longer uses {skill}"
     },
     "shareAgentDialog": {
-        "titleLink": "Your share link",
-        "titleShare": "Share {name}",
-        "descriptionLink": "Send it to whoever should have a copy. They do not need an account yet.",
-        "descriptionShare": "Pick what travels with the copy. Everything that makes it a coworker already does.",
+        "title": "Share {name}",
+        "description": "What it did, or the coworker itself.",
+        "choice": {
+            "copy": {
+                "title": "Send the coworker"
+            },
+            "stats": {
+                "title": "Show its stats"
+            }
+        },
         "done": "Done",
         "cancel": "Cancel",
         "packing": "Packing the coworker…",
@@ -1017,7 +1023,15 @@
         "fresh": "Anyone holding this link can add a copy of this coworker to their own board. Revoke it whenever you want.",
         "copy": "Copy the share link"
     },
-    "shareAgentOptions": {
+    "shareAgentSend": {
+        "alwaysTitle": "Always with it",
+        "always": {
+            "personality": "Its personality",
+            "skills": "Its skills",
+            "routines": "Its routines",
+            "webhooks": "Its webhooks"
+        },
+        "dataTitle": "Its data, if you want",
         "memories": "Memories",
         "memoriesCount": "{count, plural, one {# memory} other {# memories}} · {size}",
         "memoriesEmpty": "Nothing remembered yet",
@@ -1026,11 +1040,38 @@
         "databaseEmpty": "No tables yet",
         "files": "Workspace files",
         "filesCount": "{count, plural, one {# file} other {# files}} · {size}",
-        "filesEmpty": "No files yet"
+        "filesEmpty": "No files yet",
+        "neverTitle": "Never leave",
+        "never": {
+            "keys": "{count, plural, =0 {Your API keys} one {Your # API key} other {Your # API keys}}",
+            "accounts": "{count, plural, =0 {Your connected accounts} one {Your # connected account} other {Your # connected accounts}}",
+            "conversations": "Your conversations"
+        }
     },
-    "shareAgentSafety": {
-        "title": "Sensitive data is stripped",
-        "description": "API keys, connected accounts and chat history never leave your workspace, whatever you pick above. Files that look like they hold a credential are dropped, and apps arrive disconnected for whoever opens the link to authorize themselves."
+    "shareAgentStats": {
+        "card": {
+            "portrait": "Its job",
+            "start": "Just arrived",
+            "work": "Its work",
+            "apps": "Its apps",
+            "hour": "Its hour",
+            "invite": "Get yours"
+        },
+        "cardLabel": "{label}, card {index} of {count}",
+        "format": "Format",
+        "story": "Story",
+        "square": "Square",
+        "download": "Download",
+        "copyLink": "Copy link",
+        "shareOn": "Share on {network}",
+        "shareText": "Meet {name}, my coworker on {brand}.",
+        "failed": "That did not go through. Try again.",
+        "downloadFailed": "The card could not be downloaded. Try again.",
+        "loadFailed": "Its cards could not be drawn: the machine did not answer. Try again in a moment.",
+        "retry": "Try again",
+        "publishTitle": "Make {name}'s page public?",
+        "publishBody": "Anyone with the link sees its cards: its name, its face and its numbers. Never its conversations.",
+        "publish": "Make it public"
     },
     "sharedLinksSection": {
         "revokeFailed": "Could not revoke this link",

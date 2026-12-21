@@ -879,10 +879,16 @@
         "removedFromBrain": "{name} لم يعد يستخدم {skill}"
     },
     "shareAgentDialog": {
-        "titleLink": "رابط المشاركة الخاص بك",
-        "titleShare": "مشاركة {name}",
-        "descriptionLink": "أرسله إلى من يجب أن يحصل على نسخة. لا يحتاجون إلى حساب بعد.",
-        "descriptionShare": "اختر ما ينتقل مع النسخة. كل ما يجعله زميلًا ينتقل بالفعل.",
+        "title": "مشاركة {name}",
+        "description": "ما أنجزه، أو الزميل نفسه.",
+        "choice": {
+            "copy": {
+                "title": "إرسال الزميل"
+            },
+            "stats": {
+                "title": "عرض إحصاءاته"
+            }
+        },
         "done": "تم",
         "cancel": "إلغاء",
         "packing": "جارٍ تجهيز الزميل…",
@@ -901,7 +907,15 @@
         "fresh": "يمكن لأي شخص يملك هذا الرابط إضافة نسخة من هذا الزميل إلى لوحته. ألغِه متى شئت.",
         "copy": "نسخ رابط المشاركة"
     },
-    "shareAgentOptions": {
+    "shareAgentSend": {
+        "alwaysTitle": "معه دائمًا",
+        "always": {
+            "personality": "شخصيته",
+            "skills": "مهاراته",
+            "routines": "روتيناته",
+            "webhooks": "خطافات الويب الخاصة به"
+        },
+        "dataTitle": "بياناته، إن أردت",
         "memories": "الذكريات",
         "memoriesCount": "{count, plural, zero {# ذكرى} one {ذكرى واحدة} two {ذكريان} few {# ذكريات} many {# ذكرى} other {# ذكرى}} · {size}",
         "memoriesEmpty": "لا شيء محفوظ في الذاكرة بعد",
@@ -910,11 +924,38 @@
         "databaseEmpty": "لا توجد جداول بعد",
         "files": "ملفات مساحة العمل",
         "filesCount": "{count, plural, zero {# ملف} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}} · {size}",
-        "filesEmpty": "لا توجد ملفات بعد"
+        "filesEmpty": "لا توجد ملفات بعد",
+        "neverTitle": "لا تنتقل أبدًا",
+        "never": {
+            "keys": "{count, plural, =0 {مفاتيح API الخاصة بك} zero {مفاتيح API الخاصة بك} one {مفتاح API واحد خاص بك} two {مفتاحا API الخاصان بك} few {# مفاتيح API خاصة بك} many {# مفتاحًا لـ API خاصًا بك} other {# مفتاح API خاص بك}}",
+            "accounts": "{count, plural, =0 {حساباتك المتصلة} zero {حساباتك المتصلة} one {حساب متصل واحد} two {حسابان متصلان} few {# حسابات متصلة} many {# حسابًا متصلًا} other {# حساب متصل}}",
+            "conversations": "محادثاتك"
+        }
     },
-    "shareAgentSafety": {
-        "title": "تُزال البيانات الحساسة",
-        "description": "لا تغادر مفاتيح API والحسابات المرتبطة وسجل المحادثات مساحة العمل أبدًا، مهما اخترت أعلاه. تُستبعد الملفات التي يبدو أنها تحتوي على بيانات اعتماد، وتصل التطبيقات غير مرتبطة ليفوّضها من يفتح الرابط بنفسه."
+    "shareAgentStats": {
+        "card": {
+            "portrait": "مهنته",
+            "start": "وصل للتو",
+            "work": "عمله",
+            "apps": "تطبيقاته",
+            "hour": "ساعته",
+            "invite": "احصل على زميلك"
+        },
+        "cardLabel": "{label}، البطاقة {index} من {count}",
+        "format": "التنسيق",
+        "story": "قصة",
+        "square": "مربع",
+        "download": "تنزيل",
+        "copyLink": "نسخ الرابط",
+        "shareOn": "المشاركة على {network}",
+        "shareText": "تعرّف على {name}، زميلي على {brand}.",
+        "failed": "لم يتم ذلك. حاول مرة أخرى.",
+        "downloadFailed": "تعذر تنزيل البطاقة. حاول مرة أخرى.",
+        "loadFailed": "تعذر رسم بطاقاته: لم تستجب الآلة. حاول مرة أخرى بعد قليل.",
+        "retry": "إعادة المحاولة",
+        "publishTitle": "هل تجعل صفحة {name} عامة؟",
+        "publishBody": "يرى كل من لديه الرابط بطاقاته: اسمه ووجهه وأرقامه. لا محادثاته أبدًا.",
+        "publish": "جعلها عامة"
     },
     "sharedLinksSection": {
         "revokeFailed": "تعذّر إلغاء هذا الرابط",

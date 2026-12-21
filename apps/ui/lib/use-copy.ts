@@ -4,9 +4,18 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 const CONFIRMATION_MS = 1200
 
-// Copy to the clipboard with the short "copied" confirmation the copy buttons share. The timer is
-// cleared on unmount: a dialog closed right after a copy would otherwise set state on a dead node.
-export function useCopy(confirmationMs = CONFIRMATION_MS): { copied: boolean; copy: (value: string) => void } {
+// A text still on its way (a link published first) is handed to the clipboard as a promise, in the
+// click itself: Safari, and Chrome after a few seconds, refuse a write once the gesture is spent.
+function writeClipboard(value: string | Promise<string>): Promise<void> {
+    if (typeof value === 'string') return navigator.clipboard.writeText(value)
+    if (typeof ClipboardItem === 'undefined') return value.then(text => navigator.clipboard.writeText(text))
+    return navigator.clipboard.write([new ClipboardItem({ 'text/plain': value.then(text => new Blob([text], { type: 'text/plain' })) })])
+}
+
+// Copy to the clipboard with the short "copied" confirmation the copy buttons share, and say whether
+// it went through. The timer is cleared on unmount: a dialog closed right after a copy would otherwise
+// set state on a dead node.
+export function useCopy(confirmationMs = CONFIRMATION_MS): { copied: boolean; copy: (value: string | Promise<string>) => Promise<boolean> } {
     const [copied, setCopied] = useState(false)
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -14,16 +23,19 @@ export function useCopy(confirmationMs = CONFIRMATION_MS): { copied: boolean; co
         if (timer.current) clearTimeout(timer.current)
     }, [])
 
-    const copy = useCallback((value: string) => {
-        navigator.clipboard
-            .writeText(value)
-            .then(() => {
-                setCopied(true)
-                if (timer.current) clearTimeout(timer.current)
-                timer.current = setTimeout(() => setCopied(false), confirmationMs)
-            })
-            .catch(() => {})
-    }, [confirmationMs])
+    const copy = useCallback(
+        (value: string | Promise<string>) =>
+            writeClipboard(value).then(
+                () => {
+                    setCopied(true)
+                    if (timer.current) clearTimeout(timer.current)
+                    timer.current = setTimeout(() => setCopied(false), confirmationMs)
+                    return true
+                },
+                () => false
+            ),
+        [confirmationMs]
+    )
 
     return { copied, copy }
 }

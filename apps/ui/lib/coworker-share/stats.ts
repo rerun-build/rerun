@@ -27,6 +27,8 @@ export type CoworkerShareStats = {
     link: string
 }
 
+export type CoworkerShareDraft = { stats: CoworkerShareStats; link: string; shared: boolean }
+
 const CATEGORIES = ['support', 'sales', 'social', 'email', 'finance', 'dev', 'data', 'docs'] as const
 
 // The numbers as a public page froze them, read back from the database.
