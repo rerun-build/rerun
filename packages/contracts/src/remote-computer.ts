@@ -301,12 +301,17 @@ const appKey = (app: string) => {
     return APP_SYNONYMS[key] ?? key
 }
 
+// Two names of the same app ("Chrome" and "Google Chrome"), never one app whose name holds the other
+// ("Code" and "Xcode").
+export const sameScreenApp = (a: string, b: string): boolean => appKey(a) === appKey(b)
+
 // The window a coworker named by its app and, when it gave one, a part of its title: the front-most
 // one that matches. Null when none is open.
 export function findScreenWindow(windows: RemoteScreenWindow[], app: string, title?: string | null): RemoteScreenWindow | null {
     const wantedApp = appKey(app)
     const wantedTitle = title ? comparable(title) : ''
-    const ofApp = windows.filter(window => appKey(window.app) === wantedApp || comparable(window.app).includes(comparable(app)))
+    const exact = windows.filter(window => appKey(window.app) === wantedApp)
+    const ofApp = exact.length > 0 ? exact : windows.filter(window => comparable(window.app).includes(comparable(app)))
     if (!wantedTitle) return ofApp[0] ?? null
     return ofApp.find(window => comparable(window.title).includes(wantedTitle)) ?? null
 }
@@ -479,13 +484,14 @@ export function parseRemoteFrame<S extends z.ZodTypeAny>(schema: S, raw: string)
 export const remoteAccessModeSchema = z.enum(['ask', 'remember', 'full'])
 export type RemoteAccessMode = z.infer<typeof remoteAccessModeSchema>
 
-// A lasting yes to one window of a computer, for one coworker: its next sessions and its routines
-// use that window without a card until `until` (an instant), or until removed when `until` is null.
+// A lasting yes to one app of a computer, for one coworker: its next sessions and its routines use
+// any window of that app without a card until `until` (an instant), or until removed when `until` is null.
 export const remoteScreenGrantSchema = z.object({
     id: z.string().min(1).max(64),
     agentId: z.string().min(1).max(64),
     agentName: z.string().max(100),
     app: z.string().min(1).max(200),
+    // Empty: every window of the app. A title: the one window a yes kept before RER-1540 still covers.
     title: z.string().max(500),
     until: z.string().datetime().nullable(),
     grantedAt: z.string().datetime(),
@@ -544,7 +550,7 @@ export type RemoteComputerView = z.infer<typeof remoteComputerViewSchema>
 export const remoteComputersListSchema = z.object({ computers: z.array(remoteComputerViewSchema) })
 
 // What a person changes in a computer's settings, nothing else touched. No defaults here: a missing
-// field is one left as it is. The kept windows and MCP launches are not in it: one is added by a
+// field is one left as it is. The kept apps and MCP launches are not in it: one is added by a
 // card's rule and taken off by its id, so two changes that cross never undo each other.
 export const remoteComputerSettingsPatchSchema = z.object({
     mode: remoteAccessModeSchema.optional(),
@@ -587,7 +593,7 @@ export function screenGrantUntil(duration: LastingScreenGrant, now: Date): strin
     return tonight.toISOString()
 }
 
-// The kept windows whose time has not run out.
+// The kept apps whose time has not run out.
 export const activeScreenGrants = <T extends Pick<RemoteScreenGrant, 'until'>>(grants: T[], now: Date): T[] => grants.filter(grant => grant.until === null || Date.parse(grant.until) > now.getTime())
 
 // What the hub reads of the jobs of a computer, `GET /remote/computers/:id/jobs[/:jobId]`.

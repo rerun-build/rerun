@@ -209,12 +209,12 @@ export function remoteScreenTools(ctx: RunContext): ToolSet {
             return refused
         }
         if (ctx.unattended && !view.settings.unattended) return block(refusal(view, 'unattended', `#${view.handle} only takes work while someone is in the chat: its owner switched off work without anyone there`))
-        // With nobody in the chat, only a window the user kept for this coworker, taken up in this run:
+        // With nobody in the chat, only an app the user kept for this coworker, taken up in this run:
         // not one yet is no refusal, the ask that takes it up comes next.
         if (ctx.unattended && !keptScreenGrant(ctx, view.handle)) {
             return {
                 status: 'needs_approval',
-                instruction: `Not done: nobody is in the chat, so only a window the user kept for you can be used on #${view.handle}. Call request_computer_access with computer "#${view.handle}" and screen { app, window } naming the window you need: it takes up that window without a card, or says the user kept none.`,
+                instruction: `Not done: nobody is in the chat, so only an app the user kept for you can be used on #${view.handle}. Call request_computer_access with computer "#${view.handle}" and screen { app, window } naming the window you need: it takes up that window without a card when the user kept its app, or says they did not.`,
             }
         }
         if (!view.online) return block(refusal(view, 'offline', `#${view.handle} is offline${view.lastSeenAt ? ` (last seen ${view.lastSeenAt})` : ''}`))

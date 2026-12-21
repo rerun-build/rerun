@@ -81,7 +81,7 @@ export function openScreenSession(ctx: RunContext, fields: Pick<ScreenSession, '
 }
 
 // The computers whose screen the person took back during a run (moved the mouse, pressed Stop): a
-// window they kept for longer no longer serves that run without a new yes.
+// app they kept for longer no longer serves that run without a new yes.
 const takenBackByRun = new WeakMap<RunContext, Set<string>>()
 
 export function noteScreenTakenBack(run: RunContext, computerId: string): void {

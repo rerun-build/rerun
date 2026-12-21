@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { activeScreenGrants, computerCardFacts, screenGrantUntil, REMOTE_MAX_TEXT_FRAME_BYTES, REMOTE_PROTOCOL_MAX, remoteCapabilitiesFor, findScreenWindow, normalizeScreenCombo, screenKeysLeavingTheWindow, screenWindowLabel, negotiateRemoteProtocol, toolActivityOf, toolLabelOf, parseRemoteFrame, remoteHandleFromName, remoteHelloSchema, REMOTE_HANDLE_PATTERN } from '@rerun/contracts'
+import { activeScreenGrants, computerCardFacts, screenGrantUntil, REMOTE_MAX_TEXT_FRAME_BYTES, REMOTE_PROTOCOL_MAX, remoteCapabilitiesFor, findScreenWindow, normalizeScreenCombo, sameScreenApp, screenKeysLeavingTheWindow, screenWindowLabel, negotiateRemoteProtocol, toolActivityOf, toolLabelOf, parseRemoteFrame, remoteHandleFromName, remoteHelloSchema, REMOTE_HANDLE_PATTERN } from '@rerun/contracts'
 
 describe('the remote computer protocol', () => {
     it('agrees on the highest version both ends speak, and on none when their ranges do not meet', () => {
@@ -66,6 +66,19 @@ describe('one window of the screen', () => {
         expect(findScreenWindow(windows, 'Figma', 'thumbnails')?.id).toBe('3')
         expect(findScreenWindow(windows, 'Chrome', 'Gmail')).toBeNull()
         expect(findScreenWindow(windows, 'Safari')).toBeNull()
+    })
+
+    // RER-1540: "Notes" is Notes even behind GoodNotes; a name only part of an app's still finds it.
+    it('takes the app of that very name before one whose name holds it', () => {
+        const bounds = { x: 0, y: 0, width: 100, height: 100 }
+        const open = [
+            { id: 'g', app: 'GoodNotes', title: 'Sketches', bounds },
+            { id: 'n', app: 'Notes', title: 'Ideas', bounds },
+        ]
+        expect(findScreenWindow(open, 'Notes')?.id).toBe('n')
+        expect(findScreenWindow(open, 'Good')?.id).toBe('g')
+        expect(sameScreenApp('Chrome', 'Google Chrome')).toBe(true)
+        expect(sameScreenApp('Code', 'Xcode')).toBe(false)
     })
 
     // RER-1098: how long a window kept for longer holds, read on the device of the person who answers.

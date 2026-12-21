@@ -1,6 +1,6 @@
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
-import { activeScreenGrants, alwaysAllowFor, bestEffort, DESKTOP_SHELL_APP_NAMES, findScreenWindow, foldText, isSensitiveRemotePath, remoteParentOf, resolveRemotePath, shellOfComputer, type ComputerAlways, type McpLaunch, type RemoteComputerView, type RemoteScreenGrant } from '@rerun/contracts'
+import { activeScreenGrants, alwaysAllowFor, bestEffort, DESKTOP_SHELL_APP_NAMES, findScreenWindow, foldText, isSensitiveRemotePath, remoteParentOf, resolveRemotePath, sameScreenApp, screenAppName, shellOfComputer, type ComputerAlways, type McpLaunch, type RemoteComputerView, type RemoteScreenGrant, type RemoteScreenWindow } from '@rerun/contracts'
 import { newId } from '../../lib/ids.js'
 import { commandGranted, takeUpKeptScreen } from '../../remote/access.js'
 import { codexMcpApprovalNote, codexMcpRefusals } from '../../remote/codex-mcp-approval.js'
@@ -126,6 +126,13 @@ function mcpLaunchCard(ctx: RunContext, view: RemoteComputerView, name: string):
     return { computerId: view.id, always: null, mcpLaunch: launch }
 }
 
+// A kept app covers every window of it, whatever its title now, and no app whose name holds it. A yes
+// kept before RER-1540 holds a title: it still covers only the window that title names.
+function keptCovers(grant: RemoteScreenGrant, window: RemoteScreenWindow, windows: RemoteScreenWindow[]): boolean {
+    if (!sameScreenApp(grant.app, window.app)) return false
+    return !grant.title || findScreenWindow(windows, grant.app, grant.title)?.id === window.id
+}
+
 export function remoteComputerTools(ctx: RunContext): ToolSet {
     const author = ctx.author?.name
 
@@ -147,12 +154,12 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
 
     // A window the coworker names for the screen, checked before the card: the person is asked about
     // a window that is open, on a computer that can share it, or not at all. A string says why not.
-    // `kept`: the person kept that very window for this coworker, which then needs no card, with or
-    // without anyone in the chat.
+    // `kept`: the person kept its app for this coworker, which then needs no card, with or without
+    // anyone in the chat.
     async function screenCard(view: RemoteComputerView, wanted: { app: string; window?: string }): Promise<{ window: { id: string; app: string; title: string }; kept: RemoteScreenGrant | null } | string> {
         const name = `#${view.handle}`
         const kept = activeScreenGrants(view.settings.screenGrants, new Date()).filter(grant => grant.agentId === ctx.agent.id)
-        const nobodyThere = `Not asked: nobody is in the chat to watch the screen of ${name}, and the user kept no such window of it for you. A person keeps one for your routines with "Allow for longer" on a screen card in a chat. Tell the user in your report.`
+        const nobodyThere = `Not asked: nobody is in the chat to watch the screen of ${name}, and the user kept no such app of it for you. A person keeps one for your routines with "Allow for longer" on a screen card in a chat. Tell the user in your report.`
         if (ctx.unattended && kept.length === 0) return nobodyThere
         if (ctx.unattended && !view.settings.unattended) return `Not asked: ${name} only takes work while someone is in the chat (its owner switched off work without anyone there). Tell the user in your report.`
         const busy = unavailable(view)
@@ -166,7 +173,7 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
             const window = findScreenWindow(windows, wanted.app, wanted.window)
             if (window?.elevated) return `Not asked: the ${window.app} window on ${name} runs as administrator, and Windows lets no other app click or type in it. Tell the user to pick another window, or to open that app without administrator rights; do not retry.`
             if (window) {
-                const keptForIt = kept.find(grant => findScreenWindow(windows, grant.app, grant.title)?.id === window.id) ?? null
+                const keptForIt = kept.find(grant => keptCovers(grant, window, windows)) ?? null
                 if (!keptForIt && ctx.unattended) return nobodyThere
                 return { window: { id: window.id, app: window.app, title: window.title }, kept: keptForIt }
             }
@@ -271,7 +278,7 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
         }),
 
         request_computer_access: tool({
-            description: `Ask the user's yes before you run commands, reach files outside the allowed folders, or use a window of the screen, on a linked computer. Name the computer by its #handle, list the exact commands you will run (each one is approved as written, in the cwd you give) or the paths you will read or write, or for the screen the app and the title of the one window you need (their own apps are signed in there), and say in a short reason what for. The user sees a card; a yes covers those for this task, and for the screen one session, until you give it back with remote_screen done or they take it back. A window the user kept for you (also in your routines) is taken up without a card. To start one of your MCP servers that runs on the computer and waits for a yes, name it in mcp: the user sees its exact launch, and a yes keeps that launch on the computer for every coworker. ${cardCallTiming(ctx.turnOrder)}`,
+            description: `Ask the user's yes before you run commands, reach files outside the allowed folders, or use a window of the screen, on a linked computer. Name the computer by its #handle, list the exact commands you will run (each one is approved as written, in the cwd you give) or the paths you will read or write, or for the screen the app and the title of the one window you need (their own apps are signed in there), and say in a short reason what for. The user sees a card; a yes covers those for this task, and for the screen one session, until you give it back with remote_screen done or they take it back. An app the user kept for you (also in your routines) is taken up without a card, whatever the title of its window. To start one of your MCP servers that runs on the computer and waits for a yes, name it in mcp: the user sees its exact launch, and a yes keeps that launch on the computer for every coworker. ${cardCallTiming(ctx.turnOrder)}`,
             inputSchema: z
                 .object({
                     computer: z.string().min(1).max(100).describe('The #handle of the computer'),
@@ -306,12 +313,12 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
                     if (!view) throw new Error(unknownComputer(computer, known))
                     const checked = await screenCard(view, screen)
                     if (typeof checked === 'string') throw new Error(checked)
-                    // Taken back in this run: the window kept for longer waits for a new yes, on a card.
+                    // Taken back in this run: the app kept for longer waits for a new yes, on a card.
                     const takenBack = checked.kept !== null && screenTakenBackInRun(ctx, view.id)
-                    if (takenBack && ctx.unattended) throw new Error(`Not asked: the user took the screen of #${view.handle} back in this run, so the window they kept for you waits for their next yes. Do not ask again in this run; tell the user in your report.`)
+                    if (takenBack && ctx.unattended) throw new Error(`Not asked: the user took the screen of #${view.handle} back in this run, so the app they kept for you waits for their next yes. Do not ask again in this run; tell the user in your report.`)
                     if (checked.kept && !takenBack) {
                         takeUpKeptScreen(ctx, view.handle, { card: `kept:${newId()}`, window: { app: checked.window.app, title: checked.window.title }, windowId: checked.window.id, approvedAt: Date.now() })
-                        throw new Error(`Not asked: the user kept this ${checked.window.app} window of #${view.handle} for you ${checked.kept.until ? `until ${checked.kept.until}` : 'until they remove it'}. Start now with remote_screen look, without a card.`)
+                        throw new Error(`Not asked: the user kept ${screenAppName(checked.window.app)} of #${view.handle} for you ${checked.kept.until ? `until ${checked.kept.until}` : 'until they remove it'}. Start now with remote_screen look, without a card.`)
                     }
                     const lasting = { agentId: ctx.agent.id, agentName: ctx.agent.config.name, routines: view.settings.unattended }
                     return { ...hitlAck(ctx.turnOrder), card: { computerId: view.id, always: null, window: checked.window, lasting } }

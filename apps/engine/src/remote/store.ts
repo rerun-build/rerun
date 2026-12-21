@@ -102,11 +102,12 @@ export function removeComputer(id: string): Promise<boolean> {
 
 const withEntry = (list: string[], entry: string): string[] => (list.includes(entry) ? list : [...list, entry])
 
-// A window kept for a coworker replaces the one it kept before on the same window; the ones whose
-// time ran out go.
+// An app kept for a coworker covers every window of it (RER-1540): the title the card sends is not
+// kept, and it replaces whatever that coworker kept of the same app before, one window kept before
+// included, so a single row of the settings takes it back. The ones whose time ran out go.
 function withScreenGrant(grants: RemoteScreenGrant[], grant: Omit<RemoteScreenGrant, 'id' | 'grantedAt'>, now: Date): RemoteScreenGrant[] {
-    const others = activeScreenGrants(grants, now).filter(kept => !(kept.agentId === grant.agentId && kept.app === grant.app && kept.title === grant.title))
-    return [...others, { ...grant, id: newId(), grantedAt: now.toISOString() }].slice(-SCREEN_GRANTS_MAX)
+    const others = activeScreenGrants(grants, now).filter(kept => !(kept.agentId === grant.agentId && kept.app === grant.app))
+    return [...others, { ...grant, title: '', id: newId(), grantedAt: now.toISOString() }].slice(-SCREEN_GRANTS_MAX)
 }
 
 // The same launch said yes to again replaces the one kept before, under the server's latest name.
