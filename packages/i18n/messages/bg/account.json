@@ -131,7 +131,7 @@
         "backup": {
             "title": "Резервни кодове",
             "left": "Остават {left, number} от {total, number} · за влизане без телефона",
-            "few": "{left, plural, one {Остава само # код} other {Остават само # кода}} от {total, number}: създай нови",
+            "few": "{left, plural, =0 {Не остават кодове} one {Остава само # код от {total, number}} other {Остават само # кода от {total, number}}}: създай нови",
             "newCodes": "Нови кодове",
             "newTitle": "Нови резервни кодове?",
             "newDescription": "Запазените от теб кодове спират да работят."

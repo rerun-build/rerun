@@ -49,11 +49,17 @@ describe('DropdownMenuContent sheet', () => {
         expect(sheet.querySelector('.rows [role="menuitem"]')?.textContent).toBe('Settings')
     })
 
+    it('holds the page behind it still, though the menu is not modal', async () => {
+        await renderMenu(true)
+        expect(document.body.hasAttribute('data-scroll-locked')).toBe(true)
+    })
+
     it('stays a menu beside its trigger otherwise', async () => {
         await renderMenu(false)
         const dropdown = menu()!
         expect(dropdown.hasAttribute('data-menu-sheet')).toBe(false)
         expect(dropdown.classList.contains('rows')).toBe(true)
         expect(dropdown.getAttribute('aria-labelledby')).toBeTruthy()
+        expect(document.body.hasAttribute('data-scroll-locked')).toBe(false)
     })
 })

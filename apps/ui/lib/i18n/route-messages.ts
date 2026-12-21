@@ -14,7 +14,7 @@ export const ROOT_MESSAGES = ['common', 'desktopShell', 'errors', 'layout', 'pub
 const AGENCY_SHOWCASE_KEYS = ['notifications.inbox.peek', 'organization.alerts', 'organization.blocked', 'organization.credit', 'organization.firstVisit', 'organization.preview', 'organization.runway', 'organization.start', 'organization.status', 'organization.workspaces'] as const
 
 // The sign-in pages, with the showcase panels beside the form.
-const SIGN_IN_MESSAGES = ['agent', 'apps', 'auth', 'billing', 'builder', 'chat', 'common', 'computers', 'connections', 'desktopShell', 'dialogs', 'errors', 'files', 'layout', 'managed', 'onboarding', 'published', 'services', 'subRuns', 'templates', 'tools', 'ui', 'workspace', 'workspaceView', ...AGENCY_SHOWCASE_KEYS] as const
+const SIGN_IN_MESSAGES = ['agent', 'apps', 'auth', 'billing', 'builder', 'chat', 'common', 'computers', 'connections', 'coworkerShare', 'desktopShell', 'dialogs', 'errors', 'files', 'layout', 'managed', 'onboarding', 'published', 'services', 'subRuns', 'templates', 'tools', 'ui', 'workspace', 'workspaceView', ...AGENCY_SHOWCASE_KEYS] as const
 
 export const ROUTE_MESSAGES = {
     // Every namespace of the app: the board, the console, the windows of the desktop app.

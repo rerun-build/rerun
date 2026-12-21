@@ -131,7 +131,7 @@
         "backup": {
             "title": "バックアップコード",
             "left": "残り {left, number}/{total, number} · スマートフォンなしでサインインするため",
-            "few": "{left, plural, other {残り # 個}}/{total, number}：新しいコードを作成してください",
+            "few": "{left, plural, =0 {コードが残っていません} other {残り # 個/{total, number}}}：新しいコードを作成してください",
             "newCodes": "新しいコード",
             "newTitle": "新しいバックアップコードを作成しますか？",
             "newDescription": "保存済みのコードは使えなくなります。"

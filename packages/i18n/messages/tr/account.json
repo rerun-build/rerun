@@ -131,7 +131,7 @@
         "backup": {
             "title": "Yedek kodlar",
             "left": "{total, number} kodun {left, number} tanesi kaldı · telefonunuz olmadan giriş için",
-            "few": "{left, plural, other {Yalnızca # kod kaldı}} ({total, number} kodun): yenilerini oluşturun",
+            "few": "{left, plural, =0 {Hiç kod kalmadı} one {{total, number} koddan yalnızca # tane kaldı} other {{total, number} koddan yalnızca # tane kaldı}}: yenilerini oluşturun",
             "newCodes": "Yeni kodlar",
             "newTitle": "Yeni yedek kodlar oluşturulsun mu?",
             "newDescription": "Kaydettiğiniz kodlar artık çalışmaz."

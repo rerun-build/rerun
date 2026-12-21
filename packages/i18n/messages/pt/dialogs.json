@@ -464,7 +464,7 @@
             "secretCopied": "Segredo copiado",
             "rotate": "Trocar",
             "deliveriesSection": "Envios recentes",
-            "deliveriesDescription": "O {brand} tenta de novo um envio que falha, por {hours} horas.",
+            "deliveriesDescription": "{brand} tenta de novo uma entrega que falha durante {hours, plural, one {# hora} other {# horas}}.",
             "sendTest": "Enviar um teste",
             "testSent": "Evento de teste enviado",
             "noDeliveries": "Nada enviado ainda. Envie um evento de teste para vê-lo aqui.",

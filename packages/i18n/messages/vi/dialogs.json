@@ -464,7 +464,7 @@
             "secretCopied": "Đã sao chép khóa bí mật",
             "rotate": "Đổi khóa",
             "deliveriesSection": "Lượt gửi gần đây",
-            "deliveriesDescription": "{brand} thử lại lượt gửi bị lỗi trong {hours} giờ.",
+            "deliveriesDescription": "{brand} thử gửi lại một lần gửi thất bại trong {hours, plural, other {# giờ}}.",
             "sendTest": "Gửi thử",
             "testSent": "Đã gửi sự kiện thử",
             "noDeliveries": "Chưa gửi gì. Hãy gửi một sự kiện thử để thấy nó ở đây.",

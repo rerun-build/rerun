@@ -131,7 +131,7 @@
         "backup": {
             "title": "Codes de secours",
             "left": "{left, number} sur {total, number} restants · pour entrer sans votre téléphone",
-            "few": "{left, plural, one {Plus que # code} other {Plus que # codes}} sur {total, number} : générez-en de nouveaux",
+            "few": "{left, plural, =0 {Plus aucun code} one {Plus que # code sur {total, number}} other {Plus que # codes sur {total, number}}} : générez-en de nouveaux",
             "newCodes": "Nouveaux codes",
             "newTitle": "Générer de nouveaux codes de secours ?",
             "newDescription": "Les codes que vous avez enregistrés ne fonctionneront plus."

@@ -131,7 +131,7 @@
         "backup": {
             "title": "備用碼",
             "left": "剩下 {left, number}/{total, number} 組 · 用於沒有手機時登入",
-            "few": "{left, plural, other {只剩 # 組}}/{total, number}：請產生新的備用碼",
+            "few": "{left, plural, =0 {沒有剩餘的代碼} other {僅剩 # 個，共 {total, number} 個}}：請產生新代碼",
             "newCodes": "產生新備用碼",
             "newTitle": "要產生新的備用碼嗎？",
             "newDescription": "您已儲存的備用碼將會失效。"

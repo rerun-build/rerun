@@ -131,7 +131,7 @@
         "backup": {
             "title": "קודי גיבוי",
             "left": "נותרו {left, number} מתוך {total, number} · לכניסה בלי הטלפון",
-            "few": "{left, plural, one {נותר רק קוד אחד} two {נותרו רק שני קודים} other {נותרו רק # קודים}} מתוך {total, number}: כדאי ליצור חדשים",
+            "few": "{left, plural, =0 {לא נותרו קודים} one {נותר רק קוד אחד מתוך {total, number}} two {נותרו רק שני קודים מתוך {total, number}} other {נותרו רק # קודים מתוך {total, number}}}: כדאי ליצור חדשים",
             "newCodes": "קודים חדשים",
             "newTitle": "ליצור קודי גיבוי חדשים?",
             "newDescription": "הקודים ששמרת יפסיקו לעבוד."

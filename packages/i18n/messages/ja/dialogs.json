@@ -464,7 +464,7 @@
             "secretCopied": "シークレットをコピーしました",
             "rotate": "再生成",
             "deliveriesSection": "最近の配信",
-            "deliveriesDescription": "失敗した配信は、{brand}が{hours}時間再試行します。",
+            "deliveriesDescription": "失敗した配信は、{brand}が{hours, plural, other {#時間}}再試行します。",
             "sendTest": "テストを送信",
             "testSent": "テストイベントを送信しました",
             "noDeliveries": "まだ何も送信されていません。テストイベントを送信すると、ここに表示されます。",

@@ -464,7 +464,7 @@
             "secretCopied": "Secret copiat",
             "rotate": "Reînnoiți",
             "deliveriesSection": "Livrări recente",
-            "deliveriesDescription": "{brand} reîncearcă o livrare eșuată timp de {hours} ore.",
+            "deliveriesDescription": "{brand} reîncearcă o livrare eșuată timp de {hours, plural, one {# oră} few {# ore} other {# de ore}}.",
             "sendTest": "Trimiteți un test",
             "testSent": "Eveniment de test trimis",
             "noDeliveries": "Nimic trimis încă. Trimiteți un eveniment de test pentru a-l vedea aici.",

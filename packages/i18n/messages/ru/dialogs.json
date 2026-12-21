@@ -464,7 +464,7 @@
             "secretCopied": "Секрет скопирован",
             "rotate": "Сменить",
             "deliveriesSection": "Последние доставки",
-            "deliveriesDescription": "{brand} повторяет неудачную доставку в течение {hours} ч.",
+            "deliveriesDescription": "{brand} повторяет неудачную доставку в течение {hours, plural, one {# часа} few {# часов} many {# часов} other {# часа}}.",
             "sendTest": "Отправить тест",
             "testSent": "Тестовое событие отправлено",
             "noDeliveries": "Пока ничего не отправлено. Отправьте тестовое событие, и оно появится здесь.",

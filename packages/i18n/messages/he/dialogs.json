@@ -464,7 +464,7 @@
             "secretCopied": "הסוד הועתק",
             "rotate": "להחליף",
             "deliveriesSection": "שליחות אחרונות",
-            "deliveriesDescription": "{brand} מנסה שוב שליחה שנכשלה, במשך {hours} שעות.",
+            "deliveriesDescription": "{brand} מנסה שוב שליחה שנכשלה, במשך {hours, plural, one {שעה אחת} two {שעתיים} other {# שעות}}.",
             "sendTest": "לשלוח בדיקה",
             "testSent": "אירוע הבדיקה נשלח",
             "noDeliveries": "עדיין לא נשלח כלום. אפשר לשלוח אירוע בדיקה כדי לראות אותו כאן.",

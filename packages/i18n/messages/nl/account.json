@@ -131,7 +131,7 @@
         "backup": {
             "title": "Back-upcodes",
             "left": "{left, number} van {total, number} over · om in te loggen zonder je telefoon",
-            "few": "{left, plural, one {Nog maar # code} other {Nog maar # codes}} van {total, number}: maak nieuwe aan",
+            "few": "{left, plural, =0 {Geen codes meer over} one {Nog maar # code van {total, number} over} other {Nog maar # codes van {total, number} over}}: maak nieuwe aan",
             "newCodes": "Nieuwe codes",
             "newTitle": "Nieuwe back-upcodes maken?",
             "newDescription": "Je bewaarde codes werken niet meer."

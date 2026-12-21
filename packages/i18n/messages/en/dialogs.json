@@ -554,7 +554,7 @@
             "secretCopied": "Secret copied",
             "rotate": "Rotate",
             "deliveriesSection": "Recent deliveries",
-            "deliveriesDescription": "{brand} retries a delivery that fails, for {hours} hours.",
+            "deliveriesDescription": "{brand} retries a delivery that fails, for {hours, plural, one {# hour} other {# hours}}.",
             "sendTest": "Send a test",
             "testSent": "Test event sent",
             "noDeliveries": "Nothing sent yet. Send a test event to see it here.",

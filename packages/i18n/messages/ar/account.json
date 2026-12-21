@@ -131,7 +131,7 @@
         "backup": {
             "title": "الرموز الاحتياطية",
             "left": "يتبقى {left, number} من {total, number} · للدخول دون هاتفك",
-            "few": "{left, plural, zero {لم يتبقَّ أي رمز} one {يتبقى رمز واحد فقط} two {يتبقى رمزان فقط} few {يتبقى # رموز فقط} many {يتبقى # رمزًا فقط} other {يتبقى # رمز فقط}} من {total, number}: أنشئ رموزًا جديدة",
+            "few": "{left, plural, =0 {لم يتبقَّ أي رمز} one {يتبقى رمز واحد فقط من {total, number}} two {يتبقى رمزان فقط من {total, number}} few {يتبقى # رموز فقط من {total, number}} many {يتبقى # رمزًا فقط من {total, number}} other {يتبقى # رمز فقط من {total, number}}}: أنشئ رموزًا جديدة",
             "newCodes": "رموز جديدة",
             "newTitle": "إنشاء رموز احتياطية جديدة؟",
             "newDescription": "ستتوقف الرموز التي حفظتها عن العمل."

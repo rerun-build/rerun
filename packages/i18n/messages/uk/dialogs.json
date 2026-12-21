@@ -464,7 +464,7 @@
             "secretCopied": "Секрет скопійовано",
             "rotate": "Змінити",
             "deliveriesSection": "Останні доставки",
-            "deliveriesDescription": "{brand} повторює невдалу доставку протягом {hours} год.",
+            "deliveriesDescription": "{brand} повторює невдалу доставку протягом {hours, plural, one {# години} few {# годин} many {# годин} other {# години}}.",
             "sendTest": "Надіслати тест",
             "testSent": "Тестову подію надіслано",
             "noDeliveries": "Ще нічого не надіслано. Надішліть тестову подію, щоб побачити її тут.",

@@ -3,6 +3,7 @@
 import * as React from "react"
 import { AnimatePresence, motion } from "motion/react"
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
+import { RemoveScroll } from "react-remove-scroll"
 
 import { cn } from '../cn'
 import { Checkbox } from '../forms/checkbox'
@@ -116,19 +117,22 @@ function DropdownMenuContent({
       )}
       {menu.open && (
         <DropdownMenuPrimitive.Portal key="content" forceMount>
-          <DropdownMenuPrimitive.Content forceMount asChild data-slot="dropdown-menu-content" data-menu-sheet={sheet || undefined} side={side} sideOffset={sideOffset} align={align} {...props} {...named}>
-            {sheet ? (
-              <SheetPanel onClose={() => menu.setOpen(false)} className={sheetClassName} bodyClassName={cn("relative", className)}>
-                <Glide follow="focus" />
-                {children}
-              </SheetPanel>
-            ) : (
-              <motion.div {...unfoldFrom(side)} className={cn(CONTENT, className)}>
-                <Glide follow="focus" />
-                {children}
-              </motion.div>
-            )}
-          </DropdownMenuPrimitive.Content>
+          {/* A sheet holds the page behind it still, even from a menu that is not modal. */}
+          <RemoveScroll enabled={sheet} forwardProps allowPinchZoom>
+            <DropdownMenuPrimitive.Content forceMount asChild data-slot="dropdown-menu-content" data-menu-sheet={sheet || undefined} side={side} sideOffset={sideOffset} align={align} {...props} {...named}>
+              {sheet ? (
+                <SheetPanel onClose={() => menu.setOpen(false)} className={sheetClassName} bodyClassName={cn("relative", className)}>
+                  <Glide follow="focus" />
+                  {children}
+                </SheetPanel>
+              ) : (
+                <motion.div {...unfoldFrom(side)} className={cn(CONTENT, className)}>
+                  <Glide follow="focus" />
+                  {children}
+                </motion.div>
+              )}
+            </DropdownMenuPrimitive.Content>
+          </RemoveScroll>
         </DropdownMenuPrimitive.Portal>
       )}
     </AnimatePresence>

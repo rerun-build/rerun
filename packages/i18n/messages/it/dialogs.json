@@ -464,7 +464,7 @@
             "secretCopied": "Segreto copiato",
             "rotate": "Ruota",
             "deliveriesSection": "Consegne recenti",
-            "deliveriesDescription": "{brand} riprova una consegna non riuscita per {hours} ore.",
+            "deliveriesDescription": "{brand} riprova una consegna non riuscita per {hours, plural, one {# ora} other {# ore}}.",
             "sendTest": "Invia un test",
             "testSent": "Evento di test inviato",
             "noDeliveries": "Ancora niente di inviato. Invia un evento di test per vederlo qui.",

@@ -464,7 +464,7 @@
             "secretCopied": "Anahtar kopyalandı",
             "rotate": "Yenile",
             "deliveriesSection": "Son gönderimler",
-            "deliveriesDescription": "{brand}, başarısız olan bir gönderimi {hours} saat boyunca yeniden dener.",
+            "deliveriesDescription": "{brand}, başarısız bir gönderimi {hours, plural, one {# saat} other {# saat}} boyunca yeniden dener.",
             "sendTest": "Test gönder",
             "testSent": "Test olayı gönderildi",
             "noDeliveries": "Henüz bir şey gönderilmedi. Burada görmek için bir test olayı gönderin.",

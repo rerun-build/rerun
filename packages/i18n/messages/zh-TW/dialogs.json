@@ -464,7 +464,7 @@
             "secretCopied": "已複製密鑰",
             "rotate": "更換",
             "deliveriesSection": "最近傳送",
-            "deliveriesDescription": "傳送失敗時，{brand} 會在 {hours} 小時內重試。",
+            "deliveriesDescription": "{brand} 會在 {hours, plural, other {# 小時}}內重試失敗的傳送。",
             "sendTest": "傳送測試",
             "testSent": "已傳送測試事件",
             "noDeliveries": "尚未傳送任何內容。傳送一個測試事件即可在此檢視。",

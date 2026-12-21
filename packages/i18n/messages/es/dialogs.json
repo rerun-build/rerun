@@ -464,7 +464,7 @@
             "secretCopied": "Secreto copiado",
             "rotate": "Renovar",
             "deliveriesSection": "Envíos recientes",
-            "deliveriesDescription": "{brand} reintenta un envío fallido durante {hours} horas.",
+            "deliveriesDescription": "{brand} reintenta un envío que falla durante {hours, plural, one {# hora} other {# horas}}.",
             "sendTest": "Enviar una prueba",
             "testSent": "Evento de prueba enviado",
             "noDeliveries": "Aún no se ha enviado nada. Envía un evento de prueba para verlo aquí.",

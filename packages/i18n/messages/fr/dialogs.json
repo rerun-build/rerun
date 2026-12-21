@@ -464,7 +464,7 @@
             "secretCopied": "Secret copié",
             "rotate": "Renouveler",
             "deliveriesSection": "Envois récents",
-            "deliveriesDescription": "{brand} réessaie un envoi qui échoue, pendant {hours} heures.",
+            "deliveriesDescription": "{brand} réessaie un envoi qui échoue, pendant {hours, plural, one {# heure} other {# heures}}.",
             "sendTest": "Envoyer un test",
             "testSent": "Événement de test envoyé",
             "noDeliveries": "Rien d'envoyé pour l'instant. Envoyez un événement de test pour le voir ici.",

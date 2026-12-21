@@ -131,7 +131,7 @@
         "backup": {
             "title": "Mã dự phòng",
             "left": "Còn {left, number}/{total, number} · để đăng nhập khi không có điện thoại",
-            "few": "{left, plural, other {Chỉ còn # mã}}/{total, number}: hãy tạo mã mới",
+            "few": "{left, plural, =0 {Không còn mã nào} other {Chỉ còn # trên {total, number} mã}}: hãy tạo mã mới",
             "newCodes": "Mã mới",
             "newTitle": "Tạo mã dự phòng mới?",
             "newDescription": "Các mã bạn đã lưu sẽ ngừng hoạt động."

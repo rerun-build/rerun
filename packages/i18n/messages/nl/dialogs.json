@@ -464,7 +464,7 @@
             "secretCopied": "Geheim gekopieerd",
             "rotate": "Vernieuwen",
             "deliveriesSection": "Recente leveringen",
-            "deliveriesDescription": "{brand} probeert een mislukte levering {hours} uur lang opnieuw.",
+            "deliveriesDescription": "{brand} probeert een mislukte levering {hours, plural, one {# uur} other {# uur}} lang opnieuw.",
             "sendTest": "Test sturen",
             "testSent": "Testgebeurtenis verstuurd",
             "noDeliveries": "Nog niets verstuurd. Stuur een testgebeurtenis om het hier te zien.",

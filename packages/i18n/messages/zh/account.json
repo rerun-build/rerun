@@ -131,7 +131,7 @@
         "backup": {
             "title": "备用码",
             "left": "剩余 {left, number}/{total, number} 个 · 用于在没有手机时登录",
-            "few": "{left, plural, other {仅剩 # 个}}/{total, number}：请生成新的验证码",
+            "few": "{left, plural, =0 {没有剩余代码} other {仅剩 # 个，共 {total, number} 个}}：请生成新代码",
             "newCodes": "生成新备用码",
             "newTitle": "生成新的备用码？",
             "newDescription": "您已保存的备用码将失效。"

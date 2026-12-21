@@ -131,7 +131,7 @@
         "backup": {
             "title": "Backup-Codes",
             "left": "{left, number} von {total, number} übrig · zum Anmelden ohne dein Handy",
-            "few": "{left, plural, one {Nur noch # Code} other {Nur noch # Codes}} von {total, number}: Erstelle neue",
+            "few": "{left, plural, =0 {Keine Codes mehr übrig} one {Nur noch # Code von {total, number} übrig} other {Nur noch # Codes von {total, number} übrig}}: erstelle neue",
             "newCodes": "Neue Codes",
             "newTitle": "Neue Backup-Codes erstellen?",
             "newDescription": "Die Codes, die du gespeichert hast, funktionieren nicht mehr."

@@ -171,7 +171,7 @@
         "backup": {
             "title": "Backup codes",
             "left": "{left, number} of {total, number} left · to sign in without your phone",
-            "few": "{left, plural, one {Only # code} other {Only # codes}} of {total, number} left: make new ones",
+            "few": "{left, plural, =0 {No codes left} one {Only # code of {total, number} left} other {Only # codes of {total, number} left}}: make new ones",
             "newCodes": "New codes",
             "newTitle": "Make new backup codes?",
             "newDescription": "The codes you saved stop working."

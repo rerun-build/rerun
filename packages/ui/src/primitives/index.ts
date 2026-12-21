@@ -40,7 +40,6 @@ export { PanelGrid, PanelList, PanelListHeader, PanelRadioGroup, PanelScroller, 
 export { Separator } from './separator'
 export { DropdownMenu, DropdownMenuPortal, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuItem, DropdownMenuIcon, DropdownMenuCheckboxItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuItemText, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent } from './dropdown-menu'
 export { Glide } from './glide'
-export { MenuSheet, MenuSheetGroup, MenuSheetItem, MenuSheetSeparator, MenuSheetSub } from './menu-sheet'
 export { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from './context-menu'
 export { HoverCard, HoverCardTrigger, HoverCardContent } from './hover-card'
 export { Kbd } from './kbd'

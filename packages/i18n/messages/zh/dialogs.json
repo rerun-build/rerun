@@ -464,7 +464,7 @@
             "secretCopied": "密钥已复制",
             "rotate": "轮换",
             "deliveriesSection": "最近投递",
-            "deliveriesDescription": "投递失败时，{brand} 会在 {hours} 小时内重试。",
+            "deliveriesDescription": "{brand} 会在 {hours, plural, other {# 小时}}内重试失败的投递。",
             "sendTest": "发送测试",
             "testSent": "测试事件已发送",
             "noDeliveries": "尚未发送任何内容。发送一个测试事件即可在此查看。",

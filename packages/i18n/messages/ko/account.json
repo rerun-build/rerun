@@ -131,7 +131,7 @@
         "backup": {
             "title": "백업 코드",
             "left": "{total, number}개 중 {left, number}개 남음 · 휴대폰 없이 로그인용",
-            "few": "{total, number}개 중 {left, plural, other {#개만 남았어요}}: 새 코드를 만드세요",
+            "few": "{left, plural, =0 {남은 코드가 없습니다} other {{total, number}개 중 #개만 남음}}: 새 코드를 만드세요",
             "newCodes": "새 코드",
             "newTitle": "새 백업 코드를 만들까요?",
             "newDescription": "저장해 둔 코드는 더 이상 작동하지 않아요."

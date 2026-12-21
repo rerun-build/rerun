@@ -464,7 +464,7 @@
             "secretCopied": "Secret kopiert",
             "rotate": "Erneuern",
             "deliveriesSection": "Letzte Zustellungen",
-            "deliveriesDescription": "{brand} wiederholt eine fehlgeschlagene Zustellung {hours} Stunden lang.",
+            "deliveriesDescription": "{brand} wiederholt eine fehlgeschlagene Zustellung {hours, plural, one {# Stunde} other {# Stunden}} lang.",
             "sendTest": "Test senden",
             "testSent": "Testereignis gesendet",
             "noDeliveries": "Noch nichts gesendet. Sende ein Testereignis, um es hier zu sehen.",

@@ -131,7 +131,7 @@
         "backup": {
             "title": "Codici di backup",
             "left": "{left, number} su {total, number} rimasti · per accedere senza telefono",
-            "few": "{left, plural, one {Solo # codice} other {Solo # codici}} su {total, number}: generane di nuovi",
+            "few": "{left, plural, =0 {Nessun codice rimasto} one {Resta solo # codice su {total, number}} other {Restano solo # codici su {total, number}}}: generane di nuovi",
             "newCodes": "Nuovi codici",
             "newTitle": "Creare nuovi codici di backup?",
             "newDescription": "I codici salvati non funzioneranno più."

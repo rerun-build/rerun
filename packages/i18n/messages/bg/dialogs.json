@@ -464,7 +464,7 @@
             "secretCopied": "Ключът е копиран",
             "rotate": "Подмяна",
             "deliveriesSection": "Последни доставки",
-            "deliveriesDescription": "{brand} повтаря неуспешна доставка в продължение на {hours} часа.",
+            "deliveriesDescription": "{brand} повтаря неуспешна доставка в продължение на {hours, plural, one {# час} other {# часа}}.",
             "sendTest": "Тестово изпращане",
             "testSent": "Тестът е изпратен",
             "noDeliveries": "Още нищо не е изпратено. Прати тестово събитие, за да се покаже тук.",

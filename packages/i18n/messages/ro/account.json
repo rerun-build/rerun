@@ -131,7 +131,7 @@
         "backup": {
             "title": "Coduri de rezervă",
             "left": "{left, number} din {total, number} rămase · pentru a intra fără telefon",
-            "few": "{left, plural, one {Doar # cod} few {Doar # coduri} other {Doar # de coduri}} din {total, number}: generați altele noi",
+            "few": "{left, plural, =0 {Nu a mai rămas niciun cod} one {Doar # cod din {total, number}} few {Doar # coduri din {total, number}} other {Doar # de coduri din {total, number}}}: generați altele noi",
             "newCodes": "Coduri noi",
             "newTitle": "Generați coduri de rezervă noi?",
             "newDescription": "Codurile salvate nu vor mai funcționa."

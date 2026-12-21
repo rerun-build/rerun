@@ -131,7 +131,7 @@
         "backup": {
             "title": "Códigos de backup",
             "left": "Restam {left, number} de {total, number} · para entrar sem o seu celular",
-            "few": "{left, plural, one {Resta só # código} other {Restam só # códigos}} de {total, number}: gere novos",
+            "few": "{left, plural, =0 {Não resta nenhum código} one {Resta apenas # código de {total, number}} other {Restam apenas # códigos de {total, number}}}: gere novos",
             "newCodes": "Novos códigos",
             "newTitle": "Gerar novos códigos de backup?",
             "newDescription": "Os códigos que você salvou param de funcionar."

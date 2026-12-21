@@ -464,7 +464,7 @@
             "secretCopied": "تم نسخ السر",
             "rotate": "تدوير",
             "deliveriesSection": "عمليات التسليم الأخيرة",
-            "deliveriesDescription": "يعيد {brand} محاولة أي عملية تسليم تفشل، لمدة {hours} ساعات.",
+            "deliveriesDescription": "يعيد {brand} محاولة أي عملية تسليم تفشل، لمدة {hours, plural, zero {# ساعة} one {ساعة واحدة} two {ساعتين} few {# ساعات} many {# ساعة} other {# ساعة}}.",
             "sendTest": "إرسال اختبار",
             "testSent": "تم إرسال حدث الاختبار",
             "noDeliveries": "لم يُرسَل شيء بعد. أرسل حدث اختبار لتراه هنا.",

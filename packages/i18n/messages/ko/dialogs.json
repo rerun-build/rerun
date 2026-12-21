@@ -464,7 +464,7 @@
             "secretCopied": "시크릿을 복사했어요",
             "rotate": "교체",
             "deliveriesSection": "최근 전송",
-            "deliveriesDescription": "전송에 실패하면 {brand}에서 {hours}시간 동안 다시 시도해요.",
+            "deliveriesDescription": "{brand}은(는) 실패한 전송을 {hours, plural, other {#시간}} 동안 다시 시도합니다.",
             "sendTest": "테스트 보내기",
             "testSent": "테스트 이벤트를 보냈어요",
             "noDeliveries": "아직 보낸 게 없어요. 테스트 이벤트를 보내면 여기에 표시돼요.",
