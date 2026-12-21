@@ -73,6 +73,10 @@ export const FOREMAN_VAULT_TOOL_NAMES = ['list_vault', 'attach_vault_entry', 'de
 // (supportsForemanVault), like move_box: list_ai_connections reads them on every box.
 export const FOREMAN_ROUTE_TOOL_NAMES = ['set_model_routes'] as const
 
+// Tidying the conversations of the coworkers, and the person's own with the Chief of Staff, several at a
+// time, handed over only to a box that takes a brief of more than 64 tools (supportsForemanVault).
+export const FOREMAN_CONVERSATION_TOOL_NAMES = ['list_conversations', 'archive_conversations', 'restore_conversations', 'delete_conversations'] as const
+
 // What the Chief of Staff adds to the Vault beyond the account MCP server, which leaves adding an
 // entry to the app: the sign-in and the credentials still happen there, in the Vault it opens with
 // open_vault, or in a request_secret form.

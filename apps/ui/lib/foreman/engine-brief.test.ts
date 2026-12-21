@@ -39,7 +39,7 @@ describe('foremanEngineBrief', () => {
         const everything = foremanEngineBrief(state, { vault: true, brainSkills: true })
 
         it('names whole groups of hub tools the brief carries, never a board gesture', () => {
-            expect(withVault.toolsOnDemand?.map(group => group.name)).toEqual(['coworker_schedules', 'coworker_triggers', 'coworker_apps', 'coworker_databases', 'shares', 'coworker_look', 'coworker_capabilities', 'models', 'coworker_skills', 'inbox', 'members', 'vault'])
+            expect(withVault.toolsOnDemand?.map(group => group.name)).toEqual(['coworker_schedules', 'coworker_triggers', 'coworker_apps', 'coworker_databases', 'shares', 'coworker_look', 'coworker_capabilities', 'models', 'coworker_skills', 'conversations', 'inbox', 'members', 'vault'])
             expect(everything.toolsOnDemand?.map(group => group.name)).toContain('brain_skills')
             const kinds = new Map(withVault.tools.map(tool => [tool.name, tool.kind]))
             for (const name of onDemand) expect(kinds.get(name), name).toBe('hub')
@@ -76,6 +76,15 @@ describe('foremanEngineBrief', () => {
         expect(updated.tools.map(tool => tool.name)).toContain('set_model_routes')
         expect(updated.toolsOnDemand?.find(group => group.name === 'models')?.tools).toContain('set_model_routes')
         expect(FOREMAN_ENGINE_HUB_TOOL_NAMES.has('set_model_routes')).toBe(true)
+    })
+
+    it('hands the conversation tools only to a box past the 64 tools, on demand together', () => {
+        const tidying = ['list_conversations', 'archive_conversations', 'restore_conversations', 'delete_conversations']
+        expect(brief.tools.map(tool => tool.name)).not.toContain('archive_conversations')
+        const updated = foremanEngineBrief(state, { vault: true })
+        expect(updated.tools.map(tool => tool.name)).toEqual(expect.arrayContaining(tidying))
+        expect(updated.toolsOnDemand?.find(group => group.name === 'conversations')?.tools).toEqual(tidying)
+        expect(tidying.filter(name => !FOREMAN_ENGINE_HUB_TOOL_NAMES.has(name))).toEqual([])
     })
 
     it('hands move_box only to a box past the 64 tools, among the Box tools on demand', () => {
