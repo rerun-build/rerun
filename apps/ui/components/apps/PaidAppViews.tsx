@@ -20,6 +20,7 @@ import { appInfo } from '@/lib/apps/catalog'
 import type { AppConnectionView, AppSlug, AppsOverview } from '@/lib/apps/types'
 import { ArrowRightIcon, CheckIcon, LogOutIcon, PlusIcon, UsersIcon } from '@/lib/icons'
 import { serviceIconProps } from '@/lib/services/icons'
+import { usePaidAppsStore } from '@/stores/paid-apps.store'
 import { cn } from '@/lib/utils'
 import { AppRerunLink } from './AppRerunLink'
 import { blockedReason, freeSlotHint, managedAskMore, offer, planPriceLabel, slotPriceLabel, slotsDescription, slotTotal, workspaceBlockedReason, type AppsTranslator } from './paid-app-copy'
@@ -99,7 +100,8 @@ function useBlockedReason(overview: AppsOverview): { reason: string | undefined;
     return canManagePaidApps ? { reason: blockedReason(t, overview, manager), adminOnly: false } : { reason: t('blocked.adminOnly'), adminOnly: true }
 }
 
-// What a workspace sees before its first account: what the app does, what it costs, one way in.
+// What a workspace sees before its first account, or when it adds one more: what the app does, what it
+// costs, one way in.
 export function IntroScreen({ presentation, overview, pending, onConnectStart, onAddSlot, onRemoveSlot }: IntroScreenProps) {
     const t = useTranslations('apps')
     const { name, providerLabel } = appInfo(presentation.slug)
@@ -107,6 +109,8 @@ export function IntroScreen({ presentation, overview, pending, onConnectStart, o
     const locale = useLocale()
     const manager = useManagerName()
     const { headline, detail } = offer(t, overview, locale, manager)
+    // Opened on its presentation to add one more, the app still leads to the accounts it has.
+    const leaveIntro = usePaidAppsStore(s => s.leaveIntro)
 
     return (
         <>
@@ -115,6 +119,12 @@ export function IntroScreen({ presentation, overview, pending, onConnectStart, o
                 <div className="flex flex-col items-center gap-2 text-center">
                     <h2 className="text-xl font-semibold tracking-tight">{name}</h2>
                     <p className="max-w-sm text-sm text-pretty text-muted-foreground">{t(`presentation.pitch.${presentation.slug}`)}</p>
+                    {overview.connections.length > 0 && (
+                        <Button variant="link" size="sm" onClick={leaveIntro}>
+                            {t('intro.yourAccounts', { count: overview.connections.length })}
+                            <ArrowRightIcon />
+                        </Button>
+                    )}
                 </div>
                 <ul className="mx-auto mt-6 max-w-md space-y-3">
                     {presentation.capabilities.map(capability => (

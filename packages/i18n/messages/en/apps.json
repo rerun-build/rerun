@@ -115,7 +115,8 @@
         "startTrial": "Start free trial"
     },
     "intro": {
-        "connect": "Connect {provider}"
+        "connect": "Connect {provider}",
+        "yourAccounts": "Your {count, plural, one {account} other {# accounts}}"
     },
     "presentation": {
         "pitch": {
