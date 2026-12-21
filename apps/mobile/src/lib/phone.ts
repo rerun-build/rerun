@@ -179,6 +179,12 @@ export const examplePlaceholder = (country: CountryCode) => getExampleNumber(cou
 // stopped by the copy of the metadata this build carries.
 export const isPossibleNumber = (input: string, country: CountryCode) => parsePhoneNumberFromString(input, country)?.isPossible() ?? false
 
+// The number as the hub stores it (`+33612345678`), null until it reads as one.
+export const e164Number = (input: string, country: CountryCode): string | null => {
+    const parsed = parsePhoneNumberFromString(input, country)
+    return parsed?.isPossible() ? parsed.number : null
+}
+
 export const internationalNumber = (input: string, country: CountryCode) => parsePhoneNumberFromString(input, country)?.formatInternational() ?? input
 
 export function searchCountries(query: string, locale: Locale = DEFAULT_LOCALE): PhoneCountry[] {

@@ -1,4 +1,5 @@
 import { reportBestEffortFailure, type AuthMethodSummary, type WorkspaceVaultEntry } from '@rerun/contracts'
+import { router } from 'expo-router'
 import { useEffect, useState } from 'react'
 import { useTranslations } from 'use-intl'
 
@@ -8,6 +9,7 @@ import { webHost } from '@/config/environment'
 import type { VaultLending } from '@/data/useVaultAccounts'
 import { addService } from '@/lib/add-service'
 import { runVaultConnect } from '@/lib/oauth-connect'
+import { paidAppScreen } from '@/components/paid-apps/paid-app-model'
 import { methodOf } from '@/components/services/ServiceSetupFields'
 
 import { recommendedMethod, type Connector } from './connectors-model'
@@ -99,6 +101,7 @@ export function useConnectFlow({ door, connector, agentId, lending }: { door: Co
         const outcome = await addService(caller, agentId, connector.slug, connector.requiresSecrets ? values : {}, connector.requiresSecrets ? (method?.id ?? undefined) : undefined)
         if (outcome.status === 'added') return done(null)
         if (outcome.status === 'cancelled') return setPhase(connector.requiresSecrets ? 'key' : 'intro')
+        if (outcome.status === 'paid_app') return router.replace(paidAppScreen(outcome.app, { agentId, icon: connector.icon }))
         if (outcome.status === 'web_only') return fail(t('webOnly', { host: webHost }))
         if (outcome.status === 'needs_config') return setPhase('key')
         fail(outcome.message)

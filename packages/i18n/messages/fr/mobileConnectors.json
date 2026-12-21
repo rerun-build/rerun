@@ -109,5 +109,97 @@
         "removeConfirm": "Retirer {name} du Vault ?",
         "removeConfirmBody": "Tous les coworkers qui l’utilisent la perdent.",
         "failed": "Échec de l’enregistrement"
+    },
+    "paidApp": {
+        "accounts": "Comptes",
+        "status": {
+            "connecting": "Connexion…",
+            "connected": "Connecté",
+            "needs_reconnect": "Déconnecté",
+            "paused": "En pause"
+        },
+        "connect": "Connecter un compte",
+        "reconnect": "Se reconnecter",
+        "addSlot": "Ajouter un compte",
+        "subscribe": "Choisir un plan",
+        "askAdmin": "Un admin connecte les comptes",
+        "paused": "En pause avec le workspace",
+        "managedFull": "Tous les comptes sont pris",
+        "trial": "Gratuit {days} jours",
+        "inTrial": "Inclus dans votre essai",
+        "disconnect": "Déconnecter",
+        "cancel": "Annuler",
+        "loadFailed": "Impossible de charger cette app",
+        "retry": "Réessayer",
+        "done": "Terminé",
+        "connected": "{label} connecté",
+        "connectedPlain": "Connecté",
+        "linkedin": {
+            "email": "E-mail",
+            "password": "Mot de passe",
+            "signIn": "Se connecter"
+        },
+        "whatsapp": {
+            "number": "Numéro de téléphone",
+            "link": "Recevoir un code"
+        },
+        "code": {
+            "label": "Code",
+            "sentTo": "Envoyé à {to}",
+            "verify": "Vérifier",
+            "resend": "Envoyer un nouveau code"
+        },
+        "approve": {
+            "title": "Approuvez la connexion dans l’app LinkedIn",
+            "check": "C’est approuvé"
+        },
+        "pairing": {
+            "title": "Tapez ce code dans WhatsApp",
+            "steps": "Appareils connectés › Connecter avec le numéro",
+            "copy": "Copier",
+            "expired": "Le code a expiré",
+            "newCode": "Nouveau code"
+        },
+        "routing": {
+            "open": "Qui répond",
+            "title": "Qui répond",
+            "senders": "Expéditeurs",
+            "add": "Ajouter un expéditeur",
+            "name": "Nom",
+            "number": "Numéro",
+            "coworker": "Coworker",
+            "pick": "Choisir",
+            "remove": "Retirer",
+            "save": "Ajouter",
+            "unlisted": "Tous les autres",
+            "everyone": "Chaque coworker du numéro",
+            "nobody": "Personne"
+        },
+        "slack": {
+            "token": "Jeton de configuration",
+            "tokenHelp": "Sur api.slack.com/apps",
+            "save": "Enregistrer",
+            "openSlack": "Ouvrir api.slack.com",
+            "waiting": "Autorisez-le dans Slack",
+            "allow": "Ouvrir Slack",
+            "add": "Ajouter {coworker} à Slack",
+            "inSlack": "Dans Slack",
+            "setUp": "Configurer Slack"
+        }
+    },
+    "own": {
+        "open": "Ajouter votre serveur ou votre clé",
+        "title": "Le vôtre",
+        "added": "{name} ajouté",
+        "done": "Terminé",
+        "mcp": "Serveur MCP",
+        "key": "Clé d’API",
+        "name": "Nom",
+        "url": "URL du serveur",
+        "header": "En-tête (facultatif)",
+        "headerValue": "Valeur de l’en-tête",
+        "variable": "Variable",
+        "value": "Clé",
+        "add": "Ajouter"
     }
 }

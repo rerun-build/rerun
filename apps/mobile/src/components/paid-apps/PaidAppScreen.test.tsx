@@ -1,0 +1,87 @@
+import type { PaidAppView } from '@rerun/contracts'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react-native'
+import { router } from 'expo-router'
+
+import { checkPaidAppSignIn, lendPaidAppAccount, linkWhatsapp, readPaidApp, signInToLinkedin } from '@/api/paid-apps'
+
+import { PaidAppScreen } from './PaidAppScreen'
+
+jest.mock('expo-router', () => ({ router: { back: jest.fn(), push: jest.fn() }, useFocusEffect: (effect: () => void) => jest.requireActual('react').useEffect(effect, [effect]) }))
+jest.mock('react-native-safe-area-context', () => jest.requireActual('react-native-safe-area-context/jest/mock').default)
+jest.mock('expo-image', () => ({ Image: () => null }))
+jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn() }))
+jest.mock('expo-clipboard', () => ({ setStringAsync: jest.fn() }))
+jest.mock('expo-localization', () => ({ getLocales: () => [{ regionCode: 'FR', languageTag: 'fr-FR' }] }))
+jest.mock('@/lib/haptics', () => ({ notificationAsync: jest.fn(), NotificationFeedbackType: { Success: 'success' } }))
+jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ session: { access_token: 't' }, me: { workspace: { id: 7 } } }) }))
+jest.mock('@/components/connectors/door-actions', () => ({ useDoorCoworker: (id: string | null) => (id ? { id, kind: 'coworker', name: 'Scout', status: 'idle' } : null) }))
+jest.mock('@/api/paid-apps', () => ({
+    paidAppRefusalOf: () => null,
+    readPaidApp: jest.fn(),
+    signInToLinkedin: jest.fn(),
+    linkWhatsapp: jest.fn(),
+    checkPaidAppSignIn: jest.fn(),
+    cancelPaidAppSignIn: jest.fn().mockResolvedValue(undefined),
+    lendPaidAppAccount: jest.fn().mockResolvedValue(undefined),
+    takeBackPaidAppAccount: jest.fn().mockResolvedValue(undefined),
+}))
+
+const CALLER = { accessToken: 't', workspaceId: 7 }
+
+const view = (over: Partial<PaidAppView> = {}): PaidAppView => ({ app: 'linkedin', name: 'LinkedIn Pro', subscribed: true, managed: false, paused: false, allowance: 'free_slot', trialEndsAt: null, canConnect: true, connections: [], slack: null, ...over })
+
+// Hermes has none of them: the screens must read without them, as on a phone (RER-992).
+const HERMES_MISSING = ['RelativeTimeFormat', 'ListFormat', 'DisplayNames', 'Segmenter'] as const
+const saved = Object.fromEntries(HERMES_MISSING.map(name => [name, (Intl as Record<string, unknown>)[name]]))
+
+describe('a paid app on the phone', () => {
+    beforeAll(() => HERMES_MISSING.forEach(name => delete (Intl as Record<string, unknown>)[name]))
+    afterAll(() => Object.assign(Intl, saved))
+    beforeEach(() => jest.clearAllMocks())
+
+    it('sends a workspace whose accounts are all taken to the store, on the next level', async () => {
+        jest.mocked(readPaidApp).mockResolvedValue(view({ allowance: 'buy_slot', connections: [{ id: 'c1', label: 'Ada Lovelace', status: 'connected', agents: [] }] }))
+        await render(<PaidAppScreen app="linkedin" agentId="a1" icon={null} onClose={jest.fn()} />)
+        await fireEvent.press(await screen.findByLabelText('Add an account'))
+        expect(router.push).toHaveBeenCalledWith({ pathname: '/purchase', params: { kind: 'slot', app: 'linkedin' } })
+    })
+
+    it("signs in to LinkedIn, types the code it sent, and lends the account to the coworker", async () => {
+        jest.mocked(readPaidApp).mockResolvedValue(view({ allowance: 'subscriber_trial' }))
+        jest.mocked(signInToLinkedin).mockResolvedValue({ status: 'checkpoint', connectionId: 'c1', checkpointType: 'email', sentTo: 'a***@rerun.build', link: null })
+        jest.mocked(checkPaidAppSignIn).mockResolvedValue({ status: 'connected', connectionId: 'c1', label: 'Ada Lovelace', trialEndsAt: null })
+        await render(<PaidAppScreen app="linkedin" agentId="a1" icon={null} onClose={jest.fn()} />)
+
+        await screen.findByText('Free for 5 days')
+        await fireEvent.press(screen.getByLabelText('Connect an account'))
+        await fireEvent.changeText(screen.getByLabelText('Email'), 'ada@rerun.build')
+        await fireEvent.changeText(screen.getByLabelText('Password'), 'secret')
+        await fireEvent.press(screen.getByLabelText('Sign in'))
+        expect(signInToLinkedin).toHaveBeenCalledWith(CALLER, { email: 'ada@rerun.build', password: 'secret', country: 'FR' })
+
+        await fireEvent.changeText(await screen.findByLabelText('Code'), '123456')
+        await fireEvent.press(screen.getByLabelText('Verify'))
+        await screen.findByText('Ada Lovelace connected')
+        expect(checkPaidAppSignIn).toHaveBeenCalledWith(CALLER, 'linkedin', 'c1', '123456')
+        expect(lendPaidAppAccount).toHaveBeenCalledWith(CALLER, 'linkedin', 'a1', 'c1')
+    })
+
+    it('links a WhatsApp number with the pairing code it shows', async () => {
+        jest.mocked(readPaidApp).mockResolvedValue(view({ app: 'whatsapp', name: 'WhatsApp Pro' }))
+        jest.mocked(linkWhatsapp).mockResolvedValue({ status: 'checkpoint', connectionId: 'c2', checkpointType: 'code', sentTo: null, link: { pairingCode: 'ABCD-1234', expiresInSeconds: 180 } })
+        await render(<PaidAppScreen app="whatsapp" agentId={null} icon={null} onClose={jest.fn()} />)
+
+        await fireEvent.press(await screen.findByLabelText('Connect an account'))
+        await fireEvent.changeText(screen.getByLabelText('Phone number'), '06 12 34 56 78')
+        await fireEvent.press(screen.getByLabelText('Get a code'))
+        expect(linkWhatsapp).toHaveBeenCalledWith(CALLER, '+33612345678', undefined)
+        expect(await screen.findByText('ABCD-1234')).toBeTruthy()
+    })
+
+    it("lends an account of the workspace to the coworker when it is ticked", async () => {
+        jest.mocked(readPaidApp).mockResolvedValue(view({ allowance: 'buy_slot', connections: [{ id: 'c1', label: 'Ada Lovelace', status: 'connected', agents: [] }] }))
+        await render(<PaidAppScreen app="linkedin" agentId="a1" icon={null} onClose={jest.fn()} />)
+        await fireEvent.press(await screen.findByLabelText('Ada Lovelace'))
+        await waitFor(() => expect(lendPaidAppAccount).toHaveBeenCalledWith(CALLER, 'linkedin', 'a1', 'c1'))
+    })
+})

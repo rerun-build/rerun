@@ -109,5 +109,97 @@
         "removeConfirm": "{name}をVaultから削除しますか？",
         "removeConfirmBody": "使用中のすべてのコワーカーが使えなくなります。",
         "failed": "変更を保存できませんでした"
+    },
+    "paidApp": {
+        "accounts": "アカウント",
+        "status": {
+            "connecting": "接続中",
+            "connected": "接続済み",
+            "needs_reconnect": "サインアウト済み",
+            "paused": "一時停止中"
+        },
+        "connect": "アカウントを接続",
+        "reconnect": "再度サインイン",
+        "addSlot": "アカウントを追加",
+        "subscribe": "プランを選ぶ",
+        "askAdmin": "アカウントは管理者が接続します",
+        "paused": "ワークスペースとともに一時停止中",
+        "managedFull": "すべてのアカウントが使用中です",
+        "trial": "{days}日間無料",
+        "inTrial": "トライアルに含まれています",
+        "disconnect": "接続を解除",
+        "cancel": "キャンセル",
+        "loadFailed": "このアプリを読み込めませんでした",
+        "retry": "再試行",
+        "done": "完了",
+        "connected": "{label}を接続しました",
+        "connectedPlain": "接続済み",
+        "linkedin": {
+            "email": "メールアドレス",
+            "password": "パスワード",
+            "signIn": "ログイン"
+        },
+        "whatsapp": {
+            "number": "電話番号",
+            "link": "コードを取得"
+        },
+        "code": {
+            "label": "コード",
+            "sentTo": "送信先：{to}",
+            "verify": "確認",
+            "resend": "新しいコードを送信"
+        },
+        "approve": {
+            "title": "LinkedInアプリでログインを承認してください",
+            "check": "承認しました"
+        },
+        "pairing": {
+            "title": "このコードをWhatsAppに入力してください",
+            "steps": "リンク済みのデバイス › 電話番号でリンク",
+            "copy": "コピー",
+            "expired": "コードの有効期限が切れました",
+            "newCode": "新しいコード"
+        },
+        "routing": {
+            "open": "返信する人",
+            "title": "返信する人",
+            "senders": "送信者",
+            "add": "送信者を追加",
+            "name": "名前",
+            "number": "番号",
+            "coworker": "コワーカー",
+            "pick": "選ぶ",
+            "remove": "削除",
+            "save": "追加",
+            "unlisted": "それ以外の全員",
+            "everyone": "接続中のすべてのコワーカー",
+            "nobody": "なし"
+        },
+        "slack": {
+            "token": "設定トークン",
+            "tokenHelp": "api.slack.com/appsから取得",
+            "save": "保存",
+            "openSlack": "api.slack.comを開く",
+            "waiting": "Slackで許可してください",
+            "allow": "Slackを開く",
+            "add": "{coworker}をSlackに追加",
+            "inSlack": "Slack内",
+            "setUp": "Slackを設定"
+        }
+    },
+    "own": {
+        "open": "独自のサーバーやキーを追加",
+        "title": "独自の接続",
+        "added": "{name}を追加しました",
+        "done": "完了",
+        "mcp": "MCPサーバー",
+        "key": "APIキー",
+        "name": "名前",
+        "url": "サーバーURL",
+        "header": "ヘッダー（任意）",
+        "headerValue": "ヘッダーの値",
+        "variable": "変数",
+        "value": "キー",
+        "add": "追加"
     }
 }

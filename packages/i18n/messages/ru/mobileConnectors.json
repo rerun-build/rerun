@@ -109,5 +109,97 @@
         "removeConfirm": "Убрать {name} из Vault?",
         "removeConfirmBody": "Коллеги потеряют доступ.",
         "failed": "Не удалось сохранить"
+    },
+    "paidApp": {
+        "accounts": "Аккаунты",
+        "status": {
+            "connecting": "Подключение",
+            "connected": "Подключено",
+            "needs_reconnect": "Вы вышли",
+            "paused": "На паузе"
+        },
+        "connect": "Подключить аккаунт",
+        "reconnect": "Войти снова",
+        "addSlot": "Добавить аккаунт",
+        "subscribe": "Выбрать план",
+        "askAdmin": "Аккаунты подключает администратор",
+        "paused": "На паузе вместе с пространством",
+        "managedFull": "Все аккаунты заняты",
+        "trial": "Бесплатно {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
+        "inTrial": "Входит в пробный период",
+        "disconnect": "Отключить",
+        "cancel": "Отмена",
+        "loadFailed": "Не удалось загрузить приложение",
+        "retry": "Повторить",
+        "done": "Готово",
+        "connected": "{label}: подключено",
+        "connectedPlain": "Подключено",
+        "linkedin": {
+            "email": "Эл. почта",
+            "password": "Пароль",
+            "signIn": "Войти"
+        },
+        "whatsapp": {
+            "number": "Номер телефона",
+            "link": "Получить код"
+        },
+        "code": {
+            "label": "Код",
+            "sentTo": "Отправлен: {to}",
+            "verify": "Проверить",
+            "resend": "Отправить новый код"
+        },
+        "approve": {
+            "title": "Подтвердите вход в приложении LinkedIn",
+            "check": "Я подтвердил(а)"
+        },
+        "pairing": {
+            "title": "Введите этот код в WhatsApp",
+            "steps": "Связанные устройства › Привязать по номеру телефона",
+            "copy": "Копировать",
+            "expired": "Срок действия кода истёк",
+            "newCode": "Новый код"
+        },
+        "routing": {
+            "open": "Кто отвечает",
+            "title": "Кто отвечает",
+            "senders": "Отправители",
+            "add": "Добавить отправителя",
+            "name": "Имя",
+            "number": "Номер",
+            "coworker": "Коллега",
+            "pick": "Выбрать",
+            "remove": "Удалить",
+            "save": "Добавить",
+            "unlisted": "Все остальные",
+            "everyone": "Все коллеги на этом номере",
+            "nobody": "Никто"
+        },
+        "slack": {
+            "token": "Токен конфигурации",
+            "tokenHelp": "На api.slack.com/apps",
+            "save": "Сохранить",
+            "openSlack": "Открыть api.slack.com",
+            "waiting": "Разрешите доступ в Slack",
+            "allow": "Открыть Slack",
+            "add": "Добавить в Slack: {coworker}",
+            "inSlack": "В Slack",
+            "setUp": "Настроить Slack"
+        }
+    },
+    "own": {
+        "open": "Добавить свой сервер или ключ",
+        "title": "Ваше",
+        "added": "Добавлено: {name}",
+        "done": "Готово",
+        "mcp": "MCP-сервер",
+        "key": "API-ключ",
+        "name": "Название",
+        "url": "URL сервера",
+        "header": "Заголовок (необязательно)",
+        "headerValue": "Значение заголовка",
+        "variable": "Переменная",
+        "value": "Ключ",
+        "add": "Добавить"
     }
 }

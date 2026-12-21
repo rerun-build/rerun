@@ -109,5 +109,97 @@
         "removeConfirm": "要從 Vault 中移除 {name} 嗎？",
         "removeConfirmBody": "所有正在使用它的同事都將失去它。",
         "failed": "無法儲存變更"
+    },
+    "paidApp": {
+        "accounts": "帳號",
+        "status": {
+            "connecting": "連線中",
+            "connected": "已連結",
+            "needs_reconnect": "已登出",
+            "paused": "已暫停"
+        },
+        "connect": "連結帳號",
+        "reconnect": "重新登入",
+        "addSlot": "新增帳號",
+        "subscribe": "選擇方案",
+        "askAdmin": "由管理員連結帳號",
+        "paused": "隨工作區一起暫停",
+        "managedFull": "所有帳號均已被占用",
+        "trial": "免費 {days} 天",
+        "inTrial": "已包含在您的試用中",
+        "disconnect": "中斷連結",
+        "cancel": "取消",
+        "loadFailed": "無法載入此應用程式",
+        "retry": "重試",
+        "done": "完成",
+        "connected": "已連結 {label}",
+        "connectedPlain": "已連結",
+        "linkedin": {
+            "email": "電子郵件",
+            "password": "密碼",
+            "signIn": "登入"
+        },
+        "whatsapp": {
+            "number": "手機號碼",
+            "link": "取得驗證碼"
+        },
+        "code": {
+            "label": "驗證碼",
+            "sentTo": "已傳送至 {to}",
+            "verify": "驗證",
+            "resend": "重新傳送驗證碼"
+        },
+        "approve": {
+            "title": "請在 LinkedIn 應用程式中核准登入",
+            "check": "我已核准"
+        },
+        "pairing": {
+            "title": "請在 WhatsApp 中輸入此驗證碼",
+            "steps": "已連結的裝置 › 使用手機號碼連結",
+            "copy": "複製",
+            "expired": "驗證碼已過期",
+            "newCode": "新驗證碼"
+        },
+        "routing": {
+            "open": "誰來回覆",
+            "title": "誰來回覆",
+            "senders": "寄件者",
+            "add": "新增寄件者",
+            "name": "名稱",
+            "number": "號碼",
+            "coworker": "同事",
+            "pick": "選擇",
+            "remove": "移除",
+            "save": "新增",
+            "unlisted": "其他所有人",
+            "everyone": "其上的每位同事",
+            "nobody": "無人"
+        },
+        "slack": {
+            "token": "設定權杖",
+            "tokenHelp": "來自 api.slack.com/apps",
+            "save": "儲存",
+            "openSlack": "開啟 api.slack.com",
+            "waiting": "請在 Slack 中允許",
+            "allow": "開啟 Slack",
+            "add": "將 {coworker} 新增至 Slack",
+            "inSlack": "在 Slack 中",
+            "setUp": "設定 Slack"
+        }
+    },
+    "own": {
+        "open": "新增您自己的伺服器或金鑰",
+        "title": "您自己的",
+        "added": "已新增 {name}",
+        "done": "完成",
+        "mcp": "MCP 伺服器",
+        "key": "API 金鑰",
+        "name": "名稱",
+        "url": "伺服器 URL",
+        "header": "標頭（選填）",
+        "headerValue": "標頭的值",
+        "variable": "變數",
+        "value": "金鑰",
+        "add": "新增"
     }
 }

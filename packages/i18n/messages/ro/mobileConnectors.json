@@ -109,5 +109,97 @@
         "removeConfirm": "Eliminați {name} din Vault?",
         "removeConfirmBody": "Fiecare coworker care o folosește o pierde.",
         "failed": "Nu s-a putut salva"
+    },
+    "paidApp": {
+        "accounts": "Conturi",
+        "status": {
+            "connecting": "Se conectează",
+            "connected": "Conectat",
+            "needs_reconnect": "Deconectat",
+            "paused": "În pauză"
+        },
+        "connect": "Conectați un cont",
+        "reconnect": "Conectați-vă din nou",
+        "addSlot": "Adăugați un cont",
+        "subscribe": "Alegeți un plan",
+        "askAdmin": "Un administrator conectează conturile",
+        "paused": "În pauză odată cu spațiul de lucru",
+        "managedFull": "Toate conturile sunt ocupate",
+        "trial": "Gratuit {days, plural, one {# zi} few {# zile} other {# de zile}}",
+        "inTrial": "Inclus în perioada de probă",
+        "disconnect": "Deconectați",
+        "cancel": "Anulați",
+        "loadFailed": "Aplicația nu a putut fi încărcată",
+        "retry": "Reîncercați",
+        "done": "Gata",
+        "connected": "{label} conectat",
+        "connectedPlain": "Conectat",
+        "linkedin": {
+            "email": "E-mail",
+            "password": "Parolă",
+            "signIn": "Conectare"
+        },
+        "whatsapp": {
+            "number": "Număr de telefon",
+            "link": "Primiți un cod"
+        },
+        "code": {
+            "label": "Cod",
+            "sentTo": "Trimis la {to}",
+            "verify": "Verificați",
+            "resend": "Trimiteți un cod nou"
+        },
+        "approve": {
+            "title": "Aprobați conectarea în aplicația LinkedIn",
+            "check": "Am aprobat"
+        },
+        "pairing": {
+            "title": "Introduceți acest cod în WhatsApp",
+            "steps": "Dispozitive conectate › Conectare cu număr de telefon",
+            "copy": "Copiați",
+            "expired": "Codul a expirat",
+            "newCode": "Cod nou"
+        },
+        "routing": {
+            "open": "Cine răspunde",
+            "title": "Cine răspunde",
+            "senders": "Expeditori",
+            "add": "Adăugați un expeditor",
+            "name": "Nume",
+            "number": "Număr",
+            "coworker": "Coworker",
+            "pick": "Alegeți",
+            "remove": "Eliminați",
+            "save": "Adăugați",
+            "unlisted": "Toți ceilalți",
+            "everyone": "Toți coworkerii de pe el",
+            "nobody": "Nimeni"
+        },
+        "slack": {
+            "token": "Token de configurare",
+            "tokenHelp": "Din api.slack.com/apps",
+            "save": "Salvați",
+            "openSlack": "Deschideți api.slack.com",
+            "waiting": "Permiteți în Slack",
+            "allow": "Deschideți Slack",
+            "add": "Adăugați {coworker} în Slack",
+            "inSlack": "În Slack",
+            "setUp": "Configurați Slack"
+        }
+    },
+    "own": {
+        "open": "Adăugați serverul sau cheia dvs.",
+        "title": "Ale dvs.",
+        "added": "{name} adăugat",
+        "done": "Gata",
+        "mcp": "Server MCP",
+        "key": "Cheie API",
+        "name": "Nume",
+        "url": "URL server",
+        "header": "Antet (opțional)",
+        "headerValue": "Valoarea antetului",
+        "variable": "Variabilă",
+        "value": "Cheie",
+        "add": "Adăugați"
     }
 }

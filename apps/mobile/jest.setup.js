@@ -43,5 +43,5 @@ jest.mock('react-native-webview', () => ({ WebView: () => null }))
 
 // Jest cannot load expo-router (its navigators ship as ESM), and every link opened from a message may
 // push Rerun's browser: the router is stubbed for every test, and a test that checks navigation mocks
-// its own.
-jest.mock('expo-router', () => ({ router: { push: jest.fn(), back: jest.fn(), replace: jest.fn(), canGoBack: () => true } }))
+// its own. A screen read again on focus reads once, as on its first showing.
+jest.mock('expo-router', () => ({ router: { push: jest.fn(), back: jest.fn(), replace: jest.fn(), canGoBack: () => true }, useFocusEffect: effect => jest.requireActual('react').useEffect(effect, [effect]) }))

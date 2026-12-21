@@ -109,5 +109,97 @@
         "removeConfirm": "Vault에서 삭제할까요? {name}",
         "removeConfirmBody": "사용 중인 모든 동료가 사용할 수 없게 돼요.",
         "failed": "변경 사항을 저장하지 못했어요"
+    },
+    "paidApp": {
+        "accounts": "계정",
+        "status": {
+            "connecting": "연결 중",
+            "connected": "연결됨",
+            "needs_reconnect": "로그아웃됨",
+            "paused": "일시 중지됨"
+        },
+        "connect": "계정 연결",
+        "reconnect": "다시 로그인",
+        "addSlot": "계정 추가",
+        "subscribe": "요금제 선택",
+        "askAdmin": "계정은 관리자가 연결해요",
+        "paused": "워크스페이스와 함께 일시 중지됨",
+        "managedFull": "모든 계정이 사용 중이에요",
+        "trial": "{days}일 무료",
+        "inTrial": "체험에 포함",
+        "disconnect": "연결 해제",
+        "cancel": "취소",
+        "loadFailed": "이 앱을 불러오지 못했어요",
+        "retry": "다시 시도",
+        "done": "완료",
+        "connected": "연결됨: {label}",
+        "connectedPlain": "연결됨",
+        "linkedin": {
+            "email": "이메일",
+            "password": "비밀번호",
+            "signIn": "로그인"
+        },
+        "whatsapp": {
+            "number": "전화번호",
+            "link": "코드 받기"
+        },
+        "code": {
+            "label": "코드",
+            "sentTo": "전송 대상: {to}",
+            "verify": "확인",
+            "resend": "새 코드 보내기"
+        },
+        "approve": {
+            "title": "LinkedIn 앱에서 로그인을 승인하세요",
+            "check": "승인했어요"
+        },
+        "pairing": {
+            "title": "WhatsApp에 이 코드를 입력하세요",
+            "steps": "연결된 기기 › 전화번호로 연결",
+            "copy": "복사",
+            "expired": "코드가 만료됐어요",
+            "newCode": "새 코드"
+        },
+        "routing": {
+            "open": "답변할 사람",
+            "title": "답변할 사람",
+            "senders": "발신자",
+            "add": "발신자 추가",
+            "name": "이름",
+            "number": "번호",
+            "coworker": "동료",
+            "pick": "선택",
+            "remove": "제거",
+            "save": "추가",
+            "unlisted": "그 외 모든 사람",
+            "everyone": "연결된 모든 동료",
+            "nobody": "없음"
+        },
+        "slack": {
+            "token": "구성 토큰",
+            "tokenHelp": "api.slack.com/apps에서 발급",
+            "save": "저장",
+            "openSlack": "api.slack.com 열기",
+            "waiting": "Slack에서 허용하세요",
+            "allow": "Slack 열기",
+            "add": "Slack에 {coworker} 추가",
+            "inSlack": "Slack에서",
+            "setUp": "Slack 설정"
+        }
+    },
+    "own": {
+        "open": "내 서버나 키 추가",
+        "title": "내 연결",
+        "added": "추가됨: {name}",
+        "done": "완료",
+        "mcp": "MCP 서버",
+        "key": "API 키",
+        "name": "이름",
+        "url": "서버 URL",
+        "header": "헤더(선택)",
+        "headerValue": "헤더 값",
+        "variable": "변수",
+        "value": "키",
+        "add": "추가"
     }
 }

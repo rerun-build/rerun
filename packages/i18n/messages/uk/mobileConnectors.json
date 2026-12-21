@@ -109,5 +109,97 @@
         "removeConfirm": "Прибрати {name} з Vault?",
         "removeConfirmBody": "Колеги втратять доступ.",
         "failed": "Не вдалося зберегти"
+    },
+    "paidApp": {
+        "accounts": "Облікові записи",
+        "status": {
+            "connecting": "Підключення",
+            "connected": "Підключено",
+            "needs_reconnect": "Вийшли",
+            "paused": "На паузі"
+        },
+        "connect": "Підключити обліковий запис",
+        "reconnect": "Увійти знову",
+        "addSlot": "Додати обліковий запис",
+        "subscribe": "Обрати тариф",
+        "askAdmin": "Облікові записи підключає адміністратор",
+        "paused": "На паузі разом із робочим простором",
+        "managedFull": "Усі облікові записи зайняті",
+        "trial": "Безкоштовно: {days} дн.",
+        "inTrial": "Входить у ваш пробний період",
+        "disconnect": "Відключити",
+        "cancel": "Скасувати",
+        "loadFailed": "Не вдалося завантажити",
+        "retry": "Повторити",
+        "done": "Готово",
+        "connected": "{label} підключено",
+        "connectedPlain": "Підключено",
+        "linkedin": {
+            "email": "Email",
+            "password": "Пароль",
+            "signIn": "Увійти"
+        },
+        "whatsapp": {
+            "number": "Номер телефону",
+            "link": "Отримати код"
+        },
+        "code": {
+            "label": "Код",
+            "sentTo": "Надіслано на {to}",
+            "verify": "Підтвердити",
+            "resend": "Надіслати новий код"
+        },
+        "approve": {
+            "title": "Підтвердьте вхід у застосунку LinkedIn",
+            "check": "Підтверджено"
+        },
+        "pairing": {
+            "title": "Введіть цей код у WhatsApp",
+            "steps": "Повʼязані пристрої › Привʼязка за номером телефону",
+            "copy": "Копіювати",
+            "expired": "Код застарів",
+            "newCode": "Новий код"
+        },
+        "routing": {
+            "open": "Хто відповідає",
+            "title": "Хто відповідає",
+            "senders": "Відправники",
+            "add": "Додати відправника",
+            "name": "Імʼя",
+            "number": "Номер",
+            "coworker": "Колега",
+            "pick": "Обрати",
+            "remove": "Видалити",
+            "save": "Додати",
+            "unlisted": "Усі інші",
+            "everyone": "Кожен колега",
+            "nobody": "Ніхто"
+        },
+        "slack": {
+            "token": "Токен конфігурації",
+            "tokenHelp": "З api.slack.com/apps",
+            "save": "Зберегти",
+            "openSlack": "Відкрити api.slack.com",
+            "waiting": "Дозвольте в Slack",
+            "allow": "Відкрити Slack",
+            "add": "Додати {coworker} до Slack",
+            "inSlack": "У Slack",
+            "setUp": "Налаштувати Slack"
+        }
+    },
+    "own": {
+        "open": "Додати свій сервер або ключ",
+        "title": "Ваше власне",
+        "added": "Додано {name}",
+        "done": "Готово",
+        "mcp": "MCP-сервер",
+        "key": "API-ключ",
+        "name": "Назва",
+        "url": "URL сервера",
+        "header": "Заголовок (необовʼязково)",
+        "headerValue": "Значення заголовка",
+        "variable": "Змінна",
+        "value": "Ключ",
+        "add": "Додати"
     }
 }

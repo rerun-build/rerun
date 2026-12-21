@@ -109,5 +109,97 @@
         "removeConfirm": "إزالة {name} من Vault؟",
         "removeConfirmBody": "سيفقده كل زميل يستخدمه.",
         "failed": "تعذّر حفظ التغيير"
+    },
+    "paidApp": {
+        "accounts": "الحسابات",
+        "status": {
+            "connecting": "جارٍ الربط",
+            "connected": "متصل",
+            "needs_reconnect": "تم تسجيل الخروج",
+            "paused": "متوقف مؤقتًا"
+        },
+        "connect": "ربط حساب",
+        "reconnect": "تسجيل الدخول مجددًا",
+        "addSlot": "إضافة حساب",
+        "subscribe": "اختيار خطة",
+        "askAdmin": "يربط المسؤول الحسابات",
+        "paused": "متوقف مع مساحة العمل",
+        "managedFull": "جميع الحسابات مستخدمة",
+        "trial": "مجانًا لمدة {days} أيام",
+        "inTrial": "مضمّن في فترتك التجريبية",
+        "disconnect": "قطع الاتصال",
+        "cancel": "إلغاء",
+        "loadFailed": "تعذّر تحميل هذا التطبيق",
+        "retry": "إعادة المحاولة",
+        "done": "تم",
+        "connected": "تم ربط {label}",
+        "connectedPlain": "متصل",
+        "linkedin": {
+            "email": "البريد الإلكتروني",
+            "password": "كلمة المرور",
+            "signIn": "تسجيل الدخول"
+        },
+        "whatsapp": {
+            "number": "رقم الهاتف",
+            "link": "الحصول على رمز"
+        },
+        "code": {
+            "label": "الرمز",
+            "sentTo": "أُرسل إلى {to}",
+            "verify": "تحقّق",
+            "resend": "إرسال رمز جديد"
+        },
+        "approve": {
+            "title": "وافق على تسجيل الدخول في تطبيق LinkedIn",
+            "check": "وافقت"
+        },
+        "pairing": {
+            "title": "اكتب هذا الرمز في WhatsApp",
+            "steps": "الأجهزة المرتبطة › الربط برقم الهاتف",
+            "copy": "نسخ",
+            "expired": "انتهت صلاحية الرمز",
+            "newCode": "رمز جديد"
+        },
+        "routing": {
+            "open": "من يرد",
+            "title": "من يرد",
+            "senders": "المرسلون",
+            "add": "إضافة مرسل",
+            "name": "الاسم",
+            "number": "الرقم",
+            "coworker": "الزميل",
+            "pick": "اختيار",
+            "remove": "إزالة",
+            "save": "إضافة",
+            "unlisted": "الآخرون",
+            "everyone": "كل زميل على الرقم",
+            "nobody": "لا أحد"
+        },
+        "slack": {
+            "token": "رمز الإعداد",
+            "tokenHelp": "من api.slack.com/apps",
+            "save": "حفظ",
+            "openSlack": "فتح api.slack.com",
+            "waiting": "اسمح به في Slack",
+            "allow": "فتح Slack",
+            "add": "إضافة {coworker} إلى Slack",
+            "inSlack": "في Slack",
+            "setUp": "إعداد Slack"
+        }
+    },
+    "own": {
+        "open": "أضف خادمك أو مفتاحك",
+        "title": "الخاص بك",
+        "added": "تمت إضافة {name}",
+        "done": "تم",
+        "mcp": "خادم MCP",
+        "key": "مفتاح API",
+        "name": "الاسم",
+        "url": "عنوان الخادم",
+        "header": "الترويسة (اختياري)",
+        "headerValue": "قيمة الترويسة",
+        "variable": "المتغير",
+        "value": "المفتاح",
+        "add": "إضافة"
     }
 }

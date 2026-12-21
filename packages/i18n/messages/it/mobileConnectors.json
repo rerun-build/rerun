@@ -109,5 +109,97 @@
         "removeConfirm": "Rimuovere {name} dal Vault?",
         "removeConfirmBody": "Ogni coworker che la usa la perde.",
         "failed": "Salvataggio non riuscito"
+    },
+    "paidApp": {
+        "accounts": "Account",
+        "status": {
+            "connecting": "Connessione in corso",
+            "connected": "Connesso",
+            "needs_reconnect": "Disconnesso",
+            "paused": "In pausa"
+        },
+        "connect": "Collega un account",
+        "reconnect": "Accedi di nuovo",
+        "addSlot": "Aggiungi un account",
+        "subscribe": "Scegli un piano",
+        "askAdmin": "Gli account li collega un admin",
+        "paused": "In pausa con il workspace",
+        "managedFull": "Tutti gli account sono occupati",
+        "trial": "Gratis per {days} giorni",
+        "inTrial": "Incluso nella tua prova",
+        "disconnect": "Scollega",
+        "cancel": "Annulla",
+        "loadFailed": "Impossibile caricare questa app",
+        "retry": "Riprova",
+        "done": "Fatto",
+        "connected": "{label} collegato",
+        "connectedPlain": "Collegato",
+        "linkedin": {
+            "email": "Email",
+            "password": "Password",
+            "signIn": "Accedi"
+        },
+        "whatsapp": {
+            "number": "Numero di telefono",
+            "link": "Ricevi un codice"
+        },
+        "code": {
+            "label": "Codice",
+            "sentTo": "Inviato a {to}",
+            "verify": "Verifica",
+            "resend": "Invia un nuovo codice"
+        },
+        "approve": {
+            "title": "Approva l'accesso nell'app di LinkedIn",
+            "check": "Ho approvato"
+        },
+        "pairing": {
+            "title": "Digita questo codice in WhatsApp",
+            "steps": "Dispositivi collegati › Collega con numero di telefono",
+            "copy": "Copia",
+            "expired": "Il codice è scaduto",
+            "newCode": "Nuovo codice"
+        },
+        "routing": {
+            "open": "Chi risponde",
+            "title": "Chi risponde",
+            "senders": "Mittenti",
+            "add": "Aggiungi un mittente",
+            "name": "Nome",
+            "number": "Numero",
+            "coworker": "Coworker",
+            "pick": "Scegli",
+            "remove": "Rimuovi",
+            "save": "Aggiungi",
+            "unlisted": "Tutti gli altri",
+            "everyone": "Ogni coworker collegato",
+            "nobody": "Nessuno"
+        },
+        "slack": {
+            "token": "Token di configurazione",
+            "tokenHelp": "Da api.slack.com/apps",
+            "save": "Salva",
+            "openSlack": "Apri api.slack.com",
+            "waiting": "Consenti in Slack",
+            "allow": "Apri Slack",
+            "add": "Aggiungi {coworker} a Slack",
+            "inSlack": "In Slack",
+            "setUp": "Configura Slack"
+        }
+    },
+    "own": {
+        "open": "Aggiungi il tuo server o la tua chiave",
+        "title": "Il tuo",
+        "added": "{name} aggiunto",
+        "done": "Fatto",
+        "mcp": "Server MCP",
+        "key": "Chiave API",
+        "name": "Nome",
+        "url": "URL del server",
+        "header": "Header (facoltativo)",
+        "headerValue": "Valore dell'header",
+        "variable": "Variabile",
+        "value": "Chiave",
+        "add": "Aggiungi"
     }
 }

@@ -109,5 +109,97 @@
         "removeConfirm": "Gỡ {name} khỏi Vault?",
         "removeConfirmBody": "Mọi coworker đang dùng sẽ mất nó.",
         "failed": "Không lưu được thay đổi"
+    },
+    "paidApp": {
+        "accounts": "Tài khoản",
+        "status": {
+            "connecting": "Đang kết nối",
+            "connected": "Đã kết nối",
+            "needs_reconnect": "Đã đăng xuất",
+            "paused": "Tạm dừng"
+        },
+        "connect": "Kết nối tài khoản",
+        "reconnect": "Đăng nhập lại",
+        "addSlot": "Thêm tài khoản",
+        "subscribe": "Chọn gói",
+        "askAdmin": "Quản trị viên sẽ kết nối các tài khoản",
+        "paused": "Tạm dừng cùng workspace",
+        "managedFull": "Mọi tài khoản đã được dùng",
+        "trial": "Miễn phí {days} ngày",
+        "inTrial": "Đã gồm trong bản dùng thử",
+        "disconnect": "Ngắt kết nối",
+        "cancel": "Hủy",
+        "loadFailed": "Không tải được ứng dụng này",
+        "retry": "Thử lại",
+        "done": "Xong",
+        "connected": "Đã kết nối {label}",
+        "connectedPlain": "Đã kết nối",
+        "linkedin": {
+            "email": "Email",
+            "password": "Mật khẩu",
+            "signIn": "Đăng nhập"
+        },
+        "whatsapp": {
+            "number": "Số điện thoại",
+            "link": "Nhận mã"
+        },
+        "code": {
+            "label": "Mã",
+            "sentTo": "Đã gửi đến {to}",
+            "verify": "Xác minh",
+            "resend": "Gửi mã mới"
+        },
+        "approve": {
+            "title": "Duyệt đăng nhập trong ứng dụng LinkedIn",
+            "check": "Tôi đã duyệt"
+        },
+        "pairing": {
+            "title": "Nhập mã này trong WhatsApp",
+            "steps": "Thiết bị đã liên kết › Liên kết bằng số điện thoại",
+            "copy": "Sao chép",
+            "expired": "Mã đã hết hạn",
+            "newCode": "Mã mới"
+        },
+        "routing": {
+            "open": "Ai trả lời",
+            "title": "Ai trả lời",
+            "senders": "Người gửi",
+            "add": "Thêm người gửi",
+            "name": "Tên",
+            "number": "Số",
+            "coworker": "Coworker",
+            "pick": "Chọn",
+            "remove": "Xóa",
+            "save": "Thêm",
+            "unlisted": "Những người còn lại",
+            "everyone": "Mọi coworker trên đó",
+            "nobody": "Không ai"
+        },
+        "slack": {
+            "token": "Token cấu hình",
+            "tokenHelp": "Từ api.slack.com/apps",
+            "save": "Lưu",
+            "openSlack": "Mở api.slack.com",
+            "waiting": "Cho phép trong Slack",
+            "allow": "Mở Slack",
+            "add": "Thêm {coworker} vào Slack",
+            "inSlack": "Trong Slack",
+            "setUp": "Thiết lập Slack"
+        }
+    },
+    "own": {
+        "open": "Thêm máy chủ hoặc khóa của riêng bạn",
+        "title": "Của riêng bạn",
+        "added": "Đã thêm {name}",
+        "done": "Xong",
+        "mcp": "Máy chủ MCP",
+        "key": "Khóa API",
+        "name": "Tên",
+        "url": "URL máy chủ",
+        "header": "Header (tùy chọn)",
+        "headerValue": "Giá trị header",
+        "variable": "Biến",
+        "value": "Khóa",
+        "add": "Thêm"
     }
 }

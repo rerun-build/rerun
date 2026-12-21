@@ -109,5 +109,97 @@
         "removeConfirm": "{name} uit de Vault verwijderen?",
         "removeConfirmBody": "Alle coworkers raken hem kwijt.",
         "failed": "Opslaan mislukt"
+    },
+    "paidApp": {
+        "accounts": "Accounts",
+        "status": {
+            "connecting": "Verbinden",
+            "connected": "Verbonden",
+            "needs_reconnect": "Uitgelogd",
+            "paused": "Gepauzeerd"
+        },
+        "connect": "Account koppelen",
+        "reconnect": "Opnieuw inloggen",
+        "addSlot": "Account toevoegen",
+        "subscribe": "Kies een abonnement",
+        "askAdmin": "Een beheerder koppelt de accounts",
+        "paused": "Gepauzeerd met de workspace",
+        "managedFull": "Alle accounts zijn in gebruik",
+        "trial": "{days} dagen gratis",
+        "inTrial": "Inbegrepen in je proefperiode",
+        "disconnect": "Ontkoppelen",
+        "cancel": "Annuleren",
+        "loadFailed": "Deze app kon niet worden geladen",
+        "retry": "Opnieuw proberen",
+        "done": "Klaar",
+        "connected": "{label} gekoppeld",
+        "connectedPlain": "Verbonden",
+        "linkedin": {
+            "email": "E-mail",
+            "password": "Wachtwoord",
+            "signIn": "Inloggen"
+        },
+        "whatsapp": {
+            "number": "Telefoonnummer",
+            "link": "Code opvragen"
+        },
+        "code": {
+            "label": "Code",
+            "sentTo": "Verstuurd naar {to}",
+            "verify": "Verifiëren",
+            "resend": "Nieuwe code versturen"
+        },
+        "approve": {
+            "title": "Keur het inloggen goed in de LinkedIn-app",
+            "check": "Ik heb het goedgekeurd"
+        },
+        "pairing": {
+            "title": "Typ deze code in WhatsApp",
+            "steps": "Gekoppelde apparaten › Koppelen met telefoonnummer",
+            "copy": "Kopiëren",
+            "expired": "De code is verlopen",
+            "newCode": "Nieuwe code"
+        },
+        "routing": {
+            "open": "Wie antwoordt",
+            "title": "Wie antwoordt",
+            "senders": "Afzenders",
+            "add": "Afzender toevoegen",
+            "name": "Naam",
+            "number": "Nummer",
+            "coworker": "Coworker",
+            "pick": "Kiezen",
+            "remove": "Verwijderen",
+            "save": "Toevoegen",
+            "unlisted": "Alle anderen",
+            "everyone": "Elke coworker die eraan hangt",
+            "nobody": "Niemand"
+        },
+        "slack": {
+            "token": "Configuratietoken",
+            "tokenHelp": "Van api.slack.com/apps",
+            "save": "Opslaan",
+            "openSlack": "api.slack.com openen",
+            "waiting": "Sta het toe in Slack",
+            "allow": "Slack openen",
+            "add": "{coworker} toevoegen aan Slack",
+            "inSlack": "In Slack",
+            "setUp": "Slack instellen"
+        }
+    },
+    "own": {
+        "open": "Voeg je eigen server of sleutel toe",
+        "title": "Je eigen",
+        "added": "{name} toegevoegd",
+        "done": "Klaar",
+        "mcp": "MCP-server",
+        "key": "API-sleutel",
+        "name": "Naam",
+        "url": "Server-URL",
+        "header": "Header (optioneel)",
+        "headerValue": "Headerwaarde",
+        "variable": "Variabele",
+        "value": "Sleutel",
+        "add": "Toevoegen"
     }
 }

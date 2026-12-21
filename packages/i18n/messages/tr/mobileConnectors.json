@@ -109,5 +109,97 @@
         "removeConfirm": "{name} Vault'tan kaldırılsın mı?",
         "removeConfirmBody": "Kullanan her coworker erişimini kaybeder.",
         "failed": "Değişiklik kaydedilemedi"
+    },
+    "paidApp": {
+        "accounts": "Hesaplar",
+        "status": {
+            "connecting": "Bağlanıyor",
+            "connected": "Bağlandı",
+            "needs_reconnect": "Oturum kapalı",
+            "paused": "Duraklatıldı"
+        },
+        "connect": "Hesap bağlayın",
+        "reconnect": "Yeniden giriş yapın",
+        "addSlot": "Hesap ekleyin",
+        "subscribe": "Plan seçin",
+        "askAdmin": "Hesapları bir yönetici bağlar",
+        "paused": "Alanla birlikte duraklatıldı",
+        "managedFull": "Tüm hesaplar dolu",
+        "trial": "{days} gün ücretsiz",
+        "inTrial": "Denemenize dahil",
+        "disconnect": "Bağlantıyı kes",
+        "cancel": "İptal",
+        "loadFailed": "Bu uygulama yüklenemedi",
+        "retry": "Yeniden dene",
+        "done": "Bitti",
+        "connected": "{label} bağlandı",
+        "connectedPlain": "Bağlandı",
+        "linkedin": {
+            "email": "E-posta",
+            "password": "Parola",
+            "signIn": "Giriş yap"
+        },
+        "whatsapp": {
+            "number": "Telefon numarası",
+            "link": "Kod al"
+        },
+        "code": {
+            "label": "Kod",
+            "sentTo": "Gönderilen: {to}",
+            "verify": "Doğrula",
+            "resend": "Yeni kod gönder"
+        },
+        "approve": {
+            "title": "Girişi LinkedIn uygulamasında onaylayın",
+            "check": "Onayladım"
+        },
+        "pairing": {
+            "title": "Bu kodu WhatsApp'a girin",
+            "steps": "Bağlı cihazlar › Telefon numarasıyla bağla",
+            "copy": "Kopyala",
+            "expired": "Kodun süresi doldu",
+            "newCode": "Yeni kod"
+        },
+        "routing": {
+            "open": "Kim yanıtlar",
+            "title": "Kim yanıtlar",
+            "senders": "Gönderenler",
+            "add": "Gönderen ekleyin",
+            "name": "Ad",
+            "number": "Numara",
+            "coworker": "Coworker",
+            "pick": "Seçin",
+            "remove": "Kaldır",
+            "save": "Ekle",
+            "unlisted": "Diğer herkes",
+            "everyone": "Üzerindeki tüm coworker'lar",
+            "nobody": "Hiç kimse"
+        },
+        "slack": {
+            "token": "Yapılandırma jetonu",
+            "tokenHelp": "api.slack.com/apps adresinden",
+            "save": "Kaydet",
+            "openSlack": "api.slack.com'u açın",
+            "waiting": "Slack'te izin verin",
+            "allow": "Slack'i açın",
+            "add": "Slack'e ekle: {coworker}",
+            "inSlack": "Slack'te",
+            "setUp": "Slack'i kurun"
+        }
+    },
+    "own": {
+        "open": "Kendi sunucu veya anahtarınız",
+        "title": "Kendiniz",
+        "added": "Eklendi: {name}",
+        "done": "Bitti",
+        "mcp": "MCP sunucusu",
+        "key": "API anahtarı",
+        "name": "Ad",
+        "url": "Sunucu URL'si",
+        "header": "Üst bilgi (isteğe bağlı)",
+        "headerValue": "Üst bilgi değeri",
+        "variable": "Değişken",
+        "value": "Anahtar",
+        "add": "Ekle"
     }
 }

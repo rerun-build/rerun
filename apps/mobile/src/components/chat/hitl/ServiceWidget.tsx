@@ -1,5 +1,6 @@
 import { FOREMAN_AGENT_ID, HITL_CANCELLED, pendingServices, pendingServiceTarget, serializeServiceSetupResult, type ResolvedService, type ServiceSetupOutcome } from '@rerun/contracts'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { router, useFocusEffect } from 'expo-router'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
@@ -9,6 +10,7 @@ import { OrDivider } from '@/components/auth/OrDivider'
 import { AppText } from '@/components/ui/AppText'
 import { Button } from '@/components/ui/Button'
 import { GlassStatus } from '@/components/ui/GlassStatus'
+import { paidAppScreen } from '@/components/paid-apps/paid-app-model'
 import { methodOf, missingInputs, ServiceHeader, ServiceSetupFields } from '@/components/services/ServiceSetupFields'
 import { useVaultAccounts } from '@/data/useVaultAccounts'
 import { addService } from '@/lib/add-service'
@@ -56,6 +58,33 @@ export function ServiceWidget({ pending, agentId: chatAgentId, onAnswer, webUrl 
             })
             .catch(() => setFailed(true))
     }, [accessToken, workspaceId, agentId, pending.input])
+
+    // A paid app is connected on its own screen: back from it, the app is read again, and an account
+    // picked there settles its step.
+    const awaitingPaidApp = useRef<string | null>(null)
+    const [paidAppReturns, setPaidAppReturns] = useState(0)
+    useFocusEffect(
+        useCallback(() => {
+            if (awaitingPaidApp.current) setPaidAppReturns(count => count + 1)
+        }, [])
+    )
+    useEffect(() => {
+        const slug = awaitingPaidApp.current
+        if (!paidAppReturns || !slug || !accessToken || !workspaceId || !services) return
+        let alive = true
+        resolveServices({ accessToken, workspaceId }, agentId, [{ slug }]).then(
+            ([resolved]) => {
+                if (!alive || resolved?.installStatus !== 'active') return
+                awaitingPaidApp.current = null
+                setEntries(current => current.map((entry, at): Entry | null => (entry === null && services[at]?.slug === slug ? { slug, name: services[at].name, outcome: 'connected' } : entry)))
+            },
+            // Read again at the next return to the chat.
+            () => undefined
+        )
+        return () => {
+            alive = false
+        }
+    }, [paidAppReturns, accessToken, workspaceId, agentId, services])
 
     useEffect(() => {
         if (!services || sent.current || entries.length === 0 || entries.some(entry => entry === null)) return
@@ -114,7 +143,10 @@ export function ServiceWidget({ pending, agentId: chatAgentId, onAnswer, webUrl 
         try {
             const outcome = await addService(caller, agentId, service.slug, typed, method.id)
             if (outcome.status === 'added') settle('connected')
-            else if (outcome.status === 'web_only') setError(t('service.webOnly'))
+            else if (outcome.status === 'paid_app') {
+                awaitingPaidApp.current = service.slug
+                router.push(paidAppScreen(outcome.app, { agentId, icon: service.icon }))
+            } else if (outcome.status === 'web_only') setError(t('service.webOnly'))
             else if (outcome.status === 'needs_config' || outcome.status === 'error') setError(outcome.message)
         } catch (err) {
             setError(err instanceof Error ? err.message : t('service.connectFailed'))
