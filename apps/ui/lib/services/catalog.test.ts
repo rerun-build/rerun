@@ -197,16 +197,16 @@ describe('the whole catalog', () => {
         expect(metaAds?.description).not.toMatch(/Rerun/)
     })
 
-    // The same customer wanted their coworker to propose a Key Event change and make it only once approved (RER-1413).
-    it('lets a coworker mark or unmark a Google Analytics Key Event once approved, and change nothing else', () => {
+    // Composio's Google app is not verified for analytics.edit: asking for it made Google block every new
+    // connection, reading included (RER-1539). The Key Events of RER-1413 left with it.
+    it('keeps Google Analytics read-only, so its connection asks Google for nothing but reading', () => {
         const analytics = catalog.find(manifest => manifest.slug === 'google-analytics')
         const allowedTools = analytics?.authMethods[0].composio?.allowedTools ?? []
-        expect(allowedTools.filter(tool => /_(CREATE|UPDATE|DELETE|ARCHIVE|SOFT_DELETE)_/.test(tool))).toEqual(['GOOGLE_ANALYTICS_CREATE_KEY_EVENT', 'GOOGLE_ANALYTICS_DELETE_KEY_EVENT'])
+        expect(allowedTools.filter(tool => /_(CREATE|UPDATE|DELETE|ARCHIVE|SOFT_DELETE)_/.test(tool))).toEqual([])
         const body = analytics?.skills[0]?.body ?? ''
-        expect(body).toContain('This connector reads and changes nothing but Key Events.')
-        expect(body).toContain('call `request_approval` with one approval per Key Event')
-        expect(body).toContain('There is no update: a new counting method or default value is a delete, then a create.')
-        expect(body).not.toContain('This connector is read-only.')
+        expect(body).toContain('This connector is read-only.')
+        expect(body).not.toContain('request_approval')
+        expect(analytics?.summary).toBe('Query GA4 traffic, conversions and realtime reports.')
         const namedTools = analytics?.skills.flatMap(skill => skill.body.match(/GOOGLE_ANALYTICS_[A-Z0-9_]+/g) ?? []) ?? []
         expect(namedTools.filter(tool => !allowedTools.includes(tool))).toEqual([])
     })

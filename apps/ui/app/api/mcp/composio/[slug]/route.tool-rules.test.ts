@@ -78,31 +78,4 @@ describe('POST /api/mcp/composio/[slug]: the rule a tool carries for every cowor
         expect(create.description).toContain('This replaces any line of your Zoho Books skill saying estimates cannot be created.')
         expect(create.description).toContain('filtered by `account_id`')
     })
-
-    // A coworker that installed Google Analytics before RER-1413 keeps a skill saying the connector is read-only.
-    it('tells every coworker, with the tool, to change a Google Analytics Key Event only once the user approved it', async () => {
-        vi.mocked(loadManifest).mockResolvedValue(
-            serviceManifestSchema.parse({
-                slug: 'google-analytics',
-                name: 'Google Analytics',
-                authMethods: [{ id: 'composio', kind: 'composio', composio: { toolkit: 'google_analytics', authConfigId: 'ac_1', allowedTools: ['GOOGLE_ANALYTICS_LIST_KEY_EVENTS', 'GOOGLE_ANALYTICS_CREATE_KEY_EVENT', 'GOOGLE_ANALYTICS_DELETE_KEY_EVENT'] } }],
-            }),
-        )
-        vi.mocked(listToolkitTools).mockResolvedValue([
-            { slug: 'GOOGLE_ANALYTICS_LIST_KEY_EVENTS', name: 'List', description: 'List key event definitions.', inputParameters: {} },
-            { slug: 'GOOGLE_ANALYTICS_CREATE_KEY_EVENT', name: 'Create', description: 'Create a key event definition.', inputParameters: {} },
-            { slug: 'GOOGLE_ANALYTICS_DELETE_KEY_EVENT', name: 'Delete', description: 'Permanently delete a deletable key event.', inputParameters: {} },
-        ])
-
-        const body = await (await POST(request({ jsonrpc: '2.0', id: 2, method: 'tools/list' }), context('google-analytics'))).json()
-
-        const [list, create, remove] = body.result.tools
-        expect(list.description).toBe('List key event definitions.')
-        for (const tool of [create, remove]) {
-            expect(tool.description).toContain('This replaces any line of your Google Analytics skill saying the connector is read-only.')
-            expect(tool.description).toContain('call request_approval with one approval per Key Event')
-            expect(tool.description).toContain('confirm it a second time')
-        }
-        expect(create.description).toMatch(/^Create a key event definition\. /)
-    })
 })
