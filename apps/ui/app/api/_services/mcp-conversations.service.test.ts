@@ -18,6 +18,10 @@ const mocks = vi.hoisted(() => ({
     dispatchPublishTool: vi.fn(),
     readTeamStatus: vi.fn(),
     visibleAgentIds: vi.fn(),
+    archiveConversations: vi.fn(),
+    restoreConversations: vi.fn(),
+    deleteConversations: vi.fn(),
+    agentRowIdOfAnyId: vi.fn(),
 }))
 
 vi.mock('./session-history.service', () => ({ listAgentSessions: mocks.listAgentSessions, listArchivedAgentSessions: mocks.listArchivedAgentSessions }))
@@ -28,12 +32,13 @@ vi.mock('./conversation.service', () => ({
     restoreConversation: mocks.restoreConversation,
     deleteConversation: mocks.deleteConversation,
 }))
+vi.mock('./conversation-bulk.service', () => ({ archiveConversations: mocks.archiveConversations, restoreConversations: mocks.restoreConversations, deleteConversations: mocks.deleteConversations }))
 vi.mock('./chat.service', () => ({ resolveRunTarget: mocks.resolveRunTarget }))
 vi.mock('./mcp-publish.service', () => ({ dispatchPublishTool: mocks.dispatchPublishTool }))
 vi.mock('./team-status.service', () => ({ readTeamStatus: mocks.readTeamStatus }))
 vi.mock('@/lib/foreman/inbox-tools', () => ({ dispatchInboxTool: mocks.dispatchInboxTool }))
 vi.mock('@/lib/engine/client', () => ({ getRun: mocks.getRun, cancelRun: mocks.cancelRun }))
-vi.mock('@/app/api/_auth/access', async importOriginal => ({ ...(await importOriginal<typeof import('@/app/api/_auth/access')>()), runSessionsInReach: mocks.runSessionsInReach, visibleAgentIds: mocks.visibleAgentIds }))
+vi.mock('@/app/api/_auth/access', async importOriginal => ({ ...(await importOriginal<typeof import('@/app/api/_auth/access')>()), runSessionsInReach: mocks.runSessionsInReach, visibleAgentIds: mocks.visibleAgentIds, agentRowIdOfAnyId: mocks.agentRowIdOfAnyId }))
 
 const { dispatchConversationTool } = await import('./mcp-conversations.service')
 
@@ -48,6 +53,7 @@ beforeEach(() => {
     mocks.runSessionsInReach.mockResolvedValue({ inReach: () => true })
     mocks.readTeamStatus.mockResolvedValue({ checkedAt: '2026-11-26', agents: [] })
     mocks.visibleAgentIds.mockResolvedValue('all')
+    mocks.agentRowIdOfAnyId.mockImplementation(async (agentId: string) => agentId)
 })
 
 describe('reading conversations', () => {
@@ -122,6 +128,45 @@ describe('archiving, restoring and deleting a conversation', () => {
         expect(mocks.deleteConversation).not.toHaveBeenCalled()
         await expect(dispatchConversationTool(MEMBER, 'delete_conversation', { conversationId: 'conv-1', confirm: true })).resolves.toEqual({ conversationId: 'conv-1', deleted: true })
         expect(mocks.deleteConversation).toHaveBeenCalledWith('conv-1', MEMBER)
+    })
+
+    it('archives several at once, a conversation without an id by its coworker and session, and says which stayed', async () => {
+        mocks.agentRowIdOfAnyId.mockImplementation(async (agentId: string) => (agentId === 'engine-lea' ? 'agent-lea' : agentId))
+        const askedForGone = { agentId: 'agent-lea', sessionId: 'engine-gone' }
+        mocks.archiveConversations.mockResolvedValue([
+            { target: { conversationId: 'conv-1' }, conversationId: 'conv-1', done: true },
+            { target: { agentId: 'agent-lea', sessionId: 'engine-9' }, conversationId: 'adopted', done: true },
+            { target: { conversationId: 'general' }, conversationId: 'general', done: false },
+            { target: { conversationId: 'conv-3' }, conversationId: 'conv-3', done: false, error: new Error('The machine did not answer.') },
+            { target: askedForGone, conversationId: null, done: false, error: new Error('Conversation not found.') },
+        ])
+        const conversations = [{ conversationId: 'conv-1' }, { agentId: 'engine-lea', sessionId: 'engine-9' }, { conversationId: 'general' }, { conversationId: 'conv-3' }, { agentId: 'agent-lea', sessionId: 'engine-gone' }]
+        await expect(dispatchConversationTool(MEMBER, 'archive_conversations', { conversations })).resolves.toEqual({
+            archived: ['conv-1', 'adopted'],
+            refused: [
+                { conversationId: 'general', reason: expect.stringMatching(/General/) },
+                { conversationId: 'conv-3', reason: 'The machine did not answer.' },
+                { conversationId: null, agentId: 'agent-lea', sessionId: 'engine-gone', reason: 'Conversation not found.' },
+            ],
+        })
+        // The coworker named by its engine id is resolved to its row, as the top-level agentId of every tool is.
+        expect(mocks.agentRowIdOfAnyId).toHaveBeenCalledWith('engine-lea', MEMBER.workspaceId)
+        expect(mocks.archiveConversations).toHaveBeenCalledWith([{ conversationId: 'conv-1' }, { agentId: 'agent-lea', sessionId: 'engine-9' }, { conversationId: 'general' }, { conversationId: 'conv-3' }, askedForGone], MEMBER, { spareWorkingChiefOfStaff: true })
+    })
+
+    it('refuses an empty list, more than 200, and an item that names nothing', async () => {
+        await expect(dispatchConversationTool(MEMBER, 'archive_conversations', { conversations: [] })).rejects.toThrow(/conversations/)
+        await expect(dispatchConversationTool(MEMBER, 'restore_conversations', { conversations: Array.from({ length: 201 }, (_, i) => ({ conversationId: `c${i}` })) })).rejects.toThrow(/200/)
+        await expect(dispatchConversationTool(MEMBER, 'archive_conversations', { conversations: [{ title: 'x' }] })).rejects.toThrow(/agentId/)
+        expect(mocks.archiveConversations).not.toHaveBeenCalled()
+        expect(mocks.restoreConversations).not.toHaveBeenCalled()
+    })
+
+    it('deletes several only once the person agreed', async () => {
+        mocks.deleteConversations.mockResolvedValue([{ target: { conversationId: 'conv-1' }, conversationId: 'conv-1', done: true }])
+        await expect(dispatchConversationTool(MEMBER, 'delete_conversations', { conversations: [{ conversationId: 'conv-1' }] })).rejects.toThrow(/confirm: true/)
+        expect(mocks.deleteConversations).not.toHaveBeenCalled()
+        await expect(dispatchConversationTool(MEMBER, 'delete_conversations', { conversations: [{ conversationId: 'conv-1' }], confirm: true })).resolves.toEqual({ deleted: ['conv-1'] })
     })
 })
 

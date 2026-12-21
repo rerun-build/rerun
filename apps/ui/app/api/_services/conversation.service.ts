@@ -456,7 +456,7 @@ export async function adoptEngineSession(agentId: string, engineSessionId: strin
     if (!session) throw new AuthorizationError('conversationNotFound')
 
     const { data: origin } = session.originAgentId ? await selectMaybeSingle(supabase, 'agents', ['id'] as const, { engine_agent_id: session.originAgentId, workspace_id: agent.workspace_id }) : { data: null }
-    return createSessionRow(agent.id, engineSessionId, title, origin?.id ?? null, session.source)
+    return createSessionRow(agent.id, engineSessionId, title || session.title, origin?.id ?? null, session.source)
 }
 
 export async function readSessionMessages(sessionId: string): Promise<HistoryMessage[]> {

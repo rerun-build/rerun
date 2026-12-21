@@ -27,6 +27,14 @@ describe('adoptEngineSession', () => {
         expect(createSessionRow).not.toHaveBeenCalled()
     })
 
+    it("names a conversation adopted without a title after the machine's", async () => {
+        vi.mocked(selectMaybeSingle).mockResolvedValueOnce({ data: null, error: null } as never)
+        vi.mocked(getSession).mockResolvedValueOnce({ id: 'es-2', title: 'From the machine', source: 'agent', originAgentId: null } as never)
+
+        await expect(adoptEngineSession('agent-1', 'es-2', '')).resolves.toBe('new-session')
+        expect(createSessionRow).toHaveBeenCalledWith(expect.anything(), 'es-2', 'From the machine', null, 'agent')
+    })
+
     const chiefOfStaff = () => {
         const reachedAgent = reached()
         return { ...reachedAgent, agent: { ...reachedAgent.agent, id: 'cos-row', kind: 'foreman', space_id: null, engine_agent_id: 'foreman' } }

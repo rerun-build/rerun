@@ -1,6 +1,8 @@
 'use server'
 
-import { reportBestEffortFailure, THREAD_PAGE_SIZE, type SessionHistoryEntry, type SessionHistoryPage, type ThreadPage, type ThreadPlaces, type ForkedThread } from '@rerun/contracts'
+import { z } from 'zod'
+
+import { CONVERSATION_BULK_MAX, conversationTargetSchema, reportBestEffortFailure, THREAD_PAGE_SIZE, type SessionHistoryEntry, type SessionHistoryPage, type ThreadPage, type ThreadPlaces, type ForkedThread, type ConversationTarget } from '@rerun/contracts'
 import { assertSessionInWorkspace } from '@/app/api/_auth/access'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { clearSessionAlert, findIdleSessions, findSessionActiveRun, runHeldSessionMessage } from '@/app/api/_services/chat.service'
@@ -11,6 +13,7 @@ import type { PendingRequestPeek } from '@/lib/chat/pending-request-peek'
 import { listAgentThreadPlaces } from '@/app/api/_services/thread-places.service'
 import { adoptEngineSession, archiveConversation, cancelSessionRuns, conversationsDeletable, conversationTakesMessageEdits, deleteConversation, deleteConversationMessage, finalizeSession, generalMessageCount, readPendingRequest, renameSession, resetGeneral, restoreConversation, searchWorkspaceConversations, type ConversationHit } from '@/app/api/_services/conversation.service'
 import { listAgentSessions, listArchivedAgentSessions } from '@/app/api/_services/session-history.service'
+import { archiveConversations, deleteConversations, listFinishedThreads, restoreConversations, type BulkOutcome } from '@/app/api/_services/conversation-bulk.service'
 import { listAgentThreads } from '@/app/api/_services/general-threads.service'
 import { forkConversationMessage } from '@/app/api/_services/conversation-fork.service'
 
@@ -94,6 +97,38 @@ export async function restoreConversationAction(sessionId: string): Promise<Thre
 
 export async function deleteConversationAction(sessionId: string): Promise<ThreadActionResult> {
     return threadAction(() => deleteConversation(sessionId))
+}
+
+const conversationTargetsSchema = z.array(conversationTargetSchema).max(CONVERSATION_BULK_MAX)
+
+// One per thread, in the order given: the row the thread now has, or why it stayed where it was.
+export type BulkThreadOutcome = { ok: true; conversationId: string } | (ActionFailure & { conversationId: string | null })
+
+function bulkResultOf(outcome: BulkOutcome): BulkThreadOutcome {
+    if (outcome.done) return { ok: true, conversationId: outcome.conversationId }
+    const { conversationId, error } = outcome
+    if (error === undefined) return { ...failure('conversationNotArchivable'), conversationId }
+    if (error instanceof ApiError && error.code) return { ...failure(error.code), conversationId }
+    return { ...failureOf(error), conversationId }
+}
+
+const settleBulk = async (targets: ConversationTarget[], act: (targets: ConversationTarget[]) => Promise<BulkOutcome[]>) => (await act(conversationTargetsSchema.parse(targets))).map(bulkResultOf)
+
+export async function archiveConversationsAction(targets: ConversationTarget[]): Promise<BulkThreadOutcome[]> {
+    return settleBulk(targets, archiveConversations)
+}
+
+export async function restoreConversationsAction(targets: ConversationTarget[]): Promise<BulkThreadOutcome[]> {
+    return settleBulk(targets, restoreConversations)
+}
+
+export async function deleteConversationsAction(targets: ConversationTarget[]): Promise<BulkThreadOutcome[]> {
+    return settleBulk(targets, deleteConversations)
+}
+
+// The finished threads of a place with no move for `days`, however far back: what « Select older than » ticks.
+export async function listFinishedThreadsAction(agentId: string, filter: SessionHistoryFilter, options: HistoryOptions | undefined, days: number): Promise<SessionHistoryEntry[]> {
+    return listFinishedThreads(agentId, sessionHistoryFilterSchema.parse(filter), historyOptionsSchema.parse(options) ?? {}, z.number().int().min(1).max(3650).parse(days))
 }
 
 export async function resetGeneralAction(sessionId: string): Promise<ThreadActionResult> {

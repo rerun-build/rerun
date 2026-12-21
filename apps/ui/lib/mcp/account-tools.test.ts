@@ -72,6 +72,7 @@ describe('account tool defs', () => {
             'delete_brain_page',
             'delete_brain_skill',
             'delete_conversation',
+            'delete_conversations',
             'unpublish_page',
         ]
         const missing = gated.filter(name => {

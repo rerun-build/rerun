@@ -1,7 +1,21 @@
-import { FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { CONVERSATION_BULK_MAX, FOREMAN_AGENT_ID } from '@rerun/contracts'
 
 export const DEFAULT_CONVERSATION_MESSAGES = 50
 export const MAX_CONVERSATION_MESSAGES = 200
+
+// A conversation by its conversationId, or by agentId + sessionId for one list_conversations gives without a conversationId.
+const CONVERSATION_TARGETS = {
+    type: 'array',
+    maxItems: CONVERSATION_BULK_MAX,
+    items: {
+        type: 'object',
+        properties: {
+            conversationId: { type: 'string', description: 'From list_conversations or search_conversations.' },
+            agentId: { type: 'string', description: 'With sessionId, for a conversation that has no conversationId yet.' },
+            sessionId: { type: 'string' },
+        },
+    },
+} as const
 
 // The conversations of the coworkers, read and searched, the cards they leave waiting on a member,
 // and the run to stop. send_message, list_runs and get_run sit with the coworker tools.
@@ -70,6 +84,33 @@ export const CONVERSATION_TOOL_DEFS = [
             type: 'object',
             properties: { conversationId: { type: 'string' }, confirm: { type: 'boolean' } },
             required: ['conversationId', 'confirm'],
+        },
+    },
+    {
+        name: 'archive_conversations',
+        description: `Archive several conversations at once, up to ${CONVERSATION_BULK_MAX}, as archive_conversation does one: read them with list_conversations first and pass only those the person meant (finished ones are idle or error; one still working stops). Each comes back archived or with why it stayed. General is never archived.`,
+        inputSchema: {
+            type: 'object',
+            properties: { conversations: CONVERSATION_TARGETS },
+            required: ['conversations'],
+        },
+    },
+    {
+        name: 'restore_conversations',
+        description: `Bring several archived conversations back into the lists at once, up to ${CONVERSATION_BULK_MAX}.`,
+        inputSchema: {
+            type: 'object',
+            properties: { conversations: CONVERSATION_TARGETS },
+            required: ['conversations'],
+        },
+    },
+    {
+        name: 'delete_conversations',
+        description: `Delete several conversations for good at once, up to ${CONVERSATION_BULK_MAX}, as delete_conversation does one. Prefer archive_conversations, which keeps them. Needs confirm: true once the person agreed to exactly these, told how many go. General is never deleted; a machine that has not updated yet refuses it.`,
+        inputSchema: {
+            type: 'object',
+            properties: { conversations: CONVERSATION_TARGETS, confirm: { type: 'boolean' } },
+            required: ['conversations', 'confirm'],
         },
     },
     {

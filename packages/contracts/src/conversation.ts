@@ -18,6 +18,11 @@ export function needsHuman(status: SessionStatus): boolean {
     return attentionStatuses.has(status)
 }
 
+// Finished: nothing runs in it and nothing waits on a person. A failed run is finished too.
+export function isFinishedSessionStatus(status: SessionStatus): boolean {
+    return status === 'idle' || status === 'error'
+}
+
 // The requests a coworker is stopped on, as opposed to the news it only leaves behind.
 export const NEEDS_YOU_STATUSES = ['awaiting_question', 'awaiting_approval', 'awaiting_connector', 'waiting_human'] as const satisfies readonly SessionStatus[]
 
@@ -201,6 +206,13 @@ export type ThreadPlaces = z.infer<typeof threadPlacesSchema>
 export const THREAD_PAGE_SIZE = 30
 // The most a list of conversations reads at once, and all a build before paging ever reads.
 export const CONVERSATION_LIST_MAX = 200
+// The most conversations archived, restored or deleted in one call: a page of list_conversations.
+export const CONVERSATION_BULK_MAX = CONVERSATION_LIST_MAX
+
+// A conversation by its row, or one another coworker opened that lives on the machine alone until
+// someone opens it: its row is written first, as opening it does.
+export const conversationTargetSchema = z.union([z.object({ conversationId: z.string().min(1) }), z.object({ agentId: z.string().min(1), sessionId: z.string().min(1), title: z.string().optional() })])
+export type ConversationTarget = z.infer<typeof conversationTargetSchema>
 
 // A list of conversations read a page at a time: `limit` of them, those updated at or before `before`
 // (the oldest `updatedAt` the app holds, which comes back on both pages). Without `limit`, as many as

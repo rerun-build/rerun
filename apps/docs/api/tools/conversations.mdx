@@ -92,6 +92,32 @@ Deletes a conversation for good: its messages, the inputs and results of its too
   `true` once the person agreed.
 </ParamField>
 
+## archive_conversations
+
+Archives several conversations at once, up to 200, each as [`archive_conversation`](#archive_conversation) does. Read them with `list_conversations` first and pass only those you mean: finished ones are `idle` or `error`, and one still `working` stops. General is never archived, and a conversation with the Chief of Staff still `working` is left as it is: it may be the one asking.
+
+<ParamField body="conversations" type="object[]" required>
+  Each `{ "conversationId": "…" }`, or `{ "agentId": "…", "sessionId": "…" }` for a conversation `list_conversations` gives without a `conversationId`.
+</ParamField>
+
+```json Response
+{ "archived": ["…", "…"], "refused": [{ "conversationId": "…", "reason": "…" }, { "conversationId": null, "agentId": "…", "sessionId": "…", "reason": "…" }] }
+```
+
+`refused` is left out when every conversation was archived. A conversation refused before it had a `conversationId` comes back with the `agentId` and `sessionId` you passed.
+
+## restore_conversations
+
+Brings several archived conversations back into the lists at once, up to 200. Same `conversations` and response as `archive_conversations`, with `restored`.
+
+## delete_conversations
+
+Deletes several conversations for good at once, up to 200, each as [`delete_conversation`](#delete_conversation) does. Same `conversations` as `archive_conversations`, and the response lists them under `deleted`.
+
+<ParamField body="confirm" type="boolean" required>
+  `true` once the person agreed to exactly these.
+</ParamField>
+
 ## list_pending_cards
 
 Lists the cards waiting on you, newest first. Each card gives its conversation (`sessionId`) and the card itself (`toolCallId`), the coworker, what it asks in its own words, the choices it offered, and `answeredBy`:

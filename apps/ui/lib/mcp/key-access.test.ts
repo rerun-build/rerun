@@ -28,7 +28,7 @@ describe('the tool groups of a key', () => {
             expect(hints.readOnlyHint).toBe(!TOOL_ACCESS[name].write)
             if (hints.readOnlyHint) expect([name, hints.destructiveHint, hints.openWorldHint]).toEqual([name, false, false])
         }
-        const destroys = /^(delete_|revoke_|unpublish_|detach_|rotate_)|^(cancel_run|archive_conversation|db_execute|space_db_execute)$/
+        const destroys = /^(delete_|revoke_|unpublish_|detach_|rotate_)|^(cancel_run|archive_conversations?|db_execute|space_db_execute)$/
         expect(ACCOUNT_TOOL_NAMES.filter(name => destroys.test(name) && !toolAnnotations(name).destructiveHint)).toEqual([])
         expect(['send_message', 'answer_card'].map(name => toolAnnotations(name))).toEqual(Array(2).fill({ readOnlyHint: false, destructiveHint: true, openWorldHint: false }))
         expect(toolAnnotations('run_schedule_now')).toEqual({ readOnlyHint: false, destructiveHint: false, openWorldHint: false })

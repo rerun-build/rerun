@@ -1,8 +1,8 @@
 import 'server-only'
 
-import { FOREMAN_AGENT_ID, type SessionHistoryEntry } from '@rerun/contracts'
+import { CONVERSATION_BULK_MAX, FOREMAN_AGENT_ID, type ConversationTarget, type SessionHistoryEntry } from '@rerun/contracts'
 
-import { assertRunInReach, keepVisible, runSessionsInReach, visibleAgentIds, type Actor } from '@/app/api/_auth/access'
+import { agentRowIdOfAnyId, assertRunInReach, keepVisible, runSessionsInReach, visibleAgentIds, type Actor } from '@/app/api/_auth/access'
 import type { HistoryMessage } from '@/lib/chat/engine-history'
 import { cancelRun, getRun } from '@/lib/engine/client'
 import { dispatchInboxTool } from '@/lib/foreman/inbox-tools'
@@ -12,6 +12,7 @@ import { projectRun } from '@/lib/mcp/run-projection'
 import { truncateField } from '@/lib/mcp/truncate'
 import { resolveRunTarget } from './chat.service'
 import { archiveConversation, deleteConversation, readSessionTranscript, restoreConversation, searchConversationsAs } from './conversation.service'
+import { archiveConversations, deleteConversations, restoreConversations, type BulkOutcome } from './conversation-bulk.service'
 import { listAgentSessions, listArchivedAgentSessions } from './session-history.service'
 import { dispatchPublishTool } from './mcp-publish.service'
 import { readTeamStatus } from './team-status.service'
@@ -84,6 +85,43 @@ async function deleteConversationTool(actor: Actor, args: Record<string, unknown
     return { conversationId, deleted: true }
 }
 
+// An agentId names the coworker by its row or by its engine id, as the top-level one of every tool does.
+async function conversationTargetsOf(actor: Actor, args: Record<string, unknown>): Promise<ConversationTarget[]> {
+    if (!Array.isArray(args.conversations) || args.conversations.length === 0) throw new Error('Pass conversations: a list of { conversationId }, or { agentId, sessionId } for one without a conversationId.')
+    if (args.conversations.length > CONVERSATION_BULK_MAX) throw new Error(`At most ${CONVERSATION_BULK_MAX} conversations at once: call again with the rest.`)
+    return Promise.all(
+        args.conversations.map(async (item: unknown, index): Promise<ConversationTarget> => {
+            const target = (item ?? {}) as Record<string, unknown>
+            const conversationId = asString(target.conversationId)
+            if (conversationId) return { conversationId }
+            const agentId = requireString(target.agentId, `conversations[${index}].agentId`)
+            return { agentId: await agentRowIdOfAnyId(agentId, actor.workspaceId), sessionId: requireString(target.sessionId, `conversations[${index}].sessionId`) }
+        })
+    )
+}
+
+// A conversation refused before it had a conversationId is named the way it was asked.
+const askedAs = (target: ConversationTarget) => ('conversationId' in target ? {} : { agentId: target.agentId, sessionId: target.sessionId })
+
+function bulkView(outcomes: BulkOutcome[], done: string) {
+    const refused = outcomes.flatMap(outcome => (outcome.done ? [] : [{ conversationId: outcome.conversationId, ...(outcome.conversationId ? {} : askedAs(outcome.target)), reason: outcome.error === undefined ? GENERAL_REFUSED : outcome.error instanceof Error ? outcome.error.message : String(outcome.error) }]))
+    return { [done]: outcomes.flatMap(outcome => (outcome.done ? [outcome.conversationId] : [])), ...(refused.length > 0 ? { refused } : {}) }
+}
+
+async function archiveConversationsTool(actor: Actor, args: Record<string, unknown>) {
+    return bulkView(await archiveConversations(await conversationTargetsOf(actor, args), actor, { spareWorkingChiefOfStaff: true }), 'archived')
+}
+
+async function restoreConversationsTool(actor: Actor, args: Record<string, unknown>) {
+    return bulkView(await restoreConversations(await conversationTargetsOf(actor, args), actor), 'restored')
+}
+
+async function deleteConversationsTool(actor: Actor, args: Record<string, unknown>) {
+    const targets = await conversationTargetsOf(actor, args)
+    requireConfirmation(args, `${targets.length} conversations and everything said in them`)
+    return bulkView(await deleteConversations(targets, actor, { spareWorkingChiefOfStaff: true }), 'deleted')
+}
+
 async function readConversation(actor: Actor, args: Record<string, unknown>) {
     const conversationId = requireString(args.conversationId, 'conversationId')
     const { messages, updatedAt } = await readSessionTranscript(conversationId, actor)
@@ -148,6 +186,12 @@ export async function dispatchConversationTool(actor: Actor, name: string, args:
             return restoreConversationTool(actor, args)
         case 'delete_conversation':
             return deleteConversationTool(actor, args)
+        case 'archive_conversations':
+            return archiveConversationsTool(actor, args)
+        case 'restore_conversations':
+            return restoreConversationsTool(actor, args)
+        case 'delete_conversations':
+            return deleteConversationsTool(actor, args)
         case 'list_pending_cards':
         case 'answer_card':
             return dispatchInboxTool(actor, name, args, 'api')
