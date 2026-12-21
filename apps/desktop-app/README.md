@@ -97,8 +97,10 @@ follows the server the window shows, not only the configured one.
   Whether someone is looking comes from the window's state (`lib/desktop-shell/attention.ts`), since
   the window keeps its timers when hidden and `document.visibilityState` stays visible.
 - The count of what waits: on the Dock (macOS), a dot over the taskbar button (Windows), the tray.
-- A tray icon (menu bar on macOS): open, what waits, open at login, updates, quit. On Windows and
-  Linux, closing the window leaves the app there (a setting); macOS keeps the app in the Dock.
+- A tray icon (menu bar on macOS): open, what waits, open at login, updates, quit. On macOS a click opens
+  Quick ask right under the icon (`toggleQuickAskUnder`, placed by `quick-ask-placement.ts`), a right
+  click or ⌃click the menu, which a click also opens while Quick ask is off or no server is linked.
+  On Windows and Linux, closing the window leaves the app there (a setting); macOS keeps the app in the Dock.
 - Open at login, started hidden; settings in the Desktop tab of the account (`settings.get/set`).
 - A browser that signed the app in (cookie `rr_desktop_app`) offers once per tab to open the page in
   the app (`rerun-desktop://open?path=/…`, a path of the server and nothing else): the link of an

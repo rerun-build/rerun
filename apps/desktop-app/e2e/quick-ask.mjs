@@ -28,6 +28,45 @@ async function waitUntil(read, predicate, message, timeoutMs = 30_000) {
     throw new Error(`Timed out: ${message} (last value: ${JSON.stringify(value)})`)
 }
 
+// The tray icon is drawn by the system, where Playwright cannot click: its instance is caught as the
+// shell refreshes it, sent the click the system would send, and its menu recorded instead of shown
+// (a menu popped up on a Mac holds the main process until it closes).
+async function catchTray(app, page) {
+    await app.evaluate(({ Tray }) => {
+        if (globalThis.__trayCaught) return
+        globalThis.__trayCaught = true
+        const setToolTip = Tray.prototype.setToolTip
+        Tray.prototype.setToolTip = function (...args) {
+            globalThis.__tray = this
+            return setToolTip.apply(this, args)
+        }
+    })
+    const settings = await page.evaluate(() => window.rerunShell.settings.get())
+    await page.evaluate((linkTarget) => window.rerunShell.settings.set({ linkTarget }), settings.linkTarget)
+    const caught = await app.evaluate(() => {
+        const tray = globalThis.__tray
+        if (!tray) return false
+        globalThis.__trayMenus = []
+        tray.popUpContextMenu = (menu) => globalThis.__trayMenus.push(menu.items.map((item) => item.accelerator ?? item.label))
+        return true
+    })
+    check(caught, 'the tray icon is there')
+}
+
+// A Mac sends the press of a left click to the icon before the click itself.
+const clickTray = (app, kind = 'click', modifiers = {}) =>
+    app.evaluate((_electron, [name, keys]) => {
+        const tray = globalThis.__tray
+        const event = { ctrlKey: false, altKey: false, shiftKey: false, metaKey: false, ...keys }
+        if (name === 'click' && process.platform === 'darwin') tray.emit('mouse-down', event, { x: 0, y: 0 })
+        tray.emit(name, event, tray.getBounds())
+    }, [kind, modifiers])
+const pressTray = (app) => app.evaluate(() => globalThis.__tray.emit('mouse-down', { ctrlKey: false, altKey: false, shiftKey: false, metaKey: false }, { x: 0, y: 0 }))
+const releaseTray = (app) => app.evaluate(() => globalThis.__tray.emit('click', { ctrlKey: false, altKey: false, shiftKey: false, metaKey: false }, globalThis.__tray.getBounds()))
+const blurQuick = (app) => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().find((candidate) => candidate.webContents.getURL().endsWith('/quick-ask')).emit('blur'))
+const trayMenusShown = (app) => app.evaluate(() => globalThis.__trayMenus.splice(0))
+const quickVisible = (app) => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().find((candidate) => candidate.webContents.getURL().endsWith('/quick-ask'))?.isVisible() ?? false)
+
 const QUESTION = 'What did my coworkers finish today?'
 
 export default async function quickAskScenario({ app, page, step, base }) {
@@ -73,6 +112,62 @@ export default async function quickAskScenario({ app, page, step, base }) {
     await waitUntil(() => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().find((candidate) => candidate.webContents.getURL().endsWith('/quick-ask'))?.isVisible() ?? false), (visible) => !visible, 'Escape puts it away')
     check((await page.getByText('never sent').count()) === 0, 'nothing is sent on Escape')
     check(await inMacDock(app), 'and after Quick ask goes away')
+
+    // The menu bar icon (RER-1518): on a Mac a click opens Quick ask right under it, a second click
+    // closes it, ⌃click and the right click open the menu, and so does a click while Quick ask is off.
+    // Elsewhere a click still brings the main window.
+    await catchTray(app, page)
+    if ((await app.evaluate(() => process.platform)) === 'darwin') {
+        await clickTray(app)
+        await waitUntil(() => quickVisible(app), Boolean, 'a click on the menu bar icon opens Quick ask')
+        const placed = await app.evaluate(({ BrowserWindow, screen }) => {
+            const icon = globalThis.__tray.getBounds()
+            const window = BrowserWindow.getAllWindows().find((candidate) => candidate.webContents.getURL().endsWith('/quick-ask')).getBounds()
+            return { icon, window, workArea: screen.getDisplayMatching(icon).workArea }
+        })
+        const { icon, window, workArea } = placed
+        const underIcon = window.y >= icon.y + icon.height && window.y - (icon.y + icon.height) <= 12
+        const centred = Math.abs(window.x + window.width / 2 - (icon.x + icon.width / 2)) <= 1 || window.x <= workArea.x + 6 || window.x + window.width >= workArea.x + workArea.width - 6
+        check(underIcon && centred, `Quick ask opens right under the icon (${JSON.stringify(placed)})`)
+        await step('quick ask under the menu bar icon', { target: quick })
+        await clickTray(app)
+        await waitUntil(() => quickVisible(app), (visible) => !visible, 'a second click closes it')
+        check((await trayMenusShown(app)).length === 0, 'a plain click shows no menu')
+        // The press blurs the open window, before or after the icon hears it, and the click comes
+        // whenever the button is let go: the window stays closed either way.
+        const settle = () => new Promise((done) => setTimeout(done, 700))
+        await clickTray(app)
+        await waitUntil(() => quickVisible(app), Boolean, 'a click opens it again')
+        await settle()
+        await pressTray(app)
+        await blurQuick(app)
+        await settle()
+        await releaseTray(app)
+        await settle()
+        check(!(await quickVisible(app)), 'a slow click on the open window closes it for good')
+        await clickTray(app)
+        await waitUntil(() => quickVisible(app), Boolean, 'and a click opens it again')
+        await settle()
+        await blurQuick(app)
+        await pressTray(app)
+        await releaseTray(app)
+        await settle()
+        check(!(await quickVisible(app)), 'a click that blurs the window before the icon hears it closes it too')
+        await clickTray(app, 'right-click')
+        await clickTray(app, 'click', { ctrlKey: true })
+        const menus = await trayMenusShown(app)
+        check(menus.length === 2 && menus.every((items) => items.includes(initial.quickAskShortcut)), `the right click and ⌃click open the menu, Quick ask in it (${JSON.stringify(menus)})`)
+        check(!(await quickVisible(app)), 'without opening Quick ask')
+        await setShortcut(page, null)
+        await clickTray(app)
+        check((await trayMenusShown(app)).length === 1 && !(await quickVisible(app)), 'with Quick ask off, a click opens the menu')
+        await setShortcut(page, initial.quickAskShortcut)
+    } else {
+        await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().sort((a, b) => a.id - b.id)[0].hide())
+        await clickTray(app)
+        await waitUntil(() => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().sort((a, b) => a.id - b.id)[0].isVisible()), Boolean, 'off a Mac, a click on the tray icon brings the main window')
+        check(!(await quickVisible(app)), 'and leaves Quick ask closed')
+    }
 
     // The shortcut changes: the new keys are registered, the old ones let go, the menu follows.
     const moved = await setShortcut(page, 'Control+Alt+K')

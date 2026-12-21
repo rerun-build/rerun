@@ -1,7 +1,8 @@
-import { BrowserWindow, globalShortcut, screen, shell, systemPreferences, type WebContents } from 'electron'
+import { BrowserWindow, globalShortcut, screen, shell, systemPreferences, type Rectangle, type WebContents } from 'electron'
 import { DOUBLE_CONTROL_SHORTCUT, QUICK_ASK_PATH, QUICK_ASK_SHORTCUT_KINDS, type QuickAskShortcutKind, type QuickAskShortcutResult } from '@rerun/contracts'
 import { IPC_EVENTS } from '../shared/ipc-channels'
 import { createDoubleControl } from './double-control'
+import { boundsUnder, centeredBounds } from './quick-ask-placement'
 import { appPageHasKeyboard, currentServer, getMainWindow, loadAppPath, openExternal, PRELOAD_PATH, showMainWindow } from './main-window'
 import { helperAvailable, ScreenHelper } from './remote-computer/screen/helper'
 import { partitionFor } from './server'
@@ -21,6 +22,11 @@ const BLUR_GRACE_MS = 500
 let held = false
 // The voice shortcut opened a window whose page is still loading: it starts listening once it asks.
 let pendingVoice = false
+// Pressing the menu bar icon can blur an open window just before the icon hears the press: a window
+// open when the press starts, or put away by it, stays closed when the click comes.
+const REOPEN_GUARD_MS = 300
+let hiddenByBlurAt = 0
+let openWhenPressed = false
 
 function createQuickWindow(origin: string): BrowserWindow {
     const window = new BrowserWindow({
@@ -47,7 +53,9 @@ function createQuickWindow(origin: string): BrowserWindow {
     window.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true, skipTransformProcessType: true })
     // Clicked away from, it goes, the way a launcher does.
     window.on('blur', () => {
-        if (!held && Date.now() - shownAt > BLUR_GRACE_MS) window.hide()
+        if (held || !window.isVisible() || Date.now() - shownAt <= BLUR_GRACE_MS) return
+        hiddenByBlurAt = Date.now()
+        window.hide()
     })
     const contents = window.webContents
     contents.setZoomMode('isolated')
@@ -69,18 +77,18 @@ function createQuickWindow(origin: string): BrowserWindow {
     return window
 }
 
-// Placed in the top third of the display the pointer is on, centered.
-function place(window: BrowserWindow): void {
-    const display = screen.getDisplayNearestPoint(screen.getCursorScreenPoint())
-    const { x, y, width, height } = display.workArea
-    window.setBounds({ x: Math.round(x + (width - WIDTH) / 2), y: Math.round(y + height / 4), width: WIDTH, height: HEIGHT })
+// Under the menu bar icon it was opened from, or on the display the pointer is on.
+function place(window: BrowserWindow, anchor?: Rectangle): void {
+    const size = { width: WIDTH, height: HEIGHT }
+    if (anchor) return window.setBounds(boundsUnder(anchor, screen.getDisplayMatching(anchor).workArea, size))
+    window.setBounds(centeredBounds(screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).workArea, size))
 }
 
-function showQuickAsk(origin: string): BrowserWindow {
+function showQuickAsk(origin: string, anchor?: Rectangle): BrowserWindow {
     const fresh = !quickWindow || quickWindow.isDestroyed()
     if (fresh) quickWindow = createQuickWindow(origin)
     const window = quickWindow as BrowserWindow
-    place(window)
+    place(window, anchor)
     const reveal = () => {
         shownAt = Date.now()
         window.show()
@@ -97,6 +105,21 @@ export function toggleQuickAsk(): void {
     if (!origin) return
     if (quickWindow && quickWindow.isVisible()) return hideQuickAsk()
     showQuickAsk(origin)
+}
+
+export function quickAskPressed(): void {
+    openWhenPressed = Boolean(quickWindow?.isVisible()) || Date.now() - hiddenByBlurAt <= REOPEN_GUARD_MS
+}
+
+// The menu bar icon on a Mac: false without a server to ask, where the icon opens its menu instead.
+export function toggleQuickAskUnder(anchor: Rectangle): boolean {
+    const origin = currentServer()
+    if (!origin) return false
+    const wasOpen = openWhenPressed
+    openWhenPressed = false
+    if (quickWindow && quickWindow.isVisible()) hideQuickAsk()
+    else if (!wasOpen) showQuickAsk(origin, anchor)
+    return true
 }
 
 // Unlike the text shortcut, pressing it on an open window does not put it away: the page sends
@@ -117,9 +140,11 @@ export function takePendingQuickAsk(): QuickAskShortcutKind | null {
     return pending ? 'voice' : null
 }
 
+// Hiding the window blurs it: that blur is not a click away, and must not hold back the next click.
 export function hideQuickAsk(): void {
     held = false
     quickWindow?.hide()
+    hiddenByBlurAt = 0
 }
 
 export function holdQuickAsk(busy: boolean): void {
