@@ -11,8 +11,11 @@ type Size = { width: number; height: number }
 /** The button a screen was opened from, measured in the panel's body: the screen grows out of it and folds back into it. */
 export type CardOrigin = { tab: CardDestination; shape: CardDestinationShape; top: number; left: number; width: number; height: number; panel: Size }
 
-export function measureCardOrigin(tab: CardDestination, shape: CardDestinationShape, element: HTMLElement): CardOrigin {
-    const body = element.closest('[data-side-panel-body]')!
+// A card in a column beside the body is measured against it all the same; one in a sheet of its own,
+// outside the panel, has nothing to grow out of: null, and the screen takes the chat's place at once.
+export function measureCardOrigin(tab: CardDestination, shape: CardDestinationShape, element: HTMLElement): CardOrigin | null {
+    const body = element.closest('[data-side-panel-body]') ?? element.closest('[data-side-panel]')?.querySelector('[data-side-panel-body]')
+    if (!body) return null
     const panel = body.getBoundingClientRect()
     const rect = element.getBoundingClientRect()
     return { tab, shape, top: rect.top - panel.top, left: rect.left - panel.left, width: rect.width, height: rect.height, panel: { width: body.clientWidth, height: body.clientHeight } }

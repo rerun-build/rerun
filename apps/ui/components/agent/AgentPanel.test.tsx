@@ -18,14 +18,14 @@ type BoardState = {
     agentDataFocus: null
 }
 
-const mocks = vi.hoisted(() => ({ board: null as unknown as BoardState, chatsAttention: null as number | null }))
+const mocks = vi.hoisted(() => ({ board: null as unknown as BoardState, chatsAttention: null as number | null, screen: 'phone' as 'phone' | 'wide' }))
 
 vi.mock('@/stores/board.store', () => ({
     useBoardStore: Object.assign((select: (state: BoardState) => unknown) => select(mocks.board), { getState: () => mocks.board }),
 }))
 vi.mock('@/stores/desktop.store', () => ({ useDesktopStore: (select: (state: { openDesktop: () => void }) => unknown) => select({ openDesktop: vi.fn() }) }))
 vi.mock('@/components/layout/SidePanel', () => ({
-    SidePanel: ({ children }: { children: React.ReactNode }) => createElement('div', { 'data-side-panel-body': true }, children),
+    SidePanel: ({ children, aside }: { children: React.ReactNode; aside?: React.ReactNode }) => createElement('div', { 'data-side-panel': true }, createElement('div', { 'data-side-panel-body': true }, children), aside),
 }))
 vi.mock('@/components/agent/AgentPanelChat', () => ({
     AgentPanelChat: ({ agentId, headerStart, headerEnd, chatsAttention }: { agentId: string; headerStart: React.ReactNode; headerEnd: React.ReactNode; chatsAttention: number }) => {
@@ -37,6 +37,8 @@ vi.mock('@/components/workspace-view/DetailsToggle', () => ({
     CardToggle: ({ label, onToggle }: { label: string; onToggle: () => void }) => createElement('button', { type: 'button', 'aria-label': label, onClick: onToggle }),
 }))
 vi.mock('@rerun/ui/inbox', () => ({ CoworkerFace: () => null }))
+vi.mock('@/components/workspace-view/useDetailsOpen', () => ({ useDetailsBesideChat: () => mocks.screen === 'wide' }))
+vi.mock('@rerun/ui/primitives/use-is-mobile', () => ({ useIsMobile: () => mocks.screen === 'phone' }))
 vi.mock('@/components/agent/sheet/AgentCard', () => ({
     AgentCard: ({ onOpen }: { onOpen: (tab: string, from: HTMLElement, shape: string) => void }) =>
         createElement('div', { 'data-card': true }, createElement('button', { type: 'button', onClick: (event: React.MouseEvent<HTMLButtonElement>) => onOpen('services', event.currentTarget, 'tile') }, 'Apps')),
@@ -92,6 +94,7 @@ const underneath = () => ({
 })
 
 beforeEach(() => {
+    mocks.screen = 'phone'
     mocks.board = {
         agents: [{ id: 'a1', name: 'Managing Editor', disabledAt: null }],
         selectedAgentId: 'a1',
@@ -186,5 +189,22 @@ describe('AgentPanel, the conversations button', () => {
         ]
         await mount()
         expect(mocks.chatsAttention).toBe(0)
+    })
+})
+
+describe('AgentPanel on a wide screen', () => {
+    it('opens the card in a column beside the chat, which stays readable, and grows a screen out of it over the chat', async () => {
+        mocks.screen = 'wide'
+        await mount()
+        await click('Coworker card')
+
+        const card = find('[data-card]')
+        expect(card.closest('[data-side-panel-body]')).toBeNull()
+        expect(card.closest('aside')).not.toBeNull()
+        expect(underneath().scrim).toBeNull()
+
+        await click('Apps')
+        expect(painted(find('[data-screen]'))).toBe(true)
+        expect(find('[data-screen]').closest('[data-side-panel-body]')).not.toBeNull()
     })
 })

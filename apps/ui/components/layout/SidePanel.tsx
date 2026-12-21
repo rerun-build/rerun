@@ -18,6 +18,9 @@ import { type ComponentProps, type CSSProperties, type ReactNode, useEffect, use
  * closing (see `useSheetResize`), the board stays alive above the medium detent. The rail does not
  * exist there: `mobileBar` anchors at the very top, under the handle, and `mobileHeader` replaces
  * `header` right below. Without a header, only the handle pulls the sheet.
+ * `aside` is a column of the same window beside the content: the panel grows by its width as it widens
+ * in, the content keeping its own while the board has room and narrowing to its minimum when it has not, so
+ * the panel never runs past the board's edge. Its grip waits while `asideOpen`, the width it sets being the content's.
  */
 export function SidePanel({
     isOpen,
@@ -26,6 +29,8 @@ export function SidePanel({
     mobileHeader,
     mobileBar,
     rail,
+    aside,
+    asideOpen = false,
     children,
 }: {
     isOpen: boolean
@@ -34,6 +39,8 @@ export function SidePanel({
     mobileHeader?: ReactNode
     mobileBar?: ReactNode
     rail?: ReactNode
+    aside?: ReactNode
+    asideOpen?: boolean
     children: ReactNode
 }) {
     const panelRef = useRef<HTMLDivElement>(null)
@@ -49,6 +56,8 @@ export function SidePanel({
 
     const isSheet = useIsMobile(FOREMAN_COLUMN_QUERY)
     const coversTheScreen = isOpen && isSheet && detent === 'large' && !dragging
+    const width = 'md:w-(--side-panel-width) md:min-w-[480px] md:max-w-[min(800px,60vw)]'
+    const hasAside = aside !== undefined
     useEffect(() => {
         if (!coversTheScreen) return
         let release: (() => void) | undefined
@@ -65,7 +74,8 @@ export function SidePanel({
             ref={panelRef}
             data-side-panel
             className={cn(
-                'absolute inset-0 z-50 flex w-full flex-col transition-transform duration-300 ease-in-out md:top-2 md:end-2 md:bottom-2 md:start-auto md:w-(--side-panel-width) md:min-w-[480px] md:max-w-[min(800px,60vw)]',
+                'absolute inset-0 z-50 flex w-full flex-col transition-transform duration-300 ease-in-out md:top-2 md:end-2 md:bottom-2 md:start-auto',
+                hasAside ? 'md:w-auto md:max-w-[calc(100%-1rem)]' : width,
                 'md:rounded-xl md:border md:border-border md:bg-background md:shadow-[0_8px_24px_-10px_rgb(0_0_0/0.28)]',
                 'max-md:top-auto max-md:h-[var(--side-sheet-drag-h,var(--side-sheet-detent-h,calc(96dvh-env(safe-area-inset-top))))] max-md:max-h-[calc(96dvh-env(safe-area-inset-top))] max-md:overflow-hidden max-md:rounded-t-2xl max-md:border-t max-md:border-border max-md:bg-background max-md:pb-[var(--consent-inset)] max-md:shadow-2xl',
                 'max-md:transition-[translate,height] max-md:duration-500 max-md:ease-[cubic-bezier(0.32,0.72,0,1)] max-md:data-[sheet-dragging]:max-h-none max-md:data-[sheet-dragging]:transition-none',
@@ -73,7 +83,7 @@ export function SidePanel({
             )}
             style={{ '--side-panel-width': `${SIDE_PANEL_DEFAULT_WIDTH}px` } as CSSProperties}
         >
-            {isOpen && <SidePanelResizeHandle panelRef={panelRef} />}
+            {isOpen && !asideOpen && <SidePanelResizeHandle panelRef={panelRef} />}
             <button
                 type="button"
                 data-sheet-grabber
@@ -86,7 +96,7 @@ export function SidePanel({
             </button>
             {/* clip-path, not overflow alone: the scrim's backdrop-filter bleeds square past rounded corners. */}
             <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-[inherit] md:flex-row md:[clip-path:inset(0_round_13px)]">
-                <div className="flex min-h-0 min-w-0 max-w-full flex-1 flex-col bg-background">
+                <div className={cn('flex min-h-0 min-w-0 max-w-full flex-1 flex-col bg-background', hasAside && cn(width, 'md:flex-initial'))}>
                     <div onPointerDown={onPointerDown} className="max-md:touch-none">
                         {mobileBar && <div className="pb-1 pt-5 md:hidden">{mobileBar}</div>}
                         <div className="max-md:hidden">{header}</div>
@@ -96,6 +106,7 @@ export function SidePanel({
                 </div>
 
                 {rail && <div className="hidden flex-col items-center gap-1 border-s border-border bg-background px-1.5 py-4 md:flex">{rail}</div>}
+                {aside}
             </div>
         </div>
     )
