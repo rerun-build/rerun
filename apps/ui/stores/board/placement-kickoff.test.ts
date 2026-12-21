@@ -1,16 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-const actions = vi.hoisted(() => ({ startKickoffAction: vi.fn() }))
+const actions = vi.hoisted(() => ({ startKickoffAction: vi.fn(), createAgentWithSetupAction: vi.fn(), claimSpaceAction: vi.fn(), track: vi.fn() }))
 
 vi.mock('@/app/api/_actions/chat.actions', () => ({ startKickoffAction: actions.startKickoffAction }))
 vi.mock('@/app/api/_actions/agent.actions', () => ({ deleteAgentAction: vi.fn(), duplicateAgentAction: vi.fn(), moveAgentAction: vi.fn(), renameAgentAction: vi.fn() }))
-vi.mock('@/app/api/_actions/services.actions', () => ({ createAgentWithSetupAction: vi.fn() }))
+vi.mock('@/app/api/_actions/services.actions', () => ({ createAgentWithSetupAction: actions.createAgentWithSetupAction }))
 vi.mock('@/app/api/_actions/session.actions', () => ({ fetchSessionActiveRun: vi.fn() }))
-vi.mock('@/app/api/_actions/space.actions', () => ({ claimSpaceAction: vi.fn(), deleteSpaceAction: vi.fn(), renameSpaceAction: vi.fn() }))
+vi.mock('@/app/api/_actions/space.actions', () => ({ claimSpaceAction: actions.claimSpaceAction, deleteSpaceAction: vi.fn(), renameSpaceAction: vi.fn() }))
 vi.mock('@/app/api/_actions/agent-share.actions', () => ({ installSharedAgentAction: vi.fn() }))
 vi.mock('@/app/api/_actions/template.actions', () => ({ installTemplateAction: vi.fn() }))
 vi.mock('@/lib/confetti', () => ({ fireRerunConfetti: vi.fn() }))
-vi.mock('@rerun/analytics/client', () => ({ track: vi.fn() }))
+vi.mock('@rerun/analytics/client', () => ({ track: actions.track }))
 vi.mock('@/supabase/client', async () => {
     const { fakeSupabase } = await import('@/test/supabase-fake')
     const fake = fakeSupabase()
@@ -123,5 +123,39 @@ describe('kickoff of a coworker created right after another one', () => {
         const selected = await replay
         expect(selected).toEqual({ agentId: 'tracker', sessionId: 'tracker-session' })
         expect(useBoardStore.getState().pendingOpenSession).toEqual({ agentId: 'tracker', sessionId: 'tracker-session', runId: 'tracker-run' })
+    })
+
+    describe('a blank coworker created in a workspace without a Box yet', () => {
+        function createBlank(active: boolean) {
+            actions.claimSpaceAction.mockResolvedValue({ ok: true, spaceId: 'box-1' })
+            actions.createAgentWithSetupAction.mockResolvedValue({ ok: true, agentId: 'eve', active, agents: [], checklist: [] })
+            useBoardStore.setState({ creationFrame: { boxesOnly: 1 }, spaces: [] })
+            useBoardStore.getState().requestCreation({ kind: 'scratch', draft: { name: 'Eve', serviceSlugs: [] } }, { userId: 'user-1', role: 'admin', boxScope: null })
+        }
+
+        const runEvents = () => actions.track.mock.calls.filter(([event]) => String(event).startsWith('agent_run'))
+
+        it('speaks first when the plan has a slot for it', async () => {
+            actions.startKickoffAction.mockResolvedValue({ ok: true, sessionId: 'eve-session', runId: 'eve-run' })
+            createBlank(true)
+            await flush()
+            await flush()
+
+            expect(actions.startKickoffAction.mock.calls).toEqual([['eve', { introName: 'Eve' }]])
+            expect(useBoardStore.getState().selectedAgentId).toBe('eve')
+        })
+
+        // RER-1536: switched off at birth for want of a slot, it could not run a first message, and the hub
+        // refused it as a coworker gone.
+        it('is sent no first message when the plan has no slot for it', async () => {
+            createBlank(false)
+            await flush()
+            await flush()
+
+            expect(actions.startKickoffAction).not.toHaveBeenCalled()
+            expect(runEvents()).toEqual([])
+            expect(storage.get('rerun:pending-kickoffs')).toBeUndefined()
+            expect(useBoardStore.getState().selectedAgentId).toBe('eve')
+        })
     })
 })

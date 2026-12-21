@@ -155,11 +155,15 @@ async function createFromSource(store: Creator, source: PlacementSource, space: 
                 toast.error(translated('builder.boardToasts.addFailed'), { description: refusalText(res) })
                 return
             }
-            // The plan caps active coworkers, not created ones: this one is complete but will not run
-            // until a slot frees up.
-            if (!res.active) toast.warning(translated('builder.boardToasts.createdInactive', { name: draft.name }), { description: translated('builder.boardToasts.createdInactiveHint') })
             landCreated(store, res.agents)
-            store.finalizeAgentCreation(res.agentId, draft.description, draft.kickoff, draft.name)
+            if (res.active) {
+                store.finalizeAgentCreation(res.agentId, draft.description, draft.kickoff, draft.name)
+                return
+            }
+            // The plan caps active coworkers, not created ones: this one is complete but will not run
+            // until a slot frees up, so it is sent no first message the hub would refuse (RER-1536).
+            toast.warning(translated('builder.boardToasts.createdInactive', { name: draft.name }), { description: translated('builder.boardToasts.createdInactiveHint') })
+            store.finalizeAgentCreation(res.agentId)
             return
         }
 
