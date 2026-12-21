@@ -1389,6 +1389,11 @@
         "pastDue": "Betaling geweigerd",
         "manage": "Beheer het op je telefoon."
     },
+    "referralPreview": {
+        "title": "Een vriend nodigt je uit voor {brand}",
+        "titleNamed": "{name} nodigt je uit voor {brand}",
+        "description": "AI-coworkers die voor je werken. Neem via deze link een abonnement en jullie krijgen allebei een gratis maand {brand}."
+    },
     "invite": {
         "title": "Vriend neemt abonnement, jullie krijgen elk een maand",
         "rule": "Als een vriend zijn eerste maand betaalt met jouw link, gaat er een maand af van zijn volgende factuur en van de jouwe. Nodig meerdere vrienden uit: je gratis maanden tellen op.",

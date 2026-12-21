@@ -81,7 +81,8 @@
         "startTrial": "Gratis proefperiode starten"
     },
     "intro": {
-        "connect": "{provider} koppelen"
+        "connect": "{provider} koppelen",
+        "yourAccounts": "{count, plural, one {Je account} other {Je # accounts}}"
     },
     "presentation": {
         "pitch": {

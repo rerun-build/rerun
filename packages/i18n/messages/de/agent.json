@@ -955,7 +955,11 @@
         "retry": "Erneut versuchen",
         "publishTitle": "Seite von {name} öffentlich machen?",
         "publishBody": "Jeder mit dem Link sieht die Karten: Name, Gesicht und Zahlen. Nie die Unterhaltungen.",
-        "publish": "Öffentlich machen"
+        "publish": "Öffentlich machen",
+        "stopSharing": "Nicht mehr teilen",
+        "stopTitle": "Seite von {name} nicht mehr teilen?",
+        "stopBody": "Der Link funktioniert sofort nicht mehr: Wer ihn aus einem Post oder einer Nachricht öffnet, findet nichts. Erneutes Teilen erstellt einen neuen Link.",
+        "stopped": "Die Seite ist wieder privat"
     },
     "sharedLinksSection": {
         "revokeFailed": "Dieser Link konnte nicht widerrufen werden",

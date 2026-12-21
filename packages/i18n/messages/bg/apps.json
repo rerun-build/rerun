@@ -81,7 +81,8 @@
         "startTrial": "Безплатен пробен период"
     },
     "intro": {
-        "connect": "Свързване на {provider}"
+        "connect": "Свързване на {provider}",
+        "yourAccounts": "{count, plural, one {Твоят акаунт} other {Твоите # акаунта}}"
     },
     "presentation": {
         "pitch": {

@@ -1389,6 +1389,11 @@
         "pastDue": "Pago rechazado",
         "manage": "Gestiónalo desde tu teléfono."
     },
+    "referralPreview": {
+        "title": "Un amigo te invita a {brand}",
+        "titleNamed": "{name} te invita a {brand}",
+        "description": "Coworkers de IA que trabajan para ti. Suscríbete con este enlace y cada uno recibe un mes gratis de {brand}."
+    },
     "invite": {
         "title": "Un amigo se suscribe, cada uno gana un mes",
         "rule": "Cuando un amigo paga su primer mes con tu enlace, se descuenta un mes de su próxima factura y de la tuya. Invita a varios amigos: tus meses gratis se acumulan.",

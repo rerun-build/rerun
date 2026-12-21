@@ -1389,6 +1389,11 @@
         "pastDue": "Thanh toán bị từ chối",
         "manage": "Quản lý trên điện thoại của bạn."
     },
+    "referralPreview": {
+        "title": "Một người bạn mời bạn dùng {brand}",
+        "titleNamed": "{name} mời bạn dùng {brand}",
+        "description": "Các coworker AI làm việc cho bạn. Đăng ký qua liên kết này và mỗi người được tặng một tháng {brand} miễn phí."
+    },
     "invite": {
         "title": "Bạn bè đăng ký, cả hai được tặng một tháng",
         "rule": "Khi bạn bè thanh toán tháng đầu qua liên kết của bạn, một tháng sẽ được trừ vào hóa đơn kế tiếp của họ và của bạn. Mời nhiều bạn: số tháng miễn phí sẽ cộng dồn.",

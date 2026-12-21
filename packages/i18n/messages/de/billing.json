@@ -1389,6 +1389,11 @@
         "pastDue": "Zahlung abgelehnt",
         "manage": "Verwalte es auf deinem Handy."
     },
+    "referralPreview": {
+        "title": "Ein Freund lädt dich zu {brand} ein",
+        "titleNamed": "{name} lädt dich zu {brand} ein",
+        "description": "KI-Coworker, die für dich arbeiten. Abonniere über diesen Link und ihr bekommt beide einen Gratismonat {brand}."
+    },
     "invite": {
         "title": "Ein Freund abonniert, ihr bekommt je einen Monat",
         "rule": "Wenn ein Freund seinen ersten Monat über deinen Link bezahlt, wird ein Monat von seiner und von deiner nächsten Rechnung abgezogen. Lade mehrere Freunde ein: Deine Gratismonate summieren sich.",

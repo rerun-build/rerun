@@ -1389,6 +1389,11 @@
         "pastDue": "Paiement refusé",
         "manage": "Gérez-le sur votre téléphone."
     },
+    "referralPreview": {
+        "title": "Un ami vous invite sur {brand}",
+        "titleNamed": "{name} vous invite sur {brand}",
+        "description": "Des coworkers IA qui travaillent pour vous. Abonnez-vous avec ce lien et vous gagnez chacun un mois offert de {brand}."
+    },
     "invite": {
         "title": "Un ami s'abonne, vous gagnez un mois chacun",
         "rule": "Quand un ami paie son premier mois avec votre lien, un mois est retiré de sa prochaine facture et de la vôtre. Invitez plusieurs amis : vos mois offerts s'additionnent.",

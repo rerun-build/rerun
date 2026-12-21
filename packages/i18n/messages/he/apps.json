@@ -81,7 +81,8 @@
         "startTrial": "להתחיל תקופת ניסיון"
     },
     "intro": {
-        "connect": "לחבר את {provider}"
+        "connect": "לחבר את {provider}",
+        "yourAccounts": "{count, plural, one {החשבון שלך} two {שני החשבונות שלך} other {# החשבונות שלך}}"
     },
     "presentation": {
         "pitch": {

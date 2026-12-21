@@ -955,7 +955,11 @@
         "retry": "重試",
         "publishTitle": "公開 {name} 的頁面？",
         "publishBody": "任何拿到連結的人都能看到它的卡片：名字、頭像和數據。絕不包含對話。",
-        "publish": "設為公開"
+        "publish": "設為公開",
+        "stopSharing": "停止分享",
+        "stopTitle": "要停止分享 {name} 的頁面嗎？",
+        "stopBody": "連結會立即失效：從貼文或訊息開啟的人將看不到任何內容。重新分享會產生新的連結。",
+        "stopped": "頁面已恢復為私人"
     },
     "sharedLinksSection": {
         "revokeFailed": "無法撤銷此連結",

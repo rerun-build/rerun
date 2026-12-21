@@ -955,7 +955,11 @@
         "retry": "Thử lại",
         "publishTitle": "Công khai trang của {name}?",
         "publishBody": "Ai có liên kết đều xem được các thẻ: tên, gương mặt và số liệu. Không bao giờ có cuộc trò chuyện.",
-        "publish": "Công khai"
+        "publish": "Công khai",
+        "stopSharing": "Ngừng chia sẻ",
+        "stopTitle": "Ngừng chia sẻ trang của {name}?",
+        "stopBody": "Liên kết ngừng hoạt động ngay: ai mở nó từ một bài đăng hay tin nhắn sẽ không thấy gì. Chia sẻ lại sẽ tạo liên kết mới.",
+        "stopped": "Trang đã trở lại riêng tư"
     },
     "sharedLinksSection": {
         "revokeFailed": "Không thể thu hồi liên kết này",

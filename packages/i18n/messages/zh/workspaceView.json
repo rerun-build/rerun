@@ -17,6 +17,11 @@
     },
     "tile": {
         "more": "{name} 的更多操作",
+        "mute": "将 {name} 设为免打扰",
+        "muted": "{name} 已设为免打扰。",
+        "unfollow": "不再关注其计划任务",
+        "unfollowed": "您不再关注 {name} 的计划任务。",
+        "undo": "撤销",
         "newConversation": "新对话",
         "card": "同事卡片",
         "pin": "置顶",

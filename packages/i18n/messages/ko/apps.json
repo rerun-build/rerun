@@ -81,7 +81,8 @@
         "startTrial": "무료 체험 시작"
     },
     "intro": {
-        "connect": "{provider} 연결"
+        "connect": "{provider} 연결",
+        "yourAccounts": "{count, plural, other {내 계정 #개}}"
     },
     "presentation": {
         "pitch": {

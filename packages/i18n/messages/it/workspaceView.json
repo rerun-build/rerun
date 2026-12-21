@@ -17,6 +17,11 @@
     },
     "tile": {
         "more": "Altro per {name}",
+        "mute": "Silenzia {name}",
+        "muted": "{name} è silenziato.",
+        "unfollow": "Non seguire più le sue attività pianificate",
+        "unfollowed": "Non segui più le attività pianificate di {name}.",
+        "undo": "Annulla",
         "newConversation": "Nuova conversazione",
         "card": "Scheda del coworker",
         "pin": "Fissa in alto",

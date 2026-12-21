@@ -955,7 +955,11 @@
         "retry": "Opnieuw proberen",
         "publishTitle": "De pagina van {name} openbaar maken?",
         "publishBody": "Iedereen met de link ziet de kaarten: naam, gezicht en cijfers. Nooit de gesprekken.",
-        "publish": "Openbaar maken"
+        "publish": "Openbaar maken",
+        "stopSharing": "Niet meer delen",
+        "stopTitle": "Pagina van {name} niet meer delen?",
+        "stopBody": "De link werkt meteen niet meer: wie hem opent, vanuit een post of een bericht, vindt niets. Opnieuw delen maakt een nieuwe link.",
+        "stopped": "De pagina is weer privé"
     },
     "sharedLinksSection": {
         "revokeFailed": "Kon deze link niet intrekken",

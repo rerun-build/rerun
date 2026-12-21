@@ -81,7 +81,8 @@
         "startTrial": "Inizia la prova gratuita"
     },
     "intro": {
-        "connect": "Collega {provider}"
+        "connect": "Collega {provider}",
+        "yourAccounts": "{count, plural, one {Il tuo account} other {I tuoi # account}}"
     },
     "presentation": {
         "pitch": {

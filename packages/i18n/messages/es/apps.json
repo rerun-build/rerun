@@ -81,7 +81,8 @@
         "startTrial": "Empezar la prueba gratuita"
     },
     "intro": {
-        "connect": "Conectar {provider}"
+        "connect": "Conectar {provider}",
+        "yourAccounts": "{count, plural, one {Tu cuenta} other {Tus # cuentas}}"
     },
     "presentation": {
         "pitch": {

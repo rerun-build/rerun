@@ -81,7 +81,8 @@
         "startTrial": "Почати пробний період"
     },
     "intro": {
-        "connect": "Підключити {provider}"
+        "connect": "Підключити {provider}",
+        "yourAccounts": "{count, plural, one {# ваш акаунт} few {# ваші акаунти} many {# ваших акаунтів} other {# вашого акаунта}}"
     },
     "presentation": {
         "pitch": {

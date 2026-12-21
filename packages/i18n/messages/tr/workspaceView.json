@@ -17,6 +17,11 @@
     },
     "tile": {
         "more": "Diğer: {name}",
+        "mute": "{name} sessize al",
+        "muted": "{name} sessize alındı.",
+        "unfollow": "Zamanlanmış görevlerini takip etmeyi bırak",
+        "unfollowed": "Artık {name} zamanlanmış görevlerini takip etmiyorsunuz.",
+        "undo": "Geri al",
         "newConversation": "Yeni konuşma",
         "card": "Coworker kartı",
         "pin": "Başa sabitle",

@@ -81,7 +81,8 @@
         "startTrial": "بدء الفترة التجريبية المجانية"
     },
     "intro": {
-        "connect": "ربط {provider}"
+        "connect": "ربط {provider}",
+        "yourAccounts": "{count, plural, zero {حساباتك} one {حسابك} two {حساباك} few {حساباتك الـ #} many {حساباتك الـ #} other {حساباتك الـ #}}"
     },
     "presentation": {
         "pitch": {

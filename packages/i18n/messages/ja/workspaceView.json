@@ -17,6 +17,11 @@
     },
     "tile": {
         "more": "{name}のその他の操作",
+        "mute": "{name}をミュート",
+        "muted": "{name}をミュートしました。",
+        "unfollow": "予定タスクのフォローをやめる",
+        "unfollowed": "{name}の予定タスクのフォローをやめました。",
+        "undo": "元に戻す",
         "newConversation": "新しい会話",
         "card": "コワーカーのカード",
         "pin": "上部に固定",

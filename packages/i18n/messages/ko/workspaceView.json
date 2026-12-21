@@ -17,6 +17,11 @@
     },
     "tile": {
         "more": "{name} 더 보기",
+        "mute": "{name} 알림 끄기",
+        "muted": "{name} 알림을 껐어요.",
+        "unfollow": "예약된 작업 팔로우 중지",
+        "unfollowed": "이제 {name}의 예약된 작업을 팔로우하지 않아요.",
+        "undo": "실행 취소",
         "newConversation": "새 대화",
         "card": "동료 카드",
         "pin": "맨 위에 고정",

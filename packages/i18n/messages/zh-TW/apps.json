@@ -81,7 +81,8 @@
         "startTrial": "開始免費試用"
     },
     "intro": {
-        "connect": "連結 {provider}"
+        "connect": "連結 {provider}",
+        "yourAccounts": "{count, plural, other {你的 # 個帳號}}"
     },
     "presentation": {
         "pitch": {

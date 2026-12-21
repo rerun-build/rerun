@@ -17,6 +17,11 @@
     },
     "tile": {
         "more": "{name} 的更多選項",
+        "mute": "將 {name} 設為靜音",
+        "muted": "已將 {name} 設為靜音。",
+        "unfollow": "不再追蹤它的排程任務",
+        "unfollowed": "你不再追蹤 {name} 的排程任務。",
+        "undo": "復原",
         "newConversation": "新對話",
         "card": "同事卡片",
         "pin": "置頂",

@@ -81,7 +81,8 @@
         "startTrial": "無料トライアルを開始"
     },
     "intro": {
-        "connect": "{provider}を接続"
+        "connect": "{provider}を接続",
+        "yourAccounts": "{count, plural, other {アカウント（#件）}}"
     },
     "presentation": {
         "pitch": {

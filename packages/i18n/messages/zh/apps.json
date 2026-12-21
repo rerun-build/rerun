@@ -81,7 +81,8 @@
         "startTrial": "开始免费试用"
     },
     "intro": {
-        "connect": "连接 {provider}"
+        "connect": "连接 {provider}",
+        "yourAccounts": "{count, plural, other {您的 # 个账户}}"
     },
     "presentation": {
         "pitch": {

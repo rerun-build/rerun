@@ -469,7 +469,7 @@
         "heading": "Offrez un mois de {brand} à un ami",
         "headingNamed": "{firstName}, offrez un mois de {brand} à un ami",
         "body": "Quelqu'un de votre entourage pourrait aussi avoir besoin de coworkers ? Envoyez-lui votre lien.",
-        "button": "Voir vos parrainages",
+        "button": "Inviter un ami",
         "footnote": "Seul un nouveau compte peut utiliser votre lien. Les mois sont déduits de vos prochaines factures."
     },
     "usageReview": {

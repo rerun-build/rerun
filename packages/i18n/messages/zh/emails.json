@@ -469,7 +469,7 @@
         "heading": "送朋友一个月 {brand}",
         "headingNamed": "{firstName}，送朋友一个月 {brand}",
         "body": "您认识的人也需要同事吗？把您的链接发给他们。",
-        "button": "查看您的推荐",
+        "button": "邀请朋友",
         "footnote": "只有新账户才能使用您的链接。赠送的月数会从您之后的账单中抵扣。"
     },
     "usageReview": {

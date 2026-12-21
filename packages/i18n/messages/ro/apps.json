@@ -81,7 +81,8 @@
         "startTrial": "Începeți perioada de probă"
     },
     "intro": {
-        "connect": "Conectați {provider}"
+        "connect": "Conectați {provider}",
+        "yourAccounts": "{count, plural, one {Contul dumneavoastră} few {Cele # conturi ale dumneavoastră} other {Cele # de conturi ale dumneavoastră}}"
     },
     "presentation": {
         "pitch": {

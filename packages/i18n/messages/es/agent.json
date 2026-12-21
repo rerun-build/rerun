@@ -955,7 +955,11 @@
         "retry": "Reintentar",
         "publishTitle": "¿Hacer pública la página de {name}?",
         "publishBody": "Cualquiera con el enlace ve sus tarjetas: su nombre, su cara y sus cifras. Nunca sus conversaciones.",
-        "publish": "Hacerla pública"
+        "publish": "Hacerla pública",
+        "stopSharing": "Dejar de compartir",
+        "stopTitle": "¿Retirar la página de {name}?",
+        "stopBody": "Su enlace deja de funcionar al instante: quien lo abra, desde una publicación o un mensaje, no encontrará nada. Compartirla de nuevo crea un enlace nuevo.",
+        "stopped": "Su página vuelve a ser privada"
     },
     "sharedLinksSection": {
         "revokeFailed": "No se pudo revocar este enlace",

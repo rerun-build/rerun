@@ -955,7 +955,11 @@
         "retry": "Tentar de novo",
         "publishTitle": "Tornar pública a página de {name}?",
         "publishBody": "Qualquer pessoa com o link vê os cartões: nome, rosto e números. Nunca as conversas.",
-        "publish": "Tornar pública"
+        "publish": "Tornar pública",
+        "stopSharing": "Parar de compartilhar",
+        "stopTitle": "Tirar do ar a página de {name}?",
+        "stopBody": "O link para de funcionar na hora: quem abrir, de um post ou de uma mensagem, não encontra nada. Compartilhar de novo cria um novo link.",
+        "stopped": "A página voltou a ser privada"
     },
     "sharedLinksSection": {
         "revokeFailed": "Não foi possível revogar este link",

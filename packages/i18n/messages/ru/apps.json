@@ -81,7 +81,8 @@
         "startTrial": "Начать бесплатный период"
     },
     "intro": {
-        "connect": "Подключить {provider}"
+        "connect": "Подключить {provider}",
+        "yourAccounts": "{count, plural, one {# ваш аккаунт} few {# ваших аккаунта} many {# ваших аккаунтов} other {# ваших аккаунта}}"
     },
     "presentation": {
         "pitch": {

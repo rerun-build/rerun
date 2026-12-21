@@ -955,7 +955,11 @@
         "retry": "다시 시도",
         "publishTitle": "{name} 페이지를 공개할까요?",
         "publishBody": "링크가 있는 누구나 카드를 볼 수 있어요: 이름, 얼굴, 숫자. 대화는 절대 보이지 않아요.",
-        "publish": "공개하기"
+        "publish": "공개하기",
+        "stopSharing": "공유 중지",
+        "stopTitle": "{name}의 페이지 공유를 중지할까요?",
+        "stopBody": "링크가 바로 작동하지 않아요. 게시물이나 메시지에서 열어도 아무것도 보이지 않아요. 다시 공유하면 새 링크가 만들어져요.",
+        "stopped": "페이지가 다시 비공개가 됐어요"
     },
     "sharedLinksSection": {
         "revokeFailed": "이 링크를 취소할 수 없어요",

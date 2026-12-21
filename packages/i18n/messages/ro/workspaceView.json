@@ -17,6 +17,11 @@
     },
     "tile": {
         "more": "Mai multe pentru {name}",
+        "mute": "Amuțiți {name}",
+        "muted": "{name} este amuțit.",
+        "unfollow": "Nu mai urmăriți sarcinile programate",
+        "unfollowed": "Nu mai urmăriți sarcinile programate ale lui {name}.",
+        "undo": "Anulați",
         "newConversation": "Conversație nouă",
         "card": "Fișa coworkerului",
         "pin": "Fixați sus",

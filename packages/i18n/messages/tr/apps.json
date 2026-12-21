@@ -81,7 +81,8 @@
         "startTrial": "Ücretsiz denemeyi başlat"
     },
     "intro": {
-        "connect": "{provider} hesabını bağla"
+        "connect": "{provider} hesabını bağla",
+        "yourAccounts": "{count, plural, one {Hesabınız} other {# hesabınız}}"
     },
     "presentation": {
         "pitch": {

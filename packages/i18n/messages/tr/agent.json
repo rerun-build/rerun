@@ -955,7 +955,11 @@
         "retry": "Tekrar dene",
         "publishTitle": "{name} sayfası herkese açılsın mı?",
         "publishBody": "Bağlantıya sahip herkes kartlarını görür: adını, yüzünü ve rakamlarını. Konuşmalarını asla.",
-        "publish": "Herkese açık yap"
+        "publish": "Herkese açık yap",
+        "stopSharing": "Paylaşmayı durdur",
+        "stopTitle": "{name} sayfası paylaşılmasın mı?",
+        "stopBody": "Bağlantısı hemen çalışmayı bırakır: bir gönderiden ya da mesajdan açan kişi hiçbir şey bulamaz. Yeniden paylaşmak yeni bir bağlantı oluşturur.",
+        "stopped": "Sayfası yeniden gizli"
     },
     "sharedLinksSection": {
         "revokeFailed": "Bu bağlantı iptal edilemedi",

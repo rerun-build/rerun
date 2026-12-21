@@ -955,7 +955,11 @@
         "retry": "Încercați din nou",
         "publishTitle": "Faceți publică pagina lui {name}?",
         "publishBody": "Oricine are linkul vede cardurile: numele, chipul și cifrele. Niciodată conversațiile.",
-        "publish": "Faceți-o publică"
+        "publish": "Faceți-o publică",
+        "stopSharing": "Opriți partajarea",
+        "stopTitle": "Opriți partajarea paginii lui {name}?",
+        "stopBody": "Linkul nu mai funcționează imediat: cine îl deschide, dintr-o postare sau un mesaj, nu mai găsește nimic. O nouă partajare creează un link nou.",
+        "stopped": "Pagina este din nou privată"
     },
     "sharedLinksSection": {
         "revokeFailed": "Acest link nu a putut fi revocat",

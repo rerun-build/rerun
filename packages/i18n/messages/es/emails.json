@@ -469,7 +469,7 @@
         "heading": "Regala a un amigo un mes de {brand}",
         "headingNamed": "{firstName}, regala a un amigo un mes de {brand}",
         "body": "¿Conoces a alguien que también podría usar coworkers? Envíale tu enlace.",
-        "button": "Ver tus referidos",
+        "button": "Invitar a un amigo",
         "footnote": "Solo una cuenta nueva puede usar tu enlace. Los meses se descuentan de tus próximas facturas."
     },
     "usageReview": {

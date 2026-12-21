@@ -81,7 +81,8 @@
         "startTrial": "Dùng thử miễn phí"
     },
     "intro": {
-        "connect": "Kết nối {provider}"
+        "connect": "Kết nối {provider}",
+        "yourAccounts": "{count, plural, other {# tài khoản của bạn}}"
     },
     "presentation": {
         "pitch": {

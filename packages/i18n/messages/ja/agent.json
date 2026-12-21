@@ -955,7 +955,11 @@
         "retry": "再試行",
         "publishTitle": "{name}のページを公開しますか？",
         "publishBody": "リンクを知っている人は、名前、顔、数字のカードを見られます。会話は見られません。",
-        "publish": "公開する"
+        "publish": "公開する",
+        "stopSharing": "共有を停止",
+        "stopTitle": "{name}のページの共有を停止しますか？",
+        "stopBody": "リンクはすぐに使えなくなります。投稿やメッセージから開いても何も表示されません。もう一度共有すると新しいリンクになります。",
+        "stopped": "ページは非公開に戻りました"
     },
     "sharedLinksSection": {
         "revokeFailed": "このリンクを取り消せませんでした",

@@ -17,6 +17,11 @@
     },
     "tile": {
         "more": "Thêm cho {name}",
+        "mute": "Tắt tiếng {name}",
+        "muted": "Đã tắt thông báo của {name}.",
+        "unfollow": "Ngừng theo dõi tác vụ đã lên lịch",
+        "unfollowed": "Bạn không còn theo dõi tác vụ đã lên lịch của {name}.",
+        "undo": "Hoàn tác",
         "newConversation": "Cuộc trò chuyện mới",
         "card": "Thẻ coworker",
         "pin": "Ghim lên đầu",

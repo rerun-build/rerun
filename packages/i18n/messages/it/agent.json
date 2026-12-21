@@ -955,7 +955,11 @@
         "retry": "Riprova",
         "publishTitle": "Rendere pubblica la pagina di {name}?",
         "publishBody": "Chiunque abbia il link vede le sue card: il nome, il volto e i numeri. Mai le conversazioni.",
-        "publish": "Rendila pubblica"
+        "publish": "Rendila pubblica",
+        "stopSharing": "Smetti di condividere",
+        "stopTitle": "Ritirare la pagina di {name}?",
+        "stopBody": "Il link smette subito di funzionare: chi lo apre, da un post o da un messaggio, non trova più nulla. Condividerla di nuovo crea un nuovo link.",
+        "stopped": "La sua pagina è di nuovo privata"
     },
     "sharedLinksSection": {
         "revokeFailed": "Impossibile revocare questo link",

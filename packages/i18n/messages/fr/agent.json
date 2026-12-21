@@ -955,7 +955,11 @@
         "retry": "Réessayer",
         "publishTitle": "Rendre la page de {name} publique ?",
         "publishBody": "Toute personne disposant du lien voit ses cartes : son nom, son visage et ses chiffres. Jamais ses conversations.",
-        "publish": "Rendre publique"
+        "publish": "Rendre publique",
+        "stopSharing": "Ne plus partager",
+        "stopTitle": "Ne plus partager la page de {name} ?",
+        "stopBody": "Son lien cesse aussitôt de marcher : qui l'ouvre, depuis un post ou un message, ne trouve plus rien. La partager à nouveau crée un nouveau lien.",
+        "stopped": "Sa page est de nouveau privée"
     },
     "sharedLinksSection": {
         "revokeFailed": "Impossible de révoquer ce lien",

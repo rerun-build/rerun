@@ -1389,6 +1389,11 @@
         "pastDue": "付款遭拒",
         "manage": "請在您的手機上管理。"
     },
+    "referralPreview": {
+        "title": "一位朋友邀請你加入 {brand}",
+        "titleNamed": "{name} 邀請你加入 {brand}",
+        "description": "為你工作的 AI 同事。透過這個連結訂閱，你們各得一個月免費的 {brand}。"
+    },
     "invite": {
         "title": "好友訂閱，你們各得一個月",
         "rule": "好友透過您的連結支付首月費用後，您和好友的下一張帳單都會減免一個月。邀請多位好友，免費月數可累加。",

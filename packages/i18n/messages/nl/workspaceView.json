@@ -17,6 +17,11 @@
     },
     "tile": {
         "more": "Meer voor {name}",
+        "mute": "{name} dempen",
+        "muted": "{name} is gedempt.",
+        "unfollow": "Geplande taken niet meer volgen",
+        "unfollowed": "Je volgt de geplande taken van {name} niet meer.",
+        "undo": "Ongedaan maken",
         "newConversation": "Nieuw gesprek",
         "card": "Coworker-kaart",
         "pin": "Bovenaan vastzetten",
