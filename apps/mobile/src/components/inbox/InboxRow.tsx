@@ -10,7 +10,7 @@ import { minutesSince } from '@/components/home/board'
 import { AuthorAvatar } from '@/components/chat/AuthorAvatar'
 import { moodOfInbox, type InboxRowItem } from '@/components/inbox/inbox'
 import { AppText } from '@/components/ui/AppText'
-import { CoworkerAvatar } from '@/components/ui/CoworkerAvatar'
+import { CoworkerFace } from '@/components/ui/CoworkerFace'
 import { Icon } from '@/components/ui/Icon'
 import { showActionSheet } from '@/components/ui/system-dialogs'
 import * as Haptics from '@/lib/haptics'
@@ -84,7 +84,7 @@ export function InboxRow({ item, onOpen, onMarkRead, rule, onRule, onSettings }:
             >
                 <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.lg, paddingVertical: spacing.md, paddingHorizontal: spacing.xl }}>
                     <View style={mention ? { alignSelf: 'center' } : { paddingTop: 2 }}>
-                        {mention ? <AuthorAvatar author={{ id: mention.id, name: mention.authorName, photo: mention.authorAvatarUrl ?? undefined }} size={AVATAR} /> : <CoworkerAvatar coworker={{ id: item.agentId, kind: item.agentId === FOREMAN_AGENT_ID ? 'foreman' : 'coworker', status: moodOfInbox(item.status) }} size={AVATAR} facing="right" animated={false} />}
+                        {mention ? <AuthorAvatar author={{ id: mention.id, name: mention.authorName, photo: mention.authorAvatarUrl ?? undefined }} size={AVATAR} /> : <CoworkerFace coworker={{ id: item.agentId, kind: item.agentId === FOREMAN_AGENT_ID ? 'foreman' : 'coworker', status: moodOfInbox(item.status) }} size={AVATAR} animated={false} />}
                     </View>
                     <View style={{ flex: 1, gap: 2 }}>
                         <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm }}>

@@ -4,12 +4,11 @@ import { Pressable, ScrollView, useWindowDimensions, View, type NativeScrollEven
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
-import { AgentBuddy } from '@/components/buddy/AgentBuddy'
 import { ErrorCard, useErrorCardActions } from '@/components/chat/ErrorCard'
 import { usePaneInsets } from '@/components/layout/PaneSize'
 import { ForemanOrb } from '@/components/orb/ForemanOrb'
 import { AppText } from '@/components/ui/AppText'
-import { moodOf } from '@/components/ui/CoworkerAvatar'
+import { CoworkerFace } from '@/components/ui/CoworkerFace'
 import { GlassButton } from '@/components/ui/GlassButton'
 import { GlassSurface } from '@/components/ui/GlassSurface'
 import { Icon, type IconName } from '@/components/ui/Icon'
@@ -81,7 +80,7 @@ function Hero({ profile }: { profile: CoworkerProfile }) {
     const status = profile.switchedOff ? 'offline' : (profile.view?.agent.status ?? 'idle')
     const disc = (
         <GlassSurface glassEffectStyle="regular" style={{ width: DISC, height: DISC, borderRadius: DISC / 2, alignItems: 'center', justifyContent: 'center' }}>
-            {profile.isForeman ? <ForemanOrb size={BUDDY} state={status === 'working' ? 'thinking' : 'idle'} /> : <AgentBuddy agentId={profile.agentId} size={BUDDY} mood={moodOf(status)} />}
+            {profile.isForeman ? <ForemanOrb size={BUDDY} state={status === 'working' ? 'thinking' : 'idle'} /> : <CoworkerFace coworker={{ id: profile.agentId, kind: 'coworker', status }} size={BUDDY} />}
         </GlassSurface>
     )
     const editable = !profile.isForeman && !profile.lock.locked

@@ -158,7 +158,7 @@ export function AgentBuddy({ agentId, mood = 'idle', size, animated = true, faci
 
 // A drawing laid over the buddy's square: its view box, the points one of its units takes, and the
 // point of it that sits at the middle of the view.
-type LayerFrame = { viewBox: string; unit: number; centre: Point }
+export type LayerFrame = { viewBox: string; unit: number; centre: Point }
 
 function Layer({ viewBox, children }: { viewBox: string; children: ReactNode }) {
     return (
@@ -173,7 +173,7 @@ type BuddyLidsProps = LayerFrame & { drawn: Matrix; eyeLine: number; blinkOffset
 
 // The eyes that blink, in a view of their own over the face: its transform closes them onto their
 // line, and moves for nothing else.
-function BuddyLids({ viewBox, unit, centre, drawn, eyeLine, blinkOffset, children }: BuddyLidsProps) {
+export function BuddyLids({ viewBox, unit, centre, drawn, eyeLine, blinkOffset, children }: BuddyLidsProps) {
     const blink = useBlinkScale(blinkOffset)
     const undrawn = inverted(drawn)
     const lids = useAnimatedStyle(() => ({ transform: layerTransform(multiplied(multiplied(drawn, stretchedFrom(eyeLine, blink.value)), undrawn), unit, centre) }))

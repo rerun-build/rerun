@@ -6,7 +6,7 @@ import { useTranslations } from 'use-intl'
 
 import { StateChip, useStateLabel } from '@/components/home/StateChip'
 import { AppText } from '@/components/ui/AppText'
-import { CoworkerAvatar } from '@/components/ui/CoworkerAvatar'
+import { CoworkerFace } from '@/components/ui/CoworkerFace'
 import { Icon } from '@/components/ui/Icon'
 import * as Haptics from '@/lib/haptics'
 import { useTimeAgo } from '@/lib/time'
@@ -99,7 +99,7 @@ export function CoworkerRow({ coworker, state, count, line, minutesAgo, selected
         >
             {({ pressed }) => (
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.lg, paddingVertical: ROW_PADDING, paddingHorizontal: HOME_GUTTER, opacity: pressed ? 0.6 : 1 }}>
-                    <CoworkerAvatar coworker={coworker} size={AVATAR} facing="right" />
+                    <CoworkerFace coworker={coworker} size={AVATAR} />
                     <View style={{ flex: 1, gap: ROW_LINE_GAP }}>
                         <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm }}>
                             <AppText variant="headline" numberOfLines={1} maxFontSizeMultiplier={1.4} style={[ROW_TITLE, { flex: 1 }]}>

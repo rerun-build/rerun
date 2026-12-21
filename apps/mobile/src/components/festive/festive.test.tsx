@@ -4,6 +4,7 @@ import type { ReactElement } from 'react'
 import { processColor } from 'react-native'
 
 import { AgentBuddy } from '@/components/buddy/AgentBuddy'
+import { FrontBuddy } from '@/components/buddy/FrontBuddy'
 import { ForemanOrb } from '@/components/orb/ForemanOrb'
 
 import { FestiveProvider } from './festive'
@@ -43,6 +44,7 @@ describe('the holidays on the phone', () => {
         expect((await drawn(<AgentBuddy agentId="scout" size={64} animated={false} />, true)).hat).toBe(true)
         expect((await drawn(<AgentBuddy agentId="scout" size={20} animated={false} />, true)).hat).toBe(true)
         expect((await drawn(<AgentBuddy agentId="scout" size={64} mood="working" />, true)).hat).toBe(true)
+        expect((await drawn(<FrontBuddy agentId="scout" size={48} animated={false} />, true)).hat).toBe(true)
     })
 
     // The hat sits on the top of the block, where a sticker is printed (RER-1268).
@@ -50,6 +52,7 @@ describe('the holidays on the phone', () => {
         const look = { sticker: { kind: 'emoji' as const, emoji: '🦊' } }
         expect((await drawn(<AgentBuddy agentId="scout" look={look} size={64} animated={false} />, true)).hat).toBe(false)
         expect((await drawn(<AgentBuddy agentId="scout" look={look} size={12} animated={false} />, true)).hat).toBe(false)
+        expect((await drawn(<FrontBuddy agentId="scout" look={look} size={48} animated={false} />, true)).hat).toBe(false)
     })
 
     it('dresses the Chief of Staff as Santa: red suit, hat and beard', async () => {

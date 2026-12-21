@@ -7,7 +7,7 @@ import { useTranslations } from 'use-intl'
 import { usePaneInsets, usePaneSize } from '@/components/layout/PaneSize'
 import { useOptionalSide } from '@/components/layout/SideShell'
 import { AppText } from '@/components/ui/AppText'
-import { CoworkerAvatar } from '@/components/ui/CoworkerAvatar'
+import { CoworkerFace } from '@/components/ui/CoworkerFace'
 import { EdgeFade } from '@/components/ui/EdgeFade'
 import { GlassButton, GLASS_BUTTON_SIZE, GlassShown, useGlassStyle } from '@/components/ui/GlassButton'
 import { GlassSurface } from '@/components/ui/GlassSurface'
@@ -71,7 +71,7 @@ function ChatHeaderFace({ coworker, running, waiting = false, onPress }: { cowor
     const face = useHeaderFace()
     const status = running ? 'working' : coworker.status === 'working' ? 'idle' : coworker.status
     const disc = { width: face.disc, height: face.disc, borderRadius: face.disc / 2, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' } as const
-    const avatar = <CoworkerAvatar coworker={{ ...coworker, status }} size={face.buddy} facing="right" />
+    const avatar = <CoworkerFace coworker={{ ...coworker, status }} size={face.buddy} />
     const body = (
         <View style={{ alignItems: 'center' }}>
             <View>
@@ -188,7 +188,7 @@ export function ChatHeader({ coworker, conversation, running, onBack, onOpenDeta
 
     const capsule = (
         <GlassSurface isInteractive={Boolean(onOpenDetails)} colorScheme={theme.scheme} glassEffectStyle={glass} style={{ height: PILL_HEIGHT, maxWidth: capsuleWidth, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingStart: AVATAR_INSET, paddingEnd: spacing.lg, borderRadius: PILL_HEIGHT / 2, overflow: 'hidden' }}>
-            <CoworkerAvatar coworker={{ ...coworker, status }} size={AVATAR} />
+            <CoworkerFace coworker={{ ...coworker, status }} size={AVATAR} />
             <AppText numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ flexShrink: 1, fontFamily: fonts.semibold, fontSize: 16, lineHeight: 20, letterSpacing: -0.2, color: theme.foreground }}>
                 {coworker.name}
             </AppText>

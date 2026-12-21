@@ -6,7 +6,7 @@ import { svgTransform } from './wall-motion'
 
 // Ported from packages/ui/src/iso-grid/components/buddy/BuddySticker.tsx: the share of the top it
 // covers, and how much of that an icon or an emoji fills.
-const STICKER_SHARE = 0.86
+export const STICKER_SHARE = 0.86
 const ICON_SHARE = 0.84
 const EMOJI_SHARE = 0.86
 const ICON_OPACITY = 0.92
@@ -25,6 +25,34 @@ function inked(svg: string, bold: boolean) {
     return bold ? white.replace(/stroke-width="([\d.]+)"/g, (_, width: string) => `stroke-width="${Number(width) * 2}"`) : white
 }
 
+type StickerInkProps = {
+    sticker: Sticker
+    // The side of the square the sticker is printed in, centred on the origin.
+    side: number
+    // A buddy a few points wide: an icon's line is drawn thicker so it does not fade to a speck.
+    bold: boolean
+}
+
+// What a sticker prints, upright in a square centred on the origin: the plane it lies on is the caller's.
+export function StickerInk({ sticker, side, bold }: StickerInkProps) {
+    if (sticker.kind === 'icon') {
+        const size = side * ICON_SHARE
+        // A nested drawing ignores its own x and y: the group around it places it.
+        return (
+            <G transform={`translate(${-size / 2} ${-size / 2})`}>
+                <SvgXml xml={inked(sticker.svg, bold)} width={size} height={size} opacity={ICON_OPACITY} />
+            </G>
+        )
+    }
+    if (sticker.kind === 'emoji')
+        return (
+            <Text x={0} y={0} fontSize={side * EMOJI_SHARE} textAnchor="middle" alignmentBaseline="central" opacity={COLOUR_OPACITY}>
+                {sticker.emoji}
+            </Text>
+        )
+    return <Image href={sticker.src} x={-side / 2} y={-side / 2} width={side} height={side} preserveAspectRatio="xMidYMid meet" opacity={COLOUR_OPACITY} />
+}
+
 type BuddyStickerProps = {
     sticker: Sticker
     geometry: BoxGeometry
@@ -35,29 +63,12 @@ type BuddyStickerProps = {
 }
 
 export function BuddySticker({ sticker, geometry, mirrored, bold }: BuddyStickerProps) {
-    const side = (geometry.halfW * STICKER_SHARE) / Math.SQRT2
     const centre = geometry.halfW / 2
-    let ink
-    if (sticker.kind === 'icon') {
-        const size = side * ICON_SHARE
-        // A nested drawing ignores its own x and y: the group around it places it.
-        ink = (
-            <G transform={`translate(${-size / 2} ${-size / 2})`}>
-                <SvgXml xml={inked(sticker.svg, bold)} width={size} height={size} opacity={ICON_OPACITY} />
-            </G>
-        )
-    } else if (sticker.kind === 'emoji') {
-        ink = (
-            <Text x={0} y={0} fontSize={side * EMOJI_SHARE} textAnchor="middle" alignmentBaseline="central" opacity={COLOUR_OPACITY}>
-                {sticker.emoji}
-            </Text>
-        )
-    } else {
-        ink = <Image href={sticker.src} x={-side / 2} y={-side / 2} width={side} height={side} preserveAspectRatio="xMidYMid meet" opacity={COLOUR_OPACITY} />
-    }
     return (
         <G transform={topPlane(geometry)}>
-            <G transform={`translate(${centre} ${centre}) rotate(90)${mirrored ? ' scale(-1 1)' : ''}`}>{ink}</G>
+            <G transform={`translate(${centre} ${centre}) rotate(90)${mirrored ? ' scale(-1 1)' : ''}`}>
+                <StickerInk sticker={sticker} side={(geometry.halfW * STICKER_SHARE) / Math.SQRT2} bold={bold} />
+            </G>
         </G>
     )
 }
