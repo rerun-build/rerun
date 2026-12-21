@@ -3,6 +3,7 @@
 import type { CoworkerShareFormat } from '@rerun/contracts'
 import { BorderBeam } from '@rerun/ui'
 import { brandIconFilter } from '@rerun/ui/brand-icon'
+import { Appear } from '@rerun/ui/motion'
 import { GlassStatus, Segmented } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
@@ -15,7 +16,7 @@ import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { CoworkerShareCardId } from '@/lib/coworker-share/stats'
 import { downloadBlob } from '@/lib/files/download-blob'
-import { CopyIcon, DownloadIcon } from '@/lib/icons'
+import { CopyIcon, DownloadIcon, GlobeIcon } from '@/lib/icons'
 import { networkShareUrl, SHARE_NETWORKS, type ShareNetwork } from '@/lib/share-links'
 import { useCopy } from '@/lib/use-copy'
 import { cn } from '@/lib/utils'
@@ -81,6 +82,40 @@ export function ShareAgentStats({ cards, pick }: { cards: CoworkerShareCards; pi
                       ))
                     : Array.from({ length: PLACEHOLDERS }, (_, index) => <Skeleton key={index} className={cn('shrink-0 rounded-xl', cardWidth, pick.format === 'story' ? 'aspect-[9/16]' : 'aspect-square')} />)}
             </div>
+            <Appear preset="collapse" show={!!cards.draft?.shared} initial={false}>
+                <PublicPageLine cards={cards} />
+            </Appear>
+        </div>
+    )
+}
+
+// Shown while the coworker's page is public: the way to take it down.
+function PublicPageLine({ cards }: { cards: CoworkerShareCards }) {
+    const t = useTranslations('agent.shareAgentStats')
+    const [asking, setAsking] = useState(false)
+    const [stopping, setStopping] = useState(false)
+    const name = cards.draft?.stats.name ?? ''
+
+    const stop = async () => {
+        setStopping(true)
+        try {
+            await cards.unpublish()
+            setAsking(false)
+            toast.success(t('stopped'))
+        } catch {
+            toast.error(t('failed'))
+        } finally {
+            setStopping(false)
+        }
+    }
+
+    return (
+        <div className="flex">
+            <Button type="button" variant="ghost" size="sm" className="text-destructive hover:text-destructive" onClick={() => setAsking(true)}>
+                <GlobeIcon className="size-4" />
+                {t('stopSharing')}
+            </Button>
+            <ConfirmDialog open={asking} onOpenChange={setAsking} title={t('stopTitle', { name })} description={t('stopBody')} confirmLabel={t('stopSharing')} pending={stopping} onConfirm={() => void stop()} />
         </div>
     )
 }

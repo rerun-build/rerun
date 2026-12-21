@@ -1071,7 +1071,11 @@
         "retry": "Try again",
         "publishTitle": "Make {name}'s page public?",
         "publishBody": "Anyone with the link sees its cards: its name, its face and its numbers. Never its conversations.",
-        "publish": "Make it public"
+        "publish": "Make it public",
+        "stopSharing": "Stop sharing",
+        "stopTitle": "Stop sharing {name}'s page?",
+        "stopBody": "Its link stops working at once: anyone who opens it, from a post or a message, finds nothing. Sharing it again makes a new link.",
+        "stopped": "Its page is private again"
     },
     "sharedLinksSection": {
         "revokeFailed": "Could not revoke this link",

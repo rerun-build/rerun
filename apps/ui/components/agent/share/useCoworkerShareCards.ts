@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 
-import { readCoworkerShareAction, shareCoworkerAction } from '@/app/api/_actions/coworker-share.actions'
+import { readCoworkerShareAction, shareCoworkerAction, unshareCoworkerAction } from '@/app/api/_actions/coworker-share.actions'
 import { cardsOf, type CoworkerShareCardId, type CoworkerShareDraft } from '@/lib/coworker-share/stats'
 
 export type CoworkerShareCards = {
@@ -12,6 +12,8 @@ export type CoworkerShareCards = {
     retry: () => void
     // The page's link, made public first when it is not yet.
     publish: () => Promise<string>
+    // Takes the page down: its link answers no more, the next publish gets a new one.
+    unpublish: () => Promise<void>
 }
 
 // The coworker's numbers as its cards tell them, read when the dialog opens so the tile already shows
@@ -48,5 +50,10 @@ export function useCoworkerShareCards(agentId: string): CoworkerShareCards {
         return link
     }, [agentId, draft])
 
-    return { draft, cards: draft ? cardsOf(draft.stats) : [], failed, retry, publish }
+    const unpublish = useCallback(async () => {
+        await unshareCoworkerAction(agentId)
+        setDraft(current => (current ? { ...current, shared: false } : current))
+    }, [agentId])
+
+    return { draft, cards: draft ? cardsOf(draft.stats) : [], failed, retry, publish, unpublish }
 }
