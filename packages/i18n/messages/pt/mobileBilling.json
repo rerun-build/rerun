@@ -1,0 +1,175 @@
+{
+    "paywall": {
+        "title": "Faça upgrade para o {brand} Pro",
+        "trialEnded": {
+            "title": "Seu período de teste acabou",
+            "subtitle": "Seus coworkers estão pausados."
+        },
+        "close": "Fechar",
+        "perks": {
+            "subscriptions": "Conecte <b>a assinatura de IA</b> que preferir",
+            "coworkers": "<b>Coworkers ilimitados</b> trabalhando",
+            "team": "Convide <b>toda a sua equipe</b>",
+            "runs": "<b>Execuções ilimitadas</b>, 24/7",
+            "models": "<b>Modelos inteligentes</b> incluídos",
+            "apps": "Conecte <b>mais de {count} apps</b>",
+            "logos": "Claude, ChatGPT e Grok",
+            "modelsInfo": "Ver modelos compatíveis"
+        },
+        "plan": {
+            "monthly": "Mensal",
+            "yearly": "Anual",
+            "popular": "Popular",
+            "save": "−{percent}%",
+            "trial": "{days, plural, one {# dia grátis} other {# dias grátis}}",
+            "perMonthHint": "{price}/mês",
+            "priceMonthly": "{price}/mês",
+            "priceYearly": "{price}/ano",
+            "perMonth": "/mês",
+            "perYear": "/ano"
+        },
+        "renew": {
+            "afterTrial": "{days, plural, one {# dia grátis} other {# dias grátis}}, depois {price}/mês. Cancele quando quiser.",
+            "monthly": "Renova todo mês. Cancele quando quiser.",
+            "yearly": "Renova todo ano. Cancele quando quiser."
+        },
+        "cta": {
+            "startTrial": "Começar teste grátis",
+            "subscribe": "Assinar"
+        },
+        "links": {
+            "terms": "Termos",
+            "privacy": "Privacidade",
+            "restore": "Restaurar"
+        },
+        "web": "Assinar pela web",
+        "failed": "A compra não foi concluída. Você não foi cobrado.",
+        "unapplied": "Pago, ainda não aplicado. Tente Restaurar daqui a pouco.",
+        "nothingToRestore": {
+            "title": "Nada para restaurar",
+            "message": "Nenhuma assinatura do {brand} Pro está vinculada a esta conta."
+        },
+        "pro": {
+            "title": "Você está no {brand} Pro",
+            "manage": "Gerenciar assinatura",
+            "web": "Assinatura feita pela web: gerencie-a na sua conta {brand}.",
+            "otherStore": "{store, select, apple {Assinatura feita pela App Store} other {Assinatura feita pelo Google Play}}: gerencie-a por lá."
+        }
+    },
+    "welcome": {
+        "badge": "{brand} Pro",
+        "title": "Bem-vindo ao {brand} Pro",
+        "body": "Seus coworkers podem trabalhar.",
+        "cta": "Continuar"
+    },
+    "noPlan": {
+        "title": "Seus coworkers estão esperando",
+        "body": "{days, plural, one {# dia grátis} other {# dias grátis}}, depois {price}/mês.",
+        "cta": "Começar teste grátis",
+        "bodyNoTrial": "{price}/mês. Cancele quando quiser.",
+        "upgrade": "Fazer upgrade"
+    },
+    "subscription": {
+        "title": "Assinatura",
+        "plan": "Plano",
+        "pro": "{brand} Pro",
+        "monthly": "Mensal",
+        "yearly": "Anual",
+        "renews": "Renova em {date}",
+        "ends": "Termina em {date}",
+        "trialEnds": "Teste termina em {date}",
+        "trial": "Teste",
+        "source": {
+            "apple": "App Store",
+            "google": "Google Play",
+            "web": "Web"
+        },
+        "manage": {
+            "apple": "Gerenciar na App Store",
+            "google": "Gerenciar no Google Play"
+        },
+        "restore": "Restaurar compras",
+        "web": "Gerenciar pela web",
+        "credit": "Crédito",
+        "balance": "{amount} créditos",
+        "addCredit": "Adicionar crédito",
+        "options": "Opções",
+        "off": "Desativado",
+        "addon": {
+            "machine": "Máquina",
+            "storage": "Armazenamento",
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "slack": "Slack Pro"
+        },
+        "storageValue": "+{gb} GB",
+        "accounts": "{count, plural, one {# conta} other {# contas}}",
+        "size": {
+            "small": "Pequena",
+            "medium": "Média",
+            "large": "Grande"
+        },
+        "upgrade": "Fazer upgrade para o Pro"
+    },
+    "sheet": {
+        "credit": {
+            "title": "Adicionar crédito",
+            "reason": "Sem crédito",
+            "pack": "{count} créditos"
+        },
+        "machine": {
+            "title": "Máquina maior",
+            "reason": "Sua máquina está cheia",
+            "specs": "{cpu} vCPU · {ram} GB"
+        },
+        "storage": {
+            "title": "Mais armazenamento",
+            "reason": "Armazenamento quase cheio",
+            "level": "+{gb} GB"
+        },
+        "slot": {
+            "title": "{app}",
+            "reason": "Sua conta gratuita está em uso"
+        },
+        "current": "Atual",
+        "perMonth": "{price}/mês",
+        "buy": "Comprar · {price}",
+        "subscribe": "Assinar · {price}/mês",
+        "choose": "Comprar",
+        "web": "Comprar pela web",
+        "held": {
+            "storage": "+{gb} GB na web",
+            "slot": "{count, plural, one {+# conta} other {+# contas}} na web",
+            "machine": "{size} na web"
+        }
+    },
+    "trialNotice": {
+        "line": "Teste grátis · {days, plural, one {# dia restante} other {# dias restantes}}",
+        "cta": "Fazer upgrade para o Pro"
+    },
+    "models": {
+        "title": "Conecte a IA que preferir",
+        "subtitle": "Seus coworkers usam sua assinatura ou sua chave de API. Os modelos do {brand} continuam incluídos.",
+        "subscriptions": "Suas assinaturas",
+        "apiKeys": "Suas chaves de API",
+        "included": "Incluído no Pro",
+        "line": "{models} e mais {count, plural, one {#} other {#}}",
+        "openrouter": "e centenas de outros",
+        "custom": {
+            "name": "Seu servidor",
+            "line": "Qualquer servidor compatível com OpenAI"
+        },
+        "ok": "Entendi"
+    },
+    "paused": {
+        "body": "Seu plano não tem vaga gratuita para coworker.",
+        "cta": "Fazer upgrade para o Pro"
+    },
+    "spend": {
+        "creditsShort": "Restam só {amount} {count, plural, one {crédito} other {créditos}}."
+    },
+    "unpriced": {
+        "title": "Não foi possível carregar os preços",
+        "retry": "Tentar de novo"
+    }
+}

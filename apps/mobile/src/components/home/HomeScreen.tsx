@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
 import { useAuth } from '@/auth/AuthProvider'
+import { TrialNotice } from '@/components/billing/TrialNotice'
 import { BuddyClock } from '@/components/buddy/motion'
 import { readCoworkerPage } from '@/chat/endpoints'
 import { HomeBoxes, useFoldedBoxes } from '@/components/boxes/HomeBoxes'
@@ -131,6 +132,7 @@ export function HomeScreen({ sidebar = false }: { sidebar?: boolean }) {
             <View style={{ flex: 1, backgroundColor: theme.background }}>
                 {board.state === 'ready' && <WidgetSync coworkers={board.coworkers} />}
                 <ScrollView scrollEnabled={!reordering} contentContainerStyle={{ paddingTop: headerHeight + spacing.xl, paddingBottom: insets.bottom + 120, paddingLeft: pane.left, paddingRight: pane.right }} contentInsetAdjustmentBehavior="never">
+                    {board.state === 'ready' && <TrialNotice />}
                     {board.state === 'ready' && <MachineBanner />}
                     {board.state === 'ready' && <RewindBanner />}
                     {board.state === 'loading' && <HomeSkeleton />}

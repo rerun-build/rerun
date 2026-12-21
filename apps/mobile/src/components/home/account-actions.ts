@@ -1,4 +1,5 @@
-import type { Me } from '@rerun/contracts'
+import { sleep, type Me } from '@rerun/contracts'
+import { router } from 'expo-router'
 import * as WebBrowser from 'expo-web-browser'
 import { Alert, Linking, TurboModuleRegistry } from 'react-native'
 
@@ -79,6 +80,21 @@ const confirm = (title: string, message: string, action: string, cancel: string)
             { text: action, style: 'destructive', onPress: () => resolve(true) },
         ])
     )
+
+// A form sheet's dismissal on iOS, with a margin.
+export const SHEET_CLOSE_MS = 450
+
+// Signing out from a sheet takes away every signed-in screen, the sheet with them. Torn down by the
+// navigator while its rows change height under it, the sheet hits react-native-screens' red
+// "sheetPresentationController is null when attempting to set allowed detents": it is closed first,
+// and the person signed out once it is gone.
+export function signOutClosingSheet(signOut: () => Promise<void>): () => Promise<void> {
+    return async () => {
+        router.back()
+        await sleep(SHEET_CLOSE_MS)
+        await signOut()
+    }
+}
 
 export async function askToLeaveServer(signOut: () => Promise<void>) {
     const t = translatorFor('mobileHome')

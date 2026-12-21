@@ -1,8 +1,9 @@
+import { router } from 'expo-router'
 import * as WebBrowser from 'expo-web-browser'
 import { TurboModuleRegistry } from 'react-native'
 import * as Crisp from 'react-native-crisp-chat-sdk'
 
-import { contactSupport, forgetSupportChat, initialsOf } from '@/components/home/account-actions'
+import { contactSupport, forgetSupportChat, initialsOf, SHEET_CLOSE_MS, signOutClosingSheet } from '@/components/home/account-actions'
 
 jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn() }))
 jest.mock('react-native-crisp-chat-sdk', () => ({ configure: jest.fn(), setTokenId: jest.fn(), setUserEmail: jest.fn(), resetSession: jest.fn(), show: jest.fn() }))
@@ -77,5 +78,20 @@ describe('contactSupport, in a development build made before the Crisp SDK', () 
     it('has nothing to forget', () => {
         forgetSupportChat()
         expect(crisp.resetSession).not.toHaveBeenCalled()
+    })
+})
+
+describe('signing out from a sheet', () => {
+    afterEach(() => jest.useRealTimers())
+
+    it('closes the sheet, and signs out only once it is gone', async () => {
+        jest.useFakeTimers()
+        const signOut = jest.fn(async () => {})
+        const leaving = signOutClosingSheet(signOut)()
+        expect(router.back).toHaveBeenCalledTimes(1)
+        expect(signOut).not.toHaveBeenCalled()
+        await jest.advanceTimersByTimeAsync(SHEET_CLOSE_MS)
+        await leaving
+        expect(signOut).toHaveBeenCalledTimes(1)
     })
 })

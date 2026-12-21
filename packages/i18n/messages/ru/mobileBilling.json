@@ -1,0 +1,175 @@
+{
+    "paywall": {
+        "title": "Перейдите на {brand} Pro",
+        "trialEnded": {
+            "title": "Пробный период закончился",
+            "subtitle": "Ваши коллеги на паузе."
+        },
+        "close": "Закрыть",
+        "perks": {
+            "subscriptions": "Подключите <b>ИИ-подписку</b> на ваш выбор",
+            "coworkers": "<b>Неограниченно коллег</b> за работой",
+            "team": "Приглашайте <b>всю команду</b>",
+            "runs": "<b>Безлимитные запуски</b>, 24/7",
+            "models": "<b>Умные модели</b> включены",
+            "apps": "Более <b>{count} приложений</b>",
+            "logos": "Claude, ChatGPT и Grok",
+            "modelsInfo": "Совместимые модели"
+        },
+        "plan": {
+            "monthly": "Месяц",
+            "yearly": "Год",
+            "popular": "Популярный",
+            "save": "−{percent}%",
+            "trial": "{days, plural, one {# день бесплатно} few {# дня бесплатно} many {# дней бесплатно} other {# дня бесплатно}}",
+            "perMonthHint": "{price}/мес.",
+            "priceMonthly": "{price}/мес.",
+            "priceYearly": "{price}/год",
+            "perMonth": "/мес.",
+            "perYear": "/год"
+        },
+        "renew": {
+            "afterTrial": "{days, plural, one {# день бесплатно} few {# дня бесплатно} many {# дней бесплатно} other {# дня бесплатно}}, затем {price}/месяц. Отмена в любой момент.",
+            "monthly": "Раз в месяц. Отмена в любой момент.",
+            "yearly": "Раз в год. Отмена в любой момент."
+        },
+        "cta": {
+            "startTrial": "Начать пробный период",
+            "subscribe": "Подписаться"
+        },
+        "links": {
+            "terms": "Условия",
+            "privacy": "Конфиденциальность",
+            "restore": "Восстановить"
+        },
+        "web": "Подписаться на сайте",
+        "failed": "Покупка не прошла. Деньги не списаны.",
+        "unapplied": "Оплачено, ещё не применено. Восстановите чуть позже.",
+        "nothingToRestore": {
+            "title": "Нечего восстанавливать",
+            "message": "К этой учётной записи не привязана подписка {brand} Pro."
+        },
+        "pro": {
+            "title": "У вас {brand} Pro",
+            "manage": "Управление подпиской",
+            "web": "Подписка оформлена на сайте: управляйте ею в аккаунте {brand}.",
+            "otherStore": "{store, select, apple {Подписка оформлена в App Store} other {Подписка оформлена в Google Play}}: управляйте ею там."
+        }
+    },
+    "welcome": {
+        "badge": "{brand} Pro",
+        "title": "Добро пожаловать в {brand} Pro",
+        "body": "Коллеги готовы к работе.",
+        "cta": "Продолжить"
+    },
+    "noPlan": {
+        "title": "Коллеги ждут вас",
+        "body": "{days, plural, one {# день бесплатно} few {# дня бесплатно} many {# дней бесплатно} other {# дня бесплатно}}, затем {price}/месяц.",
+        "cta": "Начать пробный период",
+        "bodyNoTrial": "{price}/месяц. Отмена в любой момент.",
+        "upgrade": "Перейти на Pro"
+    },
+    "subscription": {
+        "title": "Подписка",
+        "plan": "План",
+        "pro": "{brand} Pro",
+        "monthly": "Месяц",
+        "yearly": "Год",
+        "renews": "Продление {date}",
+        "ends": "Заканчивается {date}",
+        "trialEnds": "Пробный период до {date}",
+        "trial": "Пробный период",
+        "source": {
+            "apple": "App Store",
+            "google": "Google Play",
+            "web": "Сайт"
+        },
+        "manage": {
+            "apple": "Управлять в App Store",
+            "google": "Управлять в Google Play"
+        },
+        "restore": "Восстановить покупки",
+        "web": "Управлять на сайте",
+        "credit": "Кредит",
+        "balance": "{amount} кредитов",
+        "addCredit": "Пополнить кредит",
+        "options": "Опции",
+        "off": "Выкл.",
+        "addon": {
+            "machine": "Машина",
+            "storage": "Хранилище",
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "slack": "Slack Pro"
+        },
+        "storageValue": "+{gb} ГБ",
+        "accounts": "{count, plural, one {# аккаунт} few {# аккаунта} many {# аккаунтов} other {# аккаунта}}",
+        "size": {
+            "small": "Малая",
+            "medium": "Средняя",
+            "large": "Большая"
+        },
+        "upgrade": "Перейти на Pro"
+    },
+    "sheet": {
+        "credit": {
+            "title": "Пополнить кредит",
+            "reason": "Кредит закончился",
+            "pack": "{count} кредитов"
+        },
+        "machine": {
+            "title": "Машина мощнее",
+            "reason": "Машина заполнена",
+            "specs": "{cpu} vCPU · {ram} ГБ"
+        },
+        "storage": {
+            "title": "Больше места",
+            "reason": "Хранилище почти заполнено",
+            "level": "+{gb} ГБ"
+        },
+        "slot": {
+            "title": "{app}",
+            "reason": "Бесплатный аккаунт занят"
+        },
+        "current": "Текущий",
+        "perMonth": "{price}/мес.",
+        "buy": "Купить · {price}",
+        "subscribe": "Подписаться · {price}/мес.",
+        "choose": "Купить",
+        "web": "Купить на сайте",
+        "held": {
+            "storage": "+{gb} ГБ в веб-версии",
+            "slot": "{count, plural, one {+# аккаунт} few {+# аккаунта} many {+# аккаунтов} other {+# аккаунта}} в веб-версии",
+            "machine": "{size} в веб-версии"
+        }
+    },
+    "trialNotice": {
+        "line": "Пробный период · {days, plural, one {остался # день} few {осталось # дня} many {осталось # дней} other {осталось # дня}}",
+        "cta": "Перейти на Pro"
+    },
+    "models": {
+        "title": "Подключите ИИ на ваш выбор",
+        "subtitle": "Коллеги работают на вашей подписке или API-ключе. Модели {brand} остаются включены.",
+        "subscriptions": "Ваши подписки",
+        "apiKeys": "Ваши API-ключи",
+        "included": "Входит в Pro",
+        "line": "{models} и ещё {count, plural, one {#} few {#} many {#} other {#}}",
+        "openrouter": "и сотни других",
+        "custom": {
+            "name": "Ваш сервер",
+            "line": "Любой сервер, совместимый с OpenAI"
+        },
+        "ok": "Понятно"
+    },
+    "paused": {
+        "body": "В вашем плане нет свободного места для коллеги.",
+        "cta": "Перейти на Pro"
+    },
+    "spend": {
+        "creditsShort": "Осталось всего {amount} {count, plural, one {кредит} few {кредита} many {кредитов} other {кредита}}."
+    },
+    "unpriced": {
+        "title": "Не удалось загрузить цены",
+        "retry": "Повторить"
+    }
+}

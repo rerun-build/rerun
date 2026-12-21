@@ -3,7 +3,7 @@ import { ApiError } from '@/api/client'
 import { setUpWorkspace, type SetupSteps } from './workspace-setup'
 
 const steps = (overrides: Partial<SetupSteps> = {}): jest.Mocked<SetupSteps> => ({
-    startWorkspace: jest.fn().mockResolvedValue(true),
+    startWorkspace: jest.fn().mockResolvedValue({ entitled: true }),
     claimEngine: jest.fn().mockResolvedValue(undefined),
     engineAnswers: jest.fn().mockResolvedValue(true),
     finish: jest.fn().mockResolvedValue(undefined),
@@ -22,9 +22,23 @@ describe('setUpWorkspace', () => {
     })
 
     it('stops at a workspace the app cannot start, and claims nothing', async () => {
-        const run = steps({ startWorkspace: jest.fn().mockResolvedValue(false) })
+        const run = steps({ startWorkspace: jest.fn().mockResolvedValue({ entitled: false }) })
         expect(await setUpWorkspace(run, live, FAST)).toBe('blocked')
         expect(run.claimEngine).not.toHaveBeenCalled()
+    })
+
+    it('stops for the plan where the store sells it, and starts no machine before it is bought', async () => {
+        const run = steps({ startWorkspace: jest.fn().mockResolvedValue({ entitled: false, purchaseRequired: true }) })
+        expect(await setUpWorkspace(run, live, FAST)).toBe('purchase')
+        expect(run.claimEngine).not.toHaveBeenCalled()
+        expect(run.finish).not.toHaveBeenCalled()
+    })
+
+    it('starts the machine once the plan is bought and the start is asked again', async () => {
+        const run = steps({ startWorkspace: jest.fn().mockResolvedValueOnce({ entitled: false, purchaseRequired: true }).mockResolvedValue({ entitled: true }) })
+        expect(await setUpWorkspace(run, live, FAST)).toBe('purchase')
+        expect(await setUpWorkspace(run, live, FAST)).toBe('ready')
+        expect(run.claimEngine).toHaveBeenCalledTimes(1)
     })
 
     it('reads a start the hub turned away as refused: no machine is left', async () => {

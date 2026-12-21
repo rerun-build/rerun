@@ -1,0 +1,175 @@
+{
+    "paywall": {
+        "title": "انتقل إلى {brand} Pro",
+        "trialEnded": {
+            "title": "انتهت فترتك التجريبية",
+            "subtitle": "زملاؤك في العمل متوقفون مؤقتًا."
+        },
+        "close": "إغلاق",
+        "perks": {
+            "subscriptions": "اربط <b>اشتراك الذكاء الاصطناعي</b> الذي تختاره",
+            "coworkers": "<b>زملاء عمل بلا حدود</b> في العمل",
+            "team": "ادعُ <b>فريقك بالكامل</b>",
+            "runs": "<b>تشغيل بلا حدود</b>، على مدار الساعة",
+            "models": "<b>نماذج ذكية</b> مضمّنة",
+            "apps": "اربط <b>أكثر من {count} تطبيق</b>",
+            "logos": "Claude وChatGPT وGrok",
+            "modelsInfo": "عرض النماذج المتوافقة"
+        },
+        "plan": {
+            "monthly": "شهري",
+            "yearly": "سنوي",
+            "popular": "الأكثر شيوعًا",
+            "save": "−{percent}٪",
+            "trial": "{days, plural, one {يوم مجاني واحد} two {يومان مجانيان} few {# أيام مجانية} many {# يومًا مجانيًا} other {# يوم مجاني}}",
+            "perMonthHint": "{price}/شهر",
+            "priceMonthly": "{price}/شهر",
+            "priceYearly": "{price}/سنة",
+            "perMonth": "/شهر",
+            "perYear": "/سنة"
+        },
+        "renew": {
+            "afterTrial": "{days, plural, one {يوم مجاني واحد} two {يومان مجانيان} few {# أيام مجانية} many {# يومًا مجانيًا} other {# يوم مجاني}}، ثم {price}/شهر. يمكنك الإلغاء في أي وقت.",
+            "monthly": "يتجدد كل شهر. يمكنك الإلغاء في أي وقت.",
+            "yearly": "يتجدد كل سنة. يمكنك الإلغاء في أي وقت."
+        },
+        "cta": {
+            "startTrial": "ابدأ التجربة المجانية",
+            "subscribe": "اشترك"
+        },
+        "links": {
+            "terms": "الشروط",
+            "privacy": "الخصوصية",
+            "restore": "استعادة"
+        },
+        "web": "اشترك عبر الويب",
+        "failed": "لم تكتمل عملية الشراء. لم يتم خصم أي مبلغ.",
+        "unapplied": "تم الدفع، ولم يُطبَّق بعد. جرّب الاستعادة بعد قليل.",
+        "nothingToRestore": {
+            "title": "لا يوجد ما يمكن استعادته",
+            "message": "لا يوجد اشتراك {brand} Pro مرتبط بهذا الحساب."
+        },
+        "pro": {
+            "title": "أنت مشترك في {brand} Pro",
+            "manage": "إدارة الاشتراك",
+            "web": "تم الاشتراك عبر الويب: يُدار من حسابك في {brand}.",
+            "otherStore": "{store, select, apple {تم الاشتراك عبر App Store} other {تم الاشتراك عبر Google Play}}: يُدار من هناك."
+        }
+    },
+    "welcome": {
+        "badge": "{brand} Pro",
+        "title": "مرحبًا بك في {brand} Pro",
+        "body": "يمكن لزملائك بدء العمل.",
+        "cta": "متابعة"
+    },
+    "noPlan": {
+        "title": "زملاؤك في انتظارك",
+        "body": "{days, plural, one {يوم مجاني واحد} two {يومان مجانيان} few {# أيام مجانية} many {# يومًا مجانيًا} other {# يوم مجاني}}، ثم {price}/شهر.",
+        "cta": "ابدأ التجربة المجانية",
+        "bodyNoTrial": "{price}/شهر. يمكنك الإلغاء في أي وقت.",
+        "upgrade": "الترقية"
+    },
+    "subscription": {
+        "title": "الاشتراك",
+        "plan": "الخطة",
+        "pro": "{brand} Pro",
+        "monthly": "شهري",
+        "yearly": "سنوي",
+        "renews": "يتجدد في {date}",
+        "ends": "ينتهي في {date}",
+        "trialEnds": "تنتهي التجربة في {date}",
+        "trial": "تجربة",
+        "source": {
+            "apple": "App Store",
+            "google": "Google Play",
+            "web": "الويب"
+        },
+        "manage": {
+            "apple": "الإدارة في App Store",
+            "google": "الإدارة في Google Play"
+        },
+        "restore": "استعادة المشتريات",
+        "web": "الإدارة عبر الويب",
+        "credit": "الرصيد",
+        "balance": "{amount} رصيد",
+        "addCredit": "إضافة رصيد",
+        "options": "الخيارات",
+        "off": "غير مفعّل",
+        "addon": {
+            "machine": "الجهاز",
+            "storage": "التخزين",
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "slack": "Slack Pro"
+        },
+        "storageValue": "+{gb} غيغابايت",
+        "accounts": "{count, plural, one {حساب واحد} two {حسابان} few {# حسابات} many {# حسابًا} other {# حساب}}",
+        "size": {
+            "small": "صغير",
+            "medium": "متوسط",
+            "large": "كبير"
+        },
+        "upgrade": "الترقية إلى Pro"
+    },
+    "sheet": {
+        "credit": {
+            "title": "إضافة رصيد",
+            "reason": "نفد الرصيد",
+            "pack": "{count} رصيد"
+        },
+        "machine": {
+            "title": "جهاز أكبر",
+            "reason": "جهازك ممتلئ",
+            "specs": "{cpu} vCPU · {ram} غيغابايت"
+        },
+        "storage": {
+            "title": "مساحة تخزين أكبر",
+            "reason": "التخزين ممتلئ تقريبًا",
+            "level": "+{gb} غيغابايت"
+        },
+        "slot": {
+            "title": "{app}",
+            "reason": "حسابك المجاني مستخدم"
+        },
+        "current": "الحالي",
+        "perMonth": "{price}/شهر",
+        "buy": "شراء · {price}",
+        "subscribe": "اشترك · {price}/شهر",
+        "choose": "شراء",
+        "web": "الشراء عبر الويب",
+        "held": {
+            "storage": "+{gb} غيغابايت عبر الويب",
+            "slot": "{count, plural, one {+# حساب} two {+# حسابان} few {+# حسابات} many {+# حسابًا} other {+# حساب}} عبر الويب",
+            "machine": "{size} عبر الويب"
+        }
+    },
+    "trialNotice": {
+        "line": "فترة تجريبية مجانية · {days, plural, one {يوم واحد متبقٍ} two {يومان متبقيان} few {# أيام متبقية} many {# يومًا متبقيًا} other {# يوم متبقٍ}}",
+        "cta": "الترقية إلى Pro"
+    },
+    "models": {
+        "title": "اربط الذكاء الاصطناعي الذي تختاره",
+        "subtitle": "يعمل زملاؤك على اشتراكك أو مفتاح API الخاص بك. تبقى نماذج {brand} مضمّنة.",
+        "subscriptions": "اشتراكاتك",
+        "apiKeys": "مفاتيح API الخاصة بك",
+        "included": "مضمّن مع Pro",
+        "line": "{models} و{count, plural, one {نموذج آخر} two {نموذجان آخران} few {# نماذج أخرى} many {# نموذجًا آخر} other {# نموذج آخر}}",
+        "openrouter": "ومئات غيرها",
+        "custom": {
+            "name": "خادمك",
+            "line": "أي خادم متوافق مع OpenAI"
+        },
+        "ok": "حسنًا"
+    },
+    "paused": {
+        "body": "لا توجد في خطتك خانة متاحة لزميل عمل.",
+        "cta": "الترقية إلى Pro"
+    },
+    "spend": {
+        "creditsShort": "تبقّى {amount} {count, plural, one {رصيد} two {رصيدان} few {أرصدة} many {رصيدًا} other {رصيد}} فقط."
+    },
+    "unpriced": {
+        "title": "تعذّر تحميل الأسعار",
+        "retry": "إعادة المحاولة"
+    }
+}

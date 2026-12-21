@@ -19,6 +19,9 @@ jest.mock('@/components/ui/NativeMenu', () => {
 })
 jest.mock('@/components/home/WorkspaceMenu', () => ({ WorkspaceMenu: () => null, WorkspaceSubmenu: () => null }))
 jest.mock('@/components/orb/ForemanOrb', () => ({ ForemanOrb: () => null }))
+// A hub that sells nothing through the store: the plan-less screen as it was before the app sold.
+jest.mock('@/store/useStorePurchase', () => ({ useStorePurchase: () => ({ billing: null, sellable: false, items: null, status: 'idle', restoring: false, purchase: () => {}, restore: () => {}, manage: () => {}, clearFailure: () => {} }) }))
+jest.mock('@/data/useBrand', () => ({ useLegalUrl: () => null }))
 jest.mock('@/auth/AuthProvider', () => ({
     useAuth: () => ({
         me: {

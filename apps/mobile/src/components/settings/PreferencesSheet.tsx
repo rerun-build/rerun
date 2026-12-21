@@ -11,9 +11,9 @@ import { appBuild } from '@/api/client'
 import { useAuth } from '@/auth/AuthProvider'
 import { useCallPrefs } from '@/call/call-prefs'
 import { useLegalUrl } from '@/data/useBrand'
-import { useMentionComputers } from '@/data/useMentionComputers'
+import { useCanLinkComputers, useMentionComputers } from '@/data/useMentionComputers'
 import { useHolidaySeason, useHolidayThemeChoice } from '@/components/festive/holiday-theme'
-import { askToDeleteAccount, askToLeaveServer, initialsOf, supportAction } from '@/components/home/account-actions'
+import { askToDeleteAccount, askToLeaveServer, initialsOf, signOutClosingSheet, supportAction } from '@/components/home/account-actions'
 import { useGroupMode, type GroupMode } from '@/components/home/useGroupMode'
 import { workspaceLabel } from '@/components/home/workspace-logos'
 import { AppText } from '@/components/ui/AppText'
@@ -24,6 +24,7 @@ import { track } from '@/lib/analytics'
 import { useAppLockAvailable } from '@/lib/app-lock'
 import { useLinkTarget, type LinkTarget } from '@/lib/link-target'
 import { usePushPermission } from '@/notifications/usePushPermission'
+import { sellsHere, useStoreBilling } from '@/store/useStoreBilling'
 import { APPEARANCE_LABELS, useAppearancePreference } from '@/theme/appearance'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing } from '@/theme/tokens'
@@ -48,7 +49,8 @@ const isPhoneAlias = (email: string) => email.endsWith('@phone.rerun.build')
 export function PreferencesSheet() {
     const theme = useTheme()
     const insets = useSafeAreaInsets()
-    const { me, session, signOut } = useAuth()
+    const { me, session, signOut: signOutNow } = useAuth()
+    const signOut = signOutClosingSheet(signOutNow)
     const [appearance] = useAppearancePreference()
     const appLock = useAppLockAvailable()
     const [group, chooseGroup] = useGroupMode()
@@ -57,8 +59,12 @@ export function PreferencesSheet() {
     const [holidayTheme, chooseHolidayTheme] = useHolidayThemeChoice()
     const push = usePushPermission()
     const computers = useMentionComputers()
+    const canLinkComputers = useCanLinkComputers()
     const t = useTranslations('mobileSettings.preferences')
     const tVoice = useTranslations('mobileSettings.voice')
+    const tBilling = useTranslations('mobileBilling.subscription')
+    // Billing is an admin's: the row shows where the store sells and the caller may buy.
+    const subscription = sellsHere(useStoreBilling().billing)
     const locale = useLocale()
     const callVoice = callVoiceFor(locale, useCallPrefs().voices[locale])
 
@@ -106,6 +112,12 @@ export function PreferencesSheet() {
                 <Separator />
                 <SettingsRow icon="building" label={t('workspace')} value={workspaceLabel(me?.workspace)} />
                 <Separator />
+                {subscription && (
+                    <>
+                        <SettingsRow testID="row-subscription" icon="credit-card" label={tBilling('title')} accessory="chevron" onPress={() => router.push('/settings/subscription')} />
+                        <Separator />
+                    </>
+                )}
                 <SettingsRow icon="cpu" label={t('aiProviders')} accessory="chevron" onPress={openAiProviders} />
             </Card>
 
@@ -128,7 +140,7 @@ export function PreferencesSheet() {
                         <SettingsRow key="notifications" testID="row-notifications" icon="bell" label={t('notifications')} value={push.status !== null && (push.status !== 'granted' || push.on === false) ? t('pushOff') : undefined} accessory="chevron" onPress={() => router.push('/settings/notifications')} />,
                         appLock && <SettingsRow key="lock" testID="row-app-lock" icon="scan-face" label={t('appLock')} accessory="chevron" onPress={() => router.push('/settings/lock')} />,
                         <SettingsRow key="storage" testID="row-storage" icon="database" label={t('storage')} accessory="chevron" onPress={() => router.push('/settings/storage')} />,
-                        computers && computers.length > 0 && <SettingsRow key="computers" testID="row-computers" icon="monitor" label={t('computers')} accessory="chevron" onPress={() => router.push('/settings/computers')} />,
+                        ((computers && computers.length > 0) || canLinkComputers) && <SettingsRow key="computers" testID="row-computers" icon="monitor" label={t('computers')} accessory="chevron" onPress={() => router.push('/settings/computers')} />,
                     ]}
                 </Rows>
             </Card>

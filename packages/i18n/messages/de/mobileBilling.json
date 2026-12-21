@@ -1,0 +1,175 @@
+{
+    "paywall": {
+        "title": "Auf {brand} Pro upgraden",
+        "trialEnded": {
+            "title": "Deine Testphase ist vorbei",
+            "subtitle": "Deine Coworker sind pausiert."
+        },
+        "close": "Schließen",
+        "perks": {
+            "subscriptions": "Verbinde <b>das KI-Abo</b> deiner Wahl",
+            "coworkers": "<b>Unbegrenzt viele Coworker</b> im Einsatz",
+            "team": "Lade <b>dein ganzes Team</b> ein",
+            "runs": "<b>Unbegrenzte Ausführungen</b> 24/7",
+            "models": "<b>Smarte Modelle</b> inklusive",
+            "apps": "Verbinde <b>{count}+ Apps</b>",
+            "logos": "Claude, ChatGPT und Grok",
+            "modelsInfo": "Kompatible Modelle ansehen"
+        },
+        "plan": {
+            "monthly": "Monatlich",
+            "yearly": "Jährlich",
+            "popular": "Beliebt",
+            "save": "−{percent} %",
+            "trial": "{days, plural, one {# Tag gratis} other {# Tage gratis}}",
+            "perMonthHint": "{price}/Monat",
+            "priceMonthly": "{price}/Monat",
+            "priceYearly": "{price}/Jahr",
+            "perMonth": "/Monat",
+            "perYear": "/Jahr"
+        },
+        "renew": {
+            "afterTrial": "{days, plural, one {# Tag gratis} other {# Tage gratis}}, danach {price}/Monat. Jederzeit kündbar.",
+            "monthly": "Monatlich, jederzeit kündbar.",
+            "yearly": "Jährlich, jederzeit kündbar."
+        },
+        "cta": {
+            "startTrial": "Kostenlos testen",
+            "subscribe": "Abonnieren"
+        },
+        "links": {
+            "terms": "AGB",
+            "privacy": "Datenschutz",
+            "restore": "Wiederherstellen"
+        },
+        "web": "Im Web abonnieren",
+        "failed": "Der Kauf hat nicht geklappt. Dir wurde nichts berechnet.",
+        "unapplied": "Bezahlt, noch nicht angewendet. Gleich erneut wiederherstellen.",
+        "nothingToRestore": {
+            "title": "Nichts wiederherzustellen",
+            "message": "Mit diesem Konto ist kein {brand}-Pro-Abo verknüpft."
+        },
+        "pro": {
+            "title": "Du hast {brand} Pro",
+            "manage": "Abo verwalten",
+            "web": "Im Web abonniert: Verwalte es in deinem {brand}-Konto.",
+            "otherStore": "{store, select, apple {Über den App Store abonniert} other {Über Google Play abonniert}}: Verwalte es dort."
+        }
+    },
+    "welcome": {
+        "badge": "{brand} Pro",
+        "title": "Willkommen bei {brand} Pro",
+        "body": "Deine Coworker können loslegen.",
+        "cta": "Weiter"
+    },
+    "noPlan": {
+        "title": "Deine Coworker warten",
+        "body": "{days, plural, one {# Tag gratis} other {# Tage gratis}}, danach {price}/Monat.",
+        "cta": "Kostenlos testen",
+        "bodyNoTrial": "{price}/Monat. Jederzeit kündbar.",
+        "upgrade": "Upgraden"
+    },
+    "subscription": {
+        "title": "Abo",
+        "plan": "Tarif",
+        "pro": "{brand} Pro",
+        "monthly": "Monatlich",
+        "yearly": "Jährlich",
+        "renews": "Verlängert sich am {date}",
+        "ends": "Endet am {date}",
+        "trialEnds": "Testphase endet am {date}",
+        "trial": "Testphase",
+        "source": {
+            "apple": "App Store",
+            "google": "Google Play",
+            "web": "Web"
+        },
+        "manage": {
+            "apple": "Im App Store verwalten",
+            "google": "In Google Play verwalten"
+        },
+        "restore": "Käufe wiederherstellen",
+        "web": "Im Web verwalten",
+        "credit": "Guthaben",
+        "balance": "{amount} Credits",
+        "addCredit": "Guthaben aufladen",
+        "options": "Optionen",
+        "off": "Aus",
+        "addon": {
+            "machine": "Maschine",
+            "storage": "Speicher",
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "slack": "Slack Pro"
+        },
+        "storageValue": "+{gb} GB",
+        "accounts": "{count, plural, one {# Konto} other {# Konten}}",
+        "size": {
+            "small": "Klein",
+            "medium": "Mittel",
+            "large": "Groß"
+        },
+        "upgrade": "Auf Pro upgraden"
+    },
+    "sheet": {
+        "credit": {
+            "title": "Guthaben aufladen",
+            "reason": "Guthaben aufgebraucht",
+            "pack": "{count} Credits"
+        },
+        "machine": {
+            "title": "Größere Maschine",
+            "reason": "Deine Maschine ist voll",
+            "specs": "{cpu} vCPU · {ram} GB"
+        },
+        "storage": {
+            "title": "Mehr Speicher",
+            "reason": "Speicher fast voll",
+            "level": "+{gb} GB"
+        },
+        "slot": {
+            "title": "{app}",
+            "reason": "Dein kostenloses Konto ist belegt"
+        },
+        "current": "Aktuell",
+        "perMonth": "{price}/Monat",
+        "buy": "Kaufen · {price}",
+        "subscribe": "Abonnieren · {price}/Monat",
+        "choose": "Kaufen",
+        "web": "Im Web kaufen",
+        "held": {
+            "storage": "+{gb} GB im Web",
+            "slot": "{count, plural, one {+# Konto} other {+# Konten}} im Web",
+            "machine": "{size} im Web"
+        }
+    },
+    "trialNotice": {
+        "line": "Kostenlose Testphase · {days, plural, one {# Tag übrig} other {# Tage übrig}}",
+        "cta": "Auf Pro upgraden"
+    },
+    "models": {
+        "title": "Verbinde die KI deiner Wahl",
+        "subtitle": "Deine Coworker laufen mit deinem Abo oder deinem API-Schlüssel. Die Modelle von {brand} bleiben inklusive.",
+        "subscriptions": "Deine Abos",
+        "apiKeys": "Deine API-Schlüssel",
+        "included": "In Pro enthalten",
+        "line": "{models} und {count, plural, one {# weiteres} other {# weitere}}",
+        "openrouter": "und Hunderte mehr",
+        "custom": {
+            "name": "Dein Server",
+            "line": "Jeder OpenAI-kompatible Server"
+        },
+        "ok": "Verstanden"
+    },
+    "paused": {
+        "body": "In deinem Tarif ist kein Coworker-Platz frei.",
+        "cta": "Auf Pro upgraden"
+    },
+    "spend": {
+        "creditsShort": "Nur noch {amount} {count, plural, one {Credit} other {Credits}} übrig."
+    },
+    "unpriced": {
+        "title": "Preise konnten nicht geladen werden",
+        "retry": "Erneut versuchen"
+    }
+}

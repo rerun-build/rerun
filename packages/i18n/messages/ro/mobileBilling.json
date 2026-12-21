@@ -1,0 +1,175 @@
+{
+    "paywall": {
+        "title": "Treceți la {brand} Pro",
+        "trialEnded": {
+            "title": "Perioada de probă s-a încheiat",
+            "subtitle": "Coworkerii sunt în pauză."
+        },
+        "close": "Închideți",
+        "perks": {
+            "subscriptions": "Conectați <b>abonamentul AI</b> dorit",
+            "coworkers": "<b>Coworkeri nelimitați</b> la lucru",
+            "team": "Invitați <b>întreaga echipă</b>",
+            "runs": "<b>Rulări nelimitate</b>, 24/7",
+            "models": "<b>Modele inteligente</b> incluse",
+            "apps": "Conectați <b>{count}+ aplicații</b>",
+            "logos": "Claude, ChatGPT și Grok",
+            "modelsInfo": "Vedeți modelele compatibile"
+        },
+        "plan": {
+            "monthly": "Lunar",
+            "yearly": "Anual",
+            "popular": "Popular",
+            "save": "−{percent}%",
+            "trial": "{days, plural, one {# zi gratuită} few {# zile gratuite} other {# de zile gratuite}}",
+            "perMonthHint": "{price}/lună",
+            "priceMonthly": "{price}/lună",
+            "priceYearly": "{price}/an",
+            "perMonth": "/lună",
+            "perYear": "/an"
+        },
+        "renew": {
+            "afterTrial": "{days, plural, one {# zi gratuită} few {# zile gratuite} other {# de zile gratuite}}, apoi {price}/lună. Anulați oricând.",
+            "monthly": "Se reînnoiește lunar. Anulați oricând.",
+            "yearly": "Se reînnoiește anual. Anulați oricând."
+        },
+        "cta": {
+            "startTrial": "Începeți perioada de probă",
+            "subscribe": "Abonați-vă"
+        },
+        "links": {
+            "terms": "Termeni",
+            "privacy": "Confidențialitate",
+            "restore": "Restaurați"
+        },
+        "web": "Abonați-vă pe web",
+        "failed": "Achiziția nu a reușit. Nu ați fost taxat.",
+        "unapplied": "Plătit, încă neaplicat. Încercați Restaurați peste puțin timp.",
+        "nothingToRestore": {
+            "title": "Nimic de restaurat",
+            "message": "Niciun abonament {brand} Pro nu este asociat cu acest cont."
+        },
+        "pro": {
+            "title": "Folosiți {brand} Pro",
+            "manage": "Gestionați abonamentul",
+            "web": "Abonat pe web: gestionați-l din contul {brand}.",
+            "otherStore": "{store, select, apple {Abonat prin App Store} other {Abonat prin Google Play}}: gestionați-l acolo."
+        }
+    },
+    "welcome": {
+        "badge": "{brand} Pro",
+        "title": "Bun venit în {brand} Pro",
+        "body": "Coworkerii pot începe lucrul.",
+        "cta": "Continuați"
+    },
+    "noPlan": {
+        "title": "Coworkerii vă așteaptă",
+        "body": "{days, plural, one {# zi gratuită} few {# zile gratuite} other {# de zile gratuite}}, apoi {price}/lună.",
+        "cta": "Începeți perioada de probă",
+        "bodyNoTrial": "{price}/lună. Anulați oricând.",
+        "upgrade": "Faceți upgrade"
+    },
+    "subscription": {
+        "title": "Abonament",
+        "plan": "Plan",
+        "pro": "{brand} Pro",
+        "monthly": "Lunar",
+        "yearly": "Anual",
+        "renews": "Se reînnoiește la {date}",
+        "ends": "Se încheie la {date}",
+        "trialEnds": "Proba se încheie la {date}",
+        "trial": "Probă",
+        "source": {
+            "apple": "App Store",
+            "google": "Google Play",
+            "web": "Web"
+        },
+        "manage": {
+            "apple": "Gestionați în App Store",
+            "google": "Gestionați în Google Play"
+        },
+        "restore": "Restaurați achizițiile",
+        "web": "Gestionați pe web",
+        "credit": "Credit",
+        "balance": "{amount} credite",
+        "addCredit": "Adăugați credit",
+        "options": "Opțiuni",
+        "off": "Dezactivat",
+        "addon": {
+            "machine": "Mașină",
+            "storage": "Stocare",
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "slack": "Slack Pro"
+        },
+        "storageValue": "+{gb} GB",
+        "accounts": "{count, plural, one {# cont} few {# conturi} other {# de conturi}}",
+        "size": {
+            "small": "Mică",
+            "medium": "Medie",
+            "large": "Mare"
+        },
+        "upgrade": "Treceți la Pro"
+    },
+    "sheet": {
+        "credit": {
+            "title": "Adăugați credit",
+            "reason": "Credit epuizat",
+            "pack": "{count} credite"
+        },
+        "machine": {
+            "title": "Mașină mai mare",
+            "reason": "Mașina este plină",
+            "specs": "{cpu} vCPU · {ram} GB"
+        },
+        "storage": {
+            "title": "Mai multă stocare",
+            "reason": "Stocare aproape plină",
+            "level": "+{gb} GB"
+        },
+        "slot": {
+            "title": "{app}",
+            "reason": "Contul gratuit este ocupat"
+        },
+        "current": "Curent",
+        "perMonth": "{price}/lună",
+        "buy": "Cumpărați · {price}",
+        "subscribe": "Abonați-vă · {price}/lună",
+        "choose": "Cumpărați",
+        "web": "Cumpărați pe web",
+        "held": {
+            "storage": "+{gb} GB pe web",
+            "slot": "{count, plural, one {+# cont} few {+# conturi} other {+# de conturi}} pe web",
+            "machine": "{size} pe web"
+        }
+    },
+    "trialNotice": {
+        "line": "Probă gratuită · {days, plural, one {a mai rămas # zi} few {au mai rămas # zile} other {au mai rămas # de zile}}",
+        "cta": "Treceți la Pro"
+    },
+    "models": {
+        "title": "Conectați AI-ul dorit",
+        "subtitle": "Coworkerii folosesc abonamentul sau cheia dvs. API. Modelele {brand} rămân incluse.",
+        "subscriptions": "Abonamentele dvs.",
+        "apiKeys": "Cheile dvs. API",
+        "included": "Incluse în Pro",
+        "line": "{models} și încă {count, plural, one {#} few {#} other {# de}}",
+        "openrouter": "și sute de altele",
+        "custom": {
+            "name": "Serverul dvs.",
+            "line": "Orice server compatibil OpenAI"
+        },
+        "ok": "Am înțeles"
+    },
+    "paused": {
+        "body": "Planul nu are un loc gratuit pentru coworker.",
+        "cta": "Treceți la Pro"
+    },
+    "spend": {
+        "creditsShort": "Au mai rămas doar {amount} {count, plural, one {credit} few {credite} other {de credite}}."
+    },
+    "unpriced": {
+        "title": "Prețurile nu au putut fi încărcate",
+        "retry": "Încearcă din nou"
+    }
+}

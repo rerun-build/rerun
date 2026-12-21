@@ -1,0 +1,175 @@
+{
+    "paywall": {
+        "title": "{brand} Pro로 업그레이드",
+        "trialEnded": {
+            "title": "체험이 끝났어요",
+            "subtitle": "동료가 일시 중지됐어요."
+        },
+        "close": "닫기",
+        "perks": {
+            "subscriptions": "원하는 <b>AI 구독</b> 연결",
+            "coworkers": "<b>무제한 동료</b>가 작업",
+            "team": "<b>팀 전체</b> 초대",
+            "runs": "<b>무제한 실행</b>, 24시간 내내",
+            "models": "<b>스마트 모델</b> 포함",
+            "apps": "<b>앱 {count}개 이상</b> 연결",
+            "logos": "Claude, ChatGPT, Grok",
+            "modelsInfo": "호환 모델 보기"
+        },
+        "plan": {
+            "monthly": "월간",
+            "yearly": "연간",
+            "popular": "인기",
+            "save": "−{percent}%",
+            "trial": "{days, plural, other {#일 무료}}",
+            "perMonthHint": "{price}/월",
+            "priceMonthly": "{price}/월",
+            "priceYearly": "{price}/년",
+            "perMonth": "/월",
+            "perYear": "/년"
+        },
+        "renew": {
+            "afterTrial": "{days, plural, other {#일 무료}}, 이후 월 {price}. 언제든 해지할 수 있어요.",
+            "monthly": "매월 갱신돼요. 언제든 해지할 수 있어요.",
+            "yearly": "매년 갱신돼요. 언제든 해지할 수 있어요."
+        },
+        "cta": {
+            "startTrial": "무료 체험 시작",
+            "subscribe": "구독"
+        },
+        "links": {
+            "terms": "약관",
+            "privacy": "개인정보",
+            "restore": "복원"
+        },
+        "web": "웹에서 구독",
+        "failed": "구매가 완료되지 않았어요. 결제되지 않았어요.",
+        "unapplied": "결제되었지만 아직 적용되지 않았어요. 잠시 후 복원해 보세요.",
+        "nothingToRestore": {
+            "title": "복원할 항목 없음",
+            "message": "이 계정에 연결된 {brand} Pro 구독이 없어요."
+        },
+        "pro": {
+            "title": "{brand} Pro 이용 중",
+            "manage": "구독 관리",
+            "web": "웹에서 구독했어요. {brand} 계정에서 관리하세요.",
+            "otherStore": "{store, select, apple {App Store에서 구독했어요} other {Google Play에서 구독했어요}}. 그곳에서 관리하세요."
+        }
+    },
+    "welcome": {
+        "badge": "{brand} Pro",
+        "title": "{brand} Pro에 오신 것을 환영해요",
+        "body": "이제 동료가 일을 시작할 수 있어요.",
+        "cta": "계속"
+    },
+    "noPlan": {
+        "title": "동료가 기다리고 있어요",
+        "body": "{days, plural, other {#일 무료}}, 이후 월 {price}.",
+        "cta": "무료 체험 시작",
+        "bodyNoTrial": "월 {price}. 언제든 해지할 수 있어요.",
+        "upgrade": "업그레이드"
+    },
+    "subscription": {
+        "title": "구독",
+        "plan": "요금제",
+        "pro": "{brand} Pro",
+        "monthly": "월간",
+        "yearly": "연간",
+        "renews": "{date}에 갱신",
+        "ends": "{date}에 종료",
+        "trialEnds": "체험 종료: {date}",
+        "trial": "체험",
+        "source": {
+            "apple": "App Store",
+            "google": "Google Play",
+            "web": "웹"
+        },
+        "manage": {
+            "apple": "App Store에서 관리",
+            "google": "Google Play에서 관리"
+        },
+        "restore": "구매 복원",
+        "web": "웹에서 관리",
+        "credit": "크레딧",
+        "balance": "크레딧 {amount}",
+        "addCredit": "크레딧 추가",
+        "options": "옵션",
+        "off": "끔",
+        "addon": {
+            "machine": "머신",
+            "storage": "저장 공간",
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "slack": "Slack Pro"
+        },
+        "storageValue": "+{gb} GB",
+        "accounts": "{count, plural, other {계정 #개}}",
+        "size": {
+            "small": "소",
+            "medium": "중",
+            "large": "대"
+        },
+        "upgrade": "Pro로 업그레이드"
+    },
+    "sheet": {
+        "credit": {
+            "title": "크레딧 추가",
+            "reason": "크레딧이 부족해요",
+            "pack": "크레딧 {count}"
+        },
+        "machine": {
+            "title": "더 큰 머신",
+            "reason": "머신이 가득 찼어요",
+            "specs": "{cpu} vCPU · {ram} GB"
+        },
+        "storage": {
+            "title": "저장 공간 추가",
+            "reason": "저장 공간이 거의 찼어요",
+            "level": "+{gb} GB"
+        },
+        "slot": {
+            "title": "{app}",
+            "reason": "무료 계정이 사용 중이에요"
+        },
+        "current": "현재",
+        "perMonth": "{price}/월",
+        "buy": "구매 · {price}",
+        "subscribe": "구독 · {price}/월",
+        "choose": "구매",
+        "web": "웹에서 구매",
+        "held": {
+            "storage": "웹에서 +{gb}GB",
+            "slot": "{count, plural, other {웹에서 계정 +#개}}",
+            "machine": "웹에서 {size}"
+        }
+    },
+    "trialNotice": {
+        "line": "무료 체험 · {days, plural, other {#일 남음}}",
+        "cta": "Pro로 업그레이드"
+    },
+    "models": {
+        "title": "원하는 AI를 연결하세요",
+        "subtitle": "동료는 내 구독 또는 API 키로 실행돼요. {brand} 모델도 계속 포함돼요.",
+        "subscriptions": "내 구독",
+        "apiKeys": "내 API 키",
+        "included": "Pro에 포함",
+        "line": "{models} 외 {count, plural, other {#개}}",
+        "openrouter": "외 수백 개",
+        "custom": {
+            "name": "내 서버",
+            "line": "OpenAI 호환 서버 모두"
+        },
+        "ok": "확인"
+    },
+    "paused": {
+        "body": "요금제에 무료 동료 자리가 없어요.",
+        "cta": "Pro로 업그레이드"
+    },
+    "spend": {
+        "creditsShort": "크레딧이 {amount}{count, plural, other {개}}만 남았어요."
+    },
+    "unpriced": {
+        "title": "가격을 불러오지 못했습니다",
+        "retry": "다시 시도"
+    }
+}

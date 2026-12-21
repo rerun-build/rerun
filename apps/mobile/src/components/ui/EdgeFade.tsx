@@ -7,7 +7,8 @@ import { useTheme } from '@/theme/theme'
 // instead of being cut. `solid` keeps that much of it fully opaque from the edge, for a bar that hides
 // what passes under it instead of letting it show through. `height` is how far it reaches from its
 // edge: its width at the left or the right one.
-export function EdgeFade({ edge, height, solid }: { edge: 'top' | 'bottom' | 'left' | 'right'; height: number; solid?: number }) {
+// `color`: the surface it fades into, the page's background unless the page has another.
+export function EdgeFade({ edge, height, solid, color }: { edge: 'top' | 'bottom' | 'left' | 'right'; height: number; solid?: number; color?: string }) {
     const theme = useTheme()
     const id = `fade-${edge}`
     const stops: [offset: number, opacity: number][] = solid
@@ -31,7 +32,7 @@ export function EdgeFade({ edge, height, solid }: { edge: 'top' | 'bottom' | 'le
                 <Defs>
                     <LinearGradient id={id} x1={vertical ? '0' : from} y1={vertical ? from : '0'} x2={vertical ? '0' : to} y2={vertical ? to : '0'}>
                         {stops.map(([offset, opacity]) => (
-                            <Stop key={offset} offset={offset} stopColor={theme.background} stopOpacity={opacity} />
+                            <Stop key={offset} offset={offset} stopColor={color ?? theme.background} stopOpacity={opacity} />
                         ))}
                     </LinearGradient>
                 </Defs>

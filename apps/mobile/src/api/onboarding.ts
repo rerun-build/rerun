@@ -1,4 +1,4 @@
-import { mobileApi, type ForemanIntakeRequest, type OnboardingState, type TemplateCategory } from '@rerun/contracts'
+import { mobileApi, type ForemanIntakeRequest, type ForemanTrialResult, type OnboardingState, type TemplateCategory } from '@rerun/contracts'
 
 import { hub, type Caller } from '@/api/client'
 
@@ -15,8 +15,8 @@ export async function decideIndustry(caller: Caller, input: string): Promise<Tem
 }
 
 // Whether the workspace is on once the app has asked: false for a trial already spent.
-export async function startWorkspace(caller: Caller): Promise<boolean> {
-    return (await hub(mobileApi.startOnboardingTrial, caller)).entitled
+export async function startWorkspace(caller: Caller): Promise<ForemanTrialResult> {
+    return hub(mobileApi.startOnboardingTrial, caller)
 }
 
 export async function claimEngine(caller: Caller): Promise<void> {

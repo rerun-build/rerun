@@ -1,0 +1,175 @@
+{
+    "paywall": {
+        "title": "Перейдіть на {brand} Pro",
+        "trialEnded": {
+            "title": "Пробний період завершився",
+            "subtitle": "Ваші колеги на паузі."
+        },
+        "close": "Закрити",
+        "perks": {
+            "subscriptions": "Підключіть <b>ШІ-підписку</b> на ваш вибір",
+            "coworkers": "<b>Необмежена кількість колег</b> за роботою",
+            "team": "Запросіть <b>всю команду</b>",
+            "runs": "<b>Запуски без ліміту</b>, 24/7",
+            "models": "<b>Розумні моделі</b> у комплекті",
+            "apps": "<b>{count}+ застосунків</b>",
+            "logos": "Claude, ChatGPT і Grok",
+            "modelsInfo": "Переглянути сумісні моделі"
+        },
+        "plan": {
+            "monthly": "Щомісяця",
+            "yearly": "Щороку",
+            "popular": "Популярний",
+            "save": "−{percent}%",
+            "trial": "{days, plural, one {# день безкоштовно} few {# дні безкоштовно} many {# днів безкоштовно} other {# дня безкоштовно}}",
+            "perMonthHint": "{price}/міс.",
+            "priceMonthly": "{price}/міс.",
+            "priceYearly": "{price}/рік",
+            "perMonth": "/міс.",
+            "perYear": "/рік"
+        },
+        "renew": {
+            "afterTrial": "{days, plural, one {# день безкоштовно} few {# дні безкоштовно} many {# днів безкоштовно} other {# дня безкоштовно}}, далі {price}/місяць. Скасуйте будь-коли.",
+            "monthly": "Продовжується щомісяця. Скасуйте будь-коли.",
+            "yearly": "Продовжується щороку. Скасуйте будь-коли."
+        },
+        "cta": {
+            "startTrial": "Почати пробний період",
+            "subscribe": "Підписатися"
+        },
+        "links": {
+            "terms": "Умови",
+            "privacy": "Конфіденційність",
+            "restore": "Відновити"
+        },
+        "web": "Підписатися на сайті",
+        "failed": "Покупку не виконано. Гроші не списано.",
+        "unapplied": "Оплачено, ще не застосовано. Відновіть трохи згодом.",
+        "nothingToRestore": {
+            "title": "Нічого відновлювати",
+            "message": "До цього облікового запису не привʼязано підписку {brand} Pro."
+        },
+        "pro": {
+            "title": "У вас {brand} Pro",
+            "manage": "Керувати підпискою",
+            "web": "Підписку оформлено на сайті: керуйте нею в обліковому записі {brand}.",
+            "otherStore": "{store, select, apple {Підписку оформлено в App Store} other {Підписку оформлено в Google Play}}: керуйте нею там."
+        }
+    },
+    "welcome": {
+        "badge": "{brand} Pro",
+        "title": "Вітаємо у {brand} Pro",
+        "body": "Ваші колеги можуть братися до роботи.",
+        "cta": "Продовжити"
+    },
+    "noPlan": {
+        "title": "Ваші колеги чекають",
+        "body": "{days, plural, one {# день безкоштовно} few {# дні безкоштовно} many {# днів безкоштовно} other {# дня безкоштовно}}, далі {price}/місяць.",
+        "cta": "Почати пробний період",
+        "bodyNoTrial": "{price}/місяць. Скасуйте будь-коли.",
+        "upgrade": "Оновити"
+    },
+    "subscription": {
+        "title": "Підписка",
+        "plan": "Тариф",
+        "pro": "{brand} Pro",
+        "monthly": "Щомісяця",
+        "yearly": "Щороку",
+        "renews": "Продовження {date}",
+        "ends": "Завершується {date}",
+        "trialEnds": "Пробний період до {date}",
+        "trial": "Пробний період",
+        "source": {
+            "apple": "App Store",
+            "google": "Google Play",
+            "web": "Сайт"
+        },
+        "manage": {
+            "apple": "Керувати в App Store",
+            "google": "Керувати в Google Play"
+        },
+        "restore": "Відновити покупки",
+        "web": "Керувати на сайті",
+        "credit": "Кредити",
+        "balance": "{amount} кредитів",
+        "addCredit": "Додати кредити",
+        "options": "Опції",
+        "off": "Вимкнено",
+        "addon": {
+            "machine": "Машина",
+            "storage": "Сховище",
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "slack": "Slack Pro"
+        },
+        "storageValue": "+{gb} ГБ",
+        "accounts": "{count, plural, one {# обліковий запис} few {# облікові записи} many {# облікових записів} other {# облікового запису}}",
+        "size": {
+            "small": "Малий",
+            "medium": "Середній",
+            "large": "Великий"
+        },
+        "upgrade": "Перейти на Pro"
+    },
+    "sheet": {
+        "credit": {
+            "title": "Додати кредити",
+            "reason": "Кредити закінчилися",
+            "pack": "{count} кредитів"
+        },
+        "machine": {
+            "title": "Потужніша машина",
+            "reason": "Ваша машина заповнена",
+            "specs": "{cpu} vCPU · {ram} ГБ"
+        },
+        "storage": {
+            "title": "Більше сховища",
+            "reason": "Сховище майже заповнене",
+            "level": "+{gb} ГБ"
+        },
+        "slot": {
+            "title": "{app}",
+            "reason": "Безкоштовний акаунт зайнятий"
+        },
+        "current": "Поточний",
+        "perMonth": "{price}/міс.",
+        "buy": "Купити · {price}",
+        "subscribe": "Підписатися · {price}/міс.",
+        "choose": "Купити",
+        "web": "Купити на сайті",
+        "held": {
+            "storage": "+{gb} ГБ у вебверсії",
+            "slot": "{count, plural, one {+# акаунт} few {+# акаунти} many {+# акаунтів} other {+# акаунта}} у вебверсії",
+            "machine": "{size} у вебверсії"
+        }
+    },
+    "trialNotice": {
+        "line": "Пробний період · {days, plural, one {залишився # день} few {залишилося # дні} many {залишилося # днів} other {залишилося # дня}}",
+        "cta": "Перейти на Pro"
+    },
+    "models": {
+        "title": "Підключіть ШІ на ваш вибір",
+        "subtitle": "Ваші колеги працюють на вашій підписці або вашому API-ключі. Моделі {brand} залишаються у комплекті.",
+        "subscriptions": "Ваші підписки",
+        "apiKeys": "Ваші API-ключі",
+        "included": "У комплекті з Pro",
+        "line": "{models} і ще {count, plural, one {#} few {#} many {#} other {#}}",
+        "openrouter": "і ще сотні",
+        "custom": {
+            "name": "Ваш сервер",
+            "line": "Будь-який сервер, сумісний з OpenAI"
+        },
+        "ok": "Зрозуміло"
+    },
+    "paused": {
+        "body": "У вашому тарифі немає вільного місця для колеги.",
+        "cta": "Перейти на Pro"
+    },
+    "spend": {
+        "creditsShort": "Залишилося лише {amount} {count, plural, one {кредит} few {кредити} many {кредитів} other {кредиту}}."
+    },
+    "unpriced": {
+        "title": "Не вдалося завантажити ціни",
+        "retry": "Спробувати ще раз"
+    }
+}

@@ -1,0 +1,175 @@
+{
+    "paywall": {
+        "title": "{brand} Proにアップグレード",
+        "trialEnded": {
+            "title": "無料トライアルが終了しました",
+            "subtitle": "コワーカーは一時停止中です。"
+        },
+        "close": "閉じる",
+        "perks": {
+            "subscriptions": "お好きな<b>AIサブスクリプション</b>を接続",
+            "coworkers": "<b>コワーカー無制限</b>で稼働",
+            "team": "<b>チーム全員</b>を招待",
+            "runs": "<b>実行無制限</b>、24時間365日",
+            "models": "<b>スマートモデル</b>を含む",
+            "apps": "<b>{count}以上のアプリ</b>を接続",
+            "logos": "Claude、ChatGPT、Grok",
+            "modelsInfo": "対応モデルを見る"
+        },
+        "plan": {
+            "monthly": "月額",
+            "yearly": "年額",
+            "popular": "人気",
+            "save": "−{percent}%",
+            "trial": "{days, plural, other {#日間無料}}",
+            "perMonthHint": "{price}/月",
+            "priceMonthly": "{price}/月",
+            "priceYearly": "{price}/年",
+            "perMonth": "/月",
+            "perYear": "/年"
+        },
+        "renew": {
+            "afterTrial": "{days, plural, other {#日間無料}}、その後は月額{price}。いつでも解約できます。",
+            "monthly": "毎月自動更新。いつでも解約できます。",
+            "yearly": "毎年自動更新。いつでも解約できます。"
+        },
+        "cta": {
+            "startTrial": "無料トライアルを開始",
+            "subscribe": "登録する"
+        },
+        "links": {
+            "terms": "利用規約",
+            "privacy": "プライバシー",
+            "restore": "復元"
+        },
+        "web": "Webで登録",
+        "failed": "購入できませんでした。請求はされていません。",
+        "unapplied": "支払い済みですが、まだ反映されていません。少し待ってから復元してください。",
+        "nothingToRestore": {
+            "title": "復元するものがありません",
+            "message": "このアカウントに{brand} Proのサブスクリプションは紐づいていません。"
+        },
+        "pro": {
+            "title": "{brand} Proをご利用中です",
+            "manage": "サブスクリプションを管理",
+            "web": "Webで登録済みです。{brand}アカウントから管理してください。",
+            "otherStore": "{store, select, apple {App Storeで登録済みです} other {Google Playで登録済みです}}。そちらで管理してください。"
+        }
+    },
+    "welcome": {
+        "badge": "{brand} Pro",
+        "title": "{brand} Proへようこそ",
+        "body": "コワーカーが作業を始められます。",
+        "cta": "続ける"
+    },
+    "noPlan": {
+        "title": "コワーカーが待っています",
+        "body": "{days, plural, other {#日間無料}}、その後は月額{price}。",
+        "cta": "無料トライアルを開始",
+        "bodyNoTrial": "月額{price}。いつでも解約できます。",
+        "upgrade": "アップグレード"
+    },
+    "subscription": {
+        "title": "サブスクリプション",
+        "plan": "プラン",
+        "pro": "{brand} Pro",
+        "monthly": "月額",
+        "yearly": "年額",
+        "renews": "{date}に更新",
+        "ends": "{date}に終了",
+        "trialEnds": "トライアルは{date}に終了",
+        "trial": "トライアル",
+        "source": {
+            "apple": "App Store",
+            "google": "Google Play",
+            "web": "Web"
+        },
+        "manage": {
+            "apple": "App Storeで管理",
+            "google": "Google Playで管理"
+        },
+        "restore": "購入を復元",
+        "web": "Webで管理",
+        "credit": "クレジット",
+        "balance": "{amount}クレジット",
+        "addCredit": "クレジットを追加",
+        "options": "オプション",
+        "off": "オフ",
+        "addon": {
+            "machine": "マシン",
+            "storage": "ストレージ",
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "slack": "Slack Pro"
+        },
+        "storageValue": "+{gb} GB",
+        "accounts": "{count, plural, other {#アカウント}}",
+        "size": {
+            "small": "小",
+            "medium": "中",
+            "large": "大"
+        },
+        "upgrade": "Proにアップグレード"
+    },
+    "sheet": {
+        "credit": {
+            "title": "クレジットを追加",
+            "reason": "クレジットがありません",
+            "pack": "{count}クレジット"
+        },
+        "machine": {
+            "title": "より大きなマシン",
+            "reason": "マシンがいっぱいです",
+            "specs": "{cpu} vCPU · {ram} GB"
+        },
+        "storage": {
+            "title": "ストレージを追加",
+            "reason": "ストレージの空きがわずかです",
+            "level": "+{gb} GB"
+        },
+        "slot": {
+            "title": "{app}",
+            "reason": "無料アカウントは使用中です"
+        },
+        "current": "現在のプラン",
+        "perMonth": "{price}/月",
+        "buy": "購入 · {price}",
+        "subscribe": "登録 · {price}/月",
+        "choose": "購入",
+        "web": "Webで購入",
+        "held": {
+            "storage": "ウェブで +{gb} GB",
+            "slot": "{count, plural, other {ウェブで +# アカウント}}",
+            "machine": "ウェブで {size}"
+        }
+    },
+    "trialNotice": {
+        "line": "無料トライアル · 残り{days, plural, other {#日}}",
+        "cta": "Proにアップグレード"
+    },
+    "models": {
+        "title": "お好きなAIを接続",
+        "subtitle": "コワーカーはあなたのサブスクリプションまたはAPIキーで動きます。{brand}のモデルも引き続き含まれます。",
+        "subscriptions": "あなたのサブスクリプション",
+        "apiKeys": "あなたのAPIキー",
+        "included": "Proに含まれる",
+        "line": "{models}ほか{count, plural, other {#件}}",
+        "openrouter": "ほか数百件",
+        "custom": {
+            "name": "あなたのサーバー",
+            "line": "OpenAI互換のサーバーならどれでも"
+        },
+        "ok": "了解"
+    },
+    "paused": {
+        "body": "お使いのプランには無料のコワーカー枠がありません。",
+        "cta": "Proにアップグレード"
+    },
+    "spend": {
+        "creditsShort": "残り{amount}{count, plural, other {クレジット}}のみです。"
+    },
+    "unpriced": {
+        "title": "価格を読み込めませんでした",
+        "retry": "再試行"
+    }
+}

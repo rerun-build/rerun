@@ -1,0 +1,175 @@
+{
+    "paywall": {
+        "title": "לשדרג ל-{brand} Pro",
+        "trialEnded": {
+            "title": "תקופת הניסיון הסתיימה",
+            "subtitle": "העמיתים שלך מושהים."
+        },
+        "close": "סגירה",
+        "perks": {
+            "subscriptions": "חבר את <b>מנוי ה-AI</b> שבחרת",
+            "coworkers": "<b>עמיתים ללא הגבלה</b> בעבודה",
+            "team": "הזמן את <b>כל הצוות</b>",
+            "runs": "<b>הרצות ללא הגבלה</b>, 24/7",
+            "models": "<b>מודלים חכמים</b> כלולים",
+            "apps": "חבר <b>{count}+ אפליקציות</b>",
+            "logos": "Claude, ChatGPT ו-Grok",
+            "modelsInfo": "הצגת מודלים תואמים"
+        },
+        "plan": {
+            "monthly": "חודשי",
+            "yearly": "שנתי",
+            "popular": "פופולרי",
+            "save": "−{percent}%",
+            "trial": "{days, plural, one {יום חינם} two {יומיים חינם} other {# ימים חינם}}",
+            "perMonthHint": "{price}/חודש",
+            "priceMonthly": "{price}/חודש",
+            "priceYearly": "{price}/שנה",
+            "perMonth": "/חודש",
+            "perYear": "/שנה"
+        },
+        "renew": {
+            "afterTrial": "{days, plural, one {יום חינם} two {יומיים חינם} other {# ימים חינם}}, ואז {price} לחודש. אפשר לבטל בכל עת.",
+            "monthly": "מתחדש כל חודש. אפשר לבטל בכל עת.",
+            "yearly": "מתחדש כל שנה. אפשר לבטל בכל עת."
+        },
+        "cta": {
+            "startTrial": "להתחיל ניסיון חינם",
+            "subscribe": "להירשם כמנוי"
+        },
+        "links": {
+            "terms": "תנאים",
+            "privacy": "פרטיות",
+            "restore": "שחזור"
+        },
+        "web": "להירשם כמנוי באתר",
+        "failed": "הרכישה לא הושלמה. לא חויבת.",
+        "unapplied": "שולם, עדיין לא הוחל. נסה שחזור בעוד רגע.",
+        "nothingToRestore": {
+            "title": "אין מה לשחזר",
+            "message": "אין מנוי {brand} Pro שמקושר לחשבון הזה."
+        },
+        "pro": {
+            "title": "אתה ב-{brand} Pro",
+            "manage": "ניהול מנוי",
+            "web": "נרשמת באתר: נהל את המנוי מחשבון {brand} שלך.",
+            "otherStore": "{store, select, apple {נרשמת דרך App Store} other {נרשמת דרך Google Play}}: נהל את המנוי שם."
+        }
+    },
+    "welcome": {
+        "badge": "{brand} Pro",
+        "title": "ברוך הבא ל-{brand} Pro",
+        "body": "העמיתים שלך יכולים להתחיל לעבוד.",
+        "cta": "המשך"
+    },
+    "noPlan": {
+        "title": "העמיתים שלך מחכים",
+        "body": "{days, plural, one {יום חינם} two {יומיים חינם} other {# ימים חינם}}, ואז {price} לחודש.",
+        "cta": "להתחיל ניסיון חינם",
+        "bodyNoTrial": "{price} לחודש. אפשר לבטל בכל עת.",
+        "upgrade": "שדרוג"
+    },
+    "subscription": {
+        "title": "מנוי",
+        "plan": "תוכנית",
+        "pro": "{brand} Pro",
+        "monthly": "חודשי",
+        "yearly": "שנתי",
+        "renews": "מתחדש ב-{date}",
+        "ends": "מסתיים ב-{date}",
+        "trialEnds": "הניסיון מסתיים ב-{date}",
+        "trial": "ניסיון",
+        "source": {
+            "apple": "App Store",
+            "google": "Google Play",
+            "web": "אתר"
+        },
+        "manage": {
+            "apple": "ניהול ב-App Store",
+            "google": "ניהול ב-Google Play"
+        },
+        "restore": "שחזור רכישות",
+        "web": "ניהול באתר",
+        "credit": "קרדיט",
+        "balance": "{amount} קרדיטים",
+        "addCredit": "הוספת קרדיט",
+        "options": "אפשרויות",
+        "off": "כבוי",
+        "addon": {
+            "machine": "מכונה",
+            "storage": "אחסון",
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "slack": "Slack Pro"
+        },
+        "storageValue": "+{gb} GB",
+        "accounts": "{count, plural, one {חשבון #} two {# חשבונות} other {# חשבונות}}",
+        "size": {
+            "small": "קטנה",
+            "medium": "בינונית",
+            "large": "גדולה"
+        },
+        "upgrade": "שדרוג ל-Pro"
+    },
+    "sheet": {
+        "credit": {
+            "title": "הוספת קרדיט",
+            "reason": "נגמר הקרדיט",
+            "pack": "{count} קרדיטים"
+        },
+        "machine": {
+            "title": "מכונה גדולה יותר",
+            "reason": "המכונה שלך מלאה",
+            "specs": "{cpu} vCPU · {ram} GB"
+        },
+        "storage": {
+            "title": "עוד אחסון",
+            "reason": "האחסון כמעט מלא",
+            "level": "+{gb} GB"
+        },
+        "slot": {
+            "title": "{app}",
+            "reason": "החשבון החינמי שלך תפוס"
+        },
+        "current": "נוכחי",
+        "perMonth": "{price}/חודש",
+        "buy": "רכישה · {price}",
+        "subscribe": "הרשמה · {price}/חודש",
+        "choose": "רכישה",
+        "web": "לקנות באתר",
+        "held": {
+            "storage": "+{gb} GB באתר",
+            "slot": "{count, plural, one {+# חשבון} other {+# חשבונות}} באתר",
+            "machine": "{size} באתר"
+        }
+    },
+    "trialNotice": {
+        "line": "ניסיון חינם · {days, plural, one {נשאר יום} two {נשארו יומיים} other {נשארו # ימים}}",
+        "cta": "שדרוג ל-Pro"
+    },
+    "models": {
+        "title": "חבר את ה-AI שבחרת",
+        "subtitle": "העמיתים שלך פועלים על המנוי או על מפתח ה-API שלך. המודלים של {brand} נשארים כלולים.",
+        "subscriptions": "המנויים שלך",
+        "apiKeys": "מפתחות ה-API שלך",
+        "included": "כלול ב-Pro",
+        "line": "{models} ועוד {count, plural, one {#} two {#} other {#}}",
+        "openrouter": "ועוד מאות",
+        "custom": {
+            "name": "השרת שלך",
+            "line": "כל שרת תואם OpenAI"
+        },
+        "ok": "הבנתי"
+    },
+    "paused": {
+        "body": "בתוכנית שלך אין מקום פנוי לעמית.",
+        "cta": "שדרוג ל-Pro"
+    },
+    "spend": {
+        "creditsShort": "נשארו רק {amount} {count, plural, one {קרדיט} two {קרדיטים} other {קרדיטים}}."
+    },
+    "unpriced": {
+        "title": "לא ניתן לטעון את המחירים",
+        "retry": "לנסות שוב"
+    }
+}

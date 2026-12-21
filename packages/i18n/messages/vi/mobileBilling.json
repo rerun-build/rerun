@@ -1,0 +1,175 @@
+{
+    "paywall": {
+        "title": "Nâng cấp lên {brand} Pro",
+        "trialEnded": {
+            "title": "Bản dùng thử đã hết hạn",
+            "subtitle": "Các coworker của bạn đang tạm dừng."
+        },
+        "close": "Đóng",
+        "perks": {
+            "subscriptions": "Kết nối <b>gói đăng ký AI</b> bạn chọn",
+            "coworkers": "<b>Không giới hạn coworker</b> làm việc",
+            "team": "Mời <b>cả nhóm</b> của bạn",
+            "runs": "<b>Không giới hạn lượt chạy</b>, 24/7",
+            "models": "Đã gồm các <b>model thông minh</b>",
+            "apps": "Kết nối <b>hơn {count} ứng dụng</b>",
+            "logos": "Claude, ChatGPT và Grok",
+            "modelsInfo": "Xem các model tương thích"
+        },
+        "plan": {
+            "monthly": "Hàng tháng",
+            "yearly": "Hàng năm",
+            "popular": "Phổ biến",
+            "save": "−{percent}%",
+            "trial": "{days, plural, other {Miễn phí # ngày}}",
+            "perMonthHint": "{price}/tháng",
+            "priceMonthly": "{price}/tháng",
+            "priceYearly": "{price}/năm",
+            "perMonth": "/tháng",
+            "perYear": "/năm"
+        },
+        "renew": {
+            "afterTrial": "{days, plural, other {Miễn phí # ngày}}, sau đó {price}/tháng. Hủy bất cứ lúc nào.",
+            "monthly": "Gia hạn hàng tháng. Hủy bất cứ lúc nào.",
+            "yearly": "Gia hạn hàng năm. Hủy bất cứ lúc nào."
+        },
+        "cta": {
+            "startTrial": "Dùng thử miễn phí",
+            "subscribe": "Đăng ký"
+        },
+        "links": {
+            "terms": "Điều khoản",
+            "privacy": "Quyền riêng tư",
+            "restore": "Khôi phục"
+        },
+        "web": "Đăng ký trên web",
+        "failed": "Giao dịch không thành công. Bạn chưa bị trừ tiền.",
+        "unapplied": "Đã thanh toán, chưa được áp dụng. Hãy thử Khôi phục sau giây lát.",
+        "nothingToRestore": {
+            "title": "Không có gì để khôi phục",
+            "message": "Không có gói {brand} Pro nào liên kết với tài khoản này."
+        },
+        "pro": {
+            "title": "Bạn đang dùng {brand} Pro",
+            "manage": "Quản lý gói đăng ký",
+            "web": "Đã đăng ký trên web: hãy quản lý trong tài khoản {brand} của bạn.",
+            "otherStore": "{store, select, apple {Đã đăng ký qua App Store} other {Đã đăng ký qua Google Play}}: hãy quản lý ở đó."
+        }
+    },
+    "welcome": {
+        "badge": "{brand} Pro",
+        "title": "Chào mừng đến với {brand} Pro",
+        "body": "Các coworker của bạn đã sẵn sàng làm việc.",
+        "cta": "Tiếp tục"
+    },
+    "noPlan": {
+        "title": "Các coworker của bạn đang chờ",
+        "body": "{days, plural, other {Miễn phí # ngày}}, sau đó {price}/tháng.",
+        "cta": "Dùng thử miễn phí",
+        "bodyNoTrial": "{price}/tháng. Hủy bất cứ lúc nào.",
+        "upgrade": "Nâng cấp"
+    },
+    "subscription": {
+        "title": "Gói đăng ký",
+        "plan": "Gói",
+        "pro": "{brand} Pro",
+        "monthly": "Hàng tháng",
+        "yearly": "Hàng năm",
+        "renews": "Gia hạn {date}",
+        "ends": "Kết thúc {date}",
+        "trialEnds": "Dùng thử đến {date}",
+        "trial": "Dùng thử",
+        "source": {
+            "apple": "App Store",
+            "google": "Google Play",
+            "web": "Web"
+        },
+        "manage": {
+            "apple": "Quản lý trong App Store",
+            "google": "Quản lý trong Google Play"
+        },
+        "restore": "Khôi phục giao dịch mua",
+        "web": "Quản lý trên web",
+        "credit": "Credit",
+        "balance": "{amount} credit",
+        "addCredit": "Thêm credit",
+        "options": "Tùy chọn",
+        "off": "Tắt",
+        "addon": {
+            "machine": "Máy",
+            "storage": "Dung lượng",
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "slack": "Slack Pro"
+        },
+        "storageValue": "+{gb} GB",
+        "accounts": "{count, plural, other {# tài khoản}}",
+        "size": {
+            "small": "Nhỏ",
+            "medium": "Vừa",
+            "large": "Lớn"
+        },
+        "upgrade": "Nâng cấp lên Pro"
+    },
+    "sheet": {
+        "credit": {
+            "title": "Thêm credit",
+            "reason": "Hết credit",
+            "pack": "{count} credit"
+        },
+        "machine": {
+            "title": "Máy mạnh hơn",
+            "reason": "Máy của bạn đã đầy",
+            "specs": "{cpu} vCPU · {ram} GB"
+        },
+        "storage": {
+            "title": "Thêm dung lượng",
+            "reason": "Dung lượng gần đầy",
+            "level": "+{gb} GB"
+        },
+        "slot": {
+            "title": "{app}",
+            "reason": "Tài khoản miễn phí đã dùng"
+        },
+        "current": "Hiện tại",
+        "perMonth": "{price}/tháng",
+        "buy": "Mua · {price}",
+        "subscribe": "Đăng ký · {price}/tháng",
+        "choose": "Mua",
+        "web": "Mua trên web",
+        "held": {
+            "storage": "+{gb} GB trên web",
+            "slot": "{count, plural, other {+# tài khoản}} trên web",
+            "machine": "{size} trên web"
+        }
+    },
+    "trialNotice": {
+        "line": "Dùng thử miễn phí · {days, plural, other {còn # ngày}}",
+        "cta": "Nâng cấp lên Pro"
+    },
+    "models": {
+        "title": "Kết nối AI bạn chọn",
+        "subtitle": "Các coworker chạy bằng gói đăng ký hoặc khóa API của bạn. Các model của {brand} vẫn được gồm sẵn.",
+        "subscriptions": "Gói đăng ký của bạn",
+        "apiKeys": "Khóa API của bạn",
+        "included": "Đã gồm trong Pro",
+        "line": "{models} và {count, plural, other {# model khác}}",
+        "openrouter": "và hàng trăm model khác",
+        "custom": {
+            "name": "Máy chủ của bạn",
+            "line": "Mọi máy chủ tương thích OpenAI"
+        },
+        "ok": "Đã hiểu"
+    },
+    "paused": {
+        "body": "Gói của bạn không còn chỗ trống cho coworker.",
+        "cta": "Nâng cấp lên Pro"
+    },
+    "spend": {
+        "creditsShort": "Chỉ còn {amount} {count, plural, other {credit}}."
+    },
+    "unpriced": {
+        "title": "Không tải được giá",
+        "retry": "Thử lại"
+    }
+}

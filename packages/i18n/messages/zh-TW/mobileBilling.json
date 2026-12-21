@@ -1,0 +1,175 @@
+{
+    "paywall": {
+        "title": "升級至 {brand} Pro",
+        "trialEnded": {
+            "title": "您的試用已結束",
+            "subtitle": "您的同事已暫停。"
+        },
+        "close": "關閉",
+        "perks": {
+            "subscriptions": "連結<b>您選擇的 AI 訂閱</b>",
+            "coworkers": "<b>不限數量的同事</b>為您工作",
+            "team": "邀請<b>整個團隊</b>",
+            "runs": "<b>不限次數的執行</b>，全天候 24/7",
+            "models": "包含<b>智慧模型</b>",
+            "apps": "連結<b>{count}+ 個應用程式</b>",
+            "logos": "Claude、ChatGPT 和 Grok",
+            "modelsInfo": "檢視相容的模型"
+        },
+        "plan": {
+            "monthly": "按月",
+            "yearly": "按年",
+            "popular": "熱門",
+            "save": "−{percent}%",
+            "trial": "{days, plural, other {免費 # 天}}",
+            "perMonthHint": "{price}/月",
+            "priceMonthly": "{price}/月",
+            "priceYearly": "{price}/年",
+            "perMonth": "/月",
+            "perYear": "/年"
+        },
+        "renew": {
+            "afterTrial": "{days, plural, other {免費 # 天}}，之後 {price}/月。隨時可取消。",
+            "monthly": "按月續訂。隨時可取消。",
+            "yearly": "按年續訂。隨時可取消。"
+        },
+        "cta": {
+            "startTrial": "開始免費試用",
+            "subscribe": "訂閱"
+        },
+        "links": {
+            "terms": "條款",
+            "privacy": "隱私權",
+            "restore": "還原"
+        },
+        "web": "在網頁上訂閱",
+        "failed": "購買未成功。您未被扣款。",
+        "unapplied": "已付款，尚未生效。請稍後嘗試還原。",
+        "nothingToRestore": {
+            "title": "沒有可還原的內容",
+            "message": "此帳號未連結 {brand} Pro 訂閱。"
+        },
+        "pro": {
+            "title": "您正在使用 {brand} Pro",
+            "manage": "管理訂閱",
+            "web": "已在網頁上訂閱：請在您的 {brand} 帳號中管理。",
+            "otherStore": "{store, select, apple {已透過 App Store 訂閱} other {已透過 Google Play 訂閱}}：請在那裡管理。"
+        }
+    },
+    "welcome": {
+        "badge": "{brand} Pro",
+        "title": "歡迎使用 {brand} Pro",
+        "body": "您的同事可以開始工作了。",
+        "cta": "繼續"
+    },
+    "noPlan": {
+        "title": "您的同事在等您",
+        "body": "{days, plural, other {免費 # 天}}，之後 {price}/月。",
+        "cta": "開始免費試用",
+        "bodyNoTrial": "{price}/月。隨時可取消。",
+        "upgrade": "升級"
+    },
+    "subscription": {
+        "title": "訂閱",
+        "plan": "方案",
+        "pro": "{brand} Pro",
+        "monthly": "按月",
+        "yearly": "按年",
+        "renews": "{date} 續訂",
+        "ends": "{date} 結束",
+        "trialEnds": "試用至 {date}",
+        "trial": "試用",
+        "source": {
+            "apple": "App Store",
+            "google": "Google Play",
+            "web": "網頁"
+        },
+        "manage": {
+            "apple": "在 App Store 中管理",
+            "google": "在 Google Play 中管理"
+        },
+        "restore": "還原購買",
+        "web": "在網頁上管理",
+        "credit": "點數",
+        "balance": "{amount} 點數",
+        "addCredit": "新增點數",
+        "options": "選項",
+        "off": "關閉",
+        "addon": {
+            "machine": "機器",
+            "storage": "儲存空間",
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "slack": "Slack Pro"
+        },
+        "storageValue": "+{gb} GB",
+        "accounts": "{count, plural, other {# 個帳號}}",
+        "size": {
+            "small": "小",
+            "medium": "中",
+            "large": "大"
+        },
+        "upgrade": "升級至 Pro"
+    },
+    "sheet": {
+        "credit": {
+            "title": "新增點數",
+            "reason": "點數已用完",
+            "pack": "{count} 點數"
+        },
+        "machine": {
+            "title": "更大的機器",
+            "reason": "您的機器已滿",
+            "specs": "{cpu} vCPU · {ram} GB"
+        },
+        "storage": {
+            "title": "更多儲存空間",
+            "reason": "儲存空間快滿了",
+            "level": "+{gb} GB"
+        },
+        "slot": {
+            "title": "{app}",
+            "reason": "您的免費帳號已被占用"
+        },
+        "current": "目前",
+        "perMonth": "{price}/月",
+        "buy": "購買 · {price}",
+        "subscribe": "訂閱 · {price}/月",
+        "choose": "購買",
+        "web": "在網頁上購買",
+        "held": {
+            "storage": "網頁版 +{gb} GB",
+            "slot": "{count, plural, other {網頁版 +# 個帳號}}",
+            "machine": "網頁版 {size}"
+        }
+    },
+    "trialNotice": {
+        "line": "免費試用 · {days, plural, other {剩餘 # 天}}",
+        "cta": "升級至 Pro"
+    },
+    "models": {
+        "title": "連結您選擇的 AI",
+        "subtitle": "您的同事使用您的訂閱或 API 金鑰執行。{brand} 的模型仍包含在內。",
+        "subscriptions": "您的訂閱",
+        "apiKeys": "您的 API 金鑰",
+        "included": "Pro 已包含",
+        "line": "{models} 等 {count, plural, other {另外 # 個}}",
+        "openrouter": "以及數百個其他模型",
+        "custom": {
+            "name": "您的伺服器",
+            "line": "任何相容 OpenAI 的伺服器"
+        },
+        "ok": "知道了"
+    },
+    "paused": {
+        "body": "您的方案沒有空閒的同事名額。",
+        "cta": "升級至 Pro"
+    },
+    "spend": {
+        "creditsShort": "僅剩 {amount} {count, plural, other {點數}}。"
+    },
+    "unpriced": {
+        "title": "無法載入價格",
+        "retry": "重試"
+    }
+}

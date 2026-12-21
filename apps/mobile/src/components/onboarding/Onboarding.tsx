@@ -10,6 +10,7 @@ import { joinWorkspaceGroup, track } from '@/lib/analytics'
 import { pushAvailable, pushPermission, turnOnPush } from '@/notifications/push'
 
 import { BlockedNotice } from './notices'
+import { OnboardingPurchase } from './OnboardingPurchase'
 import { QuestionsView } from './questions/QuestionsView'
 import { useQuestions, type QuestionsProgress, type QuestionStep } from './questions/useQuestions'
 import { SetupScreen, type SetupPhase } from './SetupScreen'
@@ -18,8 +19,9 @@ import { setUpWorkspace } from './workspace-setup'
 const RESUMABLE: readonly string[] = ['notifications', 'team', 'apps'] satisfies QuestionStep[]
 
 // The onboarding of a new workspace on the phone: its questions, then the workspace and its machine
-// start while the Chief of Staff wakes up and says hello. Nothing is sold here: the workspace starts
-// without a card. `onRefused`: the hub turned the start away, where it stands is read again.
+// start while the Chief of Staff wakes up and says hello. Where the store sells the plan to this build,
+// its paywall comes first and the machine starts once the plan is bought; elsewhere the workspace
+// starts without a card. `onRefused`: the hub turned the start away, where it stands is read again.
 export function Onboarding({ state, onDone, onRefused }: { state: OnboardingState; onDone: () => void; onRefused: () => void }) {
     const caller = useCaller()
     const progress = caller ? cachedOnboardingProgress(caller.workspaceId) : null
@@ -99,6 +101,7 @@ function Setup({ firstName, onDone, onRefused }: { firstName: string | null; onD
     const caller = useCaller()
     const [phase, setPhase] = useState<SetupPhase>('machine')
     const [blocked, setBlocked] = useState(false)
+    const [purchase, setPurchase] = useState(false)
     const [attempt, setAttempt] = useState(0)
 
     useEffect(() => {
@@ -117,6 +120,7 @@ function Setup({ firstName, onDone, onRefused }: { firstName: string | null; onD
             }
             if (outcome === 'refused') return onRefused()
             if (outcome === 'blocked') return setBlocked(true)
+            if (outcome === 'purchase') return setPurchase(true)
             // Only a machine claimed and still waking may be entered anyway: a step that failed is tried again.
             setPhase(outcome === 'slow' ? 'slow' : 'failed')
         })
@@ -140,6 +144,16 @@ function Setup({ firstName, onDone, onRefused }: { firstName: string | null; onD
     }
 
     if (blocked) return <BlockedNotice />
+    if (purchase)
+        return (
+            <OnboardingPurchase
+                onPurchased={() => {
+                    setPurchase(false)
+                    setPhase('machine')
+                    setAttempt(current => current + 1)
+                }}
+            />
+        )
     return (
         <SetupScreen
             phase={phase}

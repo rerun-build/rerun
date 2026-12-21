@@ -1,0 +1,175 @@
+{
+    "paywall": {
+        "title": "Upgrade naar {brand} Pro",
+        "trialEnded": {
+            "title": "Je proefperiode is afgelopen",
+            "subtitle": "Je coworkers zijn gepauzeerd."
+        },
+        "close": "Sluiten",
+        "perks": {
+            "subscriptions": "Koppel <b>het AI-abonnement</b> van je keuze",
+            "coworkers": "<b>Onbeperkt coworkers</b> aan het werk",
+            "team": "Nodig <b>je hele team</b> uit",
+            "runs": "<b>Onbeperkt runs</b>, 24/7",
+            "models": "<b>Slimme modellen</b> inbegrepen",
+            "apps": "Koppel <b>{count}+ apps</b>",
+            "logos": "Claude, ChatGPT en Grok",
+            "modelsInfo": "Bekijk compatibele modellen"
+        },
+        "plan": {
+            "monthly": "Maandelijks",
+            "yearly": "Jaarlijks",
+            "popular": "Populair",
+            "save": "−{percent}%",
+            "trial": "{days, plural, one {# dag gratis} other {# dagen gratis}}",
+            "perMonthHint": "{price}/mnd",
+            "priceMonthly": "{price}/mnd",
+            "priceYearly": "{price}/jr",
+            "perMonth": "/mnd",
+            "perYear": "/jr"
+        },
+        "renew": {
+            "afterTrial": "{days, plural, one {# dag gratis} other {# dagen gratis}}, daarna {price}/maand. Altijd opzegbaar.",
+            "monthly": "Verlengt maandelijks. Altijd opzegbaar.",
+            "yearly": "Verlengt jaarlijks. Altijd opzegbaar."
+        },
+        "cta": {
+            "startTrial": "Gratis proberen",
+            "subscribe": "Abonneren"
+        },
+        "links": {
+            "terms": "Voorwaarden",
+            "privacy": "Privacy",
+            "restore": "Herstellen"
+        },
+        "web": "Abonneer op het web",
+        "failed": "De aankoop is niet gelukt. Er is niets afgeschreven.",
+        "unapplied": "Betaald, nog niet toegepast. Probeer zo Herstellen.",
+        "nothingToRestore": {
+            "title": "Niets om te herstellen",
+            "message": "Er is geen {brand} Pro-abonnement aan dit account gekoppeld."
+        },
+        "pro": {
+            "title": "Je hebt {brand} Pro",
+            "manage": "Abonnement beheren",
+            "web": "Via het web afgesloten: beheer het in je {brand}-account.",
+            "otherStore": "{store, select, apple {Via de App Store afgesloten} other {Via Google Play afgesloten}}: beheer het daar."
+        }
+    },
+    "welcome": {
+        "badge": "{brand} Pro",
+        "title": "Welkom bij {brand} Pro",
+        "body": "Je coworkers kunnen aan de slag.",
+        "cta": "Doorgaan"
+    },
+    "noPlan": {
+        "title": "Je coworkers wachten op je",
+        "body": "{days, plural, one {# dag gratis} other {# dagen gratis}}, daarna {price}/maand.",
+        "cta": "Gratis proberen",
+        "bodyNoTrial": "{price}/maand. Altijd opzegbaar.",
+        "upgrade": "Upgraden"
+    },
+    "subscription": {
+        "title": "Abonnement",
+        "plan": "Abonnementstype",
+        "pro": "{brand} Pro",
+        "monthly": "Maandelijks",
+        "yearly": "Jaarlijks",
+        "renews": "Verlengt op {date}",
+        "ends": "Eindigt op {date}",
+        "trialEnds": "Proef eindigt {date}",
+        "trial": "Proefperiode",
+        "source": {
+            "apple": "App Store",
+            "google": "Google Play",
+            "web": "Web"
+        },
+        "manage": {
+            "apple": "Beheren in de App Store",
+            "google": "Beheren in Google Play"
+        },
+        "restore": "Aankopen herstellen",
+        "web": "Beheren op het web",
+        "credit": "Tegoed",
+        "balance": "{amount} credits",
+        "addCredit": "Tegoed toevoegen",
+        "options": "Opties",
+        "off": "Uit",
+        "addon": {
+            "machine": "Machine",
+            "storage": "Opslag",
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "slack": "Slack Pro"
+        },
+        "storageValue": "+{gb} GB",
+        "accounts": "{count, plural, one {# account} other {# accounts}}",
+        "size": {
+            "small": "Klein",
+            "medium": "Gemiddeld",
+            "large": "Groot"
+        },
+        "upgrade": "Upgraden naar Pro"
+    },
+    "sheet": {
+        "credit": {
+            "title": "Tegoed toevoegen",
+            "reason": "Tegoed op",
+            "pack": "{count} credits"
+        },
+        "machine": {
+            "title": "Grotere machine",
+            "reason": "Je machine zit vol",
+            "specs": "{cpu} vCPU · {ram} GB"
+        },
+        "storage": {
+            "title": "Meer opslag",
+            "reason": "Opslag bijna vol",
+            "level": "+{gb} GB"
+        },
+        "slot": {
+            "title": "{app}",
+            "reason": "Je gratis account is in gebruik"
+        },
+        "current": "Huidig",
+        "perMonth": "{price}/mnd",
+        "buy": "Kopen · {price}",
+        "subscribe": "Abonneren · {price}/mnd",
+        "choose": "Kopen",
+        "web": "Kopen op het web",
+        "held": {
+            "storage": "+{gb} GB via het web",
+            "slot": "{count, plural, one {+# account} other {+# accounts}} via het web",
+            "machine": "{size} via het web"
+        }
+    },
+    "trialNotice": {
+        "line": "Gratis proefperiode · {days, plural, one {# dag over} other {# dagen over}}",
+        "cta": "Upgraden naar Pro"
+    },
+    "models": {
+        "title": "Koppel de AI van je keuze",
+        "subtitle": "Je coworkers draaien op je abonnement of je API-sleutel. De modellen van {brand} blijven inbegrepen.",
+        "subscriptions": "Je abonnementen",
+        "apiKeys": "Je API-sleutels",
+        "included": "Inbegrepen bij Pro",
+        "line": "{models} en {count, plural, one {# andere} other {# andere}}",
+        "openrouter": "en honderden andere",
+        "custom": {
+            "name": "Je eigen server",
+            "line": "Elke OpenAI-compatibele server"
+        },
+        "ok": "Begrepen"
+    },
+    "paused": {
+        "body": "Je abonnement heeft geen vrije coworker-plek.",
+        "cta": "Upgraden naar Pro"
+    },
+    "spend": {
+        "creditsShort": "Nog maar {amount} {count, plural, one {credit} other {credits}} over."
+    },
+    "unpriced": {
+        "title": "Prijzen konden niet worden geladen",
+        "retry": "Opnieuw proberen"
+    }
+}

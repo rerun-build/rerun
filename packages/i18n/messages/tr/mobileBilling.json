@@ -1,0 +1,175 @@
+{
+    "paywall": {
+        "title": "{brand} Pro'ya geçin",
+        "trialEnded": {
+            "title": "Deneme süreniz bitti",
+            "subtitle": "Coworker'larınız duraklatıldı."
+        },
+        "close": "Kapat",
+        "perks": {
+            "subscriptions": "İstediğiniz <b>yapay zeka aboneliğini</b> bağlayın",
+            "coworkers": "<b>Sınırsız coworker</b> iş başında",
+            "team": "<b>Tüm ekibinizi</b> davet edin",
+            "runs": "<b>Sınırsız çalıştırma</b>, 7/24",
+            "models": "<b>Akıllı modeller</b> dahil",
+            "apps": "<b>{count}+ uygulama</b> bağlayın",
+            "logos": "Claude, ChatGPT ve Grok",
+            "modelsInfo": "Uyumlu modelleri görün"
+        },
+        "plan": {
+            "monthly": "Aylık",
+            "yearly": "Yıllık",
+            "popular": "Popüler",
+            "save": "−%{percent}",
+            "trial": "{days, plural, one {# gün ücretsiz} other {# gün ücretsiz}}",
+            "perMonthHint": "{price}/ay",
+            "priceMonthly": "{price}/ay",
+            "priceYearly": "{price}/yıl",
+            "perMonth": "/ay",
+            "perYear": "/yıl"
+        },
+        "renew": {
+            "afterTrial": "{days, plural, one {# gün ücretsiz} other {# gün ücretsiz}}, sonra {price}/ay. İstediğiniz zaman iptal edin.",
+            "monthly": "Aylık yenilenir. İstediğinizde iptal.",
+            "yearly": "Yıllık yenilenir. İstediğinizde iptal."
+        },
+        "cta": {
+            "startTrial": "Ücretsiz denemeyi başlat",
+            "subscribe": "Abone ol"
+        },
+        "links": {
+            "terms": "Koşullar",
+            "privacy": "Gizlilik",
+            "restore": "Geri yükle"
+        },
+        "web": "Web'den abone olun",
+        "failed": "Satın alma tamamlanmadı. Ücret alınmadı.",
+        "unapplied": "Ödendi, henüz uygulanmadı. Birazdan Geri yükle'yi deneyin.",
+        "nothingToRestore": {
+            "title": "Geri yüklenecek bir şey yok",
+            "message": "Bu hesaba bağlı bir {brand} Pro aboneliği yok."
+        },
+        "pro": {
+            "title": "{brand} Pro kullanıyorsunuz",
+            "manage": "Aboneliği yönet",
+            "web": "Web'den abone oldunuz: {brand} hesabınızdan yönetin.",
+            "otherStore": "{store, select, apple {App Store üzerinden abone oldunuz} other {Google Play üzerinden abone oldunuz}}: oradan yönetin."
+        }
+    },
+    "welcome": {
+        "badge": "{brand} Pro",
+        "title": "{brand} Pro'ya hoş geldiniz",
+        "body": "Coworker'larınız işe başlayabilir.",
+        "cta": "Devam"
+    },
+    "noPlan": {
+        "title": "Coworker'larınız bekliyor",
+        "body": "{days, plural, one {# gün ücretsiz} other {# gün ücretsiz}}, sonra {price}/ay.",
+        "cta": "Ücretsiz denemeyi başlat",
+        "bodyNoTrial": "{price}/ay. İstediğiniz zaman iptal edin.",
+        "upgrade": "Yükselt"
+    },
+    "subscription": {
+        "title": "Abonelik",
+        "plan": "Plan",
+        "pro": "{brand} Pro",
+        "monthly": "Aylık",
+        "yearly": "Yıllık",
+        "renews": "Yenilenme: {date}",
+        "ends": "Bitiş: {date}",
+        "trialEnds": "Deneme bitişi: {date}",
+        "trial": "Deneme",
+        "source": {
+            "apple": "App Store",
+            "google": "Google Play",
+            "web": "Web"
+        },
+        "manage": {
+            "apple": "App Store'da yönet",
+            "google": "Google Play'de yönet"
+        },
+        "restore": "Satın alımları geri yükle",
+        "web": "Web'de yönet",
+        "credit": "Kredi",
+        "balance": "{amount} kredi",
+        "addCredit": "Kredi ekle",
+        "options": "Seçenekler",
+        "off": "Kapalı",
+        "addon": {
+            "machine": "Makine",
+            "storage": "Depolama",
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "slack": "Slack Pro"
+        },
+        "storageValue": "+{gb} GB",
+        "accounts": "{count, plural, one {# hesap} other {# hesap}}",
+        "size": {
+            "small": "Küçük",
+            "medium": "Orta",
+            "large": "Büyük"
+        },
+        "upgrade": "Pro'ya geçin"
+    },
+    "sheet": {
+        "credit": {
+            "title": "Kredi ekle",
+            "reason": "Kredi bitti",
+            "pack": "{count} kredi"
+        },
+        "machine": {
+            "title": "Daha büyük makine",
+            "reason": "Makineniz dolu",
+            "specs": "{cpu} vCPU · {ram} GB"
+        },
+        "storage": {
+            "title": "Daha fazla depolama",
+            "reason": "Depolama neredeyse dolu",
+            "level": "+{gb} GB"
+        },
+        "slot": {
+            "title": "{app}",
+            "reason": "Ücretsiz hesabınız dolu"
+        },
+        "current": "Geçerli",
+        "perMonth": "{price}/ay",
+        "buy": "Satın al · {price}",
+        "subscribe": "Abone ol · {price}/ay",
+        "choose": "Satın al",
+        "web": "Web'den satın alın",
+        "held": {
+            "storage": "Web'de +{gb} GB",
+            "slot": "{count, plural, one {Web'de +# hesap} other {Web'de +# hesap}}",
+            "machine": "Web'de {size}"
+        }
+    },
+    "trialNotice": {
+        "line": "Ücretsiz deneme · {days, plural, one {# gün kaldı} other {# gün kaldı}}",
+        "cta": "Pro'ya geçin"
+    },
+    "models": {
+        "title": "İstediğiniz yapay zekayı bağlayın",
+        "subtitle": "Coworker'larınız aboneliğinizle veya API anahtarınızla çalışır. {brand} modelleri dahil kalır.",
+        "subscriptions": "Abonelikleriniz",
+        "apiKeys": "API anahtarlarınız",
+        "included": "Pro'ya dahil",
+        "line": "{models} ve {count, plural, one {# tane daha} other {# tane daha}}",
+        "openrouter": "ve yüzlercesi",
+        "custom": {
+            "name": "Sunucunuz",
+            "line": "OpenAI uyumlu herhangi bir sunucu"
+        },
+        "ok": "Anladım"
+    },
+    "paused": {
+        "body": "Planınızda boş coworker yeri yok.",
+        "cta": "Pro'ya geçin"
+    },
+    "spend": {
+        "creditsShort": "Yalnızca {amount} {count, plural, one {kredi} other {kredi}} kaldı."
+    },
+    "unpriced": {
+        "title": "Fiyatlar yüklenemedi",
+        "retry": "Tekrar dene"
+    }
+}

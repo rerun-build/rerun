@@ -147,6 +147,7 @@ function App() {
                                             <Stack.Screen name="connectors/[category]" />
                                             <Stack.Screen name="connectors/connect" options={sheetOptions(scheme, 'fitToContents')} />
                                             <Stack.Screen name="connectors/entry" options={sheetOptions(scheme, 'fitToContents')} />
+                                            <Stack.Screen name="connectors/own" options={sheetOptions(scheme, 'fitToContents')} />
                                             <Stack.Screen name="box/[id]" />
                                             <Stack.Screen name="brain/index" />
                                             <Stack.Screen name="brain/page/[slug]" />
@@ -181,6 +182,10 @@ function App() {
                                             <Stack.Screen name="plan-nudge" options={sheetOptions(scheme, [1])} />
                                             <Stack.Screen name="whats-new" options={sheetOptions(scheme, 'fitToContents')} />
                                             <Stack.Screen name="referral" options={sheetOptions(scheme, [1])} />
+                                            {/* No gesture closes the paywall: only its cross. An iPad shows it as the centred sheet. */}
+                                            <Stack.Screen name="paywall" options={split ? { ...sheetOptions(scheme, [1]), sheetGrabberVisible: false, gestureEnabled: false } : { presentation: 'fullScreenModal', gestureEnabled: false }} />
+                                            <Stack.Screen name="purchase" options={sheetOptions(scheme, 'fitToContents')} />
+                                            <Stack.Screen name="paid-app" options={sheetOptions(scheme, [1])} />
                                         </Stack.Protected>
                                         <Stack.Protected guard={!signedIn} redirectTo="/">
                                             <Stack.Screen name="sign-in" />

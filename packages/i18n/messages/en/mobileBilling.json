@@ -1,0 +1,175 @@
+{
+    "paywall": {
+        "title": "Upgrade to {brand} Pro",
+        "trialEnded": {
+            "title": "Your trial has ended",
+            "subtitle": "Your coworkers are paused."
+        },
+        "close": "Close",
+        "perks": {
+            "subscriptions": "Connect <b>the AI subscription</b> of your choice",
+            "coworkers": "<b>Unlimited coworkers</b> at work",
+            "team": "Invite <b>your whole team</b>",
+            "runs": "<b>Unlimited runs</b>, 24/7",
+            "models": "<b>Smart models</b> included",
+            "apps": "Connect <b>{count}+ apps</b>",
+            "logos": "Claude, ChatGPT and Grok",
+            "modelsInfo": "See compatible models"
+        },
+        "plan": {
+            "monthly": "Monthly",
+            "yearly": "Yearly",
+            "popular": "Popular",
+            "save": "−{percent}%",
+            "trial": "{days, plural, one {# day free} other {# days free}}",
+            "perMonthHint": "{price}/mo",
+            "priceMonthly": "{price}/mo",
+            "priceYearly": "{price}/yr",
+            "perMonth": "/mo",
+            "perYear": "/yr"
+        },
+        "renew": {
+            "afterTrial": "{days, plural, one {# day free} other {# days free}}, then {price}/month. Cancel anytime.",
+            "monthly": "Renews monthly. Cancel anytime.",
+            "yearly": "Renews yearly. Cancel anytime."
+        },
+        "cta": {
+            "startTrial": "Start free trial",
+            "subscribe": "Subscribe"
+        },
+        "links": {
+            "terms": "Terms",
+            "privacy": "Privacy",
+            "restore": "Restore"
+        },
+        "web": "Subscribe on the web",
+        "failed": "The purchase didn't go through. You weren't charged.",
+        "unapplied": "Paid, not applied yet. Try Restore in a moment.",
+        "nothingToRestore": {
+            "title": "Nothing to restore",
+            "message": "No {brand} Pro subscription is linked to this account."
+        },
+        "pro": {
+            "title": "You're on {brand} Pro",
+            "manage": "Manage subscription",
+            "web": "Subscribed on the web: manage it from your {brand} account.",
+            "otherStore": "{store, select, apple {Subscribed through the App Store} other {Subscribed through Google Play}}: manage it there."
+        }
+    },
+    "welcome": {
+        "badge": "{brand} Pro",
+        "title": "Welcome to {brand} Pro",
+        "body": "Your coworkers can get to work.",
+        "cta": "Continue"
+    },
+    "noPlan": {
+        "title": "Your coworkers are waiting",
+        "body": "{days, plural, one {# day free} other {# days free}}, then {price}/month.",
+        "cta": "Start free trial",
+        "bodyNoTrial": "{price}/month. Cancel anytime.",
+        "upgrade": "Upgrade"
+    },
+    "subscription": {
+        "title": "Subscription",
+        "plan": "Plan",
+        "pro": "{brand} Pro",
+        "monthly": "Monthly",
+        "yearly": "Yearly",
+        "renews": "Renews {date}",
+        "ends": "Ends {date}",
+        "trialEnds": "Trial ends {date}",
+        "trial": "Trial",
+        "source": {
+            "apple": "App Store",
+            "google": "Google Play",
+            "web": "Web"
+        },
+        "manage": {
+            "apple": "Manage in the App Store",
+            "google": "Manage in Google Play"
+        },
+        "restore": "Restore purchases",
+        "web": "Manage on the web",
+        "credit": "Credit",
+        "balance": "{amount} credits",
+        "addCredit": "Add credit",
+        "options": "Options",
+        "off": "Off",
+        "addon": {
+            "machine": "Machine",
+            "storage": "Storage",
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "slack": "Slack Pro"
+        },
+        "storageValue": "+{gb} GB",
+        "accounts": "{count, plural, one {# account} other {# accounts}}",
+        "size": {
+            "small": "Small",
+            "medium": "Medium",
+            "large": "Large"
+        },
+        "upgrade": "Upgrade to Pro"
+    },
+    "sheet": {
+        "credit": {
+            "title": "Add credit",
+            "reason": "Out of credit",
+            "pack": "{count} credits"
+        },
+        "machine": {
+            "title": "Bigger machine",
+            "reason": "Your machine is full",
+            "specs": "{cpu} vCPU · {ram} GB"
+        },
+        "storage": {
+            "title": "More storage",
+            "reason": "Storage almost full",
+            "level": "+{gb} GB"
+        },
+        "slot": {
+            "title": "{app}",
+            "reason": "Your free account is taken"
+        },
+        "current": "Current",
+        "perMonth": "{price}/mo",
+        "buy": "Buy · {price}",
+        "subscribe": "Subscribe · {price}/mo",
+        "choose": "Buy",
+        "web": "Buy on the web",
+        "held": {
+            "storage": "+{gb} GB on the web",
+            "slot": "{count, plural, one {+# account} other {+# accounts}} on the web",
+            "machine": "{size} on the web"
+        }
+    },
+    "trialNotice": {
+        "line": "Free trial · {days, plural, one {# day left} other {# days left}}",
+        "cta": "Upgrade to Pro"
+    },
+    "models": {
+        "title": "Connect the AI of your choice",
+        "subtitle": "Your coworkers run on your subscription or your API key. {brand}'s models stay included.",
+        "subscriptions": "Your subscriptions",
+        "apiKeys": "Your API keys",
+        "included": "Included with Pro",
+        "line": "{models} and {count, plural, one {# more} other {# more}}",
+        "openrouter": "and hundreds more",
+        "custom": {
+            "name": "Your server",
+            "line": "Any OpenAI-compatible server"
+        },
+        "ok": "Got it"
+    },
+    "paused": {
+        "body": "Your plan has no free coworker slot.",
+        "cta": "Upgrade to Pro"
+    },
+    "spend": {
+        "creditsShort": "Only {amount} {count, plural, one {credit} other {credits}} left."
+    },
+    "unpriced": {
+        "title": "Couldn't load the prices",
+        "retry": "Try again"
+    }
+}
