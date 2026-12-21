@@ -64,6 +64,13 @@ describe('the whole catalog', () => {
         expect(input?.help).toMatch(/\*\*Create MCP server API key\*\*.*not the classic `xkeysib-` key/)
     })
 
+    // Google renamed Maps Grounding Lite to Maps Experience agent tools: the old name is no longer in the Cloud Console's library.
+    it('sends the Google Maps key to Maps Experience agent tools, by its name and its direct link', () => {
+        const googleMaps = catalog.find(manifest => manifest.slug === 'google-maps')
+        expect(googleMaps?.authMethods[0].inputs[0].help).toContain('Maps Experience agent tools in Google Cloud Console (https://console.cloud.google.com/apis/library/mapstools.googleapis.com)')
+        expect(JSON.stringify(googleMaps)).not.toContain('Grounding Lite')
+    })
+
     // Intuit's own MCP server answers 403 to every client but its partners, Claude's connector among them.
     it("connects QuickBooks through Composio, never through Intuit's closed MCP server", () => {
         const quickbooks = catalog.find(manifest => manifest.slug === 'intuit')

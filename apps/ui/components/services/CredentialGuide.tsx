@@ -8,7 +8,7 @@ import { Markdown } from '@rerun/ui/markdown'
 import { Stripes } from '@rerun/ui/primitives'
 // Nucleo glyph with no lucide counterpart, so no name to add to the `@/lib/icons` shim.
 
-const HINT_CLASS_NAME = 'text-xs text-muted-foreground/80 [&_p]:leading-snug [&_code]:py-0 [&_code]:text-[0.8em]'
+const HINT_CLASS_NAME = 'text-xs text-muted-foreground/80 wrap-anywhere [&_p]:leading-snug [&_code]:py-0 [&_code]:text-[0.8em]'
 
 // Ordered list items become numbered pips through a CSS counter, so the author writes plain `1.`.
 const STEPS_CLASS_NAME = cn(
