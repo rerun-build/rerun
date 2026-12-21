@@ -6,10 +6,11 @@ import { vi } from 'vitest'
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-catalog-families-'))
 process.env.RERUN_API_KEY = ''
 
-const state = vi.hoisted(() => ({ desktop: true, paidData: true, remote: true }))
+const state = vi.hoisted(() => ({ desktop: true, paidData: true, remote: true, meetings: true }))
 
 vi.mock('../config/env.js', async importOriginal => ({ ...(await importOriginal<typeof import('../config/env.js')>()), desktopEnabled: () => state.desktop, remoteComputersEnabled: () => state.remote }))
 vi.mock('../paid-data/price.js', () => ({ paidDataOfferedSoFar: () => state.paidData }))
+vi.mock('../meetings/bot.js', () => ({ meetingsRunHere: () => state.meetings }))
 
 const { beforeEach, describe, expect, it } = await import('vitest')
 const { TOOL_KEYS } = await import('@rerun/contracts')
@@ -19,6 +20,7 @@ beforeEach(() => {
     state.desktop = true
     state.paidData = true
     state.remote = true
+    state.meetings = true
 })
 
 describe('toolCatalog', () => {
@@ -32,6 +34,13 @@ describe('toolCatalog', () => {
     it('leaves paid data out of the settings when the hub sells none', () => {
         state.paidData = false
         expect(toolCatalog().map(f => f.family)).not.toContain('paidData')
+    })
+
+    it('leaves the meetings out of the settings on a machine with no screen for the bot', () => {
+        state.meetings = false
+        expect(toolCatalog().map(f => f.family)).not.toContain('meetings')
+        state.meetings = true
+        expect(toolCatalog().find(f => f.family === 'meetings')?.tools.map(t => t.name).sort()).toEqual(['join_meeting', 'leave_meeting', 'meeting_chat_send', 'meeting_recap'])
     })
 
     // Measured on a month of tool calls (RER-616): fewer than one run in ten uses one of these.

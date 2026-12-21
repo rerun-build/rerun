@@ -106,6 +106,11 @@ export const mcpPackagesDir = () => resolve(dataDir(), 'mcp-packages')
 // Binaries the engine downloads on demand, one folder per version (the backups of a box leave it out).
 export const agyToolsDir = (version: string) => resolve(dataDir(), 'tools', 'agy', pathSegment(version, 'agy version'))
 export const kimiToolsDir = (version: string) => resolve(dataDir(), 'tools', 'kimi', pathSegment(version, 'kimi version'))
+export const meetToolsDir = (version: string) => resolve(dataDir(), 'tools', 'meet', pathSegment(version, 'rerun-meet version'))
+// What the bot of a call captured of its screen while it got in: removed when the bot stops, and all
+// of it when the engine starts.
+export const meetScreensRoot = () => resolve(dataDir(), 'tmp', 'meet')
+export const meetScreensDir = (meetingId: string) => resolve(meetScreensRoot(), pathSegment(meetingId, 'meeting id'))
 
 // First on the PATH of a CLI that opens a browser to sign in: an `open` and an `xdg-open` that open nothing.
 export const noBrowserDir = () => resolve(dataDir(), 'tools', 'no-browser')

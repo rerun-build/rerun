@@ -1,3 +1,4 @@
+import { escapeRegExp } from '@rerun/contracts'
 import matter from 'gray-matter'
 
 // Rerun's tools for a model that takes none of its own (Microsoft 365 Copilot): each tool is described
@@ -101,8 +102,6 @@ function parseArguments(body: string): Record<string, unknown> | null {
     }
     return Object.keys(out).length ? out : null
 }
-
-const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 // A block opens on a line of three backticks and the tool's name, and closes on a line that starts with
 // three backticks, even with text stuck after them (```I can't… seen for real). A code block the model

@@ -19,5 +19,7 @@ export function starterOf(trigger: RunTrigger): RunStarter {
             return { kind: 'job', id: trigger.computer }
         case 'call_end':
             return { kind: 'coworker', id: trigger.coworker }
+        case 'meeting':
+            return { kind: 'webhook', id: 'meeting' }
     }
 }

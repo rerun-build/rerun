@@ -432,3 +432,22 @@ describe('system.db v23 to v24', () => {
         expect({ ...(await client.execute('SELECT id, tool_name, result_json FROM tool_calls')).rows[0] }).toEqual({ id: 't1', tool_name: 'web_fetch', result_json: '"page"' })
     })
 })
+
+describe('system.db v24 to v25', () => {
+    it('adds the video calls of a coworker, keeps the conversations, and replays without harm', async () => {
+        const client = freshFile('v24-system')
+        await migrateSqlite(client, SYSTEM_DB_MIGRATIONS.slice(0, 24), 'v24-system.db')
+        await client.execute("INSERT INTO runs (id, agent_id, session_id, status, started_at) VALUES ('r1', 'a1', 's1', 'done', '2026-12-21T00:00:00.000Z')")
+
+        await migrateSystemDb(client, 'v24-system.db')
+        expect(await sqliteVersion(client)).toBe(SYSTEM_DB_VERSION)
+        await SYSTEM_DB_MIGRATIONS[24].up(client)
+
+        await client.execute(
+            "INSERT INTO meetings (id, session_id, provider, title, url, state, started_at, intro) VALUES ('m1', 's1', 'meet', 'Weekly', 'https://meet.google.com/abc-defg-hij', 'joining', '2026-12-21T09:00:00.000Z', 'Hi')"
+        )
+        expect({ ...(await client.execute('SELECT id, state, events_json, intro FROM meetings')).rows[0] }).toEqual({ id: 'm1', state: 'joining', events_json: '[]', intro: 'Hi' })
+        expect((await client.execute('SELECT id FROM runs')).rows).toHaveLength(1)
+    })
+})
+

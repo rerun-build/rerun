@@ -173,6 +173,10 @@ describe('sqlite ladders', () => {
               24,
               "tool-calls-run-tool-index",
             ],
+            [
+              25,
+              "meetings",
+            ],
           ]
         `)
         expect(SHARED_DB_MIGRATIONS.map(s => [s.version, s.id])).toMatchInlineSnapshot(`

@@ -1,0 +1,53 @@
+---
+title: "Meetings"
+description: "Send a coworker into a Google Meet call: it sits in as a participant, answers in the call chat, then writes the summary."
+---
+
+A coworker, or the [Chief of Staff](/chief-of-staff), can join a Google Meet call as a participant, under its own name. It listens in any language, knows who is speaking, answers in the call chat when it can help, and once the call is over it writes the summary and does the follow-up you asked for.
+
+Calls need a **Medium** machine or larger. They cost nothing on top of it, apart from the transcription of what is said, taken from your Rerun credit (a few cents per hour of call).
+
+## Send it into a call
+
+Give it the link of the call in the chat: "Join https://meet.google.com/abc-defg-hij and take notes". It joins at once.
+
+For a call later on, give it the time, or invite its [email address](/agents/email) to the event: it reads the invitation and joins at the start of the call on its own. A coworker that reads your calendar through Google Calendar or Outlook can do the same from an event there.
+
+The chat shows a card for the call. It follows the call live: waiting to be let in, let in, each message it wrote in the call chat, when it left and when it sent the summary. Two buttons on the card open the call and take the coworker out of it.
+
+On a Small machine, the coworker answers with a card instead: **Available from Medium**, with a button to switch the machine for whoever manages billing.
+
+## In the call
+
+The coworker enters as a guest, so the host of the call usually lets it in from the waiting room. While it waits, it tells you once. Getting in can take a minute or two: Google turns some guests away at first, and the coworker knocks again.
+
+Once in, it writes in the call chat that it is an AI assistant taking notes. Its microphone and camera stay off: it never speaks out loud.
+
+What each person says is transcribed, in whatever language they speak, with their name. When someone says the coworker's first name or writes in the call chat, it reads the last lines of the call and answers in the call chat when it can help: a figure, a file, a fact it finds with its tools.
+
+Everything said and written in the call is kept in its files, under `meetings/`, one file per call.
+
+## After the call
+
+When the call ends, the coworker writes a short summary and the actions agreed, shown on the card. Then it does what you asked when you sent it: mail the summary to the attendees, create the tasks, update a file. It ends with a few lines in the chat.
+
+## When it cannot join
+
+The card says why, and the coworker tells you in the chat:
+
+- **This link doesn't open a call**: the link is not a Google Meet call.
+- **The host didn't let it in**: the host refused it, or left it in the waiting room for 15 minutes.
+- **Removed from the call**: someone took it out of the call.
+- **Couldn't reach the call**: Google kept turning the guest away, or the machine could not start the call.
+- **Calls need a bigger machine**: a call planned for later, on a machine made smaller since.
+- **Already in another call**: a call planned for later, while the coworker was still in another one.
+
+**Try again** on the card sends it back into the same call.
+
+## Limits
+
+- Google Meet only for now. Microsoft Teams comes next; Zoom lets a bot in only through its own SDK.
+- A meeting that admits only people signed in to its organization ("Trusted" or "Restricted" access) does not let the coworker in.
+- One call at a time per coworker. A Medium machine sits in one call at a time, a Large machine in three, all its coworkers together.
+- It leaves a call after 2 hours, and 5 minutes after the last sound in it.
+- Self-hosted, there is no limit on calls: give the machine about 1.5 GB of RAM per call on top of the coworkers, and set `OPENROUTER_API_KEY` for the transcription (see [Configuration](/self-host/configuration)).

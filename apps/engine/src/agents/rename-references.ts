@@ -1,4 +1,5 @@
 import { existsSync } from 'node:fs'
+import { escapeRegExp } from '@rerun/contracts'
 import { readdir, readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { brainDbPath, installPath, schedulesDir, skillsDir, soulPath, triggersDir, agentDir } from '../config/paths.js'
@@ -16,8 +17,6 @@ import { logger } from '../lib/logger.js'
 import { withAgentLock } from './lock.js'
 import { unloadAgent } from './registry.js'
 import { listAgentIdsOnDisk } from './loader.js'
-
-const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 const WORD = String.raw`\p{L}\p{N}_`
 

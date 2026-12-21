@@ -1,4 +1,4 @@
-import type { CheckinReason, MessageAuthor, Provider, ReasoningEffort, VoiceCall } from '@rerun/contracts'
+import type { CheckinReason, MeetingWakeReason, MessageAuthor, Provider, ReasoningEffort, VoiceCall } from '@rerun/contracts'
 import type { UIMessageStreamWriter } from 'ai'
 import type { TurnOrder } from '../agents/turn-order.js'
 import { boxBrand } from '../brand/brand.js'
@@ -35,6 +35,8 @@ export type RunTrigger =
     // expired, and the run then calls the hub as its Box, like any run nobody waits on.
     | { source: 'call_end'; coworker: string; callSessionId: string; failed: boolean; chain?: string[]; callableAgentIds?: string[]; permissions?: string[] }
     | { source: 'checkin'; slug: string; name: string; reason: CheckinReason }
+    // A video call the coworker sits in: someone spoke to it there, or the call is over (`meetings/wake.ts`).
+    | { source: 'meeting'; meetingId: string; reason: MeetingWakeReason }
 
 // No one is in the chat: a schedule, a trigger, a check-in, the end of a job on a linked computer or of
 // a call to another coworker, or another coworker started the run.
@@ -43,7 +45,7 @@ export type RunTrigger =
 // five minutes between two steps (prod, 06/12/2026), and a write lost after five minutes is paid again.
 export const cachesBriefly = (trigger: RunTrigger): boolean => trigger.source === 'schedule' || trigger.source === 'trigger' || trigger.source === 'checkin' || (trigger.source === 'chat' && trigger.calledBy !== undefined)
 
-export const runsUnattended = (trigger: RunTrigger): boolean => trigger.source === 'schedule' || trigger.source === 'trigger' || trigger.source === 'checkin' || trigger.source === 'job' || trigger.source === 'call_end' || (trigger.source === 'chat' && trigger.calledBy !== undefined)
+export const runsUnattended = (trigger: RunTrigger): boolean => trigger.source === 'schedule' || trigger.source === 'trigger' || trigger.source === 'checkin' || trigger.source === 'job' || trigger.source === 'call_end' || trigger.source === 'meeting' || (trigger.source === 'chat' && trigger.calledBy !== undefined)
 
 // Someone is in the chat and the hub has a team at the other end (Rerun Cloud): the coworker may draft
 // a request for that team. A coworker another one called has nobody to send it, and an organization's

@@ -36,6 +36,7 @@ import { brainSkillRoutes } from './routes/brain-skills.js'
 import { agentDesktopRoutes, desktopRoutes } from './routes/desktop.js'
 import { vaultRoutes } from './routes/vault.js'
 import { remoteRoutes } from './routes/remote.js'
+import { meetingRoutes } from './routes/meetings.js'
 import { searchRoutes } from './routes/search.js'
 import { memberRoutes } from './routes/members.js'
 import { VaultConflictError } from '../vault/conflicts.js'
@@ -92,6 +93,7 @@ export function createServer(): Hono {
     api.route('/agents/:id/schedules', scheduleRoutes)
     api.route('/agents/:id/triggers', triggerRoutes)
     api.route('/agents/:id/runs', runRoutes)
+    api.route('/agents/:id/meetings', meetingRoutes)
     api.route('/agents/:id/checkins', checkinRoutes)
     api.route('/agents/:id/usage', usageRoutes)
     api.route('/agents/:id/stats', statsRoutes)

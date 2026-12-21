@@ -48,6 +48,7 @@
               "agents/apps",
               "agents/slack",
               "agents/email",
+              "agents/meetings",
               "agents/automations",
               "agents/human-in-the-loop",
               "agents/data"

@@ -253,7 +253,7 @@ const IDLE_POLL_MS = 5_000
 const HEALTH_TIMEOUT_MS = 2_000
 const IDLE_WAIT_MAX_MS = 10 * 60_000
 
-type EngineActivity = { activeRuns?: number; backgroundCommands?: number; desktopViewers?: number }
+type EngineActivity = { activeRuns?: number; backgroundCommands?: number; desktopViewers?: number; liveMeetings?: number }
 
 const connectionRefused = (err: unknown): boolean => isRecord(err) && isRecord(err.cause) && err.cause.code === 'ECONNREFUSED'
 
@@ -268,7 +268,7 @@ async function readEngineActivity(): Promise<EngineActivity | 'down' | 'unknown'
     }
 }
 
-const atRest = (activity: EngineActivity): boolean => !activity.activeRuns && !activity.backgroundCommands && !activity.desktopViewers
+const atRest = (activity: EngineActivity): boolean => !activity.activeRuns && !activity.backgroundCommands && !activity.desktopViewers && !activity.liveMeetings
 
 // The engine refused the update only if something ran when it was asked. A message sent during the
 // download and the swap started a run that the restart would kill (RER-1153), so the restart waits for
@@ -284,7 +284,7 @@ async function waitForIdleEngine(): Promise<void> {
             return
         }
         if (!waiting) {
-            const holding = activity === 'unknown' ? 'engine slow to answer /health' : `${activity.activeRuns ?? 0} run(s), ${activity.backgroundCommands ?? 0} background command(s), ${activity.desktopViewers ?? 0} screen viewer(s)`
+            const holding = activity === 'unknown' ? 'engine slow to answer /health' : `${activity.activeRuns ?? 0} run(s), ${activity.backgroundCommands ?? 0} background command(s), ${activity.desktopViewers ?? 0} screen viewer(s), ${activity.liveMeetings ?? 0} call(s)`
             process.stdout.write(`waiting for the engine to be at rest before restarting (${holding})\n`)
         }
         waiting = true

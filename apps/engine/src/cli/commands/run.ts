@@ -33,6 +33,8 @@ import { clearAbandonedAgySignIns, closeAgySignIns } from '../../connections/agy
 import { clearAbandonedKimiSignIns, closeKimiSignIns } from '../../connections/kimi-sign-in.js'
 import { stopAllAcpHosts } from '../../agents/acp/cli-host.js'
 import { closeAllCalls } from '../../runtime/call/call-session.js'
+import { stopAllMeetBots } from '../../meetings/bot.js'
+import { resumeMeetings, stopMeetingPlans } from '../../meetings/service.js'
 import { resetCredentialFiles } from '../../tools/mcp-file-secrets.js'
 import { loadPairingIdentity, pairWithHub } from '../../pairing/pairing.js'
 import { settleLastUpdateOnBoot } from '../../runtime/last-update.js'
@@ -145,6 +147,7 @@ export async function runCommand(): Promise<void> {
         onRemoteConnect(stopOverdueScriptJobs)
         await resumeScriptJobs().catch(err => logger.warn({ err }, 'script jobs not resumed'))
     }
+    void resumeMeetings().catch(err => logger.warn({ err }, 'meetings not resumed'))
     const { RERUN_PORT, RERUN_HOST, RERUN_API_KEY } = env()
     // Node closes any request that takes more than 5 minutes, which a 100 MB upload on a slow link
     // reaches. Raised rather than disabled: a zero here would drop the Slowloris guard with it.
@@ -165,6 +168,8 @@ export async function runCommand(): Promise<void> {
         stopAskingForKeys()
         stopScheduler()
         closeAllCalls()
+        stopMeetingPlans()
+        void stopAllMeetBots()
         void closeAgySignIns()
         void closeKimiSignIns()
         stopAllAcpHosts()

@@ -20,6 +20,8 @@ export const HUB_ROUTES = {
     embed: '/api/embed',
     llm: '/api/llm',
     llmModels: '/api/llm/models',
+    meetings: '/api/meetings',
+    meetingTranscription: '/api/llm/audio/transcriptions',
 } as const
 
 export type HubRoute = (typeof HUB_ROUTES)[keyof typeof HUB_ROUTES]

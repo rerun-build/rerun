@@ -27,6 +27,8 @@ import { notifyTools } from './builtin/notify.js'
 import { foremanHubTools, hubTools } from './builtin/hub.js'
 import { paidDataTools } from './builtin/paid-data.js'
 import { paidDataOffered } from '../paid-data/price.js'
+import { meetingTools } from './builtin/meetings.js'
+import { meetingsRunHere } from '../meetings/bot.js'
 import { cardTools } from './builtin/cards.js'
 import { askUserTool, isHitlToolName, offersTakeover, requestApprovalTool, requestComputerLinkTool, requestFeatureTool, requestSecretTool, requestTakeoverTool, suggestServiceTool } from './builtin/hitl.js'
 import { installTools } from './builtin/install.js'
@@ -215,6 +217,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     if (cfg.notify) add('notify', notifyTools(ctx))
     if (cfg.hub) add('hub', ctx.agent.config.kind === 'foreman' ? foremanHubTools(ctx) : hubTools(ctx))
     if (cfg.paidData && (await paidDataOffered())) add('paidData', paidDataTools(ctx))
+    if (cfg.meetings && meetingsRunHere()) add('meetings', meetingTools(ctx))
     if (cfg.cards) add('cards', cardTools(ctx))
     if (cfg.askUser) add('askUser', askUserTool(ctx))
     if (cfg.requestApproval) add('requestApproval', requestApprovalTool(ctx))

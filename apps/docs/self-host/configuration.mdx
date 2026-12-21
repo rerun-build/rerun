@@ -42,7 +42,7 @@ Rerun reads its settings from `.env` at the root of your clone. `.env.example` l
 
 | Variable | Required | Default | What it does |
 | --- | --- | --- | --- |
-| `OPENROUTER_API_KEY` | Optional | empty | Runs the onboarding of a new workspace and the helpers behind it (company research, naming, coworker ideas), the [Rerun models](/self-host/models), the transcription of voice messages and the re-ranking of the services catalog search. Without it, a new workspace skips the onboarding, the Chief of Staff and the coworkers run on the AI provider you connect, and voice messages cannot be transcribed. |
+| `OPENROUTER_API_KEY` | Optional | empty | Runs the onboarding of a new workspace and the helpers behind it (company research, naming, coworker ideas), the [Rerun models](/self-host/models), the transcription of voice messages and of the [calls coworkers sit in](/agents/meetings) and the re-ranking of the services catalog search. Without it, a new workspace skips the onboarding, the Chief of Staff and the coworkers run on the AI provider you connect, and voice messages and calls cannot be transcribed. |
 | `RERUN_EMBED_API_KEY` | Optional | empty | An OpenRouter key for embeddings. It turns on semantic search of the services catalog, of the use cases of the template library and of the coworkers' memories. Without it, these searches fall back to keyword search. |
 | `RERUN_EMBED_BASE_URL` | Optional | `https://openrouter.ai/api/v1` | Any OpenAI-compatible endpoint for embeddings. |
 | `RERUN_EMBED_MODEL` | Optional | `openai/text-embedding-3-small` | The embedding model. The seeded catalog is embedded with this one, in 1536 dimensions: keep it unless you re-embed the catalog. |
@@ -243,6 +243,8 @@ Coworkers can publish a file or a folder and share its link.
 | `MOBILE_ANDROID_GROK_BUILD` | Optional | empty | The first Android app build that knows Grok connections. Older builds, and every build while it is empty, do not list them. |
 | `MOBILE_IOS_ANTIGRAVITY_BUILD` | Optional | empty | The same for Gemini connections signed in with a Google AI plan. |
 | `MOBILE_ANDROID_ANTIGRAVITY_BUILD` | Optional | empty | The first Android app build that knows Gemini connections signed in with a Google AI plan. Older builds, and every build while it is empty, do not list them. |
+| `MOBILE_IOS_MEETING_BUILD` | Optional | empty | The first iPhone app build that draws the card of a coworker [in a video call](/agents/meetings). Older builds, and every build while it is empty, show its joining as a plain step and never see the messages the call wakes the coworker with. |
+| `MOBILE_ANDROID_MEETING_BUILD` | Optional | empty | The same for the Android build of the app. |
 | `MOBILE_IOS_KIMI_BUILD` | Optional | empty | The same for Kimi connections signed in with a Kimi Code plan. |
 | `MOBILE_ANDROID_KIMI_BUILD` | Optional | empty | The first Android app build that knows Kimi connections signed in with a Kimi Code plan. Older builds, and every build while it is empty, do not list them. |
 | `MOBILE_IOS_AZURE_BUILD` | Optional | empty | The same for Microsoft Azure connections. |

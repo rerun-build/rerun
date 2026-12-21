@@ -16,6 +16,7 @@ import { sampledHoldingCommandCount } from '../../runtime/resources/background-c
 import { secretsHealth } from '../../secrets/keyring.js'
 import { agyRunsHere } from '../../runtime/agy-cli.js'
 import { kimiRunsHere } from '../../runtime/kimi-cli.js'
+import { meetBotsRunning } from '../../meetings/bot.js'
 
 export const healthRoutes = new Hono()
 
@@ -41,6 +42,8 @@ healthRoutes.get('/health', c => {
         // Claims and controllers should move together; a gap between them is a leaked conversation.
         claimedSessions: sessionClaimCount(),
         desktopViewers: desktopViewerCount(),
+        // A coworker in a call: a restart would drop it out of the call.
+        liveMeetings: meetBotsRunning(),
         remoteComputers: liveConnectionCount(),
         capabilities: [
             ENGINE_CAPABILITY_FILES_STREAM,
