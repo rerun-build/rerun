@@ -5,6 +5,7 @@ import { MachineBannerView, MachineRecapView } from '@/components/home/MachineBa
 
 jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({}) }))
 jest.mock('@/api/machine', () => ({ fetchMachineHealth: jest.fn(), fetchMachineSaturation: jest.fn() }))
+jest.mock('@/store/useStoreBilling', () => ({ usePurchaseSheet: () => null }))
 
 const alert = { kind: 'disk' as const, diskLevel: 'warn' as const, diskUsedGib: 16.4, diskGib: 20, memoryLimitGb: null }
 
@@ -29,6 +30,16 @@ describe('MachineBannerView', () => {
         await rerender(<MachineBannerView alert={{ ...alert, kind: 'saturated', diskLevel: null }} />)
         expect(screen.getByText('Your machine is saturated')).toBeTruthy()
     })
+
+    it('offers a bigger machine where the store sells it, and nothing to buy elsewhere', async () => {
+        const onBiggerMachine = jest.fn()
+        const memory = { ...alert, kind: 'memory' as const, diskLevel: null, diskUsedGib: null, diskGib: null, memoryLimitGb: 6.8 }
+        const { rerender } = await render(<MachineBannerView alert={memory} />)
+        expect(screen.queryByTestId('machine-bigger')).toBeNull()
+        await rerender(<MachineBannerView alert={memory} onBiggerMachine={onBiggerMachine} />)
+        await fireEvent.press(screen.getByText('Bigger machine'))
+        expect(onBiggerMachine).toHaveBeenCalled()
+    })
 })
 
 describe('MachineRecapView', () => {
@@ -42,6 +53,13 @@ describe('MachineRecapView', () => {
         expect(screen.queryByText(/medium|larger|switch|\$/i)).toBeNull()
         await fireEvent.press(screen.getByLabelText('Dismiss'))
         expect(onDismiss).toHaveBeenCalled()
+    })
+
+    it('offers a bigger machine after a saturation where the store sells it', async () => {
+        const onBiggerMachine = jest.fn()
+        await render(<MachineRecapView recap={recap} onDismiss={() => {}} onBiggerMachine={onBiggerMachine} />)
+        await fireEvent.press(screen.getByTestId('machine-bigger'))
+        expect(onBiggerMachine).toHaveBeenCalled()
     })
 
     it('leaves the failures out when none failed', async () => {

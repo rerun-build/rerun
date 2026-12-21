@@ -14,6 +14,8 @@ import * as Haptics from '@/lib/haptics'
 
 import { AddProvider } from './AddProvider'
 import { describeUsage, ReadOnlyNote, SheetFrame } from './bits'
+import { usePurchaseSheet } from '@/store/useStoreBilling'
+
 import { ConnectionDetail } from './ConnectionDetail'
 import { DefaultModelPicker } from './DefaultModelPicker'
 import { ProvidersList } from './ProvidersList'
@@ -87,6 +89,7 @@ export function ConnectionDetailScreen({ connectionId }: { connectionId: string 
     const [keyBusy, setKeyBusy] = useState(false)
     const [keyError, setKeyError] = useState<string | null>(null)
     const readOnlyReason = useReadOnlyReason()
+    const addCredit = usePurchaseSheet('credit')
     const t = useTranslations('mobileProviders.detail')
     const tUsage = useTranslations('mobileProviders.usage')
     const tCommon = useTranslations('mobileCommon.actions')
@@ -171,6 +174,7 @@ export function ConnectionDetailScreen({ connectionId }: { connectionId: string 
             replacement={{ key, onKey: setKey, busy: keyBusy, error: keyError, onSave: saveKey }}
             onRemove={remove}
             readOnlyReason={readOnlyReason}
+            onAddCredit={addCredit}
         />
     )
 }

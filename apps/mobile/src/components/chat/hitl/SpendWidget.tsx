@@ -1,4 +1,4 @@
-import { creditsFromMicros, formatCredits, pendingSpend, readSpendQuote, serializeSpendDecision, type SpendDecision } from '@rerun/contracts'
+import { MICROS_PER_CREDIT, creditsFromMicros, formatCredits, pendingSpend, readSpendQuote, serializeSpendDecision, type SpendDecision } from '@rerun/contracts'
 import { useRef, useState } from 'react'
 import { View } from 'react-native'
 import { useLocale, useTranslations } from 'use-intl'
@@ -8,6 +8,7 @@ import { useCaller } from '@/auth/useCaller'
 import { AppText } from '@/components/ui/AppText'
 import * as Haptics from '@/lib/haptics'
 import { openInPhoneBrowser } from '@/lib/url'
+import { usePurchaseSheet, useStoreBilling } from '@/store/useStoreBilling'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing } from '@/theme/tokens'
 
@@ -19,18 +20,23 @@ import type { HitlWidgetProps } from './registry'
 export function SpendWidget({ pending, agentId, onAnswer, webUrl }: HitlWidgetProps) {
     const t = useTranslations('mobileHitl')
     const tTools = useTranslations('tools')
+    const tBilling = useTranslations('mobileBilling.spend')
     const locale = useLocale()
     const theme = useTheme()
     const caller = useCaller()
+    const addCredit = usePurchaseSheet('credit')
+    const { billing } = useStoreBilling()
     const [busy, setBusy] = useState(false)
     const [failed, setFailed] = useState(false)
     const sent = useRef(false)
     const quote = readSpendQuote(pending.output)
     if (!quote) return null
     const request = pendingSpend(pending.input)
-    // The credit the workspace had when the hub priced it: the app does not follow the balance live,
-    // the web card does, and topping up happens there.
-    const short = quote.totalMicros > quote.creditLeftMicros
+    // The credit the workspace had when the hub priced it, or the balance read since (credit just
+    // bought in the store's sheet). Topping up goes through the store where it sells the credit, the
+    // web otherwise.
+    const creditLeftMicros = Math.max(quote.creditLeftMicros, (billing?.credits ?? 0) * MICROS_PER_CREDIT)
+    const short = quote.totalMicros > creditLeftMicros
 
     const answer = (decision: SpendDecision) => {
         if (sent.current) return
@@ -86,7 +92,7 @@ export function SpendWidget({ pending, agentId, onAnswer, webUrl }: HitlWidgetPr
             </View>
             {short && (
                 <AppText variant="footnote" tone="destructive">
-                    {t('spend.creditsShort', { amount: formatCredits(quote.creditLeftMicros, locale), count: creditsFromMicros(quote.creditLeftMicros) })}
+                    {addCredit ? tBilling('creditsShort', { amount: formatCredits(quote.creditLeftMicros, locale), count: creditsFromMicros(quote.creditLeftMicros) }) : t('spend.creditsShort', { amount: formatCredits(quote.creditLeftMicros, locale), count: creditsFromMicros(quote.creditLeftMicros) })}
                 </AppText>
             )}
             {failed && (
@@ -97,7 +103,7 @@ export function SpendWidget({ pending, agentId, onAnswer, webUrl }: HitlWidgetPr
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'flex-end' }}>
                 <HitlAction label={t('actions.notNow')} tone="destructive" disabled={busy} onPress={() => void decide('declined')} />
                 {short ? (
-                    <HitlAction label={t('spend.addCredits')} primary onPress={() => openInPhoneBrowser(webUrl)} />
+                    <HitlAction label={t('spend.addCredits')} primary onPress={addCredit ?? (() => void openInPhoneBrowser(webUrl))} />
                 ) : (
                     <>
                         <HitlAction label={t('spend.alwaysAllow')} disabled={busy} onPress={() => void decide('approved', true)} />

@@ -33,11 +33,13 @@ type ConnectionDetailProps = {
     onRemove: () => void
     // Why the caller can only read the connection (a member), or null when they run it.
     readOnlyReason?: AccessReason | null
+    // Rerun's credit bought through the store, where it sells the credit here.
+    onAddCredit?: (() => void) | null
 }
 
 // The web's ConnectionDetail: what is wrong first, then the plan's usage, the models, the address of
 // an OpenRouter router or a custom endpoint, and the delete at the very bottom. Every edit persists at once.
-export function ConnectionDetail({ connection, view, error, onBack, onRename, onModels, onBaseUrl, onExtraModels, onSignInAgain, replacement, onRemove, readOnlyReason }: ConnectionDetailProps) {
+export function ConnectionDetail({ connection, view, error, onBack, onRename, onModels, onBaseUrl, onExtraModels, onSignInAgain, replacement, onRemove, readOnlyReason, onAddCredit }: ConnectionDetailProps) {
     const t = useTranslations('mobileProviders.detail')
     const readOnly = !!readOnlyReason
     const isRerun = connection.kind === 'included'
@@ -58,7 +60,7 @@ export function ConnectionDetail({ connection, view, error, onBack, onRename, on
             <ReadOnlyNote reason={readOnlyReason} />
             <ErrorLine error={error} />
 
-            {isRerun ? <CreditBlock view={view} /> : connection.status === 'reconnect' && <ReconnectBlock connection={connection} readOnly={readOnly} onSignInAgain={onSignInAgain} replacement={replacement} />}
+            {isRerun ? <CreditBlock view={view} onAddCredit={onAddCredit ?? null} /> : connection.status === 'reconnect' && <ReconnectBlock connection={connection} readOnly={readOnly} onSignInAgain={onSignInAgain} replacement={replacement} />}
 
             {connection.kind === 'plan' && connection.status === 'connected' && <PlanUsage connection={connection} />}
 
@@ -84,9 +86,10 @@ function Notice({ tone, children }: { tone: 'orange' | 'red'; children: ReactNod
     return <View style={{ gap: spacing.md, padding: spacing.lg, borderRadius: radius.lg, borderCurve: 'continuous', borderWidth: 1, borderColor: withAlpha(color, 0.3), backgroundColor: withAlpha(color, theme.scheme === 'dark' ? 0.1 : 0.06) }}>{children}</View>
 }
 
-// No Top up here: the app sells nothing.
-function CreditBlock({ view }: { view: AiConnectionsView }) {
+// Top up only where the store sells the credit here.
+function CreditBlock({ view, onAddCredit }: { view: AiConnectionsView; onAddCredit: (() => void) | null }) {
     const t = useTranslations('mobileProviders.credit')
+    const tBilling = useTranslations('mobileBilling.sheet.credit')
     const body = (
         <>
             <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' }}>
@@ -101,6 +104,11 @@ function CreditBlock({ view }: { view: AiConnectionsView }) {
             <AppText variant="footnote" tone="muted">
                 {view.credit.usedUp ? t('usedUp', { backOn: view.credit.backOn }) : t('included')}
             </AppText>
+            {onAddCredit && (
+                <View style={{ alignSelf: 'flex-start' }}>
+                    <Button label={tBilling('title')} symbol="plus" variant={view.credit.usedUp ? 'default' : 'outline'} size="sm" onPress={onAddCredit} />
+                </View>
+            )}
         </>
     )
     if (view.credit.usedUp) return <Notice tone="red">{body}</Notice>

@@ -8,9 +8,10 @@ import { fetchMachineStorage, freeMachineStorage } from '@/api/storage'
 import { useAuth } from '@/auth/AuthProvider'
 import { SettingsSheet } from '@/components/settings/SettingsSheet'
 import { AppText } from '@/components/ui/AppText'
-import { Card, Separator } from '@/components/ui/GroupedList'
+import { Card, Separator, SettingsRow } from '@/components/ui/GroupedList'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { Skeleton } from '@/components/ui/Skeleton'
+import { usePurchaseSheet } from '@/store/useStoreBilling'
 import { spacing } from '@/theme/tokens'
 
 import { FreeNow, ItemRow, KindList, StorageHeadline, usePlaceName, useStorageFormat, type FreeProps } from './StorageParts'
@@ -75,10 +76,12 @@ function useMachineStorage() {
     return { view: shown, free }
 }
 
-// The Storage page of the settings: what fills the disk of the machine, and freeing it. Never the way
-// to a bigger disk, which the app cannot sell (App Store guideline 3.1.1).
+// The Storage page of the settings: what fills the disk of the machine, and freeing it. The way to a
+// bigger disk only where the store sells it here (App Store guideline 3.1.1 keeps every other one out).
 export function StorageScreen() {
     const t = useTranslations('mobileSettings.storage')
+    const tMore = useTranslations('mobileBilling.sheet.storage')
+    const moreStorage = usePurchaseSheet('storage')
     const format = useStorageFormat()
     const placeName = usePlaceName()
     const { view, free } = useMachineStorage()
@@ -117,6 +120,11 @@ export function StorageScreen() {
             ) : (
                 <>
                     <StorageHeadline storage={view.storage} measuring={view.measuring} />
+                    {moreStorage && (
+                        <Card>
+                            <SettingsRow testID="row-more-storage" icon="plus" label={tMore('title')} accessory="chevron" onPress={moreStorage} />
+                        </Card>
+                    )}
                     {!view.canFree && (
                         <AppText variant="footnote" tone="muted">
                             {t('freeAdminOnly')}

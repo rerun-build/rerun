@@ -9,6 +9,12 @@ jest.mock('@/components/ui/BorderBeam', () => ({ BorderBeam: () => null }))
 jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn() }))
 jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ session: { access_token: 't' }, me: { workspace: { id: 7 } } }) }))
 jest.mock('@/api/paid-data', () => ({ setPaidDataAlwaysAllow: jest.fn().mockResolvedValue(undefined) }))
+const mockOpenInPhoneBrowser = jest.fn(async (_url: string) => true)
+jest.mock('@/lib/url', () => ({ openInPhoneBrowser: (url: string) => mockOpenInPhoneBrowser(url) }))
+const mockAddCredit = jest.fn()
+let mockSellsCredit = false
+let mockCredits: number | null = null
+jest.mock('@/store/useStoreBilling', () => ({ usePurchaseSheet: () => (mockSellsCredit ? mockAddCredit : null), useStoreBilling: () => ({ billing: mockCredits === null ? null : { credits: mockCredits } }) }))
 
 const PURPOSE = 'Find the work emails of 40 restaurant owners'
 const quote = (creditLeftMicros: number) => ({ status: 'delivered', quote: { totalMicros: 1_200_000, lines: [{ capability: 'people.email.find', count: 40, units: 40, micros: 1_200_000 }], creditLeftMicros } })
@@ -16,7 +22,11 @@ const quote = (creditLeftMicros: number) => ({ status: 'delivered', quote: { tot
 const props = (output: unknown) => ({ pending: { kind: 'spend' as const, toolCallId: 'call-1', input: { purpose: PURPOSE, calls: [{ capability: 'people.email.find', count: 40 }] }, output }, onAnswer: jest.fn(), onDismiss: jest.fn(), agentId: 'a1', coworkerName: 'Scout', webUrl: 'https://app.test/c/1' })
 
 describe('SpendWidget', () => {
-    beforeEach(() => jest.clearAllMocks())
+    beforeEach(() => {
+        jest.clearAllMocks()
+        mockSellsCredit = false
+        mockCredits = null
+    })
 
     it('declines in one tap, with no reason to give', async () => {
         const spend = props(quote(5_000_000))
@@ -47,6 +57,30 @@ describe('SpendWidget', () => {
         await render(<SpendWidget {...props(quote(300_000))} />)
         expect(screen.getByLabelText('Add credits')).toBeTruthy()
         expect(screen.queryByLabelText('Approve once')).toBeNull()
+    })
+
+    it('tops up on the web where the store does not sell the credit', async () => {
+        await render(<SpendWidget {...props(quote(300_000))} />)
+        await fireEvent.press(screen.getByLabelText('Add credits'))
+        expect(mockOpenInPhoneBrowser).toHaveBeenCalledWith('https://app.test/c/1')
+        expect(mockAddCredit).not.toHaveBeenCalled()
+    })
+
+    it('opens the store’s credit sheet where it sells the credit, and says nothing of the web', async () => {
+        mockSellsCredit = true
+        await render(<SpendWidget {...props(quote(300_000))} />)
+        expect(screen.queryByText(/on the web/)).toBeNull()
+        await fireEvent.press(screen.getByLabelText('Add credits'))
+        expect(mockAddCredit).toHaveBeenCalled()
+        expect(mockOpenInPhoneBrowser).not.toHaveBeenCalled()
+    })
+
+    it('offers the approval once the credit bought in the store covers the spend', async () => {
+        mockSellsCredit = true
+        mockCredits = 1000
+        await render(<SpendWidget {...props(quote(300_000))} />)
+        expect(screen.queryByLabelText('Add credits')).toBeNull()
+        expect(screen.getByLabelText('Approve once')).toBeTruthy()
     })
 
     it('draws nothing for a request the hub could not price', async () => {

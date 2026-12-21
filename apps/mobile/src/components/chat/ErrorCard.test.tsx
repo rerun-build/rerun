@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native'
 import { ErrorCard } from './ErrorCard'
 
 jest.mock('react-native-svg', () => ({ __esModule: true, default: () => null, Path: () => null }))
+jest.mock('@/store/useStoreBilling', () => ({ usePurchaseSheet: () => null }))
 
 const SIGNED_OUT = 'claude 401: {"type":"error","error":{"type":"authentication_error","message":"OAuth token has expired."}}'
 const SESSION_LIMIT = "You've hit your session limit · resets 4pm"
@@ -46,6 +47,21 @@ describe('ErrorCard', () => {
         await fireEvent.press(screen.getByText('Connect ChatGPT'))
         expect(handlers.onConnect).toHaveBeenCalledWith('codex')
         expect(screen.queryByText(/Top up|Subscribe/)).toBeNull()
+    })
+
+    it('adds credit through the store where it sells it, beside the two plans', async () => {
+        const onAddCredit = jest.fn()
+        const { rerender } = await render(<ErrorCard message={CREDITS} {...actions()} />)
+        expect(screen.queryByText('Add credit')).toBeNull()
+        await rerender(<ErrorCard message={CREDITS} {...actions()} onAddCredit={onAddCredit} />)
+        expect(screen.getByText('Connect Claude')).toBeTruthy()
+        await fireEvent.press(screen.getByText('Add credit'))
+        expect(onAddCredit).toHaveBeenCalledTimes(1)
+    })
+
+    it('offers no credit to an error that is not about credit', async () => {
+        await render(<ErrorCard message={SESSION_LIMIT} {...actions()} onAddCredit={jest.fn()} />)
+        expect(screen.queryByText('Add credit')).toBeNull()
     })
 
     it('retries a rejected thinking replay rather than sending it to another model', async () => {

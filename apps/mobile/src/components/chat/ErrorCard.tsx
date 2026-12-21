@@ -8,6 +8,7 @@ import { AppText } from '@/components/ui/AppText'
 import { PillButton } from '@/components/ui/PillButton'
 import { ProviderLogo } from '@/components/ui/ProviderLogo'
 import { track } from '@/lib/analytics'
+import { usePurchaseSheet } from '@/store/useStoreBilling'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing, withAlpha } from '@/theme/tokens'
 
@@ -17,13 +18,17 @@ export type ErrorCardActions = {
     onReconnect?: () => void
     onSwitchModel?: () => void
     onConnect?: (provider: 'claude' | 'codex') => void
+    // Used-up credit bought through the store, where it sells the credit here.
+    onAddCredit?: () => void
 }
 
 // The web's chat notices: a dead sign-in opens the connection the coworker runs on, used-up credits open
-// the two plans. Rerun itself has no sign-in, so it opens the list.
-export function errorCardActions(agentId: string, models: AgentModels | null, from: 'chat' | 'profile'): Required<Omit<ErrorCardActions, 'onRetry'>> {
+// the two plans, or the credit where the store sells it. Rerun itself has no sign-in, so it opens the list.
+export function useErrorCardActions(agentId: string, models: AgentModels | null, from: 'chat' | 'profile'): Omit<ErrorCardActions, 'onRetry'> {
+    const addCredit = usePurchaseSheet('credit')
     const runsOn = models?.resolved?.connectionId ?? models?.boxDefault?.connectionId
     return {
+        onAddCredit: addCredit ?? undefined,
         onReconnect: () => {
             track('connection_cta_clicked', { source: from === 'chat' ? 'ios_chat_error' : 'ios_profile_error' })
             router.push(runsOn && runsOn !== RERUN_CONNECTION_ID ? { pathname: '/providers/[id]', params: { id: runsOn } } : '/providers')
@@ -36,13 +41,14 @@ export function errorCardActions(agentId: string, models: AgentModels | null, fr
     }
 }
 
-// The web's ProviderErrorNotice and BudgetExhaustedNotice, without what the app cannot sell: a
+// The web's ProviderErrorNotice and BudgetExhaustedNotice, with the credit only where the store sells it: a
 // refusal that repeats on every send is offered its fix instead of a retry. A fix the screen does not
 // offer falls back to Try again, or to `retryLabel` where the card sits outside the conversation that failed.
 // `onClear`: where the card sits outside the conversation that failed, the coworker's error mark can be put away (RER-1328).
-export function ErrorCard({ message, retryLabel, onRetry, onReconnect, onSwitchModel, onConnect, onClear }: { message: string; retryLabel?: string; onClear?: () => void } & ErrorCardActions) {
+export function ErrorCard({ message, retryLabel, onRetry, onReconnect, onSwitchModel, onConnect, onAddCredit, onClear }: { message: string; retryLabel?: string; onClear?: () => void } & ErrorCardActions) {
     const theme = useTheme()
     const t = useTranslations('mobileChat.error')
+    const tBilling = useTranslations('mobileBilling.sheet.credit')
     const tErrors = useTranslations('chatErrors')
     const kind = classifyChatError(message)
     const budget = kind === 'budget' && onConnect
@@ -64,6 +70,7 @@ export function ErrorCard({ message, retryLabel, onRetry, onReconnect, onSwitchM
                         <PillButton label={t('connectChatGpt')} icon={<ProviderLogo provider="openai" size={14} color={theme.primaryForeground} />} onPress={() => onConnect('codex')} />
                     </>
                 )}
+                {kind === 'budget' && onAddCredit && <PillButton label={tBilling('title')} variant="secondary" onPress={onAddCredit} />}
                 {reconnect && <PillButton label={t('reconnect')} onPress={onReconnect} />}
                 {retry && <PillButton label={retryLabel ?? t('tryAgain')} variant="secondary" onPress={onRetry} />}
                 {switchable && <PillButton label={t('switchModel')} variant={retry ? 'secondary' : 'primary'} onPress={onSwitchModel} />}

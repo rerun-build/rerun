@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
 import { AgentBuddy } from '@/components/buddy/AgentBuddy'
-import { ErrorCard, errorCardActions } from '@/components/chat/ErrorCard'
+import { ErrorCard, useErrorCardActions } from '@/components/chat/ErrorCard'
 import { usePaneInsets } from '@/components/layout/PaneSize'
 import { ForemanOrb } from '@/components/orb/ForemanOrb'
 import { AppText } from '@/components/ui/AppText'
@@ -142,6 +142,7 @@ export function ProfileScreen({ profile, title, children }: { profile: CoworkerP
     const tAccess = useTranslations('mobileCoworker.access')
     const { models } = useAgentModels(profile.agentId)
     const lastError = profile.switchedOff ? null : (profile.view?.lastError ?? null)
+    const errorActions = useErrorCardActions(profile.agentId, models, 'profile')
     return (
         <ScrollView style={{ backgroundColor: theme.background }} contentContainerStyle={{ paddingTop: insets.top + spacing.xs, paddingBottom: insets.bottom + TAB_BAR_CLEARANCE, paddingLeft: spacing.lg + pane.left, paddingRight: spacing.lg + pane.right, gap: spacing.xl }}>
             <View style={{ flexDirection: 'row', marginLeft: topBar.left - pane.left, marginRight: topBar.right - pane.right }}>
@@ -159,7 +160,7 @@ export function ProfileScreen({ profile, title, children }: { profile: CoworkerP
                     message={lastError.message}
                     retryLabel={t('openConversation')}
                     onRetry={() => router.push({ pathname: '/chat/[id]', params: { id: lastError.conversationId, to: profile.agentId } })}
-                    {...errorCardActions(profile.agentId, models, 'profile')}
+                    {...errorActions}
                     onSwitchModel={() => router.push({ pathname: '/model', params: { agent: profile.agentId } })}
                     onClear={profile.clearError}
                 />

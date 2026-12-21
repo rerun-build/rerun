@@ -11,6 +11,7 @@ import { useAuth } from '@/auth/AuthProvider'
 import { MachineTransitionBanner } from '@/components/home/MachineTransitionBanner'
 import { AppText } from '@/components/ui/AppText'
 import { Icon } from '@/components/ui/Icon'
+import { usePurchaseSheet } from '@/store/useStoreBilling'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing, withAlpha } from '@/theme/tokens'
 import { useMachineBack, useMachineHealthPoll, useMachineReadEvery, useMachineTransition } from '@/data/machine-transition'
@@ -34,8 +35,8 @@ function readRecapDismissed(workspaceId: number): string | null {
     }
 }
 
-// The web's machine banner, without what the app cannot sell (App Store guideline 3.1.1): it says
-// what fills the machine and what to do about it, never where to buy more.
+// The web's machine banner: what fills the machine and what to do about it, and a bigger machine only
+// where the store sells it here (App Store guideline 3.1.1 keeps every other way to buy out).
 export function MachineBanner() {
     const { session, me } = useAuth()
     const accessToken = session?.access_token
@@ -47,6 +48,7 @@ export function MachineBanner() {
     const lastRecapRead = useRef<{ workspaceId: number; at: number } | null>(null)
     const transition = useMachineTransition()
     const back = useMachineBack()
+    const biggerMachine = usePurchaseSheet('machine')
     const onHealth = useCallback((view: MachineHealthView) => setAlert(view.alert), [])
     useMachineHealthPoll(useMachineReadEvery(REFRESH_MS), onHealth)
 
@@ -65,7 +67,7 @@ export function MachineBanner() {
 
     if (transition) return <MachineTransitionBanner transition={transition} />
     if (back) return <MachineTransitionBanner transition="back" />
-    if (alert) return <MachineBannerView alert={alert} />
+    if (alert) return <MachineBannerView alert={alert} onBiggerMachine={biggerMachine} />
     const recap = read && read.workspaceId === workspaceId ? read.recap : null
     if (!recap || !workspaceId) return null
     const dismissed = dismissedNow?.workspaceId === workspaceId ? dismissedNow.at : readRecapDismissed(workspaceId)
@@ -74,12 +76,26 @@ export function MachineBanner() {
         SecureStore.setItemAsync(recapDismissedKey(workspaceId), recap.lastSaturatedAt).catch(() => {})
         setDismissedNow({ workspaceId, at: recap.lastSaturatedAt })
     }
-    return <MachineRecapView recap={recap} onDismiss={dismiss} />
+    return <MachineRecapView recap={recap} onDismiss={dismiss} onBiggerMachine={biggerMachine} />
 }
 
-// The web's reminder of a machine saturated while nobody was looking, without the larger machine the
-// app cannot sell (App Store guideline 3.1.1).
-export function MachineRecapView({ recap, onDismiss }: { recap: MachineSaturationRecap; onDismiss: () => void }) {
+// The discreet way to a bigger machine, under what the banner says.
+function BiggerMachineLink({ onPress }: { onPress: () => void }) {
+    const theme = useTheme()
+    const t = useTranslations('mobileBilling.sheet.machine')
+    return (
+        <Pressable testID="machine-bigger" accessibilityRole="button" onPress={onPress} hitSlop={8} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', paddingTop: spacing.xs, opacity: pressed ? 0.5 : 1 })}>
+            <AppText variant="callout" medium style={{ color: theme.brandText }}>
+                {t('title')}
+            </AppText>
+            <Icon name="chevron-right" size={11} color={theme.brandText} />
+        </Pressable>
+    )
+}
+
+// The web's reminder of a machine saturated while nobody was looking, with the larger machine only
+// where the store sells it here.
+export function MachineRecapView({ recap, onDismiss, onBiggerMachine }: { recap: MachineSaturationRecap; onDismiss: () => void; onBiggerMachine?: (() => void) | null }) {
     const theme = useTheme()
     const locale = useLocale()
     const t = useTranslations('mobileHome.machineRecap')
@@ -93,6 +109,7 @@ export function MachineRecapView({ recap, onDismiss }: { recap: MachineSaturatio
                 <AppText variant="callout" tone="muted">
                     {t('details', { count: recap.failedTasks })}
                 </AppText>
+                {onBiggerMachine && <BiggerMachineLink onPress={onBiggerMachine} />}
             </View>
             <Pressable onPress={onDismiss} accessibilityRole="button" accessibilityLabel={t('dismiss')} hitSlop={4} style={({ pressed }) => ({ width: 44, height: 44, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.5 : 1 })}>
                 <Icon name="x" size={14} bold color={theme.mutedForeground} />
@@ -101,7 +118,7 @@ export function MachineRecapView({ recap, onDismiss }: { recap: MachineSaturatio
     )
 }
 
-export function MachineBannerView({ alert }: { alert: Alert }) {
+export function MachineBannerView({ alert, onBiggerMachine }: { alert: Alert; onBiggerMachine?: (() => void) | null }) {
     const theme = useTheme()
     const locale = useLocale()
     const t = useTranslations('mobileHome.machine')
@@ -137,6 +154,7 @@ export function MachineBannerView({ alert }: { alert: Alert }) {
     return (
         <View accessibilityRole="alert" style={style}>
             {text}
+            {onBiggerMachine && <BiggerMachineLink onPress={onBiggerMachine} />}
         </View>
     )
 }

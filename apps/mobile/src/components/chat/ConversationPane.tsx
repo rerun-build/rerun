@@ -55,7 +55,7 @@ import { useMessagePress } from './reactions/useMessagePress'
 import { Composer, type ComposerHandle } from './Composer'
 import { ContextRing, contextFiguresOf } from './ContextRing'
 import { useChatMachineGate } from './MachineComposerNotice'
-import { ErrorCard, errorCardActions } from './ErrorCard'
+import { ErrorCard, useErrorCardActions } from './ErrorCard'
 import { LimitPauseDivider } from './LimitPauseDivider'
 import { ConversationFooter } from './ConversationFooter'
 import { ConversationSkeleton } from './ConversationSkeleton'
@@ -425,7 +425,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const coworkerBoxId = workspaceAgents?.find(agent => agent.id === coworker.id)?.spaceId
     const selfId = me?.user.id ?? null
     const mentionPeople: MentionPeople | null = mentionMembers.some(member => member.id !== selfId) ? { members: mentionMembers, boxName: boxes.find(box => box.id === coworkerBoxId)?.name ?? '', selfId } : null
-    const errorActions = errorCardActions(coworker.id, models, 'chat')
+    const errorActions = useErrorCardActions(coworker.id, models, 'chat')
     // The failure of the run this screen followed, or else the one the newest run stopped on before it was opened.
     const shownError = chat.error?.message ?? chat.replayedError ?? null
     useAcknowledgeSeenError({ caller, sessionId: chat.sessionId, status, shown: chat.fresh && !chat.busy && chat.history === 'ready' && shownError !== null, focused, onAcknowledged: statusChanged })

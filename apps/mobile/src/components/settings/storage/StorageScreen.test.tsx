@@ -9,6 +9,9 @@ jest.mock('expo-router', () => ({ router: { back: jest.fn(), push: jest.fn() }, 
 jest.mock('react-native-safe-area-context', () => jest.requireActual('react-native-safe-area-context/jest/mock').default)
 jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ session: { access_token: 'token' }, me: { workspace: { id: 7 } } }) }))
 jest.mock('@/api/storage', () => ({ fetchMachineStorage: jest.fn(), freeMachineStorage: jest.fn() }))
+const mockMoreStorage = jest.fn()
+let mockSellsStorage = false
+jest.mock('@/store/useStoreBilling', () => ({ usePurchaseSheet: () => (mockSellsStorage ? mockMoreStorage : null) }))
 jest.mock('@/components/ui/SegmentedControl', () => {
     const { Pressable, Text, View } = jest.requireActual('react-native')
     return {
@@ -55,6 +58,7 @@ describe('the Storage screen of the app', () => {
     beforeEach(() => {
         jest.mocked(fetchMachineStorage).mockReset()
         jest.mocked(freeMachineStorage).mockReset()
+        mockSellsStorage = false
     })
 
     it('says how full the disk is, when it was measured and what fills it', async () => {
@@ -98,5 +102,20 @@ describe('the Storage screen of the app', () => {
         await fireEvent.press(screen.getByText('Largest files'))
         expect(screen.getByText('leads.csv')).toBeTruthy()
         expect(screen.getByLabelText('Delete leads.csv')).toBeDisabled()
+    })
+
+    it('sells no bigger disk where the store does not sell it here', async () => {
+        jest.mocked(fetchMachineStorage).mockResolvedValue(view(true))
+        await render(<StorageScreen />)
+        expect(await screen.findByText(/17\.0 GB/)).toBeTruthy()
+        expect(screen.queryByText('More storage')).toBeNull()
+    })
+
+    it('opens the storage sheet of the store where it sells it', async () => {
+        mockSellsStorage = true
+        jest.mocked(fetchMachineStorage).mockResolvedValue(view(true))
+        await render(<StorageScreen />)
+        await fireEvent.press(await screen.findByText('More storage'))
+        expect(mockMoreStorage).toHaveBeenCalled()
     })
 })

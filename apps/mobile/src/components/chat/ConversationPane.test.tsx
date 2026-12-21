@@ -60,7 +60,7 @@ jest.mock('@/components/chat/ErrorCard', () => {
     const { Pressable, Text } = jest.requireActual<typeof import('react-native')>('react-native')
     return {
         ErrorCard: ({ message, onRetry }: { message: string; onRetry?: () => void }) => createElement(Pressable, { testID: 'error-card', onPress: onRetry }, createElement(Text, null, message)),
-        errorCardActions: () => ({ onReconnect: () => {}, onSwitchModel: () => {}, onConnect: () => {} }),
+        useErrorCardActions: () => ({ onReconnect: () => {}, onSwitchModel: () => {}, onConnect: () => {} }),
     }
 })
 jest.mock('@/components/chat/hitl/HitlBlock', () => {
@@ -113,6 +113,7 @@ jest.mock('@/data/useMentionMembers', () => {
     return { useMentionMembers: () => members }
 })
 jest.mock('@/data/useWorkspaceAgents', () => ({ useWorkspaceAgents: () => null }))
+jest.mock('@/store/useStoreBilling', () => ({ usePurchaseSheet: () => null, useUpgrade: () => null }))
 jest.mock('@/data/InboxProvider', () => ({ useInbox: () => ({ state: 'loading', markRead: () => {} }) }))
 jest.mock('@/data/local-cache', () => ({
     cachedBoard: () => ({ read: () => null }),
