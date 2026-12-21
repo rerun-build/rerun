@@ -252,7 +252,9 @@
         "limitUntil": "{plan} 한도 도달 · {time}까지 {model}",
         "limitUntilDate": "{plan} 한도 도달 · {date} {time}까지 {model}",
         "back": "{plan} 한도 초기화. 다시 {model} 사용.",
-        "failed": "{plan} 사용 불가 · {model}"
+        "backSignedIn": "{plan} 다시 연결됨. 다시 {model} 사용.",
+        "failed": "{plan} 사용 불가 · {model}",
+        "signedOut": "{plan} 로그아웃됨 · {model}"
     },
     "limitPause": {
         "resumesAt": "{time}에 재개",

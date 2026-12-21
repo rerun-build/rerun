@@ -482,7 +482,7 @@
         },
         "backups": {
             "add": "Add backup",
-            "addHint": "Takes over when a plan runs out",
+            "addHint": "Takes over when a plan runs out or signs out",
             "rank": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} · via {source}",
             "rankNotReady": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} · {source} is not ready, skipped",
             "moveUp": "Move {model} up",
@@ -492,7 +492,7 @@
             "noneLeft": "No other model is ready. Add a plan or an API key first.",
             "credit": {
                 "title": "{brand} credit as last resort",
-                "description": "Only when every plan is out"
+                "description": "Only when no plan can answer"
             }
         },
         "addSubscription": "Add subscription",

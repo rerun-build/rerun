@@ -252,7 +252,9 @@
         "limitUntil": "已達 {plan} 上限 · {model} 至 {time}",
         "limitUntilDate": "已達 {plan} 上限 · {model} 至 {date} {time}",
         "back": "{plan} 已重置。已切回 {model}。",
-        "failed": "{plan} 無法使用 · {model}"
+        "backSignedIn": "{plan} 已重新連線。已切回 {model}。",
+        "failed": "{plan} 無法使用 · {model}",
+        "signedOut": "{plan} 已登出 · {model}"
     },
     "limitPause": {
         "resumesAt": "{time} 恢復",

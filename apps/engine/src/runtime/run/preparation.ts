@@ -2,7 +2,7 @@ import { wrapLanguageModel, type ModelMessage, type UIMessageStreamWriter } from
 import { existsSync } from 'node:fs'
 import { bestEffort, effortFor, RERUN_CONNECTION_ID, visibleText, type MessageAuthor, type PromptCacheTtl, type Provider } from '@rerun/contracts'
 import type { RunModel } from '../../agents/availability.js'
-import { hasBackups, servedRunModel, switchOpeningTurn, triedModelKey } from '../../agents/backups.js'
+import { announceSignedOut, hasBackups, servedRunModel, switchOpeningTurn, triedModelKey } from '../../agents/backups.js'
 import { cliThreadToResume } from '../../agents/cli-threads.js'
 import { providerRuntime } from '../../agents/provider-registry.js'
 import { applyCaching, unattendedCacheKey } from '../../agents/caching.js'
@@ -92,13 +92,16 @@ async function unansweredRepeatId(agentId: string, sessionId: string, userText: 
     return last.id
 }
 
-// A subscription already out sends the turn straight to a backup, and the conversation says so
-// once; a turn served again by the subscription it had left says it is back.
+// A subscription already out, or signed out, sends the turn straight to a backup, and the conversation
+// says so once; a turn served again by the subscription it had left says it is back. An account signed
+// out outside a run (a refresh its provider refused) is first heard of here.
 async function servedOpening(state: AttemptState, { baseAgent, override, sessionId, onBackup }: AttemptSetup): Promise<RunModel> {
-    const { served, asked, askedOut } = await servedRunModel(baseAgent, override)
+    const { served, asked, askedOut } = await servedRunModel(baseAgent, override, { retry: true })
     if (served !== asked) state.runOverride = onBackup(served)
+    if (served !== asked && askedOut === 'signedOut') announceSignedOut(asked)
     if (served !== asked || (await hasBackups(baseAgent.config.backups))) {
         const last = await lastProviderSwitch(baseAgent.id, sessionId).catch(() => null)
+        state.standingSwitch = last
         state.providerSwitch = switchOpeningTurn(asked, served, last, askedOut)
         if (state.providerSwitch) state.unstoredSwitches.push(state.providerSwitch)
     }

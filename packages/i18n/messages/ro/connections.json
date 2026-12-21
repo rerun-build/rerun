@@ -397,7 +397,7 @@
         },
         "backups": {
             "add": "Adăugați o rezervă",
-            "addHint": "Preia când un plan se epuizează",
+            "addHint": "Preia când un plan se epuizează sau se deconectează",
             "rank": "{rank, selectordinal, one {Primul} other {Al #-lea}} · prin {source}",
             "rankNotReady": "{rank, selectordinal, one {Primul} other {Al #-lea}} · {source} nu este pregătit, omis",
             "moveUp": "Mutați {model} mai sus",
@@ -407,7 +407,7 @@
             "noneLeft": "Niciun alt model nu este pregătit. Adăugați mai întâi un plan sau o cheie API.",
             "credit": {
                 "title": "Creditul {brand} ca ultimă soluție",
-                "description": "Doar când toate planurile sunt epuizate"
+                "description": "Doar când niciun plan nu poate răspunde"
             }
         },
         "addSubscription": "Adăugați un abonament",

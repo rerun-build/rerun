@@ -397,7 +397,7 @@
         },
         "backups": {
             "add": "新增備用模型",
-            "addHint": "當某個方案用完時接手",
+            "addHint": "當某個方案用完或登出時接手",
             "rank": "{rank, selectordinal, other {第 # 順位}} · 透過 {source}",
             "rankNotReady": "{rank, selectordinal, other {第 # 順位}} · {source} 尚未就緒，已略過",
             "moveUp": "將 {model} 上移",
@@ -407,7 +407,7 @@
             "noneLeft": "沒有其他可用的模型。請先新增方案或 API 金鑰。",
             "credit": {
                 "title": "以 {brand} 點數作為最後備援",
-                "description": "只在所有方案都用完時使用"
+                "description": "只在沒有方案能回應時使用"
             }
         },
         "addSubscription": "新增訂閱",

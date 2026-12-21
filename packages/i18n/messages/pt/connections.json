@@ -397,7 +397,7 @@
         },
         "backups": {
             "add": "Adicionar reserva",
-            "addHint": "Assume quando um plano se esgota",
+            "addHint": "Assume quando um plano se esgota ou é desconectado",
             "rank": "{rank, selectordinal, other {#º}} · via {source}",
             "rankNotReady": "{rank, selectordinal, other {#º}} · {source} não está pronto, ignorado",
             "moveUp": "Subir {model}",
@@ -407,7 +407,7 @@
             "noneLeft": "Nenhum outro modelo está pronto. Adicione um plano ou uma chave de API primeiro.",
             "credit": {
                 "title": "Crédito do {brand} como último recurso",
-                "description": "Só quando todos os planos se esgotarem"
+                "description": "Só quando nenhum plano puder responder"
             }
         },
         "addSubscription": "Adicionar assinatura",

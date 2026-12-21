@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { createOpenAI } from '@ai-sdk/openai'
 import { APICallError, generateText, LoadAPIKeyError, RetryError } from 'ai'
 import { classifyChatError, describeSubscriptionLimit, RERUN_BUDGET_ERROR_CODE, RUN_ERROR_CODES } from '@rerun/contracts'
-import { chatGptWorkspaceError, classifyFinishReason, classifyProviderError, errorMessageOf, isFailedFinish, isFetchTimeout, isPassingFailure, openAiCreditsError, ProviderRefusedError, refusalReason, STREAM_CUT_RAW_REASON, unreachableEndpointError, upstreamReason } from './provider-errors.js'
+import { chatGptWorkspaceError, classifyFinishReason, classifyProviderError, errorMessageOf, isFailedFinish, isFetchTimeout, openAiCreditsError, ProviderRefusedError, refusalReason, STREAM_CUT_RAW_REASON, switchReasonOf, unreachableEndpointError, upstreamReason } from './provider-errors.js'
 
 const apiError = (init: { statusCode?: number; message?: string; data?: unknown; isRetryable?: boolean; responseBody?: string }) =>
     new APICallError({
@@ -165,9 +165,11 @@ describe('classifyProviderError', () => {
         expect(classifyProviderError('openai', apiError({ statusCode: 400 }))).toBe(RUN_ERROR_CODES.refused)
     })
 
-    it('moves to a backup on a passing failure only', () => {
-        for (const code of [RUN_ERROR_CODES.overloaded, RUN_ERROR_CODES.streamIncomplete, RUN_ERROR_CODES.unavailable]) expect(isPassingFailure(code)).toBe(true)
-        for (const code of [RUN_ERROR_CODES.usageLimit, RUN_ERROR_CODES.refused, RUN_ERROR_CODES.contextWindow, RUN_ERROR_CODES.unauthorized, RUN_ERROR_CODES.modelNotInPlan, RUN_ERROR_CODES.turnFailed, RERUN_BUDGET_ERROR_CODE, null] as const) expect(isPassingFailure(code)).toBe(false)
+    it('moves to a backup on a limit, a passing failure or a signed-out account only', () => {
+        expect(switchReasonOf(RUN_ERROR_CODES.usageLimit)).toBe('limit')
+        expect(switchReasonOf(RUN_ERROR_CODES.unauthorized)).toBe('signedOut')
+        for (const code of [RUN_ERROR_CODES.overloaded, RUN_ERROR_CODES.streamIncomplete, RUN_ERROR_CODES.unavailable]) expect(switchReasonOf(code)).toBe('error')
+        for (const code of [RUN_ERROR_CODES.refused, RUN_ERROR_CODES.contextWindow, RUN_ERROR_CODES.authRenewed, RUN_ERROR_CODES.modelNotInPlan, RUN_ERROR_CODES.turnFailed, RERUN_BUDGET_ERROR_CODE, null] as const) expect(switchReasonOf(code)).toBeNull()
     })
 
     it('reads a 400 as a refusal, unless its reason says otherwise', () => {

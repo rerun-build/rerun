@@ -17,6 +17,8 @@ export type AttemptState = {
     provider: RunModel['provider']
     model: string
     providerSwitch: ProviderSwitch | undefined
+    // The move the conversation stood on when the attempt opened, read only when backups are set.
+    standingSwitch?: ProviderSwitch | null
     // The switch lines not stored yet beside a message of the run.
     unstoredSwitches: ProviderSwitch[]
     // The route Smart routing picked for the turn, and its line while it is not stored yet.

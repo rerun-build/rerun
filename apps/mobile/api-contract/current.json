@@ -2912,6 +2912,11 @@
                                                     "nullable": true,
                                                     "type": "string"
                                                 },
+                                                "servedConnectionId": {
+                                                    "default": null,
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
                                                 "soul": {
                                                     "type": "string"
                                                 }

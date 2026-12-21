@@ -397,7 +397,7 @@
         },
         "backups": {
             "add": "백업 추가",
-            "addHint": "요금제가 소진되면 이어서 실행됩니다",
+            "addHint": "요금제가 소진되거나 로그아웃되면 이어서 실행됩니다",
             "rank": "{rank, selectordinal, other {#순위}} · 연결: {source}",
             "rankNotReady": "{rank, selectordinal, other {#순위}} · {source} 준비 안 됨, 건너뜀",
             "moveUp": "{model} 위로 이동",
@@ -407,7 +407,7 @@
             "noneLeft": "준비된 다른 모델이 없어요. 먼저 요금제나 API 키를 추가하세요.",
             "credit": {
                 "title": "최후의 수단으로 {brand} 크레딧 사용",
-                "description": "모든 요금제가 소진됐을 때만"
+                "description": "응답할 수 있는 요금제가 없을 때만"
             }
         },
         "addSubscription": "구독 추가",

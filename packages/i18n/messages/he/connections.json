@@ -397,7 +397,7 @@
         },
         "backups": {
             "add": "להוסיף גיבוי",
-            "addHint": "נכנס לפעולה כשמנוי נגמר",
+            "addHint": "נכנס לפעולה כשמנוי נגמר או מתנתק",
             "rank": "{rank, selectordinal, other {מס׳ #}} · דרך {source}",
             "rankNotReady": "{rank, selectordinal, other {מס׳ #}} · {source} לא מוכן, מדלגים",
             "moveUp": "להזיז את {model} למעלה",
@@ -407,7 +407,7 @@
             "noneLeft": "אין מודל אחר מוכן. צריך להוסיף מנוי או מפתח API קודם.",
             "credit": {
                 "title": "קרדיט {brand} כמוצא אחרון",
-                "description": "רק כשכל המנויים נגמרו"
+                "description": "רק כשאף מנוי לא יכול לענות"
             }
         },
         "addSubscription": "להוסיף מנוי",

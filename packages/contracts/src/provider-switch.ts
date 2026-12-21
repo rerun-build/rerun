@@ -22,9 +22,10 @@ export const providerSwitchSchema = z.object({
   to: switchEndSchema,
   // When the plan that ran out resets, if its last reading said so.
   resetsAt: z.string().nullable(),
-  // Why the conversation moved: the plan's limit, or a model that failed on a passing error. Absent on
-  // the lines written before it existed, which were all limits.
-  reason: z.enum(["limit", "error"]).optional(),
+  // Why the conversation moved: the plan's limit, a model that failed on a passing error, or an account
+  // its provider signed out. Absent on the lines written before it existed, which were all limits. A
+  // line back from a signed-out account says `signedOut` too.
+  reason: z.enum(["limit", "error", "signedOut"]).optional(),
 });
 export type ProviderSwitch = z.infer<typeof providerSwitchSchema>;
 

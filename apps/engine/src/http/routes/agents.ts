@@ -32,6 +32,7 @@ import { agentToolCatalog } from '../../tools/catalog.js'
 import { abortAgentRuns, liveCallerOf } from '../../runtime/run-control.js'
 import { refreshBrand } from '../../brand/brand.js'
 import type { RunModel } from '../../agents/availability.js'
+import { servedRunModel } from '../../agents/backups.js'
 import { copyVaultAttachments, forgetVaultAgent } from '../../vault/store.js'
 import { agentMcpServers } from '../../vault/runtime.js'
 import { applyVaultChange } from '../../vault/apply.js'
@@ -69,11 +70,13 @@ agentRoutes.post('/import', async c => {
     return c.json(imported, 201)
 })
 
+// `servedConnectionId`: what its next run goes to, a backup while its own account is out or signed out.
 agentRoutes.get('/:id', async c => {
     const id = c.req.param('id')
     if (!agentExists(id)) return c.json({ error: 'agent not found' }, 404)
     const agent = await loadAgentView(id)
-    return c.json(publicView(id, agent.config, agent.soul, agent.install, agent.resolved))
+    const { served } = await servedRunModel(agent)
+    return c.json({ ...publicView(id, agent.config, agent.soul, agent.install, agent.resolved), servedConnectionId: served.connection?.id ?? null })
 })
 
 agentRoutes.get('/:id/tools', async c => {

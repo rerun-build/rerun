@@ -9,8 +9,10 @@ export type NotificationKind = 'info' | 'question' | 'approval' | 'connector' | 
 // for anyone: they tell the hub an automation now exists, or a step of the workspace's
 // getting-started checklist just happened on the box. `box.connection.connected` puts the provider
 // of the account in `message`: the hub releases the conversations a refusal of that provider
-// stopped. `box.vault.signed_out` tells it a Vault item's token can no longer be refreshed, so the
-// Vault shows the item to reconnect. `agent.run.started`, `agent.schedule.skipped` and
+// stopped. `box.connection.signed_out` puts there the provider of an account it signed out while a
+// backup serves its runs, once per sign-out, so the owner still hears it must sign in again.
+// `box.vault.signed_out` tells it a Vault item's token can no longer be refreshed, so the Vault shows
+// the item to reconnect. `agent.run.started`, `agent.schedule.skipped` and
 // `agent.brain.proposed` are news for nobody in the app either: the hub only passes them on to the
 // workspace's outgoing webhooks.
 export type NotificationEvent =
@@ -22,6 +24,7 @@ export type NotificationEvent =
     | 'agent.schedule.created'
     | 'agent.trigger.created'
     | 'box.connection.connected'
+    | 'box.connection.signed_out'
     | 'box.vault.signed_out'
     | 'agent.run.started'
     | 'agent.schedule.skipped'

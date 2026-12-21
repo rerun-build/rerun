@@ -388,7 +388,9 @@
         "limitUntil": "{plan} limit reached · {model} until {time}",
         "limitUntilDate": "{plan} limit reached · {model} until {date}, {time}",
         "back": "{plan} reset. Back on {model}.",
-        "failed": "{plan} unavailable · {model}"
+        "backSignedIn": "{plan} reconnected. Back on {model}.",
+        "failed": "{plan} unavailable · {model}",
+        "signedOut": "{plan} signed out · {model}"
     },
     "limitPause": {
         "resumesAt": "resumes at {time}",

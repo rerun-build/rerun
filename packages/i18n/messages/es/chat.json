@@ -252,7 +252,9 @@
         "limitUntil": "Límite de {plan} alcanzado · {model} hasta las {time}",
         "limitUntilDate": "Límite de {plan} alcanzado · {model} hasta el {date}, {time}",
         "back": "{plan} se restableció. De vuelta en {model}.",
-        "failed": "{plan} no disponible · {model}"
+        "backSignedIn": "{plan} se reconectó. De vuelta en {model}.",
+        "failed": "{plan} no disponible · {model}",
+        "signedOut": "{plan} desconectado · {model}"
     },
     "limitPause": {
         "resumesAt": "se reanuda a las {time}",

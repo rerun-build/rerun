@@ -397,7 +397,7 @@
         },
         "backups": {
             "add": "أضف احتياطيًا",
-            "addHint": "يتولى المهمة عندما ينفد أحد الاشتراكات",
+            "addHint": "يتولى المهمة عندما ينفد أحد الاشتراكات أو يُسجَّل خروجه",
             "rank": "{rank, selectordinal, other {رقم #}} · عبر {source}",
             "rankNotReady": "{rank, selectordinal, other {رقم #}} · {source} غير جاهز، تم تخطيه",
             "moveUp": "انقل {model} للأعلى",
@@ -407,7 +407,7 @@
             "noneLeft": "لا يوجد نموذج آخر جاهز. أضف اشتراكًا أو مفتاح API أولًا.",
             "credit": {
                 "title": "رصيد {brand} كملاذ أخير",
-                "description": "فقط عندما تنفد كل الاشتراكات"
+                "description": "فقط عندما لا يستطيع أي اشتراك الرد"
             }
         },
         "addSubscription": "أضف اشتراكًا",

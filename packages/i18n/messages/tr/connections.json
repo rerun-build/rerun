@@ -397,7 +397,7 @@
         },
         "backups": {
             "add": "Yedek ekle",
-            "addHint": "Bir plan tükendiğinde devreye girer",
+            "addHint": "Bir plan tükendiğinde veya oturumu kapandığında devreye girer",
             "rank": "{rank, selectordinal, other {#.}} · {source} üzerinden",
             "rankNotReady": "{rank, selectordinal, other {#.}} · {source} hazır değil, atlandı",
             "moveUp": "Yukarı taşı: {model}",
@@ -407,7 +407,7 @@
             "noneLeft": "Hazır başka model yok. Önce bir plan veya API anahtarı ekleyin.",
             "credit": {
                 "title": "Son çare olarak {brand} kredisi",
-                "description": "Yalnızca tüm planlar tükendiğinde"
+                "description": "Yalnızca hiçbir plan yanıt veremediğinde"
             }
         },
         "addSubscription": "Abonelik ekle",

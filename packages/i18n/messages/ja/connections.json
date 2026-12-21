@@ -397,7 +397,7 @@
         },
         "backups": {
             "add": "バックアップを追加",
-            "addHint": "プランが上限に達したときに引き継ぎます",
+            "addHint": "プランが上限に達したかログアウトしたときに引き継ぎます",
             "rank": "{rank, selectordinal, other {#番目}} · {source}経由",
             "rankNotReady": "{rank, selectordinal, other {#番目}} · {source}が利用できないためスキップ",
             "moveUp": "{model}を上に移動",
@@ -407,7 +407,7 @@
             "noneLeft": "利用できる他のモデルがありません。先にプランまたはAPIキーを追加してください。",
             "credit": {
                 "title": "最後の手段として{brand}のクレジット",
-                "description": "すべてのプランが上限に達したときのみ"
+                "description": "応答できるプランがないときのみ"
             }
         },
         "addSubscription": "サブスクリプションを追加",

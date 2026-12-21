@@ -2,10 +2,15 @@
 // run answered with a 401. The token is still on disk, so `connected` alone keeps reading "Ready"
 // while every run fails. Kept in memory like plan-limits.ts: after a restart, the next run that
 // fails raises it again, so nothing here is worth a file a restored data-dir would have to carry.
-const rejected = new Set<string>()
+// `at`: when it was last turned away. `announced`: the hub already heard a backup took over from it.
+const rejected = new Map<string, { at: number; announced: boolean }>()
 
-export function recordCredentialRejected(connectionId: string): void {
-    rejected.add(connectionId)
+// A backup serves a signed-out account's runs: one of them tries the account again this often, since
+// nothing else would bring it back when it signs in again outside Rerun (a key turned on again).
+export const SIGNED_OUT_RETRY_MS = 30 * 60_000
+
+export function recordCredentialRejected(connectionId: string, now = Date.now()): void {
+    rejected.set(connectionId, { at: now, announced: rejected.get(connectionId)?.announced ?? false })
 }
 
 export function isCredentialRejected(connectionId: string): boolean {
@@ -14,4 +19,20 @@ export function isCredentialRejected(connectionId: string): boolean {
 
 export function forgetCredentialRejected(connectionId: string): void {
     rejected.delete(connectionId)
+}
+
+// Whether this run tries the account again: the first to ask once the delay is over, alone.
+export function claimCredentialRetry(connectionId: string, now = Date.now()): boolean {
+    const entry = rejected.get(connectionId)
+    if (!entry || now - entry.at < SIGNED_OUT_RETRY_MS) return false
+    entry.at = now
+    return true
+}
+
+// Whether the hub still has to hear of it: once per sign-out.
+export function claimSignedOutAnnouncement(connectionId: string): boolean {
+    const entry = rejected.get(connectionId)
+    if (!entry || entry.announced) return false
+    entry.announced = true
+    return true
 }

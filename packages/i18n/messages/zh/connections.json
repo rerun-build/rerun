@@ -397,7 +397,7 @@
         },
         "backups": {
             "add": "添加备用模型",
-            "addHint": "当某个方案用完时接替运行",
+            "addHint": "当某个方案用完或退出登录时接替运行",
             "rank": "{rank, selectordinal, other {第 # 位}} · 通过 {source}",
             "rankNotReady": "{rank, selectordinal, other {第 # 位}} · {source} 未就绪，已跳过",
             "moveUp": "上移 {model}",
@@ -407,7 +407,7 @@
             "noneLeft": "没有其他就绪的模型。请先添加订阅方案或 API 密钥。",
             "credit": {
                 "title": "以 {brand} 积分作为最后备选",
-                "description": "仅在所有方案都用完时"
+                "description": "仅在没有方案能响应时"
             }
         },
         "addSubscription": "添加订阅",

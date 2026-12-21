@@ -397,7 +397,7 @@
         },
         "backups": {
             "add": "Ausweichmodell hinzufügen",
-            "addHint": "Springt ein, wenn ein Tarif aufgebraucht ist",
+            "addHint": "Springt ein, wenn ein Tarif aufgebraucht oder abgemeldet ist",
             "rank": "{rank, selectordinal, other {#.}} · über {source}",
             "rankNotReady": "{rank, selectordinal, other {#.}} · {source} ist nicht bereit, übersprungen",
             "moveUp": "{model} nach oben",
@@ -407,7 +407,7 @@
             "noneLeft": "Kein anderes Modell ist bereit. Füge zuerst einen Tarif oder einen API-Schlüssel hinzu.",
             "credit": {
                 "title": "{brand}-Guthaben als letzter Ausweg",
-                "description": "Nur wenn alle Tarife aufgebraucht sind"
+                "description": "Nur wenn kein Tarif antworten kann"
             }
         },
         "addSubscription": "Abo hinzufügen",

@@ -6,6 +6,7 @@ const state = vi.hoisted(() => ({
     budgetLatched: false,
     connections: new Map<string, { id: string; usable: boolean; provider: string }>(),
     resetsAt: null as string | null,
+    asked: null as unknown,
 }))
 
 vi.mock('../connections/backups.js', () => ({ readBoxBackups: async () => state.backups }))
@@ -23,11 +24,11 @@ vi.mock('../connections/registry.js', () => ({
 vi.mock('./availability.js', () => ({
     isUsable: (connection: { id: string }) => state.connections.get(connection.id)?.usable ?? false,
     defaultModelOf: () => 'rerun-max',
-    resolveRunModel: async () => null,
+    resolveRunModel: async () => state.asked,
 }))
 
-const { hasBackups, pickBackup, switchOpeningTurn, switchedTo, triedModelKey } = await import('./backups.js')
-const { forgetCredentialRejected, recordCredentialRejected } = await import('../connections/credential-rejections.js')
+const { hasBackups, pickBackup, servedRunModel, switchOpeningTurn, switchedTo, triedModelKey } = await import('./backups.js')
+const { forgetCredentialRejected, recordCredentialRejected, SIGNED_OUT_RETRY_MS } = await import('../connections/credential-rejections.js')
 
 function connect(id: string, usable = true, provider = 'claude') {
     state.connections.set(id, { id, usable, provider })
@@ -85,8 +86,8 @@ describe('pickBackup after a model failed', () => {
             rerunCreditLastResort: false,
         }
 
-        expect(await pickBackup(new Set(['key']), null, new Set([triedModelKey('key', 'free-a')]))).toMatchObject({ connection: { id: 'key' }, model: 'free-b' })
-        expect(await pickBackup(new Set(['key']), null, new Set(['free-a', 'free-b'].map(model => triedModelKey('key', model))))).toMatchObject({ connection: { id: 'other' } })
+        expect(await pickBackup(new Set(['key']), null, { triedModels: new Set([triedModelKey('key', 'free-a')]) })).toMatchObject({ connection: { id: 'key' }, model: 'free-b' })
+        expect(await pickBackup(new Set(['key']), null, { triedModels: new Set(['free-a', 'free-b'].map(model => triedModelKey('key', model))) })).toMatchObject({ connection: { id: 'other' } })
         expect(await pickBackup(new Set(['key']), null)).toMatchObject({ connection: { id: 'other' } })
     })
 
@@ -97,10 +98,78 @@ describe('pickBackup after a model failed', () => {
         state.latched = new Set(['key'])
         state.backups = { backups: [{ connectionId: 'key', model: 'free-b' }, { connectionId: 'other', model: 'free-c' }], rerunCreditLastResort: true }
 
-        expect(await pickBackup(new Set(), null, new Set())).toMatchObject({ connection: { id: 'other' } })
-        expect(await pickBackup(new Set(), null, new Set([triedModelKey('other', 'free-c')]))).toBeNull()
+        expect(await pickBackup(new Set(), null, { triedModels: new Set() })).toMatchObject({ connection: { id: 'other' } })
+        expect(await pickBackup(new Set(), null, { triedModels: new Set([triedModelKey('other', 'free-c')]) })).toBeNull()
         expect(await pickBackup(new Set(['other']), null)).toMatchObject({ connection: { id: 'rerun' } })
         state.latched = new Set()
+    })
+})
+
+describe('pickBackup after an account was signed out', () => {
+    const signedOut = { triedModels: new Set<string>(), credit: true, sameModelAs: run('claude-a', 'opus') }
+
+    it('keeps the model on another connection of the same provider before the order of the chain', async () => {
+        connect('claude-a')
+        connect('codex', true, 'codex')
+        connect('claude-b')
+        state.latched = new Set()
+        state.backups = { backups: [{ connectionId: 'codex', model: 'gpt-6-sol' }, { connectionId: 'claude-b', model: 'sonnet' }], rerunCreditLastResort: false }
+        recordCredentialRejected('claude-a')
+
+        expect(await pickBackup(new Set(['claude-a']), null, signedOut)).toMatchObject({ connection: { id: 'claude-b' }, model: 'opus' })
+        expect(await pickBackup(new Set(['claude-a']), null, { ...signedOut, triedModels: new Set([triedModelKey('claude-b', 'opus')]) })).toMatchObject({ connection: { id: 'codex' }, model: 'gpt-6-sol' })
+        forgetCredentialRejected('claude-a')
+    })
+
+    it('follows the chain when no connection of the same provider is free, then the Rerun credit', async () => {
+        connect('claude-a')
+        connect('claude-b')
+        connect('codex', true, 'codex')
+        connect('rerun', true, 'rerun')
+        state.latched = new Set(['claude-b'])
+        state.backups = { backups: [{ connectionId: 'claude-b', model: 'opus' }, { connectionId: 'codex', model: 'gpt-6-sol' }], rerunCreditLastResort: true }
+
+        expect(await pickBackup(new Set(['claude-a']), null, signedOut)).toMatchObject({ connection: { id: 'codex' } })
+        expect(await pickBackup(new Set(['claude-a']), null, { ...signedOut, triedModels: new Set([triedModelKey('codex', 'gpt-6-sol')]) })).toMatchObject({ connection: { id: 'rerun' } })
+        state.latched = new Set()
+    })
+})
+
+describe('servedRunModel', () => {
+    const agent = { config: { backups: null } } as never
+
+    it('serves a run on the backup while the account it asked for is signed out, on its own model', async () => {
+        connect('claude-a')
+        connect('claude-b')
+        state.latched = new Set()
+        state.backups = { backups: [{ connectionId: 'claude-b', model: 'sonnet' }], rerunCreditLastResort: false }
+        state.asked = run('claude-a', 'opus')
+        recordCredentialRejected('claude-a')
+
+        expect(await servedRunModel(agent)).toMatchObject({ served: { connection: { id: 'claude-b' }, model: 'opus' }, askedOut: 'signedOut' })
+
+        forgetCredentialRejected('claude-a')
+        expect(await servedRunModel(agent)).toMatchObject({ served: { connection: { id: 'claude-a' } }, askedOut: null })
+    })
+
+    // RER-1500 review: no run went back to a signed-out account while a backup answered, so an account
+    // that signed in again outside Rerun stayed on the backup until the engine restarted.
+    it('lets one run try a signed-out account again once the retry delay is over', async () => {
+        connect('claude-a')
+        connect('claude-b')
+        state.latched = new Set()
+        state.backups = { backups: [{ connectionId: 'claude-b', model: 'sonnet' }], rerunCreditLastResort: false }
+        state.asked = run('claude-a', 'opus')
+        const rejectedAt = Date.now() - SIGNED_OUT_RETRY_MS
+        recordCredentialRejected('claude-a', rejectedAt + 1000)
+
+        expect(await servedRunModel(agent, undefined, { retry: true })).toMatchObject({ served: { connection: { id: 'claude-b' } } })
+
+        recordCredentialRejected('claude-a', rejectedAt)
+        expect(await servedRunModel(agent)).toMatchObject({ served: { connection: { id: 'claude-b' } } })
+        expect(await servedRunModel(agent, undefined, { retry: true })).toMatchObject({ served: { connection: { id: 'claude-a' } }, askedOut: 'signedOut' })
+        expect(await servedRunModel(agent, undefined, { retry: true })).toMatchObject({ served: { connection: { id: 'claude-b' } } })
+        forgetCredentialRejected('claude-a')
     })
 })
 
@@ -134,19 +203,19 @@ describe('switchOpeningTurn', () => {
 
     it('announces a turn sent to a backup, with the reset of the plan that ran out', () => {
         state.resetsAt = '2026-11-18T15:40:00.000Z'
-        expect(switchOpeningTurn(primary, backup, null, true)).toMatchObject({ kind: 'switch', from: { connectionId: 'claude' }, to: { connectionId: 'codex' }, resetsAt: '2026-11-18T15:40:00.000Z' })
+        expect(switchOpeningTurn(primary, backup, null, 'limit')).toMatchObject({ kind: 'switch', from: { connectionId: 'claude' }, to: { connectionId: 'codex' }, resetsAt: '2026-11-18T15:40:00.000Z' })
     })
 
     it('says nothing again while the conversation stays on the same backup', () => {
         const last = switchedTo(primary, backup)
-        expect(switchOpeningTurn(primary, backup, last, true)).toBeUndefined()
+        expect(switchOpeningTurn(primary, backup, last, 'limit')).toBeUndefined()
     })
 
     it('says it is back once the subscription it left serves the turn again', () => {
         const last = switchedTo(primary, backup)
-        expect(switchOpeningTurn(primary, primary, last, false)).toMatchObject({ kind: 'back', from: { connectionId: 'codex' }, to: { connectionId: 'claude' } })
-        expect(switchOpeningTurn(primary, primary, { ...last, kind: 'back' }, false)).toBeUndefined()
-        expect(switchOpeningTurn(primary, primary, null, false)).toBeUndefined()
+        expect(switchOpeningTurn(primary, primary, last, null)).toMatchObject({ kind: 'back', from: { connectionId: 'codex' }, to: { connectionId: 'claude' } })
+        expect(switchOpeningTurn(primary, primary, { ...last, kind: 'back' }, null)).toBeUndefined()
+        expect(switchOpeningTurn(primary, primary, null, null)).toBeUndefined()
     })
 
     it('writes a move after a model that failed with its reason, and no reset time', () => {
@@ -155,6 +224,20 @@ describe('switchOpeningTurn', () => {
 
     it('says nothing while the subscription it left is still out and no backup is free', () => {
         const last = switchedTo(primary, backup)
-        expect(switchOpeningTurn(primary, primary, last, true)).toBeUndefined()
+        expect(switchOpeningTurn(primary, primary, last, 'limit')).toBeUndefined()
+    })
+
+    it('writes a move off a signed-out account with its reason, and the line back once it signs in again', () => {
+        const last = switchedTo(primary, backup, 'signedOut')
+        expect(last).toMatchObject({ kind: 'switch', reason: 'signedOut', resetsAt: null })
+        expect(switchOpeningTurn(primary, backup, null, 'signedOut')).toMatchObject({ kind: 'switch', reason: 'signedOut' })
+        expect(switchOpeningTurn(primary, primary, last, null)).toMatchObject({ kind: 'back', reason: 'signedOut', to: { connectionId: 'claude' } })
+    })
+
+    it('says nothing again when the backup of a signed-out account serves another model the turn asked for', () => {
+        const sameAccount = run('claude-b', 'opus')
+        const last = switchedTo(primary, sameAccount, 'signedOut')
+        expect(switchOpeningTurn(run('claude', 'sonnet'), run('claude-b', 'sonnet'), last, 'signedOut')).toBeUndefined()
+        expect(switchOpeningTurn(run('claude', 'sonnet'), run('claude-b', 'sonnet'), switchedTo(primary, sameAccount), 'limit')).toMatchObject({ kind: 'switch' })
     })
 })

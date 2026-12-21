@@ -397,7 +397,7 @@
         },
         "backups": {
             "add": "Aggiungi riserva",
-            "addHint": "Subentra quando un piano si esaurisce",
+            "addHint": "Subentra quando un piano si esaurisce o viene disconnesso",
             "rank": "{rank, selectordinal, other {#°}} · tramite {source}",
             "rankNotReady": "{rank, selectordinal, other {#°}} · {source} non è pronto, saltato",
             "moveUp": "Sposta {model} in alto",
@@ -407,7 +407,7 @@
             "noneLeft": "Nessun altro modello è pronto. Aggiungi prima un piano o una chiave API.",
             "credit": {
                 "title": "Credito {brand} come ultima risorsa",
-                "description": "Solo quando tutti i piani sono esauriti"
+                "description": "Solo quando nessun piano può rispondere"
             }
         },
         "addSubscription": "Aggiungi abbonamento",

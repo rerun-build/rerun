@@ -101,7 +101,7 @@ export async function resolveConfiguredModel(config: Pick<AgentConfig, 'connecti
 
 // The same answer with a run's override laid on top. The override names a connection and a model;
 // the provider is always the resolved connection's.
-export async function resolveRunModel(agent: LoadedAgent, override?: ModelOverride): Promise<RunModel> {
+export async function resolveRunModel(agent: Pick<LoadedAgent, 'config' | 'resolved'>, override?: ModelOverride): Promise<RunModel> {
     if (!override?.connectionId && !override?.provider && !override?.model) return agent.resolved
     const connection = await resolveConnection(override.connectionId ?? agent.config.connectionId, override.provider ?? agent.config.provider)
     const provider = connection?.config.provider ?? override.provider ?? agent.resolved.provider

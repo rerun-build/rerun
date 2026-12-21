@@ -1,7 +1,7 @@
 import type { LanguageModelUsage, ModelMessage } from 'ai'
 import { FOREMAN_DISPLAY_NAME, RERUN_CONNECTION_ID, RUN_ERROR_CODES, type MessageAuthor, type RunErrorCode } from '@rerun/contracts'
 import type { RunModel } from '../../agents/availability.js'
-import { pickBackup, type SwitchReason } from '../../agents/backups.js'
+import { announceSignedOut, backupSearchAfter, pickBackup, type SwitchReason } from '../../agents/backups.js'
 import { forgetCliThread } from '../../agents/cli-threads.js'
 import { providerRuntime } from '../../agents/provider-registry.js'
 import type { ModelOverride } from '../../agents/providers.js'
@@ -29,7 +29,7 @@ import { curateWhenDue } from '../curator-batch.js'
 import { pauseForLimit, pausesOnLimit, withinLimitPause, type LimitResume } from '../limit-resume.js'
 import type { AttemptOutcome, RunOutcome } from '../loop.js'
 import { partialResultsNote } from '../partial-results.js'
-import { errorMessageOf, isPassingFailure } from '../provider-errors.js'
+import { errorMessageOf, switchReasonOf } from '../provider-errors.js'
 import { memoryNoteForTurn, type workOomKills } from '../resources/monitor.js'
 import { unregisterRunAbort } from '../run-control.js'
 import { emitRunTerminal } from '../run-events.js'
@@ -196,8 +196,11 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
         if (errorCode === RUN_ERROR_CODES.authRenewed && !state.afterSignInRenewal && !controller.signal.aborted) {
             return handOver({ connection: state.connection, provider: state.provider, model: state.model }, { afterSignInRenewal: true })
         }
-        const reason: SwitchReason | null = errorCode === RUN_ERROR_CODES.usageLimit ? 'limit' : isPassingFailure(errorCode) ? 'error' : null
-        const backup = reason && state.connection && !controller.signal.aborted ? await pickBackup(tried, baseAgent.config.backups, reason === 'error' ? triedModels : undefined) : null
+        const reason = switchReasonOf(errorCode)
+        const failedOn = { connection: state.connection, provider: state.provider, model: state.model }
+        const backup = reason && state.connection && !controller.signal.aborted ? await pickBackup(tried, baseAgent.config.backups, backupSearchAfter(reason, triedModels, failedOn)) : null
+        // A run that carries on ends without the error the hub reads a signed-out account from.
+        if (backup && reason === 'signedOut') announceSignedOut(failedOn)
         if (backup && reason) return handOver(backup, { reason })
         // No backup to take over: a plan that refills on its own is waited for rather than failed on.
         // Credits or a spend cap that ran out do not come back with the plan's window.

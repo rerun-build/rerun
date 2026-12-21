@@ -397,7 +397,7 @@
         },
         "backups": {
             "add": "Reservemodel toevoegen",
-            "addHint": "Neemt over als een abonnement op is",
+            "addHint": "Neemt over als een abonnement op is of uitlogt",
             "rank": "{rank, selectordinal, other {#e}} · via {source}",
             "rankNotReady": "{rank, selectordinal, other {#e}} · {source} is niet klaar, overgeslagen",
             "moveUp": "{model} omhoog",
@@ -407,7 +407,7 @@
             "noneLeft": "Er is geen ander model klaar. Voeg eerst een abonnement of API-sleutel toe.",
             "credit": {
                 "title": "{brand}-tegoed als laatste redmiddel",
-                "description": "Alleen als elk abonnement op is"
+                "description": "Als geen abonnement antwoordt"
             }
         },
         "addSubscription": "Abonnement toevoegen",

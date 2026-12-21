@@ -252,7 +252,9 @@
         "limitUntil": "Limiet van {plan} bereikt · {model} tot {time}",
         "limitUntilDate": "Limiet van {plan} bereikt · {model} tot {date}, {time}",
         "back": "{plan} is gereset. Weer op {model}.",
-        "failed": "{plan} niet beschikbaar · {model}"
+        "backSignedIn": "{plan} is weer verbonden. Weer op {model}.",
+        "failed": "{plan} niet beschikbaar · {model}",
+        "signedOut": "{plan} uitgelogd · {model}"
     },
     "limitPause": {
         "resumesAt": "gaat verder om {time}",

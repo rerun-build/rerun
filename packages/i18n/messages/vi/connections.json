@@ -397,7 +397,7 @@
         },
         "backups": {
             "add": "Thêm dự phòng",
-            "addHint": "Tiếp quản khi một gói đã hết",
+            "addHint": "Tiếp quản khi một gói đã hết hoặc bị đăng xuất",
             "rank": "{rank, selectordinal, other {thứ #}} · qua {source}",
             "rankNotReady": "{rank, selectordinal, other {thứ #}} · {source} chưa sẵn sàng, đã bỏ qua",
             "moveUp": "Chuyển {model} lên",
@@ -407,7 +407,7 @@
             "noneLeft": "Chưa có model nào khác sẵn sàng. Hãy thêm một gói hoặc một API key trước.",
             "credit": {
                 "title": "Credit {brand} làm phương án cuối cùng",
-                "description": "Chỉ khi mọi gói đã hết"
+                "description": "Chỉ khi không gói nào trả lời được"
             }
         },
         "addSubscription": "Thêm gói đăng ký",

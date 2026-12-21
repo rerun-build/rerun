@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { KIMI_CLIENT_REFUSED, KIMI_CONCURRENCY, KIMI_LIMIT, KIMI_MODEL_NOT_IN_PLAN, KIMI_NO_PLAN, RUN_ERROR_CODES, type RunErrorCode } from '@rerun/contracts'
 import { KIMI_CONTEXT_WINDOW, KIMI_SIGN_IN_REFUSED } from '../agents/kimi-stream.js'
-import { classifyProviderError, isPassingFailure } from './provider-errors.js'
+import { classifyProviderError, switchReasonOf } from './provider-errors.js'
 
 // What a Kimi run fails with once `kimiFailureSentence` rewrote Kimi's refusal, and the two answers it
 // passes on in Kimi's words; what the engine does next follows from the code.
@@ -24,7 +24,7 @@ describe('what a Kimi run fails with', () => {
     })
 
     it('hands only a busy Kimi over to a backup', () => {
-        expect(isPassingFailure(classifyProviderError('kimi', new Error(KIMI_CONCURRENCY)))).toBe(false)
-        expect(isPassingFailure(classifyProviderError('kimi', new Error('The engine is currently overloaded')))).toBe(true)
+        expect(switchReasonOf(classifyProviderError('kimi', new Error(KIMI_CONCURRENCY)))).toBeNull()
+        expect(switchReasonOf(classifyProviderError('kimi', new Error('The engine is currently overloaded')))).toBe('error')
     })
 })

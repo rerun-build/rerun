@@ -252,7 +252,9 @@
         "limitUntil": "הגעת למגבלת {plan} · {model} עד {time}",
         "limitUntilDate": "הגעת למגבלת {plan} · {model} עד {date}, {time}",
         "back": "{plan} התאפס. חזרה ל-{model}.",
-        "failed": "{plan} לא זמין · {model}"
+        "backSignedIn": "{plan} התחבר מחדש. חזרה ל-{model}.",
+        "failed": "{plan} לא זמין · {model}",
+        "signedOut": "{plan} מנותק · {model}"
     },
     "limitPause": {
         "resumesAt": "ימשיך ב-{time}",

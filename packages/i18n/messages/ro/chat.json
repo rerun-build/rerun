@@ -252,7 +252,9 @@
         "limitUntil": "Limita {plan} atinsă · {model} până la {time}",
         "limitUntilDate": "Limita {plan} atinsă · {model} până pe {date}, {time}",
         "back": "{plan} resetat. Din nou pe {model}.",
-        "failed": "{plan} indisponibil · {model}"
+        "backSignedIn": "{plan} reconectat. Din nou pe {model}.",
+        "failed": "{plan} indisponibil · {model}",
+        "signedOut": "{plan} deconectat · {model}"
     },
     "limitPause": {
         "resumesAt": "se reia la {time}",

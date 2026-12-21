@@ -397,7 +397,7 @@
         },
         "backups": {
             "add": "Ajouter un secours",
-            "addHint": "Prend le relais quand un forfait est épuisé",
+            "addHint": "Prend le relais quand un forfait est épuisé ou déconnecté",
             "rank": "{rank, selectordinal, one {#er} other {#e}} · via {source}",
             "rankNotReady": "{rank, selectordinal, one {#er} other {#e}} · {source} n’est pas prêt, ignoré",
             "moveUp": "Monter {model}",
@@ -407,7 +407,7 @@
             "noneLeft": "Aucun autre modèle n’est prêt. Ajoutez d’abord un forfait ou une clé API.",
             "credit": {
                 "title": "Crédit {brand} en dernier recours",
-                "description": "Seulement quand tous les forfaits sont épuisés"
+                "description": "Si aucun forfait ne répond"
             }
         },
         "addSubscription": "Ajouter un abonnement",

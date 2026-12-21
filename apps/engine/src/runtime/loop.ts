@@ -92,6 +92,21 @@ export type { RunTrigger }
 // claim all matter more than a clean CLI exit.
 const CLOSE_TIMEOUT_MS = 15_000
 
+const HANDOVER_LOG: Record<SwitchReason, string> = {
+    limit: 'subscription limit reached, handing the turn to a backup',
+    error: 'model failed, handing the turn to a backup',
+    signedOut: 'account signed out by its provider, handing the turn to a backup',
+}
+
+// A turn tried again an account the conversation had left signed out (the retry, or an engine that
+// restarted and forgot it) and found it still signed out: a line saying it was back is taken back, and
+// on the backup the conversation already stood on, nothing new is said.
+function stillSignedOut(unstored: ProviderSwitch[], standing: ProviderSwitch | null | undefined, from: RunModel, to: RunModel): boolean {
+    const back = unstored.findIndex(change => change.kind === 'back' && change.to.connectionId === from.connection?.id)
+    if (back >= 0) unstored.splice(back, 1)
+    return standing?.kind === 'switch' && standing.reason === 'signedOut' && standing.from.connectionId === from.connection?.id && standing.to.connectionId === to.connection?.id
+}
+
 export async function runAgent(agent: LoadedAgent, sessionId: string, userText: string, override?: ModelOverride, writer?: UIMessageStreamWriter, runId?: string, trigger: RunTrigger = { source: 'chat' }, resume?: LimitResume): Promise<AgentRun> {
     return runTurn(agent, sessionId, userText, override, writer, runId, trigger, undefined, resume)
 }
@@ -265,19 +280,19 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         if (!(await closeSafely()) && providerRuntime(state.provider).keepsThread) forgetCliThread(state.agent.id, sessionId)
     }
 
-    // The subscription is out, or its model failed on a passing error, and a backup is free: the run
-    // goes on there instead of failing. The session stays claimed and the run stays open, so nothing
-    // can slip in between the two. A turn whose Claude token was renewed under it goes on the same
-    // way, on its own model, with a new CLI.
+    // The subscription is out or signed out, or its model failed on a passing error, and a backup is
+    // free: the run goes on there instead of failing. The session stays claimed and the run stays
+    // open, so nothing can slip in between the two. A turn whose Claude token was renewed under it goes
+    // on the same way, on its own model, with a new CLI.
     const handOver = async (to: RunModel, { afterSignInRenewal = false, reason = 'limit' as SwitchReason } = {}): Promise<AttemptOutcome> => {
         resolveStored()
         await closeOrForgetThread()
         void state.cliAuthP?.then(release => release(), () => {})
         const from = { connection: state.connection, provider: state.provider, model: state.model }
-        const change = afterSignInRenewal ? undefined : switchedTo(from, to, reason)
+        const change = afterSignInRenewal || (reason === 'signedOut' && stillSignedOut(state.unstoredSwitches, state.standingSwitch, from, to)) ? undefined : switchedTo(from, to, reason)
         const handing = { agent: state.agent.id, run: run.id, from: `${state.connection?.id}:${state.model}`, to: `${to.connection?.id}:${to.model}` }
         if (afterSignInRenewal) logger.warn(handing, 'claude sign-in renewed under the turn, picking it back up')
-        else logger.warn({ ...handing, reason }, reason === 'error' ? 'model failed, handing the turn to a backup' : 'subscription limit reached, handing the turn to a backup')
+        else logger.warn({ ...handing, reason }, HANDOVER_LOG[reason])
         let outcome: AttemptOutcome
         try {
             const next = await runTurn(baseAgent, sessionId, userText, override, writer, run.id, trigger, { controller, tried, triedModels, to, change, afterSignInRenewal, unstored: state.unstoredSwitches, steps: state.steps, route: state.route, unstoredRoute: state.unstoredRoute }, resume)

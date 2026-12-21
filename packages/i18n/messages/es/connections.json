@@ -397,7 +397,7 @@
         },
         "backups": {
             "add": "Añadir respaldo",
-            "addHint": "Toma el relevo cuando un plan se agota",
+            "addHint": "Toma el relevo cuando un plan se agota o se desconecta",
             "rank": "{rank, selectordinal, other {#.º}} · mediante {source}",
             "rankNotReady": "{rank, selectordinal, other {#.º}} · {source} no está listo, se omite",
             "moveUp": "Subir {model}",
@@ -407,7 +407,7 @@
             "noneLeft": "Ningún otro modelo está listo. Añade primero un plan o una clave API.",
             "credit": {
                 "title": "Crédito de {brand} como último recurso",
-                "description": "Solo cuando todos los planes se agoten"
+                "description": "Solo cuando ningún plan pueda responder"
             }
         },
         "addSubscription": "Añadir suscripción",

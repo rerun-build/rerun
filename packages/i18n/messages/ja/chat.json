@@ -252,7 +252,9 @@
         "limitUntil": "{plan}の上限に到達・{time}まで{model}",
         "limitUntilDate": "{plan}の上限に到達・{date} {time}まで{model}",
         "back": "{plan}がリセットされました。{model}に戻りました。",
-        "failed": "{plan}が利用できません・{model}"
+        "backSignedIn": "{plan}に再接続しました。{model}に戻りました。",
+        "failed": "{plan}が利用できません・{model}",
+        "signedOut": "{plan}からログアウト・{model}"
     },
     "limitPause": {
         "resumesAt": "{time}に再開",

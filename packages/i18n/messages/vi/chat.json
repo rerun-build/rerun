@@ -252,7 +252,9 @@
         "limitUntil": "Đã đạt giới hạn {plan} · {model} đến {time}",
         "limitUntilDate": "Đã đạt giới hạn {plan} · {model} đến {date}, {time}",
         "back": "{plan} đã đặt lại. Quay về {model}.",
-        "failed": "{plan} không khả dụng · {model}"
+        "backSignedIn": "{plan} đã kết nối lại. Quay về {model}.",
+        "failed": "{plan} không khả dụng · {model}",
+        "signedOut": "{plan} đã đăng xuất · {model}"
     },
     "limitPause": {
         "resumesAt": "tiếp tục lúc {time}",

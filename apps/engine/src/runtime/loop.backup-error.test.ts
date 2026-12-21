@@ -123,8 +123,8 @@ describe('a turn whose model fails on a passing error moves to a backup', () => 
         expect(attempts.map(attempt => attempt.providerSwitch?.to.connectionId)).toEqual([undefined, backup, second])
     })
 
-    it.each(['refused', 'unauthorized'] as const)('ends the turn on a %s request, which the backup would only get again', async answer => {
-        answers.set(primary, answer)
+    it('ends the turn on a refused request, which the backup would only get again', async () => {
+        answers.set(primary, 'refused')
 
         const { outcome, run } = await send('draft the report')
 

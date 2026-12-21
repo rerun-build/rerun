@@ -252,7 +252,9 @@
         "limitUntil": "Ліміт {plan} вичерпано · {model} до {time}",
         "limitUntilDate": "Ліміт {plan} вичерпано · {model} до {date}, {time}",
         "back": "Ліміт {plan} оновлено. Знову на {model}.",
-        "failed": "{plan}: недоступний · {model}"
+        "backSignedIn": "{plan}: знову підключено. Знову на {model}.",
+        "failed": "{plan}: недоступний · {model}",
+        "signedOut": "{plan}: виконано вихід · {model}"
     },
     "limitPause": {
         "resumesAt": "продовжить о {time}",

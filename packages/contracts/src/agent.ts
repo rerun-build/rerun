@@ -408,6 +408,9 @@ export const agentDetailSchema = z.object({
     // Null only from an engine older than box defaults, which the UI reads as "this box cannot
     // express `model: null` yet" rather than sending it a config it would reject.
     resolvedModel: z.string().nullable().default(null),
+    // The connection its next run goes to: a backup while its own account is out or signed out. Null
+    // from an engine older than it, which reads as `resolvedConnectionId`.
+    servedConnectionId: z.string().nullable().default(null),
 })
 export type AgentDetail = z.infer<typeof agentDetailSchema>
 

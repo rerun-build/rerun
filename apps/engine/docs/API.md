@@ -516,7 +516,8 @@ engine, stored in `connections/default.json`.
 
 ### `PUT /connections/backups`
 
-Where a run goes when the subscription it runs on hits its usage limit (`provider_usage_limit`), in
+Where a run goes when the subscription it runs on hits its usage limit (`provider_usage_limit`), its
+provider turns its credential away (`provider_unauthorized`), or its model fails on a passing error, in
 order. One record for the whole engine, stored in `connections/backups.json`; the whole list is
 written at once, so a reorder is a `PUT` of the new order.
 
@@ -537,6 +538,16 @@ the marker is stored in the `toolCallsJson` of the first message the backup writ
 subscription's limit lasts, new runs on it start on the first free backup, and a scheduled run fires
 there instead of being skipped. Once the limit resets, the next run is back on the subscription and
 says so with a `back` marker.
+
+A run on an account its provider signed out (`provider_unauthorized`: a token revoked, a subscription
+signed out, a key refused) moves the same way, with the marker's `reason` set to `signedOut`. A backup
+connection of the same provider that serves the run's model takes it over on that model first, before
+the chain's order, and the Rerun credit closes the chain when the switch is on. Until the account is
+connected again, new runs on it start on that backup (kept in memory: after a restart, the first run
+that fails on it again moves on), except one run every 30 minutes that tries the account again. The
+first time a backup serves it, at a failed run or at the start of one, the engine sends
+`box.connection.signed_out` so the app asks for a new sign-in. The run back on it says so with a
+`back` marker whose `reason` is `signedOut`.
 
 ### `POST /connections`
 
@@ -1015,10 +1026,10 @@ Response `201`: the agent, in the shape of `GET /agents/:id`.
 Return an agent's config, soul and install prompt (no keys).
 
 ```json
-{ "id": "abc...", "config": { ... }, "soul": "You are Scout...", "install": "Ask the user...", "resolvedConnectionId": "abc...", "resolvedProvider": "anthropic", "resolvedModel": "claude-sonnet-4-6" }
+{ "id": "abc...", "config": { ... }, "soul": "You are Scout...", "install": "Ask the user...", "resolvedConnectionId": "abc...", "resolvedProvider": "anthropic", "resolvedModel": "claude-sonnet-4-6", "servedConnectionId": "abc..." }
 ```
 
-The `resolved*` fields are what the engine would actually run this agent on once its pin, the engine default and the fallbacks are applied: a resolution, not a setting.
+The `resolved*` fields are what the engine would actually run this agent on once its pin, the engine default and the fallbacks are applied: a resolution, not a setting. `servedConnectionId` is the connection its next run goes to: `resolvedConnectionId`, or a backup while that account is at its limit or signed out by its provider.
 
 ### `PATCH /agents/:id`
 
@@ -2468,6 +2479,7 @@ Events (`src/runtime/notify.ts`):
 - `agent.notification`: the agent needs the user: it called `notify_user`, a human-in-the-loop tool paused the run, or it proposed a skill.
 - `agent.schedule.created` · `agent.trigger.created`: an automation now exists, whoever made it.
 - `box.connection.connected`: a connection got its credential. `message` is its provider (`claude`, `openai`…): the app takes the conversations a refusal of that provider stopped out of **To handle**.
+- `box.connection.signed_out`: a provider turned an account away (a token revoked, a subscription signed out) and a backup now serves its runs, so no failed run says it. Sent once per sign-out. `message` is its provider: the app asks the admins to sign in again.
 - `box.vault.signed_out`: a Vault item lost its sign-in: its token was refused or expired with nothing to refresh it.
 
 Payload (`content-type: application/json`):

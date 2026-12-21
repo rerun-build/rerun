@@ -252,7 +252,9 @@
         "limitUntil": "{plan} sınırına ulaşıldı · {time} saatine kadar {model}",
         "limitUntilDate": "{plan} sınırına ulaşıldı · {date}, {time} saatine kadar {model}",
         "back": "{plan} sıfırlandı. Yine {model} kullanılıyor.",
-        "failed": "{plan} kullanılamıyor · {model}"
+        "backSignedIn": "{plan} yeniden bağlandı. Yine {model}.",
+        "failed": "{plan} kullanılamıyor · {model}",
+        "signedOut": "{plan} oturumu kapandı · {model}"
     },
     "limitPause": {
         "resumesAt": "{time} saatinde devam eder",
