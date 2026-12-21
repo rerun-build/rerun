@@ -2,12 +2,14 @@ import { BILLING_ENABLED } from '@rerun/cloud/billing'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 import { AuthShell } from '@/components/auth/AuthShell'
 import { Button } from '@/components/ui/button'
 import { runActionLinkAction } from '@/ee/actions/action-link.actions'
-import { readActionLink } from '@/ee/services/billing/action-link.service'
+import { ACTION_LINK_CREDIT_PACKS, readActionLink } from '@/ee/services/billing/action-link.service'
 import { routes } from '@/lib/routes'
+import { CREDITS_PER_PACK, CREDIT_USD_PER_PACK, formatAmount } from '@rerun/contracts'
+import { formatNumber } from '@rerun/i18n/format'
 import { ActionLinkButton } from './ActionLinkButton'
 
 export const dynamic = 'force-dynamic'
@@ -25,6 +27,7 @@ export default async function ActionLinkPage({ params, searchParams }: { params:
     const { error } = await searchParams
     const t = await getTranslations('billing.actionLink')
     const tErrors = await getTranslations('errors')
+    const locale = await getLocale()
     const state = await readActionLink(decodeURIComponent(token))
 
     const openApp = (
@@ -41,9 +44,19 @@ export default async function ActionLinkPage({ params, searchParams }: { params:
         <AuthShell title={t(`${state.action}.title`)} subtitle={state.light ? t('more_time.subtitleLight', { workspace }) : t(`${state.action}.subtitle`, { workspace })}>
             <div className="flex flex-col gap-3">
                 {error && <p className="text-center text-sm text-destructive">{tErrors.has(error as never) ? tErrors(error as never) : tErrors('generic')}</p>}
-                <form action={runActionLinkAction.bind(null, decodeURIComponent(token))}>
-                    <ActionLinkButton label={t(`${state.action}.button`)} />
-                </form>
+                {state.action === 'credit' ? (
+                    // The web's packs, each a button of its own: the person picks the amount, Stripe takes the payment.
+                    ACTION_LINK_CREDIT_PACKS.map(packs => (
+                        <form key={packs} action={runActionLinkAction.bind(null, decodeURIComponent(token), packs)}>
+                            <ActionLinkButton label={t('credit.pack', { amount: formatAmount(packs * CREDIT_USD_PER_PACK * 100, 'usd', locale), credits: formatNumber(packs * CREDITS_PER_PACK, locale) })} />
+                        </form>
+                    ))
+                ) : (
+                    // Bound to no pack, so the form's own data never lands where a pack is read.
+                    <form action={runActionLinkAction.bind(null, decodeURIComponent(token), undefined)}>
+                        <ActionLinkButton label={t(`${state.action}.button`)} />
+                    </form>
+                )}
                 {openApp}
             </div>
         </AuthShell>

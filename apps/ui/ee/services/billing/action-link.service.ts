@@ -4,22 +4,29 @@ import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
 import { verifyActionLinkToken, type ActionLink, type ActionLinkAction } from '@/ee/lib/billing/action-link'
 import { PLAN_SUBSCRIPTION_CONSENT } from '@/ee/lib/billing/consent'
 import { isSubscriptionEntitled } from '@/ee/lib/billing/entitlement'
+import { isStoreBilled } from '@/ee/lib/billing/ownership'
 import { isLifetimePlan, PLAN_CURRENCY } from '@/ee/lib/billing/plans'
 import { stripe } from '@/ee/lib/billing/stripe'
 import { getAppOrigin } from '@/lib/app-origin'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { accountEmail } from '@/lib/auth/account-email'
+import { AppError } from '@/lib/i18n/action-error'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { CREDIT_PACK_OFFERS_USD, CREDIT_USD_PER_PACK } from '@rerun/contracts'
+import { createCreditCheckoutSessionFor } from '../credit-purchase.service'
 import { CARD_TRIAL_SELECTION, PLAN_CARD_SETUP_KIND, PLAN_PAYMENT_METHOD_TYPES, planCheckoutParamsFor, startCardlessTrialFor } from './checkout'
 import { ensureStripeCustomerFor } from './customer'
 import { claimMoreTime, moreTimeClaimed, readMoreTimeOffer } from './more-time.service'
 import { planLineItems } from './selection'
 import { subscriptionHasPaymentMethod } from './subscription'
 
-const WORKSPACE_COLUMNS = ['id', 'name', 'plan', 'subscription_status', 'stripe_subscription_id', 'trial_ends_at', 'organization_id'] as const
+const WORKSPACE_COLUMNS = ['id', 'name', 'plan', 'subscription_status', 'stripe_subscription_id', 'trial_ends_at', 'organization_id', 'billing_provider'] as const
 
-type LinkWorkspace = { id: number; name: string | null; plan: string | null; subscription_status: string | null; stripe_subscription_id: string | null; trial_ends_at: string | null; organization_id: string | null }
+type LinkWorkspace = { id: number; name: string | null; plan: string | null; subscription_status: string | null; stripe_subscription_id: string | null; trial_ends_at: string | null; organization_id: string | null; billing_provider: string | null }
+
+// The packs a `credit` link sells: the web's own, the 200 and 500 dollar ones the stores do not sell included.
+export const ACTION_LINK_CREDIT_PACKS = CREDIT_PACK_OFFERS_USD.map(usd => usd / CREDIT_USD_PER_PACK)
 
 // What the page of a link shows. `done` is a link whose step is behind the workspace already: a trial
 // that started, a plan that is paid. `invalid` covers a forged, expired or foreign link alike.
@@ -44,7 +51,10 @@ async function hasCard(subscriptionId: string): Promise<boolean> {
 }
 
 // Whether the step is still ahead of the workspace. A trial running without a card still owes one.
+// Credit is always for sale. A plan a store bills has nothing to pay on the web.
 async function stepAhead(link: ActionLink, workspace: LinkWorkspace): Promise<boolean> {
+    if (link.action === 'credit') return true
+    if (link.action === 'checkout' && isStoreBilled(workspace)) return false
     if (link.action === 'more_time') return (await readMoreTimeOffer(workspace.id, link.userId)).offered
     if (link.action === 'trial') return !workspace.trial_ends_at && !isSubscriptionEntitled(workspace.subscription_status)
     if (workspace.subscription_status === 'past_due') return true
@@ -66,8 +76,9 @@ export async function readActionLink(token: string): Promise<ActionLinkState> {
 }
 
 // Where the button of a link sends its person: Stripe's own page, or the app once the trial runs.
-// Every step is idempotent on Stripe's side, so a second click costs nothing.
-export async function runActionLink(token: string): Promise<string> {
+// Every step is idempotent on Stripe's side, so a second click costs nothing. `packs` is the pack a
+// `credit` link's button names.
+export async function runActionLink(token: string, packs?: number): Promise<string> {
     const origin = await getAppOrigin()
     const loaded = await loadLink(token)
     if (!loaded) return `${origin}/go/${token}`
@@ -87,7 +98,9 @@ export async function runActionLink(token: string): Promise<string> {
     }
 
     const back = `${origin}/go/${token}`
+    if (link.action === 'credit' && (!packs || !ACTION_LINK_CREDIT_PACKS.includes(packs))) throw new AppError('invalidAddonQuantity')
     const customerId = await ensureStripeCustomerFor(workspace.id, email)
+    if (link.action === 'credit') return createCreditCheckoutSessionFor(workspace.id, customerId, packs!, back)
 
     // A declined payment is settled on its invoice, where another card can be used.
     if (workspace.subscription_status === 'past_due' && workspace.stripe_subscription_id) {

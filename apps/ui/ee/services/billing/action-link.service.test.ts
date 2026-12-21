@@ -6,12 +6,14 @@ import { withServiceRole } from '@/test/service-role'
 import { planCheckoutParamsFor, startCardlessTrialFor } from './checkout'
 import { readActionLink, runActionLink } from './action-link.service'
 import { claimMoreTime, moreTimeClaimed, readMoreTimeOffer } from './more-time.service'
+import { createCreditCheckoutSessionFor } from '../credit-purchase.service'
 
 vi.mock('server-only', () => ({}))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()), stripe: (await import('@/ee/test/stripe-fake')).fakeStripe() }))
 vi.mock('@/lib/app-origin', () => ({ getAppOrigin: async () => 'https://app.rerun.test' }))
 vi.mock('./customer', () => ({ ensureStripeCustomerFor: vi.fn(async () => 'cus_1') }))
+vi.mock('../credit-purchase.service', () => ({ createCreditCheckoutSessionFor: vi.fn(async () => 'https://checkout.stripe.test/credit') }))
 vi.mock('./more-time.service', () => ({ readMoreTimeOffer: vi.fn(async () => ({ offered: false })), moreTimeClaimed: vi.fn(async () => false), claimMoreTime: vi.fn() }))
 vi.mock('./checkout', async importOriginal => ({
     ...(await importOriginal<typeof import('./checkout')>()),
@@ -21,7 +23,7 @@ vi.mock('./checkout', async importOriginal => ({
 
 const NOW = Date.now()
 
-type Workspace = { subscription_status: string | null; stripe_subscription_id?: string | null; trial_ends_at?: string | null; organization_id?: string | null; plan?: string | null }
+type Workspace = { subscription_status: string | null; stripe_subscription_id?: string | null; trial_ends_at?: string | null; organization_id?: string | null; plan?: string | null; billing_provider?: string | null }
 
 function world(workspace: Workspace | null, { member = true }: { member?: boolean } = {}) {
     const tables: Record<string, SupabaseResult> = {
@@ -96,6 +98,29 @@ describe('the billing link of an email', () => {
         vi.mocked(stripe.invoices.list).mockResolvedValue({ data: [{ hosted_invoice_url: 'https://invoice.stripe.test/i' }] } as never)
 
         expect(await runActionLink(token('checkout'))).toBe('https://invoice.stripe.test/i')
+    })
+
+    it('has nothing to pay on the web for a plan a store bills', async () => {
+        world({ subscription_status: 'trialing', billing_provider: 'apple', stripe_subscription_id: 'sub_old', trial_ends_at: '2026-12-23T00:00:00Z' })
+        expect(await readActionLink(token('checkout'))).toEqual({ kind: 'done', action: 'checkout' })
+        expect(await runActionLink(token('checkout'))).toBe('https://app.rerun.test/')
+        expect(stripe.checkout.sessions.create).not.toHaveBeenCalled()
+    })
+
+    describe('the credit link the mobile app opens in the United States', () => {
+        it("sells the web's packs, the 200 and 500 dollar ones included, to a plan a store bills too", async () => {
+            world({ subscription_status: 'active', billing_provider: 'apple' })
+            expect(await readActionLink(token('credit'))).toEqual({ kind: 'ready', action: 'credit', workspaceName: 'Acme' })
+            expect(await runActionLink(token('credit'), 50)).toBe('https://checkout.stripe.test/credit')
+            expect(createCreditCheckoutSessionFor).toHaveBeenCalledWith(42, 'cus_1', 50, `https://app.rerun.test/go/${token('credit')}`)
+        })
+
+        it('sells no pack the page does not show', async () => {
+            world({ subscription_status: 'active' })
+            await expect(runActionLink(token('credit'), 7)).rejects.toThrow()
+            await expect(runActionLink(token('credit'))).rejects.toThrow()
+            expect(createCreditCheckoutSessionFor).not.toHaveBeenCalled()
+        })
     })
 
     describe('the three more days of a trial', () => {

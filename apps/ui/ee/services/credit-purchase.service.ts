@@ -178,6 +178,13 @@ export async function abandonCreditInvoice(invoiceId: string): Promise<void> {
 
 async function createCreditCheckoutSession(packs: number): Promise<string> {
     const { workspaceId, customerId } = await ensureStripeCustomer()
+    return createCreditCheckoutSessionFor(workspaceId, customerId, packs, `${await getAppOrigin()}/?billing=cancel`)
+}
+
+// The same Checkout for a workspace named by something other than the browser's session: the signed
+// link (`/go`) the mobile app opens in the United States, whose person may not be signed in here.
+export async function createCreditCheckoutSessionFor(workspaceId: number, customerId: string, packs: number, cancelUrl: string): Promise<string> {
+    assertPacks(packs)
     const origin = await getAppOrigin()
     const metadata: Stripe.MetadataParam = { kind: CREDIT_PURCHASE_KIND, workspace_id: String(workspaceId), packs: String(packs) }
 
@@ -200,7 +207,7 @@ async function createCreditCheckoutSession(packs: number): Promise<string> {
         metadata,
         // {CHECKOUT_SESSION_ID} is a Stripe literal, not a template hole to interpolate.
         success_url: `${origin}/?credit=success&session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${origin}/?billing=cancel`,
+        cancel_url: cancelUrl,
     })
     if (!checkout.url) throw new Error('Stripe did not return a checkout URL')
     return checkout.url
