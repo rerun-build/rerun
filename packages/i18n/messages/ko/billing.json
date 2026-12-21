@@ -857,6 +857,16 @@
             },
             "image": {
                 "generate": "이미지"
+            },
+            "managed": {
+                "x": {
+                    "post": "X 게시물",
+                    "post_read": "읽은 X 게시물",
+                    "user_read": "읽은 X 프로필",
+                    "dm": "X에서 보낸 메시지",
+                    "dm_read": "읽은 X 메시지",
+                    "delete": "X에서 삭제한 게시물"
+                }
             }
         }
     },

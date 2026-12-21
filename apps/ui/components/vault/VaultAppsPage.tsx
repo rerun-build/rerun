@@ -9,6 +9,7 @@ import { useCallback, useMemo, useRef, useState, type ReactNode, type RefObject 
 import { useTranslations } from 'next-intl'
 
 import { CatalogAppTitle } from '@/components/services/ThirdPartyFilter'
+import { UsagePriceLabel } from './UsagePriceLabel'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 import { ShaderBand, BRAND_BAND_COLORS } from '@/components/ui/shader-band'
@@ -231,7 +232,15 @@ function CatalogTile({ app, accountsOf, onConnect, addReason }: AppsProps & { ap
                     </span>
                     {accounts.length > 0 && <StatusDot tone="success" />}
                 </span>
-                <span className="truncate text-xs text-muted-foreground">{app.summary}</span>
+                <span className="truncate text-xs text-muted-foreground">
+                    {app.usagePrice && (
+                        <>
+                            <UsagePriceLabel price={app.usagePrice} />
+                            {' · '}
+                        </>
+                    )}
+                    {app.summary}
+                </span>
             </div>
             <ConnectButton app={app} accounts={accounts} onConnect={onConnect} addReason={addReason} />
         </div>

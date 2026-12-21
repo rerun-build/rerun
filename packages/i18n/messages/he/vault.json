@@ -253,5 +253,12 @@
         "appCount": "{count, plural, one {אפליקציה אחת} two {# אפליקציות} other {# אפליקציות}}",
         "results": "{count, plural, =0 {אין אפליקציות} one {אפליקציה אחת} two {# אפליקציות} other {# אפליקציות}}",
         "discover": "לגלות"
+    },
+    "approval": {
+        "title": "פרסום",
+        "askBeforePosting": "לשאול לפני פרסום"
+    },
+    "usagePrice": {
+        "post": "{count, plural, one {קרדיט #} two {# קרדיטים} other {# קרדיטים}} לכל פוסט"
     }
 }

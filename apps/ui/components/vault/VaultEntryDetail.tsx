@@ -34,6 +34,7 @@ import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { showsConnectionHealth, VaultConnectionHealth, type VaultHealthRun } from './VaultConnectionHealth'
 import { VaultCoworkersGroup } from './VaultCoworkersGroup'
 import { VaultMcpServerGroup } from './VaultMcpServerGroup'
+import { VaultApprovalGroup } from './VaultApprovalGroup'
 import { VaultStatusBadge } from './VaultPanel'
 import { VaultAppBand } from './VaultAppBand'
 import { VaultAppDetail } from './VaultAppDetail'
@@ -98,6 +99,7 @@ export function VaultEntryDetail({ entry, listing, app, iconOf, accounts, onOpen
             footer={<DeleteEntry entry={entry} isAdmin={listing.isAdmin} onDeleted={deleted} />}
         >
             <VaultMcpServerGroup entry={entry} editReason={changeReason(entry, t)} onChanged={onChanged} />
+            <VaultApprovalGroup entry={entry} usagePrice={app?.usagePrice} changeReason={changeReason(entry, t)} onChanged={onChanged} />
             {health && showsConnectionHealth(entry) && <VaultConnectionHealth entry={entry} {...health} />}
             {entry.envKeys.length > 0 && <VariablesGroup entry={entry} onChanged={onChanged} onTestChange={onTestChange} />}
         </VaultAppDetail>

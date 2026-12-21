@@ -253,5 +253,12 @@
         "appCount": "{count, plural, other {# 个应用}}",
         "results": "{count, plural, =0 {没有应用} other {# 个应用}}",
         "discover": "发现"
+    },
+    "approval": {
+        "title": "发帖",
+        "askBeforePosting": "发帖前询问"
+    },
+    "usagePrice": {
+        "post": "{count, plural, other {# 积分}} / 条帖子"
     }
 }

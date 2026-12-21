@@ -253,5 +253,12 @@
         "appCount": "{count, plural, other {앱 #개}}",
         "results": "{count, plural, =0 {앱 없음} other {앱 #개}}",
         "discover": "둘러보기"
+    },
+    "approval": {
+        "title": "게시",
+        "askBeforePosting": "게시 전에 확인"
+    },
+    "usagePrice": {
+        "post": "{count, plural, other {# 크레딧}} / 게시물"
     }
 }

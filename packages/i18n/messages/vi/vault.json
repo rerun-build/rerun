@@ -253,5 +253,12 @@
         "appCount": "{count, plural, other {# ứng dụng}}",
         "results": "{count, plural, =0 {Không có ứng dụng} other {# ứng dụng}}",
         "discover": "Khám phá"
+    },
+    "approval": {
+        "title": "Đăng bài",
+        "askBeforePosting": "Hỏi trước khi đăng"
+    },
+    "usagePrice": {
+        "post": "{count, plural, other {# credit}} mỗi bài đăng"
     }
 }

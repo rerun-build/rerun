@@ -857,6 +857,16 @@
             },
             "image": {
                 "generate": "Imagens"
+            },
+            "managed": {
+                "x": {
+                    "post": "Posts no X",
+                    "post_read": "Posts do X lidos",
+                    "user_read": "Perfis do X lidos",
+                    "dm": "Mensagens enviadas no X",
+                    "dm_read": "Mensagens do X lidas",
+                    "delete": "Posts excluídos no X"
+                }
             }
         }
     },

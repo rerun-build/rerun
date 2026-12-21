@@ -971,6 +971,16 @@
             },
             "image": {
                 "generate": "Images"
+            },
+            "managed": {
+                "x": {
+                    "post": "Posts on X",
+                    "post_read": "X posts read",
+                    "user_read": "X profiles read",
+                    "dm": "Messages sent on X",
+                    "dm_read": "X messages read",
+                    "delete": "Posts deleted on X"
+                }
             }
         }
     },

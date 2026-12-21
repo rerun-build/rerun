@@ -857,6 +857,16 @@
             },
             "image": {
                 "generate": "Afbeeldingen"
+            },
+            "managed": {
+                "x": {
+                    "post": "Posts op X",
+                    "post_read": "Gelezen X-posts",
+                    "user_read": "Gelezen X-profielen",
+                    "dm": "Op X verstuurde berichten",
+                    "dm_read": "Gelezen X-berichten",
+                    "delete": "Op X verwijderde posts"
+                }
             }
         }
     },

@@ -857,6 +857,16 @@
             },
             "image": {
                 "generate": "圖片"
+            },
+            "managed": {
+                "x": {
+                    "post": "X 上的貼文",
+                    "post_read": "已讀取的 X 貼文",
+                    "user_read": "已讀取的 X 個人檔案",
+                    "dm": "X 上傳送的訊息",
+                    "dm_read": "已讀取的 X 訊息",
+                    "delete": "X 上刪除的貼文"
+                }
             }
         }
     },

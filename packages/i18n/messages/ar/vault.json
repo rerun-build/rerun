@@ -253,5 +253,12 @@
         "appCount": "{count, plural, zero {# تطبيقات} one {تطبيق واحد} two {تطبيقان} few {# تطبيقات} many {# تطبيقًا} other {# تطبيق}}",
         "results": "{count, plural, =0 {لا تطبيقات} zero {# تطبيقات} one {تطبيق واحد} two {تطبيقان} few {# تطبيقات} many {# تطبيقًا} other {# تطبيق}}",
         "discover": "اكتشف"
+    },
+    "approval": {
+        "title": "النشر",
+        "askBeforePosting": "اسأل قبل النشر"
+    },
+    "usagePrice": {
+        "post": "{count, plural, zero {# رصيد} one {رصيد واحد} two {رصيدان} few {# أرصدة} many {# رصيدًا} other {# رصيد}} لكل منشور"
     }
 }

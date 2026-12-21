@@ -7,7 +7,8 @@ import { createElement } from 'react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { type CreditBalance, type CreditCoworker, type CreditKind, type CreditSource } from '@/ee/lib/billing/credit-usage'
 import { formatCredits } from '@/ee/lib/billing/plans'
-import { BrainIcon, CpuIcon, UsersIcon, ZapIcon, type LucideIcon } from '@/lib/icons'
+import { AtSign, BrainIcon, CpuIcon, UsersIcon, ZapIcon, type LucideIcon } from '@/lib/icons'
+import { isManagedUsageSource } from '@/lib/managed/usage'
 import { paidDataIcon } from '@/lib/paid-data/spend'
 import { cn } from '@/lib/utils'
 
@@ -20,8 +21,12 @@ export const KIND_FILL: Record<CreditKind, string> = {
 
 const TIER_ICON = { fast: ZapIcon, balanced: CpuIcon, smart: BrainIcon } satisfies Record<string, LucideIcon>
 
+// X is the one app paid per call so far.
+const MANAGED_ICON = AtSign
+
 function sourceIcon(source: CreditSource): LucideIcon {
-    return source.kind === 'ai' ? TIER_ICON[source.tier] : paidDataIcon(source.capability)
+    if (source.kind === 'ai') return TIER_ICON[source.tier]
+    return isManagedUsageSource(source.capability) ? MANAGED_ICON : paidDataIcon(source.capability)
 }
 
 // A Rerun model reads by its tier, a paid data source by its capability.

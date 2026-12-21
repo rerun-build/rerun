@@ -8,7 +8,9 @@ import { appInfo } from '@/lib/apps/catalog'
 import { asksForSignIn } from '@/lib/mcp-oauth'
 import { APP_SLUGS, isAppSlug, type AppSlug } from '@/lib/apps/types'
 import { attachVaultItem, createVaultItem, deleteVaultItem, deleteVaultToken, getVaultItem, getVaultItemMcpStatuses, listVaultItems, patchVaultItem, putVaultItemHealth, updateVaultItemEnv } from '@/lib/engine/vault-client'
-import { appTarget, getMethod, goesThroughThirdParty, missingRequiredInputs, serviceManifestSchema, takesSeveralAccounts, type AuthMethod } from '@/lib/services/manifest'
+import { appTarget, getMethod, goesThroughThirdParty, managedTarget, missingRequiredInputs, serviceManifestSchema, takesSeveralAccounts, type AuthMethod, type ServiceManifest } from '@/lib/services/manifest'
+import { managedHeadlinePrice } from '@/lib/managed/billing'
+import { getManagedProvider } from '@/lib/managed/registry'
 import type { ConnectionTest } from '@/lib/services/connection-test'
 import { sanitizeIlike } from '@/lib/search/ilike'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -17,7 +19,7 @@ import { nextServiceInstance } from '@/lib/services/instances'
 import { checkFileCredentials } from '@/lib/services/file-credentials'
 import { checkShopifyCredentials } from '@/lib/services/shopify-credentials'
 import type { AuthMethodSummary } from '@/lib/services/types'
-import type { AddVaultMcpInput, EditVaultMcpInput, VaultAddResult, VaultCatalogApp } from '@/lib/vault/types'
+import type { AddVaultMcpInput, EditVaultMcpInput, VaultAddResult, VaultCatalogApp, VaultUsagePrice } from '@/lib/vault/types'
 import { emptyVaultEntry } from '@/lib/vault/empty-entry'
 import { VAULT_METHOD_KINDS, compileIntoVault } from '@/lib/vault/install'
 import { vaultServerName } from '@/lib/vault/server-name'
@@ -157,12 +159,20 @@ export async function reconfigureVaultService(itemId: string, values: Record<str
 
 const CATALOG_COLUMNS = ['slug', 'name', 'icon', 'category', 'summary', 'manifest'] as const
 
+// The price of an app Rerun pays per call, from the provider of its managed sign-in. None where nothing is sold.
+function usagePriceOf(manifest: ServiceManifest): VaultUsagePrice | null {
+    const provider = manifest.authMethods.map(method => managedTarget(method)?.provider).find(Boolean)
+    const managed = provider ? getManagedProvider(provider) : undefined
+    const headline = managed ? managedHeadlinePrice(managed) : null
+    return headline?.operation === 'post' ? { operation: 'post', billedMicros: headline.billedMicros } : null
+}
+
 type CatalogRow = { slug: string; name: string; icon: string | null; category: string; summary: string; manifest: unknown }
 
 // The catalog as the Vault offers it: no coworker to read installs from, and only the sign-in methods
 // the Vault holds, plus the paid apps the plan sells.
 function toVaultCatalogApps(rows: CatalogRow[], paidApps: Set<AppSlug>, edition: Edition): VaultCatalogApp[] {
-    return rows.flatMap(row => {
+    return rows.flatMap((row): VaultCatalogApp[] => {
         const parsed = serviceManifestSchema.safeParse(row.manifest)
         const manifest = parsed.success ? manifestForEdition(parsed.data, edition) : null
         if (!manifest) return []
@@ -171,7 +181,8 @@ function toVaultCatalogApps(rows: CatalogRow[], paidApps: Set<AppSlug>, edition:
         if (paidApp) return paidApps.has(paidApp) ? [{ ...app, authMethods: [], paidApp }] : []
         const authMethods = toAuthMethodSummaries(manifest).filter(method => VAULT_METHOD_KINDS.has(method.kind))
         if (authMethods.length === 0) return []
-        return [{ ...app, authMethods }]
+        const usagePrice = usagePriceOf(manifest)
+        return [{ ...app, authMethods, ...(usagePrice ? { usagePrice } : {}) }]
     })
 }
 

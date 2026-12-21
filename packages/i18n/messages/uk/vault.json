@@ -253,5 +253,12 @@
         "appCount": "{count, plural, one {# застосунок} few {# застосунки} many {# застосунків} other {# застосунку}}",
         "results": "{count, plural, =0 {Немає застосунків} one {# застосунок} few {# застосунки} many {# застосунків} other {# застосунку}}",
         "discover": "Огляд"
+    },
+    "approval": {
+        "title": "Публікації",
+        "askBeforePosting": "Питати перед публікацією"
+    },
+    "usagePrice": {
+        "post": "{count, plural, one {# кредит} few {# кредити} many {# кредитів} other {# кредиту}} за публікацію"
     }
 }

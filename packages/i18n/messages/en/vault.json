@@ -13,7 +13,8 @@
         "health.block.signedOut": "{when} is a relative time such as \"2 hours ago\".",
         "health.testedAgo": "{when} is a relative time such as \"2 hours ago\".",
         "health.stage.operational": "A connection whose tools a coworker can call right now.",
-        "health.signIn": "Shown in the Connection group when a test of an app signed in through a browser (OAuth, Google) fails: the same reasons as a refused key, without speaking of a key. {name} is the app's name."
+        "health.signIn": "Shown in the Connection group when a test of an app signed in through a browser (OAuth, Google) fails: the same reasons as a refused key, without speaking of a key. {name} is the app's name.",
+        "approval.title": "Heading of the setting about what a coworker posts or sends through an app such as X."
     },
     "title": "Vault",
     "description": "Sign in to an app once, then pick the coworkers that use it.",
@@ -269,5 +270,12 @@
         "appCount": "{count, plural, one {# app} other {# apps}}",
         "results": "{count, plural, =0 {No app} one {# app} other {# apps}}",
         "discover": "Discover"
+    },
+    "approval": {
+        "title": "Posting",
+        "askBeforePosting": "Ask before posting"
+    },
+    "usagePrice": {
+        "post": "{count, plural, one {# credit} other {# credits}} per post"
     }
 }

@@ -857,6 +857,16 @@
             },
             "image": {
                 "generate": "Imagini"
+            },
+            "managed": {
+                "x": {
+                    "post": "Postări pe X",
+                    "post_read": "Postări X citite",
+                    "user_read": "Profiluri X citite",
+                    "dm": "Mesaje trimise pe X",
+                    "dm_read": "Mesaje X citite",
+                    "delete": "Postări șterse pe X"
+                }
             }
         }
     },

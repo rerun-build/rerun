@@ -253,5 +253,12 @@
         "appCount": "{count, plural, other {#個のアプリ}}",
         "results": "{count, plural, =0 {アプリなし} other {#個のアプリ}}",
         "discover": "見つける"
+    },
+    "approval": {
+        "title": "投稿",
+        "askBeforePosting": "投稿前に確認"
+    },
+    "usagePrice": {
+        "post": "{count, plural, other {#クレジット}} / 投稿"
     }
 }

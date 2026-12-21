@@ -253,5 +253,12 @@
         "appCount": "{count, plural, one {# app} few {# app-uri} other {# de app-uri}}",
         "results": "{count, plural, =0 {Nicio app} one {# app} few {# app-uri} other {# de app-uri}}",
         "discover": "Descoperiți"
+    },
+    "approval": {
+        "title": "Postare",
+        "askBeforePosting": "Întrebați înainte"
+    },
+    "usagePrice": {
+        "post": "{count, plural, one {# credit} few {# credite} other {# de credite}} per postare"
     }
 }

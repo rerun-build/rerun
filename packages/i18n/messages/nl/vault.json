@@ -253,5 +253,12 @@
         "appCount": "{count, plural, one {# app} other {# apps}}",
         "results": "{count, plural, =0 {Geen apps} one {# app} other {# apps}}",
         "discover": "Ontdekken"
+    },
+    "approval": {
+        "title": "Posten",
+        "askBeforePosting": "Vraag voor het posten"
+    },
+    "usagePrice": {
+        "post": "{count, plural, one {# credit} other {# credits}} per post"
     }
 }

@@ -857,6 +857,16 @@
             },
             "image": {
                 "generate": "图片"
+            },
+            "managed": {
+                "x": {
+                    "post": "X 上的帖子",
+                    "post_read": "已读取的 X 帖子",
+                    "user_read": "已读取的 X 主页",
+                    "dm": "X 上发送的消息",
+                    "dm_read": "已读取的 X 消息",
+                    "delete": "X 上删除的帖子"
+                }
             }
         }
     },

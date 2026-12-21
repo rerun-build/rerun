@@ -253,5 +253,12 @@
         "appCount": "{count, plural, one {# приложение} few {# приложения} many {# приложений} other {# приложения}}",
         "results": "{count, plural, =0 {Нет приложений} one {# приложение} few {# приложения} many {# приложений} other {# приложения}}",
         "discover": "Обзор"
+    },
+    "approval": {
+        "title": "Публикации",
+        "askBeforePosting": "Спрашивать перед публикацией"
+    },
+    "usagePrice": {
+        "post": "{count, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}} за публикацию"
     }
 }

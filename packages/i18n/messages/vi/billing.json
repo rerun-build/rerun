@@ -857,6 +857,16 @@
             },
             "image": {
                 "generate": "Hình ảnh"
+            },
+            "managed": {
+                "x": {
+                    "post": "Bài đăng trên X",
+                    "post_read": "Bài đăng X đã đọc",
+                    "user_read": "Hồ sơ X đã đọc",
+                    "dm": "Tin nhắn đã gửi trên X",
+                    "dm_read": "Tin nhắn X đã đọc",
+                    "delete": "Bài đăng đã xóa trên X"
+                }
             }
         }
     },

@@ -17,6 +17,7 @@ import {
     listVault,
     markVaultEntryAuthorized,
     renameVaultEntry,
+    setVaultEntryAskBeforeWriting,
     setVaultEntryCoworkers,
     shareVaultEntry,
     testVaultEntry,
@@ -76,6 +77,11 @@ export async function shareVaultEntryAction(itemId: string, sharedWithAll: boole
 export async function renameVaultEntryAction(itemId: string, name: string | null): Promise<Result<VaultItemSummary>> {
     await requireFeatureContext('vault')
     return attempt(() => renameVaultEntry(itemId, name))
+}
+
+export async function setVaultEntryAskBeforeWritingAction(itemId: string, ask: boolean): Promise<Result<VaultItemSummary>> {
+    await requireFeatureContext('vault')
+    return attempt(() => setVaultEntryAskBeforeWriting(itemId, ask))
 }
 
 export async function vaultEntryUsageAction(itemId: string): Promise<Result<{ coworkers: VaultCoworker[]; hidden: number }>> {

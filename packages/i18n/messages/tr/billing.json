@@ -857,6 +857,16 @@
             },
             "image": {
                 "generate": "Görseller"
+            },
+            "managed": {
+                "x": {
+                    "post": "X'teki gönderiler",
+                    "post_read": "Okunan X gönderileri",
+                    "user_read": "Okunan X profilleri",
+                    "dm": "X'te gönderilen mesajlar",
+                    "dm_read": "Okunan X mesajları",
+                    "delete": "X'te silinen gönderiler"
+                }
             }
         }
     },

@@ -387,6 +387,17 @@ export async function renameVaultEntry(itemId: string, name: string | null, acto
     return patchVaultItem(ctx.conn, itemId, { customLabel, ...(skills ? { skills } : {}) })
 }
 
+// Whether a coworker asks before what it posts or sends through the app. Only an app whose catalog entry
+// asks to begin with (X) has the setting.
+export async function setVaultEntryAskBeforeWriting(itemId: string, ask: boolean, actor?: Actor): Promise<VaultItemSummary> {
+    const ctx = await vaultContext(actor)
+    const item = await readItem(ctx, itemId)
+    await assertCanChangeItem(ctx.actor, item, ctx)
+    if (!item.mcpServers.some(server => server.askBeforeWriting !== undefined)) throw new Error('This app has no approval setting')
+    const mcpServers = item.mcpServers.map(server => (server.askBeforeWriting === undefined ? server : { ...server, askBeforeWriting: ask }))
+    return patchVaultItem(ctx.conn, itemId, { mcpServers })
+}
+
 // Loaded here rather than at the top: services.service imports this module.
 async function accountSkills(item: VaultItemSummary): Promise<VaultSkill[] | null> {
     const [{ loadManifest }, { accountSkillsOf }] = await Promise.all([import('./services.service'), import('@/lib/vault/install')])

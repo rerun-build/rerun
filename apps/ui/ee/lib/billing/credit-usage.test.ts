@@ -37,6 +37,13 @@ describe('summarizeCreditUsage', () => {
         expect(usage.latest[0].coworker).toEqual({ id: 'row-lea', name: 'Léa' })
     })
 
+    it('counts the calls of an app paid per call with paid data, under their own source', () => {
+        const usage = summarizeCreditUsage([row({ kind: 'data', source: 'managed.x.post', micros: 2 * CREDIT, calls: 1 }), row({ kind: 'data', source: 'managed.x.someday', micros: CREDIT })], agents, period, now)
+
+        expect(usage.bySource).toEqual([{ source: { kind: 'data', capability: 'managed.x.post' }, micros: 2 * CREDIT, calls: 1 }])
+        expect(usage.byCoworker[0]).toMatchObject({ dataMicros: 2 * CREDIT, aiMicros: 0 })
+    })
+
     it('leaves out a capability the catalog no longer knows', () => {
         const usage = summarizeCreditUsage([row({ kind: 'data', source: 'gone.capability' })], agents, period, now)
 

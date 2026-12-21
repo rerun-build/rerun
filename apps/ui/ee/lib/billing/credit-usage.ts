@@ -1,9 +1,11 @@
 import { DAY_MS, isPaidDataCapability, paidDataEntry, RERUN_TIERS, type PaidDataCapability, type RerunTier } from '@rerun/contracts'
 import { formatDate } from '@rerun/i18n/format'
+import { isManagedUsageSource, type ManagedUsageSource } from '@/lib/managed/usage'
 
 export type CreditKind = 'ai' | 'data'
 
-export type CreditSource = { kind: 'ai'; tier: RerunTier } | { kind: 'data'; capability: PaidDataCapability }
+// A call of a managed app Rerun pays per call (a post on X) counts with paid data.
+export type CreditSource = { kind: 'ai'; tier: RerunTier } | { kind: 'data'; capability: PaidDataCapability | ManagedUsageSource }
 
 // `id` is the agents row, what AgentBuddy draws from; null on a charge no coworker can be named for.
 export type CreditCoworker = { id: string; name: string } | null
@@ -25,6 +27,7 @@ const TIER_LABEL: Record<RerunTier, string> = { fast: 'Fast', balanced: 'Balance
 
 export function sourceLabel(source: CreditSource): string {
     if (source.kind === 'ai') return `${TIER_LABEL[source.tier]} model`
+    if (isManagedUsageSource(source.capability)) return `X ${source.capability.slice('managed.x.'.length).replace('_', ' ')}`
     const label = paidDataEntry(source.capability).label
     return label.charAt(0).toUpperCase() + label.slice(1)
 }
@@ -35,7 +38,7 @@ export function sourceKey(source: CreditSource): string {
 
 function sourceOf(row: CreditUsageRow): CreditSource | null {
     if (row.kind === 'ai') return { kind: 'ai', tier: RERUN_TIERS.find(tier => tier === row.source) ?? 'balanced' }
-    return isPaidDataCapability(row.source) ? { kind: 'data', capability: row.source } : null
+    return isPaidDataCapability(row.source) || isManagedUsageSource(row.source) ? { kind: 'data', capability: row.source } : null
 }
 
 const utcDay = (date: Date) => date.toISOString().slice(0, 10)
