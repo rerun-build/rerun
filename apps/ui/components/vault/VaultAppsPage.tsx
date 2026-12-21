@@ -1,6 +1,6 @@
 'use client'
 
-import { SERVICE_CATEGORIES, type ServiceCategory } from '@rerun/contracts'
+import { isBrandIconSrc, SERVICE_CATEGORIES, type ServiceCategory } from '@rerun/contracts'
 import { AnimatedList, AnimatedListItem, Marquee, MOTION } from '@rerun/ui/motion'
 import { AppCoin } from '@rerun/ui/new-agent'
 import { ScrollFade, StatusDot } from '@rerun/ui/primitives'
@@ -366,8 +366,8 @@ function groupByApp(items: VaultListItem[]) {
     return byApp
 }
 
-// An icon that is not an address names a glyph of the app, which a coin does not draw.
-const withLogo = (apps: VaultCatalogApp[]) => apps.filter(app => !!app.icon && /^https?:\/\//i.test(app.icon))
+// An icon that is not an image names a glyph of the app, which a coin does not draw.
+const withLogo = (apps: VaultCatalogApp[]) => apps.filter(app => isBrandIconSrc(app.icon))
 
 function featuredApps(apps: VaultCatalogApp[]): VaultCatalogApp[] {
     return apps.filter(app => app.featuredRank != null).sort((a, b) => (a.featuredRank ?? 0) - (b.featuredRank ?? 0))

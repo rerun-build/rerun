@@ -1,6 +1,6 @@
 'use client'
 
-import type { McpToolSummary } from '@rerun/contracts'
+import { isBrandIconSrc, type McpToolSummary } from '@rerun/contracts'
 import { Marquee, MOTION } from '@rerun/ui/motion'
 import { AppCoin, type CatalogEntry } from '@rerun/ui/new-agent'
 import { motion } from 'motion/react'
@@ -46,7 +46,7 @@ export function VaultAppBand({ app, icon, colors, toolCount, tools }: Props) {
             <ShaderBand colors={colors} fade={false} className="-z-10" />
             <div className="flex flex-col gap-4 py-5 @lg:py-7">
                 <motion.div {...MOTION.rise} className="flex items-center gap-3 px-4 @lg:px-8">
-                    {app.icon && /^https?:\/\//i.test(app.icon) ? <AppCoin app={app} size={44} /> : <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-black/35 backdrop-blur-md">{icon}</span>}
+                    {isBrandIconSrc(app.icon) ? <AppCoin app={app} size={44} /> : <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-black/35 backdrop-blur-md">{icon}</span>}
                     <div>
                         <p className="text-2xl font-semibold tracking-tight">{t('apps.toolCount', { count: toolCount })}</p>
                         {tools && <p className="text-sm text-white/80">{t('apps.toolsChange', { count: changes })}</p>}
