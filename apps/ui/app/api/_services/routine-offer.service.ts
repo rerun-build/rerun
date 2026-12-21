@@ -10,7 +10,7 @@ import { isKickoffText } from '@/lib/foreman/kickoff-marker'
 import { endsWell, type StoredNotification } from '@/lib/notifications/inbound'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
-import { parseCallEnd, parseJobEnd, stripQuote } from '@rerun/contracts'
+import { parseCallEnd, parseJobEnd, parseMeetingWake, stripQuote } from '@rerun/contracts'
 
 type AgentUpdate = Database['public']['Tables']['agents']['Update']
 
@@ -36,7 +36,7 @@ async function lastRequestOf(conn: Parameters<typeof getSessionMessages>[0], eng
     const asked = history.findLast(message => message.role === 'user')
     if (!asked || asked.metadata?.install || asked.metadata?.scheduledRun) return null
     const written = asked.parts.flatMap(part => (part.type === 'text' && typeof part.text === 'string' ? [part.text] : [])).join('\n')
-    if (isKickoffText(written) || parseJobEnd(written) || parseCallEnd(written)) return null
+    if (isKickoffText(written) || parseJobEnd(written) || parseCallEnd(written) || parseMeetingWake(written)) return null
     return stripQuote(written).trim() || asked.metadata?.voice?.transcript.trim() || null
 }
 

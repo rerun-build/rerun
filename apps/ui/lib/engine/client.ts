@@ -156,6 +156,8 @@ export type { ImportSkillOptions } from './client/skills'
 export { createSchedule, deleteSchedule, getSchedule, listSchedules, runScheduleNow, updateSchedule } from './client/schedules'
 export type { ScheduleCreateParams, ScheduleUpdateParams } from './client/schedules'
 
+export { getMeeting, leaveMeeting, retryMeeting } from './client/meetings'
+
 export { createTrigger, deleteTrigger, fireTrigger, getTrigger, listTriggers, rotateTriggerToken, runHeldMessage, updateTrigger } from './client/triggers'
 export type { TriggerCreateParams, TriggerFireOutcome, TriggerFirePayload, TriggerUpdateParams } from './client/triggers'
 

@@ -1,4 +1,4 @@
-import { type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ClientPlatform, type ConversationMessage, COWORKER_COLORS, parseCallEnd, parseForkedFrom, nearestHashedCoworkerColor, type Provider, quoteAsMarkdown, commonReasoningEffort, parseServiceSetupResult, serializeServiceSetupResult } from '@rerun/contracts'
+import { type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ClientPlatform, type ConversationMessage, COWORKER_COLORS, parseCallEnd, parseForkedFrom, parseMeetingWake, nearestHashedCoworkerColor, type Provider, quoteAsMarkdown, commonReasoningEffort, parseServiceSetupResult, serializeServiceSetupResult } from '@rerun/contracts'
 import { clientOf } from './client-platform'
 
 // The builds already in people's hands parse `providerSchema` strictly: one provider they do not know
@@ -222,7 +222,15 @@ function callEndInWords(text: string): string {
     return end ? `**${end.coworker}**: ${end.state === 'failed' ? 'failed' : 'answered'}\n\n${end.report}` : text
 }
 
-export function messagesForClient(req: Request, messages: ConversationMessage[]): ConversationMessage[] {
+// A coworker in a video call is woken by a message its card hides only since these builds: an older
+// one would show the block's tags in a bubble. It gets no such message at all, the card of the call
+// being a plain step there.
+const FIRST_MEETING_BUILD_ENV: Record<ClientPlatform, string> = { ios: 'MOBILE_IOS_MEETING_BUILD', android: 'MOBILE_ANDROID_MEETING_BUILD' }
+
+const isMeetingWake = (message: ConversationMessage): boolean => message.role === 'user' && message.parts.some(part => part.type === 'text' && typeof part.text === 'string' && parseMeetingWake(part.text) !== null)
+
+export function messagesForClient(req: Request, all: ConversationMessage[]): ConversationMessage[] {
+    const messages = clientAtOrPast(req, FIRST_MEETING_BUILD_ENV) || !all.some(isMeetingWake) ? all : all.filter(message => !isMeetingWake(message))
     const quoted = clientAtOrPast(req, FIRST_QUOTE_BUILD_ENV) ? messages : messages.map(withUserText(quoteAsMarkdown))
     const chosen = clientAtOrPast(req, FIRST_SERVICE_COMPUTER_BUILD_ENV) ? quoted : quoted.map(withUserText(computerChoiceAsSkipped))
     const forked = clientAtOrPast(req, FIRST_FORKED_FROM_BUILD_ENV) ? chosen : chosen.map(withUserText(forkedFromInWords))

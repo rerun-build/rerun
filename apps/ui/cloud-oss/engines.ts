@@ -84,6 +84,11 @@ export async function readMachine(_workspaceId: number): Promise<MachineReading 
 
 export async function applyMachineSize(_workspaceId: number): Promise<void> {}
 
+// A self-hosted server runs as many calls as it has room for: no limit set here.
+export async function meetingSlots(): Promise<number | null> {
+    return null
+}
+
 // No host samples a self-hosted server from the outside.
 export async function readMachinePressure(_workspaceId: number): Promise<MachinePressure | null> {
     return null

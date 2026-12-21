@@ -1,4 +1,4 @@
-import { messageText, parseCallEnd, parseForkedFrom, parseJobEnd } from '@rerun/contracts'
+import { messageText, parseCallEnd, parseForkedFrom, parseJobEnd, parseMeetingWake } from '@rerun/contracts'
 
 import { parseHitlReply } from '@/lib/chat-hitl'
 import { parseInstallMessage } from '@/lib/chat/install-marker'
@@ -59,5 +59,5 @@ export function isSelectableMessage(message: MessageLike): boolean {
     const text = messageText(message)
     if (message.role === 'assistant') return text.length > 0
     if (message.role !== 'user') return false
-    return !parseInstallMessage(text) && !parseHitlReply(text) && !parseScheduledRun(text) && !parseTriggerPayload(text) && !parseJobEnd(text) && !parseCallEnd(text) && !parseForkedFrom(text)
+    return !parseInstallMessage(text) && !parseHitlReply(text) && !parseScheduledRun(text) && !parseTriggerPayload(text) && !parseJobEnd(text) && !parseCallEnd(text) && !parseForkedFrom(text) && !parseMeetingWake(text)
 }

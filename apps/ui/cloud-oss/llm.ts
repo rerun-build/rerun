@@ -2,6 +2,7 @@ import { openRouterApiBase, RERUN_MODELS, RERUN_TIERS, rerunTierOf, withAnthropi
 
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
 import { notInRegionAnswer } from '@/lib/ai/openrouter'
+import { forwardMeetingTranscription, readMeetingTranscriptionRequest } from '@/lib/meetings/transcription'
 import { RERUN_TIER_REASONING, RERUN_UPSTREAM_MODELS } from '@/lib/engine/constants'
 import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
 
@@ -64,4 +65,16 @@ export async function rerunModels(req: Request): Promise<Response> {
     if ((await knownBox(req)) === null) return Response.json({ error: 'Unauthorized' }, { status: 401 })
     const models = Object.fromEntries(RERUN_TIERS.map(tier => [RERUN_MODELS[tier], RERUN_UPSTREAM_MODELS[tier]]))
     return Response.json({ models } satisfies RerunUpstreamModels)
+}
+
+// What a coworker in a call hears, transcribed on the install's own OpenRouter key: no credit to count.
+export async function rerunMeetingTranscription(req: Request): Promise<Response> {
+    const workspaceId = await knownBox(req)
+    if (workspaceId === null) return Response.json({ error: 'Unauthorized' }, { status: 401 })
+    const key = process.env.OPENROUTER_API_KEY
+    if (!key) return Response.json({ error: 'transcription_not_configured' }, { status: 403 })
+    const request = await readMeetingTranscriptionRequest(req)
+    if (!request) return Response.json({ error: 'Invalid request' }, { status: 400 })
+    const { response } = await forwardMeetingTranscription(key, request, await workspaceAiRegion(workspaceId), req.signal)
+    return response
 }

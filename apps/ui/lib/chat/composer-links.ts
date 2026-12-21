@@ -1,3 +1,5 @@
+import { escapeRegExp } from '@rerun/contracts'
+
 /** Label shown in place of a URL, mapped back to the full URL when the text leaves the composer. */
 export type ComposerLinks = Map<string, string>
 
@@ -79,10 +81,6 @@ export function collapseLinks(text: string, links: ComposerLinks): string {
         links.set(label, url)
         return `${label}${match.slice(url.length)}`
     })
-}
-
-function escapeRegExp(text: string): string {
-    return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
 // Longest first, so a `~2` label is never cut short by the label it was derived from, nor `@bob-ops` by `@bob`.
