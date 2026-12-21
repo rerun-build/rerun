@@ -1,6 +1,7 @@
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
 import { brandTools } from '@/lib/brand/text'
 import { workspaceBrand } from '@/lib/brand/workspace'
+import { chargeManagedResult, managedCallRefusal, pricedToolDefs } from '@/lib/managed/billing'
 import { getManagedProvider } from '@/lib/managed/registry'
 import { getTool, toolDefs } from '@/lib/managed/types'
 
@@ -12,6 +13,9 @@ import { getTool, toolDefs } from '@/lib/managed/types'
 // Auth model: the engine authenticates via `x-rerun-key` (its RERUN_API_KEY → workspace). The
 // third-party access token rides in `Authorization: Bearer`, injected by the engine's withAuth
 // from its own token store — Rerun uses it for this one call and never persists it.
+//
+// A provider Rerun pays per call (X) is billed on the workspace's Rerun credit: the credit has to
+// cover the call before it runs, and what it really cost comes off once it answered.
 export const dynamic = 'force-dynamic'
 
 const SUPPORTED_PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05', '2024-10-07']
@@ -61,7 +65,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ provide
     }
 
     if (method === 'tools/list') {
-        return rpcResult(id, { tools: brandTools(toolDefs(provider), await workspaceBrand(engine.workspaceId)) })
+        return rpcResult(id, { tools: brandTools(pricedToolDefs(provider, toolDefs(provider)), await workspaceBrand(engine.workspaceId)) })
     }
 
     if (method === 'tools/call') {
@@ -74,8 +78,11 @@ export async function POST(req: Request, { params }: { params: Promise<{ provide
         const tool = getTool(provider, name)
         if (!tool) return rpcError(id, -32601, `Unknown tool: ${name}`)
         const args = (rpcParams?.arguments ?? {}) as Record<string, unknown>
+        const refusal = await managedCallRefusal(provider, engine.workspaceId, name, args)
+        if (refusal) return rpcResult(id, { content: [{ type: 'text', text: JSON.stringify({ error: refusal }) }], isError: true })
         try {
             const out = await tool.execute(args, accessToken)
+            await chargeManagedResult(provider, engine.workspaceId, req.headers.get('x-rerun-agent') || null, name, args, out)
             return rpcResult(id, { content: [{ type: 'text', text: JSON.stringify(out) }], structuredContent: out })
         } catch (err) {
             const message = err instanceof Error ? err.message : 'Tool failed'

@@ -148,7 +148,7 @@ export function crossesLowCredit(budget: Pick<WorkspaceBudget, 'budgetMicros' | 
     return after < threshold && after + spentMicros >= threshold
 }
 
-async function announceLowCredit(workspaceId: number, spentMicros: number): Promise<void> {
+export async function announceLowCredit(workspaceId: number, spentMicros: number): Promise<void> {
     try {
         if (!(await workspaceListensTo(workspaceId, 'credit.low'))) return
         const budget = await getWorkspaceBudget(workspaceId)

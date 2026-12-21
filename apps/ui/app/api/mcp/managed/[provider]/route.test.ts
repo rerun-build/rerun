@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { chargeManagedCall, checkManagedCredit, managedPriceMultiplier } from '@rerun/cloud/billing.server'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
 import { getManagedProvider } from '@/lib/managed/registry'
 import type { ManagedProvider } from '@/lib/managed/types'
@@ -8,6 +9,7 @@ import { POST } from './route'
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ authenticateEngineToken: vi.fn() }))
 vi.mock('@/lib/brand/workspace', async () => ({ workspaceBrand: async () => (await import('@rerun/contracts')).RERUN_BRAND }))
 vi.mock('@/lib/managed/registry', () => ({ getManagedProvider: vi.fn() }))
+vi.mock('@rerun/cloud/billing.server', () => ({ checkManagedCredit: vi.fn(), chargeManagedCall: vi.fn(), managedPriceMultiplier: vi.fn() }))
 
 const BOX_KEY = 'box-key-of-workspace-7'
 
@@ -44,6 +46,9 @@ describe('POST /api/mcp/managed/[provider]', () => {
         vi.mocked(getManagedProvider).mockImplementation(id => (id === provider.id ? provider : undefined))
         vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === BOX_KEY ? { workspaceId: 7 } : null))
         listForms.mockResolvedValue({ items: [] })
+        vi.mocked(managedPriceMultiplier).mockReturnValue(null)
+        vi.mocked(checkManagedCredit).mockResolvedValue('ok')
+        vi.mocked(chargeManagedCall).mockResolvedValue(0)
     })
 
     it('answers 404 for a provider Rerun does not manage', async () => {
@@ -99,5 +104,88 @@ describe('POST /api/mcp/managed/[provider]', () => {
         const response = await POST(new Request('https://rerun.test/api/mcp/managed/typeform', { method: 'POST', headers: { 'x-rerun-key': BOX_KEY }, body: '{oops' }), context())
 
         expect(await response.json()).toMatchObject({ error: { code: -32700 } })
+    })
+
+    describe('a provider Rerun pays per call', () => {
+        const post = vi.fn()
+        const paid: ManagedProvider = {
+            ...provider,
+            id: 'x',
+            tools: [{ name: 'create_post', description: 'Post.', inputSchema: { type: 'object' }, annotations: { readOnlyHint: false }, execute: post }],
+            pricing: {
+                estimate: () => ({ operation: 'post', costMicros: 200_000 }),
+                actual: (_tool, args) => ({ operation: 'post', costMicros: args.text === 'link' ? 200_000 : 15_000 }),
+                priceNote: (_tool, billed) => `Costs ${billed(15_000)}.`,
+                headline: { operation: 'post', costMicros: 15_000 },
+            },
+        }
+
+        function paidCall(text: string) {
+            return request({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'create_post', arguments: { text } } }, { 'x-rerun-agent': 'agent-1' })
+        }
+
+        beforeEach(() => {
+            vi.mocked(getManagedProvider).mockImplementation(id => (id === paid.id ? paid : undefined))
+            post.mockResolvedValue({ data: { id: '1' } })
+        })
+
+        it('refuses a call the credit does not cover, without calling the third party', async () => {
+            vi.mocked(checkManagedCredit).mockResolvedValue('exhausted')
+
+            const body = await (await POST(paidCall('hello'), context('x'))).json()
+
+            expect(checkManagedCredit).toHaveBeenCalledWith(7, 200_000)
+            expect(body.result.isError).toBe(true)
+            expect(body.result.content[0].text).toContain('credit')
+            expect(post).not.toHaveBeenCalled()
+            expect(chargeManagedCall).not.toHaveBeenCalled()
+        })
+
+        it('says the credit is paused rather than used up', async () => {
+            vi.mocked(checkManagedCredit).mockResolvedValue('paused')
+
+            const body = await (await POST(paidCall('hello'), context('x'))).json()
+
+            expect(body.result.content[0].text).toContain('paused')
+            expect(post).not.toHaveBeenCalled()
+        })
+
+        it('bills what the call really cost once it answered', async () => {
+            const body = await (await POST(paidCall('hello'), context('x'))).json()
+
+            expect(body.result.structuredContent).toEqual({ data: { id: '1' } })
+            expect(chargeManagedCall).toHaveBeenCalledWith({ workspaceId: 7, engineAgentId: 'agent-1', provider: 'x', operation: 'post', costMicros: 15_000 })
+        })
+
+        it('bills nothing when the third party failed', async () => {
+            post.mockRejectedValue(new Error('X API 403: forbidden'))
+
+            const body = await (await POST(paidCall('hello'), context('x'))).json()
+
+            expect(body.result.isError).toBe(true)
+            expect(chargeManagedCall).not.toHaveBeenCalled()
+        })
+
+        it('still answers a call whose debit did not land', async () => {
+            vi.mocked(chargeManagedCall).mockRejectedValue(new Error('rpc down'))
+
+            const body = await (await POST(paidCall('hello'), context('x'))).json()
+
+            expect(body.result.structuredContent).toEqual({ data: { id: '1' } })
+        })
+
+        it('tells the coworker the price in each description, and the engine which tool writes', async () => {
+            vi.mocked(managedPriceMultiplier).mockReturnValue(1.25)
+
+            const body = await (await POST(request({ jsonrpc: '2.0', id: 4, method: 'tools/list' }), context('x'))).json()
+
+            expect(body.result.tools).toEqual([{ name: 'create_post', description: 'Post. Costs 1.9 credits.', inputSchema: { type: 'object' }, annotations: { readOnlyHint: false } }])
+        })
+
+        it('prices nothing on a self-hosted install', async () => {
+            const body = await (await POST(request({ jsonrpc: '2.0', id: 4, method: 'tools/list' }), context('x'))).json()
+
+            expect(body.result.tools[0].description).toBe('Post.')
+        })
     })
 })
