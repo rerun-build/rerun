@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "ts-check": "tsc --noEmit && ([ ! -f ../../cloud/scripts/check.sh ] || bash ../../cloud/scripts/check.sh)",
+    "ts-check": "export NODE_OPTIONS=\"${NODE_OPTIONS:-} --max-old-space-size=10240\" && ([ -f next-env.d.ts ] || next typegen >/dev/null) && tsc --noEmit && ([ ! -f ../../cloud/scripts/check.sh ] || bash ../../cloud/scripts/check.sh)",
     "test": "vitest run",
     "foreman:brief-fixtures": "UPDATE_FOREMAN_BRIEF_FIXTURES=1 vitest run lib/foreman/engine-brief.fixtures.test.ts",
     "test:coverage": "vitest run --coverage"

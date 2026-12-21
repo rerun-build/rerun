@@ -158,6 +158,11 @@ Whatever the size, it runs on the local stack only, never on production. For a r
   timings; a scenario in `.context/verify/` clicks the path that changed
 - while building and fixing, one width and one theme (the ones at risk); every width in both themes
   once, when everything is green, and again only if a review fix touched what shows
+- the same for the typecheck: while building, tidying and fixing, only the package that changed
+  (`pnpm --filter rerun-engine ts-check`, `rerun-mobile`, `@rerun/ui`, `pnpm cloud check`…); the whole
+  `pnpm --filter rerun ts-check` (the app and `cloud/`, ~3.5 min) once with the battery, then once after
+  the rebase of the merge. Run it earlier only when an export of a shared package (`@rerun/contracts`,
+  `@rerun/ui`, `@rerun/db`) changed shape
 - look at every capture, fix what the change broke, run the targeted check again
 - three failures of the machine in a row (port taken, `EMFILE`, a lock, the database down): stop and
   say so with the output, instead of a fourth run
