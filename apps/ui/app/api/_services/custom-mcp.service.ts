@@ -8,6 +8,7 @@ import { brandLabel, mcpIconDomain, mcpServerHost, toCustomMcpServer, unclaimedM
 import { verifiedFaviconUrl } from '@/lib/services/mcp-favicon.server'
 import { connectorMcpServerNames, readRegistry, type ServiceRegistry } from '@/lib/services/registry'
 import type { CustomMcpLiveStatus, CustomMcpServer, CustomMcpStatus, InstalledService } from '@/lib/services/types'
+import { emptyRetiredRegistrySignIns } from '@/lib/vault/empty-entry'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany } from '@/supabase/supabase-helpers'
 
@@ -50,7 +51,7 @@ function targetOf(agentId: string, actor: Actor | undefined, need: TargetNeed = 
 // never disagree on who owns a server. An unreachable engine still lists the apps.
 export async function listAgentConnectors(agentId: string, actor?: Actor): Promise<{ services: InstalledService[]; custom: CustomMcpServer[] }> {
     const { conn, engineAgentId } = await targetOf(agentId, actor)
-    const reg = await readRegistry(conn, engineAgentId)
+    const reg = await emptyRetiredRegistrySignIns(conn, await readRegistry(conn, engineAgentId))
     const [services, custom] = await Promise.all([installedFromRegistry(reg).then(installed => withHeldAccountsStatus(agentId, installed, actor)), customMcpServersOf(conn, engineAgentId, reg).catch(() => [])])
     return { services, custom }
 }

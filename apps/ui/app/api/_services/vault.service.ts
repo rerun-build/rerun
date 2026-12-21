@@ -18,6 +18,7 @@ import { instanceRenames, nextServiceInstance } from '@/lib/services/instances'
 import { neverSignedIn as waitsForFirstSignIn } from '@/lib/vault/health'
 import { revokeVaultComposioAccount } from '@/lib/vault/composio'
 import { dropMigrationCopy } from '@/lib/vault/copies'
+import { emptyRetiredSignIns } from '@/lib/vault/empty-entry'
 import { isRegistryItem, vaultRegistryKey } from '@/lib/vault/registry-view'
 import { AppError } from '@/lib/i18n/action-error'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -189,7 +190,7 @@ async function withCatalogNames(items: VaultItemSummary[]): Promise<VaultItemSum
 
 export async function listVault(actor?: Actor): Promise<VaultListing> {
     const ctx = await vaultContext(actor)
-    const [items, visible, manageable, canRename] = await Promise.all([listVaultItems(ctx.conn).then(withCatalogNames), visibleSpaceIds(ctx.actor), connectableSpaceIds(ctx.actor), supportsVaultRename(ctx.conn)])
+    const [items, visible, manageable, canRename] = await Promise.all([listVaultItems(ctx.conn).then(items => emptyRetiredSignIns(ctx.conn, items)).then(withCatalogNames), visibleSpaceIds(ctx.actor), connectableSpaceIds(ctx.actor), supportsVaultRename(ctx.conn)])
     const sees = (c: VaultCoworker) => visible === 'all' || visible.has(c.spaceId)
     const manages = (c: VaultCoworker) => managesCoworker(ctx.actor, manageable, c)
     const entries = await Promise.all(

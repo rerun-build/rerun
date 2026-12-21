@@ -57,6 +57,22 @@ describe('the whole catalog', () => {
         expect(lovable?.authMethods[0].inputs[0].help).toMatch(/Business or Enterprise.*owner or admin.*cannot create a project/)
     })
 
+    // Pipedrive's OAuth server only registers the redirect URIs of its own list, and Rerun's is not on it
+    // (RER-1523). Its MCP server takes the personal API token in `x-api-token` instead.
+    it('connects Pipedrive with a personal API token, never through its closed OAuth sign-in', () => {
+        const pipedrive = catalog.find(manifest => manifest.slug === 'pipedrive')
+        expect(pipedrive?.authMethods).toMatchObject([{ kind: 'key', inputs: [{ key: 'PIPEDRIVE_API_TOKEN', type: 'password', secret: true, required: true }] }])
+        expect(pipedrive?.authMethods[0].inputs[0].guide).toContain('https://app.pipedrive.com/settings/api')
+        expect(JSON.stringify(pipedrive)).not.toMatch(/OAuth|no API token/)
+
+        const { servers, env } = compiledAs(pipedrive!, pipedrive!.authMethods[0].id, 'aaaaaa')
+        expect(servers).toMatchObject([{ transport: 'http', url: 'https://mcp.pipedrive.ai/mcp' }])
+        expect(servers[0]).not.toHaveProperty('oauth')
+        const header = servers[0].headers?.['x-api-token'] ?? ''
+        const tokenVar = Object.keys(env).find(name => header.includes(name))
+        expect(tokenVar && env[tokenVar]).toBe('PIPEDRIVE_API_TOKEN-of-aaaaaa')
+    })
+
     // Brevo's MCP server reads a dedicated MCP key (base64 JSON, `eyJ…`); a classic `xkeysib-` key is refused as an unknown session.
     it('connects Brevo with its MCP key, never hinting at the classic xkeysib- key', () => {
         const input = catalog.find(manifest => manifest.slug === 'brevo')?.authMethods[0].inputs[0]

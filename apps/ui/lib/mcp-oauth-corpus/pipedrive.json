@@ -1,0 +1,104 @@
+{
+    "ticket": "RER-1523",
+    "note": "Discovery is spec-compliant, but /oauth/register answers invalid_redirect_uri (\"The redirect URI host is not whitelisted\") and the Client ID Metadata Document ends on \"not approved\": Pipedrive lets in the clients of its own list only. The catalog app connects with the personal API token (x-api-token) until Rerun is listed.",
+    "readOn": "2026-12-21",
+    "mcpUrl": "https://mcp.pipedrive.ai/mcp",
+    "challenge": "Bearer error=\"invalid_request\", error_description=\"Unauthorized: No API token or authorization header provided.\", resource_metadata=\"https://mcp.pipedrive.ai/mcp/.well-known/oauth-protected-resource\", scope=\"activities:full admin base contact-fields:full contacts:full deal-fields:full deals:full leads:full mail-sending:full mail:full product-fields:full products:full project-fields:full projects:full search:read users:read\"",
+    "documents": {
+        "https://mcp.pipedrive.ai/mcp/.well-known/oauth-protected-resource": {
+            "authorization_servers": [
+                "https://oauth.pipedrive.com"
+            ],
+            "resource": "https://mcp.pipedrive.ai/mcp",
+            "scopes_supported": [
+                "activities:full",
+                "admin",
+                "base",
+                "contact-fields:full",
+                "contacts:full",
+                "deal-fields:full",
+                "deals:full",
+                "leads:full",
+                "mail-sending:full",
+                "mail:full",
+                "product-fields:full",
+                "products:full",
+                "project-fields:full",
+                "projects:full",
+                "search:read",
+                "users:read"
+            ]
+        },
+        "https://oauth.pipedrive.com/.well-known/oauth-authorization-server": {
+            "issuer": "https://oauth.pipedrive.com",
+            "authorization_endpoint": "https://oauth.pipedrive.com/oauth/authorize",
+            "token_endpoint": "https://oauth.pipedrive.com/oauth/token",
+            "revocation_endpoint": "https://oauth.pipedrive.com/oauth/revoke",
+            "registration_endpoint": "https://oauth.pipedrive.com/oauth/register",
+            "response_types_supported": [
+                "code"
+            ],
+            "grant_types_supported": [
+                "authorization_code",
+                "refresh_token"
+            ],
+            "token_endpoint_auth_methods_supported": [
+                "client_secret_basic",
+                "client_secret_post",
+                "none"
+            ],
+            "code_challenge_methods_supported": [
+                "S256",
+                "plain"
+            ],
+            "scopes_supported": [
+                "activities:full",
+                "admin",
+                "base",
+                "contact-fields:full",
+                "contacts:full",
+                "deal-fields:full",
+                "deals:full",
+                "leads:full",
+                "mail-sending:full",
+                "mail:full",
+                "product-fields:full",
+                "products:full",
+                "project-fields:full",
+                "projects:full",
+                "search:read",
+                "users:read"
+            ],
+            "resource_indicators_supported": false,
+            "require_request_uri_registration": false,
+            "require_pushed_authorization_requests": false,
+            "authorization_response_iss_parameter_supported": true,
+            "client_id_metadata_document_supported": true
+        }
+    },
+    "expected": {
+        "authorizationEndpoint": "https://oauth.pipedrive.com/oauth/authorize",
+        "tokenEndpoint": "https://oauth.pipedrive.com/oauth/token",
+        "registrationEndpoint": "https://oauth.pipedrive.com/oauth/register",
+        "scopesSupported": [
+            "activities:full",
+            "admin",
+            "base",
+            "contact-fields:full",
+            "contacts:full",
+            "deal-fields:full",
+            "deals:full",
+            "leads:full",
+            "mail-sending:full",
+            "mail:full",
+            "product-fields:full",
+            "products:full",
+            "project-fields:full",
+            "projects:full",
+            "search:read",
+            "users:read"
+        ],
+        "clientIdMetadataDocumentSupported": true,
+        "resource": "https://mcp.pipedrive.ai/mcp"
+    }
+}

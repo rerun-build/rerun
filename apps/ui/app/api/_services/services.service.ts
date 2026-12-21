@@ -16,10 +16,11 @@ import { deleteConnectedAccountOf } from '@/lib/composio/project'
 import { type Edition, manifestForEdition, workspaceEdition } from '@/lib/services/editions'
 import { hiddenSlugsOf, onlyServedInWorkspace, workspaceOfAgent } from './service-editions.service'
 import { staleAccountLabel } from '@/lib/composio/connected-account'
-import { attachVaultItem, getVaultItem, listVaultItems, patchVaultItem, createVaultItem, deleteVaultItem, detachVaultItem, updateVaultItemEnv } from '@/lib/engine/vault-client'
+import { attachVaultItem, getVaultItem, listVaultItems, patchVaultItem, createVaultItem, deleteVaultItem, detachVaultItem } from '@/lib/engine/vault-client'
 import { deleteConnectorToken } from '@/lib/vault/tokens'
 import { VAULT_METHOD_KINDS, compileIntoVault } from '@/lib/vault/install'
 import { decompileMigrationCopy } from '@/lib/vault/copies'
+import { emptyRetiredRegistrySignIns, emptyVaultEntry } from '@/lib/vault/empty-entry'
 import { isRegistryItem, vaultRegistryKey } from '@/lib/vault/registry-view'
 import { assertCanChangeItem, canChangeItem, lendVaultEntry, readItem, recordVaultAccess, recordVaultAdded, rethrowConflict, vaultContext, type VaultContext } from '@/app/api/_services/vault.service'
 import { AccessDeniedError } from '@/app/api/_auth/access'
@@ -426,7 +427,7 @@ export async function getServiceDetails(agentId: string, slugOrKey: string, acto
     let instances: ServiceDetails['instances'] = []
     try {
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actor)
-        const reg = await readRegistry(conn, engineAgentId)
+        const reg = await emptyRetiredRegistrySignIns(conn, await readRegistry(conn, engineAgentId))
         const entry = resolveRegistryEntry(reg, slugOrKey)?.entry
         label = entry && vaultAccountLabel(entry)
         instances = entriesOfSlug(reg, full.slug).map(({ key, entry: other }) => {
@@ -584,8 +585,7 @@ async function testKeyedConnection({ agentId, key, manifest, method, instance, f
             if (vaultItem && freshAccount) {
                 await deleteVaultItem(conn, vaultItem.id)
             } else if (vaultItem) {
-                await updateVaultItemEnv(conn, vaultItem.id, { remove: vaultItem.envKeys })
-                await patchVaultItem(conn, vaultItem.id, { status: 'needs_config', mcpServers: [], skills: [] })
+                await emptyVaultEntry(conn, vaultItem)
             } else {
                 await uninstallService(agentId, key, actor)
                 if (!freshAccount) await markServiceNeedsConfig(agentId, key, method.id, actor, instance ? { instanceId: instance.instanceId, label: instance.label } : undefined)
@@ -753,7 +753,7 @@ export async function resetServiceConnection(agentId: string, key: string, actor
 
 export async function listInstalledServices(agentId: string, actor?: Actor): Promise<{ services: InstalledService[] }> {
     const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actor)
-    return { services: await withHeldAccountsStatus(agentId, await installedFromRegistry(await readRegistry(conn, engineAgentId)), actor) }
+    return { services: await withHeldAccountsStatus(agentId, await installedFromRegistry(await emptyRetiredRegistrySignIns(conn, await readRegistry(conn, engineAgentId))), actor) }
 }
 
 // The status a paid app's entry carries is the one written when the coworker last picked its accounts:
