@@ -1,6 +1,6 @@
 import { byRecency, FOREMAN_AGENT_ID, sectionsByBox, withPinned, type AgentConversationsOverview, type BoardAgent } from '@rerun/contracts'
 
-import { foremanOnBoard, homeBoxSections, lineOf, minutesSince, moodStatus, moveIn, sectionOf, recentCoworkers, suggestedGroup, toHomeCoworkers, waitsForYou } from '@/components/home/board'
+import { detailOf, foremanOnBoard, homeBoxSections, minutesSince, moodStatus, moveIn, sectionOf, recentCoworkers, coworkerStateOf, suggestedGroup, toHomeCoworkers, waitsForYou } from '@/components/home/board'
 
 const agent = (patch: Partial<BoardAgent>): BoardAgent => ({ id: 'a1', name: 'Scout', handle: 'scout', description: 'Finds leads', templateId: null, status: 'idle', workspaceId: 7, spaceId: 's1', disabledAt: null, disabledReason: null, ...patch })
 const latest = (patch: Partial<NonNullable<AgentConversationsOverview[number]['latest']>> = {}) => ({ id: 'c1', agentId: 'a1', engineSessionId: 'e1', title: 'Q4 prospects', status: 'idle' as const, source: 'dashboard' as const, updatedAt: '2026-10-21T10:00:00Z', originAgentName: null, ...patch })
@@ -22,26 +22,35 @@ describe('home board', () => {
         expect(sectionOf(one({ status: 'idle' }))).toBe('coworkers')
     })
 
+    it('says where a coworker stands once, in its chip, and keeps the line for what it is about', () => {
+        const waiting = one({ status: 'waiting_human' }, [{ agentId: 'a1', latest: latest(), pending: 1 }])
+        expect(coworkerStateOf(waiting)).toBe('waiting')
+        expect(detailOf(waiting)).toBe('Q4 prospects')
+        expect(coworkerStateOf(one({}), 2)).toBe('done')
+        expect(coworkerStateOf(one({}, [{ agentId: 'a1', latest: latest(), pending: 3 }]))).toBe('rest')
+        expect(coworkerStateOf(one({ status: 'error', disabledAt: '2026-10-20T00:00:00Z' }))).toBe('paused')
+    })
+
     it('keeps a paused coworker with the others, asleep, whatever its last status', () => {
         const paused = one({ status: 'error', disabledAt: '2026-10-20T00:00:00Z' })
         expect(sectionOf(paused)).toBe('coworkers')
         expect(moodStatus(paused)).toBe('offline')
-        expect(lineOf(paused)).toEqual({ text: 'Paused', tone: 'muted' })
+        expect(detailOf(paused)).toBe('Paused')
     })
 
-    it('says what the coworker waits on, does, or left off at', () => {
-        expect(lineOf(one({ status: 'waiting_human' }, [{ agentId: 'a1', latest: latest(), pending: 1 }]))).toEqual({ text: 'Q4 prospects', tone: 'waiting' })
-        expect(lineOf(one({ status: 'working' }))).toEqual({ text: 'Working · Finds leads', tone: 'muted' })
-        expect(lineOf(one({ status: 'idle' }, [{ agentId: 'a1', latest: latest(), pending: 0 }]))).toEqual({ text: 'Q4 prospects', tone: 'muted' })
-        expect(lineOf(one({ status: 'idle', description: null }))).toEqual({ text: '', tone: 'muted' })
+    it('says what the coworker waits on, works on, or left off at, never its state', () => {
+        expect(detailOf(one({ status: 'waiting_human' }, [{ agentId: 'a1', latest: latest(), pending: 1 }]))).toBe('Q4 prospects')
+        expect(detailOf(one({ status: 'working' }))).toBe('Finds leads')
+        expect(detailOf(one({ status: 'idle' }, [{ agentId: 'a1', latest: latest(), pending: 0 }]))).toBe('Q4 prospects')
+        expect(detailOf(one({ status: 'idle', description: null }))).toBe('')
     })
 
     it('shows the last thing said at rest, as the web list does, "You:" when the reader wrote it', () => {
-        const said = (lastMessage: { text: string; mine: boolean } | null, status: BoardAgent['status'] = 'idle') => lineOf(one({ status }, [{ agentId: 'a1', latest: latest({ lastMessage }), pending: 0 }]))
-        expect(said({ text: 'Send the recap', mine: true })).toEqual({ text: 'You: Send the recap', tone: 'muted' })
-        expect(said({ text: 'Done, the recap is out.', mine: false })).toEqual({ text: 'Done, the recap is out.', tone: 'muted' })
-        expect(said(null)).toEqual({ text: 'Q4 prospects', tone: 'muted' })
-        expect(said({ text: 'Send the recap', mine: true }, 'working')).toEqual({ text: 'Working · Q4 prospects', tone: 'muted' })
+        const said = (lastMessage: { text: string; mine: boolean } | null, status: BoardAgent['status'] = 'idle') => detailOf(one({ status }, [{ agentId: 'a1', latest: latest({ lastMessage }), pending: 0 }]))
+        expect(said({ text: 'Send the recap', mine: true })).toBe('You: Send the recap')
+        expect(said({ text: 'Done, the recap is out.', mine: false })).toBe('Done, the recap is out.')
+        expect(said(null)).toBe('Q4 prospects')
+        expect(said({ text: 'Send the recap', mine: true }, 'working')).toBe('Q4 prospects')
     })
 
     it('orders the most recently active first, those never talked to last', () => {
@@ -82,6 +91,12 @@ describe('home sections', () => {
             ['sales', 2],
             ['empty', 0],
         ])
+    })
+
+    it('counts the coworkers of a Box waiting for you, pinned ones too, a paused one never', () => {
+        const team = toHomeCoworkers([agent({ id: 'w1', spaceId: 'sales', status: 'waiting_human' }), agent({ id: 'w2', spaceId: 'sales', status: 'waiting_human', disabledAt: '2026-10-20T00:00:00Z' }), agent({ id: 'e1', spaceId: 'sales', status: 'error' })], [])
+        const [sales] = homeBoxSections(team, team.filter(coworker => coworker.id !== 'w1'), [box('sales', 'Sales')], 'Untitled Box')
+        expect(sales.waiting).toBe(1)
     })
 
     it('counts the pinned coworkers of a Box, and leaves out a Box whose coworkers are all pinned', () => {

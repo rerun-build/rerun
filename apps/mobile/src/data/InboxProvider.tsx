@@ -3,7 +3,7 @@ import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, 
 
 import { fetchInbox, fetchInboxMentions, markInboxRead } from '@/api/inbox'
 import { useAuth } from '@/auth/AuthProvider'
-import { inboxCount, mentionRowOf, type InboxRowItem } from '@/components/inbox/inbox'
+import { inboxCount, mentionRowOf, unseenDoneByAgent, type InboxRowItem } from '@/components/inbox/inbox'
 import { cachedInbox } from '@/data/local-cache'
 import { useBurstReload, useLiveReload } from '@/data/useLiveReload'
 import { reloadWorkspaceAgents, useWorkspaceAgents } from '@/data/useWorkspaceAgents'
@@ -138,4 +138,13 @@ export function useInbox(): Inbox {
     const inbox = use(InboxContext)
     if (!inbox) throw new Error('useInbox outside InboxProvider')
     return inbox
+}
+
+const NONE_UNSEEN: ReadonlyMap<string, number> = new Map()
+
+// Each coworker's finished conversations not opened yet, for the « Done N » of its row; none outside the provider.
+export function useUnseenDone(): ReadonlyMap<string, number> {
+    const inbox = use(InboxContext)
+    const items = inbox?.state === 'ready' ? inbox.items : null
+    return useMemo(() => (items ? unseenDoneByAgent(items) : NONE_UNSEEN), [items])
 }

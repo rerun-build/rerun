@@ -34,6 +34,12 @@
         "asleepAbout": "スリープ中 · {about}",
         "you": "あなた：{message}"
     },
+    "state": {
+        "waiting": "あなたの番です",
+        "error": "エラー",
+        "doneCount": "完了 <number>{count}</number>",
+        "doneLabel": "{count, plural, other {未読の結果 # 件}}"
+    },
     "foreman": {
         "askAnything": "何でも聞いてください"
     },
@@ -164,7 +170,8 @@
             "hint": "Boxはボード上でコワーカーをまとめます。全員が同じマシンを共有します。",
             "submit": "Boxを作成",
             "failed": "Boxを作成できませんでした"
-        }
+        },
+        "waiting": "{count, plural, other {#人のコワーカーがあなたを待っています}}"
     },
     "machine": {
         "saturated": {

@@ -34,6 +34,12 @@
         "asleepAbout": "ישן · {about}",
         "you": "אתה: {message}"
     },
+    "state": {
+        "waiting": "תורך",
+        "error": "שגיאה",
+        "doneCount": "סיים <number>{count}</number>",
+        "doneLabel": "{count, plural, one {תוצאה אחת שעוד לא נפתחה} two {# תוצאות שעוד לא נפתחו} other {# תוצאות שעוד לא נפתחו}}"
+    },
     "foreman": {
         "askAnything": "אפשר לשאול כל דבר"
     },
@@ -164,7 +170,8 @@
             "hint": "Box מקבץ עמיתים על הלוח. כולם חולקים את אותה מכונה.",
             "submit": "יצירת Box",
             "failed": "לא ניתן ליצור את ה-Box"
-        }
+        },
+        "waiting": "{count, plural, one {עמית אחד מחכה לך} two {# עמיתים מחכים לך} other {# עמיתים מחכים לך}}"
     },
     "machine": {
         "saturated": {

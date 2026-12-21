@@ -34,6 +34,12 @@
         "asleepAbout": "Inactiv · {about}",
         "you": "Dumneavoastră: {message}"
     },
+    "state": {
+        "waiting": "E rândul dvs.",
+        "error": "Eroare",
+        "doneCount": "Gata <number>{count}</number>",
+        "doneLabel": "{count, plural, one {# rezultat încă nedeschis} few {# rezultate încă nedeschise} other {# de rezultate încă nedeschise}}"
+    },
     "foreman": {
         "askAnything": "Întrebați orice"
     },
@@ -164,7 +170,8 @@
             "hint": "Un Box grupează coworkeri pe board. Toți folosesc aceeași mașină.",
             "submit": "Creează Box-ul",
             "failed": "Box-ul nu a putut fi creat"
-        }
+        },
+        "waiting": "{count, plural, one {# coworker vă așteaptă} few {# coworkeri vă așteaptă} other {# de coworkeri vă așteaptă}}"
     },
     "machine": {
         "saturated": {

@@ -34,6 +34,12 @@
         "asleepAbout": "Dormindo · {about}",
         "you": "Você: {message}"
     },
+    "state": {
+        "waiting": "Sua vez",
+        "error": "Erro",
+        "doneCount": "Concluído <number>{count}</number>",
+        "doneLabel": "{count, plural, one {# resultado ainda não aberto} other {# resultados ainda não abertos}}"
+    },
     "foreman": {
         "askAnything": "Pergunte qualquer coisa"
     },
@@ -164,7 +170,8 @@
             "hint": "Uma Box agrupa coworkers no quadro. Todos compartilham a mesma máquina.",
             "submit": "Criar Box",
             "failed": "Não foi possível criar a Box"
-        }
+        },
+        "waiting": "{count, plural, one {# coworker espera por você} many {# coworkers esperam por você} other {# coworkers esperam por você}}"
     },
     "machine": {
         "saturated": {

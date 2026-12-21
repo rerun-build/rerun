@@ -38,6 +38,33 @@ export function coworkerLine(coworker: CoworkerLineSubject, t: CoworkerLineTrans
     return { text: title || about, tone: 'muted' }
 }
 
+// Where a coworker stands, said once by the chip at the start of its line: what it needs from you
+// first, then what it is doing, then a result nobody opened yet. A paused one is never waiting nor working.
+export type CoworkerState = 'working' | 'waiting' | 'error' | 'done' | 'asleep' | 'paused' | 'rest'
+
+export function coworkerState(status: AgentStatus, paused: boolean, unseen: boolean): CoworkerState {
+    if (status === 'waiting_human' && !paused) return 'waiting'
+    if (status === 'error' && !paused) return 'error'
+    if (status === 'working' && !paused) return 'working'
+    if (unseen) return 'done'
+    if (paused) return 'paused'
+    return status === 'offline' ? 'asleep' : 'rest'
+}
+
+// What it needs from you: a question, a result not opened yet, an error.
+export function coworkerNeedsYou(state: CoworkerState): boolean {
+    return state === 'waiting' || state === 'done' || state === 'error'
+}
+
+// The muted line after the chip, which never says the state again: where it left off at rest, why it
+// sleeps, otherwise the conversation it is in.
+export function coworkerDetail(coworker: CoworkerLineSubject, state: CoworkerState, t: CoworkerLineTranslator): string {
+    const atRest = coworkerLine({ ...coworker, status: 'idle', paused: false }, t)
+    if (state === 'rest' || state === 'done') return atRest.text
+    if (state === 'paused' || state === 'asleep') return coworkerLine(coworker, t).text
+    return coworker.latest?.title?.trim() || atRest.text
+}
+
 // The most recently active first, those never talked to last.
 type Dated = { latest: { updatedAt: string } | null }
 

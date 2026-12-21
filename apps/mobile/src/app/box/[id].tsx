@@ -7,7 +7,7 @@ import { useTranslations } from 'use-intl'
 import { canManage } from '@/auth/access'
 import { useCan } from '@/auth/AuthProvider'
 import { generalHref } from '@/components/chat/conversation-pages'
-import { lineOf, minutesSince, moodStatus, type HomeCoworker } from '@/components/home/board'
+import { detailOf, minutesSince, moodStatus, coworkerStateOf, type HomeCoworker } from '@/components/home/board'
 import { CoworkerRow, HOME_GUTTER } from '@/components/home/CoworkerRow'
 import { usePaneInsets } from '@/components/layout/PaneSize'
 import { SheetHeader } from '@/components/ui/SheetHeader'
@@ -15,6 +15,7 @@ import { AppText } from '@/components/ui/AppText'
 import { CoworkerAvatar } from '@/components/ui/CoworkerAvatar'
 import { Icon } from '@/components/ui/Icon'
 import { PillButton } from '@/components/ui/PillButton'
+import { useUnseenDone } from '@/data/InboxProvider'
 import { useBoard } from '@/data/useBoard'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
@@ -31,6 +32,7 @@ export default function BoxScreen() {
     const board = useBoard()
     const createsCoworkers = useCan('coworkers.create')
     const tHome = useTranslations('mobileHome')
+    const unseen = useUnseenDone()
     const t = useTranslations('mobileHome.boxes')
     const section = board.state === 'ready' ? sectionsByBox(board.coworkers, board.boxes, tHome('untitledBox'), { keepEmpty: true }).find(entry => entry.key === id) : undefined
 
@@ -76,7 +78,7 @@ export default function BoxScreen() {
                                 {t('empty')}
                             </AppText>
                         ) : (
-                            section.members.map(coworker => <CoworkerRow key={coworker.id} coworker={{ id: coworker.id, kind: 'coworker', name: coworker.name, status: moodStatus(coworker) }} line={lineOf(coworker, tHome)} minutesAgo={minutesSince(coworker.latest?.updatedAt)} unread={coworker.pending > 0} onPress={() => open(coworker)} />)
+                            section.members.map(coworker => <CoworkerRow key={coworker.id} coworker={{ id: coworker.id, kind: 'coworker', name: coworker.name, status: moodStatus(coworker) }} state={coworkerStateOf(coworker, unseen.get(coworker.id))} count={unseen.get(coworker.id) ?? 0} line={detailOf(coworker, tHome, unseen.get(coworker.id))} minutesAgo={minutesSince(coworker.latest?.updatedAt)} onPress={() => open(coworker)} />)
                         )}
                     </View>
 

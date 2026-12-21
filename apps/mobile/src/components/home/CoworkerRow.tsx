@@ -1,13 +1,13 @@
-import type { CoworkerLine } from '@rerun/contracts'
+import type { CoworkerState } from '@rerun/contracts'
 import { useRef, type ReactNode } from 'react'
 import { Pressable, View } from 'react-native'
 import ReanimatedSwipeable, { type SwipeableMethods } from 'react-native-gesture-handler/ReanimatedSwipeable'
 import { useTranslations } from 'use-intl'
 
+import { StateChip, useStateLabel } from '@/components/home/StateChip'
 import { AppText } from '@/components/ui/AppText'
 import { CoworkerAvatar } from '@/components/ui/CoworkerAvatar'
 import { Icon } from '@/components/ui/Icon'
-import { UnreadDot } from '@/components/ui/UnreadDot'
 import * as Haptics from '@/lib/haptics'
 import { useTimeAgo } from '@/lib/time'
 import type { Coworker } from '@/types/coworker'
@@ -29,9 +29,12 @@ export type PinControl = { pinned: boolean; onToggle: () => void }
 
 type CoworkerRowProps = {
     coworker: Coworker
-    line: CoworkerLine
+    // Where it stands, said by the chip at the start of the line; `count`: its results nobody opened yet.
+    state: CoworkerState
+    count: number
+    // What it is about, after the chip: never the state again.
+    line: string
     minutesAgo: number | null
-    unread: boolean
     // The conversation open beside the list, on a wide window.
     selected?: boolean
     onPress: () => void
@@ -74,18 +77,19 @@ export function PinSwipe({ pin, children }: { pin: PinControl; children: ReactNo
     )
 }
 
-export function CoworkerRow({ coworker, line, minutesAgo, unread, selected = false, onPress, onPressIn, pin }: CoworkerRowProps) {
+export function CoworkerRow({ coworker, state, count, line, minutesAgo, selected = false, onPress, onPressIn, pin }: CoworkerRowProps) {
     const theme = useTheme()
     const timeAgo = useTimeAgo()
     const t = useTranslations('mobileHome')
-    const waiting = line.tone === 'waiting'
+    const stateLabel = useStateLabel(state, count)
     const row = (
         <Pressable
             onPress={onPress}
             onPressIn={onPressIn}
             unstable_pressDelay={80}
             accessibilityRole="button"
-            accessibilityLabel={line.text ? t('row.label', { name: coworker.name, line: line.text }) : coworker.name}
+            accessibilityLabel={line ? t('row.label', { name: coworker.name, line }) : coworker.name}
+            accessibilityValue={stateLabel ? { text: stateLabel } : undefined}
             accessibilityHint={t('row.opensConversation')}
             accessibilityActions={pin ? [{ name: 'togglePin', label: pin.pinned ? t('row.unpin') : t('row.pinToTop') }] : undefined}
             onAccessibilityAction={event => event.nativeEvent.actionName === 'togglePin' && pin?.onToggle()}
@@ -108,10 +112,10 @@ export function CoworkerRow({ coworker, line, minutesAgo, unread, selected = fal
                             )}
                         </View>
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-                            <AppText variant="callout" tone={line.tone === 'waiting' ? 'default' : line.tone} medium={waiting} numberOfLines={1} maxFontSizeMultiplier={1.4} style={[ROW_LINE, { flex: 1 }]}>
-                                {line.text}
+                            <StateChip state={state} count={count} agentId={coworker.id} />
+                            <AppText variant="callout" tone="muted" numberOfLines={1} maxFontSizeMultiplier={1.4} style={[ROW_LINE, { flex: 1 }]}>
+                                {line || '\u00a0'}
                             </AppText>
-                            {(unread || waiting) && <UnreadDot label={waiting ? t('line.waiting') : undefined} />}
                         </View>
                     </View>
                 </View>

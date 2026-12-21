@@ -34,6 +34,12 @@
         "asleepAbout": "휴면 중 · {about}",
         "you": "나: {message}"
     },
+    "state": {
+        "waiting": "내 차례",
+        "error": "오류",
+        "doneCount": "완료 <number>{count}</number>",
+        "doneLabel": "{count, plural, other {아직 열지 않은 결과 #개}}"
+    },
     "foreman": {
         "askAnything": "무엇이든 물어보세요"
     },
@@ -164,7 +170,8 @@
             "hint": "Box는 보드에서 동료를 묶습니다. 모두 같은 머신을 공유합니다.",
             "submit": "Box 만들기",
             "failed": "Box를 만들 수 없습니다"
-        }
+        },
+        "waiting": "{count, plural, other {동료 #명이 기다리고 있어요}}"
     },
     "machine": {
         "saturated": {

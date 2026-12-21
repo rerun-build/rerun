@@ -34,6 +34,12 @@
         "asleepAbout": "Đang ngủ · {about}",
         "you": "Bạn: {message}"
     },
+    "state": {
+        "waiting": "Đến lượt bạn",
+        "error": "Lỗi",
+        "doneCount": "Xong <number>{count}</number>",
+        "doneLabel": "{count, plural, other {# kết quả chưa mở}}"
+    },
     "foreman": {
         "askAnything": "Hỏi bất cứ điều gì"
     },
@@ -164,7 +170,8 @@
             "hint": "Box nhóm các coworker trên bảng. Tất cả dùng chung một máy.",
             "submit": "Tạo Box",
             "failed": "Không thể tạo Box"
-        }
+        },
+        "waiting": "{count, plural, other {# coworker đang chờ bạn}}"
     },
     "machine": {
         "saturated": {

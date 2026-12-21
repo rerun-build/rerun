@@ -34,6 +34,12 @@
         "asleepAbout": "Спит · {about}",
         "you": "Вы: {message}"
     },
+    "state": {
+        "waiting": "Ваш ход",
+        "error": "Ошибка",
+        "doneCount": "Готово <number>{count}</number>",
+        "doneLabel": "{count, plural, one {# результат ещё не открыт} few {# результата ещё не открыты} many {# результатов ещё не открыто} other {# результата ещё не открыто}}"
+    },
     "foreman": {
         "askAnything": "Спросите о чём угодно"
     },
@@ -164,7 +170,8 @@
             "hint": "Box объединяет коллег на доске. У всех них одна общая машина.",
             "submit": "Создать Box",
             "failed": "Не удалось создать Box"
-        }
+        },
+        "waiting": "{count, plural, one {# коллега ждёт вас} few {# коллеги ждут вас} many {# коллег ждут вас} other {# коллеги ждут вас}}"
     },
     "machine": {
         "saturated": {

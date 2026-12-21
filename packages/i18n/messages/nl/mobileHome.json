@@ -34,6 +34,12 @@
         "asleepAbout": "Slaapt · {about}",
         "you": "Jij: {message}"
     },
+    "state": {
+        "waiting": "Jouw beurt",
+        "error": "Fout",
+        "doneCount": "Klaar <number>{count}</number>",
+        "doneLabel": "{count, plural, one {# resultaat nog niet geopend} other {# resultaten nog niet geopend}}"
+    },
     "foreman": {
         "askAnything": "Vraag wat je wilt"
     },
@@ -164,7 +170,8 @@
             "hint": "Een Box groepeert coworkers op het board. Ze delen allemaal dezelfde machine.",
             "submit": "Box maken",
             "failed": "Kan de Box niet maken"
-        }
+        },
+        "waiting": "{count, plural, one {# coworker wacht op je} other {# coworkers wachten op je}}"
     },
     "machine": {
         "saturated": {

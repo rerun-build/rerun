@@ -34,6 +34,12 @@
         "asleepAbout": "نائم · {about}",
         "you": "أنت: {message}"
     },
+    "state": {
+        "waiting": "دورك",
+        "error": "خطأ",
+        "doneCount": "انتهى <number>{count}</number>",
+        "doneLabel": "{count, plural, zero {لا نتائج لم تُفتح بعد} one {نتيجة واحدة لم تُفتح بعد} two {نتيجتان لم تُفتحا بعد} few {# نتائج لم تُفتح بعد} many {# نتيجة لم تُفتح بعد} other {# نتيجة لم تُفتح بعد}}"
+    },
     "foreman": {
         "askAnything": "اسأل عن أي شيء"
     },
@@ -164,7 +170,8 @@
             "hint": "يجمع الـ Box الزملاء على اللوحة. وجميعهم يتشاركون الجهاز نفسه.",
             "submit": "إنشاء Box",
             "failed": "تعذّر إنشاء الـ Box"
-        }
+        },
+        "waiting": "{count, plural, zero {لا زملاء بانتظارك} one {زميل واحد بانتظارك} two {زميلان بانتظارك} few {# زملاء بانتظارك} many {# زميلًا بانتظارك} other {# زميل بانتظارك}}"
     },
     "machine": {
         "saturated": {

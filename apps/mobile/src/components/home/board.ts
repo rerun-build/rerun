@@ -1,4 +1,4 @@
-import { byRecency, coworkerLine, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, sectionsByBox, type AgentConversationsOverview, type AgentStatus, type BoardAgent, type Box, type CoworkerLine, type CoworkerSection } from '@rerun/contracts'
+import { byRecency, coworkerDetail, coworkerState, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, sectionsByBox, type AgentConversationsOverview, type AgentStatus, type BoardAgent, type Box, type CoworkerSection, type CoworkerState } from '@rerun/contracts'
 
 import type { GroupMode } from '@/components/home/useGroupMode'
 import { translatorFor } from '@/i18n/translator'
@@ -48,9 +48,13 @@ export const moodStatus = (coworker: HomeCoworker): AgentStatus => (coworker.pau
 
 export const waitsForYou = (coworker: Pick<HomeCoworker, 'status' | 'paused'>): boolean => coworker.status === 'waiting_human' && !coworker.paused
 
-// The one line under a coworker's name, with the rules the web's list shares.
-export function lineOf(coworker: HomeCoworker, t: HomeTranslator = translatorFor('mobileHome')): CoworkerLine {
-    return coworkerLine(coworker, t)
+// Where it stands, for the chip at the start of its row, as in the web's list: `unseen`, its finished
+// conversations not opened yet, make it Done.
+export const coworkerStateOf = (coworker: HomeCoworker, unseen = 0): CoworkerState => coworkerState(coworker.status, coworker.paused, unseen > 0)
+
+// The line after the chip, with the rules the web's list shares: it never says the state again.
+export function detailOf(coworker: HomeCoworker, t: HomeTranslator = translatorFor('mobileHome'), unseen = 0): string {
+    return coworkerDetail(coworker, coworkerStateOf(coworker, unseen), t)
 }
 
 export function minutesSince(iso: string | null | undefined, now = Date.now()): number | null {
@@ -69,14 +73,17 @@ export function suggestedGroup(boxes: readonly { id: string }[]): GroupMode {
     return boxes.length > 1 ? 'box' : 'recent'
 }
 
-export type HomeBoxSection = CoworkerSection<HomeCoworker, Box> & { held: number }
+export type HomeBoxSection = CoworkerSection<HomeCoworker, Box> & { held: number; waiting: number }
 
 // The Home's Boxes, listing the coworkers left once the pinned ones are drawn above, while `held` counts
-// every coworker of the Box. A Box listed without a row is one with no coworker at all: one whose
-// coworkers are all pinned is left out.
+// every coworker of the Box and `waiting` those of them waiting for you. A Box listed without a row is
+// one with no coworker at all: one whose coworkers are all pinned is left out.
 export function homeBoxSections(coworkers: readonly HomeCoworker[], unpinned: readonly HomeCoworker[], boxes: readonly Box[], unnamedLabel: string): HomeBoxSection[] {
     return sectionsByBox(unpinned, boxes, unnamedLabel, { keepEmpty: true })
-        .map(section => ({ ...section, held: coworkers.filter(coworker => coworker.spaceId === section.box.id).length }))
+        .map(section => {
+            const inBox = coworkers.filter(coworker => coworker.spaceId === section.box.id)
+            return { ...section, held: inBox.length, waiting: inBox.filter(waitsForYou).length }
+        })
         .filter(section => section.members.length > 0 || section.held === 0)
 }
 

@@ -34,6 +34,12 @@
         "asleepAbout": "休眠中 · {about}",
         "you": "您：{message}"
     },
+    "state": {
+        "waiting": "輪到您了",
+        "error": "錯誤",
+        "doneCount": "已完成 <number>{count}</number>",
+        "doneLabel": "{count, plural, other {# 個結果尚未開啟}}"
+    },
     "foreman": {
         "askAnything": "問什麼都可以"
     },
@@ -164,7 +170,8 @@
             "hint": "Box 用來在看板上將同事分組。他們共用同一台機器。",
             "submit": "建立 Box",
             "failed": "無法建立 Box"
-        }
+        },
+        "waiting": "{count, plural, other {# 位同事在等你}}"
     },
     "machine": {
         "saturated": {

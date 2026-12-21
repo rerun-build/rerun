@@ -22,6 +22,14 @@ const SECTIONS: { key: InboxSectionKey; statuses: readonly RowStatus[] }[] = [
     { key: 'done', statuses: ['done'] },
 ]
 
+// The finished conversations each coworker left unopened, the « Done N » of its row: one per conversation,
+// as the web's list counts its unseen runs.
+export function unseenDoneByAgent(items: readonly InboxRowItem[]): ReadonlyMap<string, number> {
+    const counts = new Map<string, number>()
+    for (const item of items) if (item.status === 'done') counts.set(item.agentId, (counts.get(item.agentId) ?? 0) + item.sessionIds.length)
+    return counts
+}
+
 export function inboxSections(items: InboxRowItem[]): InboxSection[] {
     return SECTIONS.map(section => ({ key: section.key, items: items.filter(item => section.statuses.includes(item.status)) })).filter(section => section.items.length > 0)
 }

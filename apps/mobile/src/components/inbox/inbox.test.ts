@@ -1,10 +1,18 @@
 import type { InboxItem } from '@rerun/contracts'
 
-import { badgeLabel, inboxCount, inboxSections, mentionRowOf, splitInbox } from '@/components/inbox/inbox'
+import { badgeLabel, inboxCount, inboxSections, mentionRowOf, splitInbox, unseenDoneByAgent } from '@/components/inbox/inbox'
 
 const item = (patch: Partial<InboxItem>): InboxItem => ({ id: 'i1', sessionId: 's1', sessionIds: ['s1'], agentId: 'a1', agentName: 'Scout', status: 'awaiting_question', title: 'Leads', message: null, updatedAt: '2026-10-22T10:00:00Z', count: 1, ...patch })
 
 describe('inbox', () => {
+    it('counts each coworker\'s finished conversations not opened yet, a question left out', () => {
+        const counts = unseenDoneByAgent([item({ id: 'd1', status: 'done', sessionIds: ['s1', 's2'] }), item({ id: 'd2', status: 'done', agentId: 'a2' }), item({ id: 'ask' })])
+        expect([...counts]).toEqual([
+            ['a1', 2],
+            ['a2', 1],
+        ])
+    })
+
     it('sorts the rows into the web sections, in its order, and leaves out an empty one', () => {
         const sections = inboxSections([item({ id: 'done', status: 'done' }), item({ id: 'ask' }), item({ id: 'broke', status: 'error' }), item({ id: 'wait', status: 'waiting_human' })])
         expect(sections.map(section => [section.key, section.items.map(row => row.id)])).toEqual([

@@ -34,6 +34,12 @@
         "asleepAbout": "Uykuda · {about}",
         "you": "Siz: {message}"
     },
+    "state": {
+        "waiting": "Sıra sizde",
+        "error": "Hata",
+        "doneCount": "Bitti <number>{count}</number>",
+        "doneLabel": "{count, plural, other {Henüz açılmamış # sonuç}}"
+    },
     "foreman": {
         "askAnything": "İstediğinizi sorun"
     },
@@ -164,7 +170,8 @@
             "hint": "Bir Box, panodaki coworker'ları gruplar. Hepsi aynı makineyi paylaşır.",
             "submit": "Box oluştur",
             "failed": "Box oluşturulamadı"
-        }
+        },
+        "waiting": "{count, plural, one {# coworker sizi bekliyor} other {# coworker sizi bekliyor}}"
     },
     "machine": {
         "saturated": {

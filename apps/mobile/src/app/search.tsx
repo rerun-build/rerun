@@ -12,13 +12,14 @@ import { setPendingAsk } from '@/chat/pending-ask'
 import { AgentBuddy } from '@/components/buddy/AgentBuddy'
 import { generalHref, LAST_CONVERSATION } from '@/components/chat/conversation-pages'
 import { ForemanOrb } from '@/components/orb/ForemanOrb'
-import { lineOf, minutesSince, moodStatus, toHomeCoworkers, type HomeCoworker } from '@/components/home/board'
+import { detailOf, minutesSince, moodStatus, coworkerStateOf, toHomeCoworkers, type HomeCoworker } from '@/components/home/board'
 import { CoworkerRow } from '@/components/home/CoworkerRow'
 import { SectionHeader } from '@/components/home/SectionHeader'
 import { usePaneInsets } from '@/components/layout/PaneSize'
 import { AppText } from '@/components/ui/AppText'
 import { GlassButton } from '@/components/ui/GlassButton'
 import { SearchField } from '@/components/ui/SearchField'
+import { useUnseenDone } from '@/data/InboxProvider'
 import { cachedBoard } from '@/data/local-cache'
 import { useTimeAgo } from '@/lib/time'
 import { spacing } from '@/theme/tokens'
@@ -109,6 +110,7 @@ export default function Search() {
     const topBar = usePaneInsets({ clearWindowControls: true })
     const team = useTeam()
     const t = useTranslations('mobileHome')
+    const unseen = useUnseenDone()
     const foremanName = useForemanName()
     const chiefOfStaff = useChiefOfStaff()
     const [query, setQuery] = useState('')
@@ -154,7 +156,7 @@ export default function Search() {
                     <>
                         <SectionHeader label={t('search.coworkers')} count={foundCoworkers.length} collapsed={collapsed.includes('coworkers')} onToggle={() => toggle('coworkers')} />
                         {!collapsed.includes('coworkers') && foundCoworkers.map(coworker => (
-                            <CoworkerRow key={coworker.id} coworker={{ id: coworker.id, kind: 'coworker', name: coworker.name, status: moodStatus(coworker) }} line={lineOf(coworker, t)} minutesAgo={minutesSince(coworker.latest?.updatedAt)} unread={coworker.pending > 0} onPress={() => openCoworker(coworker)} />
+                            <CoworkerRow key={coworker.id} coworker={{ id: coworker.id, kind: 'coworker', name: coworker.name, status: moodStatus(coworker) }} state={coworkerStateOf(coworker, unseen.get(coworker.id))} count={unseen.get(coworker.id) ?? 0} line={detailOf(coworker, t, unseen.get(coworker.id))} minutesAgo={minutesSince(coworker.latest?.updatedAt)} onPress={() => openCoworker(coworker)} />
                         ))}
                     </>
                 )}

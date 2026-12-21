@@ -12,7 +12,7 @@ import { BuddyClock } from '@/components/buddy/motion'
 import { readCoworkerPage } from '@/chat/endpoints'
 import { HomeBoxes, useFoldedBoxes } from '@/components/boxes/HomeBoxes'
 import { preloadGenerals } from '@/chat/preload'
-import { foremanOnBoard, homeBoxSections, lineOf, minutesSince, moodStatus, recentCoworkers, suggestedGroup, type HomeCoworker } from '@/components/home/board'
+import { detailOf, foremanOnBoard, homeBoxSections, minutesSince, moodStatus, recentCoworkers, coworkerStateOf, suggestedGroup, type HomeCoworker } from '@/components/home/board'
 import { SkeletonFade, useBootFill } from '@/components/home/BootFill'
 import { generalHref, LAST_CONVERSATION } from '@/components/chat/conversation-pages'
 import { CoworkerRow, HOME_GUTTER } from '@/components/home/CoworkerRow'
@@ -36,7 +36,7 @@ import { EdgeFade } from '@/components/ui/EdgeFade'
 import { GLASS_BUTTON_SIZE } from '@/components/ui/GlassButton'
 import { PillButton } from '@/components/ui/PillButton'
 import { loadTranscriptPage } from '@/data/local-cache'
-import { useInbox } from '@/data/InboxProvider'
+import { useInbox, useUnseenDone } from '@/data/InboxProvider'
 import { useBoard } from '@/data/useBoard'
 import { startTiming } from '@/perf/timing'
 import { layoutTransition as layout } from '@/theme/motion'
@@ -60,6 +60,7 @@ export function HomeScreen({ sidebar = false }: { sidebar?: boolean }) {
     const { session, me } = useAuth()
     const board = useBoard()
     const inbox = useInbox()
+    const unseen = useUnseenDone()
     const [group] = useGroupMode(board.state === 'ready' ? suggestedGroup(board.boxes) : undefined)
     const [folded, toggleFolded] = useFoldedBoxes()
     const fill = useBootFill(board.state === 'ready')
@@ -126,7 +127,7 @@ export function HomeScreen({ sidebar = false }: { sidebar?: boolean }) {
     const togglePin = (coworker: HomeCoworker) => (pins.pinned.includes(coworker.id) ? pins.unpin(coworker.id) : pins.pin(coworker.id))
 
     // The machine is away: every coworker sleeps, and its line says why.
-    const coworkerRow = (coworker: HomeCoworker) => <CoworkerRow coworker={{ id: coworker.id, kind: 'coworker', name: coworker.name, status: machineAway ? 'offline' : moodStatus(coworker) }} line={machineAway ? { text: t(`machineState.tile.${machineAway}`), tone: 'muted' } : lineOf(coworker, t)} minutesAgo={minutesSince(coworker.latest?.updatedAt)} unread={coworker.pending > 0} selected={openAgentId === coworker.id} onPress={() => open(coworker)} onPressIn={() => warmUp(coworker)} pin={{ pinned: pins.pinned.includes(coworker.id), onToggle: () => togglePin(coworker) }} />
+    const coworkerRow = (coworker: HomeCoworker) => <CoworkerRow coworker={{ id: coworker.id, kind: 'coworker', name: coworker.name, status: machineAway ? 'offline' : moodStatus(coworker) }} state={machineAway ? 'asleep' : coworkerStateOf(coworker, unseen.get(coworker.id))} count={unseen.get(coworker.id) ?? 0} line={machineAway ? t(`machineState.tile.${machineAway}`) : detailOf(coworker, t, unseen.get(coworker.id))} minutesAgo={minutesSince(coworker.latest?.updatedAt)} selected={openAgentId === coworker.id} onPress={() => open(coworker)} onPressIn={() => warmUp(coworker)} pin={{ pinned: pins.pinned.includes(coworker.id), onToggle: () => togglePin(coworker) }} />
 
     const headerHeight = insets.top + spacing.sm + GLASS_BUTTON_SIZE
 

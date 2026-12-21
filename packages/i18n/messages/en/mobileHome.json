@@ -34,6 +34,12 @@
         "asleepAbout": "Asleep · {about}",
         "you": "You: {message}"
     },
+    "state": {
+        "waiting": "Your turn",
+        "error": "Error",
+        "doneCount": "Done <number>{count}</number>",
+        "doneLabel": "{count, plural, one {# result not opened yet} other {# results not opened yet}}"
+    },
     "foreman": {
         "askAnything": "Ask anything"
     },
@@ -164,7 +170,8 @@
             "hint": "A Box groups coworkers on the board. They all share the same machine.",
             "submit": "Create Box",
             "failed": "Couldn't create the Box"
-        }
+        },
+        "waiting": "{count, plural, one {# coworker waits for you} other {# coworkers wait for you}}"
     },
     "_context": {
         "title": "Large title of the Home: the list of the workspace's coworkers. The native launch screen draws the same word.",

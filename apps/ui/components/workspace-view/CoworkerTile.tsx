@@ -1,7 +1,7 @@
 'use client'
 
 import { formatNumber, shortRelativeTime } from '@rerun/i18n/format'
-import { coworkerLine, type MachineTransition } from '@rerun/contracts'
+import { coworkerDetail, coworkerLine, coworkerNeedsYou, coworkerState, type CoworkerState, type MachineTransition } from '@rerun/contracts'
 import { CoworkerFace, useCoworkerPortraits } from '@rerun/ui/inbox'
 import type { BuddyMood } from '@rerun/ui/iso-grid'
 import { MOTION, TRANSITION } from '@rerun/ui/motion'
@@ -40,23 +40,8 @@ type CoworkerTileProps = {
     machine?: MachineTransition | null
 }
 
-type TileState = 'working' | 'waiting' | 'error' | 'done' | 'asleep' | 'paused' | 'rest'
-
-function tileState(status: IsoAgent['status'], paused: boolean, unseen: boolean): TileState {
-    if (status === 'waiting_human' && !paused) return 'waiting'
-    if (status === 'error' && !paused) return 'error'
-    if (status === 'working' && !paused) return 'working'
-    if (unseen) return 'done'
-    if (paused) return 'paused'
-    return status === 'offline' ? 'asleep' : 'rest'
-}
-
 // In a white label workspace the ring of a coworker's picture says what it is doing, as its card does.
-const RING_OF: Partial<Record<TileState, BuddyMood>> = { working: 'working', waiting: 'waiting', error: 'error', asleep: 'asleep', paused: 'asleep' }
-
-function needsYou(state: TileState): boolean {
-    return state === 'waiting' || state === 'done' || state === 'error'
-}
+const RING_OF: Partial<Record<CoworkerState, BuddyMood>> = { working: 'working', waiting: 'waiting', error: 'error', asleep: 'asleep', paused: 'asleep' }
 
 const ARRIVAL_MS = 1600
 
@@ -83,24 +68,23 @@ export function CoworkerTile({ agent, preview, viewerId, selected, unseen, unsee
     const tMachine = useTranslations('layout.machineState.tile')
     const locale = useLocale()
     const paused = !!agent.disabledAt
-    const state = machine ? 'asleep' : tileState(agent.status, paused, unseenCount > 0)
+    const state = machine ? 'asleep' : coworkerState(agent.status, paused, unseenCount > 0)
     const lastMessage = preview?.lastMessage ? { text: preview.lastMessage.text, mine: preview.lastMessage.from === 'user' && preview.lastMessage.authorId === viewerId } : null
-    const latest = preview ? { ...preview, lastMessage } : null
-    const atRest = coworkerLine({ status: 'idle', paused: false, description: agent.description, latest }, t)
-    const stated = coworkerLine({ status: agent.status, paused, description: agent.description, latest }, t)
-    const detail = preview?.title?.trim() || atRest.text
+    const subject = { status: agent.status, paused, description: agent.description, latest: preview ? { ...preview, lastMessage } : null }
+    // The conversation it is in, whatever it is doing: what its glance reads.
+    const detail = coworkerDetail(subject, 'working', t)
     const large = size === 'large'
 
     // The state is said once, in the chip; the line is always the muted detail.
-    const lineText = machine ? tMachine(machine) : state === 'rest' || state === 'done' ? atRest.text : state === 'paused' || state === 'asleep' ? stated.text : detail
-    const bold = needsYou(state)
+    const lineText = machine ? tMachine(machine) : coworkerDetail(subject, state, t)
+    const bold = coworkerNeedsYou(state)
     const whiteLabel = useCoworkerPortraits() !== null
     const avatarSize = large ? 48 : 36
     // Framed on its block, the face fills its square: a little smaller than the slot, it keeps the iso buddy's weight.
     const faceSize = large ? 44 : 34
     const [menuOpen, setMenuOpen] = useState(false)
     const arrived = useArrival(state === 'waiting')
-    const glance = useCoworkerGlance({ id: agent.id, name: agent.name, avatar }, { state: glanceActivityState(agent, !!machine), text: state === 'working' ? detail || stated.text : detail, at: preview?.updatedAt ?? null })
+    const glance = useCoworkerGlance({ id: agent.id, name: agent.name, avatar }, { state: glanceActivityState(agent, !!machine), text: state === 'working' ? detail || coworkerLine(subject, t).text : detail, at: preview?.updatedAt ?? null })
 
     const tile = (
         <TileMenu agent={agent} actions={actions} onOpenChange={setMenuOpen}>
@@ -140,7 +124,7 @@ const MAX_COUNT = 99
 
 // Where it stands, at the start of its line, popping in as that state begins. Asleep, paused or at rest
 // it says nothing: the line is enough.
-function StateChip({ state, count, locale, large }: { state: TileState; count: number; locale: string; large: boolean }) {
+function StateChip({ state, count, locale, large }: { state: CoworkerState; count: number; locale: string; large: boolean }) {
     const t = useTranslations('workspaceView')
     const chip = chipOf(state, count, locale, t)
     return (
@@ -154,7 +138,7 @@ function StateChip({ state, count, locale, large }: { state: TileState; count: n
     )
 }
 
-function chipOf(state: TileState, count: number, locale: string, t: ReturnType<typeof useTranslations<'workspaceView'>>): { className: string; content: ReactNode } | null {
+function chipOf(state: CoworkerState, count: number, locale: string, t: ReturnType<typeof useTranslations<'workspaceView'>>): { className: string; content: ReactNode } | null {
     if (state === 'waiting') return { className: 'bg-attention/12 text-attention', content: t('state.waiting') }
     if (state === 'error') return { className: 'bg-destructive/10 text-destructive', content: t('state.error') }
     if (state === 'working')
