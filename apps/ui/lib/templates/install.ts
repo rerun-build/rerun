@@ -1,3 +1,4 @@
+import type { TemplateInstallOutcome } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Actor } from '@/app/api/_auth/access'
 import type { Database } from '@/app/api/database.types'
@@ -16,11 +17,6 @@ import type { GridPosition } from '@/lib/board/types'
 function isMissingImportRoute(err: unknown): boolean {
     return err instanceof Error && /\/agents\/import failed: 404/.test(err.message)
 }
-
-// `inactive` counts the agents that landed switched off because the plan had no slot left for
-// them. They are installed and complete, they just will not run until a slot frees up.
-// `alreadyInstalled`: the workspace had this template's coworkers already, and `agentIds` are those.
-export type TemplateInstallOutcome = { imported: number; inactive: number; agentIds: string[]; failed: { name: string; error: string }[]; warnings: string[]; alreadyInstalled: boolean }
 
 // The anchors come from the client, so they are treated as a preference rather than a fact: one
 // that does not fit inside the target space is dropped, and that agent falls back to the free cell

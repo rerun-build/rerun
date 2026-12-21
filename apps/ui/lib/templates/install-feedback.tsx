@@ -1,3 +1,4 @@
+import { installProblems } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 import type { DuplicateAgentResult } from '@/app/api/_actions/agent.actions'
@@ -26,8 +27,7 @@ const translated = (text: (t: InstallFeedbackCopy) => string) => <InReadersLangu
 // What the user still has to do once a template landed: the connectors arrive disconnected. An agent
 // placed but switched off looks installed and yet will do nothing, so it is said first.
 export function installDescription(result: Installed, t: InstallFeedbackCopy): string {
-    const problems = [...result.failed.map(failure => t('notImported', { name: failure.name })), ...result.warnings]
-    if (result.inactive > 0) problems.unshift(t('inactiveCount', { count: result.inactive }))
+    const problems = installProblems(result, t)
     return problems.length > 0 ? problems.join(' ') : t('openOne')
 }
 

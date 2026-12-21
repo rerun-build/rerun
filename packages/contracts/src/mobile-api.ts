@@ -67,6 +67,7 @@ import { desktopSocketRequestSchema, desktopSocketSchema, takeoverRequestSchema,
 import { coworkerStickerSchema, stickerIconSchema } from './coworker-look.js'
 import { savedCoworkerLookSchema, stickerIconPageQuerySchema, stickerIconPageSchema, stickerPictureSchema } from './sticker-catalog.js'
 import { coworkerFilesSchema } from './file.js'
+import { libraryTemplateSummarySchema, templateInstallOutcomeSchema, templateInstallRequestSchema } from './template-library.js'
 import { coworkerTableQuerySchema, coworkerTableSchema, engineDbRowsSchema } from './engine-data.js'
 import {
     foremanEngineConversationSchema,
@@ -279,6 +280,10 @@ export const mobileApi = {
     getRewind: hubEndpoint({ method: 'GET', path: '/api/v1/rewind', response: rewindViewSchema }),
     getRewindCard: hubEndpoint({ method: 'GET', path: '/api/v1/rewind/card', query: rewindCardQuerySchema, response: 'bytes', errors: { 404: hubErrorSchema } }),
     shareRewind: hubEndpoint({ method: 'POST', path: '/api/v1/rewind/share', response: rewindSharedSchema, errors: { 404: hubErrorSchema } }),
+    // The template library, and installing one in a Box. 422: no plan, a managed workspace paused, or a
+    // template that is no longer offered; 403: the Box does not let the caller create coworkers.
+    listTemplates: hubEndpoint({ method: 'GET', path: '/api/v1/templates', response: z.array(libraryTemplateSummarySchema) }),
+    installTemplate: hubEndpoint({ method: 'POST', path: '/api/v1/templates/{slug}/install', body: templateInstallRequestSchema, response: templateInstallOutcomeSchema, errors: { 403: hubErrorSchema, 422: hubErrorSchema } }),
     unshareRewind: hubEndpoint({ method: 'DELETE', path: '/api/v1/rewind/share', response: 'none' }),
     // The reminder of the Home when the machine was saturated long enough in the last 24 hours.
     getMachineSaturation: hubEndpoint({ method: 'GET', path: '/api/v1/machine/saturation', response: machineSaturationViewSchema }),
