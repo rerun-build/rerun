@@ -38,7 +38,7 @@ Every workspace runs on one machine, shared by all its coworkers: their files, t
 
 On top of any size, **extra storage** adds 50 GB for \$10 a month (\$120 a year), up to 10 packs.
 
-Open **Billing**, then **Change size** on the **Machine** tile, to pick a size and the storage. The tile shows the size you run on and how full it is: its disk, and the memory and CPU it used over the last minute. A meter turns orange from 80% and red from 90%. While the machine is stopped, memory and CPU show only what the size gives. Only an admin can change it.
+Open **Settings**, then **Billing**, then **Change size** on the **Machine** tile, to pick a size and the storage. The tile shows the size you run on and how full it is: its disk, and the memory and CPU it used over the last minute. A meter turns orange from 80% and red from 90%. While the machine is stopped, memory and CPU show only what the size gives. Only an admin can change it.
 
 - **A larger size or more storage** is billed today for what is left of the current period. The machine grows within a few minutes: the disk in place, the memory with one restart of under a minute, as soon as no coworker is running. Files, coworkers and chats stay as they are.
 - **A smaller size or less storage** costs nothing today and lands at the next renewal: the workspace keeps what it paid for until then, then moves to a fresh machine of the new size, a few minutes offline. Picking the size you still have before the renewal keeps it, at no charge.
@@ -63,6 +63,7 @@ A slot follows the billing of your plan, and carries no yearly discount. Open th
 
 - **During your trial**, one slot per app costs \$0. Once Pro starts, its price comes on top of the plan: a LinkedIn Pro slot on monthly billing makes \$38/mo (\$29 for Pro, \$9 for the slot). Adding a second slot of the same app ends the trial, like [any change during the trial](#managing-the-subscription).
 - **On Pro**, the first slot of an app is free for 5 days, then billed at the price of the app.
+- **On a lifetime plan**, slots are billed monthly. The first slot a workspace ever adds opens a Stripe page that asks for a card and is free for 5 days, one slot per app; the slots after it are billed at the price of the app. A restricted lifetime plan has no paid apps.
 - **Adding a slot** bills today for what is left of the current period.
 - **Removing a slot** works once no account fills it: disconnect the account first. The slot stays on your plan until the next renewal.
 - **An account without a paid slot** is paused (when a free slot ends unpaid, or a slot is removed under it). **Resume** on its row adds a slot and brings it back. After 7 days without one, it is disconnected.
@@ -73,7 +74,7 @@ In a workspace run by an agency, WhatsApp Pro, LinkedIn Pro and Slack Pro slots 
 
 ## Rerun credits
 
-One dollar is 100 credits. Credits only pay for the Rerun models (Fast, Balanced and Smart) and the paid data your coworkers look up. When a coworker runs on your own API key, on your Azure resource, or on your Claude, ChatGPT, Grok, Google AI, Kimi Code or Microsoft 365 Copilot subscription, the model costs you nothing on the Rerun side.
+One dollar is 100 credits. Credits only pay for the Rerun models (Fast, Balanced and Smart) and the paid data your coworkers look up. A model call takes off what the model provider charged, plus a small cut that covers our service fees: reselling credits is not our business, the cut only keeps it from running at a loss. When a coworker runs on your own API key, on your Azure resource, or on your Claude, ChatGPT, Grok, Google AI, Kimi Code or Microsoft 365 Copilot subscription, the model costs you nothing on the Rerun side.
 
 Pro includes 500 credits every month, yearly billing included. They reset each month: what is left does not carry over.
 

@@ -77,7 +77,7 @@ Click the model pill in the message box to change the model. The picker lists:
 - **Workspace default**, with the model it stands for. A check on the left marks it when the coworker follows it.
 - **Pinned**, the models you pinned, whatever their provider. See [Pin your models to the top](#pin-your-models-to-the-top).
 - One group per AI connection of the workspace, under its name, with what is left of its credit or of its plan beside it. A brain at the end of each row rates the model's intelligence: the more of its four lines are lit, from the bottom up, the more capable the model. Hover it for the level (**Light**, **Balanced**, **Smart** or **Smartest**, out of 6).
-- **Add a provider**, to connect a **Subscription** (**Claude Pro or Max**, **ChatGPT Plus or Pro**, **SuperGrok**, **Google AI Pro or Ultra**, **Kimi Code**, **Microsoft 365 Copilot**) or an **API key** (Anthropic, OpenAI, Google, OpenRouter, **Microsoft Azure**, or a **Custom endpoint** for your own model), and **Manage connections**.
+- **Add a provider**, to connect a **Subscription** (**Claude Pro or Max**, **ChatGPT Plus or Pro**, **SuperGrok**, **Google AI Pro or Ultra**, **Kimi Code**, **Microsoft 365 Copilot**, **OpenCode**) or an **API key** (Anthropic, OpenAI, Google, OpenRouter, **Microsoft Azure**, or a **Custom endpoint** for your own model), and **Manage connections**.
 
 When you create a coworker, the **Model** row under its Box is the one it runs by default, its first message included. Leave it on the workspace default and the coworker follows the workspace's default model. The list is the same as in the chat, and you can still change the model afterwards.
 
@@ -195,8 +195,8 @@ Open the workspace menu and click **AI providers**. Only an admin can change it.
 | Section | What it holds |
 | --- | --- |
 | **Routing** | **Default model**: what every coworker with no model of its own runs on, click **Change** to pick another one. **Routes**: the kinds of task [Smart routing](#smart-routing) sends to another model. **Backups**: where a coworker carries on when a subscription hits its usage limit or its model fails, in order; click **Add backup**, then move or remove each one. **Last resort**: the **Rerun credit as last resort** switch |
-| **Subscriptions** | A Claude, ChatGPT, Grok, Google AI, Kimi or Microsoft 365 Copilot plan you already pay for. Your plans, then one tile per provider under **Add subscription**: click one and sign in once |
-| **API keys** | Your own Anthropic, OpenAI, Google or OpenRouter key, or a custom endpoint. Your keys, then one tile per provider under **Add API key** |
+| **Subscriptions** | A Claude, ChatGPT, Grok, Google AI, Kimi, Microsoft 365 Copilot or OpenCode plan you already pay for. Your plans, then one tile per provider under **Add subscription**: click one and sign in once, or paste your key for [OpenCode](/self-host/models#opencode) |
+| **API keys** | Your own Anthropic, OpenAI, Google or OpenRouter key, your company's [Microsoft Azure](/self-host/models#your-companys-azure-budget) resource, or a custom endpoint. Your keys, then one tile per provider under **Add API key** |
 
 <Note>
   Kimi's guidelines reserve a Kimi Code subscription for interactive use. Rerun runs it one turn at a time per connection, through Kimi's own command-line tool, but a coworker's routines and triggers are automation, and the risk is on your own Kimi account. See [Kimi](/self-host/models#kimi).
@@ -267,7 +267,7 @@ A coworker can have backups of its own instead of the workspace's: your develope
 - Removing a connection takes it out of every chain, and a chain it leaves empty follows the workspace again. A coworker copied into another workspace or imported starts on the workspace chain.
 - The mobile app shows its backups under **Model**, without changing them. It also offers **Smart routing** at the top of the model sheet, and shows the line of the route in the chat; the routes themselves are set on the web.
 
-On a ChatGPT plan, a coworker also generates and edits images with the image tool built into Codex. On a self-hosted install, the models and providers are set up as described in [AI models](/self-host/models).
+On a ChatGPT plan, a coworker also generates and edits images with the image tool built into Codex. On Rerun Cloud, a coworker on any model makes images and videos through [Leads, data & media](#paid-data), paid in Rerun credits. On a self-hosted install, the models and providers are set up as described in [AI models](/self-host/models).
 
 ## Capabilities
 

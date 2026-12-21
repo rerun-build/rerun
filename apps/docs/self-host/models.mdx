@@ -87,12 +87,12 @@ The engine is the one that calls the server, so the address has to work from the
 A server behind a gate that wants more than a key, such as Cloudflare Access, takes headers of your own: click **Add headers** under the key and add each one by name and value (`CF-Access-Client-Id` and `CF-Access-Client-Secret` for a Cloudflare service token, see [Behind Cloudflare Access](/agents/configure#behind-cloudflare-access)). Up to 20 headers, stored as secrets: `Authorization` stays the key's, and `Host`, `Content-Type`, `Content-Length`, `Connection`, `Transfer-Encoding`, `Keep-Alive`, `Upgrade` and `Expect` are refused. A value takes plain characters only: a pasted curly quote or a line break is refused.
 
 <Warning>
-  Ollama keeps a 4k-token context by default, and a coworker's instructions and tools alone take about 28k. Start Ollama with `OLLAMA_CONTEXT_LENGTH=32768` (or more) or the model reads a cut prompt without saying so. On Linux, also set `OLLAMA_HOST=0.0.0.0` so the engine's container can reach it.
+  Ollama keeps a 4k-token context by default, and a coworker's instructions and tools alone take about 21k. Start Ollama with `OLLAMA_CONTEXT_LENGTH=32768` (or more) or the model reads a cut prompt without saying so. On Linux, also set `OLLAMA_HOST=0.0.0.0` so the engine's container can reach it.
 </Warning>
 
 In the connection, under **Endpoint**:
 
-- **Context window** is used for models the server does not size itself (Ollama never does). Rerun compacts a conversation before it fills the window, also in the middle of a long run, 128k when nothing is set.
+- **Context window** is used for models the server does not size itself (Ollama never does). Rerun compacts a conversation once it reaches 75% of the window (150k at most), also in the middle of a long run. The window is 128k when nothing is set, so compaction starts at 96k.
 - **Models see images** stays off by default. Turn it on for a vision model: screenshots and the computer tools need it.
 - **Headers** lists the headers sent with every request, by name only. Type a new value to replace one, add one, or remove it with the bin.
 - **Use the Responses API** stays off by default, and Rerun speaks the OpenAI chat format. When the server refuses a model over chat and points at `/responses` (on Azure AI Foundry, the GPT reasoning models answer `Function tools with reasoning_effort are not supported … use /v1/responses`), Rerun sends the call again over the Responses API and keeps that model on it once it has answered there, while the other models of the connection stay on chat. A server that does not serve `/responses` leaves you the refusal of chat, and the model stays on chat. Turn the switch on to send every model of the connection over the Responses API.
@@ -104,7 +104,7 @@ Small models are uneven at calling tools, which every coworker does all the time
 
 On Rerun Cloud, the address has to be a public one: a cloud machine cannot reach your computer. Expose a local server through a tunnel to use it there, as in [Your own Ollama](/agents/configure#your-own-ollama).
 
-## Your Claude, ChatGPT, Grok, Google AI, Kimi or Microsoft 365 Copilot plan
+## Your Claude, ChatGPT, Grok, Google AI, Kimi, Microsoft 365 Copilot or OpenCode plan
 
 In the same **AI providers** dialog, under **Subscriptions**, connect a plan you already pay for:
 
@@ -114,10 +114,11 @@ In the same **AI providers** dialog, under **Subscriptions**, connect a plan you
 - **Gemini**, with a Google AI Pro or Ultra plan
 - **Kimi**, with a Kimi Code plan (Plus or above)
 - **Microsoft 365 Copilot**, with a Copilot Business or Enterprise licence
+- **OpenCode**, with an OpenCode Go subscription, by pasting its key (see [OpenCode](#opencode))
 
 Sign in once and your coworkers run on the plan. The engine image ships the official Claude Code and Codex command-line tools that make this work, so there is nothing to install on the server.
 
-A coworker on a ChatGPT plan also generates and edits images, with the image tool built into Codex: the picture shows up in its chat and in its files, and counts against the plan's image allowance. Coworkers on Claude or on an API key have no image tool.
+A coworker on a ChatGPT plan also generates and edits images, with the image tool built into Codex: the picture shows up in its chat and in its files, and counts against the plan's image allowance. On a self-hosted server, coworkers on any other plan or on an API key have no image tool. On Rerun Cloud, every coworker, whatever its model, makes images and videos through [Leads, data & media](/agents/configure#paid-data), paid in Rerun credits.
 
 ### Claude
 
@@ -130,7 +131,7 @@ A new Claude connection runs Sonnet 5.5 until you pick another model. Opus 5.5 i
 Click **SuperGrok**, then **Get code**: xAI's page opens with the code filled in. Approve it with your xAI account, and Rerun stores the connection on its own. There is no key to paste, and Rerun refuses one: a Grok plan only arrives through this sign-in. The app does the same from **Add subscription**.
 
 - The connection offers Grok 4.6, Grok 4.7, Grok 4.7 Fast and Grok 4.5, Grok 4.6 first. Rerun reads which ones your account is served when it connects, then once a day: a model the plan leaves out shows **Not in your Grok plan**. Grok 4.7 Fast spends the week's allowance twice as fast.
-- Coworkers use up to 256k tokens of context on Grok, the window the subscription serves, and Rerun compacts a conversation before it fills it.
+- Coworkers use up to 256k tokens of context on Grok, the window the subscription serves, and Rerun compacts a conversation once it reaches 150k.
 - The connection shows the plan's **weekly** usage and when the week resets. When the week runs out, the chat says **Grok weekly limit reached** with its reset, and coworkers move to your backup models, if you set any.
 - An xAI account whose plan does not include Grok Build reads **No Grok subscription**.
 - Grok 4.5 does not read images: a coworker on it sends its images to the first model of the connection that does.
@@ -151,7 +152,7 @@ Click **Google AI Pro or Ultra**, then **Sign in with Google**: the machine star
 - Use a personal Google account for Google AI Pro or Ultra. A Google Workspace (work) account always gets Antigravity's free quota, whatever its Workspace plan: only Gemini 4 Hydrogen and Gemini Helium, with a weekly allowance. The connection then says **On the free quota of Antigravity**. It shows the tier Google serves the account on, for example **Google AI Pro**.
 - Gemini 4 Hydrogen is the default; it and Gemini Helium run on every tier. The plan also offers Gemini 4 Neon and Gemini 4 Carbon; Claude Sonnet 5.5 and Claude Opus 5.5 from Google AI Pro; Gemini 4 Argon and GPT-OSS 120B on Ultra. Rerun reads which ones your account is served when it connects, on every session, and once a day: a model the plan leaves out shows **Not in your Google AI plan**.
 - Reasoning effort: Neon, Hydrogen and Helium go from Low to Extra high, Carbon and the Claude models from Low to High, Argon Medium and High. GPT-OSS has none.
-- Coworkers use up to 500k tokens of context on Google AI, and Rerun compacts a conversation before it fills it.
+- Coworkers use up to 500k tokens of context on Google AI, and Rerun compacts a conversation once it reaches 200k.
 - Every model of the plan reads images except GPT-OSS. A coworker opens an image a tool returns itself only when **Run commands** is on for it; without it, it asks for a description of the image, and the computer tools are not offered.
 - The connection shows two groups of limits, each with a **5-hour** and a **weekly** window: the Gemini models, and Claude and GPT (**Claude and GPT 5-hour**, **Claude and GPT weekly**). When one group runs out, only its models stop: Gemini keeps running when the Claude window is spent, and the other way round. When a window runs out, the chat says **Google AI weekly limit reached** (**Google AI usage limit reached** for a 5-hour window) with its reset, and coworkers move to your backup models, if you set any.
 - A Google account held back by Google reads **Google needs to verify this account**.
@@ -180,7 +181,7 @@ Click **Kimi Code**, then **Get code**: Kimi's page opens with the code filled i
 - One Kimi account per connection: the same account a second time is refused.
 - Kimi K2.8 is the default: every plan that includes Kimi Code serves it. The plan also lists Kimi K3.1 Pro, Kimi K3.1 Pro HighSpeed and Kimi K2.7 HighSpeed. The models are the account's own: Rerun reads them when it connects, on every session and once a day. Kimi lists every model whatever the plan, so a model the plan does not serve is only known once Kimi refuses it: it then shows **Not in your Kimi Code plan** for 6 hours. A model Kimi is retiring is never offered.
 - Reasoning effort: K2.8, K3.1 Pro and K3.1 Pro HighSpeed take Low, High and Max, K2.7 HighSpeed none. **Default** leaves the model on Kimi's own level. Thinking cannot be turned off.
-- Coworkers use up to 240k tokens of context on Kimi, under the smallest window Kimi serves (256k), and Rerun compacts a conversation before it fills it.
+- Coworkers use up to 240k tokens of context on Kimi, under the smallest window Kimi serves (256k), and Rerun compacts a conversation once it reaches 180k.
 - One turn at a time per connection: the coworkers and the Chief of Staff on the same Kimi connection take turns, so Kimi never gets two requests at once from your account. A coworker whose turn comes while another one works waits for it.
 - Every model of the plan reads images, and an image a tool returns goes to the model. A coworker on Kimi uses Rerun's tools only, none of Kimi's own: it searches the web with Rerun's web search.
 - The connection shows the plan's **5-hour** window, its **weekly** window on Kimi's older plans, and its **monthly** window, with when each resets. When a window runs out, the chat says **Kimi Code usage limit reached** (or **Kimi Code weekly limit reached**, **Kimi Code monthly limit reached**) with its reset, and coworkers move to your backup models, if you set any. Kimi's **Extra Usage**, billed past the plan once you switch it on at Kimi, is not shown in Rerun.
@@ -209,7 +210,7 @@ Click **Microsoft 365 Copilot**, then **Get code**. Rerun shows a short code and
 - A coworker on Copilot uses all its tools. Copilot reads them as text: the files, the web, memory, skills, questions and images are listed, and every other tool is found with a search. The first message of a conversation sends its instructions on a turn of their own.
 - Each step of a coworker is one message to Copilot. Microsoft blocks an account for 2 to 3 hours after about a hundred steps in a short time: the chat then says **Microsoft 365 Copilot limit reached** with the hour it should lift, the connection shows the limit as spent, routines wait for it, and coworkers move to your backup models, if you set any. Rerun sends one message an hour at most while the account is blocked, and never more than two of an account at once.
 - The conversations stay out of your Copilot history. A Copilot Studio agent named `rerun-tool-agent-…` is created in your default Power Platform environment when you sign in: it carries the way Rerun's tools are written.
-- Coworkers use up to 128k tokens of context on Copilot, and Rerun compacts a conversation before it fills it.
+- Coworkers use up to 128k tokens of context on Copilot, and Rerun compacts a conversation once it reaches 96k.
 - A run on a Copilot licence costs no Rerun credit and shows **No price** in [Usage](/usage).
 
 The sign-in needs no screen on the machine: the code is typed in your own browser, on the web and in the app alike. A tenant that blocks the device code sign-in (a Conditional Access policy) refuses it with **Your organization blocks signing in by code**. The machine must reach login.microsoftonline.com, substrate.office.com, api.bap.microsoft.com and *.environment.api.powerplatform.com.
