@@ -13,6 +13,8 @@ export const isSubscriptionEntitled = (_status: string | null | undefined): bool
 export const isMachineEntitled = (_status: string | null | undefined): boolean => true
 export const isPaidSubscription = (_status: string | null | undefined): boolean => true
 export const isWorkspaceApiEntitled = (_workspace: WorkspacePlan): boolean => true
+// No store bills a plan on a self-hosted install.
+export const isStoreBilled: (workspace: { billing_provider: string | null; subscription_status: string | null } | null | undefined) => boolean = () => false
 // Nothing is ever billed here, so nothing is ever paused for want of a bill.
 export const isPausedAt = (_workspace: { pause_starts_at: string | null; pause_ends_at: string | null }, _now: Date): boolean => false
 

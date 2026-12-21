@@ -140,6 +140,8 @@ export async function addAppSlot(slug: AppSlug, requestId: string): Promise<AddS
     if (state.organization) throw new AuthorizationError('managedWorkspace')
     if (!state.entitled) throw new AppActionError('not_entitled', 'appSubscribeToAddSlot', { provider: app.providerLabel })
     if (state.boxesArchived || state.paused) throw new AppActionError('paused', state.boxesArchived ? 'workspacePaused' : 'subscriptionPaused')
+    // A plan the mobile app's store bills buys its accounts in that store: a Stripe one would not count.
+    if (state.storeProvider) throw new AppActionError('not_entitled', 'storeManaged', { store: state.storeProvider })
 
     // A Checkout already paid whose webhook has not landed holds the slot this click asks for.
     if (state.lifetime && !state.subscription && (await adoptPendingLifetimeAddonsSubscription())) state = await readSlotState(supabase, workspace.id, slug)

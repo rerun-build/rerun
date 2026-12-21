@@ -119,6 +119,24 @@ export function clientReadsForemanRuns(req: Request): boolean {
     return clientAtOrPast(req, FIRST_FOREMAN_RUNS_BUILD_ENV)
 }
 
+// A build sells the plan, the options and the credit through its store (App Store, Google Play) only
+// since the one each variable names: an older one has no paywall to sell them with. Unset, no build of
+// that platform does.
+const FIRST_STORE_BILLING_BUILD_ENV: Record<ClientPlatform, string> = { ios: 'MOBILE_IOS_STORE_BILLING_BUILD', android: 'MOBILE_ANDROID_STORE_BILLING_BUILD' }
+
+export function clientBuysInStore(req: Request): boolean {
+    return clientAtOrPast(req, FIRST_STORE_BILLING_BUILD_ENV)
+}
+
+// A build connects the paid apps (LinkedIn Pro, WhatsApp Pro, Slack Pro) on screens of its own only
+// since the one each variable names: an older one has none, so its Vault's catalog leaves them out and
+// it sends a coworker's to the web. Unset, no build of that platform gets them.
+const FIRST_PAID_APPS_BUILD_ENV: Record<ClientPlatform, string> = { ios: 'MOBILE_IOS_PAID_APPS_BUILD', android: 'MOBILE_ANDROID_PAID_APPS_BUILD' }
+
+export function clientConnectsPaidApps(req: Request): boolean {
+    return clientAtOrPast(req, FIRST_PAID_APPS_BUILD_ENV)
+}
+
 function clientAtOrPast(req: Request, firstBuildEnv: Record<ClientPlatform, string>): boolean {
     const client = clientOf(req)
     if (!client) return false

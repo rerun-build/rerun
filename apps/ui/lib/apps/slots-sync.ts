@@ -6,6 +6,7 @@ import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { notifyWorkspace } from './notify'
 import { appDefinition } from './registry'
 import { connectionsToPause, heldSlots } from './slots'
+import { activeStoreOptions, storeSlotsOfAddon } from './slots-store'
 import { targetAppStatus } from './status'
 import { APP_CONNECTION_COLUMNS, APP_SLUGS, SLOT_HOLDING_STATUSES, type AppSlug } from './types'
 
@@ -77,11 +78,15 @@ async function syncAppSlots(supabase: Client, workspaceId: number, slug: AppSlug
 }
 
 /**
- * Called by the Stripe webhook with the add-on quantities it just read off the subscription.
+ * Called by the Stripe webhook with the add-on quantities it just read off the subscription, and by
+ * the store purchases with Stripe's as they stand. The slots bought in the mobile app's store are
+ * added here, so neither side takes back what the other sells.
  * `periodAdvanced` is what lets a decrease land, exactly like the held limits of max_agents.
  */
 export async function syncWorkspaceAppSlots(supabase: Client, workspaceId: number, quantities: AddonQuantities, { periodAdvanced }: { periodAdvanced: boolean }): Promise<void> {
+    const storeOptions = await activeStoreOptions(supabase, workspaceId, new Date())
     for (const slug of APP_SLUGS) {
-        await syncAppSlots(supabase, workspaceId, slug, quantities[appDefinition(slug).addonKey], periodAdvanced)
+        const addonKey = appDefinition(slug).addonKey
+        await syncAppSlots(supabase, workspaceId, slug, quantities[addonKey] + storeSlotsOfAddon(storeOptions, addonKey), periodAdvanced)
     }
 }
