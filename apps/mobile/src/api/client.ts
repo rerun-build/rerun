@@ -32,6 +32,7 @@ export type ApiRequest = {
     accessToken?: string | null
     workspaceId?: number | null
     signal?: AbortSignal
+    headers?: Record<string, string>
 }
 
 type ApiClientConfig = { baseUrl: string; clientHeader: string; fetch?: typeof fetch }
@@ -79,8 +80,8 @@ const failureOf = (status: number, payload: unknown) => apiErrorOf(status, paylo
 export type ApiClient = <T>(path: string, request?: ApiRequest) => Promise<T>
 
 export function createApiClient({ baseUrl, clientHeader, fetch: fetchImpl = fetch }: ApiClientConfig): ApiClient {
-    return async function request<T>(path: string, { method = 'GET', body, accessToken, workspaceId, signal }: ApiRequest = {}): Promise<T> {
-        const headers: Record<string, string> = { Accept: 'application/json', ...hubHeaders(clientHeader, { accessToken, workspaceId }) }
+    return async function request<T>(path: string, { method = 'GET', body, accessToken, workspaceId, signal, headers: extraHeaders }: ApiRequest = {}): Promise<T> {
+        const headers: Record<string, string> = { Accept: 'application/json', ...extraHeaders, ...hubHeaders(clientHeader, { accessToken, workspaceId }) }
         if (body !== undefined) headers['Content-Type'] = 'application/json'
 
         const res = await fetchImpl(`${baseUrl}${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), signal })
@@ -114,12 +115,12 @@ type AnswerEndpoint = HubEndpoint & { response: Exclude<HubEndpoint['response'],
 // A call that answers JSON, or nothing the app reads. Streams and files go through their own paths.
 type JsonEndpoint = AnswerEndpoint & { body?: Exclude<HubEndpoint['body'], 'bytes'> }
 
-type HubCall<E extends JsonEndpoint> = Pick<ApiRequest, 'accessToken' | 'workspaceId' | 'signal'> &
+type HubCall<E extends JsonEndpoint> = Pick<ApiRequest, 'accessToken' | 'workspaceId' | 'signal' | 'headers'> &
     ([keyof HubPathParams<E>] extends [never] ? { params?: undefined } : { params: HubPathParams<E> }) &
     (HubBody<E> extends undefined ? { body?: undefined } : { body: HubBody<E> }) &
     (HubQuery<E> extends undefined ? { query?: undefined } : { query?: HubQuery<E> })
 
-type AnyCall = Pick<ApiRequest, 'accessToken' | 'workspaceId' | 'signal'> & { params?: Record<string, string>; body?: unknown; query?: HubQueryValues }
+type AnyCall = Pick<ApiRequest, 'accessToken' | 'workspaceId' | 'signal' | 'headers'> & { params?: Record<string, string>; body?: unknown; query?: HubQueryValues }
 
 type OnSalvage = (call: string, dropped: string[]) => void
 
@@ -142,8 +143,8 @@ function reportingOnce(onSalvage: OnSalvage | undefined): OnSalvage | undefined 
 export function createHubClient(request: ApiClient, options: HubClientOptions = {}) {
     const onSalvage = reportingOnce(options.onSalvage)
     return async function hub<E extends JsonEndpoint>(endpoint: E, call: HubCall<E>): Promise<HubResponse<E>> {
-        const { params, body, query, accessToken, workspaceId, signal } = call as AnyCall
-        const payload = await request<unknown>(hubPath(endpoint, (params ?? {}) as HubPathParams<E>, query), { method: endpoint.method, body, accessToken, workspaceId, signal })
+        const { params, body, query, accessToken, workspaceId, signal, headers } = call as AnyCall
+        const payload = await request<unknown>(hubPath(endpoint, (params ?? {}) as HubPathParams<E>, query), { method: endpoint.method, body, accessToken, workspaceId, signal, headers })
         return readAnswer(endpoint, payload, onSalvage)
     }
 }

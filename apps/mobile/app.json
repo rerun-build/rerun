@@ -97,8 +97,17 @@
           "speechRecognitionPermission": "Rerun turns what you say into text when you call a coworker."
         }
       ],
+      [
+        "expo-iap",
+        {
+          "android": {
+            "store": "play"
+          }
+        }
+      ],
       "./plugins/with-notification-service",
       "./plugins/without-background-playback",
+      "./plugins/with-storekit-config",
       "./plugins/with-home-launch-screen",
       [
         "expo-splash-screen",
