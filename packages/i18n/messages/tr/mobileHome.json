@@ -308,5 +308,20 @@
     "whatsNew": {
         "skip": "Geç",
         "done": "Bitti"
+    },
+    "templates": {
+        "fromTemplate": "Şablondan",
+        "title": "Şablonlar",
+        "empty": "Henüz şablon yok",
+        "install": "Yükle",
+        "installNamed": "{title} yükle",
+        "installing": "Yükleniyor…",
+        "failed": "Şablon yüklenemedi",
+        "loadFailed": "Şablonlar yüklenemedi",
+        "alreadyInstalled": "\"{title}\" zaten panonuzda",
+        "open": "Aç",
+        "landed": "{count, plural, one {\"{title}\" şablonundan # coworker panonuza geldi} other {\"{title}\" şablonundan # coworker panonuza geldi}}",
+        "notImported": "{name} içe aktarılamadı.",
+        "inactiveCount": "{count, plural, one {Bunlardan # tanesi etkin değil: planınızda boş coworker yeri yok.} other {Bunlardan # tanesi etkin değil: planınızda boş coworker yeri yok.}}"
     }
 }

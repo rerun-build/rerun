@@ -308,5 +308,20 @@
     "whatsNew": {
         "skip": "Überspringen",
         "done": "Fertig"
+    },
+    "templates": {
+        "fromTemplate": "Aus einer Vorlage",
+        "title": "Vorlagen",
+        "empty": "Noch keine Vorlage",
+        "install": "Installieren",
+        "installNamed": "{title} installieren",
+        "installing": "Wird installiert…",
+        "failed": "Vorlage nicht installiert",
+        "loadFailed": "Vorlagen nicht geladen",
+        "alreadyInstalled": "\"{title}\" ist bereits auf deinem Board",
+        "open": "Öffnen",
+        "landed": "{count, plural, one {# Coworker aus \"{title}\" ist auf deinem Board gelandet} other {# Coworker aus \"{title}\" sind auf deinem Board gelandet}}",
+        "notImported": "{name} konnte nicht importiert werden.",
+        "inactiveCount": "{count, plural, one {# davon ist inaktiv: Dein Tarif hat keinen freien Coworker-Slot.} other {# davon sind inaktiv: Dein Tarif hat keinen freien Coworker-Slot.}}"
     }
 }

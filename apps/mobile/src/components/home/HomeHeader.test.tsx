@@ -19,7 +19,7 @@ jest.mock('@/components/ui/GlassButton', () => {
     return { ...jest.requireActual('@/components/ui/GlassButton'), GlassButton: ({ label, onPress }: { label: string; onPress: () => void }) => <Pressable accessibilityLabel={label} onPress={onPress} /> }
 })
 
-const header = (sidebar?: boolean) => <HomeHeader sidebar={sidebar} inboxCount={0} onInbox={() => {}} onNewCoworker={() => {}} onNewBox={() => {}} />
+const header = (sidebar?: boolean) => <HomeHeader sidebar={sidebar} inboxCount={0} onInbox={() => {}} onNewCoworker={() => {}} onFromTemplate={() => {}} onNewBox={() => {}} />
 const side = { open: false, show: () => {}, hide: () => {}, docked: true }
 
 describe('the header of the Home', () => {

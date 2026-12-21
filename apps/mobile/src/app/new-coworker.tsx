@@ -1,7 +1,7 @@
 import { bestEffort, localPartFromName, settledLocalPart, type Box, type CheckCoworkerAddress, type CoworkerLook } from '@rerun/contracts'
 import { router, useLocalSearchParams } from 'expo-router'
 import { type RefObject, useCallback, useEffect, useRef, useState } from 'react'
-import { Alert, Keyboard, type KeyboardEvent, Platform, Pressable, ScrollView, type ScrollViewInstance, View } from 'react-native'
+import { Alert, Keyboard, type KeyboardEvent, Platform, ScrollView, type ScrollViewInstance, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
@@ -11,10 +11,10 @@ import { boxForNewCoworker, manageableBoxes, newCoworkerBlocker } from '@/auth/a
 import { useAuth, useWorkspacePermissions } from '@/auth/AuthProvider'
 import { AgentBuddy } from '@/components/buddy/AgentBuddy'
 import { CoworkerAddressField, useAddressAvailability } from '@/components/coworker/CoworkerAddressField'
+import { BoxPills } from '@/components/coworker/BoxPills'
 import { CoworkerLookFields, hashedLook, previewOf } from '@/components/coworker/CoworkerLookEditor'
 import { SheetChrome } from '@/components/layout/SheetChrome'
 import { AppText } from '@/components/ui/AppText'
-import { Icon } from '@/components/ui/Icon'
 import { PillButton } from '@/components/ui/PillButton'
 import { SheetHeader } from '@/components/ui/SheetHeader'
 import { TextField } from '@/components/ui/TextField'
@@ -23,7 +23,7 @@ import { loadHub } from '@/data/hub-store'
 import { boardKey } from '@/data/useBoard'
 import * as Haptics from '@/lib/haptics'
 import { useTheme } from '@/theme/theme'
-import { radius, spacing } from '@/theme/tokens'
+import { spacing } from '@/theme/tokens'
 
 const NAME_MAX = 60
 
@@ -49,35 +49,6 @@ function useKeyboardUp(sheet: RefObject<ScrollViewInstance | null>) {
         return () => subscriptions.forEach(subscription => subscription.remove())
     }, [sheet])
     return { up, androidRoom }
-}
-
-// Every Box the caller manages, one pill each, the one picked filled: one tap, no menu.
-function BoxPills({ boxes, value, onChange, disabled }: { boxes: Box[]; value: string | null; onChange: (id: string) => void; disabled: boolean }) {
-    const theme = useTheme()
-    const t = useTranslations('mobileCoworker.create')
-    const tHome = useTranslations('mobileHome')
-    return (
-        <View style={{ gap: spacing.sm }}>
-            <AppText variant="footnote" tone="muted" medium>
-                {t('boxLabel')}
-            </AppText>
-            <View accessibilityRole="radiogroup" accessibilityLabel={t('boxLabel')} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-                {boxes.map(box => {
-                    const selected = box.id === value
-                    const label = box.name || tHome('untitledBox')
-                    const ink = selected ? theme.primaryForeground : theme.foreground
-                    return (
-                        <Pressable key={box.id} accessibilityRole="radio" accessibilityLabel={label} accessibilityState={{ checked: selected, disabled }} disabled={disabled} onPress={() => onChange(box.id)} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.xs, maxWidth: '100%', height: 40, paddingStart: spacing.md, paddingEnd: spacing.lg, borderRadius: radius.pill, borderWidth: 1, borderColor: selected ? 'transparent' : theme.border, backgroundColor: selected ? theme.primary : theme.card, opacity: pressed ? 0.7 : 1 })}>
-                            <Icon name={selected ? 'check' : 'square-dashed'} size={15} bold={selected} color={selected ? ink : theme.mutedForeground} />
-                            <AppText variant="callout" medium numberOfLines={1} style={{ color: ink, flexShrink: 1 }}>
-                                {label}
-                            </AppText>
-                        </Pressable>
-                    )
-                })}
-            </View>
-        </View>
-    )
 }
 
 // A new coworker on one page, the way Grok Bot does it: the buddy in large and its die, the colours,

@@ -308,5 +308,20 @@
     "whatsNew": {
         "skip": "דילוג",
         "done": "סיום"
+    },
+    "templates": {
+        "fromTemplate": "מתבנית",
+        "title": "תבניות",
+        "empty": "עדיין אין תבנית",
+        "install": "התקנה",
+        "installNamed": "התקנת {title}",
+        "installing": "מתקין…",
+        "failed": "לא ניתן היה להתקין את התבנית",
+        "loadFailed": "לא ניתן לטעון תבניות",
+        "alreadyInstalled": "\"{title}\" כבר נמצאת בלוח שלך",
+        "open": "פתיחה",
+        "landed": "{count, plural, one {עמית אחד מ-\"{title}\" נחת בלוח שלך} two {שני עמיתים מ-\"{title}\" נחתו בלוח שלך} other {# עמיתים מ-\"{title}\" נחתו בלוח שלך}}",
+        "notImported": "לא ניתן היה לייבא את {name}.",
+        "inactiveCount": "{count, plural, one {אחד מהם לא פעיל: בתוכנית שלך אין מקום פנוי לעמית.} two {שניים מהם לא פעילים: בתוכנית שלך אין מקום פנוי לעמית.} other {# מהם לא פעילים: בתוכנית שלך אין מקום פנוי לעמית.}}"
     }
 }

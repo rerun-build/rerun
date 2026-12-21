@@ -308,5 +308,20 @@
     "whatsNew": {
         "skip": "Salta",
         "done": "Fine"
+    },
+    "templates": {
+        "fromTemplate": "Da un template",
+        "title": "Template",
+        "empty": "Ancora nessun modello",
+        "install": "Installa",
+        "installNamed": "Installa {title}",
+        "installing": "Installazione…",
+        "failed": "Impossibile installare il modello",
+        "loadFailed": "Modelli non caricati",
+        "alreadyInstalled": "\"{title}\" è già sulla tua board",
+        "open": "Apri",
+        "landed": "{count, plural, one {# coworker di \"{title}\" è arrivato sulla tua board} other {# coworker di \"{title}\" sono arrivati sulla tua board}}",
+        "notImported": "Impossibile importare {name}.",
+        "inactiveCount": "{count, plural, one {# è inattivo: il tuo piano non ha uno slot coworker libero.} other {# sono inattivi: il tuo piano non ha slot coworker liberi.}}"
     }
 }

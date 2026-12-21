@@ -308,5 +308,20 @@
     "whatsNew": {
         "skip": "略過",
         "done": "完成"
+    },
+    "templates": {
+        "fromTemplate": "從範本建立",
+        "title": "範本",
+        "empty": "尚無範本",
+        "install": "安裝",
+        "installNamed": "安裝 {title}",
+        "installing": "正在安裝…",
+        "failed": "無法安裝範本",
+        "loadFailed": "無法載入範本",
+        "alreadyInstalled": "「{title}」已在您的看板上",
+        "open": "開啟",
+        "landed": "{count, plural, other {「{title}」的 # 位同事已加入您的看板}}",
+        "notImported": "無法匯入 {name}。",
+        "inactiveCount": "{count, plural, other {其中 # 位未啟用：您的方案沒有空的同事名額。}}"
     }
 }

@@ -308,5 +308,20 @@
     "whatsNew": {
         "skip": "Bỏ qua",
         "done": "Xong"
+    },
+    "templates": {
+        "fromTemplate": "Từ mẫu",
+        "title": "Mẫu",
+        "empty": "Chưa có mẫu nào",
+        "install": "Cài đặt",
+        "installNamed": "Cài đặt {title}",
+        "installing": "Đang cài đặt…",
+        "failed": "Không thể cài đặt mẫu",
+        "loadFailed": "Không tải được mẫu",
+        "alreadyInstalled": "\"{title}\" đã có trên board của bạn",
+        "open": "Mở",
+        "landed": "{count, plural, other {# coworker từ \"{title}\" đã xuất hiện trên board của bạn}}",
+        "notImported": "Không thể nhập {name}.",
+        "inactiveCount": "{count, plural, other {# trong số đó đang không hoạt động: gói của bạn không còn chỗ trống cho coworker.}}"
     }
 }

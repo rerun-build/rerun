@@ -308,5 +308,20 @@
     "whatsNew": {
         "skip": "Omitir",
         "done": "Listo"
+    },
+    "templates": {
+        "fromTemplate": "Desde un template",
+        "title": "Templates",
+        "empty": "Aún no hay plantillas",
+        "install": "Instalar",
+        "installNamed": "Instalar {title}",
+        "installing": "Instalando…",
+        "failed": "No se pudo instalar la plantilla",
+        "loadFailed": "No se pudieron cargar",
+        "alreadyInstalled": "\"{title}\" ya está en tu tablero",
+        "open": "Abrir",
+        "landed": "{count, plural, one {# coworker de \"{title}\" llegó a tu tablero} other {# coworkers de \"{title}\" llegaron a tu tablero}}",
+        "notImported": "No se pudo importar {name}.",
+        "inactiveCount": "{count, plural, one {# de ellos está inactivo: tu plan no tiene ningún hueco de coworker libre.} other {# de ellos están inactivos: tu plan no tiene ningún hueco de coworker libre.}}"
     }
 }

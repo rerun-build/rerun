@@ -340,5 +340,20 @@
     "whatsNew": {
         "skip": "Skip",
         "done": "Done"
+    },
+    "templates": {
+        "fromTemplate": "From a template",
+        "title": "Templates",
+        "empty": "No template yet",
+        "install": "Install",
+        "installNamed": "Install {title}",
+        "installing": "Installing…",
+        "failed": "Couldn't install the template",
+        "loadFailed": "Couldn't load the templates",
+        "alreadyInstalled": "\"{title}\" is already on your board",
+        "open": "Open",
+        "landed": "{count, plural, one {# coworker from \"{title}\" landed on your board} other {# coworkers from \"{title}\" landed on your board}}",
+        "notImported": "{name} could not be imported.",
+        "inactiveCount": "{count, plural, one {# of them are inactive: your plan has no free coworker slot.} other {# of them are inactive: your plan has no free coworker slot.}}"
     }
 }

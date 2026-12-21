@@ -308,5 +308,20 @@
     "whatsNew": {
         "skip": "Omite",
         "done": "Gata"
+    },
+    "templates": {
+        "fromTemplate": "Dintr-un șablon",
+        "title": "Șabloane",
+        "empty": "Niciun șablon încă",
+        "install": "Instalează",
+        "installNamed": "Instalează {title}",
+        "installing": "Se instalează…",
+        "failed": "Șablonul nu a putut fi instalat",
+        "loadFailed": "Șabloane neîncărcate",
+        "alreadyInstalled": "„{title}” este deja pe panoul dumneavoastră",
+        "open": "Deschide",
+        "landed": "{count, plural, one {# coworker din „{title}” a ajuns pe panoul dumneavoastră} few {# coworkeri din „{title}” au ajuns pe panoul dumneavoastră} other {# de coworkeri din „{title}” au ajuns pe panoul dumneavoastră}}",
+        "notImported": "{name} nu a putut fi importat.",
+        "inactiveCount": "{count, plural, one {# dintre ei este inactiv: abonamentul nu mai are niciun loc liber pentru coworkeri.} few {# dintre ei sunt inactivi: abonamentul nu mai are niciun loc liber pentru coworkeri.} other {# dintre ei sunt inactivi: abonamentul nu mai are niciun loc liber pentru coworkeri.}}"
     }
 }

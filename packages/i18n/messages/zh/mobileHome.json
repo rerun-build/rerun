@@ -308,5 +308,20 @@
     "whatsNew": {
         "skip": "跳过",
         "done": "完成"
+    },
+    "templates": {
+        "fromTemplate": "从模板创建",
+        "title": "模板",
+        "empty": "暂无模板",
+        "install": "安装",
+        "installNamed": "安装 {title}",
+        "installing": "正在安装…",
+        "failed": "无法安装模板",
+        "loadFailed": "无法加载模板",
+        "alreadyInstalled": "“{title}”已在您的看板上",
+        "open": "打开",
+        "landed": "{count, plural, other {“{title}”中的 # 位同事已加入您的看板}}",
+        "notImported": "无法导入 {name}。",
+        "inactiveCount": "{count, plural, other {其中 # 位处于未激活状态：您的套餐没有空余的同事名额。}}"
     }
 }

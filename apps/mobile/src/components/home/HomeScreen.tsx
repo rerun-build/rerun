@@ -202,7 +202,7 @@ export function HomeScreen({ sidebar = false }: { sidebar?: boolean }) {
                 <EdgeFade edge="top" height={headerHeight + spacing.xl} />
                 <EdgeFade edge="bottom" height={insets.bottom + 90} />
                 <Animated.View entering={fill.chromeEntering} pointerEvents="box-none" style={{ position: 'absolute', top: insets.top + spacing.sm, left: topBar.left, right: topBar.right }}>
-                    <HomeHeader sidebar={sidebar} inboxCount={inbox.state === 'ready' ? inboxCount(inbox.items) : 0} onInbox={() => router.push('/inbox')} onNewCoworker={() => router.push('/new-coworker')} onNewBox={() => router.push('/new-box')} />
+                    <HomeHeader sidebar={sidebar} inboxCount={inbox.state === 'ready' ? inboxCount(inbox.items) : 0} onInbox={() => router.push('/inbox')} onNewCoworker={() => router.push('/new-coworker')} onFromTemplate={() => router.push('/templates')} onNewBox={() => router.push('/new-box')} />
                 </Animated.View>
                 <Animated.View entering={fill.chromeEntering} pointerEvents="box-none" style={{ position: 'absolute', left: pane.left, right: pane.right, bottom: searchBottom }}>
                     <HomeBottomBar onSearch={() => router.push('/search')} />

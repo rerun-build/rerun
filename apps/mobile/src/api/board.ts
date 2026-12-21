@@ -1,4 +1,4 @@
-import { mobileApi, type AgentConversationsOverview, type BoardAgent, type Box, type CoworkerAddressAvailability, type CreateCoworkerInput, type CreatedCoworker } from '@rerun/contracts'
+import { mobileApi, type AgentConversationsOverview, type BoardAgent, type Box, type CoworkerAddressAvailability, type CreateCoworkerInput, type CreatedCoworker, type LibraryTemplateSummary, type TemplateInstallOutcome } from '@rerun/contracts'
 
 import { hub, type Caller } from '@/api/client'
 
@@ -33,4 +33,12 @@ export async function checkCoworkerAddress(caller: Caller, localPart?: string, s
 
 export async function createBox(caller: Caller, name: string): Promise<Box> {
     return hub(mobileApi.createBox, { ...caller, body: { name } })
+}
+
+export async function fetchTemplates(caller: Caller): Promise<LibraryTemplateSummary[]> {
+    return hub(mobileApi.listTemplates, caller)
+}
+
+export async function installTemplate(caller: Caller, slug: string, spaceId: string): Promise<TemplateInstallOutcome> {
+    return hub(mobileApi.installTemplate, { ...caller, params: { slug }, body: { spaceId } })
 }

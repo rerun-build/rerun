@@ -177,6 +177,7 @@ function App() {
                                             <Stack.Screen name="call/[id]" options={{ presentation: 'fullScreenModal', statusBarStyle: 'light' }} />
                                             <Stack.Screen name="settings" options={sheetOptions(scheme, [1])} />
                                             <Stack.Screen name="new-coworker" options={sheetOptions(scheme, [1])} />
+                                            <Stack.Screen name="templates" options={sheetOptions(scheme, [1])} />
                                             <Stack.Screen name="new-box" options={sheetOptions(scheme, [1])} />
                                             <Stack.Screen name="providers" options={sheetOptions(scheme, [1])} />
                                             <Stack.Screen name="plan-nudge" options={sheetOptions(scheme, [1])} />

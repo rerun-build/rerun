@@ -34,6 +34,7 @@ const SYSTEM_SYMBOLS = {
     images: 'photo.on.rectangle',
     camera: 'camera',
     folder: 'folder',
+    'layout-grid': 'square.grid.2x2',
     book: 'book',
     users: 'person.2',
     'calendar-clock': 'calendar.badge.clock',

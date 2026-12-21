@@ -308,5 +308,20 @@
     "whatsNew": {
         "skip": "Overslaan",
         "done": "Klaar"
+    },
+    "templates": {
+        "fromTemplate": "Vanuit een template",
+        "title": "Templates",
+        "empty": "Nog geen sjabloon",
+        "install": "Installeren",
+        "installNamed": "{title} installeren",
+        "installing": "Installeren…",
+        "failed": "Sjabloon niet geïnstalleerd",
+        "loadFailed": "Sjablonen niet geladen",
+        "alreadyInstalled": "\"{title}\" staat al op je board",
+        "open": "Openen",
+        "landed": "{count, plural, one {# coworker uit \"{title}\" staat nu op je board} other {# coworkers uit \"{title}\" staan nu op je board}}",
+        "notImported": "{name} kon niet worden geïmporteerd.",
+        "inactiveCount": "{count, plural, one {# ervan is inactief: je abonnement heeft geen vrije coworker-plek.} other {# ervan zijn inactief: je abonnement heeft geen vrije coworker-plek.}}"
     }
 }

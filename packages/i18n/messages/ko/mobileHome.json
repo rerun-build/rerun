@@ -308,5 +308,20 @@
     "whatsNew": {
         "skip": "건너뛰기",
         "done": "완료"
+    },
+    "templates": {
+        "fromTemplate": "템플릿에서",
+        "title": "템플릿",
+        "empty": "아직 템플릿이 없습니다",
+        "install": "설치",
+        "installNamed": "{title} 설치",
+        "installing": "설치 중…",
+        "failed": "템플릿을 설치하지 못했습니다",
+        "loadFailed": "템플릿을 불러올 수 없음",
+        "alreadyInstalled": "\"{title}\" 템플릿이 이미 보드에 있어요",
+        "open": "열기",
+        "landed": "{count, plural, other {\"{title}\"의 동료 #명이 보드에 도착했어요}}",
+        "notImported": "가져오지 못했어요: {name}",
+        "inactiveCount": "{count, plural, other {#명은 비활성 상태예요. 요금제에 빈 동료 슬롯이 없어요.}}"
     }
 }

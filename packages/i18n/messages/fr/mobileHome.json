@@ -308,5 +308,20 @@
     "whatsNew": {
         "skip": "Passer",
         "done": "Terminé"
+    },
+    "templates": {
+        "fromTemplate": "Depuis un template",
+        "title": "Templates",
+        "empty": "Aucun template",
+        "install": "Installer",
+        "installNamed": "Installer {title}",
+        "installing": "Installation…",
+        "failed": "Impossible d’installer le template",
+        "loadFailed": "Templates indisponibles",
+        "alreadyInstalled": "« {title} » est déjà sur votre board",
+        "open": "Ouvrir",
+        "landed": "{count, plural, one {# coworker de « {title} » est arrivé sur votre board} other {# coworkers de « {title} » sont arrivés sur votre board}}",
+        "notImported": "{name} n'a pas pu être importé.",
+        "inactiveCount": "{count, plural, one {# d'entre eux est inactif : votre forfait n'a plus de place de coworker libre.} other {# d'entre eux sont inactifs : votre forfait n'a plus de place de coworker libre.}}"
     }
 }

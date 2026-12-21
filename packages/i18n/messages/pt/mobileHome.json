@@ -308,5 +308,20 @@
     "whatsNew": {
         "skip": "Pular",
         "done": "Concluído"
+    },
+    "templates": {
+        "fromTemplate": "A partir de um template",
+        "title": "Templates",
+        "empty": "Ainda não há modelos",
+        "install": "Instalar",
+        "installNamed": "Instalar {title}",
+        "installing": "Instalando…",
+        "failed": "Não foi possível instalar o modelo",
+        "loadFailed": "Modelos não carregados",
+        "alreadyInstalled": "\"{title}\" já está no seu quadro",
+        "open": "Abrir",
+        "landed": "{count, plural, one {# coworker de \"{title}\" chegou ao seu quadro} other {# coworkers de \"{title}\" chegaram ao seu quadro}}",
+        "notImported": "Não foi possível importar {name}.",
+        "inactiveCount": "{count, plural, one {# deles está inativo: seu plano não tem vaga de coworker livre.} other {# deles estão inativos: seu plano não tem vaga de coworker livre.}}"
     }
 }

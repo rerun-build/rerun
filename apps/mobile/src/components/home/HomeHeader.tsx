@@ -16,10 +16,11 @@ type HomeHeaderProps = {
     inboxCount: number
     onInbox: () => void
     onNewCoworker: () => void
+    onFromTemplate: () => void
     onNewBox: () => void
 }
 
-export function HomeHeader({ sidebar = false, inboxCount, onInbox, onNewCoworker, onNewBox }: HomeHeaderProps) {
+export function HomeHeader({ sidebar = false, inboxCount, onInbox, onNewCoworker, onFromTemplate, onNewBox }: HomeHeaderProps) {
     const t = useTranslations('mobileHome')
     const tBoxes = useTranslations('mobileHome.boxes')
     const side = useOptionalSide()
@@ -35,6 +36,7 @@ export function HomeHeader({ sidebar = false, inboxCount, onInbox, onNewCoworker
             <InboxButton count={inboxCount} onPress={onInbox} />
             <NativeMenu glass="circle" label={t('add')} trigger={<CircleTrigger symbol="plus" />}>
                 <MenuItem label={t('newCoworker')} icon="users" disabled={!createsCoworkers} subtitle={createsCoworkers ? undefined : tAccess('role')} onPress={onNewCoworker} />
+                <MenuItem label={t('templates.fromTemplate')} icon="layout-grid" disabled={!createsCoworkers} subtitle={createsCoworkers ? undefined : tAccess('role')} onPress={onFromTemplate} />
                 <MenuItem label={tBoxes('newBox')} icon="folder" disabled={!createsBoxes} subtitle={createsBoxes ? undefined : tAccess('role')} onPress={onNewBox} />
             </NativeMenu>
         </View>

@@ -308,5 +308,20 @@
     "whatsNew": {
         "skip": "スキップ",
         "done": "完了"
+    },
+    "templates": {
+        "fromTemplate": "テンプレートから",
+        "title": "テンプレート",
+        "empty": "テンプレートはまだありません",
+        "install": "インストール",
+        "installNamed": "{title} をインストール",
+        "installing": "インストール中…",
+        "failed": "テンプレートをインストールできませんでした",
+        "loadFailed": "テンプレートを読み込めません",
+        "alreadyInstalled": "「{title}」はすでにボードにあります",
+        "open": "開く",
+        "landed": "{count, plural, other {「{title}」のコワーカー#人がボードに追加されました}}",
+        "notImported": "{name}をインポートできませんでした。",
+        "inactiveCount": "{count, plural, other {そのうち#人は無効です：プランにコワーカーの空き枠がありません。}}"
     }
 }
