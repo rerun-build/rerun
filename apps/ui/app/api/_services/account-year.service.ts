@@ -2,8 +2,9 @@ import 'server-only'
 
 import { actorFromContext, visibleAgentIds } from '@/app/api/_auth/access'
 import { contextPermissions, type WorkspaceContext } from '@/app/api/_auth/ownership'
-import { readWorkspaceEngineRewind } from '@/app/api/_services/engine-rewind.service'
+import { readWorkspaceEngineRewind, type WorkspaceRewindRead } from '@/app/api/_services/engine-rewind.service'
 import { graphWindow, streaks, type AccountYear, type AccountYearView } from '@/lib/account/year'
+import { keptReads } from '@/lib/cache/kept-reads'
 import { localHours } from '@/lib/rewind/build'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectAll, selectMany } from '@/supabase/supabase-helpers'
@@ -13,6 +14,13 @@ import { validTimeZone } from '@rerun/contracts'
 const HOUR_MS = 3_600_000
 const CREW_SIZE = 4
 const CREW_AGENT_COLUMNS = ['id', 'name', 'kind', 'engine_agent_id'] as const
+// A year moves little within an hour, and the machine takes a while to add up its weeks: Profile opens
+// on one read per workspace and day of the graph, and a failed one is tried again sooner.
+const ENGINE_TTL_MS = HOUR_MS
+const ENGINE_FAILED_TTL_MS = 5 * 60_000
+const ENGINE_KEPT_MAX = 500
+
+const engineWeeks = keptReads<WorkspaceRewindRead>({ ttlMs: ENGINE_TTL_MS, failedTtlMs: ENGINE_FAILED_TTL_MS, max: ENGINE_KEPT_MAX })
 
 // The person's last 53 weeks on the workspace: the runs of its coworkers day by day (the engine's
 // hours, in the workspace's zone), the days they had the app open, and the coworkers they see who
@@ -20,7 +28,7 @@ const CREW_AGENT_COLUMNS = ['id', 'name', 'kind', 'engine_agent_id'] as const
 async function readAccountYear(ctx: WorkspaceContext, now: Date): Promise<AccountYear | null> {
     const timezone = validTimeZone(ctx.workspace.timezone) ?? 'UTC'
     const { dates, from } = graphWindow(timezone, now)
-    const { rewind: engine } = await readWorkspaceEngineRewind(ctx.workspace.id, { from, to: now.toISOString() }, 'account-year')
+    const { rewind: engine } = await engineWeeks(`${ctx.workspace.id}:${from}`, () => readWorkspaceEngineRewind(ctx.workspace.id, { from, to: now.toISOString() }, 'account-year'))
     if (!engine) return null
 
     const supabase = createServiceRoleClient()

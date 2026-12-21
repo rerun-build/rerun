@@ -8,6 +8,7 @@ import { usableCoworkerRow } from '@/app/api/_services/board-agents.service'
 import { resolveWorkspaceIdentities } from '@/app/api/_services/members.service'
 import { readWorkspaceEngineRewind, type WorkspaceRewindRead } from '@/app/api/_services/engine-rewind.service'
 import { workspaceAppUrl } from '@/lib/brand/workspace'
+import { keptReads } from '@/lib/cache/kept-reads'
 import { buildCoworkerShareStats } from '@/lib/coworker-share/build'
 import { cardsOf, coworkerShareStatsSchema, type CoworkerShareDraft, type CoworkerShareStats } from '@/lib/coworker-share/stats'
 import { loadServiceCatalog } from '@/lib/templates/catalog'
@@ -31,25 +32,10 @@ const ENGINE_KEPT_MAX = 500
 
 type ShareRow = { slug: string; workspace_id: number; agent_id: string; created_by: string | null; published_at: string | null; stats: unknown; referral_code: string | null }
 
-const engineReads = new Map<string, { until: number; read: Promise<WorkspaceRewindRead> }>()
+const engineReads = keptReads<WorkspaceRewindRead>({ ttlMs: ENGINE_TTL_MS, failedTtlMs: ENGINE_FAILED_TTL_MS, max: ENGINE_KEPT_MAX })
 
-// `retryFailed`: a failed read kept from earlier is read again instead of answered as it is.
-async function engineNumbers(workspaceId: number, engineAgentId: string, from: string, { retryFailed = false } = {}): Promise<WorkspaceRewindRead> {
-    const key = `${workspaceId}:${engineAgentId}`
-    const kept = engineReads.get(key)
-    if (kept && Date.now() < kept.until) {
-        const read = await kept.read
-        if (!(retryFailed && read.failed)) return read
-    }
-    engineReads.delete(key)
-    if (engineReads.size >= ENGINE_KEPT_MAX) engineReads.delete(engineReads.keys().next().value!)
-    const entry = { until: Number.POSITIVE_INFINITY, read: Promise.resolve<WorkspaceRewindRead>({ rewind: null, failed: false }) }
-    entry.read = readWorkspaceEngineRewind(workspaceId, { from, to: new Date().toISOString(), agentId: engineAgentId }, 'coworker-share').then(read => {
-        entry.until = Date.now() + (read.failed ? ENGINE_FAILED_TTL_MS : ENGINE_TTL_MS)
-        return read
-    })
-    engineReads.set(key, entry)
-    return entry.read
+async function engineNumbers(workspaceId: number, engineAgentId: string, from: string, options: { retryFailed?: boolean } = {}): Promise<WorkspaceRewindRead> {
+    return engineReads(`${workspaceId}:${engineAgentId}`, () => readWorkspaceEngineRewind(workspaceId, { from, to: new Date().toISOString(), agentId: engineAgentId }, 'coworker-share'), options)
 }
 
 const pageUrl = async (workspaceId: number, slug: string) => `${await workspaceAppUrl(workspaceId)}/c/${slug}`
