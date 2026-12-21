@@ -81,7 +81,7 @@ describe('testing a connection', () => {
         expect(health).toMatchObject({ toolCount: 14, host: 'mcp.linear.app', problem: null, testedAt: expect.any(String) })
         expect(health.passedAt).toBe(health.testedAt)
         expect(patchVaultItem).not.toHaveBeenCalled()
-        expect(closeVaultAlert).toHaveBeenCalledWith(WORKSPACE, 'item-1')
+        expect(closeVaultAlert).toHaveBeenCalledWith(WORKSPACE, expect.objectContaining({ id: 'item-1', name: 'Linear' }))
         expect(alertLostVaultEntry).not.toHaveBeenCalled()
     })
 

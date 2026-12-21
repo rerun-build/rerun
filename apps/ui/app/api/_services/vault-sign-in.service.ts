@@ -109,7 +109,7 @@ export async function connectVaultComposio(ctx: VaultContext, itemId: string, co
     const accountLabel = await connectedAccountEmail(project, account)
     const label = accountLabel ?? (staleAccountLabel(item, accountLabel) ? null : undefined)
     const connected = await patchVaultItem(ctx.conn, item.id, { status: 'active', composio: { toolkit, serverName, connectedAccountId, ...(userId ? { userId } : {}), ...(accountLabel ? { accountLabel } : {}) }, ...(label === undefined ? {} : { label }) })
-    await closeVaultAlert(ctx.actor.workspaceId, item.id)
+    await closeVaultAlert(ctx.actor.workspaceId, item)
     if (item.status !== 'active') recordVaultAdded(ctx, connected)
     if (previous && previous !== connectedAccountId) {
         await revokeVaultComposioAccount(ctx.actor.workspaceId, item).catch(err => console.warn(`[vault] former Composio account of entry ${item.id} left connected:`, err instanceof Error ? err.message : err))
@@ -140,6 +140,6 @@ export async function connectVaultManaged(ctx: VaultContext, itemId: string, pro
     const { serverName } = item.managed
     await putVaultToken(ctx.conn, item.id, serverName, managedTokenBundle(provider, token))
     const connected = await patchVaultItem(ctx.conn, item.id, { status: 'active', managed: { provider: providerId, serverName, ...(email ? { accountEmail: email } : {}) }, ...(email ? { label: email } : {}) })
-    await closeVaultAlert(ctx.actor.workspaceId, item.id)
+    await closeVaultAlert(ctx.actor.workspaceId, item)
     if (item.status !== 'active') recordVaultAdded(ctx, connected)
 }

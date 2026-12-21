@@ -425,7 +425,7 @@ export async function markVaultEntryAuthorized(itemId: string, actor?: Actor, ac
     // A managed or Composio sign-in is recorded by what checked it, the callback or the claim.
     if (item.managed || item.composio) return item
     const signedIn = await patchVaultItem(ctx.conn, itemId, { status: 'active', ...(account?.label ? { label: account.label } : {}) })
-    await closeVaultAlert(ctx.actor.workspaceId, itemId)
+    await closeVaultAlert(ctx.actor.workspaceId, item)
     if (item.status !== 'active') recordVaultAdded(ctx, signedIn)
     return signedIn
 }
@@ -466,7 +466,7 @@ export async function testVaultEntry(itemId: string, actor?: Actor): Promise<Vau
     const { workspaceId } = ctx.actor
     // After the answer: the alert reads the entry again on the machine and writes to the admins.
     if (findings.lostAt) after(() => alertLostVaultEntry(workspaceId, itemId))
-    if (verdict.outcome === 'passed') after(() => closeVaultAlert(workspaceId, itemId))
+    if (verdict.outcome === 'passed') after(() => closeVaultAlert(workspaceId, item))
     return saved?.health ?? vaultItemHealthSchema.parse({ ...previous, ...findings, error: findings.error ?? undefined })
 }
 

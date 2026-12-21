@@ -24,16 +24,22 @@ import { readMembersNotificationPrefs } from '@/app/api/_services/notification-p
 type Client = SupabaseClient<Database>
 type NotificationInsert = Database['public']['Tables']['notifications']['Insert']
 
-// What closes an alert is a sign-in or a test that passes. Were neither ever to come, past a month an
-// alert left open no longer counts.
-const FORGOTTEN_AFTER_MS = 30 * 24 * 60 * 60_000
+// Each admin gets one email a day at most about an app: whether its connection keeps falling and coming
+// back (a token that expires each hour, an unsteady server), or one of its entries is left signed out
+// while another of the same app is lost next.
+const EMAIL_QUIET_MS = 24 * 60 * 60_000
 
 const alertKey = (workspaceId: number, itemId: string) => `workspace:${workspaceId}:vault:${itemId}`
+// The email names the app, not the entry: two entries of one app lost together make one email.
+const emailKey = (workspaceId: number, app: string) => `workspace:${workspaceId}:vault-app:${app.trim().toLowerCase()}`
+
+type AlertedEntry = Pick<VaultItemSummary, 'id' | 'name'>
 
 /**
  * A connection of the Vault that worked stopped working: its sign-in was refused for good, or a test
  * found its server refusing it. The admins see it in the app and on their devices, and those away get
- * one email, until it works again. Never throws: the alert must not undo what reported it.
+ * one email per app, until it works again and at most once a day. Never throws: the alert must not
+ * undo what reported it.
  */
 export async function alertLostVaultEntry(workspaceId: number, itemId: string): Promise<void> {
     try {
@@ -55,11 +61,11 @@ export async function alertLostVaultEntry(workspaceId: number, itemId: string): 
 }
 
 // A sign-in or a test that passes: the next loss is heard of again. Never throws, like the alert.
-export async function closeVaultAlert(workspaceId: number, itemId: string): Promise<void> {
+export async function closeVaultAlert(workspaceId: number, item: AlertedEntry): Promise<void> {
     try {
-        await resolveAlert(createServiceRoleClient(), alertKey(workspaceId, itemId))
+        await resolveAlert(createServiceRoleClient(), emailKey(workspaceId, item.name))
     } catch (err) {
-        console.error('[vault] failed to close the alert of a connection', workspaceId, itemId, err)
+        console.error('[vault] failed to close the alert of a connection', workspaceId, item.id, err)
     }
 }
 
@@ -104,7 +110,7 @@ async function emailAdmins(supabase: Client, workspaceId: number, item: VaultIte
     const { data: workspace } = await selectMaybeSingle(supabase, 'workspaces', ['name'] as const, { id: workspaceId })
     if (!workspace) return
     const brand = await workspaceBrand(workspaceId)
-    const alert = { workspaceId, permission: 'apps.manageShared' as const, key: alertKey(workspaceId, item.id), awayOnly: true, reopenAfterMs: FORGOTTEN_AFTER_MS, brand }
+    const alert = { workspaceId, permission: 'apps.manageShared' as const, key: emailKey(workspaceId, item.name), awayOnly: true, reopenAfterMs: EMAIL_QUIET_MS, quietForMs: EMAIL_QUIET_MS, brand }
     const adminIds = await adminsToAlert(supabase, alert)
     if (!adminIds.length) return
     const coworkers = await holders(supabase, workspaceId, item)

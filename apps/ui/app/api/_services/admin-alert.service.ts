@@ -29,12 +29,14 @@ export type AdminAlert = {
     awayOnly?: boolean
     /** Reopens an alert nobody closed for that long, in case what should have closed it was lost. */
     reopenAfterMs?: number
+    /** An admin emailed about it less than that long ago is not emailed again, even once it was closed since. */
+    quietForMs?: number
     /** The brand of the workspace, which its emails wear. */
     brand?: Brand
 }
 
 /** The admins this alert still has to reach. An alert is about the account, not about one run: the Email switch does not decide. */
-export async function adminsToAlert(supabase: Client, { workspaceId, permission, key, awayOnly, reopenAfterMs }: AdminAlert, now: Date = new Date()): Promise<string[]> {
+export async function adminsToAlert(supabase: Client, { workspaceId, permission, key, awayOnly, reopenAfterMs, quietForMs }: AdminAlert, now: Date = new Date()): Promise<string[]> {
     const adminIds = await membersWithPermission(supabase, workspaceId, permission)
     if (!adminIds.length) return []
 
@@ -42,12 +44,14 @@ export async function adminsToAlert(supabase: Client, { workspaceId, permission,
         const { error } = await supabase.from('notification_incidents').update<IncidentUpdate>({ resolved_at: now.toISOString() }).eq('source_key', key).is('resolved_at', null).lt('opened_at', new Date(now.getTime() - reopenAfterMs).toISOString())
         if (error) console.error('[alert] failed to close a stale alert', error)
     }
-    const [{ data: users }, { data: open }, presence] = await Promise.all([
+    const [{ data: users }, { data: incidents }, presence] = await Promise.all([
         selectMany(supabase, 'users', ['id', 'email_notification_prefs'] as const, { id: adminIds }),
-        selectMany(supabase, 'notification_incidents', ['user_id'] as const, { source_key: key, resolved_at: { isNull: true } }),
+        selectMany(supabase, 'notification_incidents', ['user_id', 'opened_at', 'resolved_at'] as const, { source_key: key, user_id: adminIds }),
         awayOnly ? loadPresence(supabase, adminIds) : [],
     ])
-    const told = new Set((open ?? []).map(incident => incident.user_id))
+    // Counted from the last email, not from the close: the stale close above stamps `resolved_at` now.
+    const quietSince = quietForMs ? now.getTime() - quietForMs : null
+    const told = new Set((incidents ?? []).filter(incident => !incident.resolved_at || (quietSince !== null && new Date(incident.opened_at).getTime() >= quietSince)).map(incident => incident.user_id))
     const online = new Set(presence.filter(row => isPresent(row.last_seen_at, now)).map(row => row.user_id))
     return (users ?? []).filter(user => !told.has(user.id) && !online.has(user.id) && wantsCategoryEmail(user.email_notification_prefs, 'billing')).map(user => user.id)
 }
