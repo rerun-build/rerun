@@ -33,7 +33,7 @@ export function QuotableBubble({ side, children, bubbleClassName }: QuotableBubb
     const hover = reply && <HoverReply onClick={quote} />
 
     return (
-        <div className={cn('group/bubble relative flex w-full min-w-0 items-center gap-1', isUser ? 'justify-end' : 'justify-start')}>
+        <div className={cn('group/bubble relative flex w-full min-w-0 items-start gap-1', isUser ? 'justify-end' : 'justify-start')}>
             {reply && <SwipeHint progress={swipe.offset / SWIPE_ARMED} />}
             {isUser && hover}
             <div
@@ -60,7 +60,7 @@ function HoverReply({ onClick }: { onClick: () => void }) {
                         data-message-actions=""
                         aria-label={t('replyToBubble')}
                         onClick={onClick}
-                        className="flex size-7 shrink-0 items-center justify-center rounded-full border border-border bg-popover text-muted-foreground opacity-0 shadow-sm transition-opacity group-hover/bubble:opacity-100 hover:text-foreground focus-visible:opacity-100 [@media(hover:none)]:hidden"
+                        className="sticky top-2 mt-1 flex size-7 shrink-0 items-center justify-center rounded-full border border-border bg-popover text-muted-foreground opacity-0 shadow-sm transition-opacity group-hover/bubble:opacity-100 hover:text-foreground focus-visible:opacity-100 [@media(hover:none)]:hidden"
                     >
                         <ReplyIcon className="size-3.5" />
                     </button>
@@ -76,7 +76,7 @@ function SwipeHint({ progress }: { progress: number }) {
     if (progress <= 0) return null
     const shown = Math.min(progress, 1)
     return (
-        <div aria-hidden className="pointer-events-none absolute start-1 top-1/2" style={{ opacity: shown, transform: `translateY(-50%) scale(${0.6 + shown * 0.4})` }}>
+        <div aria-hidden className="pointer-events-none absolute start-1 top-1" style={{ opacity: shown, transform: `scale(${0.6 + shown * 0.4})` }}>
             <div className={cn('flex size-7 items-center justify-center rounded-full transition-colors', progress >= 1 ? 'bg-brand text-brand-ink' : 'bg-muted text-muted-foreground')}>
                 <ReplyIcon className="size-3.5" />
             </div>

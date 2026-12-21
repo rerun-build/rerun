@@ -4,51 +4,63 @@
 export type BubbleFrame = 'bubble' | 'bare' | 'media'
 export type MessageBubble = { markdown: string; frame: BubbleFrame }
 
-type BlockKind = 'heading' | 'lead-in' | 'bare' | 'media' | 'rule' | 'text'
+type BlockKind = 'heading' | 'bare' | 'media' | 'rule' | 'text' | 'unsettled'
 
 const IMAGES_ONLY = /^(!\[[^\]\n]*\]\([^)\n]*\)\s*)+$/
 
 const TABLE_DELIMITER_ROW = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/
 
-function kindOf(block: string): BlockKind {
+// The first characters of a heading, a fence, a rule, a math block or an image while they stream in:
+// read as text, they would join the bubble before them for a character or two, then leave it.
+const UNSETTLED_START = /^ {0,3}(#{1,6}|`{1,2}|~{1,2}|\$|[-*_]( *[-*_])?|!(\[[^\]\n]*(\](\([^)\n]*)?)?)?)\s*$/
+
+const DELIMITER_ROW_START = /^\s*\|?\s*:?\s*$/
+
+function kindOf(block: string, streamedLast: boolean): BlockKind {
     const head = block.replace(/^\n+/, '')
+    if (streamedLast && UNSETTLED_START.test(head)) return 'unsettled'
     const firstLine = head.split('\n', 1)[0]
     if (/^ {0,3}#{1,6}\s/.test(firstLine)) return 'heading'
     if (/^ {0,3}(```|~~~|\$\$)/.test(firstLine) || /^( {4}|\t)/.test(firstLine)) return 'bare'
     const secondLine = head.split('\n')[1]
     if (firstLine.includes('|') && secondLine !== undefined && TABLE_DELIMITER_ROW.test(secondLine)) return 'bare'
+    if (streamedLast && /^ {0,3}\|/.test(firstLine) && (secondLine === undefined || DELIMITER_ROW_START.test(secondLine))) return 'bare'
     if (/^ {0,3}([-*_])( *\1){2,} *$/.test(head.trimEnd())) return 'rule'
     if (IMAGES_ONLY.test(head.trim())) return 'media'
-    if (/:\s*$/.test(head) && !/^ {0,3}([-*+]|\d+[.)])\s/.test(firstLine)) return 'lead-in'
     return 'text'
 }
 
 /**
- * Groups the markdown blocks of an assistant answer into the bubbles of a stack, one per beat of the
- * answer. The blocks come from a markdown block splitter (Streamdown's on the web, the same algorithm
- * on iOS), so a cut never lands inside a list, a table or a code fence. Two blocks share a bubble
- * when the first one announces the second: a heading, or a sentence ending on a colon, stays with
- * what it introduces. A horizontal rule only marks a break. Safe on a half-streamed answer: the last
- * bubble is the one still growing.
+ * Groups the markdown blocks of an assistant answer into the bubbles of a stack, one per section, so a
+ * long reply reads in a few bubbles instead of one per paragraph. The blocks come from a markdown block
+ * splitter (Streamdown's on the web, the same algorithm on mobile), so a cut never lands inside a list,
+ * a table or a code fence. A heading opens a new bubble unless it sits right under another heading; a
+ * code block, a table, a diagram or an image keeps its own frame; a horizontal rule closes the bubble
+ * before it. Safe on a half-streamed answer: a bubble only ever grows, and the last block waits until
+ * its first characters say what it is.
  */
 export function bubblesOfBlocks(blocks: string[]): MessageBubble[] {
-    const bubbles: { blocks: string[]; frame: BubbleFrame; announces: boolean }[] = []
-    for (const block of blocks) {
+    let lastIndex = blocks.length - 1
+    while (lastIndex >= 0 && !blocks[lastIndex].trim()) lastIndex--
+    const bubbles: { blocks: string[]; frame: BubbleFrame; endsOnHeading: boolean; closed: boolean }[] = []
+    for (let i = 0; i <= lastIndex; i++) {
+        const block = blocks[i]
         if (!block.trim()) continue
-        const kind = kindOf(block)
+        const kind = kindOf(block, i === lastIndex)
+        if (kind === 'unsettled') continue
         const last = bubbles.at(-1)
         if (kind === 'rule') {
-            if (last) last.announces = false
+            if (last) last.closed = true
             continue
         }
-        const announces = kind === 'heading' || kind === 'lead-in'
         const frame: BubbleFrame = kind === 'bare' || kind === 'media' ? kind : 'bubble'
-        if (frame === 'bubble' && last?.frame === 'bubble' && last.announces) {
+        const joins = kind !== 'heading' || !!last?.endsOnHeading
+        if (frame === 'bubble' && last?.frame === 'bubble' && !last.closed && joins) {
             last.blocks.push(block)
-            last.announces = announces
+            last.endsOnHeading = kind === 'heading'
             continue
         }
-        bubbles.push({ blocks: [block], frame, announces })
+        bubbles.push({ blocks: [block], frame, endsOnHeading: kind === 'heading', closed: false })
     }
     return bubbles.map(bubble => ({ markdown: bubble.blocks.map(block => block.replace(/^\n+/, '').trimEnd()).join('\n\n'), frame: bubble.frame }))
 }

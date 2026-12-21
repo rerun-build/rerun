@@ -23,7 +23,7 @@ const FRAME_CLASSES: Record<BubbleFrame, string> = {
     media: 'max-w-[88%]',
 }
 
-/** An answer drawn as a stack of bubbles, one per beat, so a long reply reads as a few short messages. */
+/** An answer drawn as a stack of bubbles, one per section. */
 export function MessageBubbles({ agentId, children, isAnimating = false, createdAt }: MessageBubblesProps) {
     const bubbles = useMemo(() => splitIntoBubbles(children), [children])
 
