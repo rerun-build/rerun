@@ -1,4 +1,4 @@
-import { mobileApi, type ConnectTarget, type CoworkerVaultAccounts, type SetVaultEntryAccessInput, type VaultAddResultView, type VaultCatalogAppView, type WorkspaceVault } from '@rerun/contracts'
+import { mobileApi, type AddVaultMcpInputView, type AddVaultSecretInputView, type ConnectTarget, type CoworkerVaultAccounts, type SetVaultEntryAccessInput, type VaultAddResultView, type VaultCatalogAppView, type WorkspaceVault } from '@rerun/contracts'
 
 import { hub, type Caller } from '@/api/client'
 
@@ -41,4 +41,13 @@ export async function setVaultEntryAccess(caller: Caller, itemId: string, access
 
 export async function removeVaultEntry(caller: Caller, itemId: string): Promise<void> {
     await hub(mobileApi.deleteVaultEntry, { ...caller, params: { id: itemId } })
+}
+
+// A server of one's own and a key of a service outside the catalog, as the web's "Other" adds them.
+export async function addOwnMcpServer(caller: Caller, input: AddVaultMcpInputView): Promise<VaultAddResultView> {
+    return hub(mobileApi.addVaultMcpServer, { ...caller, body: input })
+}
+
+export async function addOwnKey(caller: Caller, input: AddVaultSecretInputView): Promise<VaultAddResultView> {
+    return hub(mobileApi.addVaultSecret, { ...caller, body: input })
 }

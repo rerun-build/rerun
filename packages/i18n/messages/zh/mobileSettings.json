@@ -249,7 +249,9 @@
         "exclusionPlaceholder": "git push, ~/.ssh…",
         "stopAsking": "停止询问 {label}",
         "managersOnly": "只有管理员或关联它的人可以更改此项",
-        "needsEngine": "工作区的机器响应后即可使用"
+        "needsEngine": "工作区的机器响应后即可使用",
+        "link": "关联电脑",
+        "linkHint": "在电脑上打开此链接以安装 {brand}"
     },
     "voice": {
         "title": "通话语音",

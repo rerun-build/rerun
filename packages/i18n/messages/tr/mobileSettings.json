@@ -249,7 +249,9 @@
         "exclusionPlaceholder": "git push, ~/.ssh…",
         "stopAsking": "{label} için sormayı bırak",
         "managersOnly": "Bunu yalnızca bir yönetici veya bağlayan kişi değiştirebilir",
-        "needsEngine": "Çalışma alanının makinesi yanıt verdiğinde kullanılabilir"
+        "needsEngine": "Çalışma alanının makinesi yanıt verdiğinde kullanılabilir",
+        "link": "Bilgisayar bağlayın",
+        "linkHint": "{brand} uygulamasını yüklemek için bu bağlantıyı bilgisayarda açın"
     },
     "voice": {
         "title": "Arama sesi",

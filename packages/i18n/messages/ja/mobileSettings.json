@@ -249,7 +249,9 @@
         "exclusionPlaceholder": "git push, ~/.ssh…",
         "stopAsking": "{label}の確認を停止",
         "managersOnly": "変更できるのは、管理者またはリンクした本人だけです",
-        "needsEngine": "ワークスペースのマシンが応答すると利用できます"
+        "needsEngine": "ワークスペースのマシンが応答すると利用できます",
+        "link": "コンピューターをリンク",
+        "linkHint": "パソコンでこのリンクを開いて {brand} をインストール"
     },
     "voice": {
         "title": "通話の音声",

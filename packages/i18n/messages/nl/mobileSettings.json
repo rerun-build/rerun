@@ -249,7 +249,9 @@
         "exclusionPlaceholder": "git push, ~/.ssh…",
         "stopAsking": "Niet meer vragen voor {label}",
         "managersOnly": "Alleen een admin of degene die hem koppelde kan dit wijzigen",
-        "needsEngine": "Beschikbaar zodra de machine van de workspace reageert"
+        "needsEngine": "Beschikbaar zodra de machine van de workspace reageert",
+        "link": "Computer koppelen",
+        "linkHint": "Open deze link op de computer om {brand} te installeren"
     },
     "voice": {
         "title": "Gespreksstem",

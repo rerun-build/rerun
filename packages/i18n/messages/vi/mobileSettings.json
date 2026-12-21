@@ -249,7 +249,9 @@
         "exclusionPlaceholder": "git push, ~/.ssh…",
         "stopAsking": "Ngừng hỏi cho {label}",
         "managersOnly": "Chỉ quản trị viên hoặc người đã liên kết mới đổi được mục này",
-        "needsEngine": "Dùng được khi máy chủ của workspace phản hồi"
+        "needsEngine": "Dùng được khi máy chủ của workspace phản hồi",
+        "link": "Liên kết máy tính",
+        "linkHint": "Mở liên kết này trên máy tính để cài đặt {brand}"
     },
     "voice": {
         "title": "Giọng cuộc gọi",

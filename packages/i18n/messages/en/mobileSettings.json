@@ -272,7 +272,9 @@
         "exclusionPlaceholder": "git push, ~/.ssh…",
         "stopAsking": "Stop asking for {label}",
         "managersOnly": "Only an admin or the person who linked it can change this",
-        "needsEngine": "Available once the workspace's machine answers"
+        "needsEngine": "Available once the workspace's machine answers",
+        "link": "Link a computer",
+        "linkHint": "Open this link on the computer to install {brand}"
     },
     "voice": {
         "title": "Call voice",

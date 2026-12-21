@@ -249,7 +249,9 @@
         "exclusionPlaceholder": "git push, ~/.ssh…",
         "stopAsking": "Deixar de perguntar por {label}",
         "managersOnly": "Só um admin ou quem o vinculou pode alterar isto",
-        "needsEngine": "Disponível quando a máquina do workspace responder"
+        "needsEngine": "Disponível quando a máquina do workspace responder",
+        "link": "Vincular um computador",
+        "linkHint": "Abra este link no computador para instalar o {brand}"
     },
     "voice": {
         "title": "Voz da chamada",

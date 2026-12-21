@@ -249,7 +249,9 @@
         "exclusionPlaceholder": "git push, ~/.ssh…",
         "stopAsking": "Nicht mehr nach {label} fragen",
         "managersOnly": "Nur ein Admin oder die Person, die ihn verknüpft hat, kann das ändern",
-        "needsEngine": "Verfügbar, sobald die Maschine des Workspace antwortet"
+        "needsEngine": "Verfügbar, sobald die Maschine des Workspace antwortet",
+        "link": "Computer verknüpfen",
+        "linkHint": "Öffne diesen Link auf dem Computer, um {brand} zu installieren"
     },
     "voice": {
         "title": "Anrufstimme",

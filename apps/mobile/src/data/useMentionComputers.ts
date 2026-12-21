@@ -1,14 +1,26 @@
-import { listComputers } from '@/api/computers'
+import { useMemo } from 'react'
+
+import { readComputers, type ComputerSummary } from '@/api/computers'
 import { useAuth } from '@/auth/AuthProvider'
 import type { MentionComputer } from '@/components/chat/mentions'
 import { useHub } from '@/data/hub-store'
 
-// The computers `#` offers in the composer, read once for every conversation on screen. `null` until a
+// The computers linked to the workspace, read once for every screen that shows them. `null` until a
 // read has answered.
-export function useMentionComputers(): MentionComputer[] | null {
+function useComputers(): { computers: ComputerSummary[]; canLink: boolean } | null {
     const { session, me } = useAuth()
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id
-    const { value } = useHub(accessToken && workspaceId !== undefined ? `computers:${workspaceId}` : null, async () => (await listComputers({ accessToken: accessToken!, workspaceId: workspaceId! })).map(({ id, name, handle, status }) => ({ id, name, handle, online: status !== 'offline' })))
-    return value
+    return useHub(accessToken && workspaceId !== undefined ? `computers:${workspaceId}` : null, () => readComputers({ accessToken: accessToken!, workspaceId: workspaceId! })).value
+}
+
+// The computers `#` offers in the composer.
+export function useMentionComputers(): MentionComputer[] | null {
+    const read = useComputers()
+    return useMemo(() => read?.computers.map(({ id, name, handle, status }) => ({ id, name, handle, online: status !== 'offline' })) ?? null, [read])
+}
+
+// Computers is open to the caller: the settings offer to link one even before the first.
+export function useCanLinkComputers(): boolean {
+    return useComputers()?.canLink ?? false
 }

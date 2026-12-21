@@ -122,6 +122,12 @@ function NoMatch({ query, onAskRerun, onAskChief }: { query: string; onAskRerun:
     )
 }
 
+// A server or a key the catalog does not have, added from the Vault's door.
+function OwnApp({ onPress }: { onPress: () => void }) {
+    const t = useTranslations('mobileConnectors.own')
+    return <PillButton label={t('open')} variant="secondary" onPress={onPress} />
+}
+
 function MissingApp({ onPress }: { onPress: () => void }) {
     const theme = useTheme()
     const t = useTranslations('mobileConnectors')
@@ -153,12 +159,14 @@ type ConnectorsScreenProps = {
     onRetry: () => void
     onAskRerun: (() => void) | null
     onAskChief: (() => void) | null
+    // From the Vault: a server or a key of one's own.
+    onAddOwn?: (() => void) | null
     onBack: () => void
 }
 
 // "Vault and connectors": search at the bottom, Available / Connected, the featured apps then one section
 // per category. The same screen from the menu (the workspace's Vault) and from a coworker's apps.
-export function ConnectorsScreen({ coworker, connectors, failed, rowStateOf, busySlug = null, locked = false, connected, initialTab = 'available', onOpen, onSeeAll, onRetry, onAskRerun, onAskChief, onBack }: ConnectorsScreenProps) {
+export function ConnectorsScreen({ coworker, connectors, failed, rowStateOf, busySlug = null, locked = false, connected, initialTab = 'available', onOpen, onSeeAll, onRetry, onAskRerun, onAskChief, onAddOwn = null, onBack }: ConnectorsScreenProps) {
     const theme = useTheme()
     const insets = useSafeAreaInsets()
     const t = useTranslations('mobileConnectors')
@@ -195,7 +203,10 @@ export function ConnectorsScreen({ coworker, connectors, failed, rowStateOf, bus
                     <ConnectorList connectors={results} stateOf={rowStateOf} busySlug={busySlug} disabled={locked} onOpen={onOpen} />
                 </View>
             ) : (
-                <NoMatch query={asked} onAskRerun={onAskRerun} onAskChief={onAskChief} />
+                <View style={{ gap: spacing.md }}>
+                    <NoMatch query={asked} onAskRerun={onAskRerun} onAskChief={onAskChief} />
+                    {onAddOwn && <OwnApp onPress={onAddOwn} />}
+                </View>
             )
         return (
             <>
@@ -211,6 +222,7 @@ export function ConnectorsScreen({ coworker, connectors, failed, rowStateOf, bus
                         <ConnectorList connectors={section.connectors.slice(0, SECTION_PREVIEW)} stateOf={rowStateOf} busySlug={busySlug} disabled={locked} onOpen={onOpen} />
                     </View>
                 ))}
+                {onAddOwn && <OwnApp onPress={onAddOwn} />}
                 {onAskRerun && <MissingApp onPress={onAskRerun} />}
             </>
         )

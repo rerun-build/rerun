@@ -4,9 +4,11 @@ import { hub, type Caller } from '@/api/client'
 
 export type { ComputerApprovals, ComputerSummary }
 
-// The computers linked to the workspace, for the `#` menu: empty where Computers is not open yet.
-export async function listComputers(caller: Caller): Promise<ComputerSummary[]> {
-    return (await hub(mobileApi.listComputers, caller)).computers
+// The computers linked to the workspace, empty where Computers is not open yet, and whether the caller
+// may link one more, from the desktop app.
+export async function readComputers(caller: Caller): Promise<{ computers: ComputerSummary[]; canLink: boolean }> {
+    const answer = await hub(mobileApi.listComputers, caller)
+    return { computers: answer.computers, canLink: answer.canLink ?? answer.computers.length > 0 }
 }
 
 // "Always allow" on a computer's card, written before the answer goes out.

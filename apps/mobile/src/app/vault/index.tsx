@@ -50,6 +50,7 @@ export default function VaultScreen() {
             onRetry={door.reload}
             onAskRerun={ask.askRerun}
             onAskChief={ask.askChief}
+            onAddOwn={door.vault?.canAdd ? () => router.push('/connectors/own') : null}
             onBack={() => router.back()}
             connected={browse =>
                 door.vault ? (

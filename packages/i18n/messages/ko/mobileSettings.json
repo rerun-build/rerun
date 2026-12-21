@@ -249,7 +249,9 @@
         "exclusionPlaceholder": "git push, ~/.ssh…",
         "stopAsking": "{label} 묻기 중지",
         "managersOnly": "관리자나 연결한 사람만 바꿀 수 있어요",
-        "needsEngine": "워크스페이스의 머신이 응답하면 사용할 수 있어요"
+        "needsEngine": "워크스페이스의 머신이 응답하면 사용할 수 있어요",
+        "link": "컴퓨터 연결",
+        "linkHint": "컴퓨터에서 이 링크를 열어 {brand}을(를) 설치하세요"
     },
     "voice": {
         "title": "통화 음성",

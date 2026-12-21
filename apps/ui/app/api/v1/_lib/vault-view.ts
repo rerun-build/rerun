@@ -1,4 +1,4 @@
-import { agentKindOfEngineId, vaultAccountLabel, type VaultEntryState, type VaultEntryView, type VaultListing, type WorkspaceVault, type WorkspaceVaultEntry } from '@rerun/contracts'
+import { agentKindOfEngineId, vaultAccountLabel, type VaultAddResultView, type VaultItemSummary, type VaultEntryState, type VaultEntryView, type VaultListing, type WorkspaceVault, type WorkspaceVaultEntry } from '@rerun/contracts'
 
 import { neverSignedIn } from '@/lib/vault/health'
 import type { VaultAddResult } from '@/lib/vault/types'
@@ -67,4 +67,9 @@ export async function toWorkspaceVault(listing: VaultListing, workspaceId: numbe
 
 export function toVaultAddResultView(result: VaultAddResult) {
     return { status: result.status, itemId: result.item.id, account: vaultAccountLabel(result.item) ?? null }
+}
+
+// An entry added outside the catalog (a server, a key): ready, or waiting on its browser sign-in.
+export function toVaultItemAddedView(item: VaultItemSummary): VaultAddResultView {
+    return { status: item.status === 'needs_auth' ? 'needs_auth' : 'installed', itemId: item.id, account: vaultAccountLabel(item) ?? null }
 }

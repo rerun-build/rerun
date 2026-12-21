@@ -249,7 +249,9 @@
         "exclusionPlaceholder": "git push, ~/.ssh…",
         "stopAsking": "إيقاف السؤال عن {label}",
         "managersOnly": "لا يمكن تغيير هذا إلا للمسؤول أو للشخص الذي ربطه",
-        "needsEngine": "متاح عندما يستجيب جهاز مساحة العمل"
+        "needsEngine": "متاح عندما يستجيب جهاز مساحة العمل",
+        "link": "ربط حاسوب",
+        "linkHint": "افتح هذا الرابط على الحاسوب لتثبيت {brand}"
     },
     "voice": {
         "title": "صوت المكالمة",

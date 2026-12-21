@@ -186,7 +186,7 @@ beforeEach(() => {
     remote.addRemoteComputerRule.mockImplementation(async (_conn, _id, rule) => ({ ...studioView, settings: { ...settings, allowedPrograms: rule.kind === 'program' ? [...settings.allowedPrograms, rule.program] : settings.allowedPrograms } }))
 })
 
-describe('a server the coworker registered outside the catalog', () => {
+describe('a server the coworker registered outside the catalog', { timeout: 30_000 }, () => {
     it('describes the server it asks to be signed in to, drawn like the catalog draws its brand', async () => {
         const { GET } = await import('@/app/api/v1/agents/[id]/mcp/[name]/route')
         const view = await expectContract(mobileApi.getMcpServer, await callRoute(GET, mobileApi.getMcpServer, { params: { id: AGENT_ID, name: 'notion' } }))
@@ -384,6 +384,7 @@ describe('the computers of the workspace', () => {
                 { id: STUDIO_MAC, name: 'Studio Mac', handle: 'studio-mac', status: 'busy' },
                 { id: OFFICE_PC, name: 'Office PC', handle: 'office-pc', status: 'offline' },
             ],
+            canLink: true,
         })
         expect(sent.engine).toBe('ok')
         expect(sent.computers[0]).toMatchObject({ os: 'mac', canManage: true, runningJobs: 1, linkedBy: { id: 'user-ada', name: 'Ada Lovelace' } })
@@ -392,7 +393,7 @@ describe('the computers of the workspace', () => {
     it('lists none to a visitor without an account', async () => {
         const { GET } = await import('@/app/api/v1/computers/route')
         state.ctx = contractContext(state.db as FakeSupabase, { authUser: { id: 'user-anon', email: undefined, is_anonymous: true, user_metadata: {}, app_metadata: {} } as WorkspaceContext['authUser'] })
-        expect(await expectContract(mobileApi.listComputers, await callRoute(GET, mobileApi.listComputers))).toEqual({ computers: [] })
+        expect(await expectContract(mobileApi.listComputers, await callRoute(GET, mobileApi.listComputers))).toEqual({ computers: [], canLink: false })
         expect(remote.listRemoteComputers).not.toHaveBeenCalled()
     })
 

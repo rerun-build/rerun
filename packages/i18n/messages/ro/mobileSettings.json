@@ -249,7 +249,9 @@
         "exclusionPlaceholder": "git push, ~/.ssh…",
         "stopAsking": "Nu mai întrebați pentru {label}",
         "managersOnly": "Doar un administrator sau persoana care l-a conectat poate schimba asta",
-        "needsEngine": "Disponibil când mașina spațiului de lucru răspunde"
+        "needsEngine": "Disponibil când mașina spațiului de lucru răspunde",
+        "link": "Asociați un computer",
+        "linkHint": "Deschide acest link pe computer pentru a instala {brand}"
     },
     "voice": {
         "title": "Vocea apelului",

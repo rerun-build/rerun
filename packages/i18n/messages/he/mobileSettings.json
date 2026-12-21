@@ -249,7 +249,9 @@
         "exclusionPlaceholder": "git push, ~/.ssh…",
         "stopAsking": "להפסיק לשאול על {label}",
         "managersOnly": "רק מנהל או מי שקישר אותו יכולים לשנות את זה",
-        "needsEngine": "יהיה זמין כשהמכונה של סביבת העבודה תענה"
+        "needsEngine": "יהיה זמין כשהמכונה של סביבת העבודה תענה",
+        "link": "קישור מחשב",
+        "linkHint": "פתחו את הקישור הזה במחשב כדי להתקין את {brand}"
     },
     "voice": {
         "title": "קול השיחה",

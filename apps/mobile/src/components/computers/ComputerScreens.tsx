@@ -1,10 +1,10 @@
 import { FOREMAN_AGENT_ID, type ComputerApprovals as Approvals, type ComputerApprovalsPatch } from '@rerun/contracts'
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router'
 import { Fragment, useCallback, useMemo, useState } from 'react'
-import { Alert, View } from 'react-native'
+import { Alert, Platform, Share, View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
-import { getComputerApprovals, listComputers, updateComputerApprovals, type ComputerSummary } from '@/api/computers'
+import { getComputerApprovals, readComputers, updateComputerApprovals, type ComputerSummary } from '@/api/computers'
 import { useCaller } from '@/auth/useCaller'
 import { ComputerApprovals } from '@/components/computers/ComputerApprovals'
 import { SettingsSheet } from '@/components/settings/SettingsSheet'
@@ -13,6 +13,7 @@ import { Card, GROUPED_ROW_HEIGHT, Separator, SettingsRow } from '@/components/u
 import { Skeleton } from '@/components/ui/Skeleton'
 import { foremanLabel, useChiefOfStaff, useForemanName } from '@/data/useForemanName'
 import { useWorkspaceAgents } from '@/data/useWorkspaceAgents'
+import { useBrandName } from '@/data/useBrand'
 import { spacing } from '@/theme/tokens'
 import type { Coworker } from '@/types/coworker'
 
@@ -36,19 +37,44 @@ function Failed({ text }: { text: string }) {
     )
 }
 
-// The computers linked to the workspace, each opening its coworkers' modes.
+// A computer links itself from the desktop app: the phone hands its download page to the computer
+// (AirDrop, a message to oneself), as the web's Computers panel links to it.
+const DESKTOP_DOWNLOAD_URL = 'https://rerun.build/download'
+
+function shareDesktopDownload() {
+    void Share.share(Platform.OS === 'ios' ? { url: DESKTOP_DOWNLOAD_URL } : { message: DESKTOP_DOWNLOAD_URL }).catch(() => undefined)
+}
+
+function LinkComputer() {
+    const t = useTranslations('mobileSettings.computers')
+    const brand = useBrandName()
+    return (
+        <View style={{ gap: spacing.sm }}>
+            <Card>
+                <SettingsRow testID="link-computer" icon="monitor" label={t('link')} accessory="external" onPress={shareDesktopDownload} />
+            </Card>
+            <AppText variant="footnote" tone="muted" style={{ paddingHorizontal: spacing.lg }}>
+                {t('linkHint', { brand })}
+            </AppText>
+        </View>
+    )
+}
+
+// The computers linked to the workspace, each opening its coworkers' modes, and how to link another.
 export function ComputersScreen() {
     const t = useTranslations('mobileSettings.computers')
     const caller = useCaller()
     const [computers, setComputers] = useState<ComputerSummary[] | null>(null)
     const [failed, setFailed] = useState(false)
+    const [canLink, setCanLink] = useState(false)
 
     useFocusEffect(
         useCallback(() => {
             if (!caller) return
-            listComputers(caller).then(
-                list => {
-                    setComputers(list)
+            readComputers(caller).then(
+                read => {
+                    setComputers(read.computers)
+                    setCanLink(read.canLink)
                     setFailed(false)
                 },
                 () => setFailed(true)
@@ -72,6 +98,7 @@ export function ComputersScreen() {
                     ))}
                 </Card>
             )}
+            {canLink && <LinkComputer />}
         </SettingsSheet>
     )
 }
