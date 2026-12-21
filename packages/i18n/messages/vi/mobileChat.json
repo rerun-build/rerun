@@ -283,6 +283,10 @@
             "paused": "Đã tạm dừng"
         }
     },
+    "newThreadPull": {
+        "hint": "Vuốt lên để bắt đầu cuộc trò chuyện mới",
+        "release": "Thả tay để bắt đầu cuộc trò chuyện mới"
+    },
     "paidSources": {
         "count": "{count, plural, other {# nguồn}}",
         "emailsVerified": "{valid} trên {checked, plural, other {# email}} đã được xác minh",

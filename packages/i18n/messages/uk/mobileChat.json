@@ -283,6 +283,10 @@
             "paused": "Призупинено"
         }
     },
+    "newThreadPull": {
+        "hint": "Проведіть угору, щоб почати нову розмову",
+        "release": "Відпустіть, щоб почати нову розмову"
+    },
     "paidSources": {
         "count": "{count, plural, one {# джерело} few {# джерела} many {# джерел} other {# джерела}}",
         "emailsVerified": "Перевірено {valid} з {checked, plural, one {# адреси} few {# адрес} many {# адрес} other {# адреси}}",

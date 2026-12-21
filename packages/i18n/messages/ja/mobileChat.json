@@ -283,6 +283,10 @@
             "paused": "一時停止中"
         }
     },
+    "newThreadPull": {
+        "hint": "上にスワイプして新しい会話",
+        "release": "指を離して新しい会話"
+    },
     "paidSources": {
         "count": "{count, plural, other {#件のソース}}",
         "emailsVerified": "{checked, plural, other {#件のメール}}のうち{valid}件を確認済み",

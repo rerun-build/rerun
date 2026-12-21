@@ -283,6 +283,10 @@
             "paused": "일시 중지됨"
         }
     },
+    "newThreadPull": {
+        "hint": "위로 밀어 새 대화 시작",
+        "release": "손을 떼면 새 대화 시작"
+    },
     "paidSources": {
         "count": "{count, plural, other {출처 #개}}",
         "emailsVerified": "{checked, plural, other {이메일 #개}} 중 {valid}개 확인됨",

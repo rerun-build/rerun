@@ -283,6 +283,10 @@
             "paused": "În pauză"
         }
     },
+    "newThreadPull": {
+        "hint": "Glisați în sus pentru o conversație nouă",
+        "release": "Eliberați pentru o conversație nouă"
+    },
     "paidSources": {
         "count": "{count, plural, one {# sursă} few {# surse} other {# de surse}}",
         "emailsVerified": "{valid} din {checked, plural, one {# e-mail} few {# e-mailuri} other {# de e-mailuri}} verificate",

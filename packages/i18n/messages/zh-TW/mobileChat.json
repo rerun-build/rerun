@@ -283,6 +283,10 @@
             "paused": "已暫停"
         }
     },
+    "newThreadPull": {
+        "hint": "上滑開始新對話",
+        "release": "放開以開始新對話"
+    },
     "paidSources": {
         "count": "{count, plural, other {# 個來源}}",
         "emailsVerified": "{checked, plural, other {# 個電子郵件}}中已驗證 {valid} 個",

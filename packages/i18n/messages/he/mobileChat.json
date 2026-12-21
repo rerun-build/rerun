@@ -283,6 +283,10 @@
             "paused": "מושהה"
         }
     },
+    "newThreadPull": {
+        "hint": "החליקו למעלה לשיחה חדשה",
+        "release": "שחררו לשיחה חדשה"
+    },
     "paidSources": {
         "count": "{count, plural, one {מקור אחד} two {# מקורות} other {# מקורות}}",
         "emailsVerified": "אומתו {valid} מתוך {checked, plural, one {אימייל אחד} two {# אימיילים} other {# אימיילים}}",

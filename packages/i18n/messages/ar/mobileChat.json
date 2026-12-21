@@ -283,6 +283,10 @@
             "paused": "متوقف مؤقتًا"
         }
     },
+    "newThreadPull": {
+        "hint": "اسحب لأعلى لبدء محادثة جديدة",
+        "release": "أفلِت لبدء محادثة جديدة"
+    },
     "paidSources": {
         "count": "{count, plural, zero {لا مصادر} one {مصدر واحد} two {مصدران} few {# مصادر} many {# مصدرًا} other {# مصدر}}",
         "emailsVerified": "تم التحقق من {valid} من {checked, plural, zero {# رسالة بريد} one {رسالة بريد واحدة} two {رسالتي بريد} few {# رسائل بريد} many {# رسالة بريد} other {# رسالة بريد}}",

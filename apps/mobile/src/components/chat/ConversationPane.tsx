@@ -1,7 +1,7 @@
 import { FORMER_MEMBER, QUOTE_FROM_USER, approvalApproverId, appendAttachmentsRef, authorShortName, prependQuote, generalWindowOf, generalWindowStart, feedsToExtend, authorIdOf, runUsesScreen, scrollCueOf, screenSite, buildAttachmentsRef, findPendingAlert, findPendingHitl, findUnknownPendingCall, needsHuman, paidDataSourcesByTurn, pendingTakeover, quickRepliesOf, quickReplyDraft, type AgentModels, type AgentView, type PendingAlert, type SessionStatus, classifyChatError, contextStatsOf, conversationTokensOf } from '@rerun/contracts'
 import { router, useFocusEffect } from 'expo-router'
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from 'react'
-import { Alert, ScrollView, StyleSheet, View } from 'react-native'
+import { Alert, View } from 'react-native'
 import Animated, { FadeInDown, LayoutAnimationConfig } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
@@ -41,7 +41,6 @@ import { foremanLabel, useChiefOfStaff, useForemanName } from '@/data/useForeman
 import { useCoworkerApprover } from '@/data/useCoworkerAccess'
 import { useMemberProfiles } from '@/data/useMemberProfiles'
 import { useWorkspaceAgents } from '@/data/useWorkspaceAgents'
-import { CHAT_COLUMN_MAX_WIDTH } from '@/components/layout/split'
 import { AppText } from '@/components/ui/AppText'
 import { PillButton } from '@/components/ui/PillButton'
 import { spacing } from '@/theme/tokens'
@@ -81,13 +80,14 @@ import { Transcript } from './Transcript'
 import { QuoteReplyContext, useQuoteReply, type QuoteSide } from './QuoteReply'
 import { useTranscriptWindow } from './transcript-window'
 import { transcriptScrollProps } from './transcript-scroll'
+import { TranscriptScrollView } from './TranscriptScrollView'
 import { useReadAbove } from './useReadAbove'
-import { BLUR_ABOVE_FOOTER, useThreadScroll } from './useThreadScroll'
+import { useThreadScroll } from './useThreadScroll'
+import { NewThreadPullHint } from './pull-new-thread/NewThreadPullHint'
+import { usePullForNewThread } from './pull-new-thread/usePullForNewThread'
 
 // The Chief of Staff has no skill of its own: `/` is not one of its symbols.
 const FOREMAN_MENTION_TRIGGERS: readonly MentionTrigger[] = ['@', '#']
-// A stretch of earlier messages drawn above the one on screen leaves it where it was.
-const KEEP_PLACE_ABOVE = { minIndexForVisible: 0 }
 
 export type ChatCoworker = { id: string; kind: 'coworker' | 'foreman'; name: string; role: string; status: AgentView['agent']['status'] }
 
@@ -485,6 +485,9 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const transcript = { messages: shownMessages, busy: chat.busy, agentId: isForeman ? null : coworker.id, coworkerName: coworker.name, connectionNames, modelNames, fileOwner, hiddenCallId: alert?.toolCallId ?? null, skillProposals, onStopTask: stopTask, onRegenerate: pending ? undefined : regenerate, ratingOf: feedback.ratingOf, onRate: feedback.rate, paidSourcesByTurn, authorOf, startedBy: banner, threadRows, onOpenThread: openThread, onMessageActions: press.open, focusMessageId, focusRef: thread.focusRef, routineRuns, olderLeft: chat.olderLeft }
     const placeholder = answersBlock || unknownCall ? t('answerPlaceholder', { name: coworker.name }) : side.mode ? tSide('placeholder', { name: coworker.name }) : quote ? tQuote('placeholder') : tComposer('request')
 
+    const pullsNewThread = chat.history === 'ready' && chat.sessionId !== null && !empty && !chat.busy && !answersBlock && !unknownCall
+    const newThread = usePullForNewThread({ enabled: pullsNewThread, agentId: coworker.id, overGeneral: !!threadFeed })
+
     const timeChatOpen = () => {
         if (focused && chat.history === 'ready') endTiming('chat open', `${chat.messages.length} messages, ${chat.fresh ? 'from the hub' : 'kept on the phone'}`)
     }
@@ -496,19 +499,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                 <Animated.View style={[{ flex: 1, paddingBottom: LIFTS_BY_SLIDING ? insets.bottom : 0 }, lift]}>
                     <View style={{ flex: 1, justifyContent: 'flex-end' }}>
                         <ChatWallpaper />
-                        <ScrollView
-                            ref={scroll}
-                            testID="conversation-thread"
-                            style={StyleSheet.absoluteFill}
-                            contentInset={{ top: raisedAtRest }}
-                            scrollIndicatorInsets={{ top: raisedAtRest, bottom: footerHeight }}
-                            keyboardDismissMode="interactive"
-                            keyboardShouldPersistTaps="handled"
-                            scrollEventThrottle={64}
-                            maintainVisibleContentPosition={KEEP_PLACE_ABOVE}
-                            {...transcriptScrollProps({ thread, header: headerFold, above, liveScreen, readsAbove: chat.history === 'ready' && !loadingOlder, onContentSize: timeChatOpen })}
-                            contentContainerStyle={{ flexGrow: 1, justifyContent: empty ? 'center' : 'flex-end', width: '100%', maxWidth: CHAT_COLUMN_MAX_WIDTH, alignSelf: 'center', paddingTop: insets.top + headerHeight + spacing.lg, paddingBottom: footerHeight + BLUR_ABOVE_FOOTER, paddingHorizontal: spacing.xl - 4 }}
-                        >
+                        <TranscriptScrollView scrollRef={scroll} handlers={transcriptScrollProps({ thread, header: headerFold, above, liveScreen, newThread, readsAbove: chat.history === 'ready' && !loadingOlder, onContentSize: timeChatOpen })} pull={newThread} raisedAtRest={raisedAtRest} footerHeight={footerHeight} paddingTop={insets.top + headerHeight + spacing.lg} centered={empty}>
                             {chat.history === 'loading' && <ConversationSkeleton />}
                             {chat.history === 'error' && (
                                 <View style={{ alignItems: 'center', gap: spacing.md }}>
@@ -569,10 +560,11 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                                         {unknownCall && <UnknownCallBlock call={unknownCall} coworkerName={coworker.name} webUrl={webUrl} />}
                                         {limitPaused ? <LimitPauseDivider message={shownError ?? undefined} resumesAt={limitResumesAt!} onSwitchModel={errorActions.onSwitchModel} /> : shownError !== null && <ErrorCard message={shownError} onRetry={chat.regenerate} {...errorActions} />}
                                         {chat.busy && !liveScreen.inThread && !stepGroupShowsActivity(chat.messages.at(-1)) && <RunStatus coworker={coworker} phase={phase} />}
+                                        {pullsNewThread && <NewThreadPullHint progress={newThread.progress} />}
                                     </View>
                                 </LayoutAnimationConfig>
                             )}
-                        </ScrollView>
+                        </TranscriptScrollView>
                         {liveScreen.floating && (
                             <FloatingScreen top={insets.top + (headerFold.folded ? FOLDED_HEADER_HEIGHT : headerHeight) + spacing.xs} label={takeover ? t('openBrowser') : t('takeControl')} onTakeControl={takeControl}>
                                 <ScreenMirror frames={screen.frames} />

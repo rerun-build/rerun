@@ -283,6 +283,10 @@
             "paused": "Duraklatıldı"
         }
     },
+    "newThreadPull": {
+        "hint": "Yeni konuşma için yukarı kaydırın",
+        "release": "Yeni konuşma için bırakın"
+    },
     "paidSources": {
         "count": "{count, plural, one {# kaynak} other {# kaynak}}",
         "emailsVerified": "{checked, plural, one {# e-postadan} other {# e-postadan}} {valid} tanesi doğrulandı",

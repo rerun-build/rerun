@@ -283,6 +283,10 @@
             "paused": "已暂停"
         }
     },
+    "newThreadPull": {
+        "hint": "上滑开始新对话",
+        "release": "松手开始新对话"
+    },
     "paidSources": {
         "count": "{count, plural, other {# 个来源}}",
         "emailsVerified": "{checked, plural, other {# 个邮箱}}中已验证 {valid} 个",

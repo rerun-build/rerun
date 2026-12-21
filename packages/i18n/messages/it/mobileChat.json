@@ -283,6 +283,10 @@
             "paused": "In pausa"
         }
     },
+    "newThreadPull": {
+        "hint": "Scorri in su: nuova conversazione",
+        "release": "Rilascia per una nuova conversazione"
+    },
     "paidSources": {
         "count": "{count, plural, one {# fonte} other {# fonti}}",
         "emailsVerified": "{valid} su {checked, plural, one {# email} other {# email}} verificate",

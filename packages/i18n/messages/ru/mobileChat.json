@@ -283,6 +283,10 @@
             "paused": "Приостановлено"
         }
     },
+    "newThreadPull": {
+        "hint": "Проведите вверх, чтобы начать новую беседу",
+        "release": "Отпустите, чтобы начать новую беседу"
+    },
     "paidSources": {
         "count": "{count, plural, one {# источник} few {# источника} many {# источников} other {# источника}}",
         "emailsVerified": "Проверено {valid} из {checked, plural, one {# адреса} few {# адресов} many {# адресов} other {# адреса}}",

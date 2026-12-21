@@ -287,6 +287,33 @@ describeOnIos('what a conversation shows', () => {
         expect(screen.getByTestId('run-status')).toBeTruthy()
     })
 
+    describe('the pull for a new conversation', () => {
+        const hint = () => screen.queryByText('Swipe up for a new conversation')
+
+        it('says it under the last message', async () => {
+            await openPane()
+            expect(hint()).toBeTruthy()
+        })
+
+        it('says nothing on a new empty conversation', async () => {
+            chatIs({ messages: [], sessionId: null })
+            await openPane()
+            expect(hint()).toBeNull()
+        })
+
+        it('says nothing while a run works', async () => {
+            chatIs({ busy: true, status: 'streaming' })
+            await openPane({ status: 'working' })
+            expect(hint()).toBeNull()
+        })
+
+        it('says nothing while a card waits on an answer', async () => {
+            chatIs({ messages: [...conversation, asking] })
+            await openPane({ status: 'awaiting_question' })
+            expect(hint()).toBeNull()
+        })
+    })
+
     it('shows the error the run ended on, and asks again from it', async () => {
         chatIs({ error: new Error('The provider is overloaded') })
         await openPane({ status: 'error' })

@@ -283,6 +283,10 @@
             "paused": "Pausiert"
         }
     },
+    "newThreadPull": {
+        "hint": "Nach oben wischen: neue Unterhaltung",
+        "release": "Loslassen für eine neue Unterhaltung"
+    },
     "paidSources": {
         "count": "{count, plural, one {# Quelle} other {# Quellen}}",
         "emailsVerified": "{valid} von {checked, plural, one {# E-Mail} other {# E-Mails}} verifiziert",

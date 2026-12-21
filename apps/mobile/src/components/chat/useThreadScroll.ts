@@ -11,7 +11,7 @@ import { useKeyboardShown } from './useKeyboardShown'
 // them; scrolled to the end, the last message rests just above that band, sharp.
 export const BLUR_ABOVE_FOOTER = 32
 // How far above the end the thread still counts as at the bottom, and keeps following what comes.
-const AT_BOTTOM = 24
+export const AT_BOTTOM = 24
 // The transcript a conversation opens on settles at its end first; the scroll to a message comes after.
 const FOCUS_AFTER_MS = 350
 

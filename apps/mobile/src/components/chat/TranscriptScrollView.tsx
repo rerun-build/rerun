@@ -1,0 +1,52 @@
+import type { ReactNode, RefObject } from 'react'
+import { ScrollView, StyleSheet, type ScrollViewInstance } from 'react-native'
+import { GestureDetector } from 'react-native-gesture-handler'
+import Animated from 'react-native-reanimated'
+
+import { CHAT_COLUMN_MAX_WIDTH } from '@/components/layout/split'
+import { spacing } from '@/theme/tokens'
+
+import type { usePullForNewThread } from './pull-new-thread/usePullForNewThread'
+import type { transcriptScrollProps } from './transcript-scroll'
+import { BLUR_ABOVE_FOOTER } from './useThreadScroll'
+
+// A stretch of earlier messages drawn above the one on screen leaves it where it was.
+const KEEP_PLACE_ABOVE = { minIndexForVisible: 0 }
+
+type TranscriptScrollViewProps = {
+    scrollRef: RefObject<ScrollViewInstance | null>
+    handlers: ReturnType<typeof transcriptScrollProps>
+    pull: ReturnType<typeof usePullForNewThread>
+    // How far the keyboard raises the thread while it rests.
+    raisedAtRest: number
+    footerHeight: number
+    paddingTop: number
+    // The empty state sits in the middle of the screen, a transcript at its bottom.
+    centered: boolean
+    children: ReactNode
+}
+
+// The thread of a conversation, lifted on Android by the pull that opens a new one.
+export function TranscriptScrollView({ scrollRef, handlers, pull, raisedAtRest, footerHeight, paddingTop, centered, children }: TranscriptScrollViewProps) {
+    return (
+        <GestureDetector gesture={pull.androidPan}>
+            <Animated.View style={[StyleSheet.absoluteFill, pull.liftedStyle]}>
+                <ScrollView
+                    ref={scrollRef}
+                    testID="conversation-thread"
+                    style={StyleSheet.absoluteFill}
+                    contentInset={{ top: raisedAtRest }}
+                    scrollIndicatorInsets={{ top: raisedAtRest, bottom: footerHeight }}
+                    keyboardDismissMode="interactive"
+                    keyboardShouldPersistTaps="handled"
+                    scrollEventThrottle={64}
+                    maintainVisibleContentPosition={KEEP_PLACE_ABOVE}
+                    {...handlers}
+                    contentContainerStyle={{ flexGrow: 1, justifyContent: centered ? 'center' : 'flex-end', width: '100%', maxWidth: CHAT_COLUMN_MAX_WIDTH, alignSelf: 'center', paddingTop, paddingBottom: footerHeight + BLUR_ABOVE_FOOTER, paddingHorizontal: spacing.xl - 4 }}
+                >
+                    {children}
+                </ScrollView>
+            </Animated.View>
+        </GestureDetector>
+    )
+}

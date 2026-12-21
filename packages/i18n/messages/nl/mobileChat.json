@@ -283,6 +283,10 @@
             "paused": "Gepauzeerd"
         }
     },
+    "newThreadPull": {
+        "hint": "Veeg omhoog voor een nieuw gesprek",
+        "release": "Laat los voor een nieuw gesprek"
+    },
     "paidSources": {
         "count": "{count, plural, one {# bron} other {# bronnen}}",
         "emailsVerified": "{valid} van {checked, plural, one {# e-mail} other {# e-mails}} geverifieerd",
