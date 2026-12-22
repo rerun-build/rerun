@@ -32,7 +32,7 @@ export function EdgeFade({ edge, height, solid, color }: { edge: 'top' | 'bottom
                 <Defs>
                     <LinearGradient id={id} x1={vertical ? '0' : from} y1={vertical ? from : '0'} x2={vertical ? '0' : to} y2={vertical ? to : '0'}>
                         {stops.map(([offset, opacity]) => (
-                            <Stop key={offset} offset={offset} stopColor={color ?? theme.background} stopOpacity={opacity} />
+                            <Stop key={`${offset}-${opacity}`} offset={offset} stopColor={color ?? theme.background} stopOpacity={opacity} />
                         ))}
                     </LinearGradient>
                 </Defs>

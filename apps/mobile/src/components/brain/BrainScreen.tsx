@@ -10,6 +10,8 @@ import { BRAIN, BrainHeader, BrainScroll, BrainSectionHeader, EmptyState, Keyboa
 import { openSharedFile, SharedFolder, useImportFiles } from '@/components/brain/SharedFolder'
 import { useCaller } from '@/auth/useCaller'
 import { useBrain, useBrainRead } from '@/components/brain/useBrain'
+import { useReloadOnReturn } from '@/lib/reload-on-return'
+import { useInTab } from '@/components/layout/InTab'
 import { usePaneSize } from '@/components/layout/PaneSize'
 import { AppText } from '@/components/ui/AppText'
 import { CountBadge } from '@/components/ui/CountBadge'
@@ -42,6 +44,7 @@ type Ready = Extract<BrainOverview, { available: true }>
 export function BrainScreen() {
     const t = useTranslations('mobileBrain')
     const brain = useBrain()
+    const inTab = useInTab()
     // The pane the stack is drawn in: the detail column beside the list on an iPad.
     const { width } = usePaneSize()
     const [tab, setTab] = useState<BrainTab>('pages')
@@ -55,6 +58,8 @@ export function BrainScreen() {
 
     // While Rerun reads the website, the Brain is read again until its pages land.
     const reload = brain.reload
+    // A tab stays mounted: what the coworkers added meanwhile is read when it comes back on top.
+    useReloadOnReturn(reload)
     useEffect(() => {
         if (!seeding || !empty) return
         const timer = setInterval(() => void reload(), SEED_POLL_MS)
@@ -122,7 +127,7 @@ export function BrainScreen() {
                 </ScrollView>
             )}
 
-            <BrainHeader onBack={() => router.back()} title={showTabs ? undefined : t('title')} center={showTabs ? <BrainTabs tab={tab} onTab={goTo} /> : undefined} />
+            <BrainHeader onBack={inTab ? undefined : () => router.back()} title={showTabs ? undefined : t('title')} center={showTabs ? <BrainTabs tab={tab} onTab={goTo} /> : undefined} />
 
             {showTabs && (
                 <KeyboardDock>

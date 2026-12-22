@@ -1,6 +1,6 @@
 import { FOREMAN_AGENT_ID } from '@rerun/contracts'
-import { router, useFocusEffect } from 'expo-router'
-import { useCallback, useMemo, useRef } from 'react'
+import { router } from 'expo-router'
+import { useMemo } from 'react'
 
 import { useAuth } from '@/auth/AuthProvider'
 import { LAST_CONVERSATION } from '@/components/chat/conversation-pages'
@@ -33,18 +33,6 @@ export function useAskForApp(): { askRerun: (() => void) | null; askChief: (() =
     const chiefOfStaff = useChiefOfStaff()
     const askRerun = supportAction(me)
     return { askRerun, askChief: chiefOfStaff ? () => router.push({ pathname: '/chat/[id]', params: { id: LAST_CONVERSATION } }) : null }
-}
-
-// Reads the door again each time the screen comes back on top (a sheet closed over it), not on its
-// first showing, which its own read covers.
-export function useReloadOnReturn(reload: () => void) {
-    const shown = useRef(false)
-    useFocusEffect(
-        useCallback(() => {
-            if (shown.current) reload()
-            shown.current = true
-        }, [reload])
-    )
 }
 
 // A row of the catalog opened, from either door. A paid app opens its own screen, with its accounts. From the Vault, what it holds of the app opens that

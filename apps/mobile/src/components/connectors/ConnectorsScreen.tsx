@@ -61,16 +61,16 @@ export function SectionHeading({ title, onSeeAll }: { title: string; onSeeAll?: 
 
 // The header of a page of the screen: the back button on glass and, opened from a coworker, its face
 // in a glass disc over its name, as a conversation's header.
-export function ConnectorsHeader({ coworker, onBack, height }: { coworker: ConnectorsCoworker | null; onBack: () => void; height: number }) {
+export function ConnectorsHeader({ coworker, onBack, height }: { coworker: ConnectorsCoworker | null; onBack?: () => void; height: number }) {
     const t = useTranslations('mobileConnectors')
     const insets = useSafeAreaInsets()
     return (
         <>
             <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0 }}>
-                <EdgeFade edge="top" height={insets.top + height} solid={insets.top} />
+                <EdgeFade edge="top" height={insets.top + (height || spacing.lg)} solid={insets.top} />
             </View>
             <View style={{ position: 'absolute', top: insets.top + spacing.xs, left: spacing.lg, right: spacing.lg, height }}>
-                <GlassButton symbol="chevron-left" label={t('back')} onPress={onBack} />
+                {onBack && <GlassButton symbol="chevron-left" label={t('back')} onPress={onBack} />}
                 {coworker && (
                     <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: GLASS_BUTTON_SIZE + spacing.sm, right: GLASS_BUTTON_SIZE + spacing.sm, alignItems: 'center' }}>
                         <GlassSurface glassEffectStyle="regular" style={{ width: DISC, height: DISC, borderRadius: DISC / 2, alignItems: 'center', justifyContent: 'center' }}>
@@ -161,7 +161,8 @@ type ConnectorsScreenProps = {
     onAskChief: (() => void) | null
     // From the Vault: a server or a key of one's own.
     onAddOwn?: (() => void) | null
-    onBack: () => void
+    // None in a tab of the Home: the title goes up where the back button was.
+    onBack?: () => void
 }
 
 // "Vault and connectors": search at the bottom, Available / Connected, the featured apps then one section
@@ -175,7 +176,8 @@ export function ConnectorsScreen({ coworker, connectors, failed, rowStateOf, bus
     const [query, setQuery] = useState('')
     const asked = query.trim()
     const searching = asked.length > 0
-    const top = insets.top + spacing.xs + headerHeight(coworker) + spacing.lg
+    const header = onBack || coworker ? headerHeight(coworker) : 0
+    const top = insets.top + spacing.xs + header + spacing.lg
     const results = useMemo(() => (connectors && searching ? searchConnectors(connectors, asked) : []), [connectors, searching, asked])
     const featured = useMemo(() => (connectors ? featuredConnectors(connectors) : []), [connectors])
     const sections = useMemo(() => (connectors ? connectorSections(connectors) : []), [connectors])
@@ -249,7 +251,7 @@ export function ConnectorsScreen({ coworker, connectors, failed, rowStateOf, bus
                 </View>
             </ScrollView>
             <BottomSearchBar value={query} onChangeText={setQuery} placeholder={t('search')} inset={PAGE_GUTTER} />
-            <ConnectorsHeader coworker={coworker} onBack={onBack} height={headerHeight(coworker)} />
+            <ConnectorsHeader coworker={coworker} onBack={onBack} height={header} />
         </View>
     )
 }
