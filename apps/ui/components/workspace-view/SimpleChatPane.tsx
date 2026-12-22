@@ -71,7 +71,6 @@ export const SimpleChatPane = memo(function SimpleChatPane({ chats, onChatsChang
                     className="absolute inset-0 flex flex-col"
                 >
                     <AgentPanelChat
-                        presentation="docked"
                         surfaceClassName={SHELL_SURFACE}
                         agentId={id}
                         agentName={agents.find(a => a.id === id)?.name ?? tAgent('panelsShared.yourCoworker')}

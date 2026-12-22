@@ -1064,7 +1064,6 @@
         "closePanel": "關閉面板"
     },
     "agentPanel": {
-        "threads": "對話",
         "coworkerCard": "同事卡片"
     },
     "agentAccessRow": {

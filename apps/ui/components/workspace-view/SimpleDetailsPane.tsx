@@ -56,7 +56,6 @@ export function SimpleDetailsPane({ agent, open, slideIn, screen, onScreenChange
                     working={working}
                     servicesNeedConfig={servicesNeedConfig}
                     needsMachineReason={needsMachineReason}
-                    presentation="docked"
                 />
             )}
         </PanelSteps>

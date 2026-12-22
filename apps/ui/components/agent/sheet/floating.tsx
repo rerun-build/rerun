@@ -8,24 +8,6 @@ import { cn } from '@/lib/utils'
 
 export const SURFACE_EASE = [0.22, 1, 0.36, 1] as const
 
-/**
- * Under what floats over the thread: it stays readable, but clearly behind, so a pill is never mistaken for a message.
- * `tall` reaches below the row of open conversations, so a tab never sits on a message either. It overlaps the top of the
- * thread, so it only shows once the conversation has scrolled: at rest the first message stays sharp.
- */
-export function TopVeil({ tall = false }: { tall?: boolean }) {
-    return (
-        <div
-            className={cn(
-                'pointer-events-none absolute inset-x-0 top-0 z-10 bg-gradient-to-b from-background via-background/85 to-transparent',
-                tall
-                    ? 'h-40 [opacity:var(--chat-veil,0)] transition-opacity duration-200 [mask-image:linear-gradient(to_bottom,black_60%,transparent)]'
-                    : 'h-28 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]'
-            )}
-        />
-    )
-}
-
 export function Scrim({ onClose }: { onClose: () => void }) {
     const t = useTranslations('agent.floating')
     return (
@@ -55,23 +37,5 @@ export function FloatingSurface({ receded = false, className, children }: { rece
         >
             {children}
         </motion.div>
-    )
-}
-
-export function FloatingPill({ label, onClick, active = false, className, children }: { label: string; onClick: () => void; active?: boolean; className?: string; children: ReactNode }) {
-    return (
-        <button
-            type="button"
-            aria-label={label}
-            aria-expanded={active}
-            onClick={onClick}
-            className={cn(
-                'flex h-10 items-center gap-2 rounded-full border border-border/50 bg-background/85 px-3 text-sm shadow-sm backdrop-blur-xl transition-colors hover:bg-accent',
-                active && 'border-primary/40 ring-1 ring-primary/40',
-                className
-            )}
-        >
-            {children}
-        </button>
     )
 }

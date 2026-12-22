@@ -449,7 +449,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
 
     return (
         <FeatureRequestConversationProvider value={featureRequestConversation}>
-            <div ref={chatRootRef} data-chat-scrolled={active && scrollEdges.top > 0 ? '' : undefined} data-quote-enabled={canQuote || undefined} className="relative flex flex-1 flex-col overflow-hidden">
+            <div ref={chatRootRef} data-quote-enabled={canQuote || undefined} className="relative flex flex-1 flex-col overflow-hidden">
                 {header}
                 {/* An opened conversation lands on its latest message without scrolling the history
                     in front of the user. */}

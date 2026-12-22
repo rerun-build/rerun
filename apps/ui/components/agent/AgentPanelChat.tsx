@@ -14,13 +14,12 @@ import { useRealtimeSubscription } from '@/supabase/useRealtimeSubscription'
 import { bestEffort } from '@rerun/contracts'
 import { SLIDE } from '@rerun/ui/motion'
 import { useUiDirection } from '@rerun/ui/locale'
-import { AnimatePresence, motion } from 'motion/react'
+import { motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { AgentSheetChat } from '@/components/agent/AgentSheetChat'
 import { useTabTravel } from '@/hooks/useTabTravel'
 import { AgentChatsList, type ChatsFilter } from '@/components/agent/sheet/AgentChatsList'
-import { FloatingSurface } from '@/components/agent/sheet/floating'
 import { OpenChatsTabs } from '@/components/agent/sheet/OpenChatsTabs'
 import { useResetGeneral } from '@/components/agent/sheet/ResetGeneralDialog'
 import { ResumeChatPill } from '@/components/agent/sheet/ResumeChatPill'
@@ -57,16 +56,14 @@ type AgentPanelChatProps = {
     selected: boolean
     openSessionRequest?: { sessionId: string; title: string; runId: string | null } | null
     onOpenSessionConsumed?: () => void
-    // The list of this coworker's conversations, floating over the thread while it is open.
+    // The list of this coworker's conversations, open from a button of the header, its dot lit while a conversation needs the person.
     chats: ChatsFilter | null
     onCloseChats: () => void
-    // Docked only: the list opens from a button of the header, its dot lit while a conversation needs the person.
     onOpenChats?: () => void
     chatsAttention?: number
-    // `floating`: the panel over the board, its tabs under the pills that float above the thread.
-    // `docked`: a column of its own, its tabs a header in the flow, with `headerStart` at their left and the conversations button at their right.
-    presentation?: 'floating' | 'docked'
+    // The header: `headerStart` at the left of the tabs, the conversations button then `headerEnd` at their right.
     headerStart?: ReactNode
+    headerEnd?: ReactNode
     // Docked on the shell's frame: the tabs stay on the frame as a browser's, the conversation and its
     // composer in a surface drawn with these classes, under the active tab.
     surfaceClassName?: string
@@ -75,7 +72,7 @@ type AgentPanelChatProps = {
     onNewThreadConsumed?: () => void
 }
 
-export function AgentPanelChat({ agentId, agentName, selected, openSessionRequest, onOpenSessionConsumed, chats, onCloseChats, onOpenChats, chatsAttention = 0, presentation = 'floating', headerStart, surfaceClassName, newThreadRequest = false, onNewThreadConsumed }: AgentPanelChatProps) {
+export function AgentPanelChat({ agentId, agentName, selected, openSessionRequest, onOpenSessionConsumed, chats, onCloseChats, onOpenChats, chatsAttention = 0, headerStart, headerEnd, surfaceClassName, newThreadRequest = false, onNewThreadConsumed }: AgentPanelChatProps) {
     const t = useTranslations('agent.agentPanelChat')
     const tView = useTranslations('workspaceView.chat')
     const sessionTabs = useSessionTabs(agentId)
@@ -239,7 +236,6 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
         [updateTabTitle]
     )
     const tabRename = useSessionRename(renameSession)
-    const tabRenameFailed = tabRename.rename?.status === 'error' && tabs.some(tab => tab.id === tabRename.rename?.id)
 
     useEffect(() => {
         if (!openSessionRequest) return
@@ -301,8 +297,7 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
         },
     })
 
-    const docked = presentation === 'docked'
-    const onFrame = docked && surfaceClassName !== undefined
+    const onFrame = surfaceClassName !== undefined
     const openChatsTabs = <OpenChatsTabs look={onFrame ? 'browser' : 'chip'} tabs={tabs} activeIndex={activeIndex} onSelect={selectTab} onClose={requestCloseTab} onCloseOthers={closeOtherThreads} onCreate={createNew} onMove={moveTab} rename={tabRename} unseenIds={unseenIds} onResetGeneral={generalWorking ? undefined : generalReset.request} />
     // Closing sets `chats` to null while the popover is still fading out: its list stays on the last filter until it has left.
     const [lastChats, setLastChats] = useState(chats)
@@ -333,40 +328,33 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
     )
 
     return (
-        <div className={cn('flex flex-col h-full', docked && '[--chat-column:48rem] **:data-[slot=chat-footer]:border-t-0')}>
-            {docked ? (
-                <div className={cn('flex min-h-12 shrink-0 items-center gap-1 px-2', onFrame && 'relative z-10 items-end [--accent:var(--shell-hover)] *:not-data-[slot=tabs]:mb-1.5')}>
-                    {headerStart}
-                    <div data-slot="tabs" className="min-w-0 flex-1">
-                        {openChatsTabs}
-                    </div>
-                    <Popover open={chats !== null} onOpenChange={open => (open ? onOpenChats?.() : onCloseChats())}>
-                        <PopoverTrigger asChild>
-                            <Button variant="ghost" size="icon-sm" aria-label={tView('allConversations')} className={cn(chats && 'bg-accent')}>
-                                <span className="relative flex">
-                                    <MessageCircle className="size-4" />
-                                    {chatsAttention > 0 && <span className="absolute -top-1 -end-1 size-2 rounded-full bg-destructive ring-2 ring-background" />}
-                                </span>
-                            </Button>
-                        </PopoverTrigger>
-                        {/* A menu item or a dialog that opens the list hands the focus back to where it came from: only a click outside or Escape closes it. A field keeps its own Escape. */}
-                        <PopoverContent
-                            align="end"
-                            onFocusOutside={event => event.preventDefault()}
-                            onEscapeKeyDown={event => isTypingTarget(event.target) && event.preventDefault()}
-                            className="max-h-[min(36rem,var(--radix-popover-content-available-height))] w-[min(620px,calc(100vw-1.5rem))] gap-0 overflow-hidden p-0"
-                        >
-                            {chatsList}
-                        </PopoverContent>
-                    </Popover>
+        <div className="flex h-full flex-col [--chat-column:48rem] **:data-[slot=chat-footer]:border-t-0">
+            <div className={cn('flex min-h-12 shrink-0 items-center gap-1 px-2', onFrame && 'relative z-10 items-end [--accent:var(--shell-hover)] *:not-data-[slot=tabs]:mb-1.5')}>
+                {headerStart}
+                <div data-slot="tabs" className="min-w-0 flex-1">
+                    {openChatsTabs}
                 </div>
-            ) : (
-                <>
-                    {/* Room for the pills that float over the top of the panel, and the open conversations under them. */}
-                    <div className={cn('shrink-0', tabRenameFailed ? 'h-[7.25rem]' : 'h-24')} />
-                    {selected && <div className="absolute inset-x-0 top-[3.75rem] z-20">{openChatsTabs}</div>}
-                </>
-            )}
+                <Popover open={chats !== null} onOpenChange={open => (open ? onOpenChats?.() : onCloseChats())}>
+                    <PopoverTrigger asChild>
+                        <Button variant="ghost" size="icon-sm" aria-label={tView('allConversations')} className={cn(chats && 'bg-accent')}>
+                            <span className="relative flex">
+                                <MessageCircle className="size-4" />
+                                {chatsAttention > 0 && <span className="absolute -top-1 -end-1 size-2 rounded-full bg-destructive ring-2 ring-background" />}
+                            </span>
+                        </Button>
+                    </PopoverTrigger>
+                    {/* A menu item or a dialog that opens the list hands the focus back to where it came from: only a click outside or Escape closes it. A field keeps its own Escape. */}
+                    <PopoverContent
+                        align="end"
+                        onFocusOutside={event => event.preventDefault()}
+                        onEscapeKeyDown={event => isTypingTarget(event.target) && event.preventDefault()}
+                        className="max-h-[min(36rem,var(--radix-popover-content-available-height))] w-[min(620px,calc(100vw-1.5rem))] gap-0 overflow-hidden p-0"
+                    >
+                        {chatsList}
+                    </PopoverContent>
+                </Popover>
+                {headerEnd}
+            </div>
             <div data-shell-surface={onFrame ? '' : undefined} className={cn('flex min-h-0 flex-1 flex-col', surfaceClassName)}>
                 {/* Skipping hides the gate, not the fact that the agent still has nothing connected. */}
                 {setup.pending && setup.skipped && (
@@ -430,13 +418,6 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
                     })}
                 </div>
             </div>
-            <AnimatePresence>
-                {!docked && chats && (
-                    <FloatingSurface key="chats" className="top-16 start-3 w-[min(620px,calc(100%-1.5rem))]">
-                        {chatsList}
-                    </FloatingSurface>
-                )}
-            </AnimatePresence>
             {generalReset.dialog}
             <CloseRunningTabDialog
                 open={pendingCloseIndex !== null}

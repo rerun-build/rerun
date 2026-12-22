@@ -3,7 +3,7 @@ import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-// A screen opened from the coworker's card grows over the thread, its pills, the scrim and the card,
+// A screen opened from the coworker's card grows over the thread, its header, the scrim and the card,
 // all kept mounted underneath. Kept painted too, their blurred and faded layers ran a phone's GPU out of
 // tiles: on Android Chrome the Apps screen showed holes, a black block and the card through it (RER-93).
 
@@ -18,7 +18,7 @@ type BoardState = {
     agentDataFocus: null
 }
 
-const mocks = vi.hoisted(() => ({ board: null as unknown as BoardState }))
+const mocks = vi.hoisted(() => ({ board: null as unknown as BoardState, chatsAttention: null as number | null }))
 
 vi.mock('@/stores/board.store', () => ({
     useBoardStore: Object.assign((select: (state: BoardState) => unknown) => select(mocks.board), { getState: () => mocks.board }),
@@ -27,7 +27,16 @@ vi.mock('@/stores/desktop.store', () => ({ useDesktopStore: (select: (state: { o
 vi.mock('@/components/layout/SidePanel', () => ({
     SidePanel: ({ children }: { children: React.ReactNode }) => createElement('div', { 'data-side-panel-body': true }, children),
 }))
-vi.mock('@/components/agent/AgentPanelChat', () => ({ AgentPanelChat: ({ agentId }: { agentId: string }) => createElement('div', { 'data-chat': agentId }) }))
+vi.mock('@/components/agent/AgentPanelChat', () => ({
+    AgentPanelChat: ({ agentId, headerStart, headerEnd, chatsAttention }: { agentId: string; headerStart: React.ReactNode; headerEnd: React.ReactNode; chatsAttention: number }) => {
+        mocks.chatsAttention = chatsAttention
+        return createElement('div', { 'data-chat': agentId }, headerStart, headerEnd)
+    },
+}))
+vi.mock('@/components/workspace-view/DetailsToggle', () => ({
+    CardToggle: ({ label, onToggle }: { label: string; onToggle: () => void }) => createElement('button', { type: 'button', 'aria-label': label, onClick: onToggle }),
+}))
+vi.mock('@rerun/ui/inbox', () => ({ CoworkerFace: () => null }))
 vi.mock('@/components/agent/sheet/AgentCard', () => ({
     AgentCard: ({ onOpen }: { onOpen: (tab: string, from: HTMLElement, shape: string) => void }) =>
         createElement('div', { 'data-card': true }, createElement('button', { type: 'button', onClick: (event: React.MouseEvent<HTMLButtonElement>) => onOpen('services', event.currentTarget, 'tile') }, 'Apps')),
@@ -40,11 +49,8 @@ vi.mock('@/components/agent/AgentLockedOverlay', () => ({ AgentLockedOverlay: ()
 vi.mock('@/components/desktop/AgentDesktopView', () => ({ AgentDesktopView: () => null }))
 vi.mock('@/components/dialogs/DeleteAgentDialog', () => ({ DeleteAgentDialog: () => null }))
 vi.mock('@/components/agent/share/ShareAgentDialog', () => ({ ShareAgentDialog: () => null }))
-vi.mock('@/hooks/useAgentBuddyMood', () => ({ useAgentBuddyMood: () => 'idle' }))
 vi.mock('@/hooks/useConnectorServices', () => ({ useConnectorServices: () => ({ needsConfig: false }) }))
 vi.mock('@/hooks/useWorkspaceAccess', () => ({ useWorkspaceAccess: () => ({ access: 'live', needsMachineReason: null }) }))
-vi.mock('@rerun/ui', () => ({ BorderBeam: () => null }))
-vi.mock('@rerun/ui/iso-grid', () => ({ AgentBuddy: () => null }))
 
 // happy-dom's Web Animations reject on cancel, which motion does on every retarget: without them motion
 // runs its own frame loop, which completes like a browser's.
@@ -80,7 +86,7 @@ async function mount() {
 
 const underneath = () => ({
     thread: query('[data-chat="a1"]'),
-    namePill: query('button[aria-label="Coworker card"]'),
+    face: query('button[aria-label="Coworker card"]'),
     scrim: query('button[aria-label="Back to the chat"]'),
     card: query('[data-card]'),
 })
@@ -114,7 +120,7 @@ describe('AgentPanel, a screen opened from the card', () => {
 
         await vi.waitFor(() => expect(underneath().scrim).toBeNull(), { timeout: 3000 })
         const layers = underneath()
-        expect(layers.namePill).toBeNull()
+        expect(painted(layers.face)).toBe(false)
         expect(layers.thread).not.toBeNull()
         expect(painted(layers.thread)).toBe(false)
         expect(layers.card).not.toBeNull()
@@ -142,18 +148,17 @@ describe('AgentPanel, a screen opened from the card', () => {
 
         const layers = underneath()
         expect(painted(layers.thread)).toBe(true)
-        expect(painted(layers.namePill)).toBe(true)
+        expect(painted(layers.face)).toBe(true)
         expect(painted(layers.scrim)).toBe(true)
         expect(painted(layers.card)).toBe(true)
     })
 
-    it('opens a screen reached by a link in place of the thread, with no card or pills behind it', async () => {
+    it('opens a screen reached by a link in place of the thread, with no card behind it', async () => {
         mocks.board.agentFileFocus = { agentId: 'a1', path: 'notes.md' }
         await mount()
 
         expect(painted(find('[data-screen]'))).toBe(true)
         expect(container.querySelector('[data-card]')).toBeNull()
-        expect(container.querySelector('button[aria-label="Coworker card"]')).toBeNull()
         expect(find('[data-chat="a1"]').parentElement?.className).toBe('hidden')
     })
 
@@ -173,13 +178,13 @@ describe('AgentPanel, a screen opened from the card', () => {
 })
 
 describe('AgentPanel, the conversations button', () => {
-    it('stays a plain bubble named Conversations, with no count, while conversations are running (RER-657)', async () => {
+    it('lights no dot while conversations are running, only when one needs the person (RER-657)', async () => {
         mocks.board.sessions = [
             { id: 's1', agentId: 'a1', status: 'working' },
             { id: 's2', agentId: 'a1', status: 'working' },
             { id: 's3', agentId: 'a1', status: 'idle' },
         ]
         await mount()
-        expect(button('Conversations').textContent).toBe('')
+        expect(mocks.chatsAttention).toBe(0)
     })
 })

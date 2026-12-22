@@ -1180,7 +1180,6 @@
         "closePanel": "Close panel"
     },
     "agentPanel": {
-        "threads": "Conversations",
         "coworkerCard": "Coworker card"
     },
     "agentAccessRow": {

@@ -1064,7 +1064,6 @@
         "closePanel": "パネルを閉じる"
     },
     "agentPanel": {
-        "threads": "会話",
         "coworkerCard": "コワーカーカード"
     },
     "agentAccessRow": {

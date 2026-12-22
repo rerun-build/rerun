@@ -1064,7 +1064,6 @@
         "closePanel": "Fermer le panneau"
     },
     "agentPanel": {
-        "threads": "Conversations",
         "coworkerCard": "Fiche du coworker"
     },
     "agentAccessRow": {

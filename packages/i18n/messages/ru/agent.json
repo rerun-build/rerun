@@ -1064,7 +1064,6 @@
         "closePanel": "Закрыть панель"
     },
     "agentPanel": {
-        "threads": "Беседы",
         "coworkerCard": "Карточка коллеги"
     },
     "agentAccessRow": {

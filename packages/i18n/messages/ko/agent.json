@@ -1064,7 +1064,6 @@
         "closePanel": "패널 닫기"
     },
     "agentPanel": {
-        "threads": "대화",
         "coworkerCard": "동료 카드"
     },
     "agentAccessRow": {

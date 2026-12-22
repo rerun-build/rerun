@@ -120,7 +120,6 @@ export function ForemanCard({ onClose, active = true, children }: { onClose: () 
                     working={working}
                     servicesNeedConfig={servicesNeedConfig}
                     needsMachineReason={null}
-                    presentation="docked"
                     withoutDestinations={hasAgentScreens ? undefined : FOREMAN_AGENT_SCREENS}
                     extraRows={canConfigure && <ForemanCheckinsRow active={active} onOpen={() => setScreen('checkins')} />}
                 >
