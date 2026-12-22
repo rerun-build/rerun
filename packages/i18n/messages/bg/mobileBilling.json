@@ -1,0 +1,175 @@
+{
+    "paywall": {
+        "title": "Преминете към {brand} Pro",
+        "trialEnded": {
+            "title": "Пробният ви период свърши",
+            "subtitle": "Колегите ви са на пауза."
+        },
+        "close": "Затваряне",
+        "perks": {
+            "subscriptions": "Свържете <b>ИИ абонамента</b> по свой избор",
+            "coworkers": "<b>Неограничени колеги</b> на работа",
+            "team": "Поканете <b>целия си екип</b>",
+            "runs": "<b>Неограничени изпълнения</b>",
+            "models": "<b>Умни модели</b> в комплекта",
+            "apps": "Свържете <b>{count}+ приложения</b>",
+            "logos": "Claude, ChatGPT и Grok",
+            "modelsInfo": "Вижте съвместимите модели"
+        },
+        "plan": {
+            "monthly": "Месечно",
+            "yearly": "Годишно",
+            "popular": "Популярен",
+            "save": "−{percent}%",
+            "trial": "{days, plural, one {# ден безплатно} other {# дни безплатно}}",
+            "perMonthHint": "{price}/мес.",
+            "priceMonthly": "{price}/мес.",
+            "priceYearly": "{price}/год.",
+            "perMonth": "/мес.",
+            "perYear": "/год."
+        },
+        "renew": {
+            "afterTrial": "{days, plural, one {# ден безплатно} other {# дни безплатно}}, след това {price}/месец. Отказ по всяко време.",
+            "monthly": "Подновява се месечно. Отказ по всяко време.",
+            "yearly": "Годишно подновяване. Отказ по всяко време."
+        },
+        "cta": {
+            "startTrial": "Безплатен пробен период",
+            "subscribe": "Абониране"
+        },
+        "links": {
+            "terms": "Условия",
+            "privacy": "Поверителност",
+            "restore": "Възстановяване"
+        },
+        "web": "Абонирайте се в уеб",
+        "failed": "Покупката не се осъществи. Не сте таксувани.",
+        "unapplied": "Платено, още не е приложено. Опитайте Възстановяване след малко.",
+        "nothingToRestore": {
+            "title": "Нищо за възстановяване",
+            "message": "Към този профил няма свързан абонамент за {brand} Pro."
+        },
+        "pro": {
+            "title": "Вие сте на {brand} Pro",
+            "manage": "Управление на абонамента",
+            "web": "Абонирани сте през уеб: управлявайте го от профила си в {brand}.",
+            "otherStore": "{store, select, apple {Абонирани сте през App Store} other {Абонирани сте през Google Play}}: управлявайте го там."
+        }
+    },
+    "welcome": {
+        "badge": "{brand} Pro",
+        "title": "Добре дошли в {brand} Pro",
+        "body": "Колегите ви могат да се заемат с работа.",
+        "cta": "Продължаване"
+    },
+    "noPlan": {
+        "title": "Колегите ви чакат",
+        "body": "{days, plural, one {# ден безплатно} other {# дни безплатно}}, след това {price}/месец.",
+        "cta": "Безплатен пробен период",
+        "bodyNoTrial": "{price}/месец. Отказ по всяко време.",
+        "upgrade": "Надграждане"
+    },
+    "subscription": {
+        "title": "Абонамент",
+        "plan": "План",
+        "pro": "{brand} Pro",
+        "monthly": "Месечно",
+        "yearly": "Годишно",
+        "renews": "Подновява се на {date}",
+        "ends": "Свършва на {date}",
+        "trialEnds": "Пробният свършва {date}",
+        "trial": "Пробен период",
+        "source": {
+            "apple": "App Store",
+            "google": "Google Play",
+            "web": "Уеб"
+        },
+        "manage": {
+            "apple": "Управление в App Store",
+            "google": "Управление в Google Play"
+        },
+        "restore": "Възстановяване на покупките",
+        "web": "Управление в уеб",
+        "credit": "Кредит",
+        "balance": "{amount} кредита",
+        "addCredit": "Добавяне на кредит",
+        "options": "Опции",
+        "off": "Изкл.",
+        "addon": {
+            "machine": "Машина",
+            "storage": "Хранилище",
+            "linkedin": "LinkedIn Pro",
+            "whatsapp": "WhatsApp Pro",
+            "slack": "Slack Pro"
+        },
+        "storageValue": "+{gb} GB",
+        "accounts": "{count, plural, one {# профил} other {# профила}}",
+        "size": {
+            "small": "Малка",
+            "medium": "Средна",
+            "large": "Голяма"
+        },
+        "upgrade": "Преминете към Pro"
+    },
+    "sheet": {
+        "credit": {
+            "title": "Добавяне на кредит",
+            "reason": "Кредитът свърши",
+            "pack": "{count} кредита"
+        },
+        "machine": {
+            "title": "По-голяма машина",
+            "reason": "Машината ви е пълна",
+            "specs": "{cpu} vCPU · {ram} GB"
+        },
+        "storage": {
+            "title": "Повече хранилище",
+            "reason": "Хранилището е почти пълно",
+            "level": "+{gb} GB"
+        },
+        "slot": {
+            "title": "{app}",
+            "reason": "Безплатният ви профил е зает"
+        },
+        "current": "Текущ",
+        "perMonth": "{price}/мес.",
+        "buy": "Купете · {price}",
+        "subscribe": "Абонирайте се · {price}/мес.",
+        "choose": "Купуване",
+        "web": "Купете в уеб",
+        "held": {
+            "storage": "+{gb} GB в уеб",
+            "slot": "{count, plural, one {+# профил} other {+# профила}} в уеб",
+            "machine": "{size} в уеб"
+        }
+    },
+    "trialNotice": {
+        "line": "Безплатен пробен период · {days, plural, one {остава # ден} other {остават # дни}}",
+        "cta": "Преминете към Pro"
+    },
+    "models": {
+        "title": "Свържете ИИ по свой избор",
+        "subtitle": "Колегите ви работят с вашия абонамент или API ключ. Моделите на {brand} остават включени.",
+        "subscriptions": "Вашите абонаменти",
+        "apiKeys": "Вашите API ключове",
+        "included": "Включено в Pro",
+        "line": "{models} и още {count, plural, one {#} other {#}}",
+        "openrouter": "и още стотици",
+        "custom": {
+            "name": "Вашият сървър",
+            "line": "Всеки OpenAI-съвместим сървър"
+        },
+        "ok": "Разбрах"
+    },
+    "paused": {
+        "body": "Планът ви няма свободно място за колега.",
+        "cta": "Преминете към Pro"
+    },
+    "spend": {
+        "creditsShort": "Остава само {amount} {count, plural, one {кредит} other {кредита}}."
+    },
+    "unpriced": {
+        "title": "Цените не се заредиха",
+        "retry": "Опитайте отново"
+    }
+}

@@ -1,0 +1,37 @@
+{
+    "time": {
+        "today": "Днес",
+        "yesterday": "Вчера",
+        "now": "сега",
+        "minutesAgo": "{count} мин",
+        "hoursAgo": "{count} ч",
+        "daysAgo": "{count} д"
+    },
+    "actions": {
+        "close": "Затваряне",
+        "back": "Назад",
+        "cancel": "Отказ",
+        "done": "Готово",
+        "share": "Споделяне",
+        "update": "Обновяване",
+        "clear": "Изчистване"
+    },
+    "errors": {
+        "tryAgainShortly": "Опитайте отново след малко.",
+        "generic": "Нещо се обърка. Моля, опитайте отново.",
+        "requestFailed": "Заявката се провали с {status}",
+        "uploadFailed": "Качването се провали с {status}"
+    },
+    "unread": "Непрочетено",
+    "viewer": {
+        "shareFailed": "Файлът не можа да се сподели",
+        "noPreview": "Няма преглед за този файл. Споделете го, за да го отворите в друго приложение.",
+        "position": "{index} / {total}"
+    },
+    "vault": {
+        "fromVault": "Вече е във Vault",
+        "useAccount": "Използване на {label}",
+        "manageBox": "Не управлявате Box на този колега",
+        "lendFailed": "Профилът не можа да се използва"
+    }
+}

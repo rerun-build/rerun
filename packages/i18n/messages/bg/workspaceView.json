@@ -1,0 +1,112 @@
+{
+    "switch": {
+        "label": "Изглед",
+        "board": "Табло",
+        "simple": "Класически"
+    },
+    "list": {
+        "label": "Колеги",
+        "search": "Търсене",
+        "templates": "Шаблони",
+        "empty": "Още няма колеги",
+        "newBox": "Нов Box",
+        "emptyBox": "Няма колеги",
+        "boxMore": "Действия за {name}"
+    },
+    "tile": {
+        "more": "Още за {name}",
+        "newConversation": "Нов разговор",
+        "card": "Карта на колега",
+        "pin": "Закачане най-горе",
+        "unpin": "Откачане",
+        "clearError": "Изчистване на грешката"
+    },
+    "chat": {
+        "allConversations": "Всички разговори",
+        "pick": "Изберете колега отляво.",
+        "card": "Карта на колега"
+    },
+    "line": {
+        "paused": "На пауза",
+        "waiting": "Чака ви",
+        "error": "Нещо се обърка",
+        "working": "Работи",
+        "workingOn": "Работи · {detail}",
+        "asleep": "Спи",
+        "asleepAbout": "Спи · {about}",
+        "you": "Вие: {message}"
+    },
+    "state": {
+        "waiting": "Ваш ред",
+        "waitingOn": "Ваш ред · {detail}",
+        "done": "Готово",
+        "doneWith": "Готово · {message}"
+    },
+    "foreman": {
+        "name": "{named, select, yes {{name}} other {Chief of Staff}}",
+        "line": "Питайте каквото и да е",
+        "card": "{named, select, yes {Картата на {name}} other {Карта на Chief of Staff}}",
+        "rename": "Дайте име на Chief of Staff"
+    },
+    "details": {
+        "label": "Карта на {name}"
+    },
+    "phone": {
+        "pinned": "Закачени",
+        "recent": "Скорошни",
+        "byBox": "По Box",
+        "section": "{label}, {count}"
+    },
+    "checkins": {
+        "title": "Проверки",
+        "toggle": "Сам да се обажда",
+        "next": "Следваща проверка {when}",
+        "waiting": "Чака някой да напише първи",
+        "off": "Изключено",
+        "unavailable": "Изключено на този сървър",
+        "switchedOff": "Първо включете проверките",
+        "recent": "Скорошни",
+        "runNow": "Проверка сега",
+        "started": "Проверява. Пише ви само ако има какво да каже.",
+        "empty": "Още няма проверка",
+        "clear": "Изчистване",
+        "clearTitle": "Да се изчистят ли скорошните проверки?",
+        "clearDescription": "Те излизат от този списък, а следващите проверки вече не знаят какво са ви казали тези. Разговорите им в „Общ“ остават.",
+        "nothingToClear": "Нищо за изчистване",
+        "clearUnsupported": "Обновете машината, за да изчистите проверките",
+        "cleared": "Проверките са изчистени",
+        "reasons": {
+            "pulse": "Дневен поглед, няма какво да каже",
+            "promise": "Върна се както обеща, няма нищо ново",
+            "manual": "Провери, няма какво да каже"
+        },
+        "failed": "Проверката не завърши",
+        "running": "Проверява",
+        "stopped": "Проверката е спряна"
+    },
+    "glance": {
+        "kind": {
+            "question": "Въпрос",
+            "approval": "Одобрение",
+            "connector": "Приложение за свързване",
+            "headsUp": "Предупреждение",
+            "error": "Грешка",
+            "mention": "Споменаване",
+            "done": "Приключено",
+            "waiting": "Чака вас"
+        },
+        "action": {
+            "approve": "Одобряване",
+            "decline": "Отхвърляне",
+            "markRead": "Маркиране като прочетено"
+        },
+        "openChat": "Отваряне на чата",
+        "working": "Работи · {detail}",
+        "last": "Последно · {detail}",
+        "asleep": "Спи",
+        "paused": "На пауза",
+        "nothing": "Нищо не ви чака",
+        "replyTo": "Отговор на {name}…",
+        "send": "Изпращане"
+    }
+}

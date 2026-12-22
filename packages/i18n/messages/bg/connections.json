@@ -1,0 +1,674 @@
+{
+    "sources": {
+        "kinds": {
+            "included": "Включено",
+            "plan": "План",
+            "key": "API ключ"
+        },
+        "pitch": {
+            "claude": {
+                "title": "Claude Pro или Max",
+                "hint": "Влезте с акаунта си в Claude"
+            },
+            "codex": {
+                "title": "ChatGPT Plus или Pro",
+                "hint": "Влезте с акаунта си в ChatGPT"
+            },
+            "anthropic": {
+                "title": "Anthropic",
+                "hint": "Модели Claude, таксувани на токен"
+            },
+            "openai": {
+                "title": "OpenAI",
+                "hint": "Модели GPT, таксувани на токен"
+            },
+            "google": {
+                "title": "Google",
+                "hint": "Модели Gemini, таксувани на токен"
+            },
+            "openrouter": {
+                "title": "OpenRouter",
+                "hint": "Всички модели с един ключ"
+            },
+            "opencode": {
+                "title": "OpenCode Go или Console",
+                "hint": "Поставете вашия ключ за OpenCode"
+            },
+            "custom": {
+                "title": "Собствена крайна точка",
+                "hint": "Ollama, LM Studio, vLLM или друг сървър, съвместим с OpenAI"
+            },
+            "grok": {
+                "title": "SuperGrok",
+                "hint": "Влезте с акаунта си в xAI"
+            },
+            "antigravity": {
+                "title": "Google AI Pro или Ultra",
+                "hint": "Влезте с акаунта си в Google"
+            },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "Azure бюджетът на вашата компания"
+            },
+            "microsoft": {
+                "title": "Microsoft 365 Copilot",
+                "hint": "Влезте със служебния си акаунт"
+            },
+            "kimi": {
+                "title": "Kimi Code",
+                "hint": "Влезте с акаунта си в Kimi"
+            }
+        },
+        "summary": "{kind} · {count, plural, one {# модел} other {# модела}}",
+        "summaryWindow": "{name} {percent}",
+        "creditPaused": "Кредитите на {brand} са на пауза",
+        "creditNotIncluded": "Не е включено във вашия план",
+        "creditUsed": "Използвани {percent}% от кредитите за месеца",
+        "creditUsedUpOn": "Месечните кредити са изчерпани, връщат се на {date}",
+        "creditUsedUpNextMonth": "Кредитите свършиха, връщат се следващия месец",
+        "creditBackOn": "на {date}",
+        "creditBackNextMonth": "следващия месец",
+        "windows": {
+            "session": "Сесия",
+            "fiveHour": "5-часов",
+            "groupFiveHour": "{label} 5-часов",
+            "weekly": "Седмичен",
+            "monthly": "Месечен",
+            "modelWeekly": "{label} седмичен",
+            "modelWeeklyUnnamed": "Седмичен за модела",
+            "monthlyCredit": "Месечен кредит",
+            "credit": "Кредити"
+        },
+        "windowResets": "нулира се {when}",
+        "tiers": {
+            "fast": "Бърз и евтин",
+            "smart": "Най-умният"
+        },
+        "opencodePlan": {
+            "go": "Включено в Go",
+            "console": "Кредити на Console",
+            "free": "Безплатно"
+        },
+        "unavailable": {
+            "opencodeRetired": "OpenCode вече не го предлага",
+            "codexOutdated": "Codex CLI е остарял на този Box",
+            "notInChatgptPlan": "Не е във вашия план за ChatGPT",
+            "notInGrokPlan": "Не е във вашия план за Grok",
+            "notInGooglePlan": "Не е във вашия план за Google AI",
+            "azureNoQuota": "Няма квота във вашия абонамент за Azure",
+            "notInCopilotLicense": "Не е във вашия лиценз за Copilot",
+            "notInKimiPlan": "Не е във вашия план за Kimi Code"
+        },
+        "pricePerMillion": "{input} вх. · {output} изх. /М",
+        "guide": {
+            "anthropic": {
+                "title": "Как да получите ключа си за Anthropic",
+                "step1": "Отворете [Anthropic Console](https://console.anthropic.com/settings/keys) и влезте.",
+                "step2": "Натиснете **Create Key** и му дайте име, например „{brand}“.",
+                "step3": "Копирайте ключа (започва с `sk-ant-`) и го поставете по-горе. Показва се само веднъж."
+            },
+            "openai": {
+                "title": "Как да получите ключа си за OpenAI",
+                "step1": "Отворете [OpenAI API keys](https://platform.openai.com/api-keys) и влезте.",
+                "step2": "Натиснете **Create new secret key** и му дайте име, например „{brand}“.",
+                "step3": "Копирайте ключа (започва с `sk-`) и го поставете по-горе. Показва се само веднъж."
+            },
+            "google": {
+                "title": "Как да получите ключа си за Google",
+                "step1": "Отворете [Google AI Studio](https://aistudio.google.com/apikey) и влезте с акаунта си в Google.",
+                "step2": "Натиснете **Create API key** и изберете проект в Google Cloud.",
+                "step3": "Копирайте ключа и го поставете по-горе."
+            },
+            "openrouter": {
+                "title": "Как да получите ключа си за OpenRouter",
+                "step1": "Отворете [OpenRouter keys](https://openrouter.ai/keys) и влезте.",
+                "step2": "Натиснете **Create API Key** и добавете кредити, ако салдото ви е празно.",
+                "step3": "Копирайте ключа (започва с `sk-or-`) и го поставете по-горе. Показва се само веднъж."
+            },
+            "opencode": {
+                "title": "Как да получите ключа си за OpenCode",
+                "step1": "Отворете [OpenCode](https://opencode.ai/auth) и влезте.",
+                "step2": "Абонирайте се за **OpenCode Go** или добавете кредити, за да ползвате моделите на Console.",
+                "step3": "Създайте API ключ, копирайте го (започва с `oc_sk_`) и го поставете по-горе."
+            }
+        },
+        "creditManagedUsed": "Използвани {percent}% от кредитите",
+        "creditManagedUsedUp": "Кредитите са изчерпани",
+        "creditBackManaged": "щом се добавят още"
+    },
+    "noPlan": {
+        "trialText": "Започнете безплатния си пробен период, за да свържете своя план за Claude, план за ChatGPT или API ключ.",
+        "subscribeText": "Абонирайте се, за да свържете своя план за Claude, план за ChatGPT или API ключ.",
+        "startTrial": "Безплатен пробен период",
+        "subscribe": "Абониране"
+    },
+    "baseUrl": {
+        "label": "Собствен базов URL",
+        "helper": "Изпращайте заявките към собствен рутер, съвместим с OpenRouter",
+        "inputLabel": "Базов URL на OpenRouter"
+    },
+    "openaiBaseUrl": {
+        "label": "Регионална крайна точка",
+        "helper": "За проект със задължително местоположение на данните, като eu.api.openai.com за Европа",
+        "inputLabel": "Базов URL на OpenAI"
+    },
+    "planLimits": {
+        "title": "Използване на плана",
+        "empty": "Използването се показва тук след следващото изпълнение по този план.",
+        "updatedJustNow": "Току-що обновено",
+        "updatedAgo": "Обновено преди {age}",
+        "used": "{percent} използвани",
+        "usedWithReset": "{percent} използвани, {reset}",
+        "resetsToday": "нулира се в {time}",
+        "resetsOn": "нулира се {day} в {time}"
+    },
+    "meter": {
+        "planLimit": "Използван лимит: {name}",
+        "monthlyCredits": "Използвани месечни кредити"
+    },
+    "status": {
+        "paused": "На пауза",
+        "notIncluded": "Не е включено",
+        "creditsUsedUp": "Кредитите са изчерпани",
+        "signInAgain": "Влезте отново",
+        "keyRejected": "Ключът е отхвърлен",
+        "keyMissing": "Липсва ключ",
+        "ready": "Готово"
+    },
+    "subtitle": {
+        "included": "Включено във вашия план",
+        "notIncluded": "Не е включено във вашия план",
+        "apiKey": "API ключ за {provider}"
+    },
+    "key": {
+        "label": "API ключ",
+        "placeholder": "Поставете ключа си"
+    },
+    "name": {
+        "label": "Име",
+        "helper": "Показва се в избора на модел на всеки колега"
+    },
+    "becomesDefault": "Това става стандартният модел на работното пространство: всеки колега без свой модел ще работи с него.",
+    "connecting": "Свързване…",
+    "errors": {
+        "nameRequired": "Дайте име на тази връзка",
+        "createFailed": "Връзката не можа да се създаде",
+        "renameFailed": "Връзката не можа да се преименува",
+        "saveFailed": "Запазването не успя",
+        "startFailed": "Връзката не можа да се стартира",
+        "saveTokenFailed": "Токенът не можа да се запази",
+        "saveConnectionFailed": "Връзката не можа да се запази",
+        "codeExpired": "Кодът е изтекъл, започнете отново",
+        "deleteFailed": "Връзката не можа да се изтрие",
+        "defaultFailed": "Стандартният модел не можа да се промени",
+        "backupsFailed": "Резервните модели не можаха да се запазят",
+        "routesFailed": "Маршрутите не можаха да се запазят",
+        "smartRoutingForAllFailed": "Колегите не можаха да се преместят на Умно маршрутизиране"
+    },
+    "addProvider": {
+        "addKey": "Добавяне на ключ"
+    },
+    "remove": {
+        "button": "Премахване на {name}",
+        "confirmTitle": "Да се премахне ли {name}?",
+        "confirm": "Премахване",
+        "removed": "{name} е премахнато",
+        "checking": "Проверка какво още работи с него…",
+        "fallBack": {
+            "agents": "{agents} ще преминат към стандартния модел на работното пространство.",
+            "automations": "{count, plural, one {# автоматизация ще премине} other {# автоматизации ще преминат}} към стандартния модел на работното пространство.",
+            "both": "{agents} и {count, plural, one {# автоматизация ще преминат} other {# автоматизации ще преминат}} към стандартния модел на работното пространство."
+        },
+        "holdsDefault": "Той е стандартният модел на работното пространство, който се изчиства: всеки колега без избран модел преминава към {brand}.",
+        "nothingRuns": "Данните за достъп се премахват от Box. Нищо не работи с него.",
+        "released": {
+            "agents": "{agents} вече ползват стандартния модел.",
+            "automations": "{count, plural, one {# автоматизация вече работи} other {# автоматизации вече работят}} със стандартния модел на работното пространство.",
+            "both": "{agents} и {count, plural, one {# автоматизация вече работят} other {# автоматизации вече работят}} със стандартния модел на работното пространство."
+        },
+        "defaultCleared": "Стандартният модел е изчистен."
+    },
+    "customModels": {
+        "remove": "Премахване",
+        "add": "Добавяне",
+        "addCustom": "Добавяне на собствен модел",
+        "openrouterHint": "Добавете ID на всеки модел от OpenRouter (напр. <mono>x-ai/grok-4</mono>).",
+        "serverHint": "Добавете модел, който сървърът предлага, но не изброява (напр. <mono>llama3.3:70b</mono>).",
+        "idPlaceholder": "ID на модел"
+    },
+    "models": {
+        "title": "Модели",
+        "defaultModel": "Стандартен модел",
+        "turnOff": "Изключване на {model}",
+        "turnOn": "Включване на {model}",
+        "lockDefault": "Това е стандартният модел. Първо изберете друг.",
+        "lockLast": "Колегите се нуждаят от поне един модел от този източник.",
+        "lockCustom": "Собствен модел. Премахнете го по-долу.",
+        "availableEmpty": "Плъзнете модел тук, за да го ползват колегите.",
+        "hidden": "Изключени",
+        "hiddenEmpty": "Плъзнете модел тук, за да не го ползват колегите.",
+        "picker": {
+            "title": "В избора на модел",
+            "hint": "Колегите ги виждат в този ред."
+        },
+        "hiddenHint": "Колегите не могат да ги избират."
+    },
+    "opencode": {
+        "goTitle": "Включено в OpenCode Go",
+        "goHint": "Плаща се от вашия план Go. Безплатните са изключени, докато не ги включите.",
+        "consoleTitle": "Console, плащане с вашите кредити",
+        "consoleHint": "Таксува се на токен, изключен, докато не го включите.",
+        "included": "Включено",
+        "credits": "Кредити",
+        "free": "Безплатно",
+        "new": "Нов",
+        "noVision": "Без зрение",
+        "search": "Търсене на модели",
+        "emptySection": "OpenCode в момента не предлага модел тук.",
+        "noMatch": "Няма модел за „{query}“."
+    },
+    "detail": {
+        "readOnly": "{reason}.",
+        "keyReplaced": "Ключът е заменен",
+        "signedInAgain": "Влязохте отново",
+        "creditsTitle": "Кредити за този месец",
+        "topUp": "Зареждане",
+        "creditsUsedUpOn": "Колегите, които работят с {brand}, са на пауза, докато кредитите не се върнат на {date}. Заредете или изберете друг стандартен модел, за да продължат.",
+        "creditsUsedUpNextMonth": "Колегите, които работят с {brand}, са на пауза, докато кредитите не се върнат следващия месец. Заредете или изберете друг стандартен модел, за да продължат.",
+        "creditsIncluded": "Идва с вашия план за {brand}. Без ключ, нищо за настройване.",
+        "creditsNotIncluded": "Вашият план не включва кредити за {brand}. Добавете план или API ключ и го изберете за стандартен, за да работят колегите ви, или заредете кредити за {brand}.",
+        "signInRejected": "Този вход беше отхвърлен. Колегите, които го ползват, са спрени, докато не влезете отново.",
+        "signInExpired": "Този вход е изтекъл. Колегите, които го ползват, са спрени, докато не влезете отново.",
+        "reconnected": "Колегите ви тръгват отново",
+        "keyRejected": "Този ключ беше отхвърлен. Колегите, които го ползват, са спрени, докато не поставите нов.",
+        "keyMissing": "Няма записан ключ. Колегите, които го ползват, са спрени, докато не поставите такъв."
+    },
+    "panel": {
+        "adminOnly": "Само администратор може да променя доставчиците на ИИ",
+        "groups": {
+            "default": "Стандартен модел",
+            "routes": "Маршрути",
+            "backups": "Резервни",
+            "lastResort": "Последна възможност"
+        },
+        "default": {
+            "via": "Чрез {source}. Колегите без свой модел работят с него.",
+            "pausedPick": "Кредитите на {brand} са на пауза, затова колегите без свой модел също са на пауза. Изберете друг модел, за да продължат.",
+            "pausedAdd": "Кредитите на {brand} са на пауза, затова колегите без свой модел също са на пауза. Добавете план или API ключ, за да продължат.",
+            "notIncludedPick": "Вашият план не включва кредити за {brand}, затова колегите без свой модел не могат да работят. Изберете друг модел, за да продължат.",
+            "notIncludedAdd": "Вашият план не включва кредити за {brand}, затова колегите без свой модел не могат да работят. Добавете план или API ключ, за да продължат.",
+            "usedUpOnPick": "Кредитите на {brand} са изчерпани до {date}, затова колегите без свой модел са на пауза. Изберете друг модел, за да продължат.",
+            "usedUpOnAdd": "Кредитите на {brand} са изчерпани до {date}, затова колегите без свой модел са на пауза. Добавете план или API ключ, за да продължат.",
+            "usedUpNextMonthPick": "Кредитите на {brand} са изчерпани до следващия месец, затова колегите без свой модел са на пауза. Изберете друг модел, за да продължат.",
+            "usedUpNextMonthAdd": "Кредитите на {brand} са изчерпани до следващия месец, затова колегите без свой модел са на пауза. Добавете план или API ключ, за да продължат.",
+            "stopped": "Колегите без свой модел са спрени. Оправете {source} или изберете друг модел.",
+            "noOtherModel": "Няма друг готов модел. Първо добавете план или API ключ.",
+            "change": "Промяна"
+        },
+        "routes": {
+            "auto": "Умно маршрутизиране",
+            "otherwise": "Всичко останало",
+            "followsDefault": "Стандартен модел ({model})",
+            "add": "Добавяне на маршрут",
+            "full": "До {max} маршрута",
+            "notReady": "{source} не е готов: този маршрут работи със стандартния модел",
+            "remove": "Изтриване на маршрута",
+            "done": "Готово",
+            "removeExample": "Премахване на „{example}“",
+            "pickTemplate": "Какъв вид задача?",
+            "custom": {
+                "name": "Собствен маршрут",
+                "description": "Опишете свой вид задача"
+            },
+            "templates": {
+                "quick": {
+                    "name": "Бързи въпроси",
+                    "description": "задава кратък фактологичен въпрос, определение или бърза справка",
+                    "example1": "Колко е часът в Токио?",
+                    "example2": "Какво означава EBITDA?"
+                },
+                "rewrite": {
+                    "name": "Преработване и превод",
+                    "description": "иска да преработи, скъси, коригира, преведе или форматира текст, който съдържа",
+                    "example1": "Направи този имейл по-кратък",
+                    "example2": "Преведи това на испански"
+                },
+                "summaries": {
+                    "name": "Резюмета",
+                    "description": "иска резюме на имейл, документ, уеб страница или разговор",
+                    "example1": "Обобщи този разговор",
+                    "example2": "Какво пише в този PDF?"
+                },
+                "digests": {
+                    "name": "Редовни обзори",
+                    "description": "иска повтарящ се обзор или актуално състояние, както прави рутината",
+                    "example1": "Дневно резюме на лийдове",
+                    "example2": "Седмично състояние на отворените заявки"
+                },
+                "inbox": {
+                    "name": "Подреждане на пощата",
+                    "description": "иска да подреди, етикетира или архивира входящи имейли или съобщения, без да пише на никого",
+                    "example1": "Подреди непрочетените ми имейли",
+                    "example2": "Архивирай бюлетините"
+                },
+                "code": {
+                    "name": "Код",
+                    "description": "иска да напише, прегледа или отстрани грешки в код или скрипт",
+                    "example1": "Поправи теста, който се проваля в това хранилище",
+                    "example2": "Напиши скрипт, който преименува тези файлове"
+                },
+                "planning": {
+                    "name": "Планиране и стратегия",
+                    "description": "иска план, стратегия или решение, което претегля възможности",
+                    "example1": "Планирай пускането на новата ни оферта",
+                    "example2": "Да вдигнем ли цените си?"
+                },
+                "analysis": {
+                    "name": "Задълбочен анализ",
+                    "description": "иска анализ на данни, числа или документи на няколко стъпки и изводи",
+                    "example1": "Защо продажбите паднаха миналия месец?",
+                    "example2": "Сравни тези три договора"
+                },
+                "clients": {
+                    "name": "Съобщения до клиенти",
+                    "description": "иска да напише нещо, което клиент или потенциален клиент ще прочете",
+                    "example1": "Отговори на жалбата на този клиент",
+                    "example2": "Напиши предложение за този потенциален клиент"
+                }
+            },
+            "whenPlaceholder": "задава кратък въпрос, справка или резюме",
+            "thenRun": "Работи с",
+            "exampleAdd": "Пример",
+            "examplesFull": "До {max} примера",
+            "name": "Име на маршрута",
+            "when": "Когато първото съобщение…",
+            "toggle": "Авто маршрути",
+            "autoLead": "Насочва всеки чат към подходящия модел",
+            "forAll": "За всички колеги",
+            "forAllNoRoute": "Първо добавете маршрут",
+            "forAllTitle": "Умно маршрутизиране за всеки колега?",
+            "forAllDescription": "Всеки запазва модела си като резервен.",
+            "forAllConfirm": "За всички",
+            "forAllDone": "{count, plural, one {# колега е} other {# колеги са}} вече на Умно маршрутизиране",
+            "forAllAlready": "Всички колеги вече са на Умно маршрутизиране",
+            "forAllFailed": "{count, plural, one {# колега остана} other {# колеги останаха}} извън Умно маршрутизиране: {names}",
+            "groupLight": "По-лек · {model}",
+            "groupStrong": "По-силен · {model}"
+        },
+        "backups": {
+            "add": "Добавяне на резервен",
+            "addHint": "Поема, когато планът свърши или се отпише",
+            "rank": "{rank, selectordinal, one {#-ви} other {#-ти}} · чрез {source}",
+            "rankNotReady": "{rank, selectordinal, one {#-ви} other {#-ти}} · {source} не е готов, пропуснат",
+            "moveUp": "Нагоре: {model}",
+            "moveDown": "Преместване на {model} надолу",
+            "remove": "Премахване на {model}",
+            "full": "До {max} резервни",
+            "noneLeft": "Няма друг готов модел. Първо добавете план или API ключ.",
+            "credit": {
+                "title": "Кредит {brand} като последна възможност",
+                "description": "Само ако няма друг план"
+            }
+        },
+        "addSubscription": "Добавяне на абонамент",
+        "addApiKey": "Добавяне на API ключ",
+        "sections": {
+            "models": {
+                "label": "Маршрутизиране",
+                "description": "Кой модел работи и кой го замества"
+            },
+            "plans": {
+                "label": "Абонаменти",
+                "description": "Работа с план, който вече плащате"
+            },
+            "keys": {
+                "label": "API ключове",
+                "description": "Плащате директно на доставчика, на токен"
+            }
+        }
+    },
+    "chatgpt": {
+        "allowStep": "Разрешете вход с код в ChatGPT",
+        "openSettings": "Настройки на ChatGPT",
+        "alreadyOn": "Вече е включено",
+        "codeStep": "Въведете кода в OpenAI",
+        "remarks": {
+            "connected": "Готово!",
+            "starting": "Взимам код",
+            "expired": "Кодът изтече.",
+            "stuck": "Още нищо от OpenAI.",
+            "waiting": "Чакам OpenAI",
+            "grabCode": "Сега вземете код.",
+            "turnOn": "Включете това веднъж."
+        },
+        "setting": {
+            "path": "Къде е настройката в ChatGPT",
+            "settings": "Настройки",
+            "security": "Сигурност",
+            "deviceCode": "Разрешаване на оторизация с код на устройство за Codex"
+        },
+        "adminSwitches": "Администраторът ви в ChatGPT го включва за цялото работно пространство. <copy></copy>",
+        "plusOrPro": "Ползвам Plus или Pro",
+        "businessQuestion": "С ChatGPT Business или Enterprise?",
+        "copyCode": "Копиране на кода",
+        "enterCode": "Въведете го на <link>страницата на OpenAI</link> и потвърдете. Този прозорец го засича сам.",
+        "opening": "OpenAI се отваря в нов раздел",
+        "gettingCode": "Взимане на код…",
+        "newCode": "Нов код",
+        "getCode": "Вземане на код",
+        "stuck": {
+            "expiredAdmin": "Кодът изтече. Вероятно администраторът ви още не е разрешил вход с код. <copy></copy>",
+            "errorAdmin": "Грешка на страницата на OpenAI? Вероятно администраторът ви още не е разрешил вход с код. <copy></copy>",
+            "expiredSelf": "Кодът изтече. Вероятно входът с код още е изключен: включете го в <link>Settings → Security</link> и вземете нов код.",
+            "errorSelf": "Грешка на страницата на OpenAI? Вероятно входът с код още е изключен: включете го в <link>Settings → Security</link> и въведете кода отново."
+        },
+        "copied": "Копирано",
+        "copyMessage": "Копиране на съобщение за тях",
+        "adminMessage": "Здравейте! Може ли да включите „Device code authorization for Codex“ в настройките на нашето работно пространство в ChatGPT? Трябва ми, за да свържа плана си за ChatGPT с {brand}."
+    },
+    "claude": {
+        "remarks": {
+            "idle": "Ще чакам тук.",
+            "waiting": "Поставете каквото ви даде Claude.",
+            "checking": "Проверявам",
+            "connected": "Готово!"
+        },
+        "approveStep": "Одобрете {brand} в Claude",
+        "opening": "Claude се отваря в нов раздел",
+        "openAgain": "Отваряне на Claude отново",
+        "open": "Отваряне на Claude",
+        "pasteStep": "Поставете кода",
+        "checkingCode": "Проверка на кода…",
+        "codeAccepted": "Кодът е приет",
+        "codePlaceholder": "Код от Claude",
+        "paste": "Поставяне",
+        "pasteHint": "Поставете го в полето с ⌘V или Ctrl+V."
+    },
+    "nameStep": {
+        "title": "Дайте му име",
+        "remark": "Последно: име.",
+        "fieldLabel": "Име на връзката",
+        "saving": "Запазване…",
+        "done": "Готово",
+        "helper": "Показва се в избора на модел на всеки колега."
+    },
+    "custom": {
+        "server": "Сървър",
+        "other": "Друг",
+        "baseUrl": "Базов URL",
+        "checkingAddress": "Проверка на сървъра на този адрес…",
+        "keyOptionalPlaceholder": "Няма за локален сървър",
+        "modelId": "ID на модел",
+        "connect": "Свързване",
+        "endpoint": "Крайна точка",
+        "contextWindow": "Контекстен прозорец",
+        "contextWindowHelper": "В токени, за модели, чийто размер сървърът не знае",
+        "vision": "Моделите виждат изображения",
+        "visionHelper": "Нужно за снимки на екрана и компютъра",
+        "responsesApi": "Ползване на Responses API",
+        "responsesApiHelper": "За всеки модел. Нуждаещите се го включват сами",
+        "probe": {
+            "unreachableCloud": "{host} не отговаря. Нужен е публичен адрес, който отговаря.",
+            "unreachableLocal": "{host} не отговаря. Проверете дали сървърът работи и е достъпен от engine.",
+            "unauthorized": "Сървърът отхвърли този ключ. Проверете дали е копиран изцяло.",
+            "forbiddenNoKey": "Сървърът отказа заявката без ключ ({status}). Зад тунел Ollama иска --http-host-header localhost:11434 на тунела. Зад Cloudflare Access добавете неговия сервизен токен като хедъри. Иначе поставете ключа, който сървърът очаква.",
+            "notListed": "Този сървър не изброява моделите си. Въведете ID на този, който да работи.",
+            "refused": "Сървърът отказа {model}: {detail}",
+            "refusedPlain": "Сървърът отказа {model}.",
+            "refusedUnnamedDetail": "Сървърът отказа този модел: {detail}",
+            "refusedUnnamed": "Сървърът отказа този модел.",
+            "unauthorizedHeaders": "Сървърът отказа заявката ({status}). Проверете дали ключът и хедърите са копирани изцяло.",
+            "cloudflareAccess": "Cloudflare Access върна заявката. Добавете неговия сервизен токен като хедъри: CF-Access-Client-Id и CF-Access-Client-Secret."
+        },
+        "headers": {
+            "add": "Добавяне на хедъри",
+            "addOne": "Добавяне на хедър",
+            "title": "Хедъри",
+            "helper": "Изпращат се с всяка заявка, например сервизен токен на Cloudflare Access",
+            "name": "Хедър",
+            "value": "Стойност",
+            "saved": "Запазено, пишете за замяна",
+            "saveFailed": "Хедърът не можа да се запази.",
+            "invalid": "Проверете хедъра {name}: стойността му е от обикновени знаци, а името от букви, цифри и тирета, използвано веднъж и различно от Authorization, Host или Content-Type.",
+            "removeTitle": "Да се премахне ли хедърът {name}?",
+            "removeDescription": "Заявките към сървъра спират да го носят. Сървър, който го изисква, ще ги отхвърля.",
+            "remove": "Премахване"
+        }
+    },
+    "grok": {
+        "codeStep": "Вземете код от xAI",
+        "approveStep": "Одобрете го в xAI",
+        "getCode": "Вземане на код",
+        "gettingCode": "Взимане на код…",
+        "newCode": "Нов код",
+        "copyCode": "Копиране на кода",
+        "enterCode": "Въведете го на <link>страницата на xAI</link> и потвърдете. Този прозорец го засича сам.",
+        "opening": "xAI се отваря в нов раздел",
+        "plans": "Работи с план за Grok, който включва Grok Build, като SuperGrok.",
+        "remarks": {
+            "connected": "Готово!",
+            "starting": "Взимам код",
+            "waiting": "Чакам xAI",
+            "expired": "Кодът изтече.",
+            "retry": "Опитваме отново.",
+            "grabCode": "Първо вземете код."
+        }
+    },
+    "kimi": {
+        "codeStep": "Вземете код от Kimi",
+        "approveStep": "Одобрете го в Kimi",
+        "getCode": "Вземане на код",
+        "gettingCode": "Взимане на код…",
+        "newCode": "Нов код",
+        "copyCode": "Копиране на кода",
+        "enterCode": "Въведете го на <link>страницата на Kimi</link> и потвърдете.",
+        "opening": "Kimi се отваря в нов раздел",
+        "plans": "Нужен е план Kimi Code.",
+        "remarks": {
+            "connected": "Готово!",
+            "starting": "Взимам код",
+            "waiting": "Чакам Kimi",
+            "expired": "Кодът изтече.",
+            "retry": "Опитваме отново.",
+            "grabCode": "Първо вземете код."
+        }
+    },
+    "antigravity": {
+        "remarks": {
+            "idle": "Ще чакам тук.",
+            "waiting": "Поставете каквото ви даде Google.",
+            "checking": "Проверявам",
+            "expired": "Връзката изтече.",
+            "connected": "Готово!"
+        },
+        "signInStep": "Влезте в Google",
+        "opening": "Google се отваря в нов раздел",
+        "open": "Вход с Google",
+        "openAgain": "Отваряне на Google отново",
+        "newLink": "Нова връзка",
+        "pasteStep": "Поставете кода",
+        "checkingCode": "Проверка на кода…",
+        "codeAccepted": "Кодът е приет",
+        "codePlaceholder": "Код от Google",
+        "paste": "Поставяне",
+        "pasteHint": "Поставете го в полето с ⌘V или Ctrl+V.",
+        "freeTier": "На безплатната квота на Antigravity. Google AI Pro и Ultra идват с личен акаунт в Google."
+    },
+    "foundPlans": {
+        "onComputer": "Влезли на този компютър",
+        "connect": "Свързване",
+        "later": "Не сега",
+        "pair": {
+            "title": "Да ползвате {plan} в {brand}?",
+            "titleMany": "Да ползвате ИИ плановете си в {brand}?",
+            "linked": "Вашият ИИ план е свързан с {brand}"
+        }
+    },
+    "azure": {
+        "endpoint": "Крайна точка",
+        "deployments": "Внедрявания",
+        "connect": "Свързване",
+        "endpointInvalid": "Поставете крайната точка на вашия ресурс в Azure AI Foundry.",
+        "limits": "Лимити",
+        "perMinute": "{requests} заявки · {tokens} токена в минута",
+        "noQuota": "Още няма квота",
+        "requestQuota": "Заявка за квота",
+        "addHint": "Внедряване, направено оттогава в Azure AI Foundry.",
+        "deploymentPlaceholder": "име на внедряване",
+        "addDeployment": "Добавяне на внедряване",
+        "signInStep": "Вход с Microsoft",
+        "signIn": "Вход с Microsoft",
+        "pickStep": "Абонамент и модели",
+        "createStep": "Създаване",
+        "subscription": "Абонамент",
+        "resource": "Ресурс",
+        "newResource": "Нов ресурс, Sweden Central (ЕС)",
+        "models": "Модели",
+        "anyRegion": "Може да работи извън ЕС",
+        "alreadyDeployed": "Вече внедрено",
+        "create": "Създаване",
+        "useKey": "Ползване на крайна точка и ключ",
+        "useMicrosoft": "Вход с Microsoft",
+        "signInFailed": "Входът с Microsoft не завърши.",
+        "setupFailed": "Azure не можа да завърши настройката.",
+        "partner": {
+            "organization": "Организация",
+            "country": "Държава",
+            "industry": "Отрасъл"
+        },
+        "progress": {
+            "creating": "Създаване на {name}",
+            "reused": "Ползва се {name}",
+            "deployed": "{model} е внедрен",
+            "notDeployed": "{model} не е внедрен: {reason}",
+            "tooSlow": "Azure се бави прекалено. Опитайте отново след няколко минути."
+        },
+        "remarks": {
+            "idle": "Влезте с акаунта на вашия абонамент за Azure.",
+            "signing-in": "Чакам Microsoft…",
+            "choosing": "Изберете къде работят колегите ви.",
+            "creating": "Настройвам го…",
+            "connected": "Колегите ви могат да работят с него.",
+            "retry": "Нещо се обърка. Опитайте отново."
+        }
+    },
+    "microsoft": {
+        "codeStep": "Вземете код от Microsoft",
+        "approveStep": "Одобрете го в Microsoft",
+        "getCode": "Вземане на код",
+        "gettingCode": "Взимане на код…",
+        "newCode": "Нов код",
+        "copyCode": "Копиране на кода",
+        "enterCode": "Въведете го на <link>страницата на Microsoft</link> и влезте със служебния си акаунт. Този прозорец го засича сам.",
+        "opening": "Microsoft се отваря в нов раздел",
+        "plans": "Работи с платен лиценз за Microsoft 365 Copilot.",
+        "remarks": {
+            "connected": "Колегите ви могат да работят с Copilot.",
+            "starting": "Взимам код",
+            "waiting": "Чакам Microsoft",
+            "expired": "Кодът изтече.",
+            "retry": "Опитваме отново.",
+            "grabCode": "Първо вземете код."
+        }
+    }
+}

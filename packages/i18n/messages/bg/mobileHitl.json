@@ -1,0 +1,204 @@
+{
+    "actions": {
+        "notNow": "Не сега",
+        "explain": "Обяснение",
+        "skip": "Пропускане",
+        "connect": "Свързване",
+        "connectNew": "Нов профил",
+        "connecting": "Свързване…",
+        "continue": "Продължаване",
+        "loading": "Зареждане…",
+        "openOnWeb": "Отваряне в уеб",
+        "back": "Назад",
+        "confirm": "Потвърждаване",
+        "send": "Изпращане",
+        "next": "Напред",
+        "save": "Запазване",
+        "saving": "Запазване…"
+    },
+    "pending": {
+        "question": "{count, plural, =0 {Чака въпрос} one {Чака въпрос} other {Чакат # въпроса}}",
+        "approval": "{count, plural, =0 {Нужно е одобрение} one {Нужно е одобрение} other {Нужни са # одобрения}}",
+        "secret": "{count, plural, =0 {Нужни са данни за достъп} one {Нужни са данни за достъп} other {Нужни са # данни за достъп}}",
+        "mcpNamed": "Влезте в {name}",
+        "mcp": "Нужен е вход",
+        "service": "{count, plural, =0 {Приложение за свързване} one {Приложение за свързване} other {# приложения за свързване}}",
+        "takeover": "Ваш ред на екрана",
+        "jumpTo": "{label}, към него",
+        "spend": "Разход за одобрение",
+        "computer": "Одобрете команда на #{computer}",
+        "computerLink": "Свържете компютъра си",
+        "feature": "Заявка към екипа на Rerun"
+    },
+    "alert": {
+        "label": "Известие",
+        "failed": "Не се отбеляза като прочетено. Опитайте отново.",
+        "marking": "Отбелязване…",
+        "markAsRead": "Прочетено"
+    },
+    "approval": {
+        "label": "Нужно е одобрение",
+        "approved": "Одобрено",
+        "approve": "Одобряване",
+        "waitingFor": "Чака се {name}",
+        "onlyApprover": "Само {name} може да отговори"
+    },
+    "decline": {
+        "placeholder": "Защо не? (по избор)",
+        "reason": "Причина"
+    },
+    "fallback": {
+        "replyBelow": "Отговорете по-долу или",
+        "typeOnWeb": "Въведете го от {brand} в уеб, никога в този чат.",
+        "needsYou": "{name} има нужда от вас"
+    },
+    "steps": {
+        "previous": "Предишна стъпка",
+        "next": "Следваща стъпка",
+        "goTo": "Към стъпка {step} от {count}",
+        "position": "{step} / {count}"
+    },
+    "mcp": {
+        "label": "Нужен е вход",
+        "connected": "Свързано",
+        "signInNeeded": "Нужен е вход",
+        "unreachable": "Недостъпно",
+        "customServer": "Собствен MCP сървър",
+        "customServerAt": "Собствен MCP сървър · {host}",
+        "signInTo": "Влезте в {name}",
+        "loadFailed": "Сървърът не се зареди. Свържете го в уеб или го пропуснете."
+    },
+    "question": {
+        "dismiss": "Скриване на въпросите",
+        "selectAll": "Изберете всички подходящи",
+        "typeAnswer": "Въведете отговора си…",
+        "somethingElse": "Нещо друго",
+        "yourAnswer": "Вашият отговор",
+        "record": "Отговорете с глас",
+        "useRecording": "Използване на записа",
+        "discardRecording": "Отхвърляне на записа",
+        "retryRecording": "Нов опит за препис",
+        "uploadFailed": "Файловете не се прикачиха. Опитайте отново."
+    },
+    "secret": {
+        "labelOne": "Нужни са данни за достъп",
+        "labelMany": "Нужни са данни за достъп",
+        "dismiss": "Скриване на заявката",
+        "storedAs": "Пази се като {key}",
+        "alreadySaved": "Вече е запазено. Пишете, за да го смените",
+        "paste": "Поставете стойността",
+        "whereToFind": "Къде да го намерите",
+        "storedNote": "Пази се във вашия Box като променлива на колегата. Никога не се изпраща на модела.",
+        "saveFailed": "Данните не се запазиха"
+    },
+    "service": {
+        "label": "Приложение за свързване",
+        "loadFailed": "Приложенията не се заредиха. Свържете ги в уеб или ги пропуснете.",
+        "loading": "Зареждане на приложенията…",
+        "webOnly": "Това приложение избира профила си в уеб. Свържете го там или го пропуснете.",
+        "connectFailed": "Приложението не се свърза",
+        "connected": "{name} е свързан",
+        "notFound": "Не е в каталога, пропуснато.",
+        "skipped": "Пропуснато.",
+        "orFree": "Или безплатно",
+        "useComputer": "Използвайте {site} на компютъра",
+        "onComputer": "На компютъра, в {site}. Отварям го и ви оставям входа."
+    },
+    "receipts": {
+        "cancelled": {
+            "question": "Пропуснахте въпросите",
+            "service": "Затворихте настройката",
+            "secret": "Отказахте да споделите ключовете",
+            "mcp": "Пропуснахте входа",
+            "takeover": "Оставихте браузъра на колегата си",
+            "feature": "Заявката не е изпратена",
+            "computerLink": "Засега не е свързан"
+        },
+        "answer": "Отговор",
+        "answers": "Отговори",
+        "answeredCount": "{answered} от {total} отговорени",
+        "skipped": "Пропуснато",
+        "approval": "Одобрение",
+        "approvals": "Одобрения",
+        "approvalCount": "{approved} одобрени, {declined} не сега",
+        "approved": "Одобрено",
+        "notNow": "Не сега",
+        "quotedNote": "„{note}“",
+        "connected": "Свързано",
+        "notReconnected": "Не е свързано отново",
+        "notFound": "Не е намерено",
+        "onComputer": "На компютъра",
+        "inSite": "{name}, в {site}",
+        "apps": "Приложения",
+        "appsConnected": "{connected} от {total} свързани",
+        "instead": "{name} (вместо {replaced})",
+        "keys": "Ключове",
+        "keysStored": "{stored} от {total} запазени",
+        "stored": "Запазено",
+        "storedOnBox": "Пази се в Box. Колегата вижда само имената.",
+        "mcpServer": "MCP сървър",
+        "handedBackOn": "Върнахте браузъра на {url}",
+        "handedBack": "Върнахте браузъра",
+        "spend": "Платени данни",
+        "approvedOnce": "Одобрено веднъж",
+        "alwaysAllowed": "Винаги разрешено",
+        "featureSent": "Изпратено на екипа на Rerun: {title}",
+        "computerLinked": "Свързан #{handle}"
+    },
+    "spend": {
+        "estimatedTotal": "Приблизителна сума",
+        "creditsUnit": "{count, plural, one {кредит} other {кредита}}",
+        "creditsShort": "Остава само {amount} {count, plural, one {кредит} other {кредита}}: добавете кредити в уеб или откажете.",
+        "alwaysAllow": "Винаги разрешавай",
+        "approveOnce": "Одобрете веднъж",
+        "addCredits": "Добавяне на кредити",
+        "alwaysAllowFailed": "„Харчене без питане“ не се включи. Това одобрение остава в сила до приблизителната сума."
+    },
+    "computer": {
+        "runOn": "Изпълнение на #{computer}",
+        "filesOn": "Файлове на #{computer}",
+        "deny": "Отказ",
+        "allow": "Разрешаване",
+        "alwaysProgram": "Винаги разрешавай {program}",
+        "alwaysFolder": "Винаги разрешавай тази папка",
+        "interpreterWarning": "Винаги за {program} разрешава всеки негов код",
+        "alwaysFailed": "Правилото не се запази на компютъра: разрешено само веднъж.",
+        "inFolder": "В {folder}",
+        "folderNote": "„Винаги“ разрешава всеки файл в {folder}",
+        "screen": {
+            "title": "Използвайте {app} на #{computer}",
+            "titleBy": "{coworker} иска да ползва {app} на #{computer}",
+            "note": "Ползва мишката и клавиатурата ви, докато приключи. Движете мишката, за да си ги вземете.",
+            "routinesOff": "Рутините пак няма да го ползват: този компютър работи само докато някой е в чат",
+            "once": "Разрешаване веднъж",
+            "longer": "Разрешаване за по-дълго",
+            "allWindows": "Всички прозорци на {app}",
+            "hour": "За 1 час",
+            "tonight": "До довечера",
+            "always": "Винаги",
+            "cancel": "Отказ"
+        },
+        "mcp": {
+            "title": "Да стартираме ли {server} на #{computer}?",
+            "exact": "Само тази точна команда",
+            "hidden": "Скрита стойност",
+            "vault": "Vault",
+            "allow": "Разрешаване",
+            "failed": "Не се запази на компютъра. Опитайте отново."
+        }
+    },
+    "feature": {
+        "kinds": {
+            "feature": "Функция",
+            "bug": "Грешка",
+            "improvement": "Подобрение"
+        },
+        "today": "<strong>Днес:</strong> {workaround}",
+        "edit": "Редактиране",
+        "done": "Готово",
+        "send": "Изпращане на екипа",
+        "titleLabel": "Заглавие",
+        "descriptionLabel": "Описание",
+        "sendFailed": "Заявката не се изпрати. Опитайте отново."
+    }
+}

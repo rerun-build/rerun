@@ -250,7 +250,7 @@
             },
             "languages": {
                 "question": "Ứng dụng nói được những ngôn ngữ nào?",
-                "answer": "{languages} ngôn ngữ: tiếng Anh, Pháp, Tây Ban Nha, Bồ Đào Nha, Đức, Thổ Nhĩ Kỳ, Ả Rập, Trung giản thể và phồn thể, Do Thái, Hàn, Romania, Ukraina, Hà Lan, Việt, Nhật, Ý và Nga. Mỗi người tự chọn ngôn ngữ của mình."
+                "answer": "{languages} ngôn ngữ: tiếng Anh, Pháp, Tây Ban Nha, Bồ Đào Nha, Đức, Thổ Nhĩ Kỳ, Ả Rập, Trung giản thể và phồn thể, Do Thái, Hàn, Romania, Ukraina, Hà Lan, Việt, Nhật, Ý, Nga và Bulgaria. Mỗi người tự chọn ngôn ngữ của mình."
             },
             "firstLogin": {
                 "question": "Khách hàng thấy gì ở lần đăng nhập đầu tiên?",

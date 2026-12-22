@@ -1,0 +1,129 @@
+{
+    "browser": {
+        "tableNotFound": "Таблицата не е намерена",
+        "deleteRowsFailed": "Редовете не можаха да се изтрият",
+        "saveRowFailed": "Редът не можа да се запази",
+        "deleteTableFailed": "Таблицата не можа да се изтрие",
+        "purgeTableFailed": "Таблицата не можа да се изчисти",
+        "addViewFailed": "Изгледът не можа да се добави",
+        "deleteViewFailed": "Изгледът не можа да се изтрие",
+        "saveWidthFailed": "Ширината на колоната не можа да се запази",
+        "unavailable": "Базата данни не е налична",
+        "tryAgain": "Опитайте отново",
+        "rowCount": "{count, plural, one {{total} ред} other {{total} реда}}",
+        "rowCountFound": "{count, plural, one {{total} намерен ред} other {{total} намерени реда}}",
+        "noRows": "Няма редове",
+        "noSearchMatch": "Нито един ред не отговаря на търсенето.",
+        "tableEmpty": "Тази таблица е празна."
+    },
+    "pagination": {
+        "count": "Общо <value>{count}</value>",
+        "rowsPerPage": "Редове на страница",
+        "perPage": "{size} на страница",
+        "range": "{range} от {total}",
+        "firstPage": "Първа страница",
+        "previousPage": "Предишна страница",
+        "nextPage": "Следваща страница",
+        "lastPage": "Последна страница"
+    },
+    "toolbar": {
+        "selected": "{count, plural, one {# избран} other {# избрани}}",
+        "deleteRowTitle": "Да се изтрие ли този ред?",
+        "deleteRowsTitle": "Да се изтрият ли {count} реда?",
+        "deleteRowDescription": "Редът се премахва от таблицата завинаги. Това не може да се отмени.",
+        "deleteRowsDescription": "Редовете се премахват от таблицата завинаги. Това не може да се отмени.",
+        "delete": "Изтриване",
+        "clearSelection": "Изчистване на избора",
+        "search": "Търсене",
+        "searchRows": "Търсене в редовете",
+        "clearSearch": "Изчистване на търсенето",
+        "tableActions": "Действия с таблицата",
+        "export": "Експорт",
+        "purgeTable": "Изчистване на таблицата",
+        "deleteTable": "Изтриване на таблицата"
+    },
+    "viewBar": {
+        "allRows": "Всички редове",
+        "viewOptions": "Опции на {name}",
+        "editView": "Промяна на изгледа",
+        "deleteView": "Изтриване на изгледа",
+        "addView": "Добавяне на изглед",
+        "addNewView": "Добавяне на нов изглед",
+        "expand": "Разгъване",
+        "deleteViewTitle": "Да се изтрие ли изгледът „{name}“?",
+        "deleteViewDescription": "Изчезва само изгледът. Редовете на таблицата остават."
+    },
+    "layouts": {
+        "table": "Таблица",
+        "list": "Списък",
+        "gallery": "Галерия",
+        "board": "Табло"
+    },
+    "table": {
+        "selectAllRows": "Всички редове на страницата",
+        "selectRow": "Избиране на ред",
+        "sources": "Източници",
+        "resizeColumn": "Преоразмеряване на {column}",
+        "openRow": "Отваряне на този ред"
+    },
+    "cell": {
+        "yes": "Да",
+        "no": "Не"
+    },
+    "board": {
+        "moveFailed": "Редът не можа да се премести",
+        "unavailable": "Таблото не е налично",
+        "showMore": "Още {count}"
+    },
+    "sources": {
+        "verdicts": {
+            "verified": {
+                "label": "Потвърден",
+                "detail": "Кутията съществува"
+            },
+            "unconfirmed": {
+                "label": "Непотвърден",
+                "detail": "Пощенската кутия не е потвърдена"
+            },
+            "invalid": {
+                "label": "Невалиден",
+                "detail": "Пощенската кутия не съществува"
+            }
+        },
+        "openSource": "Отваряне на източника",
+        "verified": "Потвърден",
+        "row": "Ред",
+        "cellLabel": "Източници: {names}"
+    },
+    "shared": {
+        "emptyTitle": "Още няма споделени таблици",
+        "emptyDescription": "Всеки колега от работното пространство чете и пише в тази база данни. Когато им трябва общ запис (каталог, опашка, списък, по който работят няколко колеги), те създават тук таблици, които можете да разглеждате по всяко време.",
+        "unreachable": "Машината на това работно пространство не отговаря."
+    },
+    "attachments": {
+        "title": "Файлове",
+        "privacy": "Тези файлове виждат само членовете на това работно пространство",
+        "summary": "{verified} от {total} потвърдени · само за членове",
+        "request": "Поискайте файл",
+        "requestPlaceholder": "Назовете файла, който искате",
+        "add": "Добавяне",
+        "upload": "Качване",
+        "drop": "Пуснете записи на екрана, снимки или PDF",
+        "browse": "Избор",
+        "dropOverlay": "Пуснете, за да прикачите към този ред",
+        "unsupported": "Към ред могат да се прикачват само записи на екрана, снимки и PDF.",
+        "uploadFailed": "Файлът не можа да се качи.",
+        "waiting": "Чака се файл",
+        "uploading": "Качване · {percent}%",
+        "fileMeta": "{size} · {name}",
+        "download": "Изтегляне",
+        "remove": "Премахване",
+        "more": "Още действия",
+        "status": {
+            "requested": "Поискан",
+            "received": "Получен",
+            "verified": "Потвърден",
+            "change": "Промяна на статуса"
+        }
+    }
+}

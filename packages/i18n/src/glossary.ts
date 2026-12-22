@@ -30,6 +30,7 @@ export const LANGUAGE_NAMES: Record<string, string> = {
     vi: 'Vietnamese',
     ja: 'Japanese',
     ru: 'Russian',
+    bg: 'Bulgarian',
 }
 
 // The tone, the words kept as they are, the words imposed and the rules of the glossary, for one language.

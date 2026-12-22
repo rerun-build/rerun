@@ -1,0 +1,21 @@
+{
+    "price": {
+        "useForFree": "Използвайте безплатно"
+    },
+    "categories": {
+        "agencies": "Агенции",
+        "ecommerce": "Електронна търговия",
+        "saas": "SaaS",
+        "sales": "Продажби",
+        "recruiting": "Подбор",
+        "real-estate": "Недвижими имоти",
+        "legal": "Право и съответствие",
+        "creators": "Криейтъри",
+        "productivity": "Продуктивност",
+        "other": "Друго"
+    },
+    "connectors": {
+        "none": "Без нужда от приложения",
+        "label": "Приложения: {apps}"
+    }
+}

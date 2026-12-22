@@ -1,0 +1,429 @@
+{
+    "loading": "Зареждане...",
+    "signIn": "Вход",
+    "help": {
+        "label": "Помощ",
+        "contactSupport": "Свържете се с поддръжката"
+    },
+    "menu": {
+        "whatsNew": "Какво ново",
+        "gettingStarted": "Първи стъпки",
+        "docs": "Документация",
+        "community": "Общност",
+        "shortcuts": "Клавишни комбинации",
+        "installApp": "Инсталиране",
+        "desktopApp": "Приложение за компютър",
+        "hireExpert": "Наемете експерт",
+        "mobileApp": "Изтеглете приложението",
+        "academy": "{brand} Academy"
+    },
+    "power": {
+        "menuItem": "Рестартиране на машината",
+        "cancel": "Отказ",
+        "failed": "Нещо се обърка",
+        "restart": {
+            "title": "Да рестартираме ли машината?",
+            "description": "Всички колеги в това работно пространство няма да са достъпни за няколко минути.",
+            "confirmLabel": "Рестартиране",
+            "pending": "Машината се рестартира…",
+            "success": "Рестартирането започна, машината ще се върне след няколко минути."
+        }
+    },
+    "providerStatus": {
+        "headline": {
+            "one": "{providers} има проблеми.",
+            "many": "{providers} имат проблеми."
+        },
+        "headlineLong": {
+            "one": "{providers} има проблеми. Вашите колеги може да работят по-бавно или да не успяват.",
+            "many": "{providers} имат проблеми. Вашите колеги може да работят по-бавно или да не успяват."
+        },
+        "viewStatus": "Вижте състоянието",
+        "dismiss": "Скриване на състоянието"
+    },
+    "sidePanel": {
+        "close": "Затваряне на панела",
+        "resize": "Промяна на размера"
+    },
+    "paused": {
+        "paymentFailed": "Неуспешно плащане, на пауза.",
+        "savedUntil": "Вашите колеги и техните данни се пазят до {date}.",
+        "updatePayment": "Обновяване на плащането",
+        "pausedUntil": "На пауза до {date}. Вашите колеги и техните файлове се пазят и дотогава нищо не се таксува."
+    },
+    "restoring": {
+        "waitingPaid": "Плащането е получено, вие сте първи на ред.",
+        "waitingHint": "Връща се само, до няколко минути.",
+        "failed": "Възстановяването ви изисква проверка от наша страна.",
+        "failedPaid": "Плащането е получено. Известени сме и връщаме работното ви пространство на ръка.",
+        "steps": {
+            "machine": "Машината е определена",
+            "machineActive": "Определяне на машина",
+            "data": "Възстановяване на данните ви",
+            "agents": "Събуждане на колегите ви"
+        }
+    },
+    "workspaceMenu": {
+        "defaultName": "Работно пространство",
+        "rename": "Преименуване",
+        "summary": {
+            "seats": "{count, plural, one {# място} other {# места}}",
+            "unlimitedSeats": "неограничени места",
+            "limits": "{agents} колеги · {seats}",
+            "trial": "Пробен период · {limits}",
+            "lifetime": "Доживотен · {limits}",
+            "limitsUnlimited": "неограничени колеги · {seats}"
+        },
+        "adminOnly": {
+            "apiKeys": "Само администратор управлява API ключовете",
+            "settings": "Само администратор променя настройките",
+            "servers": "Само администратор управлява сървърите",
+            "billing": "Само администратор управлява таксуването",
+            "auditLog": "Само администратор може да чете журнала за одит"
+        },
+        "needsPlan": "Достъпно след началото на безплатния пробен период",
+        "apiKeys": "API ключове и MCP",
+        "webhooks": "Webhooks",
+        "settings": "Настройки",
+        "members": "Членове",
+        "brain": "Brain",
+        "brainProposals": "{count, plural, one {# предложение за преглед} other {# предложения за преглед}}",
+        "aiProviders": "ИИ доставчици",
+        "vault": "Vault",
+        "vaultSignedOut": "Приложение във Vault е излязло от профила",
+        "computers": "Компютри",
+        "servers": "Сървъри",
+        "inviteFriends": "Поканете приятели",
+        "freeMonth": "Безплатен месец",
+        "newWorkspace": "Ново работно пространство",
+        "admin": "Администрация",
+        "adminPanel": "Административен панел",
+        "account": "Профил",
+        "signOut": "Изход"
+    },
+    "update": {
+        "reload": "Презареждане",
+        "available": {
+            "title": "Налична е нова версия",
+            "description": "Презаредете, за да получите най-новия {brand}."
+        },
+        "required": {
+            "title": "{brand} е обновен",
+            "description": "Пусната е нова версия. Презаредете, за да продължите."
+        }
+    },
+    "controlCenter": {
+        "title": "Център за управление",
+        "description": "{named, select, yes {Преминете към агент, настройка или разговор, или попитайте {name}.} other {Преминете към агент, настройка или разговор, или попитайте вашия Chief of Staff.}}",
+        "descriptionWithoutAssistant": "Преминете към колега, настройка или разговор.",
+        "back": "Назад",
+        "askRerun": "{named, select, yes {Попитайте {name}} other {Попитайте вашия Chief of Staff}}",
+        "quotedQuery": "„{query}“",
+        "unnamedBox": "Box без име",
+        "pro": "Pro",
+        "boxAgents": "{count, plural, one {# агент} other {# агента}}",
+        "status": {
+            "off": "Изключен",
+            "waiting_human": "Чака вас",
+            "working": "Работи",
+            "error": "Грешка",
+            "offline": "Офлайн"
+        },
+        "headings": {
+            "actions": "Действия",
+            "settings": "Настройки",
+            "agents": "Агенти",
+            "needsYou": "Чака вас",
+            "recent": "Скорошни",
+            "boxes": "Boxes",
+            "conversations": "Разговори",
+            "recentConversations": "Скорошни разговори",
+            "assistant": "{named, select, yes {{name}} other {Chief of Staff}}",
+            "open": "Отваряне",
+            "moveTo": "Преместване в",
+            "bestMatches": "Най-добри съвпадения"
+        },
+        "agent": {
+            "desktop": "Работен плот",
+            "desktopDetail": "Поемете контрола върху екрана на този колега",
+            "move": "Преместване в друг Box",
+            "notifications": "Известия",
+            "notificationsDetail": "Кога този агент се свързва с вас"
+        },
+        "placeholder": {
+            "rootAssistant": "{named, select, yes {Търсете или попитайте {name}…} other {Търсете или попитайте вашия Chief of Staff…}}",
+            "root": "Търсете във всичко в работното пространство…",
+            "agent": "Търсене в {name}…",
+            "agentUnknown": "Търсене в този агент…",
+            "box": "Търсене на агенти в този Box…",
+            "move": "Изберете Box…"
+        },
+        "empty": {
+            "box": "Все още няма агенти в този Box.",
+            "noMatch": "Няма съвпадения.",
+            "nothingMentions": "Нищо в това работно пространство не споменава „{query}“."
+        },
+        "notice": {
+            "unavailable": "Душите, уменията, файловете, Brain и таблиците не можаха да бъдат претърсени.",
+            "partial": "Търсенето спря рано, възможно е да липсват резултати."
+        },
+        "hints": {
+            "open": "Отваряне",
+            "more": "Още",
+            "searchPage": "<keys></keys> отново за търсене в страницата",
+            "nextSource": "Следващ източник"
+        },
+        "commands": {
+            "new_agent": "Нов агент",
+            "browse_templates": "Разгледайте шаблоните",
+            "new_box": "Нов Box",
+            "ask_assistant": "{named, select, yes {Попитайте {name}} other {Попитайте вашия Chief of Staff}}",
+            "contact_support": "Свържете се с поддръжката",
+            "recenter_board": "Центриране на таблото",
+            "toggle_theme_light": "Превключване към светла тема",
+            "toggle_theme_dark": "Превключване към тъмна тема",
+            "workspace": "Настройки на пространството",
+            "members": "Членове",
+            "billing": "Таксуване",
+            "ai_providers": "ИИ доставчици",
+            "api_keys": "API ключове и MCP",
+            "webhooks": "Webhooks",
+            "company_brain": "Brain на фирмата",
+            "shared_files": "Споделени файлове",
+            "account": "Профил",
+            "notifications": "Известия",
+            "shortcuts": "Клавишни комбинации",
+            "whats_new": "Какво ново"
+        },
+        "sources": {
+            "all": "Всички",
+            "coworker": "Колеги",
+            "skill": "Умения",
+            "file": "Файлове",
+            "brain": "Brain",
+            "table": "Таблици",
+            "conversation": "Разговори"
+        },
+        "hit": {
+            "sourceWhere": "{source} · {where}",
+            "shared": "Споделени",
+            "soul": "{box} · Душа",
+            "skill": "{owner} · SKILL.md",
+            "brainSkill": "Brain · SKILL.md",
+            "file": "{owner}{hasFolder, select, yes { · {folder}} other {}}{hasLine, select, yes { · ред {line}} other {}}",
+            "table": "{hasOwner, select, yes {{owner} · } other {}}{table}{hasRow, select, yes { · ред {row}} other {}}",
+            "conversation": "{agent} · {when}"
+        }
+    },
+    "boxNameSuggestions": "Или изберете име",
+    "dashboard": {
+        "metaTitle": "Табло",
+        "metaDescription": "Вашите Boxes и колеги в {brand}."
+    },
+    "site": {
+        "title": "{brand} | Възлагайте задачите си на ИИ, дори докато спите",
+        "description": "Изберете готов за работа ИИ агент от библиотеката или създайте свой, свържете инструментите си и той работи денонощно на вашата частна машина в облака. Безплатен пробен период от {trialDays} дни."
+    },
+    "machineDisk": {
+        "warn": {
+            "title": "Дискът на машината ви е пълен на {percent}",
+            "canAdd": "Използвани са {used} от {total} GB. Добавете място, преди да се напълни: дискът расте веднага, нищо не се рестартира.",
+            "cannotAdd": "Използвани са {used} от {total} GB. Изтрийте файловете, които колегите ви вече не ползват, преди дискът да се напълни."
+        },
+        "full": {
+            "title": "Дискът на машината ви е почти пълен",
+            "canAdd": "Използвани са {used} от {total} GB. Когато се напълни, колегите ви няма да могат да запазват работата си. Добавете място: дискът расте веднага, нищо не се рестартира.",
+            "cannotAdd": "Използвани са {used} от {total} GB. Когато се напълни, колегите ви няма да могат да запазват работата си. Изтрийте файловете, които вече не са им нужни."
+        },
+        "addStorage": "Добавяне на {gb} GB · {price}/мес.",
+        "dismiss": "Скриване на предупреждението",
+        "seeWhat": "Вижте какво го запълва",
+        "cleaned": "Машината вече сама освободи {size} GB кеш."
+    },
+    "machineHealth": {
+        "saturated": {
+            "title": "Машината ви е претоварена",
+            "description": "Твърде е заета, за да отговаря: твърде много неща работят едновременно. Наваксва сама, щом натоварването спадне; хората, които пишат, остават първи на ред."
+        },
+        "memory": {
+            "title": "Паметта на машината ви е пълна",
+            "description": "Командите се спират, когато се изчерпат {limit} GB, които колегите споделят. Затворете браузърите, от които вече нямат нужда, или им давайте по-малки стъпки.",
+            "top": "{name} държи най-много: {size} GB."
+        },
+        "cpu": {
+            "title": "Машината ви работи на пълен капацитет",
+            "description": "Всички процесори са заети: колегите работят по-бавно, а хората, които пишат, имат предимство пред рутините."
+        },
+        "upgrade": "По-голяма машина",
+        "noUpgrade": "Поискайте от администратор на работното пространство по-голяма машина."
+    },
+    "machineRecap": {
+        "summary": "<strong>Машината е била пълна {duration}</strong><extra> през последните 24 ч{count, plural, =0 {} one { · # задача се провали} other { · # задачи се провалиха}}</extra>",
+        "action": "Преминаване към {size}",
+        "dismiss": "Скриване"
+    },
+    "mobileApp": {
+        "title": "Изтеглете приложението",
+        "description": "Вашите колеги, в телефона ви",
+        "scan": "Сканирайте с камерата на телефона си",
+        "qrLabel": "QR код за изтегляне на мобилното приложение",
+        "appStore": "App Store",
+        "playStore": "Google Play"
+    },
+    "mobileAppNudge": {
+        "menuTitle": "Изтеглете приложението",
+        "cornerTitle": "Изтеглете приложението",
+        "scanShort": "Сканирайте с телефона си",
+        "action": "Вземете приложението",
+        "dismiss": "Не сега"
+    },
+    "discordCard": {
+        "title": "Елате в Discord",
+        "description": "Общността на {brand}",
+        "join": "Присъединяване",
+        "dismiss": "Не сега"
+    },
+    "academy": {
+        "title": "{brand} Academy",
+        "description": "Кратки видеа, за да извлечете повече от колегите си.",
+        "openOnSite": "Отворете Academy",
+        "play": "Пускане на {title}",
+        "meta": "{topic} · {duration}",
+        "next": "Следва",
+        "readGuide": "Прочетете ръководството",
+        "empty": "Все още няма видеа.",
+        "loadFailed": "Academy не можа да се зареди."
+    },
+    "settings": {
+        "title": "Настройки",
+        "description": "Вашето работно пространство и вашият профил на едно място.",
+        "scopes": {
+            "workspace": "Работно пространство",
+            "account": "Моят профил"
+        },
+        "entries": {
+            "general": {
+                "label": "Общи",
+                "description": "Име, лого, език и часова зона."
+            },
+            "privacy": {
+                "label": "Поверителност",
+                "description": "Къде работи ИИ и какво чете."
+            },
+            "members": {
+                "label": "Членове",
+                "description": "Кой е в работното пространство и каква е ролята му."
+            },
+            "roles": {
+                "label": "Роли",
+                "description": "Какво може всяка роля"
+            },
+            "billing": {
+                "label": "Таксуване",
+                "description": "План, кредит и фактури."
+            },
+            "usage": {
+                "label": "Използване",
+                "description": "Какво са изразходвали колегите, ден по ден."
+            },
+            "storage": {
+                "label": "Хранилище",
+                "description": "Какво заема диска на машината."
+            },
+            "developers": {
+                "label": "API и MCP",
+                "description": "API ключове, MCP и webhooks."
+            },
+            "apiKeys": {
+                "label": "API ключове",
+                "title": "API ключове и MCP",
+                "description": "Ключове и MCP сървърът за вашите инструменти."
+            },
+            "webhooks": {
+                "label": "Webhooks",
+                "title": "Webhooks",
+                "description": "Събития към вашите крайни точки."
+            },
+            "auditLog": {
+                "label": "Журнал за одит",
+                "description": "Кой какво е променил и кога."
+            },
+            "profile": {
+                "label": "Профил",
+                "description": "Вашата снимка, име и начин на вход."
+            },
+            "security": {
+                "label": "Сигурност",
+                "description": "Двуетапна проверка, passkeys и сесии."
+            },
+            "emails": {
+                "label": "Имейли",
+                "description": "Изберете кои имейли за профила да получавате."
+            },
+            "notifications": {
+                "label": "Известия",
+                "description": "Какво стига до вас и къде."
+            },
+            "coworkerNotifications": {
+                "label": "Колеги",
+                "title": "Известия от колеги",
+                "description": "Какво си заслужава да ви прекъсва. Запазва се автоматично."
+            },
+            "alerts": {
+                "label": "Сигнали",
+                "title": "Сигнали за изпълнения",
+                "description": "Научавайте за провалени изпълнения."
+            },
+            "preferences": {
+                "label": "Предпочитания",
+                "description": "Език, тема и размер на текста."
+            }
+        },
+        "signOut": "Изход",
+        "dangerZone": "Опасна зона",
+        "sections": {
+            "signIn": "Вход",
+            "display": "Показване",
+            "desktop": "Приложение за компютър"
+        }
+    },
+    "machineState": {
+        "backup": {
+            "title": "Нощното архивиране тече",
+            "description": "Колегите ви спят, докато данните им се запазват."
+        },
+        "updating": {
+            "title": "Машината ви се обновява",
+            "description": "Колегите ви получават най-новия engine."
+        },
+        "restarting": {
+            "title": "Машината ви се рестартира",
+            "description": "Колегите ви ще се събудят след малко."
+        },
+        "archived": {
+            "title": "Машината ви е архивирана",
+            "description": "Колегите ви и техните данни са на сигурно място. Активирайте я отново, за да ги събудите."
+        },
+        "restoring": {
+            "title": "Машината ви се активира отново",
+            "description": "Данните ви се връщат, после колегите ви се събуждат."
+        },
+        "back": {
+            "title": "Машината ви се върна",
+            "description": "Колегите ви отново са будни."
+        },
+        "eta": "Връща се след около {minutes, plural, one {# минута} other {# минути}}",
+        "etaSoon": "Връща се след малко",
+        "etaUnknown": "Връща се до няколко минути",
+        "reactivate": "Активиране отново",
+        "tile": {
+            "backup": "Спи по време на архивирането",
+            "updating": "Спи по време на обновяването",
+            "restarting": "Събужда се след рестарта",
+            "archived": "Архивиран заедно с машината",
+            "restoring": "Събужда се"
+        },
+        "modelWaiting": "Чака се машината",
+        "composer": "Можете да изпратите съобщението си, когато машината се върне."
+    }
+}

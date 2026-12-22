@@ -1,0 +1,35 @@
+{
+    "close": "Затваряне",
+    "back": "Назад",
+    "deleteConfirmTitle": "{label}?",
+    "command": {
+        "title": "Командна палитра",
+        "description": "Потърсете команда за изпълнение..."
+    },
+    "phone": {
+        "code": "Телефонен код на държавата, въведете код или държава",
+        "noCountry": "Няма намерена държава"
+    },
+    "markdown": {
+        "openEditor": "Отваряне на пълния редактор",
+        "done": "Готово"
+    },
+    "upload": {
+        "menu": "Качване",
+        "files": "Качване на файлове",
+        "folder": "Качване на папка",
+        "failed": "Качването не успя",
+        "finishing": "Завършване",
+        "waiting": "Изчакване · {size}",
+        "uploadingFile": "Качване на {name}",
+        "totalProgress": "Общ напредък на качването",
+        "retry": "Опитайте отново",
+        "cancel": "Отказ",
+        "cancelAll": "Отказ на всички",
+        "dismiss": "Скриване",
+        "headingFailed": "{failed} от {total} файла не се качиха",
+        "headingDone": "{count, plural, one {# файл е качен} other {# файла са качени}}",
+        "headingUploading": "Качване на {current} от {total}",
+        "more": "+ {count} още"
+    }
+}

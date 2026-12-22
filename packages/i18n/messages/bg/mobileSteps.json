@@ -1,0 +1,44 @@
+{
+    "group": {
+        "steps": "{count, plural, one {# стъпка} other {# стъпки}}",
+        "stepsWithFailures": "{count, plural, one {# стъпка} other {# стъпки}}, {failed} неуспешни",
+        "failed": "{failed} неуспешни"
+    },
+    "tool": {
+        "input": "Вход",
+        "error": "Грешка",
+        "output": "Изход",
+        "completedInMs": "Завършено за {ms} мс",
+        "completedInSeconds": "Завършено за {seconds} с",
+        "tableAction": "{action, select, created {Създадена таблица} updated {Обновена таблица} other {Прочетена таблица}}"
+    },
+    "reasoning": {
+        "thinking": "Мисли...",
+        "thought": "Помисли"
+    },
+    "compaction": {
+        "running": "Свиване на контекста…",
+        "failed": "Свиването на контекста се провали",
+        "done": "Контекстът е свит",
+        "summarized": "{count} по-стари съобщения са обобщени",
+        "recovered": "~{count} токена освободени"
+    },
+    "subRun": {
+        "failures": "{count, plural, one {# неуспех} other {# неуспеха}}",
+        "idle": "Бездейства {minutes} мин",
+        "stop": "Спиране на задачата",
+        "failed": "Неуспешно",
+        "stopped": "Спряно, частичната работа е запазена",
+        "stoppedWithRun": "Спряно заедно с изпълнението",
+        "earlier": "+{count} по-ранни",
+        "verbs": {
+            "web_search": "Търсене {summary}",
+            "web_fetch": "Четене {summary}",
+            "browser_navigate": "Разглеждане {summary}",
+            "shell_exec": "Изпълнение {summary}",
+            "fs_read": "Четене {summary}",
+            "fs_write": "Писане {summary}",
+            "fs_edit": "Редактиране {summary}"
+        }
+    }
+}

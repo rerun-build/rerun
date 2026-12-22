@@ -1,0 +1,444 @@
+{
+    "labels": {
+        "shell_exec": "Терминал",
+        "fs_read": "Четене на файл",
+        "fs_write": "Запис на файл",
+        "fs_edit": "Редакция на файл",
+        "fs_list": "Списък с файлове",
+        "fs_search": "Търсене във файлове",
+        "shared_read": "Четене на споделен файл",
+        "shared_write": "Запис на споделен файл",
+        "shared_edit": "Редакция на споделен файл",
+        "shared_list": "Списък със споделени файлове",
+        "shared_search": "Търсене в споделени файлове",
+        "browser_navigate": "Сърфиране в мрежата",
+        "computer": "Използва компютъра си",
+        "computer_open_app": "Отвори приложение",
+        "web_fetch": "Изтегляне на страница",
+        "web_search": "Търсене в мрежата",
+        "WebSearch": "Търсене в мрежата",
+        "leads_people_search": "Търсене на хора",
+        "leads_email_find": "Търсене на имейл",
+        "leads_email_verify": "Проверка на имейл",
+        "leads_phone_find": "Търсене на телефон",
+        "google_serp": "Резултати от Google",
+        "google_maps_search": "Google Maps",
+        "paid_data": "Платени данни",
+        "paid_data_catalog": "Каталог с платени данни",
+        "paid_data_read": "Четене на платени данни",
+        "tool_result_read": "Четене на целия резултат",
+        "download": "Изтегляне",
+        "memory_write": "Запис в паметта",
+        "memory_recall": "Припомняне от паметта",
+        "conversation_search": "Търсене в разговора",
+        "conversation_read": "Четене на разговора",
+        "brain_search": "Търсене в Brain",
+        "brain_read": "Четене от Brain",
+        "brain_propose": "Предложение към Brain",
+        "brain_write": "Запис в Brain",
+        "brain_delete": "Премахване от Brain",
+        "brain_proposals": "Преглед на промени в Brain",
+        "brain_decide": "Решение за промяна в Brain",
+        "vision_analyze": "Анализ на изображение",
+        "delegate_tasks": "Делегиране на задачи",
+        "call_agent": "Повикване на колега",
+        "team_status": "Състояние на екипа",
+        "team_list_schedules": "Графици на колега",
+        "team_list_triggers": "Тригери на колега",
+        "team_list_runs": "Изпълнения на колега",
+        "team_get_run": "Изпълнение на колега",
+        "ai_status": "Проверка на ИИ доставчиците",
+        "schedule_list": "Списък с графици",
+        "schedule_create": "Създаване на график",
+        "schedule_update": "Обновяване на график",
+        "schedule_delete": "Изтриване на график",
+        "trigger_list": "Списък с тригери",
+        "trigger_create": "Създаване на тригер",
+        "trigger_get": "Четене на тригер",
+        "trigger_update": "Обновяване на тригер",
+        "trigger_rotate_token": "Смяна на тайната на тригер",
+        "trigger_delete": "Изтриване на тригер",
+        "skill_list": "Списък с умения",
+        "skill_read": "Четене на умение",
+        "skill_read_file": "Четене на файл на умение",
+        "skill_write_file": "Запис на файл на умение",
+        "skill_delete_file": "Изтриване на файл на умение",
+        "skill_create": "Създаване на умение",
+        "skill_import": "Импорт на умение",
+        "skill_edit": "Редакция на умение",
+        "skill_update": "Обновяване на умение",
+        "skill_delete": "Изтриване на умение",
+        "skill_propose": "Предложение за умение",
+        "skill_brain_list": "Умения в Brain",
+        "skill_brain_join": "Ползване на умение от Brain",
+        "skill_share": "Споделяне на умение в Brain",
+        "soul_update": "Обновяване на личността",
+        "verbosity_set": "Дължина на отговорите",
+        "tool_install": "Инсталиране",
+        "mcp_register": "Свързване на интеграция",
+        "mcp_login": "Вход в интеграция",
+        "mcp_login_complete": "Завършване на входа",
+        "mcp_status": "Състояние на интеграция",
+        "mcp_search": "Търсене на инструменти",
+        "tool_search": "Търсене на инструменти",
+        "ToolSearch": "Търсене на инструменти",
+        "card_table": "Показване на таблица",
+        "card_file": "Показване на файл",
+        "image_generation": "Генериране на изображение",
+        "table_view_save": "Запис на изглед на таблица",
+        "table_view_delete": "Изтриване на изглед на таблица",
+        "rerun_hub_service_search": "Търсене на приложения",
+        "rerun_hub_service_details": "Подробности",
+        "rerun_hub_service_install": "Инсталиране",
+        "rerun_hub_service_list_installed": "Списък с приложения",
+        "rerun_hub_service_uninstall": "Премахване",
+        "rerun_hub_board_look": "Поглед към таблото",
+        "rerun_hub_board_move": "Местене по таблото",
+        "rerun_hub_publish_file": "Публикуване на файл",
+        "rerun_hub_unpublish_file": "Скриване на файл",
+        "rerun_hub_list_published": "Публикувани файлове",
+        "rerun_hub_show_published": "Публикувана страница",
+        "task_complete": "Задачата е изпълнена",
+        "list_spaces": "Списък с Boxes",
+        "list_agents": "Списък с колеги",
+        "get_agent": "Четене на колега",
+        "create_agent": "Създаване на колега",
+        "update_agent": "Обновяване на колега",
+        "update_agent_look": "Промяна на вида на колега",
+        "update_agent_capabilities": "Промяна на възможностите на колега",
+        "delete_agent": "Изтриване на колега",
+        "list_ai_connections": "Списък с ИИ доставчици",
+        "set_default_model": "Модел по подразбиране",
+        "set_backup_models": "Резервни модели",
+        "set_model_routes": "Задаване на маршрути",
+        "list_conversations": "Списък с разговори",
+        "archive_conversations": "Архивиране на разговори",
+        "restore_conversations": "Възстановяване на разговори",
+        "delete_conversations": "Изтриване на разговори",
+        "enable_smart_routing_for_all": "Умно рутиране за всички",
+        "list_skills": "Списък с умения",
+        "get_skill": "Четене на умение",
+        "upsert_skill": "Запис на умение",
+        "delete_skill": "Изтриване на умение",
+        "list_brain_skills": "Умения в Brain",
+        "share_skill_to_brain": "Споделяне на умение в Brain",
+        "set_brain_skill_audience": "Кой ползва умение",
+        "delete_brain_skill": "Изтриване на умение от Brain",
+        "list_schedules": "Списък с планирани задачи",
+        "upsert_schedule": "Планиране на задача",
+        "run_schedule_now": "Пускане сега",
+        "delete_schedule": "Изтриване на планирана задача",
+        "list_runs": "Списък с изпълнения",
+        "get_run": "Четене на изпълнение",
+        "cancel_run": "Спиране",
+        "search_connectors": "Търсене на приложения",
+        "list_agent_connectors": "Списък с приложения",
+        "attach_connector": "Добавяне",
+        "detach_connector": "Премахване",
+        "list_vault": "Преглед на Vault",
+        "attach_vault_entry": "Заемане от Vault",
+        "detach_vault_entry": "Връщане във Vault",
+        "share_vault_entry": "Споделяне на запис от Vault",
+        "rename_vault_entry": "Преименуване на запис от Vault",
+        "delete_vault_entry": "Изтриване на запис от Vault",
+        "add_vault_entry": "Добавяне във Vault",
+        "open_vault": "Отваряне на Vault",
+        "send_message": "Съобщение до колега",
+        "list_pending_cards": "Преглед на входящите",
+        "answer_card": "Отговор на карта",
+        "create_boxes": "Създаване на Boxes",
+        "build_team": "Изграждане на екип",
+        "write_agent": "Пише своя SOUL и инсталация",
+        "rename_box": "Преименуване на Box",
+        "move_box": "Преместване на Box",
+        "delete_box": "Изтриване на Box",
+        "focus_agent": "Отваряне на колега",
+        "show_agents": "Показване на колеги",
+        "open_connector_setup": "Настройка на приложение",
+        "offer_subscription": "Предлагане на вашия ИИ план",
+        "open_settings": "Отваряне на настройките",
+        "recenter_board": "Центриране на таблото",
+        "open_brain_page": "Отваряне на Brain",
+        "read_attachment": "Четене на прикачен файл",
+        "search_docs": "Търсене в docs",
+        "rerun_hub_search_docs": "Търсене в docs",
+        "rerun_hub_email_send": "Изпращане на имейл",
+        "analyze_website": "Четене на уебсайт",
+        "save_company_website": "Запис на сайта на компанията",
+        "save_profile": "Запис на профила",
+        "save_needs": "Запис на нуждите",
+        "list_templates": "Преглед на шаблоните",
+        "propose_plan": "Писане на план",
+        "install_template": "Инсталиране на шаблон",
+        "install_shared_agent": "Инсталиране на споделен колега",
+        "open_template_card": "Отваряне на шаблон",
+        "start_agent_setup": "Предаване на настройката",
+        "open_checkout": "Пробен период",
+        "open_template_purchase": "Купуване на шаблон",
+        "ask_choice": "Попита потребителя",
+        "ask_either": "Попита потребителя",
+        "ask_input": "Попита потребителя",
+        "show_templates": "Показа шаблони",
+        "show_plan": "Показа плана",
+        "show_starter_pack": "Показа стартовия пакет",
+        "contact_team": "Предложи екипа",
+        "ask_user": "Попита потребителя",
+        "request_approval": "Поиска одобрение",
+        "suggest_service": "Предложи приложение",
+        "request_secret": "Поиска данни за вход",
+        "request_mcp_sign_in": "Поиска да влезете в MCP сървър",
+        "request_takeover": "Поиска да поемете браузъра",
+        "request_spend": "Поиска да похарчи кредити",
+        "notify_user": "Ви уведоми",
+        "install_complete": "Завърши настройката",
+        "remote_computers": "Прегледа свързаните компютри",
+        "remote_exec": "{program, select, none {Изпълни команда} other {Изпълни {program}}} на #{computer}",
+        "request_computer_access": "Поиска достъп до #{computer}",
+        "request_computer_link": "Поиска да свържете компютъра си",
+        "remote_job": "Провери задача на #{computer}",
+        "join_meeting": "Влезе в обаждане",
+        "meeting_chat_send": "Писа в чата на обаждането",
+        "leave_meeting": "Излезе от обаждането",
+        "meeting_recap": "Написа резюмето на обаждането",
+        "remote_file_list": "Изброи файлове на #{computer}",
+        "remote_file_read": "Прочете файл на #{computer}",
+        "remote_file_write": "Записа файл на #{computer}",
+        "remote_transfer": "Копира файл с #{computer}",
+        "remote_screen": "{action, select, look {Погледна #{computer}} click {Щракна на #{computer}} double_click {Щракна на #{computer}} right_click {Щракна на #{computer}} type {Писа на #{computer}} key {Натисна клавиши на #{computer}} scroll {Превъртя на #{computer}} done {Върна екрана на #{computer}} other {Използва екрана на #{computer}}}",
+        "remote_mac_app": "Използва {app, select, reminders {Reminders} notes {Notes} messages {Messages} mail {Mail} contacts {Contacts} calendar {Calendar} other {приложение}} на #{computer}",
+        "request_feature": "Състави заявка до екипа на {brand}",
+        "routine_nothing_new": "Няма нищо ново"
+    },
+    "activities": {
+        "shell_exec": "Изпълнява команда",
+        "fs_read": "Чете файл",
+        "fs_write": "Записва файл",
+        "fs_edit": "Редактира файл",
+        "fs_list": "Изброява файлове",
+        "fs_search": "Търси във файлове",
+        "shared_read": "Чете споделен файл",
+        "shared_write": "Записва споделен файл",
+        "shared_edit": "Редактира споделен файл",
+        "shared_list": "Изброява споделени файлове",
+        "shared_search": "Търси в споделени файлове",
+        "browser_navigate": "Сърфира в мрежата",
+        "computer": "Използва компютъра си",
+        "computer_open_app": "Отваря приложение",
+        "web_fetch": "Чете страница",
+        "web_search": "Търси в мрежата",
+        "WebSearch": "Търси в мрежата",
+        "leads_people_search": "Търси хора",
+        "leads_email_find": "Търси имейл",
+        "leads_email_verify": "Проверява имейл",
+        "leads_phone_find": "Търси телефон",
+        "google_serp": "Търси в Google",
+        "google_maps_search": "Търси в Google Maps",
+        "download": "Изтегля",
+        "memory_write": "Записва в паметта",
+        "memory_recall": "Припомня от паметта",
+        "conversation_search": "Търси в разговора",
+        "conversation_read": "Препрочита разговора",
+        "brain_search": "Търси в Brain",
+        "brain_read": "Чете от Brain",
+        "brain_propose": "Предлага промяна в Brain",
+        "brain_write": "Записва в Brain",
+        "vision_analyze": "Гледа изображение",
+        "image_generation": "Генерира изображение",
+        "delegate_tasks": "Делегира задачи",
+        "call_agent": "Вика колега",
+        "team_status": "Проверява екипа",
+        "team_list_runs": "Чете изпълненията на колега",
+        "team_get_run": "Чете изпълнение на колега",
+        "ai_status": "Проверява ИИ доставчиците",
+        "skill_read": "Чете умение",
+        "skill_read_file": "Чете умение",
+        "skill_create": "Създава умение",
+        "skill_edit": "Редактира умение",
+        "skill_update": "Обновява умение",
+        "skill_brain_join": "Взема умение от Brain",
+        "skill_share": "Споделя умение в Brain",
+        "mcp_search": "Търси инструменти",
+        "tool_search": "Търси инструменти",
+        "ToolSearch": "Търси инструменти",
+        "rerun_hub_service_search": "Търси приложения",
+        "rerun_hub_service_install": "Инсталира приложение",
+        "rerun_hub_board_look": "Гледа таблото",
+        "rerun_hub_board_move": "Движи се по таблото",
+        "list_agents": "Гледа екипа",
+        "create_agent": "Създава колега",
+        "update_agent": "Обновява колега",
+        "update_agent_look": "Променя вида на колега",
+        "send_message": "Пише на колега",
+        "list_pending_cards": "Чете входящите ви",
+        "answer_card": "Отговаря на карта",
+        "build_team": "Изгражда екипа",
+        "search_docs": "Търси в документацията",
+        "rerun_hub_search_docs": "Търси в документацията",
+        "rerun_hub_email_send": "Изпраща имейл",
+        "analyze_website": "Чете уебсайта",
+        "save_company_website": "Чете сайта на компанията",
+        "list_templates": "Преглежда шаблони",
+        "propose_plan": "Пише плана",
+        "install_template": "Инсталира шаблон",
+        "remote_computers": "Гледа свързаните компютри",
+        "remote_exec": "{program, select, none {Изпълнява команда} other {Изпълнява {program}}} на #{computer}",
+        "remote_screen": "{action, select, look {Гледа #{computer}} type {Пише на #{computer}} done {Връща екрана на #{computer}} other {Използва екрана на #{computer}}}",
+        "remote_mac_app": "Използва {app, select, reminders {Reminders} notes {Notes} messages {Messages} mail {Mail} contacts {Contacts} calendar {Calendar} other {приложение}} на #{computer}"
+    },
+    "paidData": {
+        "people": {
+            "search": "Търси хора",
+            "email": {
+                "find": "Търси имейли",
+                "verify": "Проверява имейли"
+            },
+            "phone": {
+                "find": "Търси телефони"
+            },
+            "enrich": "Обогатява данни за хора",
+            "identity": {
+                "resolve": "Търси профили в LinkedIn"
+            }
+        },
+        "companies": {
+            "search": "Търси компании",
+            "enrich": "Обогатява данни за компании",
+            "similar": "Търси подобни компании",
+            "jobs": {
+                "search": "Чете обяви за работа"
+            },
+            "news": "Чете новини за компании"
+        },
+        "google": {
+            "serp": {
+                "organic": "Чете резултати от Google",
+                "maps": "Търси в Google Maps",
+                "local": "Чете локални класирания",
+                "news": "Чете Google News"
+            },
+            "keywords": {
+                "volume": "Проверява обеми на търсене",
+                "ideas": "Търси идеи за ключови думи",
+                "trends": "Чете Google Trends"
+            }
+        },
+        "web": {
+            "backlinks": {
+                "summary": "Чете обратни връзки",
+                "list": "Изброява обратни връзки"
+            },
+            "anchors": {
+                "list": "Чете текстове на връзки"
+            },
+            "url": {
+                "metrics": "Проверява авторитета на домейна"
+            }
+        },
+        "linkedin": {
+            "user": {
+                "profile": "Чете LinkedIn",
+                "posts": "Чете публикации в LinkedIn"
+            },
+            "company": {
+                "profile": "Чете LinkedIn"
+            },
+            "post": {
+                "detail": "Чете публикации в LinkedIn",
+                "comments": "Чете коментари в LinkedIn",
+                "reactions": "Чете реакции в LinkedIn"
+            }
+        },
+        "tiktok": {
+            "user": {
+                "profile": "Чете TikTok",
+                "videos": "Чете видеа в TikTok"
+            },
+            "search": {
+                "users": "Търси в TikTok",
+                "videos": "Търси в TikTok"
+            },
+            "video": {
+                "detail": "Чете видеа в TikTok",
+                "comments": "Чете коментари в TikTok"
+            },
+            "comment": {
+                "replies": "Чете коментари в TikTok"
+            }
+        },
+        "instagram": {
+            "user": {
+                "profile": "Чете Instagram",
+                "posts": "Чете публикации в Instagram",
+                "reels": "Чете Reels в Instagram"
+            },
+            "search": {
+                "users": "Търси в Instagram",
+                "reels": "Търси в Instagram"
+            },
+            "hashtag": {
+                "posts": "Чете хаштагове в Instagram"
+            },
+            "post": {
+                "detail": "Чете публикации в Instagram",
+                "comments": "Чете коментари в Instagram"
+            }
+        },
+        "x": {
+            "user": {
+                "profile": "Чете X",
+                "posts": "Чете публикации в X"
+            },
+            "search": {
+                "posts": "Търси в X"
+            },
+            "post": {
+                "comments": "Чете отговори в X"
+            }
+        },
+        "youtube": {
+            "channel": {
+                "profile": "Чете YouTube",
+                "videos": "Чете видеа в YouTube"
+            },
+            "search": {
+                "videos": "Търси в YouTube"
+            },
+            "video": {
+                "detail": "Чете видеа в YouTube",
+                "comments": "Чете коментари в YouTube"
+            }
+        },
+        "facebook": {
+            "user": {
+                "profile": "Чете Facebook",
+                "posts": "Чете публикации във Facebook"
+            },
+            "post": {
+                "comments": "Чете коментари във Facebook"
+            }
+        },
+        "reddit": {
+            "subreddit": {
+                "posts": "Чете Reddit"
+            },
+            "post": {
+                "detail": "Чете Reddit"
+            }
+        },
+        "video": {
+            "generate": "Прави видео",
+            "sound": {
+                "generate": "Прави видео със звук"
+            }
+        },
+        "music": {
+            "generate": "Прави музика"
+        },
+        "image": {
+            "generate": "Прави изображение"
+        }
+    },
+    "errors": {
+        "notFound": "Инструментът не е намерен"
+    }
+}

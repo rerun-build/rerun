@@ -250,7 +250,7 @@
             },
             "languages": {
                 "question": "În ce limbi vorbește aplicația?",
-                "answer": "{languages} limbi: engleză, franceză, spaniolă, portugheză, germană, turcă, arabă, chineză simplificată și tradițională, ebraică, coreeană, română, ucraineană, olandeză, vietnameză, japoneză, italiană și rusă. Fiecare persoană o alege pe a ei."
+                "answer": "{languages} limbi: engleză, franceză, spaniolă, portugheză, germană, turcă, arabă, chineză simplificată și tradițională, ebraică, coreeană, română, ucraineană, olandeză, vietnameză, japoneză, italiană, rusă și bulgară. Fiecare persoană o alege pe a ei."
             },
             "firstLogin": {
                 "question": "Ce vede un client la prima conectare?",

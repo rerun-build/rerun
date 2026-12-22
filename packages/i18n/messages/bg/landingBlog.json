@@ -1,0 +1,62 @@
+{
+    "seo": {
+        "metaTitle": "Блог на Rerun: ръководства за ИИ агенти, сравнения и новини",
+        "pagedTitle": "Блог на Rerun: ръководства за ИИ агенти, сравнения и новини (страница {page})",
+        "metaDescription": "Практични ръководства за ИИ агенти, честни сравнения на инструментите, между които хората избират, и какво пускаме, от екипа зад Rerun.",
+        "blogName": "Блог на Rerun",
+        "home": "Начало"
+    },
+    "index": {
+        "eyebrow": "Ръководства, инженеринг и новини за продукта",
+        "title": "Блог и новини",
+        "lede": "Как да създавате, пускате и наблюдавате колеги: практични ръководства, технически разбори и новини за продукта от екипа зад Rerun.",
+        "empty": "Още няма статии.",
+        "latestLabel": "Най-нови",
+        "latestTitle": "Най-новото от екипа.",
+        "latestInCategory": "Най-новото в {category}.",
+        "moreArticles": "Още статии.",
+        "categoryArticles": "Статии в {category}.",
+        "pageLabel": "Страница {page}",
+        "all": "Всички",
+        "readArticle": "Към статията"
+    },
+    "categories": {
+        "Product": "Продукт",
+        "Engineering": "Инженеринг",
+        "Tutorials": "Уроци",
+        "Company": "Компания"
+    },
+    "pagination": {
+        "label": "Страници на блога",
+        "previous": "Назад",
+        "next": "Напред"
+    },
+    "article": {
+        "breadcrumb": "Навигационна пътека",
+        "blog": "Блог",
+        "readingTime": "{minutes} мин четене",
+        "faq": "Често задавани въпроси",
+        "writtenBy": "Автор",
+        "backToBlog": "Обратно към блога",
+        "ctaTitle": "Дайте задачата на колега",
+        "ctaBody": "Създайте го за минути и го гледайте как работи на живо.",
+        "ctaButton": "Започнете безплатно",
+        "compare": "Сравнете Rerun",
+        "compareWith": "Rerun срещу {competitor}",
+        "related": "Свързани статии",
+        "onThisPage": "На тази страница",
+        "shareX": "Rerun в X",
+        "shareLinkedIn": "Rerun в LinkedIn",
+        "copyLink": "Копиране на връзката",
+        "summarizeWith": "Обобщете с",
+        "summarizePrompt": "Обобщи и анализирай основните изводи от {url}",
+        "copyCode": "Копиране на кода",
+        "prompt": "Промпт",
+        "showFullPrompt": "Целият промпт",
+        "collapse": "Свиване"
+    },
+    "feed": {
+        "title": "Блог на Rerun",
+        "description": "Ръководства, технически бележки и новини за продукта от екипа зад Rerun."
+    }
+}

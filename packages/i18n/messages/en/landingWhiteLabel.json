@@ -310,7 +310,7 @@
             },
             "languages": {
                 "question": "Which languages does the app speak?",
-                "answer": "{languages}: English, French, Spanish, Portuguese, German, Turkish, Arabic, Simplified and Traditional Chinese, Hebrew, Korean, Romanian, Ukrainian, Dutch, Vietnamese, Japanese, Italian and Russian. Each person picks their own."
+                "answer": "{languages}: English, French, Spanish, Portuguese, German, Turkish, Arabic, Simplified and Traditional Chinese, Hebrew, Korean, Romanian, Ukrainian, Dutch, Vietnamese, Japanese, Italian, Russian and Bulgarian. Each person picks their own."
             },
             "firstLogin": {
                 "question": "What does a client see the first time it signs in?",

@@ -250,7 +250,7 @@
             },
             "languages": {
                 "question": "Quali lingue parla l'app?",
-                "answer": "{languages}: inglese, francese, spagnolo, portoghese, tedesco, turco, arabo, cinese semplificato e tradizionale, ebraico, coreano, rumeno, ucraino, olandese, vietnamita, giapponese, italiano e russo. Ognuno sceglie la propria."
+                "answer": "{languages}: inglese, francese, spagnolo, portoghese, tedesco, turco, arabo, cinese semplificato e tradizionale, ebraico, coreano, rumeno, ucraino, olandese, vietnamita, giapponese, italiano, russo e bulgaro. Ognuno sceglie la propria."
             },
             "firstLogin": {
                 "question": "Cosa vede un cliente al primo accesso?",

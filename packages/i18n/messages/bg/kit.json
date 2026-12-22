@@ -1,0 +1,576 @@
+{
+    "close": "Затваряне",
+    "chat": {
+        "actionApproval": {
+            "title": "Нужно е одобрение",
+            "previous": "Предишно одобрение",
+            "next": "Следващо одобрение",
+            "decline": "Не сега",
+            "explain": "Обяснение",
+            "approve": "Одобряване",
+            "approved": "Одобрено",
+            "waitingFor": "Чака се {name}",
+            "onlyApprover": "Само {name} може да отговори"
+        },
+        "alert": {
+            "title": "Известие",
+            "markAsRead": "Прочетено",
+            "heldTitle": "Съобщението е задържано",
+            "heldMessage": "Това съобщение звучи като подхвърлени заповеди към колегата, затова не беше изпълнено. Прочетете го по-горе и го изпълнете само ако вярвате на изпращача.",
+            "runAnyway": "Изпълни все пак"
+        },
+        "approval": {
+            "title": "Нужно е одобрение: {label}",
+            "responded": "Отговор: <b>{choice}</b>",
+            "choices": {
+                "once": "Веднъж",
+                "session": "Тази сесия",
+                "always": "Винаги",
+                "deny": "Отказ"
+            }
+        },
+        "decline": {
+            "placeholder": "Защо не? (по желание)",
+            "back": "Назад",
+            "confirm": "Потвърждаване"
+        },
+        "question": {
+            "typeAnswer": "Въведете отговора си…",
+            "somethingElse": "Нещо друго",
+            "attachFiles": "Прикачване на файлове",
+            "dropFiles": "Пуснете файлове, за да ги прикачите",
+            "record": "Отговор с глас",
+            "useRecording": "Ползване на записа",
+            "discardRecording": "Отхвърляне на записа",
+            "selectAll": "Изберете всичко подходящо",
+            "dismiss": "Отхвърляне на въпросите",
+            "skip": "Пропускане",
+            "submit": "Изпращане на отговорите",
+            "next": "Следващ въпрос"
+        },
+        "reasoning": {
+            "thinking": "Мисля...",
+            "thoughtFor": "Мислено {duration}",
+            "thought": "Помислено"
+        },
+        "secret": {
+            "saveFailed": "Данните не се запазиха",
+            "titleOne": "Нужни са данни за достъп",
+            "titleMany": "Нужни са данни за достъп",
+            "dismiss": "Отхвърляне на заявката",
+            "storedAs": "Запазено като {key}",
+            "replacePlaceholder": "Вече е запазено. Въведете стойност, за да я замените",
+            "placeholder": "Поставете стойността",
+            "whereToFind": "Къде да го намерите",
+            "storageNote": "Съхранява се на вашия engine като променлива на колега. Никога не се изпраща към модела.",
+            "vaultNote": "Запазено във Vault на пространството. Не се изпраща към модела.",
+            "skip": "Пропускане",
+            "saving": "Запазване…",
+            "save": "Запазване"
+        },
+        "skillProposal": {
+            "remembering": "Запомням",
+            "remembered": "Запомнено",
+            "failed": "Не се запомни",
+            "retry": "Нов опит",
+            "dismiss": "Отхвърляне",
+            "notRemembered": "Не е запомнено",
+            "remember": "Запомняне",
+            "no": "Не",
+            "view": "Преглед",
+            "hideDetails": "Скриване на детайли",
+            "showDetails": "Показване на детайли"
+        },
+        "steps": {
+            "previous": "Предишна стъпка",
+            "next": "Следваща стъпка",
+            "goTo": "Към стъпка {step}"
+        },
+        "table": {
+            "boxDatabase": "База данни на Box",
+            "coworkerDatabase": "База данни на колега",
+            "rows": "{count, plural, one {# ред} other {# реда}}",
+            "columnsHidden": "някои колони са скрити",
+            "groupedBy": "групирано по {column}",
+            "open": "Отваряне на базата данни",
+            "empty": "Още няма редове.",
+            "more": "+ {count} още",
+            "rating": "{value} от 5"
+        },
+        "routineOffer": {
+            "title": "{name} свърши първата си работа",
+            "text": "Искате ли да се прави отново всяка сутрин, без да питате? Превърнете го в рутина с едно щракване.",
+            "accept": "Да, всяка сутрин",
+            "notNow": "Не сега",
+            "created": "Рутината е създадена: всяка сутрин в 8",
+            "view": "Преглед"
+        }
+    },
+    "canvas": {
+        "zoomIn": "Увеличаване",
+        "zoomOut": "Намаляване",
+        "recenter": "Центриране",
+        "recenterView": "Центриране на изгледа"
+    },
+    "consent": {
+        "rejectAll": "Отхвърляне на всички",
+        "acceptAll": "Приемане на всички",
+        "region": "Съгласие за бисквитки",
+        "title": "Бисквитки",
+        "short": "Използваме {ads, select, true {бисквитки за анализ и реклама} other {бисквитки за анализ}}. <policy>Политика за бисквитките</policy>",
+        "long": "{ads, select, true {Използваме бисквитки за анализ и реклама, за да разберем как се ползва {brand} и да измерваме рекламите си.} other {Използваме бисквитки за анализ, за да разберем как се ползва {brand}.}} Бисквитките, нужни за вашия вход, чата за поддръжка и запомнянето на предпочитанията ви, са винаги включени. <policy>Политика за бисквитките</policy>"
+    },
+    "experts": {
+        "wizard": {
+            "steps": {
+                "identity": {
+                    "title": "Вашата идентичност",
+                    "description": "Снимката, банерът, името и начинът ви на работа."
+                },
+                "about": {
+                    "title": "За вас",
+                    "description": "Къде сте и с какво се занимавате."
+                },
+                "pricing": {
+                    "title": "Цени и наличност",
+                    "description": "Наличността ви и представа за цените."
+                },
+                "expertise": {
+                    "title": "Вашата експертиза",
+                    "description": "Уменията и езиците, с които работите. По желание."
+                },
+                "links": {
+                    "title": "Връзки и публикуване",
+                    "description": "Добавете връзките си, после публикувайте профила."
+                }
+            },
+            "name": "Име",
+            "namePlaceholder": "напр. Mira Labs",
+            "email": "Имейл",
+            "emailHelper": "Частно. Само екипът на Rerun го вижда.",
+            "type": "Вид",
+            "location": "Местоположение",
+            "locationPlaceholder": "напр. София",
+            "bio": "Биография",
+            "bioPlaceholder": "Какво изграждате и на кого помагате.",
+            "availability": "Наличност",
+            "budget": "Бюджет",
+            "budgetPlaceholder": "Изберете диапазон",
+            "skills": "Умения",
+            "skillsPlaceholder": "Изберете умения",
+            "languages": "Езици",
+            "languagesPlaceholder": "Изберете езици",
+            "website": "Сайт",
+            "back": "Назад",
+            "continue": "Напред"
+        },
+        "types": {
+            "studio": {
+                "title": "Студио",
+                "description": "Агенция или екип, който работи за клиенти"
+            },
+            "freelancer": {
+                "title": "Фрийлансър",
+                "description": "Независим специалист, който работи сам"
+            },
+            "expert": {
+                "title": "Експерт",
+                "description": "Специалист, който дава съвети и насоки"
+            }
+        },
+        "availability": {
+            "tooltip": "{label}: {hint}",
+            "available": {
+                "label": "Свободен",
+                "hint": "Приема нова работа сега"
+            },
+            "soon": {
+                "label": "Скоро свободен",
+                "hint": "Скоро ще е свободен"
+            },
+            "unavailable": {
+                "label": "Зает",
+                "hint": "Засега е пълно"
+            }
+        },
+        "validation": {
+            "nameRequired": "Името е задължително",
+            "nameTooLong": "Името е твърде дълго",
+            "nameInvalid": "Името не може да съдържа < или >",
+            "emailRequired": "Имейлът е задължителен",
+            "emailInvalid": "Невалиден имейл",
+            "bioTooLong": "Биографията е твърде дълга",
+            "budgetInvalid": "Невалиден бюджет",
+            "skillInvalid": "Невалидно умение",
+            "languageInvalid": "Невалиден език"
+        },
+        "images": {
+            "title": "Снимка и банер",
+            "drop": "Пуснете",
+            "dropBanner": "Пуснете банера си",
+            "dropPhoto": "Пуснете снимката си",
+            "upload": "Качване",
+            "uploading": "Качване…",
+            "changeBanner": "Смяна на банера",
+            "uploadPhoto": "Качване на снимка",
+            "remove": "Премахване",
+            "notAnImage": "Изберете файл с изображение."
+        },
+        "card": {
+            "location": "Местоположение",
+            "status": "Статус",
+            "links": "Връзки",
+            "namePlaceholder": "Вашето име",
+            "rolePlaceholder": "Rerun Expert"
+        },
+        "preview": {
+            "hire": "Наемане"
+        },
+        "skills": {
+            "agentDesign": "Дизайн на агенти",
+            "workflowAutomation": "Автоматизация на процеси",
+            "ragKnowledgeBases": "RAG и бази знания",
+            "integrationsApis": "Интеграции и API",
+            "mcpServers": "MCP сървъри",
+            "promptEngineering": "Промпт инженеринг",
+            "dataPipelines": "Потоци от данни",
+            "chatbotsSupport": "Чатботове и поддръжка",
+            "voiceAgents": "Гласови агенти",
+            "leadGenOutreach": "Лийдове и проспектиране",
+            "crmAutomation": "Автоматизация на CRM",
+            "webScraping": "Уеб скрейпинг",
+            "ecommerceAutomation": "Автоматизация на е-търговия",
+            "analyticsReporting": "Анализи и отчети",
+            "fineTuning": "Фина настройка",
+            "noCodeAutomation": "No-code автоматизация"
+        }
+    },
+    "foreman": {
+        "orbLabel": "Попитайте вашия Chief of Staff",
+        "tabsLabel": "Chief of Staff",
+        "empty": {
+            "title": "Питайте за работното си пространство",
+            "description": "Вашият Chief of Staff изгражда и води колегите ви заедно с вас"
+        },
+        "header": {
+            "closeChat": "Затваряне на чата",
+            "resize": "Преоразмеряване на чата"
+        },
+        "tabs": {
+            "assistant": "Питане",
+            "tasks": "Задачи",
+            "routines": "Рутини",
+            "card": "Карта"
+        },
+        "periods": {
+            "running": "В ход",
+            "morning": "Тази сутрин",
+            "afternoon": "Този следобед",
+            "tonight": "Тази вечер",
+            "tomorrow": "Утре",
+            "week": "Тази седмица",
+            "later": "По-късно",
+            "paused": "На пауза"
+        },
+        "routines": {
+            "setupFirst": "Първо завършете настройката",
+            "pause": "Паузиране на {name}",
+            "resume": "Подновяване на {name}",
+            "nameLabel": "Име на рутината",
+            "runningJustNow": "В ход · <1 мин",
+            "runningMinutes": "В ход · {minutes} мин",
+            "runningHours": "В ход · {hours} ч",
+            "startsNow": "Започва сега",
+            "startsInMinutes": "Започва след {minutes} мин",
+            "startsInHours": "Започва след {hours} ч"
+        },
+        "agentPicker": {
+            "openTab": "Отваряне на {tab} за {name}"
+        }
+    },
+    "forms": {
+        "optional": "По желание",
+        "hidePassword": "Скриване на паролата",
+        "showPassword": "Показване на паролата",
+        "select": "Изберете…",
+        "search": "Пишете за търсене…",
+        "noResults": "Няма резултати",
+        "dropFile": "Пуснете файла си тук",
+        "remove": "Премахване на {item}",
+        "colorPicker": {
+            "hex": "Hex цвят",
+            "wheel": "Нюанс и наситеност",
+            "wheelValue": "нюанс {hue}°, наситеност {saturation}%",
+            "lightness": "Яркост",
+            "open": "Изберете цвят"
+        },
+        "combobox": {
+            "placeholder": "Изберете опция",
+            "placeholderMultiple": "Изберете опции",
+            "search": "Търсене…",
+            "empty": "Няма намерени резултати",
+            "selected": "Избрани",
+            "remove": "Премахване на {option}",
+            "reorder": "Преподреждане на {option}"
+        },
+        "filter": {
+            "search": "Търсене в {label}…",
+            "empty": "Няма съвпадение",
+            "clear": "Изчистване"
+        },
+        "unsavedChanges": {
+            "unsaved": "Незапазени промени",
+            "discard": "Отхвърляне",
+            "save": "Запазване",
+            "saved": "Запазено"
+        }
+    },
+    "primitives": {
+        "loading": "Зареждане",
+        "scrollLeft": "Превъртане наляво",
+        "scrollRight": "Превъртане надясно",
+        "carousel": {
+            "previous": "Предишен: {label}",
+            "next": "Следващ: {label}",
+            "goTo": "Към {label} {index}"
+        },
+        "intelligence": "Интелигентност: {tier, select, light {лека} balanced {балансирана} smart {умна} other {най-умна}} ({power} от {max})",
+        "waveform": {
+            "live": "Звукова вълна на живо",
+            "processing": "Обработка на звука",
+            "idle": "Звуковата вълна е неактивна"
+        },
+        "uploadProgress": "Напредък на качването"
+    },
+    "monitoring": {
+        "metrics": {
+            "count": "Брой",
+            "totalTokens": "Общо токени",
+            "inputTokens": "Входни токени",
+            "outputTokens": "Изходни токени",
+            "cachedInputTokens": "Кеширани токени",
+            "reasoningTokens": "Токени за разсъждение",
+            "cost": "Цена",
+            "avgDurationMs": "Ср. продължителност",
+            "errorCount": "Грешки",
+            "errorRate": "Дял на грешките"
+        },
+        "live": "На живо",
+        "runStatus": {
+            "running": "В ход",
+            "done": "Готово",
+            "error": "Грешка",
+            "cancelled": "Отказано"
+        },
+        "runs": {
+            "emptyTitle": "Още няма изпълнения",
+            "emptyDescription": "Всяко изпълнение на колегата се записва тук",
+            "steps": "{count, plural, one {# стъпка} other {# стъпки}}",
+            "tokens": "{tokens} токена"
+        },
+        "agentStatus": {
+            "idle": "Свободен",
+            "working": "Работи",
+            "error": "Грешка",
+            "waiting_human": "Чака човек",
+            "offline": "Офлайн",
+            "empty": "Няма колеги за показване."
+        },
+        "chart": {
+            "rowCount": {
+                "runs": "{count} изпълнения",
+                "runSteps": "{count} стъпки",
+                "toolCalls": "{count} извиквания",
+                "sessions": "{count} сесии"
+            },
+            "other": "Други",
+            "loading": "Зареждане...",
+            "noData": "Няма данни за този период."
+        },
+        "usage": {
+            "input": "Вход",
+            "output": "Изход",
+            "cached": "Кеширано",
+            "cost": "Цена",
+            "tokens": "Токени",
+            "totalCost": "Обща цена",
+            "totalTokens": "Общо токени",
+            "runs": "{count, plural, one {# изпълнение} other {# изпълнения}}",
+            "noUsage": "Няма използване за този период."
+        }
+    },
+    "inbox": {
+        "title": "Известия",
+        "resize": "Преоразмеряване на известията",
+        "close": "Затваряне на известията",
+        "preferences": "Предпочитания",
+        "preferencesUnavailable": "Предпочитанията не са налични тук",
+        "markAllRead": "Всички като прочетени",
+        "nothingToMark": "Няма какво да се отбележи",
+        "markRead": "Като прочетено",
+        "noUpdates": "Няма новини",
+        "pillLabel": "Известия: {summary}",
+        "pillLabelEmpty": "Известия: няма новини",
+        "needsYouRow": "Чака ви",
+        "needsYouCount": "{count, plural, one {# чака вас} other {# чакат вас}}",
+        "doneCount": "{count, plural, one {# готово} other {# готови}}",
+        "needsYouRich": "{count, plural, one {<b>#</b> чака вас} other {<b>#</b> чакат вас}}",
+        "doneRich": "{count, plural, one {<b>#</b> готово} other {<b>#</b> готови}}",
+        "newUpdates": "{count, plural, one {<b>#</b> нова новина} other {<b>#</b> нови новини}}",
+        "running": "{count, plural, one {<n>#</n> задача в ход} other {<n>#</n> задачи в ход}}",
+        "empty": {
+            "title": "Няма за обработка",
+            "description": "Когато колега има нужда от вас или завърши задача, това се появява тук."
+        },
+        "sections": {
+            "needsYou": "Чака ви",
+            "headsUps": "Предупреждения",
+            "errors": "Грешки",
+            "done": "Готови"
+        },
+        "sentences": {
+            "awaiting_question": "{agent} ви зададе въпрос",
+            "awaiting_approval": "{agent} чака вашето одобрение",
+            "awaiting_connector": "{agent} се нуждае от свързано приложение",
+            "waiting_human": "{agent} чака вас",
+            "awaiting_ack": "{agent} ви отбеляза нещо",
+            "error": "{agent} срещна грешка",
+            "done": "{agent} завърши изпълнението си"
+        }
+    },
+    "richText": {
+        "bold": "Удебелен",
+        "italic": "Курсив",
+        "heading": "Заглавие",
+        "subheading": "Подзаглавие",
+        "bulletList": "Списък с точки",
+        "numberedList": "Номериран списък",
+        "quote": "Цитат",
+        "inlineCode": "Код в реда",
+        "codeBlock": "Блок код",
+        "link": "Връзка",
+        "linkPrompt": "URL на връзката"
+    },
+    "theme": {
+        "label": "Тема",
+        "options": {
+            "system": "Системна",
+            "light": "Светла",
+            "dark": "Тъмна"
+        }
+    },
+    "newAgent": {
+        "create": "Създаване на {name}",
+        "createCoworker": "Създаване на колега",
+        "createShort": "Създаване",
+        "apps": "Приложения",
+        "pickedApps": "Приложения: {apps}",
+        "or": "Или",
+        "browseTemplates": "Преглед на шаблони",
+        "job": {
+            "placeholder": "Опишете работата, както бихте инструктирали колега.",
+            "label": "Какво да прави новият ви колега?"
+        },
+        "name": {
+            "placeholder": "Дайте име на колегата",
+            "label": "Име на колегата"
+        },
+        "forYou": {
+            "heading": "Или започнете от избран за вас",
+            "closeToIdea": "Близо до вашата идея",
+            "otherIdeas": "Други идеи"
+        },
+        "appsPicker": {
+            "search": "Търсене на приложения",
+            "all": "Всички",
+            "empty": "Няма приложение с това име.",
+            "limit": "До {max} приложения за начало. Колегата ви може да свърже още по-късно.",
+            "categories": {
+                "payments": "Плащания",
+                "ecommerce": "Е-търговия",
+                "crm": "CRM",
+                "marketing": "Маркетинг",
+                "seo": "SEO",
+                "analytics": "Анализи",
+                "dev": "За разработчици",
+                "productivity": "Продуктивност",
+                "other": "Други"
+            }
+        },
+        "schedule": {
+            "button": "График",
+            "readFromDescription": "Прочетено от описанието",
+            "onASchedule": "По график",
+            "custom": "Персонализиран",
+            "noSchedule": "Без график",
+            "onDemand": "Само когато поискам",
+            "timeOfDay": "Час от деня",
+            "presets": {
+                "weekday": {
+                    "label": "Всеки делничен ден в 9:00",
+                    "detail": "От понеделник до петък"
+                },
+                "monday": {
+                    "label": "Всеки понеделник в 9:00",
+                    "detail": "Веднъж седмично"
+                }
+            },
+            "everyDay": "Всеки ден в {time}",
+            "everyWeekday": "Всеки делничен ден в {time}",
+            "everyDays": "Всяка седмица: {days} в {time}"
+        }
+    },
+    "isoGrid": {
+        "board": "Борд с колеги",
+        "addBlock": "Добавяне на блок от тази страна",
+        "status": {
+            "idle": "Свободен",
+            "working": "Работи",
+            "error": "Грешка",
+            "offline": "Офлайн",
+            "waiting_human": "Чака вас",
+            "disabled": "Неактивен",
+            "paused": "На пауза",
+            "restoring": "Възстановява се"
+        },
+        "countdown": {
+            "seconds": "{count}с",
+            "minutes": "{count}м",
+            "hours": "{count}ч",
+            "days": "{count}д"
+        },
+        "untitledBox": "Box без име",
+        "boxAria": "Box: {name}",
+        "tileAria": "{name}, {state}{toHandle, plural, =0 {} other {, # за обработка}}{results, plural, =0 {} one {, # нов резултат} other {, # нови резултата}}"
+    },
+    "templateStory": {
+        "states": {
+            "running": "В ход",
+            "approval": "Чака ви",
+            "success": "Готово",
+            "done": "Готово"
+        },
+        "approve": "Одобряване",
+        "edit": "Редактиране"
+    },
+    "tour": {
+        "boxes": {
+            "marketing": "Маркетинг",
+            "sales": "Продажби",
+            "ops": "Операции"
+        },
+        "roles": {
+            "headOfGrowth": "Ръководител растеж",
+            "accountExecutive": "Търговски представител",
+            "operationsSpecialist": "Специалист операции"
+        }
+    },
+    "mobileApp": {
+        "installBanner": {
+            "region": "Вземете приложението {brand}",
+            "title": "{brand}",
+            "line": "По-добре в приложението",
+            "install": "Вземете"
+        }
+    }
+}

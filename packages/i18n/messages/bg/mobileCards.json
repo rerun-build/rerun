@@ -1,0 +1,152 @@
+{
+    "agentPicker": {
+        "open": "{tab, select, chat {Отворете чата на {name}} actions {Отворете „За обработка“ на {name}} services {Отворете приложенията на {name}} mcp {Отворете MCP на {name}} skills {Отворете уменията на {name}} data {Отворете базата данни на {name}} memories {Отворете знанията на {name}} files {Отворете файловете на {name}} scheduled {Отворете рутините на {name}} triggers {Отворете тригерите на {name}} other {{name}}}"
+    },
+    "meeting": {
+        "event": {
+            "joined": "Влезе",
+            "waiting": "Чака да бъде допуснат",
+            "admitted": "Допуснат",
+            "posted": "Писа в чата на обаждането",
+            "left": "Излезе",
+            "recapSent": "Резюмето е изпратено",
+            "failed": "Не успя да влезе"
+        },
+        "failure": {
+            "invalidLink": "Този линк не отваря обаждане",
+            "denied": "Домакинът не го допусна",
+            "removed": "Премахнат от обаждането",
+            "unavailable": "Обаждането е недостъпно",
+            "cancelled": "Обажданията изискват по-голяма машина",
+            "busy": "Вече е в друго обаждане"
+        },
+        "open": "Отваряне на обаждането",
+        "leave": "Излизане",
+        "retry": "Нов опит",
+        "actions": "{count, plural, =0 {Няма действия} one {# действие} other {# действия}}",
+        "actionFailed": "Обаждането е недостъпно",
+        "needsMachine": {
+            "title": "Достъпно от {size}",
+            "description": "Обажданията изискват по-голяма машина"
+        },
+        "sizes": {
+            "small": "Малка",
+            "medium": "Средна",
+            "large": "Голяма"
+        }
+    },
+    "connect": {
+        "added": "{name} е добавен",
+        "connectedNote": "Свързано, колегата може да го ползва",
+        "signInNote": "Влезте веднъж, за да може колегата да го ползва",
+        "connected": "Свързано",
+        "signingIn": "Влизане…",
+        "signIn": "Вход",
+        "connectNew": "Нов профил",
+        "signInNeeded": "Нужен е вход",
+        "unreachable": "Недостъпно",
+        "couldNotConnect": "{name} не се свърза",
+        "notAdded": "Не е добавено",
+        "customServer": "Собствен MCP сървър",
+        "customServerAt": "Собствен MCP сървър · {host}",
+        "connecting": "Свързване…",
+        "connect": "Свързване",
+        "installed": "{name} е инсталиран",
+        "availableNextTurn": "Налично от следващия ход: {tools}"
+    },
+    "event": {
+        "notification": "Изпрати ви известие",
+        "setUp": "{name} е настроен",
+        "setupComplete": "Настройката е завършена",
+        "schedules": "{count, plural, one {# график е включен} other {# графика са включени}}",
+        "triggers": "{count, plural, one {# тригер е включен} other {# тригера са включени}}",
+        "newBrainPage": "Нова страница в Brain: {title}",
+        "brainChange": "Промяна в Brain: {title}",
+        "proposedNote": "Предложено за преглед. Нищо не се променя, докато някой не го приеме.",
+        "undone": "Отменено: {title}",
+        "undoneNote": "Предишната версия е върната.",
+        "undo": "Отмяна",
+        "undoFailed": "Промяната не можа да се отмени",
+        "tryAgainShortly": "Опитайте отново след малко."
+    },
+    "brain": {
+        "saved": "Brain е обновен: {title}",
+        "created": "Нова страница в Brain: {title}",
+        "deleted": "Премахнато от Brain: {title}",
+        "accepted": "Промяната е приета: {title}",
+        "acceptedBy": "Приета е промяната на {name}: {title}",
+        "dismissed": "Промяната е отхвърлена: {title}",
+        "dismissedBy": "Отхвърлена е промяната на {name}: {title}",
+        "notes": {
+            "saved": "Запазено. Всеки колега го чете от следващото си изпълнение.",
+            "deleted": "Никой колега вече не го чете. Историята му се пази.",
+            "accepted": "Запазено. Всеки колега го чете от следващото си изпълнение.",
+            "dismissed": "Страницата е непроменена."
+        }
+    },
+    "file": {
+        "open": "Отваряне на {name}",
+        "play": "Пускане на {name}",
+        "pause": "Пауза на {name}",
+        "seek": "Превъртане в {name}",
+        "title": "{count, plural, =0 {Файл} one {Файл} other {# файла}}",
+        "size": {
+            "b": "{value} B",
+            "kb": "{value} KB",
+            "mb": "{value} MB"
+        }
+    },
+    "skill": {
+        "remembering": "Запомняне",
+        "remembered": "Запомнено",
+        "failed": "Не се запомни",
+        "retry": "Нов опит",
+        "dismiss": "Отхвърляне",
+        "notRemembered": "Не е запомнено",
+        "remember": "Запомняне",
+        "no": "Не",
+        "hideDetails": "Скриване",
+        "showDetails": "Показване"
+    },
+    "sources": {
+        "count": "{count, plural, one {# източник} other {# източника}}"
+    },
+    "table": {
+        "partial": "{shown} от {total}",
+        "open": "Отваряне на таблицата",
+        "openTable": "Отваряне на таблица {table}",
+        "rowsAndColumns": "{rows, plural, one {# ред} other {# реда}} · {columns, plural, one {# колона} other {# колони}}",
+        "boxDatabase": "База данни на Box",
+        "empty": "Тази таблица още няма редове."
+    },
+    "published": {
+        "asksPublic": "{coworker} иска всеки с връзката да може да я отвори",
+        "keepPrivate": "Запазване като частна",
+        "makePublic": "Правене на публична",
+        "madePublicByYou": "Направена публична от вас",
+        "madePublic": "Направена публична",
+        "keptFor": "Запазена за членовете на {workspace}",
+        "unpublished": "Спряна от публикуване",
+        "copy": "Копиране на връзката",
+        "copied": "Копирано",
+        "open": "Отваряне",
+        "reload": "Презареждане",
+        "updateFailed": "Връзката не можа да се обнови",
+        "fallbackCoworker": "Вашият колега",
+        "fallbackWorkspace": "Работно пространство",
+        "access": {
+            "public": "Всеки с връзката",
+            "workspace": "Членове на {workspace}",
+            "password": "Всеки с паролата",
+            "invited": "Само поканени от вас"
+        }
+    },
+    "routineOffer": {
+        "title": "{name} завърши първата си задача",
+        "text": "Искате ли да се прави отново всяка сутрин, без да питате? Превърнете го в рутина с един клик.",
+        "accept": "Да, всяка сутрин",
+        "notNow": "Не сега",
+        "created": "Рутината е създадена: всяка сутрин в 8",
+        "failed": "Рутината не можа да се създаде. Опитайте отново след малко."
+    }
+}
