@@ -10,12 +10,27 @@ export { sharedCookieDomain } from '@rerun/contracts'
 
 // Where the account form was shown. Every account is born on the sign-in page since 17/11/2026: the
 // other surfaces (`welcome_wall`, `foreman_intake`, `signin_dialog`, `ready_made_arrival`) only remain
-// in the events sent before.
+// in the events sent before. The mobile app's sign-in screen reports as this one too, told apart by `platform`.
 export type SignupSurface = 'auth_page'
 // Before 2026-10-13 the phone form reported no step at all, so its abandons read 'email', and the
 // email code step read 'code'.
 export type SignupStep = 'phone' | 'phone_code' | 'email' | 'email_code'
 export type SignupAbandonTrigger = 'tab_hidden' | 'page_left' | 'dismissed'
+export type SignupLeaveEvent = 'hidden' | 'pagehide' | 'dismissed'
+
+const CODE_PENDING: ReadonlySet<SignupStep> = new Set(['phone_code', 'email_code'])
+
+// Going to the background is how a person reads the code we just sent them, so it only counts as
+// giving up while no code is out. Leaving the page (or the app) or closing the dialog counts at every step.
+export function abandonTrigger(event: SignupLeaveEvent, step: SignupStep): SignupAbandonTrigger | null {
+    if (event === 'dismissed') return 'dismissed'
+    if (event === 'pagehide') return 'page_left'
+    return CODE_PENDING.has(step) ? null : 'tab_hidden'
+}
+
+export function signupStep(method: 'phone' | 'email', codeSent = false): SignupStep {
+    return codeSent ? `${method}_code` : method
+}
 export type BillingPeriod = 'monthly' | 'annual'
 // A trial lasts five days, started through the card form ('card_required_5d') or, on the cardless
 // arm of the trial test relaunched on 2026-10-22, without one ('no_card_5d'). The other literals name

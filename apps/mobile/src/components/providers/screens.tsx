@@ -151,6 +151,7 @@ export function ConnectionDetailScreen({ connectionId }: { connectionId: string 
                 onPress: async () => {
                     try {
                         await deleteAiConnection(caller, connectionId)
+                        track('ai_connection_disconnected', { provider: connection.provider })
                         leave()
                     } catch (err) {
                         setError(messageOf(err, t('deleteFailed')))

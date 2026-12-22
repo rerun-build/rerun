@@ -3,6 +3,8 @@ import { Pressable, Text } from 'react-native'
 
 import { SignInFlowProvider, useSignInFlow } from '@/components/auth/SignInFlow'
 
+jest.mock('@/components/auth/useSignupFunnel', () => ({ useSignupFunnel: jest.fn() }))
+
 function CurrentStep() {
     const { step, goTo, back, canGoBack } = useSignInFlow()
     return (

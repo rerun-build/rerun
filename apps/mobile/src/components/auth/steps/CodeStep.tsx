@@ -11,7 +11,8 @@ import { useSignInErrorText } from '@/components/auth/useSignInActions'
 import { useSecondsSince } from '@/components/auth/useSecondsSince'
 import { AppText } from '@/components/ui/AppText'
 import { Button } from '@/components/ui/Button'
-import { CODE_LENGTH, sendEmailCode, sendPhoneCode, signInWithEmail, signInWithPhone } from '@/auth/sign-in'
+import { CODE_LENGTH, SignInError, signInWithEmail, signInWithPhone } from '@/auth/sign-in'
+import { sendTrackedEmailCode, sendTrackedPhoneCode } from '@/components/auth/code-send'
 import { track } from '@/lib/analytics'
 import { internationalNumber } from '@/lib/phone'
 import { spacing } from '@/theme/tokens'
@@ -51,6 +52,7 @@ export function CodeStep({ step }: { step: Extract<SignInStep, { name: 'code' }>
                 await signInWithEmail(email.trim(), value)
             }
         } catch (failure) {
+            track('signup_field_error', { field: 'code', error_type: failure instanceof SignInError ? failure.reason : 'client_error' })
             setError(errorText(failure))
             setCode('')
             setVerifying(false)
@@ -63,8 +65,8 @@ export function CodeStep({ step }: { step: Extract<SignInStep, { name: 'code' }>
         setThinking(true)
         setError(null)
         try {
-            if (byPhone) setChannel(await sendPhoneCode({ phone, country, channel: to }))
-            else await sendEmailCode(email.trim())
+            if (byPhone) setChannel(await sendTrackedPhoneCode({ phone, country, channel: to }))
+            else await sendTrackedEmailCode(email.trim())
             setSentAt(Date.now())
         } catch (failure) {
             setError(errorText(failure))

@@ -10,6 +10,7 @@ import { useSignInFlow } from '@/components/auth/SignInFlow'
 import { StepTitle } from '@/components/auth/steps/StepTitle'
 import { TextLink } from '@/components/auth/TextLink'
 import { useChannelLabel, useOAuthSignIn, usePasskeySignIn, usePhoneCode } from '@/components/auth/useSignInActions'
+import { forgetOpenSignup } from '@/components/auth/useSignupFunnel'
 import { AppText } from '@/components/ui/AppText'
 import { Button } from '@/components/ui/Button'
 import { ProviderLogo } from '@/components/ui/ProviderLogo'
@@ -120,7 +121,7 @@ function OwnServer() {
             <View style={{ alignSelf: 'stretch' }}>
                 <Button label={t('start.continueWithEmail')} size="lg" symbol="mail" onPress={() => goTo({ name: 'email' })} />
             </View>
-            <TextLink label={t('start.useCloud')} onPress={() => switchServer(null)} />
+            <TextLink label={t('start.useCloud')} onPress={() => forgetOpenSignup().then(() => switchServer(null))} />
         </View>
     )
 }

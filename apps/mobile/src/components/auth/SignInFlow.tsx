@@ -2,6 +2,7 @@ import type { PhoneChannel } from '@rerun/contracts'
 import type { CountryCode } from 'libphonenumber-js/min'
 import { createContext, useContext, useState, type ReactNode } from 'react'
 
+import { useSignupFunnel } from '@/components/auth/useSignupFunnel'
 import { deviceCountry } from '@/lib/phone'
 
 export type SignInStep =
@@ -52,6 +53,7 @@ export function SignInFlowProvider({ initialStep = { name: 'start' }, children }
     }
 
     const step = history[history.length - 1]
+    useSignupFunnel(step, thinking)
     return <SignInFlowContext.Provider value={{ country, setCountry, phone, setPhone, email, setEmail, step, direction, goTo, back, canGoBack: history.length > 1, thinking, setThinking }}>{children}</SignInFlowContext.Provider>
 }
 

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 import { useSignInFlow } from '@/components/auth/SignInFlow'
+import { forgetOpenSignup } from '@/components/auth/useSignupFunnel'
 import { switchServer } from '@/config/custom-server'
 import { lookUpServer, normalizeServerUrl, type ServerProblem } from '@/config/server-connect'
 
@@ -17,7 +18,10 @@ export function useServerConnect() {
         setThinking(true)
         setError(null)
         const found = await lookUpServer(typed.origin)
-        if (found.ok) return switchServer(found.server)
+        if (found.ok) {
+            await forgetOpenSignup()
+            return switchServer(found.server)
+        }
         setError(found.problem)
         setConnecting(false)
         setThinking(false)

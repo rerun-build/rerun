@@ -7,7 +7,8 @@ import { useSignInFlow } from '@/components/auth/SignInFlow'
 import { signInWithApple } from '@/auth/apple'
 import { passkeyDomain, signInWithPasskeyAlone } from '@/auth/second-step'
 import { signInWithGoogle } from '@/auth/google'
-import { sendEmailCode, sendPhoneCode, SignInError } from '@/auth/sign-in'
+import { SignInError } from '@/auth/sign-in'
+import { sendTrackedEmailCode, sendTrackedPhoneCode } from '@/components/auth/code-send'
 import { track } from '@/lib/analytics'
 import { isPossibleNumber } from '@/lib/phone'
 
@@ -55,7 +56,7 @@ export function usePhoneCode() {
         setThinking(true)
         setError(null)
         try {
-            const sentBy = await sendPhoneCode({ phone, country, channel })
+            const sentBy = await sendTrackedPhoneCode({ phone, country, channel })
             goTo({ name: 'code', method: 'phone', channel: sentBy })
         } catch (failure) {
             // Back from the code step within the minute: the code already sent is still the one to type.
@@ -87,7 +88,7 @@ export function useEmailCode() {
         setThinking(true)
         setError(null)
         try {
-            await sendEmailCode(email.trim())
+            await sendTrackedEmailCode(email.trim())
             goTo({ name: 'code', method: 'email' })
         } catch (failure) {
             setError(errorText(failure))
