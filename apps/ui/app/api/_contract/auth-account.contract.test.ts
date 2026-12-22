@@ -483,9 +483,16 @@ describe('signing in from the mobile app and its account', () => {
             }
             const written = () => state.db?.writes('device_tokens')[0]?.payload as { workspace_ids: number[] | null } | undefined
 
-            it('starts a token new to the account with no workspace, and only refreshes it on launch', async () => {
+            // The app only syncs a phone that allows push: the account's first phone rings where it is opened.
+            it('starts the first phone of an account in the workspace of the call', async () => {
+                expect(await sync()).toEqual({ on: true })
+                expect(written()).toMatchObject({ user_id: 'user-ada', token: PUSH_TOKEN, platform: 'ios', app_version: '1.0.3 (40)', revoked_at: null, workspace_ids: [7] })
+            })
+
+            it('keeps a new token silent where the last phone of the account was turned off', async () => {
+                state.tables.device_tokens = [{ token: 'ExponentPushToken[last]', user_id: 'user-ada', platform: 'ios', workspace_ids: [], revoked_at: null, last_seen_at: '2026-12-01T00:00:00Z' }] satisfies Rows<'device_tokens'>
                 expect(await sync()).toEqual({ on: false })
-                expect(written()).toMatchObject({ user_id: 'user-ada', token: PUSH_TOKEN, platform: 'ios', app_version: '1.0.3 (40)', revoked_at: null, workspace_ids: [] })
+                expect(written()).toMatchObject({ user_id: 'user-ada', token: PUSH_TOKEN, workspace_ids: [] })
             })
 
             // A toggle sent at the same moment must not be undone by a launch that read the list before it.
@@ -530,8 +537,15 @@ describe('signing in from the mobile app and its account', () => {
 
             it('never carries the workspaces of the account that held the token before', async () => {
                 state.tables.device_tokens = [{ token: PUSH_TOKEN, user_id: 'user-grace', workspace_ids: [7, 9] }] satisfies Rows<'device_tokens'>
-                expect(await sync()).toEqual({ on: false })
-                expect(written()).toMatchObject({ user_id: 'user-ada', workspace_ids: [] })
+                expect(await sync()).toEqual({ on: true })
+                expect(written()).toMatchObject({ user_id: 'user-ada', workspace_ids: [7] })
+            })
+
+            // RER-1609: a phone signed in to a second account was left ringing for no workspace, and never asked again.
+            it('rings a phone handed to an account with no phone for the workspace it is opened in', async () => {
+                state.tables.device_tokens = [{ token: PUSH_TOKEN, user_id: 'user-grace', platform: 'ios', workspace_ids: null, revoked_at: null, last_seen_at: '2026-12-16T22:01:01Z' }] satisfies Rows<'device_tokens'>
+                expect(await sync()).toEqual({ on: true })
+                expect(written()).toMatchObject({ user_id: 'user-ada', token: PUSH_TOKEN, workspace_ids: [7] })
             })
 
             it('refuses a caller who is not a member of the workspace', async () => {
