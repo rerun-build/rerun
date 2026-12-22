@@ -13,7 +13,7 @@ use windows_sys::Win32::System::StationsAndDesktops::{CloseDesktop, GetUserObjec
 use windows_sys::Win32::System::Threading::{AttachThreadInput, GetCurrentProcess, GetCurrentProcessId, GetCurrentThreadId, GetProcessTimes, OpenProcess, OpenProcessToken, QueryFullProcessImageNameW, PROCESS_NAME_WIN32, PROCESS_QUERY_LIMITED_INFORMATION};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::VK_MENU;
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    BringWindowToTop, EnumChildWindows, EnumWindows, GetAncestor, GetClassNameW, GetForegroundWindow, GetLastActivePopup, GetWindow, GetWindowLongW, GetWindowRect, GetWindowTextLengthW, GetWindowTextW, GetWindowThreadProcessId, IsIconic, IsWindow, IsWindowVisible, SetForegroundWindow, ShowWindow, WindowFromPoint, GA_ROOT, GWL_EXSTYLE, GW_OWNER, SW_RESTORE,
+    BringWindowToTop, EnumChildWindows, EnumWindows, GetAncestor, GetClassNameW, GetForegroundWindow, GetLastActivePopup, GetWindow, GetWindowLongW, GetWindowRect, GetWindowTextLengthW, GetWindowTextW, GetWindowThreadProcessId, IsIconic, IsWindow, IsWindowVisible, SetForegroundWindow, ShowWindow, WindowFromPoint, GA_ROOT, GA_ROOTOWNER, GWL_EXSTYLE, GW_OWNER, SW_RESTORE,
     WS_EX_TOOLWINDOW,
 };
 
@@ -81,6 +81,31 @@ fn top_level_windows() -> Vec<HWND> {
     let mut windows: Vec<HWND> = Vec::new();
     unsafe { EnumWindows(Some(collect), &mut windows as *mut Vec<HWND> as LPARAM) };
     windows
+}
+
+// The window a dialog belongs to: a file picker is a window of its own, owned by the one that opened it,
+// and Chromium runs it in another process, so its pid says nothing.
+fn owner_of(hwnd: HWND) -> Option<HWND> {
+    let owner = unsafe { GetAncestor(hwnd, GA_ROOTOWNER) };
+    (!owner.is_null() && owner != hwnd).then_some(owner)
+}
+
+// A window as a person sees one: shown, with a title, and no tool window (a menu, a tooltip, a list
+// dropped from a field). Those are the ones listed, and the dialogs drawn over the window they belong to.
+fn shown_as_window(hwnd: HWND) -> bool {
+    if unsafe { IsWindowVisible(hwnd) } == 0 || unsafe { IsIconic(hwnd) } != 0 || cloaked(hwnd) {
+        return false;
+    }
+    if unsafe { GetWindowLongW(hwnd, GWL_EXSTYLE) } as u32 & WS_EX_TOOLWINDOW != 0 {
+        return false;
+    }
+    !title_of(hwnd).trim().is_empty()
+}
+
+// The dialogs a window opened and shows, back to front, to be drawn over it: the ones the list leaves to
+// that window.
+pub fn owned_by(hwnd: HWND) -> Vec<HWND> {
+    top_level_windows().into_iter().rev().filter(|window| *window != hwnd && owner_of(*window) == Some(hwnd) && shown_as_window(*window)).collect()
 }
 
 // A Store app draws inside a frame window of ApplicationFrameHost: its own process owns the CoreWindow
@@ -224,16 +249,10 @@ fn app_name(owner: &Process) -> &str {
 }
 
 fn listed(hwnd: HWND, parent_pid: u32) -> Option<Value> {
-    if unsafe { IsWindowVisible(hwnd) } == 0 || unsafe { IsIconic(hwnd) } != 0 || cloaked(hwnd) {
-        return None;
-    }
-    if unsafe { GetWindowLongW(hwnd, GWL_EXSTYLE) } as u32 & WS_EX_TOOLWINDOW != 0 {
+    if !shown_as_window(hwnd) {
         return None;
     }
     let title = title_of(hwnd);
-    if title.trim().is_empty() {
-        return None;
-    }
     let pid = pid_of(hwnd);
     if pid == 0 || pid == parent_pid || pid == unsafe { GetCurrentProcessId() } {
         return None;
@@ -247,6 +266,9 @@ fn listed(hwnd: HWND, parent_pid: u32) -> Option<Value> {
     let mut window = json!({ "id": id_of(hwnd), "pid": pid, "app": owner.app, "title": title, "x": rect.left, "y": rect.top, "width": width, "height": height });
     if owner.elevated {
         window["elevated"] = true.into();
+    }
+    if let Some(opener) = owner_of(hwnd) {
+        window["owner"] = id_of(opener).into();
     }
     Some(window)
 }
@@ -284,16 +306,24 @@ fn contains(rect: &RECT, x: i32, y: i32) -> bool {
     x >= rect.left && x < rect.right && y >= rect.top && y < rect.bottom
 }
 
+fn hit(hwnd: HWND) -> Value {
+    let mut found = json!({ "windowId": id_of(hwnd), "pid": pid_of(hwnd) });
+    if let Some(opener) = owner_of(hwnd) {
+        found["owner"] = id_of(opener).into();
+    }
+    found
+}
+
 // What a click at that point lands on: the top-level window under it, skipping the ones in `ignore`
-// (the overlay, which lets every click through).
+// (the overlay, which lets every click through), with the window that opened it when it is a dialog.
 pub fn window_at(x: f64, y: f64, ignore: &[String]) -> Value {
     let (x, y) = (x.round() as i32, y.round() as i32);
-    let hit = unsafe { WindowFromPoint(POINT { x, y }) };
-    if !hit.is_null() {
-        let root = unsafe { GetAncestor(hit, GA_ROOT) };
-        let root = if root.is_null() { hit } else { root };
+    let under = unsafe { WindowFromPoint(POINT { x, y }) };
+    if !under.is_null() {
+        let root = unsafe { GetAncestor(under, GA_ROOT) };
+        let root = if root.is_null() { under } else { root };
         if !ignore.contains(&id_of(root)) {
-            return json!({ "windowId": id_of(root), "pid": pid_of(root) });
+            return hit(root);
         }
     }
     for hwnd in top_level_windows() {
@@ -301,7 +331,7 @@ pub fn window_at(x: f64, y: f64, ignore: &[String]) -> Value {
             continue;
         }
         if contains(&bounds_of(hwnd), x, y) {
-            return json!({ "windowId": id_of(hwnd), "pid": pid_of(hwnd) });
+            return hit(hwnd);
         }
     }
     json!({})

@@ -102,6 +102,29 @@ try {
     const padFile = join(dir, 'notepad.bgra')
     checkCapture(await request('capture', { windowId: pad.id, path: padFile }), pad, 'notepad', padFile)
 
+    // A dialog a window opens is a window of its own, owned by that window, as a file picker is: it is
+    // listed with its owner, a click on it says so, and the owner's capture draws it. Notepad holds typed
+    // text by now, so ctrl+o opens its prompt to save it first, or the Open dialog on a newer Notepad.
+    await request('raise', { windowId: pad.id, pid: pad.pid, title: pad.title, x: pad.x, y: pad.y })
+    await request('key', { combo: 'ctrl+o' })
+    const picker = await waitForWindow(window => window.owner === pad.id, 'a dialog Notepad opened')
+    check(true, `a dialog Notepad opened is listed with Notepad as its owner: ${picker.title}`)
+    const onPicker = await request('windowAt', { x: picker.x + picker.width / 2, y: picker.y + picker.height / 2 })
+    check(onPicker.windowId === picker.id && onPicker.owner === pad.id, `windowAt on that dialog names its owner (${onPicker.windowId}, owner ${onPicker.owner})`)
+    const withPicker = join(dir, 'notepad-picker.bgra')
+    checkCapture(await request('capture', { windowId: pad.id, path: withPicker }), pad, 'notepad with that dialog', withPicker)
+    const [before, after] = [readFileSync(padFile), readFileSync(withPicker)]
+    let changed = 0
+    for (let offset = 0; offset < Math.min(before.length, after.length); offset += 4 * 97) if (before.readUInt32LE(offset) !== after.readUInt32LE(offset)) changed++
+    check(changed > 50, `the capture of Notepad draws that dialog over it (${changed} sampled pixels changed)`)
+    await request('key', { combo: 'escape' })
+    let gone = false
+    for (let attempt = 0; attempt < 20 && !gone; attempt++) {
+        await sleep(250)
+        gone = !(await request('windows')).windows.some(window => window.id === picker.id)
+    }
+    check(gone, 'the dialog leaves the list once closed')
+
     const unknown = await request('key', { combo: 'ctrl+nope' }).catch(err => err.message)
     check(typeof unknown === 'string' && unknown.includes('is not a key'), `an unknown key is refused: ${unknown}`)
     const twoKeys = await request('key', { combo: 'alt+x+tab' }).catch(err => err.message)
