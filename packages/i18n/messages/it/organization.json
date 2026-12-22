@@ -320,6 +320,28 @@
         "iconHint": "Quadrata, 512 px o più, con il suo sfondo.",
         "iconUpload": "Carica un'icona",
         "iconReplace": "Sostituisci",
+        "previewSurface": "Schermata mostrata",
+        "wordmark": {
+            "upload": "Carica",
+            "remove": "Rimuovi",
+            "uploadSide": "Carica la versione {side, select, dark {scura} other {chiara}}",
+            "replaceSide": "Sostituisci la versione {side, select, dark {scura} other {chiara}}",
+            "style": "Logo nell'app",
+            "styles": {
+                "icon": "Icona e nome",
+                "full": "Logo completo"
+            }
+        },
+        "signIn": {
+            "title": "Pagina di accesso",
+            "upload": "Carica un'immagine",
+            "replace": "Sostituisci",
+            "kinds": {
+                "none": "Solo modulo",
+                "colors": "Il tuo colore",
+                "image": "La tua immagine"
+            }
+        },
         "iconProblems": {
             "type": "Usa un'immagine PNG, JPEG o WebP",
             "notSquare": "Questa immagine è {width} × {height} px: deve essere quadrata",

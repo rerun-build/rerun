@@ -401,6 +401,28 @@
         "iconHint": "Square, 512 px or more, with its own background.",
         "iconUpload": "Upload an icon",
         "iconReplace": "Replace",
+        "previewSurface": "Screen shown",
+        "wordmark": {
+            "upload": "Upload",
+            "remove": "Remove",
+            "uploadSide": "Upload the {side, select, dark {dark} other {light}} version",
+            "replaceSide": "Replace the {side, select, dark {dark} other {light}} version",
+            "style": "Logo in the app",
+            "styles": {
+                "icon": "Icon and name",
+                "full": "Full logo"
+            }
+        },
+        "signIn": {
+            "title": "Sign-in page",
+            "upload": "Upload an image",
+            "replace": "Replace",
+            "kinds": {
+                "none": "Form only",
+                "colors": "Your color",
+                "image": "Your image"
+            }
+        },
         "iconProblems": {
             "type": "Use a PNG, JPEG or WebP image",
             "notSquare": "This image is {width} × {height} px: it has to be square",

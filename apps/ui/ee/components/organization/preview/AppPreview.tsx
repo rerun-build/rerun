@@ -1,6 +1,6 @@
 'use client'
 
-import { formatCredits, MICROS_PER_CREDIT, type Brand } from '@rerun/contracts'
+import { formatCredits, hasWordmark, MICROS_PER_CREDIT, type Brand } from '@rerun/contracts'
 import { QuestionForm, ToolCallRow } from '@rerun/ui/chat'
 import { Orb } from '@rerun/ui/foreman'
 import { CoworkerPortraitsProvider, type PortraitIdentity } from '@rerun/ui/inbox'
@@ -11,6 +11,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useMemo, type ReactNode } from 'react'
 
 import { PromptInput, PromptInputButton, PromptInputFooter, PromptInputSubmit, PromptInputTextarea } from '@/components/ai-elements/prompt-input'
+import { BrandWordmark } from '@/components/brand/BrandWordmark'
 import { MessageView } from '@/components/chat/MessageView'
 import { Progress } from '@/components/ui/progress'
 import type { CoworkerMenuActions } from '@/components/agent/CoworkerMenuItems'
@@ -80,16 +81,23 @@ function AppScreen({ brand }: { brand: Brand }) {
     )
 }
 
+// The full logo, when the organization gave one, takes the place of the icon and the name in the
+// workspace's button.
 function Sidebar({ brand }: { brand: Brand }) {
     const t = useTranslations('organization.preview')
     const tList = useTranslations('workspaceView.list')
     const locale = useLocale()
+    const wordmark = hasWordmark(brand) ? <BrandWordmark wordmark={brand.wordmark} name={brand.name} className="h-5 max-w-44" /> : null
     return (
         <aside className="flex h-full w-72 shrink-0 flex-col">
             <div className="flex h-12 shrink-0 items-center gap-1 ps-2 pe-3">
                 <span className="flex h-8 max-w-full min-w-0 items-center gap-2 rounded-md px-1.5 text-sm font-medium">
-                    <SquareLogo name={brand.name} iconUrl={brand.iconUrl} className="size-6 rounded-md" />
-                    <span className="truncate">{brand.name}</span>
+                    {wordmark ?? (
+                        <>
+                            <SquareLogo name={brand.name} iconUrl={brand.iconUrl} className="size-6 rounded-md" />
+                            <span className="truncate">{brand.name}</span>
+                        </>
+                    )}
                     <ChevronDownIcon className="size-3.5 shrink-0 text-muted-foreground" />
                 </span>
                 <span className="flex-1" />

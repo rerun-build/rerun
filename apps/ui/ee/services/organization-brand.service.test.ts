@@ -29,6 +29,8 @@ describe('the brand of an organization', () => {
             organizationId: NORDLYS,
             name: 'Nordlys',
             iconUrl: 'https://cdn.test/nordlys.webp',
+            wordmark: { light: null, dark: null },
+            signInPanel: { kind: 'none' },
             color: '#0a7d5a',
             chiefOfStaffImageUrl: null,
             supportEmail: 'help@nordlys.test',
@@ -39,6 +41,13 @@ describe('the brand of an organization', () => {
             theme: null,
             stores: { ios: null, android: null },
         })
+    })
+
+    it('wears its full logo and the half of its sign-in page it chose', () => {
+        const brand = organizationBrand(organizationRow({ wordmark_light_url: 'https://cdn.test/light.webp', sign_in_panel: 'image', sign_in_image_url: 'https://cdn.test/half.webp' }) as never)
+        expect(brand.wordmark).toEqual({ light: 'https://cdn.test/light.webp', dark: null })
+        expect(brand.signInPanel).toEqual({ kind: 'image', url: 'https://cdn.test/half.webp' })
+        expect(organizationBrand(organizationRow({ sign_in_panel: 'colors', sign_in_image_url: 'https://cdn.test/half.webp' }) as never).signInPanel).toEqual({ kind: 'colors' })
     })
 
     it('is the one of its workspaces, each organization’s its own, and Rerun’s everywhere else', async () => {

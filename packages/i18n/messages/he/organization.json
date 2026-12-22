@@ -320,6 +320,28 @@
         "iconHint": "ריבועי, 512 פיקסלים או יותר, עם רקע משלו.",
         "iconUpload": "להעלות אייקון",
         "iconReplace": "להחליף",
+        "previewSurface": "המסך המוצג",
+        "wordmark": {
+            "upload": "להעלות",
+            "remove": "להסיר",
+            "uploadSide": "להעלות את הגרסה {side, select, dark {הכהה} other {הבהירה}}",
+            "replaceSide": "להחליף את הגרסה {side, select, dark {הכהה} other {הבהירה}}",
+            "style": "הלוגו באפליקציה",
+            "styles": {
+                "icon": "סמל ושם",
+                "full": "לוגו מלא"
+            }
+        },
+        "signIn": {
+            "title": "דף הכניסה",
+            "upload": "להעלות תמונה",
+            "replace": "להחליף",
+            "kinds": {
+                "none": "טופס בלבד",
+                "colors": "הצבע שלך",
+                "image": "התמונה שלך"
+            }
+        },
         "iconProblems": {
             "type": "יש להשתמש בתמונת PNG, JPEG או WebP",
             "notSquare": "התמונה הזו היא {width} × {height} פיקסלים: היא חייבת להיות ריבועית",

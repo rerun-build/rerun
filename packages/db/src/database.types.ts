@@ -2866,6 +2866,8 @@ export type Database = {
           model_tiers: Json | null
           name: string
           privacy_url: string | null
+          sign_in_image_url: string | null
+          sign_in_panel: string
           slug: string
           status: string
           stripe_customer_id: string | null
@@ -2882,6 +2884,8 @@ export type Database = {
           trial_ends_at: string | null
           trial_reminder_sent_at: string | null
           updated_at: string
+          wordmark_dark_url: string | null
+          wordmark_light_url: string | null
           workspace_defaults: Json | null
         }
         Insert: {
@@ -2914,6 +2918,8 @@ export type Database = {
           model_tiers?: Json | null
           name: string
           privacy_url?: string | null
+          sign_in_image_url?: string | null
+          sign_in_panel?: string
           slug: string
           status?: string
           stripe_customer_id?: string | null
@@ -2930,6 +2936,8 @@ export type Database = {
           trial_ends_at?: string | null
           trial_reminder_sent_at?: string | null
           updated_at?: string
+          wordmark_dark_url?: string | null
+          wordmark_light_url?: string | null
           workspace_defaults?: Json | null
         }
         Update: {
@@ -2962,6 +2970,8 @@ export type Database = {
           model_tiers?: Json | null
           name?: string
           privacy_url?: string | null
+          sign_in_image_url?: string | null
+          sign_in_panel?: string
           slug?: string
           status?: string
           stripe_customer_id?: string | null
@@ -2978,6 +2988,8 @@ export type Database = {
           trial_ends_at?: string | null
           trial_reminder_sent_at?: string | null
           updated_at?: string
+          wordmark_dark_url?: string | null
+          wordmark_light_url?: string | null
           workspace_defaults?: Json | null
         }
         Relationships: []

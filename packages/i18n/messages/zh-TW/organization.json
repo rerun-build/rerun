@@ -320,6 +320,28 @@
         "iconHint": "正方形，512 px 以上，需有自己的背景。",
         "iconUpload": "上傳圖示",
         "iconReplace": "更換",
+        "previewSurface": "顯示的畫面",
+        "wordmark": {
+            "upload": "上傳",
+            "remove": "移除",
+            "uploadSide": "上傳{side, select, dark {深色} other {淺色}}版本",
+            "replaceSide": "取代{side, select, dark {深色} other {淺色}}版本",
+            "style": "應用程式中的標誌",
+            "styles": {
+                "icon": "圖示和名稱",
+                "full": "完整標誌"
+            }
+        },
+        "signIn": {
+            "title": "登入頁面",
+            "upload": "上傳圖片",
+            "replace": "取代",
+            "kinds": {
+                "none": "僅顯示表單",
+                "colors": "您的顏色",
+                "image": "您的圖片"
+            }
+        },
         "iconProblems": {
             "type": "請使用 PNG、JPEG 或 WebP 圖片",
             "notSquare": "這張圖片為 {width} × {height} px：必須是正方形",

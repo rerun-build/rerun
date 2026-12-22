@@ -1,7 +1,12 @@
 'use client'
 
+import { useBrand } from '@/components/brand/BrandProvider'
 import { RerunOnly } from '@/components/brand/RerunOnly'
+import { ShaderBand } from '@/components/ui/shader-band'
+import { brandBandColors, isWhiteLabel } from '@rerun/contracts'
+import { MOTION } from '@rerun/ui/motion'
 import { useResolvedIsMobile } from '@rerun/ui/primitives/use-is-mobile'
+import { motion } from 'motion/react'
 import dynamic from 'next/dynamic'
 import type { CSSProperties, ReactNode } from 'react'
 
@@ -43,3 +48,20 @@ export function PanelCaption({ title, line }: { title: ReactNode; line: ReactNod
         </div>
     )
 }
+
+// An organization's own half beside its sign-in form: its colours moving, or its picture. Nothing
+// when it chose the form alone.
+export function OrganizationSignInPanel() {
+    const brand = useBrand()
+    const beside = useResolvedIsMobile(BESIDE_QUERY)
+    const { signInPanel } = brand
+    if (!isWhiteLabel(brand) || signInPanel.kind === 'none' || (signInPanel.kind === 'image' && !signInPanel.url)) return null
+    return (
+        <div className="hidden w-1/2 shrink-0 p-3 ps-0 lg:block">
+            <motion.section {...MOTION.fade} className="relative isolate h-full overflow-hidden rounded-2xl bg-muted ring-1 ring-border">
+                {beside && (signInPanel.kind === 'image' ? <img src={signInPanel.url ?? undefined} alt="" className="absolute inset-0 size-full object-cover" /> : <ShaderBand colors={brandBandColors(brand.color)} fade={false} />)}
+            </motion.section>
+        </div>
+    )
+}
+

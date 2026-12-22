@@ -320,6 +320,28 @@
         "iconHint": "Quadratisch, ab 512 px, mit eigenem Hintergrund.",
         "iconUpload": "Icon hochladen",
         "iconReplace": "Ersetzen",
+        "previewSurface": "Angezeigter Bildschirm",
+        "wordmark": {
+            "upload": "Hochladen",
+            "remove": "Entfernen",
+            "uploadSide": "Lade die {side, select, dark {dunkle} other {helle}} Version hoch",
+            "replaceSide": "Ersetze die {side, select, dark {dunkle} other {helle}} Version",
+            "style": "Logo in der App",
+            "styles": {
+                "icon": "Icon und Name",
+                "full": "Vollständiges Logo"
+            }
+        },
+        "signIn": {
+            "title": "Anmeldeseite",
+            "upload": "Bild hochladen",
+            "replace": "Ersetzen",
+            "kinds": {
+                "none": "Nur Formular",
+                "colors": "Deine Farbe",
+                "image": "Dein Bild"
+            }
+        },
         "iconProblems": {
             "type": "Nimm ein PNG-, JPEG- oder WebP-Bild",
             "notSquare": "Dieses Bild hat {width} × {height} px: es muss quadratisch sein",

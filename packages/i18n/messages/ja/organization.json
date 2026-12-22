@@ -320,6 +320,28 @@
         "iconHint": "正方形、512 px以上、背景付き。",
         "iconUpload": "アイコンをアップロード",
         "iconReplace": "置き換え",
+        "previewSurface": "表示する画面",
+        "wordmark": {
+            "upload": "アップロード",
+            "remove": "削除",
+            "uploadSide": "{side, select, dark {ダーク} other {ライト}}版をアップロード",
+            "replaceSide": "{side, select, dark {ダーク} other {ライト}}版を置き換え",
+            "style": "アプリ内のロゴ",
+            "styles": {
+                "icon": "アイコンと名前",
+                "full": "ロゴ全体"
+            }
+        },
+        "signIn": {
+            "title": "サインインページ",
+            "upload": "画像をアップロード",
+            "replace": "置き換え",
+            "kinds": {
+                "none": "フォームのみ",
+                "colors": "自社のカラー",
+                "image": "自社の画像"
+            }
+        },
         "iconProblems": {
             "type": "PNG、JPEG、WebPの画像を使用してください",
             "notSquare": "この画像は{width} × {height} pxです。正方形にしてください",

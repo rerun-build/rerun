@@ -1,3 +1,5 @@
+import { z } from 'zod'
+
 import type { BrandTheme } from './theme-variables.js'
 import type { WorkspaceFeatures } from './workspace-features.js'
 
@@ -8,6 +10,10 @@ export type Brand = {
     name: string
     // A square image with its own background. Null draws Rerun's mark.
     iconUrl: string | null
+    // Its full logo, the lettering, worn instead of the icon and the name wherever a line has room.
+    wordmark: BrandWordmark
+    // What fills the half of the sign-in page beside the form.
+    signInPanel: SignInPanel
     // Null is the neutral palette for an organization, Rerun's indigo for Rerun.
     color: string | null
     // The picture of its Chief of Staff in place of the orb. Null shows its initials, and Rerun keeps its orb.
@@ -27,10 +33,31 @@ export type Brand = {
     stores: { ios: string | null; android: string | null }
 }
 
+// One of the two may be missing: the other is then worn in both themes.
+export const brandWordmarkSchema = z.object({ light: z.string().nullable(), dark: z.string().nullable() })
+export type BrandWordmark = z.infer<typeof brandWordmarkSchema>
+
+export const SIGN_IN_PANEL_KINDS = ['none', 'colors', 'image'] as const
+
+// `image` holds no address until its picture is given: the form then stays alone.
+export const signInPanelSchema = z.discriminatedUnion('kind', [z.object({ kind: z.literal('none') }), z.object({ kind: z.literal('colors') }), z.object({ kind: z.literal('image'), url: z.string().nullable() })])
+export type SignInPanel = z.infer<typeof signInPanelSchema>
+
+export function hasWordmark(brand: Pick<Brand, 'wordmark'>): boolean {
+    return brand.wordmark.light !== null || brand.wordmark.dark !== null
+}
+
+// The version of the full logo a page of that theme wears: its own, else the other one.
+export function wordmarkFor(wordmark: BrandWordmark, scheme: 'light' | 'dark'): string | null {
+    return scheme === 'dark' ? (wordmark.dark ?? wordmark.light) : (wordmark.light ?? wordmark.dark)
+}
+
 export const RERUN_BRAND: Brand = {
     organizationId: null,
     name: 'Rerun',
     iconUrl: null,
+    wordmark: { light: null, dark: null },
+    signInPanel: { kind: 'none' },
     color: null,
     chiefOfStaffImageUrl: null,
     supportEmail: null,

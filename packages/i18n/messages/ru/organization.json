@@ -320,6 +320,28 @@
         "iconHint": "Квадрат от 512 px, со своим фоном.",
         "iconUpload": "Загрузить иконку",
         "iconReplace": "Заменить",
+        "previewSurface": "Показанный экран",
+        "wordmark": {
+            "upload": "Загрузить",
+            "remove": "Удалить",
+            "uploadSide": "Загрузите {side, select, dark {тёмную} other {светлую}} версию",
+            "replaceSide": "Замените {side, select, dark {тёмную} other {светлую}} версию",
+            "style": "Логотип в приложении",
+            "styles": {
+                "icon": "Значок и название",
+                "full": "Полный логотип"
+            }
+        },
+        "signIn": {
+            "title": "Страница входа",
+            "upload": "Загрузить изображение",
+            "replace": "Заменить",
+            "kinds": {
+                "none": "Только форма",
+                "colors": "Ваш цвет",
+                "image": "Ваше изображение"
+            }
+        },
         "iconProblems": {
             "type": "Используйте изображение PNG, JPEG или WebP",
             "notSquare": "Размер изображения {width} × {height} px: оно должно быть квадратным",

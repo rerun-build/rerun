@@ -109,3 +109,15 @@ export function brandPalette(color: string | null): BrandPalette {
     const bounded = boundedShades(source)
     return { ...paletteOf(guarded ? NEUTRAL : bounded, bounded), guarded, neutral: false }
 }
+
+// Greys, for an organization without a colour.
+const NEUTRAL_BAND = ['#111113', '#3f3f46', '#a1a1aa', '#71717a']
+
+// What an organization's moving band is made of, in hex since a shader reads no CSS variable: a deep
+// shade of its colour for the back, then the colour, a light shade and a middle one.
+export function brandBandColors(color: string | null): string[] {
+    const hex = normalizeHex(color)
+    const source = hex ? hexToOklch(hex) : null
+    if (!source || isBlackOrWhite(source)) return NEUTRAL_BAND
+    return [oklchToHex({ ...source, l: 0.22 }), oklchToHex(source), oklchToHex({ ...source, l: 0.82, c: source.c * 0.6 }), oklchToHex({ ...source, l: 0.6 })]
+}

@@ -1,17 +1,22 @@
 'use client'
 
 import { useBrand } from '@/components/brand/BrandProvider'
+import { BrandWordmark } from '@/components/brand/BrandWordmark'
 import { cn } from '@/lib/utils'
-import { isWhiteLabel, type Brand } from '@rerun/contracts'
+import { hasWordmark, isWhiteLabel, type Brand } from '@rerun/contracts'
 import { AnimatedLogo, Logo, logoVariants } from '@rerun/ui/logo'
 import type { ComponentProps } from 'react'
 
-type BrandLogoProps = Omit<ComponentProps<typeof Logo>, 'children'>
+// `wordmark`: the place has room for a line, where an organization's full logo replaces its icon.
+type BrandLogoProps = Omit<ComponentProps<typeof Logo>, 'children'> & { wordmark?: boolean }
+
+const WORDMARK_HEIGHT = { sm: 'h-6 max-w-40', md: 'h-8 max-w-48', lg: 'h-10 max-w-56', xl: 'h-12 max-w-64' } as const
 
 // The logo of the brand the page is shown under: Rerun's mark, or the icon of the organization.
-export function BrandLogo({ size, compact, className, ...rest }: BrandLogoProps) {
+export function BrandLogo({ size, compact, wordmark = false, className, ...rest }: BrandLogoProps) {
     const brand = useBrand()
     if (!isWhiteLabel(brand)) return <Logo size={size} compact={compact} className={className} {...rest} />
+    if (wordmark && hasWordmark(brand)) return <BrandWordmark wordmark={brand.wordmark} name={brand.name} className={cn(WORDMARK_HEIGHT[size ?? 'md'], className)} />
     return (
         <span data-slot="logo" className={cn(logoVariants({ size }), className)} {...rest}>
             <BrandIcon brand={brand} />

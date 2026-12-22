@@ -320,6 +320,28 @@
         "iconHint": "Carrée, 512 px ou plus, avec son propre fond.",
         "iconUpload": "Importer une icône",
         "iconReplace": "Remplacer",
+        "previewSurface": "Écran affiché",
+        "wordmark": {
+            "upload": "Importer",
+            "remove": "Supprimer",
+            "uploadSide": "Importer la version {side, select, dark {sombre} other {claire}}",
+            "replaceSide": "Remplacer la version {side, select, dark {sombre} other {claire}}",
+            "style": "Logo dans l'app",
+            "styles": {
+                "icon": "Icône et nom",
+                "full": "Logo complet"
+            }
+        },
+        "signIn": {
+            "title": "Page de connexion",
+            "upload": "Importer une image",
+            "replace": "Remplacer",
+            "kinds": {
+                "none": "Formulaire seul",
+                "colors": "Votre couleur",
+                "image": "Votre image"
+            }
+        },
         "iconProblems": {
             "type": "Utilisez une image PNG, JPEG ou WebP",
             "notSquare": "Cette image fait {width} × {height} px : elle doit être carrée",

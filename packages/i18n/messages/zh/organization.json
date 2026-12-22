@@ -320,6 +320,28 @@
         "iconHint": "正方形，512 px 或更大，自带背景。",
         "iconUpload": "上传图标",
         "iconReplace": "替换",
+        "previewSurface": "显示的屏幕",
+        "wordmark": {
+            "upload": "上传",
+            "remove": "移除",
+            "uploadSide": "上传{side, select, dark {深色} other {浅色}}版本",
+            "replaceSide": "替换{side, select, dark {深色} other {浅色}}版本",
+            "style": "应用内标志",
+            "styles": {
+                "icon": "图标和名称",
+                "full": "完整标志"
+            }
+        },
+        "signIn": {
+            "title": "登录页",
+            "upload": "上传图片",
+            "replace": "替换",
+            "kinds": {
+                "none": "仅表单",
+                "colors": "您的颜色",
+                "image": "您的图片"
+            }
+        },
         "iconProblems": {
             "type": "请使用 PNG、JPEG 或 WebP 图片",
             "notSquare": "此图片为 {width} × {height} px：必须是正方形",

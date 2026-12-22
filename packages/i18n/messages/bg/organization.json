@@ -320,6 +320,28 @@
         "iconHint": "Квадратна, 512 px или повече, със собствен фон.",
         "iconUpload": "Качване на икона",
         "iconReplace": "Замяна",
+        "previewSurface": "Показан екран",
+        "wordmark": {
+            "upload": "Качване",
+            "remove": "Премахване",
+            "uploadSide": "Качи {side, select, dark {тъмната} other {светлата}} версия",
+            "replaceSide": "Замени {side, select, dark {тъмната} other {светлата}} версия",
+            "style": "Лого в приложението",
+            "styles": {
+                "icon": "Икона и име",
+                "full": "Цялостно лого"
+            }
+        },
+        "signIn": {
+            "title": "Страница за вход",
+            "upload": "Качи изображение",
+            "replace": "Замяна",
+            "kinds": {
+                "none": "Само форма",
+                "colors": "Твоят цвят",
+                "image": "Твоето изображение"
+            }
+        },
         "iconProblems": {
             "type": "Ползвай PNG, JPEG или WebP изображение",
             "notSquare": "Това изображение е {width} × {height} px: трябва да е квадратно",

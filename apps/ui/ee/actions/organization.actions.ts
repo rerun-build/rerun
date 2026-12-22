@@ -22,7 +22,7 @@ import { loadWorkspaceModels, saveWorkspaceModels, type WorkspaceModelsView } fr
 import { loadWorkspaceProApps, saveWorkspaceProApps, type ProAppSlots, type WorkspaceProAppsView } from '@/ee/services/organization-pro-apps.service'
 import { RERUN_UPSTREAM_MODELS } from '@/lib/engine/constants'
 import { loadOrganizationBrandSettings, updateOrganizationBrand, type OrganizationBrandSettings } from '@/ee/services/organization-settings.service'
-import { hostCoworkerImage, ORGANIZATION_IMAGE_FOLDERS } from '@/ee/services/organization-coworker-images.service'
+import { hostOrganizationImage, ORGANIZATION_IMAGE_FOLDERS } from '@/ee/services/organization-coworker-images.service'
 import { imageFileOf } from '@/lib/images/upload'
 import { brandReachedBy } from '@/ee/services/organization-reach.service'
 import { saveOrganizationTheme, type ThemeFontFiles } from '@/ee/services/organization-theme.service'
@@ -372,7 +372,7 @@ export async function uploadOrganizationCoworkerImageAction(formData: FormData):
         const folder = z.enum(ORGANIZATION_IMAGE_FOLDERS).parse(form.get('folder'))
         const file = form.get('image')
         if (!(file instanceof File)) throw new AppError('chooseImage')
-        return { ok: true, url: await hostCoworkerImage(ctx.supabase, ctx.organization.id, folder, await imageFileOf(file)) }
+        return { ok: true, url: await hostOrganizationImage(ctx.supabase, ctx.organization.id, folder, await imageFileOf(file)) }
     } catch (err) {
         return refused(err)
     }

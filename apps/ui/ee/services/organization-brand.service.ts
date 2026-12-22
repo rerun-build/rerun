@@ -1,7 +1,7 @@
 // No 'server-only': the emails sent from a Trigger.dev task ask for the brand of their workspace.
 import { createHash } from 'node:crypto'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { brandThemeOf, isEmptyTheme, organizationThemeSchema, type Brand, type BrandTheme, type OrganizationTheme } from '@rerun/contracts'
+import { brandThemeOf, isEmptyTheme, organizationThemeSchema, type Brand, type BrandTheme, type OrganizationTheme, type SignInPanel } from '@rerun/contracts'
 
 import type { Database } from '@/app/api/database.types'
 import { keeper } from '@/ee/lib/organizations/keeper'
@@ -14,7 +14,7 @@ import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 type Client = SupabaseClient<Database>
 
-const BRAND_COLUMNS = ['id', 'name', 'slug', 'status', 'icon_url', 'color', 'chief_of_staff_image_url', 'support_email', 'docs_url', 'terms_url', 'privacy_url', 'billing_url', 'theme', 'apps_pack'] as const
+const BRAND_COLUMNS = ['id', 'name', 'slug', 'status', 'icon_url', 'wordmark_light_url', 'wordmark_dark_url', 'sign_in_panel', 'sign_in_image_url', 'color', 'chief_of_staff_image_url', 'support_email', 'docs_url', 'terms_url', 'privacy_url', 'billing_url', 'theme', 'apps_pack'] as const
 
 type BrandRow = Pick<Database['public']['Tables']['organizations']['Row'], (typeof BRAND_COLUMNS)[number]>
 
@@ -30,6 +30,8 @@ export function organizationBrand(row: Omit<BrandRow, 'status'>, hostname: strin
         organizationId: row.id,
         name: row.name,
         iconUrl: row.icon_url,
+        wordmark: { light: row.wordmark_light_url, dark: row.wordmark_dark_url },
+        signInPanel: signInPanelOf(row),
         color: row.color,
         chiefOfStaffImageUrl: row.chief_of_staff_image_url,
         supportEmail: row.support_email,
@@ -40,6 +42,11 @@ export function organizationBrand(row: Omit<BrandRow, 'status'>, hostname: strin
         theme: brandThemeOfRow(row.theme),
         stores,
     }
+}
+
+function signInPanelOf(row: Pick<BrandRow, 'sign_in_panel' | 'sign_in_image_url'>): SignInPanel {
+    if (row.sign_in_panel === 'image') return { kind: 'image', url: row.sign_in_image_url }
+    return row.sign_in_panel === 'colors' ? { kind: 'colors' } : { kind: 'none' }
 }
 
 // The theme as it was written, or null when there is none or it no longer reads: a theme the app

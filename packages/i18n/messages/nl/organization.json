@@ -320,6 +320,28 @@
         "iconHint": "Vierkant, 512 px of groter, met een eigen achtergrond.",
         "iconUpload": "Icoon uploaden",
         "iconReplace": "Vervangen",
+        "previewSurface": "Getoond scherm",
+        "wordmark": {
+            "upload": "Uploaden",
+            "remove": "Verwijderen",
+            "uploadSide": "Upload de {side, select, dark {donkere} other {lichte}} versie",
+            "replaceSide": "Vervang de {side, select, dark {donkere} other {lichte}} versie",
+            "style": "Logo in de app",
+            "styles": {
+                "icon": "Icoon en naam",
+                "full": "Volledig logo"
+            }
+        },
+        "signIn": {
+            "title": "Inlogpagina",
+            "upload": "Afbeelding uploaden",
+            "replace": "Vervangen",
+            "kinds": {
+                "none": "Alleen formulier",
+                "colors": "Jouw kleur",
+                "image": "Jouw afbeelding"
+            }
+        },
         "iconProblems": {
             "type": "Gebruik een PNG-, JPEG- of WebP-afbeelding",
             "notSquare": "Deze afbeelding is {width} × {height} px: hij moet vierkant zijn",

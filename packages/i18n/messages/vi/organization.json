@@ -320,6 +320,28 @@
         "iconHint": "Hình vuông, từ 512 px trở lên, có nền riêng.",
         "iconUpload": "Tải lên biểu tượng",
         "iconReplace": "Thay thế",
+        "previewSurface": "Màn hình hiển thị",
+        "wordmark": {
+            "upload": "Tải lên",
+            "remove": "Xóa",
+            "uploadSide": "Tải lên phiên bản {side, select, dark {tối} other {sáng}}",
+            "replaceSide": "Thay phiên bản {side, select, dark {tối} other {sáng}}",
+            "style": "Logo trong ứng dụng",
+            "styles": {
+                "icon": "Biểu tượng và tên",
+                "full": "Logo đầy đủ"
+            }
+        },
+        "signIn": {
+            "title": "Trang đăng nhập",
+            "upload": "Tải ảnh lên",
+            "replace": "Thay thế",
+            "kinds": {
+                "none": "Chỉ có biểu mẫu",
+                "colors": "Màu của bạn",
+                "image": "Ảnh của bạn"
+            }
+        },
         "iconProblems": {
             "type": "Hãy dùng ảnh PNG, JPEG hoặc WebP",
             "notSquare": "Ảnh này có kích thước {width} × {height} px: ảnh phải là hình vuông",

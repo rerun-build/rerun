@@ -1,6 +1,6 @@
 'use client'
 
-import { brandPalette, COWORKER_IMAGE_LIMIT, normalizeHex, type Brand, type OrganizationCoworkerImage } from '@rerun/contracts'
+import { brandPalette, COWORKER_IMAGE_LIMIT, hasWordmark, normalizeHex, type Brand, type OrganizationCoworkerImage, type SignInPanel } from '@rerun/contracts'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
@@ -12,20 +12,24 @@ import { FileDropzone } from '@/components/ui/file-dropzone'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useErrorText } from '@/hooks/useErrorText'
-import { CONSOLE_BRAND_THEME } from '@/ee/lib/organizations/console-routes'
+import { CONSOLE_BRAND_THEME, type PreviewSurface } from '@/ee/lib/organizations/console-routes'
+import type { BrandPictures } from '@/ee/services/organization-settings.service'
 import { ArrowRightIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { LOGO_MAX_BYTES } from '@/lib/workspace/logo-input'
 import { UnsavedChangesBar } from '@rerun/ui/forms'
+import { Segmented } from '@rerun/ui/primitives'
 
 import { CoworkerImages } from './CoworkerImages'
 import { BRAND_ICON_ACCEPT, BRAND_NAME_REFUSED, brandProblems, coworkerImageProblem, readIcon, type IconProblem } from './input'
 import { Heading, Page, Section } from './parts'
 import { PreviewCompare } from './PreviewCompare'
+import { SignInPanelField } from './SignInPanelField'
 import { SquareLogo } from './SquareLogo'
 import type { BrandFields, ConsoleResult, WriteBlock } from './types'
 import { useBlockReason } from './useBlockReason'
 import { useUnsavedGuard } from './useUnsavedGuard'
+import { WordmarkField, type WordmarkSide } from './WordmarkField'
 
 type BrandViewProps = {
     // What is saved. The view starts again from it when it changes.
@@ -35,9 +39,10 @@ type BrandViewProps = {
     iconUrl: string | null
     coworkerImages: OrganizationCoworkerImage[]
     chiefOfStaffImageUrl: string | null
+    pictures: BrandPictures
     block: WriteBlock | null
     // `color` is a full hex or an empty string, the other fields are trimmed.
-    onSave: (fields: BrandFields, icon: File | null, images: CoworkerImagesDraft | null) => Promise<ConsoleResult>
+    onSave: (fields: BrandFields, icon: File | null, images: CoworkerImagesDraft | null, pictures: BrandPicturesDraft | null) => Promise<ConsoleResult>
 }
 
 // A picture added and not saved yet: its file, and an address of this page to show it.
@@ -47,13 +52,33 @@ type DraftImage = { id: string; name: string; url: string; file?: File }
 // file, and the Chief of Staff's new picture, `initials` to go back to them, null for no change.
 export type CoworkerImagesDraft = { library: { id: string; name: string; file?: File }[]; chiefOfStaff: File | 'initials' | null }
 
+// A brand picture of the page: the address it shows at, and its file until it is saved.
+type DraftPicture = { url: string; file?: File } | null
+// `full`: the full logo is picked, its versions given or not yet.
+type Pictures = { full: boolean; light: DraftPicture; dark: DraftPicture; panel: SignInPanel['kind']; image: DraftPicture }
+
+// What a save writes of the full logo and the sign-in half: each picture a file to host, the address
+// already saved, or null to take it away.
+export type BrandPicturesDraft = { wordmarkLight: File | string | null; wordmarkDark: File | string | null; signInPanel: SignInPanel['kind']; signInImage: File | string | null }
+
+const savedPicture = (url: string | null): DraftPicture => (url ? { url } : null)
+const picturesOf = ({ wordmarkLight, wordmarkDark, signInPanel, signInImageUrl }: BrandPictures): Pictures => ({
+    full: hasWordmark({ wordmark: { light: wordmarkLight, dark: wordmarkDark } }),
+    light: savedPicture(wordmarkLight),
+    dark: savedPicture(wordmarkDark),
+    panel: signInPanel,
+    image: savedPicture(signInImageUrl),
+})
+const picturesSignature = ({ light, dark, panel, image }: Pictures) => JSON.stringify([light?.url, dark?.url, panel, image?.url])
+const pictureOut = (picture: DraftPicture) => picture?.file ?? picture?.url ?? null
+
 const librarySignature = (images: { id: string; name: string }[]) => JSON.stringify(images.map(({ id, name }) => [id, name.trim()]))
 const fileName = (file: File) => file.name.replace(/\.[a-z0-9]+$/i, '').slice(0, 40)
 
 const FORM_ID = 'organization-brand'
 const PICKER_START = '#888888'
 
-export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, chiefOfStaffImageUrl, block, onSave }: BrandViewProps) {
+export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, chiefOfStaffImageUrl, pictures: savedPictureSettings, block, onSave }: BrandViewProps) {
     const t = useTranslations('organization.brand')
     const errorText = useErrorText()
     const blockReason = useBlockReason(block)
@@ -64,18 +89,25 @@ export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, chief
     const [saving, setSaving] = useState(false)
 
     const tImages = useTranslations('organization.brand.images')
+    const tSurfaces = useTranslations('organization.theme.surfaces')
     const savedImages = coworkerImages.map(image => ({ id: image.id, name: image.name, url: image.url }))
     const [images, setImages] = useState<DraftImage[]>(savedImages)
     const [imageProblem, setImageProblem] = useState<string | null>(null)
     const [chiefOfStaff, setChiefOfStaff] = useState<{ file: File; url: string } | 'initials' | null>(null)
+    const savedPictures = picturesOf(savedPictureSettings)
+    const [pictures, setPictures] = useState(savedPictures)
+    const [wordmarkProblem, setWordmarkProblem] = useState<string | null>(null)
+    const [signInProblem, setSignInProblem] = useState<string | null>(null)
+    const [surface, setSurface] = useState<PreviewSurface>('app')
 
-    const savedKey = JSON.stringify([saved, coworkerImages, chiefOfStaffImageUrl])
+    const savedKey = JSON.stringify([saved, coworkerImages, chiefOfStaffImageUrl, picturesSignature(savedPictures)])
     const [startedFrom, setStartedFrom] = useState(savedKey)
     if (startedFrom !== savedKey) {
         setStartedFrom(savedKey)
         setDraft(saved)
         setImages(savedImages)
         setChiefOfStaff(null)
+        setPictures(savedPictures)
     }
 
     // Every address made for a picked picture lives as long as the page: a removed image can come back
@@ -90,6 +122,7 @@ export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, chief
     const chiefOfStaffUrl = typeof chiefOfStaff === 'object' ? chiefOfStaff?.url : undefined
     const shownChiefOfStaff = chiefOfStaff === 'initials' ? null : (chiefOfStaffUrl ?? chiefOfStaffImageUrl)
     const imagesDirty = chiefOfStaff !== null || librarySignature(images) !== librarySignature(savedImages)
+    const picturesDirty = picturesSignature(pictures) !== picturesSignature(savedPictures)
 
     const problemOf = (file: File) => {
         const problem = coworkerImageProblem(file)
@@ -118,13 +151,45 @@ export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, chief
     // What a save would write, to tell a real change from a space typed after the name or a color
     // written another way.
     const clean = { ...(Object.fromEntries(Object.entries(draft).map(([key, value]) => [key, value.trim()])) as BrandFields), color: normalizeHex(draft.color) ?? draft.color.trim() }
-    const dirty = !!icon || imagesDirty || JSON.stringify(clean) !== JSON.stringify({ ...saved, color: normalizeHex(saved.color) ?? saved.color })
+    const dirty = !!icon || imagesDirty || picturesDirty || JSON.stringify(clean) !== JSON.stringify({ ...saved, color: normalizeHex(saved.color) ?? saved.color })
     const problems = brandProblems(draft)
     const blocked = !!blockReason
     const guard = useUnsavedGuard(dirty)
     const color = normalizeHex(draft.color)
     const palette = brandPalette(color)
     const shownIcon = icon?.url ?? iconUrl
+    const wordmark = { light: pictures.light?.url ?? null, dark: pictures.dark?.url ?? null }
+    const signInPanel: SignInPanel = pictures.panel === 'image' ? { kind: 'image', url: pictures.image?.url ?? null } : { kind: pictures.panel }
+
+    // A picture refused says why under its field and changes nothing.
+    const pickPicture = (file: File, problem: (text: string | null) => void, keep: (picture: DraftPicture) => void) => {
+        setError(null)
+        const text = problemOf(file)
+        problem(text)
+        if (!text) keep({ url: urlOf(file), file })
+    }
+    const pickWordmark = (side: WordmarkSide, file: File) => {
+        setSurface('app')
+        pickPicture(file, setWordmarkProblem, picture => setPictures(current => ({ ...current, [side]: picture })))
+    }
+    const clearWordmark = (side: WordmarkSide) => {
+        setWordmarkProblem(null)
+        setPictures(current => ({ ...current, [side]: null }))
+    }
+    // Going back to the icon drops both versions.
+    const pickWordmarkStyle = (full: boolean) => {
+        setWordmarkProblem(null)
+        setPictures(current => (full ? { ...current, full } : { ...current, full, light: null, dark: null }))
+    }
+    const pickSignInPanel = (panel: SignInPanel) => {
+        setSurface('auth')
+        setSignInProblem(null)
+        setPictures(current => ({ ...current, panel: panel.kind }))
+    }
+    const pickSignInImage = (file: File) => {
+        setSurface('auth')
+        pickPicture(file, setSignInProblem, picture => setPictures(current => ({ ...current, panel: 'image', image: picture })))
+    }
 
     const set = (key: keyof BrandFields, value: string) => {
         setError(null)
@@ -147,6 +212,9 @@ export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, chief
         setImages(savedImages)
         setChiefOfStaff(null)
         setImageProblem(null)
+        setPictures(savedPictures)
+        setWordmarkProblem(null)
+        setSignInProblem(null)
         setIcon(null)
         setIconProblem(null)
         setError(null)
@@ -158,21 +226,36 @@ export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, chief
         setSaving(true)
         setError(null)
         const imagesDraft = imagesDirty ? { library: images.map(({ id, name, file }) => ({ id, name: name.trim(), file })), chiefOfStaff: chiefOfStaff === 'initials' ? ('initials' as const) : (chiefOfStaff?.file ?? null) } : null
-        const result = await onSave({ ...clean, color: color ?? '' }, icon?.file ?? null, imagesDraft)
+        const picturesDraft = picturesDirty ? { wordmarkLight: pictureOut(pictures.light), wordmarkDark: pictureOut(pictures.dark), signInPanel: pictures.panel, signInImage: pictureOut(pictures.image) } : null
+        const result = await onSave({ ...clean, color: color ?? '' }, icon?.file ?? null, imagesDraft, picturesDraft)
         setSaving(false)
         if (!result.ok) return setError(errorText(result))
         setIcon(null)
     }
 
     const invalid = Object.keys(problems).length > 0
-    const draftBrand: Brand = { ...brand, name: draft.name.trim() || saved.name, iconUrl: shownIcon, color, chiefOfStaffImageUrl: shownChiefOfStaff, supportEmail: clean.supportEmail || null }
+    const draftBrand: Brand = { ...brand, name: draft.name.trim() || saved.name, iconUrl: shownIcon, wordmark, signInPanel, color, chiefOfStaffImageUrl: shownChiefOfStaff, supportEmail: clean.supportEmail || null }
 
     return (
         <>
             <Page>
                 <div className="space-y-10">
                     <Heading title={t('title')} meta={blockReason} />
-                    <PreviewCompare surface="app" brand={draftBrand} coworkerImageUrls={images.map(image => image.url)} />
+                    <div className="space-y-3">
+                        <div className="flex justify-end">
+                            <Segmented
+                                variant="compact"
+                                label={t('previewSurface')}
+                                value={surface}
+                                onChange={setSurface}
+                                options={[
+                                    { value: 'app', label: tSurfaces('app') },
+                                    { value: 'auth', label: tSurfaces('auth') },
+                                ]}
+                            />
+                        </div>
+                        <PreviewCompare surface={surface} brand={draftBrand} coworkerImageUrls={images.map(image => image.url)} />
+                    </div>
                     <form id={FORM_ID} onSubmit={save} className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-10 md:grid-cols-2">
                         <Section title={t('identity')}>
                             <fieldset disabled={blocked} className="space-y-5 pt-4">
@@ -186,6 +269,7 @@ export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, chief
                                         )}
                                     </FileDropzone>
                                 </Field>
+                                <WordmarkField full={pictures.full} wordmark={wordmark} disabled={blocked} error={wordmarkProblem ?? undefined} onStyle={pickWordmarkStyle} onPick={pickWordmark} onClear={clearWordmark} />
                                 <Field label={t('name')} htmlFor="brand-name" error={problemText('name')}>
                                     <Input id="brand-name" value={draft.name} aria-invalid={!!problems.name || undefined} onChange={event => set('name', event.target.value)} />
                                 </Field>
@@ -207,6 +291,11 @@ export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, chief
                                     </div>
                                 </Field>
                             </fieldset>
+                        </Section>
+                        <Section title={t('signIn.title')}>
+                            <Field error={signInProblem ?? undefined}>
+                                <SignInPanelField panel={signInPanel} imageUrl={pictures.image?.url ?? null} color={color} disabled={blocked} onChange={pickSignInPanel} onPickImage={pickSignInImage} />
+                            </Field>
                         </Section>
                         <Section title={t('themeLink.title')}>
                             <div className="flex flex-wrap items-center justify-between gap-3 pt-4">

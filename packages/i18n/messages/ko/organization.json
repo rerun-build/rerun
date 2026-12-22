@@ -320,6 +320,28 @@
         "iconHint": "정사각형, 512px 이상, 배경 포함.",
         "iconUpload": "아이콘 업로드",
         "iconReplace": "바꾸기",
+        "previewSurface": "표시 화면",
+        "wordmark": {
+            "upload": "업로드",
+            "remove": "삭제",
+            "uploadSide": "{side, select, dark {다크} other {라이트}} 버전 업로드",
+            "replaceSide": "{side, select, dark {다크} other {라이트}} 버전 교체",
+            "style": "앱에 표시되는 로고",
+            "styles": {
+                "icon": "아이콘과 이름",
+                "full": "전체 로고"
+            }
+        },
+        "signIn": {
+            "title": "로그인 페이지",
+            "upload": "이미지 업로드",
+            "replace": "교체",
+            "kinds": {
+                "none": "입력란만",
+                "colors": "내 색상",
+                "image": "내 이미지"
+            }
+        },
         "iconProblems": {
             "type": "PNG, JPEG, WebP 이미지를 사용하세요",
             "notSquare": "이 이미지는 {width} × {height}px예요. 정사각형이어야 해요",

@@ -16,8 +16,12 @@ const BUCKET = 'coworker-images'
 const SIDE = 256
 
 // Where the Brand page puts a picture before the save that names it.
-export const ORGANIZATION_IMAGE_FOLDERS = ['library', 'chief-of-staff'] as const
+export const ORGANIZATION_IMAGE_FOLDERS = ['library', 'chief-of-staff', 'wordmark', 'sign-in'] as const
 export type OrganizationImageFolder = (typeof ORGANIZATION_IMAGE_FOLDERS)[number]
+
+// The longest side a brand picture keeps, whole: a full logo is a line, the sign-in picture half of a
+// large screen at twice its density.
+const BRAND_PICTURE_SIDE: Partial<Record<OrganizationImageFolder, number>> = { wordmark: 1600, 'sign-in': 2400 }
 
 // A picture hosted for this organization in that folder, and nothing else: what a save may name.
 export function isHostedOrganizationImage(supabase: Client, organizationId: string, folder: OrganizationImageFolder, url: string): boolean {
@@ -28,7 +32,20 @@ export function isHostedOrganizationImage(supabase: Client, organizationId: stri
 }
 
 // Cut to its centred square and stored in the organization's folder of the public bucket.
-export async function hostCoworkerImage(supabase: Client, organizationId: string, folder: string, { bytes, type }: ImageFile): Promise<string> {
+export async function hostCoworkerImage(supabase: Client, organizationId: string, folder: string, image: ImageFile): Promise<string> {
+    await checkImage(image)
+    return uploadPublicImage(supabase, image.bytes, BUCKET, `${organizationId}/${folder}`, { maxSize: SIDE, crop: 'square' })
+}
+
+// A picture of the Brand page: a coworker's, cut to its square, or a brand picture kept whole.
+export async function hostOrganizationImage(supabase: Client, organizationId: string, folder: OrganizationImageFolder, image: ImageFile): Promise<string> {
+    const side = BRAND_PICTURE_SIDE[folder]
+    if (!side) return hostCoworkerImage(supabase, organizationId, folder, image)
+    await checkImage(image)
+    return uploadPublicImage(supabase, image.bytes, BUCKET, `${organizationId}/${folder}`, { maxSize: side })
+}
+
+async function checkImage({ bytes, type }: ImageFile): Promise<void> {
     if (!BRAND_ICON_ACCEPT.split(',').includes(type)) throw new AppError('chooseImage')
     if (bytes.byteLength > LOGO_MAX_BYTES) throw new AppError('imageTooLarge', { max: LOGO_MAX_BYTES / (1024 * 1024) })
     const { default: sharp } = await import('sharp')
@@ -36,7 +53,6 @@ export async function hostCoworkerImage(supabase: Client, organizationId: string
         .metadata()
         .catch(() => null)
     if (!read?.width || !read.height || !['png', 'jpeg', 'webp'].includes(read.format ?? '')) throw new AppError('imageUnreadable')
-    return uploadPublicImage(supabase, bytes, BUCKET, `${organizationId}/${folder}`, { maxSize: SIDE, crop: 'square' })
 }
 
 export async function readCoworkerImageLibrary(supabase: Client, organizationId: string): Promise<OrganizationCoworkerImage[]> {

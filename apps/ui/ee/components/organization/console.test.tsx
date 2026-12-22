@@ -11,6 +11,7 @@ import { BrandView } from './BrandView'
 import { CreditView } from './CreditView'
 import { NewWorkspaceView } from './NewWorkspaceView'
 import { INVITED_WORKSPACE } from '@/ee/lib/organizations/invitation-preview'
+import type { BrandPictures } from '@/ee/services/organization-settings.service'
 import { TeamView } from './TeamView'
 import { consoleStatusOf, type BrandFields, type ConsolePerson, type ConsoleResult, type ConsoleWorkspace, type ConsoleWorkspaceStatus, type ConsoleRefusal, type CreditTransfer, type OrganizationRole } from './types'
 import { WorkspaceDetailView } from './WorkspaceDetailView'
@@ -653,6 +654,8 @@ describe('TeamView', () => {
 
 describe('BrandView', () => {
     const FIELDS: BrandFields = { name: 'Nordlys', color: '#1668e3', supportEmail: '', docsUrl: '', termsUrl: '', privacyUrl: '', billingUrl: '' }
+    const NO_PICTURES: BrandPictures = { wordmarkLight: null, wordmarkDark: null, signInPanel: 'none', signInImageUrl: null }
+    const SAVED_LOGO: BrandPictures = { ...NO_PICTURES, wordmarkLight: 'https://cdn.test/light.webp' }
     // With motion cut, as the Reduce motion setting does, the bar leaves the page once its exit has run.
     beforeAll(() => {
         MotionGlobalConfig.skipAnimations = true
@@ -664,10 +667,10 @@ describe('BrandView', () => {
         await act(() => new Promise(resolve => setTimeout(resolve, 50)))
         return document.body.textContent?.includes('Unsaved changes')
     }
-    const view = (onSave = vi.fn(ok), block: 'ownerOnly' | null = null) => (
+    const view = (onSave = vi.fn(ok), block: 'ownerOnly' | null = null, pictures = NO_PICTURES) => (
         <>
             <a href="#elsewhere">Elsewhere</a>
-            <BrandView fields={FIELDS} brand={BRAND} iconUrl={null} coworkerImages={[]} chiefOfStaffImageUrl={null} block={block} onSave={onSave} />
+            <BrandView fields={FIELDS} brand={BRAND} iconUrl={null} coworkerImages={[]} chiefOfStaffImageUrl={null} pictures={pictures} block={block} onSave={onSave} />
         </>
     )
 
@@ -696,6 +699,18 @@ describe('BrandView', () => {
         expect(document.querySelector<HTMLInputElement>('#brand-name')!.value).toBe('Nordlys')
     })
 
+    it('picks the full logo again on Discard, after going back to the icon', async () => {
+        const full = () => document.querySelector('[role="radiogroup"][aria-label="Logo in the app"] [aria-checked="true"]')?.textContent
+        await render(view(vi.fn(ok), null, SAVED_LOGO))
+        expect(full()).toBe('Full logo')
+        await click(button('Icon and name'))
+        expect(full()).toBe('Icon and name')
+        expect(await bar()).toBe(true)
+        await click(button('Discard'))
+        expect(full()).toBe('Full logo')
+        expect(await bar()).toBe(false)
+    })
+
     it('does not save an invalid field', async () => {
         const onSave = vi.fn(ok)
         await render(view(onSave))
@@ -720,7 +735,7 @@ describe('BrandView', () => {
         await type('#brand-name', '  Nordlys  ')
         await type('#brand-color', '#16E')
         await submit()
-        expect(onSave).toHaveBeenCalledWith({ ...FIELDS, color: '#1166ee' }, null, null)
+        expect(onSave).toHaveBeenCalledWith({ ...FIELDS, color: '#1166ee' }, null, null, null)
     })
 
     it('takes the payment page of the agency, over https only', async () => {
@@ -731,7 +746,7 @@ describe('BrandView', () => {
         expect(button('Save').disabled).toBe(true)
         await type('#brand-billingUrl', 'https://billing.stripe.com/p/login/nordlys')
         await submit()
-        expect(onSave).toHaveBeenCalledWith({ ...FIELDS, billingUrl: 'https://billing.stripe.com/p/login/nordlys' }, null, null)
+        expect(onSave).toHaveBeenCalledWith({ ...FIELDS, billingUrl: 'https://billing.stripe.com/p/login/nordlys' }, null, null, null)
     })
 
     it('says when a color is kept off the signals', async () => {

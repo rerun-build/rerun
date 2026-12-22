@@ -320,6 +320,28 @@
         "iconHint": "Квадратна, від 512 px, із власним фоном.",
         "iconUpload": "Завантажити іконку",
         "iconReplace": "Замінити",
+        "previewSurface": "Показаний екран",
+        "wordmark": {
+            "upload": "Завантажити",
+            "remove": "Видалити",
+            "uploadSide": "Завантажте {side, select, dark {темну} other {світлу}} версію",
+            "replaceSide": "Замініть {side, select, dark {темну} other {світлу}} версію",
+            "style": "Логотип у застосунку",
+            "styles": {
+                "icon": "Значок і назва",
+                "full": "Повний логотип"
+            }
+        },
+        "signIn": {
+            "title": "Сторінка входу",
+            "upload": "Завантажити зображення",
+            "replace": "Замінити",
+            "kinds": {
+                "none": "Лише форма",
+                "colors": "Ваш колір",
+                "image": "Ваше зображення"
+            }
+        },
         "iconProblems": {
             "type": "Використайте зображення PNG, JPEG або WebP",
             "notSquare": "Це зображення {width} × {height} px: воно має бути квадратним",

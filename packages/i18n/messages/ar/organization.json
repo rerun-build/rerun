@@ -320,6 +320,28 @@
         "iconHint": "مربعة، 512 بكسل أو أكثر، بخلفيتها الخاصة.",
         "iconUpload": "رفع أيقونة",
         "iconReplace": "استبدال",
+        "previewSurface": "الشاشة المعروضة",
+        "wordmark": {
+            "upload": "رفع",
+            "remove": "إزالة",
+            "uploadSide": "ارفع النسخة {side, select, dark {الداكنة} other {الفاتحة}}",
+            "replaceSide": "استبدل النسخة {side, select, dark {الداكنة} other {الفاتحة}}",
+            "style": "الشعار في التطبيق",
+            "styles": {
+                "icon": "الأيقونة والاسم",
+                "full": "الشعار الكامل"
+            }
+        },
+        "signIn": {
+            "title": "صفحة تسجيل الدخول",
+            "upload": "رفع صورة",
+            "replace": "استبدال",
+            "kinds": {
+                "none": "النموذج فقط",
+                "colors": "لونك",
+                "image": "صورتك"
+            }
+        },
         "iconProblems": {
             "type": "استخدم صورة PNG أو JPEG أو WebP",
             "notSquare": "أبعاد هذه الصورة {width} × {height} بكسل: يجب أن تكون مربعة",

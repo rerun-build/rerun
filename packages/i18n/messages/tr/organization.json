@@ -320,6 +320,28 @@
         "iconHint": "Kare, 512 px veya daha büyük, kendi arka planıyla.",
         "iconUpload": "Simge yükle",
         "iconReplace": "Değiştir",
+        "previewSurface": "Gösterilen ekran",
+        "wordmark": {
+            "upload": "Yükle",
+            "remove": "Kaldır",
+            "uploadSide": "{side, select, dark {Koyu} other {Açık}} sürümü yükleyin",
+            "replaceSide": "{side, select, dark {Koyu} other {Açık}} sürümü değiştirin",
+            "style": "Uygulamadaki logo",
+            "styles": {
+                "icon": "Simge ve ad",
+                "full": "Tam logo"
+            }
+        },
+        "signIn": {
+            "title": "Giriş sayfası",
+            "upload": "Görsel yükle",
+            "replace": "Değiştir",
+            "kinds": {
+                "none": "Yalnızca form",
+                "colors": "Rengиniz",
+                "image": "Görseliniz"
+            }
+        },
         "iconProblems": {
             "type": "PNG, JPEG veya WebP görsel kullanın",
             "notSquare": "Bu görsel {width} × {height} px: kare olmalı",

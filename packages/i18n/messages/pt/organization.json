@@ -320,6 +320,28 @@
         "iconHint": "Quadrado, 512 px ou mais, com fundo próprio.",
         "iconUpload": "Enviar um ícone",
         "iconReplace": "Substituir",
+        "previewSurface": "Tela exibida",
+        "wordmark": {
+            "upload": "Enviar",
+            "remove": "Remover",
+            "uploadSide": "Enviar a versão {side, select, dark {escura} other {clara}}",
+            "replaceSide": "Substituir a versão {side, select, dark {escura} other {clara}}",
+            "style": "Logo no app",
+            "styles": {
+                "icon": "Ícone e nome",
+                "full": "Logo completo"
+            }
+        },
+        "signIn": {
+            "title": "Página de login",
+            "upload": "Enviar uma imagem",
+            "replace": "Substituir",
+            "kinds": {
+                "none": "Somente formulário",
+                "colors": "Sua cor",
+                "image": "Sua imagem"
+            }
+        },
         "iconProblems": {
             "type": "Use uma imagem PNG, JPEG ou WebP",
             "notSquare": "Esta imagem tem {width} × {height} px: precisa ser quadrada",

@@ -320,6 +320,28 @@
         "iconHint": "Pătrată, de cel puțin 512 px, cu propriul fundal.",
         "iconUpload": "Încărcați o pictogramă",
         "iconReplace": "Înlocuiți",
+        "previewSurface": "Ecran afișat",
+        "wordmark": {
+            "upload": "Încărcați",
+            "remove": "Eliminați",
+            "uploadSide": "Încărcați versiunea {side, select, dark {închisă} other {deschisă}}",
+            "replaceSide": "Înlocuiți versiunea {side, select, dark {închisă} other {deschisă}}",
+            "style": "Logo în aplicație",
+            "styles": {
+                "icon": "Pictogramă și nume",
+                "full": "Logo complet"
+            }
+        },
+        "signIn": {
+            "title": "Pagina de conectare",
+            "upload": "Încărcați o imagine",
+            "replace": "Înlocuiți",
+            "kinds": {
+                "none": "Doar formularul",
+                "colors": "Culoarea dumneavoastră",
+                "image": "Imaginea dumneavoastră"
+            }
+        },
         "iconProblems": {
             "type": "Folosiți o imagine PNG, JPEG sau WebP",
             "notSquare": "Această imagine are {width} × {height} px: trebuie să fie pătrată",
