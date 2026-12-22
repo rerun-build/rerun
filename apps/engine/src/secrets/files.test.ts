@@ -11,7 +11,7 @@ const { agentDir, connectionDir, vaultItemDir } = await import('../config/paths.
 const { readSecretFile, readSecretFileSync, writeSecretFile } = await import('./files.js')
 const { resetKeyringForTests, setDataKeysForTests } = await import('./keyring.js')
 const { listSecretFiles } = await import('./paths.js')
-const { SealedSecretError, sealContent } = await import('./seal.js')
+const { SealedSecretError, sealContent, sealedKeyId } = await import('./seal.js')
 
 const key = { id: 'cccccccccccccccc', key: randomBytes(32) }
 
@@ -37,7 +37,23 @@ describe('secret files', () => {
         expect(readSecretFileSync(path)).toBe('{"accessToken":"t"}')
     })
 
-    it('write whole, for the engine uid only, and in clear in this release', async () => {
+    it('seal a file asked sealed with the first key, and leave it in clear without a key', async () => {
+        const dir = resolve(process.env.RERUN_DATA_DIR!, 'sealed')
+        await mkdir(dir)
+        const path = resolve(dir, '.env')
+        await writeSecretFile(path, 'CMS_TOKEN=cms-secret', { seal: true })
+        expect(await readFile(path, 'utf8')).toBe('CMS_TOKEN=cms-secret')
+        const older = { id: 'dddddddddddddddd', key: randomBytes(32) }
+        await setDataKeysForTests([key, older])
+        await writeSecretFile(path, 'CMS_TOKEN=cms-secret', { seal: true })
+        const written = await readFile(path, 'utf8')
+        expect(written).not.toContain('cms-secret')
+        expect(sealedKeyId(written, 'env')).toBe(key.id)
+        expect((await stat(path)).mode & 0o777).toBe(0o600)
+        await expect(readSecretFile(path)).resolves.toBe('CMS_TOKEN=cms-secret')
+    })
+
+    it('write whole, for the engine uid only, and in clear unless asked sealed', async () => {
         await setDataKeysForTests([key])
         const dir = resolve(process.env.RERUN_DATA_DIR!, 'written')
         await mkdir(dir)

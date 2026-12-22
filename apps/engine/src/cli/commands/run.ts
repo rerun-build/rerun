@@ -20,8 +20,8 @@ import { AGY_VERSION, updateInstalledAgy } from '../../runtime/agy-cli.js'
 import { KIMI_VERSION, updateInstalledKimi } from '../../runtime/kimi-cli.js'
 import { forgetConnectionCache, listConnections } from '../../connections/registry.js'
 import { reconcileConnections } from '../../connections/migrate.js'
-import { forgetVaultCache } from '../../vault/store.js'
-import { fetchDataKeys, keepAskingForDataKeys, onSecretsUnlocked, secretsHealth } from '../../secrets/keyring.js'
+import { forgetVaultCache, sealVaultFiles } from '../../vault/store.js'
+import { fetchDataKeys, keepAskingForDataKeys, onSecretsUnlocked, secretsHealth, whenDataKeysHeld } from '../../secrets/keyring.js'
 import { refreshStalePlanLimits } from '../../connections/plan-limit-readers.js'
 import { refreshStaleCustomCatalogs } from '../../connections/custom-catalog.js'
 import { refreshOpencodeCatalog } from '../../connections/opencode-catalog.js'
@@ -103,6 +103,7 @@ export async function runCommand(): Promise<void> {
     if (secrets.state === 'locked') logger.warn({ sealedFiles: secrets.sealedFiles, reason: secrets.reason }, 'credentials sealed and no key yet: serving /health, every route that needs a credential answers 503 until the app hands it')
     else logger.info({ state: secrets.state, reason: secrets.reason }, 'credentials')
     await prepareDataDir()
+    await whenDataKeysHeld(sealVaultFiles)
     await clearAbandonedAgySignIns()
     await clearAbandonedKimiSignIns()
     await resetCredentialFiles()

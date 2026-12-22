@@ -68,19 +68,31 @@ export function onSecretsUnlocked(listener: () => void | Promise<void>): void {
     unlockListeners.push(listener)
 }
 
+const keyListeners: Array<() => unknown> = []
+
+async function runListener(listener: () => unknown, label: string): Promise<void> {
+    try {
+        await listener()
+    } catch (err) {
+        logger.error({ err }, label)
+    }
+}
+
+// Run at once when the engine already holds a key, and again each time the app hands one: what has to
+// be sealed with it.
+export async function whenDataKeysHeld(listener: () => unknown): Promise<void> {
+    keyListeners.push(listener)
+    if (holdsDataKey()) await runListener(listener, 'a step run with the data key failed')
+}
+
 async function setKeys(next: DataKey[]): Promise<void> {
     const wasLocked = secretsState() === 'locked'
     keys = next
     scanSealedFiles()
+    if (keys.length) for (const listener of keyListeners) await runListener(listener, 'a step run with the data key failed')
     if (!wasLocked || secretsState() === 'locked') return
     logger.info('sealed credentials opened: running what the boot held back')
-    for (const listener of unlockListeners.splice(0)) {
-        try {
-            await listener()
-        } catch (err) {
-            logger.error({ err }, 'a step held back until the credentials opened failed')
-        }
-    }
+    for (const listener of unlockListeners.splice(0)) await runListener(listener, 'a step held back until the credentials opened failed')
 }
 
 // One ask. The hub's answer is a secret: neither it nor the keys are ever logged.
@@ -163,6 +175,7 @@ export function resetKeyringForTests(): void {
     callerMatches = null
     sealed = null
     unlockListeners.splice(0)
+    keyListeners.splice(0)
 }
 
 export function setDataKeysForTests(next: DataKey[]): Promise<void> {

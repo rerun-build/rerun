@@ -37,6 +37,6 @@ export async function readEnvFile(path: string): Promise<Record<string, string>>
     return parseEnvFile((await readSecretFile(path)) ?? '')
 }
 
-export async function writeEnvFile(path: string, env: Record<string, string>): Promise<void> {
-    await writeSecretFile(path, serializeEnv(env))
+export async function writeEnvFile(path: string, env: Record<string, string>, options?: { seal?: boolean }): Promise<void> {
+    await writeSecretFile(path, serializeEnv(env), options)
 }

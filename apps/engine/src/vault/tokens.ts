@@ -1,11 +1,17 @@
 import { existsSync } from 'node:fs'
 import { mkdir, readdir, rm } from 'node:fs/promises'
 import { isPathSegment, vaultItemPath, vaultTokenPath, vaultTokensDir } from '../config/paths.js'
-import { readSecretFile, writeSecretFile } from '../secrets/files.js'
+import { readSecretFile, sealFileInPlace, writeSecretFile } from '../secrets/files.js'
+import { withKeyedLock } from '../lib/lock.js'
+import { logger } from '../lib/logger.js'
 import { SealedSecretError } from '../secrets/seal.js'
 import { assertSecretsOpen } from '../secrets/keyring.js'
 import type { StoredToken } from '../tools/mcp-auth.js'
 import { writeBackAdoptedToken } from './adopted.js'
+
+// One writer at a time per token: a refresh never lands under the sealing of the token it replaces,
+// which would put the spent refresh token back.
+const withTokenLock = <T>(itemId: string, server: string, fn: () => Promise<T>): Promise<T> => withKeyedLock(`vault-token:${itemId}/${server}`, fn)
 
 // One token per item and server, whatever the number of coworkers drawing on it: a single refresh
 // lineage, so two runs never rotate the same refresh token against each other.
@@ -13,7 +19,7 @@ export async function saveVaultToken(itemId: string, server: string, token: Stor
     // A refresh landing after the item was deleted must not bring its folder back with a live token.
     if (!existsSync(vaultItemPath(itemId))) return
     await mkdir(vaultTokensDir(itemId), { recursive: true, mode: 0o700 })
-    await writeSecretFile(vaultTokenPath(itemId, server), JSON.stringify(token, null, 4))
+    await withTokenLock(itemId, server, () => writeSecretFile(vaultTokenPath(itemId, server), JSON.stringify(token, null, 4), { seal: true }))
     await writeBackAdoptedToken(itemId, server, token)
 }
 
@@ -41,7 +47,7 @@ export async function copyVaultTokens(itemId: string, servers: Record<string, st
         if (!isPathSegment(from) || !isPathSegment(to)) continue
         const token = await readSecretFile(vaultTokenPath(itemId, from))
         if (token === null) continue
-        await writeSecretFile(vaultTokenPath(itemId, to), token)
+        await withTokenLock(itemId, to, () => writeSecretFile(vaultTokenPath(itemId, to), token, { seal: true }))
     }
 }
 
@@ -53,4 +59,17 @@ export async function listVaultTokenServers(itemId: string): Promise<string[]> {
         .filter(name => name.endsWith('.json') && !name.endsWith('.tmp'))
         .map(name => name.slice(0, -'.json'.length))
         .sort()
+}
+
+// The tokens of an item written in clear, before the engine sealed them or while it held no key.
+export async function sealVaultTokens(itemId: string): Promise<number> {
+    let count = 0
+    for (const server of await listVaultTokenServers(itemId)) {
+        try {
+            if (await withTokenLock(itemId, server, () => sealFileInPlace(vaultTokenPath(itemId, server)))) count += 1
+        } catch (err) {
+            logger.warn({ item: itemId, server, err }, 'vault token left in clear')
+        }
+    }
+    return count
 }

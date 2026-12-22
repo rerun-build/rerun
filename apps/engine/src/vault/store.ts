@@ -25,8 +25,8 @@ import {
 } from '@rerun/contracts'
 import { vaultDir, vaultItemDir, vaultItemEnvPath, vaultItemPath, vaultMcpCredentialsDir, isPathSegment } from '../config/paths.js'
 import { parseEnvFile, serializeEnv, writeEnvFile } from '../lib/env-file.js'
-import { readSecretFileSync } from '../secrets/files.js'
-import { assertSecretsOpen } from '../secrets/keyring.js'
+import { readSecretFileSync, sealFileInPlace } from '../secrets/files.js'
+import { assertSecretsOpen, holdsDataKey } from '../secrets/keyring.js'
 import { SealedSecretError } from '../secrets/seal.js'
 import { writeFileAtomic } from '../lib/atomic-write.js'
 import { badRequest, notFound } from '../lib/errors.js'
@@ -36,7 +36,7 @@ import { logger } from '../lib/logger.js'
 import { agentExists, listAgentIdsOnDisk } from '../agents/loader.js'
 import { BRIDGE_SERVER_NAME } from '../agents/types.js'
 import { findVaultConflicts, VaultConflictError } from './conflicts.js'
-import { clearVaultToken, copyVaultTokens, listVaultTokenServers } from './tokens.js'
+import { clearVaultToken, copyVaultTokens, listVaultTokenServers, sealVaultTokens } from './tokens.js'
 import { pruneCredentialFiles } from '../tools/mcp-file-secrets.js'
 import type { LoadedVaultItem } from './types.js'
 import { productName } from '../brand/brand.js'
@@ -259,9 +259,30 @@ export async function updateVaultItemHealth(id: string, patch: UpdateVaultItemHe
     })
 }
 
+// Sealed once the engine holds a key, as its sign-in tokens are: a plain read of the data-dir, a copy
+// or a backup of it then finds neither the key of a server nor its token (RER-1627).
 async function writeItemEnv(id: string, env: Record<string, string>): Promise<void> {
-    await writeEnvFile(vaultItemEnvPath(id), env)
+    await writeEnvFile(vaultItemEnvPath(id), env, { seal: true })
     await pruneCredentialFiles(vaultMcpCredentialsDir(id), env)
+}
+
+// The variables and the sign-in tokens written in clear, before the engine sealed them or while it held
+// no key, sealed once it holds one. Run again with nothing left to seal, it changes nothing; a file that
+// fails is left in clear and never stops the others.
+export async function sealVaultFiles(): Promise<number> {
+    if (!holdsDataKey()) return 0
+    return withVaultLock(async () => {
+        let count = 0
+        for (const item of listVaultItemsSync()) {
+            try {
+                if (await sealFileInPlace(vaultItemEnvPath(item.id))) count += 1
+            } catch (err) {
+                logger.warn({ item: item.id, err }, 'vault item left in clear')
+            }
+            count += await sealVaultTokens(item.id)
+        }
+        return count
+    })
 }
 
 export async function updateVaultItemEnv(id: string, input: UpdateVaultItemEnvInput): Promise<LoadedVaultItem> {

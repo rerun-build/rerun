@@ -116,8 +116,10 @@ The key never touches the disk. At start, `rerun run` asks the app once (`GET /a
   minute; once the key comes, they run and the caches are read again. It never exits for a missing key.
 
 Every read goes through `src/secrets/files.ts`: a sealed file without its key throws
-`SealedSecretError`, never an empty content, so a read-modify-write can never wipe it. This release
-reads sealed files and writes in clear.
+`SealedSecretError`, never an empty content, so a read-modify-write can never wipe it. Once it holds
+the key, the engine writes the Vault's `.env` and `tokens/<server>.json` sealed, and seals those it
+finds in clear (`sealVaultFiles`, at start and whenever a key comes); every other credential is still
+written in clear, for an engine it may be rolled back to.
 
 `migrate`, `restore-finalize`, `doctor`, `agent` and `mcp` ask the app for the key for 5 s, then go on
 without it. `rerun unseal` (engine stopped) puts every sealed file back in clear, before going back to
