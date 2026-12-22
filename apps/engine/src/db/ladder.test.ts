@@ -177,6 +177,10 @@ describe('sqlite ladders', () => {
               25,
               "meetings",
             ],
+            [
+              26,
+              "limit-resume-reason",
+            ],
           ]
         `)
         expect(SHARED_DB_MIGRATIONS.map(s => [s.version, s.id])).toMatchInlineSnapshot(`

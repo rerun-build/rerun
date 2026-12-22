@@ -914,6 +914,18 @@ other than a tab (fetch could not send it).
   connection goes over the Responses API. Nothing is stored on the server there (`store: false`): a thought that comes back
   encrypted is sent back with the next step, one that comes back without its encrypted content is
   left out of it.
+- `retryAttempts` (3 to 15) and `retryDelaySeconds` (2 to 60) set how a server that fails for a
+  minute is tried again; null or absent is the default (3 attempts, 2 s). Unset, a 429 is waited out up
+  to a minute and the AI SDK makes its own 3 attempts. Set, every request is sent at most
+  `retryAttempts` times, the SDK's attempts included, on a 408, 409, 429, any 5xx or a cut connection:
+  each attempt first waits a 429 out as above, then the wait doubles from `retryDelaySeconds` up to a
+  minute, longer when `Retry-After` asks for up to 5 minutes. A longer `Retry-After`, a spent account
+  or any other status goes on at once.
+- `retryLater` (default `false`): a `schedule` or `trigger` run on the connection that still fails
+  on a passing error, with no backup free, pauses instead of failing. Its terminal event says
+  `status: "paused"` with `resumesAt`, 10 minutes later; it runs again then, and every 10 minutes
+  after, until an hour has passed since the first failure, when it ends on its own error. A chat run
+  never pauses.
 - A run that cannot reach the server fails with "Could not reach the custom endpoint at
   host:port (ECONNREFUSED)".
 - A run the server answers with a 402 fails with "Custom endpoint refused the request: " followed by

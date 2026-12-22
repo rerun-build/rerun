@@ -62,6 +62,7 @@ export const SYSTEM_DB_MIGRATIONS: SqliteMigration[] = [
         up: frozen.toolCallsRunToolIndex,
     },
     { version: 25, id: 'meetings', up: frozen.meetings },
+    { version: 26, id: 'limit-resume-reason', up: frozen.limitResumeReason },
 ]
 
 export const SYSTEM_DB_VERSION = latestVersion(SYSTEM_DB_MIGRATIONS)

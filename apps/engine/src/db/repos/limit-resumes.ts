@@ -1,6 +1,9 @@
 import { getSystemDb } from '../systemDb.js'
 
-export type LimitResumeRow = { sessionId: string; runId: string; connectionId: string; overrideJson: string | null; triggerJson: string; resumesAt: string; pausedSince: string }
+// `limit`: the run's plan ran out. `transient`: its endpoint failed every attempt, and a routine waits for it.
+export type LimitResumeReason = 'limit' | 'transient'
+
+export type LimitResumeRow = { sessionId: string; runId: string; connectionId: string; overrideJson: string | null; triggerJson: string; resumesAt: string; pausedSince: string; reason: LimitResumeReason }
 
 const rowOf = (row: Record<string, unknown>): LimitResumeRow => ({
     sessionId: String(row.session_id),
@@ -10,13 +13,14 @@ const rowOf = (row: Record<string, unknown>): LimitResumeRow => ({
     triggerJson: String(row.trigger_json),
     resumesAt: String(row.resumes_at),
     pausedSince: String(row.paused_since),
+    reason: row.reason === 'transient' ? 'transient' : 'limit',
 })
 
 export async function saveLimitResume(agentId: string, resume: LimitResumeRow): Promise<void> {
     const { client } = await getSystemDb(agentId)
     await client.execute({
-        sql: 'INSERT OR REPLACE INTO limit_resumes (session_id, run_id, connection_id, override_json, trigger_json, resumes_at, paused_since) VALUES (?, ?, ?, ?, ?, ?, ?)',
-        args: [resume.sessionId, resume.runId, resume.connectionId, resume.overrideJson, resume.triggerJson, resume.resumesAt, resume.pausedSince],
+        sql: 'INSERT OR REPLACE INTO limit_resumes (session_id, run_id, connection_id, override_json, trigger_json, resumes_at, paused_since, reason) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+        args: [resume.sessionId, resume.runId, resume.connectionId, resume.overrideJson, resume.triggerJson, resume.resumesAt, resume.pausedSince, resume.reason],
     })
 }
 

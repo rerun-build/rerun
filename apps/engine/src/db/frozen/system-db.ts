@@ -480,3 +480,9 @@ CREATE INDEX IF NOT EXISTS meetings_session_idx ON meetings(session_id);
 CREATE INDEX IF NOT EXISTS meetings_state_idx ON meetings(state);
 `)
 }
+
+// Why a run waits to carry on: its plan ran out (`limit`), or the endpoint it runs on failed every attempt
+// and a routine waits for it to come back (`transient`, RER-1514). A row written before it waited on a plan.
+export async function limitResumeReason(client: Client): Promise<void> {
+    await ensureColumns(client, 'limit_resumes', ["reason TEXT NOT NULL DEFAULT 'limit'"])
+}

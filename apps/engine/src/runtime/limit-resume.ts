@@ -5,7 +5,7 @@ import { planLimitLatchEndsAt } from '../connections/plan-limits.js'
 import { findConnection } from '../connections/registry.js'
 import type { LoadedConnection } from '../connections/types.js'
 import { getRun } from '../db/repos/runs.js'
-import { deleteLimitResume, listDueLimitResumes, saveLimitResume, type LimitResumeRow } from '../db/repos/limit-resumes.js'
+import { deleteLimitResume, listDueLimitResumes, saveLimitResume, type LimitResumeReason, type LimitResumeRow } from '../db/repos/limit-resumes.js'
 import { getSession, isArchived } from '../db/repos/sessions.js'
 import { settledWithin } from '../lib/abort.js'
 import { newId } from '../lib/ids.js'
@@ -13,7 +13,7 @@ import { logger } from '../lib/logger.js'
 import { offersComputer } from '../tools/builtin/computer.js'
 import type { RunTrigger } from './context.js'
 import type { startHeadlessRun } from './headless-run.js'
-import { RUN_ERROR_CODES } from '@rerun/contracts'
+import { CUSTOM_RETRY, RUN_ERROR_CODES } from '@rerun/contracts'
 import { emitRunTerminal } from './run-events.js'
 import { agentHasLiveRun, claimSession, releaseSession, sessionClaim } from './run-control.js'
 
@@ -26,14 +26,25 @@ const PLAN_READ_WAIT_MS = 8_000
 
 const PROBE_FALLBACK_MS = 30 * 60_000
 
+// A routine whose endpoint failed every attempt its owner set tries again this much later, and ends
+// on the error once the endpoint has stayed away this long since the first failure (RER-1514).
+export const TRANSIENT_RETRY_DELAY_MS = CUSTOM_RETRY.later.everyMinutes * 60_000
+export const TRANSIENT_PAUSE_MAX_MS = CUSTOM_RETRY.later.forMinutes * 60_000
+
 // Which runs wait: someone in the chat, a schedule, a webhook. A coworker another one called is
 // awaited by its caller, a check-in only suggests, and the end of a job is told once.
 export function pausesOnLimit(trigger: RunTrigger): boolean {
     return (trigger.source === 'chat' && trigger.calledBy === undefined) || trigger.source === 'schedule' || trigger.source === 'trigger'
 }
 
-export function withinLimitPause(pausedSince: string, now = Date.now()): boolean {
-    return now - Date.parse(pausedSince) < LIMIT_PAUSE_MAX_MS
+export function withinLimitPause(pausedSince: string, now = Date.now(), reason: LimitResumeReason = 'limit'): boolean {
+    return now - Date.parse(pausedSince) < (reason === 'transient' ? TRANSIENT_PAUSE_MAX_MS : LIMIT_PAUSE_MAX_MS)
+}
+
+// A run someone waits on in the chat sees the error and can retry it: only a routine or a webhook,
+// which nobody watches, waits for the endpoint to come back.
+export function pausesOnPassingFailure(trigger: RunTrigger): boolean {
+    return trigger.source === 'schedule' || trigger.source === 'trigger'
 }
 
 function readPlanLimitsNow(connection: LoadedConnection): Promise<void> {
@@ -57,17 +68,29 @@ export async function pauseForLimit(pause: LimitPause): Promise<string> {
         .filter((latch): latch is { id: string; endsAt: number } => latch.endsAt !== null)
         .sort((a, b) => a.endsAt - b.endsAt)[0]
     const resumesAt = new Date(first?.endsAt ?? Date.now() + PROBE_FALLBACK_MS).toISOString()
+    await savePause(pause, first?.id ?? pause.connectionIds[0], resumesAt, 'limit')
+    return resumesAt
+}
+
+// The endpoint failed every attempt its owner set: the routine runs again a little later.
+export async function pauseForRetry(pause: LimitPause, now = Date.now()): Promise<string> {
+    const resumesAt = new Date(now + TRANSIENT_RETRY_DELAY_MS).toISOString()
+    await savePause(pause, pause.connectionIds[0], resumesAt, 'transient')
+    return resumesAt
+}
+
+async function savePause(pause: LimitPause, connectionId: string, resumesAt: string, reason: LimitResumeReason): Promise<void> {
     await saveLimitResume(pause.agentId, {
         sessionId: pause.sessionId,
         runId: pause.runId,
-        connectionId: first?.id ?? pause.connectionIds[0],
+        connectionId,
         overrideJson: pause.override ? JSON.stringify(pause.override) : null,
         // The person's token stays in memory: carried on hours later, the run acts on the hub as its Box.
         triggerJson: JSON.stringify(pause.trigger, (key, value: unknown) => (key === 'hubToken' ? undefined : value)),
         resumesAt,
         pausedSince: pause.pausedSince,
+        reason,
     })
-    return resumesAt
 }
 
 // Anything else the conversation runs (a message, a switch to another model, a retry) takes the
@@ -89,7 +112,7 @@ async function resume(agentId: string, row: LimitResumeRow, start: typeof startH
     const trigger = JSON.parse(row.triggerJson) as RunTrigger
     // A pause the coworker was switched off through, or an engine restored weeks later: the plan
     // stayed out too long for the turn to make sense, it ends on the limit after all.
-    if (!withinLimitPause(row.pausedSince)) {
+    if (!withinLimitPause(row.pausedSince, Date.now(), row.reason)) {
         if (await deleteLimitResume(agentId, row.sessionId)) await giveUp(agentId, row, trigger)
         return
     }
@@ -107,18 +130,20 @@ async function resume(agentId: string, row: LimitResumeRow, start: typeof startH
         }
         const override = row.overrideJson ? (JSON.parse(row.overrideJson) as ModelOverride) : undefined
         await start(agent, row.sessionId, '', override, trigger, { runId, resume: { pausedSince: row.pausedSince } })
-        logger.info({ agent: agentId, session: row.sessionId, run: runId, pausedRun: row.runId }, 'paused run resumed after the plan reset')
+        logger.info({ agent: agentId, session: row.sessionId, run: runId, pausedRun: row.runId, reason: row.reason }, row.reason === 'transient' ? 'paused run resumed, trying the endpoint again' : 'paused run resumed after the plan reset')
     } catch (err) {
         releaseSession(runId)
         throw err
     }
 }
 
-// The paused run told the hub it carries on: it now ends for good, so the conversation shows the limit.
+// The paused run told the hub it carries on: it now ends for good, so the conversation shows what stopped it.
 async function giveUp(agentId: string, row: LimitResumeRow, trigger: RunTrigger): Promise<void> {
     const paused = await getRun(agentId, row.runId).catch(() => undefined)
-    logger.info({ agent: agentId, session: row.sessionId, pausedRun: row.runId, pausedSince: row.pausedSince }, 'paused run given up, the plan stayed out too long')
-    await emitRunTerminal({ agentId, sessionId: row.sessionId, runId: row.runId, trigger, kind: 'error', cancelled: false, error: paused?.error ?? 'Subscription usage limit reached', errorCode: RUN_ERROR_CODES.usageLimit, stepCount: 0, provider: paused?.provider ?? undefined, model: paused?.model ?? undefined })
+    const transient = row.reason === 'transient'
+    logger.info({ agent: agentId, session: row.sessionId, pausedRun: row.runId, pausedSince: row.pausedSince, reason: row.reason }, transient ? 'paused run given up, the endpoint stayed away too long' : 'paused run given up, the plan stayed out too long')
+    const error = paused?.error ?? (transient ? 'The endpoint did not answer' : 'Subscription usage limit reached')
+    await emitRunTerminal({ agentId, sessionId: row.sessionId, runId: row.runId, trigger, kind: 'error', cancelled: false, error, errorCode: transient ? RUN_ERROR_CODES.unavailable : RUN_ERROR_CODES.usageLimit, stepCount: 0, provider: paused?.provider ?? undefined, model: paused?.model ?? undefined })
 }
 
 export async function resumeDueRuns(agentId: string, start: typeof startHeadlessRun, now = new Date()): Promise<void> {

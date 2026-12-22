@@ -16,7 +16,11 @@ vi.mock('../agents/providers.js', async importOriginal => (await import('./__fix
 const { afterEach, beforeAll, beforeEach, describe, expect, it } = await import('vitest')
 const { getRun } = await import('../db/repos/runs.js')
 const { listDueLimitResumes } = await import('../db/repos/limit-resumes.js')
-const { LIMIT_PAUSE_MAX_MS } = await import('./limit-resume.js')
+const { LIMIT_PAUSE_MAX_MS, TRANSIENT_PAUSE_MAX_MS, TRANSIENT_RETRY_DELAY_MS } = await import('./limit-resume.js')
+const { patchConnection } = await import('../connections/store.js')
+const { runAgent } = await import('./loop.js')
+const { getAgent } = await import('../agents/registry.js')
+const { createSession } = await import('../db/repos/sessions.js')
 const { listMessages } = await import('../db/repos/messages.js')
 const { clearBoxBackups, writeBoxBackups } = await import('../connections/backups.js')
 const { armPlanLimitLatch, clearPlanLimitLatch, isPlanLimitLatched } = await import('../connections/plan-limits.js')
@@ -185,5 +189,70 @@ describe('a turn whose model fails on a passing error moves to a backup', () => 
         const { run } = await send('and the forecast', first.sessionId)
 
         expect(run).toMatchObject({ model: 'claude-opus-4-8', providerSwitch: { kind: 'back', to: { connectionId: primary } } })
+    })
+})
+
+// RER-1514: a routine on an endpoint its owner asked to wait for runs again later instead of failing.
+describe('a routine whose endpoint fails every attempt with no backup', () => {
+    const routine = { source: 'schedule', slug: 'digest', name: 'Digest' } as const
+
+    async function runRoutine(resume?: { pausedSince: string }) {
+        const sessionId = (await createSession(id, 'digest')).id
+        const run = await runAgent(await getAgent(id), sessionId, 'write the digest', undefined, undefined, undefined, routine, resume)
+        return { run, sessionId, outcome: await run.settled }
+    }
+
+    const pausesOf = async (runId: string) => (await listDueLimitResumes(id, new Date(Date.now() + LIMIT_PAUSE_MAX_MS).toISOString())).filter(paused => paused.runId === runId)
+
+    beforeAll(async () => {
+        ({ primary, backup, second } = connections = await setUpBackupAgent())
+    })
+
+    beforeEach(async () => {
+        await clearBoxBackups()
+        answers.set(primary, 'server-error')
+    })
+
+    afterEach(async () => {
+        await patchConnection(primary, { retryLater: false })
+        await forgetBackupTurns(turns, connections)
+    })
+
+    it('waits and runs again later when the endpoint asks for it', async () => {
+        await patchConnection(primary, { retryLater: true })
+        const before = Date.now()
+
+        const { outcome, run } = await runRoutine()
+
+        expect(outcome).toMatchObject({ kind: 'error', errorCode: 'provider_unavailable' })
+        const [paused] = await pausesOf(run.runId)
+        expect(paused).toMatchObject({ reason: 'transient', connectionId: primary })
+        expect(Date.parse(paused.resumesAt) - before).toBeGreaterThanOrEqual(TRANSIENT_RETRY_DELAY_MS)
+        const completion = sent.find(n => n.event === 'agent.schedule.completed')
+        expect(completion?.metadata).toMatchObject({ status: 'paused', resumesAt: paused.resumesAt })
+    })
+
+    it('fails as before without the setting', async () => {
+        const { outcome, run } = await runRoutine()
+
+        expect(outcome).toMatchObject({ kind: 'error', errorCode: 'provider_unavailable' })
+        expect(await pausesOf(run.runId)).toEqual([])
+    })
+
+    it('ends on the error once the endpoint has stayed away an hour', async () => {
+        await patchConnection(primary, { retryLater: true })
+
+        const { run } = await runRoutine({ pausedSince: new Date(Date.now() - TRANSIENT_PAUSE_MAX_MS - 1_000).toISOString() })
+
+        expect(await pausesOf(run.runId)).toEqual([])
+        expect((sent.find(n => n.event === 'agent.schedule.completed')?.metadata as { status?: unknown } | undefined)?.status).not.toBe('paused')
+    })
+
+    it('never waits in a chat, where someone sees the error', async () => {
+        await patchConnection(primary, { retryLater: true })
+
+        const { run } = await send('draft the report')
+
+        expect(await pausesOf(run.runId)).toEqual([])
     })
 })

@@ -290,7 +290,7 @@ describe('system.db v15 to v16', () => {
         expect(await sqliteVersion(client)).toBe(SYSTEM_DB_VERSION)
         await client.execute("INSERT INTO limit_resumes (session_id, run_id, connection_id, trigger_json, resumes_at, paused_since) VALUES ('s1', 'r1', 'c1', '{\"source\":\"chat\"}', '2026-12-04T05:00:00.000Z', '2026-12-04T00:00:00.000Z')")
         await SYSTEM_DB_MIGRATIONS[15].up(client)
-        expect(await columns(client, 'limit_resumes')).toEqual(['session_id', 'run_id', 'connection_id', 'override_json', 'trigger_json', 'resumes_at', 'paused_since'])
+        expect(await columns(client, 'limit_resumes')).toEqual(expect.arrayContaining(['session_id', 'run_id', 'connection_id', 'override_json', 'trigger_json', 'resumes_at', 'paused_since']))
         expect((await client.execute('SELECT count(*) AS n FROM limit_resumes')).rows[0].n).toBe(1)
         expect((await client.execute('SELECT count(*) AS n FROM runs')).rows[0].n).toBe(1)
     })
@@ -451,3 +451,22 @@ describe('system.db v24 to v25', () => {
     })
 })
 
+describe('system.db v25 to v26', () => {
+    it('says why a run waits, keeps a pause on a plan as one, lets an older engine still write its pauses, and replays without harm', async () => {
+        const client = freshFile('v25-system')
+        await migrateSqlite(client, SYSTEM_DB_MIGRATIONS.slice(0, 25), 'v25-system.db')
+        const pause = (session: string) => client.execute({ sql: 'INSERT INTO limit_resumes (session_id, run_id, connection_id, override_json, trigger_json, resumes_at, paused_since) VALUES (?, ?, ?, NULL, ?, ?, ?)', args: [session, `r-${session}`, 'c1', '{"source":"schedule"}', '2026-12-21T12:00:00.000Z', '2026-12-21T10:00:00.000Z'] })
+        await pause('s1')
+
+        await migrateSystemDb(client, 'v25-system.db')
+        expect(await sqliteVersion(client)).toBe(SYSTEM_DB_VERSION)
+        await SYSTEM_DB_MIGRATIONS[25].up(client)
+        await pause('s2')
+
+        expect(await columns(client, 'limit_resumes')).toContain('reason')
+        expect((await client.execute('SELECT session_id, reason FROM limit_resumes ORDER BY session_id')).rows.map(row => ({ ...row }))).toEqual([
+            { session_id: 's1', reason: 'limit' },
+            { session_id: 's2', reason: 'limit' },
+        ])
+    })
+})

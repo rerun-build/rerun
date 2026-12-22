@@ -26,7 +26,7 @@ import { wakeCallerOnCallEnd } from '../call-end-wake.js'
 import { armIdleCompaction } from '../idle-compaction.js'
 import { COMPACTION_IDLE_MIN_TOKENS } from '../compaction/config.js'
 import { curateWhenDue } from '../curator-batch.js'
-import { pauseForLimit, pausesOnLimit, withinLimitPause, type LimitResume } from '../limit-resume.js'
+import { pauseForLimit, pauseForRetry, pausesOnLimit, pausesOnPassingFailure, withinLimitPause, type LimitResume } from '../limit-resume.js'
 import type { AttemptOutcome, RunOutcome } from '../loop.js'
 import { partialResultsNote } from '../partial-results.js'
 import { errorMessageOf, switchReasonOf } from '../provider-errors.js'
@@ -125,6 +125,7 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
     let usage: LanguageModelUsage | undefined
     let costMicros: number | null = null
     let pausedSince: string | null = null
+    let pausedForRetry = false
 
     // What any run that went through records, whether its turn is kept or not: what it spent, the
     // attempts before a backup included, and the latches its success lifts.
@@ -206,6 +207,11 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
         // Credits or a spend cap that ran out do not come back with the plan's window.
         const since = resume?.pausedSince ?? nowIso()
         if (errorCode === RUN_ERROR_CODES.usageLimit && !outOfCredits && state.connection && state.connection.id !== RERUN_CONNECTION_ID && !controller.signal.aborted && pausesOnLimit(trigger) && withinLimitPause(since)) pausedSince = since
+        // An endpoint its owner asked to wait for (RER-1514): a routine that failed on it every attempt runs again later.
+        else if (reason === 'error' && state.connection?.config.retryLater === true && !controller.signal.aborted && pausesOnPassingFailure(trigger) && withinLimitPause(since, Date.now(), 'transient')) {
+            pausedSince = since
+            pausedForRetry = true
+        }
         await failRun(state.agent.id, run.id, errorMessage).catch(failed('failing the run', 'error'))
         outcome = { kind: 'error', error: errorMessage, errorCode }
     }
@@ -219,13 +225,14 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
     // teardown that hangs used to be enough to keep the whole conversation busy forever.
     await closeOrForgetThread()
     void state.cliAuthP?.then(release => release(), () => {})
-    const pausedUntil = pausedSince
-        ? await pauseForLimit({ agentId: state.agent.id, sessionId, runId: run.id, connectionIds: [...tried].filter(id => id !== RERUN_CONNECTION_ID), modelOf: state.connection ? { [state.connection.id]: state.model } : {}, override, trigger, pausedSince }).catch(err => {
-              logger.warn({ err, agent: state.agent.id, run: run.id }, 'pausing the run on the plan limit failed')
+    const pause = pausedSince ? { agentId: state.agent.id, sessionId, runId: run.id, connectionIds: [...tried].filter(id => id !== RERUN_CONNECTION_ID), modelOf: state.connection ? { [state.connection.id]: state.model } : {}, override, trigger, pausedSince } : null
+    const pausedUntil = pause
+        ? await (pausedForRetry ? pauseForRetry({ ...pause, connectionIds: state.connection ? [state.connection.id] : pause.connectionIds }) : pauseForLimit(pause)).catch(err => {
+              logger.warn({ err, agent: state.agent.id, run: run.id }, 'pausing the run failed')
               return null
           })
         : null
-    if (pausedUntil) logger.info({ agent: state.agent.id, run: run.id, tried: [...tried], resumesAt: pausedUntil }, 'subscription limit reached with no backup, run paused until a plan resets')
+    if (pausedUntil) logger.info({ agent: state.agent.id, run: run.id, tried: [...tried], resumesAt: pausedUntil }, pausedForRetry ? 'endpoint failed every attempt, routine paused until it tries again' : 'subscription limit reached with no backup, run paused until a plan resets')
     // Last, not first: freeing the session claim before the transcript is written and before
     // the provider is down let a second send in on a history missing this turn.
     unregisterRunAbort(run.id)
