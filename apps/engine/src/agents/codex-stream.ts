@@ -14,6 +14,7 @@ type McpToolCallEnvelope = {
     type: string
     arguments?: unknown
     result?: unknown
+    error?: unknown
 }
 
 function mcpEnvelope(value: unknown): McpToolCallEnvelope | null {
@@ -38,9 +39,14 @@ function unwrapMcpResult(value: unknown): unknown {
     return parsed === undefined || parsed === null ? only.text : parsed
 }
 
+// A failed call carries its message in `error` and no result: kept, the chat shows why it failed
+// instead of `{}` (RER-1586).
 function normalizeToolResult(result: unknown): unknown {
     const envelope = mcpEnvelope(result)
-    return envelope ? unwrapMcpResult(envelope.result ?? {}) : result
+    if (!envelope) return result
+    const failure = isRecord(envelope.error) && typeof envelope.error.message === 'string' ? envelope.error.message : null
+    if ((envelope.result === null || envelope.result === undefined) && failure) return failure
+    return unwrapMcpResult(envelope.result ?? {})
 }
 
 function normalizeToolName(name: unknown): unknown {

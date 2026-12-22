@@ -42,6 +42,16 @@ describe('Codex MCP stream compatibility', () => {
         })
     })
 
+    it('keeps the message of a failed call instead of an empty result (RER-1586)', () => {
+        const message = 'Command blocked by policy: halt\nMatched: halt'
+        const failedResult = (result: unknown) => ({ type: 'tool-result', toolCallId: 'call-1', toolName: 'mcp__rerun__shell_exec', result, isError: true })
+        const failed = failedResult(envelope({ tool: 'shell_exec', status: 'failed', result: null, error: { message } }))
+        expect(normalizeCodexStreamPart(failed as Parameters<typeof normalizeCodexStreamPart>[0])).toMatchObject({ toolName: 'shell_exec', result: message, isError: true })
+        expect(normalizeCodexGeneratePart(failed as Parameters<typeof normalizeCodexGeneratePart>[0])).toMatchObject({ result: message })
+        const silent = failedResult(envelope({ status: 'failed', result: null, error: null }))
+        expect(normalizeCodexStreamPart(silent as Parameters<typeof normalizeCodexStreamPart>[0])).toMatchObject({ result: {} })
+    })
+
     it('preserves preliminary results, metadata, external MCP names, and unknown payloads', () => {
         const preliminary = { type: 'tool-result', toolCallId: 'call-1', toolName: 'mcp__rerun__shell_exec', result: { type: 'output-delta', delta: 'x' }, preliminary: true, providerMetadata: { codex: { item: 1 } } }
         expect(normalizeCodexStreamPart(preliminary as any)).toEqual({ ...preliminary, toolName: 'shell_exec' })
