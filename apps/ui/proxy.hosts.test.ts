@@ -53,13 +53,19 @@ describe('an organization’s address', () => {
         expect(response.headers.get('content-security-policy')).toBe("frame-ancestors 'self'")
     })
 
-    it.each(['/auth/callback', '/auth/desktop', '/i/abc', '/redeem', '/welcome', '/render/lab', '/api/oauth/mobile/start', '/api/webhooks/linkup'])('has no %s', async path => {
+    it.each(['/auth/callback', '/auth/desktop', '/i/abc', '/redeem', '/welcome', '/render/lab', '/api/webhooks/linkup'])('has no %s', async path => {
         expect((await proxy(request('nordlys.rerun.work', path))).status).toBe(404)
         expect(mocks.updateSession).not.toHaveBeenCalled()
     })
 
     it('takes the calls of the Slack coworkers of its clients', async () => {
         const response = await proxy(request('nordlys.rerun.work', '/api/webhooks/slack/conn-1', { method: 'POST' }))
+        expect(response.status).not.toBe(404)
+        expect(mocks.updateSession).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ kind: 'organization' }))
+    })
+
+    it('starts the sign-in of an app connected from the mobile or desktop app', async () => {
+        const response = await proxy(request('nordlys.rerun.work', '/api/oauth/mobile/start?t=x'))
         expect(response.status).not.toBe(404)
         expect(mocks.updateSession).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ kind: 'organization' }))
     })

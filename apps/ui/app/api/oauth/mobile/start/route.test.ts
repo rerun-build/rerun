@@ -15,7 +15,10 @@ const openPendingGrant = vi.fn()
 const purgeExpiredGrants = vi.fn()
 const resolveClient = vi.fn<typeof import('@/lib/mcp-oauth').resolveClient>()
 let afterTasks: Promise<unknown>[] = []
-vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: vi.fn(async () => ({ organizationId: null, name: 'Rerun' })) }))
+const workspaceBrand = vi.fn<() => Promise<{ organizationId: string | null; name: string }>>()
+const hostOrganizationId = vi.fn<() => Promise<string | null>>()
+vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: () => workspaceBrand() }))
+vi.mock('@/lib/brand/request-site', () => ({ hostOrganizationId: () => hostOrganizationId() }))
 vi.mock('next/server', async importOriginal => ({ ...(await importOriginal<typeof import('next/server')>()), after: (task: () => Promise<unknown>) => void afterTasks.push(task()) }))
 vi.mock('@/lib/oauth/pending-grant', () => ({ openPendingGrant: (...args: unknown[]) => openPendingGrant(...args), purgeExpiredGrants: () => purgeExpiredGrants() }))
 vi.mock('@/app/api/_services/custom-mcp.service', () => ({ getCustomMcpServer: (...args: unknown[]) => getCustomMcpServer(...args) }))
@@ -44,6 +47,8 @@ const serverTicket = () => mintConnectTicket({ agentId: 'agent-1', server: 'line
 beforeEach(() => {
     vi.stubEnv('MOBILE_OAUTH_TICKET_SECRET', 'test-secret')
     afterTasks = []
+    workspaceBrand.mockReset().mockResolvedValue({ organizationId: null, name: 'Rerun' })
+    hostOrganizationId.mockReset().mockResolvedValue(null)
     openPendingGrant.mockReset().mockResolvedValue(undefined)
     purgeExpiredGrants.mockReset().mockResolvedValue([])
     resolveClient.mockReset().mockResolvedValue({ clientId: 'client-1' })
@@ -230,5 +235,50 @@ describe('GET /api/oauth/mobile/start, for an extra account of a Composio app', 
         await open(mintConnectTicket({ agentId: 'agent-1', key: KEY, workspaceId: 7, userId: 'user-1' }))
 
         expect(initiateConnectedAccount).toHaveBeenLastCalledWith('rerun', composioVaultOwnUserId(7, 'item-1'), 'ac_1', expect.any(String))
+    })
+})
+
+describe("GET /api/oauth/mobile/start, on an organization's address (RER-1494)", () => {
+    const NORDLYS = 'https://app.nordlys.no'
+    const openOn = (origin: string, ticket: string) => GET(new Request(`${origin}/api/oauth/mobile/start?t=${encodeURIComponent(ticket)}`, { headers: { host: new URL(origin).host, 'x-forwarded-proto': 'https' } }))
+
+    beforeEach(() => {
+        hostOrganizationId.mockResolvedValue('org-nordlys')
+        workspaceBrand.mockResolvedValue({ organizationId: 'org-nordlys', name: 'Nordlys' })
+    })
+
+    it('signs in under the brand, the provider sending the browser back to that address', async () => {
+        const res = await openOn(NORDLYS, serverTicket())
+
+        expect(new URL(res.headers.get('location')!).origin).toBe('https://linear.app')
+        expect(resolveClient).toHaveBeenCalledWith(expect.anything(), 'https://mcp.linear.app/mcp', expect.anything(), 'Nordlys', undefined)
+        expect(decodeContext(res.cookies.getAll()[0].value)).toMatchObject({ redirectUri: `${NORDLYS}/api/mcp/oauth/callback`, mobileGrant: expect.any(String) })
+    })
+
+    it("connects a Composio app through the organizations' project, back on that address", async () => {
+        vi.stubEnv('COMPOSIO_WHITE_LABEL_API_KEY', 'wl-key')
+        vi.mocked(getServiceDetails).mockResolvedValue({ name: 'Gmail', composio: { toolkit: 'gmail', serverName: 'gmail' } } as Awaited<ReturnType<typeof getServiceDetails>>)
+        vi.mocked(loadManifest).mockResolvedValue({ authMethods: [{ kind: 'composio', composio: { toolkit: 'gmail', authConfigId: 'ac_1', whiteLabelAuthConfigId: 'ac_wl' } }] } as unknown as Awaited<ReturnType<typeof loadManifest>>)
+        vi.mocked(initiateConnectedAccount).mockResolvedValue({ connectedAccountId: 'ca_3', redirectUrl: 'https://connect.composio.dev/link/y' })
+
+        const res = await openOn(NORDLYS, mintConnectTicket({ agentId: 'agent-1', key: 'gmail', workspaceId: 7, userId: 'user-1' }))
+
+        expect(res.headers.get('location')).toBe('https://connect.composio.dev/link/y')
+        expect(initiateConnectedAccount).toHaveBeenLastCalledWith('white_label', expect.any(String), 'ac_wl', expect.stringMatching(new RegExp(`^${NORDLYS}/api/oauth/composio/callback\\?state=`)))
+    })
+
+    it.each([
+        ['a workspace of Rerun', null],
+        ['a workspace of another organization', 'org-other'],
+    ])('sends the ticket of %s back to the app unspent', async (_, organizationId) => {
+        workspaceBrand.mockResolvedValue({ organizationId, name: 'Other' })
+
+        const res = await openOn(NORDLYS, mintConnectTicket({ agentId: 'agent-1', server: 'linear', workspaceId: 7, userId: 'user-1', desktop: 'stable' }))
+
+        const location = new URL(res.headers.get('location')!)
+        expect(location.protocol).toBe('rerun-desktop:')
+        expect(location.searchParams.get('status')).toBe('error')
+        expect(openPendingGrant).not.toHaveBeenCalled()
+        expect(res.cookies.getAll()).toEqual([])
     })
 })
