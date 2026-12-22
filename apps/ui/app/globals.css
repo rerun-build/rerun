@@ -632,33 +632,11 @@ html:not(.dark) .beam-soft.border-beam--arcs.border-beam--white {
 }
 
 /* The active tab of a chat whose tabs sit on the shell's frame is the top of its surface, as a browser
-   draws it: the surface's colour and hairline, two concave feet curving into the surface. Its own
-   bottom edge is clipped away, so the surface under it stays open. */
+   draws it: the surface's colour and edge, and two concave feet (`TabFoot`) curving into the surface.
+   Its own bottom edge is clipped away, so the surface under it stays open. */
 .shell-tab {
-  box-shadow: 0 0 0 0.5px var(--shell-edge), 0 -3px 10px -6px oklch(0 0 0 / 0.12);
+  box-shadow: 0 -3px 10px -6px oklch(0 0 0 / 0.12);
   clip-path: inset(-16px -1rem 0 -1rem);
-}
-.shell-tab::before,
-.shell-tab::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  width: 0.75rem;
-  height: 0.75rem;
-}
-.shell-tab::before {
-  inset-inline-start: -0.75rem;
-  background: radial-gradient(circle at 0 0, transparent calc(0.75rem - 1.5px), var(--shell-edge) calc(0.75rem - 1px), var(--shell-edge) calc(0.75rem - 0.5px), var(--shell-surface) calc(0.75rem - 0.25px));
-}
-.shell-tab::after {
-  inset-inline-end: -0.75rem;
-  background: radial-gradient(circle at 100% 0, transparent calc(0.75rem - 1.5px), var(--shell-edge) calc(0.75rem - 1px), var(--shell-edge) calc(0.75rem - 0.5px), var(--shell-surface) calc(0.75rem - 0.25px));
-}
-[dir='rtl'] .shell-tab::before {
-  background-image: radial-gradient(circle at 100% 0, transparent calc(0.75rem - 1.5px), var(--shell-edge) calc(0.75rem - 1px), var(--shell-edge) calc(0.75rem - 0.5px), var(--shell-surface) calc(0.75rem - 0.25px));
-}
-[dir='rtl'] .shell-tab::after {
-  background-image: radial-gradient(circle at 0 0, transparent calc(0.75rem - 1.5px), var(--shell-edge) calc(0.75rem - 1px), var(--shell-edge) calc(0.75rem - 0.5px), var(--shell-surface) calc(0.75rem - 0.25px));
 }
 
 /* The composer on the shell's surface: no outline, a field raised on it; its ring darkens while it has the focus. */

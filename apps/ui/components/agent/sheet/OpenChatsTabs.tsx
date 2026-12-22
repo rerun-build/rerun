@@ -4,7 +4,7 @@ import { closestCenter, DndContext, MouseSensor, TouchSensor, useSensor, useSens
 import { horizontalListSortingStrategy, SortableContext, useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { BorderBeam } from '@rerun/ui'
-import { clippedWhileMoving, MOTION, TRANSITION } from '@rerun/ui/motion'
+import { MOTION, TRANSITION } from '@rerun/ui/motion'
 import { StatusDot, useScrollFade } from '@rerun/ui/primitives'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
@@ -30,8 +30,10 @@ type TabsLook = 'chip' | 'browser'
 // The row's look, and the one fill every tab of the row shares (`layoutId`): it glides to the tab picked.
 const RowContext = createContext<{ look: TabsLook; fillId: string }>({ look: 'chip', fillId: '' })
 
-// A new tab takes its room as it comes and fades in; settled, the feet of the active tab reach past it.
-const TAB_ROOM = clippedWhileMoving(MOTION.widen)
+// A new tab takes its room as it comes and fades in, cut by the room's sides widened by the feet of the
+// active tab (13 px), so they always show: `clippedWhileMoving` lets them out only once its animations
+// resolve, and a widening cut short by the next render never does, leaving them cut for good.
+const TAB_ROOM = MOTION.widen
 
 export function tabStateOf(status: SessionStatus | undefined): TabState {
     if (status === 'working') return 'live'
@@ -80,7 +82,24 @@ export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOth
     const browser = look === 'browser'
 
     useEffect(() => {
-        scroller?.querySelector<HTMLElement>('[data-active="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' })
+        if (!scroller) return
+        const active = scroller.querySelector<HTMLElement>('[data-active="true"]')
+        if (!active) return
+        const showActive = (behavior: ScrollBehavior) => active.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior })
+        showActive('smooth')
+        // Followed again while it is not whole on screen: a new tab still taking its room, or a chat kept
+        // mounted while hidden (another coworker on screen, the panel closed), whose row had no width.
+        const observer = new ResizeObserver(() => {
+            const row = scroller.getBoundingClientRect()
+            const tab = active.getBoundingClientRect()
+            // The scroll padding keeps room for the feet of the browser look's tab.
+            const room = Number.parseFloat(getComputedStyle(scroller).scrollPaddingInlineStart) || 0
+            if (row.width > 0 && (tab.left < row.left + room || tab.right > row.right - room)) showActive('instant')
+        })
+        observer.observe(scroller)
+        // The tabs' own row, which grows with the room a new tab takes; the tab itself keeps its size.
+        if (scroller.firstElementChild) observer.observe(scroller.firstElementChild)
+        return () => observer.disconnect()
     }, [scroller, activeIndex])
 
     const general = isGeneralTab(tabs[0]) ? tabs[0] : null
@@ -102,14 +121,14 @@ export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOth
                             {!browser && <span aria-hidden className="mx-0.5 h-4 w-px shrink-0 bg-border" />}
                         </>
                     )}
-                    <div ref={setScroller} className={cn('min-w-0 overflow-x-auto [scrollbar-width:none]', browser && '-ms-3 ps-3 pe-3')} style={{ maskImage: fadeMask, WebkitMaskImage: fadeMask }}>
+                    <div ref={setScroller} className={cn('min-w-0 overflow-x-auto [scrollbar-width:none]', browser && '-ms-3.5 scroll-px-3.5 ps-3.5 pe-3.5')} style={{ maskImage: fadeMask, WebkitMaskImage: fadeMask }}>
                         <SortableThreads uids={threads.map(tab => tab.uid)} onMove={onMove && ((from, to) => onMove(from + offset, to + offset))}>
                             <AnimatePresence initial={false}>
                                 {threads.map((tab, i) => {
                                     const index = i + offset
                                     const sessionId = tab.id
                                     return (
-                                        <motion.div key={tab.uid} {...TAB_ROOM} className="shrink-0">
+                                        <motion.div key={tab.uid} {...TAB_ROOM} className="shrink-0 [clip-path:inset(-1rem_-13px)]">
                                             <motion.div {...MOTION.fade}>
                                                 {rename && renaming && sessionId && renaming.id === sessionId ? (
                                                     <SortableThread uid={tab.uid} sortable={!!onMove} disabled>
@@ -332,8 +351,29 @@ function MainChatTab({ active, unseen, onSelect, onReset }: { active: boolean; u
 // One element for the whole row, so it glides from the tab it leaves to the tab picked.
 function ActiveFill() {
     const { look, fillId } = use(RowContext)
-    if (look === 'browser') return <motion.span aria-hidden layoutId={fillId} transition={TRANSITION.base} className="shell-tab absolute inset-x-0 top-0 -bottom-px rounded-t-xl bg-shell-surface" />
+    if (look === 'browser')
+        return (
+            <motion.span aria-hidden layoutId={fillId} transition={TRANSITION.base} className="shell-tab absolute inset-x-0 top-0 -bottom-px rounded-t-xl border border-b-0 border-(--shell-edge) bg-shell-surface">
+                <TabFoot side="start" />
+                <TabFoot side="end" />
+            </motion.span>
+        )
     return <motion.span aria-hidden layoutId={fillId} transition={TRANSITION.base} className="absolute inset-0 rounded-md bg-muted" />
+}
+
+/**
+ * A concave foot of the browser tab, drawn for the start side and mirrored for the end. It covers the
+ * bottom of the tab's 1px side edge: from its top that edge leaves the vertical and curves out, until it
+ * runs flat along the surface's hairline (half a pixel above the surface, the tab's bottom being 1px
+ * into it). An SVG, as a radial gradient only draws that arc blurred and doubled.
+ */
+function TabFoot({ side }: { side: 'start' | 'end' }) {
+    return (
+        <svg aria-hidden viewBox="0 0 13 12" className={cn('absolute bottom-0 h-3 w-[13px] overflow-visible', side === 'start' ? '-start-[13px] rtl:-scale-x-100' : '-end-[13px] -scale-x-100 rtl:scale-x-100')}>
+            <path d="M12.5 0A12.5 10.75 0 0 1 0 10.75V12H13V0Z" className="fill-shell-surface" />
+            <path d="M12.5 0A12.5 10.75 0 0 1 0 10.75" fill="none" strokeWidth={1} vectorEffect="non-scaling-stroke" className="stroke-(--shell-edge)" />
+        </svg>
+    )
 }
 
 export function StateDot({ state, className }: { state: TabState; className?: string }) {
