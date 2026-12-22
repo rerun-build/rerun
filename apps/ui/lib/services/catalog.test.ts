@@ -83,6 +83,16 @@ describe('the whole catalog', () => {
         expect(x?.description).toContain('On Rerun Cloud, each call is billed')
     })
 
+    // Atlassian's v1 MCP server only has Jira and Confluence: Bitbucket's tools are on its v2 server, behind its
+    // discover and execute tools. `?tools=all` would list 308 tools, sent whole to a CLI provider (RER-1606).
+    it("connects Atlassian and Jira to Atlassian's v2 MCP server, the one with Bitbucket", () => {
+        const servers = ['atlassian', 'jira'].flatMap(slug => catalog.find(manifest => manifest.slug === slug)?.authMethods.flatMap(method => method.mcpServers) ?? [])
+        expect(servers.map(server => server.url)).toEqual(Array(3).fill('https://mcp.atlassian.com/v2/mcp'))
+        expect(JSON.stringify(catalog)).not.toMatch(/mcp\.atlassian\.com\/v1|tools=all/)
+        const atlassian = catalog.find(manifest => manifest.slug === 'atlassian')
+        expect(atlassian?.skills[0]?.body).toMatch(/`discover` tool[\s\S]*`executeRead`[\s\S]*Bitbucket workspace is linked to your Atlassian organization/)
+    })
+
     // Brevo's MCP server reads a dedicated MCP key (base64 JSON, `eyJ…`); a classic `xkeysib-` key is refused as an unknown session.
     it('connects Brevo with its MCP key, never hinting at the classic xkeysib- key', () => {
         const input = catalog.find(manifest => manifest.slug === 'brevo')?.authMethods[0].inputs[0]
