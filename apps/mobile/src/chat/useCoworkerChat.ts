@@ -207,25 +207,34 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
     // Set when the run followed on return is no longer the one holding the conversation: the read at
     // the end of the stream then picks the newer one up.
     const newerRunRef = useRef(false)
+    // Set when the return already read the transcript of the run that ended: the end of busy reads nothing more.
+    const readOnReturnRef = useRef(false)
 
-    // Back with the run's id in hand, its stream is picked up at once, without waiting for the
-    // transcript: the replay lands on the message left on screen, and the transcript is read once it ends.
+    // Back with the run's id in hand, its stream is picked up without waiting for the transcript while the
+    // run still runs: the replay lands on the message left on screen, and the transcript is read once it ends.
+    // A run that ended while the app slept is not replayed: the engine keeps its stream a few minutes, and
+    // the replay wrote the whole answer out again (RER-1609): its transcript is read instead.
     const rejoin = useCallback(async () => {
         const caller = callerRef.current
         const id = sessionRef.current
         const followed = runRef.current
         if (!caller || !id || !followed) return refresh({ resume: true })
+        const run = await endpoints.activeRun(caller, id).catch(() => null)
+        if (run && run.runId !== followed) {
+            if (run.runId) {
+                newerRunRef.current = true
+                return
+            }
+            // A run that failed while the app slept leaves its error to show.
+            setReplayedError(run.lastError ?? null)
+            // Busy until the whole answer is in: the message cut where the stream was let go would
+            // otherwise show as finished.
+            await refresh({ resume: false })
+            readOnReturnRef.current = true
+            return
+        }
         resumeOntoRef.current = streamedRef.current
-        const lookedUp = endpoints
-            .activeRun(caller, id)
-            .then(run => {
-                if (run.runId && run.runId !== followed) newerRunRef.current = true
-                // A run that failed while the app slept may have no stream left to replay its error.
-                if (!run.runId) setReplayedError(run.lastError ?? null)
-            })
-            .catch(() => {})
         await resumeStream()
-        await lookedUp
         // The hub could not be reached at all: the error it left is not the conversation's, and the
         // transcript read is the one that stays quiet until the network is back.
         if (!reconnectFailedRef.current) return
@@ -337,7 +346,8 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
         if (wasBusy.current && !busy && !stoppingRef.current) {
             const resume = newerRunRef.current
             newerRunRef.current = false
-            refresh({ resume }).catch(() => {})
+            if (readOnReturnRef.current) readOnReturnRef.current = false
+            else refresh({ resume }).catch(() => {})
         }
         wasBusy.current = busy
     }, [busy, refresh])
