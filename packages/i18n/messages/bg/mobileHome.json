@@ -34,6 +34,12 @@
         "asleepAbout": "Спи · {about}",
         "you": "Вие: {message}"
     },
+    "state": {
+        "waiting": "Ваш ред",
+        "error": "Грешка",
+        "doneCount": "Готово <number>{count}</number>",
+        "doneLabel": "{count, plural, one {# неотворен резултат} other {# неотворени резултата}}"
+    },
     "foreman": {
         "askAnything": "Питайте каквото и да е"
     },
@@ -41,7 +47,6 @@
         "account": "Профил"
     },
     "account": {
-        "preferences": "Предпочитания",
         "contactSupport": "Свържете се с поддръжката",
         "signOut": "Изход",
         "subscriptionTitle": "Първо прекратете абонамента",
@@ -165,7 +170,8 @@
             "hint": "Box групира колеги на таблото. Всички споделят една и съща машина.",
             "submit": "Създаване на Box",
             "failed": "Box не можа да се създаде"
-        }
+        },
+        "waiting": "{count, plural, one {# колега ви чака} other {# колеги ви чакат}}"
     },
     "machine": {
         "saturated": {
@@ -302,5 +308,20 @@
     "whatsNew": {
         "skip": "Пропускане",
         "done": "Готово"
+    },
+    "templates": {
+        "fromTemplate": "От шаблон",
+        "title": "Шаблони",
+        "empty": "Още няма шаблон",
+        "install": "Инсталиране",
+        "installNamed": "Инсталиране на {title}",
+        "installing": "Инсталиране…",
+        "failed": "Шаблонът не можа да се инсталира",
+        "loadFailed": "Шаблоните не можаха да се заредят",
+        "alreadyInstalled": "„{title}“ вече е на вашето табло",
+        "open": "Отваряне",
+        "landed": "{count, plural, one {# колега от „{title}“ се появи на вашето табло} other {# колеги от „{title}“ се появиха на вашето табло}}",
+        "notImported": "{name} не можа да се импортира.",
+        "inactiveCount": "{count, plural, one {# от тях е неактивен: планът ви няма свободно място за колега.} other {# от тях са неактивни: планът ви няма свободно място за колега.}}"
     }
 }

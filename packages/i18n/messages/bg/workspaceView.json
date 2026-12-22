@@ -8,10 +8,12 @@
         "label": "Колеги",
         "search": "Търсене",
         "templates": "Шаблони",
+        "fromTemplate": "От шаблон",
         "empty": "Още няма колеги",
         "newBox": "Нов Box",
         "emptyBox": "Няма колеги",
-        "boxMore": "Действия за {name}"
+        "boxMore": "Действия за {name}",
+        "boxWaiting": "{count, plural, one {# колега ви чака} other {# колеги ви чакат}}"
     },
     "tile": {
         "more": "Още за {name}",
@@ -38,9 +40,8 @@
     },
     "state": {
         "waiting": "Ваш ред",
-        "waitingOn": "Ваш ред · {detail}",
-        "done": "Готово",
-        "doneWith": "Готово · {message}"
+        "doneCount": "Готово <number>{count}</number>",
+        "error": "Грешка"
     },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",
