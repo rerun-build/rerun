@@ -90,7 +90,9 @@ function useHomeHeader(state: SubscriptionState, trialDaysLeft: number | null): 
               ? t('ends', { date })
               : state.status === 'trialing'
                 ? t('trial', { count: trialDaysLeft ?? 0 })
-                : t('renews', { date })
+                : state.partnerOffer
+                  ? t('offer', { offer: state.partnerOffer.name, date: billingDate(state.partnerOffer.endsAt, locale) })
+                  : t('renews', { date })
     return { icon: CreditCardIcon, title: t('title'), description }
 }
 

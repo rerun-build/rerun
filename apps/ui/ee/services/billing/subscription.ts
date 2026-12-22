@@ -5,7 +5,7 @@ import { isTemplateSubscription, stripeTimestampIso } from '@/ee/lib/billing/mar
 import { invoiceItemsOf, type InvoiceItems } from '@/ee/lib/billing/invoice-items'
 import { addonForPriceId, intervalOfItems, isBasePriceId, isYearlyBasePriceId, legacyBaseDiscountCents, machineOfItems, machineSizeForPriceId, quantitiesFromItems, stripe } from '@/ee/lib/billing/stripe'
 import { isStoreBilled } from '@/ee/lib/billing/ownership'
-import type { MachineReading } from '@rerun/contracts'
+import { PARTNER_OFFERS, isPartnerOfferSlug, type MachineReading } from '@rerun/contracts'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { AppError } from '@/lib/i18n/action-error'
 import { selectSingle } from '@/supabase/supabase-helpers'
@@ -61,7 +61,29 @@ export type SubscriptionState = {
     cancelPhase: CancelPhase | null
     // A retention offer claimed and still waiting for the invoice it discounts.
     retentionOffer: RetentionCouponKind | null
+    // A partner's offer still covering the renewals, until the first one the card pays.
+    partnerOffer: { name: string; endsAt: string } | null
     business: BusinessDetails
+}
+
+export const PARTNER_OFFER_KIND = 'partner_offer'
+export const PARTNER_OFFER_COUPON_PREFIX = 'rerun_partner_'
+
+// The offer's months are paid up front: its coupon takes the plan's price off every renewal until the
+// discount ends, the first renewal billed in full. Read off the discount Stripe applies, never computed
+// from the anchor, which a pause or a switch to yearly moves. The discounts must be expanded.
+// A plan switched to yearly pays its year: what is left of the discount covers no monthly renewal.
+export function partnerOfferOf(subscription: Stripe.Subscription, now = new Date()): SubscriptionState['partnerOffer'] {
+    const partner = subscription.metadata?.partner ?? ''
+    if (subscription.metadata?.kind !== PARTNER_OFFER_KIND || !isPartnerOfferSlug(partner)) return null
+    if (intervalOfItems(subscription.items.data) === 'yearly') return null
+    for (const discount of subscription.discounts ?? []) {
+        if (typeof discount === 'string' || !discount.end || discount.end * 1000 <= now.getTime()) continue
+        const coupon = discount.source?.coupon
+        const couponId = typeof coupon === 'string' ? coupon : coupon?.id
+        if (couponId?.startsWith(`${PARTNER_OFFER_COUPON_PREFIX}${partner}_`)) return { name: PARTNER_OFFERS[partner].name, endsAt: new Date(discount.end * 1000).toISOString() }
+    }
+    return null
 }
 
 // Only flat, never-ending coupons count: a percentage or a time-limited promo would make the
@@ -163,6 +185,7 @@ export async function getSubscriptionState(): Promise<SubscriptionState | null> 
         paused: !!subscription.pause_collection,
         cancelPhase: cancelFlowPhase(subscription.status, hasPaymentMethod),
         retentionOffer: pendingRetentionOffer(subscription),
+        partnerOffer: partnerOfferOf(subscription),
         business: businessDetailsOf(customer),
     }
 }

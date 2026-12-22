@@ -19,6 +19,7 @@ import { BASE_PLAN_SLUG, PLAN_CURRENCY, isLifetimePlan } from '@/ee/lib/billing/
 import { basePriceId, idOf, stripe } from '@/ee/lib/billing/stripe'
 import { selectSingle } from '@/supabase/supabase-helpers'
 import { refuseSecondPlanSubscription } from './billing/checkout'
+import { PARTNER_OFFER_COUPON_PREFIX, PARTNER_OFFER_KIND } from './billing/subscription'
 import { adoptCheckoutPaymentMethodAsDefault, applySubscriptionToWorkspace, stampFirstPlanPayment } from './billing/webhooks'
 import { rewardReferral } from './referral.service'
 
@@ -27,8 +28,7 @@ type WorkspaceUpdate = Database['public']['Tables']['workspaces']['Update']
 // The base plan sold on a partner's unlisted page of the landing: paid before any account exists,
 // then claimed by the workspace the buyer signs in to. The first months cost one small charge, the
 // plan then renews at its usual price.
-const PARTNER_OFFER_KIND = 'partner_offer'
-
+//
 // Stripe has no coupon for "these months for this amount": the base plan's monthly price is taken off
 // for those months, and the offer's price is a one-time line on the first invoice. An amount and never
 // a percentage: the yearly price sits on the same product, and a switch to it during the offer must
@@ -42,7 +42,7 @@ async function ensureOfferCoupon(partner: PartnerOfferSlug): Promise<string> {
     const product = idOf(price.product)
     if (!product || !price.unit_amount) throw new Error('The base price has no product or no amount')
 
-    const id = `rerun_partner_${partner}_${months}_months_${price.unit_amount}`
+    const id = `${PARTNER_OFFER_COUPON_PREFIX}${partner}_${months}_months_${price.unit_amount}`
     try {
         return (await stripe.coupons.retrieve(id)).id
     } catch (err) {

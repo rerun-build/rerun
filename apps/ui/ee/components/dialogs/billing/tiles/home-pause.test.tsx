@@ -42,6 +42,7 @@ const PAUSED: SubscriptionState = {
     paused: true,
     cancelPhase: 'paid',
     retentionOffer: null,
+    partnerOffer: null,
     business: { name: null, country: null, taxId: null },
 }
 
@@ -80,5 +81,26 @@ describe('the Billing home of a plan with a pause', () => {
         const ending = home({ ...PAUSED, cancelAtPeriodEnd: true })
         expect(ending).not.toContain('Paused from')
         expect(ending).toMatch(/>Resume Pro<\/button>/)
+    })
+})
+
+// RER-1482: a JoinSecret buyer read "$29 a month · renews Jan 19" a month after paying $9 for three
+// months, while the January and February renewals cost nothing.
+describe('the Billing home of a plan under a partner offer', () => {
+    const OFFER: SubscriptionState = { ...PAUSED, paused: false, periodEnd: '2027-01-19T18:28:15Z', partnerOffer: { name: 'JoinSecret', endsAt: '2027-03-19T18:28:15Z' } }
+
+    beforeEach(() => {
+        session.workspace = {}
+    })
+
+    it('says until when the offer covers the plan, then its price', () => {
+        const html = home(OFFER)
+        expect(html).toContain(`JoinSecret offer until ${day('2027-03-19T18:28:15Z')}, then $29 a month`)
+        expect(html).not.toContain(`renews ${day('2027-01-19T18:28:15Z')}`)
+    })
+
+    it('keeps the renewal of a plan without an offer, and the end of a plan set to end', () => {
+        expect(home({ ...OFFER, partnerOffer: null })).toContain(`$29 a month · renews ${day('2027-01-19T18:28:15Z')}`)
+        expect(home({ ...OFFER, cancelAtPeriodEnd: true })).toContain(`$29 a month · ends ${day('2027-01-19T18:28:15Z')}`)
     })
 })

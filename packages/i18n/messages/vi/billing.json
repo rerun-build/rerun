@@ -910,6 +910,7 @@
             "home": {
                 "title": "Thanh toán",
                 "renews": "{brand} Pro · gia hạn {date}",
+                "offer": "{brand} Pro · ưu đãi {offer} đến {date}",
                 "ends": "{brand} Pro · kết thúc {date}",
                 "declined": "{brand} Pro · thanh toán bị từ chối",
                 "trial": "Dùng thử miễn phí · {count, plural, other {còn # ngày}}"
@@ -1002,7 +1003,8 @@
                 "monthlyEnds": "{amount} một tháng · kết thúc {date}",
                 "yearlyRenews": "{amount} một năm · gia hạn {date}",
                 "yearlyEnds": "{amount} một năm · kết thúc {date}",
-                "trialLine": "Miễn phí đến {date}, sau đó {amount} một tháng"
+                "trialLine": "Miễn phí đến {date}, sau đó {amount} một tháng",
+                "offerLine": "Ưu đãi {offer} đến {date}, sau đó {amount} mỗi tháng"
             },
             "credits": {
                 "title": "Credit {brand}",

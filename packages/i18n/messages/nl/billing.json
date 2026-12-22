@@ -910,6 +910,7 @@
             "home": {
                 "title": "Facturatie",
                 "renews": "{brand} Pro · verlengt {date}",
+                "offer": "{brand} Pro · {offer}-aanbieding tot {date}",
                 "ends": "{brand} Pro · eindigt {date}",
                 "declined": "{brand} Pro · betaling geweigerd",
                 "trial": "Gratis proefperiode · {count, plural, one {nog # dag} other {nog # dagen}}"
@@ -1002,7 +1003,8 @@
                 "monthlyEnds": "{amount} per maand · eindigt {date}",
                 "yearlyRenews": "{amount} per jaar · verlengt {date}",
                 "yearlyEnds": "{amount} per jaar · eindigt {date}",
-                "trialLine": "Gratis tot {date}, daarna {amount} per maand"
+                "trialLine": "Gratis tot {date}, daarna {amount} per maand",
+                "offerLine": "{offer}-aanbieding tot {date}, daarna {amount} per maand"
             },
             "credits": {
                 "title": "{brand}-credits",

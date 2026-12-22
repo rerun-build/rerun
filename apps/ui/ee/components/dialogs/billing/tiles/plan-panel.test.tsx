@@ -33,6 +33,7 @@ const ACTIVE: SubscriptionState = {
     paused: false,
     cancelPhase: 'paid',
     retentionOffer: null,
+    partnerOffer: null,
     business: { name: null, country: null, taxId: null },
 }
 

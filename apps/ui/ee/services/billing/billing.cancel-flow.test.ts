@@ -34,6 +34,7 @@ describe('the cancel flow', () => {
             expect(state.phase).toBe('paid')
             expect(state.paidLeftCents).toBe(2610)
             expect(Date.parse(state.endsAt) - Date.parse(state.reminderAt ?? '')).toBe(7 * DAY_S * 1000)
+            expect(state.renewsAt).toBe(state.endsAt)
             expect(state.offer).toEqual({ kind: 'pause', startsAt: end.toISOString(), options: [{ months: 1, endsAt: monthsLater(1) }, { months: 2, endsAt: monthsLater(2) }] })
         })
 
@@ -230,6 +231,46 @@ describe('the cancel flow', () => {
             const end = (subscription.items.data[0] as unknown as { current_period_end: number }).current_period_end
             expect(Date.parse(at)).toBe((end - 7 * DAY_S) * 1000)
             expect(db.updates()).toEqual([{ renewal_reminder_at: at, renewal_reminder_user_id: 'user-1' }])
+        })
+
+        // RER-1482: the renewals a partner's offer covers cost nothing, the reminder warns of the first one billed.
+        it('aims at the end of a partner offer, while the access still ends with the period', async () => {
+            const db = useDb({ row: paidRow })
+            m.getServerSession.mockResolvedValue({ user: { id: 'user-1', workspace_id: WORKSPACE_ID } })
+            const offerEnds = nowS() + 85 * DAY_S
+            const offered = paying({
+                metadata: { kind: 'partner_offer', partner: 'joinsecret', plan: 'base', workspace_id: String(WORKSPACE_ID) },
+                discounts: [{ id: 'di_1', end: offerEnds, source: { coupon: { id: 'rerun_partner_joinsecret_3_months_2900' } } }],
+            })
+            vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(offered as never)
+
+            const state = await getCancelFlowState()
+            const at = await requestRenewalReminder()
+
+            const periodEnd = (offered.items.data[0] as unknown as { current_period_end: number }).current_period_end
+            expect(state.endsAt).toBe(new Date(periodEnd * 1000).toISOString())
+            expect(state.renewsAt).toBe(new Date(offerEnds * 1000).toISOString())
+            expect(Date.parse(at)).toBe((offerEnds - 7 * DAY_S) * 1000)
+            expect(state.reminderAt).toBe(at)
+            expect(db.updates()).toEqual([{ renewal_reminder_at: at, renewal_reminder_user_id: 'user-1' }])
+            expect(stripe.subscriptions.retrieve).toHaveBeenCalledWith('sub_1', { expand: ['discounts.source.coupon'] })
+        })
+
+        it('aims at the end of the year once an offer plan switched to yearly: what is left of the offer covers no renewal', async () => {
+            useDb({ row: paidRow })
+            m.getServerSession.mockResolvedValue({ user: { id: 'user-1', workspace_id: WORKSPACE_ID } })
+            const offered = paying({
+                metadata: { kind: 'partner_offer', partner: 'joinsecret', plan: 'base', workspace_id: String(WORKSPACE_ID) },
+                discounts: [{ id: 'di_1', end: nowS() + 85 * DAY_S, source: { coupon: { id: 'rerun_partner_joinsecret_3_months_2900' } } }],
+            }) as unknown as { items: { data: { price: Record<string, unknown>; current_period_end: number }[] } }
+            offered.items.data[0].price.recurring = { interval: 'year' }
+            vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(offered as never)
+
+            const state = await getCancelFlowState()
+            const at = await requestRenewalReminder()
+
+            expect(state.renewsAt).toBe(state.endsAt)
+            expect(Date.parse(at)).toBe((offered.items.data[0].current_period_end - 7 * DAY_S) * 1000)
         })
 
         it('refuses a renewal too close to remind about', async () => {

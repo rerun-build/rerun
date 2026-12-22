@@ -910,6 +910,7 @@
             "home": {
                 "title": "Оплата",
                 "renews": "{brand} Pro · поновлення {date}",
+                "offer": "{brand} Pro · пропозиція {offer} до {date}",
                 "ends": "{brand} Pro · завершується {date}",
                 "declined": "{brand} Pro · платіж відхилено",
                 "trial": "Пробний період · {count, plural, one {залишився # день} few {залишилося # дні} many {залишилося # днів} other {залишилося # дня}}"
@@ -1002,7 +1003,8 @@
                 "monthlyEnds": "{amount} на місяць · завершується {date}",
                 "yearlyRenews": "{amount} на рік · поновлення {date}",
                 "yearlyEnds": "{amount} на рік · завершується {date}",
-                "trialLine": "Безкоштовно до {date}, потім {amount} на місяць"
+                "trialLine": "Безкоштовно до {date}, потім {amount} на місяць",
+                "offerLine": "Пропозиція {offer} до {date}, потім {amount} на місяць"
             },
             "credits": {
                 "title": "Кредити {brand}",

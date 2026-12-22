@@ -910,6 +910,7 @@
             "home": {
                 "title": "결제",
                 "renews": "{brand} Pro · {date} 갱신",
+                "offer": "{brand} Pro · {date}까지 {offer} 혜택",
                 "ends": "{brand} Pro · {date} 종료",
                 "declined": "{brand} Pro · 결제 거절됨",
                 "trial": "무료 체험 · {count, plural, other {#일 남음}}"
@@ -1002,7 +1003,8 @@
                 "monthlyEnds": "월 {amount} · {date} 종료",
                 "yearlyRenews": "연 {amount} · {date} 갱신",
                 "yearlyEnds": "연 {amount} · {date} 종료",
-                "trialLine": "{date}까지 무료, 이후 월 {amount}"
+                "trialLine": "{date}까지 무료, 이후 월 {amount}",
+                "offerLine": "{date}까지 {offer} 혜택, 이후 월 {amount}"
             },
             "credits": {
                 "title": "{brand} 크레딧",

@@ -910,6 +910,7 @@
             "home": {
                 "title": "الفوترة",
                 "renews": "{brand} Pro · يتجدد في {date}",
+                "offer": "{brand} Pro · عرض {offer} حتى {date}",
                 "ends": "{brand} Pro · ينتهي في {date}",
                 "declined": "{brand} Pro · رُفضت الدفعة",
                 "trial": "تجربة مجانية · {count, plural, zero {لم يتبقَّ أي يوم} one {بقي يوم واحد} two {بقي يومان} few {بقيت # أيام} many {بقي # يومًا} other {بقي # يوم}}"
@@ -1002,7 +1003,8 @@
                 "monthlyEnds": "{amount} شهريًا · ينتهي في {date}",
                 "yearlyRenews": "{amount} سنويًا · يتجدد في {date}",
                 "yearlyEnds": "{amount} سنويًا · ينتهي في {date}",
-                "trialLine": "مجاني حتى {date}، ثم {amount} شهريًا"
+                "trialLine": "مجاني حتى {date}، ثم {amount} شهريًا",
+                "offerLine": "عرض {offer} حتى {date}، ثم {amount} شهريًا"
             },
             "credits": {
                 "title": "أرصدة {brand}",

@@ -66,6 +66,7 @@ const TRIAL: SubscriptionState = {
     paused: false,
     cancelPhase: 'trial',
     retentionOffer: null,
+    partnerOffer: null,
     business: { name: null, country: null, taxId: null },
 }
 

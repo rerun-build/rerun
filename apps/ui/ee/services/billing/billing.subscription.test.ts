@@ -56,6 +56,7 @@ describe('getSubscriptionState', () => {
             paused: false,
             cancelPhase: 'paid',
             retentionOffer: null,
+            partnerOffer: null,
             business: { name: null, country: null, taxId: null },
         })
     })
@@ -94,6 +95,40 @@ describe('getSubscriptionState', () => {
         const state = await getSubscriptionState()
         expect(state?.monthlyDiscountCents).toBe(0)
         expect(state?.addonDiscountCents).toEqual({ linkedin_slot: 900, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 })
+    })
+
+    describe('a partner offer (RER-1482)', () => {
+        const OFFER_ENDS = Math.floor(Date.now() / 1000) + 60 * 86_400
+        const offered = (fields: Record<string, unknown> = {}) =>
+            sub({
+                metadata: { kind: 'partner_offer', partner: 'joinsecret', plan: 'base', workspace_id: '7' },
+                discounts: [{ id: 'di_1', end: OFFER_ENDS, source: { coupon: { id: 'rerun_partner_joinsecret_3_months_2900', duration: 'repeating', currency: 'usd', amount_off: 2900 } } }],
+                ...fields,
+            })
+
+        it('reads until when its coupon covers the renewals, off the discount Stripe applies', async () => {
+            useDb({ row })
+            vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(offered() as never)
+            vi.mocked(stripe.invoices.createPreview).mockResolvedValue({ amount_due: 0, period_end: PERIOD_END } as never)
+
+            const state = await getSubscriptionState()
+            expect(state?.partnerOffer).toEqual({ name: 'JoinSecret', endsAt: iso(OFFER_ENDS) })
+            expect(state?.monthlyDiscountCents).toBe(0)
+        })
+
+        it('is gone once its discount has ended or the plan went yearly, and never read off another coupon or a plain plan', async () => {
+            useDb({ row })
+            vi.mocked(stripe.invoices.createPreview).mockResolvedValue({ amount_due: 2900, period_end: PERIOD_END } as never)
+            const ended = offered({ discounts: [{ id: 'di_1', end: Math.floor(Date.now() / 1000) - 60, source: { coupon: { id: 'rerun_partner_joinsecret_3_months_2900' } } }] })
+            const otherCoupon = offered({ discounts: [{ id: 'di_2', end: OFFER_ENDS, source: { coupon: { id: 'rerun_retention_pause' } } }] })
+
+            const switchedToYearly = offered({ items: [{ price: 'price_base_yearly', quantity: 1 }] })
+
+            for (const subscription of [ended, otherCoupon, switchedToYearly, sub()]) {
+                vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(subscription as never)
+                expect((await getSubscriptionState())?.partnerOffer).toBeNull()
+            }
+        })
     })
 
     it('reads the business name, the billing country and the tax ID off the customer', async () => {

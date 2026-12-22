@@ -910,6 +910,7 @@
             "home": {
                 "title": "Faturamento",
                 "renews": "{brand} Pro · renova em {date}",
+                "offer": "{brand} Pro · oferta {offer} até {date}",
                 "ends": "{brand} Pro · termina em {date}",
                 "declined": "{brand} Pro · pagamento recusado",
                 "trial": "Teste grátis · {count, plural, one {# dia restante} other {# dias restantes}}"
@@ -1002,7 +1003,8 @@
                 "monthlyEnds": "{amount} por mês · termina em {date}",
                 "yearlyRenews": "{amount} por ano · renova em {date}",
                 "yearlyEnds": "{amount} por ano · termina em {date}",
-                "trialLine": "Grátis até {date}, depois {amount} por mês"
+                "trialLine": "Grátis até {date}, depois {amount} por mês",
+                "offerLine": "Oferta {offer} até {date}, depois {amount} por mês"
             },
             "credits": {
                 "title": "Créditos {brand}",

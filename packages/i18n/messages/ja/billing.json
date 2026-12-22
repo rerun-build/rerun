@@ -910,6 +910,7 @@
             "home": {
                 "title": "請求",
                 "renews": "{brand} Pro · {date}に更新",
+                "offer": "{brand} Pro · {date}まで{offer}特典",
                 "ends": "{brand} Pro · {date}に終了",
                 "declined": "{brand} Pro · お支払いが拒否されました",
                 "trial": "無料トライアル · {count, plural, other {残り#日}}"
@@ -1002,7 +1003,8 @@
                 "monthlyEnds": "月額{amount} · {date}に終了",
                 "yearlyRenews": "年額{amount} · {date}に更新",
                 "yearlyEnds": "年額{amount} · {date}に終了",
-                "trialLine": "{date}まで無料、その後は月額{amount}"
+                "trialLine": "{date}まで無料、その後は月額{amount}",
+                "offerLine": "{date}まで{offer}特典、その後は月額{amount}"
             },
             "credits": {
                 "title": "{brand}クレジット",

@@ -910,6 +910,7 @@
             "home": {
                 "title": "Facturare",
                 "renews": "{brand} Pro · se reînnoiește pe {date}",
+                "offer": "{brand} Pro · oferta {offer} până pe {date}",
                 "ends": "{brand} Pro · se încheie pe {date}",
                 "declined": "{brand} Pro · plată refuzată",
                 "trial": "Probă gratuită · {count, plural, one {# zi rămasă} few {# zile rămase} other {# de zile rămase}}"
@@ -1002,7 +1003,8 @@
                 "monthlyEnds": "{amount} pe lună · se încheie pe {date}",
                 "yearlyRenews": "{amount} pe an · se reînnoiește pe {date}",
                 "yearlyEnds": "{amount} pe an · se încheie pe {date}",
-                "trialLine": "Gratuit până pe {date}, apoi {amount} pe lună"
+                "trialLine": "Gratuit până pe {date}, apoi {amount} pe lună",
+                "offerLine": "Oferta {offer} până pe {date}, apoi {amount} pe lună"
             },
             "credits": {
                 "title": "Credite {brand}",

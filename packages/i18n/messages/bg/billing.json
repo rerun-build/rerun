@@ -900,6 +900,7 @@
             "home": {
                 "title": "Фактуриране",
                 "renews": "{brand} Pro · подновява се на {date}",
+                "offer": "{brand} Pro · оферта {offer} до {date}",
                 "ends": "{brand} Pro · свършва на {date}",
                 "declined": "{brand} Pro · плащането е отказано",
                 "trial": "Безплатен период · {count, plural, one {остава # ден} other {остават # дена}}"
@@ -992,7 +993,8 @@
                 "monthlyEnds": "{amount} на месец · свършва на {date}",
                 "yearlyRenews": "{amount} на година · подновява се на {date}",
                 "yearlyEnds": "{amount} на година · свършва на {date}",
-                "trialLine": "Безплатно до {date}, после {amount} на месец"
+                "trialLine": "Безплатно до {date}, после {amount} на месец",
+                "offerLine": "Оферта {offer} до {date}, след това {amount} на месец"
             },
             "credits": {
                 "title": "Кредити {brand}",

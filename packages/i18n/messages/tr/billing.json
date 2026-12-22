@@ -910,6 +910,7 @@
             "home": {
                 "title": "Faturalandırma",
                 "renews": "{brand} Pro · {date} tarihinde yenilenir",
+                "offer": "{brand} Pro · {date} tarihine kadar {offer} teklifi",
                 "ends": "{brand} Pro · {date} tarihinde biter",
                 "declined": "{brand} Pro · ödeme reddedildi",
                 "trial": "Ücretsiz deneme · {count, plural, one {# gün kaldı} other {# gün kaldı}}"
@@ -1002,7 +1003,8 @@
                 "monthlyEnds": "Ayda {amount} · {date} tarihinde biter",
                 "yearlyRenews": "Yılda {amount} · {date} tarihinde yenilenir",
                 "yearlyEnds": "Yılda {amount} · {date} tarihinde biter",
-                "trialLine": "{date} tarihine kadar ücretsiz, ardından ayda {amount}"
+                "trialLine": "{date} tarihine kadar ücretsiz, ardından ayda {amount}",
+                "offerLine": "{date} tarihine kadar {offer} teklifi, ardından ayda {amount}"
             },
             "credits": {
                 "title": "{brand} kredisi",

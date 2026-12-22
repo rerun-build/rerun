@@ -910,6 +910,7 @@
             "home": {
                 "title": "帳單",
                 "renews": "{brand} Pro · {date} 續訂",
+                "offer": "{brand} Pro · {offer} 優惠至 {date}",
                 "ends": "{brand} Pro · {date} 結束",
                 "declined": "{brand} Pro · 付款遭拒",
                 "trial": "免費試用 · {count, plural, other {還剩 # 天}}"
@@ -1002,7 +1003,8 @@
                 "monthlyEnds": "每月 {amount} · {date} 結束",
                 "yearlyRenews": "每年 {amount} · {date} 續訂",
                 "yearlyEnds": "每年 {amount} · {date} 結束",
-                "trialLine": "{date} 前免費，之後每月 {amount}"
+                "trialLine": "{date} 前免費，之後每月 {amount}",
+                "offerLine": "{offer} 優惠至 {date}，之後每月 {amount}"
             },
             "credits": {
                 "title": "{brand} 點數",

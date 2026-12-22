@@ -910,6 +910,7 @@
             "home": {
                 "title": "Abrechnung",
                 "renews": "{brand} Pro · verlängert sich am {date}",
+                "offer": "{brand} Pro · {offer}-Angebot bis {date}",
                 "ends": "{brand} Pro · endet am {date}",
                 "declined": "{brand} Pro · Zahlung abgelehnt",
                 "trial": "Kostenlose Testphase · {count, plural, one {noch # Tag} other {noch # Tage}}"
@@ -1002,7 +1003,8 @@
                 "monthlyEnds": "{amount} pro Monat · endet am {date}",
                 "yearlyRenews": "{amount} pro Jahr · verlängert sich am {date}",
                 "yearlyEnds": "{amount} pro Jahr · endet am {date}",
-                "trialLine": "Kostenlos bis {date}, danach {amount} pro Monat"
+                "trialLine": "Kostenlos bis {date}, danach {amount} pro Monat",
+                "offerLine": "{offer}-Angebot bis {date}, danach {amount} pro Monat"
             },
             "credits": {
                 "title": "{brand}-Guthaben",

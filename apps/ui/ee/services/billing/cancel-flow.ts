@@ -12,7 +12,7 @@ import { getSessionWorkspace } from '@/supabase/session/getServerSession'
 import { AppError } from '@/lib/i18n/action-error'
 import type Stripe from 'stripe'
 import { releasePendingSwitch, withTrialExtension } from './plan-change'
-import { requireEditablePlanSubscription, subscriptionHasPaymentMethod } from './subscription'
+import { PARTNER_OFFER_KIND, partnerOfferOf, requireEditablePlanSubscription, subscriptionHasPaymentMethod } from './subscription'
 import { DAY_MS } from '@rerun/contracts'
 
 export type CancelFlowOffer =
@@ -30,6 +30,9 @@ export type CancelFlowState = {
     phase: CancelPhase
     // The renewal for a paying customer, the first charge for a trial: when access ends if they go.
     endsAt: string
+    // The first renewal the card pays, which the reminder warns of: `endsAt`, or later while a partner's
+    // offer covers the renewals.
+    renewsAt: string
     // How long the paused workspace is kept once access ends: a trial is paused two hours after its
     // notice, a paid plan on the spot, and the archive lives on for its retention after that.
     keptUntil: string
@@ -59,6 +62,14 @@ async function requireCancellableSubscription(): Promise<CancellableSubscription
 function planPeriodCents(subscription: Stripe.Subscription): number {
     const { quantities } = quantitiesFromItems(subscription.items.data)
     return planPriceCents(quantities, intervalOfItems(subscription.items.data), machineOfItems(subscription.items.data).size) - legacyBaseDiscountCents(subscription.items.data)
+}
+
+// The renewal a reminder warns of: the first one the card pays, after the months a partner's offer
+// covers. Access still ends at `endsAt` if the plan is cancelled.
+async function firstChargeAt({ subscription, phase, endsAt }: CancellableSubscription): Promise<Date> {
+    if (phase !== 'paid' || subscription.metadata?.kind !== PARTNER_OFFER_KIND) return endsAt
+    const offer = partnerOfferOf(await stripe.subscriptions.retrieve(subscription.id, { expand: ['discounts.source.coupon'] }))
+    return offer ? new Date(offer.endsAt) : endsAt
 }
 
 // A pause is counted in months of a monthly plan: a yearly plan gets none, nor does one already paused.
@@ -100,6 +111,7 @@ export async function getCancelFlowState(): Promise<CancelFlowState> {
     if (subscription.cancel_at_period_end) throw new AppError('alreadyCancelling')
 
     const now = new Date()
+    const renewsAt = await firstChargeAt(cancellable)
     const monthlyCents = planPeriodCents(subscription)
     const periodStart = periodStartOf(subscription)
     // Cancelled during its pause, a workspace is already archived: its data is kept until that archive
@@ -111,8 +123,9 @@ export async function getCancelFlowState(): Promise<CancelFlowState> {
         now: now.toISOString(),
         phase,
         endsAt: endsAt.toISOString(),
+        renewsAt: renewsAt.toISOString(),
         keptUntil: (archiveExpiry ?? new Date(endsAt.getTime() + (phase === 'trial' ? BOX_DELETION_GRACE_MS : 0) + ARCHIVE_RETENTION_DAYS * DAY_MS)).toISOString(),
-        reminderAt: reminderDate(phase, endsAt, now)?.toISOString() ?? null,
+        reminderAt: reminderDate(phase, renewsAt, now)?.toISOString() ?? null,
         paidLeftCents: phase === 'paid' && periodStart && !paused ? paidLeftCents(monthlyCents, periodStart, endsAt, now) : 0,
         offer: offerOf(cancellable),
         paused,
@@ -240,10 +253,11 @@ export async function resumePausedSubscription(now = new Date()): Promise<void> 
 // The paying customer's "remind me before I'm charged". A trial needs nothing stored: the email the
 // day before its first charge goes out to every trial already.
 export async function requestRenewalReminder(): Promise<string> {
-    const { workspaceId, phase, endsAt } = await requireCancellableSubscription()
+    const cancellable = await requireCancellableSubscription()
+    const { workspaceId, phase } = cancellable
     if (phase !== 'paid') throw new AppError('onlyPaidPlanRenews')
 
-    const at = reminderDate(phase, endsAt, new Date())
+    const at = reminderDate(phase, await firstChargeAt(cancellable), new Date())
     if (!at) throw new AppError('renewsTooSoon')
 
     const { user } = await getSessionWorkspace()

@@ -107,6 +107,7 @@ export function CancelFlow({ state, activity, activityLoading, agentCount, credi
 
     const trial = state.phase === 'trial'
     const endsOn = dayMonth(state.endsAt, locale)
+    const renewsOn = dayMonth(state.renewsAt, locale)
     const keptUntil = dayMonth(state.keptUntil, locale)
     const reminderOn = state.reminderAt ? dayMonth(state.reminderAt, locale) : null
     const offer = state.offer
@@ -227,13 +228,13 @@ export function CancelFlow({ state, activity, activityLoading, agentCount, credi
     const milestones = useMemo((): CancelMilestone[] => {
         if (!state.reminderAt) return []
         const now = Date.parse(state.now)
-        const end = Date.parse(state.endsAt)
+        const end = Date.parse(state.renewsAt)
         return [
             { at: 0, label: t('cancel.milestones.youStay'), date: new Date(now) },
             { at: (Date.parse(state.reminderAt) - now) / (end - now), label: trial ? t('cancel.milestones.email') : t('cancel.milestones.reminder'), date: new Date(state.reminderAt), highlighted: true },
             { at: 1, label: trial ? t('cancel.milestones.firstCharge') : t('cancel.milestones.renewal'), date: new Date(end) },
         ]
-    }, [state.now, state.reminderAt, state.endsAt, trial, t])
+    }, [state.now, state.reminderAt, state.renewsAt, trial, t])
 
     const boardAgents = useMemo((): BoardAgent[] => (activity?.agents ?? []).map(({ key, name, connectorSlugs }) => ({ key, name, connectorSlugs })), [activity])
 
@@ -403,7 +404,7 @@ export function CancelFlow({ state, activity, activityLoading, agentCount, credi
                             </Button>
                         </div>
                     )}
-                    {step === 'done' && <DoneBody trial={trial} paused={state.paused} outcome={outcome} endsOn={endsOn} keptUntil={keptUntil} reminderOn={reminderOn} claimedDescription={offerCopy?.claimedDescription ?? null} claimedTitle={offerCopy?.claimedTitle ?? null} />}
+                    {step === 'done' && <DoneBody trial={trial} paused={state.paused} outcome={outcome} endsOn={endsOn} renewsOn={renewsOn} keptUntil={keptUntil} reminderOn={reminderOn} claimedDescription={offerCopy?.claimedDescription ?? null} claimedTitle={offerCopy?.claimedTitle ?? null} />}
                 </StepTransition>
             </div>
 
@@ -476,6 +477,7 @@ function DoneBody({
     paused,
     outcome,
     endsOn,
+    renewsOn,
     keptUntil,
     reminderOn,
     claimedTitle,
@@ -485,6 +487,7 @@ function DoneBody({
     paused: boolean
     outcome: CancelOutcome
     endsOn: string
+    renewsOn: string
     keptUntil: string
     reminderOn: string | null
     claimedTitle: string | null
@@ -492,7 +495,7 @@ function DoneBody({
 }) {
     const t = useTranslations('billing')
     if (outcome === 'reminded') {
-        return <CancelNote icon={BellIcon} title={t('cancel.done.emailTitle', { date: reminderOn ?? '' })} description={trial ? t('cancel.done.emailTrialDescription') : t('cancel.done.emailPaidDescription', { date: endsOn })} />
+        return <CancelNote icon={BellIcon} title={t('cancel.done.emailTitle', { date: reminderOn ?? '' })} description={trial ? t('cancel.done.emailTrialDescription') : t('cancel.done.emailPaidDescription', { date: renewsOn })} />
     }
 
     if (outcome === 'claimed' && claimedTitle && claimedDescription) return <CancelNote leading={<GlassStatus size="lg" />} title={claimedTitle} description={claimedDescription} />

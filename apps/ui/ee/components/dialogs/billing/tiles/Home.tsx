@@ -234,9 +234,13 @@ function PlanCard({ state, data, go }: Pick<PanelProps, 'state' | 'data' | 'go'>
             : badge.kind === 'monthlyFrom'
               ? t('badge.monthlyFrom', { date: state.pendingSwitch ? billingDate(state.pendingSwitch.at, locale) : date })
               : t(`badge.${badge.kind}`)
+    // The renewals an offer covers cost nothing: the date that matters is the first one billed in full.
+    const offer = !trial && !pause && !state.cancelAtPeriodEnd ? state.partnerOffer : null
     const line = trial
         ? t('trialLine', { date: data.trialEndsAt ? billingDate(data.trialEndsAt, locale) : date, amount })
-        : t(state.interval === 'yearly' ? (state.cancelAtPeriodEnd ? 'yearlyEnds' : 'yearlyRenews') : state.cancelAtPeriodEnd ? 'monthlyEnds' : 'monthlyRenews', { amount, date })
+        : offer
+          ? t('offerLine', { offer: offer.name, date: billingDate(offer.endsAt, locale), amount })
+          : t(state.interval === 'yearly' ? (state.cancelAtPeriodEnd ? 'yearlyEnds' : 'yearlyRenews') : state.cancelAtPeriodEnd ? 'monthlyEnds' : 'monthlyRenews', { amount, date })
 
     return (
         <div className={cn('flex flex-wrap items-center gap-3 p-4', TILE_FRAME)}>

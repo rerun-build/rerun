@@ -910,6 +910,7 @@
             "home": {
                 "title": "חיוב",
                 "renews": "{brand} Pro · מתחדש ב-{date}",
+                "offer": "{brand} Pro · מבצע {offer} עד {date}",
                 "ends": "{brand} Pro · מסתיים ב-{date}",
                 "declined": "{brand} Pro · התשלום נדחה",
                 "trial": "תקופת ניסיון חינם · {count, plural, one {נותר יום אחד} two {נותרו יומיים} other {נותרו # ימים}}"
@@ -1002,7 +1003,8 @@
                 "monthlyEnds": "{amount} לחודש · מסתיים ב-{date}",
                 "yearlyRenews": "{amount} לשנה · מתחדש ב-{date}",
                 "yearlyEnds": "{amount} לשנה · מסתיים ב-{date}",
-                "trialLine": "חינם עד {date}, ואז {amount} לחודש"
+                "trialLine": "חינם עד {date}, ואז {amount} לחודש",
+                "offerLine": "מבצע {offer} עד {date}, ואז {amount} לחודש"
             },
             "credits": {
                 "title": "קרדיטים של {brand}",

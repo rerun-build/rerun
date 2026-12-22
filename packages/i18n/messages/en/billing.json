@@ -1024,6 +1024,7 @@
             "home": {
                 "title": "Billing",
                 "renews": "{brand} Pro · renews {date}",
+                "offer": "{brand} Pro · {offer} offer until {date}",
                 "ends": "{brand} Pro · ends {date}",
                 "declined": "{brand} Pro · payment declined",
                 "trial": "Free trial · {count, plural, one {# day left} other {# days left}}"
@@ -1116,7 +1117,8 @@
                 "monthlyEnds": "{amount} a month · ends {date}",
                 "yearlyRenews": "{amount} a year · renews {date}",
                 "yearlyEnds": "{amount} a year · ends {date}",
-                "trialLine": "Free until {date}, then {amount} a month"
+                "trialLine": "Free until {date}, then {amount} a month",
+                "offerLine": "{offer} offer until {date}, then {amount} a month"
             },
             "credits": {
                 "title": "{brand} credits",
