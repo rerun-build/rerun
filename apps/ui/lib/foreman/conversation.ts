@@ -15,7 +15,8 @@ import { seedSessionTitle } from '@/lib/chat/session-title'
 import { transformEngineMessages } from '@/lib/chat/engine-history'
 import { sweepZombieSessions } from '@/lib/board/live-sessions'
 import { openSkillProposal, pendingRequestPeek } from '@/lib/chat/pending-request-peek'
-import { cancelRun, getSessionMessagePage, getSessionMessages, listRuns, listSkillProposals } from '@/lib/engine/client'
+import { getSessionMessagePage, getSessionMessages, listRuns, listSkillProposals } from '@/lib/engine/client'
+import { cancelRuns } from '@/lib/engine/cancel-runs'
 import { EMPTY_MESSAGE_PAGE } from '@/lib/engine/message-page'
 import type { TranscriptPage, TranscriptTail } from '@/lib/chat/session-snapshot'
 import { readTranscriptTail, transcriptPageOf } from '@/lib/chat/transcript-page'
@@ -248,13 +249,14 @@ export async function readForemanEngineMessages(ctx: WorkspaceContext, sessionId
 
 // Stop covers the whole conversation, not just the run this tab happens to be streaming: after a
 // reload the column no longer holds the id of the run it is looking at.
-export async function cancelForemanSessionRuns(ctx: WorkspaceContext, sessionId: string): Promise<void> {
+// Answers the runs the engine did not confirm stopped.
+export async function cancelForemanSessionRuns(ctx: WorkspaceContext, sessionId: string): Promise<string[]> {
     const session = await engineSessionOf(ctx, sessionId)
-    if (!session?.engineSessionId) return
+    if (!session?.engineSessionId) return []
     const { engineSessionId } = session
     const conn = await getWorkspaceConnection(ctx.workspace.id)
     const runs = await listRuns(conn, FOREMAN_AGENT_ID, { sessionId: engineSessionId, status: 'running', limit: 200 })
-    await Promise.all(runs.filter(run => run.sessionId === engineSessionId && run.status === 'running').map(run => cancelRun(conn, FOREMAN_AGENT_ID, run.id).catch(err => reportBestEffortFailure(err, 'run not cancelled', { run: run.id }))))
+    return cancelRuns(conn, FOREMAN_AGENT_ID, runs.filter(run => run.sessionId === engineSessionId && run.status === 'running').map(run => run.id))
 }
 
 // The engine session a conversation of the caller continues: null for a conversation that is not

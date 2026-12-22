@@ -14,14 +14,15 @@ import { translatorFor } from '@/lib/i18n/server-translator'
 import { ATTENTION_NOTIFICATION_COLUMNS, attentionDetailsOf, attentionNotificationsFilter } from '@/lib/notifications/attention-details'
 import { inboxShowsFinishedRuns } from '@/lib/notifications/routing'
 import { sanitizeIlike } from '@/lib/search/ilike'
-import { cancelRun, deleteSession as deleteEngineSession, deleteSessionMessage, EngineRequestError, getSession, getSessionMessagePage, getSessionMessages, listRuns, listSessions, listSkillProposals, setSessionArchived as setEngineSessionArchived, supportsMessageEdit, supportsSessionArchive } from '@/lib/engine/client'
+import { deleteSession as deleteEngineSession, deleteSessionMessage, EngineRequestError, getSession, getSessionMessagePage, getSessionMessages, listRuns, listSessions, listSkillProposals, setSessionArchived as setEngineSessionArchived, supportsMessageEdit, supportsSessionArchive } from '@/lib/engine/client'
 import { ApiError } from '@/lib/api-error'
 import { refusal } from '@/lib/i18n/action-error'
+import { cancelRuns } from '@/lib/engine/cancel-runs'
 import type { EngineConnection, SessionSource } from '@/lib/engine/types'
 import { EMPTY_MESSAGE_PAGE, type MessagePageQuery } from '@/lib/engine/message-page'
 import { historyEntryById, listAgentSessions, NOT_ARCHIVED } from '@/app/api/_services/session-history.service'
 import { formatDate } from '@rerun/i18n/format'
-import { agentKindPolicy, ATTENTION_STATUSES, FOREMAN_AGENT_ID, engineMessageIdOf, MESSAGE_PAGE_TURNS, NEEDS_YOU_STATUSES, needsHuman, needsYou, type AgentConversationsOverview, type Conversation, type ConversationHit, type ConversationListPage, type SessionStatus, type ToHandleList, type UsageSeed, reportBestEffortFailure } from '@rerun/contracts'
+import { agentKindPolicy, ATTENTION_STATUSES, FOREMAN_AGENT_ID, engineMessageIdOf, MESSAGE_PAGE_TURNS, NEEDS_YOU_STATUSES, needsHuman, needsYou, type AgentConversationsOverview, type Conversation, type ConversationHit, type ConversationListPage, type SessionStatus, type ToHandleList, type UsageSeed } from '@rerun/contracts'
 import type { Database, Json } from '@/app/api/database.types'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createClient } from '@/supabase/server'
@@ -577,12 +578,13 @@ async function settleAfterDelete(sessionId: string, conn: EngineConnection, engi
 // Stop covers the whole conversation, not just the run this client happens to be streaming. A run
 // nobody holds the id of anymore — a tab closed mid-stream, a duplicate send that raced — would
 // otherwise keep going and write its answer minutes later, on top of what the agent already said.
-export async function cancelSessionRuns(sessionId: string, actor?: Actor): Promise<void> {
+// Answers the runs the engine did not confirm stopped: a caller that tells a person it stopped refuses.
+export async function cancelSessionRuns(sessionId: string, actor?: Actor): Promise<string[]> {
     const ctx = await getSessionEngineContext(sessionId, actor)
-    if (!ctx || !ctx.engineSessionId) return
+    if (!ctx || !ctx.engineSessionId) return []
     const runs = await listRuns(ctx.conn, ctx.engineAgentId, { sessionId: ctx.engineSessionId, status: 'running', limit: 200 })
     const running = runs.filter(r => r.sessionId === ctx.engineSessionId && r.status === 'running')
-    await Promise.all(running.map(r => cancelRun(ctx.conn, ctx.engineAgentId, r.id).catch(err => reportBestEffortFailure(err, 'run not cancelled', { run: r.id }))))
+    return cancelRuns(ctx.conn, ctx.engineAgentId, running.map(r => r.id))
 }
 
 // `onlyWhileWorking` is the reconnection's safety net: the engine's notification already settles a run's

@@ -7,6 +7,7 @@ import { assertSessionInWorkspace } from '@/app/api/_auth/access'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { clearSessionAlert, findIdleSessions, findSessionActiveRun, runHeldSessionMessage } from '@/app/api/_services/chat.service'
 import { ApiError } from '@/lib/api-error'
+import { cancelRunAction } from '@/app/api/_actions/agent.actions'
 import { failure, failureOf, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-error'
 import { historyCursorSchema, historyOptionsSchema, sessionHistoryFilterSchema, type HistoryOptions, type SessionHistoryFilter } from '@/lib/chat/history-filter'
 import type { PendingRequestPeek } from '@/lib/chat/pending-request-peek'
@@ -162,10 +163,16 @@ export async function fetchSessionActiveRun(sessionId: string): Promise<string |
     return findSessionActiveRun(sessionId)
 }
 
-export async function cancelSessionRunsAction(sessionId: string): Promise<boolean> {
-    return cancelSessionRuns(sessionId)
-        .then(() => true)
-        .catch(() => false)
+// False when a run of the conversation was not confirmed stopped: it may still be running. The run the
+// tab holds rides in the same call, because a browser runs its server actions one after the other.
+export async function cancelSessionRunsAction(sessionId: string, run?: { agentId: string; runId: string }): Promise<boolean> {
+    const [sessionStopped, runStopped] = await Promise.all([
+        cancelSessionRuns(sessionId)
+            .then(leftGoing => leftGoing.length === 0)
+            .catch(() => false),
+        run ? cancelRunAction(run.agentId, run.runId) : true,
+    ])
+    return sessionStopped && runStopped
 }
 
 export async function deleteConversationMessageAction(sessionId: string, messageId: string): Promise<{ ok: true; deletedIds: string[] } | ActionFailure> {

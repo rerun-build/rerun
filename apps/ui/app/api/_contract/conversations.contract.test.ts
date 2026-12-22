@@ -422,6 +422,15 @@ describe('a conversation in the mobile app', () => {
             expect(state.db?.writes('sessions')).toEqual([{ method: 'update', payload: { status: 'idle' }, filters: [{ table: 'sessions', method: 'eq', args: ['id', BAKERIES] }] }])
         })
 
+        it('answers 502 and leaves the conversation working when the engine did not confirm the run stopped', async () => {
+            engine.cancelRun.mockRejectedValue(new Error('The operation was aborted due to timeout'))
+            const { POST } = await import('@/app/api/v1/conversations/[id]/stop/route')
+            const res = await callRoute(POST, mobileApi.stopConversation, { params: { id: BAKERIES } })
+            expect(res.status).toBe(502)
+            expect(await expectContract(mobileApi.stopConversation, res, 502)).toMatchObject({ code: 'boxDidNotAnswer' })
+            expect(state.db?.writes('sessions')).toEqual([])
+        })
+
         it('approves from a push the card it names, and refuses it once it no longer waits', async () => {
             engine.getSessionMessages.mockResolvedValue([
                 { id: 'msg-g1', sessionId: 'eng-grace', role: 'assistant', contentJson: JSON.stringify([{ type: 'text', text: 'Ready to send.' }, { type: 'tool-call', toolCallId: 'call-grace', toolName: 'request_approval', input: { approvals: [{ action: 'Send the Q4 deck to the board' }] } }]), toolCallsJson: null, authorId: null, createdAt: '2026-11-19T06:00:00.000Z' },

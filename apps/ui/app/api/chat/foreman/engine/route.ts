@@ -190,15 +190,17 @@ export async function DELETE(req: Request): Promise<Response> {
         // The session goes first: cancelling a run frees the conversation on the engine, and a message
         // waiting behind it starts its own run at once. Listed after that, the new run would be swept
         // away too. The run this tab streamed is then stopped by name, which also works on an engine
-        // that cannot list the foreman's runs yet.
-        if (sessionId) await cancelForemanSessionRuns(ctx, sessionId).catch(err => (runId ? undefined : Promise.reject(err)))
-        if (runId) {
+        // that cannot list the foreman's runs yet. A run listed but not confirmed stopped may still be
+        // running: the column says so and follows it again.
+        const leftGoing = sessionId ? await cancelForemanSessionRuns(ctx, sessionId).catch(err => (runId ? [] : Promise.reject(err))) : []
+        if (runId && !leftGoing.includes(runId)) {
             const conn = await getWorkspaceConnection(ctx.workspace.id)
             // A run is stopped by the member whose conversation it runs in, never by another.
             const run = await getRun(conn, FOREMAN_AGENT_ID, runId)
             assertRunInReach(await runSessionsInReach(FOREMAN_AGENT_ID, [run.sessionId], actorFromContext(ctx)), run)
             await cancelRun(conn, FOREMAN_AGENT_ID, runId)
         }
+        if (leftGoing.length > 0) return Response.json({ error: 'The run did not stop', leftGoing }, { status: 502 })
     } catch (err) {
         return Response.json({ error: err instanceof Error ? err.message : 'Failed to stop the run' }, { status: 502 })
     }

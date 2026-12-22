@@ -56,8 +56,12 @@ export async function getRunTools(conn: EngineConnection, agentId: string, runId
     return request(conn, `${runPath(agentId, runId)}/tools`, { method: 'GET' }, d => engineToolCallsListSchema.parse(d).tools)
 }
 
+// The engine answers a cancel once the stopped turn is in the transcript (the partial answer, its tool
+// calls, the files it wrote filed in the Brain): a busy or cold machine takes longer than a usual call.
+const CANCEL_TIMEOUT_MS = 30_000
+
 export async function cancelRun(conn: EngineConnection, agentId: string, runId: string): Promise<void> {
-    await request(conn, `${runPath(agentId, runId)}/cancel`, { method: 'POST' }, () => null)
+    await request(conn, `${runPath(agentId, runId)}/cancel`, { method: 'POST', signal: AbortSignal.timeout(CANCEL_TIMEOUT_MS) }, () => null)
 }
 
 export async function cancelSubRun(conn: EngineConnection, agentId: string, runId: string, taskId: string): Promise<void> {

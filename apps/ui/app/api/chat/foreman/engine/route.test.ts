@@ -205,7 +205,10 @@ describe('/api/chat/foreman/engine', () => {
     it('sweeps the session before stopping the run by name, so a message waiting behind it survives', async () => {
         const order: string[] = []
         vi.mocked(getWorkspaceConnection).mockResolvedValue({ baseUrl: 'https://engine.test', apiKey: null } as never)
-        vi.mocked(cancelForemanSessionRuns).mockImplementation(async () => void order.push('session'))
+        vi.mocked(cancelForemanSessionRuns).mockImplementation(async () => {
+            order.push('session')
+            return []
+        })
         vi.mocked(cancelRun).mockImplementation(async () => void order.push('run'))
 
         const response = await DELETE(new Request(`${URL}?runId=run-a&sessionId=session`, { method: 'DELETE' }))
@@ -329,6 +332,26 @@ describe('/api/chat/foreman/engine', () => {
 
         expect(response.status).toBe(502)
         expect(cancelRun).not.toHaveBeenCalled()
+    })
+
+    it('answers 502 with the runs left going when one was not confirmed stopped, even with no run id named', async () => {
+        vi.mocked(cancelForemanSessionRuns).mockResolvedValue(['run-a'])
+
+        const response = await DELETE(new Request(`${URL}?sessionId=session`, { method: 'DELETE' }))
+
+        expect(response.status).toBe(502)
+        expect(await response.json()).toMatchObject({ leftGoing: ['run-a'] })
+    })
+
+    it('still stops the run it names when another run of the conversation did not stop, and answers 502', async () => {
+        vi.mocked(getWorkspaceConnection).mockResolvedValue({ baseUrl: 'https://engine.test', apiKey: null } as never)
+        vi.mocked(cancelForemanSessionRuns).mockResolvedValue(['run-b'])
+        vi.mocked(cancelRun).mockResolvedValue()
+
+        const response = await DELETE(new Request(`${URL}?runId=run-a&sessionId=session`, { method: 'DELETE' }))
+
+        expect(response.status).toBe(502)
+        expect(cancelRun).toHaveBeenCalledWith(expect.anything(), expect.any(String), 'run-a')
     })
 
     it('answers as for no such coworker in a white label workspace, which has no Chief of Staff', async () => {

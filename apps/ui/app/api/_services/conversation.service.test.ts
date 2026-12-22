@@ -301,12 +301,12 @@ describe('cancelSessionRuns', () => {
         ] as never)
         vi.mocked(cancelRun).mockResolvedValue(undefined as never)
 
-        await cancelSessionRuns('session-1')
+        await expect(cancelSessionRuns('session-1')).resolves.toEqual([])
 
         expect(vi.mocked(cancelRun).mock.calls.map(call => call[2])).toEqual(['r1', 'r4'])
     })
 
-    it('keeps going when one cancellation fails', async () => {
+    it('keeps going when one cancellation fails, and answers the run left going', async () => {
         vi.mocked(getSessionEngineContext).mockResolvedValue({ conn, engineAgentId: 'engine-agent', engineSessionId: 'es-1' } as never)
         vi.mocked(listRuns).mockResolvedValue([
             { id: 'r1', sessionId: 'es-1', status: 'running' },
@@ -314,7 +314,7 @@ describe('cancelSessionRuns', () => {
         ] as never)
         vi.mocked(cancelRun).mockRejectedValueOnce(new Error('box down')).mockResolvedValueOnce(undefined as never)
 
-        await expect(cancelSessionRuns('session-1')).resolves.toBeUndefined()
+        await expect(cancelSessionRuns('session-1')).resolves.toEqual(['r1'])
         expect(cancelRun).toHaveBeenCalledTimes(2)
     })
 
