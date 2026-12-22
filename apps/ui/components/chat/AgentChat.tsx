@@ -18,6 +18,7 @@ import { useCoworkerHistory } from '@/components/chat/agent-chat/useCoworkerHist
 import { useCoworkerQueue } from '@/components/chat/agent-chat/useCoworkerQueue'
 import { useReplayedRunError } from '@/components/chat/agent-chat/useReplayedRunError'
 import { useResumeAfterUpgrade } from '@/components/chat/agent-chat/useResumeAfterUpgrade'
+import { useSentSinceIdle } from '@/components/chat/agent-chat/useSentSinceIdle'
 import { ChatActivityLoader } from '@/components/chat/ChatActivityLoader'
 import { ChatComposer, type ChatComposerHandle } from '@/components/chat/ChatComposer'
 import { useMachineComposerGate } from '@/components/machine/useMachineComposerGate'
@@ -229,14 +230,17 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     // A request the turn stopped on (ask_user, request_approval…) ends the turn; the answer comes
     // back as a plain message of the user. Closing a block ends the conversation without answering
     // it. A live call never reads `idle` (it goes `working` then `awaiting_*`), so an idle session is
-    // one whose block was closed, and it stays closed across a reload.
+    // one whose block was closed, and it stays closed across a reload. Except an idle read before a
+    // turn this tab sent: it cannot have closed that turn's card (RER-1598, see useSentSinceIdle).
     const [dismissedHitlCallId, setDismissedHitlCallId] = useState<string | null>(null)
+
+    const sentSinceIdle = useSentSinceIdle(sessionIdle, status)
 
     const pendingHitl = useMemo(() => {
         if (status === 'streaming' || status === 'submitted') return null
-        if (sessionIdle) return null
+        if (sessionIdle && !sentSinceIdle) return null
         return findPendingHitl(messages, dismissedHitlCallId)
-    }, [messages, status, sessionIdle, dismissedHitlCallId])
+    }, [messages, status, sessionIdle, sentSinceIdle, dismissedHitlCallId])
 
     // A tab kept mounted keeps the place it was read at, which may be far up the thread: being
     // sent here re-arms the follow. Once per arrival, so coming back to it by its tab later does not.

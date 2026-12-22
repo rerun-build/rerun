@@ -380,6 +380,32 @@ describe('AgentChat', () => {
         expect(fakeChat.sendMessage).toHaveBeenCalledWith({ text: 'Small', metadata: { authorId: 'user-1' } }, { body: { answering: 'call-ask' } })
     })
 
+    // RER-1598: a Send now left the session idle on the board, and Realtime never told it the next turn stopped on a card.
+    it('shows the card of a turn this tab sent after the conversation read as idle', async () => {
+        await mount({ sessionIdle: true })
+
+        await act(async () => fakeChat.update({ status: 'submitted' }))
+        await act(async () => fakeChat.update({ status: 'ready', messages: ASKED }))
+        await settle()
+
+        expect(find('[data-hitl="question"]')).not.toBeNull()
+        expect(find('[data-composer]')).toBeNull()
+    })
+
+    it('keeps a card closed while the conversation reads as idle: on opening, and once it closes elsewhere after a turn of this tab', async () => {
+        history.fetchSessionSnapshot.mockResolvedValue({ ...EMPTY_SNAPSHOT, messages: ASKED })
+        const chat = await mount({ sessionIdle: true })
+        expect(find('[data-hitl="question"]')).toBeNull()
+
+        await act(async () => fakeChat.update({ status: 'submitted' }))
+        await act(async () => fakeChat.update({ status: 'ready' }))
+        await chat.rerender({ sessionIdle: false })
+        expect(find('[data-hitl="question"]')).not.toBeNull()
+
+        await chat.rerender({ sessionIdle: true })
+        expect(find('[data-hitl="question"]')).toBeNull()
+    })
+
     it('answers a spend card naming the card it answers', async () => {
         history.fetchSessionSnapshot.mockResolvedValue({ ...EMPTY_SNAPSHOT, messages: SPEND_ASKED })
         await mount()
