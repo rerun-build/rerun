@@ -14,7 +14,7 @@ import { serveAgyBridge, type AgyBridge } from '../tools/agy-bridge.js'
 import { AcpRequestError, type AcpMcpServer, type AcpPermissionOutcome, type AcpPermissionRequest, type AcpPromptResult, type AcpSession, type AcpSessionMeta } from './acp/client.js'
 import { agyHost, agyRunHost, type AgyAgent, type AgyHost } from './acp/host.js'
 import { gatheredAnswer, jsonAnswerBlock, TurnTranslator } from './acp/turn.js'
-import { acpMcpServers, acpRelayNames } from './acp/mcp-servers.js'
+import { acpMcpServers, acpRelayNames, acpServerAliasNote } from './acp/mcp-servers.js'
 import { acpFinishReason, acpPromptBlocks, acpUsage, promptSystem, type CallOptions, type Prompt, type StreamPart } from './acp/stream.js'
 import { agyFailureOf, agyToolCall, isAgyFileRead, isClientMcpCall, opensLikeAFailure, type AgyFailure } from './antigravity-stream.js'
 import type { ScreenshotLookup } from './cli-mcp-config.js'
@@ -166,7 +166,7 @@ export function antigravityLanguageModel(options: AntigravityModelOptions): Anti
         const agyNames = acpRelayNames(options.mcpServers ?? [])
         const mcpServers = await servers(agyNames)
         const host = mcpServers.length > 0 ? agyRunHost(connection.id, agent) : agyHost(connection.id, agent)
-        const system = options.system ?? (promptSystem(callOptions.prompt as Prompt) || undefined)
+        const system = [options.system ?? promptSystem(callOptions.prompt as Prompt), acpServerAliasNote(agyNames)].filter(Boolean).join('\n\n') || undefined
         const { session, resumed } = await openSession(host, callOptions, system, mcpServers).catch((error: unknown) => {
             host.release()
             throw error

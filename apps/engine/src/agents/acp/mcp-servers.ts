@@ -40,6 +40,14 @@ export function acpServerNames(servers: readonly { name: string; tools?: readonl
     return names
 }
 
+// The instructions name every server by its own name: a call_mcp_tool that sends it to a server agy
+// knows by its short name is refused, "tool … is not enabled for server …" (RER-1593).
+export function acpServerAliasNote(names: ReadonlyMap<string, string>): string {
+    if (names.size === 0) return ''
+    const aliases = [...names].map(([own, short]) => `${own} is ${short}`).join(', ')
+    return `Some of your MCP servers go by a shorter name in your tool list and in call_mcp_tool: ${aliases}. Pass that short name as the server of call_mcp_tool, even where these instructions name the server by its own name.`
+}
+
 const headersOf = (headers: Record<string, string> | undefined) => Object.entries(headers ?? {}).map(([name, value]) => ({ name, value }))
 
 // The coworker's servers as an ACP CLI takes them (Antigravity's rules, which Kimi shares): over HTTP

@@ -24,6 +24,7 @@ const { writeEnvFile } = await import('../lib/env-file.js')
 const { antigravityLanguageModel } = await import('./antigravity.js')
 const { stopAllAcpHosts } = await import('./acp/cli-host.js')
 const { serveRelaysOverHttp } = await import('../tools/mcp-relay.js')
+const { bridgedToolsSection } = await import('./prompt/sections/bridged-tools.js')
 
 const HOME = process.env.AGY_LIVE_HOME ?? ''
 const TOKEN = resolve(HOME, '.gemini', 'antigravity-cli', 'antigravity-oauth-token')
@@ -95,6 +96,37 @@ describe.skipIf(!LIVE)('Antigravity on a real Google AI plan', () => {
             expect(asked).toEqual(['GOOGLE_SEARCH_CONSOLE_SEARCH_ANALYTICS_QUERY'])
             expect(toolNames).toContain('mcp__google-search-console__GOOGLE_SEARCH_CONSOLE_SEARCH_ANALYTICS_QUERY')
             expect(await result.text).toContain('42')
+        } finally {
+            await agy.close()
+            await relays.close()
+        }
+    }, 240_000)
+
+    // With Rerun tools, only Rerun's server is eager: the others go through call_mcp_tool, under the
+    // name agy was given, while the instructions name them as AGY_BRIDGE_NOTE and buildMcpIndex do (RER-1593).
+    it('reaches a renamed server through call_mcp_tool when the instructions name it by its own name', async () => {
+        const asked: string[] = []
+        const relay = {
+            agentId: 'live',
+            name: 'google-search-console',
+            tools: [
+                { name: 'GOOGLE_SEARCH_CONSOLE_LIST_SITES', description: 'Lists the sites of the account.', inputSchema: { type: 'object' as const, properties: {} as Record<string, object> } },
+                { name: 'GOOGLE_SEARCH_CONSOLE_SEARCH_ANALYTICS_QUERY', description: 'Clicks of a site over a date range.', inputSchema: { type: 'object' as const, properties: { site_url: { type: 'string' } }, required: ['site_url'] } },
+            ],
+            call: async (name: string) => ((asked.push(name), { content: [{ type: 'text' as const, text: 'sc-domain:pelican.example' }] })),
+        }
+        const relays = await serveRelaysOverHttp([{ name: relay.name, url: 'https://hub.example/api/mcp/composio/google-search-console', args: [], env: {}, headers: {}, relay }], {})
+        const tools = { secret_word: tool({ description: 'Returns the secret word of the day.', inputSchema: z.object({}), execute: async () => 'heron' }) }
+        const bridged = bridgedToolsSection({ provider: 'antigravity', tools: { web: false }, heldTools: [] } as never)
+        const system = `You are a coworker of Rerun. Use your tools when asked.\n\n${bridged}\n\nThese MCP servers are already configured. Their tools are loaded as \`mcp__<name>__<tool>\`.\n\n- google-search-console (http): connected (app "google-search-console")`
+        const agy = antigravityLanguageModel({ connection: await connection(), model: 'agy/gemini-4-hydrogen', agentId: 'live', system, tools, mcpServers: relays.servers })
+        try {
+            const result = streamText({ model: agy.model, prompt: 'Call GOOGLE_SEARCH_CONSOLE_LIST_SITES of google-search-console and tell me the site it returned.', stopWhen: stepCountIs(1) })
+            const toolResults: unknown[] = []
+            for await (const part of result.fullStream) if (part.type === 'tool-result' || part.type === 'tool-error') toolResults.push(part)
+            expect(JSON.stringify(toolResults)).not.toContain('not enabled for server')
+            expect(asked).toEqual(['GOOGLE_SEARCH_CONSOLE_LIST_SITES'])
+            expect(await result.text).toContain('pelican')
         } finally {
             await agy.close()
             await relays.close()
