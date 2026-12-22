@@ -1,7 +1,7 @@
 import { serviceRegistryKey } from '@rerun/contracts'
 import type { LoadedAgent } from '../agents/types.js'
 import type { RegistryEntry, ServiceRegistry } from '../services/registry.js'
-import { agentMcpServers, attachedVaultItems, vaultEnvFor } from './runtime.js'
+import { agentMcpServers, attachedVaultItems, vaultVariablesFor } from './runtime.js'
 import type { LoadedVaultItem } from './types.js'
 
 // A coworker as an archive carries it: what it draws on from the Vault folded into its own config,
@@ -11,7 +11,7 @@ import type { LoadedVaultItem } from './types.js'
 
 export function withVaultFolded(agent: LoadedAgent): LoadedAgent {
     const mcpServers = agentMcpServers(agent).map(({ vaultItemId: _item, ...server }) => server)
-    return { ...agent, env: { ...agent.env, ...vaultEnvFor(agent) }, config: { ...agent.config, mcpServers } }
+    return { ...agent, env: { ...agent.env, ...vaultVariablesFor(agent) }, config: { ...agent.config, mcpServers } }
 }
 
 function registryEntryOf(item: LoadedVaultItem): RegistryEntry {

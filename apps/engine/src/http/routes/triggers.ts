@@ -4,7 +4,7 @@ import { deleteTrigger, isSafeSlug, listTriggers, readTrigger, rotateTriggerToke
 import { buildTriggerMessage, callerText } from '../../triggers/message.js'
 import { headerOf, tokenMatches, verifyTriggerCall } from '../../triggers/verify.js'
 import { claimDelivery, releaseDelivery } from '../../triggers/deliveries.js'
-import { vaultEnvFor } from '../../vault/runtime.js'
+import { vaultVariablesFor } from '../../vault/runtime.js'
 import { logger } from '../../lib/logger.js'
 import { fireTrigger } from '../../runtime/trigger-runner.js'
 import { holdTrigger } from '../../runtime/held-trigger.js'
@@ -83,7 +83,7 @@ triggerRoutes.post('/:slug/fire', async c => {
         return c.json({ error: 'trigger not found' }, 404)
     }
     const agent = await getAgent(agentId)
-    const checked = verifyTriggerCall(trigger.verification, fire, name => vaultEnvFor(agent)[name])
+    const checked = verifyTriggerCall(trigger.verification, fire, name => vaultVariablesFor(agent)[name])
     if (!checked.ok) {
         logger.warn({ agent: agentId, trigger: slug, reason: checked.reason }, 'trigger call refused by its verification')
         return c.json({ error: 'trigger not found' }, 404)

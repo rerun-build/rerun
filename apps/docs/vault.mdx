@@ -8,7 +8,7 @@ import { Shot, Loop } from '/snippets/media.jsx'
 
 The Vault is where your workspace keeps the accounts and keys its coworkers share: the apps you signed in to, the secrets you added and the MCP servers you registered. You sign in to an app once, then switch it on for the coworkers that need it, or for every coworker.
 
-Values never leave your workspace's machine and are never shown again once saved, in the Vault or anywhere else. A coworker with the shell can still read them on the machine: see [What members share](/teams#what-members-share) and [Where credentials live](/agents/apps#where-credentials-live).
+Values never leave your workspace's machine and are never shown again once saved, in the Vault or anywhere else. A **Secret** and the key of an app are variables of the coworkers they are lent to, which read them in their commands. The key of an MCP server of your own goes to that server's host only: see [Where a server's keys go](#where-a-servers-keys-go), [What members share](/teams#what-members-share) and [Where credentials live](/agents/apps#where-credentials-live).
 
 ## Open the Vault
 
@@ -149,6 +149,20 @@ To copy a server's JSON config instead, click **or paste a JSON config** under *
 To fix a wrong address or rename a server, open its entry and click **Edit** in its **Server** group. The fields of the add form come back filled in: the name, the address or command, and one line per header and per environment variable. Their values are never shown again: a value left empty keeps the one stored, and a value you type replaces it. Remove a line to drop a header, or click **Add a header**. A header already stored keeps its name: to rename it, remove its line and add a new one. Click **Save**.
 
 The entry keeps its coworkers, and their tools keep their names. A remote server is tested again, with the same steps as when it was added: if nothing answers at the new address, or the server refuses the header, the address or the header is outlined and the entry stays as it was, except that a server you had signed in to asks for its sign-in again. At a new address, or when you add or remove a header, the old sign-in is forgotten: a server that asks for one opens on **Sign-in required**, and you click **Connect** to sign in again. A change of name alone keeps the sign-in.
+
+### Where a server's keys go
+
+The API key, the headers and the key in the address of an MCP server you added are sent to that server's address, by Rerun, on each call, and nowhere else:
+
+- they are not variables of the coworkers: a coworker's commands, scripts and `env` do not see them, and its instructions do not name them;
+- they never enter the conversation, the model or the logs;
+- a coworker only reaches the servers of the entries lent to it, each with its own key: two coworkers lent two entries of the same server each call it as their own account. Change a key and the next call sends the new one; take the entry back and the coworker loses the server at once.
+
+A value the server's command also reads, or reads as a file, stays a variable of the coworkers, as does every **Secret** and the key of an app of the library.
+
+To check it before going live, ask the coworker to run `env` in its shell: the key is not there. Then ask it to use one of the server's tools: the call goes through.
+
+This keeps a key out of what a coworker does in its normal work, not out of reach of a coworker set on finding it: coworkers run as the same user as Rerun on the workspace's machine. To keep a key from the people who use a coworker, put that coworker in a workspace of its own.
 
 ## Share an entry
 

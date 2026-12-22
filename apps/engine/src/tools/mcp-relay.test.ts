@@ -7,6 +7,12 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-mcp-relay-'))
 process.env.RERUN_LOG_LEVEL = 'fatal'
 
 const pool = vi.hoisted(() => ({ reachable: new Set<string>(), acquired: [] as Array<{ agentId: string; name: string; cwd: string }> }))
+const vaultKinds = vi.hoisted(() => new Map<string, string>())
+
+vi.mock('../vault/store.js', async importOriginal => ({
+    ...(await importOriginal<typeof import('../vault/store.js')>()),
+    findVaultItem: (id: string) => (vaultKinds.has(id) ? { id, env: {}, config: { kind: vaultKinds.get(id) } } : null),
+}))
 
 vi.mock('./mcp-pool.js', async importOriginal => ({
     ...(await importOriginal<typeof import('./mcp-pool.js')>()),
@@ -221,6 +227,22 @@ describe('withPooledRelays', () => {
             { agentId: 'relay-agent', name: 'discord', cwd: workspaceDir('relay-agent') },
             { agentId: 'relay-agent', name: 'down', cwd: workspaceDir('relay-agent') },
         ])
+    })
+
+    // RER-1627: handed to the CLI, its resolved headers would sit in the CLI's arguments, read by `ps`.
+    it("leaves out a custom server of the Vault the pool cannot reach, and still hands the CLI an app's or the coworker's own", async () => {
+        vaultKinds.set('cms-item', 'mcp')
+        vaultKinds.set('app-item', 'service')
+        const agent = { id: 'relay-agent', env: {}, config: { tools: {}, selfImprovement: { enabled: false } } } as never
+        const remote = (name: string) => ({ name, url: `https://${name}.example/mcp`, args: [], env: {}, headers: { Authorization: 'Bearer cms-secret' } })
+        const servers = [remote('cms'), remote('app'), remote('own')]
+        const declared = [
+            { ...remote('cms'), headers: { Authorization: 'Bearer ${CMS_TOKEN}' }, vaultItemId: 'cms-item' },
+            { ...remote('app'), vaultItemId: 'app-item' },
+            remote('own'),
+        ]
+        const relayed = await withPooledRelays(agent, servers, undefined, declared)
+        expect(relayed.map(server => server.name)).toEqual(['app', 'own'])
     })
 })
 

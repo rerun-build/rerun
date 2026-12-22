@@ -11,6 +11,7 @@ import type { LoadedAgent, McpServer } from '../agents/types.js'
 import { acquireMcp, agentMcpSpawn, mcpBearerFor, type PooledMcp } from './mcp-pool.js'
 import { agentConnectorStates } from './mcp-index.js'
 import type { AgentMcpServer } from '../vault/runtime.js'
+import { findVaultItem } from '../vault/store.js'
 import { mcpToolNameFor, modelReadyMcpTool, type McpCallResult, type McpTool } from './mcp.js'
 import { capToolResult, TOOL_RESULT_CHAR_LIMIT } from './builtin/tool-result-file.js'
 import { logger } from '../lib/logger.js'
@@ -122,14 +123,23 @@ export async function serveRelaysOverHttp(servers: RunMcpServer[], callOptions: 
 // Each server the pool can hold carries its relay; one it cannot reach stays as declared, and the CLI
 // dials it itself as it always did. `declared` are the servers as the agent declares them, before they
 // were prepared: the relay reads its OAuth bearer from them on every call.
+//
+// A custom server of the Vault the pool cannot reach is left out of the run instead: handed to the CLI,
+// its keys would sit in the CLI's arguments, which any process of the coworker reads (RER-1627).
 export async function withPooledRelays(agent: Pick<LoadedAgent, 'id' | 'env' | 'config' | 'hubAgentId'>, servers: McpServer[], guard?: GuardText, declared: AgentMcpServer[] = []): Promise<RunMcpServer[]> {
     const spawn = agentMcpSpawn(agent)
     const states = await agentConnectorStates(agent)
-    return Promise.all(
-        servers.map(async server => {
+    const held = await Promise.all(
+        servers.map(async (server): Promise<RunMcpServer | null> => {
             const own = declared.find(candidate => candidate.name === server.name)
             const relay = await acquireMcp(agent.id, server, spawn, agent.hubAgentId, own ? mcpBearerFor(agent, own, states.get(own.name)) : undefined)
-            return relay ? { ...server, relay, guard } : server
+            if (relay) return { ...server, relay, guard }
+            if (own?.vaultItemId && findVaultItem(own.vaultItemId)?.config.kind === 'mcp') {
+                logger.warn({ agent: agent.id, server: server.name }, 'mcp: a custom server of the Vault the pool could not reach is left out of the run')
+                return null
+            }
+            return server
         })
     )
+    return held.filter(server => server !== null)
 }

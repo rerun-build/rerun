@@ -50,6 +50,7 @@ beforeAll(async () => {
     await writeAgentConfig(id, agentConfigSchema.parse({ name: 'triggers' }))
     await migrate()
     await createVaultItem({ kind: 'secret', name: 'Subscribr', env: { SUBSCRIBR_SECRET: 'whsec_1', MM_TOKEN: 'mm-token' }, agentIds: [id] })
+    await createVaultItem({ kind: 'mcp', name: 'Hooks', env: { HOOK_KEY: 'hook-key' }, agentIds: [id], mcpServers: [{ name: 'hooks', url: 'https://hooks.test/mcp', headers: { Authorization: 'Bearer ${HOOK_KEY}' } }] })
 })
 
 function signed(body: string, secret = 'whsec_1'): string {
@@ -198,6 +199,13 @@ describe('trigger routes', () => {
         expect((await fire('mattermost-hook', trigger.token, { body: '{"token":"mm-token","text":"hi"}' })).status).toBe(202)
         expect(fired.at(-1)?.message).toContain('"text": "hi"')
         expect(fired.at(-1)?.message).not.toContain('mm-token')
+    })
+
+    // RER-1627: the key of a custom server is no variable of the shell, and still the engine's to check with.
+    it("checks a call with the key a custom server of the Vault sends its host", async () => {
+        const trigger = await create({ name: 'Server Key Hook', body: 'x', verification: { mode: 'body-token', secret: 'HOOK_KEY' } })
+        expect((await fire('server-key-hook', trigger.token, { body: '{"token":"nope"}' })).status).toBe(404)
+        expect((await fire('server-key-hook', trigger.token, { body: '{"token":"hook-key"}' })).status).toBe(202)
     })
 
     it('refuses every call while its verification cannot be read, and keeps the block through a PATCH', async () => {
