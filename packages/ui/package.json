@@ -34,6 +34,7 @@
         "./foreman": "./src/foreman/index.ts",
         "./festive": "./src/festive/index.ts",
         "./rich-text-editor": "./src/rich-text-editor/index.ts",
+        "./screen-control": "./src/screen-control/index.ts",
         "./steps": "./src/steps/index.ts",
         "./time": "./src/time.ts",
         "./tour": "./src/tour/index.ts",

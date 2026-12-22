@@ -1,0 +1,56 @@
+/* The glow of screen control (@rerun/ui/screen-control), drawn over the person's whole screen.
+   Imported through @rerun/ui/styles.css (never import this file directly). Only `rotate` and
+   `opacity` move, so the compositor animates them on a 5K screen without repainting it. */
+
+.screen-glow {
+    --glow-depth: 48px;
+    /* The notch already marks the top edge: a thinner glow there keeps the menu bar readable. */
+    --glow-top: calc(var(--glow-depth) * 0.5);
+    position: absolute;
+    inset: 0;
+    container-type: size;
+    contain: layout;
+    mask-image:
+        linear-gradient(to right, #000, transparent var(--glow-depth)),
+        linear-gradient(to left, #000, transparent var(--glow-depth)),
+        linear-gradient(to bottom, #000, transparent var(--glow-top)),
+        linear-gradient(to top, #000, transparent var(--glow-depth));
+}
+
+[data-mode="pointer"] .screen-glow {
+    --glow-depth: 96px;
+}
+
+.screen-glow-flow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: hypot(100cqw, 100cqh);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: conic-gradient(
+        from 0deg,
+        var(--brand),
+        var(--brand-tint),
+        color-mix(in oklab, var(--brand) 55%, #ff7ad9),
+        var(--brand),
+        color-mix(in oklab, var(--brand-tint) 60%, #7ad7ff),
+        var(--brand-tint),
+        var(--brand)
+    );
+    /* It breathes here, not on .screen-glow, whose opacity motion fades in and out. */
+    animation:
+        border-beam-turn 12s linear infinite,
+        screen-glow-breathe 3.2s var(--ease-breathe) infinite alternate;
+}
+
+@keyframes screen-glow-breathe {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+}
+
+[data-still] .screen-glow,
+[data-still] .screen-glow-flow,
+[data-still] .border-beam--spin::before {
+    animation: none;
+}
