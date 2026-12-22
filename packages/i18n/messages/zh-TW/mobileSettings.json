@@ -329,5 +329,16 @@
             "cpu": "CPU"
         },
         "upgrade": "升級機器"
+    },
+    "addOns": {
+        "title": "附加應用",
+        "connected": "{count, plural, other {已連結 # 個}}",
+        "signedOut": "{count, plural, other {已登出 # 個}}",
+        "hint": {
+            "linkedin": "在 LinkedIn 上開發客戶",
+            "whatsapp": "在 WhatsApp 上回覆",
+            "slack": "加入你的 Slack",
+            "x": "在 X 發文，按篇計費"
+        }
     }
 }

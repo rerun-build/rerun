@@ -329,5 +329,16 @@
             "cpu": "CPU"
         },
         "upgrade": "Більша машина"
+    },
+    "addOns": {
+        "title": "Доповнення",
+        "connected": "{count, plural, one {# підключено} few {# підключено} many {# підключено} other {# підключено}}",
+        "signedOut": "{count, plural, one {# відключено} few {# відключено} many {# відключено} other {# відключено}}",
+        "hint": {
+            "linkedin": "Пошук клієнтів у LinkedIn",
+            "whatsapp": "Відповіді у WhatsApp",
+            "slack": "Робота у вашому Slack",
+            "x": "Пости в X, оплата за пост"
+        }
     }
 }

@@ -329,5 +329,16 @@
             "cpu": "CPU"
         },
         "upgrade": "Machine plus grande"
+    },
+    "addOns": {
+        "title": "Add-ons",
+        "connected": "{count, plural, one {# connecté} many {# connectés} other {# connectés}}",
+        "signedOut": "{count, plural, one {# déconnecté} many {# déconnectés} other {# déconnectés}}",
+        "hint": {
+            "linkedin": "Prospecter sur LinkedIn",
+            "whatsapp": "Répondre sur WhatsApp",
+            "slack": "Rejoindre votre Slack",
+            "x": "Publier sur X, payé au post"
+        }
     }
 }

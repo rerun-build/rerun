@@ -329,5 +329,16 @@
             "cpu": "المعالج"
         },
         "upgrade": "ترقية الجهاز"
+    },
+    "addOns": {
+        "title": "الإضافات",
+        "connected": "{count, plural, zero {لا حسابات متصلة} one {حساب واحد متصل} two {حسابان متصلان} few {# حسابات متصلة} many {# حسابًا متصلًا} other {# حساب متصل}}",
+        "signedOut": "{count, plural, zero {لا حسابات مفصولة} one {حساب واحد مفصول} two {حسابان مفصولان} few {# حسابات مفصولة} many {# حسابًا مفصولًا} other {# حساب مفصول}}",
+        "hint": {
+            "linkedin": "البحث عن عملاء على LinkedIn",
+            "whatsapp": "الرد على WhatsApp",
+            "slack": "الانضمام إلى Slack",
+            "x": "انشر على X، بسعر لكل منشور"
+        }
     }
 }

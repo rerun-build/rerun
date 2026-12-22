@@ -329,5 +329,16 @@
             "cpu": "CPU"
         },
         "upgrade": "По-голяма машина"
+    },
+    "addOns": {
+        "title": "Добавки",
+        "connected": "{count, plural, one {# свързан} other {# свързани}}",
+        "signedOut": "{count, plural, one {# излязъл} other {# излезли}}",
+        "hint": {
+            "linkedin": "Търсене на клиенти в LinkedIn",
+            "whatsapp": "Отговори в WhatsApp",
+            "slack": "Включване в Slack",
+            "x": "Публикации в X, платени поотделно"
+        }
     }
 }

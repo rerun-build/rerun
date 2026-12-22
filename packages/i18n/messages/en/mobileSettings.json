@@ -173,7 +173,11 @@
         "machine.meter.disk": "Label of the bar that shows how full the machine's disk is.",
         "machine.meter.memory": "Label of the bar that shows how much of the machine's memory is used, over the last minute.",
         "machine.meter.cpu": "Label of the bar that shows how busy the machine's processors are, over the last minute.",
-        "machine.upgrade": "Row that opens the purchase of a larger machine."
+        "machine.upgrade": "Row that opens the purchase of a larger machine.",
+        "addOns.title": "Settings row and screen listing the workspace add-ons: paid apps (LinkedIn Pro, WhatsApp Pro, Slack Pro) and X, paid per post",
+        "addOns.connected": "Under a paid app: how many of its accounts are connected",
+        "addOns.hint.x": "Under X: posts are charged one by one on the Rerun credit",
+        "addOns.signedOut": "Under a paid app: how many of its accounts the provider signed out, to reconnect"
     },
     "storage": {
         "title": "Storage",
@@ -360,5 +364,16 @@
             "cpu": "CPU"
         },
         "upgrade": "Upgrade machine"
+    },
+    "addOns": {
+        "title": "Add-ons",
+        "connected": "{count, plural, other {# connected}}",
+        "signedOut": "{count, plural, other {# signed out}}",
+        "hint": {
+            "linkedin": "Prospect from LinkedIn",
+            "whatsapp": "Answer on WhatsApp",
+            "slack": "Join your Slack",
+            "x": "Post on X, paid per post"
+        }
     }
 }

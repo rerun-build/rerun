@@ -329,5 +329,16 @@
             "cpu": "CPU"
         },
         "upgrade": "Maschine upgraden"
+    },
+    "addOns": {
+        "title": "Add-ons",
+        "connected": "{count, plural, one {# verbunden} other {# verbunden}}",
+        "signedOut": "{count, plural, one {# abgemeldet} other {# abgemeldet}}",
+        "hint": {
+            "linkedin": "Auf LinkedIn akquirieren",
+            "whatsapp": "Auf WhatsApp antworten",
+            "slack": "Deinem Slack beitreten",
+            "x": "Auf X posten, pro Post bezahlt"
+        }
     }
 }

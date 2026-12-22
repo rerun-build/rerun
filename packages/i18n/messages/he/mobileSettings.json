@@ -329,5 +329,16 @@
             "cpu": "מעבד"
         },
         "upgrade": "שדרוג המכונה"
+    },
+    "addOns": {
+        "title": "תוספים",
+        "connected": "{count, plural, one {חשבון אחד מחובר} two {# חשבונות מחוברים} other {# חשבונות מחוברים}}",
+        "signedOut": "{count, plural, one {חשבון אחד מנותק} two {# חשבונות מנותקים} other {# חשבונות מנותקים}}",
+        "hint": {
+            "linkedin": "איתור לקוחות ב-LinkedIn",
+            "whatsapp": "מענה ב-WhatsApp",
+            "slack": "הצטרפות ל-Slack שלך",
+            "x": "פרסום ב-X, תשלום לפי פוסט"
+        }
     }
 }

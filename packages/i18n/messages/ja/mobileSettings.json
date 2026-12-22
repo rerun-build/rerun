@@ -329,5 +329,16 @@
             "cpu": "CPU"
         },
         "upgrade": "マシンをアップグレード"
+    },
+    "addOns": {
+        "title": "アドオン",
+        "connected": "{count, plural, other {#件接続済み}}",
+        "signedOut": "{count, plural, other {#件ログアウト}}",
+        "hint": {
+            "linkedin": "LinkedInで見込み客探し",
+            "whatsapp": "WhatsAppで返信",
+            "slack": "Slackに参加",
+            "x": "Xに投稿、1件ごとに課金"
+        }
     }
 }

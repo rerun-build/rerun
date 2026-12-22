@@ -329,5 +329,16 @@
             "cpu": "CPU"
         },
         "upgrade": "Nâng cấp máy"
+    },
+    "addOns": {
+        "title": "Tiện ích bổ sung",
+        "connected": "{count, plural, other {# đã kết nối}}",
+        "signedOut": "{count, plural, other {# đã đăng xuất}}",
+        "hint": {
+            "linkedin": "Tìm khách trên LinkedIn",
+            "whatsapp": "Trả lời trên WhatsApp",
+            "slack": "Tham gia Slack của bạn",
+            "x": "Đăng lên X, trả theo bài"
+        }
     }
 }

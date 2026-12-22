@@ -329,5 +329,16 @@
             "cpu": "CPU"
         },
         "upgrade": "Makineyi yükselt"
+    },
+    "addOns": {
+        "title": "Eklentiler",
+        "connected": "{count, plural, one {# bağlı} other {# bağlı}}",
+        "signedOut": "{count, plural, one {# oturum kapandı} other {# oturum kapandı}}",
+        "hint": {
+            "linkedin": "LinkedIn'de müşteri bulun",
+            "whatsapp": "WhatsApp'ta yanıtlayın",
+            "slack": "Slack'inize katılın",
+            "x": "X'te paylaş, gönderi başına"
+        }
     }
 }

@@ -329,5 +329,16 @@
             "cpu": "CPU"
         },
         "upgrade": "Mașină mai mare"
+    },
+    "addOns": {
+        "title": "Suplimente",
+        "connected": "{count, plural, one {# conectat} few {# conectate} other {# conectate}}",
+        "signedOut": "{count, plural, one {# deconectat} few {# deconectate} other {# deconectate}}",
+        "hint": {
+            "linkedin": "Prospectare pe LinkedIn",
+            "whatsapp": "Răspunsuri pe WhatsApp",
+            "slack": "Intrare în Slack-ul dvs.",
+            "x": "Postări pe X, plătite per post"
+        }
     }
 }
