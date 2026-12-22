@@ -15,10 +15,12 @@ import { currentServer, getMainWindow, openExternal, reloadApp, replaceMainWindo
 import { brandName, setShellBrand, setShellLocale, shellLocale } from './messages'
 import { changeDesktopSettings, changeQuickAskShortcut, desktopSettings, setBadge, showNotification } from './native'
 import { hideQuickAsk, holdQuickAsk, openMicrophoneSettings, pauseQuickAskShortcut, quickAskSent, resetQuickAsk, takePendingQuickAsk } from './quick-ask'
+import { refreshOverlay } from './remote-computer/screen/overlay'
 import { partitionFor, serverOrigin, setServerOrigin } from './server'
 import { checkServer } from './server-check'
 import { checkForUpdates, installUpdate, updatesEnabled, updateState } from './updater'
 import { normalizeServerUrl } from './url-policy'
+import { readSettings, updateSettings } from './settings'
 import { registerRemoteComputerHandlers } from './remote-computer'
 import { helperAvailable } from './remote-computer/screen/helper'
 
@@ -105,6 +107,12 @@ export function registerIpcHandlers(): void {
     handle(IPC.notchIslandMarkRead, ['app'], notchIslandHandlers.markRead)
     handle(IPC.notchIslandAsk, ['app'], notchIslandHandlers.ask)
     handle(IPC.batteryMotionGet, ['app'], () => batteryReducesMotion())
+    handle(IPC.reduceMotionPublish, ['app'], (_event, on: unknown) => {
+        const reduces = on === true
+        if (readSettings().appReducesMotion === reduces) return
+        updateSettings({ appReducesMotion: reduces })
+        refreshOverlay()
+    })
     handle(IPC.aiPlansGet, ['app'], () => aiPlans())
     handle(IPC.localeSet, ['app'], (_event, locale: string) => setShellLocale(String(locale).slice(0, 16)))
     handle(IPC.brandSet, ['app'], (_event, name: string | null) => setShellBrand(typeof name === 'string' && name.trim() ? name.trim().slice(0, 80) : null))

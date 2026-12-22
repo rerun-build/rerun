@@ -15,7 +15,7 @@ export type DesktopShellPlatform = (typeof DESKTOP_SHELL_PLATFORMS)[number]
 export const DESKTOP_SHELL_CHANNELS = ['stable', 'staging', 'dev'] as const
 export type DesktopShellChannel = (typeof DESKTOP_SHELL_CHANNELS)[number]
 
-export const DESKTOP_SHELL_CAPABILITIES = ['window', 'find', 'links', 'update', 'auth', 'downloads', 'oauth', 'notifications', 'badge', 'settings', 'locale', 'quickAsk', 'server', 'quickAskShortcut', 'quickAskVoice', 'quickAskVoiceShortcut', 'quickAskDoubleControl', 'remoteComputer', 'coworkerDock', 'coworkerDockArrange', 'coworkerDockNotes', 'coworkerDockChat', 'remoteScreen', 'browser', 'brand', 'notchIsland', 'batteryMotion', 'aiPlans'] as const
+export const DESKTOP_SHELL_CAPABILITIES = ['window', 'find', 'links', 'update', 'auth', 'downloads', 'oauth', 'notifications', 'badge', 'settings', 'locale', 'quickAsk', 'server', 'quickAskShortcut', 'quickAskVoice', 'quickAskVoiceShortcut', 'quickAskDoubleControl', 'remoteComputer', 'coworkerDock', 'coworkerDockArrange', 'coworkerDockNotes', 'coworkerDockChat', 'remoteScreen', 'browser', 'brand', 'notchIsland', 'batteryMotion', 'reduceMotion', 'aiPlans'] as const
 export type DesktopShellCapability = (typeof DESKTOP_SHELL_CAPABILITIES)[number]
 
 // Appended to the browser's User-Agent by the shell: `RerunDesktop/0.1.0 (mac; stable)`. The server
@@ -463,6 +463,11 @@ export type DesktopShellApi = {
         reducesMotion: boolean
         get(): Promise<boolean>
         onChange(callback: (reducesMotion: boolean) => void): Unsubscribe
+    }
+    // Only with the `reduceMotion` capability. The app's Reduce motion switch, kept in the page's own
+    // storage: the shell's own pages (the overlay of screen control) follow it too.
+    reduceMotion?: {
+        publish(on: boolean): void
     }
     // Only with the `aiPlans` capability. The AI subscriptions whose official CLI is signed in on this
     // computer, so the app can offer to connect one in a click. Presence only, never a token's value.

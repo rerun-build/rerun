@@ -23,6 +23,8 @@ let started = false
 // The island's own page asked for its view: a page the server sent instead (a 404 on a server that
 // predates the island, a sign-in, the offline page) never does, and is never spread over the menu bar.
 let pageReady = false
+// Screen control hangs its own banner from the notch while a coworker drives a window.
+let held = false
 
 function settings(): NotchIslandSettings {
     return storedNotchIsland(readSettings().notchIsland)
@@ -133,7 +135,7 @@ function createIslandWindow(origin: string): BrowserWindow {
 
 function showIsland(): void {
     const origin = currentServer()
-    if (!origin || !coworkerDockState() || !settings().enabled) return
+    if (held || !origin || !coworkerDockState() || !settings().enabled) return
     const window = liveWindow() ?? (islandWindow = createIslandWindow(origin))
     // Never takes the focus from the app the person works in.
     if (pageReady && !window.isVisible()) window.showInactive()
@@ -159,6 +161,18 @@ export function startNotchIsland(): void {
     screen.on('display-removed', changed)
     screen.on('display-metrics-changed', changed)
     void replace()
+}
+
+// The camera notch of a screen, as measured when the screens last changed.
+export function notchOf(displayId: number): NotchIslandNotch | null {
+    return notches.get(displayId) ?? null
+}
+
+export function holdNotchIsland(hold: boolean): void {
+    if (!started || hold === held) return
+    held = hold
+    if (hold) liveWindow()?.hide()
+    else showIsland()
 }
 
 export function resetNotchIsland(): void {

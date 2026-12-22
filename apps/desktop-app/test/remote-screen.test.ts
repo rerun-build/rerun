@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { RemoteOs, RemoteScreenEndReason } from '@rerun/contracts'
 import { describe, expect, it, vi } from 'vitest'
-import { ScreenController, ScreenFailure, type ScreenDeps, type ScreenPermissions } from '../src/main/remote-computer/screen/controller'
+import { coveredBy, ScreenController, ScreenFailure, type ScreenDeps, type ScreenPermissions } from '../src/main/remote-computer/screen/controller'
 import type { HelperState, HelperWindow } from '../src/main/remote-computer/screen/helper'
 import type { ScreenOverlayView } from '../src/shared/ipc-channels'
 import { ComputerWorker } from '../src/worker/computer-worker'
@@ -14,7 +14,7 @@ const JULIA = { id: 'a1', name: 'Julia' }
 
 type Hit = { windowId: string; pid: number } | Record<string, never>
 
-function setup(options: { os?: RemoteOs; permissions?: Partial<ScreenPermissions>; state?: Partial<HelperState>; windows?: HelperWindow[]; hit?: (x: number, y: number) => Hit; onRequest?: (cmd: string) => void } = {}) {
+function setup(options: { os?: RemoteOs; permissions?: Partial<ScreenPermissions>; state?: Partial<HelperState>; windows?: HelperWindow[]; hit?: (x: number, y: number) => Hit; onRequest?: (cmd: string) => void; raiseStaysBehind?: boolean } = {}) {
     const requests: { cmd: string; fields: Record<string, unknown> }[] = []
     const ended: { computerId: string; session: string; reason: RemoteScreenEndReason }[] = []
     const shown: ScreenOverlayView[] = []
@@ -29,6 +29,7 @@ function setup(options: { os?: RemoteOs; permissions?: Partial<ScreenPermissions
             request: async (cmd, fields = {}) => {
                 requests.push({ cmd, fields })
                 options.onRequest?.(cmd)
+                if (cmd === 'raise' && !options.raiseStaysBehind) windows = [...windows.filter(item => item.id === fields.windowId), ...windows.filter(item => item.id !== fields.windowId)]
                 if (cmd === 'windowAt') return options.hit?.(Number(fields.x), Number(fields.y)) ?? { windowId: CHROME.id, pid: CHROME.pid }
                 return {}
             },
@@ -49,6 +50,7 @@ function setup(options: { os?: RemoteOs; permissions?: Partial<ScreenPermissions
         shortcut,
         tick: (ms: number) => (clock += ms),
         closeWindows: () => (windows = []),
+        setWindows: (next: HelperWindow[]) => (windows = next),
     }
 }
 
@@ -102,6 +104,59 @@ describe('screen control on this Mac', () => {
         await controller.handle('c1', 'screen.act', { session, action: { action: 'click', x: 300, y: 200, button: 'left', double: false } })
         expect(requests.at(-1)).toEqual({ cmd: 'click', fields: { x: 700, y: 450, button: 'left', double: false } })
         expect(shown.at(-1)?.cursor).toEqual({ x: 700, y: 450 })
+    })
+
+    it('tells the overlay whether a window of another app covers the driven one', async () => {
+        const slack: HelperWindow = { id: '50', pid: 902, app: 'Slack', title: 'general', x: 400, y: 300, width: 600, height: 400 }
+        const chromePopup: HelperWindow = { id: '51', pid: CHROME.pid, app: 'Google Chrome', title: 'Sign in', x: 400, y: 300, width: 400, height: 500 }
+        const beside: HelperWindow = { ...slack, x: 1400 }
+        expect(coveredBy([slack, CHROME], CHROME)).toBe(true)
+        expect(coveredBy([chromePopup, CHROME], CHROME)).toBe(false)
+        expect(coveredBy([beside, CHROME], CHROME)).toBe(false)
+        expect(coveredBy([CHROME, slack], CHROME)).toBe(false)
+
+        const { controller, session, shown, setWindows } = await begun()
+        expect(shown.at(-1)?.windowVisible).toBe(true)
+        setWindows([slack, CHROME, NOTES])
+        await controller.handle('c1', 'screen.capture', { session, maxWidth: 600 })
+        expect(shown.at(-1)?.windowVisible).toBe(false)
+        await controller.handle('c1', 'screen.act', { session, action: { action: 'click', x: 300, y: 200, button: 'left', double: false } })
+        expect(shown.at(-1)?.windowVisible).toBe(true)
+    })
+
+    it('outlines the window again as soon as typing raises it, without waiting for a capture', async () => {
+        const slack: HelperWindow = { id: '50', pid: 902, app: 'Slack', title: 'general', x: 400, y: 300, width: 600, height: 400 }
+        const { controller, session, shown, setWindows } = await begun()
+        setWindows([slack, CHROME, NOTES])
+        await controller.handle('c1', 'screen.capture', { session, maxWidth: 600 })
+        expect(shown.at(-1)?.windowVisible).toBe(false)
+        await controller.handle('c1', 'screen.act', { session, action: { action: 'type', text: 'hello' } })
+        expect(shown.at(-1)?.windowVisible).toBe(true)
+    })
+
+    it('outlines the window again once the system puts it in front, a moment after the action', async () => {
+        vi.useFakeTimers()
+        try {
+            const slack: HelperWindow = { id: '50', pid: 902, app: 'Slack', title: 'general', x: 400, y: 300, width: 600, height: 400 }
+            const { controller, session, shown, setWindows } = await begun(setup({ raiseStaysBehind: true }))
+            setWindows([slack, CHROME, NOTES])
+            await controller.handle('c1', 'screen.capture', { session, maxWidth: 600 })
+            await controller.handle('c1', 'screen.act', { session, action: { action: 'type', text: 'hello' } })
+            expect(shown.at(-1)?.windowVisible).toBe(false)
+            setWindows([CHROME, slack, NOTES])
+            await vi.advanceTimersByTimeAsync(600)
+            expect(shown.at(-1)?.windowVisible).toBe(true)
+        } finally {
+            vi.useRealTimers()
+        }
+    })
+
+    it('keeps the window hidden when a window kept on top stays above it after the raise', async () => {
+        const call: HelperWindow = { id: '60', pid: 903, app: 'Zoom', title: 'Meeting', x: 1100, y: 700, width: 320, height: 200 }
+        const { controller, session, shown, setWindows } = await begun(setup({ raiseStaysBehind: true }))
+        setWindows([call, CHROME, NOTES])
+        await controller.handle('c1', 'screen.act', { session, action: { action: 'move', x: 300, y: 200 } })
+        expect(shown.at(-1)?.windowVisible).toBe(false)
     })
 
     it('refuses a point outside the window and keys that would leave it', async () => {

@@ -38,6 +38,8 @@ export type ShellSettings = {
     linkTarget?: 'app' | 'browser'
     // Animations stop while the computer runs on battery (battery-motion.ts). Off unless turned on.
     reduceMotionOnBattery?: boolean
+    // The app's own Reduce motion switch, as its window last published it, for the shell's own pages.
+    appReducesMotion?: boolean
 }
 
 // `arrangements`: the order and the hidden coworkers of each server and workspace (coworker-dock-arrangement).

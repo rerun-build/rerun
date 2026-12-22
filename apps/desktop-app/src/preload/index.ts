@@ -147,6 +147,9 @@ if (bootstrap?.audience === 'app') {
             get: () => ipcRenderer.invoke(IPC.batteryMotionGet) as Promise<boolean>,
             onChange: (callback) => subscribe<boolean>(IPC_EVENTS.batteryMotion, callback),
         },
+        reduceMotion: {
+            publish: (on) => void ipcRenderer.invoke(IPC.reduceMotionPublish, on === true),
+        },
         aiPlans: {
             get: () => ipcRenderer.invoke(IPC.aiPlansGet) as Promise<DesktopAiPlans>,
         },
@@ -204,7 +207,8 @@ if (bootstrap?.audience === 'local') {
         closeFind: () => void ipcRenderer.invoke(IPC.localFindClose),
         onFindResult: (callback: (result: FindResult) => void) => subscribe(IPC_EVENTS.findResult, callback),
         onFindFocus: (callback: () => void) => subscribe(IPC_EVENTS.findFocus, callback),
-        onScreenOverlay: (callback: (view: ScreenOverlayMessage) => void) => subscribe(IPC_EVENTS.screenOverlay, callback),
+        screenOverlay: () => ipcRenderer.invoke(IPC.localScreenOverlay) as Promise<ScreenOverlayMessage | null>,
+        onScreenOverlay: (callback: (view: ScreenOverlayMessage | null) => void) => subscribe(IPC_EVENTS.screenOverlay, callback),
         stopScreen: () => void ipcRenderer.invoke(IPC.localScreenStop),
     })
 }

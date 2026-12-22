@@ -42,6 +42,9 @@ type Session = {
     // The size of the latest capture, which the coworker's coordinates are pixels of.
     capture: { width: number; height: number } | null
     cursor: { x: number; y: number } | null
+    // False while a window of another app covers it: the overlay draws nothing over that one then.
+    // Read again at each capture, and after each action raises the window, once it is done and a moment later.
+    windowVisible: boolean
 }
 
 // A mouse event right after one of the coworker's own can be the system's echo of it.
@@ -50,6 +53,7 @@ const TYPE_CHUNK = 40
 const POINTER_ACTIONS = new Set<RemoteScreenAction['action']>(['click', 'move', 'drag', 'scroll'])
 const MODIFIERS = new Set(['cmd', 'ctrl', 'alt', 'shift'])
 const ENDED_SHOWN_MS = 2_500
+const RAISE_SETTLE_MS = 600
 
 export const screenWindowOf = (window: HelperWindow): RemoteScreenWindow => ({
     id: window.id,
@@ -58,6 +62,17 @@ export const screenWindowOf = (window: HelperWindow): RemoteScreenWindow => ({
     bounds: { x: window.x, y: window.y, width: window.width, height: window.height },
     ...(window.elevated ? { elevated: true } : {}),
 })
+
+const overlaps = (a: HelperWindow, b: HelperWindow): boolean => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height
+
+// The helpers list windows front to back. A menu or a dialog of the same app is part of the window.
+export function coveredBy(windows: readonly HelperWindow[], window: HelperWindow): boolean {
+    for (const other of windows) {
+        if (other.id === window.id) return false
+        if (other.pid !== window.pid && overlaps(other, window)) return true
+    }
+    return false
+}
 
 const raiseFields = (window: HelperWindow) => ({ windowId: window.id, pid: window.pid, title: window.title, x: window.x, y: window.y })
 
@@ -93,18 +108,20 @@ export class ScreenController {
 
     // The window where it is now: the person may have moved it, or closed it.
     private async refresh(session: Session): Promise<HelperWindow> {
-        const window = (await this.deps.helper.windows()).find(item => item.id === session.window.id)
+        const windows = await this.deps.helper.windows()
+        const window = windows.find(item => item.id === session.window.id)
         if (!window) {
             this.finish('window_closed', true)
             throw new ScreenFailure('not_found', `The ${session.window.app} window was closed.`)
         }
         session.window = window
+        session.windowVisible = !coveredBy(windows, window)
         return window
     }
 
     private view(session: Session, phase: ScreenOverlayPhase): ScreenOverlayView {
         const { x, y, width, height } = session.window
-        return { coworker: session.coworker, app: screenAppName(session.window.app), bounds: { x, y, width, height }, cursor: session.cursor, phase }
+        return { coworker: session.coworker, app: screenAppName(session.window.app), bounds: { x, y, width, height }, windowVisible: session.windowVisible, cursor: session.cursor, phase }
     }
 
     async handle(computerId: string, method: string, params: Record<string, unknown>): Promise<unknown> {
@@ -149,7 +166,7 @@ export class ScreenController {
             void this.deps.helper.request('watch', { on: false }).catch(() => {})
             throw err
         }
-        const session: Session = { id: randomBytes(8).toString('hex'), computerId, coworker: { id: String(coworker.id).slice(0, 100), name: String(coworker.name).slice(0, 100) }, window, capture: null, cursor: null }
+        const session: Session = { id: randomBytes(8).toString('hex'), computerId, coworker: { id: String(coworker.id).slice(0, 100), name: String(coworker.name).slice(0, 100) }, window, capture: null, cursor: null, windowVisible: true }
         this.session = session
         if (this.hideTimer) clearTimeout(this.hideTimer)
         this.hideTimer = null
@@ -206,6 +223,7 @@ export class ScreenController {
             this.deps.overlay.show(this.view(session, 'driving'))
         }
         await helper.request('raise', raiseFields(window))
+        await this.readVisibility(session, window)
         // The system may echo the coworker's own pointer: the mouse is not the person's then. Typing
         // has no echo, so the person's mouse stops it right away.
         const pointer = POINTER_ACTIONS.has(action.action)
@@ -265,7 +283,19 @@ export class ScreenController {
             if (pointer) this.actingUntil = this.now() + OWN_MOUSE_ECHO_MS
         }
         if (this.session !== session) throw new ScreenFailure('taken_back', 'The person took the screen back.')
+        await this.readVisibility(session, window)
+        // The system puts a raised window in front a moment later, sometimes after a short action ends.
+        setTimeout(() => void this.readVisibility(session, window).catch(() => {}), RAISE_SETTLE_MS).unref?.()
         return { done: true }
+    }
+
+    // Read again, not assumed: a window kept on top (a call, a video in a corner) stays above it.
+    private async readVisibility(session: Session, window: HelperWindow): Promise<void> {
+        if (this.session !== session) return
+        const visible = !coveredBy(await this.deps.helper.windows(), window)
+        if (visible === session.windowVisible || this.session !== session) return
+        session.windowVisible = visible
+        this.deps.overlay.show(this.view(session, 'driving'))
     }
 
     // The person moved the mouse or typed: the coworker lets go at once.

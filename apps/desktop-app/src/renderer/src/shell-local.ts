@@ -18,7 +18,8 @@ export type ShellLocalApi = {
     closeFind(): void
     onFindResult(callback: (result: FindResult) => void): () => void
     onFindFocus(callback: () => void): () => void
-    onScreenOverlay(callback: (view: ScreenOverlayMessage) => void): () => void
+    screenOverlay(): Promise<ScreenOverlayMessage | null>
+    onScreenOverlay(callback: (view: ScreenOverlayMessage | null) => void): () => void
     stopScreen(): void
 }
 

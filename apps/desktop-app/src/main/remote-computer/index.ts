@@ -18,6 +18,7 @@ import { NativeHelper } from '../native-helper'
 import { WorkerHost } from './worker-host'
 import { ScreenFailure } from './screen/controller'
 import { askScreenPermissions, openScreenPermission, screenController, screenPermissions, screenSupported } from './screen'
+import { overlayMessageFor } from './screen/overlay'
 
 // This computer as a pair of hands for the coworkers of the workspaces it is linked to. The main
 // process keeps the tokens and the person's settings, the worker (`src/worker/`) the sockets and the
@@ -295,6 +296,7 @@ export function registerRemoteComputerHandlers(): void {
     handle(IPC.remoteComputerSetMacApp, ['app'], (_event, item: MacApp, enabled: boolean) => setMacApp(item, enabled === true))
     handle(IPC.remoteComputerOpenMacAppPermission, ['app'], (_event, permission: MacPermission) => (macAppsSupported() && MAC_PERMISSIONS.includes(permission) ? macApps().openPermission(permission) : undefined))
     handle(IPC.localScreenStop, ['local'], () => screen().end('stopped'))
+    handle(IPC.localScreenOverlay, ['local'], event => overlayMessageFor(event.sender))
 }
 
 export function startRemoteComputer(): void {

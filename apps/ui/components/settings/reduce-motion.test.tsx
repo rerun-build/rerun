@@ -170,6 +170,23 @@ describe('setBatteryReducesMotion', () => {
         }
     })
 
+    it('hands the switch to the desktop shell, for its own pages', async () => {
+        const { DESKTOP_SHELL_API_VERSION } = await import('@rerun/contracts')
+        const published: boolean[] = []
+        window.rerunShell = { apiVersion: DESKTOP_SHELL_API_VERSION, capabilities: ['reduceMotion'], reduceMotion: { publish: (on: boolean) => published.push(on) } } as unknown as Window['rerunShell']
+        try {
+            const { MotionPreference } = await import('@/components/layout/MotionPreference')
+            // The same copy of the store as MotionPreference: a test above reset the modules.
+            const motion = await import('@rerun/ui/motion')
+            await render(createElement(MotionPreference, null, null))
+            await act(async () => motion.setReduceMotion(true))
+            await act(async () => motion.setReduceMotion(false))
+            expect(published).toEqual([false, true, false])
+        } finally {
+            delete window.rerunShell
+        }
+    })
+
     it('keeps animations stopped when Reduce motion is turned off on battery', () => {
         setReduceMotion(true)
         setBatteryReducesMotion(true)

@@ -1,6 +1,6 @@
 'use client'
 
-import { setBatteryReducesMotion } from '@rerun/ui/motion'
+import { setBatteryReducesMotion, useAppReducedMotion } from '@rerun/ui/motion'
 import { MotionConfig } from 'motion/react'
 import { useEffect, type ReactNode } from 'react'
 
@@ -23,6 +23,12 @@ export function MotionPreference({ children }: { children: ReactNode }) {
         void shell.batteryMotion.get().then(setBatteryReducesMotion)
         return shell.batteryMotion.onChange(setBatteryReducesMotion)
     }, [])
+
+    // The shell's own pages cannot read the switch: it lives in this page's storage.
+    const appReduces = useAppReducedMotion()
+    useEffect(() => {
+        desktopShell('reduceMotion')?.reduceMotion?.publish(appReduces)
+    }, [appReduces])
 
     return <MotionConfig reducedMotion="user">{children}</MotionConfig>
 }

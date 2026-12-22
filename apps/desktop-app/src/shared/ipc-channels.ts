@@ -1,4 +1,4 @@
-import type { DesktopShellCapability, DesktopShellChannel, DesktopShellPlatform } from '@rerun/contracts'
+import type { DesktopShellCapability, DesktopShellChannel, DesktopShellPlatform, NotchIslandNotch } from '@rerun/contracts'
 
 // The IPC channels between the preload and the main process. Requests go through `invoke`, events
 // come back on the `event:` channels.
@@ -47,6 +47,7 @@ export const IPC = {
     remoteComputerSetMacApp: 'rerun-shell:remote-computer:set-mac-app',
     remoteComputerOpenMacAppPermission: 'rerun-shell:remote-computer:open-mac-app-permission',
     localScreenStop: 'rerun-shell:local:screen-stop',
+    localScreenOverlay: 'rerun-shell:local:screen-overlay',
     coworkerDockPublish: 'rerun-shell:coworker-dock:publish',
     coworkerDockGet: 'rerun-shell:coworker-dock:get',
     coworkerDockOpen: 'rerun-shell:coworker-dock:open',
@@ -71,6 +72,7 @@ export const IPC = {
     notchIslandMarkRead: 'rerun-shell:notch-island:mark-read',
     notchIslandAsk: 'rerun-shell:notch-island:ask',
     batteryMotionGet: 'rerun-shell:battery-motion:get',
+    reduceMotionPublish: 'rerun-shell:reduce-motion:publish',
     aiPlansGet: 'rerun-shell:ai-plans:get',
     browserAttach: 'rerun-shell:browser:attach',
     browserSetBounds: 'rerun-shell:browser:set-bounds',
@@ -137,10 +139,13 @@ export type ScreenOverlayView = {
     app: string
     // The window on the screen, in points.
     bounds: { x: number; y: number; width: number; height: number }
+    // False while a window of another app covers it: no outline nor cursor over the person's work then.
+    windowVisible: boolean
     // Where the coworker last pointed, in points of the screen.
     cursor: { x: number; y: number } | null
     phase: ScreenOverlayPhase
 }
 
-// The view, with where the overlay window itself sits on the screen.
-export type ScreenOverlayMessage = ScreenOverlayView & { origin: { x: number; y: number } }
+// The view, with where the overlay window itself sits on the screen, the camera notch of that screen
+// (a MacBook's, null elsewhere) and whether animations stop on battery.
+export type ScreenOverlayMessage = ScreenOverlayView & { origin: { x: number; y: number }; notch: NotchIslandNotch | null; reduceMotion: boolean }
