@@ -118,6 +118,9 @@
             "declined": "거절됨",
             "sent": "전송됨: “{answer}”",
             "failed": "답변을 보내지 못했어요. 다시 시도하세요."
+        },
+        "recap": {
+            "open": "자세히 보기"
         }
     },
     "widgets": {

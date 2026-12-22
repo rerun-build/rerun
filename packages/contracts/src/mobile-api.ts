@@ -70,6 +70,7 @@ import { coworkerFilesSchema } from './file.js'
 import { libraryTemplateSummarySchema, templateInstallOutcomeSchema, templateInstallRequestSchema } from './template-library.js'
 import { coworkerTableQuerySchema, coworkerTableSchema, engineDbRowsSchema } from './engine-data.js'
 import {
+    checkinPointsResponseSchema,
     foremanEngineConversationSchema,
     foremanEngineFilesSchema,
     foremanEngineMessagesSchema,
@@ -545,6 +546,8 @@ export const mobileApi = {
 
     getForemanEngineFiles: hubEndpoint({ method: 'GET', path: '/api/v1/foreman/files', response: foremanEngineFilesSchema }),
     listForemanConversations: hubEndpoint({ method: 'GET', path: '/api/v1/foreman/conversations', query: conversationListQuerySchema, response: z.array(conversationSchema) }),
+    // The points of a check-in that spoke, under its title on the card pinned on top of « Needs you ».
+    getCheckinPoints: hubEndpoint({ method: 'GET', path: '/api/v1/foreman/conversations/{id}/points', response: checkinPointsResponseSchema }),
     getForemanState: hubEndpoint({ method: 'GET', path: '/api/chat/foreman/state', response: foremanStateSchema }),
     getForemanConversation: hubEndpoint({ method: 'GET', path: '/api/chat/foreman/engine', query: foremanConversationQuerySchema, response: foremanConversationReplySchema }),
     sendForemanMessage: hubEndpoint({ method: 'POST', path: '/api/chat/foreman/engine', body: hubForemanChatRequestSchema, response: 'ui-message-stream', headers: CHAT_HEADERS, errors: { 409: hubErrorSchema } }),

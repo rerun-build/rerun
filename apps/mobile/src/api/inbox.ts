@@ -17,3 +17,7 @@ export async function markInboxRead(caller: Caller, sessionIds: string[]): Promi
 export async function fetchConversationDecision(caller: Caller, sessionId: string): Promise<ConversationDecision> {
     return hub(mobileApi.getConversationDecision, { ...caller, params: { id: sessionId } })
 }
+
+export async function fetchCheckinPoints(caller: Caller, sessionId: string): Promise<string[]> {
+    return (await hub(mobileApi.getCheckinPoints, { ...caller, params: { id: sessionId } })).points
+}

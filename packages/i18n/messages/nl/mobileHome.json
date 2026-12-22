@@ -118,6 +118,9 @@
             "declined": "Geweigerd",
             "sent": "Verzonden: ‘{answer}’",
             "failed": "Je antwoord is niet aangekomen. Probeer het opnieuw."
+        },
+        "recap": {
+            "open": "Details bekijken"
         }
     },
     "widgets": {

@@ -118,6 +118,9 @@
             "declined": "Refuzat",
             "sent": "Trimis: „{answer}”",
             "failed": "Răspunsul nu a fost trimis. Încercați din nou."
+        },
+        "recap": {
+            "open": "Vezi detaliile"
         }
     },
     "widgets": {

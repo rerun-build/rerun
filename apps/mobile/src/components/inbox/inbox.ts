@@ -1,4 +1,4 @@
-import { MENTION_ROW_PREFIX, waitsOnYou, type AgentStatus, type InboxItem, type InboxMention, type InboxStatus } from '@rerun/contracts'
+import { isChiefOfStaffRecap, MENTION_ROW_PREFIX, waitsOnYou, type AgentStatus, type InboxItem, type InboxMention, type InboxStatus } from '@rerun/contracts'
 
 // A row of the inbox: what the hub's inbox lists, or a teammate's `@`, read beside it. A mention's row
 // marks itself read by its own id, which the hub tells from a conversation's.
@@ -17,17 +17,25 @@ export function unseenDoneByAgent(items: readonly InboxRowItem[]): ReadonlyMap<s
     return counts
 }
 
+const newestFirst = (a: InboxRowItem, b: InboxRowItem) => b.updatedAt.localeCompare(a.updatedAt)
+
 // A row answered from the list leaves at once; keyed on its date too, so the same conversation asking again comes back.
 export const settledKeyOf = (item: InboxRowItem) => `${item.id}@${item.updatedAt}`
 
 // What « Needs you » lists, newest first. Finished runs and heads-ups stay on the coworker's row and in its conversation.
 export function waitingRows(items: readonly InboxRowItem[]): InboxRowItem[] {
-    return items.filter(item => waitsOnYou(item.status)).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+    return items.filter(item => waitsOnYou(item.status)).sort(newestFirst)
 }
 
-// What the bell and the app icon count: every run a row of « Needs you » stands for, as the web's tab title does.
+// The newest thing the Chief of Staff has to tell on its own: the card pinned on top of « Needs you ».
+export function recapRowOf(items: readonly InboxRowItem[]): InboxRowItem | null {
+    return items.filter(isChiefOfStaffRecap).sort(newestFirst)[0] ?? null
+}
+
+// What the bell and the app icon count: every run a row of « Needs you » stands for, as the web's tab
+// title does, and the Chief of Staff's card as one.
 export function inboxCount(items: readonly InboxRowItem[]): number {
-    return items.filter(item => waitsOnYou(item.status)).reduce((sum, item) => sum + item.count, 0)
+    return items.filter(item => waitsOnYou(item.status)).reduce((sum, item) => sum + item.count, 0) + (recapRowOf(items) ? 1 : 0)
 }
 
 export function badgeLabel(count: number): string {

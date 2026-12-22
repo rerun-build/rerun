@@ -118,6 +118,9 @@
             "declined": "Abgelehnt",
             "sent": "Gesendet: „{answer}“",
             "failed": "Nicht gesendet. Bitte erneut versuchen."
+        },
+        "recap": {
+            "open": "Details ansehen"
         }
     },
     "widgets": {

@@ -118,6 +118,9 @@
             "declined": "已拒绝",
             "sent": "已发送：“{answer}”",
             "failed": "您的回答未能发送，请重试。"
+        },
+        "recap": {
+            "open": "查看详情"
         }
     },
     "widgets": {

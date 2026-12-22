@@ -1,4 +1,4 @@
-import type { InboxItem } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, type InboxItem } from '@rerun/contracts'
 import { fireEvent, render, screen } from '@testing-library/react-native'
 import { router } from 'expo-router'
 
@@ -15,6 +15,10 @@ jest.mock('@/components/ui/GlassStatus', () => ({ GlassStatus: () => null }))
 jest.mock('@/components/ui/GlassButton', () => {
     const { Text } = jest.requireActual('react-native')
     return { GlassButton: ({ label }: { label: string }) => <Text>{label}</Text> }
+})
+jest.mock('@/components/inbox/ChiefOfStaffCard', () => {
+    const { Text } = jest.requireActual('react-native')
+    return { ChiefOfStaffCard: ({ recap, onOpen }: { recap: InboxRowItem; onOpen: (recap: InboxRowItem) => void }) => <Text onPress={() => onOpen(recap)}>{`card ${recap.title}`}</Text> }
 })
 jest.mock('@/components/inbox/InboxRow', () => {
     const { Text } = jest.requireActual('react-native')
@@ -35,6 +39,7 @@ const approval = item('approval', { status: 'awaiting_approval', updatedAt: '202
 const error = item('error', { status: 'error' })
 const done = item('done', { count: 3 })
 const headsUp = item('heads-up', { status: 'awaiting_ack' })
+const recap = item('recap', { agentId: FOREMAN_AGENT_ID, status: 'awaiting_ack', title: 'Your morning', sessionId: 'cos-1' })
 const mention = mentionRowOf({ id: 'n-1', conversationId: 's9', agentId: 'a1', agentName: 'Closer', authorName: 'Alice Martin', authorAvatarUrl: null, boxName: 'Sales', message: '@bruno look', messageId: 'engine-42', createdAt: '2026-11-19T08:00:00Z' })
 
 describe('Needs you on the phone', () => {
@@ -110,4 +115,19 @@ describe('Needs you on the phone', () => {
         expect(screen.queryByText('row approval')).toBeNull()
     })
 
+    it('pins the Chief of Staff\'s card on top, without « All settled » under it', async () => {
+        mockInbox.items = [recap, done]
+        await render(<InboxSheet />)
+        expect(screen.getByText('card Your morning')).toBeTruthy()
+        expect(screen.queryByText('All settled')).toBeNull()
+    })
+
+    it('opens the Chief of Staff\'s conversation from its card and marks the heads-up read', async () => {
+        mockInbox.items = [recap, approval]
+        await render(<InboxSheet />)
+        await fireEvent.press(screen.getByText('card Your morning'))
+        expect(mockInbox.markRead).toHaveBeenCalledWith([recap])
+        expect(router.push).toHaveBeenCalledWith({ pathname: '/chat/[id]', params: { id: 'cos-1' } })
+        expect(screen.queryByText('card Your morning')).toBeNull()
+    })
 })

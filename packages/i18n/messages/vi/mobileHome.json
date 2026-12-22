@@ -118,6 +118,9 @@
             "declined": "Đã từ chối",
             "sent": "Đã gửi: “{answer}”",
             "failed": "Câu trả lời của bạn chưa được gửi đi. Hãy thử lại."
+        },
+        "recap": {
+            "open": "Xem chi tiết"
         }
     },
     "widgets": {

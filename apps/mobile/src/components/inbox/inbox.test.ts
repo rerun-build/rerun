@@ -1,6 +1,8 @@
 import type { InboxItem } from '@rerun/contracts'
 
-import { badgeLabel, inboxCount, mentionRowOf, unseenDoneByAgent, waitingRows } from '@/components/inbox/inbox'
+import { FOREMAN_AGENT_ID } from '@rerun/contracts'
+
+import { badgeLabel, inboxCount, mentionRowOf, recapRowOf, unseenDoneByAgent, waitingRows } from '@/components/inbox/inbox'
 
 const item = (patch: Partial<InboxItem>): InboxItem => ({ id: 'i1', sessionId: 's1', sessionIds: ['s1'], agentId: 'a1', agentName: 'Scout', status: 'awaiting_question', title: 'Leads', message: null, updatedAt: '2026-10-22T10:00:00Z', count: 1, ...patch })
 
@@ -34,5 +36,14 @@ describe('inbox', () => {
         const mention = mentionRowOf({ id: 'n-1', conversationId: 's9', agentId: 'a1', agentName: 'Closer', authorName: 'Alice Martin', authorAvatarUrl: null, boxName: 'Sales', message: '@bruno look', messageId: 'engine-42', createdAt: '2026-10-22T11:00:00Z' })
         expect(waitingRows([item({ id: 'done', status: 'done' }), mention]).map(row => row.id)).toEqual(['mention:n-1'])
         expect(mention).toMatchObject({ sessionId: 's9', sessionIds: ['mention:n-1'] })
+    })
+
+    it('pins the Chief of Staff\'s newest heads-up as its card, and counts the card as one', () => {
+        const older = item({ id: 'recap-old', agentId: FOREMAN_AGENT_ID, status: 'awaiting_ack', updatedAt: '2026-10-22T08:00:00Z' })
+        const newer = item({ id: 'recap-new', agentId: FOREMAN_AGENT_ID, status: 'awaiting_ack', updatedAt: '2026-10-22T09:00:00Z' })
+        const coworkerHeadsUp = item({ id: 'ack', status: 'awaiting_ack', updatedAt: '2026-10-22T12:00:00Z' })
+        expect(recapRowOf([older, coworkerHeadsUp, newer])?.id).toBe('recap-new')
+        expect(recapRowOf([coworkerHeadsUp])).toBeNull()
+        expect(inboxCount([older, newer, coworkerHeadsUp, item({ id: 'ask' })])).toBe(2)
     })
 })

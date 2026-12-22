@@ -70,6 +70,11 @@ export const CHECKIN_POINTS_MAX = 5
 export const CHECKIN_POINT_MAX = 160
 export const checkinPointsSchema = z.array(z.string().trim().min(1).max(CHECKIN_POINT_MAX)).max(CHECKIN_POINTS_MAX)
 
+// GET /api/v1/foreman/conversations/{id}/points: the points of one of the caller's check-in threads, for
+// the card the app pins on top of « Needs you ». Read leniently: a newer hub may allow more of them.
+export const checkinPointsResponseSchema = z.object({ points: z.array(z.string()) })
+export type CheckinPointsResponse = z.infer<typeof checkinPointsResponseSchema>
+
 // A thread the Chief of Staff opened on its own to tell something (a check-in that spoke, a heads-up of
 // one of its routines): it waits to be read, not answered, and the newest is the card pinned on top of
 // « Needs you ».

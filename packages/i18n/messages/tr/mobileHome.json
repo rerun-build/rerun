@@ -118,6 +118,9 @@
             "declined": "Reddedildi",
             "sent": "Gönderildi: “{answer}”",
             "failed": "Yanıtınız iletilemedi. Tekrar deneyin."
+        },
+        "recap": {
+            "open": "Ayrıntıları gör"
         }
     },
     "widgets": {

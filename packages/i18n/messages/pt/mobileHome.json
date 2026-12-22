@@ -118,6 +118,9 @@
             "declined": "Recusado",
             "sent": "Enviado: “{answer}”",
             "failed": "Sua resposta não foi enviada. Tente de novo."
+        },
+        "recap": {
+            "open": "Ver detalhes"
         }
     },
     "widgets": {

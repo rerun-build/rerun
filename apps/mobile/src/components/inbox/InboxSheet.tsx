@@ -6,7 +6,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
 import { HomeSkeleton } from '@/components/home/HomeSkeleton'
-import { settledKeyOf, waitingRows, type InboxRowItem } from '@/components/inbox/inbox'
+import { ChiefOfStaffCard } from '@/components/inbox/ChiefOfStaffCard'
+import { recapRowOf, settledKeyOf, waitingRows, type InboxRowItem } from '@/components/inbox/inbox'
 import { InboxRow } from '@/components/inbox/InboxRow'
 import { AppText } from '@/components/ui/AppText'
 import { GlassButton } from '@/components/ui/GlassButton'
@@ -17,8 +18,8 @@ import { FADE_IN, FADE_OUT, layoutTransition as layout } from '@/theme/motion'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 
-// The web's « Needs you »: one list of what blocks on the person, newest first, answered on the row
-// when there is a decision to make.
+// The web's « Needs you »: the Chief of Staff's card pinned on top, then one list of what blocks on the
+// person, newest first, answered on the row when there is a decision to make.
 export function InboxSheet() {
     const theme = useTheme()
     const insets = useSafeAreaInsets()
@@ -30,6 +31,7 @@ export function InboxSheet() {
     // the read that follows drops the row before its receipt could show.
     const [held, setHeld] = useState<ReadonlyMap<string, InboxRowItem>>(new Map())
     const rows = inbox.state === 'ready' ? waitingRows([...inbox.items.filter(item => !held.has(item.id)), ...held.values()]).filter(item => !settled.has(settledKeyOf(item))) : []
+    const recap = inbox.state === 'ready' ? recapRowOf(inbox.items.filter(item => !settled.has(settledKeyOf(item)))) : null
 
     // A mention is read once opened, on the message it was made in, as on the web; a request stays until it is answered.
     const open = (item: InboxRowItem) => {
@@ -37,6 +39,14 @@ export function InboxSheet() {
         router.back()
         const message = item.status === 'mentioned' ? item.mention.messageId : null
         router.push({ pathname: '/chat/[id]', params: { id: item.sessionId, to: item.agentId, ...(message && { message }) } })
+    }
+
+    // Read once opened: the Chief of Staff's conversation does not clear a heads-up on its own.
+    const openRecap = (item: InboxRowItem) => {
+        setSettled(current => new Set(current).add(settledKeyOf(item)))
+        inbox.markRead([item])
+        router.back()
+        router.push({ pathname: '/chat/[id]', params: { id: item.sessionId } })
     }
 
     const hold = (item: InboxRowItem, keep: boolean) =>
@@ -75,7 +85,9 @@ export function InboxSheet() {
                 </View>
             )}
 
-            {inbox.state === 'ready' && rows.length === 0 && (
+            {recap && <ChiefOfStaffCard key={recap.id} recap={recap} onOpen={openRecap} />}
+
+            {inbox.state === 'ready' && rows.length === 0 && !recap && (
                 <Animated.View entering={FADE_IN} style={{ alignItems: 'center', gap: spacing.sm, paddingHorizontal: spacing.xl, paddingTop: spacing.xxl }}>
                     <GlassStatus size="lg" animated />
                     <AppText variant="headline">{t('settled')}</AppText>

@@ -118,6 +118,9 @@
             "declined": "Declined",
             "sent": "Sent: “{answer}”",
             "failed": "Your answer did not go through. Try again."
+        },
+        "recap": {
+            "open": "See details"
         }
     },
     "widgets": {
