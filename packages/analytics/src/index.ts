@@ -49,6 +49,7 @@ export function expertDistinctId(expert: { id: string; email?: string | null }):
 // coworker, or the one an account moves to from its settings.
 export type PhoneVerificationContext = 'sign_in' | 'prompt' | 'settings'
 export type CaptchaProvider = 'turnstile' | 'hcaptcha'
+export type DesktopWindowProp = 'quick_ask' | 'coworker_dock' | 'notch_island'
 export type PhoneDeliveryStatus = 'sent' | 'delivered' | 'undelivered' | 'failed' | 'verified'
 
 export type OnboardingArrival = 'template' | 'share' | 'prompt' | 'none'
@@ -315,8 +316,6 @@ export interface AnalyticsEventMap {
     // The welcome page handed over to the Chief of Staff. `engine` is false when they went in while
     // their machine had not answered yet.
     onboarding_completed: { engine: boolean }
-    // The chips under a freshly built team: 'open_chat', 'billing', or the label of a request sent to the foreman.
-    onboarding_next_step_clicked: { step: string }
     // The board's getting-started checklist. `completed` is server-side, the moment the thing exists;
     // `clicked` is the step handed to the Foreman, `skipped` one passed by someone who works alone,
     // never reported as completed. Kept apart from `onboarding_step_*`, the funnel's.
@@ -329,20 +328,6 @@ export interface AnalyticsEventMap {
     trial_extended: { days: number; source: 'getting_started' | 'more_time'; step?: 'ai_provider' | 'work_tool' | 'invite' }
     // The logos ticked under the line of work: how many, and whether they changed the guess of the sector.
     onboarding_tools_answered: { count: number; changed: boolean }
-    // The welcome card's submit. `industry` is where the card ended: picked by hand, or decided from
-    // their site while they answered.
-    onboarding_website_submitted: { provided: boolean; industry?: string }
-    // One per site the card read in the background, so it is a success rate of the read, not a count
-    // of people: a pause while typing reads the address as it stands.
-    onboarding_company_analyzed: { ok: boolean }
-    // The interview's first question: how many jobs the foreman offered and how many they took, two
-    // and one since the question became a two-button card. `custom` says they wrote their own
-    // instead of taking one of the offered jobs, which that card cannot do.
-    onboarding_use_cases_selected: { proposed: number; selected: number; custom: boolean }
-    // Every two-button card of the interview, however it closed: `picked` a button, `neither` of them,
-    // answered by typing in the composer instead, closed, or left open on a reload. `neither` over
-    // the total is how often the foreman guessed both answers wrong.
-    onboarding_either_answered: { outcome: 'picked' | 'neither' | 'typed' | 'dismissed' | 'abandoned' }
     // Every answer to the plan card, a "Change something" included: the confirmed ones against the
     // others is how many rounds a plan takes. The starter pack answers it once, with `via` and the
     // slugs of the templates `picked` off its cards.
@@ -350,9 +335,6 @@ export interface AnalyticsEventMap {
     // The answer to the trial card, for a workspace whose plan was not already on when the plan
     // closed. `reason` is why it did not start: a card that already spent a trial, or the form closed.
     onboarding_checkout_answered: { ok: boolean; reason?: 'trial_refused' | 'dismissed' | 'pending' }
-    // The foreman offering to hand a stuck user to the team, and whether they sent it: offered without
-    // being sent is someone who kept typing instead, which says whether the offer came too early.
-    onboarding_help_answered: { sent: boolean }
     // The build the app runs once the plan is confirmed. `error` is a build that threw before
     // returning anything; `failed` counts the agents that could not be created in a build that did.
     onboarding_team_built: { agents: number; failed: number; error: boolean }
@@ -384,6 +366,10 @@ export interface AnalyticsEventMap {
     // (RER-1281). A pick goes out as `connection_cta_clicked` with `source: 'found_plans_<plan>'`.
     found_plans_shown: { plans: string[] }
     found_plans_later: { plans: string[] }
+    // A message sent from one of the desktop app's small windows, which send no pageview of their own:
+    // a question typed or dictated in Quick ask, a message in the coworker dock, an answer to a request
+    // in the notch island.
+    desktop_window_message_sent: { window: DesktopWindowProp; to: 'chief_of_staff' | 'coworker'; input?: 'typed' | 'voice' }
     // A workspace's own AI credential saved, which is what `connection_cta_clicked` cannot say. A
     // `reconnect` is the same connection signed in again, so a first connection is the first of
     // these for a person, or any with another surface.
@@ -404,7 +390,6 @@ export interface AnalyticsEventMap {
     whatsapp_message_status: { template_key: string; status: 'delivered' | 'read' | 'failed' | 'rejected'; error_code?: string; meta_error_code?: string; workspace_id?: number }
 
     api_key_created: { type: 'read_only' | 'full' | 'custom' }
-    agent_import_prepared: { source: string }
 
     // A section of a landing page, once per pageview, the first time half of it (or half of the screen)
     // shows. `order` is its rank on the page from 1, `page` the path without its locale.

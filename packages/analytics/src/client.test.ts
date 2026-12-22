@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const posthog = vi.hoisted(() => ({
     init: vi.fn(),
+    capture: vi.fn(),
     startSessionRecording: vi.fn(),
     stopSessionRecording: vi.fn(),
     set_config: vi.fn(),
@@ -59,6 +60,35 @@ describe('startAnalytics', () => {
         expect(posthog.startSessionRecording).not.toHaveBeenCalled()
         expect(posthog.stopSessionRecording).toHaveBeenCalledOnce()
         expect(posthog.config).toMatchObject({ capture_heatmaps: undefined, capture_dead_clicks: undefined })
+    })
+})
+
+describe('startEventAnalytics', () => {
+    it('sends explicit events and errors, never a pageview, a click, a web vital or a replay', async () => {
+        const { startEventAnalytics, setSessionReplay, track } = await freshClient()
+        startEventAnalytics({ token: 't' })
+        expect(posthog.init.mock.calls[0][1]).toMatchObject({
+            autocapture: false,
+            capture_pageview: false,
+            capture_pageleave: false,
+            capture_performance: false,
+            capture_heatmaps: false,
+            capture_dead_clicks: false,
+            disable_session_recording: true,
+            capture_exceptions: true,
+        })
+        setSessionReplay(true)
+        firstGesture()
+        expect(posthog.startSessionRecording).not.toHaveBeenCalled()
+        track('desktop_window_message_sent', { window: 'coworker_dock', to: 'coworker' })
+        expect(posthog.capture).toHaveBeenCalledWith('desktop_window_message_sent', { window: 'coworker_dock', to: 'coworker' }, {})
+    })
+
+    it('never starts a second instance over a page already measured', async () => {
+        const { startAnalytics, startEventAnalytics } = await freshClient()
+        startAnalytics({ token: 't' })
+        startEventAnalytics({ token: 't' })
+        expect(posthog.init).toHaveBeenCalledOnce()
     })
 })
 

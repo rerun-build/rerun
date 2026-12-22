@@ -1,5 +1,5 @@
-import { ANALYTICS_OFF_ATTRIBUTE, SESSION_REPLAY_OFF_ATTRIBUTE, SESSION_REPLAY_WORKSPACE_ATTRIBUTE } from '@rerun/contracts'
-import { startAnalytics, startSessionReplay, stopAnalytics } from '@rerun/analytics/client'
+import { ANALYTICS_OFF_ATTRIBUTE, COWORKER_DOCK_PATH, NOTCH_ISLAND_PATH, QUICK_ASK_PATH, SESSION_REPLAY_OFF_ATTRIBUTE, SESSION_REPLAY_WORKSPACE_ATTRIBUTE } from '@rerun/contracts'
+import { startAnalytics, startEventAnalytics, startSessionReplay, stopAnalytics } from '@rerun/analytics/client'
 
 import { isAdminEmail } from '@/lib/auth/admin-emails'
 import { readTabWorkspace, readUrlWorkspace } from '@/lib/workspace/tab-workspace'
@@ -10,10 +10,24 @@ import { readTabWorkspace, readUrlWorkspace } from '@/lib/workspace/tab-workspac
 // page a coworker published is not: its visitors are its author's, the server marks it on <html>.
 const NON_ANALYTICS_PREFIXES = ['/render/', '/og/', '/desktop-view', '/diagram-embed']
 
+// The desktop app's small windows around its main one load pages of the app: counted as pages, they
+// made a third of the desktop's pageviews. They send their own events and errors only.
+const EVENTS_ONLY_PATHS = [QUICK_ASK_PATH, COWORKER_DOCK_PATH, NOTCH_ISLAND_PATH]
+
+function onPathStartingWith(prefixes: readonly string[]): boolean {
+    return prefixes.some(prefix => window.location.pathname.startsWith(prefix))
+}
+
 export function isAnalyticsSurface(): boolean {
     if (typeof window === 'undefined') return false
     if (document.documentElement.hasAttribute(ANALYTICS_OFF_ATTRIBUTE)) return false
-    return !NON_ANALYTICS_PREFIXES.some(prefix => window.location.pathname.startsWith(prefix))
+    return !onPathStartingWith(NON_ANALYTICS_PREFIXES) && !onPathStartingWith(EVENTS_ONLY_PATHS)
+}
+
+export function isEventsOnlySurface(): boolean {
+    if (typeof window === 'undefined') return false
+    if (document.documentElement.hasAttribute(ANALYTICS_OFF_ATTRIBUTE)) return false
+    return onPathStartingWith(EVENTS_ONLY_PATHS)
 }
 
 // The flag PostHog's internal cohort reads, set only when it holds: a `false` would clear it on a
@@ -57,6 +71,10 @@ export function startAppAnalytics() {
         // reached account_created. First-write-wins, the landing keeps priority when both run.
         captureAttribution: true,
     })
+}
+
+export function startAppEventAnalytics() {
+    startEventAnalytics(posthogRuntime())
 }
 
 // What remains after a refusal: replay alone, with no cookie, no localStorage and no identity.

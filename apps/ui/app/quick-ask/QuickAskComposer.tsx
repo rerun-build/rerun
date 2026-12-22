@@ -13,6 +13,7 @@ import { handOverQuickAsk, QUICK_ASK_MAX_LENGTH } from '@/lib/desktop-shell/quic
 import { isTalkKey } from '@/lib/foreman/push-to-talk'
 import { CheckIcon, MicIcon, XIcon } from '@/lib/icons'
 import { transcribeVoiceRecording } from '@/lib/voice/client'
+import { track } from '@rerun/analytics/client'
 import { bestEffort } from '@rerun/contracts'
 import { Badge } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
@@ -81,10 +82,12 @@ export function QuickAskComposer() {
         return () => window.removeEventListener('focus', focus)
     }, [step])
 
-    const handOver = useCallback((message: string) => {
+    // Sent at once: the window hides as soon as the question leaves it.
+    const handOver = useCallback((message: string, input: 'typed' | 'voice') => {
         const shell = desktopShell('quickAsk')
         if (!shell) return
         handOverQuickAsk(message)
+        track('desktop_window_message_sent', { window: 'quick_ask', to: 'chief_of_staff', input }, { leavingPage: true })
         shell.quickAsk.sent('/')
     }, [])
 
@@ -126,7 +129,7 @@ export function QuickAskComposer() {
             }
             setStep('sent')
             setTimeout(() => {
-                handOver(transcript)
+                handOver(transcript, 'voice')
                 setStep('text')
             }, SENT_MS)
         } catch {
@@ -215,7 +218,7 @@ export function QuickAskComposer() {
     const send = () => {
         const message = text.trim()
         if (!message || unavailable || !desktopShell('quickAsk')) return
-        handOver(message)
+        handOver(message, 'typed')
         // Only what was typed leaves the field: a draft outlives a question asked out loud.
         setText('')
     }

@@ -1,5 +1,6 @@
 'use client'
 
+import { track } from '@rerun/analytics/client'
 import { withoutLastTurn } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -197,6 +198,7 @@ export function useDockChat(entryId: string, revision: string) {
                 return false
             }
             const accepted = await answered
+            if (accepted) track('desktop_window_message_sent', { window: 'coworker_dock', to: isForeman ? 'chief_of_staff' : 'coworker' })
             // Another conversation was opened meanwhile: the one on screen keeps its messages, and the field what is in it.
             if (opening.current !== ticket) return true
             if (!accepted) setMessages(withoutLastTurn)

@@ -35,7 +35,10 @@ import { campaignPropertiesOf, firstClickId, isCampaignParam, isPaidVisit, PASSI
 // without a byte written to the device, without an identity on it and without a single analytics
 // event. `storageAllowed` stays false there, which is what keeps `track` and `identifyPerson`
 // closed even though the instance is live.
-type AnalyticsMode = 'off' | 'replay' | 'full'
+//
+// `events` is a page that is not a page to the visitor: a small window of the desktop app around its
+// main one. Its explicit events and its errors go out, never a pageview, a click, a web vital or a replay.
+type AnalyticsMode = 'off' | 'replay' | 'events' | 'full'
 
 let storageAllowed = false
 let mode: AnalyticsMode = 'off'
@@ -127,6 +130,18 @@ const POSTHOG_REPLAY_ONLY_CONFIG = {
     capture_heatmaps: false,
     disable_surveys: true,
     before_send: replaySnapshotsOnly,
+} as const
+
+const POSTHOG_EVENTS_ONLY_CONFIG = {
+    ...POSTHOG_BASE_CONFIG,
+    autocapture: false,
+    capture_pageview: false,
+    capture_pageleave: false,
+    capture_performance: false,
+    capture_heatmaps: false,
+    capture_dead_clicks: false,
+    disable_session_recording: true,
+    disable_surveys: true,
 } as const
 
 // An event sent as the page goes away can die in the batch queue: PostHog has already flushed it on
@@ -423,7 +438,7 @@ export function startAnalytics({
     // A deployment without a token has analytics deliberately off (staging, local dev). The `rr_*`
     // cookies still work there, which is what makes the funnel testable without a PostHog project. A
     // loopback host gets the same.
-    if (!token || mode === 'full' || onLoopbackHost()) return
+    if (!token || mode === 'full' || mode === 'events' || onLoopbackHost()) return
 
     // An instance already running for the replay alone cannot be widened in place: its persistence,
     // its autocapture and its `before_send` are all read at `init`. So the visitor who accepts
@@ -453,6 +468,15 @@ export function startAnalytics({
         recorderArmed = true
         applyReplay()
     })
+}
+
+// Only ever called with consent: a refusal starts nothing on such a page, not even the replay. The
+// recorder is never armed, so a later `setSessionReplay` cannot start one.
+export function startEventAnalytics({ token, debug = false }: PosthogRuntime) {
+    storageAllowed = true
+    if (!token || mode !== 'off' || onLoopbackHost()) return
+    mode = 'events'
+    posthog.init(token, { ...POSTHOG_EVENTS_ONLY_CONFIG, debug })
 }
 
 // The one measurement a refusal does not switch off. Only ever called for a visitor who refused,
@@ -549,7 +573,7 @@ export function stopAnalytics(replay?: PosthogRuntime) {
     // The reload is what hands the replay over: the page comes back with the refusal in the cookie,
     // and the app starts PostHog again in replay-only mode. Nothing to hand over when it was never
     // running, so that case starts the replay on the spot.
-    if (mode === 'full') {
+    if (mode === 'full' || mode === 'events') {
         posthog.set_config({ disable_persistence: true })
         location.reload()
         return

@@ -1,6 +1,7 @@
 'use client'
 
-import type { CoworkerDockNote, CrewMember, NotchIslandView } from '@rerun/contracts'
+import { track } from '@rerun/analytics/client'
+import { agentKindOfEngineId, type CoworkerDockNote, type CrewMember, type NotchIslandView } from '@rerun/contracts'
 import { BuddyLooksProvider } from '@rerun/ui/iso-grid'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
@@ -121,8 +122,10 @@ export function NotchIslandWindow() {
         async (_request: IslandRequest, value: string) => {
             if (!note) return
             const outcome = await send(value)
-            if (outcome === 'sent') dismiss()
-            else openInApp(note)
+            if (outcome !== 'sent') return openInApp(note)
+            // Sent at once: the island folds away right after.
+            track('desktop_window_message_sent', { window: 'notch_island', to: agentKindOfEngineId(note.agentId) === 'foreman' ? 'chief_of_staff' : 'coworker' }, { leavingPage: true })
+            dismiss()
         },
         [note, send, dismiss, openInApp]
     )
