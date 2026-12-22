@@ -1,7 +1,8 @@
-import { CUSTOM_ENDPOINT_REFUSED, SUBSCRIPTION_LIMIT } from '@rerun/contracts'
+import { CUSTOM_ENDPOINT_REFUSED, SUBSCRIPTION_LIMIT, type CustomRetryPolicy } from '@rerun/contracts'
+import { APICallError, type LanguageModelMiddleware } from 'ai'
 import { Agent as UndiciAgent } from 'undici'
 import { refusalMessageOf, refusalResponse } from '../lib/refusal-body.js'
-import { waitingOutRateLimits, waitOrStop, type RateLimitReading, type Wait } from './rate-limit-wait.js'
+import { retryingPassingFailures, waitingOutRateLimits, waitOrStop, type RateLimitReading, type Wait } from './rate-limit-wait.js'
 
 // A local model on modest hardware reads a long prompt for minutes before its first token, and
 // sends no response header until then: past the five minutes Node allows, the request is dropped and
@@ -100,11 +101,40 @@ const CUSTOM_ENDPOINT_RATE_LIMITS: RateLimitReading = { waitsOut: body => !SUBSC
 // xAI answers a spent account with `{ error: "<sentence>" }`, which the OpenAI SDK skips for the bare
 // "Payment Required", and the chat reads that as Rerun credits used up. What a 402 means is up to
 // each server, so its own words are kept, under a sentence the chat shows as it is.
-export function customEndpointFetch(inner: typeof fetch = fetch, wait: Wait = waitOrStop): typeof fetch {
+// `retry`: the attempts its owner set on the connection, null for the 429 alone to be waited out.
+export function customEndpointFetch(inner: typeof fetch = fetch, wait: Wait = waitOrStop, retry: CustomRetryPolicy | null = null): typeof fetch {
     return async (input, init) => {
-        const response = await waitingOutRateLimits(() => inner(input, { ...init, dispatcher: customEndpointDispatcher } as RequestInit), init?.signal, wait, CUSTOM_ENDPOINT_RATE_LIMITS)
+        const send = () => inner(input, { ...init, dispatcher: customEndpointDispatcher } as RequestInit)
+        const response = retry ? await retryingPassingFailures(send, init?.signal, wait, CUSTOM_ENDPOINT_RATE_LIMITS, retry) : await waitingOutRateLimits(send, init?.signal, wait, CUSTOM_ENDPOINT_RATE_LIMITS)
         if (response.status !== 402) return withStringContentsResponse(response)
         const text = await response.text()
         return refusalResponse(response, text, `${CUSTOM_ENDPOINT_REFUSED}: ${reasonOf(text, response.statusText)}`, 'custom')
     }
+}
+
+// With the attempts its owner set, the fetch above already made all of them: the SDK's own retries
+// on top would send each request three times as often, in a run as in a compaction, a side question
+// or a look at an image. A failure that reaches the SDK is therefore its last.
+function asLastAttempt(error: unknown): unknown {
+    if (!APICallError.isInstance(error) || !error.isRetryable) return error
+    const { message, url, requestBodyValues, statusCode, responseHeaders, responseBody, cause, data } = error
+    return new APICallError({ message, url, requestBodyValues, statusCode, responseHeaders, responseBody, cause, data, isRetryable: false })
+}
+
+export const ownAttemptsMiddleware: LanguageModelMiddleware = {
+    specificationVersion: 'v3',
+    wrapGenerate: async ({ doGenerate }) => {
+        try {
+            return await doGenerate()
+        } catch (error) {
+            throw asLastAttempt(error)
+        }
+    },
+    wrapStream: async ({ doStream }) => {
+        try {
+            return await doStream()
+        } catch (error) {
+            throw asLastAttempt(error)
+        }
+    },
 }

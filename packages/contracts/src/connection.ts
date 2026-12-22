@@ -8,6 +8,7 @@ import { KIMI_DEFAULT_MODEL, kimiModelId } from './kimi.js'
 import { reasoningEffortSchema } from './reasoning-effort.js'
 import { azureConfigSchema } from './azure.js'
 import { COPILOT_DEFAULT_MODEL, COPILOT_TONES } from './microsoft.js'
+import { CUSTOM_RETRY_FIELDS, customRetryViewSchema } from './custom-retry.js'
 
 // The API a `custom` endpoint is spoken to in. Azure's reasoning models refuse tools over chat
 // completions and take them over Responses.
@@ -44,6 +45,7 @@ export const connectionConfigSchema = z.object({
     vision: z.boolean().optional(),
     // Absent is `chat`, what every endpoint was spoken to in before the choice existed.
     wire: customWireSchema.optional(),
+    ...CUSTOM_RETRY_FIELDS,
     ...SWEPT_CATALOG_FIELDS,
     // The deployments of a Microsoft Azure resource, their format and their limits, and the models its
     // subscription had no quota for. Absent on every other provider.
@@ -235,6 +237,7 @@ export const updateConnectionSchema = z.object({
     contextWindow: z.number().int().positive().nullable().optional(),
     vision: z.boolean().optional(),
     wire: customWireSchema.optional(),
+    ...CUSTOM_RETRY_FIELDS,
     ...SWEPT_CATALOG_FIELDS,
     azure: azureConfigSchema.optional(),
 })
@@ -569,6 +572,7 @@ export const aiConnectionViewSchema = z.object({
     baseUrl: z.string(),
     extraModels: z.array(z.string()),
     planWindows: z.array(planWindowViewSchema),
+    retry: customRetryViewSchema.optional(),
 })
 export type AiConnectionView = z.infer<typeof aiConnectionViewSchema>
 

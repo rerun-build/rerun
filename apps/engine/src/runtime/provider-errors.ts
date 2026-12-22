@@ -207,7 +207,7 @@ function isServerError(error: unknown): boolean {
 // closed") or the socket dies under it, and the AI SDK's for a request that never got an answer.
 const CONNECTION_CUT = /^terminated\b|TypeError: terminated|other side closed|socket hang up|Cannot connect to API|\b(ECONNRESET|EPIPE|UND_ERR_SOCKET)\b/i
 
-function isConnectionLost(error: unknown): boolean {
+export function isConnectionLost(error: unknown): boolean {
     const cause = RetryError.isInstance(error) ? error.lastError : error
     const nested = (cause as { cause?: unknown })?.cause
     return [cause, nested].some(e => CONNECTION_CUT.test(errorText(e)) || UNREACHABLE.test(errorText(e)))

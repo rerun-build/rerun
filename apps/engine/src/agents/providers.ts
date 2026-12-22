@@ -10,7 +10,7 @@ import type { ContextOccupancy, McpServer, Provider, ReasoningEffort } from '@re
 import { env } from '../config/env.js'
 import { codexHasAgentsSwitch, codexPath } from '../runtime/codex-cli.js'
 import { claudeConfigDir, codexHomeDir } from '../config/paths.js'
-import { CONNECTION_TOKEN_KEY, PROMPT_CACHE_TTL_HEADER, RERUN_CONNECTION_ID, customHeadersOf, trimBaseUrl } from '@rerun/contracts'
+import { CONNECTION_TOKEN_KEY, PROMPT_CACHE_TTL_HEADER, RERUN_CONNECTION_ID, customHeadersOf, customRetryPolicy, trimBaseUrl } from '@rerun/contracts'
 import { childProcessEnv, envOverlay } from '../lib/child-env.js'
 import type { RunMcpServer } from '../tools/mcp-relay.js'
 import { claudeMcpConfig, codexMcpConfig, codexRelayOverrides, type CodexConfigOverrides, type ScreenshotLookup } from './cli-mcp-config.js'
@@ -34,7 +34,7 @@ import { kimiLanguageModel } from './kimi.js'
 import { azureAnthropicModel, azureTarget } from './azure.js'
 import { copilotLanguageModel } from './microsoft/model.js'
 import { MICROSOFT_AGENT_KEY, ensureMicrosoftToken } from '../connections/microsoft-token.js'
-import { customEndpointFetch } from './custom-endpoint-fetch.js'
+import { customEndpointFetch, ownAttemptsMiddleware } from './custom-endpoint-fetch.js'
 import { googleFetch } from './google-fetch.js'
 import { chatThenResponsesModel, customResponsesMiddleware } from './custom-endpoint-wire.js'
 import { opencodeChatReasoningMiddleware, opencodeUsageMiddleware } from './opencode-stream.js'
@@ -360,7 +360,7 @@ function customOptions(agent: LoadedAgent): NonNullable<Parameters<typeof create
         apiKey: connectionEnv(agent)[CONNECTION_TOKEN_KEY.custom] || 'none',
         headers: customHeadersOf(connectionEnv(agent)),
         baseURL: (agent.resolved.connection?.config.baseUrl ?? '').trim().replace(/\/+$/, ''),
-        fetch: customEndpointFetch(),
+        fetch: customEndpointFetch(undefined, undefined, customRetryPolicy(agent.resolved.connection?.config ?? {})),
     }
 }
 
@@ -377,7 +377,8 @@ function openaiCompatibleModel(options: NonNullable<Parameters<typeof createOpen
 }
 
 function customLanguageModel(agent: LoadedAgent, model: string): WrappedModel {
-    return openaiCompatibleModel(customOptions(agent), model, agent.resolved.connection?.config.wire)
+    const wrapped = openaiCompatibleModel(customOptions(agent), model, agent.resolved.connection?.config.wire)
+    return customRetryPolicy(agent.resolved.connection?.config ?? {}) ? { ...wrapped, middleware: [ownAttemptsMiddleware, ...wrapped.middleware] } : wrapped
 }
 
 // An Azure deployment, in the format of the model it serves: Claude over Anthropic's Messages, OpenAI's

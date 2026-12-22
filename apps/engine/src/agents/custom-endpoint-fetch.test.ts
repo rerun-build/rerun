@@ -1,7 +1,7 @@
 import { createOpenAI } from '@ai-sdk/openai'
 import { APICallError, generateText, streamText, wrapLanguageModel } from 'ai'
 import { describe, expect, it, vi } from 'vitest'
-import { customEndpointFetch } from './custom-endpoint-fetch.js'
+import { customEndpointFetch, ownAttemptsMiddleware } from './custom-endpoint-fetch.js'
 import { opencodeChatReasoningMiddleware } from './opencode-stream.js'
 import { classifyProviderError } from '../runtime/provider-errors.js'
 
@@ -133,6 +133,112 @@ describe('customEndpointFetch on a 429', () => {
         const inner = answeringInTurn({ 'retry-after': '20' }, 'ok')
         const stop = new AbortController()
         const waiting = customEndpointFetch(inner as unknown as typeof fetch)(url, { method: 'POST', body: '{}', signal: stop.signal })
+        await vi.waitFor(() => expect(inner).toHaveBeenCalledTimes(1))
+        stop.abort()
+        await expect(waiting).rejects.toMatchObject({ name: 'AbortError' })
+        expect(inner).toHaveBeenCalledTimes(1)
+    })
+})
+
+describe('customEndpointFetch with the attempts its owner set (RER-1514)', () => {
+    const url = 'http://flaky.example/v1/chat/completions'
+    const TEN_AT_THIRTY = { attempts: 10, delayMs: 30_000 }
+
+    // Each call takes the next answer: a status with its headers, a cut, or 'ok' for a 200.
+    type Answer = { status: number; headers?: Record<string, string>; body?: string } | 'cut' | 'ok'
+    function answeringInTurn(...answers: Answer[]) {
+        return vi.fn(async () => {
+            const next = answers.shift() ?? 'ok'
+            if (next === 'ok') return new Response('{"ok":true}', { status: 200, headers: { 'Content-Type': 'application/json' } })
+            if (next === 'cut') throw new TypeError('fetch failed', { cause: Object.assign(new Error('read ECONNRESET'), { code: 'ECONNRESET' }) })
+            return new Response(next.body ?? '{"error":"down"}', { status: next.status, headers: { 'Content-Type': 'application/json', ...next.headers } })
+        })
+    }
+
+    async function fetchThrough(inner: ReturnType<typeof answeringInTurn>, retry: { attempts: number; delayMs: number } | null) {
+        const waits: number[] = []
+        const response = await customEndpointFetch(inner as unknown as typeof fetch, async ms => void waits.push(ms), retry)(url, { method: 'POST', body: '{}' })
+        return { response, waits, requests: inner.mock.calls.length }
+    }
+
+    it('waits out a 503 that lasts a minute and a half', async () => {
+        const down = { status: 503 }
+        const { response, waits, requests } = await fetchThrough(answeringInTurn(down, down, down, 'ok'), TEN_AT_THIRTY)
+        expect(response.status).toBe(200)
+        expect(waits).toEqual([30_000, 60_000, 60_000])
+        expect(requests).toBe(4)
+    })
+
+    it('takes the wait a 429 asks for when it is longer', async () => {
+        const { response, waits } = await fetchThrough(answeringInTurn({ status: 429, headers: { 'retry-after': '45' } }, { status: 429, headers: { 'retry-after': '45' } }, 'ok'), TEN_AT_THIRTY)
+        expect(response.status).toBe(200)
+        expect(waits).toEqual([45_000, 45_000])
+    })
+
+    it('waits a rate limit out within each attempt, as long as without the setting', async () => {
+        const busy = { status: 429 }
+        const { response, waits, requests } = await fetchThrough(answeringInTurn(busy, busy, busy, busy, busy, 'ok'), { attempts: 3, delayMs: 2_000 })
+        expect(response.status).toBe(200)
+        expect(waits).toEqual([2_000, 4_000, 8_000, 16_000, 2_000])
+        expect(requests).toBe(6)
+    })
+
+    it('tries again on any server error, a gateway of Cloudflare in front of a restart included', async () => {
+        const { response, waits } = await fetchThrough(answeringInTurn({ status: 521 }, { status: 409 }, 'ok'), { attempts: 5, delayMs: 2_000 })
+        expect(response.status).toBe(200)
+        expect(waits).toEqual([2_000, 4_000])
+    })
+
+    it('tries again after a cut connection', async () => {
+        const { response, waits } = await fetchThrough(answeringInTurn('cut', { status: 502 }, 'ok'), { attempts: 5, delayMs: 2_000 })
+        expect(response.status).toBe(200)
+        expect(waits).toEqual([2_000, 4_000])
+    })
+
+    it('hands the last answer over once every attempt is spent', async () => {
+        const down = { status: 503 }
+        const { response, waits, requests } = await fetchThrough(answeringInTurn(down, down, down, down), { attempts: 3, delayMs: 2_000 })
+        expect(response.status).toBe(503)
+        expect(waits).toEqual([2_000, 4_000])
+        expect(requests).toBe(3)
+    })
+
+    it('throws the last cut once every attempt is spent', async () => {
+        await expect(fetchThrough(answeringInTurn('cut', 'cut', 'cut'), { attempts: 3, delayMs: 2_000 })).rejects.toThrow('fetch failed')
+    })
+
+    it('hands over at once what waiting does not fix', async () => {
+        const spent = { status: 429, body: '{"error":{"code":"insufficient_quota","message":"You exceeded your current quota."}}' }
+        for (const answer of [{ status: 400 }, { status: 401 }, spent, { status: 503, headers: { 'retry-after': '600' } }]) {
+            const { response, waits, requests } = await fetchThrough(answeringInTurn(answer, 'ok'), TEN_AT_THIRTY)
+            expect(response.status).toBe(answer.status)
+            expect(waits).toEqual([])
+            expect(requests).toBe(1)
+        }
+    })
+
+    it('leaves a 503 to the SDK without the setting', async () => {
+        const { response, waits, requests } = await fetchThrough(answeringInTurn({ status: 503 }, 'ok'), null)
+        expect(response.status).toBe(503)
+        expect(waits).toEqual([])
+        expect(requests).toBe(1)
+    })
+
+    it('sends a request no more than the attempts set, whatever calls the model', async () => {
+        const inner = answeringInTurn(...Array.from({ length: 12 }, () => ({ status: 503 })))
+        const provider = createOpenAI({ apiKey: 'k', baseURL: 'http://flaky.example/v1', fetch: customEndpointFetch(inner as unknown as typeof fetch, async () => {}, { attempts: 3, delayMs: 2_000 }) })
+        const model = wrapLanguageModel({ model: provider.chat('llama'), middleware: [ownAttemptsMiddleware] })
+
+        const error = await generateText({ model, prompt: 'hi' }).catch((failure: unknown) => failure)
+
+        expect(error).toMatchObject({ statusCode: 503, isRetryable: false })
+        expect(inner).toHaveBeenCalledTimes(3)
+    })
+
+    it('stops waiting when the run is stopped', async () => {
+        const inner = answeringInTurn({ status: 503 }, 'ok')
+        const stop = new AbortController()
+        const waiting = customEndpointFetch(inner as unknown as typeof fetch, undefined, TEN_AT_THIRTY)(url, { method: 'POST', body: '{}', signal: stop.signal })
         await vi.waitFor(() => expect(inner).toHaveBeenCalledTimes(1))
         stop.abort()
         await expect(waiting).rejects.toMatchObject({ name: 'AbortError' })
