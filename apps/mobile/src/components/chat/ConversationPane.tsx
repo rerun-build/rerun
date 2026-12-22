@@ -1,4 +1,4 @@
-import { FORMER_MEMBER, QUOTE_FROM_USER, approvalApproverId, appendAttachmentsRef, authorShortName, prependQuote, generalWindowOf, generalWindowStart, feedsToExtend, authorIdOf, runUsesScreen, scrollCueOf, screenSite, buildAttachmentsRef, findPendingAlert, findPendingHitl, findUnknownPendingCall, needsHuman, paidDataSourcesByTurn, pendingTakeover, quickRepliesOf, quickReplyDraft, type AgentModels, type AgentView, type PendingAlert, type SessionStatus, classifyChatError, contextStatsOf, conversationTokensOf } from '@rerun/contracts'
+import { FORMER_MEMBER, QUOTE_FROM_USER, approvalApproverId, appendAttachmentsRef, authorShortName, prependQuote, generalWindowOf, generalWindowStart, feedsToExtend, authorIdOf, runUsesScreen, scrollCueOf, screenSite, buildAttachmentsRef, findPendingAlert, findPendingHitl, findUnknownPendingCall, needsHuman, paidDataSourcesByTurn, pendingTakeover, quickRepliesOf, quickReplyDraft, type AgentModels, type AgentView, type PendingAlert, type SessionStatus, classifyChatError, resumesByItself, contextStatsOf, conversationTokensOf } from '@rerun/contracts'
 import { router, useFocusEffect } from 'expo-router'
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Alert, View } from 'react-native'
@@ -429,8 +429,8 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     // The failure of the run this screen followed, or else the one the newest run stopped on before it was opened.
     const shownError = chat.error?.message ?? chat.replayedError ?? null
     useAcknowledgeSeenError({ caller, sessionId: chat.sessionId, status, shown: chat.fresh && !chat.busy && chat.history === 'ready' && shownError !== null, focused, onAcknowledged: statusChanged })
-    // Paused on its plan: the line stands for the limit, whether the chat saw the run stop or opened afterwards.
-    const limitPaused = !!limitResumesAt && !chat.busy && (shownError === null || classifyChatError(shownError) === 'usage_limit')
+    // Paused on its plan or waiting for its endpoint: the line stands for the error, seen stop or opened afterwards.
+    const limitPaused = !!limitResumesAt && !chat.busy && (shownError === null || resumesByItself(classifyChatError(shownError)))
     // The pause lifted: the engine carries the run on, which the chat follows instead of the limit. A
     // pause that ended on the limit after all leaves the conversation in error, and the card stays.
     const pausedUntil = useRef(limitResumesAt)

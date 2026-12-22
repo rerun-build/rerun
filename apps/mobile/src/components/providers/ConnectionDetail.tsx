@@ -1,4 +1,4 @@
-import type { AiConnectionView, AiConnectionsView } from '@rerun/contracts'
+import type { AiConnectionView, AiConnectionsView, UpdateConnectionInput } from '@rerun/contracts'
 import { Fragment, useState, type ReactNode } from 'react'
 import { View } from 'react-native'
 import { useTranslations } from 'use-intl'
@@ -15,6 +15,7 @@ import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing, withAlpha } from '@/theme/tokens'
 
 import { CUSTOM_BASE_URL_PLACEHOLDER } from './ApiKeyForm'
+import { CustomRetrySettings } from './CustomRetrySettings'
 import { ConnectionBadge, ErrorLine, LogoTile, PlanWindowRow, ReadOnlyNote, SheetFrame, UsageBar } from './bits'
 import { signsIn } from './routes'
 
@@ -28,6 +29,8 @@ type ConnectionDetailProps = {
     // The machine checks the address first and may keep another form of it (`https`, `/v1`).
     onBaseUrl: (baseUrl: string) => Promise<void>
     onExtraModels: (extraModels: string[]) => void
+    // The attempts of a custom endpoint whose server fails.
+    onRetry: (patch: UpdateConnectionInput) => Promise<void>
     onSignInAgain: () => void
     replacement: { key: string; onKey: (key: string) => void; busy: boolean; error: string | null; onSave: () => void }
     onRemove: () => void
@@ -39,7 +42,7 @@ type ConnectionDetailProps = {
 
 // The web's ConnectionDetail: what is wrong first, then the plan's usage, the models, the address of
 // an OpenRouter router or a custom endpoint, and the delete at the very bottom. Every edit persists at once.
-export function ConnectionDetail({ connection, view, error, onBack, onRename, onModels, onBaseUrl, onExtraModels, onSignInAgain, replacement, onRemove, readOnlyReason, onAddCredit }: ConnectionDetailProps) {
+export function ConnectionDetail({ connection, view, error, onBack, onRename, onModels, onBaseUrl, onExtraModels, onRetry, onSignInAgain, replacement, onRemove, readOnlyReason, onAddCredit }: ConnectionDetailProps) {
     const t = useTranslations('mobileProviders.detail')
     const readOnly = !!readOnlyReason
     const isRerun = connection.kind === 'included'
@@ -74,6 +77,7 @@ export function ConnectionDetail({ connection, view, error, onBack, onRename, on
 
             {(isOpenRouter || isCustom) && <BaseUrl key={connection.baseUrl} baseUrl={connection.baseUrl} custom={isCustom} readOnly={readOnly} onCommit={onBaseUrl} />}
             {((isOpenRouter && connection.credentialOnFile) || isCustom) && <CustomModels connection={connection} readOnly={readOnly} onChange={onExtraModels} />}
+            {isCustom && connection.retry && <CustomRetrySettings key={`${connection.retry.attempts}:${connection.retry.delaySeconds}`} retry={connection.retry} readOnly={readOnly} onPatch={onRetry} />}
 
             {!isRerun && <Button label={t('removeButton', { name: connection.name })} symbol="trash" variant="destructive" disabled={readOnly} onPress={onRemove} />}
         </SheetFrame>

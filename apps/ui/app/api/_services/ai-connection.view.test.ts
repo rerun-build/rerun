@@ -59,3 +59,15 @@ describe('the AI providers the app lists', () => {
         expect(view.connections[0]).toMatchObject({ status: 'connected', summary: "25% of this month's credits used" })
     })
 })
+
+describe('the retry setting of a custom endpoint (RER-1514)', () => {
+    it('is read on a custom endpoint, empty fields standing for the defaults', async () => {
+        const custom = source({ id: 'c2', name: 'Local', provider: 'custom', models: ['llama'], baseUrl: 'https://llm.example.com/v1', retryAttempts: 10, retryLater: true })
+        engine.listConnections.mockReset().mockResolvedValue({ connections: [custom, source({})], default: { connectionId: 'c1', model: 'claude-opus-5' }, backups: { backups: [], rerunCreditLastResort: false } })
+
+        const view = await readAiConnectionsView(contextOf({ plan: 'lifetime', rerun_budget_micros: 0, rerun_used_micros: 0, rerun_topup_micros: 0 }))
+
+        expect(view.connections.find(connection => connection.id === 'c2')?.retry).toEqual({ attempts: 10, delaySeconds: null, later: true })
+        expect(view.connections.find(connection => connection.id === 'c1')).not.toHaveProperty('retry')
+    })
+})

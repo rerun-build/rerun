@@ -8119,6 +8119,31 @@
                                                         ],
                                                         "type": "string"
                                                     },
+                                                    "retry": {
+                                                        "properties": {
+                                                            "attempts": {
+                                                                "maximum": 9007199254740991,
+                                                                "minimum": -9007199254740991,
+                                                                "nullable": true,
+                                                                "type": "integer"
+                                                            },
+                                                            "delaySeconds": {
+                                                                "maximum": 9007199254740991,
+                                                                "minimum": -9007199254740991,
+                                                                "nullable": true,
+                                                                "type": "integer"
+                                                            },
+                                                            "later": {
+                                                                "type": "boolean"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "attempts",
+                                                            "delaySeconds",
+                                                            "later"
+                                                        ],
+                                                        "type": "object"
+                                                    },
                                                     "status": {
                                                         "enum": [
                                                             "connected",
@@ -9944,6 +9969,21 @@
                                     "name": {
                                         "minLength": 1,
                                         "type": "string"
+                                    },
+                                    "retryAttempts": {
+                                        "maximum": 15,
+                                        "minimum": 3,
+                                        "nullable": true,
+                                        "type": "integer"
+                                    },
+                                    "retryDelaySeconds": {
+                                        "maximum": 60,
+                                        "minimum": 2,
+                                        "nullable": true,
+                                        "type": "integer"
+                                    },
+                                    "retryLater": {
+                                        "type": "boolean"
                                     },
                                     "vision": {
                                         "type": "boolean"

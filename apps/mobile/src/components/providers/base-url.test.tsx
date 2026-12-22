@@ -38,6 +38,7 @@ function detail(connection: AiConnectionView, onBaseUrl: (baseUrl: string) => Pr
             onModels={() => {}}
             onBaseUrl={onBaseUrl}
             onExtraModels={() => {}}
+            onRetry={async () => {}}
             onSignInAgain={() => {}}
             replacement={{ key: '', onKey: () => {}, busy: false, error: null, onSave: () => {} }}
             onRemove={() => {}}

@@ -17,6 +17,8 @@ type TextFieldProps = {
     secret?: boolean
     // Typed as is: no capital, no correction (an address, an id, a key).
     verbatim?: boolean
+    // A whole number: the digit pad.
+    numeric?: boolean
     multiline?: boolean
     autoFocus?: boolean
     maxLength?: number
@@ -25,7 +27,7 @@ type TextFieldProps = {
     onSubmit?: () => void
 }
 
-export function TextField({ id, label, help, value, onChangeText, placeholder, secret, verbatim, multiline, autoFocus, maxLength, disabled, onSubmit }: TextFieldProps) {
+export function TextField({ id, label, help, value, onChangeText, placeholder, secret, verbatim, numeric, multiline, autoFocus, maxLength, disabled, onSubmit }: TextFieldProps) {
     const theme = useTheme()
     const [focused, setFocused] = useState(false)
     return (
@@ -42,6 +44,7 @@ export function TextField({ id, label, help, value, onChangeText, placeholder, s
                 autoCapitalize={secret || verbatim ? 'none' : 'sentences'}
                 autoCorrect={!secret && !verbatim}
                 autoComplete="off"
+                keyboardType={numeric ? 'number-pad' : undefined}
                 textContentType={secret ? 'oneTimeCode' : 'none'}
                 multiline={multiline}
                 autoFocus={autoFocus}

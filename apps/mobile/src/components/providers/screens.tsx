@@ -171,6 +171,7 @@ export function ConnectionDetailScreen({ connectionId }: { connectionId: string 
             onModels={onModels}
             onBaseUrl={baseUrl => patch({ baseUrl }, {})}
             onExtraModels={extraModels => patch({ extraModels }, { extraModels })}
+            onRetry={body => patch(body, connection.retry && body.retryLater !== undefined ? { retry: { ...connection.retry, later: body.retryLater } } : {})}
             onSignInAgain={() => connection.provider !== 'rerun' && router.push(connectHref(connection.provider, connectionId))}
             replacement={{ key, onKey: setKey, busy: keyBusy, error: keyError, onSave: saveKey }}
             onRemove={remove}

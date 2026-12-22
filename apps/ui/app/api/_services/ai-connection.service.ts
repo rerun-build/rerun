@@ -571,6 +571,7 @@ function connectionView(source: BoxConnection, list: BoxConnectionsList, credit:
         baseUrl: source.baseUrl ?? '',
         extraModels: source.extraModels,
         planWindows: livePlanWindows(source).map(window => planWindowView(window, t, source.provider, locale)),
+        ...(source.provider === 'custom' && { retry: { attempts: source.retryAttempts ?? null, delaySeconds: source.retryDelaySeconds ?? null, later: source.retryLater === true } }),
     }
 }
 
