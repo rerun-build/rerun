@@ -77,6 +77,10 @@ export const FOREMAN_ROUTE_TOOL_NAMES = ['set_model_routes'] as const
 // time, handed over only to a box that takes a brief of more than 64 tools (supportsForemanVault).
 export const FOREMAN_CONVERSATION_TOOL_NAMES = ['list_conversations', 'archive_conversations', 'restore_conversations', 'delete_conversations'] as const
 
+// Filing pages of the Brain and shared files under a Box, handed over only to a box that takes a brief of more than 64
+// tools (supportsForemanVault), like move_box.
+export const FOREMAN_BRAIN_FILING_TOOL_NAMES = ['file_in_box'] as const
+
 // What the Chief of Staff adds to the Vault beyond the account MCP server, which leaves adding an
 // entry to the app: the sign-in and the credentials still happen there, in the Vault it opens with
 // open_vault, or in a request_secret form.

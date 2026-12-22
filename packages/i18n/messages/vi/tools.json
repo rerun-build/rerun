@@ -152,6 +152,7 @@
         "rename_box": "Đổi tên Box",
         "move_box": "Di chuyển Box",
         "delete_box": "Xóa Box",
+        "file_in_box": "Xếp vào Box",
         "focus_agent": "Mở coworker",
         "show_agents": "Hiện coworker",
         "open_connector_setup": "Mở phần thiết lập ứng dụng",

@@ -25,6 +25,7 @@ const mocks = vi.hoisted(() => ({
     readBrainPage: vi.fn(),
     writeBrainPage: vi.fn(),
     setBrainPageMeta: vi.fn(),
+    setBrainFileMeta: vi.fn(),
     deleteBrainPage: vi.fn(),
 }))
 
@@ -61,6 +62,7 @@ vi.mock('@/lib/engine/client', () => ({
     readBrainPage: mocks.readBrainPage,
     writeBrainPage: mocks.writeBrainPage,
     setBrainPageMeta: mocks.setBrainPageMeta,
+    setBrainFileMeta: mocks.setBrainFileMeta,
     deleteBrainPage: mocks.deleteBrainPage,
 }))
 
@@ -281,6 +283,82 @@ describe('the Brain', () => {
     it('deletes a page once confirmed', async () => {
         await expect(dispatchKnowledgeTool(MEMBER, 'delete_brain_page', { slug: 'pricing' })).rejects.toThrow('confirm: true')
         await expect(dispatchKnowledgeTool(MEMBER, 'delete_brain_page', { slug: 'pricing', confirm: true })).resolves.toEqual({ slug: 'pricing', deleted: true })
+    })
+})
+
+describe('file_in_box', () => {
+    beforeEach(() => {
+        mocks.setBrainPageMeta.mockImplementation(async (_conn, slug: string, patch: { spaceId: string | null }) => {
+            if (slug === 'gone') throw new EngineRequestError('missing', 404)
+            return { page: { ...page(slug, patch.spaceId), title: `Title of ${slug}` }, revisions: [] }
+        })
+        mocks.listFiles.mockImplementation(async (_conn, _base: string, path: string) => {
+            if (path === '.') return [{ name: 'marketing', type: 'dir' }, { name: 'notes.md', type: 'file' }]
+            if (path === 'marketing') return [{ name: 'creators.csv', type: 'file' }]
+            if (path === 'notes.md') throw new EngineRequestError('ENOTDIR', 500)
+            throw new EngineRequestError('missing', 404)
+        })
+    })
+
+    it('files existing pages under a Box the member uses, without rewriting them', async () => {
+        await expect(dispatchKnowledgeTool(MEMBER, 'file_in_box', { spaceId: 'box-marketing', slugs: ['zomgun-creators', 'cordonfall-creators'] })).resolves.toEqual({
+            spaceId: 'box-marketing',
+            pages: [
+                { slug: 'zomgun-creators', title: 'Title of zomgun-creators' },
+                { slug: 'cordonfall-creators', title: 'Title of cordonfall-creators' },
+            ],
+            files: [],
+        })
+        expect(mocks.assertSpaceAccess).toHaveBeenCalledWith('box-marketing', 'use', MEMBER)
+        expect(mocks.setBrainPageMeta).toHaveBeenCalledWith(conn, 'zomgun-creators', { spaceId: 'box-marketing' })
+        expect(mocks.writeBrainPage).not.toHaveBeenCalled()
+    })
+
+    it('gives a page back to everyone with spaceId null, with no Box to check', async () => {
+        await expect(dispatchKnowledgeTool(MEMBER, 'file_in_box', { spaceId: null, slugs: ['pricing'] })).resolves.toMatchObject({ spaceId: null, pages: [{ slug: 'pricing' }] })
+        expect(mocks.assertSpaceAccess).not.toHaveBeenCalled()
+        expect(mocks.setBrainPageMeta).toHaveBeenCalledWith(conn, 'pricing', { spaceId: null })
+    })
+
+    it('files shared files and folders that exist, signed by the member, and names the rest', async () => {
+        const out = await dispatchKnowledgeTool(MEMBER, 'file_in_box', { spaceId: 'box-marketing', slugs: ['gone'], paths: ['shared:marketing/creators.csv', '/marketing/', 'notes.md', 'marketing/missing.csv', 'nowhere/x.csv'] })
+        expect(out).toEqual({ spaceId: 'box-marketing', pages: [], files: ['marketing/creators.csv', 'marketing', 'notes.md'], notFound: ['gone', 'shared:marketing/missing.csv', 'shared:nowhere/x.csv'] })
+        expect(mocks.setBrainFileMeta).toHaveBeenCalledWith(conn, { paths: ['marketing/creators.csv', 'marketing', 'notes.md'], spaceId: 'box-marketing', author: 'user:ada@acme.test' })
+    })
+
+    it('fails when nothing it was given exists, and files nothing', async () => {
+        await expect(dispatchKnowledgeTool(MEMBER, 'file_in_box', { spaceId: 'box-marketing', slugs: ['gone'], paths: ['nowhere/x.csv'] })).rejects.toThrow('relative to the shared folder')
+        expect(mocks.setBrainFileMeta).not.toHaveBeenCalled()
+    })
+
+    it('reads a path under a file as not found, and still files the pages', async () => {
+        await expect(dispatchKnowledgeTool(MEMBER, 'file_in_box', { spaceId: 'box-marketing', slugs: ['pricing'], paths: ['notes.md/extract'] })).resolves.toEqual({
+            spaceId: 'box-marketing',
+            pages: [{ slug: 'pricing', title: 'Title of pricing' }],
+            files: [],
+            notFound: ['shared:notes.md/extract'],
+        })
+    })
+
+    it('moves no page when the shared folder cannot be read', async () => {
+        mocks.listFiles.mockRejectedValueOnce(new Error('down'))
+        await expect(dispatchKnowledgeTool(MEMBER, 'file_in_box', { spaceId: 'box-marketing', slugs: ['pricing'], paths: ['notes.md'] })).rejects.toThrow('down')
+        expect(mocks.setBrainPageMeta).not.toHaveBeenCalled()
+    })
+
+    it('refuses a Box the member cannot use, a missing spaceId and an empty call', async () => {
+        mocks.assertSpaceAccess.mockRejectedValueOnce(new Error('boxNotFound'))
+        await expect(dispatchKnowledgeTool(MEMBER, 'file_in_box', { spaceId: 'box-hr', slugs: ['pricing'] })).rejects.toThrow('boxNotFound')
+        await expect(dispatchKnowledgeTool(MEMBER, 'file_in_box', { slugs: ['pricing'] })).rejects.toThrow('list_spaces')
+        await expect(dispatchKnowledgeTool(MEMBER, 'file_in_box', { spaceId: '', slugs: ['pricing'] })).rejects.toThrow('list_spaces')
+        await expect(dispatchKnowledgeTool(MEMBER, 'file_in_box', { spaceId: 'box-marketing' })).rejects.toThrow('slugs')
+        await expect(dispatchKnowledgeTool(MEMBER, 'file_in_box', { spaceId: 'box-marketing', slugs: Array.from({ length: 51 }, (_, i) => `page-${i}`) })).rejects.toThrow('50')
+        expect(mocks.setBrainPageMeta).not.toHaveBeenCalled()
+    })
+
+    it('files for a turn with nobody behind it, without an author', async () => {
+        await dispatchKnowledgeTool(WORKSPACE, 'file_in_box', { spaceId: 'box-marketing', paths: ['notes.md'] })
+        expect(mocks.setBrainFileMeta).toHaveBeenCalledWith(conn, { paths: ['notes.md'], spaceId: 'box-marketing' })
     })
 })
 

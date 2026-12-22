@@ -152,6 +152,7 @@
         "rename_box": "Преименуване на Box",
         "move_box": "Преместване на Box",
         "delete_box": "Изтриване на Box",
+        "file_in_box": "Поставяне в Box",
         "focus_agent": "Отваряне на колега",
         "show_agents": "Показване на колеги",
         "open_connector_setup": "Настройка на приложение",

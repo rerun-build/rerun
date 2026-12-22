@@ -1,14 +1,14 @@
 import 'server-only'
 
-import { BRAIN_SEARCH_MAX_HITS, brainPageTypeSchema, ENGINE_CAPABILITY_BRAIN_SEARCH, ENGINE_CAPABILITY_MEMORY_UPDATE, MAX_MEMORY_CHARS, brainSlugSchema, normalizeBrainTags, type BrainPageSummary, type Memory } from '@rerun/contracts'
+import { BRAIN_SEARCH_MAX_HITS, brainPageTypeSchema, ENGINE_CAPABILITY_BRAIN_SEARCH, ENGINE_CAPABILITY_MEMORY_UPDATE, MAX_MEMORY_CHARS, brainSlugSchema, normalizeBrainTags, splitStoragePath, type BrainPageSummary, type Memory } from '@rerun/contracts'
 
 import { assertSpaceAccess, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
 import { brainAuthorOf } from '@/app/api/_auth/signature'
-import { agentFilesBase, deleteBrainPage, deleteMemory, EngineRequestError, getEngineHealth, listBrainPages, listFiles, listMemories, readBrainPage, recallMemories, searchBrain, setBrainPageMeta, SHARED_FILES_BASE, supportsBrainSearch, supportsMemoryUpdate, updateMemory, writeBrainPage } from '@/lib/engine/client'
+import { agentFilesBase, deleteBrainPage, deleteMemory, EngineRequestError, getEngineHealth, listBrainPages, listFiles, listMemories, readBrainPage, recallMemories, searchBrain, setBrainFileMeta, setBrainPageMeta, SHARED_FILES_BASE, supportsBrainSearch, supportsMemoryUpdate, updateMemory, writeBrainPage } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
 import { readTextFilePage } from '@/lib/files/text-page'
 import { asNumber, asString, asStringArray, clamp, requireConfirmation, requireString } from '@/lib/mcp/args'
-import { MAX_BRAIN_PAGE_CHARS, MAX_MEMORIES_LISTED, MAX_MEMORIES_RECALLED } from '@/lib/mcp/knowledge-tools'
+import { MAX_BRAIN_PAGE_CHARS, MAX_FILED_AT_ONCE, MAX_MEMORIES_LISTED, MAX_MEMORIES_RECALLED } from '@/lib/mcp/knowledge-tools'
 import { memberBehindKey, memberEmailOf } from '@/lib/mcp/member'
 import { isTextSkillFile } from '@/lib/skills/folder-import'
 import { resolveAgentTarget } from './chat.service'
@@ -204,6 +204,63 @@ async function writePage(actor: Actor, args: Record<string, unknown>) {
     }
 }
 
+const SHARED_PREFIX = /^shared:/
+
+function filedPaths(value: unknown): string[] {
+    return [...new Set(asStringArray(value).map(path => relativePath(path.trim().replace(SHARED_PREFIX, ''))).filter(Boolean))]
+}
+
+// The engine files any path it is given, so a path that is not in the shared folder would leave a row
+// for nothing: each one is looked up in its folder first. A folder that is in fact a file answers 500.
+async function existingSharedPaths(conn: EngineConnection, paths: string[]): Promise<Set<string>> {
+    const parents = [...new Set(paths.map(path => splitStoragePath(path).folder))]
+    const listed = await Promise.all(
+        parents.map(async parent => {
+            try {
+                return (await listFiles(conn, SHARED_FILES_BASE, parent || '.')).map(entry => (parent ? `${parent}/${entry.name}` : entry.name))
+            } catch (err) {
+                if (err instanceof EngineRequestError && (err.status === 404 || err.status === 500)) return []
+                throw err
+            }
+        })
+    )
+    return new Set(listed.flat())
+}
+
+async function fileInBox(actor: Actor, args: Record<string, unknown>) {
+    if (args.spaceId !== null && !asString(args.spaceId)) throw new Error('spaceId is the Box from list_spaces, or null to give them back to everyone.')
+    const spaceId = asString(args.spaceId) ?? null
+    const slugs = [...new Set(asStringArray(args.slugs).map(slug => slug.trim()).filter(Boolean))]
+    const paths = filedPaths(args.paths)
+    if (!slugs.length && !paths.length) throw new Error('Pass the slugs of the pages and/or the paths of the shared files to file.')
+    if (slugs.length > MAX_FILED_AT_ONCE || paths.length > MAX_FILED_AT_ONCE) throw new Error(`File ${MAX_FILED_AT_ONCE} pages and ${MAX_FILED_AT_ONCE} paths at most per call: send the rest in another one.`)
+    if (spaceId) await assertSpaceAccess(spaceId, 'use', actor)
+    const conn = await workspaceMachine(actor.workspaceId)
+    const existing = paths.length ? await existingSharedPaths(conn, paths) : new Set<string>()
+
+    const pages: Array<{ slug: string; title: string }> = []
+    const notFound: string[] = []
+    for (const slug of slugs) {
+        try {
+            const { page } = await setBrainPageMeta(conn, slug, { spaceId })
+            pages.push({ slug, title: page.title })
+        } catch (err) {
+            if (!(err instanceof EngineRequestError && err.status === 404)) throw err
+            notFound.push(slug)
+        }
+    }
+
+    const files = paths.filter(path => existing.has(path))
+    notFound.push(...paths.filter(path => !existing.has(path)).map(path => `shared:${path}`))
+    if (files.length) {
+        const author = actor.kind === 'user' ? await brainAuthorOf({ userId: actor.userId, organizationStaff: actor.organizationStaff, workspace: { id: actor.workspaceId }, email: await memberEmailOf(actor) }) : undefined
+        await setBrainFileMeta(conn, { paths: files, spaceId, ...(author ? { author } : {}) })
+    }
+
+    if (!pages.length && !files.length) throw new Error(`Nothing found to file: ${notFound.join(', ')}. Check the slugs of the pages, and the paths, relative to the shared folder.`)
+    return { spaceId, pages, files, ...(notFound.length ? { notFound } : {}) }
+}
+
 async function deletePage(actor: Actor, args: Record<string, unknown>) {
     requireConfirmation(args, 'the page of the Brain')
     const slug = requireString(args.slug, 'slug')
@@ -240,6 +297,8 @@ export async function dispatchKnowledgeTool(actor: Actor, name: string, args: Re
             return getPage(actor, args)
         case 'write_brain_page':
             return writePage(actor, args)
+        case 'file_in_box':
+            return fileInBox(actor, args)
         case 'delete_brain_page':
             return deletePage(actor, args)
         default:

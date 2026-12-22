@@ -152,6 +152,7 @@
         "rename_box": "Boxの名前を変更",
         "move_box": "Boxを移動",
         "delete_box": "Boxを削除",
+        "file_in_box": "Boxに整理",
         "focus_agent": "コワーカーを開く",
         "show_agents": "コワーカーを表示",
         "open_connector_setup": "アプリの設定を開く",

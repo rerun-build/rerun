@@ -152,6 +152,7 @@
         "rename_box": "שינוי שם של Box",
         "move_box": "העברת Box",
         "delete_box": "מחיקת Box",
+        "file_in_box": "תיוק ב-Box",
         "focus_agent": "פתיחת עמית",
         "show_agents": "הצגת עמיתים",
         "open_connector_setup": "פתיחת הגדרת האפליקציה",

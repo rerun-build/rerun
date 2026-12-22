@@ -152,6 +152,7 @@
         "rename_box": "إعادة تسمية Box",
         "move_box": "نقل Box",
         "delete_box": "حذف Box",
+        "file_in_box": "الحفظ في Box",
         "focus_agent": "فتح زميل",
         "show_agents": "عرض الزملاء",
         "open_connector_setup": "فتح إعداد التطبيق",

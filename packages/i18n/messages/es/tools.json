@@ -152,6 +152,7 @@
         "rename_box": "Renombrar Box",
         "move_box": "Mover Box",
         "delete_box": "Eliminar Box",
+        "file_in_box": "Archivar en una Box",
         "focus_agent": "Abrir coworker",
         "show_agents": "Mostrar coworkers",
         "open_connector_setup": "Abrir configuración de la app",

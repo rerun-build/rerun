@@ -161,6 +161,7 @@
         "rename_box": "Rename Box",
         "move_box": "Move Box",
         "delete_box": "Delete Box",
+        "file_in_box": "File in a Box",
         "focus_agent": "Open Coworker",
         "show_agents": "Show Coworkers",
         "open_connector_setup": "Open App Setup",

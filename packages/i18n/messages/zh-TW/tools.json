@@ -152,6 +152,7 @@
         "rename_box": "重新命名 Box",
         "move_box": "移動 Box",
         "delete_box": "刪除 Box",
+        "file_in_box": "歸入 Box",
         "focus_agent": "開啟同事",
         "show_agents": "顯示同事",
         "open_connector_setup": "開啟應用程式設定",

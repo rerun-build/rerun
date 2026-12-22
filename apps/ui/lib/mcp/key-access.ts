@@ -87,6 +87,7 @@ export const TOOL_ACCESS: Readonly<Record<string, ToolClass>> = {
     list_brain_pages: read('memory'),
     get_brain_page: read('memory'),
     write_brain_page: destroy('memory'),
+    file_in_box: write('memory'),
     delete_brain_page: destroy('memory'),
     list_brain_skills: read('memory'),
     share_skill_to_brain: write('coworkers'),

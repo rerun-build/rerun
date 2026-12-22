@@ -1451,6 +1451,9 @@
                             },
                             "paidData": {
                                 "type": "boolean"
+                            },
+                            "meetings": {
+                                "type": "boolean"
                             }
                         },
                         "additionalProperties": false
@@ -2368,6 +2371,41 @@
             "serial": false
         },
         {
+            "name": "file_in_box",
+            "description": "File pages of the Brain and files or folders of the shared folder under a Box, so they read as belonging to that team, or give them back to everyone with spaceId null. Nothing else moves: not the content, not its hash, not its history. Write a new page first, then file it here. 50 pages and 50 paths at most per call.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "spaceId": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The Box, from list_spaces; null for everyone."
+                    },
+                    "slugs": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Slugs of pages of the Brain."
+                    },
+                    "paths": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Paths of files or folders of the shared folder, e.g. \"marketing/creators.csv\"."
+                    }
+                },
+                "required": [
+                    "spaceId"
+                ]
+            },
+            "kind": "hub",
+            "serial": false
+        },
+        {
             "name": "focus_agent",
             "description": "Open a coworker panel in front of the user, on one of its tabs. It takes over their screen and covers your answer, so call it only when their message asked you to open or show that coworker or that tab. Never call it to show what you just did: that is a show_agents row, which they click when they want to. The tabs: `chat` (\"Chat\": talk to it), `actions` (\"To handle\": its conversations waiting on the user), `services` (\"Apps\": the apps it is plugged into), `mcp` (\"MCP\": its MCP servers), `skills` (\"Skills\": its skills), `data` (\"Database\": its tables), `memories` (\"Knowledge\": what it remembers), `files` (\"Files\": its files), `published` (\"Published\": the links it published, and who can open each), `scheduled` (\"Routines\": its recurring tasks), `triggers` (\"Triggers\": its public URLs that start a run), `tools` (\"Capabilities\": the tools it is allowed to use), `monitoring` (\"Monitoring\": its usage and cost), `logs` (\"Logs\": its run history), `settings` (\"Settings\": its name, model and SOUL). Given a tab name you do not recognise, it answers with the exact list: never tell the user a tab does not exist without calling it. The files, the tables and the AI providers the whole workspace shares are no coworker's tab: open_settings, on knowledge_base and ai_providers.",
             "inputSchema": {
@@ -2744,13 +2782,14 @@
         },
         {
             "name": "boxes",
-            "description": "The Boxes of the board: create, rename, move, delete or list them.",
+            "description": "The Boxes of the board: create, rename, move, delete or list them, and file a page of the Brain or a shared file under one.",
             "tools": [
                 "create_boxes",
                 "rename_box",
                 "move_box",
                 "delete_box",
-                "list_spaces"
+                "list_spaces",
+                "file_in_box"
             ]
         }
     ]

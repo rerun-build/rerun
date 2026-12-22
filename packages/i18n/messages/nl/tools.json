@@ -152,6 +152,7 @@
         "rename_box": "Box hernoemen",
         "move_box": "Box verplaatsen",
         "delete_box": "Box verwijderen",
+        "file_in_box": "In een Box opbergen",
         "focus_agent": "Coworker openen",
         "show_agents": "Coworkers tonen",
         "open_connector_setup": "App-instelling openen",

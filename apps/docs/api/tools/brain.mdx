@@ -115,6 +115,30 @@ A write made against an older `hash`, because someone changed the page since you
 
 Filing under a Box comes after the write. When it fails, the page stays written for everyone and the answer carries a `note`: call `write_brain_page` again with the new `hash` and `spaceId` to file it.
 
+## file_in_box
+
+Files pages of the Brain and files or folders of the shared folder under a Box, or gives them back to everyone. Nothing else changes: not the content, not the `hash`, not the history. To file a new page, write it first with `write_brain_page`.
+
+<ParamField body="spaceId" type="string | null" required>
+  The Box, from `list_spaces`. `null` files them for everyone again. The key's member must be able to use that Box.
+</ParamField>
+
+<ParamField body="slugs" type="string[]">
+  Slugs of pages, 50 at most.
+</ParamField>
+
+<ParamField body="paths" type="string[]">
+  Paths of files or folders in the shared folder, for example `marketing/creators.csv`, 50 at most. A path written `shared:<path>` is read the same way.
+</ParamField>
+
+Pass at least one slug or one path.
+
+```json Response
+{ "spaceId": "…", "pages": [{ "slug": "pricing", "title": "Pricing" }], "files": ["marketing/creators.csv"], "notFound": ["old-page"] }
+```
+
+A slug or a path that does not exist is listed in `notFound` and the others are filed. When none exists, the call fails.
+
 ## delete_brain_page
 
 Deletes a page. No coworker reads it any more, and the links to it from other pages break. Needs `confirm: true`.

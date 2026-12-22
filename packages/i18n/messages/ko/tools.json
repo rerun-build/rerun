@@ -152,6 +152,7 @@
         "rename_box": "Box 이름 변경",
         "move_box": "Box 이동",
         "delete_box": "Box 삭제",
+        "file_in_box": "Box에 정리",
         "focus_agent": "동료 열기",
         "show_agents": "동료 보기",
         "open_connector_setup": "앱 설정 열기",

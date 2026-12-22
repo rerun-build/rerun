@@ -1451,6 +1451,9 @@
                             },
                             "paidData": {
                                 "type": "boolean"
+                            },
+                            "meetings": {
+                                "type": "boolean"
                             }
                         },
                         "additionalProperties": false
@@ -2289,7 +2292,7 @@
         },
         {
             "name": "boxes",
-            "description": "The Boxes of the board: create, rename, move, delete or list them.",
+            "description": "The Boxes of the board: create, rename, move, delete or list them, and file a page of the Brain or a shared file under one.",
             "tools": [
                 "create_boxes",
                 "rename_box",

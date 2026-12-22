@@ -3,6 +3,7 @@ import { BRAIN_CARD_TYPES, BRAIN_ENTITY_TYPES, BRAIN_SEARCH_MAX_HITS, MAX_MEMORY
 export const MAX_MEMORIES_LISTED = 200
 export const MAX_MEMORIES_RECALLED = 20
 export const MAX_BRAIN_PAGE_CHARS = 60_000
+export const MAX_FILED_AT_ONCE = 50
 
 const BRAIN_PAGE_TYPES = [...BRAIN_CARD_TYPES, ...BRAIN_ENTITY_TYPES]
 
@@ -136,6 +137,19 @@ export const KNOWLEDGE_TOOL_DEFS = [
                 spaceId: { type: 'string', description: 'File the page under this Box, so it reads as belonging to that team. Leave it out to keep it for everyone.' },
             },
             required: ['slug', 'title', 'type', 'content', 'baseHash'],
+        },
+    },
+    {
+        name: 'file_in_box',
+        description: `File pages of the Brain and files or folders of the shared folder under a Box, so they read as belonging to that team, or give them back to everyone with spaceId null. Nothing else moves: not the content, not its hash, not its history. Write a new page first, then file it here. ${MAX_FILED_AT_ONCE} pages and ${MAX_FILED_AT_ONCE} paths at most per call.`,
+        inputSchema: {
+            type: 'object',
+            properties: {
+                spaceId: { type: ['string', 'null'], description: 'The Box, from list_spaces; null for everyone.' },
+                slugs: { type: 'array', items: { type: 'string' }, description: 'Slugs of pages of the Brain.' },
+                paths: { type: 'array', items: { type: 'string' }, description: 'Paths of files or folders of the shared folder, e.g. "marketing/creators.csv".' },
+            },
+            required: ['spaceId'],
         },
     },
     {

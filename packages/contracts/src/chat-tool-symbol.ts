@@ -177,6 +177,7 @@ const SYMBOL_OF_TOOL: Record<LabelledTool, ToolSymbol> = {
     write_agent: 'pencil',
     rename_box: 'pencil',
     move_box: 'map-pin',
+    file_in_box: 'box',
     delete_box: 'trash',
     focus_agent: 'coworker',
     show_agents: 'users',

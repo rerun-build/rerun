@@ -152,6 +152,7 @@
         "rename_box": "Box'ı yeniden adlandır",
         "move_box": "Box'ı taşı",
         "delete_box": "Box'ı sil",
+        "file_in_box": "Box'a yerleştir",
         "focus_agent": "Coworker aç",
         "show_agents": "Coworker'ları göster",
         "open_connector_setup": "Uygulama kurulumunu aç",
