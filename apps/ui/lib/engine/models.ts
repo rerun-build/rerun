@@ -55,9 +55,11 @@ export const ENGINE_MODEL_CATALOG: CatalogProvider[] = [
             model('claude-fable-5-2', 6),
             model('claude-fable-5-1', 6),
             model('claude-fable-5', 6),
+            model('claude-opus-5-6', 5),
             model('claude-opus-5-5', 5),
             model('claude-opus-5', 5),
             model('claude-opus-4-8', 4),
+            model('claude-sonnet-5-6', 4),
             model('claude-sonnet-5-5', 4),
             model('claude-sonnet-5', 4),
             model('claude-sonnet-4-6', 3),
@@ -72,10 +74,12 @@ export const ENGINE_MODEL_CATALOG: CatalogProvider[] = [
         section: 'subscription',
         apiKeyUrl: 'https://docs.claude.com/en/docs/claude-code/setup',
         // Claude Code's own picker, id for id. `[1m]` is how the CLI names the 1M-context variant of
-        // a model whose default window is smaller; Fable, Opus 5/5.5, Sonnet 5.5 and Haiku 5.5 are 1M
-        // natively and take none. Fable 5.2 needs Claude Code 2.1.321: the binary is the one the Agent SDK
-        // ships inside the engine release.
+        // a model whose default window is smaller; Fable, Opus 5/5.5/5.6, Sonnet 5.5/5.6 and Haiku 5.5
+        // are 1M natively and take none. Fable 5.2 needs Claude Code 2.1.321, Opus and Sonnet 5.6 need 2.1.354:
+        // the binary is the one the Agent SDK ships inside the engine release.
         models: [
+            model('claude-sonnet-5-6', 4),
+            model('claude-opus-5-6', 5),
             model('claude-sonnet-5-5', 4),
             model('claude-opus-5-5', 5),
             model('claude-fable-5-2', 6),
@@ -219,9 +223,11 @@ export const ENGINE_MODEL_CATALOG: CatalogProvider[] = [
         section: 'api',
         apiKeyUrl: 'https://openrouter.ai/keys',
         models: [
+            model('anthropic/claude-sonnet-5.6', 4),
             model('anthropic/claude-sonnet-5.5', 4),
             model('anthropic/claude-fable-5.2', 6),
             model('anthropic/claude-fable-5.1', 6),
+            model('anthropic/claude-opus-5.6', 5),
             model('anthropic/claude-opus-5.5', 5),
             model('openai/gpt-6.2-astra', 6),
             model('openai/gpt-6.2-sol', 5),

@@ -132,11 +132,11 @@ export type RerunUpstreamModels = z.infer<typeof rerunUpstreamModelsSchema>
 export const DEFAULT_PROVIDER_MODEL: Record<Provider, string> = {
     rerun: RERUN_MODEL,
     anthropic: 'claude-sonnet-4-6',
-    claude: 'claude-sonnet-5-5',
+    claude: 'claude-sonnet-5-6',
     codex: 'gpt-6-sol',
     openai: 'gpt-5.4',
     google: 'gemini-3.6-flash',
-    openrouter: 'anthropic/claude-sonnet-5.5',
+    openrouter: 'anthropic/claude-sonnet-5.6',
     opencode: OPENCODE_DEFAULT_MODEL,
     // A custom endpoint serves whatever its owner installed: there is no model to fall back on, so
     // a connection runs the first one it lists.

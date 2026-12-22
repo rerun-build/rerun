@@ -1,6 +1,7 @@
 export * from './agent.js'
 export * from './reasoning-effort.js'
 export * from './connection.js'
+export * from './connection-models.js'
 export * from './custom-retry.js'
 export * from './connection-sign-in.js'
 export * from './tool.js'

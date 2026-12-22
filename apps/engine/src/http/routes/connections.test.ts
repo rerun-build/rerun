@@ -285,17 +285,17 @@ describe('box default model', () => {
     })
 
     // Opus spent a Pro plan's 5-hour limit in minutes for a new customer (RER-988).
-    it('adopts Sonnet 5.5 on a new Claude subscription', async () => {
+    it('adopts Sonnet 5.6 on a new Claude subscription', async () => {
         const res = await post('/', { name: 'claude', provider: 'claude', models: DEFAULT_CONNECTION_MODELS.claude, keys: { CLAUDE_CODE_OAUTH_TOKEN: 'sk-ant-oat-secret' } })
         const created = (await res.json()) as Summary
-        expect(await readBoxDefault()).toEqual({ connectionId: created.id, model: 'claude-sonnet-5-5' })
+        expect(await readBoxDefault()).toEqual({ connectionId: created.id, model: 'claude-sonnet-5-6' })
     })
 
     // On Fable, one OpenRouter step billed several times a Sonnet one, for every coworker of the box (RER-1394).
-    it('adopts Sonnet 5.5 on a new OpenRouter key', async () => {
+    it('adopts Sonnet 5.6 on a new OpenRouter key', async () => {
         const res = await post('/', { name: 'openrouter', provider: 'openrouter', models: DEFAULT_CONNECTION_MODELS.openrouter, keys: { OPENROUTER_API_KEY: 'sk-or-secret' } })
         const created = (await res.json()) as Summary
-        expect(await readBoxDefault()).toEqual({ connectionId: created.id, model: 'anthropic/claude-sonnet-5.5' })
+        expect(await readBoxDefault()).toEqual({ connectionId: created.id, model: 'anthropic/claude-sonnet-5.6' })
     })
 
     // The reading is taken against the credential that just arrived, before the default is written:

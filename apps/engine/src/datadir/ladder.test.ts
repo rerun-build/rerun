@@ -156,7 +156,7 @@ describe('v0 to v1: baseline', () => {
         const byProvider = new Map((await writtenConnections()).map(c => [c.config.provider, c]))
         const openrouter = byProvider.get('openrouter')!
         expect(openrouter.config).toMatchObject({ name: 'OpenRouter (alpha)', baseUrl: 'https://router.example.com/v1', extraModels: ['acme/large'] })
-        expect(openrouter.config.models).toHaveLength(19)
+        expect(openrouter.config.models).toHaveLength(21)
         expect((openrouter.config.models as string[])[0]).toBe('anthropic/claude-fable-5.2')
         expect(openrouter.env).toBe('OPENROUTER_API_KEY=or-key')
         const codex = byProvider.get('codex')!
@@ -583,6 +583,10 @@ describe('data-dir ladder', () => {
             [
               15,
               "gemini-helium",
+            ],
+            [
+              16,
+              "claude-5-6-models",
             ],
           ]
         `)

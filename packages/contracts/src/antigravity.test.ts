@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { antigravityQuotaGroup, antigravitySeesImages } from './antigravity.js'
-import { DEFAULT_CONNECTION_MODELS } from './connection.js'
+import { DEFAULT_CONNECTION_MODELS } from './connection-models.js'
 import { modelContextWindow, modelLabel } from './models.js'
 import { reasoningEffortsOf } from './reasoning-effort.js'
 
