@@ -507,6 +507,12 @@
         "visionHelper": "螢幕截圖和電腦操作需要此功能",
         "responsesApi": "使用 Responses API",
         "responsesApiHelper": "適用於所有模型。需要它的模型會自動切換",
+        "retryAttempts": "嘗試次數",
+        "retryAttemptsHelper": "{min} 至 {max}，伺服器出錯時",
+        "retryDelay": "首次等待時間（秒）",
+        "retryDelayHelper": "{min} 至 {max}，每次加倍",
+        "retryLater": "稍後重新執行例行任務",
+        "retryLaterHelper": "每 {minutes} 分鐘一次，持續 {hours, plural, other {# 小時}}",
         "probe": {
             "unreachableCloud": "無法連線到 {host}。必須是會回應的公開網址。",
             "unreachableLocal": "無法連線到 {host}。請確認伺服器正在執行，且引擎可以連線到它。",

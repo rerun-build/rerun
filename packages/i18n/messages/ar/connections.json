@@ -507,6 +507,12 @@
         "visionHelper": "تحتاجها لقطات الشاشة والكمبيوتر",
         "responsesApi": "استخدام Responses API",
         "responsesApiHelper": "لكل النماذج. التي تحتاجها تنتقل إليها تلقائيًا",
+        "retryAttempts": "المحاولات",
+        "retryAttemptsHelper": "من {min} إلى {max}، عند تعطل الخادم",
+        "retryDelay": "الانتظار الأول، بالثواني",
+        "retryDelayHelper": "من {min} إلى {max}، يتضاعف في كل مرة",
+        "retryLater": "أعد تشغيل الروتينات لاحقًا",
+        "retryLaterHelper": "كل {minutes} دقيقة، لمدة {hours, plural, zero {# ساعة} one {ساعة} two {ساعتين} few {# ساعات} many {# ساعة} other {# ساعة}}",
         "probe": {
             "unreachableCloud": "تعذّر الوصول إلى {host}. يجب أن يكون عنوانًا عامًا يستجيب.",
             "unreachableLocal": "تعذّر الوصول إلى {host}. تحقق من أن الخادم يعمل ويمكن للمحرك الوصول إليه.",

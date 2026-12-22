@@ -5,6 +5,13 @@ import { RERUN_BUDGET_ERROR_CODE } from './run-errors.js'
 // of its own rather than the raw provider text.
 export type ChatErrorKind = 'budget' | 'usage_limit' | 'unauthorized' | 'overloaded' | 'context_window' | 'provider_error' | 'thinking_replay' | 'interrupted' | 'run_in_flight' | 'session_gone' | 'session_archived' | 'machine_memory' | 'machine_disk' | 'machine_busy' | 'machine_starting' | 'tool_loop' | 'generic'
 
+// A run the engine paused rather than ended stopped on a spent plan, or on an endpoint that failed every
+// attempt its owner set (RER-1514), whose words are the server's own: the pause, not the wording, says it
+// carries on. Only what never ends a run (the Rerun credit, which the engine never pauses on, a send
+// turned away, a conversation gone) keeps its card.
+const NEVER_PAUSED_KINDS: readonly ChatErrorKind[] = ['budget', 'run_in_flight', 'session_gone', 'session_archived']
+export const resumesByItself = (kind: ChatErrorKind | null | undefined): boolean => kind != null && !NEVER_PAUSED_KINDS.includes(kind)
+
 // The AI SDK throws `new Error(await response.text())` on a failed /api/chat request, so
 // what reaches the UI is the raw response body: the `Response.json({ error })` envelope of
 // our own handlers, or an empty string when Next answers a 500 with no body at all.

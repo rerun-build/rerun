@@ -96,6 +96,16 @@
         "addHelpCustom": "你的服务器提供的任意模型 ID，例如 llama3.3:70b。",
         "add": "添加"
     },
+    "retry": {
+        "title": "服务器出错时",
+        "attempts": "尝试次数",
+        "attemptsHelp": "{min} 至 {max}",
+        "delay": "首次等待时间（秒）",
+        "delayHelp": "{min} 至 {max}，每次加倍",
+        "save": "保存",
+        "later": "稍后重新运行例行任务",
+        "laterHelp": "每 {minutes} 分钟一次，持续 {hours, plural, other {# 小时}}"
+    },
     "apiKey": {
         "name": "名称",
         "keyLabel": "API 密钥",

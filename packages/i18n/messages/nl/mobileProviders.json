@@ -96,6 +96,16 @@
         "addHelpCustom": "Elke model-id die je server aanbiedt, bijv. llama3.3:70b.",
         "add": "Toevoegen"
     },
+    "retry": {
+        "title": "Als de server uitvalt",
+        "attempts": "Pogingen",
+        "attemptsHelp": "{min} tot {max}",
+        "delay": "Eerste wachttijd, in seconden",
+        "delayHelp": "{min} tot {max}, elke keer verdubbeld",
+        "save": "Opslaan",
+        "later": "Routines later opnieuw uitvoeren",
+        "laterHelp": "Elke {minutes} minuten, gedurende {hours, plural, one {een uur} other {# uur}}"
+    },
     "apiKey": {
         "name": "Naam",
         "keyLabel": "API-sleutel",

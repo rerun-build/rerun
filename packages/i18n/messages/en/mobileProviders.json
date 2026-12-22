@@ -96,6 +96,16 @@
         "addHelpCustom": "Any model id your server serves, e.g. llama3.3:70b.",
         "add": "Add"
     },
+    "retry": {
+        "title": "When the server fails",
+        "attempts": "Attempts",
+        "attemptsHelp": "{min} to {max}",
+        "delay": "First wait, in seconds",
+        "delayHelp": "{min} to {max}, doubled each time",
+        "save": "Save",
+        "later": "Run routines again later",
+        "laterHelp": "Every {minutes} minutes, for {hours, plural, one {an hour} other {# hours}}"
+    },
     "apiKey": {
         "name": "Name",
         "keyLabel": "API key",
@@ -195,7 +205,10 @@
         "chatgpt.stuck.errorSetting": "<link>Settings → Security</link> is ChatGPT's own menu path: keep it in English.",
         "models.enabledCount": "How many of the source's models are switched on, out of all of them.",
         "grok.plans": "Grok Build is xAI's coding agent, SuperGrok a paid Grok plan: product names, keep them as they are.",
-        "kimi.plans": "Kimi is Moonshot AI's product, Kimi Code its paid coding plan, Plus a Kimi plan: product names, keep them as they are."
+        "kimi.plans": "Kimi is Moonshot AI's product, Kimi Code its paid coding plan, Plus a Kimi plan: product names, keep them as they are.",
+        "retry.attempts": "Field on a custom AI endpoint: how many times a request is sent before Rerun gives up, when the server is down or busy.",
+        "retry.delay": "Field on a custom AI endpoint: how long Rerun waits before trying the server again; the wait doubles after each attempt.",
+        "retry.later": "Switch on a custom AI endpoint: a scheduled routine that still fails after every attempt waits and runs again later, instead of ending in an error."
     },
     "grok": {
         "codeStep": "Get a code from xAI",

@@ -96,6 +96,16 @@
         "addHelpCustom": "أي معرّف نموذج يقدّمه خادمك، مثل llama3.3:70b.",
         "add": "إضافة"
     },
+    "retry": {
+        "title": "عند تعطل الخادم",
+        "attempts": "المحاولات",
+        "attemptsHelp": "من {min} إلى {max}",
+        "delay": "الانتظار الأول، بالثواني",
+        "delayHelp": "من {min} إلى {max}، يتضاعف في كل مرة",
+        "save": "حفظ",
+        "later": "أعد تشغيل الروتينات لاحقًا",
+        "laterHelp": "كل {minutes} دقيقة، لمدة {hours, plural, zero {# ساعة} one {ساعة} two {ساعتين} few {# ساعات} many {# ساعة} other {# ساعة}}"
+    },
     "apiKey": {
         "name": "الاسم",
         "keyLabel": "مفتاح API",

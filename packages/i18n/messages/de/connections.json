@@ -507,6 +507,12 @@
         "visionHelper": "Screenshots und der Computer brauchen das",
         "responsesApi": "Responses-API verwenden",
         "responsesApiHelper": "Für alle Modelle. Modelle, die sie brauchen, wechseln von selbst",
+        "retryAttempts": "Versuche",
+        "retryAttemptsHelper": "{min} bis {max}, wenn der Server ausfällt",
+        "retryDelay": "Erste Wartezeit in Sekunden",
+        "retryDelayHelper": "{min} bis {max}, jedes Mal verdoppelt",
+        "retryLater": "Routinen später erneut ausführen",
+        "retryLaterHelper": "Alle {minutes} Minuten, {hours, plural, one {eine Stunde} other {# Stunden}} lang",
         "probe": {
             "unreachableCloud": "{host} war nicht erreichbar. Es muss eine öffentliche Adresse sein, die antwortet.",
             "unreachableLocal": "{host} war nicht erreichbar. Prüfe, ob der Server läuft und von der Engine erreichbar ist.",

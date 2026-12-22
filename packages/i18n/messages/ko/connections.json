@@ -507,6 +507,12 @@
         "visionHelper": "스크린샷과 컴퓨터 사용에 필요해요",
         "responsesApi": "Responses API 사용",
         "responsesApiHelper": "모든 모델에 적용됩니다. 필요한 모델은 자동으로 전환됩니다",
+        "retryAttempts": "시도 횟수",
+        "retryAttemptsHelper": "{min}~{max}, 서버에 오류가 있을 때",
+        "retryDelay": "첫 대기 시간(초)",
+        "retryDelayHelper": "{min}~{max}, 매번 두 배로 늘어요",
+        "retryLater": "루틴을 나중에 다시 실행",
+        "retryLaterHelper": "{minutes}분마다, {hours, plural, other {#시간}} 동안",
         "probe": {
             "unreachableCloud": "{host}에 연결할 수 없어요. 응답하는 공개 주소여야 해요.",
             "unreachableLocal": "{host}에 연결할 수 없어요. 서버가 실행 중이고 엔진에서 접근할 수 있는지 확인하세요.",

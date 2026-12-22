@@ -96,6 +96,16 @@
         "addHelpCustom": "Любой ID модели, которую отдаёт ваш сервер, например llama3.3:70b.",
         "add": "Добавить"
     },
+    "retry": {
+        "title": "Если сервер не отвечает",
+        "attempts": "Попытки",
+        "attemptsHelp": "От {min} до {max}",
+        "delay": "Первая пауза, в секундах",
+        "delayHelp": "От {min} до {max}, удваивается каждый раз",
+        "save": "Сохранить",
+        "later": "Повторять рутины позже",
+        "laterHelp": "Каждые {minutes} мин., в течение {hours, plural, one {часа} few {# часов} many {# часов} other {# часа}}"
+    },
     "apiKey": {
         "name": "Название",
         "keyLabel": "API-ключ",

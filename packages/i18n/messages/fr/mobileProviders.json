@@ -96,6 +96,16 @@
         "addHelpCustom": "N’importe quel identifiant de modèle servi par votre serveur, par exemple llama3.3:70b.",
         "add": "Ajouter"
     },
+    "retry": {
+        "title": "Si le serveur échoue",
+        "attempts": "Tentatives",
+        "attemptsHelp": "{min} à {max}",
+        "delay": "Première attente, en secondes",
+        "delayHelp": "{min} à {max}, doublée à chaque fois",
+        "save": "Enregistrer",
+        "later": "Relancer les routines plus tard",
+        "laterHelp": "Toutes les {minutes} minutes, pendant {hours, plural, one {une heure} other {# heures}}"
+    },
     "apiKey": {
         "name": "Nom",
         "keyLabel": "Clé API",

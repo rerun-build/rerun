@@ -96,6 +96,16 @@
         "addHelpCustom": "כל מזהה מודל שהשרת שלך מגיש, למשל llama3.3:70b.",
         "add": "להוסיף"
     },
+    "retry": {
+        "title": "כשהשרת נכשל",
+        "attempts": "ניסיונות",
+        "attemptsHelp": "{min} עד {max}",
+        "delay": "ההמתנה הראשונה, בשניות",
+        "delayHelp": "{min} עד {max}, מוכפל בכל פעם",
+        "save": "שמירה",
+        "later": "להריץ שגרות שוב מאוחר יותר",
+        "laterHelp": "כל {minutes} דקות, למשך {hours, plural, one {שעה} two {שעתיים} other {# שעות}}"
+    },
     "apiKey": {
         "name": "שם",
         "keyLabel": "מפתח API",

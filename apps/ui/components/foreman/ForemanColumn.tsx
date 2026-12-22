@@ -43,7 +43,7 @@ import { useMessageFeedback } from '@/hooks/useMessageFeedback'
 import { useSkillProposals } from '@/hooks/useSkillProposals'
 import { useQueuedMessage } from '@/hooks/useQueuedMessage'
 import { useQueuedFlush } from '@/hooks/useQueuedFlush'
-import { classifyChatError, unwrapChatError } from '@/lib/chat-error'
+import { classifyChatError, resumesByItself, unwrapChatError } from '@/lib/chat-error'
 import { cn } from '@/lib/utils'
 import type { MessageAction } from '@/lib/chat/message-actions'
 import { mergeQueued, shouldFlush, shouldKeepQueue } from '@/lib/chat/queued-message'
@@ -269,7 +269,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
 
     const displayedError = runError || error ? unwrapChatError(runError ?? error?.message) : null
     const noticeError = useMemo(() => (displayedError === null ? null : { kind: classifyChatError(displayedError), message: displayedError }), [displayedError])
-    const limitResumesAt = useSessionLimitPause(sessionId, noticeError?.kind === 'usage_limit', dismissError)
+    const limitResumesAt = useSessionLimitPause(sessionId, resumesByItself(noticeError?.kind), dismissError)
     const canRetry = !busy && messages.some(message => message.role === 'user')
     const continueInterruptedRun = useCallback(() => void send(tChat('continueWhereLeftOff')), [send, tChat])
     useForemanDockFeed({ messages, busy, open: open === true, pending: pendingWidget, failed: displayedError !== null })

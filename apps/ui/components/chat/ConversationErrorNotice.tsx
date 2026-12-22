@@ -9,7 +9,7 @@ import { useWorkspaceManager } from '@/components/brand/useWorkspaceManager'
 import { LimitPauseDivider } from '@/components/chat/LimitPauseDivider'
 import { ProviderErrorNotice } from '@/components/chat/ProviderErrorNotice'
 import { useRerunCredit } from '@/hooks/useRerunCredit'
-import type { ChatErrorKind } from '@/lib/chat-error'
+import { resumesByItself, type ChatErrorKind } from '@/lib/chat-error'
 import { useSession } from '@/supabase/session/SessionProvider'
 
 type BudgetNoticeProps = ComponentProps<typeof BudgetExhaustedNotice>
@@ -24,9 +24,9 @@ export function useBudgetNotice(): Pick<BudgetNoticeProps, 'trialing' | 'paused'
 
 type ConversationErrorNoticeProps = {
     error: { kind: ChatErrorKind; message: string }
-    // When the run, paused on a spent plan, carries on by itself.
+    // When the run, paused on a spent plan or a routine's endpoint that failed every attempt, carries on by itself.
     limitResumesAt: string | null
-    limit?: Omit<ComponentProps<typeof LimitPauseDivider>, 'message' | 'resumesAt'>
+    limit?: Omit<ComponentProps<typeof LimitPauseDivider>, 'kind' | 'message' | 'resumesAt'>
     budget?: Partial<BudgetNoticeProps>
     provider?: Omit<ComponentProps<typeof ProviderErrorNotice>, 'kind' | 'message'>
 }
@@ -38,7 +38,7 @@ type ConversationErrorNoticeProps = {
  */
 export function ConversationErrorNotice({ error, limitResumesAt, limit, budget, provider }: ConversationErrorNoticeProps) {
     const budgetNotice = useBudgetNotice()
-    if (error.kind === 'usage_limit' && limitResumesAt) return <LimitPauseDivider message={error.message} resumesAt={limitResumesAt} {...limit} />
+    if (error.kind !== 'budget' && resumesByItself(error.kind) && limitResumesAt) return <LimitPauseDivider kind={error.kind} message={error.message} resumesAt={limitResumesAt} {...limit} />
     return (
         <Message from="assistant">
             <MessageContent>{error.kind === 'budget' ? <BudgetExhaustedNotice {...budgetNotice} {...budget} /> : <ProviderErrorNotice kind={error.kind} message={error.message} {...provider} />}</MessageContent>

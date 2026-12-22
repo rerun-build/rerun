@@ -96,6 +96,16 @@
         "addHelpCustom": "Qualquer ID de modelo que o seu servidor disponibilize, por exemplo llama3.3:70b.",
         "add": "Adicionar"
     },
+    "retry": {
+        "title": "Quando o servidor falha",
+        "attempts": "Tentativas",
+        "attemptsHelp": "De {min} a {max}",
+        "delay": "Primeira espera, em segundos",
+        "delayHelp": "De {min} a {max}, dobra a cada vez",
+        "save": "Salvar",
+        "later": "Repetir rotinas depois",
+        "laterHelp": "A cada {minutes} minutos, por {hours, plural, one {uma hora} other {# horas}}"
+    },
     "apiKey": {
         "name": "Nome",
         "keyLabel": "Chave de API",

@@ -96,6 +96,16 @@
         "addHelpCustom": "서버가 제공하는 모든 모델 ID(예: llama3.3:70b).",
         "add": "추가"
     },
+    "retry": {
+        "title": "서버에 오류가 있을 때",
+        "attempts": "시도 횟수",
+        "attemptsHelp": "{min}~{max}",
+        "delay": "첫 대기 시간(초)",
+        "delayHelp": "{min}~{max}, 매번 두 배로 늘어요",
+        "save": "저장",
+        "later": "루틴을 나중에 다시 실행",
+        "laterHelp": "{minutes}분마다, {hours, plural, other {#시간}} 동안"
+    },
     "apiKey": {
         "name": "이름",
         "keyLabel": "API 키",

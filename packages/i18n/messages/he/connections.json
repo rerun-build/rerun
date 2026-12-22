@@ -507,6 +507,12 @@
         "visionHelper": "צילומי מסך והמחשב צריכים את זה",
         "responsesApi": "שימוש ב-Responses API",
         "responsesApiHelper": "לכל המודלים. מודלים שצריכים אותו עוברים אליו לבד",
+        "retryAttempts": "ניסיונות",
+        "retryAttemptsHelper": "{min} עד {max}, כשהשרת נכשל",
+        "retryDelay": "ההמתנה הראשונה, בשניות",
+        "retryDelayHelper": "{min} עד {max}, מוכפל בכל פעם",
+        "retryLater": "להריץ שגרות שוב מאוחר יותר",
+        "retryLaterHelper": "כל {minutes} דקות, למשך {hours, plural, one {שעה} two {שעתיים} other {# שעות}}",
         "probe": {
             "unreachableCloud": "לא ניתן להגיע אל {host}. זו צריכה להיות כתובת ציבורית שעונה.",
             "unreachableLocal": "לא ניתן להגיע אל {host}. צריך לבדוק שהשרת פועל ונגיש מהמנוע.",

@@ -96,6 +96,16 @@
         "addHelpCustom": "Orice id de model pe care îl servește serverul, de ex. llama3.3:70b.",
         "add": "Adăugați"
     },
+    "retry": {
+        "title": "Dacă serverul eșuează",
+        "attempts": "Încercări",
+        "attemptsHelp": "De la {min} la {max}",
+        "delay": "Prima așteptare, în secunde",
+        "delayHelp": "{min} la {max}, dublat mereu",
+        "save": "Salvați",
+        "later": "Rulați rutinele mai târziu",
+        "laterHelp": "La fiecare {minutes} minute, timp de {hours, plural, one {o oră} few {# ore} other {# de ore}}"
+    },
     "apiKey": {
         "name": "Nume",
         "keyLabel": "Cheie API",

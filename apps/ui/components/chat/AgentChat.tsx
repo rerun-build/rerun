@@ -54,7 +54,7 @@ import { useSessionLimitPause } from '@/hooks/useSessionLimitPause'
 import { useSideQuestion, useSideQuestionCommands } from '@/hooks/useSideQuestion'
 import { useSkillProposals } from '@/hooks/useSkillProposals'
 import { stepGroupShowsActivity } from '@/lib/agent-chat-loader'
-import { classifyChatError, installInFlightOf, unwrapChatError } from '@/lib/chat-error'
+import { classifyChatError, installInFlightOf, resumesByItself, unwrapChatError } from '@/lib/chat-error'
 import { findPendingHitl, pendingMcpSignIn, pendingTakeover, serializeSpendDecision, HITL_CANCELLED, type SpendDecision } from '@/lib/chat-hitl'
 import { summarizePendingHitl } from '@/lib/chat/hitl-cue'
 import { buildInstallMessage } from '@/lib/chat/install-marker'
@@ -415,7 +415,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
 
     const displayedError = runError || (error && !reconnecting) ? unwrapChatError(runError ?? error?.message) : null
     const errorKind = displayedError === null ? null : classifyChatError(displayedError)
-    const limitResumesAt = useSessionLimitPause(sessionId, errorKind === 'usage_limit', () => {
+    const limitResumesAt = useSessionLimitPause(sessionId, resumesByItself(errorKind), () => {
         replayedRunErrorRef.current = null
         clearFailure()
     })

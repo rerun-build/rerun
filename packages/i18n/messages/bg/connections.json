@@ -507,6 +507,12 @@
         "visionHelper": "Нужно за снимки на екрана и компютъра",
         "responsesApi": "Ползване на Responses API",
         "responsesApiHelper": "За всеки модел. Нуждаещите се го включват сами",
+        "retryAttempts": "Опити",
+        "retryAttemptsHelper": "От {min} до {max}, когато сървърът не отговаря",
+        "retryDelay": "Първо изчакване, в секунди",
+        "retryDelayHelper": "От {min} до {max}, удвоява се всеки път",
+        "retryLater": "Повтаряне на рутините по-късно",
+        "retryLaterHelper": "На всеки {minutes} минути, в продължение на {hours, plural, one {един час} other {# часа}}",
         "probe": {
             "unreachableCloud": "{host} не отговаря. Нужен е публичен адрес, който отговаря.",
             "unreachableLocal": "{host} не отговаря. Проверете дали сървърът работи и е достъпен от engine.",

@@ -161,6 +161,19 @@ On a custom endpoint, **Default** sends no level and the model thinks as long as
 
 A **Custom endpoint** offers the models its server lists at `GET /models`. Each one is shown under the name the server gives it (`name`, else `display_name`), so a model whose id is a UUID reads as its name in the pickers, the connection, a coworker's run log and **Usage**; a model the server does not name is shown by its id. Rerun reads the list again once its last reading is more than 30 minutes old, and whenever you change the address, so a name changed on the server follows without reconnecting. Requests always send the model's id.
 
+### When a custom endpoint drops out
+
+A free or shared server often fails for a minute: a rate limit, a server error, a restart. Out of the box, Rerun waits as long as the server asks after a rate limit, up to a minute, and tries any other failure 3 times, a few seconds apart, before the run moves to a [backup](#backups) or stops on the error.
+
+To give the server more time, open the connection and fill in, under **Endpoint**:
+
+- **Attempts**, from 3 to 15: how many times each request is sent before Rerun gives up.
+- **First wait, in seconds**, from 2 to 60: the wait before the second attempt. It doubles after each attempt, up to a minute. A server that asks for longer (`Retry-After`) is waited for, up to 5 minutes.
+
+These attempts cover a rate limit, a timeout, any server error (5xx, a Cloudflare 52x in front of a restart included) and a connection cut. Within each attempt, a rate limit is still waited out for up to a minute, as without the setting. An answer that waiting does not change (a refused key, a malformed request, an account out of credits) stops the run at once. With 10 attempts and a first wait of 30 seconds, a server that is gone for a minute and a half is waited for. Once every attempt failed, the run moves to a backup if one is free.
+
+**Run routines again later** goes further for the runs nobody watches: a scheduled task or a webhook run that still fails after every attempt, with no backup free, pauses instead of failing, and runs again every 10 minutes, for an hour. Meanwhile the board shows no error, and the conversation says until when, for example **Provider overloaded · resumes at 4:40 PM**. After an hour, it stops on the error. A run in the chat never waits: you see the error and can try again.
+
 ### Your own Ollama
 
 A model running in Ollama on your own computer can run your coworkers through a **Custom endpoint**. On Rerun Cloud, your coworkers run on a machine of ours, which cannot reach your computer: expose Ollama through a tunnel first.

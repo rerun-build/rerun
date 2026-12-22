@@ -96,6 +96,16 @@
         "addHelpCustom": "Cualquier ID de modelo que sirva tu servidor, por ejemplo llama3.3:70b.",
         "add": "Añadir"
     },
+    "retry": {
+        "title": "Si el servidor falla",
+        "attempts": "Intentos",
+        "attemptsHelp": "De {min} a {max}",
+        "delay": "Primera espera, en segundos",
+        "delayHelp": "De {min} a {max}, se duplica cada vez",
+        "save": "Guardar",
+        "later": "Repetir las rutinas más tarde",
+        "laterHelp": "Cada {minutes} minutos, durante {hours, plural, one {una hora} other {# horas}}"
+    },
     "apiKey": {
         "name": "Nombre",
         "keyLabel": "Clave de API",

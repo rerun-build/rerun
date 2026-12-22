@@ -96,6 +96,16 @@
         "addHelpCustom": "Sunucunuzun sunduğu herhangi bir model kimliği, örneğin llama3.3:70b.",
         "add": "Ekle"
     },
+    "retry": {
+        "title": "Sunucu hata verirse",
+        "attempts": "Deneme sayısı",
+        "attemptsHelp": "{min} ile {max} arası",
+        "delay": "İlk bekleme süresi (saniye)",
+        "delayHelp": "{min}-{max}, her seferde 2 katı",
+        "save": "Kaydet",
+        "later": "Rutinleri sonra tekrarla",
+        "laterHelp": "Her {minutes} dakikada bir, {hours, plural, one {bir saat} other {# saat}} boyunca"
+    },
     "apiKey": {
         "name": "Ad",
         "keyLabel": "API anahtarı",

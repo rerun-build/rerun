@@ -507,6 +507,12 @@
         "visionHelper": "Нужно для скриншотов и работы с компьютером",
         "responsesApi": "Использовать Responses API",
         "responsesApiHelper": "Для всех моделей. Те, которым он нужен, включают его сами",
+        "retryAttempts": "Попытки",
+        "retryAttemptsHelper": "От {min} до {max}, если сервер не отвечает",
+        "retryDelay": "Первая пауза, в секундах",
+        "retryDelayHelper": "От {min} до {max}, удваивается каждый раз",
+        "retryLater": "Повторять рутины позже",
+        "retryLaterHelper": "Каждые {minutes} мин., в течение {hours, plural, one {часа} few {# часов} many {# часов} other {# часа}}",
         "probe": {
             "unreachableCloud": "Не удалось подключиться к {host}. Нужен публичный адрес, который отвечает.",
             "unreachableLocal": "Не удалось подключиться к {host}. Проверьте, что сервер запущен и доступен для движка.",

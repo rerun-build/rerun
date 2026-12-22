@@ -219,7 +219,10 @@
         "azure": "Microsoft Azure AI Foundry: a company's own Azure resource that runs AI models, paid on its Microsoft bill. A deployment is a model set up on that resource, under a name. Sweden Central is an Azure region: keep it as it is.",
         "microsoft": "Microsoft 365 Copilot is Microsoft's paid AI assistant for work accounts. A licence is the paid seat of one person. The screen below is the screen of the workspace's machine, shown in the dialog, where Microsoft's sign-in page opened.",
         "kimi.plans": "Kimi Code is the name of Moonshot AI's paid coding plan for its Kimi models: a product name, keep it as it is.",
-        "sources.unavailable.notInKimiPlan": "Why a model cannot be picked: the user's Kimi Code subscription does not include it. Kimi Code is a product name."
+        "sources.unavailable.notInKimiPlan": "Why a model cannot be picked: the user's Kimi Code subscription does not include it. Kimi Code is a product name.",
+        "custom.retryAttempts": "Field on a custom AI endpoint: how many times a request is sent before Rerun gives up, when the server is down or busy.",
+        "custom.retryDelay": "Field on a custom AI endpoint: how long Rerun waits before trying the server again; the wait doubles after each attempt.",
+        "custom.retryLater": "Switch on a custom AI endpoint: a scheduled routine that still fails after every attempt waits and runs again later, instead of ending in an error."
     },
     "noPlan": {
         "trialText": "Start your free trial to connect your own Claude plan, ChatGPT plan or API key.",
@@ -592,6 +595,12 @@
         "visionHelper": "Screenshots and the computer need it",
         "responsesApi": "Use the Responses API",
         "responsesApiHelper": "For every model. Those that need it switch on their own",
+        "retryAttempts": "Attempts",
+        "retryAttemptsHelper": "{min} to {max}, when the server fails",
+        "retryDelay": "First wait, in seconds",
+        "retryDelayHelper": "{min} to {max}, doubled each time",
+        "retryLater": "Run routines again later",
+        "retryLaterHelper": "Every {minutes} minutes, for {hours, plural, one {an hour} other {# hours}}",
         "probe": {
             "unreachableCloud": "Could not reach {host}. It has to be a public address that answers.",
             "unreachableLocal": "Could not reach {host}. Check the server is running and reachable from the engine.",

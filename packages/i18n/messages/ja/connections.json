@@ -507,6 +507,12 @@
         "visionHelper": "スクリーンショットとコンピューター操作に必要です",
         "responsesApi": "Responses APIを使用",
         "responsesApiHelper": "Azure上のGPTのように、チャット経由ではツールを拒否する推論モデル向け",
+        "retryAttempts": "試行回数",
+        "retryAttemptsHelper": "{min}〜{max}、サーバーが失敗した場合",
+        "retryDelay": "最初の待機時間（秒）",
+        "retryDelayHelper": "{min}〜{max}、毎回2倍",
+        "retryLater": "ルーティンを後で再実行",
+        "retryLaterHelper": "{minutes}分ごと、{hours, plural, other {#時間}}",
         "probe": {
             "unreachableCloud": "{host}に接続できませんでした。応答する公開アドレスである必要があります。",
             "unreachableLocal": "{host}に接続できませんでした。サーバーが起動していて、エンジンから到達できることを確認してください。",

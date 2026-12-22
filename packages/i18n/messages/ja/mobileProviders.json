@@ -96,6 +96,16 @@
         "addHelpCustom": "サーバーが提供する任意のモデルID（例：llama3.3:70b）。",
         "add": "追加"
     },
+    "retry": {
+        "title": "サーバーが失敗した場合",
+        "attempts": "試行回数",
+        "attemptsHelp": "{min}〜{max}",
+        "delay": "最初の待機時間（秒）",
+        "delayHelp": "{min}〜{max}、毎回2倍",
+        "save": "保存",
+        "later": "ルーティンを後で再実行",
+        "laterHelp": "{minutes}分ごと、{hours, plural, other {#時間}}"
+    },
     "apiKey": {
         "name": "名前",
         "keyLabel": "APIキー",

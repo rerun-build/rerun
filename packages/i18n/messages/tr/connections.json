@@ -507,6 +507,12 @@
         "visionHelper": "Ekran görüntüleri ve bilgisayar için gerekli",
         "responsesApi": "Responses API'yi kullan",
         "responsesApiHelper": "Tüm modeller için. İhtiyaç duyanlar kendiliğinden geçer",
+        "retryAttempts": "Deneme sayısı",
+        "retryAttemptsHelper": "{min} ile {max} arası, sunucu hata verirse",
+        "retryDelay": "İlk bekleme süresi (saniye)",
+        "retryDelayHelper": "{min}-{max}, her seferde 2 katı",
+        "retryLater": "Rutinleri sonra tekrarla",
+        "retryLaterHelper": "Her {minutes} dakikada bir, {hours, plural, one {bir saat} other {# saat}} boyunca",
         "probe": {
             "unreachableCloud": "{host} adresine ulaşılamadı. Yanıt veren herkese açık bir adres olmalı.",
             "unreachableLocal": "{host} adresine ulaşılamadı. Sunucunun çalıştığını ve motordan erişilebilir olduğunu kontrol edin.",

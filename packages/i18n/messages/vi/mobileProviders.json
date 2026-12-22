@@ -96,6 +96,16 @@
         "addHelpCustom": "Bất kỳ id model nào máy chủ của bạn cung cấp, ví dụ llama3.3:70b.",
         "add": "Thêm"
     },
+    "retry": {
+        "title": "Khi máy chủ lỗi",
+        "attempts": "Số lần thử",
+        "attemptsHelp": "Từ {min} đến {max}",
+        "delay": "Chờ lần đầu (giây)",
+        "delayHelp": "Từ {min} đến {max}, tăng gấp đôi mỗi lần",
+        "save": "Lưu",
+        "later": "Chạy lại các tác vụ định kỳ sau",
+        "laterHelp": "Mỗi {minutes} phút, trong {hours, plural, other {# giờ}}"
+    },
     "apiKey": {
         "name": "Tên",
         "keyLabel": "Khóa API",

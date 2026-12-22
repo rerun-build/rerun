@@ -507,6 +507,12 @@
         "visionHelper": "Nécessaire pour les captures d’écran et l’ordinateur",
         "responsesApi": "Utiliser l’API Responses",
         "responsesApiHelper": "Pour tous les modèles. Ceux qui en ont besoin y passent d'eux-mêmes",
+        "retryAttempts": "Tentatives",
+        "retryAttemptsHelper": "{min} à {max}, si le serveur échoue",
+        "retryDelay": "Première attente, en secondes",
+        "retryDelayHelper": "{min} à {max}, doublée à chaque fois",
+        "retryLater": "Relancer les routines plus tard",
+        "retryLaterHelper": "Toutes les {minutes} minutes, pendant {hours, plural, one {une heure} other {# heures}}",
         "probe": {
             "unreachableCloud": "Impossible de joindre {host}. Il faut une adresse publique qui répond.",
             "unreachableLocal": "Impossible de joindre {host}. Vérifiez que le serveur tourne et que l’engine peut le joindre.",

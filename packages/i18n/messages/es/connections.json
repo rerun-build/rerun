@@ -507,6 +507,12 @@
         "visionHelper": "Lo necesitan las capturas de pantalla y el ordenador",
         "responsesApi": "Usar la API Responses",
         "responsesApiHelper": "Para todos los modelos. Los que lo necesitan cambian solos",
+        "retryAttempts": "Intentos",
+        "retryAttemptsHelper": "De {min} a {max}, si el servidor falla",
+        "retryDelay": "Primera espera, en segundos",
+        "retryDelayHelper": "De {min} a {max}, se duplica cada vez",
+        "retryLater": "Repetir las rutinas más tarde",
+        "retryLaterHelper": "Cada {minutes} minutos, durante {hours, plural, one {una hora} other {# horas}}",
         "probe": {
             "unreachableCloud": "No se pudo acceder a {host}. Tiene que ser una dirección pública que responda.",
             "unreachableLocal": "No se pudo acceder a {host}. Comprueba que el servidor está en marcha y que el engine puede acceder a él.",
