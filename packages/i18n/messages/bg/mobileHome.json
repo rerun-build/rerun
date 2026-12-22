@@ -65,7 +65,9 @@
     },
     "workspace": {
         "untitled": "Моето място",
-        "menuLabel": "Работно пространство {name}"
+        "menuLabel": "Работно пространство {name}",
+        "joinFailed": "Неуспешно присъединяване",
+        "otherServer": "Тази покана е за {host}. Влез в този сървър, за да се присъединиш."
     },
     "section": {
         "label": "{label}, {count}"

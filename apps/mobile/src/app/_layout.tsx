@@ -30,6 +30,7 @@ import { MediaViewerHost } from '@/components/viewer/MediaViewerHost'
 import { CoworkerLooks } from '@/data/CoworkerLooks'
 import { InboxProvider } from '@/data/InboxProvider'
 import { I18nProvider } from '@/i18n/I18nProvider'
+import { AcceptHeldInvite } from '@/invites/AcceptHeldInvite'
 import { useAiConsent } from '@/lib/ai-consent'
 import { posthog } from '@/lib/analytics'
 import { useAppLockLoaded } from '@/lib/app-lock'
@@ -105,6 +106,7 @@ function App() {
         <ThemeProvider value={navigationTheme}>
             {/* iOS picks the bar's ink from the appearance on its own; Android keeps light icons unless told. */}
             <StatusBar barStyle={scheme === 'dark' ? 'light-content' : 'dark-content'} />
+            {settled && !updateRequired && aiConsent.state !== 'needed' && <AcceptHeldInvite />}
             <BuddyClock>
                 {updateRequired ? (
                     <UpdateRequired />

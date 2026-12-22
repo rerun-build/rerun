@@ -65,7 +65,9 @@
     },
     "workspace": {
         "untitled": "Мій робочий простір",
-        "menuLabel": "Робочий простір {name}"
+        "menuLabel": "Робочий простір {name}",
+        "joinFailed": "Не вдалося приєднатися",
+        "otherServer": "Це запрошення для {host}. Увійдіть на цей сервер, щоб приєднатися."
     },
     "section": {
         "label": "{label}, {count}"

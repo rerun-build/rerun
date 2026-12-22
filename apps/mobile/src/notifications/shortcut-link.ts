@@ -1,8 +1,8 @@
 import { ROUTE_ID_PATTERN } from '@rerun/contracts'
 import type { Href } from 'expo-router'
-import { useSyncExternalStore } from 'react'
 
 import { generalHref } from '@/components/chat/conversation-pages'
+import { heldLinks } from '@/lib/held-link'
 
 // A coworker's shortcut on the app's icon (Android), as push-portrait writes its link: the only links into
 // a chat that name their workspace. The router opens a link where the phone is, so they wait here for the
@@ -23,33 +23,14 @@ function readLink(path: string): Omit<ShortcutTarget, 'id'> | null {
     return agentId && ROUTE_ID_PATTERN.test(agentId) ? { workspaceId, href: generalHref(agentId, null) } : null
 }
 
-let pending: ShortcutTarget | null = null
-let taps = 0
-const listeners = new Set<() => void>()
-
-function publish(next: ShortcutTarget | null) {
-    pending = next
-    listeners.forEach(listener => listener())
-}
-
-function subscribe(listener: () => void) {
-    listeners.add(listener)
-    return () => {
-        listeners.delete(listener)
-    }
-}
+const shortcuts = heldLinks<Omit<ShortcutTarget, 'id'>>('shortcut')
 
 export function holdShortcut(path: string): boolean {
     const link = readLink(path)
     if (!link) return false
-    publish({ id: `shortcut-${++taps}`, ...link })
+    shortcuts.hold(link)
     return true
 }
 
-export function forgetShortcut(id: string) {
-    if (pending?.id === id) publish(null)
-}
-
-export function usePendingShortcut(): ShortcutTarget | null {
-    return useSyncExternalStore(subscribe, () => pending)
-}
+export const forgetShortcut = shortcuts.forget
+export const usePendingShortcut: () => ShortcutTarget | null = shortcuts.usePending

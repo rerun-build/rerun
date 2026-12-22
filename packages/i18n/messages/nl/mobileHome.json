@@ -65,7 +65,9 @@
     },
     "workspace": {
         "untitled": "Mijn workspace",
-        "menuLabel": "Workspace {name}"
+        "menuLabel": "Workspace {name}",
+        "joinFailed": "Kan niet deelnemen aan de workspace",
+        "otherServer": "Deze uitnodiging is voor {host}. Log in op die server om deel te nemen."
     },
     "section": {
         "label": "{label}, {count}"

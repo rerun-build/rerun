@@ -65,7 +65,9 @@
     },
     "workspace": {
         "untitled": "Mon workspace",
-        "menuLabel": "Workspace {name}"
+        "menuLabel": "Workspace {name}",
+        "joinFailed": "Impossible de rejoindre le workspace",
+        "otherServer": "Invitation pour {host}. Connectez-vous à ce serveur pour l'accepter."
     },
     "section": {
         "label": "{label}, {count}"

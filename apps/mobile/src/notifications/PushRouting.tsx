@@ -90,17 +90,25 @@ function appStack(root: StackState | undefined): StackState | undefined {
 // A call hangs up once its screen closes: the conversation opens above it instead.
 const KEPT_UNDER_A_PUSH = new Set([HOME_ROUTE, 'call/[id]'])
 
+type NavigationRef = ReturnType<typeof useNavigationContainerRef>
+
+// Closes what is open above the Home (or the call under it), from the app's Stack itself: a
+// conversation pushed above a sheet opens inside it, its header pushed down by the sheet's top. Nothing
+// to close where the app shows no Stack (onboarding, no plan).
+export function backToHome(navigation: NavigationRef) {
+    const stack = appStack(navigation.getRootState() as StackState | undefined)
+    const kept = stack ? stack.routes.findLastIndex(route => KEPT_UNDER_A_PUSH.has(route.name)) : -1
+    if (stack && kept >= 0 && stack.index > kept) navigation.dispatch({ type: 'POP', payload: { count: stack.index - kept }, target: stack.key })
+}
+
 // Mounted with the Stack, which a conversation needs to be pushed onto. What is open above the Home goes
-// first, from the app's Stack itself: a conversation pushed above a sheet opens inside it, its header
-// pushed down by the sheet's top.
+// first.
 export function OpenPushTarget({ href, onOpened }: { href: Href | null; onOpened: () => void }) {
     const navigation = useNavigationContainerRef()
     useEffect(() => {
         if (!href) return
         const timer = setTimeout(() => {
-            const stack = appStack(navigation.getRootState() as StackState | undefined)
-            const kept = stack ? stack.routes.findLastIndex(route => KEPT_UNDER_A_PUSH.has(route.name)) : -1
-            if (stack && kept >= 0 && stack.index > kept) navigation.dispatch({ type: 'POP', payload: { count: stack.index - kept }, target: stack.key })
+            backToHome(navigation)
             router.push(href)
             onOpened()
         }, 0)

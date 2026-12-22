@@ -65,7 +65,9 @@
     },
     "workspace": {
         "untitled": "Workspace của tôi",
-        "menuLabel": "Workspace {name}"
+        "menuLabel": "Workspace {name}",
+        "joinFailed": "Không thể tham gia workspace",
+        "otherServer": "Lời mời này dành cho {host}. Hãy đăng nhập vào máy chủ đó để tham gia."
     },
     "section": {
         "label": "{label}, {count}"

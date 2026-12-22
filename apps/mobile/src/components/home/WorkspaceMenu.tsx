@@ -1,5 +1,5 @@
 import type { WorkspaceSummary } from '@rerun/contracts'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo } from 'react'
 import { View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
@@ -12,9 +12,12 @@ import { AppText } from '@/components/ui/AppText'
 import { GLASS_BUTTON_SIZE } from '@/components/ui/GlassButton'
 import { Icon } from '@/components/ui/Icon'
 import { MenuToggle, NativeMenu, SubMenu } from '@/components/ui/NativeMenu'
+import { useHub } from '@/data/hub-store'
 import { cachedWorkspaces } from '@/data/local-cache'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
+
+const EMPTY_WORKSPACES: WorkspaceSummary[] = []
 
 export function WorkspaceMenu() {
     const { me, switchWorkspace } = useAuth()
@@ -33,24 +36,21 @@ export function WorkspaceSubmenu() {
     )
 }
 
-export function useWorkspaces() {
+// Read again when the app comes back to the foreground, and when the phone moves to a workspace the
+// list does not hold yet: one joined from an invitation, or from the web.
+export function useWorkspaces(): WorkspaceSummary[] {
     const { me, session } = useAuth()
     const accessToken = session?.access_token
     const userId = session?.user.id
     const currentId = me?.workspace.id
-    const [workspaces, setWorkspaces] = useState<WorkspaceSummary[]>(() => (userId ? (cachedWorkspaces(userId).read() ?? []) : []))
+    const persisted = useMemo(() => (userId ? cachedWorkspaces(userId) : undefined), [userId])
+    const { value, reload } = useHub(accessToken && userId ? `workspaces:${userId}` : null, () => fetchWorkspaces({ accessToken: accessToken! }), { persisted })
+    const workspaces = value ?? EMPTY_WORKSPACES
+    const unknown = currentId !== undefined && value !== null && !workspaces.some(workspace => workspace.id === currentId)
 
     useEffect(() => {
-        if (!accessToken || !userId) return
-        let alive = true
-        cachedWorkspaces(userId)
-            .load(() => fetchWorkspaces({ accessToken }))
-            .then(list => alive && setWorkspaces(list))
-            .catch(error => console.warn('[workspaces] loading failed', error))
-        return () => {
-            alive = false
-        }
-    }, [accessToken, userId, currentId])
+        if (unknown) void reload()
+    }, [unknown, currentId, reload])
 
     return workspaces
 }

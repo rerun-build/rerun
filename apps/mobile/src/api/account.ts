@@ -13,6 +13,10 @@ export async function fetchWorkspaces({ accessToken }: AccountCaller): Promise<W
     return hub(mobileApi.listWorkspaces, { accessToken })
 }
 
+export async function acceptInvitation({ accessToken }: AccountCaller, token: string): Promise<{ workspaceId: number }> {
+    return hub(mobileApi.acceptInvitation, { accessToken, params: { token } })
+}
+
 export async function fetchDeletionBlockers({ accessToken }: AccountCaller) {
     return (await hub(mobileApi.getAccountDeletion, { accessToken })).blockers
 }

@@ -65,7 +65,9 @@
     },
     "workspace": {
         "untitled": "Çalışma alanım",
-        "menuLabel": "Çalışma alanı {name}"
+        "menuLabel": "Çalışma alanı {name}",
+        "joinFailed": "Çalışma alanına katılınamadı",
+        "otherServer": "Bu davet {host} için. Katılmak için o sunucuda oturum açın."
     },
     "section": {
         "label": "{label}, {count}"

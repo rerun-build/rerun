@@ -65,7 +65,9 @@
     },
     "workspace": {
         "untitled": "マイワークスペース",
-        "menuLabel": "ワークスペース{name}"
+        "menuLabel": "ワークスペース{name}",
+        "joinFailed": "ワークスペースに参加できませんでした",
+        "otherServer": "この招待は {host} 用です。参加するには、そのサーバーにサインインしてください。"
     },
     "section": {
         "label": "{label}、{count}"

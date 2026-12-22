@@ -65,7 +65,9 @@
     },
     "workspace": {
         "untitled": "סביבת העבודה שלי",
-        "menuLabel": "סביבת העבודה {name}"
+        "menuLabel": "סביבת העבודה {name}",
+        "joinFailed": "לא ניתן להצטרף לסביבת העבודה",
+        "otherServer": "ההזמנה הזו מיועדת ל־{host}. צריך להתחבר לשרת הזה כדי להצטרף."
     },
     "section": {
         "label": "{label}, {count}"

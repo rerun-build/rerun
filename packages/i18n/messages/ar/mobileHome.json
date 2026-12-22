@@ -65,7 +65,9 @@
     },
     "workspace": {
         "untitled": "مساحة عملي",
-        "menuLabel": "مساحة العمل {name}"
+        "menuLabel": "مساحة العمل {name}",
+        "joinFailed": "تعذّر الانضمام إلى مساحة العمل",
+        "otherServer": "هذه الدعوة خاصة بـ {host}. سجّل الدخول إلى ذلك الخادم للانضمام."
     },
     "section": {
         "label": "{label}، {count}"

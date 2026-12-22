@@ -65,7 +65,9 @@
     },
     "workspace": {
         "untitled": "Spațiul meu de lucru",
-        "menuLabel": "Spațiul de lucru {name}"
+        "menuLabel": "Spațiul de lucru {name}",
+        "joinFailed": "Alăturarea a eșuat",
+        "otherServer": "Această invitație este pentru {host}. Conectați-vă la acel server pentru a vă alătura."
     },
     "section": {
         "label": "{label}, {count}"

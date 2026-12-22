@@ -65,7 +65,9 @@
     },
     "workspace": {
         "untitled": "My workspace",
-        "menuLabel": "Workspace {name}"
+        "menuLabel": "Workspace {name}",
+        "joinFailed": "Couldn't join the workspace",
+        "otherServer": "This invitation is for {host}. Sign in to that server to join."
     },
     "section": {
         "label": "{label}, {count}"
@@ -180,6 +182,8 @@
         "foreman.askAnything": "Status line of the Chief of Staff, when it has no conversation yet.",
         "account.subscriptionMessage": "{workspaces} is a comma-separated list of workspace names.",
         "workspace.untitled": "Fallback name of a workspace without a name.",
+        "workspace.joinFailed": "Title of the alert when an invitation opened from its link could not be accepted; the reason is under it.",
+        "workspace.otherServer": "Under 'Couldn't join the workspace': the invitation comes from another Rerun server than the one the app is signed in to. {host} is that server's address, like acme.rerun.build.",
         "search.quotedAsk": "The text typed in the search field, quoted, under 'Ask your Chief of Staff'.",
         "search.hitDetail": "Under a conversation found by the search: the coworker's name and how long ago it was active (\"5m\").",
         "inbox.row.detail": "Under an inbox row: the coworker's name and the conversation's title.",

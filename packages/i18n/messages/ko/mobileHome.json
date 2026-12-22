@@ -65,7 +65,9 @@
     },
     "workspace": {
         "untitled": "내 워크스페이스",
-        "menuLabel": "워크스페이스 {name}"
+        "menuLabel": "워크스페이스 {name}",
+        "joinFailed": "워크스페이스에 참여하지 못했어요",
+        "otherServer": "이 초대는 {host}용이에요. 참여하려면 그 서버에 로그인하세요."
     },
     "section": {
         "label": "{label}, {count}"

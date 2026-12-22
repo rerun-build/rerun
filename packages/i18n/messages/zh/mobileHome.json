@@ -65,7 +65,9 @@
     },
     "workspace": {
         "untitled": "我的工作区",
-        "menuLabel": "工作区 {name}"
+        "menuLabel": "工作区 {name}",
+        "joinFailed": "无法加入工作区",
+        "otherServer": "此邀请来自 {host}。请登录该服务器以加入。"
     },
     "section": {
         "label": "{label}，{count}"
