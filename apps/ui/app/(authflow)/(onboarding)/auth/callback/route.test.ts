@@ -4,7 +4,9 @@ const exchangeCodeForSession = vi.fn()
 const signInWithOAuth = vi.fn()
 const selectMaybeSingle = vi.fn()
 vi.mock('@supabase/ssr', () => ({ createServerClient: () => ({ auth: { exchangeCodeForSession, signInWithOAuth } }) }))
+const invitationAwaitingSignIn = vi.fn()
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle }))
+vi.mock('@/lib/auth/pending-invite.server', () => ({ invitationAwaitingSignIn }))
 
 let requestCookies = new Map<string, string>()
 vi.mock('next/headers', () => ({
@@ -27,6 +29,7 @@ beforeEach(() => {
     requestCookies = new Map()
     exchangeCodeForSession.mockReset().mockResolvedValue({ data: { session: { access_token: 'token', user: { id: 'user-1' } } }, error: null })
     selectMaybeSingle.mockReset().mockResolvedValue({ data: null, error: null })
+    invitationAwaitingSignIn.mockReset().mockResolvedValue(undefined)
     signInWithOAuth.mockReset().mockResolvedValue({ data: { url: 'https://project.supabase.co/auth/v1/authorize?provider=google' }, error: null })
 })
 
@@ -47,6 +50,24 @@ describe('GET /auth/callback', () => {
         const response = await callback('?code=abc')
 
         expect(response.headers.get('location')).toBe('https://app.rerun.build/invite/token-1')
+    })
+
+    it('finds the invitation again when the sign-in ends in a browser without its cookie', async () => {
+        invitationAwaitingSignIn.mockResolvedValue('/invite/token-2')
+
+        const response = await callback('?code=abc')
+
+        expect(response.headers.get('location')).toBe('https://app.rerun.build/invite/token-2')
+    })
+
+    it('keeps the invitation its cookie names over the one found from the address', async () => {
+        requestCookies.set('pending_invite', '/invite/token-1')
+        invitationAwaitingSignIn.mockResolvedValue('/invite/token-2')
+
+        const response = await callback('?code=abc')
+
+        expect(response.headers.get('location')).toBe('https://app.rerun.build/invite/token-1')
+        expect(invitationAwaitingSignIn).not.toHaveBeenCalled()
     })
 
     it('remembers Google as the last way in', async () => {

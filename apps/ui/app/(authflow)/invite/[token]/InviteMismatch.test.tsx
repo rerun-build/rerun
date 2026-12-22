@@ -38,4 +38,14 @@ describe('InviteMismatch', () => {
         expect(signOut).toHaveBeenCalledExactlyOnceWith({ scope: 'local' })
         expect(visited).toEqual(['/auth?email=guest%40acme.test&next=%2Finvite%2Fabc'])
     })
+
+    it('remembers the sign-in first, and comes back where it is told to', async () => {
+        const beforeSignIn = vi.fn().mockResolvedValue(undefined)
+        await act(async () => root.render(createElement(InviteMismatch, { inviteEmail: 'guest@acme.test', currentEmail: 'owner@acme.test', workspaceName: 'Acme', next: '/invite/abc?web=1', beforeSignIn })))
+        await act(async () => container.querySelector('button')?.click())
+
+        expect(beforeSignIn).toHaveBeenCalledOnce()
+        expect(beforeSignIn.mock.invocationCallOrder[0]).toBeLessThan(signOut.mock.invocationCallOrder[0])
+        expect(visited).toEqual(['/auth?email=guest%40acme.test&next=%2Finvite%2Fabc%3Fweb%3D1'])
+    })
 })

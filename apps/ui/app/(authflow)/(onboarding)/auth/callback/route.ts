@@ -4,6 +4,7 @@ import { ACCOUNT_LINK_ERROR_PARAM, ACCOUNT_LINK_PROVIDER_PARAM, ACCOUNT_PARAM, L
 import { OAUTH_PROVIDER_COOKIE, isOAuthProvider, type OAuthProvider } from '@/lib/auth/oauth-providers'
 import { internalPath } from '@/lib/auth/internal-path'
 import { PENDING_INVITE_COOKIE } from '@/lib/auth/pending-invite'
+import { invitationAwaitingSignIn } from '@/lib/auth/pending-invite.server'
 import { AUTH_RETURN_COOKIE, readAuthReturnCookie } from '@/lib/auth/auth-return'
 import { isRerunHost } from '@/lib/brand/request-site'
 import { routes } from '@/lib/routes'
@@ -89,7 +90,8 @@ export async function GET(request: Request) {
         if (!error && data.session) {
             const pendingInvite = linking ? undefined : cookieStore.get(PENDING_INVITE_COOKIE)?.value
             const authReturn = linking ? undefined : readAuthReturnCookie(cookieStore.get(AUTH_RETURN_COOKIE)?.value)
-            const response = withSessionCookies(linking ? backToAccount(request) : NextResponse.redirect(publicUrl(request, internalPath(pendingInvite ?? authReturn, routes.home))))
+            const awaitingInvite = linking || pendingInvite || authReturn ? undefined : await invitationAwaitingSignIn(data.session.user)
+            const response = withSessionCookies(linking ? backToAccount(request) : NextResponse.redirect(publicUrl(request, internalPath(pendingInvite ?? authReturn ?? awaitingInvite, routes.home))))
 
             if (pendingInvite) {
                 response.cookies.delete(PENDING_INVITE_COOKIE)

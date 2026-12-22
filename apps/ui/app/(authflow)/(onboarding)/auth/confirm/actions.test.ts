@@ -3,9 +3,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { TEAM_SESSION_COOKIE } from '@/lib/auth/team-session'
 import { routes } from '@/lib/routes'
 
-const mocks = vi.hoisted(() => ({ verifyOtp: vi.fn(), set: vi.fn(), remove: vi.fn() }))
+const mocks = vi.hoisted(() => ({ verifyOtp: vi.fn(), set: vi.fn(), remove: vi.fn(), invitationAwaitingSignIn: vi.fn() }))
 
 vi.mock('@/supabase/server', () => ({ createClient: async () => ({ auth: { verifyOtp: mocks.verifyOtp } }) }))
+vi.mock('@/lib/auth/pending-invite.server', () => ({ invitationAwaitingSignIn: mocks.invitationAwaitingSignIn }))
 vi.mock('@rerun/analytics/server', () => ({ captureServer: vi.fn() }))
 vi.mock('next/headers', () => ({ cookies: async () => ({ get: () => undefined, set: mocks.set, delete: mocks.remove }) }))
 vi.mock('next/navigation', () => ({
@@ -27,6 +28,7 @@ const teamCookie = () => mocks.set.mock.calls.find(([name]) => name === TEAM_SES
 beforeEach(() => {
     vi.clearAllMocks()
     mocks.verifyOtp.mockResolvedValue({ data: { user: { id: 'user-ada', email: 'ada@example.com' } }, error: null })
+    mocks.invitationAwaitingSignIn.mockResolvedValue(undefined)
 })
 
 describe('confirmLogin', () => {
@@ -47,5 +49,11 @@ describe('confirmLogin', () => {
         await expect(confirmLogin(form({ team: '1' }))).rejects.toThrow(`redirect ${routes.authCodeError}`)
         expect(mocks.set).not.toHaveBeenCalled()
         expect(mocks.remove).not.toHaveBeenCalled()
+    })
+
+    it('opens the invitation the account was on its way to, from a browser without its cookie', async () => {
+        mocks.invitationAwaitingSignIn.mockResolvedValue('/invite/token-1')
+        await expect(confirmLogin(form())).rejects.toThrow('redirect /invite/token-1')
+        expect(mocks.invitationAwaitingSignIn).toHaveBeenCalledWith(expect.objectContaining({ id: 'user-ada' }))
     })
 })

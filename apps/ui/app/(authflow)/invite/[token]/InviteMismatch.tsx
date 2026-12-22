@@ -7,16 +7,19 @@ import { createClient } from '@/supabase/client'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
-export function InviteMismatch({ inviteEmail, currentEmail, workspaceName }: { inviteEmail: string; currentEmail: string; workspaceName: string }) {
+// `next`: where the sign-in comes back to, this page when none is given. `beforeSignIn` runs as the
+// person leaves for it.
+export function InviteMismatch({ inviteEmail, currentEmail, workspaceName, next, beforeSignIn }: { inviteEmail: string; currentEmail: string; workspaceName: string; next?: string; beforeSignIn?: () => Promise<void> }) {
     const t = useTranslations('auth.invite')
     const [loading, setLoading] = useState(false)
     const supabase = createClient()
 
     const switchAccount = async () => {
         setLoading(true)
+        await beforeSignIn?.().catch(error => console.warn('[invite] remembering the sign-in failed', error))
         await dropWebPush()
         await supabase.auth.signOut({ scope: 'local' })
-        window.location.href = `/auth?email=${encodeURIComponent(inviteEmail)}&next=${encodeURIComponent(window.location.pathname)}`
+        window.location.href = `/auth?email=${encodeURIComponent(inviteEmail)}&next=${encodeURIComponent(next ?? window.location.pathname)}`
     }
 
     return (

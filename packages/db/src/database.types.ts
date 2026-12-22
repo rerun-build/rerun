@@ -5320,6 +5320,7 @@ export type Database = {
           invited_by: string | null
           role: Database["public"]["Enums"]["workspace_role"]
           role_id: string
+          sign_in_asked_at: string | null
           status: string
           token: string
           workspace_id: number
@@ -5334,6 +5335,7 @@ export type Database = {
           invited_by?: string | null
           role?: Database["public"]["Enums"]["workspace_role"]
           role_id?: string
+          sign_in_asked_at?: string | null
           status?: string
           token: string
           workspace_id: number
@@ -5348,6 +5350,7 @@ export type Database = {
           invited_by?: string | null
           role?: Database["public"]["Enums"]["workspace_role"]
           role_id?: string
+          sign_in_asked_at?: string | null
           status?: string
           token?: string
           workspace_id?: number
