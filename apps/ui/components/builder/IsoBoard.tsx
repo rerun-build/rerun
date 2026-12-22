@@ -25,7 +25,7 @@ import { BoardDiscoveries } from '@/components/builder/discoveries/BoardDiscover
 import { useCompanyDiscoveries } from '@/components/builder/discoveries/useCompanyDiscoveries'
 import { useDiscoveriesStore } from '@/stores/discoveries.store'
 import { useTeamCursors } from '@/supabase/useTeamCursors'
-import { usePageAttention } from '@/hooks/usePageAttention'
+import { usePageAnimates } from '@/hooks/usePageAttention'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { useBoxViewer, useCan, useSpaceIdsWhereCan } from '@/hooks/useBoxAccess'
@@ -102,7 +102,7 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
     const foremanFunnel = useForemanStore(s => s.funnel)
     const belowMd = useIsMobile(PANEL_SHEET_QUERY)
     const dialogCoversBoard = useBoardCoverStore(s => s.covers > 0)
-    const windowFocused = usePageAttention() === 'focused'
+    const pageAnimates = usePageAnimates()
     const placingAgentId = useBoardStore(s => s.placingAgentId)
     const placement = useBoardStore(s => s.placement)
     const startingFirstAgent = useBoardStore(s => s.startingFirstAgent)
@@ -493,7 +493,7 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
                     mode={mode === 'space' ? 'draw' : 'select'}
                     selectedTileId={selectedAgentId}
                     selectedContainerId={selectedSpaceId}
-                    paused={dialogCoversBoard || !windowFocused}
+                    paused={dialogCoversBoard || !pageAnimates}
                     closesEyesAtRest
                     placingTileId={placingAgentId}
                     placing={placingFromQueue}

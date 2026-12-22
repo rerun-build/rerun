@@ -38,6 +38,8 @@ export type ShellSettings = {
     linkTarget?: 'app' | 'browser'
     // Animations stop while the computer runs on battery (battery-motion.ts). Off unless turned on.
     reduceMotionOnBattery?: boolean
+    // Animations go on while the window is on screen behind another app. On unless turned off.
+    animateWhenUnfocused?: boolean
     // The app's own Reduce motion switch, as its window last published it, for the shell's own pages.
     appReducesMotion?: boolean
 }

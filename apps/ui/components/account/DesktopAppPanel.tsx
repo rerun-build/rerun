@@ -6,6 +6,7 @@ import { PanelList } from '@/components/ui/panel-list'
 import { PanelRow, PanelToggle } from '@/components/ui/panel-row'
 import { ShortcutRecorder } from '@/components/account/ShortcutRecorder'
 import { LinkTargetField } from '@/components/desktop-shell/browser/LinkTargetField'
+import { applyDesktopSettings } from '@/lib/desktop-shell/attention'
 import { desktopAppName, desktopShell } from '@/lib/desktop-shell/client'
 import { type DesktopSettings, type DesktopUpdateState, type QuickAskShortcutKind } from '@rerun/contracts'
 import { SkeletonPanelRows } from '@rerun/ui/primitives'
@@ -34,7 +35,9 @@ export function DesktopAppPanel() {
 
     const change = async (patch: Partial<DesktopSettings>) => {
         setSettings((current) => (current ? { ...current, ...patch } : current))
-        setSettings(await shell.settings.set(patch))
+        const next = await shell.settings.set(patch)
+        setSettings(next)
+        applyDesktopSettings(next)
     }
 
     const shortcutLabel = shell.platform === 'mac' ? '⌘⇧Space' : 'Ctrl+Shift+Space'
@@ -110,6 +113,9 @@ export function DesktopAppPanel() {
                         )}
                         {settings.reduceMotionOnBattery !== undefined && (
                             <PanelToggle id="desktop-reduce-motion-on-battery" title={t('reduceMotionOnBattery')} description={t('reduceMotionOnBatteryHint')} checked={settings.reduceMotionOnBattery} onCheckedChange={(reduceMotionOnBattery) => void change({ reduceMotionOnBattery })} />
+                        )}
+                        {settings.animateWhenUnfocused !== undefined && (
+                            <PanelToggle id="desktop-animate-when-unfocused" title={t('animateWhenUnfocused')} description={t('animateWhenUnfocusedHint')} checked={settings.animateWhenUnfocused} onCheckedChange={(animateWhenUnfocused) => void change({ animateWhenUnfocused })} />
                         )}
                         {shell.platform !== 'mac' && (
                             <PanelToggle id="desktop-close-to-tray" title={t('closeToTray')} description={t('closeToTrayHint', { app: desktopAppName() })} checked={settings.closeToTray} onCheckedChange={(closeToTray) => void change({ closeToTray })} />

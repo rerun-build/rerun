@@ -77,6 +77,8 @@
         "notchIslandSoundsHint": "コワーカーがあなたを必要としたり、タスクを終えたりすると短い音が鳴ります。",
         "reduceMotionOnBattery": "バッテリー駆動時に動きを減らす",
         "reduceMotionOnBatteryHint": "このコンピュータがバッテリーで動作している間はアニメーションが停止し、電源に接続すると元に戻ります。",
+        "animateWhenUnfocused": "バックグラウンドでもアニメーション",
+        "animateWhenUnfocusedHint": "別のアプリが手前にある間。",
         "links": "リンクを開く場所",
         "linksHint": "チャット内のリンクを開く場所です。アプリへのサインインには常にブラウザを使用します。",
         "linksInApp": "{brand}内",

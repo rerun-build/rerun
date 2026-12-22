@@ -60,7 +60,7 @@ export function registerIpcHandlers(): void {
     handle(IPC.badgeSet, ['app'], (_event, count: number) => setBadge(Number(count)))
     handle(IPC.settingsGet, ['app'], () => desktopSettings())
     handle(IPC.settingsSet, ['app'], (_event, patch: Partial<DesktopSettings>) =>
-        changeDesktopSettings({ openAtLogin: patch?.openAtLogin, closeToTray: patch?.closeToTray, quickAsk: patch?.quickAsk, coworkerDock: patch?.coworkerDock, notchIsland: patch?.notchIsland, notchIslandSounds: patch?.notchIslandSounds, linkTarget: patch?.linkTarget, reduceMotionOnBattery: patch?.reduceMotionOnBattery }),
+        changeDesktopSettings({ openAtLogin: patch?.openAtLogin, closeToTray: patch?.closeToTray, quickAsk: patch?.quickAsk, coworkerDock: patch?.coworkerDock, notchIsland: patch?.notchIsland, notchIslandSounds: patch?.notchIslandSounds, linkTarget: patch?.linkTarget, reduceMotionOnBattery: patch?.reduceMotionOnBattery, animateWhenUnfocused: patch?.animateWhenUnfocused }),
     )
     handle(IPC.browserAttach, ['app'], (event) => attachBrowserHost(event.sender))
     handle(IPC.browserSetBounds, ['app'], (event, bounds: unknown) => setBrowserBounds(event.sender, bounds))

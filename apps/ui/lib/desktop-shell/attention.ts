@@ -1,4 +1,4 @@
-import type { DesktopWindowState } from '@rerun/contracts'
+import type { DesktopSettings, DesktopWindowState } from '@rerun/contracts'
 import { desktopShell } from './client'
 
 export type PageAttention = 'focused' | 'visible' | 'hidden'
@@ -7,6 +7,9 @@ export type PageAttention = 'focused' | 'visible' | 'hidden'
 // app the window keeps its timers when hidden (so its realtime channel stays up), which leaves
 // `document.visibilityState` stuck on visible: the window's own state answers instead.
 let windowState: DesktopWindowState | null = null
+let animatesUnfocused = false
+const SETTINGS_CHANNEL = 'rerun-desktop-settings'
+let settingsChannel: BroadcastChannel | null = null
 let watching = false
 const listeners = new Set<() => void>()
 
@@ -27,6 +30,26 @@ function watchWindow(): void {
         windowState = state
         notify()
     })
+    const settingsShell = desktopShell('settings')
+    if (!settingsShell) return
+    void settingsShell.settings.get().then((settings) => followAnimatesUnfocused(settings.animateWhenUnfocused === true))
+    if (typeof BroadcastChannel === 'undefined') return
+    settingsChannel = new BroadcastChannel(SETTINGS_CHANNEL)
+    settingsChannel.onmessage = (event: MessageEvent<{ animateWhenUnfocused?: unknown }>) => followAnimatesUnfocused(event.data?.animateWhenUnfocused === true)
+}
+
+function followAnimatesUnfocused(next: boolean): void {
+    if (next === animatesUnfocused) return
+    animatesUnfocused = next
+    notify()
+}
+
+// The desktop app's settings, as the shell answered a change made on this page: the page reads
+// `animateWhenUnfocused`, and passes it on to the app's other windows, which share the session.
+export function applyDesktopSettings(settings: DesktopSettings): void {
+    const animateWhenUnfocused = settings.animateWhenUnfocused === true
+    followAnimatesUnfocused(animateWhenUnfocused)
+    settingsChannel?.postMessage({ animateWhenUnfocused })
 }
 
 // `focused`: the person is in the app. `visible`: it is on screen behind another one. `hidden`: closed
@@ -42,7 +65,14 @@ export function pageAttention(): PageAttention {
     return document.hasFocus() ? 'focused' : 'visible'
 }
 
-// Called on every change of `pageAttention()`, for `useSyncExternalStore`.
+// Whether the page's animations run: in front of the person, or on screen behind another app when
+// they asked the desktop app to keep animating there. Never while hidden.
+export function pageAnimates(): boolean {
+    const attention = pageAttention()
+    return attention === 'focused' || (attention === 'visible' && animatesUnfocused)
+}
+
+// Called on every change of `pageAttention()` or `pageAnimates()`, for `useSyncExternalStore`.
 export function subscribePageAttention(listener: () => void): () => void {
     watchWindow()
     if (listeners.size === 0) {

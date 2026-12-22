@@ -119,6 +119,8 @@
         "notchIslandSoundsHint": "A short sound when a coworker needs you or finishes a task.",
         "reduceMotionOnBattery": "Reduce motion on battery",
         "reduceMotionOnBatteryHint": "Animations stop while this computer runs on battery, and come back once it is plugged in.",
+        "animateWhenUnfocused": "Animate in the background",
+        "animateWhenUnfocusedHint": "While another app is in front.",
         "links": "Open links",
         "linksHint": "Where a link of a chat opens. Signing in to an app always uses your browser.",
         "linksInApp": "In {brand}",

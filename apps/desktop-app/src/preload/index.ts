@@ -62,7 +62,7 @@ if (bootstrap?.audience === 'app') {
         },
         settings: {
             get: () => ipcRenderer.invoke(IPC.settingsGet) as Promise<DesktopSettings>,
-            set: (patch) => ipcRenderer.invoke(IPC.settingsSet, { openAtLogin: patch.openAtLogin, closeToTray: patch.closeToTray, quickAsk: patch.quickAsk, coworkerDock: patch.coworkerDock, notchIsland: patch.notchIsland, notchIslandSounds: patch.notchIslandSounds, linkTarget: patch.linkTarget, reduceMotionOnBattery: patch.reduceMotionOnBattery }) as Promise<DesktopSettings>,
+            set: (patch) => ipcRenderer.invoke(IPC.settingsSet, { openAtLogin: patch.openAtLogin, closeToTray: patch.closeToTray, quickAsk: patch.quickAsk, coworkerDock: patch.coworkerDock, notchIsland: patch.notchIsland, notchIslandSounds: patch.notchIslandSounds, linkTarget: patch.linkTarget, reduceMotionOnBattery: patch.reduceMotionOnBattery, animateWhenUnfocused: patch.animateWhenUnfocused }) as Promise<DesktopSettings>,
         },
         locale: {
             set: (locale) => void ipcRenderer.invoke(IPC.localeSet, String(locale)),

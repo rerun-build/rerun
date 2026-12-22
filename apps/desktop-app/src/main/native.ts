@@ -101,6 +101,7 @@ export function desktopSettings(): DesktopSettings {
         ...(process.platform === 'darwin' ? { notchIsland: notchIslandSettings().enabled, notchIslandSounds: notchIslandSettings().sounds } : {}),
         linkTarget: settings.linkTarget === 'app' ? 'app' : 'browser',
         ...(batteryMotionSupported ? { reduceMotionOnBattery: settings.reduceMotionOnBattery === true } : {}),
+        animateWhenUnfocused: settings.animateWhenUnfocused !== false,
     }
 }
 
@@ -122,7 +123,8 @@ export function changeDesktopSettings(patch: Partial<DesktopSettings>): DesktopS
         next.notchIslandSounds = notchIslandSettings().sounds
     }
     if (batteryMotionSupported && typeof patch.reduceMotionOnBattery === 'boolean') next.reduceMotionOnBattery = patch.reduceMotionOnBattery
-    updateSettings({ openAtLogin: next.openAtLogin, closeToTray: next.closeToTray, linkTarget: next.linkTarget, reduceMotionOnBattery: next.reduceMotionOnBattery })
+    if (typeof patch.animateWhenUnfocused === 'boolean') next.animateWhenUnfocused = patch.animateWhenUnfocused
+    updateSettings({ openAtLogin: next.openAtLogin, closeToTray: next.closeToTray, linkTarget: next.linkTarget, reduceMotionOnBattery: next.reduceMotionOnBattery, animateWhenUnfocused: next.animateWhenUnfocused })
     refreshBatteryMotion()
     // The switch of the web apps that predate the recorder: off clears the shortcut, on restores the default.
     if (typeof patch.quickAsk === 'boolean' && patch.quickAsk !== next.quickAsk) return changeQuickAskShortcut('text', patch.quickAsk ? defaultQuickAskAccelerator(shellPlatform()) : null).settings

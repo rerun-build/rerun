@@ -77,6 +77,8 @@
         "notchIslandSoundsHint": "Một âm ngắn khi coworker cần bạn hoặc hoàn tất một tác vụ.",
         "reduceMotionOnBattery": "Giảm chuyển động khi dùng pin",
         "reduceMotionOnBatteryHint": "Hiệu ứng chuyển động dừng khi máy tính này chạy bằng pin và trở lại ngay khi được cắm sạc.",
+        "animateWhenUnfocused": "Chuyển động khi chạy nền",
+        "animateWhenUnfocusedHint": "Khi ứng dụng khác đang ở phía trước.",
         "links": "Mở liên kết",
         "linksHint": "Nơi mở liên kết trong chat. Đăng nhập vào một app luôn dùng trình duyệt của bạn.",
         "linksInApp": "Trong {brand}",

@@ -2,7 +2,7 @@
 import type { DesktopWindowState } from '@rerun/contracts'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-const shell = vi.hoisted(() => ({ current: null as null | { onState: (state: DesktopWindowState) => void; state: DesktopWindowState } }))
+const shell = vi.hoisted(() => ({ current: null as null | { onState: (state: DesktopWindowState) => void; state: DesktopWindowState; animateWhenUnfocused?: boolean } }))
 
 vi.mock('./client', () => ({
     desktopShell: () =>
@@ -14,6 +14,7 @@ vi.mock('./client', () => ({
                     return () => {}
                 },
             },
+            settings: { get: async () => ({ animateWhenUnfocused: shell.current?.animateWhenUnfocused }) },
         },
 }))
 
@@ -22,6 +23,18 @@ const windowState = (patch: Partial<DesktopWindowState>): DesktopWindowState => 
 function setVisibility(value: 'visible' | 'hidden') {
     Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => value })
     document.dispatchEvent(new Event('visibilitychange'))
+}
+
+// Another window of the app: same session, so a BroadcastChannel of the same name reaches it, never its sender.
+class FakeChannel {
+    static open = new Set<FakeChannel>()
+    onmessage: ((event: { data: unknown }) => void) | null = null
+    constructor(readonly name: string) {
+        FakeChannel.open.add(this)
+    }
+    postMessage(data: unknown) {
+        for (const channel of FakeChannel.open) if (channel !== this && channel.name === this.name) queueMicrotask(() => channel.onmessage?.({ data }))
+    }
 }
 
 async function load() {
@@ -79,9 +92,14 @@ describe('page attention in the desktop app', () => {
         shell.current = { onState: () => {}, state: windowState({}) }
         vi.spyOn(document, 'hasFocus').mockReturnValue(true)
         setVisibility('visible')
+        FakeChannel.open.clear()
+        vi.stubGlobal('BroadcastChannel', FakeChannel)
     })
 
-    afterEach(() => vi.restoreAllMocks())
+    afterEach(() => {
+        vi.restoreAllMocks()
+        vi.unstubAllGlobals()
+    })
 
     it('reads the window, whose document stays visible when it is hidden in the tray', async () => {
         const { pageAttention, onPageShownOrHidden } = await load()
@@ -98,5 +116,66 @@ describe('page attention in the desktop app', () => {
         expect(pageAttention()).toBe('focused')
 
         expect(flips).toEqual([false, true])
+    })
+
+    const settle = () => new Promise(resolve => setTimeout(resolve, 0))
+    const settings = (animateWhenUnfocused: boolean) => ({ openAtLogin: false, closeToTray: true, quickAsk: true, animateWhenUnfocused })
+
+    it('pauses the animations behind another app, unless the person asked them to go on there', async () => {
+        const { pageAnimates } = await load()
+        pageAnimates()
+        await settle()
+
+        shell.current?.onState(windowState({ focused: false }))
+        expect(pageAnimates()).toBe(false)
+        shell.current?.onState(windowState({}))
+        expect(pageAnimates()).toBe(true)
+    })
+
+    it('keeps them going on screen with animateWhenUnfocused, never once the window is hidden', async () => {
+        shell.current = { onState: () => {}, state: windowState({ focused: false }), animateWhenUnfocused: true }
+        const { pageAnimates } = await load()
+        pageAnimates()
+        await settle()
+
+        expect(pageAnimates()).toBe(true)
+        shell.current?.onState(windowState({ focused: false, visible: false }))
+        expect(pageAnimates()).toBe(false)
+    })
+
+    it('follows the switch as soon as the settings change', async () => {
+        shell.current = { onState: () => {}, state: windowState({ focused: false }) }
+        const { applyDesktopSettings, pageAnimates, subscribePageAttention } = await load()
+        let notified = 0
+        subscribePageAttention(() => notified++)
+        await settle()
+        notified = 0
+        expect(pageAnimates()).toBe(false)
+
+        applyDesktopSettings(settings(true))
+        expect(pageAnimates()).toBe(true)
+        applyDesktopSettings(settings(true))
+        expect(notified).toBe(1)
+        applyDesktopSettings(settings(false))
+        expect(pageAnimates()).toBe(false)
+        expect(notified).toBe(2)
+    })
+
+    it('passes the switch on to the other windows of the app', async () => {
+        shell.current = { onState: () => {}, state: windowState({ focused: false }) }
+        const switched = await load()
+        switched.pageAnimates()
+        const other = await load()
+        other.pageAnimates()
+        await settle()
+        expect(other.pageAnimates()).toBe(false)
+
+        switched.applyDesktopSettings(settings(true))
+        await settle()
+        expect(other.pageAnimates()).toBe(true)
+
+        switched.applyDesktopSettings(settings(false))
+        await settle()
+        expect(other.pageAnimates()).toBe(false)
     })
 })

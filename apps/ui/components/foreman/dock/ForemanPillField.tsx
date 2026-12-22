@@ -6,7 +6,7 @@ import { useEffect, useMemo, type RefObject } from 'react'
 import { ChromeButton } from '@rerun/ui/chrome'
 
 import { Kbd } from '@/components/ui/kbd'
-import { usePageAttention } from '@/hooks/usePageAttention'
+import { usePageAnimates } from '@/hooks/usePageAttention'
 import { MicIcon, SendIcon } from '@/lib/icons'
 import { useForemanName } from '@/hooks/useForemanName'
 
@@ -42,7 +42,7 @@ export function ForemanPillField({ inputRef, mod, draft, focused, hidden = false
     const foremanName = useForemanName()
     const reducedMotion = usePrefersReducedMotion()
     const prompts = useMemo(() => [t('prompts.lastNight'), t('prompts.failedRun'), t('prompts.newCoworker')], [t])
-    const unattended = usePageAttention() !== 'focused'
+    const unattended = !usePageAnimates()
     const suggestion = useTypewriter(prompts, { paused: !!reducedMotion || focused, frozen: unattended || hidden })
     const writing = focused || draft.length > 0
 

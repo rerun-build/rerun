@@ -4,7 +4,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('@/hooks/useForemanName', () => ({ useForemanName: () => ({ name: 'Chief of Staff', named: 'no' }) }))
-vi.mock('@/hooks/usePageAttention', () => ({ usePageAttention: () => 'focused' }))
+vi.mock('@/hooks/usePageAttention', () => ({ usePageAttention: () => 'focused', usePageAnimates: () => true }))
 vi.mock('./ForemanPillVoice', () => ({ ForemanPillVoice: () => null }))
 vi.mock('./ForemanPillTicker', () => ({ ForemanPillTicker: () => null }))
 

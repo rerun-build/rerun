@@ -77,6 +77,8 @@
         "notchIslandSoundsHint": "同事需要您或完成任务时播放短促的提示音。",
         "reduceMotionOnBattery": "使用电池时减弱动态效果",
         "reduceMotionOnBatteryHint": "此电脑使用电池供电时动画会停止，接通电源后恢复。",
+        "animateWhenUnfocused": "后台时播放动画",
+        "animateWhenUnfocusedHint": "当其他应用位于前台时。",
         "links": "打开链接",
         "linksHint": "聊天中的链接在哪里打开。登录应用始终使用您的浏览器。",
         "linksInApp": "在 {brand} 中",

@@ -135,6 +135,8 @@ export type DesktopSettings = {
     linkTarget?: DesktopLinkTarget
     // Animations stop while the computer runs on battery. `batteryMotion` capability.
     reduceMotionOnBattery?: boolean
+    // The board keeps moving while the window stays on screen behind another app. Absent from older shells.
+    animateWhenUnfocused?: boolean
 }
 
 // `app`: Rerun's own browser, over the window. `browser`: the system's browser, where the person is

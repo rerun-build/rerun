@@ -77,6 +77,8 @@
         "notchIslandSoundsHint": "Un sunet scurt când un coworker are nevoie de dumneavoastră sau termină o sarcină.",
         "reduceMotionOnBattery": "Reduceți animațiile pe baterie",
         "reduceMotionOnBatteryHint": "Animațiile se opresc cât timp acest computer funcționează pe baterie și revin imediat ce este conectat la priză.",
+        "animateWhenUnfocused": "Animații în fundal",
+        "animateWhenUnfocusedHint": "Cât timp altă aplicație este în față.",
         "links": "Deschide linkurile",
         "linksHint": "Unde se deschide un link dintr-un chat. Conectarea la o aplicație folosește mereu browserul dumneavoastră.",
         "linksInApp": "În {brand}",
