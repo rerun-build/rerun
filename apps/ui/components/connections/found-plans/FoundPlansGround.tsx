@@ -5,7 +5,7 @@ import { ShaderBand } from '@/components/ui/shader-band'
 
 // Each provider's own colours, the same in both themes (a brand, not a state). Several plans at once
 // speak for none of them: grey.
-const PLAN_COLORS: Record<OfferedPlan, string[]> = {
+export const PLAN_COLORS: Record<OfferedPlan, string[]> = {
     claude: ['#A9472A', '#E08A6C', '#F5C2AC', '#C8623F'],
     codex: ['#06624B', '#19B38D', '#9BE6CF', '#0B8566'],
     grok: ['#0B0B0C', '#48484A', '#A1A1A6', '#1C1C1E'],

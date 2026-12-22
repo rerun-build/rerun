@@ -29,6 +29,8 @@ type ShaderBandProps = {
     colors: string[]
     fade?: boolean
     grain?: keyof typeof GRAIN
+    // A picture captured once (an email's head) stands still whatever the reader's setting.
+    still?: boolean
     className?: string
 }
 
@@ -36,8 +38,8 @@ type ShaderBandProps = {
 // still for reduced motion and keeps a flat colour where there is no WebGL. Its parent is `relative`.
 // The grain is drawn only near the screen: a browser keeps about 16 WebGL contexts, and a page of
 // bands (the Vault's categories) holds more than that.
-export function ShaderBand({ colors, fade = true, grain = 'full', className }: ShaderBandProps) {
-    const still = usePrefersReducedMotion()
+export function ShaderBand({ colors, fade = true, grain = 'full', still: alwaysStill = false, className }: ShaderBandProps) {
+    const still = usePrefersReducedMotion() || alwaysStill
     const ref = useRef<HTMLDivElement>(null)
     const near = useInView(ref, { margin: '200px' })
     const drawn = useDrawsWebGl() && near

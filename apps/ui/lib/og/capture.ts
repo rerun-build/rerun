@@ -56,6 +56,7 @@ export async function captureOgCard({
     fresh,
     label,
     size = OG_SIZE,
+    palette = false,
 }: {
     req: Request
     renderPath: string
@@ -64,6 +65,9 @@ export async function captureOgCard({
     fresh: boolean
     label: string
     size?: CaptureSize
+    // A grainy picture (an email's head on a shader band) weighs half a megabyte losslessly: reduced to a
+    // palette it is a third of that, with no difference the eye sees.
+    palette?: boolean
 }): Promise<Response> {
     if (!fresh) {
         const cached = ogCache.get(cacheKey)
@@ -74,7 +78,7 @@ export async function captureOgCard({
         const capture = await capturePage(renderPath, { requestUrl: req.url, width: size.width, height: size.height, scale: size.scale, format, fresh })
         // Chromium's own PNG encoder leaves a third to a half of the bytes on the table on a card this
         // flat; recompressing it losslessly keeps the 2x capture near the weight of the old 1x one.
-        const body = format === 'png' ? await sharp(capture.body).png({ compressionLevel: 9 }).toBuffer() : capture.body
+        const body = format === 'png' ? await sharp(capture.body).png({ compressionLevel: 9, ...(palette && { palette: true, quality: 85, effort: 10 }) }).toBuffer() : capture.body
         ogCache.set(cacheKey, body, capture.contentType)
         return ogResponse(body, capture.contentType)
     } catch (error) {

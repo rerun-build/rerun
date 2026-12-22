@@ -6,6 +6,7 @@ import { OgReadyMarker } from '@/components/og/OgReadyMarker'
 import { TemplateCardStage } from '@/components/templates/TemplateCardStage'
 import { isAlertBoard, readBoardImageRequest, type BoardImageRequest } from '@/lib/og/board-image'
 import { alertAppIcon, boardImageMaxZoom, stageBoardScene } from '@/lib/og/board-scene'
+import { renderSearchParams, type RenderSearch } from '@/lib/og/render-search'
 import { CARD_BACKGROUND } from '@/lib/og/size'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 
@@ -17,17 +18,6 @@ export const metadata: Metadata = {
 }
 
 export const dynamic = 'force-dynamic'
-
-type Search = { [key: string]: string | string[] | undefined }
-
-function toSearchParams(search: Search): URLSearchParams {
-    const params = new URLSearchParams()
-    for (const [key, raw] of Object.entries(search)) {
-        const value = Array.isArray(raw) ? raw[0] : raw
-        if (value !== undefined) params.set(key, value)
-    }
-    return params
-}
 
 async function stageOf(request: BoardImageRequest) {
     const supabase = createServiceRoleClient()
@@ -48,10 +38,10 @@ async function stageOf(request: BoardImageRequest) {
     )
 }
 
-export default async function BoardRenderPage({ searchParams }: { searchParams: Promise<Search> }) {
+export default async function BoardRenderPage({ searchParams }: { searchParams: Promise<RenderSearch> }) {
     // Checked here as well as on the capture route: this page is outside auth, and unsigned it
     // would write any text it is handed on our own domain.
-    const request = readBoardImageRequest(toSearchParams(await searchParams))
+    const request = readBoardImageRequest(renderSearchParams(await searchParams))
     if (!request) notFound()
 
     return (
