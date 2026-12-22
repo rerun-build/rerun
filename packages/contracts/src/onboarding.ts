@@ -18,3 +18,5 @@ export const onboardingAppsInputSchema = z.object({ apps: z.array(z.string().tri
 // only where no email leaves (a server without email), for the person to pass on.
 export const memberInviteInputSchema = z.object({ email: z.string().trim().min(3).max(320) })
 export const memberInviteSchema = z.object({ inviteUrl: z.string().nullable() })
+// An invitation accepted from its link on the phone: the workspace it joined, to switch to.
+export const invitationAcceptedSchema = z.object({ workspaceId: z.number().int() })

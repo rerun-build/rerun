@@ -86,7 +86,7 @@ import { inboxMentionSchema, mentionMemberSchema } from './member-mentions.js'
 import { messageFeedbackDetailsRequestSchema, messageFeedbackEntrySchema, messageFeedbackRateRequestSchema, messageFeedbackScopeSchema } from './message-feedback.js'
 import { messageReactionsSchema, setMessageReactionSchema } from './message-reactions.js'
 import { notificationPrefsPatchSchema, notificationPrefsSchema } from './notifications.js'
-import { memberInviteInputSchema, memberInviteSchema, onboardingAppsInputSchema, onboardingEngineSchema, onboardingStateSchema } from './onboarding.js'
+import { invitationAcceptedSchema, memberInviteInputSchema, memberInviteSchema, onboardingAppsInputSchema, onboardingEngineSchema, onboardingStateSchema } from './onboarding.js'
 import { changeOpenChatsSchema, openChatsSchema } from './open-chats.js'
 import { newBoxSchema } from './organization-api-schemas.js'
 import {
@@ -274,6 +274,9 @@ export const mobileApi = {
     listMembers: hubEndpoint({ method: 'GET', path: '/api/v1/members', response: z.array(memberProfileSchema) }),
     // 409: the address is already a member, or the workspace has no seat left for it.
     inviteMember: hubEndpoint({ method: 'POST', path: '/api/v1/members/invites', body: memberInviteInputSchema, response: memberInviteSchema, errors: { 409: hubErrorSchema } }),
+    // An invitation's link opened on the phone, for whoever is signed in: 403 for another address, 404 not
+    // found here, 409 already used or no seat left, 410 expired.
+    acceptInvitation: hubEndpoint({ method: 'POST', path: '/api/v1/invitations/{token}/accept', response: invitationAcceptedSchema, errors: { 403: hubErrorSchema, 404: hubErrorSchema, 409: hubErrorSchema, 410: hubErrorSchema } }),
     // The banner of the Home when the machine of the workspace is saturated, out of memory or its disk fills up.
     getMachineHealth: hubEndpoint({ method: 'GET', path: '/api/v1/machine', response: machineHealthViewSchema }),
     // The yearly Rewind of the workspace, its card as a picture, and its public page.
