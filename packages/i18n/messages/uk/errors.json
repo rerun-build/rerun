@@ -323,6 +323,8 @@
     "cancelSubscriptionFailed": "Не вдалося скасувати підписку",
     "captureCoworkersFailed": "Не вдалося захопити колег.",
     "createCoworkerFailed": "Не вдалося створити колегу",
+    "coworkerAddressTaken": "Ця адреса зайнята. Виберіть іншу.",
+    "coworkerAddressInvalid": "Цю адресу не можна використати. Виберіть іншу.",
     "createBoxFailed": "Не вдалося створити Box",
     "deleteBoxFailed": "Не вдалося видалити Box",
     "importTemplateFailed": "Не вдалося імпортувати цей шаблон",

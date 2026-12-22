@@ -323,6 +323,8 @@
     "cancelSubscriptionFailed": "Kan je abonnement niet opzeggen",
     "captureCoworkersFailed": "Kan de coworkers niet vastleggen.",
     "createCoworkerFailed": "Kan de coworker niet maken",
+    "coworkerAddressTaken": "Dit adres is al bezet. Kies een ander adres.",
+    "coworkerAddressInvalid": "Dit adres kan niet worden gebruikt. Kies een ander adres.",
     "createBoxFailed": "Kan de Box niet maken",
     "deleteBoxFailed": "Kan de Box niet verwijderen",
     "importTemplateFailed": "Kan deze template niet importeren",

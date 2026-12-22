@@ -323,6 +323,8 @@
     "cancelSubscriptionFailed": "Абонаментът не се отказа",
     "captureCoworkersFailed": "Колегите не се заснеха.",
     "createCoworkerFailed": "Колегата не се създаде",
+    "coworkerAddressTaken": "Този адрес е зает. Изберете друг.",
+    "coworkerAddressInvalid": "Този адрес не може да се използва. Изберете друг.",
     "createBoxFailed": "Box не се създаде",
     "deleteBoxFailed": "Box не се изтри",
     "importTemplateFailed": "Шаблонът не се импортира",

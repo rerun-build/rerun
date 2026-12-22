@@ -6,6 +6,8 @@ import { type ServiceManifest, autoInstallableMethod, isPaidApp } from '@/lib/se
 import { readRegistry } from '@/lib/services/registry'
 import type { ServiceChecklistItem } from '@/lib/services/types'
 import { type CoworkerLook, type PinnedModel } from '@rerun/contracts'
+import { pickedCoworkerAddress } from '@/lib/email/coworker-address'
+import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { createAgent } from './agent.service'
 import { modelPinOnMachine } from './agent-model.service'
 import { getSpaceConnection } from './space.service'
@@ -63,9 +65,10 @@ export async function declareService(agentId: string, manifest: ServiceManifest,
 // can't be auto-supplied, so they are marked needs_config and returned in the checklist for
 // the user to finish configuring.
 // A model picked at creation is pinned on it, so its first message already runs on that model.
-export async function createAgentWithSetup(params: { name: string; description?: string; look?: CoworkerLook; serviceSlugs?: string[]; workspaceId: number; spaceId: string; actor: Actor; col?: number; row?: number; model?: PinnedModel }): Promise<{ agentId: string; active: boolean; checklist: ServiceChecklistItem[] }> {
+export async function createAgentWithSetup(params: { name: string; description?: string; look?: CoworkerLook; serviceSlugs?: string[]; workspaceId: number; spaceId: string; actor: Actor; col?: number; row?: number; model?: PinnedModel; emailLocalPart?: string }): Promise<{ agentId: string; active: boolean; checklist: ServiceChecklistItem[] }> {
     // Refused before the coworker exists: a refusal once it is made would leave it behind, and a retry would make a second one.
     if (params.serviceSlugs?.length && appConnectNeed(params.actor) === 'apps.connect') await assertPermissionInSpace(params.spaceId, 'apps.connect', params.actor)
+    const emailLocalPart = (await pickedCoworkerAddress(createServiceRoleClient(), params.workspaceId, params.emailLocalPart)) ?? undefined
     const config = params.model ? await modelPinOnMachine(await getSpaceConnection(params.spaceId), params.model) : undefined
     const agent = await createAgent({
         config,
@@ -75,6 +78,7 @@ export async function createAgentWithSetup(params: { name: string; description?:
         workspaceId: params.workspaceId,
         spaceId: params.spaceId,
         actor: params.actor,
+        emailLocalPart,
         position: typeof params.col === 'number' && typeof params.row === 'number' ? { col: params.col, row: params.row } : undefined,
     })
 

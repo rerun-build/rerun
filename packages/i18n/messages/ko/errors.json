@@ -323,6 +323,8 @@
     "cancelSubscriptionFailed": "구독을 취소하지 못했어요",
     "captureCoworkersFailed": "동료를 캡처하지 못했어요.",
     "createCoworkerFailed": "동료를 만들지 못했어요",
+    "coworkerAddressTaken": "이미 사용 중인 주소예요. 다른 주소를 선택하세요.",
+    "coworkerAddressInvalid": "사용할 수 없는 주소예요. 다른 주소를 선택하세요.",
     "createBoxFailed": "Box를 만들지 못했어요",
     "deleteBoxFailed": "Box를 삭제하지 못했어요",
     "importTemplateFailed": "이 템플릿을 가져오지 못했어요",

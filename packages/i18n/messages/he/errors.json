@@ -323,6 +323,8 @@
     "cancelSubscriptionFailed": "ביטול המינוי שלך נכשל",
     "captureCoworkersFailed": "שמירת העמיתים נכשלה.",
     "createCoworkerFailed": "יצירת העמית נכשלה",
+    "coworkerAddressTaken": "הכתובת הזו תפוסה. כדאי לבחור כתובת אחרת.",
+    "coworkerAddressInvalid": "אי אפשר להשתמש בכתובת הזו. כדאי לבחור כתובת אחרת.",
     "createBoxFailed": "יצירת ה-Box נכשלה",
     "deleteBoxFailed": "מחיקת ה-Box נכשלה",
     "importTemplateFailed": "ייבוא התבנית הזו נכשל",

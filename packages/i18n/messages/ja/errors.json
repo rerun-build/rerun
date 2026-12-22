@@ -323,6 +323,8 @@
     "cancelSubscriptionFailed": "サブスクリプションを解約できませんでした",
     "captureCoworkersFailed": "コワーカーをキャプチャできませんでした。",
     "createCoworkerFailed": "コワーカーを作成できませんでした",
+    "coworkerAddressTaken": "このアドレスは使用済みです。別のアドレスを選んでください。",
+    "coworkerAddressInvalid": "このアドレスは使用できません。別のアドレスを選んでください。",
     "createBoxFailed": "Boxを作成できませんでした",
     "deleteBoxFailed": "Boxを削除できませんでした",
     "importTemplateFailed": "このテンプレートをインポートできませんでした",

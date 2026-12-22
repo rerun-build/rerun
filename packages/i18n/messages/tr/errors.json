@@ -323,6 +323,8 @@
     "cancelSubscriptionFailed": "Aboneliğiniz iptal edilemedi",
     "captureCoworkersFailed": "Coworker'lar yakalanamadı.",
     "createCoworkerFailed": "Coworker oluşturulamadı",
+    "coworkerAddressTaken": "Bu adres alınmış. Başka bir adres seçin.",
+    "coworkerAddressInvalid": "Bu adres kullanılamaz. Başka bir adres seçin.",
     "createBoxFailed": "Box oluşturulamadı",
     "deleteBoxFailed": "Box silinemedi",
     "importTemplateFailed": "Bu şablon içe aktarılamadı",

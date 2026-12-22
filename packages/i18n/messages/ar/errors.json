@@ -323,6 +323,8 @@
     "cancelSubscriptionFailed": "تعذّر إلغاء اشتراكك",
     "captureCoworkersFailed": "تعذّر حفظ الزملاء.",
     "createCoworkerFailed": "تعذّر إنشاء الزميل",
+    "coworkerAddressTaken": "هذا العنوان مستخدم. اختر عنوانًا آخر.",
+    "coworkerAddressInvalid": "لا يمكن استخدام هذا العنوان. اختر عنوانًا آخر.",
     "createBoxFailed": "تعذّر إنشاء Box",
     "deleteBoxFailed": "تعذّر حذف Box",
     "importTemplateFailed": "تعذّر استيراد هذا القالب",

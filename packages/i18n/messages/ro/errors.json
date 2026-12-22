@@ -323,6 +323,8 @@
     "cancelSubscriptionFailed": "Abonamentul nu a putut fi anulat",
     "captureCoworkersFailed": "Coworkerii nu au putut fi capturați.",
     "createCoworkerFailed": "Coworkerul nu a putut fi creat",
+    "coworkerAddressTaken": "Această adresă este ocupată. Alegeți alta.",
+    "coworkerAddressInvalid": "Această adresă nu poate fi folosită. Alegeți alta.",
     "createBoxFailed": "Box-ul nu a putut fi creat",
     "deleteBoxFailed": "Box-ul nu a putut fi șters",
     "importTemplateFailed": "Acest șablon nu a putut fi importat",

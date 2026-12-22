@@ -323,6 +323,8 @@
     "cancelSubscriptionFailed": "Không thể hủy gói đăng ký của bạn",
     "captureCoworkersFailed": "Không thể ghi lại các coworker.",
     "createCoworkerFailed": "Không thể tạo coworker",
+    "coworkerAddressTaken": "Địa chỉ này đã được dùng. Hãy chọn địa chỉ khác.",
+    "coworkerAddressInvalid": "Không thể dùng địa chỉ này. Hãy chọn địa chỉ khác.",
     "createBoxFailed": "Không thể tạo Box",
     "deleteBoxFailed": "Không thể xóa Box",
     "importTemplateFailed": "Không thể nhập mẫu này",

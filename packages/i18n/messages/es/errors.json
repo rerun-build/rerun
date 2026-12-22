@@ -323,6 +323,8 @@
     "cancelSubscriptionFailed": "No se pudo cancelar tu suscripción",
     "captureCoworkersFailed": "No se pudieron capturar los coworkers.",
     "createCoworkerFailed": "No se pudo crear el coworker",
+    "coworkerAddressTaken": "Esta dirección ya está en uso. Elige otra.",
+    "coworkerAddressInvalid": "No se puede usar esta dirección. Elige otra.",
     "createBoxFailed": "No se pudo crear la Box",
     "deleteBoxFailed": "No se pudo eliminar la Box",
     "importTemplateFailed": "No se pudo importar esta plantilla",

@@ -8,8 +8,9 @@ const brand = vi.hoisted(() => ({ current: null as Brand | null }))
 
 vi.mock('server-only', () => ({}))
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: async () => brand.current ?? RERUN_BRAND }))
+vi.mock('@/lib/email/client', () => ({ TRANSACTIONAL_FROM: 'Rerun <hey@notifications.rerun.build>', MARKETING_FROM: 'Rerun <hey@marketing.rerun.build>', NEWSLETTER_FROM: 'Rerun <news@marketing.rerun.build>', REPLY_TO: 'help@rerun.build' }))
 
-const { coworkerEmailDomainOf, ensureCoworkerAddress, splitAddress } = await import('./coworker-address')
+const { coworkerAddressAvailability, coworkerEmailDomainOf, ensureCoworkerAddress, isAddressTaken, pickedCoworkerAddress, splitAddress } = await import('./coworker-address')
 
 const AGENCY: Brand = { ...RERUN_BRAND, organizationId: 'org-nordlys', name: 'Nordlys' }
 
@@ -89,5 +90,76 @@ describe('splitAddress', () => {
         expect(splitAddress(' Nora.K7F2@Agents.Nordlys.no ')).toEqual({ localPart: 'nora.k7f2', domain: 'agents.nordlys.no' })
         expect(splitAddress('@rerun.email')).toBeNull()
         expect(splitAddress('nora@')).toBeNull()
+    })
+})
+
+// The addresses other coworkers have, and those deleted coworkers had (with their workspace).
+function takenAddresses(taken: string[], retired: Array<{ local_part: string; workspace_id: number }> = []) {
+    return fakeSupabase(table => ({ data: table === 'retired_coworker_addresses' ? retired : taken.map(email_local_part => ({ email_local_part })) }))
+}
+
+const OURS = { workspaceId: 7 }
+
+describe('coworkerAddressAvailability', () => {
+    it('says a free address is free, in one read of each table', async () => {
+        const db = takenAddresses([])
+        expect(await coworkerAddressAvailability(db.client, 'arthur', OURS)).toEqual({ available: true, suggestions: [] })
+        expect(db.calls.filter(call => call.method === 'select').map(call => call.table).sort()).toEqual(['agents', 'retired_coworker_addresses'])
+    })
+
+    it('offers a number, the Box and letters nobody took for a taken one', async () => {
+        const db = takenAddresses(['arthur', 'arthur-2'])
+        const { available, suggestions } = await coworkerAddressAvailability(db.client, 'arthur', { ...OURS, boxName: 'Sales Team' })
+        expect(available).toBe(false)
+        expect(suggestions).toHaveLength(3)
+        expect(suggestions[0]).toBe('arthur-3')
+        expect(suggestions[1]).toBe('arthur.sales-team')
+        expect(suggestions[2]).toMatch(/^arthur\.[a-z2-9]{4}$/)
+    })
+
+    it('offers the Box even when its name ends on a number', async () => {
+        const { suggestions } = await coworkerAddressAvailability(takenAddresses(['arthur']).client, 'arthur', { ...OURS, boxName: 'Sales 2' })
+        expect(suggestions.slice(0, 2)).toEqual(['arthur-2', 'arthur.sales-2'])
+    })
+
+    it('refuses a reserved name, a mailbox Rerun sends from or what the database would refuse, with free ones instead', async () => {
+        for (const localPart of ['postmaster', 'support', 'hey', 'news', 'arthur.', 'Arthur']) {
+            const { available, suggestions } = await coworkerAddressAvailability(takenAddresses([]).client, localPart, OURS)
+            expect(available, localPart).toBe(false)
+            expect(suggestions.length).toBeGreaterThan(0)
+        }
+    })
+
+    it('never gives another workspace the address of a deleted coworker, and gives it back to its own', async () => {
+        const retired = [{ local_part: 'invoices', workspace_id: 9 }]
+        expect((await coworkerAddressAvailability(takenAddresses([], retired).client, 'invoices', OURS)).available).toBe(false)
+        expect((await coworkerAddressAvailability(takenAddresses([], retired).client, 'invoices', { workspaceId: 9 })).available).toBe(true)
+    })
+})
+
+describe('pickedCoworkerAddress', () => {
+    it('keeps a free address', async () => {
+        expect(await pickedCoworkerAddress(takenAddresses([]).client, 7, 'arthur')).toBe('arthur')
+    })
+
+    it('refuses a taken or an invalid one before the coworker exists', async () => {
+        await expect(pickedCoworkerAddress(takenAddresses(['arthur']).client, 7, 'arthur')).rejects.toMatchObject({ code: 'coworkerAddressTaken' })
+        await expect(pickedCoworkerAddress(takenAddresses([]).client, 7, 'admin')).rejects.toMatchObject({ code: 'coworkerAddressInvalid' })
+        await expect(pickedCoworkerAddress(takenAddresses([]).client, 7, 'hey')).rejects.toMatchObject({ code: 'coworkerAddressInvalid' })
+        await expect(pickedCoworkerAddress(takenAddresses([], [{ local_part: 'arthur', workspace_id: 9 }]).client, 7, 'arthur')).rejects.toMatchObject({ code: 'coworkerAddressTaken' })
+    })
+
+    it('leaves it out when none was picked or the install sends no mail', async () => {
+        expect(await pickedCoworkerAddress(takenAddresses([]).client, 7, undefined)).toBeNull()
+        vi.stubEnv('COWORKER_EMAIL_DOMAIN', '')
+        expect(await pickedCoworkerAddress(takenAddresses(['arthur']).client, 7, 'arthur')).toBeNull()
+    })
+})
+
+describe('isAddressTaken', () => {
+    it('reads the unique index of the addresses only', () => {
+        expect(isAddressTaken({ code: '23505', message: 'duplicate key value violates unique constraint "agents_email_local_part_key"' })).toBe(true)
+        expect(isAddressTaken({ code: '23505', message: 'duplicate key value violates unique constraint "agents_pkey"' })).toBe(false)
+        expect(isAddressTaken(null)).toBe(false)
     })
 })

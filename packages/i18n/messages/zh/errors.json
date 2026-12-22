@@ -323,6 +323,8 @@
     "cancelSubscriptionFailed": "无法取消您的订阅",
     "captureCoworkersFailed": "无法保存同事。",
     "createCoworkerFailed": "无法创建同事",
+    "coworkerAddressTaken": "该地址已被占用，请换一个。",
+    "coworkerAddressInvalid": "该地址无法使用，请换一个。",
     "createBoxFailed": "无法创建 Box",
     "deleteBoxFailed": "无法删除 Box",
     "importTemplateFailed": "无法导入此模板",

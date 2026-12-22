@@ -323,6 +323,8 @@
     "cancelSubscriptionFailed": "Dein Abo konnte nicht gekündigt werden",
     "captureCoworkersFailed": "Die Coworker konnten nicht erfasst werden.",
     "createCoworkerFailed": "Coworker konnte nicht erstellt werden",
+    "coworkerAddressTaken": "Diese Adresse ist vergeben. Wähle eine andere.",
+    "coworkerAddressInvalid": "Diese Adresse kann nicht verwendet werden. Wähle eine andere.",
     "createBoxFailed": "Die Box konnte nicht erstellt werden",
     "deleteBoxFailed": "Die Box konnte nicht gelöscht werden",
     "importTemplateFailed": "Diese Vorlage konnte nicht importiert werden",

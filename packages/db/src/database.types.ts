@@ -3536,6 +3536,24 @@ export type Database = {
           },
         ]
       }
+      retired_coworker_addresses: {
+        Row: {
+          local_part: string
+          retired_at: string
+          workspace_id: number
+        }
+        Insert: {
+          local_part: string
+          retired_at?: string
+          workspace_id: number
+        }
+        Update: {
+          local_part?: string
+          retired_at?: string
+          workspace_id?: number
+        }
+        Relationships: []
+      }
       security_events: {
         Row: {
           chars: number

@@ -93,6 +93,7 @@ const PRIMARY_KEYS: { [T in TableWithoutId]: readonly (keyof TableRow<T> & strin
     phone_sign_in_sends: ['phone'],
     published_gate_attempts: ['scope'],
     referral_codes: ['code'],
+    retired_coworker_addresses: ['local_part'],
     service_alternatives: ['service_slug', 'alternative_slug'],
     services: ['slug'],
     session_participants: ['session_id', 'user_id'],

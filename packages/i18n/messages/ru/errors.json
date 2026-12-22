@@ -323,6 +323,8 @@
     "cancelSubscriptionFailed": "Не удалось отменить вашу подписку",
     "captureCoworkersFailed": "Не удалось захватить коллег.",
     "createCoworkerFailed": "Не удалось создать коллегу",
+    "coworkerAddressTaken": "Этот адрес занят. Выберите другой.",
+    "coworkerAddressInvalid": "Этот адрес нельзя использовать. Выберите другой.",
     "createBoxFailed": "Не удалось создать Box",
     "deleteBoxFailed": "Не удалось удалить Box",
     "importTemplateFailed": "Не удалось импортировать этот шаблон",

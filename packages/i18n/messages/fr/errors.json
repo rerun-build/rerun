@@ -323,6 +323,8 @@
     "cancelSubscriptionFailed": "Impossible d'annuler votre abonnement",
     "captureCoworkersFailed": "Impossible de capturer les coworkers.",
     "createCoworkerFailed": "Impossible de créer le coworker",
+    "coworkerAddressTaken": "Cette adresse est déjà prise. Choisissez-en une autre.",
+    "coworkerAddressInvalid": "Adresse inutilisable. Choisissez-en une autre.",
     "createBoxFailed": "Impossible de créer la Box",
     "deleteBoxFailed": "Impossible de supprimer la Box",
     "importTemplateFailed": "Impossible d'importer ce template",

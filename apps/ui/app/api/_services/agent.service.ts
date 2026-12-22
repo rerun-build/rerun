@@ -32,6 +32,7 @@ import { PLAN_LIMIT_REASON, hasFreeAgentSlot } from './capacity.service'
 import { getSpaceConnection } from './space.service'
 import { getWorkspaceConnection } from './workspace-engine.service'
 import { AppError, failure, type ActionFailure } from '@/lib/i18n/action-error'
+import { isAddressTaken } from '@/lib/email/coworker-address'
 import { emitCoworkerChange, emitCoworkerDeleted } from '@/lib/webhooks/hub-events'
 import { reportWorkspaceEvent } from '@/lib/apps/analytics'
 
@@ -58,6 +59,9 @@ type CreateAgentParams = {
     // read-then-write, and re-reading them per agent would hand two parallel creations the same one.
     handle?: string
     enabled?: boolean
+    // The address picked in the New coworker dialog, checked by the caller. Left out, it is drawn the
+    // first time it is read.
+    emailLocalPart?: string
 }
 
 type ServiceRoleClient = ReturnType<typeof createServiceRoleClient>
@@ -201,7 +205,7 @@ export async function deriveUniqueHandles(supabase: ReturnType<typeof createServ
 }
 
 export async function createAgent(params: CreateAgentParams) {
-    const { name, description, soulMd, installMd, workspaceId, spaceId, position, config, look } = params
+    const { name, description, soulMd, installMd, workspaceId, spaceId, position, config, look, emailLocalPart } = params
 
     if (!name || !workspaceId || !spaceId) {
         throw new Error('name, workspaceId and spaceId are required')
@@ -242,6 +246,7 @@ export async function createAgent(params: CreateAgentParams) {
             disabled_at: enabled ? null : new Date().toISOString(),
             disabled_reason: enabled ? null : PLAN_LIMIT_REASON,
             look: look ? withoutPicture(look) : null,
+            ...(emailLocalPart ? { email_local_part: emailLocalPart } : {}),
         })
         .select()
         .single()
@@ -249,6 +254,7 @@ export async function createAgent(params: CreateAgentParams) {
     if (error || !agent) {
         // Roll back the engine-side agent so we don't leak orphans.
         await engineDeleteAgent(conn, detail.id).catch(err => reportBestEffortFailure(err, 'engine agent not deleted'))
+        if (isAddressTaken(error)) throw new AppError('coworkerAddressTaken')
         throw new Error(`Failed to persist agent: ${error?.message ?? 'unknown error'}`)
     }
 

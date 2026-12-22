@@ -429,6 +429,8 @@
     "cancelSubscriptionFailed": "Failed to cancel your subscription",
     "captureCoworkersFailed": "Failed to capture the coworkers.",
     "createCoworkerFailed": "Failed to create coworker",
+    "coworkerAddressTaken": "This address is taken. Pick another one.",
+    "coworkerAddressInvalid": "This address can't be used. Pick another one.",
     "createBoxFailed": "Failed to create the Box",
     "deleteBoxFailed": "Failed to delete the Box",
     "importTemplateFailed": "Failed to import this template",

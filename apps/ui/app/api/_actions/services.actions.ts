@@ -144,13 +144,13 @@ export async function uninstallServiceAction(agentId: string, key: string): Prom
 
 // Create the agent and install the services the user picked, all at drop. Services that
 // need secrets come back in the checklist for the user to finish configuring.
-export async function createAgentWithSetupAction(params: { name: string; description?: string; look?: CoworkerLook; serviceSlugs?: string[]; workspaceId: number; spaceId: string; col?: number; row?: number; model?: PinnedModel }): Promise<{ ok: true; agentId: string; agents: IsoAgent[]; active: boolean; checklist: ServiceChecklistItem[] } | ActionFailure> {
+export async function createAgentWithSetupAction(params: { name: string; description?: string; look?: CoworkerLook; serviceSlugs?: string[]; workspaceId: number; spaceId: string; col?: number; row?: number; model?: PinnedModel; emailLocalPart?: string }): Promise<{ ok: true; agentId: string; agents: IsoAgent[]; active: boolean; checklist: ServiceChecklistItem[] } | ActionFailure> {
     try {
         await requireFeatureContext('createCoworkers')
         const { actor } = await assertPermissionInSpace(params.spaceId, 'coworkers.create')
         const model = params.model ? pinnedModelSchema.parse(params.model) : undefined
         const look = params.look ? coworkerLookSchema.parse(params.look) : undefined
-        const { agentId, active, checklist } = await createAgentWithSetup({ name: params.name, description: params.description, look, serviceSlugs: params.serviceSlugs, spaceId: params.spaceId, col: params.col, row: params.row, workspaceId: actor.workspaceId, actor, model })
+        const { agentId, active, checklist } = await createAgentWithSetup({ name: params.name, description: params.description, look, serviceSlugs: params.serviceSlugs, spaceId: params.spaceId, col: params.col, row: params.row, workspaceId: actor.workspaceId, actor, model, emailLocalPart: typeof params.emailLocalPart === 'string' ? params.emailLocalPart : undefined })
         return { ok: true, agentId, agents: await readBoardAgents([agentId]), active, checklist }
     } catch (err) {
         return failureOf(err, 'createCoworkerFailed')

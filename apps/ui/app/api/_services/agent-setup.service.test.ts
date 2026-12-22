@@ -4,6 +4,8 @@ import { compileService } from '@/lib/services/compiler'
 import { serviceManifestSchema } from '@/lib/services/manifest'
 import { readRegistry } from '@/lib/services/registry'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
+import { pickedCoworkerAddress } from '@/lib/email/coworker-address'
+import { AppError } from '@/lib/i18n/action-error'
 import { createAgent } from './agent.service'
 import { modelPinOnMachine } from './agent-model.service'
 import { createAgentWithSetup, declareService } from './agent-setup.service'
@@ -16,6 +18,7 @@ vi.mock('@/lib/services/compiler', () => ({ compileService: vi.fn() }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn(async () => ({ conn: { baseUrl: 'https://engine.test' }, engineAgentId: 'engine-agent' })) }))
 vi.mock('@/lib/services/registry', () => ({ readRegistry: vi.fn(async () => ({ services: {} })) }))
 vi.mock('./agent.service', () => ({ createAgent: vi.fn() }))
+vi.mock('@/lib/email/coworker-address', () => ({ pickedCoworkerAddress: vi.fn(async (_db: unknown, _workspaceId: number, localPart?: string) => localPart ?? null) }))
 vi.mock('./agent-model.service', () => ({ modelPinOnMachine: vi.fn() }))
 vi.mock('./space.service', () => ({ getSpaceConnection: vi.fn(async () => ({ baseUrl: 'https://engine.test' })) }))
 vi.mock('./services.service', () => ({ installService: vi.fn(), markServiceNeedsConfig: vi.fn(), toAuthMethodSummaries: vi.fn(() => []) }))
@@ -106,6 +109,18 @@ describe('createAgentWithSetup', () => {
     it('creates nothing when the picked connection is no longer on the machine', async () => {
         vi.mocked(modelPinOnMachine).mockRejectedValue(new Error('connectionNotOnMachine'))
         await expect(createAgentWithSetup({ ...params, model: { connectionId: 'gone', model: 'gpt-5.5' } })).rejects.toThrow('connectionNotOnMachine')
+        expect(createAgent).not.toHaveBeenCalled()
+    })
+
+    it('gives the coworker the address picked in the dialog', async () => {
+        await createAgentWithSetup({ ...params, emailLocalPart: 'arthur' })
+        expect(vi.mocked(pickedCoworkerAddress).mock.calls[0]?.slice(1)).toEqual([7, 'arthur'])
+        expect(createAgent).toHaveBeenCalledWith(expect.objectContaining({ emailLocalPart: 'arthur' }))
+    })
+
+    it('creates nothing when the picked address was taken meanwhile', async () => {
+        vi.mocked(pickedCoworkerAddress).mockRejectedValueOnce(new AppError('coworkerAddressTaken'))
+        await expect(createAgentWithSetup({ ...params, emailLocalPart: 'arthur' })).rejects.toMatchObject({ code: 'coworkerAddressTaken' })
         expect(createAgent).not.toHaveBeenCalled()
     })
 })
