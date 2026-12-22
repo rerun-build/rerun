@@ -137,4 +137,63 @@ describe('assertCommandAllowed', () => {
     it('blocks any command merely mentioning a power verb', () => {
         expect(() => assertCommandAllowed('cat shutdown.txt')).toThrow(/blocked by policy/)
     })
+
+    it('names the word it matched', () => {
+        expect(() => assertCommandAllowed('sudo poweroff')).toThrow(/\nMatched: poweroff$/)
+    })
+
+    // RER-1586: two Telegram replies about a trading halt never left.
+    it.each([
+        "python3 tg_day.py send 29 1797870512 900066608 900066608 private <<'EOF'\nDAY | TVGN — PASS. $2.75 halt-up reported 9:39, received 11:28:32.\nEOF",
+        "python3 tg_day.py send 44 1797872740 900066608 900066608 private <<'EOF'\nDAY | TVGN — PASS. Dec 21’s 9:39 AM ET halt alert at $2.75 arrived at 12:05 PM.\nEOF",
+        'cat > note.md <<EOF\nThe server shutdown is planned.\nEOF',
+        'python3 notify.py --text "market halt at open"',
+        "git commit -m 'stop the halt loop'",
+        'python3 notify.py --text="market halt at open"',
+        'MSG="halt at 9:39" python3 send.py',
+        "MSG='TVGN halt-up at 9:39'\npython3 tg_day.py send 29 \"$MSG\"",
+        "python3 tg_day.py send 29 <<'EOF'\nThe exec team confirmed the halt at 9:39.\nEOF",
+        "./notify.sh 29 <<'EOF'\nTVGN halt at 9:39\nEOF",
+        "cat notes-exec.md <<'EOF'\nhalt price\nEOF",
+        'cat <<A <<-B\nhalt one\nA\n\tshutdown two\n\tB\necho done',
+    ])('reads text given as data as data %j', command => {
+        expect(() => assertCommandAllowed(command)).not.toThrow()
+    })
+
+    it.each([
+        "bash <<'EOF'\nhalt\nEOF",
+        'sh -c "shutdown now"',
+        'echo halt | sh',
+        "ssh box 'sudo halt'",
+        '"halt"',
+        "cat <<'EOF' > x\ntext\nEOF\nhalt",
+        "python3 x.py <<'EOF'; poweroff\nbody\nEOF",
+        'echo "$(shutdown now)"',
+        'echo "`halt` now"',
+        'cat <<EOF\nwe $(halt) here\nEOF',
+        'cat <<< hello\nhalt',
+        'python3 x.py <<< "note"\nshutdown -h now',
+        'echo $((1<<n))\nhalt',
+        'cat <<EOF.x\nbody\nEOF.x\nhalt',
+        "cat <<'EOF'\nno end line\nhalt",
+        "echo a='x ' ; halt ; echo ' y'",
+        'echo hi\n"halt"',
+        'if true; then "halt"; fi',
+        '{ "halt"; }',
+        'FOO=1 "halt"',
+        'timeout 5 "shutdown" now',
+        'systemctl "poweroff"',
+        'echo c > "/proc/sysrq-trigger"',
+        'echo "halt" | /bin/sh',
+        "su -c 'halt now'",
+        "trap 'halt now' EXIT",
+        "watch 'halt now'",
+        "env -S 'shutdown now'",
+        "find . -exec sh -c 'halt now' \\;",
+        'python3 -c "import os; os.system(\'shutdown now\')"',
+        "python3 - <<'EOF'\nimport os\nos.system('shutdown now')\nEOF",
+        "node -e 'require(\"child_process\").execSync(\"halt now\")'",
+    ])('still blocks text a shell runs %j', command => {
+        expect(() => assertCommandAllowed(command)).toThrow('Command blocked by policy')
+    })
 })

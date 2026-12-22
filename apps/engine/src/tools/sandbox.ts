@@ -59,8 +59,137 @@ export function resolveInWorkspace(agentId: string, path: string): Promise<strin
 
 const BLOCKED = [/\brm\s+-rf\s+\/(?:\s|$)/, /\bmkfs\b/, /\b(shutdown|halt|poweroff|kexec)\b/, /\b(?:tel)?init\s+[06]\b/, /sysrq-trigger/, /\bdd\s+if=/, /:\(\)\s*\{/, /\bchown\s+-R\s+\//]
 
+// Text a command reads as data (a heredoc body, a quoted sentence) is not run by this shell: a reply
+// that mentions a trading halt is not `halt` (RER-1586). Handed to another shell, to an interpreter's
+// inline code or to a command that runs its arguments, it is, so the whole command is read then.
+const RUNS_ITS_TEXT = new RegExp(
+    [
+        String.raw`(?<![\w.-])(?:ba|z|da|k)?sh(?![\w.-])[^\n|;&]*(?:<<|\s-\w*c\b)`,
+        String.raw`\|\s*(?:sudo\s+)?(?:\S*\/)?(?:ba|z|da|k)?sh(?![\w.-])`,
+        String.raw`(?<![\w.-])(?:sudo|doas|su|ssh|eval|exec|xargs|nohup|trap|watch)(?![\w.-])`,
+        String.raw`\s-exec(?:dir)?\b`,
+        String.raw`(?<![\w.-])env\b[^\n|;&]*\s(?:-\w*S\b|--split-string\b)`,
+        String.raw`(?<![\w.-])(?:python[\d.]*|node|perl|ruby|php)(?:\s+-[A-Za-z]+)*?(?:\s+-(?:-eval|[A-Za-z]*[ceE])\b|\s+-(?=\s|$)|\s*<<)`,
+    ].join('|'),
+)
+// Inside double quotes or an unquoted heredoc, the shell still runs `$(…)` and backticks.
+const RUNS_A_COMMAND = /\$\(|`/
+const ENDS_A_WORD = /[\s;|&<>()]/
+
+type Heredoc = { delimiter: string; stripTabs: boolean; literal: boolean }
+
+function commandTextToCheck(command: string): string {
+    const text = withoutData(command)
+    return RUNS_ITS_TEXT.test(text) ? command : text
+}
+
+// A quoted string is data only when it holds a sentence: a single quoted word ("halt") may be the
+// command itself. Whatever cannot be read for sure (a quote never closed, a heredoc without its end
+// line) is kept, so it is still checked.
+function withoutData(command: string): string {
+    let text = ''
+    let heredocs: Heredoc[] = []
+    let i = 0
+    while (i < command.length) {
+        const char = command[i]
+        const operator = char === '<' ? heredocOperator(command, i) : null
+        if (char === '\\') {
+            text += command.slice(i, i + 2)
+            i += 2
+        } else if (char === "'" || char === '"') {
+            const end = closingQuote(command, i)
+            if (end < 0) return text + command.slice(i)
+            const inside = command.slice(i + 1, end)
+            const isData = /\s/.test(inside) && (char === "'" || !RUNS_A_COMMAND.test(inside))
+            text += isData ? char + char : command.slice(i, end + 1)
+            i = end + 1
+        } else if (command.startsWith('((', i)) {
+            const end = command.indexOf('))', i + 2)
+            const next = end < 0 ? command.length : end + 2
+            text += command.slice(i, next)
+            i = next
+        } else if (operator) {
+            heredocs.push(operator.heredoc)
+            text += command.slice(i, operator.end)
+            i = operator.end
+        } else if (char === '\n' && heredocs.length > 0) {
+            text += '\n'
+            const bodies = heredocBodies(command, i + 1, heredocs)
+            if (!bodies) return text + command.slice(i + 1)
+            text += bodies.kept
+            i = bodies.end
+            heredocs = []
+        } else {
+            text += char
+            i++
+        }
+    }
+    return text
+}
+
+function closingQuote(command: string, start: number): number {
+    const quote = command[start]
+    for (let i = start + 1; i < command.length; i++) {
+        if (quote === '"' && command[i] === '\\') i++
+        else if (command[i] === quote) return i
+    }
+    return -1
+}
+
+// `<<<` is a here-string, a single word: only `<<` and `<<-` open a heredoc.
+function heredocOperator(command: string, start: number): { heredoc: Heredoc; end: number } | null {
+    if (!command.startsWith('<<', start) || command[start - 1] === '<' || command[start + 2] === '<') return null
+    let i = start + 2
+    const stripTabs = command[i] === '-'
+    if (stripTabs) i++
+    while (command[i] === ' ' || command[i] === '\t') i++
+    let delimiter = ''
+    let literal = false
+    while (i < command.length && !ENDS_A_WORD.test(command[i])) {
+        const char = command[i]
+        if (char === "'" || char === '"') {
+            const end = closingQuote(command, i)
+            if (end < 0) return null
+            delimiter += command.slice(i + 1, end)
+            literal = true
+            i = end + 1
+        } else if (char === '\\') {
+            delimiter += command[i + 1] ?? ''
+            literal = true
+            i += 2
+        } else {
+            delimiter += char
+            i++
+        }
+    }
+    return delimiter ? { heredoc: { delimiter, stripTabs, literal }, end: i } : null
+}
+
+// An end line read with blanks around it stops a body earlier than the shell would: more is checked,
+// never less.
+function heredocBodies(command: string, start: number, heredocs: Heredoc[]): { kept: string; end: number } | null {
+    let kept = ''
+    let lineStart = start
+    for (const heredoc of heredocs) {
+        let body = ''
+        for (;;) {
+            if (lineStart >= command.length) return null
+            const newline = command.indexOf('\n', lineStart)
+            const lineEnd = newline < 0 ? command.length : newline
+            const line = command.slice(lineStart, lineEnd)
+            lineStart = lineEnd + 1
+            if ((heredoc.stripTabs ? line.replace(/^\t+/, '') : line).trim() === heredoc.delimiter) break
+            body += `${line}\n`
+        }
+        if (!heredoc.literal && RUNS_A_COMMAND.test(body)) kept += body
+    }
+    return { kept, end: Math.min(lineStart, command.length) }
+}
+
 export function assertCommandAllowed(command: string): void {
+    const text = commandTextToCheck(command)
     for (const pattern of BLOCKED) {
-        if (pattern.test(command)) throw new Error(`Command blocked by policy: ${command}`)
+        const matched = pattern.exec(text)?.[0]
+        if (matched) throw new Error(`Command blocked by policy: ${command}\nMatched: ${matched}`)
     }
 }
