@@ -307,5 +307,27 @@
         "signOut": "로그아웃",
         "prompt": "{brand} 잠금 해제",
         "cancel": "취소"
+    },
+    "machine": {
+        "title": "머신",
+        "name": "{size, select, small {소형 머신} medium {중형 머신} large {대형 머신} other {머신}}",
+        "specs": "vCPU {vcpus}개 · {memory}GB",
+        "state": {
+            "running": "실행 중",
+            "memory": "메모리 부족",
+            "disk": "디스크 거의 참",
+            "full": "최대 용량",
+            "backup": "백업 중",
+            "updating": "업데이트 중",
+            "restarting": "재시작 중",
+            "archived": "보관됨",
+            "restoring": "재활성화 중"
+        },
+        "meter": {
+            "disk": "디스크",
+            "memory": "메모리",
+            "cpu": "CPU"
+        },
+        "upgrade": "머신 업그레이드"
     }
 }

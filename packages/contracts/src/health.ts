@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { engineSecretsHealthSchema } from './engine-data-key.js'
-import { MACHINE_SIZES, MACHINE_TRANSITIONS } from './machine.js'
+import { MACHINE_MOODS, MACHINE_SIZES, MACHINE_TRANSITIONS } from './machine.js'
 
 // `capabilities` stays optional with an empty default: Boxes self-update on their own schedule, so
 // the UI keeps talking to engines that predate any given feature and has to detect them, not assume.
@@ -339,6 +339,18 @@ export const machineHealthViewSchema = z.object({
             memoryLimitGb: z.number().nullable(),
         })
         .nullable(),
+    // The machine's line in the app's settings: its state in one word, its size and how full it is.
+    // Null without a machine to read (before a plan, a self-hosted install); left out by the hubs before it.
+    machine: z
+        .object({
+            mood: z.enum(MACHINE_MOODS),
+            size: z.enum(MACHINE_SIZES),
+            diskGib: z.number(),
+            usedDiskGib: z.number().nullable(),
+            usage: z.object({ usedMemoryGib: z.number(), memoryGib: z.number(), cpuShare: z.number(), vcpus: z.number() }).nullable(),
+        })
+        .nullable()
+        .optional(),
 })
 export type MachineHealthView = z.infer<typeof machineHealthViewSchema>
 

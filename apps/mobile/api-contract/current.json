@@ -21697,6 +21697,72 @@
                                             ],
                                             "type": "object"
                                         },
+                                        "machine": {
+                                            "nullable": true,
+                                            "properties": {
+                                                "diskGib": {
+                                                    "type": "number"
+                                                },
+                                                "mood": {
+                                                    "enum": [
+                                                        "running",
+                                                        "memory",
+                                                        "disk",
+                                                        "full",
+                                                        "backup",
+                                                        "updating",
+                                                        "restarting",
+                                                        "archived",
+                                                        "restoring"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "size": {
+                                                    "enum": [
+                                                        "small",
+                                                        "medium",
+                                                        "large"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "usage": {
+                                                    "nullable": true,
+                                                    "properties": {
+                                                        "cpuShare": {
+                                                            "type": "number"
+                                                        },
+                                                        "memoryGib": {
+                                                            "type": "number"
+                                                        },
+                                                        "usedMemoryGib": {
+                                                            "type": "number"
+                                                        },
+                                                        "vcpus": {
+                                                            "type": "number"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "usedMemoryGib",
+                                                        "memoryGib",
+                                                        "cpuShare",
+                                                        "vcpus"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "usedDiskGib": {
+                                                    "nullable": true,
+                                                    "type": "number"
+                                                }
+                                            },
+                                            "required": [
+                                                "mood",
+                                                "size",
+                                                "diskGib",
+                                                "usedDiskGib",
+                                                "usage"
+                                            ],
+                                            "type": "object"
+                                        },
                                         "transition": {
                                             "nullable": true,
                                             "properties": {

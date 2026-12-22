@@ -307,5 +307,27 @@
         "signOut": "Esci",
         "prompt": "Sblocca {brand}",
         "cancel": "Annulla"
+    },
+    "machine": {
+        "title": "Macchina",
+        "name": "{size, select, small {Macchina Small} medium {Macchina Medium} large {Macchina Large} other {Macchina}}",
+        "specs": "{vcpus} vCPU · {memory} GB",
+        "state": {
+            "running": "In funzione",
+            "memory": "Memoria al limite",
+            "disk": "Disco quasi pieno",
+            "full": "Al massimo",
+            "backup": "Backup in corso",
+            "updating": "Aggiornamento",
+            "restarting": "Riavvio",
+            "archived": "Archiviata",
+            "restoring": "Riattivazione"
+        },
+        "meter": {
+            "disk": "Disco",
+            "memory": "Memoria",
+            "cpu": "CPU"
+        },
+        "upgrade": "Macchina più grande"
     }
 }

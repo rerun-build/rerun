@@ -165,7 +165,15 @@
         "storage.otherCoworkers": "One line for the coworkers of the Boxes the person cannot see: their names stay hidden.",
         "computers.endsIn": "On a button: how long a coworker keeps its own approval mode. {count} is a number, {unit} is minute, hour or day.",
         "voice.preview": "Sentence said out loud by the voice {name} when the user taps it to hear it, as a coworker picking up a phone call would.",
-        "voice.phone": "The phone's own built-in text-to-speech voice, used instead of the hub's voices."
+        "voice.phone": "The phone's own built-in text-to-speech voice, used instead of the hub's voices.",
+        "machine.title": "Row of the app's settings, and title of its page: the workspace's machine (the server the coworkers run on), with its state beside it.",
+        "machine.specs": "The machine's processors and memory, like \"4 vCPU · 16 GB\".",
+        "machine.state.running": "Short state of the workspace's machine, next to a green dot.",
+        "machine.state.updating": "Short state shown while the machine's engine updates.",
+        "machine.meter.disk": "Label of the bar that shows how full the machine's disk is.",
+        "machine.meter.memory": "Label of the bar that shows how much of the machine's memory is used, over the last minute.",
+        "machine.meter.cpu": "Label of the bar that shows how busy the machine's processors are, over the last minute.",
+        "machine.upgrade": "Row that opens the purchase of a larger machine."
     },
     "storage": {
         "title": "Storage",
@@ -330,5 +338,27 @@
         "signOut": "Sign out",
         "prompt": "Unlock {brand}",
         "cancel": "Cancel"
+    },
+    "machine": {
+        "title": "Machine",
+        "name": "{size, select, small {Small machine} medium {Medium machine} large {Large machine} other {Machine}}",
+        "specs": "{vcpus} vCPU · {memory} GB",
+        "state": {
+            "running": "Running",
+            "memory": "Memory tight",
+            "disk": "Disk filling up",
+            "full": "At full capacity",
+            "backup": "Backing up",
+            "updating": "Updating",
+            "restarting": "Restarting",
+            "archived": "Archived",
+            "restoring": "Reactivating"
+        },
+        "meter": {
+            "disk": "Disk",
+            "memory": "Memory",
+            "cpu": "CPU"
+        },
+        "upgrade": "Upgrade machine"
     }
 }

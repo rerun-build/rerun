@@ -56,19 +56,19 @@ describe('readMachineHealthView', () => {
 
     it('says nothing is away while a heavy read holds the engine on a VM that takes its connections', async () => {
         mocks.getEngineHealth.mockRejectedValue(timedOut())
-        await expect(readMachineHealthView(ctx)).resolves.toEqual({ alert: null, transition: null })
+        await expect(readMachineHealthView(ctx)).resolves.toEqual({ alert: null, transition: null, machine: null })
         expect(mocks.connect).toHaveBeenCalledWith(expect.objectContaining({ host: 'engine', port: 80 }))
         expect(mocks.readMachineTransition).not.toHaveBeenCalled()
     })
 
     it('says the timeout of the body read is the same busy engine', async () => {
         mocks.getEngineHealth.mockRejectedValue(new DOMException('The operation was aborted due to timeout', 'TimeoutError'))
-        await expect(readMachineHealthView(ctx)).resolves.toEqual({ alert: null, transition: null })
+        await expect(readMachineHealthView(ctx)).resolves.toEqual({ alert: null, transition: null, machine: null })
     })
 
     it('says the machine restarts when its engine refuses the connection', async () => {
         mocks.getEngineHealth.mockRejectedValue(refused())
-        await expect(readMachineHealthView(ctx)).resolves.toEqual({ alert: null, transition: { kind: 'restarting', minutesLeft: null, progress: null } })
+        await expect(readMachineHealthView(ctx)).resolves.toEqual({ alert: null, transition: { kind: 'restarting', minutesLeft: null, progress: null }, machine: null })
     })
 
     it('says the machine restarts when its VM stopped seconds ago, though its host still saw it run', async () => {
@@ -87,9 +87,9 @@ describe('readMachineHealthView', () => {
     it('says the machine restarts once its engine has been held for more than a minute', async () => {
         vi.useFakeTimers({ toFake: ['Date'] })
         mocks.getEngineHealth.mockRejectedValue(timedOut())
-        await expect(readMachineHealthView(ctx)).resolves.toEqual({ alert: null, transition: null })
+        await expect(readMachineHealthView(ctx)).resolves.toEqual({ alert: null, transition: null, machine: null })
         vi.advanceTimersByTime(50_000)
-        await expect(readMachineHealthView(ctx)).resolves.toEqual({ alert: null, transition: null })
+        await expect(readMachineHealthView(ctx)).resolves.toEqual({ alert: null, transition: null, machine: null })
         vi.advanceTimersByTime(20_000)
         await expect(readMachineHealthView(ctx)).resolves.toMatchObject({ transition: { kind: 'restarting' } })
     })
@@ -102,7 +102,7 @@ describe('readMachineHealthView', () => {
         mocks.getEngineHealth.mockResolvedValueOnce({ status: 'ok', activeAgents: 0, capabilities: [] })
         await readMachineHealthView(ctx)
         vi.advanceTimersByTime(50_000)
-        await expect(readMachineHealthView(ctx)).resolves.toEqual({ alert: null, transition: null })
+        await expect(readMachineHealthView(ctx)).resolves.toEqual({ alert: null, transition: null, machine: null })
     })
 
     it('says the nightly backup is on when the engine refuses during it', async () => {
@@ -113,7 +113,7 @@ describe('readMachineHealthView', () => {
 
     it('reads nothing from the host while the engine answers', async () => {
         mocks.getEngineHealth.mockResolvedValue({ status: 'ok', activeAgents: 0, capabilities: [] })
-        await expect(readMachineHealthView(ctx)).resolves.toEqual({ alert: null, transition: null })
+        await expect(readMachineHealthView(ctx)).resolves.toEqual({ alert: null, transition: null, machine: null })
         expect(mocks.readMachinePressure).not.toHaveBeenCalled()
         expect(mocks.connect).not.toHaveBeenCalled()
         expect(mocks.readMachineTransition).not.toHaveBeenCalled()

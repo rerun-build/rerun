@@ -307,5 +307,27 @@
         "signOut": "Çıkış yap",
         "prompt": "{brand} kilidini aç",
         "cancel": "İptal"
+    },
+    "machine": {
+        "title": "Makine",
+        "name": "{size, select, small {Küçük makine} medium {Orta makine} large {Büyük makine} other {Makine}}",
+        "specs": "{vcpus} vCPU · {memory} GB",
+        "state": {
+            "running": "Çalışıyor",
+            "memory": "Bellek dar",
+            "disk": "Disk doluyor",
+            "full": "Tam kapasite",
+            "backup": "Yedekleniyor",
+            "updating": "Güncelleniyor",
+            "restarting": "Yeniden başlatılıyor",
+            "archived": "Arşivlendi",
+            "restoring": "Geri geliyor"
+        },
+        "meter": {
+            "disk": "Disk",
+            "memory": "Bellek",
+            "cpu": "CPU"
+        },
+        "upgrade": "Makineyi yükselt"
     }
 }

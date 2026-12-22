@@ -1,10 +1,10 @@
 'use client'
 
-import { MACHINE_SIZES, MACHINE_SPECS, type MachineReading } from '@rerun/contracts'
+import { isMachineAway, isMachineStrained, MACHINE_SIZES, MACHINE_SPECS, machineMood, machineMoodTone, type MachineMood, type MachineReading } from '@rerun/contracts'
 import { isStoragePackOffered } from '@rerun/cloud/billing'
 import { MachineGauges, MachineUsage } from '@rerun/cloud/billing.client'
 import { Appear } from '@rerun/ui/motion'
-import { StatusDot, type StatusDotTone } from '@rerun/ui/primitives'
+import { StatusDot } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
@@ -15,7 +15,6 @@ import { buttonVariants } from '@/components/ui/button'
 import { DropdownMenuIcon, DropdownMenuItem, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger } from '@/components/ui/dropdown-menu'
 import { useCan } from '@/hooks/useCan'
 import { ChevronRightIcon, ServerIcon } from '@/lib/icons'
-import { isMachineAway, isMachineStrained, machineMood, type MachineMood } from '@/lib/machine/machine-mood'
 import { cn } from '@/lib/utils'
 import { useBillingStore } from '@/stores/billing.store'
 import { useMachineHealthStore } from '@/stores/machine-health.store'
@@ -26,15 +25,8 @@ const LINE = 'h-10 w-full gap-2 rounded-[10px] px-2.5'
 // Lit while its detail is open, the line keeps the lifted shadow of a chip under the pointer.
 const LINE_OPEN = 'data-[state=open]:bg-popover-raised data-[state=open]:shadow-(--shadow-popover-raised-hover)'
 
-function toneOf(mood: MachineMood): StatusDotTone {
-    if (mood === 'running') return 'success'
-    if (mood === 'full') return 'destructive'
-    if (mood === 'archived') return 'muted'
-    return isMachineStrained(mood) ? 'warning' : 'brand'
-}
-
 function MoodDot({ mood }: { mood: MachineMood }) {
-    return <StatusDot tone={toneOf(mood)} pulse={isMachineAway(mood) && mood !== 'archived'} />
+    return <StatusDot tone={machineMoodTone(mood)} pulse={isMachineAway(mood) && mood !== 'archived'} />
 }
 
 function MoodLabel({ mood, className }: { mood: MachineMood; className?: string }) {

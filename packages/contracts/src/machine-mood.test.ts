@@ -1,7 +1,8 @@
-import type { MachineReading, MachineResources } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 
-import { isMachineAway, isMachineStrained, machineMood } from './machine-mood'
+import type { MachineResources } from './health.js'
+import type { MachineReading } from './machine.js'
+import { isMachineAway, isMachineStrained, machineMood, machineMoodTone } from './machine-mood.js'
 
 type States = { memory?: 'ok' | 'tight' | 'full'; cpu?: 'ok' | 'tight' | 'full'; disk?: 'ok' | 'tight' | 'full' }
 
@@ -46,5 +47,14 @@ describe('machineMood', () => {
         expect(isMachineAway('restarting')).toBe(true)
         expect(isMachineAway('full')).toBe(false)
         expect(isMachineAway('running')).toBe(false)
+    })
+
+    it('colours the dot green while running, orange short of room, red when full, grey archived, in the brand while away', () => {
+        expect(machineMoodTone('running')).toBe('success')
+        expect(machineMoodTone('memory')).toBe('warning')
+        expect(machineMoodTone('disk')).toBe('warning')
+        expect(machineMoodTone('full')).toBe('destructive')
+        expect(machineMoodTone('archived')).toBe('muted')
+        expect(machineMoodTone('updating')).toBe('brand')
     })
 })

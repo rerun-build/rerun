@@ -102,10 +102,11 @@ export function usageTone(theme: ReturnType<typeof useTheme>, percent: number): 
     return (tone === 'warning' ? TONES.orange : TONES.brand)[theme.scheme]
 }
 
-// The web's PlanLimitMeter and CreditMeter.
-export function UsageBar({ percent }: { percent: number }) {
+// The web's PlanLimitMeter and CreditMeter. `color` replaces the plan's tones, for a meter with its own
+// thresholds (the machine's).
+export function UsageBar({ percent, color }: { percent: number; color?: string }) {
     const theme = useTheme()
-    const tone = usageTone(theme, percent)
+    const tone = color ?? usageTone(theme, percent)
     return (
         <View style={{ height: 4, borderRadius: radius.pill, backgroundColor: theme.muted, overflow: 'hidden' }}>
             <View style={{ width: `${Math.max(2, Math.min(100, percent))}%`, height: '100%', borderRadius: radius.pill, backgroundColor: tone }} />

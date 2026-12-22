@@ -307,5 +307,27 @@
         "signOut": "تسجيل الخروج",
         "prompt": "افتح قفل {brand}",
         "cancel": "إلغاء"
+    },
+    "machine": {
+        "title": "الجهاز",
+        "name": "{size, select, small {جهاز صغير} medium {جهاز متوسط} large {جهاز كبير} other {الجهاز}}",
+        "specs": "{vcpus} vCPU · {memory} GB",
+        "state": {
+            "running": "يعمل",
+            "memory": "الذاكرة ضيقة",
+            "disk": "القرص يمتلئ",
+            "full": "بكامل طاقته",
+            "backup": "نسخ احتياطي",
+            "updating": "جارٍ التحديث",
+            "restarting": "إعادة التشغيل",
+            "archived": "مؤرشف",
+            "restoring": "إعادة التفعيل"
+        },
+        "meter": {
+            "disk": "القرص",
+            "memory": "الذاكرة",
+            "cpu": "المعالج"
+        },
+        "upgrade": "ترقية الجهاز"
     }
 }

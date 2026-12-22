@@ -307,5 +307,27 @@
         "signOut": "Abmelden",
         "prompt": "{brand} entsperren",
         "cancel": "Abbrechen"
+    },
+    "machine": {
+        "title": "Maschine",
+        "name": "{size, select, small {Kleine Maschine} medium {Mittlere Maschine} large {Große Maschine} other {Maschine}}",
+        "specs": "{vcpus} vCPU · {memory} GB",
+        "state": {
+            "running": "Läuft",
+            "memory": "Speicher knapp",
+            "disk": "Festplatte fast voll",
+            "full": "Voll ausgelastet",
+            "backup": "Backup läuft",
+            "updating": "Wird aktualisiert",
+            "restarting": "Startet neu",
+            "archived": "Archiviert",
+            "restoring": "Wird reaktiviert"
+        },
+        "meter": {
+            "disk": "Festplatte",
+            "memory": "Arbeitsspeicher",
+            "cpu": "CPU"
+        },
+        "upgrade": "Maschine upgraden"
     }
 }

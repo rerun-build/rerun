@@ -1,7 +1,7 @@
 import 'server-only'
 import { connect } from 'node:net'
 
-import { diskAlertLevel, isMachineSaturated, type MachineHealthView, type MachineTransitionView } from '@rerun/contracts'
+import { diskAlertLevel, isMachineSaturated, machineMood, type MachineHealthView, type MachineReading, type MachineResources, type MachineTransitionView } from '@rerun/contracts'
 import { isMachineEntitled, isPausedAt } from '@rerun/cloud/billing'
 import { readMachine, readMachinePressure, readMachineTransition } from '@rerun/cloud/engines'
 
@@ -62,8 +62,8 @@ async function isBusy(workspaceId: number, baseUrl: string): Promise<boolean> {
 // powered off or archived answers nothing: asking it would spend the full timeout at every read. A
 // silent machine that is not saturated says what stopped it, as the web board does.
 export async function readMachineHealthView(ctx: Pick<WorkspaceContext, 'workspace'>): Promise<MachineHealthView> {
-    if (ctx.workspace.boxes_archived_at) return { alert: null, transition: archivedTransition(ctx.workspace) }
-    if (ctx.workspace.boxes_disabled_at) return { alert: null, transition: null }
+    if (ctx.workspace.boxes_archived_at) return { alert: null, transition: archivedTransition(ctx.workspace), machine: null }
+    if (ctx.workspace.boxes_disabled_at) return { alert: null, transition: null, machine: null }
     const workspaceId = ctx.workspace.id
     const [machine, engine] = await Promise.all([readMachine(workspaceId).catch(() => null), findWorkspaceEngine(workspaceId).catch(() => null)])
     const { health, timedOut } = engine ? await getEngineHealth(engine.conn).then(health => ({ health, timedOut: false }), (err: unknown) => ({ health: null, timedOut: isTimeout(err) })) : { health: null, timedOut: false }
@@ -78,9 +78,11 @@ export async function readMachineHealthView(ctx: Pick<WorkspaceContext, 'workspa
     const reading = silent && !saturated && !busy ? await readMachineTransition(workspaceId).catch(() => null) : null
     const transition = reading ? transitionView(reading) : null
     const kind = pickMachineAlert(resources, saturated, disk)
-    if (!kind) return { alert: null, transition }
+    const line = machineLine(machine, resources, saturated, transition)
+    if (!kind) return { alert: null, transition, machine: line }
     return {
         transition,
+        machine: line,
         alert: {
             kind,
             diskLevel: kind === 'disk' ? diskLevel : null,
@@ -89,6 +91,11 @@ export async function readMachineHealthView(ctx: Pick<WorkspaceContext, 'workspa
             memoryLimitGb: kind === 'memory' && resources ? Math.round((resources.memory.limitMb / 1024) * 10) / 10 : null,
         },
     }
+}
+
+function machineLine(machine: MachineReading | null, resources: MachineResources | null, saturated: boolean, transition: MachineTransitionView | null): MachineHealthView['machine'] {
+    if (!machine) return null
+    return { mood: machineMood(resources, saturated, transition?.kind ?? null, machine), size: machine.size, diskGib: machine.diskGib, usedDiskGib: machine.usedDiskGib, usage: machine.usage ?? null }
 }
 
 // An archived machine waits for its plan; once the workspace pays again, its archive is on its way back.

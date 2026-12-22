@@ -307,5 +307,27 @@
         "signOut": "התנתקות",
         "prompt": "פתיחת הנעילה של {brand}",
         "cancel": "ביטול"
+    },
+    "machine": {
+        "title": "מכונה",
+        "name": "{size, select, small {מכונה קטנה} medium {מכונה בינונית} large {מכונה גדולה} other {מכונה}}",
+        "specs": "{vcpus} vCPU · {memory} GB",
+        "state": {
+            "running": "פועלת",
+            "memory": "זיכרון בלחץ",
+            "disk": "הדיסק מתמלא",
+            "full": "בתפוסה מלאה",
+            "backup": "מגבה",
+            "updating": "מתעדכנת",
+            "restarting": "מופעלת מחדש",
+            "archived": "בארכיון",
+            "restoring": "מופעלת מחדש מהארכיון"
+        },
+        "meter": {
+            "disk": "דיסק",
+            "memory": "זיכרון",
+            "cpu": "מעבד"
+        },
+        "upgrade": "שדרוג המכונה"
     }
 }

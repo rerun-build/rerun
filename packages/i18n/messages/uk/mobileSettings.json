@@ -307,5 +307,27 @@
         "signOut": "Вийти",
         "prompt": "Розблокувати {brand}",
         "cancel": "Скасувати"
+    },
+    "machine": {
+        "title": "Машина",
+        "name": "{size, select, small {Мала машина} medium {Середня машина} large {Велика машина} other {Машина}}",
+        "specs": "{vcpus} vCPU · {memory} ГБ",
+        "state": {
+            "running": "Працює",
+            "memory": "Мало пам’яті",
+            "disk": "Диск заповнюється",
+            "full": "Повне навантаження",
+            "backup": "Резервне копіювання",
+            "updating": "Оновлюється",
+            "restarting": "Перезапускається",
+            "archived": "В архіві",
+            "restoring": "Відновлюється"
+        },
+        "meter": {
+            "disk": "Диск",
+            "memory": "Пам'ять",
+            "cpu": "CPU"
+        },
+        "upgrade": "Більша машина"
     }
 }

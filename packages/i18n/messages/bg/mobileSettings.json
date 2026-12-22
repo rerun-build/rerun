@@ -307,5 +307,27 @@
         "signOut": "Изход",
         "prompt": "Отключване на {brand}",
         "cancel": "Отказ"
+    },
+    "machine": {
+        "title": "Машина",
+        "name": "{size, select, small {Малка машина} medium {Средна машина} large {Голяма машина} other {Машина}}",
+        "specs": "{vcpus} vCPU · {memory} GB",
+        "state": {
+            "running": "Работи",
+            "memory": "Малко памет",
+            "disk": "Дискът се пълни",
+            "full": "Пълен капацитет",
+            "backup": "Резервно копие",
+            "updating": "Обновява се",
+            "restarting": "Рестартира се",
+            "archived": "Архивирана",
+            "restoring": "Активира се отново"
+        },
+        "meter": {
+            "disk": "Диск",
+            "memory": "Памет",
+            "cpu": "CPU"
+        },
+        "upgrade": "По-голяма машина"
     }
 }

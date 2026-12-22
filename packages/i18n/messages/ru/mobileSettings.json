@@ -307,5 +307,27 @@
         "signOut": "Выйти",
         "prompt": "Разблокировать {brand}",
         "cancel": "Отмена"
+    },
+    "machine": {
+        "title": "Машина",
+        "name": "{size, select, small {Малая машина} medium {Средняя машина} large {Большая машина} other {Машина}}",
+        "specs": "{vcpus} vCPU · {memory} ГБ",
+        "state": {
+            "running": "Работает",
+            "memory": "Мало памяти",
+            "disk": "Диск заполняется",
+            "full": "Полная нагрузка",
+            "backup": "Резервное копирование",
+            "updating": "Обновляется",
+            "restarting": "Перезапускается",
+            "archived": "В архиве",
+            "restoring": "Восстанавливается"
+        },
+        "meter": {
+            "disk": "Диск",
+            "memory": "Память",
+            "cpu": "Процессор"
+        },
+        "upgrade": "Машина мощнее"
     }
 }

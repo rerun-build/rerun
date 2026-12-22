@@ -116,6 +116,32 @@ export function isMachineSaturated(pressure: MachinePressure | null, now: Date =
 export const MACHINE_TRANSITIONS = ['backup', 'updating', 'restarting', 'archived', 'restoring'] as const
 export type MachineTransition = (typeof MACHINE_TRANSITIONS)[number]
 
+// What `machineMood` answers: running, short of memory or disk, full, or away for a transition.
+export const MACHINE_MOODS = ['running', 'memory', 'disk', 'full', ...MACHINE_TRANSITIONS] as const
+export type MachineMood = (typeof MACHINE_MOODS)[number]
+
+// How full each of the machine's meters is, rounded to the whole percent shown so that a meter reading
+// "80%" is always the colour of 80%; null while the machine has not reported it.
+export type MachineMeterShares = { disk: number | null; memory: number | null; cpu: number | null }
+
+const meterShare = (part: number, whole: number) => Math.round(Math.min(1, part / whole) * 100) / 100
+
+export function machineMeterShares(machine: MachineReading | null, diskGib: number): MachineMeterShares {
+    const usage = machine?.usage ?? null
+    const usedDisk = machine?.usedDiskGib ?? null
+    return {
+        disk: usedDisk === null ? null : meterShare(usedDisk, diskGib),
+        memory: usage ? meterShare(usage.usedMemoryGib, usage.memoryGib) : null,
+        cpu: usage ? meterShare(usage.cpuShare, 1) : null,
+    }
+}
+
+// A meter turns orange, then red, at the disk's own alert shares.
+export function machineMeterLevel(share: number | null): DiskAlertLevel | null {
+    if (share === null || share < DISK_ALERT_WARN_SHARE) return null
+    return share >= DISK_ALERT_FULL_SHARE ? 'full' : 'warn'
+}
+
 // The ones that only stop the engine for a while: the rest of the app waits for it to answer again.
 export const ENGINE_TRANSITIONS = ['backup', 'updating', 'restarting'] as const satisfies readonly MachineTransition[]
 export type EngineTransition = (typeof ENGINE_TRANSITIONS)[number]

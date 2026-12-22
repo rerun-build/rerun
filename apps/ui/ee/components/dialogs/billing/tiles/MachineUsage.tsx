@@ -1,6 +1,6 @@
 'use client'
 
-import { DISK_ALERT_FULL_SHARE, DISK_ALERT_WARN_SHARE, MACHINE_SPECS, type MachineReading, type MachineSize } from '@rerun/contracts'
+import { MACHINE_SPECS, machineMeterLevel, machineMeterShares, type MachineReading, type MachineSize } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 
@@ -9,12 +9,11 @@ import { cn } from '@/lib/utils'
 
 type Meter = { key: 'disk' | 'memory' | 'cpu'; label: string; share: number | null; percent: string | null; detail: string }
 
-// Rounded to the whole percent shown, so that a line reading "80%" is always the colour of 80%.
-const shareOf = (part: number, whole: number) => Math.round(Math.min(1, part / whole) * 100) / 100
+const METER_TONES = { warn: 'warning', full: 'destructive' } as const
 
 function toneOf(share: number | null) {
-    if (share === null || share < DISK_ALERT_WARN_SHARE) return 'brand' as const
-    return share >= DISK_ALERT_FULL_SHARE ? ('destructive' as const) : ('warning' as const)
+    const level = machineMeterLevel(share)
+    return level ? METER_TONES[level] : ('brand' as const)
 }
 
 function useMeters(size: MachineSize, diskGib: number, machine: MachineReading | null): Meter[] {
@@ -25,9 +24,7 @@ function useMeters(size: MachineSize, diskGib: number, machine: MachineReading |
     const percentOf = (share: number | null) => (share === null ? null : formatNumber(share, locale, { style: 'percent', maximumFractionDigits: 0 }))
     const usedDisk = machine?.usedDiskGib ?? null
     const usage = machine?.usage ?? null
-    const diskShare = usedDisk === null ? null : shareOf(usedDisk, diskGib)
-    const memoryShare = usage ? shareOf(usage.usedMemoryGib, usage.memoryGib) : null
-    const cpuShare = usage ? shareOf(usage.cpuShare, 1) : null
+    const { disk: diskShare, memory: memoryShare, cpu: cpuShare } = machineMeterShares(machine, diskGib)
     return [
         { key: 'disk', label: t('disk'), share: diskShare, percent: percentOf(diskShare), detail: usedDisk === null ? t('total', { total: gb(diskGib) }) : t('used', { used: gb(usedDisk), total: gb(diskGib) }) },
         { key: 'memory', label: t('memory'), share: memoryShare, percent: percentOf(memoryShare), detail: usage ? t('used', { used: gb(usage.usedMemoryGib), total: gb(usage.memoryGib) }) : t('total', { total: gb(spec.memoryGib) }) },

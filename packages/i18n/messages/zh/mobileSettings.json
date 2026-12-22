@@ -307,5 +307,27 @@
         "signOut": "退出登录",
         "prompt": "解锁 {brand}",
         "cancel": "取消"
+    },
+    "machine": {
+        "title": "机器",
+        "name": "{size, select, small {小型机器} medium {中型机器} large {大型机器} other {机器}}",
+        "specs": "{vcpus} vCPU · {memory} GB",
+        "state": {
+            "running": "运行中",
+            "memory": "内存紧张",
+            "disk": "磁盘将满",
+            "full": "满负荷",
+            "backup": "正在备份",
+            "updating": "正在更新",
+            "restarting": "正在重启",
+            "archived": "已归档",
+            "restoring": "正在重新激活"
+        },
+        "meter": {
+            "disk": "磁盘",
+            "memory": "内存",
+            "cpu": "CPU"
+        },
+        "upgrade": "升级机器"
     }
 }

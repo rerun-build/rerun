@@ -307,5 +307,27 @@
         "signOut": "Đăng xuất",
         "prompt": "Mở khóa {brand}",
         "cancel": "Hủy"
+    },
+    "machine": {
+        "title": "Máy",
+        "name": "{size, select, small {Máy nhỏ} medium {Máy vừa} large {Máy lớn} other {Máy}}",
+        "specs": "{vcpus} vCPU · {memory} GB",
+        "state": {
+            "running": "Đang chạy",
+            "memory": "Bộ nhớ chật",
+            "disk": "Ổ đĩa sắp đầy",
+            "full": "Hết công suất",
+            "backup": "Đang sao lưu",
+            "updating": "Đang cập nhật",
+            "restarting": "Đang khởi động lại",
+            "archived": "Đã lưu trữ",
+            "restoring": "Đang kích hoạt lại"
+        },
+        "meter": {
+            "disk": "Ổ đĩa",
+            "memory": "Bộ nhớ",
+            "cpu": "CPU"
+        },
+        "upgrade": "Nâng cấp máy"
     }
 }
