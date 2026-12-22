@@ -77,6 +77,7 @@ async function resume(supabase: Client, workspaceId: number, slug: AppSlug): Pro
         return
     }
     await notifyWorkspace(supabase, workspaceId, {
+        app: app.slug,
         appName: app.name,
         message: `Your workspace is back. Reconnect your ${app.providerLabel} account from Settings → Apps so your coworkers can use it again.`,
         copy: { key: 'workspaceBack', values: { provider: app.providerLabel } },

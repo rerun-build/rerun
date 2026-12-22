@@ -7,6 +7,8 @@ import { membersWithPermission } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
 import { brandAppUrl } from '@/lib/brand/urls'
 import { workspaceBrand } from '@/lib/brand/workspace'
+import { alertHeadBannerByLocale, BANNER_WARM_BACKGROUND_MS } from '@/lib/email/board-banner'
+import { ALERT_HEAD_APP_SLUG, type AlertHead } from '@/lib/og/alert-head'
 import { EngineRequestError } from '@/lib/engine/client'
 import { getVaultItem } from '@/lib/engine/vault-client'
 import type { NoticeCopy } from '@/lib/notifications/notice-copy'
@@ -114,7 +116,9 @@ async function emailAdmins(supabase: Client, workspaceId: number, item: VaultIte
     const adminIds = await adminsToAlert(supabase, alert)
     if (!adminIds.length) return
     const coworkers = await holders(supabase, workspaceId, item)
-    await sendAlert(supabase, alert, adminIds, ({ to, locale, unsubscribeUrl }) =>
+    const head: AlertHead = { subject: item.slug && ALERT_HEAD_APP_SLUG.test(item.slug) ? { app: item.slug } : null, state: 'signedOut' }
+    const headFor = alertHeadBannerByLocale(head, { brand, workspaceId }, BANNER_WARM_BACKGROUND_MS)
+    await sendAlert(supabase, alert, adminIds, async ({ to, locale, unsubscribeUrl }) =>
         sendAccountSignedOutEmail({
             to,
             kind: 'app',
@@ -122,6 +126,7 @@ async function emailAdmins(supabase: Client, workspaceId: number, item: VaultIte
             coworkers,
             workspaceName: workspace.name,
             reconnectUrl: `${brandAppUrl(brand)}/?${WORKSPACE_PARAM}=${workspaceId}&${VAULT_ENTRY_PARAM}=${encodeURIComponent(item.id)}`,
+            headUrl: await headFor(locale),
             unsubscribeUrl,
             locale,
             brand,

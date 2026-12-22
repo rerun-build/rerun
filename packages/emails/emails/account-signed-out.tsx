@@ -20,6 +20,8 @@ export interface AccountSignedOutProps {
   reconnectUrl: string;
   /** The close-up of the account and the coworkers it stopped, signed by the sender. Without it the usual banner shows. */
   boardUrl?: string;
+  /** The account or the app linked to the brand, signed by the sender: the picture when no close-up came back. */
+  headUrl?: string;
   appUrl: string;
   unsubscribeUrl?: string;
   locale?: EmailLocale;
@@ -38,7 +40,7 @@ function namesOf(coworkers: string[], t: EmailTranslator, locale: EmailLocale = 
   return new Intl.ListFormat(locale === "en" ? "en-GB" : locale, { type: "conjunction" }).format(names);
 }
 
-export default function AccountSignedOut({ kind, account, coworkers, backedUp, workspaceName, reconnectUrl, boardUrl, appUrl, unsubscribeUrl, locale, brand }: AccountSignedOutProps) {
+export default function AccountSignedOut({ kind, account, coworkers, backedUp, workspaceName, reconnectUrl, boardUrl, headUrl, appUrl, unsubscribeUrl, locale, brand }: AccountSignedOutProps) {
   const t = emailTranslator(locale, brand?.name);
   const workspace = workspaceName ?? t("common.yourWorkspace");
   const body = coworkers.length
@@ -48,7 +50,7 @@ export default function AccountSignedOut({ kind, account, coworkers, backedUp, w
       : t(`accountSignedOut.${kind}.bodyUnnamed`, { account, workspace });
   return (
     <AlertMessage
-      hero={{ variant: "failed", closeUp: boardUrl }}
+      hero={{ variant: "failed", closeUp: boardUrl, head: headUrl }}
       heading={t(`accountSignedOut.${kind}.heading`, { account })}
       body={body}
       action={{ label: t(`accountSignedOut.${kind}.button`, { account }), href: reconnectUrl }}

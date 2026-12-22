@@ -7,6 +7,7 @@ import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
 import type { Database, Json } from '@/app/api/database.types'
 import { brandAppUrl, brandNotificationUrl } from '@/lib/brand/urls'
 import { workspaceBrand } from '@/lib/brand/workspace'
+import { alertHeadBanner, BANNER_WARM_BACKGROUND_MS } from '@/lib/email/board-banner'
 import { loadEmailRecipient } from '@/lib/email/recipient'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { translatorFor } from '@/lib/i18n/server-translator'
@@ -301,7 +302,8 @@ async function emailAlert(supabase: Client, { workspaceId, userId, alert, notice
     const locale = await recipientLocale(supabase, userId, workspaceId)
     const sentence = noticeText({ message: '', metadata: { notice } }, await translatorFor(locale, 'notifications.notices', brand.name))
     await sendWithinCap(supabase, { notificationId, workspaceId, kind, key: `${STREAK_PREFIX}${alert.id}`, userId, now: new Date() }, async () => {
-        const sent = await sendRunAlertEmail({ to: recipient.email, kind: alert.kind, sentence, url: brandNotificationUrl(notificationId, workspaceId, brand), unsubscribeUrl: buildUnsubscribeUrl(userId, brandAppUrl(brand), 'alerts'), locale, brand })
+        const headUrl = await alertHeadBanner({ subject: null, state: alert.kind === 'approvals' ? 'approval' : 'failed' }, { brand, workspaceId, locale }, BANNER_WARM_BACKGROUND_MS)
+        const sent = await sendRunAlertEmail({ to: recipient.email, kind: alert.kind, sentence, url: brandNotificationUrl(notificationId, workspaceId, brand), headUrl, unsubscribeUrl: buildUnsubscribeUrl(userId, brandAppUrl(brand), 'alerts'), locale, brand })
         return sent.ok
     }).catch((err: unknown) => console.error('[run-alert] failed to email an alert', alert.id, err))
 }

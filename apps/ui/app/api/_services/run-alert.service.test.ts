@@ -21,6 +21,7 @@ vi.mock('./session-preview.service', () => ({ recordAgentReply: async () => {} }
 vi.mock('./ai-account-alert.service', () => ({ alertSignedOutAccounts: async () => {}, closeReconnectedAccounts: async () => {} }))
 vi.mock('./chat.service', () => ({ ensureSessionRow: async () => 'session-1' }))
 vi.mock('@/lib/webhooks/emit', () => ({ emitWebhookEvent: async () => {}, workspaceHasWebhooks: async () => false }))
+vi.mock('@/lib/email/board-banner', () => ({ BANNER_WARM_BACKGROUND_MS: 0, alertHeadBanner: async () => undefined }))
 vi.mock('./email.service', () => ({
     sendRunAlertEmail: async (email: { to: string; sentence: string; unsubscribeUrl?: string }) => {
         state.emailed.push({ to: email.to, sentence: email.sentence, unsubscribeUrl: email.unsubscribeUrl })

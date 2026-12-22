@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeSupabase } from '@/test/supabase-fake'
 import { FOREMAN_AGENT_ID, RERUN_BRAND } from '@rerun/contracts'
-import { alertBanner, emailBoardBanner, emailPortrait } from './board-banner'
+import { alertBanner, alertHeadBanner, alertHeadBannerByLocale, emailBoardBanner, emailPortrait } from './board-banner'
 
 function database() {
     return fakeSupabase(table => (table === 'agents' ? { data: [{ id: 'a', name: 'Scout' }] } : undefined))
@@ -105,5 +105,62 @@ describe('emailPortrait', () => {
     it('does without it when the capture fails', async () => {
         respond({ status: 502 })
         await expect(emailPortrait(COWORKER, 'en', 1_000)).resolves.toBeUndefined()
+    })
+})
+
+describe('alertHeadBanner', () => {
+    beforeEach(() => {
+        vi.stubEnv('BOARD_IMAGE_SECRET', 'test-secret')
+        vi.spyOn(console, 'error').mockImplementation(() => {})
+    })
+
+    afterEach(() => {
+        vi.restoreAllMocks()
+        vi.unstubAllEnvs()
+    })
+
+    const CHATGPT = { subject: { provider: 'codex' }, state: 'signedOut' } as const
+    const AGENCY = { ...RERUN_BRAND, organizationId: 'org', name: 'Nordlys', appUrl: 'https://agents.nordlys.no' }
+
+    it('is one address for every Rerun recipient, read from the side their language reads from', async () => {
+        const fetch = respond({ status: 200 })
+
+        const url = new URL((await alertHeadBanner(CHATGPT, { brand: RERUN_BRAND, workspaceId: 7, locale: 'ar' }, 1_000)) as string)
+
+        expect(url.pathname).toBe('/og/alert-head')
+        expect([url.searchParams.get('provider'), url.searchParams.get('dir'), url.searchParams.has('ws')]).toEqual(['codex', 'rtl', false])
+        expect(fetch).toHaveBeenCalledWith(url.toString(), expect.anything())
+    })
+
+    it('names a white label workspace, so its head wears the organization’s icon, from its own address', async () => {
+        respond({ status: 200 })
+
+        const url = new URL((await alertHeadBanner(CHATGPT, { brand: AGENCY, workspaceId: 7, locale: 'en' }, 1_000)) as string)
+
+        expect([url.origin, url.searchParams.get('ws'), url.searchParams.get('dir')]).toEqual(['https://agents.nordlys.no', '7', 'ltr'])
+    })
+
+    it('captures one head per reading direction for every recipient of an alert, the left-to-right one before the first', async () => {
+        const fetch = respond({ status: 200 })
+
+        const headFor = alertHeadBannerByLocale(CHATGPT, { brand: RERUN_BRAND, workspaceId: 7 }, 1_000)
+        expect(fetch).toHaveBeenCalledTimes(1)
+
+        const [en, fr, de] = await Promise.all([headFor('en'), headFor('fr'), headFor('de')])
+        expect(fetch).toHaveBeenCalledTimes(1)
+        expect(new Set([en, fr, de]).size).toBe(1)
+
+        const [ar, he] = await Promise.all([headFor('ar'), headFor('he')])
+        expect(fetch).toHaveBeenCalledTimes(2)
+        expect(ar).toBe(he)
+        expect(new URL(ar as string).searchParams.get('dir')).toBe('rtl')
+    })
+
+    it('falls back on the usual banner when the capture service served its brand image, and never throws', async () => {
+        respond({ status: 200, headers: { 'X-Og-Fallback': '1' } })
+        await expect(alertHeadBanner(CHATGPT, { brand: RERUN_BRAND, workspaceId: 7, locale: 'en' }, 1_000)).resolves.toBeUndefined()
+
+        vi.unstubAllEnvs()
+        await expect(alertHeadBanner(CHATGPT, { brand: RERUN_BRAND, workspaceId: 7, locale: 'en' }, 1_000)).resolves.toBeUndefined()
     })
 })

@@ -19,7 +19,7 @@ export function assetOrigin(brand: Brand, appUrl: string | undefined): string {
 }
 
 /** Bumped whenever the artwork changes: both art routes are cached immutably. */
-export const ART_VERSION = "7";
+export const ART_VERSION = "8";
 
 // The Buddy of the app icon, served by /email/logo. `public/email/logo.png` is that same image:
 // mail sent before the route existed points straight at it.
@@ -68,6 +68,8 @@ export const SCENE_WIDTH = 520;
 export const SCENE_HEIGHT = 240;
 /** A close-up of the board, as wide as a scene. */
 export const CLOSE_UP_HEIGHT = 260;
+/** The head of an alert about one account or one app (/og/alert-head), as wide as a scene. */
+export const ALERT_HEAD_HEIGHT = 180;
 
 export function sceneUrl(scene: HeroScene, origin = ASSET_ORIGIN): string {
   return `${origin}/email/scene/${scene}.jpg?v=${ART_VERSION}`;
@@ -79,7 +81,7 @@ export function alertSampleUrl(name: AlertSample): string {
   return `${ASSET_ORIGIN}/email/alert/${name}.png?v=${ART_VERSION}`;
 }
 
-export type AlertSample = "question" | "approval" | "connector" | "claude" | "key" | "credits" | "payment" | "portrait";
+export type AlertSample = "question" | "approval" | "connector" | "claude" | "key" | "credits" | "payment" | "portrait" | "head-chatgpt" | "head-hubspot" | "head-linkedin" | "head-failed" | "head-approval";
 
 // The previews cannot sign a board of their own (the secret lives with the app), so they show one
 // captured once from /og/board at the frame of a scene and kept as a flat file.

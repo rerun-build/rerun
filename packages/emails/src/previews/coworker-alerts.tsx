@@ -119,7 +119,7 @@ export const COWORKER_ALERT_PREVIEWS: EmailPreview[] = [
   {
     id: "account-signed-out/unnamed",
     group: "AI account stopped",
-    label: "Coworkers unknown, without a capture",
+    label: "Coworkers unknown, without a close-up",
     element: (
       <AccountSignedOut
         kind="subscription"
@@ -127,6 +127,7 @@ export const COWORKER_ALERT_PREVIEWS: EmailPreview[] = [
         coworkers={[]}
         workspaceName={null}
         reconnectUrl={`${APP_URL}/?reconnect=preview`}
+        headUrl={alertSampleUrl("head-chatgpt")}
         appUrl={APP_URL}
       />
     ),
@@ -142,6 +143,7 @@ export const COWORKER_ALERT_PREVIEWS: EmailPreview[] = [
         coworkers={["Lead Scout", "Weekly Report"]}
         workspaceName="Acme"
         reconnectUrl={`${APP_URL}/?vault=preview`}
+        headUrl={alertSampleUrl("head-hubspot")}
         appUrl={APP_URL}
         unsubscribeUrl={`${APP_URL}/unsubscribe`}
       />

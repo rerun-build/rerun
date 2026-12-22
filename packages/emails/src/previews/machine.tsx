@@ -55,13 +55,13 @@ export const MACHINE_PREVIEWS: EmailPreview[] = [
     id: "run-alert/failures",
     group: "Run alerts",
     label: "Failed runs add up",
-    element: <RunAlert kind="failures" sentence="3 runs failed in the last 24 hours." url={`${APP_URL}/?notification=preview`} appUrl={APP_URL} unsubscribeUrl={`${APP_URL}/unsubscribe`} />,
+    element: <RunAlert kind="failures" sentence="3 runs failed in the last 24 hours." url={`${APP_URL}/?notification=preview`} headUrl={alertSampleUrl("head-failed")} appUrl={APP_URL} unsubscribeUrl={`${APP_URL}/unsubscribe`} />,
   },
   {
     id: "run-alert/approvals",
     group: "Run alerts",
     label: "Approvals waiting",
-    element: <RunAlert kind="approvals" sentence="2 requests have waited more than 4 hours." url={`${APP_URL}/?notification=preview`} appUrl={APP_URL} />,
+    element: <RunAlert kind="approvals" sentence="2 requests have waited more than 4 hours." url={`${APP_URL}/?notification=preview`} headUrl={alertSampleUrl("head-approval")} appUrl={APP_URL} />,
   },
   {
     id: "app-notice",
@@ -71,6 +71,7 @@ export const MACHINE_PREVIEWS: EmailPreview[] = [
       <AppNotice
         appName="LinkedIn"
         message="The trial of LinkedIn ends tomorrow. Add a card to keep it connected."
+        headUrl={alertSampleUrl("head-linkedin")}
         appUrl={APP_URL}
         unsubscribeUrl={`${APP_URL}/unsubscribe`}
       />

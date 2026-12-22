@@ -100,6 +100,7 @@ export async function pauseForRateLimit(supabase: Client, connection: { id: stri
     await updateConnection(supabase, connection.id, { status: 'paused', pause_reason: 'rate_limited', paused_until: new Date(Date.now() + RATE_LIMIT_PAUSE_MS).toISOString() })
     const app = appDefinition(slug)
     await notifyWorkspace(supabase, connection.workspace_id, {
+        app: app.slug,
         appName: app.name,
         message: `${app.providerLabel} asked ${connection.label ?? 'one of your accounts'} to slow down. Your coworkers will not use it for 24 hours, so the account stays safe.`,
         copy: { key: 'rateLimited', values: { provider: app.providerLabel, account: connection.label ?? 'none' } },
@@ -112,6 +113,7 @@ export async function markNeedsReconnect(supabase: Client, connection: { id: str
     void emitConnectionEvent({ workspaceId: connection.workspace_id }, 'connection.expired', { kind: 'app', key: slug, label: connection.label })
     const app = appDefinition(slug)
     await notifyWorkspace(supabase, connection.workspace_id, {
+        app: app.slug,
         appName: app.name,
         message: `${app.providerLabel} signed ${connection.label ?? 'one of your accounts'} out. Reconnect it from Settings → Apps so your coworkers can use it again.`,
         copy: { key: 'signedOut', values: { provider: app.providerLabel, account: connection.label ?? 'none' } },

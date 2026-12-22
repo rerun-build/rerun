@@ -4,6 +4,7 @@ import { getAgent, getConnectionUsage, listConnections } from '@/lib/engine/clie
 import { copyToShippedForemanRow } from '@/lib/foreman/conversation'
 import { fakeSupabase, tableResolver, writeMethodOf, type FakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
+import { alertBanner, alertHeadBannerByLocale } from '@/lib/email/board-banner'
 
 import { alertSignedOutAccounts, closeReconnectedAccounts, releaseSignedOutSessions } from './ai-account-alert.service'
 import { sendAccountSignedOutEmail } from './email.service'
@@ -16,7 +17,7 @@ vi.mock('./workspace-engine.service', () => ({ findWorkspaceEngine: vi.fn() }))
 vi.mock('./presence.service', () => ({ loadPresence: vi.fn() }))
 vi.mock('./email.service', () => ({ sendAccountSignedOutEmail: vi.fn() }))
 vi.mock('@/lib/foreman/conversation', () => ({ copyToShippedForemanRow: vi.fn() }))
-vi.mock('@/lib/email/board-banner', () => ({ BANNER_WARM_BACKGROUND_MS: 0, alertBanner: vi.fn(async () => undefined) }))
+vi.mock('@/lib/email/board-banner', () => ({ BANNER_WARM_BACKGROUND_MS: 0, alertBanner: vi.fn(async () => undefined), alertHeadBannerByLocale: vi.fn(() => async () => 'https://app.test/og/alert-head?provider=claude') }))
 
 const WORKSPACE_ID = 7
 const KEY = 'workspace:7:ai-account:conn-claude'
@@ -99,6 +100,20 @@ describe('alertSignedOutAccounts', () => {
         expect(sendAccountSignedOutEmail).toHaveBeenCalledWith(
             expect.objectContaining({ kind: 'subscription', account: 'Claude', coworkers: ['Lead Scout', 'Inbox Triage'], workspaceName: 'Acme', reconnectUrl: expect.stringMatching(/\/\?workspace=7&reconnect=conn-claude$/), unsubscribeUrl: expect.stringMatching(/&category=billing$/) }),
         )
+    })
+
+    it('opens on the logo of the account when the close-up of its coworkers did not come back, and on the close-up otherwise', async () => {
+        await alertSignedOutAccounts(WORKSPACE_ID, 'claude')
+
+        expect(alertHeadBannerByLocale).toHaveBeenCalledWith({ subject: { provider: 'claude' }, state: 'signedOut' }, expect.objectContaining({ workspaceId: WORKSPACE_ID }), 0)
+        expect(sendAccountSignedOutEmail).toHaveBeenCalledWith(expect.objectContaining({ boardUrl: undefined, headUrl: 'https://app.test/og/alert-head?provider=claude' }))
+
+        vi.mocked(sendAccountSignedOutEmail).mockClear()
+        vi.mocked(alertBanner).mockResolvedValueOnce('https://app.test/og/board?close-up')
+        incidents = []
+        await alertSignedOutAccounts(WORKSPACE_ID, 'claude')
+
+        expect(sendAccountSignedOutEmail).toHaveBeenCalledWith(expect.objectContaining({ boardUrl: 'https://app.test/og/board?close-up', headUrl: undefined }))
     })
 
     it('sends one email for ten runs the same account turned away, even at once', async () => {

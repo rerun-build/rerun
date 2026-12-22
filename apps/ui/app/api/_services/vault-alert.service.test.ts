@@ -7,6 +7,7 @@ import { fakeSupabase, keeps, tableResolver, writeMethodOf, type FakeSupabase } 
 import { withServiceRole } from '@/test/service-role'
 
 import { sendAccountSignedOutEmail } from './email.service'
+import { alertHeadBannerByLocale } from '@/lib/email/board-banner'
 import { loadPresence } from './presence.service'
 import { alertLostVaultEntry, closeVaultAlert } from './vault-alert.service'
 import { findWorkspaceEngine } from './workspace-engine.service'
@@ -17,6 +18,7 @@ vi.mock('@rerun/cloud/email', () => ({ pushNotification: vi.fn() }))
 vi.mock('./workspace-engine.service', () => ({ findWorkspaceEngine: vi.fn() }))
 vi.mock('./presence.service', () => ({ loadPresence: vi.fn() }))
 vi.mock('./email.service', () => ({ sendAccountSignedOutEmail: vi.fn() }))
+vi.mock('@/lib/email/board-banner', () => ({ BANNER_WARM_BACKGROUND_MS: 0, alertHeadBannerByLocale: vi.fn((head: object) => async () => `https://app.test/og/alert-head?${JSON.stringify(head)}`) }))
 
 const WORKSPACE_ID = 7
 const KEY = 'workspace:7:vault:item-1'
@@ -92,6 +94,8 @@ describe('alertLostVaultEntry', () => {
 
         expect(sentTo()).toEqual(['ada@acme.io', 'bob@acme.io'])
         expect(sendAccountSignedOutEmail).toHaveBeenCalledWith(expect.objectContaining({ kind: 'app', account: 'HubSpot', coworkers: ['Lead Scout', 'Blog Writer'], workspaceName: 'Acme', reconnectUrl: expect.stringMatching(/\/\?workspace=7&vault=item-1$/) }))
+        expect(alertHeadBannerByLocale).toHaveBeenCalledWith({ subject: { app: 'hubspot' }, state: 'signedOut' }, expect.objectContaining({ workspaceId: WORKSPACE_ID }), 0)
+        expect(sendAccountSignedOutEmail).toHaveBeenCalledWith(expect.objectContaining({ headUrl: expect.stringContaining('/og/alert-head?') }))
     })
 
     it('rings the bell and the devices of the admins only, in their language', async () => {

@@ -5,7 +5,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@/app/api/database.types'
 import { brandAppUrl } from '@/lib/brand/urls'
 import { workspaceBrand } from '@/lib/brand/workspace'
-import { alertBanner, BANNER_WARM_BACKGROUND_MS } from '@/lib/email/board-banner'
+import { alertBanner, alertHeadBannerByLocale, BANNER_WARM_BACKGROUND_MS } from '@/lib/email/board-banner'
 import { PLAN_PROVIDERS, planName, RECONNECT_PARAM } from '@/lib/engine/ai-sources'
 import { getAgent, getConnectionUsage, listConnections } from '@/lib/engine/client'
 import type { BoxConnection, EngineConnection } from '@/lib/engine/types'
@@ -62,7 +62,8 @@ async function alertSignedOut(supabase: Client, workspaceId: number, conn: Engin
     const [{ data: workspace }, { stopped, backedUp }] = await Promise.all([selectMaybeSingle(supabase, 'workspaces', ['name'] as const, { id: workspaceId }), coworkersOnIt(supabase, workspaceId, conn, connection.id)])
     const board = stopped.length ? causeAlertBoard(supabase, workspaceId, connection.provider, stopped.map(agent => agent.id)) : null
     const boardUrl = await alertBanner(board, BANNER_WARM_BACKGROUND_MS, brand)
-    await sendAlert(supabase, alert, adminIds, ({ to, locale, unsubscribeUrl }) =>
+    const headFor = boardUrl ? null : alertHeadBannerByLocale({ subject: { provider: connection.provider }, state: 'signedOut' }, { brand, workspaceId }, BANNER_WARM_BACKGROUND_MS)
+    await sendAlert(supabase, alert, adminIds, async ({ to, locale, unsubscribeUrl }) =>
         sendAccountSignedOutEmail({
             to,
             kind: isSubscription(connection.provider) ? 'subscription' : 'key',
@@ -72,6 +73,7 @@ async function alertSignedOut(supabase: Client, workspaceId: number, conn: Engin
             workspaceName: workspace?.name ?? null,
             reconnectUrl: `${brandAppUrl(brand)}/?${WORKSPACE_PARAM}=${workspaceId}&${RECONNECT_PARAM}=${encodeURIComponent(connection.id)}`,
             boardUrl,
+            headUrl: await headFor?.(locale),
             unsubscribeUrl,
             locale,
             brand,

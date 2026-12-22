@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Img, Link, Section } from "@react-email/components";
 import {
+  ALERT_HEAD_HEIGHT,
   heroUrl,
   newsletterArtUrl,
   sceneUrl,
@@ -21,9 +22,10 @@ import { theme } from "../theme";
 // the stripe or the scene when the sender managed to have it captured before sending; the arm is
 // still given so a message whose capture did not come back keeps its usual picture. `closeUp` is the
 // same for an alert: one coworker, or what stopped several, close enough to read without the words.
-// `video` opens on the thumbnail of a video, which a click plays.
+// `head` is an alert's other picture, when no close-up came back: the account or the app in question
+// linked to the brand (/og/alert-head). `video` opens on the thumbnail of a video, which a click plays.
 export type HeroProps =
-  | { variant: HeroVariant; board?: string; closeUp?: string }
+  | { variant: HeroVariant; board?: string; closeUp?: string; head?: string }
   | { scene: HeroScene; board?: string; closeUp?: string }
   | { newsletter: string }
   | { video: { url: string; thumbnail: string } };
@@ -34,6 +36,7 @@ const VIDEO_HEIGHT = Math.round((SCENE_WIDTH * 9) / 16);
 
 function heroSrc(props: HeroProps, origin?: string): string {
   if ("closeUp" in props && props.closeUp) return props.closeUp;
+  if ("head" in props && props.head) return props.head;
   if ("board" in props && props.board) return props.board;
   if ("variant" in props) return heroUrl(props.variant, origin);
   if ("scene" in props) return sceneUrl(props.scene, origin);
@@ -52,14 +55,15 @@ export function Hero(props: HeroProps & { origin?: string }) {
     );
   }
   const closeUp = "closeUp" in props && Boolean(props.closeUp);
-  const stripe = "variant" in props && !props.board && !closeUp;
+  const head = !closeUp && "head" in props && Boolean(props.head);
+  const stripe = "variant" in props && !props.board && !closeUp && !head;
 
   return (
     <Section style={wrap}>
       <Img
         src={heroSrc(props, props.origin)}
         width={stripe ? theme.width.card : SCENE_WIDTH}
-        height={stripe ? STRIPE_HEIGHT : closeUp ? CLOSE_UP_HEIGHT : SCENE_HEIGHT}
+        height={stripe ? STRIPE_HEIGHT : closeUp ? CLOSE_UP_HEIGHT : head ? ALERT_HEAD_HEIGHT : SCENE_HEIGHT}
         alt=""
         style={art}
       />

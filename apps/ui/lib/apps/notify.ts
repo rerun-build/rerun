@@ -8,6 +8,9 @@ import type { Database } from '@/app/api/database.types'
 import { brandAppUrl } from '@/lib/brand/urls'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { getResendClient, redirectDelivery } from '@/lib/email/client'
+import { APP_INFO } from '@/lib/apps/catalog'
+import type { AppSlug } from '@/lib/apps/types'
+import { alertHeadBannerByLocale, BANNER_WARM_INLINE_MS } from '@/lib/email/board-banner'
 import { emailSender } from '@/lib/email/sender'
 import { sendThrottled } from '@/lib/email/throttle'
 import { buildUnsubscribeUrl, listUnsubscribeHeaders } from '@/lib/email/unsubscribeToken'
@@ -25,6 +28,7 @@ type NotificationInsert = Database['public']['Tables']['notifications']['Insert'
 export const APP_NOTICE_EVENT = 'app_notice'
 
 export type AppNotice = {
+    app: AppSlug
     appName: string
     message: string
     copy: NoticeCopy
@@ -73,9 +77,12 @@ async function emailMembers(supabase: Client, workspaceId: number, notice: AppNo
     if (userIds.length === 0) return
     const { data: users } = await selectMany(supabase, 'users', ['id', 'email_notification_prefs'] as const, { id: userIds })
     const recipients = (users ?? []).filter(user => wantsCategoryEmail(user.email_notification_prefs, 'billing'))
+    if (recipients.length === 0) return
 
     const brand = await workspaceBrand(workspaceId)
     const appUrl = brandAppUrl(brand)
+    const head = { subject: { app: APP_INFO[notice.app].serviceSlug }, state: notice.copy.key === 'signedOut' ? 'signedOut' : 'notice' } as const
+    const headFor = alertHeadBannerByLocale(head, { brand, workspaceId }, BANNER_WARM_INLINE_MS)
 
     await Promise.allSettled(
         recipients.map(async user => {
@@ -85,7 +92,8 @@ async function emailMembers(supabase: Client, workspaceId: number, notice: AppNo
             const unsubscribeUrl = `${buildUnsubscribeUrl(user.id, appUrl)}&category=billing`
             const subject = emailTranslator(locale, brand.name)('subjects.appNotice', { appName: notice.appName })
             const message = noticeText({ message: notice.message, metadata: { notice: notice.copy } }, await translatorFor(locale, 'notifications.notices', brand.name))
-            const { html, text } = await renderEmail(React.createElement(AppNoticeEmail, { appName: notice.appName, message, appUrl, unsubscribeUrl, locale, brand }))
+            const headUrl = await headFor(locale)
+            const { html, text } = await renderEmail(React.createElement(AppNoticeEmail, { appName: notice.appName, message, headUrl, appUrl, unsubscribeUrl, locale, brand }))
             const delivery = redirectDelivery(recipient.email, subject)
             await sendThrottled(() => resend.emails.send({ ...emailSender(brand), to: delivery.to, subject: delivery.subject, html, text, headers: listUnsubscribeHeaders(unsubscribeUrl) }))
         }),

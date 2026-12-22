@@ -65,7 +65,7 @@ async function convert(supabase: Client, workspaceId: number, slug: AppSlug): Pr
     const newest = [...holding].sort((a, b) => b.created_at.localeCompare(a.created_at))[0]
     const pauseNewest = async (message: string, key: 'trialEndedPlanInactive' | 'trialEndedDeclined') => {
         if (newest) await updateConnection(supabase, newest.id, { status: 'paused', pause_reason: 'trial_payment_failed', paused_until: null })
-        await notifyWorkspace(supabase, workspaceId, { appName: app.name, message, email: true, copy: { key, values: { provider: app.providerLabel, account: newest?.label ?? 'none' } } })
+        await notifyWorkspace(supabase, workspaceId, { app: app.slug, appName: app.name, message, email: true, copy: { key, values: { provider: app.providerLabel, account: newest?.label ?? 'none' } } })
     }
     const account = newest?.label ?? 'the account'
 
@@ -99,6 +99,7 @@ export async function sweepSubscriberTrials(supabase: Client, now: Date): Promis
             if (step === 'remind' && row.status === 'active') {
                 const app = appDefinition(row.app_slug)
                 await notifyWorkspace(supabase, row.workspace_id, {
+                    app: app.slug,
                     appName: app.name,
                     message: `Your free ${app.providerLabel} slot ends on ${dateLabel(row.trial_ends_at as string)}. It then becomes a paid slot on your plan. Disconnect the account from Settings → Apps before then if you do not want to keep it.`,
                     copy: { key: 'trialEndsSoon', values: { provider: app.providerLabel, endsAt: row.trial_ends_at as string } },

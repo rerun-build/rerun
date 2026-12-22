@@ -140,7 +140,7 @@ export type {
 export { theme, text, TONES } from "../theme";
 export type { Tone, ToneName } from "../theme";
 
-export { ASSET_ORIGIN, LOGO_URL, SCENE_HEIGHT, SCENE_WIDTH } from "../assets";
+export { ALERT_HEAD_HEIGHT, ART_VERSION, ASSET_ORIGIN, LOGO_URL, SCENE_HEIGHT, SCENE_WIDTH } from "../assets";
 export type { HeroVariant } from "../assets";
 
 export { NOTE_ICONS } from "../assets";

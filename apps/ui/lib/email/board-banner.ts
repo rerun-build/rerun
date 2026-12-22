@@ -2,11 +2,13 @@
 // Trigger.dev task.
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { FOREMAN_AGENT_ID, isWhiteLabel, RERUN_BRAND, type Brand, type CoworkerLook } from '@rerun/contracts'
-import { localeDirection, type Locale } from '@rerun/i18n'
+import { DEFAULT_LOCALE, localeDirection, type Locale, type TextDirection } from '@rerun/i18n'
 import { SCENE_HEIGHT, SCENE_WIDTH } from '@rerun/emails'
 import type { Database } from '@/app/api/database.types'
 import { brandAppUrl } from '@/lib/brand/urls'
 import { emailPictureUrl } from '@/lib/email/coworker-picture'
+import type { AlertHead } from '@/lib/og/alert-head'
+import { alertHeadUrl } from '@/lib/og/alert-head-image'
 import type { AlertBoard } from '@/lib/og/alert-board'
 import { alertBoardUrl, boardImageUrl } from '@/lib/og/board-image'
 import { bareCoworkerPortraitUrl, whiteLabelPortraitUrl } from '@/lib/og/coworker-portrait'
@@ -49,6 +51,40 @@ export async function alertBanner(board: AlertBoard | null | Promise<AlertBoard 
         console.error('[email] alert banner failed', error)
         return undefined
     }
+}
+
+/**
+ * The account or the app an alert is about, linked to the brand: what the email opens on when no close-up came
+ * back, or undefined when it could not be captured in time. A white label workspace gets its organization's icon
+ * instead of Rerun's, and its own address. Never throws.
+ */
+export async function alertHeadBanner(head: AlertHead, { brand, workspaceId, locale }: { brand: Brand; workspaceId: number; locale: Locale }, timeoutMs: number): Promise<string | undefined> {
+    try {
+        const url = alertHeadUrl(head, { dir: localeDirection(locale), workspaceId: isWhiteLabel(brand) ? workspaceId : undefined }, brandAppUrl(brand))
+        return (await warmImage(url, timeoutMs)) ? url : undefined
+    } catch (error) {
+        console.error('[email] alert head failed', error)
+        return undefined
+    }
+}
+
+/**
+ * The head of one alert for each of its recipients: one capture per reading direction, shared by all of them.
+ * The left-to-right one, which nearly everyone reads, starts at once, before the first email is opened.
+ */
+export function alertHeadBannerByLocale(head: AlertHead, { brand, workspaceId }: { brand: Brand; workspaceId: number }, timeoutMs: number): (locale: Locale) => Promise<string | undefined> {
+    const byDirection = new Map<TextDirection, Promise<string | undefined>>()
+    const headFor = (locale: Locale) => {
+        const direction = localeDirection(locale)
+        let banner = byDirection.get(direction)
+        if (!banner) {
+            banner = alertHeadBanner(head, { brand, workspaceId, locale }, timeoutMs)
+            byDirection.set(direction, banner)
+        }
+        return banner
+    }
+    void headFor(DEFAULT_LOCALE)
+    return headFor
 }
 
 /**
