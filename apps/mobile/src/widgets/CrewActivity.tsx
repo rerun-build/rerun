@@ -38,8 +38,13 @@ const CrewActivity = (props: CrewWidgetProps, environment: LiveActivityEnvironme
 
     // No face drawn yet: nothing, rather than an empty slot.
     const face = (uri: string | undefined, size: number) => (uri ? <Image uiImage={uri} modifiers={[resizable(), frame({ width: size, height: size })]} /> : null)
-    const timer = (since: string | null | undefined, size: number, weight: 'medium' | 'semibold', color: string, width: number) =>
-        since ? <Text date={new Date(since)} dateStyle="timer" modifiers={[font({ size, weight }), monospacedDigit(), multilineTextAlignment('center'), foregroundStyle(color), frame({ maxWidth: width })]} /> : null
+    // Stale once the app has sent no news for a while (it sets the date): whoever was at work may have
+    // finished since, so the clock stops rather than count on, until the app reads the crew again.
+    const timer = (since: string | null | undefined, size: number, weight: 'medium' | 'semibold', color: string, width: number) => {
+        if (!since) return null
+        if (environment.isStale) return <Image systemName="ellipsis" modifiers={[font({ size, weight }), foregroundStyle(GREY), frame({ maxWidth: width })]} />
+        return <Text date={new Date(since)} dateStyle="timer" modifiers={[font({ size, weight }), monospacedDigit(), multilineTextAlignment('center'), foregroundStyle(color), frame({ maxWidth: width })]} />
+    }
 
     const cornerBadge = (member: CrewWidgetMember) => {
         if (member.state !== 'done' && member.state !== 'error') return null

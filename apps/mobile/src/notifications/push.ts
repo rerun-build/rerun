@@ -113,6 +113,22 @@ export function pushSyncSnapshot(): PushSync {
     return pushSync
 }
 
+// The hub's answer to the sync on its way, or what is known once `timeoutMs` has passed without one.
+export function settledPushSync(timeoutMs: number): Promise<PushSync> {
+    if (!pushSync.loading) return Promise.resolve(pushSync)
+    return new Promise(resolve => {
+        const settle = () => {
+            clearTimeout(timer)
+            unsubscribe()
+            resolve(pushSync)
+        }
+        const timer = setTimeout(settle, timeoutMs)
+        const unsubscribe = subscribePushSync(() => {
+            if (!pushSync.loading) settle()
+        })
+    })
+}
+
 async function syncDevice(caller: Caller, push: boolean | undefined): Promise<Pick<PushSync, 'on' | 'tokenless'>> {
     if (!pushAvailable) return { on: null, tokenless: false }
     await registerPushCategories()

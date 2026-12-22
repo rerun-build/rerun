@@ -7,7 +7,7 @@ import { Platform } from 'react-native'
 import appJson from '../../app.json'
 import { brand } from '@/theme/tokens'
 
-import { askForPushOnce, pushAvailable, pushSyncSnapshot, registerDevice, setConversationOnScreen, turnOffPush, turnOnPush, unregisterDevice } from './push'
+import { askForPushOnce, pushAvailable, pushSyncSnapshot, registerDevice, setConversationOnScreen, settledPushSync, turnOffPush, turnOnPush, unregisterDevice } from './push'
 import { OpenPushTarget, usePushTarget, useShortcutTarget } from './PushRouting'
 import { holdShortcut } from './shortcut-link'
 
@@ -188,6 +188,32 @@ describe('push registration', () => {
         })
         await expect(registerDevice({ ...caller, workspaceId: 8 })).rejects.toThrow('offline')
         expect(pushSyncSnapshot()).toMatchObject({ workspaceId: 8, on: null, loading: false, failed: true })
+    })
+
+    // Review of RER-1609: the Live Activity starts once the hub has said whether this phone rings.
+    // The hub is always answered before any expectation: a call left waiting would hold the queue of every later test.
+    it('hands the answer of the sync on its way, or what it knows once the wait runs out', async () => {
+        let answer: (value: unknown) => void = () => {}
+        const hubWaits = () => new Promise(resolve => (answer = resolve))
+        const settledWithin = (ms: number) => (async () => settledPushSync(ms))().catch((error: unknown) => error)
+
+        mockApi.mockImplementationOnce(hubWaits)
+        const sync = registerDevice({ ...caller, workspaceId: 9 })
+        await settle()
+        const whileLoading = pushSyncSnapshot()
+        const settled = settledWithin(5_000)
+        answer({ on: false })
+        await sync
+        expect(whileLoading).toMatchObject({ workspaceId: 9, on: null, loading: true })
+        expect(await settled).toMatchObject({ workspaceId: 9, on: false, loading: false })
+
+        mockApi.mockImplementationOnce(hubWaits)
+        const slow = registerDevice({ ...caller, workspaceId: 10 })
+        await settle()
+        const timedOut = await settledWithin(10)
+        answer({ on: true })
+        await slow
+        expect(timedOut).toMatchObject({ workspaceId: 10, on: null, loading: true })
     })
 
     it('turns push on for the workspace of the first message once it is allowed', async () => {
