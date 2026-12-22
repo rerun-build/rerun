@@ -40,6 +40,7 @@ export default async function AuthPage({ searchParams }: { searchParams: Promise
         <OnboardingPage
             stepKey="signin"
             panel={agency ? <LazyAgencyShowcase offer={agency} /> : <LazyShowcase />}
+            brandPanel={invitedOnly}
             footer={
                 <p className="max-w-sm pt-10 text-center text-xs text-muted-foreground text-balance">
                     <AuthTerms />

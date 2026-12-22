@@ -47,7 +47,7 @@ export function AuthShell({
             <div className="relative z-10 flex min-h-0 flex-1 flex-col justify-center overflow-y-auto px-6 py-6 sm:py-10">
                 <div className="mx-auto w-full max-w-sm space-y-6">
                     <div className="flex flex-col items-center space-y-4 text-center">
-                        <BrandLogo size="md" />
+                        <BrandLogo size="md" wordmark />
                         <div className="space-y-2">
                             <Title className="text-3xl font-medium tracking-tight text-balance sm:text-4xl">{title}</Title>
                             <p className="text-base text-muted-foreground text-balance">{subtitle}</p>
