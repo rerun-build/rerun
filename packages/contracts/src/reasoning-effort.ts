@@ -35,7 +35,7 @@ const LOW_TO_ULTRA: readonly ReasoningEffort[] = REASONING_EFFORTS
 const CLAUDE_4_6: readonly ReasoningEffort[] = ['low', 'medium', 'high', 'max']
 const NONE: readonly ReasoningEffort[] = []
 
-// Read off the model catalog the Claude CLI ships (claude-agent-sdk 0.3.322): every Claude from 4.7
+// Read off the model catalog the Claude CLI ships (claude-agent-sdk 0.3.355): every Claude from 4.7
 // on takes `xhigh` and `max`, the 4.6 pair takes `max` but not `xhigh`, Haiku 4.5 answers 400 to any
 // effort. An older or unknown id keeps the three levels every effort-capable Claude takes.
 function claudeEfforts(model: string): readonly ReasoningEffort[] {
