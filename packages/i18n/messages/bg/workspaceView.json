@@ -13,7 +13,7 @@
         "newBox": "Нов Box",
         "emptyBox": "Няма колеги",
         "boxMore": "Действия за {name}",
-        "boxWaiting": "{count, plural, one {# колега ви чака} other {# колеги ви чакат}}"
+        "boxWaiting": "{count, plural, one {# колега те чака} other {# колеги те чакат}}"
     },
     "tile": {
         "more": "Още за {name}",
@@ -25,29 +25,29 @@
     },
     "chat": {
         "allConversations": "Всички разговори",
-        "pick": "Изберете колега отляво.",
+        "pick": "Избери колега отляво.",
         "card": "Карта на колега"
     },
     "line": {
         "paused": "На пауза",
-        "waiting": "Чака ви",
+        "waiting": "Чака те",
         "error": "Нещо се обърка",
         "working": "Работи",
         "workingOn": "Работи · {detail}",
         "asleep": "Спи",
         "asleepAbout": "Спи · {about}",
-        "you": "Вие: {message}"
+        "you": "Ти: {message}"
     },
     "state": {
-        "waiting": "Ваш ред",
+        "waiting": "Твой ред",
         "doneCount": "Готово <number>{count}</number>",
         "error": "Грешка"
     },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",
-        "line": "Питайте каквото и да е",
+        "line": "Питай каквото и да е",
         "card": "{named, select, yes {Картата на {name}} other {Карта на Chief of Staff}}",
-        "rename": "Дайте име на Chief of Staff"
+        "rename": "Дай име на Chief of Staff"
     },
     "details": {
         "label": "Карта на {name}"
@@ -65,16 +65,16 @@
         "waiting": "Чака някой да напише първи",
         "off": "Изключено",
         "unavailable": "Изключено на този сървър",
-        "switchedOff": "Първо включете проверките",
+        "switchedOff": "Първо включи проверките",
         "recent": "Скорошни",
         "runNow": "Проверка сега",
-        "started": "Проверява. Пише ви само ако има какво да каже.",
+        "started": "Проверява. Пише ти само ако има какво да каже.",
         "empty": "Още няма проверка",
         "clear": "Изчистване",
         "clearTitle": "Да се изчистят ли скорошните проверки?",
-        "clearDescription": "Те излизат от този списък, а следващите проверки вече не знаят какво са ви казали тези. Разговорите им в „Общ“ остават.",
+        "clearDescription": "Те излизат от този списък, а следващите проверки вече не знаят какво са ти казали тези. Разговорите им в „Общ“ остават.",
         "nothingToClear": "Нищо за изчистване",
-        "clearUnsupported": "Обновете машината, за да изчистите проверките",
+        "clearUnsupported": "Обнови машината, за да изчистиш проверките",
         "cleared": "Проверките са изчистени",
         "reasons": {
             "pulse": "Дневен поглед, няма какво да каже",
@@ -94,7 +94,7 @@
             "error": "Грешка",
             "mention": "Споменаване",
             "done": "Приключено",
-            "waiting": "Чака вас"
+            "waiting": "Чака те"
         },
         "action": {
             "approve": "Одобряване",
@@ -106,7 +106,7 @@
         "last": "Последно · {detail}",
         "asleep": "Спи",
         "paused": "На пауза",
-        "nothing": "Нищо не ви чака",
+        "nothing": "Нищо не те чака",
         "replyTo": "Отговор на {name}…",
         "send": "Изпращане"
     }

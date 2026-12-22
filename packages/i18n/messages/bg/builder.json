@@ -6,7 +6,7 @@
         "duplicate": "Дублиране",
         "saveAsTemplate": "Запазване като шаблон",
         "moveToBox": "Преместване в Box",
-        "noOtherBox": "Няма друг Box, който управлявате",
+        "noOtherBox": "Няма друг Box, който управляваш",
         "delete": "Изтриване",
         "manageAccess": "Управление на достъпа",
         "boxAccessAdminOnly": "Само администратор може да променя кой има достъп до Box",
@@ -14,8 +14,8 @@
         "thisCoworker": "този колега"
     },
     "toolbar": {
-        "placementPrompt": "Поставете {name} в Box",
-        "placementPromptDefault": "Поставете колегата си в Box",
+        "placementPrompt": "Постави {name} в Box",
+        "placementPromptDefault": "Постави колегата си в Box",
         "placementProgress": "Колега {current} от {total}",
         "newCoworker": "Нов колега",
         "template": "Шаблон",
@@ -25,12 +25,12 @@
     },
     "isoBoard": {
         "boxCta": "Шаблони за {name}",
-        "boxCtaFallback": "Разгледайте шаблони",
-        "recruitFirst": "Щракнете, за да наемете първия си колега",
-        "createBox": "Щракнете, за да създадете Box",
+        "boxCtaFallback": "Разгледай шаблони",
+        "recruitFirst": "Щракни, за да наемеш първия си колега",
+        "createBox": "Щракни, за да създадеш Box",
         "settingUpTemplate": "{title} се настройва…",
-        "settingUpCoworker": "Колегата ви се настройва…",
-        "installTemplate": "Щракнете, за да инсталирате {title}",
+        "settingUpCoworker": "Колегата ти се настройва…",
+        "installTemplate": "Щракни, за да инсталираш {title}",
         "addBoxOnSide": "Добавяне на Box от тази страна",
         "numberedBox": "{number} · {name}",
         "keys": {
@@ -43,43 +43,43 @@
         "statusDone": "{name} с един поглед",
         "found": "{count} намерени",
         "sources": {
-            "website": "Вашият уебсайт",
-            "domain": "Вашият домейн",
+            "website": "Твоят уебсайт",
+            "domain": "Твоят домейн",
             "registry": "Публичен регистър",
             "web": "Мрежата"
         },
         "teasers": {
             "profile": "Четем {domain}…",
             "stack": "Надникваме под капака на {domain}…",
-            "dns": "Проверяваме как работите с имейл…",
-            "registry": "Търсим ви в публичния регистър…",
+            "dns": "Проверяваме как работиш с имейл…",
+            "registry": "Търсим те в публичния регистър…",
             "site": "Четем всяка страница на {domain}…",
             "search": "Търсим {name} в мрежата…",
-            "linkedinPerson": "Търсим ви в LinkedIn…",
+            "linkedinPerson": "Търсим те в LinkedIn…",
             "linkedinCompany": "Намираме {name} в LinkedIn…",
-            "googleBusiness": "Четем отзивите ви в Google…",
+            "googleBusiness": "Четем отзивите ти в Google…",
             "catalog": "Разглеждаме магазина на {domain}…",
             "synthesis": "Сглобяваме всичко…"
         },
         "cards": {
             "identity": {
-                "title": "Намерихме ви"
+                "title": "Намерихме те"
             },
             "audience": {
-                "title": "На кого продавате"
+                "title": "На кого продаваш"
             },
             "tools": {
                 "title": "Забелязани инструменти"
             },
             "mail": {
-                "title": "Пощата ви",
+                "title": "Пощата ти",
                 "runsOn": "Имейлът работи с <b>{provider}</b>"
             },
             "social": {
-                "title": "Къде сте представени"
+                "title": "Къде присъстваш"
             },
             "brand": {
-                "title": "Вашата марка"
+                "title": "Твоята марка"
             },
             "registry": {
                 "title": "На хартия",
@@ -87,10 +87,10 @@
                 "people": "<b>{headcount}</b> души"
             },
             "person": {
-                "title": "Това вие ли сте, {firstName}?"
+                "title": "Това ти ли си, {firstName}?"
             },
             "linkedin": {
-                "title": "Вашата страница в LinkedIn",
+                "title": "Твоята страница в LinkedIn",
                 "followers": "последователи",
                 "team": "в екипа"
             },
@@ -99,10 +99,10 @@
                 "count": "<n>{count}</n> отзива в Google"
             },
             "products": {
-                "title": "Какво продавате"
+                "title": "Какво продаваш"
             },
             "competitors": {
-                "title": "С кого се конкурирате"
+                "title": "С кого се конкурираш"
             },
             "customers": {
                 "title": "Кой вече купува"
@@ -118,13 +118,13 @@
     },
     "boardToasts": {
         "createdInactive": "„{name}“ е създадена, но е неактивна",
-        "createdInactiveHint": "Планът ви няма свободно място за колега. Активирайте я от панела на колегата.",
+        "createdInactiveHint": "Планът ти няма свободно място за колега. Активирай я от панела на колегата.",
         "addFailed": "Колегата не можа да бъде добавена",
         "lookFailed": "Външният вид на колегата не можа да се промени",
         "duplicateFailed": "Колегата не можа да бъде дублирана",
         "importFailed": "Шаблонът не можа да бъде импортиран",
         "importInterrupted": "Импортът е прекъснат",
-        "importInterruptedHint": "Проверете машината си, преди да импортирате отново.",
+        "importInterruptedHint": "Провери машината си, преди да импортираш отново.",
         "moveAgentFailed": "Колегата не можа да бъде преместена",
         "moveBoxFailed": "Box не можа да бъде преместен",
         "renameAgentFailed": "Колегата не можа да бъде преименувана",
@@ -132,12 +132,12 @@
         "resizeBoxFailed": "Размерът на Box не можа да се промени",
         "markReadFailed": "Не можа да се отбележи като прочетено",
         "deleteBoxFailed": "Box не можа да бъде изтрит",
-        "checkConnection": "Проверете връзката си и опитайте отново.",
+        "checkConnection": "Провери връзката си и опитай отново.",
         "shareLinkGone": "Тази връзка за споделяне вече не е налична",
         "prepareBoxFailed": "Box не можа да бъде подготвен",
         "startCoworkerFailed": "Колегата не можа да бъде стартирана",
-        "placeOutsideBox": "Докоснете свободно място в Box",
-        "placeOnTakenSpot": "Мястото е заето. Докоснете свободно.",
-        "placeInBox": "Докоснете свободно място в {box}"
+        "placeOutsideBox": "Докосни свободно място в Box",
+        "placeOnTakenSpot": "Мястото е заето. Докосни свободно.",
+        "placeInBox": "Докосни свободно място в {box}"
     }
 }

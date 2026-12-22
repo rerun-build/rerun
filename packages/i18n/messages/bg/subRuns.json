@@ -22,7 +22,7 @@
         "delegating": "Делегиране · {count, plural, =0 {# задача} one {# задача} other {# задачи}}",
         "doneOfTotal": "{done}/{total} готови",
         "coworkersBuilt": "{count, plural, =0 {# създаден колега} one {# създаден колега} other {# създадени колеги}}",
-        "openFromBoard": "Отворете един от таблото",
+        "openFromBoard": "Отвори един от таблото",
         "tasksDone": "{count, plural, =0 {# изпълнена задача} one {# изпълнена задача} other {# изпълнени задачи}}",
         "doneAndFailed": "{done} готови · {failed} неуспешни",
         "doneAndStopped": "{done} готови · {stopped} спрени"
