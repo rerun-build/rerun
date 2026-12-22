@@ -40,7 +40,7 @@ beforeEach(() => {
     vi.mocked(stripe.subscriptions.retrieve).mockImplementation(async id => (id === 'sub_trial' ? { id: 'sub_trial', status: 'trialing' } : SUBSCRIPTION) as never)
     vi.mocked(stripe.subscriptions.update).mockImplementation(async (_id, params) => ({ ...SUBSCRIPTION, metadata: { ...SUBSCRIPTION.metadata, ...(params as { metadata?: object }).metadata } }) as never)
     vi.mocked(stripe.invoices.retrieve).mockResolvedValue({ id: 'in_offer', amount_paid: 900 } as never)
-    vi.mocked(stripe.prices.retrieve).mockResolvedValue({ id: 'price_base', product: 'prod_rerun', unit_amount: 2900 } as never)
+    vi.mocked(stripe.prices.retrieve).mockResolvedValue({ id: 'price_base', product: { id: 'prod_rerun', tax_code: 'txcd_10103001' }, unit_amount: 2900 } as never)
     vi.mocked(stripe.checkout.sessions.create).mockResolvedValue({ url: 'https://checkout.stripe.test/cs_1' } as never)
     vi.mocked(stripe.coupons.retrieve).mockResolvedValue({ id: COUPON } as never)
     vi.mocked(sendPartnerOfferEmail).mockResolvedValue({ ok: true, id: 'em_1' })
@@ -56,7 +56,7 @@ describe('createPartnerOfferCheckoutUrl', () => {
             currency: 'usd',
             line_items: [
                 { price: 'price_base', quantity: 1 },
-                { price_data: { currency: 'usd', unit_amount: 900, tax_behavior: 'exclusive' }, quantity: 1 },
+                { price_data: { currency: 'usd', unit_amount: 900, tax_behavior: 'exclusive', product_data: { tax_code: 'txcd_10103001' } }, quantity: 1 },
             ],
             discounts: [{ coupon: COUPON }],
             payment_method_types: ['card'],
@@ -68,6 +68,16 @@ describe('createPartnerOfferCheckoutUrl', () => {
         expect(params.subscription_data).not.toHaveProperty('trial_period_days')
         expect(params).not.toHaveProperty('allow_promotion_codes')
         expect(stripe.coupons.create).not.toHaveBeenCalled()
+    })
+
+    // RER-1482: without a code the line took the account's default one, and Luxembourg's VAT with it.
+    it("taxes the offer's one-time line under the plan's own tax code, read off the base product", async () => {
+        await createPartnerOfferCheckoutUrl('joinsecret', 'https://rerun.test/offer/joinsecret')
+
+        expect(stripe.prices.retrieve).toHaveBeenCalledTimes(1)
+        expect(stripe.prices.retrieve).toHaveBeenCalledWith('price_base', { expand: ['product'] })
+        const offerLine = vi.mocked(stripe.checkout.sessions.create).mock.calls[0][0]!.line_items![1]
+        expect(offerLine.price_data?.product_data).toEqual({ name: 'JoinSecret offer: your first 3 months', tax_code: 'txcd_10103001' })
     })
 
     it('creates the coupon on the first sale: one monthly base price off each offer month, so a yearly switch still pays its year', async () => {
