@@ -36,7 +36,7 @@ vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle: async () => ({ data: { status } }) }))
 vi.mock('@/app/api/_auth/workspace-members', () => ({ selectWorkspaceMembers: async () => ({ data: null, error: { message: 'timeout' } }) }))
 
-const { cardNoLongerWaits, replyAs, replyToConversation } = await import('./reply.service')
+const { cardNoLongerWaits, readConversationDecision, replyAs, replyToConversation } = await import('./reply.service')
 const { claimWaitingSession, getExistingSession, recordMessageSent, resolveAgentTarget, updateSessionStatus } = await import('@/app/api/_services/chat.service')
 const { readSessionLastTurns } = await import('@/app/api/_services/conversation.service')
 
@@ -193,5 +193,46 @@ describe('cardNoLongerWaits', () => {
         vi.mocked(readSessionLastTurns).mockClear()
         await cardNoLongerWaits('conv-1', 'call-1', member)
         expect(readSessionLastTurns).toHaveBeenCalledWith('conv-1', 2, member)
+    })
+})
+
+describe('readConversationDecision', () => {
+    const questionCard = (questions: unknown[]) => [{ role: 'assistant', parts: [{ type: 'tool-ask_user', toolCallId: 'call-q', input: { questions } }] }]
+
+    beforeEach(() => {
+        status = 'awaiting_approval'
+        transcript = approvalCard('call-1')
+    })
+
+    it('offers Approve / Decline on a single approval', async () => {
+        await expect(readConversationDecision(ctx, 'conv-1')).resolves.toEqual({ toolCallId: 'call-1', form: 'decide', choices: [] })
+    })
+
+    it('offers the options of a single question that takes one of them', async () => {
+        status = 'awaiting_question'
+        transcript = questionCard([{ question: 'Which plan?', options: [{ label: 'Pro' }, { label: 'Team' }] }])
+        await expect(readConversationDecision(ctx, 'conv-1')).resolves.toEqual({ toolCallId: 'call-q', form: 'choose', choices: ['Pro', 'Team'] })
+    })
+
+    it('leaves to the conversation what is answered in words, in several picks or across several questions', async () => {
+        status = 'awaiting_question'
+        transcript = questionCard([{ question: 'Anything to add?' }])
+        await expect(readConversationDecision(ctx, 'conv-1')).resolves.toBeNull()
+        transcript = questionCard([{ question: 'Which days?', options: [{ label: 'Mon' }, { label: 'Tue' }], multiple: true }])
+        await expect(readConversationDecision(ctx, 'conv-1')).resolves.toBeNull()
+        transcript = questionCard([
+            { question: 'Which plan?', options: [{ label: 'Pro' }] },
+            { question: 'Which seat?', options: [{ label: 'Ana' }] },
+        ])
+        await expect(readConversationDecision(ctx, 'conv-1')).resolves.toBeNull()
+    })
+
+    it('offers nothing once the conversation no longer waits on a person', async () => {
+        status = 'working'
+        await expect(readConversationDecision(ctx, 'conv-1')).resolves.toBeNull()
+    })
+
+    it('reads as missing a conversation of someone else', async () => {
+        await expect(readConversationDecision(ctx, 'elsewhere')).rejects.toBeInstanceOf(AuthorizationError)
     })
 })

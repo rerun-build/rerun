@@ -87,29 +87,12 @@
     "inbox": {
         "notifications": "Notificări",
         "bellLabel": "Notificări, {count}",
+        "title": "Vă așteaptă",
         "close": "Închideți",
         "settings": "Setări de notificare",
-        "markLabel": "Marcați notificările drept citite",
-        "markRead": "{count, plural, one {Marcați # notificare drept citită} few {Marcați # notificări drept citite} other {Marcați # de notificări drept citite}}",
-        "nothingToMark": "Nicio notificare de marcat",
-        "clearAll": "{count, plural, one {Ștergeți tot, inclusiv # cerere} few {Ștergeți tot, inclusiv # cereri} other {Ștergeți tot, inclusiv # de cereri}}",
-        "clearAllTitle": "Ștergeți toate notificările?",
-        "clearAllMessage": "{count, plural, one {# cerere în așteptare iese din inbox fără răspuns, iar coworkerul continuă să o aștepte.} few {# cereri în așteptare ies din inbox fără răspuns, iar coworkerii continuă să le aștepte.} other {# de cereri în așteptare ies din inbox fără răspuns, iar coworkerii continuă să le aștepte.}}",
-        "clearAllConfirm": "Ștergeți tot",
-        "cancel": "Anulați",
-        "running": "{count, plural, one {# sarcină în curs} few {# sarcini în curs} other {# de sarcini în curs}}",
         "loadFailed": "Nu am putut încărca notificările.",
         "retry": "Reîncercați",
-        "emptyTitle": "Nimic de rezolvat",
-        "emptyDescription": "Când un coworker are nevoie de dumneavoastră sau termină o sarcină, apare aici.",
-        "undo": "Anulați",
-        "ok": "OK",
-        "sections": {
-            "needsYou": "Vă așteaptă",
-            "headsUps": "Informări",
-            "errors": "Erori",
-            "done": "Finalizate"
-        },
+        "settled": "Totul e rezolvat",
         "sentences": {
             "awaiting_question": "{agent} v-a pus o întrebare",
             "awaiting_approval": "{agent} vă cere aprobarea",
@@ -122,19 +105,19 @@
         "row": {
             "detail": "{agent} · {title}",
             "label": "{headline}, {detail}",
-            "read": "Citit",
-            "markRead": "Marcați drept citit",
-            "opensConversation": "Deschide conversația",
-            "unfollow": "Nu mai urmăriți sarcinile programate",
-            "unfollowed": "Nu mai urmăriți sarcinile programate ale lui {name}.",
-            "mute": "Silențios pentru {name}",
-            "muted": "{name} este pe silențios.",
-            "settings": "Setări de notificare",
-            "cancel": "Anulați"
+            "opensConversation": "Deschide conversația"
         },
         "mention": {
             "title": "{name} v-a menționat",
             "detail": "În {agent}: {message}"
+        },
+        "decision": {
+            "approve": "Aprobă",
+            "decline": "Refuză",
+            "approved": "Aprobat",
+            "declined": "Refuzat",
+            "sent": "Trimis: „{answer}”",
+            "failed": "Răspunsul nu a fost trimis. Încercați din nou."
         }
     },
     "widgets": {

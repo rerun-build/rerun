@@ -87,29 +87,12 @@
     "inbox": {
         "notifications": "Notifications",
         "bellLabel": "Notifications, {count}",
+        "title": "Needs you",
         "close": "Close",
         "settings": "Notification settings",
-        "markLabel": "Mark notifications as read",
-        "markRead": "{count, plural, one {Mark # notification as read} other {Mark # notifications as read}}",
-        "nothingToMark": "No notification to mark",
-        "clearAll": "{count, plural, one {Clear all, including # request} other {Clear all, including # requests}}",
-        "clearAllTitle": "Clear all notifications?",
-        "clearAllMessage": "{count, plural, one {# waiting request leaves the inbox without an answer, and your coworker keeps waiting on it.} other {# waiting requests leave the inbox without an answer, and your coworkers keep waiting on them.}}",
-        "clearAllConfirm": "Clear all",
-        "cancel": "Cancel",
-        "running": "{count, plural, one {# task running} other {# tasks running}}",
         "loadFailed": "We could not load your notifications.",
         "retry": "Retry",
-        "emptyTitle": "Nothing to handle",
-        "emptyDescription": "When a coworker needs you or finishes a task, it lands here.",
-        "undo": "Undo",
-        "ok": "OK",
-        "sections": {
-            "needsYou": "Needs you",
-            "headsUps": "Heads-ups",
-            "errors": "Errors",
-            "done": "Done"
-        },
+        "settled": "All settled",
         "sentences": {
             "awaiting_question": "{agent} asked you a question",
             "awaiting_approval": "{agent} needs your approval",
@@ -122,19 +105,19 @@
         "row": {
             "detail": "{agent} · {title}",
             "label": "{headline}, {detail}",
-            "read": "Read",
-            "markRead": "Mark as read",
-            "opensConversation": "Opens the conversation",
-            "unfollow": "Stop following its scheduled tasks",
-            "unfollowed": "You no longer follow {name}'s scheduled tasks.",
-            "mute": "Mute {name}",
-            "muted": "{name} is muted.",
-            "settings": "Notification settings",
-            "cancel": "Cancel"
+            "opensConversation": "Opens the conversation"
         },
         "mention": {
             "title": "{name} mentioned you",
             "detail": "In {agent}: {message}"
+        },
+        "decision": {
+            "approve": "Approve",
+            "decline": "Decline",
+            "approved": "Approved",
+            "declined": "Declined",
+            "sent": "Sent: “{answer}”",
+            "failed": "Your answer did not go through. Try again."
         }
     },
     "widgets": {

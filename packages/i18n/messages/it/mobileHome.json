@@ -87,29 +87,12 @@
     "inbox": {
         "notifications": "Notifiche",
         "bellLabel": "Notifiche, {count}",
+        "title": "Tocca a te",
         "close": "Chiudi",
         "settings": "Impostazioni delle notifiche",
-        "markLabel": "Segna le notifiche come lette",
-        "markRead": "{count, plural, one {Segna # notifica come letta} other {Segna # notifiche come lette}}",
-        "nothingToMark": "Nessuna notifica da segnare",
-        "clearAll": "{count, plural, one {Cancella tutto, compresa # richiesta} other {Cancella tutto, comprese # richieste}}",
-        "clearAllTitle": "Cancellare tutte le notifiche?",
-        "clearAllMessage": "{count, plural, one {# richiesta in attesa lascia la posta in arrivo senza risposta e il tuo coworker continua ad aspettarla.} other {# richieste in attesa lasciano la posta in arrivo senza risposta e i tuoi coworker continuano ad aspettarle.}}",
-        "clearAllConfirm": "Cancella tutto",
-        "cancel": "Annulla",
-        "running": "{count, plural, one {# attività in corso} other {# attività in corso}}",
         "loadFailed": "Non siamo riusciti a caricare le tue notifiche.",
         "retry": "Riprova",
-        "emptyTitle": "Niente da gestire",
-        "emptyDescription": "Quando un coworker ha bisogno di te o finisce un'attività, la trovi qui.",
-        "undo": "Annulla",
-        "ok": "OK",
-        "sections": {
-            "needsYou": "Tocca a te",
-            "headsUps": "Avvisi",
-            "errors": "Errori",
-            "done": "Completate"
-        },
+        "settled": "Tutto sistemato",
         "sentences": {
             "awaiting_question": "{agent} ti ha fatto una domanda",
             "awaiting_approval": "{agent} chiede la tua approvazione",
@@ -122,19 +105,19 @@
         "row": {
             "detail": "{agent} · {title}",
             "label": "{headline}, {detail}",
-            "read": "Letta",
-            "markRead": "Segna come letta",
-            "opensConversation": "Apre la conversazione",
-            "unfollow": "Smetti di seguire le sue attività pianificate",
-            "unfollowed": "Non segui più le attività pianificate di {name}.",
-            "mute": "Silenzia {name}",
-            "muted": "{name} è silenziato.",
-            "settings": "Impostazioni delle notifiche",
-            "cancel": "Annulla"
+            "opensConversation": "Apre la conversazione"
         },
         "mention": {
             "title": "{name} ti ha menzionato",
             "detail": "In {agent}: {message}"
+        },
+        "decision": {
+            "approve": "Approva",
+            "decline": "Rifiuta",
+            "approved": "Approvato",
+            "declined": "Rifiutato",
+            "sent": "Inviato: «{answer}»",
+            "failed": "La tua risposta non è stata inviata. Riprova."
         }
     },
     "widgets": {

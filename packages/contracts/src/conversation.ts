@@ -341,6 +341,12 @@ export type ConversationReply = z.infer<typeof conversationReplySchema>
 export const conversationReplyResultSchema = z.object({ runId: z.string().nullable() })
 export type ConversationReplyResult = z.infer<typeof conversationReplyResultSchema>
 
+// The answer a « Needs you » row of the app settles its request with, sent back as a reply: Approve /
+// Decline for one approval, one of the options of a single question. Null when the request is answered
+// in its conversation (words, several questions, a credential, an app to connect).
+export const conversationDecisionSchema = z.object({ toolCallId: z.string(), form: z.enum(['decide', 'choose']), choices: z.array(z.string()) }).nullable()
+export type ConversationDecision = z.infer<typeof conversationDecisionSchema>
+
 export const markHandledSchema = z.union([z.object({ sessionIds: z.array(z.string()).min(1) }), z.object({ all: z.literal(true) })])
 
 export const inboxStatusSchema = z.enum(['awaiting_question', 'awaiting_approval', 'awaiting_connector', 'waiting_human', 'awaiting_ack', 'error', 'done'])

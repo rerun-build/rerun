@@ -1,4 +1,4 @@
-import { mobileApi, type Inbox, type InboxMention } from '@rerun/contracts'
+import { mobileApi, type ConversationDecision, type Inbox, type InboxMention } from '@rerun/contracts'
 
 import { hub, type Caller } from '@/api/client'
 
@@ -10,6 +10,10 @@ export async function fetchInboxMentions(caller: Caller): Promise<InboxMention[]
     return hub(mobileApi.listInboxMentions, caller)
 }
 
-export async function markInboxRead(caller: Caller, sessionIds: string[] | 'all'): Promise<void> {
-    await hub(mobileApi.markInboxRead, { ...caller, body: sessionIds === 'all' ? { all: true } : { sessionIds } })
+export async function markInboxRead(caller: Caller, sessionIds: string[]): Promise<void> {
+    await hub(mobileApi.markInboxRead, { ...caller, body: { sessionIds } })
+}
+
+export async function fetchConversationDecision(caller: Caller, sessionId: string): Promise<ConversationDecision> {
+    return hub(mobileApi.getConversationDecision, { ...caller, params: { id: sessionId } })
 }

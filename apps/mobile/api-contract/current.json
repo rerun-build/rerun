@@ -19099,6 +19099,67 @@
                 "x-mobile-api": "archiveConversation"
             }
         },
+        "/api/v1/conversations/{id}/decision": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "nullable": true,
+                                    "properties": {
+                                        "choices": {
+                                            "items": {
+                                                "type": "string"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "form": {
+                                            "enum": [
+                                                "decide",
+                                                "choose"
+                                            ],
+                                            "type": "string"
+                                        },
+                                        "toolCallId": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "toolCallId",
+                                        "form",
+                                        "choices"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "getConversationDecision"
+            }
+        },
         "/api/v1/conversations/{id}/feature-requests": {
             "post": {
                 "parameters": [

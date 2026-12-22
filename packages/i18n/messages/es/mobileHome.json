@@ -87,29 +87,12 @@
     "inbox": {
         "notifications": "Notificaciones",
         "bellLabel": "Notificaciones, {count}",
+        "title": "Te necesita",
         "close": "Cerrar",
         "settings": "Ajustes de notificaciones",
-        "markLabel": "Marcar las notificaciones como leídas",
-        "markRead": "{count, plural, one {Marcar # notificación como leída} other {Marcar # notificaciones como leídas}}",
-        "nothingToMark": "No hay notificaciones que marcar",
-        "clearAll": "{count, plural, one {Borrar todo, incluida # solicitud} other {Borrar todo, incluidas # solicitudes}}",
-        "clearAllTitle": "¿Borrar todas las notificaciones?",
-        "clearAllMessage": "{count, plural, one {# solicitud pendiente sale de la bandeja de entrada sin respuesta, y tu coworker sigue esperando.} other {# solicitudes pendientes salen de la bandeja de entrada sin respuesta, y tus coworkers siguen esperando.}}",
-        "clearAllConfirm": "Borrar todo",
-        "cancel": "Cancelar",
-        "running": "{count, plural, one {# tarea en curso} other {# tareas en curso}}",
         "loadFailed": "No pudimos cargar tus notificaciones.",
         "retry": "Reintentar",
-        "emptyTitle": "Nada pendiente",
-        "emptyDescription": "Cuando un coworker te necesite o termine una tarea, aparecerá aquí.",
-        "undo": "Deshacer",
-        "ok": "OK",
-        "sections": {
-            "needsYou": "Te necesitan",
-            "headsUps": "Avisos",
-            "errors": "Errores",
-            "done": "Terminadas"
-        },
+        "settled": "Todo resuelto",
         "sentences": {
             "awaiting_question": "{agent} te hizo una pregunta",
             "awaiting_approval": "{agent} necesita tu aprobación",
@@ -122,19 +105,19 @@
         "row": {
             "detail": "{agent} · {title}",
             "label": "{headline}, {detail}",
-            "read": "Leído",
-            "markRead": "Marcar como leído",
-            "opensConversation": "Abre la conversación",
-            "unfollow": "Dejar de seguir sus tareas programadas",
-            "unfollowed": "Ya no sigues las tareas programadas de {name}.",
-            "mute": "Silenciar a {name}",
-            "muted": "{name} está silenciado.",
-            "settings": "Ajustes de notificaciones",
-            "cancel": "Cancelar"
+            "opensConversation": "Abre la conversación"
         },
         "mention": {
             "title": "{name} te mencionó",
             "detail": "En {agent}: {message}"
+        },
+        "decision": {
+            "approve": "Aprobar",
+            "decline": "Rechazar",
+            "approved": "Aprobado",
+            "declined": "Rechazado",
+            "sent": "Enviado: «{answer}»",
+            "failed": "Tu respuesta no se envió. Vuelve a intentarlo."
         }
     },
     "widgets": {

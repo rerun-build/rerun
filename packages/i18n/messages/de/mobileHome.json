@@ -87,29 +87,12 @@
     "inbox": {
         "notifications": "Benachrichtigungen",
         "bellLabel": "Benachrichtigungen, {count}",
+        "title": "Braucht dich",
         "close": "Schließen",
         "settings": "Benachrichtigungseinstellungen",
-        "markLabel": "Benachrichtigungen als gelesen markieren",
-        "markRead": "{count, plural, one {# Benachrichtigung als gelesen markieren} other {# Benachrichtigungen als gelesen markieren}}",
-        "nothingToMark": "Keine Benachrichtigung zu markieren",
-        "clearAll": "{count, plural, one {Alle entfernen, auch # Anfrage} other {Alle entfernen, auch # Anfragen}}",
-        "clearAllTitle": "Alle Benachrichtigungen entfernen?",
-        "clearAllMessage": "{count, plural, one {# wartende Anfrage verlässt den Posteingang ohne Antwort, und dein Coworker wartet weiter darauf.} other {# wartende Anfragen verlassen den Posteingang ohne Antwort, und deine Coworker warten weiter darauf.}}",
-        "clearAllConfirm": "Alle entfernen",
-        "cancel": "Abbrechen",
-        "running": "{count, plural, one {# Aufgabe läuft} other {# Aufgaben laufen}}",
         "loadFailed": "Wir konnten deine Benachrichtigungen nicht laden.",
         "retry": "Erneut versuchen",
-        "emptyTitle": "Nichts zu erledigen",
-        "emptyDescription": "Wenn ein Coworker dich braucht oder eine Aufgabe abschließt, landet es hier.",
-        "undo": "Rückgängig",
-        "ok": "OK",
-        "sections": {
-            "needsYou": "Braucht dich",
-            "headsUps": "Hinweise",
-            "errors": "Fehler",
-            "done": "Erledigt"
-        },
+        "settled": "Alles erledigt",
         "sentences": {
             "awaiting_question": "{agent} hat dir eine Frage gestellt",
             "awaiting_approval": "{agent} braucht deine Freigabe",
@@ -122,19 +105,19 @@
         "row": {
             "detail": "{agent} · {title}",
             "label": "{headline}, {detail}",
-            "read": "Gelesen",
-            "markRead": "Als gelesen markieren",
-            "opensConversation": "Öffnet die Unterhaltung",
-            "unfollow": "Geplanten Aufgaben nicht mehr folgen",
-            "unfollowed": "Du folgst den geplanten Aufgaben von {name} nicht mehr.",
-            "mute": "{name} stummschalten",
-            "muted": "{name} ist stummgeschaltet.",
-            "settings": "Benachrichtigungseinstellungen",
-            "cancel": "Abbrechen"
+            "opensConversation": "Öffnet die Unterhaltung"
         },
         "mention": {
             "title": "{name} hat dich erwähnt",
             "detail": "In {agent}: {message}"
+        },
+        "decision": {
+            "approve": "Genehmigen",
+            "decline": "Ablehnen",
+            "approved": "Genehmigt",
+            "declined": "Abgelehnt",
+            "sent": "Gesendet: „{answer}“",
+            "failed": "Nicht gesendet. Bitte erneut versuchen."
         }
     },
     "widgets": {

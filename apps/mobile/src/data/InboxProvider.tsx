@@ -15,7 +15,6 @@ type InboxState = { state: 'loading' } | { state: 'error' } | { state: 'ready'; 
 
 type Inbox = InboxState & {
     markRead: (items: InboxRowItem[]) => void
-    clearAll: () => void
     reload: () => void
 }
 
@@ -100,7 +99,7 @@ export function InboxProvider({ children }: { children: ReactNode }) {
     )
 
     const write = useCallback(
-        (sessionIds: string[] | 'all', rowIds: string[]) => {
+        (sessionIds: string[], rowIds: string[]) => {
             if (!accessToken || !workspaceId) return
             const hide = (until: number) => setHidden(current => ({ ...current, ...Object.fromEntries(rowIds.map(id => [id, until])) }))
             hide(Number.POSITIVE_INFINITY)
@@ -122,7 +121,6 @@ export function InboxProvider({ children }: { children: ReactNode }) {
     }, [read, mentions, workspaceId, hidden])
 
     const markRead = useCallback((items: InboxRowItem[]) => write(items.flatMap(item => item.sessionIds), items.map(item => item.id)), [write])
-    const clearAll = useCallback(() => write('all', shown.state === 'ready' ? shown.items.map(item => item.id) : []), [write, shown])
 
     // The app icon shows the bell's count, never off the copy kept from the last visit, whatever screen
     // is up: the Home rests frozen under a conversation.
@@ -131,7 +129,7 @@ export function InboxProvider({ children }: { children: ReactNode }) {
         if (unread !== null) setBadge(unread).catch(() => {})
     }, [unread])
 
-    return <InboxContext value={{ ...shown, markRead, clearAll, reload }}>{children}</InboxContext>
+    return <InboxContext value={{ ...shown, markRead, reload }}>{children}</InboxContext>
 }
 
 export function useInbox(): Inbox {

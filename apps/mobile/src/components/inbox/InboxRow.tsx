@@ -1,40 +1,31 @@
-import type { CoworkerRule } from '@rerun/contracts'
 import { firstNameOf, FOREMAN_AGENT_ID } from '@rerun/contracts'
-import { useRef } from 'react'
 import { Pressable, View } from 'react-native'
-import ReanimatedSwipeable, { type SwipeableMethods } from 'react-native-gesture-handler/ReanimatedSwipeable'
 import { useTranslations } from 'use-intl'
 
 import { AVATAR } from '@/components/home/CoworkerRow'
 import { minutesSince } from '@/components/home/board'
 import { AuthorAvatar } from '@/components/chat/AuthorAvatar'
 import { moodOfInbox, type InboxRowItem } from '@/components/inbox/inbox'
+import { InboxRowDecision } from '@/components/inbox/InboxRowDecision'
 import { AppText } from '@/components/ui/AppText'
 import { CoworkerFace } from '@/components/ui/CoworkerFace'
-import { Icon } from '@/components/ui/Icon'
-import { showActionSheet } from '@/components/ui/system-dialogs'
-import * as Haptics from '@/lib/haptics'
 import { useTimeAgo } from '@/lib/time'
 import { useTheme } from '@/theme/theme'
-import { brand, spacing } from '@/theme/tokens'
-
-const ACTION_WIDTH = 96
+import { spacing } from '@/theme/tokens'
 
 type InboxRowProps = {
     item: InboxRowItem
     onOpen: (item: InboxRowItem) => void
-    onMarkRead: (item: InboxRowItem) => void
-    // The caller's rule for the row's coworker, null until read: only the settings link is offered then.
-    rule: CoworkerRule | null
-    onRule: (item: InboxRowItem, rule: CoworkerRule, done: string) => void
-    onSettings: (item: InboxRowItem) => void
+    /** While an answer is on its way or its receipt shows: the list keeps the row as it is. */
+    onHold: (item: InboxRowItem, held: boolean) => void
+    /** Once its answer's receipt was read: the list folds the row away. */
+    onSettled: (item: InboxRowItem) => void
 }
 
-// One row of the web's inbox. The web's hover button is a swipe here, and a long press for whoever
-// does not swipe; the long press also holds the web's ⋯, which turns off why the row reached you.
-export function InboxRow({ item, onOpen, onMarkRead, rule, onRule, onSettings }: InboxRowProps) {
+// One row of « Needs you », as on the web: who, when, what it says, and the buttons that settle it when
+// there is a decision to make. The whole row opens the conversation; its buttons answer without leaving the list.
+export function InboxRow({ item, onOpen, onHold, onSettled }: InboxRowProps) {
     const theme = useTheme()
-    const swipeable = useRef<SwipeableMethods>(null)
     const timeAgo = useTimeAgo()
     const t = useTranslations('mobileHome.inbox')
     const minutes = minutesSince(item.updatedAt)
@@ -43,46 +34,12 @@ export function InboxRow({ item, onOpen, onMarkRead, rule, onRule, onSettings }:
     const headline = mention ? t('mention.title', { name: firstNameOf(mention.authorName) }) : (item.message ?? item.title)
     const detail = mention ? t('mention.detail', { agent: item.agentName, message: mention.message }) : item.message ? t('row.detail', { agent: item.agentName, title: item.title }) : t(`sentences.${item.status as Exclude<InboxRowItem['status'], 'mentioned'>}`, { agent: item.agentName })
 
-    const markRead = () => {
-        Haptics.selectionAsync()
-        onMarkRead(item)
-    }
-
-    const askWhatToDo = () => {
-        const actions: { label: string; run: () => void }[] = [{ label: t('row.markRead'), run: markRead }]
-        if (rule?.follow) actions.push({ label: t('row.unfollow'), run: () => onRule(item, { ...rule, follow: false }, t('row.unfollowed', { name: item.agentName })) })
-        if (rule && rule.mode !== 'muted') actions.push({ label: t('row.mute', { name: item.agentName }), run: () => onRule(item, { ...rule, mode: 'muted' }, t('row.muted', { name: item.agentName })) })
-        actions.push({ label: t('row.settings'), run: () => onSettings(item) })
-        showActionSheet({ options: [...actions.map(action => action.label), t('row.cancel')], cancelButtonIndex: actions.length }, index => actions[index]?.run())
-    }
-
+    // The answers sit beside the row's button, not inside it: VoiceOver reads a button as one element and
+    // would never reach them. They line up under the text, past the face.
     return (
-        <ReanimatedSwipeable
-            ref={swipeable}
-            friction={2}
-            rightThreshold={ACTION_WIDTH / 2}
-            overshootRight={false}
-            onSwipeableOpen={markRead}
-            renderRightActions={() => (
-                <Pressable onPress={() => swipeable.current?.close()} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: ACTION_WIDTH, alignItems: 'center', justifyContent: 'center', gap: 2, backgroundColor: brand.base }}>
-                    <Icon name="check" size={18} bold color="#ffffff" />
-                    <AppText variant="caption" medium maxFontSizeMultiplier={1.2} style={{ color: '#ffffff' }}>
-                        {t('row.read')}
-                    </AppText>
-                </Pressable>
-            )}
-        >
-            <Pressable
-                onPress={() => onOpen(item)}
-                onLongPress={askWhatToDo}
-                accessibilityRole="button"
-                accessibilityLabel={t('row.label', { headline, detail })}
-                accessibilityHint={t('row.opensConversation')}
-                accessibilityActions={[{ name: 'markRead', label: t('row.markRead') }]}
-                onAccessibilityAction={event => event.nativeEvent.actionName === 'markRead' && markRead()}
-                style={({ pressed }) => ({ backgroundColor: pressed ? theme.muted : theme.background })}
-            >
-                <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.lg, paddingVertical: spacing.md, paddingHorizontal: spacing.xl }}>
+        <View style={{ backgroundColor: theme.background, paddingBottom: spacing.md }}>
+            <Pressable onPress={() => onOpen(item)} accessibilityRole="button" accessibilityLabel={t('row.label', { headline, detail })} accessibilityHint={t('row.opensConversation')} style={({ pressed }) => ({ backgroundColor: pressed ? theme.muted : undefined })}>
+                <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.lg, paddingTop: spacing.md, paddingHorizontal: spacing.xl }}>
                     <View style={mention ? { alignSelf: 'center' } : { paddingTop: 2 }}>
                         {mention ? <AuthorAvatar author={{ id: mention.id, name: mention.authorName, photo: mention.authorAvatarUrl ?? undefined }} size={AVATAR} /> : <CoworkerFace coworker={{ id: item.agentId, kind: item.agentId === FOREMAN_AGENT_ID ? 'foreman' : 'coworker', status: moodOfInbox(item.status) }} size={AVATAR} animated={false} />}
                     </View>
@@ -110,6 +67,9 @@ export function InboxRow({ item, onOpen, onMarkRead, rule, onRule, onSettings }:
                     </View>
                 </View>
             </Pressable>
-        </ReanimatedSwipeable>
+            <View style={{ paddingStart: spacing.xl + AVATAR + spacing.lg, paddingEnd: spacing.xl }}>
+                <InboxRowDecision item={item} onHold={onHold} onSettled={onSettled} />
+            </View>
+        </View>
     )
 }

@@ -87,29 +87,12 @@
     "inbox": {
         "notifications": "通知",
         "bellLabel": "通知、{count}",
+        "title": "対応が必要",
         "close": "閉じる",
         "settings": "通知設定",
-        "markLabel": "通知を既読にする",
-        "markRead": "{count, plural, other {#件の通知を既読にする}}",
-        "nothingToMark": "既読にする通知はありません",
-        "clearAll": "{count, plural, other {#件のリクエストを含めてすべてクリア}}",
-        "clearAllTitle": "すべての通知をクリアしますか？",
-        "clearAllMessage": "{count, plural, other {対応待ちのリクエスト#件が回答されないまま受信トレイから消え、コワーカーは待ち続けることになります。}}",
-        "clearAllConfirm": "すべてクリア",
-        "cancel": "キャンセル",
-        "running": "{count, plural, other {#件のタスクを実行中}}",
         "loadFailed": "通知を読み込めませんでした。",
         "retry": "再試行",
-        "emptyTitle": "対応することはありません",
-        "emptyDescription": "コワーカーがあなたを必要とするときや、タスクを終えたときにここに表示されます。",
-        "undo": "元に戻す",
-        "ok": "OK",
-        "sections": {
-            "needsYou": "対応が必要",
-            "headsUps": "お知らせ",
-            "errors": "エラー",
-            "done": "完了"
-        },
+        "settled": "すべて対応済み",
         "sentences": {
             "awaiting_question": "{agent}から質問があります",
             "awaiting_approval": "{agent}があなたの承認を待っています",
@@ -122,19 +105,19 @@
         "row": {
             "detail": "{agent} · {title}",
             "label": "{headline}、{detail}",
-            "read": "既読",
-            "markRead": "既読にする",
-            "opensConversation": "会話を開きます",
-            "unfollow": "予定タスクのフォローを解除",
-            "unfollowed": "{name}の予定タスクのフォローを解除しました。",
-            "mute": "{name}をミュート",
-            "muted": "{name}をミュートしました。",
-            "settings": "通知設定",
-            "cancel": "キャンセル"
+            "opensConversation": "会話を開きます"
         },
         "mention": {
             "title": "{name}があなたをメンションしました",
             "detail": "{agent}内：{message}"
+        },
+        "decision": {
+            "approve": "承認",
+            "decline": "却下",
+            "approved": "承認済み",
+            "declined": "却下済み",
+            "sent": "送信済み：「{answer}」",
+            "failed": "回答を送信できませんでした。もう一度お試しください。"
         }
     },
     "widgets": {

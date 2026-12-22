@@ -87,29 +87,12 @@
     "inbox": {
         "notifications": "通知",
         "bellLabel": "通知，{count}",
+        "title": "待您處理",
         "close": "關閉",
         "settings": "通知設定",
-        "markLabel": "將通知標示為已讀",
-        "markRead": "{count, plural, other {將 # 則通知標示為已讀}}",
-        "nothingToMark": "沒有可標示的通知",
-        "clearAll": "{count, plural, other {全部清除，包含 # 個請求}}",
-        "clearAllTitle": "要清除所有通知嗎？",
-        "clearAllMessage": "{count, plural, other {# 個等待中的請求會在未回覆的情況下離開收件匣，您的同事會繼續等待。}}",
-        "clearAllConfirm": "全部清除",
-        "cancel": "取消",
-        "running": "{count, plural, other {# 個任務執行中}}",
         "loadFailed": "無法載入您的通知。",
         "retry": "重試",
-        "emptyTitle": "沒有待處理的事項",
-        "emptyDescription": "當同事需要您或完成任務時，會顯示在這裡。",
-        "undo": "復原",
-        "ok": "確定",
-        "sections": {
-            "needsYou": "需要您處理",
-            "headsUps": "提醒",
-            "errors": "錯誤",
-            "done": "已完成"
-        },
+        "settled": "全部處理完畢",
         "sentences": {
             "awaiting_question": "{agent} 問了您一個問題",
             "awaiting_approval": "{agent} 需要您的核准",
@@ -122,19 +105,19 @@
         "row": {
             "detail": "{agent} · {title}",
             "label": "{headline}，{detail}",
-            "read": "已讀",
-            "markRead": "標示為已讀",
-            "opensConversation": "開啟對話",
-            "unfollow": "不再追蹤其排程任務",
-            "unfollowed": "您已不再追蹤 {name} 的排程任務。",
-            "mute": "將 {name} 設為靜音",
-            "muted": "已將 {name} 設為靜音。",
-            "settings": "通知設定",
-            "cancel": "取消"
+            "opensConversation": "開啟對話"
         },
         "mention": {
             "title": "{name} 提及了您",
             "detail": "在 {agent} 中：{message}"
+        },
+        "decision": {
+            "approve": "核准",
+            "decline": "拒絕",
+            "approved": "已核准",
+            "declined": "已拒絕",
+            "sent": "已傳送：「{answer}」",
+            "failed": "您的回答未能送出，請再試一次。"
         }
     },
     "widgets": {

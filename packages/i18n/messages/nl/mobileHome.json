@@ -87,29 +87,12 @@
     "inbox": {
         "notifications": "Meldingen",
         "bellLabel": "Meldingen, {count}",
+        "title": "Wacht op jou",
         "close": "Sluiten",
         "settings": "Meldingsinstellingen",
-        "markLabel": "Meldingen als gelezen markeren",
-        "markRead": "{count, plural, one {# melding als gelezen markeren} other {# meldingen als gelezen markeren}}",
-        "nothingToMark": "Geen melding om te markeren",
-        "clearAll": "{count, plural, one {Alles wissen, ook # verzoek} other {Alles wissen, ook # verzoeken}}",
-        "clearAllTitle": "Alle meldingen wissen?",
-        "clearAllMessage": "{count, plural, one {# openstaand verzoek verdwijnt zonder antwoord uit de inbox, en je coworker blijft erop wachten.} other {# openstaande verzoeken verdwijnen zonder antwoord uit de inbox, en je coworkers blijven erop wachten.}}",
-        "clearAllConfirm": "Alles wissen",
-        "cancel": "Annuleren",
-        "running": "{count, plural, one {# taak actief} other {# taken actief}}",
         "loadFailed": "We konden je meldingen niet laden.",
         "retry": "Opnieuw proberen",
-        "emptyTitle": "Niets te doen",
-        "emptyDescription": "Als een coworker je nodig heeft of een taak afrondt, komt het hier terecht.",
-        "undo": "Ongedaan maken",
-        "ok": "OK",
-        "sections": {
-            "needsYou": "Heeft je nodig",
-            "headsUps": "Ter info",
-            "errors": "Fouten",
-            "done": "Klaar"
-        },
+        "settled": "Alles geregeld",
         "sentences": {
             "awaiting_question": "{agent} heeft je een vraag gesteld",
             "awaiting_approval": "{agent} heeft je goedkeuring nodig",
@@ -122,19 +105,19 @@
         "row": {
             "detail": "{agent} · {title}",
             "label": "{headline}, {detail}",
-            "read": "Gelezen",
-            "markRead": "Markeren als gelezen",
-            "opensConversation": "Opent het gesprek",
-            "unfollow": "De geplande taken niet meer volgen",
-            "unfollowed": "Je volgt de geplande taken van {name} niet meer.",
-            "mute": "{name} dempen",
-            "muted": "{name} is gedempt.",
-            "settings": "Meldingsinstellingen",
-            "cancel": "Annuleren"
+            "opensConversation": "Opent het gesprek"
         },
         "mention": {
             "title": "{name} heeft je genoemd",
             "detail": "In {agent}: {message}"
+        },
+        "decision": {
+            "approve": "Goedkeuren",
+            "decline": "Weigeren",
+            "approved": "Goedgekeurd",
+            "declined": "Geweigerd",
+            "sent": "Verzonden: ‘{answer}’",
+            "failed": "Je antwoord is niet aangekomen. Probeer het opnieuw."
         }
     },
     "widgets": {

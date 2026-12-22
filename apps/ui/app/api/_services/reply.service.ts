@@ -13,7 +13,7 @@ import { refusal } from '@/lib/i18n/action-error'
 import { turnRulesFor } from '@/lib/workspace/features.server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
-import { ENGINE_SESSION_NOT_FOUND, findPendingHitl, needsHuman, parseHitlReply, sessionStatusSchema, type ConversationReply, type ConversationReplyResult, type MessageAuthor, type SessionStatus } from '@rerun/contracts'
+import { ENGINE_SESSION_NOT_FOUND, findPendingHitl, needsHuman, parseHitlReply, pendingApprovals, pendingQuestions, sessionStatusSchema, singleChoiceOptions, type ConversationDecision, type ConversationReply, type ConversationReplyResult, type MessageAuthor, type SessionStatus } from '@rerun/contracts'
 import { discardBody } from '@/lib/net/discard-body'
 
 const alreadyAnswered = () => new ApiError(409, refusal('requestAlreadyAnswered'))
@@ -38,6 +38,19 @@ export async function cardNoLongerWaits(sessionId: string, toolCallId: string, a
     const { status, pending, messages } = await readWaitingRequest(sessionId, actor)
     if (pending?.toolCallId === toolCallId) return false
     return status !== 'working' || holdsCall(messages, toolCallId)
+}
+
+// The decision a row of « Needs you » offers on the card the conversation waits on, as the web's row
+// offers it: one approval, or one question that takes one of its options.
+export async function readConversationDecision(ctx: WorkspaceContext, sessionId: string): Promise<ConversationDecision> {
+    const actor = actorFromContext(ctx)
+    await getExistingSession(sessionId, actor)
+    const { status, pending } = await readWaitingRequest(sessionId, actor)
+    if (!status || !needsHuman(status) || !pending) return null
+    if (pending.kind === 'approval') return pendingApprovals(pending.input).length === 1 ? { toolCallId: pending.toolCallId, form: 'decide', choices: [] } : null
+    if (pending.kind !== 'question') return null
+    const choices = singleChoiceOptions(pendingQuestions(pending.input))
+    return choices.length > 0 ? { toolCallId: pending.toolCallId, form: 'choose', choices } : null
 }
 
 // Answers a conversation without anyone watching the stream: the run goes on on the engine, which

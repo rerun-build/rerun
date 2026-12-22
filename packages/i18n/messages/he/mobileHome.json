@@ -87,29 +87,12 @@
     "inbox": {
         "notifications": "התראות",
         "bellLabel": "התראות, {count}",
+        "title": "מחכה לך",
         "close": "לסגור",
         "settings": "הגדרות התראות",
-        "markLabel": "לסמן התראות כנקראו",
-        "markRead": "{count, plural, one {לסמן התראה אחת כנקראה} two {לסמן שתי התראות כנקראו} other {לסמן # התראות כנקראו}}",
-        "nothingToMark": "אין התראות לסימון",
-        "clearAll": "{count, plural, one {לנקות הכול, כולל בקשה אחת} two {לנקות הכול, כולל שתי בקשות} other {לנקות הכול, כולל # בקשות}}",
-        "clearAllTitle": "לנקות את כל ההתראות?",
-        "clearAllMessage": "{count, plural, one {בקשה ממתינה אחת יוצאת מתיבת הדואר בלי תשובה, והעמית שלך ממשיך לחכות לה.} two {שתי בקשות ממתינות יוצאות מתיבת הדואר בלי תשובה, והעמיתים שלך ממשיכים לחכות להן.} other {# בקשות ממתינות יוצאות מתיבת הדואר בלי תשובה, והעמיתים שלך ממשיכים לחכות להן.}}",
-        "clearAllConfirm": "לנקות הכול",
-        "cancel": "ביטול",
-        "running": "{count, plural, one {משימה אחת פועלת} two {שתי משימות פועלות} other {# משימות פועלות}}",
         "loadFailed": "לא הצלחנו לטעון את ההתראות שלך.",
         "retry": "לנסות שוב",
-        "emptyTitle": "אין במה לטפל",
-        "emptyDescription": "כשעמית צריך אותך או מסיים משימה, זה מגיע לכאן.",
-        "undo": "לבטל",
-        "ok": "אישור",
-        "sections": {
-            "needsYou": "צריך אותך",
-            "headsUps": "לתשומת לבך",
-            "errors": "שגיאות",
-            "done": "הושלם"
-        },
+        "settled": "הכול סודר",
         "sentences": {
             "awaiting_question": "{agent} שאל אותך שאלה",
             "awaiting_approval": "{agent} צריך את האישור שלך",
@@ -122,19 +105,19 @@
         "row": {
             "detail": "{agent} · {title}",
             "label": "{headline}, {detail}",
-            "read": "נקרא",
-            "markRead": "לסמן כנקרא",
-            "opensConversation": "פותח את השיחה",
-            "unfollow": "להפסיק לעקוב אחרי המשימות המתוזמנות שלו",
-            "unfollowed": "אינך עוקב עוד אחרי המשימות המתוזמנות של {name}.",
-            "mute": "להשתיק את {name}",
-            "muted": "{name} מושתק.",
-            "settings": "הגדרות התראות",
-            "cancel": "ביטול"
+            "opensConversation": "פותח את השיחה"
         },
         "mention": {
             "title": "אזכור מאת {name}",
             "detail": "בשיחה עם {agent}: {message}"
+        },
+        "decision": {
+            "approve": "אישור",
+            "decline": "דחייה",
+            "approved": "אושר",
+            "declined": "נדחה",
+            "sent": "נשלח: ״{answer}״",
+            "failed": "התשובה שלך לא נשלחה. כדאי לנסות שוב."
         }
     },
     "widgets": {

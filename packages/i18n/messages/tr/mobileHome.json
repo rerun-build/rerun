@@ -87,29 +87,12 @@
     "inbox": {
         "notifications": "Bildirimler",
         "bellLabel": "Bildirimler, {count}",
+        "title": "Sizi bekliyor",
         "close": "Kapat",
         "settings": "Bildirim ayarları",
-        "markLabel": "Bildirimleri okundu işaretle",
-        "markRead": "{count, plural, one {# bildirimi okundu işaretle} other {# bildirimi okundu işaretle}}",
-        "nothingToMark": "İşaretlenecek bildirim yok",
-        "clearAll": "{count, plural, one {# istek dahil tümünü temizle} other {# istek dahil tümünü temizle}}",
-        "clearAllTitle": "Tüm bildirimler temizlensin mi?",
-        "clearAllMessage": "{count, plural, one {Bekleyen # istek yanıtlanmadan gelen kutusundan kalkar ve coworker'ınız yanıtı beklemeye devam eder.} other {Bekleyen # istek yanıtlanmadan gelen kutusundan kalkar ve coworker'larınız yanıtı beklemeye devam eder.}}",
-        "clearAllConfirm": "Tümünü temizle",
-        "cancel": "İptal",
-        "running": "{count, plural, one {# görev çalışıyor} other {# görev çalışıyor}}",
         "loadFailed": "Bildirimlerinizi yükleyemedik.",
         "retry": "Tekrar dene",
-        "emptyTitle": "Yapılacak bir şey yok",
-        "emptyDescription": "Bir coworker'ın size ihtiyacı olduğunda ya da bir görevi bitirdiğinde burada görünür.",
-        "undo": "Geri al",
-        "ok": "Tamam",
-        "sections": {
-            "needsYou": "Sizi bekliyor",
-            "headsUps": "Bilgilendirmeler",
-            "errors": "Hatalar",
-            "done": "Tamamlananlar"
-        },
+        "settled": "Her şey tamam",
         "sentences": {
             "awaiting_question": "{agent} size bir soru sordu",
             "awaiting_approval": "{agent} onayınızı bekliyor",
@@ -122,19 +105,19 @@
         "row": {
             "detail": "{agent} · {title}",
             "label": "{headline}, {detail}",
-            "read": "Okundu",
-            "markRead": "Okundu olarak işaretle",
-            "opensConversation": "Sohbeti açar",
-            "unfollow": "Zamanlanmış görevlerini takip etmeyi bırak",
-            "unfollowed": "{name} adlı coworker'ın zamanlanmış görevlerini artık takip etmiyorsunuz.",
-            "mute": "Sessize al: {name}",
-            "muted": "{name} sessize alındı.",
-            "settings": "Bildirim ayarları",
-            "cancel": "İptal"
+            "opensConversation": "Sohbeti açar"
         },
         "mention": {
             "title": "{name} sizden bahsetti",
             "detail": "{agent} içinde: {message}"
+        },
+        "decision": {
+            "approve": "Onayla",
+            "decline": "Reddet",
+            "approved": "Onaylandı",
+            "declined": "Reddedildi",
+            "sent": "Gönderildi: “{answer}”",
+            "failed": "Yanıtınız iletilemedi. Tekrar deneyin."
         }
     },
     "widgets": {

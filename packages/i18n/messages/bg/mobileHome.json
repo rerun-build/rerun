@@ -87,29 +87,12 @@
     "inbox": {
         "notifications": "Известия",
         "bellLabel": "Известия, {count}",
+        "title": "Чака те",
         "close": "Затваряне",
         "settings": "Настройки на известията",
-        "markLabel": "Отбелязване като прочетени",
-        "markRead": "{count, plural, one {Отбелязване на # известие като прочетено} other {Отбелязване на # известия като прочетени}}",
-        "nothingToMark": "Няма известие за отбелязване",
-        "clearAll": "{count, plural, one {Изчистване на всичко, и # заявка} other {Изчистване на всичко, и # заявки}}",
-        "clearAllTitle": "Да изчистим ли всички известия?",
-        "clearAllMessage": "{count, plural, one {# чакаща заявка излиза от входящата кутия без отговор, а колегата ти продължава да я чака.} other {# чакащи заявки излизат от входящата кутия без отговор, а колегите ти продължават да ги чакат.}}",
-        "clearAllConfirm": "Изчистване на всичко",
-        "cancel": "Отказ",
-        "running": "{count, plural, one {# задача работи} other {# задачи работят}}",
         "loadFailed": "Не можахме да заредим известията ти.",
         "retry": "Нов опит",
-        "emptyTitle": "Нищо за обработка",
-        "emptyDescription": "Когато колега има нужда от теб или завърши задача, ще се появи тук.",
-        "undo": "Отмяна",
-        "ok": "OK",
-        "sections": {
-            "needsYou": "Чака те",
-            "headsUps": "Предупреждения",
-            "errors": "Грешки",
-            "done": "Готови"
-        },
+        "settled": "Всичко е уредено",
         "sentences": {
             "awaiting_question": "{agent} ти зададе въпрос",
             "awaiting_approval": "{agent} се нуждае от одобрението ти",
@@ -122,19 +105,19 @@
         "row": {
             "detail": "{agent} · {title}",
             "label": "{headline}, {detail}",
-            "read": "Прочетено",
-            "markRead": "Прочетено",
-            "opensConversation": "Отваря разговора",
-            "unfollow": "Спиране на следенето на планираните му задачи",
-            "unfollowed": "Вече не следиш планираните задачи на {name}.",
-            "mute": "Заглушаване на {name}",
-            "muted": "{name} е заглушен.",
-            "settings": "Настройки на известията",
-            "cancel": "Отказ"
+            "opensConversation": "Отваря разговора"
         },
         "mention": {
             "title": "{name} те спомена",
             "detail": "В {agent}: {message}"
+        },
+        "decision": {
+            "approve": "Одобряване",
+            "decline": "Отказ",
+            "approved": "Одобрено",
+            "declined": "Отказано",
+            "sent": "Изпратено: „{answer}“",
+            "failed": "Отговорът ти не мина. Опитай отново."
         }
     },
     "widgets": {

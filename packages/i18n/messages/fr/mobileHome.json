@@ -87,29 +87,12 @@
     "inbox": {
         "notifications": "Notifications",
         "bellLabel": "Notifications, {count}",
+        "title": "Vous attend",
         "close": "Fermer",
         "settings": "Paramètres de notification",
-        "markLabel": "Marquer les notifications comme lues",
-        "markRead": "{count, plural, one {Marquer # notification comme lue} other {Marquer # notifications comme lues}}",
-        "nothingToMark": "Aucune notification à marquer",
-        "clearAll": "{count, plural, one {Tout effacer, y compris # demande} other {Tout effacer, y compris # demandes}}",
-        "clearAllTitle": "Effacer toutes les notifications ?",
-        "clearAllMessage": "{count, plural, one {# demande en attente quitte la boîte de réception sans réponse, et votre coworker attend toujours.} other {# demandes en attente quittent la boîte de réception sans réponse, et vos coworkers attendent toujours.}}",
-        "clearAllConfirm": "Tout effacer",
-        "cancel": "Annuler",
-        "running": "{count, plural, one {# tâche en cours} other {# tâches en cours}}",
         "loadFailed": "Impossible de charger vos notifications.",
         "retry": "Réessayer",
-        "emptyTitle": "Rien à traiter",
-        "emptyDescription": "Quand un coworker a besoin de vous ou termine une tâche, ça arrive ici.",
-        "undo": "Annuler",
-        "ok": "OK",
-        "sections": {
-            "needsYou": "Vous attendent",
-            "headsUps": "Signalements",
-            "errors": "Erreurs",
-            "done": "Terminées"
-        },
+        "settled": "Tout est réglé",
         "sentences": {
             "awaiting_question": "{agent} vous a posé une question",
             "awaiting_approval": "{agent} attend votre approbation",
@@ -122,19 +105,19 @@
         "row": {
             "detail": "{agent} · {title}",
             "label": "{headline}, {detail}",
-            "read": "Lu",
-            "markRead": "Marquer comme lu",
-            "opensConversation": "Ouvre la conversation",
-            "unfollow": "Ne plus suivre ses tâches planifiées",
-            "unfollowed": "Vous ne suivez plus les tâches planifiées de {name}.",
-            "mute": "Mettre {name} en sourdine",
-            "muted": "{name} est en sourdine.",
-            "settings": "Paramètres de notification",
-            "cancel": "Annuler"
+            "opensConversation": "Ouvre la conversation"
         },
         "mention": {
             "title": "{name} vous a mentionné",
             "detail": "Dans {agent} : {message}"
+        },
+        "decision": {
+            "approve": "Approuver",
+            "decline": "Refuser",
+            "approved": "Approuvé",
+            "declined": "Refusé",
+            "sent": "Envoyé : « {answer} »",
+            "failed": "Votre réponse n'est pas partie. Réessayez."
         }
     },
     "widgets": {
