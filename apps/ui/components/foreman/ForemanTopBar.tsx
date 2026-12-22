@@ -2,7 +2,7 @@
 
 import { FOREMAN_AGENT_ID } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
-import { type ReactNode, useCallback, useEffect, useMemo, useState } from 'react'
+import { type PointerEvent, type ReactNode, useCallback, useEffect, useMemo, useState } from 'react'
 
 import { renameSessionAction } from '@/app/api/_actions/session.actions'
 import { OpenChatsTabs } from '@/components/agent/sheet/OpenChatsTabs'
@@ -12,6 +12,7 @@ import type { ForemanTabs } from '@/components/foreman/useForemanTabs'
 import { isGeneralTab } from '@/hooks/useSessionTabs'
 import { useCountedUnseenSessionIds } from '@/hooks/useUnseenGroups'
 import { isTypingTarget } from '@/lib/typing-target'
+import { cn } from '@/lib/utils'
 
 type ForemanTopBarProps = {
     conversations: ForemanTabs
@@ -20,6 +21,12 @@ type ForemanTopBarProps = {
     start?: ReactNode
     /** The button to every conversation and the list it opens, at the end of the bar. */
     history?: ReactNode
+    /** After the history: on the board, the position menu and the close button. */
+    end?: ReactNode
+    /** A tab picked or a new one asked for: on the board, it brings the conversation back over the routines. */
+    onConversation?: () => void
+    /** On the board, the bar is the column's handle: grabbed outside its buttons and tabs, it docks or floats the column. */
+    onDragPointerDown?: (event: PointerEvent<HTMLElement>) => void
     /** On screen and in front: its keyboard shortcuts answer. */
     active?: boolean
     /** General's row, once read: its tab never learns it, and the mark of a result not opened yet needs it. */
@@ -29,10 +36,11 @@ type ForemanTopBarProps = {
 }
 
 /**
- * The Chief of Staff's bar in the Simple view's middle, the one a coworker's chat has: its tabs on the
- * shell's frame, General pinned first, then the threads opened here, between its card button and its history.
+ * The Chief of Staff's bar, the one a coworker's chat has, in the Simple view's middle and on the board:
+ * its tabs on the shell's frame, General pinned first, then the threads opened here, between its card
+ * button and its history.
  */
-export function ForemanTopBar({ conversations, onNewTask, start, history, active = true, generalId = null, onResetGeneral }: ForemanTopBarProps) {
+export function ForemanTopBar({ conversations, onNewTask, start, history, end, onConversation, onDragPointerDown, active = true, generalId = null, onResetGeneral }: ForemanTopBarProps) {
     const t = useTranslations('foreman.threads')
     const generalTitle = t('general')
     const { tabs, activeIndex, rowById, show, close, closeOthers, move, updateTabTitle } = conversations
@@ -78,12 +86,13 @@ export function ForemanTopBar({ conversations, onNewTask, start, history, active
     )
 
     return (
-        <div className="relative z-10 flex min-h-12 shrink-0 items-end gap-1 px-2 [--accent:var(--shell-hover)] *:not-data-[slot=tabs]:mb-1.5">
+        <div onPointerDown={onDragPointerDown} className={cn('relative z-10 flex min-h-12 shrink-0 items-end gap-1 px-2 [--accent:var(--shell-hover)] *:not-data-[slot=tabs]:mb-1.5', onDragPointerDown && 'md:cursor-grab')}>
             {start}
             <div data-slot="tabs" className="min-w-0 flex-1">
-                <OpenChatsTabs look="browser" tabs={shownTabs} activeIndex={activeIndex} onSelect={show} onClose={requestClose} onCloseOthers={index => closeOthers(index, tab => !!tab.id && rowById.get(tab.id)?.status === 'working')} onCreate={onNewTask} onMove={move} rename={rename} statusOf={tab => (tab.id ? rowById.get(tab.id)?.status : undefined)} unseenIds={unseenIds} onResetGeneral={onResetGeneral} />
+                <OpenChatsTabs look="browser" tabs={shownTabs} activeIndex={activeIndex} onSelect={index => { show(index); onConversation?.() }} onClose={requestClose} onCloseOthers={index => closeOthers(index, tab => !!tab.id && rowById.get(tab.id)?.status === 'working')} onCreate={() => { onNewTask(); onConversation?.() }} onMove={move} rename={rename} statusOf={tab => (tab.id ? rowById.get(tab.id)?.status : undefined)} unseenIds={unseenIds} onResetGeneral={onResetGeneral} />
             </div>
             {history}
+            {end}
             <CloseRunningTabDialog
                 open={pendingCloseIndex !== null}
                 onOpenChange={open => !open && setPendingCloseIndex(null)}

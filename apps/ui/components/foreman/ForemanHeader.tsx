@@ -12,7 +12,7 @@ import type { SessionStatus } from '@/lib/board/types'
 import type { ForemanPlacement } from '@/lib/foreman-layout'
 import { PanelLeftIcon, PanelRightIcon, PictureInPicture2Icon, PlusIcon } from '@/lib/icons'
 import { foremanOrbState, selectForemanOpen, useForemanStore } from '@/stores/foreman.store'
-import { type ForemanAnchor, ForemanHeaderBar } from '@rerun/ui/foreman'
+import { type ForemanAnchor, ForemanCloseButton, ForemanHeaderBar } from '@rerun/ui/foreman'
 
 type PositionChoice = ForemanAnchor
 
@@ -67,7 +67,6 @@ export function ForemanHeader({
     const activity = useForemanStore(state => state.activity)
     const onAssistant = useForemanStore(state => state.tab === 'assistant')
     const choice = positionChoiceOf(placement)
-    const ChoiceIcon = POSITION_CHOICES.find(option => option.value === choice)?.icon ?? PanelRightIcon
 
     return (
         <ForemanHeaderBar
@@ -80,25 +79,7 @@ export function ForemanHeader({
             onToggleSheetDetent={onToggleSheetDetent}
             actions={
                 <>
-                    <DropdownMenu modal={false}>
-                        <TooltipLabeled label={t('move')} side="bottom">
-                            <DropdownMenuTrigger asChild>
-                                <Button variant="ghost" size="icon-sm" aria-label={t('moveChat')} className="max-md:hidden">
-                                    <ChoiceIcon className="size-3.5" />
-                                </Button>
-                            </DropdownMenuTrigger>
-                        </TooltipLabeled>
-                        <DropdownMenuContent align="end" className="w-auto">
-                            <DropdownMenuRadioGroup value={choice} onValueChange={value => useForemanStore.getState().setPlacement(placementFor(value as PositionChoice, placement))}>
-                                {POSITION_CHOICES.map(({ value, labelKey, icon: Icon }) => (
-                                    <DropdownMenuRadioItem key={value} value={value}>
-                                        <Icon />
-                                        {t(`position.${labelKey}`)}
-                                    </DropdownMenuRadioItem>
-                                ))}
-                            </DropdownMenuRadioGroup>
-                        </DropdownMenuContent>
-                    </DropdownMenu>
+                    <ForemanPlacementMenu placement={placement} />
                     {history}
                     <Button size="sm" onClick={onNewChat}>
                         <PlusIcon />
@@ -113,5 +94,44 @@ export function ForemanHeader({
                 </>
             }
         />
+    )
+}
+
+/** The position menu: the keyboard's way to dock the column left, right, or float it in a corner. */
+function ForemanPlacementMenu({ placement }: { placement: ForemanPlacement }) {
+    const t = useTranslations('foreman.header')
+    const choice = positionChoiceOf(placement)
+    const ChoiceIcon = POSITION_CHOICES.find(option => option.value === choice)?.icon ?? PanelRightIcon
+    return (
+        <DropdownMenu modal={false}>
+            <TooltipLabeled label={t('move')} side="bottom">
+                <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="icon-sm" aria-label={t('moveChat')} className="max-md:hidden">
+                        <ChoiceIcon className="size-3.5" />
+                    </Button>
+                </DropdownMenuTrigger>
+            </TooltipLabeled>
+            <DropdownMenuContent align="end" className="w-auto">
+                <DropdownMenuRadioGroup value={choice} onValueChange={value => useForemanStore.getState().setPlacement(placementFor(value as PositionChoice, placement))}>
+                    {POSITION_CHOICES.map(({ value, labelKey, icon: Icon }) => (
+                        <DropdownMenuRadioItem key={value} value={value}>
+                            <Icon />
+                            {t(`position.${labelKey}`)}
+                        </DropdownMenuRadioItem>
+                    ))}
+                </DropdownMenuRadioGroup>
+            </DropdownMenuContent>
+        </DropdownMenu>
+    )
+}
+
+/** On the board, the end of the bar its tabs sit in, as a coworker's chat closes its panel there: the position menu and the close button. */
+export function ForemanFrameActions({ placement }: { placement: ForemanPlacement }) {
+    const close = useForemanStore(state => state.close)
+    return (
+        <>
+            <ForemanPlacementMenu placement={placement} />
+            <ForemanCloseButton anchor={positionChoiceOf(placement)} onClose={close} />
+        </>
     )
 }

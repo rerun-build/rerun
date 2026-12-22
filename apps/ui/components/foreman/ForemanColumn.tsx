@@ -10,7 +10,7 @@ import { RoutineOfferDock } from '@/components/chat/RoutineOfferDock'
 import { useRoutineRuns } from '@/components/chat/routine-runs/useRoutineRuns'
 import { SkillProposalDock } from '@/components/chat/SkillProposalDock'
 import { ForemanChatLayer, type ForemanChatLayerHandle } from '@/components/foreman/ForemanChatLayer'
-import { ForemanHeader } from '@/components/foreman/ForemanHeader'
+import { ForemanFrameActions, ForemanHeader } from '@/components/foreman/ForemanHeader'
 import { ForemanHistory } from '@/components/foreman/ForemanHistory'
 import { Orb } from '@/components/foreman/Orb'
 import { ForemanTopBar } from '@/components/foreman/ForemanTopBar'
@@ -18,15 +18,14 @@ import { ForemanSteps } from '@/components/foreman/ForemanSteps'
 import { useForemanTabs } from '@/components/foreman/useForemanTabs'
 import { ResumeChatPill } from '@/components/agent/sheet/ResumeChatPill'
 import { useResetGeneral } from '@/components/agent/sheet/ResetGeneralDialog'
-import { ForemanCard } from '@/components/foreman/ForemanCard'
+import { ForemanBoardRoutines } from '@/components/foreman/ForemanBoardRoutines'
 import { ForemanDetails } from '@/components/foreman/ForemanDetails'
 import { DetailsColumn } from '@/components/workspace-view/DetailsColumn'
-import { DetailsToggle } from '@/components/workspace-view/DetailsToggle'
+import { CardToggle, DetailsToggle } from '@/components/workspace-view/DetailsToggle'
 import { useDetailsColumn, useDetailsOpen } from '@/components/workspace-view/useDetailsOpen'
 import { ForemanComposerSlot } from '@/components/foreman/ForemanComposerSlot'
 import { ForemanDockResizeHandle } from '@/components/foreman/ForemanDockResizeHandle'
 import { ForemanResizeHandle } from '@/components/foreman/ForemanResizeHandle'
-import { ForemanRoutines } from '@/components/foreman/ForemanRoutines'
 import { useForemanGeneralWindow, useForemanThreadOnScreen, useForemanThreads } from '@/components/foreman/useForemanThreads'
 import { threadStateOf } from '@/components/agent/sheet/ThreadBranch'
 import { FLOAT_CORNER_CLASSES, FLOAT_SIZE_CLASSES, floatSizeStyle } from '@/components/foreman/placement-classes'
@@ -49,6 +48,7 @@ import { cn } from '@/lib/utils'
 import type { MessageAction } from '@/lib/chat/message-actions'
 import { mergeQueued, shouldFlush, shouldKeepQueue } from '@/lib/chat/queued-message'
 import { KICKOFF_MARKER } from '@/lib/foreman/kickoff-marker'
+import { FOREMAN_COLUMN_QUERY } from '@/lib/foreman-open'
 import { keepsComposer } from '@/lib/foreman/pending-widget'
 import { type ForemanPlacement, dockedForemanSide } from '@/lib/foreman-layout'
 import { browserPermission } from '@/lib/notifications/browser'
@@ -62,6 +62,7 @@ import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { useForemanName } from '@/hooks/useForemanName'
 import { useSessionLimitPause } from '@/hooks/useSessionLimitPause'
 import { useSession } from '@/supabase/session/SessionProvider'
+import { useIsMobile } from '@rerun/ui/primitives/use-is-mobile'
 import { useTranslations } from 'next-intl'
 
 const FOREMAN_MESSAGE_ACTIONS = ['copy', 'fork', 'delete'] as const satisfies readonly MessageAction[]
@@ -72,6 +73,9 @@ const NO_REPLAY = () => {}
 // there the layer is translated out of view.
 // `pinned`: in the Simple view's middle, where it is neither dragged, nor floated, nor resized.
 export function ForemanColumn({ open, placement, pinned = false }: { open: boolean | null; placement: ForemanPlacement; pinned?: boolean }) {
+    // Drawn as a coworker's chat (tabs on the shell's frame, a surface raised under them) everywhere but
+    // the board's sheet below `md`, which is as tall as what it carries.
+    const framed = !useIsMobile(FOREMAN_COLUMN_QUERY) || pinned
     const sessionId = useForemanStore(state => state.sessionId)
     // In the Simple view's middle the routines are in the panel beside the chat, not in a tab over it.
     const onRoutines = useForemanStore(state => state.tab === 'routines') && !pinned
@@ -221,7 +225,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     // `restoreDone` drops again while each conversation is read: only the first restore holds the slide back.
     const [restoredOnce, setRestoredOnce] = useState(restoreDone)
     if (restoreDone && !restoredOnce) setRestoredOnce(true)
-    const framedPlaceholder = pinned && threadOnScreen && threadOnScreen.title !== tThreads('untitled') ? tAgent('replyPlaceholder', { title: threadOnScreen.title }) : undefined
+    const framedPlaceholder = framed && threadOnScreen && threadOnScreen.title !== tThreads('untitled') ? tAgent('replyPlaceholder', { title: threadOnScreen.title }) : undefined
 
     const askNotificationPermission = useNotificationsStore(state => state.askPermission)
     const send = useCallback(
@@ -465,6 +469,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                     pinned && 'md:flex-row',
                     // Docked, the card runs from the top of the screen: an installed iPad draws its status bar over it.
                     !floating && 'md:top-[env(safe-area-inset-top,0px)]',
+                    framed && !pinned && 'md:bg-shell-frame md:[--background:var(--shell-frame)]',
                     floating
                         ? 'end-0 md:inset-x-0 md:overflow-hidden md:rounded-xl md:border md:border-border md:shadow-2xl'
                         : pinned
@@ -477,16 +482,19 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                 )}
             >
                 {/* In the Simple view's middle its column sits beside the chat, as a coworker's card does. */}
-                <div className={cn('flex min-h-0 min-w-0 flex-1 flex-col', pinned && 'md:me-2 md:mb-2')}>
-                    {pinned ? (
+                <div className={cn('flex min-h-0 min-w-0 flex-1 flex-col', pinned ? 'md:me-2 md:mb-2' : framed && 'px-2 pb-2')}>
+                    {framed ? (
                         <ForemanTopBar
                             conversations={conversations}
                             generalId={foremanGeneral?.id ?? null}
                             onResetGeneral={generalResettable ? generalReset.request : undefined}
                             onNewTask={startNewChat}
                             active={open === true}
-                            start={<DetailsToggle label={tView('card', foremanName)} avatar={<Orb size={24} facing="right" />} />}
+                            start={pinned ? <DetailsToggle label={tView('card', foremanName)} avatar={<Orb size={24} facing="right" />} /> : <CardToggle label={tView('card', foremanName)} avatar={<Orb size={24} facing="right" />} open={onRoutines} onToggle={() => useForemanStore.getState().setTab(onRoutines ? 'assistant' : 'routines')} />}
                             history={history(true)}
+                            end={!pinned && <ForemanFrameActions placement={placement} />}
+                            onConversation={onRoutines ? () => useForemanStore.getState().setTab('assistant') : undefined}
+                            onDragPointerDown={pinned ? undefined : onHeaderPointerDown}
                         />
                     ) : (
                         <ForemanHeader
@@ -502,9 +510,9 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                     {/* Hidden rather than unmounted off the Assistant tab: a round trip to
                         Routines must lose neither the composer draft nor the position in the
                         conversation. */}
-                    <div data-shell-surface={pinned ? '' : undefined} className={onRoutines ? 'hidden' : pinned ? cn('flex min-h-0 flex-1 flex-col', SHELL_SURFACE) : 'contents'}>
+                    <div data-shell-surface={framed ? '' : undefined} className={onRoutines ? 'hidden' : framed ? cn('flex min-h-0 flex-1 flex-col', SHELL_SURFACE) : 'contents'}>
                         {/* General keeps one key whatever id it gets from the server: only a thread slides. */}
-                        <ForemanSteps stepKey={inThread ? sessionId : 'general'} depth={inThread ? 1 : 0} travel={pinned ? conversations : null}>
+                        <ForemanSteps stepKey={inThread ? sessionId : 'general'} depth={inThread ? 1 : 0} travel={framed ? conversations : null}>
                             <ForemanChatLayer
                                 orbPaused={!open}
                                 messages={messages}
@@ -536,7 +544,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                                 routineRuns={routineRuns}
                                 onOpenThread={openThread}
                                 underCrumb={inThread}
-                                framed={pinned}
+                                framed={framed}
                                 onStackElement={setStackEl}
                                 wrap={hasThreads ? selection.wrap : undefined}
                                 selectedId={selection.selectedId}
@@ -547,7 +555,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                         <ResumeChatPill resume={resume} onContinue={openThread} onDismiss={dismissResume} />
                         <ForemanComposerSlot
                             ref={setSlotEl}
-                            framed={pinned}
+                            framed={framed}
                             placeholder={framedPlaceholder}
                             aside={!!pendingWidget && !keepsComposer(pendingWidget)}
                             composerRef={composerRef}
@@ -571,14 +579,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                     {selection.dialog}
                     {generalReset.dialog}
                     <MessageFeedbackDialog open={feedback.dialogOpen} rating={feedback.dialogRating} onOpenChange={feedback.onDialogOpenChange} onSubmit={feedback.submitDetails} />
-                    {onRoutines && !hasCard && <ForemanRoutines docked={placement.mode === 'dock'} className="min-h-0 flex-1 pt-24" />}
-                    {onRoutines && hasCard && (
-                        <div className="flex min-h-0 flex-1 flex-col pt-28 md:pt-24">
-                            <ForemanCard onClose={() => useForemanStore.getState().setTab('assistant')}>
-                                <ForemanRoutines docked={placement.mode === 'dock'} className="min-h-0 flex-1" />
-                            </ForemanCard>
-                        </div>
-                    )}
+                    {onRoutines && <ForemanBoardRoutines framed={framed} docked={placement.mode === 'dock'} hasCard={hasCard} />}
                 </div>
                 {pinned && details.mounted && (
                     <DetailsColumn label={tDetails('label', { name: tView('name', foremanName) })} open={detailsShown} slideIn={restoredOnce && details.slides} onClose={() => useSimpleDetailsStore.getState().setWanted(false)}>

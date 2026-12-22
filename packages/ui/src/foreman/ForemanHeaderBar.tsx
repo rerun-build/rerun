@@ -42,16 +42,7 @@ export type ForemanHeaderBarProps = {
  */
 export function ForemanHeaderBar({ anchor, orbState, orbPaused = false, onClose, closeDisabledReason, orbHiddenOnSheet = false, onGutter = false, actions, tabs, onDragPointerDown, onToggleSheetDetent }: ForemanHeaderBarProps) {
     const t = useKitTranslations()
-    const DesktopCloseIcon = CLOSE_ICONS[anchor]
     const draggable = Boolean(onDragPointerDown)
-    const closeButton = (
-        <Button variant="ghost" size="icon-sm" aria-label={t('foreman.header.closeChat')} disabled={Boolean(closeDisabledReason)} onClick={onClose}>
-            {/* Collapsing a side panel means nothing when the conversation is a sheet, or when it
-                floats: there it is a cross. */}
-            <DesktopCloseIcon className="size-3.5 max-md:hidden" />
-            <XIcon className="size-3.5 md:hidden" />
-        </Button>
-    )
 
     return (
         <div onPointerDown={onDragPointerDown} className={cn('absolute inset-x-0 top-0 z-20 flex flex-col', draggable && 'touch-none md:cursor-grab')}>
@@ -78,19 +69,7 @@ export function ForemanHeaderBar({ anchor, orbState, orbPaused = false, onClose,
             )}
             <div className="flex min-h-11 items-center justify-between px-3 py-2">
                 <div className="flex items-center gap-3">
-                    {closeDisabledReason ? (
-                        // Not on a sheet: a touch screen does not open the tooltip, it would leave a
-                        // greyed-out cross for no visible reason.
-                        <div className="max-md:hidden">
-                            <TooltipDisabledReason reason={closeDisabledReason} side="bottom">
-                                {closeButton}
-                            </TooltipDisabledReason>
-                        </div>
-                    ) : (
-                        <TooltipLabeled label={t('close')} side="bottom">
-                            {closeButton}
-                        </TooltipLabeled>
-                    )}
+                    <ForemanCloseButton anchor={anchor} onClose={onClose} closeDisabledReason={closeDisabledReason} />
                     {/* The deployed orb. It is not the target that closes the chat (the button next to it
                         and Escape are the only two exits, outside the funnel), so it stays decorative and
                         out of the tab order. */}
@@ -102,5 +81,33 @@ export function ForemanHeaderBar({ anchor, orbState, orbPaused = false, onClose,
             </div>
             {tabs}
         </div>
+    )
+}
+
+/** Closes the Chief of Staff's column: it folds a docked one away, and is a cross on a sheet or a floating window. */
+export function ForemanCloseButton({ anchor, onClose, closeDisabledReason }: Pick<ForemanHeaderBarProps, 'anchor' | 'onClose' | 'closeDisabledReason'>) {
+    const t = useKitTranslations()
+    const DesktopCloseIcon = CLOSE_ICONS[anchor]
+    const button = (
+        <Button variant="ghost" size="icon-sm" aria-label={t('foreman.header.closeChat')} disabled={Boolean(closeDisabledReason)} onClick={onClose}>
+            {/* Collapsing a side panel means nothing when the conversation is a sheet, or when it
+                floats: there it is a cross. */}
+            <DesktopCloseIcon className="size-3.5 max-md:hidden" />
+            <XIcon className="size-3.5 md:hidden" />
+        </Button>
+    )
+    if (closeDisabledReason)
+        return (
+            // Not on a sheet: a touch screen does not open the tooltip, it would leave a greyed-out cross for no visible reason.
+            <div className="max-md:hidden">
+                <TooltipDisabledReason reason={closeDisabledReason} side="bottom">
+                    {button}
+                </TooltipDisabledReason>
+            </div>
+        )
+    return (
+        <TooltipLabeled label={t('close')} side="bottom">
+            {button}
+        </TooltipLabeled>
     )
 }
