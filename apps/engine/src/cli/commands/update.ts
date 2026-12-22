@@ -73,10 +73,10 @@ export async function installBrowser(layout: Layout): Promise<void> {
     run(install.command, install.args, { cwd: install.cwd })
 }
 
-const DESKTOP_PACKAGES = ['openbox', 'x11vnc', 'xdotool', 'thunar', 'xfce4-terminal', 'adwaita-icon-theme', 'tint2', 'hsetroot', 'curl', 'maim']
+const DESKTOP_PACKAGES = ['openbox', 'x11vnc', 'xdotool', 'thunar', 'xfce4-terminal', 'adwaita-icon-theme', 'tint2', 'hsetroot', 'curl', 'maim', 'x11-xserver-utils']
 
-// The dock, the wallpaper and the screen capture are checked too, so a box that got its desktop before they existed installs them.
-const desktopInstalled = (): boolean => ['openbox', 'x11vnc', 'xdotool', 'tint2', 'hsetroot', 'maim'].every(hasCommand)
+// The dock, the wallpaper, the screen capture and xmodmap (each typed character outside the keymap gets a key) are checked too, so a box that got its desktop before they existed installs them.
+const desktopInstalled = (): boolean => ['openbox', 'x11vnc', 'xdotool', 'tint2', 'hsetroot', 'maim', 'xmodmap'].every(hasCommand)
 
 const desktopInstallable = (): boolean => process.platform === 'linux' && hasCommand('apt-get')
 

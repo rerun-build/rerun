@@ -10,7 +10,45 @@ const state = vi.hoisted(() => ({
     windowNameFails: false,
     failing: null as string | null,
     png: Buffer.alloc(0),
+    display: ':42',
+    keymap: '',
+    xmodmapFails: false,
+    bindingFails: false,
+    reloadFails: false,
 }))
+
+const DUMPED_KEYMAP = 'xkb_keymap { xkb_keycodes { include "evdev" }; };\n'
+
+// A keymap the way `xmodmap -pke` prints it: two keys in use, the others free, the first three kept in reserve.
+const FRESH_KEYMAP = ['keycode  38 = a A a A', 'keycode  39 = s S s S', 'keycode 247 =', 'keycode 248 =', 'keycode 249 =', 'keycode 250 =', 'keycode 251 =', 'keycode 252 = ', 'keycode 253 ='].join('\n')
+
+const keysymValue = (name: string): number => {
+    const unicode = /^U([0-9A-F]+)$/.exec(name)
+    if (!unicode) return name.codePointAt(0)!
+    const codePoint = parseInt(unicode[1]!, 16)
+    return codePoint < 0x100 ? codePoint : 0x1000000 + codePoint
+}
+
+// The same keymap the way `xmodmap -pk` prints it, keysyms in hex.
+const printedKeymap = (): string =>
+    state.keymap
+        .split('\n')
+        .map(line => {
+            const [, keycode, names] = /^keycode\s+(\d+)\s*=(.*)$/.exec(line)!
+            const symbols = names!.trim().split(/\s+/).filter(Boolean)
+            return `    ${keycode!.padStart(3)}    \t${symbols.map(name => `0x${keysymValue(name).toString(16).padStart(4, '0')} (${name})\t`).join('')}`
+        })
+        .join('\n')
+
+const emptyKeys = (): number[] => [...state.keymap.matchAll(/^keycode\s+(\d+)\s*=\s*$/gm)].map(([, keycode]) => Number(keycode))
+
+// What `xmodmap -e "keycode N = …"` does to the screen's keymap: XKB copies the levels into its second group.
+function bindOnScreen(args: string[]): void {
+    for (const expression of args.filter((_, i) => args[i - 1] === '-e')) {
+        const [, keycode, symbols] = /^keycode (\d+) =(.*)$/.exec(expression)!
+        state.keymap = state.keymap.replace(new RegExp(`^keycode\\s+${keycode}\\s*=.*$`, 'm'), `${expression}${symbols}`)
+    }
+}
 
 vi.mock('node:child_process', () => ({
     execFile: (command: string, args: string[], options: { env: Record<string, string>; signal?: AbortSignal }, done: (err: Error | null, stdout: Buffer) => void) => {
@@ -18,6 +56,17 @@ vi.mock('node:child_process', () => ({
         state.calls.push(call)
         const answer = () => {
             if (command === 'maim') return done(null, state.png)
+            if (command === 'xmodmap') {
+                if (state.xmodmapFails) return done(new Error('spawn xmodmap ENOENT'), Buffer.alloc(0))
+                if (args[0] === '-pk') return done(null, Buffer.from(`There are 7 KeySyms per KeyCode; KeyCodes range from 8 to 255.\n\n    KeyCode\tKeysym (Keysym)\t...\n    Value  \tValue   (Name) \t...\n\n${printedKeymap()}\n`))
+                if (state.bindingFails) return done(new Error('xmodmap: bad keysym'), Buffer.alloc(0))
+                bindOnScreen(args)
+                return done(null, Buffer.alloc(0))
+            }
+            if (command === 'xkbcomp') {
+                if (state.reloadFails) return done(new Error('spawn xkbcomp ENOENT'), Buffer.alloc(0))
+                return done(null, Buffer.from(args[0] === '-xkb' ? DUMPED_KEYMAP : ''))
+            }
             if (state.failing === args[0]) return done(new Error(`${args[0]} failed`), Buffer.alloc(0))
             if (args[0] === 'getdisplaygeometry') return done(null, Buffer.from(state.geometry))
             if (args[0] === 'getmouselocation') return done(null, Buffer.from(`X=10\nY=20\nSCREEN=0\n${state.pointerWindow ? `WINDOW=${state.pointerWindow}\n` : ''}`))
@@ -37,7 +86,7 @@ vi.mock('node:child_process', () => ({
 
 vi.mock('./session.js', () => ({
     SCREEN_CAPTURE_BINARY: 'maim',
-    ensureDesktop: async () => ({ display: ':42', vncPort: 5942 }),
+    ensureDesktop: async () => ({ display: state.display, vncPort: 5942 }),
     desktopEnv: (display: string) => ({ DISPLAY: display }),
 }))
 
@@ -61,6 +110,11 @@ beforeEach(() => {
     state.windowName = 'Chromium'
     state.windowNameFails = false
     state.failing = null
+    state.display = ':42'
+    state.keymap = FRESH_KEYMAP
+    state.xmodmapFails = false
+    state.bindingFails = false
+    state.reloadFails = false
 })
 
 describe('controlScreen', () => {
@@ -178,6 +232,139 @@ describe('keyboard', () => {
         const typed = state.calls.at(-1)!
         expect(typed.args).toEqual(['type', '--delay', '12', '--file', '-'])
         expect(typed.input).toBe('exec rm -rf /')
+    })
+
+    describe('characters the keymap lacks', () => {
+        let screens = 0
+        const onFreshScreen = () => {
+            state.display = `:${100 + ++screens}`
+            return controlScreen('a1')
+        }
+        const xmodmapCalls = () => state.calls.filter(call => call.command === 'xmodmap').map(call => call.args.join(' '))
+        const typed = () => state.calls.filter(call => call.command === 'xdotool' && call.args[0] === 'type').map(call => call.input)
+
+        it('gives each one a key of its own, the same keysym on both levels, before typing the text whole', async () => {
+            await typeText(await onFreshScreen(), 'Größe Äpfel')
+            expect(xmodmapCalls()).toEqual(['-pk', '-e keycode 250 = U00F6 U00F6 -e keycode 251 = U00DF U00DF -e keycode 252 = U00C4 U00C4'])
+            expect(state.calls.findIndex(call => call.command === 'xdotool' && call.args[0] === 'type')).toBeGreaterThan(state.calls.findLastIndex(call => call.command === 'xkbcomp'))
+            expect(typed()).toEqual(['Größe Äpfel'])
+        })
+
+        it('loads the keymap again as it stands once keys are bound, so every app reads the new keys', async () => {
+            await typeText(await onFreshScreen(), 'Größe')
+            const commands = state.calls.map(call => call.command).filter(command => command !== 'xdotool')
+            expect(commands).toEqual(['xmodmap', 'xmodmap', 'xkbcomp', 'xkbcomp'])
+            const [dump, load] = state.calls.filter(call => call.command === 'xkbcomp')
+            expect(dump!.args).toEqual(['-xkb', dump!.display, '-'])
+            expect(load!.args).toEqual(['-w', '0', '-', dump!.display])
+            expect(load!.input).toBe(DUMPED_KEYMAP)
+        })
+
+        it('types the rest the old way when the keymap cannot be loaded again', async () => {
+            state.reloadFails = true
+            await typeText(await onFreshScreen(), 'äöüß ñé')
+            expect(typed()).toEqual(['äöüß ñé'])
+        })
+
+        it('loads nothing again when every character already has its key', async () => {
+            const control = await onFreshScreen()
+            await typeText(control, 'Grüße')
+            state.calls.length = 0
+            await typeText(control, 'Süß')
+            expect(state.calls.some(call => call.command === 'xkbcomp')).toBe(false)
+        })
+
+        it('binds a character once per screen', async () => {
+            const control = await onFreshScreen()
+            await typeText(control, 'Grüße')
+            state.calls.length = 0
+            await typeText(control, 'Süß')
+            expect(xmodmapCalls()).toEqual(['-pk'])
+            expect(typed()).toEqual(['Süß'])
+        })
+
+        it('leaves the keymap alone for plain ASCII', async () => {
+            await typeText(await onFreshScreen(), 'Hello, world\n\tbye')
+            expect(xmodmapCalls()).toEqual([])
+        })
+
+        it('binds again a key the screen lost when it restarted', async () => {
+            const control = await onFreshScreen()
+            await typeText(control, 'é')
+            state.keymap = FRESH_KEYMAP
+            state.calls.length = 0
+            await typeText(control, 'é')
+            expect(xmodmapCalls()).toEqual(['-pk', '-e keycode 250 = U00E9 U00E9'])
+        })
+
+        it('takes back the oldest key the text does not need once every key is in use', async () => {
+            const control = await onFreshScreen()
+            await typeText(control, 'äöüß')
+            state.calls.length = 0
+            await typeText(control, 'ßñ')
+            expect(xmodmapCalls()).toEqual(['-pk', '-e keycode 250 = U00F1 U00F1'])
+        })
+
+        it('types in pieces when the text needs more keys than the screen has', async () => {
+            await typeText(await onFreshScreen(), 'äöüß ñé')
+            expect(xmodmapCalls()).toEqual([
+                '-pk',
+                '-e keycode 250 = U00E4 U00E4 -e keycode 251 = U00F6 U00F6 -e keycode 252 = U00FC U00FC -e keycode 253 = U00DF U00DF',
+                '-e keycode 250 = U00F1 U00F1 -e keycode 251 = U00E9 U00E9',
+            ])
+            expect(typed()).toEqual(['äöüß ', 'ñé'])
+            expect(emptyKeys()).toEqual([247, 248, 249])
+        })
+
+        it('types the old way on a screen without a free key', async () => {
+            state.keymap = 'keycode  38 = a A a A'
+            await typeText(await onFreshScreen(), 'Grüße')
+            expect(xmodmapCalls()).toEqual(['-pk'])
+            expect(typed()).toEqual(['Grüße'])
+        })
+
+        it('leaves the last free keys to xdotool and to the person at the screen', async () => {
+            state.keymap = ['keycode  38 = a A a A', 'keycode 250 =', 'keycode 251 =', 'keycode 252 ='].join('\n')
+            await typeText(await onFreshScreen(), 'Grüße')
+            expect(xmodmapCalls()).toEqual(['-pk'])
+            expect(typed()).toEqual(['Grüße'])
+        })
+
+        it('reads what a key holds after a binding stopped halfway, instead of what it was meant to hold', async () => {
+            const control = await onFreshScreen()
+            await typeText(control, 'äöüß')
+            const stop = new AbortController()
+            state.bindingFails = true
+            stop.abort()
+            await expect(typeText({ ...control, signal: stop.signal }, 'ñ')).rejects.toThrow()
+            state.bindingFails = false
+            state.calls.length = 0
+            await typeText(control, 'ñä')
+            expect(xmodmapCalls()).toEqual(['-pk', '-e keycode 251 = U00F1 U00F1'])
+            expect(typed()).toEqual(['ñä'])
+        })
+
+        it('still types the text when xmodmap is missing', async () => {
+            state.xmodmapFails = true
+            await typeText(await onFreshScreen(), 'Grüße')
+            expect(typed()).toEqual(['Grüße'])
+        })
+
+        it('types the rest of the text when a binding fails, and binds afresh on the next call', async () => {
+            const control = await onFreshScreen()
+            state.bindingFails = true
+            await typeText(control, 'äöüß ñé')
+            expect(typed()).toEqual(['äöüß ñé'])
+            state.bindingFails = false
+            state.calls.length = 0
+            await typeText(control, 'ä')
+            expect(xmodmapCalls()).toEqual(['-pk', '-e keycode 250 = U00E4 U00E4'])
+        })
+
+        it('names characters past the first plane by their full code point', async () => {
+            await typeText(await onFreshScreen(), '😀')
+            expect(xmodmapCalls()).toEqual(['-pk', '-e keycode 250 = U1F600 U1F600'])
+        })
     })
 
     it('presses each combo in a call of its own, under the names xdotool knows', async () => {

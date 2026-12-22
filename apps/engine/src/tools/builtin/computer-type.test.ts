@@ -31,6 +31,16 @@ describe('computer', () => {
         expect(state.calls).toHaveLength(1)
     })
 
+    it('cuts the pieces between characters, so an emoji on the boundary arrives whole', async () => {
+        const built = build(ctxWith())
+        const text = `${'x'.repeat(39)}😀Grüße`
+        expect((await settled(act(built, { action: 'type', text }))).status).toBe('done')
+        expect(state.calls).toEqual([
+            ['type', `${'x'.repeat(39)}😀`],
+            ['type', 'Grüße'],
+        ])
+    })
+
     it('types a coworker variable into the page without the value entering the tool call or its result', async () => {
         const built = build(ctxWith('a1', {}, {}, { ATLANTIC_TOKEN: '839201' }))
         const result = await settled(act(built, { action: 'type', secret: 'ATLANTIC_TOKEN' }))

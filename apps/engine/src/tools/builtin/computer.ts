@@ -126,9 +126,11 @@ async function handsFree(agentId: string, signal: AbortSignal | undefined): Prom
 }
 
 async function typeUnlessDriven(agentId: string, control: ScreenControl, text: string, signal: AbortSignal | undefined): Promise<void> {
-    for (let start = 0; start < text.length; start += TYPE_CHUNK) {
+    // By code point: a cut through the two halves of an emoji would type two replacement characters.
+    const chars = Array.from(text)
+    for (let start = 0; start < chars.length; start += TYPE_CHUNK) {
         if (!(await handsFree(agentId, signal))) throw new ControlRefusal(HUMAN_DRIVING)
-        await typeText(control, text.slice(start, start + TYPE_CHUNK))
+        await typeText(control, chars.slice(start, start + TYPE_CHUNK).join(''))
     }
 }
 
