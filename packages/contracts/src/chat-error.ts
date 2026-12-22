@@ -122,7 +122,7 @@ export const CUSTOM_ENDPOINT_REFUSED = 'Custom endpoint refused the request'
 // "The 'gpt-6-astra' model is not supported when using Codex with a ChatGPT account".
 // Shared with the engine's `classifyProviderError`, so both ends agree.
 export const SUBSCRIPTION_LIMIT =
-    /hit your (?:session|weekly|opus|sonnet|usage) limit|usage limit reached|usage_limit_exceeded|5-hour limit|quota exceeded|monthly spend limit|usage credits|not supported when using codex with a chatgpt account|does not exist or you do not have access|opencode console credits used up|opencode go limit reached|active opencode go subscription is required|openai api credits used up|no credits remaining|insufficient_quota|credit balance is too low|workspace is out of credits\. (?:add credits to continue|ask your workspace owner)|hit your spend cap set (?:in|by)|grok weekly limit reached|no grok subscription on this xai account|grok plan does not include|google ai plan limit reached|google ai plan does not include|google needs to verify this account|kimi code limit reached|no kimi code plan on this kimi account|kimi code plan does not include|azure resource has no deployment|microsoft 365 copilot limit reached|microsoft 365 copilot does not serve|no microsoft 365 copilot licence on this account/i
+    /hit your (?:session|weekly|opus|sonnet|usage) limit|usage limit reached|usage_limit_exceeded|5-hour limit|quota exceeded|monthly spend limit|usage credits|not supported when using codex with a chatgpt account|does not exist or you do not have access|opencode console credits used up|opencode go limit reached|active opencode go subscription is required|openai api credits used up|no credits remaining|insufficient_quota|credit balance is too low|reached your specified (?:workspace )?api usage limits|workspace is out of credits\. (?:add credits to continue|ask your workspace owner)|hit your spend cap set (?:in|by)|grok weekly limit reached|no grok subscription on this xai account|grok plan does not include|google ai plan limit reached|google ai plan does not include|google needs to verify this account|kimi code limit reached|no kimi code plan on this kimi account|kimi code plan does not include|azure resource has no deployment|microsoft 365 copilot limit reached|microsoft 365 copilot does not serve|no microsoft 365 copilot licence on this account/i
 
 // The subset of `SUBSCRIPTION_LIMIT` that names OpenAI: the engine's sentence, or OpenAI's own one,
 // which points at platform.openai.com. An OpenAI-compatible gateway answering `insufficient_quota`
@@ -132,6 +132,10 @@ export const OPENAI_API_CREDITS = /openai api credits used up|no credits remaini
 // Anthropic's own sentence for an API account with no credit, answered as a 400 rather than a 402,
 // so nothing but the text tells it from a malformed request.
 export const ANTHROPIC_API_CREDITS = /credit balance is too low to access the anthropic api/i
+
+// Anthropic's sentence for a key at the spend limit its owner set in the Console, on the organization
+// or on one of its workspaces, a 400 as well.
+export const ANTHROPIC_API_SPEND_LIMIT = /reached your specified (?:workspace )?api usage limits/i
 
 // An Anthropic key created for every workspace of its organization: `/v1/models` lists the models
 // for it, then every message needs an `anthropic-workspace-id` header the engine does not send. The

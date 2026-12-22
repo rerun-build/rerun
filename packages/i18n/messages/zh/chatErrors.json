@@ -78,15 +78,18 @@
             "opencode": "已达到 OpenCode Go 上限",
             "openaiCredits": "OpenAI API 积分已用完",
             "anthropicCredits": "Anthropic API 积分已用完",
+            "anthropicSpend": "已达到 Anthropic API 消费上限",
             "grokNoSubscription": "没有 Grok 订阅",
+            "kimiNoPlan": "没有 Kimi Code 套餐",
             "googleFreeTier": "{model} 不在 Google 的免费层级中",
-            "antigravityVerify": "Google 需要验证此账号",
-            "kimiNoPlan": "没有 Kimi Code 套餐"
+            "antigravityVerify": "Google 需要验证此账号"
         },
         "messages": {
             "openaiCredits": "您的 OpenAI API 账号已没有积分。请在 platform.openai.com 上添加积分，或将此同事切换到其他模型。",
             "anthropicCredits": "您的 Anthropic API 账号已没有积分。请在 Anthropic Console 的 Billing 中添加积分，或将此同事切换到其他模型。",
+            "anthropicSpend": "您的 Anthropic API 密钥已达到在 Anthropic Console 中设置的消费上限。请在 Limits 中提高上限，或将此同事切换到其他模型。",
             "grokNoSubscription": "此 xAI 账户没有包含 Grok Build 的 Grok 订阅。请在 grok.com 订阅，或将此同事切换到其他提供商。",
+            "kimiNoPlan": "此 Kimi 账户没有包含 Kimi Code 的套餐。请在 kimi.com 订阅 Plus 或更高套餐，或将此同事切换到其他提供商。",
             "googleFreeTier": "Google 的免费层级不包含 {model}。请为你的 AI Studio 密钥开启结算，或选择其他模型。",
             "chatgptCredits": "您的 ChatGPT 工作区已没有积分。请在 ChatGPT 中添加积分或请其所有者添加，或将此同事切换到其他模型。",
             "chatgptSpend": "您的 ChatGPT 工作区已达到消费上限。其所有者可以提高上限；在此期间，请将此同事切换到其他模型。",
@@ -103,14 +106,13 @@
             "spend": "您的组织已达到每月 {plan} 消费上限。管理员可以提高上限；在此期间，请将此同事切换到其他模型。",
             "weeklyResets": "您的 {plan} 套餐已达到每周上限。它将于 {resetsAt} 重置；在此之前，请将此同事切换到其他模型。",
             "weekly": "您的 {plan} 套餐已达到每周上限。在新的一周开始之前，请将此同事切换到其他模型。",
+            "monthlyResets": "您的 {plan} 套餐已达到每月上限。它将于 {resetsAt} 重置；在此之前，请将此同事切换到其他模型。",
+            "monthly": "您的 {plan} 套餐已达到每月上限。在新的一月开始之前，请将此同事切换到其他模型。",
             "model": "您的 {plan} 套餐已达到 {model} 上限。其他 {plan} 模型仍可运行：请切换到其中之一。",
             "sessionResets": "您的 {plan} 套餐已用完当前用量窗口。它将于 {resetsAt} 恢复；在此期间，请将此同事切换到其他模型。",
             "session": "您的 {plan} 套餐已用完当前用量窗口。它会自动恢复；在此期间，请将此同事切换到其他模型。",
             "antigravityVerify": "在完成验证之前，Google 会暂时限制此账号。请用此账号打开 Antigravity 并发送一条消息，例如“你好”：Google 随后会开始验证。完成验证后，请在这里重新发送消息。如果没有开始验证，请在 {url} 确认您的年龄，并在不使用 VPN 或代理的情况下等待几分钟。",
-            "antigravityVerifyLink": "在您验证之前，Google 会暂时限制此账号。请打开 {url}，按 Google 的步骤操作，然后重新发送消息。",
-            "kimiNoPlan": "此 Kimi 账户没有包含 Kimi Code 的套餐。请在 kimi.com 订阅 Plus 或更高套餐，或将此同事切换到其他提供商。",
-            "monthlyResets": "您的 {plan} 套餐已达到每月上限。它将于 {resetsAt} 重置；在此之前，请将此同事切换到其他模型。",
-            "monthly": "您的 {plan} 套餐已达到每月上限。在新的一月开始之前，请将此同事切换到其他模型。"
+            "antigravityVerifyLink": "在您验证之前，Google 会暂时限制此账号。请打开 {url}，按 Google 的步骤操作，然后重新发送消息。"
         }
     }
 }

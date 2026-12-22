@@ -63,6 +63,13 @@ describe('explainRunError', () => {
         expect(usageLimit(`${KIMI_LIMIT}: 5-hour window`, 'kimi')).toBe(false)
     })
 
+    // A spend limit comes back on the first of the month, not with a window: the run stops on it (RER-1615).
+    it('waits for no window on an Anthropic key at its spend limit, whether its organization or its workspace set it', () => {
+        const usageLimit = (message: string) => explainRunError({ error: new Error(message), errorCode: RUN_ERROR_CODES.usageLimit }, on('anthropic'), undefined).outOfCredits
+        expect(usageLimit('You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.')).toBe(true)
+        expect(usageLimit('You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.')).toBe(true)
+    })
+
     it('says the disk is full only when it really is', () => {
         const error = new Error('SQLITE_FULL: database or disk is full')
         expect(explainRunError({ error }, on('anthropic'), undefined).error).toBe(error)

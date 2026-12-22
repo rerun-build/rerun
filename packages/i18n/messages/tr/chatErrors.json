@@ -78,15 +78,18 @@
             "opencode": "OpenCode Go sınırına ulaşıldı",
             "openaiCredits": "OpenAI API kredileri tükendi",
             "anthropicCredits": "Anthropic API kredileri tükendi",
+            "anthropicSpend": "Anthropic API harcama sınırına ulaşıldı",
             "grokNoSubscription": "Grok aboneliği yok",
+            "kimiNoPlan": "Kimi Code planı yok",
             "googleFreeTier": "{model}, Google'ın ücretsiz katmanında yok",
-            "antigravityVerify": "Google bu hesabı doğrulamalı",
-            "kimiNoPlan": "Kimi Code planı yok"
+            "antigravityVerify": "Google bu hesabı doğrulamalı"
         },
         "messages": {
             "openaiCredits": "OpenAI API hesabınızda kredi kalmadı. platform.openai.com üzerinden kredi ekleyin veya bu coworker'ı başka bir modele geçirin.",
             "anthropicCredits": "Anthropic API hesabınızda kredi kalmadı. Anthropic Console'da Billing bölümünden kredi ekleyin veya bu coworker'ı başka bir modele geçirin.",
+            "anthropicSpend": "Anthropic API anahtarınız, Anthropic Console'da belirlenen harcama sınırına ulaştı. Sınırı Limits bölümünden artırın veya bu coworker'ı başka bir modele geçirin.",
             "grokNoSubscription": "Bu xAI hesabının Grok Build'i içeren bir Grok aboneliği yok. grok.com üzerinden abone olun veya bu coworker'ı başka bir sağlayıcıya geçirin.",
+            "kimiNoPlan": "Bu Kimi hesabının Kimi Code içeren bir planı yok. kimi.com üzerinden Plus veya üstüne abone olun ya da bu coworker'ı başka bir sağlayıcıya geçirin.",
             "googleFreeTier": "Google'ın ücretsiz katmanı {model} modelini içermiyor. AI Studio anahtarın için faturalandırmayı aç veya başka bir model seç.",
             "chatgptCredits": "ChatGPT çalışma alanınızda kredi kalmadı. ChatGPT'den kredi ekleyin, sahibinden isteyin veya bu coworker'ı başka bir modele geçirin.",
             "chatgptSpend": "ChatGPT çalışma alanınız harcama sınırına ulaştı. Sahibi sınırı yükseltebilir; bu arada bu coworker'ı başka bir modele geçirin.",
@@ -103,14 +106,13 @@
             "spend": "Kuruluşunuz aylık {plan} harcama sınırına ulaştı. Bir yönetici sınırı yükseltebilir; bu arada bu coworker'ı başka bir modele geçirin.",
             "weeklyResets": "{plan} planınız haftalık sınırına ulaştı. Sıfırlanma zamanı: {resetsAt}. O zamana kadar bu coworker'ı başka bir modele geçirin.",
             "weekly": "{plan} planınız haftalık sınırına ulaştı. Yeni hafta başlayana kadar bu coworker'ı başka bir modele geçirin.",
+            "monthlyResets": "{plan} planınız aylık sınırına ulaştı. Sıfırlanma zamanı: {resetsAt}. O zamana kadar bu coworker'ı başka bir modele geçirin.",
+            "monthly": "{plan} planınız aylık sınırına ulaştı. Yeni ay başlayana kadar bu coworker'ı başka bir modele geçirin.",
             "model": "{plan} planınız {model} sınırına ulaştı. Diğer {plan} modelleri hâlâ çalışıyor: bunlardan birine geçin.",
             "sessionResets": "{plan} planınız mevcut kullanım penceresini tüketti. Yenilenme zamanı: {resetsAt}. Bu arada bu coworker'ı başka bir modele geçirin.",
             "session": "{plan} planınız mevcut kullanım penceresini tüketti. Kendiliğinden yenilenecek; bu arada bu coworker'ı başka bir modele geçirin.",
             "antigravityVerify": "Google, doğrulanana kadar bu hesabı bekletiyor. Antigravity'yi bu hesapla açıp ona \"merhaba\" gibi bir mesaj gönderin: Google o zaman doğrulamayı başlatır. Doğrulamayı tamamlayın, ardından mesajınızı burada yeniden gönderin. Doğrulama başlamazsa yaşınızı {url} adresinde onaylayın ve VPN veya proxy olmadan birkaç dakika bekleyin.",
-            "antigravityVerifyLink": "Google, doğrulayana kadar bu hesabı bekletiyor. {url} adresini açın, Google'ın adımlarını izleyin, ardından mesajınızı yeniden gönderin.",
-            "kimiNoPlan": "Bu Kimi hesabının Kimi Code içeren bir planı yok. kimi.com üzerinden Plus veya üstüne abone olun ya da bu coworker'ı başka bir sağlayıcıya geçirin.",
-            "monthlyResets": "{plan} planınız aylık sınırına ulaştı. Sıfırlanma zamanı: {resetsAt}. O zamana kadar bu coworker'ı başka bir modele geçirin.",
-            "monthly": "{plan} planınız aylık sınırına ulaştı. Yeni ay başlayana kadar bu coworker'ı başka bir modele geçirin."
+            "antigravityVerifyLink": "Google, doğrulayana kadar bu hesabı bekletiyor. {url} adresini açın, Google'ın adımlarını izleyin, ardından mesajınızı yeniden gönderin."
         }
     }
 }

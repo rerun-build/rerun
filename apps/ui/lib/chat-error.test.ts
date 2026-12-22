@@ -272,6 +272,18 @@ describe('describeSubscriptionLimit', () => {
         }
     })
 
+    // An Anthropic API key at the spend limit its owner set (RER-1615), before and after the engine
+    // read it as a spent quota.
+    it('names an Anthropic API key at its spend limit', () => {
+        const spendLimit = 'You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.'
+        const workspaceSpendLimit = 'You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.'
+        for (const stored of [`Message failed: ProviderRefusedError: Provider returned error: ${spendLimit}`, `Message failed: AI_APICallError: ${spendLimit}`, `Message failed: AI_APICallError: ${workspaceSpendLimit}`]) {
+            expect(classifyChatError(stored)).toBe('usage_limit')
+            expect(describeSubscriptionLimit(stored)).toEqual({ plan: 'anthropic', scope: 'spend' })
+            expect(chatErrorTitle('usage_limit', stored)).toBe('Anthropic API spend limit reached')
+        }
+    })
+
     // An Anthropic key made for every workspace of its organization, which no run can use (RER-124).
     it('says an Anthropic key scoped to no workspace has to be replaced', () => {
         const stored = 'Message failed: ProviderRefusedError: Provider returned error: This API key is not scoped to a workspace, so this request must include the anthropic-workspace-id header with the ID of the workspace to use. Add the header, or use an API key that is scoped to a workspace.'
@@ -561,6 +573,7 @@ describe('the English copy of a spent subscription', () => {
         [{ plan: 'chatgpt', scope: 'session' }, 'ChatGPT usage limit reached', 'Your ChatGPT plan has used up its current usage window. It refills on its own; switch this coworker to another model in the meantime.'],
         [{ plan: 'openai', scope: 'credits' }, 'OpenAI API credits used up', 'Your OpenAI API account has no credits left. Add credits on platform.openai.com, or switch this coworker to another model.'],
         [{ plan: 'anthropic', scope: 'credits' }, 'Anthropic API credits used up', 'Your Anthropic API account has no credits left. Add credits in the Anthropic Console under Billing, or switch this coworker to another model.'],
+        [{ plan: 'anthropic', scope: 'spend' }, 'Anthropic API spend limit reached', 'Your Anthropic API key reached the spend limit set in the Anthropic Console. Raise it under Limits, or switch this coworker to another model.'],
     ]
 
     it.each(cases)('%o', (limit, title, message) => {

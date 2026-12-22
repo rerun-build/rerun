@@ -34,7 +34,9 @@ export function explainRunError(failure: RunFailure, { provider, connection }: O
     if (unreachable) error = unreachable
     const outOfCredits = errorCode === RUN_ERROR_CODES.usageLimit ? (openAiCreditsError(provider, error) ?? chatGptWorkspaceError(provider, error)) : null
     if (outOfCredits) error = outOfCredits
-    const noPlan = errorCode === RUN_ERROR_CODES.usageLimit && describeSubscriptionLimit(errorMessageOf(error)).scope === 'no_subscription'
+    const limit = errorCode === RUN_ERROR_CODES.usageLimit ? describeSubscriptionLimit(errorMessageOf(error)) : null
+    // An Anthropic key at its spend limit gets its access back on the first of the month, or when its owner raises the limit.
+    const stopsForGood = limit?.scope === 'no_subscription' || (limit?.plan === 'anthropic' && limit.scope === 'spend')
     // A run whose writes failed for want of space says so instead of SQLITE_FULL.
     if (isDiskFullError(error) && diskIsShortNow()) error = new Error(DISK_FULL_MESSAGE)
     // A model that timed out on a loaded machine: the machine made the engine late, not the provider,
@@ -43,7 +45,7 @@ export function explainRunError(failure: RunFailure, { provider, connection }: O
         error = new Error(MACHINE_BUSY_MESSAGE)
         errorCode = null
     }
-    return { error, errorCode: errorCode ?? null, outOfCredits: outOfCredits !== null || noPlan }
+    return { error, errorCode: errorCode ?? null, outOfCredits: outOfCredits !== null || stopsForGood }
 }
 
 // What a failure says about the connection the run billed, kept for the runs that follow.

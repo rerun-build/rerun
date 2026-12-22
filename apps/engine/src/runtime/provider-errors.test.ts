@@ -28,6 +28,8 @@ const openAiQuotaBody = (message: string) => ({ error: { message, type: 'insuffi
 const afterRetries = (lastError: unknown) => new RetryError({ message: `Failed after 3 attempts. Last error: ${errorMessageOf(lastError)}`, reason: 'maxRetriesExceeded', errors: [lastError] })
 
 const ANTHROPIC_NO_CREDIT = 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'
+const ANTHROPIC_SPEND_LIMIT = 'You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.'
+const ANTHROPIC_WORKSPACE_SPEND_LIMIT = 'You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.'
 const ANTHROPIC_KEY_NOT_SCOPED = 'This API key is not scoped to a workspace, so this request must include the anthropic-workspace-id header with the ID of the workspace to use. Add the header, or use an API key that is scoped to a workspace.'
 const anthropic400 = (message: string) => apiError({ statusCode: 400, message, responseBody: JSON.stringify({ type: 'error', error: { type: 'invalid_request_error', message } }) })
 
@@ -226,6 +228,13 @@ describe('classifyProviderError', () => {
     // stored as refusals, the chat told the user to switch models.
     it('reads an Anthropic account with no credit as a spent quota', () => {
         expect(classifyProviderError('anthropic', anthropic400(ANTHROPIC_NO_CREDIT))).toBe(RUN_ERROR_CODES.usageLimit)
+    })
+
+    // A key at the spend limit its owner set answered as a refusal, so no backup took the turn (RER-1615).
+    it.each([ANTHROPIC_SPEND_LIMIT, ANTHROPIC_WORKSPACE_SPEND_LIMIT])('reads an Anthropic key at its spend limit as a spent quota a backup takes over from: %s', message => {
+        const code = classifyProviderError('anthropic', anthropic400(message))
+        expect(code).toBe(RUN_ERROR_CODES.usageLimit)
+        expect(switchReasonOf(code)).toBe('limit')
     })
 
     it('reads an Anthropic key scoped to no workspace as a key to replace', () => {

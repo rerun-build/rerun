@@ -78,15 +78,18 @@
             "opencode": "OpenCode Goの上限に達しました",
             "openaiCredits": "OpenAI APIのクレジットを使い切りました",
             "anthropicCredits": "Anthropic APIのクレジットを使い切りました",
+            "anthropicSpend": "Anthropic APIの支出上限に達しました",
             "grokNoSubscription": "Grokのサブスクリプションがありません",
+            "kimiNoPlan": "Kimi Codeのプランがありません",
             "googleFreeTier": "{model}はGoogleの無料枠に含まれていません",
-            "antigravityVerify": "Googleでこのアカウントの確認が必要です",
-            "kimiNoPlan": "Kimi Codeのプランがありません"
+            "antigravityVerify": "Googleでこのアカウントの確認が必要です"
         },
         "messages": {
             "openaiCredits": "OpenAI APIアカウントのクレジットが残っていません。platform.openai.comでクレジットを追加するか、このコワーカーを別のモデルに切り替えてください。",
             "anthropicCredits": "Anthropic APIアカウントのクレジットが残っていません。Anthropic ConsoleのBillingでクレジットを追加するか、このコワーカーを別のモデルに切り替えてください。",
+            "anthropicSpend": "Anthropic APIキーが、Anthropic Consoleで設定した支出上限に達しました。Limitsで上限を引き上げるか、このコワーカーを別のモデルに切り替えてください。",
             "grokNoSubscription": "このxAIアカウントには、Grok Buildを含むGrokのサブスクリプションがありません。grok.comで登録するか、このコワーカーを別のプロバイダーに切り替えてください。",
+            "kimiNoPlan": "このKimiアカウントには、Kimi Codeを含むプランがありません。kimi.comでPlus以上に登録するか、このコワーカーを別のプロバイダーに切り替えてください。",
             "googleFreeTier": "Googleの無料枠には{model}が含まれていません。AI Studioキーの課金を有効にするか、別のモデルを選択してください。",
             "chatgptCredits": "ChatGPTワークスペースのクレジットが残っていません。ChatGPTでクレジットを追加するかオーナーに依頼するか、このコワーカーを別のモデルに切り替えてください。",
             "chatgptSpend": "ChatGPTワークスペースが支出上限に達しました。オーナーが上限を引き上げられます。それまでは、このコワーカーを別のモデルに切り替えてください。",
@@ -103,14 +106,13 @@
             "spend": "組織が{plan}の月間支出上限に達しました。管理者が上限を引き上げられます。それまでは、このコワーカーを別のモデルに切り替えてください。",
             "weeklyResets": "{plan}プランが週間上限に達しました。リセット日時は{resetsAt}です。それまでは、このコワーカーを別のモデルに切り替えてください。",
             "weekly": "{plan}プランが週間上限に達しました。週が切り替わるまで、このコワーカーを別のモデルに切り替えてください。",
+            "monthlyResets": "{plan}プランが月間上限に達しました。リセット日時は{resetsAt}です。それまでは、このコワーカーを別のモデルに切り替えてください。",
+            "monthly": "{plan}プランが月間上限に達しました。月が切り替わるまで、このコワーカーを別のモデルに切り替えてください。",
             "model": "{plan}プランが{model}の上限に達しました。{plan}の他のモデルは引き続き使えるので、そのいずれかに切り替えてください。",
             "sessionResets": "{plan}プランの現在の使用枠を使い切りました。{resetsAt}に回復します。それまでは、このコワーカーを別のモデルに切り替えてください。",
             "session": "{plan}プランの現在の使用枠を使い切りました。自動的に回復します。それまでは、このコワーカーを別のモデルに切り替えてください。",
             "antigravityVerify": "このアカウントは確認が済むまでGoogleに保留されています。このアカウントでAntigravityを開き、「こんにちは」などのメッセージを送信すると、Googleが確認を始めます。確認を完了してから、ここでもう一度メッセージを送信してください。確認が始まらない場合は、{url} で年齢を確認し、VPNやプロキシを使わずに数分待ってください。",
-            "antigravityVerifyLink": "このアカウントは確認が済むまでGoogleに保留されています。{url}を開き、Googleの手順に従ってから、もう一度メッセージを送信してください。",
-            "kimiNoPlan": "このKimiアカウントには、Kimi Codeを含むプランがありません。kimi.comでPlus以上に登録するか、このコワーカーを別のプロバイダーに切り替えてください。",
-            "monthlyResets": "{plan}プランが月間上限に達しました。リセット日時は{resetsAt}です。それまでは、このコワーカーを別のモデルに切り替えてください。",
-            "monthly": "{plan}プランが月間上限に達しました。月が切り替わるまで、このコワーカーを別のモデルに切り替えてください。"
+            "antigravityVerifyLink": "このアカウントは確認が済むまでGoogleに保留されています。{url}を開き、Googleの手順に従ってから、もう一度メッセージを送信してください。"
         }
     }
 }

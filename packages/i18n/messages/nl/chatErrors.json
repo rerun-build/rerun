@@ -78,15 +78,18 @@
             "opencode": "OpenCode Go-limiet bereikt",
             "openaiCredits": "OpenAI API-tegoed op",
             "anthropicCredits": "Anthropic API-tegoed op",
+            "anthropicSpend": "Anthropic API-uitgavenlimiet bereikt",
             "grokNoSubscription": "Geen Grok-abonnement",
+            "kimiNoPlan": "Geen Kimi Code-abonnement",
             "googleFreeTier": "{model} zit niet in de gratis laag van Google",
-            "antigravityVerify": "Google moet dit account verifiëren",
-            "kimiNoPlan": "Geen Kimi Code-abonnement"
+            "antigravityVerify": "Google moet dit account verifiëren"
         },
         "messages": {
             "openaiCredits": "Je OpenAI API-account heeft geen tegoed meer. Voeg credits toe op platform.openai.com, of zet deze coworker op een ander model.",
             "anthropicCredits": "Je Anthropic API-account heeft geen tegoed meer. Voeg credits toe in de Anthropic Console onder Billing, of zet deze coworker op een ander model.",
+            "anthropicSpend": "Je Anthropic API-sleutel heeft de uitgavenlimiet uit de Anthropic Console bereikt. Verhoog die onder Limits, of zet deze coworker op een ander model.",
             "grokNoSubscription": "Dit xAI-account heeft geen Grok-abonnement met Grok Build. Neem een abonnement op grok.com, of zet deze coworker op een andere provider.",
+            "kimiNoPlan": "Dit Kimi-account heeft geen abonnement met Kimi Code. Neem Plus of hoger op kimi.com, of zet deze coworker op een andere provider.",
             "googleFreeTier": "De gratis laag van Google bevat {model} niet. Zet facturering aan voor je AI Studio-sleutel, of kies een ander model.",
             "chatgptCredits": "Je ChatGPT-workspace heeft geen tegoed meer. Voeg credits toe in ChatGPT of vraag de eigenaar dat te doen, of zet deze coworker op een ander model.",
             "chatgptSpend": "Je ChatGPT-workspace heeft zijn uitgavenlimiet bereikt. De eigenaar kan die verhogen; zet deze coworker in de tussentijd op een ander model.",
@@ -103,14 +106,13 @@
             "spend": "Je organisatie heeft haar maandelijkse {plan}-uitgavenlimiet bereikt. Een beheerder kan die verhogen; zet deze coworker in de tussentijd op een ander model.",
             "weeklyResets": "Je {plan}-abonnement heeft zijn weeklimiet bereikt. Die wordt gereset op {resetsAt}; zet deze coworker tot dan op een ander model.",
             "weekly": "Je {plan}-abonnement heeft zijn weeklimiet bereikt. Zet deze coworker op een ander model tot de nieuwe week begint.",
+            "monthlyResets": "Je {plan}-abonnement heeft zijn maandlimiet bereikt. Die wordt gereset op {resetsAt}; zet deze coworker tot dan op een ander model.",
+            "monthly": "Je {plan}-abonnement heeft zijn maandlimiet bereikt. Zet deze coworker op een ander model tot de nieuwe maand begint.",
             "model": "Je {plan}-abonnement heeft zijn limiet voor {model} bereikt. De andere {plan}-modellen werken nog: stap over op een daarvan.",
             "sessionResets": "Je {plan}-abonnement heeft het huidige gebruiksvenster opgemaakt. Het vult zich weer om {resetsAt}; zet deze coworker in de tussentijd op een ander model.",
             "session": "Je {plan}-abonnement heeft het huidige gebruiksvenster opgemaakt. Het vult zich vanzelf weer; zet deze coworker in de tussentijd op een ander model.",
             "antigravityVerify": "Google houdt dit account tegen tot het geverifieerd is. Open Antigravity met dit account en stuur het een bericht, zoals \"hoi\": Google start dan zijn controle. Rond die af en verstuur je bericht hier opnieuw. Start er geen controle, bevestig dan je leeftijd op {url} en wacht een paar minuten zonder VPN of proxy.",
-            "antigravityVerifyLink": "Google houdt dit account tegen tot je het verifieert. Open {url}, volg de stappen van Google en verstuur je bericht opnieuw.",
-            "kimiNoPlan": "Dit Kimi-account heeft geen abonnement met Kimi Code. Neem Plus of hoger op kimi.com, of zet deze coworker op een andere provider.",
-            "monthlyResets": "Je {plan}-abonnement heeft zijn maandlimiet bereikt. Die wordt gereset op {resetsAt}; zet deze coworker tot dan op een ander model.",
-            "monthly": "Je {plan}-abonnement heeft zijn maandlimiet bereikt. Zet deze coworker op een ander model tot de nieuwe maand begint."
+            "antigravityVerifyLink": "Google houdt dit account tegen tot je het verifieert. Open {url}, volg de stappen van Google en verstuur je bericht opnieuw."
         }
     }
 }

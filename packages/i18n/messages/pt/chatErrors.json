@@ -78,15 +78,18 @@
             "opencode": "Limite do OpenCode Go atingido",
             "openaiCredits": "Créditos da API da OpenAI esgotados",
             "anthropicCredits": "Créditos da API da Anthropic esgotados",
+            "anthropicSpend": "Limite de gastos da API da Anthropic atingido",
             "grokNoSubscription": "Sem assinatura do Grok",
+            "kimiNoPlan": "Sem plano do Kimi Code",
             "googleFreeTier": "{model} não está no nível gratuito do Google",
-            "antigravityVerify": "O Google precisa verificar esta conta",
-            "kimiNoPlan": "Sem plano do Kimi Code"
+            "antigravityVerify": "O Google precisa verificar esta conta"
         },
         "messages": {
             "openaiCredits": "Sua conta da API da OpenAI não tem mais créditos. Adicione créditos em platform.openai.com ou mude este coworker para outro modelo.",
             "anthropicCredits": "Sua conta da API da Anthropic não tem mais créditos. Adicione créditos no console da Anthropic, em Billing, ou mude este coworker para outro modelo.",
+            "anthropicSpend": "Sua chave da API da Anthropic atingiu o limite de gastos definido no console da Anthropic. Aumente-o em Limits ou mude este coworker para outro modelo.",
             "grokNoSubscription": "Esta conta xAI não tem uma assinatura do Grok que inclua o Grok Build. Assine em grok.com ou mude este coworker para outro provedor.",
+            "kimiNoPlan": "Esta conta Kimi não tem um plano que inclua o Kimi Code. Assine o Plus ou superior em kimi.com ou mude este coworker para outro provedor.",
             "googleFreeTier": "O nível gratuito do Google não inclui {model}. Ative o faturamento da sua chave do AI Studio, ou escolha outro modelo.",
             "chatgptCredits": "Seu workspace do ChatGPT não tem mais créditos. Adicione créditos no ChatGPT ou peça ao proprietário, ou mude este coworker para outro modelo.",
             "chatgptSpend": "Seu workspace do ChatGPT atingiu o limite de gastos. O proprietário pode aumentá-lo; enquanto isso, mude este coworker para outro modelo.",
@@ -103,14 +106,13 @@
             "spend": "Sua organização atingiu o limite mensal de gastos do {plan}. Um admin pode aumentá-lo; enquanto isso, mude este coworker para outro modelo.",
             "weeklyResets": "Seu plano {plan} atingiu o limite semanal. Ele é renovado {resetsAt}; até lá, mude este coworker para outro modelo.",
             "weekly": "Seu plano {plan} atingiu o limite semanal. Mude este coworker para outro modelo até a semana virar.",
+            "monthlyResets": "Seu plano {plan} atingiu o limite mensal. Ele é renovado {resetsAt}; até lá, mude este coworker para outro modelo.",
+            "monthly": "Seu plano {plan} atingiu o limite mensal. Mude este coworker para outro modelo até o mês virar.",
             "model": "Seu plano {plan} atingiu o limite do {model}. Os outros modelos do {plan} continuam funcionando: mude para um deles.",
             "sessionResets": "Seu plano {plan} esgotou a janela de uso atual. Ela é recarregada às {resetsAt}; enquanto isso, mude este coworker para outro modelo.",
             "session": "Seu plano {plan} esgotou a janela de uso atual. Ela é recarregada sozinha; enquanto isso, mude este coworker para outro modelo.",
             "antigravityVerify": "O Google mantém esta conta bloqueada até ela ser verificada. Abra o Antigravity com esta conta e envie uma mensagem, como \"oi\": o Google inicia então a verificação. Conclua-a e envie sua mensagem de novo aqui. Se nenhuma verificação começar, confirme sua idade em {url} e aguarde alguns minutos sem VPN nem proxy.",
-            "antigravityVerifyLink": "O Google mantém esta conta bloqueada até você verificá-la. Abra {url}, siga as etapas do Google e envie sua mensagem de novo.",
-            "kimiNoPlan": "Esta conta Kimi não tem um plano que inclua o Kimi Code. Assine o Plus ou superior em kimi.com ou mude este coworker para outro provedor.",
-            "monthlyResets": "Seu plano {plan} atingiu o limite mensal. Ele é renovado {resetsAt}; até lá, mude este coworker para outro modelo.",
-            "monthly": "Seu plano {plan} atingiu o limite mensal. Mude este coworker para outro modelo até o mês virar."
+            "antigravityVerifyLink": "O Google mantém esta conta bloqueada até você verificá-la. Abra {url}, siga as etapas do Google e envie sua mensagem de novo."
         }
     }
 }

@@ -78,15 +78,18 @@
             "opencode": "Limite OpenCode Go atteinte",
             "openaiCredits": "Crédits de l'API OpenAI épuisés",
             "anthropicCredits": "Crédits de l'API Anthropic épuisés",
+            "anthropicSpend": "Plafond de dépenses de l'API Anthropic atteint",
             "grokNoSubscription": "Aucun abonnement Grok",
+            "kimiNoPlan": "Aucun forfait Kimi Code",
             "googleFreeTier": "{model} n'est pas inclus dans l'offre gratuite de Google",
-            "antigravityVerify": "Google doit vérifier ce compte",
-            "kimiNoPlan": "Aucun forfait Kimi Code"
+            "antigravityVerify": "Google doit vérifier ce compte"
         },
         "messages": {
             "openaiCredits": "Votre compte API OpenAI n'a plus de crédits. Ajoutez des crédits sur platform.openai.com, ou passez ce coworker sur un autre modèle.",
             "anthropicCredits": "Votre compte API Anthropic n'a plus de crédits. Ajoutez des crédits dans la console Anthropic, rubrique Billing, ou passez ce coworker sur un autre modèle.",
+            "anthropicSpend": "Votre clé API Anthropic a atteint le plafond de dépenses fixé dans la console Anthropic. Relevez-le dans Limits, ou passez ce coworker sur un autre modèle.",
             "grokNoSubscription": "Ce compte xAI n'a pas d'abonnement Grok qui inclut Grok Build. Abonnez-vous sur grok.com, ou passez ce coworker sur un autre fournisseur.",
+            "kimiNoPlan": "Ce compte Kimi n'a pas de forfait qui inclut Kimi Code. Souscrivez à Plus ou supérieur sur kimi.com, ou passez ce coworker sur un autre fournisseur.",
             "googleFreeTier": "L'offre gratuite de Google n'inclut pas {model}. Activez la facturation de votre clé AI Studio, ou choisissez un autre modèle.",
             "chatgptCredits": "Votre workspace ChatGPT n'a plus de crédits. Ajoutez-en dans ChatGPT ou demandez à son propriétaire, ou passez ce coworker sur un autre modèle.",
             "chatgptSpend": "Votre workspace ChatGPT a atteint son plafond de dépenses. Son propriétaire peut le relever ; en attendant, passez ce coworker sur un autre modèle.",
@@ -103,14 +106,13 @@
             "spend": "Votre organisation a atteint son plafond de dépenses mensuel {plan}. Un administrateur peut le relever ; en attendant, passez ce coworker sur un autre modèle.",
             "weeklyResets": "Votre forfait {plan} a atteint sa limite hebdomadaire. Réinitialisation : {resetsAt}. D'ici là, passez ce coworker sur un autre modèle.",
             "weekly": "Votre forfait {plan} a atteint sa limite hebdomadaire. Passez ce coworker sur un autre modèle jusqu'à la semaine prochaine.",
+            "monthlyResets": "Votre forfait {plan} a atteint sa limite mensuelle. Réinitialisation : {resetsAt}. D'ici là, passez ce coworker sur un autre modèle.",
+            "monthly": "Votre forfait {plan} a atteint sa limite mensuelle. Passez ce coworker sur un autre modèle jusqu'au mois prochain.",
             "model": "Votre forfait {plan} a atteint sa limite {model}. Les autres modèles {plan} fonctionnent toujours : passez à l'un d'eux.",
             "sessionResets": "Votre forfait {plan} a épuisé sa fenêtre d'utilisation actuelle. Elle se recharge à {resetsAt} ; en attendant, passez ce coworker sur un autre modèle.",
             "session": "Votre forfait {plan} a épuisé sa fenêtre d'utilisation actuelle. Elle se recharge d'elle-même ; en attendant, passez ce coworker sur un autre modèle.",
             "antigravityVerify": "Google bloque ce compte tant qu’il n’est pas vérifié. Ouvrez Antigravity avec ce compte et envoyez-lui un message, par exemple « bonjour » : Google lance alors sa vérification. Terminez-la, puis renvoyez votre message ici. Si rien ne se lance, confirmez votre âge sur {url} et attendez quelques minutes sans VPN ni proxy.",
-            "antigravityVerifyLink": "Google bloque ce compte tant que vous ne l’avez pas vérifié. Ouvrez {url}, suivez les étapes de Google, puis renvoyez votre message.",
-            "kimiNoPlan": "Ce compte Kimi n'a pas de forfait qui inclut Kimi Code. Souscrivez à Plus ou supérieur sur kimi.com, ou passez ce coworker sur un autre fournisseur.",
-            "monthlyResets": "Votre forfait {plan} a atteint sa limite mensuelle. Réinitialisation : {resetsAt}. D'ici là, passez ce coworker sur un autre modèle.",
-            "monthly": "Votre forfait {plan} a atteint sa limite mensuelle. Passez ce coworker sur un autre modèle jusqu'au mois prochain."
+            "antigravityVerifyLink": "Google bloque ce compte tant que vous ne l’avez pas vérifié. Ouvrez {url}, suivez les étapes de Google, puis renvoyez votre message."
         }
     }
 }

@@ -172,6 +172,18 @@ describe('a turn whose subscription runs out moves to a backup', () => {
         expect(attempts[1]).toMatchObject({ providerSwitch: { to: { connectionId: second } } })
     })
 
+    // Anthropic answers a key at the spend limit its owner set with a 400, which read as a refusal (RER-1615).
+    it('carries a turn whose API key reached its spend limit on to the first backup', async () => {
+        answers.set(primary, 'api-spend-limit')
+
+        const { outcome, run } = await send('draft the report')
+        const attempts = await chain(run)
+
+        expect(outcome.kind).toBe('done')
+        expect(isPlanLimitLatched(primary)).toBe(true)
+        expect(attempts[1]).toMatchObject({ providerSwitch: { kind: 'switch', from: { connectionId: primary }, to: { connectionId: backup } } })
+    })
+
     it('walks the list when the backup runs out too, then fails once every plan is out', async () => {
         answers.set(primary, 'limit')
         answers.set(backup, 'limit')
@@ -380,6 +392,17 @@ describe('a turn whose subscription runs out with no backup waits for the plan t
         const resumesAt = Date.parse(String((completions[0].metadata as { resumesAt: string }).resumesAt))
         expect(resumesAt).toBeGreaterThan(Date.now())
         expect(await listDueLimitResumes(id, later(LIMIT_PAUSE_MAX_MS).toISOString())).toEqual([expect.objectContaining({ sessionId, runId: run.runId, connectionId: primary })])
+    })
+
+    // Its access comes back on the first of the month, or once its owner raises the limit (RER-1615).
+    it('stops a turn whose Anthropic key reached its spend limit instead of pausing it', async () => {
+        answers.set(primary, 'api-spend-limit')
+
+        const { outcome, sessionId } = await send('draft the report')
+
+        expect(outcome).toMatchObject({ kind: 'error', errorCode: 'provider_usage_limit' })
+        expect(sent.filter(n => n.event === 'agent.message.completed')).toEqual([expect.objectContaining({ kind: 'error', metadata: expect.not.objectContaining({ status: 'paused' }) })])
+        expect(await listDueLimitResumes(id, later(LIMIT_PAUSE_MAX_MS).toISOString())).not.toContainEqual(expect.objectContaining({ sessionId }))
     })
 
     it('carries on by itself once the plan is back, on the same plan, without a new message from the user', async () => {

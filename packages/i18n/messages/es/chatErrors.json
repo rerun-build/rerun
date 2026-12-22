@@ -78,15 +78,18 @@
             "opencode": "Límite de OpenCode Go alcanzado",
             "openaiCredits": "Créditos de la API de OpenAI agotados",
             "anthropicCredits": "Créditos de la API de Anthropic agotados",
+            "anthropicSpend": "Límite de gasto de la API de Anthropic alcanzado",
             "grokNoSubscription": "Sin suscripción a Grok",
+            "kimiNoPlan": "Sin plan de Kimi Code",
             "googleFreeTier": "{model} no está en el nivel gratuito de Google",
-            "antigravityVerify": "Google debe verificar esta cuenta",
-            "kimiNoPlan": "Sin plan de Kimi Code"
+            "antigravityVerify": "Google debe verificar esta cuenta"
         },
         "messages": {
             "openaiCredits": "Tu cuenta de la API de OpenAI no tiene créditos. Añade créditos en platform.openai.com, o cambia este coworker a otro modelo.",
             "anthropicCredits": "Tu cuenta de la API de Anthropic no tiene créditos. Añade créditos en la consola de Anthropic, en Billing, o cambia este coworker a otro modelo.",
+            "anthropicSpend": "Tu clave de la API de Anthropic alcanzó el límite de gasto fijado en la consola de Anthropic. Súbelo en Limits o cambia este coworker a otro modelo.",
             "grokNoSubscription": "Esta cuenta de xAI no tiene una suscripción a Grok que incluya Grok Build. Suscríbete en grok.com o cambia este coworker a otro proveedor.",
+            "kimiNoPlan": "Esta cuenta de Kimi no tiene un plan que incluya Kimi Code. Suscríbete a Plus o superior en kimi.com o cambia este coworker a otro proveedor.",
             "googleFreeTier": "El nivel gratuito de Google no incluye {model}. Activa la facturación de tu clave de AI Studio, o elige otro modelo.",
             "chatgptCredits": "Tu workspace de ChatGPT no tiene créditos. Añade créditos en ChatGPT o pídeselo a su propietario, o cambia este coworker a otro modelo.",
             "chatgptSpend": "Tu workspace de ChatGPT alcanzó su límite de gasto. Su propietario puede subirlo; mientras tanto, cambia este coworker a otro modelo.",
@@ -103,14 +106,13 @@
             "spend": "Tu organización alcanzó su límite de gasto mensual de {plan}. Un administrador puede subirlo; mientras tanto, cambia este coworker a otro modelo.",
             "weeklyResets": "Tu plan de {plan} alcanzó su límite semanal. Se reinicia: {resetsAt}. Hasta entonces, cambia este coworker a otro modelo.",
             "weekly": "Tu plan de {plan} alcanzó su límite semanal. Cambia este coworker a otro modelo hasta que empiece la semana siguiente.",
+            "monthlyResets": "Tu plan de {plan} alcanzó su límite mensual. Se reinicia: {resetsAt}. Hasta entonces, cambia este coworker a otro modelo.",
+            "monthly": "Tu plan de {plan} alcanzó su límite mensual. Cambia este coworker a otro modelo hasta que empiece el mes siguiente.",
             "model": "Tu plan de {plan} alcanzó su límite de {model}. Los demás modelos de {plan} siguen funcionando: cambia a uno de ellos.",
             "sessionResets": "Tu plan de {plan} agotó su ventana de uso actual. Se recarga a las {resetsAt}; mientras tanto, cambia este coworker a otro modelo.",
             "session": "Tu plan de {plan} agotó su ventana de uso actual. Se recarga sola; mientras tanto, cambia este coworker a otro modelo.",
             "antigravityVerify": "Google retiene esta cuenta hasta que se verifique. Abre Antigravity con esta cuenta y envíale un mensaje, como «hola»: Google iniciará entonces su verificación. Complétala y vuelve a enviar tu mensaje aquí. Si no se inicia ninguna verificación, confirma tu edad en {url} y espera unos minutos sin VPN ni proxy.",
-            "antigravityVerifyLink": "Google retiene esta cuenta hasta que la verifiques. Abre {url}, sigue los pasos de Google y vuelve a enviar tu mensaje.",
-            "kimiNoPlan": "Esta cuenta de Kimi no tiene un plan que incluya Kimi Code. Suscríbete a Plus o superior en kimi.com o cambia este coworker a otro proveedor.",
-            "monthlyResets": "Tu plan de {plan} alcanzó su límite mensual. Se reinicia: {resetsAt}. Hasta entonces, cambia este coworker a otro modelo.",
-            "monthly": "Tu plan de {plan} alcanzó su límite mensual. Cambia este coworker a otro modelo hasta que empiece el mes siguiente."
+            "antigravityVerifyLink": "Google retiene esta cuenta hasta que la verifiques. Abre {url}, sigue los pasos de Google y vuelve a enviar tu mensaje."
         }
     }
 }

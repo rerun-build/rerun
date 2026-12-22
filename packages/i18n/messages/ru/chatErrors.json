@@ -78,6 +78,7 @@
             "opencode": "Достигнут лимит OpenCode Go",
             "openaiCredits": "Кредиты OpenAI API закончились",
             "anthropicCredits": "Кредиты Anthropic API закончились",
+            "anthropicSpend": "Anthropic API: достигнут лимит расходов",
             "grokNoSubscription": "Нет подписки Grok",
             "kimiNoPlan": "Нет плана Kimi Code",
             "googleFreeTier": "{model} нет в бесплатном тарифе Google",
@@ -86,6 +87,7 @@
         "messages": {
             "openaiCredits": "На вашем аккаунте OpenAI API не осталось кредитов. Пополните их на platform.openai.com или переключите этого коллегу на другую модель.",
             "anthropicCredits": "На вашем аккаунте Anthropic API не осталось кредитов. Пополните их в Anthropic Console в разделе Billing или переключите этого коллегу на другую модель.",
+            "anthropicSpend": "Ваш ключ Anthropic API достиг лимита расходов, заданного в Anthropic Console. Повысьте его в разделе Limits или переключите этого коллегу на другую модель.",
             "grokNoSubscription": "У этого аккаунта xAI нет подписки Grok, включающей Grok Build. Оформите подписку на grok.com или переключите этого коллегу на другого провайдера.",
             "kimiNoPlan": "У этого аккаунта Kimi нет плана, включающего Kimi Code. Оформите Plus или выше на kimi.com или переключите этого коллегу на другого провайдера.",
             "googleFreeTier": "Бесплатный тариф Google не включает {model}. Включите оплату для вашего ключа AI Studio или выберите другую модель.",

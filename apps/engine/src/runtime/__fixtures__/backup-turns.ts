@@ -7,6 +7,7 @@ export type BackupAnswer =
     | 'limit-after-text'
     | 'limit-after-tools'
     | 'workspace-credits'
+    | 'api-spend-limit'
     | 'not-in-plan'
     | 'rate-limited'
     | 'server-error'
@@ -71,6 +72,7 @@ export async function providersMock<Actual extends object>(actual: Actual, turns
                 cut: new TypeError('terminated'),
                 'cut-after-text': new TypeError('terminated'),
                 refused: apiError(400, 'Invalid tool schema'),
+                'api-spend-limit': apiError(400, 'You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.'),
                 unauthorized: apiError(401, 'Invalid API key'),
             }
             const parts: unknown[] = [{ type: 'stream-start', warnings: [] }]
