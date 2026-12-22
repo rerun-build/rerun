@@ -1,5 +1,6 @@
 import { DEFAULT_LOCALE, fillBrand, mergeMessages, type Locale } from "@rerun/i18n";
 import arabic from "@rerun/i18n/messages/ar/emails.json";
+import bulgarian from "@rerun/i18n/messages/bg/emails.json";
 import german from "@rerun/i18n/messages/de/emails.json";
 import english from "@rerun/i18n/messages/en/emails.json";
 import spanish from "@rerun/i18n/messages/es/emails.json";
@@ -40,6 +41,7 @@ const PACKS: Record<Locale, typeof english | Partial<typeof english>> = {
   ja: japanese,
   it: italian,
   ru: russian,
+  bg: bulgarian,
 };
 
 // Built synchronously: an email is rendered once, outside any request, by code that already knows

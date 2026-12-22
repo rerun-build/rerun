@@ -53,6 +53,10 @@ describe('phone helpers', () => {
         expect(countryByCode('AC', 'ru').name).toBe('Остров Вознесения')
         expect(countryByCode('RU', 'ru').name).toBe('Россия')
         expect(countryByCode('KR', 'ru').name).toBe('Южная Корея')
+        expect(countryByCode('DE', 'bg').name).toBe('Германия')
+        expect(countryByCode('BG', 'bg').name).toBe('България')
+        expect(countryByCode('AC', 'bg').name).toBe('Остров Възнесение')
+        expect(countryByCode('TA', 'bg').name).toBe('Тристан да Куня')
     })
 
     it('names the countries in Traditional characters, the Taiwan way, for zh-TW', () => {

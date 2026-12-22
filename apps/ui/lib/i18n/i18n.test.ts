@@ -46,6 +46,8 @@ describe('resolveLocale', () => {
         expect(parseAcceptLanguage('it-IT,it;q=0.9,en-US;q=0.8')).toBe('it')
         expect(matchLocale('ru-RU')).toBe('ru')
         expect(parseAcceptLanguage('ru-RU,ru;q=0.9,en-US;q=0.8')).toBe('ru')
+        expect(matchLocale('bg-BG')).toBe('bg')
+        expect(parseAcceptLanguage('bg-BG,bg;q=0.9,en-US;q=0.8')).toBe('bg')
         expect(parseAcceptLanguage('*, fr;q=0')).toBeNull()
     })
 
@@ -76,12 +78,13 @@ describe('resolveLocale', () => {
         expect(localeNativeName('ja')).toBe('日本語')
         expect(localeNativeName('it')).toBe('Italiano')
         expect(localeNativeName('ru')).toBe('Русский')
+        expect(localeNativeName('bg')).toBe('Български')
     })
 
     it('reads Arabic and Hebrew right to left, and only them', () => {
         expect(localeDirection('ar')).toBe('rtl')
         expect(localeDirection('he')).toBe('rtl')
-        expect(['en', 'fr', 'es', 'pt', 'de', 'tr', 'zh', 'zh-TW', 'ko', 'ro', 'uk', 'nl', 'vi', 'ja', 'it', 'ru', 'en-XA'].map(localeDirection)).toEqual(Array(17).fill('ltr'))
+        expect(['en', 'fr', 'es', 'pt', 'de', 'tr', 'zh', 'zh-TW', 'ko', 'ro', 'uk', 'nl', 'vi', 'ja', 'it', 'ru', 'bg', 'en-XA'].map(localeDirection)).toEqual(Array(18).fill('ltr'))
     })
 
     it('names Chinese with its script for a model', () => {
@@ -96,6 +99,7 @@ describe('resolveLocale', () => {
         expect(languageName('ja')).toBe('Japanese')
         expect(languageName('it')).toBe('Italian')
         expect(languageName('ru')).toBe('Russian')
+        expect(languageName('bg')).toBe('Bulgarian')
     })
 })
 

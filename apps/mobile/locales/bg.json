@@ -1,0 +1,8 @@
+{
+    "ios": {
+        "NSPhotoLibraryUsageDescription": "Rerun използва вашата фотогалерия, за да прикачва снимки към съобщенията.",
+        "NSCameraUsageDescription": "Rerun използва камерата, за да прикачва снимки към съобщенията.",
+        "NSMicrophoneUsageDescription": "Rerun използва микрофона, за да записва гласови съобщения.",
+        "NSFaceIDUsageDescription": "Rerun използва Face ID, за да отключва приложението, когато включите заключването."
+    }
+}
