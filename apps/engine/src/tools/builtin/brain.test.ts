@@ -190,6 +190,12 @@ describe("the foreman's brain tools", () => {
         expect(Object.keys(foreman)).toEqual(['brain_search', 'brain_read', 'brain_write', 'brain_delete', 'brain_proposals', 'brain_decide'])
     })
 
+    it('sends the foreman to file_in_box to file a page under a Box, which its brain_write does not do', () => {
+        const descriptionOf = (entry: unknown) => (entry as { description?: string }).description
+        expect(descriptionOf(foreman.brain_write)).toContain('file_in_box')
+        expect(descriptionOf(tools.brain_write)).not.toContain('file_in_box')
+    })
+
     it('tells every writer that a diagram is a mermaid block of the page, read back as it was written', async () => {
         for (const description of [foreman.brain_write, tools.brain_write, tools.brain_propose].map(entry => (entry as { description?: string }).description))
             expect(description).toContain('```mermaid block')
