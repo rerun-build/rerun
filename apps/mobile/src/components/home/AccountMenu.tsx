@@ -1,5 +1,4 @@
 import { Image } from 'expo-image'
-import { router } from 'expo-router'
 import { useState } from 'react'
 import { View } from 'react-native'
 import { useTranslations } from 'use-intl'
@@ -13,9 +12,9 @@ import { Icon } from '@/components/ui/Icon'
 import { CircleTrigger, MenuItem, NativeMenu } from '@/components/ui/NativeMenu'
 import { useTheme } from '@/theme/theme'
 
-// Outside the app's Stack (onboarding, no plan), a push piles up a copy of the root layout whose
-// Preferences can never be closed (RER-524): the menu there leaves them out.
-export function AccountMenu({ preferences = true }: { preferences?: boolean }) {
+// Outside the app's Stack (onboarding, no plan): no Preferences there, a push would pile up a copy of the
+// root layout whose Preferences can never be closed (RER-524). The Home reaches them from its tab.
+export function AccountMenu() {
     const { me, signOut } = useAuth()
     const contactSupport = supportAction(me)
     const t = useTranslations('mobileHome')
@@ -30,7 +29,6 @@ export function AccountMenu({ preferences = true }: { preferences?: boolean }) {
             }
         >
             <WorkspaceSubmenu />
-            {preferences && <MenuItem label={t('account.preferences')} icon="settings" onPress={() => router.push('/settings')} />}
             {contactSupport && <MenuItem label={t('account.contactSupport')} icon="message-circle" onPress={contactSupport} />}
             <MenuItem label={t('account.signOut')} icon="log-out" destructive onPress={signOut} />
         </NativeMenu>

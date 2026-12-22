@@ -58,7 +58,7 @@ type MockRoute = { name: string; state?: { key: string; index: number; routes: M
 function appStackOf(routes: MockRoute[]) {
     return { key: 'root', index: 0, routes: [{ name: '__root', state: { key: 'app', index: routes.length - 1, routes } }] }
 }
-const mockRoot = { state: appStackOf([{ name: 'index' }]) }
+const mockRoot = { state: appStackOf([{ name: '(tabs)' }]) }
 const mockDispatch = jest.fn((..._args: unknown[]) => void mockCalls.push('dismiss'))
 jest.mock('expo-router', () => ({
     router: { push: (...args: unknown[]) => mockPush(...args) },
@@ -100,7 +100,7 @@ beforeEach(() => {
     mockCalls.length = 0
     mockPush.mockClear()
     mockDispatch.mockClear()
-    mockRoot.state = appStackOf([{ name: 'index' }])
+    mockRoot.state = appStackOf([{ name: '(tabs)' }])
     mockSwitchWorkspace.mockClear()
     mockAuth.workspaceId = 18259
 })
@@ -307,24 +307,30 @@ describe('push display and taps', () => {
     }
 
     it('closes the sheet on screen before it opens the conversation', async () => {
-        await tapWith([{ name: 'index' }, { name: 'new-coworker' }])
+        await tapWith([{ name: '(tabs)' }, { name: 'new-coworker' }])
         expect(mockCalls).toEqual(['dismiss', 'navigate'])
         expect(mockDispatch).toHaveBeenCalledWith({ type: 'POP', payload: { count: 1 }, target: 'app' })
     })
 
     it('closes a sheet from one of its own pages, not only that page', async () => {
-        await tapWith([{ name: 'index' }, { name: 'settings', state: { key: 'settings', index: 1, routes: [{ name: 'index' }, { name: 'notifications' }] } }])
+        await tapWith([{ name: '(tabs)' }, { name: 'settings', state: { key: 'settings', index: 1, routes: [{ name: 'index' }, { name: 'notifications' }] } }])
+        expect(mockCalls).toEqual(['dismiss', 'navigate'])
+        expect(mockDispatch).toHaveBeenCalledWith({ type: 'POP', payload: { count: 1 }, target: 'app' })
+    })
+
+    it('closes the sheet over any tab of the Home, in the Stack that holds the tabs', async () => {
+        await tapWith([{ name: '(tabs)', state: { key: 'tabs', index: 1, routes: [{ name: 'index' }, { name: 'brain-tab' }] } }, { name: 'inbox' }])
         expect(mockCalls).toEqual(['dismiss', 'navigate'])
         expect(mockDispatch).toHaveBeenCalledWith({ type: 'POP', payload: { count: 1 }, target: 'app' })
     })
 
     it('keeps a call going under the conversation', async () => {
-        await tapWith([{ name: 'index' }, { name: 'call/[id]' }, { name: 'model' }])
+        await tapWith([{ name: '(tabs)' }, { name: 'call/[id]' }, { name: 'model' }])
         expect(mockDispatch).toHaveBeenCalledWith({ type: 'POP', payload: { count: 1 }, target: 'app' })
     })
 
     it('closes nothing when the call is on top', async () => {
-        await tapWith([{ name: 'index' }, { name: 'call/[id]' }])
+        await tapWith([{ name: '(tabs)' }, { name: 'call/[id]' }])
         expect(mockCalls).toEqual(['navigate'])
     })
 

@@ -34,7 +34,7 @@ export function NoPlan() {
     const [bought, setBought] = useState(false)
     const header = (
         <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: spacing.lg, paddingLeft: spacing.lg + pane.left, paddingRight: spacing.lg + pane.right }}>
-            <AccountMenu preferences={false} />
+            <AccountMenu />
             <View style={{ flex: 1 }} />
             <WorkspaceMenu />
         </View>

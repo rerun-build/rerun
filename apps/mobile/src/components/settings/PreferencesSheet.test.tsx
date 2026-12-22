@@ -1,0 +1,72 @@
+import { fireEvent, render, screen } from '@testing-library/react-native'
+import { router } from 'expo-router'
+import type { ReactNode } from 'react'
+
+import { InTab } from '@/components/layout/InTab'
+import { PreferencesSheet } from '@/components/settings/PreferencesSheet'
+
+jest.mock('react-native-safe-area-context', () => jest.requireActual('react-native-safe-area-context/jest/mock').default)
+jest.mock('@/components/ui/GlassButton', () => {
+    const { Pressable } = jest.requireActual('react-native')
+    return { ...jest.requireActual('@/components/ui/GlassButton'), GlassButton: ({ label, onPress }: { label: string; onPress: () => void }) => <Pressable accessibilityLabel={label} onPress={onPress} /> }
+})
+jest.mock('@/components/ui/NativeMenu', () => {
+    const Pass = ({ children }: { children?: ReactNode }) => children ?? null
+    return { NativeMenu: Pass, ValueMenu: () => null, MenuItem: () => null, MenuToggle: () => null, MenuSection: Pass, SubMenu: Pass, CircleTrigger: () => null }
+})
+let mockReferral: { link: string } | null = null
+jest.mock('@/data/useReferral', () => ({ useReferral: () => ({ value: mockReferral }) }))
+jest.mock('@/data/useBrand', () => ({ useLegalUrl: () => null }))
+jest.mock('@/data/useMentionComputers', () => ({ useMentionComputers: () => null, useCanLinkComputers: () => false }))
+jest.mock('@/store/useStoreBilling', () => ({ useStoreBilling: () => ({ billing: null, failed: false, reload: async () => null }), sellsHere: () => false }))
+jest.mock('@/notifications/usePushPermission', () => ({ usePushPermission: () => ({ status: 'granted', on: true }) }))
+jest.mock('@/call/call-prefs', () => ({ useCallPrefs: () => ({ voices: {} }) }))
+jest.mock('@/components/festive/holiday-theme', () => ({ useHolidaySeason: () => false, useHolidayThemeChoice: () => [false, () => {}] }))
+const mockSignOut = jest.fn(async () => {})
+jest.mock('@/auth/AuthProvider', () => ({
+    useAuth: () => ({
+        me: { user: { name: 'Ada', email: 'ada@example.com' }, workspace: { id: 1, name: 'Acme', iconUrl: null, plan: 'pro', subscribed: true } },
+        session: { access_token: 'token' },
+        signOut: mockSignOut,
+    }),
+}))
+
+describe('the preferences', () => {
+    beforeEach(() => {
+        jest.mocked(router.push).mockClear()
+        jest.mocked(router.back).mockClear()
+        mockSignOut.mockClear()
+        mockReferral = null
+    })
+
+    it('invites friends only where the workspace can refer', async () => {
+        await render(<PreferencesSheet />)
+        expect(screen.queryByText('Invite friends')).toBeNull()
+        mockReferral = { link: 'https://app.rerun.build/i/ada' }
+        await render(<PreferencesSheet />)
+        await fireEvent.press(screen.getByText('Invite friends'))
+        expect(router.push).toHaveBeenCalledWith('/referral')
+    })
+
+    it('closes as a sheet, and has nothing to close as a tab of the Home', async () => {
+        await render(<PreferencesSheet />)
+        expect(screen.getByLabelText('Close')).toBeTruthy()
+        await render(
+            <InTab barHeight={52}>
+                <PreferencesSheet />
+            </InTab>
+        )
+        expect(screen.queryByLabelText('Close')).toBeNull()
+    })
+
+    it('signs out from the tab without going back first', async () => {
+        await render(
+            <InTab barHeight={52}>
+                <PreferencesSheet />
+            </InTab>
+        )
+        await fireEvent.press(screen.getByText('Sign out'))
+        expect(mockSignOut).toHaveBeenCalled()
+        expect(router.back).not.toHaveBeenCalled()
+    })
+})

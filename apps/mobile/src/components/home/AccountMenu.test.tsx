@@ -1,8 +1,6 @@
-import { fireEvent, render, screen } from '@testing-library/react-native'
-import { router } from 'expo-router'
+import { render, screen } from '@testing-library/react-native'
 import type { ReactNode } from 'react'
 
-import { AccountMenu } from '@/components/home/AccountMenu'
 import { NoPlan } from '@/components/home/NoPlan'
 import { OnboardingShell } from '@/components/onboarding/OnboardingShell'
 
@@ -33,14 +31,6 @@ jest.mock('@/auth/AuthProvider', () => ({
 }))
 
 describe('the account menu', () => {
-    beforeEach(() => jest.mocked(router.push).mockClear())
-
-    it('opens the Preferences from the Home', async () => {
-        await render(<AccountMenu />)
-        await fireEvent.press(screen.getByText('Preferences'))
-        expect(router.push).toHaveBeenCalledWith('/settings')
-    })
-
     // Outside the app's Stack, a push piles up a copy of the root layout whose Preferences cannot be closed (RER-524).
     it.each([
         ['the onboarding', () => <OnboardingShell>{null}</OnboardingShell>],

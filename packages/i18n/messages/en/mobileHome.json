@@ -41,7 +41,6 @@
         "account": "Account"
     },
     "account": {
-        "preferences": "Preferences",
         "contactSupport": "Contact support",
         "signOut": "Sign out",
         "subscriptionTitle": "Cancel the subscription first",

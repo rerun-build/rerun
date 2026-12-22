@@ -41,7 +41,6 @@
         "account": "账号"
     },
     "account": {
-        "preferences": "偏好设置",
         "contactSupport": "联系客服",
         "signOut": "退出登录",
         "subscriptionTitle": "请先取消订阅",

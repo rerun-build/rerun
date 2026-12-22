@@ -28,6 +28,7 @@ import { SortableGrid } from '@/components/home/SortableGrid'
 import { useForemanLast } from '@/components/home/useForemanLast'
 import { useGroupMode } from '@/components/home/useGroupMode'
 import { usePinnedAgents } from '@/components/home/usePinnedAgents'
+import { useInTab } from '@/components/layout/InTab'
 import { usePaneInsets } from '@/components/layout/PaneSize'
 import { inboxCount } from '@/components/inbox/inbox'
 import { AppText } from '@/components/ui/AppText'
@@ -54,6 +55,8 @@ export function HomeScreen({ sidebar = false }: { sidebar?: boolean }) {
     const insets = useSafeAreaInsets()
     const pane = usePaneInsets()
     const topBar = usePaneInsets({ clearWindowControls: true })
+    // Under the tab bar, the bottom inset is the bar itself: the search sits just above it.
+    const searchBottom = useInTab() ? insets.bottom + spacing.sm : bottomBarInset(insets.bottom)
     const { session, me } = useAuth()
     const board = useBoard()
     const inbox = useInbox()
@@ -198,9 +201,9 @@ export function HomeScreen({ sidebar = false }: { sidebar?: boolean }) {
                 <EdgeFade edge="top" height={headerHeight + spacing.xl} />
                 <EdgeFade edge="bottom" height={insets.bottom + 90} />
                 <Animated.View entering={fill.chromeEntering} pointerEvents="box-none" style={{ position: 'absolute', top: insets.top + spacing.sm, left: topBar.left, right: topBar.right }}>
-                    <HomeHeader inboxCount={inbox.state === 'ready' ? inboxCount(inbox.items) : 0} onInbox={() => router.push('/inbox')} onNewCoworker={() => router.push('/new-coworker')} onNewBox={() => router.push('/new-box')} />
+                    <HomeHeader sidebar={sidebar} inboxCount={inbox.state === 'ready' ? inboxCount(inbox.items) : 0} onInbox={() => router.push('/inbox')} onNewCoworker={() => router.push('/new-coworker')} onNewBox={() => router.push('/new-box')} />
                 </Animated.View>
-                <Animated.View entering={fill.chromeEntering} pointerEvents="box-none" style={{ position: 'absolute', left: pane.left, right: pane.right, bottom: bottomBarInset(insets.bottom) }}>
+                <Animated.View entering={fill.chromeEntering} pointerEvents="box-none" style={{ position: 'absolute', left: pane.left, right: pane.right, bottom: searchBottom }}>
                     <HomeBottomBar onSearch={() => router.push('/search')} />
                 </Animated.View>
             </View>

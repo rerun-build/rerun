@@ -1,7 +1,6 @@
 import { bestEffort, COWORKER_SWATCH_NAMES } from '@rerun/contracts'
 import * as ImagePicker from 'expo-image-picker'
 import { Image } from 'expo-image'
-import { router } from 'expo-router'
 import type { ReactNode } from 'react'
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -11,6 +10,7 @@ import { CoworkerAvatar } from '@/components/ui/CoworkerAvatar'
 import { AppText } from '@/components/ui/AppText'
 import { CheckRow, Rows, Section, SettingsRow } from '@/components/ui/GroupedList'
 import { Icon } from '@/components/ui/Icon'
+import { useSettingsPageExit } from '@/components/settings/SettingsSheet'
 import { SheetHeader } from '@/components/ui/SheetHeader'
 import { AVATAR_BACKDROPS, AVATAR_SIZES, BUBBLE_THEMES, bubbleFillOf, forgetWallpaper, keepWallpaper, TEXT_SIZES, useChatLook, useCoworkerColor, type BubbleTheme } from '@/lib/chat-look'
 import { APPEARANCE_LABELS, useAppearancePreference, type AppearancePreference } from '@/theme/appearance'
@@ -34,6 +34,7 @@ export function AppearancePage({ coworker }: AppearancePageProps) {
     const t = useTranslations('mobileSettings.appearance')
     const tPrefs = useTranslations('mobileSettings.preferences')
     const tColors = useTranslations('mobileCoworker.look.colors')
+    const exit = useSettingsPageExit()
     const { look, setLook } = useChatLook()
     const [mode, chooseMode] = useAppearancePreference()
     const coworkerColor = useCoworkerColor(coworker.kind === 'foreman' ? null : coworker.id)
@@ -47,7 +48,7 @@ export function AppearancePage({ coworker }: AppearancePageProps) {
 
     return (
         <ScrollView style={{ backgroundColor: theme.background }} contentContainerStyle={{ padding: spacing.lg, paddingTop: spacing.xl, paddingBottom: insets.bottom + spacing.xl, gap: spacing.xl }}>
-            <SheetHeader title={t('title')} onBack={() => router.back()} />
+            <SheetHeader title={t('title')} {...exit} />
 
             <PhonePreview look={look} coworker={coworker} />
 

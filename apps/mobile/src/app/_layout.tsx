@@ -136,7 +136,7 @@ function App() {
                                     <Stack screenOptions={{ headerShown: false }}>
                                         <Stack.Protected guard={signedIn} redirectTo="/sign-in">
                                             {/* Under a conversation, the Home does not draw again until it is back. */}
-                                            <Stack.Screen name="index" options={{ freezeOnBlur: true }} />
+                                            <Stack.Screen name="(tabs)" options={{ freezeOnBlur: true }} />
                                             <Stack.Screen name="chat/[id]" options={({ route }) => ({ animationTypeForReplace: (route.params as { [RETURNING]?: string } | undefined)?.[RETURNING] ? 'pop' : 'push' })} />
                                             <Stack.Screen name="search" options={{ animation: 'fade' }} />
                                             <Stack.Screen name="coworker/[id]/(tabs)" />

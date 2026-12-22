@@ -1,4 +1,3 @@
-import { router } from 'expo-router'
 import { useState } from 'react'
 import { Linking, ScrollView } from 'react-native'
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated'
@@ -7,6 +6,7 @@ import { useTranslations } from 'use-intl'
 
 import { AppText } from '@/components/ui/AppText'
 import { Card, CardFooter, SettingsRow, SwitchRow } from '@/components/ui/GroupedList'
+import { useSettingsPageExit } from '@/components/settings/SettingsSheet'
 import { SheetHeader } from '@/components/ui/SheetHeader'
 import { authenticate, LOCK_DELAYS, setAppLock, useAppLock, useBiometry, useFaceIdRefused, type LockDelay } from '@/lib/app-lock'
 import { MOTION } from '@/theme/motion'
@@ -17,6 +17,7 @@ export function AppLockPage() {
     const theme = useTheme()
     const insets = useSafeAreaInsets()
     const t = useTranslations('mobileSettings.lock')
+    const exit = useSettingsPageExit()
     const lock = useAppLock()
     const biometry = useBiometry()
     const refused = useFaceIdRefused()
@@ -34,7 +35,7 @@ export function AppLockPage() {
 
     return (
         <ScrollView style={{ backgroundColor: theme.background }} contentContainerStyle={{ padding: spacing.lg, paddingTop: spacing.xl, paddingBottom: insets.bottom + spacing.xl, gap: spacing.xl }}>
-            <SheetHeader title={t('title')} onBack={() => router.back()} />
+            <SheetHeader title={t('title')} {...exit} />
             <Card>
                 <SwitchRow testID="row-app-lock-switch" label={t('toggle', { biometry })} value={lock.on} onValueChange={on => void toggle(on)} />
             </Card>

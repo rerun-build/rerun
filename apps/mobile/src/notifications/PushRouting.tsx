@@ -73,19 +73,22 @@ export function useShortcutTarget() {
     return useTargetInItsWorkspace(usePendingShortcut(), forgetShortcut)
 }
 
+// The Home and its tabs, the first screen of the app's Stack.
+const HOME_ROUTE = '(tabs)'
+
 type StackState = { key: string; index: number; routes: { name: string; state?: unknown }[] }
 
 // The app's Stack, under the router's root slot: the one that holds the Home and presents every sheet.
 // A sheet's own Stack (Settings, AI providers) sits further down the active route.
 function appStack(root: StackState | undefined): StackState | undefined {
     for (let state = root; state; state = state.routes[state.index]?.state as StackState | undefined) {
-        if (state.routes.some(route => route.name === 'index')) return state
+        if (state.routes.some(route => route.name === HOME_ROUTE)) return state
     }
     return undefined
 }
 
 // A call hangs up once its screen closes: the conversation opens above it instead.
-const KEPT_UNDER_A_PUSH = new Set(['index', 'call/[id]'])
+const KEPT_UNDER_A_PUSH = new Set([HOME_ROUTE, 'call/[id]'])
 
 // Mounted with the Stack, which a conversation needs to be pushed onto. What is open above the Home goes
 // first, from the app's Stack itself: a conversation pushed above a sheet opens inside it, its header

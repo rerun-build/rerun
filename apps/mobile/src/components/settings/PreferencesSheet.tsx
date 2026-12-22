@@ -11,12 +11,15 @@ import { appBuild } from '@/api/client'
 import { useAuth } from '@/auth/AuthProvider'
 import { useCallPrefs } from '@/call/call-prefs'
 import { useLegalUrl } from '@/data/useBrand'
+import { useReferral } from '@/data/useReferral'
 import { useCanLinkComputers, useMentionComputers } from '@/data/useMentionComputers'
 import { useHolidaySeason, useHolidayThemeChoice } from '@/components/festive/holiday-theme'
 import { askToDeleteAccount, askToLeaveServer, initialsOf, signOutClosingSheet, supportAction } from '@/components/home/account-actions'
 import { useGroupMode, type GroupMode } from '@/components/home/useGroupMode'
 import { workspaceLabel } from '@/components/home/workspace-logos'
+import { useInTab } from '@/components/layout/InTab'
 import { AppText } from '@/components/ui/AppText'
+import { EdgeFade } from '@/components/ui/EdgeFade'
 import { SheetHeader } from '@/components/ui/SheetHeader'
 import { Card, Rows, Separator, SettingsRow, SwitchRow } from '@/components/ui/GroupedList'
 import { environment, onCustomServer, webHost } from '@/config/environment'
@@ -50,7 +53,10 @@ export function PreferencesSheet() {
     const theme = useTheme()
     const insets = useSafeAreaInsets()
     const { me, session, signOut: signOutNow } = useAuth()
-    const signOut = signOutClosingSheet(signOutNow)
+    // A tab of the Home has no sheet to close first.
+    const inTab = useInTab()
+    const signOut = inTab ? signOutNow : signOutClosingSheet(signOutNow)
+    const { value: referral } = useReferral()
     const [appearance] = useAppearancePreference()
     const appLock = useAppLockAvailable()
     const [group, chooseGroup] = useGroupMode()
@@ -61,6 +67,7 @@ export function PreferencesSheet() {
     const computers = useMentionComputers()
     const canLinkComputers = useCanLinkComputers()
     const t = useTranslations('mobileSettings.preferences')
+    const tHome = useTranslations('mobileHome')
     const tVoice = useTranslations('mobileSettings.voice')
     const tBilling = useTranslations('mobileBilling.subscription')
     // Billing is an admin's: the row shows where the store sells and the caller may buy.
@@ -87,9 +94,9 @@ export function PreferencesSheet() {
     }
 
     // A form sheet lays out its scroll view itself: wrapped in a view, it is laid out at no height.
-    return (
-        <ScrollView style={{ backgroundColor: theme.background }} contentContainerStyle={{ padding: spacing.lg, paddingTop: spacing.xl, paddingBottom: insets.bottom + spacing.xl, gap: spacing.xl }}>
-            <SheetHeader title={t('title')} onClose={() => router.back()} />
+    const list = (
+        <ScrollView style={{ backgroundColor: theme.background }} contentContainerStyle={{ padding: spacing.lg, paddingTop: inTab ? insets.top + spacing.sm : spacing.xl, paddingBottom: insets.bottom + spacing.xl, gap: spacing.xl }}>
+            <SheetHeader title={t('title')} onClose={inTab ? undefined : () => router.back()} />
 
             <Card>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.lg }}>
@@ -119,6 +126,12 @@ export function PreferencesSheet() {
                     </>
                 )}
                 <SettingsRow icon="cpu" label={t('aiProviders')} accessory="chevron" onPress={openAiProviders} />
+                {referral && (
+                    <>
+                        <Separator />
+                        <SettingsRow testID="row-referral" icon="gift" label={tHome('rail.inviteFriends')} accessory="chevron" onPress={() => router.push('/referral')} />
+                    </>
+                )}
             </Card>
 
             <Card>
@@ -182,5 +195,13 @@ export function PreferencesSheet() {
                 </AppText>
             </Pressable>
         </ScrollView>
+    )
+    if (!inTab) return list
+    // A tab runs under the status bar: its rows fade out before they reach it.
+    return (
+        <View style={{ flex: 1, backgroundColor: theme.background }}>
+            {list}
+            <EdgeFade edge="top" height={insets.top + spacing.lg} solid={insets.top} />
+        </View>
     )
 }
