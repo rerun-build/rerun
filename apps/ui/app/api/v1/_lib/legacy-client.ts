@@ -20,7 +20,7 @@ const FIRST_BUILD_ENV: Partial<Record<Provider, Partial<Record<ClientPlatform, s
 
 const PROVIDERS_UNKNOWN_TO_LEGACY = Object.keys(FIRST_BUILD_ENV) as Provider[]
 
-function firstBuild(name: string): number | null {
+export function firstBuild(name: string): number | null {
     const build = Number.parseInt(process.env[name] ?? '', 10)
     return Number.isInteger(build) && build > 0 ? build : null
 }

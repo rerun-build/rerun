@@ -53,4 +53,20 @@ describe('InviteRedirect', () => {
 
         expect(visited).toEqual([`/auth?email=guest%40acme.test&next=%2Finvite%2F${TOKEN}`])
     })
+
+    it('offers the app first on a phone, remembers nothing until the browser is chosen', async () => {
+        await act(async () => root.render(createElement(InviteRedirect, { ...props, next: `/invite/${TOKEN}?web=1`, appUrl: `rerun://invite/${TOKEN}` })))
+
+        expect(visited).toEqual([])
+        expect(beforeSignIn).not.toHaveBeenCalled()
+        const [app, browser] = [...container.querySelectorAll('a')]
+        expect(app.getAttribute('href')).toBe(`rerun://invite/${TOKEN}`)
+        expect(browser.getAttribute('href')).toBe(`/auth?email=guest%40acme.test&next=%2Finvite%2F${TOKEN}%3Fweb%3D1`)
+        expect(document.cookie).not.toContain('pending_invite')
+
+        await act(async () => browser.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })))
+        expect(steps).toEqual(['remembered', 'left'])
+        expect(visited).toEqual([`/auth?email=guest%40acme.test&next=%2Finvite%2F${TOKEN}%3Fweb%3D1`])
+        expect(document.cookie).toContain(`pending_invite=/invite/${TOKEN}?web=1`)
+    })
 })

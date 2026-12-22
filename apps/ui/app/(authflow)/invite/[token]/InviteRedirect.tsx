@@ -5,9 +5,11 @@ import { Card } from '@/components/ui/card'
 import { writePendingInviteCookie } from '@/lib/auth/pending-invite'
 import { useTranslations } from 'next-intl'
 import { useEffect, useEffectEvent } from 'react'
+import { InviteAppCard } from './InviteAppCard'
 
+// `appUrl`, on a phone: the app is offered first, and the sign-in in the browser waits for a tap.
 // `beforeSignIn` runs as the person leaves for the sign-in, before anything else.
-export function InviteRedirect({ next, email, title, message, beforeSignIn }: { next: string; email: string; title: string; message: string; beforeSignIn?: () => Promise<void> }) {
+export function InviteRedirect({ next, email, title, message, appUrl, beforeSignIn }: { next: string; email: string; title: string; message: string; appUrl?: string; beforeSignIn?: () => Promise<void> }) {
     const t = useTranslations('auth.invite')
     const authUrl = `/auth?email=${encodeURIComponent(email)}&next=${encodeURIComponent(next)}`
 
@@ -19,8 +21,10 @@ export function InviteRedirect({ next, email, title, message, beforeSignIn }: { 
     const signInAtOnce = useEffectEvent(() => void signIn())
 
     useEffect(() => {
-        signInAtOnce()
-    }, [])
+        if (!appUrl) signInAtOnce()
+    }, [appUrl])
+
+    if (appUrl) return <InviteAppCard title={title} message={message} appUrl={appUrl} continueHref={authUrl} onContinue={() => void signIn()} />
 
     return (
         <Card className="space-y-4 p-8">
