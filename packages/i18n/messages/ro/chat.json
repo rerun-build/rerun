@@ -659,6 +659,7 @@
     },
     "agentChat": {
         "stopFailed": "Rularea curentă nu a putut fi oprită. Mesajul va fi trimis când se încheie.",
+        "stopRunFailed": "Această rulare nu a putut fi oprită",
         "selectModel": "Alegeți un model pentru a începe: deschideți meniul de modele de mai jos.",
         "emptyTitle": "Începeți o conversație",
         "emptyDescription": "Trimiteți un mesaj acestui coworker",

@@ -242,21 +242,26 @@ export function useForemanChat({ onRefused, simpleView = false }: ForemanChatOpt
                 clearError()
                 const res = await fetch(`${ENGINE_ROUTE}?${params}`, { method: 'DELETE' }).catch(() => null)
                 if (res?.ok) return true
-                if (runId && stillOnScreen(sessionId)) {
-                    holdRun(runId)
-                    setStopRefusedFor(runId)
-                    void attachToRun(sessionId, runId)
+                // The hub names the runs it left going: the one this tab held may be stopped while another goes on,
+                // and a stop pressed before the run was named here holds none.
+                const named = ((await res?.json().catch(() => null)) as { leftGoing?: string[] } | null)?.leftGoing ?? []
+                const leftGoing = named.length === 0 || (runId && named.includes(runId)) ? runId : named[0]
+                if (leftGoing && stillOnScreen(sessionId)) {
+                    holdRun(leftGoing)
+                    setStopRefusedFor(leftGoing)
+                    void attachToRun(sessionId, leftGoing)
                 }
                 return false
             }),
         [stopRun, stopStream, clearError, holdRun, sessionId, attachToRun]
     )
 
-    // Closing a question ends the turn without answering it, the way an agent's chat does.
+    // Closing a question ends the turn without answering it, the way an agent's chat does. Resolves as
+    // `stop` does, so the column says when the run goes on.
     const dismissWidget = useCallback(
         (toolCallId: string) => {
             setDismissedCallId(toolCallId)
-            void stop()
+            return stop()
         },
         [stop]
     )

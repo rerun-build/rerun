@@ -659,6 +659,7 @@
     },
     "agentChat": {
         "stopFailed": "无法停止当前运行。您的消息将在其结束后发送。",
+        "stopRunFailed": "无法停止此次运行",
         "selectModel": "请先选择一个模型：打开下方的模型菜单。",
         "emptyTitle": "开始对话",
         "emptyDescription": "给此同事发送一条消息",

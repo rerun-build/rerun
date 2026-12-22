@@ -659,6 +659,7 @@
     },
     "agentChat": {
         "stopFailed": "Không dừng được lượt chạy hiện tại. Tin nhắn của bạn sẽ được gửi khi lượt chạy kết thúc.",
+        "stopRunFailed": "Không thể dừng lượt chạy này",
         "selectModel": "Hãy chọn một model để bắt đầu: mở menu model bên dưới.",
         "emptyTitle": "Bắt đầu một cuộc trò chuyện",
         "emptyDescription": "Gửi tin nhắn cho coworker này",

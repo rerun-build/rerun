@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useMemo, useRef, type RefObject } from 'react'
-import { bestEffort } from '@rerun/contracts'
+import { bestEffort, sleep } from '@rerun/contracts'
 
 import { cancelRunAction, getRunAction } from '@/app/api/_actions/agent.actions'
 import { cancelSessionRunsAction, finalizeSessionAction } from '@/app/api/_actions/session.actions'
@@ -15,6 +15,9 @@ import { refreshWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import { fetchSessionPage, fetchSessionTail } from '@/lib/chat/session-snapshot'
 import { browserPermission } from '@/lib/notifications/browser'
 import { useNotificationsStore } from '@/stores/notifications.store'
+
+// How long a stop waits for the hub to name a run it just started, before saying it could not stop it.
+const RUN_NAMED_WAIT_MS = 10_000
 
 export type AgentChatSessionInsert = {
     id: string
@@ -67,8 +70,10 @@ export function useCoworkerConversation({ uid, active, agentId, sessionId, sessi
     callbacks.current = { onSessionCreated, onSessionInserted, onRunFinished, queue }
 
     const activeRunIdRef = useRef<string | null>(null)
+    // The message on its way, until the hub names its conversation and its run.
+    const startingRef = useRef<Promise<unknown> | null>(null)
 
-    const interceptFetch = useCallback(
+    const readStart = useCallback(
         async (url: string | URL | Request, init?: RequestInit) => {
             const res = await fetch(url, init)
             const newSessionId = res.headers.get('X-Session-Id')
@@ -85,6 +90,19 @@ export function useCoworkerConversation({ uid, active, agentId, sessionId, sessi
             return res
         },
         [agentId, sessionIdRef]
+    )
+    // Held until the ids above are read, not only until the answer arrives: a stop waiting on it reads them next.
+    const interceptFetch = useCallback(
+        (url: string | URL | Request, init?: RequestInit) => {
+            const starting = readStart(url, init)
+            startingRef.current = starting
+            const forget = () => {
+                if (startingRef.current === starting) startingRef.current = null
+            }
+            starting.then(forget, forget)
+            return starting
+        },
+        [readStart]
     )
 
     const transport = useMemo<EngineConversationTransport>(
@@ -157,30 +175,38 @@ export function useCoworkerConversation({ uid, active, agentId, sessionId, sessi
     // Reachable whenever the conversation reads as busy, including after a reload where this tab
     // never streamed anything: without that, a run the provider wedged had no way out at all.
     // Awaited rather than fired and forgotten because `abortRun` frees the engine's session claim
-    // before it answers, so this return is what says the next message may go out.
-    const { stopRun, stopStream, clearError } = conversation
+    // before it answers, so this return is what says the next message may go out. A run the engine did
+    // not confirm stopped may still be running: the conversation stays working and follows it again.
+    const { stopRun, stopStream, clearError, attachToRun } = conversation
     const stopCoworkerRun = useCallback(
         (): Promise<boolean> =>
             stopRun(async () => {
+                // Pressed before the hub named the run: closing the request now would leave that run going
+                // unnamed, so the stop waits for its name first. The run id held may be the previous run's.
+                const starting = startingRef.current
+                const unnamedRun = starting !== null && (await Promise.race([starting.then(() => false, () => false), sleep(RUN_NAMED_WAIT_MS).then(() => true)]))
                 stopStream()
                 const runId = activeRunIdRef.current
                 const sid = sessionIdRef.current
                 activeRunIdRef.current = null
                 clearError()
-                if (sid) {
+                // Covers a run this tab never held the id of: only the engine knows the full list. Awaited
+                // with the stop itself: left running, it lands after a queued message has started its own
+                // run and cancels that one too, so the message never gets an answer.
+                const run = runId ? { agentId, runId } : undefined
+                const cancelled = sid ? await cancelSessionRunsAction(sid, run).catch(() => false) : run ? await cancelRunAction(agentId, run.runId) : true
+                const stopped = cancelled && !unnamedRun
+                if (stopped && sid) {
                     onSessionStatusChange?.(sid, 'idle')
                     bestEffort(finalizeSessionAction(sid, 'idle'), 'chat: mark the stopped session idle')
                 }
-                if (runId) {
-                    // Covers a run this tab never held the id of: only the engine knows the full list. Awaited
-                    // with the stop itself: left running, it lands after a queued message has started its own
-                    // run and cancels that one too, so the message never gets an answer.
-                    const [, stopped] = await Promise.all([sid ? cancelSessionRunsAction(sid).catch(() => false) : false, cancelRunAction(agentId, runId)])
-                    return stopped
+                if (!stopped && runId && sessionIdRef.current === sid) {
+                    activeRunIdRef.current = runId
+                    void attachToRun(agentId, runId, { stillHere: () => sessionIdRef.current === sid })
                 }
-                return sid ? cancelSessionRunsAction(sid) : false
+                return stopped
             }),
-        [stopRun, stopStream, sessionIdRef, agentId, onSessionStatusChange, clearError]
+        [stopRun, stopStream, sessionIdRef, agentId, onSessionStatusChange, clearError, attachToRun]
     )
 
     return { ...conversation, activeRunIdRef, generalWindow, askNotificationPermission, stopCoworkerRun }

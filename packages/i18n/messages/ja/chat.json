@@ -659,6 +659,7 @@
     },
     "agentChat": {
         "stopFailed": "現在の実行を停止できませんでした。実行が終わるとメッセージが送信されます。",
+        "stopRunFailed": "この実行を停止できませんでした",
         "selectModel": "始めるにはモデルを選んでください：下のモデルメニューを開きます。",
         "emptyTitle": "会話を始める",
         "emptyDescription": "このコワーカーにメッセージを送信",

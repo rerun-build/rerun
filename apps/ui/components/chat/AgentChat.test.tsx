@@ -363,8 +363,72 @@ describe('AgentChat', () => {
         expect(fakeChat.stop).toHaveBeenCalled()
         expect(onSessionStatusChange).toHaveBeenCalledWith('session-1', 'idle')
         expect(actions.finalizeSessionAction).toHaveBeenCalledWith('session-1', 'idle')
-        expect(actions.cancelSessionRunsAction).toHaveBeenCalledWith('session-1')
-        expect(actions.cancelRunAction).toHaveBeenCalledWith('agent-1', 'run-1')
+        // One call: a browser runs its server actions one after the other, so two would add their waits up.
+        expect(actions.cancelSessionRunsAction).toHaveBeenCalledWith('session-1', { agentId: 'agent-1', runId: 'run-1' })
+        expect(actions.cancelRunAction).not.toHaveBeenCalled()
+    })
+
+    it('waits for the hub to name a run it just started before stopping it', async () => {
+        await mount()
+        let answer: (res: Response) => void = () => {}
+        vi.stubGlobal('fetch', vi.fn(() => new Promise<Response>(resolve => (answer = resolve))))
+        const transport = fakeChat.options!.transport as { sendMessages: (options: Record<string, unknown>) => Promise<unknown> }
+        let sent: Promise<unknown> = Promise.resolve()
+        await act(async () => {
+            sent = transport.sendMessages({ chatId: 'chat-tab-1', messages: [said('m1', 'user', 'Hi')], abortSignal: undefined, trigger: 'submit-message', messageId: undefined })
+        })
+
+        await act(async () => composer().onStop())
+        expect(actions.cancelSessionRunsAction).not.toHaveBeenCalled()
+
+        await act(async () => {
+            answer(new Response(new ReadableStream({ start: controller => controller.close() }), { headers: { 'X-Run-Id': 'run-2' } }))
+            await sent
+        })
+        await settle()
+
+        expect(actions.cancelSessionRunsAction).toHaveBeenCalledWith('session-1', { agentId: 'agent-1', runId: 'run-2' })
+    })
+
+    it('waits for the name of the next run too, while the tab still holds the id of the one before', async () => {
+        await mount()
+        await post('Hi', { 'X-Run-Id': 'run-1' })
+        let answer: (res: Response) => void = () => {}
+        vi.stubGlobal('fetch', vi.fn(() => new Promise<Response>(resolve => (answer = resolve))))
+        const transport = fakeChat.options!.transport as { sendMessages: (options: Record<string, unknown>) => Promise<unknown> }
+        let sent: Promise<unknown> = Promise.resolve()
+        await act(async () => {
+            sent = transport.sendMessages({ chatId: 'chat-tab-1', messages: [said('m2', 'user', 'And now?')], abortSignal: undefined, trigger: 'submit-message', messageId: undefined })
+        })
+
+        await act(async () => composer().onStop())
+        expect(actions.cancelSessionRunsAction).not.toHaveBeenCalled()
+
+        await act(async () => {
+            answer(new Response(new ReadableStream({ start: controller => controller.close() }), { headers: { 'X-Run-Id': 'run-2' } }))
+            await sent
+        })
+        await settle()
+
+        expect(actions.cancelSessionRunsAction).toHaveBeenCalledWith('session-1', { agentId: 'agent-1', runId: 'run-2' })
+    })
+
+    it('says so when a run of the conversation did not stop, leaves it working and follows the run again', async () => {
+        const { toast } = await import('sonner')
+        const onSessionStatusChange = vi.fn()
+        await mount({ onSessionStatusChange })
+        await post('Hi', { 'X-Run-Id': 'run-1' })
+        actions.cancelSessionRunsAction.mockResolvedValueOnce(false)
+        actions.getRunAction.mockResolvedValueOnce({ status: 'running' })
+
+        await act(async () => composer().onStop())
+        await settle()
+
+        expect(toast.error).toHaveBeenCalledTimes(1)
+        expect(onSessionStatusChange).not.toHaveBeenCalledWith('session-1', 'idle')
+        expect(actions.finalizeSessionAction).not.toHaveBeenCalledWith('session-1', 'idle')
+        expect(actions.getRunAction).toHaveBeenCalledWith('agent-1', 'run-1')
+        expect(fakeChat.resumeStream).toHaveBeenCalled()
     })
 
     it('shows the question the coworker stopped on in place of the composer, and answers it with a message', async () => {
@@ -423,7 +487,7 @@ describe('AgentChat', () => {
 
         expect(find('[data-hitl="question"]')).toBeNull()
         expect(fakeChat.stop).toHaveBeenCalled()
-        expect(actions.cancelSessionRunsAction).toHaveBeenCalledWith('session-1')
+        expect(actions.cancelSessionRunsAction).toHaveBeenCalledWith('session-1', undefined)
         expect(fakeChat.sendMessage).not.toHaveBeenCalled()
     })
 
@@ -453,7 +517,7 @@ describe('AgentChat', () => {
 
     it('attaches to the run the conversation was opened on and replays its stream', async () => {
         history.fetchSessionTail.mockResolvedValue({ messages: [said('engine-u1', 'user', 'Write the brief')], olderCursor: null, from: null })
-        actions.getRunAction.mockResolvedValue({ status: 'running' })
+        actions.getRunAction.mockResolvedValueOnce({ status: 'running' })
         await mount({ initialRunId: 'run-1' })
 
         expect(history.fetchSessionSnapshot).not.toHaveBeenCalled()

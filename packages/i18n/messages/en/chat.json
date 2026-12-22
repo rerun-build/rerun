@@ -796,6 +796,7 @@
     },
     "agentChat": {
         "stopFailed": "Could not stop the current run. Your message will be sent when it ends.",
+        "stopRunFailed": "Could not stop this run",
         "selectModel": "Select a model to start: open the model menu below.",
         "emptyTitle": "Start a conversation",
         "emptyDescription": "Send a message to this coworker",

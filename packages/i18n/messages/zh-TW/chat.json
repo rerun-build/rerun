@@ -659,6 +659,7 @@
     },
     "agentChat": {
         "stopFailed": "無法停止目前的執行。您的訊息會在執行結束後傳送。",
+        "stopRunFailed": "無法停止這次執行",
         "selectModel": "請選擇模型以開始：開啟下方的模型選單。",
         "emptyTitle": "開始對話",
         "emptyDescription": "傳送訊息給這位同事",

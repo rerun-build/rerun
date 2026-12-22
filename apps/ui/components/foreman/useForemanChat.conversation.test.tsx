@@ -87,6 +87,33 @@ describe('useForemanChat, the conversation of the Chief of Staff', () => {
         expect(useForemanStore.getState().engineRunId).toBeNull()
     })
 
+    it('follows again the run a refused stop names, when it was pressed before the run had a name here', async () => {
+        const { chat, fetchMock } = await mountThread({ blank: true })
+        fetchMock.mockImplementation(async (_input, init) => (init?.method === 'DELETE' ? Response.json({ error: 'The run did not stop', leftGoing: ['run-9'] }, { status: 502 }) : Response.json({ ok: true })))
+
+        let stopped: boolean | undefined
+        await act(async () => void (stopped = await chat.current!.stop()))
+        await settle()
+
+        expect(stopped).toBe(false)
+        expect(useForemanStore.getState().engineRunId).toBe('run-9')
+        expect(chat.current!.runLeftGoing).toBe(true)
+    })
+
+    it('follows the run the hub left going, not the one it held and the hub did stop', async () => {
+        const { chat, fetchMock } = await mountThread({ blank: true })
+        act(() => useForemanStore.getState().setEngineRunId('run-1'))
+        fetchMock.mockImplementation(async (_input, init) => (init?.method === 'DELETE' ? Response.json({ error: 'The run did not stop', leftGoing: ['run-9'] }, { status: 502 }) : Response.json({ ok: true })))
+
+        let stopped: boolean | undefined
+        await act(async () => void (stopped = await chat.current!.stop()))
+        await settle()
+
+        expect(stopped).toBe(false)
+        expect(useForemanStore.getState().engineRunId).toBe('run-9')
+        expect(chat.current!.runLeftGoing).toBe(true)
+    })
+
     it('reads the conversation back with the failure of its last run, and its older turns as the person scrolls up', async () => {
         const { chat, fetchMock } = await mountThread({
             blank: false,

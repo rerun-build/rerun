@@ -659,6 +659,7 @@
     },
     "agentChat": {
         "stopFailed": "Impossibile fermare l'esecuzione in corso. Il tuo messaggio verrà inviato quando finisce.",
+        "stopRunFailed": "Esecuzione non fermata",
         "selectModel": "Seleziona un modello per iniziare: apri il menu dei modelli qui sotto.",
         "emptyTitle": "Avvia una conversazione",
         "emptyDescription": "Invia un messaggio a questo coworker",

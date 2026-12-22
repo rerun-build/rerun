@@ -659,6 +659,7 @@
     },
     "agentChat": {
         "stopFailed": "현재 실행을 중지할 수 없어요. 실행이 끝나면 메시지가 전송돼요.",
+        "stopRunFailed": "이 실행을 멈추지 못했어요",
         "selectModel": "시작하려면 모델을 선택하세요: 아래 모델 메뉴를 여세요.",
         "emptyTitle": "대화 시작",
         "emptyDescription": "이 동료에게 메시지 보내기",

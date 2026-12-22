@@ -311,9 +311,12 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
         prevRunErrorRef.current = runError
     }, [runError, agentId, replayedRunErrorRef])
 
+    // A run the engine did not confirm stopped is followed again: the person is told it goes on.
     const handleStop = useCallback(() => {
-        void stopRun()
-    }, [stopRun])
+        void stopRun().then(stopped => {
+            if (!stopped) toast.error(t('stopRunFailed'))
+        })
+    }, [stopRun, t])
 
     // "Always allow" is written before the reply goes out, so the run the reply starts already reads
     // it. A failed write leaves the approval itself standing, scoped to its estimate, and the reply
@@ -337,9 +340,9 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     const dismissHitl = useCallback(
         (toolCallId: string) => {
             setDismissedHitlCallId(toolCallId)
-            void stopRun()
+            handleStop()
         },
-        [stopRun]
+        [handleStop]
     )
 
     // The install this tab just asked for already runs in another conversation, started from a tab

@@ -64,6 +64,7 @@ import { useSessionLimitPause } from '@/hooks/useSessionLimitPause'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useIsMobile } from '@rerun/ui/primitives/use-is-mobile'
 import { useTranslations } from 'next-intl'
+import { toast } from 'sonner'
 
 const FOREMAN_MESSAGE_ACTIONS = ['copy', 'fork', 'delete'] as const satisfies readonly MessageAction[]
 const NO_REPLAY = () => {}
@@ -269,8 +270,10 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         if (send(KICKOFF_MARKER)) useForemanStore.getState().setGreetPending(false)
     }, [greetPending, companion, surface, restoreDone, busy, messages.length, send])
 
-    // `stop` cancels the run on the engine too, not only the stream.
-    const handleStop = useCallback(() => void stop(), [stop])
+    // `stop` cancels the run on the engine too; a run it did not stop is followed again, and said.
+    const sayRunGoesOn = useCallback((stopped: boolean) => stopped || toast.error(tChat('stopRunFailed')), [tChat])
+    const handleStop = useCallback(() => void stop().then(sayRunGoesOn), [stop, sayRunGoesOn])
+    const handleWidgetDismiss = useCallback((toolCallId: string) => void dismissWidget(toolCallId).then(sayRunGoesOn), [dismissWidget, sayRunGoesOn])
 
     const displayedError = runError || error ? unwrapChatError(runError ?? error?.message) : null
     const noticeError = useMemo(() => (displayedError === null ? null : { kind: classifyChatError(displayedError), message: displayedError }), [displayedError])
@@ -525,7 +528,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                                 error={noticeError}
                                 limitResumesAt={limitResumesAt}
                                 onWidgetAnswer={answerWidget}
-                                onWidgetDismiss={dismissWidget}
+                                onWidgetDismiss={handleWidgetDismiss}
                                 skillProposals={transcriptProposals}
                                 onOpenTable={hasCard ? openCardTable : undefined}
                                 pending={pendingWidget}

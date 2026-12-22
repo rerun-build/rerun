@@ -659,6 +659,7 @@
     },
     "agentChat": {
         "stopFailed": "No se pudo detener la ejecución en curso. Tu mensaje se enviará cuando termine.",
+        "stopRunFailed": "No se pudo detener esta ejecución",
         "selectModel": "Elige un modelo para empezar: abre el menú de modelos de abajo.",
         "emptyTitle": "Inicia una conversación",
         "emptyDescription": "Envía un mensaje a este coworker",

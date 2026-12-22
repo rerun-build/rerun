@@ -659,6 +659,7 @@
     },
     "agentChat": {
         "stopFailed": "Geçerli çalıştırma durdurulamadı. Mesajınız çalıştırma bitince gönderilecek.",
+        "stopRunFailed": "Bu çalıştırma durdurulamadı",
         "selectModel": "Başlamak için bir model seçin: aşağıdaki model menüsünü açın.",
         "emptyTitle": "Bir konuşma başlatın",
         "emptyDescription": "Bu coworker'a bir mesaj gönderin",

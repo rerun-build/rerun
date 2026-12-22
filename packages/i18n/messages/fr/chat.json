@@ -659,6 +659,7 @@
     },
     "agentChat": {
         "stopFailed": "Impossible d'arrêter l'exécution en cours. Votre message partira à la fin de celle-ci.",
+        "stopRunFailed": "Exécution non arrêtée",
         "selectModel": "Choisissez un modèle pour commencer : ouvrez le menu des modèles ci-dessous.",
         "emptyTitle": "Démarrer une conversation",
         "emptyDescription": "Envoyez un message à ce coworker",

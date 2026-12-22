@@ -659,6 +659,7 @@
     },
     "agentChat": {
         "stopFailed": "Kon de huidige run niet stoppen. Je bericht wordt verstuurd zodra hij klaar is.",
+        "stopRunFailed": "Kan deze run niet stoppen",
         "selectModel": "Kies een model om te beginnen: open het modelmenu hieronder.",
         "emptyTitle": "Start een gesprek",
         "emptyDescription": "Stuur deze coworker een bericht",
