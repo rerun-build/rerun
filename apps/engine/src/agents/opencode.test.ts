@@ -105,13 +105,16 @@ describe('resolveModel on OpenCode, one SDK per wire format', () => {
 
     it('speaks the responses format without the server-side store', async () => {
         streamWith(fixture('responses-go.sse'))
-        const result = await run(resolveModel(agentOn('go/gpt-6-luna'), undefined, undefined, undefined, { sessionId: 's' }).model)
+        const listComments = tool({ description: 'List comments', inputSchema: z.object({ brand: z.string(), status: z.enum(['open', 'all']).optional() }), execute: async () => 'none' })
+        const result = await run(resolveModel(agentOn('go/gpt-6-luna'), undefined, undefined, undefined, { sessionId: 's' }).model, { tools: { list_comments: listComments } })
 
         const request = sent()
         expect(request.url).toBe('https://opencode.ai/inference/go/openai/v1/responses')
         expect(request.headers.get('authorization')).toBe('Bearer oc_sk_test')
         expect(request.body.model).toBe('gpt-6-luna')
         expect(request.body.store).toBe(false)
+        // Left to OpenAI, a tool without `strict` turns strict and every optional argument required (RER-1611).
+        expect(request.body.tools[0]).toMatchObject({ name: 'list_comments', strict: false, parameters: { required: ['brand'] } })
         expect(result.text).toBe('Hello from Luna.')
         expect(result.providerMetadata?.opencode).toEqual({ billingSource: 'go', cost: 0 })
     })

@@ -132,6 +132,16 @@ export const responsesStoreOffMiddleware: LanguageModelMiddleware = {
     transformParams: async ({ params }) => ({ ...params, providerOptions: { ...params.providerOptions, openai: { ...params.providerOptions?.openai, store: false } } }),
 }
 
+// A tool sent without `strict` is turned strict by OpenAI's Responses API whenever its schema allows:
+// every property becomes required, so the model fills each optional filter of an MCP tool (RER-1611).
+export const nonStrictToolsMiddleware: LanguageModelMiddleware = {
+    specificationVersion: 'v3',
+    transformParams: async ({ params }) => ({
+        ...params,
+        tools: params.tools?.map(tool => (tool.type === 'function' && tool.strict === undefined ? { ...tool, strict: false } : tool)),
+    }),
+}
+
 export type LanguageModelV3 = Parameters<typeof wrapLanguageModel>[0]['model']
 
 export type OpencodeLanguageModel = { model: LanguageModelV3; entry: OpencodeModel; middleware: LanguageModelMiddleware[] }
@@ -158,7 +168,7 @@ export function opencodeLanguageModel(connection: LoadedConnection | null, model
         case 'anthropic':
             return { model: createAnthropic(options)(entry.upstreamId), entry, middleware: [maxOutputTokensMiddleware(entry.outputLimit)] }
         case 'responses':
-            return { model: createOpenAI(options).responses(entry.upstreamId), entry, middleware: [responsesStoreOffMiddleware] }
+            return { model: createOpenAI(options).responses(entry.upstreamId), entry, middleware: [responsesStoreOffMiddleware, nonStrictToolsMiddleware] }
         case 'chat':
             return { model: createOpenAI({ ...options, fetch: chatReasoningReplayFetch(options.fetch, entry.reasoning ? MISSING_REASONING : undefined) }).chat(entry.upstreamId), entry, middleware: [chatReasoningReplayMiddleware, openrouterStreamRetryMiddleware, opencodeChatReasoningMiddleware] }
         case 'google':

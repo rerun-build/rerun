@@ -27,7 +27,7 @@ import { cardTagStopHook } from './claude-card-nudge.js'
 import { openrouterReasoningMiddleware, reasoningFetchFor } from './openrouter-reasoning.js'
 import { cacheBreakpointsFetch } from './openrouter-cache.js'
 import { openrouterStreamRetryMiddleware } from './openrouter-stream-retry.js'
-import { opencodeLanguageModel } from './opencode.js'
+import { nonStrictToolsMiddleware, opencodeLanguageModel } from './opencode.js'
 import { grokLanguageModel } from './grok.js'
 import { antigravityLanguageModel } from './antigravity.js'
 import { kimiLanguageModel } from './kimi.js'
@@ -540,6 +540,7 @@ export function resolveModel(agent: LoadedAgent, override?: ModelOverride, tools
         const grok = grokLanguageModel(agent.resolved.connection, model, sessionId ?? oneShotSessionId(agent))
         return { model: wrapLanguageModel({ model: grok.model, middleware: [...grok.middleware, replies.middleware, cardTags, guard] }), close: noClose, quickReplies: replies.read }
     }
-    const middleware = provider === 'google' ? [googleToolSchemaMiddleware, replies.middleware, cardTags, guard] : [replies.middleware, cardTags, guard]
+    const toolSchemaMiddleware = provider === 'google' ? [googleToolSchemaMiddleware] : provider === 'openai' ? [nonStrictToolsMiddleware] : []
+    const middleware = [...toolSchemaMiddleware, replies.middleware, cardTags, guard]
     return { model: wrapLanguageModel({ model: registryFor(agent, provider, tools, mcpServers).languageModel(`${provider}:${model}`), middleware }), close: noClose, quickReplies: replies.read }
 }

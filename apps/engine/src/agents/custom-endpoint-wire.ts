@@ -1,6 +1,6 @@
 import { APICallError, type LanguageModelMiddleware } from 'ai'
 import { withoutReasoning } from '../runtime/replayed-reasoning.js'
-import { responsesStoreOffMiddleware, type LanguageModelV3 } from './opencode.js'
+import { nonStrictToolsMiddleware, responsesStoreOffMiddleware, type LanguageModelV3 } from './opencode.js'
 
 type PromptPart = { type: string; providerOptions?: Record<string, Record<string, unknown> | undefined> }
 
@@ -28,7 +28,7 @@ const responsesEffortMiddleware: LanguageModelMiddleware = {
     },
 }
 
-export const customResponsesMiddleware: LanguageModelMiddleware[] = [responsesStoreOffMiddleware, unreplayableReasoningMiddleware, responsesEffortMiddleware]
+export const customResponsesMiddleware: LanguageModelMiddleware[] = [responsesStoreOffMiddleware, unreplayableReasoningMiddleware, responsesEffortMiddleware, nonStrictToolsMiddleware]
 
 // Azure's GPT reasoning models refuse tools over chat with a 400 "… To use function tools, use
 // /v1/responses", OpenAI's Responses-only models with a 404, while other models of the same resource
