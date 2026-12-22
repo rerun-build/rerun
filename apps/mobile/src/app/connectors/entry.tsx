@@ -8,6 +8,7 @@ import { removeVaultEntry } from '@/api/vault'
 import { AccessList, useEntryAccess } from '@/components/connectors/AccessList'
 import { ApprovalSetting } from '@/components/connectors/ApprovalSetting'
 import { ConnectorLogo } from '@/components/connectors/ConnectorLogo'
+import { CreditBillingCard } from '@/components/connectors/CreditBillingCard'
 import { useConnectors } from '@/components/connectors/useConnectors'
 import { useUsagePriceText } from '@/components/connectors/UsagePrice'
 import { ReconnectButton } from '@/components/connectors/VaultConnected'
@@ -81,8 +82,9 @@ export default function VaultEntrySheet() {
                         <Badge label={status.label} tone={status.tone} size="xs" />
                     </View>
                 </View>
+                <CreditBillingCard price={priceText((entry.slug && door.connectors?.find(candidate => candidate.slug === entry.slug)?.usagePrice) || null)} />
                 <AccessList vault={door.vault} access={access.access} onChange={access.change} />
-                <ApprovalSetting caller={caller} entry={entry} price={priceText((entry.slug && door.connectors?.find(candidate => candidate.slug === entry.slug)?.usagePrice) || null)} onSaved={door.reload} />
+                <ApprovalSetting caller={caller} entry={entry} onSaved={door.reload} />
                 <Card>
                     {entry.slug && (
                         <Pressable onPress={() => router.push({ pathname: '/connectors/connect', params: { slug: entry.slug as string } })} accessibilityRole="button" style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 52, paddingHorizontal: spacing.lg, backgroundColor: pressed ? theme.muted : 'transparent' })}>

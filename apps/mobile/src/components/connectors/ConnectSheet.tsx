@@ -194,12 +194,12 @@ export function ConnectSheet({ connector, coworker, phase, method, values, onVal
             <View>
                 <SheetHead connector={connector} title={connector.name} body={connector.summary} />
                 <View style={{ gap: 22, paddingHorizontal: 22, marginTop: 28 }}>
-                    {connector.can ? <Point icon="zap" title={t('canTitle', { name: connector.name })}>{connector.can}</Point> : null}
                     {price ? (
                         <Point icon="credit-card" title={t('priceTitle')}>
                             {price}
                         </Point>
                     ) : null}
+                    {connector.can ? <Point icon="zap" title={t('canTitle', { name: connector.name })}>{connector.can}</Point> : null}
                     {coworker ? <Point icon="users" title={t('onlyCoworkerTitle', { coworker: coworker.name })}>{t('onlyCoworkerBody')}</Point> : <Point icon="users" title={t('chooseTitle')}>{t('chooseBody')}</Point>}
                     <Point icon="lock-keyhole" title={t('safeTitle')}>
                         {t('safeBody')}
