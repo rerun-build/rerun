@@ -90,3 +90,11 @@ describe('listWorkspaceRegions', () => {
         expect(db.calls).toEqual([])
     })
 })
+
+describe('meetingSlots', () => {
+    it('sets no call limit on a self-hosted install, whatever the workspace', async () => {
+        const { meetingSlots } = await import('./engines')
+        await expect(meetingSlots(4)).resolves.toBeNull()
+        expect(db.calls).toEqual([])
+    })
+})
