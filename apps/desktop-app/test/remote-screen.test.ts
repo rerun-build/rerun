@@ -12,7 +12,7 @@ const CHROME: HelperWindow = { id: '42', pid: 900, app: 'Google Chrome', title: 
 const NOTES: HelperWindow = { id: '43', pid: 901, app: 'Notes', title: 'Video ideas', x: 0, y: 0, width: 500, height: 400 }
 const JULIA = { id: 'a1', name: 'Julia' }
 
-type Hit = { windowId: string; pid: number } | Record<string, never>
+type Hit = { windowId: string; pid: number; owner?: string } | Record<string, never>
 
 function setup(options: { os?: RemoteOs; permissions?: Partial<ScreenPermissions>; state?: Partial<HelperState>; windows?: HelperWindow[]; hit?: (x: number, y: number) => Hit; onRequest?: (cmd: string) => void; raiseStaysBehind?: boolean } = {}) {
     const requests: { cmd: string; fields: Record<string, unknown> }[] = []
@@ -36,7 +36,7 @@ function setup(options: { os?: RemoteOs; permissions?: Partial<ScreenPermissions
         },
         permissions: () => ({ screenRecording: true, accessibility: true, ...options.permissions }),
         capture: async () => ({ jpeg: Buffer.from('jpeg'), width: 600, height: 400 }),
-        overlay: { show: view => shown.push(view), hide: () => {}, passThroughIds: () => ['7'] },
+        overlay: { show: view => shown.push(view), hide: () => {}, passThroughIds: () => ['7'], bannerIds: () => ['8'] },
         onEnded: (computerId, session, reason) => ended.push({ computerId, session, reason }),
         onChange: () => {},
         shortcut,
@@ -291,6 +291,45 @@ describe('screen control on a Windows PC', () => {
         expect(refused.message).toContain('runs as administrator')
         expect(requests.some(request => request.cmd === 'watch' || request.cmd === 'raise')).toBe(false)
     })
+
+    // Brave opens its file picker in a utility process of its own: another pid, owned by the page's window.
+    const BRAVE: HelperWindow = { id: '42', pid: 7152, app: 'Brave Browser', title: 'Upload test - Brave', x: 25, y: 15, width: 1555, height: 980 }
+    const PICKER: HelperWindow = { id: '393618', pid: 4736, app: 'Brave Browser', title: 'This page wants to open', x: 36, y: 15, width: 940, height: 710, owner: BRAVE.id }
+
+    it('keeps the file picker the window opened as part of it, though it runs in another process', async () => {
+        const { controller, session, requests, shown, setWindows } = await begun(setup({ os: 'win', windows: [BRAVE], raiseStaysBehind: true, hit: () => ({ windowId: PICKER.id, pid: PICKER.pid, owner: BRAVE.id }) }))
+        setWindows([PICKER, BRAVE])
+        await controller.handle('c1', 'screen.capture', { session, maxWidth: 600 })
+        expect(shown.at(-1)?.windowVisible).toBe(true)
+        await controller.handle('c1', 'screen.act', { session, action: { action: 'click', x: 300, y: 200, button: 'left', double: false } })
+        expect(requests.at(-1)?.cmd).toBe('click')
+        expect(coveredBy([PICKER, BRAVE], BRAVE)).toBe(false)
+        expect(coveredBy([{ ...PICKER, owner: undefined }, BRAVE], BRAVE)).toBe(true)
+    })
+
+    it('offers the file picker only through the window that opened it', async () => {
+        const withOwner = setup({ os: 'win', windows: [PICKER, BRAVE] })
+        const listed = (await withOwner.controller.handle('c1', 'screen.windows', {})) as { windows: { id: string }[] }
+        expect(listed.windows.map(window => window.id)).toEqual([BRAVE.id])
+
+        const ownerHidden = setup({ os: 'win', windows: [PICKER] })
+        const alone = (await ownerHidden.controller.handle('c1', 'screen.windows', {})) as { windows: { id: string }[] }
+        expect(alone.windows.map(window => window.id)).toEqual([PICKER.id])
+    })
+
+    for (const os of ['win', 'mac'] as const) {
+        it(`names what covers the window on ${os === 'win' ? 'Windows' : 'a Mac'}: the banner of the screen control, or the app on top`, async () => {
+            const banner = await begun(setup({ os, hit: () => ({ windowId: '8', pid: 1 }) }))
+            const underBanner = await failure(banner.controller.handle('c1', 'screen.act', { session: banner.session, action: { action: 'click', x: 300, y: 5, button: 'left', double: false } }))
+            expect([underBanner.code, underBanner.message]).toEqual(['outside_window', 'The banner at the top of the screen, which lets the person stop you, covers the top of the Google Chrome window at that point: use the keyboard for what is under it.'])
+
+            const slack: HelperWindow = { id: '50', pid: 902, app: 'Slack', title: 'general', x: 400, y: 300, width: 600, height: 400 }
+            const covered = await begun(setup({ os, windows: [CHROME, slack], hit: () => ({ windowId: slack.id, pid: slack.pid }) }))
+            const underSlack = await failure(covered.controller.handle('c1', 'screen.act', { session: covered.session, action: { action: 'click', x: 300, y: 200, button: 'left', double: false } }))
+            expect(underSlack.message).toBe('A Slack window covers the Google Chrome window at that point.')
+            expect(covered.requests.some(request => request.cmd === 'click')).toBe(false)
+        })
+    }
 
     it('says why the watch could not start, without naming a Mac permission', async () => {
         const { controller } = setup({ os: 'win', onRequest: cmd => {

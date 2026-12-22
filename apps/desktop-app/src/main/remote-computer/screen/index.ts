@@ -7,7 +7,7 @@ import type { DesktopScreenPermission, RemoteScreenEndReason } from '@rerun/cont
 import { shellPlatform } from '../../identity'
 import { ScreenController, ScreenFailure, type ScreenPermissions } from './controller'
 import { helperAvailable, ScreenHelper } from './helper'
-import { hideOverlay, passThroughIds, showOverlay } from './overlay'
+import { bannerIds, hideOverlay, passThroughIds, showOverlay } from './overlay'
 
 // Screen control on this computer, put together from the controller, the native helper, the system's
 // permissions and the overlay. On macOS and Windows, once the helper ships with the app.
@@ -81,7 +81,7 @@ export function screenController(hooks: Hooks): ScreenController {
         helper,
         permissions: screenPermissions,
         capture: (windowId, maxWidth) => captureWindow(helper, windowId, maxWidth),
-        overlay: { show: showOverlay, hide: hideOverlay, passThroughIds },
+        overlay: { show: showOverlay, hide: hideOverlay, passThroughIds, bannerIds },
         onEnded: hooks.onEnded,
         onChange: hooks.onChange,
         shortcut: {

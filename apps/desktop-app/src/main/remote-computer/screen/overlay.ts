@@ -120,12 +120,21 @@ export function refreshOverlay(): void {
     if (current) send(current)
 }
 
-// The stage lets every click through, so it is never what a click lands on. Its media source id carries
-// its window number on macOS and its HWND on Windows, as the helper names windows: `window:<number>:0`.
-export function passThroughIds(): string[] {
-    const window = live(stage)
-    const number = window?.getMediaSourceId().split(':')[1]
+// A media source id carries the window number on macOS and the HWND on Windows, as the helper names
+// windows: `window:<number>:0`.
+function helperIdsOf(window: BrowserWindow | null): string[] {
+    const number = live(window)?.getMediaSourceId().split(':')[1]
     return number ? [number] : []
+}
+
+// The stage lets every click through, so it is never what a click lands on.
+export function passThroughIds(): string[] {
+    return helperIdsOf(stage)
+}
+
+// The banner takes clicks (its Stop): a click under it is refused, and the refusal names it.
+export function bannerIds(): string[] {
+    return helperIdsOf(banner)
 }
 
 // The page drops what it drew, so the next session comes in afresh instead of leaving this one's end.

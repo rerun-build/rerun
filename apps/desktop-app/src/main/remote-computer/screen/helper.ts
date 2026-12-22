@@ -7,9 +7,10 @@ import { NativeHelper } from '../../native-helper'
 // The native helper that moves the mouse, types and watches the person: `native/mac/screen-helper.swift`
 // on a Mac, the Rust crate `native/win` on Windows, both speaking the same JSON lines. It runs as a child
 // of the app, so macOS asks Rerun, not the helper, for its permissions. On Windows its points are
-// physical pixels, and `elevated` marks a window run as administrator, which it cannot drive.
+// physical pixels, `elevated` marks a window run as administrator, which it cannot drive, and `owner` is the
+// window a dialog belongs to (a file picker, which Chromium opens in another process).
 
-export type HelperWindow = { id: string; pid: number; app: string; title: string; x: number; y: number; width: number; height: number; elevated?: boolean }
+export type HelperWindow = { id: string; pid: number; app: string; title: string; x: number; y: number; width: number; height: number; elevated?: boolean; owner?: string }
 
 export type HelperState = { locked: boolean; displayAsleep: boolean; accessibility: boolean }
 

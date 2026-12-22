@@ -26,7 +26,8 @@ export type ScreenDeps = {
     permissions(): ScreenPermissions
     capture(windowId: string, maxWidth: number): Promise<{ jpeg: Buffer; width: number; height: number }>
     // `passThroughIds`: the windows of the overlay that let every click through, not in the way of one.
-    overlay: { show(view: ScreenOverlayView): void; hide(): void; passThroughIds(): string[] }
+    // `bannerIds`: its banner with Stop, which does take clicks.
+    overlay: { show(view: ScreenOverlayView): void; hide(): void; passThroughIds(): string[]; bannerIds(): string[] }
     // The session ended on this side: the engine of the link that began it hears why.
     onEnded(computerId: string, session: string, reason: RemoteScreenEndReason): void
     onChange(): void
@@ -65,13 +66,22 @@ export const screenWindowOf = (window: HelperWindow): RemoteScreenWindow => ({
 
 const overlaps = (a: HelperWindow, b: HelperWindow): boolean => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height
 
-// The helpers list windows front to back. A menu or a dialog of the same app is part of the window.
+// The helpers list windows front to back. A menu of the same app, or a dialog the window opened (a file
+// picker Chromium runs in another process), is part of the window.
 export function coveredBy(windows: readonly HelperWindow[], window: HelperWindow): boolean {
     for (const other of windows) {
         if (other.id === window.id) return false
-        if (other.pid !== window.pid && overlaps(other, window)) return true
+        if (other.pid !== window.pid && other.owner !== window.id && overlaps(other, window)) return true
     }
     return false
+}
+
+// A dialog whose window is listed too is part of that window, its capture and its clicks: offered on its
+// own, a coworker would take it up instead and lose its session when it closes. One whose window is not
+// listed (a hidden root some apps keep) stays.
+function choosableWindows(windows: readonly HelperWindow[]): HelperWindow[] {
+    const ids = new Set(windows.map(window => window.id))
+    return windows.filter(window => !window.owner || !ids.has(window.owner))
 }
 
 const raiseFields = (window: HelperWindow) => ({ windowId: window.id, pid: window.pid, title: window.title, x: window.x, y: window.y })
@@ -128,7 +138,7 @@ export class ScreenController {
         switch (method) {
             case 'screen.windows': {
                 await this.usable(['screenRecording'])
-                return { windows: (await this.deps.helper.windows()).slice(0, 200).map(screenWindowOf) }
+                return { windows: choosableWindows(await this.deps.helper.windows()).slice(0, 200).map(screenWindowOf) }
             }
             case 'screen.begin':
                 return this.begin(computerId, String(params.windowId), params.coworker as { id: string; name: string })
@@ -196,12 +206,17 @@ export class ScreenController {
     }
 
     // The capture shows the window alone, even under something else: a click lands on whatever is on
-    // top at that point. A notification, a system dialog, the Dock or the banner itself refuse it; a
-    // menu or a list of the same app is part of the window.
+    // top at that point. A notification, a system dialog, the Dock or the banner itself refuse it, and
+    // the refusal names it; a menu or a list of the same app, or a dialog the window opened, is part of it.
     private async onTop(session: Session, point: { x: number; y: number }): Promise<void> {
-        const hit = (await this.deps.helper.request('windowAt', { ...point, ignore: this.deps.overlay.passThroughIds() })) as { windowId?: unknown; pid?: unknown }
-        if (hit.windowId === session.window.id || hit.pid === session.window.pid) return
-        throw new ScreenFailure('outside_window', `Something covers the ${session.window.app} window at that point.`)
+        const hit = (await this.deps.helper.request('windowAt', { ...point, ignore: this.deps.overlay.passThroughIds() })) as { windowId?: unknown; pid?: unknown; owner?: unknown }
+        const { window } = session
+        if (hit.windowId === window.id || hit.pid === window.pid || hit.owner === window.id) return
+        if (this.deps.overlay.bannerIds().includes(String(hit.windowId))) {
+            throw new ScreenFailure('outside_window', `The banner at the top of the screen, which lets the person stop you, covers the top of the ${window.app} window at that point: use the keyboard for what is under it.`)
+        }
+        const cover = (await this.deps.helper.windows()).find(item => item.id === hit.windowId)
+        throw new ScreenFailure('outside_window', cover?.app ? `A ${screenAppName(cover.app)} window covers the ${window.app} window at that point.` : `Something covers the ${window.app} window at that point.`)
     }
 
     private async act(session: Session, action: RemoteScreenAction) {
