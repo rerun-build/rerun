@@ -1,5 +1,5 @@
 import { useChat } from '@ai-sdk/react'
-import { engineMessageIdOf, FOREMAN_KICKOFF_MARKER, keepOlderTurns, REQUEST_ALREADY_ANSWERED, MESSAGE_SEEK_PAGES, withConversationReactions, messageText, turnOpenerId, turnsToCover, withOlderPage, withoutLastTurn, type UsageSeed } from '@rerun/contracts'
+import { bestEffort, engineMessageIdOf, FOREMAN_KICKOFF_MARKER, keepOlderTurns, REQUEST_ALREADY_ANSWERED, MESSAGE_SEEK_PAGES, withConversationReactions, messageText, turnOpenerId, turnsToCover, withOlderPage, withoutLastTurn, type UsageSeed } from '@rerun/contracts'
 import type { FileUIPart } from 'ai'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AppState } from 'react-native'
@@ -331,8 +331,10 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
     // Once a stream ends, the stored transcript replaces it: same text, plus the ids and outputs the
     // engine settled on.
     const wasBusy = useRef(false)
+    // A stop reads it once the hub has answered: the engine only writes the stopped turn by then.
+    const stoppingRef = useRef(false)
     useEffect(() => {
-        if (wasBusy.current && !busy) {
+        if (wasBusy.current && !busy && !stoppingRef.current) {
             const resume = newerRunRef.current
             newerRunRef.current = false
             refresh({ resume }).catch(() => {})
@@ -380,16 +382,23 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
     // False when the hub could not stop the run: it goes on on the machine, so the conversation follows
     // it again rather than reading as stopped while it spends.
     const stop = useCallback(async (): Promise<boolean> => {
-        chat.stop()
         const caller = callerRef.current
         const id = sessionRef.current
-        if (!caller || !id) return true
+        if (!caller || !id) {
+            chat.stop()
+            return true
+        }
+        stoppingRef.current = true
+        chat.stop()
         try {
             await endpoints.stop(caller, id, runRef.current)
+            bestEffort(refresh({ resume: false }), 'mobile.chat.refresh-after-stop')
             return true
         } catch {
             refresh({ resume: true }).catch(() => {})
             return false
+        } finally {
+            stoppingRef.current = false
         }
     }, [chat, endpoints, refresh])
 

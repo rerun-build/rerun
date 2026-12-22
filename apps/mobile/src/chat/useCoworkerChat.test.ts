@@ -113,6 +113,65 @@ describe('useCoworkerChat stopping a run', () => {
         expect(stopped).toBe(false)
         expect(endpoints.activeRun).toHaveBeenCalled()
     })
+
+    // RER-1589: the engine writes the stopped turn before it answers the stop, so a transcript read
+    // any earlier holds only the question and wipes the reply already written off the screen.
+    describe('with a reply already written', () => {
+        const question = { id: 'question', role: 'user', parts: [{ type: 'text', text: 'Count the posts' }] }
+        const partial = { id: 'partial', role: 'assistant', parts: [{ type: 'text', text: 'On it: pulling the posts…' }] }
+        const stored = { id: 'stored', role: 'assistant', parts: [{ type: 'text', text: 'On it: pulling the posts…' }] }
+
+        function stopAnsweredLater(endpoints: ChatEndpoints) {
+            let answer: () => void = () => {}
+            jest.mocked(endpoints.stop).mockImplementation(() => new Promise<void>(resolve => (answer = resolve)))
+            return () => answer()
+        }
+
+        afterEach(() => {
+            mockChat.messages = []
+        })
+
+        it('keeps it on screen until the stop has been stored', async () => {
+            mockChat.messages = [question, partial]
+            const endpoints = fakeEndpoints('run-1')
+            jest.mocked(endpoints.messages).mockResolvedValue({ messages: [question], etag: null, updatedAt: null } as never)
+            const answerStop = stopAnsweredLater(endpoints)
+            const { result } = await openConversation(endpoints)
+
+            let stopping!: Promise<boolean>
+            await act(async () => {
+                stopping = result.current.stop()
+            })
+
+            expect(endpoints.messages).not.toHaveBeenCalled()
+            expect(mockChat.setMessages).not.toHaveBeenCalled()
+
+            answerStop()
+            await act(async () => {
+                await stopping
+            })
+        })
+
+        it('reads the transcript once the stop has been stored, with the stopped turn in it', async () => {
+            mockChat.messages = [question, partial]
+            const endpoints = fakeEndpoints('run-1')
+            jest.mocked(endpoints.messages).mockResolvedValue({ messages: [question, stored], etag: null, updatedAt: null } as never)
+            const answerStop = stopAnsweredLater(endpoints)
+            const { result } = await openConversation(endpoints)
+
+            let stopping!: Promise<boolean>
+            await act(async () => {
+                stopping = result.current.stop()
+            })
+            answerStop()
+            await act(async () => {
+                await stopping
+            })
+
+            expect(endpoints.messages).toHaveBeenCalledTimes(1)
+            expect(mockChat.setMessages).toHaveBeenLastCalledWith([question, stored])
+        })
+    })
 })
 
 describe('useCoworkerChat in the background', () => {
