@@ -300,7 +300,8 @@
         "roll": "Alt aspect aleatoriu",
         "faceAndSticker": "Chip și abțibild",
         "create": "Creați",
-        "createNamed": "Creați {name}"
+        "createNamed": "Creați {name}",
+        "emailLabel": "E-mail"
     },
     "renameAgent": {
         "title": "Redenumiți coworkerul",

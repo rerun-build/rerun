@@ -300,7 +300,8 @@
         "roll": "다른 외형 무작위로",
         "faceAndSticker": "얼굴과 스티커",
         "create": "만들기",
-        "createNamed": "{name} 만들기"
+        "createNamed": "{name} 만들기",
+        "emailLabel": "이메일"
     },
     "renameAgent": {
         "title": "동료 이름 변경",

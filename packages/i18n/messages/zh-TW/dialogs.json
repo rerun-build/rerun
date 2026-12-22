@@ -300,7 +300,8 @@
         "roll": "隨機換一個外觀",
         "faceAndSticker": "臉和貼圖",
         "create": "建立",
-        "createNamed": "建立 {name}"
+        "createNamed": "建立 {name}",
+        "emailLabel": "電子郵件"
     },
     "renameAgent": {
         "title": "重新命名同事",

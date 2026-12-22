@@ -390,7 +390,8 @@
         "roll": "Another look at random",
         "faceAndSticker": "Face and sticker",
         "create": "Create",
-        "createNamed": "Create {name}"
+        "createNamed": "Create {name}",
+        "emailLabel": "Email"
     },
     "renameAgent": {
         "title": "Rename coworker",

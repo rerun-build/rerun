@@ -300,7 +300,8 @@
         "roll": "Rastgele başka bir görünüm",
         "faceAndSticker": "Yüz ve çıkartma",
         "create": "Oluştur",
-        "createNamed": "{name} oluştur"
+        "createNamed": "{name} oluştur",
+        "emailLabel": "E-posta"
     },
     "renameAgent": {
         "title": "Coworker'ı yeniden adlandır",

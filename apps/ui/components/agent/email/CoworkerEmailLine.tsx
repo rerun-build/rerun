@@ -43,7 +43,7 @@ function CoworkerEmailSettings({ name, email, onChange, manageReason }: Coworker
     return (
         <div className="flex flex-col gap-4 p-4">
             <Field label={t('addressLabel', { name })}>
-                <AddressField address={email.address} />
+                <AddressField address={email.address} locked />
             </Field>
             <Field label={t('senderNameLabel')}>
                 <SenderNameInput value={email.senderName} coworkerName={name} manageReason={manageReason} onSave={senderName => onChange({ ...email, senderName })} />

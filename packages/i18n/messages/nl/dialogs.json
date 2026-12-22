@@ -300,7 +300,8 @@
         "roll": "Nog een willekeurige look",
         "faceAndSticker": "Gezicht en sticker",
         "create": "Maken",
-        "createNamed": "{name} maken"
+        "createNamed": "{name} maken",
+        "emailLabel": "E-mail"
     },
     "renameAgent": {
         "title": "Naam van coworker wijzigen",

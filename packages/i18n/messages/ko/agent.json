@@ -1489,6 +1489,15 @@
         "unknown": {
             "ask": "먼저 물어보기",
             "ignore": "무시"
-        }
+        },
+        "addressInput": "주소",
+        "locked": "이름을 바꿔도 유지돼요",
+        "availability": {
+            "checking": "확인 중",
+            "taken": "사용 중",
+            "availableForGood": "사용 가능. 나중에 변경할 수 없어요",
+            "failed": "확인하지 못했어요. 다시 시도하는 중"
+        },
+        "pick": "{address} 사용"
     }
 }

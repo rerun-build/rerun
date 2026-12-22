@@ -300,7 +300,8 @@
         "roll": "Друг случаен вид",
         "faceAndSticker": "Лице и стикер",
         "create": "Създаване",
-        "createNamed": "Създаване на {name}"
+        "createNamed": "Създаване на {name}",
+        "emailLabel": "Имейл"
     },
     "renameAgent": {
         "title": "Преименуване на колега",

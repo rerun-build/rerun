@@ -1,14 +1,15 @@
 'use client'
 
-import { rolledCoworkerLook, type CoworkerLook } from '@rerun/contracts'
+import { localPartFromName, rolledCoworkerLook, settledLocalPart, type CheckCoworkerAddress, type CoworkerLook } from '@rerun/contracts'
 import { AgentBuddy, hashedBuddyLook } from '@rerun/ui/iso-grid'
 import { MOTION } from '@rerun/ui/motion'
 import { AGENT_NAME_MAX, BrowseTemplates } from '@rerun/ui/new-agent'
-import { motion } from 'motion/react'
-import { useState, type ReactNode } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
+import { useCallback, useState, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 
 import { CoworkerLookPicker } from '@/components/agent/CoworkerLookPicker'
+import { CoworkerAddressField, useAddressAvailability } from '@/components/agent/email/CoworkerAddressField'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
@@ -20,7 +21,11 @@ import { cn } from '@/lib/utils'
 export type NewCoworkerBox = { id: string; name: string | null }
 // The coworker opens its chat by introducing itself and asking what it should do. `spaceId` is null
 // when there was no Box to offer: the board then makes the first one.
-export type NewCoworker = { name: string; look: CoworkerLook; spaceId: string | null }
+export type NewCoworker = { name: string; look: CoworkerLook; spaceId: string | null; emailLocalPart?: string }
+
+// Its address, asked when the install sends mail: the domain it is on, and who says whether a name is
+// free (the Box picked names one of the other addresses offered).
+export type NewCoworkerAddress = { domain: string; check: (localPart: string, boxName: string | null) => ReturnType<CheckCoworkerAddress> }
 
 const BUDDY_SIZE = 96
 
@@ -34,6 +39,9 @@ type NewCoworkerDialogProps = {
     modelSlot?: ReactNode
     // A white label coworker wears a picture, picked once it exists: its look is not asked.
     withLook?: boolean
+    address?: NewCoworkerAddress
+    // The domain is still being read: Create waits, so the coworker is not made without the field.
+    addressPending?: boolean
     onCreate: (coworker: NewCoworker) => void
     onBrowseTemplates: () => void
 }
@@ -49,7 +57,7 @@ export function NewCoworkerDialog({ open, onOpenChange, ...content }: NewCoworke
     )
 }
 
-function NewCoworkerContent({ boxes, boxId = null, modelSlot, withLook = true, onCreate, onBrowseTemplates }: Omit<NewCoworkerDialogProps, 'open' | 'onOpenChange'>) {
+function NewCoworkerContent({ boxes, boxId = null, modelSlot, withLook = true, address, addressPending = false, onCreate, onBrowseTemplates }: Omit<NewCoworkerDialogProps, 'open' | 'onOpenChange'>) {
     const t = useTranslations('dialogs.newCoworker')
     // The coworker does not exist yet: its look is read from an id drawn when the dialog opens, and
     // sent as it is shown, so the board shows the face that was picked.
@@ -58,16 +66,23 @@ function NewCoworkerContent({ boxes, boxId = null, modelSlot, withLook = true, o
     const [chosenLook, setLook] = useState<CoworkerLook | null>(null)
     const [rolls, setRolls] = useState(0)
     const [spaceId, setSpaceId] = useState<string | null>(boxId ?? (boxes.length === 1 ? boxes[0].id : null))
+    // The address follows the name until it is typed in.
+    const [typedLocalPart, setTypedLocalPart] = useState<string | null>(null)
     const look = chosenLook ?? hashedBuddyLook(previewId)
     const trimmed = name.trim()
-    const ready = trimmed.length > 0 && (spaceId !== null || boxes.length === 0)
+    const localPart = settledLocalPart(typedLocalPart ?? (trimmed ? localPartFromName(trimmed) : ''))
+    const boxName = boxes.find(box => box.id === spaceId)?.name ?? null
+    const check = useCallback<CheckCoworkerAddress>(asked => (address ? address.check(asked, boxName) : noCheck(asked)), [address, boxName])
+    const availability = useAddressAvailability(address ? localPart : '', check)
+    const addressReady = address ? localPart.length > 0 && availability.status === 'available' : !addressPending
+    const ready = trimmed.length > 0 && (spaceId !== null || boxes.length === 0) && addressReady
 
     const roll = () => {
         setRolls(count => count + 1)
         setLook(rolledCoworkerLook(look))
     }
     const create = () => {
-        if (ready) onCreate({ name: trimmed, look, spaceId })
+        if (ready) onCreate({ name: trimmed, look, spaceId, ...(address ? { emailLocalPart: localPart } : {}) })
     }
 
     return (
@@ -111,6 +126,13 @@ function NewCoworkerContent({ boxes, boxId = null, modelSlot, withLook = true, o
                             spellCheck={false}
                         />
                     </label>
+                    <AnimatePresence initial={false}>
+                        {address && trimmed && (
+                            <motion.div {...MOTION.rise}>
+                                <CoworkerAddressField label={t('emailLabel')} value={typedLocalPart ?? localPart} onChange={setTypedLocalPart} domain={address.domain} availability={availability} onSubmit={create} />
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
                     {boxes.length > 1 && <BoxPills boxes={boxes} value={spaceId} onChange={setSpaceId} />}
                     {modelSlot && (
                         <div className="flex min-w-0 items-center justify-between gap-3">
@@ -130,6 +152,8 @@ function NewCoworkerContent({ boxes, boxId = null, modelSlot, withLook = true, o
         </DialogContent>
     )
 }
+
+const noCheck: CheckCoworkerAddress = async () => ({ available: true, suggestions: [] })
 
 // The face and the sticker wait in a popover: the picker of the Appearance, its other parts left out.
 function FaceAndSticker({ previewId, look, onChange }: { previewId: string; look: CoworkerLook | null; onChange: (look: CoworkerLook | null) => void }) {

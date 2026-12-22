@@ -21,6 +21,7 @@ const pendingFirstAgentSchema = z.object({
     serviceSlugs: z.array(z.string()),
     kickoff: z.string().optional(),
     model: pinnedModelSchema.optional(),
+    emailLocalPart: z.string().optional(),
     offset: spaceOffsetSchema.optional(),
 })
 

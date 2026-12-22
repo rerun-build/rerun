@@ -1489,6 +1489,15 @@
         "unknown": {
             "ask": "先に確認",
             "ignore": "無視"
-        }
+        },
+        "addressInput": "アドレス",
+        "locked": "名前変更後も維持",
+        "availability": {
+            "checking": "確認中",
+            "taken": "使用済み",
+            "availableForGood": "利用可能。後から変更できません",
+            "failed": "確認できませんでした。再試行中"
+        },
+        "pick": "{address}を使う"
     }
 }

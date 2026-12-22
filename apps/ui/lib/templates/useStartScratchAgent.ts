@@ -17,8 +17,8 @@ export function useStartScratchAgent() {
     const viewer = useBoxViewer()
     const isFirstAgent = useBoardStore(s => s.spaces.length === 0)
 
-    return ({ name, look, spaceId }: NewCoworker, model?: PinnedModel) => {
-        const request = { kind: 'scratch' as const, draft: { name: name.trim(), look, serviceSlugs: [], ...(model ? { model } : {}) } }
+    return ({ name, look, spaceId, emailLocalPart }: NewCoworker, model?: PinnedModel) => {
+        const request = { kind: 'scratch' as const, draft: { name: name.trim(), look, serviceSlugs: [], ...(model ? { model } : {}), ...(emailLocalPart ? { emailLocalPart } : {}) } }
         if (spaceId) void placeInBox(request, spaceId, viewer)
         else requestCreation({ ...request, spaceId: null }, viewer)
         if (isFirstAgent) track('first_agent_created', { template: 'scratch' })

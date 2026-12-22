@@ -7,8 +7,8 @@ import { useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Segmented } from '@/components/ui/segmented'
-import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { CopyIcon, XIcon } from '@/lib/icons'
+import { Tooltip, TooltipContent, TooltipDisabledReason, TooltipTrigger } from '@/components/ui/tooltip'
+import { CopyIcon, LockIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useCopy } from '@/lib/use-copy'
 
@@ -24,11 +24,23 @@ export function CopyAddressButton({ address, variant = 'outline' }: { address: s
     )
 }
 
-export function AddressField({ address, className }: { address: string; className?: string }) {
+// `locked`: the address is confirmed, a rename leaves it as it is.
+export function AddressField({ address, locked, className }: { address: string; locked?: boolean; className?: string }) {
+    const t = useTranslations('agent.coworkerEmail')
     return (
         <div className={cn('flex items-center gap-1.5', className)}>
-            <code className="flex h-8 min-w-0 flex-1 items-center rounded-md border border-input bg-muted/40 px-3 font-mono text-xs">
+            <code className="flex h-8 min-w-0 flex-1 items-center gap-1.5 rounded-md border border-input bg-muted/40 px-3 font-mono text-xs">
                 <span className="truncate">{address}</span>
+                {locked && (
+                    <Tooltip>
+                        <TooltipTrigger asChild>
+                            <span role="img" aria-label={t('locked')} className="ms-auto flex shrink-0 text-muted-foreground">
+                                <LockIcon className="size-3" />
+                            </span>
+                        </TooltipTrigger>
+                        <TooltipContent>{t('locked')}</TooltipContent>
+                    </Tooltip>
+                )}
             </code>
             <CopyAddressButton address={address} />
         </div>

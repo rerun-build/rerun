@@ -300,7 +300,8 @@
         "roll": "Інший випадковий вигляд",
         "faceAndSticker": "Обличчя і стікер",
         "create": "Створити",
-        "createNamed": "Створити {name}"
+        "createNamed": "Створити {name}",
+        "emailLabel": "Ел. пошта"
     },
     "renameAgent": {
         "title": "Перейменувати колегу",

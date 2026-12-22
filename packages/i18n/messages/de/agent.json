@@ -1489,6 +1489,15 @@
         "unknown": {
             "ask": "Zuerst fragen",
             "ignore": "Ignorieren"
-        }
+        },
+        "addressInput": "Adresse",
+        "locked": "Bleibt nach Umbenennung",
+        "availability": {
+            "checking": "Wird geprüft",
+            "taken": "Vergeben",
+            "availableForGood": "Verfügbar. Später nicht änderbar",
+            "failed": "Nicht geprüft. Neuer Versuch läuft"
+        },
+        "pick": "{address} verwenden"
     }
 }

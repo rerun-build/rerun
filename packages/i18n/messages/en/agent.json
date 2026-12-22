@@ -1605,6 +1605,15 @@
         "unknown": {
             "ask": "Ask me first",
             "ignore": "Ignore"
-        }
+        },
+        "addressInput": "Address",
+        "locked": "Kept after a rename",
+        "availability": {
+            "checking": "Checking",
+            "taken": "Taken",
+            "availableForGood": "Available. Can't be changed later",
+            "failed": "Not checked. Trying again"
+        },
+        "pick": "Use {address}"
     }
 }

@@ -1489,6 +1489,15 @@
         "unknown": {
             "ask": "Önce bana sor",
             "ignore": "Yok say"
-        }
+        },
+        "addressInput": "Adres",
+        "locked": "Yeniden adlandırınca korunur",
+        "availability": {
+            "checking": "Denetleniyor",
+            "taken": "Alınmış",
+            "availableForGood": "Uygun. Sonradan değiştirilemez",
+            "failed": "Kontrol edilemedi. Yeniden deneniyor"
+        },
+        "pick": "{address} kullan"
     }
 }

@@ -300,7 +300,8 @@
         "roll": "מראה אחר באקראי",
         "faceAndSticker": "פנים וסטיקר",
         "create": "ליצור",
-        "createNamed": "ליצור את {name}"
+        "createNamed": "ליצור את {name}",
+        "emailLabel": "אימייל"
     },
     "renameAgent": {
         "title": "לשנות את שם העמית",

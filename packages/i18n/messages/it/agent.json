@@ -1489,6 +1489,15 @@
         "unknown": {
             "ask": "Chiedimi prima",
             "ignore": "Ignora"
-        }
+        },
+        "addressInput": "Indirizzo",
+        "locked": "Resta dopo la rinomina",
+        "availability": {
+            "checking": "Verifica in corso",
+            "taken": "Già in uso",
+            "availableForGood": "Disponibile. Non si potrà cambiare dopo",
+            "failed": "Non verificato. Riprovo"
+        },
+        "pick": "Usa {address}"
     }
 }

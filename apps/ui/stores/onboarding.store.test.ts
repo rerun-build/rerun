@@ -53,6 +53,12 @@ describe('onboarding store rehydration', () => {
         expect(useOnboardingStore.getState()).toMatchObject({ pendingFirstAgent: null, pendingTemplate: TEMPLATE, pendingTemplateLink: null })
     })
 
+    it('keeps the address picked in the dialog, so the first coworker gets it after the paywall', async () => {
+        const withAddress = { ...DRAFT, emailLocalPart: 'scout' }
+        const { useOnboardingStore } = await loadStore({ pendingFirstAgent: withAddress, parkedAt: FRESH })
+        expect(useOnboardingStore.getState().pendingFirstAgent).toEqual(withAddress)
+    })
+
     it('keeps the model picked beside Create, so the first coworker is made on it after the paywall', async () => {
         const withModel = { ...DRAFT, model: { connectionId: 'claude', model: 'claude-opus-5-5', effort: 'high' } }
         const { useOnboardingStore } = await loadStore({ pendingFirstAgent: withModel, parkedAt: FRESH })

@@ -1489,6 +1489,15 @@
         "unknown": {
             "ask": "先問我",
             "ignore": "忽略"
-        }
+        },
+        "addressInput": "地址",
+        "locked": "重新命名後維持不變",
+        "availability": {
+            "checking": "檢查中",
+            "taken": "已被使用",
+            "availableForGood": "可用。之後無法變更",
+            "failed": "未能檢查，正在重試"
+        },
+        "pick": "使用 {address}"
     }
 }

@@ -300,7 +300,8 @@
         "roll": "Otro look al azar",
         "faceAndSticker": "Cara y sticker",
         "create": "Crear",
-        "createNamed": "Crear {name}"
+        "createNamed": "Crear {name}",
+        "emailLabel": "Email"
     },
     "renameAgent": {
         "title": "Renombrar coworker",

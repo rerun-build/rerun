@@ -300,7 +300,8 @@
         "roll": "Outro visual aleatório",
         "faceAndSticker": "Rosto e adesivo",
         "create": "Criar",
-        "createNamed": "Criar {name}"
+        "createNamed": "Criar {name}",
+        "emailLabel": "E-mail"
     },
     "renameAgent": {
         "title": "Renomear coworker",

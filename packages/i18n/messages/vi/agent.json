@@ -1489,6 +1489,15 @@
         "unknown": {
             "ask": "Hỏi tôi trước",
             "ignore": "Bỏ qua"
-        }
+        },
+        "addressInput": "Địa chỉ",
+        "locked": "Giữ nguyên sau khi đổi tên",
+        "availability": {
+            "checking": "Đang kiểm tra",
+            "taken": "Đã dùng",
+            "availableForGood": "Khả dụng. Không thể đổi sau này",
+            "failed": "Chưa kiểm tra được. Đang thử lại"
+        },
+        "pick": "Dùng {address}"
     }
 }

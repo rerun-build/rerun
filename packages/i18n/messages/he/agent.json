@@ -1489,6 +1489,15 @@
         "unknown": {
             "ask": "לשאול אותי קודם",
             "ignore": "להתעלם"
-        }
+        },
+        "addressInput": "כתובת",
+        "locked": "נשמרת אחרי שינוי שם",
+        "availability": {
+            "checking": "בודק",
+            "taken": "תפוסה",
+            "availableForGood": "זמינה. לא ניתן לשנות אחר כך",
+            "failed": "לא נבדק. מנסה שוב"
+        },
+        "pick": "להשתמש ב-{address}"
     }
 }

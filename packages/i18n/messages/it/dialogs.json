@@ -300,7 +300,8 @@
         "roll": "Un altro aspetto a caso",
         "faceAndSticker": "Volto e sticker",
         "create": "Crea",
-        "createNamed": "Crea {name}"
+        "createNamed": "Crea {name}",
+        "emailLabel": "Email"
     },
     "renameAgent": {
         "title": "Rinomina coworker",

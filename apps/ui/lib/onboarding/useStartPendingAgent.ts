@@ -4,7 +4,7 @@ import { createAgentWithSetupAction } from '@/app/api/_actions/services.actions'
 import { claimSpaceAction } from '@/app/api/_actions/space.actions'
 import { rebaseOffset } from '@/lib/onboarding/target-space'
 import { useBoardStore } from '@/stores/board.store'
-import { useOnboardingStore } from '@/stores/onboarding.store'
+import { useOnboardingStore, type PendingFirstAgent } from '@/stores/onboarding.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { toast } from 'sonner'
 import { useErrorText } from '@/hooks/useErrorText'
@@ -41,9 +41,11 @@ export function useStartPendingAgent() {
             // The agent lands where the user dropped it on the ghost block, rebased onto the Space just
             // claimed. With no anchor (a draft from before placement), the server chooses.
             const anchor = draft.offset ? rebaseOffset(draft.offset, claim) : undefined
-            const res = await createAgentWithSetupAction({ name: draft.name, description: draft.description, look: draft.look, serviceSlugs: draft.serviceSlugs, workspaceId: workspace.id, spaceId: claim.spaceId, col: anchor?.col, row: anchor?.row, model: draft.model })
+            const res = await createAgentWithSetupAction({ name: draft.name, description: draft.description, look: draft.look, serviceSlugs: draft.serviceSlugs, workspaceId: workspace.id, spaceId: claim.spaceId, col: anchor?.col, row: anchor?.row, model: draft.model, emailLocalPart: draft.emailLocalPart })
             if (!res.ok) {
                 toast.error(t('startCoworkerFailed'), { description: errorText(res) })
+                // Taken while the draft was parked: the next try draws an address rather than failing again.
+                if (res.code === 'coworkerAddressTaken' || res.code === 'coworkerAddressInvalid') useOnboardingStore.setState(state => ({ pendingFirstAgent: state.pendingFirstAgent && withoutAddress(state.pendingFirstAgent) }))
                 throw new Error(res.error)
             }
 
@@ -57,4 +59,8 @@ export function useStartPendingAgent() {
             throw e
         }
     }
+}
+
+function withoutAddress({ emailLocalPart: _dropped, ...draft }: PendingFirstAgent): PendingFirstAgent {
+    return draft
 }

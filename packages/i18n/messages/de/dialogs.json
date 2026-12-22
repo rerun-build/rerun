@@ -300,7 +300,8 @@
         "roll": "Zufällig ein anderer Look",
         "faceAndSticker": "Gesicht und Sticker",
         "create": "Erstellen",
-        "createNamed": "{name} erstellen"
+        "createNamed": "{name} erstellen",
+        "emailLabel": "E-Mail"
     },
     "renameAgent": {
         "title": "Coworker umbenennen",

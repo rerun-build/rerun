@@ -1489,6 +1489,15 @@
         "unknown": {
             "ask": "Eerst vragen",
             "ignore": "Negeren"
-        }
+        },
+        "addressInput": "Adres",
+        "locked": "Blijft na hernoemen",
+        "availability": {
+            "checking": "Controleren",
+            "taken": "Bezet",
+            "availableForGood": "Beschikbaar. Later niet te wijzigen",
+            "failed": "Niet gecontroleerd. Opnieuw proberen"
+        },
+        "pick": "{address} gebruiken"
     }
 }

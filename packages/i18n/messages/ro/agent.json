@@ -1489,6 +1489,15 @@
         "unknown": {
             "ask": "Întreabă-mă întâi",
             "ignore": "Ignoră"
-        }
+        },
+        "addressInput": "Adresă",
+        "locked": "Se păstrează după redenumire",
+        "availability": {
+            "checking": "Se verifică",
+            "taken": "Ocupată",
+            "availableForGood": "Disponibilă. Nu mai poate fi schimbată",
+            "failed": "Neverificată. Se încearcă din nou"
+        },
+        "pick": "Folosiți {address}"
     }
 }

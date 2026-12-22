@@ -300,7 +300,8 @@
         "roll": "別の見た目をランダムに選ぶ",
         "faceAndSticker": "顔とステッカー",
         "create": "作成",
-        "createNamed": "{name}を作成"
+        "createNamed": "{name}を作成",
+        "emailLabel": "メール"
     },
     "renameAgent": {
         "title": "コワーカー名を変更",
