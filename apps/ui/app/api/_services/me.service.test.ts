@@ -67,8 +67,8 @@ describe('loadMe', () => {
         getAuthUser.mockReset()
         workspaceBrand.mockResolvedValueOnce({ ...RERUN_BRAND })
         expect((await loadMe(context({ user_metadata: { full_name: 'Ada' }, app_metadata: {} }))).workspace.brand).toBeUndefined()
-        workspaceBrand.mockResolvedValueOnce({ ...RERUN_BRAND, organizationId: 'org-nordlys', name: 'Nordlys', supportEmail: 'help@nordlys.example', links: { docs: null, terms: 'https://nordlys.example/terms', privacy: null, billing: null } })
-        expect((await loadMe(context({ user_metadata: { full_name: 'Ada' }, app_metadata: {} }))).workspace.brand).toEqual({ name: 'Nordlys', supportEmail: 'help@nordlys.example', privacyUrl: null, termsUrl: 'https://nordlys.example/terms' })
+        workspaceBrand.mockResolvedValueOnce({ ...RERUN_BRAND, organizationId: 'org-nordlys', name: 'Nordlys', supportEmail: 'help@nordlys.example', links: { docs: null, terms: 'https://nordlys.example/terms', privacy: null, billing: null }, wordmark: { light: 'https://cdn.example/light.webp', dark: null } })
+        expect((await loadMe(context({ user_metadata: { full_name: 'Ada' }, app_metadata: {} }))).workspace.brand).toEqual({ name: 'Nordlys', supportEmail: 'help@nordlys.example', privacyUrl: null, termsUrl: 'https://nordlys.example/terms', wordmark: { light: 'https://cdn.example/light.webp', dark: null } })
     })
 
     it('keeps what the token says when the auth server has nothing to add', async () => {

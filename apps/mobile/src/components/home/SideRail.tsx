@@ -8,6 +8,7 @@ import { useAuth } from '@/auth/AuthProvider'
 import { supportAction } from '@/components/home/account-actions'
 import { AccountAvatar } from '@/components/home/AccountMenu'
 import type { HomeTranslator } from '@/components/home/board'
+import { useBrandWordmark } from '@/components/home/BrandWordmark'
 import { WorkspaceLogo } from '@/components/home/WorkspaceLogo'
 import { useWorkspaceLogoFiles, workspaceInitials, workspaceLabel } from '@/components/home/workspace-logos'
 import { useWorkspaces } from '@/components/home/WorkspaceMenu'
@@ -105,15 +106,18 @@ function WorkspaceSwitcher({ width }: { width: number }) {
     const name = workspaceLabel(current, t)
     const subtitle = current ? planLabel(current, t) : null
     const canSwitch = workspaces.length > 1
+    const wordmark = useBrandWordmark({ height: 28, maxWidth: width - 40 })
 
     const card = (
         <View style={{ width, flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.sm }}>
-            <WorkspaceLogo workspace={current} size={LOGO} />
-            <View style={{ flex: 1 }}>
+            {!wordmark && <WorkspaceLogo workspace={current} size={LOGO} />}
+            <View style={{ flex: 1, gap: wordmark ? spacing.xs : 0 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                    <AppText variant="title" numberOfLines={1} style={{ flexShrink: 1 }}>
-                        {name}
-                    </AppText>
+                    {wordmark ?? (
+                        <AppText variant="title" numberOfLines={1} style={{ flexShrink: 1 }}>
+                            {name}
+                        </AppText>
+                    )}
                     {canSwitch && <Icon name="chevron-down" size={16} bold color={theme.foreground} />}
                 </View>
                 {subtitle && (

@@ -1,6 +1,7 @@
 import { z } from 'zod'
 
 import { agentDetailSchema } from './agent.js'
+import { brandWordmarkSchema } from './brand.js'
 import { coworkerLookSchema } from './coworker-look.js'
 import { workspaceFeaturesSchema } from './workspace-features.js'
 
@@ -37,8 +38,10 @@ export const workspaceSummarySchema = z.object({
     chiefOfStaff: z.boolean().optional(),
     // The organization that runs the workspace: the name the app gives the product there, the address
     // that takes the questions, and its own legal pages (null where it has none, never Rerun's). Absent
-    // for Rerun's own, from the list of workspaces, and from a server older than this.
-    brand: z.object({ name: z.string(), supportEmail: z.string().nullable(), privacyUrl: z.string().nullable(), termsUrl: z.string().nullable() }).optional(),
+    // for Rerun's own, from the list of workspaces, and from a server older than this. `wordmark`: its full
+    // logo for light and dark pages, worn in place of the workspace's icon and name; absent from a server
+    // older than it.
+    brand: z.object({ name: z.string(), supportEmail: z.string().nullable(), privacyUrl: z.string().nullable(), termsUrl: z.string().nullable(), wordmark: brandWordmarkSchema.optional() }).optional(),
     // How many coworkers the caller sees in it. Only in the list of workspaces, and absent from a server
     // older than this.
     coworkerCount: z.number().int().optional(),

@@ -54,7 +54,7 @@ export async function loadMe(ctx: WorkspaceContext): Promise<Me> {
     const [authUser, supportChatToken, brand, chiefOfStaff, roleName] = await Promise.all([readProfile(ctx.authUser).name ? ctx.authUser : getAuthUser().then(user => user ?? ctx.authUser), supportChatTokenOf(ctx.supabase, ctx.userId), workspaceBrand(ctx.workspace.id), workspaceHasChiefOfStaff(ctx.workspace.id), roleNameOf(ctx)])
     const me = readMe({ ...ctx, authUser }, ctx.userLocale)
     const features = isManagedWorkspace(ctx.workspace) && !ctx.organizationStaff ? await workspaceFeaturesOf(ctx.workspace.id) : null
-    const ownBrand = isWhiteLabel(brand) ? { brand: { name: brand.name, supportEmail: brand.supportEmail, privacyUrl: brand.links.privacy, termsUrl: brand.links.terms } } : {}
+    const ownBrand = isWhiteLabel(brand) ? { brand: { name: brand.name, supportEmail: brand.supportEmail, privacyUrl: brand.links.privacy, termsUrl: brand.links.terms, wordmark: brand.wordmark } } : {}
     return { ...me, user: { ...me.user, supportChatToken }, workspace: { ...me.workspace, chiefOfStaff, ...(ctx.roleId ? { roleName } : {}), ...ownBrand, ...(features ? { features } : {}) } }
 }
 

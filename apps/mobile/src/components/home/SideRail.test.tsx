@@ -53,6 +53,14 @@ describe('the side rail', () => {
         expect(screen.getByText('Acme · Pro · 6 coworkers')).toBeTruthy()
     })
 
+    it("wears the organization's full logo in place of the workspace's icon and name", async () => {
+        await render(<SideRail />)
+        expect(screen.getByText('Acme')).toBeTruthy()
+        mockMe.workspace = { ...mockMe.workspace, brand: { name: 'Nordlys', supportEmail: null, privacyUrl: null, termsUrl: null, wordmark: { light: 'https://cdn.example/light.webp', dark: null } } }
+        await render(<SideRail />)
+        expect(screen.queryByText('Acme')).toBeNull()
+    })
+
     it('opens the settings, the Brain, and the Vault', async () => {
         await render(<SideRail />)
         await fireEvent.press(screen.getByText('Settings'))

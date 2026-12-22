@@ -13729,6 +13729,23 @@
                                                         "termsUrl": {
                                                             "nullable": true,
                                                             "type": "string"
+                                                        },
+                                                        "wordmark": {
+                                                            "properties": {
+                                                                "dark": {
+                                                                    "nullable": true,
+                                                                    "type": "string"
+                                                                },
+                                                                "light": {
+                                                                    "nullable": true,
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "light",
+                                                                "dark"
+                                                            ],
+                                                            "type": "object"
                                                         }
                                                     },
                                                     "required": [
@@ -22424,6 +22441,23 @@
                                                         "termsUrl": {
                                                             "nullable": true,
                                                             "type": "string"
+                                                        },
+                                                        "wordmark": {
+                                                            "properties": {
+                                                                "dark": {
+                                                                    "nullable": true,
+                                                                    "type": "string"
+                                                                },
+                                                                "light": {
+                                                                    "nullable": true,
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "light",
+                                                                "dark"
+                                                            ],
+                                                            "type": "object"
                                                         }
                                                     },
                                                     "required": [
@@ -26542,6 +26576,23 @@
                                                     "termsUrl": {
                                                         "nullable": true,
                                                         "type": "string"
+                                                    },
+                                                    "wordmark": {
+                                                        "properties": {
+                                                            "dark": {
+                                                                "nullable": true,
+                                                                "type": "string"
+                                                            },
+                                                            "light": {
+                                                                "nullable": true,
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "light",
+                                                            "dark"
+                                                        ],
+                                                        "type": "object"
                                                     }
                                                 },
                                                 "required": [

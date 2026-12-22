@@ -5,6 +5,7 @@ import { useTranslations } from 'use-intl'
 
 import { fetchWorkspaces } from '@/api/account'
 import { useAuth } from '@/auth/AuthProvider'
+import { useBrandWordmark } from '@/components/home/BrandWordmark'
 import { WorkspaceLogo } from '@/components/home/WorkspaceLogo'
 import { useWorkspaceLogoFiles, workspaceInitials, workspaceLabel } from '@/components/home/workspace-logos'
 import { AppText } from '@/components/ui/AppText'
@@ -60,6 +61,7 @@ function WorkspaceMenuView({ current, workspaces, onSwitch }: WorkspaceSwitchPro
     const theme = useTheme()
     const t = useTranslations('mobileHome')
     const name = workspaceLabel(current, t)
+    const wordmark = useBrandWordmark({ height: GLASS_BUTTON_SIZE - 2 * spacing.md, maxWidth: 140 })
 
     return (
         <NativeMenu
@@ -67,10 +69,14 @@ function WorkspaceMenuView({ current, workspaces, onSwitch }: WorkspaceSwitchPro
             label={t('workspace.menuLabel', { name })}
             trigger={
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, height: GLASS_BUTTON_SIZE, maxWidth: 180, paddingLeft: spacing.sm, paddingRight: spacing.md }}>
-                    <WorkspaceLogo workspace={current} size={GLASS_BUTTON_SIZE - 2 * spacing.sm} />
-                    <AppText variant="headline" numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ flexShrink: 1 }}>
-                        {name}
-                    </AppText>
+                    {wordmark ?? (
+                        <>
+                            <WorkspaceLogo workspace={current} size={GLASS_BUTTON_SIZE - 2 * spacing.sm} />
+                            <AppText variant="headline" numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ flexShrink: 1 }}>
+                                {name}
+                            </AppText>
+                        </>
+                    )}
                     <Icon name="chevrons-up-down" size={13} color={theme.foreground} />
                 </View>
             }
