@@ -21,7 +21,7 @@ import type { EngineConnection, SessionSource } from '@/lib/engine/types'
 import { EMPTY_MESSAGE_PAGE, type MessagePageQuery } from '@/lib/engine/message-page'
 import { historyEntryById, listAgentSessions, NOT_ARCHIVED } from '@/app/api/_services/session-history.service'
 import { formatDate } from '@rerun/i18n/format'
-import { agentKindPolicy, ATTENTION_STATUSES, CONVERSATION_TITLE_MAX, FOREMAN_AGENT_ID, engineMessageIdOf, MESSAGE_PAGE_TURNS, NEEDS_YOU_STATUSES, needsHuman, needsYou, type AgentConversationsOverview, type Conversation, type ConversationHit, type ConversationListPage, type SessionStatus, type ToHandleList, type UsageSeed, reportBestEffortFailure } from '@rerun/contracts'
+import { agentKindPolicy, ATTENTION_STATUSES, FOREMAN_AGENT_ID, engineMessageIdOf, MESSAGE_PAGE_TURNS, NEEDS_YOU_STATUSES, needsHuman, needsYou, type AgentConversationsOverview, type Conversation, type ConversationHit, type ConversationListPage, type SessionStatus, type ToHandleList, type UsageSeed, reportBestEffortFailure } from '@rerun/contracts'
 import type { Database, Json } from '@/app/api/database.types'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createClient } from '@/supabase/server'
@@ -277,19 +277,6 @@ export async function markSessionsHandled(ctx: WorkspaceContext, sessionIds: str
     if (agentIds.length) await handled(agentIds)
     // The Chief of Staff's conversations with the caller, theirs alone to set aside.
     if (chief.data) for (const row of (await handled(chief.data.id, ctx.userId)).data ?? []) await copyToShippedForemanRow(row.id)
-}
-
-// The name a person gives a conversation, shared by everyone who reaches it. General keeps its
-// fixed name: the `kind` filter leaves its row untouched, and no row written means nothing renamed.
-export async function renameSession(sessionId: string, title: string): Promise<boolean> {
-    const name = title.trim().slice(0, CONVERSATION_TITLE_MAX)
-    if (!name) return false
-    const session = await assertSessionInWorkspace(sessionId)
-    const { data, error } = await createServiceRoleClient().from('sessions').update<Database['public']['Tables']['sessions']['Update']>({ title: name }).eq('id', session.id).eq('kind', 'thread').select('id')
-    // Thrown, so a failed write is not answered as General refusing a new name.
-    if (error) throw new Error(`Failed to rename session ${session.id}: ${error.message}`)
-    if (data?.length) await copyToShippedForemanRow(session.id)
-    return !!data?.length
 }
 
 type SessionUpdate = Database['public']['Tables']['sessions']['Update']

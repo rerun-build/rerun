@@ -1,4 +1,4 @@
-import { CONVERSATION_BULK_MAX, FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { CONVERSATION_BULK_MAX, CONVERSATION_TITLE_MAX, FOREMAN_AGENT_ID } from '@rerun/contracts'
 
 export const DEFAULT_CONVERSATION_MESSAGES = 50
 export const MAX_CONVERSATION_MESSAGES = 200
@@ -55,6 +55,18 @@ export const CONVERSATION_TOOL_DEFS = [
                 query: { type: 'string' },
                 agentId: { type: 'string', description: `Only this coworker, or "${FOREMAN_AGENT_ID}" for your conversations with the Chief of Staff.` },
             },
+        },
+    },
+    {
+        name: 'rename_conversation',
+        description: `Give a conversation of a coworker, or one of yours with the Chief of Staff, the name people see: it shows at once in the lists of the app, on every device of everyone who reaches it, and in list_conversations and search_conversations. Cut at ${CONVERSATION_TITLE_MAX} characters. General, the conversation every coworker opens on, keeps its name.`,
+        inputSchema: {
+            type: 'object',
+            properties: {
+                conversationId: { type: 'string', description: 'From list_conversations or search_conversations. One another coworker opened that nobody opened in the app has none yet: it cannot be renamed from here.' },
+                title: { type: 'string', description: `The new name, up to ${CONVERSATION_TITLE_MAX} characters.` },
+            },
+            required: ['conversationId', 'title'],
         },
     },
     {

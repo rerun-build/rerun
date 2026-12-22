@@ -4,6 +4,7 @@ import { CONVERSATION_BULK_MAX, FOREMAN_AGENT_ID, type ConversationTarget, type 
 
 import { agentRowIdOfAnyId, assertRunInReach, keepVisible, runSessionsInReach, visibleAgentIds, type Actor } from '@/app/api/_auth/access'
 import type { HistoryMessage } from '@/lib/chat/engine-history'
+import { conversationTitleOf } from '@/lib/chat/session-title'
 import { cancelRun, getRun } from '@/lib/engine/client'
 import { dispatchInboxTool } from '@/lib/foreman/inbox-tools'
 import { asNumber, asString, clamp, requireConfirmation, requireString } from '@/lib/mcp/args'
@@ -12,6 +13,7 @@ import { projectRun } from '@/lib/mcp/run-projection'
 import { truncateField } from '@/lib/mcp/truncate'
 import { resolveRunTarget } from './chat.service'
 import { archiveConversation, deleteConversation, readSessionTranscript, restoreConversation, searchConversationsAs } from './conversation.service'
+import { renameSession } from './conversation-rename.service'
 import { archiveConversations, deleteConversations, restoreConversations, type BulkOutcome } from './conversation-bulk.service'
 import { listAgentSessions, listArchivedAgentSessions } from './session-history.service'
 import { dispatchPublishTool } from './mcp-publish.service'
@@ -65,6 +67,14 @@ async function listConversations(actor: Actor, args: Record<string, unknown>) {
 }
 
 const GENERAL_REFUSED = 'General, the conversation every coworker opens on, is never archived nor deleted.'
+
+async function renameConversationTool(actor: Actor, args: Record<string, unknown>) {
+    const conversationId = requireString(args.conversationId, 'conversationId')
+    const title = conversationTitleOf(requireString(args.title, 'title'))
+    if (!title) throw new Error('Pass a title: the new name of the conversation, not blank.')
+    if (!(await renameSession(conversationId, title, actor))) throw new Error('General, the conversation every coworker opens on, keeps its name.')
+    return { conversationId, title }
+}
 
 async function archiveConversationTool(actor: Actor, args: Record<string, unknown>) {
     const conversationId = requireString(args.conversationId, 'conversationId')
@@ -180,6 +190,8 @@ export async function dispatchConversationTool(actor: Actor, name: string, args:
             return searchConversations(actor, args)
         case 'cancel_run':
             return cancelAgentRun(actor, args)
+        case 'rename_conversation':
+            return renameConversationTool(actor, args)
         case 'archive_conversation':
             return archiveConversationTool(actor, args)
         case 'restore_conversation':

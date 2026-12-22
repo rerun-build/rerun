@@ -65,7 +65,7 @@ Returns the full tool list in one shot. There is no pagination cursor.
 { "jsonrpc": "2.0", "id": 2, "method": "tools/list" }
 ```
 
-The list does not change between calls. A Full access key gets all 89 tools. A read only or custom key only gets the tools its type allows: see [Key types](/api/authentication#key-types).
+The list does not change between calls. A Full access key gets all 90 tools. A read only or custom key only gets the tools its type allows: see [Key types](/api/authentication#key-types).
 
 Every tool carries `annotations` with three booleans, so a client can decide when to ask you before a call: `readOnlyHint` (it changes nothing), `destructiveHint` (it deletes, overwrites, cancels or revokes something, or sends what cannot be taken back: a message, an approval, a spend) and `openWorldHint` (it puts something where people outside the workspace can reach it, such as a published page, a share link or a webhook URL).
 

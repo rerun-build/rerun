@@ -65,6 +65,7 @@ export const TOOL_ACCESS: Readonly<Record<string, ToolClass>> = {
     read_conversation: read('conversations'),
     search_conversations: read('conversations'),
     cancel_run: destroy('conversations'),
+    rename_conversation: write('conversations'),
     archive_conversation: destroy('conversations'),
     restore_conversation: write('conversations'),
     delete_conversation: destroy('conversations'),

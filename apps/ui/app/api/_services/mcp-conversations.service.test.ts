@@ -10,6 +10,7 @@ const mocks = vi.hoisted(() => ({
     archiveConversation: vi.fn(),
     restoreConversation: vi.fn(),
     deleteConversation: vi.fn(),
+    renameSession: vi.fn(),
     resolveRunTarget: vi.fn(),
     runSessionsInReach: vi.fn(),
     getRun: vi.fn(),
@@ -32,6 +33,7 @@ vi.mock('./conversation.service', () => ({
     restoreConversation: mocks.restoreConversation,
     deleteConversation: mocks.deleteConversation,
 }))
+vi.mock('./conversation-rename.service', () => ({ renameSession: mocks.renameSession }))
 vi.mock('./conversation-bulk.service', () => ({ archiveConversations: mocks.archiveConversations, restoreConversations: mocks.restoreConversations, deleteConversations: mocks.deleteConversations }))
 vi.mock('./chat.service', () => ({ resolveRunTarget: mocks.resolveRunTarget }))
 vi.mock('./mcp-publish.service', () => ({ dispatchPublishTool: mocks.dispatchPublishTool }))
@@ -97,6 +99,25 @@ describe('reading conversations', () => {
         await expect(dispatchConversationTool(MEMBER, 'search_conversations', { query: 'pric' })).resolves.toEqual({ conversations: [{ conversationId: 'conv-1', agentId: 'agent-lea', title: 'Pricing', status: 'idle', updatedAt: '2026-11-26' }] })
         expect(mocks.searchConversationsAs).toHaveBeenCalledWith(MEMBER, 'pric', undefined)
         await expect(dispatchConversationTool(MEMBER, 'search_conversations', {})).rejects.toThrow('Pass a query')
+    })
+})
+
+describe('renaming a conversation', () => {
+    it('renames as the caller and answers with the name as written', async () => {
+        mocks.renameSession.mockResolvedValue(true)
+        await expect(dispatchConversationTool(MEMBER, 'rename_conversation', { conversationId: 'conv-1', title: '  Winter launch  ' })).resolves.toEqual({ conversationId: 'conv-1', title: 'Winter launch' })
+        expect(mocks.renameSession).toHaveBeenCalledWith('conv-1', 'Winter launch', MEMBER)
+    })
+
+    it('refuses General, which keeps its name', async () => {
+        mocks.renameSession.mockResolvedValue(false)
+        await expect(dispatchConversationTool(MEMBER, 'rename_conversation', { conversationId: 'general', title: 'Mine' })).rejects.toThrow(/General/)
+    })
+
+    it('asks for a title and a conversation before writing anything', async () => {
+        await expect(dispatchConversationTool(MEMBER, 'rename_conversation', { conversationId: 'conv-1', title: '   ' })).rejects.toThrow(/title/)
+        await expect(dispatchConversationTool(MEMBER, 'rename_conversation', { title: 'Mine' })).rejects.toThrow(/conversationId/)
+        expect(mocks.renameSession).not.toHaveBeenCalled()
     })
 })
 

@@ -13,7 +13,7 @@ import { fakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { cancelSessionRuns, deleteConversation, generalMessageCount, finalizeSession, listPendingCards, markSessionsHandled, readSessionPage, readSessionSnapshot, readSessionTail, renameSession, resetGeneral, searchWorkspaceConversations } from './conversation.service'
+import { cancelSessionRuns, deleteConversation, generalMessageCount, finalizeSession, listPendingCards, markSessionsHandled, readSessionPage, readSessionSnapshot, readSessionTail, resetGeneral, searchWorkspaceConversations } from './conversation.service'
 import { EMPTY_SESSION_SNAPSHOT } from '@/lib/chat/session-snapshot'
 
 const ctx = { userId: 'admin', role: 'admin', boxScope: 'all', supabase: {}, workspace: { id: 7 } } as unknown as WorkspaceContext
@@ -180,66 +180,6 @@ describe('markSessionsHandled', () => {
             ['status', expect.arrayContaining(['awaiting_question'])],
             ['owner_user_id', ctx.userId],
         ])
-    })
-})
-
-describe('renameSession', () => {
-    beforeEach(() => vi.clearAllMocks())
-
-    function sessions(renamed: { id: string }[] = [{ id: 'session-1' }]) {
-        const db = fakeSupabase(() => ({ data: renamed }))
-        withServiceRole(db)
-        vi.mocked(assertSessionInWorkspace).mockResolvedValue({ id: 'session-1', agent_id: 'a', engine_session_id: 'engine-1', engine_agent_id: 'engine-agent', updated_at: '2026-11-19T08:00:00Z', owner_user_id: null, archived_at: null })
-        return db
-    }
-
-    it('writes the name without the spaces around it, on a thread only', async () => {
-        const db = sessions()
-
-        expect(await renameSession('session-1', '  Pipeline, week 46  ')).toBe(true)
-
-        const [write] = db.writes('sessions')
-        expect(write.payload).toEqual({ title: 'Pipeline, week 46' })
-        expect(write.filters.map(call => call.args)).toEqual([['id', 'session-1'], ['kind', 'thread'], ['id']])
-    })
-
-    it('cuts a name longer than a title can be', async () => {
-        const db = sessions()
-
-        await renameSession('session-1', 'x'.repeat(200))
-
-        expect(db.writes('sessions')[0].payload).toEqual({ title: 'x'.repeat(80) })
-    })
-
-    it('refuses a blank name before reading anything', async () => {
-        const db = sessions()
-
-        expect(await renameSession('session-1', '   ')).toBe(false)
-
-        expect(assertSessionInWorkspace).not.toHaveBeenCalled()
-        expect(db.writes('sessions')).toEqual([])
-    })
-
-    it('says no when the row is General, which the write leaves untouched', async () => {
-        sessions([])
-
-        expect(await renameSession('session-1', 'Mine')).toBe(false)
-    })
-
-    it('throws when the write fails, rather than answering as General would', async () => {
-        sessions()
-        withServiceRole(fakeSupabase(() => ({ data: null, error: { message: 'connection lost' } })))
-
-        await expect(renameSession('session-1', 'Mine')).rejects.toThrow('connection lost')
-    })
-
-    it('writes nothing on a conversation the caller does not reach', async () => {
-        const db = sessions()
-        vi.mocked(assertSessionInWorkspace).mockRejectedValue(new AuthorizationError('sessionNotFound'))
-
-        await expect(renameSession('foreign-session', 'Mine')).rejects.toBeInstanceOf(AuthorizationError)
-
-        expect(db.writes('sessions')).toEqual([])
     })
 })
 

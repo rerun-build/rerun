@@ -64,6 +64,22 @@ Finds conversations by their title, newest first, across every coworker the key 
   Only this coworker, or `foreman` for your conversations with the Chief of Staff. With an `agentId` and no `query`, it returns that coworker's 8 latest conversations.
 </ParamField>
 
+## rename_conversation
+
+Gives a conversation a new name, the one everyone who reaches it sees in the app, on every device, and in `list_conversations` and `search_conversations`. It works on a conversation of a coworker and on one of yours with the Chief of Staff. General keeps its name. See [Session](/concepts#session).
+
+<ParamField body="conversationId" type="string" required>
+  From `list_conversations` or `search_conversations`. A conversation another coworker opened that nobody opened in the app has none yet.
+</ParamField>
+
+<ParamField body="title" type="string" required>
+  The new name. Spaces around it are dropped, and it is cut at 80 characters.
+</ParamField>
+
+```json Response
+{ "conversationId": "…", "title": "Winter launch" }
+```
+
 ## archive_conversation
 
 Archives a conversation: it leaves the lists of the app, its run in flight stops, and it never runs again until it is restored. A message sent to it with `send_message`, or an answer to one of its cards, is refused. Nothing said in it is lost. General is never archived. See [Close, archive and delete a conversation](/concepts#close-archive-and-delete-a-conversation).
