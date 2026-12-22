@@ -35,6 +35,7 @@ import { showsConnectionHealth, VaultConnectionHealth, type VaultHealthRun } fro
 import { VaultCoworkersGroup } from './VaultCoworkersGroup'
 import { VaultMcpServerGroup } from './VaultMcpServerGroup'
 import { VaultApprovalGroup } from './VaultApprovalGroup'
+import { VaultCreditBillingGroup } from './VaultCreditBillingGroup'
 import { VaultStatusBadge } from './VaultPanel'
 import { VaultAppBand } from './VaultAppBand'
 import { VaultAppDetail } from './VaultAppDetail'
@@ -82,7 +83,12 @@ export function VaultEntryDetail({ entry, listing, app, iconOf, accounts, onOpen
             name={entry.name}
             icon={iconOf}
             hero={hero}
-            notice={<SignInSection entry={entry} kind={signInKind} canAdd={listing.canAdd} signIn={signIn} onSignIn={onSignIn} onChanged={onChanged} onTestChange={onTestChange} />}
+            notice={
+                <>
+                    {app?.usagePrice && <VaultCreditBillingGroup price={app.usagePrice} />}
+                    <SignInSection entry={entry} kind={signInKind} canAdd={listing.canAdd} signIn={signIn} onSignIn={onSignIn} onChanged={onChanged} onTestChange={onTestChange} />
+                </>
+            }
             accounts={accounts.map(account => ({
                 key: account.id,
                 label: vaultAccountLabel(account) ?? account.name,
@@ -99,7 +105,7 @@ export function VaultEntryDetail({ entry, listing, app, iconOf, accounts, onOpen
             footer={<DeleteEntry entry={entry} isAdmin={listing.isAdmin} onDeleted={deleted} />}
         >
             <VaultMcpServerGroup entry={entry} editReason={changeReason(entry, t)} onChanged={onChanged} />
-            <VaultApprovalGroup entry={entry} usagePrice={app?.usagePrice} changeReason={changeReason(entry, t)} onChanged={onChanged} />
+            <VaultApprovalGroup entry={entry} changeReason={changeReason(entry, t)} onChanged={onChanged} />
             {health && showsConnectionHealth(entry) && <VaultConnectionHealth entry={entry} {...health} />}
             {entry.envKeys.length > 0 && <VariablesGroup entry={entry} onChanged={onChanged} onTestChange={onTestChange} />}
         </VaultAppDetail>

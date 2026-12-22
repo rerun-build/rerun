@@ -8,9 +8,9 @@ import { appInfo } from '@/lib/apps/catalog'
 import { asksForSignIn } from '@/lib/mcp-oauth'
 import { APP_SLUGS, isAppSlug, type AppSlug } from '@/lib/apps/types'
 import { attachVaultItem, createVaultItem, deleteVaultItem, deleteVaultToken, getVaultItem, getVaultItemMcpStatuses, listVaultItems, patchVaultItem, putVaultItemHealth, updateVaultItemEnv } from '@/lib/engine/vault-client'
-import { appTarget, getMethod, goesThroughThirdParty, managedTarget, missingRequiredInputs, serviceManifestSchema, takesSeveralAccounts, type AuthMethod, type ServiceManifest } from '@/lib/services/manifest'
-import { managedHeadlinePrice } from '@/lib/managed/billing'
-import { getManagedProvider } from '@/lib/managed/registry'
+import { appTarget, getMethod, goesThroughThirdParty, missingRequiredInputs, serviceManifestSchema, takesSeveralAccounts, type AuthMethod } from '@/lib/services/manifest'
+import { catalogUsagePrice } from '@/lib/managed/billing'
+import { creditSoldServiceSlugs } from '@/lib/managed/registry'
 import type { ConnectionTest } from '@/lib/services/connection-test'
 import { sanitizeIlike } from '@/lib/search/ilike'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -19,7 +19,7 @@ import { nextServiceInstance } from '@/lib/services/instances'
 import { checkFileCredentials } from '@/lib/services/file-credentials'
 import { checkShopifyCredentials } from '@/lib/services/shopify-credentials'
 import type { AuthMethodSummary } from '@/lib/services/types'
-import type { AddVaultMcpInput, EditVaultMcpInput, VaultAddResult, VaultCatalogApp, VaultUsagePrice } from '@/lib/vault/types'
+import type { AddVaultMcpInput, EditVaultMcpInput, VaultAddResult, VaultCatalogApp } from '@/lib/vault/types'
 import { emptyVaultEntry } from '@/lib/vault/empty-entry'
 import { VAULT_METHOD_KINDS, compileIntoVault } from '@/lib/vault/install'
 import { vaultServerName } from '@/lib/vault/server-name'
@@ -159,14 +159,6 @@ export async function reconfigureVaultService(itemId: string, values: Record<str
 
 const CATALOG_COLUMNS = ['slug', 'name', 'icon', 'category', 'summary', 'manifest'] as const
 
-// The price of an app Rerun pays per call, from the provider of its managed sign-in. None where nothing is sold.
-function usagePriceOf(manifest: ServiceManifest): VaultUsagePrice | null {
-    const provider = manifest.authMethods.map(method => managedTarget(method)?.provider).find(Boolean)
-    const managed = provider ? getManagedProvider(provider) : undefined
-    const headline = managed ? managedHeadlinePrice(managed) : null
-    return headline?.operation === 'post' ? { operation: 'post', billedMicros: headline.billedMicros } : null
-}
-
 type CatalogRow = { slug: string; name: string; icon: string | null; category: string; summary: string; manifest: unknown }
 
 // The catalog as the Vault offers it: no coworker to read installs from, and only the sign-in methods
@@ -181,7 +173,7 @@ function toVaultCatalogApps(rows: CatalogRow[], paidApps: Set<AppSlug>, edition:
         if (paidApp) return paidApps.has(paidApp) ? [{ ...app, authMethods: [], paidApp }] : []
         const authMethods = toAuthMethodSummaries(manifest).filter(method => VAULT_METHOD_KINDS.has(method.kind))
         if (authMethods.length === 0) return []
-        const usagePrice = usagePriceOf(manifest)
+        const usagePrice = catalogUsagePrice(manifest)
         return [{ ...app, authMethods, ...(usagePrice ? { usagePrice } : {}) }]
     })
 }
@@ -201,6 +193,15 @@ export async function vaultCatalog(workspaceId: number, query?: string): Promise
     ])
     const rows = [...(pinned ?? []), ...(page ?? []).filter(row => !pinnedSlugs.includes(row.slug))]
     return toVaultCatalogApps(rows, new Set(paidApps), await workspaceEdition(workspaceId))
+}
+
+// The apps of the catalog sold per call on the Rerun credit (X), listed beside the paid apps. None
+// where nothing is sold.
+export async function creditSoldApps(workspaceId: number): Promise<VaultCatalogApp[]> {
+    const slugs = creditSoldServiceSlugs()
+    if (slugs.length === 0) return []
+    const { data } = await selectMany(createServiceRoleClient(), 'services', CATALOG_COLUMNS, { enabled: true, slug: slugs })
+    return toVaultCatalogApps(data ?? [], new Set(), await workspaceEdition(workspaceId)).filter(app => app.usagePrice)
 }
 
 export type AddVaultSecretInput = { name: string; key: string; value: string; agentIds?: string[] }

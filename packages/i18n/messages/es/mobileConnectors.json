@@ -92,7 +92,7 @@
         "failedSignIn": "El inicio de sesión en {name} no terminó. Inténtalo de nuevo y acepta el acceso que pide {name}.",
         "webOnly": "Esta app elige su cuenta en la web. Añádela desde {host}.",
         "finePrintPlain": "{brand} intercambiará información con {name} para conectar tu cuenta.",
-        "priceTitle": "Pago por uso"
+        "priceTitle": "Se paga con tus créditos de {brand}"
     },
     "access": {
         "title": "¿Quién puede usarla?",

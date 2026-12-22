@@ -1167,6 +1167,10 @@
                 "title": "슬롯 변경됨",
                 "addedBody": "앱에서 새 계정을 연결하면 슬롯을 바로 쓸 수 있어요.",
                 "removedBody": "슬롯은 {date}에 요금제에서 빠져요."
+            },
+            "creditSold": {
+                "paidWith": "{brand} 크레딧으로 결제",
+                "open": "열기"
             }
         },
         "payment": {

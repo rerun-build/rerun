@@ -1167,6 +1167,10 @@
                 "title": "枠を更新しました",
                 "addedBody": "アプリから新しいアカウントを接続すると、枠を使えるようになります。",
                 "removedBody": "この枠は{date}にプランから外れます。"
+            },
+            "creditSold": {
+                "paidWith": "{brand} クレジットで支払い",
+                "open": "開く"
             }
         },
         "payment": {

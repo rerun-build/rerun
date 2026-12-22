@@ -227,7 +227,7 @@
         "premium": "Premium",
         "through": "Через {name}",
         "directHint": "Без посредников",
-        "premiumHint": "Платные приложения вроде LinkedIn Pro",
+        "premiumHint": "Платные, как LinkedIn Pro или X",
         "hiddenByFilter": "{count, plural, one {# приложение скрыто фильтром} few {# приложения скрыто фильтром} many {# приложений скрыто фильтром} other {# приложения скрыто фильтром}}",
         "clearFilters": "Сбросить фильтры"
     }

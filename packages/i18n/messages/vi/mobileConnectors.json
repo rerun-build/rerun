@@ -92,7 +92,7 @@
         "failedSignIn": "Chưa đăng nhập xong {name}. Hãy thử lại và chấp nhận quyền truy cập {name} yêu cầu.",
         "webOnly": "Ứng dụng này chọn tài khoản trên web. Hãy thêm từ {host}.",
         "finePrintPlain": "{brand} sẽ trao đổi thông tin với {name} để kết nối tài khoản của bạn.",
-        "priceTitle": "Trả theo mức dùng"
+        "priceTitle": "Thanh toán bằng credit {brand} của bạn"
     },
     "access": {
         "title": "Ai được dùng?",

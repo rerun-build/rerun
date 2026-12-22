@@ -1167,6 +1167,10 @@
                 "title": "Slot aggiornati",
                 "addedBody": "Collega il nuovo account dall'app per mettere lo slot al lavoro.",
                 "removedBody": "Lo slot lascia il tuo piano il {date}."
+            },
+            "creditSold": {
+                "paidWith": "Pagato con crediti {brand}",
+                "open": "Apri"
             }
         },
         "payment": {

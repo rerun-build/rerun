@@ -260,5 +260,12 @@
     },
     "usagePrice": {
         "post": "{count, plural, one {# Credit} other {# Credits}} pro Post"
+    },
+    "creditBilling": {
+        "title": "Abrechnung",
+        "paidWith": "Mit deinen {brand}-Credits bezahlt",
+        "usedUp": "Keine Credits mehr",
+        "buy": "Credits kaufen",
+        "billing": "Abrechnung"
     }
 }

@@ -100,6 +100,65 @@
         "noTarget": "此服务需要登录，但未返回连接目标。",
         "missingFields": "仍有必填字段未填写。"
     },
+    "fields": {
+        "selectPlaceholder": "请选择…",
+        "chooseFile": "或选择文件",
+        "dropFile": "拖放文件以填写此字段",
+        "fileTooLarge": "此文件太大，不可能是凭据。"
+    },
+    "installed": {
+        "title": "{name} 已安装",
+        "nextTurn": "下一轮可用：{tools}"
+    },
+    "list": {
+        "addAccount": "添加账号",
+        "needsSignIn": "需要登录",
+        "needsSetup": "需要设置",
+        "add": "添加"
+    },
+    "suggestion": {
+        "loading": "正在加载推荐的应用…",
+        "loadFailed": "无法加载 {name}。",
+        "notFoundSkipped": "目录中未找到，已跳过。",
+        "notNow": "暂不",
+        "unreachable": "无法从此对话访问这位同事。",
+        "connect": "连接",
+        "cancel": "取消",
+        "connected": "{name} 已连接",
+        "reconnect": "重新连接",
+        "notFound": "目录中未找到。",
+        "skipped": "已跳过。",
+        "skip": "跳过",
+        "finish": "完成",
+        "nextApp": "下一个应用",
+        "fromVault": "已在 Vault 中",
+        "useAccount": "使用 {label}",
+        "connectNew": "新账号",
+        "otherAccountHint": "请先在浏览器中退出 {name}，或在 {name} 询问时选择另一个账号。",
+        "computer": {
+            "divider": "或者免费使用",
+            "or": "或",
+            "use": "在电脑上使用 {site}",
+            "chosenTitle": "在电脑上，使用 {site}",
+            "chosenHint": "我来打开，登录这一步交给您。"
+        }
+    },
+    "signInPopup": {
+        "connecting": "正在连接 {name}…",
+        "connected": "已连接。您可以关闭此窗口。",
+        "connectedAs": "已以 {account} 连接。您可以关闭此窗口。"
+    },
+    "categories": {
+        "payments": "支付",
+        "ecommerce": "电子商务",
+        "crm": "CRM",
+        "marketing": "营销",
+        "seo": "SEO",
+        "analytics": "分析",
+        "dev": "开发者",
+        "productivity": "效率",
+        "other": "其他"
+    },
     "connectionTest": {
         "title": {
             "testing": "测试中",
@@ -162,72 +221,13 @@
         "close": "关闭",
         "tryAgain": "重试"
     },
-    "fields": {
-        "selectPlaceholder": "请选择…",
-        "chooseFile": "或选择文件",
-        "dropFile": "拖放文件以填写此字段",
-        "fileTooLarge": "此文件太大，不可能是凭据。"
-    },
-    "installed": {
-        "title": "{name} 已安装",
-        "nextTurn": "下一轮可用：{tools}"
-    },
-    "list": {
-        "addAccount": "添加账号",
-        "needsSignIn": "需要登录",
-        "needsSetup": "需要设置",
-        "add": "添加"
-    },
-    "suggestion": {
-        "loading": "正在加载推荐的应用…",
-        "loadFailed": "无法加载 {name}。",
-        "notFoundSkipped": "目录中未找到，已跳过。",
-        "notNow": "暂不",
-        "unreachable": "无法从此对话访问这位同事。",
-        "connect": "连接",
-        "cancel": "取消",
-        "connected": "{name} 已连接",
-        "reconnect": "重新连接",
-        "notFound": "目录中未找到。",
-        "skipped": "已跳过。",
-        "skip": "跳过",
-        "finish": "完成",
-        "nextApp": "下一个应用",
-        "fromVault": "已在 Vault 中",
-        "useAccount": "使用 {label}",
-        "connectNew": "新账号",
-        "otherAccountHint": "请先在浏览器中退出 {name}，或在 {name} 询问时选择另一个账号。",
-        "computer": {
-            "divider": "或者免费使用",
-            "or": "或",
-            "use": "在电脑上使用 {site}",
-            "chosenTitle": "在电脑上，使用 {site}",
-            "chosenHint": "我来打开，登录这一步交给您。"
-        }
-    },
-    "signInPopup": {
-        "connecting": "正在连接 {name}…",
-        "connected": "已连接。您可以关闭此窗口。",
-        "connectedAs": "已以 {account} 连接。您可以关闭此窗口。"
-    },
-    "categories": {
-        "payments": "支付",
-        "ecommerce": "电子商务",
-        "crm": "CRM",
-        "marketing": "营销",
-        "seo": "SEO",
-        "analytics": "分析",
-        "dev": "开发者",
-        "productivity": "效率",
-        "other": "其他"
-    },
     "thirdParty": {
         "filter": "筛选",
         "direct": "直连",
         "premium": "高级",
         "through": "经由 {name}",
         "directHint": "无第三方",
-        "premiumHint": "LinkedIn Pro 等付费应用",
+        "premiumHint": "LinkedIn Pro 或 X 等付费应用",
         "hiddenByFilter": "{count, plural, other {筛选隐藏了 # 个应用}}",
         "clearFilters": "清除筛选"
     }

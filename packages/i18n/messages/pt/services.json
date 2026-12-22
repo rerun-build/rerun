@@ -100,6 +100,65 @@
         "noTarget": "Este serviço exige login, mas não retornou um destino de conexão.",
         "missingFields": "Ainda faltam alguns campos obrigatórios."
     },
+    "fields": {
+        "selectPlaceholder": "Selecione…",
+        "chooseFile": "ou escolha o arquivo",
+        "dropFile": "Solte o arquivo para preencher este campo",
+        "fileTooLarge": "Este arquivo é grande demais para ser uma credencial."
+    },
+    "installed": {
+        "title": "{name} instalado",
+        "nextTurn": "Disponível no próximo turno: {tools}"
+    },
+    "list": {
+        "addAccount": "Adicionar conta",
+        "needsSignIn": "Requer login",
+        "needsSetup": "Requer configuração",
+        "add": "Adicionar"
+    },
+    "suggestion": {
+        "loading": "Carregando apps sugeridos…",
+        "loadFailed": "Não foi possível carregar {name}.",
+        "notFoundSkipped": "Não encontrado no catálogo, pulado.",
+        "notNow": "Agora não",
+        "unreachable": "Não é possível acessar este coworker a partir deste chat.",
+        "connect": "Conectar",
+        "cancel": "Cancelar",
+        "connected": "{name} conectado",
+        "reconnect": "Reconectar",
+        "notFound": "Não encontrado no catálogo.",
+        "skipped": "Pulado.",
+        "skip": "Pular",
+        "finish": "Concluir",
+        "nextApp": "Próximo app",
+        "fromVault": "Já no Vault",
+        "useAccount": "Usar {label}",
+        "connectNew": "Nova conta",
+        "otherAccountHint": "Saia antes do {name} no seu navegador, ou escolha a outra conta se o {name} pedir.",
+        "computer": {
+            "divider": "Ou de graça",
+            "or": "Ou",
+            "use": "Usar {site} no computador",
+            "chosenTitle": "No computador, em {site}",
+            "chosenHint": "Eu abro e passo o login para você."
+        }
+    },
+    "signInPopup": {
+        "connecting": "Conectando a {name}…",
+        "connected": "Conectado. Você pode fechar esta janela.",
+        "connectedAs": "Conectado como {account}. Você pode fechar esta janela."
+    },
+    "categories": {
+        "payments": "Pagamentos",
+        "ecommerce": "E-commerce",
+        "crm": "CRM",
+        "marketing": "Marketing",
+        "seo": "SEO",
+        "analytics": "Analytics",
+        "dev": "Desenvolvedor",
+        "productivity": "Produtividade",
+        "other": "Outros"
+    },
     "connectionTest": {
         "title": {
             "testing": "Testando",
@@ -162,72 +221,13 @@
         "close": "Fechar",
         "tryAgain": "Tentar de novo"
     },
-    "fields": {
-        "selectPlaceholder": "Selecione…",
-        "chooseFile": "ou escolha o arquivo",
-        "dropFile": "Solte o arquivo para preencher este campo",
-        "fileTooLarge": "Este arquivo é grande demais para ser uma credencial."
-    },
-    "installed": {
-        "title": "{name} instalado",
-        "nextTurn": "Disponível no próximo turno: {tools}"
-    },
-    "list": {
-        "addAccount": "Adicionar conta",
-        "needsSignIn": "Requer login",
-        "needsSetup": "Requer configuração",
-        "add": "Adicionar"
-    },
-    "suggestion": {
-        "loading": "Carregando apps sugeridos…",
-        "loadFailed": "Não foi possível carregar {name}.",
-        "notFoundSkipped": "Não encontrado no catálogo, pulado.",
-        "notNow": "Agora não",
-        "unreachable": "Não é possível acessar este coworker a partir deste chat.",
-        "connect": "Conectar",
-        "cancel": "Cancelar",
-        "connected": "{name} conectado",
-        "reconnect": "Reconectar",
-        "notFound": "Não encontrado no catálogo.",
-        "skipped": "Pulado.",
-        "skip": "Pular",
-        "finish": "Concluir",
-        "nextApp": "Próximo app",
-        "fromVault": "Já no Vault",
-        "useAccount": "Usar {label}",
-        "connectNew": "Nova conta",
-        "otherAccountHint": "Saia antes do {name} no seu navegador, ou escolha a outra conta se o {name} pedir.",
-        "computer": {
-            "divider": "Ou de graça",
-            "or": "Ou",
-            "use": "Usar {site} no computador",
-            "chosenTitle": "No computador, em {site}",
-            "chosenHint": "Eu abro e passo o login para você."
-        }
-    },
-    "signInPopup": {
-        "connecting": "Conectando a {name}…",
-        "connected": "Conectado. Você pode fechar esta janela.",
-        "connectedAs": "Conectado como {account}. Você pode fechar esta janela."
-    },
-    "categories": {
-        "payments": "Pagamentos",
-        "ecommerce": "E-commerce",
-        "crm": "CRM",
-        "marketing": "Marketing",
-        "seo": "SEO",
-        "analytics": "Analytics",
-        "dev": "Desenvolvedor",
-        "productivity": "Produtividade",
-        "other": "Outros"
-    },
     "thirdParty": {
         "filter": "Filtrar",
         "direct": "Diretas",
         "premium": "Premium",
         "through": "Passa por {name}",
         "directHint": "Sem intermediários",
-        "premiumHint": "Apps pagas como o LinkedIn Pro",
+        "premiumHint": "Apps pagos como LinkedIn Pro ou X",
         "hiddenByFilter": "{count, plural, one {# app está oculta pelo filtro} other {# apps estão ocultas pelo filtro}}",
         "clearFilters": "Limpar filtros"
     }

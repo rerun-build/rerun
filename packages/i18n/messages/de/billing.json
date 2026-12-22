@@ -1167,6 +1167,10 @@
                 "title": "Slots aktualisiert",
                 "addedBody": "Verbinde das neue Konto in der App, damit der Slot genutzt wird.",
                 "removedBody": "Der Slot entfällt am {date} aus deinem Tarif."
+            },
+            "creditSold": {
+                "paidWith": "Mit {brand}-Credits bezahlt",
+                "open": "Öffnen"
             }
         },
         "payment": {

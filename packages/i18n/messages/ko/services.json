@@ -100,6 +100,65 @@
         "noTarget": "이 서비스는 로그인이 필요하지만 연결 대상을 반환하지 않았어요.",
         "missingFields": "아직 입력하지 않은 필수 항목이 있어요."
     },
+    "fields": {
+        "selectPlaceholder": "선택…",
+        "chooseFile": "또는 파일 선택",
+        "dropFile": "파일을 끌어다 놓아 이 항목을 채우세요",
+        "fileTooLarge": "자격 증명으로 쓰기엔 파일이 너무 커요."
+    },
+    "installed": {
+        "title": "{name} 설치됨",
+        "nextTurn": "다음 턴부터 사용 가능: {tools}"
+    },
+    "list": {
+        "addAccount": "계정 추가",
+        "needsSignIn": "로그인 필요",
+        "needsSetup": "설정 필요",
+        "add": "추가"
+    },
+    "suggestion": {
+        "loading": "추천 앱을 불러오는 중…",
+        "loadFailed": "불러오지 못했어요: {name}",
+        "notFoundSkipped": "카탈로그에 없어서 건너뛰었어요.",
+        "notNow": "나중에",
+        "unreachable": "이 채팅에서는 이 동료에게 접근할 수 없어요.",
+        "connect": "연결",
+        "cancel": "취소",
+        "connected": "{name} 연결됨",
+        "reconnect": "다시 연결",
+        "notFound": "카탈로그에 없어요.",
+        "skipped": "건너뜀.",
+        "skip": "건너뛰기",
+        "finish": "완료",
+        "nextApp": "다음 앱",
+        "fromVault": "이미 Vault에 있음",
+        "useAccount": "{label} 사용",
+        "connectNew": "새 계정",
+        "otherAccountHint": "먼저 브라우저에서 {name}에서 로그아웃하거나, {name}에서 요청하면 다른 계정을 선택하세요.",
+        "computer": {
+            "divider": "또는 무료로",
+            "or": "또는",
+            "use": "컴퓨터에서 {site} 사용",
+            "chosenTitle": "컴퓨터에서, {site}",
+            "chosenHint": "제가 열어서 로그인 단계를 넘겨드려요."
+        }
+    },
+    "signInPopup": {
+        "connecting": "{name}에 연결하는 중…",
+        "connected": "연결됐어요. 이 창을 닫아도 돼요.",
+        "connectedAs": "연결된 계정: {account}. 이 창을 닫아도 돼요."
+    },
+    "categories": {
+        "payments": "결제",
+        "ecommerce": "이커머스",
+        "crm": "CRM",
+        "marketing": "마케팅",
+        "seo": "SEO",
+        "analytics": "분석",
+        "dev": "개발",
+        "productivity": "생산성",
+        "other": "기타"
+    },
     "connectionTest": {
         "title": {
             "testing": "테스트 중",
@@ -162,72 +221,13 @@
         "close": "닫기",
         "tryAgain": "다시 시도"
     },
-    "fields": {
-        "selectPlaceholder": "선택…",
-        "chooseFile": "또는 파일 선택",
-        "dropFile": "파일을 끌어다 놓아 이 항목을 채우세요",
-        "fileTooLarge": "자격 증명으로 쓰기엔 파일이 너무 커요."
-    },
-    "installed": {
-        "title": "{name} 설치됨",
-        "nextTurn": "다음 턴부터 사용 가능: {tools}"
-    },
-    "list": {
-        "addAccount": "계정 추가",
-        "needsSignIn": "로그인 필요",
-        "needsSetup": "설정 필요",
-        "add": "추가"
-    },
-    "suggestion": {
-        "loading": "추천 앱을 불러오는 중…",
-        "loadFailed": "불러오지 못했어요: {name}",
-        "notFoundSkipped": "카탈로그에 없어서 건너뛰었어요.",
-        "notNow": "나중에",
-        "unreachable": "이 채팅에서는 이 동료에게 접근할 수 없어요.",
-        "connect": "연결",
-        "cancel": "취소",
-        "connected": "{name} 연결됨",
-        "reconnect": "다시 연결",
-        "notFound": "카탈로그에 없어요.",
-        "skipped": "건너뜀.",
-        "skip": "건너뛰기",
-        "finish": "완료",
-        "nextApp": "다음 앱",
-        "fromVault": "이미 Vault에 있음",
-        "useAccount": "{label} 사용",
-        "connectNew": "새 계정",
-        "otherAccountHint": "먼저 브라우저에서 {name}에서 로그아웃하거나, {name}에서 요청하면 다른 계정을 선택하세요.",
-        "computer": {
-            "divider": "또는 무료로",
-            "or": "또는",
-            "use": "컴퓨터에서 {site} 사용",
-            "chosenTitle": "컴퓨터에서, {site}",
-            "chosenHint": "제가 열어서 로그인 단계를 넘겨드려요."
-        }
-    },
-    "signInPopup": {
-        "connecting": "{name}에 연결하는 중…",
-        "connected": "연결됐어요. 이 창을 닫아도 돼요.",
-        "connectedAs": "연결된 계정: {account}. 이 창을 닫아도 돼요."
-    },
-    "categories": {
-        "payments": "결제",
-        "ecommerce": "이커머스",
-        "crm": "CRM",
-        "marketing": "마케팅",
-        "seo": "SEO",
-        "analytics": "분석",
-        "dev": "개발",
-        "productivity": "생산성",
-        "other": "기타"
-    },
     "thirdParty": {
         "filter": "필터",
         "direct": "직접 연결",
         "premium": "프리미엄",
         "through": "{name}을(를) 거침",
         "directHint": "제3자 없음",
-        "premiumHint": "LinkedIn Pro 같은 유료 앱",
+        "premiumHint": "LinkedIn Pro나 X 같은 유료 앱",
         "hiddenByFilter": "{count, plural, other {필터로 앱 #개가 숨겨짐}}",
         "clearFilters": "필터 지우기"
     }

@@ -11,6 +11,7 @@ import { ServiceSetupDriverProvider } from '@/components/services/service-setup-
 import { PanelScroller } from '@/components/ui/panel-list'
 import { Segmented } from '@/components/ui/segmented'
 import { vaultSetupDriver, type VaultSetupState } from './vault-setup-driver'
+import { VaultCreditBillingGroup } from './VaultCreditBillingGroup'
 import { VaultAddMcp, VaultAddSecret } from './VaultAddOther'
 
 export type VaultAddKind = 'mcp' | 'secret'
@@ -50,7 +51,8 @@ export function VaultAppSetup({ app, setup, onAdded, onTestChange }: { app: Vaul
     const driver = useMemo(() => vaultSetupDriver(setup, app.name), [setup, app.name])
 
     return (
-        <PanelScroller className="p-4">
+        <PanelScroller className="space-y-6 p-4">
+            {app.usagePrice && <VaultCreditBillingGroup price={app.usagePrice} />}
             <ServiceSetupDriverProvider value={driver}>
                 <ServiceConfigForm vault agentId="" slug={app.slug} name={app.name} authMethods={app.authMethods} onTestChange={onTestChange} onInstalled={key => void onAdded(key)} />
             </ServiceSetupDriverProvider>

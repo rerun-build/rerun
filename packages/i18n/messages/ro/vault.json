@@ -260,5 +260,12 @@
     },
     "usagePrice": {
         "post": "{count, plural, one {# credit} few {# credite} other {# de credite}} per postare"
+    },
+    "creditBilling": {
+        "title": "Facturare",
+        "paidWith": "Plătit cu creditele dumneavoastră {brand}",
+        "usedUp": "Nu mai aveți credite",
+        "buy": "Cumpărați credite",
+        "billing": "Facturare"
     }
 }

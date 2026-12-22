@@ -92,7 +92,7 @@
         "failedSignIn": "Die Anmeldung bei {name} wurde nicht abgeschlossen. Versuche es erneut und akzeptiere den Zugriff, den {name} verlangt.",
         "webOnly": "Diese App wählt ihr Konto im Web aus. Füge sie über {host} hinzu.",
         "finePrintPlain": "{brand} tauscht Informationen mit {name} aus, um dein Konto zu verbinden.",
-        "priceTitle": "Nutzungsbasiert bezahlen"
+        "priceTitle": "Mit deinen {brand}-Credits bezahlt"
     },
     "access": {
         "title": "Wer darf es nutzen?",

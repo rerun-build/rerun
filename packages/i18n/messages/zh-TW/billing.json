@@ -1167,6 +1167,10 @@
                 "title": "名額已更新",
                 "addedBody": "在應用程式中連結新帳號，讓名額開始工作。",
                 "removedBody": "此名額將於 {date} 從您的方案中移除。"
+            },
+            "creditSold": {
+                "paidWith": "使用 {brand} 點數付費",
+                "open": "開啟"
             }
         },
         "payment": {

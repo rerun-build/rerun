@@ -57,6 +57,8 @@ export type ServiceSearchResult = {
     verified: boolean
     // A paid Rerun app (LinkedIn Pro): sold by the slot, shown with a Pro badge.
     paidApp?: boolean
+    // Sold per call on the Rerun credit (X): shown with the Pro badge too.
+    creditSold?: boolean
     // Every way to connect it goes through Composio, a third party the data passes through.
     thirdParty: boolean
     // The coworker can add a second account of this app next to the first.

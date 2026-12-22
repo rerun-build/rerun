@@ -260,5 +260,12 @@
     },
     "usagePrice": {
         "post": "{count, plural, other {#クレジット}} / 投稿"
+    },
+    "creditBilling": {
+        "title": "請求",
+        "paidWith": "{brand} クレジットで支払い",
+        "usedUp": "クレジットがありません",
+        "buy": "クレジットを購入",
+        "billing": "請求"
     }
 }

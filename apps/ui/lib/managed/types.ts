@@ -64,6 +64,8 @@ export type ManagedProvider = {
     oauth: ManagedOAuthConfig
     tools: ManagedTool[]
     pricing?: ManagedPricing
+    // The catalogue row of a provider whose calls are sold on the credit, listed with the paid apps.
+    serviceSlug?: string
 }
 
 export function toolDefs(provider: ManagedProvider): ManagedToolDef[] {

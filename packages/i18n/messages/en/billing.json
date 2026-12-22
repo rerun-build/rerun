@@ -1281,6 +1281,10 @@
                 "title": "Slots updated",
                 "addedBody": "Connect the new account from the app to put the slot to work.",
                 "removedBody": "The slot leaves your plan on {date}."
+            },
+            "creditSold": {
+                "paidWith": "Paid with {brand} credits",
+                "open": "Open"
             }
         },
         "payment": {

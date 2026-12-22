@@ -76,8 +76,16 @@
                 "post": "Scrivere nei canali, inviare DM",
                 "read": "Leggere canali e thread",
                 "share": "Condividere file e reagire"
+            },
+            "x": {
+                "post": "Pubblica, con immagini",
+                "reply": "Rispondi ed elimina post",
+                "message": "Invia messaggi diretti",
+                "read": "Leggi menzioni e profili"
             }
-        }
+        },
+        "payAsYouGo": "<b>A consumo</b>, in crediti",
+        "creditCaption": "Ogni post viene scalato dai tuoi crediti Rerun."
     },
     "enterprise": {
         "name": "Enterprise",
@@ -194,7 +202,7 @@
             },
             "addons": {
                 "question": "Come funzionano gli extra?",
-                "answer": "Non sono un altro piano. Una macchina più grande e più spazio si fatturano ogni mese insieme al piano. I crediti Rerun si pagano una volta e non scadono: ne compri altri quando ti servono."
+                "answer": "Non sono un altro piano. Una macchina più grande e più spazio si fatturano ogni mese insieme al piano. I crediti Rerun si pagano una volta e non scadono: ne compri altri quando ti servono. X si paga a consumo: ogni post o lettura viene scalato dai tuoi crediti Rerun."
             },
             "removeAddon": {
                 "question": "Cosa succede se tolgo un extra?",

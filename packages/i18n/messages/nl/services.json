@@ -227,7 +227,7 @@
         "premium": "Premium",
         "through": "Loopt via {name}",
         "directHint": "Geen tussenpartij",
-        "premiumHint": "Betaalde apps zoals LinkedIn Pro",
+        "premiumHint": "Betaalde apps zoals LinkedIn Pro of X",
         "hiddenByFilter": "{count, plural, one {# app wordt verborgen door het filter} other {# apps worden verborgen door het filter}}",
         "clearFilters": "Filters wissen"
     }

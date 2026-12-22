@@ -92,7 +92,7 @@
         "failedSignIn": "The sign-in to {name} did not finish. Try again, and accept the access {name} asks for.",
         "webOnly": "This app picks its account on the web. Add it from {host}.",
         "finePrintPlain": "{brand} will exchange information with {name} to connect your account.",
-        "priceTitle": "Pay as you go"
+        "priceTitle": "Paid with your {brand} credits"
     },
     "access": {
         "title": "Who can use it?",

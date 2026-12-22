@@ -92,7 +92,7 @@
         "failedSignIn": "Conectarea la {name} nu s-a încheiat. Reîncercați și acceptați accesul cerut de {name}.",
         "webOnly": "Această aplicație își alege contul pe web. Adăugați-o de pe {host}.",
         "finePrintPlain": "{brand} va schimba informații cu {name} pentru a vă conecta contul.",
-        "priceTitle": "Plată la consum"
+        "priceTitle": "Plătit cu creditele dumneavoastră {brand}"
     },
     "access": {
         "title": "Cine o poate folosi?",

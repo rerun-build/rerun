@@ -26,7 +26,10 @@ import { appInfo } from '@/lib/apps/catalog'
 import { APP_ADDON_KEYS } from '@/lib/apps/types'
 import { ARCHIVE_RETENTION_DAYS } from '@/lib/archive/retention'
 import { CoinsIcon, CreditCardIcon, Grid2x2Icon, PlusIcon, ServerIcon, TriangleAlertIcon } from '@/lib/icons'
+import { serviceIconProps } from '@/lib/services/icons'
 import { cn } from '@/lib/utils'
+import { UsagePriceLabel } from '@/components/vault/UsagePriceLabel'
+import { useCreditSoldApps } from '@/components/vault/useCreditSoldApps'
 import { useSession } from '@/supabase/session/SessionProvider'
 
 import { CountFlow, usd } from '../parts'
@@ -311,6 +314,7 @@ export function CreditsTile({ state, data, go }: { state: Pick<SubscriptionState
 export function AppsTile({ state, data, go }: { state: Pick<SubscriptionState, 'status' | 'quantities' | 'interval'>; data: Pick<TilesData, 'apps'>; go: (view: 'apps') => void }) {
     const t = useTranslations('billing.tiles.home.apps')
     const trial = state.status === 'trialing'
+    const creditSold = useCreditSoldApps()
     return (
         <Tile
             icon={Grid2x2Icon}
@@ -331,6 +335,15 @@ export function AppsTile({ state, data, go }: { state: Pick<SubscriptionState, '
                     </div>
                 )
             })}
+            {creditSold.map(app => (
+                <div key={app.slug} className="flex items-center gap-2.5 text-sm">
+                    <Icon {...serviceIconProps(app.icon, app.category)} size="sm" />
+                    <span className="min-w-0 flex-1 truncate">{app.name}</span>
+                    <span className="text-muted-foreground tabular-nums">
+                        <UsagePriceLabel price={app.usagePrice} />
+                    </span>
+                </div>
+            ))}
         </Tile>
     )
 }

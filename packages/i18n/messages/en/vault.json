@@ -14,7 +14,9 @@
         "health.testedAgo": "{when} is a relative time such as \"2 hours ago\".",
         "health.stage.operational": "A connection whose tools a coworker can call right now.",
         "health.signIn": "Shown in the Connection group when a test of an app signed in through a browser (OAuth, Google) fails: the same reasons as a refused key, without speaking of a key. {name} is the app's name.",
-        "approval.title": "Heading of the setting about what a coworker posts or sends through an app such as X."
+        "approval.title": "Heading of the setting about what a coworker posts or sends through an app such as X.",
+        "creditBilling.paidWith": "Every call of this app (X) comes off the workspace's credit. {brand} is the product name.",
+        "creditBilling.usedUp": "The workspace's credit is used up: the app's calls are refused until it is topped up."
     },
     "title": "Vault",
     "description": "Sign in to an app once, then pick the coworkers that use it.",
@@ -277,5 +279,12 @@
     },
     "usagePrice": {
         "post": "{count, plural, one {# credit} other {# credits}} per post"
+    },
+    "creditBilling": {
+        "title": "Billing",
+        "paidWith": "Paid with your {brand} credits",
+        "usedUp": "No credits left",
+        "buy": "Buy credits",
+        "billing": "Billing"
     }
 }

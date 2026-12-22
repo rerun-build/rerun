@@ -92,7 +92,7 @@
         "failedSignIn": "未能完成 {name} 的登入。請重試，並接受 {name} 要求的權限。",
         "webOnly": "此應用程式需在網頁上選擇帳號。請從 {host} 新增。",
         "finePrintPlain": "{brand} 將與 {name} 交換資訊以連線您的帳號。",
-        "priceTitle": "依使用量付費"
+        "priceTitle": "使用你的 {brand} 點數付費"
     },
     "access": {
         "title": "誰可以使用？",

@@ -4,8 +4,8 @@ import { create } from 'zustand'
 
 import type { AppSlug } from './apps'
 
-// Never rendered: the list of paid apps is always empty in this build.
-export function AppsMenuSection(_props: { apps: AppSlug[]; onOpen: (slug: AppSlug) => void }) {
+// Never rendered: the list of paid apps is always empty in this build, and nothing is sold on the credit.
+export function AppsMenuSection(_props: { apps: AppSlug[]; creditSold?: { slug: string; name: string }[]; onOpen: (slug: AppSlug) => void; onOpenCreditSold?: (slug: string) => void }) {
     return null
 }
 

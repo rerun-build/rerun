@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { NO_CATALOG_FILTERS, passesCatalogFilters } from '@/lib/services/catalog-filters'
+import { NO_CATALOG_FILTERS, isPremiumApp, passesCatalogFilters } from '@/lib/services/catalog-filters'
 
 const composioApp = { thirdParty: true, premium: false }
 const directApp = { thirdParty: false, premium: false }
@@ -29,5 +29,14 @@ describe('passesCatalogFilters', () => {
         const filters = { directOnly: true, premiumOnly: true }
         expect(passesCatalogFilters(filters, { thirdParty: true, premium: true })).toBe(false)
         expect(passesCatalogFilters(filters, paidApp)).toBe(true)
+    })
+})
+
+describe('isPremiumApp', () => {
+    it('counts the slot apps and the apps sold per call on the credit, nothing else', () => {
+        expect(isPremiumApp({ paidApp: 'linkedin' })).toBe(true)
+        expect(isPremiumApp({ usagePrice: { operation: 'post', billedMicros: 18_750 } })).toBe(true)
+        expect(isPremiumApp({ creditSold: true })).toBe(true)
+        expect(isPremiumApp({})).toBe(false)
     })
 })

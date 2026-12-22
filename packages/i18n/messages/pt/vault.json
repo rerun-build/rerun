@@ -260,5 +260,12 @@
     },
     "usagePrice": {
         "post": "{count, plural, one {# crédito} other {# créditos}} por post"
+    },
+    "creditBilling": {
+        "title": "Cobrança",
+        "paidWith": "Pago com seus créditos {brand}",
+        "usedUp": "Sem créditos",
+        "buy": "Comprar créditos",
+        "billing": "Cobrança"
     }
 }

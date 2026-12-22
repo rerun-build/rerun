@@ -76,8 +76,16 @@
                 "post": "In Kanälen posten, DMs senden",
                 "read": "Kanäle und Threads lesen",
                 "share": "Dateien teilen und reagieren"
+            },
+            "x": {
+                "post": "Posten, mit Bildern",
+                "reply": "Antworten und Posts löschen",
+                "message": "Direktnachrichten senden",
+                "read": "Erwähnungen und Profile lesen"
             }
-        }
+        },
+        "payAsYouGo": "<b>Nach Nutzung</b>, in Credits",
+        "creditCaption": "Jeder Post geht von deinen Rerun-Credits ab."
     },
     "enterprise": {
         "name": "Enterprise",
@@ -194,7 +202,7 @@
             },
             "addons": {
                 "question": "Wie funktionieren Add-ons?",
-                "answer": "Sie sind kein weiterer Tarif. Eine größere Maschine und mehr Speicher laufen monatlich mit dem Tarif. Rerun-Guthaben zahlst du einmal, es verfällt nie: Kauf nach, wann du willst."
+                "answer": "Sie sind kein weiterer Tarif. Eine größere Maschine und mehr Speicher laufen monatlich mit dem Tarif. Rerun-Guthaben zahlst du einmal, es verfällt nie: Kauf nach, wann du willst. X wird nach Nutzung bezahlt: Jeder Post und jedes Lesen geht von deinen Rerun-Credits ab."
             },
             "removeAddon": {
                 "question": "Was passiert, wenn ich ein Add-on entferne?",

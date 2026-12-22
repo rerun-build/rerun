@@ -76,8 +76,16 @@
                 "post": "Đăng vào kênh, gửi DM",
                 "read": "Đọc kênh và luồng thảo luận",
                 "share": "Chia sẻ tệp và thả cảm xúc"
+            },
+            "x": {
+                "post": "Đăng bài, kèm hình ảnh",
+                "reply": "Trả lời và xóa bài đăng",
+                "message": "Gửi tin nhắn trực tiếp",
+                "read": "Đọc lượt nhắc và hồ sơ"
             }
-        }
+        },
+        "payAsYouGo": "<b>Trả theo mức dùng</b>, bằng credit",
+        "creditCaption": "Mỗi bài đăng trừ vào credit Rerun của bạn."
     },
     "enterprise": {
         "name": "Enterprise",
@@ -194,7 +202,7 @@
             },
             "addons": {
                 "question": "Tiện ích thêm hoạt động ra sao?",
-                "answer": "Đó không phải một gói khác. Máy lớn hơn và dung lượng thêm tính theo tháng cùng gói. Credit Rerun trả một lần, không bao giờ hết hạn: cần thì mua thêm."
+                "answer": "Đó không phải một gói khác. Máy lớn hơn và dung lượng thêm tính theo tháng cùng gói. Credit Rerun trả một lần, không bao giờ hết hạn: cần thì mua thêm. X trả theo mức dùng: mỗi bài đăng hoặc lượt đọc trừ vào credit Rerun của bạn."
             },
             "removeAddon": {
                 "question": "Gỡ tiện ích bổ sung thì sao?",

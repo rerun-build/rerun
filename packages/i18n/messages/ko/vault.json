@@ -260,5 +260,12 @@
     },
     "usagePrice": {
         "post": "{count, plural, other {# 크레딧}} / 게시물"
+    },
+    "creditBilling": {
+        "title": "결제",
+        "paidWith": "내 {brand} 크레딧으로 결제",
+        "usedUp": "남은 크레딧 없음",
+        "buy": "크레딧 구매",
+        "billing": "결제"
     }
 }

@@ -92,7 +92,7 @@
         "failedSignIn": "L’accesso a {name} non è stato completato. Riprova e accetta l’accesso richiesto da {name}.",
         "webOnly": "Questa app sceglie l’account sul web. Aggiungila da {host}.",
         "finePrintPlain": "{brand} scambierà informazioni con {name} per connettere il tuo account.",
-        "priceTitle": "Paga a consumo"
+        "priceTitle": "Pagato con i tuoi crediti {brand}"
     },
     "access": {
         "title": "Chi può usarla?",

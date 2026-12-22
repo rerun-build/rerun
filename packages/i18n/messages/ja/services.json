@@ -227,7 +227,7 @@
         "premium": "プレミアム",
         "through": "{name}経由",
         "directHint": "第三者を経由しない",
-        "premiumHint": "LinkedIn Proなどの有料アプリ",
+        "premiumHint": "LinkedIn Pro や X などの有料アプリ",
         "hiddenByFilter": "{count, plural, other {#個のアプリがフィルターで非表示になっています}}",
         "clearFilters": "フィルターをクリア"
     }

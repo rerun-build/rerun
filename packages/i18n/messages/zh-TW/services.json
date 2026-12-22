@@ -100,6 +100,65 @@
         "noTarget": "這個服務需要登入，但沒有傳回連結目標。",
         "missingFields": "仍有必填欄位尚未填寫。"
     },
+    "fields": {
+        "selectPlaceholder": "請選擇…",
+        "chooseFile": "或選擇檔案",
+        "dropFile": "拖放檔案以填寫此欄位",
+        "fileTooLarge": "此檔案太大，不可能是憑證。"
+    },
+    "installed": {
+        "title": "已安裝 {name}",
+        "nextTurn": "下一輪即可使用：{tools}"
+    },
+    "list": {
+        "addAccount": "新增帳號",
+        "needsSignIn": "需要登入",
+        "needsSetup": "需要設定",
+        "add": "新增"
+    },
+    "suggestion": {
+        "loading": "正在載入建議的 App…",
+        "loadFailed": "無法載入 {name}。",
+        "notFoundSkipped": "目錄中找不到，已略過。",
+        "notNow": "稍後再說",
+        "unreachable": "無法從此對話存取這位同事。",
+        "connect": "連結",
+        "cancel": "取消",
+        "connected": "已連結 {name}",
+        "reconnect": "重新連結",
+        "notFound": "目錄中找不到。",
+        "skipped": "已略過。",
+        "skip": "略過",
+        "finish": "完成",
+        "nextApp": "下一個 App",
+        "fromVault": "已在 Vault 中",
+        "useAccount": "使用 {label}",
+        "connectNew": "新帳號",
+        "otherAccountHint": "請先在瀏覽器中登出 {name}，或在 {name} 詢問時選擇另一個帳號。",
+        "computer": {
+            "divider": "或者免費使用",
+            "or": "或",
+            "use": "在電腦上使用 {site}",
+            "chosenTitle": "在電腦上，使用 {site}",
+            "chosenHint": "我來開啟，登入這一步交給您。"
+        }
+    },
+    "signInPopup": {
+        "connecting": "正在連結 {name}…",
+        "connected": "已連結。您可以關閉這個視窗。",
+        "connectedAs": "已以 {account} 連結。您可以關閉這個視窗。"
+    },
+    "categories": {
+        "payments": "金流",
+        "ecommerce": "電子商務",
+        "crm": "CRM",
+        "marketing": "行銷",
+        "seo": "SEO",
+        "analytics": "分析",
+        "dev": "開發者",
+        "productivity": "生產力",
+        "other": "其他"
+    },
     "connectionTest": {
         "title": {
             "testing": "測試中",
@@ -162,72 +221,13 @@
         "close": "關閉",
         "tryAgain": "再試一次"
     },
-    "fields": {
-        "selectPlaceholder": "請選擇…",
-        "chooseFile": "或選擇檔案",
-        "dropFile": "拖放檔案以填寫此欄位",
-        "fileTooLarge": "此檔案太大，不可能是憑證。"
-    },
-    "installed": {
-        "title": "已安裝 {name}",
-        "nextTurn": "下一輪即可使用：{tools}"
-    },
-    "list": {
-        "addAccount": "新增帳號",
-        "needsSignIn": "需要登入",
-        "needsSetup": "需要設定",
-        "add": "新增"
-    },
-    "suggestion": {
-        "loading": "正在載入建議的 App…",
-        "loadFailed": "無法載入 {name}。",
-        "notFoundSkipped": "目錄中找不到，已略過。",
-        "notNow": "稍後再說",
-        "unreachable": "無法從此對話存取這位同事。",
-        "connect": "連結",
-        "cancel": "取消",
-        "connected": "已連結 {name}",
-        "reconnect": "重新連結",
-        "notFound": "目錄中找不到。",
-        "skipped": "已略過。",
-        "skip": "略過",
-        "finish": "完成",
-        "nextApp": "下一個 App",
-        "fromVault": "已在 Vault 中",
-        "useAccount": "使用 {label}",
-        "connectNew": "新帳號",
-        "otherAccountHint": "請先在瀏覽器中登出 {name}，或在 {name} 詢問時選擇另一個帳號。",
-        "computer": {
-            "divider": "或者免費使用",
-            "or": "或",
-            "use": "在電腦上使用 {site}",
-            "chosenTitle": "在電腦上，使用 {site}",
-            "chosenHint": "我來開啟，登入這一步交給您。"
-        }
-    },
-    "signInPopup": {
-        "connecting": "正在連結 {name}…",
-        "connected": "已連結。您可以關閉這個視窗。",
-        "connectedAs": "已以 {account} 連結。您可以關閉這個視窗。"
-    },
-    "categories": {
-        "payments": "金流",
-        "ecommerce": "電子商務",
-        "crm": "CRM",
-        "marketing": "行銷",
-        "seo": "SEO",
-        "analytics": "分析",
-        "dev": "開發者",
-        "productivity": "生產力",
-        "other": "其他"
-    },
     "thirdParty": {
         "filter": "篩選",
         "direct": "直連",
         "premium": "進階",
         "through": "經由 {name}",
         "directHint": "無第三方",
-        "premiumHint": "LinkedIn Pro 等付費應用程式",
+        "premiumHint": "LinkedIn Pro 或 X 等付費應用程式",
         "hiddenByFilter": "{count, plural, other {篩選隱藏了 # 個應用程式}}",
         "clearFilters": "清除篩選"
     }

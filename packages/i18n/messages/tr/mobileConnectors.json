@@ -92,7 +92,7 @@
         "failedSignIn": "{name} girişi tamamlanmadı. Tekrar deneyin ve {name} uygulamasının istediği erişimi kabul edin.",
         "webOnly": "Bu uygulama hesabını web'de seçer. {host} üzerinden ekleyin.",
         "finePrintPlain": "{brand}, hesabınızı bağlamak için {name} ile bilgi alışverişi yapar.",
-        "priceTitle": "Kullandıkça öde"
+        "priceTitle": "{brand} kredilerinizle ödenir"
     },
     "access": {
         "title": "Kimler kullanabilir?",

@@ -1,6 +1,9 @@
 import { MICROS_PER_CREDIT, reportBestEffortFailure } from '@rerun/contracts'
 import { chargeManagedCall, checkManagedCredit, managedPriceMultiplier } from '@rerun/cloud/billing.server'
+import { getManagedProvider } from '@/lib/managed/registry'
 import type { ManagedCharge, ManagedProvider, ManagedToolDef } from '@/lib/managed/types'
+import { managedTarget, type ServiceManifest } from '@/lib/services/manifest'
+import type { VaultUsagePrice } from '@/lib/vault/types'
 
 // What a managed app Rerun pays per call costs the workspace: checked before the call, taken off its
 // Rerun credit after. A self-hosted install prices nothing (`managedPriceMultiplier` is null there).
@@ -34,11 +37,19 @@ export function pricedToolDefs(provider: ManagedProvider, defs: ManagedToolDef[]
 }
 
 // The price the catalog shows next to the app, already at the credit's margin. Null when nothing is sold.
-export function managedHeadlinePrice(provider: ManagedProvider): { operation: string; billedMicros: number } | null {
+function managedHeadlinePrice(provider: ManagedProvider): { operation: string; billedMicros: number } | null {
     const multiplier = managedPriceMultiplier()
     if (!provider.pricing || multiplier === null) return null
     const { operation, costMicros } = provider.pricing.headline
     return { operation, billedMicros: atMultiplier(costMicros, multiplier) }
+}
+
+// The price of an app Rerun pays per call, from the provider of its managed sign-in. None where nothing is sold.
+export function catalogUsagePrice(manifest: ServiceManifest): VaultUsagePrice | null {
+    const provider = manifest.authMethods.map(method => managedTarget(method)?.provider).find(Boolean)
+    const managed = provider ? getManagedProvider(provider) : undefined
+    const headline = managed ? managedHeadlinePrice(managed) : null
+    return headline?.operation === 'post' ? { operation: 'post', billedMicros: headline.billedMicros } : null
 }
 
 // The text the coworker reads instead of running the call, or null when the credit covers it.

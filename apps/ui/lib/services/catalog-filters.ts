@@ -6,3 +6,8 @@ export const NO_CATALOG_FILTERS: CatalogFilters = { directOnly: false, premiumOn
 export function passesCatalogFilters(filters: CatalogFilters, app: { thirdParty: boolean; premium: boolean }): boolean {
     return !(filters.directOnly && app.thirdParty) && !(filters.premiumOnly && !app.premium)
 }
+
+// A paid app (LinkedIn Pro, sold by the slot) or an app sold per call on the Rerun credit (X): both carry the Pro badge.
+export function isPremiumApp(app: { paidApp?: unknown; usagePrice?: unknown; creditSold?: boolean }): boolean {
+    return !!app.paidApp || !!app.usagePrice || !!app.creditSold
+}

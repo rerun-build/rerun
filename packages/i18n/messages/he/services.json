@@ -100,6 +100,65 @@
         "noTarget": "השירות הזה דורש התחברות אבל לא החזיר יעד חיבור.",
         "missingFields": "חלק מהשדות הנדרשים עדיין חסרים."
     },
+    "fields": {
+        "selectPlaceholder": "לבחור…",
+        "chooseFile": "או בחרו את הקובץ",
+        "dropFile": "שחררו את הקובץ כדי למלא שדה זה",
+        "fileTooLarge": "הקובץ הזה גדול מדי מכדי להיות פרטי התחברות."
+    },
+    "installed": {
+        "title": "{name} הותקן",
+        "nextTurn": "זמין בתור הבא: {tools}"
+    },
+    "list": {
+        "addAccount": "להוסיף חשבון",
+        "needsSignIn": "נדרשת התחברות",
+        "needsSetup": "נדרשת הגדרה",
+        "add": "להוסיף"
+    },
+    "suggestion": {
+        "loading": "טוען אפליקציות מומלצות…",
+        "loadFailed": "לא ניתן לטעון את {name}.",
+        "notFoundSkipped": "לא נמצא בקטלוג, דולג.",
+        "notNow": "לא עכשיו",
+        "unreachable": "אי אפשר להגיע לעמית הזה מהצ׳אט הזה.",
+        "connect": "לחבר",
+        "cancel": "ביטול",
+        "connected": "{name} חובר",
+        "reconnect": "לחבר מחדש",
+        "notFound": "לא נמצא בקטלוג.",
+        "skipped": "דולג.",
+        "skip": "לדלג",
+        "finish": "לסיים",
+        "nextApp": "האפליקציה הבאה",
+        "fromVault": "כבר ב-Vault",
+        "useAccount": "להשתמש ב-{label}",
+        "connectNew": "חשבון חדש",
+        "otherAccountHint": "התנתקו קודם מ-{name} בדפדפן שלכם, או בחרו בחשבון האחר אם {name} מבקש.",
+        "computer": {
+            "divider": "או בחינם",
+            "or": "או",
+            "use": "להשתמש ב-{site} במחשב",
+            "chosenTitle": "במחשב, ב-{site}",
+            "chosenHint": "אני פותח אותו ומעביר לך את שלב ההתחברות."
+        }
+    },
+    "signInPopup": {
+        "connecting": "מתחבר ל-{name}…",
+        "connected": "החיבור הושלם. אפשר לסגור את החלון הזה.",
+        "connectedAs": "החיבור הושלם בתור {account}. אפשר לסגור את החלון הזה."
+    },
+    "categories": {
+        "payments": "תשלומים",
+        "ecommerce": "מסחר מקוון",
+        "crm": "CRM",
+        "marketing": "שיווק",
+        "seo": "SEO",
+        "analytics": "אנליטיקה",
+        "dev": "פיתוח",
+        "productivity": "פרודוקטיביות",
+        "other": "אחר"
+    },
     "connectionTest": {
         "title": {
             "testing": "בבדיקה",
@@ -162,72 +221,13 @@
         "close": "לסגור",
         "tryAgain": "לנסות שוב"
     },
-    "fields": {
-        "selectPlaceholder": "לבחור…",
-        "chooseFile": "או בחרו את הקובץ",
-        "dropFile": "שחררו את הקובץ כדי למלא שדה זה",
-        "fileTooLarge": "הקובץ הזה גדול מדי מכדי להיות פרטי התחברות."
-    },
-    "installed": {
-        "title": "{name} הותקן",
-        "nextTurn": "זמין בתור הבא: {tools}"
-    },
-    "list": {
-        "addAccount": "להוסיף חשבון",
-        "needsSignIn": "נדרשת התחברות",
-        "needsSetup": "נדרשת הגדרה",
-        "add": "להוסיף"
-    },
-    "suggestion": {
-        "loading": "טוען אפליקציות מומלצות…",
-        "loadFailed": "לא ניתן לטעון את {name}.",
-        "notFoundSkipped": "לא נמצא בקטלוג, דולג.",
-        "notNow": "לא עכשיו",
-        "unreachable": "אי אפשר להגיע לעמית הזה מהצ׳אט הזה.",
-        "connect": "לחבר",
-        "cancel": "ביטול",
-        "connected": "{name} חובר",
-        "reconnect": "לחבר מחדש",
-        "notFound": "לא נמצא בקטלוג.",
-        "skipped": "דולג.",
-        "skip": "לדלג",
-        "finish": "לסיים",
-        "nextApp": "האפליקציה הבאה",
-        "fromVault": "כבר ב-Vault",
-        "useAccount": "להשתמש ב-{label}",
-        "connectNew": "חשבון חדש",
-        "otherAccountHint": "התנתקו קודם מ-{name} בדפדפן שלכם, או בחרו בחשבון האחר אם {name} מבקש.",
-        "computer": {
-            "divider": "או בחינם",
-            "or": "או",
-            "use": "להשתמש ב-{site} במחשב",
-            "chosenTitle": "במחשב, ב-{site}",
-            "chosenHint": "אני פותח אותו ומעביר לך את שלב ההתחברות."
-        }
-    },
-    "signInPopup": {
-        "connecting": "מתחבר ל-{name}…",
-        "connected": "החיבור הושלם. אפשר לסגור את החלון הזה.",
-        "connectedAs": "החיבור הושלם בתור {account}. אפשר לסגור את החלון הזה."
-    },
-    "categories": {
-        "payments": "תשלומים",
-        "ecommerce": "מסחר מקוון",
-        "crm": "CRM",
-        "marketing": "שיווק",
-        "seo": "SEO",
-        "analytics": "אנליטיקה",
-        "dev": "פיתוח",
-        "productivity": "פרודוקטיביות",
-        "other": "אחר"
-    },
     "thirdParty": {
         "filter": "סינון",
         "direct": "ישיר",
         "premium": "פרימיום",
         "through": "עובר דרך {name}",
         "directHint": "ללא צד שלישי",
-        "premiumHint": "אפליקציות בתשלום כמו LinkedIn Pro",
+        "premiumHint": "אפליקציות בתשלום כמו LinkedIn Pro או X",
         "hiddenByFilter": "{count, plural, one {אפליקציה אחת מוסתרת על ידי הסינון} other {# אפליקציות מוסתרות על ידי הסינון}}",
         "clearFilters": "ניקוי הסינון"
     }

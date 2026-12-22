@@ -1167,6 +1167,10 @@
                 "title": "席位已更新",
                 "addedBody": "在应用中连接新账号，让该席位开始工作。",
                 "removedBody": "该席位将于 {date} 从您的套餐中移除。"
+            },
+            "creditSold": {
+                "paidWith": "使用 {brand} 积分付费",
+                "open": "打开"
             }
         },
         "payment": {

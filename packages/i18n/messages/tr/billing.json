@@ -1167,6 +1167,10 @@
                 "title": "Yerler güncellendi",
                 "addedBody": "Yeri kullanmaya başlamak için yeni hesabı uygulamadan bağlayın.",
                 "removedBody": "Yer, {date} tarihinde planınızdan çıkar."
+            },
+            "creditSold": {
+                "paidWith": "{brand} kredileriyle ödenir",
+                "open": "Aç"
             }
         },
         "payment": {

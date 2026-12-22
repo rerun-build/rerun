@@ -260,5 +260,12 @@
     },
     "usagePrice": {
         "post": "{count, plural, one {# kredi} other {# kredi}} gönderi başına"
+    },
+    "creditBilling": {
+        "title": "Faturalandırma",
+        "paidWith": "{brand} kredilerinizle ödenir",
+        "usedUp": "Kredi kalmadı",
+        "buy": "Kredi satın alın",
+        "billing": "Faturalandırma"
     }
 }

@@ -76,8 +76,16 @@
                 "post": "Postar em canais, enviar DMs",
                 "read": "Ler canais e threads",
                 "share": "Compartilhar arquivos e reagir"
+            },
+            "x": {
+                "post": "Publicar, com imagens",
+                "reply": "Responder e apagar posts",
+                "message": "Enviar mensagens diretas",
+                "read": "Ler menções e perfis"
             }
-        }
+        },
+        "payAsYouGo": "<b>Pague pelo uso</b>, em créditos",
+        "creditCaption": "Cada post sai dos seus créditos Rerun."
     },
     "enterprise": {
         "name": "Enterprise",
@@ -194,7 +202,7 @@
             },
             "addons": {
                 "question": "Como funcionam os adicionais?",
-                "answer": "Não são outro plano. Uma máquina maior e mais armazenamento entram na cobrança mensal do plano. Os créditos Rerun são pagos uma vez e nunca expiram: compre mais quando precisar."
+                "answer": "Não são outro plano. Uma máquina maior e mais armazenamento entram na cobrança mensal do plano. Os créditos Rerun são pagos uma vez e nunca expiram: compre mais quando precisar. O X é pago pelo uso: cada post ou leitura sai dos seus créditos Rerun."
             },
             "removeAddon": {
                 "question": "O que acontece se eu remover um adicional?",

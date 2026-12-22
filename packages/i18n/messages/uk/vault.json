@@ -260,5 +260,12 @@
     },
     "usagePrice": {
         "post": "{count, plural, one {# кредит} few {# кредити} many {# кредитів} other {# кредиту}} за публікацію"
+    },
+    "creditBilling": {
+        "title": "Оплата",
+        "paidWith": "Оплачується вашими кредитами {brand}",
+        "usedUp": "Кредитів не залишилося",
+        "buy": "Купити кредити",
+        "billing": "Оплата"
     }
 }

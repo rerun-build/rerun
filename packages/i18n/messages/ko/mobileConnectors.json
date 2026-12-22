@@ -92,7 +92,7 @@
         "failedSignIn": "{name} 로그인이 끝나지 않았어요. 다시 시도하고 요청하는 권한을 허용하세요.",
         "webOnly": "이 앱은 웹에서 계정을 선택해요. {host}에서 추가하세요.",
         "finePrintPlain": "{brand} ↔ {name}: 계정 연결을 위해 정보를 주고받아요.",
-        "priceTitle": "사용한 만큼 결제"
+        "priceTitle": "내 {brand} 크레딧으로 결제"
     },
     "access": {
         "title": "누가 사용할 수 있나요?",

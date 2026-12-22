@@ -260,5 +260,12 @@
     },
     "usagePrice": {
         "post": "{count, plural, other {# credit}} mỗi bài đăng"
+    },
+    "creditBilling": {
+        "title": "Thanh toán",
+        "paidWith": "Thanh toán bằng credit {brand} của bạn",
+        "usedUp": "Đã hết credit",
+        "buy": "Mua credit",
+        "billing": "Thanh toán"
     }
 }

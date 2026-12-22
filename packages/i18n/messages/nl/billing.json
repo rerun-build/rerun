@@ -1167,6 +1167,10 @@
                 "title": "Plekken bijgewerkt",
                 "addedBody": "Koppel het nieuwe account vanuit de app om de plek te gebruiken.",
                 "removedBody": "De plek verdwijnt op {date} uit je abonnement."
+            },
+            "creditSold": {
+                "paidWith": "Betaald met {brand}-credits",
+                "open": "Openen"
             }
         },
         "payment": {

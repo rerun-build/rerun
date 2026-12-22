@@ -1167,6 +1167,10 @@
                 "title": "Places mises à jour",
                 "addedBody": "Connectez le nouveau compte depuis l'app pour utiliser la place.",
                 "removedBody": "La place quitte votre abonnement le {date}."
+            },
+            "creditSold": {
+                "paidWith": "Payé en crédits {brand}",
+                "open": "Ouvrir"
             }
         },
         "payment": {

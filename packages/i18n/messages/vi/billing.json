@@ -1167,6 +1167,10 @@
                 "title": "Đã cập nhật slot",
                 "addedBody": "Hãy kết nối tài khoản mới từ ứng dụng để slot bắt đầu hoạt động.",
                 "removedBody": "Slot sẽ rời khỏi gói của bạn vào {date}."
+            },
+            "creditSold": {
+                "paidWith": "Thanh toán bằng credit {brand}",
+                "open": "Mở"
             }
         },
         "payment": {

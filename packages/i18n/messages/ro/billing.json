@@ -1167,6 +1167,10 @@
                 "title": "Locuri actualizate",
                 "addedBody": "Conectați noul cont din aplicație pentru a pune locul la treabă.",
                 "removedBody": "Locul iese din plan la {date}."
+            },
+            "creditSold": {
+                "paidWith": "Plătit cu credite {brand}",
+                "open": "Deschideți"
             }
         },
         "payment": {

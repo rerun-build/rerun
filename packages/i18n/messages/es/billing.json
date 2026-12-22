@@ -1167,6 +1167,10 @@
                 "title": "Plazas actualizadas",
                 "addedBody": "Conecta la nueva cuenta desde la app para empezar a usar la plaza.",
                 "removedBody": "La plaza sale de tu plan el {date}."
+            },
+            "creditSold": {
+                "paidWith": "Se paga con créditos de {brand}",
+                "open": "Abrir"
             }
         },
         "payment": {

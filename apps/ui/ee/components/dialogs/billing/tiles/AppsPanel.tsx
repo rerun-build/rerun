@@ -8,6 +8,8 @@ import { useCan } from '@/hooks/useCan'
 
 import { AppIcon } from '@/components/apps/PaidAppViews'
 import { addAppSlotAction } from '@/app/api/_actions/apps.actions'
+import { Button } from '@/components/ui/button'
+import { Icon } from '@/components/ui/icon'
 import { PanelList } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -17,6 +19,9 @@ import { useErrorText } from '@/hooks/useErrorText'
 import { appInfo } from '@/lib/apps/catalog'
 import { APP_ADDON_KEYS, type AppSlug } from '@/lib/apps/types'
 import { randomUuid } from '@/lib/random-uuid'
+import { serviceIconProps } from '@/lib/services/icons'
+import { UsagePriceLabel } from '@/components/vault/UsagePriceLabel'
+import { openCreditSoldApp, useCreditSoldApps } from '@/components/vault/useCreditSoldApps'
 
 import { appSlotsOf, withAppSlots, type AppSlots } from '../AppsSection'
 import { BilledFlow, PayFooter, SummaryRows, TermsConsent, UsdFlow, usd } from '../parts'
@@ -50,6 +55,7 @@ export function AppSlotRows({
 }) {
     const t = useTranslations('billing.tiles.apps')
     const locale = useLocale()
+    const creditSold = useCreditSoldApps()
     return (
         <PanelList>
             {apps.map(slug => {
@@ -81,6 +87,23 @@ export function AppSlotRows({
                     </PanelRow>
                 )
             })}
+            {creditSold.map(app => (
+                <PanelRow
+                    key={app.slug}
+                    leading={<Icon {...serviceIconProps(app.icon, app.category)} size="md" />}
+                    title={app.name}
+                    description={
+                        <>
+                            {t('creditSold.paidWith')} · <UsagePriceLabel price={app.usagePrice} />
+                        </>
+                    }
+                    actions={
+                        <Button size="xs" variant="outline" onClick={() => openCreditSoldApp(app.slug)}>
+                            {t('creditSold.open')}
+                        </Button>
+                    }
+                />
+            ))}
         </PanelList>
     )
 }

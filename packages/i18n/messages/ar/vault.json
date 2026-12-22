@@ -260,5 +260,12 @@
     },
     "usagePrice": {
         "post": "{count, plural, zero {# رصيد} one {رصيد واحد} two {رصيدان} few {# أرصدة} many {# رصيدًا} other {# رصيد}} لكل منشور"
+    },
+    "creditBilling": {
+        "title": "الفوترة",
+        "paidWith": "يُدفع من رصيد {brand} الخاص بك",
+        "usedUp": "لم يتبق رصيد",
+        "buy": "شراء رصيد",
+        "billing": "الفوترة"
     }
 }

@@ -260,5 +260,12 @@
     },
     "usagePrice": {
         "post": "{count, plural, one {קרדיט #} two {# קרדיטים} other {# קרדיטים}} לכל פוסט"
+    },
+    "creditBilling": {
+        "title": "חיוב",
+        "paidWith": "משולם מהקרדיטים שלך ב-{brand}",
+        "usedUp": "לא נשארו קרדיטים",
+        "buy": "לקנות קרדיטים",
+        "billing": "חיוב"
     }
 }

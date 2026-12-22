@@ -227,7 +227,7 @@
         "premium": "Premium",
         "through": "Passa da {name}",
         "directHint": "Nessuna terza parte",
-        "premiumHint": "App a pagamento come LinkedIn Pro",
+        "premiumHint": "App a pagamento come LinkedIn Pro o X",
         "hiddenByFilter": "{count, plural, one {# app è nascosta dal filtro} other {# app sono nascoste dal filtro}}",
         "clearFilters": "Azzera filtri"
     }

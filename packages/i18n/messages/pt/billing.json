@@ -1167,6 +1167,10 @@
                 "title": "Vagas atualizadas",
                 "addedBody": "Conecte a nova conta pelo app para começar a usar a vaga.",
                 "removedBody": "A vaga sai do seu plano em {date}."
+            },
+            "creditSold": {
+                "paidWith": "Pago com créditos {brand}",
+                "open": "Abrir"
             }
         },
         "payment": {

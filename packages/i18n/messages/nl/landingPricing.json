@@ -76,8 +76,16 @@
                 "post": "Posten in kanalen, DM's sturen",
                 "read": "Kanalen en threads lezen",
                 "share": "Bestanden delen en reageren"
+            },
+            "x": {
+                "post": "Posten, met afbeeldingen",
+                "reply": "Reageren en posts verwijderen",
+                "message": "Directe berichten sturen",
+                "read": "Vermeldingen en profielen lezen"
             }
-        }
+        },
+        "payAsYouGo": "<b>Betalen naar gebruik</b>, in credits",
+        "creditCaption": "Elke post gaat van je Rerun-credits af."
     },
     "enterprise": {
         "name": "Enterprise",
@@ -194,7 +202,7 @@
             },
             "addons": {
                 "question": "Hoe werken add-ons?",
-                "answer": "Geen extra abonnement. Een grotere machine en extra opslag worden elke maand met je abonnement gefactureerd. Rerun-credits betaal je eenmalig en ze verlopen nooit: koop er bij wanneer je wilt."
+                "answer": "Geen extra abonnement. Een grotere machine en extra opslag worden elke maand met je abonnement gefactureerd. Rerun-credits betaal je eenmalig en ze verlopen nooit: koop er bij wanneer je wilt. X betaal je naar gebruik: elke post of leesactie gaat van je Rerun-credits af."
             },
             "removeAddon": {
                 "question": "Wat gebeurt er als ik een add-on verwijder?",

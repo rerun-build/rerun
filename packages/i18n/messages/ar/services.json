@@ -100,6 +100,65 @@
         "noTarget": "تحتاج هذه الخدمة إلى تسجيل الدخول لكنها لم تُرجع وجهة للاتصال.",
         "missingFields": "لا تزال بعض الحقول المطلوبة ناقصة."
     },
+    "fields": {
+        "selectPlaceholder": "اختر…",
+        "chooseFile": "أو اختر الملف",
+        "dropFile": "أفلت الملف لملء هذا الحقل",
+        "fileTooLarge": "هذا الملف أكبر من أن يكون بيانات اعتماد."
+    },
+    "installed": {
+        "title": "تم تثبيت {name}",
+        "nextTurn": "متاح في الدور التالي: {tools}"
+    },
+    "list": {
+        "addAccount": "إضافة حساب",
+        "needsSignIn": "يلزم تسجيل الدخول",
+        "needsSetup": "يلزم الإعداد",
+        "add": "إضافة"
+    },
+    "suggestion": {
+        "loading": "جارٍ تحميل التطبيقات المقترحة…",
+        "loadFailed": "تعذّر تحميل {name}.",
+        "notFoundSkipped": "غير موجود في الكتالوج، تم تخطيه.",
+        "notNow": "ليس الآن",
+        "unreachable": "لا يمكن الوصول إلى هذا الزميل من هذه المحادثة.",
+        "connect": "ربط",
+        "cancel": "إلغاء",
+        "connected": "تم ربط {name}",
+        "reconnect": "إعادة الربط",
+        "notFound": "غير موجود في الكتالوج.",
+        "skipped": "تم التخطي.",
+        "skip": "تخطٍّ",
+        "finish": "إنهاء",
+        "nextApp": "التطبيق التالي",
+        "fromVault": "موجود بالفعل في Vault",
+        "useAccount": "استخدام {label}",
+        "connectNew": "حساب جديد",
+        "otherAccountHint": "سجّل الخروج من {name} في متصفحك أولًا، أو اختر الحساب الآخر إذا طلب {name} ذلك.",
+        "computer": {
+            "divider": "أو مجانًا",
+            "or": "أو",
+            "use": "استخدام {site} على الكمبيوتر",
+            "chosenTitle": "على الكمبيوتر، في {site}",
+            "chosenHint": "أفتحه وأسلّمك خطوة تسجيل الدخول."
+        }
+    },
+    "signInPopup": {
+        "connecting": "جارٍ الاتصال بـ {name}…",
+        "connected": "تم الاتصال. يمكنك إغلاق هذه النافذة.",
+        "connectedAs": "تم الاتصال باسم {account}. يمكنك إغلاق هذه النافذة."
+    },
+    "categories": {
+        "payments": "المدفوعات",
+        "ecommerce": "التجارة الإلكترونية",
+        "crm": "CRM",
+        "marketing": "التسويق",
+        "seo": "SEO",
+        "analytics": "التحليلات",
+        "dev": "المطوّرون",
+        "productivity": "الإنتاجية",
+        "other": "أخرى"
+    },
     "connectionTest": {
         "title": {
             "testing": "جارٍ الاختبار",
@@ -162,72 +221,13 @@
         "close": "إغلاق",
         "tryAgain": "إعادة المحاولة"
     },
-    "fields": {
-        "selectPlaceholder": "اختر…",
-        "chooseFile": "أو اختر الملف",
-        "dropFile": "أفلت الملف لملء هذا الحقل",
-        "fileTooLarge": "هذا الملف أكبر من أن يكون بيانات اعتماد."
-    },
-    "installed": {
-        "title": "تم تثبيت {name}",
-        "nextTurn": "متاح في الدور التالي: {tools}"
-    },
-    "list": {
-        "addAccount": "إضافة حساب",
-        "needsSignIn": "يلزم تسجيل الدخول",
-        "needsSetup": "يلزم الإعداد",
-        "add": "إضافة"
-    },
-    "suggestion": {
-        "loading": "جارٍ تحميل التطبيقات المقترحة…",
-        "loadFailed": "تعذّر تحميل {name}.",
-        "notFoundSkipped": "غير موجود في الكتالوج، تم تخطيه.",
-        "notNow": "ليس الآن",
-        "unreachable": "لا يمكن الوصول إلى هذا الزميل من هذه المحادثة.",
-        "connect": "ربط",
-        "cancel": "إلغاء",
-        "connected": "تم ربط {name}",
-        "reconnect": "إعادة الربط",
-        "notFound": "غير موجود في الكتالوج.",
-        "skipped": "تم التخطي.",
-        "skip": "تخطٍّ",
-        "finish": "إنهاء",
-        "nextApp": "التطبيق التالي",
-        "fromVault": "موجود بالفعل في Vault",
-        "useAccount": "استخدام {label}",
-        "connectNew": "حساب جديد",
-        "otherAccountHint": "سجّل الخروج من {name} في متصفحك أولًا، أو اختر الحساب الآخر إذا طلب {name} ذلك.",
-        "computer": {
-            "divider": "أو مجانًا",
-            "or": "أو",
-            "use": "استخدام {site} على الكمبيوتر",
-            "chosenTitle": "على الكمبيوتر، في {site}",
-            "chosenHint": "أفتحه وأسلّمك خطوة تسجيل الدخول."
-        }
-    },
-    "signInPopup": {
-        "connecting": "جارٍ الاتصال بـ {name}…",
-        "connected": "تم الاتصال. يمكنك إغلاق هذه النافذة.",
-        "connectedAs": "تم الاتصال باسم {account}. يمكنك إغلاق هذه النافذة."
-    },
-    "categories": {
-        "payments": "المدفوعات",
-        "ecommerce": "التجارة الإلكترونية",
-        "crm": "CRM",
-        "marketing": "التسويق",
-        "seo": "SEO",
-        "analytics": "التحليلات",
-        "dev": "المطوّرون",
-        "productivity": "الإنتاجية",
-        "other": "أخرى"
-    },
     "thirdParty": {
         "filter": "تصفية",
         "direct": "مباشر",
         "premium": "مميزة",
         "through": "تمر عبر {name}",
         "directHint": "بدون طرف ثالث",
-        "premiumHint": "تطبيقات مدفوعة مثل LinkedIn Pro",
+        "premiumHint": "تطبيقات مدفوعة مثل LinkedIn Pro أو X",
         "hiddenByFilter": "{count, plural, one {يُخفي عامل التصفية تطبيقًا واحدًا} other {يُخفي عامل التصفية # تطبيقات}}",
         "clearFilters": "مسح عوامل التصفية"
     }

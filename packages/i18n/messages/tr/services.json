@@ -100,6 +100,65 @@
         "noTarget": "Bu servis oturum açmayı gerektiriyor ama bağlantı hedefi döndürmedi.",
         "missingFields": "Bazı zorunlu alanlar hâlâ eksik."
     },
+    "fields": {
+        "selectPlaceholder": "Seçin…",
+        "chooseFile": "veya dosyayı seçin",
+        "dropFile": "Bu alanı doldurmak için dosyayı bırakın",
+        "fileTooLarge": "Bu dosya bir kimlik bilgisi olamayacak kadar büyük."
+    },
+    "installed": {
+        "title": "{name} kuruldu",
+        "nextTurn": "Sonraki turda kullanılabilir: {tools}"
+    },
+    "list": {
+        "addAccount": "Hesap ekle",
+        "needsSignIn": "Oturum açılmalı",
+        "needsSetup": "Kurulum gerekli",
+        "add": "Ekle"
+    },
+    "suggestion": {
+        "loading": "Önerilen uygulamalar yükleniyor…",
+        "loadFailed": "{name} yüklenemedi.",
+        "notFoundSkipped": "Katalogda bulunamadı, atlandı.",
+        "notNow": "Şimdi değil",
+        "unreachable": "Bu sohbetten bu coworker'a ulaşılamıyor.",
+        "connect": "Bağla",
+        "cancel": "İptal",
+        "connected": "{name} bağlandı",
+        "reconnect": "Yeniden bağla",
+        "notFound": "Katalogda bulunamadı.",
+        "skipped": "Atlandı.",
+        "skip": "Atla",
+        "finish": "Bitir",
+        "nextApp": "Sonraki uygulama",
+        "fromVault": "Zaten Vault'ta",
+        "useAccount": "Kullan: {label}",
+        "connectNew": "Yeni hesap",
+        "otherAccountHint": "Önce tarayıcınızda {name} oturumunu kapatın veya {name} sorarsa diğer hesabı seçin.",
+        "computer": {
+            "divider": "Veya ücretsiz",
+            "or": "Veya",
+            "use": "Bilgisayarda kullan: {site}",
+            "chosenTitle": "Bilgisayarda: {site}",
+            "chosenHint": "Siteyi ben açarım, girişi size bırakırım."
+        }
+    },
+    "signInPopup": {
+        "connecting": "Bağlanılıyor: {name}…",
+        "connected": "Bağlandı. Bu pencereyi kapatabilirsiniz.",
+        "connectedAs": "Bağlanan hesap: {account}. Bu pencereyi kapatabilirsiniz."
+    },
+    "categories": {
+        "payments": "Ödemeler",
+        "ecommerce": "E-ticaret",
+        "crm": "CRM",
+        "marketing": "Pazarlama",
+        "seo": "SEO",
+        "analytics": "Analitik",
+        "dev": "Geliştirici",
+        "productivity": "Verimlilik",
+        "other": "Diğer"
+    },
     "connectionTest": {
         "title": {
             "testing": "Test ediliyor",
@@ -162,72 +221,13 @@
         "close": "Kapat",
         "tryAgain": "Tekrar dene"
     },
-    "fields": {
-        "selectPlaceholder": "Seçin…",
-        "chooseFile": "veya dosyayı seçin",
-        "dropFile": "Bu alanı doldurmak için dosyayı bırakın",
-        "fileTooLarge": "Bu dosya bir kimlik bilgisi olamayacak kadar büyük."
-    },
-    "installed": {
-        "title": "{name} kuruldu",
-        "nextTurn": "Sonraki turda kullanılabilir: {tools}"
-    },
-    "list": {
-        "addAccount": "Hesap ekle",
-        "needsSignIn": "Oturum açılmalı",
-        "needsSetup": "Kurulum gerekli",
-        "add": "Ekle"
-    },
-    "suggestion": {
-        "loading": "Önerilen uygulamalar yükleniyor…",
-        "loadFailed": "{name} yüklenemedi.",
-        "notFoundSkipped": "Katalogda bulunamadı, atlandı.",
-        "notNow": "Şimdi değil",
-        "unreachable": "Bu sohbetten bu coworker'a ulaşılamıyor.",
-        "connect": "Bağla",
-        "cancel": "İptal",
-        "connected": "{name} bağlandı",
-        "reconnect": "Yeniden bağla",
-        "notFound": "Katalogda bulunamadı.",
-        "skipped": "Atlandı.",
-        "skip": "Atla",
-        "finish": "Bitir",
-        "nextApp": "Sonraki uygulama",
-        "fromVault": "Zaten Vault'ta",
-        "useAccount": "Kullan: {label}",
-        "connectNew": "Yeni hesap",
-        "otherAccountHint": "Önce tarayıcınızda {name} oturumunu kapatın veya {name} sorarsa diğer hesabı seçin.",
-        "computer": {
-            "divider": "Veya ücretsiz",
-            "or": "Veya",
-            "use": "Bilgisayarda kullan: {site}",
-            "chosenTitle": "Bilgisayarda: {site}",
-            "chosenHint": "Siteyi ben açarım, girişi size bırakırım."
-        }
-    },
-    "signInPopup": {
-        "connecting": "Bağlanılıyor: {name}…",
-        "connected": "Bağlandı. Bu pencereyi kapatabilirsiniz.",
-        "connectedAs": "Bağlanan hesap: {account}. Bu pencereyi kapatabilirsiniz."
-    },
-    "categories": {
-        "payments": "Ödemeler",
-        "ecommerce": "E-ticaret",
-        "crm": "CRM",
-        "marketing": "Pazarlama",
-        "seo": "SEO",
-        "analytics": "Analitik",
-        "dev": "Geliştirici",
-        "productivity": "Verimlilik",
-        "other": "Diğer"
-    },
     "thirdParty": {
         "filter": "Filtrele",
         "direct": "Doğrudan",
         "premium": "Premium",
         "through": "{name} üzerinden geçer",
         "directHint": "Aracı yok",
-        "premiumHint": "LinkedIn Pro gibi ücretli uygulamalar",
+        "premiumHint": "LinkedIn Pro veya X gibi ücretli uygulamalar",
         "hiddenByFilter": "{count, plural, one {Filtre # uygulamayı gizliyor} other {Filtre # uygulamayı gizliyor}}",
         "clearFilters": "Filtreleri temizle"
     }

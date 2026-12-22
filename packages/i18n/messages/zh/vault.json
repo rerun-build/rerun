@@ -260,5 +260,12 @@
     },
     "usagePrice": {
         "post": "{count, plural, other {# 积分}} / 条帖子"
+    },
+    "creditBilling": {
+        "title": "账单",
+        "paidWith": "使用你的 {brand} 积分付费",
+        "usedUp": "积分已用完",
+        "buy": "购买积分",
+        "billing": "账单"
     }
 }

@@ -9,6 +9,7 @@ import { serviceIconProps } from '@/lib/services/icons'
 import type { ServiceSearchResult } from '@/lib/services/types'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { CatalogAppTitle } from '@/components/services/ThirdPartyFilter'
+import { isPremiumApp } from '@/lib/services/catalog-filters'
 
 type ServiceListProps = {
     // Apps the coworker does not hold yet: an installed one is managed from its tile.
@@ -28,7 +29,7 @@ export function ServiceList({ services, onInstall, disabledReason }: ServiceList
                 <PanelRow
                     key={s.slug}
                     leading={<Icon {...serviceIconProps(s.icon, s.category)} size="sm" />}
-                    title={<CatalogAppTitle name={s.name} thirdParty={s.thirdParty} premium={!!s.paidApp} />}
+                    title={<CatalogAppTitle name={s.name} thirdParty={s.thirdParty} premium={isPremiumApp(s)} />}
                     description={s.summary}
                     actions={
                         onInstall && (

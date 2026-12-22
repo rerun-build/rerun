@@ -260,5 +260,12 @@
     },
     "usagePrice": {
         "post": "{count, plural, one {# credit} other {# credits}} per post"
+    },
+    "creditBilling": {
+        "title": "Facturatie",
+        "paidWith": "Betaald met je {brand}-credits",
+        "usedUp": "Geen credits meer",
+        "buy": "Credits kopen",
+        "billing": "Facturatie"
     }
 }

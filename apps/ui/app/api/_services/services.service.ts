@@ -28,6 +28,7 @@ import { getMcpServerStatuses, supportsVault } from '@/lib/engine/client'
 import type { ConnectionTest } from '@/lib/services/connection-test'
 import { refuseMaskedKey, testConnection } from './connection-test.service'
 import type { EngineConnection } from '@/lib/engine/types'
+import { catalogUsagePrice } from '@/lib/managed/billing'
 import { getManagedProvider } from '@/lib/managed/registry'
 import { compileService, decompileService } from '@/lib/services/compiler'
 import { embedText, toVectorLiteral } from '@/lib/services/embed'
@@ -179,6 +180,7 @@ function toSearchResult(s: CatalogRow, installed: Map<string, AgentServiceStatus
         multiInstance: takesSeveralAccounts(manifest),
         thirdParty: goesThroughThirdParty(manifest.authMethods),
         ...(isPaidApp(manifest) ? { paidApp: true } : {}),
+        ...(catalogUsagePrice(manifest) ? { creditSold: true } : {}),
         ...(similarity === undefined ? {} : { similarity }),
     }
 }

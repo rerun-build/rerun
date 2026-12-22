@@ -76,8 +76,16 @@
                 "post": "Publicar en canales, enviar DM",
                 "read": "Leer canales e hilos",
                 "share": "Compartir archivos y reaccionar"
+            },
+            "x": {
+                "post": "Publicar, con imágenes",
+                "reply": "Responder y borrar posts",
+                "message": "Enviar mensajes directos",
+                "read": "Leer menciones y perfiles"
             }
-        }
+        },
+        "payAsYouGo": "<b>Pago por uso</b>, en créditos",
+        "creditCaption": "Cada post se descuenta de tus créditos Rerun."
     },
     "enterprise": {
         "name": "Enterprise",
@@ -194,7 +202,7 @@
             },
             "addons": {
                 "question": "¿Cómo funcionan los complementos?",
-                "answer": "No son otro plan. Una máquina más grande y más almacenamiento se facturan cada mes con el plan. Los créditos de Rerun se pagan una vez y no caducan: compra más cuando los necesites."
+                "answer": "No son otro plan. Una máquina más grande y más almacenamiento se facturan cada mes con el plan. Los créditos de Rerun se pagan una vez y no caducan: compra más cuando los necesites. X se paga por uso: cada post o lectura se descuenta de tus créditos Rerun."
             },
             "removeAddon": {
                 "question": "¿Qué pasa si quito un complemento?",

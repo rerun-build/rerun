@@ -260,5 +260,12 @@
     },
     "usagePrice": {
         "post": "{count, plural, one {# credito} other {# crediti}} per post"
+    },
+    "creditBilling": {
+        "title": "Fatturazione",
+        "paidWith": "Pagato con i tuoi crediti {brand}",
+        "usedUp": "Crediti esauriti",
+        "buy": "Acquista crediti",
+        "billing": "Fatturazione"
     }
 }

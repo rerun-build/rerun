@@ -108,7 +108,7 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
             <WhatsNewMenuItem />
             <RewindMenuItem />
             <OrganizationMenuItem offer={!managed} />
-            <WorkspaceMenuApps apps={paidApps} onOpen={slug => openApp(slug)} />
+            <WorkspaceMenuApps apps={paidApps} needsPlan={needsPlan} onOpen={slug => openApp(slug)} />
         </>
     )
 

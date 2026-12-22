@@ -76,8 +76,16 @@
                 "post": "Postează pe canale, trimite DM-uri",
                 "read": "Citește canale și fire de discuție",
                 "share": "Partajează fișiere și reacționează"
+            },
+            "x": {
+                "post": "Postați, cu imagini",
+                "reply": "Răspundeți și ștergeți postări",
+                "message": "Trimiteți mesaje directe",
+                "read": "Citiți mențiuni și profiluri"
             }
-        }
+        },
+        "payAsYouGo": "<b>Plătiți la utilizare</b>, în credite",
+        "creditCaption": "Fiecare postare se scade din creditele Rerun."
     },
     "enterprise": {
         "name": "Enterprise",
@@ -194,7 +202,7 @@
             },
             "addons": {
                 "question": "Cum funcționează suplimentele?",
-                "answer": "Nu sunt alt plan. Mașina mai mare și stocarea extra se facturează lunar, odată cu planul. Creditele Rerun se plătesc o dată și nu expiră: cumpărați oricând mai multe."
+                "answer": "Nu sunt alt plan. Mașina mai mare și stocarea extra se facturează lunar, odată cu planul. Creditele Rerun se plătesc o dată și nu expiră: cumpărați oricând mai multe. X se plătește la utilizare: fiecare postare sau citire se scade din creditele Rerun."
             },
             "removeAddon": {
                 "question": "Ce se întâmplă când elimin un supliment?",

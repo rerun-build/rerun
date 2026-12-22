@@ -14,7 +14,7 @@ import { useCatalogServices } from '@/hooks/useCatalogServices'
 import { RefusalError, useThrownText } from '@/hooks/useErrorText'
 import { KeyIcon, LockKeyholeIcon, PlusIcon, SearchIcon, ServerIcon } from '@/lib/icons'
 import { resolveServiceIcon, serviceIconProps } from '@/lib/services/icons'
-import { NO_CATALOG_FILTERS, passesCatalogFilters } from '@/lib/services/catalog-filters'
+import { NO_CATALOG_FILTERS, isPremiumApp, passesCatalogFilters } from '@/lib/services/catalog-filters'
 import { Badge } from '@rerun/ui/primitives'
 import { ConnectionTestBadge, type ConnectionTestState } from '@/components/services/ConnectionTestSteps'
 import { FilteredOutNotice, usePremiumFilterOffered } from '@/components/services/ThirdPartyFilter'
@@ -59,6 +59,8 @@ type Props = {
     loadCatalog?: () => Promise<VaultCatalogApp[]>
     // An entry or a paid account to open on, as list_vault names it.
     initialEntryId?: string
+    // An app of the catalog to open on (Billing, the workspace menu): its first account, or its sign-in.
+    initialAppSlug?: string
     // Tests an entry's connection on the box, and keeps what it found there.
     testEntry?: (id: string) => Promise<VaultEntryHealth>
 }
@@ -77,7 +79,7 @@ async function renameEntryInVault(id: string, name: string) {
 const HEALTH_STEP_MS = 700
 const TEST_STEP: Record<VaultTestStage, number> = { authorized: 0, connected: 1, operational: 2 }
 
-export function VaultPanel({ listing: loaded, paid = [], error, onChanged, loadCatalog = readCatalog, initialEntryId, testEntry }: Props) {
+export function VaultPanel({ listing: loaded, paid = [], error, onChanged, loadCatalog = readCatalog, initialEntryId, initialAppSlug, testEntry }: Props) {
     const t = useTranslations('vault')
     const tServices = useTranslations('services')
     const thrownText = useThrownText()
@@ -155,6 +157,16 @@ export function VaultPanel({ listing: loaded, paid = [], error, onChanged, loadC
     const askedGone = askedKey !== null && !!listing && !listing.entries.some(entry => entry.id === askedKey) && !paid.some(account => account.connectionId === askedKey)
     const page: VaultPage = askedGone ? SECTION : asked
 
+    // Opened on an app: once the Vault and its catalog are read, the app's first account, or its sign-in.
+    const [appToOpen, setAppToOpen] = useState(initialAppSlug ?? null)
+    if (appToOpen && listing && catalog) {
+        setAppToOpen(null)
+        const account = listing.entries.find(entry => entry.slug === appToOpen)
+        const app = catalog.find(candidate => candidate.slug === appToOpen)
+        if (account) setPage({ kind: 'detail', id: account.id })
+        else if (app && !app.paidApp && listing.canAdd) setPage(setUp(app))
+        else if (app) setQuery(app.name)
+    }
     const openPaidApp = usePaidAppsStore(s => s.openApp)
     // A paid app connects in its own window: the account it adds opens here once the Vault lists it.
     const [awaitingPaid, setAwaitingPaid] = useState<{ slug: AppSlug; known: string[] } | null>(null)
@@ -234,7 +246,7 @@ export function VaultPanel({ listing: loaded, paid = [], error, onChanged, loadC
         }
     }
 
-    const shownCatalog = useMemo(() => catalog && catalog.filter(app => passesCatalogFilters(filters, { thirdParty: app.thirdParty, premium: !!app.paidApp })), [catalog, filters])
+    const shownCatalog = useMemo(() => catalog && catalog.filter(app => passesCatalogFilters(filters, { thirdParty: app.thirdParty, premium: isPremiumApp(app) })), [catalog, filters])
     const catalogAppOf = (slug: string | null | undefined) => (slug ? catalog?.find(app => app.slug === slug) : undefined)
     const addReason = listing && !listing.canAdd ? t('reasons.manageAny') : undefined
     const sectionLabel = section === 'discover' ? t('title') : section === 'installed' ? t('apps.installed') : tServices(`categories.${section}`)

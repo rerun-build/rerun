@@ -227,7 +227,7 @@
         "premium": "Premium",
         "through": "Đi qua {name}",
         "directHint": "Không qua bên thứ ba",
-        "premiumHint": "Ứng dụng trả phí như LinkedIn Pro",
+        "premiumHint": "Ứng dụng trả phí như LinkedIn Pro hoặc X",
         "hiddenByFilter": "{count, plural, other {# ứng dụng bị bộ lọc ẩn}}",
         "clearFilters": "Xóa bộ lọc"
     }

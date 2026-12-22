@@ -96,8 +96,16 @@
                 "post": "Post in channels, send DMs",
                 "read": "Read channels and threads",
                 "share": "Share files and react"
+            },
+            "x": {
+                "post": "Post, with images",
+                "reply": "Reply and delete posts",
+                "message": "Send direct messages",
+                "read": "Read mentions and profiles"
             }
-        }
+        },
+        "payAsYouGo": "<b>Pay as you go</b>, in credits",
+        "creditCaption": "Each post comes off your Rerun credits."
     },
     "enterprise": {
         "name": "Enterprise",
@@ -214,7 +222,7 @@
             },
             "addons": {
                 "question": "How do add-ons work?",
-                "answer": "They are not another plan. A larger machine and extra storage are billed every month with the plan. Rerun credits are paid once and never expire: buy more whenever you need them."
+                "answer": "They are not another plan. A larger machine and extra storage are billed every month with the plan. Rerun credits are paid once and never expire: buy more whenever you need them. X is paid as you go: each post or read comes off your Rerun credits."
             },
             "removeAddon": {
                 "question": "What happens when I remove an add-on?",

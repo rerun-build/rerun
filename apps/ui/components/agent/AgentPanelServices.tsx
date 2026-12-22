@@ -21,7 +21,7 @@ import { ServiceConfigForm } from '@/components/services/ServiceConfigForm'
 import { ConnectionTestBadge, type ConnectionTestState } from '@/components/services/ConnectionTestSteps'
 import { ServiceList } from '@/components/services/ServiceList'
 import { CatalogSearchBar, FilteredOutNotice, usePremiumFilterOffered } from '@/components/services/ThirdPartyFilter'
-import { NO_CATALOG_FILTERS, passesCatalogFilters } from '@/lib/services/catalog-filters'
+import { NO_CATALOG_FILTERS, isPremiumApp, passesCatalogFilters } from '@/lib/services/catalog-filters'
 import { Button } from '@/components/ui/button'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Icon } from '@/components/ui/icon'
@@ -477,7 +477,7 @@ export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
     const groups = groupTiles(tiles.filter(tile => tileMatches(query, tile, foundSlugs)))
     const shownVault = vaultAvailable.filter(item => vaultEntryMatches(query, item, foundSlugs))
     const catalog = (isSearchActive ? searchResults : browseServices).filter(s => !taken.has(s.slug))
-    const library = catalog.filter(s => passesCatalogFilters(filters, { thirdParty: s.thirdParty, premium: !!s.paidApp }))
+    const library = catalog.filter(s => passesCatalogFilters(filters, { thirdParty: s.thirdParty, premium: isPremiumApp(s) }))
     const filteredOut = library.length === 0 && catalog.length > 0 && !searchLoading && (isSearchActive || !browseHasMore)
     const nothing = isSearchActive && !searchLoading && !filteredOut && groups.length + shownVault.length + library.length === 0
     const showRequest = !filteredOut && (isSearchActive ? !searchLoading && library.length === 0 : !browseHasMore)

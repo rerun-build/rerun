@@ -199,4 +199,5 @@ export const xProvider: ManagedProvider = {
     },
     tools,
     pricing: xPricing,
+    serviceSlug: 'x',
 }

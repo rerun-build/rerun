@@ -260,5 +260,12 @@
     },
     "usagePrice": {
         "post": "{count, plural, other {# 點數}} / 則貼文"
+    },
+    "creditBilling": {
+        "title": "帳務",
+        "paidWith": "使用你的 {brand} 點數付費",
+        "usedUp": "點數已用完",
+        "buy": "購買點數",
+        "billing": "帳務"
     }
 }

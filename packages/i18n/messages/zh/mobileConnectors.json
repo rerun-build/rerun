@@ -92,7 +92,7 @@
         "failedSignIn": "未能完成 {name} 的登录。请重试，并接受 {name} 请求的权限。",
         "webOnly": "此应用需在网页上选择账号。请从 {host} 添加。",
         "finePrintPlain": "{brand} 将与 {name} 交换信息以连接您的账号。",
-        "priceTitle": "按量付费"
+        "priceTitle": "使用你的 {brand} 积分付费"
     },
     "access": {
         "title": "谁可以使用？",
