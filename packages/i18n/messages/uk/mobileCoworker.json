@@ -29,7 +29,8 @@
         "openConversation": "Відкрити розмову",
         "appearance": "Змінити вигляд",
         "copyEmail": "Скопіювати адресу {address}",
-        "emailCopied": "Адресу скопійовано"
+        "emailCopied": "Адресу скопійовано",
+        "emailKept": "Лишається після перейменування"
     },
     "apps": {
         "title": "Застосунки",
@@ -80,7 +81,14 @@
         "create": "Створити",
         "createNamed": "Створити {name}",
         "creating": "Створення…",
-        "failed": "Не вдалося створити колегу"
+        "failed": "Не вдалося створити колегу",
+        "emailLabel": "Ел. пошта",
+        "addressChecking": "Перевірка",
+        "addressAvailable": "Вільна",
+        "addressTaken": "Зайнята",
+        "addressFailed": "Не перевірено. Повторна спроба",
+        "addressForGood": "Пізніше змінити не можна",
+        "addressPick": "Використати {address}"
     },
     "look": {
         "title": "Вигляд",

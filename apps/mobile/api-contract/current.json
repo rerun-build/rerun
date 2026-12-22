@@ -1697,6 +1697,10 @@
                                         "maxLength": 2000,
                                         "type": "string"
                                     },
+                                    "emailLocalPart": {
+                                        "maxLength": 63,
+                                        "type": "string"
+                                    },
                                     "intro": {
                                         "type": "boolean"
                                     },
@@ -20886,6 +20890,74 @@
                     }
                 },
                 "x-mobile-api": "stopConversation"
+            }
+        },
+        "/api/v1/coworker-email/availability": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "localPart",
+                        "required": false,
+                        "schema": {
+                            "maxLength": 63,
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "spaceId",
+                        "required": false,
+                        "schema": {
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "available": {
+                                            "type": "boolean"
+                                        },
+                                        "domain": {
+                                            "nullable": true,
+                                            "type": "string"
+                                        },
+                                        "suggestions": {
+                                            "items": {
+                                                "type": "string"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "domain",
+                                        "available",
+                                        "suggestions"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "checkCoworkerAddress"
             }
         },
         "/api/v1/feedback/{id}": {

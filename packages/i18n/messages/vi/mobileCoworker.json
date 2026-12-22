@@ -29,7 +29,8 @@
         "openConversation": "Mở cuộc trò chuyện",
         "appearance": "Đổi diện mạo",
         "copyEmail": "Sao chép địa chỉ {address}",
-        "emailCopied": "Đã sao chép địa chỉ"
+        "emailCopied": "Đã sao chép địa chỉ",
+        "emailKept": "Giữ nguyên sau khi đổi tên"
     },
     "apps": {
         "title": "Ứng dụng",
@@ -80,7 +81,14 @@
         "create": "Tạo",
         "createNamed": "Tạo {name}",
         "creating": "Đang tạo…",
-        "failed": "Không thể tạo coworker"
+        "failed": "Không thể tạo coworker",
+        "emailLabel": "Email",
+        "addressChecking": "Đang kiểm tra",
+        "addressAvailable": "Khả dụng",
+        "addressTaken": "Đã dùng",
+        "addressFailed": "Chưa kiểm tra được. Đang thử lại",
+        "addressForGood": "Không thể đổi sau này",
+        "addressPick": "Dùng {address}"
     },
     "look": {
         "title": "Diện mạo",

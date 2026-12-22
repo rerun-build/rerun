@@ -29,7 +29,8 @@
         "openConversation": "会話を開く",
         "appearance": "外観を変更",
         "copyEmail": "アドレス{address}をコピー",
-        "emailCopied": "アドレスをコピーしました"
+        "emailCopied": "アドレスをコピーしました",
+        "emailKept": "名前変更後も維持"
     },
     "apps": {
         "title": "アプリ",
@@ -80,7 +81,14 @@
         "create": "作成",
         "createNamed": "{name}を作成",
         "creating": "作成中…",
-        "failed": "コワーカーを作成できませんでした"
+        "failed": "コワーカーを作成できませんでした",
+        "emailLabel": "メール",
+        "addressChecking": "確認中",
+        "addressAvailable": "利用可能",
+        "addressTaken": "使用済み",
+        "addressFailed": "確認できませんでした。再試行中",
+        "addressForGood": "後から変更できません",
+        "addressPick": "{address}を使う"
     },
     "look": {
         "title": "外観",

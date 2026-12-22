@@ -29,7 +29,8 @@
         "openConversation": "Sohbeti aç",
         "appearance": "Görünümü değiştir",
         "copyEmail": "{address} adresini kopyala",
-        "emailCopied": "Adres kopyalandı"
+        "emailCopied": "Adres kopyalandı",
+        "emailKept": "Yeniden adlandırınca korunur"
     },
     "apps": {
         "title": "Uygulamalar",
@@ -80,7 +81,14 @@
         "create": "Oluştur",
         "createNamed": "{name} oluştur",
         "creating": "Oluşturuluyor…",
-        "failed": "Coworker oluşturulamadı"
+        "failed": "Coworker oluşturulamadı",
+        "emailLabel": "E-posta",
+        "addressChecking": "Denetleniyor",
+        "addressAvailable": "Uygun",
+        "addressTaken": "Alınmış",
+        "addressFailed": "Kontrol edilemedi. Yeniden deneniyor",
+        "addressForGood": "Sonradan değiştirilemez",
+        "addressPick": "{address} kullan"
     },
     "look": {
         "title": "Görünüm",

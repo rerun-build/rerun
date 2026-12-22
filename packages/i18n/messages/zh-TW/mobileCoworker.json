@@ -29,7 +29,8 @@
         "openConversation": "開啟對話",
         "appearance": "變更外觀",
         "copyEmail": "複製地址 {address}",
-        "emailCopied": "已複製地址"
+        "emailCopied": "已複製地址",
+        "emailKept": "重新命名後維持不變"
     },
     "apps": {
         "title": "App",
@@ -80,7 +81,14 @@
         "create": "建立",
         "createNamed": "建立 {name}",
         "creating": "正在建立…",
-        "failed": "無法建立同事"
+        "failed": "無法建立同事",
+        "emailLabel": "電子郵件",
+        "addressChecking": "檢查中",
+        "addressAvailable": "可用",
+        "addressTaken": "已被使用",
+        "addressFailed": "未能檢查，正在重試",
+        "addressForGood": "之後無法變更",
+        "addressPick": "使用 {address}"
     },
     "look": {
         "title": "外觀",

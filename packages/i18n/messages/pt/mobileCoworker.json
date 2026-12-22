@@ -29,7 +29,8 @@
         "openConversation": "Abrir conversa",
         "appearance": "Alterar aparência",
         "copyEmail": "Copiar o endereço {address}",
-        "emailCopied": "Endereço copiado"
+        "emailCopied": "Endereço copiado",
+        "emailKept": "Mantido após renomear"
     },
     "apps": {
         "title": "Apps",
@@ -80,7 +81,14 @@
         "create": "Criar",
         "createNamed": "Criar {name}",
         "creating": "Criando…",
-        "failed": "Não foi possível criar o coworker"
+        "failed": "Não foi possível criar o coworker",
+        "emailLabel": "E-mail",
+        "addressChecking": "Verificando",
+        "addressAvailable": "Disponível",
+        "addressTaken": "Em uso",
+        "addressFailed": "Não verificado. Tentando novamente",
+        "addressForGood": "Não poderá ser alterado depois",
+        "addressPick": "Usar {address}"
     },
     "look": {
         "title": "Aparência",

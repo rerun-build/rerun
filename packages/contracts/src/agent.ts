@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { siteOfInput } from './browser-sites.js'
 import { coworkerLookSchema } from './coworker-look.js'
+import { COWORKER_LOCAL_PART_MAX } from './coworker-address.js'
 import { OPENCODE_DEFAULT_MODEL } from './opencode.js'
 import { AGY_DEFAULT_MODEL } from './antigravity.js'
 import { KIMI_DEFAULT_MODEL } from './kimi.js'
@@ -292,6 +293,9 @@ export const createCoworkerSchema = z.object({
     // Without a description, the coworker speaks first in its chat to ask what it should do. Sent
     // only by the builds that hide the message opening that chat; an older build gets no chat.
     intro: z.boolean().optional(),
+    // The address picked before Create, the part before the `@`. Left out (an older build), the hub
+    // draws one the first time it is read.
+    emailLocalPart: z.string().trim().max(COWORKER_LOCAL_PART_MAX).optional(),
 })
 export type CreateCoworkerInput = z.infer<typeof createCoworkerSchema>
 

@@ -1,15 +1,16 @@
-import { bestEffort, type Box, type CoworkerLook } from '@rerun/contracts'
+import { bestEffort, localPartFromName, settledLocalPart, type Box, type CheckCoworkerAddress, type CoworkerLook } from '@rerun/contracts'
 import { router, useLocalSearchParams } from 'expo-router'
-import { useEffect, useState } from 'react'
-import { Alert, Keyboard, Pressable, ScrollView, View } from 'react-native'
+import { type RefObject, useCallback, useEffect, useRef, useState } from 'react'
+import { Alert, Keyboard, type KeyboardEvent, Platform, Pressable, ScrollView, type ScrollViewInstance, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
-import { createCoworker, fetchBoard, fetchBoxes } from '@/api/board'
+import { checkCoworkerAddress, createCoworker, fetchBoard, fetchBoxes } from '@/api/board'
 import { listStickerIcons, shrinkStickerPicture } from '@/api/sticker-icons'
 import { boxForNewCoworker, manageableBoxes, newCoworkerBlocker } from '@/auth/access'
 import { useAuth, useWorkspacePermissions } from '@/auth/AuthProvider'
 import { AgentBuddy } from '@/components/buddy/AgentBuddy'
+import { CoworkerAddressField, useAddressAvailability } from '@/components/coworker/CoworkerAddressField'
 import { CoworkerLookFields, hashedLook, previewOf } from '@/components/coworker/CoworkerLookEditor'
 import { SheetChrome } from '@/components/layout/SheetChrome'
 import { AppText } from '@/components/ui/AppText'
@@ -26,14 +27,28 @@ import { radius, spacing } from '@/theme/tokens'
 
 const NAME_MAX = 60
 
-// Up while the name is typed: the buddy shrinks so Create stays above the keyboard.
-function useKeyboardUp() {
+// Up while the name is typed: the buddy shrinks so Create stays above the keyboard. An Android form
+// sheet is not resized by the keyboard and `automaticallyAdjustKeyboardInsets` is iOS only: there the
+// part of the sheet the keyboard covers is room left under the form, so it scrolls above it. The sheet
+// starts under the status bar and runs past the screen's bottom: the keyboard's height alone falls short.
+function useKeyboardUp(sheet: RefObject<ScrollViewInstance | null>) {
     const [up, setUp] = useState(false)
+    const [androidRoom, setAndroidRoom] = useState(0)
     useEffect(() => {
-        const subscriptions = [Keyboard.addListener('keyboardWillShow', () => setUp(true)), Keyboard.addListener('keyboardDidShow', () => setUp(true)), Keyboard.addListener('keyboardWillHide', () => setUp(false)), Keyboard.addListener('keyboardDidHide', () => setUp(false))]
+        const shown = (event: KeyboardEvent) => {
+            setUp(true)
+            if (Platform.OS !== 'android') return
+            const keyboardTop = event.endCoordinates.screenY
+            sheet.current?.measureInWindow((_x, y, _width, height) => setAndroidRoom(Math.max(0, y + height - keyboardTop)))
+        }
+        const hidden = () => {
+            setUp(false)
+            setAndroidRoom(0)
+        }
+        const subscriptions = [Keyboard.addListener('keyboardWillShow', shown), Keyboard.addListener('keyboardDidShow', shown), Keyboard.addListener('keyboardWillHide', hidden), Keyboard.addListener('keyboardDidHide', hidden)]
         return () => subscriptions.forEach(subscription => subscription.remove())
-    }, [])
-    return up
+    }, [sheet])
+    return { up, androidRoom }
 }
 
 // Every Box the caller manages, one pill each, the one picked filled: one tap, no menu.
@@ -85,7 +100,13 @@ export default function NewCoworker() {
     const [drawnIcons, setDrawnIcons] = useState<ReadonlyMap<string, string>>(new Map())
     const [creating, setCreating] = useState(false)
     const [failed, setFailed] = useState(false)
-    const typing = useKeyboardUp()
+    // Undefined while it is read, Create waiting for it. Null when the install sends no mail, or when it
+    // could not be read: no address is asked and the hub draws one.
+    const [domain, setDomain] = useState<string | null | undefined>(undefined)
+    // The address follows the name until it is typed in.
+    const [typedLocalPart, setTypedLocalPart] = useState<string | null>(null)
+    const scroll = useRef<ScrollViewInstance>(null)
+    const { up: typing, androidRoom } = useKeyboardUp(scroll)
     const permissions = useWorkspacePermissions()
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id
@@ -99,6 +120,9 @@ export default function NewCoworker() {
                 setBoxId(current => boxForNewCoworker(manageable, current))
             })
             .catch(() => setFailed(true))
+        checkCoworkerAddress({ accessToken, workspaceId })
+            .then(answer => setDomain(answer.domain))
+            .catch(() => setDomain(null))
     }, [accessToken, workspaceId])
 
     const blocked = newCoworkerBlocker({ failed, manageable: boxes, permissions })
@@ -106,14 +130,24 @@ export default function NewCoworker() {
     const worn = look ?? hashedLook(previewId)
     const caller = accessToken && workspaceId ? { accessToken, workspaceId } : null
     const unreachable = () => Promise.reject(new Error(tCommon('errors.tryAgainShortly')))
-    const ready = trimmed.length > 0 && boxId !== null
+    const localPart = settledLocalPart(typedLocalPart ?? (trimmed ? localPartFromName(trimmed) : ''))
+    const check = useCallback<CheckCoworkerAddress>(asked => (accessToken && workspaceId ? checkCoworkerAddress({ accessToken, workspaceId }, asked, boxId) : Promise.reject(new Error('signed out'))), [accessToken, workspaceId, boxId])
+    const availability = useAddressAvailability(domain ? localPart : '', check)
+    const addressReady = domain !== undefined && (!domain || (localPart.length > 0 && availability.status === 'available'))
+    const ready = trimmed.length > 0 && boxId !== null && addressReady
+    const showsAddress = Boolean(domain) && trimmed.length > 0
+
+    // The address field and its suggestions grow under the name: Create stays above the keyboard.
+    useEffect(() => {
+        if (typing && showsAddress) scroll.current?.scrollToEnd({ animated: true })
+    }, [typing, showsAddress, availability.status, androidRoom])
 
     const create = async () => {
-        if (!caller || !boxId || !trimmed || creating) return
+        if (!caller || !boxId || !ready || creating) return
         Keyboard.dismiss()
         setCreating(true)
         try {
-            const created = await createCoworker(caller, { name: trimmed, look: worn, spaceId: boxId, intro: true })
+            const created = await createCoworker(caller, { name: trimmed, look: worn, spaceId: boxId, intro: true, ...(domain ? { emailLocalPart: localPart } : {}) })
             Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
             // The looks of the app are read from the board: read again, the chat shows the one picked.
             bestEffort(loadHub(boardKey(caller.workspaceId), () => fetchBoard(caller), undefined, { again: true }), 'mobile.newCoworker.reloadBoard')
@@ -127,7 +161,7 @@ export default function NewCoworker() {
     // A form sheet lays out its scroll view itself: wrapped in a view, it is laid out at no height.
     return (
         <>
-            <ScrollView style={{ backgroundColor: theme.background }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets contentContainerStyle={{ padding: spacing.lg, paddingTop: spacing.xl, paddingBottom: insets.bottom + spacing.xl, gap: spacing.lg }}>
+            <ScrollView ref={scroll} style={{ backgroundColor: theme.background }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets contentContainerStyle={{ padding: spacing.lg, paddingTop: spacing.xl, paddingBottom: insets.bottom + spacing.xl + androidRoom, gap: spacing.lg }}>
                 <SheetHeader title={t('title')} onClose={() => router.back()} />
 
                 {blocked ? (
@@ -154,6 +188,7 @@ export default function NewCoworker() {
                             />
                         </View>
                         <TextField id="coworker-name" label={t('nameLabel')} value={name} onChangeText={setName} placeholder={t('namePlaceholder')} maxLength={NAME_MAX} disabled={creating} onSubmit={() => void create()} />
+                        {showsAddress && domain && <CoworkerAddressField value={typedLocalPart ?? localPart} onChange={setTypedLocalPart} domain={domain} availability={availability} disabled={creating} onSubmit={() => void create()} />}
                         {boxes && boxes.length > 1 && <BoxPills boxes={boxes} value={boxId} onChange={setBoxId} disabled={creating} />}
                         <PillButton label={creating ? t('creating') : trimmed ? t('createNamed', { name: trimmed }) : t('create')} onPress={() => void create()} loading={creating} disabled={!ready} />
                     </>

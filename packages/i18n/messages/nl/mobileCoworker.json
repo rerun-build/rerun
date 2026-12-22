@@ -29,7 +29,8 @@
         "openConversation": "Gesprek openen",
         "appearance": "Uiterlijk wijzigen",
         "copyEmail": "Adres {address} kopiëren",
-        "emailCopied": "Adres gekopieerd"
+        "emailCopied": "Adres gekopieerd",
+        "emailKept": "Blijft na hernoemen"
     },
     "apps": {
         "title": "Apps",
@@ -80,7 +81,14 @@
         "create": "Maken",
         "createNamed": "{name} maken",
         "creating": "Maken…",
-        "failed": "Kon de coworker niet aanmaken"
+        "failed": "Kon de coworker niet aanmaken",
+        "emailLabel": "E-mail",
+        "addressChecking": "Controleren",
+        "addressAvailable": "Beschikbaar",
+        "addressTaken": "Bezet",
+        "addressFailed": "Niet gecontroleerd. Opnieuw proberen",
+        "addressForGood": "Later niet te wijzigen",
+        "addressPick": "{address} gebruiken"
     },
     "look": {
         "title": "Uiterlijk",

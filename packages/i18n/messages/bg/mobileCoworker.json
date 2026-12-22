@@ -29,7 +29,8 @@
         "openConversation": "Отваряне на разговор",
         "appearance": "Смяна на облика",
         "copyEmail": "Копиране на адреса {address}",
-        "emailCopied": "Адресът е копиран"
+        "emailCopied": "Адресът е копиран",
+        "emailKept": "Остава след преименуване"
     },
     "apps": {
         "title": "Приложения",
@@ -80,7 +81,14 @@
         "create": "Създаване",
         "createNamed": "Създаване на {name}",
         "creating": "Създаване…",
-        "failed": "Колегата не можа да се създаде"
+        "failed": "Колегата не можа да се създаде",
+        "emailLabel": "Имейл",
+        "addressChecking": "Проверка",
+        "addressAvailable": "Свободен",
+        "addressTaken": "Зает",
+        "addressFailed": "Не е проверен. Нов опит",
+        "addressForGood": "Не може да се промени по-късно",
+        "addressPick": "Използвайте {address}"
     },
     "look": {
         "title": "Облик",

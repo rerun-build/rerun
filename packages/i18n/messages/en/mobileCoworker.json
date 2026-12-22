@@ -29,7 +29,8 @@
         "openConversation": "Open conversation",
         "appearance": "Change appearance",
         "copyEmail": "Copy the address {address}",
-        "emailCopied": "Address copied"
+        "emailCopied": "Address copied",
+        "emailKept": "Kept after a rename"
     },
     "apps": {
         "title": "Apps",
@@ -80,7 +81,14 @@
         "create": "Create",
         "createNamed": "Create {name}",
         "creating": "Creating…",
-        "failed": "Could not create the coworker"
+        "failed": "Could not create the coworker",
+        "emailLabel": "Email",
+        "addressChecking": "Checking",
+        "addressAvailable": "Available",
+        "addressTaken": "Taken",
+        "addressFailed": "Not checked. Trying again",
+        "addressForGood": "Can't be changed later",
+        "addressPick": "Use {address}"
     },
     "_context": {
         "catalog.webOnly": "{host} is the web address of the Rerun server the app is connected to (rerun.build, or a self-hosted one).",

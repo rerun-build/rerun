@@ -29,7 +29,8 @@
         "openConversation": "대화 열기",
         "appearance": "외형 변경",
         "copyEmail": "{address} 주소 복사",
-        "emailCopied": "주소를 복사했어요"
+        "emailCopied": "주소를 복사했어요",
+        "emailKept": "이름을 바꿔도 유지돼요"
     },
     "apps": {
         "title": "앱",
@@ -80,7 +81,14 @@
         "create": "만들기",
         "createNamed": "{name} 만들기",
         "creating": "만드는 중…",
-        "failed": "동료를 만들지 못했어요"
+        "failed": "동료를 만들지 못했어요",
+        "emailLabel": "이메일",
+        "addressChecking": "확인 중",
+        "addressAvailable": "사용 가능",
+        "addressTaken": "사용 중",
+        "addressFailed": "확인하지 못했어요. 다시 시도하는 중",
+        "addressForGood": "나중에 변경할 수 없어요",
+        "addressPick": "{address} 사용"
     },
     "look": {
         "title": "외형",

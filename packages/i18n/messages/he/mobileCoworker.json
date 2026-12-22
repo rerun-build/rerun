@@ -29,7 +29,8 @@
         "openConversation": "לפתוח שיחה",
         "appearance": "שינוי מראה",
         "copyEmail": "העתקת הכתובת {address}",
-        "emailCopied": "הכתובת הועתקה"
+        "emailCopied": "הכתובת הועתקה",
+        "emailKept": "נשמרת אחרי שינוי שם"
     },
     "apps": {
         "title": "אפליקציות",
@@ -80,7 +81,14 @@
         "create": "ליצור",
         "createNamed": "ליצור את {name}",
         "creating": "יוצר…",
-        "failed": "לא ניתן ליצור את העמית"
+        "failed": "לא ניתן ליצור את העמית",
+        "emailLabel": "אימייל",
+        "addressChecking": "בודק",
+        "addressAvailable": "זמינה",
+        "addressTaken": "תפוסה",
+        "addressFailed": "לא נבדק. מנסה שוב",
+        "addressForGood": "לא ניתן לשנות אחר כך",
+        "addressPick": "להשתמש ב-{address}"
     },
     "look": {
         "title": "מראה",

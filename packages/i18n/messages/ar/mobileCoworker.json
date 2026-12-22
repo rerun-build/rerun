@@ -29,7 +29,8 @@
         "openConversation": "فتح المحادثة",
         "appearance": "تغيير المظهر",
         "copyEmail": "نسخ العنوان {address}",
-        "emailCopied": "تم نسخ العنوان"
+        "emailCopied": "تم نسخ العنوان",
+        "emailKept": "محفوظ بعد إعادة التسمية"
     },
     "apps": {
         "title": "التطبيقات",
@@ -80,7 +81,14 @@
         "create": "إنشاء",
         "createNamed": "إنشاء {name}",
         "creating": "جارٍ الإنشاء…",
-        "failed": "تعذّر إنشاء الزميل"
+        "failed": "تعذّر إنشاء الزميل",
+        "emailLabel": "البريد الإلكتروني",
+        "addressChecking": "جارٍ التحقق",
+        "addressAvailable": "متاح",
+        "addressTaken": "مستخدم",
+        "addressFailed": "لم يتم التحقق. جارٍ إعادة المحاولة",
+        "addressForGood": "لا يمكن تغييره لاحقًا",
+        "addressPick": "استخدم {address}"
     },
     "look": {
         "title": "المظهر",

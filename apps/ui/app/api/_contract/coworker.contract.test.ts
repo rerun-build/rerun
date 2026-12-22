@@ -1,6 +1,6 @@
 // Must stay the first import: it registers the mocks the modules imported below are bound to.
 import { CREATED, CURRENT_IOS, GENERAL, LEDGER, OLD_IOS, SCOUT, SPACE, STRANGER, THREAD, engine, notifications, resetCoworkerContract, restoreCoworkerContract, state, workspace, type Rows } from './coworker-contract.harness'
-import { agentViewSchema, mobileApi, type CoworkerEmailView } from '@rerun/contracts'
+import { agentViewSchema, mobileApi, type CoworkerAddressAvailability, type CoworkerEmailView } from '@rerun/contracts'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 
@@ -30,6 +30,29 @@ describe('a coworker in the mobile app', () => {
             const res = await callRoute(POST, mobileApi.createAgent, { body: { name: 'Relance Devis', description: 'Follow up on the quotes nobody answered', spaceId: SPACE } })
             expect(await expectContract(mobileApi.createAgent, res)).toEqual({ agentId: CREATED.agents, active: false, sessionId: null, runId: null })
             expect(engine.chat).not.toHaveBeenCalled()
+        })
+
+        it('gives it the address picked before Create, and says whether one is free while it is typed', async () => {
+            vi.stubEnv('COWORKER_EMAIL_DOMAIN', 'rerun.email')
+            try {
+                Object.assign(state.rows.agents.find(row => (row as { id: string }).id === SCOUT)!, { email_local_part: 'scout' })
+                const { GET } = await import('@/app/api/v1/coworker-email/availability/route')
+                expect(await expectContract(mobileApi.checkCoworkerAddress, await callRoute(GET, mobileApi.checkCoworkerAddress, { query: {} }))).toEqual({ domain: 'rerun.email', available: false, suggestions: [] })
+                expect(await expectContract(mobileApi.checkCoworkerAddress, await callRoute(GET, mobileApi.checkCoworkerAddress, { query: { localPart: 'relance' } }))).toEqual({ domain: 'rerun.email', available: true, suggestions: [] })
+                const taken = (await expectContract(mobileApi.checkCoworkerAddress, await callRoute(GET, mobileApi.checkCoworkerAddress, { query: { localPart: 'scout', spaceId: SPACE } }))) as CoworkerAddressAvailability
+                expect(taken.available).toBe(false)
+                expect(taken.suggestions[0]).toBe('scout-2')
+
+                const { POST } = await import('@/app/api/v1/agents/route')
+                await expectContract(mobileApi.createAgent, await callRoute(POST, mobileApi.createAgent, { body: { name: 'Relance', spaceId: SPACE, emailLocalPart: 'relance' } }))
+                expect(state.db?.writes('agents').find(write => write.method === 'insert')?.payload).toMatchObject({ email_local_part: 'relance' })
+                const refused = await callRoute(POST, mobileApi.createAgent, { body: { name: 'Scout 2', spaceId: SPACE, emailLocalPart: 'scout' } })
+                expect(refused.status).toBe(422)
+                vi.stubEnv('COWORKER_EMAIL_DOMAIN', '')
+                expect(await expectContract(mobileApi.checkCoworkerAddress, await callRoute(GET, mobileApi.checkCoworkerAddress, { query: { localPart: 'relance' } }))).toEqual({ domain: null, available: false, suggestions: [] })
+            } finally {
+                vi.unstubAllEnvs()
+            }
         })
     })
 

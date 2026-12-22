@@ -29,7 +29,8 @@
         "openConversation": "Deschideți conversația",
         "appearance": "Schimbați aspectul",
         "copyEmail": "Copiază adresa {address}",
-        "emailCopied": "Adresă copiată"
+        "emailCopied": "Adresă copiată",
+        "emailKept": "Se păstrează după redenumire"
     },
     "apps": {
         "title": "Aplicații",
@@ -80,7 +81,14 @@
         "create": "Creați",
         "createNamed": "Creați {name}",
         "creating": "Se creează…",
-        "failed": "Coworkerul nu a putut fi creat"
+        "failed": "Coworkerul nu a putut fi creat",
+        "emailLabel": "E-mail",
+        "addressChecking": "Se verifică",
+        "addressAvailable": "Disponibilă",
+        "addressTaken": "Ocupată",
+        "addressFailed": "Neverificată. Se încearcă din nou",
+        "addressForGood": "Nu mai poate fi schimbată",
+        "addressPick": "Folosiți {address}"
     },
     "look": {
         "title": "Aspect",

@@ -29,7 +29,8 @@
         "openConversation": "打开对话",
         "appearance": "更改外观",
         "copyEmail": "复制地址 {address}",
-        "emailCopied": "地址已复制"
+        "emailCopied": "地址已复制",
+        "emailKept": "重命名后保持不变"
     },
     "apps": {
         "title": "应用",
@@ -80,7 +81,14 @@
         "create": "创建",
         "createNamed": "创建 {name}",
         "creating": "正在创建…",
-        "failed": "无法创建同事"
+        "failed": "无法创建同事",
+        "emailLabel": "邮箱",
+        "addressChecking": "检查中",
+        "addressAvailable": "可用",
+        "addressTaken": "已被占用",
+        "addressFailed": "未能检查，正在重试",
+        "addressForGood": "之后无法更改",
+        "addressPick": "使用 {address}"
     },
     "look": {
         "title": "外观",

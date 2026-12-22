@@ -29,7 +29,8 @@
         "openConversation": "Открыть разговор",
         "appearance": "Изменить внешний вид",
         "copyEmail": "Скопировать адрес {address}",
-        "emailCopied": "Адрес скопирован"
+        "emailCopied": "Адрес скопирован",
+        "emailKept": "Остаётся после смены имени"
     },
     "apps": {
         "title": "Приложения",
@@ -80,7 +81,14 @@
         "create": "Создать",
         "createNamed": "Создать: {name}",
         "creating": "Создаём…",
-        "failed": "Не удалось создать коллегу"
+        "failed": "Не удалось создать коллегу",
+        "emailLabel": "Эл. почта",
+        "addressChecking": "Проверка",
+        "addressAvailable": "Свободен",
+        "addressTaken": "Занят",
+        "addressFailed": "Не проверено. Повторная попытка",
+        "addressForGood": "Позже изменить нельзя",
+        "addressPick": "Использовать {address}"
     },
     "look": {
         "title": "Внешний вид",

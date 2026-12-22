@@ -19,7 +19,7 @@ export const GET = apiRoute(mobileApi.listAgents, { auth: 'member' }, async ({ r
 // on it, which createAgent checks.
 export const POST = apiRoute(mobileApi.createAgent, { auth: 'member' }, async ({ req, ctx, body }): Promise<CreatedCoworker> => {
     await assertSpaceOwnedBy(ctx.workspace.id, body.spaceId)
-    const { agentId, active } = await createAgentWithSetup({ name: body.name, description: body.description, look: body.look, workspaceId: ctx.workspace.id, spaceId: body.spaceId, actor: actorFromContext(ctx) })
+    const { agentId, active } = await createAgentWithSetup({ name: body.name, description: body.description, look: body.look, workspaceId: ctx.workspace.id, spaceId: body.spaceId, actor: actorFromContext(ctx), emailLocalPart: body.emailLocalPart })
     const intro = !body.description && body.intro ? { name: body.name, language: accountLanguage(ctx.userLocale) ?? preferredLanguage(req.headers.get('accept-language')) ?? undefined } : undefined
     if (!active || (!body.description && !intro)) return { agentId, active, sessionId: null, runId: null }
     const kickoff = await startKickoff(agentId, body.description ? { description: body.description } : { intro }, await messageAuthorOf(ctx))
