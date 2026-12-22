@@ -201,6 +201,8 @@ The sign-in needs `MOBILE_OAUTH_TICKET_SECRET` set: see [Secrets](/self-host/con
 
 Click **Microsoft 365 Copilot**, then **Get code**. Rerun shows a short code and opens `login.microsoft.com/device` in your browser: enter the code and sign in with your work account, two-step verification included. The machine polls for the approval, reads which models your licence serves, and adds the connection; name it (**Microsoft 365 Copilot** by default). The app works the same way, with the code opened in the phone's browser. There is no key to paste: the licence only arrives through this sign-in, and its tokens stay on the machine.
 
+Copilot only works with a work or school account. A personal Microsoft account, Microsoft 365 Personal or Family included, cannot connect: Microsoft refuses it on its own sign-in page.
+
 <Warning>
   Microsoft offers no API for a third party to run a Copilot licence with tools. Rerun signs in as Microsoft 365's own web app and talks to its chat, as the web app does. Microsoft may change that chat, or suspend such use under its terms.
 </Warning>

@@ -11,6 +11,10 @@ export const MICROSOFT_AUTHORITY = 'https://login.microsoftonline.com/common'
 // two-step included. Office is of the same family as the chat client (FOCI, `foci=1`), so the refresh
 // token it hands out redeems for the chat scopes against the chat client. Verified 18/12/2026 (RER-1284).
 export const MICROSOFT_DEVICE_CLIENT_ID = 'd3590ed6-52b3-4102-aeff-aad2292ab01c'
+// Copilot only serves work and school accounts (`AADSTS9002332` for a personal one). On `common`, Microsoft
+// sends a personal account into a sign-in of login.live.com that breaks on a page of Word; on
+// `organizations` that account comes back to Entra, which only lets work and school accounts in (RER-1588).
+export const MICROSOFT_DEVICE_AUTHORITY = 'https://login.microsoftonline.com/organizations'
 export const MICROSOFT_DEVICE_SCOPES = 'openid profile offline_access'
 export const MICROSOFT_COPILOT_SCOPES = 'https://substrate.office.com/sydney/M365Chat.Read https://substrate.office.com/sydney/sydney.readwrite openid profile offline_access'
 // The same refresh token opens Power Platform, where the Copilot Studio agent that carries Rerun's tool

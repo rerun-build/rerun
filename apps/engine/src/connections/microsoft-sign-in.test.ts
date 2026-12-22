@@ -19,6 +19,7 @@ vi.mock('./microsoft-agent.js', () => ({ provisionCopilotAgent: vi.fn(async () =
 vi.mock('./cli-models.js', () => ({ recordCliModels: vi.fn() }))
 
 const { startMicrosoftSignIn, microsoftSignInStatus, cancelMicrosoftSignIn, MicrosoftSignInError } = await import('./microsoft-sign-in.js')
+const { logger } = await import('../lib/logger.js')
 
 const jwt = (claims: Record<string, unknown>) => `e30.${Buffer.from(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 3600, upn: 'alex@contoso.example', ...claims })).toString('base64url')}.sig`
 
@@ -79,6 +80,15 @@ describe('a Microsoft 365 Copilot device code sign-in on the box', () => {
         expect(status.connectionId).toBe(store.createConnection.mock.calls[0]![1])
     })
 
+    it('asks for the code and polls on organizations, and redeems the grant on common', async () => {
+        const start = await startMicrosoftSignIn({})
+        await settleUntilDone(start.signInId)
+        const posted = fetchMock.mock.calls.map(([input, init]) => ({ url: String(input), grant: new URLSearchParams(String(init?.body)).get('grant_type') }))
+        expect(posted.find(call => call.url.endsWith('/devicecode'))?.url).toBe('https://login.microsoftonline.com/organizations/oauth2/v2.0/devicecode')
+        expect(posted.find(call => call.grant === 'urn:ietf:params:oauth:grant-type:device_code')?.url).toBe('https://login.microsoftonline.com/organizations/oauth2/v2.0/token')
+        expect(posted.find(call => call.grant === 'refresh_token')?.url).toBe('https://login.microsoftonline.com/common/oauth2/v2.0/token')
+    })
+
     it('signs an existing connection in again rather than making a second one', async () => {
         const start = await startMicrosoftSignIn({ connectionId: 'cnx-old' })
         await settleUntilDone(start.signInId)
@@ -99,6 +109,16 @@ describe('a Microsoft 365 Copilot device code sign-in on the box', () => {
         const start = await startMicrosoftSignIn({})
         await settleUntilDone(start.signInId)
         expect(microsoftSignInStatus(start.signInId)).toMatchObject({ state: 'failed', error: 'code_blocked' })
+    })
+
+    it('writes an unapproved code that expires in the log, once', async () => {
+        const warn = vi.spyOn(logger, 'warn')
+        tokenAnswer = { status: 400, body: { error: 'authorization_pending' } }
+        await startMicrosoftSignIn({})
+        await vi.advanceTimersByTimeAsync(16 * 60_000)
+        expect(warn.mock.calls.filter(([, message]) => message === 'microsoft sign-in expired unapproved')).toHaveLength(1)
+        expect(store.createConnection).not.toHaveBeenCalled()
+        warn.mockRestore()
     })
 
     it('turns away a connection that is not Microsoft', async () => {

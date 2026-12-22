@@ -1,4 +1,4 @@
-import { DEFAULT_CONNECTION_MODELS, MICROSOFT_AUTHORITY, MICROSOFT_DEVICE_CLIENT_ID, MICROSOFT_DEVICE_SCOPES, PROVIDER_LABELS, type MicrosoftSignInStatus } from '@rerun/contracts'
+import { DEFAULT_CONNECTION_MODELS, MICROSOFT_DEVICE_AUTHORITY, MICROSOFT_DEVICE_CLIENT_ID, MICROSOFT_DEVICE_SCOPES, PROVIDER_LABELS, type MicrosoftSignInStatus } from '@rerun/contracts'
 import { copilotEndpoint } from '../agents/microsoft/endpoints.js'
 import { newId } from '../lib/ids.js'
 import { logger } from '../lib/logger.js'
@@ -52,7 +52,7 @@ const BLOCKED_ERROR_CODES = new Set([53003, 530033, 50199])
 
 async function form(path: string, params: Record<string, string>): Promise<{ status: number; body: Record<string, unknown> } | null> {
     try {
-        const res = await fetch(copilotEndpoint(`${MICROSOFT_AUTHORITY}${path}`), {
+        const res = await fetch(copilotEndpoint(`${MICROSOFT_DEVICE_AUTHORITY}${path}`), {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
             body: new URLSearchParams({ client_id: MICROSOFT_DEVICE_CLIENT_ID, ...params }),
@@ -87,6 +87,7 @@ export async function startMicrosoftSignIn({ connectionId, name }: { connectionI
     }
     const start = await form('/oauth2/v2.0/devicecode', { scope: MICROSOFT_DEVICE_SCOPES })
     if (!start || start.status !== 200 || typeof start.body.device_code !== 'string') {
+        logger.warn({ status: start?.status ?? null, ...refusalOf(start?.body ?? {}) }, 'microsoft sign-in not started')
         if (start && isBlocked(start.body)) throw new MicrosoftSignInError('code_blocked', 'This Microsoft organization blocks the sign-in by code')
         throw new MicrosoftSignInError('code_refused', `Microsoft did not start the sign-in: ${String(start?.body.error_description ?? start?.body.error ?? start?.status ?? 'unreachable').split('\n')[0]}`)
     }
@@ -100,7 +101,10 @@ export async function startMicrosoftSignIn({ connectionId, name }: { connectionI
         target: { connectionId, name },
         status: { state: 'waiting', connectionId: null, error: null },
         stopped: false,
-        timer: setTimeout(() => forget(session), SIGN_IN_TTL_MS),
+        timer: setTimeout(() => {
+            if (session.status.state === 'waiting') expireUnapproved(session)
+            forget(session)
+        }, SIGN_IN_TTL_MS),
     }
     session.timer.unref()
     sessions.set(id, session)
@@ -110,6 +114,11 @@ export async function startMicrosoftSignIn({ connectionId, name }: { connectionI
 
 function isBlocked(body: Record<string, unknown>): boolean {
     return Array.isArray(body.error_codes) && body.error_codes.some(code => BLOCKED_ERROR_CODES.has(Number(code)))
+}
+
+// What Microsoft said when it refused, for the log: never a token nor the device code.
+function refusalOf(body: Record<string, unknown>): { error: unknown; errorCodes: unknown; description: string | null } {
+    return { error: body.error ?? null, errorCodes: body.error_codes ?? null, description: typeof body.error_description === 'string' ? body.error_description.split('\n')[0]!.trim() : null }
 }
 
 const sleep = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms).unref())
@@ -122,19 +131,29 @@ async function poll(session: Session): Promise<void> {
         if (session.stopped || Date.now() >= session.expiresAt) break
         const posted = await form('/oauth2/v2.0/token', { grant_type: 'urn:ietf:params:oauth:grant-type:device_code', device_code: session.deviceCode })
         if (!posted) continue
-        if (posted.status === 200 && typeof posted.body.refresh_token === 'string') return void (await approve(session, posted.body.refresh_token).catch(() => {}))
+        if (posted.status === 200 && typeof posted.body.refresh_token === 'string') {
+            return void (await approve(session, posted.body.refresh_token).catch(err => logger.warn({ signIn: session.id, err: err instanceof Error ? err.message : String(err) }, 'microsoft sign-in approval crashed')))
+        }
         const error = typeof posted.body.error === 'string' ? posted.body.error : ''
         if (error === 'authorization_pending') continue
         if (error === 'slow_down') {
             session.intervalMs += SLOW_DOWN_STEP_MS
             continue
         }
-        if (error === 'authorization_declined') return fail(session, 'declined')
-        if (error === 'expired_token') return fail(session, 'expired')
-        if (isBlocked(posted.body)) return fail(session, 'code_blocked')
-        return fail(session, 'code_refused')
+        const code: MicrosoftSignInErrorCode = error === 'authorization_declined' ? 'declined' : error === 'expired_token' ? 'expired' : isBlocked(posted.body) ? 'code_blocked' : 'code_refused'
+        logger.warn({ signIn: session.id, status: posted.status, code, ...refusalOf(posted.body) }, 'microsoft sign-in refused')
+        return fail(session, code)
     }
-    if (!session.stopped && session.status.state === 'waiting') fail(session, 'expired')
+    if (!session.stopped && session.status.state === 'waiting') {
+        expireUnapproved(session)
+        fail(session, 'expired')
+    }
+}
+
+// A code nobody approved in time: Microsoft never says so, the code just runs out (a personal account
+// turned away on Microsoft's page ends here too).
+function expireUnapproved(session: Session): void {
+    logger.warn({ signIn: session.id }, 'microsoft sign-in expired unapproved')
 }
 
 async function assertAccountFree(account: string, except: string | undefined): Promise<void> {
@@ -174,7 +193,9 @@ async function approve(session: Session, refreshToken: string): Promise<void> {
         await prepareAccount(connection)
         session.status = { state: 'connected', connectionId: connection.id, error: null }
     } catch (error) {
-        fail(session, error instanceof MicrosoftSignInError ? error.code : 'code_refused')
+        const code = error instanceof MicrosoftSignInError ? error.code : 'code_refused'
+        logger.warn({ signIn: session.id, code, err: error instanceof Error ? error.message : String(error) }, 'microsoft sign-in not completed')
+        fail(session, code)
     }
 }
 
