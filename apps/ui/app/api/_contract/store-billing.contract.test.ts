@@ -67,7 +67,7 @@ describe('The paywall of the mobile app', { timeout: 30_000 }, () => {
     it('reads what the store may sell and what the workspace holds', async () => {
         const { GET } = await import('@/app/api/v1/billing/store/route')
         const view = (await expectContract(mobileApi.getStoreBilling, await callRoute(GET, mobileApi.getStoreBilling, { client: STORE_BUILD }))) as StoreBilling
-        expect(view).toMatchObject({ provider: 'apple', sold: true, accountToken: ACCOUNT_TOKEN, plan: { offer: 'trial', reason: null }, credits: 350, options: { machine: 'small', storeProducts: [] } })
+        expect(view).toMatchObject({ provider: 'apple', sold: true, accountToken: ACCOUNT_TOKEN, plan: { offer: 'trial', reason: null }, credits: 350, creditTotal: 350, options: { machine: 'small', storeProducts: [] } })
         expect(view.productIds).toContain('rerun.pro.monthly')
     })
 

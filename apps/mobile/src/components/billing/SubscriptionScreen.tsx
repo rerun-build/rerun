@@ -1,4 +1,4 @@
-import type { BillingProvider, MachineSize, StoreProvider } from '@rerun/contracts'
+import { creditTone, type BillingProvider, type CreditTone, type MachineSize, type StoreProvider } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
 import { View } from 'react-native'
 import { useLocale, useTranslations } from 'use-intl'
@@ -20,6 +20,8 @@ export type SubscriptionView = PlanDates & {
     source: BillingProvider | null
     interval: PlanInterval | null
     credits: number
+    // The whole credit the balance comes from: null from a hub that does not say, the balance then stays plain.
+    creditTotal: number | null
     machine: MachineSize
     storageGb: number
     accounts: { linkedin: number; whatsapp: number; slack: number }
@@ -42,6 +44,9 @@ type SubscriptionScreenProps = {
 
 const ADDON_ICONS: Record<SubscriptionAddon, IconName> = { machine: 'cpu', storage: 'database', linkedin: 'user', whatsapp: 'message-circle', slack: 'messages-square' }
 const ADDONS: SubscriptionAddon[] = ['machine', 'storage', 'linkedin', 'whatsapp', 'slack']
+
+// Orange under a quarter of the credit left, red under a tenth, as in the workspace menu of the web.
+const BALANCE_TONES: Record<CreditTone, 'default' | 'warning' | 'destructive'> = { ok: 'default', low: 'warning', critical: 'destructive', out: 'destructive' }
 
 function useAddonValue(view: SubscriptionView) {
     const t = useTranslations('mobileBilling.subscription')
@@ -116,7 +121,7 @@ function ListBody({ view, store, webCheckout, onUpgrade, onManage, onRestore, on
                 <SettingsRow label={t('restore')} icon="refresh-cw" onPress={onRestore} />
             </Section>
             <Section title={t('credit')}>
-                <SettingsRow label={t('balance', { amount: formatNumber(view.credits, locale) })} icon="circle-dollar-sign" />
+                <SettingsRow testID="row-balance" label={t('balance', { amount: formatNumber(view.credits, locale) })} icon="circle-dollar-sign" tone={view.creditTotal === null ? 'default' : BALANCE_TONES[creditTone(view.credits, view.creditTotal)]} />
                 {onAddCredit && (
                     <>
                         <Separator inset={ICON_ROW_INSET} />

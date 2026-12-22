@@ -4,7 +4,7 @@ import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { contextCan } from '@/app/api/_auth/permissions'
 import { clientBuysInStore } from '@/app/api/v1/_lib/legacy-client'
 import { isSubscriptionEntitled } from '@/ee/lib/billing/entitlement'
-import { creditsFromMicros, parseMachineSize } from '@/ee/lib/billing/plans'
+import { creditsFromMicros, parseMachineSize, rerunCreditTotalMicros } from '@/ee/lib/billing/plans'
 import { storePlanInterval, storeProductIds, storeSells } from '@/ee/lib/billing/store/catalog'
 import { storeWebCheckoutAllowed } from '@/ee/lib/billing/store/web-checkout'
 import { isYearlyBasePriceId } from '@/ee/lib/billing/stripe'
@@ -77,6 +77,7 @@ export async function getStoreBilling(req: Request, ctx: WorkspaceContext, provi
             cancelAt: row.subscription_cancel_at,
         },
         credits: budget ? creditsFromMicros(remainingMicros(budget)) : 0,
+        creditTotal: budget ? creditsFromMicros(rerunCreditTotalMicros({ rerun_budget_micros: budget.budgetMicros, rerun_used_micros: budget.usedMicros, rerun_topup_micros: budget.topupMicros })) : 0,
         options: { machine: parseMachineSize(row.machine_size), storagePacks: row.storage_packs, ...slots, storeProducts },
         webCheckout: sold && storeWebCheckoutAllowed(req, provider),
     }

@@ -26,6 +26,7 @@ function subscriptionView(billing: StoreBilling): SubscriptionView {
         interval: plan.interval,
         ...planDates(plan),
         credits: billing.credits,
+        creditTotal: billing.creditTotal ?? null,
         machine: options.machine,
         storageGb: options.storagePacks * STORAGE_PACK_GIB,
         accounts: { linkedin: options.linkedinSlots, whatsapp: options.whatsappSlots, slack: options.slackSlots },

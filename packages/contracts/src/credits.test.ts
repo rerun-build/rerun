@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { creditsFromMicros, creditsFromUsd, formatCredits, formatCreditsLabel, MICROS_PER_CREDIT } from './credits.js'
+import { creditsFromMicros, creditsFromUsd, creditTone, formatCredits, formatCreditsLabel, MICROS_PER_CREDIT } from './credits.js'
 
 describe('credits', () => {
     it('counts 100 credits to the dollar, rounded to the nearest credit', () => {
@@ -14,6 +14,14 @@ describe('credits', () => {
         expect(creditsFromMicros(MICROS_PER_CREDIT)).toBe(1)
         expect(creditsFromMicros(4_999)).toBe(0)
         expect(creditsFromMicros(5_000)).toBe(1)
+    })
+
+    it('reads a balance orange under a quarter of its credit, red under a tenth', () => {
+        expect(creditTone(500, 1000)).toBe('ok')
+        expect(creditTone(249, 1000)).toBe('low')
+        expect(creditTone(99, 1000)).toBe('critical')
+        expect(creditTone(0, 1000)).toBe('out')
+        expect(creditTone(50, 0)).toBe('ok')
     })
 
     it('shows a cost under one credit as "<1", never as a free "0"', () => {

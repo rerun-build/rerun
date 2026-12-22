@@ -9,6 +9,17 @@ export const MICROS_PER_CREDIT = 10_000
 // one relaunch of the Chief of Staff's plan card.
 export const LOW_CREDIT_SHARE = 0.2
 
+export type CreditTone = 'ok' | 'low' | 'critical' | 'out'
+
+// How a balance reads against the whole credit it comes from, the same in the workspace menu and the
+// mobile app: orange under a quarter left, red under a tenth, then out.
+export function creditTone(left: number, whole: number): CreditTone {
+    if (left <= 0) return 'out'
+    const leftShare = whole > 0 ? left / whole : 1
+    if (leftShare < 0.1) return 'critical'
+    return leftShare < 0.25 ? 'low' : 'ok'
+}
+
 export const creditsFromUsd = (usd: number) => Math.round(usd * CREDITS_PER_USD)
 
 export const creditsFromMicros = (micros: number) => Math.round(micros / MICROS_PER_CREDIT)

@@ -76,7 +76,7 @@ type SettingsRowProps = {
     accessory?: 'external' | 'chevron'
     // A choice of two or three values: its value and ⌃⌄ open the system menu in place.
     menu?: { options: MenuOption<string>[]; selected: string; onPick: (value: string) => void }
-    tone?: 'default' | 'destructive'
+    tone?: 'default' | 'warning' | 'destructive'
     disabled?: boolean
     onPress?: () => void
     testID?: string
@@ -108,7 +108,7 @@ export function SettingsRow({ label, value, valueIcon, loading, icon, accessory,
         const chosen = menu.options.find(option => option.value === menu.selected)
         return (
             <View testID={testID} style={ROW_STYLE}>
-                {icon && <RowIcon name={icon} color={tone === 'destructive' ? theme.destructive : theme.foreground} />}
+                {icon && <RowIcon name={icon} color={tone === 'destructive' ? theme.destructive : tone === 'warning' ? theme.warning : theme.foreground} />}
                 {label17}
                 <View style={{ flex: 1 }} />
                 <ValueMenu label={label} value={chosen?.label ?? ''}>
@@ -121,7 +121,7 @@ export function SettingsRow({ label, value, valueIcon, loading, icon, accessory,
     }
     const content = (
         <>
-            {icon && <RowIcon name={icon} color={tone === 'destructive' ? theme.destructive : theme.foreground} />}
+            {icon && <RowIcon name={icon} color={tone === 'destructive' ? theme.destructive : tone === 'warning' ? theme.warning : theme.foreground} />}
             {label17}
             <View style={{ flex: 1 }} />
             {loading ? (

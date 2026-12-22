@@ -109,6 +109,9 @@ export const storeBillingSchema = z.object({
     }),
     // The credit left, in credits.
     credits: z.number(),
+    // The whole credit the balance comes from (the month's and the packs'), in credits: the app colours
+    // the balance as it runs low. Left out by the hubs before it.
+    creditTotal: z.number().optional(),
     // What the workspace holds of each option, whoever bills it, and the product the store bills it
     // as when it is this store (the app shows it as the current choice and upgrades from it).
     options: z.object({
@@ -134,6 +137,7 @@ export function notSoldStoreBilling(provider: StoreProvider): StoreBilling {
         productIds: [],
         plan: { offer: 'none', reason: 'not_sold', billedBy: null, status: null, interval: null, trialEndsAt: null, renewsAt: null, cancelAt: null },
         credits: 0,
+        creditTotal: 0,
         options: { machine: 'small', storagePacks: 0, linkedinSlots: 0, whatsappSlots: 0, slackSlots: 0, storeProducts: [] },
         webCheckout: false,
     }

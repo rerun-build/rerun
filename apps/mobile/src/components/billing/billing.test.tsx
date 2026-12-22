@@ -12,6 +12,7 @@ import { PurchaseSheet } from '@/components/billing/PurchaseSheet'
 import { SubscriptionScreen, type SubscriptionView } from '@/components/billing/SubscriptionScreen'
 import { TrialNotice, trialDaysLeft, TrialNoticeView } from '@/components/billing/TrialNotice'
 import { SELLING } from '@/store/__fixtures__/store-billing'
+import { palette } from '@/theme/tokens'
 
 let mockStoreBilling: StoreBilling | null = null
 jest.mock('@/store/useStoreBilling', () => ({ ...jest.requireActual('@/store/useStoreBilling'), useStoreBilling: () => ({ billing: mockStoreBilling, reload: jest.fn() }) }))
@@ -188,7 +189,7 @@ describe('the plan-less screen that sells', () => {
     })
 })
 
-const VIEW: SubscriptionView = { source: 'apple', interval: 'monthly', trialEndsAt: null, renewsAt: new Date('2027-01-06T10:00:00Z'), endsAt: null, credits: 1250, machine: 'small', storageGb: 0, accounts: { linkedin: 0, whatsapp: 1, slack: 0 } }
+const VIEW: SubscriptionView = { source: 'apple', interval: 'monthly', trialEndsAt: null, renewsAt: new Date('2027-01-06T10:00:00Z'), endsAt: null, credits: 1250, creditTotal: 3000, machine: 'small', storageGb: 0, accounts: { linkedin: 0, whatsapp: 1, slack: 0 } }
 
 describe('the Subscription page', () => {
     const handlers = () => ({ onUpgrade: null, onManage: jest.fn(), onRestore: jest.fn(), onWeb: jest.fn(), onAddCredit: jest.fn(), onAddon: jest.fn() })
@@ -204,6 +205,18 @@ describe('the Subscription page', () => {
         expect(props.onAddCredit).toHaveBeenCalled()
         await fireEvent.press(screen.getByText('WhatsApp Pro'))
         expect(props.onAddon).toHaveBeenCalledWith('whatsapp')
+    })
+
+    it('turns the balance orange under a quarter of the credit, red under a tenth, plain when the hub does not say', async () => {
+        const props = handlers()
+        const { rerender } = await render(<SubscriptionScreen view={VIEW} store="apple" webCheckout={false} {...props} />)
+        expect(screen.getByText('1,250 credits')).toHaveStyle({ color: palette.light.foreground })
+        await rerender(<SubscriptionScreen view={{ ...VIEW, credits: 600 }} store="apple" webCheckout={false} {...props} />)
+        expect(screen.getByText('600 credits')).toHaveStyle({ color: palette.light.warning })
+        await rerender(<SubscriptionScreen view={{ ...VIEW, credits: 200 }} store="apple" webCheckout={false} {...props} />)
+        expect(screen.getByText('200 credits')).toHaveStyle({ color: palette.light.destructive })
+        await rerender(<SubscriptionScreen view={{ ...VIEW, credits: 200, creditTotal: null }} store="apple" webCheckout={false} {...props} />)
+        expect(screen.getByText('200 credits')).toHaveStyle({ color: palette.light.foreground })
     })
 
     it('offers no way to the plan of the web, but its page in the United States', async () => {

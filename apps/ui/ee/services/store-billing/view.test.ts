@@ -19,11 +19,17 @@ describe('getStoreBilling', () => {
     it('offers the free days to a workspace that never had them, with a token minted once and kept', async () => {
         useStoreDb(workspace(1))
         const first = await read()
-        expect(first).toMatchObject({ provider: 'apple', sold: true, plan: { offer: 'trial', reason: null, billedBy: null }, credits: 350, webCheckout: false })
+        expect(first).toMatchObject({ provider: 'apple', sold: true, plan: { offer: 'trial', reason: null, billedBy: null }, credits: 350, creditTotal: 350, webCheckout: false })
         expect(first.productIds).toContain('rerun.pro.monthly')
         expect(first.productIds).toContain('rerun.credit.10000')
         expect(row(1).store_account_token).toBe(first.accountToken)
         expect((await read()).accountToken).toBe(first.accountToken)
+    })
+
+    it('measures the balance against the whole credit of the month and the packs', async () => {
+        useStoreDb(workspace(1))
+        m.getWorkspaceBudget.mockResolvedValue({ budgetMicros: 10_000_000, usedMicros: 8_000_000, topupMicros: 1_000_000 })
+        expect(await read()).toMatchObject({ credits: 300, creditTotal: 1100 })
     })
 
     it('sells the plan without free days once the trial is spent', async () => {
