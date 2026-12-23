@@ -108,3 +108,78 @@ describe('sendNotification', () => {
         expect(await pending).toEqual({ delivered: false, reason: 'aborted by timeout' })
     })
 })
+
+// RER-1630: the hub stalled a few minutes after a release, and the end of a run sent then was lost.
+describe('sendNotification, sent again', () => {
+    const runEnd = { event: 'agent.trigger.completed', kind: 'done', agentId: 'a1', sessionId: 's1', runId: 'r1', message: 'done' } as const
+    const retry = { delaysMs: [30_000, 120_000] }
+
+    function hubDownFor(failures: number, failure: (init: RequestInit) => Promise<Response>) {
+        let calls = 0
+        return mockFetch(async (_url, init) => (++calls <= failures ? failure(init) : new Response(null, { status: 202 })))
+    }
+    const stalls = (init: RequestInit) => new Promise<Response>((_resolve, reject) => init.signal!.addEventListener('abort', () => reject(init.signal!.reason)))
+
+    it('sends the same end again once the hub answers after a timeout', async () => {
+        vi.useFakeTimers()
+        const fetchMock = hubDownFor(1, stalls)
+
+        const pending = sendNotification(runEnd, retry)
+        await vi.advanceTimersByTimeAsync(5_000)
+        expect(await pending).toEqual({ delivered: false, reason: 'The operation was aborted due to timeout' })
+        await vi.advanceTimersByTimeAsync(30_000)
+
+        expect(fetchMock).toHaveBeenCalledTimes(2)
+        expect(fetchMock.mock.calls[1][1].body).toBe(fetchMock.mock.calls[0][1].body)
+    })
+
+    it('tries again after a 5xx, until its last delay', async () => {
+        vi.useFakeTimers()
+        const fetchMock = hubDownFor(10, async () => new Response(null, { status: 503 }))
+
+        await sendNotification(runEnd, retry)
+        await vi.advanceTimersByTimeAsync(30_000 + 120_000 + 60_000)
+
+        expect(fetchMock).toHaveBeenCalledTimes(3)
+    })
+
+    it('never sends again what the hub refused', async () => {
+        vi.useFakeTimers()
+        const fetchMock = hubDownFor(1, async () => new Response(null, { status: 400 }))
+
+        await sendNotification(runEnd, retry)
+        await vi.advanceTimersByTimeAsync(200_000)
+
+        expect(fetchMock).toHaveBeenCalledTimes(1)
+    })
+
+    it('stops sending an end a later run of its conversation made stale', async () => {
+        vi.useFakeTimers()
+        const fetchMock = hubDownFor(10, async () => new Response(null, { status: 503 }))
+
+        await sendNotification(runEnd, { ...retry, superseded: async () => true })
+        await vi.advanceTimersByTimeAsync(200_000)
+
+        expect(fetchMock).toHaveBeenCalledTimes(1)
+    })
+
+    it('sends it again when it cannot tell whether a later run started', async () => {
+        vi.useFakeTimers()
+        const fetchMock = hubDownFor(1, async () => new Response(null, { status: 503 }))
+
+        await sendNotification(runEnd, { ...retry, superseded: () => Promise.reject(new Error('database locked')) })
+        await vi.advanceTimersByTimeAsync(30_000)
+
+        expect(fetchMock).toHaveBeenCalledTimes(2)
+    })
+
+    it('sends once without a retry asked', async () => {
+        vi.useFakeTimers()
+        const fetchMock = hubDownFor(1, async () => new Response(null, { status: 503 }))
+
+        await sendNotification(runEnd)
+        await vi.advanceTimersByTimeAsync(200_000)
+
+        expect(fetchMock).toHaveBeenCalledTimes(1)
+    })
+})

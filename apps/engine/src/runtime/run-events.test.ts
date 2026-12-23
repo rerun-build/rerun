@@ -1,20 +1,23 @@
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import { sleep } from '@rerun/contracts'
 import { vi } from 'vitest'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-run-events-'))
 
-const { sent, delivery } = vi.hoisted(() => ({
+const { sent, retries, delivery } = vi.hoisted(() => ({
     sent: [] as Array<Record<string, unknown>>,
+    retries: [] as unknown[],
     delivery: { reject: false },
 }))
 
 vi.mock('./notify.js', async importOriginal => ({
     ...(await importOriginal<typeof import('./notify.js')>()),
-    sendNotification: async (input: Record<string, unknown>) => {
+    sendNotification: async (input: Record<string, unknown>, retry?: unknown) => {
         if (delivery.reject) throw new Error('hub down')
         sent.push(input)
+        retries.push(retry)
         return { delivered: true }
     },
 }))
@@ -36,6 +39,7 @@ async function emit(terminal: Partial<RunTerminal>) {
 
 afterEach(() => {
     sent.length = 0
+    retries.length = 0
     delivery.reject = false
 })
 
@@ -60,6 +64,30 @@ describe('triggerFromRun', () => {
 })
 
 describe('emitRunTerminal', () => {
+    // RER-1630: an end lost while the hub restarts left its conversation working.
+    it('sends the end of a run again for as long as a restart of the hub lasts', async () => {
+        await emit({ trigger })
+
+        expect(retries.at(-1)).toMatchObject({ delaysMs: [30_000, 120_000, 300_000, 600_000] })
+    })
+
+    it('no longer sends the end of a run again once a later run of its conversation started', async () => {
+        await startRun('a-later', 's-later', 'r-first')
+        await emit({ agentId: 'a-later', sessionId: 's-later', runId: 'r-first' })
+        const { superseded } = retries.at(-1) as { superseded: () => Promise<boolean> }
+
+        expect(await superseded()).toBe(false)
+        await sleep(5)
+        await startRun('a-later', 's-later', 'r-second')
+        expect(await superseded()).toBe(true)
+    })
+
+    it('keeps sending the end of a script run, which has no conversation', async () => {
+        await emit({ sessionId: '' })
+
+        expect(retries.at(-1)).toMatchObject({ superseded: undefined })
+    })
+
     it('announces a finished schedule under its own event', async () => {
         const n = await emit({ trigger: schedule })
 

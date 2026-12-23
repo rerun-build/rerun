@@ -4,6 +4,7 @@ import { settleCheckin } from '../checkins/settle.js'
 import { parseCheckinLog } from '../checkins/log.js'
 import type { RunErrorCode, ScriptNotify } from '@rerun/contracts'
 import { logger } from '../lib/logger.js'
+import { listRunsByAgent } from '../db/repos/runs.js'
 
 const FINAL_TEXT_MAX = 2000
 
@@ -65,6 +66,20 @@ function describe(terminal: RunTerminal): { event: NotificationEvent; message: s
     }
 }
 
+// Lost, the end of a run leaves its conversation working on the hub. Longer than a restart of the hub
+// (two containers killed one after the other took 15 minutes on 22/12/2026, RER-1630).
+const RUN_END_RETRY_DELAYS_MS = [30_000, 120_000, 300_000, 600_000]
+
+// A run of the conversation started since: its own end has the last word there, and an older one sent
+// late would set the conversation back to idle, or to an error, under it. A script run has no conversation.
+function laterRunOf({ agentId, sessionId, runId }: RunTerminal): (() => Promise<boolean>) | undefined {
+    if (!sessionId || !runId) return undefined
+    return async () => {
+        const [latest] = await listRunsByAgent(agentId, { sessionId, limit: 1 })
+        return Boolean(latest) && latest.id !== runId
+    }
+}
+
 // The one place a run announces it is over. Every terminal path goes through it: the run loop's
 // settle, the cancel route when it finds an orphan, and the boot reconciliation.
 export async function emitRunTerminal(terminal: RunTerminal): Promise<void> {
@@ -113,5 +128,5 @@ export async function emitRunTerminal(terminal: RunTerminal): Promise<void> {
     // so an interactive run stays null.
     // A run woken by the end of a job on a computer goes on a conversation someone had: it reads as one.
     const source = routine ? trigger.source : null
-    await sendNotification({ event, kind: terminal.kind, agentId: terminal.agentId, sessionId: terminal.sessionId || null, runId: terminal.runId, message, source, metadata }).catch(err => logger.warn({ err, agent: terminal.agentId, run: terminal.runId }, 'run notification failed'))
+    await sendNotification({ event, kind: terminal.kind, agentId: terminal.agentId, sessionId: terminal.sessionId || null, runId: terminal.runId, message, source, metadata }, { delaysMs: RUN_END_RETRY_DELAYS_MS, superseded: laterRunOf(terminal) }).catch(err => logger.warn({ err, agent: terminal.agentId, run: terminal.runId }, 'run notification failed'))
 }

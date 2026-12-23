@@ -1,6 +1,7 @@
-import { errorMessage, type MessageAuthor } from '@rerun/contracts'
+import { errorMessage, sleep, type MessageAuthor } from '@rerun/contracts'
 import { nowIso } from '../lib/ids.js'
 import { logger } from '../lib/logger.js'
+import { withRetry } from '../lib/retry.js'
 import { HUB_ROUTES, hubFetch, hubLinked } from './hub-fetch.js'
 
 export type NotificationKind = 'info' | 'question' | 'approval' | 'connector' | 'done' | 'error'
@@ -65,7 +66,43 @@ export function authorMetadata(author: MessageAuthor | undefined): { authorId?: 
 
 const TIMEOUT_MS = 5000
 
-export async function sendNotification(input: NotificationInput): Promise<{ delivered: boolean; reason?: string }> {
+// `superseded`: true once a later run of the conversation started, what was sent no longer its last word.
+export type NotificationRetry = { delaysMs: readonly number[]; superseded?: () => Promise<boolean> }
+
+type Delivery = { delivered: boolean; reason?: string }
+type Attempt = Delivery & { worthRetrying: boolean }
+
+const SUPERSEDED = 'superseded'
+
+async function post(payload: NotificationPayload): Promise<Attempt> {
+    try {
+        const res = await hubFetch(HUB_ROUTES.engineWebhook, { method: 'POST', body: JSON.stringify(payload) }, { timeoutMs: TIMEOUT_MS })
+        if (!res) return { delivered: false, reason: 'webhook not configured', worthRetrying: false }
+        if (!res.ok) {
+            logger.warn({ agent: payload.agentId, status: res.status }, 'notification delivery failed')
+            return { delivered: false, reason: `status ${res.status}`, worthRetrying: res.status >= 500 || res.status === 429 }
+        }
+        return { delivered: true, worthRetrying: false }
+    } catch (err) {
+        logger.warn({ agent: payload.agentId, err }, 'notification delivery error')
+        return { delivered: false, reason: errorMessage(err), worthRetrying: true }
+    }
+}
+
+// The same payload, its timestamp included: the hub knows a resend of what it already recorded by it.
+// A check that fails sends it anyway: an end twice beats an end lost.
+async function resend(payload: NotificationPayload, { delaysMs, superseded }: NotificationRetry): Promise<void> {
+    const [firstDelay, ...laterDelays] = delaysMs
+    await sleep(firstDelay)
+    const attempt = async (): Promise<Attempt> => ((await superseded?.().catch(() => false)) ? { delivered: false, reason: SUPERSEDED, worthRetrying: false } : post(payload))
+    const last = await withRetry(attempt, { delaysMs: laterDelays, retryWhen: tried => !tried.delivered && tried.worthRetrying, retryOnError: () => false })
+    if (last.reason === SUPERSEDED) logger.info({ agent: payload.agentId, run: payload.runId, event: payload.event }, 'notification superseded by a later run, not sent again')
+    else if (!last.delivered) logger.warn({ agent: payload.agentId, run: payload.runId, event: payload.event, reason: last.reason }, 'notification never delivered')
+}
+
+// With `retry`, a delivery the hub may take later is sent again in the background: the caller only
+// waits for the first try.
+export async function sendNotification(input: NotificationInput, retry?: NotificationRetry): Promise<Delivery> {
     if (!hubLinked()) {
         logger.debug({ agent: input.agentId }, 'notification skipped: webhook not configured')
         return { delivered: false, reason: 'webhook not configured' }
@@ -85,16 +122,7 @@ export async function sendNotification(input: NotificationInput): Promise<{ deli
         timestamp: nowIso(),
     }
 
-    try {
-        const res = await hubFetch(HUB_ROUTES.engineWebhook, { method: 'POST', body: JSON.stringify(payload) }, { timeoutMs: TIMEOUT_MS })
-        if (!res) return { delivered: false, reason: 'webhook not configured' }
-        if (!res.ok) {
-            logger.warn({ agent: input.agentId, status: res.status }, 'notification delivery failed')
-            return { delivered: false, reason: `status ${res.status}` }
-        }
-        return { delivered: true }
-    } catch (err) {
-        logger.warn({ agent: input.agentId, err }, 'notification delivery error')
-        return { delivered: false, reason: errorMessage(err) }
-    }
+    const { worthRetrying, ...delivery } = await post(payload)
+    if (worthRetrying && retry?.delaysMs.length) void resend(payload, retry)
+    return delivery
 }

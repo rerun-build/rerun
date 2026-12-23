@@ -2518,8 +2518,12 @@ Payload (`content-type: application/json`):
 carry `done` or `error`; `metadata.status` is `cancelled` for a run that was stopped, and
 `metadata.error` holds the message of a failure. `agentId` is `null` for the engine-wide events
 (`box.*`), and `sessionId` / `runId` / `metadata` may be `null`. Delivery is best-effort with a 5 s
-timeout: a non-2xx response or a network error is logged and never affects the run. The app
-validates `event` against a closed list, so adding one here means updating the app first.
+timeout: a non-2xx response or a network error is logged and never affects the run. The end of a
+run (`*.completed`) is the exception: when the app does not answer, or answers 5xx or 429, the
+same payload, `timestamp` included, is sent again in the background after 30 s, 2, 5 and 10 min,
+until a later run of the same conversation has started, and the app ignores an end it already
+recorded for that run and `timestamp`. The app validates `event` against a closed list, so adding
+one here means updating the app first.
 
 ### Agent notifications (`notify_user`)
 
