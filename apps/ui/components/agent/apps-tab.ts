@@ -47,6 +47,13 @@ export function toTiles(installed: InstalledService[], custom: CustomMcpServer[]
 
 export const isBroken = (status: TileStatus) => status === 'needs_auth' || status === 'needs_config' || status === 'error'
 
+// A server that answers can still refuse the account in its tools, so a fresh sign-in stays on offer (RER-1663).
+export function mcpSignInAction(tile: Extract<AppTile, { kind: 'mcp' }>): 'connect' | 'reconnect' | null {
+    if (!tile.server.signInUrl) return null
+    if (tile.status === 'needs_auth') return 'connect'
+    return tile.status === 'active' ? 'reconnect' : null
+}
+
 export function worstStatus(tiles: AppTile[]): TileStatus {
     return tiles.find(tile => tile.status === 'error')?.status ?? tiles.find(tile => isBroken(tile.status))?.status ?? tiles[0].status
 }

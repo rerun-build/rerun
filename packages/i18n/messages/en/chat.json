@@ -183,7 +183,8 @@
         "customWithHost": "Custom MCP server · {host}"
     },
     "mcpSignIn": {
-        "title": "Sign in to {name}"
+        "title": "Sign in to {name}",
+        "signInAgain": "Sign in again"
     },
     "mentions": {
         "coworkers": "Coworkers",

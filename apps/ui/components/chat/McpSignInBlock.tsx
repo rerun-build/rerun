@@ -73,6 +73,7 @@ export function McpSignInBlock({ agentId, name, reason, onDone, onSkip, inline }
 
     const displayName = server?.displayName ?? humanizeToolSegment(name)
     const subtitle = reason ?? (server?.host ? t('mcpServer.customWithHost', { host: server.host }) : t('mcpServer.custom'))
+    const startSignIn = () => setSignIn({ popup: openPendingSignInPopup(displayName, tServices('signInPopup.connecting', { name: displayName })) })
 
     return (
         <div className={cn('relative space-y-3 overflow-hidden rounded-lg border border-border bg-muted/30 p-3', !inline && 'mb-2')}>
@@ -90,11 +91,19 @@ export function McpSignInBlock({ agentId, name, reason, onDone, onSkip, inline }
                             {t('actions.notNow')}
                         </Button>
                         {connected ? (
-                            <Button size="sm" disabled={submitted} onClick={() => answer(() => onDone(serializeMcpSignInResult(name)))}>
-                                {t('actions.continue')}
-                            </Button>
+                            <>
+                                {/* A server can answer while its tools still refuse the account: a fresh sign-in replaces the token (RER-1663). */}
+                                {server?.signInUrl && (
+                                    <Button size="sm" variant="outline" disabled={submitted} onClick={startSignIn}>
+                                        {t('mcpSignIn.signInAgain')}
+                                    </Button>
+                                )}
+                                <Button size="sm" disabled={submitted} onClick={() => answer(() => onDone(serializeMcpSignInResult(name)))}>
+                                    {t('actions.continue')}
+                                </Button>
+                            </>
                         ) : (
-                            <Button size="sm" disabled={submitted || !server?.signInUrl} onClick={() => setSignIn({ popup: openPendingSignInPopup(displayName, tServices('signInPopup.connecting', { name: displayName })) })}>
+                            <Button size="sm" disabled={submitted || !server?.signInUrl} onClick={startSignIn}>
                                 {t('actions.connect')}
                             </Button>
                         )}

@@ -46,7 +46,8 @@
         "customWithHost": "Máy chủ MCP tùy chỉnh · {host}"
     },
     "mcpSignIn": {
-        "title": "Đăng nhập vào {name}"
+        "title": "Đăng nhập vào {name}",
+        "signInAgain": "Đăng nhập lại"
     },
     "mentions": {
         "coworkers": "Coworker",

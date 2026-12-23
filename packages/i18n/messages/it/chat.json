@@ -46,7 +46,8 @@
         "customWithHost": "Server MCP personalizzato · {host}"
     },
     "mcpSignIn": {
-        "title": "Accedi a {name}"
+        "title": "Accedi a {name}",
+        "signInAgain": "Accedi di nuovo"
     },
     "mentions": {
         "coworkers": "Coworker",

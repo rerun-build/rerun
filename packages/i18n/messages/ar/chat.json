@@ -46,7 +46,8 @@
         "customWithHost": "خادم MCP مخصص · {host}"
     },
     "mcpSignIn": {
-        "title": "سجّل الدخول إلى {name}"
+        "title": "سجّل الدخول إلى {name}",
+        "signInAgain": "سجّل الدخول مجددًا"
     },
     "mentions": {
         "coworkers": "الزملاء",

@@ -46,7 +46,8 @@
         "customWithHost": "Eigen MCP-server · {host}"
     },
     "mcpSignIn": {
-        "title": "Inloggen bij {name}"
+        "title": "Inloggen bij {name}",
+        "signInAgain": "Opnieuw inloggen"
     },
     "mentions": {
         "coworkers": "Coworkers",

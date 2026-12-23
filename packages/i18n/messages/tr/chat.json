@@ -46,7 +46,8 @@
         "customWithHost": "Özel MCP sunucusu · {host}"
     },
     "mcpSignIn": {
-        "title": "{name} için giriş yapın"
+        "title": "{name} için giriş yapın",
+        "signInAgain": "Yeniden giriş yapın"
     },
     "mentions": {
         "coworkers": "Coworker'lar",

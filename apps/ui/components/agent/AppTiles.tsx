@@ -10,7 +10,7 @@ import { TooltipLabeled } from '@/components/ui/tooltip'
 import { AlertTriangleIcon, LinkIcon, LockIcon, PencilIcon, PlusIcon, RefreshCwIcon, SettingsIcon, Trash2Icon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
-import { type AppTile, type TileStatus, isBroken, worstStatus } from './apps-tab'
+import { type AppTile, type TileStatus, isBroken, mcpSignInAction, worstStatus } from './apps-tab'
 
 export const TILE_GRID = 'grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-2'
 
@@ -80,6 +80,7 @@ function TileActions({ tile, readOnly, handlers }: { tile: AppTile; readOnly: bo
     const tMcp = useTranslations('services.customMcp')
     const sharedWithAll = tile.kind === 'app' ? !!tile.service.vault?.sharedWithAll : tile.kind === 'vault' && tile.item.sharedWithAll
     const lent = tile.kind === 'vault' || (tile.kind === 'app' && !!tile.service.vault)
+    const mcpSignIn = tile.kind === 'mcp' ? mcpSignInAction(tile) : null
     return (
         <>
             {tile.kind === 'app' &&
@@ -96,10 +97,10 @@ function TileActions({ tile, readOnly, handlers }: { tile: AppTile; readOnly: bo
                 ))}
             {tile.kind === 'mcp' && (
                 <>
-                    {tile.status === 'needs_auth' && tile.server.signInUrl && (
+                    {mcpSignIn && (
                         <DropdownMenuItem disabled={readOnly} onSelect={() => handlers.onSignIn(tile)}>
-                            <LinkIcon />
-                            {tMcp('connect')}
+                            {mcpSignIn === 'connect' ? <LinkIcon /> : <RefreshCwIcon />}
+                            {mcpSignIn === 'connect' ? tMcp('connect') : t('reconnect')}
                         </DropdownMenuItem>
                     )}
                     <DropdownMenuItem disabled={readOnly} onSelect={() => handlers.onEdit(tile)}>

@@ -46,7 +46,8 @@
         "customWithHost": "Serveur MCP personnalisé · {host}"
     },
     "mcpSignIn": {
-        "title": "Se connecter à {name}"
+        "title": "Se connecter à {name}",
+        "signInAgain": "Se reconnecter"
     },
     "mentions": {
         "coworkers": "Coworkers",

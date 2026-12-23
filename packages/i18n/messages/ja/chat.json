@@ -46,7 +46,8 @@
         "customWithHost": "カスタムMCPサーバー・{host}"
     },
     "mcpSignIn": {
-        "title": "{name}にログイン"
+        "title": "{name}にログイン",
+        "signInAgain": "再ログイン"
     },
     "mentions": {
         "coworkers": "コワーカー",

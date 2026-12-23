@@ -46,7 +46,8 @@
         "customWithHost": "Servidor MCP personalizado · {host}"
     },
     "mcpSignIn": {
-        "title": "Inicia sesión en {name}"
+        "title": "Inicia sesión en {name}",
+        "signInAgain": "Iniciar sesión de nuevo"
     },
     "mentions": {
         "coworkers": "Coworkers",

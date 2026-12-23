@@ -4,7 +4,7 @@ import type { VaultItemSummary } from '@rerun/contracts'
 
 import type { CustomMcpServer, CustomMcpStatus, InstalledService } from '@/lib/services/types'
 
-import { groupTiles, takenSlugs, tileMatches, toTiles, vaultEntryMatches, worstStatus } from './apps-tab'
+import { groupTiles, mcpSignInAction, takenSlugs, tileMatches, toTiles, vaultEntryMatches, worstStatus } from './apps-tab'
 
 function app(key: string, slug: string, name: string, status: InstalledService['status'] = 'active', label?: string): InstalledService {
     return { key, slug, name, label, status, icon: null, category: 'other', toolNames: [], installedAt: '2026-11-26T00:00:00Z' }
@@ -32,6 +32,18 @@ describe('the tiles of the Apps tab', () => {
             ['mcp', 'Acme CRM', 'crm.acme.co', 'error'],
             ['vault', 'OpenWeather key', 'OPENWEATHER_API_KEY', 'active'],
         ])
+    })
+
+    // RER-1663: ByDesign answered on its old token while its tools refused the account, and its tile
+    // offered no way to sign in again.
+    it('offers a fresh sign-in on a custom server that answers, and the first one on a server waiting for it', () => {
+        const signIn = { ...crm, signInUrl: 'https://mcp.bydesign.io/mcp' }
+        const tileOf = (status: CustomMcpStatus['status']) => toTiles([], [signIn], new Map([[signIn.name, { name: signIn.name, status, toolCount: 0 }]]), [])[0] as Extract<ReturnType<typeof toTiles>[number], { kind: 'mcp' }>
+        expect(mcpSignInAction(tileOf('connected'))).toBe('reconnect')
+        expect(mcpSignInAction(tileOf('needs_auth'))).toBe('connect')
+        expect(mcpSignInAction(tileOf('error'))).toBeNull()
+        expect(mcpSignInAction(tileOf('unknown'))).toBeNull()
+        expect(mcpSignInAction(toTiles([], [crm], statuses, [])[0] as Extract<ReturnType<typeof toTiles>[number], { kind: 'mcp' }>)).toBeNull()
     })
 
     it('shows a server of the Vault still waiting on its sign-in as such', () => {

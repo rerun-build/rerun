@@ -46,7 +46,8 @@
         "customWithHost": "사용자 지정 MCP 서버 · {host}"
     },
     "mcpSignIn": {
-        "title": "{name} 로그인"
+        "title": "{name} 로그인",
+        "signInAgain": "다시 로그인"
     },
     "mentions": {
         "coworkers": "동료",

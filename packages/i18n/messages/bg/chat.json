@@ -46,7 +46,8 @@
         "customWithHost": "Собствен MCP сървър · {host}"
     },
     "mcpSignIn": {
-        "title": "Вход в {name}"
+        "title": "Вход в {name}",
+        "signInAgain": "Влез отново"
     },
     "mentions": {
         "coworkers": "Колеги",

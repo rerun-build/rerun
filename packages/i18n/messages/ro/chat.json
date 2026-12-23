@@ -46,7 +46,8 @@
         "customWithHost": "Server MCP personalizat · {host}"
     },
     "mcpSignIn": {
-        "title": "Conectați-vă la {name}"
+        "title": "Conectați-vă la {name}",
+        "signInAgain": "Conectați-vă din nou"
     },
     "mentions": {
         "coworkers": "Coworkeri",

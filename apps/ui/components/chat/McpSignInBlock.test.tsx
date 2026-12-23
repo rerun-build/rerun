@@ -8,7 +8,8 @@ import type { CustomMcpLiveStatus } from '@/lib/services/types'
 // went straight back to "needs sign-in". It now offers Continue only on a probe made since it opened.
 
 vi.mock('@rerun/ui', () => ({ BorderBeam: () => null }))
-vi.mock('@/components/agent/McpOAuthAuthorize', () => ({ McpOAuthAuthorize: () => null }))
+vi.mock('@/components/agent/McpOAuthAuthorize', () => ({ McpOAuthAuthorize: ({ serverName }: { serverName: string }) => createElement('div', { 'data-authorizing': serverName }) }))
+vi.mock('@/components/services/sign-in-popup', () => ({ openPendingSignInPopup: () => null }))
 vi.mock('@/components/services/CustomMcpStatusBadge', () => ({ CustomMcpStatusBadge: () => null }))
 vi.mock('@/components/ui/icon', () => ({ Icon: () => null }))
 vi.mock('@/hooks/useConnectorServices', () => ({
@@ -77,5 +78,18 @@ describe('McpSignInBlock', () => {
         const proceed = [...container.querySelectorAll('button')].find(button => button.textContent === 'Continue')
         act(() => proceed?.click())
         expect(onDone).toHaveBeenCalledWith('MCP sign-in result:\n- BrowserAct: connected\n\nIts tools are available now. Please continue.')
+    })
+
+    // RER-1663: ByDesign answered with the stored token while its tools refused the account, and the card
+    // only offered Continue, so no sign-in ever replaced that token.
+    it('signs in again to a server that answers, instead of only continuing on the old token', async () => {
+        liveStatus = 'connected'
+        const onDone = await openCard('agent-answers')
+
+        const again = [...container.querySelectorAll('button')].find(button => button.textContent === 'Sign in again')
+        act(() => again?.click())
+
+        expect(container.querySelector('[data-authorizing="BrowserAct"]')).not.toBeNull()
+        expect(onDone).not.toHaveBeenCalled()
     })
 })

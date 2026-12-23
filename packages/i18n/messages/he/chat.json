@@ -46,7 +46,8 @@
         "customWithHost": "שרת MCP מותאם אישית · {host}"
     },
     "mcpSignIn": {
-        "title": "להתחבר אל {name}"
+        "title": "להתחבר אל {name}",
+        "signInAgain": "להתחבר מחדש"
     },
     "mentions": {
         "coworkers": "עמיתים",

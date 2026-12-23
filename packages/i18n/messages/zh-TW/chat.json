@@ -46,7 +46,8 @@
         "customWithHost": "自訂 MCP 伺服器 · {host}"
     },
     "mcpSignIn": {
-        "title": "登入 {name}"
+        "title": "登入 {name}",
+        "signInAgain": "重新登入"
     },
     "mentions": {
         "coworkers": "同事",
