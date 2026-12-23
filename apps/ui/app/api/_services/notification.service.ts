@@ -70,6 +70,7 @@ export async function recordNotification(token: string, payload: NotificationPay
     // The Chief of Staff's conversations are each member's own: without its row, nothing says whose
     // this one is, and it is dropped rather than sent to the whole workspace.
     if (!agent && agentKindOfEngineId(payload.agentId) === 'foreman') return { ok: true }
+    if (await alreadyRecorded(supabase, engine.workspaceId, payload)) return { ok: true }
     // The Chief of Staff is no coworker a webhook can name. After the response: the engine waits for it.
     if (agent && agent.kind !== 'foreman') after(() => emitNotificationWebhooks(engine.workspaceId, agent, payload))
 
@@ -160,6 +161,17 @@ export async function recordNotification(token: string, payload: NotificationPay
     await pushNotification(supabase, { workspaceId: engine.workspaceId, agentId: address, agentName: agent?.name ?? 'your coworker', conversationId: audience.conversationId, sourceKey, notification, recipients: ringing, members: audience.members, notificationIds: Object.fromEntries(Object.keys(ringing).map(userId => [userId, stored.id])), refreshesCrew: completionStatus(notification) !== null })
 
     return { ok: true }
+}
+
+// The engine sends the end of a run again when the hub did not answer in time, though the first one may
+// have landed (RER-1630). A resend carries the same timestamp, the end of a resumed run another one.
+// Two copies may already be there (a resend that crossed a slow first one): one row is enough to know.
+// A failed read records it anyway: an end twice beats an end lost.
+async function alreadyRecorded(supabase: ServiceRoleClient, workspaceId: number, payload: NotificationPayload): Promise<boolean> {
+    if (!isRunCompletion(payload.event) || !payload.runId || !payload.sessionId) return false
+    const { data, error } = await selectMany(supabase, 'notifications', ['id'] as const, { workspace_id: workspaceId, engine_session_id: payload.sessionId, engine_run_id: payload.runId, event: payload.event, notified_at: payload.timestamp }, undefined, 1)
+    if (error) console.warn('[notification] could not check an end already recorded', { run: payload.runId, code: error.code })
+    return (data?.length ?? 0) > 0
 }
 
 async function emitNotificationWebhooks(workspaceId: number, agent: { id: string }, payload: NotificationPayload): Promise<void> {

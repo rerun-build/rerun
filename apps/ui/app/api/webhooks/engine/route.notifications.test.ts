@@ -225,7 +225,7 @@ describe('POST /api/webhooks/engine, notifications', () => {
         vi.mocked(generateRunTitle).mockResolvedValueOnce({ title: 'No new mission', nothingToReport: true }).mockResolvedValueOnce(null)
 
         await POST(request(notification({ event: 'agent.schedule.completed', kind: 'done', source: 'schedule', metadata: { scheduleSlug: 'daily', finalText: 'Nothing new today' } })))
-        await POST(request(notification({ event: 'agent.schedule.completed', kind: 'error', source: 'schedule', metadata: { scheduleSlug: 'daily', error: 'LinkedIn session expired' } })))
+        await POST(request(notification({ event: 'agent.schedule.completed', kind: 'error', source: 'schedule', runId: 'run-2', metadata: { scheduleSlug: 'daily', error: 'LinkedIn session expired' } })))
         await afterResponse()
 
         const outcomes = db.writes('sessions').filter(write => write.payload && 'outcome' in (write.payload as object)).map(write => write.payload)
@@ -459,5 +459,28 @@ describe('POST /api/webhooks/engine, notifications', () => {
         const update = db.writes('sessions').find(write => write.method === 'update')
         expect(update?.payload).toEqual({ status: 'idle', limit_resumes_at: null })
         expect(captureServer).not.toHaveBeenCalled()
+    })
+
+    // RER-1630: the engine sends the end of a run again when the hub took too long, though the first one may have landed.
+    it('records the end of a run the engine sends twice only once', async () => {
+        const runEnd = notification({ event: 'agent.trigger.completed', kind: 'done', source: 'trigger', message: 'Trigger "Email to your address" completed', metadata: { source: 'trigger', status: 'done', triggerSlug: 'email-to-your-address' } })
+
+        const first = await POST(request(runEnd))
+        const writesOfTheFirst = db.calls.length
+        const second = await POST(request(runEnd))
+
+        expect([first.status, second.status]).toEqual([202, 202])
+        expect(db.writes('notifications')).toHaveLength(1)
+        expect(db.calls.slice(writesOfTheFirst).filter(call => ['insert', 'update', 'upsert', 'delete'].includes(call.method))).toEqual([])
+        expect(pushNotification).toHaveBeenCalledTimes(1)
+    })
+
+    it('records both ends of a run that paused on its plan and ended at its resume', async () => {
+        const runEnd = { event: 'agent.message.completed', kind: 'done', metadata: { source: 'chat', status: 'done' } }
+
+        await POST(request(notification({ ...runEnd, timestamp: '2026-09-30T10:00:00.000Z' })))
+        await POST(request(notification({ ...runEnd, timestamp: '2026-09-30T14:00:00.000Z' })))
+
+        expect(db.writes('notifications')).toHaveLength(2)
     })
 })
