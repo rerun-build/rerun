@@ -117,10 +117,25 @@ Two apps are sold by the account.
         }
     })
 
-    it('names no address of Rerun when the documentation cannot be read, nor when the organization has none', async () => {
+    it('keeps answering from the copy it holds while the documentation is down, and asks again later', async () => {
+        serve(PAGES)
+        await searchDocs('vault account')
         vi.useFakeTimers({ toFake: ['Date'], now: Date.now() + 2 * 60 * 60_000 })
+        const down = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('docs.rerun.build is down'))
+        down.mockClear()
+        const logged = vi.spyOn(console, 'error').mockImplementation(() => {})
+
+        expect((await searchDocs('vault account')).passages).toContainEqual(expect.objectContaining({ title: 'Vault' }))
+        expect((await searchDocs('vault account')).passages).toContainEqual(expect.objectContaining({ title: 'Vault' }))
+        expect(down).toHaveBeenCalledTimes(1)
+        expect(logged).toHaveBeenCalledTimes(1)
+    })
+
+    it('names no address of Rerun when the documentation cannot be read, nor when the organization has none', async () => {
+        vi.resetModules()
+        const { searchDocs: searchNeverRead } = await import('./search-docs')
         vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('docs.rerun.build is down'))
-        const answer = await searchDocs('vault', { ...NORDLYS, links: { ...NORDLYS.links, docs: null } })
+        const answer = await searchNeverRead('vault', { ...NORDLYS, links: { ...NORDLYS.links, docs: null } })
         expect(answer).toEqual({ passages: [], note: expect.any(String) })
         expect(JSON.stringify(answer)).not.toMatch(/rerun/i)
     })

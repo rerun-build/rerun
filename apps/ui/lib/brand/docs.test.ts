@@ -38,7 +38,7 @@ describe('a passage of the documentation under a brand', () => {
     })
 
     it('never sells, nor sends to Rerun', () => {
-        for (const line of ['Pro costs \\$29 a month.', 'Pro costs $29 a month.', 'The free trial lasts 5 days.', '| **Plan** | See [billing](/billing#plans) |', '> On a self-hosted install, set the key.', '**Ask.** Click **Request an app**.', 'Get the iPhone app.']) expect(said(line), line).toBe('')
+        for (const line of ['Pro costs \\$29 a month.', 'Pro costs $29 a month.', 'The free trial lasts 5 days.', '| **Plan** | See [billing](/billing#plans) |', '> On a self-hosted install, set the key.', '**Ask.** Click **Request an app**.', 'Get the iPhone app.', 'A slot to add is bought there through the App Store or Google Play.']) expect(said(line), line).toBe('')
     })
 
     it('says nothing of the Chief of Staff to a workspace its organization gave none', () => {

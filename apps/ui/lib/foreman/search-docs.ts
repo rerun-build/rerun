@@ -9,6 +9,8 @@ import { isWhiteLabel, RERUN_BRAND, type Brand } from '@rerun/contracts'
 // keeps what the foreman quotes identical to what the user finds behind the link it hands them.
 const CORPUS_PATH = '/llms-full.txt'
 const CORPUS_TTL_MS = 60 * 60 * 1000
+// After a failed read, how long the copy already held is served before trying again.
+const RETRY_AFTER_FAILURE_MS = 5 * 60 * 1000
 const FETCH_TIMEOUT_MS = 10_000
 const PASSAGE_LIMIT = 4
 const PASSAGE_CHARS = 1600
@@ -22,19 +24,30 @@ export type DocsSearchResult = {
     note?: string
 }
 
-let corpus: { sections: DocsSection[]; readAt: number } | null = null
+type DocsCorpus = { text: string; sections: DocsSection[]; readAt: number }
+
+// `readAt` is when the export was read, `nextReadAt` when it is read again: later after a failure,
+// while the copy it already has keeps being served.
+let corpus: (DocsCorpus & { nextReadAt: number }) | null = null
+let reading: Promise<DocsCorpus> | null = null
 
 // Mintlify writes one page per `# Title` / `Source: url` pair, with the headings of the page below
 // it. A section is what gets ranked and quoted: a whole page is several thousand tokens of which the
 // question usually needs one part.
-export function parseDocsSections(text: string): DocsSection[] {
+export type DocsPage = { title: string; url: string; body: string }
+
+export function parseDocsPages(text: string): DocsPage[] {
     const pages = [...text.matchAll(/^# (.+)[\r\n]+Source: (\S+)[^\n]*$/gm)]
 
-    return pages.flatMap((page, index) => {
+    return pages.map((page, index) => {
         const start = (page.index ?? 0) + page[0].length
         const end = index + 1 < pages.length ? (pages[index + 1].index ?? text.length) : text.length
-        return splitByHeading(text.slice(start, end), page[1].trim(), page[2].trim())
+        return { title: page[1].trim(), url: page[2].trim(), body: text.slice(start, end) }
     })
+}
+
+export function parseDocsSections(text: string): DocsSection[] {
+    return parseDocsPages(text).flatMap(page => splitByHeading(page.body, page.title, page.url))
 }
 
 function splitByHeading(body: string, page: string, url: string): DocsSection[] {
@@ -44,14 +57,14 @@ function splitByHeading(body: string, page: string, url: string): DocsSection[] 
     const sections = headings.map((heading, index) => ({
         page,
         heading: heading[1].trim(),
-        url: `${url}#${anchor(heading[1])}`,
+        url: `${url}#${docsAnchor(heading[1])}`,
         body: body.slice(heading.index ?? 0, index + 1 < headings.length ? (headings[index + 1].index ?? body.length) : body.length).trim(),
     }))
 
     return [intro, ...sections].filter(section => section.body.length > 0)
 }
 
-function anchor(heading: string): string {
+export function docsAnchor(heading: string): string {
     return heading
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
@@ -119,16 +132,40 @@ function occurrences(haystack: string, term: string): number {
     }
 }
 
-async function loadSections(): Promise<DocsSection[]> {
-    if (corpus && Date.now() - corpus.readAt < CORPUS_TTL_MS) return corpus.sections
-
+async function readCorpus(): Promise<DocsCorpus> {
     const response = await fetch(docsUrl(CORPUS_PATH), { cache: 'no-store', signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
     if (!response.ok) throw new Error(`docs.rerun.build answered ${response.status}`)
 
-    const sections = parseDocsSections(await response.text())
+    const text = await response.text()
+    const sections = parseDocsSections(text)
     if (!sections.length) throw new Error('the documentation export came back empty')
-    corpus = { sections, readAt: Date.now() }
-    return sections
+    return { text, sections, readAt: Date.now() }
+}
+
+// Throws only when no copy was ever read: a documentation down for a while still answers with the last one.
+async function loadCorpus(): Promise<DocsCorpus> {
+    if (corpus && Date.now() < corpus.nextReadAt) return corpus
+
+    reading ??= readCorpus()
+        .then(read => (corpus = { ...read, nextReadAt: read.readAt + CORPUS_TTL_MS }))
+        .catch(error => {
+            if (!corpus) throw error
+            console.error('[docs] failed to read the documentation again, serving the copy already held', error)
+            corpus.nextReadAt = Date.now() + RETRY_AFTER_FAILURE_MS
+            return corpus
+        })
+        .finally(() => {
+            reading = null
+        })
+    return reading
+}
+
+const loadSections = async (): Promise<DocsSection[]> => (await loadCorpus()).sections
+
+// The whole export, read once an hour with the sections; `readAt` tells a copy made from it apart.
+export async function loadDocsExport(): Promise<{ text: string; readAt: number }> {
+    const { text, readAt } = await loadCorpus()
+    return { text, readAt }
 }
 
 function sectionTitle(section: DocsSection): string {

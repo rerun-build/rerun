@@ -24,7 +24,7 @@ const RERUN_ONLY = [
     /\b(?:free trial|trial|paid plan|checkout|invoices? (?:of|for) your|subscription is over|active subscription|AppSumo|lifetime plan|enterprise plan|PRO\*{0,2} badge|paid apps?|sold by the account)\b/i,
     /\bplan(?:'s)? (?:quotas?|limits?)\b|\bneeds an active plan\b|\b(?:Pro|Rerun|your) plan\b|\*\*Subscribe\*\*/i,
     /\(\/billing|\(\/self-host|self-host/i,
-    /\b(?:mobile|iphone|android|desktop) app\b|linked computers?/i,
+    /\b(?:mobile|iphone|android|desktop) app\b|linked computers?|\bApp Store\b|\bGoogle Play\b/i,
 ]
 
 // The assistant a workspace has only once its organization gave it.

@@ -1,1 +1,1 @@
-export { Markdown } from './markdown'
+export { Markdown, type MarkdownComponents } from './markdown'
