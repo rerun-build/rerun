@@ -1,8 +1,16 @@
+import { routes } from '@/lib/routes'
 import { docsUrl, landingUrl } from '@/lib/site'
 import { isWhiteLabel, type Brand } from '@rerun/contracts'
 
+// The help center the app serves on an organization's address.
+export function helpCenterUrl(brand: Brand): string | null {
+    return brand.appUrl ? `${brand.appUrl}${routes.helpCenter}` : null
+}
+
+// An organization's own help center, unless it links one of its own.
 export function brandDocsUrl(brand: Brand): string | null {
-    return isWhiteLabel(brand) ? brand.links.docs : docsUrl()
+    if (!isWhiteLabel(brand)) return docsUrl()
+    return brand.links.docs ?? helpCenterUrl(brand)
 }
 
 // Both or neither: the sentence that links them names the two.

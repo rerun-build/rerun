@@ -14,6 +14,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { useErrorText } from '@/hooks/useErrorText'
 import { CONSOLE_BRAND_THEME, type PreviewSurface } from '@/ee/lib/organizations/console-routes'
 import type { BrandPictures } from '@/ee/services/organization-settings.service'
+import { helpCenterUrl } from '@/lib/brand/links'
 import { ArrowRightIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { LOGO_MAX_BYTES } from '@/lib/workspace/logo-input'
@@ -313,7 +314,7 @@ export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, chief
                                 <Field label={t('support')} htmlFor="brand-support" helperText={t('supportHint')} error={problemText('supportEmail')}>
                                     <Input id="brand-support" type="email" placeholder={t('supportPlaceholder')} value={draft.supportEmail} aria-invalid={!!problems.supportEmail || undefined} onChange={event => set('supportEmail', event.target.value)} />
                                 </Field>
-                                <LinkField name="docsUrl" label={t('docs')} value={draft.docsUrl} error={problemText('docsUrl')} onChange={value => set('docsUrl', value)} />
+                                <LinkField name="docsUrl" label={t('docs')} placeholder={helpCenterUrl(brand) ?? undefined} value={draft.docsUrl} error={problemText('docsUrl')} onChange={value => set('docsUrl', value)} />
                             </fieldset>
                         </Section>
                         <Section title={t('legal')}>
@@ -346,10 +347,10 @@ export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, chief
     )
 }
 
-function LinkField({ name, label, hint, value, error, onChange }: { name: keyof BrandFields; label: string; hint?: string; value: string; error?: string; onChange: (value: string) => void }) {
+function LinkField({ name, label, hint, placeholder = 'https://', value, error, onChange }: { name: keyof BrandFields; label: string; hint?: string; placeholder?: string; value: string; error?: string; onChange: (value: string) => void }) {
     return (
         <Field label={label} optional htmlFor={`brand-${name}`} helperText={hint} error={error}>
-            <Input id={`brand-${name}`} inputMode="url" placeholder="https://" value={value} aria-invalid={!!error || undefined} onChange={event => onChange(event.target.value)} />
+            <Input id={`brand-${name}`} inputMode="url" placeholder={placeholder} value={value} aria-invalid={!!error || undefined} onChange={event => onChange(event.target.value)} />
         </Field>
     )
 }

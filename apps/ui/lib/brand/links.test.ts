@@ -12,12 +12,13 @@ describe('brand links', () => {
 
     it('never sends the client of an organization to a page of Rerun', () => {
         expect(brandDocsUrl(agency())).toBeNull()
+        expect(brandDocsUrl({ ...agency(), appUrl: 'https://app.nordlys.example' })).toBe('https://app.nordlys.example/help')
         expect(brandTerms(agency())).toBeNull()
         expect(brandTerms(agency({ terms: 'https://nordlys.example/terms' }))).toBeNull()
     })
 
     it('links the pages of the organization', () => {
-        expect(brandDocsUrl(agency({ docs: 'https://help.nordlys.example' }))).toBe('https://help.nordlys.example')
+        expect(brandDocsUrl({ ...agency({ docs: 'https://help.nordlys.example' }), appUrl: 'https://app.nordlys.example' })).toBe('https://help.nordlys.example')
         expect(brandTerms(agency({ terms: 'https://n.example/t', privacy: 'https://n.example/p' }))).toEqual({ terms: 'https://n.example/t', privacy: 'https://n.example/p' })
     })
 })
