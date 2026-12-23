@@ -9,6 +9,7 @@ import {
     type AgentArchivePlan,
     type AgentShareContents,
     type AgentShareInclude,
+    type AgentSharePlan,
     type AgentSharePreview,
 } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
@@ -39,13 +40,7 @@ export async function shareUrl(token: string, workspaceId: number): Promise<stri
 
 // What the form needs to let someone decide: the three buckets priced, and everything about the
 // copy that nobody can see once the tarball is closed.
-export type AgentSharePlan = {
-    agentName: string
-    contents: AgentShareContents
-    warnings: string[]
-    envKeyCount: number
-    mcpAuthCount: number
-}
+export type { AgentSharePlan } from '@rerun/contracts'
 
 // Neither the Space database (`shared-db/shared.db`) nor the Space files (`shared/`) are in the
 // engine's archive roots, so an agent that works out of them arrives amnesiac. Nothing in the plan

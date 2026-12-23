@@ -1,13 +1,13 @@
 'use server'
 
-import { agentShareIncludeSchema, type AgentSharePreview } from '@rerun/contracts'
+import { agentShareIncludeSchema, type AgentShareLink, type AgentSharePlan, type AgentSharePreview } from '@rerun/contracts'
 import { z } from 'zod'
 import { getAdminEmail } from '@/lib/auth/admin'
 import { actorFromContext, keepVisible } from '@/app/api/_auth/access'
-import { assertPermissionOnAgent, assertPermissionInSpace } from '@/app/api/_auth/permissions'
+import { assertPermissionInSpace } from '@/app/api/_auth/permissions'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { assertCanManageShare, shareManageableAgentIds } from '@/lib/agents/share-access'
-import { createAgentShare, planAgentShare, type AgentSharePlan } from '@/lib/agents/share-create'
+import { createCoworkerCopyLink, planCoworkerCopy } from '@/app/api/_services/agent-share.service'
 import { installAgentShare, type AgentShareInstallOutcome } from '@/lib/agents/share-install'
 import { readBoardAgents } from '@/app/api/_services/agent.service'
 import type { IsoAgent } from '@/lib/board/types'
@@ -28,8 +28,7 @@ export async function planAgentShareAction(agentId: string): Promise<ActionResul
     try {
         await requireFeatureContext('shareLinks')
         const id = z.string().uuid().parse(agentId)
-        const { workspace_id } = (await assertPermissionOnAgent(id, 'coworkers.share')).agent
-        return { ok: true, plan: await planAgentShare(createServiceRoleClient(), id, workspace_id) }
+        return { ok: true, plan: await planCoworkerCopy(await requireWorkspaceContext(), id) }
     } catch (err) {
         return failureOf(err, 'inspectCoworkerFailed')
     }
@@ -37,14 +36,11 @@ export async function planAgentShareAction(agentId: string): Promise<ActionResul
 
 const createInputSchema = z.object({ agentId: z.string().uuid(), include: agentShareIncludeSchema })
 
-export async function createAgentShareAction(input: unknown): Promise<ActionResult<{ url: string; warnings: string[]; reused: boolean }>> {
+export async function createAgentShareAction(input: unknown): Promise<ActionResult<AgentShareLink>> {
     try {
         await requireFeatureContext('shareLinks')
         const { agentId, include } = createInputSchema.parse(input)
-        const ctx = await requireWorkspaceContext()
-        await assertPermissionOnAgent(agentId, 'coworkers.share', actorFromContext(ctx))
-        const { url, warnings, reused } = await createAgentShare(ctx.supabase, { agentRowId: agentId, workspaceId: ctx.workspace.id, userId: ctx.userId, include })
-        return { ok: true, url, warnings, reused }
+        return { ok: true, ...(await createCoworkerCopyLink(await requireWorkspaceContext(), agentId, include)) }
     } catch (err) {
         return failureOf(err, 'createShareLinkFailed')
     }

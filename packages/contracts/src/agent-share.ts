@@ -58,7 +58,24 @@ export const shareBucketSchema = z.object({
     bytes: z.number().int().nonnegative(),
 })
 export type ShareBucket = z.infer<typeof shareBucketSchema>
-export type AgentShareContents = { memories: ShareBucket; database: ShareBucket; files: ShareBucket }
+export const agentShareContentsSchema = z.object({ memories: shareBucketSchema, database: shareBucketSchema, files: shareBucketSchema })
+export type AgentShareContents = z.infer<typeof agentShareContentsSchema>
+
+// What a copy would carry, read before its link exists: the sharer decides on these numbers.
+export const agentSharePlanSchema = z.object({
+    agentName: z.string(),
+    contents: agentShareContentsSchema,
+    warnings: z.array(z.string()),
+    envKeyCount: z.number().int().nonnegative(),
+    mcpAuthCount: z.number().int().nonnegative(),
+})
+export type AgentSharePlan = z.infer<typeof agentSharePlanSchema>
+
+export const agentShareLinkRequestSchema = z.object({ include: agentShareIncludeSchema })
+
+// `reused`: the same choices already made a link that still works, handed back rather than a second one.
+export const agentShareLinkSchema = z.object({ url: z.string(), warnings: z.array(z.string()), reused: z.boolean() })
+export type AgentShareLink = z.infer<typeof agentShareLinkSchema>
 
 export function shareContents(plan: AgentArchivePlan): AgentShareContents {
     const bucket = (match: (path: string) => boolean): ShareBucket => {
@@ -89,11 +106,7 @@ export const agentSharePreviewSchema = z.object({
     envKeyCount: z.number().int().nonnegative().default(0),
     mcpAuthCount: z.number().int().nonnegative().default(0),
     include: agentShareIncludeSchema,
-    contents: z.object({
-        memories: shareBucketSchema,
-        database: shareBucketSchema,
-        files: shareBucketSchema,
-    }),
+    contents: agentShareContentsSchema,
     // A snapshot ages, and the recipient is the one who should get to judge by how much.
     capturedAt: z.string(),
     sharedBy: z.string().nullable().default(null),

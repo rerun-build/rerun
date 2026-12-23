@@ -3616,6 +3616,300 @@
                 "x-mobile-api": "listAgentConversations"
             }
         },
+        "/api/v1/agents/{id}/copy": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "agentName": {
+                                            "type": "string"
+                                        },
+                                        "contents": {
+                                            "properties": {
+                                                "database": {
+                                                    "properties": {
+                                                        "bytes": {
+                                                            "maximum": 9007199254740991,
+                                                            "minimum": 0,
+                                                            "type": "integer"
+                                                        },
+                                                        "count": {
+                                                            "maximum": 9007199254740991,
+                                                            "minimum": 0,
+                                                            "type": "integer"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "count",
+                                                        "bytes"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "files": {
+                                                    "properties": {
+                                                        "bytes": {
+                                                            "maximum": 9007199254740991,
+                                                            "minimum": 0,
+                                                            "type": "integer"
+                                                        },
+                                                        "count": {
+                                                            "maximum": 9007199254740991,
+                                                            "minimum": 0,
+                                                            "type": "integer"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "count",
+                                                        "bytes"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "memories": {
+                                                    "properties": {
+                                                        "bytes": {
+                                                            "maximum": 9007199254740991,
+                                                            "minimum": 0,
+                                                            "type": "integer"
+                                                        },
+                                                        "count": {
+                                                            "maximum": 9007199254740991,
+                                                            "minimum": 0,
+                                                            "type": "integer"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "count",
+                                                        "bytes"
+                                                    ],
+                                                    "type": "object"
+                                                }
+                                            },
+                                            "required": [
+                                                "memories",
+                                                "database",
+                                                "files"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "envKeyCount": {
+                                            "maximum": 9007199254740991,
+                                            "minimum": 0,
+                                            "type": "integer"
+                                        },
+                                        "mcpAuthCount": {
+                                            "maximum": 9007199254740991,
+                                            "minimum": 0,
+                                            "type": "integer"
+                                        },
+                                        "warnings": {
+                                            "items": {
+                                                "type": "string"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "agentName",
+                                        "contents",
+                                        "warnings",
+                                        "envKeyCount",
+                                        "mcpAuthCount"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "planCoworkerCopy"
+            },
+            "post": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "include": {
+                                        "properties": {
+                                            "database": {
+                                                "default": false,
+                                                "type": "boolean"
+                                            },
+                                            "files": {
+                                                "default": true,
+                                                "type": "boolean"
+                                            },
+                                            "memories": {
+                                                "default": false,
+                                                "type": "boolean"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                },
+                                "required": [
+                                    "include"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "reused": {
+                                            "type": "boolean"
+                                        },
+                                        "url": {
+                                            "type": "string"
+                                        },
+                                        "warnings": {
+                                            "items": {
+                                                "type": "string"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "url",
+                                        "warnings",
+                                        "reused"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "createCoworkerCopyLink"
+            }
+        },
         "/api/v1/agents/{id}/desktop": {
             "post": {
                 "parameters": [

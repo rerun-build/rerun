@@ -32,6 +32,7 @@ import { machineHealthViewSchema, machineSaturationViewSchema } from './health.j
 import { planNudgeRecordSchema, planNudgeStateSchema } from './plan-nudge.js'
 import { markWhatsNewSeenSchema, whatsNewFeedSchema, whatsNewQuerySchema } from './whats-new.js'
 import { referralViewSchema } from './referral.js'
+import { agentShareLinkRequestSchema, agentShareLinkSchema, agentSharePlanSchema } from './agent-share.js'
 import { coworkerShareCardQuerySchema, coworkerSharedSchema, coworkerShareViewSchema } from './coworker-share.js'
 import { rewindCardQuerySchema, rewindSharedSchema, rewindViewSchema } from './rewind.js'
 import { freeMachineStorageRequestSchema, machineStorageQuerySchema, machineStorageViewSchema } from './storage.js'
@@ -324,6 +325,10 @@ export const mobileApi = {
     getCoworkerShareCard: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/share/card', query: coworkerShareCardQuerySchema, response: 'bytes', errors: { 404: hubErrorSchema } }),
     shareCoworker: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/share', response: coworkerSharedSchema, errors: { 404: hubErrorSchema } }),
     unshareCoworker: hubEndpoint({ method: 'DELETE', path: '/api/v1/agents/{id}/share', response: 'none', errors: { 404: hubErrorSchema } }),
+    // « Send the coworker »: what a copy of it would carry, then the link that hands that copy to one person.
+    // 403 for a member who may not share it, who keeps its stats.
+    planCoworkerCopy: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/copy', response: agentSharePlanSchema, errors: { 403: hubErrorSchema, 404: hubErrorSchema } }),
+    createCoworkerCopyLink: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/copy', body: agentShareLinkRequestSchema, response: agentShareLinkSchema, errors: { 403: hubErrorSchema, 404: hubErrorSchema } }),
     // The coworker's own email address, the Chief of Staff's under `foreman`: null when the install sends no mail.
     getAgentEmail: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/email', response: coworkerEmailViewSchema }),
     listAgentFiles: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/files', response: coworkerFilesSchema }),

@@ -12,6 +12,8 @@ const brain: FeatureNeed = { feature: 'brain' }
 // its client. The app shows what the hub answers: a closed feature is a 403 it already handles.
 const CALL_NEEDS: Partial<Record<MobileCall, FeatureNeed>> = {
     createAgent: { feature: 'createCoworkers' },
+    planCoworkerCopy: { feature: 'shareLinks' },
+    createCoworkerCopyLink: { feature: 'shareLinks' },
     checkCoworkerAddress: { feature: 'createCoworkers' },
     createBox: { feature: 'createCoworkers' },
     deleteAgent: { feature: 'createCoworkers' },

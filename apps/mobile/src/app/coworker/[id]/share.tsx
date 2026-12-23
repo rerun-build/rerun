@@ -1,18 +1,19 @@
 import type { CoworkerShareFormat, CoworkerShareView } from '@rerun/contracts'
 import { Image } from 'expo-image'
 import { router, useLocalSearchParams } from 'expo-router'
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { Alert, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native'
-import Animated, { interpolate, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated'
+import Animated, { FadeIn, interpolate, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
 import { coworkerCardUrl, downloadCoworkerCard, fetchCoworkerShare, shareCoworker, unshareCoworker } from '@/api/coworker-share'
 import { fileHeaders } from '@/api/files'
 import { useAuth } from '@/auth/AuthProvider'
+import { CoworkerCopy } from '@/components/share/CoworkerCopy'
 import { canSaveImage, saveImage } from '@/components/share/save-image'
 import { copyLink, shareByMessages, shareByWhatsApp, shareWithSystem, type SharePayload } from '@/components/share/share-actions'
-import { ShareBar, type ShareTarget } from '@/components/share/ShareBar'
+import { SHARE_ROW_HEIGHT, ShareBar, type ShareTarget } from '@/components/share/ShareBar'
 import { ShareToast, toastOf, type ToastSignal } from '@/components/share/ShareToast'
 import { AppText } from '@/components/ui/AppText'
 import { Button } from '@/components/ui/Button'
@@ -24,6 +25,7 @@ import { Skeleton } from '@/components/ui/Skeleton'
 import { useHub } from '@/data/hub-store'
 import { hubAssetUrl } from '@/lib/hub-asset'
 import { offsetFromStart } from '@/lib/reading-direction'
+import { MOTION } from '@/theme/motion'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 
@@ -31,12 +33,14 @@ const GAP = 14
 const CORNER = 18
 const SIDE_ROOM = 72
 const DOTS_HEIGHT = 28
-const SHARE_ROW_HEIGHT = 118
 const RESTING_SCALE = 0.94
 const RESTING_OPACITY = 0.7
 
-// A coworker's share sheet: its cards as a story or a square, the centred one sent where the row
-// says. The link only goes out once its page is public, which is asked the first time.
+type ShareChoice = 'copy' | 'stats'
+
+// A coworker's share sheet, as the web's dialog: send a copy of the coworker, or show its stats as cards,
+// a story or a square, the centred one sent where the row says. The link of its page only goes out once
+// the page is public, which is asked the first time.
 export default function CoworkerShareSheet() {
     const { id } = useLocalSearchParams<{ id: string }>()
     const t = useTranslations('mobileCoworker.share')
@@ -47,6 +51,9 @@ export default function CoworkerShareSheet() {
     const { session, me } = useAuth()
     const caller = session?.access_token && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
     const { value: view, failed, reload } = useHub<CoworkerShareView>(caller && id ? `coworker-share:${caller.workspaceId}:${id}` : null, () => fetchCoworkerShare(caller!, id))
+    const [choice, setChoice] = useState<ShareChoice>('copy')
+    // A member who may not send the coworker only has its stats: the sheet drops the choice.
+    const [canSend, setCanSend] = useState(true)
     const [format, setFormat] = useState<CoworkerShareFormat>('story')
     const [index, setIndex] = useState(0)
     const [stage, setStage] = useState(0)
@@ -174,7 +181,7 @@ export default function CoworkerShareSheet() {
                 <AppText variant="headline" numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ flex: 1, textAlign: 'center', paddingHorizontal: spacing.sm }}>
                     {t('title', { name: view?.name ?? '' })}
                 </AppText>
-                {isShared ? (
+                {choice === 'stats' && isShared ? (
                     <NativeMenu glass="circle" label={t('more')} trigger={<CircleTrigger symbol="ellipsis" />}>
                         <MenuItem label={t('stopSharing')} icon="link" destructive onPress={stopSharing} />
                     </NativeMenu>
@@ -182,45 +189,57 @@ export default function CoworkerShareSheet() {
                     <View style={{ width: GLASS_BUTTON_SIZE }} />
                 )}
             </View>
-            <View style={{ paddingHorizontal: spacing.xl, paddingTop: spacing.md }}>
-                <SegmentedControl
-                    options={[
-                        { value: 'story', label: t('story') },
-                        { value: 'square', label: t('square') },
-                    ]}
-                    value={format}
-                    onChange={switchFormat}
-                />
-            </View>
-            <View style={{ flex: 1, paddingTop: spacing.lg }} onLayout={(event: LayoutChangeEvent) => setStage(Math.max(0, event.nativeEvent.layout.height - spacing.lg - DOTS_HEIGHT))}>
-                {stage > 0 && view && caller ? (
-                    <Animated.FlatList
-                        key={format}
-                        data={cards}
-                        horizontal
-                        keyExtractor={item => item}
-                        showsHorizontalScrollIndicator={false}
-                        snapToInterval={step}
-                        decelerationRate="fast"
-                        disableIntervalMomentum
-                        onScroll={onScroll}
-                        scrollEventThrottle={16}
-                        onMomentumScrollEnd={event => setIndex(Math.round(offsetFromStart(event.nativeEvent) / step))}
-                        contentContainerStyle={{ paddingHorizontal: inset, gap: GAP, alignItems: 'center' }}
-                        renderItem={({ item, index: position }) => (
-                            <CardSlide uri={coworkerCardUrl(id, item, format)} cacheKey={`${coworkerCardUrl(id, item, format)}|${view.link}|${drawnAt}`} headers={fileHeaders(caller)} width={cardWidth} height={cardHeight} position={position} step={step} scrollX={scrollX} label={t('card', { label: t(`label.${item}`), index: position + 1, count: cards.length })} />
-                        )}
+            {canSend ? (
+                <View style={{ paddingHorizontal: spacing.xl, paddingTop: spacing.md }}>
+                    <SegmentedControl
+                        options={[
+                            { value: 'copy', label: t('choice.copy') },
+                            { value: 'stats', label: t('choice.stats') },
+                        ]}
+                        value={choice}
+                        onChange={setChoice}
                     />
-                ) : failed && !view ? (
-                    <LoadFailed onRetry={() => void reload()} />
-                ) : (
-                    stage > 0 && <LoadingCards width={cardWidth} height={cardHeight} gap={GAP} />
-                )}
-                {view && <Dots count={cards.length} active={index} />}
-            </View>
-            <ShareBar targets={targets} layout="scroll" disabled={!view || busy} bottomInset={insets.bottom} />
-            <ShareToast signal={toast} bottom={insets.bottom + SHARE_ROW_HEIGHT + spacing.md} />
+                </View>
+            ) : null}
+            {choice === 'copy' && canSend && caller ? (
+                <CoworkerCopy
+                    caller={caller}
+                    agentId={id}
+                    bottomInset={insets.bottom}
+                    onRefused={() => {
+                        setCanSend(false)
+                        setChoice('stats')
+                    }}
+                />
+            ) : (
+                <StatsPane>
+                    <View style={{ paddingHorizontal: spacing.xl, paddingTop: spacing.md }}>
+                        <SegmentedControl
+                            options={[
+                                { value: 'story', label: t('story') },
+                                { value: 'square', label: t('square') },
+                            ]}
+                            value={format}
+                            onChange={switchFormat}
+                        />
+                    </View>
+                    <View style={{ flex: 1, paddingTop: spacing.lg }} onLayout={(event: LayoutChangeEvent) => setStage(Math.max(0, event.nativeEvent.layout.height - spacing.lg - DOTS_HEIGHT))}>
+                        {stage > 0 && view && caller ? <Animated.FlatList key={format} data={cards} horizontal keyExtractor={item => item} showsHorizontalScrollIndicator={false} snapToInterval={step} decelerationRate="fast" disableIntervalMomentum onScroll={onScroll} scrollEventThrottle={16} onMomentumScrollEnd={event => setIndex(Math.round(offsetFromStart(event.nativeEvent) / step))} contentContainerStyle={{ paddingHorizontal: inset, gap: GAP, alignItems: 'center' }} renderItem={({ item, index: position }) => <CardSlide uri={coworkerCardUrl(id, item, format)} cacheKey={`${coworkerCardUrl(id, item, format)}|${view.link}|${drawnAt}`} headers={fileHeaders(caller)} width={cardWidth} height={cardHeight} position={position} step={step} scrollX={scrollX} label={t('card', { label: t(`label.${item}`), index: position + 1, count: cards.length })} />} /> : failed && !view ? <LoadFailed onRetry={() => void reload()} /> : stage > 0 && <LoadingCards width={cardWidth} height={cardHeight} gap={GAP} />}
+                        {view && <Dots count={cards.length} active={index} />}
+                    </View>
+                    <ShareBar targets={targets} layout="scroll" disabled={!view || busy} bottomInset={insets.bottom} />
+                    <ShareToast signal={toast} bottom={insets.bottom + SHARE_ROW_HEIGHT + spacing.md} />
+                </StatsPane>
+            )}
         </View>
+    )
+}
+
+function StatsPane({ children }: { children: ReactNode }) {
+    return (
+        <Animated.View entering={FadeIn.duration(MOTION.base)} style={{ flex: 1 }}>
+            {children}
+        </Animated.View>
     )
 }
 

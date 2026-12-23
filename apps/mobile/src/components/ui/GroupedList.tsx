@@ -148,6 +148,8 @@ export function SettingsRow({ label, value, valueIcon, loading, icon, accessory,
 
 type SwitchRowProps = {
     label: string
+    // A muted line under the label.
+    detail?: string
     icon?: IconName
     value: boolean
     onValueChange: (value: boolean) => void
@@ -155,15 +157,22 @@ type SwitchRowProps = {
     testID?: string
 }
 
-export function SwitchRow({ label, icon, value, onValueChange, disabled, testID }: SwitchRowProps) {
+export function SwitchRow({ label, detail, icon, value, onValueChange, disabled, testID }: SwitchRowProps) {
     const theme = useTheme()
     return (
         <View style={ROW_STYLE}>
             {icon && <RowIcon name={icon} color={theme.foreground} />}
-            <AppText variant="body" numberOfLines={1} style={[LABEL, { flex: 1 }]}>
-                {label}
-            </AppText>
-            <Switch testID={testID} value={value} onValueChange={onValueChange} disabled={disabled} accessibilityLabel={label} />
+            <View style={{ flex: 1, gap: 2 }}>
+                <AppText variant="body" numberOfLines={1} style={LABEL}>
+                    {label}
+                </AppText>
+                {detail ? (
+                    <AppText variant="footnote" tone="muted" numberOfLines={1}>
+                        {detail}
+                    </AppText>
+                ) : null}
+            </View>
+            <Switch testID={testID} value={value} onValueChange={onValueChange} disabled={disabled} accessibilityLabel={detail ? `${label}, ${detail}` : label} />
         </View>
     )
 }

@@ -12,6 +12,8 @@ export type ShareTarget = { id: ShareTargetId; label: string; icon?: IconName; l
 
 const BUTTON = 56
 const ITEM = 72
+// The bar at the default text size, for what sits above it (a toast).
+export const SHARE_ROW_HEIGHT = 118
 
 // The row of places a link or a card goes to, under a hairline at the bottom of a sheet: a row that
 // scrolls when there are more than fit (a coworker's cards), spread over the width otherwise.
