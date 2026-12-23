@@ -99,6 +99,12 @@ describe('home sections', () => {
         expect(sales.waiting).toBe(1)
     })
 
+    it('lists the coworkers of a Box waiting for you first, the others in their order', () => {
+        const team = toHomeCoworkers([agent({ id: 'a', spaceId: 'sales' }), agent({ id: 'b', spaceId: 'sales', status: 'waiting_human' }), agent({ id: 'c', spaceId: 'sales' }), agent({ id: 'd', spaceId: 'sales', status: 'waiting_human', disabledAt: '2026-10-20T00:00:00Z' })], [])
+        const [sales] = homeBoxSections(team, team, [box('sales', 'Sales')], 'Untitled Box')
+        expect(sales.members.map(member => member.id)).toEqual(['b', 'a', 'c', 'd'])
+    })
+
     it('counts the pinned coworkers of a Box, and leaves out a Box whose coworkers are all pinned', () => {
         const unpinned = coworkers.filter(coworker => coworker.id !== 'pulse' && coworker.id !== 'ledger')
         const sections = homeBoxSections(coworkers, unpinned, [box('sales', 'Sales'), box('support', 'Support'), box('empty', 'Empty')], 'Untitled Box')

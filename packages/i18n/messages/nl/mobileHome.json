@@ -15,7 +15,9 @@
         "details": "Coworker-details",
         "edit": "Vastgezette bewerken",
         "unreadLabel": "{name}, ongelezen",
-        "waitingLabel": "{name} wacht op je"
+        "waitingLabel": "{name} wacht op je",
+        "mute": "{name} dempen",
+        "unfollow": "Geplande taken niet meer volgen"
     },
     "row": {
         "label": "{name}, {line}",

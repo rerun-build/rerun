@@ -15,7 +15,9 @@
         "details": "Coworker details",
         "edit": "Edit pins",
         "unreadLabel": "{name}, unread",
-        "waitingLabel": "{name}, waiting for you"
+        "waitingLabel": "{name}, waiting for you",
+        "mute": "Mute {name}",
+        "unfollow": "Stop following its scheduled tasks"
     },
     "row": {
         "label": "{name}, {line}",

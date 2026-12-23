@@ -38,6 +38,7 @@ const SYSTEM_SYMBOLS = {
     book: 'book',
     users: 'person.2',
     'calendar-clock': 'calendar.badge.clock',
+    'bell-off': 'bell.slash',
     webhook: 'point.3.connected.trianglepath.dotted',
     monitor: 'desktopcomputer',
     share: 'square.and.arrow.up',

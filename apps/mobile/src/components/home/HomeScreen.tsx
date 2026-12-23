@@ -22,6 +22,7 @@ import { HomeHeader } from '@/components/home/HomeHeader'
 import { HomeSkeleton } from '@/components/home/HomeSkeleton'
 import { MachineBanner } from '@/components/home/MachineBanner'
 import { useMachineAway } from '@/data/machine-transition'
+import { useNotificationPrefs } from '@/data/useNotificationPrefs'
 import { RewindBanner } from '@/components/home/RewindBanner'
 import { PinnedAvatar, PinnedGrid, usePinnedCell } from '@/components/home/PinnedGrid'
 import { SortableGrid } from '@/components/home/SortableGrid'
@@ -124,6 +125,7 @@ export function HomeScreen({ sidebar = false }: { sidebar?: boolean }) {
     }
 
     const machineAway = useMachineAway()
+    const notifications = useNotificationPrefs()
     const togglePin = (coworker: HomeCoworker) => (pins.pinned.includes(coworker.id) ? pins.unpin(coworker.id) : pins.pin(coworker.id))
 
     // The machine is away: every coworker sleeps, and its line says why.
@@ -170,7 +172,7 @@ export function HomeScreen({ sidebar = false }: { sidebar?: boolean }) {
                                         <SortableGrid items={pinned} columns={cell.columns} cellWidth={cell.width} renderCell={coworker => <PinnedAvatar coworker={coworker} cell={cell} animated={false} />} onReorder={pins.reorder} />
                                     </View>
                                 ) : (
-                                    <PinnedGrid coworkers={pinned} onOpen={open} onUnpin={coworker => pins.unpin(coworker.id)} onDetails={coworker => router.push({ pathname: '/coworker/[id]', params: { id: coworker.id, name: coworker.name } })} onEdit={pinned.length > 1 ? () => setReordering(true) : undefined} />
+                                    <PinnedGrid coworkers={pinned} onOpen={open} onUnpin={coworker => pins.unpin(coworker.id)} onDetails={coworker => router.push({ pathname: '/coworker/[id]', params: { id: coworker.id, name: coworker.name } })} onEdit={pinned.length > 1 ? () => setReordering(true) : undefined} notify={{ ruleOf: notifications.ruleOf, setRule: notifications.setCoworkerRule }} />
                                 )}
                             </Animated.View>
                         )}

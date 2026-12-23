@@ -15,7 +15,9 @@
         "details": "О коллеге",
         "edit": "Изменить закрепённых",
         "unreadLabel": "{name}, не прочитано",
-        "waitingLabel": "{name} ждёт вас"
+        "waitingLabel": "{name} ждёт вас",
+        "mute": "Заглушить {name}",
+        "unfollow": "Не следить за запланированными задачами"
     },
     "row": {
         "label": "{name}, {line}",

@@ -15,7 +15,9 @@
         "details": "פרטי העמית",
         "edit": "לערוך הצמדות",
         "unreadLabel": "{name}, לא נקרא",
-        "waitingLabel": "{name} מחכה לך"
+        "waitingLabel": "{name} מחכה לך",
+        "mute": "להשתיק את {name}",
+        "unfollow": "להפסיק לעקוב אחרי המשימות המתוזמנות"
     },
     "row": {
         "label": "{name}, {line}",

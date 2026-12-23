@@ -15,7 +15,9 @@
         "details": "同事详情",
         "edit": "编辑置顶",
         "unreadLabel": "{name}，未读",
-        "waitingLabel": "{name} 在等您"
+        "waitingLabel": "{name} 在等您",
+        "mute": "将 {name} 设为免打扰",
+        "unfollow": "不再关注其计划任务"
     },
     "row": {
         "label": "{name}，{line}",

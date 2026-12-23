@@ -15,7 +15,9 @@
         "details": "تفاصيل الزميل",
         "edit": "تعديل المثبّتات",
         "unreadLabel": "{name}، غير مقروء",
-        "waitingLabel": "{name} في انتظارك"
+        "waitingLabel": "{name} في انتظارك",
+        "mute": "كتم {name}",
+        "unfollow": "إيقاف متابعة مهامه المجدولة"
     },
     "row": {
         "label": "{name}، {line}",

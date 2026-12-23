@@ -15,7 +15,9 @@
         "details": "Coworker-Details",
         "edit": "Pins bearbeiten",
         "unreadLabel": "{name}, ungelesen",
-        "waitingLabel": "{name} wartet auf dich"
+        "waitingLabel": "{name} wartet auf dich",
+        "mute": "{name} stummschalten",
+        "unfollow": "Geplanten Aufgaben nicht mehr folgen"
     },
     "row": {
         "label": "{name}, {line}",

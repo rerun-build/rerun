@@ -15,7 +15,9 @@
         "details": "Chi tiết coworker",
         "edit": "Sửa mục ghim",
         "unreadLabel": "{name}, chưa đọc",
-        "waitingLabel": "{name} đang chờ bạn"
+        "waitingLabel": "{name} đang chờ bạn",
+        "mute": "Tắt tiếng {name}",
+        "unfollow": "Ngừng theo dõi tác vụ đã lên lịch"
     },
     "row": {
         "label": "{name}, {line}",

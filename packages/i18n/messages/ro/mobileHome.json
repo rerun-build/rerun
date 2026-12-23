@@ -15,7 +15,9 @@
         "details": "Detaliile coworkerului",
         "edit": "Editați fixările",
         "unreadLabel": "{name}, necitit",
-        "waitingLabel": "{name}, vă așteaptă"
+        "waitingLabel": "{name}, vă așteaptă",
+        "mute": "Amuțiți {name}",
+        "unfollow": "Nu mai urmăriți sarcinile programate"
     },
     "row": {
         "label": "{name}, {line}",

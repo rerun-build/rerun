@@ -15,7 +15,9 @@
         "details": "Coworker ayrıntıları",
         "edit": "Sabitlenenleri düzenle",
         "unreadLabel": "{name}, okunmadı",
-        "waitingLabel": "{name}, sizi bekliyor"
+        "waitingLabel": "{name}, sizi bekliyor",
+        "mute": "{name} sessize al",
+        "unfollow": "Zamanlanmış görevlerini takip etmeyi bırak"
     },
     "row": {
         "label": "{name}, {line}",

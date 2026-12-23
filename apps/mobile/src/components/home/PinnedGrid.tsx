@@ -1,4 +1,4 @@
-import { FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, type CoworkerRule } from '@rerun/contracts'
 import { View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
@@ -9,7 +9,7 @@ import { HOME_GUTTER } from '@/components/home/CoworkerRow'
 import { AppText } from '@/components/ui/AppText'
 import { CoworkerAvatar } from '@/components/ui/CoworkerAvatar'
 import { CoworkerFace } from '@/components/ui/CoworkerFace'
-import { LongPressMenu, MenuItem } from '@/components/ui/NativeMenu'
+import { LongPressMenu, MenuItem, MenuToggle } from '@/components/ui/NativeMenu'
 import { UnreadDot } from '@/components/ui/UnreadDot'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
@@ -58,11 +58,13 @@ type PinnedGridProps = {
     onDetails: (coworker: HomeCoworker) => void
     // Absent with a single pin: there is nothing to reorder.
     onEdit?: () => void
+    // What reaches the person from a coworker, switched from its menu: null while the settings load.
+    notify?: { ruleOf: (agentId: string) => CoworkerRule | null; setRule: (agentId: string, rule: CoworkerRule) => void }
 }
 
 // The pinned coworkers in a grid at the top of the Home. A tap opens the chat, a long press the
 // system's context menu.
-export function PinnedGrid({ coworkers, onOpen, onUnpin, onDetails, onEdit }: PinnedGridProps) {
+export function PinnedGrid({ coworkers, onOpen, onUnpin, onDetails, onEdit, notify }: PinnedGridProps) {
     const cell = usePinnedCell()
     const t = useTranslations('mobileHome')
     return (
@@ -77,6 +79,7 @@ export function PinnedGrid({ coworkers, onOpen, onUnpin, onDetails, onEdit }: Pi
                             <MenuItem label={t('pinned.unpin')} icon="pin-off" onPress={() => onUnpin(coworker)} />
                             {coworker.id === FOREMAN_AGENT_ID ? null : <MenuItem label={t('pinned.details')} icon="info" onPress={() => onDetails(coworker)} />}
                             {onEdit ? <MenuItem label={t('pinned.edit')} icon="arrow-up-down" onPress={onEdit} /> : null}
+                            {notify && coworker.id !== FOREMAN_AGENT_ID ? <NotifyToggles coworker={coworker} rule={notify.ruleOf(coworker.id)} setRule={rule => notify.setRule(coworker.id, rule)} /> : null}
                         </>
                     }
                 >
@@ -85,4 +88,31 @@ export function PinnedGrid({ coworkers, onOpen, onUnpin, onDetails, onEdit }: Pi
             ))}
         </View>
     )
+}
+
+// The mode a muted coworker had before, for the second tap to give it back (Only mentions stays Only
+// mentions). Lost when the app restarts: the second tap then unmutes it to Default.
+const mutedFrom = new Map<string, CoworkerRule['mode']>()
+
+// Muting it, or no longer following its scheduled tasks: a second tap switches it back. Following shows
+// only once someone decided it, as on the web.
+function NotifyToggles({ coworker, rule, setRule }: { coworker: HomeCoworker; rule: CoworkerRule | null; setRule: (rule: CoworkerRule) => void }) {
+    const t = useTranslations('mobileHome.pinned')
+    if (!rule) return null
+    return (
+        <>
+            <MenuToggle label={t('mute', { name: coworker.name })} icon="bell-off" isOn={rule.mode === 'muted'} onChange={() => setRule({ ...rule, mode: toggleMute(coworker.id, rule.mode) })} />
+            {rule.follow !== undefined && <MenuToggle label={t('unfollow')} icon="calendar-clock" isOn={!rule.follow} onChange={() => setRule({ ...rule, follow: !rule.follow })} />}
+        </>
+    )
+}
+
+function toggleMute(coworkerId: string, mode: CoworkerRule['mode']): CoworkerRule['mode'] {
+    if (mode !== 'muted') {
+        mutedFrom.set(coworkerId, mode)
+        return 'muted'
+    }
+    const before = mutedFrom.get(coworkerId) ?? 'default'
+    mutedFrom.delete(coworkerId)
+    return before
 }

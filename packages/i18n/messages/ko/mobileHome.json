@@ -15,7 +15,9 @@
         "details": "동료 상세 정보",
         "edit": "고정 편집",
         "unreadLabel": "{name}, 읽지 않음",
-        "waitingLabel": "대기 중: {name}"
+        "waitingLabel": "대기 중: {name}",
+        "mute": "{name} 알림 끄기",
+        "unfollow": "예약된 작업 팔로우 중지"
     },
     "row": {
         "label": "{name}, {line}",

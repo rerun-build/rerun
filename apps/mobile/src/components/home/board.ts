@@ -77,12 +77,14 @@ export type HomeBoxSection = CoworkerSection<HomeCoworker, Box> & { held: number
 
 // The Home's Boxes, listing the coworkers left once the pinned ones are drawn above, while `held` counts
 // every coworker of the Box and `waiting` those of them waiting for you. A Box listed without a row is
-// one with no coworker at all: one whose coworkers are all pinned is left out.
+// one with no coworker at all: one whose coworkers are all pinned is left out. A coworker waiting for you
+// goes up to the top of its Box while it waits, as on the web: only what is shown moves.
 export function homeBoxSections(coworkers: readonly HomeCoworker[], unpinned: readonly HomeCoworker[], boxes: readonly Box[], unnamedLabel: string): HomeBoxSection[] {
     return sectionsByBox(unpinned, boxes, unnamedLabel, { keepEmpty: true })
         .map(section => {
             const inBox = coworkers.filter(coworker => coworker.spaceId === section.box.id)
-            return { ...section, held: inBox.length, waiting: inBox.filter(waitsForYou).length }
+            const members = [...section.members.filter(waitsForYou), ...section.members.filter(coworker => !waitsForYou(coworker))]
+            return { ...section, members, held: inBox.length, waiting: inBox.filter(waitsForYou).length }
         })
         .filter(section => section.members.length > 0 || section.held === 0)
 }

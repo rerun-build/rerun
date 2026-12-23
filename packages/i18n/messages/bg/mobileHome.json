@@ -15,7 +15,9 @@
         "details": "Подробности за колегата",
         "edit": "Промяна",
         "unreadLabel": "{name}, непрочетено",
-        "waitingLabel": "{name}, чака теб"
+        "waitingLabel": "{name}, чака теб",
+        "mute": "Заглуши {name}",
+        "unfollow": "Спри да следиш планираните му задачи"
     },
     "row": {
         "label": "{name}, {line}",

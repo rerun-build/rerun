@@ -15,7 +15,9 @@
         "details": "Detalles del coworker",
         "edit": "Editar fijados",
         "unreadLabel": "{name}, sin leer",
-        "waitingLabel": "{name}, te espera"
+        "waitingLabel": "{name}, te espera",
+        "mute": "Silenciar a {name}",
+        "unfollow": "Dejar de seguir sus tareas programadas"
     },
     "row": {
         "label": "{name}, {line}",

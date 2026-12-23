@@ -15,7 +15,9 @@
         "details": "同事詳細資料",
         "edit": "編輯釘選",
         "unreadLabel": "{name}，未讀",
-        "waitingLabel": "{name} 正在等您"
+        "waitingLabel": "{name} 正在等您",
+        "mute": "將 {name} 設為靜音",
+        "unfollow": "不再追蹤它的排程任務"
     },
     "row": {
         "label": "{name}，{line}",

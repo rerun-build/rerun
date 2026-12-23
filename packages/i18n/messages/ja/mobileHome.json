@@ -15,7 +15,9 @@
         "details": "コワーカーの詳細",
         "edit": "ピンを編集",
         "unreadLabel": "{name}、未読",
-        "waitingLabel": "{name}があなたを待っています"
+        "waitingLabel": "{name}があなたを待っています",
+        "mute": "{name}をミュート",
+        "unfollow": "予定タスクのフォローをやめる"
     },
     "row": {
         "label": "{name}、{line}",
