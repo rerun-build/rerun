@@ -40,6 +40,14 @@ describe('offersComputer', () => {
 })
 
 describe('computer', () => {
+    // The box's Chromium opens a GTK file dialog that Enter cancels: only its Open button hands the file
+    // to the page, so a model that typed the path and pressed Return attached nothing (RER-1659).
+    it('tells the model to confirm a file dialog with its Open button, never Enter', () => {
+        const description = build(ctxWith()).tools.computer!.description!
+        expect(description).toMatch(/Open File dialog[^.]*click its Open button/)
+        expect(description).toMatch(/Enter closes the dialog without the file/)
+    })
+
     it('looks at the screen and names the picture it kept for the model', async () => {
         const ctx = ctxWith()
         const result = await settled(act(build(ctx), { action: 'screenshot' }))
