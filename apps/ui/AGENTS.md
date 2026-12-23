@@ -71,6 +71,18 @@ quelques pages qui lisent une vraie base).
   product » du `CLAUDE.md` racine).
 - Sa page de lab (`cloud/apps/admin/app/render/lab/<sujet>/`) reste mince : elle importe ce composant
   et ne porte que des fixtures, les états (vide, texte long, erreur, désactivé…) et le toggle de thème.
+- Le parcours d'abord (décidé le 23/12/2026, RER-1616) : quand l'élément arrive au milieu d'un parcours
+  (plusieurs écrans, ou un moment qui ne saute pas aux yeux), le lab montre dès sa première version tout le
+  parcours, en étapes numérotées côte à côte (empilées sur mobile) :
+  - avant : d'où vient la personne et ce qu'elle clique (`Vault › Add an app › Google Drive`) ;
+  - l'étape prototypée, mise en avant, dans son vrai écran (le composant de l'app qui l'entoure), jamais
+    l'élément seul sur une page vide ;
+  - après : ce que son choix change (ce que le coworker voit ou fait), et où le modifier plus tard.
+
+  Un titre et une ligne par étape, un écran inchangé ou externe se résume à une tuile. Les variantes et les
+  états se changent en haut de la page et le parcours suit. Le moment se lit dans le code avant de dessiner ;
+  s'il n'est pas tranché, c'est la première question, avec le parcours sous les yeux. Un élément simple, dont
+  la place est évidente (un bouton, une icône, une carte), n'en a pas besoin.
 - Le lab est supprimé dès que le design est validé, avec ce qu'il était seul à utiliser : ce qui est
   livré se montre ensuite dans l'app elle-même (`pnpm verify:ui`) ou dans la galerie du kit
   (`/render/kit`), qui n'est pas un lab et reste.
