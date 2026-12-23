@@ -156,6 +156,7 @@ describe('assertCommandAllowed', () => {
         "./notify.sh 29 <<'EOF'\nTVGN halt at 9:39\nEOF",
         "cat notes-exec.md <<'EOF'\nhalt price\nEOF",
         'cat <<A <<-B\nhalt one\nA\n\tshutdown two\n\tB\necho done',
+        "python3 notify.py --text $'market halt\\nat open'",
     ])('reads text given as data as data %j', command => {
         expect(() => assertCommandAllowed(command)).not.toThrow()
     })
@@ -177,6 +178,7 @@ describe('assertCommandAllowed', () => {
         'cat <<EOF.x\nbody\nEOF.x\nhalt',
         "cat <<'EOF'\nno end line\nhalt",
         "echo a='x ' ; halt ; echo ' y'",
+        "echo $'x\\' ' ; halt ; echo ' y'",
         'echo hi\n"halt"',
         'if true; then "halt"; fi',
         '{ "halt"; }',

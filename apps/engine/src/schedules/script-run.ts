@@ -9,6 +9,7 @@ import { fileAuthorOf, fileRunWrites } from '../brain/files.js'
 import { sharedDir } from '../config/paths.js'
 import { startScriptRun } from '../db/repos/runs.js'
 import { childProcessEnv } from '../lib/child-env.js'
+import { commandShell, shellArgs } from '../lib/command-shell.js'
 import { nowIso } from '../lib/ids.js'
 import { logger } from '../lib/logger.js'
 import { sendNotification } from '../runtime/notify.js'
@@ -51,7 +52,8 @@ export function runShellCommand({ command, cwd, env, timeoutMs, abort }: { comma
         let killTimer: NodeJS.Timeout | undefined
         let drainTimer: NodeJS.Timeout | undefined
         let settled = false
-        const child = spawn('/bin/sh', ['-c', command], { cwd, env, detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
+        const shell = commandShell()
+        const child = spawn(shell, shellArgs(shell, command), { cwd, env, detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
         const killGroup = (signal: NodeJS.Signals) => {
             try {
                 if (child.pid) process.kill(-child.pid, signal)

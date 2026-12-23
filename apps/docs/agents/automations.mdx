@@ -87,7 +87,7 @@ A scheduled task can also run a command as it is, with no model and no credit: a
 </ParamField>
 
 <ParamField path="Command" type="string">
-  The shell command, for example `python3 scripts/sync_prices.py`. On the workspace machine it runs with the coworker's own variables and Vault secrets, like the commands the coworker runs itself.
+  The shell command, for example `python3 scripts/sync_prices.py`. On the workspace machine it runs in bash, with the coworker's own variables and Vault secrets, like the commands the coworker runs itself.
 </ParamField>
 
 <ParamField path="Folder" type="string">

@@ -336,7 +336,7 @@ Tools are built per run and gated by `config.tools` (`src/tools/registry.ts`, th
 | --- | --- | --- |
 | `filesystem` | `fs_read`, `fs_write`, `fs_list`, `fs_edit`, `fs_search` | Jailed to the agent's private `workspace/`; `fs_edit` is a surgical string-replace, `fs_search` a regex content grep; `fs_read` (and `shared_read`) of a PNG, JPEG, GIF or WebP hands the image itself to a model that sees images, scaled down to 2048px, attached to the result for the rest of the turn (Codex opens it with its own `view_image`) |
 | `shared` | `shared_read`, `shared_write`, `shared_list`, `shared_edit`, `shared_search` | Same operations on the global `shared/` space every agent can read and write: use it to pass files between agents |
-| `shell` | `shell_exec` | Runs in `workspace/` (also in `RERUN_WORKSPACE`), behind a command-policy denylist |
+| `shell` | `shell_exec` | Runs in `workspace/` (also in `RERUN_WORKSPACE`), in bash (`/bin/sh` on a machine without it, `src/lib/command-shell.ts`, like the commands of script routines), behind a command-policy denylist |
 | `web` | `web_fetch`, `web_search`, `download` | Fetch/strip a URL (a page the site refuses is read through the Rerun hub instead), search the web (through the Rerun hub), download a file into the workspace. On `claude` and `codex`, the CLI's own search replaces `web_search` |
 | `memory` | `memory_write`, `memory_recall`, `memory_delete` | Writes `.md` files + index; hybrid recall |
 | `db` | `db_query`, `db_execute`, `db_schema` | The agent's private `data/agent.db` |

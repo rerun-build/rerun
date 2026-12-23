@@ -1,10 +1,11 @@
-import { exec, type ExecOptions } from 'node:child_process'
+import { execFile, type ExecFileOptions } from 'node:child_process'
 import { promisify } from 'node:util'
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
 import { assertCommandAllowed } from '../sandbox.js'
 import { agentProcessEnv } from '../../agents/process-env.js'
 import { childProcessEnv } from '../../lib/child-env.js'
+import { commandShell, shellArgs } from '../../lib/command-shell.js'
 import { HostBreaker, hostsOf, httpFailureInOutput, networkFailureInCommand, withHostBreaker, type HostAttempt } from '../host-breaker.js'
 import type { RunContext } from '../../runtime/context.js'
 import { diskIsShortNow, workOomKills } from '../../runtime/resources/monitor.js'
@@ -14,13 +15,18 @@ import { authorMetadata, sendNotification } from '../../runtime/notify.js'
 import { guardBrainSkills } from '../../skills/brain.js'
 import { logger } from '../../lib/logger.js'
 
-export type ShellRunner = (command: string, options: ExecOptions) => Promise<{ stdout: string; stderr: string }>
+export type ShellRunner = (command: string, options: ExecFileOptions & { shell: string }) => Promise<{ stdout: string; stderr: string }>
 
-const execAsync = promisify(exec) as unknown as ShellRunner
+const execFileAsync = promisify(execFile)
+
+const runInShell: ShellRunner = async (command, { shell, ...options }) => {
+    const { stdout, stderr } = await execFileAsync(shell, shellArgs(shell, command), { ...options, encoding: 'utf8' })
+    return { stdout, stderr }
+}
 
 type ShellError = { stdout?: string; stderr?: string; message: string; code?: number | string; killed?: boolean; signal?: string }
 
-export function shellTools(ctx: RunContext, run: ShellRunner = execAsync): ToolSet {
+export function shellTools(ctx: RunContext, run: ShellRunner = runInShell): ToolSet {
     const { cwd, env: agentEnv } = agentProcessEnv(ctx.agent)
     const env = childProcessEnv(agentEnv)
     const breaker = ctx.hostBreaker ?? new HostBreaker()
@@ -39,7 +45,7 @@ export function shellTools(ctx: RunContext, run: ShellRunner = execAsync): ToolS
                 const output = await withHostBreaker(breaker, hostsOf(command), async (): Promise<HostAttempt> => {
                     const oomKillsBefore = workOomKills()
                     try {
-                        const { stdout, stderr } = await run(command, { cwd, env, timeout: timeoutMs, maxBuffer: 10_000_000, signal: ctx.abortSignal })
+                        const { stdout, stderr } = await run(command, { shell: commandShell(), cwd, env, timeout: timeoutMs, maxBuffer: 10_000_000, signal: ctx.abortSignal })
                         const text = `${stdout}${stderr ? `\n[stderr]\n${stderr}` : ''}`.slice(0, 50_000) || '(no output)'
                         return { text, failed: httpFailureInOutput(`${stdout}\n${stderr}`) }
                     } catch (e) {

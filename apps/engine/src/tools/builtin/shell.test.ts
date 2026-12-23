@@ -1,4 +1,4 @@
-import { mkdtempSync } from 'node:fs'
+import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { runTool } from '../__fixtures__/run-tool.js'
@@ -149,6 +149,29 @@ describe('shell_exec', () => {
     it('returns the output of a working command', async () => {
         const run = vi.fn(async () => ({ stdout: 'hello\n', stderr: '' }))
         expect(await exec(ctxWith(), run, 'echo hello')).toBe('hello\n')
+    })
+
+    // RER-1651: in dash, `${PIPESTATUS[0]}` was a "Bad substitution" and an array a syntax error.
+    it('runs the bash the models write', async () => {
+        const ctx = ctxWith()
+        const real = (command: string) => runTool(shellTools(ctx).shell_exec, { command, timeoutMs: 10_000 }, { toolCallId: 'call-1', messages: [] })
+        expect(await real('true | false; echo "${PIPESTATUS[0]}-${PIPESTATUS[1]}"')).toBe('0-1\n')
+        expect(await real('a=(x y); [[ ${a[1]} == y ]] && echo {1..3}')).toBe('1 2 3\n')
+    })
+
+    // Node hands the shell a socket as its stdin, and bash then ran ~/.bashrc before every command.
+    it('runs no rc file of the machine before the command', async () => {
+        const home = mkdtempSync(resolve(tmpdir(), 'rerun-shell-home-'))
+        writeFileSync(resolve(home, '.bashrc'), 'echo FROM_BASHRC\nexport PROBE=leaked\n')
+        const ctx = { ...ctxWith(), agent: { id: 'shell', env: { HOME: home }, config: { tools: {} } } }
+        const output = await runTool(shellTools(ctx).shell_exec, { command: 'echo "probe=${PROBE:-unset}"', timeoutMs: 10_000 }, { toolCallId: 'call-1', messages: [] })
+        expect(output).toBe('probe=unset\n')
+    })
+
+    it('hands its commands to bash', async () => {
+        const run = vi.fn(async () => ({ stdout: '', stderr: '' }))
+        await exec(ctxWith(), run, 'true')
+        expect(run).toHaveBeenCalledWith('true', expect.objectContaining({ shell: '/bin/bash' }))
     })
 
     it('undoes a change its command made to a skill of the Brain, and tells the coworker why', async () => {

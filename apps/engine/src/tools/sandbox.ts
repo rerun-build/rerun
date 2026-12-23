@@ -97,7 +97,7 @@ function withoutData(command: string): string {
             text += command.slice(i, i + 2)
             i += 2
         } else if (char === "'" || char === '"') {
-            const end = closingQuote(command, i)
+            const end = closingQuote(command, i, isAnsiCQuote(command, i))
             if (end < 0) return text + command.slice(i)
             const inside = command.slice(i + 1, end)
             const isData = /\s/.test(inside) && (char === "'" || !RUNS_A_COMMAND.test(inside))
@@ -127,10 +127,15 @@ function withoutData(command: string): string {
     return text
 }
 
-function closingQuote(command: string, start: number): number {
+// bash reads `$'…'` with its escapes: `\'` does not close it.
+function isAnsiCQuote(command: string, start: number): boolean {
+    return command[start] === "'" && command[start - 1] === '$' && command[start - 2] !== '\\'
+}
+
+function closingQuote(command: string, start: number, escapes = command[start] === '"'): number {
     const quote = command[start]
     for (let i = start + 1; i < command.length; i++) {
-        if (quote === '"' && command[i] === '\\') i++
+        if (escapes && command[i] === '\\') i++
         else if (command[i] === quote) return i
     }
     return -1

@@ -77,6 +77,12 @@ describe('running a command', () => {
         expect(Date.now() - started).toBeLessThan(5_000)
     })
 
+    // RER-1651: a routine's command ran in dash, where this was a "Bad substitution".
+    it('runs in bash', async () => {
+        const result = await runShellCommand({ command: 'true | false; echo "${PIPESTATUS[0]}-${PIPESTATUS[1]}"; a=(x y); echo ${a[1]}', cwd: tmpdir(), env, timeoutMs: 10_000 })
+        expect(result).toMatchObject({ exitCode: 0, output: '0-1\ny\n', error: null })
+    })
+
     it('keeps only the end of a long output', async () => {
         const result = await runShellCommand({ command: `yes line | head -n 40000; echo the-end`, cwd: tmpdir(), env, timeoutMs: 10_000 })
         expect(result.output.startsWith(SCRIPT_OUTPUT_CUT_MARK)).toBe(true)
