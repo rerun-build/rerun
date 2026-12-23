@@ -113,6 +113,20 @@
         "posting": "Đăng bài",
         "askBeforePosting": "Hỏi trước khi đăng"
     },
+    "driveAccess": {
+        "title": "Quyền truy cập",
+        "wholeDrive": "Toàn bộ Drive",
+        "someFolders": "Một số thư mục",
+        "folderCount": "{count, plural, other {# thư mục}}",
+        "search": "Tìm thư mục",
+        "myDrive": "My Drive",
+        "empty": "Không có thư mục",
+        "noResults": "Không tìm thấy thư mục",
+        "pickOne": "Chọn một thư mục",
+        "save": "Lưu",
+        "failed": "Không thể lưu thay đổi",
+        "loadFailed": "Không tải được các thư mục"
+    },
     "paidApp": {
         "accounts": "Tài khoản",
         "status": {

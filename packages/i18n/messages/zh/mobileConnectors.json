@@ -113,6 +113,20 @@
         "posting": "发帖",
         "askBeforePosting": "发帖前询问"
     },
+    "driveAccess": {
+        "title": "访问权限",
+        "wholeDrive": "整个 Google Drive",
+        "someFolders": "部分文件夹",
+        "folderCount": "{count, plural, other {# 个文件夹}}",
+        "search": "搜索文件夹",
+        "myDrive": "我的云端硬盘",
+        "empty": "没有文件夹",
+        "noResults": "未找到文件夹",
+        "pickOne": "请选择一个文件夹",
+        "save": "保存",
+        "failed": "无法保存更改",
+        "loadFailed": "无法加载文件夹"
+    },
     "paidApp": {
         "accounts": "账号",
         "status": {

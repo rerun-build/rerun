@@ -113,6 +113,20 @@
         "posting": "投稿",
         "askBeforePosting": "投稿前に確認"
     },
+    "driveAccess": {
+        "title": "アクセス",
+        "wholeDrive": "ドライブ全体",
+        "someFolders": "一部のフォルダ",
+        "folderCount": "{count, plural, other {#個のフォルダ}}",
+        "search": "フォルダを検索",
+        "myDrive": "マイドライブ",
+        "empty": "フォルダがありません",
+        "noResults": "フォルダが見つかりません",
+        "pickOne": "フォルダを選択",
+        "save": "保存",
+        "failed": "変更を保存できませんでした",
+        "loadFailed": "フォルダーを読み込めませんでした"
+    },
     "paidApp": {
         "accounts": "アカウント",
         "status": {

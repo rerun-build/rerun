@@ -113,6 +113,20 @@
         "posting": "Gönderi paylaşma",
         "askBeforePosting": "Paylaşmadan önce sor"
     },
+    "driveAccess": {
+        "title": "Erişim",
+        "wholeDrive": "Tüm Drive",
+        "someFolders": "Bazı klasörler",
+        "folderCount": "{count, plural, one {# klasör} other {# klasör}}",
+        "search": "Klasör ara",
+        "myDrive": "Drive'ım",
+        "empty": "Klasör yok",
+        "noResults": "Klasör bulunamadı",
+        "pickOne": "Bir klasör seçin",
+        "save": "Kaydet",
+        "failed": "Değişiklik kaydedilemedi",
+        "loadFailed": "Klasörler yüklenemedi"
+    },
     "paidApp": {
         "accounts": "Hesaplar",
         "status": {

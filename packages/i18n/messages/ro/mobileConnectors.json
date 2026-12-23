@@ -113,6 +113,20 @@
         "posting": "Postare",
         "askBeforePosting": "Întrebați înainte"
     },
+    "driveAccess": {
+        "title": "Acces",
+        "wholeDrive": "Tot Drive-ul",
+        "someFolders": "Anumite foldere",
+        "folderCount": "{count, plural, one {# folder} few {# foldere} other {# de foldere}}",
+        "search": "Căutați foldere",
+        "myDrive": "My Drive",
+        "empty": "Niciun folder",
+        "noResults": "Niciun folder găsit",
+        "pickOne": "Alegeți un folder",
+        "save": "Salvați",
+        "failed": "Modificarea nu a putut fi salvată",
+        "loadFailed": "Nu am putut încărca folderele"
+    },
     "paidApp": {
         "accounts": "Conturi",
         "status": {

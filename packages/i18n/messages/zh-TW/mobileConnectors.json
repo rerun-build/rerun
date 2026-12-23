@@ -113,6 +113,20 @@
         "posting": "發文",
         "askBeforePosting": "發文前先詢問"
     },
+    "driveAccess": {
+        "title": "存取權限",
+        "wholeDrive": "整個 Drive",
+        "someFolders": "部分資料夾",
+        "folderCount": "{count, plural, other {# 個資料夾}}",
+        "search": "搜尋資料夾",
+        "myDrive": "我的 Drive",
+        "empty": "沒有資料夾",
+        "noResults": "找不到資料夾",
+        "pickOne": "請選擇資料夾",
+        "save": "儲存",
+        "failed": "無法儲存變更",
+        "loadFailed": "無法載入資料夾"
+    },
     "paidApp": {
         "accounts": "帳號",
         "status": {

@@ -113,6 +113,20 @@
         "posting": "Publicación",
         "askBeforePosting": "Preguntar antes de publicar"
     },
+    "driveAccess": {
+        "title": "Acceso",
+        "wholeDrive": "Todo Drive",
+        "someFolders": "Algunas carpetas",
+        "folderCount": "{count, plural, one {# carpeta} many {# carpetas} other {# carpetas}}",
+        "search": "Buscar carpetas",
+        "myDrive": "Mi unidad",
+        "empty": "Sin carpetas",
+        "noResults": "Sin resultados",
+        "pickOne": "Elige una carpeta",
+        "save": "Guardar",
+        "failed": "No se pudo guardar el cambio",
+        "loadFailed": "No se pudieron cargar las carpetas"
+    },
     "paidApp": {
         "accounts": "Cuentas",
         "status": {

@@ -149,6 +149,7 @@ function App() {
                                             <Stack.Screen name="connectors/[category]" />
                                             <Stack.Screen name="connectors/connect" options={sheetOptions(scheme, 'fitToContents')} />
                                             <Stack.Screen name="connectors/entry" options={sheetOptions(scheme, 'fitToContents')} />
+                                            <Stack.Screen name="connectors/drive-folders" options={sheetOptions(scheme, [1])} />
                                             <Stack.Screen name="connectors/own" options={sheetOptions(scheme, 'fitToContents')} />
                                             <Stack.Screen name="box/[id]" />
                                             <Stack.Screen name="brain/index" />

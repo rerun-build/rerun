@@ -113,6 +113,20 @@
         "posting": "النشر",
         "askBeforePosting": "اسأل قبل النشر"
     },
+    "driveAccess": {
+        "title": "الوصول",
+        "wholeDrive": "كامل Google Drive",
+        "someFolders": "بعض المجلدات",
+        "folderCount": "{count, plural, zero {لا مجلدات} one {مجلد واحد} two {مجلدان} few {# مجلدات} many {# مجلدًا} other {# مجلد}}",
+        "search": "ابحث في المجلدات",
+        "myDrive": "My Drive",
+        "empty": "لا توجد مجلدات",
+        "noResults": "لم يتم العثور على مجلد",
+        "pickOne": "اختر مجلدًا",
+        "save": "احفظ",
+        "failed": "تعذر حفظ التغيير",
+        "loadFailed": "تعذّر تحميل المجلدات"
+    },
     "paidApp": {
         "accounts": "الحسابات",
         "status": {

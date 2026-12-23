@@ -113,6 +113,20 @@
         "posting": "Posten",
         "askBeforePosting": "Vor dem Posten fragen"
     },
+    "driveAccess": {
+        "title": "Zugriff",
+        "wholeDrive": "Ganzes Drive",
+        "someFolders": "Einige Ordner",
+        "folderCount": "{count, plural, one {# Ordner} other {# Ordner}}",
+        "search": "Ordner suchen",
+        "myDrive": "Mein Drive",
+        "empty": "Keine Ordner",
+        "noResults": "Kein Ordner gefunden",
+        "pickOne": "Ordner auswählen",
+        "save": "Speichern",
+        "failed": "Speichern fehlgeschlagen",
+        "loadFailed": "Ordner nicht ladbar"
+    },
     "paidApp": {
         "accounts": "Konten",
         "status": {

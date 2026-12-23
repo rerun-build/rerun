@@ -113,6 +113,20 @@
         "posting": "Публікації",
         "askBeforePosting": "Питати перед публікацією"
     },
+    "driveAccess": {
+        "title": "Доступ",
+        "wholeDrive": "Увесь Drive",
+        "someFolders": "Окремі папки",
+        "folderCount": "{count, plural, one {# папка} few {# папки} many {# папок} other {# папки}}",
+        "search": "Пошук папок",
+        "myDrive": "Мій Drive",
+        "empty": "Немає папок",
+        "noResults": "Папку не знайдено",
+        "pickOne": "Виберіть папку",
+        "save": "Зберегти",
+        "failed": "Не вдалося зберегти зміну",
+        "loadFailed": "Не вдалося завантажити папки"
+    },
     "paidApp": {
         "accounts": "Облікові записи",
         "status": {

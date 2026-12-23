@@ -1,4 +1,4 @@
-import { mobileApi, type AddVaultMcpInputView, type AddVaultSecretInputView, type ConnectTarget, type CoworkerVaultAccounts, type SetVaultEntryAccessInput, type VaultAddResultView, type VaultCatalogAppView, type WorkspaceVault } from '@rerun/contracts'
+import { mobileApi, type AddVaultMcpInputView, type DriveFolderScope, type VaultDriveFolders, type AddVaultSecretInputView, type ConnectTarget, type CoworkerVaultAccounts, type SetVaultEntryAccessInput, type VaultAddResultView, type VaultCatalogAppView, type WorkspaceVault } from '@rerun/contracts'
 
 import { hub, type Caller } from '@/api/client'
 
@@ -55,4 +55,13 @@ export async function addOwnKey(caller: Caller, input: AddVaultSecretInputView):
 // "Ask before posting" on an app that has it (X).
 export async function setVaultEntryApproval(caller: Caller, itemId: string, askBeforeWriting: boolean): Promise<void> {
     await hub(mobileApi.setVaultEntryApproval, { ...caller, params: { id: itemId }, body: { askBeforeWriting } })
+}
+
+// The folders a Google Drive account is held to: its Drive read to choose them, and the choice.
+export async function readDriveFolders(caller: Caller, itemId: string, query: { parent?: string; q?: string }): Promise<VaultDriveFolders> {
+    return hub(mobileApi.listVaultDriveFolders, { ...caller, params: { id: itemId }, query })
+}
+
+export async function setVaultDriveScope(caller: Caller, itemId: string, folders: DriveFolderScope): Promise<void> {
+    await hub(mobileApi.setVaultDriveScope, { ...caller, params: { id: itemId }, body: { folders } })
 }

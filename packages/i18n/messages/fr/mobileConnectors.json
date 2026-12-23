@@ -113,6 +113,20 @@
         "posting": "Publication",
         "askBeforePosting": "Demander avant de publier"
     },
+    "driveAccess": {
+        "title": "Accès",
+        "wholeDrive": "Tout le Drive",
+        "someFolders": "Certains dossiers",
+        "folderCount": "{count, plural, one {# dossier} many {# de dossiers} other {# dossiers}}",
+        "search": "Rechercher des dossiers",
+        "myDrive": "Mon Drive",
+        "empty": "Aucun dossier",
+        "noResults": "Aucun dossier trouvé",
+        "pickOne": "Choisir un dossier",
+        "save": "Enregistrer",
+        "failed": "Échec de l'enregistrement",
+        "loadFailed": "Impossible de charger les dossiers"
+    },
     "paidApp": {
         "accounts": "Comptes",
         "status": {

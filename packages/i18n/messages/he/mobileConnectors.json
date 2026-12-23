@@ -113,6 +113,20 @@
         "posting": "פרסום",
         "askBeforePosting": "לשאול לפני פרסום"
     },
+    "driveAccess": {
+        "title": "גישה",
+        "wholeDrive": "כל ה-Drive",
+        "someFolders": "תיקיות מסוימות",
+        "folderCount": "{count, plural, one {תיקייה #} two {# תיקיות} other {# תיקיות}}",
+        "search": "חיפוש תיקיות",
+        "myDrive": "My Drive",
+        "empty": "אין תיקיות",
+        "noResults": "לא נמצאה תיקייה",
+        "pickOne": "לבחור תיקייה",
+        "save": "לשמור",
+        "failed": "לא ניתן לשמור את השינוי",
+        "loadFailed": "טעינת התיקיות נכשלה"
+    },
     "paidApp": {
         "accounts": "חשבונות",
         "status": {

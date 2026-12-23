@@ -113,6 +113,20 @@
         "posting": "Pubblicazione",
         "askBeforePosting": "Chiedi prima di pubblicare"
     },
+    "driveAccess": {
+        "title": "Accesso",
+        "wholeDrive": "Tutto Drive",
+        "someFolders": "Alcune cartelle",
+        "folderCount": "{count, plural, one {# cartella} other {# cartelle}}",
+        "search": "Cerca cartelle",
+        "myDrive": "Il mio Drive",
+        "empty": "Nessuna cartella",
+        "noResults": "Nessuna cartella trovata",
+        "pickOne": "Scegli una cartella",
+        "save": "Salva",
+        "failed": "Salvataggio non riuscito",
+        "loadFailed": "Impossibile caricare le cartelle"
+    },
     "paidApp": {
         "accounts": "Account",
         "status": {

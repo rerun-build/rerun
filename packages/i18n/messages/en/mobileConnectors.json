@@ -113,6 +113,20 @@
         "posting": "Posting",
         "askBeforePosting": "Ask before posting"
     },
+    "driveAccess": {
+        "title": "Access",
+        "wholeDrive": "Whole Drive",
+        "someFolders": "Some folders",
+        "folderCount": "{count, plural, one {# folder} other {# folders}}",
+        "search": "Search folders",
+        "myDrive": "My Drive",
+        "empty": "No folders",
+        "noResults": "No folder found",
+        "pickOne": "Choose a folder",
+        "save": "Save",
+        "failed": "Could not save the change",
+        "loadFailed": "Couldn't load the folders"
+    },
     "paidApp": {
         "accounts": "Accounts",
         "status": {

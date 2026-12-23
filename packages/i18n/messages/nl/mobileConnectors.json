@@ -113,6 +113,20 @@
         "posting": "Posten",
         "askBeforePosting": "Vraag voor het posten"
     },
+    "driveAccess": {
+        "title": "Toegang",
+        "wholeDrive": "Hele Drive",
+        "someFolders": "Een paar mappen",
+        "folderCount": "{count, plural, one {# map} other {# mappen}}",
+        "search": "Mappen zoeken",
+        "myDrive": "Mijn Drive",
+        "empty": "Geen mappen",
+        "noResults": "Geen map gevonden",
+        "pickOne": "Kies een map",
+        "save": "Opslaan",
+        "failed": "Kon de wijziging niet opslaan",
+        "loadFailed": "Kan de mappen niet laden"
+    },
     "paidApp": {
         "accounts": "Accounts",
         "status": {

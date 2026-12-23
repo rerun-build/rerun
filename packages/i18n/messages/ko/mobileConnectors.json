@@ -113,6 +113,20 @@
         "posting": "게시",
         "askBeforePosting": "게시 전에 확인"
     },
+    "driveAccess": {
+        "title": "액세스",
+        "wholeDrive": "전체 Drive",
+        "someFolders": "일부 폴더",
+        "folderCount": "{count, plural, other {폴더 #개}}",
+        "search": "폴더 검색",
+        "myDrive": "내 Drive",
+        "empty": "폴더 없음",
+        "noResults": "폴더를 찾을 수 없어요",
+        "pickOne": "폴더 선택",
+        "save": "저장",
+        "failed": "변경 사항을 저장하지 못했어요",
+        "loadFailed": "폴더를 불러오지 못했어요"
+    },
     "paidApp": {
         "accounts": "계정",
         "status": {

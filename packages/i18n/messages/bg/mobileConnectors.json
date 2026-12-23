@@ -113,6 +113,20 @@
         "posting": "Публикуване",
         "askBeforePosting": "Питане преди публикуване"
     },
+    "driveAccess": {
+        "title": "Достъп",
+        "wholeDrive": "Целият Drive",
+        "someFolders": "Някои папки",
+        "folderCount": "{count, plural, one {# папка} other {# папки}}",
+        "search": "Търсене на папки",
+        "myDrive": "My Drive",
+        "empty": "Няма папки",
+        "noResults": "Не е намерена папка",
+        "pickOne": "Избери папка",
+        "save": "Запазване",
+        "failed": "Промяната не можа да се запази",
+        "loadFailed": "Папките не се заредиха"
+    },
     "paidApp": {
         "accounts": "Профили",
         "status": {
