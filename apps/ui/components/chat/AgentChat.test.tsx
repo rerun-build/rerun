@@ -46,7 +46,7 @@ const actions = vi.hoisted(() => ({
     fetchSessionActiveRun: vi.fn(async (_sessionId: string): Promise<string | null> => null),
     finalizeSessionAction: vi.fn(async () => {}),
     restoreConversationAction: vi.fn(async () => ({ ok: true })),
-    runHeldMessageAction: vi.fn(async () => ({ ok: true, ran: true })),
+    runHeldMessageAction: vi.fn(async () => ({ ok: true, ran: true, runId: 'run-held' })),
 }))
 
 const EMPTY_SNAPSHOT = { messages: [], olderCursor: null, usage: null, lastError: null, activeRunId: null, proposals: [] }

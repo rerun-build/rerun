@@ -11,7 +11,7 @@ import { cancelRunAction } from '@/app/api/_actions/agent.actions'
 import { failure, failureOf, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-error'
 import { historyCursorSchema, historyOptionsSchema, sessionHistoryFilterSchema, type HistoryOptions, type SessionHistoryFilter } from '@/lib/chat/history-filter'
 import type { PendingRequestPeek } from '@/lib/chat/pending-request-peek'
-import { readForemanPendingRequest } from '@/lib/foreman/conversation'
+import { copyToShippedForemanRow, readForemanPendingRequest } from '@/lib/foreman/conversation'
 import { listAgentThreadPlaces } from '@/app/api/_services/thread-places.service'
 import { adoptEngineSession, archiveConversation, cancelSessionRuns, conversationsDeletable, conversationTakesMessageEdits, deleteConversation, deleteConversationMessage, finalizeSession, generalMessageCount, readPendingRequest, resetGeneral, restoreConversation, searchWorkspaceConversations, type ConversationHit } from '@/app/api/_services/conversation.service'
 import { renameSession } from '@/app/api/_services/conversation-rename.service'
@@ -26,13 +26,14 @@ export async function finalizeSessionAction(sessionId: string, status: 'idle' | 
 
 export async function acknowledgeSessionAlertAction(sessionId: string): Promise<void> {
     await assertSessionInWorkspace(sessionId)
-    await clearSessionAlert(sessionId)
+    if (await clearSessionAlert(sessionId)) await copyToShippedForemanRow(sessionId)
 }
 
 // `ran` is false when there was nothing left to run: another member ran it or marked it read first.
-export async function runHeldMessageAction(sessionId: string): Promise<{ ok: true; ran: boolean } | ActionFailure> {
+export async function runHeldMessageAction(sessionId: string): Promise<{ ok: true; ran: boolean; runId: string | null } | ActionFailure> {
     try {
-        return { ok: true, ran: await runHeldSessionMessage(sessionId) }
+        const runId = await runHeldSessionMessage(sessionId)
+        return { ok: true, ran: runId !== null, runId }
     } catch (err) {
         if (err instanceof ApiError && err.code) return failure(err.code)
         return failureOf(err)

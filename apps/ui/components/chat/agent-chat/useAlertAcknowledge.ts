@@ -16,7 +16,20 @@ type SessionStatus = 'working' | 'idle' | 'error'
  * The alert a coworker raised in the conversation, still unread: when it asked, marking it read, and
  * running anyway the message it held back.
  */
-export function useAlertAcknowledge({ sessionId, alertPending, messages, onSessionStatusChange }: { sessionId: string | null; alertPending: boolean; messages: UIMessage[]; onSessionStatusChange?: (sessionId: string, status: SessionStatus) => void }) {
+export function useAlertAcknowledge({
+    sessionId,
+    alertPending,
+    messages,
+    onSessionStatusChange,
+    onRunStarted,
+}: {
+    sessionId: string | null
+    alertPending: boolean
+    messages: UIMessage[]
+    onSessionStatusChange?: (sessionId: string, status: SessionStatus) => void
+    // For a chat that follows a run itself rather than through the conversation's status.
+    onRunStarted?: (runId: string) => void
+}) {
     const errorText = useErrorText()
 
     // An alert never stopped the run, so it is the session status, not the shape of the transcript,
@@ -62,10 +75,11 @@ export function useAlertAcknowledge({ sessionId, alertPending, messages, onSessi
             // Refused (the coworker is off, the credit is out, a run is under way): the message stays held.
             if (!result.ok) return void toast.error(errorText(result))
             onSessionStatusChange?.(sessionId, result.ran ? 'working' : 'idle')
+            if (result.runId) onRunStarted?.(result.runId)
         } finally {
             setRunningAnyway(false)
         }
-    }, [sessionId, onSessionStatusChange, errorText])
+    }, [sessionId, onSessionStatusChange, onRunStarted, errorText])
 
     return { pendingAlert, alertAt: alertAt?.sessionId === sessionId ? alertAt.at : null, acknowledging, acknowledgeAlert, runningAnyway, runHeldAnyway }
 }

@@ -135,6 +135,24 @@ describe('useForemanChat, the conversation of the Chief of Staff', () => {
         expect(ids(chat)[0]).toBe('engine-u0')
     })
 
+    it('reads the conversation again before following a held message run anyway, so its alert goes (RER-1633)', async () => {
+        const HELD_ALERT = { type: 'tool-notify_user', toolCallId: 'held-1', state: 'output-available', input: { kind: 'info', message: 'A message was held', held: true }, output: 'Delivered.' }
+        const { chat } = await mountThread({
+            blank: false,
+            routes: {
+                '/api/chat/foreman/engine?sessionId=thread-1&paged=1': { sessionId: 'thread-1', messages: [said('engine-u1', 'user', 'An email arrived'), { id: 'engine-a1', role: 'assistant', parts: [HELD_ALERT] }], olderCursor: null, activeRunId: null },
+                '/api/chat/foreman/engine/messages?sessionId=thread-1&from=': { messages: [said('engine-u2', 'user', 'An email arrived')], olderCursor: null, from: null },
+            },
+        })
+        expect(ids(chat)).toEqual(['engine-u1', 'engine-a1'])
+
+        await act(async () => chat.current!.followRun('run-held'))
+        await settle()
+
+        expect(ids(chat)).toEqual(['engine-u2'])
+        expect(useForemanStore.getState().engineRunId).toBe('run-held')
+    })
+
     it('holds the question the conversation stopped on, and closing it ends the run', async () => {
         const { chat, fetchMock } = await mountThread({
             blank: false,

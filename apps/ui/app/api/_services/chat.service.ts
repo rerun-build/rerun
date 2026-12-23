@@ -269,23 +269,24 @@ export async function recordMessageSent(sessionId: string, sender: MessageSender
 }
 
 // A heads-up read, or the error a run stopped on once seen in its conversation (RER-1328): only those are
-// cleared, a run started since then owns the status now.
-export async function clearSessionAlert(sessionId: string) {
+// cleared, a run started since then owns the status now. True when it cleared one.
+export async function clearSessionAlert(sessionId: string): Promise<boolean> {
     const supabase = createServiceRoleClient()
-    const { error } = await supabase.from('sessions').update<Database['public']['Tables']['sessions']['Update']>({ status: 'idle' }).eq('id', sessionId).in('status', ['awaiting_ack', 'error'])
+    const { data, error } = await supabase.from('sessions').update<Database['public']['Tables']['sessions']['Update']>({ status: 'idle' }).eq('id', sessionId).in('status', ['awaiting_ack', 'error']).select('id')
     if (error) throw error
+    return (data ?? []).length > 0
 }
 
 // A message the screening held, run anyway by a member who may use the coworker. The status is the
-// lock, as for a card: a second tap, or one after the alert was read, finds nothing left to run.
-export async function runHeldSessionMessage(sessionId: string, actor?: Actor): Promise<boolean> {
+// lock, as for a card: a second tap, or one after the alert was read, finds nothing left to run (null).
+export async function runHeldSessionMessage(sessionId: string, actor?: Actor): Promise<string | null> {
     const context = await getSessionEngineContext(sessionId, actor)
-    if (!context?.engineSessionId) return false
+    if (!context?.engineSessionId) return null
     await resolveAgentTarget(context.agentId, 'use', actor)
-    if (!(await claimWaitingSession(sessionId, 'awaiting_ack'))) return false
+    if (!(await claimWaitingSession(sessionId, 'awaiting_ack'))) return null
     try {
-        await runHeldMessage(context.conn, context.engineAgentId, context.engineSessionId)
-        return true
+        const { runId } = await runHeldMessage(context.conn, context.engineAgentId, context.engineSessionId)
+        return runId
     } catch (err) {
         await updateSessionStatus(sessionId, 'awaiting_ack')
         if (!(err instanceof EngineRequestError)) throw err

@@ -85,6 +85,13 @@ describe('a Chief of Staff thread a check-in left waiting', () => {
         expect(mocks.updates).toEqual([{ patch: { status: 'idle' }, filters: [['id', 'row-2'], ['owner_user_id', 'user-1'], ['status', 'awaiting_ack']] }])
     })
 
+    it('keeps waiting when what it waits on is a message the screening held, to run anyway or mark read (RER-1633)', async () => {
+        mocks.getSessionMessages.mockResolvedValue([{ id: 'm1', role: 'assistant', parts: [{ type: 'tool-notify_user', toolCallId: 'call-1', input: { kind: 'info', message: 'Message held', held: true } }] }])
+        const conversation = await loadForemanConversationById(ctx, 'row-2')
+        expect(conversation?.messages).toHaveLength(1)
+        expect(mocks.updates).toEqual([])
+    })
+
     it('writes nothing for a conversation that is not theirs', async () => {
         mocks.selectMaybeSingle.mockClear()
         mocks.selectMaybeSingle.mockResolvedValue({ data: null })

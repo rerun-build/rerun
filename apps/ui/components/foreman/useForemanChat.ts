@@ -164,7 +164,7 @@ export function useForemanChat({ onRefused, simpleView = false }: ForemanChatOpt
             holdRun(null)
         },
     })
-    const { messages, setMessages, status, clearError, stopStream, messagesRef, conversationWindow, readHistory, applyHistory, reconnecting, runError, setRunError, setSeededUsage, contextStats, conversationTokens, send: sendToEngine, regenerate: regenerateTurn, retryLastTurn: retryTurn, stopping, stopRun, attachToRun: attach } = chat
+    const { messages, setMessages, status, clearError, stopStream, messagesRef, conversationWindow, readHistory, readHistoryOrNothing, applyHistory, reconnecting, runError, setRunError, setSeededUsage, contextStats, conversationTokens, send: sendToEngine, regenerate: regenerateTurn, retryLastTurn: retryTurn, stopping, stopRun, attachToRun: attach } = chat
     const { openOn } = conversationWindow
 
     const liveStatus = useRef(status)
@@ -221,6 +221,21 @@ export function useForemanChat({ onRefused, simpleView = false }: ForemanChatOpt
                 sending: () => isBusy(liveStatus.current),
             }),
         [attach, holdRun, setRunError]
+    )
+
+    // A run started beside the composer (a held message run anyway) is followed like one found on arrival,
+    // once the conversation is read again: the engine took the held message and its alert out to start it.
+    const followRun = useCallback(
+        (runId: string) => {
+            const conversationId = sessionId
+            holdRun(runId)
+            void readHistoryOrNothing().then(read => {
+                if (!stillOnScreen(conversationId)) return
+                if (read.length > 0) applyHistory(read)
+                return attachToRun(conversationId, runId)
+            })
+        },
+        [holdRun, readHistoryOrNothing, applyHistory, attachToRun, sessionId]
     )
 
     // The run a stop the engine refused left going, followed again: what waits in the queue leaves
@@ -362,5 +377,5 @@ export function useForemanChat({ onRefused, simpleView = false }: ForemanChatOpt
     const { olderLeft, loadingOlder, olderFailed, loadOlder, retryOlder } = conversationWindow
     const messageFeed = useMemo(() => ({ olderLeft, loadingOlder, olderFailed, loadOlder, retryOlder }), [olderLeft, loadingOlder, olderFailed, loadOlder, retryOlder])
 
-    return { messages, setMessages, status, clearError, messageFeed, readHistory, applyHistory, sendingRef: chat.sendingRef, error, dismissError, stop, stopping, sendMessage: send, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, conversationTokens, runError, reconnecting, activeRunId, sentRunId, runLeftGoing }
+    return { messages, setMessages, status, clearError, messageFeed, readHistory, applyHistory, sendingRef: chat.sendingRef, error, dismissError, stop, stopping, sendMessage: send, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, conversationTokens, runError, reconnecting, activeRunId, sentRunId, runLeftGoing, followRun }
 }

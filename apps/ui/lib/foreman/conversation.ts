@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { ATTENTION_STATUSES, bestEffort, CONVERSATION_LIST_MAX, engineMessageIdOf, FOREMAN_AGENT_ID, isUuid, MESSAGE_PAGE_TURNS, type Conversation, type ConversationListPage, type SessionKind, type SessionSource, type SessionStatus, type UsageSeed, reportBestEffortFailure, CALL_SESSION_TITLE, isCallPickUp } from '@rerun/contracts'
+import { ATTENTION_STATUSES, bestEffort, CONVERSATION_LIST_MAX, engineMessageIdOf, findPendingAlert, FOREMAN_AGENT_ID, isUuid, MESSAGE_PAGE_TURNS, type Conversation, type ConversationListPage, type SessionKind, type SessionSource, type SessionStatus, type UsageSeed, reportBestEffortFailure, CALL_SESSION_TITLE, isCallPickUp } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 
 import { workspaceFounderUserId, type WorkspaceContext } from '@/app/api/_auth/ownership'
@@ -104,16 +104,19 @@ export async function loadForemanConversation(ctx: WorkspaceContext, options: Fo
 }
 
 // One conversation of the caller, General or a thread, with what it takes to reopen it. Opening it is
-// reading it: a thread a check-in left waiting for them stops waiting.
+// reading it: a thread a check-in left waiting for them stops waiting. A message the screening held
+// keeps it waiting until it is run anyway or marked read, as in a coworker's chat (RER-1633).
 export async function loadForemanConversationById(ctx: WorkspaceContext, sessionId: string, options: ForemanReadOptions = {}): Promise<ForemanConversation | null> {
     const supabase = createServiceRoleClient()
     const owner = await ownedBy(ctx)
     const { data } = await selectMaybeSingle(supabase, 'sessions', ENGINE_CONVERSATION_COLUMNS, { ...owner, id: sessionId })
     if (!data) return null
+    const conversation = await readEngineConversation(ctx, data, options)
+    if (findPendingAlert(conversation.messages).held) return conversation
     const { data: read, error } = await supabase.from('sessions').update<SessionUpdate>({ status: 'idle' }).eq('id', sessionId).eq('owner_user_id', ctx.userId).eq('status', 'awaiting_ack').select('id')
     if (error) console.error('[foreman] failed to mark the thread as read', error)
     else if (read?.length) await copyToShippedForemanRow(sessionId)
-    return readEngineConversation(ctx, data, options)
+    return conversation
 }
 
 async function readEngineConversation(ctx: WorkspaceContext, data: EngineConversationRow, { paged = false }: ForemanReadOptions = {}): Promise<ForemanConversation> {

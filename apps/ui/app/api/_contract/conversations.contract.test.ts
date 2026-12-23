@@ -453,6 +453,7 @@ describe('a conversation in the mobile app', () => {
                     filters: [
                         { table: 'sessions', method: 'eq', args: ['id', DIGEST] },
                         { table: 'sessions', method: 'in', args: ['status', ['awaiting_ack', 'error']] },
+                        { table: 'sessions', method: 'select', args: ['id'] },
                     ],
                 },
             ])
