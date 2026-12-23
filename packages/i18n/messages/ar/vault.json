@@ -267,5 +267,17 @@
         "usedUp": "لم يتبق رصيد",
         "buy": "شراء رصيد",
         "billing": "الفوترة"
+    },
+    "folderScope": {
+        "title": "الوصول",
+        "wholeDrive": "Drive بالكامل",
+        "someFolders": "بعض المجلدات",
+        "folderCount": "{count, plural, zero {لا مجلدات} one {مجلد واحد} two {مجلدان} few {# مجلدات} many {# مجلدًا} other {# مجلد}}",
+        "search": "ابحث في المجلدات",
+        "myDrive": "My Drive",
+        "empty": "لا توجد مجلدات",
+        "noResults": "لم يتم العثور على مجلد",
+        "pickOne": "اختر مجلدًا",
+        "failed": "تعذر تحميل المجلدات"
     }
 }

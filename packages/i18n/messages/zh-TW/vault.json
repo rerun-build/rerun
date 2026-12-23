@@ -267,5 +267,17 @@
         "usedUp": "點數已用完",
         "buy": "購買點數",
         "billing": "帳務"
+    },
+    "folderScope": {
+        "title": "存取權限",
+        "wholeDrive": "整個雲端硬碟",
+        "someFolders": "部分資料夾",
+        "folderCount": "{count, plural, other {# 個資料夾}}",
+        "search": "搜尋資料夾",
+        "myDrive": "我的雲端硬碟",
+        "empty": "沒有資料夾",
+        "noResults": "找不到資料夾",
+        "pickOne": "選擇資料夾",
+        "failed": "無法載入資料夾"
     }
 }

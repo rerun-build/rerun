@@ -267,5 +267,17 @@
         "usedUp": "לא נשארו קרדיטים",
         "buy": "לקנות קרדיטים",
         "billing": "חיוב"
+    },
+    "folderScope": {
+        "title": "גישה",
+        "wholeDrive": "כל ה-Drive",
+        "someFolders": "חלק מהתיקיות",
+        "folderCount": "{count, plural, one {תיקייה #} two {# תיקיות} other {# תיקיות}}",
+        "search": "חיפוש תיקיות",
+        "myDrive": "ה-Drive שלי",
+        "empty": "אין תיקיות",
+        "noResults": "לא נמצאה תיקייה",
+        "pickOne": "לבחור תיקייה",
+        "failed": "טעינת התיקיות נכשלה"
     }
 }

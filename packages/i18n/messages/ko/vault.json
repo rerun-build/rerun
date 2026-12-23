@@ -267,5 +267,17 @@
         "usedUp": "남은 크레딧 없음",
         "buy": "크레딧 구매",
         "billing": "결제"
+    },
+    "folderScope": {
+        "title": "접근 범위",
+        "wholeDrive": "전체 드라이브",
+        "someFolders": "일부 폴더",
+        "folderCount": "{count, plural, other {폴더 #개}}",
+        "search": "폴더 검색",
+        "myDrive": "내 드라이브",
+        "empty": "폴더 없음",
+        "noResults": "폴더를 찾을 수 없어요",
+        "pickOne": "폴더 선택",
+        "failed": "폴더를 불러오지 못했어요"
     }
 }

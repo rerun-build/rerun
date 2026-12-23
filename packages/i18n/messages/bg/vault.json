@@ -267,5 +267,17 @@
         "usedUp": "Няма кредити",
         "buy": "Купуване на кредити",
         "billing": "Таксуване"
+    },
+    "folderScope": {
+        "title": "Достъп",
+        "wholeDrive": "Целият Drive",
+        "someFolders": "Някои папки",
+        "folderCount": "{count, plural, one {# папка} other {# папки}}",
+        "search": "Търсене на папки",
+        "myDrive": "Моят Drive",
+        "empty": "Няма папки",
+        "noResults": "Не е намерена папка",
+        "pickOne": "Избери папка",
+        "failed": "Папките не можаха да се заредят"
     }
 }

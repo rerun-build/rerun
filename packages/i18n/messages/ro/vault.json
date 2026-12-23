@@ -267,5 +267,17 @@
         "usedUp": "Nu mai aveți credite",
         "buy": "Cumpărați credite",
         "billing": "Facturare"
+    },
+    "folderScope": {
+        "title": "Acces",
+        "wholeDrive": "Întregul Drive",
+        "someFolders": "Anumite foldere",
+        "folderCount": "{count, plural, one {# folder} few {# foldere} other {# de foldere}}",
+        "search": "Căutați foldere",
+        "myDrive": "Drive-ul meu",
+        "empty": "Niciun folder",
+        "noResults": "Niciun folder găsit",
+        "pickOne": "Alegeți un folder",
+        "failed": "Nu s-au putut încărca dosarele"
     }
 }

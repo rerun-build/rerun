@@ -267,5 +267,17 @@
         "usedUp": "积分已用完",
         "buy": "购买积分",
         "billing": "账单"
+    },
+    "folderScope": {
+        "title": "访问权限",
+        "wholeDrive": "整个云端硬盘",
+        "someFolders": "部分文件夹",
+        "folderCount": "{count, plural, other {# 个文件夹}}",
+        "search": "搜索文件夹",
+        "myDrive": "我的云端硬盘",
+        "empty": "没有文件夹",
+        "noResults": "未找到文件夹",
+        "pickOne": "选择文件夹",
+        "failed": "无法加载文件夹"
     }
 }

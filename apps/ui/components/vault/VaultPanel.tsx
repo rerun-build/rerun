@@ -34,6 +34,7 @@ import { usePaidAppsStore } from '@/stores/paid-apps.store'
 import { renameVaultEntryAction, vaultCatalogAction } from '@/app/api/_actions/vault.actions'
 import { VaultAppsAside, type VaultSection } from './VaultAppsAside'
 import { catalogAppMatches, ConnectedGrid, NoMatch, VaultCategoryApps, VaultDiscover, VaultSearchApps, type VaultListItem } from './VaultAppsPage'
+import { VaultNameDriveAccount } from './VaultDriveAccess'
 import { VaultNameAccount } from './VaultNameAccount'
 
 // What the right of the Vault shows: the section the column opened, or a page of its own. `setup` is the
@@ -318,7 +319,11 @@ export function VaultPanel({ listing: loaded, paid = [], error, onChanged, loadC
                     ) : selectedPaid && listing ? (
                         <VaultPaidAccountDetail account={selectedPaid} listing={listing} onBack={back} onChanged={onChanged} />
                     ) : namingStep ? (
-                        <VaultNameAccount key={selected.id} {...namingProps(selected)} />
+                        selected.driveFolders !== undefined ? (
+                            <VaultNameDriveAccount key={selected.id} entry={selected} {...namingProps(selected)} />
+                        ) : (
+                            <VaultNameAccount key={selected.id} {...namingProps(selected)} />
+                        )
                     ) : page.kind === 'coworkers' && selected && listing ? (
                         <VaultEntryCoworkers entry={selected} listing={listing} onChanged={onChanged} />
                     ) : selected && listing ? (

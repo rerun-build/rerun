@@ -267,5 +267,17 @@
         "usedUp": "Plus de crédits",
         "buy": "Acheter des crédits",
         "billing": "Facturation"
+    },
+    "folderScope": {
+        "title": "Accès",
+        "wholeDrive": "Tout le Drive",
+        "someFolders": "Certains dossiers",
+        "folderCount": "{count, plural, one {# dossier} many {# dossiers} other {# dossiers}}",
+        "search": "Rechercher des dossiers",
+        "myDrive": "Mon Drive",
+        "empty": "Aucun dossier",
+        "noResults": "Aucun dossier trouvé",
+        "pickOne": "Choisissez un dossier",
+        "failed": "Impossible de charger les dossiers"
     }
 }

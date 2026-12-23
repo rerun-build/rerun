@@ -267,5 +267,17 @@
         "usedUp": "Sin créditos",
         "buy": "Comprar créditos",
         "billing": "Facturación"
+    },
+    "folderScope": {
+        "title": "Acceso",
+        "wholeDrive": "Todo Drive",
+        "someFolders": "Algunas carpetas",
+        "folderCount": "{count, plural, one {# carpeta} many {# carpetas} other {# carpetas}}",
+        "search": "Buscar carpetas",
+        "myDrive": "Mi unidad",
+        "empty": "Sin carpetas",
+        "noResults": "Sin resultados",
+        "pickOne": "Elige una carpeta",
+        "failed": "No se pudieron cargar las carpetas"
     }
 }

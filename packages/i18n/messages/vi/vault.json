@@ -267,5 +267,17 @@
         "usedUp": "Đã hết credit",
         "buy": "Mua credit",
         "billing": "Thanh toán"
+    },
+    "folderScope": {
+        "title": "Quyền truy cập",
+        "wholeDrive": "Toàn bộ Drive",
+        "someFolders": "Một số thư mục",
+        "folderCount": "{count, plural, other {# thư mục}}",
+        "search": "Tìm thư mục",
+        "myDrive": "My Drive",
+        "empty": "Chưa có thư mục",
+        "noResults": "Không tìm thấy thư mục",
+        "pickOne": "Chọn một thư mục",
+        "failed": "Không thể tải các thư mục"
     }
 }

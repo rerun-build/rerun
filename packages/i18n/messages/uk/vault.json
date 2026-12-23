@@ -267,5 +267,17 @@
         "usedUp": "Кредитів не залишилося",
         "buy": "Купити кредити",
         "billing": "Оплата"
+    },
+    "folderScope": {
+        "title": "Доступ",
+        "wholeDrive": "Увесь Drive",
+        "someFolders": "Окремі папки",
+        "folderCount": "{count, plural, one {# папка} few {# папки} many {# папок} other {# папки}}",
+        "search": "Пошук папок",
+        "myDrive": "Мій Drive",
+        "empty": "Немає папок",
+        "noResults": "Папку не знайдено",
+        "pickOne": "Виберіть папку",
+        "failed": "Не вдалося завантажити папки"
     }
 }

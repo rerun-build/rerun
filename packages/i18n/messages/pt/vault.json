@@ -267,5 +267,17 @@
         "usedUp": "Sem créditos",
         "buy": "Comprar créditos",
         "billing": "Cobrança"
+    },
+    "folderScope": {
+        "title": "Acesso",
+        "wholeDrive": "Drive inteiro",
+        "someFolders": "Algumas pastas",
+        "folderCount": "{count, plural, one {# pasta} many {# de pastas} other {# pastas}}",
+        "search": "Buscar pastas",
+        "myDrive": "Meu Drive",
+        "empty": "Nenhuma pasta",
+        "noResults": "Nenhuma pasta encontrada",
+        "pickOne": "Escolha uma pasta",
+        "failed": "Não foi possível carregar as pastas"
     }
 }

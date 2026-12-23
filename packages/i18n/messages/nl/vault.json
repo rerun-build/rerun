@@ -267,5 +267,17 @@
         "usedUp": "Geen credits meer",
         "buy": "Credits kopen",
         "billing": "Facturatie"
+    },
+    "folderScope": {
+        "title": "Toegang",
+        "wholeDrive": "Hele Drive",
+        "someFolders": "Sommige mappen",
+        "folderCount": "{count, plural, one {# map} other {# mappen}}",
+        "search": "Mappen zoeken",
+        "myDrive": "Mijn Drive",
+        "empty": "Geen mappen",
+        "noResults": "Geen map gevonden",
+        "pickOne": "Kies een map",
+        "failed": "Kan de mappen niet laden"
     }
 }

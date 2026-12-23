@@ -267,5 +267,17 @@
         "usedUp": "Кредиты закончились",
         "buy": "Купить кредиты",
         "billing": "Оплата"
+    },
+    "folderScope": {
+        "title": "Доступ",
+        "wholeDrive": "Весь Drive",
+        "someFolders": "Некоторые папки",
+        "folderCount": "{count, plural, one {# папка} few {# папки} many {# папок} other {# папки}}",
+        "search": "Поиск папок",
+        "myDrive": "Мой Drive",
+        "empty": "Нет папок",
+        "noResults": "Папка не найдена",
+        "pickOne": "Выберите папку",
+        "failed": "Не удалось загрузить папки"
     }
 }

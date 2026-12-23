@@ -267,5 +267,17 @@
         "usedUp": "Crediti esauriti",
         "buy": "Acquista crediti",
         "billing": "Fatturazione"
+    },
+    "folderScope": {
+        "title": "Accesso",
+        "wholeDrive": "Tutto Drive",
+        "someFolders": "Alcune cartelle",
+        "folderCount": "{count, plural, one {# cartella} other {# cartelle}}",
+        "search": "Cerca cartelle",
+        "myDrive": "Il mio Drive",
+        "empty": "Nessuna cartella",
+        "noResults": "Nessuna cartella trovata",
+        "pickOne": "Scegli una cartella",
+        "failed": "Impossibile caricare le cartelle"
     }
 }

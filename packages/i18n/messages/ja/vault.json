@@ -267,5 +267,17 @@
         "usedUp": "クレジットがありません",
         "buy": "クレジットを購入",
         "billing": "請求"
+    },
+    "folderScope": {
+        "title": "アクセス",
+        "wholeDrive": "ドライブ全体",
+        "someFolders": "一部のフォルダ",
+        "folderCount": "{count, plural, other {#個のフォルダ}}",
+        "search": "フォルダを検索",
+        "myDrive": "マイドライブ",
+        "empty": "フォルダがありません",
+        "noResults": "フォルダが見つかりません",
+        "pickOne": "フォルダを選択",
+        "failed": "フォルダーを読み込めませんでした"
     }
 }

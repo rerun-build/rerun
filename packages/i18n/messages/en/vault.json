@@ -286,5 +286,17 @@
         "usedUp": "No credits left",
         "buy": "Buy credits",
         "billing": "Billing"
+    },
+    "folderScope": {
+        "title": "Access",
+        "wholeDrive": "Whole Drive",
+        "someFolders": "Some folders",
+        "folderCount": "{count, plural, one {# folder} other {# folders}}",
+        "search": "Search folders",
+        "myDrive": "My Drive",
+        "empty": "No folders",
+        "noResults": "No folder found",
+        "pickOne": "Choose a folder",
+        "failed": "Couldn't load the folders"
     }
 }

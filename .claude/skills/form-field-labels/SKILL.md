@@ -19,6 +19,8 @@ The chosen design (the only one): **`text-xs font-medium text-muted-foreground`*
 
 > An input field (Input, Textarea, Select, Combobox) or a named Checkbox gets its title **only** through `Field`: directly, or through the `label` prop of `Input`/`Textarea` (which delegates to `Field`). Never a hand-written `<p>`/`<span>`/`<label>` above a field, never a hardcoded title class.
 
+> A `Checkbox` always takes `size="sm"` (16 px): in a list, a tree, a menu, a picker, a dialog or a lab. Never the default size (24 px), which reads too big, unless it is asked for.
+
 ## Skeleton
 
 ```tsx
@@ -42,7 +44,7 @@ import { Field } from '@/components/ui/field'
 
 // Checkbox: Field orientation="row" (label on the left, control on the right)
 <Field orientation="row" label="Remember this device">
-    <Checkbox checked={on} onCheckedChange={setOn} />
+    <Checkbox size="sm" checked={on} onCheckedChange={setOn} />
 </Field>
 
 // A setting that is on or off: a PanelToggle row, never a Field

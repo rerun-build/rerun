@@ -21,17 +21,21 @@ type Props = {
     // The names of the app's other accounts, which this one must not repeat.
     others: string[]
     onSave: (name: string) => Promise<void>
+    // What else is set once the account is connected, under its name: the folders a Google Drive is held to.
+    children?: ReactNode
+    // Why that setting keeps the account from being saved yet.
+    blockedReason?: string
 }
 
 // A connected account is named before anything else, so two accounts of one app never look alike in
 // the Vault nor in a coworker's apps.
-export function VaultNameAccount({ app, icon, suggestion, reported, others, onSave }: Props) {
+export function VaultNameAccount({ app, icon, suggestion, reported, others, onSave, children, blockedReason }: Props) {
     const t = useTranslations('vault.naming')
     const [name, setName] = useState(suggestion)
     const [saving, setSaving] = useState(false)
     const trimmed = name.trim()
     const taken = (candidate: string) => others.some(other => other.toLowerCase() === candidate.toLowerCase())
-    const reason = !trimmed ? t('required') : taken(trimmed) ? t('taken', { app }) : undefined
+    const reason = !trimmed ? t('required') : taken(trimmed) ? t('taken', { app }) : blockedReason
     const ideas = [...new Set([reported, t('work'), t('personal')].filter((idea): idea is string => !!idea && idea !== trimmed && !taken(idea)))]
 
     const save = async () => {
@@ -77,6 +81,7 @@ export function VaultNameAccount({ app, icon, suggestion, reported, others, onSa
                     {field}
                 </Field>
                 {chips}
+                {children}
                 {others.length > 0 && (
                     <Group title={t('others', { app })}>
                         <PanelList>

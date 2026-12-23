@@ -267,5 +267,17 @@
         "usedUp": "Kredi kalmadı",
         "buy": "Kredi satın alın",
         "billing": "Faturalandırma"
+    },
+    "folderScope": {
+        "title": "Erişim",
+        "wholeDrive": "Tüm Drive",
+        "someFolders": "Bazı klasörler",
+        "folderCount": "{count, plural, one {# klasör} other {# klasör}}",
+        "search": "Klasörlerde ara",
+        "myDrive": "Drive'ım",
+        "empty": "Klasör yok",
+        "noResults": "Klasör bulunamadı",
+        "pickOne": "Bir klasör seçin",
+        "failed": "Klasörler yüklenemedi"
     }
 }
