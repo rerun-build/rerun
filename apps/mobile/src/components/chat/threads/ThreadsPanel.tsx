@@ -6,6 +6,7 @@ import { useTranslations } from 'use-intl'
 
 import { AgentBuddy } from '@/components/buddy/AgentBuddy'
 import { minutesSince } from '@/components/home/board'
+import { StateChip } from '@/components/home/StateChip'
 import { AppText } from '@/components/ui/AppText'
 import { BOTTOM_SEARCH_HEIGHT, BottomSearchBar } from '@/components/ui/BottomSearchBar'
 import { EdgeFade } from '@/components/ui/EdgeFade'
@@ -194,7 +195,6 @@ function PanelRow({ thread, current, withTime, query, onOpen, actions }: PanelRo
     const from = handedByCoworker(thread) ? thread.originAgentName : null
     const fromId = handedByCoworker(thread) ? thread.originAgentId : null
     const label = from ? t('handedBy', { title: thread.title, from }) : thread.title
-    const accent = theme.brandText
     const time = timeAgo(minutesSince(thread.createdAt) ?? 0)
 
     const trailing = (
@@ -205,7 +205,8 @@ function PanelRow({ thread, current, withTime, query, onOpen, actions }: PanelRo
                 </AppText>
             )}
             {state === 'live' && <ActivityIndicator size="small" color={theme.mutedForeground} accessibilityLabel={t('running')} style={{ transform: [{ scale: 0.8 }] }} />}
-            {waiting && <View accessibilityLabel={t('waiting')} style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: state === 'error' ? theme.destructive : accent }} />}
+            {state === 'needs' && <StateChip state="waiting" count={0} agentId={thread.id} />}
+            {state === 'error' && <View accessibilityLabel={t('waiting')} style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: theme.destructive }} />}
             {fromId && <AgentBuddy agentId={fromId} size={28} animated={false} />}
         </View>
     )
