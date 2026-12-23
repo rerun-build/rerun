@@ -6,9 +6,9 @@ import { readTabWorkspace, readUrlWorkspace } from '@/lib/workspace/tab-workspac
 
 // The `/render/` and `/og/` routes are captured by a headless browser: no banner in the screenshots,
 // no fake pageviews. `/desktop-view` is a coworker's screen in the iOS app, which has its own
-// consent, and `/diagram-embed` a diagram the mobile app draws, one load per diagram. An organization's pages are measured like Rerun's: its members' bugs are ours to fix. A
+// consent, and `/diagram-embed` and `/math-embed` a diagram or a formula the mobile app draws, one load each. An organization's pages are measured like Rerun's: its members' bugs are ours to fix. A
 // page a coworker published is not: its visitors are its author's, the server marks it on <html>.
-const NON_ANALYTICS_PREFIXES = ['/render/', '/og/', '/desktop-view', '/diagram-embed']
+const NON_ANALYTICS_PREFIXES = ['/render/', '/og/', '/desktop-view', '/diagram-embed', '/math-embed']
 
 // The desktop app's small windows around its main one load pages of the app: counted as pages, they
 // made a third of the desktop's pageviews. They send their own events and errors only.

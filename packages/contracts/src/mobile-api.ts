@@ -571,7 +571,7 @@ export const mobileApi = {
 export type MobileApi = typeof mobileApi
 
 // The pages of the hub the app shows rather than calls: the board behind the sign-in, a coworker's
-// screen, the web app a person can open from a chat, the Rewind and the diagrams.
+// screen, the web app a person can open from a chat, the Rewind, the diagrams and the formulas.
 export const mobilePages = {
     authBoard: { method: 'GET', path: '/render/app-auth', query: z.object({ theme: z.enum(['light', 'dark']) }) },
     // The viewer reads its socket and its mode from the fragment, which no request carries.
@@ -581,4 +581,6 @@ export const mobilePages = {
     rewindStory: { method: 'GET', path: '/rewind-embed' },
     // A diagram of a Brain page or a chat, drawn from the Mermaid source the app hands it.
     diagramEmbed: { method: 'GET', path: '/diagram-embed' },
+    // A `$$` formula of a chat, drawn by KaTeX from the source the app hands it.
+    mathEmbed: { method: 'GET', path: '/math-embed' },
 } satisfies Record<string, HubPage>
