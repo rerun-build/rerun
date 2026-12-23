@@ -30,6 +30,9 @@ const engine = vi.hoisted(() => ({
     getSession: vi.fn<Engine['getSession']>(),
     listFiles: vi.fn<Engine['listFiles']>(),
     readFileText: vi.fn<Engine['readFileText']>(),
+    getMcpServerStatuses: vi.fn<Engine['getMcpServerStatuses']>(),
+    patchMcpServers: vi.fn<Engine['patchMcpServers']>(),
+    deleteMcpToken: vi.fn<Engine['deleteMcpToken']>(),
     readDbTableRows: vi.fn<Engine['readDbTableRows']>(),
     supportsVault: vi.fn<Engine['supportsVault']>(),
     listSchedules: vi.fn<Engine['listSchedules']>(),
@@ -214,6 +217,9 @@ export function resetCoworkerContract() {
     engine.readDbTableRows.mockResolvedValue({ columns: ['name', 'company'], rows: [{ __rowid: 1, name: 'Boulangerie Paul', company: 'Paul SAS' }], total: 24 })
     engine.readFileText.mockResolvedValue({ path: '.rerun/services.json', content: JSON.stringify(registry) })
     engine.supportsVault.mockResolvedValue(false)
+    engine.getMcpServerStatuses.mockResolvedValue([])
+    engine.patchMcpServers.mockResolvedValue(scoutDetail)
+    engine.deleteMcpToken.mockResolvedValue()
     engine.listSchedules.mockResolvedValue(schedules)
     engine.getSchedule.mockResolvedValue(schedules[0])
     engine.runScheduleNow.mockResolvedValue({ runId: 'run_01JDWEEK', sessionId: routineRunSession.id })

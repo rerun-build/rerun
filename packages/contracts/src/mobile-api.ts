@@ -362,7 +362,11 @@ export const mobileApi = {
     startTakeover: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/desktop/takeover', body: takeoverRequestSchema, response: 'none' }),
     finishTakeover: hubEndpoint({ method: 'DELETE', path: '/api/v1/agents/{id}/desktop/takeover', query: takeoverFinishQuerySchema, response: takeoverResultSchema }),
 
+    // The servers the coworker holds outside the catalog and the Vault, one it registered itself included.
+    listAgentMcpServers: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/mcp', response: z.array(mcpServerViewSchema) }),
     getMcpServer: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/mcp/{name}', response: mcpServerViewSchema }),
+    // Removes the server and the token it signed in with. 404 for a server of an app, or one it does not have.
+    removeMcpServer: hubEndpoint({ method: 'DELETE', path: '/api/v1/agents/{id}/mcp/{name}', response: 'none', errors: { 404: hubErrorSchema } }),
     connectMcpServer: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/mcp/{name}/connect', response: connectTargetSchema }),
     claimMcpSignIn: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/mcp/{name}/authorized', body: signInClaimSchema, response: 'none' }),
     // The catalog an app is added from, each app marked when the coworker already has it.

@@ -5,8 +5,8 @@ import { getCatalogServicesBySlugs, getServiceDetails } from '@/app/api/_service
 import { localizedServiceCopy } from '@/lib/services/localized-copy'
 import { appOrigin } from '@/lib/managed/oauth'
 import { mintConnectTicket } from '@/lib/oauth/mobile-ticket'
-import type { InstallResult, ServiceDetails, ServiceSearchResult } from '@/lib/services/types'
-import { type DesktopShellChannel, type InstallResultView, type PendingAuth, type ResolvedService, type ServiceSearchResultView, parseDesktopShellUserAgent, parseServiceRegistryKey } from '@rerun/contracts'
+import type { CustomMcpLiveStatus, CustomMcpServer, InstallResult, ServiceDetails, ServiceSearchResult } from '@/lib/services/types'
+import { type DesktopShellChannel, type InstallResultView, type McpServerView, type PendingAuth, type ResolvedService, type ServiceSearchResultView, parseDesktopShellUserAgent, parseServiceRegistryKey } from '@rerun/contracts'
 
 // The app never holds a sign-in target: it gets which flow is waiting, and the hub reads the target
 // back from the registry when the flow starts.
@@ -99,4 +99,9 @@ export function toInstallResultView(result: InstallResult, req: Request, ctx: Wo
 
 export function toSearchResultView(result: ServiceSearchResult): ServiceSearchResultView {
     return { slug: result.slug, name: result.name, category: result.category, summary: result.summary, icon: result.icon, requiresSecrets: result.requiresSecrets, installed: result.installed, installStatus: result.installStatus, verified: result.verified, multiInstance: result.multiInstance }
+}
+
+// A server of the coworker's own, as the app draws it: its address stays on the hub.
+export function toMcpServerView(server: CustomMcpServer, status: CustomMcpLiveStatus): McpServerView {
+    return { name: server.name, displayName: server.displayName, host: server.host, icon: server.icon, status, canSignIn: server.signInUrl !== null }
 }

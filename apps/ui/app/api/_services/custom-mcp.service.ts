@@ -75,11 +75,33 @@ export async function getCustomMcpServer(agentId: string, name: string, actor?: 
     return { server, status: statuses?.find(entry => entry.name === name)?.status ?? 'unknown' }
 }
 
+// Every server the coworker holds outside the catalog and the Vault, probed together.
+export async function listCustomMcpServers(agentId: string, actor?: Actor): Promise<{ server: CustomMcpServer; status: CustomMcpLiveStatus }[]> {
+    const { conn, engineAgentId } = await targetOf(agentId, actor)
+    const servers = await customMcpServersOf(conn, engineAgentId, await readRegistry(conn, engineAgentId))
+    if (servers.length === 0) return []
+    const statuses = await getMcpServerStatuses(conn, engineAgentId, servers.map(server => server.name)).catch(() => null)
+    return servers.map(server => ({ server, status: statuses?.find(entry => entry.name === server.name)?.status ?? 'unknown' }))
+}
+
+async function dropServerAndToken(conn: EngineConnection, engineAgentId: string, name: string): Promise<void> {
+    await patchMcpServers(conn, engineAgentId, { remove: [name] })
+    await deleteMcpToken(conn, engineAgentId, name).catch(err => reportBestEffortFailure(err, 'mcp token not deleted', { server: name }))
+}
+
 export async function removeCustomMcpServer(agentId: string, name: string, actor?: Actor): Promise<void> {
     const { conn, engineAgentId } = await targetOf(agentId, actor, 'apps.connect')
     if (connectorMcpServerNames(await readRegistry(conn, engineAgentId)).has(name)) {
         throw new Error(`"${name}" belongs to an app. Manage it from the Apps tab.`)
     }
-    await patchMcpServers(conn, engineAgentId, { remove: [name] })
-    await deleteMcpToken(conn, engineAgentId, name).catch(err => reportBestEffortFailure(err, 'mcp token not deleted', { server: name }))
+    await dropServerAndToken(conn, engineAgentId, name)
+}
+
+// False for a server of an app or one the coworker does not have: only its own servers go this way.
+export async function removeOwnMcpServer(agentId: string, name: string, actor?: Actor): Promise<boolean> {
+    const { conn, engineAgentId } = await targetOf(agentId, actor, 'apps.connect')
+    const [detail, reg] = await Promise.all([getAgent(conn, engineAgentId), readRegistry(conn, engineAgentId)])
+    if (!unclaimedMcpServers(detail.config.mcpServers ?? [], reg).some(server => server.name === name)) return false
+    await dropServerAndToken(conn, engineAgentId, name)
+    return true
 }

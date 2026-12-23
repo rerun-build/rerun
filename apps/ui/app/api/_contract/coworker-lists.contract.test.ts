@@ -111,6 +111,41 @@ describe('a coworker in the mobile app', () => {
         ])
     })
 
+    describe('the MCP servers it registered itself', () => {
+        const withOwnServer = () => engine.getAgent.mockResolvedValue({
+            ...scoutDetail,
+            config: { ...scoutDetail.config, mcpServers: [{ name: 'ByDesign', transport: 'http', url: 'https://mcp.bydesign.io/mcp', headers: {}, env: {}, args: [] }] },
+        } as typeof scoutDetail)
+
+        it('lists them beside its apps, with how each one answers', async () => {
+            withOwnServer()
+            engine.getMcpServerStatuses.mockResolvedValue([{ name: 'ByDesign', status: 'connected', transport: 'http', toolCount: 56 }])
+            const { GET } = await import('@/app/api/v1/agents/[id]/mcp/route')
+            expect(await expectContract(mobileApi.listAgentMcpServers, await callRoute(GET, mobileApi.listAgentMcpServers, { params: { id: SCOUT } }))).toMatchObject([
+                { name: 'ByDesign', host: 'mcp.bydesign.io', status: 'connected' },
+            ])
+        })
+
+        it('removes one, and its sign-in with it', async () => {
+            withOwnServer()
+            const { DELETE } = await import('@/app/api/v1/agents/[id]/mcp/[name]/route')
+            const removed = await callRoute(DELETE, mobileApi.removeMcpServer, { params: { id: SCOUT, name: 'ByDesign' } })
+            await expectContract(mobileApi.removeMcpServer, removed)
+            expect(engine.patchMcpServers).toHaveBeenCalledWith(expect.anything(), 'scout', { remove: ['ByDesign'] })
+            expect(engine.deleteMcpToken).toHaveBeenCalledWith(expect.anything(), 'scout', 'ByDesign')
+        })
+
+        it('answers a server of an app, or one it does not have, as missing', async () => {
+            const { DELETE } = await import('@/app/api/v1/agents/[id]/mcp/[name]/route')
+            for (const name of ['hubspot', 'Unknown']) {
+                const answer = await callRoute(DELETE, mobileApi.removeMcpServer, { params: { id: SCOUT, name } })
+                expect(answer.status).toBe(404)
+                await expectContract(mobileApi.removeMcpServer, answer, 404)
+            }
+            expect(engine.patchMcpServers).not.toHaveBeenCalled()
+        })
+    })
+
     it('lists its skills', async () => {
         engine.listSkillSummaries.mockResolvedValue([{ slug: 'qualify-lead', name: 'Qualify a lead', description: 'Scores a bakery on its website and its reviews' }])
         const { GET } = await import('@/app/api/v1/agents/[id]/skills/route')
