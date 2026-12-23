@@ -54,5 +54,26 @@
     },
     "publishedSite": {
         "notFound": "Niet gevonden"
+    },
+    "helpCenter": {
+        "title": "Helpcentrum",
+        "hero": "Waarmee kunnen we helpen?",
+        "search": "Zoek in het helpcentrum",
+        "clear": "Wissen",
+        "noResults": "Niets gevonden voor ‘{query}’",
+        "contact": "Contact",
+        "previous": "Vorige",
+        "next": "Volgende",
+        "articles": "{count, plural, one {# artikel} other {# artikelen}}",
+        "more": "Nog {count}",
+        "inTopic": "Meer over {topic}",
+        "notFound": "Pagina niet gevonden",
+        "groups": {
+            "start": "Aan de slag",
+            "workspace": "Je workspace",
+            "coworkers": "Coworkers",
+            "templates": "Templates",
+            "api": "API"
+        }
     }
 }

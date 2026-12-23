@@ -54,5 +54,26 @@
     },
     "publishedSite": {
         "notFound": "غير موجود"
+    },
+    "helpCenter": {
+        "title": "مركز المساعدة",
+        "hero": "كيف يمكننا مساعدتك؟",
+        "search": "ابحث في مركز المساعدة",
+        "clear": "مسح",
+        "noResults": "لا شيء يطابق “{query}”",
+        "contact": "تواصل معنا",
+        "previous": "السابق",
+        "next": "التالي",
+        "articles": "{count, plural, zero {لا مقالات} one {مقال واحد} two {مقالان} few {# مقالات} many {# مقالًا} other {# مقال}}",
+        "more": "{count} أخرى",
+        "inTopic": "المزيد في {topic}",
+        "notFound": "الصفحة غير موجودة",
+        "groups": {
+            "start": "البدء",
+            "workspace": "مساحة العمل",
+            "coworkers": "الزملاء",
+            "templates": "القوالب",
+            "api": "API"
+        }
     }
 }

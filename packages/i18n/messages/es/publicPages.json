@@ -54,5 +54,26 @@
     },
     "publishedSite": {
         "notFound": "No encontrado"
+    },
+    "helpCenter": {
+        "title": "Centro de ayuda",
+        "hero": "¿Cómo podemos ayudarte?",
+        "search": "Buscar en el centro de ayuda",
+        "clear": "Borrar",
+        "noResults": "Nada coincide con “{query}”",
+        "contact": "Contáctanos",
+        "previous": "Anterior",
+        "next": "Siguiente",
+        "articles": "{count, plural, one {# artículo} other {# artículos}}",
+        "more": "{count} más",
+        "inTopic": "Más en {topic}",
+        "notFound": "Página no encontrada",
+        "groups": {
+            "start": "Primeros pasos",
+            "workspace": "Tu workspace",
+            "coworkers": "Coworkers",
+            "templates": "Plantillas",
+            "api": "API"
+        }
     }
 }

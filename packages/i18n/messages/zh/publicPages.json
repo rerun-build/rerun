@@ -54,5 +54,26 @@
     },
     "publishedSite": {
         "notFound": "未找到"
+    },
+    "helpCenter": {
+        "title": "帮助中心",
+        "hero": "需要什么帮助？",
+        "search": "搜索帮助中心",
+        "clear": "清除",
+        "noResults": "没有与“{query}”匹配的内容",
+        "contact": "联系我们",
+        "previous": "上一篇",
+        "next": "下一篇",
+        "articles": "{count, plural, other {# 篇文章}}",
+        "more": "还有 {count} 篇",
+        "inTopic": "{topic} 中的更多内容",
+        "notFound": "页面不存在",
+        "groups": {
+            "start": "快速开始",
+            "workspace": "你的工作区",
+            "coworkers": "同事",
+            "templates": "模板",
+            "api": "API"
+        }
     }
 }

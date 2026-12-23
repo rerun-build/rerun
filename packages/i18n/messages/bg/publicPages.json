@@ -54,5 +54,26 @@
     },
     "publishedSite": {
         "notFound": "Не е намерено"
+    },
+    "helpCenter": {
+        "title": "Център за помощ",
+        "hero": "С какво можем да помогнем?",
+        "search": "Търси в центъра за помощ",
+        "clear": "Изчисти",
+        "noResults": "Няма резултати за „{query}“",
+        "contact": "Свържи се с нас",
+        "previous": "Предишна",
+        "next": "Следваща",
+        "articles": "{count, plural, one {# статия} other {# статии}}",
+        "more": "Още {count}",
+        "inTopic": "Още в „{topic}“",
+        "notFound": "Страницата не е намерена",
+        "groups": {
+            "start": "Първи стъпки",
+            "workspace": "Пространството",
+            "coworkers": "Колеги",
+            "templates": "Шаблони",
+            "api": "API"
+        }
     }
 }

@@ -54,5 +54,26 @@
     },
     "publishedSite": {
         "notFound": "見つかりません"
+    },
+    "helpCenter": {
+        "title": "ヘルプセンター",
+        "hero": "どのようなご用件ですか？",
+        "search": "ヘルプセンターを検索",
+        "clear": "クリア",
+        "noResults": "「{query}」に一致する結果はありません",
+        "contact": "お問い合わせ",
+        "previous": "前へ",
+        "next": "次へ",
+        "articles": "{count, plural, other {# 件の記事}}",
+        "more": "ほか {count} 件",
+        "inTopic": "{topic} の他の記事",
+        "notFound": "ページが見つかりません",
+        "groups": {
+            "start": "はじめに",
+            "workspace": "あなたのワークスペース",
+            "coworkers": "コワーカー",
+            "templates": "テンプレート",
+            "api": "API"
+        }
     }
 }

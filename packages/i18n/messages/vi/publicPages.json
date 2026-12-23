@@ -54,5 +54,26 @@
     },
     "publishedSite": {
         "notFound": "Không tìm thấy"
+    },
+    "helpCenter": {
+        "title": "Trung tâm trợ giúp",
+        "hero": "Chúng tôi có thể giúp gì?",
+        "search": "Tìm trong trung tâm trợ giúp",
+        "clear": "Xóa",
+        "noResults": "Không có kết quả cho “{query}”",
+        "contact": "Liên hệ",
+        "previous": "Trước",
+        "next": "Tiếp",
+        "articles": "{count, plural, other {# bài viết}}",
+        "more": "Thêm {count}",
+        "inTopic": "Thêm trong {topic}",
+        "notFound": "Không tìm thấy trang",
+        "groups": {
+            "start": "Bắt đầu",
+            "workspace": "Workspace của bạn",
+            "coworkers": "Coworker",
+            "templates": "Mẫu",
+            "api": "API"
+        }
     }
 }

@@ -54,5 +54,26 @@
     },
     "publishedSite": {
         "notFound": "Bulunamadı"
+    },
+    "helpCenter": {
+        "title": "Yardım merkezi",
+        "hero": "Nasıl yardımcı olalım?",
+        "search": "Yardım merkezinde ara",
+        "clear": "Temizle",
+        "noResults": "“{query}” ile eşleşen bir şey yok",
+        "contact": "Bize ulaşın",
+        "previous": "Önceki",
+        "next": "Sonraki",
+        "articles": "{count, plural, one {# makale} other {# makale}}",
+        "more": "{count} tane daha",
+        "inTopic": "{topic} içinde daha fazlası",
+        "notFound": "Sayfa bulunamadı",
+        "groups": {
+            "start": "Başlarken",
+            "workspace": "Çalışma alanınız",
+            "coworkers": "Coworker'lar",
+            "templates": "Şablonlar",
+            "api": "API"
+        }
     }
 }

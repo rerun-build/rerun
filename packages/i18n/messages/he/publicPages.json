@@ -54,5 +54,26 @@
     },
     "publishedSite": {
         "notFound": "לא נמצא"
+    },
+    "helpCenter": {
+        "title": "מרכז העזרה",
+        "hero": "איך נוכל לעזור?",
+        "search": "חיפוש במרכז העזרה",
+        "clear": "ניקוי",
+        "noResults": "אין תוצאות עבור “{query}”",
+        "contact": "צרו קשר",
+        "previous": "הקודם",
+        "next": "הבא",
+        "articles": "{count, plural, one {מאמר אחד} two {שני מאמרים} other {# מאמרים}}",
+        "more": "{count} נוספים",
+        "inTopic": "עוד ב{topic}",
+        "notFound": "הדף לא נמצא",
+        "groups": {
+            "start": "צעדים ראשונים",
+            "workspace": "סביבת העבודה שלך",
+            "coworkers": "עמיתים",
+            "templates": "תבניות",
+            "api": "API"
+        }
     }
 }

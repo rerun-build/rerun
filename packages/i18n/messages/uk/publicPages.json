@@ -54,5 +54,26 @@
     },
     "publishedSite": {
         "notFound": "Не знайдено"
+    },
+    "helpCenter": {
+        "title": "Центр допомоги",
+        "hero": "Чим можемо допомогти?",
+        "search": "Пошук у центрі допомоги",
+        "clear": "Очистити",
+        "noResults": "Нічого за «{query}»",
+        "contact": "Зв’язатися з нами",
+        "previous": "Попередня",
+        "next": "Наступна",
+        "articles": "{count, plural, one {# стаття} few {# статті} many {# статей} other {# статті}}",
+        "more": "Ще {count}",
+        "inTopic": "Більше в розділі «{topic}»",
+        "notFound": "Сторінку не знайдено",
+        "groups": {
+            "start": "Початок роботи",
+            "workspace": "Ваш робочий простір",
+            "coworkers": "Колеги",
+            "templates": "Шаблони",
+            "api": "API"
+        }
     }
 }

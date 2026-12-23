@@ -54,5 +54,26 @@
     },
     "publishedSite": {
         "notFound": "Negăsit"
+    },
+    "helpCenter": {
+        "title": "Centru de ajutor",
+        "hero": "Cum vă putem ajuta?",
+        "search": "Căutați în centrul de ajutor",
+        "clear": "Ștergeți",
+        "noResults": "Niciun rezultat pentru „{query}”",
+        "contact": "Contactați-ne",
+        "previous": "Anterior",
+        "next": "Următorul",
+        "articles": "{count, plural, one {# articol} few {# articole} other {# de articole}}",
+        "more": "Încă {count}",
+        "inTopic": "Mai multe în {topic}",
+        "notFound": "Pagina nu există",
+        "groups": {
+            "start": "Primii pași",
+            "workspace": "Spațiul de lucru",
+            "coworkers": "Coworkeri",
+            "templates": "Șabloane",
+            "api": "API"
+        }
     }
 }

@@ -27,6 +27,8 @@ export const ROUTE_MESSAGES = {
     desktopView: ['desktop'],
     diagramEmbed: ['brain.editor.diagram'],
     hostUnavailable: ['managed'],
+    // An organization's help center, opened by anyone.
+    helpCenter: ['publicPages', 'brain.editor.diagram'],
 } as const satisfies Record<string, 'all' | readonly string[]>
 
 export type MessagesRoute = keyof typeof ROUTE_MESSAGES

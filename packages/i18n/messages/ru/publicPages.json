@@ -54,5 +54,26 @@
     },
     "publishedSite": {
         "notFound": "Не найдено"
+    },
+    "helpCenter": {
+        "title": "Центр помощи",
+        "hero": "Чем можем помочь?",
+        "search": "Поиск в центре помощи",
+        "clear": "Очистить",
+        "noResults": "Ничего по «{query}»",
+        "contact": "Связаться с нами",
+        "previous": "Назад",
+        "next": "Далее",
+        "articles": "{count, plural, one {# статья} few {# статьи} many {# статей} other {# статьи}}",
+        "more": "Ещё {count}",
+        "inTopic": "Ещё в разделе «{topic}»",
+        "notFound": "Страница не найдена",
+        "groups": {
+            "start": "Начало работы",
+            "workspace": "Ваше рабочее пространство",
+            "coworkers": "Коллеги",
+            "templates": "Шаблоны",
+            "api": "API"
+        }
     }
 }
