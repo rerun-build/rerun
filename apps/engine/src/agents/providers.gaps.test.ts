@@ -572,6 +572,7 @@ describe('resolveModel on the codex subscription', () => {
         resolveModel(agent, undefined, undefined, [{ name: 'github', args: [], env: {}, headers: {}, relay, relayHttp: { url: 'http://127.0.0.1:1/github', bearerToken: 'b' } }])
         const settings = codexAppServerCalls[0]!.defaultSettings
         expect(settings).toMatchObject({ sandboxPolicy: 'read-only', approvalPolicy: 'on-request', autoApprove: false })
+        expect(settings.configOverrides['features.code_mode.direct_only_tool_namespaces']).toEqual(['mcp__rerun', 'mcp__github'])
         const elicitation = (serverName: string) => ({ id: 1, method: 'mcpServer/elicitation/request' as const, params: { threadId: 't', serverName, _meta: { codex_approval_kind: 'mcp_tool_call' } } })
         await expect(settings.serverRequests.onMcpElicitation(elicitation('github'))).resolves.toEqual({ action: 'accept', content: {} })
         await expect(settings.serverRequests.onMcpElicitation(elicitation('other'))).resolves.toBeUndefined()

@@ -7,6 +7,7 @@ import { newId } from '../lib/ids.js'
 import { resolveTransport } from '../tools/mcp.js'
 import { relayMcpServer, type RunMcpServer } from '../tools/mcp-relay.js'
 import { MCP_TOOL_CALL_OPTIONS, MCP_TOOL_MAX_MS, MCP_TOOL_TIMEOUT_MS } from '../tools/mcp-pool.js'
+import { logger } from '../lib/logger.js'
 import type { StoredScreenshot } from '../runtime/screenshots.js'
 import { BRIDGE_SERVER_NAME } from './types.js'
 
@@ -134,4 +135,29 @@ export function codexMcpConfig(tools?: ToolSet, mcpServers: RunMcpServer[] = [])
 export function codexRelayOverrides(mcpServers: RunMcpServer[]): CodexConfigOverrides {
     const relayed = mcpServers.filter(server => server.relayHttp && server.name !== BRIDGE_SERVER_NAME)
     return Object.fromEntries(relayed.map(server => [`mcp_servers.${server.name}.tool_timeout_sec`, MCP_TOOL_MAX_MS / 1000]))
+}
+
+// The namespace Codex files a server's tools under: its name with every other character turned to `_`
+// (`nexus-qa-sonda` is `mcp__nexus_qa_sonda`, read back against 0.177).
+const codexNamespaceOf = (serverName: string): string => `mcp__${serverName.replace(/[^A-Za-z0-9_]/g, '_')}`
+
+// Under the catalog's code_mode_only, a namespace left off this list is only reachable from inside
+// `exec`, where Rerun's prompt never sends the model: a server lent to the coworker looked missing
+// (RER-1641), or cost a search and two scripts per call. Every server of the run is listed, however
+// many tools it has: gpt-6-luna took 305 direct MCP tools and called the last one directly (0.177).
+// Two servers whose names clean to the same namespace are filed by Codex under hashed ones instead,
+// which no name here would reach: they stay deferred.
+export function codexDirectNamespaces(mcpServers: RunMcpServer[]): CodexConfigOverrides {
+    const byNamespace = new Map<string, string[]>()
+    for (const server of mcpServers) {
+        if (server.name === BRIDGE_SERVER_NAME || !codexMcpEntry(server)) continue
+        const namespace = codexNamespaceOf(server.name)
+        byNamespace.set(namespace, [...(byNamespace.get(namespace) ?? []), server.name])
+    }
+    const namespaces = [codexNamespaceOf(BRIDGE_SERVER_NAME)]
+    for (const [namespace, servers] of byNamespace) {
+        if (servers.length === 1) namespaces.push(namespace)
+        else logger.warn({ servers, namespace }, 'codex: MCP servers whose names clean to one namespace stay deferred')
+    }
+    return { 'features.code_mode.direct_only_tool_namespaces': namespaces }
 }

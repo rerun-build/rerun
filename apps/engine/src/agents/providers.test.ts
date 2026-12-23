@@ -3,7 +3,8 @@ import { tool, dynamicTool, jsonSchema, type ToolSet } from 'ai'
 import { z } from 'zod'
 import type { McpServer } from '@rerun/contracts'
 import { CLAUDE_COMPACTION_ENV, CLAUDE_HARNESS_ENV, CODEX_DISABLED_FEATURES, CODEX_HARNESS_OVERRIDES, CODEX_SKILL_OVERRIDES, claudeAuthEnv } from './providers.js'
-import { claudeBridgeHandler, claudeMcpConfig, codexMcpConfig, codexRelayOverrides } from './cli-mcp-config.js'
+import { claudeBridgeHandler, claudeMcpConfig, codexDirectNamespaces, codexMcpConfig, codexRelayOverrides } from './cli-mcp-config.js'
+import type { RunMcpServer } from '../tools/mcp-relay.js'
 import { askUserTool, canonicalBridgeName, canonicalHitlName, isHitlToolName, requestApprovalTool } from '../tools/builtin/hitl.js'
 import { MCP_TOOL_TIMEOUT_MS } from '../tools/mcp-pool.js'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
@@ -13,6 +14,11 @@ const HITL_CTX = { agent: { config: { tools: { cards: true } } } } as any
 
 function server(partial: Partial<McpServer> & { name: string }): McpServer {
     return { args: [], env: {}, headers: {}, ...partial }
+}
+
+function relayedServer(name: string, toolCount: number): RunMcpServer {
+    const tools = Array.from({ length: toolCount }, (_, i) => ({ name: `tool_${i}`, inputSchema: { type: 'object' as const } }))
+    return { ...server({ name, transport: 'http', url: `https://${name}.example/mcp` }), relay: { agentId: 'a', name, tools, call: async () => ({ content: [] }) }, relayHttp: { url: `http://127.0.0.1:4100/${name}`, bearerToken: 'k' } }
 }
 
 describe('claudeMcpConfig', () => {
@@ -236,6 +242,33 @@ describe('codexMcpConfig', () => {
         ])
         expect(overrides).toEqual({ 'mcp_servers.google-calendar.tool_timeout_sec': 3600 })
         for (const key of Object.keys(overrides)) expect(key).toMatch(/^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*$/)
+    })
+
+    // RER-1641: only mcp__rerun was direct, so a Vault server lent to a Codex coworker sat behind `exec`.
+    it('makes the servers of the run direct model tools, under the namespace Codex files them in', () => {
+        const relayed = relayedServer('nexus-qa-sonda-mcp-de-transporte', 1)
+        expect(codexDirectNamespaces([relayed])).toEqual({ 'features.code_mode.direct_only_tool_namespaces': ['mcp__rerun', 'mcp__nexus_qa_sonda_mcp_de_transporte'] })
+    })
+
+    it('lists neither the bridge again, nor a server Codex is not handed', () => {
+        const servers = [
+            server({ name: 'rerun', command: 'x' }),
+            server({ name: 'stream', transport: 'sse', url: 'https://mcp.example.com/sse' }),
+            server({ name: 'on-laptop', command: 'mcp-files', runsOn: 'computer-1' }),
+            server({ name: 'gh', transport: 'http', url: 'https://gh.example/mcp' }),
+        ]
+        expect(codexDirectNamespaces(servers)['features.code_mode.direct_only_tool_namespaces']).toEqual(['mcp__rerun', 'mcp__gh'])
+    })
+
+    it('makes a server of 161 tools direct as well', () => {
+        const namespaces = codexDirectNamespaces([relayedServer('nexus-ncx', 161), relayedServer('qa-delivery', 1)])['features.code_mode.direct_only_tool_namespaces']
+        expect(namespaces).toEqual(['mcp__rerun', 'mcp__nexus_ncx', 'mcp__qa_delivery'])
+    })
+
+    // Codex files them under hashed namespaces (`mcp__a_b_909e3df97957`), which `mcp__a_b` would not reach.
+    it('leaves deferred two servers whose names clean to one namespace', () => {
+        const namespaces = codexDirectNamespaces([relayedServer('a-b', 1), relayedServer('a_b', 1), relayedServer('gh', 1)])['features.code_mode.direct_only_tool_namespaces']
+        expect(namespaces).toEqual(['mcp__rerun', 'mcp__gh'])
     })
 
     it('relays an sse server, which Codex could not dial', () => {

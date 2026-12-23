@@ -13,7 +13,7 @@ import { claudeConfigDir, codexHomeDir } from '../config/paths.js'
 import { CONNECTION_TOKEN_KEY, PROMPT_CACHE_TTL_HEADER, RERUN_CONNECTION_ID, customHeadersOf, customRetryPolicy, trimBaseUrl } from '@rerun/contracts'
 import { childProcessEnv, envOverlay } from '../lib/child-env.js'
 import type { RunMcpServer } from '../tools/mcp-relay.js'
-import { claudeMcpConfig, codexMcpConfig, codexRelayOverrides, type CodexConfigOverrides, type ScreenshotLookup } from './cli-mcp-config.js'
+import { claudeMcpConfig, codexDirectNamespaces, codexMcpConfig, codexRelayOverrides, type CodexConfigOverrides, type ScreenshotLookup } from './cli-mcp-config.js'
 import { claudeContextCapture, type ClaudeCompaction, type ClaudeContextCapture } from './claude-context.js'
 import type { CallSession } from '../runtime/call/call-session.js'
 import { claudeScreenshotMiddleware } from './claude-stream.js'
@@ -120,7 +120,8 @@ export const CODEX_HARNESS_OVERRIDES: CodexConfigOverrides = {
     // `features.code_mode` is a table as well as a switch. The model catalog OpenAI serves sets
     // tool_mode code_mode_only on every Codex model, and that beats the switch: the bridged tools
     // then only exist inside exec, and the model answers that it cannot create coworkers. The
-    // namespace list keeps the rerun tools direct model tools (read back against 0.166).
+    // namespace list keeps the rerun tools direct model tools (read back against 0.166); a run adds
+    // its own servers to it (`codexDirectNamespaces`).
     'features.code_mode.enabled': false,
     'features.code_mode.direct_only_tool_namespaces': [`mcp__${BRIDGE_SERVER_NAME}`],
     // Running a command is shell_exec, the Rerun tool. These two close Codex's own shell whole:
@@ -325,6 +326,7 @@ function codexAppServerProvider(agent: LoadedAgent, tools?: ToolSet, mcpServers:
                 ...codexRelayOverrides(mcpServers),
                 model_reasoning_summary: 'auto',
                 ...codexHarnessOverrides(),
+                ...codexDirectNamespaces(mcpServers),
                 ...(agent.config.tools.web ? { web_search: 'live' } : {}),
             },
             mcpServers: codexMcpConfig(tools, mcpServers),
