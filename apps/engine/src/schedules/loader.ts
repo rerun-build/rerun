@@ -103,6 +103,21 @@ function withWeeks(schedule: Schedule): Schedule {
     return { ...schedule, everyWeeks, weeksFrom: everyWeeks ? schedule.weeksFrom : null }
 }
 
+// A routine is either recurring or a one-off: the mode the caller gives clears the other. A one-off given
+// a date after its last run is a new occurrence, due again (RER-1654), and switched back on unless the
+// caller says otherwise, its run having switched it off; one given a date it already ran past stays done.
+// The runs of a cron are not the one-off's. A one-off made recurring counts from now: from its date or
+// its run, a slot already passed would fire within a tick.
+function retimed(schedule: Schedule, timing: { cron?: string | null; runAt?: string | null; enabled?: boolean }): Schedule {
+    if (timing.runAt) {
+        const oneOffRanAt = schedule.cron ? null : schedule.lastRunAt
+        if (oneOffRanAt && new Date(oneOffRanAt).getTime() >= new Date(timing.runAt).getTime()) return schedule
+        return { ...schedule, cron: null, lastRunAt: null, enabled: oneOffRanAt ? (timing.enabled ?? true) : schedule.enabled }
+    }
+    if (timing.cron) return { ...schedule, runAt: null, lastRunAt: schedule.runAt ? nowIso() : schedule.lastRunAt }
+    return schedule
+}
+
 // The first week is the caller's, or the one the routine had for the same cadence, or else the week of
 // the cron's next run: created on a Wednesday, "every other Monday" starts next Monday.
 function anchored(schedule: Schedule, previous: Schedule | null, givenWeeksFrom: string | null | undefined): Schedule {
@@ -213,7 +228,7 @@ export async function writeSchedule(agentId: string, input: ScheduleInput, autho
     const slug = engineSlug(input.name)
     const { schedule, created } = await withScheduleLock(agentId, slug, async () => {
         const existing = scheduleExists(agentId, slug) ? await readScheduleForUpdate(agentId, slug) : null
-        const draft: Schedule = normalized({
+        const draft: Schedule = normalized(retimed({
             slug,
             name: input.name,
             description: input.description ?? existing?.description ?? '',
@@ -239,7 +254,7 @@ export async function writeSchedule(agentId: string, input: ScheduleInput, autho
             conversationId: input.conversationId !== undefined ? input.conversationId : (existing?.conversationId ?? null),
             body: input.body,
             createdAt: existing?.createdAt || nowIso(),
-        })
+        }, input))
         const next = anchored(draft, existing, input.weeksFrom)
         await mkdir(schedulesDir(agentId), { recursive: true })
         await writeFileAtomic(scheduleFile(agentId, slug), serialize(next))
@@ -260,7 +275,7 @@ export async function updateScheduleAt(agentId: string, slug: string, patch: Sch
     return withScheduleLock(agentId, slug, async () => {
         const current = await readScheduleForUpdate(agentId, slug)
         const defined = Object.fromEntries(Object.entries(patch).filter(([, value]) => value !== undefined)) as SchedulePatch
-        const next = anchored(normalized({ ...current, ...defined, smartRoute: keptAutomationRoute(patch, current) }), current, patch.weeksFrom)
+        const next = anchored(normalized(retimed({ ...current, ...defined, smartRoute: keptAutomationRoute(patch, current) }, patch)), current, patch.weeksFrom)
         await writeFileAtomic(scheduleFile(agentId, slug), serialize(next))
         return next
     })

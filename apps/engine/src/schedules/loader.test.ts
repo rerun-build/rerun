@@ -20,6 +20,7 @@ const { beforeEach, describe, expect, it } = await import('vitest')
 const { mkdir, readdir, readFile, rm, writeFile } = await import('node:fs/promises')
 const { agentDir, scheduleFile, schedulesDir } = await import('../config/paths.js')
 const { clearScheduleModel, deleteFiredOneOff, deleteSchedule, listSchedules, markFired, readSchedule, scheduleExists, setScheduleEnabled, updateScheduleAt, writeSchedule } = await import('./loader.js')
+const { isDue, nextRunAt } = await import('./cron.js')
 
 const id = 'scheduler'
 
@@ -173,11 +174,10 @@ describe('writeSchedule', () => {
         expect((await readSchedule(id, 'odd')).effort).toBeNull()
     })
 
-    // Looks wrong: cron/runAt coalesce, so a one-off switched to a cron keeps its runAt, which wins in isDue.
-    it('cannot clear cron, runAt or timezone with null, since those coalesce', async () => {
+    it('keeps the timezone on null, and a one-off given a cron drops its date', async () => {
         await writeSchedule(id, { name: 'Daily', body: 'v1', runAt: '2026-10-01T00:00:00.000Z', timezone: 'Europe/Paris' })
         const updated = await writeSchedule(id, { name: 'Daily', body: 'v2', cron: '0 9 * * *', runAt: null, timezone: null })
-        expect(updated).toMatchObject({ cron: '0 9 * * *', timezone: 'Europe/Paris', runAt: '2026-10-01T00:00:00.000Z' })
+        expect(updated).toMatchObject({ cron: '0 9 * * *', timezone: 'Europe/Paris', runAt: null })
     })
 
     it('refuses a name whose slug is not a single path segment', async () => {
@@ -433,5 +433,64 @@ describe('a routine every N weeks', () => {
         await writeSchedule(id, { name: 'Fortnightly', body: 'Report.', cron: '0 9 * * 1', everyWeeks: 2, weeksFrom: '2026-12-14' })
         await markFired(id, 'fortnightly', '2026-12-14T08:00:05.000Z')
         expect(await readSchedule(id, 'fortnightly')).toMatchObject({ everyWeeks: 2, weeksFrom: '2026-12-14', lastRunAt: '2026-12-14T08:00:05.000Z' })
+    })
+})
+
+// RER-1654: a one-off that ran, given a new time and switched back on, stayed paused for ever, and a
+// routine moved from one mode to the other kept both, the old date winning over the new cron.
+describe('changing when a routine runs', () => {
+    const firedAt = '2026-12-23T08:56:14.934Z'
+    const now = new Date('2026-12-23T09:20:00.000Z')
+    // What the web editor sends: the field of the other mode is undefined, so JSON drops it.
+    const sent = <T extends object>(patch: T): T => JSON.parse(JSON.stringify(patch))
+
+    async function firedOneOff(name: string) {
+        const created = await writeSchedule(id, { name, body: 'Draft the mails.', runAt: '2026-12-23T08:56:00.000Z', timezone: 'Europe/Berlin' })
+        await markFired(id, created.slug, firedAt)
+        return created.slug
+    }
+
+    it('runs a one-off again at the new time it is given after its run', async () => {
+        const slug = await firedOneOff('Once')
+        const rescheduled = await updateScheduleAt(id, slug, { runAt: '2026-12-23T09:30:00.000Z', enabled: true })
+        expect(rescheduled).toMatchObject({ enabled: true, runAt: '2026-12-23T09:30:00.000Z', lastRunAt: null })
+        expect(nextRunAt(rescheduled, now)).toBe('2026-12-23T09:30:00.000Z')
+        expect(isDue(rescheduled, new Date('2026-12-23T09:30:01.000Z'))).toBe(true)
+    })
+
+    it('switches a one-off that ran back on with its new time, unless told to keep it off', async () => {
+        const slug = await firedOneOff('Once')
+        expect(await updateScheduleAt(id, slug, { runAt: '2026-12-23T09:30:00.000Z', enabled: false })).toMatchObject({ enabled: false, lastRunAt: null })
+        await markFired(id, slug, firedAt)
+        expect(await updateScheduleAt(id, slug, { runAt: '2026-12-23T09:30:00.000Z' })).toMatchObject({ enabled: true, lastRunAt: null })
+    })
+
+    it('keeps a one-off done when it is given a date it already ran past', async () => {
+        const slug = await firedOneOff('Once')
+        const redated = await updateScheduleAt(id, slug, { runAt: '2026-12-23T08:00:00.000Z' })
+        expect(redated).toMatchObject({ lastRunAt: firedAt, enabled: false })
+        expect(nextRunAt(await updateScheduleAt(id, slug, { runAt: '2026-12-23T08:00:00.000Z', enabled: true }), now)).toBeNull()
+    })
+
+    it('turns a one-off into a recurring routine, and back, keeping only the mode last given', async () => {
+        const slug = await firedOneOff('Mails')
+        const recurring = await updateScheduleAt(id, slug, sent({ cron: '17 10 * * 3', runAt: undefined, everyWeeks: 1, enabled: true }))
+        expect(recurring).toMatchObject({ cron: '17 10 * * 3', runAt: null })
+        expect(nextRunAt(recurring, now)).toBe('2026-12-30T09:17:00.000Z')
+        // Counted from the one-off's run, the slot of 09:17 this morning would fire at once.
+        expect(recurring.lastRunAt).not.toBe(firedAt)
+        expect(isDue(recurring, new Date())).toBe(false)
+
+        const once = await updateScheduleAt(id, slug, sent({ runAt: '2026-12-23T09:30:00.000Z', cron: undefined, enabled: true }))
+        expect(once).toMatchObject({ cron: null, runAt: '2026-12-23T09:30:00.000Z', lastRunAt: null, everyWeeks: null })
+        expect(isDue(once, new Date('2026-12-23T09:30:01.000Z'))).toBe(true)
+    })
+
+    it('applies the same rule to a routine written again under its name', async () => {
+        await firedOneOff('Once')
+        const rewritten = await writeSchedule(id, { name: 'Once', body: 'Draft the mails.', runAt: '2026-12-24T09:30:00.000Z' })
+        expect(rewritten).toMatchObject({ runAt: '2026-12-24T09:30:00.000Z', lastRunAt: null, enabled: true })
+
+        expect(await writeSchedule(id, { name: 'Once', body: 'Draft the mails.', cron: '0 9 * * 1' })).toMatchObject({ cron: '0 9 * * 1', runAt: null })
     })
 })

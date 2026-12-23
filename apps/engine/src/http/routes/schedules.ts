@@ -108,6 +108,7 @@ scheduleRoutes.patch('/:slug', async c => {
         })
         .parse(await c.req.json())
     if (body.script && !validScriptFolder(body.script)) return c.json({ error: 'the folder must be inside shared/ or workspace/' }, 400)
+    if (body.cron && body.runAt) return c.json({ error: 'provide only one of cron or runAt' }, 400)
     if (body.cron && !isValidCron(body.cron)) return c.json({ error: 'invalid cron expression' }, 400)
     if (body.runAt && Number.isNaN(new Date(body.runAt).getTime())) return c.json({ error: 'invalid runAt timestamp' }, 400)
     if (body.timezone && !isValidTimezone(body.timezone)) return c.json({ error: 'invalid timezone' }, 400)

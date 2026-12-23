@@ -184,12 +184,18 @@ describe('schedule_update', () => {
         expect(await run('schedule_update', { slug: 'digest', body: 'digest' })).toBe('Updated schedule digest')
     })
 
-    it('keeps the cron when a runAt is added, leaving a task with both', async () => {
+    it('turns a recurring task into a one-off when a runAt is given', async () => {
         const { id, run } = freshAgent()
         await writeSchedule(id, { name: 'Digest', body: 'digest', cron: '0 8 * * *' })
         await run('schedule_update', { slug: 'digest', runAt: '2026-10-01T12:00:00.000Z' })
-        // Looks wrong: schedule_create refuses both, but update cannot clear the cron it already has.
-        expect(await readSchedule(id, 'digest')).toMatchObject({ cron: '0 8 * * *', runAt: '2026-10-01T12:00:00.000Z' })
+        expect(await readSchedule(id, 'digest')).toMatchObject({ cron: null, runAt: '2026-10-01T12:00:00.000Z' })
+    })
+
+    it('refuses a cron and a runAt together, leaving the task as it was', async () => {
+        const { id, run } = freshAgent()
+        await writeSchedule(id, { name: 'Digest', body: 'digest', cron: '0 8 * * *' })
+        expect(await run('schedule_update', { slug: 'digest', cron: '0 9 * * *', runAt: '2026-10-01T12:00:00.000Z' })).toBe('Provide only one of cron or runAt, not both.')
+        expect(await readSchedule(id, 'digest')).toMatchObject({ cron: '0 8 * * *', runAt: null })
     })
 
     it('writes to the slug it was given, not to the slug derived from the name', async () => {

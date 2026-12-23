@@ -21,6 +21,8 @@ const SCHEDULE_CREATE_DESCRIPTION =
 const CONVERSATION_CHOICE =
     'Nothing created: you are in a chat, so say where its runs go. inThisConversation true when it follows up this conversation and needs its context, false when it is work that stands alone in a thread of its own. If the request does not tell you, ask the person first.'
 
+const BOTH_TIMINGS = 'Provide only one of cron or runAt, not both.'
+
 const EVERY_WEEKS_INPUT = z
     .number()
     .int()
@@ -105,7 +107,7 @@ export function scheduleTools(ctx: RunContext): ToolSet {
     const workspaceTimezone = validTimeZone(ctx.agent.config.timezone)
     const create = async ({ name, description, body, cron, runAt, timezone: givenTimezone, everyWeeks, weeksFrom, provider, model, checkIn, script, inThisConversation }: z.infer<typeof foremanCreateInput>) => {
         if (!cron && !runAt) return 'Provide either cron (recurring) or runAt (one-shot).'
-        if (cron && runAt) return 'Provide only one of cron or runAt, not both.'
+        if (cron && runAt) return BOTH_TIMINGS
         if (cron && !isValidCron(cron)) return `Invalid cron expression: ${cron}`
         const weeksError = weeksRefusal({ everyWeeks, weeksFrom }, Boolean(cron))
         if (weeksError) return weeksError
@@ -194,8 +196,8 @@ export function scheduleTools(ctx: RunContext): ToolSet {
                 name: z.string().trim().min(1).max(120).optional().describe('New display name. The slug, the schedule and the run history stay as they are.'),
                 description: z.string().optional(),
                 body: z.string().optional(),
-                cron: z.string().optional(),
-                runAt: z.string().optional(),
+                cron: z.string().optional().describe('Makes it recurring from its next time: its one-off date is dropped. Never with runAt.'),
+                runAt: z.string().optional().describe('Makes it a one-off at this ISO 8601 date: its cron is dropped. A one-off that already ran, given a later date, is switched back on and runs again then.'),
                 timezone: z.string().optional(),
                 everyWeeks: EVERY_WEEKS_INPUT,
                 weeksFrom: WEEKS_FROM_INPUT,
@@ -206,6 +208,7 @@ export function scheduleTools(ctx: RunContext): ToolSet {
             }),
             execute: async ({ slug, name, description, body, cron, runAt, timezone, everyWeeks, weeksFrom, enabled, provider, model, script }) => {
                 if (!scheduleExists(id, slug)) return `Schedule not found: ${slug}`
+                if (cron && runAt) return BOTH_TIMINGS
                 if (cron && !isValidCron(cron)) return `Invalid cron expression: ${cron}`
                 if (runAt && Number.isNaN(new Date(runAt).getTime())) return `Invalid runAt timestamp: ${runAt}`
                 if (timezone && !isValidTimezone(timezone)) return `Invalid timezone: ${timezone}. Use an IANA name, e.g. 'Europe/Paris' or 'America/New_York'.`

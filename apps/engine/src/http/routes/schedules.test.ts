@@ -206,10 +206,17 @@ describe('PATCH a schedule', () => {
         expect(await (await send('GET', '/keep-my-name')).json()).toMatchObject({ name: 'Keep my name' })
     })
 
-    // Looks wrong: the create route insists on exactly one of cron or runAt, the PATCH lets both stand.
-    it('keeps the cron when a runAt is added', async () => {
+    it('keeps only the timing given last, like the create route', async () => {
         await create({ name: 'Both timings', body: 'x', cron: '0 9 * * *' })
-        expect(await patch('both-timings', { runAt: '2030-01-01T09:00:00.000Z' })).toMatchObject({ cron: '0 9 * * *', runAt: '2030-01-01T09:00:00.000Z' })
+        expect(await patch('both-timings', { runAt: '2030-01-01T09:00:00.000Z' })).toMatchObject({ cron: null, runAt: '2030-01-01T09:00:00.000Z' })
+        expect(await patch('both-timings', { cron: '0 9 * * 1' })).toMatchObject({ cron: '0 9 * * 1', runAt: null })
+    })
+
+    it('refuses a cron and a runAt together, like the create route', async () => {
+        await create({ name: 'One timing', body: 'x', cron: '0 9 * * *' })
+        const res = await send('PATCH', '/one-timing', { cron: '0 10 * * *', runAt: '2030-01-01T09:00:00.000Z' })
+        expect(res.status).toBe(400)
+        expect(await (await send('GET', '/one-timing')).json()).toMatchObject({ cron: '0 9 * * *', runAt: null })
     })
 })
 
