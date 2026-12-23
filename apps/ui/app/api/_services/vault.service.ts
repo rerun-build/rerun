@@ -3,7 +3,7 @@ import { markWorkToolConnected } from '@/app/api/_services/getting-started.servi
 
 import { after } from 'next/server'
 
-import { canInBox, errorMessage, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, serviceRegistryKey, VAULT_ACCOUNT_LABEL_MAX, VAULT_ENTRY_NAME_MAX, vaultItemHealthSchema, type CoworkerVault, type UpdateVaultItemHealthInput, type VaultConflict, type VaultCoworker, type VaultItemHealth, type VaultItemSummary, type VaultListing, type VaultSkill } from '@rerun/contracts'
+import { canInBox, errorMessage, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, serviceRegistryKey, VAULT_ACCOUNT_LABEL_MAX, VAULT_ENTRY_NAME_MAX, vaultItemHealthSchema, type CoworkerVault, type DriveFolderPicks, type UpdateVaultItemHealthInput, type VaultConflict, type VaultCoworker, type VaultItemHealth, type VaultItemSummary, type VaultListing, type VaultSkill } from '@rerun/contracts'
 
 import { AccessDeniedError, actorPermissions, assertAgentAccess, can, requireLightSessionActor, visibleSpaceIds, type Actor, type BoxAccess } from '@/app/api/_auth/access'
 import { spaceIdsWhereCan } from '@/app/api/_auth/permissions'
@@ -16,6 +16,7 @@ import { findConnectedAccount } from '@/lib/composio/project'
 import { judgeConnection, type ConnectionVerdict } from '@/lib/services/connection-test'
 import { instanceRenames, nextServiceInstance } from '@/lib/services/instances'
 import { revokeVaultComposioAccount } from '@/lib/vault/composio'
+import { forgetVaultDriveScope, isDriveEntry, vaultDriveScopes } from '@/lib/vault/drive-scope'
 import { dropMigrationCopy } from '@/lib/vault/copies'
 import { emptyRetiredSignIns } from '@/lib/vault/empty-entry'
 import { isRegistryItem, vaultRegistryKey } from '@/lib/vault/registry-view'
@@ -190,13 +191,15 @@ async function withCatalogNames(items: VaultItemSummary[]): Promise<VaultItemSum
 export async function listVault(actor?: Actor): Promise<VaultListing> {
     const ctx = await vaultContext(actor)
     const [items, visible, manageable, canRename] = await Promise.all([listVaultItems(ctx.conn).then(items => emptyRetiredSignIns(ctx.conn, items)).then(withCatalogNames), visibleSpaceIds(ctx.actor), connectableSpaceIds(ctx.actor), supportsVaultRename(ctx.conn)])
+    const driveScopes = items.some(isDriveEntry) ? await vaultDriveScopes(ctx.actor.workspaceId) : new Map<string, DriveFolderPicks>()
     const sees = (c: VaultCoworker) => visible === 'all' || visible.has(c.spaceId)
     const manages = (c: VaultCoworker) => managesCoworker(ctx.actor, manageable, c)
     const entries = await Promise.all(
         items.map(async item => {
             const attached = item.agentIds.flatMap(id => ctx.byEngineId.get(id) ?? [])
             const seen = attached.filter(sees)
-            return { ...item, coworkers: seen, hiddenCoworkers: attached.length - seen.length, canChange: await canChangeItem(ctx.actor, item, ctx, undefined, manageable) }
+            const drive = isDriveEntry(item) ? { driveFolders: driveScopes.get(item.id) ?? null } : {}
+            return { ...item, ...drive, coworkers: seen, hiddenCoworkers: attached.length - seen.length, canChange: await canChangeItem(ctx.actor, item, ctx, undefined, manageable) }
         }),
     )
     return {
@@ -420,6 +423,7 @@ export async function deleteVaultEntry(itemId: string, actor?: Actor): Promise<{
     const item = await readItem(ctx, itemId)
     const { detached } = await deleteVaultItem(ctx.conn, itemId)
     await revokeVaultComposioAccount(ctx.actor.workspaceId, item).catch(err => console.warn(`[vault] Composio account of entry ${itemId} left connected:`, err instanceof Error ? err.message : err))
+    if (isDriveEntry(item)) await forgetVaultDriveScope(ctx.actor.workspaceId, itemId).catch(err => console.warn(`[vault] Drive scope of entry ${itemId} left behind:`, err instanceof Error ? err.message : err))
     if (isRegistryItem(item)) for (const engineAgentId of detached) await dropMigrationCopy(ctx.conn, engineAgentId, vaultRegistryKey(item), item).catch(err => console.warn(`[vault] copy of ${engineAgentId} left in place:`, err instanceof Error ? err.message : err))
     void recordAudit(ctx.actor.workspaceId, auditByOf(ctx.actor), { action: 'vaultAppRemoved', target: vaultAuditTarget(item), before: holdersOf(ctx, item), box: null })
     return { detached: detached.flatMap(id => ctx.byEngineId.get(id) ?? []) }

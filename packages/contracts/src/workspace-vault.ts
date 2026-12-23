@@ -1,5 +1,6 @@
 import { z } from 'zod'
 
+import { driveFolderPickSchema } from './drive-folders.js'
 import { paidAppSlugSchema } from './paid-app.js'
 import { authMethodSummarySchema } from './service.js'
 import { VAULT_ITEM_ID_RE, vaultItemKindSchema } from './vault.js'
@@ -33,6 +34,9 @@ export const workspaceVaultEntrySchema = z.object({
     // An app that asks before what a coworker posts or sends through it (X): whether it still does. Absent
     // on an app without the setting.
     askBeforeWriting: z.boolean().optional(),
+    // A Google Drive account: the folders its coworkers are held to, null for the whole Drive. Absent on
+    // any other app.
+    driveFolders: z.array(driveFolderPickSchema).nullable().optional(),
 })
 export type WorkspaceVaultEntry = z.infer<typeof workspaceVaultEntrySchema>
 

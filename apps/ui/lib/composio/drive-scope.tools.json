@@ -1,0 +1,184 @@
+{
+    "GOOGLEDRIVE_COPY_FILE_ADVANCED": [
+        "access_token",
+        "alt",
+        "appProperties",
+        "callback",
+        "copyRequiresWriterPermission",
+        "createdTime",
+        "description",
+        "enforceSingleParent",
+        "fields",
+        "fileId",
+        "folderColorRgb",
+        "ignoreDefaultVisibility",
+        "includeLabels",
+        "includePermissionsForView",
+        "keepRevisionForever",
+        "key",
+        "mimeType",
+        "modifiedTime",
+        "name",
+        "oauth_token",
+        "ocrLanguage",
+        "parents",
+        "prettyPrint",
+        "properties",
+        "quotaUser",
+        "starred",
+        "supportsAllDrives",
+        "supportsTeamDrives",
+        "trashed",
+        "uploadType",
+        "upload_protocol",
+        "writersCanShare",
+        "xgafv"
+    ],
+    "GOOGLEDRIVE_CREATE_FILE_FROM_TEXT": [
+        "file_name",
+        "mime_type",
+        "parent_id",
+        "text_content"
+    ],
+    "GOOGLEDRIVE_CREATE_FOLDER": [
+        "name",
+        "parent_id"
+    ],
+    "GOOGLEDRIVE_CREATE_PERMISSION": [
+        "allow_file_discovery",
+        "domain",
+        "email_address",
+        "email_message",
+        "expiration_time",
+        "file_id",
+        "move_to_new_owners_root",
+        "role",
+        "send_notification_email",
+        "supports_all_drives",
+        "transfer_ownership",
+        "type",
+        "use_domain_admin_access"
+    ],
+    "GOOGLEDRIVE_DELETE_PERMISSION": [
+        "file_id",
+        "permission_id",
+        "supportsAllDrives",
+        "useDomainAdminAccess"
+    ],
+    "GOOGLEDRIVE_DOWNLOAD_FILE": [
+        "fileId",
+        "mime_type"
+    ],
+    "GOOGLEDRIVE_EDIT_FILE": [
+        "content",
+        "file_id",
+        "mime_type"
+    ],
+    "GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE": [
+        "fileId",
+        "mimeType"
+    ],
+    "GOOGLEDRIVE_FIND_FILE": [
+        "bare_text_query_transformed",
+        "corpora",
+        "driveId",
+        "editors_field_removed",
+        "email_query_transformed",
+        "emailaddress_field_removed",
+        "fields",
+        "folder_id",
+        "includeItemsFromAllDrives",
+        "include_labels",
+        "include_permissions_for_view",
+        "orderBy",
+        "orderby_size_transformed",
+        "original_bare_text_query",
+        "original_email_query",
+        "original_invalid_pagetoken",
+        "pageSize",
+        "pageToken",
+        "pagetoken_dropped",
+        "q",
+        "spaces",
+        "supportsAllDrives"
+    ],
+    "GOOGLEDRIVE_FIND_FOLDER": [
+        "full_text_contains",
+        "full_text_not_contains",
+        "modified_after",
+        "name_contains",
+        "name_exact",
+        "name_not_contains",
+        "page_size",
+        "page_token",
+        "parent_folder_id",
+        "starred"
+    ],
+    "GOOGLEDRIVE_GET_FILE_METADATA": [
+        "fields",
+        "fileId",
+        "includeLabels",
+        "includePermissionsForView",
+        "supportsAllDrives"
+    ],
+    "GOOGLEDRIVE_LIST_PERMISSIONS": [
+        "fields",
+        "fileId",
+        "includePermissionsForView",
+        "pageSize",
+        "pageToken",
+        "supportsAllDrives",
+        "useDomainAdminAccess"
+    ],
+    "GOOGLEDRIVE_LIST_SHARED_DRIVES": [
+        "fields",
+        "pageSize",
+        "pageToken",
+        "q",
+        "useDomainAdminAccess"
+    ],
+    "GOOGLEDRIVE_MOVE_FILE": [
+        "add_parents",
+        "file_id",
+        "include_labels",
+        "include_permissions_for_view",
+        "keep_revision_forever",
+        "ocr_language",
+        "remove_parents",
+        "supports_all_drives",
+        "use_content_as_indexable_text"
+    ],
+    "GOOGLEDRIVE_TRASH_FILE": [
+        "fields",
+        "file_id",
+        "supportsAllDrives"
+    ],
+    "GOOGLEDRIVE_UPDATE_FILE_PUT": [
+        "add_parents",
+        "description",
+        "fileId",
+        "keep_revision_forever",
+        "mime_type",
+        "name",
+        "ocr_language",
+        "remove_parents",
+        "starred",
+        "supports_all_drives",
+        "use_domain_admin_access",
+        "viewers_can_copy_content",
+        "writers_can_share"
+    ],
+    "GOOGLEDRIVE_UPLOAD_FILE": [
+        "file_to_upload",
+        "folder_to_upload_to"
+    ],
+    "GOOGLEDRIVE_UPLOAD_FROM_URL": [
+        "mime_type",
+        "name",
+        "parent_folder_id",
+        "source_headers",
+        "source_url",
+        "supports_all_drives",
+        "verify_ssl"
+    ]
+}

@@ -116,6 +116,7 @@ import { routineOfferDecidedSchema, routineOfferDecideRequestSchema, routineOffe
 import { conversationRoutineRunsSchema } from './routine-runs.js'
 import { skillProposalDecideRequestSchema, skillProposalSchema, skillProposalsListSchema } from './skill-proposal.js'
 import { skillSummariesViewSchema } from './skill.js'
+import { setVaultDriveScopeInputSchema, vaultDriveFoldersQuerySchema, vaultDriveFoldersSchema } from './drive-folders.js'
 import { attachVaultAccountInputSchema, coworkerVaultAccountsSchema } from './vault.js'
 import { voiceCallSchema } from './voice-call.js'
 import { addVaultMcpInputSchema, addVaultSecretInputSchema, addVaultServiceInputSchema, configureVaultEntryInputSchema, setVaultEntryAccessInputSchema, setVaultEntryApprovalInputSchema, vaultAddResultSchema, vaultCatalogAppSchema, workspaceVaultSchema } from './workspace-vault.js'
@@ -384,6 +385,9 @@ export const mobileApi = {
     setVaultEntryAccess: hubEndpoint({ method: 'POST', path: '/api/v1/vault/{id}/coworkers', body: setVaultEntryAccessInputSchema, response: 'none' }),
     // "Ask before posting" on an app that has it (X).
     setVaultEntryApproval: hubEndpoint({ method: 'POST', path: '/api/v1/vault/{id}/approval', body: setVaultEntryApprovalInputSchema, response: 'none' }),
+    // The folders a Google Drive account is held to (RER-1616): browsing its Drive to choose them, and the choice.
+    listVaultDriveFolders: hubEndpoint({ method: 'GET', path: '/api/v1/vault/{id}/drive/folders', query: vaultDriveFoldersQuerySchema, response: vaultDriveFoldersSchema }),
+    setVaultDriveScope: hubEndpoint({ method: 'POST', path: '/api/v1/vault/{id}/drive/scope', body: setVaultDriveScopeInputSchema, response: 'none' }),
     deleteVaultEntry: hubEndpoint({ method: 'DELETE', path: '/api/v1/vault/{id}', response: 'none' }),
     // A server of one's own and a key of a service outside the catalog, as the web's "Other" adds them.
     addVaultMcpServer: hubEndpoint({ method: 'POST', path: '/api/v1/vault/mcp', body: addVaultMcpInputSchema, response: vaultAddResultSchema }),

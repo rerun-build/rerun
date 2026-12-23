@@ -1,12 +1,13 @@
 import { after } from 'next/server'
 
-import { FOREMAN_AGENT_ID, isRecord, SERVICE_INSTANCE_ID_RE, serviceRegistryKey } from '@rerun/contracts'
+import { DRIVE_TOOLKIT, FOREMAN_AGENT_ID, isRecord, SERVICE_INSTANCE_ID_RE, serviceRegistryKey } from '@rerun/contracts'
 import { loadManifest } from '@/app/api/_services/services.service'
 import { alertLostVaultEntry } from '@/app/api/_services/vault-alert.service'
 import { authenticateEngineToken, getWorkspaceConnection, type AuthenticatedWorkspace } from '@/app/api/_services/workspace-engine.service'
 import { ComposioApiError, type ComposioProject, authConfigIdFor, composioUserId, deleteConnectedAccount, executeTool, getConnectedAccount, listToolkitTools, uploadComposioFile, type ComposioExecuteResult } from '@/lib/composio/client'
 import { composioProjectOf, connectionProject, forgetConnectionProject } from '@/lib/composio/project'
 import { missingRequestedScopes } from '@/lib/composio/connected-account'
+import { driveScopeArgs, driveScopeNote, driveScopeRefusal, keepInDriveScope, type DriveScopeCall } from '@/lib/composio/drive-scope'
 import { resolveFileArgs, withFilePaths, type ComposioFile } from '@/lib/composio/files'
 import { GMAIL_LIST_SEND_AS, requestedGmailSender, unverifiedSenderMessage } from '@/lib/composio/gmail-sender'
 import { BoxFileRefusal, findBoxFile } from '@/lib/files/box-file'
@@ -14,6 +15,7 @@ import { discardBody } from '@/lib/net/discard-body'
 import { readRegistry, upsertRegistryEntry } from '@/lib/services/registry'
 import { getVaultItem, patchVaultItem } from '@/lib/engine/vault-client'
 import { composioVaultUserId } from '@/lib/vault/composio'
+import { driveScopeOfAccount, readVaultDriveScope } from '@/lib/vault/drive-scope'
 import type { VaultItemSummary } from '@rerun/contracts'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -266,6 +268,21 @@ async function originalToolSchema(project: ComposioProject, toolkit: string, too
     }
 }
 
+// What the coworker is told with every tool of a Google Drive account held to some folders. The calls
+// themselves are checked whatever the list said.
+async function driveScopeNoteFor(req: Request, workspaceId: number, toolkit: string): Promise<string | null> {
+    const itemId = req.headers.get('x-rerun-vault-item')
+    if (toolkit !== DRIVE_TOOLKIT || !itemId) return null
+    const item = await vaultEntryFor(workspaceId, itemId, req.headers.get('x-rerun-agent') ?? '', toolkit)
+    const picks = item
+        ? await readVaultDriveScope(workspaceId, item.id).catch(err => {
+              console.warn(`[composio:${toolkit}] tools/list: Drive scope note left out:`, err instanceof Error ? err.message : err)
+              return null
+          })
+        : null
+    return picks && picks.length > 0 ? driveScopeNote(picks) : null
+}
+
 export async function POST(req: Request, { params }: { params: Promise<{ slug: string }> }): Promise<Response> {
     const { slug } = await params
 
@@ -311,10 +328,11 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
 
     if (rpcMethod === 'tools/list') {
         try {
-            const tools = await listToolkitTools(await composioProjectOf(engine.workspaceId), toolkit)
+            const [tools, driveNote] = await Promise.all([listToolkitTools(await composioProjectOf(engine.workspaceId), toolkit), driveScopeNoteFor(req, engine.workspaceId, toolkit)])
             const allowed = allowedTools?.length ? tools.filter(t => allowedTools.includes(t.slug)) : tools
             if (allowedTools?.length && allowed.length === 0) console.warn(`[composio:${slug}] allowedTools filtered out every ${toolkit} tool`)
-            return rpcResult(id, { tools: allowed.map(t => ({ name: t.slug, description: toolDescription(t.slug, t.description), inputSchema: withFilePaths(t.inputParameters) })) })
+            const describe = (tool: string, description: string) => [toolDescription(tool, description), driveNote].filter(Boolean).join(' ')
+            return rpcResult(id, { tools: allowed.map(t => ({ name: t.slug, description: describe(t.slug, t.description), inputSchema: withFilePaths(t.inputParameters) })) })
         } catch (err) {
             const message = err instanceof Error ? err.message : 'Composio is unavailable'
             console.error(`[composio:${slug}] tools/list failed:`, message)
@@ -369,8 +387,26 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
         const failed = (out: ComposioExecuteResult): Promise<Response> | Response =>
             out.error ? failure(out.error) : toolError(id, toolFailureMessage(manifest.name, out.data))
 
+        // A Google Drive account of the Vault held to some folders (RER-1616), reached through its entry
+        // or, for an entry migrated from a coworker, through that coworker's own account. A scope the hub
+        // cannot read refuses the call: it never falls back on the whole Drive.
+        let drive: DriveScopeCall | null = null
+        if (toolkit === DRIVE_TOOLKIT) {
+            try {
+                const picks = vaultItem ? await readVaultDriveScope(engine.workspaceId, vaultItem.id) : await driveScopeOfAccount(await getWorkspaceConnection(engine.workspaceId), engine.workspaceId, userId)
+                if (picks) drive = { picks, userId, execute: (tool, toolArgs) => executeTool(project, tool, userId, toolArgs) }
+            } catch (err) {
+                console.error(`[composio:${slug}] tools/call ${name}: Drive scope unreadable:`, err instanceof Error ? err.message : err)
+                return toolError(id, `${manifest.name} is temporarily unavailable. Try again later.`)
+            }
+        }
+
         try {
             if (createsConversionAction(toolkit, name, args)) return toolError(id, 'Nothing was created: change an existing conversion action instead, by its resource_name.')
+            if (drive) {
+                const refusal = await driveScopeRefusal(drive, name, args)
+                if (refusal) return toolError(id, refusal)
+            }
             // Checked before any attachment is uploaded, since a refused sender sends nothing.
             const sender = requestedGmailSender(name, args)
             if (sender) {
@@ -390,9 +426,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
                 return toolError(id, `${manifest.name} is temporarily unavailable. Try again later.`)
             }
 
-            const out = await executeTool(project, name, userId, toolArgs)
+            const out = await executeTool(project, name, userId, drive ? driveScopeArgs(name, toolArgs) : toolArgs)
             if (!out.successful) return failed(out)
-            return rpcResult(id, { content: [{ type: 'text', text: JSON.stringify(out.data) }], structuredContent: out.data })
+            const data = drive ? await keepInDriveScope(drive, name, out.data) : out.data
+            return rpcResult(id, { content: [{ type: 'text', text: JSON.stringify(data) }], structuredContent: data })
         } catch (err) {
             const message = err instanceof Error ? err.message : 'Tool failed'
             // Order matters: Composio reports a missing connected account as a 404 too, so the

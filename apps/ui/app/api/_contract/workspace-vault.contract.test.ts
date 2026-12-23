@@ -11,6 +11,7 @@ const vault = vi.hoisted(() => ({ listVault: vi.fn(), deleteVaultEntry: vi.fn(),
 const install = vi.hoisted(() => ({ vaultCatalog: vi.fn(), addVaultService: vi.fn(), reconfigureVaultService: vi.fn() }))
 const connect = vi.hoisted(() => ({ startVaultSignIn: vi.fn(), claimVaultSignIn: vi.fn() }))
 const services = vi.hoisted(() => ({ getCatalogCopy: vi.fn() }))
+const drive = vi.hoisted(() => ({ browseVaultDriveFolders: vi.fn(), setVaultDriveScope: vi.fn() }))
 const db = vi.hoisted(() => ({ client: null as unknown }))
 const state = vi.hoisted(() => ({ ctx: null as WorkspaceContext | null }))
 
@@ -18,6 +19,7 @@ vi.mock('@/app/api/_services/vault.service', () => vault)
 vi.mock('@/app/api/_services/vault-install.service', () => install)
 vi.mock('@/app/api/_services/vault-connect.service', () => connect)
 vi.mock('@/app/api/_services/catalog-copy.service', () => services)
+vi.mock('@/app/api/_services/vault-drive-scope.service', () => drive)
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => db.client }))
 vi.mock('@/app/api/_auth/ownership', async importOriginal => (await import('@/test/mobile-contract')).ownershipMock(state, importOriginal))
 
@@ -142,6 +144,26 @@ describe("the workspace's Vault", () => {
         const { POST } = await import('@/app/api/v1/vault/[id]/approval/route')
         await expectContract(mobileApi.setVaultEntryApproval, await callRoute(POST, mobileApi.setVaultEntryApproval, { params: { id: STRIPE }, body: { askBeforeWriting: false } }))
         expect(vault.setVaultEntryAskBeforeWriting).toHaveBeenCalledWith(STRIPE, false, expect.anything())
+    })
+
+    it('says which folders a Google Drive account is held to, browses its Drive and changes them', async () => {
+        const folders = [{ folderId: 'F1', path: [{ id: 'F1', name: 'AI Marketing OS' }] }]
+        vault.listVault.mockResolvedValue({ entries: [entry({ id: STRIPE, slug: 'google-drive', name: 'Google Drive', composio: { toolkit: 'googledrive', serverName: 'google-drive' }, driveFolders: folders }), entry({ id: NOTION, slug: 'google-drive', name: 'Google Drive', driveFolders: null }), entry({})], coworkers: [], canAdd: true, isAdmin: false, canRename: true })
+        const { GET } = await import('@/app/api/v1/vault/route')
+
+        const read = (await expectContract(mobileApi.listVault, await callRoute(GET, mobileApi.listVault))) as { entries: { driveFolders?: unknown }[] }
+        expect(read.entries.map(item => item.driveFolders)).toEqual([folders, null, undefined])
+
+        drive.browseVaultDriveFolders.mockResolvedValueOnce({ folders: [{ id: 'F1', name: 'AI Marketing OS', hasChildren: true }] }).mockResolvedValueOnce({ hits: [{ folder: { id: 'F2', name: 'Briefs', hasChildren: false }, path: [{ id: 'F1', name: 'AI Marketing OS' }, { id: 'F2', name: 'Briefs' }], inMyDrive: true }] })
+        const browse = await import('@/app/api/v1/vault/[id]/drive/folders/route')
+        expect(await expectContract(mobileApi.listVaultDriveFolders, await callRoute(browse.GET, mobileApi.listVaultDriveFolders, { params: { id: STRIPE }, query: {} }))).toEqual({ folders: [{ id: 'F1', name: 'AI Marketing OS', hasChildren: true }] })
+        await expectContract(mobileApi.listVaultDriveFolders, await callRoute(browse.GET, mobileApi.listVaultDriveFolders, { params: { id: STRIPE }, query: { q: 'brief' } }))
+        expect(drive.browseVaultDriveFolders).toHaveBeenLastCalledWith(STRIPE, { q: 'brief' }, expect.anything())
+
+        const scope = await import('@/app/api/v1/vault/[id]/drive/scope/route')
+        await expectContract(mobileApi.setVaultDriveScope, await callRoute(scope.POST, mobileApi.setVaultDriveScope, { params: { id: STRIPE }, body: { folders } }))
+        expect(drive.setVaultDriveScope).toHaveBeenCalledWith(STRIPE, folders, expect.anything())
+        await expectContract(mobileApi.setVaultDriveScope, await callRoute(scope.POST, mobileApi.setVaultDriveScope, { params: { id: STRIPE }, body: { folders: [] } as never }), 400)
     })
 
     it('prices an app paid per call in the catalog', async () => {

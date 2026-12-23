@@ -25923,6 +25923,45 @@
                                                         "nullable": true,
                                                         "type": "string"
                                                     },
+                                                    "driveFolders": {
+                                                        "items": {
+                                                            "properties": {
+                                                                "folderId": {
+                                                                    "pattern": "^[A-Za-z0-9_-]{1,200}$",
+                                                                    "type": "string"
+                                                                },
+                                                                "path": {
+                                                                    "items": {
+                                                                        "properties": {
+                                                                            "id": {
+                                                                                "pattern": "^[A-Za-z0-9_-]{1,200}$",
+                                                                                "type": "string"
+                                                                            },
+                                                                            "name": {
+                                                                                "maxLength": 500,
+                                                                                "type": "string"
+                                                                            }
+                                                                        },
+                                                                        "required": [
+                                                                            "id",
+                                                                            "name"
+                                                                        ],
+                                                                        "type": "object"
+                                                                    },
+                                                                    "maxItems": 50,
+                                                                    "minItems": 1,
+                                                                    "type": "array"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "folderId",
+                                                                "path"
+                                                            ],
+                                                            "type": "object"
+                                                        },
+                                                        "nullable": true,
+                                                        "type": "array"
+                                                    },
                                                     "hiddenCoworkers": {
                                                         "maximum": 9007199254740991,
                                                         "minimum": 0,
@@ -26842,6 +26881,229 @@
                     }
                 },
                 "x-mobile-api": "setVaultEntryAccess"
+            }
+        },
+        "/api/v1/vault/{id}/drive/folders": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "parent",
+                        "required": false,
+                        "schema": {
+                            "pattern": "^[A-Za-z0-9_-]{1,200}$",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "q",
+                        "required": false,
+                        "schema": {
+                            "maxLength": 100,
+                            "minLength": 1,
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "folders": {
+                                            "items": {
+                                                "properties": {
+                                                    "hasChildren": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name",
+                                                    "hasChildren"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "hits": {
+                                            "items": {
+                                                "properties": {
+                                                    "folder": {
+                                                        "properties": {
+                                                            "hasChildren": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "id": {
+                                                                "type": "string"
+                                                            },
+                                                            "name": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "name",
+                                                            "hasChildren"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    "inMyDrive": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "path": {
+                                                        "items": {
+                                                            "properties": {
+                                                                "id": {
+                                                                    "pattern": "^[A-Za-z0-9_-]{1,200}$",
+                                                                    "type": "string"
+                                                                },
+                                                                "name": {
+                                                                    "maxLength": 500,
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "id",
+                                                                "name"
+                                                            ],
+                                                            "type": "object"
+                                                        },
+                                                        "maxItems": 50,
+                                                        "minItems": 1,
+                                                        "type": "array"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "folder",
+                                                    "path",
+                                                    "inMyDrive"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "listVaultDriveFolders"
+            }
+        },
+        "/api/v1/vault/{id}/drive/scope": {
+            "post": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "folders": {
+                                        "items": {
+                                            "properties": {
+                                                "folderId": {
+                                                    "pattern": "^[A-Za-z0-9_-]{1,200}$",
+                                                    "type": "string"
+                                                },
+                                                "path": {
+                                                    "items": {
+                                                        "properties": {
+                                                            "id": {
+                                                                "pattern": "^[A-Za-z0-9_-]{1,200}$",
+                                                                "type": "string"
+                                                            },
+                                                            "name": {
+                                                                "maxLength": 500,
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "name"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    "maxItems": 50,
+                                                    "minItems": 1,
+                                                    "type": "array"
+                                                }
+                                            },
+                                            "required": [
+                                                "folderId",
+                                                "path"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "maxItems": 50,
+                                        "minItems": 1,
+                                        "nullable": true,
+                                        "type": "array"
+                                    }
+                                },
+                                "required": [
+                                    "folders"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "setVaultDriveScope"
             }
         },
         "/api/v1/workspaces": {

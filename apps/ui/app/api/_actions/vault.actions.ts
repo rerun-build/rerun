@@ -1,7 +1,7 @@
 'use server'
 
 import { getLocale } from 'next-intl/server'
-import type { CoworkerVault, VaultCoworker, VaultItemHealth, VaultItemSummary, VaultListing } from '@rerun/contracts'
+import type { CoworkerVault, DriveFolderScope, VaultCoworker, VaultItemHealth, VaultItemSummary, VaultListing } from '@rerun/contracts'
 
 import { addTestedVaultMcp, addVaultSecret, addVaultService, editVaultMcp, reconfigureVaultService, creditSoldApps, vaultCatalog, type AddVaultSecretInput, type AddVaultServiceInput } from '@/app/api/_services/vault-install.service'
 import type { AddVaultMcpInput, EditVaultMcpInput, VaultAddResult, VaultCatalogApp, VaultPaidAccount } from '@/lib/vault/types'
@@ -9,6 +9,7 @@ import { requireLightSessionActor } from '@/app/api/_auth/access'
 import { getCatalogCopy } from '@/app/api/_services/catalog-copy.service'
 import { withCatalogCopy } from '@/app/api/v1/_lib/service-view'
 import { attachVaultPaidAccount, detachVaultPaidAccount, vaultPaidAccounts } from '@/app/api/_services/vault-apps.service'
+import { setVaultDriveScope } from '@/app/api/_services/vault-drive-scope.service'
 import { isAppSlug } from '@/lib/apps/types'
 import {
     attachVaultEntry,
@@ -81,6 +82,11 @@ export async function renameVaultEntryAction(itemId: string, name: string | null
 export async function setVaultEntryAskBeforeWritingAction(itemId: string, ask: boolean): Promise<Result<VaultItemSummary>> {
     await requireFeatureContext('vault')
     return attempt(() => setVaultEntryAskBeforeWriting(itemId, ask))
+}
+
+export async function setVaultDriveScopeAction(itemId: string, folders: DriveFolderScope): Promise<Result<DriveFolderScope>> {
+    await requireFeatureContext('vault')
+    return attempt(() => setVaultDriveScope(itemId, folders))
 }
 
 export async function vaultEntryUsageAction(itemId: string): Promise<Result<{ coworkers: VaultCoworker[]; hidden: number }>> {

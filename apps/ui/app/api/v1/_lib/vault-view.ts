@@ -46,6 +46,7 @@ function toVaultEntryView(entry: VaultEntryView, icons: Map<string, string | nul
         canChange: entry.canChange,
         detail: detailOf(entry),
         ...askBeforeWritingOf(entry),
+        ...(entry.driveFolders === undefined ? {} : { driveFolders: entry.driveFolders }),
     }
 }
 

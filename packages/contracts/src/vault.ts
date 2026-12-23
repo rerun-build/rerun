@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { MCP_TOOLS_KEPT, mcpServerNameSchema, mcpServerSchema, mcpToolSummarySchema, strictMcpServerSchema } from './agent.js'
+import type { DriveFolderScope } from './drive-folders.js'
 import { isMcpPlaceholder } from './mcp-placeholder.js'
 import { tokenAuthMethodSchema } from './mcp-oauth-client.js'
 import { SERVICE_INSTANCE_ID_RE } from './service.js'
@@ -163,6 +164,8 @@ export type VaultEntryView = VaultItemSummary & {
     coworkers: VaultCoworker[]
     hiddenCoworkers: number
     canChange: boolean
+    // A Google Drive account: the folders it is held to, null for the whole Drive. Absent on any other app.
+    driveFolders?: DriveFolderScope
 }
 
 export type VaultListing = {
