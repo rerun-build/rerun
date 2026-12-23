@@ -225,7 +225,51 @@
         "shareMessage": "{name} ile tanışın, AI coworker'ım: {link}",
         "loadFailed": "Kartlar hazırlanamadı.",
         "retry": "Tekrar deneyin",
-        "failed": "Paylaşılamadı. Tekrar deneyin."
+        "failed": "Paylaşılamadı. Tekrar deneyin.",
+        "choice": {
+            "copy": "Coworker'ı gönderin",
+            "stats": "İstatistiklerini gösterin"
+        },
+        "copy": {
+            "alwaysTitle": "Her zaman onunla",
+            "always": {
+                "personality": "Kişiliği",
+                "skills": "Skill'leri",
+                "routines": "Rutinleri",
+                "webhooks": "Webhook'ları"
+            },
+            "dataTitle": "Verileri, isterseniz",
+            "memories": "Anılar",
+            "memoriesCount": "{count, plural, one {# anı} other {# anı}} · {size}",
+            "memoriesEmpty": "Henüz hatırlanan bir şey yok",
+            "database": "Coworker veritabanı",
+            "databaseSize": "{size} · gizli bilgiler için taranmadı",
+            "databaseEmpty": "Henüz tablo yok",
+            "files": "Çalışma alanı dosyaları",
+            "filesCount": "{count, plural, one {# dosya} other {# dosya}} · {size}",
+            "filesEmpty": "Henüz dosya yok",
+            "neverTitle": "Asla gitmez",
+            "never": {
+                "keys": "{count, plural, =0 {API anahtarlarınız} one {# API anahtarınız} other {# API anahtarınız}}",
+                "accounts": "{count, plural, =0 {Bağlı hesaplarınız} one {# bağlı hesabınız} other {# bağlı hesabınız}}",
+                "conversations": "Sohbetleriniz"
+            },
+            "packing": "Coworker paketleniyor…",
+            "createLink": "Bağlantı oluştur",
+            "carried": {
+                "memories": "{count, plural, one {# anı} other {# anı}}",
+                "database": "veritabanı ({size}, gizli bilgiler için taranmadı)",
+                "files": "{count, plural, one {# çalışma alanı dosyası} other {# çalışma alanı dosyası}}"
+            },
+            "confirmTitle": "{name} verileriyle gitsin mi?",
+            "confirmDescription": "Kopya şunları taşıyacak: {items}. Siz iptal edene kadar bağlantıya sahip olan herkes hepsini okuyabilir.",
+            "cancel": "İptal",
+            "linkTitle": "Bağlantısı",
+            "failed": "Bağlantı oluşturulamadı. Tekrar dene.",
+            "loadFailed": "Coworker okunamadı.",
+            "retry": "Tekrar deneyin",
+            "shareMessage": "{name} ile tanışın, AI coworker'ım: {link}"
+        }
     },
     "profile": {
         "tabs": {

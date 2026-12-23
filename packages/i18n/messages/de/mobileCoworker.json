@@ -225,7 +225,51 @@
         "shareMessage": "Das ist {name}, mein KI-Coworker: {link}",
         "loadFailed": "Karten nicht bereit.",
         "retry": "Erneut versuchen",
-        "failed": "Teilen fehlgeschlagen."
+        "failed": "Teilen fehlgeschlagen.",
+        "choice": {
+            "copy": "Coworker senden",
+            "stats": "Seine Stats zeigen"
+        },
+        "copy": {
+            "alwaysTitle": "Immer dabei",
+            "always": {
+                "personality": "Seine Persönlichkeit",
+                "skills": "Seine Skills",
+                "routines": "Seine Routinen",
+                "webhooks": "Seine Webhooks"
+            },
+            "dataTitle": "Seine Daten, wenn du willst",
+            "memories": "Erinnerungen",
+            "memoriesCount": "{count, plural, one {# Erinnerung} other {# Erinnerungen}} · {size}",
+            "memoriesEmpty": "Noch nichts gemerkt",
+            "database": "Coworker-Datenbank",
+            "databaseSize": "{size} · nicht auf Secrets geprüft",
+            "databaseEmpty": "Noch keine Tabellen",
+            "files": "Workspace-Dateien",
+            "filesCount": "{count, plural, one {# Datei} other {# Dateien}} · {size}",
+            "filesEmpty": "Noch keine Dateien",
+            "neverTitle": "Gehen nie mit",
+            "never": {
+                "keys": "{count, plural, =0 {Deine API-Schlüssel} one {Dein API-Schlüssel} other {Deine # API-Schlüssel}}",
+                "accounts": "{count, plural, =0 {Deine verbundenen Konten} one {Dein verbundenes Konto} other {Deine # verbundenen Konten}}",
+                "conversations": "Deine Unterhaltungen"
+            },
+            "packing": "Coworker wird verpackt…",
+            "createLink": "Link erstellen",
+            "carried": {
+                "memories": "{count, plural, one {# Erinnerung} other {# Erinnerungen}}",
+                "database": "seine Datenbank ({size}, nicht auf Secrets geprüft)",
+                "files": "{count, plural, one {# Workspace-Datei} other {# Workspace-Dateien}}"
+            },
+            "confirmTitle": "{name} mit seinen Daten senden?",
+            "confirmDescription": "Die Kopie enthält {items}. Wer den Link hat, kann alles lesen, bis du ihn widerrufst.",
+            "cancel": "Abbrechen",
+            "linkTitle": "Sein Link",
+            "failed": "Link nicht erstellt. Nochmal?",
+            "loadFailed": "Coworker konnte nicht gelesen werden.",
+            "retry": "Erneut versuchen",
+            "shareMessage": "Das ist {name}, mein KI-Coworker: {link}"
+        }
     },
     "profile": {
         "tabs": {

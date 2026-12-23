@@ -225,7 +225,51 @@
         "shareMessage": "Ti presento {name}, il mio coworker AI: {link}",
         "loadFailed": "Impossibile preparare le card.",
         "retry": "Riprova",
-        "failed": "Impossibile condividere. Riprova."
+        "failed": "Impossibile condividere. Riprova.",
+        "choice": {
+            "copy": "Invia il coworker",
+            "stats": "Mostra le sue stats"
+        },
+        "copy": {
+            "alwaysTitle": "Sempre con lui",
+            "always": {
+                "personality": "La sua personalità",
+                "skills": "Le sue skill",
+                "routines": "Le sue routine",
+                "webhooks": "I suoi webhook"
+            },
+            "dataTitle": "I suoi dati, se vuoi",
+            "memories": "Ricordi",
+            "memoriesCount": "{count, plural, one {# ricordo} other {# ricordi}} · {size}",
+            "memoriesEmpty": "Ancora nulla di ricordato",
+            "database": "Database del coworker",
+            "databaseSize": "{size} · non analizzato per i segreti",
+            "databaseEmpty": "Ancora nessuna tabella",
+            "files": "File del workspace",
+            "filesCount": "{count, plural, one {# file} other {# file}} · {size}",
+            "filesEmpty": "Ancora nessun file",
+            "neverTitle": "Non partono mai",
+            "never": {
+                "keys": "{count, plural, =0 {Le tue chiavi API} one {La tua chiave API} other {Le tue # chiavi API}}",
+                "accounts": "{count, plural, =0 {I tuoi account collegati} one {Il tuo account collegato} other {I tuoi # account collegati}}",
+                "conversations": "Le tue conversazioni"
+            },
+            "packing": "Preparo il coworker…",
+            "createLink": "Crea link",
+            "carried": {
+                "memories": "{count, plural, one {# ricordo} other {# ricordi}}",
+                "database": "il suo database ({size}, non analizzato per i segreti)",
+                "files": "{count, plural, one {# file del workspace} other {# file del workspace}}"
+            },
+            "confirmTitle": "Inviare {name} con i suoi dati?",
+            "confirmDescription": "La copia conterrà {items}. Chiunque abbia il link può leggere tutto finché non lo revochi.",
+            "cancel": "Annulla",
+            "linkTitle": "Il suo link",
+            "failed": "Impossibile creare il link. Riprova.",
+            "loadFailed": "Impossibile leggere il coworker.",
+            "retry": "Riprova",
+            "shareMessage": "Ti presento {name}, il mio coworker AI: {link}"
+        }
     },
     "profile": {
         "tabs": {

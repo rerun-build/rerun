@@ -225,7 +225,51 @@
         "shareMessage": "הכר את {name}, עמית ה-AI שלי: {link}",
         "loadFailed": "לא הצלחנו להכין את הכרטיסים.",
         "retry": "לנסות שוב",
-        "failed": "לא הצלחנו לשתף. נסה שוב."
+        "failed": "לא הצלחנו לשתף. נסה שוב.",
+        "choice": {
+            "copy": "שליחת העמית",
+            "stats": "הצגת הנתונים שלו"
+        },
+        "copy": {
+            "alwaysTitle": "תמיד איתו",
+            "always": {
+                "personality": "האישיות שלו",
+                "skills": "המיומנויות שלו",
+                "routines": "השגרות שלו",
+                "webhooks": "ה-webhooks שלו"
+            },
+            "dataTitle": "הנתונים שלו, אם תרצו",
+            "memories": "זיכרונות",
+            "memoriesCount": "{count, plural, one {זיכרון אחד} two {שני זיכרונות} other {# זיכרונות}} · {size}",
+            "memoriesEmpty": "עדיין לא נשמר שום זיכרון",
+            "database": "מסד הנתונים של העמית",
+            "databaseSize": "{size} · לא נסרק לאיתור סודות",
+            "databaseEmpty": "עדיין אין טבלאות",
+            "files": "קבצים של סביבת העבודה",
+            "filesCount": "{count, plural, one {קובץ אחד} two {שני קבצים} other {# קבצים}} · {size}",
+            "filesEmpty": "עדיין אין קבצים",
+            "neverTitle": "אף פעם לא עוברים",
+            "never": {
+                "keys": "{count, plural, =0 {מפתחות ה-API שלכם} one {מפתח API אחד שלכם} two {שני מפתחות ה-API שלכם} other {# מפתחות ה-API שלכם}}",
+                "accounts": "{count, plural, =0 {החשבונות המחוברים שלכם} one {חשבון מחובר אחד שלכם} two {שני החשבונות המחוברים שלכם} other {# החשבונות המחוברים שלכם}}",
+                "conversations": "השיחות שלכם"
+            },
+            "packing": "אורז את העמית…",
+            "createLink": "ליצור קישור",
+            "carried": {
+                "memories": "{count, plural, one {זיכרון אחד} two {שני זיכרונות} other {# זיכרונות}}",
+                "database": "מסד הנתונים שלו ({size}, לא נסרק לאיתור סודות)",
+                "files": "{count, plural, one {קובץ אחד מסביבת העבודה} two {שני קבצים מסביבת העבודה} other {# קבצים מסביבת העבודה}}"
+            },
+            "confirmTitle": "לשלוח את {name} עם הנתונים שלו?",
+            "confirmDescription": "העותק יכלול {items}. כל מי שמחזיק את הקישור יכול לקרוא את כל זה עד שתבטל אותו.",
+            "cancel": "ביטול",
+            "linkTitle": "הקישור שלו",
+            "failed": "לא ניתן ליצור את הקישור. נסה שוב.",
+            "loadFailed": "לא ניתן לקרוא את העמית.",
+            "retry": "לנסות שוב",
+            "shareMessage": "הכר את {name}, עמית ה-AI שלי: {link}"
+        }
     },
     "profile": {
         "tabs": {

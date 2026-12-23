@@ -225,7 +225,51 @@
         "shareMessage": "Voici {name}, mon coworker IA : {link}",
         "loadFailed": "Impossible de préparer les cartes.",
         "retry": "Réessayer",
-        "failed": "Partage impossible. Réessayez."
+        "failed": "Partage impossible. Réessayez.",
+        "choice": {
+            "copy": "Envoyer le coworker",
+            "stats": "Montrer ses stats"
+        },
+        "copy": {
+            "alwaysTitle": "Toujours avec lui",
+            "always": {
+                "personality": "Sa personnalité",
+                "skills": "Ses skills",
+                "routines": "Ses routines",
+                "webhooks": "Ses webhooks"
+            },
+            "dataTitle": "Ses données, si vous voulez",
+            "memories": "Souvenirs",
+            "memoriesCount": "{count, plural, one {# souvenir} other {# souvenirs}} · {size}",
+            "memoriesEmpty": "Aucun souvenir pour l'instant",
+            "database": "Base de données du coworker",
+            "databaseSize": "{size} · non analysée pour les secrets",
+            "databaseEmpty": "Aucune table",
+            "files": "Fichiers du workspace",
+            "filesCount": "{count, plural, one {# fichier} other {# fichiers}} · {size}",
+            "filesEmpty": "Aucun fichier",
+            "neverTitle": "Ne partent jamais",
+            "never": {
+                "keys": "{count, plural, =0 {Vos clés API} one {Votre clé API} other {Vos # clés API}}",
+                "accounts": "{count, plural, =0 {Vos comptes connectés} one {Votre compte connecté} other {Vos # comptes connectés}}",
+                "conversations": "Vos conversations"
+            },
+            "packing": "Préparation du coworker…",
+            "createLink": "Créer le lien",
+            "carried": {
+                "memories": "{count, plural, one {# souvenir} other {# souvenirs}}",
+                "database": "sa base de données ({size}, non analysée pour les secrets)",
+                "files": "{count, plural, one {# fichier du workspace} other {# fichiers du workspace}}"
+            },
+            "confirmTitle": "Envoyer {name} avec ses données ?",
+            "confirmDescription": "La copie contiendra {items}. Toute personne ayant le lien peut tout lire jusqu'à ce que vous le révoquiez.",
+            "cancel": "Annuler",
+            "linkTitle": "Son lien",
+            "failed": "Impossible de créer le lien. Réessaie.",
+            "loadFailed": "Impossible de lire le coworker.",
+            "retry": "Réessayer",
+            "shareMessage": "Voici {name}, mon coworker IA : {link}"
+        }
     },
     "profile": {
         "tabs": {

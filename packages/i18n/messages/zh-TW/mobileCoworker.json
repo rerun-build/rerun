@@ -225,7 +225,51 @@
         "shareMessage": "認識 {name}，我的 AI 同事：{link}",
         "loadFailed": "無法準備卡片。",
         "retry": "重試",
-        "failed": "無法分享，請再試一次。"
+        "failed": "無法分享，請再試一次。",
+        "choice": {
+            "copy": "傳送同事",
+            "stats": "展示它的數據"
+        },
+        "copy": {
+            "alwaysTitle": "永遠跟著它",
+            "always": {
+                "personality": "個性",
+                "skills": "技能",
+                "routines": "例行任務",
+                "webhooks": "Webhook"
+            },
+            "dataTitle": "它的資料（可選）",
+            "memories": "記憶",
+            "memoriesCount": "{count, plural, other {# 則記憶}} · {size}",
+            "memoriesEmpty": "還沒有任何記憶",
+            "database": "同事資料庫",
+            "databaseSize": "{size} · 未掃描機密資訊",
+            "databaseEmpty": "還沒有資料表",
+            "files": "工作區檔案",
+            "filesCount": "{count, plural, other {# 個檔案}} · {size}",
+            "filesEmpty": "還沒有檔案",
+            "neverTitle": "永遠不會傳送",
+            "never": {
+                "keys": "{count, plural, =0 {你的 API 金鑰} other {你的 # 組 API 金鑰}}",
+                "accounts": "{count, plural, =0 {你的已連結帳號} other {你的 # 個已連結帳號}}",
+                "conversations": "你的對話"
+            },
+            "packing": "正在打包同事…",
+            "createLink": "建立連結",
+            "carried": {
+                "memories": "{count, plural, other {# 則記憶}}",
+                "database": "它的資料庫（{size}，未掃描機密資訊）",
+                "files": "{count, plural, other {# 個工作區檔案}}"
+            },
+            "confirmTitle": "要連同資料一起傳送 {name} 嗎？",
+            "confirmDescription": "副本會包含 {items}。在您撤銷之前，任何持有連結的人都能讀取全部內容。",
+            "cancel": "取消",
+            "linkTitle": "它的連結",
+            "failed": "無法建立連結，請再試一次。",
+            "loadFailed": "無法讀取該同事。",
+            "retry": "重試",
+            "shareMessage": "認識 {name}，我的 AI 同事：{link}"
+        }
     },
     "profile": {
         "tabs": {

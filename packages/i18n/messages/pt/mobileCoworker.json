@@ -225,7 +225,51 @@
         "shareMessage": "Conheça {name}, meu coworker com IA: {link}",
         "loadFailed": "Não foi possível preparar os cartões.",
         "retry": "Tentar de novo",
-        "failed": "Falha ao compartilhar."
+        "failed": "Falha ao compartilhar.",
+        "choice": {
+            "copy": "Enviar o coworker",
+            "stats": "Mostrar suas stats"
+        },
+        "copy": {
+            "alwaysTitle": "Sempre com ele",
+            "always": {
+                "personality": "Sua personalidade",
+                "skills": "Suas skills",
+                "routines": "Suas rotinas",
+                "webhooks": "Seus webhooks"
+            },
+            "dataTitle": "Seus dados, se você quiser",
+            "memories": "Memórias",
+            "memoriesCount": "{count, plural, one {# memória} other {# memórias}} · {size}",
+            "memoriesEmpty": "Nada memorizado ainda",
+            "database": "Banco de dados do coworker",
+            "databaseSize": "{size} · sem verificação de segredos",
+            "databaseEmpty": "Nenhuma tabela ainda",
+            "files": "Arquivos do workspace",
+            "filesCount": "{count, plural, one {# arquivo} other {# arquivos}} · {size}",
+            "filesEmpty": "Nenhum arquivo ainda",
+            "neverTitle": "Nunca saem",
+            "never": {
+                "keys": "{count, plural, =0 {Suas chaves de API} one {Sua chave de API} other {Suas # chaves de API}}",
+                "accounts": "{count, plural, =0 {Suas contas conectadas} one {Sua conta conectada} other {Suas # contas conectadas}}",
+                "conversations": "Suas conversas"
+            },
+            "packing": "Empacotando o coworker…",
+            "createLink": "Criar link",
+            "carried": {
+                "memories": "{count, plural, one {# memória} other {# memórias}}",
+                "database": "o banco de dados dele ({size}, sem verificação de segredos)",
+                "files": "{count, plural, one {# arquivo do workspace} other {# arquivos do workspace}}"
+            },
+            "confirmTitle": "Enviar {name} com os dados?",
+            "confirmDescription": "A cópia vai levar {items}. Qualquer pessoa com o link pode ler tudo até você revogá-lo.",
+            "cancel": "Cancelar",
+            "linkTitle": "O link dele",
+            "failed": "Não foi possível criar o link. Tente novamente.",
+            "loadFailed": "Não foi possível ler o coworker.",
+            "retry": "Tentar de novo",
+            "shareMessage": "Conheça {name}, meu coworker com IA: {link}"
+        }
     },
     "profile": {
         "tabs": {

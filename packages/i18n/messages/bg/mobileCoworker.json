@@ -225,7 +225,51 @@
         "shareMessage": "Запознай се с {name}, моя ИИ колега: {link}",
         "loadFailed": "Картите не се подготвиха.",
         "retry": "Опитай отново",
-        "failed": "Не се сподели. Опитай отново."
+        "failed": "Не се сподели. Опитай отново.",
+        "choice": {
+            "copy": "Изпрати колегата",
+            "stats": "Покажи статистиките му"
+        },
+        "copy": {
+            "alwaysTitle": "Винаги с него",
+            "always": {
+                "personality": "Личността му",
+                "skills": "Уменията му",
+                "routines": "Рутините му",
+                "webhooks": "Уебхуковете му"
+            },
+            "dataTitle": "Данните му, ако искаш",
+            "memories": "Спомени",
+            "memoriesCount": "{count, plural, one {# спомен} other {# спомена}} · {size}",
+            "memoriesEmpty": "Още няма спомени",
+            "database": "База данни на колегата",
+            "databaseSize": "{size} · не е проверена за тайни",
+            "databaseEmpty": "Още няма таблици",
+            "files": "Файлове на пространството",
+            "filesCount": "{count, plural, one {# файл} other {# файла}} · {size}",
+            "filesEmpty": "Още няма файлове",
+            "neverTitle": "Никога не излизат",
+            "never": {
+                "keys": "{count, plural, =0 {API ключовете ти} one {Твоят # API ключ} other {Твоите # API ключа}}",
+                "accounts": "{count, plural, =0 {Свързаните ти акаунти} one {Твоят # свързан акаунт} other {Твоите # свързани акаунта}}",
+                "conversations": "Разговорите ти"
+            },
+            "packing": "Колегата се опакова…",
+            "createLink": "Създаване на връзка",
+            "carried": {
+                "memories": "{count, plural, one {# спомен} other {# спомена}}",
+                "database": "базата му данни ({size}, непроверена за тайни)",
+                "files": "{count, plural, one {# файл от пространството} other {# файла от пространството}}"
+            },
+            "confirmTitle": "Да се изпрати ли {name} с данните му?",
+            "confirmDescription": "Копието ще носи {items}. Всеки, който има връзката, може да прочете всичко това, докато не я отмениш.",
+            "cancel": "Отказ",
+            "linkTitle": "Връзката му",
+            "failed": "Връзката не можа да се създаде. Опитай пак.",
+            "loadFailed": "Колегата не можа да се зареди.",
+            "retry": "Опитай отново",
+            "shareMessage": "Запознай се с {name}, моя ИИ колега: {link}"
+        }
     },
     "profile": {
         "tabs": {

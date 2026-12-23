@@ -225,7 +225,51 @@
         "shareMessage": "Maak kennis met {name}, mijn AI-coworker: {link}",
         "loadFailed": "Kaarten niet klaar.",
         "retry": "Opnieuw proberen",
-        "failed": "Delen mislukt. Probeer het opnieuw."
+        "failed": "Delen mislukt. Probeer het opnieuw.",
+        "choice": {
+            "copy": "De coworker sturen",
+            "stats": "Zijn stats laten zien"
+        },
+        "copy": {
+            "alwaysTitle": "Altijd mee",
+            "always": {
+                "personality": "Zijn persoonlijkheid",
+                "skills": "Zijn skills",
+                "routines": "Zijn routines",
+                "webhooks": "Zijn webhooks"
+            },
+            "dataTitle": "Zijn data, als je wilt",
+            "memories": "Herinneringen",
+            "memoriesCount": "{count, plural, one {# herinnering} other {# herinneringen}} · {size}",
+            "memoriesEmpty": "Nog niets onthouden",
+            "database": "Database van de coworker",
+            "databaseSize": "{size} · niet gescand op geheimen",
+            "databaseEmpty": "Nog geen tabellen",
+            "files": "Bestanden uit de workspace",
+            "filesCount": "{count, plural, one {# bestand} other {# bestanden}} · {size}",
+            "filesEmpty": "Nog geen bestanden",
+            "neverTitle": "Gaan nooit mee",
+            "never": {
+                "keys": "{count, plural, =0 {Je API-sleutels} one {Je API-sleutel} other {Je # API-sleutels}}",
+                "accounts": "{count, plural, =0 {Je gekoppelde accounts} one {Je gekoppelde account} other {Je # gekoppelde accounts}}",
+                "conversations": "Je gesprekken"
+            },
+            "packing": "Coworker inpakken…",
+            "createLink": "Link maken",
+            "carried": {
+                "memories": "{count, plural, one {# herinnering} other {# herinneringen}}",
+                "database": "zijn database ({size}, niet gescand op geheimen)",
+                "files": "{count, plural, one {# bestand uit de workspace} other {# bestanden uit de workspace}}"
+            },
+            "confirmTitle": "{name} met zijn data versturen?",
+            "confirmDescription": "De kopie bevat {items}. Iedereen met de link kan dat allemaal lezen tot je hem intrekt.",
+            "cancel": "Annuleren",
+            "linkTitle": "Zijn link",
+            "failed": "Kon de link niet maken. Probeer het opnieuw.",
+            "loadFailed": "Kon de coworker niet lezen.",
+            "retry": "Opnieuw proberen",
+            "shareMessage": "Maak kennis met {name}, mijn AI-coworker: {link}"
+        }
     },
     "profile": {
         "tabs": {

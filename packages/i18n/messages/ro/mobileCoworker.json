@@ -225,7 +225,51 @@
         "shareMessage": "Cunoaște {name}, coworkerul meu AI: {link}",
         "loadFailed": "Cardurile nu s-au putut pregăti.",
         "retry": "Reîncercați",
-        "failed": "Nu s-a putut partaja. Reîncercați."
+        "failed": "Nu s-a putut partaja. Reîncercați.",
+        "choice": {
+            "copy": "Trimiteți coworkerul",
+            "stats": "Arătați statisticile lui"
+        },
+        "copy": {
+            "alwaysTitle": "Mereu cu el",
+            "always": {
+                "personality": "Personalitatea lui",
+                "skills": "Skill-urile lui",
+                "routines": "Rutinele lui",
+                "webhooks": "Webhook-urile lui"
+            },
+            "dataTitle": "Datele lui, dacă doriți",
+            "memories": "Amintiri",
+            "memoriesCount": "{count, plural, one {# amintire} few {# amintiri} other {# de amintiri}} · {size}",
+            "memoriesEmpty": "Nimic memorat încă",
+            "database": "Baza de date a coworkerului",
+            "databaseSize": "{size} · nescanată pentru secrete",
+            "databaseEmpty": "Niciun tabel încă",
+            "files": "Fișierele workspace",
+            "filesCount": "{count, plural, one {# fișier} few {# fișiere} other {# de fișiere}} · {size}",
+            "filesEmpty": "Niciun fișier încă",
+            "neverTitle": "Nu pleacă niciodată",
+            "never": {
+                "keys": "{count, plural, =0 {Cheile dumneavoastră API} one {Cheia dumneavoastră API} few {Cele # chei API ale dumneavoastră} other {Cele # de chei API ale dumneavoastră}}",
+                "accounts": "{count, plural, =0 {Conturile dumneavoastră conectate} one {Contul dumneavoastră conectat} few {Cele # conturi conectate ale dumneavoastră} other {Cele # de conturi conectate ale dumneavoastră}}",
+                "conversations": "Conversațiile dumneavoastră"
+            },
+            "packing": "Se pregătește coworkerul…",
+            "createLink": "Creați linkul",
+            "carried": {
+                "memories": "{count, plural, one {# amintire} few {# amintiri} other {# de amintiri}}",
+                "database": "baza sa de date ({size}, nescanată pentru secrete)",
+                "files": "{count, plural, one {# fișier din spațiul de lucru} few {# fișiere din spațiul de lucru} other {# de fișiere din spațiul de lucru}}"
+            },
+            "confirmTitle": "Trimiteți {name} cu datele sale?",
+            "confirmDescription": "Copia va conține {items}. Oricine are linkul poate citi totul până când îl revocați.",
+            "cancel": "Anulați",
+            "linkTitle": "Linkul lui",
+            "failed": "Nu s-a putut crea linkul. Încearcă din nou.",
+            "loadFailed": "Coworkerul nu a putut fi citit.",
+            "retry": "Reîncercați",
+            "shareMessage": "Cunoaște {name}, coworkerul meu AI: {link}"
+        }
     },
     "profile": {
         "tabs": {

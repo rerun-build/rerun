@@ -225,7 +225,51 @@
         "shareMessage": "Gặp {name}, coworker AI của mình: {link}",
         "loadFailed": "Không thể chuẩn bị các thẻ.",
         "retry": "Thử lại",
-        "failed": "Không thể chia sẻ. Hãy thử lại."
+        "failed": "Không thể chia sẻ. Hãy thử lại.",
+        "choice": {
+            "copy": "Gửi coworker",
+            "stats": "Khoe số liệu của nó"
+        },
+        "copy": {
+            "alwaysTitle": "Luôn đi cùng",
+            "always": {
+                "personality": "Tính cách",
+                "skills": "Các skill",
+                "routines": "Các tác vụ định kỳ",
+                "webhooks": "Webhook"
+            },
+            "dataTitle": "Dữ liệu của nó, nếu bạn muốn",
+            "memories": "Bộ nhớ",
+            "memoriesCount": "{count, plural, other {# mục ghi nhớ}} · {size}",
+            "memoriesEmpty": "Chưa ghi nhớ gì",
+            "database": "Cơ sở dữ liệu của coworker",
+            "databaseSize": "{size} · không quét bí mật",
+            "databaseEmpty": "Chưa có bảng nào",
+            "files": "File workspace",
+            "filesCount": "{count, plural, other {# file}} · {size}",
+            "filesEmpty": "Chưa có file nào",
+            "neverTitle": "Không bao giờ gửi đi",
+            "never": {
+                "keys": "{count, plural, =0 {Khóa API của bạn} other {# khóa API của bạn}}",
+                "accounts": "{count, plural, =0 {Tài khoản đã kết nối của bạn} other {# tài khoản đã kết nối của bạn}}",
+                "conversations": "Các cuộc trò chuyện của bạn"
+            },
+            "packing": "Đang đóng gói coworker…",
+            "createLink": "Tạo liên kết",
+            "carried": {
+                "memories": "{count, plural, other {# ký ức}}",
+                "database": "cơ sở dữ liệu của nó ({size}, chưa quét tìm bí mật)",
+                "files": "{count, plural, other {# file workspace}}"
+            },
+            "confirmTitle": "Gửi {name} kèm dữ liệu?",
+            "confirmDescription": "Bản sao sẽ gồm {items}. Bất kỳ ai có liên kết đều có thể đọc toàn bộ cho đến khi bạn thu hồi.",
+            "cancel": "Hủy",
+            "linkTitle": "Liên kết của nó",
+            "failed": "Không tạo được liên kết. Hãy thử lại.",
+            "loadFailed": "Không đọc được coworker.",
+            "retry": "Thử lại",
+            "shareMessage": "Gặp {name}, coworker AI của mình: {link}"
+        }
     },
     "profile": {
         "tabs": {

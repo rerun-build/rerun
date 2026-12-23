@@ -225,7 +225,51 @@
         "shareMessage": "تعرّف على {name}، زميلي بالذكاء الاصطناعي: {link}",
         "loadFailed": "تعذّر تجهيز البطاقات.",
         "retry": "أعد المحاولة",
-        "failed": "تعذّرت المشاركة. أعد المحاولة."
+        "failed": "تعذّرت المشاركة. أعد المحاولة.",
+        "choice": {
+            "copy": "إرسال الزميل",
+            "stats": "عرض إحصاءاته"
+        },
+        "copy": {
+            "alwaysTitle": "معه دائمًا",
+            "always": {
+                "personality": "شخصيته",
+                "skills": "مهاراته",
+                "routines": "روتيناته",
+                "webhooks": "خطافات الويب الخاصة به"
+            },
+            "dataTitle": "بياناته، إن أردت",
+            "memories": "الذكريات",
+            "memoriesCount": "{count, plural, zero {# ذكرى} one {ذكرى واحدة} two {ذكريان} few {# ذكريات} many {# ذكرى} other {# ذكرى}} · {size}",
+            "memoriesEmpty": "لا شيء محفوظ في الذاكرة بعد",
+            "database": "قاعدة بيانات الزميل",
+            "databaseSize": "{size} · غير مفحوصة بحثًا عن الأسرار",
+            "databaseEmpty": "لا توجد جداول بعد",
+            "files": "ملفات مساحة العمل",
+            "filesCount": "{count, plural, zero {# ملف} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}} · {size}",
+            "filesEmpty": "لا توجد ملفات بعد",
+            "neverTitle": "لا تنتقل أبدًا",
+            "never": {
+                "keys": "{count, plural, =0 {مفاتيح API الخاصة بك} zero {مفاتيح API الخاصة بك} one {مفتاح API واحد خاص بك} two {مفتاحا API الخاصان بك} few {# مفاتيح API خاصة بك} many {# مفتاحًا لـ API خاصًا بك} other {# مفتاح API خاص بك}}",
+                "accounts": "{count, plural, =0 {حساباتك المتصلة} zero {حساباتك المتصلة} one {حساب متصل واحد} two {حسابان متصلان} few {# حسابات متصلة} many {# حسابًا متصلًا} other {# حساب متصل}}",
+                "conversations": "محادثاتك"
+            },
+            "packing": "جارٍ تجهيز الزميل…",
+            "createLink": "إنشاء رابط",
+            "carried": {
+                "memories": "{count, plural, zero {# ذكرى} one {ذكرى واحدة} two {ذكريين} few {# ذكريات} many {# ذكرى} other {# ذكرى}}",
+                "database": "قاعدة بياناته ({size}، غير مفحوصة بحثًا عن الأسرار)",
+                "files": "{count, plural, zero {# ملف من مساحة العمل} one {ملفًا واحدًا من مساحة العمل} two {ملفين من مساحة العمل} few {# ملفات من مساحة العمل} many {# ملفًا من مساحة العمل} other {# ملف من مساحة العمل}}"
+            },
+            "confirmTitle": "إرسال {name} مع بياناته؟",
+            "confirmDescription": "ستحمل النسخة {items}. يمكن لأي شخص يملك الرابط قراءة كل ذلك حتى تلغيه.",
+            "cancel": "إلغاء",
+            "linkTitle": "رابطه",
+            "failed": "تعذّر إنشاء الرابط. حاول مرة أخرى.",
+            "loadFailed": "تعذّرت قراءة الزميل.",
+            "retry": "أعد المحاولة",
+            "shareMessage": "تعرّف على {name}، زميلي بالذكاء الاصطناعي: {link}"
+        }
     },
     "profile": {
         "tabs": {

@@ -225,7 +225,51 @@
         "shareMessage": "제 AI 동료 {name}, 소개해요: {link}",
         "loadFailed": "카드를 준비하지 못했어요.",
         "retry": "다시 시도",
-        "failed": "공유하지 못했어요. 다시 시도해 주세요."
+        "failed": "공유하지 못했어요. 다시 시도해 주세요.",
+        "choice": {
+            "copy": "동료 보내기",
+            "stats": "통계 보여주기"
+        },
+        "copy": {
+            "alwaysTitle": "항상 함께",
+            "always": {
+                "personality": "성격",
+                "skills": "스킬",
+                "routines": "루틴",
+                "webhooks": "웹훅"
+            },
+            "dataTitle": "데이터, 원하면",
+            "memories": "기억",
+            "memoriesCount": "{count, plural, other {기억 #개}} · {size}",
+            "memoriesEmpty": "아직 기억한 내용이 없어요",
+            "database": "동료 데이터베이스",
+            "databaseSize": "{size} · 비밀 값 검사 안 함",
+            "databaseEmpty": "아직 표가 없어요",
+            "files": "작업 공간 파일",
+            "filesCount": "{count, plural, other {파일 #개}} · {size}",
+            "filesEmpty": "아직 파일이 없어요",
+            "neverTitle": "절대 전달되지 않아요",
+            "never": {
+                "keys": "{count, plural, =0 {API 키} other {API 키 #개}}",
+                "accounts": "{count, plural, =0 {연결된 계정} other {연결된 계정 #개}}",
+                "conversations": "대화"
+            },
+            "packing": "동료 준비 중…",
+            "createLink": "링크 만들기",
+            "carried": {
+                "memories": "{count, plural, other {기억 #개}}",
+                "database": "데이터베이스({size}, 비밀 값 검사 안 함)",
+                "files": "{count, plural, other {작업 공간 파일 #개}}"
+            },
+            "confirmTitle": "{name} 동료를 데이터와 함께 보낼까요?",
+            "confirmDescription": "복사본에 포함되는 항목: {items}. 링크를 가진 누구나 취소하기 전까지 모두 읽을 수 있어요.",
+            "cancel": "취소",
+            "linkTitle": "링크",
+            "failed": "링크를 만들 수 없습니다. 다시 시도하세요.",
+            "loadFailed": "동료를 불러올 수 없습니다.",
+            "retry": "다시 시도",
+            "shareMessage": "제 AI 동료 {name}, 소개해요: {link}"
+        }
     },
     "profile": {
         "tabs": {
