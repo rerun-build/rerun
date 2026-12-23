@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3050",
-    "build": "next build",
+    "build": "export NODE_OPTIONS=\"${NODE_OPTIONS:---max-old-space-size=8192}\" && next build",
     "start": "next start",
     "lint": "eslint",
     "ts-check": "export NODE_OPTIONS=\"${NODE_OPTIONS:-} --max-old-space-size=10240\" && ([ -f next-env.d.ts ] || next typegen >/dev/null) && tsc --noEmit && ([ ! -f ../../cloud/scripts/check.sh ] || bash ../../cloud/scripts/check.sh)",
