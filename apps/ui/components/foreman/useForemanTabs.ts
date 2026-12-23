@@ -1,7 +1,7 @@
 'use client'
 
 import { FOREMAN_AGENT_ID, type ThreadRow } from '@rerun/contracts'
-import { useCallback, useEffect, useMemo, useRef } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 
 import { useOpenChatsSync } from '@/hooks/useOpenChatsSync'
@@ -81,8 +81,12 @@ export function useForemanTabs({ sessionId, inThread, draftId, blankDraft, threa
     }, [inThread, blankDraft, sessionId])
 
     const rowById = useMemo(() => new Map(threads.map(row => [row.id, row])), [threads])
+    // A draft the list showed once is written down: the list reads empty while the column is closed,
+    // which would close its tab on every device (RER-1653).
+    const [listedDraft, setListedDraft] = useState<string | null>(null)
+    if (draftId && listedDraft !== draftId && rowById.has(draftId)) setListedDraft(draftId)
     // Never read from the list alone: it arrives after the tabs, and holds only the latest threads.
-    const syncable = useCallback((id: string) => id !== draftId || rowById.has(id), [draftId, rowById])
+    const syncable = useCallback((id: string) => id !== draftId || rowById.has(id) || id === listedDraft, [draftId, rowById, listedDraft])
     const { resume, dismiss, stay, pickGeneral } = useOpenChatsSync({ agentId: FOREMAN_AGENT_ID, storageKey, tabs: sessionTabs, onScreen, syncable, generalPickedByTab: false, onShowGeneral })
 
     useEffect(() => {

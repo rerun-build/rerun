@@ -56,6 +56,7 @@ const wait = (ms: number) => act(async () => void (await vi.advanceTimersByTimeA
 const screenId = () => store.getState().sessionId
 const threadIds = () => conversations.tabs.slice(1).map(tab => tab.id)
 const selected = () => bodies.flatMap(body => body.changes ?? []).flatMap(change => (change.type === 'select' ? [change.sessionId] : []))
+const closed = () => bodies.flatMap(body => body.changes ?? []).flatMap(change => (change.type === 'close' ? [change.sessionId] : []))
 
 describe('the Chief of Staff conversations as its column comes on screen', () => {
     beforeEach(async () => {
@@ -255,5 +256,29 @@ describe('the Chief of Staff conversations as its column comes on screen', () =>
         await show({ onScreen: true, threads: [rowOf(draft)] })
         await wait(1000)
         expect(selected()).toEqual([draft])
+    })
+
+    // RER-1653: the list reads empty while the column is closed, which closed the tab on every device.
+    it('keeps the tab of a new conversation written in when the column closes', async () => {
+        await show({ onScreen: true })
+        await wait(1000)
+        await act(async () => store.getState().newChat())
+        const draft = screenId()
+        await show({ onScreen: true, threads: [rowOf(draft)] })
+        await wait(1000)
+        expect(onHub.chats.map(chat => chat.id)).toContain(draft)
+
+        await show({ onScreen: false, threads: [] })
+        await wait(1000)
+        await show({ onScreen: true, threads: [rowOf(draft)] })
+        await wait(1000)
+        window.dispatchEvent(new Event('focus'))
+        await wait(6000)
+        window.dispatchEvent(new Event('focus'))
+        await wait(1000)
+
+        expect(closed()).not.toContain(draft)
+        expect(onHub.chats.map(chat => chat.id)).toContain(draft)
+        expect(threadIds()).toContain(draft)
     })
 })
