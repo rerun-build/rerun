@@ -45,7 +45,17 @@
         "connectFailed": "无法连接 {name}",
         "add": "添加应用",
         "inYourVault": "在您的 Vault 中",
-        "addFromVault": "添加"
+        "addFromVault": "添加",
+        "server": {
+            "label": "自定义 MCP 服务器",
+            "at": "自定义 MCP 服务器 · {host}",
+            "more": "{name} 的更多操作",
+            "signInAgain": "重新登录",
+            "remove": "移除",
+            "removeConfirm": "移除 {name}？",
+            "removeConfirmBody": "coworker 将失去其工具，登录信息也会被删除。之后可以重新注册该服务器。",
+            "removeFailed": "无法移除 {name}"
+        }
     },
     "files": {
         "title": "文件",

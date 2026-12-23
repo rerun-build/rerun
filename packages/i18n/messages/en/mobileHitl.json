@@ -7,6 +7,7 @@
         "connectNew": "New account",
         "connecting": "Connecting…",
         "continue": "Continue",
+        "signInAgain": "Sign in again",
         "loading": "Loading…",
         "openOnWeb": "Open on the web",
         "back": "Back",
@@ -163,7 +164,8 @@
         "spend.creditsUnit": "The unit after a credit amount, e.g. \"~141 credits\". Credits are the Rerun credit the workspace pays with.",
         "spend.estimatedTotal": "On the card where the coworker asks to spend Rerun credits on paid data: label next to the estimated total cost.",
         "feature.today": "What the person can already do today to get close, under a request drafted for the Rerun team. <strong> is bold.",
-        "feature.send": "Button: sends the request the coworker drafted to the Rerun team."
+        "feature.send": "Button: sends the request the coworker drafted to the Rerun team.",
+        "actions.signInAgain": "Secondary button on the card asking to sign in to a custom MCP server that already answers: starts a fresh sign-in that replaces the old token."
     },
     "spend": {
         "estimatedTotal": "Estimated total",

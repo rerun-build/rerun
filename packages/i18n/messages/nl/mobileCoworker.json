@@ -45,7 +45,17 @@
         "connectFailed": "Kon {name} niet koppelen",
         "add": "App toevoegen",
         "inYourVault": "In je Vault",
-        "addFromVault": "Toevoegen"
+        "addFromVault": "Toevoegen",
+        "server": {
+            "label": "Eigen MCP-server",
+            "at": "Eigen MCP-server · {host}",
+            "more": "Meer voor {name}",
+            "signInAgain": "Opnieuw inloggen",
+            "remove": "Verwijderen",
+            "removeConfirm": "{name} verwijderen?",
+            "removeConfirmBody": "De coworker verliest zijn tools en de login wordt verwijderd. Hij kan de server later opnieuw registreren.",
+            "removeFailed": "{name} kon niet worden verwijderd"
+        }
     },
     "files": {
         "title": "Bestanden",

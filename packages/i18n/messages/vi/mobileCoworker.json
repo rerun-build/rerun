@@ -45,7 +45,17 @@
         "connectFailed": "Không thể kết nối {name}",
         "add": "Thêm ứng dụng",
         "inYourVault": "Trong Vault của bạn",
-        "addFromVault": "Thêm"
+        "addFromVault": "Thêm",
+        "server": {
+            "label": "Máy chủ MCP tùy chỉnh",
+            "at": "Máy chủ MCP tùy chỉnh · {host}",
+            "more": "Thêm cho {name}",
+            "signInAgain": "Đăng nhập lại",
+            "remove": "Gỡ",
+            "removeConfirm": "Gỡ {name}?",
+            "removeConfirmBody": "Coworker sẽ mất các công cụ và thông tin đăng nhập bị xóa. Có thể đăng ký lại máy chủ sau.",
+            "removeFailed": "Không thể gỡ {name}"
+        }
     },
     "files": {
         "title": "Tệp",

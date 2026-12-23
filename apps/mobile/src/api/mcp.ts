@@ -13,3 +13,11 @@ export async function connectMcpServer(caller: Caller, agentId: string, name: st
 export async function claimMcpSignIn(caller: Caller, agentId: string, name: string, claim: string): Promise<void> {
     await hub(mobileApi.claimMcpSignIn, { ...caller, params: { id: agentId, name }, body: { claim } })
 }
+
+export async function listMcpServers(caller: Caller, agentId: string): Promise<McpServerView[]> {
+    return hub(mobileApi.listAgentMcpServers, { ...caller, params: { id: agentId } })
+}
+
+export async function removeMcpServer(caller: Caller, agentId: string, name: string): Promise<void> {
+    await hub(mobileApi.removeMcpServer, { ...caller, params: { id: agentId, name } })
+}

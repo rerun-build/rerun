@@ -45,7 +45,17 @@
         "connectFailed": "Nu s-a putut conecta {name}",
         "add": "Adaugă o aplicație",
         "inYourVault": "În Vault-ul dumneavoastră",
-        "addFromVault": "Adăugați"
+        "addFromVault": "Adăugați",
+        "server": {
+            "label": "Server MCP personalizat",
+            "at": "Server MCP personalizat · {host}",
+            "more": "Mai multe pentru {name}",
+            "signInAgain": "Conectați-vă din nou",
+            "remove": "Eliminați",
+            "removeConfirm": "Eliminați {name}?",
+            "removeConfirmBody": "Coworkerul își pierde instrumentele, iar conectarea este ștearsă. Poate înregistra serverul din nou mai târziu.",
+            "removeFailed": "{name} nu a putut fi eliminat"
+        }
     },
     "files": {
         "title": "Fișiere",

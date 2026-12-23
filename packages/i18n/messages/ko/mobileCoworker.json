@@ -45,7 +45,17 @@
         "connectFailed": "{name} 연결에 실패했어요",
         "add": "앱 추가",
         "inYourVault": "내 Vault에 있음",
-        "addFromVault": "추가"
+        "addFromVault": "추가",
+        "server": {
+            "label": "사용자 지정 MCP 서버",
+            "at": "사용자 지정 MCP 서버 · {host}",
+            "more": "{name} 더보기",
+            "signInAgain": "다시 로그인",
+            "remove": "삭제",
+            "removeConfirm": "{name}을(를) 삭제할까요?",
+            "removeConfirmBody": "coworker가 도구를 잃고 로그인 정보가 삭제돼요. 나중에 서버를 다시 등록할 수 있어요.",
+            "removeFailed": "{name}을(를) 삭제하지 못했어요"
+        }
     },
     "files": {
         "title": "파일",

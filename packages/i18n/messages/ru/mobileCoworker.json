@@ -45,7 +45,17 @@
         "connectFailed": "Не удалось подключить {name}",
         "add": "Добавить приложение",
         "inYourVault": "В вашем Vault",
-        "addFromVault": "Добавить"
+        "addFromVault": "Добавить",
+        "server": {
+            "label": "Свой MCP-сервер",
+            "at": "Свой MCP-сервер · {host}",
+            "more": "Ещё для {name}",
+            "signInAgain": "Войти снова",
+            "remove": "Убрать",
+            "removeConfirm": "Убрать {name}?",
+            "removeConfirmBody": "Coworker потеряет свои инструменты, а вход будет удалён. Позже он сможет снова зарегистрировать сервер.",
+            "removeFailed": "Не удалось убрать {name}"
+        }
     },
     "files": {
         "title": "Файлы",

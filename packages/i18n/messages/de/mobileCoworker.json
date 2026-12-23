@@ -45,7 +45,17 @@
         "connectFailed": "{name} konnte nicht verbunden werden",
         "add": "App hinzufügen",
         "inYourVault": "In deinem Vault",
-        "addFromVault": "Hinzufügen"
+        "addFromVault": "Hinzufügen",
+        "server": {
+            "label": "Eigener MCP-Server",
+            "at": "Eigener MCP-Server · {host}",
+            "more": "Mehr zu {name}",
+            "signInAgain": "Erneut anmelden",
+            "remove": "Entfernen",
+            "removeConfirm": "{name} entfernen?",
+            "removeConfirmBody": "Der Coworker verliert seine Tools und die Anmeldung wird gelöscht. Er kann den Server später erneut registrieren.",
+            "removeFailed": "{name} konnte nicht entfernt werden"
+        }
     },
     "files": {
         "title": "Dateien",

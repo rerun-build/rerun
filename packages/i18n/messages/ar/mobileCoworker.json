@@ -45,7 +45,17 @@
         "connectFailed": "تعذّر ربط {name}",
         "add": "إضافة تطبيق",
         "inYourVault": "في Vault الخاص بك",
-        "addFromVault": "إضافة"
+        "addFromVault": "إضافة",
+        "server": {
+            "label": "خادم MCP مخصص",
+            "at": "خادم MCP مخصص · {host}",
+            "more": "المزيد لـ {name}",
+            "signInAgain": "سجّل الدخول مجددًا",
+            "remove": "إزالة",
+            "removeConfirm": "إزالة {name}؟",
+            "removeConfirmBody": "سيفقد الـ coworker أدواته وسيُحذف تسجيل الدخول. يمكنه تسجيل الخادم مجددًا لاحقًا.",
+            "removeFailed": "تعذّرت إزالة {name}"
+        }
     },
     "files": {
         "title": "الملفات",

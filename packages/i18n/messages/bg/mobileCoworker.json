@@ -45,7 +45,17 @@
         "connectFailed": "{name} не се свърза",
         "add": "Добави приложение",
         "inYourVault": "В твоя Vault",
-        "addFromVault": "Добавяне"
+        "addFromVault": "Добавяне",
+        "server": {
+            "label": "Собствен MCP сървър",
+            "at": "Собствен MCP сървър · {host}",
+            "more": "Още за {name}",
+            "signInAgain": "Влез отново",
+            "remove": "Махане",
+            "removeConfirm": "Да махнем ли {name}?",
+            "removeConfirmBody": "Coworker-ът губи инструментите си, а входът се изтрива. Може да регистрира сървъра отново по-късно.",
+            "removeFailed": "{name} не можа да бъде махнат"
+        }
     },
     "files": {
         "title": "Файлове",

@@ -36,6 +36,16 @@ describe('McpWidget', () => {
         expect(mcp.onAnswer).not.toHaveBeenCalled()
     })
 
+    it('signs in again to a server that answers but whose tools refuse the old token', async () => {
+        jest.mocked(readMcpServer).mockResolvedValue(linear('connected'))
+        jest.mocked(runMcpConnect).mockResolvedValue({ status: 'connected' })
+        const mcp = props()
+        await render(<McpWidget {...mcp} />)
+        await fireEvent.press(await screen.findByLabelText('Sign in again'))
+        await waitFor(() => expect(mcp.onAnswer).toHaveBeenCalledWith('MCP sign-in result:\n- linear: connected\n\nIts tools are available now. Please continue.'))
+        expect(runMcpConnect).toHaveBeenCalledWith({ accessToken: 't', workspaceId: 7 }, 'a1', 'linear')
+    })
+
     it('continues at once on a server already connected, and skips in the words the coworker reads', async () => {
         jest.mocked(readMcpServer).mockResolvedValue(linear('connected'))
         const mcp = props()

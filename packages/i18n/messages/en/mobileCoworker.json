@@ -45,7 +45,17 @@
         "connectFailed": "Could not connect {name}",
         "add": "Add an app",
         "inYourVault": "In your Vault",
-        "addFromVault": "Add"
+        "addFromVault": "Add",
+        "server": {
+            "label": "Custom MCP server",
+            "at": "Custom MCP server · {host}",
+            "more": "More for {name}",
+            "signInAgain": "Sign in again",
+            "remove": "Remove",
+            "removeConfirm": "Remove {name}?",
+            "removeConfirmBody": "The coworker loses its tools and the sign-in is deleted. It can register the server again later.",
+            "removeFailed": "Could not remove {name}"
+        }
     },
     "files": {
         "title": "Files",
@@ -100,7 +110,10 @@
         "details.off": "The coworker is switched off, so its computer cannot be opened.",
         "files.fileFallback": "Shown in a tiny tile in place of the file extension when the file has none. Lowercase, very short.",
         "create.namePlaceholder": "An example of a coworker name.",
-        "routines.once": "A routine that runs a single time, followed by its date and time."
+        "routines.once": "A routine that runs a single time, followed by its date and time.",
+        "apps.server.more": "Screen-reader label of the '…' menu on a custom MCP server row of a coworker's Apps tab.",
+        "apps.server.signInAgain": "Menu item: sign in to this custom MCP server again, replacing its token.",
+        "apps.server.removeConfirmBody": "Body of the confirmation before removing a custom MCP server the coworker registered itself."
     },
     "look": {
         "title": "Appearance",

@@ -71,6 +71,8 @@ function McpSignInCard({ name, reason, server, loading, busy, error, onSkip, onC
             )}
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end', gap: spacing.sm }}>
                 <HitlAction label={t('actions.notNow')} onPress={onSkip} disabled={busy} />
+                {/* A server can answer on a token whose tools are refused (RER-1663): a fresh sign-in replaces it. */}
+                {connected && server.canSignIn && <HitlAction label={busy ? t('actions.connecting') : t('actions.signInAgain')} onPress={onConnect} disabled={busy} />}
                 {connected ? <HitlAction label={t('actions.continue')} primary onPress={onContinue} disabled={busy} /> : <HitlAction label={busy ? t('actions.connecting') : loading ? t('actions.loading') : t('actions.connect')} primary onPress={onConnect} disabled={busy || loading || !server?.canSignIn} />}
             </View>
         </HitlCard>

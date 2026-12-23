@@ -45,7 +45,17 @@
         "connectFailed": "{name}を接続できませんでした",
         "add": "アプリを追加",
         "inYourVault": "Vault内",
-        "addFromVault": "追加"
+        "addFromVault": "追加",
+        "server": {
+            "label": "カスタムMCPサーバー",
+            "at": "カスタムMCPサーバー · {host}",
+            "more": "{name}のその他の操作",
+            "signInAgain": "再ログイン",
+            "remove": "削除",
+            "removeConfirm": "{name}を削除しますか？",
+            "removeConfirmBody": "coworkerはツールを使えなくなり、ログイン情報も削除されます。あとでサーバーを再登録できます。",
+            "removeFailed": "{name}を削除できませんでした"
+        }
     },
     "files": {
         "title": "ファイル",

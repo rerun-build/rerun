@@ -45,7 +45,17 @@
         "connectFailed": "לא ניתן לחבר את {name}",
         "add": "הוספת אפליקציה",
         "inYourVault": "ב-Vault שלך",
-        "addFromVault": "להוסיף"
+        "addFromVault": "להוסיף",
+        "server": {
+            "label": "שרת MCP מותאם אישית",
+            "at": "שרת MCP מותאם אישית · {host}",
+            "more": "עוד עבור {name}",
+            "signInAgain": "להתחבר מחדש",
+            "remove": "הסרה",
+            "removeConfirm": "להסיר את {name}?",
+            "removeConfirmBody": "ה־coworker יאבד את הכלים שלו וההתחברות תימחק. אפשר יהיה לרשום את השרת שוב מאוחר יותר.",
+            "removeFailed": "לא ניתן היה להסיר את {name}"
+        }
     },
     "files": {
         "title": "קבצים",

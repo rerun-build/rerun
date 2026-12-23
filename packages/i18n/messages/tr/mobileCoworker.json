@@ -45,7 +45,17 @@
         "connectFailed": "Bağlanamadı: {name}",
         "add": "Uygulama ekle",
         "inYourVault": "Vault'unuzda",
-        "addFromVault": "Ekle"
+        "addFromVault": "Ekle",
+        "server": {
+            "label": "Özel MCP sunucusu",
+            "at": "Özel MCP sunucusu · {host}",
+            "more": "{name}: diğer",
+            "signInAgain": "Yeniden giriş yapın",
+            "remove": "Kaldır",
+            "removeConfirm": "{name} kaldırılsın mı?",
+            "removeConfirmBody": "Coworker araçlarını kaybeder ve oturum açma bilgisi silinir. Sunucuyu daha sonra yeniden kaydedebilir.",
+            "removeFailed": "{name} kaldırılamadı"
+        }
     },
     "files": {
         "title": "Dosyalar",

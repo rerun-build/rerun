@@ -45,7 +45,17 @@
         "connectFailed": "No se pudo conectar {name}",
         "add": "Añadir una app",
         "inYourVault": "En tu Vault",
-        "addFromVault": "Añadir"
+        "addFromVault": "Añadir",
+        "server": {
+            "label": "Servidor MCP personalizado",
+            "at": "Servidor MCP personalizado · {host}",
+            "more": "Más opciones de {name}",
+            "signInAgain": "Iniciar sesión de nuevo",
+            "remove": "Quitar",
+            "removeConfirm": "¿Quitar {name}?",
+            "removeConfirmBody": "El coworker pierde sus herramientas y se borra el inicio de sesión. Puede volver a registrar el servidor más tarde.",
+            "removeFailed": "No se pudo quitar {name}"
+        }
     },
     "files": {
         "title": "Archivos",
