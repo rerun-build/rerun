@@ -31,6 +31,13 @@ function fire(patch: Partial<TriggerFireInput> = {}): TriggerFireInput {
 const receivedAt = '2026-08-10T09:12:44.113Z'
 
 describe('buildTriggerMessage', () => {
+    it("tells the coworker a member's own call is their request, right under the trigger prompt", () => {
+        const message = buildTriggerMessage(trigger, fire({ body: '{"text":"Reply with the figures"}', bodyBytes: 30, fromMember: true }), receivedAt)
+        expect(message.startsWith('Review the incoming commit.\n\nThe hub checked who sent this: a member of the workspace')).toBe(true)
+        expect(message.indexOf('their own request')).toBeLessThan(message.indexOf('<trigger_payload'))
+        expect(buildTriggerMessage(trigger, fire({ body: '{"text":"x"}', bodyBytes: 12 }), receivedAt)).not.toContain('a member of the workspace')
+    })
+
     it('keeps the trigger prompt first and attaches the payload below it', () => {
         const message = buildTriggerMessage(trigger, fire({ body: '{"ref":"refs/heads/main"}', bodyBytes: 25 }), receivedAt)
         expect(message.startsWith('Review the incoming commit.')).toBe(true)

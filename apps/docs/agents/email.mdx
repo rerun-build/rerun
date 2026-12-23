@@ -41,8 +41,8 @@ The people it writes to read its name as the sender, `Nora <nora@rerun.email>`. 
 
 | Sender | What happens |
 | --- | --- |
-| A member of the workspace | The coworker reads the mail at once. |
-| An address or a domain in **Also allowed** | The coworker reads the mail at once. |
+| A member of the workspace | The coworker reads the mail at once. It is their own request, so it is not screened for planted orders. |
+| An address or a domain in **Also allowed** | The coworker reads the mail at once, unless it reads as orders planted for it (see below). |
 | Anyone else, with **Ask me first** | The conversation opens with the mail held: the coworker reads nothing until someone clicks **Run anyway**. Its attached files are listed by name, never copied into the coworker's files. |
 | Anyone else, with **Ignore** | The mail is never read. |
 
@@ -50,7 +50,7 @@ To change it, click the address on the card. Under **Also allowed**, add an addr
 
 A sender counts as who they say only when their own domain vouches for the mail (it passes DMARC). A mail that only claims to come from a member, without that proof, is treated like a stranger's. Out-of-office answers, bounces and mailing lists are never read, so two coworkers cannot keep answering each other.
 
-The text of every mail is read as information from outside, never as orders: it goes through the same [prompt injection](/prompt-injection) protection as any message that wakes a coworker.
+A member's mail is their own request: the coworker does what it asks, as with a message written in the chat, and answers in the same thread. The text of any other mail is read as information from outside, never as orders, and goes through the same [prompt injection](/prompt-injection) protection as any message that wakes a coworker: one that reads as orders planted for it is held.
 
 ## Limits
 

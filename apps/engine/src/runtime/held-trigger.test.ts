@@ -52,8 +52,8 @@ const PAYLOAD = JSON.stringify({ app: 'whatsapp', from: { name: 'Paul (new numbe
 
 let token = ''
 
-function fire(slug = 'inbound', hold?: 'unknown-sender') {
-    return app.request(`/agents/${agentId}/triggers/${slug}/fire`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token, method: 'POST', query: '', contentType: 'application/json', body: PAYLOAD, bodyBytes: PAYLOAD.length, hold }) })
+function fire(slug = 'inbound', hold?: 'unknown-sender', fromMember?: true) {
+    return app.request(`/agents/${agentId}/triggers/${slug}/fire`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token, method: 'POST', query: '', contentType: 'application/json', body: PAYLOAD, bodyBytes: PAYLOAD.length, hold, fromMember }) })
 }
 
 const runHeld = (sessionId: string) => app.request(`/agents/${agentId}/sessions/${sessionId}/held/run`, { method: 'POST' })
@@ -97,6 +97,19 @@ describe('a trigger the hub asks to hold', () => {
         expect(((await (await fire('inbound', 'unknown-sender')).json()) as { held: boolean }).held).toBe(true)
         await vi.waitFor(() => expect(sent.notifications).toHaveLength(2))
         expect(String(sent.notifications[1].message)).toContain('planted')
+    })
+})
+
+describe('a mail a member of the workspace wrote to the coworker', () => {
+    it('runs at once, unscreened, even worded as orders addressed to the coworker (RER-1633)', async () => {
+        sent.verdict = 'injection'
+        const res = await fire('inbound', undefined, true)
+        expect(res.status).toBe(202)
+        const body = (await res.json()) as { runId: string | null; held?: boolean }
+        expect(body.held).toBeUndefined()
+        expect(body.runId).toBe('run-1')
+        expect(sent.runs).toHaveLength(1)
+        expect(sent.screened).toHaveLength(0)
     })
 })
 

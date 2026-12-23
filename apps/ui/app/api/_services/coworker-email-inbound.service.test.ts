@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeSupabase, writeMethodOf, type SupabaseCall } from '@/test/supabase-fake'
 
 const engine = vi.hoisted(() => ({
-    fires: [] as Array<{ slug: string; payload: { token: string; body: string; hold?: string } }>,
+    fires: [] as Array<{ slug: string; payload: { token: string; body: string; hold?: string; fromMember?: true } }>,
     created: 0,
     outcomes: [] as Array<Record<string, unknown>>,
     heldSupported: true,
@@ -29,7 +29,7 @@ vi.mock('@/lib/engine/client', () => ({
         engine.created++
         return { slug: `email-to-your-address-${engine.created}`, token: `token-${engine.created}` }
     },
-    fireTrigger: async (_conn: unknown, _agent: string, slug: string, payload: { token: string; body: string; hold?: string }) => {
+    fireTrigger: async (_conn: unknown, _agent: string, slug: string, payload: { token: string; body: string; hold?: string; fromMember?: true }) => {
         engine.fires.push({ slug, payload })
         return engine.outcomes.shift() ?? { fired: true, status: 202, runId: 'run-1', sessionId: 'session-1' }
     },
@@ -135,6 +135,29 @@ describe('a mail to a coworker’s address', () => {
         mail.from = 'paul@unknown.io'
         await handleReceivedEmail(world([nora({ email_unknown_senders: 'ignore' })]).client, { ...EVENT, email_id: 'email-3' })
         expect(engine.fires).toHaveLength(0)
+    })
+
+    it('tells the engine a verified member wrote it, so a mail worded to the coworker is not screened, and only then (RER-1633)', async () => {
+        await handleReceivedEmail(world([nora()]).client, EVENT)
+        expect(engine.fires[0].payload.fromMember).toBe(true)
+
+        engine.fires.length = 0
+        mail.from = 'ops@partner.io'
+        await handleReceivedEmail(world([nora({ email_allowed_senders: ['ops@partner.io'] })]).client, { ...EVENT, email_id: 'email-allowed' })
+        expect(engine.fires[0].payload.hold).toBeUndefined()
+        expect(engine.fires[0].payload.fromMember).toBeUndefined()
+
+        engine.fires.length = 0
+        mail.from = 'Jane Doe <jane@acme.com>'
+        mail.verified = false
+        await handleReceivedEmail(world([nora()]).client, { ...EVENT, email_id: 'email-unverified' })
+        expect(engine.fires[0].payload.hold).toBe('unknown-sender')
+        expect(engine.fires[0].payload.fromMember).toBeUndefined()
+
+        engine.fires.length = 0
+        mail.from = 'paul@unknown.io'
+        await handleReceivedEmail(world([nora()]).client, { ...EVENT, email_id: 'email-stranger' })
+        expect(engine.fires[0].payload.fromMember).toBeUndefined()
     })
 
     it('runs a mail once, however often Resend delivers it', async () => {

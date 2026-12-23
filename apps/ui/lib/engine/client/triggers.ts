@@ -8,7 +8,8 @@ type TriggerCheckParams = { verification?: TriggerVerification | null; deliveryH
 export type TriggerCreateParams = TriggerCheckParams & { name: string; description?: string; body: string; methods?: EngineTriggerMethod[]; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null; effort?: ReasoningEffort | null; smartRoute?: AutomationRoute | null }
 export type TriggerUpdateParams = TriggerCheckParams & { description?: string; body?: string; methods?: EngineTriggerMethod[]; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null; effort?: ReasoningEffort | null; smartRoute?: AutomationRoute | null }
 // `hold` only to a box that lists ENGINE_CAPABILITY_HELD_TRIGGER: an older one would run the call.
-export type TriggerFirePayload = { token: string; method: EngineTriggerMethod; query: string; contentType: string; body: string; bodyBytes: number; headers?: Record<string, string>; hold?: TriggerHoldReason }
+// `fromMember` only once the hub checked the sender is a member: the engine then skips the screening.
+export type TriggerFirePayload = { token: string; method: EngineTriggerMethod; query: string; contentType: string; body: string; bodyBytes: number; headers?: Record<string, string>; hold?: TriggerHoldReason; fromMember?: true }
 // `held`: the screening read the payload as orders planted for the coworker, and nothing was run.
 // `duplicate`: the trigger already took this delivery in, and nothing was run again.
 // `queued`: the call's conversation was busy, its run starts once the conversation is free.

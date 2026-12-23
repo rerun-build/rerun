@@ -113,5 +113,9 @@ export const triggerFireSchema = z.object({
     headers: z.record(z.string(), z.string()).default({}),
     // Why the hub asks the call to wait for a person before any model reads it (ENGINE_CAPABILITY_HELD_TRIGGER).
     hold: triggerHoldReasonSchema.optional(),
+    // The hub checked the call carries a workspace member's own words (a mail whose domain vouched for
+    // its sender, to the coworker's own address): their request, not outside text, so it is not
+    // screened. An engine older than the field drops it and screens as before.
+    fromMember: z.literal(true).optional(),
 })
 export type TriggerFireInput = z.infer<typeof triggerFireSchema>
