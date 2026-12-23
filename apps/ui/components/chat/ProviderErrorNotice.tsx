@@ -39,6 +39,7 @@ const ICONS: Record<NoticeKind, ComponentType<{ className?: string }>> = {
     machine_busy: ServerIcon,
     machine_starting: ServerIcon,
     tool_loop: RefreshCcwIcon,
+    connection_lost: UnplugIcon,
     generic: AlertTriangleIcon,
 }
 

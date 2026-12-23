@@ -191,7 +191,7 @@ const PLAN_LABELS: Record<'claude' | 'chatgpt' | 'opencode' | 'grok' | 'antigrav
 type TitledKind = Exclude<ChatErrorKind, 'generic' | 'usage_limit'>
 type ExplainedKind = Exclude<TitledKind, 'run_in_flight'>
 
-const EXPLAINED_KINDS: readonly ExplainedKind[] = ['budget', 'unauthorized', 'overloaded', 'context_window', 'provider_error', 'thinking_replay', 'interrupted', 'session_gone', 'session_archived', 'machine_memory', 'machine_disk', 'machine_busy', 'machine_starting', 'tool_loop']
+const EXPLAINED_KINDS: readonly ExplainedKind[] = ['budget', 'unauthorized', 'overloaded', 'context_window', 'provider_error', 'thinking_replay', 'interrupted', 'session_gone', 'session_archived', 'machine_memory', 'machine_disk', 'machine_busy', 'machine_starting', 'tool_loop', 'connection_lost']
 
 type LimitTitleKey = 'usageLimit' | 'modelUnavailable' | 'anyModelUnavailable' | 'modelNotInPlan' | 'anyModelNotInPlan' | 'credits' | 'spend' | 'window' | 'model' | 'claudeSession' | 'usage' | 'opencodeCredits' | 'opencodeNoGo' | 'opencodeWindow' | 'opencode' | 'openaiCredits' | 'anthropicCredits' | 'anthropicSpend' | 'grokNoSubscription' | 'kimiNoPlan' | 'googleFreeTier' | 'antigravityVerify'
 type LimitMessageKey = 'googleFreeTier' | 'grokNoSubscription' | 'kimiNoPlan' | 'monthlyResets' | 'monthly' | 'antigravityVerify' | 'antigravityVerifyLink' | 'openaiCredits' | 'anthropicCredits' | 'anthropicSpend' | 'chatgptCredits' | 'chatgptSpend' | 'opencodeCredits' | 'opencodeNoGo' | 'opencodeWindowResets' | 'opencodeWindow' | 'modelUnavailable' | 'anyModelUnavailable' | 'modelNotInPlan' | 'anyModelNotInPlan' | 'usageLimit' | 'credits' | 'spend' | 'weeklyResets' | 'weekly' | 'model' | 'sessionResets' | 'session'

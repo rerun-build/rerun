@@ -41,7 +41,8 @@
         "machine_disk": "Disque de la machine plein",
         "machine_busy": "Machine trop occupée",
         "machine_starting": "Machine en cours de démarrage",
-        "tool_loop": "Coworker bloqué dans une boucle"
+        "tool_loop": "Coworker bloqué dans une boucle",
+        "connection_lost": "Connexion perdue"
     },
     "messages": {
         "budget": "Crédits {brand} épuisés pour cette période. Ajoutez des crédits ou attendez la remise à zéro mensuelle.",
@@ -57,7 +58,8 @@
         "machine_disk": "Le disque de votre machine est plein : plus rien ne peut être enregistré. Supprimez les fichiers dont les coworkers n’ont plus besoin, ou ajoutez du stockage.",
         "machine_busy": "Votre machine était trop occupée pour répondre à temps : trop de choses y tournent à la fois. Réessayez dans un instant, ou passez à une machine plus grande.",
         "machine_starting": "Votre machine redémarre et n’est pas encore prête. Réessayez dans un instant.",
-        "tool_loop": "Le coworker répétait le même appel et recevait la même réponse, l’exécution a donc été arrêtée. Passez à un modèle plus puissant, ou reformulez votre demande."
+        "tool_loop": "Le coworker répétait le même appel et recevait la même réponse, l’exécution a donc été arrêtée. Passez à un modèle plus puissant, ou reformulez votre demande.",
+        "connection_lost": "Vérifiez votre connexion, puis réessayez."
     },
     "limits": {
         "titles": {

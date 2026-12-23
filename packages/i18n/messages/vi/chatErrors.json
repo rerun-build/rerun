@@ -41,7 +41,8 @@
         "machine_disk": "Ổ đĩa của máy đã đầy",
         "machine_busy": "Máy quá bận",
         "machine_starting": "Máy đang khởi động",
-        "tool_loop": "Coworker bị kẹt trong vòng lặp"
+        "tool_loop": "Coworker bị kẹt trong vòng lặp",
+        "connection_lost": "Mất kết nối"
     },
     "messages": {
         "budget": "Đã dùng hết credit {brand} trong kỳ này. Hãy thêm credit hoặc đợi đến lần đặt lại hằng tháng.",
@@ -57,7 +58,8 @@
         "machine_disk": "Ổ đĩa của máy bạn đã đầy, nên không thể lưu thêm gì. Hãy xóa các file mà coworker không còn cần, hoặc thêm dung lượng lưu trữ.",
         "machine_busy": "Máy của bạn quá bận nên không kịp trả lời: có quá nhiều tác vụ chạy cùng lúc. Hãy thử lại sau giây lát, hoặc chuyển sang máy lớn hơn.",
         "machine_starting": "Máy của bạn đang khởi động lại và chưa sẵn sàng. Hãy thử lại sau giây lát.",
-        "tool_loop": "Coworker liên tục thực hiện cùng một lệnh gọi và nhận cùng một câu trả lời, nên lượt chạy đã bị dừng. Hãy chuyển sang một model mạnh hơn, hoặc diễn đạt lại yêu cầu của bạn."
+        "tool_loop": "Coworker liên tục thực hiện cùng một lệnh gọi và nhận cùng một câu trả lời, nên lượt chạy đã bị dừng. Hãy chuyển sang một model mạnh hơn, hoặc diễn đạt lại yêu cầu của bạn.",
+        "connection_lost": "Hãy kiểm tra kết nối của bạn, rồi thử lại."
     },
     "limits": {
         "titles": {

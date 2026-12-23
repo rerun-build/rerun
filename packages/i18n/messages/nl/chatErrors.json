@@ -41,7 +41,8 @@
         "machine_disk": "Schijf van de machine vol",
         "machine_busy": "Machine te druk",
         "machine_starting": "Machine start op",
-        "tool_loop": "Coworker zit vast in een lus"
+        "tool_loop": "Coworker zit vast in een lus",
+        "connection_lost": "Verbinding verbroken"
     },
     "messages": {
         "budget": "Je {brand}-tegoed is op voor deze periode. Voeg credits toe of wacht op de maandelijkse reset.",
@@ -57,7 +58,8 @@
         "machine_disk": "De schijf van je machine is vol, dus er kan niets meer worden opgeslagen. Verwijder bestanden die de coworkers niet meer nodig hebben, of voeg opslag toe.",
         "machine_busy": "Je machine had het te druk om op tijd te antwoorden: er draait te veel tegelijk op. Probeer het zo opnieuw, of stap over op een grotere machine.",
         "machine_starting": "Je machine start opnieuw op en is nog niet klaar. Probeer het zo opnieuw.",
-        "tool_loop": "De coworker deed steeds dezelfde aanroep en kreeg steeds hetzelfde antwoord, dus de run is gestopt. Stap over op een sterker model of formuleer je verzoek anders."
+        "tool_loop": "De coworker deed steeds dezelfde aanroep en kreeg steeds hetzelfde antwoord, dus de run is gestopt. Stap over op een sterker model of formuleer je verzoek anders.",
+        "connection_lost": "Controleer je verbinding en probeer het opnieuw."
     },
     "limits": {
         "titles": {

@@ -41,7 +41,8 @@
         "machine_disk": "Disco della macchina pieno",
         "machine_busy": "Macchina troppo occupata",
         "machine_starting": "Macchina in avvio",
-        "tool_loop": "Coworker bloccato in un ciclo"
+        "tool_loop": "Coworker bloccato in un ciclo",
+        "connection_lost": "Connessione persa"
     },
     "messages": {
         "budget": "Crediti {brand} esauriti per questo periodo. Aggiungi crediti o aspetta il reset mensile.",
@@ -57,7 +58,8 @@
         "machine_disk": "Il disco della tua macchina è pieno, quindi non si può salvare altro. Elimina i file che i coworker non usano più, o aggiungi spazio.",
         "machine_busy": "La tua macchina era troppo occupata per rispondere in tempo: gira troppa roba insieme. Riprova tra poco, o passa a una macchina più grande.",
         "machine_starting": "La tua macchina si sta riavviando e non è ancora pronta. Riprova tra poco.",
-        "tool_loop": "Il coworker continuava a fare la stessa chiamata ricevendo la stessa risposta, quindi l'esecuzione è stata fermata. Passa a un modello più potente o riformula la richiesta."
+        "tool_loop": "Il coworker continuava a fare la stessa chiamata ricevendo la stessa risposta, quindi l'esecuzione è stata fermata. Passa a un modello più potente o riformula la richiesta.",
+        "connection_lost": "Controlla la connessione, poi riprova."
     },
     "limits": {
         "titles": {
