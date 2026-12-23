@@ -56,8 +56,8 @@ const linkSafetyOff = { enabled: false }
 
 // Streamdown only installs the animation plugin while `isAnimating` is on, so the word spans
 // exist for the answer being written and nowhere else: a read-only transcript stays plain DOM.
-function Response({ className, isAnimating, animated, ...props }: MessageResponseProps) {
-    const { plugins, key } = useStreamdownPlugins(props.children, draftRenderer)
+function Response({ className, isAnimating, animated, children, ...props }: MessageResponseProps) {
+    const { plugins, key, markdown } = useStreamdownPlugins(children, draftRenderer)
     return (
         <div dir="auto" className="contents">
             <Streamdown
@@ -68,7 +68,9 @@ function Response({ className, isAnimating, animated, ...props }: MessageRespons
                 isAnimating={isAnimating}
                 animated={animated ?? (isAnimating ? MESSAGE_STREAM_ANIMATION : undefined)}
                 {...props}
-            />
+            >
+                {markdown}
+            </Streamdown>
         </div>
     )
 }
