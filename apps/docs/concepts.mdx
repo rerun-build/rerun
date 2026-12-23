@@ -207,6 +207,15 @@ Press <kbd>Enter</kbd> (<kbd>⌘</kbd> <kbd>Enter</kbd> with [Enter key](/teams#
 
 The question runs on the model picked for the conversation and is paid like a message on that model, with the conversation it reads: from your Rerun credits when it runs on Rerun. A question holds up to 4,000 characters, and the coworker reads the most recent part of a long conversation. On a self-hosted install, it needs an engine updated since it shipped.
 
+### Formulas and diagrams
+
+An answer can hold math and diagrams, in a coworker's conversations and in the Chief of Staff's:
+
+- A formula between dollars, `$E=mc^2$` within a sentence or `$$\int_0^1 x^2\,dx$$`, shows drawn by [KaTeX](https://katex.org). A price stays a price: there is no space just inside the dollars of a formula and no digit right after its last one, so `$5 and $10` is never read as one, and `\$` always writes a dollar.
+- A ```` ```mermaid ```` block shows as a diagram, as in the [Brain](/brain#diagrams).
+
+In the [iPhone and Android app](/iphone-app), a `$$` formula and a diagram are drawn by your workspace's server, with a button to switch to their source; a formula within a sentence is written with the symbols the phone has (α, x², √, ∑). Offline, or when a formula or a diagram has a mistake, the block shows its source.
+
 ## Close, archive and delete a conversation
 
 Closing a conversation tab deletes nothing: it only hides the conversation from your tabs. The conversation, its messages and its history stay in the coworker's **Conversations**, as for the [Chief of Staff](/chief-of-staff): to reopen a closed one, click it there or find it with the search, and it opens again as a tab. Closing a tab:

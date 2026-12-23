@@ -217,6 +217,7 @@
         "draft": "Draft",
         "image": "Image",
         "diagram": "Diagram",
+        "formula": "Formula",
         "source": "Source"
     },
     "messages": {

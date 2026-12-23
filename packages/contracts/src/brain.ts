@@ -308,11 +308,3 @@ export type BrainFilesMetaWrite = z.infer<typeof brainFilesMetaWriteSchema>
 // Which Box each coworker sits in, by engine agent id, as the hub knows it. Sent whole each time:
 // a coworker left out is in no Box.
 export const brainAgentBoxesSchema = z.object({ boxes: z.record(z.string().min(1), z.string().min(1).max(64).nullable()) })
-
-// A diagram of a page drawn by the hub in a web view of the mobile app, which runs no Mermaid of its own.
-// The app hands over `window.rerunDiagram`; the page answers with the height it drew, or that it could not.
-export const brainDiagramEmbedSchema = z.object({ source: z.string(), theme: z.enum(['light', 'dark']) })
-export type BrainDiagramEmbed = z.infer<typeof brainDiagramEmbedSchema>
-
-export const brainDiagramEmbedMessageSchema = z.discriminatedUnion('kind', [z.object({ kind: z.literal('drawn'), height: z.number().positive() }), z.object({ kind: z.literal('failed') })])
-export type BrainDiagramEmbedMessage = z.infer<typeof brainDiagramEmbedMessageSchema>

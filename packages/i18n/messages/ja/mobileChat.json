@@ -217,6 +217,7 @@
         "draft": "下書き",
         "image": "画像",
         "diagram": "図",
+        "formula": "数式",
         "source": "ソース"
     },
     "messages": {

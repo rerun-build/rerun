@@ -217,6 +217,7 @@
         "draft": "Concept",
         "image": "Afbeelding",
         "diagram": "Diagram",
+        "formula": "Formule",
         "source": "Bron"
     },
     "messages": {

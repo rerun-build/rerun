@@ -1,5 +1,5 @@
 import { agentImageRef, agentWorkspacePathFromHref } from '@rerun/contracts'
-import { Lexer, type Token, type Tokens } from 'marked'
+import type { Token, Tokens } from 'marked'
 import { createContext, use, useMemo, type ReactNode } from 'react'
 import { Text, View, type TextStyle } from 'react-native'
 import Animated, { FadeInDown } from 'react-native-reanimated'
@@ -18,6 +18,8 @@ import { useLinkOrigin } from './link-origin'
 import { CodeBlock, DraftBlock, inlineCodeBackground } from './markdown/CodeBlock'
 import { DiagramBlock } from './markdown/DiagramBlock'
 import { MarkdownImage } from './markdown/MarkdownImage'
+import { MathBlock } from './markdown/MathBlock'
+import { markdownWithMath, texToUnicode, type MathToken } from './markdown/math'
 import { MarkdownTable } from './markdown/MarkdownTable'
 import { shortenUrl } from './markdown/short-link'
 import { useOpenWorkspaceFile } from './markdown/useOpenWorkspaceFile'
@@ -113,6 +115,8 @@ function Inline({ token }: { token: Token }) {
             return <Text>{(token as Tokens.Image).text}</Text>
         case 'escape':
             return <Text>{token.text}</Text>
+        case 'inlineMath':
+            return <Text style={{ fontFamily: fonts.italic }}>{texToUnicode((token as MathToken).text)}</Text>
         case 'html':
             return <Text>{token.text.replace(/<[^>]+>/g, '')}</Text>
         case 'text': {
@@ -155,6 +159,7 @@ function wordsOf(tokens: Token[] | undefined, style: TextStyle, words: Word[] = 
         else if (token.type === 'link') wordsOf(token.tokens, { ...style, textDecorationLine: 'underline' }, words)
         else if (token.type === 'codespan') words.push({ text: token.text, style: { ...style, fontFamily: fonts.mono, fontSize: 14 } })
         else if (token.type === 'br') words.push({ text: '\n', style })
+        else if (token.type === 'inlineMath') words.push({ text: texToUnicode((token as MathToken).text), style: { ...style, fontFamily: fonts.italic } })
         else if (token.type === 'text' && (token as Tokens.Text).tokens) wordsOf((token as Tokens.Text).tokens, style, words)
         else if ('text' in token && typeof token.text === 'string') {
             for (const piece of decodeEntities(token.text).split(/(\n)/)) {
@@ -257,7 +262,6 @@ function Block({ token, first, streaming }: { token: Token; first: boolean; stre
         }
         case 'paragraph': {
             const paragraph = token as Tokens.Paragraph
-            if (/^\s*\$\$/.test(paragraph.raw)) return <CodeBlock code={paragraph.raw.trim().replace(/^\$\$|\$\$$/g, '').trim()} language="math" />
             if (paragraph.tokens.some(child => child.type === 'image')) return <ParagraphWithImages tokens={paragraph.tokens} streaming={streaming} />
             return streaming ? <StreamingParagraph tokens={paragraph.tokens} /> : <Paragraph tokens={paragraph.tokens} />
         }
@@ -274,6 +278,11 @@ function Block({ token, first, streaming }: { token: Token; first: boolean; stre
             // A diagram still being streamed stays code: drawing each half line would only flicker.
             if (language === 'mermaid' && !streaming) return <DiagramBlock code={code.text} />
             return <CodeBlock code={code.text} language={language} />
+        }
+        case 'blockMath': {
+            const { text } = token as MathToken
+            // A formula still being streamed stays code, like a diagram.
+            return streaming ? <CodeBlock code={text} language="math" /> : <MathBlock tex={text} />
         }
         case 'list':
             return <ListBlock token={token as Tokens.List} streaming={streaming} />
@@ -312,13 +321,13 @@ type MarkdownProps = {
 
 /**
  * The markdown of the web's chat (Streamdown with GFM), drawn natively: headings, lists and task
- * lists, quotes, tables, code with highlighting, drafts, links, images, and `$$` math shown as its
- * source. A half-written answer is closed first, the way Streamdown's `remend` does, so an open `**`
- * or fence never shows raw.
+ * lists, quotes, tables, code with highlighting, drafts, links, images, Mermaid diagrams and `$$`
+ * formulas drawn by the hub, and `$…$` formulas written in Unicode. A half-written answer is closed
+ * first, the way Streamdown's `remend` does, so an open `**` or fence never shows raw.
  */
 export function Markdown({ text, streaming = false, surface = 'page', owner = null, shortLinks = false, onPageLink }: MarkdownProps) {
     noteRender('Markdown')
-    const tokens = useMemo(() => Lexer.lex(remend(text), { gfm: true }), [text])
+    const tokens = useMemo(() => markdownWithMath.lexer(remend(text)), [text])
     const scope = useMemo(() => ({ surface, owner, shortLinks, muted: false, onPageLink }), [surface, owner, shortLinks, onPageLink])
     return (
         <Scope value={scope}>

@@ -217,6 +217,7 @@
         "draft": "Черновик",
         "image": "Изображение",
         "diagram": "Схема",
+        "formula": "Формула",
         "source": "Код"
     },
     "messages": {

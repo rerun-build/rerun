@@ -80,3 +80,50 @@ describe('a mermaid block', () => {
         expect(screen.queryByTestId('web-view')).toBeNull()
     })
 })
+
+const answer = ['The area is', '', '$$\\int_0^1 x^2\\,dx$$', '', 'and that is it.'].join('\n')
+
+describe('a $$ formula', () => {
+    beforeEach(() => {
+        lastWebView = null
+    })
+
+    it('is drawn by the hub page, handed the source and the theme', async () => {
+        await render(<Markdown text={answer} />)
+        expect(screen.getByTestId('web-view').props.children).toMatch(/\/math-embed$/)
+        expect(lastWebView?.injectedJavaScriptBeforeContentLoaded).toContain(`window.rerunMath = {"source":${JSON.stringify('\\int_0^1 x^2\\,dx')}`)
+        expect(lastWebView?.injectedJavaScriptBeforeContentLoaded).toMatch(/"theme":"(light|dark)"/)
+        expect(screen.getByText('Formula')).toBeTruthy()
+        expect(screen.getByText('and that is it.')).toBeTruthy()
+    })
+
+    it('shows its source when KaTeX cannot read it, or when asked', async () => {
+        await render(<Markdown text={answer} />)
+        await act(() => fireEvent.press(screen.getByLabelText('Source')))
+        expect(screen.queryByTestId('web-view')).toBeNull()
+        await act(() => fireEvent.press(screen.getByLabelText('Formula')))
+        await act(() => lastWebView!.onMessage({ nativeEvent: { data: JSON.stringify({ kind: 'failed' }) } }))
+        expect(screen.queryByTestId('web-view')).toBeNull()
+        expect(screen.getByText('math')).toBeTruthy()
+    })
+
+    it('stays its source while it is still being streamed', async () => {
+        await render(<Markdown text={['The area is', '', '$$\\int_0^1 x^2\\,dx$$'].join('\n')} streaming />)
+        expect(screen.queryByTestId('web-view')).toBeNull()
+        expect(screen.getByText('math')).toBeTruthy()
+    })
+})
+
+describe('a $…$ formula', () => {
+    it('reads inline, in Unicode, and leaves prices alone', async () => {
+        await render(<Markdown text={'The energy is $E=mc^2$ and it costs $5 or $10, from \\$3.'} />)
+        expect(screen.getByText('E=mc²')).toBeTruthy()
+        expect(screen.getByText(/costs \$5 or \$10, from/)).toBeTruthy()
+        expect(screen.queryByTestId('web-view')).toBeNull()
+    })
+
+    it('keeps a dollar inside code as it is', async () => {
+        await render(<Markdown text={'Run `echo $x$` first.'} />)
+        expect(screen.getByText(' echo $x$ ')).toBeTruthy()
+    })
+})
