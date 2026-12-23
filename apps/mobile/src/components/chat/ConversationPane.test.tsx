@@ -289,11 +289,12 @@ describeOnIos('what a conversation shows', () => {
     })
 
     describe('the pull for a new conversation', () => {
-        const hint = () => screen.queryByText('Swipe up for a new conversation')
+        const hint = () => screen.queryByTestId('new-thread-pull')
 
-        it('says it under the last message', async () => {
+        it('waits under the last message, without a word until the thread is pulled', async () => {
             await openPane()
             expect(hint()).toBeTruthy()
+            expect(screen.queryByText('Swipe up for a new conversation')).toBeNull()
         })
 
         it('says nothing on a new empty conversation', async () => {

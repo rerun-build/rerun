@@ -54,6 +54,13 @@ describeOnIos('usePullForNewThread', () => {
         expect(mockRouter.replace).not.toHaveBeenCalled()
     })
 
+    it('leaves the cue empty while the thread bounces back after a let go', async () => {
+        const { result } = await pull()
+        await drag(result.current.scroll, { from: 0, to: PULL_TO_OPEN - 20 })
+        await act(async () => result.current.scroll.onScroll(40))
+        expect(result.current.progress.get()).toBe(0)
+    })
+
     it('ignores a fling that lands on the end without a finger', async () => {
         const { result } = await pull()
         await act(async () => {

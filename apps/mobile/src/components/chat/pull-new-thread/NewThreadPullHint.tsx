@@ -1,5 +1,6 @@
+import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
-import Animated, { clamp, useAnimatedProps, useAnimatedStyle, useDerivedValue, withTiming, type SharedValue } from 'react-native-reanimated'
+import Animated, { clamp, interpolate, runOnJS, useAnimatedProps, useAnimatedReaction, useAnimatedStyle, useDerivedValue, withTiming, type SharedValue } from 'react-native-reanimated'
 import Svg, { Circle } from 'react-native-svg'
 import { useTranslations } from 'use-intl'
 
@@ -15,13 +16,32 @@ const STROKE = 1.5
 const RADIUS = (SIZE - STROKE) / 2
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 const LINE = 16
+// The share of the pull over which the cue fades in.
+const FADE_IN = 0.3
 
 /**
- * Under the last message of the thread, as Instagram's line for disappearing messages: it says what
- * pulling the thread up does. Its dashed ring closes as the thread is pulled, and the line turns into
- * "Release…" once the pull is full.
+ * Under the last message of the thread, shown only while the thread is pulled, as Messenger does: at
+ * rest it takes no room and is not drawn at all. The thread that rises uncovers it, its dashed ring
+ * closes with the finger, and the line turns into "Release…" once the pull is full.
  */
 export function NewThreadPullHint({ progress }: { progress: SharedValue<number> }) {
+    const [pulling, setPulling] = useState(false)
+    useAnimatedReaction(
+        () => progress.value > 0,
+        (now, before) => {
+            if (now !== before) runOnJS(setPulling)(now)
+        },
+    )
+    const fade = useAnimatedStyle(() => ({ opacity: interpolate(progress.value, [0, FADE_IN], [0, 1], 'clamp') }))
+    // Out of the thread's flow: neither the gap between its blocks nor the height of its content counts it.
+    return (
+        <Animated.View testID="new-thread-pull" pointerEvents="none" style={[{ position: 'absolute', top: '100%', left: 0, right: 0, paddingTop: spacing.xl }, fade]}>
+            {pulling && <PullCue progress={progress} />}
+        </Animated.View>
+    )
+}
+
+function PullCue({ progress }: { progress: SharedValue<number> }) {
     const theme = useTheme()
     const t = useTranslations('mobileChat.newThreadPull')
     const full = useDerivedValue<number>(() => withTiming(progress.value >= 1 ? 1 : 0, { duration: MOTION.fast }))

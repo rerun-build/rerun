@@ -56,12 +56,13 @@ export function usePullForNewThread({ enabled, agentId, overGeneral }: PullOptio
     const lift = useSharedValue(0)
     const atEnd = useSharedValue(true)
     const allowed = useSharedValue(enabled)
-    const armed = useSharedValue(false)
     const full = useSharedValue(false)
     const touchStart = useSharedValue({ x: 0, y: 0 })
-    // How far iOS was pulled, kept on the JS thread: a shared value written there still reads its former
-    // value until the UI thread has taken the write, and the release would miss a pull just made full.
+    // How far iOS was pulled, and whether a finger is pulling, kept on the JS thread: a shared value written
+    // there still reads its former value until the UI thread has taken the write. The release would miss a
+    // pull just made full, and the bounce after it would fill the cue again and leave it shown.
     const pulled = useRef(0)
+    const armed = useRef(false)
 
     useEffect(() => {
         allowed.set(enabled)
@@ -92,7 +93,7 @@ export function usePullForNewThread({ enabled, agentId, overGeneral }: PullOptio
     const scroll = {
         onScroll: (overscroll: number) => {
             atEnd.value = overscroll >= -END_REACH
-            if (!armed.value) return
+            if (!armed.current) return
             const value = Math.max(0, overscroll) / PULL_TO_OPEN
             pulled.current = value
             progress.set(withTiming(value, BETWEEN_EVENTS))
@@ -100,11 +101,11 @@ export function usePullForNewThread({ enabled, agentId, overGeneral }: PullOptio
         },
         onDragStart: (overscroll: number) => {
             pulled.current = 0
-            armed.value = IOS && allowed.value && overscroll >= -END_REACH
+            armed.current = IOS && allowed.value && overscroll >= -END_REACH
         },
         onDragEnd: () => {
-            if (!armed.value) return
-            armed.value = false
+            if (!armed.current) return
+            armed.current = false
             letGo(pulled.current >= 1)
             pulled.current = 0
         },
