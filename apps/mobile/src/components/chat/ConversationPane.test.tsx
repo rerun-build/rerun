@@ -25,6 +25,7 @@ const mockChat = {
     stop: jest.fn(async () => true),
     retry: jest.fn(),
     regenerate: jest.fn(async () => {}),
+    retryError: jest.fn(async () => {}),
     clearError: jest.fn(),
     loadOlder: jest.fn(async () => {}),
     activeRunId: jest.fn((): string | null => null),
@@ -41,8 +42,8 @@ jest.mock('@/chat/useCoworkerChat', () => {
             const [state, setState] = useState(() => mockChat.state)
             mockChat.set = setState
             mockChat.options = options
-            const { send, stop, retry, regenerate, clearError, loadOlder, activeRunId } = mockChat
-            return { ...state, send, stop, retry, regenerate, clearError, loadOlder, activeRunId, olderLeft: false, loadingOlder: false, runStartedAt: 0, setMessages: () => {} }
+            const { send, stop, retry, regenerate, retryError, clearError, loadOlder, activeRunId } = mockChat
+            return { ...state, send, stop, retry, regenerate, retryError, clearError, loadOlder, activeRunId, olderLeft: false, loadingOlder: false, runStartedAt: 0, setMessages: () => {} }
         },
     }
 })
@@ -319,7 +320,7 @@ describeOnIos('what a conversation shows', () => {
         await openPane({ status: 'error' })
         expect(screen.getByText('The provider is overloaded')).toBeTruthy()
         await fireEvent.press(screen.getByTestId('error-card'))
-        expect(mockChat.regenerate).toHaveBeenCalledTimes(1)
+        expect(mockChat.retryError).toHaveBeenCalledTimes(1)
     })
 
     describe('a conversation that stopped on an error before it was opened', () => {

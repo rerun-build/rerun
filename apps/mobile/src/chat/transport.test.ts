@@ -53,6 +53,7 @@ describe('createChatTransport on a reconnect', () => {
             onSessionRef: { current: () => {} },
             resumeOntoRef: { current: null },
             reconnectFailedRef: { current: false },
+            streamDroppedRef: { current: false },
         }
     }
 

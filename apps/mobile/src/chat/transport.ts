@@ -1,4 +1,4 @@
-import { hubPath, mobileApi } from '@rerun/contracts'
+import { hubPath, mobileApi, STREAM_DROPPED } from '@rerun/contracts'
 import { DefaultChatTransport, isTextUIPart, type HttpChatTransportInitOptions, type UIMessage, type UIMessageChunk } from 'ai'
 import { fetch as expoFetch } from 'expo/fetch'
 import type { RefObject } from 'react'
@@ -22,6 +22,9 @@ export type ChatLink = {
     resumeOntoRef: RefObject<string | null>
     // Set when the last reconnect could not reach the hub at all, for the hook to fall back on the transcript.
     reconnectFailedRef: RefObject<boolean>
+    // Set when the network cut a stream the phone was reading, as against an error the engine wrote in it:
+    // the run goes on, so the hook follows it again (RER-1648).
+    streamDroppedRef: RefObject<boolean>
 }
 
 // The engine keeps the conversation, so a send carries only the text of the new message, as on the web.
@@ -51,7 +54,7 @@ export function withStartMessageId(stream: ReadableStream<UIMessageChunk>, messa
 
 class ChatTransport extends DefaultChatTransport<UIMessage> {
     constructor(
-        private readonly link: Pick<ChatLink, 'resumeOntoRef' | 'reconnectFailedRef'>,
+        private readonly link: Pick<ChatLink, 'resumeOntoRef' | 'reconnectFailedRef' | 'streamDroppedRef'>,
         options: HttpChatTransportInitOptions<UIMessage>
     ) {
         super(options)
@@ -61,6 +64,7 @@ class ChatTransport extends DefaultChatTransport<UIMessage> {
         const messageId = this.link.resumeOntoRef.current
         this.link.resumeOntoRef.current = null
         this.link.reconnectFailedRef.current = false
+        this.link.streamDroppedRef.current = false
         let stream: Awaited<ReturnType<DefaultChatTransport<UIMessage>['reconnectToStream']>>
         try {
             stream = await super.reconnectToStream(options)
@@ -70,6 +74,65 @@ class ChatTransport extends DefaultChatTransport<UIMessage> {
         }
         return stream && messageId ? withStartMessageId(stream, messageId) : stream
     }
+
+    protected override processResponseStream(stream: ReadableStream<Uint8Array>) {
+        return super.processResponseStream(markingDrop(stream, this.link.streamDroppedRef))
+    }
+}
+
+// The engine ends every stream it writes with this event, the hub passes it on as it is.
+const STREAM_END = new TextEncoder().encode('data: [DONE]')
+
+function holds(bytes: Uint8Array, needle: Uint8Array): boolean {
+    outer: for (let start = 0; start <= bytes.length - needle.length; start++) {
+        for (let i = 0; i < needle.length; i++) if (bytes[start + i] !== needle[i]) continue outer
+        return true
+    }
+    return false
+}
+
+// A read that fails is the socket giving way, and so is a stream that ends before the engine's last
+// event: some networks close the socket cleanly as they go. A stop of the person's own aborts the read
+// and is no drop.
+function markingDrop(stream: ReadableStream<Uint8Array>, droppedRef: RefObject<boolean>): ReadableStream<Uint8Array> {
+    const reader = stream.getReader()
+    let ended = false
+    // Set when the chat lets go of the stream itself (a stop, the way out to the background): whatever
+    // the read then gives is no drop.
+    let cancelled = false
+    // The end of what came so far, for the closing event to be found across two chunks.
+    let tail = new Uint8Array(0)
+    return new ReadableStream<Uint8Array>({
+        async pull(controller) {
+            try {
+                const next = await reader.read()
+                if (cancelled) return
+                if (!next.done) {
+                    if (!ended) {
+                        const seen = new Uint8Array(tail.length + next.value.length)
+                        seen.set(tail)
+                        seen.set(next.value, tail.length)
+                        ended = holds(seen, STREAM_END)
+                        tail = seen.slice(-(STREAM_END.length - 1))
+                    }
+                    controller.enqueue(next.value)
+                    return
+                }
+                if (ended) return controller.close()
+                droppedRef.current = true
+                controller.error(new Error(STREAM_DROPPED))
+            } catch (error) {
+                if (cancelled) return
+                // On Hermes the abort of expo/fetch may come as a bare object, not an Error.
+                if ((error as { name?: unknown } | null)?.name !== 'AbortError') droppedRef.current = true
+                controller.error(error)
+            }
+        },
+        cancel: reason => {
+            cancelled = true
+            return reader.cancel(reason)
+        },
+    })
 }
 
 // The hub streams the engine's UI message stream as it comes; expo/fetch is the fetch that hands a
