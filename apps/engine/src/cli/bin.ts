@@ -8,7 +8,7 @@ import { skillCommand } from './commands/skill.js'
 import { scheduleCommand } from './commands/schedule.js'
 import { mcpCommand } from './commands/mcp.js'
 import { doctorCommand } from './commands/doctor.js'
-import { installBrowserCommand, installDesktop, installLayoutCommand, installPip, rollbackCommand, updateCliTools, updateCommand } from './commands/update.js'
+import { installBrowserCommand, installDesktop, installCoworkerTools, installLayoutCommand, rollbackCommand, updateCliTools, updateCommand } from './commands/update.js'
 import { serviceCommand } from './commands/service.js'
 import { restoreFinalizeCommand } from './commands/restore-finalize.js'
 import { releaseCommand } from './commands/release-root.js'
@@ -39,7 +39,7 @@ Usage:
   rerun release <action>          What an update does as root to the releases (place, switch, prune…)
   rerun install-browser           Install Chromium for the browser tool
   rerun install-desktop           Install the window manager and VNC server behind the Computer
-  rerun install-pip               Install pip, so the coworkers can add the Python libraries they need
+  rerun install-tools             Install what the coworkers' commands reach for: pip, python, file, rg, sqlite3
   rerun update-cli-tools          Install the Codex CLI this release pins
   rerun start | stop | restart    Control the systemd service
   rerun status                    Show the service status
@@ -79,8 +79,10 @@ async function main() {
             return installBrowserCommand()
         case 'install-desktop':
             return installDesktop()
+        case 'install-tools':
+        // The name an updater from before RER-1651 calls on the release it brings in.
         case 'install-pip':
-            return installPip()
+            return installCoworkerTools()
         case 'update-cli-tools':
             return updateCliTools()
         case 'start':

@@ -109,33 +109,43 @@ export function installDesktopInBackground(): boolean {
     return true
 }
 
-// Debian ships python3 without pip, so a coworker's script could not add the library it needed
-// (RER-178). Kept in step with the list in the installer of the boxes (cloud/infra/engine/install.sh).
-const PIP_PACKAGES = ['python3-pip']
+// What the coworkers' commands reach for and a Debian box lacks: pip, as Debian ships python3 without it
+// (RER-178), then `python`, `file`, `rg` and `sqlite3`, which failed one shell run in eight (RER-1651).
+// Kept in step with the list in the installer of the boxes (cloud/infra/engine/install.sh).
+const COWORKER_PACKAGES = ['python3-pip', 'python-is-python3', 'file', 'ripgrep', 'sqlite3']
+const PYTHON_PACKAGES = ['python3-pip', 'python-is-python3']
+const COMMAND_OF_PACKAGE: Record<string, string> = { 'python3-pip': 'pip3', 'python-is-python3': 'python', file: 'file', ripgrep: 'rg', sqlite3: 'sqlite3' }
 
-const pipInstallable = (): boolean => process.platform === 'linux' && hasCommand('apt-get') && hasCommand('python3')
+const coworkerToolsInstallable = (): boolean => process.platform === 'linux' && hasCommand('apt-get')
+// A machine without python3 still gets the other tools: pip and `python` only make sense beside it.
+function wantedCoworkerPackages(): string[] {
+    const python = hasCommand('python3')
+    return COWORKER_PACKAGES.filter(name => python || !PYTHON_PACKAGES.includes(name))
+}
+const installed = (packages: string[]): boolean => packages.every(name => hasCommand(COMMAND_OF_PACKAGE[name]!))
 
-export function installPip(): void {
-    if (!pipInstallable()) return
-    if (hasCommand('pip3')) {
-        process.stdout.write('pip already installed\n')
+export function installCoworkerTools(): void {
+    if (!coworkerToolsInstallable()) return
+    const packages = wantedCoworkerPackages()
+    if (installed(packages)) {
+        process.stdout.write('coworker tools already installed\n')
         return
     }
     if (!isRoot() && !canSudo()) {
-        process.stdout.write('no passwordless sudo available: skipping pip\n')
+        process.stdout.write('no passwordless sudo available: skipping the coworker tools\n')
         return
     }
     try {
         asRoot(['apt-get', 'update', '-qq'])
-        asRoot(['env', 'DEBIAN_FRONTEND=noninteractive', 'apt-get', 'install', '-y', '-qq', '--no-install-recommends', ...PIP_PACKAGES])
+        asRoot(['env', 'DEBIAN_FRONTEND=noninteractive', 'apt-get', 'install', '-y', '-qq', '--no-install-recommends', ...packages])
     } catch (err) {
-        continuing('pip install', err)
+        continuing('coworker tools install', err)
     }
 }
 
-export function installPipInBackground(): boolean {
-    if (!pipInstallable() || hasCommand('pip3')) return false
-    spawn(process.execPath, [CLI_ENTRY, 'install-pip'], { stdio: 'ignore', detached: true }).unref()
+export function installCoworkerToolsInBackground(): boolean {
+    if (!coworkerToolsInstallable() || installed(wantedCoworkerPackages())) return false
+    spawn(process.execPath, [CLI_ENTRY, 'install-tools'], { stdio: 'ignore', detached: true }).unref()
     return true
 }
 
@@ -341,9 +351,9 @@ async function updateFromGit(layout: Layout, noRestart: boolean, force: boolean)
         }
     }
     try {
-        run(process.execPath, [CLI_ENTRY, 'install-pip'], { cwd: root })
+        run(process.execPath, [CLI_ENTRY, 'install-tools'], { cwd: root })
     } catch (err) {
-        continuing('pip install', err)
+        continuing('coworker tools install', err)
     }
 
     await prepareDataDir()
@@ -439,9 +449,9 @@ async function updateFromArtifact(layout: Layout, artifact: Artifact, noRestart:
             }
         }
         try {
-            run(process.execPath, [bin, 'install-pip'])
+            run(process.execPath, [bin, 'install-tools'])
         } catch (err) {
-            continuing('pip install', err)
+            continuing('coworker tools install', err)
         }
 
         runCliAsRoot(['release', 'switch', '--commit', artifact.commit])

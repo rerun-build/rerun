@@ -198,7 +198,7 @@ rerun release <action>          What an update does as root to the releases: pla
                                 rollback, drop-previous, sweep-legacy
 rerun install-browser           Install Chromium for the browser tool
 rerun install-desktop           Install the window manager and VNC server behind the screen
-rerun install-pip               Install pip, so the coworkers can add the Python libraries they need
+rerun install-tools             Install what the coworkers' commands reach for: pip, python, file, rg, sqlite3
 rerun update-cli-tools          Install the Codex CLI this release pins
 rerun start | stop | restart    Control the systemd service
 rerun status                    Show the service status
