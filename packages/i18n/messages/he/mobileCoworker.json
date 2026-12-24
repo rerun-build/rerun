@@ -55,7 +55,12 @@
             "removeConfirm": "להסיר את {name}?",
             "removeConfirmBody": "ה־coworker יאבד את הכלים שלו וההתחברות תימחק. אפשר יהיה לרשום את השרת שוב מאוחר יותר.",
             "removeFailed": "לא ניתן היה להסיר את {name}"
-        }
+        },
+        "remove": "להסיר",
+        "removeTitle": "להסיר את {name}?",
+        "removeRevoked": "החיבור שלו בוטל.",
+        "removeLent": "הוא נשאר ב-Vault.",
+        "removeFailed": "לא ניתן להסיר את {name}"
     },
     "files": {
         "title": "קבצים",

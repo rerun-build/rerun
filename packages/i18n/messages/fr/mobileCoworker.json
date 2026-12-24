@@ -55,7 +55,12 @@
             "removeConfirm": "Retirer {name} ?",
             "removeConfirmBody": "Le coworker perd ses outils et la connexion est supprimée. Il pourra enregistrer le serveur à nouveau plus tard.",
             "removeFailed": "Impossible de retirer {name}"
-        }
+        },
+        "remove": "Retirer",
+        "removeTitle": "Retirer {name} ?",
+        "removeRevoked": "Sa connexion est révoquée.",
+        "removeLent": "Elle reste dans le Vault.",
+        "removeFailed": "Impossible de retirer {name}"
     },
     "files": {
         "title": "Fichiers",

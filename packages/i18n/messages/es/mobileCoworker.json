@@ -55,7 +55,12 @@
             "removeConfirm": "¿Quitar {name}?",
             "removeConfirmBody": "El coworker pierde sus herramientas y se borra el inicio de sesión. Puede volver a registrar el servidor más tarde.",
             "removeFailed": "No se pudo quitar {name}"
-        }
+        },
+        "remove": "Quitar",
+        "removeTitle": "¿Quitar {name}?",
+        "removeRevoked": "Su conexión se revoca.",
+        "removeLent": "Permanece en el Vault.",
+        "removeFailed": "No se pudo quitar {name}"
     },
     "files": {
         "title": "Archivos",

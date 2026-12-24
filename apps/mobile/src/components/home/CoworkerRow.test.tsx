@@ -6,10 +6,10 @@ import { CoworkerRow } from '@/components/home/CoworkerRow'
 jest.mock('react-native-gesture-handler/ReanimatedSwipeable', () => {
     const { forwardRef } = jest.requireActual('react')
     const { View } = jest.requireActual('react-native')
-    return forwardRef(({ children, renderRightActions }: { children: React.ReactNode; renderRightActions: () => React.ReactNode }, _ref: unknown) => (
+    return forwardRef(({ children, renderRightActions }: { children: React.ReactNode; renderRightActions: (progress: { value: number }) => React.ReactNode }, _ref: unknown) => (
         <View>
             {children}
-            {renderRightActions()}
+            {renderRightActions({ value: 1 })}
         </View>
     ))
 })

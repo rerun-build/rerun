@@ -55,7 +55,12 @@
             "removeConfirm": "Eliminați {name}?",
             "removeConfirmBody": "Coworkerul își pierde instrumentele, iar conectarea este ștearsă. Poate înregistra serverul din nou mai târziu.",
             "removeFailed": "{name} nu a putut fi eliminat"
-        }
+        },
+        "remove": "Eliminați",
+        "removeTitle": "Eliminați {name}?",
+        "removeRevoked": "Conexiunea sa este revocată.",
+        "removeLent": "Rămâne în Vault.",
+        "removeFailed": "Nu s-a putut elimina {name}"
     },
     "files": {
         "title": "Fișiere",

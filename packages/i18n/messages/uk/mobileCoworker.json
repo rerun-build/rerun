@@ -55,7 +55,12 @@
             "removeConfirm": "Прибрати {name}?",
             "removeConfirmBody": "Coworker втратить свої інструменти, а вхід буде видалено. Пізніше він зможе знову зареєструвати сервер.",
             "removeFailed": "Не вдалося прибрати {name}"
-        }
+        },
+        "remove": "Видалити",
+        "removeTitle": "Видалити {name}?",
+        "removeRevoked": "Підключення скасовано.",
+        "removeLent": "Залишається у Vault.",
+        "removeFailed": "Не вдалося видалити {name}"
     },
     "files": {
         "title": "Файли",

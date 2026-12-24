@@ -17,6 +17,8 @@ export type VaultLending = {
     errorFor: (slug: string) => string | null
     // Resolves true once the coworker holds the account.
     lend: (account: VaultAccount) => Promise<boolean>
+    // Reads the Vault again: an account taken back from the coworker is offered again.
+    reload: () => void
 }
 
 // The Vault's accounts one coworker can be lent instead of signing in to an app again, the web's
@@ -30,6 +32,8 @@ export function useVaultAccounts(agentId: string, wanted = true): VaultLending {
     const [vault, setVault] = useState<CoworkerVaultAccounts>(NONE)
     const [lending, setLending] = useState<string | null>(null)
     const [error, setError] = useState<{ slug: string; message: string } | null>(null)
+    const [version, setVersion] = useState(0)
+    const reload = useCallback(() => setVersion(current => current + 1), [])
 
     useEffect(() => {
         if (!wanted || !accessToken || !workspaceId || agentId === FOREMAN_AGENT_ID) return
@@ -40,7 +44,7 @@ export function useVaultAccounts(agentId: string, wanted = true): VaultLending {
         return () => {
             alive = false
         }
-    }, [wanted, accessToken, workspaceId, agentId])
+    }, [wanted, accessToken, workspaceId, agentId, version])
 
     const accountsFor = useCallback((slug: string) => vault.accounts.filter(account => account.slug === slug), [vault])
 
@@ -60,5 +64,5 @@ export function useVaultAccounts(agentId: string, wanted = true): VaultLending {
         }
     }
 
-    return { accounts: vault.accounts, accountsFor, canAttach: vault.canAttach, lending, errorFor: slug => (error?.slug === slug ? error.message : null), lend }
+    return { accounts: vault.accounts, accountsFor, canAttach: vault.canAttach, lending, errorFor: slug => (error?.slug === slug ? error.message : null), lend, reload }
 }

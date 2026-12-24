@@ -1,14 +1,12 @@
 import type { CoworkerState } from '@rerun/contracts'
-import { useRef, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Pressable, View } from 'react-native'
-import ReanimatedSwipeable, { type SwipeableMethods } from 'react-native-gesture-handler/ReanimatedSwipeable'
 import { useTranslations } from 'use-intl'
 
 import { StateChip, useStateLabel } from '@/components/home/StateChip'
 import { AppText } from '@/components/ui/AppText'
 import { CoworkerFace } from '@/components/ui/CoworkerFace'
-import { Icon } from '@/components/ui/Icon'
-import * as Haptics from '@/lib/haptics'
+import { SwipeAction } from '@/components/ui/SwipeAction'
 import { useTimeAgo } from '@/lib/time'
 import type { Coworker } from '@/types/coworker'
 import { useTheme } from '@/theme/theme'
@@ -23,7 +21,6 @@ export const ROW_PADDING = 17
 export const ROW_LINE_GAP = 4
 // At the default text size: the padding around a name line, the gap and the status line under it.
 export const COWORKER_ROW_HEIGHT = 2 * ROW_PADDING + ROW_TITLE.lineHeight + ROW_LINE_GAP + ROW_LINE.lineHeight
-const PIN_ACTION_WIDTH = 96
 
 export type PinControl = { pinned: boolean; onToggle: () => void }
 
@@ -46,34 +43,11 @@ type CoworkerRowProps = {
 }
 
 export function PinSwipe({ pin, children }: { pin: PinControl; children: ReactNode }) {
-    const swipeable = useRef<SwipeableMethods>(null)
     const t = useTranslations('mobileHome')
-    const label = pin.pinned ? t('row.unpin') : t('row.pin')
-
-    const toggle = () => {
-        Haptics.selectionAsync()
-        swipeable.current?.close()
-        pin.onToggle()
-    }
-
     return (
-        <ReanimatedSwipeable
-            ref={swipeable}
-            friction={2}
-            rightThreshold={PIN_ACTION_WIDTH / 2}
-            overshootRight={false}
-            onSwipeableOpen={toggle}
-            renderRightActions={() => (
-                <Pressable onPress={() => swipeable.current?.close()} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: PIN_ACTION_WIDTH, alignItems: 'center', justifyContent: 'center', gap: 2, backgroundColor: brand.base }}>
-                    <Icon name={pin.pinned ? 'pin-off' : 'pin'} size={18} bold color="#ffffff" />
-                    <AppText variant="caption" medium maxFontSizeMultiplier={1.2} style={{ color: '#ffffff' }}>
-                        {label}
-                    </AppText>
-                </Pressable>
-            )}
-        >
+        <SwipeAction label={pin.pinned ? t('row.unpin') : t('row.pin')} icon={pin.pinned ? 'pin-off' : 'pin'} color={brand.base} onAction={pin.onToggle}>
             {children}
-        </ReanimatedSwipeable>
+        </SwipeAction>
     )
 }
 

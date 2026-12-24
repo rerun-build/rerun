@@ -55,7 +55,12 @@
             "removeConfirm": "Remove {name}?",
             "removeConfirmBody": "The coworker loses its tools and the sign-in is deleted. It can register the server again later.",
             "removeFailed": "Could not remove {name}"
-        }
+        },
+        "remove": "Remove",
+        "removeTitle": "Remove {name}?",
+        "removeRevoked": "Its connection is revoked.",
+        "removeLent": "It stays in the Vault.",
+        "removeFailed": "Could not remove {name}"
     },
     "files": {
         "title": "Files",

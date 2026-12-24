@@ -6525,6 +6525,21 @@
                                                     "type": "string"
                                                 },
                                                 "type": "array"
+                                            },
+                                            "vault": {
+                                                "properties": {
+                                                    "itemId": {
+                                                        "type": "string"
+                                                    },
+                                                    "sharedWithAll": {
+                                                        "type": "boolean"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "itemId",
+                                                    "sharedWithAll"
+                                                ],
+                                                "type": "object"
                                             }
                                         },
                                         "required": [
@@ -6828,6 +6843,42 @@
             }
         },
         "/api/v1/agents/{id}/services/{slug}": {
+            "delete": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "slug",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "uninstallService"
+            },
             "get": {
                 "parameters": [
                     {

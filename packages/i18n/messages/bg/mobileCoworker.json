@@ -55,7 +55,12 @@
             "removeConfirm": "Да махнем ли {name}?",
             "removeConfirmBody": "Coworker-ът губи инструментите си, а входът се изтрива. Може да регистрира сървъра отново по-късно.",
             "removeFailed": "{name} не можа да бъде махнат"
-        }
+        },
+        "remove": "Премахни",
+        "removeTitle": "Да премахна ли {name}?",
+        "removeRevoked": "Връзката е прекратена.",
+        "removeLent": "Остава във Vault.",
+        "removeFailed": "Грешка: {name}"
     },
     "files": {
         "title": "Файлове",

@@ -6,6 +6,7 @@ import { useTranslations } from 'use-intl'
 
 import { fetchInstalledServices } from '@/api/coworker'
 import { listMcpServers, removeMcpServer } from '@/api/mcp'
+import { uninstallService } from '@/api/services'
 import { useAuth } from '@/auth/AuthProvider'
 import { CoworkerApps } from '@/components/coworker/CoworkerApps'
 import { loadCoworkerDetail, readCoworkerDetails } from '@/data/local-cache'
@@ -81,5 +82,13 @@ export default function CoworkerAppsScreen() {
         ])
     }
 
-    return <CoworkerApps apps={apps} servers={servers} signingInServer={signingInServer} onServerSignIn={signInServer} onServerRemove={removeServer} failed={failed} lock={lock} connectingKey={connectingKey} onConnect={connect} vault={vault} onLent={load} onAdd={() => router.push({ pathname: '/coworker/[id]/catalog', params: { id: agentId, name } })} onBack={() => router.back()} />
+    const remove = (app: InstalledServiceView) => {
+        if (!accessToken || !workspaceId) return
+        setApps(current => current?.filter(other => keyOf(other) !== keyOf(app)) ?? current)
+        uninstallService({ accessToken, workspaceId }, agentId, keyOf(app))
+            .then(vault.reload, err => Alert.alert(t('removeFailed', { name: app.name }), err instanceof Error ? err.message : undefined))
+            .finally(load)
+    }
+
+    return <CoworkerApps apps={apps} servers={servers} signingInServer={signingInServer} onServerSignIn={signInServer} onServerRemove={removeServer} failed={failed} lock={lock} connectingKey={connectingKey} onConnect={connect} vault={vault} onLent={load} onRemove={remove} onAdd={() => router.push({ pathname: '/coworker/[id]/catalog', params: { id: agentId, name } })} onBack={() => router.back()} />
 }

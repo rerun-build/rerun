@@ -55,7 +55,12 @@
             "removeConfirm": "移除 {name}？",
             "removeConfirmBody": "coworker 将失去其工具，登录信息也会被删除。之后可以重新注册该服务器。",
             "removeFailed": "无法移除 {name}"
-        }
+        },
+        "remove": "移除",
+        "removeTitle": "移除 {name}？",
+        "removeRevoked": "其连接已被撤销。",
+        "removeLent": "它仍保留在 Vault 中。",
+        "removeFailed": "无法移除 {name}"
     },
     "files": {
         "title": "文件",

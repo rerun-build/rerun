@@ -55,7 +55,12 @@
             "removeConfirm": "{name} verwijderen?",
             "removeConfirmBody": "De coworker verliest zijn tools en de login wordt verwijderd. Hij kan de server later opnieuw registreren.",
             "removeFailed": "{name} kon niet worden verwijderd"
-        }
+        },
+        "remove": "Verwijderen",
+        "removeTitle": "{name} verwijderen?",
+        "removeRevoked": "De koppeling wordt ingetrokken.",
+        "removeLent": "Blijft in de Vault staan.",
+        "removeFailed": "{name} verwijderen is niet gelukt"
     },
     "files": {
         "title": "Bestanden",

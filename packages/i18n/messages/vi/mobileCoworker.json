@@ -55,7 +55,12 @@
             "removeConfirm": "Gỡ {name}?",
             "removeConfirmBody": "Coworker sẽ mất các công cụ và thông tin đăng nhập bị xóa. Có thể đăng ký lại máy chủ sau.",
             "removeFailed": "Không thể gỡ {name}"
-        }
+        },
+        "remove": "Gỡ",
+        "removeTitle": "Gỡ {name}?",
+        "removeRevoked": "Kết nối của ứng dụng sẽ bị thu hồi.",
+        "removeLent": "Ứng dụng vẫn nằm trong Vault.",
+        "removeFailed": "Không thể gỡ {name}"
     },
     "files": {
         "title": "Tệp",

@@ -55,7 +55,12 @@
             "removeConfirm": "{name} entfernen?",
             "removeConfirmBody": "Der Coworker verliert seine Tools und die Anmeldung wird gelöscht. Er kann den Server später erneut registrieren.",
             "removeFailed": "{name} konnte nicht entfernt werden"
-        }
+        },
+        "remove": "Entfernen",
+        "removeTitle": "{name} entfernen?",
+        "removeRevoked": "Die Verbindung wird widerrufen.",
+        "removeLent": "Es bleibt im Vault.",
+        "removeFailed": "{name} konnte nicht entfernt werden"
     },
     "files": {
         "title": "Dateien",

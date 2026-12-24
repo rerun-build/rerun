@@ -55,7 +55,12 @@
             "removeConfirm": "{name} kaldırılsın mı?",
             "removeConfirmBody": "Coworker araçlarını kaybeder ve oturum açma bilgisi silinir. Sunucuyu daha sonra yeniden kaydedebilir.",
             "removeFailed": "{name} kaldırılamadı"
-        }
+        },
+        "remove": "Kaldır",
+        "removeTitle": "{name} kaldırılsın mı?",
+        "removeRevoked": "Bağlantısı iptal edildi.",
+        "removeLent": "Vault'ta kalır.",
+        "removeFailed": "{name} kaldırılamadı"
     },
     "files": {
         "title": "Dosyalar",

@@ -53,6 +53,19 @@ describe('useVaultAccounts', () => {
         expect(result.current.accountsFor('gmail')).toEqual([ALICE])
     })
 
+    it('offers again an account taken back from the coworker once read again', async () => {
+        mockRead.mockResolvedValueOnce({ canAttach: true, accounts: [SLACK] })
+        const { result } = await renderHook(() => useVaultAccounts('a1'))
+        await settled()
+        expect(result.current.accountsFor('gmail')).toEqual([])
+
+        mockRead.mockResolvedValueOnce({ canAttach: true, accounts: [ALICE, SLACK] })
+        await act(async () => result.current.reload())
+        await settled()
+        expect(mockRead).toHaveBeenCalledTimes(2)
+        expect(result.current.accountsFor('gmail')).toEqual([ALICE])
+    })
+
     it('lends nothing when the caller cannot', async () => {
         mockRead.mockResolvedValue({ canAttach: false, accounts: [ALICE] })
 

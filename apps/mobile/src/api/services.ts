@@ -27,3 +27,8 @@ export async function connectService(caller: Caller, agentId: string, slug: stri
 export async function claimServiceSignIn(caller: Caller, agentId: string, slug: string, claim: string): Promise<void> {
     await hub(mobileApi.claimServiceSignIn, { ...caller, params: { id: agentId, slug }, body: { claim } })
 }
+
+// `key` names one account of the app when the coworker holds several.
+export async function uninstallService(caller: Caller, agentId: string, key: string): Promise<void> {
+    await hub(mobileApi.uninstallService, { ...caller, params: { id: agentId, slug: key } })
+}

@@ -1,7 +1,7 @@
 import type { InstalledServiceView, McpServerView, VaultAccount } from '@rerun/contracts'
 import { Image } from 'expo-image'
 import { Fragment } from 'react'
-import { StyleSheet, View } from 'react-native'
+import { Alert, StyleSheet, View } from 'react-native'
 import Animated from 'react-native-reanimated'
 import { useTranslations } from 'use-intl'
 
@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/Button'
 import { Card, GROUPED_ROW_HEIGHT, Section, Separator, SettingsRow } from '@/components/ui/GroupedList'
 import { CircleTrigger, MenuItem, NativeMenu } from '@/components/ui/NativeMenu'
 import { Skeleton } from '@/components/ui/Skeleton'
+import { SwipeAction } from '@/components/ui/SwipeAction'
 import { FromVault } from '@/components/vault/FromVault'
 import type { VaultLending } from '@/data/useVaultAccounts'
 import { hubAssetUrl } from '@/lib/hub-asset'
@@ -48,9 +49,9 @@ function AppIcon({ app, size = ICON_SIZE }: { app: { name: string; icon: string 
     )
 }
 
-type AppRowProps = { app: InstalledServiceView; connecting: boolean; readOnly: boolean; onConnect: () => void; vault?: VaultLending; onLent: () => void }
+type AppRowProps = { app: InstalledServiceView; connecting: boolean; readOnly: boolean; onConnect: () => void; vault?: VaultLending; onLent: () => void; onRemove?: () => void }
 
-function AppRow({ app, connecting, readOnly, onConnect, vault, onLent }: AppRowProps) {
+function AppRow({ app, connecting, readOnly, onConnect, vault, onLent, onRemove }: AppRowProps) {
     const t = useTranslations('mobileCoworker.apps')
     const attention = ATTENTION[app.status]
     const fromVault = app.status === 'needs_auth' && vault !== undefined && vault.accountsFor(app.slug).length > 0
@@ -58,7 +59,12 @@ function AppRow({ app, connecting, readOnly, onConnect, vault, onLent }: AppRowP
         <View style={{ gap: spacing.sm, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: GROUPED_ROW_HEIGHT - 8 }}>
                 <AppIcon app={app} />
-                <View style={{ flex: 1, minWidth: 0, gap: 2, alignItems: 'flex-start' }}>
+                <View
+                    accessible={Boolean(onRemove)}
+                    accessibilityActions={onRemove ? [{ name: 'remove', label: t('remove') }] : undefined}
+                    onAccessibilityAction={event => event.nativeEvent.actionName === 'remove' && onRemove?.()}
+                    style={{ flex: 1, minWidth: 0, gap: 2, alignItems: 'flex-start' }}
+                >
                     <AppText variant="body" medium numberOfLines={1}>
                         {app.name}
                     </AppText>
@@ -199,13 +205,31 @@ type CoworkerAppsProps = {
     failed?: boolean
     // Whether the caller can change the coworker's apps, and why not when they cannot.
     lock?: ManageLock
+    // Takes the app from the coworker, once the person confirmed.
+    onRemove?: (app: InstalledServiceView) => void
     onAdd: () => void
     onBack: () => void
 }
 
-// What the coworker is connected to, and the way to the catalog to add one more.
-export function CoworkerApps({ apps, servers = [], signingInServer = null, onServerSignIn = () => {}, onServerRemove = () => {}, connectingKey, onConnect, vault, onLent = () => {}, failed, lock = OPEN_LOCK, onAdd, onBack }: CoworkerAppsProps) {
+// A swipe or VoiceOver asks first: an account lent by the Vault goes back there, any other loses its sign-in.
+function useConfirmRemove(onRemove: (app: InstalledServiceView) => void) {
     const t = useTranslations('mobileCoworker.apps')
+    const tCommon = useTranslations('mobileCommon.actions')
+    return (app: InstalledServiceView) =>
+        Alert.alert(t('removeTitle', { name: app.label ? `${app.name} · ${app.label}` : app.name }), app.vault ? t('removeLent') : t('removeRevoked'), [
+            { text: tCommon('cancel'), style: 'cancel' },
+            { text: t('remove'), style: 'destructive', onPress: () => onRemove(app) },
+        ])
+}
+
+// An app shared with every coworker of the Vault is changed there, never taken from one of them.
+const removable = (app: InstalledServiceView) => !app.vault?.sharedWithAll
+
+// What the coworker is connected to, and the way to the catalog to add one more.
+export function CoworkerApps({ apps, servers = [], signingInServer = null, onServerSignIn = () => {}, onServerRemove = () => {}, connectingKey, onConnect, vault, onLent = () => {}, failed, lock = OPEN_LOCK, onRemove, onAdd, onBack }: CoworkerAppsProps) {
+    const theme = useTheme()
+    const t = useTranslations('mobileCoworker.apps')
+    const confirmRemove = useConfirmRemove(onRemove ?? (() => {}))
     const tAccess = useTranslations('mobileCoworker.access')
     return (
         <CoworkerPage title={t('title')} onBack={onBack}>
@@ -229,10 +253,19 @@ export function CoworkerApps({ apps, servers = [], signingInServer = null, onSer
                     <Card>
                         {apps.map((app, index) => {
                             const key = app.key ?? app.slug
+                            const remove = onRemove && !lock.locked && removable(app) ? () => confirmRemove(app) : undefined
+                            const row = <AppRow app={app} connecting={connectingKey === key} readOnly={lock.locked} onConnect={() => onConnect(app)} vault={vault} onLent={onLent} onRemove={remove} />
                             return (
                                 <Fragment key={key}>
                                     {index > 0 && <Separator inset={ROW_INSET} />}
-                                    <AppRow app={app} connecting={connectingKey === key} readOnly={lock.locked} onConnect={() => onConnect(app)} vault={vault} onLent={onLent} />
+                                    {remove ? (
+                                        <SwipeAction label={t('remove')} icon="trash" color={theme.destructive} onAction={remove}>
+                                            {/* Opaque: the action waits behind the row. */}
+                                            <View style={{ backgroundColor: theme.card }}>{row}</View>
+                                        </SwipeAction>
+                                    ) : (
+                                        row
+                                    )}
                                 </Fragment>
                             )
                         })}

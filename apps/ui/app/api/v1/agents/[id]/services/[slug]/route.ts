@@ -15,6 +15,6 @@ export const GET = apiRoute(mobileApi.getService, { auth: 'member' }, async ({ r
     return service
 })
 
-export const DELETE = apiRoute({ auth: 'member' }, async ({ ctx, params }) => {
+export const DELETE = apiRoute(mobileApi.uninstallService, { auth: 'member' }, async ({ ctx, params }) => {
     await uninstallService(params.id, serviceKeyParam(params), actorFromContext(ctx))
 })

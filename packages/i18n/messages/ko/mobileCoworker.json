@@ -55,7 +55,12 @@
             "removeConfirm": "{name}을(를) 삭제할까요?",
             "removeConfirmBody": "coworker가 도구를 잃고 로그인 정보가 삭제돼요. 나중에 서버를 다시 등록할 수 있어요.",
             "removeFailed": "{name}을(를) 삭제하지 못했어요"
-        }
+        },
+        "remove": "삭제",
+        "removeTitle": "{name} 삭제할까요?",
+        "removeRevoked": "연결이 해제돼요.",
+        "removeLent": "Vault에는 그대로 남아요.",
+        "removeFailed": "삭제하지 못했어요: {name}"
     },
     "files": {
         "title": "파일",

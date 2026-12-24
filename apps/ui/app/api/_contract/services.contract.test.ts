@@ -313,6 +313,13 @@ describe('the apps of the catalog on a coworker', () => {
         await expectContract(mobileApi.getService, res, 404)
     })
 
+    it('takes an app from the coworker, its server and its key with it', async () => {
+        const { DELETE } = await import('@/app/api/v1/agents/[id]/services/[slug]/route')
+        await expectContract(mobileApi.uninstallService, await callRoute(DELETE, mobileApi.uninstallService, { params: { id: AGENT_ID, slug: 'stripe' } }))
+        expect(writtenRegistry().services).not.toHaveProperty('stripe')
+        expect(writtenRegistry().services).toHaveProperty('linear')
+    })
+
     it('installs an app from its key, its server and its secret written on the box', async () => {
         const { POST } = await import('@/app/api/v1/agents/[id]/services/[slug]/install/route')
         const body = { values: { STRIPE_SECRET_KEY: 'rk_live_51NzQ8aKx0' }, authMethodId: 'api-key' }

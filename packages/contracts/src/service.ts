@@ -49,6 +49,9 @@ export const installedServiceSchema = z.object({
     toolNames: z.array(z.string()),
     authMethodId: z.string().optional(),
     installedAt: z.string(),
+    // An account lent by the Vault: removing it only takes it from this coworker. Shared with every
+    // coworker, it cannot be taken from one of them.
+    vault: z.object({ itemId: z.string(), sharedWithAll: z.boolean() }).optional(),
 })
 export type InstalledServiceView = z.infer<typeof installedServiceSchema>
 

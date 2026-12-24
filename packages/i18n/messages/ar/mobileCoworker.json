@@ -55,7 +55,12 @@
             "removeConfirm": "إزالة {name}؟",
             "removeConfirmBody": "سيفقد الـ coworker أدواته وسيُحذف تسجيل الدخول. يمكنه تسجيل الخادم مجددًا لاحقًا.",
             "removeFailed": "تعذّرت إزالة {name}"
-        }
+        },
+        "remove": "إزالة",
+        "removeTitle": "هل تريد إزالة {name}؟",
+        "removeRevoked": "تم إلغاء اتصاله.",
+        "removeLent": "سيبقى في Vault.",
+        "removeFailed": "تعذرت إزالة {name}"
     },
     "files": {
         "title": "الملفات",

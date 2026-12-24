@@ -55,7 +55,12 @@
             "removeConfirm": "Rimuovere {name}?",
             "removeConfirmBody": "Il coworker perde i suoi strumenti e l’accesso viene eliminato. Potrà registrare di nuovo il server più tardi.",
             "removeFailed": "Impossibile rimuovere {name}"
-        }
+        },
+        "remove": "Rimuovi",
+        "removeTitle": "Rimuovere {name}?",
+        "removeRevoked": "La sua connessione viene revocata.",
+        "removeLent": "Resta nel Vault.",
+        "removeFailed": "Impossibile rimuovere {name}"
     },
     "files": {
         "title": "File",
