@@ -67,7 +67,6 @@
   --color-charcoal-900: #202020;
   --color-brand-ink: var(--brand-ink);
   --color-brand-chart: var(--brand-chart);
-  --color-deep-band: var(--deep-band);
   --text-color-brand: var(--brand-mark);
   --color-bubble: var(--bubble);
   --color-bubble-ink: var(--bubble-ink);
@@ -204,10 +203,6 @@ html:not(.dark) .progress-fill {
   --brand-ink: #fff;
   --brand-chart: var(--brand);
   --brand-glow: #6850fc;
-  /* The deep indigo bands (the invite band of Members, the plan band of Billing) are dark in both
-     themes: the ink of what sits on them in white, and the glow under them. */
-  --deep-band: #14104a;
-  --deep-band-glow: #3220c8;
   /* The user's bubble, and what is written on it. */
   --bubble: var(--brand);
   --bubble-ink: #fff;
@@ -249,8 +244,6 @@ html:not(.dark) .progress-fill {
   --brand-ink: #fff;
   --brand-chart: #7a66ff;
   --brand-glow: #6850fc;
-  --deep-band: #14104a;
-  --deep-band-glow: #3220c8;
   --bubble: var(--brand);
   --bubble-ink: #fff;
   --frame: oklch(0 0 0);

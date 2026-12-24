@@ -8,7 +8,7 @@ import type { ReactNode } from 'react'
 import { AppIcon } from '@/components/apps/PaidAppViews'
 import { BrandLogo } from '@/components/brand/BrandLogo'
 import { Button } from '@/components/ui/button'
-import { DeepBand, ON_DEEP_BAND } from '@/components/ui/shader-band'
+import { DeepBand } from '@/components/ui/shader-band'
 import { cardBrandName } from '@/ee/lib/billing/card-brand'
 import { INCLUDED_MACHINE_SIZE, PLAN_PRICES_CENTS, ZERO_QUANTITIES, machinePriceCents } from '@/ee/lib/billing/plans'
 import type { SubscriptionState } from '@/ee/services/billing'
@@ -28,8 +28,6 @@ export function usePlanPause(): { startsAt: string; endsAt: string } | null {
     const { workspace } = useSession()
     return workspace?.pause_starts_at && workspace.pause_ends_at ? { startsAt: workspace.pause_starts_at, endsAt: workspace.pause_ends_at } : null
 }
-
-const ON_BAND_BUTTON = `h-9 rounded-xl px-4 ${ON_DEEP_BAND}`
 
 type BillLine = { key: string; icon: ReactNode; label: string; detail?: string; cents: number }
 
@@ -127,7 +125,7 @@ export function PlanBand({ state, data, go }: Pick<PanelProps, 'state' | 'data' 
                     </div>
                     <p className="mt-1 text-sm font-semibold">{trial ? t('trialLine', { date, amount: usd(totalCents) }) : offer ? t('offerLine', { offer: offer.name, date, amount: usd(planCents) }) : <BilledFlow cents={planCents} interval={state.interval} />}</p>
                 </div>
-                <Button size="sm" className={ON_BAND_BUTTON} onClick={() => go('plan')}>
+                <Button variant="band" onClick={() => go('plan')}>
                     {trial ? t('startPro') : t('manage')}
                 </Button>
             </div>

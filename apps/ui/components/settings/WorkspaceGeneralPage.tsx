@@ -256,7 +256,7 @@ function CoworkersLanguageSelect({ value, onChange }: { value: Locale; onChange:
     const t = useTranslations('workspace.settings')
     return (
         <Select value={value} onValueChange={next => onChange(next as Locale)}>
-            <SelectTrigger aria-label={t('language')} className="w-44">
+            <SelectTrigger aria-label={t('language')} className="w-56 max-w-full">
                 <SelectValue />
             </SelectTrigger>
             <SelectContent position="popper">

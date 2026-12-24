@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 
+import { useFieldSurface } from '@rerun/ui/forms'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
 import { useTranslations } from 'next-intl'
 
@@ -31,6 +32,7 @@ export function CoworkerSelect({ value, onChange, disabled = false }: { value: C
         if (next) capture()
         setOpen(next)
     }
+    const surface = useFieldSurface('trigger')
     const coworkers = useWorkspaceCoworkers()
     const picked = value === null ? [] : coworkers.filter(coworker => value.includes(coworker.id))
     const toggle = (id: string) => {
@@ -45,7 +47,7 @@ export function CoworkerSelect({ value, onChange, disabled = false }: { value: C
                 <button
                     ref={triggerRef}
                     type="button"
-                    className="flex h-9 w-full items-center gap-2 rounded-lg border border-input bg-transparent ps-3 pe-2 text-start text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30 dark:hover:bg-input/50"
+                    className={cn('flex h-9 w-full items-center gap-2 ps-3 pe-2 text-start text-sm', surface)}
                 >
                     {picked.length > 0 && (
                         <span className="flex shrink-0 items-center">

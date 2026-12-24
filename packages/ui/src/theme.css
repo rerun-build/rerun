@@ -5,6 +5,7 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-deep-band: var(--deep-band);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -80,6 +81,13 @@
   /* A field at rest, and under the pointer. */
   --field-rest: color-mix(in oklab, var(--muted) 80%, transparent);
   --field-rest-hover: color-mix(in oklab, var(--muted) 40%, transparent);
+  /* The same field on a grey block of settings (PANEL_CARD). */
+  --field-on-panel: var(--card);
+  --field-on-panel-hover: color-mix(in oklab, var(--muted) 50%, var(--card));
+  /* The deep indigo bands (the invite band of Members, the plan band of Billing) are dark in both
+     themes: the ink of what sits on them in white, and the glow under them. */
+  --deep-band: #14104a;
+  --deep-band-glow: #3220c8;
   --popover-foreground: oklch(0.145 0 0);
   /* A menu's own surfaces: a tint a menu can sit its groups on, the cards raised on it, the row
      under the pointer, a chip of the menu's material, and a soft shadow whose hairline draws the
@@ -248,6 +256,8 @@
   --field-raised: color-mix(in oklab, var(--card) 90%, white);
   --field-rest: color-mix(in oklab, var(--input) 40%, transparent);
   --field-rest-hover: color-mix(in oklab, var(--input) 55%, transparent);
+  --field-on-panel: color-mix(in oklab, var(--input) 75%, transparent);
+  --field-on-panel-hover: var(--input);
   --popover-foreground: oklch(0.985 0 0);
   --popover-sunken: oklch(0.195 0 0);
   --popover-raised: oklch(0.245 0 0);

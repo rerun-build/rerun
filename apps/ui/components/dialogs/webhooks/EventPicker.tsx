@@ -3,6 +3,7 @@
 import { useState } from 'react'
 
 import { WEBHOOK_EVENT_GROUPS, WEBHOOK_EVENT_TYPES, type WebhookEventGroupId } from '@rerun/contracts'
+import { useFieldSurface } from '@rerun/ui/forms'
 import { Badge } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 
@@ -23,6 +24,7 @@ const summaryKey = (event: string) => event.replace('.', '_')
 export function EventPicker({ selected, onChange, disabled = false }: { selected: string[]; onChange: (events: string[]) => void; disabled?: boolean }) {
     const t = useTranslations('dialogs.webhooks.events')
     const locale = useLocale()
+    const surface = useFieldSurface('within')
     // "Select all runs events" reads lowercase in English; a German noun keeps its capital.
     const groupName = (label: string) => (locale.startsWith('en') ? label.toLowerCase() : label)
     const [open, setOpen] = useState<WebhookEventGroupId | null>(WEBHOOK_EVENT_GROUPS[0].id)
@@ -46,7 +48,7 @@ export function EventPicker({ selected, onChange, disabled = false }: { selected
                     <span className="text-sm font-medium">{t('selectAll')}</span>
                 </label>
                 <span className="text-xs text-muted-foreground">{t('selectedCount', { count: selected.length, total: WEBHOOK_EVENT_TYPES.length })}</span>
-                <label className="ms-auto flex h-8 w-full items-center gap-2 rounded-lg border border-input px-2.5 @md:w-52 dark:bg-input/30">
+                <label className={cn('ms-auto flex h-8 w-full items-center gap-2 px-2.5 @md:w-52', surface)}>
                     <SearchIcon className="size-4 shrink-0 opacity-40" />
                     <input value={query} onChange={event => setQuery(event.target.value)} placeholder={t('search')} aria-label={t('search')} className="h-full w-full bg-transparent text-sm outline-hidden placeholder:text-muted-foreground" />
                 </label>

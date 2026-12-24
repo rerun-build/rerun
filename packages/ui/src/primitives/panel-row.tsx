@@ -10,8 +10,9 @@ import { Switch } from './switch'
 import { TooltipDisabledReason } from './tooltip'
 
 // The surface of a list: one grey block, no border. A card that is not a row (a tile, a panel of
-// detail) takes it too, so every list of the app reads the same.
-export const PANEL_CARD = 'rounded-xl bg-muted/50'
+// detail) takes it too, so every list of the app reads the same. A field at rest is about as grey as the
+// block: on it, it takes a lighter fill.
+export const PANEL_CARD = 'rounded-xl bg-muted/50 [--field-rest:var(--field-on-panel)] [--field-rest-hover:var(--field-on-panel-hover)]'
 // A surface you can click fades in from its top-left corner.
 export const PANEL_CARD_INTERACTIVE = 'bg-linear-to-br from-transparent to-transparent transition-colors ease-standard duration-(--motion-fast) hover:from-accent'
 

@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/button'
 import { PanelList, PanelSection } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { ReadError } from '@/components/ui/read-error'
-import { DeepBand, ON_DEEP_BAND } from '@/components/ui/shader-band'
+import { DeepBand } from '@/components/ui/shader-band'
 import { Skeleton } from '@/components/ui/skeleton'
 import { getSubscriptionStateAction } from '@/ee/actions/billing.actions'
 import { REFERRAL_MILESTONES, type ReferralFriend, type ReferralOverview, type ReferralStatus } from '@/ee/lib/billing/referral'
@@ -31,7 +31,7 @@ import { useReferrals } from '../dialogs/billing/referrals/useReferrals'
 
 const STATUS_TONE: Record<ReferralStatus, BadgeTone> = { subscribed: 'green', trial: 'brand', signed_up: 'neutral', canceled: 'neutral' }
 
-const SHARE_BUTTON = cn(ON_DEEP_BAND, 'h-10 justify-start rounded-xl px-3.5 shadow-[0_8px_20px_-10px_rgb(0_0_0/0.6)] @md:justify-center @md:px-2')
+const SHARE_BUTTON = 'justify-start @md:justify-center'
 
 function FriendRow({ friend }: { friend: ReferralFriend }) {
     const t = useTranslations('billing.invite.friends')
@@ -139,15 +139,15 @@ function ShareButtons({ link }: { link: string }) {
     const mail = `mailto:?subject=${encodeURIComponent(t('mailSubject', { brand }))}&body=${encodeURIComponent(t('mailBody', { brand, link }))}`
     return (
         <div className="grid gap-2 @md:grid-cols-3">
-            <Button className={SHARE_BUTTON} onClick={() => post(xPostUrl(t('postText', { brand }), link))}>
+            <Button variant="band" size="lg" className={SHARE_BUTTON} onClick={() => post(xPostUrl(t('postText', { brand }), link))}>
                 <img src="/services/x.svg" alt="" className="size-4 shrink-0 object-contain" />
                 {t('postX')}
             </Button>
-            <Button className={SHARE_BUTTON} onClick={() => post(linkedInShareUrl(link))}>
+            <Button variant="band" size="lg" className={SHARE_BUTTON} onClick={() => post(linkedInShareUrl(link))}>
                 <img src="/services/linkedin.svg" alt="" className="size-4 shrink-0 object-contain" />
                 {t('linkedin')}
             </Button>
-            <Button className={SHARE_BUTTON} asChild>
+            <Button variant="band" size="lg" className={SHARE_BUTTON} asChild>
                 <a href={mail}>
                     <MailIcon className="size-4 shrink-0 text-brand" />
                     {t('email')}

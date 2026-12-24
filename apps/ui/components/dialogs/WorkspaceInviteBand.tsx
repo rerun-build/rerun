@@ -29,7 +29,7 @@ import { useState } from 'react'
 
 // The fields stay white on the band in both themes: the kit's dark styles would make them see-through.
 // The kit's select forces its own height (`data-[size=default]:h-8`), so the band sets it back to 40 px.
-const BAND_FIELD = `h-10 data-[size=default]:h-10 rounded-xl border-white/0 bg-none shadow-none ${ON_DEEP_BAND}`
+const BAND_FIELD = `border-white/0 bg-none shadow-none ${ON_DEEP_BAND}`
 const FACES = 5
 
 export type WorkspaceInviteBandProps = {
@@ -124,7 +124,7 @@ function InviteForm({ loading, roles, inviteLink, onInvite }: WorkspaceInviteBan
                         }}
                         className={cn(BAND_FIELD, 'min-w-0 flex-1 placeholder:text-deep-band/45')}
                     />
-                    <Button onClick={invite} disabled={!ready} className="order-last h-10 rounded-xl bg-deep-band px-5 text-white ring-1 ring-white/30 hover:bg-deep-band/85 disabled:opacity-60 @md:order-none">
+                    <Button onClick={invite} disabled={!ready} variant="band" size="lg" className="order-last px-4 @md:order-none">
                         {inviting ? <Loader2Icon className="animate-spin" /> : <UserPlus className="size-4" />}
                         {t('invite.submit')}
                     </Button>

@@ -151,7 +151,7 @@ function EntryForm({ entry, model, openRouterModels, added, onChange, onDone, on
     // A tier emptied of its own words goes back to Rerun's; a model of the organization needs a name.
     const nameMissing = !entry.tier && !entry.name?.trim()
     return (
-        <div className={cn('space-y-4 p-4', PANEL_CARD, 'bg-background ring-1 ring-ring/20')}>
+        <div className="space-y-4 rounded-xl bg-background p-4 ring-1 ring-ring/20">
             <div className="flex flex-wrap items-center gap-3">
                 <ModelLogo model={model} />
                 <div className="min-w-0 flex-1">

@@ -1,6 +1,6 @@
 'use client'
 
-import { ScrollFade } from '@rerun/ui/primitives'
+import { RadioDot, ScrollFade } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useState, type FormEvent } from 'react'
 
@@ -71,9 +71,7 @@ function NewTemplateForm({ workspaces, onContinue, onClose }: Omit<NewTemplateDi
                                             <span className={cn('flex min-w-0 flex-1 items-center gap-3 py-2 pe-4', PANEL_ROW_SEPARATOR)}>
                                                 <span className="min-w-0 flex-1 truncate text-sm">{workspace.name}</span>
                                                 <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{t('coworkers', { count: workspace.coworkerCount })}</span>
-                                                <span aria-hidden className={cn('flex size-4 shrink-0 items-center justify-center rounded-full ring-1 ring-border', picked && 'ring-brand')}>
-                                                    {picked && <span className="size-2 rounded-full bg-brand" />}
-                                                </span>
+                                                <RadioDot on={picked} />
                                             </span>
                                         </button>
                                     )

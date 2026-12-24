@@ -17,6 +17,8 @@ export const buttonVariants = cva("group/button inline-flex shrink-0 items-cente
             secondary: 'bg-secondary text-secondary-foreground shadow-[var(--relief-subtle)] hover:bg-secondary/80 hover:shadow-[var(--relief-subtle-hover)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground',
             ghost: 'bg-clip-padding hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50',
             destructive: 'border-destructive/15 bg-destructive/10 text-destructive shadow-[var(--relief-destructive)] hover:border-destructive/25 hover:bg-destructive/20 hover:shadow-[var(--relief-destructive-hover)] focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:border-destructive/25 dark:bg-destructive/20 dark:hover:border-destructive/35 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40',
+            // Laid on a coloured band (DeepBand), dark in both themes: white in both.
+            band: 'bg-white text-deep-band shadow-sm hover:bg-white/90 aria-expanded:bg-white/90',
             link: 'bg-clip-padding text-primary underline-offset-4 hover:underline',
         },
         size: {

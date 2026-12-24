@@ -10,7 +10,7 @@ import { cn } from '../cn'
 import { CheckboxMark } from './checkbox'
 import { useFieldList, useFieldSurface } from './field-surface'
 import { CHIP_LAYER } from '../primitives/chip-layer'
-import { ChevronsUpDownIcon, GripVerticalIcon, SearchIcon, XIcon } from '../icons'
+import { ChevronDownIcon, GripVerticalIcon, SearchIcon, XIcon } from '../icons'
 import { useMemo, useRef, useState, type ReactNode } from 'react'
 import { useKitTranslations } from '../locale'
 
@@ -146,7 +146,7 @@ export function Combobox(props: SingleProps | MultiProps) {
                             <span className="truncate">{selected[0].label}</span>
                         </span>
                     )}
-                    <ChevronsUpDownIcon className="size-4 shrink-0 text-muted-foreground" />
+                    <ChevronDownIcon className="size-4 shrink-0 text-muted-foreground" />
                 </button>
             </PopoverTrigger>
             <PopoverContent container={portalContainer} align="start" sideOffset={list.sideOffset} className={cn('w-(--radix-popover-trigger-width) gap-0 overflow-hidden', list.content)}>

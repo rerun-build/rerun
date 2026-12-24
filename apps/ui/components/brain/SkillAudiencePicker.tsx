@@ -11,6 +11,7 @@ import type { BrainBox, BrainCoworker } from '@/lib/brain/items'
 import { membersOf, toggleBox, toggleCoworker, toggleEveryone, type SkillAudience } from '@/lib/brain/skill-audience'
 import { BoxIcon, ChevronDownIcon, GlobeIcon, PencilIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
+import { useFieldSurface } from '@rerun/ui/forms'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
 import { Badge } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
@@ -218,12 +219,13 @@ export function SkillUsedBy({ audience, directory, editable, onChange, coworkers
 export function SkillAudienceField({ audience, onChange, directory, locked, disabled }: { audience: SkillAudience; onChange: (audience: SkillAudience) => void; directory: AudienceDirectory; locked: string; disabled?: boolean }) {
     const summary = useAudienceSummary(directory)
     const users = membersOf(audience, directory.coworkers)
+    const surface = useFieldSurface('trigger')
     const field = (open: boolean, ref?: Ref<HTMLButtonElement>) => (
         <button
             ref={ref}
             type="button"
             disabled={disabled}
-            className="flex h-9 w-full items-center gap-2 rounded-lg border border-input bg-transparent ps-3 pe-2 text-start text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30 dark:hover:bg-input/50"
+            className={cn('flex h-9 w-full items-center gap-2 ps-3 pe-2 text-start text-sm', surface)}
         >
             {audience === null ? (
                 <GlobeIcon className="size-4 shrink-0 text-muted-foreground" />

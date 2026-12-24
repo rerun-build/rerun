@@ -1,10 +1,9 @@
 'use client'
 
-import { CheckIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import type { WorkspaceView } from '@/lib/workspace-view'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
-import { PANEL_CARD, PANEL_CARD_INTERACTIVE } from '@rerun/ui/primitives'
+import { PANEL_CARD, PANEL_CARD_INTERACTIVE, RadioDot } from '@rerun/ui/primitives'
 import type { ComponentProps, ComponentType, ReactNode } from 'react'
 
 const TILE = cn(PANEL_CARD, PANEL_CARD_INTERACTIVE, 'group relative flex flex-col gap-2 p-2 text-start focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:outline-none disabled:cursor-default data-[selected=true]:border-foreground/40 data-[selected=true]:bg-accent')
@@ -64,14 +63,6 @@ function ClassicDrawing() {
     )
 }
 
-function PickedMark({ selected }: { selected: boolean }) {
-    return (
-        <span className={cn('absolute top-3 end-3 flex size-5 items-center justify-center rounded-full bg-foreground text-background transition-opacity', selected ? 'opacity-100' : 'opacity-0')}>
-            <CheckIcon className="size-3" />
-        </span>
-    )
-}
-
 // One view to pick, drawn small, with its name, a check once picked, and whatever the step says of it.
 export function ViewTile({ view, icon: ViewIcon, label, badge, selected, children, ...props }: Omit<ComponentProps<'button'>, 'className'> & { view: WorkspaceView; icon: ComponentType<{ className?: string }>; label: ReactNode; badge?: ReactNode; selected: boolean }) {
     return (
@@ -82,7 +73,7 @@ export function ViewTile({ view, icon: ViewIcon, label, badge, selected, childre
                 {label}
             </span>
             {children}
-            <PickedMark selected={selected} />
+            <RadioDot on={selected} className="absolute top-3 end-3" />
             {/* The kit's soft fill is translucent: the opaque backing hides the tile's border behind the badge. */}
             {badge && <span className="absolute end-3 top-0 z-10 -translate-y-1/2 rounded-full bg-card">{badge}</span>}
         </button>

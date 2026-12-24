@@ -78,7 +78,7 @@ export function ShaderBand({ colors, fade = true, grain = 'full', still: alwaysS
     )
 }
 
-// A field or a button laid on a deep band: white with the band's ink, in both themes.
+// A field laid on a deep band: white with the band's ink, in both themes. A button takes `variant="band"`.
 export const ON_DEEP_BAND = 'bg-white text-deep-band hover:bg-white/90 dark:bg-white dark:text-deep-band dark:hover:bg-white/90'
 
 // The band that carries a form or a figure (the invitation of Members, the plan of Billing): the deep

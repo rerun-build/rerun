@@ -2,7 +2,7 @@
 
 import { PACK_PLATFORMS, WHITE_LABEL_APPS_PACKS, WHITE_LABEL_APPS_SETUP_CENTS, WHITE_LABEL_APPS_YEARLY_CENTS, type Brand } from '@rerun/contracts'
 import { BorderBeam } from '@rerun/ui'
-import { Badge, GlassStatus, useClientValue, useResolvedIsMobile } from '@rerun/ui/primitives'
+import { Badge, GlassStatus, RadioDot, useClientValue, useResolvedIsMobile } from '@rerun/ui/primitives'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
@@ -114,9 +114,7 @@ function Offers({ manual, blockReason, pending, onBuy }: AppsOfferProps) {
                         return (
                             <button key={pack} type="button" role="radio" aria-checked={selected} onClick={() => setChosen(pack)} className="relative flex w-full items-center gap-4 rounded-2xl p-4 text-start ring-1 ring-border transition-colors hover:bg-accent/40">
                                 {selected && <BorderBeam animated pattern="arcs" tone="white" glow width={1} duration={8} />}
-                                <span aria-hidden className={cn('flex size-5 shrink-0 items-center justify-center rounded-full border', selected ? 'border-foreground' : 'border-muted-foreground/50')}>
-                                    {selected && <span className="size-2.5 rounded-full bg-foreground" />}
-                                </span>
+                                <RadioDot on={selected} />
                                 <span className="min-w-0 flex-1 space-y-1.5">
                                     <span className={cn('flex flex-wrap items-center gap-2 font-medium', selected ? 'text-foreground' : 'text-muted-foreground')}>
                                         {t(`packs.${pack}`)}
