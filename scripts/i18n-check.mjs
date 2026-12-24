@@ -13,6 +13,7 @@ import {
     headlineCaseProblems,
     indexFile,
     indexSource,
+    isEnglishOnly,
     isMarketingKey,
     isPageTitleKey,
     lengthProblem,
@@ -27,6 +28,7 @@ import {
     SOURCE_LOCALE,
     sourceStrings,
     targetLocales,
+    translatedNamespaces,
 } from './i18n/catalog.mjs'
 
 const glossary = readGlossary()
@@ -53,7 +55,7 @@ for (const ns of namespaces(SOURCE_LOCALE)) {
 
 for (const locale of targetLocales()) {
     const locked = lock[locale] ?? {}
-    for (const ns of namespaces(SOURCE_LOCALE)) {
+    for (const ns of translatedNamespaces()) {
         const source = sourceStrings(ns)
         const translated = flatten(readNamespace(locale, ns))
         for (const [key, text] of Object.entries(source)) {
@@ -72,10 +74,13 @@ for (const locale of targetLocales()) {
         }
         for (const key of Object.keys(translated)) if (source[key] === undefined) errors.push(`${locale}: ${ns}.${key} is not in the English source anymore`)
     }
-    for (const ns of namespaces(locale)) if (!namespaces(SOURCE_LOCALE).includes(ns)) errors.push(`${locale}: namespace ${ns} has no English source`)
+    for (const ns of namespaces(locale)) {
+        if (isEnglishOnly(ns)) errors.push(`${locale}: namespace ${ns} is English only, delete messages/${locale}/${ns}.json`)
+        else if (!namespaces(SOURCE_LOCALE).includes(ns)) errors.push(`${locale}: namespace ${ns} has no English source`)
+    }
     for (const id of Object.keys(locked)) {
         const [ns, ...rest] = id.split('.')
-        if (sourceStrings(ns)[rest.join('.')] === undefined) warnings.push(`${locale}: lock entry ${id} has no source, it goes away on the next translate`)
+        if (isEnglishOnly(ns) || sourceStrings(ns)[rest.join('.')] === undefined) warnings.push(`${locale}: lock entry ${id} has no source, it goes away on the next translate`)
     }
 }
 

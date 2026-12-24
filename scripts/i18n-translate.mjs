@@ -23,13 +23,13 @@ import {
     contextOf,
     flatten,
     hashOf,
+    isEnglishOnly,
     isMarketingKey,
     isPageTitleKey,
     lengthProblem,
     maxLengthOf,
     MESSAGES_DIR,
     metaLengthNote,
-    namespaces,
     problemsOf,
     readGlossary,
     readLock,
@@ -37,6 +37,7 @@ import {
     SOURCE_LOCALE,
     sourceStrings,
     targetLocales,
+    translatedNamespaces,
     unflattenLike,
     writeIndexes,
     writeLock,
@@ -78,7 +79,7 @@ const args = readArgs(process.argv.slice(2))
 const glossary = readGlossary()
 const lock = readLock()
 const locales = args.locales.length ? args.locales : targetLocales()
-const sourceNamespaces = namespaces(SOURCE_LOCALE).filter(ns => !args.namespaces.length || args.namespaces.includes(ns))
+const sourceNamespaces = translatedNamespaces().filter(ns => !args.namespaces.length || args.namespaces.includes(ns))
 
 for (const locale of locales) {
     if (!targetLocales().includes(locale)) throw new Error(`${locale} is not in SUPPORTED_LOCALES (packages/i18n/src/locales.ts)`)
@@ -167,7 +168,7 @@ function pruneLock() {
     for (const locale of Object.keys(lock)) {
         for (const id of Object.keys(lock[locale])) {
             const [ns, ...rest] = id.split('.')
-            if (sourceStrings(ns)[rest.join('.')] === undefined) delete lock[locale][id]
+            if (isEnglishOnly(ns) || sourceStrings(ns)[rest.join('.')] === undefined) delete lock[locale][id]
         }
     }
 }

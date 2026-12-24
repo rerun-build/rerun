@@ -32,6 +32,20 @@ export function namespaces(locale = SOURCE_LOCALE) {
         .sort()
 }
 
+function readEnglishOnlyNamespaces() {
+    const source = readFileSync(path.join(PACKAGE_DIR, 'src/english-only.ts'), 'utf8')
+    const list = source.match(/ENGLISH_ONLY_NAMESPACES = \[([^\]]*)\]/)?.[1]
+    if (list === undefined) throw new Error('ENGLISH_ONLY_NAMESPACES not found in packages/i18n/src/english-only.ts')
+    return [...list.matchAll(/'([^']+)'/g)].map(([, ns]) => ns)
+}
+
+export const ENGLISH_ONLY_NAMESPACES = readEnglishOnlyNamespaces()
+
+export const isEnglishOnly = ns => ENGLISH_ONLY_NAMESPACES.includes(ns)
+
+/** The namespaces of the English source every other pack translates. */
+export const translatedNamespaces = () => namespaces(SOURCE_LOCALE).filter(ns => !isEnglishOnly(ns))
+
 export function readNamespace(locale, ns) {
     const file = path.join(MESSAGES_DIR, locale, `${ns}.json`)
     return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {}

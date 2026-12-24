@@ -65,7 +65,9 @@ Read the generated `fr/*.json` and `es/*.json` in the diff. Fix a wrong word by 
 Without an Anthropic key, `--export <dir>` writes the batches to files, an agent answers each one in
 `<batch>.answer.json`, and `--import <dir>` (`--dry-run` first) checks and writes them; `--redo`
 translates current strings again. A `landing*` string is held to the length of its English, by
-language (`expansion` of the glossary): `packages/i18n/README.md` has the rule.
+language (`expansion` of the glossary): `packages/i18n/README.md` has the rule. The namespaces read only by
+the English pages of rerun.build (`ENGLISH_ONLY_NAMESPACES` of `packages/i18n/src/english-only.ts`) are never
+translated: a string for those pages is written in English and stops there.
 
 ## 6. See it
 

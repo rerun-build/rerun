@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { displayWidth, headlineCaseProblems, isPageTitleKey, lengthProblem, maxLengthOf, metaLengthProblem, renderedLength, targetLocales } from './catalog.mjs'
+import { displayWidth, ENGLISH_ONLY_NAMESPACES, headlineCaseProblems, isPageTitleKey, lengthProblem, maxLengthOf, metaLengthProblem, namespaces, renderedLength, targetLocales, translatedNamespaces } from './catalog.mjs'
 
 describe('headlineCaseProblems', () => {
     it('accepts a headline-case title', () => {
@@ -127,5 +127,18 @@ describe('the length of the copy of rerun.build', () => {
         const translation = '{count, plural, one {# приложение} few {# приложения} many {# приложений} other {# приложения}}'
         expect(lengthProblem({ key: 'vault.apps.appCount', source, translation, locale: 'ru', glossary })).toBeNull()
         expect(lengthProblem({ key: 'vault.apps.search', source: 'Search apps', translation: 'Rechercher parmi toutes les applications disponibles', locale: 'fr', glossary })).toMatch(/too long/)
+    })
+})
+
+describe('translatedNamespaces', () => {
+    it('leaves out the namespaces read only by the English pages of rerun.build', () => {
+        const translated = translatedNamespaces()
+        expect(translated).toContain('landingHome')
+        expect(translated).toContain('landingBlog')
+        for (const ns of ENGLISH_ONLY_NAMESPACES) expect(translated).not.toContain(ns)
+    })
+
+    it('names only namespaces of the English source', () => {
+        for (const ns of ENGLISH_ONLY_NAMESPACES) expect(namespaces()).toContain(ns)
     })
 })
