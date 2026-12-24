@@ -1,0 +1,52 @@
+diff --git a/ios/ExpoSpeechRecognizer.swift b/ios/ExpoSpeechRecognizer.swift
+index 6cde66530a204d188e17a5ac431aaa5d83ab830a..aad1615d63aef15f1d82998e5d5391ddb9b9dcc4 100644
+--- a/ios/ExpoSpeechRecognizer.swift
++++ b/ios/ExpoSpeechRecognizer.swift
+@@ -373,6 +373,10 @@ actor ExpoSpeechRecognizer: ObservableObject {
+       throw RecognizerError.invalidAudioSource
+     }
+ 
++    if options.iosVoiceProcessingEnabled == true {
++      Self.enableVoiceProcessing(on: audioEngine)
++    }
++
+     let inputNode = audioEngine.inputNode
+     let audioFormat = Self.getAudioFormat(forEngine: audioEngine)
+ 
+@@ -385,18 +389,6 @@ actor ExpoSpeechRecognizer: ObservableObject {
+     audioEngine.attach(mixerNode)
+     audioEngine.connect(inputNode, to: mixerNode, format: audioFormat)
+ 
+-    // Configure voice processing if enabled
+-    if options.iosVoiceProcessingEnabled == true {
+-      do {
+-        try audioEngine.inputNode.setVoiceProcessingEnabled(true)
+-        try audioEngine.outputNode.setVoiceProcessingEnabled(true)
+-      } catch {
+-        print(
+-          "expo-speech-recognition: WARNING - Failed to set voice processing: \(error)"
+-        )
+-      }
+-    }
+-
+     if options.recordingOptions?.persist == true {
+       guard let fileAudioFormat = Self.getFileAudioFormat(options: options, engine: audioEngine)
+       else {
+@@ -656,6 +648,17 @@ actor ExpoSpeechRecognizer: ObservableObject {
+     try audioSession.setActive(true, options: .notifyOthersOnDeactivation)
+   }
+ 
++  // Before any node is connected: switched on later, AVAudioEngine rewires the input with the format it
++  // had without voice processing and raises an NSException (uncatchable in Swift) when the two differ.
++  private static func enableVoiceProcessing(on engine: AVAudioEngine) {
++    do {
++      try engine.inputNode.setVoiceProcessingEnabled(true)
++      try engine.outputNode.setVoiceProcessingEnabled(true)
++    } catch {
++      print("expo-speech-recognition: WARNING - Failed to set voice processing: \(error)")
++    }
++  }
++
+   private static func audioInputIsBusy(_ recordingFormat: AVAudioFormat) -> Bool {
+     guard recordingFormat.sampleRate == 0 || recordingFormat.channelCount == 0 else {
+       return false
