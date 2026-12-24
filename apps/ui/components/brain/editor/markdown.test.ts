@@ -104,6 +104,123 @@ describe('brain page markdown', () => {
         expect(types).toEqual(['brainDiagram', 'codeBlock'])
     })
 
+    const pricing = ['Our plans:', '', '| Plan | Price | Page |', '| --- | --- | --- |', '| Starter | 49 | [[starter-plan]] |', '| Pro | **99** | [[pro]] |', '', 'Contact sales.'].join('\n')
+
+    const cursorAfter = (editor: Editor, text: string) => {
+        let end = -1
+        editor.state.doc.descendants((node, pos) => {
+            if (node.isText && node.text === text) end = pos + node.nodeSize
+        })
+        return end
+    }
+
+    it('keeps a table as it was written', () => {
+        expect(roundTrip(pricing)).toBe(pricing)
+    })
+
+    it('keeps a table once another paragraph is edited', () => {
+        const editor = new Editor({ extensions: brainExtensions(), content: pricing })
+        editor.commands.focus('end')
+        editor.commands.insertContent(' Thanks.')
+        const out = editorMarkdown(editor)
+        editor.destroy()
+        expect(out).toBe(`${pricing} Thanks.`)
+    })
+
+    it('writes back a cell edited in place', () => {
+        const editor = new Editor({ extensions: brainExtensions(), content: pricing })
+        editor.commands.insertContentAt(cursorAfter(editor, '49'), '.90')
+        const out = editorMarkdown(editor)
+        editor.destroy()
+        expect(out).toBe(pricing.replace('| 49 |', '| 49.90 |'))
+    })
+
+    it('keeps a pipe escaped inside a cell', () => {
+        const page = ['| Rule | Example |', '| --- | --- |', '| Either | a \\| b |'].join('\n')
+        expect(roundTrip(roundTrip(page))).toBe(page)
+    })
+
+    it('keeps the alignment of each column', () => {
+        const page = ['| Plan | Price | Seats |', '| :--- | ---: | :---: |', '| Pro | 99 | 10 |'].join('\n')
+        expect(roundTrip(page)).toBe(page)
+    })
+
+    it('writes a labelled link put in a cell by hand as a plain link to its page', () => {
+        const editor = new Editor({ extensions: brainExtensions(), content: pricing })
+        editor.commands.insertContentAt(cursorAfter(editor, '49'), [{ type: 'text', text: ' ' }, { type: 'wikilink', attrs: { target: 'offer', label: 'Offer' } }])
+        const out = editorMarkdown(editor)
+        editor.destroy()
+        expect(out).toBe(pricing.replace('| 49 |', '| 49 [[offer]] |'))
+    })
+
+    it('keeps on one line the two paragraphs of a cell', () => {
+        const paragraph = (text: string) => ({ type: 'paragraph', content: [{ type: 'text', text }] })
+        const doc = {
+            type: 'doc',
+            content: [
+                {
+                    type: 'table',
+                    content: [
+                        { type: 'tableRow', content: [{ type: 'tableHeader', content: [paragraph('Steps')] }] },
+                        { type: 'tableRow', content: [{ type: 'tableCell', content: [paragraph('Call'), paragraph('Send')] }] },
+                    ],
+                },
+            ],
+        }
+        const editor = new Editor({ extensions: brainExtensions(), content: doc })
+        const out = editorMarkdown(editor)
+        editor.destroy()
+        expect(out).toBe(['| Steps |', '| --- |', '| Call Send |'].join('\n'))
+    })
+
+    it('keeps a line break typed into a cell as a space', () => {
+        const editor = new Editor({ extensions: brainExtensions(), content: pricing })
+        editor.commands.setTextSelection(cursorAfter(editor, 'Starter'))
+        editor.commands.setHardBreak()
+        editor.commands.insertContent('plan')
+        const out = editorMarkdown(editor)
+        editor.destroy()
+        expect(out).toBe(pricing.replace('| Starter |', '| Starter plan |'))
+    })
+
+    it('puts no list in a cell, which a saved page could not keep', () => {
+        const editor = new Editor({ extensions: brainExtensions(), content: pricing })
+        editor.commands.setTextSelection(cursorAfter(editor, 'Starter'))
+        expect(editor.commands.toggleBulletList()).toBe(false)
+        const out = editorMarkdown(editor)
+        editor.destroy()
+        expect(out).toBe(pricing)
+    })
+
+    it('reads a labelled link in a cell without losing the cells after it', () => {
+        const page = ['| Plan | Page | Price |', '| --- | --- | --- |', '| Starter | [[starter-plan|Starter plan]] | 49 |', '| Pro | [[pro\\|Pro plan]] | 99 |'].join('\n')
+        const editor = new Editor({ extensions: brainExtensions(), content: page })
+        const links: unknown[] = []
+        editor.state.doc.descendants(node => {
+            if (node.type.name === 'wikilink') links.push(node.attrs)
+        })
+        editor.commands.setTextSelection(cursorAfter(editor, '99'))
+        editor.commands.insertContent('.90')
+        const out = editorMarkdown(editor)
+        editor.destroy()
+        expect(links).toEqual([
+            { target: 'starter-plan', label: 'Starter plan' },
+            { target: 'pro', label: 'Pro plan' },
+        ])
+        expect(out).toBe(['| Plan | Page | Price |', '| --- | --- | --- |', '| Starter | [[starter-plan]] | 49 |', '| Pro | [[pro]] | 99.90 |'].join('\n'))
+    })
+
+    it('keeps the pipe of a link quoted as code', () => {
+        const page = 'Write `[[slug|label]]` or `[[slug\\|label]]` in a table.'
+        expect(roundTrip(page)).toBe(page)
+    })
+
+    it('settles a compact delimiter row after one pass', () => {
+        const once = roundTrip(['| A | B |', '|---|---|', '| 1 | 2 |'].join('\n'))
+        expect(once).toBe(['| A | B |', '| --- | --- |', '| 1 | 2 |'].join('\n'))
+        expect(roundTrip(once)).toBe(once)
+    })
+
     it('writes an inserted diagram as a mermaid fence', () => {
         const editor = new Editor({ extensions: brainExtensions(), content: 'Intro.' })
         editor.commands.focus('end')

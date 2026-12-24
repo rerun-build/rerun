@@ -158,7 +158,7 @@ export function FactChanges({ proposal }: { proposal: BrainProposal }) {
 function NowAfter({ change }: { change: SectionChange }) {
     const t = useTranslations('brain.proposals')
     return (
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2 @lg:grid-cols-2">
             <div className="rounded-lg bg-muted/50 p-3">
                 <p className="mb-1.5 text-[10px] font-medium tracking-wide text-muted-foreground uppercase">{t('now')}</p>
                 {change.before ? <Prose markdown={change.before} className="text-muted-foreground" /> : <p className="text-sm text-muted-foreground italic">{t('nothingYet')}</p>}
@@ -184,7 +184,7 @@ export function Details({ proposal }: { proposal: BrainProposal }) {
             {proposal.highlights.length > 0 && <p className="text-sm">{proposal.reason}</p>}
             <Sources proposal={proposal} />
             {proposalChanges(proposal).map(change => (
-                <div key={change.key} className="space-y-1.5">
+                <div key={change.key} className="@container space-y-1.5">
                     <p className="text-xs font-medium text-muted-foreground">{change.heading ?? t('intro')}</p>
                     <NowAfter change={change} />
                 </div>

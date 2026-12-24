@@ -2,6 +2,7 @@
 
 import { BrainDiagramPicture } from '@/components/brain/editor/diagram/BrainDiagramPicture'
 import { DIAGRAM_LANGUAGE } from '@/components/brain/editor/diagram/extension'
+import { hideLinkPipes, showLinkPipes } from '@/components/brain/editor/wikilink'
 import { cn } from '@/lib/utils'
 import type { ReactNode } from 'react'
 
@@ -25,11 +26,24 @@ function Inline({ text }: { text: string }) {
 
 type LineShape = { kind: 'heading' | 'bullet' | 'text'; text: string }
 
-type ProseBlock = LineShape | { kind: 'fence'; language: string; text: string }
+type ColumnAlign = 'start' | 'center' | 'end'
+
+type ProseBlock = LineShape | { kind: 'fence'; language: string; text: string } | { kind: 'table'; rows: string[][]; aligns: ColumnAlign[] }
 
 const FENCE = /^\s*(```+|~~~+)\s*([\w-]*)/
+const TABLE_ROW = /^\s*\|/
+const TABLE_DELIMITER = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/
 
-// A fenced block stays whole, so a diagram or a snippet reads as one piece rather than as loose lines.
+const tableCells = (row: string) =>
+    hideLinkPipes(row.trim())
+        .replace(/^\|/, '')
+        .replace(/(?<!\\)\|$/, '')
+        .split(/(?<!\\)\|/)
+        .map(cell => showLinkPipes(cell).trim().replace(/\\\|/g, '|'))
+
+const columnAlign = (delimiter: string): ColumnAlign => (delimiter.endsWith(':') ? (delimiter.startsWith(':') ? 'center' : 'end') : 'start')
+
+// A fenced block or a table stays whole, so a diagram, a snippet or a grid reads as one piece rather than as loose lines.
 export function proseBlocks(markdown: string): ProseBlock[] {
     const blocks: ProseBlock[] = []
     const lines = markdown.split('\n')
@@ -40,6 +54,13 @@ export function proseBlocks(markdown: string): ProseBlock[] {
             const body: string[] = []
             while (++index < lines.length && !lines[index].trim().startsWith(fence[1])) body.push(lines[index])
             blocks.push({ kind: 'fence', language: fence[2].toLowerCase(), text: body.join('\n') })
+            continue
+        }
+        if (TABLE_ROW.test(line) && TABLE_DELIMITER.test(lines[index + 1] ?? '')) {
+            const rows = [tableCells(line)]
+            const aligns = tableCells(lines[++index]).map(columnAlign)
+            while (index + 1 < lines.length && TABLE_ROW.test(lines[index + 1])) rows.push(tableCells(lines[++index]))
+            blocks.push({ kind: 'table', rows, aligns })
             continue
         }
         if (line.trim() && !/^\s*-\s*$/.test(line)) blocks.push(shapeOf(line))
@@ -76,12 +97,47 @@ function Fence({ language, text }: { language: string; text: string }) {
     )
 }
 
+const ALIGN_CLASS: Record<ColumnAlign, string> = { start: 'text-start', center: 'text-center', end: 'text-end' }
+
+function Table({ rows, aligns }: { rows: string[][]; aligns: ColumnAlign[] }) {
+    const [head, ...body] = rows
+    const alignOf = (column: number) => ALIGN_CLASS[aligns[column] ?? 'start']
+    return (
+        <div className="my-2 max-w-full overflow-x-auto">
+            <table className="w-full border-collapse text-sm leading-6">
+                <thead>
+                    <tr>
+                        {head.map((cell, index) => (
+                            <th key={index} className={cn('border border-border bg-muted/40 px-2.5 py-1 align-top font-medium text-foreground', alignOf(index))}>
+                                <Inline text={cell} />
+                            </th>
+                        ))}
+                    </tr>
+                </thead>
+                <tbody>
+                    {body.map((row, rowIndex) => (
+                        <tr key={rowIndex}>
+                            {row.map((cell, index) => (
+                                <td key={index} className={cn('border border-border px-2.5 py-1 align-top', alignOf(index))}>
+                                    <Inline text={cell} />
+                                </td>
+                            ))}
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    )
+}
+
 export function Prose({ markdown, className }: { markdown: string; className?: string }) {
     return (
         <div className={cn('space-y-1', className)}>
             {proseBlocks(markdown).map((block, index) =>
                 block.kind === 'fence' ? (
                     <Fence key={index} language={block.language} text={block.text} />
+                ) : block.kind === 'table' ? (
+                    <Table key={index} rows={block.rows} aligns={block.aligns} />
                 ) : (
                     <Block key={index} shape={block.kind}>
                         <Inline text={block.text} />

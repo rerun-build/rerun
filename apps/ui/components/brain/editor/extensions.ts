@@ -6,6 +6,7 @@ import { Markdown } from 'tiptap-markdown'
 
 import { BrainDiagram } from './diagram/extension'
 import { FileLink } from './file-link'
+import { BrainTables } from './table'
 import { Wikilink } from './wikilink'
 
 // tiptap-markdown only tracks tightness on bullet and ordered lists, so a to-do list would come
@@ -48,6 +49,7 @@ export function brainExtensions({ titleOf, onOpenPage, onOpenFile, placeholder }
             HTMLAttributes: { class: 'flex items-start gap-2 [&>label]:mt-[0.4rem] [&>label]:shrink-0 [&>div]:min-w-0 [&>div]:flex-1 data-[checked=true]:[&>div]:text-muted-foreground data-[checked=true]:[&>div]:line-through' },
         }),
         TightTaskLists,
+        ...BrainTables,
         BrainDiagram,
         Wikilink.configure({ titleOf: titleOf ?? (() => undefined), onOpen: onOpenPage ?? (() => {}) }),
         FileLink.configure({ onOpen: onOpenFile ?? (() => {}) }),
