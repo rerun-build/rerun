@@ -68,6 +68,22 @@ describe('a Grok refusal', () => {
         expect(readPlanLimits('grokcnx')?.windows[0]?.usedPercent).toBe(100)
     })
 
+    it.each([402, 404])('reads a spent Grok Build balance (%i) as the usage limit of the Grok plan, never as an unknown error', async status => {
+        billing = { config: { currentPeriod: period, creditUsagePercent: 100 } }
+        refusal = () => Response.json({ error: 'Grok Build usage balance exhausted' }, { status })
+        const spent = await runRefused()
+        expect(messageOf(spent)).toBe('Grok weekly limit reached · resets Nov 30, 2:53 PM UTC')
+        expect(classifyProviderError('grok', spent)).toBe(RUN_ERROR_CODES.usageLimit)
+        expect(describeSubscriptionLimit(messageOf(spent))).toMatchObject({ plan: 'grok', scope: 'weekly' })
+        expect(calls.filter(url => url.endsWith('/billing?format=credits'))).toHaveLength(1)
+
+        forgetPlanLimits('grokcnx')
+        billing = { config: { currentPeriod: period, creditUsagePercent: 30 } }
+        const notSpent = await runRefused()
+        expect(messageOf(notSpent)).toBe('Grok usage limit reached')
+        expect(classifyProviderError('grok', notSpent)).toBe(RUN_ERROR_CODES.usageLimit)
+    })
+
     it('reads the same sentence on an account xAI says has no Grok Build as an account without the plan, which locks no model', async () => {
         account = () => Response.json({ hasGrokCodeAccess: false })
         billing = { config: { currentPeriod: period, creditUsagePercent: 12 } }

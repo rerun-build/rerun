@@ -17,8 +17,9 @@ type FetchFunction = typeof globalThis.fetch
 type LanguageModelV3 = Parameters<typeof wrapLanguageModel>[0]['model']
 
 // xAI's words for an allowance spent or never there, read by OpenClaw and Grok Build alike:
-// "You have run out of credits or need a Grok subscription", "used all available credits".
-const ALLOWANCE_REFUSAL = /used all available credits|run out of credits|monthly spending limit|purchase more credits|raise your spending limit|need a grok subscription/i
+// "You have run out of credits or need a Grok subscription", "used all available credits", and since
+// late November 2026 "Grok Build usage balance exhausted", read whatever 4xx carries it (RER-1697).
+const ALLOWANCE_REFUSAL = /used all available credits|run out of credits|monthly spending limit|purchase more credits|raise your spending limit|need a grok subscription|usage balance exhausted/i
 const NO_SUBSCRIPTION = /need a grok subscription/i
 // "The model grok-9 does not exist or your team <id> does not have access to it."
 const MODEL_REFUSAL = /does not exist or your team|does not have access to (?:it|this model)|model .* (?:is )?not available/i
@@ -63,7 +64,7 @@ async function rewrittenRefusal(status: number, original: string, { connection, 
         recordCredentialRejected(connection.id)
         return 'Grok sign-in refused (401): sign in to Grok again in AI providers.'
     }
-    if ((status === 402 || status === 403 || status === 429) && ALLOWANCE_REFUSAL.test(original)) {
+    if (status >= 400 && status < 500 && ALLOWANCE_REFUSAL.test(original)) {
         await grokPlanLimits.refresh(connection)
         const spent = spentPlanWindow(connection.id)
         if (spent) return weeklyLimit(spent)
