@@ -364,6 +364,13 @@ reviewable and trackable.
 - One branch per step, each branched off the previous one. Step 1 targets the base
   (`gh pr create --base dev`), step N targets the branch of step N-1 (`gh pr create --base <branch N-1>`),
   so a diff only ever shows its own step.
+- To split work already written into steps, go back to where the branch left the base:
+  `git reset --mixed "$(git merge-base origin/dev HEAD)"`, never `git reset origin/dev`. Another workspace
+  fetches `dev` in the same checkout at any time: reset on a `dev` that moved, the older files of the folder
+  are committed as deletions of what was just merged, tests included, without a conflict (#2329 and #2330
+  wiped RER-1191 that way, 15/12/2026). Rebase on `origin/dev` once the steps are committed. The `pre-push`
+  hook refuses a push that puts merged files back (`scripts/git-hooks/undone-commits.mjs`); a return that
+  is meant says `This reverts commit <sha>` in a commit message, never `--no-verify`.
 - Every description opens with the stack, the current pull request in bold
   (`1/3 #101 ← 2/3 #102 ← **3/3 #103**`), and every description is updated as soon as one is added.
 - The stack stays open until it has been gone through as a whole. The fixes and corrections found
