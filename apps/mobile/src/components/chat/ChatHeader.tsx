@@ -20,7 +20,8 @@ import { fonts, spacing } from '@/theme/tokens'
 
 const PILL_HEIGHT = GLASS_BUTTON_SIZE
 const AVATAR = 32
-const AVATAR_INSET = (PILL_HEIGHT - AVATAR) / 2
+// Room left of the face: centred in the capsule's height, a square face looked glued to its edge.
+const FACE_INSET = spacing.md
 export const FOLDED_HEADER_HEIGHT = PILL_HEIGHT + spacing.sm
 const BADGE = 20
 
@@ -187,7 +188,7 @@ export function ChatHeader({ coworker, conversation, running, onBack, onOpenDeta
     const bandHeight = folded ? FOLDED_HEADER_HEIGHT : unfoldedHeight
 
     const capsule = (
-        <GlassSurface isInteractive={Boolean(onOpenDetails)} colorScheme={theme.scheme} glassEffectStyle={glass} style={{ height: PILL_HEIGHT, maxWidth: capsuleWidth, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingStart: AVATAR_INSET, paddingEnd: spacing.lg, borderRadius: PILL_HEIGHT / 2, overflow: 'hidden' }}>
+        <GlassSurface isInteractive={Boolean(onOpenDetails)} colorScheme={theme.scheme} glassEffectStyle={glass} style={{ height: PILL_HEIGHT, maxWidth: capsuleWidth, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingStart: FACE_INSET, paddingEnd: spacing.lg, borderRadius: PILL_HEIGHT / 2, overflow: 'hidden' }}>
             <CoworkerFace coworker={{ ...coworker, status }} size={AVATAR} />
             <AppText numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ flexShrink: 1, fontFamily: fonts.semibold, fontSize: 16, lineHeight: 20, letterSpacing: -0.2, color: theme.foreground }}>
                 {coworker.name}
