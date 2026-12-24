@@ -32,8 +32,8 @@ import { after, NextResponse, type NextRequest } from 'next/server'
 // Everything outside the matcher of proxy.ts (published pages, the OG renders, the public and
 // mobile APIs) never gets here.
 // The start and the callbacks of an app's sign-in check for themselves who they are for: the browser an
-// organization's address sends here has no session on this one.
-const SELF_CHECKED_PATHS = ['/api/oauth/host', '/api/oauth/claim', '/api/oauth/managed', '/api/mcp/oauth', '/api/mcp/account/oauth']
+// organization's address sends here, like the one the phone opens, has no session on this one (RER-1663).
+const SELF_CHECKED_PATHS = ['/api/oauth/host', '/api/oauth/mobile', '/api/oauth/claim', '/api/oauth/managed', '/api/mcp/oauth', '/api/mcp/account/oauth']
 // Pages under the sign-in that a signed-in browser opens on purpose, to hand an app a sign-in: the
 // desktop app's, and the consents an MCP client (Claude, ChatGPT) asks for, on a workspace or an organization.
 const HANDOFF_PATHS = [DESKTOP_AUTH_PATH, MCP_AUTHORIZE_PATH, MCP_ORGANIZATION_AUTHORIZE_PATH]

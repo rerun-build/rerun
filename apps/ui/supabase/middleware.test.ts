@@ -514,7 +514,7 @@ describe('provisioning on an organization’s address', () => {
 
     it('lets the start and the end of an app’s sign-in through without a session', async () => {
         mocks.getUser.mockResolvedValue({ data: { user: null } })
-        for (const path of ['/api/oauth/claim?r=x', '/api/oauth/host/start?t=x', '/api/oauth/managed/google/callback?code=x']) {
+        for (const path of ['/api/oauth/claim?r=x', '/api/oauth/host/start?t=x', '/api/oauth/mobile/start?t=x', '/api/oauth/managed/google/callback?code=x', '/api/mcp/oauth/callback?code=x']) {
             const response = await updateSession(new NextRequest(`https://app.rerun.build${path}`, { headers: DOCUMENT }))
             expect(response.headers.get('location'), path).toBeNull()
         }
