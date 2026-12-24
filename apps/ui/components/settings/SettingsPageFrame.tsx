@@ -22,6 +22,9 @@ function StepIcon({ icon }: { icon: NonNullable<SettingsSubPage['icon']> }) {
     return isValidElement(icon) ? icon : <Icon size="md" icon={icon as SettingsEntry['icon']} />
 }
 
+// One centred column for every page, title included: going from one page to the next moves nothing sideways.
+const PAGE_COLUMN = 'mx-auto w-full max-w-5xl'
+
 function PageHeader({ entry, subPage, compact }: { entry: SettingsEntry; subPage: SettingsSubPage | null; compact: boolean }) {
     const eyebrow = useEyebrow(entry)
     const step = isSettingsStep(subPage) ? subPage : null
@@ -30,7 +33,7 @@ function PageHeader({ entry, subPage, compact }: { entry: SettingsEntry; subPage
     const icon = step?.icon ?? entry.icon
 
     return (
-        <header className={cn('flex shrink-0 flex-col gap-3', compact ? 'px-4 pt-2 pb-2' : 'px-6 pt-6 pb-3 lg:px-8 lg:pt-8', !entry.wide && 'max-w-3xl')}>
+        <header className={cn('flex shrink-0 flex-col gap-3', compact ? 'px-4 pt-2 pb-2' : 'px-6 pt-6 pb-3 lg:px-8 lg:pt-8', PAGE_COLUMN)}>
             {step?.onBack && (
                 <button type="button" onClick={step.onBack} className="-ms-2 flex h-8 items-center gap-2 self-start rounded-lg px-2 text-sm text-muted-foreground transition-colors duration-(--motion-fast) ease-standard hover:bg-accent hover:text-foreground">
                     <ArrowLeftIcon className="size-4 shrink-0 rtl:rotate-180" />
@@ -56,8 +59,8 @@ function PageHeader({ entry, subPage, compact }: { entry: SettingsEntry; subPage
 
 /**
  * A page of Settings: its icon, where it sits, its big title and line, its actions on the right, then
- * the page itself. A form keeps a column you read; a matrix, a chart or a table takes the surface. A
- * step inside the page (`subPage` with `onBack`) takes the title, with the way back above it.
+ * the page itself. A step inside the page (`subPage` with `onBack`) takes the title, with the way back
+ * above it.
  */
 export function SettingsPageFrame({ entry, subPage, compact = false, children }: { entry: SettingsEntry; subPage: SettingsSubPage | null; compact?: boolean; children: ReactNode }) {
     const scrollRef = useRef<HTMLDivElement>(null)
@@ -73,7 +76,7 @@ export function SettingsPageFrame({ entry, subPage, compact = false, children }:
             <AnimatePresence mode="wait" initial={false}>
                 <motion.div key={entry.id} {...MOTION.fade} className="flex min-h-0 min-w-0 flex-1 flex-col">
                     <ScrollFade scrollRef={scrollRef} className="min-h-0 flex-1">
-                        <div className={cn('flex w-full flex-col pb-[max(1.5rem,env(safe-area-inset-bottom))]', !compact && 'px-2 lg:px-4', !entry.wide && 'max-w-3xl')}>{children}</div>
+                        <div className={cn('flex flex-col pb-[max(1.5rem,env(safe-area-inset-bottom))]', !compact && 'px-2 lg:px-4', PAGE_COLUMN)}>{children}</div>
                     </ScrollFade>
                 </motion.div>
             </AnimatePresence>

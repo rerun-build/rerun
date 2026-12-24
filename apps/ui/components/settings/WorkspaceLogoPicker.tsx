@@ -76,7 +76,7 @@ function LogoSources({ selectedBlobUrl, onPickBlob, linkInput, onLinkChange, lin
                         })}
                     </div>
                     {BLOB_ILLUSTRATIONS.length > VISIBLE_ILLUSTRATIONS && (
-                        <Button type="button" variant="ghost" size="sm" className="-ms-2 self-start text-muted-foreground" onClick={() => setExpanded(value => !value)}>
+                        <Button type="button" variant="ghost" size="sm" className="self-center text-muted-foreground" onClick={() => setExpanded(value => !value)}>
                             {expanded ? t('showLess') : t('showAll', { count: BLOB_ILLUSTRATIONS.length })}
                         </Button>
                     )}

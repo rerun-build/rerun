@@ -14,8 +14,6 @@ export type SettingsEntry = {
     icon: ComponentType<{ className?: string }>
     label: string
     description: string
-    // `wide`: a matrix, a chart or a table takes the whole surface; otherwise the page is a column you read.
-    wide?: boolean
     disabledReason?: string
     // An entry without a page of its own (the billing page of an organization, the plan that opens the
     // API): choosing it does this instead.

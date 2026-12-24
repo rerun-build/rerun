@@ -302,7 +302,7 @@ export function AccountProfilePage() {
     const editProfile = () => photo.current?.scrollIntoView({ behavior: document.documentElement.hasAttribute('data-reduce-motion') ? 'auto' : 'smooth', block: 'start' })
 
     return (
-        <div className="w-full max-w-5xl">
+        <>
             <SettingsPageSection>
                 <Overview onEdit={editProfile} />
             </SettingsPageSection>
@@ -317,7 +317,7 @@ export function AccountProfilePage() {
             <SettingsPageSection ref={danger} title={t('dangerZone')} tone="destructive">
                 <DeleteAccount />
             </SettingsPageSection>
-        </div>
+        </>
     )
 }
 

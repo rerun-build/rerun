@@ -18,7 +18,7 @@ import { useTranslations } from 'next-intl'
 
 type EntryText = 'general' | 'privacy' | 'members' | 'roles' | 'billing' | 'usage' | 'storage' | 'apiKeys' | 'webhooks' | 'auditLog' | 'profile' | 'invite' | 'security' | 'coworkerNotifications' | 'alerts' | 'emails' | 'preferences'
 
-type EntryExtra = Pick<SettingsEntry, 'disabledReason' | 'action' | 'wide'>
+type EntryExtra = Pick<SettingsEntry, 'disabledReason' | 'action'>
 
 // The entries follow what the workspace menu used to offer, under the same conditions: an entry the
 // workspace cannot have is left out, one the person may not use is shown greyed with its reason.
@@ -70,18 +70,18 @@ export function useSettingsEntries(): SettingsEntry[] {
         !noWorkspace && entry('privacy', 'workspace', LockKeyholeIcon, 'privacy', { disabledReason: adminOnly('settings') }),
         !noWorkspace && entry('storage', 'workspace', ServerIcon, 'storage'),
         !noWorkspace && entry('members', 'team', UsersIcon, 'members'),
-        !noWorkspace && entry('roles', 'team', UserCogIcon, 'roles', { wide: true }),
+        !noWorkspace && entry('roles', 'team', UserCogIcon, 'roles'),
         (!!billingLink || billingPage) && entry('billing', 'plan', CreditCardIcon, 'billing', { disabledReason: adminOnly('billing'), action: billingLink }),
-        features.usage && entry('usage', 'plan', BarChart3Icon, 'usage', { wide: true, disabledReason: needsPlan ? needsPlanReason : readsUsage ? undefined : tErrors('missingPermission') }),
+        features.usage && entry('usage', 'plan', BarChart3Icon, 'usage', { disabledReason: needsPlan ? needsPlanReason : readsUsage ? undefined : tErrors('missingPermission') }),
         features.apiKeys && entry('api_keys', 'developers', KeyIcon, 'apiKeys', developers('api_keys')),
         features.webhooks && entry('webhooks', 'developers', WebhookIcon, 'webhooks', developers('webhooks')),
         entry('coworker_notifications', 'activity', BellIcon, 'coworkerNotifications'),
         entry('alerts', 'activity', AlertTriangle, 'alerts'),
-        features.auditLog && entry('audit_log', 'activity', ScrollTextIcon, 'auditLog', { wide: true, disabledReason: adminOnly('auditLog') ?? (needsPlan ? needsPlanReason : undefined) }),
+        features.auditLog && entry('audit_log', 'activity', ScrollTextIcon, 'auditLog', { disabledReason: adminOnly('auditLog') ?? (needsPlan ? needsPlanReason : undefined) }),
     ]
 
     const accountEntries: (SettingsEntry | false)[] = [
-        entry('profile', 'account', UserRoundIcon, 'profile', { wide: true }),
+        entry('profile', 'account', UserRoundIcon, 'profile'),
         // The months come off the workspace's invoices: whoever manages its billing invites.
         canRefer && entry('invite', 'account', UserPlus, 'invite', { disabledReason: adminOnly('billing') }),
         entry('security', 'account', ShieldCheck, 'security'),

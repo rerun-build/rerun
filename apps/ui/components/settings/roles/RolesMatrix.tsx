@@ -87,6 +87,7 @@ export function RolesMatrix(props: RolesMatrixProps) {
 
     return (
         <MotionConfig reducedMotion={usePrefersReducedMotion() ? 'always' : 'never'}>
+            <LevelLegend />
             <div className="relative flex min-h-0 flex-1 flex-col">
                 <div ref={scroller} className="min-h-0 flex-1 overflow-auto">
                     <table className="w-full min-w-max border-separate border-spacing-0 text-sm">
@@ -114,14 +115,11 @@ export function MatrixSkeleton() {
     const groups = useTranslations('dialogs.roles.groups')
     return (
         <div className="min-h-0 flex-1 overflow-hidden">
+            <LevelLegend />
             <table className="w-full border-separate border-spacing-0 text-sm">
                 <thead>
                     <tr>
-                        <th className={cn('border-b px-4 py-3 text-start align-bottom font-normal')}>
-                            <span className={cn('block', FIRST_WIDTH)}>
-                                <LevelLegend />
-                            </span>
-                        </th>
+                        <td className="border-b" />
                         {Array.from({ length: SKELETON_COLUMNS }, (_, column) => (
                             <th key={column} className={cn(ROLE_COLUMN, 'border-b py-3 align-bottom')}>
                                 <Skeleton className="mx-auto h-4 w-14" />
@@ -183,11 +181,7 @@ function RoleHeader({ roles, members, freshRoleId, readOnlyReason, menuItems, on
     return (
         <thead className="sticky top-0 z-20 bg-background">
             <tr>
-                <th className={cn(STICKY_FIRST, 'z-30 border-b px-4 py-3 text-start align-bottom font-normal')}>
-                    <span className={cn('block', FIRST_WIDTH)}>
-                        <LevelLegend />
-                    </span>
-                </th>
+                <td className={cn(STICKY_FIRST, 'z-30 border-b')} />
                 {roles.map(role => (
                     <th key={role.id} className={cn(ROLE_COLUMN, 'border-b py-2 align-bottom font-normal')}>
                         <Arrival fresh={role.id === freshRoleId} line={0}>
@@ -337,10 +331,11 @@ export function LevelCell({ group, role, readOnlyReason, closedReason, onChange 
 
 const TIERS = [1, 2, 3] as const
 
+// Above the table, on the width of the page: the first column is too narrow to hold it on one line.
 function LevelLegend() {
     const t = useTranslations('dialogs.roles')
     return (
-        <span className="flex flex-wrap items-end gap-x-3 gap-y-1.5">
+        <span className="flex shrink-0 items-end gap-x-4 px-4 pb-2 whitespace-nowrap">
             {TIERS.map(tier => (
                 <span key={tier} className="flex h-3.5 items-end gap-1.5 text-[11px] leading-none text-muted-foreground">
                     <LevelBars lit={tier} />
