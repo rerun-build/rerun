@@ -3,6 +3,7 @@ import { createReadStream, createWriteStream, existsSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
 import { Readable, Transform } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
+import { setImmediate as yieldToEventLoop } from 'node:timers/promises'
 import { TEXT_FILE_PAGE_CHARS } from '@rerun/contracts'
 import { badRequest } from '../lib/errors.js'
 import { newId } from '../lib/ids.js'
@@ -180,26 +181,56 @@ export async function walkFiles(dir: string, out: string[], limit: number, optio
     }
 }
 
-export async function searchText(root: string, rel: string, pattern: string, maxResults: number): Promise<string[]> {
+const MAX_SEARCHED_FILE_BYTES = 1024 * 1024
+const BINARY_PROBE_BYTES = 8000
+
+export async function readSearchableText(file: string): Promise<string | null> {
+    const info = await fsStat(file)
+    if (info.size > MAX_SEARCHED_FILE_BYTES) return null
+    const buffer = await readFile(file)
+    if (buffer.subarray(0, BINARY_PROBE_BYTES).includes(0)) return null
+    return buffer.toString('utf8')
+}
+
+// The pattern comes from a model and runs on the engine's only thread: an unanchored `.*X.*` costs
+// O(L²) on a line it does not match, and a saved page can hold millions of characters on one line.
+// Matched against whole lines, one search held an engine for 16 hours (RER-1674).
+export const SEARCH_LINE_CHARS = 2_000
+export const SEARCH_BUDGET_MS = 20_000
+const SEARCH_SLICE_MS = 50
+
+// `cutLines`: the lines longer than SEARCH_LINE_CHARS, matched on their start only.
+type TextSearch = { hits: string[]; outOfTime: boolean; cutLines: number }
+
+export async function searchText(root: string, rel: string, pattern: string, maxResults: number, budgetMs = SEARCH_BUDGET_MS): Promise<TextSearch> {
     const regex = new RegExp(pattern)
     const start = await resolveWithinReal(root, rel)
-    if (!existsSync(start)) return []
+    if (!existsSync(start)) return { hits: [], outOfTime: false, cutLines: 0 }
     const files: string[] = []
     await walkFiles(start, files, 20_000)
+    const deadline = Date.now() + budgetMs
+    let sliceStartedAt = Date.now()
+    let cutLines = 0
     const hits: string[] = []
     for (const file of files) {
         if (hits.length >= maxResults) break
-        let text: string
-        try {
-            text = await readFile(file, 'utf8')
-        } catch {
-            continue
-        }
+        if (Date.now() >= deadline) return { hits, outOfTime: true, cutLines }
+        const text = await readSearchableText(file).catch(() => null)
+        if (text === null) continue
+        sliceStartedAt = Date.now()
         const lines = text.split('\n')
-        for (let i = 0; i < lines.length; i++) {
-            if (hits.length >= maxResults) break
-            if (regex.test(lines[i])) hits.push(`${relative(root, file)}:${i + 1}: ${lines[i].trim().slice(0, 300)}`)
+        for (let i = 0; i < lines.length && hits.length < maxResults; i++) {
+            const now = Date.now()
+            if (now >= deadline) return { hits, outOfTime: true, cutLines }
+            if (now - sliceStartedAt >= SEARCH_SLICE_MS) {
+                await yieldToEventLoop()
+                sliceStartedAt = Date.now()
+            }
+            const line = lines[i]
+            const cut = line.length > SEARCH_LINE_CHARS
+            if (cut) cutLines++
+            if (regex.test(cut ? line.slice(0, SEARCH_LINE_CHARS) : line)) hits.push(`${relative(root, file)}:${i + 1}: ${line.trim().slice(0, 300)}`)
         }
     }
-    return hits
+    return { hits, outOfTime: false, cutLines }
 }

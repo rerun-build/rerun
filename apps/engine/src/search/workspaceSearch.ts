@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs'
-import { readFile, stat } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { basename, relative, sep } from 'node:path'
 import type { Client } from '@libsql/client'
 import { snippetAround, WORKSPACE_SEARCH_HITS_PER_SOURCE, type WorkspaceSearchHit, type WorkspaceSearchResult } from '@rerun/contracts'
@@ -9,14 +9,12 @@ import { isPathSegment, sharedDir, soulPath, workspaceDir } from '../config/path
 import { AGENT_HIDDEN_TABLES, agentDbExists, getAgentDb } from '../db/agentDb.js'
 import { getSharedDb, sharedDbExists, SHARED_HIDDEN_TABLES } from '../db/sharedDb.js'
 import { listTables, searchTableRows } from '../db/sqlStore.js'
-import { walkFiles } from '../files/store.js'
+import { readSearchableText, walkFiles } from '../files/store.js'
 import { listBrainSkills } from '../skills/brain.js'
 import { listSkills } from '../skills/loader.js'
 
 const BUDGET_MS = 1500
-const MAX_FILE_BYTES = 1024 * 1024
 const MAX_WALKED_FILES = 20_000
-const BINARY_PROBE_BYTES = 8000
 
 type SearchRun = { needle: string; limit: number; deadline: number; outOfTime: boolean }
 
@@ -62,14 +60,6 @@ async function searchSkills(run: SearchRun, agentIds: string[]): Promise<Workspa
         }
     }
     return hits
-}
-
-async function readSearchableText(file: string): Promise<string | null> {
-    const info = await stat(file)
-    if (info.size > MAX_FILE_BYTES) return null
-    const buffer = await readFile(file)
-    if (buffer.subarray(0, BINARY_PROBE_BYTES).includes(0)) return null
-    return buffer.toString('utf8')
 }
 
 async function searchFiles(run: SearchRun, agentIds: string[]): Promise<WorkspaceSearchHit[]> {

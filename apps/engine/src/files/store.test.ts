@@ -69,8 +69,66 @@ describe('files store', () => {
 
     it('searches file contents with path:line output', async () => {
         await store.writeText(root, 'src/x.txt', 'nothing\nTODO: fix\n')
-        const hits = await store.searchText(root, '.', 'TODO', 50)
+        const { hits } = await store.searchText(root, '.', 'TODO', 50)
         expect(hits.some(h => h.includes('src/x.txt:2:') && h.includes('TODO: fix'))).toBe(true)
+    })
+})
+
+// RER-1674: a coworker's regex with an unanchored `.*X.*` costs O(L²) on a line that does not match,
+// and the engine's saved pages hold JSON of millions of characters on one line.
+describe('searchText on long lines', () => {
+    const searchRoot = resolve(dataDir, 'long-lines')
+    const coworkerPattern = String.raw`^(OI-53a|OI-53b|Exact resume \(RERUN-53).*|.*(append (landed|receipt)|ledger-append batch|BATCH-\d).*`
+
+    beforeAll(async () => {
+        await mkdir(resolve(searchRoot, '.rerun/pages'), { recursive: true })
+        for (let i = 0; i < 3; i++) await writeFile(resolve(searchRoot, `.rerun/pages/page-${i}.served.json`), `{"files":[${'x'.repeat(200_000)}]}`)
+        await writeFile(resolve(searchRoot, 'notes.md'), `## RERUN-53\n${'y'.repeat(5_000)} BATCH-1 lost past the start\nBATCH-7 landed\n`)
+    })
+
+    it('returns at once on a line of 200k characters the pattern cannot match', async () => {
+        const started = Date.now()
+        const { hits, outOfTime, cutLines } = await store.searchText(searchRoot, '.', coworkerPattern, 20)
+        expect(Date.now() - started).toBeLessThan(2_000)
+        expect(outOfTime).toBe(false)
+        expect(hits).toEqual(['notes.md:3: BATCH-7 landed'])
+        expect(cutLines).toBe(4)
+    })
+
+    // 100 lines of 2,000 characters cost the pattern ~600 ms: without yielding, the timer would wait that long.
+    it('keeps the event loop answering while it searches', async () => {
+        const lagRoot = resolve(dataDir, 'long-lines-lag')
+        await mkdir(lagRoot, { recursive: true })
+        await writeFile(resolve(lagRoot, 'rows.txt'), Array.from({ length: 100 }, () => 'x'.repeat(2_000)).join('\n'))
+        let worstLag = 0
+        let last = Date.now()
+        const timer = setInterval(() => {
+            worstLag = Math.max(worstLag, Date.now() - last - 20)
+            last = Date.now()
+        }, 20)
+        await store.searchText(lagRoot, '.', coworkerPattern, 20)
+        clearInterval(timer)
+        expect(worstLag).toBeLessThan(250)
+    })
+
+    it('stops at its budget and says so', async () => {
+        expect(await store.searchText(searchRoot, '.', 'BATCH', 20, 0)).toEqual({ hits: [], outOfTime: true, cutLines: 0 })
+    })
+
+    it('stops at its budget among files it leaves out', async () => {
+        const binRoot = resolve(dataDir, 'only-binaries')
+        await mkdir(binRoot, { recursive: true })
+        for (let i = 0; i < 3; i++) await writeFile(resolve(binRoot, `image-${i}.png`), Buffer.from([0x89, 0x50, 0x00, 0x01]))
+        expect((await store.searchText(binRoot, '.', 'x', 20, 0)).outOfTime).toBe(true)
+    })
+
+    it('leaves out binary files and files over 1 MiB', async () => {
+        const skipRoot = resolve(dataDir, 'skipped')
+        await mkdir(skipRoot, { recursive: true })
+        await writeFile(resolve(skipRoot, 'blob.bin'), Buffer.from([0x4e, 0x45, 0x45, 0x44, 0x4c, 0x45, 0x00, 0x01]))
+        await writeFile(resolve(skipRoot, 'huge.log'), `NEEDLE\n${'z'.repeat(1024 * 1024)}`)
+        await writeFile(resolve(skipRoot, 'small.txt'), 'NEEDLE here')
+        expect((await store.searchText(skipRoot, '.', 'NEEDLE', 20)).hits).toEqual(['small.txt:1: NEEDLE here'])
     })
 })
 

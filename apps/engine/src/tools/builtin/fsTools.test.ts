@@ -65,9 +65,9 @@ describe('makeFsTools', () => {
 
     it('notes when the results hit the cap', async () => {
         const out = await run('box_search', { pattern: '^hit', path: '.', maxResults: 3 })
-        expect(out.split('\n')).toHaveLength(4)
-        expect(out).toMatch(/\n\(truncated at 3 results\)$/)
-        expect(await run('box_search', { pattern: '^alpha', path: '.', maxResults: 3 })).toBe('nested/a.txt:1: alpha')
+        expect(out.split('\n').filter(line => line.startsWith('many.txt:'))).toHaveLength(3)
+        expect(out).toContain('\n(truncated at 3 results)')
+        expect(await run('box_search', { pattern: '^alpha', path: 'nested', maxResults: 3 })).toBe('nested/a.txt:1: alpha')
     })
 
     it('refuses a path that leaves the root', async () => {

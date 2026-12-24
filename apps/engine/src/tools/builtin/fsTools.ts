@@ -71,7 +71,7 @@ export function makeFsTools({ prefix, label, rootDir, scope = {}, onWrite, image
             },
         }),
         [`${prefix}_search`]: tool({
-            description: `Search ${label} file contents with a regular expression. Returns matching lines as path:line: content. Skips node_modules and .git.`,
+            description: `Search ${label} file contents with a regular expression. Returns matching lines as path:line: content. Skips node_modules, .git, binaries and files over 1 MB, and matches a line on its first ${store.SEARCH_LINE_CHARS.toLocaleString('en-US')} characters.`,
             inputSchema: z.object({
                 ...scope,
                 pattern: z.string().describe('JavaScript regular expression to match against each line'),
@@ -87,10 +87,14 @@ export function makeFsTools({ prefix, label, rootDir, scope = {}, onWrite, image
                 }
                 const rootDir = await rootOf(input)
                 if (!existsSync(resolveWithin(rootDir, path))) return `Path not found: ${path}`
-                const hits = await store.searchText(rootDir, path, pattern, maxResults)
-                if (hits.length === 0) return 'No matches.'
-                const truncated = hits.length >= maxResults ? `\n(truncated at ${maxResults} results)` : ''
-                return hits.join('\n') + truncated
+                const { hits, outOfTime, cutLines } = await store.searchText(rootDir, path, pattern, maxResults)
+                const lineChars = store.SEARCH_LINE_CHARS.toLocaleString('en-US')
+                const body = hits.length > 0 ? hits.join('\n') : outOfTime ? '' : 'No matches.'
+                const notes = [
+                    hits.length >= maxResults ? `(truncated at ${maxResults} results)` : outOfTime ? `(search stopped after ${store.SEARCH_BUDGET_MS / 1000} s: narrow the path or the pattern)` : '',
+                    cutLines > 0 ? `(${cutLines} line${cutLines === 1 ? '' : 's'} over ${lineChars} characters ${cutLines === 1 ? 'was' : 'were'} searched on ${cutLines === 1 ? 'its' : 'their'} first ${lineChars} only)` : '',
+                ]
+                return [body, ...notes].filter(Boolean).join('\n')
             },
         }),
     }
