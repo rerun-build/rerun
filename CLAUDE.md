@@ -182,7 +182,8 @@ Whatever the size, it runs on the local stack only, never on production. For a r
   `@rerun/ui`, `@rerun/db`) changed shape
 - look at every capture, fix what the change broke, run the targeted check again
 - three failures of the machine in a row (port taken, `EMFILE`, a lock, the database down): stop and
-  say so with the output, instead of a fourth run
+  say so with the output, instead of a fourth run. A mistake in the command or the scenario (a missing
+  `.env` profile, a wrong selector) is fixed and does not count; a database that did not start gets one more try first
 - the final message shows the captures, what was clicked, the errors found, and says plainly what
   could not be tested
 

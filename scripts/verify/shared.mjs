@@ -16,6 +16,8 @@ export const WORKSPACE_NAME = (process.env.CONDUCTOR_WORKSPACE_NAME || basename(
 export const VIEWPORTS = { 375: { width: 375, height: 812 }, 768: { width: 768, height: 1024 }, 1440: { width: 1440, height: 900 } }
 export const SHORT_VIEWPORT = { width: 1440, height: 700 }
 const SERVER_READY_TIMEOUT_MS = 180_000
+// The first visit of a page is its compilation: 25 seconds on a fast machine, over 3 minutes on a busy one.
+const COLD_COMPILE_TIMEOUT_MS = 480_000
 
 const fromEngine = createRequire(join(REPO_ROOT, 'apps/engine/package.json'))
 const fromUi = createRequire(join(UI_DIR, 'package.json'))
@@ -52,7 +54,13 @@ export function localStack() {
     let status = supabase(['status', '-o', 'env'])
     if (!status.ok && process.platform === 'linux') {
         log('Starting the local Supabase stack.')
-        const started = supabase(['start'])
+        let started = supabase(['start'])
+        if (!started.ok) {
+            // A new machine reads its disk for the first time, and a container can miss its health check once.
+            log(`\`supabase start\` failed, trying once more:\n${lastLines(started.output)}`)
+            supabase(['stop'])
+            started = supabase(['start'])
+        }
         if (!started.ok) failEnvironment(`\`supabase start\` failed:\n${lastLines(started.output)}`)
         status = supabase(['status', '-o', 'env'])
     }
@@ -105,8 +113,18 @@ export function failSignIn(error, outDir) {
     failEnvironment(`The sign-in did not finish: ${error.message.split('\n')[0]}${hubErrors(outDir).text}`)
 }
 
+const readDotenv = () => (existsSync(join(UI_DIR, '.env')) ? readFileSync(join(UI_DIR, '.env'), 'utf8') : '')
+
+// A remote machine starts without a profile. An `.env` that already names a database is never replaced.
+function writeLocalProfile() {
+    log('No env profile on this machine: writing the local one.')
+    const run = spawnSync('pnpm', ['cloud', 'env:local'], { cwd: REPO_ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
+    if (run.status !== 0) failEnvironment(`\`pnpm cloud env:local\` failed:\n${lastLines(`${run.stdout ?? ''}${run.stderr ?? ''}`.trim())}`)
+}
+
 export function assertLocalProfile(stack) {
-    const dotenv = existsSync(join(UI_DIR, '.env')) ? readFileSync(join(UI_DIR, '.env'), 'utf8') : ''
+    if (process.platform === 'linux' && !/^NEXT_PUBLIC_SUPABASE_URL=/m.test(readDotenv()) && existsSync(join(REPO_ROOT, 'cloud/package.json'))) writeLocalProfile()
+    const dotenv = readDotenv()
     const profile = dotenv.match(/^# >>> rerun env profile: (\S+)/m)?.[1]
     if (profile !== 'local') fail(`apps/ui/.env is on the "${profile ?? 'unknown'}" profile. Run \`pnpm cloud env:local\` first, never test against production.`)
     const configured = dotenv.match(/^NEXT_PUBLIC_SUPABASE_URL=(.*)$/m)?.[1]?.trim()
@@ -273,8 +291,7 @@ export async function signIn(context, base, account) {
 
 // Spends the account's magic link in a page already open (a browser tab, the desktop app's window).
 export async function signInPage(page, base, account) {
-    // A cold `next dev` compiles the page on this first visit, past the default 30 seconds.
-    await page.goto(`${base}/auth/confirm?token_hash=${account.tokenHash}&type=magiclink`, { timeout: 180_000 })
+    await page.goto(`${base}/auth/confirm?token_hash=${account.tokenHash}&type=magiclink`, { timeout: COLD_COMPILE_TIMEOUT_MS })
     // The confirm page is in the browser's language: the submit button of the form that carries the
     // token, whatever it says. The onboarding layout around it has a form of its own.
     // On a `next dev` still compiling, the page can come up without its form: one reload brings it,
@@ -283,10 +300,10 @@ export async function signInPage(page, base, account) {
     try {
         await confirm.click({ timeout: 60_000 })
     } catch {
-        await page.reload({ timeout: 180_000 })
+        await page.reload({ timeout: COLD_COMPILE_TIMEOUT_MS })
         await confirm.click({ timeout: 120_000 })
     }
-    await page.waitForURL((url) => !url.pathname.startsWith('/auth'), { timeout: 180_000 })
+    await page.waitForURL((url) => !url.pathname.startsWith('/auth'), { timeout: COLD_COMPILE_TIMEOUT_MS })
 }
 
 // Records what goes wrong on a page into `report`. Returns what stops the recording.
