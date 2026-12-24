@@ -4,6 +4,7 @@ import { useTranslations } from 'use-intl'
 
 import { LAST_CONVERSATION } from '@/components/chat/conversation-pages'
 import { HomeScreen } from '@/components/home/HomeScreen'
+import { InTab } from '@/components/layout/InTab'
 import { useIsSplit } from '@/components/layout/PaneSize'
 import { AppText } from '@/components/ui/AppText'
 import { useChiefOfStaff } from '@/data/useForemanName'
@@ -16,7 +17,11 @@ export default function Home() {
     const chiefOfStaff = useChiefOfStaff()
     if (split && chiefOfStaff) return <Redirect href={{ pathname: '/chat/[id]', params: { id: LAST_CONVERSATION } }} />
     if (split) return <NothingOpen />
-    return <HomeScreen />
+    return (
+        <InTab>
+            <HomeScreen />
+        </InTab>
+    )
 }
 
 function NothingOpen() {

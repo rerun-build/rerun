@@ -1,41 +1,49 @@
-import { TabList, Tabs, TabSlot, TabTrigger } from 'expo-router/ui'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { TAB_ICONS } from '@rerun/cloud-mobile/tab-icons'
+import { NativeTabs } from 'expo-router/native-tabs'
 import { useTranslations } from 'use-intl'
 
 import { useAuth } from '@/auth/AuthProvider'
-import { InTab } from '@/components/layout/InTab'
 import { useIsSplit } from '@/components/layout/PaneSize'
-import { TabBar, TabButton, tabBarHeight } from '@/components/layout/TabBar'
+import { useTheme } from '@/theme/theme'
+import { withAlpha } from '@/theme/tokens'
 
-// The Home and the places of the workspace, one tap apart on a phone. A wide window (an iPad) draws none:
-// its rail beside the list reaches them. The files are named `-tab` so they leave `/brain`, `/vault` and
-// `/settings` to the stack, where a conversation or a link opens them over everything.
+// The Home and the places of the workspace, one tap apart on a phone: the system's tab bar, icons only,
+// each read by its name. A wide window (an iPad) hides it, its rail beside the list reaching them, and
+// keeps the screens where they are so crossing the width keeps them. The files are named `-tab` so they
+// leave `/brain`, `/vault` and `/settings` to the stack, where a conversation or a link opens them over
+// everything.
 export default function HomeTabs() {
     const t = useTranslations('mobileHome')
-    const insets = useSafeAreaInsets()
+    const theme = useTheme()
     const split = useIsSplit()
     const features = useAuth().me?.workspace.features
     return (
-        <Tabs options={{ backBehavior: 'initialRoute' }} style={{ flex: 1 }}>
-            <InTab barHeight={split ? null : tabBarHeight(insets.bottom)}>
-                <TabSlot />
-            </InTab>
-            <TabList asChild>
-                <TabBar hidden={split}>
-                    <TabTrigger name="index" href="/" asChild>
-                        <TabButton icon="users" label={t('rail.coworkers')} />
-                    </TabTrigger>
-                    <TabTrigger name="brain-tab" href="/brain-tab" asChild>
-                        <TabButton icon="brain" label={t('rail.brain')} hidden={features?.brain === false} />
-                    </TabTrigger>
-                    <TabTrigger name="vault-tab" href="/vault-tab" asChild>
-                        <TabButton icon="lock-keyhole" label={t('rail.vault')} hidden={features?.vault === false} />
-                    </TabTrigger>
-                    <TabTrigger name="settings-tab" href="/settings-tab" asChild>
-                        <TabButton icon="settings" label={t('rail.settings')} />
-                    </TabTrigger>
-                </TabBar>
-            </TabList>
-        </Tabs>
+        <NativeTabs
+            hidden={split}
+            backBehavior="initialRoute"
+            labelVisibilityMode="unlabeled"
+            tintColor={theme.foreground}
+            iconColor={{ default: theme.mutedForeground, selected: theme.foreground }}
+            backgroundColor={theme.background}
+            indicatorColor={theme.muted}
+            rippleColor={withAlpha(theme.foreground, 0.08)}
+        >
+            <NativeTabs.Trigger name="index" accessibilityLabel={t('rail.coworkers')}>
+                <NativeTabs.Trigger.Icon sf="person.2" src={TAB_ICONS.users} />
+                <NativeTabs.Trigger.Label hidden />
+            </NativeTabs.Trigger>
+            <NativeTabs.Trigger name="brain-tab" hidden={features?.brain === false} accessibilityLabel={t('rail.brain')}>
+                <NativeTabs.Trigger.Icon sf="brain" src={TAB_ICONS.brain} />
+                <NativeTabs.Trigger.Label hidden />
+            </NativeTabs.Trigger>
+            <NativeTabs.Trigger name="vault-tab" hidden={features?.vault === false} accessibilityLabel={t('rail.vault')}>
+                <NativeTabs.Trigger.Icon sf="lock" src={TAB_ICONS['lock-keyhole']} />
+                <NativeTabs.Trigger.Label hidden />
+            </NativeTabs.Trigger>
+            <NativeTabs.Trigger name="settings-tab" accessibilityLabel={t('rail.settings')}>
+                <NativeTabs.Trigger.Icon sf="gearshape" src={TAB_ICONS.settings} />
+                <NativeTabs.Trigger.Label hidden />
+            </NativeTabs.Trigger>
+        </NativeTabs>
     )
 }

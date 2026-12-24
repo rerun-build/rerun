@@ -14,6 +14,9 @@ jest.mock('@/components/ui/NativeMenu', () => {
     const Pass = ({ children }: { children?: ReactNode }) => children ?? null
     return { NativeMenu: Pass, ValueMenu: () => null, MenuItem: () => null, MenuToggle: () => null, MenuSection: Pass, SubMenu: Pass, CircleTrigger: () => null }
 })
+// Jest's window is as wide as an iPad's: a phone unless a test says otherwise.
+let mockSplit = false
+jest.mock('@/components/layout/PaneSize', () => ({ ...jest.requireActual('@/components/layout/PaneSize'), useIsSplit: () => mockSplit }))
 let mockReferral: { link: string } | null = null
 jest.mock('@/data/useReferral', () => ({ useReferral: () => ({ value: mockReferral }) }))
 jest.mock('@/data/useBrand', () => ({ useLegalUrl: () => null }))
@@ -37,6 +40,7 @@ describe('the preferences', () => {
         jest.mocked(router.back).mockClear()
         mockSignOut.mockClear()
         mockReferral = null
+        mockSplit = false
     })
 
     it('invites friends only where the workspace can refer', async () => {
@@ -52,16 +56,26 @@ describe('the preferences', () => {
         await render(<PreferencesSheet />)
         expect(screen.getByLabelText('Close')).toBeTruthy()
         await render(
-            <InTab barHeight={52}>
+            <InTab>
                 <PreferencesSheet />
             </InTab>
         )
         expect(screen.queryByLabelText('Close')).toBeNull()
     })
 
+    it('closes again once the window widens past the tab bar', async () => {
+        mockSplit = true
+        await render(
+            <InTab>
+                <PreferencesSheet />
+            </InTab>
+        )
+        expect(screen.getByLabelText('Close')).toBeTruthy()
+    })
+
     it('signs out from the tab without going back first', async () => {
         await render(
-            <InTab barHeight={52}>
+            <InTab>
                 <PreferencesSheet />
             </InTab>
         )

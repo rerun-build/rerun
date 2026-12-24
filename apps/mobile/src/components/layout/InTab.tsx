@@ -1,5 +1,7 @@
-import { createContext, use, useMemo, type ReactNode } from 'react'
-import { SafeAreaInsetsContext, useSafeAreaInsets } from 'react-native-safe-area-context'
+import { createContext, use, type ReactNode } from 'react'
+import { SafeAreaProvider } from 'react-native-safe-area-context'
+
+import { useIsSplit } from '@/components/layout/PaneSize'
 
 const InTabContext = createContext(false)
 
@@ -8,15 +10,15 @@ export function useInTab(): boolean {
     return use(InTabContext)
 }
 
-// The tab bar floats over the bottom of its screens: under it, the bottom inset is the bar's height, so
-// what a screen keeps above the home indicator (a search, a dock lifted by the keyboard) sits above the bar.
-// No bar (`null`, a wide window): the screens stay where they are in the tree, so crossing the width keeps them.
-export function InTab({ barHeight, children }: { barHeight: number | null; children: ReactNode }) {
-    const insets = useSafeAreaInsets()
-    const tabInsets = useMemo(() => (barHeight === null ? insets : { ...insets, bottom: barHeight }), [insets, barHeight])
+// A screen of the system's tab bar, which floats over its bottom: a safe area of its own, measured on the
+// screen's view, counts the bar, so what a screen keeps above the home indicator (a search, a dock lifted
+// by the keyboard) sits above the bar. A wide window hides the bar and opens these places from its rail
+// instead: a screen of a tab left open when the window widens is no tab anymore (its Back, its Close).
+export function InTab({ children }: { children: ReactNode }) {
+    const split = useIsSplit()
     return (
-        <InTabContext value={barHeight !== null}>
-            <SafeAreaInsetsContext.Provider value={tabInsets}>{children}</SafeAreaInsetsContext.Provider>
+        <InTabContext value={!split}>
+            <SafeAreaProvider>{children}</SafeAreaProvider>
         </InTabContext>
     )
 }
