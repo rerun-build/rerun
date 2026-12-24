@@ -18,6 +18,7 @@ import { generalHref, LAST_CONVERSATION } from '@/components/chat/conversation-p
 import { CoworkerRow, HOME_GUTTER } from '@/components/home/CoworkerRow'
 import { ForemanRow } from '@/components/home/ForemanRow'
 import { HomeBottomBar, bottomBarInset } from '@/components/home/HomeBottomBar'
+import { TAB_BAR_GAP } from '@/components/ui/BottomSearchBar'
 import { HomeHeader } from '@/components/home/HomeHeader'
 import { HomeSkeleton } from '@/components/home/HomeSkeleton'
 import { MachineBanner } from '@/components/home/MachineBanner'
@@ -56,8 +57,8 @@ export function HomeScreen({ sidebar = false }: { sidebar?: boolean }) {
     const insets = useSafeAreaInsets()
     const pane = usePaneInsets()
     const topBar = usePaneInsets({ clearWindowControls: true })
-    // Under the tab bar, the bottom inset is the bar itself: the search sits just above it.
-    const searchBottom = useInTab() ? insets.bottom + spacing.sm : bottomBarInset(insets.bottom)
+    // Under the tab bar, the bottom inset is the bar itself: the search sits above it as every bottom search does.
+    const searchBottom = useInTab() ? insets.bottom + TAB_BAR_GAP : bottomBarInset(insets.bottom)
     const { session, me } = useAuth()
     const board = useBoard()
     const inbox = useInbox()

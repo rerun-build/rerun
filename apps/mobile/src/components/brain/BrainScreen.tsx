@@ -6,7 +6,7 @@ import { useTranslations } from 'use-intl'
 
 import { fetchSharedTables, seedBrain } from '@/api/brain'
 import { filesInBox, matches, pagesInBox, pagesTab } from '@/components/brain/brain-model'
-import { BRAIN, BrainHeader, BrainScroll, BrainSectionHeader, EmptyState, KeyboardDock, PageIcon, RowCount, TreeRow } from '@/components/brain/BrainParts'
+import { BRAIN, BrainHeader, BrainScroll, BrainSectionHeader, EmptyState, PageIcon, RowCount, TreeRow } from '@/components/brain/BrainParts'
 import { openSharedFile, SharedFolder, useImportFiles } from '@/components/brain/SharedFolder'
 import { useCaller } from '@/auth/useCaller'
 import { useBrain, useBrainRead } from '@/components/brain/useBrain'
@@ -14,17 +14,17 @@ import { useReloadOnReturn } from '@/lib/reload-on-return'
 import { useInTab } from '@/components/layout/InTab'
 import { usePaneSize } from '@/components/layout/PaneSize'
 import { AppText } from '@/components/ui/AppText'
+import { BOTTOM_SEARCH_HEIGHT, BottomSearchBar, TAB_BAR_GAP } from '@/components/ui/BottomSearchBar'
 import { CountBadge } from '@/components/ui/CountBadge'
 import { CircleTrigger, MenuItem, NativeMenu } from '@/components/ui/NativeMenu'
 import { Icon, type IconName } from '@/components/ui/Icon'
 import { PillButton } from '@/components/ui/PillButton'
-import { SearchField } from '@/components/ui/SearchField'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { TextField } from '@/components/ui/TextField'
 import { GlassSurface } from '@/components/ui/GlassSurface'
 import { offsetFromStart, offsetOfPage } from '@/lib/reading-direction'
 import { useTheme } from '@/theme/theme'
-import { radius, spacing } from '@/theme/tokens'
+import { spacing } from '@/theme/tokens'
 
 export type BrainTab = 'pages' | 'skills' | 'files' | 'data'
 
@@ -99,7 +99,7 @@ export function BrainScreen() {
             )}
             {empty && (seeding ? <SeedingBrain /> : <EmptyBrain onSeeded={() => setSeeding(true)} />)}
             {showTabs && searching && (
-                <BrainScroll bottom={64}>
+                <BrainScroll bottom={BOTTOM_SEARCH_HEIGHT + TAB_BAR_GAP}>
                     <SearchResults brain={ready} query={query} />
                 </BrainScroll>
             )}
@@ -116,7 +116,7 @@ export function BrainScreen() {
                 >
                     {TABS.map(entry => (
                         <View key={entry.id} style={{ width }}>
-                            <BrainScroll bottom={64}>
+                            <BrainScroll bottom={BOTTOM_SEARCH_HEIGHT + TAB_BAR_GAP}>
                                 {entry.id === 'pages' && <PagesTab brain={ready} />}
                                 {entry.id === 'skills' && <SkillsTab brain={ready} />}
                                 {entry.id === 'files' && <SharedFolder path="" depth={0} />}
@@ -130,18 +130,19 @@ export function BrainScreen() {
             <BrainHeader onBack={inTab ? undefined : () => router.back()} title={showTabs ? undefined : t('title')} center={showTabs ? <BrainTabs tab={tab} onTab={goTo} /> : undefined} />
 
             {showTabs && (
-                <KeyboardDock>
-                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-                        <GlassSurface style={{ flex: 1, borderRadius: radius.pill, overflow: 'hidden' }}>
-                            <SearchField value={query} onChangeText={setQuery} placeholder={t('search')} />
-                        </GlassSurface>
+                <BottomSearchBar
+                    value={query}
+                    onChangeText={setQuery}
+                    placeholder={t('search')}
+                    inset={BRAIN.gutter}
+                    trailing={
                         <NativeMenu glass="circle" label={t('compose')} trigger={<CircleTrigger symbol="pencil" />}>
                             <MenuItem label={t('newPage')} icon="file-text" onPress={() => router.push('/brain/new-page')} />
                             {ready.skillsAvailable && <MenuItem label={t('createSkill')} icon="layers" onPress={() => router.push('/brain/new-skill')} />}
                             <MenuItem label={t('importFiles')} icon="upload" onPress={() => void importFiles.pick('').then(count => count > 0 && goTo('files'))} />
                         </NativeMenu>
-                    </View>
-                </KeyboardDock>
+                    }
+                />
             )}
         </View>
     )
