@@ -1830,6 +1830,23 @@
             "serial": false
         },
         {
+            "name": "get_brain_skill",
+            "description": "Read one skill of the Brain (list_brain_skills) in full: its `body`, the paths of the `files` it bundles, who uses it and who may edit it. get_skill reads only the skills of one coworker.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "slug": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "slug"
+                ]
+            },
+            "kind": "hub",
+            "serial": false
+        },
+        {
             "name": "share_skill_to_brain",
             "description": "Move a coworker's own skill into the Brain, so other coworkers use the same copy instead of copies that drift apart. The coworker it comes from keeps using it. Without `boxes`, `coworkers` or `wholeWorkspace` it is used by that coworker alone; widen it here or later with set_brain_skill_audience. A skill an app installed cannot be shared.",
             "inputSchema": {
@@ -2258,9 +2275,10 @@
         },
         {
             "name": "brain_skills",
-            "description": "The skills of the Brain, one copy several coworkers share: list them, share a coworker's skill into it, change who uses one, delete one.",
+            "description": "The skills of the Brain, one copy several coworkers share: list them, read one, share a coworker's skill into it, change who uses one, delete one.",
             "tools": [
                 "list_brain_skills",
+                "get_brain_skill",
                 "share_skill_to_brain",
                 "set_brain_skill_audience",
                 "delete_brain_skill"

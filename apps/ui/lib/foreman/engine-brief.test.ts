@@ -109,9 +109,10 @@ describe('foremanEngineBrief', () => {
     it('hands the tools of the Brain skills only to a box whose skills have an audience', () => {
         expect(brief.tools.map(tool => tool.name)).not.toContain('share_skill_to_brain')
         const names = foremanEngineBrief(state, { vault: true, brainSkills: true }).tools.map(tool => tool.name)
-        expect(names).toEqual(expect.arrayContaining(['list_brain_skills', 'share_skill_to_brain', 'set_brain_skill_audience', 'delete_brain_skill']))
+        expect(names).toEqual(expect.arrayContaining(['list_brain_skills', 'get_brain_skill', 'share_skill_to_brain', 'set_brain_skill_audience', 'delete_brain_skill']))
         expect(brief.tools.map(tool => tool.name)).not.toContain('delete_brain_skill')
-        expect(foremanCheckinBrief(state, 'pulse', { brainSkills: true }).tools.map(tool => tool.name)).toEqual(expect.arrayContaining(['list_brain_skills']))
+        expect(brief.tools.map(tool => tool.name)).not.toContain('get_brain_skill')
+        expect(foremanCheckinBrief(state, 'pulse', { brainSkills: true }).tools.map(tool => tool.name)).toEqual(expect.arrayContaining(['list_brain_skills', 'get_brain_skill']))
         expect(foremanCheckinBrief(state, 'pulse', { brainSkills: true }).tools.map(tool => tool.name)).not.toContain('set_brain_skill_audience')
         expect(foremanCheckinBrief(state, 'pulse', { brainSkills: true }).tools.map(tool => tool.name)).not.toContain('delete_brain_skill')
     })

@@ -121,6 +121,7 @@
         "upsert_skill": "כתיבת מיומנות",
         "delete_skill": "מחיקת מיומנות",
         "list_brain_skills": "רשימת מיומנויות ה-Brain",
+        "get_brain_skill": "קריאת מיומנות מה-Brain",
         "share_skill_to_brain": "שיתוף מיומנות ב-Brain",
         "set_brain_skill_audience": "בחירת מי משתמש במיומנות",
         "delete_brain_skill": "מחיקת מיומנות מה-Brain",

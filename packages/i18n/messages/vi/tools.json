@@ -121,6 +121,7 @@
         "upsert_skill": "Ghi skill",
         "delete_skill": "Xóa skill",
         "list_brain_skills": "Liệt kê skill của Brain",
+        "get_brain_skill": "Đọc skill của Brain",
         "share_skill_to_brain": "Chia sẻ skill lên Brain",
         "set_brain_skill_audience": "Chọn ai dùng một skill",
         "delete_brain_skill": "Xóa skill của Brain",

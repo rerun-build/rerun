@@ -121,6 +121,7 @@
         "upsert_skill": "Записати навичку",
         "delete_skill": "Видалити навичку",
         "list_brain_skills": "Список навичок Brain",
+        "get_brain_skill": "Прочитати навичку Brain",
         "share_skill_to_brain": "Поділитися навичкою в Brain",
         "set_brain_skill_audience": "Обрати, хто користується навичкою",
         "delete_brain_skill": "Видалити навичку Brain",

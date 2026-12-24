@@ -121,6 +121,7 @@
         "upsert_skill": "스킬 쓰기",
         "delete_skill": "스킬 삭제",
         "list_brain_skills": "브레인 스킬 목록",
+        "get_brain_skill": "브레인 스킬 읽기",
         "share_skill_to_brain": "브레인에 스킬 공유",
         "set_brain_skill_audience": "스킬 사용 대상 선택",
         "delete_brain_skill": "브레인 스킬 삭제",

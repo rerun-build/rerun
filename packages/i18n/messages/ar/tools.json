@@ -121,6 +121,7 @@
         "upsert_skill": "كتابة مهارة",
         "delete_skill": "حذف مهارة",
         "list_brain_skills": "عرض مهارات Brain",
+        "get_brain_skill": "قراءة مهارة من Brain",
         "share_skill_to_brain": "مشاركة مهارة مع Brain",
         "set_brain_skill_audience": "اختيار من يستخدم مهارة",
         "delete_brain_skill": "حذف مهارة من Brain",

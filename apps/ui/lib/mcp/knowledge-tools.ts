@@ -168,6 +168,25 @@ export const KNOWLEDGE_TOOL_DEFS = [
         inputSchema: { type: 'object', properties: {} },
     },
     {
+        name: 'get_brain_skill',
+        description: 'Read one skill of the Brain (list_brain_skills) in full: its `body`, the paths of the `files` it bundles, who uses it and who may edit it. get_skill reads only the skills of one coworker.',
+        inputSchema: { type: 'object', properties: { slug: { type: 'string' } }, required: ['slug'] },
+    },
+    {
+        name: 'update_brain_skill',
+        description:
+            'Change what a skill of the Brain says, for every coworker that uses it: the new `body` and/or `description` replace the old ones, its files stay. The version before is kept in its history in the Brain, signed by the member behind the key. Same right as Edit in the Brain.',
+        inputSchema: {
+            type: 'object',
+            properties: {
+                slug: { type: 'string' },
+                body: { type: 'string', description: 'The whole new text of the skill, in markdown.' },
+                description: { type: 'string', description: 'When coworkers should use it.' },
+            },
+            required: ['slug'],
+        },
+    },
+    {
         name: 'share_skill_to_brain',
         description:
             "Move a coworker's own skill into the Brain, so other coworkers use the same copy instead of copies that drift apart. The coworker it comes from keeps using it. Without `boxes`, `coworkers` or `wholeWorkspace` it is used by that coworker alone; widen it here or later with set_brain_skill_audience. A skill an app installed cannot be shared.",

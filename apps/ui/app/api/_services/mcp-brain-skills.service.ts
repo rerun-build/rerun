@@ -2,10 +2,12 @@ import 'server-only'
 
 import { visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
 import { assertPermission } from '@/app/api/_auth/permissions'
-import { deleteBrainSkill, EngineRequestError, listBrainSkills, readBrainSkill, shareSkillToBrain } from '@/lib/engine/client'
-import { asStringArray, requireConfirmation, requireString } from '@/lib/mcp/args'
+import { memberBrainAuthor } from '@/app/api/_auth/signature'
+import { deleteBrainSkill, EngineRequestError, listBrainSkills, readBrainSkill, shareSkillToBrain, updateBrainSkill } from '@/lib/engine/client'
+import { asString, asStringArray, requireConfirmation, requireString } from '@/lib/mcp/args'
+import { memberBehindKey, memberEmailOf } from '@/lib/mcp/member'
 import type { SkillAudience } from '@/lib/brain/skill-audience'
-import type { BrainSkill } from '@rerun/contracts'
+import { brainSkillUpdateSchema, type BrainSkill, type BrainSkillUpdate } from '@rerun/contracts'
 import { engineAudienceOf, hubSkillOf, readAudienceDirectory, requireSkillAudience, saveSkillAudience, type AudienceDirectory } from './brain-skill-audience.service'
 import { resolveAgentTarget } from './chat.service'
 import { dispatchConversationTool } from './mcp-conversations.service'
@@ -71,6 +73,44 @@ async function listSkills(actor: Actor) {
     const [skills, directory] = await Promise.all([listBrainSkills(conn).catch(err => Promise.reject(skillError(err, ''))), readAudienceDirectory(actor.workspaceId)])
     const visible = await visibleTo(actor, directory)
     return { skills: skills.map(skill => skillView(hubSkillOf(skill, directory), directory, visible)) }
+}
+
+// What the skill says and the files it bundles (their paths: their content stays on the machine).
+function contentView(skill: BrainSkill, directory: AudienceDirectory, visible: { boxes: ReadonlySet<string>; coworkers: ReadonlySet<string> }) {
+    return { ...skillView(skill, directory, visible), body: skill.body, files: skill.files, addedAt: skill.addedAt, updatedAt: skill.updatedAt }
+}
+
+async function getSkill(actor: Actor, args: Record<string, unknown>) {
+    await assertPermission(actor, 'brain.read')
+    const slug = requireString(args.slug, 'slug')
+    const conn = await workspaceMachine(actor.workspaceId)
+    const [skill, directory] = await Promise.all([readBrainSkill(conn, slug).catch(err => Promise.reject(skillError(err, slug))), readAudienceDirectory(actor.workspaceId)])
+    const visible = await visibleTo(actor, directory)
+    return contentView(hubSkillOf(skill, directory), directory, visible)
+}
+
+// A null or empty field is one the caller did not pass, as for every other tool of this server.
+function readSkillUpdate(args: Record<string, unknown>): BrainSkillUpdate {
+    const body = asString(args.body)
+    const description = asString(args.description)
+    if (body === undefined && description === undefined) throw new Error('Pass body, description or both: the new text replaces the old one.')
+    const patch = brainSkillUpdateSchema.safeParse({ body, description })
+    if (!patch.success) throw new Error('body is the whole text of the skill and cannot be empty.')
+    return patch.data
+}
+
+// The same change as Edit in the Brain: the machine keeps the version before it in the skill's history,
+// signed by the member behind the key. Its files stay as they are.
+async function updateSkill(actor: Actor, args: Record<string, unknown>) {
+    await assertPermission(actor, 'brain.approve')
+    const slug = requireString(args.slug, 'slug')
+    const patch = readSkillUpdate(args)
+    const member = memberBehindKey(actor)
+    const conn = await workspaceMachine(actor.workspaceId)
+    const author = await memberBrainAuthor(member, await memberEmailOf(member))
+    const [updated, directory] = await Promise.all([updateBrainSkill(conn, slug, { ...patch, author }).catch(err => Promise.reject(skillError(err, slug))), readAudienceDirectory(actor.workspaceId)])
+    const visible = await visibleTo(actor, directory)
+    return { updated: true, skill: contentView(hubSkillOf(updated, directory), directory, visible) }
 }
 
 async function shareSkill(actor: Actor, args: Record<string, unknown>) {
@@ -149,6 +189,10 @@ export async function dispatchBrainSkillTool(actor: Actor, name: string, args: R
     switch (name) {
         case 'list_brain_skills':
             return listSkills(actor)
+        case 'get_brain_skill':
+            return getSkill(actor, args)
+        case 'update_brain_skill':
+            return updateSkill(actor, args)
         case 'share_skill_to_brain':
             return shareSkill(actor, args)
         case 'set_brain_skill_audience':

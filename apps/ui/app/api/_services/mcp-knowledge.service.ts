@@ -3,7 +3,7 @@ import 'server-only'
 import { BRAIN_SEARCH_MAX_HITS, brainPageTypeSchema, ENGINE_CAPABILITY_BRAIN_SEARCH, ENGINE_CAPABILITY_MEMORY_UPDATE, MAX_MEMORY_CHARS, brainSlugSchema, normalizeBrainTags, splitStoragePath, type BrainPageSummary, type Memory } from '@rerun/contracts'
 
 import { assertSpaceAccess, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
-import { brainAuthorOf } from '@/app/api/_auth/signature'
+import { memberBrainAuthor } from '@/app/api/_auth/signature'
 import { agentFilesBase, deleteBrainPage, deleteMemory, EngineRequestError, getEngineHealth, listBrainPages, listFiles, listMemories, readBrainPage, recallMemories, searchBrain, setBrainFileMeta, setBrainPageMeta, SHARED_FILES_BASE, supportsBrainSearch, supportsMemoryUpdate, updateMemory, writeBrainPage } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
 import { readTextFilePage } from '@/lib/files/text-page'
@@ -189,7 +189,7 @@ async function writePage(actor: Actor, args: Record<string, unknown>) {
     const spaceId = asString(args.spaceId)
     if (spaceId) await assertSpaceAccess(spaceId, 'use', actor)
     const conn = await workspaceMachine(actor.workspaceId)
-    const author = await brainAuthorOf({ userId: member.userId, organizationStaff: member.organizationStaff, workspace: { id: member.workspaceId }, email: await memberEmailOf(member) })
+    const author = await memberBrainAuthor(member, await memberEmailOf(member))
 
     const written = await writeBrainPage(conn, slug, { ...page, author }).catch(err => Promise.reject(brainError(err, slug)))
     const answer = (detail: typeof written) => ({ slug, hash: detail.page.hash, title: detail.page.title, spaceId: detail.page.spaceId, created: page.baseHash === null })
@@ -253,7 +253,7 @@ async function fileInBox(actor: Actor, args: Record<string, unknown>) {
     const files = paths.filter(path => existing.has(path))
     notFound.push(...paths.filter(path => !existing.has(path)).map(path => `shared:${path}`))
     if (files.length) {
-        const author = actor.kind === 'user' ? await brainAuthorOf({ userId: actor.userId, organizationStaff: actor.organizationStaff, workspace: { id: actor.workspaceId }, email: await memberEmailOf(actor) }) : undefined
+        const author = actor.kind === 'user' ? await memberBrainAuthor(actor, await memberEmailOf(actor)) : undefined
         await setBrainFileMeta(conn, { paths: files, spaceId, ...(author ? { author } : {}) })
     }
 

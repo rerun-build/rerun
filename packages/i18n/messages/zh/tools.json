@@ -121,6 +121,7 @@
         "upsert_skill": "写入技能",
         "delete_skill": "删除技能",
         "list_brain_skills": "列出 Brain 技能",
+        "get_brain_skill": "读取 Brain 技能",
         "share_skill_to_brain": "将技能共享到 Brain",
         "set_brain_skill_audience": "选择技能使用者",
         "delete_brain_skill": "删除 Brain 技能",

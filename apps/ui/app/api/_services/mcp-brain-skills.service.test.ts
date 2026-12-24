@@ -13,6 +13,7 @@ const mocks = vi.hoisted(() => ({
     listBrainSkills: vi.fn(),
     shareSkillToBrain: vi.fn(),
     deleteBrainSkill: vi.fn(),
+    updateBrainSkill: vi.fn(),
     readAudienceDirectory: vi.fn(),
     requireSkillAudience: vi.fn(),
     saveSkillAudience: vi.fn(),
@@ -32,7 +33,9 @@ class AccessDeniedError extends Error {
     }
 }
 
-vi.mock('@/lib/engine/client', () => ({ EngineRequestError, readBrainSkill: mocks.readBrainSkill, listBrainSkills: mocks.listBrainSkills, shareSkillToBrain: mocks.shareSkillToBrain, deleteBrainSkill: mocks.deleteBrainSkill }))
+vi.mock('@/lib/engine/client', () => ({ EngineRequestError, readBrainSkill: mocks.readBrainSkill, listBrainSkills: mocks.listBrainSkills, shareSkillToBrain: mocks.shareSkillToBrain, deleteBrainSkill: mocks.deleteBrainSkill, updateBrainSkill: mocks.updateBrainSkill }))
+vi.mock('@/lib/mcp/member', () => ({ memberBehindKey: (actor: Actor) => actor, memberEmailOf: async () => 'ada@octo.test' }))
+vi.mock('@/app/api/_auth/signature', () => ({ memberBrainAuthor: async (member: { organizationStaff?: boolean }, email: string | null) => (member.organizationStaff ? 'user:Octocrew' : `user:${email}`) }))
 vi.mock('./chat.service', () => ({ resolveAgentTarget: mocks.resolveAgentTarget }))
 vi.mock('./workspace-engine.service', async () => ({ getWorkspaceConnection: mocks.getWorkspaceConnection, ...(await import('./no-engine-error')) }))
 vi.mock('./mcp-conversations.service', () => ({ dispatchConversationTool: mocks.dispatchConversationTool }))
@@ -161,5 +164,63 @@ describe('list_brain_skills', () => {
         mocks.listBrainSkills.mockResolvedValue([skill(null, ['engine-assistant', 'engine-ivy'])])
         const out = (await dispatchBrainSkillTool(MEMBER, 'list_brain_skills', {})) as { skills: { editors: unknown }[] }
         expect(out.skills[0].editors).toEqual([{ id: 'assistant', name: 'Assistant' }])
+    })
+})
+
+describe('get_brain_skill', () => {
+    it('reads the text and the files of a skill of the Brain, with who uses it', async () => {
+        mocks.readBrainSkill.mockResolvedValue({ ...skill({ boxes: ['box-site'], coworkers: [] }), body: 'Check the hold points.', files: ['references/points.md'] })
+        await expect(dispatchBrainSkillTool(VIEWER, 'get_brain_skill', { slug: 'planning-qc' })).resolves.toMatchObject({
+            slug: 'planning-qc',
+            body: 'Check the hold points.',
+            files: ['references/points.md'],
+            audience: { wholeWorkspace: false, boxes: [{ id: 'box-site', name: 'Site' }] },
+        })
+        expect(mocks.readBrainSkill).toHaveBeenCalledWith(conn, 'planning-qc')
+    })
+
+    it('says the Brain has no such skill when the machine answers 404', async () => {
+        mocks.readBrainSkill.mockRejectedValue(new EngineRequestError('not found', 404))
+        await expect(dispatchBrainSkillTool(MEMBER, 'get_brain_skill', { slug: 'nope' })).rejects.toThrow('No skill "nope" in the Brain')
+    })
+})
+
+describe('update_brain_skill', () => {
+    it('changes the text as the Brain does, signed by the member behind the key', async () => {
+        mocks.updateBrainSkill.mockResolvedValue({ ...skill(null), body: 'New text.' })
+        const out = (await dispatchBrainSkillTool(MEMBER, 'update_brain_skill', { slug: 'planning-qc', body: 'New text.' })) as { updated: boolean; skill: { body: string } }
+        expect(out).toMatchObject({ updated: true, skill: { body: 'New text.' } })
+        expect(mocks.updateBrainSkill).toHaveBeenCalledWith(conn, 'planning-qc', { body: 'New text.', description: undefined, author: 'user:ada@octo.test' })
+    })
+
+    it('signs with the brand when the staff of an organization changes it', async () => {
+        mocks.updateBrainSkill.mockResolvedValue(skill(null))
+        await dispatchBrainSkillTool({ ...ADMIN, organizationStaff: true }, 'update_brain_skill', { slug: 'planning-qc', description: 'Before a pour.' })
+        expect(mocks.updateBrainSkill).toHaveBeenCalledWith(conn, 'planning-qc', { body: undefined, description: 'Before a pour.', author: 'user:Octocrew' })
+    })
+
+    it('reads a null or empty field as one left out, never as a description to erase', async () => {
+        mocks.updateBrainSkill.mockResolvedValue(skill(null))
+        await dispatchBrainSkillTool(ADMIN, 'update_brain_skill', { slug: 'planning-qc', body: 'New text.', description: null })
+        expect(mocks.updateBrainSkill).toHaveBeenLastCalledWith(conn, 'planning-qc', { body: 'New text.', description: undefined, author: 'user:ada@octo.test' })
+        await dispatchBrainSkillTool(ADMIN, 'update_brain_skill', { slug: 'planning-qc', body: null, description: 'Before a pour.' })
+        expect(mocks.updateBrainSkill).toHaveBeenLastCalledWith(conn, 'planning-qc', { body: undefined, description: 'Before a pour.', author: 'user:ada@octo.test' })
+        await expect(dispatchBrainSkillTool(ADMIN, 'update_brain_skill', { slug: 'planning-qc', body: null, description: '' })).rejects.toThrow('Pass body, description or both')
+    })
+
+    it('refuses a call that changes nothing, or empties the text', async () => {
+        await expect(dispatchBrainSkillTool(ADMIN, 'update_brain_skill', { slug: 'planning-qc' })).rejects.toThrow('Pass body, description or both')
+        await expect(dispatchBrainSkillTool(ADMIN, 'update_brain_skill', { slug: 'planning-qc', body: '  ' })).rejects.toThrow('cannot be empty')
+        expect(mocks.updateBrainSkill).not.toHaveBeenCalled()
+    })
+
+    it('refuses a role without brain.approve', async () => {
+        await expect(dispatchBrainSkillTool(VIEWER, 'update_brain_skill', { slug: 'planning-qc', body: 'x' })).rejects.toMatchObject({ code: 'missingPermission' })
+        expect(mocks.updateBrainSkill).not.toHaveBeenCalled()
+    })
+
+    it('says the Brain has no such skill when the machine answers 404', async () => {
+        mocks.updateBrainSkill.mockRejectedValue(new EngineRequestError('not found', 404))
+        await expect(dispatchBrainSkillTool(ADMIN, 'update_brain_skill', { slug: 'nope', body: 'x' })).rejects.toThrow('No skill "nope" in the Brain')
     })
 })

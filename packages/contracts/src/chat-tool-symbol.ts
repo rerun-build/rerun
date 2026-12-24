@@ -143,6 +143,7 @@ const SYMBOL_OF_TOOL: Record<LabelledTool, ToolSymbol> = {
     upsert_skill: 'book',
     delete_skill: 'trash',
     list_brain_skills: 'brain',
+    get_brain_skill: 'book',
     share_skill_to_brain: 'share',
     set_brain_skill_audience: 'users',
     delete_brain_skill: 'trash',

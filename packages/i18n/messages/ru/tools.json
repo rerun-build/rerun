@@ -121,6 +121,7 @@
         "upsert_skill": "Запись навыка",
         "delete_skill": "Удаление навыка",
         "list_brain_skills": "Навыки Brain",
+        "get_brain_skill": "Чтение навыка Brain",
         "share_skill_to_brain": "Навык в Brain",
         "set_brain_skill_audience": "Кому доступен навык",
         "delete_brain_skill": "Удаление навыка Brain",

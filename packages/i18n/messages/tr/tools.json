@@ -121,6 +121,7 @@
         "upsert_skill": "Skill yaz",
         "delete_skill": "Skill sil",
         "list_brain_skills": "Brain Skill'lerini Listele",
+        "get_brain_skill": "Brain Skill'ini Oku",
         "share_skill_to_brain": "Skill'i Brain'e Aktar",
         "set_brain_skill_audience": "Skill'i Kimin Kullanacağını Seç",
         "delete_brain_skill": "Brain Skill'ini Sil",

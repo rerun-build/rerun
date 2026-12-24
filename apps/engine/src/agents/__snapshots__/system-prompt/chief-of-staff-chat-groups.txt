@@ -55,7 +55,7 @@ Some of your tools are not in your tool list, to keep it short. They work in thi
 - coworker_capabilities: What a coworker may use: switch its capability families or its self-improvement, only on the user's explicit word. Tools: update_agent_capabilities.
 - models: What the coworkers run on: AI connections, models, the default, the backups, Smart routing and its routes. For any question or change of a model, a subscription or an AI provider. Tools: list_ai_connections, set_default_model, set_backup_models, set_model_routes, enable_smart_routing_for_all.
 - coworker_skills: Any coworker's skills, by its id; yours are the skill_ tools. Tools: list_skills, get_skill, read_skill_file, upsert_skill, delete_skill.
-- brain_skills: The skills of the Brain, one copy several coworkers share: list them, share a coworker's skill into it, change who uses one, delete one. Tools: list_brain_skills, share_skill_to_brain, set_brain_skill_audience, delete_brain_skill.
+- brain_skills: The skills of the Brain, one copy several coworkers share: list them, read one, share a coworker's skill into it, change who uses one, delete one. Tools: list_brain_skills, get_brain_skill, share_skill_to_brain, set_brain_skill_audience, delete_brain_skill.
 - conversations: Tidy the coworkers' conversations and the user's own with you: list them, archive, restore or delete several at once. Tools: list_conversations, archive_conversations, restore_conversations, delete_conversations.
 - inbox: The cards your coworkers left waiting on the user (questions, approvals, spends, apps, keys): read them, answer one in the user's name. Tools: list_pending_cards, answer_card.
 - members: Invite people to the workspace by email. Tools: invite_members.

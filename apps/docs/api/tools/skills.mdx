@@ -30,7 +30,7 @@ Reads one skill in full: its `body`, plus every reference file it carries with i
 }
 ```
 
-A skill installed by an app also carries `connector` and `readOnly: true`.
+A skill installed by an app also carries `connector` and `readOnly: true`. A slug that is a skill of the Brain is refused with a message that points at [get_brain_skill](#get_brain_skill).
 
 ## read_skill_file
 
@@ -114,6 +114,41 @@ A skill of the [Brain](/brain#skills) is one shared copy, used by the whole work
 ### list_brain_skills
 
 Lists the skills of the Brain with their `slug`, `name`, `description`, `author` and `audience`: `wholeWorkspace: true`, or the `boxes` and `coworkers` that use it, each with its `id` and `name`, and `editors`: the coworkers allowed to change its content, with their `id` and `name`. Boxes and coworkers the key's member cannot open are left out.
+
+### get_brain_skill
+
+Reads one skill of the Brain in full: what `list_brain_skills` gives, plus its `body`, the paths of the `files` it bundles, `addedAt` and `updatedAt`. The content of those files is not included.
+
+<ParamField body="slug" type="string" required />
+
+```json Response
+{
+  "slug": "planning-qc",
+  "name": "Planning QC",
+  "description": "Use before a pour.",
+  "author": "user:ada@example.com",
+  "audience": { "wholeWorkspace": true, "boxes": [], "coworkers": [] },
+  "editors": [],
+  "body": "1. Check the hold points…",
+  "files": ["references/points.md"],
+  "addedAt": "2026-12-01T09:00:00.000Z",
+  "updatedAt": "2026-12-20T16:12:00.000Z"
+}
+```
+
+### update_brain_skill
+
+Changes what a skill of the Brain says, for every coworker that uses it, like **Edit** in the Brain: the new `body` and `description` replace the old ones, its files stay as they are. The version before is kept in the skill's history in the Brain, signed by the key's member (by the brand of the organization for an organization key). A key of an admin or a member can, as in the Brain: a key whose role does not allow it is refused with `Your role doesn't allow this`. Answers `{ "updated": true, "skill": … }`, the skill as `get_brain_skill` reads it.
+
+<ParamField body="slug" type="string" required />
+<ParamField body="body" type="string">
+  The whole new text of the skill, in markdown. Cannot be empty.
+</ParamField>
+<ParamField body="description" type="string">
+  When coworkers should use it.
+</ParamField>
+
+Pass `body`, `description` or both.
 
 ### share_skill_to_brain
 

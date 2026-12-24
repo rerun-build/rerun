@@ -130,6 +130,7 @@
         "upsert_skill": "Write Skill",
         "delete_skill": "Delete Skill",
         "list_brain_skills": "List Brain Skills",
+        "get_brain_skill": "Read Brain Skill",
         "share_skill_to_brain": "Share Skill to Brain",
         "set_brain_skill_audience": "Choose Who Uses a Skill",
         "delete_brain_skill": "Delete Brain Skill",

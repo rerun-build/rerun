@@ -121,6 +121,7 @@
         "upsert_skill": "Skill schreiben",
         "delete_skill": "Skill löschen",
         "list_brain_skills": "Skills des Brain auflisten",
+        "get_brain_skill": "Skill des Brain lesen",
         "share_skill_to_brain": "Skill im Brain teilen",
         "set_brain_skill_audience": "Wählen, wer einen Skill nutzt",
         "delete_brain_skill": "Skill des Brain löschen",
