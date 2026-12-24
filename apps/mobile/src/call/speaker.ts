@@ -46,6 +46,8 @@ export class Line {
     private closed = false
     private previous: string | null = null
     private current: AudioPlayer | null = null
+    // The Speaker's own player, reused by every turn: paused, never removed.
+    private ack: AudioPlayer | null = null
 
     constructor(
         private readonly speaker: Speaker,
@@ -79,6 +81,7 @@ export class Line {
     acknowledge(ack: { text: string; player: AudioPlayer }): boolean {
         if (this.closed || this.held || this.playing || this.clips.length) return false
         this.playing = true
+        this.ack = ack.player
         this.said += ` ${ack.text}`
         this.events.onSaying(ack.text)
         let over = false
@@ -87,12 +90,17 @@ export class Line {
             over = true
             clearTimeout(stall)
             status.remove()
+            this.ack = null
             this.playing = false
             if (this.closed) return
             if (this.idle) this.events.onIdle()
             this.next()
         }
-        const stall = setTimeout(finish, ACK_STALL_MS)
+        // An acknowledgement still loading would start over the answer that comes after it.
+        const stall = setTimeout(() => {
+            if (this.ack === ack.player) ack.player.pause()
+            finish()
+        }, ACK_STALL_MS)
         const status = ack.player.addListener('playbackStatusUpdate', update => {
             if (update.playing) this.events.onLevel(0.3 + Math.random() * 0.4)
             if (update.didJustFinish) finish()
@@ -100,7 +108,9 @@ export class Line {
         void ack.player
             .seekTo(0)
             .catch(() => {})
-            .then(() => ack.player.play())
+            .then(() => {
+                if (this.ack === ack.player) ack.player.play()
+            })
         return true
     }
 
@@ -108,6 +118,8 @@ export class Line {
     close(): void {
         if (this.closed) return
         this.closed = true
+        this.ack?.pause()
+        this.ack = null
         this.clips.splice(0).forEach(clip => clip.player?.remove())
         this.current?.pause()
         this.current?.remove()

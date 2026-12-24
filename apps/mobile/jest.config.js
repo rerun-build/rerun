@@ -14,6 +14,7 @@ const shared = {
     "testPathIgnorePatterns": ["/node_modules/", "<rootDir>/.expo/", "<rootDir>/ios/", "<rootDir>/android/"],
     "modulePathIgnorePatterns": ["<rootDir>/.expo/"],
     "moduleNameMapper": {
+        "^@/assets/(.*)$": "<rootDir>/assets/$1",
         "^remend$": "<rootDir>/node_modules/remend/dist/index.js"
     }
 }
