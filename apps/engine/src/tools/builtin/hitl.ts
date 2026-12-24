@@ -297,7 +297,7 @@ const SECRET_KEY = z.string().regex(/^[A-Z][A-Z0-9_]*$/)
 const secretVaultSchema = z
     .object({
         entryId: nullTolerantOptional(z.string().min(1)).describe(
-            "To replace the keys of a secret or a custom MCP server of the Vault (list_vault), for every coworker holding it. Never an app account's: that is open_vault on its entry, Change credentials. Leave out for a new entry.",
+            "To replace the keys of a secret or a custom MCP server of the Vault (list_vault), for every coworker holding it. A custom MCP server the machine starts by command gets its key here, even one it does not hold yet, keyed by the variable its package reads (HOSTINGER_API_TOKEN): a separate secret never reaches it, and one of the same name lent to the same coworker is refused, so delete or detach it first. Never an app account's: that is open_vault on its entry, Change credentials. Leave out for a new entry.",
         ),
         name: nullTolerantOptional(z.string().min(1).max(60)).describe('New entry: its name, e.g. "OpenAI key".'),
         agentIds: nullTolerantOptional(jsonTolerantArray(z.array(z.string()).max(50))).describe('New entry: the coworkers to lend it to.'),

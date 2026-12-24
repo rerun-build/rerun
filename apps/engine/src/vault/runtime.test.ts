@@ -216,7 +216,7 @@ describe('preparing a Vault server', () => {
         expect(await readFile(path, 'utf8')).toBe(credential)
         expect((await stat(path)).mode & 0o777).toBe(0o600)
         expect(await readFile(vaultItemPath(id), 'utf8')).not.toContain('service_account')
-        expect(prepared.env).not.toHaveProperty('FIREBASE_SA')
+        expect(prepared.env.FIREBASE_SA).toBe('')
         expect(JSON.stringify(prepared)).not.toContain('service_account')
         expect((await send('PATCH', `/vault/${id}/env`, { remove: ['FIREBASE_SA'] })).status).toBe(200)
         expect(existsSync(path)).toBe(false)

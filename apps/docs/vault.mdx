@@ -122,7 +122,7 @@ Any app with an account can be added several times, one entry per account, and a
 
 Click **Add secret**.
 
-A coworker the secret is lent to is told the variable's name and the entry it comes from, not its value. It uses that variable in its commands and scripts before it asks you for a key. An MCP server the coworker registers itself cannot read it: to give a server the key, add that server to the Vault with the key in its **API key** field.
+A coworker the secret is lent to is told the variable's name and the entry it comes from, not its value. It uses that variable in its commands and scripts before it asks you for a key. An MCP server the coworker registers itself cannot read it: to give a server the key, add that server to the Vault with the key in its **API key** field. An MCP server of the Vault cannot read it either: a server the machine starts by command reads only the variables of its own entry, never a secret's nor the coworker's own, so give it the key as an environment variable of its entry.
 
 ### Add an MCP server
 

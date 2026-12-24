@@ -21,6 +21,7 @@ import { findVaultItem } from '../vault/store.js'
 import type { AgentMcpServer } from '../vault/runtime.js'
 import { toToolInputSchema } from './mcp-schema.js'
 import { logger } from '../lib/logger.js'
+import { isInheritedEnvVar } from '../lib/child-env.js'
 
 // What a stdio server started for an agent runs in: the bare essentials of the engine's own
 // environment, the agent's keys, and its workspace as the working directory. Never the engine's
@@ -210,9 +211,13 @@ export async function prepareMcpServer(agentId: string, server: AgentMcpServer, 
         // A command the item starts reads its secrets from its environment, as a package installed
         // with an API key expects to: the item's own, which the spawn of the coworker no longer carries.
         // A variable the server reads as a file reaches it as a path only, never as its value.
+        // On this machine the coworker's own variables are emptied over the spawn, which still carries
+        // them: a stale copy under the same name would win over the Vault in silence (RER-1191). The
+        // system ones (PATH, HOME, the locale) stay. A linked computer gets the item's variables only.
         const asFiles = fileVariables(authed)
         const itemEnv = Object.fromEntries(Object.entries(item?.env ?? {}).filter(([key]) => !asFiles.has(key)))
-        const withItemEnv = authed.command ? { ...authed, env: { ...itemEnv, ...authed.env } } : authed
+        const coworkerOnly = onComputer ? {} : Object.fromEntries(Object.keys(env).filter(key => !isInheritedEnvVar(key)).map(key => [key, '']))
+        const withItemEnv = authed.command ? { ...authed, env: { ...coworkerOnly, ...itemEnv, ...authed.env } } : authed
         const withFiles = await asFileSecrets(withItemEnv, resolvable, vaultMcpCredentialsDir(vaultItemId))
         return installed(withHubHeaders(resolveServerSecrets(withFiles, resolvable), hubAgentId, vaultItemId))
     }
