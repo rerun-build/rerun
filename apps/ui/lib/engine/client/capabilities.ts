@@ -51,6 +51,7 @@ import {
     ENGINE_CAPABILITY_SIDE_QUESTION,
     ENGINE_CAPABILITY_VAULT,
     ENGINE_CAPABILITY_VAULT_INSTANCE,
+    ENGINE_CAPABILITY_VAULT_KEEP_SCHEME,
     ENGINE_CAPABILITY_VAULT_OAUTH_CLIENT,
     ENGINE_CAPABILITY_VAULT_RENAME,
     type ReasoningEffort,
@@ -130,6 +131,8 @@ const CAPABILITY_CHECKS = {
     supportsVaultInstance: ENGINE_CAPABILITY_VAULT_INSTANCE,
     // A Vault item keeps the OAuth app a person registered at the provider, and hands it back to the hub.
     supportsVaultOAuthClient: ENGINE_CAPABILITY_VAULT_OAUTH_CLIENT,
+    // A key replaced in a Vault item takes the scheme of the value it replaces (`keepScheme`).
+    supportsVaultKeepScheme: ENGINE_CAPABILITY_VAULT_KEEP_SCHEME,
     // The Chief of Staff manages the Vault, and its brief may carry more than 64 tools.
     supportsForemanVault: ENGINE_CAPABILITY_FOREMAN_VAULT,
     // The Chief of Staff's suggest_service keeps the coworker its card connects the apps to.
@@ -204,6 +207,7 @@ export const {
     supportsVaultRename,
     supportsVaultInstance,
     supportsVaultOAuthClient,
+    supportsVaultKeepScheme,
     supportsForemanVault,
     supportsServiceTarget,
     supportsForemanToolRules,

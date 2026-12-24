@@ -30,7 +30,7 @@ import { composioProjectOf } from '@/lib/composio/project'
 import { type Edition, manifestForEdition, workspaceEdition } from '@/lib/services/editions'
 import { refuseMaskedKey, testConnection } from './connection-test.service'
 import type { EngineConnection } from '@/lib/engine/types'
-import { supportsVaultOAuthClient } from '@/lib/engine/client'
+import { supportsVaultKeepScheme, supportsVaultOAuthClient } from '@/lib/engine/client'
 import { AppError } from '@/lib/i18n/action-error'
 
 export type AddVaultServiceInput = {
@@ -245,8 +245,28 @@ async function replaceVaultKeys(entryId: string, values: Record<string, string>,
     if (!known && !single) throw new AccessDeniedError('vaultKeysUnknown')
     const set = single ? { [current.envKeys[0]]: values[keys[0]] } : values
     const inAddress = new Set(current.mcpServers.flatMap(server => (server.url ? mcpPlaceholderNames(server.url) : [])))
-    await updateVaultItemEnv(ctx.conn, entryId, { set: Object.fromEntries(Object.entries(set).map(([key, value]) => [key, inAddress.has(key) ? encodeURIComponent(value) : value])) })
+    const wholeAuthorization = current.mcpServers.flatMap(wholeAuthorizationVariables).filter(key => key in set)
+    const keepScheme = wholeAuthorization.length > 0 && (await supportsVaultKeepScheme(ctx.conn))
+    const stored = (key: string, value: string) => (inAddress.has(key) ? encodeURIComponent(value) : !wholeAuthorization.includes(key) ? value : keepScheme ? value.trim() : withAuthScheme(value))
+    const env = Object.fromEntries(Object.entries(set).map(([key, value]) => [key, stored(key, value)]))
+    await updateVaultItemEnv(ctx.conn, entryId, { set: env, ...(keepScheme ? { keepScheme: wholeAuthorization } : {}) })
     return getVaultItem(ctx.conn, entryId)
+}
+
+// An `Authorization: ${VAR}` header keeps its scheme inside the variable (`Bearer tk_…`, `Token tk_…`,
+// or none for a server that reads a bare key), and the hub never reads it back: the box puts the old
+// scheme on a key pasted bare. An older box gets `Bearer ` from the hub instead, wrong only for a
+// server that reads a bare key, whose header is then edited on the Vault page.
+function wholeAuthorizationVariables(server: { headers: Record<string, string> }): string[] {
+    return Object.entries(server.headers).flatMap(([name, value]) => {
+        const [variable] = mcpPlaceholderNames(value)
+        return name.toLowerCase() === 'authorization' && variable && value === `\${${variable}}` ? [variable] : []
+    })
+}
+
+function withAuthScheme(value: string): string {
+    const key = value.trim()
+    return /^\S+$/.test(key) ? `Bearer ${key}` : key
 }
 
 // What the Chief of Staff's form typed, sent where it asked, with the rights of the person who typed

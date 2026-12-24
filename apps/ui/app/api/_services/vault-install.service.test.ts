@@ -1,7 +1,7 @@
 import { paidAppFlags } from '@rerun/cloud/apps.server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { EngineRequestError } from '@/lib/engine/client'
+import { EngineRequestError, supportsVaultKeepScheme } from '@/lib/engine/client'
 import { createVaultItem, deleteVaultItem, getVaultItem, getVaultItemMcpStatuses, listVaultItems, patchVaultItem, updateVaultItemEnv } from '@/lib/engine/vault-client'
 import { selectAll, selectMany } from '@/supabase/supabase-helpers'
 import { serviceManifestSchema } from '@/lib/services/manifest'
@@ -14,6 +14,7 @@ import { assertManagesCoworker, shareVaultEntry } from './vault.service'
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectAll: vi.fn(), selectMany: vi.fn() }))
 vi.mock('@rerun/cloud/apps.server', () => ({ paidAppFlags: vi.fn() }))
+vi.mock('@/lib/engine/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/engine/client')>()), supportsVaultKeepScheme: vi.fn(async () => false) }))
 vi.mock('@/lib/engine/vault-client', () => ({ createVaultItem: vi.fn(async (_c: unknown, input: Record<string, unknown>) => ({ id: 'new', ...input })), attachVaultItem: vi.fn(), getVaultItem: vi.fn(), listVaultItems: vi.fn(), updateVaultItemEnv: vi.fn(), patchVaultItem: vi.fn(), deleteVaultItem: vi.fn(), getVaultItemMcpStatuses: vi.fn(async () => null) }))
 vi.mock('./services.service', () => {
     const loadManifest = vi.fn()
@@ -580,6 +581,23 @@ describe('saveSecretsToVault', () => {
         vi.mocked(getVaultItem).mockResolvedValue({ id: 'item-docs', kind: 'mcp', envKeys: ['VAULT_DOCS_API_KEY', 'VAULT_DOCS_X_TEAM'], mcpServers } as never)
         await saveSecretsToVault({ entryId: 'item-docs' }, { VAULT_DOCS_API_KEY: 'a+b&c', VAULT_DOCS_X_TEAM: 't+1' }, ACTOR)
         expect(updateVaultItemEnv).toHaveBeenCalledWith({}, 'item-docs', { set: { VAULT_DOCS_API_KEY: 'a%2Bb%26c', VAULT_DOCS_X_TEAM: 't+1' } })
+    })
+
+    // RER-1677: the scheme of an Authorization header lives in its variable, which the hub never reads: the box puts it back.
+    it('asks the box to keep the scheme of an Authorization header read whole, and only of it', async () => {
+        vi.mocked(supportsVaultKeepScheme).mockResolvedValueOnce(true)
+        const mcpServers = [{ name: 'tarkle', url: 'https://mcp.tarkle.tech/mcp', headers: { Authorization: '${VAR}', 'X-Team': '${TEAM}' }, env: {}, args: [] }]
+        vi.mocked(getVaultItem).mockResolvedValue({ id: 'item-mcp', kind: 'mcp', envKeys: ['VAR', 'TEAM'], mcpServers } as never)
+        await saveSecretsToVault({ entryId: 'item-mcp' }, { VAR: ' tk_new ', TEAM: 't1' }, ACTOR)
+        expect(updateVaultItemEnv).toHaveBeenCalledWith({}, 'item-mcp', { set: { VAR: 'tk_new', TEAM: 't1' }, keepScheme: ['VAR'] })
+    })
+
+    // An older box: the hub adds `Bearer ` itself.
+    const pastes = [['${VAR}', ' tk_new ', 'Bearer tk_new'], ['${VAR}', 'Bearer tk_new', 'Bearer tk_new'], ['${VAR}', 'Basic dXNlcjpwYXNz', 'Basic dXNlcjpwYXNz'], ['Bearer ${VAR}', 'tk_new', 'tk_new']]
+    it.each(pastes)('replaces the key of an Authorization header %s pasted as %j with %j', async (header, pasted, kept) => {
+        vi.mocked(getVaultItem).mockResolvedValue({ id: 'item-mcp', kind: 'mcp', envKeys: ['VAR'], mcpServers: [{ name: 'tarkle', url: 'https://mcp.tarkle.tech/mcp', headers: { Authorization: header }, env: {}, args: [] }] } as never)
+        await saveSecretsToVault({ entryId: 'item-mcp' }, { TARKLE_API_KEY: pasted }, ACTOR)
+        expect(updateVaultItemEnv).toHaveBeenCalledWith({}, 'item-mcp', { set: { VAR: kept } })
     })
 
     it('refuses keys an entry of several does not hold, and the key of an app', async () => {

@@ -58,6 +58,7 @@ export {
     supportsVault,
     supportsVaultInstance,
     supportsVaultOAuthClient,
+    supportsVaultKeepScheme,
     supportsVaultRename,
 } from './client/capabilities'
 
