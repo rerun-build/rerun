@@ -1,6 +1,6 @@
 {
     "ticket": "RER-1664",
-    "note": "Registers by DCR, and accepts any https redirect URI there, but only lets a third-party client finish the authorization once Ramp has allowlisted its exact redirect URI: until then its own page answers \"invalid app config\" after the person signs in. The authorization endpoint carries a query of its own (auth_level=auto).",
+    "note": "Registers by DCR and accepted Rerun's https redirect URI there, but Ramp's docs say a third-party client only finishes the authorization once Ramp has allowlisted its exact redirect URI: a customer got \"invalid app config\" on Ramp's own page after signing in (not reproduced, no Ramp account). The authorization endpoint carries a query of its own (auth_level=auto).",
     "readOn": "2026-12-23",
     "mcpUrl": "https://mcp.ramp.com/mcp",
     "challenge": "Bearer resource_metadata=\"https://mcp.ramp.com/.well-known/oauth-protected-resource/mcp\"",
