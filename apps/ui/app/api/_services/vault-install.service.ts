@@ -233,14 +233,18 @@ async function addVaultSecrets(input: { name: string; env: Record<string, string
 }
 
 // The model never reads the names of an entry's variables, so a key it asks to replace is matched by
-// name when the entry has it, or taken as the one key of an entry that holds a single one.
+// name when the entry has it, or taken as the one key of an entry that holds a single one. A custom
+// server started by command whose keys were given as named (none of them behind a ${VAR} of its
+// server) takes each variable under its name, the one its package reads (RER-1191).
 async function replaceVaultKeys(entryId: string, values: Record<string, string>, actor: Actor): Promise<VaultItemSummary> {
     const ctx = await vaultContext(actor)
     const current = await getVaultItem(ctx.conn, entryId)
     await assertCanChangeItem(ctx.actor, current, ctx)
     if (current.kind === 'service') throw new AccessDeniedError('vaultKeysUnknown')
     const keys = Object.keys(values)
-    const known = keys.every(key => current.envKeys.includes(key))
+    const byCommand = current.kind === 'mcp' && current.mcpServers.some(server => server.command)
+    const asNamed = byCommand && !current.mcpServers.flatMap(referencedVariables).some(key => current.envKeys.includes(key))
+    const known = asNamed || keys.every(key => current.envKeys.includes(key))
     const single = !known && keys.length === 1 && current.envKeys.length === 1
     if (!known && !single) throw new AccessDeniedError('vaultKeysUnknown')
     const set = single ? { [current.envKeys[0]]: values[keys[0]] } : values
@@ -249,7 +253,7 @@ async function replaceVaultKeys(entryId: string, values: Record<string, string>,
     const keepScheme = wholeAuthorization.length > 0 && (await supportsVaultKeepScheme(ctx.conn))
     const stored = (key: string, value: string) => (inAddress.has(key) ? encodeURIComponent(value) : !wholeAuthorization.includes(key) ? value : keepScheme ? value.trim() : withAuthScheme(value))
     const env = Object.fromEntries(Object.entries(set).map(([key, value]) => [key, stored(key, value)]))
-    await updateVaultItemEnv(ctx.conn, entryId, { set: env, ...(keepScheme ? { keepScheme: wholeAuthorization } : {}) })
+    await rethrowConflict(ctx, () => updateVaultItemEnv(ctx.conn, entryId, { set: env, ...(keepScheme ? { keepScheme: wholeAuthorization } : {}) }))
     return getVaultItem(ctx.conn, entryId)
 }
 
