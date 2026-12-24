@@ -2,6 +2,7 @@
 
 import { arrayMove } from '@dnd-kit/sortable'
 import type { Arrival, OpenChat } from '@rerun/contracts'
+import { useClientValue } from '@rerun/ui/primitives'
 import { nanoid } from 'nanoid'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { adoptDraftModel, draftConversationId, forgetDraftModel } from '@/hooks/useAgentModel'
@@ -151,23 +152,31 @@ function initialState(agentId: string): SessionTabsState {
     return loadFromStorage(agentId) ?? freshState(agentId)
 }
 
-export function useSessionTabs(agentId: string) {
-    const [state, setState] = useState<SessionTabsState>(() => initialState(agentId))
+type SessionTabsOptions = {
+    /** False while the key is not the real one yet: the tabs then neither read nor write the storage. */
+    stored?: boolean
+}
+
+export function useSessionTabs(agentId: string, { stored = true }: SessionTabsOptions = {}) {
+    // The server has no storage: while the page hydrates, the tabs render what it rendered, General alone.
+    const hydrated = useClientValue(() => true, false)
+    const readsStorage = hydrated && stored
+    const [state, setState] = useState<SessionTabsState>(() => (readsStorage ? initialState(agentId) : freshState(agentId)))
 
     const stateRef = useRef(state)
     stateRef.current = state
 
-    const loadedFor = useRef(agentId)
-    useEffect(() => {
-        if (loadedFor.current === agentId) return
-        loadedFor.current = agentId
-        // The General id resolved so far belongs to the previous coworker: the new one resolves its own.
-        setState(prev => ({ ...initialState(agentId), hubRevision: (prev.hubRevision ?? 0) + 1 }))
-    }, [agentId])
+    // Another key, or the storage readable at last: its own tabs come in before anything is written, so the
+    // tabs of a key are never saved under another. The General id resolved so far belongs to the previous key.
+    const [loadedFor, setLoadedFor] = useState({ agentId, readsStorage })
+    if (loadedFor.agentId !== agentId || loadedFor.readsStorage !== readsStorage) {
+        setLoadedFor({ agentId, readsStorage })
+        setState(prev => ({ ...(readsStorage ? initialState(agentId) : freshState(agentId)), hubRevision: (prev.hubRevision ?? 0) + 1 }))
+    }
 
     useEffect(() => {
-        saveToStorage(agentId, state)
-    }, [agentId, state])
+        if (readsStorage) saveToStorage(agentId, state)
+    }, [agentId, readsStorage, state])
 
     const activeSessionId = state.tabs[state.activeIndex]?.id ?? null
 

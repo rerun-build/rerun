@@ -34,10 +34,10 @@ type ForemanTabsOptions = {
  * follow it, whoever opened it (+, the history, a notification).
  */
 export function useForemanTabs({ sessionId, inThread, draftId, blankDraft, threadOpenRequest, threads, untitled, hasThreads, onScreen, onShowGeneral, onOpenThread }: ForemanTabsOptions) {
-    // The foreman's id is the same in every workspace: its tabs are kept per workspace.
+    // The foreman's id is the same in every workspace: its tabs are kept per workspace, once it is known.
     const workspaceId = useSession().workspace?.id
     const storageKey = `${FOREMAN_AGENT_ID}:${workspaceId ?? 'none'}`
-    const sessionTabs = useSessionTabs(storageKey)
+    const sessionTabs = useSessionTabs(storageKey, { stored: workspaceId !== undefined })
     const { tabs, activeIndex, selectTab, closeTab, closeOtherTabs, moveTab, openTab, updateTabTitle } = sessionTabs
 
     // The store opens on General after a reload, the tabs on the conversation left on this device (RER-679):
