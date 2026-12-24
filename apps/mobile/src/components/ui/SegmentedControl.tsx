@@ -1,7 +1,8 @@
-import { Host, Picker, Text } from '@expo/ui/swift-ui'
-import { pickerStyle, tag } from '@expo/ui/swift-ui/modifiers'
+import { Host, Image, Picker, Text } from '@expo/ui/swift-ui'
+import { accessibilityLabel, pickerStyle, tag } from '@expo/ui/swift-ui/modifiers'
 
 import type { SegmentedControlProps } from '@/components/ui/segmented-types'
+import { systemSymbolOf } from '@/components/ui/system-symbols'
 import { useTheme } from '@/theme/theme'
 
 // The system's segmented picker, stretched to its container. It ignores the window's safe area: in a page
@@ -11,11 +12,15 @@ export function SegmentedControl<Value extends string>({ options, value, onChang
     return (
         <Host matchContents={{ vertical: true }} ignoreSafeArea="all" colorScheme={theme.scheme} style={{ alignSelf: 'stretch' }}>
             <Picker selection={value} onSelectionChange={selection => onChange(selection as Value)} modifiers={[pickerStyle('segmented')]}>
-                {options.map(option => (
-                    <Text key={option.value} modifiers={[tag(option.value)]}>
-                        {option.label}
-                    </Text>
-                ))}
+                {options.map(option =>
+                    option.icon ? (
+                        <Image key={option.value} systemName={systemSymbolOf(option.icon)} modifiers={[tag(option.value), accessibilityLabel(option.label)]} />
+                    ) : (
+                        <Text key={option.value} modifiers={[tag(option.value)]}>
+                            {option.label}
+                        </Text>
+                    )
+                )}
             </Picker>
         </Host>
     )

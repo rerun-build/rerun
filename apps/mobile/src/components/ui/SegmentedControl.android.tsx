@@ -1,6 +1,7 @@
 import { Pressable, View } from 'react-native'
 
 import { AppText } from '@/components/ui/AppText'
+import { Icon } from '@/components/ui/Icon'
 import type { SegmentedControlProps } from '@/components/ui/segmented-types'
 import { useTheme } from '@/theme/theme'
 import { mix, withAlpha } from '@/theme/tokens'
@@ -22,6 +23,7 @@ export function SegmentedControl<Value extends string>({ options, value, onChang
                         onPress={() => onChange(option.value)}
                         accessibilityRole="tab"
                         accessibilityState={{ selected }}
+                        accessibilityLabel={option.label}
                         android_ripple={{ color: withAlpha(theme.foreground, 0.08), borderless: false }}
                         style={{
                             flex: 1,
@@ -33,9 +35,13 @@ export function SegmentedControl<Value extends string>({ options, value, onChang
                             boxShadow: selected ? `0 1px 3px ${withAlpha('#000000', theme.scheme === 'dark' ? 0.4 : 0.12)}` : undefined,
                         }}
                     >
-                        <AppText variant="footnote" medium={selected} tone={selected ? 'default' : 'muted'} numberOfLines={1} maxFontSizeMultiplier={1.3}>
-                            {option.label}
-                        </AppText>
+                        {option.icon ? (
+                            <Icon name={option.icon} size={18} bold={selected} color={selected ? theme.foreground : theme.mutedForeground} />
+                        ) : (
+                            <AppText variant="footnote" medium={selected} tone={selected ? 'default' : 'muted'} numberOfLines={1} maxFontSizeMultiplier={1.3}>
+                                {option.label}
+                            </AppText>
+                        )}
                     </Pressable>
                 )
             })}
