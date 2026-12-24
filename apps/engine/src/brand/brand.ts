@@ -42,7 +42,7 @@ export const brandNote = (): string => brandDiscretionNote(boxBrand())
 // Every machine of Rerun has its Chief of Staff; an organization's once the organization gave it one.
 export const boxHasChiefOfStaff = (): boolean => engineHasChiefOfStaff(boxBrand())
 
-const sameBrand = (a: EngineBrand, b: EngineBrand): boolean => a.name === b.name && a.whiteLabel === b.whiteLabel && a.supportEmail === b.supportEmail && a.color === b.color && a.iconUrl === b.iconUrl && a.chiefOfStaff === b.chiefOfStaff
+const sameBrand = (a: EngineBrand, b: EngineBrand): boolean => a.name === b.name && a.whiteLabel === b.whiteLabel && a.supportEmail === b.supportEmail && a.color === b.color && a.iconUrl === b.iconUrl && a.chiefOfStaff === b.chiefOfStaff && a.privateSetup === b.privateSetup
 
 const brandListeners = new Set<(brand: EngineBrand) => void>()
 

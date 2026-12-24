@@ -91,6 +91,7 @@ function wakeTrigger(end: CallRunEnd & { trigger: ChatTrigger }, state: CallEndS
         ...(calledBy ? { chain: [...calledBy.chain, end.agentId] } : {}),
         ...(callableAgentIds ? { callableAgentIds } : {}),
         ...(permissions ? { permissions } : {}),
+        ...(end.trigger.privateSetup ? { privateSetup: true } : {}),
     }
 }
 

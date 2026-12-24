@@ -43,6 +43,7 @@ const { createSession } = await import('../db/repos/sessions.js')
 const { runAgent } = await import('./loop.js')
 
 const name = { value: 'Nordlys' }
+const hidden = { value: false }
 const now = { value: Date.parse('2026-11-24T10:00:00Z') }
 
 async function promptOf(agentId: string, trigger: Record<string, unknown>): Promise<string> {
@@ -61,7 +62,7 @@ describe('every way a run starts', () => {
         await ensureForeman()
         vi.spyOn(globalThis, 'fetch').mockImplementation(async input => {
             const path = new URL(String(input)).pathname
-            return path === '/api/engines/brand' ? Response.json({ name: name.value, whiteLabel: true, supportEmail: null }) : new Response('down', { status: 503 })
+            return path === '/api/engines/brand' ? Response.json({ name: name.value, whiteLabel: true, supportEmail: null, ...(hidden.value ? { privateSetup: true } : {}) }) : new Response('down', { status: 503 })
         })
         vi.spyOn(Date, 'now').mockImplementation(() => now.value)
     })
@@ -82,5 +83,33 @@ describe('every way a run starts', () => {
     ])('%s carries the brand of the workspace', async (_label, agentId, trigger) => {
         name.value = `Brand${Math.random().toString(36).slice(2, 8)}`
         expect(await promptOf(agentId, trigger)).toContain(`The product you are part of is called ${name.value}`)
+    })
+
+    // RER-1707: the clients of an organization reach a coworker through Telegram, a webhook or a routine
+    // as often as through the chat.
+    it.each([
+        ['a webhook', 'branded', { source: 'trigger', slug: 'telegram', name: 'Telegram' }],
+        ['a routine', 'branded', { source: 'schedule', slug: 's', name: 's' }],
+        ['a meeting', 'branded', { source: 'meeting', meetingId: 'm', reason: 'heard' }],
+        ['the end of a job', 'branded', { source: 'job', computer: 'pc', jobId: 'j' }],
+        ['a client in the chat', 'branded', { source: 'chat', privateSetup: true }],
+    ])('%s keeps the setup to itself where the organization hides it', async (_label, agentId, trigger) => {
+        hidden.value = true
+        try {
+            expect(await promptOf(agentId, trigger)).toContain('<private_setup>')
+        } finally {
+            hidden.value = false
+        }
+    })
+
+    it('leaves the setup open to the organization team in the chat, and to every run where it is not hidden', async () => {
+        hidden.value = true
+        try {
+            expect(await promptOf('branded', { source: 'chat' })).not.toContain('<private_setup>')
+        } finally {
+            hidden.value = false
+        }
+        now.value += 61_000
+        expect(await promptOf('branded', { source: 'trigger', slug: 'telegram', name: 'Telegram' })).not.toContain('<private_setup>')
     })
 })

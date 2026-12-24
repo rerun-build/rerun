@@ -79,6 +79,25 @@ describe('the brand of the machine', () => {
         expect(await stored()).toEqual(RERUN)
     })
 
+    it('keeps the setup private once the organization hides it, through a restart, and lets it go when it no longer does', async () => {
+        vi.useFakeTimers({ toFake: ['Date'] })
+        answer({ ...RERUN, privateSetup: true })
+        const first = await boot()
+        await first.refreshBrand()
+        expect(first.boxBrand().privateSetup).toBe(true)
+
+        vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response('down', { status: 503 }))
+        const restarted = await boot()
+        await restarted.refreshBrand()
+        expect(restarted.boxBrand().privateSetup).toBe(true)
+
+        vi.advanceTimersByTime(60_000)
+        answer(RERUN)
+        await restarted.refreshBrand()
+        expect(restarted.boxBrand().privateSetup).toBeUndefined()
+        expect(await stored()).toEqual(RERUN)
+    })
+
     it('stays what it was on a hub that predates the route, answers a page or an unreadable brand', async () => {
         for (const response of [() => new Response('Not found', { status: 404 }), () => new Response('<html>', { status: 200 }), () => Response.json({ name: ' ', whiteLabel: true })]) {
             await writeFile(resolve(dataDir, 'brand.json'), JSON.stringify(NORDLYS), 'utf8')

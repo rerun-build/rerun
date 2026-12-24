@@ -354,7 +354,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         // of the row and are put back on replay: the signature of a shared conversation
         // (`signHistoryMessage`) and the voice marker turned into prose (`voiceMessageForModel`).
         const stateUpdate = stateInSystem ? '' : workspaceStateUpdate(system.volatile, history)
-        const context = turnContext({ recall, stateUpdate, shared, author, memberInstructions: shared ? '' : await prepared.memberInstructionsP, trigger, timezone: agent.config.timezone, userText, coworker: agent.config.kind !== 'foreman', quickReplies: offersQuickReplies(agent.config) })
+        const context = turnContext({ recall, stateUpdate, shared, author, memberInstructions: shared ? '' : await prepared.memberInstructionsP, trigger, timezone: agent.config.timezone, userText, coworker: agent.config.kind !== 'foreman', quickReplies: offersQuickReplies(agent.config), privateSetup: ctx.privateSetup })
         if (!continuing) {
             const replaced = repeatId ? deleteMessage(agent.id, repeatId).catch(err => logger.warn({ err, agent: agent.id, session: sessionId }, 'dropping the unanswered repeat failed')) : Promise.resolve()
             state.appendP = replaced.then(() => appendMessage(agent.id, sessionId, userTurn(userText, context), author))

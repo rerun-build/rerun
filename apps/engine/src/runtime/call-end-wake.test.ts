@@ -35,7 +35,7 @@ const start = (async (agent: { id: string }, sessionId: string, message: string,
     return {}
 }) as never
 
-const dispatched = (waiting = false): RunTrigger => ({ source: 'chat', callableAgentIds: ['callee', 'other'], permissions: ['coworkers.use'], hubToken: 'signed-for-ana', calledBy: { id: 'caller', name: 'Sales Head', waiting, chain: ['caller'], reply: false } })
+const dispatched = (waiting = false): Extract<RunTrigger, { source: 'chat' }> => ({ source: 'chat', callableAgentIds: ['callee', 'other'], permissions: ['coworkers.use'], hubToken: 'signed-for-ana', calledBy: { id: 'caller', name: 'Sales Head', waiting, chain: ['caller'], reply: false } })
 const byPerson: RunTrigger = { source: 'chat', author: { id: 'member-1', name: 'Ana' } }
 const failed: RunOutcome = { kind: 'error', error: 'AI_APICallError: This request requires more credits' }
 const done: RunOutcome = { kind: 'done' }
@@ -75,6 +75,17 @@ describe('the end of a call between coworkers', () => {
         expect(block).toMatchObject({ coworker: 'Enrich and Sync', callSessionId: callSession, state: 'failed' })
         expect(block?.report).toContain('requires more credits')
         expect(block?.report).toContain('Close the Fuse signal monitor now.')
+    })
+
+    // RER-1707: the wake runs in the caller's conversation, so it keeps the setup private as that chat did.
+    it('keeps the setup private on waking where the call did, and only then', async () => {
+        const hidden = await aCall()
+        await wakeCallerOnCallEnd(end(hidden.callSession, { ...dispatched(), privateSetup: true }, failed), { start, pollMs: 1 })
+        expect(started[0].trigger).toMatchObject({ source: 'call_end', privateSetup: true })
+        started = []
+        const open = await aCall()
+        await wakeCallerOnCallEnd(end(open.callSession, dispatched(), failed), { start, pollMs: 1 })
+        expect(started[0].trigger).not.toHaveProperty('privateSetup')
     })
 
     it('leaves alone a caller that waited for the answer, and a call that went through', async () => {

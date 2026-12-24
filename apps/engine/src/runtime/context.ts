@@ -33,7 +33,7 @@ export type RunTrigger =
     // of the failed call, that coworker included, so waking up does not start a fresh one. `callableAgentIds`
     // and `permissions`: the person behind the call. Not their token: a wake may come days later, once it
     // expired, and the run then calls the hub as its Box, like any run nobody waits on.
-    | { source: 'call_end'; coworker: string; callSessionId: string; failed: boolean; chain?: string[]; callableAgentIds?: string[]; permissions?: string[] }
+    | { source: 'call_end'; coworker: string; callSessionId: string; failed: boolean; chain?: string[]; callableAgentIds?: string[]; permissions?: string[]; privateSetup?: boolean }
     | { source: 'checkin'; slug: string; name: string; reason: CheckinReason }
     // A video call the coworker sits in: someone spoke to it there, or the call is over (`meetings/wake.ts`).
     | { source: 'meeting'; meetingId: string; reason: MeetingWakeReason }
@@ -55,6 +55,12 @@ export const offersTeamRequests = (trigger: RunTrigger): boolean => trigger.sour
 // A call that asked for its model only fails where it would move along the backups, the Rerun credit of
 // the box included, and so do the delegates of that run. Only this run: the coworker's chats keep its chain.
 export const runsWithoutBackups = (trigger: RunTrigger): boolean => trigger.source === 'chat' && trigger.withoutBackups === true
+
+// Where the organization hides how its coworkers are set up, every run keeps it to itself: a chat as
+// the hub ruled for its sender (the organization's own team reads it), the end of a call as the chat it
+// answers (it runs in that person's conversation), any other run (a routine, a webhook, a meeting, the
+// end of a job) as the workspace is set.
+export const keepsSetupPrivate = (trigger: RunTrigger): boolean => (trigger.source === 'chat' || trigger.source === 'call_end' ? trigger.privateSetup === true : boxBrand().privateSetup === true)
 
 // A check-in only reads and suggests: its tools, its CLI sandbox and its end all follow from this.
 export const runsReadOnly = (trigger: RunTrigger): boolean => trigger.source === 'checkin'

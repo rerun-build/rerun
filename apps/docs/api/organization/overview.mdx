@@ -142,7 +142,7 @@ The API gives and takes back credit already in your reserve. To buy credit, use 
 
 ## Access of your clients
 
-`GET /access` and `PUT /access` read and replace what the clients of your workspaces may do by default: each feature on or off, and `coworkerConfig` (`edit`, `view` or `hidden`). `GET /workspaces/{workspaceId}/access` and `PUT /workspaces/{workspaceId}/access` do the same for one workspace; `settings: null` puts it back on your defaults. Your API key and your team are never held back. See [Access](/organizations#access) for what each feature covers.
+`GET /access` and `PUT /access` read and replace what the clients of your workspaces may do by default: each feature on or off, and `coworkerConfig` (`edit`, `view` or `hidden`). `GET /workspaces/{workspaceId}/access` and `PUT /workspaces/{workspaceId}/access` do the same for one workspace; `settings: null` puts it back on your defaults. Your API key and your team are never held back. With `hidden`, every coworker of the workspace is also asked never to reveal how it is set up, in every conversation, routine and trigger: an instruction it follows, not a lock. See [Access](/organizations#access) for what each feature covers.
 
 ## Region and features of your clients
 

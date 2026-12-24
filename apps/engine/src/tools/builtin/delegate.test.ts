@@ -218,6 +218,17 @@ describe('delegate_tasks', () => {
         expect(runs.started[0].trigger).not.toHaveProperty('withoutBackups')
     })
 
+    // RER-1707: the child carries the coworker's instructions, so it keeps them private as its caller does.
+    it('has the child keep the setup private where its caller does, and only then', async () => {
+        const { ctx: hidden } = ctxWith({ privateSetup: true })
+        await delegate(hidden, [{ task: 't' }])
+        expect(runs.started[0].trigger).toMatchObject({ source: 'chat', privateSetup: true })
+        runs.started.length = 0
+        const { ctx } = ctxWith()
+        await delegate(ctx, [{ task: 't' }])
+        expect(runs.started[0].trigger).not.toHaveProperty('privateSetup')
+    })
+
     it('puts the context above the task behind a separator', async () => {
         const { ctx } = ctxWith()
         await delegate(ctx, [{ task: 'Do A', context: 'Background' }, { task: 'Do B' }])
