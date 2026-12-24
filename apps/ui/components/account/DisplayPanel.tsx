@@ -7,17 +7,18 @@ import { useTranslations } from 'next-intl'
 import { LinkTargetField } from '@/components/desktop-shell/browser/LinkTargetField'
 import { HolidayThemeField } from '@/components/settings/HolidayThemeField'
 import { ReduceMotionField } from '@/components/settings/ReduceMotionField'
-import { PanelRow } from '@/components/ui/panel-row'
+import { PanelRow, PanelToggle } from '@/components/ui/panel-row'
 import { Segmented } from '@/components/ui/segmented'
 import { useModKeyLabel } from '@/hooks/useModKeyLabel'
 import { setAppFont, useAppFont } from '@/lib/app-font'
 import { APP_FONTS } from '@/lib/app-font-keys'
 import { setLinkTarget, useLinkTarget } from '@/lib/browser/link-target'
 import { setChatTextSize, useChatTextSize } from '@/lib/chat/chat-text-size'
+import { setContextGauge, useContextGauge } from '@/lib/chat/context-gauge'
 import { isDesktopShell } from '@/lib/desktop-shell/client'
 import { CHAT_TEXT_SIZES } from '@/lib/chat/chat-text-size-keys'
 import { ENTER_KEY_MODES, setEnterKey, useEnterKey } from '@/lib/chat/enter-key'
-import { CornerDownLeftIcon, ExternalLinkIcon, SunMoonIcon, TextSizeIcon, TypeIcon } from '@/lib/icons'
+import { CornerDownLeftIcon, ExternalLinkIcon, GaugeIcon, SunMoonIcon, TextSizeIcon, TypeIcon } from '@/lib/icons'
 
 const OPTION_LABEL = { small: 'small', default: 'default', large: 'large' } as const
 const ENTER_KEY_LABEL = { send: 'enterKeySend', newline: 'enterKeyNewLine' } as const
@@ -31,6 +32,7 @@ export function DisplayPanel() {
     const size = useChatTextSize()
     const font = useAppFont()
     const enterKey = useEnterKey()
+    const contextGauge = useContextGauge()
     const mod = useModKeyLabel()
     const linkTarget = useLinkTarget()
     // The desktop app keeps its own choice, under Desktop app.
@@ -65,6 +67,7 @@ export function DisplayPanel() {
                         description={enterKey === 'newline' ? t('enterKeyNewLineHint', { mod }) : t('enterKeySendHint')}
                         actions={<Segmented variant="compact" label={t('enterKey')} value={enterKey} onChange={setEnterKey} options={ENTER_KEY_MODES.map(value => ({ value, label: t(ENTER_KEY_LABEL[value]) }))} />}
                     />
+                    <PanelToggle icon={GaugeIcon} title={t('contextGauge')} description={t('contextGaugeHint')} checked={contextGauge} onCheckedChange={setContextGauge} />
                     {!desktop && <LinkTargetField icon={ExternalLinkIcon} description={t('linksHint')} value={linkTarget} onChange={setLinkTarget} />}
                 </PanelList>
             </PanelSection>

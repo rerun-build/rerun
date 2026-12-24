@@ -27,6 +27,8 @@
         "enterKeyNewLine": "Xuống dòng",
         "enterKeySendHint": "Shift + Enter để xuống dòng",
         "enterKeyNewLineHint": "{mod} + Enter để gửi",
+        "contextGauge": "Thanh ngữ cảnh",
+        "contextGaugeHint": "Mức đầy của cuộc trò chuyện, trong ô nhập.",
         "linksHint": "Nơi mở liên kết được đăng trong chat.",
         "animations": "Hiệu ứng chuyển động",
         "reduceMotion": "Giảm chuyển động",

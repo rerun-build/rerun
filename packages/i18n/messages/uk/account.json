@@ -27,6 +27,8 @@
         "enterKeyNewLine": "Новий рядок",
         "enterKeySendHint": "Shift + Enter для нового рядка",
         "enterKeyNewLineHint": "{mod} + Enter надсилає",
+        "contextGauge": "Індикатор контексту",
+        "contextGaugeHint": "Показує в полі повідомлення, наскільки заповнена розмова.",
         "linksHint": "Де відкривається посилання з чату.",
         "animations": "Анімації",
         "reduceMotion": "Менше анімації",

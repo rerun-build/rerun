@@ -13,7 +13,7 @@ import { transcribeRecording, uploadChatFile, uploadVoiceRecording } from '@/api
 import { useAuth } from '@/auth/AuthProvider'
 import { useCaller } from '@/auth/useCaller'
 import { setPendingDesktopOpen } from '@/desktop/pending-open'
-import { ChatSubject } from '@/lib/chat-look'
+import { ChatSubject, useChatLook } from '@/lib/chat-look'
 import * as Haptics from '@/lib/haptics'
 import { LIFTS_BY_SLIDING, useKeyboardHeight, useKeyboardLift, useRaiseAtRest } from '@/lib/keyboard-height'
 import { useStableCallback } from '@/lib/use-stable-callback'
@@ -412,7 +412,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const model = modelChip(models, label => t('defaultModel', { model: label }), t('smartRouting'))
     const contextStats = useMemo(() => contextStatsOf(chat.messages, chat.usageSeed, model?.id), [chat.messages, chat.usageSeed, model?.id])
     const conversationTokens = useMemo(() => conversationTokensOf(chat.messages, chat.usageSeed), [chat.messages, chat.usageSeed])
-    const contextFigures = contextStats && contextFiguresOf(contextStats, conversationTokens)
+    const contextFigures = useChatLook().look.contextGauge && contextStats ? contextFiguresOf(contextStats, conversationTokens) : null
 
     const skills = useCoworkerSkills(isForeman ? null : coworker.id)
     const mentionComputers = useMentionComputers()

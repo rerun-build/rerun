@@ -27,6 +27,8 @@
         "enterKeyNewLine": "改行",
         "enterKeySendHint": "Shift + Enterで改行",
         "enterKeyNewLineHint": "{mod} + Enterで送信",
+        "contextGauge": "コンテキストゲージ",
+        "contextGaugeHint": "メッセージ入力欄に、会話の使用量を表示します。",
         "linksHint": "チャットに投稿されたリンクを開く場所。",
         "animations": "アニメーション",
         "reduceMotion": "動きを減らす",

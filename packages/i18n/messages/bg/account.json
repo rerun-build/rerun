@@ -27,6 +27,8 @@
         "enterKeyNewLine": "Нов ред",
         "enterKeySendHint": "Shift + Enter за нов ред",
         "enterKeyNewLineHint": "{mod} + Enter изпраща",
+        "contextGauge": "Индикатор за контекста",
+        "contextGaugeHint": "Показва колко е запълнен разговорът в полето за съобщения.",
         "linksHint": "Къде се отваря линк от чат.",
         "animations": "Анимации",
         "reduceMotion": "По-малко анимации",

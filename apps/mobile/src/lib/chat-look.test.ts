@@ -18,11 +18,11 @@ describe('parseChatLook', () => {
     it('keeps today’s conversation when nothing was chosen or the value cannot be read', () => {
         expect(parseChatLook(null)).toEqual(DEFAULT_CHAT_LOOK)
         expect(parseChatLook('{not json')).toEqual(DEFAULT_CHAT_LOOK)
-        expect(parseChatLook(JSON.stringify({ bubble: 'pink', avatarSize: 'huge', avatarBackdrop: 'blur', textSize: 'tiny', wallpaper: 3 }))).toEqual(DEFAULT_CHAT_LOOK)
+        expect(parseChatLook(JSON.stringify({ bubble: 'pink', avatarSize: 'huge', avatarBackdrop: 'blur', textSize: 'tiny', wallpaper: 3, contextGauge: 'yes' }))).toEqual(DEFAULT_CHAT_LOOK)
     })
 
     it('reads back every choice', () => {
-        expect(parseChatLook(JSON.stringify({ bubble: 'ink', avatarSize: 'large', avatarBackdrop: 'none', textSize: 'small', wallpaper: null }))).toEqual({ bubble: 'ink', avatarSize: 'large', avatarBackdrop: 'none', textSize: 'small', wallpaper: null })
+        expect(parseChatLook(JSON.stringify({ bubble: 'ink', avatarSize: 'large', avatarBackdrop: 'none', textSize: 'small', wallpaper: null, contextGauge: true }))).toEqual({ bubble: 'ink', avatarSize: 'large', avatarBackdrop: 'none', textSize: 'small', wallpaper: null, contextGauge: true })
     })
 
     it('finds the photo by its name in the app’s folder, which iOS moves on each update', () => {

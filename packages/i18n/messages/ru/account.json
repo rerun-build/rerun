@@ -27,6 +27,8 @@
         "enterKeyNewLine": "Новая строка",
         "enterKeySendHint": "Shift + Enter для новой строки",
         "enterKeyNewLineHint": "{mod} + Enter отправляет",
+        "contextGauge": "Индикатор контекста",
+        "contextGaugeHint": "Показывает, насколько заполнен диалог, в поле ввода сообщения.",
         "linksHint": "Где открывается ссылка из чата.",
         "animations": "Анимации",
         "reduceMotion": "Меньше анимации",

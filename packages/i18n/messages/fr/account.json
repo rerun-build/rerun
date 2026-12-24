@@ -27,6 +27,8 @@
         "enterKeyNewLine": "Nouvelle ligne",
         "enterKeySendHint": "Maj + Entrée pour une nouvelle ligne",
         "enterKeyNewLineHint": "{mod} + Entrée envoie",
+        "contextGauge": "Jauge de contexte",
+        "contextGaugeHint": "Remplissage de la conversation, dans la zone de saisie.",
         "linksHint": "Où s'ouvre un lien posté dans un chat.",
         "animations": "Animations",
         "reduceMotion": "Réduire les animations",

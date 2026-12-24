@@ -27,6 +27,8 @@
         "enterKeyNewLine": "Yeni satır",
         "enterKeySendHint": "Yeni satır için Shift + Enter",
         "enterKeyNewLineHint": "{mod} + Enter gönderir",
+        "contextGauge": "Bağlam göstergesi",
+        "contextGaugeHint": "Mesaj kutusunda, konuşmanın ne kadar dolu olduğunu gösterir.",
         "linksHint": "Bir sohbette paylaşılan bağlantının açıldığı yer.",
         "animations": "Animasyonlar",
         "reduceMotion": "Hareketi azalt",

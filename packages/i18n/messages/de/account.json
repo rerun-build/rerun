@@ -27,6 +27,8 @@
         "enterKeyNewLine": "Neue Zeile",
         "enterKeySendHint": "Umschalt + Enter für eine neue Zeile",
         "enterKeyNewLineHint": "{mod} + Enter sendet",
+        "contextGauge": "Kontextanzeige",
+        "contextGaugeHint": "Zeigt im Nachrichtenfeld, wie voll die Unterhaltung ist.",
         "linksHint": "Wo sich ein Link aus einem Chat öffnet.",
         "animations": "Animationen",
         "reduceMotion": "Bewegung reduzieren",

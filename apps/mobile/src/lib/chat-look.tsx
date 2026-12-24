@@ -10,16 +10,17 @@ import { READABLE_WHEN_LOCKED, readWhenUnlocked } from '@/lib/keychain-read'
 import { brand } from '@/theme/tokens'
 
 // How a conversation looks, chosen on the Appearance page: the colour of my bubbles, the coworker's face
-// in the header, the size of the messages' text and a photo behind them. Kept on the phone, like the mode.
+// in the header, the size of the messages' text, a photo behind them and whether the message box shows how
+// full the context is (off unless switched on). Kept on the phone, like the mode.
 
 export type BubbleTheme = 'coworker' | 'brand' | 'ink' | (typeof COWORKER_QUICK_COLORS)[number]
 export type AvatarSize = 'small' | 'medium' | 'large'
 export type AvatarBackdrop = 'system' | 'none'
 export type ChatTextSize = 'small' | 'default' | 'large'
 
-export type ChatLook = { bubble: BubbleTheme; wallpaper: string | null; avatarSize: AvatarSize; avatarBackdrop: AvatarBackdrop; textSize: ChatTextSize }
+export type ChatLook = { bubble: BubbleTheme; wallpaper: string | null; avatarSize: AvatarSize; avatarBackdrop: AvatarBackdrop; textSize: ChatTextSize; contextGauge: boolean }
 
-export const DEFAULT_CHAT_LOOK: ChatLook = { bubble: 'brand', wallpaper: null, avatarSize: 'medium', avatarBackdrop: 'system', textSize: 'default' }
+export const DEFAULT_CHAT_LOOK: ChatLook = { bubble: 'brand', wallpaper: null, avatarSize: 'medium', avatarBackdrop: 'system', textSize: 'default', contextGauge: false }
 
 export const BUBBLE_THEMES: readonly BubbleTheme[] = ['coworker', 'brand', 'ink', ...COWORKER_QUICK_COLORS.filter(color => color !== '#7a2cf5')]
 
@@ -88,6 +89,7 @@ export function parseChatLook(stored: string | null): ChatLook {
             avatarSize: AVATAR_SIZES.includes(raw.avatarSize as AvatarSize) ? (raw.avatarSize as AvatarSize) : DEFAULT_CHAT_LOOK.avatarSize,
             avatarBackdrop: raw.avatarBackdrop === 'none' ? 'none' : 'system',
             textSize: TEXT_SIZES.includes(raw.textSize as ChatTextSize) ? (raw.textSize as ChatTextSize) : DEFAULT_CHAT_LOOK.textSize,
+            contextGauge: raw.contextGauge === true,
         }
     } catch {
         return DEFAULT_CHAT_LOOK

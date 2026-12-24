@@ -67,6 +67,8 @@
         "enterKeyNewLine": "New line",
         "enterKeySendHint": "Shift + Enter for a new line",
         "enterKeyNewLineHint": "{mod} + Enter sends",
+        "contextGauge": "Context gauge",
+        "contextGaugeHint": "How full the conversation is, in the message box.",
         "linksHint": "Where a link posted in a chat opens.",
         "animations": "Animations",
         "reduceMotion": "Reduce motion",

@@ -29,6 +29,7 @@ import type { SideQuestionController } from '@/hooks/useSideQuestion'
 import { useVoiceMessage, type VoiceTake } from '@/hooks/useVoiceMessage'
 import { appendAttachmentsRef, buildAttachmentsRef, CHAT_ATTACHMENTS_DIR, uniqueAttachmentName } from '@/lib/chat/attachments-marker'
 import type { ComposerMention } from '@/lib/chat/composer-links'
+import { useContextGauge } from '@/lib/chat/context-gauge'
 import type { QueuedMessage } from '@/lib/chat/queued-message'
 import { isLongMessage } from '@/lib/composer'
 import type { UploadEntry } from '@/lib/files/upload'
@@ -159,6 +160,7 @@ export function ChatComposer({
     const t = useTranslations('chat.composer')
     const tQuote = useTranslations('chat.quote')
     const { load: loadDraft, save: saveDraft, clear: clearDraft } = useComposerDraft(uid)
+    const contextGauge = useContextGauge()
 
     const ownRef = useRef<HTMLTextAreaElement | null>(null)
     const inputRef = textareaRef ?? ownRef
@@ -534,7 +536,7 @@ export function ChatComposer({
                 <PromptInputFooter>
                     <div className="flex min-w-0 items-center gap-1">{modelSlot}</div>
                     <div className="flex items-center gap-1">
-                        {!recording && contextSlot}
+                        {!recording && contextGauge && contextSlot}
                         {!recording && commands && <MentionCommandsButton commands={commands} />}
                         {!recording && attachmentsEnabled && <AttachButton />}
                         {voiceControlsVisible && (

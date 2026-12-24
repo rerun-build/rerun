@@ -27,6 +27,8 @@
         "enterKeyNewLine": "سطر جديد",
         "enterKeySendHint": "Shift + Enter لسطر جديد",
         "enterKeyNewLineHint": "{mod} + Enter للإرسال",
+        "contextGauge": "مؤشر السياق",
+        "contextGaugeHint": "يوضح مدى امتلاء المحادثة، في مربع الرسالة.",
         "linksHint": "أين يُفتح رابط منشور في محادثة.",
         "animations": "الحركة",
         "reduceMotion": "تقليل الحركة",

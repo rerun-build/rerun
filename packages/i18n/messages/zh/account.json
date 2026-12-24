@@ -27,6 +27,8 @@
         "enterKeyNewLine": "换行",
         "enterKeySendHint": "Shift + Enter 换行",
         "enterKeyNewLineHint": "{mod} + Enter 发送",
+        "contextGauge": "上下文用量表",
+        "contextGaugeHint": "在消息框中显示当前对话的已用容量。",
         "linksHint": "聊天中发布的链接在哪里打开。",
         "animations": "动画",
         "reduceMotion": "减弱动态效果",

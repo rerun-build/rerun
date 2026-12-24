@@ -27,6 +27,8 @@
         "enterKeyNewLine": "줄 바꿈",
         "enterKeySendHint": "Shift + Enter로 줄 바꿈",
         "enterKeyNewLineHint": "{mod} + Enter로 보내기",
+        "contextGauge": "컨텍스트 게이지",
+        "contextGaugeHint": "메시지 입력창에 대화가 얼마나 찼는지 보여줘요.",
         "linksHint": "채팅에 올라온 링크가 열리는 곳.",
         "animations": "애니메이션",
         "reduceMotion": "동작 줄이기",

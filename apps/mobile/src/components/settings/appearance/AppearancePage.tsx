@@ -8,7 +8,7 @@ import { useTranslations } from 'use-intl'
 
 import { CoworkerAvatar } from '@/components/ui/CoworkerAvatar'
 import { AppText } from '@/components/ui/AppText'
-import { CheckRow, Rows, Section, SettingsRow } from '@/components/ui/GroupedList'
+import { CheckRow, Rows, Section, SettingsRow, SwitchRow } from '@/components/ui/GroupedList'
 import { Icon } from '@/components/ui/Icon'
 import { useSettingsPageExit } from '@/components/settings/SettingsSheet'
 import { SheetHeader } from '@/components/ui/SheetHeader'
@@ -47,7 +47,7 @@ export function AppearancePage({ coworker }: AppearancePageProps) {
     }
 
     return (
-        <ScrollView style={{ backgroundColor: theme.background }} contentContainerStyle={{ padding: spacing.lg, paddingTop: spacing.xl, paddingBottom: insets.bottom + spacing.xl, gap: spacing.xl }}>
+        <ScrollView nestedScrollEnabled style={{ backgroundColor: theme.background }} contentContainerStyle={{ padding: spacing.lg, paddingTop: spacing.xl, paddingBottom: insets.bottom + spacing.xl, gap: spacing.xl }}>
             <SheetHeader title={t('title')} {...exit} />
 
             <PhonePreview look={look} coworker={coworker} />
@@ -56,9 +56,7 @@ export function AppearancePage({ coworker }: AppearancePageProps) {
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: SWATCH.gap, padding: SWATCH.padding }} accessibilityRole="radiogroup">
                     {BUBBLE_THEMES.map(bubble => (
                         <Ring key={bubble} selected={bubble === look.bubble} color={bubble === 'coworker' ? fillOf(bubble) : withAlpha(fillOf(bubble), 0.55)} radius={SWATCH.size / 2} label={themeLabel(bubble)} onPress={() => setLook({ bubble })}>
-                            <View style={{ width: SWATCH.size, height: SWATCH.size, borderRadius: SWATCH.size / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: bubble === 'coworker' ? theme.muted : fillOf(bubble) }}>
-                                {bubble === 'coworker' && <CoworkerAvatar coworker={coworker} size={30} facing="right" animated={false} />}
-                            </View>
+                            <View style={{ width: SWATCH.size, height: SWATCH.size, borderRadius: SWATCH.size / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: bubble === 'coworker' ? theme.muted : fillOf(bubble) }}>{bubble === 'coworker' && <CoworkerAvatar coworker={coworker} size={30} facing="right" animated={false} />}</View>
                         </Ring>
                     ))}
                 </ScrollView>
@@ -66,10 +64,15 @@ export function AppearancePage({ coworker }: AppearancePageProps) {
 
             <Section title={t('wallpaper')}>
                 <View style={{ flexDirection: 'row', gap: SWATCH.gap, padding: SWATCH.padding }} accessibilityRole="radiogroup">
-                    <Tile label={t('wallpaperNone')} selected={!look.wallpaper} ring={withAlpha(fillOf(look.bubble), 0.55)} onPress={() => {
+                    <Tile
+                        label={t('wallpaperNone')}
+                        selected={!look.wallpaper}
+                        ring={withAlpha(fillOf(look.bubble), 0.55)}
+                        onPress={() => {
                             setLook({ wallpaper: null })
                             forgetWallpaper()
-                        }}>
+                        }}
+                    >
                         <MiniBubbles fill={fillOf(look.bubble)} />
                     </Tile>
                     {look.wallpaper && (
@@ -87,16 +90,11 @@ export function AppearancePage({ coworker }: AppearancePageProps) {
             </Section>
 
             <Section title={t('avatar')}>
-                <Rows>
-                    {[
-                        <SettingsRow key="size" label={t('avatarSize')} menu={{ options: AVATAR_SIZES.map(size => ({ value: size, label: t(size) })), selected: look.avatarSize, onPick: value => setLook({ avatarSize: value as (typeof AVATAR_SIZES)[number] }) }} />,
-                        <SettingsRow key="backdrop" label={t('avatarBackdrop')} menu={{ options: AVATAR_BACKDROPS.map(backdrop => ({ value: backdrop, label: t(backdrop === 'system' ? 'backdropSystem' : 'backdropNone') })), selected: look.avatarBackdrop, onPick: value => setLook({ avatarBackdrop: value as (typeof AVATAR_BACKDROPS)[number] }) }} />,
-                    ]}
-                </Rows>
+                <Rows>{[<SettingsRow key="size" label={t('avatarSize')} menu={{ options: AVATAR_SIZES.map(size => ({ value: size, label: t(size) })), selected: look.avatarSize, onPick: value => setLook({ avatarSize: value as (typeof AVATAR_SIZES)[number] }) }} />, <SettingsRow key="backdrop" label={t('avatarBackdrop')} menu={{ options: AVATAR_BACKDROPS.map(backdrop => ({ value: backdrop, label: t(backdrop === 'system' ? 'backdropSystem' : 'backdropNone') })), selected: look.avatarBackdrop, onPick: value => setLook({ avatarBackdrop: value as (typeof AVATAR_BACKDROPS)[number] }) }} />]}</Rows>
             </Section>
 
             <Section title={t('text')}>
-                <SettingsRow label={t('textSize')} menu={{ options: TEXT_SIZES.map(size => ({ value: size, label: t(size === 'small' ? 'textSmall' : size === 'large' ? 'textLarge' : 'textDefault') })), selected: look.textSize, onPick: value => setLook({ textSize: value as (typeof TEXT_SIZES)[number] }) }} />
+                <Rows>{[<SettingsRow key="size" label={t('textSize')} menu={{ options: TEXT_SIZES.map(size => ({ value: size, label: t(size === 'small' ? 'textSmall' : size === 'large' ? 'textLarge' : 'textDefault') })), selected: look.textSize, onPick: value => setLook({ textSize: value as (typeof TEXT_SIZES)[number] }) }} />, <SwitchRow key="context" testID="row-context-gauge" label={t('contextGauge')} value={look.contextGauge} onValueChange={contextGauge => setLook({ contextGauge })} />]}</Rows>
             </Section>
 
             <Section title={t('mode')}>

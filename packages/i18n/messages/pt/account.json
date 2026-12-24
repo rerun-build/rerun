@@ -27,6 +27,8 @@
         "enterKeyNewLine": "Nova linha",
         "enterKeySendHint": "Shift + Enter para nova linha",
         "enterKeyNewLineHint": "{mod} + Enter envia",
+        "contextGauge": "Medidor de contexto",
+        "contextGaugeHint": "Mostra o quanto a conversa está cheia, na caixa de mensagem.",
         "linksHint": "Onde abre um link postado em um chat.",
         "animations": "Animações",
         "reduceMotion": "Reduzir movimento",

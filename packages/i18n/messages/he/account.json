@@ -27,6 +27,8 @@
         "enterKeyNewLine": "שורה חדשה",
         "enterKeySendHint": "Shift + Enter לשורה חדשה",
         "enterKeyNewLineHint": "{mod} + Enter שולח",
+        "contextGauge": "מד הקשר",
+        "contextGaugeHint": "מידת המילוי של השיחה, בתיבת ההודעה.",
         "linksHint": "איפה נפתח קישור שפורסם בצ'אט.",
         "animations": "אנימציות",
         "reduceMotion": "הפחתת תנועה",

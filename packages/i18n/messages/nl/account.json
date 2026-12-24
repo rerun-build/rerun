@@ -27,6 +27,8 @@
         "enterKeyNewLine": "Nieuwe regel",
         "enterKeySendHint": "Shift + Enter voor een nieuwe regel",
         "enterKeyNewLineHint": "{mod} + Enter verstuurt",
+        "contextGauge": "Contextmeter",
+        "contextGaugeHint": "Hoe vol het gesprek is, in het berichtenveld.",
         "linksHint": "Waar een link uit een chat opent.",
         "animations": "Animaties",
         "reduceMotion": "Minder beweging",

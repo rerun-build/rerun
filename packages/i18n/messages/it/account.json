@@ -27,6 +27,8 @@
         "enterKeyNewLine": "A capo",
         "enterKeySendHint": "Maiusc + Invio per andare a capo",
         "enterKeyNewLineHint": "{mod} + Invio invia",
+        "contextGauge": "Indicatore del contesto",
+        "contextGaugeHint": "Mostra quanto è piena la conversazione, nella casella del messaggio.",
         "linksHint": "Dove si apre un link pubblicato in una chat.",
         "animations": "Animazioni",
         "reduceMotion": "Riduci le animazioni",

@@ -283,6 +283,7 @@
         "textSmall": "Petite",
         "textDefault": "Normale",
         "textLarge": "Grande",
+        "contextGauge": "Jauge de contexte",
         "mode": "Mode",
         "previewMine1": "Tu peux relancer Clara pour le devis ?",
         "previewTheirs1": "C’est fait. Je lui ai écrit ce matin, elle répond avant ce soir.",

@@ -27,6 +27,8 @@
         "enterKeyNewLine": "Rând nou",
         "enterKeySendHint": "Shift + Enter pentru un rând nou",
         "enterKeyNewLineHint": "{mod} + Enter trimite",
+        "contextGauge": "Indicator de context",
+        "contextGaugeHint": "Arată cât de plină este conversația, în caseta de mesaje.",
         "linksHint": "Unde se deschide un link postat într-un chat.",
         "animations": "Animații",
         "reduceMotion": "Reduceți animațiile",
