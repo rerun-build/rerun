@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import { apiCall } from '@/ee/test/organization-api-call'
+import { EngineRequestError } from '@/lib/engine/client/errors'
 import { AppError } from '@/lib/i18n/action-error'
 
 const mocks = vi.hoisted(() => ({ dispatch: vi.fn(), join: vi.fn(), auditCalls: [] as unknown[] }))
@@ -73,6 +74,25 @@ describe('runAccountTool', () => {
         const refusal = new AppError('boxNotFound')
         mocks.dispatch.mockRejectedValueOnce(refusal)
         await expect(runAccountTool(owner, 'write', 4, 'get_agent', {})).rejects.toBe(refusal)
+    })
+
+    it('answers what the machine refused as the caller’s to fix, never as an outage', async () => {
+        mocks.dispatch.mockRejectedValueOnce(new EngineRequestError('Engine GET /agents/eng-1/skills/x failed: 404', 404))
+        await expect(runAccountTool(owner, 'read', 4, 'get_skill', { agentId: 'a1', slug: 'x' })).rejects.toMatchObject({ status: 404, code: 'not_found' })
+        mocks.dispatch.mockRejectedValueOnce(new EngineRequestError('Engine POST /brain/skills/share failed: 409', 409))
+        await expect(runAccountTool(owner, 'write', 4, 'share_skill_to_brain', { agentId: 'a1', slug: 'x' })).rejects.toMatchObject({ status: 422, code: 'refused', message: expect.stringContaining('(409)') })
+        const outage = new EngineRequestError('Engine GET /brain/skills failed: 502', 502)
+        mocks.dispatch.mockRejectedValueOnce(outage)
+        await expect(runAccountTool(owner, 'read', 4, 'list_brain_skills', {})).rejects.toBe(outage)
+    })
+
+    it('gives the reason the machine refused with, and lets its refused key through as an outage', async () => {
+        const reason = 'This coworker is switched off and cannot run.'
+        mocks.dispatch.mockRejectedValueOnce(new EngineRequestError(`Engine POST /agents/eng-1/sessions failed: 403 {"error":"${reason}"}`, 403, { method: 'POST', path: '/agents/eng-1/sessions', body: { error: reason } }))
+        await expect(runAccountTool(owner, 'write', 4, 'send_message', { agentId: 'a1', message: 'hi' })).rejects.toMatchObject({ status: 422, code: 'refused', message: reason })
+        const keyRefused = new EngineRequestError('Engine GET /brain/skills failed: 401', 401)
+        mocks.dispatch.mockRejectedValueOnce(keyRefused)
+        await expect(runAccountTool(owner, 'read', 4, 'list_brain_skills', {})).rejects.toBe(keyRefused)
     })
 
     it('reads the trigger URLs out for a read key, as for a read only key of the workspace', async () => {

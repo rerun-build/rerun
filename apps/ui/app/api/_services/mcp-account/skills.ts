@@ -1,7 +1,8 @@
 import { connectorSkillReadOnlyError, engineSlug } from '@rerun/contracts'
 import { z } from 'zod'
 
-import { deleteSkill as engineDeleteSkill, getSkill as engineGetSkill, importSkill as engineImportSkill, listSkills as engineListSkills } from '@/lib/engine/client'
+import { deleteSkill as engineDeleteSkill, EngineRequestError, getSkill as engineGetSkill, importSkill as engineImportSkill, listSkills as engineListSkills, readBrainSkill } from '@/lib/engine/client'
+import type { EngineConnection } from '@/lib/engine/types'
 import { mcpArg, parseArgs, requireConfirmation } from '@/lib/mcp/args'
 import { connectorSkillOwners, readRegistry } from '@/lib/services/registry'
 import { describeSkillFiles, normalizeSkillFilePath, planSkillFileRemovals, readSkillReferenceFile, removeSkillFiles } from '@/lib/skills/reference-files'
@@ -39,6 +40,17 @@ function toSkillMarkdown(body: string): string {
     return `---\n---\n\n${body.trim()}\n`
 }
 
+// A slug the coworker does not hold is often a skill of the Brain, which get_skill cannot read: the
+// engine's bare 404 would otherwise leave the caller with no way forward.
+async function missingSkillError(conn: EngineConnection, agentId: string, slug: string): Promise<Error> {
+    const inBrain = await readBrainSkill(conn, slug).then(
+        () => true,
+        () => false
+    )
+    if (inBrain) return new Error(`"${slug}" is a skill of the Brain, not one of this coworker's own: read it with get_brain_skill.`)
+    return new Error(`Coworker "${agentId}" has no skill "${slug}". list_skills gives its slugs.`)
+}
+
 const skillFileArgs = z.object({ agentId: mcpArg.required('agentId'), slug: mcpArg.required('slug'), offset: mcpArg.read(readOffset), path: mcpArg.required('path') })
 
 const upsertSkillArgs = z.object({
@@ -74,7 +86,9 @@ export const skillTools: Record<string, AccountToolHandler> = {
     get_skill: async ({ actor, args }) => {
         const { agentId, slug } = parseArgs(agentSlugArgs, args)
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actor)
-        const skill = await engineGetSkill(conn, engineAgentId, slug)
+        const skill = await engineGetSkill(conn, engineAgentId, slug).catch(async err => {
+            throw err instanceof EngineRequestError && err.status === 404 ? await missingSkillError(conn, agentId, slug) : err
+        })
         const files = await describeSkillFiles(conn, engineAgentId, skill.slug, skill.files)
         const connector = connectorSkillOwners(await readRegistry(conn, engineAgentId)).get(skill.slug)
         const origin = connector ? { connector, readOnly: true } : {}
