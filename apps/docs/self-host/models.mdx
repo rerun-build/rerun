@@ -59,6 +59,7 @@ Under **API keys**, pick **Microsoft Azure** to run coworkers on an Azure AI Fou
 **Use an endpoint and a key** adds a resource you already run: paste its endpoint (any of the three the portal shows), one of its keys, and the names of its deployments, separated by commas. The engine asks each deployment which model it serves before it saves the connection: a deployment that does not exist, or a key Azure refuses, is said there. One connection per resource: the same resource a second time is refused.
 
 - OpenAI's models are spoken to over the Responses API, Claude over Anthropic's Messages API, the others (Grok, DeepSeek, Mistral, Kimi, MAI) over chat completions.
+- A `model-router` deployment connects too. Without Claude behind it, it is spoken to over the Responses API.
 - OpenAI's models, Claude and Grok read images. A deployment that cannot sends its images to the first deployment of the connection that can.
 - The connection shows what each deployment may send a minute, and a deployment made in Azure since can be added by its name.
 - A key Azure refuses asks you to connect again; a deployment removed in Azure reads **Azure resource has no deployment**; Azure's content filter shows its own reason.

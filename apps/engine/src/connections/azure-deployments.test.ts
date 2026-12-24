@@ -35,6 +35,27 @@ describe('probeAzureDeployment', () => {
         await expect(probeAzureDeployment(HOST, 'k', 'my-gpt', fetcherOf(answers.notClaude, () => answers.chat('gpt-5.4-mini-2026-03-17')))).resolves.toEqual({ format: 'openai', model: 'gpt-5.4-mini', requestsPerMinute: 200, tokensPerMinute: 200_000 })
     })
 
+    it('takes a model router without Claude behind it for OpenAI, without the model it picked for the probe', async () => {
+        const routerWithoutClaude = () => new Response(JSON.stringify({ error: { code: 'BadRequest', message: 'The Messages API requires a model router deployment that includes Anthropic models.' } }), { status: 400 })
+        await expect(probeAzureDeployment(HOST, 'k', 'my-router', fetcherOf(routerWithoutClaude, () => answers.chat('gpt-6.2-sol-2026-11-20')))).resolves.toEqual({ format: 'openai', requestsPerMinute: 200, tokensPerMinute: 200_000 })
+    })
+
+    describe('a bare Not Found of the Anthropic route', () => {
+        const routeNotFound = () => new Response('{"detail":"Not Found"}', { status: 404 })
+
+        it('takes a deployment named model-router for a router', async () => {
+            await expect(probeAzureDeployment(HOST, 'k', 'model-router', fetcherOf(routeNotFound, () => answers.chat('gpt-6.2-sol-2026-11-20')))).resolves.toEqual({ format: 'openai', requestsPerMinute: 200, tokensPerMinute: 200_000 })
+        })
+
+        it('reads any other deployment off chat completions', async () => {
+            await expect(probeAzureDeployment(HOST, 'k', 'my-gpt', fetcherOf(routeNotFound, () => answers.chat('gpt-5.4-mini-2026-03-17')))).resolves.toEqual({ format: 'openai', model: 'gpt-5.4-mini', requestsPerMinute: 200, tokensPerMinute: 200_000 })
+        })
+
+        it('records nothing when chat completions does not answer either', async () => {
+            await expect(probeAzureDeployment(HOST, 'k', 'prod-claude', fetcherOf(routeNotFound, () => new Response('Service Unavailable', { status: 503 })))).rejects.toThrow(/Azure could not tell what this deployment is `prod-claude`: /)
+        })
+    })
+
     it('speaks chat to a model Azure sells that is neither OpenAI nor Anthropic', async () => {
         await expect(probeAzureDeployment(HOST, 'k', 'grok-4.6', fetcherOf(answers.apiNotSupported, () => answers.chat('grok-4.6', { requests: '50', tokens: '50000' })))).resolves.toEqual({ format: 'chat', model: 'grok-4.6', requestsPerMinute: 50, tokensPerMinute: 50_000 })
     })

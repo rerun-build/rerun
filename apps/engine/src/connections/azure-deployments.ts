@@ -61,7 +61,17 @@ const isOpenAiModel = (model: string) => /^(?:gpt-|o\d)/i.test(model)
 // The Anthropic route's answers that only mean "not a Claude deployment". Anything else (a rate limit,
 // an outage, "Data retention required") says nothing of the format, and recording a guess would hold
 // the deployment to it for good.
-const notClaude = (answer: Answer) => (answer.status === 400 && /unknown_model/.test(answer.text)) || (answer.status === 404 && /api_not_supported/.test(answer.text)) || isMissing(answer)
+// A `model-router` deployment with no Claude behind it answers "The Messages API requires a model router
+// deployment that includes Anthropic models": no Claude, so on to chat completions, where the router
+// answers with one of its OpenAI models (measured 22/12/2026).
+const routerWithoutClaude = (answer: Answer) => answer.status >= 400 && answer.status < 500 && /model router deployment that includes Anthropic models/i.test(answer.text)
+// The route can also answer a bare `404 {"detail":"Not Found"}` (the same resource, a day after it had
+// answered its router with the sentence above, 23/12/2026): no Anthropic API there either.
+const routeNotFound = (answer: Answer) => answer.status === 404 && /^\s*\{\s*"detail"\s*:\s*"Not Found"\s*\}\s*$/.test(answer.text)
+const notClaude = (answer: Answer) => (answer.status === 400 && /unknown_model/.test(answer.text)) || (answer.status === 404 && /api_not_supported/.test(answer.text)) || isMissing(answer) || routerWithoutClaude(answer) || routeNotFound(answer)
+// The model a router picks for the probe says nothing of the ones it picks next: a router records no
+// model. The bare 404 names no router, so there the name Azure gives a router's deployment says it.
+const isRouter = (answer: Answer, deployment: string) => routerWithoutClaude(answer) || (routeNotFound(answer) && /^model-router/i.test(deployment))
 
 function modelOf(answer: Answer, fallback: string): string {
     try {
@@ -91,10 +101,13 @@ export async function probeAzureDeployment(baseUrl: string, apiKey: string, depl
     const chat = await post(`${host}/openai/v1/chat/completions`, { authorization: `Bearer ${apiKey}` }, { model: deployment, max_completion_tokens: 16, messages: [{ role: 'user', content: 'Say OK' }] }, fetcher)
     const chatRefusal = refused(chat, deployment)
     if (chatRefusal) throw chatRefusal
+    if (anthropic && isRouter(anthropic, deployment)) return { format: 'openai', ...limitsOf(chat.headers) }
     if (answered(chat)) {
         const model = modelOf(chat, deployment)
         return { format: isOpenAiModel(model) ? 'openai' : 'chat', model, ...limitsOf(chat.headers) }
     }
+    // The bare 404 is the route's, not the deployment's: without chat's answer there is nothing to go on.
+    if (anthropic && routeNotFound(anthropic)) throw badRequest(`${AZURE_PROBE_REFUSED} \`${deployment}\`: ${refusalMessageOf(chat.text)}`)
     // A model Azure serves over Responses only says so; any other refusal is the model's own, not a missing deployment.
     return { format: /\/responses\b/.test(chat.text) || isOpenAiModel(deployment) ? 'openai' : 'chat', ...limitsOf(chat.headers) }
 }
