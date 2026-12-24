@@ -285,13 +285,21 @@ export async function sealVaultFiles(): Promise<number> {
     })
 }
 
+// A key pasted bare takes the scheme of the value it replaces; one typed with its own scheme, or
+// replacing a bare key, is written as it is.
+function withSchemeOf(previous: string | undefined, next: string): string {
+    const key = next.trim()
+    const scheme = previous?.match(/^(\S+)\s+\S/)?.[1]
+    return scheme && /^\S+$/.test(key) ? `${scheme} ${key}` : key
+}
+
 export async function updateVaultItemEnv(id: string, input: UpdateVaultItemEnvInput): Promise<LoadedVaultItem> {
-    const { set, remove } = updateVaultItemEnvSchema.parse(input)
+    const { set, remove, keepScheme } = updateVaultItemEnvSchema.parse(input)
     return withVaultLock(async () => {
         const current = await getVaultItem(id)
         const env = { ...current.env }
         for (const key of remove) delete env[key]
-        Object.assign(env, set)
+        for (const [key, value] of Object.entries(set)) env[key] = keepScheme.includes(key) ? withSchemeOf(current.env[key], value) : value
         serializeEnv(env)
         await assertNoConflicts({ id, config: current.config, env })
         await writeItemEnv(id,env)

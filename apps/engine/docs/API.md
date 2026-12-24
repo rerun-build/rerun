@@ -2631,8 +2631,13 @@ Change anything but the kind, the attachments and the secrets: `slug`, `name`, `
 
 ### `PATCH /vault/:id/env`
 
-`{ "set": { "KEY": "value" }, "remove": ["OTHER"] }`. Answers the names the item now holds:
-`{ "keys": ["KEY"] }`.
+`{ "set": { "KEY": "value" }, "remove": ["OTHER"], "keepScheme": ["KEY"] }`. Answers the names the
+item now holds: `{ "keys": ["KEY"] }`.
+
+`keepScheme` (optional, only when `GET /health` lists `vault.keepScheme`) names variables of `set`
+that take the scheme of the value they replace, for a header read whole: `new` over `Bearer old` is
+written `Bearer new`, over `Token old` `Token new`, over a bare `old` `new`. A value that carries its
+own scheme (`Basic xyz`) is written as it is.
 
 ### `POST /vault/:id/instance`
 

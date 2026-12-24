@@ -178,6 +178,9 @@ export const ENGINE_CAPABILITY_VAULT_INSTANCE = 'vault.instance'
 // (`tokenAuthMethod`). An older engine drops the client from `item.json` without a word.
 export const ENGINE_CAPABILITY_VAULT_OAUTH_CLIENT = 'vault.oauthClient'
 
+// `PATCH /vault/:id/env` reads `keepScheme`: a key pasted without a scheme over `Token old` keeps `Token`.
+export const ENGINE_CAPABILITY_VAULT_KEEP_SCHEME = 'vault.keepScheme'
+
 // The Chief of Staff manages the Vault: its brief may carry up to 128 tools, and its request_secret
 // may hand the values to the Vault rather than to its own variables.
 export const ENGINE_CAPABILITY_FOREMAN_VAULT = 'foreman.vault'

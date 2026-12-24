@@ -226,6 +226,10 @@ export type UpdateVaultItemInput = z.infer<typeof updateVaultItemSchema>
 export const updateVaultItemEnvSchema = z.object({
     set: envRecord.default({}),
     remove: z.array(z.string()).default([]),
+    // Variables of `set` that take the scheme of the value they replace (`Bearer old` + `new` gives
+    // `Bearer new`), for a header read whole whose value the hub never reads. Only once the box lists
+    // `vault.keepScheme`: an older one drops it.
+    keepScheme: z.array(z.string()).default([]),
 })
 export type UpdateVaultItemEnvInput = z.input<typeof updateVaultItemEnvSchema>
 
