@@ -265,6 +265,32 @@ describe('POST /api/mcp/composio/[slug]', () => {
             expect(upsertRegistryEntry).not.toHaveBeenCalled()
         })
 
+        // Composio's own wording of refusals the provider answered, as production logged them (RER-1679).
+        it.each([
+            [400, 'This page_token is no longer valid — the continuation cursor expired or was rejected by Microsoft Graph. Restart paging from the first page by omitting page_token.'],
+            [404, '{"error":{"code":"MailboxNotEnabledForRESTAPI","message":"The mailbox is either inactive, soft-deleted, or is hosted on-premise."}}'],
+            [403, "Unable to resolve the sender email address automatically. Retry GMAIL_SEND_EMAIL with the `from_email` parameter set to the connected account's primary email address."],
+            [404, 'The requested document with id 1pLW was not found. Please make sure the document exists and the connected account has enough permissions to access it.'],
+        ])('leaves an active entry alone when the provider answered %i, whatever its words', async (status, error) => {
+            registryWith({ status: 'active', composio: { toolkit: 'gmail', serverName: 'gmail', connectedAccountId: 'ca_1' } })
+            vi.mocked(executeTool).mockResolvedValue({ successful: false, error, data: { message: error, status_code: status } })
+
+            const text = await errorText(await POST(request(toolCall('GMAIL_LIST_THREADS')), context()))
+
+            expect(text).toBe(error)
+            expect(upsertRegistryEntry).not.toHaveBeenCalled()
+        })
+
+        it('still sends an active entry back to needs_auth when the provider refused its token (401)', async () => {
+            registryWith({ status: 'active', composio: { toolkit: 'gmail', serverName: 'gmail', connectedAccountId: 'ca_1' } })
+            vi.mocked(executeTool).mockResolvedValue({ successful: false, error: 'Token has been expired or revoked.', data: { status_code: 401 } })
+
+            const text = await errorText(await POST(request(toolCall('GMAIL_LIST_THREADS')), context()))
+
+            expect(text).toMatch(/^Gmail's connection expired or was revoked\./)
+            expect(upsertRegistryEntry).toHaveBeenCalledTimes(1)
+        })
+
         // A process that found the account in the unbranded project, before it was signed in again in
         // Rerun's: the account is not lost, the call only has to be made again.
         it('asks the project afresh before calling an account lost', async () => {
@@ -405,6 +431,19 @@ describe('POST /api/mcp/composio/[slug]', () => {
             expect(patchVaultItem).toHaveBeenCalledWith(expect.anything(), 'item-1', { status: 'needs_auth' })
             expect(alertLostVaultEntry).toHaveBeenCalledWith(WORKSPACE_ID, 'item-1')
             expect(upsertRegistryEntry).not.toHaveBeenCalled()
+        })
+
+        it('keeps an entry signed in when the provider refuses a document its account cannot open (RER-1679)', async () => {
+            const refusal =
+                "Permission denied for document with id '1f2g'. The connected account does not have access to this document. Please verify the document exists and has been shared with the connected account. API response: The caller does not have permission"
+            vi.mocked(getVaultItem).mockResolvedValue(entry() as never)
+            vi.mocked(executeTool).mockResolvedValue({ successful: false, error: refusal, data: { message: refusal, status_code: 403 } })
+
+            const body = await (await POST(request(toolCall('GMAIL_SEND_EMAIL'), { 'x-rerun-vault-item': 'item-1' }), context())).json()
+
+            expect(JSON.parse(body.result.content[0].text).error).toBe(refusal)
+            expect(patchVaultItem).not.toHaveBeenCalled()
+            expect(alertLostVaultEntry).not.toHaveBeenCalled()
         })
 
         it('tells the admins only once, and never when the box kept the entry signed in', async () => {

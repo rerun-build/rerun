@@ -47,11 +47,16 @@ function toolError(id: unknown, message: string): Response {
     return rpcResult(id, { content: [{ type: 'text', text: JSON.stringify({ error: message }) }], isError: true })
 }
 
+// The HTTP status the provider answered a call with, which Composio leaves in `data`.
+function providerStatusOf(failedData: unknown): number | undefined {
+    return isRecord(failedData) && typeof failedData.status_code === 'number' ? failedData.status_code : undefined
+}
+
 // Composio can answer a failed call with an empty `error`, the provider's status left in `data`:
 // Reddit's 429s come back that way (RER-959).
 function toolFailureMessage(name: string, failedData: unknown): string {
     const data = isRecord(failedData) ? failedData : {}
-    const status = typeof data.status_code === 'number' ? data.status_code : undefined
+    const status = providerStatusOf(failedData)
     if (status === 429) return `${name} is rate limiting requests (HTTP 429). Wait a few minutes, then retry with fewer calls at once.`
     const detail = [data.message, data.http_error]
         .find((value): value is string => typeof value === 'string' && value.length > 0)
@@ -377,15 +382,18 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
             if (vaultItem) return vaultNotConnected(id, engine, vaultItem, slug, manifest.name)
             return notConnectedResponse(id, { workspaceId: engine.workspaceId, engineAgentId, slug, instanceId, name: manifest.name, tool: name, rawMessage: message })
         }
-        const failure = async (message: string): Promise<Response> => {
+        const failure = async (message: string, providerStatus?: number): Promise<Response> => {
             if (isMissingPermissionError(message)) return missingPermissionResponse(id, missingPermission, manifest.name, slug, name, message)
-            if (isNotConnectedError(message)) return notConnected(message)
+            // A provider that answered (any status but a 401) is taken to have accepted the token: its words can say
+            // "connected account" or "expired" about a document not shared or a stale page (RER-1679). A dead token
+            // reported under another status (Meta's 400 OAuthException, Slack's token_expired) is not caught here.
+            if ((providerStatus === undefined || providerStatus === 401) && isNotConnectedError(message)) return notConnected(message)
             if (isGoogleAdsManagerRefusal(toolkit, message)) return toolError(id, googleAdsManagerRefusalMessage(args.customer_id))
             return toolError(id, message)
         }
         // Only Composio's own error is classified: the provider's text can say "expired" about anything.
         const failed = (out: ComposioExecuteResult): Promise<Response> | Response =>
-            out.error ? failure(out.error) : toolError(id, toolFailureMessage(manifest.name, out.data))
+            out.error ? failure(out.error, providerStatusOf(out.data)) : toolError(id, toolFailureMessage(manifest.name, out.data))
 
         // A Google Drive account of the Vault held to some folders (RER-1616), reached through its entry
         // or, for an entry migrated from a coworker, through that coworker's own account. A scope the hub
