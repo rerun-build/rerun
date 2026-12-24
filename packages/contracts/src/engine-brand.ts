@@ -21,6 +21,10 @@ export const engineBrandSchema = z.object({
     iconUrl: z.url({ protocol: /^https?$/ }).nullable().catch(null),
     // Whether the workspace has its Chief of Staff. Absent from an older hub, which gave one to Rerun only.
     chiefOfStaff: z.boolean().optional().catch(undefined),
+    // The organization hides how its coworkers are set up from its clients. Read by every run the hub does
+    // not start (a routine, a webhook, a meeting): a chat carries the rule of its own sender. Absent from
+    // an older hub, which left those runs without it.
+    privateSetup: z.boolean().optional().catch(undefined),
 })
 
 export type EngineBrand = z.infer<typeof engineBrandSchema>

@@ -10,6 +10,7 @@ import { replyAs } from '@/app/api/_services/reply.service'
 import { ApiError } from '@/lib/api-error'
 import { encodeCardAction } from '@/lib/apps/slack/cards'
 import { workspaceBrand } from '@/lib/brand/workspace'
+import { turnRulesFor, workspaceFeaturesOf } from '@/lib/workspace/features.server'
 import { handleSlackEvent, handleSlackInteraction, type SlackConnection } from './slack-inbound.service'
 
 vi.mock('@/app/api/_services/chat.service', () => ({ ensureSessionRow: vi.fn(async () => 'row-new') }))
@@ -25,6 +26,10 @@ vi.mock('@/lib/chat/start-chat', () => ({
     refusedAsArchived: async (res: Response) => res.status === 409 && ((await res.clone().json().catch(() => null)) as { code?: string } | null)?.code === 'archived',
 }))
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: vi.fn(async () => ({ name: 'Rerun', appUrl: 'https://app.rerun.test' })) }))
+vi.mock('@/lib/workspace/features.server', async () => {
+    const { DEFAULT_WORKSPACE_SETTINGS } = await import('@rerun/contracts')
+    return { turnRulesFor: vi.fn(async () => ({ modelChoice: true, privateSetup: false })), workspaceFeaturesOf: vi.fn(async () => DEFAULT_WORKSPACE_SETTINGS.features) }
+})
 vi.mock('@/app/api/_services/reply.service', () => ({ replyAs: vi.fn(async () => ({ runId: 'run-2' })) }))
 vi.mock('@/app/api/_services/approver.service', async importOriginal => ({ ...(await importOriginal<typeof import('@/app/api/_services/approver.service')>()), approverOnlyRefusal: async (approver: { name: string }) => ({ error: `Only ${approver.name} can answer this approval.` }) }))
 vi.mock('@/app/api/_auth/permissions', () => ({ personRunParams: vi.fn(async (actor: { userId: string }) => ({ callableAgentIds: ['eng-lea', 'foreman', 'eng-elsewhere'], permissions: ['coworkers.use'], hubToken: `signed-for-${actor.userId}` })), personRunIn: <T,>(person: T) => person }))
@@ -121,6 +126,25 @@ describe('handleSlackEvent', () => {
         expect(params.permissions).toBeUndefined()
         expect(params.hubToken).toBeUndefined()
         expect(params.message).toContain('sender="a guest of the Slack"')
+    })
+
+    it('has the coworker keep its setup to itself where the organization hides it, for a client member and a guest alike', async () => {
+        vi.mocked(turnRulesFor).mockResolvedValueOnce({ modelChoice: true, privateSetup: true })
+        await handleSlackEvent(database(), connection(), mention)
+        expect(turnRulesFor).toHaveBeenCalledWith(expect.objectContaining({ userId: 'user-paul', workspaceId: 7 }))
+        expect(vi.mocked(startChat).mock.calls[0][2]).toMatchObject({ privateSetup: true })
+
+        vi.mocked(startChat).mockClear()
+        const { WORKSPACE_ACCESS_PRESETS } = await import('@rerun/contracts')
+        vi.mocked(workspaceFeaturesOf).mockResolvedValueOnce(WORKSPACE_ACCESS_PRESETS.useOnly)
+        vi.mocked(slackApi).mockImplementation(async method => (method === 'users.info' ? { user: { real_name: 'Karim', is_restricted: true, profile: { email: 'karim@client.test' } } } : {}) as never)
+        await handleSlackEvent(database(), connection(), { ...mention, event_id: 'Ev2', event: { ...mention.event, ts: '1765000100.000100' } })
+        expect(vi.mocked(startChat).mock.calls[0][2]).toMatchObject({ privateSetup: true })
+    })
+
+    it('leaves the rule out where the sender may read the setup', async () => {
+        await handleSlackEvent(database(), connection(), mention)
+        expect(vi.mocked(startChat).mock.calls[0][2]).not.toHaveProperty('privateSetup')
     })
 
     it('says so in the thread while paused, without waking the coworker', async () => {

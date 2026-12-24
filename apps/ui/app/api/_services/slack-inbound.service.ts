@@ -20,6 +20,7 @@ import { answeredCard, decodeCardAction } from '@/lib/apps/slack/cards'
 import { homeView } from '@/lib/apps/slack/home'
 import { brandAppUrl } from '@/lib/brand/urls'
 import { workspaceBrand } from '@/lib/brand/workspace'
+import { turnRulesFor, workspaceFeaturesOf } from '@/lib/workspace/features.server'
 import { openAppSecrets } from '@/lib/apps/slack/connections'
 import {
     RERUN_METADATA_TYPE,
@@ -136,6 +137,12 @@ async function slackPersonRun(member: Actor, agent: AgentAccessRow): Promise<Per
     return personRunIn(await personRunParams(member), access)
 }
 
+// Someone of the Slack who is not a member is one of the organization's clients as much as any.
+async function setupHiddenFrom(member: Actor | null, workspaceId: number): Promise<boolean> {
+    if (member) return (await turnRulesFor(member)).privateSetup
+    return (await workspaceFeaturesOf(workspaceId)).coworkerConfig === 'hidden'
+}
+
 async function callableFromSlack(supabase: Client, workspaceId: number, spaceId: string | null): Promise<string[]> {
     const { data } = await selectMany(supabase, 'agents', ['engine_agent_id'] as const, { workspace_id: workspaceId, space_id: spaceId ?? { isNull: true } })
     return [...(data ?? []).flatMap(agent => (agent.engine_agent_id ? [agent.engine_agent_id] : [])), FOREMAN_AGENT_ID]
@@ -229,11 +236,11 @@ export async function handleSlackEvent(supabase: Client, connection: SlackConnec
     try {
         const conn = await getWorkspaceConnection(connection.workspace_id)
         const [boxCoworkers, member] = await Promise.all([callableFromSlack(supabase, connection.workspace_id, agent.space_id), sender.memberId ? memberActor(connection.workspace_id, sender.memberId) : null])
-        const person = member ? await slackPersonRun(member, { workspace_id: connection.workspace_id, kind: agent.kind, space_id: agent.space_id }) : {}
+        const [person, privateSetup]: [PersonRun, boolean] = await Promise.all([member ? slackPersonRun(member, { workspace_id: connection.workspace_id, kind: agent.kind, space_id: agent.space_id }) : {}, setupHiddenFrom(member, connection.workspace_id)])
         // Within the coworkers of the Box Slack reaches, and of those the member reaches.
         const callableAgentIds = person.callableAgentIds ? boxCoworkers.filter(id => person.callableAgentIds!.includes(id)) : boxCoworkers
         const engineAgentId = agent.engine_agent_id
-        res = await startPastDepartedApprover(conn, engineAgentId, () => startChat(conn, engineAgentId, { message, sessionId: conversation.engineSessionId ?? undefined, source: 'api', author, ...person, callableAgentIds }, QUEUED_RETRY_DELAYS_MS))
+        res = await startPastDepartedApprover(conn, engineAgentId, () => startChat(conn, engineAgentId, { message, sessionId: conversation.engineSessionId ?? undefined, source: 'api', author, ...person, callableAgentIds, ...(privateSetup ? { privateSetup } : {}) }, QUEUED_RETRY_DELAYS_MS))
         archived = await refusedAsArchived(res)
         awaited = await refusedForApprover(res)
         discardBody(res)
