@@ -499,7 +499,15 @@
         "handedBy": "{title}، أحالها {from}",
         "runs": "{count, plural, zero {#} one {1} two {2} few {#} other {#}}",
         "showOlder": "عرض المحادثات الأقدم",
-        "close": "إغلاق المحادثات"
+        "close": "إغلاق المحادثات",
+        "markAllRead": {
+            "action": "تحديد الكل كمقروء",
+            "waiting": "{count, plural, zero {# بانتظارك} one {# بانتظارك} two {# بانتظارك} few {# بانتظارك} many {# بانتظارك} other {# بانتظارك}}",
+            "title": "تحديد كل شيء كمقروء؟",
+            "description": "سيتم مسح الأسئلة وطلبات الموافقة التي تنتظر ردك دون إجابة.",
+            "confirm": "تحديد الكل كمقروء",
+            "failed": "تعذر تحديدها كمقروءة"
+        }
     },
     "reactions": {
         "close": "إغلاق",

@@ -499,7 +499,15 @@
         "handedBy": "{title}, predată de {from}",
         "runs": "{count, plural, one{# rulare} few{# rulări} other{# rulări}}",
         "showOlder": "Afișați conversațiile mai vechi",
-        "close": "Închideți conversațiile"
+        "close": "Închideți conversațiile",
+        "markAllRead": {
+            "action": "Marcați tot ca citit",
+            "waiting": "{count, plural, one {# în așteptare} few {# în așteptare} other {# de în așteptare}}",
+            "title": "Marcați totul ca citit?",
+            "description": "Întrebările și aprobările care așteaptă răspunsul dumneavoastră sunt șterse fără un răspuns.",
+            "confirm": "Marcați tot ca citit",
+            "failed": "Nu s-au putut marca drept citite"
+        }
     },
     "reactions": {
         "close": "Închideți",

@@ -1,6 +1,6 @@
 import type { Conversation } from '@rerun/contracts'
 
-import { generalThreadsOf, placesHeld, threadsIn, waitingThreadCount, waitingThreads, withOlderThreads, type ThreadItem } from '@/components/chat/threads/general-threads'
+import { generalThreadsOf, placesHeld, threadsIn, waitingThreads, withOlderThreads, type ThreadItem } from '@/components/chat/threads/general-threads'
 
 const conversation = (id: string | null, createdAt: string | undefined, extra: Partial<Conversation> = {}): Conversation => ({ id, agentId: 'a', engineSessionId: `engine-${id}`, title: `${id} title`, status: 'idle', source: 'dashboard', updatedAt: '2026-11-10T09:00:00Z', originAgentName: null, kind: 'thread', createdAt, ...extra })
 
@@ -27,7 +27,6 @@ describe('what waits on the person', () => {
     it('is a question, an approval or a failure, in the order they came', () => {
         const threads = [thread('done', 'idle'), thread('asks', 'awaiting_question'), thread('runs', 'working'), thread('failed', 'error'), thread('approve', 'awaiting_approval')]
         expect(waitingThreads(threads).map(item => item.id)).toEqual(['asks', 'failed', 'approve'])
-        expect(waitingThreadCount(threads)).toBe(3)
         expect(waitingThreads([])).toEqual([])
     })
 })

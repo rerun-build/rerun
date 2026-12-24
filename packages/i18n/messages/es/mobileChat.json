@@ -499,7 +499,15 @@
         "handedBy": "{title}, traspasada por {from}",
         "runs": "{count, plural, one {# ejecución} other {# ejecuciones}}",
         "showOlder": "Mostrar conversaciones anteriores",
-        "close": "Cerrar conversaciones"
+        "close": "Cerrar conversaciones",
+        "markAllRead": {
+            "action": "Marcar todo como leído",
+            "waiting": "{count, plural, one {# en espera} many {# en espera} other {# en espera}}",
+            "title": "¿Marcar todo como leído?",
+            "description": "Las preguntas y aprobaciones que esperan tu respuesta se eliminarán sin responder.",
+            "confirm": "Marcar todo como leído",
+            "failed": "No se pudieron marcar como leídas"
+        }
     },
     "reactions": {
         "close": "Cerrar",

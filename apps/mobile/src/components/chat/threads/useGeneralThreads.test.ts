@@ -122,4 +122,16 @@ describe("the hub's pages of General", () => {
         await act(async () => result.current.forget('c10'))
         expect(ids(result.current.threads)).not.toContain('c10')
     })
+
+    // An older page is never read again: what was marked read from here is idle in it, whatever the list says next.
+    it('set to idle the threads marked read from here, the others as they are', async () => {
+        fetchPage.mockResolvedValueOnce({ threads: [{ ...hubThread('asks', 10, 'schedule'), status: 'awaiting_question' }, { ...hubThread('fails', 9, 'schedule'), status: 'error' }], before: at(9) })
+        const { result } = await renderList(BUSY)
+        await waitFor(() => expect(ids(result.current.threads)).toContain('asks'))
+
+        await act(async () => result.current.settle(new Set(['asks'])))
+        const statusOf = (id: string) => result.current.threads.find(thread => thread.id === id)?.status
+        expect(statusOf('asks')).toBe('idle')
+        expect(statusOf('fails')).toBe('error')
+    })
 })

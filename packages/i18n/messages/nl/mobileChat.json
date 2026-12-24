@@ -499,7 +499,15 @@
         "handedBy": "{title}, overgedragen door {from}",
         "runs": "{count, plural, one {# run} other {# runs}}",
         "showOlder": "Oudere gesprekken tonen",
-        "close": "Gesprekken sluiten"
+        "close": "Gesprekken sluiten",
+        "markAllRead": {
+            "action": "Alles als gelezen markeren",
+            "waiting": "{count, plural, one {# wachtend} other {# wachtend}}",
+            "title": "Alles als gelezen markeren?",
+            "description": "Vragen en goedkeuringen die op jou wachten, worden gewist zonder antwoord.",
+            "confirm": "Alles als gelezen markeren",
+            "failed": "Markeren als gelezen is niet gelukt"
+        }
     },
     "reactions": {
         "close": "Sluiten",

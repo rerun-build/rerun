@@ -499,7 +499,15 @@
         "handedBy": "{title}，由 {from} 轉交",
         "runs": "{count, plural, other {# 次執行}}",
         "showOlder": "顯示較早的對話",
-        "close": "關閉對話清單"
+        "close": "關閉對話清單",
+        "markAllRead": {
+            "action": "全部標示為已讀",
+            "waiting": "{count, plural, other {# 項待處理}}",
+            "title": "要將所有項目標示為已讀嗎？",
+            "description": "等待您回覆的問題和核准事項將被清除，且不會送出任何回覆。",
+            "confirm": "全部標示為已讀",
+            "failed": "無法標示為已讀"
+        }
     },
     "reactions": {
         "close": "關閉",

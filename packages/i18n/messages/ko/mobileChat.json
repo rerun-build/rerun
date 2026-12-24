@@ -499,7 +499,15 @@
         "handedBy": "{title}, 전달: {from}",
         "runs": "실행 {count, plural, other {#회}}",
         "showOlder": "이전 대화 더 보기",
-        "close": "대화 닫기"
+        "close": "대화 닫기",
+        "markAllRead": {
+            "action": "모두 읽음으로 표시",
+            "waiting": "{count, plural, other {#개 대기 중}}",
+            "title": "모두 읽음으로 표시할까요?",
+            "description": "답변을 기다리는 질문과 승인 요청이 답변 없이 지워져요.",
+            "confirm": "모두 읽음으로 표시",
+            "failed": "읽음으로 표시하지 못했어요"
+        }
     },
     "reactions": {
         "close": "닫기",

@@ -499,7 +499,15 @@
         "handedBy": "{title}, devreden: {from}",
         "runs": "{count, plural, one {# çalıştırma} other {# çalıştırma}}",
         "showOlder": "Eski konuşmaları göster",
-        "close": "Konuşmaları kapat"
+        "close": "Konuşmaları kapat",
+        "markAllRead": {
+            "action": "Hepsini oku",
+            "waiting": "{count, plural, one {# bekliyor} other {# bekliyor}}",
+            "title": "Hepsi okundu olsun mu?",
+            "description": "Yanıtınızı bekleyen sorular ve onaylar yanıtsız kapatılır.",
+            "confirm": "Hepsini oku",
+            "failed": "Okundu olarak işaretlenemedi"
+        }
     },
     "reactions": {
         "close": "Kapat",

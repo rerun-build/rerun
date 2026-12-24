@@ -151,7 +151,7 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
     const engine = surface === 'engine'
 
     return (
-        <SideShell edge="end" anywhere={engine} closeLabel={tPanel('close')} panel={engine ? <ConversationsPanel agentId={FOREMAN_AGENT_ID} name={foreman.name} feed={pages.threads} listed={pages.listed} generalId={pages.generalId} currentId={general ? null : (conversation?.id ?? null)} actions={pages.conversationActions} /> : null}>
+        <SideShell edge="end" anywhere={engine} closeLabel={tPanel('close')} panel={engine ? <ConversationsPanel agentId={FOREMAN_AGENT_ID} name={foreman.name} feed={pages.threads} listed={pages.listed} generalId={pages.generalId} currentId={general ? null : (conversation?.id ?? null)} actions={pages.conversationActions} markAllRead={pages.markAllRead} /> : null}>
             <View style={{ flex: 1, backgroundColor: theme.background }}>
                 {surface === 'loading' && <LoadingConversation />}
                 {engine && (pages.waitingForGeneral ? (

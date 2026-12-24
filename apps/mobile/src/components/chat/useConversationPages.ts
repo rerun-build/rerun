@@ -9,7 +9,8 @@ import type { HeaderConversation } from './ChatHeader'
 import { GENERAL_PAGE_ID, generalPaneKey, pageOf } from './conversation-pages'
 import { stateOf } from './conversation-sections'
 import type { ConversationActions } from './threads/ConversationLongPress'
-import { waitingThreadCount } from './threads/general-threads'
+import type { MarkAllReadProps } from './threads/MarkAllRead'
+import { waitingThreads } from './threads/general-threads'
 import { opensGeneral, useThreadNavigation } from './threads/thread-navigation'
 import { useGeneralThreads } from './threads/useGeneralThreads'
 import { useConversationArchive } from './useConversationArchive'
@@ -62,7 +63,7 @@ export function useConversationPages(list: LiveConversations, { agentId, session
     const { resume, select: pickChat, dismiss: dismissResume, settle: settleResume } = useOpenChats(agentId, { openedOn: general ? null : conversationId, activeId: general ? null : (conversationId ?? undefined) })
     const generalThreads = useGeneralThreads(caller, agentId, conversations, list.complete)
     const { openThread, backToGeneral } = useThreadNavigation(agentId, generalId)
-    const { forget } = generalThreads
+    const { forget, settle } = generalThreads
     const threadGone = useCallback(
         (id: string) => {
             forget(id)
@@ -88,6 +89,29 @@ export function useConversationPages(list: LiveConversations, { agentId, session
             .then(reload)
             .catch(() => {})
     }, [unseen, conversationId, workspaceId, reload])
+
+    // Everything that waits on the person, automatic conversations included, set aside at once: the hub
+    // sends them back to idle (an approval addressed to another member stays). The badge and the panel's
+    // line leave at once and stay gone until the list is read again; the older pages of threads, which
+    // the hub does not read again, are set to idle where they are.
+    const [handled, setHandled] = useState<ReadonlySet<string> | null>(null)
+    const waiting = waitingThreads(generalThreads.threads).filter(thread => !handled?.has(thread.id))
+    const markAllRead: MarkAllReadProps = {
+        count: waiting.length,
+        onConfirm: async () => {
+            const token = latestToken.current
+            const ids = new Set(waiting.map(thread => thread.id))
+            if (!token || !workspaceId || ids.size === 0) return
+            setHandled(ids)
+            try {
+                await markInboxRead({ accessToken: token, workspaceId }, [...ids])
+                settle(ids)
+                await reload()
+            } finally {
+                setHandled(null)
+            }
+        },
+    }
 
     // A new thread born from its first send: the route takes its id, the list names it, and the
     // person's other devices learn it is the one picked.
@@ -133,7 +157,8 @@ export function useConversationPages(list: LiveConversations, { agentId, session
         // the list followed live, for the panel to read the runs of one routine over it.
         threads: generalThreads,
         listed: { conversations, complete: list.complete },
-        waitingThreads: waitingThreadCount(generalThreads.threads),
+        waitingThreads: waiting.length,
+        markAllRead,
         openThread,
         backToGeneral,
         resumeOffer,

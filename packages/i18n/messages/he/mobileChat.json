@@ -499,7 +499,15 @@
         "handedBy": "{title}, הועברה על ידי {from}",
         "runs": "{count, plural, one {הרצה} two {# הרצות} other {# הרצות}}",
         "showOlder": "הצגת שיחות ישנות יותר",
-        "close": "סגירת השיחות"
+        "close": "סגירת השיחות",
+        "markAllRead": {
+            "action": "לסמן הכול כנקרא",
+            "waiting": "{count, plural, one {# ממתין} two {# ממתינים} other {# ממתינים}}",
+            "title": "לסמן הכול כנקרא?",
+            "description": "שאלות ואישורים שממתינים לך יימחקו בלי תשובה.",
+            "confirm": "לסמן הכול כנקרא",
+            "failed": "לא ניתן לסמן אותן כנקראו"
+        }
     },
     "reactions": {
         "close": "סגירה",

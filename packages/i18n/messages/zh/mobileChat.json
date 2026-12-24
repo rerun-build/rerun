@@ -499,7 +499,15 @@
         "handedBy": "{title}，由 {from} 转交",
         "runs": "{count, plural, other {# 次运行}}",
         "showOlder": "显示更早的对话",
-        "close": "关闭对话列表"
+        "close": "关闭对话列表",
+        "markAllRead": {
+            "action": "全部标为已读",
+            "waiting": "{count, plural, other {# 项待处理}}",
+            "title": "将所有内容标为已读？",
+            "description": "等待您回复的问题和审批将被清除，且不会作答。",
+            "confirm": "全部标为已读",
+            "failed": "无法标为已读"
+        }
     },
     "reactions": {
         "close": "关闭",

@@ -499,7 +499,15 @@
         "handedBy": "{title}, transmise par {from}",
         "runs": "{count, plural, one {# exécution} other {# exécutions}}",
         "showOlder": "Voir les plus anciennes",
-        "close": "Fermer les conversations"
+        "close": "Fermer les conversations",
+        "markAllRead": {
+            "action": "Tout marquer comme lu",
+            "waiting": "{count, plural, one {# en attente} many {# en attente} other {# en attente}}",
+            "title": "Tout marquer comme lu ?",
+            "description": "Les questions et approbations qui attendent votre réponse seront effacées sans réponse.",
+            "confirm": "Tout marquer comme lu",
+            "failed": "Impossible de les marquer comme lues"
+        }
     },
     "reactions": {
         "close": "Fermer",

@@ -20,6 +20,7 @@ import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing } from '@/theme/tokens'
 
 import { ConversationLongPress, type ConversationActions } from './ConversationLongPress'
+import { MarkAllReadLine, type MarkAllReadProps } from './MarkAllRead'
 import { byDate, handedByCoworker, matching, startedByPerson, type DateSection, type PanelFilter } from './conversation-panel'
 import { threadStateOf, type ThreadItem } from './general-threads'
 import { isAutomated } from './ThreadBranch'
@@ -42,6 +43,8 @@ export type ThreadsPanelProps = {
     onLoadOlder: () => void
     // The conversations the hub finds by name, past those the list holds.
     search?: (query: string) => Promise<ThreadItem[]>
+    // What waits on the person, automatic conversations included, and setting it aside.
+    markAllRead?: MarkAllReadProps
     now?: Date
 }
 
@@ -71,7 +74,7 @@ function useFoundElsewhere(query: string, held: readonly ThreadItem[], search: T
     return found.threads.filter(thread => !known.has(thread.id))
 }
 
-export function ThreadsPanel({ title, caption, threads, routines, currentId, onOpen, onNew, onOpenRoutine, actions, olderLeft, loadingOlder, onLoadOlder, search, now = new Date() }: ThreadsPanelProps) {
+export function ThreadsPanel({ title, caption, threads, routines, currentId, onOpen, onNew, onOpenRoutine, actions, olderLeft, loadingOlder, onLoadOlder, search, markAllRead, now = new Date() }: ThreadsPanelProps) {
     const theme = useTheme()
     const insets = useSafeAreaInsets()
     const t = useTranslations('mobileChat.panel')
@@ -144,6 +147,7 @@ export function ThreadsPanel({ title, caption, threads, routines, currentId, onO
                                 onChange={setFilter}
                             />
                         </View>
+                        {markAllRead && <MarkAllReadLine {...markAllRead} />}
                         {filter !== 'automatic' &&
                             byDate(shown, now).map(({ section, threads: inSection }) => (
                                 <View key={section}>

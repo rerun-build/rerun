@@ -9,6 +9,7 @@ import { useCaller } from '@/auth/useCaller'
 import { useOptionalSide } from '@/components/layout/SideShell'
 
 import type { ConversationActions } from './ConversationLongPress'
+import type { MarkAllReadProps } from './MarkAllRead'
 import { placesHeld, type ThreadItem } from './general-threads'
 import { NEW_THREAD, threadHref } from './thread-navigation'
 import { RoutineView, ThreadsPanel } from './ThreadsPanel'
@@ -57,6 +58,8 @@ type ConversationsPanelProps = {
     // The conversation on screen, General being none.
     currentId: string | null
     actions: ConversationActions
+    // What waits on the person in these conversations, and setting it all aside.
+    markAllRead?: MarkAllReadProps
 }
 
 // The coworker's conversations, pulled in from the side of its chat. A pick closes the panel and opens
@@ -70,7 +73,7 @@ function RoutinePanel({ agentId, routine, listed, currentId, onOpen, actions, on
     return <RoutineView routine={routine} threads={feed.threads} settled={feed.settled} olderLeft={feed.olderLeft} loadingOlder={feed.loadingOlder} onLoadOlder={() => void feed.loadOlder()} currentId={currentId} onOpen={onOpen} actions={actions} onBack={onBack} />
 }
 
-export function ConversationsPanel({ agentId, name, feed, listed, generalId, currentId, actions }: ConversationsPanelProps) {
+export function ConversationsPanel({ agentId, name, feed, listed, generalId, currentId, actions, markAllRead }: ConversationsPanelProps) {
     const t = useTranslations('mobileChat.panel')
     const side = useOptionalSide()
     const caller = useCaller()
@@ -107,6 +110,7 @@ export function ConversationsPanel({ agentId, name, feed, listed, generalId, cur
             loadingOlder={feed.loadingOlder}
             onLoadOlder={() => void feed.loadOlder()}
             search={search}
+            markAllRead={markAllRead}
         />
     )
 }

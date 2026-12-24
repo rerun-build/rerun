@@ -40,8 +40,6 @@ function waitsOnPerson(thread: ThreadItem): boolean {
 // What waits on the person: a question, an approval, a failure.
 export const waitingThreads = (threads: readonly ThreadItem[]) => threads.filter(waitsOnPerson)
 
-export const waitingThreadCount = (threads: readonly ThreadItem[]) => waitingThreads(threads).length
-
 // The threads of one place of the Threads sheet: those one kind of event started, or the runs of one
 // routine. An empty filter keeps them all.
 export type ThreadFilter = { origin?: ThreadOrigin; routine?: RoutineRef }

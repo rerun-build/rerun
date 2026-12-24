@@ -499,7 +499,15 @@
         "handedBy": "{title}, được {from} chuyển giao",
         "runs": "{count, plural, other {# lượt chạy}}",
         "showOlder": "Xem các cuộc trò chuyện cũ hơn",
-        "close": "Đóng danh sách cuộc trò chuyện"
+        "close": "Đóng danh sách cuộc trò chuyện",
+        "markAllRead": {
+            "action": "Đánh dấu tất cả là đã đọc",
+            "waiting": "{count, plural, other {# đang chờ}}",
+            "title": "Đánh dấu tất cả là đã đọc?",
+            "description": "Các câu hỏi và yêu cầu phê duyệt đang chờ bạn sẽ bị xóa mà không cần trả lời.",
+            "confirm": "Đánh dấu tất cả là đã đọc",
+            "failed": "Không thể đánh dấu là đã đọc"
+        }
     },
     "reactions": {
         "close": "Đóng",

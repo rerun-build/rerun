@@ -499,7 +499,15 @@
         "handedBy": "{title}, passata da {from}",
         "runs": "{count, plural, one {# esecuzione} other {# esecuzioni}}",
         "showOlder": "Mostra conversazioni precedenti",
-        "close": "Chiudi conversazioni"
+        "close": "Chiudi conversazioni",
+        "markAllRead": {
+            "action": "Segna tutto come letto",
+            "waiting": "{count, plural, one {# in attesa} many {# in attesa} other {# in attesa}}",
+            "title": "Segnare tutto come letto?",
+            "description": "Le domande e le approvazioni in attesa di te vengono eliminate senza risposta.",
+            "confirm": "Segna tutto come letto",
+            "failed": "Impossibile segnarle come lette"
+        }
     },
     "reactions": {
         "close": "Chiudi",

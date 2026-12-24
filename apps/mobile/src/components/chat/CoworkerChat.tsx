@@ -73,7 +73,7 @@ export function CoworkerChat({ agentId, sessionId, knownGeneralId = null, focusM
     const startedBy: StartedBy | null = conversation?.originAgentName ? { agentId: conversation.originAgentId ?? null, name: conversation.originAgentName } : null
 
     return (
-        <SideShell edge="end" anywhere closeLabel={tPanel('close')} panel={<ConversationsPanel agentId={agentId} name={coworker.name} feed={pages.threads} listed={pages.listed} generalId={pages.generalId} currentId={general ? null : (conversation?.id ?? null)} actions={pages.conversationActions} />}>
+        <SideShell edge="end" anywhere closeLabel={tPanel('close')} panel={<ConversationsPanel agentId={agentId} name={coworker.name} feed={pages.threads} listed={pages.listed} generalId={pages.generalId} currentId={general ? null : (conversation?.id ?? null)} actions={pages.conversationActions} markAllRead={pages.markAllRead} />}>
             <View style={{ flex: 1, backgroundColor: theme.background }}>
                 {pages.waitingForGeneral ? (
                     <ConversationPagePlaceholder />

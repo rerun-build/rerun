@@ -499,7 +499,15 @@
         "handedBy": "{title}, übergeben von {from}",
         "runs": "{count, plural, one {# Ausführung} other {# Ausführungen}}",
         "showOlder": "Ältere Unterhaltungen anzeigen",
-        "close": "Unterhaltungen schließen"
+        "close": "Unterhaltungen schließen",
+        "markAllRead": {
+            "action": "Alle als gelesen markieren",
+            "waiting": "{count, plural, one {# wartet} other {# warten}}",
+            "title": "Alles als gelesen markieren?",
+            "description": "Fragen und Freigaben, die auf dich warten, werden ohne Antwort entfernt.",
+            "confirm": "Alle als gelesen markieren",
+            "failed": "Markieren fehlgeschlagen"
+        }
     },
     "reactions": {
         "close": "Schließen",

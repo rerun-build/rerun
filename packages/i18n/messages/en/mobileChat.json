@@ -561,7 +561,15 @@
         "handedBy": "{title}, handed over by {from}",
         "runs": "{count, plural, one {# run} other {# runs}}",
         "showOlder": "Show older conversations",
-        "close": "Close conversations"
+        "close": "Close conversations",
+        "markAllRead": {
+            "action": "Mark all as read",
+            "waiting": "{count, plural, one {# waiting} other {# waiting}}",
+            "title": "Mark everything as read?",
+            "description": "Questions and approvals waiting on you are cleared without an answer.",
+            "confirm": "Mark all as read",
+            "failed": "Could not mark them as read"
+        }
     },
     "reactions": {
         "close": "Close",
