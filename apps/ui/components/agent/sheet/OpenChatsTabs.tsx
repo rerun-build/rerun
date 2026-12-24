@@ -250,6 +250,8 @@ function ThreadTab({ tab, active, state, onSelect, onClose, onCloseOthers, onRen
     const t = useTranslations('agent.openChatsTabs')
     const tRename = useTranslations('agent.sessionRename')
     const browser = use(RowContext).look === 'browser'
+    // The title's button is not `relative`: its `after` layer then covers the whole tab and half the gap on
+    // each side, so a click anywhere on the tab opens it.
     const chip = (
         <div
             data-active={active}
@@ -260,9 +262,9 @@ function ThreadTab({ tab, active, state, onSelect, onClose, onCloseOthers, onRen
             )}
         >
             {active && <ActiveFill />}
-            <button type="button" onClick={onSelect} onDoubleClick={onRename} className={cn("relative flex min-w-0 items-center gap-1.5 after:absolute after:inset-0 after:content-['']", browser ? 'after:rounded-t-xl' : 'after:rounded-md')}>
+            <button type="button" onClick={onSelect} onDoubleClick={onRename} className="flex min-w-0 items-center gap-1.5 after:absolute after:-inset-x-0.5 after:inset-y-0 after:content-['']">
                 <StateDot state={state} />
-                <span className="max-w-[160px] truncate">{tab.title}</span>
+                <span className="relative max-w-[160px] truncate">{tab.title}</span>
             </button>
             <button
                 type="button"
@@ -369,7 +371,7 @@ function ActiveFill() {
  */
 function TabFoot({ side }: { side: 'start' | 'end' }) {
     return (
-        <svg aria-hidden viewBox="0 0 13 12" className={cn('absolute bottom-0 h-3 w-[13px] overflow-visible', side === 'start' ? '-start-[13px] rtl:-scale-x-100' : '-end-[13px] -scale-x-100 rtl:scale-x-100')}>
+        <svg aria-hidden viewBox="0 0 13 12" className={cn('pointer-events-none absolute bottom-0 h-3 w-[13px] overflow-visible', side === 'start' ? '-start-[13px] rtl:-scale-x-100' : '-end-[13px] -scale-x-100 rtl:scale-x-100')}>
             <path d="M12.5 0A12.5 10.75 0 0 1 0 10.75V12H13V0Z" className="fill-shell-surface" />
             <path d="M12.5 0A12.5 10.75 0 0 1 0 10.75" fill="none" strokeWidth={1} vectorEffect="non-scaling-stroke" className="stroke-(--shell-edge)" />
         </svg>
