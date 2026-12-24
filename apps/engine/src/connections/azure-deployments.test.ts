@@ -35,6 +35,16 @@ describe('probeAzureDeployment', () => {
         await expect(probeAzureDeployment(HOST, 'k', 'my-gpt', fetcherOf(answers.notClaude, () => answers.chat('gpt-5.4-mini-2026-03-17')))).resolves.toEqual({ format: 'openai', model: 'gpt-5.4-mini', requestsPerMinute: 200, tokensPerMinute: 200_000 })
     })
 
+    it('takes a model router without Claude behind it to chat completions, not for a refusal', async () => {
+        const routerWithoutClaude = () => new Response(JSON.stringify({ error: { code: 'BadRequest', message: 'The Messages API requires a model router deployment that includes Anthropic models.' } }), { status: 400 })
+        await expect(probeAzureDeployment(HOST, 'k', 'model-router', fetcherOf(routerWithoutClaude, () => answers.chat('gpt-6.2-sol-2026-11-20')))).resolves.toEqual({ format: 'openai', model: 'gpt-6.2-sol', requestsPerMinute: 200, tokensPerMinute: 200_000 })
+    })
+
+    it('takes a bare Not Found of the Anthropic route for no Claude, and asks chat completions', async () => {
+        const routeNotFound = () => new Response('{"detail":"Not Found"}', { status: 404 })
+        await expect(probeAzureDeployment(HOST, 'k', 'model-router', fetcherOf(routeNotFound, () => answers.chat('gpt-6.2-sol-2026-11-20')))).resolves.toEqual({ format: 'openai', model: 'gpt-6.2-sol', requestsPerMinute: 200, tokensPerMinute: 200_000 })
+    })
+
     it('speaks chat to a model Azure sells that is neither OpenAI nor Anthropic', async () => {
         await expect(probeAzureDeployment(HOST, 'k', 'grok-4.6', fetcherOf(answers.apiNotSupported, () => answers.chat('grok-4.6', { requests: '50', tokens: '50000' })))).resolves.toEqual({ format: 'chat', model: 'grok-4.6', requestsPerMinute: 50, tokensPerMinute: 50_000 })
     })
@@ -76,6 +86,41 @@ describe('a new Azure connection', () => {
         const fetcher = fetcherOf(answers.notClaude, () => answers.chat('gpt-5.4-mini-2026-03-17'))
         const probed = await withProbedAzureDeployments(input(), fetcher)
         expect(Object.keys(probed.azure?.deployments ?? {})).toEqual(['gpt-5.4-mini', 'grok-4.6'])
+    })
+
+    // Azure's data-plane listing (api-version 2022-12-01), as a Foundry resource answered it (23/12/2026).
+    const listing = (data: object[]) => () => new Response(JSON.stringify({ data, object: 'list' }), { status: 200 })
+    const deployment = (id: string, model: string, status = 'succeeded') => ({ scale_settings: { scale_type: 'standard' }, model, owner: 'organization-owner', id, status, object: 'deployment' })
+    const listingFetcher = (list: () => Response, anthropic: () => Response, chat: () => Response) =>
+        vi.fn(async (url: string | URL | Request) => (String(url).includes('/openai/deployments') ? list() : String(url).includes('/anthropic/') ? anthropic() : chat())) as unknown as typeof fetch & ReturnType<typeof vi.fn>
+    const untyped = () => createConnectionSchema.parse({ name: 'Microsoft Azure', provider: 'azure', baseUrl: HOST, models: [], keys: { AZURE_API_KEY: 'k' } })
+
+    it('lists the deployments with the key when none is typed, its chat models only, and asks each what it is', async () => {
+        const list = listing([deployment('gpt-6.2-sol-glob-40k', 'gpt-6.2-sol'), deployment('model-router', 'model-router'), deployment('text-embedding-3-large', 'text-embedding-3-large'), deployment('mistral-ocr-4-0', 'mistral-ocr-4-0'), deployment('half-made', 'gpt-6.1-terra', 'creating')])
+        const fetcher = listingFetcher(list, answers.notClaude, () => answers.chat('gpt-6.2-sol-2026-11-20'))
+        const probed = await withProbedAzureDeployments(untyped(), fetcher)
+        expect(probed.models).toEqual(['gpt-6.2-sol-glob-40k', 'model-router'])
+        expect(Object.keys(probed.azure?.deployments ?? {})).toEqual(['gpt-6.2-sol-glob-40k', 'model-router'])
+        const [url, init] = fetcher.mock.calls[0] as [string, RequestInit]
+        expect(url).toBe(`${HOST}/openai/deployments?api-version=2022-12-01`)
+        expect(new Headers(init.headers).get('api-key')).toBe('k')
+    })
+
+    it('asks for the names when Azure does not list the deployments, or lists no chat model', async () => {
+        const gone = () => new Response(JSON.stringify({ error: { code: '404', message: 'Resource not found' } }), { status: 404 })
+        await expect(withProbedAzureDeployments(untyped(), listingFetcher(gone, answers.notClaude, () => answers.chat('x')))).rejects.toThrow('Azure did not list the deployments of this resource')
+        const onlyEmbeddings = listing([deployment('text-embedding-3-large', 'text-embedding-3-large')])
+        await expect(withProbedAzureDeployments(untyped(), listingFetcher(onlyEmbeddings, answers.notClaude, () => answers.chat('x')))).rejects.toThrow('Azure did not list the deployments of this resource')
+    })
+
+    it('says a key Azure turns away when listing, rather than asking for names', async () => {
+        await expect(withProbedAzureDeployments(untyped(), listingFetcher(answers.keyRefused, answers.notClaude, () => answers.chat('x')))).rejects.toThrow(/Azure refused the key of this resource: Access denied/)
+    })
+
+    it('does not list anything when deployments are typed', async () => {
+        const fetcher = fetcherOf(answers.notClaude, () => answers.chat('gpt-5.4-mini-2026-03-17'))
+        await withProbedAzureDeployments(input(), fetcher)
+        expect(fetcher.mock.calls.some(([url]) => String(url).includes('/openai/deployments'))).toBe(false)
     })
 
     it('refuses a resource already connected, under any of its hosts, before asking Azure anything', async () => {
