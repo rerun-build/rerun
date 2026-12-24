@@ -88,7 +88,7 @@ export function CoworkerTile({ agent, preview, viewerId, selected, unseen, unsee
 
     const tile = (
         <TileMenu agent={agent} actions={actions} onOpenChange={setMenuOpen}>
-            <div className={cn('group relative isolate flex items-center rounded-lg transition-colors', selected ? 'text-accent-foreground' : 'hover:bg-accent')}>
+            <div data-glide-row={selected || large ? undefined : ''} className={cn('group relative isolate flex items-center rounded-lg transition-colors', selected ? 'text-accent-foreground' : large && 'hover:bg-accent')}>
                 {/* One chip for the whole list: it glides from the coworker left to the one opened. */}
                 {selected && <motion.span aria-hidden layoutId="coworker-selection" transition={TRANSITION.base} className="absolute inset-0 -z-10 rounded-lg bg-shell-selected shadow-shell-selected" />}
                 <AnimatePresence>{arrived && <motion.span key="arrival" aria-hidden {...MOTION.fade} className="absolute inset-0 -z-10 rounded-lg bg-attention/12" />}</AnimatePresence>

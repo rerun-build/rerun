@@ -1,7 +1,7 @@
 'use client'
 
 import { BorderBeam } from '@rerun/ui'
-import { ScrollFade, useScrollFade } from '@rerun/ui/primitives'
+import { Glide, ScrollFade, useScrollFade } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
 
@@ -81,7 +81,8 @@ export function ThreadsRail(props: ThreadsBodyProps) {
             </div>
             <div className="flex min-h-0 flex-col sm:h-[min(440px,calc(100dvh-12rem))] sm:flex-row">
                 <ScrollFade className="hidden w-44 shrink-0 border-e border-border sm:block">
-                    <nav aria-label={title} className="flex flex-col gap-0.5 p-2">
+                    <nav aria-label={title} className="relative flex flex-col gap-0.5 p-2">
+                        <Glide className="bg-muted/50" />
                         {places.map(item => (
                             <RailItem key={item.place} item={item} active={shown === item.place} onClick={() => choose(item.place)} />
                         ))}
@@ -125,8 +126,9 @@ function RailItem({ item, active, onClick }: { item: RailPlace; active: boolean;
         <button
             type="button"
             onClick={onClick}
+            data-glide-row={active ? undefined : ''}
             aria-current={active ? 'page' : undefined}
-            className={cn('relative flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-start text-xs transition-colors', active ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground')}
+            className={cn('relative flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-start text-xs transition-colors', active ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground hover:text-foreground')}
         >
             {item.attention && <BorderBeam pattern="arcs" tone="orange" animated glow />}
             <span className={cn('shrink-0', item.attention && 'text-attention')}>{item.icon}</span>

@@ -34,7 +34,7 @@ export function WorkspaceMenuTools({
     return (
         <div className={HIDDEN_WHEN_EMPTY}>
             <DropdownMenuLabel className={MENU_GROUP_TITLE}>{t('tools')}</DropdownMenuLabel>
-            <DropdownMenuGroup glide>
+            <DropdownMenuGroup>
                 {features.brain && (
                     <DisabledWithReason allowed={!needsPlan} reason={needsPlanReason}>
                         <DropdownMenuItem disabled={needsPlan} onSelect={() => openWorkspacePanel('knowledge_base')} className={MENU_ROW}>

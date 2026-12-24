@@ -24,7 +24,7 @@ export function WorkspaceMenuDiscover({ canRefer, offerWhiteLabel, nudgeMobileAp
     return (
         <div className={HIDDEN_WHEN_EMPTY}>
             <DropdownMenuLabel className={MENU_GROUP_TITLE}>{t('discover')}</DropdownMenuLabel>
-            <DropdownMenuGroup glide>
+            <DropdownMenuGroup>
                 <WhatsNewMenuItem />
                 {RERUN_CLOUD && !isWhiteLabel(brand) && (
                     <DropdownMenuItem onSelect={() => openAcademy()} className={MENU_ROW}>

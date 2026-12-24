@@ -1,7 +1,7 @@
 'use client'
 
 import { templateCategoryLabel, type TemplateCategory } from '@rerun/contracts'
-import { ScrollFade } from '@rerun/ui/primitives'
+import { Glide, ScrollFade } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import type { ComponentType } from 'react'
 import { TemplateLibrarySearch } from '@/components/templates/TemplateLibrarySearch'
@@ -44,7 +44,8 @@ export function TemplateLibraryRail({ view, query, counts, onView, onQuery, onSc
             </div>
 
             <ScrollFade className="min-h-0 flex-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                <nav aria-label={t('title')} className="flex flex-col px-3 pb-3">
+                <nav aria-label={t('title')} className="relative flex flex-col px-3 pb-3">
+                    <Glide className="bg-foreground/[0.04]" />
                     <RailItem icon={CompassIcon} label={t('nav.discover')} active={view.kind === 'discover'} onClick={() => onView({ kind: 'discover' })} />
                     {LIBRARY_MODES.map(mode => {
                         const open = view.kind === 'list' && view.mode === mode
@@ -96,11 +97,12 @@ function RailItem({ icon: Glyph, label, count, active, strong = false, expanded,
         <button
             type="button"
             onClick={onClick}
+            data-glide-row={active ? undefined : ''}
             aria-current={active ? 'page' : undefined}
             aria-expanded={expanded}
             className={cn(
-                'flex h-8 w-full shrink-0 items-center gap-2.5 rounded-lg px-2.5 text-start text-[13px] transition-colors',
-                active ? 'bg-foreground/[0.07] font-medium text-foreground' : 'text-muted-foreground hover:bg-foreground/[0.04] hover:text-foreground',
+                'relative flex h-8 w-full shrink-0 items-center gap-2.5 rounded-lg px-2.5 text-start text-[13px] transition-colors',
+                active ? 'bg-foreground/[0.07] font-medium text-foreground' : 'text-muted-foreground hover:text-foreground',
                 strong && 'font-medium text-foreground',
             )}
         >

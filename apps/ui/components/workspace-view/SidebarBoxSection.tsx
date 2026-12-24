@@ -43,7 +43,7 @@ export function SidebarBoxSection({ box, members, collapsed, onToggle, onDialog,
         <section ref={drag?.ref} style={drag?.style} aria-label={label} className={cn('rounded-lg transition-colors', drag?.dragging && 'opacity-40', drag?.target && 'bg-accent/40 ring-1 ring-border')}>
             <ContextMenu>
                 <ContextMenuTrigger asChild>
-                    <div {...drag?.handle} className="group relative flex h-8 items-center rounded-lg transition-colors duration-(--motion-fast) ease-standard outline-none hover:bg-accent/60 focus-visible:ring-2 focus-visible:ring-ring/50">
+                    <div {...drag?.handle} data-glide-row="" className="group relative flex h-8 items-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring/50">
                         <button type="button" aria-expanded={!collapsed} onClick={onToggle} className="flex h-full min-w-0 flex-1 items-center gap-2 px-2 text-start">
                             <span className="truncate text-xs font-semibold text-foreground/75">{label}</span>
                             <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{formatNumber(members.length, locale)}</span>

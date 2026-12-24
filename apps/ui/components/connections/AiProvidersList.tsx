@@ -19,6 +19,7 @@ import type { AiSection } from '@/lib/settings/panels'
 import { CreditCardIcon, KeyIcon, LayersIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { RERUN_CONNECTION_ID, tightestPlanWindow, type ModelRoute } from '@rerun/contracts'
+import { Glide } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import type { ComponentType, ReactNode } from 'react'
 
@@ -70,7 +71,8 @@ export function AiProvidersAside({ active, onSelect, connections, credit, childr
     return (
         <div className="@container flex min-h-0 flex-1 flex-col">
             <div className="flex min-h-0 flex-1 flex-col @2xl:grid @2xl:grid-cols-[14rem_minmax(0,1fr)]">
-                <nav className="hidden min-h-0 flex-col border-e bg-muted/30 @2xl:flex">
+                <nav className="relative hidden min-h-0 flex-col border-e bg-muted/30 @2xl:flex">
+                    <Glide className="bg-accent/40" />
                     <p className="px-4 pt-5 pb-3 text-sm font-medium">{tDialog('title')}</p>
                     <div className="flex flex-1 flex-col gap-0.5 px-2">
                         {items.map(item => (
@@ -98,9 +100,10 @@ function NavItem({ icon: ItemIcon, label, count, selected, onSelect }: { icon: C
     return (
         <button
             type="button"
+            data-glide-row={selected ? undefined : ''}
             aria-current={selected ? 'page' : undefined}
             onClick={onSelect}
-            className={cn('flex h-8 w-full items-center gap-2 rounded-md px-2 text-start text-sm transition-colors', selected ? 'bg-accent font-medium text-foreground' : 'text-muted-foreground hover:bg-accent/40 hover:text-foreground')}
+            className={cn('relative flex h-8 w-full items-center gap-2 rounded-md px-2 text-start text-sm transition-colors', selected ? 'bg-accent font-medium text-foreground' : 'text-muted-foreground hover:text-foreground')}
         >
             <ItemIcon className="size-4 shrink-0" />
             <span className="flex-1 truncate">{label}</span>
@@ -116,7 +119,7 @@ function CreditFooter({ rerun, credit, selected, onSelect }: { rerun: BoxConnect
     const { name: brandName } = useBrand()
     return (
         <div className="border-t p-2">
-            <button type="button" aria-current={selected ? 'page' : undefined} onClick={onSelect} className={cn('flex w-full items-center gap-2.5 rounded-md p-2 text-start transition-colors', selected ? 'bg-accent' : 'hover:bg-accent/40')}>
+            <button type="button" data-glide-row={selected ? undefined : ''} aria-current={selected ? 'page' : undefined} onClick={onSelect} className={cn('relative flex w-full items-center gap-2.5 rounded-md p-2 text-start transition-colors', selected && 'bg-accent')}>
                 <ProviderIcon provider="rerun" className="size-5 shrink-0" />
                 <span className="flex min-w-0 flex-1 flex-col gap-1">
                     <span className="truncate text-xs font-medium">{brandName}</span>

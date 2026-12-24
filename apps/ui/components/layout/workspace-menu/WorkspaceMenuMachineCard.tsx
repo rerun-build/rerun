@@ -23,7 +23,7 @@ import { useSession } from '@/supabase/session/SessionProvider'
 const LINE = 'h-10 w-full gap-2 rounded-[10px] px-2.5'
 
 // Lit while its detail is open, the line keeps the lifted shadow of a chip under the pointer.
-const LINE_OPEN = 'data-[state=open]:bg-popover-raised data-[state=open]:shadow-(--shadow-popover-raised-hover)'
+const LINE_OPEN = 'data-[state=open]:shadow-(--shadow-popover-raised-hover)'
 
 function MoodDot({ mood }: { mood: MachineMood }) {
     return <StatusDot tone={machineMoodTone(mood)} pulse={isMachineAway(mood) && mood !== 'archived'} />
@@ -119,6 +119,7 @@ function MachineDetail({ mood, reading, inline }: { mood: MachineMood; reading: 
             {isMachineAway(mood) ? <AwayNote mood={mood} /> : <MachineUsage size={reading.size} diskGib={reading.diskGib} machine={reading} />}
             {!isMachineAway(mood) && canUpgrade && (
                 <DropdownMenuItem
+                    data-glide="off"
                     onSelect={() => openBilling('machine', 'workspace_menu')}
                     className={cn(buttonVariants({ variant: strained ? 'default' : 'outline', size: 'sm' }), 'w-full justify-center', strained ? 'focus:bg-primary/90 focus:text-primary-foreground' : 'focus:bg-muted')}
                 >
@@ -155,6 +156,7 @@ export function WorkspaceMenuMachineCard({ isMobile }: { isMobile: boolean }) {
         return (
             <div className="flex flex-col gap-1.5">
                 <DropdownMenuItem
+                    data-glide="off"
                     aria-expanded={unfolded}
                     onSelect={event => {
                         event.preventDefault()
@@ -175,7 +177,7 @@ export function WorkspaceMenuMachineCard({ isMobile }: { isMobile: boolean }) {
 
     return (
         <DropdownMenuSub>
-            <DropdownMenuSubTrigger className={cn(LINE, RAISED_CHIP, LINE_OPEN, '[&>svg:last-child]:size-3.5 [&>svg:last-child]:text-muted-foreground')}>
+            <DropdownMenuSubTrigger data-glide="off" className={cn(LINE, RAISED_CHIP, LINE_OPEN, '[&>svg:last-child]:size-3.5 [&>svg:last-child]:text-muted-foreground')}>
                 <MachineLine mood={mood} reading={reading} />
             </DropdownMenuSubTrigger>
             <DropdownMenuSubContent className="w-72">

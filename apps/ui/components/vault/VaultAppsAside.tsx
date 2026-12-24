@@ -1,7 +1,7 @@
 'use client'
 
 import { SERVICE_CATEGORIES, type ServiceCategory } from '@rerun/contracts'
-import { ScrollFade } from '@rerun/ui/primitives'
+import { Glide, ScrollFade } from '@rerun/ui/primitives'
 import { useMemo, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 
@@ -36,8 +36,8 @@ type AsideProps = {
     addReason?: string
 }
 
-const ROW = 'flex w-full min-w-0 shrink-0 items-center gap-3 rounded-lg px-2 py-1.5 text-start text-sm transition-colors ease-standard duration-(--motion-fast)'
-const rowTone = (active: boolean) => (active ? 'bg-accent font-medium text-foreground' : 'text-muted-foreground hover:bg-accent/40 hover:text-foreground')
+const ROW = 'relative flex w-full min-w-0 shrink-0 items-center gap-3 rounded-lg px-2 py-1.5 text-start text-sm transition-colors ease-standard duration-(--motion-fast)'
+const rowTone = (active: boolean) => (active ? 'bg-accent font-medium text-foreground' : 'text-muted-foreground hover:text-foreground')
 
 // The side of the Vault, like the Settings: search on top, the accounts it holds, then every category
 // of the catalog with how many apps it has. On a narrow dialog it lies across the top and scrolls.
@@ -54,7 +54,7 @@ export function VaultAppsAside({ section, onSection, query, onQuery, filters, on
     const row = (value: VaultSection, label: string, icon: ReactNode, count: number | null) => {
         const active = !searching && section === value
         return (
-            <button key={value} type="button" aria-current={active ? 'page' : undefined} onClick={() => onSection(value)} className={cn(ROW, rowTone(active), '@max-2xl:w-auto')}>
+            <button key={value} type="button" data-glide-row={active ? undefined : ''} aria-current={active ? 'page' : undefined} onClick={() => onSection(value)} className={cn(ROW, rowTone(active), '@max-2xl:w-auto')}>
                 {icon}
                 <span className="min-w-0 flex-1 truncate">{label}</span>
                 {count !== null && <span className="text-xs text-muted-foreground tabular-nums">{count}</span>}
@@ -81,14 +81,16 @@ export function VaultAppsAside({ section, onSection, query, onQuery, filters, on
                 </CatalogSearchBar>
             </div>
             <ScrollFade className="min-h-0 flex-1 @max-2xl:hidden">
-                <div className="flex flex-col gap-0.5 p-2 pt-1">
+                <div className="relative flex flex-col gap-0.5 p-2 pt-1">
+                    <Glide className="bg-accent/40" />
                     {row('discover', t('apps.discover'), <Icon icon={CompassIcon} size="sm" />, null)}
                     {installed > 0 && row('installed', t('apps.installed'), <Icon icon={LockKeyholeIcon} size="sm" />, installed)}
                     <p className="px-2 pt-4 pb-1 text-xs font-medium text-muted-foreground">{t('apps.categories')}</p>
                     {catalog === null ? <CategoriesSkeleton /> : categories.map(category => row(category, tServices(`categories.${category}`), <Icon icon={resolveServiceIcon(null, category)} size="sm" />, counts.get(category) ?? 0))}
                 </div>
             </ScrollFade>
-            <div className="flex items-center gap-1 overflow-x-auto px-2 pb-2 @2xl:hidden">
+            <div className="relative flex items-center gap-1 overflow-x-auto px-2 pb-2 @2xl:hidden">
+                <Glide className="bg-accent/40" />
                 {row('discover', t('apps.discover'), null, null)}
                 {installed > 0 && row('installed', t('apps.installed'), null, installed)}
                 {categories.map(category => row(category, tServices(`categories.${category}`), null, counts.get(category) ?? 0))}

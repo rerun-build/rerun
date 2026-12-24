@@ -166,13 +166,13 @@ export function WorkspaceMenuHeader({
                     )}
                     <div className="-mx-0.5 flex gap-1">
                         {/* Open to every member: the dialog lands on the first page they may use. */}
-                        <DropdownMenuItem onSelect={() => openWorkspacePanel('workspace')} className={cn(CHIP, RAISED_CHIP)}>
+                        <DropdownMenuItem data-glide="off" onSelect={() => openWorkspacePanel('workspace')} className={cn(CHIP, RAISED_CHIP)}>
                             <DropdownMenuIcon pose="turn" className="text-muted-foreground [&_svg]:size-3.5">
                                 <SettingsIcon />
                             </DropdownMenuIcon>
                             {t('settings')}
                         </DropdownMenuItem>
-                        <DropdownMenuItem onSelect={() => openWorkspacePanel('members')} className={cn(CHIP, RAISED_CHIP)}>
+                        <DropdownMenuItem data-glide="off" onSelect={() => openWorkspacePanel('members')} className={cn(CHIP, RAISED_CHIP)}>
                             <DropdownMenuIcon pose="nudge" className="text-muted-foreground [&_svg]:size-3.5">
                                 <UsersIcon />
                             </DropdownMenuIcon>

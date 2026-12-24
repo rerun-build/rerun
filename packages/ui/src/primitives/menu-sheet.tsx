@@ -84,8 +84,8 @@ export function MenuSheet({ trigger, title, open, defaultOpen, onOpenChange, ali
     )
 }
 
-// A titled group of rows. `glide`: in the menu, one highlight glides between its rows.
-export function MenuSheetGroup({ label, glide = false, className, children }: { label?: string; glide?: boolean; className?: string; children: ReactNode }) {
+// A titled group of rows.
+export function MenuSheetGroup({ label, className, children }: { label?: string; className?: string; children: ReactNode }) {
     const { kind } = useContext(SurfaceContext)
     if (kind === 'sheet')
         return (
@@ -95,7 +95,7 @@ export function MenuSheetGroup({ label, glide = false, className, children }: { 
             </div>
         )
     return (
-        <DropdownMenuGroup glide={glide} className={className}>
+        <DropdownMenuGroup className={className}>
             {label && <DropdownMenuLabel>{label}</DropdownMenuLabel>}
             {children}
         </DropdownMenuGroup>

@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils'
 import { CardAvatar } from '@rerun/ui/chat'
 import { WorkspaceLogoImage } from '@rerun/ui/chrome'
 import { GLIDE } from '@rerun/ui/motion'
-import { Kbd, PanelList, PanelRow, PanelSection, useScrollFade } from '@rerun/ui/primitives'
+import { Glide, Kbd, PanelList, PanelRow, PanelSection, useScrollFade } from '@rerun/ui/primitives'
 import { motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
@@ -87,9 +87,10 @@ function NavItem({ entry, selected, onSelect }: { entry: SettingsEntry; selected
             <button
                 type="button"
                 disabled={!!entry.disabledReason}
+                data-glide-row={selected || entry.disabledReason ? undefined : ''}
                 aria-current={selected ? 'page' : undefined}
                 onClick={onSelect}
-                className={cn('relative flex h-8 w-full items-center gap-2.5 rounded-lg px-2 text-start text-sm disabled:opacity-50', ROW, selected ? 'font-medium text-foreground' : 'text-muted-foreground hover:bg-shell-hover hover:text-foreground')}
+                className={cn('relative flex h-8 w-full items-center gap-2.5 rounded-lg px-2 text-start text-sm disabled:opacity-50', ROW, selected ? 'font-medium text-foreground' : 'text-muted-foreground hover:text-foreground')}
             >
                 {selected && <motion.span layoutId="settings-nav-selection" aria-hidden transition={GLIDE} className="absolute inset-0 rounded-lg bg-shell-selected shadow-shell-selected" />}
                 <EntryIcon className="relative size-4 shrink-0" />
@@ -117,7 +118,8 @@ export function SettingsNav({ scope, entries, active, onSelect, identity, onClos
                 <ScopeIdentity scope={scope} identity={identity} />
             </div>
             <nav ref={setListElement} aria-label={scopeTitle(scope)} className="min-h-0 flex-1 overflow-y-auto px-3 pt-1 pb-3" style={{ maskImage: fade, WebkitMaskImage: fade }}>
-                <div className="flex flex-col gap-4">
+                <div className="relative flex flex-col gap-4">
+                    <Glide className="bg-shell-hover" />
                     {groupEntries(entries, scope).map(section => {
                         const title = groupTitle(section.group)
                         const holdsActive = section.entries.some(entry => entry.id === active)

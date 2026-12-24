@@ -3,7 +3,7 @@
 import { UpgradePill } from '@rerun/cloud/billing.client'
 import { formatNumber } from '@rerun/i18n/format'
 import { CardAvatar } from '@rerun/ui/chat'
-import { EmptyState, useScrollFade } from '@rerun/ui/primitives'
+import { EmptyState, Glide, useScrollFade } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import { memo, useMemo, useState } from 'react'
 
@@ -47,7 +47,7 @@ import { useCoworkerPreviewsStore } from '@/stores/coworker-previews.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 
 const TILE_SKELETONS = 4
-const SIDEBAR_ROW = 'flex h-8 w-full items-center gap-2 rounded-md px-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50'
+const SIDEBAR_ROW = 'relative flex h-8 w-full items-center gap-2 rounded-md px-2 text-sm text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none disabled:opacity-50'
 
 type SimpleSidebarProps = {
     // `unseen`: the newest conversation its number counts, opened rather than wherever the chat was.
@@ -114,11 +114,12 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
                 </TooltipLabeled>
             </div>
 
-            <div className="space-y-0.5 px-3 pt-2 pb-2">
+            <div className="relative space-y-0.5 px-3 pt-2 pb-2">
+                <Glide className="bg-accent" />
                 <WorkspaceInbox trigger="row" />
                 {createCoworkers && (
                     <TooltipDisabledReason reason={needsMachineReason ?? undefined} className="flex w-full rounded-md">
-                        <button type="button" disabled={!!needsMachineReason} onClick={() => openLibrary()} className={SIDEBAR_ROW}>
+                        <button type="button" data-glide-row={needsMachineReason ? undefined : ''} disabled={!!needsMachineReason} onClick={() => openLibrary()} className={SIDEBAR_ROW}>
                             <GridIcon className="size-4 shrink-0" />
                             <span className="truncate">{t('templates')}</span>
                         </button>
@@ -136,7 +137,8 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
             </div>
 
             <nav ref={setListElement} aria-label={t('label')} className="me-3 min-h-0 flex-1 overflow-y-auto ps-3" style={{ maskImage: listFade, WebkitMaskImage: listFade }}>
-                <div className="space-y-1 pb-2">
+                <div className="relative space-y-1 pb-2">
+                    <Glide className="bg-accent" />
                     <ForemanTile />
                     {!previewsLoaded ? (
                         <TileSkeletons />

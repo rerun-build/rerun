@@ -131,8 +131,8 @@ export const SLIDE = {
     transition: TRANSITION.base,
 } as const
 
-// A highlight shared by a group of rows (one `layoutId`) glides to the row under the pointer instead
-// of blinking off one and on the next.
+// The highlight shared by a list's rows glides to the row under the pointer instead of blinking off one
+// and on the next: `Glide` of the primitives draws it.
 export const GLIDE = TRANSITION.fast
 
 // A meter's bar grows from its start to what it measures as it comes in, then glides from one value

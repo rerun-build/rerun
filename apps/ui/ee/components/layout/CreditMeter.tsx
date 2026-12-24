@@ -26,7 +26,7 @@ const TONE_FADE = 'transition-colors ease-standard duration-(--motion-fast)'
 const PRIMARY_ROW = cn(buttonVariants({ size: 'sm' }), 'w-full justify-center focus:bg-primary/90 focus:text-primary-foreground')
 
 // The "i" ends on the label's last letter in any language: it sits on an invisible copy of the label.
-const INFO_BUTTON = 'pointer-events-auto relative -my-1 ms-0.5 flex size-6 justify-center rounded-full p-0 text-muted-foreground focus:bg-transparent focus:text-foreground data-[state=open]:bg-transparent data-[state=open]:text-foreground [&_svg]:size-3.5'
+const INFO_BUTTON = 'pointer-events-auto relative -my-1 ms-0.5 flex size-6 justify-center rounded-full p-0 text-muted-foreground focus:text-foreground data-[state=open]:text-foreground [&_svg]:size-3.5'
 
 function CostRow({ icon, label, detail }: { icon: ReactNode; label: string; detail?: string }) {
     const t = useTranslations('billing.layout.meter.info')
@@ -64,7 +64,7 @@ function CreditsExplainer() {
                 <CostRow icon={<DatabaseIcon />} label={t('paidData')} detail={t('paidDataDetail')} />
             </div>
             <RerunOnly>
-                <DropdownMenuItem asChild className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'w-full justify-center focus:bg-muted')}>
+                <DropdownMenuItem asChild data-glide="off" className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'w-full justify-center focus:bg-muted')}>
                     <a href={docsUrl('/billing#rerun-credits')} target="_blank" rel="noopener noreferrer">
                         <BookOpenIcon />
                         {t('docs')}
@@ -110,6 +110,7 @@ export function CreditMeter({ usedMicros, wholeMicros, trial, onOpen, onAdd, man
                     </span>
                     {isMobile ? (
                         <DropdownMenuItem
+                            data-glide="off"
                             aria-label={infoLabel}
                             aria-expanded={unfolded}
                             onSelect={event => {
@@ -123,6 +124,7 @@ export function CreditMeter({ usedMicros, wholeMicros, trial, onOpen, onAdd, man
                     ) : (
                         <DropdownMenuSub>
                             <DropdownMenuSubTrigger
+                                data-glide="off"
                                 aria-label={infoLabel}
                                 onPointerEnter={event => setPanelOffset(offsetToMenuEdge(event.currentTarget))}
                                 onFocus={event => setPanelOffset(offsetToMenuEdge(event.currentTarget))}

@@ -5,7 +5,7 @@ import { QuestionForm, ToolCallRow } from '@rerun/ui/chat'
 import { Orb } from '@rerun/ui/foreman'
 import { CoworkerPortraitsProvider, type PortraitIdentity } from '@rerun/ui/inbox'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
-import { Badge, ScrollFade } from '@rerun/ui/primitives'
+import { Badge, Glide, ScrollFade } from '@rerun/ui/primitives'
 import { formatNumber } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 import { useMemo, type ReactNode } from 'react'
@@ -167,15 +167,18 @@ export function PreviewConversation({ className }: { className?: string }) {
 function TeamList({ className }: { className?: string }) {
     const t = useTranslations('organization.preview')
     return (
-        <ul className={cn('space-y-0.5', className)}>
-            <li>
-                <CoworkerTile agent={agentOf('preview-chief', t('chief'))} preview={previewOf(2, t('lines.chief'))} viewerId="me" selected={false} unseen={false} onOpen={noop} actions={ACTIONS} avatar={size => <Orb size={size * 0.75} facing="right" />} />
-            </li>
-            {TEAM.map(({ id, name, line, minutes, status, unseen }, index) => (
-                <li key={id}>
-                    <CoworkerTile agent={agentOf(id, name, status)} preview={previewOf(minutes, t(`lines.${line}`))} viewerId="me" selected={index === 0} unseen={unseen} onOpen={noop} actions={ACTIONS} />
+        <div className={cn('relative', className)}>
+            <Glide className="bg-accent" />
+            <ul className="space-y-0.5">
+                <li>
+                    <CoworkerTile agent={agentOf('preview-chief', t('chief'))} preview={previewOf(2, t('lines.chief'))} viewerId="me" selected={false} unseen={false} onOpen={noop} actions={ACTIONS} avatar={size => <Orb size={size * 0.75} facing="right" />} />
                 </li>
-            ))}
-        </ul>
+                {TEAM.map(({ id, name, line, minutes, status, unseen }, index) => (
+                    <li key={id}>
+                        <CoworkerTile agent={agentOf(id, name, status)} preview={previewOf(minutes, t(`lines.${line}`))} viewerId="me" selected={index === 0} unseen={unseen} onOpen={noop} actions={ACTIONS} />
+                    </li>
+                ))}
+            </ul>
+        </div>
     )
 }

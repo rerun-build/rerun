@@ -89,6 +89,17 @@ the admin.
 - A component of the kit is shown in the gallery (`/render/kit` of the admin, `/brand/ui` of the
   landing), and two components never do the same job under two names.
 
+# One highlight per menu
+
+In a menu and in a navigation column (the sidebar, the settings, the rail of a dialog), one highlight
+glides from row to row: the kit's `Glide` (`packages/ui/src/primitives/glide.tsx`), never a `hover:bg-*`
+per row.
+
+- `DropdownMenu`, `ContextMenu` and `MenuSheet` already carry it: a row only sets its layout. A row with
+  a surface of its own (a button, a raised chip) opts out with `data-glide="off"`.
+- A column puts `<Glide className="bg-accent" />` first in its list, which is `relative`; each row is
+  `relative` and carries `data-glide-row`, left out while it is selected or disabled.
+
 # Lists share one look
 
 Every list of the app, with or without switches (settings, panels, dialogs, the admin), is built

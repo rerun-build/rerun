@@ -51,6 +51,7 @@ export function InboxMorphRow({ buttonRef, announcement, needs, pulse, reducedMo
                 ref={buttonRef}
                 type="button"
                 {...buttonProps}
+                data-glide-row={expanded || active ? undefined : ''}
                 onClick={onClick}
                 onPointerEnter={() => onHoldChange?.(true)}
                 onPointerLeave={() => onHoldChange?.(false)}
@@ -62,8 +63,9 @@ export function InboxMorphRow({ buttonRef, announcement, needs, pulse, reducedMo
                 className={cn(
                     'absolute z-30 block border text-start text-sm transition-[background-color,border-color,box-shadow,border-radius] duration-(--motion-base) ease-standard',
                     // Opaque even folded, on the sidebar's own colour: the card's fill never fades in over the rows under it.
-                    expanded ? 'rounded-xl border-border bg-card text-foreground shadow-lg' : 'rounded-md border-transparent bg-sidebar text-muted-foreground hover:bg-accent hover:text-foreground',
-                    active && !expanded && 'bg-accent text-foreground'
+                    // Under the pointer it lets the list's highlight show through.
+                    expanded ? 'rounded-xl border-border bg-card text-foreground shadow-lg' : 'rounded-md border-transparent bg-sidebar text-muted-foreground hover:bg-transparent hover:text-foreground focus-visible:bg-transparent',
+                    active && !expanded && 'bg-accent text-foreground hover:bg-accent focus-visible:bg-accent'
                 )}
             >
                 <AnimatePresence initial={false}>
