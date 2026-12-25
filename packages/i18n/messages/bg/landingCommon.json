@@ -11,8 +11,8 @@
             "templates": "Шаблони",
             "whiteLabel": "White label",
             "pricing": "Цени",
-            "community": "Общност",
-            "resources": "Ресурси"
+            "affiliates": "Партньори",
+            "community": "Общност"
         },
         "features": {
             "coworkers": {
@@ -142,24 +142,13 @@
                 "description": "Присъедини се към общността и получи помощ веднага."
             }
         },
-        "resources": {
-            "docs": {
-                "label": "Документация",
-                "description": "Създавай, свързвай и пускай колегите си."
-            },
-            "blog": {
-                "label": "Блог",
-                "description": "Новини, ръководства и сценарии за колеги."
-            }
-        },
         "faq": "Въпроси",
         "solution": "Решение",
-        "trialCta": "Опитай за 0 $",
+        "trialCta": "Пробвай {trialDays} дни за {free}",
         "openMenu": "Отваряне на менюто",
         "closeMenu": "Затваряне на менюто",
         "menu": "Меню",
         "main": "Основно",
-        "starOnGithub": "Звезда в GitHub",
         "login": "Вход",
         "download": "Изтегляне",
         "openWebApp": "Уеб приложение",
@@ -176,10 +165,10 @@
             "download": "Изтегляне на лого"
         },
         "featureGroups": {
-            "coworkers": "Твоите колеги",
-            "how": "Как работят",
-            "everywhere": "Навсякъде",
-            "control": "Ти контролираш"
+            "team": "Твоят екип",
+            "work": "Какво правят",
+            "control": "Твоят AI и контролът",
+            "everywhere": "Навсякъде"
         },
         "featurePages": {
             "coworkers": {
@@ -373,10 +362,6 @@
             "run": "Води бизнеса си с колеги"
         },
         "step": "{rank}. {label}"
-    },
-    "openSource": {
-        "announce": "Rerun вече е с отворен код<wide> под AGPL-3.0</wide>",
-        "cta": "Дай ни звезда в GitHub"
     },
     "footer": {
         "ctaTitle": "Първият ти колега е на<br></br>три минути от теб",

@@ -11,8 +11,8 @@
             "templates": "Mẫu",
             "whiteLabel": "White label",
             "pricing": "Bảng giá",
-            "community": "Cộng đồng",
-            "resources": "Tài nguyên"
+            "affiliates": "Đối tác",
+            "community": "Cộng đồng"
         },
         "features": {
             "coworkers": {
@@ -142,24 +142,13 @@
                 "description": "Vào cộng đồng, được giúp ngay lúc cần."
             }
         },
-        "resources": {
-            "docs": {
-                "label": "Tài liệu",
-                "description": "Xây dựng, kết nối và đưa coworker vào việc."
-            },
-            "blog": {
-                "label": "Blog",
-                "description": "Tin sản phẩm, hướng dẫn và cẩm nang cho coworker."
-            }
-        },
         "faq": "Hỏi đáp",
         "solution": "Giải pháp",
-        "trialCta": "Dùng thử $0",
+        "trialCta": "Dùng thử {trialDays} ngày với {free}",
         "openMenu": "Mở menu",
         "closeMenu": "Đóng menu",
         "menu": "Menu",
         "main": "Chính",
-        "starOnGithub": "Gắn sao trên GitHub",
         "login": "Đăng nhập",
         "download": "Tải xuống",
         "openWebApp": "Mở ứng dụng web",
@@ -176,10 +165,10 @@
             "download": "Tải logo"
         },
         "featureGroups": {
-            "coworkers": "Coworker của bạn",
-            "how": "Cách chúng làm việc",
-            "everywhere": "Ở mọi nơi",
-            "control": "Bạn luôn kiểm soát"
+            "team": "Đội ngũ của bạn",
+            "work": "Họ làm gì",
+            "control": "AI của bạn và quyền kiểm soát",
+            "everywhere": "Ở mọi nơi"
         },
         "featurePages": {
             "coworkers": {
@@ -373,10 +362,6 @@
             "run": "Vận hành doanh nghiệp cùng coworker"
         },
         "step": "{rank}. {label}"
-    },
-    "openSource": {
-        "announce": "Rerun giờ là mã nguồn mở<wide> theo AGPL-3.0</wide>",
-        "cta": "Gắn sao trên GitHub"
     },
     "footer": {
         "ctaTitle": "Coworker đầu tiên của bạn<br></br>chỉ cách ba phút",

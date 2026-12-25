@@ -11,8 +11,8 @@
             "templates": "Templates",
             "whiteLabel": "White label",
             "pricing": "Prijzen",
-            "community": "Community",
-            "resources": "Bronnen"
+            "affiliates": "Affiliates",
+            "community": "Community"
         },
         "features": {
             "coworkers": {
@@ -142,24 +142,13 @@
                 "description": "Word lid van de community en krijg direct hulp."
             }
         },
-        "resources": {
-            "docs": {
-                "label": "Documentatie",
-                "description": "Bouw, koppel en lanceer je coworkers."
-            },
-            "blog": {
-                "label": "Blog",
-                "description": "Productnieuws, gidsen en coworker-playbooks."
-            }
-        },
         "faq": "FAQ",
         "solution": "Oplossing",
-        "trialCta": "Gratis proberen",
+        "trialCta": "Probeer {trialDays} dagen voor {free}",
         "openMenu": "Menu openen",
         "closeMenu": "Menu sluiten",
         "menu": "Menu",
         "main": "Hoofdmenu",
-        "starOnGithub": "Geef een ster op GitHub",
         "login": "Inloggen",
         "download": "Downloaden",
         "openWebApp": "Web-app openen",
@@ -176,10 +165,10 @@
             "download": "Logo downloaden"
         },
         "featureGroups": {
-            "coworkers": "Je Coworkers",
-            "how": "Hoe ze werken",
-            "everywhere": "Overal",
-            "control": "Jij houdt de controle"
+            "team": "Je team",
+            "work": "Wat ze doen",
+            "control": "Je AI en de controle",
+            "everywhere": "Overal"
         },
         "featurePages": {
             "coworkers": {
@@ -373,10 +362,6 @@
             "run": "Run je bedrijf met coworkers"
         },
         "step": "{rank}. {label}"
-    },
-    "openSource": {
-        "announce": "Rerun is nu open source<wide> onder AGPL-3.0</wide>",
-        "cta": "Geef ons een ster op GitHub"
     },
     "footer": {
         "ctaTitle": "Je eerste coworker is<br></br>drie minuten weg",

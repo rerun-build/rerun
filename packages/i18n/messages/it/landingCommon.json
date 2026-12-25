@@ -11,8 +11,8 @@
             "templates": "Template",
             "whiteLabel": "White label",
             "pricing": "Prezzi",
-            "community": "Community",
-            "resources": "Risorse"
+            "affiliates": "Affiliati",
+            "community": "Community"
         },
         "features": {
             "coworkers": {
@@ -142,24 +142,13 @@
                 "description": "Unisciti alla community e ricevi aiuto in tempo reale."
             }
         },
-        "resources": {
-            "docs": {
-                "label": "Documentazione",
-                "description": "Crea, collega e metti online i tuoi coworker."
-            },
-            "blog": {
-                "label": "Blog",
-                "description": "Novità di prodotto, guide e playbook sui coworker."
-            }
-        },
         "faq": "FAQ",
         "solution": "Soluzione",
-        "trialCta": "Inizia la prova a $0",
+        "trialCta": "Prova {trialDays} giorni a {free}",
         "openMenu": "Apri il menu",
         "closeMenu": "Chiudi il menu",
         "menu": "Menu",
         "main": "Principale",
-        "starOnGithub": "Metti una stella su GitHub",
         "login": "Accedi",
         "download": "Scarica",
         "openWebApp": "Apri l'app web",
@@ -176,10 +165,10 @@
             "download": "Scarica il logo"
         },
         "featureGroups": {
-            "coworkers": "I tuoi coworker",
-            "how": "Come lavorano",
-            "everywhere": "Ovunque",
-            "control": "Tu hai il controllo"
+            "team": "Il tuo team",
+            "work": "Cosa fanno",
+            "control": "La tua IA, il tuo controllo",
+            "everywhere": "Ovunque"
         },
         "featurePages": {
             "coworkers": {
@@ -373,10 +362,6 @@
             "run": "Gestisci la tua attività con i coworker"
         },
         "step": "{rank}. {label}"
-    },
-    "openSource": {
-        "announce": "Rerun ora è open source<wide> con licenza AGPL-3.0</wide>",
-        "cta": "Metti una stella su GitHub"
     },
     "footer": {
         "ctaTitle": "Il tuo primo coworker è<br></br>a tre minuti da te",

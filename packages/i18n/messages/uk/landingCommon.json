@@ -11,8 +11,8 @@
             "templates": "Шаблони",
             "whiteLabel": "White label",
             "pricing": "Ціни",
-            "community": "Спільнота",
-            "resources": "Ресурси"
+            "affiliates": "Партнерам",
+            "community": "Спільнота"
         },
         "features": {
             "coworkers": {
@@ -142,24 +142,13 @@
                 "description": "Долучайтеся до спільноти й отримуйте допомогу наживо."
             }
         },
-        "resources": {
-            "docs": {
-                "label": "Документація",
-                "description": "Створюйте, підключайте й запускайте колег."
-            },
-            "blog": {
-                "label": "Блог",
-                "description": "Новини продукту, посібники й сценарії для колег."
-            }
-        },
         "faq": "FAQ",
         "solution": "Рішення",
-        "trialCta": "Спробувати за $0",
+        "trialCta": "Спробуйте {trialDays} днів за {free}",
         "openMenu": "Відкрити меню",
         "closeMenu": "Закрити меню",
         "menu": "Меню",
         "main": "Головна",
-        "starOnGithub": "Зірка на GitHub",
         "login": "Увійти",
         "download": "Завантажити",
         "openWebApp": "Відкрити вебзастосунок",
@@ -176,10 +165,10 @@
             "download": "Завантажити логотип"
         },
         "featureGroups": {
-            "coworkers": "Ваші колеги",
-            "how": "Як вони працюють",
-            "everywhere": "Усюди",
-            "control": "Контроль за вами"
+            "team": "Ваша команда",
+            "work": "Що вони роблять",
+            "control": "Ваш ШІ і контроль",
+            "everywhere": "Усюди"
         },
         "featurePages": {
             "coworkers": {
@@ -373,10 +362,6 @@
             "run": "Ведіть бізнес разом з колегами"
         },
         "step": "{rank}. {label}"
-    },
-    "openSource": {
-        "announce": "Rerun тепер з відкритим кодом<wide> за AGPL-3.0</wide>",
-        "cta": "Зірка на GitHub"
     },
     "footer": {
         "ctaTitle": "Ваш перший колега<br></br>за три хвилини",

@@ -11,8 +11,8 @@
             "templates": "範本",
             "whiteLabel": "白牌方案",
             "pricing": "價格",
-            "community": "社群",
-            "resources": "資源"
+            "affiliates": "聯盟計畫",
+            "community": "社群"
         },
         "features": {
             "coworkers": {
@@ -142,24 +142,13 @@
                 "description": "加入社群，即時獲得協助。"
             }
         },
-        "resources": {
-            "docs": {
-                "label": "說明文件",
-                "description": "建置、連結、推出您的同事。"
-            },
-            "blog": {
-                "label": "部落格",
-                "description": "產品消息、指南與同事操作手冊。"
-            }
-        },
         "faq": "常見問題",
         "solution": "解決方案",
-        "trialCta": "$0 開始試用",
+        "trialCta": "以 {free} 試用 {trialDays} 天",
         "openMenu": "開啟選單",
         "closeMenu": "關閉選單",
         "menu": "選單",
         "main": "主選單",
-        "starOnGithub": "在 GitHub 上加星號",
         "login": "登入",
         "download": "下載",
         "openWebApp": "開啟網頁版",
@@ -176,10 +165,10 @@
             "download": "下載標誌"
         },
         "featureGroups": {
-            "coworkers": "您的同事",
-            "how": "運作方式",
-            "everywhere": "隨處可用",
-            "control": "主導權在您手上"
+            "team": "您的團隊",
+            "work": "他們做什麼",
+            "control": "您的 AI 與掌控",
+            "everywhere": "隨處可用"
         },
         "featurePages": {
             "coworkers": {
@@ -373,10 +362,6 @@
             "run": "讓同事經營您的事業"
         },
         "step": "{rank}. {label}"
-    },
-    "openSource": {
-        "announce": "Rerun 現已開源<wide>，採用 AGPL-3.0 授權</wide>",
-        "cta": "在 GitHub 為我們加星"
     },
     "footer": {
         "ctaTitle": "只要三分鐘，<br></br>就能擁有第一位同事",

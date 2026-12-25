@@ -11,8 +11,8 @@
             "templates": "Vorlagen",
             "whiteLabel": "White Label",
             "pricing": "Preise",
-            "community": "Community",
-            "resources": "Ressourcen"
+            "affiliates": "Affiliates",
+            "community": "Community"
         },
         "features": {
             "coworkers": {
@@ -142,24 +142,13 @@
                 "description": "Tritt der Community bei und bekomm Hilfe in Echtzeit."
             }
         },
-        "resources": {
-            "docs": {
-                "label": "Dokumentation",
-                "description": "Baue, verbinde und starte deine Coworker."
-            },
-            "blog": {
-                "label": "Blog",
-                "description": "Produktnews, Anleitungen und Coworker-Playbooks."
-            }
-        },
         "faq": "FAQ",
         "solution": "Lösung",
-        "trialCta": "Für 0 $ testen",
+        "trialCta": "{trialDays} Tage für {free} testen",
         "openMenu": "Menü öffnen",
         "closeMenu": "Menü schließen",
         "menu": "Menü",
         "main": "Hauptmenü",
-        "starOnGithub": "Star auf GitHub",
         "login": "Anmelden",
         "download": "Herunterladen",
         "openWebApp": "Web-App öffnen",
@@ -176,10 +165,10 @@
             "download": "Logo herunterladen"
         },
         "featureGroups": {
-            "coworkers": "Deine Coworker",
-            "how": "So arbeiten sie",
-            "everywhere": "Überall",
-            "control": "Du behältst die Kontrolle"
+            "team": "Dein Team",
+            "work": "Was sie tun",
+            "control": "Deine KI, deine Kontrolle",
+            "everywhere": "Überall"
         },
         "featurePages": {
             "coworkers": {
@@ -373,10 +362,6 @@
             "run": "Lass Coworker dein Business führen"
         },
         "step": "{rank}. {label}"
-    },
-    "openSource": {
-        "announce": "Rerun ist jetzt Open Source<wide> unter AGPL-3.0</wide>",
-        "cta": "Gib uns einen Stern auf GitHub"
     },
     "footer": {
         "ctaTitle": "Dein erster Coworker ist<br></br>nur drei Minuten entfernt",

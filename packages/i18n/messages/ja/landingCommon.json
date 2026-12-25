@@ -11,8 +11,8 @@
             "templates": "テンプレート",
             "whiteLabel": "ホワイトラベル",
             "pricing": "料金",
-            "community": "コミュニティ",
-            "resources": "リソース"
+            "affiliates": "アフィリエイト",
+            "community": "コミュニティ"
         },
         "features": {
             "coworkers": {
@@ -142,24 +142,13 @@
                 "description": "コミュニティに参加して、すぐ助けを得よう。"
             }
         },
-        "resources": {
-            "docs": {
-                "label": "ドキュメント",
-                "description": "コワーカーを作り、接続し、公開する。"
-            },
-            "blog": {
-                "label": "ブログ",
-                "description": "製品ニュース、ガイド、コワーカーの活用法。"
-            }
-        },
         "faq": "よくある質問",
         "solution": "ソリューション",
-        "trialCta": "$0でトライアルを開始",
+        "trialCta": "{trialDays}日間を{free}で試す",
         "openMenu": "メニューを開く",
         "closeMenu": "メニューを閉じる",
         "menu": "メニュー",
         "main": "メイン",
-        "starOnGithub": "GitHubでStar",
         "login": "サインイン",
         "download": "ダウンロード",
         "openWebApp": "Webアプリを開く",
@@ -176,10 +165,10 @@
             "download": "ロゴをダウンロード"
         },
         "featureGroups": {
-            "coworkers": "あなたのコワーカー",
-            "how": "働き方",
-            "everywhere": "どこでも",
-            "control": "主導権はあなたに"
+            "team": "あなたのチーム",
+            "work": "できること",
+            "control": "AIと管理",
+            "everywhere": "どこでも"
         },
         "featurePages": {
             "coworkers": {
@@ -373,10 +362,6 @@
             "run": "コワーカーと事業を運営"
         },
         "step": "{rank}. {label}"
-    },
-    "openSource": {
-        "announce": "Rerunがオープンソースになりました<wide>（AGPL-3.0）</wide>",
-        "cta": "GitHubでStarを付ける"
     },
     "footer": {
         "ctaTitle": "最初のコワーカーまで<br></br>あと3分",

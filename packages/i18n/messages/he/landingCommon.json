@@ -11,8 +11,8 @@
             "templates": "תבניות",
             "whiteLabel": "White Label",
             "pricing": "תמחור",
-            "community": "קהילה",
-            "resources": "משאבים"
+            "affiliates": "שותפים",
+            "community": "קהילה"
         },
         "features": {
             "coworkers": {
@@ -142,24 +142,13 @@
                 "description": "להצטרף לקהילה ולקבל עזרה בזמן אמת."
             }
         },
-        "resources": {
-            "docs": {
-                "label": "תיעוד",
-                "description": "לבנות, לחבר ולהשיק את העמיתים שלך."
-            },
-            "blog": {
-                "label": "בלוג",
-                "description": "חדשות מוצר, מדריכים ותסריטי עבודה לעמיתים."
-            }
-        },
         "faq": "שאלות נפוצות",
         "solution": "פתרון",
-        "trialCta": "להתחיל ניסיון ב-$0",
+        "trialCta": "להתחיל ניסיון של {trialDays} ימים ב-{free}",
         "openMenu": "לפתוח את התפריט",
         "closeMenu": "לסגור את התפריט",
         "menu": "תפריט",
         "main": "ראשי",
-        "starOnGithub": "כוכב ב-GitHub",
         "login": "להתחבר",
         "download": "להוריד",
         "openWebApp": "לפתוח אפליקציית רשת",
@@ -176,10 +165,10 @@
             "download": "להוריד את הלוגו"
         },
         "featureGroups": {
-            "coworkers": "העמיתים שלך",
-            "how": "איך הם עובדים",
-            "everywhere": "בכל מקום",
-            "control": "השליטה נשארת אצלך"
+            "team": "הצוות שלכם",
+            "work": "מה הם עושים",
+            "control": "ה-AI שלכם והשליטה",
+            "everywhere": "בכל מקום"
         },
         "featurePages": {
             "coworkers": {
@@ -373,10 +362,6 @@
             "run": "לנהל את העסק עם עמיתים"
         },
         "step": "{rank}. {label}"
-    },
-    "openSource": {
-        "announce": "Rerun עכשיו בקוד פתוח<wide> תחת AGPL-3.0</wide>",
-        "cta": "לתת לנו כוכב ב-GitHub"
     },
     "footer": {
         "ctaTitle": "העמית הראשון שלך<br></br>במרחק שלוש דקות",

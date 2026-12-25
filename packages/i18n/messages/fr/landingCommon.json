@@ -11,8 +11,8 @@
             "templates": "Templates",
             "whiteLabel": "Marque blanche",
             "pricing": "Tarifs",
-            "community": "Communauté",
-            "resources": "Ressources"
+            "affiliates": "Affiliation",
+            "community": "Communauté"
         },
         "features": {
             "coworkers": {
@@ -142,24 +142,13 @@
                 "description": "Rejoignez la communauté, aide en direct."
             }
         },
-        "resources": {
-            "docs": {
-                "label": "Documentation",
-                "description": "Créez, connectez et lancez vos coworkers."
-            },
-            "blog": {
-                "label": "Blog",
-                "description": "Nouveautés, guides et playbooks de coworkers."
-            }
-        },
         "faq": "FAQ",
         "solution": "Solution",
-        "trialCta": "Essai à 0 $US",
+        "trialCta": "Essayez {trialDays} jours pour {free}",
         "openMenu": "Ouvrir le menu",
         "closeMenu": "Fermer le menu",
         "menu": "Menu",
         "main": "Principal",
-        "starOnGithub": "Étoile sur GitHub",
         "login": "Connexion",
         "download": "Télécharger",
         "openWebApp": "Ouvrir l’app web",
@@ -176,10 +165,10 @@
             "download": "Télécharger le logo"
         },
         "featureGroups": {
-            "coworkers": "Vos coworkers",
-            "how": "Comment ils travaillent",
-            "everywhere": "Partout",
-            "control": "Vous gardez la main"
+            "team": "Votre équipe",
+            "work": "Ce qu’ils font",
+            "control": "Votre IA, votre contrôle",
+            "everywhere": "Partout"
         },
         "featurePages": {
             "coworkers": {
@@ -373,10 +362,6 @@
             "run": "Faites tourner votre boîte avec des coworkers"
         },
         "step": "{rank}. {label}"
-    },
-    "openSource": {
-        "announce": "Rerun passe open source<wide> sous AGPL-3.0</wide>",
-        "cta": "Une étoile sur GitHub"
     },
     "footer": {
         "ctaTitle": "Votre premier coworker est<br></br>à trois minutes",

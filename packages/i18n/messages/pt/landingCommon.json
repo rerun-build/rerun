@@ -11,8 +11,8 @@
             "templates": "Templates",
             "whiteLabel": "White label",
             "pricing": "Preços",
-            "community": "Comunidade",
-            "resources": "Recursos"
+            "affiliates": "Afiliados",
+            "community": "Comunidade"
         },
         "features": {
             "coworkers": {
@@ -142,24 +142,13 @@
                 "description": "Entre na comunidade e tire dúvidas em tempo real."
             }
         },
-        "resources": {
-            "docs": {
-                "label": "Documentação",
-                "description": "Crie, conecte e publique seus coworkers."
-            },
-            "blog": {
-                "label": "Blog",
-                "description": "Novidades, guias e playbooks de coworkers."
-            }
-        },
         "faq": "FAQ",
         "solution": "Solução",
-        "trialCta": "Teste por US$ 0",
+        "trialCta": "Teste {trialDays} dias por {free}",
         "openMenu": "Abrir o menu",
         "closeMenu": "Fechar o menu",
         "menu": "Menu",
         "main": "Principal",
-        "starOnGithub": "Star no GitHub",
         "login": "Entrar",
         "download": "Baixar",
         "openWebApp": "Abrir o app web",
@@ -176,10 +165,10 @@
             "download": "Baixar logo"
         },
         "featureGroups": {
-            "coworkers": "Seus Coworkers",
-            "how": "Como eles trabalham",
-            "everywhere": "Em todo lugar",
-            "control": "Você no controle"
+            "team": "Sua equipe",
+            "work": "O que eles fazem",
+            "control": "Sua IA e o controle",
+            "everywhere": "Em todo lugar"
         },
         "featurePages": {
             "coworkers": {
@@ -373,10 +362,6 @@
             "run": "Toque o negócio com coworkers"
         },
         "step": "{rank}. {label}"
-    },
-    "openSource": {
-        "announce": "O Rerun agora é open source<wide> sob AGPL-3.0</wide>",
-        "cta": "Dê uma star no GitHub"
     },
     "footer": {
         "ctaTitle": "Seu primeiro coworker<br></br>está a três minutos",

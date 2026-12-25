@@ -11,8 +11,8 @@
             "templates": "Templates",
             "whiteLabel": "White label",
             "pricing": "Pricing",
-            "community": "Community",
-            "resources": "Resources"
+            "affiliates": "Affiliates",
+            "community": "Community"
         },
         "features": {
             "coworkers": {
@@ -142,24 +142,13 @@
                 "description": "Join the community and get help in real time."
             }
         },
-        "resources": {
-            "docs": {
-                "label": "Documentation",
-                "description": "Build, connect and ship your coworkers."
-            },
-            "blog": {
-                "label": "Blog",
-                "description": "Product news, guides and coworker playbooks."
-            }
-        },
         "faq": "FAQ",
         "solution": "Solution",
-        "trialCta": "Start trial for $0",
+        "trialCta": "Start a {trialDays}-day trial for {free}",
         "openMenu": "Open the menu",
         "closeMenu": "Close the menu",
         "menu": "Menu",
         "main": "Main",
-        "starOnGithub": "Star on GitHub",
         "login": "Log in",
         "download": "Download",
         "openWebApp": "Open web app",
@@ -176,10 +165,10 @@
             "download": "Download logo"
         },
         "featureGroups": {
-            "coworkers": "Your Coworkers",
-            "how": "How they work",
-            "everywhere": "Everywhere",
-            "control": "You stay in control"
+            "team": "Your team",
+            "work": "What they do",
+            "control": "Your AI and control",
+            "everywhere": "Everywhere"
         },
         "featurePages": {
             "coworkers": {
@@ -373,10 +362,6 @@
             "run": "Run your business with Coworkers"
         },
         "step": "{rank}. {label}"
-    },
-    "openSource": {
-        "announce": "Rerun is now open source<wide> under AGPL-3.0</wide>",
-        "cta": "Star us on GitHub"
     },
     "footer": {
         "ctaTitle": "Your first coworker is<br></br>three minutes away",

@@ -11,8 +11,8 @@
             "templates": "模板",
             "whiteLabel": "白标",
             "pricing": "价格",
-            "community": "社区",
-            "resources": "资源"
+            "affiliates": "联盟计划",
+            "community": "社区"
         },
         "features": {
             "coworkers": {
@@ -142,24 +142,13 @@
                 "description": "加入社区，实时获得帮助。"
             }
         },
-        "resources": {
-            "docs": {
-                "label": "文档",
-                "description": "构建、连接并上线您的同事。"
-            },
-            "blog": {
-                "label": "博客",
-                "description": "产品动态、指南和同事实战手册。"
-            }
-        },
         "faq": "常见问题",
         "solution": "解决方案",
-        "trialCta": "$0 开始试用",
+        "trialCta": "以 {free} 试用 {trialDays} 天",
         "openMenu": "打开菜单",
         "closeMenu": "关闭菜单",
         "menu": "菜单",
         "main": "主导航",
-        "starOnGithub": "在 GitHub 上加星",
         "login": "登录",
         "download": "下载",
         "openWebApp": "打开网页版",
@@ -176,10 +165,10 @@
             "download": "下载标志"
         },
         "featureGroups": {
-            "coworkers": "您的同事",
-            "how": "工作方式",
-            "everywhere": "随处可用",
-            "control": "一切由您掌控"
+            "team": "您的团队",
+            "work": "他们做什么",
+            "control": "您的 AI 与掌控",
+            "everywhere": "随处可用"
         },
         "featurePages": {
             "coworkers": {
@@ -373,10 +362,6 @@
             "run": "让同事帮您经营业务"
         },
         "step": "{rank}. {label}"
-    },
-    "openSource": {
-        "announce": "Rerun 现已开源<wide>，采用 AGPL-3.0 许可</wide>",
-        "cta": "在 GitHub 上为我们加星"
     },
     "footer": {
         "ctaTitle": "您的第一位同事<br></br>只需三分钟",

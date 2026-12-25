@@ -11,8 +11,8 @@
             "templates": "Şablonlar",
             "whiteLabel": "Beyaz etiket",
             "pricing": "Fiyatlandırma",
-            "community": "Topluluk",
-            "resources": "Kaynaklar"
+            "affiliates": "Ortaklık",
+            "community": "Topluluk"
         },
         "features": {
             "coworkers": {
@@ -142,24 +142,13 @@
                 "description": "Topluluğa katılın ve anında yardım alın."
             }
         },
-        "resources": {
-            "docs": {
-                "label": "Dokümantasyon",
-                "description": "Coworker'larınızı kurun, bağlayın, yayına alın."
-            },
-            "blog": {
-                "label": "Blog",
-                "description": "Ürün haberleri, rehberler ve coworker taktikleri."
-            }
-        },
         "faq": "SSS",
         "solution": "Çözüm",
-        "trialCta": "$0 ile denemeye başla",
+        "trialCta": "{trialDays} günlük denemeyi {free} ile başlatın",
         "openMenu": "Menüyü aç",
         "closeMenu": "Menüyü kapat",
         "menu": "Menü",
         "main": "Ana",
-        "starOnGithub": "GitHub'da yıldız verin",
         "login": "Giriş yap",
         "download": "İndir",
         "openWebApp": "Web uygulamasını aç",
@@ -176,10 +165,10 @@
             "download": "Logoyu indir"
         },
         "featureGroups": {
-            "coworkers": "Coworker'larınız",
-            "how": "Nasıl çalışırlar",
-            "everywhere": "Her yerde",
-            "control": "Kontrol sizde kalır"
+            "team": "Ekibiniz",
+            "work": "Ne yaparlar",
+            "control": "Yapay zekânız ve kontrol",
+            "everywhere": "Her yerde"
         },
         "featurePages": {
             "coworkers": {
@@ -373,10 +362,6 @@
             "run": "İşinizi coworker'larla yürütün"
         },
         "step": "{rank}. {label}"
-    },
-    "openSource": {
-        "announce": "Rerun artık açık kaynak<wide>, AGPL-3.0 lisansıyla</wide>",
-        "cta": "GitHub'da yıldız verin"
     },
     "footer": {
         "ctaTitle": "İlk coworker'ınız<br></br>üç dakika uzakta",

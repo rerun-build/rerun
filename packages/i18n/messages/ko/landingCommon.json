@@ -11,8 +11,8 @@
             "templates": "템플릿",
             "whiteLabel": "화이트 라벨",
             "pricing": "요금",
-            "community": "커뮤니티",
-            "resources": "리소스"
+            "affiliates": "제휴",
+            "community": "커뮤니티"
         },
         "features": {
             "coworkers": {
@@ -142,24 +142,13 @@
                 "description": "커뮤니티에 참여하고 실시간으로 도움을 받으세요."
             }
         },
-        "resources": {
-            "docs": {
-                "label": "문서",
-                "description": "동료를 만들고, 연결하고, 배포하세요."
-            },
-            "blog": {
-                "label": "블로그",
-                "description": "제품 소식, 가이드, 동료 활용법."
-            }
-        },
         "faq": "FAQ",
         "solution": "솔루션",
-        "trialCta": "$0로 체험 시작",
+        "trialCta": "{free}로 {trialDays}일 체험 시작",
         "openMenu": "메뉴 열기",
         "closeMenu": "메뉴 닫기",
         "menu": "메뉴",
         "main": "메인",
-        "starOnGithub": "GitHub에서 Star",
         "login": "로그인",
         "download": "다운로드",
         "openWebApp": "웹 앱 열기",
@@ -176,10 +165,10 @@
             "download": "로고 다운로드"
         },
         "featureGroups": {
-            "coworkers": "내 동료",
-            "how": "일하는 방식",
-            "everywhere": "어디서나",
-            "control": "통제는 내가"
+            "team": "내 팀",
+            "work": "하는 일",
+            "control": "내 AI와 관리",
+            "everywhere": "어디서나"
         },
         "featurePages": {
             "coworkers": {
@@ -373,10 +362,6 @@
             "run": "동료와 함께 비즈니스 운영하기"
         },
         "step": "{rank}. {label}"
-    },
-    "openSource": {
-        "announce": "Rerun이 이제 오픈 소스예요<wide> (AGPL-3.0)</wide>",
-        "cta": "GitHub에서 Star 주기"
     },
     "footer": {
         "ctaTitle": "첫 동료까지<br></br>단 3분",

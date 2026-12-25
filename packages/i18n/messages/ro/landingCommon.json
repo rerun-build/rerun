@@ -11,8 +11,8 @@
             "templates": "Șabloane",
             "whiteLabel": "White label",
             "pricing": "Prețuri",
-            "community": "Comunitate",
-            "resources": "Resurse"
+            "affiliates": "Afiliați",
+            "community": "Comunitate"
         },
         "features": {
             "coworkers": {
@@ -142,24 +142,13 @@
                 "description": "Intrați în comunitate și primiți ajutor în timp real."
             }
         },
-        "resources": {
-            "docs": {
-                "label": "Documentație",
-                "description": "Creați, conectați și lansați coworkerii."
-            },
-            "blog": {
-                "label": "Blog",
-                "description": "Noutăți despre produs, ghiduri și rețete pentru coworkeri."
-            }
-        },
         "faq": "Întrebări",
         "solution": "Soluție",
-        "trialCta": "Începeți proba la $0",
+        "trialCta": "Încercați {trialDays} zile pentru {free}",
         "openMenu": "Deschideți meniul",
         "closeMenu": "Închideți meniul",
         "menu": "Meniu",
         "main": "Principal",
-        "starOnGithub": "Dați o stea pe GitHub",
         "login": "Conectare",
         "download": "Descărcați",
         "openWebApp": "Deschideți aplicația web",
@@ -176,10 +165,10 @@
             "download": "Descărcați logoul"
         },
         "featureGroups": {
-            "coworkers": "Coworkerii dumneavoastră",
-            "how": "Cum lucrează",
-            "everywhere": "Peste tot",
-            "control": "Păstrați controlul"
+            "team": "Echipa dumneavoastră",
+            "work": "Ce fac",
+            "control": "AI-ul dumneavoastră și controlul",
+            "everywhere": "Peste tot"
         },
         "featurePages": {
             "coworkers": {
@@ -373,10 +362,6 @@
             "run": "Conduceți afacerea cu coworkeri"
         },
         "step": "{rank}. {label}"
-    },
-    "openSource": {
-        "announce": "Rerun este acum open source<wide> sub AGPL-3.0</wide>",
-        "cta": "Dați-ne o stea pe GitHub"
     },
     "footer": {
         "ctaTitle": "Primul coworker este<br></br>la trei minute distanță",

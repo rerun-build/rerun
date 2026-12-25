@@ -11,8 +11,8 @@
             "templates": "القوالب",
             "whiteLabel": "العلامة البيضاء",
             "pricing": "الأسعار",
-            "community": "المجتمع",
-            "resources": "الموارد"
+            "affiliates": "الشركاء",
+            "community": "المجتمع"
         },
         "features": {
             "coworkers": {
@@ -142,24 +142,13 @@
                 "description": "انضم إلى المجتمع واحصل على المساعدة فورًا."
             }
         },
-        "resources": {
-            "docs": {
-                "label": "التوثيق",
-                "description": "ابنِ زملاءك ووصّلهم وأطلقهم."
-            },
-            "blog": {
-                "label": "المدونة",
-                "description": "أخبار المنتج والأدلة وخطط عمل الزملاء."
-            }
-        },
         "faq": "الأسئلة",
         "solution": "الحل",
-        "trialCta": "ابدأ التجربة بـ $0",
+        "trialCta": "ابدأ تجربة لمدة {trialDays} يومًا مقابل {free}",
         "openMenu": "افتح القائمة",
         "closeMenu": "أغلق القائمة",
         "menu": "القائمة",
         "main": "الرئيسية",
-        "starOnGithub": "أضف نجمة على GitHub",
         "login": "تسجيل الدخول",
         "download": "تنزيل",
         "openWebApp": "افتح تطبيق الويب",
@@ -176,10 +165,10 @@
             "download": "تنزيل الشعار"
         },
         "featureGroups": {
-            "coworkers": "زملاؤك",
-            "how": "كيف يعملون",
-            "everywhere": "في كل مكان",
-            "control": "أنت المتحكم"
+            "team": "فريقك",
+            "work": "ما يقومون به",
+            "control": "ذكاؤك الاصطناعي وتحكمك",
+            "everywhere": "في كل مكان"
         },
         "featurePages": {
             "coworkers": {
@@ -373,10 +362,6 @@
             "run": "أدِر عملك مع الزملاء"
         },
         "step": "{rank}. {label}"
-    },
-    "openSource": {
-        "announce": "أصبح Rerun مفتوح المصدر<wide> بترخيص AGPL-3.0</wide>",
-        "cta": "أضف نجمة على GitHub"
     },
     "footer": {
         "ctaTitle": "زميلك الأول على بُعد<br></br>ثلاث دقائق",

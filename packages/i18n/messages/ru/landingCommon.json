@@ -11,8 +11,8 @@
             "templates": "Шаблоны",
             "whiteLabel": "White label",
             "pricing": "Цены",
-            "community": "Сообщество",
-            "resources": "Ресурсы"
+            "affiliates": "Партнёрам",
+            "community": "Сообщество"
         },
         "features": {
             "coworkers": {
@@ -142,24 +142,13 @@
                 "description": "Присоединяйтесь к сообществу и получайте помощь сразу."
             }
         },
-        "resources": {
-            "docs": {
-                "label": "Документация",
-                "description": "Создавайте, подключайте и запускайте коллег."
-            },
-            "blog": {
-                "label": "Блог",
-                "description": "Новости продукта, руководства и сценарии для коллег."
-            }
-        },
         "faq": "Вопросы",
         "solution": "Решение",
-        "trialCta": "Начать за $0",
+        "trialCta": "Попробуйте {trialDays} дней за {free}",
         "openMenu": "Открыть меню",
         "closeMenu": "Закрыть меню",
         "menu": "Меню",
         "main": "Главное",
-        "starOnGithub": "Звезда на GitHub",
         "login": "Войти",
         "download": "Скачать",
         "openWebApp": "Открыть веб-приложение",
@@ -176,10 +165,10 @@
             "download": "Скачать логотип"
         },
         "featureGroups": {
-            "coworkers": "Ваши коллеги",
-            "how": "Как они работают",
-            "everywhere": "Везде",
-            "control": "Контроль за вами"
+            "team": "Ваша команда",
+            "work": "Что они делают",
+            "control": "Ваш ИИ и контроль",
+            "everywhere": "Везде"
         },
         "featurePages": {
             "coworkers": {
@@ -373,10 +362,6 @@
             "run": "Ведите бизнес вместе с коллегами"
         },
         "step": "{rank}. {label}"
-    },
-    "openSource": {
-        "announce": "Rerun теперь с открытым кодом<wide> под AGPL-3.0</wide>",
-        "cta": "Поставьте звезду на GitHub"
     },
     "footer": {
         "ctaTitle": "Ваш первый коллега<br></br>в трёх минутах",
