@@ -306,5 +306,9 @@
         "alreadyOnBoard": "Staat al op je board.",
         "installAgain": "Opnieuw installeren"
     },
+    "activate": {
+        "routines": "Routines activeren",
+        "webhooks": "Webhooks activeren"
+    },
     "boardAlt": "Coworker-board van {title}"
 }

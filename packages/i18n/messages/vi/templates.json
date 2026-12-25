@@ -306,5 +306,9 @@
         "alreadyOnBoard": "Đã có trên board của bạn.",
         "installAgain": "Cài đặt lại"
     },
+    "activate": {
+        "routines": "Bật tác vụ định kỳ",
+        "webhooks": "Bật webhook"
+    },
     "boardAlt": "Board coworker của {title}"
 }

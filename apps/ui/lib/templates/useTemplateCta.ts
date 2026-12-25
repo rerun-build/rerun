@@ -1,6 +1,6 @@
 'use client'
 
-import { TRIAL_DAYS, formatAmount, trialLimitsCaption } from '@rerun/contracts'
+import { TRIAL_DAYS, formatAmount, trialLimitsCaption, type TemplateKeepOff } from '@rerun/contracts'
 import { useLocale, useTranslations } from 'next-intl'
 import { useTransition } from 'react'
 import { useWorkspaceManager } from '@/components/brand/useWorkspaceManager'
@@ -39,7 +39,8 @@ export type TemplateCta = {
 // agents. Every surface (a shared link's card, the library panel) asks the same question in the same
 // place, and every return from Stripe re-enters the ladder rather than a parallel path. The button
 // label always names the next door, and `steps` announces in advance those that remain behind it.
-export function useTemplateCta(template: LibraryTemplate, onDone: () => void): TemplateCta {
+// `keepOff`: what the install keeps switched off, carried through the plan and the placement.
+export function useTemplateCta(template: LibraryTemplate, onDone: () => void, keepOff: TemplateKeepOff = {}): TemplateCta {
     const { workspace } = useSession()
     const manager = useWorkspaceManager()
     const { run: startImport } = useTemplateImportFlow({ onDone })
@@ -71,12 +72,12 @@ export function useTemplateCta(template: LibraryTemplate, onDone: () => void): T
     // The template is parked BEFORE: it is the only trace that survives the round trip, and it is
     // what PostPaymentDialog re-reads on return to resume the ladder where it stopped.
     const startTrial = () => {
-        useOnboardingStore.getState().setPendingTemplate({ slug: template.slug, title: template.title, agentCount: count, needsPlacement: true })
+        useOnboardingStore.getState().setPendingTemplate({ slug: template.slug, title: template.title, agentCount: count, needsPlacement: true, keepOff })
         startTransition(() => startPlan('template_cta'))
     }
 
     // Door 2.
-    const use = () => startImport(template)
+    const use = () => startImport(template, { keepOff })
 
     if (count === 0) {
         return { gate: 'blocked', label: t('useTemplate'), note: t('nothingCaptured'), steps: [], disabled: true, disabledReason: null, pending: false, run: () => {} }
@@ -97,7 +98,7 @@ export function useTemplateCta(template: LibraryTemplate, onDone: () => void): T
                 useBoardStore.getState().openAgentChat(installed.id)
                 onDone()
             },
-            secondary: { label: t('installAgain'), run: () => startImport(template, { again: true }) },
+            secondary: { label: t('installAgain'), run: () => startImport(template, { again: true, keepOff }) },
         }
     }
 

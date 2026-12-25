@@ -143,7 +143,7 @@ describe('NewWorkspaceView', () => {
         await click(button('250'))
         expect(container.textContent).toContain('450 left in reserve')
         await submit()
-        expect(onCreate).toHaveBeenCalledExactlyOnceWith({ name: 'Globex', adminEmail: 'hank@globex.test', logo: null, starting: { credits: 250, requestId: expect.any(String) }, templateIds: [], region: null, aiRegion: 'global' })
+        expect(onCreate).toHaveBeenCalledExactlyOnceWith({ name: 'Globex', adminEmail: 'hank@globex.test', logo: null, starting: { credits: 250, requestId: expect.any(String) }, templateIds: [], keepOff: {}, region: null, aiRegion: 'global' })
         expect(container.textContent).toContain('Globex is ready.')
         expect(container.textContent).toContain('https://x.test/invite/abc')
         expect(container.querySelector('a[href="/organization/workspaces/9"]')?.textContent).toBe('See workspace')

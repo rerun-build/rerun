@@ -15,7 +15,7 @@ import { refusalText, translated } from '@/lib/i18n/toast-text'
 import { clearPendingKickoff, readPendingKickoff, readPendingKickoffs, savePendingKickoff, type PendingKickoff } from '@/lib/onboarding/pending-kickoff'
 import { reportDuplicate, reportInstall, reportShareInstall } from '@/lib/templates/install-feedback'
 import { track } from '@rerun/analytics/client'
-import type { CoworkerLook, PinnedModel } from '@rerun/contracts'
+import type { CoworkerLook, PinnedModel, TemplateKeepOff } from '@rerun/contracts'
 import { toast } from 'sonner'
 import { boardDb, canInBoxes, refuseGesture, type BoardSlice, type BoardState } from './shared'
 
@@ -28,7 +28,7 @@ export type PendingAgentDraft = { name: string; description?: string; look?: Cow
 // the single coworker a share link carries, or a copy of one.
 type PlacementSource =
     | { kind: 'scratch'; draft: PendingAgentDraft }
-    | { kind: 'template'; slug: string; title: string; again?: boolean }
+    | { kind: 'template'; slug: string; title: string; again?: boolean; keepOff?: TemplateKeepOff }
     | { kind: 'share'; token: string; title: string }
     | { kind: 'duplicate'; agentId: string; title: string }
 
@@ -50,7 +50,7 @@ export type PlacementQueue = {
 // straight into a Box in the Simple view. `spaceId` is the Box a scratch coworker was asked from.
 export type CreationRequest =
     | { kind: 'scratch'; draft: PendingAgentDraft; spaceId?: string | null }
-    | { kind: 'template'; slug: string; title: string; agentNames: string[]; again?: boolean }
+    | { kind: 'template'; slug: string; title: string; agentNames: string[]; again?: boolean; keepOff?: TemplateKeepOff }
     | { kind: 'share'; token: string; agentName: string }
     | { kind: 'duplicate'; agentId: string; agentName: string; spaceId?: string | null }
 
@@ -72,7 +72,7 @@ export type PlacementSlice = {
     pendingGeneralFor: string | null
 
     beginAgentPlacement: (draft: PendingAgentDraft, spaceId?: string | null) => void
-    beginTemplatePlacement: (template: { slug: string; title: string; agentNames: string[]; again?: boolean }) => void
+    beginTemplatePlacement: (template: { slug: string; title: string; agentNames: string[]; again?: boolean; keepOff?: TemplateKeepOff }) => void
     beginAgentSharePlacement: (share: { token: string; agentName: string }) => void
     beginAgentDuplicatePlacement: (agent: { agentId: string; agentName: string }) => void
     setCreationFrame: (frame: CreationFrame) => void
@@ -194,7 +194,7 @@ async function createFromSource(store: Creator, source: PlacementSource, space: 
             return
         }
 
-        const res = await installTemplateAction({ slug: source.slug, spaceId: space.id, positions: positions ?? undefined, again: source.again })
+        const res = await installTemplateAction({ slug: source.slug, spaceId: space.id, positions: positions ?? undefined, again: source.again, ...source.keepOff })
         if (!res.ok) {
             toast.error(translated('builder.boardToasts.importFailed'), { description: refusalText(res) })
             return
@@ -229,7 +229,7 @@ async function createInFirstBox(store: Creator, request: CreationRequest, worksp
 
 function sourceOf(request: CreationRequest): PlacementSource {
     if (request.kind === 'scratch') return { kind: 'scratch', draft: request.draft }
-    if (request.kind === 'template') return { kind: 'template', slug: request.slug, title: request.title, again: request.again }
+    if (request.kind === 'template') return { kind: 'template', slug: request.slug, title: request.title, again: request.again, keepOff: request.keepOff }
     if (request.kind === 'share') return { kind: 'share', token: request.token, title: request.agentName }
     return { kind: 'duplicate', agentId: request.agentId, title: request.agentName }
 }
@@ -245,7 +245,7 @@ export const createPlacementSlice: BoardSlice<PlacementSlice> = (set, get) => ({
     },
 
     beginTemplatePlacement: template => {
-        set({ placement: { source: { kind: 'template', slug: template.slug, title: template.title, again: template.again }, labels: template.agentNames, placed: [], spaceId: null, installing: false }, selectedAgentId: null, selectedSpaceId: null })
+        set({ placement: { source: { kind: 'template', slug: template.slug, title: template.title, again: template.again, keepOff: template.keepOff }, labels: template.agentNames, placed: [], spaceId: null, installing: false }, selectedAgentId: null, selectedSpaceId: null })
     },
 
     // A share link carries a single coworker, so a single tile: the queue closes on the first drop.

@@ -77,6 +77,7 @@ Anti-patterns (what the skill removes):
 2. **helperText / error**: a hint goes in `helperText` (gray, under the field); an error outside react-hook-form goes in `error` (red). Do not combine `error` with a `<FormMessage/>`.
 3. **Switches are rows, not fields**: a setting that is on or off, named by the app or by data (an agent, a tool, a provider), is a `PanelToggle` in a `PanelList` (or a `PanelGrid` for tiles), under a `PanelSection`. Its title is the row's `text-sm font-medium`, its hint the `description`, what it opens once on its `children`. Never `Field orientation="row"` around a `Switch`.
 4. **Table selection checkboxes** (select-all / per-row, `aria-label` only): stay without a visible title.
+5. **A setting is never worded as a negation**: an option reads as turning something on, never as a box that ticks its opposite ("Keep routines off", "Don't send", "Disable sounds"). It is a `PanelToggle` with a positive title ("Routines", "Send a summary"), on while the thing is active, its default being today's behaviour. A negated name may stay in an API field (`keepRoutinesOff`), never on screen (RER-1713, 24/12/2026).
 
 ## react-hook-form integration
 

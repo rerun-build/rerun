@@ -41,7 +41,7 @@ export function useStartPendingTemplate() {
             }
 
             useOnboardingStore.getState().clearPendingTemplate()
-            startImport(template)
+            startImport(template, { keepOff: parked.keepOff })
             return true
         }
 
@@ -69,7 +69,7 @@ export function useStartPendingTemplate() {
             // The agents land where the user dropped them on the placeholder, rebased on the Space
             // that ended up hosting them.
             const positions = parked.offsets?.map(offset => rebaseOffset(offset, corner))
-            const result = await installTemplateAction({ slug: parked.slug, spaceId, positions })
+            const result = await installTemplateAction({ slug: parked.slug, spaceId, positions, ...parked.keepOff })
             if (!result.ok) {
                 toast.error(t('setUpFailed', { title: parked.title }), { description: errorText(result) })
                 throw new Error(result.error)

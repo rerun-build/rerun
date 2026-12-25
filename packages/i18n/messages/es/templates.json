@@ -306,5 +306,9 @@
         "alreadyOnBoard": "Ya está en tu tablero.",
         "installAgain": "Instalar de nuevo"
     },
+    "activate": {
+        "routines": "Activar rutinas",
+        "webhooks": "Activar webhooks"
+    },
     "boardAlt": "Tablero de coworkers de {title}"
 }

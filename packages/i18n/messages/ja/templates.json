@@ -306,5 +306,9 @@
         "alreadyOnBoard": "すでにボードにあります。",
         "installAgain": "再インストール"
     },
+    "activate": {
+        "routines": "ルーティンを有効にする",
+        "webhooks": "Webhookを有効にする"
+    },
     "boardAlt": "{title}のコワーカーボード"
 }

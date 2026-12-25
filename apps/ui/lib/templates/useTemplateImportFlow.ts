@@ -8,6 +8,7 @@ import { useSession } from '@/supabase/session/SessionProvider'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { track } from '@rerun/analytics/client'
 import type { LibraryTemplate } from '@/lib/templates/library'
+import type { TemplateKeepOff } from '@rerun/contracts'
 
 // Using a template, from the library as from a shared link. It never installs anything itself: it
 // clears the way (right view, plan checked) then hands over to the board, where the user places
@@ -19,7 +20,7 @@ export function useTemplateImportFlow({ onDone }: { onDone: () => void }) {
     const viewer = useBoxViewer()
     const spaces = useBoardStore(s => s.spaces)
 
-    function run(template: LibraryTemplate, { again = false }: { again?: boolean } = {}) {
+    function run(template: LibraryTemplate, { again = false, keepOff }: { again?: boolean; keepOff?: TemplateKeepOff } = {}) {
         if (!workspace) return
 
         // Bought from another tab, or paid for again after it lapsed: what is already on the board
@@ -49,7 +50,7 @@ export function useTemplateImportFlow({ onDone }: { onDone: () => void }) {
         }
 
         track('template_link_opened', { slug: template.slug, has_space: hasSpace })
-        requestCreation({ kind: 'template', slug: template.slug, title: template.title, agentNames: template.archiveAgentNames, again }, viewer)
+        requestCreation({ kind: 'template', slug: template.slug, title: template.title, agentNames: template.archiveAgentNames, again, keepOff }, viewer)
         onDone()
     }
 

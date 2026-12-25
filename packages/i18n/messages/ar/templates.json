@@ -306,5 +306,9 @@
         "alreadyOnBoard": "موجود بالفعل على لوحتك.",
         "installAgain": "التثبيت مجددًا"
     },
+    "activate": {
+        "routines": "تفعيل المهام الروتينية",
+        "webhooks": "تفعيل Webhooks"
+    },
     "boardAlt": "لوحة زملاء {title}"
 }

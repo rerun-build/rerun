@@ -21,7 +21,7 @@ export function NewWorkspaceScreen({ email, templates, regions, aiData }: { emai
     const canAddPlace = useCanAddPlace()
     const { submit } = useConsoleChange(reload)
 
-    const create = ({ name, adminEmail, logo, starting, templateIds, region, aiRegion }: NewWorkspace) => {
+    const create = ({ name, adminEmail, logo, starting, templateIds, keepOff, region, aiRegion }: NewWorkspace) => {
         const form = new FormData()
         form.append('name', name)
         form.append('adminEmail', adminEmail)
@@ -30,7 +30,7 @@ export function NewWorkspaceScreen({ email, templates, regions, aiData }: { emai
         if (region) form.append('region', region)
         // Only a route other than the organization's: otherwise the workspace follows its default.
         if (aiRegion !== aiData.region) form.append('aiData', JSON.stringify({ ...aiData, region: aiRegion }))
-        return submit(() => createOrganizationWorkspaceAction(form, starting ?? undefined, templateIds))
+        return submit(() => createOrganizationWorkspaceAction(form, starting ?? undefined, templateIds, keepOff))
     }
 
     return (

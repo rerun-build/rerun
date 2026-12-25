@@ -1,10 +1,12 @@
 'use client'
 
+import type { TemplateKeepOff } from '@rerun/contracts'
 import { ScrollFade } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
+import { TemplateActivationChoice } from '@/components/templates/TemplateActivationChoice'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { PANEL_CARD, PANEL_ROW_HOVER, PANEL_ROW_SEPARATOR } from '@/components/ui/panel-row'
@@ -49,7 +51,7 @@ type InstallTemplatesDialogProps = {
     onOpenChange: (open: boolean) => void
     workspaceName: string
     templates: PickableTemplate[]
-    onInstall: (templateIds: string[]) => void
+    onInstall: (templateIds: string[], keepOff: TemplateKeepOff) => void
 }
 
 export function InstallTemplatesDialog({ open, onOpenChange, workspaceName, templates, onInstall }: InstallTemplatesDialogProps) {
@@ -64,10 +66,12 @@ function InstallForm({ workspaceName, templates, onInstall, onClose }: Omit<Inst
     const t = useTranslations('organization.templates.install')
     const tCommon = useTranslations('common')
     const [picked, setPicked] = useState<string[]>([])
+    const [keepOff, setKeepOff] = useState<TemplateKeepOff>({})
     return (
         <>
             <DialogHeaderBar icon={Library} title={t('title', { name: workspaceName })} description={t('description')} />
             <TemplateChecklist templates={templates} picked={picked} onChange={setPicked} />
+            <TemplateActivationChoice value={keepOff} onChange={setKeepOff} />
             <DialogFooter>
                 <Button variant="outline" onClick={onClose}>
                     {tCommon('cancel')}
@@ -75,7 +79,7 @@ function InstallForm({ workspaceName, templates, onInstall, onClose }: Omit<Inst
                 <Button
                     disabled={picked.length === 0}
                     onClick={() => {
-                        onInstall(picked)
+                        onInstall(picked, keepOff)
                         onClose()
                     }}
                 >

@@ -306,5 +306,9 @@
         "alreadyOnBoard": "Deja pe panoul dumneavoastră.",
         "installAgain": "Instalați din nou"
     },
+    "activate": {
+        "routines": "Activați rutinele",
+        "webhooks": "Activați webhook-urile"
+    },
     "boardAlt": "Panoul de coworkeri {title}"
 }

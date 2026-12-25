@@ -306,5 +306,9 @@
         "alreadyOnBoard": "Já está no seu quadro.",
         "installAgain": "Instalar de novo"
     },
+    "activate": {
+        "routines": "Ativar rotinas",
+        "webhooks": "Ativar webhooks"
+    },
     "boardAlt": "Quadro de coworkers {title}"
 }

@@ -195,10 +195,10 @@ export function WorkspaceDetailScreen({ initial, initialPeople, usage, templates
                 onRestore={() => run('restore', () => restoreOrganizationWorkspaceAction(workspaceId))}
                 onDelete={() => run('delete', () => deleteOrganizationWorkspaceAction(workspaceId), { leave: leaveDeleted })}
                 templates={templates}
-                onInstallTemplates={templateIds => {
+                onInstallTemplates={(templateIds, keepOff) => {
                     const name = shown.name
                     const installing = toast.loading(t('templates.install.started', { name }))
-                    void templating.change(() => installOrganizationTemplatesAction(workspaceId, templateIds)).then(result => {
+                    void templating.change(() => installOrganizationTemplatesAction(workspaceId, templateIds, keepOff)).then(result => {
                         toast.dismiss(installing)
                         if (result.ok && 'installed' in result) toast.success(t('templates.install.done', { count: Number(result.installed), name }))
                     })

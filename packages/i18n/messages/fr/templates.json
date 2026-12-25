@@ -306,5 +306,9 @@
         "alreadyOnBoard": "Déjà sur votre board.",
         "installAgain": "Installer à nouveau"
     },
+    "activate": {
+        "routines": "Activer les routines",
+        "webhooks": "Activer les webhooks"
+    },
     "boardAlt": "Board des coworkers de {title}"
 }

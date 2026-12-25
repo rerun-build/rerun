@@ -1,5 +1,6 @@
 'use client'
 
+import type { TemplateKeepOff } from '@rerun/contracts'
 import type { RegionPlace } from '@rerun/cloud/engines'
 import { useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
@@ -99,7 +100,7 @@ type WorkspaceDetailViewProps = {
     onDelete: () => void
     // The agency's templates this workspace may receive. Without them, nothing to install.
     templates?: PickableTemplate[]
-    onInstallTemplates?: (templateIds: string[]) => void
+    onInstallTemplates?: (templateIds: string[], keepOff: TemplateKeepOff) => void
 }
 
 export function WorkspaceDetailView(props: WorkspaceDetailViewProps) {

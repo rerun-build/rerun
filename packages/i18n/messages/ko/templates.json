@@ -306,5 +306,9 @@
         "alreadyOnBoard": "이미 보드에 있어요.",
         "installAgain": "다시 설치"
     },
+    "activate": {
+        "routines": "루틴 켜기",
+        "webhooks": "웹훅 켜기"
+    },
     "boardAlt": "{title} 동료 보드"
 }

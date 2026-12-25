@@ -306,5 +306,9 @@
         "alreadyOnBoard": "已在您的看板上。",
         "installAgain": "再次安装"
     },
+    "activate": {
+        "routines": "启用例行任务",
+        "webhooks": "启用 Webhook"
+    },
     "boardAlt": "{title} 的同事看板"
 }

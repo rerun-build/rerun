@@ -306,5 +306,9 @@
         "alreadyOnBoard": "Уже на вашей доске.",
         "installAgain": "Установить снова"
     },
+    "activate": {
+        "routines": "Включить рутины",
+        "webhooks": "Включить вебхуки"
+    },
     "boardAlt": "Доска коллег: {title}"
 }

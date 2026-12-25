@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { z } from 'zod'
-import { coworkerLookSchema, pinnedModelSchema } from '@rerun/contracts'
+import { coworkerLookSchema, pinnedModelSchema, templateKeepOffSchema } from '@rerun/contracts'
 import type { PendingAgentDraft } from './board.store'
 
 // The first-agent draft captured during onboarding, persisted (store + localStorage) so it survives
@@ -40,6 +40,7 @@ const pendingTemplateSchema = z.object({
     // place their tiles, instead of installing directly. An entry parked from a drop on the
     // placeholder already carries its `offsets` and has nothing to place.
     needsPlacement: z.boolean().optional(),
+    keepOff: templateKeepOffSchema.optional(),
 })
 
 export type PendingTemplate = z.infer<typeof pendingTemplateSchema>

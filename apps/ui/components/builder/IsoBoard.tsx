@@ -342,7 +342,7 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
                     // through the placement gate again, this time on a real Space.
                     setPendingShareLink(placement.source.token)
                 } else {
-                    setPendingTemplate({ slug: placement.source.slug, title: placement.source.title, agentCount: placement.labels.length, offsets })
+                    setPendingTemplate({ slug: placement.source.slug, title: placement.source.title, agentCount: placement.labels.length, offsets, keepOff: placement.source.keepOff })
                 }
                 cancelPlacement()
                 // Paying account without a Space (payment done, claim never made): nothing to sell, go

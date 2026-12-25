@@ -306,5 +306,9 @@
         "alreadyOnBoard": "כבר נמצאת בלוח שלך.",
         "installAgain": "להתקין שוב"
     },
+    "activate": {
+        "routines": "הפעלת שגרות",
+        "webhooks": "הפעלת Webhooks"
+    },
     "boardAlt": "לוח העמיתים של {title}"
 }

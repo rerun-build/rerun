@@ -306,5 +306,9 @@
         "alreadyOnBoard": "Zaten panonuzda.",
         "installAgain": "Yeniden kur"
     },
+    "activate": {
+        "routines": "Rutinleri etkinleştir",
+        "webhooks": "Webhook'ları etkinleştir"
+    },
     "boardAlt": "{title} coworker panosu"
 }
