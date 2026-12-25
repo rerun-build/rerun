@@ -120,6 +120,7 @@ version the folder is at against the one this build takes it to.
   (`POST /agents/:id/side-question`), `sessions.archive` (`PATCH` and `DELETE /agents/:id/sessions/:sid`), `members.instructions` (`GET`/`PUT /members/:id/instructions`
   and the Chief of Staff's `save_instructions`, see [Member instructions](#member-instructions)),
   `agents.deep-effort` (an agent's `effort` and a chat turn's take `xhigh`, `max` and `ultra`),
+  `agents.import.keep-off` (`POST /agents/import` takes `keepSchedulesOff` and `keepTriggersOff`, see [`POST /agents/import`](#post-agentsimport)),
   `automations.effort` (a schedule and a trigger keep an `effort` of their own, see
   [`POST /agents/:id/schedules`](#post-agentsidschedules)), `brain.skills.audience` (a skill of the Brain has an
   audience), `brain.skills.editors` (a skill of the Brain has editors, see
@@ -1229,6 +1230,12 @@ The body is the gzipped archive itself (not multipart), streamed to disk. `?name
 copy's `name`, `?displayName=` its display name. `?rerunTexts=1` says the archive is one of Rerun's own
 templates: on a machine running under an organization's brand, its SOUL and its skills then name the
 organization where they named Rerun. Without it, nothing the archive says is rewritten.
+
+`?keepSchedulesOff=1` and `?keepTriggersOff=1` keep that kind off: every schedule, or every webhook, of the copy
+arrives switched off, the ones its author left on included, and none of it switches on when its setup ends,
+nor on `POST /agents/:id/automations/activate`. The choice is kept in `config.setup` and is the importer's
+alone: a `config.json` that carries it is ignored. Somebody switches each one on later. A machine without
+the `agents.import.keep-off` capability ignores both.
 
 ```bash
 curl -X POST "$B/agents/import?name=scout-copy&displayName=Scout" --data-binary @scout.tar.gz

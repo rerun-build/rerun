@@ -54,6 +54,8 @@ The free trial lasts 5 days and runs 4 coworkers at once, with 350 credits. A te
 
 If the template's coworkers are already on your board, the button opens them instead. **Install again** adds a second copy.
 
+Above the button, **Activate routines** and **Activate webhooks** show when the template carries scheduled tasks or webhooks. Both are on by default: that kind switches on once the setup ends. Turn one off to install that kind switched off, the ones its author left on included, and keep it off once the setup ends: useful when another system still does the same job and you want to switch over on a day you choose. Switch each one on later from the coworker's [Routines](/agents/automations).
+
 On a self-hosted install there is no plan to check: every template in the library installs for free.
 
 ## The guided setup
@@ -72,10 +74,10 @@ You answer in the chat. When it needs a credential, it opens a masked form, so n
 If the setup already runs in another conversation, the card says the coworker is being set up, and **Continue setup** takes you there.
 
 <Note>
-  Scheduled tasks and webhooks keep the on or off state the author captured them in. Their timers are moved to their next real slot, so nothing fires the second you install. The ones that arrive switched off turn on when the setup completes. A coworker with nothing to set up turns them on at install.
+  Scheduled tasks and webhooks keep the on or off state the author captured them in. Their timers are moved to their next real slot, so nothing fires the second you install. The ones that arrive switched off turn on when the setup completes. A coworker with nothing to set up turns them on at install. A kind whose **Activate** switch you turned off at install stays off in every case.
 </Note>
 
-**Skip for now** closes the card and lets you talk to the coworker right away. Skipping counts as the end of the setup: the coworker's scheduled tasks and webhooks turn on. A line above the chat then says **This coworker has not been set up yet**, and **Set it up** brings the card back.
+**Skip for now** closes the card and lets you talk to the coworker right away. Skipping counts as the end of the setup: the coworker's scheduled tasks and webhooks turn on, except a kind you turned off at install. A line above the chat then says **This coworker has not been set up yet**, and **Set it up** brings the card back.
 
 ## After the install
 
