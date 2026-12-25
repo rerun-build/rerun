@@ -930,6 +930,9 @@ importers:
       '@hookform/resolvers':
         specifier: ^5.4.0
         version: 5.4.0(react-hook-form@7.81.0)
+      '@paper-design/shaders-react':
+        specifier: ^0.0.81
+        version: 0.0.81(@types/react@19.2.16)(react@19.2.4)
       '@rerun/contracts':
         specifier: workspace:*
         version: link:../contracts

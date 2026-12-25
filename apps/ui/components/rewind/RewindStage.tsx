@@ -4,7 +4,7 @@ import { MeshGradient } from '@paper-design/shaders-react'
 import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useEffect, useRef, useState } from 'react'
 
-import { useDrawsWebGl } from '@/hooks/useDrawsWebGl'
+import { useDrawsWebGl } from '@rerun/ui/shader-band'
 import { cn } from '@/lib/utils'
 
 import { hexOf, rgbOf, type RewindPalette } from './palettes'

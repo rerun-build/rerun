@@ -3,7 +3,7 @@
 import { GrainGradient } from '@paper-design/shaders-react'
 import { usePrefersReducedMotion } from '@rerun/ui/motion'
 
-import { useDrawsWebGl } from '@/hooks/useDrawsWebGl'
+import { useDrawsWebGl } from '@rerun/ui/shader-band'
 
 // Paper draws at twice the screen's density even on a 1x screen, up to 8 million pixels a frame: a
 // soft grain needs neither. The screen's own density, capped at a 1440p panel, is enough.
