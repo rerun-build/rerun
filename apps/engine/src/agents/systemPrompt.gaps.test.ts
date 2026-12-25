@@ -209,6 +209,16 @@ describe('buildSystemPrompt guided setup', () => {
         expect(section).toContain('whatever language the user writes to you in')
     })
 
+    it('tells the coworker to switch on nothing of a kind its installer kept off, and only then', async () => {
+        const setupOf = (prompt: string) => prompt.slice(prompt.indexOf('<setup>'), prompt.indexOf('</setup>'))
+        const kept = agentWith({ setup: { required: true, completedAt: null, keepSchedulesOff: true } }, { install: '1. Connect Gmail.' })
+        expect(setupOf(await buildSystemPrompt(kept))).toContain('Whoever installed you keeps your scheduled tasks off: switch none on')
+        const both = agentWith({ setup: { required: true, completedAt: null, keepSchedulesOff: true, keepTriggersOff: true } }, { install: '1. Connect Gmail.' })
+        expect(setupOf(await buildSystemPrompt(both))).toContain('keeps your scheduled tasks and webhooks off')
+        const plain = agentWith({ setup: { required: true, completedAt: null } }, { install: '1. Connect Gmail.' })
+        expect(setupOf(await buildSystemPrompt(plain))).not.toContain('Whoever installed you')
+    })
+
     it('counts paid_data among what works without any connection, only for a coworker that has it', async () => {
         const setupOf = (prompt: string) => prompt.slice(prompt.indexOf('<setup>'), prompt.indexOf('</setup>'))
         const withPaidData = agentWith({ setup: { required: true, completedAt: null } }, { install: '1. Connect Gmail.' })

@@ -297,6 +297,11 @@ export const ENGINE_CAPABILITY_FOREMAN_TOOL_RULES = 'foreman.tool-rules'
 // message, and a read of the conversation names who reacted with what.
 export const ENGINE_CAPABILITY_MESSAGE_REACTIONS = 'messages.reactions'
 
+// `POST /agents/import` takes `keepSchedulesOff=1` and `keepTriggersOff=1`: the copy arrives with that
+// kind switched off and nothing of it switches on when its setup ends. An older box ignores both and
+// switches everything on.
+export const ENGINE_CAPABILITY_IMPORT_KEEP_OFF = 'agents.import.keep-off'
+
 // What the mobile app shows about the machine of the workspace: the hub picks the one alert that stops
 // the coworkers soonest. A shipped build parses `kind` strictly: a new kind goes only to the builds
 // that know it (see the mobile-api-change skill).

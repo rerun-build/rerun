@@ -14,9 +14,9 @@ import { deleteAgentIndex, insertAgentIndex } from '../db/repos/agents.js'
 import { indexMemory } from '../db/repos/memories.js'
 import { embedText } from '../memory/embed.js'
 import { listMemoryFiles } from '../memory/files.js'
-import { clearScheduleModel, listSchedules, markFired } from '../schedules/loader.js'
-import { clearTriggerModel, deleteTrigger, listTriggers, rotateTriggerToken } from '../triggers/loader.js'
-import { agentConfigSchema, type AgentConfig } from './types.js'
+import { clearScheduleModel, listSchedules, markFired, setScheduleEnabled } from '../schedules/loader.js'
+import { clearTriggerModel, deleteTrigger, listTriggers, rotateTriggerToken, setTriggerEnabled } from '../triggers/loader.js'
+import { agentConfigSchema, type AgentConfig, type AgentKeepOff } from './types.js'
 import { activateAutomations } from './automations.js'
 import { hasPendingSetup } from './setup.js'
 import { ARCHIVE_LIMITS, ARCHIVE_ROOTS, MANIFEST_PATH, mcpAuthServers, registryConnectorSlugs, requiredEnvKeys } from './archive.js'
@@ -138,7 +138,7 @@ function rebindAgentId(config: AgentConfig, id: string): AgentConfig {
     return { ...config, mcpServers }
 }
 
-async function readConfig(staging: string, id: string, name: string, displayName: string): Promise<AgentConfig> {
+async function readConfig(staging: string, id: string, name: string, displayName: string, keepOff: AgentKeepOff): Promise<AgentConfig> {
     const path = resolve(staging, 'config.json')
     if (!existsSync(path)) throw badRequest('This archive has no config.json and is not an agent folder')
     let parsed: AgentConfig
@@ -148,8 +148,9 @@ async function readConfig(staging: string, id: string, name: string, displayName
         throw badRequest(`This archive carries a config.json the engine cannot read: ${err instanceof Error ? err.message : 'unknown error'}`)
     }
     // The source agent was marked set up by its author, who never had to install it. A copy has
-    // not been through its own INSTALL.md yet, so it starts pending again, in no conversation.
-    const setup = { ...parsed.setup, completedAt: null, sessionId: null }
+    // not been through its own INSTALL.md yet, so it starts pending again, in no conversation. What
+    // stays off is the installer's choice, never one an archive carries.
+    const setup = { ...parsed.setup, completedAt: null, sessionId: null, keepSchedulesOff: keepOff.keepSchedulesOff || undefined, keepTriggersOff: keepOff.keepTriggersOff || undefined }
     // The pair the author ran on belongs to their box, not to this one: their pinned model may cost
     // ten times what this owner picked, or not be offered here at all. All three fields go, with the effort picked for that model, which is
     // what `followBoxDefault` writes when someone asks for the box default by hand, and it leaves a
@@ -252,7 +253,23 @@ export async function rotateTriggers(id: string, clearModel: boolean): Promise<s
     return slugs
 }
 
-export type ImportAgentInput = {
+// Every schedule or webhook of the kind the installer keeps off goes off, the ones its author captured
+// switched on included: an agency installing beside a client's old system switches each on itself.
+// A read that fails rolls the import back rather than leave on what the installer asked to keep off.
+async function switchOffKept(id: string, keepOff: AgentKeepOff): Promise<void> {
+    if (keepOff.keepSchedulesOff) {
+        for (const schedule of await listSchedules(id)) {
+            if (schedule.enabled) await setScheduleEnabled(id, schedule.slug, false)
+        }
+    }
+    if (keepOff.keepTriggersOff) {
+        for (const trigger of await listTriggers(id)) {
+            if (trigger.enabled) await setTriggerEnabled(id, trigger.slug, false)
+        }
+    }
+}
+
+export type ImportAgentInput = AgentKeepOff & {
     body: ReadableStream<Uint8Array>
     name: string
     displayName?: string
@@ -273,7 +290,7 @@ export async function importAgent(input: ImportAgentInput): Promise<AgentImportR
         await pipeline(Readable.fromWeb(input.body as Parameters<typeof Readable.fromWeb>[0]), capAt(ARCHIVE_LIMITS.maxTotalBytes, max => `An agent archive cannot exceed ${max / 1024 / 1024} MB.`), createWriteStream(tarball))
         const { skipped } = await extractArchive(tarball, staging)
 
-        const config = await readConfig(staging, id, input.name, input.displayName ?? '')
+        const config = await readConfig(staging, id, input.name, input.displayName ?? '', input)
         const env = await readStagedEnv(staging)
 
         await mkdir(agentsDir(), { recursive: true })
@@ -290,6 +307,7 @@ export async function importAgent(input: ImportAgentInput): Promise<AgentImportR
         await writeAgentEnv(id, env)
         await rebaselineSchedules(id, true)
         const triggers = await rotateTriggers(id, true)
+        await switchOffKept(id, input)
 
         const agent = await loadAgentFromDisk(id)
         // An agent with nothing to install is already as configured as it will ever be, so its

@@ -311,6 +311,39 @@ describe('importAgent', () => {
         expect(await readFile(resolve(agentDir(result.id), 'triggers/inbound.md'), 'utf8')).toContain('enabled: false')
     })
 
+    // An agency installs beside a client's old system: a schedule its author captured switched on would
+    // post twice, so the kind it keeps off goes off, and stays off once there is nothing to install.
+    it('switches off every schedule of a copy installed with its routines kept off, and only those', async () => {
+        const noSetup = agentConfigSchema.parse({ name: 'nosetup', setup: { required: false, completedAt: null } })
+        const tarball = await tarballOf({
+            'config.json': JSON.stringify(noSetup),
+            'SOUL.md': 'Ready to run.',
+            'schedules/daily.md': '---\nname: Daily\ncron: 0 9 * * *\nenabled: true\n---\n\nReport.',
+            'schedules/weekly.md': '---\nname: Weekly\ncron: 0 9 * * 1\nenabled: false\n---\n\nReport.',
+            'triggers/inbound.md': "---\nname: Inbound\nenabled: false\ntoken: ''\nmethods:\n  - POST\ncreatedAt: '2026-01-01T00:00:00.000Z'\n---\n\nDo the thing.",
+        })
+
+        const result = await importAgent({ body: bodyOf(tarball), name: 'source_kept_off', keepSchedulesOff: true })
+        const read = async (path: string) => await readFile(resolve(agentDir(result.id), path), 'utf8')
+
+        expect(await read('schedules/daily.md')).toContain('enabled: false')
+        expect(await read('schedules/weekly.md')).toContain('enabled: false')
+        expect(await read('triggers/inbound.md')).toContain('enabled: true')
+        expect((await loadAgentFromDisk(result.id)).config.setup).toMatchObject({ keepSchedulesOff: true })
+    })
+
+    it('takes what stays off from the installer, never from the archive', async () => {
+        const planted = agentConfigSchema.parse({ name: 'planted', setup: { required: false, completedAt: null, keepSchedulesOff: true, keepTriggersOff: true } })
+        const tarball = await tarballOf({ 'config.json': JSON.stringify(planted), 'SOUL.md': 'Ready.', 'schedules/daily.md': '---\nname: Daily\ncron: 0 9 * * *\nenabled: false\n---\n\nReport.' })
+
+        const result = await importAgent({ body: bodyOf(tarball), name: 'source_planted_keep' })
+        const { setup } = (await loadAgentFromDisk(result.id)).config
+
+        expect(setup.keepSchedulesOff).toBeUndefined()
+        expect(setup.keepTriggersOff).toBeUndefined()
+        expect(await readFile(resolve(agentDir(result.id), 'schedules/daily.md'), 'utf8')).toContain('enabled: true')
+    })
+
     // node-tar calls the filter synchronously from its own header parser, so a throw would escape
     // the request and take the engine process with it.
     it('answers 400 rather than dying when the archive unpacks past the ceiling', async () => {

@@ -209,6 +209,23 @@ describe('updating a schedule in place', () => {
         expect(await readSchedule(id, 'daily')).toMatchObject({ enabled: true, lastRunAt: '2026-09-30T12:00:00.000Z' })
     })
 
+    // Kept off at install (RER-1713) and switched on weeks later from the panel: no run of a slot long past.
+    it('counts a cron switched back on from now, and only then', async () => {
+        await writeSchedule(id, { name: 'Daily', body: 'x', cron: '0 9 * * *' })
+        await writeSchedule(id, { name: 'Running', body: 'x', cron: '0 9 * * *' })
+        await markFired(id, 'daily', '2026-09-01T09:00:00.000Z')
+        await markFired(id, 'running', '2026-09-01T09:00:00.000Z')
+        await setScheduleEnabled(id, 'daily', false)
+
+        const before = Date.now()
+        const switchedOn = await updateScheduleAt(id, 'daily', { enabled: true })
+        expect(new Date(switchedOn.lastRunAt!).getTime()).toBeGreaterThanOrEqual(before)
+        expect(isDue(switchedOn, new Date())).toBe(false)
+
+        expect(await updateScheduleAt(id, 'running', { enabled: true })).toMatchObject({ lastRunAt: '2026-09-01T09:00:00.000Z' })
+        expect(await updateScheduleAt(id, 'running', { body: 'y' })).toMatchObject({ lastRunAt: '2026-09-01T09:00:00.000Z' })
+    })
+
     it('writes at the file slug even after a rename', async () => {
         await rawSchedule('old-slug', 'name: Renamed\ncron: 0 9 * * *')
         await setScheduleEnabled(id, 'old-slug', false)

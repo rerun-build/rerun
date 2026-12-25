@@ -166,6 +166,11 @@ export const agentSetupSchema = z.object({
     // The engine session the guided setup was started in. Pending setup with a live session here is
     // an install under way: a second one would ask the user everything twice, beside the first.
     sessionId: z.string().nullable().default(null),
+    // Chosen by whoever installed the copy (an agency installing beside a client's old system): that
+    // kind arrived switched off and stays off when the setup ends, until somebody switches it on.
+    // Absent on every copy installed without the choice, which is the same as false.
+    keepSchedulesOff: z.boolean().optional(),
+    keepTriggersOff: z.boolean().optional(),
 })
 export type AgentSetup = z.infer<typeof agentSetupSchema>
 

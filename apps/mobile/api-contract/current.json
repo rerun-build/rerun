@@ -2721,6 +2721,12 @@
                                                                     "nullable": true,
                                                                     "type": "string"
                                                                 },
+                                                                "keepSchedulesOff": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "keepTriggersOff": {
+                                                                    "type": "boolean"
+                                                                },
                                                                 "required": {
                                                                     "default": null,
                                                                     "nullable": true,

@@ -10,6 +10,7 @@ process.env.RERUN_API_KEY = ''
 const state = vi.hoisted(() => ({
     order: [] as string[],
     activated: { schedules: [] as string[], triggers: [] as string[] },
+    setup: {} as { keepSchedulesOff?: boolean; keepTriggersOff?: boolean },
 }))
 
 vi.mock('../../agents/setup.js', () => ({
@@ -21,7 +22,7 @@ vi.mock('../../agents/setup.js', () => ({
 vi.mock('../../agents/registry.js', () => ({
     getAgent: async (id: string) => {
         state.order.push(`load:${id}`)
-        return { id }
+        return { id, config: { setup: state.setup } }
     },
 }))
 vi.mock('../../agents/automations.js', () => ({
@@ -34,7 +35,7 @@ vi.mock('../../agents/automations.js', () => ({
 const { beforeEach, describe, expect, it } = await import('vitest')
 const { installTools } = await import('./install.js')
 
-const tools = installTools({ agent: { id: 'installing' } } as any)
+const tools = installTools({ agent: { id: 'installing', config: { setup: {} } } } as never)
 
 async function complete(summary?: string) {
     return (await runTool(tools.install_complete, { summary }, { toolCallId: 'c', messages: [] })) as { status: string; summary: string; activated: unknown; instruction: string }
@@ -43,6 +44,7 @@ async function complete(summary?: string) {
 beforeEach(() => {
     state.order.length = 0
     state.activated = { schedules: [], triggers: [] }
+    state.setup = {}
 })
 
 describe('install_complete', () => {
@@ -71,5 +73,29 @@ describe('install_complete', () => {
         state.activated = { schedules, triggers }
         const { instruction } = await complete()
         expect(instruction).toBe(`Setup is recorded as complete and ${phrase}. Tell the user in one short message what they can now ask you for, and say when the automations will next run.`)
+    })
+
+    it('tells the coworker not to promise what its installer kept off', async () => {
+        state.setup = { keepSchedulesOff: true }
+        state.activated = { schedules: [], triggers: ['stripe'] }
+        const { instruction } = await complete()
+        expect(instruction).toBe(
+            'Setup is recorded as complete and 1 webhook switched on. Tell the user in one short message what they can now ask you for, and say when the automations will next run. Your scheduled tasks stay off, as whoever installed you asked: do not say they run or when they will, only that they can be switched on from your panel when they are ready.',
+        )
+    })
+
+    it('says nothing switched on when both kinds stay off', async () => {
+        state.setup = { keepSchedulesOff: true, keepTriggersOff: true }
+        const { instruction } = await complete()
+        expect(instruction).toBe(
+            'Setup is recorded as complete. Tell the user in one short message what they can now ask you for. Your scheduled tasks and webhooks stay off, as whoever installed you asked: do not say they run or when they will, only that they can be switched on from your panel when they are ready.',
+        )
+    })
+
+    it('promises to switch on only the kind that is not kept off', () => {
+        const kept = (setup: object) => installTools({ agent: { id: 'x', config: { setup } } } as never).install_complete.description
+        expect(kept({})).toContain('switches on every scheduled task and webhook you carry.')
+        expect(kept({ keepSchedulesOff: true })).toContain('switches on every webhook you carry.')
+        expect(kept({ keepSchedulesOff: true, keepTriggersOff: true })).not.toContain('switches on')
     })
 })

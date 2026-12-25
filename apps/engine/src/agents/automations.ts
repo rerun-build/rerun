@@ -10,7 +10,8 @@ import type { LoadedAgent } from './types.js'
 // switched them off while building it, and nothing else would ever turn them back on.
 //
 // Only what is off is touched, so a schedule the user switched off themselves after the install
-// is never resurrected by a second call.
+// is never resurrected by a second call. Nor is a kind its installer chose to keep off: it waits for
+// somebody to switch it on.
 export async function activateAutomations(agent: LoadedAgent): Promise<ActivatedAutomations> {
     const activated: ActivatedAutomations = { schedules: [], triggers: [] }
     // A plan with no free slot, or a revoked template subscription, disables the agent and pauses
@@ -20,7 +21,9 @@ export async function activateAutomations(agent: LoadedAgent): Promise<Activated
 
     const now = nowIso()
 
-    for (const schedule of await listSchedules(agent.id).catch(() => [])) {
+    const { keepSchedulesOff, keepTriggersOff } = agent.config.setup
+
+    for (const schedule of keepSchedulesOff ? [] : await listSchedules(agent.id).catch(() => [])) {
         if (schedule.enabled) continue
         // A one-off whose moment has already passed would fire on the next tick, which is not what
         // finishing an installation asked for. It stays off.
@@ -36,7 +39,7 @@ export async function activateAutomations(agent: LoadedAgent): Promise<Activated
         }
     }
 
-    for (const trigger of await listTriggers(agent.id).catch(() => [])) {
+    for (const trigger of keepTriggersOff ? [] : await listTriggers(agent.id).catch(() => [])) {
         if (trigger.enabled) continue
         try {
             await setTriggerEnabled(agent.id, trigger.slug, true)

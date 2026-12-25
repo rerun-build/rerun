@@ -275,7 +275,10 @@ export async function updateScheduleAt(agentId: string, slug: string, patch: Sch
     return withScheduleLock(agentId, slug, async () => {
         const current = await readScheduleForUpdate(agentId, slug)
         const defined = Object.fromEntries(Object.entries(patch).filter(([, value]) => value !== undefined)) as SchedulePatch
-        const next = anchored(normalized(retimed({ ...current, ...defined, smartRoute: keptAutomationRoute(patch, current) }, patch)), current, patch.weeksFrom)
+        const merged = anchored(normalized(retimed({ ...current, ...defined, smartRoute: keptAutomationRoute(patch, current) }, patch)), current, patch.weeksFrom)
+        // A cron switched back on counts from now: from the run before it was switched off, its next
+        // slot is long past and it would fire within a tick, a missed day of the old system included.
+        const next = patch.enabled === true && !current.enabled && merged.cron && !merged.runAt ? { ...merged, lastRunAt: nowIso() } : merged
         await writeFileAtomic(scheduleFile(agentId, slug), serialize(next))
         return next
     })

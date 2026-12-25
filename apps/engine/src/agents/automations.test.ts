@@ -15,8 +15,8 @@ const { readTrigger } = await import('../triggers/loader.js')
 
 const AGENT_ID = 'automationsagent'
 
-function agentOf(enabled: boolean): LoadedAgent {
-    return { id: AGENT_ID, config: agentConfigSchema.parse({ name: 'automations', enabled }), soul: '', install: '', env: {}, resolved: { provider: 'rerun', model: 'rerun-max', connection: null } }
+function agentOf(enabled: boolean, setup: { keepSchedulesOff?: boolean; keepTriggersOff?: boolean } = {}): LoadedAgent {
+    return { id: AGENT_ID, config: agentConfigSchema.parse({ name: 'automations', enabled, setup }), soul: '', install: '', env: {}, resolved: { provider: 'rerun', model: 'rerun-max', connection: null } }
 }
 
 async function writeSchedule(slug: string, frontmatter: string): Promise<void> {
@@ -66,6 +66,21 @@ describe('activateAutomations', () => {
         expect(activated.schedules).toEqual(['later'])
         expect((await readSchedule(AGENT_ID, 'later')).enabled).toBe(true)
         expect((await readSchedule(AGENT_ID, 'missed')).enabled).toBe(false)
+    })
+
+    it.each([
+        [{ keepSchedulesOff: true }, [], ['inbound'], false, true],
+        [{ keepTriggersOff: true }, ['daily'], [], true, false],
+        [{ keepSchedulesOff: true, keepTriggersOff: true }, [], [], false, false],
+    ])('leaves off the kind its installer kept off (%j)', async (setup, schedules, triggers, scheduleOn, triggerOn) => {
+        await writeSchedule('daily', "name: Daily\ncron: 0 9 * * *\nenabled: false\nlastRunAt: '2026-01-01T09:00:00.000Z'")
+        await writeTrigger('inbound', 'name: Inbound\nenabled: false\ntoken: tok\nmethods:\n  - POST')
+
+        const activated = await activateAutomations(agentOf(true, setup))
+
+        expect(activated).toEqual({ schedules, triggers })
+        expect((await readSchedule(AGENT_ID, 'daily')).enabled).toBe(scheduleOn)
+        expect((await readTrigger(AGENT_ID, 'inbound')).enabled).toBe(triggerOn)
     })
 
     it('switches on the webhooks the agent created during its install', async () => {

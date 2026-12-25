@@ -65,7 +65,14 @@ agentRoutes.post('/import', async c => {
     if (!name) throw badRequest('An import needs a `name` for the copy')
     const body = c.req.raw.body
     if (!body) throw badRequest('Expected a gzipped agent archive as the request body')
-    const imported = await importAgent({ body, name, displayName: c.req.query('displayName'), rerunTexts: c.req.query('rerunTexts') === '1' })
+    const imported = await importAgent({
+        body,
+        name,
+        displayName: c.req.query('displayName'),
+        rerunTexts: c.req.query('rerunTexts') === '1',
+        keepSchedulesOff: c.req.query('keepSchedulesOff') === '1',
+        keepTriggersOff: c.req.query('keepTriggersOff') === '1',
+    })
     await applyVaultChange([imported.id])
     return c.json(imported, 201)
 })
