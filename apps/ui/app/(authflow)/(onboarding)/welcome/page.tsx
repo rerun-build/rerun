@@ -17,6 +17,7 @@ import { SessionProvider } from '@/supabase/session/SessionProvider'
 import { WorkspaceSwitchLoader } from '@/components/layout/WorkspaceSwitchLoader'
 import { selectMany } from '@/supabase/supabase-helpers'
 import { BILLING_ENABLED, isSubscriptionEntitled } from '@rerun/cloud/billing'
+import { readUserCount } from '@rerun/cloud/testimonials.server'
 import { WelcomeFlow } from './WelcomeFlow'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -55,11 +56,12 @@ export default async function WelcomePage({ searchParams }: { searchParams: Prom
     const state = await readWelcomeState(ctx)
     if (!state.needed) redirect(next)
 
-    const [{ data: pending }, waitlisted, canSwitchWorkspace, starterRoles] = await Promise.all([
+    const [{ data: pending }, waitlisted, canSwitchWorkspace, starterRoles, userCount] = await Promise.all([
         selectMany(ctx.supabase, 'workspace_invitations', ['email'] as const, { workspace_id: ctx.workspace.id, status: 'pending' }),
         resolveEngineWaitlist(ctx.workspace.id),
         hasAnotherWorkspace(ctx),
         readStarterRoles(ctx.supabase),
+        readUserCount(),
     ])
     const { answers } = state
     const industry = answers.industry && isTemplateCategory(answers.industry) ? answers.industry : null
@@ -83,6 +85,7 @@ export default async function WelcomePage({ searchParams }: { searchParams: Prom
                 next={next}
                 waitlisted={waitlisted}
                 canSwitchWorkspace={canSwitchWorkspace}
+                userCount={userCount}
             />
             <WorkspaceSwitchLoader />
         </SessionProvider>

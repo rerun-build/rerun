@@ -370,14 +370,20 @@
         }
     },
     "testimonials": {
-        "label": "고객",
-        "title": "<keep>그들의 <chip>동료</chip></keep>는 이미 일하고 있어요.",
-        "sub": "실제 워크스페이스의 생생한 후기예요.",
-        "role": "{role} ·<org>{company}</org>",
-        "carousel": "고객 후기",
-        "slide": "{index}/{total}",
-        "dots": "후기 선택",
-        "dot": "{company}, 후기 {index}/{total}"
+        "title": "<line>다들 <keep><chip>동료</chip>를 아껴요.</keep></line> <tail>내 동료도 만나요.</tail>",
+        "line": "{count, number}명+ 사용 중.",
+        "rated": "5점 만점에 {rating}점",
+        "reviews": "{count, plural, other {리뷰 #개}}",
+        "readOn": "{site}에서 리뷰 읽기",
+        "role": "{company} {role}",
+        "more": "리뷰 더 보기",
+        "founders": {
+            "title": "Rerun을 만드는 두 사람과 이야기하세요.",
+            "line": "Clément와 Théo, 저희 두 사람이 직접 Rerun을 만들어요. 메일을 보내거나 Discord에서 물어보세요.",
+            "email": "창업자에게 메일 보내기",
+            "discord": "Discord 참여하기",
+            "role": "공동 창업자"
+        }
     },
     "faq": {
         "label": "질문",

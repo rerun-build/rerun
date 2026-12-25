@@ -370,14 +370,20 @@
         }
     },
     "testimonials": {
-        "label": "Müşteriler",
-        "title": "<keep>Onların <chip>Coworker'ları</chip></keep> çoktan işbaşında.",
-        "sub": "Gerçek çalışma alanları, kendi sözleriyle.",
-        "role": "{role},<org>{company}</org>",
-        "carousel": "Müşteri yorumları",
-        "slide": "{index} / {total}",
-        "dots": "Bir yorum seçin",
-        "dot": "{company}, yorum {index} / {total}"
+        "title": "<line>Onlar <keep><chip>coworker'larını</chip> seviyor.</keep></line> <tail>Sizinkilerle tanışın.</tail>",
+        "line": "{count, number}+ kullanıcıya katılın.",
+        "rated": "5 üzerinden {rating} puan",
+        "reviews": "{count, plural, one {# yorum} other {# yorum}}",
+        "readOn": "Yorumu {site} üzerinde okuyun",
+        "role": "{role}, {company}",
+        "more": "Daha fazla yorum",
+        "founders": {
+            "title": "Rerun'ı geliştiren iki kişiyle konuşun.",
+            "line": "Biz iki kişiyiz, Clément ve Théo, Rerun'ı kendimiz geliştiriyoruz. Bize yazın ya da Discord'da sorun.",
+            "email": "Kuruculara yazın",
+            "discord": "Discord'a katılın",
+            "role": "Kurucu ortak"
+        }
     },
     "faq": {
         "label": "Sorular",

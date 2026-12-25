@@ -370,14 +370,20 @@
         }
     },
     "testimonials": {
-        "label": "לקוחות",
-        "title": "<keep>ה<chip>עמיתים</chip> שלהם</keep> כבר בעבודה.",
-        "sub": "סביבות עבודה אמיתיות, במילים שלהם.",
-        "role": "{role} ב-<org>{company}</org>",
-        "carousel": "המלצות לקוחות",
-        "slide": "{index} מתוך {total}",
-        "dots": "לבחור המלצה",
-        "dot": "{company}, המלצה {index} מתוך {total}"
+        "title": "<line>אוהבים את ה<keep><chip>עמיתים</chip> שלהם.</keep></line> <tail>הכר את שלך</tail>",
+        "line": "הצטרף ל־{count, number}+ משתמשים.",
+        "rated": "דירוג {rating} מתוך 5",
+        "reviews": "{count, plural, one {ביקורת אחת} two {# ביקורות} other {# ביקורות}}",
+        "readOn": "לקרוא את הביקורת ב־{site}",
+        "role": "{role} ב־{company}",
+        "more": "לביקורות נוספות",
+        "founders": {
+            "title": "דבר עם שני האנשים שבונים את Rerun.",
+            "line": "אנחנו שניים, קלמן ותאו, ובונים את Rerun בעצמנו. כתוב לנו, או בוא לשאול ב־Discord.",
+            "email": "לכתוב למייסדים",
+            "discord": "להצטרף ל־Discord",
+            "role": "מייסד שותף"
+        }
     },
     "faq": {
         "label": "שאלות",

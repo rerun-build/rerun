@@ -370,14 +370,20 @@
         }
     },
     "testimonials": {
-        "label": "客户",
-        "title": "<keep>他们的<chip>同事</chip></keep>已在工作。",
-        "sub": "真实的工作区，原汁原味。",
-        "role": "{role} ·<org>{company}</org>",
-        "carousel": "客户评价",
-        "slide": "{index}/{total}",
-        "dots": "选择一条评价",
-        "dot": "{company}，评价 {index}/{total}"
+        "title": "<line>他们爱<keep><chip>同事</chip>。</keep></line> <tail>见见您的。</tail>",
+        "line": "{count, number}+ 位用户。",
+        "rated": "评分 {rating}，满分 5",
+        "reviews": "{count, plural, other {# 条评价}}",
+        "readOn": "在 {site} 上阅读评价",
+        "role": "{company} {role}",
+        "more": "查看更多评价",
+        "founders": {
+            "title": "与打造 Rerun 的两个人聊聊。",
+            "line": "我们只有两个人，Clément 和 Théo，Rerun 由我们亲手打造。欢迎给我们写信，或来 Discord 提问。",
+            "email": "写信给创始人",
+            "discord": "加入 Discord",
+            "role": "联合创始人"
+        }
     },
     "faq": {
         "label": "问题",

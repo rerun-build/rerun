@@ -370,14 +370,20 @@
         }
     },
     "testimonials": {
-        "label": "Khách hàng",
-        "title": "<keep><chip>Coworker</chip> của họ</keep> đã vào việc.",
-        "sub": "Workspace thật, lời của chính họ.",
-        "role": "{role} tại<org>{company}</org>",
-        "carousel": "Đánh giá của khách hàng",
-        "slide": "{index}/{total}",
-        "dots": "Chọn một đánh giá",
-        "dot": "{company}, đánh giá {index}/{total}"
+        "title": "<line>Họ yêu các <keep><chip>coworker</chip> của mình.</keep></line> <tail>Gặp coworker của bạn.</tail>",
+        "line": "Cùng {count, number}+ người dùng.",
+        "rated": "Được đánh giá {rating}/5",
+        "reviews": "{count, plural, other {# đánh giá}}",
+        "readOn": "Đọc đánh giá trên {site}",
+        "role": "{role} tại {company}",
+        "more": "Xem thêm đánh giá",
+        "founders": {
+            "title": "Trò chuyện với hai người làm ra Rerun.",
+            "line": "Chúng tôi có hai người, Clément và Théo, và tự tay xây dựng Rerun. Hãy viết cho chúng tôi hoặc hỏi trên Discord.",
+            "email": "Gửi email cho nhà sáng lập",
+            "discord": "Tham gia Discord",
+            "role": "Đồng sáng lập"
+        }
     },
     "faq": {
         "label": "Câu hỏi",

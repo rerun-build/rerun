@@ -370,14 +370,20 @@
         }
     },
     "testimonials": {
-        "label": "العملاء",
-        "title": "<keep><chip>زملاؤهم</chip></keep> يعملون بالفعل.",
-        "sub": "مساحات عمل حقيقية، بكلمات أصحابها.",
-        "role": "{role} في<org>{company}</org>",
-        "carousel": "آراء العملاء",
-        "slide": "{index} من {total}",
-        "dots": "اختر رأيًا",
-        "dot": "{company}، الرأي {index} من {total}"
+        "title": "<line>يحبون <keep><chip>زملاءهم</chip>.</keep></line> <tail>تعرّف على زملائك.</tail>",
+        "line": "انضم إلى {count, number}+ مستخدم.",
+        "rated": "التقييم {rating} من 5",
+        "reviews": "{count, plural, zero {لا مراجعات} one {مراجعة واحدة} two {مراجعتان} few {# مراجعات} many {# مراجعة} other {# مراجعة}}",
+        "readOn": "اقرأ المراجعة على {site}",
+        "role": "{role} في {company}",
+        "more": "عرض المزيد من المراجعات",
+        "founders": {
+            "title": "تحدث مع الشخصين اللذين يبنيان Rerun.",
+            "line": "نحن اثنان، كليمان وتيو، ونبني Rerun بأنفسنا. راسلنا أو تعال واسأل في Discord.",
+            "email": "راسل المؤسسين",
+            "discord": "انضم إلى Discord",
+            "role": "شريك مؤسس"
+        }
     },
     "faq": {
         "label": "الأسئلة",

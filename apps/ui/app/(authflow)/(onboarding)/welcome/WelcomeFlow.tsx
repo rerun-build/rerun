@@ -52,7 +52,7 @@ const ENGINE_POLL_MS = 2_000
 // resolved for the end of the questions: the trial, or the machine where the workspace is already
 // entitled or nothing is sold. With no machine left in the pool, the waitlist wall opens over the
 // trial.
-export function WelcomeFlow({ initialStep, afterQuestions, initial, starterRoles, firstName, next, waitlisted, canSwitchWorkspace }: { initialStep: OnboardingStep; afterQuestions: OnboardingStep; initial: WelcomeAnswers; starterRoles: Record<string, StarterRole>; firstName: string | null; next: string; waitlisted: boolean; canSwitchWorkspace: boolean }) {
+export function WelcomeFlow({ initialStep, afterQuestions, initial, starterRoles, firstName, next, waitlisted, canSwitchWorkspace, userCount }: { initialStep: OnboardingStep; afterQuestions: OnboardingStep; initial: WelcomeAnswers; starterRoles: Record<string, StarterRole>; firstName: string | null; next: string; waitlisted: boolean; canSwitchWorkspace: boolean; userCount: number }) {
     const errorText = useErrorText()
     const router = useRouter()
     const { session, workspace } = useSession()
@@ -201,7 +201,7 @@ export function WelcomeFlow({ initialStep, afterQuestions, initial, starterRoles
     ) : step === 'view' ? (
         <ViewStep view={view} onView={setView} onSubmit={() => void submitView()} onBack={back} saving={saving} error={error} />
     ) : step === 'trial' ? (
-        <OnboardingTrialStep onBack={() => go('view')} waitlisted={waitlisted} />
+        <OnboardingTrialStep onBack={() => go('view')} waitlisted={waitlisted} userCount={userCount} />
     ) : (
         <EngineStep firstName={firstName} progress={engine} error={error} onRetry={() => void startEngine()} onEnter={() => void enter()} entering={entering} />
     )
@@ -217,7 +217,7 @@ export function WelcomeFlow({ initialStep, afterQuestions, initial, starterRoles
         ) : step === 'view' ? (
             <LazyViewPanel view={view} onView={setView} person={firstName ?? email ?? ''} />
         ) : step === 'trial' ? (
-            <LazyProofPanel />
+            <LazyProofPanel userCount={userCount} />
         ) : (
             <LazyShowcase />
         )

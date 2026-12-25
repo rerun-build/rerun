@@ -32,7 +32,7 @@ type View = 'offer' | 'card'
 // session, terms and outcome included; the flow moves on once the workspace turns entitled. A card
 // that already had a trial turns the step to the paid plan, as the dialog does. On a phone the
 // buttons ride the bottom of the screen and the proof the panel holds comes under the card.
-export function OnboardingTrialStep({ onBack, waitlisted }: { onBack: () => void; waitlisted: boolean }) {
+export function OnboardingTrialStep({ onBack, waitlisted, userCount }: { onBack: () => void; waitlisted: boolean; userCount: number }) {
     const t = useTranslations('billing')
     const locale = useLocale()
     const { workspace, refreshWorkspace } = useSession()
@@ -89,7 +89,7 @@ export function OnboardingTrialStep({ onBack, waitlisted }: { onBack: () => void
     }
 
     return (
-        <OnboardingStepLayout size="question" heading={<OnboardingHeading title={copy.title} subtitle={copy.subtitle} />} below={<ProofUnderCard />}>
+        <OnboardingStepLayout size="question" heading={<OnboardingHeading title={copy.title} subtitle={copy.subtitle} />} below={<ProofUnderCard userCount={userCount} />}>
             {view === 'offer' ? (
                 <div className="flex flex-col gap-5">
                     <TrialTimeline steps={copy.timeline} />
@@ -199,12 +199,12 @@ function BackButton({ onClick, disabled }: { onClick: () => void; disabled?: boo
 }
 
 // The panel's proof where there is no panel: the faces and the count, then the same quotes, smaller.
-function ProofUnderCard() {
+function ProofUnderCard({ userCount }: { userCount: number }) {
     if (TESTIMONIALS.length === 0) return null
     return (
         <RerunOnly>
             <div className="flex w-full max-w-[34rem] flex-col items-center gap-6 lg:hidden">
-                <TrustStrip />
+                <TrustStrip userCount={userCount} />
                 <div className="w-full px-1">
                     <ProofQuote />
                 </div>

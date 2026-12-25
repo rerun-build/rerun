@@ -370,14 +370,20 @@
         }
     },
     "testimonials": {
-        "label": "Klanten",
-        "title": "<keep>Hun <chip>Coworkers</chip></keep> zijn al aan het werk.",
-        "sub": "Echte workspaces, in hun eigen woorden.",
-        "role": "{role} bij<org>{company}</org>",
-        "carousel": "Klantervaringen",
-        "slide": "{index} van {total}",
-        "dots": "Kies een klantervaring",
-        "dot": "{company}, klantervaring {index} van {total}"
+        "title": "<line>Ze zijn dol op hun <keep><chip>coworkers</chip>.</keep></line> <tail>Ontmoet de jouwe.</tail>",
+        "line": "Doe mee met {count, number}+ gebruikers.",
+        "rated": "Beoordeeld met {rating} van 5",
+        "reviews": "{count, plural, one {# review} other {# reviews}}",
+        "readOn": "Lees de review op {site}",
+        "role": "{role} bij {company}",
+        "more": "Meer reviews",
+        "founders": {
+            "title": "Praat met de twee mensen achter Rerun.",
+            "line": "We zijn met z’n tweeën, Clément en Théo, en bouwen Rerun zelf. Schrijf ons, of stel je vraag in de Discord.",
+            "email": "Mail de oprichters",
+            "discord": "Word lid van de Discord",
+            "role": "Medeoprichter"
+        }
     },
     "faq": {
         "label": "Vragen",

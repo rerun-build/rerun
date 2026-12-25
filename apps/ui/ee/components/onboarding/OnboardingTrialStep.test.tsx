@@ -36,7 +36,7 @@ let host: HTMLElement
 const onBack = vi.fn()
 
 async function draw(waitlisted = false) {
-    await act(async () => root.render(createElement(OnboardingTrialStep, { onBack, waitlisted })))
+    await act(async () => root.render(createElement(OnboardingTrialStep, { onBack, waitlisted, userCount: 7500 })))
     return document.body.textContent ?? ''
 }
 

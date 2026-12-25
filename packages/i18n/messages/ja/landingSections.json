@@ -370,14 +370,20 @@
         }
     },
     "testimonials": {
-        "label": "お客様の声",
-        "title": "<keep>彼らの<chip>コワーカー</chip>は</keep>すでに働いています。",
-        "sub": "実際のワークスペースの声をご紹介します。",
-        "role": "{role} ·<org>{company}</org>",
-        "carousel": "お客様の声",
-        "slide": "{index}/{total}",
-        "dots": "お客様の声を選択",
-        "dot": "{company}、お客様の声 {index}/{total}"
+        "title": "<line>みんな<keep><chip>コワーカー</chip>が大好き。</keep></line> <tail>あなたのも見つけましょう。</tail>",
+        "line": "{count, number}人以上が利用中。",
+        "rated": "5点中{rating}点",
+        "reviews": "{count, plural, other {#件のレビュー}}",
+        "readOn": "{site}でレビューを読む",
+        "role": "{company} {role}",
+        "more": "レビューをもっと見る",
+        "founders": {
+            "title": "Rerunを作る2人と話しましょう。",
+            "line": "私たちはClémentとThéoの2人で、Rerunを自分たちで作っています。メールでもDiscordでも、お気軽にどうぞ。",
+            "email": "創業者にメールする",
+            "discord": "Discordに参加",
+            "role": "共同創業者"
+        }
     },
     "faq": {
         "label": "よくある質問",

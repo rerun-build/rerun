@@ -370,14 +370,20 @@
         }
     },
     "testimonials": {
-        "label": "Клієнти",
-        "title": "<keep>Їхні <chip>колеги</chip></keep> вже працюють.",
-        "sub": "Справжні робочі простори, їхніми словами.",
-        "role": "{role},<org>{company}</org>",
-        "carousel": "Відгуки клієнтів",
-        "slide": "{index} з {total}",
-        "dots": "Виберіть відгук",
-        "dot": "{company}, відгук {index} з {total}"
+        "title": "<line>Вони люблять своїх <keep><chip>колег</chip>.</keep></line> <tail>Познайомтеся зі своїми.</tail>",
+        "line": "Уже {count, number}+ користувачів.",
+        "rated": "Оцінка {rating} з 5",
+        "reviews": "{count, plural, one {# відгук} few {# відгуки} many {# відгуків} other {# відгуку}}",
+        "readOn": "Читати відгук на {site}",
+        "role": "{role} у {company}",
+        "more": "Більше відгуків",
+        "founders": {
+            "title": "Поговоріть із двома людьми, які створюють Rerun.",
+            "line": "Нас двоє, Клеман і Тео, і ми самі створюємо Rerun. Напишіть нам або запитайте в Discord.",
+            "email": "Написати засновникам",
+            "discord": "Приєднатися до Discord",
+            "role": "Співзасновник"
+        }
     },
     "faq": {
         "label": "Питання",

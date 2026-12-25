@@ -370,14 +370,20 @@
         }
     },
     "testimonials": {
-        "label": "客戶",
-        "title": "<keep>他們的 <chip>同事</chip></keep> 已經開始工作了。",
-        "sub": "真實的工作區，由他們親口分享。",
-        "role": "{role} ·<org>{company}</org>",
-        "carousel": "客戶推薦",
-        "slide": "{index}/{total}",
-        "dots": "選擇一則推薦",
-        "dot": "{company}，第 {index}/{total} 則推薦"
+        "title": "<line>他們愛<keep><chip>同事</chip>。</keep></line> <tail>見見您的。</tail>",
+        "line": "{count, number}+ 位使用者。",
+        "rated": "評分 {rating}，滿分 5",
+        "reviews": "{count, plural, other {# 則評價}}",
+        "readOn": "在 {site} 上閱讀評價",
+        "role": "{company} {role}",
+        "more": "查看更多評價",
+        "founders": {
+            "title": "與打造 Rerun 的兩個人聊聊。",
+            "line": "我們只有兩個人，Clément 和 Théo，Rerun 由我們親手打造。歡迎寫信給我們，或到 Discord 提問。",
+            "email": "寫信給創辦人",
+            "discord": "加入 Discord",
+            "role": "共同創辦人"
+        }
     },
     "faq": {
         "label": "問題",

@@ -7,9 +7,6 @@ export const TESTIMONIALS: readonly Testimonial[] = []
 // The white label sign-up quotes no agency either.
 export const WHITE_LABEL_TESTIMONIAL: Testimonial | null = null
 
-// Shown with the quotes only.
-export const USER_COUNT = 0
-
 export function testimonialCopy(testimonial: Testimonial, _locale: string): { quote: string; role: string } {
     return testimonial
 }

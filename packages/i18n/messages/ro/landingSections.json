@@ -370,14 +370,20 @@
         }
     },
     "testimonials": {
-        "label": "Clienți",
-        "title": "<keep><chip>Coworkerii</chip> lor</keep> sunt deja la lucru.",
-        "sub": "Spații de lucru reale, în propriile cuvinte.",
-        "role": "{role} la<org>{company}</org>",
-        "carousel": "Testimoniale ale clienților",
-        "slide": "{index} din {total}",
-        "dots": "Alegeți un testimonial",
-        "dot": "{company}, testimonialul {index} din {total}"
+        "title": "<line>Își iubesc <keep><chip>coworkerii</chip>.</keep></line> <tail>Cunoașteți-i pe ai dumneavoastră.</tail>",
+        "line": "Peste {count, number} de utilizatori.",
+        "rated": "Notat cu {rating} din 5",
+        "reviews": "{count, plural, one {# recenzie} few {# recenzii} other {# de recenzii}}",
+        "readOn": "Citiți recenzia pe {site}",
+        "role": "{role} la {company}",
+        "more": "Mai multe recenzii",
+        "founders": {
+            "title": "Vorbiți cu cei doi oameni care construiesc Rerun.",
+            "line": "Suntem doi, Clément și Théo, și construim Rerun noi înșine. Scrieți-ne sau întrebați-ne pe Discord.",
+            "email": "Scrieți fondatorilor",
+            "discord": "Intrați pe Discord",
+            "role": "Cofondator"
+        }
     },
     "faq": {
         "label": "Întrebări",

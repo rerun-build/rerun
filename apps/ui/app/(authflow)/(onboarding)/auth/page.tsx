@@ -14,6 +14,7 @@ import { MOVED_PARAM } from '@/lib/brand/host-paths'
 import { getBrand } from '@/lib/brand/server'
 import { detectInAppBrowser } from '@/lib/in-app-browser'
 import { ORGANIZATIONS_ENABLED } from '@rerun/cloud/organizations'
+import { readUserCount } from '@rerun/cloud/testimonials.server'
 import { detectMobileOs, isWhiteLabel } from '@rerun/contracts'
 import { getTranslations } from 'next-intl/server'
 import { cookies, headers } from 'next/headers'
@@ -32,6 +33,7 @@ export default async function AuthPage({ searchParams }: { searchParams: Promise
     const search = await searchParams
     const moved = invitedOnly && search[MOVED_PARAM] !== undefined
     const referrer = invitedOnly ? null : await referrerOfCode((await cookies()).get(REFERRAL_COOKIE)?.value)
+    const userCount = invitedOnly ? 0 : await readUserCount()
     // An agency on its way from the white label page to its organization's form.
     const agency = ORGANIZATIONS_ENABLED && !invitedOnly ? agencyOfferOf(typeof search.next === 'string' ? search.next : null) : null
     const title = agency ? t('agency.title') : invitedOnly ? t('invited.title') : t('title')
@@ -47,7 +49,7 @@ export default async function AuthPage({ searchParams }: { searchParams: Promise
                 </p>
             }
         >
-            <OnboardingStepLayout below={<TrustStrip />} heading={<OnboardingHeading title={title} subtitle={subtitle} />}>
+            <OnboardingStepLayout below={<TrustStrip userCount={userCount} />} heading={<OnboardingHeading title={title} subtitle={subtitle} />}>
                 <div className="flex flex-col gap-6">
                     {referrer && (
                         <RerunOnly>

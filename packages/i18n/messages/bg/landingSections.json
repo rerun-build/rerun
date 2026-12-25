@@ -370,14 +370,20 @@
         }
     },
     "testimonials": {
-        "label": "Клиенти",
-        "title": "<keep>Техните <chip>колеги</chip></keep> вече работят.",
-        "sub": "Истински пространства, със свои думи.",
-        "role": "{role} в<org>{company}</org>",
-        "carousel": "Отзиви на клиенти",
-        "slide": "{index} от {total}",
-        "dots": "Избери отзив",
-        "dot": "{company}, отзив {index} от {total}"
+        "title": "<line>Обожават своите <keep><chip>колеги</chip>.</keep></line> <tail>Запознай се с твоите.</tail>",
+        "line": "Вече {count, number}+ потребители.",
+        "rated": "Оценка {rating} от 5",
+        "reviews": "{count, plural, one {# отзив} other {# отзива}}",
+        "readOn": "Прочети отзива в {site}",
+        "role": "{role} в {company}",
+        "more": "Още отзиви",
+        "founders": {
+            "title": "Говори с двамата, които създават Rerun.",
+            "line": "Ние сме двама, Клеман и Тео, и създаваме Rerun сами. Пиши ни или попитай в Discord.",
+            "email": "Пиши на основателите",
+            "discord": "Влез в Discord",
+            "role": "Съосновател"
+        }
     },
     "faq": {
         "label": "Въпроси",

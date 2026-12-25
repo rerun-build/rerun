@@ -69,7 +69,7 @@ export function BudgetExhaustedNotice(_props: {
     return null
 }
 
-export function OnboardingTrialStep(_props: { onBack: () => void; waitlisted: boolean }) {
+export function OnboardingTrialStep(_props: { onBack: () => void; waitlisted: boolean; userCount: number }) {
     return null
 }
 

@@ -2,7 +2,7 @@
 
 import { useBrand } from '@/components/brand/BrandProvider'
 import { RerunOnly } from '@/components/brand/RerunOnly'
-import { TESTIMONIALS, USER_COUNT } from '@rerun/cloud/testimonials'
+import { TESTIMONIALS } from '@rerun/cloud/testimonials'
 import { formatNumber } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 
@@ -11,8 +11,8 @@ const STARS = 5
 const STAR = 'M12 2l2.9 6.26 6.85.79-5.07 4.66 1.38 6.74L12 17.1 5.94 20.45l1.38-6.74L2.25 9.05l6.85-.79z'
 
 // The proof the landing puts under its hero, under the sign-in card: the customers it quotes, then
-// the count. A self-hosted install quotes nobody and shows nothing.
-export function TrustStrip() {
+// the sign-ups counted by the server page (0: no count). A self-hosted install quotes nobody and shows nothing.
+export function TrustStrip({ userCount }: { userCount: number }) {
     const t = useTranslations('onboarding.trust')
     const locale = useLocale()
     const { name: brand } = useBrand()
@@ -33,9 +33,11 @@ export function TrustStrip() {
                             </svg>
                         ))}
                     </span>
-                    <span className="text-sm text-muted-foreground">
-                        {t.rich('users', { count: formatNumber(USER_COUNT, locale), brand, b: chunks => <span className="font-medium text-foreground">{chunks}</span> })}
-                    </span>
+                    {userCount > 0 && (
+                        <span className="text-sm text-muted-foreground">
+                            {t.rich('users', { count: formatNumber(userCount, locale), brand, b: chunks => <span className="font-medium text-foreground">{chunks}</span> })}
+                        </span>
+                    )}
                 </span>
             </div>
         </RerunOnly>

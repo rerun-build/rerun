@@ -40,10 +40,10 @@ export function OnboardingPanel({ children }: { children?: ReactNode }) {
 }
 
 // What every panel ends on: a large title and the line under it.
-export function PanelCaption({ title, line }: { title: ReactNode; line: ReactNode }) {
+export function PanelCaption({ title, line }: { title?: ReactNode; line: ReactNode }) {
     return (
         <div className="space-y-2">
-            <h2 className="text-3xl font-medium tracking-tight text-balance xl:text-4xl">{title}</h2>
+            {title && <h2 className="text-3xl font-medium tracking-tight text-balance xl:text-4xl">{title}</h2>}
             <p className="max-w-2xl text-sm text-muted-foreground text-pretty">{line}</p>
         </div>
     )

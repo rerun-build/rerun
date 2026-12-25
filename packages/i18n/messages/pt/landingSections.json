@@ -370,14 +370,20 @@
         }
     },
     "testimonials": {
-        "label": "Clientes",
-        "title": "<keep>Os <chip>Coworkers</chip> deles</keep> já estão trabalhando.",
-        "sub": "Workspaces reais, em palavras de quem usa.",
-        "role": "{role} na<org>{company}</org>",
-        "carousel": "Depoimentos de clientes",
-        "slide": "{index} de {total}",
-        "dots": "Escolha um depoimento",
-        "dot": "{company}, depoimento {index} de {total}"
+        "title": "<line>Eles adoram seus <keep><chip>coworkers</chip>.</keep></line> <tail>Conheça os seus.</tail>",
+        "line": "Junte-se a {count, number}+ usuários.",
+        "rated": "Nota {rating} de 5",
+        "reviews": "{count, plural, one {# avaliação} other {# avaliações}}",
+        "readOn": "Ler a avaliação no {site}",
+        "role": "{role} na {company}",
+        "more": "Ver mais avaliações",
+        "founders": {
+            "title": "Fale com as duas pessoas que criam o Rerun.",
+            "line": "Somos dois, Clément e Théo, e criamos o Rerun nós mesmos. Escreva para nós ou venha perguntar no Discord.",
+            "email": "Escrever aos fundadores",
+            "discord": "Entrar no Discord",
+            "role": "Cofundador"
+        }
     },
     "faq": {
         "label": "Dúvidas",
