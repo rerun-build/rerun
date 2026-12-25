@@ -8,6 +8,7 @@ import { workspaceModelSettingsSchema } from './organization-models.js'
 import { organizationThemeSchema } from './theme-variables.js'
 import { MACHINE_SIZES, MACHINE_SPECS, type MachineSize } from './machine.js'
 import { machinePriceCents } from './billing.js'
+import { templateKeepOffSchema } from './template-library.js'
 
 // The constants, errors and schemas of the organization API (organization-api.ts), and how one of its
 // operations is declared.
@@ -296,10 +297,12 @@ export const updateOrganizationTemplateSchema = z
     .partial()
     .refine(input => Object.keys(input).length > 0, { message: 'Send at least one field' })
 
-export const templateToInstallSchema = z.object({
-    id: z.guid().describe('A template of the organization.'),
-    box: z.string().trim().min(1).max(60).optional().describe('The name of the Box its coworkers land in. Defaults to the first Box of the workspace.'),
-})
+export const templateToInstallSchema = z
+    .object({
+        id: z.guid().describe('A template of the organization.'),
+        box: z.string().trim().min(1).max(60).optional().describe('The name of the Box its coworkers land in. Defaults to the first Box of the workspace.'),
+    })
+    .extend(templateKeepOffSchema.shape)
 
 export const installOrganizationTemplatesSchema = z.object({ templates: z.array(templateToInstallSchema).min(1).max(20) })
 

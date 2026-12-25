@@ -14,7 +14,7 @@ import {
 import { removeCoworkerSlackApps } from '@/lib/apps/slack/connections'
 import { followCoworkerInSlack } from '@/lib/apps/slack/profile'
 import type { EngineAgentConfigPatch } from '@/lib/engine/types'
-import { agentKindPolicy, canInBox, FOREMAN_AGENT_ID, parseCoworkerLook, type CoworkerImageRef, type CoworkerLook, reportBestEffortFailure } from '@rerun/contracts'
+import { agentKindPolicy, canInBox, FOREMAN_AGENT_ID, parseCoworkerLook, type CoworkerImageRef, type CoworkerLook, reportBestEffortFailure, type TemplateKeepOff } from '@rerun/contracts'
 import { hashedBuddyLook } from '@rerun/ui/iso-grid/buddy-look'
 import { UNPLACED_COL, agentsOverlap, isPlaced } from '@/lib/board/iso'
 import { agentAnchorRange, grownSpaceRect, spaceBounds, type NewSpaceRect } from '@/lib/board/space-layout'
@@ -279,13 +279,13 @@ type ImportAgentParams = {
     templateId?: string
     // Written by Rerun (one of its own templates): said under the workspace's brand once imported.
     rerunTexts?: boolean
-}
+} & TemplateKeepOff
 
 // The mirror of createAgent for a captured folder: the engine unpacks the archive instead of
 // scaffolding a new agent, and everything it needs to describe itself (soul, description) comes
 // back from the tarball rather than from the caller.
 export async function importAgent(params: ImportAgentParams) {
-    const { archive, name, handle, workspaceId, spaceId, position, templateId, rerunTexts } = params
+    const { archive, name, handle, workspaceId, spaceId, position, templateId, rerunTexts, keepRoutinesOff, keepWebhooksOff } = params
     await assertCanCreateIn(params.actor, workspaceId, spaceId)
 
     const enabled = await hasFreeAgentSlot(workspaceId)
@@ -293,7 +293,7 @@ export async function importAgent(params: ImportAgentParams) {
     const conn = await getSpaceConnection(spaceId)
     const supabase = createServiceRoleClient()
 
-    const imported = await importAgentArchive(conn, archive, handle, name, { rerunTexts })
+    const imported = await importAgentArchive(conn, archive, handle, name, { rerunTexts, keepRoutinesOff, keepWebhooksOff })
     // The archive carries its own config, so unlike createAgent the flag has to be applied after
     // the unpack rather than passed into it.
     // The archive may carry the language and the time zone of the workspace it was captured in: this one's replace them.

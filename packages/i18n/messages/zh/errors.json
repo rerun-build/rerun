@@ -379,6 +379,7 @@
     "boxStillHoldsCoworkers": "此 Box 中还有 {count, plural, other {# 位同事}}。请先将其移走或删除。",
     "staleEngineExport": "此工作区运行所在机器的引擎版本过旧，无法导出同事。请联系 {brand} 团队更新后再试。",
     "staleEngineImport": "此工作区运行所在机器的引擎版本过旧，无法导入同事。请联系 {brand} 团队更新后再试。",
+    "keepOffNeedsUpdate": "此工作区所在机器的引擎版本过旧，无法让例行任务或 Webhook 保持关闭。请更新引擎，或在开启状态下安装。",
     "shareLinkGone": "此分享链接已不可用。",
     "shareLinkNotFound": "未找到分享链接",
     "selectedCoworkerLeftBox": "所选同事中有一位已不在此 Box 中。",

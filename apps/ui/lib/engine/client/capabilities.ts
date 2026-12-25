@@ -34,6 +34,7 @@ import {
     ENGINE_CAPABILITY_AZURE,
     ENGINE_CAPABILITY_MICROSOFT,
     ENGINE_CAPABILITY_HELD_TRIGGER,
+    ENGINE_CAPABILITY_IMPORT_KEEP_OFF,
     ENGINE_CAPABILITY_MCP_FILE_SECRETS,
     ENGINE_CAPABILITY_MEMBER_INSTRUCTIONS,
     ENGINE_CAPABILITY_MEMORY_UPDATE,
@@ -161,6 +162,8 @@ const CAPABILITY_CHECKS = {
     supportsCoworkerIntro: ENGINE_CAPABILITY_COWORKER_INTRO,
     // A trigger call may ask to wait for a person: an older box would run it at once.
     supportsHeldTrigger: ENGINE_CAPABILITY_HELD_TRIGGER,
+    // An imported copy may keep its routines or its webhooks off: an older box switches them all on.
+    supportsImportKeepOff: ENGINE_CAPABILITY_IMPORT_KEEP_OFF,
 } as const
 
 type CapabilityCheck = (conn: EngineConnection) => Promise<boolean>
@@ -223,6 +226,7 @@ export const {
     supportsReadOnly,
     supportsCoworkerIntro,
     supportsHeldTrigger,
+    supportsImportKeepOff,
 } = capabilityChecks(CAPABILITY_CHECKS)
 
 // A box older than ENGINE_CAPABILITY_DEEP_EFFORT refuses an effort past `high`, in an agent's config as

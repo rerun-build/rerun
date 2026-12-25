@@ -379,6 +379,7 @@
     "boxStillHoldsCoworkers": "Acest Box conține încă {count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}. {count, plural, one {Mutați-l sau ștergeți-l} few {Mutați-i sau ștergeți-i} other {Mutați-i sau ștergeți-i}} mai întâi.",
     "staleEngineExport": "Acest spațiu de lucru rulează pe o mașină al cărei engine este prea vechi pentru a exporta coworkeri. Cereți echipei {brand} să îl actualizeze, apoi încercați din nou.",
     "staleEngineImport": "Acest spațiu de lucru rulează pe o mașină al cărei engine este prea vechi pentru a importa coworkeri. Cereți echipei {brand} să îl actualizeze, apoi încercați din nou.",
+    "keepOffNeedsUpdate": "Acest workspace rulează pe o mașină cu un motor prea vechi pentru a păstra rutinele sau webhook-urile dezactivate. Actualizați-l sau instalați cu ele activate.",
     "shareLinkGone": "Acest link de partajare nu mai este disponibil.",
     "shareLinkNotFound": "Linkul de partajare nu a fost găsit",
     "selectedCoworkerLeftBox": "Unul dintre coworkerii selectați nu mai este în acest Box.",

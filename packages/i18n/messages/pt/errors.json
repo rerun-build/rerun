@@ -379,6 +379,7 @@
     "boxStillHoldsCoworkers": "Esta Box ainda tem {count, plural, one {# coworker} other {# coworkers}}. Mova ou exclua {count, plural, one {esse coworker} other {esses coworkers}} primeiro.",
     "staleEngineExport": "Este workspace roda em uma máquina cujo engine é antigo demais para exportar coworkers. Peça à equipe do {brand} para atualizá-lo e tente de novo.",
     "staleEngineImport": "Este workspace roda em uma máquina cujo engine é antigo demais para importar coworkers. Peça à equipe do {brand} para atualizá-lo e tente de novo.",
+    "keepOffNeedsUpdate": "Este workspace roda em uma máquina cujo motor é antigo demais para manter rotinas ou webhooks desativados. Atualize-o ou instale com eles ativados.",
     "shareLinkGone": "Este link de compartilhamento não está mais disponível.",
     "shareLinkNotFound": "Link de compartilhamento não encontrado",
     "selectedCoworkerLeftBox": "Um dos coworkers selecionados não está mais nesta Box.",

@@ -379,6 +379,7 @@
     "boxStillHoldsCoworkers": "Diese Box enthält noch {count, plural, one {# Coworker} other {# Coworker}}. Verschiebe oder lösche {count, plural, one {ihn} other {sie}} zuerst.",
     "staleEngineExport": "Dieser Workspace läuft auf einer Maschine, deren Engine zu alt ist, um Coworker zu exportieren. Bitte das {brand}-Team um ein Update und versuch es dann erneut.",
     "staleEngineImport": "Dieser Workspace läuft auf einer Maschine, deren Engine zu alt ist, um Coworker zu importieren. Bitte das {brand}-Team um ein Update und versuch es dann erneut.",
+    "keepOffNeedsUpdate": "Dieser Workspace läuft auf einer Maschine, deren Engine zu alt ist, um Routinen oder Webhooks ausgeschaltet zu lassen. Aktualisiere sie oder installiere mit aktivierten.",
     "shareLinkGone": "Dieser Freigabelink ist nicht mehr verfügbar.",
     "shareLinkNotFound": "Freigabelink nicht gefunden",
     "selectedCoworkerLeftBox": "Einer der ausgewählten Coworker ist nicht mehr in dieser Box.",

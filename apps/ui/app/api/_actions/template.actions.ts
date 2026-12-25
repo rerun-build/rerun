@@ -1,6 +1,6 @@
 'use server'
 
-import { isPublicStatus, type TemplateInstallOutcome, type TemplateStatus } from '@rerun/contracts'
+import { isPublicStatus, templateKeepOffSchema, type TemplateInstallOutcome, type TemplateKeepOff, type TemplateStatus } from '@rerun/contracts'
 import { z } from 'zod'
 import { getAdminEmail } from '@/lib/auth/admin'
 import { assertPermissionInSpace } from '@/app/api/_auth/permissions'
@@ -56,12 +56,14 @@ export async function getSharedTemplateAction(slug: string): Promise<LibraryTemp
 
 // The anchors are where the user dropped each agent, in the template's own install order. They are
 // optional: a programmatic install still lets the server pick free cells.
-const installInputSchema = z.object({
-    slug: z.string().min(1),
-    spaceId: z.string().uuid(),
-    positions: z.array(z.object({ col: z.number().int(), row: z.number().int() })).optional(),
-    again: z.boolean().optional(),
-})
+const installInputSchema = z
+    .object({
+        slug: z.string().min(1),
+        spaceId: z.string().uuid(),
+        positions: z.array(z.object({ col: z.number().int(), row: z.number().int() })).optional(),
+        again: z.boolean().optional(),
+    })
+    .extend(templateKeepOffSchema.shape)
 
 // `agents`: the coworkers this call created, as the board draws them, so the board shows them without
 // waiting for their Realtime insert. None for a template already installed: those may sit in a Box the
@@ -72,10 +74,10 @@ export type InstallTemplateResult = ({ ok: true; agents: IsoAgent[] } & Template
 // it from the session, so an id from somewhere else resolves to "Box not found". That check, at
 // `manage` on the Box, is the write authorization; the template's status then decides who may copy it,
 // since a shared link makes this reachable by anyone, not just the admin library.
-export async function installTemplateAction(input: { slug: string; spaceId: string; positions?: GridPosition[]; again?: boolean }): Promise<InstallTemplateResult> {
+export async function installTemplateAction(input: { slug: string; spaceId: string; positions?: GridPosition[]; again?: boolean } & TemplateKeepOff): Promise<InstallTemplateResult> {
     try {
         await requireFeatureContext('createCoworkers')
-        const { slug, spaceId, positions, again } = installInputSchema.parse(input)
+        const { slug, spaceId, positions, again, keepRoutinesOff, keepWebhooksOff } = installInputSchema.parse(input)
         const { actor } = await assertPermissionInSpace(spaceId, 'coworkers.create')
         const workspace_id = actor.workspaceId
         const supabase = createServiceRoleClient()
@@ -83,7 +85,7 @@ export async function installTemplateAction(input: { slug: string; spaceId: stri
         const [{ user }, adminEmail] = await Promise.all([getServerSession(), getAdminEmail()])
         await assertTemplateInstallable(supabase, slug, { workspaceId: workspace_id, userId: user?.id ?? null, isPlatformAdmin: adminEmail !== null, organizationStaff: actor.kind === 'user' && !!actor.organizationStaff })
 
-        const outcome = await installTemplate(supabase, slug, { workspaceId: workspace_id, spaceId, actor, positions, again })
+        const outcome = await installTemplate(supabase, slug, { workspaceId: workspace_id, spaceId, actor, positions, again, keepRoutinesOff, keepWebhooksOff })
         return { ok: true, ...outcome, agents: outcome.alreadyInstalled ? [] : await readBoardAgents(outcome.agentIds) }
     } catch (err) {
         return failureOf(err, 'importTemplateFailed')

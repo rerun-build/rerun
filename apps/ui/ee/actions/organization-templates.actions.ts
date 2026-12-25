@@ -1,6 +1,6 @@
 'use server'
 
-import { organizationTemplateReachSchema, templateDescriptionSchema, templateNameSchema, type OrganizationTemplateReach } from '@rerun/contracts'
+import { organizationTemplateReachSchema, templateDescriptionSchema, templateKeepOffSchema, templateNameSchema, type OrganizationTemplateReach, type TemplateKeepOff } from '@rerun/contracts'
 import { z } from 'zod'
 
 import { requireActiveOrganization, requireOrganizationContext, requireOrganizationTemplateAuthor, requireOrganizationWorkspace, type OrganizationContext } from '@/ee/services/organization-context.service'
@@ -97,14 +97,16 @@ export async function recaptureOrganizationTemplateAction(templateId: string, in
     }
 }
 
-export async function installOrganizationTemplatesAction(workspaceId: number, templateIds: string[]): Promise<Result<{ installed: number }>> {
+// `keepOff` applies to every template picked.
+export async function installOrganizationTemplatesAction(workspaceId: number, templateIds: string[], keepOff: TemplateKeepOff = {}): Promise<Result<{ installed: number }>> {
     try {
         const ctx = await requireActiveOrganization()
         const ids = z.array(templateIdSchema).min(1).max(20).parse(templateIds)
+        const kept = templateKeepOffSchema.parse(keepOff)
         const installed = await installOrganizationTemplates(
             ctx,
             workspaceIdSchema.parse(workspaceId),
-            ids.map(id => ({ id }))
+            ids.map(id => ({ id, ...kept }))
         )
         // A template already there answers the coworkers it put in before: none of them is new.
         const added = installed.filter(template => !template.alreadyInstalled)

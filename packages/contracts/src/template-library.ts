@@ -17,6 +17,16 @@ export type LibraryTemplateSummary = z.infer<typeof libraryTemplateSummarySchema
 
 export const templateInstallRequestSchema = z.object({ spaceId: z.string().uuid() })
 
+// What an install keeps switched off, for whoever installs beside a system still running (an agency at
+// a client's): every routine, or every webhook, of the coworkers it lands arrives off, the ones their
+// author left on included, and none of that kind turns on when their setup ends. Left out, they turn on
+// as they always have.
+export const templateKeepOffSchema = z.object({
+    keepRoutinesOff: z.boolean().optional().describe('Every scheduled task of its coworkers arrives switched off and stays off once their setup ends, until somebody switches it on. Defaults to false.'),
+    keepWebhooksOff: z.boolean().optional().describe('Every webhook of its coworkers arrives switched off and stays off once their setup ends, until somebody switches it on. Defaults to false.'),
+})
+export type TemplateKeepOff = z.infer<typeof templateKeepOffSchema>
+
 // What an install left: the coworkers it created, `inactive` of them switched off because the plan had
 // no slot left (installed and complete, they run once a slot frees up), the ones that failed, and
 // `alreadyInstalled` when the workspace had them already (`agentIds` are then those).

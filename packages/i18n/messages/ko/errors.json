@@ -379,6 +379,7 @@
     "boxStillHoldsCoworkers": "이 Box에 아직 {count, plural, other {동료 #명이}} 있어요. 먼저 {count, plural, other {동료를}} 옮기거나 삭제하세요.",
     "staleEngineExport": "이 워크스페이스의 머신 엔진이 너무 오래되어 동료를 내보낼 수 없어요. {brand} 팀에 업데이트를 요청한 다음 다시 시도하세요.",
     "staleEngineImport": "이 워크스페이스의 머신 엔진이 너무 오래되어 동료를 가져올 수 없어요. {brand} 팀에 업데이트를 요청한 다음 다시 시도하세요.",
+    "keepOffNeedsUpdate": "이 워크스페이스는 엔진이 너무 오래된 머신에서 실행 중이라 루틴이나 웹훅을 끈 상태로 둘 수 없어요. 업데이트하거나 켠 상태로 설치하세요.",
     "shareLinkGone": "더 이상 사용할 수 없는 공유 링크예요.",
     "shareLinkNotFound": "공유 링크를 찾을 수 없어요",
     "selectedCoworkerLeftBox": "선택한 동료 중 하나가 더 이상 이 Box에 없어요.",

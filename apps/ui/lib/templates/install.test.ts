@@ -8,7 +8,10 @@ const downloadPrivateFile = vi.fn(async () => new Blob(['archive']))
 
 vi.mock('@/supabase/supabase-helpers', () => ({ selectSingle, selectMany }))
 vi.mock('@/app/api/_services/agent.service', () => ({ importAgent, deriveUniqueHandles }))
+const supportsImportKeepOff = vi.fn(async () => true)
 vi.mock('@/lib/storage/private', () => ({ downloadPrivateFile }))
+vi.mock('@/lib/engine/client', () => ({ supportsImportKeepOff }))
+vi.mock('@/app/api/_services/space.service', () => ({ getSpaceConnection: async () => ({ baseUrl: 'http://box' }) }))
 
 const { installTemplate } = await import('./install')
 
@@ -49,6 +52,31 @@ describe('installTemplate', () => {
 
         expect(outcome).toMatchObject({ imported: 1, agentIds: ['agent-new'], alreadyInstalled: false })
         expect(importAgent).toHaveBeenCalledWith(expect.objectContaining({ templateId: 'template-1', workspaceId: 13119, spaceId: 'space-1', rerunTexts: true }))
+    })
+
+    it('installs with everything switching on as before when nothing is kept off, without asking the box', async () => {
+        selectMany.mockResolvedValue({ data: [] })
+
+        await installTemplate({} as never, 'ad-remaker', TARGET)
+
+        expect(importAgent).toHaveBeenCalledWith(expect.objectContaining({ keepRoutinesOff: false, keepWebhooksOff: false }))
+        expect(supportsImportKeepOff).not.toHaveBeenCalled()
+    })
+
+    it('hands each kind kept off to the engine on its own', async () => {
+        selectMany.mockResolvedValue({ data: [] })
+
+        await installTemplate({} as never, 'ad-remaker', { ...TARGET, keepRoutinesOff: true })
+
+        expect(importAgent).toHaveBeenCalledWith(expect.objectContaining({ keepRoutinesOff: true, keepWebhooksOff: false }))
+    })
+
+    it('refuses to keep anything off on a box too old to honour it, before importing anyone', async () => {
+        selectMany.mockResolvedValue({ data: [] })
+        supportsImportKeepOff.mockResolvedValueOnce(false)
+
+        await expect(installTemplate({} as never, 'ad-remaker', { ...TARGET, keepWebhooksOff: true })).rejects.toMatchObject({ code: 'keepOffNeedsUpdate' })
+        expect(importAgent).not.toHaveBeenCalled()
     })
 
     it('leaves the words of an organization’s own template as it wrote them', async () => {

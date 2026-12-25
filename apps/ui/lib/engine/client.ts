@@ -38,6 +38,7 @@ export {
     supportsAzure,
     supportsMicrosoft,
     supportsHeldTrigger,
+    supportsImportKeepOff,
     supportsMcpFileSecrets,
     supportsMemberInstructions,
     supportsMemoryUpdate,

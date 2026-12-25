@@ -379,6 +379,7 @@
     "boxStillHoldsCoworkers": "このBoxにはまだ{count, plural, other {#人のコワーカー}}がいます。先に{count, plural, other {コワーカー}}を移動または削除してください。",
     "staleEngineExport": "このワークスペースのマシンはエンジンが古いため、コワーカーをエクスポートできません。{brand}チームにアップデートを依頼してから、再試行してください。",
     "staleEngineImport": "このワークスペースのマシンはエンジンが古いため、コワーカーをインポートできません。{brand}チームにアップデートを依頼してから、再試行してください。",
+    "keepOffNeedsUpdate": "このワークスペースのマシンはエンジンが古いため、ルーティンやWebhookをオフのままにできません。アップデートするか、オンのままインストールしてください。",
     "shareLinkGone": "この共有リンクは利用できなくなりました。",
     "shareLinkNotFound": "共有リンクが見つかりません",
     "selectedCoworkerLeftBox": "選択したコワーカーの1人がもうこのBoxにいません。",

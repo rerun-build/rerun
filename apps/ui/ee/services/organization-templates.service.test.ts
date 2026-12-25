@@ -147,6 +147,11 @@ describe('installOrganizationTemplates', () => {
         expect(mocks.install).toHaveBeenCalledWith(expect.anything(), expect.any(String), expect.objectContaining({ workspaceId: CLIENT, spaceId: 'box-client' }))
     })
 
+    it('hands over what each template keeps off', async () => {
+        await installOrganizationTemplates(ctx, CLIENT, [{ id: DESK, keepRoutinesOff: true }])
+        expect(mocks.install).toHaveBeenCalledWith(expect.anything(), expect.any(String), expect.objectContaining({ keepRoutinesOff: true, keepWebhooksOff: undefined }))
+    })
+
     it('refuses a Box the workspace does not have', async () => {
         await expect(installOrganizationTemplates(ctx, CLIENT, [{ id: DESK, box: 'Sales' }])).rejects.toMatchObject({ code: 'boxNotFound' })
         expect(mocks.install).not.toHaveBeenCalled()

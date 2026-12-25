@@ -379,6 +379,7 @@
     "boxStillHoldsCoworkers": "Bu Box'ta hâlâ {count, plural, one {# coworker} other {# coworker}} var. Önce {count, plural, one {onu} other {onları}} taşıyın veya silin.",
     "staleEngineExport": "Bu çalışma alanı, motoru coworker dışa aktarmak için çok eski olan bir makinede çalışıyor. {brand} ekibinden güncellemesini isteyin, ardından tekrar deneyin.",
     "staleEngineImport": "Bu çalışma alanı, motoru coworker içe aktarmak için çok eski olan bir makinede çalışıyor. {brand} ekibinden güncellemesini isteyin, ardından tekrar deneyin.",
+    "keepOffNeedsUpdate": "Bu workspace, motoru rutinleri veya webhook'ları kapalı tutamayacak kadar eski bir makinede çalışıyor. Motoru güncelleyin ya da açık olarak yükleyin.",
     "shareLinkGone": "Bu paylaşım bağlantısı artık kullanılamıyor.",
     "shareLinkNotFound": "Paylaşım bağlantısı bulunamadı",
     "selectedCoworkerLeftBox": "Seçilen coworker'lardan biri artık bu Box'ta değil.",

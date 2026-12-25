@@ -1,6 +1,6 @@
 'use server'
 
-import { ADDON_MAX_QUANTITIES, ORGANIZATION_API_ACCESS, ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD, THEME_FONT_ROLES, updateOrganizationModelsSchema, updateWorkspaceModelsSchema, type OrganizationTheme, workspaceSettingsSchema, type OrganizationModels, type RerunTier, type UpdateOrganizationModels, type UpdateWorkspaceModels, type WorkspaceSettings } from '@rerun/contracts'
+import { ADDON_MAX_QUANTITIES, ORGANIZATION_API_ACCESS, ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD, THEME_FONT_ROLES, updateOrganizationModelsSchema, updateWorkspaceModelsSchema, templateKeepOffSchema, type OrganizationTheme, workspaceSettingsSchema, type OrganizationModels, type RerunTier, type TemplateKeepOff, type UpdateOrganizationModels, type UpdateWorkspaceModels, type WorkspaceSettings } from '@rerun/contracts'
 import { getLocale } from 'next-intl/server'
 import { z } from 'zod'
 
@@ -102,12 +102,14 @@ export async function loadOrganizationWorkspaceAction(workspaceId: number): Prom
 
 // name, adminEmail, locale, region and the logo of a workspace form (iconFile, logoFile or logoLink). The
 // templates are installed by the setup, in the background, once the workspace exists.
-export async function createOrganizationWorkspaceAction(formData: FormData, starting?: { credits: number; requestId: string }, templateIds: string[] = []): Promise<Result<CreatedWorkspace>> {
+// `keepOff` applies to every template picked.
+export async function createOrganizationWorkspaceAction(formData: FormData, starting?: { credits: number; requestId: string }, templateIds: string[] = [], keepOff: TemplateKeepOff = {}): Promise<Result<CreatedWorkspace>> {
     try {
         const ctx = await requireActiveOrganization()
         const templates = z.array(uuidSchema).max(20).parse(templateIds)
+        const kept = templateKeepOffSchema.parse(keepOff)
         const created = await createOrganizationWorkspace(ctx, z.instanceof(FormData).parse(formData), startingCreditSchema.parse(starting) ?? null)
-        if (templates.length > 0) await startWorkspaceSetup(ctx, created.workspaceId, { boxes: [], coworkers: [], templates: templates.map(id => ({ id })) })
+        if (templates.length > 0) await startWorkspaceSetup(ctx, created.workspaceId, { boxes: [], coworkers: [], templates: templates.map(id => ({ id, ...kept })) })
         return { ok: true, ...created }
     } catch (err) {
         return refused(err, 'createWorkspaceFailed')

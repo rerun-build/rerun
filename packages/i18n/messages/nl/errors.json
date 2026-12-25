@@ -379,6 +379,7 @@
     "boxStillHoldsCoworkers": "Deze Box bevat nog {count, plural, one {# coworker} other {# coworkers}}. Verplaats of verwijder {count, plural, one {hem} other {ze}} eerst.",
     "staleEngineExport": "Deze workspace draait op een machine met een te oude engine om coworkers te exporteren. Vraag het {brand}-team om hem bij te werken en probeer het opnieuw.",
     "staleEngineImport": "Deze workspace draait op een machine met een te oude engine om coworkers te importeren. Vraag het {brand}-team om hem bij te werken en probeer het opnieuw.",
+    "keepOffNeedsUpdate": "Deze workspace draait op een machine waarvan de engine te oud is om routines of webhooks uit te laten. Werk hem bij of installeer met ze aan.",
     "shareLinkGone": "Deze deellink is niet meer beschikbaar.",
     "shareLinkNotFound": "Deellink niet gevonden",
     "selectedCoworkerLeftBox": "Een van de geselecteerde coworkers zit niet meer in deze Box.",

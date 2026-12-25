@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { defaultExcludedPaths, type CreateOrganizationTemplateInput, type OrganizationTemplate, type OrganizationTemplateReach, type TemplateAgent, reportBestEffortFailure, slugify } from '@rerun/contracts'
+import { defaultExcludedPaths, type CreateOrganizationTemplateInput, type OrganizationTemplate, type OrganizationTemplateReach, type TemplateAgent, reportBestEffortFailure, slugify, type TemplateKeepOff } from '@rerun/contracts'
 
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import type { Database } from '@/app/api/database.types'
@@ -247,7 +247,7 @@ async function boxFor(ctx: OrganizationContext, workspaceId: number, name: strin
 }
 
 // Installed by the organization's team, which installs any of its templates in any of its workspaces.
-export async function installOrganizationTemplates(ctx: OrganizationContext, workspaceId: number, templates: { id: string; box?: string }[]): Promise<InstalledTemplate[]> {
+export async function installOrganizationTemplates(ctx: OrganizationContext, workspaceId: number, templates: ({ id: string; box?: string } & TemplateKeepOff)[]): Promise<InstalledTemplate[]> {
     await requireOrganizationWorkspace(ctx, workspaceId)
     const rows = await Promise.all(templates.map(template => requireTemplate(ctx, template.id)))
     await joinOrganizationWorkspaceAsStaff(ctx, workspaceId)
@@ -257,7 +257,8 @@ export async function installOrganizationTemplates(ctx: OrganizationContext, wor
     for (const [index, row] of rows.entries()) {
         await assertTemplateInstallable(ctx.supabase, row.slug, { workspaceId, userId: ctx.userId, isPlatformAdmin: false, organizationStaff: true })
         const spaceId = await boxFor(ctx, workspaceId, templates[index].box, row.title)
-        const outcome = await installTemplate(ctx.supabase, row.slug, { workspaceId, spaceId, actor })
+        const { keepRoutinesOff, keepWebhooksOff } = templates[index]
+        const outcome = await installTemplate(ctx.supabase, row.slug, { workspaceId, spaceId, actor, keepRoutinesOff, keepWebhooksOff })
         if (outcome.failed.length > 0 && outcome.agentIds.length === 0) throw new Error(outcome.failed.map(failure => `${failure.name}: ${failure.error}`).join('. '))
         installed.push({ templateId: row.id, coworkerIds: outcome.agentIds, alreadyInstalled: outcome.alreadyInstalled })
     }

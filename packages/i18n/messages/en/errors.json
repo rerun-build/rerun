@@ -485,6 +485,7 @@
     "boxStillHoldsCoworkers": "This Box still holds {count, plural, one {# coworker} other {# coworkers}}. Move or delete {count, plural, one {it} other {them}} first.",
     "staleEngineExport": "This workspace runs on a machine whose engine is too old to export coworkers. Ask the {brand} team to update it, then try again.",
     "staleEngineImport": "This workspace runs on a machine whose engine is too old to import coworkers. Ask the {brand} team to update it, then try again.",
+    "keepOffNeedsUpdate": "This workspace runs on a machine whose engine is too old to keep routines or webhooks off. Update it, or install with them on.",
     "shareLinkGone": "This share link is no longer available.",
     "shareLinkNotFound": "Share link not found",
     "selectedCoworkerLeftBox": "One of the selected coworkers is not in this Box any more.",

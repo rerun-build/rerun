@@ -1,4 +1,4 @@
-import type { TemplateInstallOutcome } from '@rerun/contracts'
+import type { TemplateInstallOutcome, TemplateKeepOff } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Actor } from '@/app/api/_auth/access'
 import type { Database } from '@/app/api/database.types'
@@ -6,6 +6,8 @@ import { deriveUniqueHandles, importAgent } from '@/app/api/_services/agent.serv
 import { selectMany, selectSingle } from '@/supabase/supabase-helpers'
 import { downloadPrivateFile } from '@/lib/storage/private'
 import { staleImportError } from '@/lib/agents/capture-archive'
+import { supportsImportKeepOff } from '@/lib/engine/client'
+import { getSpaceConnection } from '@/app/api/_services/space.service'
 import { AppError } from '@/lib/i18n/action-error'
 import { agentsFromRow } from './document'
 import { AGENT_ARCHIVE_BUCKET, archiveAgentNames, archivesFromRow } from './archives'
@@ -33,7 +35,13 @@ async function anchorsInsideSpace(supabase: SupabaseClient<Database>, spaceId: s
 // Nothing here reads the tarball. The engine is the only side that opens it, so the connectors an
 // imported agent still needs are the ones its own registry already declares as needing auth, and
 // the Services tab renders them with nothing new to build.
-export async function installTemplate(supabase: SupabaseClient<Database>, slug: string, target: { workspaceId: number; spaceId: string; actor: Actor; positions?: GridPosition[]; again?: boolean }): Promise<TemplateInstallOutcome> {
+// `keepRoutinesOff` / `keepWebhooksOff`: a box too old to honour them would switch everything on at the end
+// of the setup, which is the double post the installer asked to avoid, so the install is refused instead.
+export async function installTemplate(
+    supabase: SupabaseClient<Database>,
+    slug: string,
+    target: { workspaceId: number; spaceId: string; actor: Actor; positions?: GridPosition[]; again?: boolean } & TemplateKeepOff,
+): Promise<TemplateInstallOutcome> {
     const { data: template } = await selectSingle(supabase, 'templates', ['id', 'title', 'agents', 'agent_archives', 'organization_id'] as const, { slug })
     if (!template) throw new AppError('templateSlugNotFound', { slug })
 
@@ -44,6 +52,9 @@ export async function installTemplate(supabase: SupabaseClient<Database>, slug: 
         const { data: installed } = await selectMany(supabase, 'agents', ['id'] as const, { workspace_id: target.workspaceId, template_id: template.id }, { column: 'created_at' })
         if (installed?.length) return { imported: 0, inactive: 0, agentIds: installed.map(agent => agent.id), failed: [], warnings: [], alreadyInstalled: true }
     }
+
+    const keepOff = { keepRoutinesOff: target.keepRoutinesOff === true, keepWebhooksOff: target.keepWebhooksOff === true }
+    if ((keepOff.keepRoutinesOff || keepOff.keepWebhooksOff) && !(await supportsImportKeepOff(await getSpaceConnection(target.spaceId)))) throw new AppError('keepOffNeedsUpdate')
 
     const agents = agentsFromRow.parse(template.agents)
     const archives = archivesFromRow.parse(template.agent_archives)
@@ -76,6 +87,7 @@ export async function installTemplate(supabase: SupabaseClient<Database>, slug: 
                 templateId: template.id,
                 // An organization's own template is its words; only Rerun's are said under the workspace's brand.
                 rerunTexts: template.organization_id === null,
+                ...keepOff,
             })
             imported += 1
             if (agent.disabled_at) inactive += 1

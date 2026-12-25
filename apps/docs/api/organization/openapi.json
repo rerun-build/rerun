@@ -10271,6 +10271,14 @@
                                                     "format": "uuid",
                                                     "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
                                                     "type": "string"
+                                                },
+                                                "keepRoutinesOff": {
+                                                    "description": "Every scheduled task of its coworkers arrives switched off and stays off once their setup ends, until somebody switches it on. Defaults to false.",
+                                                    "type": "boolean"
+                                                },
+                                                "keepWebhooksOff": {
+                                                    "description": "Every webhook of its coworkers arrives switched off and stays off once their setup ends, until somebody switches it on. Defaults to false.",
+                                                    "type": "boolean"
                                                 }
                                             },
                                             "required": [
@@ -15156,6 +15164,14 @@
                                                     "format": "uuid",
                                                     "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
                                                     "type": "string"
+                                                },
+                                                "keepRoutinesOff": {
+                                                    "description": "Every scheduled task of its coworkers arrives switched off and stays off once their setup ends, until somebody switches it on. Defaults to false.",
+                                                    "type": "boolean"
+                                                },
+                                                "keepWebhooksOff": {
+                                                    "description": "Every webhook of its coworkers arrives switched off and stays off once their setup ends, until somebody switches it on. Defaults to false.",
+                                                    "type": "boolean"
                                                 }
                                             },
                                             "required": [
