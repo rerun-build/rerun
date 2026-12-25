@@ -353,15 +353,10 @@
     },
     "heroCta": "지금 무료로 시작",
     "finalCta": {
-        "proof": "{count}개 이상의 비즈니스가 Rerun 사용",
-        "titleLead": "<switch></switch> 요금제로 동료를 채용하세요",
-        "titleTail": "<mark>이미 결제하고 있는 그 요금제로.</mark>",
-        "steps": {
-            "plug": "구독 연결하기",
-            "hire": "동료 설정하기",
-            "run": "동료와 함께 비즈니스 운영하기"
-        },
-        "step": "{rank}. {label}"
+        "proof": "{count, number}명 이상이 Rerun을 믿어요",
+        "title": "첫 <chip>동료</chip>를 채용할 준비됐나요?",
+        "line": "이미 결제 중인 AI로 {trialDays}일 동안 동료 {agents}명에게 일을 맡겨 보세요. 카드는 오늘 등록하지만, {chargeDay}일째 전에는 아무것도 결제되지 않아요.",
+        "note": "오늘 {free} · 클릭 한 번으로 해지"
     },
     "footer": {
         "tagline": "이미 결제한 AI로 일하는 AI 동료. 노트북을 닫아도 하루 종일 일해요.",

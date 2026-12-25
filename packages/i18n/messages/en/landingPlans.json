@@ -2,7 +2,7 @@
     "_context": {
         "hero.crumb": "Breadcrumb above the title of the pricing page: the name of the page.",
         "hero.title": "H1 of the pricing page. \"price\" is the monthly price of the plan, e.g. \"$29\".",
-        "faqSub": "Line under the title of the pricing questions; \"the founders\" are shown in a block right below.",
+        "faqSub": "Line under the title of the pricing questions; \"the founders\" close the reviews just above, with their email and Discord.",
         "plans.discount": "Short badge on the yearly billing option: the saving, \"percent\" already written as a percentage, e.g. \"-17%\".",
         "plans.save": "Badge next to the yearly price, \"percent\" already written as a percentage, e.g. \"Save 17%\".",
         "plans.recommended": "Badge next to the name of the recommended plan.",
@@ -28,7 +28,7 @@
         "title": "{price}/month. Every Coworker included.",
         "lede": "One plan with unlimited Coworkers and seats, your own machine in the cloud and Rerun credits every month. Try it free for {trialDays} days."
     },
-    "faqSub": "Everything people ask about the bill. If yours is not in there, the founders are right below.",
+    "faqSub": "Everything people ask about the bill. If yours is not in there, ask the founders.",
     "plans": {
         "billingPeriod": "Billing period",
         "monthly": "Monthly",

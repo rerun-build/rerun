@@ -353,15 +353,10 @@
     },
     "heroCta": "Comece agora, grátis",
     "finalCta": {
-        "proof": "{count}+ empresas rodam no Rerun",
-        "titleLead": "Contrate coworkers no plano <switch></switch>",
-        "titleTail": "<mark>que você já paga.</mark>",
-        "steps": {
-            "plug": "Conecte sua assinatura",
-            "hire": "Monte seus coworkers",
-            "run": "Toque o negócio com coworkers"
-        },
-        "step": "{rank}. {label}"
+        "proof": "{count, number}+ usuários confiam no Rerun",
+        "title": "Pronto para contratar seu primeiro <chip>Coworker</chip>?",
+        "line": "{trialDays} dias para colocar {agents} Coworkers para trabalhar na IA que você já paga. Seu cartão é salvo hoje, e nada é cobrado antes do dia {chargeDay}.",
+        "note": "{free} hoje · cancele em um clique"
     },
     "footer": {
         "tagline": "Coworkers de IA que rodam na IA que você já paga. O dia todo, mesmo com o notebook fechado.",

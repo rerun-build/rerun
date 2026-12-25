@@ -353,15 +353,10 @@
     },
     "heroCta": "Hemen ücretsiz başlayın",
     "finalCta": {
-        "proof": "{count}+ işletme Rerun ile çalışıyor",
-        "titleLead": "Zaten ödediğiniz <switch></switch>",
-        "titleTail": "planıyla <mark>coworker'lar işe alın.</mark>",
-        "steps": {
-            "plug": "Aboneliğinizi bağlayın",
-            "hire": "Coworker'larınızı kurun",
-            "run": "İşinizi coworker'larla yürütün"
-        },
-        "step": "{rank}. {label}"
+        "proof": "{count, number}+ kullanıcı Rerun'a güveniyor",
+        "title": "İlk <chip>Coworker'ınızı</chip> işe almaya hazır mısınız?",
+        "line": "Zaten ödediğiniz AI ile {agents} Coworker'ı çalıştırmak için {trialDays} gün. Kartınız bugün kaydedilir ve {chargeDay}. günden önce hiçbir ücret alınmaz.",
+        "note": "Bugün {free} · tek tıkla iptal"
     },
     "footer": {
         "tagline": "Zaten ödediğiniz yapay zekâyla çalışan yapay zekâ coworker'ları. Gün boyu, dizüstünüz kapalıyken bile.",

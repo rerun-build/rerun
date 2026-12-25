@@ -386,127 +386,108 @@
         }
     },
     "faq": {
-        "label": "Sorular",
-        "title": "Sıkça sorulan <mark>sorular</mark>.",
-        "sub": "İnsanların ilk Coworker'larını işe almadan önce sorduğu her şey. Sorunuz burada yoksa kurucular hemen aşağıda.",
+        "title": "Denemeden önce sorular.",
+        "line": "İlk Coworker'ını işe almadan önce insanların sorduğu sorular.",
         "categories": {
-            "general": "Genel",
-            "how": "Nasıl çalışır",
-            "features": "Özellikler ve kullanım",
-            "billing": "Planlar ve faturalandırma"
-        },
-        "migrate": {
-            "label": "Tüm kurulumunuzu beş dakikada taşıyın.",
-            "aria": "Başka bir araçtan geliyorum"
-        },
-        "team": {
-            "role": "Kurucu ortak",
-            "title": "Hâlâ bir sorunuz mu var? <fade>Kuruculara sorun.</fade>",
-            "sub": "İki kişiyiz ve Rerun'ı kendimiz geliştiriyoruz. Bize e-posta gönderin ya da Discord'a gelip sorun.",
-            "email": "Kuruculara e-posta gönderin",
-            "discord": "Discord'a katılın"
+            "start": "Başlamadan önce",
+            "first": "İlk adımlar",
+            "runs": "Nasıl çalışır",
+            "plans": "Planlar ve ekip"
         },
         "items": {
-            "better": {
-                "question": "Aynı görevde bir Coworker neden Claude veya ChatGPT'den daha iyi?",
-                "answer": "Çünkü bir sohbet botu yanıtta durur. E-postayı yazar, ama sekmeyi açmak, metni kopyalamak, eski portala giriş yapıp göndermek yine size kalır. Bir Coworker'ın kendi bilgisayarı ve sizin uygulamalarınız vardır, bu yüzden bu adımları kendisi yapar ve siz hiçbir şey açmadan sabah 7'de kendiliğinden başlar."
+            "subscription": {
+                "question": "Zaten ödediğim AI'ı kullanabilir miyim?",
+                "answer": "Evet. Claude, ChatGPT, Grok, Gemini, Kimi veya Microsoft 365 Copilot planınızla giriş yapın ya da bir API anahtarı, OpenRouter, OpenCode veya açık kaynak bir model ekleyin. Bu çalıştırmalar Rerun kredinize hiç dokunmaz. Bağlayacak bir şey yok mu? Her plan kredi içerir, Coworker'larınız ilk gün başlar."
+            },
+            "usage": {
+                "question": "Kredilerimi veya Claude limitlerimi tüketir mi?",
+                "answer": "İşe bağlı: uzun bir görev kısa olandan çok daha fazla harcar. Düşük tutmak için zamanlanmış tek ve küçük bir işle başlayın, basit işlere daha hafif bir model verin ve yedek hesaplar ekleyin; böylece bir hesap limitine ulaşınca Coworker diğerine geçer. Rerun kredisi yalnızca siz açarsanız devreye girer."
+            },
+            "trial": {
+                "question": "Ücretsiz deneme nasıl işliyor?",
+                "answer": "{free} karşılığında {trialDays} gün, başlangıç için {trialCredits} Rerun kredisiyle. Web'de kart isteriz ve bugün hiçbir ücret almayız. Bitmeden bir gün önce e-posta göndeririz: {trialDays}. günden önce Faturalandırma bölümünde “Denemeyi iptal et” düğmesine tıklayın, hiçbir şey ödemezsiniz ve Coworker'larınız deneme bitene kadar çalışır."
+            },
+            "tools": {
+                "question": "Coworker'larım hangi araçları kullanabilir?",
+                "answer": "Stripe, HubSpot, Notion, Linear, Google Drive ve {connectors}+ araç daha, ayrıca her MCP sunucusu. Bir kez giriş yapar, her uygulamayı hangi Coworker'ların kullanacağını seçersiniz. Bağlayıcısı olmayan bir araç mı? Coworker onu, tıpkı sizin gibi, çalışma alanınızın bilgisayarındaki tarayıcıda açar."
+            },
+            "whiteLabel": {
+                "question": "Bir ajansım var. Rerun'ı kendi markamla satabilir miyim?",
+                "answer": "Evet. Beyaz etiketle Rerun sizin adınız, logonuz ve alan adınızla çalışır, her müşteriye bir çalışma alanı düşer. Ücretsiz denemenizi beyaz etiket sayfasından başlatın: {trialDays} gün boyunca {clientTrial, plural, one {bir müşteri çalışma alanı} other {# müşteri çalışma alanı}}, sona kadar hiçbir ücret alınmaz. Sonrasında en az {clientMin} müşteri çalışma alanı, her biri aylık {clientFrom}; büyüdükçe fiyat {clientFloor} değerine kadar iner.",
+                "link": "beyaz etiket sayfasından"
+            },
+            "safe": {
+                "question": "Verilerim güvende mi?",
+                "answer": "Çalışma alanınız, diğer tüm müşterilerden ayrılmış kendi bulut bilgisayarında çalışır. İçeriğinizle model eğitmiyoruz; kendi hesabımız üzerinden eriştiğimiz sağlayıcılar da onunla eğitim yapmayacak şekilde ayarlıdır. Kendi planınızı veya anahtarınızı bağladığınızda o sağlayıcının koşulları geçerlidir."
             },
             "flows": {
                 "question": "Zapier, Make veya n8n'den farkı ne?",
                 "answer": "Onlar sabit bir akışı adım adım yürütür, bir sayfa ya da e-posta değişince bozulur. Coworker ise bir hedefle çalışır: karşılaştığına uyum sağlar ve attığı her adımı size gösterir."
             },
+            "better": {
+                "question": "Aynı görevde bir Coworker neden Claude veya ChatGPT'den daha iyi?",
+                "answer": "Çünkü bir sohbet botu yanıtta durur. E-postayı yazar, ama sekmeyi açmak, metni kopyalamak, eski portala giriş yapıp göndermek yine size kalır. Bir Coworker'ın sizin uygulamalarınız ve çalışma alanınızın bulut bilgisayarı vardır; bu adımları kendisi yapar ve siz hiçbir şey açmadan sabah 7'de kendiliğinden başlar."
+            },
             "start": {
                 "question": "İlk olarak ne vereceğimi bilmiyorum. Nereden başlamalıyım?",
-                "answer": "Her hafta yeniden yaptığınız ve yapmaktan çekindiğiniz işi seçin: fatura takibi, gelen kutusunu ayıklama, pazartesi raporu. Bu sayfadaki örnekler insanların ilk devrettiği işlerdir."
+                "answer": "Her hafta yeniden yaptığınız ve yapmaktan çekindiğiniz işi seçin: fatura takibi, gelen kutusunu ayıklama, pazartesi raporu. Ya da kütüphaneden ajanslar, e-ticaret, SaaS, satış veya işe alım için hazırlanmış bir Coworker yükleyin ve çalışma şeklinize uymayanı değiştirin."
             },
             "code": {
                 "question": "Kod yazmayı bilmem gerekiyor mu?",
                 "answer": "Hayır. İşi sade sözcüklerle anlatın ya da hazır bir Coworker yükleyin. Skill'lerini kendisi yazar, ihtiyaç duyduğu uygulamaları kendisi bağlar."
             },
-            "readyMade": {
-                "question": "Hazır bir şeyle başlayabilir miyim?",
-                "answer": "Evet. Kütüphanede bir sektör için önceden hazırlanmış Coworker'lar var: ajanslar, e-ticaret, SaaS, satış, işe alım ve daha fazlası. Birini yükleyin, kendi uygulamalarınıza bağlayın ve sizin çalışma şeklinize uymayan kısımları değiştirin."
+            "api": {
+                "question": "Rerun'ı Claude, ChatGPT veya kendi kodumdan yönetebilir miyim?",
+                "answer": "Evet. Rerun'ı Claude, Claude Code, Codex, Cursor veya ChatGPT'de (Business, Enterprise ve Edu planları) özel bağlayıcı olarak ekleyin ya da bir API anahtarıyla kendi kodunuzdan çağırın, deneme sırasında da. Bir Coworker kendi webhook URL'sini de alabilir; böylece çalıştırmalarını başka bir uygulama başlatır."
             },
             "experts": {
                 "question": "Coworker'larımı benim yerime biri kurabilir mi?",
                 "answer": "Evet. Rerun uzmanları işi Coworker kurmak ve yüklemek olan kişilerdir; onlara göz atıp birini işe alabilirsiniz. Rerun'ı geliştiren ikimiz de Discord'da ücretsiz yanıt veriyoruz.",
                 "link": "uzmanları"
             },
-            "whiteLabel": {
-                "question": "Bir ajansım var. Rerun'ı kendi markamla satabilir miyim?",
-                "answer": "Evet. Beyaz etiketle Rerun sizin adınız, logonuz ve alan adınızla çalışır, her müşterinizin kendi çalışma alanı olur. Kurulum için kuruculara yazın."
-            },
-            "safe": {
-                "question": "Verilerim güvende mi?",
-                "answer": "Çalışma alanınızın, diğer müşterilerden ayrı kendi özel makinesi vardır ve verileriniz orada kalır. İçeriğinizle model eğitmiyoruz; model sağlayıcılarındaki hesabımız da yalnızca eğitim yapmayanlara izin verir."
-            },
-            "setup": {
-                "question": "Gerçekte neyi kurmam gerekiyor?",
-                "answer": "Bir kerelik üç şey. İşletmenizin zaten kullandığı uygulamaları bağlayın, bir Coworker işe alıp işini söyleyin, sonra ne zaman çalışması gerektiğini belirtin. Gerisini o halleder."
+            "together": {
+                "question": "Coworker'lar birlikte çalışabilir mi?",
+                "answer": "Evet. İşi birbirlerine devrederler: biri potansiyel müşterileri bulur, sonraki onlara yazar, üçüncüsü sonucu dosyalar. Bir kez istersiniz, zincir siz araya girmeden işler."
             },
             "howLong": {
                 "question": "İlk Coworker'ım ne kadar sürede çalışmaya başlar?",
-                "answer": "Birkaç dakikada. Hazır bir Coworker seçin ya da işi kendi sözlerinizle anlatın, bir iki araç bağlayın ve başlasın."
-            },
-            "where": {
-                "question": "Coworker'larım gerçekte nerede çalışır?",
-                "answer": "Bulutta, Avrupa veya Kuzey Amerika'da, kendi makinelerinde: her çalışma alanı için bir tane, herkesten yalıtılmış. Her zaman açıktır ve dosyaları, belleği ve veritabanları onun içinde kalır."
-            },
-            "selfHost": {
-                "question": "Rerun'ı kendim barındırabilir miyim?",
-                "answer": "Evet. Rerun, AGPL-3.0 lisansı altında açık kaynaktır ve Docker ile kendi bilgisayarınızda ya da sunucunuzda çalışır."
+                "answer": "Birkaç dakika. AI'ınızı bağlayın, işi bir cümleyle anlatın ya da hazır bir Coworker seçin, bir iki araç bağlayın ve ne zaman çalışacağını söyleyin. Gerisini o halleder."
             },
             "laptop": {
                 "question": "Dizüstü bilgisayarım kapalıyken çalışmaya devam eder mi?",
-                "answer": "Evet. Coworker'larınız bulutta, hiç uyumayan kendi makinelerinde yaşar. Dizüstünüzü kapatın, yatın: sabah 7 çalıştırması yine gerçekleşir ve döndüğünüzde sonuç orada olur."
+                "answer": "Evet. Coworker'larınız çalışma alanınızın buluttaki, hiç uyumayan bilgisayarında çalışır. Dizüstünüzü kapatın, yatın: sabah 7 çalıştırması yine gerçekleşir ve döndüğünüzde sonuç orada olur."
+            },
+            "computer": {
+                "question": "Coworker benim bilgisayarımı kullanabilir mi?",
+                "answer": "Evet, bağlarsanız. Masaüstü uygulamasını yükleyip giriş yapın; uygulama açıkken Coworker'larınız orada komut çalıştırabilir, her yeni program sizin “İzin ver” onayınızı bekler. Video düzenleme, yerel modeller veya GPU için kullanışlı. O bilgisayar kapalıyken bulutta çalışmaya devam ederler."
+            },
+            "where": {
+                "question": "Coworker'larım gerçekte nerede çalışır?",
+                "answer": "Çalışma alanınızın buluttaki kendi bilgisayarında; Avrupa'da (Almanya, Finlandiya, Fransa veya Polonya) ya da Kuzey Amerika'da (Kanada veya ABD). Coworker'larınız onu paylaşır, diğer tüm müşterilerden ayrılmıştır; dosyaları, bellekleri ve veritabanları orada kalır."
+            },
+            "unwanted": {
+                "question": "Bir Coworker yanlış bir şey yaparsa ya da takılırsa ne olur?",
+                "answer": "Varsayılan olarak para harcamak ya da müşteriye e-posta atmak gibi önemli her şeyden önce sorar; bunu Coworker başına kapatabilirsiniz. Bir hata, soru veya onay size bildirim olarak, açarsanız e-postayla da ulaşır. Bekler, ekibinizden herkes yanıtlayabilir ve kaldığı yerden devam eder."
+            },
+            "phone": {
+                "question": "Rerun'ı telefonumdan kullanabilir miyim?",
+                "answer": "Evet. Rerun'ın App Store ve Google Play'de kendi uygulaması var: pano, konuşmalar ve onaylar, küçük ekran için tasarlandı. Bir Coworker onayınızı beklediğinde doğrudan bildirimden onaylayın."
+            },
+            "watch": {
+                "question": "Çalışmalarını izleyip kontrolü alabilir miyim?",
+                "answer": "Evet. Her Coworker canlı güncellenen tek bir panoda, her çalıştırmanın tam geçmişiyle. Ekranını açıp fareyi alın, girişi kendiniz yapın ya da bir alanı düzeltin, sonra geri verin: o sayfadan devam eder."
             },
             "memory": {
                 "question": "Bir Coworker çalıştırmalar arasında işimi hatırlar mı?",
                 "answer": "Evet, değerinin çoğu da buradan gelir. Kendi dosyalarını, kendi notlarını ve teklifiniz, pazarınız ve müşterileriniz hakkında öğrendiklerini saklar; böylece siz iki kez söylemeden Acme'nin 60 günde ödediğini bilir. Pazartesi bir sohbet botu sıfırdan başlar; Coworker'ınız haftalardır doldurduğu dosyayı açar."
             },
-            "unwanted": {
-                "question": "Bir Coworker istemediğim bir şey yaparsa ne olur?",
-                "answer": "Önce durur ve sorar. Para harcamak, müşteriye e-posta atmak, bir şeyi silmek gibi ağır işlerden önce durur, onayınızı bekler. Her çalıştırma panoda olduğu için sonradan göremeyeceğiniz hiçbir şey olmaz."
-            },
-            "tools": {
-                "question": "Coworker'larım hangi araçları kullanabilir?",
-                "answer": "Stripe, HubSpot, Notion, Linear, Google Drive ve {connectors}+ araç daha, ayrıca her MCP sunucusu. Coworker'ınız işi için gerekenleri kendi bağlar. Bağlayıcısı olmayanları bile kullanır: tıpkı sizin gibi, kendi bilgisayarında açar."
-            },
-            "together": {
-                "question": "Coworker'lar birlikte çalışabilir mi?",
-                "answer": "Evet. İşi birbirlerine devrederler: biri potansiyel müşterileri bulur, sonraki onlara yazar, üçüncüsü sonucu dosyalar. Bir kez istersiniz, zincir siz araya girmeden işler."
+            "billing": {
+                "question": "Faturalandırma nasıl işliyor? Kişi başına mı ödüyorum?",
+                "answer": "Asla kişi başına değil. Ayda {price} bir çalışma alanını kapsar: sınırsız Coworker, kendi bulut bilgisayarı ve istediğiniz kadar ekip arkadaşı. Başka bir işletmeniz mi var? Aynı girişle, kendi planı olan ikinci bir çalışma alanı açın. Faturalandırma bölümünden istediğiniz zaman iptal edin; ödenmiş ay iade edilmez."
             },
             "team": {
                 "question": "Bütün ekibim kullanabilir mi?",
                 "answer": "Evet, istediğiniz kadar ekip arkadaşı, ek ücret yok. Herkes aynı panoyu paylaşır, bekleyen Coworker'a herkes yanıt verebilir; biri ayrılınca belleği ve skill'leri çalışma alanında kalır."
-            },
-            "watch": {
-                "question": "Çalışmalarını canlı izleyebilir miyim?",
-                "answer": "Evet, tüm fikir bu. Her Coworker tek panoda, çalışırken gerçek zamanlı güncellenir. Ayrıntı için her çalıştırmanın tam geçmişi hazır."
-            },
-            "takeOver": {
-                "question": "Bir çalıştırmanın ortasında kontrolü alabilir miyim?",
-                "answer": "Evet. Ekranını açın, fareyi alın: girişi kendiniz yapın, yanlış doldurduğu alanı düzeltin, sonra geri verin. O sayfadan devam eder."
-            },
-            "wrong": {
-                "question": "Bir şeyler ters gittiğinde nasıl haberim olur?",
-                "answer": "Size söyler. Başarısız çalıştırma, bir soru, bekleyen onay, bağlantısı kopan uygulama: her biri Coworker'ı panoda öne çıkarır, e-postayla ya da bildirimle size ulaşır. Hangilerini istediğinizi siz seçersiniz."
-            },
-            "stuck": {
-                "question": "Ben yokken bir Coworker takılırsa ne olur?",
-                "answer": "Bekler, ekibinizden biri yanıtlar. Saniyeler sonra kaldığı yerden devam eder. Kendi başına yanıtlaması için kurallar da bırakabilirsiniz; yalnızca vermek istediğiniz kararlar için bekler."
-            },
-            "phone": {
-                "question": "Rerun'ı telefonumdan kullanabilir miyim?",
-                "answer": "Evet. Rerun'ın App Store ve Google Play'de kendi uygulaması var: pano, konuşmalar, onaylar, küçük ekrana göre."
-            },
-            "billing": {
-                "question": "Faturalandırma nasıl işliyor? Kişi başına mı ödüyorum?",
-                "answer": "Asla kişi başına değil. Ayda {price}: sınırsız Coworker, özel makineleri ve çalışma alanında istediğiniz kadar ekip arkadaşı, ek ücret yok. Sizinle büyüyen tek şey Rerun krediniz. Yalnızca barındırdığımız modeller için değil: Coworker'larınızın {connectors}+ araca yaptığı istekleri de öder."
-            },
-            "subscription": {
-                "question": "Claude veya ChatGPT aboneliği gerekli mi?",
-                "answer": "Hayır. Her plan barındırdığımız modellerde kredi içerir; Coworker'larınız ilk günden, hiçbir şey bağlamadan çalışır. Kendi Claude veya ChatGPT planınızı bağlamak, zaten ödüyorsanız içindir: o çalıştırmalar bizde size maliyet çıkarmaz, saymayız da."
             },
             "models": {
                 "question": "Hangi AI modellerini kullanabilirim?",
@@ -514,12 +495,27 @@
             },
             "data": {
                 "question": "E-postalar, telefon numaraları ve diğer veriler ne kadar tutar?",
-                "answer": "Rerun kredinizden düşer ve e-posta ya da telefon numarası yalnızca bulunduğunda ücretlenir. Aramadan önce Coworker'ınız maliyeti söyler, onayınızı bekler. Abone olunacak veri sağlayıcısı yok."
+                "answer": "Rerun kredinizden düşer ve e-posta ya da telefon numarası yalnızca bulunduğunda ücretlenir. Aramadan önce Coworker'ınız maliyeti gösterir ve onayınızı bekler; “Her zaman izin ver” seçiliyse beklemez. Abone olunacak veri sağlayıcısı yok."
             },
             "social": {
                 "question": "LinkedIn ve WhatsApp dahil mi?",
-                "answer": "Bunlar ayrı satılan ücretli eklentiler. Lead zenginleştirme kendi Apollo, Clay veya Prospeo hesabınızla da çalışır."
+                "answer": "Bunlar ücretli eklentiler, her biri ayda {addOn}. Lead zenginleştirme kendi Apollo, Clay veya Prospeo hesabınızla da çalışır."
+            },
+            "selfHost": {
+                "question": "Rerun'ı kendim barındırabilir miyim?",
+                "answer": "Evet. Rerun, AGPL-3.0 lisansı altında açık kaynaktır ve Docker ile kendi bilgisayarınızda ya da sunucunuzda çalışır."
+            },
+            "shutdown": {
+                "question": "Rerun kapanırsa ne olur?",
+                "answer": "Rerun, AGPL-3.0 altında açık kaynaktır. Kod GitHub'da herkese açıktır ve herkes onu Docker ile kendi sunucusunda çalıştırabilir; yani yazılım bizim ayakta kalmamıza bağlı değildir."
             }
+        },
+        "team": {
+            "role": "Kurucu ortak",
+            "title": "Hâlâ bir sorunuz mu var? <fade>Kuruculara sorun.</fade>",
+            "sub": "İki kişiyiz ve Rerun'ı kendimiz geliştiriyoruz. Bize e-posta gönderin ya da Discord'a gelip sorun.",
+            "email": "Kuruculara e-posta gönderin",
+            "discord": "Discord'a katılın"
         }
     },
     "foreman": {

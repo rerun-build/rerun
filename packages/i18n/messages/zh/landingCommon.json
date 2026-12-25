@@ -353,15 +353,10 @@
     },
     "heroCta": "立即免费开始",
     "finalCta": {
-        "proof": "{count}+ 家企业在使用 Rerun",
-        "titleLead": "雇佣同事，就用 <switch></switch>",
-        "titleTail": "套餐，<mark>您已经在付费了。</mark>",
-        "steps": {
-            "plug": "接入您的订阅",
-            "hire": "设置您的同事",
-            "run": "让同事帮您经营业务"
-        },
-        "step": "{rank}. {label}"
+        "proof": "{count, number}+ 位用户信赖 Rerun",
+        "title": "准备好雇用您的第一位<chip>同事</chip>了吗？",
+        "line": "{trialDays} 天，让 {agents} 位同事用您已付费的 AI 开工。今天绑定银行卡，第 {chargeDay} 天之前不收取任何费用。",
+        "note": "今天 {free} · 一键取消"
     },
     "footer": {
         "tagline": "用您已付费的 AI 工作的 AI 同事。全天候运行，合上笔记本也照常工作。",

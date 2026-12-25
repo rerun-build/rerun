@@ -353,15 +353,10 @@
     },
     "heroCta": "Bắt đầu miễn phí ngay",
     "finalCta": {
-        "proof": "Hơn {count} doanh nghiệp đang chạy trên Rerun",
-        "titleLead": "Thuê coworker trên <switch></switch>",
-        "titleTail": "gói <mark>bạn đã trả tiền sẵn.</mark>",
-        "steps": {
-            "plug": "Kết nối gói của bạn",
-            "hire": "Thiết lập coworker",
-            "run": "Vận hành doanh nghiệp cùng coworker"
-        },
-        "step": "{rank}. {label}"
+        "proof": "{count, number}+ người dùng tin tưởng Rerun",
+        "title": "Sẵn sàng thuê <chip>coworker</chip> đầu tiên?",
+        "line": "{trialDays} ngày để {agents} coworker làm việc trên AI bạn đã trả tiền. Thẻ được lưu hôm nay, và không bị trừ tiền trước ngày {chargeDay}.",
+        "note": "{free} hôm nay · hủy bằng một cú nhấp"
     },
     "footer": {
         "tagline": "Coworker AI chạy trên AI bạn đã trả tiền. Cả ngày, kể cả khi bạn gập laptop.",

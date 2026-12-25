@@ -353,15 +353,10 @@
     },
     "heroCta": "Începeți acum gratuit",
     "finalCta": {
-        "proof": "{count}+ afaceri folosesc Rerun",
-        "titleLead": "Angajați coworkeri pe planul <switch></switch>",
-        "titleTail": "<mark>pe care îl plătiți deja.</mark>",
-        "steps": {
-            "plug": "Conectați abonamentul",
-            "hire": "Configurați coworkerii",
-            "run": "Conduceți afacerea cu coworkeri"
-        },
-        "step": "{rank}. {label}"
+        "proof": "{count, number}+ de utilizatori cred în Rerun",
+        "title": "Gata să angajați primul <chip>Coworker</chip>?",
+        "line": "{trialDays} zile ca {agents} Coworkeri să lucreze pe AI-ul pe care îl plătiți deja. Cardul se salvează azi și nu se încasează nimic înainte de ziua {chargeDay}.",
+        "note": "{free} azi · anulați dintr-un clic"
     },
     "footer": {
         "tagline": "Coworkeri AI care lucrează pe AI-ul pe care îl plătiți deja. Toată ziua, chiar și cu laptopul închis.",

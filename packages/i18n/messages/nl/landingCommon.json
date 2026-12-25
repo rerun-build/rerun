@@ -353,15 +353,10 @@
     },
     "heroCta": "Begin gratis",
     "finalCta": {
-        "proof": "{count}+ bedrijven draaien op Rerun",
-        "titleLead": "Huur coworkers in op het <switch></switch>",
-        "titleTail": "abonnement <mark>waar je al voor betaalt.</mark>",
-        "steps": {
-            "plug": "Koppel je abonnement",
-            "hire": "Stel je Coworkers in",
-            "run": "Run je bedrijf met coworkers"
-        },
-        "step": "{rank}. {label}"
+        "proof": "{count, number}+ gebruikers vertrouwen op Rerun",
+        "title": "Klaar om je eerste <chip>Coworker</chip> aan te nemen?",
+        "line": "{trialDays} dagen om {agents} Coworkers aan het werk te zetten op de AI waar je al voor betaalt. Je kaart wordt vandaag opgeslagen, en vóór dag {chargeDay} wordt er niets afgeschreven.",
+        "note": "{free} vandaag · opzeggen met één klik"
     },
     "footer": {
         "tagline": "AI-coworkers die draaien op de AI waar je al voor betaalt. De hele dag, ook met je laptop dicht.",

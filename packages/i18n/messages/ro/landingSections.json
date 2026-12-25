@@ -386,127 +386,108 @@
         }
     },
     "faq": {
-        "label": "Întrebări",
-        "title": "Întrebări <mark>frecvente</mark>.",
-        "sub": "Tot ce întreabă oamenii înainte să angajeze primul Coworker. Nu găsiți răspunsul? Fondatorii sunt chiar mai jos.",
+        "title": "Întrebări înainte de perioada de probă.",
+        "line": "Ce întreabă oamenii înainte să angajeze primul Coworker.",
         "categories": {
-            "general": "General",
-            "how": "Cum funcționează",
-            "features": "Funcții și utilizare",
-            "billing": "Planuri și facturare"
-        },
-        "migrate": {
-            "label": "Mutați toată configurația în cinci minute.",
-            "aria": "Veniți de la alt instrument"
-        },
-        "team": {
-            "role": "Cofondator",
-            "title": "Mai aveți o întrebare? <fade>Întrebați fondatorii.</fade>",
-            "sub": "Suntem doi și construim Rerun singuri. Scrieți-ne sau veniți să întrebați pe Discord.",
-            "email": "Scrieți fondatorilor",
-            "discord": "Intrați pe Discord"
+            "start": "Înainte să începeți",
+            "first": "Primii pași",
+            "runs": "Cum rulează",
+            "plans": "Planuri și echipă"
         },
         "items": {
-            "better": {
-                "question": "De ce e un Coworker mai bun decât Claude sau ChatGPT la aceeași sarcină?",
-                "answer": "Pentru că un chatbot se oprește la răspuns. Scrie e-mailul, iar dumneavoastră tot deschideți fila, copiați textul, intrați în vechiul portal și îl trimiteți. Un Coworker are propriul computer și aplicațiile dumneavoastră, deci face singur acești pași și pornește singur la 7 dimineața, fără să deschideți nimic."
+            "subscription": {
+                "question": "Pot folosi AI-ul pe care îl plătesc deja?",
+                "answer": "Da. Conectați-vă cu planul Claude, ChatGPT, Grok, Gemini, Kimi sau Microsoft 365 Copilot ori adăugați o cheie API, OpenRouter, OpenCode sau un model open source. Acele rulări nu ating creditul Rerun. Nimic de conectat? Fiecare plan include credit, deci Coworkerii pornesc din prima zi."
+            },
+            "usage": {
+                "question": "Îmi va consuma creditele sau limitele Claude?",
+                "answer": "Depinde de sarcină: una lungă consumă mult mai mult decât una scurtă. Ca să țineți consumul jos, începeți cu o singură sarcină mică programată, dați sarcinilor simple un model mai ușor și adăugați conturi de rezervă, ca un Coworker să treacă pe alt cont când unul își atinge limita. Creditul Rerun intervine doar dacă îl activați."
+            },
+            "trial": {
+                "question": "Cum funcționează proba gratuită?",
+                "answer": "{trialDays} zile pentru {free}, cu {trialCredits} de credite Rerun la început. Pe web cerem un card și nu încasăm nimic azi. Vă scriem cu o zi înainte de final: apăsați „Anulați proba” în „Facturare” înainte de ziua {trialDays} și nu plătiți nimic, iar Coworkerii rulează până la finalul probei."
+            },
+            "tools": {
+                "question": "Ce instrumente pot folosi Coworkerii mei?",
+                "answer": "Stripe, HubSpot, Notion, Linear, Google Drive și încă peste {connectors}, plus orice server MCP. Vă conectați o dată și alegeți ce Coworkeri folosesc fiecare aplicație. Un instrument fără conector? Coworkerul îl deschide în browserul computerului din spațiul de lucru, cum ați face dumneavoastră."
+            },
+            "whiteLabel": {
+                "question": "Conduc o agenție. Pot vinde Rerun sub propriul brand?",
+                "answer": "Da. Cu white label, Rerun rulează sub numele, logoul și domeniul dumneavoastră, cu un spațiu de lucru pentru fiecare client. Începeți proba gratuită pe pagina white label: {trialDays} zile cu {clientTrial, plural, one {un spațiu de lucru pentru client} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}}, fără nicio plată până la final. Apoi, de la {clientMin} spații de lucru pentru clienți, cu {clientFrom} fiecare pe lună, până la {clientFloor} pe măsură ce creșteți.",
+                "link": "pagina white label"
+            },
+            "safe": {
+                "question": "Sunt datele în siguranță?",
+                "answer": "Spațiul de lucru rulează pe propriul computer în cloud, izolat de toți ceilalți clienți. Nu antrenăm modele pe conținutul dumneavoastră, iar furnizorii la care ajungem prin contul nostru sunt setați să nu antreneze nici ei pe el. Când conectați propriul plan sau propria cheie, se aplică termenii acelui furnizor."
             },
             "flows": {
                 "question": "Prin ce diferă de Zapier, Make sau n8n?",
                 "answer": "Acelea rulează un flux fix, pas cu pas, și se strică când se schimbă o pagină sau un e-mail. Un Coworker pornește de la un obiectiv: se adaptează la ce găsește și vă arată fiecare pas."
             },
+            "better": {
+                "question": "De ce e un Coworker mai bun decât Claude sau ChatGPT la aceeași sarcină?",
+                "answer": "Pentru că un chatbot se oprește la răspuns. Scrie e-mailul, iar dumneavoastră tot deschideți fila, copiați textul, intrați în vechiul portal și îl trimiteți. Un Coworker are aplicațiile dumneavoastră și computerul în cloud al spațiului de lucru, deci face singur acești pași și pornește singur la 7 dimineața, fără să deschideți nimic."
+            },
             "start": {
                 "question": "Nu știu ce să-i dau mai întâi. De unde încep?",
-                "answer": "Luați ce refaceți în fiecare săptămână și vă displace: urmărirea facturilor, sortarea inboxului, raportul de luni. Exemplele de pe pagină sunt primele pe care le predau oamenii."
+                "answer": "Luați ce refaceți în fiecare săptămână și vă displace: urmărirea facturilor, sortarea inboxului, raportul de luni. Sau instalați din bibliotecă un Coworker gata făcut, pentru agenții, e-commerce, SaaS, vânzări sau recrutare, și schimbați ce nu se potrivește cu felul în care lucrați."
             },
             "code": {
                 "question": "Trebuie să știu să programez?",
                 "answer": "Nu. Descrieți sarcina în cuvinte simple sau instalați un Coworker gata făcut. Își scrie singur skill-urile și conectează aplicațiile de care are nevoie."
             },
-            "readyMade": {
-                "question": "Pot porni de la ceva gata făcut?",
-                "answer": "Da. Biblioteca are Coworkeri făcuți pentru o meserie: agenții, e-commerce, SaaS, vânzări, recrutare și altele. Instalați unul, legați-l de aplicațiile dumneavoastră și schimbați ce nu se potrivește cu felul în care lucrați."
+            "api": {
+                "question": "Pot controla Rerun din Claude, ChatGPT sau propriul cod?",
+                "answer": "Da. Adăugați Rerun ca conector personalizat în Claude, Claude Code, Codex, Cursor sau ChatGPT (planurile Business, Enterprise și Edu) ori apelați-l din propriul cod cu o cheie API, chiar și în perioada de probă. Un Coworker poate avea și propriul URL de webhook, ca o altă aplicație să-i pornească rulările."
             },
             "experts": {
                 "question": "Îmi poate configura cineva Coworkerii?",
                 "answer": "Da. Există experți Rerun care construiesc și instalează Coworkeri ca meserie: îi răsfoiți și angajați unul. Noi doi, cei care construim Rerun, răspundem gratuit și pe Discord.",
                 "link": "experți"
             },
-            "whiteLabel": {
-                "question": "Conduc o agenție. Pot vinde Rerun sub propriul brand?",
-                "answer": "Da. Cu white label, Rerun rulează sub numele, logoul și domeniul dumneavoastră, cu un spațiu de lucru pentru fiecare client. Scrieți fondatorilor pentru configurare."
-            },
-            "safe": {
-                "question": "Sunt datele în siguranță?",
-                "answer": "Spațiul de lucru are propria mașină privată, izolată de ceilalți clienți, iar datele rămân în ea. Nu antrenăm modele pe conținutul dumneavoastră, iar contul nostru la furnizorii de modele îi acceptă doar pe cei care nu antrenează pe el."
-            },
-            "setup": {
-                "question": "Ce trebuie să configurez de fapt?",
-                "answer": "Trei lucruri, o singură dată. Conectați aplicațiile pe care le folosiți deja, angajați un Coworker și spuneți-i ce are de făcut, apoi stabiliți când rulează. Restul îl preia el."
+            "together": {
+                "question": "Pot Coworkerii să lucreze împreună?",
+                "answer": "Da. Își predau munca: unul găsește leadurile, următorul le scrie, al treilea arhivează rezultatul. Cereți o singură dată, iar lanțul merge fără dumneavoastră la mijloc."
             },
             "howLong": {
                 "question": "Cât durează până lucrează primul Coworker?",
-                "answer": "Câteva minute. Alegeți un Coworker gata făcut sau descrieți sarcina cu cuvintele dumneavoastră, conectați un instrument sau două și pornește."
-            },
-            "where": {
-                "question": "Unde rulează de fapt Coworkerii mei?",
-                "answer": "Pe propria mașină în cloud, în Europa sau America de Nord, una per spațiu de lucru, izolată de toți ceilalți. Mereu pornită, cu fișierele, memoria și bazele de date înăuntru."
-            },
-            "selfHost": {
-                "question": "Pot găzdui Rerun singur?",
-                "answer": "Da. Rerun este open source sub AGPL-3.0 și rulează pe propriul computer sau server cu Docker."
+                "answer": "Câteva minute. Conectați AI-ul, descrieți sarcina într-o propoziție sau alegeți un Coworker gata făcut, conectați un instrument sau două și spuneți când să ruleze. Restul îl preia el."
             },
             "laptop": {
                 "question": "Continuă să ruleze când laptopul e închis?",
-                "answer": "Da. Coworkerii trăiesc pe propria mașină în cloud, care nu doarme niciodată. Închideți laptopul, culcați-vă: rularea de la 7 dimineața are loc oricum, iar rezultatul vă așteaptă."
+                "answer": "Da. Coworkerii rulează pe computerul spațiului de lucru în cloud, care nu doarme niciodată. Închideți laptopul, culcați-vă: rularea de la 7 dimineața are loc oricum, iar rezultatul vă așteaptă când reveniți."
+            },
+            "computer": {
+                "question": "Poate un Coworker să-mi folosească computerul?",
+                "answer": "Da, dacă îl conectați. Instalați aplicația desktop, conectați-vă, iar Coworkerii pot rula comenzi acolo cât aplicația e deschisă, fiecare program nou așteptând „Permiteți” de la dumneavoastră. Util pentru editare video, modele locale sau un GPU. Când acel computer e oprit, ei lucrează mai departe în cloud."
+            },
+            "where": {
+                "question": "Unde rulează de fapt Coworkerii mei?",
+                "answer": "Pe computerul propriu al spațiului de lucru în cloud, în Europa (Germania, Finlanda, Franța sau Polonia) ori America de Nord (Canada sau SUA). Coworkerii îl împart, e izolat de toți ceilalți clienți, iar fișierele, memoria și bazele lor de date rămân pe el."
+            },
+            "unwanted": {
+                "question": "Ce se întâmplă dacă un Coworker greșește sau se blochează?",
+                "answer": "Implicit, întreabă înainte de orice cu urmări, ca o cheltuială sau un e-mail către un client, iar asta se poate dezactiva pentru fiecare Coworker. Un eșec, o întrebare sau o aprobare vă ajunge ca notificare sau, dacă activați opțiunea, prin e-mail. Așteaptă, oricine din echipă poate răspunde și reia de unde s-a oprit."
+            },
+            "phone": {
+                "question": "Pot folosi Rerun de pe telefon?",
+                "answer": "Da. Rerun are propria aplicație în App Store și în Google Play: panoul, conversațiile și aprobările, făcute pentru ecranul mic. Când un Coworker are nevoie de acordul dumneavoastră, aprobați direct din notificare."
+            },
+            "watch": {
+                "question": "Îi pot urmări lucrând și prelua controlul?",
+                "answer": "Da. Fiecare Coworker e pe același panou, actualizat în timp real, cu istoricul complet al fiecărei rulări. Deschideți-i ecranul ca să luați mouse-ul, să vă conectați sau să corectați un câmp, apoi îi dați înapoi controlul: continuă de pe pagina aceea."
             },
             "memory": {
                 "question": "Își amintește un Coworker afacerea mea între rulări?",
                 "answer": "Da, și aici stă cea mai mare parte din valoare. Își păstrează fișierele, notițele și ce a învățat despre oferta, piața și clienții dumneavoastră, așa că știe că Acme plătește la 60 de zile fără să-i spuneți de două ori. Luni, un chatbot pornește de la zero; Coworkerul dumneavoastră deschide dosarul completat de săptămâni."
             },
-            "unwanted": {
-                "question": "Ce se întâmplă dacă un Coworker face ceva ce nu voiam?",
-                "answer": "Se oprește și întreabă întâi. Înainte de orice cu urmări, ca o cheltuială, un e-mail către un client sau o ștergere, face pauză și așteaptă acordul dumneavoastră. Iar fiecare rulare apare pe panou, deci nimic nu se petrece pe ascuns."
-            },
-            "tools": {
-                "question": "Ce instrumente pot folosi Coworkerii mei?",
-                "answer": "Stripe, HubSpot, Notion, Linear, Google Drive și încă peste {connectors}, plus orice server MCP, iar Coworkerul le conectează singur pe cele de care are nevoie. Folosește chiar și instrumentele fără conector: le deschide pe propriul computer, ca dumneavoastră."
-            },
-            "together": {
-                "question": "Pot Coworkerii să lucreze împreună?",
-                "answer": "Da. Își predau munca: unul găsește leadurile, următorul le scrie, al treilea arhivează rezultatul. Cereți o singură dată, iar lanțul merge fără dumneavoastră la mijloc."
+            "billing": {
+                "question": "Cum funcționează facturarea? Plătesc per persoană?",
+                "answer": "Niciodată per persoană. {price} pe lună acoperă un spațiu de lucru: Coworkeri nelimitați, propriul computer în cloud și oricâți colegi doriți. O altă afacere? Deschideți un al doilea spațiu de lucru cu propriul plan, cu aceeași conectare. Anulați oricând din „Facturare”; o lună deja plătită nu se rambursează."
             },
             "team": {
                 "question": "Îl poate folosi toată echipa?",
                 "answer": "Da, cu oricâți colegi doriți, fără cost în plus. Toți împart același panou, oricine poate răspunde unui Coworker care așteaptă, iar memoria și skill-urile lui rămân în spațiul de lucru când cineva pleacă."
-            },
-            "watch": {
-                "question": "Îi pot urmări lucrând, în direct?",
-                "answer": "Da, asta e toată ideea. Fiecare Coworker e pe același panou, actualizat în timp real cât lucrează, cu istoricul complet al fiecărei rulări când vreți detaliile."
-            },
-            "takeOver": {
-                "question": "Pot prelua controlul în mijlocul unei rulări?",
-                "answer": "Da. Deschideți ecranul lui și luați mouse-ul: conectați-vă singur, corectați câmpul greșit, apoi îi dați din nou controlul. Continuă de pe pagina aceea."
-            },
-            "wrong": {
-                "question": "Cum aflu când ceva nu merge bine?",
-                "answer": "Vă spune el. O rulare eșuată, o întrebare, o aprobare în așteptare, o aplicație deconectată: fiecare scoate Coworkerul în evidență pe panou și vă ajunge prin e-mail sau notificare, cum alegeți."
-            },
-            "stuck": {
-                "question": "Ce se întâmplă dacă un Coworker se blochează cât sunt plecat?",
-                "answer": "Așteaptă, iar oricine din echipă îi poate răspunde. Reia exact de unde s-a oprit, după câteva secunde. Îi puteți lăsa și reguli ca să răspundă singur, așa că așteaptă doar deciziile pe care vreți să le luați dumneavoastră."
-            },
-            "phone": {
-                "question": "Pot folosi Rerun de pe telefon?",
-                "answer": "Da. Rerun are propria aplicație în App Store și în Google Play: panoul, conversațiile și aprobările, făcute pentru ecranul mic."
-            },
-            "billing": {
-                "question": "Cum funcționează facturarea? Plătesc per persoană?",
-                "answer": "Niciodată per persoană. Cu {price} pe lună aveți Coworkeri nelimitați, mașina lor privată și oricâți colegi doriți în spațiul de lucru, fără cost în plus. Singurul lucru care crește odată cu dumneavoastră este creditul Rerun. Și nu e doar pentru modelele găzduite de noi: plătește și cererile Coworkerilor către cele peste {connectors} de instrumente."
-            },
-            "subscription": {
-                "question": "Este nevoie de un abonament Claude sau ChatGPT?",
-                "answer": "Nu. Fiecare plan vine cu credit pentru modelele găzduite de noi, deci Coworkerii lucrează din prima zi, fără nimic de conectat. Abonamentul propriu Claude sau ChatGPT e pentru cine plătește deja unul: acele rulări nu vă costă nimic la noi și nu le numărăm niciodată."
             },
             "models": {
                 "question": "Ce modele AI pot folosi?",
@@ -514,12 +495,27 @@
             },
             "data": {
                 "question": "Cât costă e-mailurile, numerele de telefon și alte date?",
-                "answer": "Se scad din creditul Rerun, iar un e-mail sau un număr de telefon se plătește doar dacă e găsit. Înainte de o căutare, Coworkerul vă spune cât costă și așteaptă acordul dumneavoastră. Niciun furnizor de date la care să vă abonați."
+                "answer": "Se scad din creditul Rerun, iar un e-mail sau un număr de telefon se plătește doar dacă e găsit. Înainte de o căutare, Coworkerul vă arată cât costă și așteaptă acordul dumneavoastră, dacă nu l-ați setat pe „Permiteți mereu”. Niciun furnizor de date la care să vă abonați."
             },
             "social": {
                 "question": "LinkedIn și WhatsApp sunt incluse?",
-                "answer": "Sunt suplimente plătite, vândute separat. Îmbogățirea leadurilor poate merge și pe propriul cont Apollo, Clay sau Prospeo."
+                "answer": "Sunt suplimente plătite, {addOn} pe lună fiecare. Îmbogățirea leadurilor poate merge și pe propriul cont Apollo, Clay sau Prospeo."
+            },
+            "selfHost": {
+                "question": "Pot găzdui Rerun singur?",
+                "answer": "Da. Rerun este open source sub AGPL-3.0 și rulează pe propriul computer sau server cu Docker."
+            },
+            "shutdown": {
+                "question": "Ce se întâmplă dacă Rerun se închide?",
+                "answer": "Rerun este open source sub AGPL-3.0. Codul e public pe GitHub și oricine îl poate rula pe propriul server cu Docker, deci software-ul nu depinde de faptul că rămânem noi în afaceri."
             }
+        },
+        "team": {
+            "role": "Cofondator",
+            "title": "Mai aveți o întrebare? <fade>Întrebați fondatorii.</fade>",
+            "sub": "Suntem doi și construim Rerun singuri. Scrieți-ne sau veniți să întrebați pe Discord.",
+            "email": "Scrieți fondatorilor",
+            "discord": "Intrați pe Discord"
         }
     },
     "foreman": {

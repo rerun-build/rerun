@@ -353,15 +353,10 @@
     },
     "heroCta": "Commencer gratuitement",
     "finalCta": {
-        "proof": "{count}+ entreprises tournent sur Rerun",
-        "titleLead": "Embauchez des coworkers sur l’offre <switch></switch>",
-        "titleTail": "<mark>que vous payez déjà.</mark>",
-        "steps": {
-            "plug": "Branchez votre abonnement",
-            "hire": "Configurez vos coworkers",
-            "run": "Faites tourner votre boîte avec des coworkers"
-        },
-        "step": "{rank}. {label}"
+        "proof": "{count, number}+ personnes font confiance à Rerun",
+        "title": "Prêt à embaucher votre premier <chip>Coworker</chip> ?",
+        "line": "{trialDays} jours pour mettre {agents} Coworkers au travail sur l’IA que vous payez déjà. Votre carte est enregistrée aujourd’hui, et rien n’est prélevé avant le jour {chargeDay}.",
+        "note": "{free} aujourd’hui · annulation en un clic"
     },
     "footer": {
         "tagline": "Des coworkers IA qui tournent sur l’IA que vous payez déjà. Toute la journée, même ordinateur fermé.",

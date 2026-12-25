@@ -386,127 +386,108 @@
         }
     },
     "faq": {
-        "label": "Câu hỏi",
-        "title": "<mark>Câu hỏi</mark> thường gặp.",
-        "sub": "Mọi điều người ta hỏi trước khi thuê coworker đầu tiên. Chưa thấy câu hỏi của bạn? Những người sáng lập ở ngay bên dưới.",
+        "title": "Câu hỏi trước khi dùng thử.",
+        "line": "Những điều người ta hỏi trước khi thuê coworker đầu tiên.",
         "categories": {
-            "general": "Chung",
-            "how": "Cách hoạt động",
-            "features": "Tính năng và cách dùng",
-            "billing": "Gói và thanh toán"
-        },
-        "migrate": {
-            "label": "Chuyển toàn bộ thiết lập sang trong năm phút.",
-            "aria": "Đến từ công cụ khác"
-        },
-        "team": {
-            "role": "Đồng sáng lập",
-            "title": "Vẫn còn câu hỏi? <fade>Hỏi những người sáng lập.</fade>",
-            "sub": "Chúng tôi chỉ có hai người, tự tay xây Rerun. Gửi email, hoặc vào Discord hỏi.",
-            "email": "Gửi email cho người sáng lập",
-            "discord": "Vào Discord"
+            "start": "Trước khi bắt đầu",
+            "first": "Bước đầu tiên",
+            "runs": "Cách vận hành",
+            "plans": "Gói và đội nhóm"
         },
         "items": {
-            "better": {
-                "question": "Vì sao coworker làm việc tốt hơn Claude hay ChatGPT?",
-                "answer": "Vì chatbot dừng ở câu trả lời. Nó viết email, còn bạn vẫn phải mở tab, sao chép, đăng nhập cổng cũ rồi gửi. Coworker có máy tính riêng và các ứng dụng của bạn, nên tự làm hết các bước đó, và tự bắt đầu lúc 7 giờ sáng mà bạn không phải mở gì."
+            "subscription": {
+                "question": "Tôi dùng AI mình đang trả tiền được không?",
+                "answer": "Được. Đăng nhập bằng gói Claude, ChatGPT, Grok, Gemini, Kimi hoặc Microsoft 365 Copilot của bạn, hoặc thêm API key, OpenRouter, OpenCode hay một model mã nguồn mở. Các lượt chạy đó không đụng đến credit Rerun. Chưa có gì để kết nối? Mọi gói đều có credit, nên coworker bắt đầu ngay ngày đầu."
+            },
+            "usage": {
+                "question": "Nó có đốt hết credit hay giới hạn Claude của tôi không?",
+                "answer": "Tùy công việc: việc dài tốn hơn nhiều so với việc ngắn. Để giữ chi phí thấp, hãy bắt đầu với một việc nhỏ chạy theo lịch, giao việc đơn giản cho model nhẹ hơn, và thêm tài khoản dự phòng để coworker chuyển sang tài khoản khác khi một tài khoản chạm giới hạn. Credit Rerun chỉ được dùng nếu bạn bật nó."
+            },
+            "trial": {
+                "question": "Dùng thử miễn phí hoạt động thế nào?",
+                "answer": "{trialDays} ngày với {free}, kèm {trialCredits} credit Rerun để bắt đầu. Trên web, chúng tôi cần thẻ và không trừ tiền hôm nay. Chúng tôi gửi email một ngày trước khi hết hạn: nhấn “Hủy dùng thử” trong “Thanh toán” trước ngày {trialDays} là bạn không phải trả gì, và coworker vẫn chạy đến hết thời gian dùng thử."
+            },
+            "tools": {
+                "question": "Coworker dùng được những công cụ nào?",
+                "answer": "Stripe, HubSpot, Notion, Linear, Google Drive và hơn {connectors} công cụ khác, cùng mọi máy chủ MCP. Bạn đăng nhập một lần và chọn coworker nào dùng từng ứng dụng. Công cụ không có trình kết nối? Coworker mở nó trong trình duyệt trên máy tính của workspace, như bạn vẫn làm."
+            },
+            "whiteLabel": {
+                "question": "Tôi điều hành agency. Bán Rerun dưới tên mình được không?",
+                "answer": "Được. Với white label, Rerun chạy dưới tên, logo và tên miền của bạn, mỗi khách hàng một workspace. Bắt đầu dùng thử miễn phí trên trang white label: {trialDays} ngày với {clientTrial, plural, other {# workspace khách hàng}}, không trừ tiền cho đến khi kết thúc. Sau đó, từ {clientMin} workspace khách hàng với giá {clientFrom} mỗi workspace một tháng, giảm còn {clientFloor} khi bạn phát triển.",
+                "link": "trang white label"
+            },
+            "safe": {
+                "question": "Dữ liệu có an toàn không?",
+                "answer": "Workspace của bạn chạy trên máy tính cloud riêng, tách biệt khỏi mọi khách hàng khác. Chúng tôi không huấn luyện model bằng nội dung của bạn, và các nhà cung cấp chúng tôi dùng qua tài khoản của mình cũng được thiết lập để không huấn luyện bằng nội dung đó. Khi bạn kết nối gói hoặc key riêng, điều khoản của nhà cung cấp đó sẽ áp dụng."
             },
             "flows": {
                 "question": "Khác gì Zapier, Make hay n8n?",
                 "answer": "Chúng chạy một quy trình cố định, từng bước, và hỏng khi trang hay email đổi. Coworker làm từ một mục tiêu: nó thích nghi với những gì gặp và cho bạn xem từng bước đã làm."
             },
+            "better": {
+                "question": "Vì sao coworker làm việc tốt hơn Claude hay ChatGPT?",
+                "answer": "Vì chatbot dừng ở câu trả lời. Nó viết email, còn bạn vẫn phải mở tab, sao chép, đăng nhập cổng cũ rồi gửi. Coworker có các ứng dụng của bạn và máy tính cloud của workspace, nên tự làm hết các bước đó, và tự bắt đầu lúc 7 giờ sáng mà bạn không phải mở gì."
+            },
             "start": {
                 "question": "Tôi chưa biết giao gì trước. Bắt đầu từ đâu?",
-                "answer": "Chọn việc bạn lặp lại mỗi tuần và ngại làm: đòi hóa đơn, phân loại hộp thư, báo cáo thứ Hai. Các ví dụ trên trang này là những việc người ta giao trước tiên."
+                "answer": "Chọn việc bạn lặp lại mỗi tuần và ngại làm: đòi hóa đơn, phân loại hộp thư, báo cáo thứ Hai. Hoặc cài một coworker dựng sẵn từ thư viện, làm cho agency, thương mại điện tử, SaaS, bán hàng hay tuyển dụng, rồi sửa phần chưa giống cách bạn làm."
             },
             "code": {
                 "question": "Tôi có cần biết lập trình không?",
                 "answer": "Không. Mô tả công việc bằng lời thường, hoặc cài một coworker dựng sẵn. Nó tự viết skill và kết nối các ứng dụng cần thiết."
             },
-            "readyMade": {
-                "question": "Tôi bắt đầu từ thứ dựng sẵn được không?",
-                "answer": "Được. Thư viện có coworker dựng sẵn cho từng ngành: agency, thương mại điện tử, SaaS, bán hàng, tuyển dụng và hơn nữa. Cài một coworker, trỏ vào ứng dụng của bạn, rồi sửa phần chưa giống cách bạn làm."
+            "api": {
+                "question": "Tôi điều khiển Rerun từ Claude, ChatGPT hay code riêng được không?",
+                "answer": "Được. Thêm Rerun làm trình kết nối tùy chỉnh trong Claude, Claude Code, Codex, Cursor hoặc ChatGPT (gói Business, Enterprise và Edu), hoặc gọi nó từ code của bạn bằng API key, kể cả khi dùng thử. Coworker cũng có thể có URL webhook riêng, để một ứng dụng khác khởi động lượt chạy của nó."
             },
             "experts": {
                 "question": "Có ai thiết lập coworker giúp tôi không?",
                 "answer": "Có. Các experts của Rerun làm nghề xây và cài coworker, bạn xem danh sách rồi thuê một người. Hai chúng tôi, người xây Rerun, cũng trả lời miễn phí trong Discord.",
                 "link": "experts"
             },
-            "whiteLabel": {
-                "question": "Tôi điều hành agency. Bán Rerun dưới tên mình được không?",
-                "answer": "Được. Với white label, Rerun chạy dưới tên, logo và tên miền của bạn, mỗi khách hàng một workspace. Viết cho những người sáng lập để thiết lập."
-            },
-            "safe": {
-                "question": "Dữ liệu có an toàn không?",
-                "answer": "Workspace của bạn có máy riêng, tách biệt khỏi mọi khách hàng khác, dữ liệu nằm lại trong đó. Chúng tôi không huấn luyện model bằng nội dung của bạn, và tài khoản của chúng tôi chỉ cho qua những nhà cung cấp model cũng không huấn luyện bằng nội dung đó."
-            },
-            "setup": {
-                "question": "Tôi thực sự phải thiết lập gì?",
-                "answer": "Ba việc, một lần. Kết nối các ứng dụng doanh nghiệp bạn đang dùng, thuê một coworker và giao việc, rồi chọn khi nào nó chạy. Phần còn lại nó lo."
+            "together": {
+                "question": "Coworker làm việc cùng nhau được không?",
+                "answer": "Có. Chúng chuyển việc cho nhau: một coworker tìm lead, coworker kế tiếp viết thư, coworker thứ ba lưu kết quả. Bạn chỉ nhờ một lần, cả chuỗi tự chạy."
             },
             "howLong": {
                 "question": "Bao lâu thì coworker đầu tiên đi làm?",
-                "answer": "Vài phút. Chọn coworker dựng sẵn hoặc mô tả việc bằng lời của bạn, kết nối một hai công cụ, là nó bắt đầu."
-            },
-            "where": {
-                "question": "Coworker của tôi chạy ở đâu?",
-                "answer": "Trên máy riêng của chúng trên cloud, ở châu Âu hoặc Bắc Mỹ, mỗi workspace một máy, tách biệt với mọi người khác. Máy luôn bật, tệp, bộ nhớ và cơ sở dữ liệu nằm lại bên trong."
-            },
-            "selfHost": {
-                "question": "Tôi tự lưu trữ Rerun được không?",
-                "answer": "Được. Rerun là mã nguồn mở theo AGPL-3.0, chạy được trên máy tính hoặc máy chủ của bạn bằng Docker."
+                "answer": "Vài phút. Kết nối AI của bạn, mô tả việc trong một câu hoặc chọn coworker dựng sẵn, kết nối một hai công cụ, và nói khi nào nó nên chạy. Phần còn lại nó lo."
             },
             "laptop": {
                 "question": "Đóng laptop thì nó có chạy tiếp không?",
-                "answer": "Có. Coworker sống trên máy riêng trên cloud, máy không bao giờ ngủ. Đóng laptop, đi ngủ: lượt chạy 7 giờ sáng vẫn diễn ra, kết quả đã chờ khi bạn quay lại."
+                "answer": "Có. Coworker chạy trên máy tính cloud của workspace, máy không bao giờ ngủ. Đóng laptop, đi ngủ: lượt chạy 7 giờ sáng vẫn diễn ra, kết quả đã chờ khi bạn quay lại."
+            },
+            "computer": {
+                "question": "Coworker dùng máy tính của tôi được không?",
+                "answer": "Được, nếu bạn liên kết nó. Cài ứng dụng desktop, đăng nhập, và coworker có thể chạy lệnh ở đó khi ứng dụng đang mở, mỗi chương trình mới đều chờ bạn bấm “Cho phép”. Tiện cho dựng video, model chạy cục bộ hay GPU. Khi máy đó tắt, chúng vẫn làm việc trên cloud."
+            },
+            "where": {
+                "question": "Coworker của tôi chạy ở đâu?",
+                "answer": "Trên máy tính riêng của workspace trên cloud, ở châu Âu (Đức, Phần Lan, Pháp hoặc Ba Lan) hoặc Bắc Mỹ (Canada hoặc Mỹ). Các coworker dùng chung máy, máy tách biệt khỏi mọi khách hàng khác, và tệp, bộ nhớ, cơ sở dữ liệu của chúng nằm lại trên đó."
+            },
+            "unwanted": {
+                "question": "Nếu coworker làm sai hoặc bị kẹt thì sao?",
+                "answer": "Mặc định, nó hỏi trước mọi việc hệ trọng như chi tiền hay email cho khách, và bạn có thể tắt điều đó cho từng coworker. Lỗi, câu hỏi hay yêu cầu phê duyệt đến với bạn qua thông báo, hoặc qua email nếu bạn bật. Nó chờ, ai trong đội cũng trả lời được, và nó tiếp tục đúng chỗ đã dừng."
+            },
+            "phone": {
+                "question": "Tôi có dùng Rerun từ điện thoại được không?",
+                "answer": "Có. Rerun có ứng dụng riêng trên App Store và Google Play: bảng, cuộc trò chuyện và phê duyệt, thiết kế cho màn hình nhỏ. Khi coworker cần bạn đồng ý, hãy duyệt ngay từ thông báo."
+            },
+            "watch": {
+                "question": "Tôi xem chúng làm việc và tiếp quản được không?",
+                "answer": "Được. Mọi coworker nằm trên một bảng, cập nhật trực tiếp, kèm lịch sử đầy đủ từng lượt chạy. Mở màn hình của nó để cầm chuột, tự đăng nhập hay sửa một ô, rồi trả lại: nó tiếp tục từ đúng trang đó."
             },
             "memory": {
                 "question": "Coworker có nhớ doanh nghiệp của tôi giữa các lượt chạy không?",
                 "answer": "Có, và đó là phần lớn giá trị. Nó giữ tệp, ghi chú riêng và những gì đã học về sản phẩm, thị trường, khách hàng của bạn, nên biết Acme trả sau 60 ngày mà bạn không phải nói hai lần. Sáng thứ Hai, chatbot bắt đầu từ số không; coworker của bạn mở tệp nó đã ghi suốt nhiều tuần."
             },
-            "unwanted": {
-                "question": "Nếu coworker làm điều tôi không muốn thì sao?",
-                "answer": "Nó dừng lại và hỏi trước. Trước mọi việc hệ trọng như chi tiền, email cho khách hay xóa dữ liệu, nó chờ bạn gật đầu. Mọi lượt chạy đều nằm trên bảng, nên không gì xảy ra mà bạn không xem lại được."
-            },
-            "tools": {
-                "question": "Coworker dùng được những công cụ nào?",
-                "answer": "Stripe, HubSpot, Notion, Linear, Google Drive và hơn {connectors} công cụ khác, cùng mọi máy chủ MCP. Coworker tự kết nối những công cụ công việc cần, kể cả công cụ không có trình kết nối: nó mở chúng trên máy tính riêng, như bạn vẫn làm."
-            },
-            "together": {
-                "question": "Coworker làm việc cùng nhau được không?",
-                "answer": "Có. Chúng chuyển việc cho nhau: một coworker tìm lead, coworker kế tiếp viết thư, coworker thứ ba lưu kết quả. Bạn chỉ nhờ một lần, cả chuỗi tự chạy."
+            "billing": {
+                "question": "Tính phí thế nào? Có theo từng người không?",
+                "answer": "Không bao giờ theo người. {price} mỗi tháng cho một workspace: coworker không giới hạn, máy tính cloud riêng và bao nhiêu đồng đội cũng được. Doanh nghiệp khác? Mở workspace thứ hai với gói riêng, dùng cùng một tài khoản đăng nhập. Hủy bất cứ lúc nào trong “Thanh toán”; tháng đã trả không được hoàn tiền."
             },
             "team": {
                 "question": "Cả đội của tôi có dùng được không?",
                 "answer": "Có, thêm bao nhiêu đồng đội cũng không tốn phí. Mọi người dùng chung một bảng, ai cũng trả lời được coworker đang chờ, và bộ nhớ cùng skill ở lại workspace khi có người rời đi."
-            },
-            "watch": {
-                "question": "Xem chúng làm việc trực tiếp được không?",
-                "answer": "Có, đó chính là ý tưởng. Mọi coworker nằm trên một bảng, cập nhật theo thời gian thực, kèm lịch sử đầy đủ từng lượt chạy khi bạn cần chi tiết."
-            },
-            "takeOver": {
-                "question": "Tôi có thể tiếp quản giữa chừng một lượt chạy không?",
-                "answer": "Có. Mở màn hình của nó và cầm lấy chuột: tự đăng nhập, sửa chỗ nó làm sai, rồi trả lại. Nó tiếp tục từ đúng trang đó."
-            },
-            "wrong": {
-                "question": "Làm sao tôi biết khi có sự cố?",
-                "answer": "Nó báo cho bạn. Lượt chạy lỗi, câu hỏi, phê duyệt đang chờ, ứng dụng mất kết nối: coworker đó nổi lên trên bảng và báo bạn qua email hoặc thông báo, tùy kênh bạn chọn."
-            },
-            "stuck": {
-                "question": "Nếu coworker bị kẹt khi tôi vắng mặt thì sao?",
-                "answer": "Nó chờ, và ai trong đội cũng trả lời được. Vài giây sau, nó tiếp tục đúng chỗ đã dừng. Bạn cũng có thể để lại quy tắc để nó tự trả lời, chỉ chờ những quyết định bạn muốn tự đưa ra."
-            },
-            "phone": {
-                "question": "Tôi có dùng Rerun từ điện thoại được không?",
-                "answer": "Có. Rerun có ứng dụng riêng trên App Store và Google Play: bảng, cuộc trò chuyện và phê duyệt, thiết kế cho màn hình nhỏ."
-            },
-            "billing": {
-                "question": "Tính phí thế nào? Có theo từng người không?",
-                "answer": "Không bao giờ theo người. {price} mỗi tháng cho coworker không giới hạn, máy riêng và bao nhiêu đồng đội cũng được, không phí thêm. Thứ duy nhất tăng theo bạn là credit Rerun. Credit không chỉ trả cho model chúng tôi lưu trữ: nó còn trả cho các yêu cầu coworker gửi đến hơn {connectors} công cụ."
-            },
-            "subscription": {
-                "question": "Có cần gói đăng ký Claude hoặc ChatGPT không?",
-                "answer": "Không. Mọi gói đều có sẵn credit cho model chúng tôi cung cấp, nên coworker làm việc ngay ngày đầu mà không cần kết nối gì. Kết nối gói Claude hoặc ChatGPT của bạn là để dành cho lúc bạn đã trả tiền cho một gói: các lượt chạy đó không tốn gì phía chúng tôi và không bị tính."
             },
             "models": {
                 "question": "Tôi có thể dùng những model AI nào?",
@@ -514,12 +495,27 @@
             },
             "data": {
                 "question": "Email, số điện thoại và dữ liệu khác tốn bao nhiêu?",
-                "answer": "Trừ vào credit Rerun của bạn, và email hay số điện thoại chỉ bị tính khi tìm thấy. Trước mỗi lần tìm, coworker báo chi phí và chờ bạn gật đầu. Không cần đăng ký nhà cung cấp dữ liệu nào."
+                "answer": "Trừ vào credit Rerun của bạn, và email hay số điện thoại chỉ bị tính khi tìm thấy. Trước mỗi lần tìm, coworker báo chi phí và chờ bạn đồng ý, trừ khi bạn đặt “Luôn cho phép”. Không cần đăng ký nhà cung cấp dữ liệu nào."
             },
             "social": {
                 "question": "LinkedIn và WhatsApp có đi kèm không?",
-                "answer": "Đây là tiện ích trả phí, bán riêng. Việc làm giàu dữ liệu lead cũng chạy được trên tài khoản Apollo, Clay hoặc Prospeo của bạn."
+                "answer": "Đây là tiện ích trả phí, mỗi tiện ích {addOn} một tháng. Việc làm giàu dữ liệu lead cũng chạy được trên tài khoản Apollo, Clay hoặc Prospeo của bạn."
+            },
+            "selfHost": {
+                "question": "Tôi tự lưu trữ Rerun được không?",
+                "answer": "Được. Rerun là mã nguồn mở theo AGPL-3.0, chạy được trên máy tính hoặc máy chủ của bạn bằng Docker."
+            },
+            "shutdown": {
+                "question": "Nếu Rerun đóng cửa thì sao?",
+                "answer": "Rerun là mã nguồn mở theo AGPL-3.0. Mã công khai trên GitHub và ai cũng có thể chạy nó trên máy chủ của mình bằng Docker, nên phần mềm không phụ thuộc vào việc chúng tôi còn hoạt động."
             }
+        },
+        "team": {
+            "role": "Đồng sáng lập",
+            "title": "Vẫn còn câu hỏi? <fade>Hỏi những người sáng lập.</fade>",
+            "sub": "Chúng tôi chỉ có hai người, tự tay xây Rerun. Gửi email, hoặc vào Discord hỏi.",
+            "email": "Gửi email cho người sáng lập",
+            "discord": "Vào Discord"
         }
     },
     "foreman": {

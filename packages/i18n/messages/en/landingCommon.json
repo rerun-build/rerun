@@ -353,15 +353,10 @@
     },
     "heroCta": "Start now for free",
     "finalCta": {
-        "proof": "{count}+ businesses run on Rerun",
-        "titleLead": "Hire Coworkers on the <switch></switch>",
-        "titleTail": "plan <mark>you already pay for.</mark>",
-        "steps": {
-            "plug": "Plug in your subscription",
-            "hire": "Set up your Coworkers",
-            "run": "Run your business with Coworkers"
-        },
-        "step": "{rank}. {label}"
+        "proof": "{count, number}+ users trust Rerun",
+        "title": "Ready to hire your first <chip>Coworker</chip>?",
+        "line": "{trialDays} days to put {agents} Coworkers to work on the AI you already pay for. Your card is saved today, and nothing is charged before day {chargeDay}.",
+        "note": "{free} today · cancel in one click"
     },
     "footer": {
         "tagline": "AI Coworkers that run on the AI you already pay for. All day, even with your laptop closed.",
@@ -461,8 +456,6 @@
         "nav.logo": "Menu opened by a right click on the Rerun logo of the top bar.",
         "nav.goToApp": "Top bar button shown instead of the sign-up button to a visitor who is already signed in to the app.",
         "nav.trialCta": "The price stays in US dollars in every language.",
-        "finalCta.titleLead": "<switch></switch> is a rotating pill naming the AI provider (ChatGPT, Claude...). The title is split in two lines: titleLead then titleTail.",
-        "openSource.announce": "<wide> wraps the part hidden on small screens.",
         "og.default.line1": "The social card of the site (1200x630 image): three short lines, the last one highlighted. Keep each line short.",
         "dialog.close": "Screen reader label of the X button that closes a dialog.",
         "nav.items.whiteLabel": "Top bar link to the page for agencies that resell the product under their own brand. \"White label\" is the commercial term.",
@@ -480,7 +473,8 @@
         "app.appImage": "A Linux file format, keep the name.",
         "nav.featureGroups": "Titles of the four groups the features menu is split into.",
         "nav.featurePages.tools.label": "{connectors} is the number of connected apps (3,000).",
-        "nav.breadcrumb": "Accessible name of the breadcrumb at the top of a page, read by screen readers."
+        "nav.breadcrumb": "Accessible name of the breadcrumb at the top of a page, read by screen readers.",
+        "finalCta.title": "<chip> is a small animated badge around the word Coworker."
     },
     "dialog": {
         "close": "Close"

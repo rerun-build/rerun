@@ -353,15 +353,10 @@
     },
     "heroCta": "Inizia subito gratis",
     "finalCta": {
-        "proof": "Più di {count} aziende lavorano con Rerun",
-        "titleLead": "Assumi coworker sul <switch></switch>",
-        "titleTail": "piano <mark>che già paghi.</mark>",
-        "steps": {
-            "plug": "Collega il tuo abbonamento",
-            "hire": "Configura i tuoi coworker",
-            "run": "Gestisci la tua attività con i coworker"
-        },
-        "step": "{rank}. {label}"
+        "proof": "{count, number}+ utenti si fidano di Rerun",
+        "title": "Pronto ad assumere il tuo primo <chip>coworker</chip>?",
+        "line": "{trialDays} giorni per mettere al lavoro {agents} coworker sull'AI che già paghi. La carta viene salvata oggi e non paghi nulla prima del giorno {chargeDay}.",
+        "note": "{free} oggi · annulli con un clic"
     },
     "footer": {
         "tagline": "Coworker AI che lavorano con l’AI che già paghi. Tutto il giorno, anche a portatile chiuso.",

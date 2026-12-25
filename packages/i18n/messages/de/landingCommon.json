@@ -353,15 +353,10 @@
     },
     "heroCta": "Jetzt kostenlos starten",
     "finalCta": {
-        "proof": "{count}+ Unternehmen laufen mit Rerun",
-        "titleLead": "Coworker mit dem <switch></switch>-Abo,",
-        "titleTail": "<mark>das du schon bezahlst.</mark>",
-        "steps": {
-            "plug": "Verbinde dein Abo",
-            "hire": "Richte deine Coworker ein",
-            "run": "Lass Coworker dein Business führen"
-        },
-        "step": "{rank}. {label}"
+        "proof": "{count, number}+ Nutzer vertrauen Rerun",
+        "title": "Bereit für deinen ersten <chip>Coworker</chip>?",
+        "line": "{trialDays} Tage, um {agents} Coworker mit der KI arbeiten zu lassen, die du schon bezahlst. Deine Karte wird heute hinterlegt, und vor Tag {chargeDay} wird nichts abgebucht.",
+        "note": "{free} heute · mit einem Klick kündbar"
     },
     "footer": {
         "tagline": "KI-Coworker, die mit der KI arbeiten, die du schon bezahlst. Den ganzen Tag, auch bei zugeklapptem Laptop.",

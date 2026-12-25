@@ -386,127 +386,108 @@
         }
     },
     "faq": {
-        "label": "Vragen",
-        "title": "Veelgestelde <mark>vragen</mark>.",
-        "sub": "Alles wat mensen vragen voordat ze hun eerste Coworker aannemen. Staat jouw vraag er niet bij? De founders zitten hieronder.",
+        "title": "Vragen voor je proefperiode.",
+        "line": "Wat mensen vragen voordat ze hun eerste Coworker aannemen.",
         "categories": {
-            "general": "Algemeen",
-            "how": "Hoe het werkt",
-            "features": "Functies en gebruik",
-            "billing": "Abonnementen en facturatie"
-        },
-        "migrate": {
-            "label": "Verhuis je hele setup in vijf minuten.",
-            "aria": "Overstappen van een andere tool"
-        },
-        "team": {
-            "role": "Medeoprichter",
-            "title": "Nog een vraag? <fade>Vraag het de founders.</fade>",
-            "sub": "We zijn met z'n tweeën en bouwen Rerun zelf. Mail ons, of stel je vraag in de Discord.",
-            "email": "Mail de founders",
-            "discord": "Word lid van de Discord"
+            "start": "Voordat je begint",
+            "first": "Eerste stappen",
+            "runs": "Hoe het draait",
+            "plans": "Abonnementen en team"
         },
         "items": {
-            "better": {
-                "question": "Waarom doet een Coworker dezelfde taak beter dan Claude of ChatGPT?",
-                "answer": "Omdat een chatbot bij het antwoord stopt. Hij schrijft de e-mail, en jij opent nog steeds het tabblad, kopieert de tekst, logt in op dat oude portaal en verstuurt hem. Een Coworker heeft een eigen computer en jouw apps. Hij doet die stappen zelf en start om 7 uur 's ochtends uit zichzelf, zonder dat jij iets opent."
+            "subscription": {
+                "question": "Kan ik de AI gebruiken waar ik al voor betaal?",
+                "answer": "Ja. Log in met je abonnement van Claude, ChatGPT, Grok, Gemini, Kimi of Microsoft 365 Copilot, of voeg een API-sleutel, OpenRouter, OpenCode of een open source-model toe. Die runs raken je Rerun-tegoed nooit. Niets om te koppelen? Elk abonnement bevat tegoed, dus je Coworkers beginnen op dag één."
+            },
+            "usage": {
+                "question": "Gaat het door mijn credits of mijn Claude-limieten heen?",
+                "answer": "Dat hangt af van het werk: een lange taak verbruikt veel meer dan een korte. Om het laag te houden, begin je met één kleine geplande taak, geef je eenvoudige taken een lichter model en voeg je reserveaccounts toe, zodat een Coworker naar een ander account gaat als er een zijn limiet bereikt. Rerun-tegoed springt alleen bij als je het aanzet."
+            },
+            "trial": {
+                "question": "Hoe werkt de gratis proefperiode?",
+                "answer": "{trialDays} dagen voor {free}, met {trialCredits} Rerun-credits om te beginnen. Op het web vragen we een kaart en schrijven we vandaag niets af. We mailen je de dag voordat hij afloopt: klik vóór dag {trialDays} op Proefperiode opzeggen onder Facturatie en je betaalt niets, en je Coworkers blijven draaien tot de proefperiode afloopt."
+            },
+            "tools": {
+                "question": "Welke tools kunnen mijn Coworkers gebruiken?",
+                "answer": "Stripe, HubSpot, Notion, Linear, Google Drive en nog {connectors}+, plus elke MCP-server. Je logt één keer in en kiest welke Coworkers elke app gebruiken. Een tool zonder connector? Hij opent hem in de browser van de computer van je workspace, zoals jij zou doen."
+            },
+            "whiteLabel": {
+                "question": "Ik heb een bureau. Kan ik Rerun onder mijn eigen merk verkopen?",
+                "answer": "Ja. Met white label draait Rerun onder jouw naam, logo en domein, met een workspace per klant. Start je gratis proefperiode op de white label-pagina: {trialDays} dagen met {clientTrial, plural, one {één klant-workspace} other {# klant-workspaces}}, niets afgeschreven vóór het einde. Daarna vanaf {clientMin} klant-workspaces voor {clientFrom} per stuk per maand, dalend tot {clientFloor} naarmate je groeit.",
+                "link": "white label-pagina"
+            },
+            "safe": {
+                "question": "Zijn mijn gegevens veilig?",
+                "answer": "Je workspace draait op een eigen cloudcomputer, afgeschermd van alle andere klanten. We trainen geen modellen op je content, en de providers die we via ons account gebruiken, zijn zo ingesteld dat zij dat ook niet doen. Koppel je je eigen abonnement of sleutel, dan gelden de voorwaarden van die provider."
             },
             "flows": {
                 "question": "Wat is het verschil met Zapier, Make of n8n?",
                 "answer": "Die draaien een vaste flow, stap voor stap, en lopen vast zodra een pagina of e-mail verandert. Een Coworker werkt vanuit een doel: hij past zich aan wat hij tegenkomt en laat je elke stap zien."
             },
+            "better": {
+                "question": "Waarom doet een Coworker dezelfde taak beter dan Claude of ChatGPT?",
+                "answer": "Omdat een chatbot bij het antwoord stopt. Hij schrijft de e-mail, en jij opent nog steeds het tabblad, kopieert de tekst, logt in op dat oude portaal en verstuurt hem. Een Coworker heeft je apps en de cloudcomputer van je workspace, dus hij doet die stappen zelf en start om 7 uur 's ochtends uit zichzelf, zonder dat jij iets opent."
+            },
             "start": {
                 "question": "Ik weet niet wat ik als eerste moet overdragen. Waar begin ik?",
-                "answer": "Pak wat je elke week opnieuw doet en waar je tegen opziet: facturen najagen, de inbox sorteren, het maandagrapport. De voorbeelden op deze pagina geven mensen als eerste uit handen."
+                "answer": "Pak wat je elke week opnieuw doet en waar je tegen opziet: facturen najagen, de inbox sorteren, het maandagrapport. Of installeer een kant-en-klare Coworker uit de bibliotheek, gebouwd voor bureaus, e-commerce, SaaS, sales of recruitment, en pas aan wat niet bij jouw werkwijze past."
             },
             "code": {
                 "question": "Moet ik kunnen programmeren?",
                 "answer": "Nee. Beschrijf het werk in gewone woorden, of installeer een kant-en-klare Coworker. Hij schrijft zijn eigen skills en koppelt de apps die hij nodig heeft."
             },
-            "readyMade": {
-                "question": "Kan ik beginnen met iets kant-en-klaars?",
-                "answer": "Ja. In de bibliotheek staan Coworkers die al voor een vak zijn gebouwd: bureaus, e-commerce, SaaS, sales, recruitment en meer. Installeer er een, koppel hem aan je eigen apps en pas aan wat niet bij jouw werkwijze past."
+            "api": {
+                "question": "Kan ik Rerun aansturen vanuit Claude, ChatGPT of mijn eigen code?",
+                "answer": "Ja. Voeg Rerun toe als aangepaste connector in Claude, Claude Code, Codex, Cursor of ChatGPT (Business-, Enterprise- en Edu-abonnementen), of roep het aan vanuit je eigen code met een API-sleutel, ook tijdens de proefperiode. Een Coworker kan ook een eigen webhook-URL krijgen, zodat een andere app zijn runs start."
             },
             "experts": {
                 "question": "Kan iemand mijn Coworkers voor me inrichten?",
                 "answer": "Ja. De experts van Rerun bouwen en installeren Coworkers als beroep. Bekijk ze en huur er een in. Wij tweeën die Rerun bouwen, antwoorden ook gratis in de Discord.",
                 "link": "experts"
             },
-            "whiteLabel": {
-                "question": "Ik heb een bureau. Kan ik Rerun onder mijn eigen merk verkopen?",
-                "answer": "Ja. Met white label draait Rerun onder jouw naam, logo en domein, met een workspace per klant. Schrijf de founders om het in te richten."
-            },
-            "safe": {
-                "question": "Zijn mijn gegevens veilig?",
-                "answer": "Je workspace heeft een eigen privémachine, afgeschermd van alle andere klanten, en je gegevens blijven daarin. We trainen geen modellen op je content, en ons account bij de modelproviders laat alleen modellen door die dat ook niet doen."
-            },
-            "setup": {
-                "question": "Wat moet ik eigenlijk instellen?",
-                "answer": "Drie dingen, één keer. Koppel de apps die je bedrijf al gebruikt, neem een Coworker aan en vertel hem zijn werk, en zeg wanneer hij moet draaien. De rest doet hij zelf."
+            "together": {
+                "question": "Kunnen Coworkers samenwerken?",
+                "answer": "Ja. Ze geven werk aan elkaar door: de een vindt de leads, de volgende schrijft ze aan, een derde archiveert het resultaat. Je vraagt het één keer, en de keten loopt zonder dat jij ertussen zit."
             },
             "howLong": {
                 "question": "Hoe snel is mijn eerste Coworker aan het werk?",
-                "answer": "Een paar minuten. Kies een kant-en-klare Coworker of beschrijf het werk in eigen woorden, koppel een of twee tools, en hij begint."
-            },
-            "where": {
-                "question": "Waar draaien mijn Coworkers eigenlijk?",
-                "answer": "Op een eigen machine in de cloud, in Europa of Noord-Amerika, één per workspace en afgeschermd van iedereen. Hij staat altijd aan, en zijn bestanden, geheugen en databases blijven daarbinnen."
-            },
-            "selfHost": {
-                "question": "Kan ik Rerun zelf hosten?",
-                "answer": "Ja. Rerun is open source onder AGPL-3.0 en draait met Docker op je eigen computer of server."
+                "answer": "Een paar minuten. Koppel je AI, beschrijf het werk in één zin of kies een kant-en-klare Coworker, koppel een of twee tools en zeg wanneer hij moet draaien. De rest doet hij zelf."
             },
             "laptop": {
                 "question": "Blijft het draaien als mijn laptop dicht is?",
-                "answer": "Ja. Je Coworkers wonen op hun eigen machine in de cloud, die nooit slaapt. Klap je laptop dicht, ga naar bed: de run van 7 uur gebeurt gewoon, en het resultaat staat klaar als je terugkomt."
+                "answer": "Ja. Je Coworkers draaien op de computer van je workspace in de cloud, die nooit slaapt. Klap je laptop dicht, ga naar bed: de run van 7 uur gebeurt gewoon, en het resultaat staat klaar als je terugkomt."
+            },
+            "computer": {
+                "question": "Kan een Coworker mijn eigen computer gebruiken?",
+                "answer": "Ja, als je hem koppelt. Installeer de desktop-app, log in, en je Coworkers kunnen daar commando's uitvoeren zolang de app open is, waarbij elk nieuw programma wacht op jouw Toestaan. Handig voor videobewerking, lokale modellen of een GPU. Staat die computer uit, dan werken ze verder in de cloud."
+            },
+            "where": {
+                "question": "Waar draaien mijn Coworkers eigenlijk?",
+                "answer": "Op de eigen computer van je workspace in de cloud, in Europa (Duitsland, Finland, Frankrijk of Polen) of Noord-Amerika (Canada of de VS). Je Coworkers delen hem, hij is afgeschermd van alle andere klanten, en hun bestanden, geheugen en databases blijven erop."
+            },
+            "unwanted": {
+                "question": "Wat als een Coworker iets fout doet of vastloopt?",
+                "answer": "Standaard vraagt hij het eerst bij alles wat telt, zoals geld uitgeven of een klant mailen, en dat kun je per Coworker uitzetten. Een fout, een vraag of een goedkeuring krijg je als melding, of per e-mail als je dat aanzet. Hij wacht, iedereen in je team kan antwoorden, en hij gaat verder waar hij stopte."
+            },
+            "phone": {
+                "question": "Kan ik Rerun op mijn telefoon gebruiken?",
+                "answer": "Ja. Rerun heeft een eigen app in de App Store en Google Play: het bord, de gesprekken en de goedkeuringen, gemaakt voor een klein scherm. Heeft een Coworker je ja nodig, keur het dan direct goed vanuit de melding."
+            },
+            "watch": {
+                "question": "Kan ik ze zien werken en overnemen?",
+                "answer": "Ja. Elke Coworker staat op één bord, live bijgewerkt, met de volledige geschiedenis van elke run. Open zijn scherm om de muis te pakken, zelf in te loggen of een veld te corrigeren, en geef het terug: hij gaat verder vanaf die pagina."
             },
             "memory": {
                 "question": "Onthoudt een Coworker mijn bedrijf tussen runs?",
                 "answer": "Ja, en daar zit het meeste van zijn waarde. Hij houdt eigen bestanden en notities bij, en wat hij leerde over je aanbod, je markt en je klanten. Zo weet hij dat Acme na 60 dagen betaalt, zonder dat je het twee keer zegt. Op maandag begint een chatbot bij nul; jouw Coworker opent het dossier dat hij al weken vult."
             },
-            "unwanted": {
-                "question": "Wat als een Coworker iets doet wat ik niet wilde?",
-                "answer": "Hij stopt en vraagt het eerst. Bij alles wat telt, zoals geld uitgeven, een klant mailen of iets verwijderen, wacht hij op je ja. En elke run staat op het bord, dus je kunt alles terugzien."
-            },
-            "tools": {
-                "question": "Welke tools kunnen mijn Coworkers gebruiken?",
-                "answer": "Stripe, HubSpot, Notion, Linear, Google Drive en nog {connectors}+, plus elke MCP-server. Je Coworker koppelt zelf wat zijn werk nodig heeft. Zelfs tools zonder connector gebruikt hij: hij opent ze op zijn eigen computer, zoals jij."
-            },
-            "together": {
-                "question": "Kunnen Coworkers samenwerken?",
-                "answer": "Ja. Ze geven werk aan elkaar door: de een vindt de leads, de volgende schrijft ze aan, een derde archiveert het resultaat. Je vraagt het één keer, en de keten loopt zonder dat jij ertussen zit."
+            "billing": {
+                "question": "Hoe werkt de facturatie? Betaal ik per persoon?",
+                "answer": "Nooit per persoon. {price} per maand dekt één workspace: onbeperkt Coworkers, een eigen cloudcomputer en zoveel teamgenoten als je wilt. Nog een bedrijf? Open een tweede workspace met een eigen abonnement, onder dezelfde login. Opzeggen kan altijd onder Facturatie; een al betaalde maand wordt niet terugbetaald."
             },
             "team": {
                 "question": "Kan mijn hele team het gebruiken?",
                 "answer": "Ja, met zoveel teamgenoten als je wilt, zonder extra kosten. Iedereen deelt één bord, iedereen kan een wachtende Coworker antwoorden, en geheugen en skills blijven bij de workspace als iemand vertrekt."
-            },
-            "watch": {
-                "question": "Kan ik ze live zien werken?",
-                "answer": "Ja, daar draait het om. Elke Coworker staat op één bord, realtime bijgewerkt terwijl hij werkt, met de volledige geschiedenis van elke run als je de details wilt."
-            },
-            "takeOver": {
-                "question": "Kan ik midden in een run overnemen?",
-                "answer": "Ja. Open zijn scherm en pak de muis: log zelf in, corrigeer het veld dat hij fout had en geef het terug. Hij gaat verder vanaf die pagina."
-            },
-            "wrong": {
-                "question": "Hoe weet ik wanneer er iets misgaat?",
-                "answer": "Hij zegt het je. Een mislukte run, een vraag, een goedkeuring die wacht, een app zonder verbinding: de Coworker licht op op het bord en je hoort het via e-mail of melding, voor wat jij wilt weten."
-            },
-            "stuck": {
-                "question": "Wat als een Coworker vastloopt terwijl ik weg ben?",
-                "answer": "Hij wacht, en iedereen in je team kan antwoorden. Seconden later gaat hij precies verder waar hij stopte. Je kunt hem ook regels meegeven om zelf te antwoorden, zodat hij alleen wacht op beslissingen die jij wilt nemen."
-            },
-            "phone": {
-                "question": "Kan ik Rerun op mijn telefoon gebruiken?",
-                "answer": "Ja. Rerun heeft een eigen app in de App Store en Google Play: het bord, de gesprekken en de goedkeuringen, gemaakt voor een klein scherm."
-            },
-            "billing": {
-                "question": "Hoe werkt de facturatie? Betaal ik per persoon?",
-                "answer": "Nooit per persoon. Voor {price} per maand krijg je onbeperkt Coworkers, hun privémachine en zoveel teamgenoten als je wilt. Alleen je Rerun-tegoed groeit met je mee. Dat tegoed dekt niet alleen de modellen die wij hosten, maar ook de verzoeken van je Coworkers aan de {connectors}+ tools."
-            },
-            "subscription": {
-                "question": "Heb ik een Claude- of ChatGPT-abonnement nodig?",
-                "answer": "Nee. Elk abonnement bevat tegoed op de modellen die wij hosten, dus je Coworkers werken vanaf dag één, zonder iets te koppelen. Je eigen Claude- of ChatGPT-abonnement koppel je als je er al voor betaalt: die runs kosten je bij ons niets en tellen we nooit mee."
             },
             "models": {
                 "question": "Welke AI-modellen kan ik gebruiken?",
@@ -514,12 +495,27 @@
             },
             "data": {
                 "question": "Wat kosten de e-mailadressen, telefoonnummers en andere data?",
-                "answer": "Ze gaan van je Rerun-tegoed af, en een e-mailadres of telefoonnummer kost pas als het gevonden is. Vóór een zoekopdracht zegt je Coworker wat het kost en wacht hij op je ja. Geen dataprovider om te abonneren."
+                "answer": "Ze gaan van je Rerun-tegoed af, en een e-mailadres of telefoonnummer kost pas iets als het gevonden is. Vóór een zoekopdracht laat je Coworker zien wat het kost en wacht hij op je ja, tenzij je hem op Altijd toestaan zet. Er is geen dataprovider om op te abonneren."
             },
             "social": {
                 "question": "Zijn LinkedIn en WhatsApp inbegrepen?",
-                "answer": "Het zijn betaalde add-ons, apart verkocht. Leadverrijking kan ook via je eigen Apollo-, Clay- of Prospeo-account."
+                "answer": "Het zijn betaalde add-ons, {addOn} per maand per stuk. Leadverrijking kan ook via je eigen Apollo-, Clay- of Prospeo-account."
+            },
+            "selfHost": {
+                "question": "Kan ik Rerun zelf hosten?",
+                "answer": "Ja. Rerun is open source onder AGPL-3.0 en draait met Docker op je eigen computer of server."
+            },
+            "shutdown": {
+                "question": "Wat als Rerun stopt?",
+                "answer": "Rerun is open source onder AGPL-3.0. De code staat openbaar op GitHub en iedereen kan hem met Docker op een eigen server draaien, dus de software hangt er niet van af of wij blijven bestaan."
             }
+        },
+        "team": {
+            "role": "Medeoprichter",
+            "title": "Nog een vraag? <fade>Vraag het de founders.</fade>",
+            "sub": "We zijn met z'n tweeën en bouwen Rerun zelf. Mail ons, of stel je vraag in de Discord.",
+            "email": "Mail de founders",
+            "discord": "Word lid van de Discord"
         }
     },
     "foreman": {

@@ -353,15 +353,10 @@
     },
     "heroCta": "今すぐ無料で始める",
     "finalCta": {
-        "proof": "{count}社以上がRerunで事業を運営",
-        "titleLead": "<switch></switch>のプランでコワーカーを採用。",
-        "titleTail": "<mark>今お支払い中のプランのままで。</mark>",
-        "steps": {
-            "plug": "サブスクリプションを接続",
-            "hire": "コワーカーを設定",
-            "run": "コワーカーと事業を運営"
-        },
-        "step": "{rank}. {label}"
+        "proof": "{count, number}人以上が信頼するRerun",
+        "title": "最初の<chip>コワーカー</chip>を採用しませんか？",
+        "line": "{trialDays}日間、今お支払い中のAIで{agents}人のコワーカーを働かせましょう。カードは今日登録し、{chargeDay}日目までは何も請求されません。",
+        "note": "本日{free} · ワンクリックで解約"
     },
     "footer": {
         "tagline": "すでに契約しているAIで動くAIコワーカー。ノートPCを閉じていても、一日中働きます。",
