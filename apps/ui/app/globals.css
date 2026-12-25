@@ -163,22 +163,6 @@ html:not(.dark) .credits-bar-glow {
   filter: drop-shadow(0 0 2px color-mix(in oklab, var(--credits-accent) 25%, transparent));
 }
 
-/* Dose of white at the head of the progress bars' gradient. The gradient itself is set inline by the
-   Progress primitive: a color-mix with a variable in percentage position does not survive the CSS
-   compiler, it gets dropped at compile time (same reason as the credits bar). The light theme gets
-   less white, otherwise the start of the bar blends into the track. `--progress-stripe-ink` inks the
-   stripes laid on top: the Stripes' default ink is tuned for a panel background, it would vanish on
-   a 2px bar filled with colour. */
-.progress-fill {
-  --progress-highlight: 55%;
-  --progress-stripe-ink: rgb(0 0 0 / 0.18);
-}
-
-html:not(.dark) .progress-fill {
-  --progress-highlight: 25%;
-  --progress-stripe-ink: rgb(0 0 0 / 0.14);
-}
-
 /* Indeterminate progress bar: the phase where the bytes have left but the server is still writing.
    A fill frozen at 100% reads as a bug, a back-and-forth reads as waiting. */
 .progress-indeterminate {

@@ -150,6 +150,80 @@ html[data-reduce-motion] .marquee-loop-track {
     }
 }
 
+/* Dose of white at the head of the progress bars' gradient. The gradient itself is set inline by the
+   Progress primitive: a color-mix with a variable in percentage position does not survive the CSS
+   compiler, it gets dropped at compile time (same reason as the credits bar). The light theme gets
+   less white, otherwise the start of the bar blends into the track. `--progress-stripe-ink` inks the
+   stripes laid on top: the Stripes' default ink is tuned for a panel background, it would vanish on
+   a 2px bar filled with colour. */
+.progress-fill {
+  --progress-highlight: 55%;
+  --progress-stripe-ink: rgb(0 0 0 / 0.18);
+}
+
+html:not(.dark) .progress-fill {
+  --progress-highlight: 25%;
+  --progress-stripe-ink: rgb(0 0 0 / 0.14);
+}
+
+/* `.motion-orbit`: a light that runs around a rim. The element and its children read the turning
+   `--motion-orbit-angle` in a `conic-gradient(from var(--motion-orbit-angle), …)`. */
+@property --motion-orbit-angle {
+    syntax: '<angle>';
+    inherits: true;
+    initial-value: 0deg;
+}
+
+@keyframes motion-orbit {
+    to {
+        --motion-orbit-angle: 360deg;
+    }
+}
+
+.motion-orbit {
+    animation: motion-orbit 5s linear infinite;
+}
+
+/* `.motion-hop`: a coworker jumps once on the spot, gathering before it rises and settling after it
+   lands. Set the attribute that carries it again to play it again; `animation-delay` staggers two. */
+@keyframes motion-hop {
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    16% {
+        transform: translateY(0) scale(1.06, 0.92);
+    }
+
+    44% {
+        transform: translateY(-24%) scale(0.96, 1.05);
+    }
+
+    72% {
+        transform: translateY(0) scale(1.04, 0.95);
+    }
+
+    86% {
+        transform: translateY(-3%) scale(1);
+    }
+}
+
+.motion-hop {
+    animation: motion-hop 0.64s var(--ease-bob);
+}
+
+html[data-reduce-motion] :is(.motion-orbit, .motion-hop) {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .motion-orbit,
+    .motion-hop {
+        animation: none;
+    }
+}
+
 @keyframes marquee-text {
     0%, 15% { transform: translateX(0); }
     85%, 100% { transform: translateX(var(--marquee-shift)); }

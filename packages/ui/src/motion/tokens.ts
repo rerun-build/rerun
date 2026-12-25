@@ -8,6 +8,8 @@ export const EASE = {
     standard: [0.22, 1, 0.36, 1],
     inOut: [0.42, 0, 0.58, 1],
     decelerate: [0, 0, 0.2, 1],
+    // The bob of a coworker on the board, and its hop.
+    bob: [0.3, 0, 0.3, 1],
 } as const satisfies Record<string, Bezier>
 
 // Seconds, the unit of motion. The same values exist in CSS as --motion-* (theme.css).

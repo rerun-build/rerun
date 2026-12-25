@@ -11,23 +11,9 @@ import { BUDDY_STATE_COLOR, hashedBuddyLook, shade, type BuddyMood } from './bud
 import { useBuddyLookOf } from './buddy-looks'
 import { ChromeDefs, ChromeWall, KnitDefs, MATERIAL_RADIUS, MATERIAL_SIDE, MaterialFilter } from './BuddyMaterial'
 import { StickerInk } from './BuddySticker'
+import { BACK_W, BLOCK_VIEW, CX, frontBlockShapes, LEFT, RIGHT, SCALE, TOP_DEPTH, TOP_Y, WALL_H, WALL_W, WALL_Y } from './front-block'
 
-// The front wall is the iso wall the face is painted on, drawn square to the viewer and 1.75 times
-// larger, so the face keeps its proportions.
-const SCALE = 1.75
-const WALL_W = BUDDY_GEOMETRY.halfW * SCALE
-const WALL_H = BUDDY_GEOMETRY.depth * SCALE
-// The top, seen from a little above: its back edge narrower than its front one.
-const TOP_DEPTH = 34
-const BACK_W = WALL_W * 0.8
-const CX = 50
-const TOP_Y = 38
-const WALL_Y = TOP_Y + TOP_DEPTH
 const VIEW = { x: 4, y: 26, w: 92, h: 92 }
-const LEFT = CX - WALL_W / 2
-const RIGHT = CX + WALL_W / 2
-// The square of the block alone, as wide as it and centred on its height.
-const BLOCK_VIEW = { x: LEFT, y: TOP_Y - (WALL_W - (WALL_Y + WALL_H - TOP_Y)) / 2, w: WALL_W, h: WALL_W }
 // The pixels a unit of the drawing needs for a material's fibres to be lit: a smaller buddy is drawn
 // this large and scaled down, or its fur turns to mush.
 const FIBRE_DETAIL = 1.25
@@ -39,22 +25,6 @@ const STICKER_CENTRE = { x: CX, y: TOP_Y + TOP_DEPTH * 0.52 }
 const STICKER_FORESHORTENING = TOP_DEPTH / TOP_W
 // Under this size the board draws a buddy without its lights, and a sticker's icon with a thicker line.
 const BOLD_STICKER_BELOW = 40
-
-function roundedPolygon(points: { x: number; y: number }[], radius: number) {
-    const fmt = (p: { x: number; y: number }) => `${p.x.toFixed(2)} ${p.y.toFixed(2)}`
-    const toward = (from: { x: number; y: number }, to: { x: number; y: number }) => {
-        const length = Math.hypot(to.x - from.x, to.y - from.y)
-        const t = Math.min(0.5, radius / length)
-        return { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t }
-    }
-    let d = ''
-    points.forEach((corner, i) => {
-        const before = toward(corner, points[(i + points.length - 1) % points.length])
-        const after = toward(corner, points[(i + 1) % points.length])
-        d += `${i ? ' L' : 'M'}${fmt(before)} Q${fmt(corner)} ${fmt(after)}`
-    })
-    return `${d} Z`
-}
 
 type FrontBuddyProps = {
     agentId: string
@@ -92,26 +62,7 @@ export function FrontBuddy({ agentId, look: shownLook, mood = 'idle', size, fram
     const drawn = classic ? size : Math.max(size, FIBRE_DETAIL * view.w)
     const detail = drawn / view.w
 
-    const topShape = roundedPolygon(
-        [
-            { x: CX - BACK_W / 2, y: TOP_Y },
-            { x: CX + BACK_W / 2, y: TOP_Y },
-            { x: RIGHT, y: WALL_Y },
-            { x: LEFT, y: WALL_Y },
-        ],
-        radius,
-    )
-    const silhouette = roundedPolygon(
-        [
-            { x: CX - BACK_W / 2, y: TOP_Y },
-            { x: CX + BACK_W / 2, y: TOP_Y },
-            { x: RIGHT, y: WALL_Y },
-            { x: RIGHT, y: WALL_Y + WALL_H },
-            { x: LEFT, y: WALL_Y + WALL_H },
-            { x: LEFT, y: WALL_Y },
-        ],
-        radius,
-    )
+    const { top: topShape, silhouette } = frontBlockShapes(radius)
     const [lit, fold] = MATERIAL_SIDE[material]
     const wallLight = fur ? 0.08 : lit[1]
     const wallShade = fur ? -0.28 : fold[1] - 0.1

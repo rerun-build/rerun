@@ -168,6 +168,38 @@ export function HopDemo() {
     )
 }
 
+export function OrbitDemo() {
+    return (
+        <DemoFrame toolbar={<span className="font-mono text-[11px] text-foreground/40">.motion-orbit · --motion-orbit-angle</span>}>
+            <span className="motion-orbit relative flex h-11 items-center rounded-full p-0.5" style={{ background: 'conic-gradient(from var(--motion-orbit-angle), var(--brand) 0deg 200deg, var(--background) 270deg, var(--brand) 330deg)' }}>
+                <span className="flex h-full items-center rounded-full bg-brand px-5 text-sm font-semibold text-white">Start</span>
+            </span>
+        </DemoFrame>
+    )
+}
+
+export function FamilyHopDemo() {
+    const [run, setRun] = useState(0)
+    return (
+        <DemoFrame
+            toolbar={
+                <>
+                    <Button size="xs" variant="outline" onClick={() => setRun(value => value + 1)}>
+                        Hop
+                    </Button>
+                    <span className="font-mono text-[11px] text-foreground/40">.motion-hop</span>
+                </>
+            }
+        >
+            <div className="flex items-end gap-3">
+                {[0, 0.14].map(delay => (
+                    <span key={`${run}-${delay}`} className={cn('size-10 rounded-xl bg-brand', run > 0 && 'motion-hop')} style={{ animationDelay: `${delay}s` }} />
+                ))}
+            </div>
+        </DemoFrame>
+    )
+}
+
 const LIST_SEED = ['Inbox triage', 'Weekly report', 'Lead follow-up']
 const LIST_MORE = ['Invoice reminder', 'Release notes', 'Churn watch', 'Meeting prep', 'Support digest']
 
