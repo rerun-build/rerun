@@ -19,6 +19,7 @@ const { resetKeyringForTests } = await import('../secrets/keyring.js')
 const { sealContent } = await import('../secrets/seal.js')
 
 const modelsOf = async (id: string) => (await loadConnectionFromDisk(id)).config.models
+const connectionJson = async (id: string) => JSON.parse(await readFile(resolve(connectionsDir(), id, 'connection.json'), 'utf8'))
 
 beforeEach(async () => {
     unloadConnection(RERUN_CONNECTION_ID)
@@ -34,7 +35,7 @@ async function expectSealedConnectionLeftAlone(step: (typeof DATA_DIR_MIGRATIONS
     resetKeyringForTests()
     try {
         await expect(step.up()).resolves.toBeUndefined()
-        expect(JSON.parse(await readFile(resolve(connectionsDir(), connection.id, 'connection.json'), 'utf8')).models).toEqual(sealed.models)
+        expect((await connectionJson(connection.id)).models).toEqual(sealed.models)
     } finally {
         await rm(connectionsDir(), { recursive: true, force: true })
         resetKeyringForTests()
@@ -65,7 +66,7 @@ describe('v6 to v7: gpt-6-2-models', () => {
         expect(readDataVersion()).toBe(DATA_DIR_VERSION)
         expect(await modelsOf(ids.codex)).toEqual(['gpt-6-sol', 'gpt-6-luna', 'gpt-6.2-sol', 'gpt-6.2-astra', 'gpt-6.3-astra'])
         expect(await modelsOf(ids.openai)).toEqual(['gpt-6-astra', 'gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.3-astra'])
-        expect(await modelsOf(ids.openrouter)).toEqual(['anthropic/claude-opus-5.5', 'openai/gpt-6.2-astra', 'openai/gpt-6.3-astra', 'anthropic/claude-sonnet-5.6', 'anthropic/claude-opus-5.6'])
+        expect(await modelsOf(ids.openrouter)).toEqual(['anthropic/claude-opus-5.5', 'openai/gpt-6.2-astra', 'openai/gpt-6.3-astra', 'anthropic/claude-sonnet-5.6', 'anthropic/claude-opus-5.6', 'google/gemini-helium'])
         expect(await modelsOf(ids.anthropic)).toEqual(['claude-opus-5-5', 'claude-sonnet-5-6', 'claude-opus-5-6'])
     })
 
@@ -107,7 +108,7 @@ describe('v12 to v13: gpt-6-3-models', () => {
         expect(readDataVersion()).toBe(DATA_DIR_VERSION)
         expect(await modelsOf(ids.codex)).toEqual(['gpt-6-sol', 'gpt-6.2-astra', 'gpt-6.3-astra'])
         expect(await modelsOf(ids.openai)).toEqual(['gpt-6-astra', 'gpt-6.3-astra'])
-        expect(await modelsOf(ids.openrouter)).toEqual(['anthropic/claude-opus-5.5', 'openai/gpt-6.3-astra', 'anthropic/claude-sonnet-5.6', 'anthropic/claude-opus-5.6'])
+        expect(await modelsOf(ids.openrouter)).toEqual(['anthropic/claude-opus-5.5', 'openai/gpt-6.3-astra', 'anthropic/claude-sonnet-5.6', 'anthropic/claude-opus-5.6', 'google/gemini-helium'])
         expect(await modelsOf(ids.anthropic)).toEqual(['claude-opus-5-5', 'claude-sonnet-5-6', 'claude-opus-5-6'])
     })
 
@@ -148,8 +149,8 @@ describe('v13 to v14: gemini-4-models', () => {
         await writeDataVersion(13)
         await migrateDataDir()
         expect(readDataVersion()).toBe(DATA_DIR_VERSION)
-        expect(await modelsOf(ids.google)).toEqual(['gemini-4-carbon', 'gemini-3.8-flash', 'gemini-4-neon', 'gemini-4-hydrogen'])
-        expect(await modelsOf(ids.openrouter)).toEqual(['google/gemini-3.8-flash', 'anthropic/claude-sonnet-5.6', 'anthropic/claude-opus-5.6'])
+        expect(await modelsOf(ids.google)).toEqual(['gemini-4-carbon', 'gemini-3.8-flash', 'gemini-4-neon', 'gemini-4-hydrogen', 'gemini-helium'])
+        expect(await modelsOf(ids.openrouter)).toEqual(['google/gemini-3.8-flash', 'anthropic/claude-sonnet-5.6', 'anthropic/claude-opus-5.6', 'google/gemini-helium'])
         expect(await modelsOf(ids.codex)).toEqual(['gpt-6-sol', 'gpt-6.3-astra'])
     })
 
@@ -174,7 +175,6 @@ describe('v13 to v14: gemini-4-models', () => {
 
 describe('v14 to v15: gemini-helium', () => {
     const helium = DATA_DIR_MIGRATIONS.find(s => s.id === 'gemini-helium')!
-    const connectionJson = async (id: string) => JSON.parse(await readFile(resolve(connectionsDir(), id, 'connection.json'), 'utf8'))
 
     // The connections a box carried before Gemini Helium, curated the way their owners left them, the
     // Google AI one with what the hub's sweep wrote on it.
@@ -193,7 +193,7 @@ describe('v14 to v15: gemini-helium', () => {
         expect(readDataVersion()).toBe(DATA_DIR_VERSION)
         expect(await modelsOf(ids.agy)).toEqual(['agy/gemini-4-hydrogen', 'agy/gemini-4-neon', 'agy/gemini-helium'])
         expect(await connectionJson(ids.agy)).toMatchObject({ modelWindows: { 'agy/gemini-4-krypton': 1_000_000 }, catalogSyncedAt: '2026-12-19T06:00:00.000Z' })
-        expect(await modelsOf(ids.google)).toEqual(['gemini-4-hydrogen'])
+        expect(await modelsOf(ids.google)).toEqual(['gemini-4-hydrogen', 'gemini-helium'])
     })
 
     it('keeps a Helium already switched on where it is, leaves one added by hand alone, and replays without harm', async () => {
@@ -219,7 +219,6 @@ describe('v14 to v15: gemini-helium', () => {
 
 describe('v15 to v16: claude-5-6-models', () => {
     const claude56 = DATA_DIR_MIGRATIONS.find(s => s.id === 'claude-5-6-models')!
-    const connectionJson = async (id: string) => JSON.parse(await readFile(resolve(connectionsDir(), id, 'connection.json'), 'utf8'))
 
     // The connections a box carried before Claude 5.6, curated the way their owners left them, the
     // subscription with what the hub's sweep wrote on it.
@@ -241,7 +240,7 @@ describe('v15 to v16: claude-5-6-models', () => {
         expect(await modelsOf(ids.claude)).toEqual(['claude-sonnet-5-5', 'claude-opus-5-5', 'claude-sonnet-5-6', 'claude-opus-5-6'])
         expect(await connectionJson(ids.claude)).toMatchObject({ modelWindows: { 'claude-mythos-5': 1_000_000 }, catalogSyncedAt: '2026-12-21T06:00:00.000Z' })
         expect(await modelsOf(ids.anthropic)).toEqual(['claude-fable-5-2', 'claude-opus-5-5', 'claude-sonnet-5-6', 'claude-opus-5-6'])
-        expect(await modelsOf(ids.openrouter)).toEqual(['anthropic/claude-sonnet-5.5', 'anthropic/claude-sonnet-5.6', 'anthropic/claude-opus-5.6'])
+        expect(await modelsOf(ids.openrouter)).toEqual(['anthropic/claude-sonnet-5.5', 'anthropic/claude-sonnet-5.6', 'anthropic/claude-opus-5.6', 'google/gemini-helium'])
         expect(await modelsOf(ids.codex)).toEqual(['gpt-6-sol'])
     })
 
@@ -263,5 +262,53 @@ describe('v15 to v16: claude-5-6-models', () => {
 
     it('leaves a connection whose keys are sealed as it is while the engine holds no key', async () => {
         await expectSealedConnectionLeftAlone(claude56, { name: 'Claude', provider: 'claude', models: ['claude-sonnet-5-5'], env: 'CLAUDE_CODE_OAUTH_TOKEN=t' })
+    })
+})
+
+describe('v16 to v17: gemini-helium-api', () => {
+    const heliumApi = DATA_DIR_MIGRATIONS.find(s => s.id === 'gemini-helium-api')!
+
+    // A Google key swept every morning since Helium came out and never offered it, as on the box of the
+    // customer who reported it (RER-1695), next to an OpenRouter key and a Google AI plan that has it.
+    async function connectionsFromV16() {
+        const google = await createConnection({ name: 'Google', provider: 'google', models: ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'], extraModels: [], keys: {} })
+        const swept = { ...(await connectionJson(google.id)), modelWindows: { 'gemini-4-krypton': 1_000_000 }, catalogSyncedAt: '2026-12-24T05:43:30.508Z' }
+        await writeFile(resolve(connectionsDir(), google.id, 'connection.json'), JSON.stringify(swept), 'utf8')
+        const openrouter = await createConnection({ name: 'OpenRouter', provider: 'openrouter', models: ['anthropic/claude-sonnet-5.6', 'google/gemini-4-argon'], extraModels: [], keys: {} })
+        const agy = await createConnection({ name: 'Gemini', provider: 'antigravity', models: ['agy/gemini-4-hydrogen', 'agy/gemini-helium'], extraModels: [], keys: {} })
+        const anthropic = await createConnection({ name: 'Anthropic', provider: 'anthropic', models: ['claude-sonnet-5-6'], extraModels: [], keys: {} })
+        return { google: google.id, openrouter: openrouter.id, agy: agy.id, anthropic: anthropic.id }
+    }
+
+    it('switches Gemini Helium on after the models already there, from v16, and keeps what the sweep wrote', async () => {
+        const ids = await connectionsFromV16()
+        await writeDataVersion(16)
+        await migrateDataDir()
+        expect(readDataVersion()).toBe(DATA_DIR_VERSION)
+        expect(await modelsOf(ids.google)).toEqual(['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-helium'])
+        expect(await connectionJson(ids.google)).toMatchObject({ modelWindows: { 'gemini-4-krypton': 1_000_000 }, catalogSyncedAt: '2026-12-24T05:43:30.508Z' })
+        expect(await modelsOf(ids.openrouter)).toEqual(['anthropic/claude-sonnet-5.6', 'google/gemini-4-argon', 'google/gemini-helium'])
+        expect(await modelsOf(ids.agy)).toEqual(['agy/gemini-4-hydrogen', 'agy/gemini-helium'])
+        expect(await modelsOf(ids.anthropic)).toEqual(['claude-sonnet-5-6'])
+    })
+
+    it('keeps a Helium already switched on where it is, leaves one added by hand alone, and replays without harm', async () => {
+        const swept = await createConnection({ name: 'Google', provider: 'google', models: ['gemini-helium', 'gemini-4-hydrogen'], extraModels: [], keys: {} })
+        const byHand = await createConnection({ name: 'OpenRouter', provider: 'openrouter', models: ['anthropic/claude-sonnet-5.6'], extraModels: ['google/gemini-helium'], keys: {} })
+        await heliumApi.up()
+        await heliumApi.up()
+        expect(await modelsOf(swept.id)).toEqual(['gemini-helium', 'gemini-4-hydrogen'])
+        expect(await modelsOf(byHand.id)).toEqual(['anthropic/claude-sonnet-5.6'])
+    })
+
+    it('leaves a connection it cannot read as it is', async () => {
+        await writeUnreadableConnection()
+        const google = await createConnection({ name: 'Google', provider: 'google', models: ['gemini-4-hydrogen'], extraModels: [], keys: {} })
+        await expect(heliumApi.up()).resolves.toBeUndefined()
+        expect(await modelsOf(google.id)).toEqual(['gemini-4-hydrogen', 'gemini-helium'])
+    })
+
+    it('leaves a connection whose keys are sealed as it is while the engine holds no key', async () => {
+        await expectSealedConnectionLeftAlone(heliumApi, { name: 'Google', provider: 'google', models: ['gemini-4-hydrogen'], env: 'GOOGLE_GENERATIVE_AI_API_KEY=k' })
     })
 })
