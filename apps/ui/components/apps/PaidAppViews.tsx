@@ -22,7 +22,7 @@ import { ArrowRightIcon, CheckIcon, LogOutIcon, PlusIcon, UsersIcon } from '@/li
 import { serviceIconProps } from '@/lib/services/icons'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
 import { cn } from '@/lib/utils'
-import { AppRerunLink } from './AppRerunLink'
+import { PaidAppCapabilities, PaidAppHero } from './PaidAppHero'
 import { blockedReason, freeSlotHint, managedAskMore, managedDisconnectKey, offer, planPriceLabel, slotPriceLabel, slotsDescription, slotTotal, workspaceBlockedReason, type AppsTranslator } from './paid-app-copy'
 
 // The screens every paid app shares in its dialog: what it does before the first account, the
@@ -104,37 +104,27 @@ function useBlockedReason(overview: AppsOverview): { reason: string | undefined;
 // costs, one way in.
 export function IntroScreen({ presentation, overview, pending, onConnectStart, onAddSlot, onRemoveSlot }: IntroScreenProps) {
     const t = useTranslations('apps')
-    const { name } = appInfo(presentation.slug)
     // Opened on its presentation to add one more, the app still leads to the accounts it has.
     const leaveIntro = usePaidAppsStore(s => s.leaveIntro)
+    const capabilities = presentation.capabilities.map(({ icon, key }) => ({
+        key,
+        icon,
+        title: t(`presentation.capabilities.${key}.title`),
+        text: t(`presentation.capabilities.${key}.text`),
+    }))
 
     return (
         <>
-            <PanelScroller className="px-5 pb-6 sm:px-8">
-                <AppRerunLink slug={presentation.slug} className="pt-10 pb-8 max-sm:pt-6 max-sm:pb-6" />
-                <div className="flex flex-col items-center gap-2 text-center">
-                    <h2 className="text-xl font-semibold tracking-tight">{name}</h2>
-                    <p className="max-w-sm text-sm text-pretty text-muted-foreground">{t(`presentation.pitch.${presentation.slug}`)}</p>
+            <PanelScroller>
+                <PaidAppHero slug={presentation.slug} icon={<AppIcon slug={presentation.slug} size="lg" />} pitch={t(`presentation.pitch.${presentation.slug}`)}>
                     {overview.connections.length > 0 && (
-                        <Button variant="link" size="sm" onClick={leaveIntro}>
+                        <Button variant="link" size="sm" className="text-white" onClick={leaveIntro}>
                             {t('intro.yourAccounts', { count: overview.connections.length })}
                             <ArrowRightIcon />
                         </Button>
                     )}
-                </div>
-                <ul className="mx-auto mt-6 max-w-md space-y-3">
-                    {presentation.capabilities.map(capability => (
-                        <li key={capability.key} className="flex items-start gap-3">
-                            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border bg-muted/40">
-                                <capability.icon className="size-4 text-muted-foreground" />
-                            </span>
-                            <span className="min-w-0">
-                                <span className="block text-sm font-medium">{t(`presentation.capabilities.${capability.key}.title`)}</span>
-                                <span className="block text-xs text-pretty text-muted-foreground">{t(`presentation.capabilities.${capability.key}.text`)}</span>
-                            </span>
-                        </li>
-                    ))}
-                </ul>
+                </PaidAppHero>
+                <PaidAppCapabilities items={capabilities} />
             </PanelScroller>
             <PaidAppIntroFooter overview={overview} pending={pending} onConnectStart={onConnectStart} onAddSlot={onAddSlot} onRemoveSlot={onRemoveSlot} />
         </>

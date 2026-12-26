@@ -1,9 +1,7 @@
 'use client'
 
 import { useState, type FormEvent, type ReactNode } from 'react'
-import { motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
-import { MOTION } from '@rerun/ui/motion'
 import { GlassStatus } from '@rerun/ui/primitives'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
 import { Button } from '@/components/ui/button'
@@ -12,9 +10,9 @@ import { Icon } from '@/components/ui/icon'
 import { Input } from '@/components/ui/input'
 import { PanelList, PanelScroller } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
-import { ShaderBand } from '@/components/ui/shader-band'
 import type { AppConnectionView, AppsOverview } from '@/lib/apps/types'
 import { ArrowRightIcon, ExternalLinkIcon, ImageIcon, MicIcon, UsersIcon } from '@/lib/icons'
+import { PaidAppCapabilities, PaidAppHero } from './PaidAppHero'
 import { PaidAppIntroFooter, StepHero, type AccountLook } from './PaidAppViews'
 
 const TELEGRAM_ICON = '/services/telegram.svg'
@@ -22,11 +20,9 @@ const BOTFATHER = 'https://t.me/BotFather'
 
 export type TelegramCoworker = { id: string; name: string }
 
-function TelegramLogo({ size = 'md' }: { size?: 'sm' | 'md' | 'xl' }) {
+function TelegramLogo({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' | 'xl' }) {
     return <Icon size={size} src={TELEGRAM_ICON} />
 }
-
-const TELEGRAM_BAND_COLORS = ['#0a3558', '#13649e', '#1f86c9', '#0e4c7a']
 
 const CAPABILITIES = [
     { icon: MicIcon, key: 'voice' },
@@ -36,35 +32,14 @@ const CAPABILITIES = [
 
 type IntroProps = { overview: AppsOverview; pending: string | null; onConnectStart: () => void; onAddSlot: () => void; onRemoveSlot: () => void }
 
-// The first time: what Telegram brings, over a band in its colours, and what a bot costs.
+// The first time: what Telegram brings, under the hero every paid app shares, and what a bot costs.
 export function TelegramIntroScreen({ overview, pending, onConnectStart, onAddSlot, onRemoveSlot }: IntroProps) {
     const t = useTranslations('dialogs.telegram.intro')
     return (
         <>
             <PanelScroller>
-                <div className="relative isolate overflow-hidden px-5 pt-10 pb-16 text-white sm:px-8">
-                    <ShaderBand colors={TELEGRAM_BAND_COLORS} className="-z-10" />
-                    <motion.div {...MOTION.rise} className="flex flex-col items-center gap-3 text-center">
-                        <span className="flex size-14 items-center justify-center rounded-full bg-white/95 shadow-sm">
-                            <TelegramLogo size="xl" />
-                        </span>
-                        <h2 className="text-xl font-semibold tracking-tight">Telegram Pro</h2>
-                        <p className="max-w-sm text-sm text-pretty text-white/85">{t('pitch')}</p>
-                    </motion.div>
-                </div>
-                <ul className="mx-auto max-w-md space-y-3 px-5 pt-2 pb-6 sm:px-8">
-                    {CAPABILITIES.map(({ icon: Glyph, key }) => (
-                        <li key={key} className="flex items-start gap-3">
-                            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border bg-muted/40">
-                                <Glyph className="size-4 text-muted-foreground" />
-                            </span>
-                            <span className="min-w-0">
-                                <span className="block text-sm font-medium">{t(`${key}.title`)}</span>
-                                <span className="block text-xs text-pretty text-muted-foreground">{t(`${key}.text`)}</span>
-                            </span>
-                        </li>
-                    ))}
-                </ul>
+                <PaidAppHero slug="telegram" icon={<TelegramLogo size="lg" />} pitch={t('pitch')} />
+                <PaidAppCapabilities items={CAPABILITIES.map(({ icon, key }) => ({ key, icon, title: t(`${key}.title`), text: t(`${key}.text`) }))} />
             </PanelScroller>
             <PaidAppIntroFooter overview={overview} pending={pending} connectLabel={t('start')} onConnectStart={onConnectStart} onAddSlot={onAddSlot} onRemoveSlot={onRemoveSlot} />
         </>

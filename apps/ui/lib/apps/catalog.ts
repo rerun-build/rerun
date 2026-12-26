@@ -16,15 +16,18 @@ export type AppInfo = {
     // The plain catalogue row that lends its logo while the app's own row has none.
     brandSlug: string
     wakeEventLabels: Record<string, string>
+    // The grain behind its presentation, in hex since a shader reads no CSS variable: a deep back,
+    // then the colours it moves through, all dark enough for white text.
+    bandColors: string[]
 }
 
 export const APP_INFO: Record<AppSlug, AppInfo> = {
-    linkedin: { slug: 'linkedin', name: 'LinkedIn Pro', providerLabel: 'LinkedIn', serviceSlug: PAID_APP_SERVICE_SLUGS.linkedin, serverName: 'linkedin_pro', brandSlug: 'linkedin', wakeEventLabels: LINKEDIN_WAKE_EVENT_LABELS },
-    whatsapp: { slug: 'whatsapp', name: 'WhatsApp Pro', providerLabel: 'WhatsApp', serviceSlug: PAID_APP_SERVICE_SLUGS.whatsapp, serverName: 'whatsapp_pro', brandSlug: 'whatsapp', wakeEventLabels: WHATSAPP_WAKE_EVENT_LABELS },
+    linkedin: { slug: 'linkedin', name: 'LinkedIn Pro', providerLabel: 'LinkedIn', serviceSlug: PAID_APP_SERVICE_SLUGS.linkedin, serverName: 'linkedin_pro', brandSlug: 'linkedin', wakeEventLabels: LINKEDIN_WAKE_EVENT_LABELS, bandColors: ['#06264a', '#0a4f96', '#1d7fdc', '#0a3d73'] },
+    whatsapp: { slug: 'whatsapp', name: 'WhatsApp Pro', providerLabel: 'WhatsApp', serviceSlug: PAID_APP_SERVICE_SLUGS.whatsapp, serverName: 'whatsapp_pro', brandSlug: 'whatsapp', wakeEventLabels: WHATSAPP_WAKE_EVENT_LABELS, bandColors: ['#032b22', '#0b6b4f', '#1fae5f', '#0a4f3c'] },
     // A coworker in Slack wakes on a DM or a mention, never on a chosen event.
-    slack: { slug: 'slack', name: 'Slack Pro', providerLabel: 'Slack', serviceSlug: PAID_APP_SERVICE_SLUGS.slack, serverName: 'slack_pro', brandSlug: 'slack', wakeEventLabels: {} },
+    slack: { slug: 'slack', name: 'Slack Pro', providerLabel: 'Slack', serviceSlug: PAID_APP_SERVICE_SLUGS.slack, serverName: 'slack_pro', brandSlug: 'slack', wakeEventLabels: {}, bandColors: ['#200822', '#4a154b', '#8a3a8c', '#3a103c'] },
     // A coworker's own bot, woken by a message written to it.
-    telegram: { slug: 'telegram', name: 'Telegram Pro', providerLabel: 'Telegram', serviceSlug: PAID_APP_SERVICE_SLUGS.telegram, serverName: 'telegram_pro', brandSlug: 'telegram', wakeEventLabels: {} },
+    telegram: { slug: 'telegram', name: 'Telegram Pro', providerLabel: 'Telegram', serviceSlug: PAID_APP_SERVICE_SLUGS.telegram, serverName: 'telegram_pro', brandSlug: 'telegram', wakeEventLabels: {}, bandColors: ['#0a3558', '#13649e', '#1f86c9', '#0e4c7a'] },
 }
 
 // The two tools every paid app adds to its loaded ones: the directory of the rest, and the call that
