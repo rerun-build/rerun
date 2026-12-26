@@ -537,5 +537,65 @@
                 "body": "Each person reads the app in their own, right to left included."
             }
         }
+    },
+    "trial": {
+        "label": "Start a {days}-day trial for {price}",
+        "menu": "Start white label trial for {price}",
+        "note": "{price} today · {count, plural, one {# client workspace} other {# client workspaces}} to try"
+    },
+    "top": {
+        "lead": "Sell <chip>AI agents</chip> <nowrap>to your clients,</nowrap>",
+        "tail": "under your brand.",
+        "line": "Coworkers are white label AI agents that work 24/7, each client in its own workspace on its own cloud computer. Build them once, run every client from one console.",
+        "promises": {
+            "brand": "Your name, logo and domain",
+            "workspace": "One private workspace per client",
+            "price": "From {price} a month for {count} clients"
+        },
+        "seePricing": "See pricing",
+        "providers": {
+            "line": "Your clients run on any AI. Their plan or yours.",
+            "detail": "Their own plan, a plan you manage for them, or your key with a monthly cap.",
+            "server": "Your server",
+            "models": "{count, plural, one {<b>#</b> model} other {<b>#</b> models}}",
+            "toolModels": "{count, plural, one {<b>#</b> model that uses tools} other {<b>#</b> models that use tools}}",
+            "openModels": "{count, plural, one {<b>#</b> open model that uses tools} other {<b>#</b> open models that use tools}}"
+        }
+    },
+    "who": {
+        "title": "For anyone who already delivers AI to clients.",
+        "now": "now",
+        "audiences": {
+            "agency": {
+                "name": "AI agencies",
+                "line": "Package the agents you sell as your own product.",
+                "notification": "New client signed. Their workspace is ready on app.yourbrand.com, your agents already inside.",
+                "alt": "3D illustration of an AI agency owner running client agents under her brand"
+            },
+            "freelance": {
+                "name": "Freelancers",
+                "line": "Give each client a real app, not a Telegram group.",
+                "notification": "Your client signs in on your domain and finds the Coworkers you built for them.",
+                "alt": "3D illustration of a freelancer delivering white label AI agents to a client"
+            },
+            "saas": {
+                "name": "SaaS",
+                "line": "Put agents behind your own name.",
+                "notification": "A customer signs up. The API creates their workspace with your agents inside.",
+                "alt": "3D illustration of a SaaS founder"
+            },
+            "consultant": {
+                "name": "Consultants",
+                "line": "Leave your clients a team that keeps working after the mission.",
+                "notification": "Mission over. The weekly report still lands every Monday at 9.",
+                "alt": "3D illustration of a consultant leaving clients an AI team that keeps working"
+            },
+            "coach": {
+                "name": "Coaches and trainers",
+                "line": "Give every student their own AI team, under your brand.",
+                "notification": "New cohort. Each student gets their own Lead Scout, under your brand.",
+                "alt": "3D illustration of a coach giving each student their own AI team"
+            }
+        }
     }
 }

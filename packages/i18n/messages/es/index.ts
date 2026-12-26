@@ -31,7 +31,6 @@ import landingDownload from './landingDownload.json'
 import landingHome from './landingHome.json'
 import landingSections from './landingSections.json'
 import landingTemplates from './landingTemplates.json'
-import landingWhiteLabel from './landingWhiteLabel.json'
 import layout from './layout.json'
 import managed from './managed.json'
 import mobileAuth from './mobileAuth.json'
@@ -66,4 +65,4 @@ import vault from './vault.json'
 import workspace from './workspace.json'
 import workspaceView from './workspaceView.json'
 
-export default { account, agent, agentSuggestions, apps, auth, billing, brain, builder, changelog, chat, chatErrors, common, computers, connections, coworkerShare, data, desktop, desktopApp, desktopShell, dialogs, emails, errors, files, foreman, kit, landingBlog, landingCommon, landingCompare, landingDownload, landingHome, landingSections, landingTemplates, landingWhiteLabel, layout, managed, mobileAuth, mobileBilling, mobileBrain, mobileCards, mobileChat, mobileCommon, mobileConnectors, mobileCoworker, mobileHitl, mobileHome, mobileOnboarding, mobileProviders, mobileSettings, mobileSteps, notifications, onboarding, organization, publicPages, published, push, rewind, services, storage, subRuns, templates, tools, ui, usage, vault, workspace, workspaceView }
+export default { account, agent, agentSuggestions, apps, auth, billing, brain, builder, changelog, chat, chatErrors, common, computers, connections, coworkerShare, data, desktop, desktopApp, desktopShell, dialogs, emails, errors, files, foreman, kit, landingBlog, landingCommon, landingCompare, landingDownload, landingHome, landingSections, landingTemplates, layout, managed, mobileAuth, mobileBilling, mobileBrain, mobileCards, mobileChat, mobileCommon, mobileConnectors, mobileCoworker, mobileHitl, mobileHome, mobileOnboarding, mobileProviders, mobileSettings, mobileSteps, notifications, onboarding, organization, publicPages, published, push, rewind, services, storage, subRuns, templates, tools, ui, usage, vault, workspace, workspaceView }
