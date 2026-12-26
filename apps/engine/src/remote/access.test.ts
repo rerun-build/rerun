@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { serializeAnswers, serializeComputerAccessDecision, serializeSpendDecision } from '@rerun/contracts'
+import { buildCallEndMessage, buildJobEndMessage, serializeAnswers, serializeComputerAccessDecision, serializeSpendDecision } from '@rerun/contracts'
 import { findComputerGrants, folderKey, normalizeCommand } from './access.js'
 
 const call = (id: string, input: Record<string, unknown>, toolName = 'request_computer_access') => ({ role: 'assistant', contentJson: JSON.stringify([{ type: 'tool-call', toolCallId: id, toolName, input }]) })
@@ -47,6 +47,18 @@ describe('findComputerGrants', () => {
         const answered = serializeAnswers([{ question: 'Which folder?', answers: ['Rushes'] }])
         expect(findComputerGrants([...approved, call('q1', { questions: [] }, 'ask_user'), user(answered)])).toHaveLength(1)
         expect(findComputerGrants([...approved, user(serializeSpendDecision({ purpose: 'x', decision: 'approved' }))])).toHaveLength(1)
+    })
+
+    it('lasts through the end of a job or of a called coworker that wakes the same task', () => {
+        const render = ['bash run.sh --workers 1 --frames 300', 'bash run.sh --workers 8']
+        const approved = [call('t1', { computer: '#mac-mini', cwd: '/Volumes/DEPO/kpe', commands: render }), approve('mac-mini')]
+        const jobEnd = user(buildJobEndMessage({ computer: 'mac-mini', jobId: 'j1', state: 'succeeded', label: 'T10', report: 'Command: bash run.sh --workers 1 --frames 300' }))
+        const callEnd = user(buildCallEndMessage({ coworker: 'Merlin', callSessionId: 's1', state: 'failed', report: 'It stopped.' }))
+        const [grant] = findComputerGrants([...approved, jobEnd, callEnd])
+        expect([...grant.commands]).toEqual(render)
+        expect(findComputerGrants([...approved, jobEnd, user('now render the trailer')])).toEqual([])
+        const stopped = user(buildJobEndMessage({ computer: 'mac-mini', jobId: 'j1', state: 'stopped', label: 'T10', report: 'Command: bash run.sh --workers 1 --frames 300' }))
+        expect(findComputerGrants([...approved, stopped])).toEqual([])
     })
 
     it('counts the latest card only: an older yes is closed by a newer card', () => {

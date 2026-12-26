@@ -21,13 +21,15 @@ const { listRemoteJobs } = await import('../db/repos/remote-jobs.js')
 const { startJobWakes, jobContext, readJobContext, wakeMessage } = await import('./job-wake.js')
 const { runsUnattended } = await import('../runtime/context.js')
 const { connectFakeComputer } = await import('./__fixtures__/fake-computer.js')
-const { parseJobEnd } = await import('@rerun/contracts')
+const { parseJobEnd, serializeComputerAccessDecision } = await import('@rerun/contracts')
 const { startScriptedModel } = await import('./__fixtures__/scripted-model.mjs')
 
 // A coworker starts a render as a job, ends its turn, and is woken in the same conversation by the
 // end of the job, once, however many times the computer tells it.
 
 const COMMAND = 'ffmpeg -i day2.mov -c:v h264_nvenc teaser.mp4'
+// Two parts of a render the person said yes to on one card: a script, which no program rule lets through.
+const PARTS = ['bash run.sh --part 1', 'bash run.sh --part 2']
 const studio = { id: 'c1', handle: 'studio-pc', name: 'Studio PC' }
 const app = createServer()
 let model: Awaited<ReturnType<typeof startScriptedModel>>
@@ -36,6 +38,21 @@ let computer: Awaited<ReturnType<typeof connectFakeComputer>>
 let stopWakes: () => void
 let agentId = ''
 let startedJob: Record<string, unknown> | null = null
+const partJobs: Record<string, unknown>[] = []
+
+// The coworker starts part 1, is told it needs a yes, asks for both parts on one card, starts part 1
+// once approved, and part 2 when the end of part 1 wakes it.
+function partsScript(messages: { role: string; content?: unknown }[], last: { role: string } | undefined, lastText: string) {
+    const started = messages.filter(message => message.role === 'tool' && JSON.stringify(message.content).includes('job_started')).length
+    const exec = (command: string) => ({ toolCalls: [{ name: 'remote_exec', arguments: { computer: '#studio-pc', command, background: true, label: command } }] })
+    if (last?.role === 'tool') {
+        if (lastText.includes('needs_approval')) return started > 0 ? { text: 'Part 2 needs your yes again.' } : { toolCalls: [{ name: 'request_computer_access', arguments: { computer: '#studio-pc', reason: 'Render both parts', commands: PARTS } }] }
+        if (lastText.includes('"delivered"')) return { text: '' }
+        return { text: `Part ${started} runs.` }
+    }
+    if (lastText.includes('<job_end')) return exec(PARTS[1])
+    return exec(PARTS[0])
+}
 
 const send = (method: string, path: string, body?: unknown) => app.request(path, { method, headers: { 'content-type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) })
 
@@ -51,8 +68,9 @@ async function messagesOf(sessionId: string): Promise<{ role: string; text: stri
 
 beforeAll(async () => {
     await migrate()
-    model = await startScriptedModel(({ tools, last, lastText }) => {
+    model = await startScriptedModel(({ messages, tools, last, lastText }) => {
         if (!tools.includes('remote_exec')) return { text: 'Render' }
+        if (JSON.stringify(messages).includes('Render both parts')) return partsScript(messages, last, lastText)
         if (last?.role === 'tool' && lastText.includes('job_started')) return { text: 'The render runs on #studio-pc, I will tell you when it is done.' }
         if (last?.role === 'user' && lastText.includes('<job_end')) return { text: `The teaser is ready: ${lastText.includes('frame=1840') ? 'all 1840 frames' : 'done'}.` }
         return { toolCalls: [{ name: 'remote_exec', arguments: { computer: '#studio-pc', command: COMMAND, background: true, label: 'Teaser' } }] }
@@ -66,6 +84,12 @@ beforeAll(async () => {
     computer = await connectFakeComputer(`ws://127.0.0.1:${(wss.address() as AddressInfo).port}`, {
         handlers: {
             'job.start': params => {
+                const part = PARTS.indexOf(String(params.command))
+                if (part >= 0) {
+                    const job = { id: `part-${part + 1}`, command: params.command, label: params.label, cwd: '/Users/claire/Rerun', state: 'running', exitCode: null, startedAt: new Date().toISOString(), endedAt: null, author: params.author, context: params.context }
+                    partJobs.push(job)
+                    return { job }
+                }
                 startedJob = { id: 'job-42', command: params.command, label: params.label, cwd: '/Users/claire/Rerun', state: 'running', exitCode: null, startedAt: new Date(Date.now() - 41 * 60_000).toISOString(), endedAt: null, author: params.author, context: params.context }
                 return { job: startedJob }
             },
@@ -121,6 +145,24 @@ describe('a job on a linked computer', () => {
         computer.jobFinished({ id: 'stranger', command: 'x', cwd: '/', state: 'failed', exitCode: 1, startedAt: new Date().toISOString(), endedAt: new Date().toISOString() })
         await vi.waitFor(() => expect(computer.acks).toContain('stranger'), { timeout: 10_000 })
     })
+})
+
+describe('a card that approved two jobs', () => {
+    it('still covers the second one when the end of the first wakes the conversation', async () => {
+        const res = await send('POST', `/agents/${agentId}/chat`, { message: 'Render both parts on #studio-pc', author: { id: 'u1', name: 'Claire' } })
+        await res.text()
+        const sessionId = res.headers.get('x-session-id')!
+        await vi.waitFor(() => expect(sessionClaimCount()).toBe(0), { timeout: 10_000 })
+        const approved = await send('POST', `/agents/${agentId}/chat`, { message: serializeComputerAccessDecision({ computer: 'studio-pc', decision: 'approved' }), sessionId, author: { id: 'u1', name: 'Claire' } })
+        await approved.text()
+        await vi.waitFor(() => expect(sessionClaimCount()).toBe(0), { timeout: 10_000 })
+        expect(partJobs.map(job => job.command)).toEqual([PARTS[0]])
+
+        computer.jobFinished({ ...partJobs[0], state: 'succeeded', exitCode: 0, endedAt: new Date().toISOString() } as never)
+        await vi.waitFor(async () => expect((await messagesOf(sessionId)).at(-1)?.text).toMatch(/Part 2 runs|Part 2 needs your yes again/), { timeout: 15_000 })
+        expect((await messagesOf(sessionId)).at(-1)?.text).toBe('Part 2 runs.')
+        expect(partJobs.map(job => job.command)).toEqual(PARTS)
+    }, 30_000)
 })
 
 describe('wakeMessage', () => {

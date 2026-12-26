@@ -1,4 +1,4 @@
-import { computerCardFacts, computerHandleOf, normalizeRemotePath, parseComputerAccessDecision, parseHitlReply, pendingComputerAccess, resolveRemotePath, stripBridgePrefix, type RemoteFacts, type ScreenWindowName } from '@rerun/contracts'
+import { computerCardFacts, computerHandleOf, normalizeRemotePath, parseCallEnd, parseComputerAccessDecision, parseHitlReply, parseJobEnd, pendingComputerAccess, resolveRemotePath, stripBridgePrefix, type RemoteFacts, type ScreenWindowName } from '@rerun/contracts'
 import { extractText, listMessages } from '../db/repos/messages.js'
 import { parseJsonOr } from '../lib/json.js'
 import { canonicalHitlName } from '../tools/builtin/hitl.js'
@@ -36,7 +36,14 @@ function accessRequestIn(content: unknown): ContentPart | null {
     return (content as ContentPart[]).findLast(part => part?.type === 'tool-call' && !!part.toolCallId && canonicalHitlName(part.toolName) === 'request_computer_access') ?? null
 }
 
-const isHitlReply = (message: StoredMessage) => parseHitlReply(extractText(parseJsonOr(message.contentJson, null))) !== null
+// A reply to a card, or the engine waking the coworker in the same task: the end of a job it started on
+// a computer, the end of a coworker it called. None of them is the person giving new work. A job the
+// person stopped closes the yes: running it again asks again.
+function continuesTask(message: StoredMessage): boolean {
+    const text = extractText(parseJsonOr(message.contentJson, null))
+    const jobEnd = parseJobEnd(text)
+    return parseHitlReply(text) !== null || (jobEnd !== null && jobEnd.state !== 'stopped') || parseCallEnd(text) !== null
+}
 
 // The window the engine found open for a card, read from the card's own answer.
 function cardWindowId(messages: StoredMessage[], toolCallId: string): string | null {
@@ -63,7 +70,8 @@ function screenSessionOver(messages: StoredMessage[]): boolean {
 }
 
 // The yes of the latest card of the conversation, for the run that answer started and the cards that
-// run raises after it: the next free message of the person is a new task, which asks again. A no, or a
+// run raises after it, and the runs a job or a called coworker wakes it in when it ends: the next free
+// message of the person is a new task, which asks again. A no, or a
 // card not answered yet, grants nothing. A yes to a window of the screen holds the same way from the
 // latest screen card, a newer card for commands or files leaving it be, and ends with its session.
 export function findComputerGrants(messages: StoredMessage[]): ComputerGrant[] {
@@ -83,7 +91,7 @@ export function findComputerGrants(messages: StoredMessage[]): ComputerGrant[] {
         const isLatestScreen = request.window !== null && !latestScreenSeen
         if (request.window) latestScreenSeen = true
         if (decision?.decision !== 'approved' || decision.computer !== computerHandleOf(request.computer)) continue
-        const sameTask = !afterReply.some(message => !isHitlReply(message))
+        const sameTask = afterReply.every(continuesTask)
         const approvedAt = reply?.createdAt ? Date.parse(reply.createdAt) : NaN
         const screen = isLatestScreen && sameTask && request.window && call.toolCallId && !screenSessionOver(after) ? { card: call.toolCallId, window: request.window, windowId: cardWindowId(messages.slice(i), call.toolCallId), approvedAt: Number.isNaN(approvedAt) ? null : approvedAt } : null
         if (isLatest && sameTask && (request.commands.length > 0 || request.paths.length > 0 || screen)) grants.push({ computer: request.computer, commands: new Set(request.commands.map(normalizeCommand)), cwd: request.cwd, paths: request.paths, screen })
