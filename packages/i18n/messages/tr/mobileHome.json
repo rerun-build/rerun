@@ -155,6 +155,15 @@
         "asks": "{name} soruyor",
         "othersAtWork": "+{count} çalışıyor"
     },
+    "watch": {
+        "askChief": "{named, select, yes {{name} adlı kişiye sor} other {Chief of Staff’a sor}}",
+        "atWork": "Çalışıyor",
+        "reply": "Yanıtla",
+        "thinking": "Düşünüyor…",
+        "openOnPhone": "iPhone’unuzdan bağlayın",
+        "others": "{count, plural, one {+# kişi daha sizi bekliyor} other {+# kişi daha sizi bekliyor}}",
+        "failed": "Mesajınız gönderilmedi. Tekrar deneyin."
+    },
     "boxes": {
         "newBox": "Yeni Box",
         "newCoworkerIn": "{box} içinde yeni coworker",

@@ -155,6 +155,15 @@
         "asks": "{name} întreabă",
         "othersAtWork": "+{count} lucrează"
     },
+    "watch": {
+        "askChief": "{named, select, yes {Întreabă-l pe {name}} other {Întreabă Chief of Staff}}",
+        "atWork": "La lucru",
+        "reply": "Răspunde",
+        "thinking": "Se gândește…",
+        "openOnPhone": "Conectează-l pe iPhone",
+        "others": "{count, plural, one {+# altul te așteaptă} few {+# alții te așteaptă} other {+# de alții te așteaptă}}",
+        "failed": "Mesajul nu a plecat. Încearcă din nou."
+    },
     "boxes": {
         "newBox": "Box nou",
         "newCoworkerIn": "Coworker nou în {box}",

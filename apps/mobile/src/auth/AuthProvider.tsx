@@ -15,6 +15,7 @@ import { cachedMe, clearLocalCache } from '@/data/local-cache'
 import { forgetPerson, identifyPerson, registerWorkspace } from '@/lib/analytics'
 import { registerDevice, unregisterDevice } from '@/notifications/push'
 import { clearPushPortraits } from '@/notifications/push-portraits'
+import { clearWatch } from '@/watch/sign-out'
 import { clearWidgets } from '@/widgets/refresh'
 
 // Each device keeps its own active workspace, as the hub expects: it is named on every request
@@ -203,6 +204,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         clearLocalCache()
         forgetSupportChat()
         clearWidgets().catch(error => console.warn('[widgets] not cleared', error))
+        clearWatch()
         clearPushPortraits().catch(error => console.warn('[push] portraits not cleared', error))
         try {
             const { data } = await supabase.auth.getSession().catch(() => ({ data: { session: null } }))

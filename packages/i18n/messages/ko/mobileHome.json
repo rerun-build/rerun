@@ -155,6 +155,15 @@
         "asks": "{name}의 요청",
         "othersAtWork": "+{count}명 작업 중"
     },
+    "watch": {
+        "askChief": "{named, select, yes {{name}에게 묻기} other {Chief of Staff에게 묻기}}",
+        "atWork": "작업 중",
+        "reply": "답장",
+        "thinking": "생각 중…",
+        "openOnPhone": "iPhone에서 연결하세요",
+        "others": "{count, plural, other {+#명이 더 기다려요}}",
+        "failed": "메시지를 보내지 못했어요. 다시 시도하세요."
+    },
     "boxes": {
         "newBox": "새 Box",
         "newCoworkerIn": "{box}에 새 동료",

@@ -43,6 +43,7 @@ import { useAppearanceLoaded } from '@/theme/appearance'
 import { ReducedMotionOverride } from '@/theme/ReducedMotionOverride'
 import { useColorSchemeName } from '@/theme/theme'
 import { brand, palette } from '@/theme/tokens'
+import '@/watch/requests'
 
 SplashScreen.preventAutoHideAsync()
 SplashScreen.setOptions({ fade: true, duration: 250 })

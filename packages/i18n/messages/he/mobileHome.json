@@ -155,6 +155,15 @@
         "asks": "{name} שואל",
         "othersAtWork": "+{count} בעבודה"
     },
+    "watch": {
+        "askChief": "{named, select, yes {לשאול את {name}} other {לשאול את Chief of Staff}}",
+        "atWork": "בעבודה",
+        "reply": "להשיב",
+        "thinking": "חושב…",
+        "openOnPhone": "יש לחבר ב-iPhone",
+        "others": "{count, plural, one {עוד # מחכה לך} two {עוד # מחכים לך} other {עוד # מחכים לך}}",
+        "failed": "ההודעה לא נשלחה. נסו שוב."
+    },
     "boxes": {
         "newBox": "Box חדש",
         "newCoworkerIn": "עמית חדש ב-{box}",

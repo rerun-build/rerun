@@ -155,6 +155,15 @@
         "asks": "{name} питає",
         "othersAtWork": "+{count} в роботі"
     },
+    "watch": {
+        "askChief": "{named, select, yes {Запитати {name}} other {Запитати Chief of Staff}}",
+        "atWork": "Працюють",
+        "reply": "Відповісти",
+        "thinking": "Думає…",
+        "openOnPhone": "Підключіть на iPhone",
+        "others": "{count, plural, one {+# інший чекає на вас} few {+# інші чекають на вас} many {+# інших чекають на вас} other {+# іншого чекають на вас}}",
+        "failed": "Повідомлення не надіслано. Спробуйте ще раз."
+    },
     "boxes": {
         "newBox": "Нова Box",
         "newCoworkerIn": "Новий колега в {box}",

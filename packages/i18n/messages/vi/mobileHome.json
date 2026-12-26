@@ -155,6 +155,15 @@
         "asks": "{name} hỏi",
         "othersAtWork": "+{count} đang làm"
     },
+    "watch": {
+        "askChief": "{named, select, yes {Hỏi {name}} other {Hỏi Chief of Staff}}",
+        "atWork": "Đang làm việc",
+        "reply": "Trả lời",
+        "thinking": "Đang suy nghĩ…",
+        "openOnPhone": "Kết nối trên iPhone",
+        "others": "{count, plural, other {+# người khác đang chờ bạn}}",
+        "failed": "Tin nhắn chưa được gửi. Hãy thử lại."
+    },
     "boxes": {
         "newBox": "Box mới",
         "newCoworkerIn": "Coworker mới trong {box}",

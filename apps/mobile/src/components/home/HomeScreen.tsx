@@ -44,6 +44,7 @@ import { startTiming } from '@/perf/timing'
 import { layoutTransition as layout } from '@/theme/motion'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
+import { WatchSync } from '@/watch/WatchSync'
 import { WidgetSync } from '@/widgets/WidgetSync'
 import { useChiefOfStaff, useForemanName } from '@/data/useForemanName'
 
@@ -138,6 +139,7 @@ export function HomeScreen({ sidebar = false }: { sidebar?: boolean }) {
         <BuddyClock resting={covered}>
             <View style={{ flex: 1, backgroundColor: theme.background }}>
                 {board.state === 'ready' && <WidgetSync coworkers={board.coworkers} />}
+                {board.state === 'ready' && <WatchSync coworkers={board.coworkers} />}
                 <ScrollView scrollEnabled={!reordering} contentContainerStyle={{ paddingTop: headerHeight + spacing.xl, paddingBottom: insets.bottom + 120, paddingLeft: pane.left, paddingRight: pane.right }} contentInsetAdjustmentBehavior="never">
                     {board.state === 'ready' && <TrialNotice />}
                     {board.state === 'ready' && <MachineBanner />}

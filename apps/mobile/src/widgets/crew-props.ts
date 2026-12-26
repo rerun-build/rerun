@@ -46,17 +46,17 @@ export const EMPTY_CREW_WIDGET: CrewWidgetProps = { brandName: '', headline: '',
 // the 104 pt face of the small widget is a little soft rather than missing.
 export const FACE_SIZE = 64
 
-type FaceLook = CoworkerLook | null | undefined
+export type FaceLook = CoworkerLook | null | undefined
 
 // Everything of a look that shows in the drawing, in a few characters.
-function faceMarkOf(look: FaceLook): string {
+export function faceMarkOf(look: FaceLook): string {
     if (!look) return '0'
     const { eyes, mouth, color, material = 'classic', sticker } = look
     const printed = sticker ? [sticker.kind, sticker.kind === 'icon' ? sticker.icon : sticker.kind === 'emoji' ? sticker.emoji : sticker.src] : []
     return digestOf([eyes, mouth, color, material, ...printed].join(' '))
 }
 
-const faceIdOf = (agentId: string) => agentId.replace(/[^\w-]/g, '')
+export const faceIdOf = (agentId: string) => agentId.replace(/[^\w-]/g, '')
 
 // What every face of a coworker in one state starts with, whatever look it was drawn in.
 export const faceFilePrefix = (agentId: string, state: CrewWidgetState) => `buddy-${faceIdOf(agentId)}-${state}-`

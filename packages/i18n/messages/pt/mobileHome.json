@@ -155,6 +155,15 @@
         "asks": "{name} pergunta",
         "othersAtWork": "+{count} trabalhando"
     },
+    "watch": {
+        "askChief": "{named, select, yes {Perguntar a {name}} other {Perguntar ao Chief of Staff}}",
+        "atWork": "Trabalhando",
+        "reply": "Responder",
+        "thinking": "Pensando…",
+        "openOnPhone": "Conecte no seu iPhone",
+        "others": "{count, plural, one {+# outro precisa de você} other {+# outros precisam de você}}",
+        "failed": "Sua mensagem não foi enviada. Tente de novo."
+    },
     "boxes": {
         "newBox": "Nova Box",
         "newCoworkerIn": "Novo coworker em {box}",

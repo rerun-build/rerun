@@ -155,6 +155,15 @@
         "asks": "{name} vraagt",
         "othersAtWork": "+{count} aan het werk"
     },
+    "watch": {
+        "askChief": "{named, select, yes {Vraag {name}} other {Vraag de Chief of Staff}}",
+        "atWork": "Aan het werk",
+        "reply": "Antwoorden",
+        "thinking": "Denkt na…",
+        "openOnPhone": "Koppel het op je iPhone",
+        "others": "{count, plural, one {+# ander wacht op je} other {+# anderen wachten op je}}",
+        "failed": "Je bericht is niet verstuurd. Probeer het opnieuw."
+    },
     "boxes": {
         "newBox": "Nieuwe Box",
         "newCoworkerIn": "Nieuwe coworker in {box}",

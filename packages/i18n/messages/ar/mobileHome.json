@@ -155,6 +155,15 @@
         "asks": "{name} يسأل",
         "othersAtWork": "+{count} يعملون"
     },
+    "watch": {
+        "askChief": "{named, select, yes {اسأل {name}} other {اسأل Chief of Staff}}",
+        "atWork": "في العمل",
+        "reply": "رد",
+        "thinking": "يفكر…",
+        "openOnPhone": "اربطه من iPhone",
+        "others": "{count, plural, zero {لا أحد غيره ينتظرك} one {+# آخر ينتظرك} two {+# آخران ينتظرانك} few {+# آخرين ينتظرونك} many {+# آخرًا ينتظرونك} other {+# آخر ينتظرونك}}",
+        "failed": "لم تُرسل رسالتك. حاول مرة أخرى."
+    },
     "boxes": {
         "newBox": "Box جديد",
         "newCoworkerIn": "زميل جديد في {box}",

@@ -1,26 +1,17 @@
 import { Directory, File } from 'expo-file-system'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Image, PixelRatio, Platform, View } from 'react-native'
-import type Svg from 'react-native-svg'
+import { Image, Platform, View } from 'react-native'
 
 import { AgentBuddy } from '@/components/buddy/AgentBuddy'
-import { FestiveProvider } from '@/components/festive/festive'
 import type { HomeCoworker } from '@/components/home/board'
-import { useAnsweredStickerIcons } from '@/data/sticker-icons'
 import { useBrandName } from '@/data/useBrand'
 import { translatorFor } from '@/i18n/translator'
 
 import CrewWidget from './CrewWidget'
 import { facesDirectory, withDrawnFaces } from './activity-roster'
+import { FacePicture, useFaceDrawable } from './FacePicture'
 import { crewWidgetPropsOf, FACE_SIZE, faceFileName, faceFilePrefix, isStaleFace, LOGO_FILE_NAME, type CrewWidgetMember, type CrewWidgetProps, type CrewWidgetState } from './crew-props'
 import { syncCrewActivity } from './live-activity'
-
-// The buddy grows into place when it mounts: drawn before then, the picture would catch it halfway.
-const FACE_SETTLE_MS = 900
-
-// iOS reads the size of the picture in points and crops it to the drawing; Android reads pixels and fits the
-// drawing into them, so it needs the screen's density to stay sharp.
-const FACE_EXPORT_SIZE = Platform.OS === 'android' ? PixelRatio.getPixelSizeForLayoutSize(FACE_SIZE) : FACE_SIZE
 
 type Face = { id: string; state: CrewWidgetState; file: File }
 
@@ -69,35 +60,6 @@ async function copyLogo(): Promise<void> {
     else await new File(uri).copy(target)
 }
 
-// Draws one buddy off screen and keeps it as the picture a widget shows. A widget cannot draw the
-// buddy itself: it renders SwiftUI or Compose, not the app's SVG.
-function FacePicture({ face, onDone }: { face: Face; onDone: (uri: string) => void }) {
-    const svg = useRef<Svg>(null)
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            const drawing = svg.current
-            if (!drawing) return onDone(face.file.uri)
-            drawing.toDataURL(
-                base64 => {
-                    face.file
-                        .write(base64, { encoding: 'base64' })
-                        .then(() => deleteFormerFaces(face))
-                        .catch(error => console.warn('[widgets] a face was not saved', error))
-                        .finally(() => onDone(face.file.uri))
-                },
-                { width: FACE_EXPORT_SIZE, height: FACE_EXPORT_SIZE }
-            )
-        }, FACE_SETTLE_MS)
-        return () => clearTimeout(timer)
-    }, [face, onDone])
-    // A face stays on the home screen long after the season: never in a Santa hat.
-    return (
-        <FestiveProvider dressed={false}>
-            <AgentBuddy agentId={face.id} mood={MOOD_OF[face.state]} size={FACE_SIZE} animated={false} svgRef={svg} />
-        </FestiveProvider>
-    )
-}
-
 function deleteStaleFaces() {
     if (!facesDirectory) return
     try {
@@ -118,14 +80,8 @@ export function WidgetSync({ coworkers }: { coworkers: HomeCoworker[] }) {
     // The faces of each coworker's state first, sent as soon as they are drawn; then the resting face the Live
     // Activity closes on, drawn ahead because it can end from a push in the background, where nothing draws.
     const byId = useMemo(() => new Map(coworkers.map(coworker => [coworker.id, coworker])), [coworkers])
-    const answeredIcons = useAnsweredStickerIcons()
-    const drawable = useCallback(
-        (coworker: HomeCoworker | undefined) => {
-            const sticker = coworker?.look?.sticker
-            return sticker?.kind !== 'icon' || answeredIcons.has(sticker.icon)
-        },
-        [answeredIcons]
-    )
+    const drawableLook = useFaceDrawable()
+    const drawable = useCallback((coworker: HomeCoworker | undefined) => drawableLook(coworker?.look), [drawableLook])
     const current = useMemo(() => missingFaces(props, byId, tried, drawable, member => [member.state]), [props, byId, tried, drawable])
     const closing = useMemo(() => missingFaces(props, byId, tried, drawable, member => (member.state === 'done' ? [] : ['done'])), [props, byId, tried, drawable])
     const next = current[0] ?? closing[0] ?? null
@@ -155,7 +111,9 @@ export function WidgetSync({ coworkers }: { coworkers: HomeCoworker[] }) {
     if (!next) return null
     return (
         <View pointerEvents="none" style={{ position: 'absolute', left: -FACE_SIZE * 4, top: 0, width: FACE_SIZE, height: FACE_SIZE }}>
-            <FacePicture key={next.file.uri} face={next} onDone={drawn} />
+            <FacePicture key={next.file.uri} file={next.file} size={FACE_SIZE} onSaved={() => deleteFormerFaces(next)} onDone={drawn}>
+                {svgRef => <AgentBuddy agentId={next.id} mood={MOOD_OF[next.state]} size={FACE_SIZE} animated={false} svgRef={svgRef} />}
+            </FacePicture>
         </View>
     )
 }

@@ -1,5 +1,5 @@
 import type { CoworkerAct } from '@rerun/contracts'
-import { useId } from 'react'
+import { useId, type Ref } from 'react'
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native'
 import Animated, { useReducedMotion } from 'react-native-reanimated'
 import Svg, { ClipPath, Defs, Ellipse, G, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg'
@@ -71,9 +71,11 @@ type FrontBuddyProps = {
     // What it is doing, played with its gaze, its body and what it holds. Its mood is then left aside.
     act?: CoworkerAct
     style?: StyleProp<ViewStyle>
+    // The block's Svg, for a picture of it (the watch's faces): drawn still, it holds the whole face.
+    svgRef?: Ref<Svg>
 }
 
-export function FrontBuddy({ agentId, mood: shownMood = 'idle', size, animated = true, look: tried, act, style }: FrontBuddyProps) {
+export function FrontBuddy({ agentId, mood: shownMood = 'idle', size, animated = true, look: tried, act, style, svgRef }: FrontBuddyProps) {
     const mood = act ? moodOfAct(act) : shownMood
     const acting = actingOf(act)
     const gaze = useTrack(acting.gaze, size, { mirrored: true })
@@ -135,7 +137,7 @@ export function FrontBuddy({ agentId, mood: shownMood = 'idle', size, animated =
         </BuddyLids>
     )
     const block = (
-        <Svg viewBox={`${VIEW.x} ${VIEW.y - room} ${VIEW.w} ${VIEW.h + room}`} width={size} height={(size * (VIEW.h + room)) / VIEW.w} style={{ position: 'absolute', top: (-size * room) / VIEW.w, left: 0 }}>
+        <Svg ref={svgRef} viewBox={`${VIEW.x} ${VIEW.y - room} ${VIEW.w} ${VIEW.h + room}`} width={size} height={(size * (VIEW.h + room)) / VIEW.w} style={{ position: 'absolute', top: (-size * room) / VIEW.w, left: 0 }}>
             <Defs>
                 <LinearGradient id={`${uid}-wall`} x1="0" y1={WALL_Y} x2="0" y2={WALL_Y + WALL_H} gradientUnits="userSpaceOnUse">
                     {chrome ? CHROME_LIT.map(([offset, darkness]) => <Stop key={offset} offset={offset} stopColor={chromeTone({ color: identity, share: 0.2 }, darkness)} />) : [<Stop key="lit" offset="0" stopColor={shade(body, wallLight)} />, <Stop key="shade" offset="1" stopColor={shade(body, wallShade)} />]}

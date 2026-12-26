@@ -155,6 +155,15 @@
         "asks": "{name} 在询问",
         "othersAtWork": "+{count} 个工作中"
     },
+    "watch": {
+        "askChief": "{named, select, yes {询问 {name}} other {询问 Chief of Staff}}",
+        "atWork": "工作中",
+        "reply": "回复",
+        "thinking": "思考中…",
+        "openOnPhone": "请在 iPhone 上连接",
+        "others": "{count, plural, other {另有 # 位在等你}}",
+        "failed": "消息未发送，请重试。"
+    },
     "boxes": {
         "newBox": "新建 Box",
         "newCoworkerIn": "在 {box} 中新建同事",

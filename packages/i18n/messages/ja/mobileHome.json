@@ -155,6 +155,15 @@
         "asks": "{name}からの依頼",
         "othersAtWork": "ほか{count}件が作業中"
     },
+    "watch": {
+        "askChief": "{named, select, yes {{name}に聞く} other {Chief of Staffに聞く}}",
+        "atWork": "作業中",
+        "reply": "返信",
+        "thinking": "考え中…",
+        "openOnPhone": "iPhoneで接続してください",
+        "others": "{count, plural, other {ほか#人が待っています}}",
+        "failed": "メッセージを送信できませんでした。もう一度お試しください。"
+    },
     "boxes": {
         "newBox": "新しいBox",
         "newCoworkerIn": "{box}に新しいコワーカー",

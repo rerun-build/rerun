@@ -155,6 +155,15 @@
         "asks": "{name} asks",
         "othersAtWork": "+{count} at work"
     },
+    "watch": {
+        "askChief": "{named, select, yes {Ask {name}} other {Ask the Chief of Staff}}",
+        "atWork": "At work",
+        "reply": "Reply",
+        "thinking": "Thinking…",
+        "openOnPhone": "Connect it on your iPhone",
+        "others": "{count, plural, one {+# other needs you} other {+# others need you}}",
+        "failed": "Your message did not go through. Try again."
+    },
     "boxes": {
         "newBox": "New Box",
         "newCoworkerIn": "New coworker in {box}",
