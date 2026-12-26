@@ -38,11 +38,34 @@ const tint = (color: string, share: number, toward = '#ffffff') => `color-mix(in
 export const cardBandPaint = (color: string) =>
     `radial-gradient(70% 80% at 100% 0%, ${tint(color, 62)} 0%, transparent 62%), radial-gradient(60% 70% at 0% 100%, ${tint(color, 70, CARD_INK)} 0%, transparent 70%), linear-gradient(150deg, ${tint(color, 90, CARD_INK)}, ${tint(color, 80, CARD_INK)})`
 
+/**
+ * The grain of a patterned colour card (`look="pattern"`) from its one colour (hex): the pattern's lights over a
+ * back a shade deeper. `underText`: small white words sit on it, so the lights stay dimmer and the back deeper.
+ */
+export const patternBandColors = (color: string, { underText = false }: { underText?: boolean } = {}) => [
+    mixHex(color, CARD_INK, underText ? 0.2 : 0.16),
+    color,
+    mixHex(color, '#ffffff', underText ? 0.12 : 0.32),
+    mixHex(color, '#ffffff', underText ? 0.26 : 0.58),
+]
+
+/** The soft grain of a colour tile (`look="tile"`) from its one colour (hex): the colour itself, lit in two shades. */
+export const tileBandColors = (color: string) => [color, mixHex(color, '#ffffff', 0.42), mixHex(color, '#ffffff', 0.2), color]
+
+// The patterns a `pattern` card can draw. Each one is scaled so its marks read at the size of a card.
+export const PATTERN_SHAPES = ['corners', 'wave', 'blob', 'ripple', 'truchet', 'dots'] as const
+type PatternShape = (typeof PATTERN_SHAPES)[number]
+const PATTERN_SCALE: Record<PatternShape, number> = { corners: 1, wave: 0.9, blob: 1.1, ripple: 0.7, truchet: 0.55, dots: 0.5 }
+
 // `band`: the waves at the top of a hero or a dialog, on a flat fill. `card`: a softer grain from the corners
-// over a whole colour card, whose own paint (`cardBandPaint`) shows where there is no WebGL.
+// over a whole colour card, whose own paint (`cardBandPaint`) shows where there is no WebGL. `pattern`: a card
+// whose drawing shows at a glance (one `shape` per card), with crisp edges and more grain. `tile`: the softest
+// grain, over a tile that carries a scene of its own.
 const LOOKS = {
     band: { shape: 'wave', softness: 0.8, noise: null, intensity: null, speed: 0.6, flat: true },
     card: { shape: 'corners', softness: 1, noise: 0.12, intensity: 0.18, speed: 0.5, flat: false },
+    pattern: { shape: 'corners', softness: 0.5, noise: 0.32, intensity: 0.45, speed: 0.7, flat: false },
+    tile: { shape: 'corners', softness: 1, noise: 0.12, intensity: 0.22, speed: 0.5, flat: false },
 } as const
 
 const CAPTURABLE_CONTEXT: WebGLContextAttributes = { preserveDrawingBuffer: true }
@@ -59,6 +82,10 @@ type ShaderBandProps = {
     fade?: boolean
     grain?: keyof typeof GRAIN
     look?: keyof typeof LOOKS
+    // The drawing of the grain, in place of the look's own.
+    shape?: PatternShape
+    // Where the grain starts its course: neighbours given different phases never move in unison.
+    phase?: number
     // A picture captured once (an email's head) stands still whatever the reader's setting.
     still?: boolean
     // Saved as a picture from the page (the card of the year): the grain stays in the canvas between
@@ -71,8 +98,9 @@ type ShaderBandProps = {
 // still for reduced motion and keeps a flat colour where there is no WebGL. Its parent is `relative`.
 // The grain is drawn only near the screen: a browser keeps about 16 WebGL contexts, and a page of
 // bands (the Vault's categories) holds more than that.
-export function ShaderBand({ colors, fade = true, grain = 'full', look: lookName = 'band', still: alwaysStill = false, capturable = false, className }: ShaderBandProps) {
+export function ShaderBand({ colors, fade = true, grain = 'full', look: lookName = 'band', shape: shapeName, phase = 0, still: alwaysStill = false, capturable = false, className }: ShaderBandProps) {
     const look = LOOKS[lookName]
+    const shape: PatternShape = shapeName ?? look.shape
     const still = usePrefersReducedMotion() || alwaysStill
     const ref = useRef<HTMLDivElement>(null)
     const near = useInView(ref, { margin: '200px' })
@@ -89,11 +117,13 @@ export function ShaderBand({ colors, fade = true, grain = 'full', look: lookName
                     maxPixelCount={MAX_PIXELS}
                     colorBack={colors[0]}
                     colors={colors.slice(1)}
-                    shape={look.shape}
+                    shape={shape}
+                    scale={lookName === 'pattern' ? PATTERN_SCALE[shape] : undefined}
                     softness={look.softness}
                     intensity={look.intensity ?? GRAIN[grain].intensity}
                     noise={look.noise ?? GRAIN[grain].noise}
                     speed={still ? 0 : look.speed}
+                    frame={phase}
                     webGlContextAttributes={capturable ? CAPTURABLE_CONTEXT : undefined}
                 />
             )}
