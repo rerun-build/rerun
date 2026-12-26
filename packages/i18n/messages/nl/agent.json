@@ -52,6 +52,7 @@
         "moreFor": "Meer voor {title}",
         "loadOlderFailed": "Oudere gesprekken laden mislukt. Opnieuw proberen",
         "fromSlack": "Gestart in Slack",
+        "fromTelegram": "Gestart in Telegram",
         "archive": "Archiveren",
         "stopAndArchive": "Stoppen en archiveren",
         "archiveFor": "{title} archiveren",

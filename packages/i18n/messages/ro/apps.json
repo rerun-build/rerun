@@ -9,6 +9,7 @@
             "linkedin": "Prospectare pe LinkedIn",
             "whatsapp": "Răspunsuri pe WhatsApp",
             "slack": "Intrare în Slack-ul dvs.",
+            "telegram": "Vorbiți pe Telegram",
             "x": "Postări pe X, plătite per post"
         }
     },
@@ -88,7 +89,8 @@
         "pitch": {
             "linkedin": "Coworkerii dvs. prospectează din contul dvs. LinkedIn. Scriu, trimit invitații și revin cu mesaje în locul dvs.",
             "whatsapp": "Coworkerii dvs. răspund de pe numărul dvs. de WhatsApp. Citesc conversația, răspund și revin cu mesaje în locul dvs.",
-            "slack": "Coworkerii dvs. intră în Slack-ul dvs. cu propriul nume. Oricine îi poate menționa sau le poate trimite un DM."
+            "slack": "Coworkerii dvs. intră în Slack-ul dvs. cu propriul nume. Oricine îi poate menționa sau le poate trimite un DM.",
+            "telegram": "Fiecare coworker răspunde din propriul bot Telegram, în privat sau în grupurile dumneavoastră."
         },
         "capabilities": {
             "linkedinMessages": {
@@ -136,7 +138,8 @@
             "subscriberTrial": "Conectați un cont, gratuit timp de {days} zile",
             "workspaceTrial": "Conectați un cont, $0 în perioada de probă",
             "default": "Conectați un cont {provider} pentru a-l ocupa",
-            "slack": "Adăugați un coworker în Slack ca să ocupați locul"
+            "slack": "Adăugați un coworker în Slack ca să ocupați locul",
+            "telegram": "Adăugați un coworker în Telegram pentru a-l ocupa"
         },
         "addAnother": "Adăugați încă un cont",
         "addAnotherCoworker": "Adăugați încă un coworker",
@@ -158,7 +161,9 @@
             "usedBy": "Folosit de {names}",
             "slackIn": "În Slack",
             "slackWaiting": "Așteaptă permisiunea în Slack",
-            "slackRemoved": "Scos din Slack, permiteți-l din nou"
+            "slackRemoved": "Scos din Slack, permiteți-l din nou",
+            "telegramIn": "@{username} · {count, plural, =0 {nicio conversație încă} one {# conversație} few {# conversații} other {# de conversații}}",
+            "telegramTokenDead": "Tokenul botului nu mai funcționează, lipiți unul nou"
         },
         "defaultName": "Cont {provider}",
         "reconnect": "Reconectați",
@@ -173,7 +178,8 @@
         "disconnectTooltip": "Deconectați acest cont",
         "giveBack": "Returnați",
         "giveBackTitle": "Returnați acest loc {provider}?",
-        "giveBackDescription": "Nu mai este facturat de la următoarea reînnoire și rămâne utilizabil până atunci."
+        "giveBackDescription": "Nu mai este facturat de la următoarea reînnoire și rămâne utilizabil până atunci.",
+        "openBot": "Deschideți @{username} în Telegram"
     },
     "success": {
         "connectedIcon": "{provider} conectat",
@@ -263,6 +269,9 @@
         "askMore": "Cereți-i lui {organization} să adauge un cont",
         "askMoreCoworker": "Cereți-i lui {organization} încă un loc Slack",
         "disconnectDescription": "Coworkerii lui pierd imediat uneltele {provider}. Locul rămâne liber pentru alt cont.",
-        "disconnectDescriptionCoworker": "Părăsește Slack-ul tău imediat. Locul său rămâne liber pentru alt coworker."
+        "disconnectDescriptionCoworker": "Părăsește Slack-ul tău imediat. Locul său rămâne liber pentru alt coworker.",
+        "fullTelegram": "Toate locurile Telegram sunt ocupate",
+        "askMoreTelegram": "Cereți-i lui {organization} încă un loc Telegram",
+        "disconnectDescriptionTelegram": "Botul nu mai răspunde imediat. Locul lui rămâne liber pentru alt coworker."
     }
 }

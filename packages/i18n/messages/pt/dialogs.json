@@ -928,6 +928,47 @@
             "waiting": "Esta página avança sozinha assim que o app de {name} for autorizado. Se o seu Slack pede que um administrador aprove os apps, ela espera por ele."
         }
     },
+    "telegram": {
+        "description": "Fale com seus coworkers pelo Telegram.",
+        "intro": {
+            "pitch": "Escreva ou fale com um coworker pelo Telegram. Ele responde onde você escreveu.",
+            "voice": {
+                "title": "Mensagens de voz",
+                "text": "Transcritas antes de o coworker ler."
+            },
+            "where": {
+                "title": "Chats privados, grupos e tópicos",
+                "text": "Cada resposta chega no chat de origem."
+            },
+            "files": {
+                "title": "Fotos e arquivos",
+                "text": "Chegam ao coworker como anexos."
+            },
+            "start": "Configurar"
+        },
+        "pick": {
+            "title": "Escolha um coworker",
+            "description": "Ele responde com o próprio bot.",
+            "empty": "Todos os coworkers já estão no Telegram."
+        },
+        "token": {
+            "title": "Crie o bot de {name}",
+            "description": "Uma vez só, no Telegram.",
+            "stepOpen": "Abra o @BotFather no Telegram.",
+            "stepCreate": "Envie /newbot e dê o nome {name}.",
+            "stepPaste": "Cole o token que ele enviar.",
+            "label": "Token do bot",
+            "helper": "Guardado com criptografia.",
+            "save": "Conectar"
+        },
+        "ready": {
+            "title": "{name} está no Telegram",
+            "body": "Escreva para @{username} ou adicione a um grupo.",
+            "open": "Abrir no Telegram",
+            "addToGroup": "Adicionar a um grupo",
+            "done": "Concluir"
+        }
+    },
     "deleteWorkspace": {
         "title": "Excluir {name}?",
         "description": "Isso não pode ser desfeito.",

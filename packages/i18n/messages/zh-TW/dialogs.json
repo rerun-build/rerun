@@ -928,6 +928,47 @@
             "waiting": "{name} 獲准後，這個頁面會自動繼續。如果您的 Slack 需要管理員核准應用程式，會等待管理員處理。"
         }
     },
+    "telegram": {
+        "description": "在 Telegram 上與同事對話。",
+        "intro": {
+            "pitch": "在 Telegram 上傳文字或語音給同事，它會在原處回覆。",
+            "voice": {
+                "title": "語音訊息",
+                "text": "先轉成文字，同事再閱讀。"
+            },
+            "where": {
+                "title": "私訊、群組和主題",
+                "text": "回覆會傳回提問所在的聊天。"
+            },
+            "files": {
+                "title": "相片和檔案",
+                "text": "以附件形式傳給同事。"
+            },
+            "start": "設定"
+        },
+        "pick": {
+            "title": "選擇一位同事",
+            "description": "它用自己的機器人回覆。",
+            "empty": "所有同事都已在 Telegram 上。"
+        },
+        "token": {
+            "title": "建立 {name} 的機器人",
+            "description": "只需在 Telegram 中操作一次。",
+            "stepOpen": "在 Telegram 中開啟 @BotFather。",
+            "stepCreate": "傳送 /newbot，並將它命名為 {name}。",
+            "stepPaste": "貼上它傳回的權杖。",
+            "label": "機器人權杖",
+            "helper": "加密保存。",
+            "save": "連接"
+        },
+        "ready": {
+            "title": "{name} 已在 Telegram 上",
+            "body": "傳訊息給 @{username}，或將它新增到群組。",
+            "open": "在 Telegram 中開啟",
+            "addToGroup": "新增到群組",
+            "done": "完成"
+        }
+    },
     "deleteWorkspace": {
         "title": "要刪除 {name} 嗎？",
         "description": "此動作無法復原。",

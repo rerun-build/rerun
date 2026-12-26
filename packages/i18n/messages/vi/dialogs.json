@@ -928,6 +928,47 @@
             "waiting": "Trang này tự chuyển tiếp khi {name} được cho phép. Nếu Slack của bạn yêu cầu quản trị viên duyệt ứng dụng, trang sẽ chờ họ."
         }
     },
+    "telegram": {
+        "description": "Trò chuyện với coworker của bạn từ Telegram.",
+        "intro": {
+            "pitch": "Nhắn tin hoặc nói với coworker từ Telegram. Coworker trả lời ngay nơi bạn nhắn.",
+            "voice": {
+                "title": "Tin nhắn thoại",
+                "text": "Được chép thành chữ trước khi coworker đọc."
+            },
+            "where": {
+                "title": "Chat riêng, nhóm và chủ đề",
+                "text": "Mỗi câu trả lời về đúng cuộc chat đã hỏi."
+            },
+            "files": {
+                "title": "Ảnh và tệp",
+                "text": "Đến tay coworker dưới dạng tệp đính kèm."
+            },
+            "start": "Thiết lập"
+        },
+        "pick": {
+            "title": "Chọn một coworker",
+            "description": "Coworker trả lời bằng bot riêng.",
+            "empty": "Mọi coworker đã có trên Telegram."
+        },
+        "token": {
+            "title": "Tạo bot cho {name}",
+            "description": "Chỉ một lần, trong Telegram.",
+            "stepOpen": "Mở @BotFather trong Telegram.",
+            "stepCreate": "Gửi /newbot và đặt tên là {name}.",
+            "stepPaste": "Dán token nhận được.",
+            "label": "Token của bot",
+            "helper": "Được lưu mã hóa.",
+            "save": "Kết nối"
+        },
+        "ready": {
+            "title": "{name} đã có trên Telegram",
+            "body": "Nhắn cho @{username} hoặc thêm vào nhóm.",
+            "open": "Mở trong Telegram",
+            "addToGroup": "Thêm vào nhóm",
+            "done": "Xong"
+        }
+    },
     "deleteWorkspace": {
         "title": "Xóa {name}?",
         "description": "Không thể hoàn tác.",

@@ -52,6 +52,7 @@
         "moreFor": "{title}のその他の操作",
         "loadOlderFailed": "以前の会話を読み込めませんでした。もう一度お試しください",
         "fromSlack": "Slackで開始",
+        "fromTelegram": "Telegramで開始",
         "archive": "アーカイブ",
         "stopAndArchive": "停止してアーカイブ",
         "archiveFor": "{title}をアーカイブ",

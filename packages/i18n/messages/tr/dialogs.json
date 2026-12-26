@@ -928,6 +928,47 @@
             "waiting": "{name} için izin verildiğinde bu sayfa kendiliğinden devam eder. Slack'iniz uygulamalar için yönetici onayı istiyorsa, bu onayı bekler."
         }
     },
+    "telegram": {
+        "description": "Coworker'larınızla Telegram'dan konuşun.",
+        "intro": {
+            "pitch": "Telegram'dan bir coworker'a yazın veya konuşun. Yazdığınız yerden yanıt verir.",
+            "voice": {
+                "title": "Sesli notlar",
+                "text": "Coworker okumadan önce yazıya dökülür."
+            },
+            "where": {
+                "title": "Özel sohbetler, gruplar ve konular",
+                "text": "Her yanıt geldiği sohbete gider."
+            },
+            "files": {
+                "title": "Fotoğraflar ve dosyalar",
+                "text": "Coworker'a ek olarak ulaşır."
+            },
+            "start": "Kur"
+        },
+        "pick": {
+            "title": "Bir coworker seçin",
+            "description": "Kendi botuyla yanıt verir.",
+            "empty": "Her coworker zaten Telegram'da."
+        },
+        "token": {
+            "title": "{name} için bot oluşturun",
+            "description": "Telegram'da, bir kez.",
+            "stepOpen": "Telegram'da @BotFather'ı açın.",
+            "stepCreate": "/newbot gönderin ve adını {name} koyun.",
+            "stepPaste": "Gönderdiği token'ı yapıştırın.",
+            "label": "Bot token'ı",
+            "helper": "Şifreli saklanır.",
+            "save": "Bağla"
+        },
+        "ready": {
+            "title": "{name} artık Telegram'da",
+            "body": "@{username} hesabına yazın veya onu bir gruba ekleyin.",
+            "open": "Telegram'da aç",
+            "addToGroup": "Gruba ekle",
+            "done": "Bitti"
+        }
+    },
     "deleteWorkspace": {
         "title": "{name} silinsin mi?",
         "description": "Bu işlem geri alınamaz.",

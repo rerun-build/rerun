@@ -928,6 +928,47 @@
             "waiting": "Cette page avance d’elle-même dès que l’app de {name} est autorisée. Si votre Slack demande à un admin d’approuver les apps, elle l’attend."
         }
     },
+    "telegram": {
+        "description": "Parlez à vos coworkers depuis Telegram.",
+        "intro": {
+            "pitch": "Écrivez ou parlez à un coworker depuis Telegram. Il répond là où vous avez écrit.",
+            "voice": {
+                "title": "Messages vocaux",
+                "text": "Transcrits avant que le coworker les lise."
+            },
+            "where": {
+                "title": "Chats privés, groupes et sujets",
+                "text": "Chaque réponse arrive dans le chat d’origine."
+            },
+            "files": {
+                "title": "Photos et fichiers",
+                "text": "Le coworker les reçoit en pièces jointes."
+            },
+            "start": "Configurer"
+        },
+        "pick": {
+            "title": "Choisir un coworker",
+            "description": "Il répond sous son propre bot.",
+            "empty": "Tous les coworkers sont déjà sur Telegram."
+        },
+        "token": {
+            "title": "Créer le bot de {name}",
+            "description": "Une seule fois, dans Telegram.",
+            "stepOpen": "Ouvrez @BotFather dans Telegram.",
+            "stepCreate": "Envoyez /newbot et nommez-le {name}.",
+            "stepPaste": "Collez le jeton qu’il vous renvoie.",
+            "label": "Jeton du bot",
+            "helper": "Conservé chiffré.",
+            "save": "Connecter"
+        },
+        "ready": {
+            "title": "{name} est sur Telegram",
+            "body": "Écrivez à @{username} ou ajoutez-le à un groupe.",
+            "open": "Ouvrir dans Telegram",
+            "addToGroup": "Ajouter à un groupe",
+            "done": "Terminé"
+        }
+    },
     "deleteWorkspace": {
         "title": "Supprimer {name} ?",
         "description": "Cette action est irréversible.",

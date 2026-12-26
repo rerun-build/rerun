@@ -52,6 +52,7 @@
         "moreFor": "Diğer işlemler: {title}",
         "loadOlderFailed": "Eski konuşmalar yüklenemedi. Tekrar deneyin",
         "fromSlack": "Slack'te başlatıldı",
+        "fromTelegram": "Telegram'da başlatıldı",
         "archive": "Arşivle",
         "stopAndArchive": "Durdur ve arşivle",
         "archiveFor": "Arşivle: {title}",

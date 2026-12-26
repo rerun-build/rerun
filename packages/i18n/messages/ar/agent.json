@@ -52,6 +52,7 @@
         "moreFor": "المزيد لـ {title}",
         "loadOlderFailed": "تعذر تحميل المحادثات الأقدم. حاول مرة أخرى",
         "fromSlack": "بدأت في Slack",
+        "fromTelegram": "بدأت في Telegram",
         "archive": "أرشفة",
         "stopAndArchive": "إيقاف وأرشفة",
         "archiveFor": "أرشفة {title}",

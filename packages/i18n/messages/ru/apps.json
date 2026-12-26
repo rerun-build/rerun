@@ -9,6 +9,7 @@
             "linkedin": "Поиск клиентов в LinkedIn",
             "whatsapp": "Ответы в WhatsApp",
             "slack": "Работа в вашем Slack",
+            "telegram": "Общение в Telegram",
             "x": "Посты в X, оплата за пост"
         }
     },
@@ -88,7 +89,8 @@
         "pitch": {
             "linkedin": "Ваши коллеги ищут клиентов из вашего аккаунта LinkedIn: пишут, знакомятся и ведут переписку за вас.",
             "whatsapp": "Ваши коллеги отвечают с вашего номера WhatsApp: читают переписку, отвечают и напоминают о себе за вас.",
-            "slack": "Ваши коллеги заходят в Slack под своими именами. Их можно упомянуть или написать им в личные сообщения."
+            "slack": "Ваши коллеги заходят в Slack под своими именами. Их можно упомянуть или написать им в личные сообщения.",
+            "telegram": "Каждый коллега отвечает от имени своего бота в Telegram, лично или в ваших группах."
         },
         "capabilities": {
             "linkedinMessages": {
@@ -136,7 +138,8 @@
             "subscriberTrial": "Подключите аккаунт, бесплатно на {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
             "workspaceTrial": "Подключите аккаунт, 0 $ в пробный период",
             "default": "Подключите аккаунт {provider}, чтобы занять слот",
-            "slack": "Добавьте коллегу в Slack, чтобы занять слот"
+            "slack": "Добавьте коллегу в Slack, чтобы занять слот",
+            "telegram": "Добавьте коллегу в Telegram, чтобы занять слот"
         },
         "addAnother": "Добавить ещё аккаунт",
         "addAnotherCoworker": "Добавить ещё коллегу",
@@ -158,7 +161,9 @@
             "usedBy": "Использует: {names}",
             "slackIn": "В Slack",
             "slackWaiting": "Ждёт разрешения в Slack",
-            "slackRemoved": "Удалён из Slack, разрешите снова"
+            "slackRemoved": "Удалён из Slack, разрешите снова",
+            "telegramIn": "@{username} · {count, plural, =0 {пока нет чатов} one {# чат} few {# чата} many {# чатов} other {# чата}}",
+            "telegramTokenDead": "Токен бота больше не работает, вставьте новый"
         },
         "defaultName": "Аккаунт {provider}",
         "reconnect": "Подключить снова",
@@ -173,7 +178,8 @@
         "disconnectTooltip": "Отключить этот аккаунт",
         "giveBack": "Вернуть",
         "giveBackTitle": "Вернуть этот слот {provider}?",
-        "giveBackDescription": "Со следующего продления он не оплачивается, а до тех пор остаётся доступным."
+        "giveBackDescription": "Со следующего продления он не оплачивается, а до тех пор остаётся доступным.",
+        "openBot": "Открыть @{username} в Telegram"
     },
     "success": {
         "connectedIcon": "{provider} подключён",
@@ -263,6 +269,9 @@
         "askMore": "Попросите {organization} добавить аккаунт",
         "askMoreCoworker": "Попросите {organization} добавить ещё слот Slack",
         "disconnectDescription": "Его коллеги сразу потеряют инструменты {provider}. Место останется свободным для другого аккаунта.",
-        "disconnectDescriptionCoworker": "Он сразу покинет ваш Slack. Его слот останется свободным для другого коллеги."
+        "disconnectDescriptionCoworker": "Он сразу покинет ваш Slack. Его слот останется свободным для другого коллеги.",
+        "fullTelegram": "Все слоты Telegram заняты",
+        "askMoreTelegram": "Попросите у {organization} ещё один слот Telegram",
+        "disconnectDescriptionTelegram": "Его бот сразу перестанет отвечать. Слот останется свободным для другого коллеги."
     }
 }

@@ -15,6 +15,7 @@ import { PanelScroller } from '@/components/ui/panel-list'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useErrorText } from '@/hooks/useErrorText'
 import { appInfo } from '@/lib/apps/catalog'
+import { isCoworkerAppSlug } from '@/lib/apps/types'
 import { LogOutIcon } from '@/lib/icons'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
 import { VaultCoworkersGroup } from './VaultCoworkersGroup'
@@ -67,8 +68,8 @@ export function VaultPaidAccountDetail({ account, listing, onBack, onChanged }: 
             <PanelScroller className="space-y-6 p-4">
                 <p className="text-xs text-muted-foreground">{t('paid.managedInApp', { provider: appInfo(account.slug).providerLabel })}</p>
 
-                {/* A coworker's Slack app is that coworker in Slack: there is nobody else to put on it. */}
-                {account.slug !== 'slack' && (
+                {/* A coworker's Slack app or Telegram bot is that coworker there: there is nobody else to put on it. */}
+                {!isCoworkerAppSlug(account.slug) && (
                     <VaultCoworkersGroup
                         coworkers={listing.coworkers}
                         isOn={coworker => account.agentIds.includes(coworker.id)}

@@ -31,7 +31,11 @@
         "managed.askMore": "{organization} is the agency (white-label partner) that runs this workspace: only it can add a paid app account.",
         "managed.askMoreCoworker": "{organization} is the agency (white-label partner) that runs this workspace: only it can add a Slack Pro slot, which lets one more coworker join the workspace's Slack.",
         "managed.disconnectDescriptionCoworker": "Confirmation shown before taking an AI coworker out of the client's Slack, in a workspace an agency runs. The Slack Pro slot it held stays given by the agency, free for another coworker.",
-        "menu.signedOut": "Under a paid app in the workspace menu's Add-ons: how many of its accounts the provider signed out, to reconnect"
+        "menu.signedOut": "Under a paid app in the workspace menu's Add-ons: how many of its accounts the provider signed out, to reconnect",
+        "menu.hint.telegram": "Under \"Telegram Pro\" when no account is connected: each coworker answers from its own Telegram bot. Very short (about 25 characters).",
+        "managed.askMoreTelegram": "{organization} is the agency (white-label partner) that runs this workspace: only it can add a Telegram Pro slot, which gives one more coworker its own Telegram bot.",
+        "managed.disconnectDescriptionTelegram": "Confirmation shown before taking an AI coworker off Telegram, in a workspace an agency runs: its bot stops answering. The Telegram Pro slot it held stays given by the agency.",
+        "accounts.summary.telegramIn": "Under a coworker's name in the Telegram Pro list: {username} is its bot's Telegram username (without @), {count} how many Telegram chats the bot is in."
     },
     "menu": {
         "title": "Add-ons",
@@ -43,6 +47,7 @@
             "linkedin": "Prospect from LinkedIn",
             "whatsapp": "Answer on WhatsApp",
             "slack": "Join your Slack",
+            "telegram": "Talk on Telegram",
             "x": "Post on X, paid per post"
         }
     },
@@ -122,7 +127,8 @@
         "pitch": {
             "linkedin": "Your coworkers prospect from your LinkedIn account. They write, connect and follow up for you.",
             "whatsapp": "Your coworkers answer from your WhatsApp number. They read the conversation, reply and follow up for you.",
-            "slack": "Your coworkers join your Slack under their own name. Anyone can mention them or send them a DM."
+            "slack": "Your coworkers join your Slack under their own name. Anyone can mention them or send them a DM.",
+            "telegram": "Each coworker answers from its own Telegram bot, in private or in your groups."
         },
         "capabilities": {
             "linkedinMessages": {
@@ -170,7 +176,8 @@
             "subscriberTrial": "Connect an account, free for {days} days",
             "workspaceTrial": "Connect an account, $0 during your trial",
             "default": "Connect a {provider} account to fill it",
-            "slack": "Add a coworker to Slack to fill it"
+            "slack": "Add a coworker to Slack to fill it",
+            "telegram": "Add a coworker to Telegram to fill it"
         },
         "addAnother": "Add another account",
         "addAnotherCoworker": "Add another coworker",
@@ -192,7 +199,9 @@
             "usedBy": "Used by {names}",
             "slackIn": "In Slack",
             "slackWaiting": "Waiting to be allowed in Slack",
-            "slackRemoved": "Removed from Slack, allow it again"
+            "slackRemoved": "Removed from Slack, allow it again",
+            "telegramIn": "@{username} · {count, plural, =0 {no chat yet} one {# chat} other {# chats}}",
+            "telegramTokenDead": "Its bot token no longer works, paste a new one"
         },
         "defaultName": "{provider} account",
         "reconnect": "Reconnect",
@@ -207,7 +216,8 @@
         "disconnectTooltip": "Disconnect this account",
         "giveBack": "Give back",
         "giveBackTitle": "Give back this {provider} slot?",
-        "giveBackDescription": "It is no longer billed from your next renewal, and stays usable until then."
+        "giveBackDescription": "It is no longer billed from your next renewal, and stays usable until then.",
+        "openBot": "Open @{username} in Telegram"
     },
     "success": {
         "connectedIcon": "{provider} connected",
@@ -297,6 +307,9 @@
         "askMore": "Ask {organization} to add an account",
         "askMoreCoworker": "Ask {organization} for another Slack slot",
         "disconnectDescription": "Its coworkers lose their {provider} tools right away. Its place stays free for another account.",
-        "disconnectDescriptionCoworker": "It leaves your Slack right away. Its slot stays free for another coworker."
+        "disconnectDescriptionCoworker": "It leaves your Slack right away. Its slot stays free for another coworker.",
+        "fullTelegram": "Every Telegram slot is in use",
+        "askMoreTelegram": "Ask {organization} for another Telegram slot",
+        "disconnectDescriptionTelegram": "Its bot stops answering right away. Its slot stays free for another coworker."
     }
 }

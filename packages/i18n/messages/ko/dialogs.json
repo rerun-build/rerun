@@ -928,6 +928,47 @@
             "waiting": "{name} 님이 허용되면 이 페이지가 알아서 넘어가요. 내 Slack에서 관리자의 앱 승인이 필요하면 승인될 때까지 기다려요."
         }
     },
+    "telegram": {
+        "description": "Telegram에서 동료와 대화하세요.",
+        "intro": {
+            "pitch": "Telegram에서 동료에게 글이나 음성으로 말하면, 보낸 곳에서 답해요.",
+            "voice": {
+                "title": "음성 메시지",
+                "text": "텍스트로 변환한 뒤 동료가 읽어요."
+            },
+            "where": {
+                "title": "개인 채팅, 그룹, 토픽",
+                "text": "답변은 메시지를 보낸 채팅에 도착해요."
+            },
+            "files": {
+                "title": "사진과 파일",
+                "text": "동료에게 첨부 파일로 전달돼요."
+            },
+            "start": "설정"
+        },
+        "pick": {
+            "title": "동료 선택",
+            "description": "전용 봇으로 답해요.",
+            "empty": "모든 동료가 이미 Telegram에 있어요."
+        },
+        "token": {
+            "title": "{name}의 봇 만들기",
+            "description": "Telegram에서 한 번만 하면 돼요.",
+            "stepOpen": "Telegram에서 @BotFather를 여세요.",
+            "stepCreate": "/newbot을 보내고 다음 이름을 지정하세요: {name}",
+            "stepPaste": "받은 토큰을 붙여넣으세요.",
+            "label": "봇 토큰",
+            "helper": "암호화해 보관해요.",
+            "save": "연결"
+        },
+        "ready": {
+            "title": "Telegram 연결 완료: {name}",
+            "body": "@{username}에게 메시지를 보내거나 그룹에 추가하세요.",
+            "open": "Telegram에서 열기",
+            "addToGroup": "그룹에 추가",
+            "done": "완료"
+        }
+    },
     "deleteWorkspace": {
         "title": "{name} 워크스페이스를 삭제할까요?",
         "description": "되돌릴 수 없어요.",

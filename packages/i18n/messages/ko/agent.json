@@ -52,6 +52,7 @@
         "moreFor": "{title} 더 보기",
         "loadOlderFailed": "이전 대화를 불러오지 못했어요. 다시 시도하세요",
         "fromSlack": "Slack에서 시작됨",
+        "fromTelegram": "Telegram에서 시작",
         "archive": "보관",
         "stopAndArchive": "중지하고 보관",
         "archiveFor": "{title} 보관",

@@ -52,6 +52,7 @@
         "moreFor": "Thêm tùy chọn cho {title}",
         "loadOlderFailed": "Không tải được các cuộc trò chuyện cũ hơn. Thử lại",
         "fromSlack": "Bắt đầu từ Slack",
+        "fromTelegram": "Bắt đầu từ Telegram",
         "archive": "Lưu trữ",
         "stopAndArchive": "Dừng và lưu trữ",
         "archiveFor": "Lưu trữ {title}",

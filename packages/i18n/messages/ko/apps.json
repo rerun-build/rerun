@@ -9,6 +9,7 @@
             "linkedin": "LinkedIn에서 잠재 고객 찾기",
             "whatsapp": "WhatsApp에서 답장",
             "slack": "Slack에 참여",
+            "telegram": "Telegram에서 대화",
             "x": "X에 게시, 게시물당 결제"
         }
     },
@@ -88,7 +89,8 @@
         "pitch": {
             "linkedin": "동료가 내 LinkedIn 계정으로 잠재 고객을 발굴해요. 메시지를 쓰고, 일촌을 맺고, 후속 연락까지 해요.",
             "whatsapp": "동료가 내 WhatsApp 번호로 답장해요. 대화를 읽고, 답하고, 후속 연락까지 해요.",
-            "slack": "동료가 각자 자기 이름으로 내 Slack에 들어와요. 누구나 동료를 멘션하거나 DM을 보낼 수 있어요."
+            "slack": "동료가 각자 자기 이름으로 내 Slack에 들어와요. 누구나 동료를 멘션하거나 DM을 보낼 수 있어요.",
+            "telegram": "동료마다 전용 Telegram 봇으로 개인 채팅이나 그룹에서 답해요."
         },
         "capabilities": {
             "linkedinMessages": {
@@ -136,7 +138,8 @@
             "subscriberTrial": "계정을 연결하세요, {days}일 무료",
             "workspaceTrial": "계정을 연결하세요, 체험 중 $0",
             "default": "{provider} 계정을 연결해 채우세요",
-            "slack": "Slack에 동료를 추가해 이 슬롯을 채우세요"
+            "slack": "Slack에 동료를 추가해 이 슬롯을 채우세요",
+            "telegram": "Telegram에 동료를 추가해 채우세요"
         },
         "addAnother": "다른 계정 추가",
         "addAnotherCoworker": "다른 동료 추가",
@@ -158,7 +161,9 @@
             "usedBy": "사용 중인 동료: {names}",
             "slackIn": "Slack에 있어요",
             "slackWaiting": "Slack에서 허용을 기다리는 중",
-            "slackRemoved": "Slack에서 제거됨, 다시 허용하세요"
+            "slackRemoved": "Slack에서 제거됨, 다시 허용하세요",
+            "telegramIn": "@{username} · {count, plural, =0 {아직 채팅 없음} other {채팅 #개}}",
+            "telegramTokenDead": "봇 토큰이 더는 작동하지 않아요. 새 토큰을 붙여넣으세요"
         },
         "defaultName": "{provider} 계정",
         "reconnect": "다시 연결",
@@ -173,7 +178,8 @@
         "disconnectTooltip": "이 계정 연결 해제",
         "giveBack": "반납",
         "giveBackTitle": "이 {provider} 슬롯을 반납할까요?",
-        "giveBackDescription": "다음 갱신부터 청구되지 않고, 그때까지는 계속 쓸 수 있어요."
+        "giveBackDescription": "다음 갱신부터 청구되지 않고, 그때까지는 계속 쓸 수 있어요.",
+        "openBot": "Telegram에서 @{username} 열기"
     },
     "success": {
         "connectedIcon": "{provider} 연결됨",
@@ -263,6 +269,9 @@
         "askMore": "{organization}에 계정 추가를 요청하세요",
         "askMoreCoworker": "{organization}에 Slack 슬롯 추가를 요청하세요",
         "disconnectDescription": "해당 코워커는 {provider} 도구를 즉시 잃습니다. 자리는 다른 계정을 위해 비워집니다.",
-        "disconnectDescriptionCoworker": "바로 Slack에서 나갑니다. 그 자리는 다른 동료를 위해 비어 있게 됩니다."
+        "disconnectDescriptionCoworker": "바로 Slack에서 나갑니다. 그 자리는 다른 동료를 위해 비어 있게 됩니다.",
+        "fullTelegram": "Telegram 자리를 모두 사용 중이에요",
+        "askMoreTelegram": "{organization}에 Telegram 자리를 더 요청하세요",
+        "disconnectDescriptionTelegram": "봇이 바로 답변을 멈춰요. 자리는 다른 동료를 위해 비어 있어요."
     }
 }

@@ -1,7 +1,7 @@
 import { TRIAL_DAYS, formatAmount } from '@rerun/contracts'
 import { formatDate } from '@rerun/i18n/format'
 import type { useTranslations } from 'next-intl'
-import type { AppsOverview } from '@/lib/apps/types'
+import { isCoworkerAppSlug, type AppSlug, type AppsOverview } from '@/lib/apps/types'
 import { appInfo } from '@/lib/apps/catalog'
 
 // What the paid app screens say about a workspace's slots: their price, what is offered, why nothing
@@ -36,9 +36,18 @@ export function workspaceBlockedReason(t: AppsTranslator, overview: AppsOverview
     return undefined
 }
 
-// A client workspace asks the organization that runs it for another slot, a Slack one for a coworker.
+// A client workspace asks the organization that runs it for another slot, a Slack or Telegram one for a coworker.
 export function managedAskMore(t: AppsTranslator, overview: Pick<AppsOverview, 'slug'>, manager: string): string {
-    return t(overview.slug === 'slack' ? 'managed.askMoreCoworker' : 'managed.askMore', { organization: manager })
+    return t(byApp(overview.slug, { slack: 'managed.askMoreCoworker', telegram: 'managed.askMoreTelegram', other: 'managed.askMore' }), { organization: manager })
+}
+
+export function managedDisconnectKey(slug: AppSlug) {
+    return byApp(slug, { slack: 'managed.disconnectDescriptionCoworker', telegram: 'managed.disconnectDescriptionTelegram', other: 'managed.disconnectDescription' })
+}
+
+// Slack Pro and Telegram Pro slots each hold a coworker, and each app says so in its own words.
+function byApp<K extends string>(slug: AppSlug, keys: { slack: K; telegram: K; other: K }): K {
+    return slug === 'slack' || slug === 'telegram' ? keys[slug] : keys.other
 }
 
 // Why nothing new can be connected right now, if so.
@@ -62,12 +71,12 @@ export function slotsDescription(t: AppsTranslator, overview: AppsOverview, loca
 export function offer(t: AppsTranslator, overview: AppsOverview, locale: string, manager: string): { headline: string; detail: string } {
     if (overview.managed) {
         return overview.allowance === 'buy_slot'
-            ? { headline: t(overview.slug === 'slack' ? 'managed.fullCoworkers' : 'managed.full'), detail: managedAskMore(t, overview, manager) }
+            ? { headline: t(byApp(overview.slug, { slack: 'managed.fullCoworkers', telegram: 'managed.fullTelegram', other: 'managed.full' })), detail: managedAskMore(t, overview, manager) }
             : { headline: t('offer.freeSlot.headline'), detail: t('managed.given', { organization: manager }) }
     }
     const price = slotPriceLabel(t, overview)
-    // A Slack Pro slot holds a coworker, not an account of someone's.
-    const perCoworker = overview.slug === 'slack'
+    // A Slack Pro or Telegram Pro slot holds a coworker, not an account of someone's.
+    const perCoworker = isCoworkerAppSlug(overview.slug)
     const thenPrice = (plan: 'subscriberTrial' | 'lifetimeTrial') => (perCoworker ? t(`offer.perCoworker.${plan}`, { price }) : t(`offer.${plan}.detail`, { price }))
     const slotPrice = perCoworker ? t('offer.perCoworker.buySlot', { price }) : t('offer.buySlot.headline', { price })
     if (overview.slotsCheckoutTrialDays > 0) return { headline: t('offer.subscriberTrial.headline', { days: overview.slotsCheckoutTrialDays }), detail: thenPrice('lifetimeTrial') }
@@ -89,6 +98,6 @@ function freeSlotDetail(t: AppsTranslator, overview: AppsOverview, locale: strin
 export function freeSlotHint(t: AppsTranslator, overview: AppsOverview): string {
     if (overview.allowance === 'subscriber_trial') return t('accounts.freeSlotHint.subscriberTrial', { days: TRIAL_DAYS })
     if (overview.allowance === 'workspace_trial_slot') return t('accounts.freeSlotHint.workspaceTrial')
-    if (overview.slug === 'slack') return t('accounts.freeSlotHint.slack')
+    if (overview.slug === 'slack' || overview.slug === 'telegram') return t(`accounts.freeSlotHint.${overview.slug}`)
     return t('accounts.freeSlotHint.default', { provider: appInfo(overview.slug).providerLabel })
 }

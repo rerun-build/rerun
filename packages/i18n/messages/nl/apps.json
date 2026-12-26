@@ -9,6 +9,7 @@
             "linkedin": "Prospecteren op LinkedIn",
             "whatsapp": "Antwoorden op WhatsApp",
             "slack": "Je Slack in",
+            "telegram": "Praat via Telegram",
             "x": "Posten op X, per post betaald"
         }
     },
@@ -88,7 +89,8 @@
         "pitch": {
             "linkedin": "Je coworkers prospecteren vanuit je LinkedIn-account. Ze schrijven, connecten en volgen op voor je.",
             "whatsapp": "Je coworkers antwoorden vanaf je WhatsApp-nummer. Ze lezen het gesprek, reageren en volgen op voor je.",
-            "slack": "Je coworkers komen in je Slack onder hun eigen naam. Iedereen kan ze noemen of een DM sturen."
+            "slack": "Je coworkers komen in je Slack onder hun eigen naam. Iedereen kan ze noemen of een DM sturen.",
+            "telegram": "Elke coworker antwoordt via zijn eigen Telegram-bot, privé of in je groepen."
         },
         "capabilities": {
             "linkedinMessages": {
@@ -136,7 +138,8 @@
             "subscriberTrial": "Koppel een account, {days} dagen gratis",
             "workspaceTrial": "Koppel een account, $0 tijdens je proefperiode",
             "default": "Koppel een {provider}-account om hem te vullen",
-            "slack": "Voeg een coworker toe aan Slack om hem te vullen"
+            "slack": "Voeg een coworker toe aan Slack om hem te vullen",
+            "telegram": "Voeg een coworker toe aan Telegram om hem te vullen"
         },
         "addAnother": "Nog een account toevoegen",
         "addAnotherCoworker": "Nog een coworker toevoegen",
@@ -158,7 +161,9 @@
             "usedBy": "Gebruikt door {names}",
             "slackIn": "In Slack",
             "slackWaiting": "Wacht op toestemming in Slack",
-            "slackRemoved": "Uit Slack verwijderd, geef opnieuw toestemming"
+            "slackRemoved": "Uit Slack verwijderd, geef opnieuw toestemming",
+            "telegramIn": "@{username} · {count, plural, =0 {nog geen chat} one {# chat} other {# chats}}",
+            "telegramTokenDead": "Zijn bottoken werkt niet meer, plak een nieuw token"
         },
         "defaultName": "{provider}-account",
         "reconnect": "Opnieuw koppelen",
@@ -173,7 +178,8 @@
         "disconnectTooltip": "Dit account ontkoppelen",
         "giveBack": "Teruggeven",
         "giveBackTitle": "Deze {provider}-plek teruggeven?",
-        "giveBackDescription": "Vanaf je volgende verlenging wordt hij niet meer gefactureerd, en tot dan kun je hem gewoon gebruiken."
+        "giveBackDescription": "Vanaf je volgende verlenging wordt hij niet meer gefactureerd, en tot dan kun je hem gewoon gebruiken.",
+        "openBot": "@{username} openen in Telegram"
     },
     "success": {
         "connectedIcon": "{provider} gekoppeld",
@@ -263,6 +269,9 @@
         "askMore": "Vraag {organization} om een account toe te voegen",
         "askMoreCoworker": "Vraag {organization} om nog een Slack-slot",
         "disconnectDescription": "De coworkers verliezen meteen hun {provider}-tools. De plek blijft vrij voor een ander account.",
-        "disconnectDescriptionCoworker": "Hij verlaat je Slack meteen. Zijn plek blijft vrij voor een andere coworker."
+        "disconnectDescriptionCoworker": "Hij verlaat je Slack meteen. Zijn plek blijft vrij voor een andere coworker.",
+        "fullTelegram": "Elk Telegram-slot is in gebruik",
+        "askMoreTelegram": "Vraag {organization} om nog een Telegram-slot",
+        "disconnectDescriptionTelegram": "Zijn bot antwoordt meteen niet meer. Zijn slot blijft vrij voor een andere coworker."
     }
 }

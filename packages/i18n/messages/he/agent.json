@@ -52,6 +52,7 @@
         "moreFor": "עוד עבור {title}",
         "loadOlderFailed": "לא ניתן לטעון שיחות ישנות יותר. נסה שוב",
         "fromSlack": "הותחל ב-Slack",
+        "fromTelegram": "הותחל ב-Telegram",
         "archive": "לארכב",
         "stopAndArchive": "לעצור ולארכב",
         "archiveFor": "לארכב את {title}",

@@ -928,6 +928,47 @@
             "waiting": "Deze pagina werkt zichzelf bij zodra {name} is toegestaan. Als je Slack nieuwe apps door een beheerder laat goedkeuren, wacht hij daarop."
         }
     },
+    "telegram": {
+        "description": "Praat met je coworkers via Telegram.",
+        "intro": {
+            "pitch": "Schrijf of spreek met een coworker via Telegram. Hij antwoordt waar je schreef.",
+            "voice": {
+                "title": "Spraakberichten",
+                "text": "Uitgeschreven voordat de coworker ze leest."
+            },
+            "where": {
+                "title": "Privéchats, groepen en onderwerpen",
+                "text": "Elk antwoord komt in de chat waar het bericht vandaan kwam."
+            },
+            "files": {
+                "title": "Foto's en bestanden",
+                "text": "Ze komen als bijlage bij de coworker aan."
+            },
+            "start": "Instellen"
+        },
+        "pick": {
+            "title": "Kies een coworker",
+            "description": "Hij antwoordt via zijn eigen bot.",
+            "empty": "Elke coworker zit al op Telegram."
+        },
+        "token": {
+            "title": "Maak de bot van {name}",
+            "description": "Eenmalig, in Telegram.",
+            "stepOpen": "Open @BotFather in Telegram.",
+            "stepCreate": "Stuur /newbot en noem hem {name}.",
+            "stepPaste": "Plak het token dat hij terugstuurt.",
+            "label": "Bottoken",
+            "helper": "Versleuteld bewaard.",
+            "save": "Koppelen"
+        },
+        "ready": {
+            "title": "{name} zit op Telegram",
+            "body": "Schrijf naar @{username} of voeg de bot toe aan een groep.",
+            "open": "Openen in Telegram",
+            "addToGroup": "Aan groep toevoegen",
+            "done": "Klaar"
+        }
+    },
     "deleteWorkspace": {
         "title": "{name} verwijderen?",
         "description": "Dit kan niet ongedaan worden gemaakt.",

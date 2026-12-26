@@ -928,6 +928,47 @@
             "waiting": "הדף הזה ימשיך מעצמו ברגע ש-{name} יאושר. אם ה-Slack שלך דורש אישור אדמין לאפליקציות, הוא ימתין לאישור."
         }
     },
+    "telegram": {
+        "description": "לדבר עם העמיתים שלך מ-Telegram.",
+        "intro": {
+            "pitch": "אפשר לכתוב או לדבר עם עמית מ-Telegram. הוא עונה איפה שכתבת.",
+            "voice": {
+                "title": "הודעות קוליות",
+                "text": "מתומללות לפני שהעמית קורא אותן."
+            },
+            "where": {
+                "title": "צ'אטים פרטיים, קבוצות ונושאים",
+                "text": "כל תשובה מגיעה לצ'אט שממנו נשלחה ההודעה."
+            },
+            "files": {
+                "title": "תמונות וקבצים",
+                "text": "הם מגיעים לעמית כקבצים מצורפים."
+            },
+            "start": "להגדיר"
+        },
+        "pick": {
+            "title": "לבחור עמית",
+            "description": "הוא עונה מבוט משלו.",
+            "empty": "כל העמיתים כבר ב-Telegram."
+        },
+        "token": {
+            "title": "יצירת הבוט של {name}",
+            "description": "פעם אחת, ב-Telegram.",
+            "stepOpen": "יש לפתוח את @BotFather ב-Telegram.",
+            "stepCreate": "יש לשלוח /newbot ולקרוא לו {name}.",
+            "stepPaste": "יש להדביק את הטוקן שהוא שולח.",
+            "label": "טוקן הבוט",
+            "helper": "נשמר מוצפן.",
+            "save": "לחבר"
+        },
+        "ready": {
+            "title": "{name} ב-Telegram",
+            "body": "אפשר לכתוב אל @{username}, או להוסיף אותו לקבוצה.",
+            "open": "לפתוח ב-Telegram",
+            "addToGroup": "להוסיף לקבוצה",
+            "done": "סיום"
+        }
+    },
     "deleteWorkspace": {
         "title": "למחוק את {name}?",
         "description": "אי אפשר לבטל את הפעולה הזו.",
