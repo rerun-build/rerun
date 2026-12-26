@@ -129,7 +129,7 @@
         },
         "6": {
             "question": "Which apps are paid?",
-            "answer": "Three apps are paid, on the same invoice as your plan: LinkedIn Pro at {linkedinPrice} a month per account, WhatsApp Pro at {whatsappPrice} a month per number and Slack Pro at {slackPrice} a month per Coworker put in Slack. Every other app of the library is included."
+            "answer": "Four apps are paid, on the same invoice as your plan: LinkedIn Pro at {linkedinPrice} a month per account, WhatsApp Pro at {whatsappPrice} a month per number, Slack Pro at {slackPrice} a month per Coworker put in Slack and Telegram Pro at {telegramPrice} a month per Coworker given a Telegram bot. Every other app of the library is included."
         },
         "7": {
             "question": "Are templates included?",

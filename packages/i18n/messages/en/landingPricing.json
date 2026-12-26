@@ -97,6 +97,12 @@
                 "read": "Read channels and threads",
                 "share": "Share files and react"
             },
+            "telegram_slot": {
+                "answer": "Take work from a message, in private or in a group",
+                "voice": "Read voice notes, photos and files",
+                "post": "Write in its chats and topics",
+                "share": "Send files"
+            },
             "x": {
                 "post": "Post, with images",
                 "reply": "Reply and delete posts",
