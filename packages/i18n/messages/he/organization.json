@@ -1012,7 +1012,11 @@
             },
             "routines": {
                 "label": "שגרות",
-                "description": "משימות מתוזמנות וטריגרים"
+                "description": "משימות מתוזמנות"
+            },
+            "triggers": {
+                "label": "Webhooks נכנסים",
+                "description": "Webhooks שמעירים עמיתים"
             },
             "shareLinks": {
                 "label": "קישורי שיתוף",

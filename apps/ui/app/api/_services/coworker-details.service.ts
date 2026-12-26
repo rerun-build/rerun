@@ -21,7 +21,8 @@ import { coworkerRuleOf } from '@/lib/notifications/prefs'
 import { humanCron, routineFrequency } from '@/lib/schedules/cron'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
-import type { CoworkerFile, CoworkerFiles, CoworkerTable, CoworkerNotifications, CoworkerNotifyMode, RoutineDetail, RoutineKind, RoutineRun, RoutinesView, SkillSummariesView, UpdateCoworkerInput, UpdateRoutineInput } from '@rerun/contracts'
+import { assertContextFeature, FeatureUnavailableError } from '@/lib/workspace/features.server'
+import type { CoworkerFile, CoworkerFiles, CoworkerTable, CoworkerNotifications, CoworkerNotifyMode, RoutineDetail, RoutineKind, RoutineRun, RoutinesView, SkillSummariesView, UpdateCoworkerInput, UpdateRoutineInput, WorkspaceFeature } from '@rerun/contracts'
 
 // Renaming and deleting reach a coworker the engine may not answer for (switched off, not set up),
 // so they only check the caller's Box, without asking the engine.
@@ -58,15 +59,36 @@ async function cronLabeler(ctx: WorkspaceContext, schedules: EngineSchedule[]): 
 const scheduleView = (schedule: EngineSchedule, label: CronLabeler) => ({ kind: 'schedule' as const, slug: schedule.slug, name: schedule.name, enabled: schedule.enabled, cronLabel: label(schedule), runAt: schedule.runAt, timezone: schedule.timezone })
 const triggerView = (trigger: EngineTrigger) => ({ kind: 'trigger' as const, slug: trigger.slug, name: trigger.name, enabled: trigger.enabled, cronLabel: null, runAt: null, timezone: null })
 
+// The phone shows scheduled tasks and triggers in one list, and an organization closes each on its own
+// (Routines, Incoming webhooks), as on the web: the list keeps what is open, a closed kind is a 403.
+const KIND_FEATURE = { schedule: 'routines', trigger: 'triggers' } as const satisfies Record<RoutineKind, WorkspaceFeature>
+
+async function kindOpen(ctx: WorkspaceContext, kind: RoutineKind): Promise<boolean> {
+    try {
+        await assertContextFeature(ctx, KIND_FEATURE[kind])
+        return true
+    } catch (err) {
+        if (err instanceof FeatureUnavailableError) return false
+        throw err
+    }
+}
+
+async function assertRoutineKindOpen(ctx: WorkspaceContext, kind: RoutineKind): Promise<void> {
+    if (!(await kindOpen(ctx, kind))) throw new FeatureUnavailableError()
+}
+
 export async function listCoworkerRoutines(ctx: WorkspaceContext, agentId: string): Promise<RoutinesView> {
+    const [schedulesOpen, triggersOpen] = await Promise.all([kindOpen(ctx, 'schedule'), kindOpen(ctx, 'trigger')])
+    if (!schedulesOpen && !triggersOpen) throw new FeatureUnavailableError()
     const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actorFromContext(ctx))
-    const [schedules, triggers] = await Promise.all([listSchedules(conn, engineAgentId), listTriggers(conn, engineAgentId)])
+    const [schedules, triggers] = await Promise.all([schedulesOpen ? listSchedules(conn, engineAgentId) : [], triggersOpen ? listTriggers(conn, engineAgentId) : []])
     const label = await cronLabeler(ctx, schedules)
     return { routines: [...schedules.map(schedule => scheduleView(schedule, label)), ...triggers.map(triggerView)] }
 }
 
 // One routine as the phone edits it (RER-1297).
 export async function getCoworkerRoutine(ctx: WorkspaceContext, agentId: string, kind: RoutineKind, slug: string): Promise<RoutineDetail> {
+    await assertRoutineKindOpen(ctx, kind)
     const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actorFromContext(ctx))
     if (kind === 'trigger') {
         const trigger = await onRoutine(() => getTrigger(conn, engineAgentId, slug))
@@ -82,6 +104,7 @@ export function renameDropped(sent: string | undefined, saved: { name: string })
 }
 
 export async function updateCoworkerRoutine(ctx: WorkspaceContext, agentId: string, kind: RoutineKind, slug: string, { enabled, name, cron, body }: UpdateRoutineInput): Promise<void> {
+    await assertRoutineKindOpen(ctx, kind)
     const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit', actorFromContext(ctx))
     if (kind === 'trigger') {
         // A trigger's name is set where it is created: the engine renames none.
@@ -99,6 +122,7 @@ export async function updateCoworkerRoutine(ctx: WorkspaceContext, agentId: stri
 }
 
 export async function deleteCoworkerRoutine(ctx: WorkspaceContext, agentId: string, kind: RoutineKind, slug: string): Promise<void> {
+    await assertRoutineKindOpen(ctx, kind)
     const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit', actorFromContext(ctx))
     await onRoutine(() => (kind === 'schedule' ? deleteSchedule(conn, engineAgentId, slug) : deleteTrigger(conn, engineAgentId, slug)))
 }

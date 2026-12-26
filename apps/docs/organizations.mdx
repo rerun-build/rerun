@@ -423,12 +423,14 @@ The **Docs** entry of the app's help menu leads there, and so does the link your
 Three shortcuts at the top fill the switches at once: **Full access**, **Standard** (no billing, AI providers, API keys or webhooks) and **Use only** (your clients talk to their coworkers and nothing else). The shortcuts leave **Chief of Staff** as it is. Then turn each feature on or off:
 
 - **Workspace**: Billing, AI providers, Model choice, Invite people, Brain, Vault, Usage, Audit log.
-- **Building**: Chief of Staff, Create coworkers, Rerun templates (Rerun's free templates in their library, next to [yours](#templates)), Computer (the screen, files and terminal of a coworker), Apps, Routines.
+- **Building**: Chief of Staff, Create coworkers, Rerun templates (Rerun's free templates in their library, next to [yours](#templates)), Computer (the screen, files and terminal of a coworker), Apps, Routines, Incoming webhooks (the [webhook triggers](/api/webhooks) that wake a coworker from another app).
 - **Sharing and developers**: Share links, Published pages, API keys, Webhooks.
 
 **Chief of Staff** is the one feature that starts off: turn it on to give a workspace the [Chief of Staff](/chief-of-staff), the assistant that creates and runs its coworkers, under your name. Your own team sees it only in the workspaces where it is on, and its routines and check-ins run there only.
 
 What you turn off is off for the coworkers of the workspace too, not only for the people who talk to them: with **Published pages** off a coworker cannot publish a file, and with **Apps** off it cannot find or install an app, even in a routine your team set up. Otherwise a client would only have to ask a coworker to do it for them.
+
+With **Routines** off, no coworker can create a routine, whatever woke it, and the routines already there, your team's included, no longer run. The Chief of Staff can still promise to come back to something: it sets a check-in, which only reads and writes to your client when there is something to say. Turn Routines back on and each routine runs again at its next time, without catching up on the ones it missed. With **Incoming webhooks** off, the address of every trigger answers 404 and no coworker can create one. Until you set Incoming webhooks yourself, it follows Routines, which held the triggers before it had a switch of its own. An email or a WhatsApp message still reaches a coworker: neither depends on these switches.
 
 With Computer off, your clients no longer browse, download or edit a coworker's files, but a file a coworker delivers in a conversation still opens, and they can still attach files to a message. The same goes for the shared files with Brain off.
 

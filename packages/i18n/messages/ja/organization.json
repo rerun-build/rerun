@@ -1012,7 +1012,11 @@
             },
             "routines": {
                 "label": "ルーティン",
-                "description": "スケジュールされたタスクとトリガー"
+                "description": "スケジュールされたタスク"
+            },
+            "triggers": {
+                "label": "受信Webhook",
+                "description": "コワーカーを起動するWebhook"
             },
             "shareLinks": {
                 "label": "共有リンク",

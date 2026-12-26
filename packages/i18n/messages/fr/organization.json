@@ -1012,7 +1012,11 @@
             },
             "routines": {
                 "label": "Routines",
-                "description": "Tâches planifiées et déclencheurs"
+                "description": "Tâches planifiées"
+            },
+            "triggers": {
+                "label": "Webhooks entrants",
+                "description": "Webhooks qui réveillent les coworkers"
             },
             "shareLinks": {
                 "label": "Liens de partage",

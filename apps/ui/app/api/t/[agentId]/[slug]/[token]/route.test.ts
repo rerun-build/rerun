@@ -4,12 +4,15 @@ import { resolveAgentTargetForTrigger } from '@/app/api/_services/chat.service'
 import { fireTrigger } from '@/lib/engine/client'
 import { emitCoworkerEvent } from '@/lib/webhooks/hub-events'
 import { MAX_TRIGGER_BODY_BYTES } from '@/lib/triggers/webhook'
+import { workspaceFeaturesOf } from '@/lib/workspace/features.server'
+import { FULL_ACCESS } from '@rerun/contracts'
 import { GET, HEAD, OPTIONS, POST } from './route'
 
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTargetForTrigger: vi.fn() }))
 vi.mock('@/lib/engine/client', () => ({ fireTrigger: vi.fn() }))
 vi.mock('@/lib/webhooks/hub-events', () => ({ emitCoworkerEvent: vi.fn() }))
 vi.mock('next/server', () => ({ after: (task: () => unknown) => task() }))
+vi.mock('@/lib/workspace/features.server', () => ({ workspaceFeaturesOf: vi.fn() }))
 
 const target = { engineAgentId: 'engine-agent', conn: { baseUrl: 'https://engine.test', apiKey: 'box-key', workspaceId: 1 } }
 
@@ -28,6 +31,23 @@ describe('/api/t/[agentId]/[slug]/[token]', () => {
         vi.spyOn(console, 'error').mockImplementation(() => {})
         vi.mocked(resolveAgentTargetForTrigger).mockResolvedValue(target)
         vi.mocked(fireTrigger).mockResolvedValue({ status: 200, fired: true, runId: 'run-1', sessionId: 'session-1' })
+        vi.mocked(workspaceFeaturesOf).mockResolvedValue(FULL_ACCESS)
+    })
+
+    it('answers 404 without waking the coworker when its organization closed incoming webhooks', async () => {
+        vi.mocked(workspaceFeaturesOf).mockResolvedValue({ ...FULL_ACCESS, triggers: false })
+        const response = await POST(request({ body: '{}' }), context())
+
+        expect(response.status).toBe(404)
+        expect(workspaceFeaturesOf).toHaveBeenCalledWith(1)
+        expect(fireTrigger).not.toHaveBeenCalled()
+        expect(emitCoworkerEvent).not.toHaveBeenCalled()
+    })
+
+    it('still fires when only routines are closed', async () => {
+        vi.mocked(workspaceFeaturesOf).mockResolvedValue({ ...FULL_ACCESS, routines: false })
+        expect((await POST(request({ body: '{}' }), context())).status).toBe(200)
+        expect(fireTrigger).toHaveBeenCalledOnce()
     })
 
     it('forwards the caller request to the engine and answers with the run id', async () => {

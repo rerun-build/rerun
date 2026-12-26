@@ -1012,7 +1012,11 @@
             },
             "routines": {
                 "label": "Рутини",
-                "description": "Планирани задачи и тригери"
+                "description": "Планирани задачи"
+            },
+            "triggers": {
+                "label": "Входящи webhooks",
+                "description": "Webhooks, които събуждат колегите"
             },
             "shareLinks": {
                 "label": "Връзки за споделяне",

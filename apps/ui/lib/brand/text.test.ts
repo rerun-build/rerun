@@ -1,4 +1,4 @@
-import { RERUN_BRAND, engineBrandOf, engineHasChiefOfStaff } from '@rerun/contracts'
+import { RERUN_BRAND, engineBrandOf, engineBrandSchema, engineHasChiefOfStaff, engineHasRoutines, engineHasTriggers } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 import { brandContact, brandDiscretion, brandStrings, brandText, brandTools } from './text'
 
@@ -24,6 +24,13 @@ describe('a text under a brand', () => {
         expect(engineHasChiefOfStaff(engineBrandOf(NORDLYS, { chiefOfStaff: true }))).toBe(true)
         // What an older hub answers names no Chief of Staff: an organization's machine has none.
         expect(engineHasChiefOfStaff({ whiteLabel: true })).toBe(false)
+    })
+
+    it('tells the machine whether its coworkers keep routines and incoming webhooks', () => {
+        const closed = engineBrandSchema.parse({ ...engineBrandOf(NORDLYS), routines: false, triggers: false })
+        expect([engineHasRoutines(closed), engineHasTriggers(closed)]).toEqual([false, false])
+        // What an older hub answers names neither: both stay on.
+        expect([engineHasRoutines(engineBrandSchema.parse({ name: 'Nordlys', whiteLabel: true })), engineHasTriggers({})]).toEqual([true, true])
     })
 
     it('names the organization in what a tool says, never in what it is', () => {

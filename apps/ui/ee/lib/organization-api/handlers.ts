@@ -1,5 +1,5 @@
 import 'server-only'
-import { COWORKER_IMAGE_LIMIT, EMPTY_THEME, ownAiData, rolePermissions, withChiefOfStaffOf, parseCoworkerImageLibrary, parseMachineSize, workspaceSetupSchema, type OrganizationApi, type OrganizationCoworkerImage, type OrganizationOperationName, type OrganizationView, type OrganizationWorkspace, type WorkspaceSetup } from '@rerun/contracts'
+import { COWORKER_IMAGE_LIMIT, EMPTY_THEME, ownAiData, rolePermissions, withUnsentFeaturesOf, parseCoworkerImageLibrary, parseMachineSize, workspaceSetupSchema, type OrganizationApi, type OrganizationCoworkerImage, type OrganizationOperationName, type OrganizationView, type OrganizationWorkspace, type WorkspaceSetup } from '@rerun/contracts'
 import { listWorkspaceRegions } from '@rerun/cloud/engines'
 import type { z } from 'zod'
 
@@ -454,13 +454,13 @@ export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<
     },
 
     getAccessDefaults: async ({ ctx }) => ({ settings: await loadOrganizationDefaults(ctx) }),
-    updateAccessDefaults: async ({ ctx }, { body }) => ({ settings: await saveOrganizationDefaults(ctx, withChiefOfStaffOf(body.settings, await loadOrganizationDefaults(ctx))) }),
+    updateAccessDefaults: async ({ ctx }, { body }) => ({ settings: await saveOrganizationDefaults(ctx, withUnsentFeaturesOf(body.settings, await loadOrganizationDefaults(ctx))) }),
     getWorkspaceAccess: async ({ ctx }, { params }) => loadWorkspaceAccess(ctx, params.workspaceId),
     getAiDataDefaults: async ({ ctx }) => ({ aiData: await loadOrganizationAiData(ctx) }),
     updateAiDataDefaults: async ({ ctx }, { body }) => ({ aiData: await saveOrganizationAiData(ctx, body.aiData) }),
     getWorkspaceAiData: async ({ ctx }, { params }) => loadWorkspaceAiDataFor(ctx, params.workspaceId),
     updateWorkspaceAiData: async ({ ctx }, { params, body }) => saveWorkspaceAiDataFor(ctx, params.workspaceId, body.settings),
-    updateWorkspaceAccess: async ({ ctx }, { params, body }) => saveWorkspaceAccess(ctx, params.workspaceId, body.settings && withChiefOfStaffOf(body.settings, (await loadWorkspaceAccess(ctx, params.workspaceId)).settings)),
+    updateWorkspaceAccess: async ({ ctx }, { params, body }) => saveWorkspaceAccess(ctx, params.workspaceId, body.settings && withUnsentFeaturesOf(body.settings, (await loadWorkspaceAccess(ctx, params.workspaceId)).settings)),
 
     getModels: async ({ ctx }) => loadOrganizationModels(ctx),
     updateModels: async ({ ctx }, { body }) => saveOrganizationModels(ctx, body),

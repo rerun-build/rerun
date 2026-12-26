@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_WORKSPACE_SETTINGS, FULL_ACCESS, RERUN_BRAND, WORKSPACE_ACCESS_PRESETS, WORKSPACE_FEATURE_GROUPS, WORKSPACE_FEATURES, effectiveWorkspaceFeatures, hasChiefOfStaff, ownWorkspaceSettings, readWorkspaceSettings, sessionReplaysOf, withChiefOfStaffOf, withOrganizationSetting, workspaceSettingsInputSchema, workspaceSettingsSchema } from '@rerun/contracts'
+import { DEFAULT_WORKSPACE_SETTINGS, FULL_ACCESS, RERUN_BRAND, WORKSPACE_ACCESS_PRESETS, WORKSPACE_FEATURE_GROUPS, WORKSPACE_FEATURES, effectiveWorkspaceFeatures, hasChiefOfStaff, ownWorkspaceSettings, readWorkspaceSettings, sessionReplaysOf, withOrganizationSetting, withUnsentFeaturesOf, workspaceSettingsInputSchema, workspaceSettingsSchema } from '@rerun/contracts'
 
 describe('workspace features', () => {
     it('puts every feature in exactly one group of the console', () => {
@@ -36,8 +36,21 @@ describe('workspace features', () => {
         expect(readWorkspaceSettings({ features: storedBefore }).features.chiefOfStaff).toBe(false)
         expect(readWorkspaceSettings({ features: { ...storedBefore, chiefOfStaff: true } }).features.chiefOfStaff).toBe(true)
         expect(workspaceSettingsSchema.safeParse({ features: storedBefore }).success).toBe(false)
-        expect(withChiefOfStaffOf(workspaceSettingsInputSchema.parse({ features: storedBefore }), { features: { ...FULL_ACCESS, chiefOfStaff: true } }).features.chiefOfStaff).toBe(true)
+        expect(withUnsentFeaturesOf(workspaceSettingsInputSchema.parse({ features: storedBefore }), { features: { ...FULL_ACCESS, chiefOfStaff: true } }).features.chiefOfStaff).toBe(true)
         expect(WORKSPACE_ACCESS_PRESETS.useOnly.chiefOfStaff).toBe(false)
+    })
+
+    it('keeps incoming webhooks as Routines left them in settings stored before they had a switch, and closes them in use only', () => {
+        const storedBefore = Object.fromEntries(Object.entries(FULL_ACCESS).filter(([feature]) => feature !== 'triggers'))
+        expect(readWorkspaceSettings({ features: { ...storedBefore, routines: false } }).features).toMatchObject({ routines: false, triggers: false })
+        expect(readWorkspaceSettings({ features: storedBefore }).features).toMatchObject({ routines: true, triggers: true })
+        expect(readWorkspaceSettings({ features: { ...storedBefore, routines: false, triggers: true } }).features).toMatchObject({ routines: false, triggers: true })
+        const useOnlyBefore = Object.fromEntries(Object.entries(WORKSPACE_ACCESS_PRESETS.useOnly).filter(([feature]) => feature !== 'triggers'))
+        expect(readWorkspaceSettings({ features: useOnlyBefore }).features.triggers).toBe(false)
+        expect(withUnsentFeaturesOf(workspaceSettingsInputSchema.parse({ features: storedBefore }), { features: { ...FULL_ACCESS, triggers: false } }).features.triggers).toBe(false)
+        expect(withUnsentFeaturesOf(workspaceSettingsInputSchema.parse({ features: { ...storedBefore, triggers: true } }), { features: { ...FULL_ACCESS, triggers: false } }).features.triggers).toBe(true)
+        expect(WORKSPACE_ACCESS_PRESETS.standard.triggers).toBe(true)
+        expect(WORKSPACE_ACCESS_PRESETS.useOnly.triggers).toBe(false)
     })
 
     it('gives every workspace of Rerun its Chief of Staff, and an organization\'s only once it is on', () => {

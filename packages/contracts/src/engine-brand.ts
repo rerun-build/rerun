@@ -25,6 +25,10 @@ export const engineBrandSchema = z.object({
     // not start (a routine, a webhook, a meeting): a chat carries the rule of its own sender. Absent from
     // an older hub, which left those runs without it.
     privateSetup: z.boolean().optional().catch(undefined),
+    // Whether the coworkers may keep routines and be woken by incoming webhooks: an organization may
+    // switch either off for a workspace. Absent from an older hub, which never did: both stay on.
+    routines: z.boolean().optional().catch(undefined),
+    triggers: z.boolean().optional().catch(undefined),
 })
 
 export type EngineBrand = z.infer<typeof engineBrandSchema>
@@ -38,6 +42,10 @@ export function engineBrandOf(brand: Brand, { chiefOfStaff = false }: { chiefOfS
 export function engineHasChiefOfStaff({ whiteLabel, chiefOfStaff }: Pick<EngineBrand, 'whiteLabel' | 'chiefOfStaff'>): boolean {
     return chiefOfStaff ?? !whiteLabel
 }
+
+export const engineHasRoutines = ({ routines }: Pick<EngineBrand, 'routines'>): boolean => routines ?? true
+
+export const engineHasTriggers = ({ triggers }: Pick<EngineBrand, 'triggers'>): boolean => triggers ?? true
 
 const DOCS_ADDRESS = / \((?:https:\/\/)?docs\.rerun\.build\)/g
 // The product as a word of its own. An identifier (`rerun_hub_search_docs`, `RERUN_API_KEY`, `.rerun/`)

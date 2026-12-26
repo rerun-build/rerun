@@ -32,10 +32,8 @@ const CALL_NEEDS: Partial<Record<MobileCall, FeatureNeed>> = {
     removeMcpServer: connectApps,
     connectMcpServer: connectApps,
     claimMcpSignIn: connectApps,
-    listAgentRoutines: { feature: 'routines' },
-    getAgentRoutine: { feature: 'routines' },
-    setAgentRoutineEnabled: { feature: 'routines' },
-    deleteAgentRoutine: { feature: 'routines' },
+    // The other calls on a coworker's routines hold scheduled tasks and triggers, each closed on its own
+    // (Routines, Incoming webhooks): their service decides by kind. Running one now runs a scheduled task.
     runAgentRoutine: { feature: 'routines' },
     listAgentSkills: { coworkerConfig: 'view' },
     getAgentKeys: { coworkerConfig: 'view' },

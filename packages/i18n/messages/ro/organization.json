@@ -1012,7 +1012,11 @@
             },
             "routines": {
                 "label": "Rutine",
-                "description": "Sarcini programate și declanșatoare"
+                "description": "Sarcini programate"
+            },
+            "triggers": {
+                "label": "Webhookuri primite",
+                "description": "Webhookuri care pornesc coworkerii"
             },
             "shareLinks": {
                 "label": "Linkuri de partajare",

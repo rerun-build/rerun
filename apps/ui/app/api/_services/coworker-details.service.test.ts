@@ -22,16 +22,24 @@ const mocks = vi.hoisted(() => ({
     supportsScheduleRename: vi.fn(async () => true),
     listFiles: vi.fn(),
     recipientLocale: vi.fn(),
+    assertContextFeature: vi.fn(),
 }))
 vi.mock('@/app/api/_auth/access', async importOriginal => ({ ...(await importOriginal<typeof import('@/app/api/_auth/access')>()), assertAgentAccess: mocks.assertAgentAccess }))
 vi.mock('@/app/api/_services/agent.service', () => ({ renameAgent: mocks.renameAgent, setAgentLook: mocks.setAgentLook, deleteAgent: mocks.deleteAgent }))
 vi.mock('@/app/api/_services/notification-prefs.service', () => ({ patchNotificationPrefs: mocks.patchNotificationPrefs, readNotificationPrefs: mocks.readNotificationPrefs }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: mocks.resolveAgentTarget }))
+// The setup's open guards, with the one these tests close: incoming webhooks.
+vi.mock('@/lib/workspace/features.server', async importOriginal => ({
+    ...(await importOriginal<typeof import('@/lib/workspace/features.server')>()),
+    featuresForActor: async () => (await import('@rerun/contracts')).DEFAULT_WORKSPACE_SETTINGS.features,
+    assertContextFeature: mocks.assertContextFeature,
+}))
 vi.mock('@/lib/i18n/recipient-locale', () => ({ recipientLocale: mocks.recipientLocale }))
 vi.mock('@/lib/engine/client', () => ({ listFiles: mocks.listFiles, listSchedules: mocks.listSchedules, listTriggers: mocks.listTriggers, updateSchedule: mocks.updateSchedule, updateTrigger: mocks.updateTrigger, getSchedule: mocks.getSchedule, getTrigger: mocks.getTrigger, deleteSchedule: mocks.deleteSchedule, deleteTrigger: mocks.deleteTrigger, supportsScheduleRename: mocks.supportsScheduleRename }))
 
 const { AccessDeniedError } = await import('@/app/api/_auth/access')
 const { AuthorizationError } = await import('@/app/api/_auth/ownership')
+const { FeatureUnavailableError } = await import('@/lib/workspace/features.server')
 const { deleteCoworker, deleteCoworkerRoutine, getCoworkerRoutine, listCoworkerFiles, listCoworkerRoutines, readCoworkerNotifications, setCoworkerNotifications, updateCoworker, updateCoworkerRoutine } = await import('./coworker-details.service')
 
 const ctx = { userId: 'u1', role: 'member', boxScope: 'all', workspace: { id: 7 }, supabase: {} } as unknown as WorkspaceContext
@@ -157,6 +165,47 @@ describe('coworker details', () => {
         expect(mocks.deleteSchedule).toHaveBeenCalledWith({ host: 'box' }, 'eng-1', 'digest')
         expect(mocks.deleteTrigger).toHaveBeenCalledWith({ host: 'box' }, 'eng-1', 'stripe')
         expect(mocks.resolveAgentTarget).toHaveBeenCalledWith('a1', 'coworkers.edit', actor)
+    })
+
+    // RER-1706: an organization closes Routines and Incoming webhooks each on its own, as on the web.
+    const closing = (closed: 'routines' | 'triggers' | 'both') => mocks.assertContextFeature.mockImplementation(async (_ctx: unknown, feature: string) => {
+        if (closed === 'both' || closed === feature) throw new FeatureUnavailableError()
+    })
+
+    it('leaves the triggers out, and refuses them, while the organization closed incoming webhooks', async () => {
+        closing('triggers')
+        mocks.listSchedules.mockResolvedValue([{ slug: 'digest', name: 'Daily digest', enabled: true, cron: null, runAt: null, timezone: null, body: '' }])
+        mocks.listTriggers.mockResolvedValue([{ slug: 'stripe', name: 'Stripe webhook', enabled: true, body: 'x' }])
+
+        expect((await listCoworkerRoutines(ctx, 'a1')).routines.map(routine => routine.kind)).toEqual(['schedule'])
+        expect(mocks.listTriggers).not.toHaveBeenCalled()
+        await expect(getCoworkerRoutine(ctx, 'a1', 'trigger', 'stripe')).rejects.toBeInstanceOf(FeatureUnavailableError)
+        await expect(updateCoworkerRoutine(ctx, 'a1', 'trigger', 'stripe', { enabled: true })).rejects.toBeInstanceOf(FeatureUnavailableError)
+        await expect(deleteCoworkerRoutine(ctx, 'a1', 'trigger', 'stripe')).rejects.toBeInstanceOf(FeatureUnavailableError)
+        expect([mocks.getTrigger, mocks.updateTrigger, mocks.deleteTrigger].map(mock => mock.mock.calls.length)).toEqual([0, 0, 0])
+        mocks.updateSchedule.mockResolvedValue({ name: 'Daily digest' })
+        await updateCoworkerRoutine(ctx, 'a1', 'schedule', 'digest', { enabled: false })
+        expect(mocks.updateSchedule).toHaveBeenCalledOnce()
+    })
+
+    it('keeps the triggers, and only them, while the organization closed the routines', async () => {
+        closing('routines')
+        mocks.listSchedules.mockResolvedValue([{ slug: 'digest', name: 'Daily digest', enabled: true, cron: null, runAt: null, timezone: null, body: '' }])
+        mocks.listTriggers.mockResolvedValue([{ slug: 'stripe', name: 'Stripe webhook', enabled: true, body: 'x' }])
+
+        expect((await listCoworkerRoutines(ctx, 'a1')).routines.map(routine => routine.kind)).toEqual(['trigger'])
+        expect(mocks.listSchedules).not.toHaveBeenCalled()
+        await expect(getCoworkerRoutine(ctx, 'a1', 'schedule', 'digest')).rejects.toBeInstanceOf(FeatureUnavailableError)
+        await expect(deleteCoworkerRoutine(ctx, 'a1', 'schedule', 'digest')).rejects.toBeInstanceOf(FeatureUnavailableError)
+        mocks.updateTrigger.mockResolvedValue({ name: 'Stripe webhook' })
+        await updateCoworkerRoutine(ctx, 'a1', 'trigger', 'stripe', { enabled: false })
+        expect(mocks.updateTrigger).toHaveBeenCalledOnce()
+    })
+
+    it('refuses the list once both are closed', async () => {
+        closing('both')
+        await expect(listCoworkerRoutines(ctx, 'a1')).rejects.toBeInstanceOf(FeatureUnavailableError)
+        expect(mocks.resolveAgentTarget).not.toHaveBeenCalled()
     })
 
     it('reads the routines, skills and files at the use level', async () => {

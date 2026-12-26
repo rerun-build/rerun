@@ -1012,7 +1012,11 @@
             },
             "routines": {
                 "label": "Routines",
-                "description": "Geplande taken en triggers"
+                "description": "Geplande taken"
+            },
+            "triggers": {
+                "label": "Inkomende webhooks",
+                "description": "Webhooks die coworkers wekken"
             },
             "shareLinks": {
                 "label": "Deellinks",

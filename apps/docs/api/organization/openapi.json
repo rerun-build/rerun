@@ -134,6 +134,9 @@
                                                         "shareLinks": {
                                                             "type": "boolean"
                                                         },
+                                                        "triggers": {
+                                                            "type": "boolean"
+                                                        },
                                                         "usage": {
                                                             "type": "boolean"
                                                         },
@@ -158,6 +161,7 @@
                                                         "computer",
                                                         "connectApps",
                                                         "routines",
+                                                        "triggers",
                                                         "chiefOfStaff",
                                                         "shareLinks",
                                                         "publish",
@@ -279,6 +283,9 @@
                                                     "shareLinks": {
                                                         "type": "boolean"
                                                     },
+                                                    "triggers": {
+                                                        "type": "boolean"
+                                                    },
                                                     "usage": {
                                                         "type": "boolean"
                                                     },
@@ -393,6 +400,9 @@
                                                         "shareLinks": {
                                                             "type": "boolean"
                                                         },
+                                                        "triggers": {
+                                                            "type": "boolean"
+                                                        },
                                                         "usage": {
                                                             "type": "boolean"
                                                         },
@@ -417,6 +427,7 @@
                                                         "computer",
                                                         "connectApps",
                                                         "routines",
+                                                        "triggers",
                                                         "chiefOfStaff",
                                                         "shareLinks",
                                                         "publish",
@@ -11354,6 +11365,9 @@
                                                         "shareLinks": {
                                                             "type": "boolean"
                                                         },
+                                                        "triggers": {
+                                                            "type": "boolean"
+                                                        },
                                                         "usage": {
                                                             "type": "boolean"
                                                         },
@@ -11378,6 +11392,7 @@
                                                         "computer",
                                                         "connectApps",
                                                         "routines",
+                                                        "triggers",
                                                         "chiefOfStaff",
                                                         "shareLinks",
                                                         "publish",
@@ -11513,6 +11528,9 @@
                                                             "shareLinks": {
                                                                 "type": "boolean"
                                                             },
+                                                            "triggers": {
+                                                                "type": "boolean"
+                                                            },
                                                             "usage": {
                                                                 "type": "boolean"
                                                             },
@@ -11635,6 +11653,9 @@
                                                         "shareLinks": {
                                                             "type": "boolean"
                                                         },
+                                                        "triggers": {
+                                                            "type": "boolean"
+                                                        },
                                                         "usage": {
                                                             "type": "boolean"
                                                         },
@@ -11659,6 +11680,7 @@
                                                         "computer",
                                                         "connectApps",
                                                         "routines",
+                                                        "triggers",
                                                         "chiefOfStaff",
                                                         "shareLinks",
                                                         "publish",

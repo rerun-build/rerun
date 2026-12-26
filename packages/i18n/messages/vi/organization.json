@@ -1012,7 +1012,11 @@
             },
             "routines": {
                 "label": "Tác vụ định kỳ",
-                "description": "Tác vụ theo lịch và trigger"
+                "description": "Tác vụ theo lịch"
+            },
+            "triggers": {
+                "label": "Webhook đến",
+                "description": "Webhook đánh thức coworker"
             },
             "shareLinks": {
                 "label": "Liên kết chia sẻ",

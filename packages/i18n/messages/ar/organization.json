@@ -1012,7 +1012,11 @@
             },
             "routines": {
                 "label": "المهام الدورية",
-                "description": "المهام المجدولة والمشغّلات"
+                "description": "المهام المجدولة"
+            },
+            "triggers": {
+                "label": "Webhooks الواردة",
+                "description": "Webhooks توقظ الزملاء"
             },
             "shareLinks": {
                 "label": "روابط المشاركة",

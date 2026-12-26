@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 
 import { TOOL_ACCESS } from '@/lib/mcp/key-access'
 
-import { TOOL_PERMISSION_ENTRIES, agentConfigNeeds, searchHitAllowed, toolAllowed, toolFeatureNeeds, toolPermission } from './feature-tools'
+import { TOOL_PERMISSION_ENTRIES, agentConfigNeeds, agentTabAllowed, searchHitAllowed, toolAllowed, toolFeatureNeeds, toolPermission } from './feature-tools'
 
 describe('toolFeatureNeeds', () => {
     it('asks the model choice of a call that picks a model', () => {
@@ -25,6 +25,13 @@ describe('toolFeatureNeeds', () => {
     it('leaves a use only workspace its conversations', () => {
         for (const tool of ['list_agents', 'send_message', 'list_conversations', 'read_conversation']) expect(toolAllowed(WORKSPACE_ACCESS_PRESETS.useOnly, tool)).toBe(true)
         expect(toolAllowed(WORKSPACE_ACCESS_PRESETS.useOnly, 'create_agent')).toBe(false)
+    })
+
+    it('closes routines and incoming webhooks apart', () => {
+        const noRoutines = { ...FULL_ACCESS, routines: false }
+        expect([toolAllowed(noRoutines, 'upsert_schedule'), toolAllowed(noRoutines, 'upsert_trigger'), agentTabAllowed(noRoutines, 'triggers')]).toEqual([false, true, true])
+        const noTriggers = { ...FULL_ACCESS, triggers: false }
+        expect([toolAllowed(noTriggers, 'upsert_schedule'), toolAllowed(noTriggers, 'upsert_trigger'), toolAllowed(noTriggers, 'trigger_url'), agentTabAllowed(noTriggers, 'triggers')]).toEqual([true, false, false, false])
     })
 
     it('knows every tool it gates', () => {

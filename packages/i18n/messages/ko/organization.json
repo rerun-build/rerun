@@ -1012,7 +1012,11 @@
             },
             "routines": {
                 "label": "루틴",
-                "description": "예약 작업과 트리거"
+                "description": "예약 작업"
+            },
+            "triggers": {
+                "label": "수신 웹훅",
+                "description": "동료를 깨우는 웹훅"
             },
             "shareLinks": {
                 "label": "공유 링크",

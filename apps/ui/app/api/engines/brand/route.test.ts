@@ -44,7 +44,7 @@ describe('GET /api/engines/brand', () => {
 
     it('says the organization hides the setup of its coworkers, with or without a brand of its own', async () => {
         vi.mocked(workspaceFeaturesOf).mockResolvedValue(WORKSPACE_ACCESS_PRESETS.useOnly)
-        expect(await (await ask('box-key')).json()).toEqual({ name: 'Rerun', whiteLabel: false, supportEmail: null, color: null, iconUrl: null, privateSetup: true })
+        expect(await (await ask('box-key')).json()).toEqual({ name: 'Rerun', whiteLabel: false, supportEmail: null, color: null, iconUrl: null, privateSetup: true, routines: false, triggers: false })
         vi.mocked(workspaceBrand).mockResolvedValue({ ...RERUN_BRAND, organizationId: 'org', name: 'Nordlys' })
         expect(await (await ask('box-key')).json()).toMatchObject({ whiteLabel: true, privateSetup: true })
     })
@@ -52,5 +52,19 @@ describe('GET /api/engines/brand', () => {
     it('leaves the rule out where the setup is only read or edited', async () => {
         vi.mocked(workspaceFeaturesOf).mockResolvedValue({ ...FULL_ACCESS, coworkerConfig: 'view' })
         expect(await (await ask('box-key')).json()).not.toHaveProperty('privateSetup')
+    })
+
+    it('says the client of the workspace has routines and incoming webhooks off, with or without a brand of its own', async () => {
+        vi.mocked(workspaceFeaturesOf).mockResolvedValue({ ...FULL_ACCESS, routines: false, triggers: false })
+        expect(await (await ask('box-key')).json()).toMatchObject({ whiteLabel: false, routines: false, triggers: false })
+        vi.mocked(workspaceBrand).mockResolvedValue({ ...RERUN_BRAND, organizationId: 'org', name: 'Nordlys' })
+        expect(await (await ask('box-key')).json()).toMatchObject({ whiteLabel: true, routines: false, triggers: false })
+    })
+
+    it('leaves both out while they are open', async () => {
+        vi.mocked(workspaceFeaturesOf).mockResolvedValue({ ...FULL_ACCESS, routines: true, triggers: true })
+        const answer = await (await ask('box-key')).json()
+        expect(answer).not.toHaveProperty('routines')
+        expect(answer).not.toHaveProperty('triggers')
     })
 })

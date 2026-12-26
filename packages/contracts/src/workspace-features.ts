@@ -23,6 +23,7 @@ export const WORKSPACE_FEATURES = [
     'computer',
     'connectApps',
     'routines',
+    'triggers',
     'chiefOfStaff',
     'shareLinks',
     'publish',
@@ -38,7 +39,7 @@ export type CoworkerConfigAccess = (typeof COWORKER_CONFIG_ACCESS)[number]
 
 export const WORKSPACE_FEATURE_GROUPS = {
     workspace: ['billing', 'aiProviders', 'modelPicker', 'inviteMembers', 'brain', 'vault', 'usage', 'auditLog'],
-    coworkers: ['chiefOfStaff', 'createCoworkers', 'rerunTemplates', 'computer', 'connectApps', 'routines'],
+    coworkers: ['chiefOfStaff', 'createCoworkers', 'rerunTemplates', 'computer', 'connectApps', 'routines', 'triggers'],
     sharing: ['shareLinks', 'publish', 'apiKeys', 'webhooks'],
 } as const satisfies Record<string, readonly WorkspaceFeature[]>
 
@@ -53,13 +54,14 @@ export type WorkspaceFeatures = z.infer<typeof workspaceFeaturesSchema>
 export const workspaceSettingsSchema = z.object({ features: workspaceFeaturesSchema })
 export type WorkspaceSettings = z.infer<typeof workspaceSettingsSchema>
 
-// What a client of the organization API sends. One written before `chiefOfStaff` leaves it out, and the
-// Chief of Staff keeps what it has rather than being turned off by a call that never named it.
-export const workspaceSettingsInputSchema = z.object({ features: workspaceFeaturesSchema.extend({ chiefOfStaff: z.boolean().optional() }) })
+// What a client of the organization API sends. One written before `chiefOfStaff` or `triggers` leaves
+// them out, and each keeps what it has rather than being turned off by a call that never named it.
+export const workspaceSettingsInputSchema = z.object({ features: workspaceFeaturesSchema.extend({ chiefOfStaff: z.boolean().optional(), triggers: z.boolean().optional() }) })
 export type WorkspaceSettingsInput = z.infer<typeof workspaceSettingsInputSchema>
 
-export function withChiefOfStaffOf(input: WorkspaceSettingsInput, current: WorkspaceSettings): WorkspaceSettings {
-    return { features: { ...input.features, chiefOfStaff: input.features.chiefOfStaff ?? current.features.chiefOfStaff } }
+export function withUnsentFeaturesOf(input: WorkspaceSettingsInput, current: WorkspaceSettings): WorkspaceSettings {
+    const { chiefOfStaff = current.features.chiefOfStaff, triggers = current.features.triggers } = input.features
+    return { features: { ...input.features, chiefOfStaff, triggers } }
 }
 
 export const FULL_ACCESS: WorkspaceFeatures = {
@@ -99,6 +101,8 @@ export function readWorkspaceSettings(stored: unknown, fallback: WorkspaceSettin
     if (!isRecord(features)) return fallback
     const merged = { ...fallback.features }
     for (const feature of WORKSPACE_FEATURES) if (typeof features[feature] === 'boolean') merged[feature] = features[feature]
+    // Incoming webhooks were part of Routines until they had a switch of their own: what was closed then stays closed.
+    if (typeof features.triggers !== 'boolean' && typeof features.routines === 'boolean') merged.triggers = features.routines
     const coworkerConfig = COWORKER_CONFIG_ACCESS.find(access => access === features.coworkerConfig)
     if (coworkerConfig) merged.coworkerConfig = coworkerConfig
     return { features: merged }

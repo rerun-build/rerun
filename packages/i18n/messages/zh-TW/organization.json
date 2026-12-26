@@ -1012,7 +1012,11 @@
             },
             "routines": {
                 "label": "例行工作",
-                "description": "排程任務和觸發條件"
+                "description": "排程任務"
+            },
+            "triggers": {
+                "label": "傳入 Webhooks",
+                "description": "喚醒同事的 Webhooks"
             },
             "shareLinks": {
                 "label": "分享連結",

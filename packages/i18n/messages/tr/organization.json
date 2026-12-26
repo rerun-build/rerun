@@ -1012,7 +1012,11 @@
             },
             "routines": {
                 "label": "Rutinler",
-                "description": "Zamanlanmış görevler ve tetikleyiciler"
+                "description": "Zamanlanmış görevler"
+            },
+            "triggers": {
+                "label": "Gelen webhook'lar",
+                "description": "Coworker'ları uyandıran webhook'lar"
             },
             "shareLinks": {
                 "label": "Paylaşım bağlantıları",

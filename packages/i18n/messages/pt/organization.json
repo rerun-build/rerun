@@ -1012,7 +1012,11 @@
             },
             "routines": {
                 "label": "Rotinas",
-                "description": "Tarefas agendadas e gatilhos"
+                "description": "Tarefas agendadas"
+            },
+            "triggers": {
+                "label": "Webhooks de entrada",
+                "description": "Webhooks que acordam os coworkers"
             },
             "shareLinks": {
                 "label": "Links de compartilhamento",

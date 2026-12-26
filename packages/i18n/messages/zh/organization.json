@@ -1012,7 +1012,11 @@
             },
             "routines": {
                 "label": "例行任务",
-                "description": "定时任务和触发器"
+                "description": "定时任务"
+            },
+            "triggers": {
+                "label": "传入 Webhook",
+                "description": "唤醒同事的 Webhook"
             },
             "shareLinks": {
                 "label": "分享链接",

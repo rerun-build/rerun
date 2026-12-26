@@ -1012,7 +1012,11 @@
             },
             "routines": {
                 "label": "Routine",
-                "description": "Attività pianificate e trigger"
+                "description": "Attività pianificate"
+            },
+            "triggers": {
+                "label": "Webhook in entrata",
+                "description": "Webhook che attivano i coworker"
             },
             "shareLinks": {
                 "label": "Link di condivisione",

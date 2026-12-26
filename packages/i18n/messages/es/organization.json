@@ -1012,7 +1012,11 @@
             },
             "routines": {
                 "label": "Rutinas",
-                "description": "Tareas programadas y disparadores"
+                "description": "Tareas programadas"
+            },
+            "triggers": {
+                "label": "Webhooks entrantes",
+                "description": "Webhooks que despiertan a los coworkers"
             },
             "shareLinks": {
                 "label": "Enlaces para compartir",

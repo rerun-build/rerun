@@ -83,12 +83,12 @@ const TOOL_NEEDS: Readonly<Record<string, FeatureNeed>> = {
     upsert_schedule: feature('routines'),
     run_schedule_now: feature('routines'),
     delete_schedule: feature('routines'),
-    list_triggers: feature('routines'),
-    upsert_trigger: feature('routines'),
-    test_trigger: feature('routines'),
-    rotate_trigger_token: feature('routines'),
-    delete_trigger: feature('routines'),
-    trigger_url: feature('routines'),
+    list_triggers: feature('triggers'),
+    upsert_trigger: feature('triggers'),
+    test_trigger: feature('triggers'),
+    rotate_trigger_token: feature('triggers'),
+    delete_trigger: feature('triggers'),
+    trigger_url: feature('triggers'),
 
     plan_agent_share: feature('shareLinks'),
     create_agent_share: feature('shareLinks'),
@@ -223,7 +223,7 @@ const TAB_NEEDS: Partial<Record<AgentFocusTab, FeatureNeed>> = {
     files: feature('computer'),
     published: feature('publish'),
     scheduled: feature('routines'),
-    triggers: feature('routines'),
+    triggers: feature('triggers'),
     monitoring: feature('usage'),
 }
 

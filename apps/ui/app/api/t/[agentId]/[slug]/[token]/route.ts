@@ -4,6 +4,7 @@ import { resolveAgentTargetForTrigger } from '@/app/api/_services/chat.service'
 import { fireTrigger } from '@/lib/engine/client'
 import type { EngineTriggerMethod } from '@/lib/engine/types'
 import { isPassiveVisit } from '@/lib/triggers/passive-visit'
+import { workspaceFeaturesOf } from '@/lib/workspace/features.server'
 import { forwardedHeaders, MAX_TRIGGER_BODY_BYTES, readBodyCapped } from '@/lib/triggers/webhook'
 import { emitCoworkerEvent } from '@/lib/webhooks/hub-events'
 import { conversationUrl } from '@/lib/webhooks/payload'
@@ -40,6 +41,11 @@ async function handle(req: Request, ctx: Params): Promise<Response> {
 
     const target = await resolveAgentTargetForTrigger(agentId)
     if (!target) return notFound()
+    // The organization closed incoming webhooks for its client: the address is gone, as if it never was.
+    if (target.conn.workspaceId && !(await workspaceFeaturesOf(target.conn.workspaceId)).triggers) {
+        console.info(`[trigger] ${agentId}/${slug} not fired: incoming webhooks are off for workspace ${target.conn.workspaceId}`)
+        return notFound()
+    }
 
     const url = new URL(req.url)
     try {

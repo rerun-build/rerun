@@ -92,7 +92,8 @@ export function AgentCard({ agent, onOpen, onClose, onShare, onDelete, onOpenCom
     const deleteDisabledReason = needsMachineReason ?? (canDelete ? null : deleteReason)
     const allowed = useAgentTabAllowed()
     const features = useWorkspaceFeatures()
-    const shown = (tab: CardDestination) => !withoutDestinations?.includes(tab) && allowed(tab)
+    // The Routines tile also leads to the triggers, which an organization may leave open on their own.
+    const shown = (tab: CardDestination) => !withoutDestinations?.includes(tab) && (allowed(tab) || (tab === 'scheduled' && allowed('triggers')))
     const footer = FOOTER.filter(shown)
     const deletable = policy.deletable && features.createCoworkers && onDelete
     const actions = <CardActions agent={agent} onShare={policy.shareable && features.shareLinks ? onShare : undefined} shareDisabledReason={shareDisabledReason} />

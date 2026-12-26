@@ -236,7 +236,7 @@ export async function deleteScheduleAction(agentId: string, slug: string): Promi
 
 export async function listTriggersAction(agentId: string): Promise<EngineTrigger[]> {
     try {
-        await requireFeatureContext('routines')
+        await requireFeatureContext('triggers')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId)
         return await engineListTriggers(conn, engineAgentId)
     } catch {
@@ -258,7 +258,7 @@ export async function listTaskOutcomesAction(agentId: string): Promise<Record<st
 
 export async function getTriggerAction(agentId: string, slug: string): Promise<EngineTrigger | null> {
     try {
-        await requireFeatureContext('routines')
+        await requireFeatureContext('triggers')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId)
         return await engineGetTrigger(conn, engineAgentId, slug)
     } catch {
@@ -268,7 +268,7 @@ export async function getTriggerAction(agentId: string, slug: string): Promise<E
 
 export async function createTriggerAction(agentId: string, input: TriggerCreateParams & SmartRoutingAsk): Promise<SuccessResult & { trigger?: EngineTrigger }> {
     try {
-        await requireFeatureContext('routines')
+        await requireFeatureContext('triggers')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
         const trigger = await engineCreateTrigger(conn, engineAgentId, await withAutomationRoute(conn, engineAgentId, input))
         await followAsCaller(agentId)
@@ -280,7 +280,7 @@ export async function createTriggerAction(agentId: string, input: TriggerCreateP
 
 export async function updateTriggerAction(agentId: string, slug: string, input: TriggerUpdateParams & SmartRoutingAsk): Promise<SuccessResult & { trigger?: EngineTrigger }> {
     try {
-        await requireFeatureContext('routines')
+        await requireFeatureContext('triggers')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
         const trigger = await engineUpdateTrigger(conn, engineAgentId, slug, await withAutomationRoute(conn, engineAgentId, input))
         return { success: true, trigger }
@@ -291,7 +291,7 @@ export async function updateTriggerAction(agentId: string, slug: string, input: 
 
 export async function rotateTriggerTokenAction(agentId: string, slug: string): Promise<SuccessResult & { trigger?: EngineTrigger }> {
     try {
-        await requireFeatureContext('routines')
+        await requireFeatureContext('triggers')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
         const trigger = await engineRotateTriggerToken(conn, engineAgentId, slug)
         return { success: true, trigger }
@@ -302,7 +302,7 @@ export async function rotateTriggerTokenAction(agentId: string, slug: string): P
 
 export async function deleteTriggerAction(agentId: string, slug: string): Promise<SuccessResult> {
     try {
-        await requireFeatureContext('routines')
+        await requireFeatureContext('triggers')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
         await engineDeleteTrigger(conn, engineAgentId, slug)
         return { success: true }

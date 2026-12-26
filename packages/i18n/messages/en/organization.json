@@ -1093,7 +1093,11 @@
             },
             "routines": {
                 "label": "Routines",
-                "description": "Scheduled tasks and triggers"
+                "description": "Scheduled tasks"
+            },
+            "triggers": {
+                "label": "Incoming webhooks",
+                "description": "Webhooks that wake coworkers"
             },
             "shareLinks": {
                 "label": "Share links",
