@@ -65,6 +65,13 @@ describe('company brain section', () => {
         const prompt = await buildSystemPrompt(agentWith({ brain: false }), { source: 'chat' })
         expect(prompt).not.toContain('<company_brain>')
     })
+
+    it('leaves the section out for a person whose role or organization keeps the Brain from them', async () => {
+        const closed = await buildSystemPrompt(agentWith({ brain: true }), { source: 'chat', permissions: ['coworkers.use'] })
+        expect(closed).not.toContain('<company_brain>')
+        const open = await buildSystemPrompt(agentWith({ brain: true }), { source: 'chat', permissions: ['coworkers.use', 'brain.read'] })
+        expect(open).toContain('<company_brain>')
+    })
 })
 
 describe('read-only section', () => {

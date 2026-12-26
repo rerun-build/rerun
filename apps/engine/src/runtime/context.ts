@@ -38,6 +38,9 @@ export type RunTrigger =
     // A video call the coworker sits in: someone spoke to it there, or the call is over (`meetings/wake.ts`).
     | { source: 'meeting'; meetingId: string; reason: MeetingWakeReason }
 
+// The person a run works for, when there is one: who wrote in the chat, or whose call to another coworker ended.
+export const personOf = (trigger: RunTrigger): Extract<RunTrigger, { source: 'chat' | 'call_end' }> | undefined => (trigger.source === 'chat' || trigger.source === 'call_end' ? trigger : undefined)
+
 // No one is in the chat: a schedule, a trigger, a check-in, the end of a job on a linked computer or of
 // a call to another coworker, or another coworker started the run.
 // A run whose next step follows within minutes and that no one answers afterwards writes a cache that

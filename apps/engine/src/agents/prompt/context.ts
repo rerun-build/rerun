@@ -5,7 +5,7 @@ import { listMembers, type Member } from '../../db/repos/members.js'
 import { readSharedDbSchema } from '../../db/sharedDb.js'
 import { buildMemoryIndex } from '../../memory/index.js'
 import { paidDataOffered } from '../../paid-data/price.js'
-import { offersTeamRequests, runsUnattended, type RunTrigger } from '../../runtime/context.js'
+import { offersTeamRequests, personOf, runsUnattended, type RunTrigger } from '../../runtime/context.js'
 import { buildScheduleIndex } from '../../schedules/index.js'
 import { buildSkillIndex } from '../../skills/index.js'
 import { runOffersComputer } from '../../tools/builtin/computer.js'
@@ -73,6 +73,8 @@ export async function readPromptContext(kind: PromptKind, { agent, trigger, prov
     const checkin = kind === 'checkin'
     const calledByCoworker = trigger.source === 'chat' && trigger.calledBy !== undefined
     const conversational = kind !== 'coworker' || !agent.config.ephemeral
+    // A person whose role, or whose organization, keeps the Brain from them gets nothing of it, not even its index.
+    const brainRead = tools.brain && (personOf(trigger)?.permissions?.includes('brain.read') ?? true)
     const read = <T>(sectionName: string, wanted: boolean, work: () => Promise<T>, fallback: T): Promise<T> => (wanted ? readOrLeaveOut(sectionName, agent.id, work(), fallback) : Promise.resolve(fallback))
 
     const [skillIndex, scheduleIndex, triggerIndex, memoryIndex, mcpIndex, dbSchema, sharedDbSchema, brain, held, paidDataShown, computers, computerLink, members] = await Promise.all([
@@ -83,7 +85,7 @@ export async function readPromptContext(kind: PromptKind, { agent, trigger, prov
         read('connected_services', !checkin, () => heldBack.then(held => buildMcpIndex(agent, provider, held.mcp)), ''),
         read('database', !checkin && tools.db, () => readAgentDbSchema(agent.id), ''),
         read('shared_database', tools.sharedDb, () => readSharedDbSchema(SHARED_SCHEMA_BUDGET), ''),
-        read('company_brain', tools.brain, () => readBrain(kind, agent.id, calledByCoworker), ''),
+        read('company_brain', brainRead, () => readBrain(kind, agent.id, calledByCoworker), ''),
         read<HeldBack>('tools_on_demand', !checkin, () => heldBack, {}),
         read('paid_data', !checkin && tools.paidData, paidDataOffered, false),
         checkin ? null : remoteComputersNote(tools.remoteComputers),

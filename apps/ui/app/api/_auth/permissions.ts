@@ -85,14 +85,17 @@ export function appConnectNeed(actor: Actor | undefined): 'manage' | 'apps.conne
 export type PersonRun = { callableAgentIds?: string[]; permissions?: string[]; hubToken?: string }
 
 // What a run started in someone's name is handed with its message: the coworkers they reach, what their
-// role holds, and a token the engine hands back on the hub calls of the run and of every coworker it
-// calls, so the hub acts as them. The organization's switches stay with the hub: the engine never read
-// them. The workspace (an API key) is nobody: the run keeps the rights of the coworker's Box.
+// role holds once the organization's switches cap it (the engine's own tools, the Brain first, never ask
+// the hub), and a token the engine hands back on the hub calls of the run and of every coworker it calls,
+// so the hub acts as them. The workspace (an API key) is nobody: the run keeps the rights of the
+// coworker's Box.
 export async function personRunParams(actor: Actor): Promise<PersonRun> {
     const callableAgentIds = await callableEngineAgentIds(actor)
     if (actor.kind !== 'user') return { callableAgentIds }
+    const features = await featuresForActor(actor)
+    const permissions = [...actorPermissions(actor)].filter(key => permissionOpen(features, key))
     const hubToken = mintForemanHubToken(actor.workspaceId, actor.userId) ?? undefined
-    return { callableAgentIds, permissions: [...actorPermissions(actor)], ...(hubToken ? { hubToken } : {}) }
+    return { callableAgentIds, permissions, ...(hubToken ? { hubToken } : {}) }
 }
 
 // The same run, in the Box of the coworker it runs: a permission of a Box the person does not reach at
