@@ -693,5 +693,47 @@
         },
         "workspaceName": "Dental clinic",
         "pageTitle": "Opening hours"
+    },
+    "console": {
+        "title": "<lead>Run every client from here,</lead> <keep>or from <agent>any agent</agent></keep>.",
+        "points": {
+            "needsYou": {
+                "title": "See who needs you first.",
+                "line": "Out of credit, invite not accepted, disk almost full: those clients come first, with a fix button."
+            },
+            "stepIn": {
+                "title": "Jump into any client's workspace.",
+                "line": "Open it to help them. You're not on their team list, and your messages carry your brand."
+            },
+            "api": {
+                "title": "Let your agent run it.",
+                "line": "Claude, Codex, Cursor or your own agent can create a client's workspace, give it credit and install your agents."
+            }
+        },
+        "frameTitle": "Your brand console, with {count, plural, one {# client workspace} other {# client workspaces}}",
+        "hint": "Click around, this is the real console",
+        "alt": "Rerun white label console: {clients, plural, one {# client workspace} other {# client workspaces}}, {urgent, plural, one {the one that needs} other {the # that need}} you on top, with Add credit, See machine and Resend invite."
+    },
+    "firstClient": {
+        "title": "Your first client live in three steps.",
+        "frameTitle": "The white label console",
+        "step": "Step {number}",
+        "steps": {
+            "brand": {
+                "first": "<b>Start your trial</b> and set it up <b>under your brand.</b>",
+                "second": "Or let <b>Claude</b> or <b>ChatGPT</b> do the setup for you.",
+                "alt": "Rerun console on first visit: a checklist to set your brand, connect your domain and create your first workspace, with a card to let your agent set it up"
+            },
+            "client": {
+                "first": "<b>Welcome your first client.</b>",
+                "second": "Create their workspace and <b>invite them</b> in one click.",
+                "alt": "New client workspace for a dental clinic in the Rerun console, with the admin's email, then the invitation email Join Dental clinic"
+            },
+            "agents": {
+                "first": "<b>Build their agents,</b> or install <b>your templates.</b>",
+                "second": "They land in <b>your client's workspace,</b> ready to use.",
+                "alt": "{templates, plural, one {# template} other {# templates}} installed in a client's workspace from the Rerun console, with the confirmation {coworkers, plural, one {# coworker} other {# coworkers}} installed in Dental clinic"
+            }
+        }
     }
 }

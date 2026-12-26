@@ -237,6 +237,10 @@ export interface AnalyticsEventMap {
     // A Checkout of the white label that expired unpaid. `organization_id` is an ended organization
     // renewing; without it, an agency that never opened one.
     white_label_checkout_abandoned: { checkout_session_id: string; workspaces: number; organization_id?: string }
+    // The live console of rerun.build/white-label (RER-1733): a point picked beside it, and a page the
+    // visitor opens inside it on their own (the first page and the ones a point asked for are left out).
+    white_label_console_point_picked: { point: 'needsYou' | 'stepIn' | 'api' }
+    white_label_console_page_opened: { page: string }
     // The earnings simulator of rerun.build/affiliates (RER-1729), sent when a slider is let go or a tab
     // or period changes, not at every step: what a would-be affiliate pictures bringing. `earned_cents`
     // is the commission shown, per month or per year as `interval` says.
