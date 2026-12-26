@@ -1,6 +1,8 @@
 import { FOREMAN_AGENT_ID, type InboxItem } from '@rerun/contracts'
-import { fireEvent, render, screen } from '@testing-library/react-native'
+import { act, fireEvent, render, screen } from '@testing-library/react-native'
 import { router } from 'expo-router'
+import type { ReactNode } from 'react'
+import { Alert } from 'react-native'
 
 import { mentionRowOf, type InboxRowItem } from './inbox'
 import { InboxSheet } from './InboxSheet'
@@ -14,7 +16,17 @@ jest.mock('@/components/home/HomeSkeleton', () => ({ HomeSkeleton: () => null })
 jest.mock('@/components/ui/GlassStatus', () => ({ GlassStatus: () => null }))
 jest.mock('@/components/ui/GlassButton', () => {
     const { Text } = jest.requireActual('react-native')
-    return { GlassButton: ({ label }: { label: string }) => <Text>{label}</Text> }
+    return { GlassButton: ({ label, disabled }: { label: string; disabled?: boolean }) => <Text>{`${label}${disabled ? ' (disabled)' : ''}`}</Text>, GLASS_BUTTON_SIZE: 44 }
+})
+jest.mock('@/components/ui/NativeMenu', () => {
+    const { Text } = jest.requireActual('react-native')
+    const Pass = ({ children }: { children?: ReactNode }) => children ?? null
+    return {
+        NativeMenu: Pass,
+        MenuSection: Pass,
+        CircleTrigger: () => null,
+        MenuItem: ({ label, disabled, onPress }: { label: string; disabled?: boolean; onPress: () => void }) => <Text onPress={onPress}>{`${label}${disabled ? ' (disabled)' : ''}`}</Text>,
+    }
 })
 jest.mock('@/components/inbox/ChiefOfStaffCard', () => {
     const { Text } = jest.requireActual('react-native')
@@ -23,8 +35,9 @@ jest.mock('@/components/inbox/ChiefOfStaffCard', () => {
 jest.mock('@/components/inbox/InboxRow', () => {
     const { Text } = jest.requireActual('react-native')
     return {
-        InboxRow: ({ item, onOpen, onHold, onSettled }: { item: InboxRowItem; onOpen: (item: InboxRowItem) => void; onHold: (item: InboxRowItem, held: boolean) => void; onSettled: (item: InboxRowItem) => void }) => (
+        InboxRow: ({ item, onOpen, onHold, onSettled, onMarkRead }: { item: InboxRowItem; onOpen: (item: InboxRowItem) => void; onHold: (item: InboxRowItem, held: boolean) => void; onSettled: (item: InboxRowItem) => void; onMarkRead: (item: InboxRowItem) => void }) => (
             <>
+                <Text onPress={() => onMarkRead(item)}>{`swipe ${item.id}`}</Text>
                 <Text onPress={() => onOpen(item)}>{`row ${item.id}`}</Text>
                 <Text onPress={() => onHold(item, true)}>{`send ${item.id}`}</Text>
                 <Text onPress={() => onHold(item, false)}>{`fail ${item.id}`}</Text>
@@ -129,5 +142,100 @@ describe('Needs you on the phone', () => {
         expect(mockInbox.markRead).toHaveBeenCalledWith([recap])
         expect(router.push).toHaveBeenCalledWith({ pathname: '/chat/[id]', params: { id: 'cos-1' } })
         expect(screen.queryByText('card Your morning')).toBeNull()
+    })
+})
+
+// RER-1773: a row and the whole list can be put aside without an answer, the requests only after a confirmation.
+describe('Mark as read and Clear all on the phone', () => {
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {})
+
+    // As the inbox does: the rows it is told to mark leave its list at once.
+    const hidesOnRead = (items: InboxRowItem[]) => {
+        mockInbox.items = mockInbox.items.filter(item => !items.includes(item))
+    }
+
+    beforeEach(() => {
+        jest.clearAllMocks()
+        mockInbox.fresh = true
+        mockInbox.markRead.mockImplementation(hidesOnRead)
+    })
+
+    afterAll(() => mockInbox.markRead.mockReset())
+
+    it('puts a row aside from its swipe, and folds it away at once', async () => {
+        mockInbox.items = [approval, error]
+        await render(<InboxSheet />)
+        await fireEvent.press(screen.getByText('swipe approval'))
+        expect(mockInbox.markRead).toHaveBeenCalledWith([approval])
+        await screen.rerender(<InboxSheet />)
+        expect(screen.queryByText('row approval')).toBeNull()
+        expect(screen.getByText('row error')).toBeTruthy()
+    })
+
+    it('keeps the row when the inbox does not take it away, as after a write the hub refused', async () => {
+        mockInbox.markRead.mockImplementation(() => {})
+        mockInbox.items = [approval, error]
+        await render(<InboxSheet />)
+        await fireEvent.press(screen.getByText('swipe approval'))
+        await screen.rerender(<InboxSheet />)
+        expect(screen.getByText('row approval')).toBeTruthy()
+    })
+
+    it('lets go of a row being answered once it is put aside', async () => {
+        mockInbox.items = [approval, error]
+        await render(<InboxSheet />)
+        await fireEvent.press(screen.getByText('send approval'))
+        await fireEvent.press(screen.getByText('swipe approval'))
+        await screen.rerender(<InboxSheet />)
+        expect(screen.queryByText('row approval')).toBeNull()
+    })
+
+    it('marks what only informs, the request stays', async () => {
+        mockInbox.items = [approval, error, mention, done]
+        await render(<InboxSheet />)
+        await fireEvent.press(screen.getByText('Mark 2 notifications as read'))
+        expect(mockInbox.markRead).toHaveBeenCalledWith([error, mention])
+        await screen.rerender(<InboxSheet />)
+        expect(screen.getByText('row approval')).toBeTruthy()
+        expect(screen.queryByText('row error')).toBeNull()
+    })
+
+    it('clears every row only once confirmed', async () => {
+        mockInbox.items = [approval, error]
+        await render(<InboxSheet />)
+        await fireEvent.press(screen.getByText('Clear all, including 1 request'))
+        expect(mockInbox.markRead).not.toHaveBeenCalled()
+        const [title, message, buttons] = alert.mock.calls[0]
+        expect(title).toBe('Clear all notifications?')
+        expect(message).toContain('1 waiting request leaves the inbox without an answer')
+        await act(async () => buttons?.find(button => button.style === 'destructive')?.onPress?.())
+        expect(mockInbox.markRead).toHaveBeenCalledWith([approval, error])
+        await screen.rerender(<InboxSheet />)
+        expect(screen.getByText('All settled')).toBeTruthy()
+    })
+
+    it('has nothing to mark when only requests are left', async () => {
+        mockInbox.items = [approval]
+        await render(<InboxSheet />)
+        expect(screen.getByText('No notification to mark (disabled)')).toBeTruthy()
+        expect(screen.getByText('Clear all, including 1 request')).toBeTruthy()
+    })
+
+    it('offers no clear all without a request', async () => {
+        mockInbox.items = [error]
+        await render(<InboxSheet />)
+        expect(screen.getByText('Mark 1 notification as read')).toBeTruthy()
+        expect(screen.queryByText(/Clear all/)).toBeNull()
+    })
+
+    it('is off on an empty list and on the copy kept from the last visit', async () => {
+        mockInbox.items = [done]
+        await render(<InboxSheet />)
+        expect(screen.getByText('Mark notifications as read (disabled)')).toBeTruthy()
+
+        mockInbox.items = [error]
+        mockInbox.fresh = false
+        await screen.rerender(<InboxSheet />)
+        expect(screen.getByText('Mark notifications as read (disabled)')).toBeTruthy()
     })
 })

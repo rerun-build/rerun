@@ -92,6 +92,14 @@
         "title": "Cần bạn",
         "close": "Đóng",
         "settings": "Cài đặt thông báo",
+        "markLabel": "Đánh dấu thông báo là đã đọc",
+        "markRead": "{count, plural, other {Đánh dấu # thông báo là đã đọc}}",
+        "nothingToMark": "Không có thông báo nào để đánh dấu",
+        "clearAll": "{count, plural, other {Xóa tất cả, gồm # yêu cầu}}",
+        "clearAllTitle": "Xóa tất cả thông báo?",
+        "clearAllMessage": "{count, plural, other {# yêu cầu đang chờ sẽ rời khỏi hộp thư mà chưa được trả lời, và các coworker của bạn vẫn tiếp tục chờ chúng.}}",
+        "clearAllConfirm": "Xóa tất cả",
+        "cancel": "Hủy",
         "loadFailed": "Chúng tôi không tải được thông báo của bạn.",
         "retry": "Thử lại",
         "settled": "Đã xử lý xong",
@@ -107,6 +115,8 @@
         "row": {
             "detail": "{agent} · {title}",
             "label": "{headline}, {detail}",
+            "read": "Đã đọc",
+            "markRead": "Đánh dấu đã đọc",
             "opensConversation": "Mở cuộc trò chuyện"
         },
         "mention": {

@@ -92,6 +92,14 @@
         "title": "待您處理",
         "close": "關閉",
         "settings": "通知設定",
+        "markLabel": "將通知標示為已讀",
+        "markRead": "{count, plural, other {將 # 則通知標示為已讀}}",
+        "nothingToMark": "沒有可標示的通知",
+        "clearAll": "{count, plural, other {全部清除，包含 # 個請求}}",
+        "clearAllTitle": "要清除所有通知嗎？",
+        "clearAllMessage": "{count, plural, other {# 個等待中的請求會在未回覆的情況下離開收件匣，您的同事會繼續等待。}}",
+        "clearAllConfirm": "全部清除",
+        "cancel": "取消",
         "loadFailed": "無法載入您的通知。",
         "retry": "重試",
         "settled": "全部處理完畢",
@@ -107,6 +115,8 @@
         "row": {
             "detail": "{agent} · {title}",
             "label": "{headline}，{detail}",
+            "read": "已讀",
+            "markRead": "標示為已讀",
             "opensConversation": "開啟對話"
         },
         "mention": {

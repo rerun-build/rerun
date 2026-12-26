@@ -1,17 +1,19 @@
+import { needsYou } from '@rerun/contracts'
 import { router } from 'expo-router'
 import { useState } from 'react'
-import { ScrollView, View } from 'react-native'
+import { Alert, ScrollView, View } from 'react-native'
 import Animated from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
 import { HomeSkeleton } from '@/components/home/HomeSkeleton'
 import { ChiefOfStaffCard } from '@/components/inbox/ChiefOfStaffCard'
-import { recapRowOf, settledKeyOf, waitingRows, type InboxRowItem } from '@/components/inbox/inbox'
+import { inboxCount, recapRowOf, settledKeyOf, waitingRows, type InboxRowItem } from '@/components/inbox/inbox'
 import { InboxRow } from '@/components/inbox/InboxRow'
 import { AppText } from '@/components/ui/AppText'
-import { GlassButton } from '@/components/ui/GlassButton'
+import { GLASS_BUTTON_SIZE, GlassButton } from '@/components/ui/GlassButton'
 import { GlassStatus } from '@/components/ui/GlassStatus'
+import { CircleTrigger, MenuItem, MenuSection, NativeMenu } from '@/components/ui/NativeMenu'
 import { PillButton } from '@/components/ui/PillButton'
 import { useInbox } from '@/data/InboxProvider'
 import { FADE_IN, FADE_OUT, layoutTransition as layout } from '@/theme/motion'
@@ -32,6 +34,11 @@ export function InboxSheet() {
     const [held, setHeld] = useState<ReadonlyMap<string, InboxRowItem>>(new Map())
     const rows = inbox.state === 'ready' ? waitingRows([...inbox.items.filter(item => !held.has(item.id)), ...held.values()]).filter(item => !settled.has(settledKeyOf(item))) : []
     const recap = inbox.state === 'ready' ? recapRowOf(inbox.items.filter(item => !settled.has(settledKeyOf(item)))) : null
+    // What only informs (errors, mentions) leaves from the menu at once; the requests only with « Clear all », after a confirmation.
+    const informative = rows.filter(item => !needsYou(item.status))
+    const requests = rows.length - informative.length
+    // Never off the copy kept from the last visit: what leaves is what the hub says waits now.
+    const fresh = inbox.state === 'ready' && inbox.fresh
 
     // A mention is read once opened, on the message it was made in, as on the web; a request stays until it is answered.
     const open = (item: InboxRowItem) => {
@@ -57,6 +64,19 @@ export function InboxSheet() {
             return next
         })
 
+    // Put aside without an answer: the inbox hides the rows at once and shows them again if the hub refuses; the coworker keeps waiting on a request.
+    const markRead = (items: InboxRowItem[]) => {
+        const ids = new Set(items.map(item => item.id))
+        setHeld(current => new Map([...current].filter(([id]) => !ids.has(id))))
+        inbox.markRead(items)
+    }
+
+    const confirmClearAll = () =>
+        Alert.alert(t('clearAllTitle'), t('clearAllMessage', { count: requests }), [
+            { text: t('cancel'), style: 'cancel' },
+            { text: t('clearAllConfirm'), style: 'destructive', onPress: () => markRead(rows) },
+        ])
+
     const settle = (item: InboxRowItem) => {
         setSettled(current => new Set(current).add(settledKeyOf(item)))
         hold(item, false)
@@ -68,9 +88,22 @@ export function InboxSheet() {
         <ScrollView style={{ backgroundColor: theme.background }} contentContainerStyle={{ paddingTop: spacing.xl, paddingBottom: insets.bottom + spacing.xl }}>
             <View collapsable={false} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: spacing.lg, marginBottom: spacing.md }}>
                 <GlassButton symbol="x" label={t('close')} onPress={() => router.back()} />
+                <View style={{ width: GLASS_BUTTON_SIZE }} />
                 <AppText variant="headline" numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ flex: 1, textAlign: 'center' }}>
                     {t('title')}
                 </AppText>
+                {rows.length === 0 || !fresh ? (
+                    <GlassButton symbol="archive" label={t('markLabel')} disabled onPress={() => {}} />
+                ) : (
+                    <NativeMenu glass="circle" label={t('markLabel')} trigger={<CircleTrigger symbol="archive" />}>
+                        <MenuItem label={informative.length > 0 ? t('markRead', { count: inboxCount(informative) }) : t('nothingToMark')} icon="archive" disabled={informative.length === 0} onPress={() => markRead(informative)} />
+                        {requests > 0 && (
+                            <MenuSection>
+                                <MenuItem label={t('clearAll', { count: requests })} icon="x" destructive onPress={confirmClearAll} />
+                            </MenuSection>
+                        )}
+                    </NativeMenu>
+                )}
                 <GlassButton symbol="settings" label={t('settings')} onPress={() => router.push('/settings/notifications')} />
             </View>
 
@@ -96,7 +129,7 @@ export function InboxSheet() {
 
             {rows.map(item => (
                 <Animated.View key={item.id} layout={layout} exiting={FADE_OUT}>
-                    <InboxRow item={item} onOpen={open} onHold={hold} onSettled={settle} />
+                    <InboxRow item={item} onOpen={open} onHold={hold} onSettled={settle} onMarkRead={row => markRead([row])} />
                 </Animated.View>
             ))}
         </ScrollView>

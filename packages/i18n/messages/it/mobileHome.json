@@ -92,6 +92,14 @@
         "title": "Tocca a te",
         "close": "Chiudi",
         "settings": "Impostazioni delle notifiche",
+        "markLabel": "Segna le notifiche come lette",
+        "markRead": "{count, plural, one {Segna # notifica come letta} other {Segna # notifiche come lette}}",
+        "nothingToMark": "Nessuna notifica da segnare",
+        "clearAll": "{count, plural, one {Cancella tutto, compresa # richiesta} other {Cancella tutto, comprese # richieste}}",
+        "clearAllTitle": "Cancellare tutte le notifiche?",
+        "clearAllMessage": "{count, plural, one {# richiesta in attesa lascia la posta in arrivo senza risposta e il tuo coworker continua ad aspettarla.} other {# richieste in attesa lasciano la posta in arrivo senza risposta e i tuoi coworker continuano ad aspettarle.}}",
+        "clearAllConfirm": "Cancella tutto",
+        "cancel": "Annulla",
         "loadFailed": "Non siamo riusciti a caricare le tue notifiche.",
         "retry": "Riprova",
         "settled": "Tutto sistemato",
@@ -107,6 +115,8 @@
         "row": {
             "detail": "{agent} · {title}",
             "label": "{headline}, {detail}",
+            "read": "Letta",
+            "markRead": "Segna come letta",
             "opensConversation": "Apre la conversazione"
         },
         "mention": {

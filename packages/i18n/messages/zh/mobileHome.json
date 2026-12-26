@@ -92,6 +92,14 @@
         "title": "需要您处理",
         "close": "关闭",
         "settings": "通知设置",
+        "markLabel": "将通知标为已读",
+        "markRead": "{count, plural, other {将 # 条通知标为已读}}",
+        "nothingToMark": "没有可标记的通知",
+        "clearAll": "{count, plural, other {全部清除，包括 # 个请求}}",
+        "clearAllTitle": "清除所有通知？",
+        "clearAllMessage": "{count, plural, other {# 个等待中的请求将离开收件箱且不会得到回答，您的同事会继续等待。}}",
+        "clearAllConfirm": "全部清除",
+        "cancel": "取消",
         "loadFailed": "无法加载您的通知。",
         "retry": "重试",
         "settled": "全部处理完毕",
@@ -107,6 +115,8 @@
         "row": {
             "detail": "{agent} · {title}",
             "label": "{headline}，{detail}",
+            "read": "已读",
+            "markRead": "标为已读",
             "opensConversation": "打开对话"
         },
         "mention": {

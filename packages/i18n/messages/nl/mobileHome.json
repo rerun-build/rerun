@@ -92,6 +92,14 @@
         "title": "Wacht op jou",
         "close": "Sluiten",
         "settings": "Meldingsinstellingen",
+        "markLabel": "Meldingen als gelezen markeren",
+        "markRead": "{count, plural, one {# melding als gelezen markeren} other {# meldingen als gelezen markeren}}",
+        "nothingToMark": "Geen melding om te markeren",
+        "clearAll": "{count, plural, one {Alles wissen, ook # verzoek} other {Alles wissen, ook # verzoeken}}",
+        "clearAllTitle": "Alle meldingen wissen?",
+        "clearAllMessage": "{count, plural, one {# openstaand verzoek verdwijnt zonder antwoord uit de inbox, en je coworker blijft erop wachten.} other {# openstaande verzoeken verdwijnen zonder antwoord uit de inbox, en je coworkers blijven erop wachten.}}",
+        "clearAllConfirm": "Alles wissen",
+        "cancel": "Annuleren",
         "loadFailed": "We konden je meldingen niet laden.",
         "retry": "Opnieuw proberen",
         "settled": "Alles geregeld",
@@ -107,6 +115,8 @@
         "row": {
             "detail": "{agent} · {title}",
             "label": "{headline}, {detail}",
+            "read": "Gelezen",
+            "markRead": "Markeren als gelezen",
             "opensConversation": "Opent het gesprek"
         },
         "mention": {

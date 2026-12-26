@@ -92,6 +92,14 @@
         "title": "확인 필요",
         "close": "닫기",
         "settings": "알림 설정",
+        "markLabel": "알림을 읽음으로 표시",
+        "markRead": "{count, plural, other {알림 #개 읽음으로 표시}}",
+        "nothingToMark": "표시할 알림이 없어요",
+        "clearAll": "{count, plural, other {모두 지우기(요청 #개 포함)}}",
+        "clearAllTitle": "모든 알림을 지울까요?",
+        "clearAllMessage": "{count, plural, other {대기 중인 요청 #개가 응답 없이 받은 편지함에서 사라지고, 동료는 계속 응답을 기다리게 돼요.}}",
+        "clearAllConfirm": "모두 지우기",
+        "cancel": "취소",
         "loadFailed": "알림을 불러오지 못했어요.",
         "retry": "다시 시도",
         "settled": "모두 처리됨",
@@ -107,6 +115,8 @@
         "row": {
             "detail": "{agent} · {title}",
             "label": "{headline}, {detail}",
+            "read": "읽음",
+            "markRead": "읽음으로 표시",
             "opensConversation": "대화 열기"
         },
         "mention": {

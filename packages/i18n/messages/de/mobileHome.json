@@ -92,6 +92,14 @@
         "title": "Braucht dich",
         "close": "Schließen",
         "settings": "Benachrichtigungseinstellungen",
+        "markLabel": "Alle als gelesen markieren",
+        "markRead": "{count, plural, one {# Benachrichtigung als gelesen markieren} other {# Benachrichtigungen als gelesen markieren}}",
+        "nothingToMark": "Keine Benachrichtigung zu markieren",
+        "clearAll": "{count, plural, one {Alle entfernen, auch # Anfrage} other {Alle entfernen, auch # Anfragen}}",
+        "clearAllTitle": "Alle Benachrichtigungen entfernen?",
+        "clearAllMessage": "{count, plural, one {# wartende Anfrage verlässt den Posteingang ohne Antwort, und dein Coworker wartet weiter darauf.} other {# wartende Anfragen verlassen den Posteingang ohne Antwort, und deine Coworker warten weiter darauf.}}",
+        "clearAllConfirm": "Alle entfernen",
+        "cancel": "Abbrechen",
         "loadFailed": "Wir konnten deine Benachrichtigungen nicht laden.",
         "retry": "Erneut versuchen",
         "settled": "Alles erledigt",
@@ -107,6 +115,8 @@
         "row": {
             "detail": "{agent} · {title}",
             "label": "{headline}, {detail}",
+            "read": "Gelesen",
+            "markRead": "Als gelesen markieren",
             "opensConversation": "Öffnet die Unterhaltung"
         },
         "mention": {

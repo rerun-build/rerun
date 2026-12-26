@@ -92,6 +92,14 @@
         "title": "対応が必要",
         "close": "閉じる",
         "settings": "通知設定",
+        "markLabel": "通知を既読にする",
+        "markRead": "{count, plural, other {#件の通知を既読にする}}",
+        "nothingToMark": "既読にする通知はありません",
+        "clearAll": "{count, plural, other {#件のリクエストを含めてすべてクリア}}",
+        "clearAllTitle": "すべての通知をクリアしますか？",
+        "clearAllMessage": "{count, plural, other {対応待ちのリクエスト#件が回答されないまま受信トレイから消え、コワーカーは待ち続けることになります。}}",
+        "clearAllConfirm": "すべてクリア",
+        "cancel": "キャンセル",
         "loadFailed": "通知を読み込めませんでした。",
         "retry": "再試行",
         "settled": "すべて対応済み",
@@ -107,6 +115,8 @@
         "row": {
             "detail": "{agent} · {title}",
             "label": "{headline}、{detail}",
+            "read": "既読",
+            "markRead": "既読にする",
             "opensConversation": "会話を開きます"
         },
         "mention": {

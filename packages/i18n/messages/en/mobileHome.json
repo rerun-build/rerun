@@ -92,6 +92,14 @@
         "title": "Needs you",
         "close": "Close",
         "settings": "Notification settings",
+        "markLabel": "Mark notifications as read",
+        "markRead": "{count, plural, one {Mark # notification as read} other {Mark # notifications as read}}",
+        "nothingToMark": "No notification to mark",
+        "clearAll": "{count, plural, one {Clear all, including # request} other {Clear all, including # requests}}",
+        "clearAllTitle": "Clear all notifications?",
+        "clearAllMessage": "{count, plural, one {# waiting request leaves the inbox without an answer, and your coworker keeps waiting on it.} other {# waiting requests leave the inbox without an answer, and your coworkers keep waiting on them.}}",
+        "clearAllConfirm": "Clear all",
+        "cancel": "Cancel",
         "loadFailed": "We could not load your notifications.",
         "retry": "Retry",
         "settled": "All settled",
@@ -107,6 +115,8 @@
         "row": {
             "detail": "{agent} · {title}",
             "label": "{headline}, {detail}",
+            "read": "Read",
+            "markRead": "Mark as read",
             "opensConversation": "Opens the conversation"
         },
         "mention": {

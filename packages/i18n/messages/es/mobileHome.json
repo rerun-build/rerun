@@ -92,6 +92,14 @@
         "title": "Te necesita",
         "close": "Cerrar",
         "settings": "Ajustes de notificaciones",
+        "markLabel": "Marcar las notificaciones como leídas",
+        "markRead": "{count, plural, one {Marcar # notificación como leída} other {Marcar # notificaciones como leídas}}",
+        "nothingToMark": "No hay notificaciones que marcar",
+        "clearAll": "{count, plural, one {Borrar todo, incluida # solicitud} other {Borrar todo, incluidas # solicitudes}}",
+        "clearAllTitle": "¿Borrar todas las notificaciones?",
+        "clearAllMessage": "{count, plural, one {# solicitud pendiente sale de la bandeja de entrada sin respuesta, y tu coworker sigue esperando.} other {# solicitudes pendientes salen de la bandeja de entrada sin respuesta, y tus coworkers siguen esperando.}}",
+        "clearAllConfirm": "Borrar todo",
+        "cancel": "Cancelar",
         "loadFailed": "No pudimos cargar tus notificaciones.",
         "retry": "Reintentar",
         "settled": "Todo resuelto",
@@ -107,6 +115,8 @@
         "row": {
             "detail": "{agent} · {title}",
             "label": "{headline}, {detail}",
+            "read": "Leído",
+            "markRead": "Marcar como leído",
             "opensConversation": "Abre la conversación"
         },
         "mention": {

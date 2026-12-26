@@ -92,6 +92,14 @@
         "title": "Vous attend",
         "close": "Fermer",
         "settings": "Paramètres de notification",
+        "markLabel": "Marquer les notifications comme lues",
+        "markRead": "{count, plural, one {Marquer # notification comme lue} other {Marquer # notifications comme lues}}",
+        "nothingToMark": "Aucune notification à marquer",
+        "clearAll": "{count, plural, one {Tout effacer, y compris # demande} other {Tout effacer, y compris # demandes}}",
+        "clearAllTitle": "Effacer toutes les notifications ?",
+        "clearAllMessage": "{count, plural, one {# demande en attente quitte la boîte de réception sans réponse, et votre coworker attend toujours.} other {# demandes en attente quittent la boîte de réception sans réponse, et vos coworkers attendent toujours.}}",
+        "clearAllConfirm": "Tout effacer",
+        "cancel": "Annuler",
         "loadFailed": "Impossible de charger vos notifications.",
         "retry": "Réessayer",
         "settled": "Tout est réglé",
@@ -107,6 +115,8 @@
         "row": {
             "detail": "{agent} · {title}",
             "label": "{headline}, {detail}",
+            "read": "Lu",
+            "markRead": "Marquer comme lu",
             "opensConversation": "Ouvre la conversation"
         },
         "mention": {

@@ -92,6 +92,14 @@
         "title": "Precisa de você",
         "close": "Fechar",
         "settings": "Configurações de notificação",
+        "markLabel": "Marcar notificações como lidas",
+        "markRead": "{count, plural, one {Marcar # notificação como lida} other {Marcar # notificações como lidas}}",
+        "nothingToMark": "Nenhuma notificação para marcar",
+        "clearAll": "{count, plural, one {Limpar tudo, incluindo # pedido} other {Limpar tudo, incluindo # pedidos}}",
+        "clearAllTitle": "Limpar todas as notificações?",
+        "clearAllMessage": "{count, plural, one {# pedido pendente sai da caixa de entrada sem resposta, e seu coworker continua esperando.} other {# pedidos pendentes saem da caixa de entrada sem resposta, e seus coworkers continuam esperando.}}",
+        "clearAllConfirm": "Limpar tudo",
+        "cancel": "Cancelar",
         "loadFailed": "Não conseguimos carregar suas notificações.",
         "retry": "Tentar de novo",
         "settled": "Tudo resolvido",
@@ -107,6 +115,8 @@
         "row": {
             "detail": "{agent} · {title}",
             "label": "{headline}, {detail}",
+            "read": "Lido",
+            "markRead": "Marcar como lido",
             "opensConversation": "Abre a conversa"
         },
         "mention": {

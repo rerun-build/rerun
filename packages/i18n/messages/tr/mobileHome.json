@@ -92,6 +92,14 @@
         "title": "Sizi bekliyor",
         "close": "Kapat",
         "settings": "Bildirim ayarları",
+        "markLabel": "Bildirimleri okundu işaretle",
+        "markRead": "{count, plural, one {# bildirimi okundu işaretle} other {# bildirimi okundu işaretle}}",
+        "nothingToMark": "İşaretlenecek bildirim yok",
+        "clearAll": "{count, plural, one {# istek dahil tümünü temizle} other {# istek dahil tümünü temizle}}",
+        "clearAllTitle": "Tüm bildirimler temizlensin mi?",
+        "clearAllMessage": "{count, plural, one {Bekleyen # istek yanıtlanmadan gelen kutusundan kalkar ve coworker'ınız yanıtı beklemeye devam eder.} other {Bekleyen # istek yanıtlanmadan gelen kutusundan kalkar ve coworker'larınız yanıtı beklemeye devam eder.}}",
+        "clearAllConfirm": "Tümünü temizle",
+        "cancel": "İptal",
         "loadFailed": "Bildirimlerinizi yükleyemedik.",
         "retry": "Tekrar dene",
         "settled": "Her şey tamam",
@@ -107,6 +115,8 @@
         "row": {
             "detail": "{agent} · {title}",
             "label": "{headline}, {detail}",
+            "read": "Okundu",
+            "markRead": "Okundu olarak işaretle",
             "opensConversation": "Sohbeti açar"
         },
         "mention": {
