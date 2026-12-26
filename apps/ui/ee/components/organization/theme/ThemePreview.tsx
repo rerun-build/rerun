@@ -6,7 +6,7 @@ import type { ReactNode } from 'react'
 
 import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Segmented } from '@/components/ui/segmented'
-import type { PreviewSurface, PreviewTheme } from '@/ee/lib/organizations/console-routes'
+import type { PreviewSurface } from '@/ee/lib/organizations/console-routes'
 import { ChevronDownIcon, LayoutGridIcon, LockIcon, LogInIcon, MessageSquareIcon, MoonIcon, SquareIcon, SunIcon, SunMoonIcon } from '@/lib/icons'
 
 import { addressOf } from '../BrandScreenPreview'
@@ -30,18 +30,17 @@ type ThemePreviewProps = {
     onSurface: (surface: PreviewSurface) => void
     mode: PreviewMode
     onMode: (mode: PreviewMode) => void
-    path?: (surface: PreviewSurface, theme: PreviewTheme) => string
 }
 
 // The product's own screens wearing the theme being edited, and what picks the screen and the mode.
 export function ThemePreview(props: ThemePreviewProps) {
-    const { brand, draft, surface, mode, path } = props
+    const { brand, draft, surface, mode } = props
     const chrome = <AddressPickerBar {...props} />
     return mode === 'split' ? (
-        <PreviewCompare key={surface} surface={surface} brand={brand} draftTheme={draft} path={path} bar={chrome} />
+        <PreviewCompare key={surface} surface={surface} brand={brand} draftTheme={draft} bar={chrome} />
     ) : (
         <Browser address={addressOf(brand)} bar={chrome}>
-            <PreviewFrame surface={surface} theme={mode} brand={brand} draftTheme={draft} path={path} width={PREVIEW_WIDTH} className="aspect-[2]" />
+            <PreviewFrame surface={surface} theme={mode} brand={brand} draftTheme={draft} width={PREVIEW_WIDTH} className="aspect-[2]" />
         </Browser>
     )
 }

@@ -64,10 +64,12 @@ type NewWorkspaceViewProps = {
     regions?: WorkspaceRegion[]
     // The organization's default route and features, which the new workspace starts from.
     aiData?: AiDataSettings
+    // Off where the view is framed by another site: Chromium refuses autofocus in a cross-origin frame and says so in its console.
+    autoFocus?: boolean
     onCreate: (workspace: NewWorkspace) => Promise<ConsoleResult<CreatedWorkspace>>
 }
 
-export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limitReached, trialing = false, addPlace = null, block, templates = [], regions = [], aiData = DEFAULT_AI_DATA, onCreate }: NewWorkspaceViewProps) {
+export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limitReached, trialing = false, addPlace = null, block, templates = [], regions = [], aiData = DEFAULT_AI_DATA, autoFocus = true, onCreate }: NewWorkspaceViewProps) {
     const t = useTranslations('organization.create')
     const tWorkspaces = useTranslations('organization.workspaces')
     const errorText = useErrorText()
@@ -170,7 +172,7 @@ export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limi
                                     </FileDropzone>
                                     <div className="min-w-0 flex-1">
                                         <Field label={t('name')} htmlFor="new-workspace-name" error={nameTooLong ? t('nameTooLong', { max: WORKSPACE_NAME_MAX }) : undefined}>
-                                            <Input id="new-workspace-name" autoFocus required placeholder={t('namePlaceholder')} value={name} onChange={event => setName(event.target.value)} />
+                                            <Input id="new-workspace-name" autoFocus={autoFocus} required placeholder={t('namePlaceholder')} value={name} onChange={event => setName(event.target.value)} />
                                         </Field>
                                     </div>
                                 </div>

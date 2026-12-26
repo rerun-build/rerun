@@ -10,7 +10,7 @@ import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { consolePreviewPath, type PreviewSurface, type PreviewTheme } from '@/ee/lib/organizations/console-routes'
+import type { PreviewSurface } from '@/ee/lib/organizations/console-routes'
 import type { ThemeFontFiles } from '@/ee/services/organization-theme.service'
 import { ArrowLeftIcon, ChevronDownIcon } from '@/lib/icons'
 
@@ -30,8 +30,6 @@ type ThemeEditorProps = {
     onBack: () => void
     // `files` are the fonts the agency picked from its disk, not copied yet.
     onSave: (theme: OrganizationTheme, files: ThemeFontFiles) => Promise<{ ok: true } | { ok: false; error: string }>
-    // Where the preview frames load a screen from: the console's own route, or a lab's.
-    previewPath?: (surface: PreviewSurface, theme: PreviewTheme) => string
     // Google fonts offered in the picker.
     fontCatalog: readonly string[]
 }
@@ -42,7 +40,7 @@ const SHAPE_GROUPS: ThemeGroup[] = ['radius', 'shadows']
 const GROUP_SURFACE: Record<ThemeGroup, PreviewSurface> = { backgrounds: 'components', text: 'components', borders: 'components', brand: 'app', status: 'components', chat: 'app', sidebar: 'app', radius: 'dialog', shadows: 'components' }
 const variablesOf = (group: ThemeGroup) => THEME_VARIABLES.filter(variable => variable.group === group)
 
-export function ThemeEditor({ brand, saved, blockReason, onBack, onSave, previewPath = consolePreviewPath, fontCatalog }: ThemeEditorProps) {
+export function ThemeEditor({ brand, saved, blockReason, onBack, onSave, fontCatalog }: ThemeEditorProps) {
     const t = useTranslations('organization.theme')
     const tBrand = useTranslations('organization.brand')
     const state = useThemeDraft(saved)
@@ -84,7 +82,7 @@ export function ThemeEditor({ brand, saved, blockReason, onBack, onSave, preview
                 </div>
                 <section aria-label={t('previewTitle')} className="flex shrink-0 flex-col gap-3 border-b border-border bg-muted/40 p-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:min-h-0 lg:border-b-0 lg:p-6">
                     <div className="lg:min-h-0 lg:flex-1 lg:overflow-auto">
-                        <ThemePreview brand={brand} draft={state.draft} surface={surface} onSurface={setSurface} mode={mode} onMode={setMode} path={previewPath} />
+                        <ThemePreview brand={brand} draft={state.draft} surface={surface} onSurface={setSurface} mode={mode} onMode={setMode} />
                     </div>
                     <WarningsSummary state={state} className="shrink-0" />
                 </section>

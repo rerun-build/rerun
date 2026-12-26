@@ -15,7 +15,7 @@ import { AuthPreview } from './AuthPreview'
 import { ComponentsPreview } from './ComponentsPreview'
 import { DialogPreview } from './DialogPreview'
 import { PhonePreview } from './PhonePreview'
-import { useFrameTheme } from './useFrameTheme'
+import { useFrameTheme } from '@/lib/frame-theme'
 
 // `data-organization-preview`: none of what the app runs around its pages (see AppChrome).
 // The preview may show what the editor has not saved yet: a font picked from the agency's disk is a

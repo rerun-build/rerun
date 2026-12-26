@@ -8,18 +8,17 @@ import { useLocale, useTranslations } from 'next-intl'
 import { Skeleton } from '@/components/ui/skeleton'
 
 import { Heading, Page } from '../parts'
-import type { PreviewPath } from './AppsDevices'
 import { AppsOffer, type AppsOfferProps } from './AppsOffer'
 import { AppsTracking } from './AppsTracking'
 import { APPS_PAGE_WIDTH, type AppsState } from './types'
 
-type AppsViewProps = { state: AppsState; brand: Brand; brandHref: string; previewPath?: PreviewPath } & Pick<AppsOfferProps, 'blockReason' | 'pending' | 'onBuy'>
+type AppsViewProps = { state: AppsState; brand: Brand; brandHref: string } & Pick<AppsOfferProps, 'blockReason' | 'pending' | 'onBuy'>
 
 // Without the pack, the page that sells it; with it, where its apps stand.
-export function AppsView({ state, brand, brandHref, previewPath, blockReason, pending, onBuy }: AppsViewProps) {
+export function AppsView({ state, brand, brandHref, blockReason, pending, onBuy }: AppsViewProps) {
     const t = useTranslations('organization.apps')
     const locale = useLocale()
-    if (state.kind === 'offer') return <AppsOffer brand={brand} previewPath={previewPath} manual={state.manual} blockReason={blockReason} pending={pending} onBuy={onBuy} />
+    if (state.kind === 'offer') return <AppsOffer brand={brand} manual={state.manual} blockReason={blockReason} pending={pending} onBuy={onBuy} />
     return (
         <Page width={APPS_PAGE_WIDTH}>
             <div className="space-y-10">

@@ -1,9 +1,7 @@
 import { useLayoutEffect } from 'react'
 
-import type { PreviewTheme } from '@/ee/lib/organizations/console-routes'
-
-// next-themes writes one theme for every frame of the page: each frame holds on to its own.
-export function useFrameTheme(theme: PreviewTheme) {
+// next-themes writes one theme for every frame of the page: a framed page holds on to its own.
+export function useFrameTheme(theme: 'light' | 'dark') {
     useLayoutEffect(() => {
         const root = document.documentElement
         const other = theme === 'dark' ? 'light' : 'dark'
