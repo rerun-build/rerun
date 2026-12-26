@@ -176,7 +176,8 @@ export function problemsOf({ key, source, translation, locale, glossary }) {
 const PAGE_TITLE_KEYS = [
     /^landing[A-Za-z]+\.(.+\.)?metaTitle$/,
     /^landing(Industries|Compare)\.hub\.title$/,
-    /^landingPricing\.(lifetime\.)?seo\.title$/,
+    /^landingPricing\.lifetime\.seo\.title$/,
+    /^landingPricing\.seo\.pageTitle$/,
     /^landingDownload\.title$/,
     /^landing(Community|Resources)\.metadata\.(.+\.)?title$/,
     /^landingCommon\.site\.title$/,
@@ -189,7 +190,8 @@ export function isPageTitleKey(id) {
 const META_DESCRIPTION_KEYS = [
     /^landing[A-Za-z]+\.(.+\.)?metaDescription$/,
     /^landing(Features|Industries|Compare)\.hub\.description$/,
-    /^landingPricing\.(lifetime\.)?seo\.description$/,
+    /^landingPricing\.lifetime\.seo\.description$/,
+    /^landingPricing\.seo\.summary$/,
     /^landingDownload\.description$/,
     /^landing(Community|Resources)\.metadata\.(.+\.)?description$/,
     /^landingCommon\.site\.description$/,

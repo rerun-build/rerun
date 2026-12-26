@@ -23,13 +23,19 @@
         "credits.instead": "Small label above the tools a kind of data replaces, e.g. \"Instead of Clay, Apollo\".",
         "credits.packs.left": "After the number of credits on the meter, e.g. \"5,000 left\".",
         "credits.packs.result": "After the credits a pack adds, e.g. \"+5,000 credits for $50, paid once\".",
-        "credits.packs.foot": "Under the packs: the rate of a credit, then what the trial comes with."
+        "credits.packs.foot": "Under the packs: the rate of a credit, then what the trial comes with.",
+        "seo.pageTitle": "Whole title of the pricing page in the browser tab and search results, with no suffix. {price} is Pro's monthly price, {whiteLabelFrom} the white label's lowest monthly total.",
+        "seo.summary": "Meta description of the pricing page in search results. {free} is a zero price, e.g. \"$0\".",
+        "seo.imageAlt": "Alt text of the pricing page's share image: the title of the page."
     },
     "seo": {
         "title": "Pricing",
         "headline": "One plan. Everything included.",
         "description": "One Rerun plan from {price} a month: unlimited agents, unlimited seats, your own private machine, every app and unlimited runs. Free {trialDays}-day trial.",
-        "breadcrumbHome": "Home"
+        "breadcrumbHome": "Home",
+        "pageTitle": "Rerun Pricing: Pro from {price}, White Label from {whiteLabelFrom}",
+        "summary": "AI Coworkers that work all day, even with your laptop closed. Pro is {price} a month, white label from {whiteLabelFrom}. Every plan starts with a {trialDays}-day trial for {free}.",
+        "imageAlt": "Every Coworker included, on the AI you already pay for."
     },
     "hero": {
         "eyebrow": "Pricing",

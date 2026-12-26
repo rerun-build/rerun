@@ -35,7 +35,7 @@ describe('headlineCaseProblems', () => {
 describe('metaLengthProblem', () => {
     it('lets a title and a description that fit in a search result through', () => {
         expect(metaLengthProblem('landingCompare.pages.n8n.metaTitle', 'Rerun vs n8n: AI Agents or Workflows? (2026)')).toBeNull()
-        expect(metaLengthProblem('landingPricing.seo.description', 'x'.repeat(155))).toBeNull()
+        expect(metaLengthProblem('landingPricing.seo.summary', 'x'.repeat(155))).toBeNull()
     })
 
     it('refuses a title over 60 characters and a description over 155', () => {
