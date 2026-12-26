@@ -97,6 +97,20 @@ Tap the phone at the top of a coworker's chat, or of your Chief of Staff's, to t
 
 On a [self-hosted install](/self-host/configuration#optional-services), the voices need an ElevenLabs key; without one, the phone reads the answers with its own voice.
 
+## Apple Watch
+
+From the version of the app after 1.0.6, on an Apple Watch with watchOS 26 or later.
+
+The Rerun app for Apple Watch is installed with the iPhone app: if it is not on your watch, open the **Watch** app on your iPhone and install **Rerun** from **Available Apps**. The watch keeps no sign-in of its own: everything goes through your iPhone, which must be near it (or on the same Wi-Fi), with the Rerun app signed in. The watch speaks the language of the iPhone app.
+
+- **Needs you**: the coworkers that wait on you, as on the phone, with how long they have waited and what they ask. Tap one to answer it: **Approve** or **Decline** a request, tap one of the options of a question, or **Reply** by dictating your answer. A request that needs an app connected says to connect it on your iPhone. A request already answered somewhere else leaves the list.
+- **At work**: the coworkers working right now, with what they are doing and for how long.
+- **Ask your Chief of Staff**: the button at the top dictates a message, sent to its **General** conversation. Its answer shows on the watch when it comes within about 25 seconds; a longer one arrives in the usual notification, and the conversation is in the app.
+- **The complication**: add **Rerun** to a watch face (touch and hold the face, **Edit**, then a complication slot). It shows who waits on you first and how many others do, or who is at work. A tap opens that request.
+- **Notifications**: Rerun's notifications reach the watch with their **Approve** and **Decline** buttons, and a tap opens the request in the watch app.
+
+The watch shows what the iPhone app last sent: it is updated when the app is open and each time a coworker's conversation changes status, as the widget is. The faces are drawn by the iPhone app, and an answer from the watch is sent by the iPhone, which must be signed in to the same workspace. Signing out of the iPhone app empties the watch.
+
 ## Your own server
 
 The app also connects to a self-hosted install of Rerun: tap **Use your own server** on the first screen and enter its address. See [Mobile app on your install](/self-host/mobile).
