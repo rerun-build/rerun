@@ -9,6 +9,7 @@
             "linkedin": "LinkedInで見込み客探し",
             "whatsapp": "WhatsAppで返信",
             "slack": "Slackに参加",
+            "telegram": "Telegramで会話",
             "x": "Xに投稿、1件ごとに課金"
         }
     },
@@ -88,7 +89,8 @@
         "pitch": {
             "linkedin": "コワーカーがあなたのLinkedInアカウントから見込み客を開拓します。メッセージの作成、つながりの申請、フォローアップを代わりに行います。",
             "whatsapp": "コワーカーがあなたのWhatsApp番号から返信します。会話を読み、返信し、フォローアップを代わりに行います。",
-            "slack": "コワーカーが自分の名前でSlackに参加します。誰でもメンションしたり、DMを送ったりできます。"
+            "slack": "コワーカーが自分の名前でSlackに参加します。誰でもメンションしたり、DMを送ったりできます。",
+            "telegram": "各コワーカーが自分のTelegramボットから、個別チャットやグループで返信します。"
         },
         "capabilities": {
             "linkedinMessages": {
@@ -136,7 +138,8 @@
             "subscriberTrial": "アカウントを接続、{days}日間無料",
             "workspaceTrial": "アカウントを接続、トライアル中は$0",
             "default": "{provider}アカウントを接続して使用",
-            "slack": "コワーカーをSlackに追加して使用"
+            "slack": "コワーカーをSlackに追加して使用",
+            "telegram": "コワーカーをTelegramに追加して使います"
         },
         "addAnother": "別のアカウントを追加",
         "addAnotherCoworker": "別のコワーカーを追加",
@@ -158,7 +161,9 @@
             "usedBy": "使用中：{names}",
             "slackIn": "Slackに参加中",
             "slackWaiting": "Slackでの許可を待っています",
-            "slackRemoved": "Slackから削除されました。再度許可してください"
+            "slackRemoved": "Slackから削除されました。再度許可してください",
+            "telegramIn": "@{username} · {count, plural, =0 {チャットなし} other {#件のチャット}}",
+            "telegramTokenDead": "ボットトークンが無効です。新しいものを貼り付けてください"
         },
         "defaultName": "{provider}アカウント",
         "reconnect": "再接続",
@@ -173,7 +178,8 @@
         "disconnectTooltip": "このアカウントを切断",
         "giveBack": "返却",
         "giveBackTitle": "この{provider}の枠を返却しますか？",
-        "giveBackDescription": "次回の更新から請求されなくなり、それまでは引き続き使用できます。"
+        "giveBackDescription": "次回の更新から請求されなくなり、それまでは引き続き使用できます。",
+        "openBot": "Telegramで@{username}を開く"
     },
     "success": {
         "connectedIcon": "{provider}を接続しました",
@@ -263,6 +269,9 @@
         "askMore": "{organization}にアカウントの追加を依頼してください",
         "askMoreCoworker": "{organization}にSlackの枠の追加を依頼してください",
         "disconnectDescription": "そのコワーカーは{provider}のツールをすぐに使えなくなります。枠は別のアカウント用に空きます。",
-        "disconnectDescriptionCoworker": "すぐにSlackから外れます。その枠は別のコワーカー用に空きます。"
+        "disconnectDescriptionCoworker": "すぐにSlackから外れます。その枠は別のコワーカー用に空きます。",
+        "fullTelegram": "Telegramの枠はすべて使用中です",
+        "askMoreTelegram": "{organization}にTelegramの枠の追加を依頼してください",
+        "disconnectDescriptionTelegram": "ボットはすぐに返信を停止します。枠は別のコワーカー用に空いたままになります。"
     }
 }

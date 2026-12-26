@@ -52,6 +52,7 @@
         "moreFor": "Mai multe pentru {title}",
         "loadOlderFailed": "Conversațiile mai vechi nu au putut fi încărcate. Reîncercați",
         "fromSlack": "Începută în Slack",
+        "fromTelegram": "Începută în Telegram",
         "archive": "Arhivați",
         "stopAndArchive": "Opriți și arhivați",
         "archiveFor": "Arhivați {title}",

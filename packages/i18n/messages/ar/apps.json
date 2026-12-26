@@ -9,6 +9,7 @@
             "linkedin": "البحث عن عملاء على LinkedIn",
             "whatsapp": "الرد على WhatsApp",
             "slack": "الانضمام إلى Slack",
+            "telegram": "تحدث على Telegram",
             "x": "انشر على X، بسعر لكل منشور"
         }
     },
@@ -88,7 +89,8 @@
         "pitch": {
             "linkedin": "يبحث زملاؤك عن عملاء محتملين من حسابك على LinkedIn. يكتبون ويتواصلون ويتابعون نيابةً عنك.",
             "whatsapp": "يرد زملاؤك من رقمك على WhatsApp. يقرؤون المحادثة ويردون ويتابعون نيابةً عنك.",
-            "slack": "ينضم زملاؤك إلى Slack الخاص بك بأسمائهم. يمكن لأي شخص الإشارة إليهم أو إرسال رسالة مباشرة إليهم."
+            "slack": "ينضم زملاؤك إلى Slack الخاص بك بأسمائهم. يمكن لأي شخص الإشارة إليهم أو إرسال رسالة مباشرة إليهم.",
+            "telegram": "يرد كل زميل من بوت Telegram خاص به، في الخاص أو في مجموعاتك."
         },
         "capabilities": {
             "linkedinMessages": {
@@ -136,7 +138,8 @@
             "subscriberTrial": "اربط حسابًا، مجانًا لمدة {days, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}}",
             "workspaceTrial": "اربط حسابًا، $0 خلال فترتك التجريبية",
             "default": "اربط حساب {provider} لملئها",
-            "slack": "أضف زميلًا إلى Slack لملء هذه الخانة"
+            "slack": "أضف زميلًا إلى Slack لملء هذه الخانة",
+            "telegram": "أضف زميلًا إلى Telegram لملء هذه الخانة"
         },
         "addAnother": "إضافة حساب آخر",
         "addAnotherCoworker": "إضافة زميل آخر",
@@ -158,7 +161,9 @@
             "usedBy": "يستخدمه {names}",
             "slackIn": "في Slack",
             "slackWaiting": "بانتظار السماح في Slack",
-            "slackRemoved": "أُزيل من Slack، اسمح له من جديد"
+            "slackRemoved": "أُزيل من Slack، اسمح له من جديد",
+            "telegramIn": "@{username} · {count, plural, =0 {لا محادثات بعد} zero {# محادثة} one {# محادثة} two {محادثتان} few {# محادثات} many {# محادثة} other {# محادثة}}",
+            "telegramTokenDead": "رمز البوت لم يعد يعمل، الصق رمزًا جديدًا"
         },
         "defaultName": "حساب {provider}",
         "reconnect": "إعادة الربط",
@@ -173,7 +178,8 @@
         "disconnectTooltip": "فصل هذا الحساب",
         "giveBack": "إعادة",
         "giveBackTitle": "إعادة خانة {provider} هذه؟",
-        "giveBackDescription": "لن تُفوتر اعتبارًا من التجديد القادم، وتبقى قابلة للاستخدام حتى ذلك الحين."
+        "giveBackDescription": "لن تُفوتر اعتبارًا من التجديد القادم، وتبقى قابلة للاستخدام حتى ذلك الحين.",
+        "openBot": "فتح @{username} في Telegram"
     },
     "success": {
         "connectedIcon": "{provider} مربوط",
@@ -263,6 +269,9 @@
         "askMore": "اطلب من {organization} إضافة حساب",
         "askMoreCoworker": "اطلب من {organization} خانة Slack أخرى",
         "disconnectDescription": "يفقد الـ coworkers أدوات {provider} فورًا. ويبقى مكانه شاغرًا لحساب آخر.",
-        "disconnectDescriptionCoworker": "يغادر Slack الخاص بك فورًا. يبقى مكانه متاحًا لزميل عمل آخر."
+        "disconnectDescriptionCoworker": "يغادر Slack الخاص بك فورًا. يبقى مكانه متاحًا لزميل عمل آخر.",
+        "fullTelegram": "كل خانات Telegram مستخدمة",
+        "askMoreTelegram": "اطلب من {organization} خانة Telegram أخرى",
+        "disconnectDescriptionTelegram": "سيتوقف البوت عن الرد فورًا. تبقى خانته متاحة لزميل آخر."
     }
 }

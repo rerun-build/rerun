@@ -92,6 +92,7 @@ export async function listAgentSessions(agentId: string, actor?: Actor, filter: 
             firstMessage: null,
             archivedAt: null,
             fromSlack: false,
+            fromTelegram: false,
             limitResumesAt: null,
         })),
     ]
@@ -127,6 +128,7 @@ function historyEntryOf(r: HistoryRow, agentId: string, namesById: Map<string, s
         firstMessage: r.first_message,
         archivedAt: r.archived_at,
         fromSlack: !!r.channel?.startsWith('slack:'),
+        fromTelegram: !!r.channel?.startsWith('telegram:'),
         limitResumesAt: r.limit_resumes_at,
     }
 }

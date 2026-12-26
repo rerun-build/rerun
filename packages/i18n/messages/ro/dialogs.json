@@ -928,6 +928,47 @@
             "waiting": "Această pagină continuă singură după ce accesul pentru {name} este permis. Dacă Slack-ul dvs. cere aprobarea unui administrator pentru aplicații, o așteaptă."
         }
     },
+    "telegram": {
+        "description": "Vorbiți cu coworkerii din Telegram.",
+        "intro": {
+            "pitch": "Scrieți sau vorbiți cu un coworker din Telegram. Răspunde acolo unde ați scris.",
+            "voice": {
+                "title": "Mesaje vocale",
+                "text": "Transcrise înainte să le citească coworkerul."
+            },
+            "where": {
+                "title": "Conversații private, grupuri și subiecte",
+                "text": "Fiecare răspuns ajunge în conversația din care a venit."
+            },
+            "files": {
+                "title": "Fotografii și fișiere",
+                "text": "Ajung la coworker ca atașamente."
+            },
+            "start": "Configurați"
+        },
+        "pick": {
+            "title": "Alegeți un coworker",
+            "description": "Răspunde sub propriul bot.",
+            "empty": "Toți coworkerii sunt deja pe Telegram."
+        },
+        "token": {
+            "title": "Creați botul pentru {name}",
+            "description": "O singură dată, în Telegram.",
+            "stepOpen": "Deschideți @BotFather în Telegram.",
+            "stepCreate": "Trimiteți /newbot și numiți-l {name}.",
+            "stepPaste": "Lipiți tokenul primit.",
+            "label": "Token bot",
+            "helper": "Păstrat criptat.",
+            "save": "Conectați"
+        },
+        "ready": {
+            "title": "{name} este pe Telegram",
+            "body": "Scrieți lui @{username} sau adăugați-l într-un grup.",
+            "open": "Deschideți în Telegram",
+            "addToGroup": "Adăugați într-un grup",
+            "done": "Gata"
+        }
+    },
     "deleteWorkspace": {
         "title": "Ștergeți {name}?",
         "description": "Acțiunea nu poate fi anulată.",

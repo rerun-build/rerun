@@ -9,6 +9,7 @@
             "linkedin": "Tìm khách trên LinkedIn",
             "whatsapp": "Trả lời trên WhatsApp",
             "slack": "Tham gia Slack của bạn",
+            "telegram": "Trò chuyện trên Telegram",
             "x": "Đăng lên X, trả theo bài"
         }
     },
@@ -88,7 +89,8 @@
         "pitch": {
             "linkedin": "Các coworker tìm khách hàng tiềm năng từ tài khoản LinkedIn của bạn. Họ viết tin, kết nối và theo dõi thay bạn.",
             "whatsapp": "Các coworker trả lời từ số WhatsApp của bạn. Họ đọc cuộc trò chuyện, phản hồi và theo dõi thay bạn.",
-            "slack": "Các coworker tham gia Slack của bạn bằng tên riêng. Ai cũng có thể nhắc đến hoặc nhắn tin trực tiếp cho họ."
+            "slack": "Các coworker tham gia Slack của bạn bằng tên riêng. Ai cũng có thể nhắc đến hoặc nhắn tin trực tiếp cho họ.",
+            "telegram": "Mỗi coworker trả lời bằng bot Telegram riêng, trong chat riêng hoặc trong nhóm của bạn."
         },
         "capabilities": {
             "linkedinMessages": {
@@ -136,7 +138,8 @@
             "subscriberTrial": "Kết nối một tài khoản, miễn phí {days} ngày",
             "workspaceTrial": "Kết nối một tài khoản, 0 $ trong thời gian dùng thử",
             "default": "Kết nối một tài khoản {provider} để dùng slot này",
-            "slack": "Thêm một coworker vào Slack để dùng slot này"
+            "slack": "Thêm một coworker vào Slack để dùng slot này",
+            "telegram": "Thêm một coworker vào Telegram để lấp chỗ"
         },
         "addAnother": "Thêm tài khoản khác",
         "addAnotherCoworker": "Thêm coworker khác",
@@ -158,7 +161,9 @@
             "usedBy": "Được dùng bởi {names}",
             "slackIn": "Trong Slack",
             "slackWaiting": "Đang chờ được cho phép trong Slack",
-            "slackRemoved": "Đã bị xóa khỏi Slack, hãy cho phép lại"
+            "slackRemoved": "Đã bị xóa khỏi Slack, hãy cho phép lại",
+            "telegramIn": "@{username} · {count, plural, =0 {chưa có chat} other {# chat}}",
+            "telegramTokenDead": "Token của bot không còn dùng được, hãy dán token mới"
         },
         "defaultName": "Tài khoản {provider}",
         "reconnect": "Kết nối lại",
@@ -173,7 +178,8 @@
         "disconnectTooltip": "Ngắt kết nối tài khoản này",
         "giveBack": "Trả lại",
         "giveBackTitle": "Trả lại slot {provider} này?",
-        "giveBackDescription": "Slot sẽ không bị tính phí từ kỳ gia hạn tiếp theo và vẫn dùng được đến lúc đó."
+        "giveBackDescription": "Slot sẽ không bị tính phí từ kỳ gia hạn tiếp theo và vẫn dùng được đến lúc đó.",
+        "openBot": "Mở @{username} trong Telegram"
     },
     "success": {
         "connectedIcon": "Đã kết nối {provider}",
@@ -263,6 +269,9 @@
         "askMore": "Nhờ {organization} thêm một tài khoản",
         "askMoreCoworker": "Nhờ {organization} thêm một chỗ Slack",
         "disconnectDescription": "Các coworker của tài khoản này mất công cụ {provider} ngay lập tức. Chỗ của nó được để trống cho tài khoản khác.",
-        "disconnectDescriptionCoworker": "Coworker rời Slack của bạn ngay lập tức. Chỗ của nó vẫn trống cho một coworker khác."
+        "disconnectDescriptionCoworker": "Coworker rời Slack của bạn ngay lập tức. Chỗ của nó vẫn trống cho một coworker khác.",
+        "fullTelegram": "Mọi chỗ Telegram đều đã được dùng",
+        "askMoreTelegram": "Nhờ {organization} thêm một chỗ Telegram",
+        "disconnectDescriptionTelegram": "Bot của coworker này ngừng trả lời ngay. Chỗ của nó vẫn trống cho coworker khác."
     }
 }

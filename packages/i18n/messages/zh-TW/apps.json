@@ -9,6 +9,7 @@
             "linkedin": "在 LinkedIn 上開發客戶",
             "whatsapp": "在 WhatsApp 上回覆",
             "slack": "加入你的 Slack",
+            "telegram": "在 Telegram 對話",
             "x": "在 X 發文，按篇計費"
         }
     },
@@ -88,7 +89,8 @@
         "pitch": {
             "linkedin": "您的同事會透過您的 LinkedIn 帳號開發潛在客戶，替您撰寫訊息、建立聯繫並持續跟進。",
             "whatsapp": "您的同事會透過您的 WhatsApp 號碼回覆，替您閱讀對話、回覆並持續跟進。",
-            "slack": "您的同事會以自己的名字加入您的 Slack。任何人都能提及它們，或傳私訊給它們。"
+            "slack": "您的同事會以自己的名字加入您的 Slack。任何人都能提及它們，或傳私訊給它們。",
+            "telegram": "每位同事用自己的 Telegram 機器人回覆，私訊或群組皆可。"
         },
         "capabilities": {
             "linkedinMessages": {
@@ -136,7 +138,8 @@
             "subscriberTrial": "連結一個帳號，免費 {days} 天",
             "workspaceTrial": "連結一個帳號，試用期間 $0",
             "default": "連結一個 {provider} 帳號以使用此名額",
-            "slack": "將同事加入 Slack 以使用此名額"
+            "slack": "將同事加入 Slack 以使用此名額",
+            "telegram": "將一位同事新增到 Telegram 即可使用"
         },
         "addAnother": "新增其他帳號",
         "addAnotherCoworker": "新增另一位同事",
@@ -158,7 +161,9 @@
             "usedBy": "使用者：{names}",
             "slackIn": "已在 Slack 中",
             "slackWaiting": "等待在 Slack 中允許",
-            "slackRemoved": "已從 Slack 移除，請重新允許"
+            "slackRemoved": "已從 Slack 移除，請重新允許",
+            "telegramIn": "@{username} · {count, plural, =0 {尚無聊天} other {# 個聊天}}",
+            "telegramTokenDead": "機器人權杖已失效，請貼上新的權杖"
         },
         "defaultName": "{provider} 帳號",
         "reconnect": "重新連結",
@@ -173,7 +178,8 @@
         "disconnectTooltip": "中斷連結此帳號",
         "giveBack": "歸還",
         "giveBackTitle": "要歸還這個 {provider} 名額嗎？",
-        "giveBackDescription": "從下次續訂起將不再計費，在此之前仍可使用。"
+        "giveBackDescription": "從下次續訂起將不再計費，在此之前仍可使用。",
+        "openBot": "在 Telegram 中開啟 @{username}"
     },
     "success": {
         "connectedIcon": "{provider} 已連結",
@@ -263,6 +269,9 @@
         "askMore": "請 {organization} 新增一個帳號",
         "askMoreCoworker": "請 {organization} 再新增一個 Slack 名額",
         "disconnectDescription": "其 coworker 會立即失去 {provider} 工具。名額將空出給其他帳號。",
-        "disconnectDescriptionCoworker": "它會立即離開你的 Slack。它的名額會空出來，留給另一位同事。"
+        "disconnectDescriptionCoworker": "它會立即離開你的 Slack。它的名額會空出來，留給另一位同事。",
+        "fullTelegram": "Telegram 名額已全部使用中",
+        "askMoreTelegram": "請 {organization} 再增加一個 Telegram 名額",
+        "disconnectDescriptionTelegram": "其機器人會立即停止回覆。名額保留，可供其他同事使用。"
     }
 }

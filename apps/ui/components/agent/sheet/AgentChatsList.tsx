@@ -1,6 +1,6 @@
 'use client'
 
-import { SlackIcon } from '@rerun/ui/experts'
+import { SlackIcon, TelegramIcon } from '@rerun/ui/experts'
 import { InboxRow } from '@rerun/ui/inbox'
 import { Badge, StatusDot } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
@@ -432,6 +432,7 @@ function ChatRow({ entry, active, running, unseen = false, adopting, onOpen, ins
                 <span className="flex min-w-0 items-center gap-1.5">
                     {isAutomated(entry) && !routine && <SourceIcon aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />}
                     {entry.fromSlack && <SlackIcon label={t('fromSlack')} className="size-3.5 shrink-0 text-muted-foreground" />}
+                    {entry.fromTelegram && <TelegramIcon label={t('fromTelegram')} className="size-3.5 shrink-0 text-muted-foreground" />}
                     <span className={cn('truncate text-sm', unseen ? 'font-semibold' : 'font-medium', entry.outcome === 'failed' && 'text-destructive', entry.outcome === 'nothing' && 'text-muted-foreground')}>{entry.title}</span>
                     {running && (
                         <Badge size="xs" tone="green" glow={false}>
