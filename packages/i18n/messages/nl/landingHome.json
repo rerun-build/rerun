@@ -746,5 +746,48 @@
     "tools": {
         "title": "<chip>Coworkers</chip> werken met je tools, <even>zelfs je interne.</even>",
         "count": "{count, number}+ integraties, <own>en je eigen tools via MCP of API.</own>"
+    },
+    "useCases": {
+        "title": "Geef elke <chip>Coworker</chip> een functie.",
+        "line": "Begin met het werk dat je een nieuwe collega zou geven. Elke staat klaar en vraagt het je voordat er iets de deur uitgaat.",
+        "previous": "Vorige toepassing",
+        "next": "Volgende toepassing",
+        "use": "Gebruik deze Coworker",
+        "worksWith": "Werkt met {apps} en {count, number}+ andere apps",
+        "cases": {
+            "leads": {
+                "title": "Vind leads die bij je aanbod passen",
+                "badge": "SDR",
+                "bubble": "Elke maandag breng ik je passende prospects, elk met een eerste e-mail klaar om na te lezen."
+            },
+            "linkedin": {
+                "title": "Prospecteren op LinkedIn",
+                "badge": "LinkedIn-outreach",
+                "bubble": "Ik vind je ideale klanten op LinkedIn en stuur elk een persoonlijk bericht, zodra jij het hebt gecheckt."
+            },
+            "social": {
+                "title": "Posten op social media",
+                "badge": "Social media manager",
+                "bubble": "Ik schrijf de posts van volgende week voor elk netwerk en plaats ze zodra jij akkoord geeft."
+            },
+            "blog": {
+                "title": "Schrijf je blogartikelen",
+                "badge": "Contentschrijver",
+                "bubble": "Geef me een zoekwoord. Ik schrijf het artikel, check elk feit en wacht op je akkoord."
+            },
+            "assistant": {
+                "title": "Krijg je ochtendbriefing",
+                "badge": "Directieassistent",
+                "bubble": "Elke ochtend sorteer ik je inbox en vertel ik je de drie dingen die jou nodig hebben."
+            }
+        },
+        "own": {
+            "title": "Bouw er een voor je eigen vak",
+            "badge": "Jouw vak",
+            "bubble": "Staat het er niet bij? Beschrijf het werk in je eigen woorden. Jij kiest mijn apps en mijn AI.",
+            "button": "Bouw je Coworker",
+            "apps": "Je apps",
+            "appsLabel": "Je apps, uit {count, number}+"
+        }
     }
 }

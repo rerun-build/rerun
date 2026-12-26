@@ -25,7 +25,10 @@
         "tools.title": "<chip> wraps the word drawn as a rotating avatar pill. <even> is greyed, at the end of the title.",
         "tools.count": "One line under a wall of app logos. <own> is greyed.",
         "hero.reviews": "The figure a customer review quotes (value), and what it measures (label), at the foot of the review card. The value stays a figure.",
-        "hero.demoTitle": "Accessible title of the live demo of the app framed on the home page."
+        "hero.demoTitle": "Accessible title of the live demo of the app framed on the home page.",
+        "useCases.title": "Title of the home section of use cases. <chip> wraps the word drawn as a fluffy avatar pill.",
+        "useCases.cases": "Six cards, one AI Coworker each: title = the job it does, badge = its job title on a small pill (20 characters at most), bubble = what the Coworker says about its work, in the first person.",
+        "useCases.worksWith": "Accessible label of a pill showing three app logos; {apps} is a list of app names."
     },
     "hero": {
         "title": {
@@ -774,5 +777,48 @@
     "tools": {
         "title": "<chip>Coworkers</chip> work with your tools, <even>even your internal ones.</even>",
         "count": "{count, number}+ integrations, <own>and your own tools through MCP or API.</own>"
+    },
+    "useCases": {
+        "title": "Give each <chip>Coworker</chip> a job.",
+        "line": "Start with the work you’d hand a new hire. Each one comes ready-made and asks you before anything goes out.",
+        "previous": "Previous use case",
+        "next": "Next use case",
+        "use": "Use this Coworker",
+        "worksWith": "Works with {apps} and {count, number}+ other apps",
+        "cases": {
+            "leads": {
+                "title": "Find leads who fit your offer",
+                "badge": "SDR",
+                "bubble": "Every Monday I bring you prospects who fit, each with a first email ready to review."
+            },
+            "linkedin": {
+                "title": "Prospect on LinkedIn",
+                "badge": "LinkedIn Outreach",
+                "bubble": "I find your ideal customers on LinkedIn and send each a personal message, once you’ve checked."
+            },
+            "social": {
+                "title": "Post on social media",
+                "badge": "Social Media Lead",
+                "bubble": "I write next week’s posts for each network and publish them when you say go."
+            },
+            "blog": {
+                "title": "Write your blog articles",
+                "badge": "Editorial Writer",
+                "bubble": "Give me a keyword. I write the article, check every fact and wait for your approval."
+            },
+            "assistant": {
+                "title": "Get your morning briefing",
+                "badge": "Executive Assistant",
+                "bubble": "Every morning I sort your inbox and tell you the three things that need you."
+            }
+        },
+        "own": {
+            "title": "Build one for your job",
+            "badge": "Your job",
+            "bubble": "Not on the list? Tell me the work in your own words. You pick my apps and my AI.",
+            "button": "Build your Coworker",
+            "apps": "Your apps",
+            "appsLabel": "Your apps, among {count, number}+"
+        }
     }
 }

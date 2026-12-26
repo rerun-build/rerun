@@ -746,5 +746,48 @@
     "tools": {
         "title": "<chip>동료</chip>는 내 도구로 일해요, <even>사내 도구까지도요.</even>",
         "count": "{count, number}개 이상의 연동, <own>MCP나 API로 내 도구도 연결할 수 있어요.</own>"
+    },
+    "useCases": {
+        "title": "<chip>동료</chip>마다 일을 맡기세요.",
+        "line": "신입에게 맡길 일부터 시작하세요. 모두 바로 쓸 수 있고, 무엇이든 보내기 전에 먼저 물어봐요.",
+        "previous": "이전 사례",
+        "next": "다음 사례",
+        "use": "이 동료 사용하기",
+        "worksWith": "{apps} 외 {count, number}개 이상의 앱과 연동",
+        "cases": {
+            "leads": {
+                "title": "오퍼에 맞는 리드 찾기",
+                "badge": "SDR",
+                "bubble": "매주 월요일, 검토할 첫 이메일까지 준비된 잠재 고객을 데려와요."
+            },
+            "linkedin": {
+                "title": "LinkedIn 영업",
+                "badge": "LinkedIn 아웃리치",
+                "bubble": "LinkedIn에서 이상적인 고객을 찾고, 확인을 받은 뒤 한 명씩 맞춤 메시지를 보내요."
+            },
+            "social": {
+                "title": "소셜 미디어 게시",
+                "badge": "소셜 미디어 매니저",
+                "bubble": "다음 주 게시물을 채널별로 쓰고, 승인하면 바로 올려요."
+            },
+            "blog": {
+                "title": "블로그 글 쓰기",
+                "badge": "콘텐츠 에디터",
+                "bubble": "키워드만 주세요. 글을 쓰고, 사실을 모두 확인한 뒤 승인을 기다려요."
+            },
+            "assistant": {
+                "title": "아침 브리핑 받기",
+                "badge": "임원 비서",
+                "bubble": "매일 아침 받은편지함을 정리하고, 직접 챙길 세 가지를 알려 드려요."
+            }
+        },
+        "own": {
+            "title": "내 일에 맞게 만들기",
+            "badge": "내 직무",
+            "bubble": "목록에 없나요? 하는 일을 편하게 설명해 주세요. 앱과 AI는 직접 고르세요.",
+            "button": "동료 만들기",
+            "apps": "내 앱",
+            "appsLabel": "내 앱 ({count, number}개 이상 중)"
+        }
     }
 }

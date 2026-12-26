@@ -746,5 +746,48 @@
     "tools": {
         "title": "<chip>同事</chip>能使用您的工具，<even>連內部工具也行。</even>",
         "count": "{count, number}+ 種整合，<own>還能用 MCP 或 API 接上自家工具。</own>"
+    },
+    "useCases": {
+        "title": "給每位<chip>同事</chip>一份工作。",
+        "line": "從您會交給新進員工的工作開始。每位同事都已準備就緒，送出任何內容前都會先問您。",
+        "previous": "上一個使用案例",
+        "next": "下一個使用案例",
+        "use": "使用這位同事",
+        "worksWith": "支援 {apps} 及其他 {count, number}+ 款應用程式",
+        "cases": {
+            "leads": {
+                "title": "尋找符合您產品的潛在客戶",
+                "badge": "SDR",
+                "bubble": "每週一為您帶來合適的潛在客戶，每位都附上待審的第一封郵件。"
+            },
+            "linkedin": {
+                "title": "在 LinkedIn 上開發客戶",
+                "badge": "LinkedIn 業務開發",
+                "bubble": "我在 LinkedIn 上找到您的理想客戶，經您確認後逐一傳送個人訊息。"
+            },
+            "social": {
+                "title": "發布社群貼文",
+                "badge": "社群經理",
+                "bubble": "我為每個平台寫好下週的貼文，您一聲令下就發布。"
+            },
+            "blog": {
+                "title": "撰寫部落格文章",
+                "badge": "內容編輯",
+                "bubble": "給我一個關鍵字。我來寫文章、查證每個事實，再等您核准。"
+            },
+            "assistant": {
+                "title": "接收每日晨間簡報",
+                "badge": "行政助理",
+                "bubble": "每天早上我整理您的收件匣，告訴您三件需要您處理的事。"
+            }
+        },
+        "own": {
+            "title": "為您的職務量身打造",
+            "badge": "您的職務",
+            "bubble": "清單裡沒有？用您自己的話描述工作，我的應用程式和 AI 由您來選。",
+            "button": "打造您的同事",
+            "apps": "您的應用程式",
+            "appsLabel": "您的應用程式，共 {count, number}+"
+        }
     }
 }

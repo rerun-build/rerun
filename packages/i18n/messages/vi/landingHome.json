@@ -746,5 +746,48 @@
     "tools": {
         "title": "<chip>Coworker</chip> làm việc với công cụ của bạn, <even>kể cả công cụ nội bộ.</even>",
         "count": "Hơn {count, number} tích hợp, <own>cùng công cụ của riêng bạn qua MCP hoặc API.</own>"
+    },
+    "useCases": {
+        "title": "Giao cho mỗi <chip>Coworker</chip> một việc.",
+        "line": "Bắt đầu với việc bạn sẽ giao cho nhân viên mới. Mỗi coworker đều có sẵn và hỏi bạn trước khi gửi bất cứ thứ gì.",
+        "previous": "Trường hợp sử dụng trước",
+        "next": "Trường hợp tiếp theo",
+        "use": "Dùng Coworker này",
+        "worksWith": "Dùng được với {apps} và hơn {count, number} ứng dụng khác",
+        "cases": {
+            "leads": {
+                "title": "Tìm khách hàng hợp với sản phẩm của bạn",
+                "badge": "SDR",
+                "bubble": "Mỗi thứ Hai tôi mang đến khách hàng tiềm năng phù hợp, kèm sẵn email đầu tiên để bạn duyệt."
+            },
+            "linkedin": {
+                "title": "Tìm khách trên LinkedIn",
+                "badge": "Tiếp cận LinkedIn",
+                "bubble": "Tôi tìm khách hàng lý tưởng trên LinkedIn và gửi mỗi người một tin nhắn riêng, sau khi bạn duyệt."
+            },
+            "social": {
+                "title": "Đăng bài mạng xã hội",
+                "badge": "Quản lý mạng xã hội",
+                "bubble": "Tôi viết bài cho tuần sau trên từng mạng và đăng khi bạn bảo đăng."
+            },
+            "blog": {
+                "title": "Viết bài cho blog của bạn",
+                "badge": "Biên tập viên",
+                "bubble": "Cho tôi một từ khóa. Tôi viết bài, kiểm tra từng dữ kiện và chờ bạn duyệt."
+            },
+            "assistant": {
+                "title": "Nhận bản tin buổi sáng",
+                "badge": "Trợ lý điều hành",
+                "bubble": "Mỗi sáng tôi dọn hộp thư và báo bạn ba việc cần bạn xử lý."
+            }
+        },
+        "own": {
+            "title": "Tạo coworker cho công việc của bạn",
+            "badge": "Công việc của bạn",
+            "bubble": "Không có trong danh sách? Hãy kể công việc bằng lời của bạn. Bạn chọn ứng dụng và AI cho tôi.",
+            "button": "Tạo Coworker của bạn",
+            "apps": "Ứng dụng của bạn",
+            "appsLabel": "Ứng dụng của bạn, trong hơn {count, number}"
+        }
     }
 }

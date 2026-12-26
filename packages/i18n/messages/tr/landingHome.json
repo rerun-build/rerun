@@ -746,5 +746,48 @@
     "tools": {
         "title": "<chip>Coworker'lar</chip> araçlarınızla çalışır, <even>şirket içi olanlarla bile.</even>",
         "count": "{count, number}+ entegrasyon, <own>MCP veya API ile kendi araçlarınız da dahil.</own>"
+    },
+    "useCases": {
+        "title": "Her <chip>Coworker'a</chip> bir iş verin.",
+        "line": "Yeni bir çalışana vereceğiniz işle başlayın. Her biri hazır gelir ve bir şey gönderilmeden önce size sorar.",
+        "previous": "Önceki kullanım örneği",
+        "next": "Sonraki kullanım örneği",
+        "use": "Bu Coworker'ı kullanın",
+        "worksWith": "{apps} ve {count, number}+ diğer uygulamayla çalışır",
+        "cases": {
+            "leads": {
+                "title": "Teklifinize uygun müşteri adayları bulun",
+                "badge": "SDR",
+                "bubble": "Her pazartesi size uygun müşteri adayları getiririm, her biri için ilk e-posta incelemeye hazır."
+            },
+            "linkedin": {
+                "title": "LinkedIn'de müşteri arayın",
+                "badge": "LinkedIn Satış Uzmanı",
+                "bubble": "İdeal müşterilerinizi LinkedIn'de bulur, siz kontrol ettikten sonra her birine kişisel bir mesaj gönderirim."
+            },
+            "social": {
+                "title": "Sosyal medyada paylaşın",
+                "badge": "Sosyal Medya Uzmanı",
+                "bubble": "Gelecek haftanın gönderilerini her ağ için yazar, onay verdiğinizde yayınlarım."
+            },
+            "blog": {
+                "title": "Blog yazılarınızı hazırlayın",
+                "badge": "İçerik Editörü",
+                "bubble": "Bana bir anahtar kelime verin. Makaleyi yazar, her bilgiyi doğrular ve onayınızı beklerim."
+            },
+            "assistant": {
+                "title": "Sabah özetinizi alın",
+                "badge": "Yönetici Asistanı",
+                "bubble": "Her sabah gelen kutunuzu düzenler, sizi bekleyen üç işi söylerim."
+            }
+        },
+        "own": {
+            "title": "İşiniz için bir tane oluşturun",
+            "badge": "Sizin işiniz",
+            "bubble": "Listede yok mu? İşi kendi sözlerinizle anlatın. Uygulamalarımı ve AI'ımı siz seçin.",
+            "button": "Coworker'ınızı oluşturun",
+            "apps": "Uygulamalarınız",
+            "appsLabel": "Uygulamalarınız, {count, number}+ arasından"
+        }
     }
 }

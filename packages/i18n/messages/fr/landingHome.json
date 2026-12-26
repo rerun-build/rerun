@@ -746,5 +746,48 @@
     "tools": {
         "title": "Les <chip>Coworkers</chip> travaillent avec vos outils, <even>même vos outils internes.</even>",
         "count": "Plus de {count, number} intégrations, <own>et vos propres outils via MCP ou API.</own>"
+    },
+    "useCases": {
+        "title": "Donnez un métier à chaque <chip>Coworker</chip>.",
+        "line": "Commencez par le travail que vous confieriez à une nouvelle recrue. Chacun est prêt à l’emploi et vous demande avant tout envoi.",
+        "previous": "Cas d’usage précédent",
+        "next": "Cas d’usage suivant",
+        "use": "Utiliser ce Coworker",
+        "worksWith": "Fonctionne avec {apps} et plus de {count, number} autres apps",
+        "cases": {
+            "leads": {
+                "title": "Trouver les bons prospects pour votre offre",
+                "badge": "SDR",
+                "bubble": "Chaque lundi, je vous apporte des prospects ciblés, chacun avec un premier e-mail prêt à relire."
+            },
+            "linkedin": {
+                "title": "Prospecter sur LinkedIn",
+                "badge": "Prospection LinkedIn",
+                "bubble": "Je trouve vos clients idéaux sur LinkedIn et j’envoie à chacun un message personnel, une fois que vous avez validé."
+            },
+            "social": {
+                "title": "Publier sur les réseaux sociaux",
+                "badge": "Responsable réseaux sociaux",
+                "bubble": "J’écris les posts de la semaine prochaine pour chaque réseau et les publie à votre feu vert."
+            },
+            "blog": {
+                "title": "Rédiger vos articles de blog",
+                "badge": "Rédacteur web",
+                "bubble": "Donnez-moi un mot-clé. J’écris l’article, je vérifie chaque fait et j’attends votre accord."
+            },
+            "assistant": {
+                "title": "Recevoir votre brief du matin",
+                "badge": "Assistant de direction",
+                "bubble": "Chaque matin, je trie votre boîte mail et vous dis les trois choses qui ont besoin de vous."
+            }
+        },
+        "own": {
+            "title": "Créer celui de votre métier",
+            "badge": "Votre métier",
+            "bubble": "Pas dans la liste ? Décrivez-moi le travail avec vos mots. Vous choisissez mes apps et mon IA.",
+            "button": "Créer votre Coworker",
+            "apps": "Vos apps",
+            "appsLabel": "Vos apps, parmi plus de {count, number}"
+        }
     }
 }

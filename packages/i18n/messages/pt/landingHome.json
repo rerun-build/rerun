@@ -746,5 +746,48 @@
     "tools": {
         "title": "<chip>Coworkers</chip> trabalham com suas ferramentas, <even>até as internas.</even>",
         "count": "Mais de {count, number} integrações, <own>e suas próprias ferramentas via MCP ou API.</own>"
+    },
+    "useCases": {
+        "title": "Dê uma função a cada <chip>Coworker</chip>.",
+        "line": "Comece pelo trabalho que você daria a um novo contratado. Cada um já vem pronto e pergunta antes de enviar qualquer coisa.",
+        "previous": "Caso de uso anterior",
+        "next": "Próximo caso de uso",
+        "use": "Usar este Coworker",
+        "worksWith": "Funciona com {apps} e mais de {count, number} apps",
+        "cases": {
+            "leads": {
+                "title": "Encontre leads com o perfil da sua oferta",
+                "badge": "SDR",
+                "bubble": "Toda segunda trago prospects com o seu perfil, cada um com um primeiro e-mail pronto para revisar."
+            },
+            "linkedin": {
+                "title": "Prospecte no LinkedIn",
+                "badge": "Prospecção no LinkedIn",
+                "bubble": "Encontro seus clientes ideais no LinkedIn e envio a cada um uma mensagem pessoal, depois que você aprova."
+            },
+            "social": {
+                "title": "Poste nas redes sociais",
+                "badge": "Social media",
+                "bubble": "Escrevo os posts da próxima semana para cada rede e publico quando você der o ok."
+            },
+            "blog": {
+                "title": "Escreva os artigos do seu blog",
+                "badge": "Redator de conteúdo",
+                "bubble": "Me dê uma palavra-chave. Escrevo o artigo, checo cada fato e espero sua aprovação."
+            },
+            "assistant": {
+                "title": "Receba seu resumo da manhã",
+                "badge": "Assistente executivo",
+                "bubble": "Toda manhã organizo sua caixa de entrada e digo as três coisas que precisam de você."
+            }
+        },
+        "own": {
+            "title": "Crie um para a sua função",
+            "badge": "Sua função",
+            "bubble": "Não está na lista? Me conte o trabalho com suas palavras. Você escolhe meus apps e minha IA.",
+            "button": "Crie seu Coworker",
+            "apps": "Seus apps",
+            "appsLabel": "Seus apps, entre mais de {count, number}"
+        }
     }
 }

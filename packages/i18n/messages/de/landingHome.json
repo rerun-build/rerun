@@ -746,5 +746,48 @@
     "tools": {
         "title": "<chip>Coworker</chip> arbeiten mit deinen Tools, <even>sogar mit den internen.</even>",
         "count": "{count, number}+ Integrationen, <own>plus deine eigenen Tools per MCP oder API.</own>"
+    },
+    "useCases": {
+        "title": "Gib jedem <chip>Coworker</chip> einen Job.",
+        "line": "Fang mit der Arbeit an, die du einem neuen Teammitglied geben würdest. Jeder ist startklar und fragt dich, bevor etwas rausgeht.",
+        "previous": "Vorheriger Anwendungsfall",
+        "next": "Nächster Anwendungsfall",
+        "use": "Diesen Coworker nutzen",
+        "worksWith": "Funktioniert mit {apps} und {count, number}+ weiteren Apps",
+        "cases": {
+            "leads": {
+                "title": "Leads finden, die zu deinem Angebot passen",
+                "badge": "SDR",
+                "bubble": "Jeden Montag bringe ich dir passende Leads, jeweils mit einer ersten E-Mail zum Prüfen."
+            },
+            "linkedin": {
+                "title": "Auf LinkedIn akquirieren",
+                "badge": "LinkedIn-Akquise",
+                "bubble": "Ich finde deine idealen Kunden auf LinkedIn und schicke jedem eine persönliche Nachricht, sobald du sie geprüft hast."
+            },
+            "social": {
+                "title": "Auf Social Media posten",
+                "badge": "Social-Media-Manager",
+                "bubble": "Ich schreibe die Posts der nächsten Woche für jedes Netzwerk und veröffentliche sie auf dein Go."
+            },
+            "blog": {
+                "title": "Deine Blogartikel schreiben",
+                "badge": "Redakteur",
+                "bubble": "Gib mir ein Keyword. Ich schreibe den Artikel, prüfe jeden Fakt und warte auf deine Freigabe."
+            },
+            "assistant": {
+                "title": "Dein Briefing am Morgen",
+                "badge": "Assistenz der Geschäftsführung",
+                "bubble": "Jeden Morgen sortiere ich dein Postfach und sage dir die drei Dinge, die dich brauchen."
+            }
+        },
+        "own": {
+            "title": "Bau einen für deinen Job",
+            "badge": "Dein Job",
+            "bubble": "Nicht dabei? Beschreib mir die Arbeit in deinen Worten. Du wählst meine Apps und meine KI.",
+            "button": "Bau deinen Coworker",
+            "apps": "Deine Apps",
+            "appsLabel": "Deine Apps, aus über {count, number}"
+        }
     }
 }

@@ -746,5 +746,48 @@
     "tools": {
         "title": "I <chip>Coworker</chip> lavorano con i tuoi strumenti, <even>anche quelli interni.</even>",
         "count": "{count, number}+ integrazioni, <own>e i tuoi strumenti tramite MCP o API.</own>"
+    },
+    "useCases": {
+        "title": "Dai un lavoro a ogni <chip>Coworker</chip>.",
+        "line": "Parti dal lavoro che affideresti a un nuovo assunto. Ognuno è già pronto e ti chiede conferma prima di inviare qualsiasi cosa.",
+        "previous": "Caso d’uso precedente",
+        "next": "Caso d’uso successivo",
+        "use": "Usa questo Coworker",
+        "worksWith": "Funziona con {apps} e oltre {count, number} altre app",
+        "cases": {
+            "leads": {
+                "title": "Trova lead in linea con la tua offerta",
+                "badge": "SDR",
+                "bubble": "Ogni lunedì ti porto prospect in target, ognuno con una prima email pronta da rivedere."
+            },
+            "linkedin": {
+                "title": "Fai prospecting su LinkedIn",
+                "badge": "Prospecting LinkedIn",
+                "bubble": "Trovo i tuoi clienti ideali su LinkedIn e mando a ognuno un messaggio personale, dopo il tuo controllo."
+            },
+            "social": {
+                "title": "Pubblica sui social",
+                "badge": "Social media manager",
+                "bubble": "Scrivo i post della prossima settimana per ogni social e li pubblico al tuo via."
+            },
+            "blog": {
+                "title": "Scrivi gli articoli del tuo blog",
+                "badge": "Redattore web",
+                "bubble": "Dammi una parola chiave. Scrivo l’articolo, verifico ogni fatto e aspetto il tuo ok."
+            },
+            "assistant": {
+                "title": "Ricevi il briefing del mattino",
+                "badge": "Assistente di direzione",
+                "bubble": "Ogni mattina sistemo la tua casella e ti dico le tre cose che richiedono te."
+            }
+        },
+        "own": {
+            "title": "Creane uno per il tuo lavoro",
+            "badge": "Il tuo lavoro",
+            "bubble": "Non è in lista? Descrivimi il lavoro con parole tue. Scegli tu le mie app e la mia AI.",
+            "button": "Crea il tuo Coworker",
+            "apps": "Le tue app",
+            "appsLabel": "Le tue app, tra oltre {count, number}"
+        }
     }
 }

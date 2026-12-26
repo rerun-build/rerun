@@ -746,5 +746,48 @@
     "tools": {
         "title": "<chip>Coworkerii</chip> lucrează cu instrumentele dumneavoastră, <even>chiar și cu cele interne.</even>",
         "count": "Peste {count, number} de integrări, <own>plus propriile instrumente prin MCP sau API.</own>"
+    },
+    "useCases": {
+        "title": "Dați fiecărui <chip>coworker</chip> un rol.",
+        "line": "Începeți cu munca pe care ați da-o unui nou angajat. Fiecare vine gata făcut și vă întreabă înainte să trimită ceva.",
+        "previous": "Caz de utilizare anterior",
+        "next": "Următorul caz de utilizare",
+        "use": "Folosiți acest coworker",
+        "worksWith": "Funcționează cu {apps} și peste {count, number} de alte aplicații",
+        "cases": {
+            "leads": {
+                "title": "Găsiți lead-uri potrivite ofertei",
+                "badge": "SDR",
+                "bubble": "În fiecare luni vă aduc prospecți potriviți, fiecare cu un prim e-mail gata de verificat."
+            },
+            "linkedin": {
+                "title": "Prospectare pe LinkedIn",
+                "badge": "Prospectare LinkedIn",
+                "bubble": "Găsesc clienții ideali pe LinkedIn și le trimit fiecăruia un mesaj personal, după ce ați verificat."
+            },
+            "social": {
+                "title": "Postați pe rețelele sociale",
+                "badge": "Social media manager",
+                "bubble": "Scriu postările săptămânii viitoare pentru fiecare rețea și le public când îmi dați startul."
+            },
+            "blog": {
+                "title": "Scrieți articolele de blog",
+                "badge": "Redactor de conținut",
+                "bubble": "Dați-mi un cuvânt-cheie. Scriu articolul, verific fiecare fapt și aștept aprobarea dumneavoastră."
+            },
+            "assistant": {
+                "title": "Primiți briefingul de dimineață",
+                "badge": "Asistent executiv",
+                "bubble": "În fiecare dimineață vă sortez inboxul și vă spun cele trei lucruri care vă așteaptă."
+            }
+        },
+        "own": {
+            "title": "Creați unul pentru meseria dvs.",
+            "badge": "Meseria dvs.",
+            "bubble": "Nu e pe listă? Descrieți-mi munca în cuvintele dvs. Alegeți aplicațiile mele și AI-ul meu.",
+            "button": "Creați-vă coworkerul",
+            "apps": "Aplicațiile dvs.",
+            "appsLabel": "Aplicațiile dvs., din {count, number}+"
+        }
     }
 }
