@@ -10,7 +10,9 @@ import { useKitTranslations } from '../../locale'
 import { tileStatusLabel } from '../status-label'
 import { BUDDY_GEOMETRY, BUDDY_VIEW, BuddyArt } from './buddy/BuddyArt'
 import { useBuddyZoom } from './buddy/buddy-zoom'
-import { BUDDY_STATE_COLOR, buddyColor, buddyLook, buddyMood, type BuddyMood } from './buddy/buddy-look'
+import { buddyActOfMood, faceOfAct, useActAttribute, useFaceBehindBlink, usePlayedAct } from './buddy/buddy-acting'
+import { BuddyProp } from './buddy/BuddyStage'
+import { BUDDY_STATE_COLOR, buddyColor, buddyEyes, buddyLook, buddyMood, buddyMouth, type BuddyMood } from './buddy/buddy-look'
 
 // A tile drawn as a buddy standing on its footprint. What keeps it from looking pasted on is what
 // it does to the floor: it lights a pool of its colour around it and presses a contact shadow
@@ -20,14 +22,7 @@ import { BUDDY_STATE_COLOR, buddyColor, buddyLook, buddyMood, type BuddyMood } f
 // badges float.
 const BUDDY_BADGE_GAP = 10
 
-// Which moods move the block. The motion itself lives in styles.css, keyed on `data-buddy-motion`.
-const MOTION: Partial<Record<BuddyMood, 'bob' | 'shudder'>> = { working: 'bob', error: 'shudder' }
-
-const POOL_MOTION: Partial<Record<BuddyMood, string>> = {
-    working: 'iso-buddy-pool 1.2s cubic-bezier(0.3, 0, 0.3, 1) infinite',
-    waiting: 'iso-buddy-pool 1.6s ease-in-out infinite',
-    error: 'iso-buddy-pool 1.2s ease-in-out infinite',
-}
+const WORKING_POOL_MOTION = 'iso-buddy-pool 1.2s cubic-bezier(0.3, 0, 0.3, 1) infinite'
 
 // A buddy carries one label. With a pinned status it rolls between the name and the status instead
 // of stacking a second pill under the first.
@@ -36,7 +31,9 @@ const LABEL_PILL = 'iso-buddy-label overflow-hidden rounded-[5px] text-[7.5px] f
 const LABEL_NAME_HOLD_MS = 3200
 const LABEL_STATUS_HOLD_MS = 2200
 const LABEL_SLIDE = '380ms cubic-bezier(0.22, 1, 0.36, 1)'
-const STATE_MOODS: ReadonlySet<BuddyMood> = new Set(['working', 'error', 'waiting'])
+
+// What a coworker has in hand, over its name.
+const BOARD_PROP_SIZE = 16
 
 const POOL_STRENGTH: Record<BuddyMood, number> = { idle: 0.32, working: 0.55, error: 0.5, waiting: 0.5, asleep: 0.06 }
 // A resting buddy under the pointer or selected lights its floor the way a busy one does.
@@ -94,7 +91,13 @@ export function TileBuddy({ id, style, width, height, floorOffset, active, stret
     const look = buddyLook(style)
     const mood = ghost ? 'asleep' : buddyMood(style)
     const plain = ghost ? (ghost.valid ? 'var(--iso-tile-muted)' : '#ef4444') : undefined
-    const light = plain ?? (mood === 'idle' ? buddyColor(id, look) : BUDDY_STATE_COLOR[mood])
+    const stageRef = useRef<HTMLDivElement>(null)
+    const acting = !ghost
+    const act = usePlayedAct(buddyActOfMood(mood))
+    const { face: acted, shut } = useFaceBehindBlink(faceOfAct(act, buddyEyes(id, look), buddyMouth(id, look)))
+    useActAttribute(stageRef, acting ? act : null)
+    const ownColor = mood !== 'asleep'
+    const light = plain ?? (ownColor ? buddyColor(id, look) : BUDDY_STATE_COLOR[mood])
     const delay = `${(-hashUnit(id, 7) * 4).toFixed(2)}s`
 
     const blockWidth = BUDDY_GEOMETRY.halfW * 2
@@ -107,22 +110,23 @@ export function TileBuddy({ id, style, width, height, floorOffset, active, stret
     const shadowWidth = blockWidth * unit * 1.02
     const nameBottom = buddyNameBottom({ width, height, floorOffset, footprintShare: buddyFootprintShare(style), stretched })
 
-    const motion = reducedMotion ? undefined : MOTION[mood]
-    const poolMotion = reducedMotion ? undefined : POOL_MOTION[mood]
+    const bobs = mood === 'working' && !reducedMotion
     const poolStrength = active && mood === 'idle' ? ACTIVE_POOL_STRENGTH : POOL_STRENGTH[mood]
+    // What it holds over its head gives way to the pill drawn there (what it finished, its next run).
+    const propOverHead = acting && act !== 'waiting' && !((style.countdown || style.results) && !style.badge)
     const pinned = ghost ? null : style.status?.pinned ?? null
-    const PinnedIcon = pinned?.icon === 'hand' ? HandIcon : pinned?.icon === 'warning' ? TriangleAlertIcon : null
+    // The hand of a waiting coworker is already raised over its head, or in its results pill.
+    const PinnedIcon = pinned?.icon === 'hand' ? (style.badge === 'hand' ? null : HandIcon) : pinned?.icon === 'warning' ? TriangleAlertIcon : null
 
-    const stateColor = STATE_MOODS.has(mood) ? BUDDY_STATE_COLOR[mood] : undefined
     const statusRow = pinned ? (
         <span className={`${LABEL_ROW} gap-0.5`}>
             {pinned.spinner && (
                 <span
                     className="size-[5px] shrink-0 rounded-full border border-current border-t-transparent"
-                    style={{ color: stateColor, animation: reducedMotion ? undefined : 'iso-status-spin 0.8s linear infinite' }}
+                    style={{ animation: reducedMotion ? undefined : 'iso-status-spin 0.8s linear infinite' }}
                 />
             )}
-            {PinnedIcon && <PinnedIcon className="size-[8px] shrink-0" style={{ color: stateColor }} />}
+            {PinnedIcon && <PinnedIcon className="size-[8px] shrink-0" />}
             {pinned.count != null && <span className="tabular-nums">{pinned.count}</span>}
             {tileStatusLabel(pinned, t)}
         </span>
@@ -138,7 +142,7 @@ export function TileBuddy({ id, style, width, height, floorOffset, active, stret
                     height: height * 1.24,
                     background: `radial-gradient(closest-side, color-mix(in srgb, ${light} ${Math.round(poolStrength * 100)}%, transparent), color-mix(in srgb, ${light} ${Math.round(poolStrength * 30)}%, transparent) 55%, transparent)`,
                     transition: 'background 200ms ease',
-                    animation: poolMotion ? `${poolMotion} ${delay}` : undefined,
+                    animation: bobs ? `${WORKING_POOL_MOTION} ${delay}` : undefined,
                 }}
             />
 
@@ -154,8 +158,10 @@ export function TileBuddy({ id, style, width, height, floorOffset, active, stret
             />
 
             <div
-                className="absolute pointer-events-none"
-                data-buddy-motion={motion}
+                ref={stageRef}
+                className="buddy-act-tile absolute pointer-events-none"
+                data-buddy-lids={acting && shut ? 'shut' : undefined}
+                data-buddy-motion={bobs ? 'bob' : undefined}
                 data-buddy-stretched={stretched ? '' : undefined}
                 style={{
                     ['--buddy-stretch' as string]: BUDDY_SELECTED_STRETCH,
@@ -170,9 +176,11 @@ export function TileBuddy({ id, style, width, height, floorOffset, active, stret
                 }}
             >
                 <svg viewBox={`${BUDDY_VIEW.x} ${BUDDY_VIEW.y} ${BUDDY_VIEW.w} ${BUDDY_VIEW.h}`} width="100%" height="100%" style={{ overflow: 'visible' }}>
-                    <BuddyArt uid={uid} id={id} mood={mood} look={look} plain={plain} detail={unit * zoom} closesEyesAtRest={closesEyesAtRest} sticker={ghost ? undefined : look.sticker} santaHat={santaHat && !ghost && !look.sticker} />
+                    <BuddyArt uid={uid} id={id} mood={mood} look={look} plain={plain} detail={unit * zoom} closesEyesAtRest={closesEyesAtRest && (!acting || act === 'rest')} sticker={ghost ? undefined : look.sticker} santaHat={santaHat && !ghost && !look.sticker} acted={acting ? acted : undefined} />
                 </svg>
             </div>
+
+            {propOverHead && <BuddyProp act={act} size={BOARD_PROP_SIZE} style={{ left: (width - BOARD_PROP_SIZE) / 2, top: nameBottom - BUDDY_LABEL_HEIGHT - BOARD_PROP_SIZE - 2 }} />}
 
             {(style.label != null || statusRow) && (
                 <div className="absolute flex justify-center pointer-events-none select-none" style={{ left: 0, width, top: nameBottom, transform: 'translateY(-100%)', transition: 'top 200ms ease-out' }}>

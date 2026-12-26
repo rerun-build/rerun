@@ -1,0 +1,265 @@
+/* What a coworker does, played in its own colour (BuddyStage facing you, TileBuddy on the board).
+   A gaze is counted in --gaze-x and --gaze-y, so the same look fits a face of 28 px and a wall of the
+   board. */
+.buddy-stage {
+    --gaze-x: 1%;
+    --gaze-y: 1%;
+}
+
+.buddy-stage:dir(rtl) {
+    --gaze-reads: -1;
+}
+
+.buddy-act-shadow {
+    background: radial-gradient(closest-side, rgb(0 0 0 / 0.34), rgb(0 0 0 / 0.18) 55%, transparent);
+}
+
+/* The lids: the eyes change shape while they are shut. */
+.iso-buddy-lidded {
+    transition: transform var(--motion-micro) var(--ease-standard);
+}
+
+[data-buddy-lids='shut'] .iso-buddy-lidded {
+    transform: scaleY(0.08);
+}
+
+/* ===== The gaze ===== */
+
+@keyframes buddy-gaze-think {
+    0%, 6%, 100% { transform: translate(0, 0); }
+    18%, 44% { transform: translate(calc(var(--gaze-x) * -9), calc(var(--gaze-y) * -4)); }
+    56%, 86% { transform: translate(calc(var(--gaze-x) * 9), calc(var(--gaze-y) * -4)); }
+}
+
+/* A line read in four stops, then back to its start. */
+@keyframes buddy-gaze-read {
+    0%, 6%, 96%, 100% { transform: translate(calc(var(--gaze-x) * var(--gaze-reads, 1) * -11), calc(var(--gaze-y) * 1)); }
+    16%, 28% { transform: translate(calc(var(--gaze-x) * var(--gaze-reads, 1) * -4), calc(var(--gaze-y) * 1)); }
+    38%, 50% { transform: translate(calc(var(--gaze-x) * var(--gaze-reads, 1) * 4), calc(var(--gaze-y) * 1)); }
+    60%, 80% { transform: translate(calc(var(--gaze-x) * var(--gaze-reads, 1) * 11), calc(var(--gaze-y) * 1)); }
+}
+
+@keyframes buddy-gaze-no {
+    0% { transform: translate(0, 0); }
+    22%, 66% { transform: translate(calc(var(--gaze-x) * -8), 0); }
+    44% { transform: translate(calc(var(--gaze-x) * 8), 0); }
+    100% { transform: translate(0, calc(var(--gaze-y) * -2)); }
+}
+
+@keyframes buddy-gaze-yes {
+    0%, 100% { transform: translate(0, 0); }
+    40% { transform: translate(0, calc(var(--gaze-y) * 5)); }
+}
+
+[data-buddy-act='thinking'] .buddy-act-gaze {
+    animation: buddy-gaze-think 4.6s var(--ease-standard) infinite;
+}
+
+[data-buddy-act='working'] .buddy-act-gaze {
+    animation: buddy-gaze-read 2.8s var(--ease-standard) var(--buddy-act-delay, 0s) infinite both;
+}
+
+[data-buddy-act='error'] .buddy-act-gaze {
+    animation: buddy-gaze-no 0.75s var(--ease-breathe) both;
+}
+
+[data-buddy-act='done'] .buddy-act-gaze {
+    animation: buddy-gaze-yes 0.5s var(--ease-breathe) 0.24s;
+}
+
+/* ===== The body, facing you ===== */
+
+@keyframes buddy-body-think {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-3.5deg); }
+    75% { transform: rotate(3.5deg); }
+}
+
+@keyframes buddy-body-type {
+    0%, 82%, 100% { transform: scale(1, 1); }
+    16% { transform: scale(1.05, 0.9); }
+    34% { transform: scale(0.98, 1.05); }
+    52% { transform: scale(1.04, 0.93); }
+}
+
+/* It gathers, hops, lands, hops once more lower, then waits. */
+@keyframes buddy-body-call {
+    0%, 46%, 96%, 100% { transform: translateY(0) scale(1, 1); }
+    54% { transform: translateY(0) scale(1.07, 0.85); }
+    64% { transform: translateY(-18%) scale(0.97, 1.05); }
+    74% { transform: translateY(0) scale(1.05, 0.89); }
+    82% { transform: translateY(-7%) scale(0.99, 1.02); }
+    90% { transform: translateY(0) scale(1.02, 0.96); }
+}
+
+@keyframes buddy-shadow-call {
+    0%, 54%, 74%, 90%, 100% { transform: scale(1); opacity: 1; }
+    64% { transform: scale(0.72); opacity: 0.55; }
+    82% { transform: scale(0.88); opacity: 0.8; }
+}
+
+/* A shudder, then it stays slumped. */
+@keyframes buddy-body-slump {
+    0% { transform: translateX(0) scale(1, 1); }
+    18%, 54% { transform: translateX(-4%) scale(1, 1); }
+    36% { transform: translateX(4%) scale(1, 1); }
+    100% { transform: translateX(0) scale(1.06, 0.84); }
+}
+
+@keyframes buddy-body-cheer {
+    0%, 100% { transform: translateY(0) scale(1, 1); }
+    22% { transform: translateY(0) scale(1.08, 0.83); }
+    50% { transform: translateY(-26%) scale(0.96, 1.06) rotate(-4deg); }
+    78% { transform: translateY(0) scale(1.06, 0.87); }
+}
+
+@keyframes buddy-shadow-cheer {
+    0%, 22%, 78%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(0.64); opacity: 0.45; }
+}
+
+[data-buddy-act='thinking'] .buddy-act-figure {
+    animation: buddy-body-think 4s var(--ease-breathe) infinite;
+}
+
+[data-buddy-act='working'] .buddy-act-figure {
+    animation: buddy-body-type 1.2s var(--ease-breathe) var(--buddy-act-delay, 0s) infinite;
+}
+
+[data-buddy-act='waiting'] .buddy-act-figure {
+    animation: buddy-body-call 2.8s var(--ease-breathe) var(--buddy-act-delay, 0s) infinite;
+}
+
+[data-buddy-act='waiting'] .buddy-act-shadow {
+    animation: buddy-shadow-call 2.8s var(--ease-breathe) var(--buddy-act-delay, 0s) infinite;
+}
+
+[data-buddy-act='error'] .buddy-act-figure {
+    animation: buddy-body-slump 0.8s var(--ease-breathe) both;
+}
+
+[data-buddy-act='done'] .buddy-act-figure {
+    animation: buddy-body-cheer 0.8s var(--ease-breathe) 0.1s;
+}
+
+[data-buddy-act='done'] .buddy-act-shadow {
+    animation: buddy-shadow-cheer 0.8s var(--ease-breathe) 0.1s;
+}
+
+/* ===== The body, on the board ===== */
+
+/* Same rule as the bob: only the top moves and the walls stretch under it, the base keeps its cells. */
+.buddy-act-tile {
+    --gaze-x: 0.45px;
+    --gaze-y: 0.42px;
+}
+
+@keyframes buddy-tile-call-top {
+    0%, 46%, 96%, 100% { transform: translateY(0); }
+    54% { transform: translateY(calc(var(--buddy-depth) * 0.14px)); }
+    64% { transform: translateY(calc(var(--buddy-depth) * -0.6px)); }
+    74% { transform: translateY(calc(var(--buddy-depth) * 0.1px)); }
+    82% { transform: translateY(calc(var(--buddy-depth) * -0.24px)); }
+}
+
+@keyframes buddy-tile-call-wall {
+    0%, 46%, 96%, 100% { transform: scaleY(1); }
+    54% { transform: scaleY(0.86); }
+    64% { transform: scaleY(1.6); }
+    74% { transform: scaleY(0.9); }
+    82% { transform: scaleY(1.24); }
+}
+
+@keyframes buddy-tile-slump-top {
+    0% { transform: translateY(0); }
+    30% { transform: translateY(calc(var(--buddy-depth) * -0.1px)); }
+    100% { transform: translateY(calc(var(--buddy-depth) * 0.3px)); }
+}
+
+@keyframes buddy-tile-slump-wall {
+    0% { transform: scaleY(1); }
+    30% { transform: scaleY(1.1); }
+    100% { transform: scaleY(0.7); }
+}
+
+@keyframes buddy-tile-cheer-top {
+    0%, 100% { transform: translateY(0); }
+    22% { transform: translateY(calc(var(--buddy-depth) * 0.2px)); }
+    50% { transform: translateY(calc(var(--buddy-depth) * -0.8px)); }
+    78% { transform: translateY(calc(var(--buddy-depth) * 0.12px)); }
+}
+
+@keyframes buddy-tile-cheer-wall {
+    0%, 100% { transform: scaleY(1); }
+    22% { transform: scaleY(0.8); }
+    50% { transform: scaleY(1.8); }
+    78% { transform: scaleY(0.88); }
+}
+
+[data-buddy-act='waiting'] .iso-buddy-top { animation: buddy-tile-call-top 2.8s var(--ease-breathe) var(--buddy-act-delay, 0s) infinite; }
+[data-buddy-act='waiting'] .iso-buddy-wall { animation: buddy-tile-call-wall 2.8s var(--ease-breathe) var(--buddy-act-delay, 0s) infinite; }
+[data-buddy-act='error'] .iso-buddy-top { animation: buddy-tile-slump-top 0.6s var(--ease-breathe) both; }
+[data-buddy-act='error'] .iso-buddy-wall { animation: buddy-tile-slump-wall 0.6s var(--ease-breathe) both; }
+[data-buddy-act='done'] .iso-buddy-top { animation: buddy-tile-cheer-top 0.8s var(--ease-breathe) 0.1s; }
+[data-buddy-act='done'] .iso-buddy-wall { animation: buddy-tile-cheer-wall 0.8s var(--ease-breathe) 0.1s; }
+
+/* ===== What it has in hand ===== */
+
+@keyframes buddy-dot {
+    0%, 60%, 100% { opacity: 0.25; }
+    30% { opacity: 1; }
+}
+
+@keyframes buddy-hand {
+    0%, 52%, 100% { transform: rotate(0deg); }
+    62%, 82% { transform: rotate(-14deg); }
+    72%, 92% { transform: rotate(10deg); }
+}
+
+.buddy-act-dot { animation: buddy-dot 1.4s var(--ease-breathe) calc(var(--dot) * 0.18s) infinite both; }
+.buddy-act-hand { transform-origin: 50% 90%; animation: buddy-hand 2.8s var(--ease-breathe) var(--buddy-act-delay, 0s) infinite; }
+
+/* What it holds goes where its block goes, without being squashed with it. Counted in shares of the
+   object, which is half as wide as the buddy. */
+@keyframes buddy-held-type {
+    0%, 82%, 100% { transform: translateY(0); }
+    16% { transform: translateY(14%); }
+    34% { transform: translateY(-7%); }
+    52% { transform: translateY(10%); }
+}
+
+@keyframes buddy-held-call {
+    0%, 46%, 97%, 100% { transform: translateY(0) rotate(0deg); }
+    55% { transform: translateY(20%) rotate(0deg); }
+    66% { transform: translateY(-42%) rotate(8deg); }
+    76% { transform: translateY(16%) rotate(-3deg); }
+    84% { transform: translateY(-16%) rotate(3deg); }
+    91% { transform: translateY(5%) rotate(0deg); }
+}
+
+@keyframes buddy-held-slump {
+    0% { transform: translate(0, 0); }
+    18%, 54% { transform: translate(-8%, 0); }
+    36% { transform: translate(8%, 0); }
+    100% { transform: translate(6%, 26%); }
+}
+
+@keyframes buddy-held-cheer {
+    0%, 100% { transform: translateY(0); }
+    22% { transform: translateY(24%); }
+    52% { transform: translateY(-58%); }
+    80% { transform: translateY(18%); }
+}
+
+[data-buddy-act='working'] .buddy-act-held { animation: buddy-held-type 1.2s var(--ease-breathe) var(--buddy-act-delay, 0s) infinite; }
+[data-buddy-act='waiting'] .buddy-act-held { animation: buddy-held-call 2.8s var(--ease-breathe) var(--buddy-act-delay, 0s) infinite; }
+[data-buddy-act='error'] .buddy-act-held { animation: buddy-held-slump 0.8s var(--ease-breathe) both; }
+[data-buddy-act='done'] .buddy-act-held { animation: buddy-held-cheer 0.8s var(--ease-breathe) 0.1s; }
+
+@media (prefers-reduced-motion: reduce) {
+    :is(.buddy-stage, .buddy-act-tile) *,
+    .buddy-act-dot, .buddy-act-hand { animation: none !important; transition: none !important; }
+}
+
+html[data-reduce-motion] :is(.buddy-stage, .buddy-act-tile) *,
+html[data-reduce-motion] :is(.buddy-act-dot, .buddy-act-hand) { animation: none !important; transition: none !important; }

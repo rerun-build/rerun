@@ -33,7 +33,7 @@ function closed(x: number, y: number, color = INK, size = 1) {
 }
 
 // Glasses and visors keep their frame when broken or shut, with the eyes crossed or closed inside it.
-function keepsFrame(style: BuddyEyes) {
+export function keepsFrame(style: BuddyEyes) {
     return style === 'visor' || style === 'shades' || style === 'glasses'
 }
 
@@ -369,7 +369,9 @@ export function BuddyFace({ uid, eyes, mouth, mood, depth, light, lit, tint, clo
     return (
         <>
             {lit && <EyeDefs uid={uid} y={eyeY} tint={tint} light={light} paints={eyePaints(eyes, eyesMood)} />}
-            <Eyes style={eyes} mood={eyesMood} y={eyeY} light={light} uid={uid} lit={lit} />
+            <g className="iso-buddy-lidded" style={{ transformOrigin: `${CENTER}px ${eyeY}px` }}>
+                <Eyes style={eyes} mood={eyesMood} y={eyeY} light={light} uid={uid} lit={lit} />
+            </g>
             {hasMouth && mood !== 'asleep' && <Mouth mouth={mouth} mood={mood} y={eyeY + 6.6} />}
         </>
     )

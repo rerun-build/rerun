@@ -6,6 +6,7 @@ import { Badge } from '../../primitives/badge'
 import { BLOCK_HEIGHT, DEFAULT_SPAN, DIAMOND, ISO_DIM_MS, ISO_DIM_OPACITY, ISO_HALO_COLOR, TILE_H, TILE_W, hashUnit, isoPosition, tileTopLift, tileZ } from '../iso'
 import { TileHalo } from './TileHalo'
 import { TileBuddy, buddyBadgeTop } from './TileBuddy'
+import { buddyActDelay } from './buddy/buddy-acting'
 import { TileCountdownBadge } from './TileCountdownBadge'
 import { buddyColor, buddyLook, buddyMood } from './buddy/buddy-look'
 import type { Tile } from '../types'
@@ -97,12 +98,12 @@ export const TileBlock = memo(function TileBlock({ tile, selected, hovered, isDr
     // is elsewhere. A dimmed offline tile must stay the faintest of the two, not regain its neighbour's
     // opacity.
     const blockOpacity = ghost ? 0.5 : (s.opacity ?? 1) * (tile.dimmed ? ISO_DIM_OPACITY : 1)
-    const restingBuddy = buddy && buddyMood(s) === 'idle'
+    const ownColorBuddy = buddy && buddyMood(s) !== 'asleep'
     const glow = ghost
         ? ghost.valid
             ? 'rgba(148,163,184,0.55)'
             : 'rgba(239,68,68,0.6)'
-        : restingBuddy
+        : ownColorBuddy
           ? `color-mix(in srgb, ${buddyColor(tile.id, buddyLook(s))} 60%, transparent)`
           : s.glow ?? 'transparent'
     const glowing = selected || !!ghost
@@ -174,6 +175,8 @@ export const TileBlock = memo(function TileBlock({ tile, selected, hovered, isDr
                 // 100px higher to fall back. It holds keyframe 0% (invisible, in the air) during the delay and does not
                 // outlive the animation, so the base and drag transforms take over afterwards.
                 animation: dropIn ? `agent-drop-in 1s linear ${tile.dropDelay ?? 0}ms backwards` : undefined,
+                // Read by the buddy and by the hand over its head, so the hand waves as the block hops.
+                ['--buddy-act-delay' as string]: buddy ? buddyActDelay(tile.id) : undefined,
             }}
         >
             {highlighted && <TileHalo side="back" width={AW} height={AH} depth={blockHeight + rise} offsetTop={-rise} color={haloColor} phase={hashUnit(tile.id, 11)} reducedMotion={reducedMotion} />}
@@ -186,7 +189,7 @@ export const TileBlock = memo(function TileBlock({ tile, selected, hovered, isDr
                     {/* 2.5 iterations: ends exactly on keyframe 50% (opacity 1 = base), so the freeze is invisible and no
                         fill-mode is needed. */}
                     <span className="flex" style={{ animation: anim('agent-waiting-dot 1.5s ease-in-out 2.5') }}>
-                        <HandIcon className="size-3 text-info" />
+                        <HandIcon className="buddy-act-hand size-3 text-foreground" />
                     </span>
                 </div>
             )}
@@ -354,7 +357,7 @@ export const TileBlock = memo(function TileBlock({ tile, selected, hovered, isDr
             {/* Ping rings. `both` is not cosmetic: the keyframe ends at opacity 0 but the base is 1, so without
                 forwards the ring would reappear as a permanent outline, and backwards holds 0% during the second
                 ring's delay. Canonical "duration, delay" order so the iteration count parses unambiguously. */}
-            {s.pingRings && (
+            {s.pingRings && !buddy && (
                 <>
                     <div
                         key={`ping-a-${pingCycle}`}

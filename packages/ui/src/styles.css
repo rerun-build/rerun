@@ -3,6 +3,8 @@
 
 @import "./theme.css";
 @import "./iso-grid/styles.css";
+@import "./iso-grid/acting.css";
+@import "./iso-grid/acting-tools.css";
 @import "./foreman/styles.css";
 @import "./screen-control/styles.css";
 

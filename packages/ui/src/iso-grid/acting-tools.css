@@ -1,0 +1,199 @@
+/* The gestures of a coworker with a tool in hand (BuddyTool): its object, its gaze and its body play on
+   one beat, so its eyes stay on what its hands do. An object moves in shares of its own box. */
+
+/* ===== Writing: the pencil draws the line, the eyes ride its tip ===== */
+@keyframes buddy-tool-write-pencil {
+    0%, 4% { transform: translate(0, 0); }
+    12% { transform: translate(5%, -4%); }
+    20% { transform: translate(10%, 0); }
+    28% { transform: translate(16%, -4%); }
+    36% { transform: translate(21%, 1%); }
+    44% { transform: translate(27%, -4%); }
+    52% { transform: translate(33%, 0); }
+    60% { transform: translate(40%, 0); }
+    72% { transform: translate(34%, -14%); }
+    90% { transform: translate(4%, -12%); }
+    100% { transform: translate(0, 0); }
+}
+
+@keyframes buddy-tool-write-line {
+    0%, 4% { transform: scaleX(0); opacity: 1; }
+    20% { transform: scaleX(0.25); }
+    36% { transform: scaleX(0.52); }
+    52% { transform: scaleX(0.82); }
+    60%, 80% { transform: scaleX(1); opacity: 1; }
+    92% { transform: scaleX(1); opacity: 0; }
+    100% { transform: scaleX(0); opacity: 0; }
+}
+
+@keyframes buddy-gaze-write {
+    0%, 4%, 100% { transform: translate(calc(var(--gaze-x) * var(--gaze-reads, 1) * 2), calc(var(--gaze-y) * 4)); }
+    60% { transform: translate(calc(var(--gaze-x) * var(--gaze-reads, 1) * 7), calc(var(--gaze-y) * 4)); }
+    76% { transform: translate(calc(var(--gaze-x) * var(--gaze-reads, 1) * 5), calc(var(--gaze-y) * 1)); }
+}
+
+@keyframes buddy-body-write {
+    0%, 100% { transform: rotate(2deg); }
+    60% { transform: rotate(4deg); }
+    76% { transform: translateY(-2%) rotate(2deg); }
+}
+
+[data-buddy-act='writing'] .buddy-tool-pencil { animation: buddy-tool-write-pencil 2.4s linear infinite; }
+[data-buddy-act='writing'] .buddy-tool-line { animation: buddy-tool-write-line 2.4s linear infinite; }
+[data-buddy-act='writing'] .buddy-act-gaze { animation: buddy-gaze-write 2.4s var(--ease-breathe) infinite; }
+[data-buddy-act='writing'] .buddy-act-figure { animation: buddy-body-write 2.4s var(--ease-breathe) infinite; }
+
+/* ===== Reading: two lines, then the page turns ===== */
+@keyframes buddy-tool-read-leaf {
+    0%, 78% { transform: scaleX(1); opacity: 0; }
+    79% { transform: scaleX(1); opacity: 1; }
+    95% { transform: scaleX(-1); opacity: 1; }
+    96%, 100% { transform: scaleX(-1); opacity: 0; }
+}
+
+@keyframes buddy-gaze-page {
+    0%, 6%, 100% { transform: translate(calc(var(--gaze-x) * var(--gaze-reads, 1) * 1), calc(var(--gaze-y) * 2)); }
+    32%, 36% { transform: translate(calc(var(--gaze-x) * var(--gaze-reads, 1) * 7), calc(var(--gaze-y) * 2)); }
+    42%, 46% { transform: translate(calc(var(--gaze-x) * var(--gaze-reads, 1) * 1), calc(var(--gaze-y) * 5)); }
+    72%, 80% { transform: translate(calc(var(--gaze-x) * var(--gaze-reads, 1) * 7), calc(var(--gaze-y) * 5)); }
+}
+
+@keyframes buddy-body-read {
+    0%, 100% { transform: rotate(1.5deg); }
+    50% { transform: translateY(1%) rotate(3deg); }
+}
+
+[data-buddy-act='reading'] .buddy-tool-leaf { animation: buddy-tool-read-leaf 4.2s var(--ease-breathe) infinite; }
+[data-buddy-act='reading'] .buddy-act-gaze { animation: buddy-gaze-page 4.2s var(--ease-breathe) infinite; }
+[data-buddy-act='reading'] .buddy-act-figure { animation: buddy-body-read 4.2s var(--ease-breathe) infinite; }
+
+/* ===== Searching: the lens sweeps in front of its eyes, which follow ===== */
+@keyframes buddy-tool-search-lens {
+    0%, 24%, 100% { transform: translate(-30%, 0) rotate(-6deg); }
+    12% { transform: translate(-27%, -4%) rotate(-3deg); }
+    42%, 72% { transform: translate(30%, 0) rotate(6deg); }
+    57% { transform: translate(27%, -4%) rotate(3deg); }
+    86% { transform: translate(0, 10%) rotate(0deg); }
+}
+
+@keyframes buddy-gaze-search {
+    0%, 24%, 100% { transform: translate(calc(var(--gaze-x) * var(--gaze-reads, 1) * -5), 0); }
+    42%, 72% { transform: translate(calc(var(--gaze-x) * var(--gaze-reads, 1) * 5), 0); }
+    86% { transform: translate(0, calc(var(--gaze-y) * 2)); }
+}
+
+@keyframes buddy-body-search {
+    0%, 100% { transform: rotate(-3deg); }
+    54% { transform: rotate(3deg); }
+}
+
+[data-buddy-act='searching'] .buddy-tool-lens { animation: buddy-tool-search-lens 3.2s var(--ease-breathe) infinite; }
+[data-buddy-act='searching'] .buddy-act-gaze { animation: buddy-gaze-search 3.2s var(--ease-breathe) infinite; }
+[data-buddy-act='searching'] .buddy-act-figure { animation: buddy-body-search 3.2s var(--ease-breathe) infinite; }
+
+/* ===== Running a command: it types, the line fills, it is sent ===== */
+@keyframes buddy-tool-run-typed {
+    0% { transform: scaleX(0.12); }
+    14% { transform: scaleX(0.3); }
+    28% { transform: scaleX(0.52); }
+    42% { transform: scaleX(0.7); }
+    56%, 74% { transform: scaleX(1); opacity: 1; }
+    82%, 90% { transform: scaleX(1); opacity: 0; }
+    91% { transform: scaleX(0.12); opacity: 0; }
+    100% { transform: scaleX(0.12); opacity: 1; }
+}
+
+@keyframes buddy-gaze-run {
+    0%, 100% { transform: translate(calc(var(--gaze-x) * var(--gaze-reads, 1) * 4), calc(var(--gaze-y) * 4)); }
+    56%, 74% { transform: translate(calc(var(--gaze-x) * var(--gaze-reads, 1) * 7), calc(var(--gaze-y) * 4)); }
+    84% { transform: translate(calc(var(--gaze-x) * var(--gaze-reads, 1) * 5), 0); }
+}
+
+@keyframes buddy-body-run {
+    0%, 14%, 28%, 42%, 56%, 100% { transform: scale(1, 1); }
+    7%, 21%, 35%, 49% { transform: scale(1.04, 0.93); }
+    72% { transform: scale(0.99, 1.03); }
+    80% { transform: scale(1.06, 0.88); }
+    90% { transform: scale(1, 1); }
+}
+
+[data-buddy-act='running'] .buddy-tool-typed { animation: buddy-tool-run-typed 2s steps(1, jump-end) infinite; }
+[data-buddy-act='running'] .buddy-act-gaze { animation: buddy-gaze-run 2s var(--ease-breathe) infinite; }
+[data-buddy-act='running'] .buddy-act-figure { animation: buddy-body-run 2s var(--ease-breathe) infinite; }
+
+/* ===== Clicking: the pointer travels, presses, and a ring says it landed ===== */
+@keyframes buddy-tool-click-cursor {
+    0%, 100% { transform: translate(18%, 16%) scale(1); }
+    34%, 40% { transform: translate(0, 0) scale(1); }
+    46% { transform: translate(0, 0) scale(0.84); }
+    54%, 70% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes buddy-tool-click-ring {
+    0%, 45% { transform: scale(0.2); opacity: 0; }
+    47% { transform: scale(0.3); opacity: 1; }
+    68%, 100% { transform: scale(1.25); opacity: 0; }
+}
+
+@keyframes buddy-gaze-click {
+    0%, 100% { transform: translate(calc(var(--gaze-x) * var(--gaze-reads, 1) * 8), calc(var(--gaze-y) * 6)); }
+    34%, 70% { transform: translate(calc(var(--gaze-x) * var(--gaze-reads, 1) * 5), 0); }
+}
+
+@keyframes buddy-body-click {
+    0%, 40%, 54%, 100% { transform: scale(1, 1) rotate(1deg); }
+    46% { transform: scale(1.05, 0.92) rotate(1deg); }
+}
+
+[data-buddy-act='clicking'] .buddy-tool-cursor { animation: buddy-tool-click-cursor 2.2s var(--ease-breathe) infinite; }
+[data-buddy-act='clicking'] .buddy-tool-ring { animation: buddy-tool-click-ring 2.2s var(--ease-breathe) infinite; }
+[data-buddy-act='clicking'] .buddy-act-gaze { animation: buddy-gaze-click 2.2s var(--ease-breathe) infinite; }
+[data-buddy-act='clicking'] .buddy-act-figure { animation: buddy-body-click 2.2s var(--ease-breathe) infinite; }
+
+/* ===== Sending: it aims, throws, and watches it go ===== */
+@keyframes buddy-tool-send-plane {
+    0% { transform: translate(-14%, 14%) scale(0.7); opacity: 0; }
+    14%, 26% { transform: translate(0, 0) scale(1); opacity: 1; }
+    38% { transform: translate(-10%, 8%) rotate(4deg); opacity: 1; }
+    62% { transform: translate(46%, -44%) rotate(-4deg); opacity: 1; }
+    72%, 100% { transform: translate(66%, -62%) scale(0.8) rotate(-6deg); opacity: 0; }
+}
+
+@keyframes buddy-gaze-send {
+    0%, 26%, 100% { transform: translate(calc(var(--gaze-x) * var(--gaze-reads, 1) * 5), calc(var(--gaze-y) * 1)); }
+    38% { transform: translate(calc(var(--gaze-x) * var(--gaze-reads, 1) * 4), calc(var(--gaze-y) * 3)); }
+    64%, 82% { transform: translate(calc(var(--gaze-x) * var(--gaze-reads, 1) * 8), calc(var(--gaze-y) * -8)); }
+}
+
+@keyframes buddy-body-send {
+    0%, 26%, 100% { transform: rotate(0deg) scale(1, 1); }
+    38% { transform: rotate(-5deg) scale(1.03, 0.94); }
+    54% { transform: rotate(6deg) scale(0.99, 1.04); }
+    78% { transform: rotate(1deg) scale(1, 1); }
+}
+
+[data-buddy-act='sending'] .buddy-tool-plane { animation: buddy-tool-send-plane 2.6s var(--ease-breathe) infinite; }
+[data-buddy-act='sending'] .buddy-act-gaze { animation: buddy-gaze-send 2.6s var(--ease-breathe) infinite; }
+[data-buddy-act='sending'] .buddy-act-figure { animation: buddy-body-send 2.6s var(--ease-breathe) infinite; }
+
+/* ===== Using a tool: two turns of the wrench ===== */
+@keyframes buddy-tool-use-wrench {
+    0%, 12%, 100% { transform: rotate(0deg); }
+    34%, 40% { transform: rotate(-32deg); }
+    54% { transform: rotate(0deg); }
+    76%, 84% { transform: rotate(-32deg); }
+}
+
+@keyframes buddy-gaze-use {
+    0%, 12%, 54%, 100% { transform: translate(calc(var(--gaze-x) * var(--gaze-reads, 1) * 5), calc(var(--gaze-y) * 3)); }
+    34%, 76% { transform: translate(calc(var(--gaze-x) * var(--gaze-reads, 1) * 7), 0); }
+}
+
+@keyframes buddy-body-use {
+    0%, 12%, 54%, 100% { transform: rotate(0deg) scale(1, 1); }
+    34%, 76% { transform: rotate(-3deg) scale(1.03, 0.95); }
+}
+
+[data-buddy-act='using'] .buddy-tool-wrench { animation: buddy-tool-use-wrench 2.4s var(--ease-breathe) infinite; }
+[data-buddy-act='using'] .buddy-act-gaze { animation: buddy-gaze-use 2.4s var(--ease-breathe) infinite; }
+[data-buddy-act='using'] .buddy-act-figure { animation: buddy-body-use 2.4s var(--ease-breathe) infinite; }
