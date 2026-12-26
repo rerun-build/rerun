@@ -93,11 +93,21 @@ describe('a suspended organization’s address', () => {
 })
 
 describe('Rerun’s own address', () => {
-    it.each(['app.rerun.build', 'staging.rerun.build', 'localhost:3050'])('%s is untouched: no frame rule, no lookup', async host => {
+    it.each(['app.rerun.build', 'staging.rerun.build', 'localhost:3050'])('%s is framed by itself alone, without a lookup', async host => {
         const response = await proxy(request(host, '/'))
-        expect(response.headers.get('content-security-policy')).toBeNull()
+        expect(response.headers.get('content-security-policy')).toBe("frame-ancestors 'self'")
         expect(mocks.organizationOfHost).not.toHaveBeenCalled()
         expect(mocks.updateSession).toHaveBeenCalledWith(expect.anything(), { kind: 'rerun' })
+    })
+
+    it('lets the portals a self-hosted install names frame it, and nothing that is not an origin', async () => {
+        vi.stubEnv('RERUN_FRAME_ANCESTORS', 'https://intranet.example.com/home, javascript:alert(1) not-a-url http://portal.local:8080')
+        const response = await proxy(request('app.rerun.build', '/settings'))
+        expect(response.headers.get('content-security-policy')).toBe("frame-ancestors 'self' https://intranet.example.com http://portal.local:8080")
+    })
+
+    it('sets no frame rule on the API', async () => {
+        expect((await proxy(request('app.rerun.build', '/api/chat', { method: 'POST' }))).headers.get('content-security-policy')).toBeNull()
     })
 
     it('marks no page where organizations have no address', async () => {
@@ -110,6 +120,36 @@ describe('Rerun’s own address', () => {
     it('fails closed when the organization of a host cannot be read', async () => {
         mocks.organizationOfHost.mockRejectedValue(new Error('down'))
         await expect(proxy(request('nordlys.rerun.work', '/'))).rejects.toThrow('down')
+    })
+})
+
+describe('the public demos', () => {
+    it.each(['/demo/app', '/demo/console', '/demo/console/steps', '/demo/console/preview/app'])('%s are framed by rerun.build and read no session', async path => {
+        const response = await proxy(request('app.rerun.build', path))
+        expect(response.status).toBe(200)
+        expect(response.headers.get('content-security-policy')).toBe("frame-ancestors 'self' https://rerun.build http://localhost:*")
+        expect(response.headers.get('x-robots-tag')).toBe('noindex, nofollow')
+        expect(mocks.updateSession).not.toHaveBeenCalled()
+    })
+
+    it('are framed by no local port in production', async () => {
+        vi.stubEnv('NODE_ENV', 'production')
+        expect((await proxy(request('app.rerun.build', '/demo/app'))).headers.get('content-security-policy')).toBe("frame-ancestors 'self' https://rerun.build")
+    })
+
+    it('open before the staging password', async () => {
+        vi.stubEnv('STAGING_PASSWORD', 'secret')
+        expect((await proxy(request('staging.rerun.build', '/demo/console'))).status).toBe(200)
+        expect((await proxy(request('staging.rerun.build', '/'))).status).toBe(401)
+    })
+
+    it('send a post the usual way, its session read', async () => {
+        await proxy(request('app.rerun.build', '/demo/app', { method: 'POST', headers: { 'next-action': 'abc' } }))
+        expect(mocks.updateSession).toHaveBeenCalled()
+    })
+
+    it('do not exist on an organization’s address', async () => {
+        expect((await proxy(request('nordlys.rerun.work', '/demo/app'))).status).toBe(404)
     })
 })
 

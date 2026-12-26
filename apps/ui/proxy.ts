@@ -12,6 +12,8 @@ import {
     siteFileExists,
 } from '@/lib/published/gate'
 import { HOST_UNAVAILABLE_ROUTE, isRerunOnlyPath } from '@/lib/brand/host-paths'
+import { isDemoPath } from '@/lib/demo/paths'
+import { appFramePolicy, demoFramePolicy } from '@/lib/frame-ancestors'
 import { organizationRootDomain } from '@/lib/brand/root-domain'
 import { hostSite } from '@/lib/brand/site'
 import { PUBLISHED_SITE_ROUTE, publishedSiteOrigin } from '@/lib/published/host'
@@ -129,6 +131,7 @@ export async function proxy(request: NextRequest) {
         if (site.suspended) return unavailableHost(request)
     }
 
+    if (isDemoPath(request.nextUrl.pathname) && (request.method === 'GET' || request.method === 'HEAD')) return demoPage()
     if (isGatedPath(request.nextUrl.pathname, APP_GATED_PATHS)) return brandGate(request)
 
     const stagingGate = stagingGateVerdict({
@@ -144,8 +147,17 @@ export async function proxy(request: NextRequest) {
     }
 
     const response = await updateSession(markPage(withDesktopShellPreview(request)), site)
-    // Nobody frames an organization's app but itself: its address is the only sign of whose it is.
-    if (site.kind === 'organization' && !request.nextUrl.pathname.startsWith('/api/')) response.headers.set('Content-Security-Policy', "frame-ancestors 'self'")
+    if (!request.nextUrl.pathname.startsWith('/api/')) response.headers.set('Content-Security-Policy', appFramePolicy(site.kind))
+    return response
+}
+
+// The public demos rerun.build frames read no session, provision nobody and stay out of search engines.
+// They answer before the staging gate: the landing of staging frames them too. Only their pages: a post
+// to them (a server action) goes the usual way, its session read.
+function demoPage(): NextResponse {
+    const response = NextResponse.next()
+    response.headers.set('Content-Security-Policy', demoFramePolicy())
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow')
     return response
 }
 

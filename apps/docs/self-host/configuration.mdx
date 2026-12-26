@@ -21,6 +21,7 @@ Rerun reads its settings from `.env` at the root of your clone. `.env.example` l
 | --- | --- | --- | --- |
 | `NEXT_PUBLIC_APP_URL` | Required | `http://localhost:3000` in `.env.example` | The address people open in their browser, without a trailing slash. Sign-in links, invitations, unsubscribe links and the servers you pair all point there. Baked in by the build. |
 | `RERUN_APP_PORT` | Optional | `3000` | The port of this machine docker compose publishes the app on. |
+| `RERUN_FRAME_ANCESTORS` | Optional | empty | The sites allowed to show the app inside a frame, such as an intranet portal: origins separated by commas or spaces (`https://intranet.example.com`). Empty: the app only frames itself, and every other site gets a blank frame. Read on each request. |
 
 ## Supabase
 

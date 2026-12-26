@@ -16,6 +16,14 @@ export function landingUrl(path: string): string {
     return `${base}${path}`
 }
 
+export const LANDING_ORIGIN = new URL(landingUrl('/')).origin
+const LOCAL_ORIGIN = /^http:\/\/localhost:\d+$/
+
+// The landing, and outside production any local port, where the site runs while it is developed.
+export function isLandingOrigin(origin: string): boolean {
+    return origin === LANDING_ORIGIN || (process.env.NODE_ENV !== 'production' && LOCAL_ORIGIN.test(origin))
+}
+
 // A path of the landing, never a URL: an open redirect would let anyone send a buyer elsewhere.
 const LANDING_PATH = /^\/[\w-]+(\/[\w-]+)*$/
 

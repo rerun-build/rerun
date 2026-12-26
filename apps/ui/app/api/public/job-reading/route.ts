@@ -3,6 +3,7 @@ import { EMPTY_READING, MAX_READABLE_LENGTH, MIN_READABLE_LENGTH, type JobReadin
 import { readAgentJob } from '@/lib/ai/read-agent-job'
 import { createReadingLimiter } from '@/lib/new-agent/public-reading-limit'
 import { readerCatalog } from '@/lib/new-agent/reader-catalog'
+import { isLandingOrigin } from '@/lib/site'
 
 // What the landing page's composer reads in the job a visitor describes: the same reading as the
 // New agent dialog, for someone who has no account yet. The body is the description as plain text,
@@ -11,18 +12,13 @@ import { readerCatalog } from '@/lib/new-agent/reader-catalog'
 // It never fails: a refused caller, a slow model or an unreadable reply all answer an empty reading,
 // since the composer sends its visitor to the app just as well with nothing read.
 
-const LANDING_ORIGIN = new URL(process.env.NEXT_PUBLIC_LANDING_URL ?? 'https://rerun.build').origin
-const LOCAL_ORIGIN = /^http:\/\/localhost:\d+$/
-
 const CACHE_MAX = 500
 const cache = new Map<string, JobReading>()
 const allow = createReadingLimiter()
 
 function allowedOrigin(request: Request): string | null {
     const origin = request.headers.get('origin')
-    if (!origin) return null
-    if (origin === LANDING_ORIGIN) return origin
-    return process.env.NODE_ENV !== 'production' && LOCAL_ORIGIN.test(origin) ? origin : null
+    return origin && isLandingOrigin(origin) ? origin : null
 }
 
 function caller(request: Request): string {
