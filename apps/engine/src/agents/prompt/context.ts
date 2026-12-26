@@ -1,6 +1,7 @@
 import type { Provider } from '@rerun/contracts'
 import { buildBrainSection, buildForemanBrainSection } from '../../brain/prompt.js'
 import { runBrainReader } from '../../brain/reader.js'
+import { boxHasRoutines, boxHasTriggers } from '../../brand/brand.js'
 import { readAgentDbSchema } from '../../db/agentDb.js'
 import { listMembers, type Member } from '../../db/repos/members.js'
 import { readSharedDbSchema } from '../../db/sharedDb.js'
@@ -82,8 +83,8 @@ export async function readPromptContext(kind: PromptKind, { agent, trigger, prov
 
     const [skillIndex, scheduleIndex, triggerIndex, memoryIndex, mcpIndex, dbSchema, sharedDbSchema, brain, held, paidDataShown, computers, computerLink, members] = await Promise.all([
         read('skills', tools.skills, () => buildSkillIndex(agent.id), ''),
-        read('scheduled_tasks', tools.schedule, () => buildScheduleIndex(agent.id), ''),
-        read('webhook_triggers', !checkin && tools.trigger, () => buildTriggerIndex(agent.id), ''),
+        read('scheduled_tasks', tools.schedule && boxHasRoutines(), () => buildScheduleIndex(agent.id), ''),
+        read('webhook_triggers', !checkin && tools.trigger && boxHasTriggers(), () => buildTriggerIndex(agent.id), ''),
         read('memory_index', tools.memory, () => buildMemoryIndex(agent.id), ''),
         read('connected_services', !checkin, () => heldBack.then(held => buildMcpIndex(agent, provider, held.mcp, held.unreachableMcp)), ''),
         read('database', !checkin && tools.db, () => readAgentDbSchema(agent.id), ''),

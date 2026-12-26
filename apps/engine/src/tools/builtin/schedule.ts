@@ -45,6 +45,12 @@ const createInput = z.object({
     inThisConversation: z.boolean().optional().describe('Required from a chat: true runs it in this conversation as its follow-up, false in a thread of its own.'),
 })
 
+const CHECK_IN_CREATE_DESCRIPTION =
+    'Set a check-in: a promise to come back to something, runAt (ISO 8601) for once or cron to recur. When it fires you wake in a check-in, which only reads, and you write to the person only if there is something to say. The body says what you will look at and for whom. Routines are off in this workspace: a check-in is the only thing you can schedule.'
+
+// What a promise to come back takes: no model, no script, never the conversation it was made in.
+const checkInCreateInput = createInput.pick({ name: true, description: true, body: true, cron: true, runAt: true, timezone: true })
+
 // Only the Chief of Staff keeps a promise this way.
 const foremanCreateInput = createInput.extend({
     checkIn: z.boolean().optional().describe('true for a promise to come back to something: when it fires you wake in a check-in, which only reads, and you write to the person only if there is something to say. The body says what you will look at and for whom.'),
@@ -101,7 +107,9 @@ async function computerLabel(runsOn: string): Promise<string> {
     return view ? `#${view.handle}` : runsOn
 }
 
-export function scheduleTools(ctx: RunContext): ToolSet {
+// `checkInsOnly`: the organization switched routines off, and the Chief of Staff still keeps its
+// promises to come back to something. It reads its routines and creates nothing else.
+export function scheduleTools(ctx: RunContext, { checkInsOnly = false }: { checkInsOnly?: boolean } = {}): ToolSet {
     const id = ctx.agent.id
     const foreman = ctx.agent.config.kind === 'foreman'
     const workspaceTimezone = validTimeZone(ctx.agent.config.timezone)
@@ -143,7 +151,7 @@ export function scheduleTools(ctx: RunContext): ToolSet {
         ].filter(Boolean)
         return notes.length ? `Created schedule ${schedule.slug}: ${notes.join('; ')}` : `Created schedule ${schedule.slug}`
     }
-    return {
+    const tools = {
         schedule_list: tool({
             description: 'List your scheduled tasks (cron and one-shot), without their bodies: read one in full with schedule_get.',
             inputSchema: z.object({}),
@@ -269,5 +277,11 @@ export function scheduleTools(ctx: RunContext): ToolSet {
                 return `Deleted schedule ${slug}`
             },
         }),
+    }
+    if (!checkInsOnly) return tools
+    return {
+        schedule_list: tools.schedule_list,
+        schedule_get: tools.schedule_get,
+        schedule_create: tool({ description: CHECK_IN_CREATE_DESCRIPTION, inputSchema: checkInCreateInput, execute: ({ name, description, body, cron, runAt, timezone }) => create({ name, description, body, cron, runAt, timezone, checkIn: true, inThisConversation: false }) }),
     }
 }

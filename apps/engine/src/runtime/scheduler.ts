@@ -2,8 +2,8 @@ import { bestEffort, FOREMAN_AGENT_ID } from '@rerun/contracts'
 import { automationModel } from '../agents/availability.js'
 import { listAgentIdsOnDisk } from '../agents/loader.js'
 import { getAgent } from '../agents/registry.js'
-import { boxHasChiefOfStaff } from '../brand/brand.js'
-import { deleteFiredOneOff, listSchedules, markFired, type Schedule } from '../schedules/loader.js'
+import { boxBrand, boxHasChiefOfStaff, boxHasRoutines, refreshBrand } from '../brand/brand.js'
+import { deleteFiredOneOff, listSchedules, markFired, setScheduleEnabled, type Schedule } from '../schedules/loader.js'
 import { buildScheduledRunMessage } from '../schedules/message.js'
 import { fireScript } from '../schedules/script-run.js'
 import { SCRIPT_RUN_SESSION_ID } from '../db/repos/runs.js'
@@ -182,8 +182,25 @@ async function fire(agentId: string, schedule: Schedule): Promise<void> {
     }
 }
 
+// A routine due while its organization has routines off is let go rather than kept for later: a
+// recurring one waits for its next time from now, a one-off is switched off. Turned back on, nothing
+// catches up on what was missed. A check-in is the Chief of Staff's own promise, not a routine.
+// What `fireSchedule` runs as a check-in: a promise of the Chief of Staff outside the conversation it
+// was made in. One run in the chat would be a whole turn, a routine like any other.
+const keptPromise = (kind: string | undefined, schedule: Schedule): boolean => schedule.checkIn && kind === 'foreman' && !schedule.conversationId
+
+async function letGo(agentId: string, schedule: Schedule, now: Date): Promise<void> {
+    logger.debug({ agent: agentId, schedule: schedule.slug }, 'scheduled run skipped: routines are off for this workspace')
+    await setScheduleEnabled(agentId, schedule.slug, !schedule.runAt, schedule.runAt ? undefined : now.toISOString()).catch(err => logger.warn({ agent: agentId, schedule: schedule.slug, err }, 'letting go of a routine failed'))
+}
+
 async function tick(): Promise<void> {
     const now = new Date()
+    // Only a run that starts asks the hub otherwise, and with routines off none does: the switch is
+    // read here too, and holds from the next tick. Only an organization switches it off, and a machine
+    // that joins one hears of it from the first run that starts there.
+    if (boxBrand().whiteLabel) void refreshBrand()
+    const routinesOn = boxHasRoutines()
     let agentIds: string[]
     try {
         agentIds = await listAgentIdsOnDisk()
@@ -218,7 +235,9 @@ async function tick(): Promise<void> {
         // it and race for the screen. Coworkers still fire beside each other.
         void (async () => {
             for (const schedule of schedules) {
-                if (isDue(schedule, now)) await fire(agentId, schedule)
+                if (!isDue(schedule, now)) continue
+                if (routinesOn || keptPromise(agent.config.kind, schedule)) await fire(agentId, schedule)
+                else await letGo(agentId, schedule, now)
             }
         })()
     }

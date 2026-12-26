@@ -394,3 +394,16 @@ describe('a model that fills every optional field (RER-519)', () => {
         expect((await readSchedule(id, 'bare-inbox-checks')).kind).toBe('script')
     })
 })
+
+// RER-1706: with routines off, the Chief of Staff still keeps a promise to come back, and only that.
+describe('the check-ins left while routines are off', () => {
+    const foreman = { ...ctx, agent: { ...ctx.agent, id: 'checkins-only', config: { ...ctx.agent.config, kind: 'foreman' } } }
+    const checkIns = scheduleTools(foreman, { checkInsOnly: true })
+
+    it('creates a check-in and nothing else, outside the conversation', async () => {
+        expect(Object.keys(checkIns).sort()).toEqual(['schedule_create', 'schedule_get', 'schedule_list'])
+        expect(await run('schedule_create', { name: 'Look at the launch', description: 'Promise', body: 'Check the launch numbers for Ana.', runAt: '2027-01-04T09:00:00.000Z', model: 'claude-opus-4-8', script: { folder: 'shared' }, inThisConversation: true }, checkIns)).toContain('it wakes you in a check-in')
+        const saved = await readSchedule('checkins-only', engineSlug('Look at the launch'))
+        expect([saved.checkIn, saved.conversationId, saved.kind, saved.model]).toEqual([true, null, 'instruction', null])
+    })
+})

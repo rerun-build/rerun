@@ -74,6 +74,22 @@ describe('buildTools', () => {
         expect(await namesOf(ctxWith({ kind: 'foreman' }, { readOnly: true }))).toEqual(expect.arrayContaining(conversation))
     })
 
+    // RER-1706: an organization that switched routines off for its client left the coworkers their tools.
+    it('gives no routine tool while routines are off, and no trigger tool while incoming webhooks are off', async () => {
+        const sent = () => namesOf(ctxWith()).then(names => [familyTools.schedule, familyTools.trigger].map(tools => tools.filter(name => names.includes(name))))
+        state.routines = false
+        expect(await sent()).toEqual([[], familyTools.trigger])
+        Object.assign(state, { routines: true, triggers: false })
+        expect(await sent()).toEqual([familyTools.schedule, []])
+    })
+
+    it('leaves the Chief of Staff its check-ins alone while routines are off', async () => {
+        state.routines = false
+        const names = await namesOf(ctxWith({ kind: 'foreman' }, { permissions: new Set(['coworkers.edit', 'coworkers.create', 'chiefOfStaff.configure']) }))
+        expect(names).toEqual(expect.arrayContaining(['schedule_create', 'schedule_list', 'schedule_get']))
+        for (const name of ['schedule_update', 'schedule_edit', 'schedule_delete']) expect(names, name).not.toContain(name)
+    })
+
     it('drops a family when its switch is off, and nothing else', async () => {
         const allOn = Object.fromEntries(TOOL_KEYS.map(key => [key, true]))
         const all = await namesOf(ctxWith({ tools: allOn }, { callTargets: [{ id: 'peer', name: 'Peer' }] }))

@@ -275,9 +275,14 @@ On each run the system prompt is assembled (`src/agents/systemPrompt.ts`) from t
 
 The product is named in it by the brand of the workspace (`src/brand/brand.ts`). The engine asks the app
 for it with its key (`GET {RERUN_HUB_BASE_URL}/api/engines/brand`), at most once a minute, as a run
-starts, whatever started it, and as the screen of a coworker opens. It keeps the answer (name, support
-email, color and icon address) in `brand.json`, and goes on with the last one when the app does not answer
-or predates the route. A text of the engine a model or a person reads names the product through
+starts, whatever started it, on each tick of the scheduler on an organization's machine, and as the screen of a coworker opens. It keeps
+the answer (name, support email, color and icon address, and under an organization's brand whether the
+workspace has its Chief of Staff, routines and incoming webhooks) in `brand.json`, and goes on with the
+last one when the app does not answer or predates the route. With routines off, no coworker is given the
+routine tools nor sees its routines (the Chief of Staff keeps `schedule_create` for its check-ins only), and the scheduler runs none of them: a routine due meanwhile is let go
+(a recurring one waits for its next time, a one-off is switched off), so turning them back on catches up on
+nothing. Check-ins of the Chief of Staff still run. With incoming webhooks off, no coworker is given the
+trigger tools, and the app answers 404 at the address of every trigger. A text of the engine a model or a person reads names the product through
 `productText` or `productName`, which leave it untouched for Rerun; tool names, environment variables and
 paths never change.
 

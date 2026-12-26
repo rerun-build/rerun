@@ -22,6 +22,8 @@ export const registryState = {
     desktop: true,
     capture: true,
     hubAnswer: undefined as string | undefined,
+    routines: true,
+    triggers: true,
 }
 
 export function resetRegistryState() {
@@ -34,6 +36,8 @@ export function resetRegistryState() {
     registryState.desktop = true
     registryState.capture = true
     registryState.hubAnswer = undefined
+    registryState.routines = true
+    registryState.triggers = true
 }
 
 // The fake pool hands back one server, `registryState.mcpServer`, holding the tools of
@@ -68,3 +72,10 @@ vi.mock('../../runtime/hub.js', async importOriginal => {
     const actual = await importOriginal<typeof import('../../runtime/hub.js')>()
     return { ...actual, callHub: (...args: Parameters<typeof actual.callHub>) => (registryState.hubAnswer === undefined ? actual.callHub(...args) : Promise.resolve(registryState.hubAnswer)) }
 })
+
+// What the organization of the machine left its client, as the hub told it.
+vi.mock('../../brand/brand.js', async importOriginal => ({
+    ...(await importOriginal<typeof import('../../brand/brand.js')>()),
+    boxHasRoutines: () => registryState.routines,
+    boxHasTriggers: () => registryState.triggers,
+}))

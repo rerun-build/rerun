@@ -1,5 +1,6 @@
 import type { PromptSection } from '../context.js'
 import { section } from '../section.js'
+import { boxHasRoutines } from '../../../brand/brand.js'
 
 const SKILL_PROPOSAL_REMINDER = 'A rule the user gives you for how future work should be done goes through the skill proposal described in your skills section, at the moment set there, and is never left behind a bare "noted".'
 
@@ -17,9 +18,16 @@ const PUBLISH_NOTE = 'A file that is the deliverable (a page, site or mini-app y
 
 const CALL_AGENT_NOTE = ' To put a question to one of the coworkers and wait for its answer inside this turn, use call_agent with wait set to true.'
 
+const ROUTINES_NOTE = (coworkerSchedules: boolean) =>
+    `Nothing keeps running once your turn ends, except what you schedule. A routine belongs to whoever runs it: one a coworker should run is created on that coworker${coworkerSchedules ? ' (coworker_schedules)' : ''}. schedule_create makes one of your own, which runs with nobody in front of you and none of your account tools, so it reads, searches, writes files, calls coworkers and reports, but creates and changes nothing in the workspace; say which of the two you are setting up. When you tell the user you will come back to something (a result to check, a follow-up a few days on), create in the same turn a routine of your own with checkIn set to true, whose body says what you will look at and for whom: it wakes you in a check-in. Never say you will come back without that routine.`
+
+// The organization switched routines off: the only thing left to schedule is a promise to come back.
+const NO_ROUTINES_NOTE =
+    'Nothing keeps running once your turn ends, and this workspace has no routines: neither you nor a coworker can set up a recurring or scheduled task, so say so when you are asked for one. When you tell the user you will come back to something (a result to check, a follow-up a few days on), create in the same turn a check-in with schedule_create, whose body says what you will look at and for whom: it wakes you in a check-in. Never say you will come back without that check-in.'
+
 // A run without a brief (a routine, a webhook, a coworker's call) holds no account tool to name.
-const foremanOperatingNotes = (callAgent: boolean, coworkerSchedules: boolean) =>
-    `Use tools to act. delegate_tasks hands self-contained subtasks to fresh sub-coworkers, several in one call to run them in parallel: they work in your workspace, on your files, with your shell and web, but none of the account tools, so creating, changing or installing anything on the account stays with you.${callAgent ? CALL_AGENT_NOTE : ''} Nothing keeps running once your turn ends, except what you schedule. A routine belongs to whoever runs it: one a coworker should run is created on that coworker${coworkerSchedules ? ' (coworker_schedules)' : ''}. schedule_create makes one of your own, which runs with nobody in front of you and none of your account tools, so it reads, searches, writes files, calls coworkers and reports, but creates and changes nothing in the workspace; say which of the two you are setting up. When you tell the user you will come back to something (a result to check, a follow-up a few days on), create in the same turn a routine of your own with checkIn set to true, whose body says what you will look at and for whom: it wakes you in a check-in. Never say you will come back without that routine.`
+const foremanOperatingNotes = (callAgent: boolean, coworkerSchedules: boolean, routines: boolean) =>
+    `Use tools to act. delegate_tasks hands self-contained subtasks to fresh sub-coworkers, several in one call to run them in parallel: they work in your workspace, on your files, with your shell and web, but none of the account tools, so creating, changing or installing anything on the account stays with you.${callAgent ? CALL_AGENT_NOTE : ''} ${routines ? ROUTINES_NOTE(coworkerSchedules) : NO_ROUTINES_NOTE}`
 
 const CHECKIN_OPERATING_NOTES =
     'This run is a check-in: you woke up on your own and nobody is reading as you work. Every tool you hold here reads: there is no shell, no sub-coworker, no call to a coworker, no card that asks someone, and nothing that creates, changes, sends or deletes anything. Do not try to work around that, and never say you did something you could only suggest. Read only what your decision needs, and keep the run short.'
@@ -29,6 +37,6 @@ export const operatingNotesSection: PromptSection = ({ kind, tools, learns, call
     const skillProposal = tools.skills && learns ? SKILL_PROPOSAL_REMINDER : ''
     const skillsAndMemory = tools.skills && tools.memory
     const whereItBelongs = skillsAndMemory ? `${WHERE_IT_BELONGS_NOTE} ${MISFILED_PROCEDURE_NOTE}` : ''
-    if (kind === 'foreman') return section('operating_notes', [foremanOperatingNotes(callAgent, heldTools.some(group => group.name === 'coworker_schedules')), skillProposal, whereItBelongs].filter(Boolean).join(' '))
+    if (kind === 'foreman') return section('operating_notes', [foremanOperatingNotes(callAgent, heldTools.some(group => group.name === 'coworker_schedules'), boxHasRoutines()), skillProposal, whereItBelongs].filter(Boolean).join(' '))
     return section('operating_notes', [OPERATING_NOTES, tools.hub ? PUBLISH_NOTE : '', skillProposal, whereItBelongs].filter(Boolean).join(' '))
 }

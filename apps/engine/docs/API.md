@@ -2058,6 +2058,8 @@ table. Each source stops at 20 hits, and the whole search at about 1.5 s, with `
 
 Scheduled tasks are markdown files (`agents/<id>/schedules/<slug>.md`) scanned from disk by the in-process scheduler every 30 seconds. A task is either **recurring** (`cron`) or **one-shot** (`runAt`). When due, the engine starts a fresh session and runs the task `body` as the agent's instruction, no user message needed. A **script** (`kind: "script"`) runs its `body` as a shell command instead, with no model and no session (see [Script tasks](#script-tasks)). Each fire is recorded in the `runs` table like any other run, and its completion is pushed to the app (see [Notifications](#notifications)).
 
+On a machine whose organization switched routines off for the workspace (`routines: false` from `/api/engines/brand`), the scheduler runs no routine: one due meanwhile is let go, a recurring one with its `lastRunAt` moved to that tick, a one-off switched off (`enabled: false`). Check-ins of the Chief of Staff still run, those outside the conversation they were promised in.
+
 ### `GET /agents/:id/schedules`
 
 ```json
