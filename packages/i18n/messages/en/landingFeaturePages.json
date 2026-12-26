@@ -51,15 +51,6 @@
         "items.human-in-the-loop.steps.3.ui.1": "The app's own UI label: the main button, shown in the strip under the step. Use the label the translated app shows.",
         "items.human-in-the-loop.steps.3.ui.2": "The app's own UI label: a button, shown in the strip under the step. Use the label the translated app shows.",
         "items.human-in-the-loop.steps.3.ui.3": "The app's own UI label: what a field holds (placeholder or example value), shown in the strip under the step. Use the label the translated app shows.",
-        "items.lead-data.faq.1.answer": "{monthlyCredits} is the credits Pro includes each month; {packPrice} and {packMaxPrice} are the prices of the smallest and the largest credit pack.",
-        "items.lead-data.plate.job": "Job of that example Coworker, under its name on the plate.",
-        "items.lead-data.plate.name": "Name of the example Coworker on the name plate of the demo.",
-        "items.lead-data.steps.1.ui.1": "The app's own UI label: a @handle or #computer name typed in the chat (keep the @ or #, the handle may stay as is), shown in the strip under the step. Use the label the translated app shows.",
-        "items.lead-data.steps.1.ui.2": "The app's own UI label: what a field holds (placeholder or example value), shown in the strip under the step. Use the label the translated app shows.",
-        "items.lead-data.steps.2.ui.1": "The app's own UI label: the main button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.lead-data.steps.2.ui.2": "The app's own UI label: a button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.lead-data.steps.2.ui.3": "The app's own UI label: a button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.lead-data.steps.3.ui.1": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
         "items.mobile-app.glance.tiles.widget.title": "\"Your crew\" is the name of the iOS home-screen widget, as shown in the widget gallery.",
         "items.mobile-app.top.title.1": "First half of the H1. <chip> wraps the word drawn as a chip of the app's coworkers: keep the tag around the noun.",
         "items.mobile-app.work.tiles.call.line": "A voice call with one Coworker in the mobile app. \"Call\" is the name of the conversation type in the app.",
@@ -133,9 +124,6 @@
         "mocks.desktopApp.quickAsk.hint": "Hint under the Quick ask field of the desktop app: Enter and Esc are keys.",
         "mocks.desktopApp.quickAsk.holdToTalk": "<key> wraps the name of the key drawn as a keycap (Space).",
         "mocks.desktopApp.sheetTitle": "Title of a spreadsheet open in the background of the picture.",
-        "mocks.leadData.credits": "After the total number of credits, as in \"~3.12 credits\".",
-        "mocks.leadData.intro": "{people} is a number of people.",
-        "mocks.leadData.title": "{people} is a number of people.",
         "mocks.security.form.helper": "Where to find the key in the payroll tool, then the variable it is stored as. {key} is a variable name (PAYROLL_API_KEY).",
         "mocks.yourComputer.alwaysAllow": "{program} is the name of a program (ffmpeg).",
         "mocks.yourComputer.ask": "<computer> is replaced by the name of a linked computer (#studio-pc).",
@@ -948,87 +936,6 @@
                 }
             }
         },
-        "lead-data": {
-            "crumb": "Lead & SEO data",
-            "title": "Emails, phone numbers and rankings on demand.",
-            "lede": "Your Coworker finds prospects with their work emails and phone numbers, checks search volumes and backlinks, and pays from your Rerun credits once you approve the cost.",
-            "metaTitle": "Lead Enrichment and SEO Data for AI Agents",
-            "metaDescription": "Rerun Coworkers buy work emails, phone numbers, search volumes and backlinks on your Rerun credits, after you approve the cost. Or bring Apollo or Prospeo.",
-            "caption": "The Estimated total in credits, then Approve once, Always allow or Not now.",
-            "plate": {
-                "name": "Lead Researcher",
-                "job": "Finds decision-makers to call"
-            },
-            "steps": {
-                "1": {
-                    "title": "Ask for the data",
-                    "body": "Tell the Coworker who you want to reach: a role, an industry, a town. Or ask for the keywords a competitor ranks for.",
-                    "ui": {
-                        "1": "@lead_researcher",
-                        "2": "Dentists in Lyon"
-                    }
-                },
-                "2": {
-                    "title": "Approve the cost",
-                    "body": "Before it buys, it shows the Estimated total in credits and what you have left. Approve once, or Always allow.",
-                    "ui": {
-                        "1": "Approve once",
-                        "2": "Always allow",
-                        "3": "Not now"
-                    }
-                },
-                "3": {
-                    "title": "Get the rows",
-                    "body": "It keeps what it bought in its database and shows it as a table in the chat, ready for the next Coworker.",
-                    "ui": {
-                        "1": "Database"
-                    }
-                }
-            },
-            "abilitiesTitle": "Live data, paid by the call.",
-            "abilities": {
-                "leads": {
-                    "title": "Leads with contacts",
-                    "line": "Prospects with their work emails, phone numbers and company data."
-                },
-                "seo": {
-                    "title": "SEO data",
-                    "line": "Search volumes, keyword ideas, backlinks, Google results and local businesses."
-                },
-                "social": {
-                    "title": "Public social data",
-                    "line": "Public profiles and posts on LinkedIn, TikTok, Instagram, X, YouTube, Facebook and Reddit."
-                },
-                "own-accounts": {
-                    "title": "Or your own accounts",
-                    "line": "Connect Apollo, Prospeo or Clay from the library, and the Coworker works on your own plan there."
-                }
-            },
-            "templatesTitle": "Coworkers that run on fresh data.",
-            "faq": {
-                "1": {
-                    "question": "How is paid data billed?",
-                    "answer": "Each call is paid from your Rerun credits. Pro includes {monthlyCredits} credits every month, and a credit pack, from {packPrice} to {packMaxPrice}, never expires and is drawn on once the month’s credits are spent."
-                },
-                "2": {
-                    "question": "Will a Coworker spend credits without asking?",
-                    "answer": "Not by default. It shows the estimated cost and waits for your yes. Always allow, or Spend without asking in its Capabilities, lets scheduled runs buy data while you are away. Turn it back off at any time."
-                },
-                "3": {
-                    "question": "Can I use my own Apollo, Clay or Prospeo account?",
-                    "answer": "Yes. Apollo, Prospeo and Clay are apps of the library: connect your account once and the Coworker works through it, on your plan with that provider, without spending Rerun credits."
-                },
-                "4": {
-                    "question": "Does reading LinkedIn profiles cost credits?",
-                    "answer": "Not with LinkedIn Pro: the Coworker reads LinkedIn with your account first, at no credit. It buys LinkedIn data only for what your account cannot read, or once the account is past its daily pace, and tells you why."
-                },
-                "5": {
-                    "question": "Is paid data on a self-hosted install?",
-                    "answer": "No. A self-hosted Rerun sells no data. Add providers like Apollo or Semrush there as apps or MCP servers, with your own API keys."
-                }
-            },
-            "docsLabel": "Read the paid data docs"
-        },
         "desktop-app": {
             "crumb": "Desktop app",
             "title": "Your Coworkers, one shortcut away.",
@@ -1689,19 +1596,6 @@
                 "status": "needs your go",
                 "message": "Marc asks for slots next week. Send him the three I picked?"
             }
-        },
-        "leadData": {
-            "intro": "I found {people, plural, one {# decision-maker} other {# decision-makers}} at the companies on your list. Their work emails and phone numbers are paid data, so I need your go first.",
-            "title": "Work emails and phone numbers of {people, plural, one {# decision-maker} other {# decision-makers}}",
-            "lines": {
-                "1": "Finding emails",
-                "2": "Finding phone numbers"
-            },
-            "total": "Estimated total",
-            "credits": "{count, plural, one {credit} other {credits}}",
-            "notNow": "Not now",
-            "alwaysAllow": "Always allow",
-            "approveOnce": "Approve once"
         },
         "security": {
             "ask": "To check the March payroll before the cut-off, I need to read the export in your payroll tool.",
