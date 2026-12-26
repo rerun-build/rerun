@@ -819,5 +819,72 @@
             "openSource": "开源",
             "credits": "Rerun 积分"
         }
+    },
+    "team": {
+        "title": "<nowrap><chip>AI 团队</chip></nowrap>，用起来像真正的团队。",
+        "line": "把重复的工作交出去，把时间留给真正需要您的事。",
+        "chief": "Chief of Staff",
+        "you": "您",
+        "tiles": {
+            "chief": {
+                "title": "需要时，还有 Chief of Staff。",
+                "sub": "它帮您组建团队，找对合适的同事。您也可以直接和他们沟通。"
+            },
+            "own": {
+                "title": "各有分工，各有记忆。"
+            },
+            "pass": {
+                "title": "他们彼此传递工作。"
+            },
+            "yes": {
+                "title": "敏感内容未经您同意绝不发出。"
+            }
+        },
+        "exchanges": {
+            "build": {
+                "ask": "帮我组建一个找客户的团队。",
+                "answer": "好了。{first}、{second}、{third}。"
+            },
+            "route": {
+                "ask": "这周谁回复了我们的邮件？",
+                "answer": "已向 {coworker} 确认：4 条回复，2 位想通话。"
+            }
+        },
+        "own": {
+            "memory": "记忆",
+            "skills": "技能",
+            "apps": "应用",
+            "computer": "电脑"
+        },
+        "status": {
+            "waiting": "等待中",
+            "working": "工作中",
+            "done": "已完成"
+        },
+        "approval": "给新线索发送 20 封邮件？",
+        "approved": "已批准，正在发送。",
+        "mates": {
+            "leadScout": {
+                "job": "寻找潜在客户",
+                "memory": "目标：10 到 50 人的代理机构",
+                "skill": "筛选线索",
+                "handoff": "{count, plural, other {# 条线索}}",
+                "says": "正在搜索 Google 地图…"
+            },
+            "copywriter": {
+                "job": "逐一撰写邮件",
+                "memory": "语气：简短、友好、不用术语",
+                "skill": "撰写陌生开发邮件",
+                "handoff": "{count, plural, other {# 个通话待预约}}",
+                "says": "正在写第 3/20 封邮件…"
+            },
+            "executiveAssistant": {
+                "job": "预约通话",
+                "memory": "通话：周二到周四，30 分钟",
+                "skill": "预约会议",
+                "handoff": "{count, plural, other {已预约 # 个通话}}",
+                "says": "正在预约 2 个通话…"
+            }
+        }
     }
 }

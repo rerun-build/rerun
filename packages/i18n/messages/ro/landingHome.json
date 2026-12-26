@@ -819,5 +819,72 @@
             "openSource": "Open source",
             "credits": "Credite Rerun"
         }
+    },
+    "team": {
+        "title": "<nowrap>O <chip>echipă AI</chip></nowrap> care se simte ca o echipă reală.",
+        "line": "Delegați munca repetitivă. Faceți loc pentru munca ce are cu adevărat nevoie de dumneavoastră.",
+        "chief": "Chief of Staff",
+        "you": "Dumneavoastră",
+        "tiles": {
+            "chief": {
+                "title": "Un Chief of Staff, când vă trebuie.",
+                "sub": "Vă formează echipa și întreabă coworkerul potrivit. Sau vorbiți direct cu ei."
+            },
+            "own": {
+                "title": "Fiecare cu rolul și memoria sa."
+            },
+            "pass": {
+                "title": "Își pasează munca unul altuia."
+            },
+            "yes": {
+                "title": "Nimic sensibil nu pleacă fără acordul dvs."
+            }
+        },
+        "exchanges": {
+            "build": {
+                "ask": "Fă-mi o echipă care să găsească clienți.",
+                "answer": "Gata. {first}, {second}, {third}."
+            },
+            "route": {
+                "ask": "Cine ne-a răspuns la e-mailuri săptămâna asta?",
+                "answer": "Am verificat cu {coworker}: 4 răspunsuri, 2 vor un apel."
+            }
+        },
+        "own": {
+            "memory": "Memorie",
+            "skills": "Skill-uri",
+            "apps": "Aplicații",
+            "computer": "Computer"
+        },
+        "status": {
+            "waiting": "În așteptare",
+            "working": "Lucrează",
+            "done": "Gata"
+        },
+        "approval": "Trimit 20 de e-mailuri noilor lead-uri?",
+        "approved": "Aprobat. Se trimite acum.",
+        "mates": {
+            "leadScout": {
+                "job": "Găsește lead-urile",
+                "memory": "Țintă: agenții de 10 la 50 de oameni",
+                "skill": "Calificarea unui lead",
+                "handoff": "{count, plural, one {# lead} few {# lead-uri} other {# de lead-uri}}",
+                "says": "Caut pe Google Maps…"
+            },
+            "copywriter": {
+                "job": "Scrie fiecăruia",
+                "memory": "Ton: scurt, prietenos, fără jargon",
+                "skill": "E-mail de prospectare",
+                "handoff": "{count, plural, one {# apel de programat} few {# apeluri de programat} other {# de apeluri de programat}}",
+                "says": "Scriu e-mailul 3 din 20…"
+            },
+            "executiveAssistant": {
+                "job": "Programează apelurile",
+                "memory": "Apeluri: marți până joi, 30 min",
+                "skill": "Programare întâlnire",
+                "handoff": "{count, plural, one {# apel programat} few {# apeluri programate} other {# de apeluri programate}}",
+                "says": "Programez 2 apeluri…"
+            }
+        }
     }
 }

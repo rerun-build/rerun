@@ -819,5 +819,72 @@
             "openSource": "Open source",
             "credits": "Saldo Rerun"
         }
+    },
+    "team": {
+        "title": "<nowrap>Um <chip>time de IA</chip></nowrap> que parece um time de verdade.",
+        "line": "Delegue o trabalho repetitivo. Libere tempo para o que realmente precisa de você.",
+        "chief": "Chief of Staff",
+        "you": "Você",
+        "tiles": {
+            "chief": {
+                "title": "Um Chief of Staff, quando você quiser.",
+                "sub": "Ele monta seu time e aciona o Coworker certo. Ou fale você mesmo com eles."
+            },
+            "own": {
+                "title": "Cada um com sua função e sua memória."
+            },
+            "pass": {
+                "title": "Eles passam o trabalho entre si."
+            },
+            "yes": {
+                "title": "Nada sensível sai sem o seu ok."
+            }
+        },
+        "exchanges": {
+            "build": {
+                "ask": "Monte um time para encontrar clientes.",
+                "answer": "Pronto. {first}, {second}, {third}."
+            },
+            "route": {
+                "ask": "Quem respondeu nossos e-mails esta semana?",
+                "answer": "Conferi com {coworker}: 4 respostas, 2 querem uma reunião."
+            }
+        },
+        "own": {
+            "memory": "Memória",
+            "skills": "Skills",
+            "apps": "Apps",
+            "computer": "Computador"
+        },
+        "status": {
+            "waiting": "Aguardando",
+            "working": "Trabalhando",
+            "done": "Concluído"
+        },
+        "approval": "Enviar 20 e-mails para novos leads?",
+        "approved": "Aprovado. Enviando agora.",
+        "mates": {
+            "leadScout": {
+                "job": "Encontra os leads",
+                "memory": "Alvo: agências de 10 a 50 pessoas",
+                "skill": "Qualificar um lead",
+                "handoff": "{count, plural, one {# lead} many {# de leads} other {# leads}}",
+                "says": "Buscando no Google Maps…"
+            },
+            "copywriter": {
+                "job": "Escreve para cada um",
+                "memory": "Tom: curto, simpático, sem jargão",
+                "skill": "Escrever e-mail frio",
+                "handoff": "{count, plural, one {# reunião a agendar} many {# de reuniões a agendar} other {# reuniões a agendar}}",
+                "says": "Escrevendo e-mail 3 de 20…"
+            },
+            "executiveAssistant": {
+                "job": "Agenda as reuniões",
+                "memory": "Reuniões: terça a quinta, 30 min",
+                "skill": "Agendar uma reunião",
+                "handoff": "{count, plural, one {# reunião agendada} many {# de reuniões agendadas} other {# reuniões agendadas}}",
+                "says": "Agendando 2 reuniões…"
+            }
+        }
     }
 }

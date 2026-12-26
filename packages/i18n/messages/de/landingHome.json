@@ -819,5 +819,72 @@
             "openSource": "Open Source",
             "credits": "Rerun-Credits"
         }
+    },
+    "team": {
+        "title": "<nowrap>Ein <chip>KI-Team</chip></nowrap>, das sich wie ein echtes Team anfühlt.",
+        "line": "Gib die Routinearbeit ab. Schaff Zeit für die Arbeit, die wirklich dich braucht.",
+        "chief": "Chief of Staff",
+        "you": "Du",
+        "tiles": {
+            "chief": {
+                "title": "Ein Chief of Staff, wenn du einen willst.",
+                "sub": "Er stellt dein Team zusammen und fragt den richtigen Coworker. Oder sprich selbst mit ihnen."
+            },
+            "own": {
+                "title": "Jeder mit eigenem Job und Gedächtnis."
+            },
+            "pass": {
+                "title": "Sie geben sich die Arbeit weiter."
+            },
+            "yes": {
+                "title": "Nichts Heikles geht raus ohne dein Okay."
+            }
+        },
+        "exchanges": {
+            "build": {
+                "ask": "Stell mir ein Team zusammen, das Kunden findet.",
+                "answer": "Erledigt. {first}, {second}, {third}."
+            },
+            "route": {
+                "ask": "Wer hat diese Woche auf unsere E-Mails geantwortet?",
+                "answer": "Bei {coworker} nachgefragt: 4 Antworten, 2 wollen ein Gespräch."
+            }
+        },
+        "own": {
+            "memory": "Gedächtnis",
+            "skills": "Skills",
+            "apps": "Apps",
+            "computer": "Computer"
+        },
+        "status": {
+            "waiting": "Wartet",
+            "working": "Arbeitet",
+            "done": "Fertig"
+        },
+        "approval": "20 E-Mails an neue Leads senden?",
+        "approved": "Freigegeben. Wird gesendet.",
+        "mates": {
+            "leadScout": {
+                "job": "Findet die Leads",
+                "memory": "Ziel: Agenturen mit 10 bis 50 Leuten",
+                "skill": "Lead qualifizieren",
+                "handoff": "{count, plural, one {# Lead} other {# Leads}}",
+                "says": "Suche in Google Maps…"
+            },
+            "copywriter": {
+                "job": "Schreibt jedem einzeln",
+                "memory": "Ton: kurz, freundlich, ohne Jargon",
+                "skill": "Akquise-Mail schreiben",
+                "handoff": "{count, plural, one {# Termin zu buchen} other {# Termine zu buchen}}",
+                "says": "Schreibe E-Mail 3 von 20…"
+            },
+            "executiveAssistant": {
+                "job": "Bucht die Termine",
+                "memory": "Termine: Dienstag bis Donnerstag, 30 Min",
+                "skill": "Termin buchen",
+                "handoff": "{count, plural, one {# Termin gebucht} other {# Termine gebucht}}",
+                "says": "Buche 2 Termine…"
+            }
+        }
     }
 }

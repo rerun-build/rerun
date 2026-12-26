@@ -819,5 +819,72 @@
             "openSource": "Mã nguồn mở",
             "credits": "Credit Rerun"
         }
+    },
+    "team": {
+        "title": "<nowrap>Một <chip>đội AI</chip></nowrap> như một đội thật.",
+        "line": "Giao đi việc lặp lại. Dành thời gian cho việc thật sự cần đến bạn.",
+        "chief": "Chief of Staff",
+        "you": "Bạn",
+        "tiles": {
+            "chief": {
+                "title": "Một Chief of Staff, khi bạn cần.",
+                "sub": "Chief of Staff lập đội cho bạn và hỏi đúng coworker. Hoặc bạn tự nói chuyện với họ."
+            },
+            "own": {
+                "title": "Mỗi người một việc, một bộ nhớ riêng."
+            },
+            "pass": {
+                "title": "Họ chuyển việc cho nhau."
+            },
+            "yes": {
+                "title": "Không gì nhạy cảm được gửi đi nếu bạn chưa đồng ý."
+            }
+        },
+        "exchanges": {
+            "build": {
+                "ask": "Lập cho tôi một đội tìm khách hàng.",
+                "answer": "Xong. {first}, {second}, {third}."
+            },
+            "route": {
+                "ask": "Tuần này ai đã trả lời email của chúng ta?",
+                "answer": "Đã hỏi {coworker}: 4 phản hồi, 2 người muốn gọi."
+            }
+        },
+        "own": {
+            "memory": "Bộ nhớ",
+            "skills": "Skill",
+            "apps": "Ứng dụng",
+            "computer": "Máy tính"
+        },
+        "status": {
+            "waiting": "Đang chờ",
+            "working": "Đang làm",
+            "done": "Xong"
+        },
+        "approval": "Gửi 20 email cho khách tiềm năng mới?",
+        "approved": "Đã duyệt. Đang gửi.",
+        "mates": {
+            "leadScout": {
+                "job": "Tìm khách tiềm năng",
+                "memory": "Mục tiêu: công ty 10 đến 50 người",
+                "skill": "Đánh giá khách tiềm năng",
+                "handoff": "{count, plural, other {# khách tiềm năng}}",
+                "says": "Đang tìm trên Google Maps…"
+            },
+            "copywriter": {
+                "job": "Viết cho từng người",
+                "memory": "Giọng: ngắn, thân thiện, không thuật ngữ",
+                "skill": "Viết email chào hàng",
+                "handoff": "{count, plural, other {# cuộc gọi cần đặt}}",
+                "says": "Đang viết email 3/20…"
+            },
+            "executiveAssistant": {
+                "job": "Đặt lịch cuộc gọi",
+                "memory": "Gọi: thứ Ba đến thứ Năm, 30 phút",
+                "skill": "Đặt lịch họp",
+                "handoff": "{count, plural, other {# cuộc gọi đã đặt}}",
+                "says": "Đang đặt 2 cuộc gọi…"
+            }
+        }
     }
 }

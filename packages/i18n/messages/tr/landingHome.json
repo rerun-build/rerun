@@ -819,5 +819,72 @@
             "openSource": "Açık kaynak",
             "credits": "Rerun kredisi"
         }
+    },
+    "team": {
+        "title": "Gerçek bir ekip gibi hissettiren <nowrap>bir <chip>AI ekibi</chip>.</nowrap>",
+        "line": "Tekrarlayan işleri devredin. Gerçekten size ihtiyaç duyan işlere zaman ayırın.",
+        "chief": "Chief of Staff",
+        "you": "Siz",
+        "tiles": {
+            "chief": {
+                "title": "İsterseniz bir Chief of Staff.",
+                "sub": "Ekibinizi kurar ve doğru Coworker'a sorar. Ya da onlarla kendiniz konuşun."
+            },
+            "own": {
+                "title": "Her birinin kendi işi ve hafızası var."
+            },
+            "pass": {
+                "title": "İşi birbirlerine devrederler."
+            },
+            "yes": {
+                "title": "Hassas hiçbir şey onayınız olmadan gitmez."
+            }
+        },
+        "exchanges": {
+            "build": {
+                "ask": "Bana müşteri bulacak bir ekip kur.",
+                "answer": "Tamam. {first}, {second}, {third}."
+            },
+            "route": {
+                "ask": "Bu hafta e-postalarımıza kim yanıt verdi?",
+                "answer": "{coworker} ile kontrol ettim: 4 yanıt, 2 görüşme isteği."
+            }
+        },
+        "own": {
+            "memory": "Hafıza",
+            "skills": "Skill'ler",
+            "apps": "Uygulamalar",
+            "computer": "Bilgisayar"
+        },
+        "status": {
+            "waiting": "Bekliyor",
+            "working": "Çalışıyor",
+            "done": "Bitti"
+        },
+        "approval": "Yeni adaylara 20 e-posta gönderilsin mi?",
+        "approved": "Onaylandı. Gönderiliyor.",
+        "mates": {
+            "leadScout": {
+                "job": "Adayları bulur",
+                "memory": "Hedef: 10 ila 50 kişilik ajanslar",
+                "skill": "Adayı nitelendir",
+                "handoff": "{count, plural, one {# aday} other {# aday}}",
+                "says": "Google Maps'te aranıyor…"
+            },
+            "copywriter": {
+                "job": "Her birine yazar",
+                "memory": "Ton: kısa, samimi, jargonsuz",
+                "skill": "Soğuk e-posta yaz",
+                "handoff": "{count, plural, one {# görüşme ayarlanacak} other {# görüşme ayarlanacak}}",
+                "says": "E-posta 3 / 20 yazılıyor…"
+            },
+            "executiveAssistant": {
+                "job": "Görüşmeleri ayarlar",
+                "memory": "Görüşmeler: salıdan perşembeye, 30 dk",
+                "skill": "Toplantı ayarla",
+                "handoff": "{count, plural, one {# görüşme ayarlandı} other {# görüşme ayarlandı}}",
+                "says": "2 görüşme ayarlanıyor…"
+            }
+        }
     }
 }

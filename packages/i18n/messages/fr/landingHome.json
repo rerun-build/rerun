@@ -819,5 +819,72 @@
             "openSource": "Open source",
             "credits": "Crédits Rerun"
         }
+    },
+    "team": {
+        "title": "<nowrap>Une <chip>équipe IA</chip></nowrap> qui fonctionne comme une vraie équipe.",
+        "line": "Déléguez le travail répétitif. Gagnez du temps pour ce qui a vraiment besoin de vous.",
+        "chief": "Chief of Staff",
+        "you": "Vous",
+        "tiles": {
+            "chief": {
+                "title": "Un Chief of Staff, si vous le voulez.",
+                "sub": "Il compose votre équipe et sollicite le bon Coworker. Ou parlez-leur vous-même."
+            },
+            "own": {
+                "title": "Chacun son métier et sa mémoire."
+            },
+            "pass": {
+                "title": "Ils se passent le travail."
+            },
+            "yes": {
+                "title": "Rien de sensible ne part sans votre accord."
+            }
+        },
+        "exchanges": {
+            "build": {
+                "ask": "Crée-moi une équipe pour trouver des clients.",
+                "answer": "C’est fait. {first}, {second}, {third}."
+            },
+            "route": {
+                "ask": "Qui a répondu à nos e-mails cette semaine ?",
+                "answer": "Vérifié avec {coworker} : 4 réponses, 2 veulent un appel."
+            }
+        },
+        "own": {
+            "memory": "Mémoire",
+            "skills": "Skills",
+            "apps": "Apps",
+            "computer": "Ordinateur"
+        },
+        "status": {
+            "waiting": "En attente",
+            "working": "Au travail",
+            "done": "Terminé"
+        },
+        "approval": "Envoyer 20 e-mails aux nouveaux prospects ?",
+        "approved": "Approuvé. Envoi en cours.",
+        "mates": {
+            "leadScout": {
+                "job": "Trouve les prospects",
+                "memory": "Cibles : agences de 10 à 50 personnes",
+                "skill": "Qualifier un prospect",
+                "handoff": "{count, plural, one {# prospect} many {# de prospects} other {# prospects}}",
+                "says": "Recherche sur Google Maps…"
+            },
+            "copywriter": {
+                "job": "Écrit à chacun",
+                "memory": "Ton : court, sympa, sans jargon",
+                "skill": "E-mail de prospection",
+                "handoff": "{count, plural, one {# appel à caler} many {# d’appels à caler} other {# appels à caler}}",
+                "says": "Rédige l’e-mail 3 sur 20…"
+            },
+            "executiveAssistant": {
+                "job": "Cale les appels",
+                "memory": "Appels : du mardi au jeudi, 30 min",
+                "skill": "Caler un rendez-vous",
+                "handoff": "{count, plural, one {# appel calé} many {# d’appels calés} other {# appels calés}}",
+                "says": "Cale 2 appels…"
+            }
+        }
     }
 }

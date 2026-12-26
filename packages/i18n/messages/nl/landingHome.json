@@ -819,5 +819,72 @@
             "openSource": "Open source",
             "credits": "Rerun-credits"
         }
+    },
+    "team": {
+        "title": "<nowrap>Een <chip>AI-team</chip></nowrap> dat voelt als een echt team.",
+        "line": "Geef het repetitieve werk uit handen. Maak tijd vrij voor het werk dat jou echt nodig heeft.",
+        "chief": "Chief of Staff",
+        "you": "Jij",
+        "tiles": {
+            "chief": {
+                "title": "Een Chief of Staff, als je er een wilt.",
+                "sub": "Hij stelt je team samen en vraagt de juiste Coworker. Of praat zelf met ze."
+            },
+            "own": {
+                "title": "Elk met een eigen functie en geheugen."
+            },
+            "pass": {
+                "title": "Ze geven werk aan elkaar door."
+            },
+            "yes": {
+                "title": "Niets gevoeligs gaat de deur uit zonder jouw ja."
+            }
+        },
+        "exchanges": {
+            "build": {
+                "ask": "Stel een team voor me samen om klanten te vinden.",
+                "answer": "Klaar. {first}, {second}, {third}."
+            },
+            "route": {
+                "ask": "Wie heeft deze week op onze mails gereageerd?",
+                "answer": "Nagevraagd bij {coworker}: 4 reacties, 2 willen bellen."
+            }
+        },
+        "own": {
+            "memory": "Geheugen",
+            "skills": "Skills",
+            "apps": "Apps",
+            "computer": "Computer"
+        },
+        "status": {
+            "waiting": "Wacht",
+            "working": "Bezig",
+            "done": "Klaar"
+        },
+        "approval": "20 e-mails naar nieuwe leads sturen?",
+        "approved": "Goedgekeurd. Wordt verstuurd.",
+        "mates": {
+            "leadScout": {
+                "job": "Vindt de leads",
+                "memory": "Doel: bureaus van 10 tot 50 mensen",
+                "skill": "Een lead kwalificeren",
+                "handoff": "{count, plural, one {# lead} other {# leads}}",
+                "says": "Zoekt in Google Maps…"
+            },
+            "copywriter": {
+                "job": "Schrijft iedereen aan",
+                "memory": "Toon: kort, vriendelijk, geen jargon",
+                "skill": "Een koude mail schrijven",
+                "handoff": "{count, plural, one {# gesprek in te plannen} other {# gesprekken in te plannen}}",
+                "says": "Schrijft mail 3 van 20…"
+            },
+            "executiveAssistant": {
+                "job": "Plant de gesprekken",
+                "memory": "Gesprekken: di t/m do, 30 min",
+                "skill": "Een meeting plannen",
+                "handoff": "{count, plural, one {# gesprek gepland} other {# gesprekken gepland}}",
+                "says": "Plant 2 gesprekken…"
+            }
+        }
     }
 }

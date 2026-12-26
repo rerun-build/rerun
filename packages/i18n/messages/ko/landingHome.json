@@ -819,5 +819,72 @@
             "openSource": "오픈소스",
             "credits": "Rerun 크레딧"
         }
+    },
+    "team": {
+        "title": "<nowrap><chip>AI 팀</chip></nowrap>인데 진짜 팀 같아요.",
+        "line": "반복 작업은 맡기고, 정말 내가 필요한 일에 시간을 쓰세요.",
+        "chief": "Chief of Staff",
+        "you": "나",
+        "tiles": {
+            "chief": {
+                "title": "원할 때는 Chief of Staff도.",
+                "sub": "팀을 꾸리고 알맞은 동료에게 물어봐요. 직접 대화할 수도 있어요."
+            },
+            "own": {
+                "title": "각자 맡은 일과 기억이 있어요."
+            },
+            "pass": {
+                "title": "서로 일을 넘겨줘요."
+            },
+            "yes": {
+                "title": "민감한 건 승인 없이 나가지 않아요."
+            }
+        },
+        "exchanges": {
+            "build": {
+                "ask": "고객을 찾을 팀을 만들어 줘.",
+                "answer": "완료. {first}, {second}, {third}."
+            },
+            "route": {
+                "ask": "이번 주에 우리 메일에 답한 사람은?",
+                "answer": "{coworker} 확인 결과: 답장 4건, 2건은 통화 희망."
+            }
+        },
+        "own": {
+            "memory": "기억",
+            "skills": "스킬",
+            "apps": "앱",
+            "computer": "컴퓨터"
+        },
+        "status": {
+            "waiting": "대기 중",
+            "working": "작업 중",
+            "done": "완료"
+        },
+        "approval": "새 리드에게 이메일 20통을 보낼까요?",
+        "approved": "승인됨. 지금 보내는 중이에요.",
+        "mates": {
+            "leadScout": {
+                "job": "리드 발굴",
+                "memory": "대상: 10명에서 50명 규모 에이전시",
+                "skill": "리드 검증",
+                "handoff": "{count, plural, other {리드 #건}}",
+                "says": "Google 지도에서 검색 중…"
+            },
+            "copywriter": {
+                "job": "한 명씩 메일 작성",
+                "memory": "톤: 짧고 친근하게, 전문 용어 없이",
+                "skill": "콜드 메일 쓰기",
+                "handoff": "{count, plural, other {잡을 통화 #건}}",
+                "says": "메일 20통 중 3통째 작성 중…"
+            },
+            "executiveAssistant": {
+                "job": "통화 일정 잡기",
+                "memory": "통화: 화요일부터 목요일, 30분",
+                "skill": "미팅 잡기",
+                "handoff": "{count, plural, other {잡힌 통화 #건}}",
+                "says": "통화 2건 잡는 중…"
+            }
+        }
     }
 }

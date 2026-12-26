@@ -819,5 +819,72 @@
             "openSource": "OSS",
             "credits": "Rerun残高"
         }
+    },
+    "team": {
+        "title": "<nowrap><chip>AIチーム</chip></nowrap>なのに、本物のチームのよう。",
+        "line": "繰り返しの作業は任せて、本当にあなたが必要な仕事に時間を使いましょう。",
+        "chief": "Chief of Staff",
+        "you": "あなた",
+        "tiles": {
+            "chief": {
+                "title": "必要なときは、Chief of Staffも。",
+                "sub": "チームを編成し、適したコワーカーに依頼します。直接話しかけることもできます。"
+            },
+            "own": {
+                "title": "それぞれに仕事とメモリ。"
+            },
+            "pass": {
+                "title": "仕事をお互いに引き継ぎます。"
+            },
+            "yes": {
+                "title": "大事なものは、あなたの承認なしに送られません。"
+            }
+        },
+        "exchanges": {
+            "build": {
+                "ask": "顧客を見つけるチームを作って。",
+                "answer": "完了。{first}、{second}、{third}。"
+            },
+            "route": {
+                "ask": "今週メールに返信したのは誰？",
+                "answer": "{coworker}に確認：返信4件、うち2件が通話希望。"
+            }
+        },
+        "own": {
+            "memory": "メモリ",
+            "skills": "スキル",
+            "apps": "アプリ",
+            "computer": "コンピューター"
+        },
+        "status": {
+            "waiting": "待機中",
+            "working": "作業中",
+            "done": "完了"
+        },
+        "approval": "新規の見込み客に20通メールを送信？",
+        "approved": "承認済み。送信中です。",
+        "mates": {
+            "leadScout": {
+                "job": "見込み客を探す",
+                "memory": "対象：10人から50人規模の代理店",
+                "skill": "見込み客を選別",
+                "handoff": "{count, plural, other {#件の見込み客}}",
+                "says": "Googleマップで検索中…"
+            },
+            "copywriter": {
+                "job": "一人ずつに書く",
+                "memory": "トーン：簡潔、親しみやすく、専門用語なし",
+                "skill": "営業メールを書く",
+                "handoff": "{count, plural, other {予約待ちの通話#件}}",
+                "says": "20通中3通目を作成中…"
+            },
+            "executiveAssistant": {
+                "job": "通話を予約",
+                "memory": "通話：火曜から木曜、30分",
+                "skill": "会議を予約",
+                "handoff": "{count, plural, other {予約済みの通話#件}}",
+                "says": "2件の通話を予約中…"
+            }
+        }
     }
 }

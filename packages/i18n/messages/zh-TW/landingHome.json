@@ -819,5 +819,72 @@
             "openSource": "開源",
             "credits": "Rerun 點數"
         }
+    },
+    "team": {
+        "title": "<nowrap><chip>AI 團隊</chip></nowrap>，用起來像真正的團隊。",
+        "line": "把重複的工作交出去，把時間留給真正需要您的事。",
+        "chief": "Chief of Staff",
+        "you": "您",
+        "tiles": {
+            "chief": {
+                "title": "需要時，還有 Chief of Staff。",
+                "sub": "它幫您組建團隊，找對合適的同事。您也可以直接和他們溝通。"
+            },
+            "own": {
+                "title": "各有分工，各有記憶。"
+            },
+            "pass": {
+                "title": "他們彼此傳遞工作。"
+            },
+            "yes": {
+                "title": "敏感內容未經您同意絕不送出。"
+            }
+        },
+        "exchanges": {
+            "build": {
+                "ask": "幫我組一個找客戶的團隊。",
+                "answer": "好了。{first}、{second}、{third}。"
+            },
+            "route": {
+                "ask": "這週誰回覆了我們的郵件？",
+                "answer": "已向 {coworker} 確認：4 則回覆，2 位想通話。"
+            }
+        },
+        "own": {
+            "memory": "記憶",
+            "skills": "技能",
+            "apps": "應用程式",
+            "computer": "電腦"
+        },
+        "status": {
+            "waiting": "等待中",
+            "working": "工作中",
+            "done": "已完成"
+        },
+        "approval": "寄 20 封郵件給新的潛在客戶？",
+        "approved": "已核准，正在寄送。",
+        "mates": {
+            "leadScout": {
+                "job": "尋找潛在客戶",
+                "memory": "目標：10 到 50 人的代理商",
+                "skill": "篩選潛在客戶",
+                "handoff": "{count, plural, other {# 位潛在客戶}}",
+                "says": "正在搜尋 Google 地圖…"
+            },
+            "copywriter": {
+                "job": "逐一撰寫郵件",
+                "memory": "語氣：簡短、友善、不用術語",
+                "skill": "撰寫陌生開發信",
+                "handoff": "{count, plural, other {# 通待預約的通話}}",
+                "says": "正在寫第 3/20 封郵件…"
+            },
+            "executiveAssistant": {
+                "job": "預約通話",
+                "memory": "通話：週二到週四，30 分鐘",
+                "skill": "預約會議",
+                "handoff": "{count, plural, other {已預約 # 通通話}}",
+                "says": "正在預約 2 通通話…"
+            }
+        }
     }
 }

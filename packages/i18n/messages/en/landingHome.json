@@ -33,7 +33,12 @@
         "ai.plans": "Heading over the AI subscriptions a visitor can sign in with (Claude, ChatGPT, Grok, Gemini, Copilot).",
         "ai.limitReached": "Shown under a Coworker when its AI plan ran out and a backup model took over. {plan} is a product name such as Claude Max.",
         "ai.crew": "Names of demo Coworkers, written under their avatars: 20 characters at most.",
-        "ai.sources": "Labels under 84 px logo tiles, on one line: about 12 Latin characters, 10 Cyrillic, 5 CJK glyphs. Keep \"Rerun\" in credits: a shorter word for credits (balance) is fine. sources.claude names one of two Claude accounts (Claude 1, Claude 2)."
+        "ai.sources": "Labels under 84 px logo tiles, on one line: about 12 Latin characters, 10 Cyrillic, 5 CJK glyphs. Keep \"Rerun\" in credits: a shorter word for credits (balance) is fine. sources.claude names one of two Claude accounts (Claude 1, Claude 2).",
+        "team.title": "Section title. <chip> wraps the words drawn as a fluffy avatar pill; <nowrap> keeps the words before it on the same line as the pill. Keep both tags.",
+        "team.exchanges": "A short chat with the Chief of Staff in a demo. {first}, {second}, {third} and {coworker} are names of Coworkers (Lead Scout, Copywriter, Executive Assistant).",
+        "team.mates": "What three demo Coworkers do, shown on small cards: job 24 characters at most, memory 40, skill 24. 'says' is what one says while it works, in a small pill: 26 characters at most.",
+        "team.status": "Status pill of a Coworker in a demo: 12 characters at most.",
+        "team.approved": "Shown after you approve an action a Coworker asked about in a demo."
     },
     "hero": {
         "title": {
@@ -854,6 +859,73 @@
             "apiKey": "API key",
             "openSource": "Open source",
             "credits": "Rerun credits"
+        }
+    },
+    "team": {
+        "title": "<nowrap>An <chip>AI team</chip></nowrap> that feels like a real team.",
+        "line": "Hand off the repetitive work. Free up time for the work that actually needs you.",
+        "chief": "Chief of Staff",
+        "you": "You",
+        "tiles": {
+            "chief": {
+                "title": "A Chief of Staff, when you want one.",
+                "sub": "It builds your team and asks the right Coworker. Or talk to them yourself."
+            },
+            "own": {
+                "title": "Each with its own job and memory."
+            },
+            "pass": {
+                "title": "They pass work to each other."
+            },
+            "yes": {
+                "title": "Nothing sensitive goes out without your say-so."
+            }
+        },
+        "exchanges": {
+            "build": {
+                "ask": "Build me a team to find customers.",
+                "answer": "Done. {first}, {second}, {third}."
+            },
+            "route": {
+                "ask": "Who replied to our emails this week?",
+                "answer": "Checked with {coworker}: 4 replies, 2 want calls."
+            }
+        },
+        "own": {
+            "memory": "Memory",
+            "skills": "Skills",
+            "apps": "Apps",
+            "computer": "Computer"
+        },
+        "status": {
+            "waiting": "Waiting",
+            "working": "Working",
+            "done": "Done"
+        },
+        "approval": "Send 20 emails to new leads?",
+        "approved": "Approved. Sending now.",
+        "mates": {
+            "leadScout": {
+                "job": "Finds the leads",
+                "memory": "Targets: agencies, 10 to 50 people",
+                "skill": "Qualify a lead",
+                "handoff": "{count, plural, one {# lead} other {# leads}}",
+                "says": "Searching Google Maps…"
+            },
+            "copywriter": {
+                "job": "Writes to each one",
+                "memory": "Tone: short, friendly, no jargon",
+                "skill": "Write a cold email",
+                "handoff": "{count, plural, one {# call to book} other {# calls to book}}",
+                "says": "Writing email 3 of 20…"
+            },
+            "executiveAssistant": {
+                "job": "Books the calls",
+                "memory": "Calls: Tuesday to Thursday, 30 min",
+                "skill": "Book a meeting",
+                "handoff": "{count, plural, one {# call booked} other {# calls booked}}",
+                "says": "Booking 2 calls…"
+            }
         }
     }
 }

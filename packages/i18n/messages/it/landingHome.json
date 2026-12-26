@@ -819,5 +819,72 @@
             "openSource": "Open source",
             "credits": "Crediti Rerun"
         }
+    },
+    "team": {
+        "title": "<nowrap>Un <chip>team AI</chip></nowrap> che sembra un vero team.",
+        "line": "Delega il lavoro ripetitivo. Libera tempo per ciò che ha davvero bisogno di te.",
+        "chief": "Chief of Staff",
+        "you": "Tu",
+        "tiles": {
+            "chief": {
+                "title": "Un Chief of Staff, quando ti serve.",
+                "sub": "Crea il tuo team e chiede al coworker giusto. Oppure parla tu con loro."
+            },
+            "own": {
+                "title": "Ognuno con il suo lavoro e la sua memoria."
+            },
+            "pass": {
+                "title": "Si passano il lavoro tra loro."
+            },
+            "yes": {
+                "title": "Nulla di sensibile esce senza il tuo ok."
+            }
+        },
+        "exchanges": {
+            "build": {
+                "ask": "Creami un team per trovare clienti.",
+                "answer": "Fatto. {first}, {second}, {third}."
+            },
+            "route": {
+                "ask": "Chi ha risposto alle email questa settimana?",
+                "answer": "Sentito {coworker}: 4 risposte, 2 vogliono una call."
+            }
+        },
+        "own": {
+            "memory": "Memoria",
+            "skills": "Skill",
+            "apps": "App",
+            "computer": "Computer"
+        },
+        "status": {
+            "waiting": "In attesa",
+            "working": "Al lavoro",
+            "done": "Fatto"
+        },
+        "approval": "Inviare 20 email ai nuovi lead?",
+        "approved": "Approvato. Invio in corso.",
+        "mates": {
+            "leadScout": {
+                "job": "Trova i lead",
+                "memory": "Target: agenzie da 10 a 50 persone",
+                "skill": "Qualificare un lead",
+                "handoff": "{count, plural, one {# lead} many {# lead} other {# lead}}",
+                "says": "Cerco su Google Maps…"
+            },
+            "copywriter": {
+                "job": "Scrive a ognuno",
+                "memory": "Tono: breve, cordiale, niente gergo",
+                "skill": "Scrivere una cold email",
+                "handoff": "{count, plural, one {# call da fissare} many {# call da fissare} other {# call da fissare}}",
+                "says": "Scrivo l’email 3 di 20…"
+            },
+            "executiveAssistant": {
+                "job": "Fissa le call",
+                "memory": "Call: da martedì a giovedì, 30 min",
+                "skill": "Fissare un meeting",
+                "handoff": "{count, plural, one {# call fissata} many {# call fissate} other {# call fissate}}",
+                "says": "Fisso 2 call…"
+            }
+        }
     }
 }
