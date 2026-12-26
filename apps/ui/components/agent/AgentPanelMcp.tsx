@@ -10,6 +10,7 @@ import { useMentionComputers } from '@/components/computers/useMentionComputers'
 import { CustomMcpRow } from '@/components/services/CustomMcpRow'
 import { useCoworkerVault, useVaultIcons } from '@/components/vault/CoworkerVaultSection'
 import { openPendingSignInPopup } from '@/components/services/sign-in-popup'
+import { useAskCoworkerInBrowser } from '@/components/services/useAskCoworkerInBrowser'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
@@ -58,6 +59,7 @@ export function AgentPanelMcp({ agentId }: AgentPanelMcpProps) {
     const [loading, setLoading] = useState(true)
     const [unreachable, setUnreachable] = useState(false)
     const [view, setView] = useState<View>({ mode: 'list' })
+    const askCoworker = useAskCoworkerInBrowser(view.mode === 'connect' ? view.server.displayName : '', { id: agentId })
     const [error, setError] = useState<string | null>(null)
     const errorText = useErrorText()
     const canManage = useCanOnAgent('apps.connect', agentId)
@@ -165,6 +167,7 @@ export function AgentPanelMcp({ agentId }: AgentPanelMcpProps) {
                             serverName={view.server.name}
                             autoStart
                             pendingPopup={view.popup}
+                            askCoworker={askCoworker}
                             onAuthorized={() => {
                                 refreshMcpServerStatuses(agentId)
                                 setView({ mode: 'list' })

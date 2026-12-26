@@ -1,7 +1,7 @@
 'use client'
 
 import { useErrorText } from '@/hooks/useErrorText'
-import { McpOAuthAuthorize } from '@/components/agent/McpOAuthAuthorize'
+import { McpOAuthAuthorize, type AskCoworker } from '@/components/agent/McpOAuthAuthorize'
 import { AppAccountPicker } from '@rerun/cloud/apps.client'
 import { AuthMethodPicker, methodKindKey } from '@/components/services/AuthMethodPicker'
 import { ComposioConnect } from '@/components/services/ComposioConnect'
@@ -50,6 +50,8 @@ type ServiceConfigFormProps = {
     onTestChange?: (state: ConnectionTestState | null) => void
     // Read before the sign-in popup opens: shown above Connect when the chosen method signs in through the browser.
     signInHint?: string
+    // Who to ask when the server refuses Rerun's sign-in, so the refusal leads somewhere.
+    askCoworker?: AskCoworker
 }
 
 type AuthTarget = NonNullable<ServiceConfigFormProps['initialAuthTarget']>
@@ -83,7 +85,7 @@ export function connectsInOneClick(authMethods: AuthMethodSummary[], initialMeth
 // When a service offers several auth methods, a picker swaps the fields; submitting compiles
 // the selected method into engine primitives. OAuth methods surface an inline sign-in step,
 // so the form handles both credential and browser-sign-in flows end-to-end.
-export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, name, authMethods, initialMethodId, initialValues, initialAuthTarget, onInstalled, autoConnect, vault, onTestChange, signInHint }: ServiceConfigFormProps) {
+export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, name, authMethods, initialMethodId, initialValues, initialAuthTarget, onInstalled, autoConnect, vault, onTestChange, signInHint, askCoworker }: ServiceConfigFormProps) {
     const t = useTranslations('services')
     const errorText = useErrorText()
     const driver = useServiceSetupDriver()
@@ -260,6 +262,7 @@ export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, nam
                     vaultItemId={vault ? connectKey : undefined}
                     autoStart={signInStart !== null}
                     pendingPopup={signInStart?.popup}
+                    askCoworker={askCoworker}
                     onAuthorized={async () => {
                         await driver.markAuthorized(agentId, connectKey)
                         setInstalled(true)

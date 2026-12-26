@@ -1,14 +1,13 @@
 'use client'
 
-import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, VAULT_ACCOUNT_LABEL_MAX, VAULT_ENTRY_NAME_MAX, vaultAccountLabel, type VaultEntryView, type VaultListing } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, VAULT_ACCOUNT_LABEL_MAX, VAULT_ENTRY_NAME_MAX, vaultAccountLabel, type VaultEntryView, type VaultListing } from '@rerun/contracts'
 import { useRenameField } from '@rerun/ui/forms'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 
-import { startKickoffAction } from '@/app/api/_actions/chat.actions'
 import { attachVaultEntryAction, deleteVaultEntryAction, detachVaultEntryAction, markVaultEntryAuthorizedAction, renameVaultEntryAction, setVaultEntryCoworkersAction, shareVaultEntryAction, vaultCatalogAction, vaultEntryUsageAction } from '@/app/api/_actions/vault.actions'
-import { McpOAuthAuthorize } from '@/components/agent/McpOAuthAuthorize'
+import { McpOAuthAuthorize, type AskCoworker } from '@/components/agent/McpOAuthAuthorize'
 import { Group } from '@/components/connections/AiProvidersPanel'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { ComposioConnect } from '@/components/services/ComposioConnect'
@@ -16,6 +15,7 @@ import { ManagedConnect } from '@/components/services/ManagedConnect'
 import { ServiceConfigForm } from '@/components/services/ServiceConfigForm'
 import { ConnectionTestBadge, type ConnectionTestState } from '@/components/services/ConnectionTestSteps'
 import { ServiceSetupDriverProvider } from '@/components/services/service-setup-driver'
+import { useAskCoworkerInBrowser } from '@/components/services/useAskCoworkerInBrowser'
 import { openPendingSignInPopup } from '@/components/services/sign-in-popup'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -28,9 +28,6 @@ import type { AuthMethodSummary } from '@/lib/services/types'
 import { cn } from '@/lib/utils'
 import { neverSignedIn } from '@/lib/vault/health'
 import type { VaultCatalogApp } from '@/lib/vault/types'
-import { useBoardStore } from '@/stores/board.store'
-import { useForemanStore } from '@/stores/foreman.store'
-import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { showsConnectionHealth, VaultConnectionHealth, type VaultHealthRun } from './VaultConnectionHealth'
 import { VaultCoworkersGroup } from './VaultCoworkersGroup'
 import { VaultMcpServerGroup } from './VaultMcpServerGroup'
@@ -42,7 +39,6 @@ import { VaultAppBand } from './VaultAppBand'
 import { VaultAppDetail } from './VaultAppDetail'
 import { categoryColors } from './VaultAppsPage'
 import { vaultSetupDriver } from './vault-setup-driver'
-import { useHasChiefOfStaff } from '@/components/foreman/useHasChiefOfStaff'
 
 // `signIn` and `onTestChange` are held by the panel, whose header shows the status and Reconnect.
 // `accounts`: the entries of the same app, this one among them; `onOpen` opens one, starting its
@@ -302,35 +298,17 @@ type SignInSectionProps = { entry: VaultEntryView; kind: SignInKind | null; canA
 
 function SignInSection({ entry, kind, canAdd, signIn, onSignIn, onChanged, onTestChange }: SignInSectionProps) {
     const t = useTranslations('vault')
-    const errorText = useErrorText()
 
     // The one coworker that uses the entry, or else the Chief of Staff where there is one, picks the app up in its browser.
     const coworkers = entry.coworkers.filter(coworker => coworker.id !== FOREMAN_AGENT_ID)
-    const helper = coworkers.length === 1 ? coworkers[0] : null
-    const chiefOfStaff = useHasChiefOfStaff()
-    const askHelper = async (prompt: string) => {
-        if (!helper) {
-            useWorkspaceSettingsStore.getState().setPanel(null)
-            useForemanStore.getState().askForeman(prompt)
-            return
-        }
-        const res = await startKickoffAction(helper.id, { kickoff: prompt })
-        if (!res.ok) {
-            toast.error(errorText(res))
-            return
-        }
-        useWorkspaceSettingsStore.getState().setPanel(null)
-        const board = useBoardStore.getState()
-        board.openAgentChat(helper.id)
-        board.setPendingOpenSession({ agentId: helper.id, sessionId: res.sessionId, runId: res.runId })
-    }
+    const askCoworker = useAskCoworkerInBrowser(entry.name, coworkers.length === 1 ? coworkers[0] : null)
 
     if (isNotSetUp(entry)) {
         return (
             <Alert>
                 <AlertDescription className="space-y-3">
                     <p>{t('detail.notSetUp', { name: entry.name })}</p>
-                    <SetupForm entry={entry} onDone={onChanged} onTestChange={onTestChange} />
+                    <SetupForm entry={entry} onDone={onChanged} onTestChange={onTestChange} askCoworker={askCoworker} />
                 </AlertDescription>
             </Alert>
         )
@@ -348,7 +326,7 @@ function SignInSection({ entry, kind, canAdd, signIn, onSignIn, onChanged, onTes
                 serverName={entry.oauth.serverName}
                 autoStart={autoStart}
                 pendingPopup={signIn?.popup ?? null}
-                askCoworker={helper || chiefOfStaff ? { app: entry.name, name: helper?.name ?? FOREMAN_DISPLAY_NAME, send: prompt => void askHelper(prompt) } : undefined}
+                askCoworker={askCoworker}
                 onAuthorized={async () => {
                     await markVaultEntryAuthorizedAction(entry.id)
                     onSignIn(null)
@@ -450,7 +428,7 @@ function VariablesGroup({ entry, onChanged, onTestChange }: { entry: VaultEntryV
 
 // The install form of the entry's app, filled in again with what the entry kept of it: its sign-in
 // methods come from the catalog.
-function SetupForm({ entry, onDone, onTestChange }: { entry: VaultEntryView; onDone: () => Promise<void>; onTestChange: (state: ConnectionTestState | null) => void }) {
+function SetupForm({ entry, onDone, onTestChange, askCoworker }: { entry: VaultEntryView; onDone: () => Promise<void>; onTestChange: (state: ConnectionTestState | null) => void; askCoworker?: AskCoworker }) {
     const [methods, setMethods] = useState<AuthMethodSummary[] | null>(null)
     const driver = useMemo(() => vaultSetupDriver({ itemId: entry.id, agentIds: [], onItem: () => {} }, entry.name), [entry.id, entry.name])
 
@@ -467,7 +445,7 @@ function SetupForm({ entry, onDone, onTestChange }: { entry: VaultEntryView; onD
     if (!methods || methods.length === 0) return null
     return (
         <ServiceSetupDriverProvider value={driver}>
-            <ServiceConfigForm vault agentId="" slug={entry.slug ?? ''} instanceKey={entry.id} name={entry.name} authMethods={methods} initialMethodId={entry.authMethodId} initialValues={entry.config} onTestChange={onTestChange} onInstalled={() => void onDone()} />
+            <ServiceConfigForm vault agentId="" slug={entry.slug ?? ''} instanceKey={entry.id} name={entry.name} authMethods={methods} initialMethodId={entry.authMethodId} initialValues={entry.config} onTestChange={onTestChange} onInstalled={() => void onDone()} askCoworker={askCoworker} />
         </ServiceSetupDriverProvider>
     )
 }

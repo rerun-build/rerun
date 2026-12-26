@@ -13,6 +13,9 @@ import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 
 const RESULT_TYPES = ['mcp-oauth-success', 'mcp-oauth-error'] as const
 
+// Offered when the server refuses Rerun's sign-in: a coworker can still use the app in its browser.
+export type AskCoworker = { app: string; name?: string; send: (prompt: string) => void }
+
 type McpOAuthAuthorizeProps = {
     url: string
     agentId: string
@@ -26,8 +29,7 @@ type McpOAuthAuthorizeProps = {
     // Signs in a Vault entry rather than a coworker's own server: the token lands on the entry, for
     // every coworker using it, and `agentId` is ignored.
     vaultItemId?: string
-    // Offered when the server refuses Rerun's sign-in: a coworker can still use the app in its browser.
-    askCoworker?: { app: string; name?: string; send: (prompt: string) => void }
+    askCoworker?: AskCoworker
 }
 
 const SIGN_IN_REFUSED = 'signInRedirectNotAllowed'

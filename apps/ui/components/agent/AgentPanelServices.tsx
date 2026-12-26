@@ -18,6 +18,7 @@ import { PanelSteps } from '@/components/ui/panel-steps'
 import { RequestConnectorDialog } from '@/components/services/RequestConnectorDialog'
 import { ServiceAlternatives } from '@/components/services/ServiceAlternatives'
 import { ServiceConfigForm } from '@/components/services/ServiceConfigForm'
+import { useAskCoworkerInBrowser } from '@/components/services/useAskCoworkerInBrowser'
 import { ConnectionTestBadge, type ConnectionTestState } from '@/components/services/ConnectionTestSteps'
 import { ServiceList } from '@/components/services/ServiceList'
 import { CatalogSearchBar, FilteredOutNotice, usePremiumFilterOffered } from '@/components/services/ThirdPartyFilter'
@@ -118,6 +119,7 @@ export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
     // Bumped after every change of the list, so the Vault section below reads its own state again.
     const [revision, setRevision] = useState(0)
     const canManage = useCanOnAgent('apps.connect', agentId)
+    const askCoworker = useAskCoworkerInBrowser(customStep?.kind === 'connect' ? customStep.server.displayName : (setupTarget?.name ?? ''), { id: agentId })
     const manageReason = canManage ? undefined : boxManageReason
 
     // Paginated browse accumulation (empty query). A ref tracks server rows fetched so
@@ -407,7 +409,7 @@ export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
                     <PanelEditorHeader title={server.displayName} onBack={() => setCustomStep(null)} />
                     <PanelEditorBody>
                         <p className="text-xs text-muted-foreground">{t('signInHint', { host: server.host ?? server.displayName })}</p>
-                        <McpOAuthAuthorize url={signInUrl} agentId={agentId} serverName={server.name} autoStart pendingPopup={popup} onAuthorized={afterCustomChange} />
+                        <McpOAuthAuthorize url={signInUrl} agentId={agentId} serverName={server.name} autoStart pendingPopup={popup} askCoworker={askCoworker} onAuthorized={afterCustomChange} />
                     </PanelEditorBody>
                 </PanelEditorShell>
             </PanelSteps>
@@ -460,6 +462,7 @@ export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
                             authMethods={setupTarget.authMethods}
                             initialMethodId={setupTarget.initialMethodId}
                             initialAuthTarget={setupTarget.initialAuthTarget}
+                            askCoworker={askCoworker}
                             onTestChange={setSetupTest}
                             onInstalled={async () => {
                                 setSetupTest(null)

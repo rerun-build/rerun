@@ -8,6 +8,7 @@ import type { VaultCatalogApp } from '@/lib/vault/types'
 import { ServiceConfigForm } from '@/components/services/ServiceConfigForm'
 import type { ConnectionTestState } from '@/components/services/ConnectionTestSteps'
 import { ServiceSetupDriverProvider } from '@/components/services/service-setup-driver'
+import { useAskCoworkerInBrowser } from '@/components/services/useAskCoworkerInBrowser'
 import { PanelScroller } from '@/components/ui/panel-list'
 import { Segmented } from '@/components/ui/segmented'
 import { vaultSetupDriver, type VaultSetupState } from './vault-setup-driver'
@@ -49,12 +50,14 @@ export function vaultAppTitle(app: VaultCatalogApp, listing: VaultListing): stri
 // an outage) opens on the way back, so it is never added twice.
 export function VaultAppSetup({ app, setup, onAdded, onTestChange }: { app: VaultCatalogApp; setup: VaultSetupState; onAdded: (itemId: string) => Promise<void>; onTestChange: (state: ConnectionTestState | null) => void }) {
     const driver = useMemo(() => vaultSetupDriver(setup, app.name), [setup, app.name])
+    // Not in the Vault yet, so no coworker uses it: the Chief of Staff is the one asked.
+    const askCoworker = useAskCoworkerInBrowser(app.name, null)
 
     return (
         <PanelScroller className="space-y-6 p-4">
             {app.usagePrice && <VaultCreditBillingGroup price={app.usagePrice} />}
             <ServiceSetupDriverProvider value={driver}>
-                <ServiceConfigForm vault agentId="" slug={app.slug} name={app.name} authMethods={app.authMethods} onTestChange={onTestChange} onInstalled={key => void onAdded(key)} />
+                <ServiceConfigForm vault agentId="" slug={app.slug} name={app.name} authMethods={app.authMethods} onTestChange={onTestChange} onInstalled={key => void onAdded(key)} askCoworker={askCoworker} />
             </ServiceSetupDriverProvider>
         </PanelScroller>
     )
