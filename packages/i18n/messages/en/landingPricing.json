@@ -411,7 +411,8 @@
             "pick": "Pack amount",
             "result": "credits for {price}, paid once",
             "foot": "{credits} credits = {price} · Your trial comes with {trialCredits} credits, kept when Pro starts.",
-            "docs": "How credits work"
+            "docs": "How credits work",
+            "ownAi": "Bring your own AI"
         }
     }
 }

@@ -3,19 +3,7 @@
         "crew.scout": "The names of three Coworkers of a demo team, the same on every page of the site.",
         "hub.all.lead": "{count} is the number of features listed on the page.",
         "hub.included.extras": "{packPrice} and {packMaxPrice} are the prices of the smallest and the largest pack of Rerun credits.",
-        "items.bring-your-own-ai.abilities.backups.line": "{maxBackups} is how many backup models a workspace can list.",
-        "items.bring-your-own-ai.plate.job": "Job of that example Coworker, under its name on the plate.",
-        "items.bring-your-own-ai.plate.name": "Name of the example Coworker on the name plate of the demo.",
-        "items.bring-your-own-ai.steps.1.ui.1": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.bring-your-own-ai.steps.1.ui.2": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.bring-your-own-ai.steps.1.ui.3": "The app's own UI label: the main button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.bring-your-own-ai.steps.1.ui.4": "The app's own UI label: a button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.bring-your-own-ai.steps.2.ui.1": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.bring-your-own-ai.steps.2.ui.2": "The app's own UI label: a button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.bring-your-own-ai.steps.2.ui.3": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.bring-your-own-ai.steps.3.ui.1": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.bring-your-own-ai.steps.3.ui.2": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.bring-your-own-ai.steps.3.ui.3": "The app's own UI label: the main button, shown in the strip under the step. Use the label the translated app shows.",
+        "items.bring-your-own-ai.backups.line": "{maxBackups} is how many backup models a workspace can list.",
         "items.chief-of-staff.build.stat": "A measured share of trials: read it again before the page ships.",
         "items.chief-of-staff.scenes.ask.docs.topic": "The page of the docs the Chief of Staff searched, shown next to its tool.",
         "items.chief-of-staff.scenes.build.coworker": "The name of a demo Coworker the Chief of Staff builds in the scene.",
@@ -115,8 +103,6 @@
         "items.your-computer.steps.3.ui.1": "The app's own UI label: the main button, shown in the strip under the step. Use the label the translated app shows.",
         "items.your-computer.steps.3.ui.2": "The app's own UI label: a button, shown in the strip under the step. Use the label the translated app shows.",
         "items.your-computer.steps.3.ui.3": "The app's own UI label: a button, shown in the strip under the step. Use the label the translated app shows.",
-        "mocks.bringYourOwnAi.backupMeta": "The rank of the backup in the list, then the subscription it runs through.",
-        "mocks.bringYourOwnAi.switch": "The line shown in the thread when the conversation moves to the backup model; GPT-6 Sol is the model name, 4:40 PM the time the Claude plan resets.",
         "mocks.desktopApp.bubble.status": "Shown after the name of a Coworker that waits for an approval, as in \"Inbox Assistant needs your go\".",
         "mocks.desktopApp.menubarApp": "Name of Apple's spreadsheet app, in the macOS menu bar of the picture. Usually left as is.",
         "mocks.desktopApp.menubarClock": "The day and time in the macOS menu bar of the picture.",
@@ -1315,88 +1301,75 @@
         },
         "bring-your-own-ai": {
             "crumb": "Bring your own AI",
-            "title": "Run your Coworkers on the AI you pay for.",
-            "lede": "Plug in your Claude or ChatGPT plan, an API key or your own model. Or run on the Rerun model, paid from the credits of your plan. Switch without rewriting a Coworker.",
-            "metaTitle": "Bring Your Own AI: Claude, ChatGPT or a Key",
-            "metaDescription": "Run Rerun Coworkers on your Claude or ChatGPT plan, an Anthropic, OpenAI, Google or OpenRouter key, or your own model, with backups when a plan runs out.",
-            "caption": "Claude limit reached: the Coworker carries on with its backup, same conversation.",
-            "plate": {
-                "name": "Developer",
-                "job": "Turns tickets into pull requests"
+            "seo": {
+                "title": "Bring Your Own AI Subscription to AI Agents",
+                "description": "Run Rerun’s AI agents on the Claude, ChatGPT, Grok or Copilot plan you already pay for. Several accounts, one model each, backups at the limit."
             },
-            "steps": {
-                "1": {
-                    "title": "Open AI providers",
-                    "body": "From the workspace pill, click AI providers. Add subscription signs in to Claude or ChatGPT once; Add API key takes a key.",
-                    "ui": {
-                        "1": "Acme",
-                        "2": "AI providers",
-                        "3": "Add subscription",
-                        "4": "Add API key"
-                    }
+            "top": {
+                "label": "Bring your own AI subscription",
+                "title": {
+                    "1": "Your Coworkers run on the",
+                    "chip": "AI plan",
+                    "2": "you already pay for."
                 },
-                "2": {
-                    "title": "Pick the model",
-                    "body": "Set the workspace default, or click the model pill in any chat. The star saves it as that Coworker’s default.",
-                    "ui": {
-                        "1": "Default model",
-                        "2": "Change",
-                        "3": "Opus 5.5"
-                    }
+                "line": "Sign in once with Claude, ChatGPT, Grok or Copilot. Your Coworkers work on it all day, laptop closed, with no second AI bill."
+            },
+            "accounts": {
+                "claude1": "Claude · Account 1",
+                "claude2": "Claude · Account 2",
+                "chatgpt": "ChatGPT",
+                "anthropic": "Anthropic"
+            },
+            "plans": {
+                "title": {
+                    "1": "Bring the AI subscriptions",
+                    "2": "you already pay for."
                 },
-                "3": {
-                    "title": "Add a backup",
-                    "body": "Under Backups, add the models to fall back on when a plan hits its limit or a model fails. The Coworker carries on in the same chat.",
-                    "ui": {
-                        "1": "AI providers",
-                        "2": "Backups",
-                        "3": "Add backup"
+                "line": "Coworkers are Rerun’s AI agents. Connect your plans and keys once, and every Coworker in the workspace can run on them.",
+                "caption": "Several accounts of the same provider? Connect each one. Every Coworker runs on the one you pick.",
+                "quote": {
+                    "text": "I don’t pay for a separate AI layer on top of what I already have.",
+                    "author": "hawk8d",
+                    "source": "AppSumo"
+                }
+            },
+            "models": {
+                "title": {
+                    "1": "Give each Coworker",
+                    "2": "the model its job needs."
+                },
+                "line": "A light model for the daily report, the strongest one for the hard thinking. Change it from the chat in one click.",
+                "caption": "Or turn on Smart routing: each conversation goes to the model its first message needs.",
+                "crew": {
+                    "assistant": {
+                        "name": "Executive Assistant",
+                        "job": "Morning brief, every day at 8"
+                    },
+                    "developer": {
+                        "name": "Developer",
+                        "job": "Turns tickets into pull requests"
+                    },
+                    "writer": {
+                        "name": "Content Writer",
+                        "job": "Writes the weekly newsletter"
                     }
                 }
             },
-            "abilitiesTitle": "Your models, your bill.",
-            "abilities": {
-                "subscriptions": {
-                    "title": "Your subscription",
-                    "line": "Claude Pro or Max, ChatGPT Plus or Pro. The model then costs nothing on the Rerun side."
+            "backups": {
+                "title": {
+                    "1": "Your plan hits its limit.",
+                    "2": "The work carries on."
                 },
-                "keys": {
-                    "title": "Your API keys",
-                    "line": "Anthropic, OpenAI, Google or OpenRouter, or a custom endpoint that speaks the OpenAI chat format."
-                },
-                "backups": {
-                    "title": "Backup models",
-                    "line": "Up to {maxBackups} backups, tried in order when a plan hits its limit or a model fails."
-                },
-                "reasoning": {
-                    "title": "Reasoning effort",
-                    "line": "Default, Low, Medium or High for each model, saved with it as a Coworker’s default."
+                "line": "Add up to {maxBackups} backups. The Coworker moves to the next one in the same conversation, and comes back when your plan resets.",
+                "caption": "No backup free? The run pauses and picks up by itself at the reset. Rerun credit is used only if you switch it on.",
+                "plan": "Claude",
+                "reset": "4:40 PM",
+                "chat": {
+                    "ask": "Fix the login bug from ticket #482.",
+                    "start": "On it. Reading the session code first.",
+                    "fix": "Found it: the cookie expired before the refresh. Pull request opened."
                 }
-            },
-            "templatesTitle": "Coworkers that do the heavy thinking.",
-            "faq": {
-                "1": {
-                    "question": "Can I use my Claude or ChatGPT subscription?",
-                    "answer": "Yes. Under AI providers, click Add subscription and sign in to Claude Pro or Max, or ChatGPT Plus or Pro. Coworkers on it spend no Rerun credits. Connecting one needs an active plan or a running trial."
-                },
-                "2": {
-                    "question": "Can I run an open-source or self-hosted model?",
-                    "answer": "Yes, through a Custom endpoint: any server that speaks the OpenAI chat format, at an address your workspace’s machine can reach. OpenRouter also carries open models on your own key."
-                },
-                "3": {
-                    "question": "What happens when my plan hits its limit?",
-                    "answer": "The Coworker carries on with the first backup in your list, in the same conversation, and a line says which model took over. Once the plan resets, it goes back. Rerun credit as last resort stays off unless you turn it on."
-                },
-                "4": {
-                    "question": "What is reasoning effort?",
-                    "answer": "How long a model thinks before it answers: Default, Low, Medium or High, from the settings icon on its row in the picker. It is there for Claude, OpenAI and Google models; the Rerun model runs at the level its provider picks."
-                },
-                "5": {
-                    "question": "What do Rerun credits pay for?",
-                    "answer": "The Rerun model and paid data. Pro includes {monthlyCredits} credits every month. A Coworker on your own key or subscription costs nothing on the Rerun side."
-                }
-            },
-            "docsLabel": "Read the model docs"
+            }
         },
         "security": {
             "crumb": "Security",
@@ -1560,27 +1533,6 @@
         }
     },
     "mocks": {
-        "bringYourOwnAi": {
-            "ask": "Turn ticket 214 into a pull request",
-            "readIssue": "GitHub · Read issue #214",
-            "createBranch": "GitHub · Create branch",
-            "switch": "Claude limit reached · GPT-6 Sol until 4:40 PM",
-            "openPullRequest": "GitHub · Open pull request",
-            "pullRequest": "#215 Fix the rounding of VAT on credit notes",
-            "reply": "Picked up where I was: pull request #215 is open, and the tests are green.",
-            "providers": {
-                "title": "AI providers",
-                "description": "The plans and API keys your coworkers run on."
-            },
-            "defaultModel": "Default model",
-            "defaultModelDescription": "Via Claude. Coworkers with no model of their own run on it.",
-            "change": "Change",
-            "backups": "Backups",
-            "addBackup": "Add backup",
-            "backupMeta": "1st · via ChatGPT",
-            "lastResort": "Rerun credit as last resort",
-            "lastResortDescription": "Only when every plan is out"
-        },
         "desktopApp": {
             "menubarApp": "Numbers",
             "menubarItems": "File Edit Insert Table Format",
