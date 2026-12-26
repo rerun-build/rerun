@@ -94,7 +94,7 @@
         "lastEdited": "Sửa lần cuối",
         "lastEditedValue": "{time} bởi {author}",
         "deleteTitle": "Xóa \"{title}\"?",
-        "deleteDescription": "Các coworker sẽ không đọc trang này nữa và các trang khác liên kết đến nó sẽ mất liên kết."
+        "deleteDescription": "Trang này sẽ bị xóa vĩnh viễn cùng lịch sử phiên bản. Các trang liên kết đến nó sẽ mất liên kết."
     },
     "newPage": {
         "slugInvalid": "Tiêu đề cần có ít nhất một chữ cái hoặc chữ số.",

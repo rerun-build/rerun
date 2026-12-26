@@ -79,7 +79,7 @@
         "dismissedBy": "Alteração de {name} descartada: {title}",
         "notes": {
             "saved": "Salvo. Todo coworker lê isso a partir da próxima execução.",
-            "deleted": "Nenhum coworker lê isso mais. O histórico é mantido.",
+            "deleted": "Excluída de vez com o histórico de versões.",
             "accepted": "Salvo. Todo coworker lê isso a partir da próxima execução.",
             "dismissed": "A página não mudou."
         }

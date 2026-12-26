@@ -81,7 +81,7 @@
         "delete": "Verwijderen",
         "cancel": "Annuleren",
         "deleteTitle": "“{title}” verwijderen?",
-        "deleteBody": "Coworkers kunnen hem niet meer lezen.",
+        "deleteBody": "Hij wordt definitief verwijderd, samen met zijn versiegeschiedenis.",
         "conflict": "Deze pagina is elders gewijzigd. Tik om opnieuw te laden.",
         "proposalBanner": "{name} stelt een wijziging voor",
         "backlinks": "{count, plural, one {# pagina verwijst hiernaar} other {# pagina's verwijzen hiernaar}}"

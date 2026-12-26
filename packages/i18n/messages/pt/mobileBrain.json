@@ -81,7 +81,7 @@
         "delete": "Excluir",
         "cancel": "Cancelar",
         "deleteTitle": "Excluir “{title}”?",
-        "deleteBody": "Os coworkers não vão mais lê-la.",
+        "deleteBody": "É excluída de vez com o histórico de versões.",
         "conflict": "Esta página mudou em outro lugar. Toque para recarregar.",
         "proposalBanner": "{name} propõe uma alteração",
         "backlinks": "{count, plural, one {# página} many {# de páginas} other {# páginas}} aqui"

@@ -94,7 +94,7 @@
         "lastEdited": "上次編輯",
         "lastEditedValue": "{author} 於 {time}前",
         "deleteTitle": "要刪除「{title}」嗎？",
-        "deleteDescription": "同事將不再讀取此頁面，連結到此頁面的其他頁面也會失去連結。"
+        "deleteDescription": "此頁面將連同版本紀錄永久刪除。連結到此頁面的其他頁面會失去連結。"
     },
     "newPage": {
         "slugInvalid": "標題中至少要有一個字母或數字。",

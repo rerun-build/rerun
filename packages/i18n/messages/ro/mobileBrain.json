@@ -81,7 +81,7 @@
         "delete": "Ștergeți",
         "cancel": "Anulați",
         "deleteTitle": "Ștergeți „{title}”?",
-        "deleteBody": "Coworkerii nu o vor mai citi.",
+        "deleteBody": "Este ștearsă definitiv, împreună cu istoricul versiunilor.",
         "conflict": "Pagina a fost modificată în altă parte. Atingeți pentru a o reîncărca.",
         "proposalBanner": "{name} propune o modificare",
         "backlinks": "{count, plural, one {# pagină legată} few {# pagini legate} other {# de pagini legate}}"

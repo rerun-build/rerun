@@ -215,7 +215,7 @@
         },
         "notes": {
             "saved": "Kaydedildi. Her coworker bir sonraki çalıştırmasından itibaren okur.",
-            "deleted": "Artık hiçbir coworker okumuyor. Geçmişi saklanır.",
+            "deleted": "Sürüm geçmişiyle birlikte kalıcı olarak silindi.",
             "accepted": "Kaydedildi. Her coworker bir sonraki çalıştırmasından itibaren okur.",
             "dismissed": "Sayfa değişmedi."
         },

@@ -94,7 +94,7 @@
         "lastEdited": "Dernière modification",
         "lastEditedValue": "{time} par {author}",
         "deleteTitle": "Supprimer « {title} » ?",
-        "deleteDescription": "Les coworkers cessent de la lire et les pages qui y renvoient perdent leur lien."
+        "deleteDescription": "Elle est supprimée définitivement avec son historique des versions. Les pages qui y renvoient perdent leur lien."
     },
     "newPage": {
         "slugInvalid": "Utilisez au moins une lettre ou un chiffre dans le titre.",

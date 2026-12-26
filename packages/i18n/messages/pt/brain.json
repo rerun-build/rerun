@@ -94,7 +94,7 @@
         "lastEdited": "Última edição",
         "lastEditedValue": "{time} por {author}",
         "deleteTitle": "Excluir \"{title}\"?",
-        "deleteDescription": "Os coworkers deixam de lê-la e as outras páginas que apontam para ela perdem o link."
+        "deleteDescription": "É excluída de vez com o histórico de versões. As páginas que apontam para ela perdem o link."
     },
     "newPage": {
         "slugInvalid": "Use pelo menos uma letra ou um dígito no título.",

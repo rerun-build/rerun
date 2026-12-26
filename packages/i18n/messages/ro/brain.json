@@ -94,7 +94,7 @@
         "lastEdited": "Ultima editare",
         "lastEditedValue": "{time}, de {author}",
         "deleteTitle": "Ștergeți „{title}”?",
-        "deleteDescription": "Coworkerii nu o mai citesc, iar celelalte pagini care trimit la ea pierd linkul."
+        "deleteDescription": "Este ștearsă definitiv, împreună cu istoricul versiunilor. Paginile care trimit la ea pierd linkul."
     },
     "newPage": {
         "slugInvalid": "Folosiți cel puțin o literă sau o cifră în titlu.",

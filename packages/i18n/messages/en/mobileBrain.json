@@ -86,7 +86,7 @@
         "delete": "Delete",
         "cancel": "Cancel",
         "deleteTitle": "Delete “{title}”?",
-        "deleteBody": "Coworkers will no longer read it.",
+        "deleteBody": "It is deleted for good with its version history.",
         "conflict": "This page changed elsewhere. Tap to load it again.",
         "proposalBanner": "{name} proposes a change",
         "backlinks": "{count, plural, one {# page links here} other {# pages link here}}"

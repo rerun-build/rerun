@@ -79,7 +79,7 @@
         "dismissedBy": "Değişiklik reddedildi ({name}): {title}",
         "notes": {
             "saved": "Kaydedildi. Her coworker sonraki çalıştırmasında okur.",
-            "deleted": "Artık hiçbir coworker bunu okumuyor. Geçmişi saklanır.",
+            "deleted": "Sürüm geçmişiyle birlikte kalıcı olarak silindi.",
             "accepted": "Kaydedildi. Her coworker sonraki çalıştırmasında okur.",
             "dismissed": "Sayfa değişmedi."
         }

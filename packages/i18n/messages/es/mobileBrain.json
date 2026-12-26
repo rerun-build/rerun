@@ -81,7 +81,7 @@
         "delete": "Eliminar",
         "cancel": "Cancelar",
         "deleteTitle": "¿Eliminar «{title}»?",
-        "deleteBody": "Los coworkers dejarán de leerla.",
+        "deleteBody": "Se elimina para siempre con su historial de versiones.",
         "conflict": "Esta página cambió en otro sitio. Toca para recargarla.",
         "proposalBanner": "{name} propone un cambio",
         "backlinks": "{count, plural, one {# página enlazada} other {# páginas enlazadas}}"

@@ -79,7 +79,7 @@
         "dismissedBy": "Cambio de {name} descartado: {title}",
         "notes": {
             "saved": "Guardado. Cada coworker lo lee desde su próxima ejecución.",
-            "deleted": "Ningún coworker la lee ya. Su historial se conserva.",
+            "deleted": "Eliminada para siempre con su historial de versiones.",
             "accepted": "Guardado. Cada coworker lo lee desde su próxima ejecución.",
             "dismissed": "La página no ha cambiado."
         }

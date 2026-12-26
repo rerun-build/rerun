@@ -215,7 +215,7 @@
         },
         "notes": {
             "saved": "Salvo. Todos os coworkers leem a partir da próxima execução.",
-            "deleted": "Nenhum coworker lê mais esta página. O histórico é mantido.",
+            "deleted": "Excluída de vez com o histórico de versões.",
             "accepted": "Salvo. Todos os coworkers leem a partir da próxima execução.",
             "dismissed": "A página não mudou."
         },

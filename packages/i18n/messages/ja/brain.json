@@ -94,7 +94,7 @@
         "lastEdited": "最終編集",
         "lastEditedValue": "{time} · {author}",
         "deleteTitle": "「{title}」を削除しますか？",
-        "deleteDescription": "コワーカーはこのページを読まなくなり、このページへのリンクはほかのページから失われます。"
+        "deleteDescription": "バージョン履歴とともに完全に削除されます。このページへのリンクはほかのページから失われます。"
     },
     "newPage": {
         "slugInvalid": "タイトルに英字または数字を1文字以上含めてください。",

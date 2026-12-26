@@ -79,7 +79,7 @@
         "dismissedBy": "Dismissed {name}'s change: {title}",
         "notes": {
             "saved": "Saved. Every coworker reads it from its next run.",
-            "deleted": "No coworker reads it anymore. Its history is kept.",
+            "deleted": "Deleted for good with its version history.",
             "accepted": "Saved. Every coworker reads it from its next run.",
             "dismissed": "The page is unchanged."
         }

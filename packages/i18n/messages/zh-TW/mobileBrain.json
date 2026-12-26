@@ -81,7 +81,7 @@
         "delete": "刪除",
         "cancel": "取消",
         "deleteTitle": "刪除「{title}」？",
-        "deleteBody": "同事將不再讀取它。",
+        "deleteBody": "此頁面將連同版本紀錄永久刪除。",
         "conflict": "此頁面已在別處變更。點一下以重新載入。",
         "proposalBanner": "{name} 提議了一項變更",
         "backlinks": "{count, plural, other {# 個頁面連結到此處}}"

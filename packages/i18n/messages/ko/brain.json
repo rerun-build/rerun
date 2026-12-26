@@ -94,7 +94,7 @@
         "lastEdited": "마지막 수정",
         "lastEditedValue": "{time} · {author}",
         "deleteTitle": "\"{title}\" 페이지를 삭제할까요?",
-        "deleteDescription": "동료가 더 이상 읽지 않고, 이 페이지로 연결된 다른 페이지의 링크도 사라져요."
+        "deleteDescription": "버전 기록과 함께 영구적으로 삭제돼요. 이 페이지로 연결된 페이지의 링크도 사라져요."
     },
     "newPage": {
         "slugInvalid": "제목에 글자나 숫자를 하나 이상 넣으세요.",

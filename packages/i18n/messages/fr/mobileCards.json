@@ -79,7 +79,7 @@
         "dismissedBy": "Modification de {name} écartée : {title}",
         "notes": {
             "saved": "Enregistré. Chaque coworker le lit dès sa prochaine exécution.",
-            "deleted": "Plus aucun coworker ne la lit. Son historique est conservé.",
+            "deleted": "Supprimée définitivement avec son historique des versions.",
             "accepted": "Enregistré. Chaque coworker le lit dès sa prochaine exécution.",
             "dismissed": "La page est inchangée."
         }

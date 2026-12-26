@@ -81,7 +81,7 @@
         "delete": "حذف",
         "cancel": "إلغاء",
         "deleteTitle": "هل تريد حذف «{title}»؟",
-        "deleteBody": "لن يقرأها الزملاء بعد الآن.",
+        "deleteBody": "تُحذف نهائيًا مع سجل إصداراتها.",
         "conflict": "تغيّرت هذه الصفحة في مكان آخر. المس لإعادة تحميلها.",
         "proposalBanner": "{name} يقترح تعديلًا",
         "backlinks": "{count, plural, one {صفحة} two {صفحتان} few {# صفحات} other {# صفحة}}"

@@ -215,7 +215,7 @@
         },
         "notes": {
             "saved": "Đã lưu. Mọi coworker sẽ đọc nó từ lượt chạy tiếp theo.",
-            "deleted": "Không coworker nào còn đọc nó nữa. Lịch sử vẫn được giữ lại.",
+            "deleted": "Đã xóa vĩnh viễn cùng lịch sử phiên bản.",
             "accepted": "Đã lưu. Mọi coworker sẽ đọc nó từ lượt chạy tiếp theo.",
             "dismissed": "Trang không thay đổi."
         },

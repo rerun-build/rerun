@@ -79,7 +79,7 @@
         "dismissedBy": "Wijziging van {name} afgewezen: {title}",
         "notes": {
             "saved": "Opgeslagen. Elke coworker leest het vanaf de volgende run.",
-            "deleted": "Geen coworker leest het nog. De geschiedenis blijft bewaard.",
+            "deleted": "Definitief verwijderd, samen met de versiegeschiedenis.",
             "accepted": "Opgeslagen. Elke coworker leest het vanaf de volgende run.",
             "dismissed": "De pagina is ongewijzigd."
         }

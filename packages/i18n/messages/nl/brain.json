@@ -94,7 +94,7 @@
         "lastEdited": "Laatst bewerkt",
         "lastEditedValue": "{time} door {author}",
         "deleteTitle": "\"{title}\" verwijderen?",
-        "deleteDescription": "Coworkers lezen hem niet meer, en andere pagina's die ernaar linken verliezen de link."
+        "deleteDescription": "Hij wordt definitief verwijderd, samen met zijn versiegeschiedenis. Pagina's die ernaar linken verliezen de link."
     },
     "newPage": {
         "slugInvalid": "Gebruik minstens één letter of cijfer in de titel.",

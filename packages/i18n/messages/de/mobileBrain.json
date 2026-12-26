@@ -81,7 +81,7 @@
         "delete": "Löschen",
         "cancel": "Abbrechen",
         "deleteTitle": "„{title}“ löschen?",
-        "deleteBody": "Coworker lesen sie dann nicht mehr.",
+        "deleteBody": "Sie wird endgültig mit ihrem Versionsverlauf gelöscht.",
         "conflict": "Diese Seite wurde anderswo geändert. Tippe, um sie neu zu laden.",
         "proposalBanner": "{name} schlägt eine Änderung vor",
         "backlinks": "{count, plural, one {# Seite verlinkt hierher} other {# Seiten verlinken hierher}}"

@@ -81,7 +81,7 @@
         "delete": "削除",
         "cancel": "キャンセル",
         "deleteTitle": "「{title}」を削除しますか？",
-        "deleteBody": "コワーカーは読めなくなります。",
+        "deleteBody": "バージョン履歴とともに完全に削除されます。",
         "conflict": "このページは別の場所で変更されました。タップして再読み込みします。",
         "proposalBanner": "{name}が変更を提案しています",
         "backlinks": "{count, plural, other {#ページからリンクされています}}"

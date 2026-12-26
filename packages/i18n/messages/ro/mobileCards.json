@@ -79,7 +79,7 @@
         "dismissedBy": "Respinsă, propusă de {name}: {title}",
         "notes": {
             "saved": "Salvat. Fiecare coworker o citește de la următoarea rulare.",
-            "deleted": "Niciun coworker nu o mai citește. Istoricul ei este păstrat.",
+            "deleted": "Ștearsă definitiv, împreună cu istoricul versiunilor.",
             "accepted": "Salvat. Fiecare coworker o citește de la următoarea rulare.",
             "dismissed": "Pagina nu s-a schimbat."
         }

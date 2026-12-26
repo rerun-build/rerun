@@ -94,7 +94,7 @@
         "lastEdited": "Son düzenleme",
         "lastEditedValue": "{time} · {author}",
         "deleteTitle": "\"{title}\" silinsin mi?",
-        "deleteDescription": "Coworker'lar onu okumayı bırakır ve ona bağlantı veren diğer sayfalar bağlantıyı kaybeder."
+        "deleteDescription": "Sürüm geçmişiyle birlikte kalıcı olarak silinir. Ona bağlantı veren sayfalar bağlantıyı kaybeder."
     },
     "newPage": {
         "slugInvalid": "Başlıkta en az bir harf veya rakam kullanın.",

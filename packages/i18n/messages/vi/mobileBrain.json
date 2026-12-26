@@ -81,7 +81,7 @@
         "delete": "Xóa",
         "cancel": "Hủy",
         "deleteTitle": "Xóa “{title}”?",
-        "deleteBody": "Các coworker sẽ không đọc trang này nữa.",
+        "deleteBody": "Trang này sẽ bị xóa vĩnh viễn cùng lịch sử phiên bản.",
         "conflict": "Trang này đã đổi ở nơi khác. Chạm để tải lại.",
         "proposalBanner": "{name} đề xuất một thay đổi",
         "backlinks": "{count, plural, other {# trang liên kết đến đây}}"

@@ -79,7 +79,7 @@
         "dismissedBy": "Änderung von {name} verworfen: {title}",
         "notes": {
             "saved": "Gespeichert. Jeder Coworker liest es ab seiner nächsten Ausführung.",
-            "deleted": "Kein Coworker liest es mehr. Der Verlauf bleibt erhalten.",
+            "deleted": "Endgültig mit dem Versionsverlauf gelöscht.",
             "accepted": "Gespeichert. Jeder Coworker liest es ab seiner nächsten Ausführung.",
             "dismissed": "Die Seite bleibt unverändert."
         }

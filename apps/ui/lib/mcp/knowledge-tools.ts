@@ -154,7 +154,7 @@ export const KNOWLEDGE_TOOL_DEFS = [
     },
     {
         name: 'delete_brain_page',
-        description: 'Delete a page of the Brain: no coworker reads it any more, and the links to it from other pages break. Requires confirm: true.',
+        description: 'Delete a page of the Brain for good, with its version history: no coworker reads it any more, and the links to it from other pages break. Requires confirm: true.',
         inputSchema: {
             type: 'object',
             properties: { slug: { type: 'string' }, confirm: { type: 'boolean' } },

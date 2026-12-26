@@ -81,7 +81,7 @@
         "delete": "삭제",
         "cancel": "취소",
         "deleteTitle": "삭제할까요? “{title}”",
-        "deleteBody": "동료가 더 이상 읽지 못해요.",
+        "deleteBody": "버전 기록과 함께 영구적으로 삭제돼요.",
         "conflict": "다른 곳에서 이 페이지가 변경됐어요. 탭해서 다시 불러오세요.",
         "proposalBanner": "변경 제안: {name}",
         "backlinks": "{count, plural, other {#개 페이지가 여기에 링크해요}}"

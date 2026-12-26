@@ -79,7 +79,7 @@
         "dismissedBy": "Modifica di {name} scartata: {title}",
         "notes": {
             "saved": "Salvato. Ogni coworker lo legge dalla prossima esecuzione.",
-            "deleted": "Nessun coworker lo legge più. La cronologia è conservata.",
+            "deleted": "Eliminata per sempre con la cronologia.",
             "accepted": "Salvato. Ogni coworker lo legge dalla prossima esecuzione.",
             "dismissed": "La pagina non è cambiata."
         }

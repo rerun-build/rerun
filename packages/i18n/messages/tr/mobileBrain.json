@@ -81,7 +81,7 @@
         "delete": "Sil",
         "cancel": "İptal",
         "deleteTitle": "“{title}” silinsin mi?",
-        "deleteBody": "Coworker'lar bunu artık okumayacak.",
+        "deleteBody": "Sürüm geçmişiyle birlikte kalıcı olarak silinir.",
         "conflict": "Bu sayfa başka yerde değişti. Yeniden yüklemek için dokunun.",
         "proposalBanner": "{name} bir değişiklik öneriyor",
         "backlinks": "{count, plural, one {# sayfa buraya bağlanıyor} other {# sayfa buraya bağlanıyor}}"

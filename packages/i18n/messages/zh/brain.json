@@ -94,7 +94,7 @@
         "lastEdited": "最后编辑",
         "lastEditedValue": "{time}前，由 {author}",
         "deleteTitle": "删除“{title}”？",
-        "deleteDescription": "同事将不再阅读此页面，链接到它的其他页面也将失去链接。"
+        "deleteDescription": "此页面将连同其版本历史被永久删除。链接到它的页面将失去链接。"
     },
     "newPage": {
         "slugInvalid": "标题中请至少使用一个字母或数字。",

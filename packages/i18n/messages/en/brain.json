@@ -148,7 +148,7 @@
         "lastEdited": "Last edited",
         "lastEditedValue": "{time} by {author}",
         "deleteTitle": "Delete \"{title}\"?",
-        "deleteDescription": "Coworkers stop reading it and other pages linking to it lose the link."
+        "deleteDescription": "It is deleted for good with its version history. Pages linking to it lose the link."
     },
     "newPage": {
         "slugInvalid": "Use at least one letter or digit in the title.",

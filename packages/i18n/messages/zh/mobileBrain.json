@@ -81,7 +81,7 @@
         "delete": "删除",
         "cancel": "取消",
         "deleteTitle": "删除“{title}”？",
-        "deleteBody": "同事将不再读取它。",
+        "deleteBody": "此页面将连同其版本历史被永久删除。",
         "conflict": "此页面已在别处更改。点按以重新加载。",
         "proposalBanner": "{name} 提议了一项更改",
         "backlinks": "{count, plural, other {# 个页面链接到此处}}"

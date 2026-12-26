@@ -79,7 +79,7 @@
         "dismissedBy": "Đã bỏ qua thay đổi của {name}: {title}",
         "notes": {
             "saved": "Đã lưu. Mọi coworker sẽ đọc từ lượt chạy tiếp theo.",
-            "deleted": "Không coworker nào đọc nó nữa. Lịch sử vẫn được giữ.",
+            "deleted": "Đã xóa vĩnh viễn cùng lịch sử phiên bản.",
             "accepted": "Đã lưu. Mọi coworker sẽ đọc từ lượt chạy tiếp theo.",
             "dismissed": "Trang không thay đổi."
         }
