@@ -1,0 +1,27 @@
+{
+    "_context": {
+        "top.title": "H1 of rerun.build/affiliates, two lines from the tablet up. \"rate\" is the commission already written as a percentage, e.g. \"30%\", shown in a violet chip; <life> is underlined with a hand-drawn stroke.",
+        "simulator.proMath": "Under the simulator's amount. \"price\" is what one Pro customer pays per payment, \"earned\" the affiliate's share of it, both already formatted, e.g. \"$29\" and \"$8.70\".",
+        "simulator.whiteLabelMath": "Under the simulator's amount. \"total\" is what one agency pays a month, \"each\" the price of one client workspace at that count, both already formatted."
+    },
+    "top": {
+        "label": "Affiliate program",
+        "title": "<line>Earn <number>{rate}</number> of every subscription</line> <line>you bring, <life>for life</life>.</line>",
+        "line": "One link to share. {rate} of every Pro or white label payment your referrals make, monthly or yearly, for as long as they keep paying.",
+        "button": "Become an affiliate"
+    },
+    "simulator": {
+        "offer": "Offer",
+        "period": "Billing period",
+        "pro": "Pro",
+        "whiteLabel": "White label",
+        "monthly": "Monthly",
+        "yearly": "Yearly",
+        "customers": "Paying customers you refer",
+        "agencies": "Agencies you refer",
+        "workspaces": "Client workspaces each",
+        "per": "{interval, select, yearly {every year} other {every month}}",
+        "proMath": "{rate} of {price} = {earned} per customer, {interval, select, yearly {every year} other {every month}}",
+        "whiteLabelMath": "{rate} of {total} a month ({workspaces, number} workspaces at {each})"
+    }
+}

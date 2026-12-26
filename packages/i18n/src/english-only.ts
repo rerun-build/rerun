@@ -1,7 +1,7 @@
 // Read only by the pages of rerun.build that exist in English alone, the home page and the blog aside
 // (RER-1618): their packs are never translated, nor kept in another language. `scripts/i18n/catalog.mjs`
 // reads this list from the source, so it stays a plain array of quoted names.
-export const ENGLISH_ONLY_NAMESPACES = ['landingAbout', 'landingCommunity', 'landingFeatures', 'landingIndustries', 'landingPricing', 'landingResources', 'landingFeaturePages', 'landingIndustryPages', 'landingUseCases', 'landingPlans'] as const
+export const ENGLISH_ONLY_NAMESPACES = ['landingAbout', 'landingCommunity', 'landingFeatures', 'landingIndustries', 'landingPricing', 'landingResources', 'landingFeaturePages', 'landingIndustryPages', 'landingUseCases', 'landingPlans', 'landingAffiliates'] as const
 
 export type EnglishOnlyNamespace = (typeof ENGLISH_ONLY_NAMESPACES)[number]
 
