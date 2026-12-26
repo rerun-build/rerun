@@ -12,6 +12,7 @@ const mcp = vi.hoisted(() => ({
     closed: [] as string[],
     calls: [] as Array<{ target: string; name: string; options: unknown }>,
     failing: new Set<string>(),
+    failingTimes: new Map<string, number>(),
     hanging: new Set<string>(),
     clients: [] as Array<{ target: string; onclose?: () => void }>,
     callGate: null as Promise<void> | null,
@@ -51,6 +52,11 @@ vi.mock('@modelcontextprotocol/sdk/client/index.js', () => ({
             mcp.clients.push(this)
             if (mcp.hanging.has(this.target)) await new Promise(() => {})
             if (mcp.failing.has(this.target)) throw new Error('ECONNREFUSED')
+            const failsLeft = mcp.failingTimes.get(this.target) ?? 0
+            if (failsLeft > 0) {
+                mcp.failingTimes.set(this.target, failsLeft - 1)
+                throw new Error('fetch failed')
+            }
             if (mcp.refusedBearers.has(this.bearer ?? 'none')) throw refusal()
         }
         async listTools() {
@@ -76,7 +82,7 @@ vi.mock('@modelcontextprotocol/sdk/client/index.js', () => ({
 
 const { afterEach, beforeEach, describe, expect, it } = await import('vitest')
 const { McpError, ErrorCode } = await import('@modelcontextprotocol/sdk/types.js')
-const { MCP_CONNECT_TIMEOUT_MS, MCP_IDLE_MS, MCP_TOOL_CALL_OPTIONS, MCP_TOOL_TIMEOUT_MS, acquireMcp, agentMcpSpawn, closeAllMcp, pooledMcpCount, pooledMcpToolSet, releaseAgentMcp } = await import('./mcp-pool.js')
+const { MCP_CONNECT_TIMEOUT_MS, MCP_DIAL_RETRY_PAUSES_MS, MCP_IDLE_MS, MCP_TOOL_CALL_OPTIONS, MCP_TOOL_TIMEOUT_MS, acquireMcp, agentMcpSpawn, closeAllMcp, pooledMcpCount, pooledMcpToolSet, releaseAgentMcp } = await import('./mcp-pool.js')
 
 type Server = Parameters<typeof acquireMcp>[1]
 
@@ -91,6 +97,7 @@ beforeEach(async () => {
     mcp.calls.length = 0
     mcp.clients.length = 0
     mcp.failing.clear()
+    mcp.failingTimes.clear()
     mcp.hanging.clear()
     mcp.callGate = null
     mcp.callError = null
@@ -158,10 +165,22 @@ describe('acquireMcp', () => {
 
     it('leaves the server out of the run when the fresh dial cannot list its tools either', async () => {
         await acquireMcp('a1', server('gh'), spawn)
-        mcp.listErrors.push(new Error('Session not found'), new Error('HTTP 502'))
+        mcp.listErrors.push(new Error('Session not found'), Object.assign(new Error('HTTP 502'), { code: 502 }))
 
         expect(await acquireMcp('a1', server('gh'), spawn)).toBeNull()
         expect(mcp.connects).toHaveLength(2)
+    })
+
+    it('dials again the fresh connection of a kept server that missed its dial', async () => {
+        await acquireMcp('a1', server('gh'), spawn)
+        mcp.listErrors.push(new Error('Session not found'))
+        mcp.failingTimes.set('https://gh.example/mcp', 1)
+        vi.useFakeTimers()
+        const pending = acquireMcp('a1', server('gh'), spawn)
+        await vi.advanceTimersByTimeAsync(MCP_DIAL_RETRY_PAUSES_MS[0]!)
+
+        expect((await pending)?.tools.map(t => t.name)).toEqual(['search'])
+        expect(mcp.connects).toHaveLength(3)
     })
 
     it('dials again, and closes the old connection, when the server is dialed differently', async () => {
@@ -175,11 +194,50 @@ describe('acquireMcp', () => {
     })
 
     it('answers null for a server it cannot reach, and tries it again on the next run', async () => {
+        vi.useFakeTimers()
         mcp.failing.add('https://down.example/mcp')
-        expect(await acquireMcp('a1', server('down'), spawn)).toBeNull()
+        const unreachable = vi.fn()
+        const pending = acquireMcp('a1', server('down'), spawn, 'a1', undefined, unreachable)
+        await vi.advanceTimersByTimeAsync(MCP_CONNECT_TIMEOUT_MS)
+        expect(await pending).toBeNull()
+        expect(mcp.connects).toHaveLength(3)
+        expect(unreachable).toHaveBeenCalledOnce()
         mcp.failing.clear()
         expect(await acquireMcp('a1', server('down'), spawn)).not.toBeNull()
+        expect(mcp.connects).toHaveLength(4)
+    })
+
+    // RER-1689: one SYN lost on the way to the server fails the dial in 0.3 s, and the run used to
+    // leave the server out for good.
+    it('dials again a server that missed its first dial, within the connect budget', async () => {
+        vi.useFakeTimers()
+        mcp.failingTimes.set('https://cms.example/mcp', 1)
+        const pending = acquireMcp('a1', server('cms'), spawn)
+        await vi.advanceTimersByTimeAsync(MCP_DIAL_RETRY_PAUSES_MS[0]!)
+        const pooled = await pending
+        expect(pooled?.tools.map(tool => tool.name)).toEqual(['search'])
         expect(mcp.connects).toHaveLength(2)
+        expect(pooledMcpCount()).toBe(1)
+    })
+
+    it('never starts again a command that would not start', async () => {
+        vi.useFakeTimers()
+        mcp.failing.add('npx')
+        const pending = acquireMcp('a1', server('local', { url: undefined, command: 'npx' }), spawn)
+        await vi.advanceTimersByTimeAsync(MCP_CONNECT_TIMEOUT_MS)
+        expect(await pending).toBeNull()
+        expect(mcp.connects).toEqual(['npx'])
+    })
+
+    it('never dials again a server that answered with an error: it was reached', async () => {
+        vi.useFakeTimers()
+        mcp.listErrors.push(Object.assign(new Error('HTTP 503'), { code: 503 }))
+        const unreachable = vi.fn()
+        const pending = acquireMcp('a1', server('busy'), spawn, 'a1', undefined, unreachable)
+        await vi.advanceTimersByTimeAsync(MCP_CONNECT_TIMEOUT_MS)
+        expect(await pending).toBeNull()
+        expect(mcp.connects).toHaveLength(1)
+        expect(unreachable).not.toHaveBeenCalled()
     })
 
     it('leaves out a server that does not answer in time, and dials it afresh next time', async () => {
@@ -188,6 +246,7 @@ describe('acquireMcp', () => {
         const pending = acquireMcp('a1', server('slow'), spawn)
         await vi.advanceTimersByTimeAsync(MCP_CONNECT_TIMEOUT_MS)
         expect(await pending).toBeNull()
+        expect(mcp.connects).toHaveLength(1)
         expect(pooledMcpCount()).toBe(0)
     })
 
@@ -270,6 +329,24 @@ describe('acquireMcp with an OAuth bearer', () => {
         })
         return { bearer: { token, signInStep: STEP }, asked }
     }
+
+    it('never dials again a server that refused the sign-in: it is a sign-in to make, not a lost packet', async () => {
+        vi.useFakeTimers()
+        mcp.refusedBearers.add('Bearer only')
+        const unreachable = vi.fn()
+        const pending = acquireMcp(
+            'a1',
+            oauth(),
+            spawn,
+            'a1',
+            bearerOf(() => 'only'),
+            unreachable
+        )
+        await vi.advanceTimersByTimeAsync(MCP_CONNECT_TIMEOUT_MS)
+        expect(await pending).toBeNull()
+        expect(mcp.connects).toHaveLength(1)
+        expect(unreachable).not.toHaveBeenCalled()
+    })
 
     it('dials with the bearer of the moment, and reconnects once it changed', async () => {
         let current = 'first'

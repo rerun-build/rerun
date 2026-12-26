@@ -12,6 +12,7 @@ import { currentBearer } from './mcp-auth.js'
 import { agentConnectorStates, mcpSignInStep } from './mcp-index.js'
 import { childProcessEnv } from '../lib/child-env.js'
 import { logger } from '../lib/logger.js'
+import { withRetry } from '../lib/retry.js'
 import { callMcpTool, clearRefusedCall, listAllTools, mcpToolSet, noteRefusedCall, openMcpClient, prepareMcpServer, resolveTransport, type McpCallResult, type McpSpawn, type McpTool } from './mcp.js'
 
 // A CLI provider starts a new process for every message, and that process used to connect to every
@@ -21,6 +22,12 @@ export const MCP_IDLE_MS = 10 * 60 * 1000
 // A server that has not answered by then is left out of this run rather than holding it up. Its
 // attempt is dropped too, so the next run dials it afresh instead of waiting on the same one.
 export const MCP_CONNECT_TIMEOUT_MS = 20_000
+// A dial to a remote server that failed fast without an answer (a SYN lost on the way, RER-1689) is made
+// again after these pauses, inside the same connect budget: one lost packet no longer leaves the server
+// out of the run. A server that answered (401, 403, 5xx), a command that would not start, or a dial that
+// waited for long is not dialed again.
+export const MCP_DIAL_RETRY_PAUSES_MS = [1_000, 3_000]
+export const MCP_FAST_FAILURE_MS = 2_000
 // How long a call waits on someone else's server without a word from it, whichever provider made it.
 // A server that stalls (Apify's call-actor did, RER-243) then hands the model an error it can act on
 // within the minute, rather than holding the whole run, the chat on "Thinking…", for an hour.
@@ -141,6 +148,12 @@ export type McpBearer = { token: (refused?: string) => Promise<string | null>; s
 
 const isUnauthorized = (error: unknown): boolean => (error as { code?: unknown } | null)?.code === 401
 
+// The SDK keeps the HTTP status of the server's answer on `code`: such a server was reached.
+const answered = (error: unknown): boolean => {
+    const code = (error as { code?: unknown } | null)?.code
+    return typeof code === 'number' && code >= 400
+}
+
 const withBearer = (server: McpServer, token: string | null): McpServer => (token ? { ...server, headers: { ...server.headers, Authorization: `Bearer ${token}` } } : server)
 
 type Dialed = { live: Live; token: string | null } | { error: Error; token: string | null }
@@ -156,11 +169,11 @@ function failedDial(server: string, { error, token }: FailedDial, signInStep: st
 
 // The connection the agent already has to this server, or a new one. A server that cannot be reached
 // answers why and is tried again on the next call, never kept as failed.
-async function connect(agentId: string, server: McpServer, spawn: McpSpawn, vaultOwnerId: string): Promise<Live | Error> {
+async function connect(agentId: string, server: McpServer, spawn: McpSpawn, vaultOwnerId: string, timeoutMs = MCP_CONNECT_TIMEOUT_MS): Promise<Live | Error> {
     const { key, entry, reused } = entryFor(agentId, server, spawn, vaultOwnerId)
     let timer: NodeJS.Timeout | undefined
     const deadline = new Promise<never>((_, reject) => {
-        timer = setTimeout(() => reject(new Error(`no answer within ${MCP_CONNECT_TIMEOUT_MS / 1000}s`)), MCP_CONNECT_TIMEOUT_MS)
+        timer = setTimeout(() => reject(new Error(`no answer within ${Math.round(timeoutMs / 1000)}s`)), timeoutMs)
     })
     try {
         const session = await Promise.race([entry.opening, deadline])
@@ -208,9 +221,10 @@ async function callOn(live: Live, server: McpServer, name: string, args: Record<
 // the OAuth token it started with: closed as idle between two of its calls, dropped by the server, or
 // past its expiry. Every call dials with the bearer of the moment, so the connection follows a refresh,
 // and a bearer the server turns down is refreshed once and the call made again (RER-1131).
-export async function acquireMcp(agentId: string, server: McpServer, spawn: McpSpawn, vaultOwnerId = agentId, bearer?: McpBearer): Promise<PooledMcp | null> {
-    const dialWith = async (token: string | null): Promise<Dialed> => {
-        const live = await connect(agentId, withBearer(server, token), spawn, vaultOwnerId)
+// `onUnreachable` hears of a server left out because it never answered, not one that refused the run.
+export async function acquireMcp(agentId: string, server: McpServer, spawn: McpSpawn, vaultOwnerId = agentId, bearer?: McpBearer, onUnreachable?: () => void): Promise<PooledMcp | null> {
+    const dialWith = async (token: string | null, timeoutMs?: number): Promise<Dialed> => {
+        const live = await connect(agentId, withBearer(server, token), spawn, vaultOwnerId, timeoutMs)
         return live instanceof Error ? { error: live, token } : { live, token }
     }
     const renewed = async (token: string | null): Promise<string | null> => {
@@ -218,20 +232,35 @@ export async function acquireMcp(agentId: string, server: McpServer, spawn: McpS
         const next = await bearer.token(token)
         return next && next !== token ? next : null
     }
-    const dial = async (): Promise<Dialed> => {
+    const dial = async (timeoutMs?: number): Promise<Dialed> => {
         const token = bearer ? await bearer.token() : null
-        const dialed = await dialWith(token)
+        const dialed = await dialWith(token, timeoutMs)
         if (!('error' in dialed) || !isUnauthorized(dialed.error)) return dialed
         const next = await renewed(token)
-        return next ? dialWith(next) : dialed
+        return next ? dialWith(next, timeoutMs) : dialed
     }
     const failed = (dialed: FailedDial) => failedDial(server.name, dialed, bearer?.signInStep)
-    let first = await dial()
+    const remote = resolveTransport(server) !== 'stdio'
+    // Only fast failures are dialed again, so the third dial still starts with most of the budget left.
+    const dialInBudget = async (): Promise<Dialed> => {
+        const started = Date.now()
+        const attempt = async () => {
+            const at = Date.now()
+            const dialed = await dial(MCP_CONNECT_TIMEOUT_MS - (at - started))
+            return { dialed, fast: Date.now() - at < MCP_FAST_FAILURE_MS }
+        }
+        const redial = ({ dialed, fast }: { dialed: Dialed; fast: boolean }) => 'error' in dialed && fast && remote && !answered(dialed.error)
+        return (await withRetry(attempt, { delaysMs: MCP_DIAL_RETRY_PAUSES_MS, retryWhen: redial, retryOnError: () => false })).dialed
+    }
+    let first = await dialInBudget()
     if (!('error' in first) && first.live.reused && !(await relistTools(server, first.live.session))) {
         void drop(first.live.key, first.live.entry)
-        first = await dial()
+        first = await dialInBudget()
     }
-    if ('error' in first) return null
+    if ('error' in first) {
+        if (!answered(first.error)) onUnreachable?.()
+        return null
+    }
     return {
         agentId,
         name: server.name,
@@ -272,11 +301,12 @@ export function mcpBearerFor(agent: Pick<LoadedAgent, 'id' | 'config'>, declared
 }
 
 // The agent's MCP servers that answered, on the pooled connections, in the order it declares them.
-export async function pooledMcpServers(agent: LoadedAgent): Promise<PooledMcp[]> {
+// `onUnreachable` is told the name of each one left out because it never answered.
+export async function pooledMcpServers(agent: LoadedAgent, onUnreachable?: (name: string) => void): Promise<PooledMcp[]> {
     const spawn = agentMcpSpawn(agent)
     const declared = agentMcpServers(agent)
     const [prepared, states] = await Promise.all([Promise.all(declared.map(server => prepareMcpServer(agent.id, server, agent.env, agent.hubAgentId))), agentConnectorStates(agent)])
-    const pooled = await Promise.all(prepared.map((server, i) => acquireMcp(agent.id, server, spawn, agent.hubAgentId, mcpBearerFor(agent, declared[i]!, states.get(declared[i]!.name)))))
+    const pooled = await Promise.all(prepared.map((server, i) => acquireMcp(agent.id, server, spawn, agent.hubAgentId, mcpBearerFor(agent, declared[i]!, states.get(declared[i]!.name)), () => onUnreachable?.(server.name))))
     return pooled.filter(server => server !== null)
 }
 
