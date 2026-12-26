@@ -5,7 +5,13 @@
         "simulator.whiteLabelMath": "Under the simulator's amount. \"total\" is what one agency pays a month, \"each\" the price of one client workspace at that count, both already formatted.",
         "steps.items.paid.line": "\"rate\" is the commission already written as a percentage, e.g. \"30%\".",
         "pays.title": "Title of the section of rerun.build/affiliates that shows what each payment earns, on two lines. \"rate\" is the commission already written as a percentage, e.g. \"30%\", in a violet chip; <life> is underlined with a hand-drawn stroke.",
-        "pays.yours": "Inside the violet part of a column that stands for one payment: the affiliate's share, e.g. \"30% yours\"."
+        "pays.yours": "Inside the violet part of a column that stands for one payment: the affiliate's share, e.g. \"30% yours\".",
+        "meta.title": "Title of rerun.build/affiliates in search results and link previews. \"rate\" is the commission already written as a percentage, e.g. \"30%\".",
+        "faq.items.earn.answer": "\"proMonthly\", \"proYearly\" and \"whiteLabelFrom\" are what the affiliate earns, already formatted, e.g. \"$8.70\". Branded apps are the white label's own mobile apps.",
+        "faq.items.paid.answer": "\"minimum\" is the balance that triggers a payout, already formatted, e.g. \"$20\".",
+        "faq.items.trial.answer": "\"free\" is $0 already formatted.",
+        "faq.items.dashboard.answer": "\"portal\" is the address of the affiliate dashboard, e.g. \"rerun.affonso.io\".",
+        "lastCall.title": "Title of the black block that closes rerun.build/affiliates."
     },
     "top": {
         "label": "Affiliate program",
@@ -61,6 +67,54 @@
         "yours": "{rate} yours",
         "workspaces": "client workspaces",
         "termsLink": "Read the full affiliate terms",
+        "button": "Become an affiliate"
+    },
+    "meta": {
+        "title": "Affiliate program: earn {rate} of every subscription, for life",
+        "description": "Share one link and earn {rate} of every Pro or white label payment your referrals make, monthly or yearly, for as long as they keep paying."
+    },
+    "faq": {
+        "title": "Questions about the program?",
+        "line": "What people ask before they share their link.",
+        "contact": "Contact us",
+        "items": {
+            "earn": {
+                "question": "How much do I earn per customer?",
+                "answer": "{rate} of every subscription payment. A Pro customer earns you {proMonthly} a month, or {proYearly} a year if they pay yearly. A white label agency starts at {whiteLabelFrom} a month and grows with its clients. Branded apps and subscriptions bought inside the iOS or Android app earn nothing: your link is not read there."
+            },
+            "life": {
+                "question": "For how long do I earn on a customer?",
+                "answer": "For as long as they keep paying and you stay in the program. There is no 12-month cap."
+            },
+            "paid": {
+                "question": "When and how am I paid?",
+                "answer": "Commissions are confirmed once the refund period of each payment is over. They are paid by PayPal {interval, select, yearly {once a year} other {every month}}, as soon as your balance reaches {minimum}."
+            },
+            "tracking": {
+                "question": "How does link tracking work?",
+                "answer": "A click on your link keeps the referral for {days, plural, one {# day} other {# days}} on rerun.build, and it is still read when the person creates their account on app.rerun.build. If they sign up within {days, plural, one {# day} other {# days}}, the customer is yours. A visitor who refuses cookies cannot be credited."
+            },
+            "code": {
+                "question": "Do I get a promo code for my audience?",
+                "answer": "No. Rerun has one public price for everyone, so your link is all you need."
+            },
+            "ads": {
+                "question": "Can I run ads with my link?",
+                "answer": "Yes, as long as you say you earn a commission. You cannot bid on Rerun's name or its misspellings in paid search, and spam, coupon sites we did not approve and fake reviews are not allowed."
+            },
+            "trial": {
+                "question": "Do I earn when someone starts a free trial?",
+                "answer": "Not yet. Every plan starts with a {trialDays}-day trial at {free}. Your first commission comes with their first payment, when the trial ends."
+            },
+            "dashboard": {
+                "question": "Where do I follow my referrals?",
+                "answer": "In your dashboard at {portal}: your link, your referrals and your payouts."
+            }
+        }
+    },
+    "lastCall": {
+        "title": "Share Rerun. Earn {rate}, for life.",
+        "line": "Your link is ready in a minute, and every payment it brings pays you, every month.",
         "button": "Become an affiliate"
     }
 }
