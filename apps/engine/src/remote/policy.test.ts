@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { RemoteAccessMode, RemoteComputerSettings, RemoteCoworkerApproval } from '@rerun/contracts'
 import { fileDecision } from './file-access.js'
-import { commandVerdict, coworkerView } from './policy.js'
+import { askAlwaysReason, commandVerdict, coworkerView } from './policy.js'
 
 const NOW = new Date('2026-12-15T10:00:00Z')
 const facts = { os: 'mac', workDir: '/Users/claire/Rerun', homeDir: '/Users/claire', shell: 'zsh' } as never
@@ -57,6 +57,23 @@ describe('Always asks', () => {
     it('holds back a command that hides what it runs, in full access', () => {
         for (const command of ['bash -lc "git push"', 'env git push', 'ls | xargs git add']) expect(commandVerdict(view, command)).toMatchObject({ allowed: false, hidesAsksAlways: true })
         expect(commandVerdict(coworkerView(computer('full', trusted('full')), 'builder', NOW), 'bash -lc "git push"').allowed).toBe(true)
+    })
+
+    it('names what its owner listed when it holds a command back, and nothing otherwise', () => {
+        const mini = { handle: 'mac-mini', ...coworkerView(computer('remember', trusted('full'), ['rm', '~/.ssh', '~/Library/Keychains']), 'builder', NOW) }
+        const hidden = askAlwaysReason(mini, commandVerdict(mini, 'bash -c "echo ok"'))
+        expect(hidden).toContain('#mac-mini asks before running this command, whatever your mode')
+        expect(hidden).toContain('its owner listed rm under Always asks')
+        expect(hidden).not.toContain('~/.ssh')
+        expect(askAlwaysReason(mini, commandVerdict(mini, 'rm -r build'))).toBe('#mac-mini always asks before running rm: its owner listed it under Always asks.')
+        expect(askAlwaysReason(mini, commandVerdict(mini, 'node --version'))).toBeNull()
+        const asking = { handle: 'mac-mini', ...coworkerView(computer('full', trusted('ask'), ['rm']), 'builder', NOW) }
+        const notFull = askAlwaysReason(asking, commandVerdict(asking, 'bash -c "echo ok"'))
+        expect(notFull).toContain('its owner listed rm under Always asks')
+        expect(notFull).not.toContain('whatever your mode')
+        expect(notFull).not.toContain('off Always asks')
+        const foldersOnly ={ handle: 'mac-mini', ...coworkerView(computer('remember', trusted('full'), ['~/.ssh']), 'builder', NOW) }
+        expect(commandVerdict(foldersOnly, 'bash run.sh --workers 8').allowed).toBe(true)
     })
 
     it('leaves it to the coworkers that have a mode of their own, never to a server the computer runs for all', () => {

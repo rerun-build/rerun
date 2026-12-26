@@ -238,6 +238,19 @@ describe('"Always asks" for a coworker with a mode of its own', () => {
         expect(computer.requests).toHaveLength(2)
     })
 
+    it('tells the coworker in full access that Always asks holds back a script, and which program', async () => {
+        await own('full', ['rm', '~/.ssh'])
+        const computer = await connect({ handlers })
+        const answer = (await run('remote_exec', { computer: '#studio-pc', command: 'bash -c "echo ok"' })) as { status: string; instruction: string }
+        expect(answer.status).toBe('needs_approval')
+        expect(answer.instruction).toContain('its owner listed rm under Always asks')
+        expect(answer.instruction).toContain('a variable assigned before the program')
+        expect(answer.instruction).toContain('a short reason that tells the user it waits for their yes because rm is under Always asks in the settings of #studio-pc')
+        await own('full', ['~/.ssh'])
+        expect(await run('remote_exec', { computer: '#studio-pc', command: 'bash -c "echo ok"' })).toMatch(/^#studio-pc · exit 0/)
+        expect(computer.requests).toHaveLength(1)
+    })
+
     it('shows the card for a command in one of its folders, rather than saying it needs none', async () => {
         await own('full', ['/Volumes/Clients'])
         await connect()

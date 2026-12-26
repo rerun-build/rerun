@@ -57,7 +57,7 @@ Under **Per coworker**, in the same settings, a coworker can get a mode of its o
 
 While a coworker has a mode of its own, **Always asks** lists what still waits for your yes, whatever that mode: a program by its name (`git`), a program with some of its words (`git push`, which holds back `git push` and `git -C site push` but not `git status`), or a folder (`~/.ssh`, `/Volumes/Clients`). It applies to every coworker with a mode of its own, and the computer's own rules never let it through.
 
-- Once a program is listed, a command that hides what it runs (`bash -c "…"`, `xargs`, `env`, a substitution) asks too, since it could start that program.
+- Once a program is listed, a command that hides what it runs (`bash -c "…"`, a script run by a shell such as `bash run.sh`, `xargs`, `env`, a substitution) asks too, since it could start that program.
 - A folder covers the files the coworker reads and writes there, and the commands it runs in that folder. A path written inside a command run elsewhere (`cat /Volumes/Clients/brief.txt`) is not checked against it.
 
 In the mobile app, the same list is in **Settings**, **Computers**, with **Link a computer**: it shares the download page of the desktop app, to open on the computer you link.
