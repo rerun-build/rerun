@@ -8,7 +8,7 @@ beforeEach(resetBillingMocks)
 
 describe('a plan change the bank holds', () => {
     const HELD = { pending_update: { expires_at: 1 }, latest_invoice: { id: 'in_pending', confirmation_secret: { client_secret: 'pi_1_secret_2', type: 'payment_intent' } } }
-    const TO_MONTHLY = { quantities: { linkedin_slot: 0, whatsapp_slot: 2, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' } as const
+    const TO_MONTHLY = { quantities: { linkedin_slot: 0, whatsapp_slot: 2, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' } as const
     const yearly = () => sub({ default_payment_method: 'pm_1', items: [{ price: 'price_base_yearly', quantity: 1, id: 'si_base' }, { price: 'price_whatsapp_slot_yearly', quantity: 1, id: 'si_whatsapp' }] })
 
     beforeEach(() => {
@@ -40,7 +40,7 @@ describe('a plan change the bank holds', () => {
         }
 
         it('applies the decreases the paid increase was waiting on, then forgets the selection', async () => {
-            const applied = held({ quantities: { linkedin_slot: 1, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' }, {
+            const applied = held({ quantities: { linkedin_slot: 1, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' }, {
                 items: [{ price: 'price_base', quantity: 1 }, { price: 'price_whatsapp_slot', quantity: 1, id: 'si_whatsapp' }, { price: 'price_linkedin_slot', quantity: 1, id: 'si_linkedin' }],
             })
 

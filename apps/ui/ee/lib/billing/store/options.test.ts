@@ -8,7 +8,7 @@ const EARLIER = '2026-12-19T10:00:00.000Z'
 
 const purchase = (product_id: string, kind: string, overrides: Record<string, unknown> = {}) => ({ workspace_id: 7, provider: 'apple', purchase_id: `${product_id}-p`, product_id, kind, environment: 'Sandbox', expires_at: LATER, revoked_at: null, ...overrides })
 
-const NONE: StoreOptionTotals = { linkedinSlots: 0, whatsappSlots: 0, slackSlots: 0, machine: null, storagePacks: 0 }
+const NONE: StoreOptionTotals = { linkedinSlots: 0, whatsappSlots: 0, slackSlots: 0, telegramSlots: 0, machine: null, storagePacks: 0 }
 
 describe('storeOptionTotals', () => {
     it('adds up the options still in their period, never refunded', async () => {
@@ -24,7 +24,7 @@ describe('storeOptionTotals', () => {
                 purchase('rerun.linkedin.1', 'linkedin_slot', { workspace_id: 8 }),
             ],
         })
-        expect(await storeOptionTotals(db.client, 7, NOW)).toEqual({ linkedinSlots: 2, whatsappSlots: 1, slackSlots: 0, machine: 'medium', storagePacks: 3 })
+        expect(await storeOptionTotals(db.client, 7, NOW)).toEqual({ linkedinSlots: 2, whatsappSlots: 1, slackSlots: 0, telegramSlots: 0, machine: 'medium', storagePacks: 3 })
     })
 
     it('takes the larger of two machines and caps the storage', async () => {

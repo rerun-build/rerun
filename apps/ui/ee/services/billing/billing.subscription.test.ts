@@ -37,7 +37,7 @@ describe('getSubscriptionState', () => {
         await expect(getSubscriptionState()).resolves.toEqual({
             entitled: true,
             status: 'active',
-            quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 },
+            quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 },
             interval: 'monthly',
             machineSize: 'small',
             machine: null,
@@ -45,7 +45,7 @@ describe('getSubscriptionState', () => {
             giftedStorageGib: 0,
             pendingSwitch: null,
             monthlyDiscountCents: 300 + 500,
-            addonDiscountCents: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 },
+            addonDiscountCents: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 },
             pendingDowngrade: { rerun_budget_micros: 5 * MICROS_PER_USD },
             periodEnd: '2030-01-01T00:00:00+00:00',
             card: { brand: 'visa', last4: '4242', expMonth: 4, expYear: 2030 },
@@ -77,7 +77,7 @@ describe('getSubscriptionState', () => {
 
         const state = await getSubscriptionState()
         expect(state?.monthlyDiscountCents).toBe(500 + 300)
-        expect(state?.addonDiscountCents).toEqual({ linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 })
+        expect(state?.addonDiscountCents).toEqual({ linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 })
         expect(stripe.subscriptions.retrieve).toHaveBeenCalledWith('sub_1', expect.objectContaining({ expand: expect.arrayContaining(['discounts.source.coupon.applies_to']) }))
     })
 
@@ -94,7 +94,7 @@ describe('getSubscriptionState', () => {
 
         const state = await getSubscriptionState()
         expect(state?.monthlyDiscountCents).toBe(0)
-        expect(state?.addonDiscountCents).toEqual({ linkedin_slot: 900, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 })
+        expect(state?.addonDiscountCents).toEqual({ linkedin_slot: 900, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 })
     })
 
     describe('a partner offer (RER-1482)', () => {
@@ -148,7 +148,7 @@ describe('getSubscriptionState', () => {
         vi.mocked(stripe.invoices.createPreview).mockResolvedValue({ amount_due: 5900, period_end: PERIOD_END } as never)
 
         const state = await getSubscriptionState()
-        expect(state).toMatchObject({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, monthlyDiscountCents: 0, pendingDowngrade: {}, nextInvoice: { at: iso(PERIOD_END), amountCents: 5900 } })
+        expect(state).toMatchObject({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, monthlyDiscountCents: 0, pendingDowngrade: {}, nextInvoice: { at: iso(PERIOD_END), amountCents: 5900 } })
         expect(stripe.coupons.retrieve).not.toHaveBeenCalled()
     })
 
@@ -166,7 +166,7 @@ describe('getSubscriptionState', () => {
 
         const state = await getSubscriptionState()
         expect(state?.interval).toBe('yearly')
-        expect(state?.pendingSwitch).toEqual({ selection: { quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'monthly', machineSize: 'small' }, at: iso(PERIOD_END) })
+        expect(state?.pendingSwitch).toEqual({ selection: { quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly', machineSize: 'small' }, at: iso(PERIOD_END) })
         expect(state?.openInvoice).toEqual({ amountCents: 46800, createdAt: iso(PERIOD_END - 86_400) })
     })
 

@@ -8,7 +8,7 @@ beforeEach(resetBillingMocks)
 
 // A plan the mobile app's store bills has one payer: Stripe never sells, changes, pauses nor cancels it.
 describe('a plan billed by a store', () => {
-    const SELECTION = { quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' } as const
+    const SELECTION = { quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' } as const
     const STORE_ROW = { id: WORKSPACE_ID, name: 'Acme', plan: 'base', billing_provider: 'apple', subscription_status: 'trialing', trial_ends_at: '2026-12-23T00:00:00Z', stripe_customer_id: null, stripe_subscription_id: 'sub_old' }
 
     it('reads no Stripe plan, whatever the workspace once held there', async () => {

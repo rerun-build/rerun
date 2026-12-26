@@ -29,7 +29,7 @@ vi.mock('./MachineUsage', () => ({ MachineUsage: () => null }))
 const { AppsTile } = await import('./Home')
 const { AppSlotRows } = await import('./AppsPanel')
 
-const QUANTITIES = { linkedin_slot: 1, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }
+const QUANTITIES = { linkedin_slot: 1, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }
 
 describe('an app sold on the Rerun credit in Billing', () => {
     it('sits on the Paid apps tile with the price of a post', () => {
@@ -44,7 +44,7 @@ describe('an app sold on the Rerun credit in Billing', () => {
             createElement(AppSlotRows, {
                 apps: ['linkedin'],
                 appSlots: {},
-                slots: { linkedin: 1, whatsapp: 0, slack: 0 },
+                slots: { linkedin: 1, whatsapp: 0, slack: 0, telegram: 0 },
                 interval: 'monthly',
                 limitsOf: () => ({ min: 0, max: 5 }),
                 onChange: () => {},

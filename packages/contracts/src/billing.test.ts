@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { BASE_PLAN_CREDITS, basePriceCents, CREDITS_PER_PACK, machinePriceCents, monthlyTotalCents, perMonthCents, planPriceCents, PLAN_PRICES_CENTS, TRIAL_CREDITS, trialEndDate, yearlyDiscountPercent, yearlySavingPercent, ZERO_QUANTITIES } from './billing.js'
 
-const quantities = { linkedin_slot: 2, whatsapp_slot: 1, slack_slot: 3, storage_pack: 1 }
+const quantities = { linkedin_slot: 2, whatsapp_slot: 1, slack_slot: 3, telegram_slot: 0, storage_pack: 1 }
 
 describe('plan prices', () => {
     it('bills the base plan alone with no add-on and the included machine', () => {

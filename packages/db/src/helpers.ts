@@ -71,6 +71,7 @@ const PRIMARY_KEYS: { [T in TableWithoutId]: readonly (keyof TableRow<T> & strin
     ai_models: ['provider', 'model_id'],
     app_build_days: ['day', 'platform', 'build', 'user_id'],
     app_connection_agents: ['agent_id', 'connection_id'],
+    app_connection_chats: ['connection_id', 'chat_id', 'topic_id'],
     app_usage_counters: ['scope', 'action', 'period'],
     app_webhook_events: ['event_id'],
     blocked_email_domains: ['domain'],
