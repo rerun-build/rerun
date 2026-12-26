@@ -617,20 +617,6 @@
                 "view": "查看郵件"
             }
         },
-        "asks": {
-            "box": "財務",
-            "desk": "記帳員",
-            "requests": {
-                "figma": {
-                    "action": "續訂 Figma 方案，每年 $144",
-                    "resumes": "已續訂。繼續處理發票"
-                },
-                "aws": {
-                    "action": "支付 AWS 帳單，$312",
-                    "resumes": "已付款。還剩 11 張發票"
-                }
-            }
-        },
         "apps": {
             "caption": "{count, number}+ 應用程式，MCP 通吃",
             "beyond": "+{count, number}"

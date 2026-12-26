@@ -617,20 +617,6 @@
                 "view": "Vedeți mesajul"
             }
         },
-        "asks": {
-            "box": "Finanțe",
-            "desk": "Contabil",
-            "requests": {
-                "figma": {
-                    "action": "Reînnoiți planul Figma, 144 $ pe an",
-                    "resumes": "Reînnoit. Mă întorc la facturi"
-                },
-                "aws": {
-                    "action": "Plătiți factura AWS, 312 $",
-                    "resumes": "Plătit. Mai sunt 11 facturi"
-                }
-            }
-        },
         "apps": {
             "caption": "Peste {count, number} de aplicații și orice server MCP",
             "beyond": "+{count, number}"

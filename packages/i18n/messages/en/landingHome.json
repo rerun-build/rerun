@@ -657,20 +657,6 @@
                 "view": "View message"
             }
         },
-        "asks": {
-            "box": "Finance",
-            "desk": "Bookkeeper",
-            "requests": {
-                "figma": {
-                    "action": "Renew the Figma plan, $144 a year",
-                    "resumes": "Renewed. Back to the invoices"
-                },
-                "aws": {
-                    "action": "Pay the AWS bill, $312",
-                    "resumes": "Paid. 11 invoices to go"
-                }
-            }
-        },
         "apps": {
             "caption": "{count, number}+ apps, and any MCP server",
             "beyond": "+{count, number}"

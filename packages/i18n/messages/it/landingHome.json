@@ -617,20 +617,6 @@
                 "view": "Visualizza messaggio"
             }
         },
-        "asks": {
-            "box": "Finanza",
-            "desk": "Contabile",
-            "requests": {
-                "figma": {
-                    "action": "Rinnova il piano Figma, $144 all'anno",
-                    "resumes": "Rinnovato. Torno alle fatture"
-                },
-                "aws": {
-                    "action": "Paga la fattura AWS, $312",
-                    "resumes": "Pagata. Mancano 11 fatture"
-                }
-            }
-        },
         "apps": {
             "caption": "{count, number}+ app, e qualsiasi server MCP",
             "beyond": "+{count, number}"

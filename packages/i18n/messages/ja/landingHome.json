@@ -617,20 +617,6 @@
                 "view": "メッセージを表示"
             }
         },
-        "asks": {
-            "box": "財務",
-            "desk": "経理担当",
-            "requests": {
-                "figma": {
-                    "action": "Figmaのプランを更新、年額$144",
-                    "resumes": "更新しました。請求書の作業に戻ります"
-                },
-                "aws": {
-                    "action": "AWSの請求を支払う、$312",
-                    "resumes": "支払いました。残りの請求書は11件"
-                }
-            }
-        },
         "apps": {
             "caption": "{count, number}以上のアプリと、あらゆるMCPサーバー",
             "beyond": "+{count, number}"

@@ -30,15 +30,9 @@
         "items.desktop-app.steps.3.ui.1": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
         "items.desktop-app.steps.3.ui.2": "The app's own UI label: what a field holds (placeholder or example value), shown in the strip under the step. Use the label the translated app shows.",
         "items.desktop-app.steps.3.ui.3": "The app's own UI label: a button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.human-in-the-loop.plate.job": "Job of that example Coworker, under its name on the plate.",
-        "items.human-in-the-loop.plate.name": "Name of the example Coworker on the name plate of the demo.",
-        "items.human-in-the-loop.steps.1.ui.1": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.human-in-the-loop.steps.1.ui.2": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.human-in-the-loop.steps.2.ui.1": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.human-in-the-loop.steps.2.ui.2": "The app's own UI label: a button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.human-in-the-loop.steps.3.ui.1": "The app's own UI label: the main button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.human-in-the-loop.steps.3.ui.2": "The app's own UI label: a button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.human-in-the-loop.steps.3.ui.3": "The app's own UI label: what a field holds (placeholder or example value), shown in the strip under the step. Use the label the translated app shows.",
+        "items.human-in-the-loop.answer.chief.answered.1": "Shown after the name of a Coworker, as in \"Invoice Chaser · Approved\".",
+        "items.human-in-the-loop.answer.chief.answered.2": "Shown after the name of a Coworker, as in \"Content Writer · Keep it casual\".",
+        "items.human-in-the-loop.ask.sides.with.chips.2.meta": "${APOLLO_API_KEY} is the name of a variable in code: never translated.",
         "items.mobile-app.glance.tiles.widget.title": "\"Your crew\" is the name of the iOS home-screen widget, as shown in the widget gallery.",
         "items.mobile-app.top.title.1": "First half of the H1. <chip> wraps the word drawn as a chip of the app's coworkers: keep the tag around the noun.",
         "items.mobile-app.work.tiles.call.line": "A voice call with one Coworker in the mobile app. \"Call\" is the name of the conversation type in the app.",
@@ -1219,85 +1213,172 @@
         },
         "human-in-the-loop": {
             "crumb": "Human in the loop",
-            "title": "Autonomous, until it needs a yes.",
-            "lede": "Your Coworker works alone and stops before anything consequential: a send, a spend, a command. It asks in one card, waits, and anyone on the team can answer.",
-            "metaTitle": "Human in the Loop: Your AI Agent Asks First",
-            "metaDescription": "A Rerun Coworker stops before consequential actions, asks in a single card and waits. Answer from the inbox, the desktop dock or a push on your phone.",
-            "caption": "Approval required: three reminders to send, Approve or Not now on each one.",
-            "plate": {
-                "name": "Invoice Chaser",
-                "job": "Sends payment reminders"
+            "seo": {
+                "title": "Human in the Loop AI Agents That Ask First",
+                "description": "Rerun Coworkers are AI agents that stop before a send, a spend or a command, ask in one card and pick up from your answer. Try {trialDays} days for {free}."
             },
-            "steps": {
-                "1": {
-                    "title": "It stops and asks",
-                    "body": "Before a consequential step, it shows a card: a question, an approval, a spend or a sign-in. The conversation reads Needs you.",
-                    "ui": {
-                        "1": "Approval required",
-                        "2": "Needs you"
-                    }
+            "top": {
+                "label": "Human in the loop",
+                "title": {
+                    "1": "Your AI agents do the work.",
+                    "2": "Say yes before sensitive actions."
                 },
-                "2": {
-                    "title": "You answer from anywhere",
-                    "body": "From the chat, the inbox, the desktop dock or a push on your phone. Anyone who can use its Box can answer.",
-                    "ui": {
-                        "1": "Needs you",
-                        "2": "Open conversation"
-                    }
+                "line": "Rerun’s AI Coworkers work on their own all day. Before they send an email, spend money or run a command that matters, they ask in one card and carry on from your answer."
+            },
+            "mates": {
+                "invoice": {
+                    "name": "Invoice Chaser",
+                    "job": "Sends payment reminders"
                 },
-                "3": {
-                    "title": "It picks up where it stopped",
-                    "body": "Approve and the run carries on from your answer. Explain declines with a reason the Coworker reads.",
-                    "ui": {
-                        "1": "Approve",
-                        "2": "Explain",
-                        "3": "Why not? (optional)"
+                "scout": {
+                    "name": "Lead Scout",
+                    "job": "Finds the leads"
+                },
+                "social": {
+                    "name": "Social Manager",
+                    "job": "Posts on LinkedIn"
+                },
+                "writer": {
+                    "name": "Content Writer",
+                    "job": "Writes the newsletter"
+                },
+                "support": {
+                    "name": "Support Agent",
+                    "job": "Answers customers"
+                }
+            },
+            "approval": {
+                "ask": "Chase this month’s overdue invoices.",
+                "read": "Read 3 overdue invoices",
+                "drafted": "Drafted 3 reminders",
+                "action": "Send 3 payment reminders",
+                "detail": "Fernway (€6,400), Quillmate (€4,800) and Orbitly (€3,000), from billing@acmestudio.example",
+                "sending": "Sending 3 reminders",
+                "sent": "Sent 3 reminders",
+                "reply": "Done: Fernway, Quillmate and Orbitly have their reminder."
+            },
+            "ask": {
+                "title": {
+                    "1": "Your yes, an API key, a sign-in.",
+                    "2": "It asks in one card, then waits."
+                },
+                "line": "Approve, Not now or Explain: one click on the card and it carries on from your answer. Skipping a card is not a yes.",
+                "sides": {
+                    "without": {
+                        "label": "If it never asks",
+                        "line": "It acts first. You find out later.",
+                        "chips": {
+                            "1": {
+                                "title": "Sent before you checked",
+                                "meta": "3 payment reminders"
+                            },
+                            "2": {
+                                "title": "API key pasted in chat",
+                                "meta": "Sent to the model"
+                            },
+                            "3": {
+                                "title": "Spent without asking",
+                                "meta": "~140 credits"
+                            },
+                            "4": {
+                                "title": "Stuck at LinkedIn sign-in",
+                                "meta": "Run failed"
+                            }
+                        }
+                    },
+                    "with": {
+                        "label": "With Rerun",
+                        "line": "It asks first. Then it carries on with your answer.",
+                        "chips": {
+                            "1": {
+                                "title": "Approval required",
+                                "meta": "Send 3 payment reminders"
+                            },
+                            "2": {
+                                "title": "Credential needed",
+                                "meta": "Stored as $'{APOLLO_API_KEY}'"
+                            },
+                            "3": {
+                                "title": "Spend to approve",
+                                "meta": "Estimated total ~140 credits"
+                            },
+                            "4": {
+                                "title": "Your turn on the screen",
+                                "meta": "Sign in to LinkedIn"
+                            }
+                        }
                     }
                 }
             },
-            "abilitiesTitle": "The ways it hands a decision back.",
-            "abilities": {
-                "approvals": {
-                    "title": "Approvals per item",
-                    "line": "Each action with the detail behind it: the target, the command or the diff. Approve or Not now on each."
+            "answer": {
+                "title": {
+                    "1": "Say yes from your phone or Slack.",
+                    "2": "Or let a teammate decide."
                 },
-                "questions": {
-                    "title": "Questions with answers",
-                    "line": "Suggested answers as buttons, Something else to type your own, a voice answer or files attached."
+                "line": "Or from the chat and the inbox. Answered once, the request leaves everywhere else.",
+                "steps": {
+                    "quick": {
+                        "title": "Answer every request in a row",
+                        "line": "Quick reply shows each waiting request, one after the other, until you’re all caught up."
+                    },
+                    "approver": {
+                        "title": "Pick who approves",
+                        "line": "Name a member: only their yes lets the Coworker carry on."
+                    },
+                    "chief": {
+                        "title": "Answer them all in one message",
+                        "line": "Tell the Chief of Staff what to say. It answers the cards, and still asks you before a spend."
+                    }
                 },
-                "inbox": {
-                    "title": "One inbox",
-                    "line": "Everything waiting on you, from every Coworker, answered without opening the conversation."
+                "quick": {
+                    "1": {
+                        "box": "Content",
+                        "action": "Publish the March newsletter"
+                    },
+                    "2": {
+                        "box": "Marketing",
+                        "action": "Post the launch on LinkedIn"
+                    }
                 },
-                "spend": {
-                    "title": "Spend waits for you",
-                    "line": "Paid data waits for your yes on the estimated cost, and Allow spending in Billing stops all credit spend."
+                "approver": {
+                    "name": "Claire",
+                    "action": "Refund order #1043 · $89",
+                    "approvedBy": "Approved by {name}",
+                    "reply": "Refund sent. I told the customer."
+                },
+                "chief": {
+                    "ask": "Say yes to the reminders, tell the writer to keep it casual.",
+                    "answered": {
+                        "1": "Approved",
+                        "2": "Keep it casual"
+                    },
+                    "reply": "Answered 2 cards: Invoice Chaser approved, Content Writer told to keep it casual."
                 }
             },
-            "templatesTitle": "Coworkers you want to keep on a leash.",
-            "faq": {
-                "1": {
-                    "question": "What does a Coworker stop for?",
-                    "answer": "Spending credits waits for an approval unless you allow it. For the rest, its soul says what counts as consequential, like sending to a customer, deleting records or publishing, so you decide how much rope it has."
+            "control": {
+                "title": {
+                    "1": "Decide what needs your yes.",
+                    "2": "Set it for each AI Coworker."
                 },
-                "2": {
-                    "question": "Who can answer a request?",
-                    "answer": "Anyone who can use the Coworker’s Box. Seats cost nothing, so the person who should decide can be the one who decides."
+                "line": "Every kind of request is a switch you can turn off. What counts as important, you write in its instructions.",
+                "tiles": {
+                    "pause": {
+                        "title": "Turn approvals off for one",
+                        "line": "No approvals for this one? Switch off Request approval."
+                    },
+                    "spend": {
+                        "title": "Let it spend without asking",
+                        "line": "Click Always allow on a spend, and Spend without asking turns on."
+                    },
+                    "wait": {
+                        "title": "Scheduled work waits for you",
+                        "line": "A routine that needs you pauses, then picks up from your answer."
+                    }
                 },
-                "3": {
-                    "question": "What happens if nobody answers?",
-                    "answer": "The run waits, and the conversation keeps its Needs you badge. A run started at 3am pauses the same way and resumes from your answer whenever you give it. Nothing is skipped because nobody was watching."
-                },
-                "4": {
-                    "question": "Can the Chief of Staff answer for me?",
-                    "answer": "Yes, once you tell it what to say. It answers questions, approvals and skill proposals in your name, the way the inbox does, and asks you first before approving a spend."
-                },
-                "5": {
-                    "question": "Can I turn a kind of pause off?",
-                    "answer": "Yes. Each pause comes from a capability, like Ask you questions or Request approval. Switch it off in the Coworker’s Capabilities and it can no longer pause that way."
+                "wait": {
+                    "routine": "Weekly report"
                 }
-            },
-            "docsLabel": "Read the Human in the loop docs"
+            }
         },
         "bring-your-own-ai": {
             "crumb": "Bring your own AI",

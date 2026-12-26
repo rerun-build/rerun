@@ -617,20 +617,6 @@
                 "view": "Ver mensagem"
             }
         },
-        "asks": {
-            "box": "Financeiro",
-            "desk": "Contador",
-            "requests": {
-                "figma": {
-                    "action": "Renovar o plano do Figma, US$ 144 por ano",
-                    "resumes": "Renovado. De volta às faturas"
-                },
-                "aws": {
-                    "action": "Pagar a conta da AWS, US$ 312",
-                    "resumes": "Pago. Faltam 11 faturas"
-                }
-            }
-        },
         "apps": {
             "caption": "Mais de {count, number} apps, e qualquer servidor MCP",
             "beyond": "+{count, number}"

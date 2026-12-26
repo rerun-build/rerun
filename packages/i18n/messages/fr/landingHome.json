@@ -617,20 +617,6 @@
                 "view": "Afficher le message"
             }
         },
-        "asks": {
-            "box": "Finance",
-            "desk": "Comptable",
-            "requests": {
-                "figma": {
-                    "action": "Renouveler l'abonnement Figma, 144 $US par an",
-                    "resumes": "Renouvelé. Je reprends les factures"
-                },
-                "aws": {
-                    "action": "Payer la facture AWS, 312 $US",
-                    "resumes": "Payée. Encore 11 factures"
-                }
-            }
-        },
         "apps": {
             "caption": "Plus de {count, number} apps, et n'importe quel serveur MCP",
             "beyond": "+{count, number}"

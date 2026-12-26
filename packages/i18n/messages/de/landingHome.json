@@ -617,20 +617,6 @@
                 "view": "Nachricht ansehen"
             }
         },
-        "asks": {
-            "box": "Finanzen",
-            "desk": "Buchhalter",
-            "requests": {
-                "figma": {
-                    "action": "Figma-Tarif verlängern, 144 $ pro Jahr",
-                    "resumes": "Verlängert. Weiter mit den Rechnungen"
-                },
-                "aws": {
-                    "action": "AWS-Rechnung bezahlen, 312 $",
-                    "resumes": "Bezahlt. Noch 11 Rechnungen"
-                }
-            }
-        },
         "apps": {
             "caption": "{count, number}+ Apps und jeder MCP-Server",
             "beyond": "+{count, number}"

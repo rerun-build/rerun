@@ -617,20 +617,6 @@
                 "view": "查看邮件"
             }
         },
-        "asks": {
-            "box": "财务",
-            "desk": "簿记员",
-            "requests": {
-                "figma": {
-                    "action": "续订 Figma 套餐，每年 $144",
-                    "resumes": "已续订。继续处理发票"
-                },
-                "aws": {
-                    "action": "支付 AWS 账单，$312",
-                    "resumes": "已支付。还剩 11 张发票"
-                }
-            }
-        },
         "apps": {
             "caption": "{count, number}+ 款应用，及任何 MCP",
             "beyond": "+{count, number}"

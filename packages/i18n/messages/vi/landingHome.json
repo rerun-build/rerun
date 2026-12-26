@@ -617,20 +617,6 @@
                 "view": "Xem thư"
             }
         },
-        "asks": {
-            "box": "Tài chính",
-            "desk": "Kế toán",
-            "requests": {
-                "figma": {
-                    "action": "Gia hạn gói Figma, 144 $ một năm",
-                    "resumes": "Đã gia hạn. Quay lại với các hóa đơn"
-                },
-                "aws": {
-                    "action": "Thanh toán hóa đơn AWS, 312 $",
-                    "resumes": "Đã thanh toán. Còn 11 hóa đơn"
-                }
-            }
-        },
         "apps": {
             "caption": "Hơn {count, number} ứng dụng, và mọi máy chủ MCP",
             "beyond": "+{count, number}"

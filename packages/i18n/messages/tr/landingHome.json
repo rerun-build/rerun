@@ -617,20 +617,6 @@
                 "view": "İletiyi görüntüle"
             }
         },
-        "asks": {
-            "box": "Finans",
-            "desk": "Muhasebeci",
-            "requests": {
-                "figma": {
-                    "action": "Figma planını yenile, yıllık 144 $",
-                    "resumes": "Yenilendi. Faturalara dönüyorum"
-                },
-                "aws": {
-                    "action": "AWS faturasını öde, 312 $",
-                    "resumes": "Ödendi. 11 fatura kaldı"
-                }
-            }
-        },
         "apps": {
             "caption": "{count, number}+ uygulama ve her MCP sunucusu",
             "beyond": "+{count, number}"

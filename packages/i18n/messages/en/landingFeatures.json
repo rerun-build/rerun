@@ -199,9 +199,9 @@
         "human-in-the-loop": {
             "crumb": "Human in the loop",
             "title": "Autonomous, until it needs a yes.",
-            "lede": "Your Coworker runs alone and stops before anything consequential: a payment, a send, a deletion. It asks, waits, and anyone on the team can answer.",
+            "lede": "Your Coworker runs alone and stops before anything consequential: a payment, a send, a deletion. It asks, waits for your answer, then carries on.",
             "metaTitle": "Human in the Loop: Your AI Agent Asks Before It Acts",
-            "metaDescription": "A Rerun Coworker runs on its own and stops before anything consequential. It asks, waits for a yes, and anyone on the team can answer.",
+            "metaDescription": "A Rerun Coworker runs on its own and stops before anything consequential. It asks, waits for a yes, then carries on from your answer.",
             "stageCaption": "A Coworker that stops mid-run, asks, and waits for someone to answer.",
             "points": {
                 "first": {

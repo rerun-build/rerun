@@ -617,20 +617,6 @@
                 "view": "메일 보기"
             }
         },
-        "asks": {
-            "box": "재무",
-            "desk": "경리 담당",
-            "requests": {
-                "figma": {
-                    "action": "Figma 요금제 갱신, 연 $144",
-                    "resumes": "갱신 완료. 청구서 작업으로 돌아가요"
-                },
-                "aws": {
-                    "action": "AWS 요금 결제, $312",
-                    "resumes": "결제 완료. 남은 청구서 11건"
-                }
-            }
-        },
         "apps": {
             "caption": "{count, number}개 이상의 앱과 모든 MCP 서버",
             "beyond": "+{count, number}"

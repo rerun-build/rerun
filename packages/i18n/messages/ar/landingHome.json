@@ -617,20 +617,6 @@
                 "view": "عرض الرسالة"
             }
         },
-        "asks": {
-            "box": "المالية",
-            "desk": "محاسب",
-            "requests": {
-                "figma": {
-                    "action": "تجديد خطة Figma، $144 سنويًا",
-                    "resumes": "تم التجديد. العودة إلى الفواتير"
-                },
-                "aws": {
-                    "action": "دفع فاتورة AWS، $312",
-                    "resumes": "تم الدفع. بقيت 11 فاتورة"
-                }
-            }
-        },
         "apps": {
             "caption": "أكثر من {count, number} تطبيق، وأي خادم MCP",
             "beyond": "+{count, number}"

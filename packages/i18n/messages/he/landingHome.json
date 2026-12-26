@@ -617,20 +617,6 @@
                 "view": "הצגת ההודעה"
             }
         },
-        "asks": {
-            "box": "כספים",
-            "desk": "מנהל חשבונות",
-            "requests": {
-                "figma": {
-                    "action": "לחדש את מנוי Figma, $144 לשנה",
-                    "resumes": "חודש. חוזר לחשבוניות"
-                },
-                "aws": {
-                    "action": "לשלם את חשבון AWS, $312",
-                    "resumes": "שולם. נשארו 11 חשבוניות"
-                }
-            }
-        },
         "apps": {
             "caption": "יותר מ-{count, number} אפליקציות, וכל שרת MCP",
             "beyond": "+{count, number}"

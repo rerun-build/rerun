@@ -617,20 +617,6 @@
                 "view": "Bericht bekijken"
             }
         },
-        "asks": {
-            "box": "Financiën",
-            "desk": "Boekhouder",
-            "requests": {
-                "figma": {
-                    "action": "Het Figma-abonnement verlengen, $144 per jaar",
-                    "resumes": "Verlengd. Terug naar de facturen"
-                },
-                "aws": {
-                    "action": "De AWS-rekening betalen, $312",
-                    "resumes": "Betaald. Nog 11 facturen"
-                }
-            }
-        },
         "apps": {
             "caption": "{count, number}+ apps, en elke MCP-server",
             "beyond": "+{count, number}"
