@@ -89,6 +89,10 @@ quelques pages qui lisent une vraie base).
 - Les variantes de la première version diffèrent vraiment (disposition, idée). Un retour sur un détail
   (libellé, taille, icône, espacement, style d'une case) se tranche en un tour : la version suivante
   montre 3 ou 4 options de ce détail côte à côte, numérotées, et la question les propose toutes.
+- Un coworker se dessine avec `CoworkerFace` (`@rerun/ui/inbox`, sur mobile `@/components/ui/CoworkerFace`),
+  dans un lab comme dans l'app : son bloc vu de face, et l'orbe pour le Chief of Staff
+  (`agentId={FOREMAN_AGENT_ID}`). Jamais `AgentBuddy`, la vue de trois quarts du plateau iso, même si des
+  écrans et des labs plus anciens l'importent encore.
 - De la couleur (décidé le 17/12/2026, RER-1281) : un lab dont la surface s'ouvre sur une image (un
   dialog héros ou d'annonce, l'onboarding, une offre, une carte mise en avant, un état vide) essaie
   toujours, dans une de ses variantes, l'en-tête coloré `ShaderBand` (`components/ui/shader-band.tsx`) :

@@ -19,7 +19,7 @@ Add an icon **only if at least one** of these cases is true:
 | # | Case | Rerun examples |
 |---|---|---|
 | 1 | **Standard icon**, recognized in under a second by anyone | Settings (gear), Delete (trash), Download, Copy, Share, Search, Sign out, Info |
-| 2 | **Concrete object** that the item refers to | a folder, a file, a coworker (AgentBuddy), a connected app (its logo), a workspace |
+| 2 | **Concrete object** that the item refers to | a folder, a file, a coworker (CoworkerFace), a connected app (its logo), a workspace |
 | 3 | **Visual action**, one that can be drawn | sort, rotate, align, enlarge, pin |
 | 4 | **Key action** of the surface, the most used in the menu, *and* a clear icon exists | New coworker, Invite |
 
@@ -46,7 +46,7 @@ Decision shortcut: **if you hesitate between two glyphs, or if you have to expla
 ## Choosing the glyph
 
 - Go through the `nucleo-icons` skill: if the right glyph is not in the shim, add it from the pack, do not take the least bad one already imported.
-- Banned icons: `Sparkles`, `BotIcon`, `Plug` (see the project memory). A coworker is drawn with `AgentBuddy`, never with a generic icon.
+- Banned icons: `Sparkles`, `BotIcon`, `Plug` (see the project memory). A coworker is drawn with `CoworkerFace` (`@rerun/ui/inbox`), never with a generic icon.
 - An icon you cannot find in the pack is a signal for "no icon", not for an approximate glyph.
 
 ## Skeleton
