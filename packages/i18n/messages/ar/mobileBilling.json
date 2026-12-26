@@ -100,7 +100,8 @@
             "storage": "التخزين",
             "linkedin": "LinkedIn Pro",
             "whatsapp": "WhatsApp Pro",
-            "slack": "Slack Pro"
+            "slack": "Slack Pro",
+            "telegram": "Telegram Pro"
         },
         "storageValue": "+{gb} غيغابايت",
         "accounts": "{count, plural, one {حساب واحد} two {حسابان} few {# حسابات} many {# حسابًا} other {# حساب}}",

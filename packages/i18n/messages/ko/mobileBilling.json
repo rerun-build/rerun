@@ -100,7 +100,8 @@
             "storage": "저장 공간",
             "linkedin": "LinkedIn Pro",
             "whatsapp": "WhatsApp Pro",
-            "slack": "Slack Pro"
+            "slack": "Slack Pro",
+            "telegram": "Telegram Pro"
         },
         "storageValue": "+{gb} GB",
         "accounts": "{count, plural, other {계정 #개}}",

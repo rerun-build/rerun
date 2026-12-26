@@ -202,6 +202,19 @@
             "add": "إضافة {coworker} إلى Slack",
             "inSlack": "في Slack",
             "setUp": "إعداد Slack"
+        },
+        "telegram": {
+            "stepOpen": "افتح @BotFather في Telegram.",
+            "stepCreate": "أرسل /newbot وسمّه {name}.",
+            "stepPaste": "الصق الرمز الذي يرسله.",
+            "step": "{number}. {text}",
+            "openBotFather": "فتح @BotFather",
+            "token": "رمز البوت",
+            "connect": "ربط",
+            "give": "امنح زميلًا بوتًا",
+            "add": "منح {coworker} بوتًا",
+            "newToken": "لصق رمز جديد",
+            "open": "فتح في Telegram"
         }
     },
     "own": {

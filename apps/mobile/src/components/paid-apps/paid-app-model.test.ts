@@ -1,6 +1,6 @@
 import type { PaidAppView } from '@rerun/contracts'
 
-import { holds, lendableAccounts, nextStep, paidAppScreen, slotPurchase, waitsOnThePhone } from './paid-app-model'
+import { coworkerConnectionOf, holds, lendableAccounts, nextStep, paidAppScreen, slotPurchase, telegramBotLink, waitsOnThePhone } from './paid-app-model'
 
 const view = (over: Partial<PaidAppView> = {}): PaidAppView => ({
     app: 'linkedin',
@@ -39,10 +39,18 @@ describe('what a paid app offers next', () => {
 })
 
 describe('the accounts a coworker may act with', () => {
-    it('leaves out the one being signed in, and every Slack app', () => {
+    it('leaves out the one being signed in, every Slack app and every Telegram bot', () => {
         expect(lendableAccounts(view()).map(connection => connection.id)).toEqual(['c1'])
         expect(lendableAccounts(view({ app: 'slack' }))).toEqual([])
+        expect(lendableAccounts(view({ app: 'telegram' }))).toEqual([])
         expect(holds(view().connections[0], 'a1')).toBe(true)
+    })
+
+    it("finds the coworker's own bot, and the chat it opens in Telegram", () => {
+        expect(coworkerConnectionOf(view({ app: 'telegram' }), 'a1')?.id).toBe('c1')
+        expect(coworkerConnectionOf(view({ app: 'telegram' }), 'nobody')).toBeNull()
+        expect(telegramBotLink('@lea_octo_bot')).toBe('https://t.me/lea_octo_bot')
+        expect(telegramBotLink(null)).toBeNull()
     })
 })
 

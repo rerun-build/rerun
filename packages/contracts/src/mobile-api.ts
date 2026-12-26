@@ -102,6 +102,8 @@ import {
     slackCoworkerAddedSchema,
     slackWorkspaceRequestSchema,
     slackWorkspaceSchema,
+    telegramBotAddedSchema,
+    telegramBotRequestSchema,
     whatsappRoutingSchema,
     whatsappSenderAgentRequestSchema,
     whatsappSenderRouteRequestSchema,
@@ -404,9 +406,9 @@ export const mobileApi = {
     // A server of one's own and a key of a service outside the catalog, as the web's "Other" adds them.
     addVaultMcpServer: hubEndpoint({ method: 'POST', path: '/api/v1/vault/mcp', body: addVaultMcpInputSchema, response: vaultAddResultSchema }),
     addVaultSecret: hubEndpoint({ method: 'POST', path: '/api/v1/vault/secrets', body: addVaultSecretInputSchema, response: vaultAddResultSchema }),
-    // The paid apps (LinkedIn Pro, WhatsApp Pro, Slack Pro): the workspace's accounts and what it may
-    // connect next, a sign-in and its steps, who answers on a WhatsApp number, the customer's Slack, and
-    // the coworkers an account is lent to. A slot to buy goes through the store (postStorePurchase).
+    // The paid apps (LinkedIn Pro, WhatsApp Pro, Slack Pro, Telegram Pro): the workspace's accounts and
+    // what it may connect next, a sign-in and its steps, who answers on a WhatsApp number, the customer's
+    // Slack, a coworker's Telegram bot, and the coworkers an account is lent to. A slot to buy goes through the store (postStorePurchase).
     getPaidApp: hubEndpoint({ method: 'GET', path: '/api/v1/apps/{app}', response: paidAppViewSchema, errors: { 422: paidAppRefusalSchema } }),
     connectPaidAppAccount: hubEndpoint({ method: 'POST', path: '/api/v1/apps/{app}/connections', body: paidAppConnectRequestSchema, response: paidAppConnectOutcomeSchema, errors: { 422: paidAppRefusalSchema } }),
     disconnectPaidAppAccount: hubEndpoint({ method: 'DELETE', path: '/api/v1/apps/{app}/connections/{id}', response: 'none', errors: { 422: paidAppRefusalSchema } }),
@@ -420,6 +422,7 @@ export const mobileApi = {
     removeWhatsappSender: hubEndpoint({ method: 'DELETE', path: '/api/v1/apps/{app}/connections/{id}/routing/senders/{routeId}', response: whatsappRoutingSchema }),
     connectSlackWorkspace: hubEndpoint({ method: 'POST', path: '/api/v1/apps/{app}/workspace', body: slackWorkspaceRequestSchema, response: slackWorkspaceSchema, errors: { 422: paidAppRefusalSchema } }),
     addCoworkerToSlack: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/apps/{app}', response: slackCoworkerAddedSchema, errors: { 422: paidAppRefusalSchema } }),
+    addTelegramBot: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/apps/{app}/bot', body: telegramBotRequestSchema, response: telegramBotAddedSchema, errors: { 422: paidAppRefusalSchema } }),
     lendPaidAppAccount: hubEndpoint({ method: 'PUT', path: '/api/v1/agents/{id}/apps/{app}/connections/{connectionId}', response: 'none', errors: { 422: paidAppRefusalSchema } }),
     takeBackPaidAppAccount: hubEndpoint({ method: 'DELETE', path: '/api/v1/agents/{id}/apps/{app}/connections/{connectionId}', response: 'none' }),
 

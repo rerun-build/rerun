@@ -1,4 +1,4 @@
-import { type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ClientPlatform, type ConversationMessage, COWORKER_COLORS, parseCallEnd, parseForkedFrom, parseMeetingWake, nearestHashedCoworkerColor, type Provider, quoteAsMarkdown, commonReasoningEffort, parseServiceSetupResult, serializeServiceSetupResult } from '@rerun/contracts'
+import { type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ClientPlatform, type ConversationMessage, COWORKER_COLORS, parseCallEnd, parseForkedFrom, parseMeetingWake, nearestHashedCoworkerColor, type Provider, quoteAsMarkdown, commonReasoningEffort, type PaidAppSlug, parseServiceSetupResult, serializeServiceSetupResult } from '@rerun/contracts'
 import { clientOf } from './client-platform'
 
 // The builds already in people's hands parse `providerSchema` strictly: one provider they do not know
@@ -133,8 +133,18 @@ export function clientBuysInStore(req: Request): boolean {
 // it sends a coworker's to the web. Unset, no build of that platform gets them.
 const FIRST_PAID_APPS_BUILD_ENV: Record<ClientPlatform, string> = { ios: 'MOBILE_IOS_PAID_APPS_BUILD', android: 'MOBILE_ANDROID_PAID_APPS_BUILD' }
 
-export function clientConnectsPaidApps(req: Request): boolean {
+function clientConnectsPaidApps(req: Request): boolean {
     return clientAtOrPast(req, FIRST_PAID_APPS_BUILD_ENV)
+}
+
+// Telegram Pro came after the other paid apps: a build before the ones these variables name parses a
+// paid app against LinkedIn, WhatsApp and Slack, and one it does not know fails its whole Vault catalog.
+// Unset, no build of that platform gets it.
+const FIRST_TELEGRAM_PRO_BUILD_ENV: Record<ClientPlatform, string> = { ios: 'MOBILE_IOS_TELEGRAM_PRO_BUILD', android: 'MOBILE_ANDROID_TELEGRAM_PRO_BUILD' }
+
+export function clientConnectsPaidApp(req: Request, app: PaidAppSlug): boolean {
+    if (!clientConnectsPaidApps(req)) return false
+    return app !== 'telegram' || clientAtOrPast(req, FIRST_TELEGRAM_PRO_BUILD_ENV)
 }
 
 function clientAtOrPast(req: Request, firstBuildEnv: Record<ClientPlatform, string>): boolean {

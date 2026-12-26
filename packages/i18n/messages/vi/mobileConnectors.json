@@ -202,6 +202,19 @@
             "add": "Thêm {coworker} vào Slack",
             "inSlack": "Trong Slack",
             "setUp": "Thiết lập Slack"
+        },
+        "telegram": {
+            "stepOpen": "Mở @BotFather trong Telegram.",
+            "stepCreate": "Gửi /newbot và đặt tên là {name}.",
+            "stepPaste": "Dán token nhận được.",
+            "step": "{number}. {text}",
+            "openBotFather": "Mở @BotFather",
+            "token": "Token của bot",
+            "connect": "Kết nối",
+            "give": "Tạo bot cho coworker",
+            "add": "Cấp bot cho {coworker}",
+            "newToken": "Dán token mới",
+            "open": "Mở trong Telegram"
         }
     },
     "own": {

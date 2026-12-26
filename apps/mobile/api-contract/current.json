@@ -3307,6 +3307,120 @@
                 "x-mobile-api": "addCoworkerToSlack"
             }
         },
+        "/api/v1/agents/{id}/apps/{app}/bot": {
+            "post": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "app",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "token": {
+                                        "maxLength": 4000,
+                                        "minLength": 1,
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "token"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "connectionId": {
+                                            "type": "string"
+                                        },
+                                        "trialEndsAt": {
+                                            "nullable": true,
+                                            "type": "string"
+                                        },
+                                        "username": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "connectionId",
+                                        "username",
+                                        "trialEndsAt"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        },
+                                        "reason": {
+                                            "enum": [
+                                                "needs_slot",
+                                                "not_entitled",
+                                                "paused",
+                                                "too_many_attempts",
+                                                "refused",
+                                                "trial_used",
+                                                "duplicate",
+                                                "unknown"
+                                            ],
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "addTelegramBot"
+            }
+        },
         "/api/v1/agents/{id}/apps/{app}/connections/{connectionId}": {
             "delete": {
                 "parameters": [
@@ -10761,7 +10875,8 @@
                                             "enum": [
                                                 "linkedin",
                                                 "whatsapp",
-                                                "slack"
+                                                "slack",
+                                                "telegram"
                                             ],
                                             "type": "string"
                                         },
@@ -13776,6 +13891,9 @@
                                                     },
                                                     "type": "array"
                                                 },
+                                                "telegramSlots": {
+                                                    "type": "number"
+                                                },
                                                 "whatsappSlots": {
                                                     "type": "number"
                                                 }
@@ -13990,6 +14108,7 @@
                                                         "linkedin_slot",
                                                         "whatsapp_slot",
                                                         "slack_slot",
+                                                        "telegram_slot",
                                                         "machine",
                                                         "storage",
                                                         "credit"
@@ -27281,7 +27400,8 @@
                                                 "enum": [
                                                     "linkedin",
                                                     "whatsapp",
-                                                    "slack"
+                                                    "slack",
+                                                    "telegram"
                                                 ],
                                                 "type": "string"
                                             },
