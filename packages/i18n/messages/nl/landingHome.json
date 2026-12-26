@@ -1,8 +1,8 @@
 {
     "hero": {
         "title": {
-            "lead": "Dit zijn <keep>AI-<chip>Coworkers</chip></keep>",
-            "tail": "Beter dan mensen."
+            "lead": "<chip>AI-Coworkers</chip> <nowrap>voor je bedrijf.</nowrap>",
+            "tail": "Ze draaien op elke AI."
         },
         "subtitle": "Chatbots vertellen je wat je moet doen. AI-Coworkers doen het werk. Koppel het LLM waar je al voor betaalt aan Rerun en geef ze werk.",
         "cta": "Probeer 5 dagen voor {price}",
@@ -57,7 +57,9 @@
         },
         "sources": {
             "lead": "Werkt met het abonnement waar je al voor betaalt",
-            "router": "of elk ander model, via<router></router>"
+            "router": "of elk ander model, via<router></router>",
+            "also": "Werkt ook met",
+            "openSource": "Open-sourcemodellen"
         },
         "tools": {
             "title": "<chip>Coworkers</chip> werken met je tools.",
@@ -420,9 +422,24 @@
             }
         },
         "lines": {
-            "plans": "Koppel <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> of <opencode>OpenCode</opencode> en laat Coworkers elke taak afronden.",
-            "team": "Nodig je team gratis uit en ga samen aan de slag."
-        }
+            "plans": "Koppel je abonnement van <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok>,</keep> <keep><gemini>Gemini</gemini> of</keep> <copilot>Microsoft 365 Copilot</copilot> aan Rerun.",
+            "work": "Je coworkers vinden leads, maken content, regelen de administratie en nog veel meer, de hele dag, zelfs met je laptop dicht."
+        },
+        "reviews": {
+            "worthTenThousand": {
+                "value": "$ 10.000",
+                "label": "wat een Claude-abonnement van $ 120 wordt"
+            },
+            "notTechnical": {
+                "value": "2",
+                "label": "automatiseringstools vervangen"
+            },
+            "threeTimes": {
+                "value": "3×",
+                "label": "productiever"
+            }
+        },
+        "demoTitle": "Rerun, de app"
     },
     "cases": {
         "title": "Neem <keep>AI-<chip>Coworkers</chip></keep> aan",

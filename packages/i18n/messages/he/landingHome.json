@@ -1,8 +1,8 @@
 {
     "hero": {
         "title": {
-            "lead": "נעים להכיר, <keep><chip>עמיתי</chip> AI</keep>",
-            "tail": "טובים יותר מבני אדם."
+            "lead": "<chip>עמיתי AI</chip> <nowrap>לעסק שלך.</nowrap>",
+            "tail": "רצים על כל AI."
         },
         "subtitle": "צ׳אטבוטים אומרים לך מה לעשות. עמיתי AI עושים את העבודה. מחברים ל-Rerun את ה-LLM שכבר משלמים עליו ונותנים להם משימות.",
         "cta": "להתחיל ניסיון של 5 ימים ב-{price}",
@@ -57,7 +57,9 @@
         },
         "sources": {
             "lead": "עובד עם המנוי שכבר משלמים עליו",
-            "router": "או כל מודל אחר, דרך<router></router>"
+            "router": "או כל מודל אחר, דרך<router></router>",
+            "also": "פועל גם על",
+            "openSource": "מודלים בקוד פתוח"
         },
         "tools": {
             "title": "<chip>עמיתים</chip> עובדים עם הכלים שלך.",
@@ -420,9 +422,24 @@
             }
         },
         "lines": {
-            "plans": "מחברים <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> או <opencode>OpenCode</opencode>, והעמיתים מבצעים כל משימה.",
-            "team": "מזמינים את הצוות בחינם ומתחילים לעבוד יחד."
-        }
+            "plans": "מחברים ל-Rerun את מנוי <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok>,</keep> <keep><gemini>Gemini</gemini> או</keep> <copilot>Microsoft 365 Copilot</copilot> שלך.",
+            "work": "העמיתים שלך מוצאים לידים, יוצרים תוכן, מטפלים באדמיניסטרציה ועוד, כל היום, גם כשהמחשב סגור."
+        },
+        "reviews": {
+            "worthTenThousand": {
+                "value": "$10,000",
+                "label": "השווי של מנוי Claude ב-120$"
+            },
+            "notTechnical": {
+                "value": "2",
+                "label": "כלי אוטומציה שהוחלפו"
+            },
+            "threeTimes": {
+                "value": "3×",
+                "label": "יותר פרודוקטיביות"
+            }
+        },
+        "demoTitle": "Rerun, האפליקציה"
     },
     "cases": {
         "title": "לגייס <keep><chip>עמיתים</chip> מבוססי AI</keep>",

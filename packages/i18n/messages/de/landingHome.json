@@ -1,8 +1,8 @@
 {
     "hero": {
         "title": {
-            "lead": "Das sind <keep>KI-<chip>Coworker</chip></keep>",
-            "tail": "Besser als Menschen."
+            "lead": "<chip>KI-Coworker</chip> <nowrap>für dein Unternehmen.</nowrap>",
+            "tail": "Sie laufen auf jeder KI."
         },
         "subtitle": "Chatbots sagen dir, was zu tun ist. KI-Coworker erledigen die Arbeit. Verbinde das LLM, für das du schon zahlst, mit Rerun und gib ihnen Aufgaben.",
         "cta": "5 Tage testen für {price}",
@@ -57,7 +57,9 @@
         },
         "sources": {
             "lead": "Funktioniert mit dem Abo, für das du schon zahlst",
-            "router": "oder mit jedem anderen Modell, über<router></router>"
+            "router": "oder mit jedem anderen Modell, über<router></router>",
+            "also": "Läuft auch mit",
+            "openSource": "Open-Source-Modelle"
         },
         "tools": {
             "title": "<chip>Coworker</chip> arbeiten mit deinen Tools.",
@@ -420,9 +422,24 @@
             }
         },
         "lines": {
-            "plans": "Verbinde <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> oder <opencode>OpenCode</opencode> und lass Coworker jede Aufgabe erledigen.",
-            "team": "Lade dein Team kostenlos ein, dann legt ihr gemeinsam los."
-        }
+            "plans": "Verbinde dein Abo von <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok>,</keep> <keep><gemini>Gemini</gemini> oder</keep> <copilot>Microsoft 365 Copilot</copilot> mit Rerun.",
+            "work": "Deine Coworker finden Interessenten, erstellen Inhalte, erledigen die Verwaltung und vieles mehr, den ganzen Tag, auch bei zugeklapptem Laptop."
+        },
+        "reviews": {
+            "worthTenThousand": {
+                "value": "10.000 $",
+                "label": "was aus einem Claude-Abo für 120 $ wird"
+            },
+            "notTechnical": {
+                "value": "2",
+                "label": "ersetzte Automatisierungstools"
+            },
+            "threeTimes": {
+                "value": "3×",
+                "label": "produktiver"
+            }
+        },
+        "demoTitle": "Rerun, die App"
     },
     "cases": {
         "title": "Stell <keep>KI-<chip>Coworker</chip></keep> ein",

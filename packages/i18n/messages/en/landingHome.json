@@ -1,7 +1,7 @@
 {
     "_context": {
         "cases.quoted": "A customer quote wrapped in this language's quotation marks (French: « {quote} »).",
-        "hero.title.lead": "First line of the home H1. <chip> wraps the word drawn as a rotating avatar pill; <keep> keeps its content on one line. Keep both tags around the same words, and the line about as long as in English.",
+        "hero.title.lead": "First line of the home H1. <chip> wraps the words drawn as a fluffy avatar pill; <nowrap> keeps its content on one line. Keep both tags around the same words, and the line about as long as in English.",
         "hero.pillLeads.jobs": "Read glued to a job title on a pill: \"Hire a | Sales\". The job pills (hero.tiles.*.pill) must read naturally after it.",
         "hero.pillLeads.tasks": "Read glued to a task on a pill: \"Hire a Coworker to | Find new clients\".",
         "hero.tiles": "Job titles written on small isometric tiles of a demo board: 20 characters at most.",
@@ -14,7 +14,7 @@
         "hero.screen": "A demo of the product playing inside a screen on the home page: Coworkers on a board, their chat threads, an inbox, the Chief of Staff. Names of companies and people are fictional and stay as they are.",
         "hero.screen.foreman": "{writer}, {social}, {research}, {invoices} are Coworker job titles (hero.tiles.*.job) used as names: \"the Content Marketer\".",
         "hero.title.tail": "Second line of the home H1, about the AI Coworkers of the first line.",
-        "hero.lines.plans": "<chatgpt>, <claude> and <opencode> draw the logo of the product they name. Keep the three names as they are.",
+        "hero.lines.plans": "<chatgpt>, <claude>, <grok>, <gemini> and <copilot> draw the logo of the product they name: keep the five names as they are. <keep> holds a name and the comma or word after it on one line.",
         "hero.screen.classic": "Labels of the app's sidebar and phone home, in a demo. A Box is a group of coworkers.",
         "jobs.title": "<chip> wraps the word drawn as a rotating avatar pill. <end> goes to a second line on a wide screen.",
         "abilities.title": "<chip> wraps the word drawn as a rotating avatar pill.",
@@ -23,12 +23,14 @@
         "abilities.hubspot.lead": "A stage of a contact in a CRM: a prospect. Very short.",
         "everywhere.scene.online": "A pill over the picture: the machine answers at any hour. {time} is an hour such as 03:40.",
         "tools.title": "<chip> wraps the word drawn as a rotating avatar pill. <even> is greyed, at the end of the title.",
-        "tools.count": "One line under a wall of app logos. <own> is greyed."
+        "tools.count": "One line under a wall of app logos. <own> is greyed.",
+        "hero.reviews": "The figure a customer review quotes (value), and what it measures (label), at the foot of the review card. The value stays a figure.",
+        "hero.demoTitle": "Accessible title of the live demo of the app framed on the home page."
     },
     "hero": {
         "title": {
-            "lead": "Meet <keep>AI <chip>Coworkers</chip></keep>",
-            "tail": "Better than humans."
+            "lead": "<chip>AI Coworkers</chip> <nowrap>for your business.</nowrap>",
+            "tail": "They run on any AI."
         },
         "subtitle": "Chatbots tell you what to do. AI Coworkers get the job done. Plug the LLM you already pay for into Rerun and give them work.",
         "cta": "Start a 5-day trial for {price}",
@@ -83,7 +85,9 @@
         },
         "sources": {
             "lead": "Works with the subscription you already pay for",
-            "router": "or any other model, through<router></router>"
+            "router": "or any other model, through<router></router>",
+            "also": "Also runs on",
+            "openSource": "Open source models"
         },
         "tools": {
             "title": "<chip>Coworkers</chip> work with your tools.",
@@ -446,9 +450,24 @@
             }
         },
         "lines": {
-            "plans": "Connect <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> or <opencode>OpenCode</opencode> and let Coworkers get every task done.",
-            "team": "Invite your team for free and start working together."
-        }
+            "plans": "Plug your <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok>,</keep> <keep><gemini>Gemini</gemini> or</keep> <copilot>Microsoft 365 Copilot</copilot> subscription into Rerun.",
+            "work": "Your Coworkers find leads, create content, handle the admin and much more, all day, even with your laptop closed."
+        },
+        "reviews": {
+            "worthTenThousand": {
+                "value": "$10,000",
+                "label": "what a $120 Claude plan becomes"
+            },
+            "notTechnical": {
+                "value": "2",
+                "label": "automation tools replaced"
+            },
+            "threeTimes": {
+                "value": "3×",
+                "label": "more productive"
+            }
+        },
+        "demoTitle": "Rerun, the app"
     },
     "cases": {
         "title": "Hire <keep>AI <chip>Coworkers</chip></keep>",

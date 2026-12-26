@@ -1,8 +1,8 @@
 {
     "hero": {
         "title": {
-            "lead": "Cunoașteți <keep><chip>coworkerii</chip> AI</keep>",
-            "tail": "Mai buni decât oamenii."
+            "lead": "<chip>Coworkeri AI</chip> <nowrap>pentru afacerea dvs.</nowrap>",
+            "tail": "Funcționează cu orice AI."
         },
         "subtitle": "Chatboții vă spun ce să faceți. Coworkerii AI fac treaba. Conectați la Rerun LLM-ul pe care îl plătiți deja și dați-le de lucru.",
         "cta": "Încercați 5 zile cu {price}",
@@ -57,7 +57,9 @@
         },
         "sources": {
             "lead": "Merge cu abonamentul pe care îl plătiți deja",
-            "router": "sau cu orice alt model, prin<router></router>"
+            "router": "sau cu orice alt model, prin<router></router>",
+            "also": "Funcționează și cu",
+            "openSource": "Modele open source"
         },
         "tools": {
             "title": "<chip>Coworkerii</chip> lucrează cu uneltele dumneavoastră.",
@@ -420,9 +422,24 @@
             }
         },
         "lines": {
-            "plans": "Conectați <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> sau <opencode>OpenCode</opencode> și lăsați coworkerii să ducă la capăt fiecare sarcină.",
-            "team": "Invitați-vă echipa gratuit și începeți să lucrați împreună."
-        }
+            "plans": "Conectați la Rerun abonamentul <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok>,</keep> <keep><gemini>Gemini</gemini> sau</keep> <copilot>Microsoft 365 Copilot</copilot>.",
+            "work": "Coworkerii găsesc clienți potențiali, creează conținut, se ocupă de administrativ și multe altele, toată ziua, chiar și cu laptopul închis."
+        },
+        "reviews": {
+            "worthTenThousand": {
+                "value": "10.000 $",
+                "label": "ce devine un abonament Claude de 120 $"
+            },
+            "notTechnical": {
+                "value": "2",
+                "label": "instrumente de automatizare înlocuite"
+            },
+            "threeTimes": {
+                "value": "3×",
+                "label": "mai productivi"
+            }
+        },
+        "demoTitle": "Rerun, aplicația"
     },
     "cases": {
         "title": "Angajați <keep><chip>coworkeri</chip> AI</keep>",

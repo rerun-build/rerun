@@ -1,8 +1,8 @@
 {
     "hero": {
         "title": {
-            "lead": "Gặp <keep>coworker <chip>AI</chip></keep>",
-            "tail": "Giỏi hơn con người."
+            "lead": "<chip>Coworker AI</chip> <nowrap>cho doanh nghiệp của bạn.</nowrap>",
+            "tail": "Chạy trên mọi AI."
         },
         "subtitle": "Chatbot chỉ bảo bạn làm gì. Coworker AI làm xong việc. Cắm LLM bạn đang trả tiền vào Rerun rồi giao việc.",
         "cta": "Dùng thử 5 ngày chỉ {price}",
@@ -57,7 +57,9 @@
         },
         "sources": {
             "lead": "Dùng chung gói bạn đang trả tiền",
-            "router": "hoặc model nào khác, qua<router></router>"
+            "router": "hoặc model nào khác, qua<router></router>",
+            "also": "Cũng chạy trên",
+            "openSource": "Model mã nguồn mở"
         },
         "tools": {
             "title": "<chip>Coworker</chip> làm việc với công cụ của bạn.",
@@ -420,9 +422,24 @@
             }
         },
         "lines": {
-            "plans": "Kết nối <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> hoặc <opencode>OpenCode</opencode> để các Coworker xong mọi việc.",
-            "team": "Mời cả đội miễn phí và cùng làm việc."
-        }
+            "plans": "Kết nối gói <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok>,</keep> <keep><gemini>Gemini</gemini> hoặc</keep> <copilot>Microsoft 365 Copilot</copilot> của bạn với Rerun.",
+            "work": "Coworker của bạn tìm khách hàng tiềm năng, tạo nội dung, lo việc hành chính và nhiều hơn nữa, cả ngày, kể cả khi bạn gập laptop."
+        },
+        "reviews": {
+            "worthTenThousand": {
+                "value": "10.000 USD",
+                "label": "giá trị của gói Claude 120 USD"
+            },
+            "notTechnical": {
+                "value": "2",
+                "label": "công cụ tự động hóa được thay thế"
+            },
+            "threeTimes": {
+                "value": "3×",
+                "label": "năng suất hơn"
+            }
+        },
+        "demoTitle": "Ứng dụng Rerun"
     },
     "cases": {
         "title": "Thuê <keep>AI <chip>Coworker</chip></keep>",

@@ -1,7 +1,7 @@
 {
     "site": {
-        "title": "Rerun: nhân viên AI chạy trên gói ChatGPT hoặc Claude",
-        "description": "Thuê nhân viên AI cho bán hàng, hỗ trợ, marketing, hành chính. Chạy trên gói ChatGPT/Claude, credit đi kèm hoặc API key. Dùng thử miễn phí {trialDays} ngày."
+        "title": "Rerun: AI agent cho doanh nghiệp, chạy trên mọi model AI",
+        "description": "Đội coworker AI lo bán hàng, hỗ trợ, marketing và hành chính. Làm việc cả ngày, cả khi gập laptop, trên gói ChatGPT hoặc Claude. Thử {trialDays} ngày giá {free}."
     },
     "nav": {
         "items": {

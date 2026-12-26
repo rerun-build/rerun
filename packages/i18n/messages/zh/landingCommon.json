@@ -1,7 +1,7 @@
 {
     "site": {
-        "title": "Rerun：运行在您的 ChatGPT 或 Claude 套餐上的 AI 员工",
-        "description": "雇用负责销售、客服、营销和行政的 AI 员工。他们使用您的 ChatGPT 或 Claude 套餐、内含积分或 API 密钥。免费试用 {trialDays} 天。"
+        "title": "Rerun：面向企业的 AI 智能体，兼容任意 AI 模型",
+        "description": "组建一支 AI 同事团队，负责销售、客服、营销和行政。合上电脑也能全天工作，用的是您的 ChatGPT 或 Claude 套餐。{free} 试用 {trialDays} 天。"
     },
     "nav": {
         "items": {

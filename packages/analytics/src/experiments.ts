@@ -23,14 +23,10 @@ export const EXPERIMENT_COOKIE_MAX_AGE = 90 * 24 * 60 * 60
 // `price1` was settled on 27 November 2026: everyone is at $29. A `price1:…` cookie still set is
 // ignored by `parseExperimentCookie`.
 //
-// `hero_scene1` (December 2026) is the scene in the home hero's screen, on a computer or a tablet:
-// `classic` is the app's classic view, `board` the 3D board with the B2B Sales Rep's conversation
-// docked on it. A phone shows the same mobile app in both arms. It ends on 31 January 2027, or once
-// about 1,000 visitors per arm have seen the screen (`experiment_viewed`): the losing scene is then
-// deleted, the key goes, and `ab_hero_scene1` joins `STALE_EXPERIMENT_PROPERTIES`.
-export const EXPERIMENT_VALUES = {
-    hero_scene1: ['classic', 'board'],
-} as const satisfies Record<string, readonly string[]>
+// `hero_scene1` (December 2026) put the app's classic view against the 3D board in the home hero's screen. It
+// stopped with the redesigned home, whose screen is the public demo of the app: both scenes left the home,
+// and `ab_hero_scene1` joined `STALE_EXPERIMENT_PROPERTIES`. No test runs until the next key comes in here.
+export const EXPERIMENT_VALUES = {} as const satisfies Record<string, readonly string[]>
 
 export type ExperimentKey = keyof typeof EXPERIMENT_VALUES
 
@@ -127,6 +123,7 @@ export const STALE_EXPERIMENT_PROPERTIES = [
     'ab_hero_visual',
     'ab_hero_band',
     'ab_price1',
+    'ab_hero_scene1',
 ]
 
 export function readExperimentCookie(): ExperimentVariants {

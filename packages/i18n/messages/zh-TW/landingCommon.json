@@ -1,7 +1,7 @@
 {
     "site": {
-        "title": "Rerun：用您的 ChatGPT 或 Claude 方案執行的 AI 員工",
-        "description": "為業務、客服、行銷與行政聘用 AI 員工。使用您的 ChatGPT 或 Claude 方案、內含點數或 API 金鑰。免費試用 {trialDays} 天。"
+        "title": "Rerun：為企業打造的 AI 代理，支援任何 AI 模型",
+        "description": "組一支 AI 同事團隊，負責業務、客服、行銷和行政。闔上筆電也能整天工作，用的是您的 ChatGPT 或 Claude 方案。{free} 試用 {trialDays} 天。"
     },
     "nav": {
         "items": {

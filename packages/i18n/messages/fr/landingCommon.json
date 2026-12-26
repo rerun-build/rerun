@@ -1,7 +1,7 @@
 {
     "site": {
-        "title": "Rerun : des employés IA sur votre forfait ChatGPT ou Claude",
-        "description": "Des employés IA pour la vente, le support, le marketing et l’admin, sur votre forfait ChatGPT ou Claude, nos crédits ou votre clé API. {trialDays} jours gratuits."
+        "title": "Rerun : des agents IA pour votre entreprise, sur toute IA",
+        "description": "Des Coworkers IA pour la vente, le support, le marketing et l’admin. Toute la journée, PC fermé, sur votre forfait ChatGPT ou Claude. {trialDays} jours à {free}."
     },
     "nav": {
         "items": {

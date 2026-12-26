@@ -1,8 +1,8 @@
 {
     "hero": {
         "title": {
-            "lead": "<keep>AI <chip>コワーカー</chip></keep>に出会おう",
-            "tail": "人より頼れる存在に。"
+            "lead": "<chip>AIコワーカー</chip><nowrap>をあなたのビジネスに。</nowrap>",
+            "tail": "どんなAIでも動きます。"
         },
         "subtitle": "チャットボットは、やることを教えるだけ。AIコワーカーは、仕事をやり遂げます。いま契約中のLLMをRerunにつないで、仕事を任せましょう。",
         "cta": "{price}で5日間のトライアルを開始",
@@ -57,7 +57,9 @@
         },
         "sources": {
             "lead": "すでに契約しているサブスクリプションで使えます",
-            "router": "ほかのモデルも利用可能：<router></router>"
+            "router": "ほかのモデルも利用可能：<router></router>",
+            "also": "ほかにも対応：",
+            "openSource": "オープンソースモデル"
         },
         "tools": {
             "title": "<chip>コワーカー</chip>はあなたのツールで働きます。",
@@ -420,9 +422,24 @@
             }
         },
         "lines": {
-            "plans": "<chatgpt>ChatGPT</chatgpt>、<claude>Claude</claude>、<opencode>OpenCode</opencode>をつないで、あらゆるタスクをコワーカーに任せましょう。",
-            "team": "チームを無料で招待して、一緒に始めましょう。"
-        }
+            "plans": "<keep><chatgpt>ChatGPT</chatgpt>、</keep><keep><claude>Claude</claude>、</keep><keep><grok>Grok</grok>、</keep><keep><gemini>Gemini</gemini>、</keep><copilot>Microsoft 365 Copilot</copilot>のサブスクリプションをRerunにつなぎましょう。",
+            "work": "コワーカーが見込み客探し、コンテンツ制作、事務作業などを一日中こなします。ノートPCを閉じていても。"
+        },
+        "reviews": {
+            "worthTenThousand": {
+                "value": "$10,000",
+                "label": "120ドルのClaudeプランが生む価値"
+            },
+            "notTechnical": {
+                "value": "2",
+                "label": "置き換えた自動化ツール"
+            },
+            "threeTimes": {
+                "value": "3×",
+                "label": "生産性アップ"
+            }
+        },
+        "demoTitle": "Rerunアプリ"
     },
     "cases": {
         "title": "<keep>AI <chip>コワーカー</chip></keep>を迎えよう",

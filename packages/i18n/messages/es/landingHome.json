@@ -1,8 +1,8 @@
 {
     "hero": {
         "title": {
-            "lead": "Tus <keep><chip>Coworkers</chip> de IA</keep>",
-            "tail": "Mejores que los humanos."
+            "lead": "<chip>Coworkers de IA</chip> <nowrap>para tu negocio.</nowrap>",
+            "tail": "Funcionan con cualquier IA."
         },
         "subtitle": "Los chatbots te dicen qué hacer. Los Coworkers de IA hacen el trabajo. Conecta a Rerun el LLM que ya pagas y dales trabajo.",
         "cta": "Prueba 5 días por {price}",
@@ -57,7 +57,9 @@
         },
         "sources": {
             "lead": "Funciona con la suscripción que ya pagas",
-            "router": "o cualquier otro modelo, a través de<router></router>"
+            "router": "o cualquier otro modelo, a través de<router></router>",
+            "also": "También funciona con",
+            "openSource": "Modelos open source"
         },
         "tools": {
             "title": "Los <chip>Coworkers</chip> trabajan con tus herramientas.",
@@ -420,9 +422,24 @@
             }
         },
         "lines": {
-            "plans": "Conecta <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> u <opencode>OpenCode</opencode> y deja que los Coworkers hagan todo el trabajo.",
-            "team": "Invita gratis a tu equipo y trabajad juntos."
-        }
+            "plans": "Conecta a Rerun tu suscripción de <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok>,</keep> <keep><gemini>Gemini</gemini> o</keep> <copilot>Microsoft 365 Copilot</copilot>.",
+            "work": "Tus Coworkers encuentran clientes, crean contenido, llevan la administración y mucho más, todo el día, incluso con la laptop cerrada."
+        },
+        "reviews": {
+            "worthTenThousand": {
+                "value": "US$10.000",
+                "label": "lo que rinde un plan de Claude de US$120"
+            },
+            "notTechnical": {
+                "value": "2",
+                "label": "apps de automatización reemplazadas"
+            },
+            "threeTimes": {
+                "value": "3×",
+                "label": "más productivo"
+            }
+        },
+        "demoTitle": "Rerun, la app"
     },
     "cases": {
         "title": "Contrata <keep><chip>Coworkers</chip> de IA</keep>",

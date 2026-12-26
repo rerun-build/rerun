@@ -271,10 +271,16 @@ const PLURAL_OR_SELECT = /\{[^{}]*,\s*(plural|select|selectordinal)\s*,/
 // The copy of rerun.build keeps the length of its English: the room the language naturally takes
 // (`expansion` of the glossary), a fifth more, and a dozen characters for a short string. A plural or
 // a select is left out, in the English or in the translation (a language may need one on a bare
-// argument): its branches are not the same in number from one language to the next.
+// argument): its branches are not the same in number from one language to the next. A rich text tag
+// comes back as written in every language: a language that takes less room than English (Chinese)
+// does not shrink it, so its tags are counted at their own length there.
+const RICH_TAG = /<\/?[A-Za-z][\w-]*>/g
+
 export function maxLengthOf(source, locale, glossary) {
     if (PLURAL_OR_SELECT.test(source)) return null
-    const room = source.length * (glossary.expansion?.[locale] ?? 1)
+    const expansion = glossary.expansion?.[locale] ?? 1
+    const tags = (source.match(RICH_TAG) ?? []).join('').length
+    const room = Math.max(source.length * expansion, (source.length - tags) * expansion + tags)
     return Math.floor(Math.max(room * 1.2, room + 12))
 }
 

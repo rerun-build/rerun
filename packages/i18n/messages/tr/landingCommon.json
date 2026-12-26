@@ -1,7 +1,7 @@
 {
     "site": {
-        "title": "Rerun: ChatGPT veya Claude planınızla yapay zeka çalışanları",
-        "description": "Satış, destek, pazarlama ve yönetim için yapay zeka çalışanları. ChatGPT veya Claude planınız, krediler ya da API anahtarınızla çalışır. {trialDays} gün ücretsiz."
+        "title": "Rerun: İşletmeniz için AI ajanları, her AI modelinde",
+        "description": "Satış, destek, pazarlama ve idari işler için AI Coworker'lar. Dizüstü kapalıyken de ChatGPT veya Claude planınızla gün boyu çalışır. {trialDays} gün deneme: {free}."
     },
     "nav": {
         "items": {

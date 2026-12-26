@@ -1,8 +1,8 @@
 {
     "hero": {
         "title": {
-            "lead": "<keep>AI <chip>동료</chip></keep>를 만나 보세요",
-            "tail": "사람보다 뛰어나요."
+            "lead": "<chip>AI 동료</chip>가 <nowrap>비즈니스를 맡아요.</nowrap>",
+            "tail": "어떤 AI로도 돌아가요."
         },
         "subtitle": "챗봇은 할 일을 알려 줄 뿐이에요. AI 동료는 일을 끝내요. 이미 결제 중인 LLM을 Rerun에 연결하고 일을 맡기세요.",
         "cta": "5일 체험 시작 ({price})",
@@ -57,7 +57,9 @@
         },
         "sources": {
             "lead": "이미 결제 중인 구독으로 작동해요",
-            "router": "그 외 모델도 가능, 연결:<router></router>"
+            "router": "그 외 모델도 가능, 연결:<router></router>",
+            "also": "여기서도 작동해요",
+            "openSource": "오픈소스 모델"
         },
         "tools": {
             "title": "<chip>동료</chip>는 내가 쓰는 도구로 일해요.",
@@ -420,9 +422,24 @@
             }
         },
         "lines": {
-            "plans": "<chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude>, <opencode>OpenCode</opencode>를 연결하고 모든 일을 동료에게 맡기세요.",
-            "team": "팀을 무료로 초대하고 함께 일하세요."
-        }
+            "plans": "<keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok>,</keep> <keep><gemini>Gemini</gemini> 또는</keep> <copilot>Microsoft 365 Copilot</copilot> 구독을 Rerun에 연결하세요.",
+            "work": "동료가 하루 종일 리드 발굴, 콘텐츠 제작, 관리 업무 등을 해요. 노트북을 닫아도요."
+        },
+        "reviews": {
+            "worthTenThousand": {
+                "value": "$10,000",
+                "label": "120달러 Claude 요금제의 가치"
+            },
+            "notTechnical": {
+                "value": "2",
+                "label": "대체한 자동화 도구"
+            },
+            "threeTimes": {
+                "value": "3×",
+                "label": "더 높은 생산성"
+            }
+        },
+        "demoTitle": "Rerun 앱"
     },
     "cases": {
         "title": "<keep>AI <chip>동료</chip></keep>를 채용하세요",

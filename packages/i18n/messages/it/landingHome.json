@@ -1,8 +1,8 @@
 {
     "hero": {
         "title": {
-            "lead": "Conosci i <keep><chip>Coworker</chip> AI</keep>",
-            "tail": "Meglio degli umani."
+            "lead": "<chip>Coworker AI</chip> <nowrap>per la tua azienda.</nowrap>",
+            "tail": "Funzionano con qualsiasi AI."
         },
         "subtitle": "I chatbot ti dicono cosa fare. I coworker AI portano a termine il lavoro. Collega a Rerun l'LLM che già paghi e dai loro da fare.",
         "cta": "Inizia la prova di 5 giorni a {price}",
@@ -57,7 +57,9 @@
         },
         "sources": {
             "lead": "Funziona con l'abbonamento che già paghi",
-            "router": "o con qualsiasi altro modello, tramite<router></router>"
+            "router": "o con qualsiasi altro modello, tramite<router></router>",
+            "also": "Funziona anche con",
+            "openSource": "Modelli open source"
         },
         "tools": {
             "title": "I <chip>Coworker</chip> lavorano con i tuoi strumenti.",
@@ -420,9 +422,24 @@
             }
         },
         "lines": {
-            "plans": "Collega <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> o <opencode>OpenCode</opencode> e lascia che i Coworker facciano il resto.",
-            "team": "Invita gratis il tuo team e inizia a lavorare insieme."
-        }
+            "plans": "Collega a Rerun il tuo abbonamento <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok>,</keep> <keep><gemini>Gemini</gemini> o</keep> <copilot>Microsoft 365 Copilot</copilot>.",
+            "work": "I tuoi coworker trovano clienti, creano contenuti, gestiscono l’amministrazione e molto altro, tutto il giorno, anche a portatile chiuso."
+        },
+        "reviews": {
+            "worthTenThousand": {
+                "value": "10.000 $",
+                "label": "ciò che diventa un piano Claude da 120 $"
+            },
+            "notTechnical": {
+                "value": "2",
+                "label": "strumenti di automazione sostituiti"
+            },
+            "threeTimes": {
+                "value": "3×",
+                "label": "più produttivo"
+            }
+        },
+        "demoTitle": "Rerun, l’app"
     },
     "cases": {
         "title": "Assumi <keep>AI <chip>Coworker</chip></keep>",

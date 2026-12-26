@@ -1,8 +1,8 @@
 {
     "hero": {
         "title": {
-            "lead": "Знакомьтесь: <keep>ИИ-<chip>коллеги</chip></keep>",
-            "tail": "Лучше людей."
+            "lead": "<chip>ИИ-коллеги</chip> <nowrap>для вашего бизнеса.</nowrap>",
+            "tail": "Работают на любом ИИ."
         },
         "subtitle": "Чат-боты подсказывают, что делать. ИИ-коллеги делают работу. Подключите к Rerun модель, за которую уже платите, и дайте им задачи.",
         "cta": "5 дней пробного периода за {price}",
@@ -57,7 +57,9 @@
         },
         "sources": {
             "lead": "Работает с подпиской, за которую вы уже платите",
-            "router": "или с любой другой моделью через<router></router>"
+            "router": "или с любой другой моделью через<router></router>",
+            "also": "Также работает с",
+            "openSource": "Модели с открытым кодом"
         },
         "tools": {
             "title": "<chip>Коллеги</chip> работают в ваших инструментах.",
@@ -420,9 +422,24 @@
             }
         },
         "lines": {
-            "plans": "Подключите <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> или <opencode>OpenCode</opencode>, и коллеги выполнят любую задачу.",
-            "team": "Бесплатно пригласите команду и начните работать вместе."
-        }
+            "plans": "Подключите к Rerun свою подписку <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok>,</keep> <keep><gemini>Gemini</gemini> или</keep> <copilot>Microsoft 365 Copilot</copilot>.",
+            "work": "Ваши коллеги ищут клиентов, создают контент, берут на себя администрирование и многое другое весь день, даже с закрытым ноутбуком."
+        },
+        "reviews": {
+            "worthTenThousand": {
+                "value": "10 000 $",
+                "label": "во что превращается план Claude за 120 $"
+            },
+            "notTechnical": {
+                "value": "2",
+                "label": "заменённых инструмента автоматизации"
+            },
+            "threeTimes": {
+                "value": "3×",
+                "label": "выше продуктивность"
+            }
+        },
+        "demoTitle": "Rerun, приложение"
     },
     "cases": {
         "title": "Наймите <keep>ИИ-<chip>коллег</chip></keep>",

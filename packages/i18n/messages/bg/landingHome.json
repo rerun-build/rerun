@@ -1,8 +1,8 @@
 {
     "hero": {
         "title": {
-            "lead": "Запознай се с <keep>ИИ <chip>колеги</chip></keep>",
-            "tail": "По-добри от хората."
+            "lead": "<chip>ИИ колеги</chip> <nowrap>за твоя бизнес.</nowrap>",
+            "tail": "Работят с всеки ИИ модел."
         },
         "subtitle": "Чатботовете ти казват какво да правиш. ИИ колегите свършват работата. Свържи LLM, за който вече плащаш, към Rerun и им дай работа.",
         "cta": "Започни 5-дневен пробен период за {price}",
@@ -57,7 +57,9 @@
         },
         "sources": {
             "lead": "Работи с абонамента, за който вече плащаш",
-            "router": "или всеки друг модел, през <router></router>"
+            "router": "или всеки друг модел, през <router></router>",
+            "also": "Работи и с",
+            "openSource": "Модели с отворен код"
         },
         "tools": {
             "title": "<chip>Колегите</chip> работят с твоите инструменти.",
@@ -420,9 +422,24 @@
             }
         },
         "lines": {
-            "plans": "Свържи <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> или <opencode>OpenCode</opencode> и остави колегите да свършат всяка задача.",
-            "team": "Покани екипа си безплатно и започни да работиш заедно."
-        }
+            "plans": "Свържи с Rerun абонамента си за <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok>,</keep> <keep><gemini>Gemini</gemini> или</keep> <copilot>Microsoft 365 Copilot</copilot>.",
+            "work": "Колегите ти намират клиенти, създават съдържание, поемат администрацията и още много, цял ден, дори при затворен лаптоп."
+        },
+        "reviews": {
+            "worthTenThousand": {
+                "value": "10 000 $",
+                "label": "в какво се превръща план за Claude от 120 $"
+            },
+            "notTechnical": {
+                "value": "2",
+                "label": "заменени инструмента за автоматизация"
+            },
+            "threeTimes": {
+                "value": "3×",
+                "label": "повече продуктивност"
+            }
+        },
+        "demoTitle": "Rerun, приложението"
     },
     "cases": {
         "title": "Наеми <keep>ИИ <chip>колеги</chip></keep>",

@@ -83,7 +83,7 @@ describe('targetLocales', () => {
 })
 
 describe('the length of the copy of rerun.build', () => {
-    const glossary = { expansion: { fr: 1.15, ja: 1 } }
+    const glossary = { expansion: { fr: 1.15, ja: 1, zh: 0.7 } }
     const sentence = 'Your AI coworkers do the work while you sleep, every night, in every app you use.'
 
     it('counts a CJK, kana or Hangul character as two', () => {
@@ -103,6 +103,14 @@ describe('the length of the copy of rerun.build', () => {
 
     it('leaves out a plural or a select', () => {
         expect(maxLengthOf('{count, plural, one {# coworker} other {# coworkers}}', 'fr', glossary)).toBeNull()
+    })
+
+    it('counts the tags of a string at their own length where a language takes less room than English', () => {
+        const tagged = 'Plug your <keep><chatgpt>ChatGPT</chatgpt>,</keep> plan into Rerun.'
+        const tags = '<keep><chatgpt></chatgpt></keep>'.length
+        const room = (tagged.length - tags) * 0.7 + tags
+        expect(maxLengthOf(tagged, 'zh', glossary)).toBe(Math.floor(Math.max(room * 1.2, room + 12)))
+        expect(maxLengthOf(tagged, 'fr', glossary)).toBe(Math.floor(tagged.length * 1.15 * 1.2))
     })
 
     it('leaves out a plural the translation adds on a bare argument', () => {

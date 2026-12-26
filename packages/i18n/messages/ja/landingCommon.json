@@ -1,7 +1,7 @@
 {
     "site": {
-        "title": "Rerun：ChatGPTやClaudeのプランで働くAI社員",
-        "description": "営業、サポート、マーケティング、事務を担うAI社員を採用。ChatGPTやClaudeのプラン、付属クレジット、自分のAPIキーで動きます。{trialDays}日間無料。"
+        "title": "Rerun：あらゆるAIモデルで動く、ビジネス向けAIエージェント",
+        "description": "営業、サポート、マーケティング、事務を担うAIコワーカーのチーム。ノートPCを閉じても、ChatGPTやClaudeのプランで一日中働きます。{trialDays}日間のトライアルが{free}。"
     },
     "nav": {
         "items": {

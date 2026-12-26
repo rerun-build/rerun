@@ -1,8 +1,8 @@
 {
     "hero": {
         "title": {
-            "lead": "تعرّف على <keep><chip>زملاء</chip> AI</keep>",
-            "tail": "أفضل من البشر."
+            "lead": "<chip>زملاء AI</chip> <nowrap>لأعمالك.</nowrap>",
+            "tail": "يعملون على أي ذكاء اصطناعي."
         },
         "subtitle": "روبوتات المحادثة تخبرك بما تفعل. زملاء الذكاء الاصطناعي ينجزون العمل. صِل نموذجك المدفوع أصلًا بـ Rerun وأسند إليهم العمل.",
         "cta": "ابدأ تجربة 5 أيام بـ {price}",
@@ -57,7 +57,9 @@
         },
         "sources": {
             "lead": "يعمل مع الاشتراك الذي تدفعه أصلًا",
-            "router": "أو أي نموذج آخر، عبر<router></router>"
+            "router": "أو أي نموذج آخر، عبر<router></router>",
+            "also": "يعمل أيضًا على",
+            "openSource": "نماذج مفتوحة المصدر"
         },
         "tools": {
             "title": "<chip>الزملاء</chip> يعملون بأدواتك.",
@@ -420,9 +422,24 @@
             }
         },
         "lines": {
-            "plans": "اربط <chatgpt>ChatGPT</chatgpt> أو <claude>Claude</claude> أو <opencode>OpenCode</opencode> ودع الزملاء ينجزون كل المهام.",
-            "team": "ادعُ فريقك مجانًا وابدؤوا العمل معًا."
-        }
+            "plans": "اربط اشتراكك في <keep><chatgpt>ChatGPT</chatgpt>،</keep> <keep><claude>Claude</claude>،</keep> <keep><grok>Grok</grok>،</keep> <keep><gemini>Gemini</gemini> أو</keep> <copilot>Microsoft 365 Copilot</copilot> بـ Rerun.",
+            "work": "يجد زملاؤك العملاء المحتملين، وينشئون المحتوى، ويتولّون الإدارة وأكثر، طوال اليوم، حتى والحاسوب مغلق."
+        },
+        "reviews": {
+            "worthTenThousand": {
+                "value": "$10,000",
+                "label": "ما يساويه اشتراك Claude بـ 120$"
+            },
+            "notTechnical": {
+                "value": "2",
+                "label": "أدوات أتمتة استُبدلت"
+            },
+            "threeTimes": {
+                "value": "3×",
+                "label": "إنتاجية أعلى"
+            }
+        },
+        "demoTitle": "Rerun، التطبيق"
     },
     "cases": {
         "title": "وظّف <keep><chip>زملاء</chip> بالذكاء</keep>",

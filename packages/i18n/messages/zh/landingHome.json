@@ -1,8 +1,8 @@
 {
     "hero": {
         "title": {
-            "lead": "遇见 <keep>AI <chip>同事</chip></keep>",
-            "tail": "比真人更出色。"
+            "lead": "<chip>AI 同事</chip> <nowrap>为您的企业而生。</nowrap>",
+            "tail": "可在任意 AI 上运行。"
         },
         "subtitle": "聊天机器人只会告诉您怎么做，AI 同事直接把事做完。把您已付费的大模型接入 Rerun，然后派活。",
         "cta": "{price} 开启 5 天试用",
@@ -57,7 +57,9 @@
         },
         "sources": {
             "lead": "沿用您已付费的订阅",
-            "router": "或经<router></router>使用任何其他模型"
+            "router": "或经<router></router>使用任何其他模型",
+            "also": "也支持",
+            "openSource": "开源模型"
         },
         "tools": {
             "title": "<chip>同事</chip>用您的工具干活。",
@@ -420,9 +422,24 @@
             }
         },
         "lines": {
-            "plans": "连接 <chatgpt>ChatGPT</chatgpt>、<claude>Claude</claude> 或 <opencode>OpenCode</opencode>，让同事搞定任务。",
-            "team": "免费邀请团队，一起开干。"
-        }
+            "plans": "将您的 <keep><chatgpt>ChatGPT</chatgpt>、</keep><keep><claude>Claude</claude>、</keep><keep><grok>Grok</grok>、</keep><keep><gemini>Gemini</gemini> 或</keep> <copilot>Microsoft 365 Copilot</copilot> 订阅接入 Rerun。",
+            "work": "同事全天帮您找线索、做内容、处理行政等等，合上电脑也不停。"
+        },
+        "reviews": {
+            "worthTenThousand": {
+                "value": "$10,000",
+                "label": "120 美元 Claude 套餐的价值"
+            },
+            "notTechnical": {
+                "value": "2",
+                "label": "款自动化工具被取代"
+            },
+            "threeTimes": {
+                "value": "3×",
+                "label": "效率提升"
+            }
+        },
+        "demoTitle": "Rerun 应用"
     },
     "cases": {
         "title": "聘用 <keep>AI <chip>同事</chip></keep>",

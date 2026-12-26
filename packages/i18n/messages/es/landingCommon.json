@@ -1,7 +1,7 @@
 {
     "site": {
-        "title": "Rerun: empleados de IA con tu plan de ChatGPT o Claude",
-        "description": "Empleados de IA para ventas, soporte, marketing y administración. Usan tu plan de ChatGPT o Claude, créditos o tu clave de API. {trialDays} días gratis."
+        "title": "Rerun: agentes de IA para tu negocio, con cualquier modelo",
+        "description": "Coworkers de IA para ventas, soporte, marketing y gestión. Trabajan todo el día, laptop cerrada, con tu plan de ChatGPT o Claude. {trialDays} días por {free}."
     },
     "nav": {
         "items": {

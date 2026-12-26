@@ -1,8 +1,8 @@
 {
     "hero": {
         "title": {
-            "lead": "Tanışın: <keep>AI <chip>Coworker'lar</chip></keep>",
-            "tail": "İnsanlardan daha iyi."
+            "lead": "<chip>AI Coworker'lar</chip> <nowrap>işletmeniz için.</nowrap>",
+            "tail": "Her AI ile çalışırlar."
         },
         "subtitle": "Sohbet botları ne yapacağınızı söyler. AI Coworker'lar işi bitirir. Zaten ödediğiniz LLM'i Rerun'a bağlayın, onlara iş verin.",
         "cta": "5 günlük denemeyi {price} ile başlatın",
@@ -57,7 +57,9 @@
         },
         "sources": {
             "lead": "Zaten ödediğiniz abonelikle çalışır",
-            "router": "ya da başka bir model, şununla:<router></router>"
+            "router": "ya da başka bir model, şununla:<router></router>",
+            "also": "Şunlarla da çalışır",
+            "openSource": "Açık kaynak modeller"
         },
         "tools": {
             "title": "<chip>Coworker'lar</chip> araçlarınızla çalışır.",
@@ -420,9 +422,24 @@
             }
         },
         "lines": {
-            "plans": "<chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> veya <opencode>OpenCode</opencode> bağlayın, Coworker'lar her işi bitirsin.",
-            "team": "Ekibinizi ücretsiz davet edin ve birlikte çalışmaya başlayın."
-        }
+            "plans": "<keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok>,</keep> <keep><gemini>Gemini</gemini> veya</keep> <copilot>Microsoft 365 Copilot</copilot> aboneliğinizi Rerun'a bağlayın.",
+            "work": "Coworker'larınız gün boyu müşteri adayı bulur, içerik üretir, idari işleri ve çok daha fazlasını halleder, dizüstünüz kapalıyken bile."
+        },
+        "reviews": {
+            "worthTenThousand": {
+                "value": "10.000 $",
+                "label": "120 $'lık Claude planının değeri"
+            },
+            "notTechnical": {
+                "value": "2",
+                "label": "otomasyon aracının yerini aldı"
+            },
+            "threeTimes": {
+                "value": "3×",
+                "label": "daha verimli"
+            }
+        },
+        "demoTitle": "Rerun uygulaması"
     },
     "cases": {
         "title": "<keep>AI <chip>Coworker'lar</chip></keep> işe alın",

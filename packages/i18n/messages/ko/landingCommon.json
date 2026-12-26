@@ -1,7 +1,7 @@
 {
     "site": {
-        "title": "Rerun: ChatGPT나 Claude 요금제로 일하는 AI 직원",
-        "description": "영업, 고객 지원, 마케팅, 행정을 맡길 AI 직원을 채용하세요. ChatGPT나 Claude 요금제, 포함된 크레딧 또는 API 키로 작동해요. {trialDays}일 무료 체험."
+        "title": "Rerun: 어떤 AI 모델로도 일하는 비즈니스 AI 에이전트",
+        "description": "영업, 지원, 마케팅, 관리를 맡을 AI 동료 팀. 노트북을 닫아도 ChatGPT나 Claude 요금제로 하루 종일 일해요. {trialDays}일 체험은 {free}."
     },
     "nav": {
         "items": {

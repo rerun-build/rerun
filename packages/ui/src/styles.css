@@ -215,13 +215,27 @@ html:not(.dark) .progress-fill {
     animation: motion-hop 0.64s var(--ease-bob);
 }
 
-html[data-reduce-motion] :is(.motion-orbit, .motion-hop) {
+/* `.motion-rise`: `MOTION.rise` in CSS, for what is above the fold and must not wait for JavaScript
+   to show (the hero of the home). `animation-delay` staggers the blocks. */
+@keyframes motion-rise {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+}
+
+.motion-rise {
+    animation: motion-rise var(--motion-base) var(--ease-standard) both;
+}
+
+html[data-reduce-motion] :is(.motion-orbit, .motion-hop, .motion-rise) {
     animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
     .motion-orbit,
-    .motion-hop {
+    .motion-hop,
+    .motion-rise {
         animation: none;
     }
 }
