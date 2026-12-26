@@ -13,32 +13,6 @@
         "socialManager": "Social Manager",
         "newsletterWriter": "Newsletter Writer"
     },
-    "heroSuggestions": {
-        "leads": {
-            "title": "Lead scraping",
-            "description": "A fresh list of leads, every morning.",
-            "name": "Lead Finder",
-            "kickoff": "Find new leads every morning and add them to my list"
-        },
-        "ads": {
-            "title": "Ads & sales",
-            "description": "What to cut and what to scale, from your own numbers.",
-            "name": "Ads Watcher",
-            "kickoff": "Watch my ad spend and sales, and flag what to cut"
-        },
-        "inbound": {
-            "title": "Inbound replies",
-            "description": "New leads answered while they are still warm.",
-            "name": "Lead Responder",
-            "kickoff": "Reply to new leads in minutes, not hours"
-        },
-        "seo": {
-            "title": "SEO writer",
-            "description": "One article researched, written and published a week.",
-            "name": "SEO Writer",
-            "kickoff": "Write and publish an article every Monday"
-        }
-    },
     "boards": {
         "crew": {
             "label": "Workspaces",
@@ -151,19 +125,20 @@
     },
     "steps": {
         "label": "How it starts",
-        "title": "Three simple steps <br></br>to start for free.",
+        "title": "<keep>Your first <chip>Coworker</chip></keep> in minutes.",
+        "line": "No code, no flow to draw. Describe the job, and your Coworker starts on it the same day.",
         "items": {
             "connect": {
-                "title": "Connect what you already pay for",
-                "body": "Your Claude or ChatGPT account, one sign-in. Or a key, or the credit that comes with the plan."
+                "title": "Plug in the AI you pay for",
+                "body": "Sign in with Claude, ChatGPT or Grok. No plan yet?\nThe trial’s {credits, number} credits get you going."
             },
             "hire": {
-                "title": "Hire a Coworker",
-                "body": "Pick one of the ready-made ones and answer its questions. Or describe the job in a sentence."
+                "title": "Describe the job in a sentence",
+                "body": "The Chief of Staff builds the Coworker, connects its apps and sets when it runs."
             },
             "run": {
-                "title": "Coworkers get the job done",
-                "body": "On a schedule, on a trigger or on demand, for every task you’d hand to a colleague."
+                "title": "It gets to work",
+                "body": "On a schedule, when an app calls, or when you ask.\nYou see every step it takes."
             }
         },
         "rail": {
@@ -176,42 +151,35 @@
         "connect": {
             "label": "AI providers",
             "description": "The plans and API keys your Coworkers run on.",
-            "subscriptions": "Your subscriptions",
-            "keys": "Your API keys",
+            "plans": "Subscriptions",
+            "keys": "API keys",
+            "included": "Included",
             "ready": "Ready",
-            "connect": "Connect",
-            "connecting": "Connecting",
+            "connecting": "Connecting…",
             "sources": {
-                "chatgpt": {
-                    "name": "ChatGPT plan",
-                    "summary": "Codex, on your own subscription."
-                },
-                "claude": {
-                    "name": "Claude plan",
-                    "summary": "Claude Code, on your own subscription."
-                },
-                "google": {
-                    "name": "Google API key",
-                    "summary": "Gemini models, billed per token."
-                },
-                "openrouter": {
-                    "name": "OpenRouter API key",
-                    "summary": "Every model behind one key."
-                },
-                "anthropic": {
-                    "name": "Anthropic API key",
-                    "summary": "Claude models, billed per token."
-                }
+                "keys": "Anthropic, OpenAI, Google",
+                "openSource": "Open source models",
+                "openSourceShort": "Open source",
+                "credits": "Rerun credits"
             }
         },
         "hire": {
-            "label": "New Coworker",
-            "description": "Describe the job, or start from one picked for you.",
-            "job": "Chase every unpaid invoice, and tell me how it went on Monday.",
-            "mark": "on Monday",
-            "schedule": "every Monday",
-            "title": "What should your new Coworker do?",
-            "titleNamed": "What should {name} do?"
+            "label": "Chief of Staff",
+            "description": "Describe the job. It sets up the Coworker.",
+            "ask": "Chase every unpaid invoice, and tell me how it went on Monday.",
+            "tools": {
+                "creating": "Creating a Coworker",
+                "create": "Create Coworker · {name}",
+                "addApp": "Add App · {app}",
+                "schedule": "Schedule Task · {when}"
+            },
+            "coworker": {
+                "name": "Bookkeeper",
+                "job": "Chases unpaid invoices",
+                "when": "Every Monday"
+            },
+            "signIn": "Sign in",
+            "reply": "Bookkeeper is set. Sign in to Stripe and Gmail, and it reports to you every Monday."
         },
         "board": {
             "box": "Operations",
@@ -590,8 +558,11 @@
     "_context": {
         "jobs": "Job titles of AI Coworkers shown on tiles and labels of a product mockup. Keep them short.",
         "plan.routines.items": "Rows of the Routines tab in a product mockup. `badge` is a short pill: a countdown, an hour, a day or a date. Times stay on 24 hours.",
-        "steps.title": "<br></br> is a forced line break between the two halves of the title.",
-        "steps.hire.mark": "Must be copied word for word from steps.hire.job: the product underlines this part of the sentence.",
+        "steps.title": "<chip> wraps the word drawn as a fluffy avatar pill. <keep> holds it and the words before it on one line.",
+        "steps.items.connect.body": "{credits} is the number of credits the free trial comes with. \\n breaks the line between its two sentences: keep it there.",
+        "steps.items.run.body": "\\n breaks the line between its two sentences: keep it there.",
+        "steps.hire.tools": "Rows of the app’s chat, each a tool the Chief of Staff runs: the action as the app names it, a middle dot, then what it acts on. {name} is a Coworker’s name, {app} an app’s name, {when} a schedule such as Every Monday.",
+        "steps.hire.reply": "Bookkeeper is the name given in steps.hire.coworker.name: write it the same way.",
         "steps.board.beats": "Chat bubbles above Coworkers in an animated board. Keep each under 30 characters.",
         "layer.gainTitles": "Section titles split in pieces: the Rerun logo is drawn between `lead` and `mid`, and a line break falls before `tail`.",
         "layer.live.plan": "Plan line under the workspace name in a product menu.",

@@ -13,32 +13,6 @@
         "socialManager": "Sosyal medya yöneticisi",
         "newsletterWriter": "Bülten yazarı"
     },
-    "heroSuggestions": {
-        "leads": {
-            "title": "Lead toplama",
-            "description": "Her sabah yeni bir lead listesi.",
-            "name": "Lead Bulucu",
-            "kickoff": "Her sabah yeni lead bul ve listeme ekle"
-        },
-        "ads": {
-            "title": "Reklam ve satış",
-            "description": "Kendi rakamlarınıza göre neyi kesmeli, neyi büyütmeli.",
-            "name": "Reklam Gözcüsü",
-            "kickoff": "Reklam harcamamı ve satışlarımı izle, kesilecekleri bildir"
-        },
-        "inbound": {
-            "title": "Gelen talep yanıtları",
-            "description": "Yeni lead'ler, ilgileri sıcakken yanıtlanır.",
-            "name": "Lead Yanıtlayıcı",
-            "kickoff": "Yeni lead'lere saatler değil, dakikalar içinde dön"
-        },
-        "seo": {
-            "title": "SEO yazarı",
-            "description": "Haftada bir makale: araştırılmış, yazılmış ve yayınlanmış.",
-            "name": "SEO Yazarı",
-            "kickoff": "Her pazartesi bir makale yaz ve yayınla"
-        }
-    },
     "boards": {
         "crew": {
             "label": "Çalışma alanları",
@@ -151,19 +125,20 @@
     },
     "steps": {
         "label": "Nasıl başlar",
-        "title": "Ücretsiz başlamak için <br></br>üç basit adım.",
+        "title": "<keep>İlk <chip>Coworker</chip>'ınız</keep> dakikalar içinde.",
+        "line": "Kod yok, çizilecek akış yok. İşi anlatın, Coworker'ınız aynı gün başlasın.",
         "items": {
             "connect": {
-                "title": "Zaten ödediğiniz hizmeti bağlayın",
-                "body": "Claude veya ChatGPT hesabınız, tek bir oturum açma. Ya da bir anahtar veya plana dahil kredi."
+                "title": "Ödediğiniz yapay zekâyı bağlayın",
+                "body": "Claude, ChatGPT veya Grok ile giriş yapın. Henüz planınız yok mu?\nDenemenin {credits, number} kredisi başlamanıza yeter."
             },
             "hire": {
-                "title": "Bir Coworker işe alın",
-                "body": "Hazır olanlardan birini seçip sorularını yanıtlayın. Ya da işi bir cümleyle anlatın."
+                "title": "İşi tek cümleyle anlatın",
+                "body": "Chief of Staff Coworker'ı kurar, uygulamalarını bağlar ve ne zaman çalışacağını ayarlar."
             },
             "run": {
-                "title": "Coworker'lar işi halleder",
-                "body": "Bir zamanlamayla, bir tetikleyiciyle ya da istek üzerine, bir meslektaşa vereceğiniz her görev için."
+                "title": "İşe koyulur",
+                "body": "Bir takvimle, bir uygulama çağırınca ya da siz isteyince.\nAttığı her adımı görürsünüz."
             }
         },
         "rail": {
@@ -176,42 +151,35 @@
         "connect": {
             "label": "AI sağlayıcıları",
             "description": "Coworker'larınızın kullandığı planlar ve API anahtarları.",
-            "subscriptions": "Abonelikleriniz",
-            "keys": "API anahtarlarınız",
+            "plans": "Abonelikler",
+            "keys": "API anahtarları",
+            "included": "Dahil",
             "ready": "Hazır",
-            "connect": "Bağla",
-            "connecting": "Bağlanıyor",
+            "connecting": "Bağlanıyor…",
             "sources": {
-                "chatgpt": {
-                    "name": "ChatGPT planı",
-                    "summary": "Codex, kendi aboneliğinizle."
-                },
-                "claude": {
-                    "name": "Claude planı",
-                    "summary": "Claude Code, kendi aboneliğinizle."
-                },
-                "google": {
-                    "name": "Google API anahtarı",
-                    "summary": "Gemini modelleri, token başına ücretli."
-                },
-                "openrouter": {
-                    "name": "OpenRouter API anahtarı",
-                    "summary": "Tek bir anahtarın ardında tüm modeller."
-                },
-                "anthropic": {
-                    "name": "Anthropic API anahtarı",
-                    "summary": "Claude modelleri, token başına ücretli."
-                }
+                "keys": "Anthropic, OpenAI, Google",
+                "openSource": "Açık kaynak modeller",
+                "openSourceShort": "Açık kaynak",
+                "credits": "Rerun kredileri"
             }
         },
         "hire": {
-            "label": "Yeni Coworker",
-            "description": "İşi anlatın ya da sizin için seçilmiş bir Coworker'la başlayın.",
-            "job": "Ödenmemiş her faturayı takip et ve pazartesi bana nasıl gittiğini anlat.",
-            "mark": "pazartesi",
-            "schedule": "her pazartesi",
-            "title": "Yeni Coworker'ınız ne yapsın?",
-            "titleNamed": "{name} ne yapsın?"
+            "label": "Chief of Staff",
+            "description": "İşi anlatın. Coworker'ı o kursun.",
+            "ask": "Ödenmemiş her faturayı takip et, pazartesi nasıl gittiğini anlat.",
+            "tools": {
+                "creating": "Coworker oluşturuluyor",
+                "create": "Coworker oluştur · {name}",
+                "addApp": "Uygulama ekle · {app}",
+                "schedule": "Görev planla · {when}"
+            },
+            "coworker": {
+                "name": "Muhasebeci",
+                "job": "Ödenmemiş faturaları takip eder",
+                "when": "Her pazartesi"
+            },
+            "signIn": "Giriş yap",
+            "reply": "Muhasebeci hazır. Stripe ve Gmail'e giriş yapın, size her pazartesi rapor versin."
         },
         "board": {
             "box": "Operasyon",

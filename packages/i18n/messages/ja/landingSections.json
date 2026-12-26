@@ -13,32 +13,6 @@
         "socialManager": "SNS担当",
         "newsletterWriter": "ニュースレターライター"
     },
-    "heroSuggestions": {
-        "leads": {
-            "title": "リード収集",
-            "description": "毎朝、新しいリードのリストを。",
-            "name": "リードファインダー",
-            "kickoff": "毎朝新しいリードを探して、リストに追加して"
-        },
-        "ads": {
-            "title": "広告と売上",
-            "description": "削るべきもの、伸ばすべきものを自社の数字から。",
-            "name": "広告ウォッチャー",
-            "kickoff": "広告費と売上を見守って、削るべきものを知らせて"
-        },
-        "inbound": {
-            "title": "インバウンド返信",
-            "description": "新しいリードに、熱いうちに返信。",
-            "name": "リードレスポンダー",
-            "kickoff": "新しいリードに数時間ではなく数分で返信して"
-        },
-        "seo": {
-            "title": "SEOライター",
-            "description": "調査、執筆、公開まで、週に1本の記事を。",
-            "name": "SEOライター",
-            "kickoff": "毎週月曜日に記事を書いて公開して"
-        }
-    },
     "boards": {
         "crew": {
             "label": "ワークスペース",
@@ -151,19 +125,20 @@
     },
     "steps": {
         "label": "はじめ方",
-        "title": "かんたん3ステップで<br></br>無料ではじめる。",
+        "title": "<keep>最初の<chip>コワーカー</chip>を</keep>数分で。",
+        "line": "コードもフロー図も不要。仕事を説明すれば、その日のうちに動き出します。",
         "items": {
             "connect": {
-                "title": "契約中のAIを接続",
-                "body": "ClaudeやChatGPTのアカウントに一度サインインするだけ。APIキーや、プランに付属するクレジットも使えます。"
+                "title": "契約中のAIをつなぐ",
+                "body": "Claude、ChatGPT、Grokでログイン。プランがなくても大丈夫。\nトライアルの{credits, number}クレジットで始められます。"
             },
             "hire": {
-                "title": "コワーカーを採用",
-                "body": "既製のコワーカーを選んで質問に答えるだけ。仕事を一文で説明することもできます。"
+                "title": "仕事を一文で伝える",
+                "body": "Chief of Staffがコワーカーを作り、アプリをつなぎ、実行タイミングを決めます。"
             },
             "run": {
-                "title": "コワーカーが仕事を片づける",
-                "body": "スケジュール、トリガー、またはオンデマンドで。同僚に任せるようなあらゆるタスクを。"
+                "title": "仕事を始める",
+                "body": "スケジュール、アプリからの呼び出し、または依頼で。\nすべてのステップが見えます。"
             }
         },
         "rail": {
@@ -176,42 +151,35 @@
         "connect": {
             "label": "AIプロバイダー",
             "description": "コワーカーが使うプランとAPIキー。",
-            "subscriptions": "あなたのサブスクリプション",
-            "keys": "あなたのAPIキー",
+            "plans": "サブスクリプション",
+            "keys": "APIキー",
+            "included": "付属",
             "ready": "準備完了",
-            "connect": "接続",
-            "connecting": "接続中",
+            "connecting": "接続中…",
             "sources": {
-                "chatgpt": {
-                    "name": "ChatGPTプラン",
-                    "summary": "ご自身のサブスクリプションでCodexを。"
-                },
-                "claude": {
-                    "name": "Claudeプラン",
-                    "summary": "ご自身のサブスクリプションでClaude Codeを。"
-                },
-                "google": {
-                    "name": "Google APIキー",
-                    "summary": "Geminiモデル、トークン単位の課金。"
-                },
-                "openrouter": {
-                    "name": "OpenRouter APIキー",
-                    "summary": "すべてのモデルを1つのキーで。"
-                },
-                "anthropic": {
-                    "name": "Anthropic APIキー",
-                    "summary": "Claudeモデル、トークン単位の課金。"
-                }
+                "keys": "Anthropic、OpenAI、Google",
+                "openSource": "オープンソースモデル",
+                "openSourceShort": "オープンソース",
+                "credits": "Rerunクレジット"
             }
         },
         "hire": {
-            "label": "新しいコワーカー",
-            "description": "仕事を説明するか、おすすめから選んで始めましょう。",
-            "job": "未払いの請求書をすべて督促して、月曜日に結果を教えて。",
-            "mark": "月曜日に",
-            "schedule": "毎週月曜日",
-            "title": "新しいコワーカーに何を任せますか？",
-            "titleNamed": "{name}に何を任せますか？"
+            "label": "Chief of Staff",
+            "description": "仕事を伝えると、コワーカーを用意します。",
+            "ask": "未払いの請求書をすべて催促して、月曜に結果を教えて。",
+            "tools": {
+                "creating": "コワーカーを作成中",
+                "create": "コワーカー作成 · {name}",
+                "addApp": "アプリ追加 · {app}",
+                "schedule": "タスク予約 · {when}"
+            },
+            "coworker": {
+                "name": "経理担当",
+                "job": "未払い請求書を催促",
+                "when": "毎週月曜"
+            },
+            "signIn": "ログイン",
+            "reply": "経理担当の準備ができました。StripeとGmailにログインすると、毎週月曜に報告します。"
         },
         "board": {
             "box": "オペレーション",

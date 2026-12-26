@@ -13,32 +13,6 @@
         "socialManager": "Social media manager",
         "newsletterWriter": "Redactor de newsletter"
     },
-    "heroSuggestions": {
-        "leads": {
-            "title": "Búsqueda de leads",
-            "description": "Leads nuevos cada mañana.",
-            "name": "Buscador de leads",
-            "kickoff": "Encuentra leads nuevos cada mañana y añádelos a mi lista"
-        },
-        "ads": {
-            "title": "Anuncios y ventas",
-            "description": "Qué recortar y qué escalar, con tus números.",
-            "name": "Vigía de anuncios",
-            "kickoff": "Vigila mi gasto en anuncios y mis ventas, y avisa de qué recortar"
-        },
-        "inbound": {
-            "title": "Respuestas entrantes",
-            "description": "Leads nuevos atendidos mientras siguen calientes.",
-            "name": "Respondedor de leads",
-            "kickoff": "Responde a los leads nuevos en minutos, no en horas"
-        },
-        "seo": {
-            "title": "Redactor SEO",
-            "description": "Un artículo investigado, escrito y publicado por semana.",
-            "name": "Redactor SEO",
-            "kickoff": "Escribe y publica un artículo cada lunes"
-        }
-    },
     "boards": {
         "crew": {
             "label": "Workspaces",
@@ -151,19 +125,20 @@
     },
     "steps": {
         "label": "Cómo empezar",
-        "title": "Tres pasos sencillos <br></br>para empezar gratis.",
+        "title": "<keep>Tu primer <chip>Coworker</chip></keep> en minutos.",
+        "line": "Sin código ni flujos que dibujar. Describe el trabajo y tu Coworker empieza el mismo día.",
         "items": {
             "connect": {
-                "title": "Conecta lo que ya pagas",
-                "body": "Tu cuenta de Claude o ChatGPT, con un solo inicio de sesión. O una clave, o el crédito de tu plan."
+                "title": "Conecta la IA que ya pagas",
+                "body": "Inicia sesión con Claude, ChatGPT o Grok. ¿Aún sin plan?\nLos {credits, number} créditos de la prueba te ponen en marcha."
             },
             "hire": {
-                "title": "Contrata un Coworker",
-                "body": "Elige uno ya hecho y responde a sus preguntas. O describe el trabajo en una frase."
+                "title": "Describe el trabajo en una frase",
+                "body": "El Chief of Staff crea el Coworker, conecta sus apps y decide cuándo se ejecuta."
             },
             "run": {
-                "title": "Los Coworkers hacen el trabajo",
-                "body": "Programado, con disparador o a demanda, en cada tarea que darías a un compañero."
+                "title": "Se pone a trabajar",
+                "body": "Con un horario, cuando una app lo llama o cuando tú se lo pides.\nVes cada paso que da."
             }
         },
         "rail": {
@@ -176,42 +151,35 @@
         "connect": {
             "label": "Proveedores de IA",
             "description": "Las suscripciones y claves de API de tus Coworkers.",
-            "subscriptions": "Tus suscripciones",
-            "keys": "Tus claves de API",
+            "plans": "Suscripciones",
+            "keys": "Claves API",
+            "included": "Incluido",
             "ready": "Listo",
-            "connect": "Conectar",
-            "connecting": "Conectando",
+            "connecting": "Conectando…",
             "sources": {
-                "chatgpt": {
-                    "name": "Plan de ChatGPT",
-                    "summary": "Codex, con tu suscripción."
-                },
-                "claude": {
-                    "name": "Plan de Claude",
-                    "summary": "Claude Code, con tu suscripción."
-                },
-                "google": {
-                    "name": "Clave de API de Google",
-                    "summary": "Modelos Gemini, por token."
-                },
-                "openrouter": {
-                    "name": "Clave de API de OpenRouter",
-                    "summary": "Todos los modelos, una clave."
-                },
-                "anthropic": {
-                    "name": "Clave de API de Anthropic",
-                    "summary": "Modelos Claude, por token."
-                }
+                "keys": "Anthropic, OpenAI, Google",
+                "openSource": "Modelos open source",
+                "openSourceShort": "Open source",
+                "credits": "Créditos de Rerun"
             }
         },
         "hire": {
-            "label": "Nuevo Coworker",
-            "description": "Describe el trabajo o parte de uno ya elegido.",
-            "job": "Reclama cada factura impagada y cuéntame cómo fue el lunes.",
-            "mark": "el lunes",
-            "schedule": "cada lunes",
-            "title": "¿Qué debe hacer tu nuevo Coworker?",
-            "titleNamed": "¿Qué debe hacer {name}?"
+            "label": "Chief of Staff",
+            "description": "Describe el trabajo. Él crea el Coworker.",
+            "ask": "Reclama cada factura impagada y cuéntame el lunes cómo fue.",
+            "tools": {
+                "creating": "Creando un Coworker",
+                "create": "Crear Coworker · {name}",
+                "addApp": "Añadir app · {app}",
+                "schedule": "Programar tarea · {when}"
+            },
+            "coworker": {
+                "name": "Contable",
+                "job": "Reclama facturas impagadas",
+                "when": "Cada lunes"
+            },
+            "signIn": "Iniciar sesión",
+            "reply": "Contable está listo. Inicia sesión en Stripe y Gmail, y te informa cada lunes."
         },
         "board": {
             "box": "Operaciones",

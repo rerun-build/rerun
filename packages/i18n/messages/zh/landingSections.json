@@ -13,32 +13,6 @@
         "socialManager": "社媒经理",
         "newsletterWriter": "简报写手"
     },
-    "heroSuggestions": {
-        "leads": {
-            "title": "线索抓取",
-            "description": "每天早上，一份新线索名单。",
-            "name": "线索搜寻",
-            "kickoff": "每天早上寻找新线索并加入我的名单"
-        },
-        "ads": {
-            "title": "广告与销售",
-            "description": "用您自己的数据，决定砍什么、加码什么。",
-            "name": "广告观察员",
-            "kickoff": "盯紧我的广告支出和销售额，标出该砍的"
-        },
-        "inbound": {
-            "title": "入站回复",
-            "description": "新线索趁热回复。",
-            "name": "线索回复员",
-            "kickoff": "在几分钟内而不是几小时内回复新线索"
-        },
-        "seo": {
-            "title": "SEO 写手",
-            "description": "每周一篇文章，调研、撰写、发布。",
-            "name": "SEO 写手",
-            "kickoff": "每周一撰写并发布一篇文章"
-        }
-    },
     "boards": {
         "crew": {
             "label": "工作区",
@@ -151,19 +125,20 @@
     },
     "steps": {
         "label": "如何开始",
-        "title": "三步，<br></br>免费上手。",
+        "title": "<keep>几分钟，拥有第一位<chip>同事</chip></keep>。",
+        "line": "无需代码，无需画流程。描述工作，您的同事当天就开工。",
         "items": {
             "connect": {
-                "title": "连接您已付费的服务",
-                "body": "您的 Claude 或 ChatGPT 账号，登录一次。或用密钥，或套餐附带的积分。"
+                "title": "接入您已付费的 AI",
+                "body": "用 Claude、ChatGPT 或 Grok 登录。还没订阅？\n试用的 {credits, number} 积分足够起步。"
             },
             "hire": {
-                "title": "雇用一位同事",
-                "body": "挑一位现成的并回答它的问题，或一句话描述工作。"
+                "title": "一句话描述工作",
+                "body": "Chief of Staff 创建同事、连接应用，并设定运行时间。"
             },
             "run": {
-                "title": "同事把活干完",
-                "body": "按计划、按触发器或按需运行，凡是您会交给同事的任务都行。"
+                "title": "开始干活",
+                "body": "按计划、应用触发或您一声令下。\n每一步都看得见。"
             }
         },
         "rail": {
@@ -176,42 +151,35 @@
         "connect": {
             "label": "AI 提供商",
             "description": "您的同事所使用的套餐和 API 密钥。",
-            "subscriptions": "您的订阅",
-            "keys": "您的 API 密钥",
+            "plans": "订阅",
+            "keys": "API 密钥",
+            "included": "已包含",
             "ready": "就绪",
-            "connect": "连接",
-            "connecting": "正在连接",
+            "connecting": "连接中…",
             "sources": {
-                "chatgpt": {
-                    "name": "ChatGPT 套餐",
-                    "summary": "Codex，使用您自己的订阅。"
-                },
-                "claude": {
-                    "name": "Claude 套餐",
-                    "summary": "Claude Code，使用您自己的订阅。"
-                },
-                "google": {
-                    "name": "Google API 密钥",
-                    "summary": "Gemini 模型，按 token 计费。"
-                },
-                "openrouter": {
-                    "name": "OpenRouter API 密钥",
-                    "summary": "一个密钥调用所有模型。"
-                },
-                "anthropic": {
-                    "name": "Anthropic API 密钥",
-                    "summary": "Claude 模型，按 token 计费。"
-                }
+                "keys": "Anthropic、OpenAI、Google",
+                "openSource": "开源模型",
+                "openSourceShort": "开源",
+                "credits": "Rerun 积分"
             }
         },
         "hire": {
-            "label": "新同事",
-            "description": "描述工作，或从为您挑好的开始。",
-            "job": "催收每张未付发票，周一告诉我进展。",
-            "mark": "周一",
-            "schedule": "每周一",
-            "title": "您的新同事应该做什么？",
-            "titleNamed": "{name} 应该做什么？"
+            "label": "Chief of Staff",
+            "description": "描述工作，它来创建同事。",
+            "ask": "催收每一张未付发票，周一告诉我进展。",
+            "tools": {
+                "creating": "正在创建同事",
+                "create": "创建同事 · {name}",
+                "addApp": "添加应用 · {app}",
+                "schedule": "安排任务 · {when}"
+            },
+            "coworker": {
+                "name": "记账员",
+                "job": "催收未付发票",
+                "when": "每周一"
+            },
+            "signIn": "登录",
+            "reply": "记账员已就绪。登录 Stripe 和 Gmail，它每周一向您汇报。"
         },
         "board": {
             "box": "运营",
