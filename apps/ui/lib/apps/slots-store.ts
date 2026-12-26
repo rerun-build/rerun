@@ -23,9 +23,9 @@ export async function activeStoreOptions(supabase: Client, workspaceId: number, 
 
 // A level of a slot group is that many accounts.
 export function storeSlotsOf(products: readonly StoreProduct[]): Record<StoreSlotKind, number> {
-    const slots: Record<StoreSlotKind, number> = { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0 }
+    const slots: Record<StoreSlotKind, number> = { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0 }
     for (const product of products) {
-        if (product.kind === 'linkedin_slot' || product.kind === 'whatsapp_slot' || product.kind === 'slack_slot') slots[product.kind] += product.level
+        if (product.kind === 'linkedin_slot' || product.kind === 'whatsapp_slot' || product.kind === 'slack_slot' || product.kind === 'telegram_slot') slots[product.kind] += product.level
     }
     return slots
 }

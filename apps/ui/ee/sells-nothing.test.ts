@@ -39,7 +39,7 @@ vi.mock('@/supabase/serviceRole')
 vi.mock('@/app/api/_auth/ownership', async importOriginal => ({ ...(await importOriginal<typeof import('@/app/api/_auth/ownership')>()), requireWorkspaceContext: async () => caller }))
 vi.mock('@/lib/workspace/features.server', () => ({ assertContextNeeds: async () => {} }))
 
-const SELECTION = { quantities: { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' } as const
+const SELECTION = { quantities: { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' } as const
 const REQUEST_ID = '00000000-0000-4000-8000-000000000001'
 
 function startForm(): FormData {

@@ -42,7 +42,7 @@ describe('readCheckoutOutcome', () => {
 
 describe('createPlanCheckoutSession', () => {
     const FRESH_WORKSPACE = { id: WORKSPACE_ID, name: 'Acme', trial_ends_at: null, subscription_status: null, stripe_customer_id: 'cus_1', stripe_subscription_id: null }
-    const BASE_SELECTION = { quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' } as const
+    const BASE_SELECTION = { quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' } as const
 
     beforeEach(() => {
         vi.mocked(stripe.subscriptions.list).mockResolvedValue({ data: [] } as never)
@@ -73,7 +73,7 @@ describe('createPlanCheckoutSession', () => {
 
     it('sells the selection in the app-rendered mode, billed today once the trial is spent', async () => {
         useDb({ row: { stripe_customer_id: 'cus_1', trial_ends_at: '2026-01-01', subscription_status: 'canceled' } })
-        const quantities = { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, storage_pack: 0 }
+        const quantities = { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }
         const created = await createPlanCheckoutSession({ quantities, interval: 'yearly' })
         expect(created).toMatchObject({ clientSecret: 'secret_1', sessionId: 'cs_1', trial: false })
         expect(created.adConversion).toMatchObject({ event: 'InitiateCheckout', eventId: 'chk_cs_1', value: planPriceCents(quantities, 'yearly') / 100, currency: 'USD' })
@@ -95,7 +95,7 @@ describe('createPlanCheckoutSession', () => {
 
     it('sells the base plan monthly on a card trial, whatever was asked', async () => {
         useDb({ row: { stripe_customer_id: 'cus_1', trial_ends_at: null, subscription_status: null } })
-        await expect(createPlanCheckoutSession({ quantities: { linkedin_slot: 0, whatsapp_slot: 2, slack_slot: 0, storage_pack: 0 }, interval: 'yearly' })).resolves.toMatchObject({ trial: true })
+        await expect(createPlanCheckoutSession({ quantities: { linkedin_slot: 0, whatsapp_slot: 2, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'yearly' })).resolves.toMatchObject({ trial: true })
 
         const params = vi.mocked(stripe.checkout.sessions.create).mock.calls[0][0]!
         expect(params.line_items).toEqual([{ price: 'price_base', quantity: 1 }])
@@ -152,30 +152,30 @@ describe('createPlanCheckoutSession', () => {
 
     it('refuses an unknown interval', async () => {
         useDb({ row: { stripe_customer_id: 'cus_1' } })
-        await expect(createPlanCheckoutSession({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'weekly' as never })).rejects.toThrow('Invalid billing interval.')
+        await expect(createPlanCheckoutSession({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'weekly' as never })).rejects.toThrow('Invalid billing interval.')
     })
 })
 
 describe('updatePlanCheckoutSession', () => {
     it('sends the whole list of line items again', async () => {
         vi.mocked(stripe.checkout.sessions.retrieve).mockResolvedValue({ status: 'open', mode: 'subscription', metadata: { workspace_id: '7' } } as never)
-        await updatePlanCheckoutSession('cs_1', { quantities: { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' })
+        await updatePlanCheckoutSession('cs_1', { quantities: { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' })
         expect(stripe.checkout.sessions.update).toHaveBeenCalledWith('cs_1', { line_items: [{ price: 'price_base', quantity: 1 }, { price: 'price_whatsapp_slot', quantity: 1 }] })
     })
 
     it('prices a switch of interval on the yearly prices', async () => {
         vi.mocked(stripe.checkout.sessions.retrieve).mockResolvedValue({ status: 'open', mode: 'subscription', metadata: { workspace_id: '7' } } as never)
-        await updatePlanCheckoutSession('cs_1', { quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'yearly' })
+        await updatePlanCheckoutSession('cs_1', { quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'yearly' })
         expect(stripe.checkout.sessions.update).toHaveBeenCalledWith('cs_1', { line_items: [{ price: 'price_base_yearly', quantity: 1 }] })
     })
 
     it('refuses the session of another workspace, a closed one and a card trial', async () => {
         vi.mocked(stripe.checkout.sessions.retrieve).mockResolvedValueOnce({ status: 'open', mode: 'subscription', metadata: { workspace_id: '8' } } as never)
-        await expect(updatePlanCheckoutSession('cs_1', { quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' })).rejects.toThrow(/another workspace/)
+        await expect(updatePlanCheckoutSession('cs_1', { quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' })).rejects.toThrow(/another workspace/)
         vi.mocked(stripe.checkout.sessions.retrieve).mockResolvedValueOnce({ status: 'complete', mode: 'subscription', metadata: { workspace_id: '7' } } as never)
-        await expect(updatePlanCheckoutSession('cs_1', { quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' })).rejects.toThrow(/closed/)
+        await expect(updatePlanCheckoutSession('cs_1', { quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' })).rejects.toThrow(/closed/)
         vi.mocked(stripe.checkout.sessions.retrieve).mockResolvedValueOnce({ status: 'open', mode: 'subscription', metadata: { workspace_id: '7', card_trial: '1' } } as never)
-        await expect(updatePlanCheckoutSession('cs_1', { quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' })).rejects.toThrow(/trial plan/)
+        await expect(updatePlanCheckoutSession('cs_1', { quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' })).rejects.toThrow(/trial plan/)
         expect(stripe.checkout.sessions.update).not.toHaveBeenCalled()
     })
 

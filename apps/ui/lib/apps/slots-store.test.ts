@@ -19,7 +19,7 @@ describe('the accounts bought in the store', () => {
             ],
         }))
         const products = await activeStoreOptions(db.client, 7, NOW)
-        expect(storeSlotsOf(products)).toEqual({ linkedin_slot: 3, whatsapp_slot: 0, slack_slot: 0 })
+        expect(storeSlotsOf(products)).toEqual({ linkedin_slot: 3, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0 })
         expect(storeSlotsOfAddon(products, 'linkedin_slot')).toBe(3)
         expect(storeSlotsOfAddon(products, 'storage_pack')).toBe(0)
     })

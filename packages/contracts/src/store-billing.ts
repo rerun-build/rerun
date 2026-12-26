@@ -28,11 +28,11 @@ export const STORE_TRIAL_DAYS = 3
 
 // What one product of the stores grants. Apple keeps one subscription per group, so a quantity is a
 // level of its group: two LinkedIn accounts is level 2, an upgrade Apple prorates.
-export const STORE_PRODUCT_KINDS = ['plan', 'linkedin_slot', 'whatsapp_slot', 'slack_slot', 'machine', 'storage', 'credit'] as const
+export const STORE_PRODUCT_KINDS = ['plan', 'linkedin_slot', 'whatsapp_slot', 'slack_slot', 'telegram_slot', 'machine', 'storage', 'credit'] as const
 export const storeProductKindSchema = z.enum(STORE_PRODUCT_KINDS)
 export type StoreProductKind = z.infer<typeof storeProductKindSchema>
 
-export const STORE_SLOT_KINDS = ['linkedin_slot', 'whatsapp_slot', 'slack_slot'] as const satisfies readonly StoreProductKind[]
+export const STORE_SLOT_KINDS = ['linkedin_slot', 'whatsapp_slot', 'slack_slot', 'telegram_slot'] as const satisfies readonly StoreProductKind[]
 export type StoreSlotKind = (typeof STORE_SLOT_KINDS)[number]
 
 export const MAX_STORE_SLOT_LEVEL = 3
@@ -120,6 +120,8 @@ export const storeBillingSchema = z.object({
         linkedinSlots: z.number(),
         whatsappSlots: z.number(),
         slackSlots: z.number(),
+        // Left out by the hubs before Telegram Pro.
+        telegramSlots: z.number().optional(),
         storeProducts: z.array(z.string()),
     }),
     // A plan or credit bought on the web is offered beside the store's: in the United States only.
@@ -138,7 +140,7 @@ export function notSoldStoreBilling(provider: StoreProvider): StoreBilling {
         plan: { offer: 'none', reason: 'not_sold', billedBy: null, status: null, interval: null, trialEndsAt: null, renewsAt: null, cancelAt: null },
         credits: 0,
         creditTotal: 0,
-        options: { machine: 'small', storagePacks: 0, linkedinSlots: 0, whatsappSlots: 0, slackSlots: 0, storeProducts: [] },
+        options: { machine: 'small', storagePacks: 0, linkedinSlots: 0, whatsappSlots: 0, slackSlots: 0, telegramSlots: 0, storeProducts: [] },
         webCheckout: false,
     }
 }

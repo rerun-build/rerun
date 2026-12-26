@@ -12,7 +12,7 @@ describe('previewSubscriptionUpdate', () => {
     it('quotes nothing for a decrease only', async () => {
         useDb({ row: editable })
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(sub({ items: [{ price: 'price_base', quantity: 1 }, { price: 'price_whatsapp_slot', quantity: 2 }] }) as never)
-        await expect(previewSubscriptionUpdate({ quantities: { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, storage_pack: 0 } })).resolves.toBeNull()
+        await expect(previewSubscriptionUpdate({ quantities: { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, telegram_slot: 0, storage_pack: 0 } })).resolves.toBeNull()
         expect(stripe.invoices.createPreview).not.toHaveBeenCalled()
     })
 
@@ -28,7 +28,7 @@ describe('previewSubscriptionUpdate', () => {
             },
         } as never)
 
-        await expect(previewSubscriptionUpdate({ quantities: { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, storage_pack: 0 } })).resolves.toEqual({ dueTodayCents: 600, taxCents: 100, taxIncluded: true, nextRenewalIso: iso(PERIOD_END) })
+        await expect(previewSubscriptionUpdate({ quantities: { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, telegram_slot: 0, storage_pack: 0 } })).resolves.toEqual({ dueTodayCents: 600, taxCents: 100, taxIncluded: true, nextRenewalIso: iso(PERIOD_END) })
         expect(vi.mocked(stripe.invoices.createPreview).mock.calls[0][0]).toMatchObject({ subscription_details: { proration_behavior: 'always_invoice' } })
     })
 
@@ -36,7 +36,7 @@ describe('previewSubscriptionUpdate', () => {
         useDb({ row: editable })
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(sub() as never)
         vi.mocked(stripe.invoices.createPreview).mockResolvedValue({ lines: { data: [{ amount: 5900, parent: null }] } } as never)
-        await expect(previewSubscriptionUpdate({ quantities: { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, storage_pack: 0 } })).resolves.toBeNull()
+        await expect(previewSubscriptionUpdate({ quantities: { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, telegram_slot: 0, storage_pack: 0 } })).resolves.toBeNull()
     })
 
     it('quotes the whole invoice when the increase ends a trial', async () => {
@@ -44,7 +44,7 @@ describe('previewSubscriptionUpdate', () => {
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(sub({ status: 'trialing', automatic_tax: { enabled: false } }) as never)
         vi.mocked(stripe.invoices.createPreview).mockResolvedValue({ amount_due: 5900, total_taxes: [] } as never)
 
-        await expect(previewSubscriptionUpdate({ quantities: { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, storage_pack: 0 } })).resolves.toEqual({ dueTodayCents: 5900, taxCents: 0, taxIncluded: false, nextRenewalIso: iso(PERIOD_END) })
+        await expect(previewSubscriptionUpdate({ quantities: { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, telegram_slot: 0, storage_pack: 0 } })).resolves.toEqual({ dueTodayCents: 5900, taxCents: 0, taxIncluded: false, nextRenewalIso: iso(PERIOD_END) })
         expect(vi.mocked(stripe.invoices.createPreview).mock.calls[0][0]).toMatchObject({ subscription_details: { proration_behavior: 'none', trial_end: 'now' } })
     })
 })
@@ -59,7 +59,7 @@ describe('previewPlanChange', () => {
             lines: { data: [{ amount: -7645, parent: { subscription_item_details: { proration: true } } }, { amount: 46800, parent: { subscription_item_details: { proration: false } } }] },
         } as never)
 
-        await expect(previewPlanChange({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'yearly' })).resolves.toEqual({
+        await expect(previewPlanChange({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'yearly' })).resolves.toEqual({
             kind: 'switch_now',
             dueTodayCents: 39155,
             taxCents: 0,
@@ -72,6 +72,6 @@ describe('previewPlanChange', () => {
     it('quotes nothing for a switch to monthly at unchanged agents', async () => {
         useDb({ row: { stripe_subscription_id: 'sub_1', subscription_status: 'active' } })
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(sub({ items: [{ price: 'price_base_yearly', quantity: 1 }] }) as never)
-        await expect(previewPlanChange({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' })).resolves.toBeNull()
+        await expect(previewPlanChange({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' })).resolves.toBeNull()
     })
 })

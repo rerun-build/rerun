@@ -8,6 +8,7 @@ export type StoreOptionTotals = {
     linkedinSlots: number
     whatsappSlots: number
     slackSlots: number
+    telegramSlots: number
     // The largest machine bought in a store, null for none.
     machine: MachineSize | null
     storagePacks: number
@@ -23,7 +24,7 @@ export async function storeOptionTotals(supabase: SupabaseClient<Database>, work
         if (product.kind === 'machine') machine = machine ? largerMachineSize(machine, product.size) : product.size
         if (product.kind === 'storage') storagePacks += product.level
     }
-    return { linkedinSlots: slots.linkedin_slot, whatsappSlots: slots.whatsapp_slot, slackSlots: slots.slack_slot, machine, storagePacks: Math.min(storagePacks, MAX_STORAGE_PACKS) }
+    return { linkedinSlots: slots.linkedin_slot, whatsappSlots: slots.whatsapp_slot, slackSlots: slots.slack_slot, telegramSlots: slots.telegram_slot, machine, storagePacks: Math.min(storagePacks, MAX_STORAGE_PACKS) }
 }
 
 // The machine columns once the store's options join Stripe's: the larger machine of the two, the

@@ -44,7 +44,7 @@ export type TrialType = 'card_required_5d' | 'no_card_5d' | 'no_card_3d' | 'card
 export type BillingProviderProp = 'stripe' | 'apple' | 'google'
 export type StoreProviderProp = 'apple' | 'google'
 // What a product of the stores grants, as the hub's catalogue names it.
-export type StoreProductKindProp = 'plan' | 'linkedin_slot' | 'whatsapp_slot' | 'slack_slot' | 'machine' | 'storage' | 'credit'
+export type StoreProductKindProp = 'plan' | 'linkedin_slot' | 'whatsapp_slot' | 'slack_slot' | 'telegram_slot' | 'machine' | 'storage' | 'credit'
 // `surface`: where the app offered it (a paywall, the plan-less Home, a sheet opened by a need, the
 // Subscription page); `trial`: the plan's free days were part of the offer.
 export type StorePurchaseProps = { provider: StoreProviderProp; product_id: string; kind: StoreProductKindProp; surface?: string; trial?: boolean }

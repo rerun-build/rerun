@@ -24,8 +24,8 @@ describe('changePlan on the same interval', () => {
 
     it('refuses a negative or fractional quantity before touching anything', async () => {
         useDb({ row: editable })
-        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: -1, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' })).rejects.toThrow('Invalid add-on quantity.')
-        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 1.5, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' })).rejects.toThrow('Invalid add-on quantity.')
+        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: -1, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' })).rejects.toThrow('Invalid add-on quantity.')
+        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 1.5, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' })).rejects.toThrow('Invalid add-on quantity.')
         expect(stripe.subscriptions.retrieve).not.toHaveBeenCalled()
     })
 
@@ -33,14 +33,14 @@ describe('changePlan on the same interval', () => {
     // period, which the migration script credits when it removes the item.
     it('bills an increase today and leaves a legacy agent pack for the migration to credit', async () => {
         useDb({ row: editable })
-        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 2, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' })).resolves.toEqual({ trialEnded: false, switchAt: null, paymentClientSecret: null })
+        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 2, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' })).resolves.toEqual({ trialEnded: false, switchAt: null, paymentClientSecret: null })
 
         expect(vi.mocked(stripe.subscriptions.update).mock.calls).toEqual([
             ['sub_1', { items: [{ id: 'si_whatsapp', quantity: 2 }], proration_behavior: 'always_invoice', payment_behavior: 'pending_if_incomplete', expand: ['latest_invoice.confirmation_secret'] }],
         ])
     })
 
-    const MIXED = { quantities: { linkedin_slot: 1, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' } as const
+    const MIXED = { quantities: { linkedin_slot: 1, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' } as const
     const HELD = { pending_update: { expires_at: 1 }, latest_invoice: { id: 'in_pending', confirmation_secret: { client_secret: 'pi_1_secret_2', type: 'payment_intent' } } }
 
     it('bills the increases before applying the decreases, which forget the selection they carried', async () => {
@@ -55,7 +55,7 @@ describe('changePlan on the same interval', () => {
 
     it('applies the decreases alone without writing any selection', async () => {
         useDb({ row: editable })
-        await changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' })
+        await changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' })
         expect(vi.mocked(stripe.subscriptions.update).mock.calls).toEqual([['sub_1', { items: [{ id: 'si_whatsapp', deleted: true }], proration_behavior: 'none' }]])
     })
 
@@ -90,7 +90,7 @@ describe('changePlan on the same interval', () => {
         const trial = sub({ status: 'trialing', default_payment_method: 'pm_1', items: [{ price: 'price_base', quantity: 1 }] })
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(trial as never)
 
-        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' })).resolves.toEqual({ trialEnded: true, switchAt: null, paymentClientSecret: null })
+        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' })).resolves.toEqual({ trialEnded: true, switchAt: null, paymentClientSecret: null })
         expect(stripe.subscriptions.update).toHaveBeenCalledWith('sub_1', {
             items: [{ id: 'si_price_base', price: 'price_base', quantity: 1 }],
             trial_end: 'now',
@@ -103,9 +103,9 @@ describe('changePlan on the same interval', () => {
     it('refuses to end a trial early without a card, or once it is set to cancel', async () => {
         useDb({ row: { ...editable, subscription_status: 'trialing' } })
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValueOnce(sub({ status: 'trialing', default_payment_method: null }) as never)
-        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' })).rejects.toThrow('Add a payment method first.')
+        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' })).rejects.toThrow('Add a payment method first.')
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValueOnce(sub({ status: 'trialing', default_payment_method: 'pm_1', cancel_at_period_end: true }) as never)
-        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' })).rejects.toThrow(/set to cancel/)
+        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' })).rejects.toThrow(/set to cancel/)
         expect(stripe.subscriptions.update).not.toHaveBeenCalled()
     })
 
@@ -113,7 +113,7 @@ describe('changePlan on the same interval', () => {
         useDb({ row: { ...editable, subscription_status: 'trialing' } })
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue({ ...current, status: 'trialing' } as never)
 
-        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' })).resolves.toEqual({ trialEnded: true, switchAt: null, paymentClientSecret: null })
+        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' })).resolves.toEqual({ trialEnded: true, switchAt: null, paymentClientSecret: null })
         expect(stripe.subscriptions.update).toHaveBeenCalledWith('sub_1', {
             items: [
                 { id: 'si_price_base', price: 'price_base', quantity: 1 },
@@ -131,7 +131,7 @@ describe('changePlan on the same interval', () => {
         const trial = sub({ status: 'trialing', default_payment_method: 'pm_1', items: [{ price: 'price_base', quantity: 1 }] })
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(trial as never)
 
-        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 1 }, interval: 'monthly', machineSize: 'medium' })).resolves.toEqual({ trialEnded: true, switchAt: null, paymentClientSecret: null })
+        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 1 }, interval: 'monthly', machineSize: 'medium' })).resolves.toEqual({ trialEnded: true, switchAt: null, paymentClientSecret: null })
         expect(stripe.subscriptions.update).toHaveBeenCalledWith('sub_1', {
             items: [
                 { id: 'si_price_base', price: 'price_base', quantity: 1 },
@@ -148,7 +148,7 @@ describe('changePlan on the same interval', () => {
     it('refuses a larger machine during a trial without a card', async () => {
         useDb({ row: { ...editable, subscription_status: 'trialing' } })
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(sub({ status: 'trialing', default_payment_method: null, items: [{ price: 'price_base', quantity: 1 }] }) as never)
-        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'monthly', machineSize: 'large' })).rejects.toThrow('Add a payment method first.')
+        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly', machineSize: 'large' })).rejects.toThrow('Add a payment method first.')
         expect(stripe.subscriptions.update).not.toHaveBeenCalled()
     })
 
@@ -160,7 +160,7 @@ describe('changePlan on the same interval', () => {
             latest_invoice: { id: 'in_pending', confirmation_secret: { client_secret: 'pi_1_secret_2', type: 'payment_intent' } },
         } as never)
 
-        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' })).resolves.toEqual({
+        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' })).resolves.toEqual({
             trialEnded: true,
             switchAt: null,
             paymentClientSecret: 'pi_1_secret_2',
@@ -170,7 +170,7 @@ describe('changePlan on the same interval', () => {
     it('refuses an increase without a payment method', async () => {
         useDb({ row: editable })
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue({ ...current, default_payment_method: null } as never)
-        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 2, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' })).rejects.toThrow('Add a payment method first.')
+        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 2, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' })).rejects.toThrow('Add a payment method first.')
         expect(stripe.subscriptions.update).not.toHaveBeenCalled()
     })
 
@@ -178,33 +178,33 @@ describe('changePlan on the same interval', () => {
         useDb({ row: editable })
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue({ ...current, default_payment_method: null } as never)
         vi.mocked(stripe.customers.retrieve).mockResolvedValue({ invoice_settings: { default_payment_method: 'pm_c' } } as never)
-        await changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 2, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' })
+        await changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 2, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' })
         expect(stripe.subscriptions.update).toHaveBeenCalledOnce()
     })
 
     it('lets a decrease through without a payment method', async () => {
         useDb({ row: editable })
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue({ ...current, default_payment_method: null } as never)
-        await changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' })
+        await changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' })
         expect(stripe.subscriptions.update).toHaveBeenCalledWith('sub_1', { items: [{ id: 'si_whatsapp', deleted: true }], proration_behavior: 'none' })
     })
 
     it('refuses a workspace without a plan subscription', async () => {
         useDb({ row: { stripe_subscription_id: null, subscription_status: null } })
-        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' })).rejects.toThrow(/Subscribe first/)
+        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' })).rejects.toThrow(/Subscribe first/)
     })
 
     it('refuses a subscription that is not active or trialing', async () => {
         useDb({ row: { ...editable, subscription_status: 'past_due' } })
-        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' })).rejects.toThrow('Your subscription is not active.')
+        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' })).rejects.toThrow('Your subscription is not active.')
     })
 
     it('refuses to edit a template subscription or one without the base plan', async () => {
         useDb({ row: editable })
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValueOnce(sub({ metadata: { kind: 'template_purchase' } }) as never)
-        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' })).rejects.toThrow('No plan subscription found.')
+        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' })).rejects.toThrow('No plan subscription found.')
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValueOnce(sub({ items: [{ price: 'price_agent_pack', quantity: 1 }] }) as never)
-        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' })).rejects.toThrow('No plan subscription found.')
+        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' })).rejects.toThrow('No plan subscription found.')
     })
 })
 
@@ -235,7 +235,7 @@ describe('changePlan', () => {
         useDb({ row: { stripe_subscription_id: 'sub_1', subscription_status: 'trialing' } })
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(sub({ status: 'trialing', default_payment_method: 'pm_1', items: [{ price: 'price_base_49', quantity: 1, id: 'si_base' }] }) as never)
 
-        await changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'yearly' })
+        await changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'yearly' })
 
         expect(vi.mocked(stripe.subscriptions.update).mock.calls[0][1]).toMatchObject({ items: [{ id: 'si_base', price: 'price_base_yearly', quantity: 1 }] })
     })
@@ -244,7 +244,7 @@ describe('changePlan', () => {
         useDb({ row: { stripe_subscription_id: 'sub_1', subscription_status: 'trialing' } })
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue({ ...monthly, status: 'trialing' } as never)
 
-        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'yearly' })).resolves.toEqual({ trialEnded: true, switchAt: null, paymentClientSecret: null })
+        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'yearly' })).resolves.toEqual({ trialEnded: true, switchAt: null, paymentClientSecret: null })
         expect(stripe.subscriptions.update).toHaveBeenCalledWith('sub_1', {
             items: [
                 { id: 'si_base', price: 'price_base_yearly', quantity: 1 },
@@ -263,7 +263,7 @@ describe('changePlan', () => {
             sub({ default_payment_method: 'pm_1', items: [{ price: 'price_base', quantity: 1, id: 'si_base' }, { price: 'price_credit_pack', quantity: 3, id: 'si_credit_pack' }] }) as never,
         )
 
-        await changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'yearly' })
+        await changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'yearly' })
         expect(stripe.subscriptions.update).toHaveBeenCalledWith('sub_1', {
             items: [
                 { id: 'si_base', price: 'price_base_yearly', quantity: 1 },
@@ -277,7 +277,7 @@ describe('changePlan', () => {
     it('refuses to end a trial without a card', async () => {
         useDb({ row: { stripe_subscription_id: 'sub_1', subscription_status: 'trialing' } })
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue({ ...monthly, status: 'trialing', default_payment_method: null } as never)
-        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' })).rejects.toThrow('Add a payment method first.')
+        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' })).rejects.toThrow('Add a payment method first.')
         expect(stripe.subscriptions.update).not.toHaveBeenCalled()
     })
 
@@ -285,7 +285,7 @@ describe('changePlan', () => {
         useDb({ row: { stripe_subscription_id: 'sub_1', subscription_status: 'active' } })
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(monthly as never)
 
-        await changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, storage_pack: 0 }, interval: 'yearly' })
+        await changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'yearly' })
         expect(stripe.subscriptions.update).toHaveBeenCalledWith('sub_1', {
             items: [
                 { id: 'si_base', price: 'price_base_yearly', quantity: 1 },
@@ -330,7 +330,7 @@ describe('changePlan', () => {
             ],
         } as never)
 
-        const toMonthly = { quantities: { linkedin_slot: 0, whatsapp_slot: 2, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' } as const
+        const toMonthly = { quantities: { linkedin_slot: 0, whatsapp_slot: 2, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly' } as const
         await expect(changePlan(toMonthly)).resolves.toEqual({ trialEnded: false, switchAt: iso(PERIOD_END), paymentClientSecret: null })
 
         expect(vi.mocked(stripe.subscriptions.update).mock.calls).toEqual([
@@ -362,7 +362,7 @@ describe('changePlan', () => {
         const released = { ...scheduled, schedule: null }
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValueOnce(scheduled as never).mockResolvedValue(released as never)
 
-        await changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, storage_pack: 0 }, interval: 'yearly' })
+        await changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'yearly' })
         expect(stripe.subscriptionSchedules.release).toHaveBeenCalledWith('sub_sched_1')
         expect(stripe.subscriptions.update).toHaveBeenCalledWith('sub_1', { items: [{ price: 'price_whatsapp_slot_yearly', quantity: 1 }], proration_behavior: 'always_invoice', payment_behavior: 'pending_if_incomplete', expand: ['latest_invoice.confirmation_secret'] })
     })

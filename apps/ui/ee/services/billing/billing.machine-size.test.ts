@@ -11,7 +11,7 @@ describe('the machine size and the storage packs', () => {
     const editable = { stripe_subscription_id: 'sub_1', subscription_status: 'active' }
     const UPDATE_WITH_PAYMENT = { payment_behavior: 'pending_if_incomplete', expand: ['latest_invoice.confirmation_secret'] }
     const on = (...items: ItemSpec[]) => sub({ default_payment_method: 'pm_1', items: [{ price: 'price_base', quantity: 1, id: 'si_base' }, ...items] })
-    const select = (machineSize: 'small' | 'medium' | 'large', storage_pack = 0, interval: 'monthly' | 'yearly' = 'monthly') => ({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack }, interval, machineSize })
+    const select = (machineSize: 'small' | 'medium' | 'large', storage_pack = 0, interval: 'monthly' | 'yearly' = 'monthly') => ({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack }, interval, machineSize })
 
     beforeEach(() => {
         vi.mocked(stripe.customers.retrieve).mockResolvedValue({ invoice_settings: { default_payment_method: null } } as never)
@@ -81,7 +81,7 @@ describe('the machine size and the storage packs', () => {
             useDb({ row: editable })
             vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(on({ price: 'price_machine_large', quantity: 1, id: 'si_machine' }, { price: 'price_storage_pack', quantity: 2, id: 'si_storage' }) as never)
 
-            await changePlan({ quantities: { linkedin_slot: 1, whatsapp_slot: 0, slack_slot: 0 }, interval: 'monthly' })
+            await changePlan({ quantities: { linkedin_slot: 1, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0 }, interval: 'monthly' })
 
             expect(vi.mocked(stripe.subscriptions.update).mock.calls).toEqual([['sub_1', { items: [{ price: 'price_linkedin_slot', quantity: 1 }], proration_behavior: 'always_invoice', ...UPDATE_WITH_PAYMENT }]])
         })
@@ -214,7 +214,7 @@ describe('the machine size and the storage packs', () => {
 
 describe('taking back a size this period already paid for', () => {
     const subscription = sub({ default_payment_method: 'pm_1', items: [{ price: 'price_base', quantity: 1, id: 'si_base' }, { price: 'price_machine_medium', quantity: 1, id: 'si_machine' }] })
-    const LARGE = { quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'monthly', machineSize: 'large' } as const
+    const LARGE = { quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 }, interval: 'monthly', machineSize: 'large' } as const
 
     beforeEach(() => {
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(subscription as never)
