@@ -4,6 +4,7 @@ import { extname, resolve } from 'node:path'
 import { isRecord, type FileCard } from '@rerun/contracts'
 import { workspaceDir } from '../config/paths.js'
 import { parseJsonOr } from '../lib/json.js'
+import { partRewriteMiddleware } from './part-rewrite-middleware.js'
 
 // Codex's own image tool, named by the provider patch. Codex writes the picture under the
 // connection's CODEX_HOME, a folder the chat cannot reach, and tells the model it is "already
@@ -114,29 +115,8 @@ export async function rewriteImageGenerationPart<Part extends { type: string }>(
 }
 
 export function createCodexImageMiddleware(agentId: string): LanguageModelMiddleware {
-    return {
-        specificationVersion: 'v3',
-        async wrapStream({ doStream }) {
-            const result = await doStream()
-            type Part = typeof result.stream extends ReadableStream<infer P> ? P : never
-            const imageCalls = new Set<string>()
-            return {
-                ...result,
-                stream: result.stream.pipeThrough(
-                    new TransformStream<Part, Part>({
-                        async transform(part, controller) {
-                            controller.enqueue(await rewriteImageGenerationPart(agentId, part, imageCalls))
-                        },
-                    })
-                ),
-            }
-        },
-        async wrapGenerate({ doGenerate }) {
-            const result = await doGenerate()
-            const imageCalls = new Set<string>()
-            const content = []
-            for (const part of result.content) content.push(await rewriteImageGenerationPart(agentId, part, imageCalls))
-            return { ...result, content }
-        },
-    }
+    return partRewriteMiddleware(() => {
+        const imageCalls = new Set<string>()
+        return part => rewriteImageGenerationPart(agentId, part, imageCalls)
+    })
 }

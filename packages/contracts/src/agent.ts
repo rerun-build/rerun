@@ -70,6 +70,8 @@ export const toolsSchema = z.object({
     paidData: z.boolean().default(true),
     // Video calls it joins as a participant: Google Meet, later Teams.
     meetings: z.boolean().default(true),
+    // OpenAI's Sound app (sound effects, ambiences, instrumental music, voices), only reached through a ChatGPT subscription.
+    sound: z.boolean().default(true),
 })
 export type Tools = z.infer<typeof toolsSchema>
 
@@ -92,7 +94,7 @@ export const SELF_IMPROVEMENT_KEYS = Object.keys(selfImprovementSchema.shape) as
 
 // The capabilities an agent in `readOnly` never has, whatever its switches say: what runs commands,
 // acts outside or writes beyond its own notes. `self` is `selfImprovement.enabled`.
-export const READ_ONLY_OFF_TOOLS: readonly (ToolKey | 'self')[] = ['shell', 'computer', 'remoteComputers', 'sharedDb', 'schedule', 'trigger', 'callAgent', 'createAgent', 'delegate', 'paidData', 'hub', 'meetings', 'self']
+export const READ_ONLY_OFF_TOOLS: readonly (ToolKey | 'self')[] = ['shell', 'computer', 'remoteComputers', 'sharedDb', 'schedule', 'trigger', 'callAgent', 'createAgent', 'delegate', 'paidData', 'hub', 'meetings', 'sound', 'self']
 
 export const providerSchema = z.enum(['rerun', 'anthropic', 'claude', 'codex', 'openai', 'google', 'openrouter', 'opencode', 'custom', 'grok', 'antigravity', 'kimi', 'azure', 'microsoft'])
 export type Provider = z.infer<typeof providerSchema>

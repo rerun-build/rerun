@@ -17,8 +17,11 @@ function heldNote({ selfImprovement, tools }: AgentConfig): string {
 // Without it, a coworker that misses a tool takes the switch a person turned off for an outage, and
 // reports a bug instead of saying where to turn it back on. The families only: their tools would cost
 // every run, and tool_call names the family of the one it is asked for.
-function capabilitiesOffNote(config: AgentConfig, heldSelfImprovement: boolean): string {
-    const off = switchedOffFamilies(config, { heldSelfImprovement }).map(({ name }) => name)
+function capabilitiesOffNote(config: AgentConfig, heldSelfImprovement: boolean, provider: PromptContext['provider']): string {
+    // Sound is a ChatGPT app: off the plan its switch is greyed out, nobody can turn it back on.
+    const off = switchedOffFamilies(config, { heldSelfImprovement })
+        .filter(({ family }) => family !== 'sound' || provider === 'codex')
+        .map(({ name }) => name)
     const switched =
         off.length === 0
             ? ''
@@ -26,5 +29,5 @@ function capabilitiesOffNote(config: AgentConfig, heldSelfImprovement: boolean):
     return [switched, heldSelfImprovement ? heldNote(config) : ''].filter(Boolean).join('\n\n')
 }
 
-export const capabilitiesOffSection: PromptSection = ({ agent, trigger }) =>
-    section('capabilities_off', capabilitiesOffNote(agent.config, trigger.source === 'chat' && trigger.calledBy?.heldSelfImprovement === true))
+export const capabilitiesOffSection: PromptSection = ({ agent, trigger, provider }) =>
+    section('capabilities_off', capabilitiesOffNote(agent.config, trigger.source === 'chat' && trigger.calledBy?.heldSelfImprovement === true, provider))

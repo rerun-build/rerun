@@ -49,7 +49,7 @@ vi.mock('node:module', async importOriginal => {
     return { ...mocked, default: mocked }
 })
 
-const { CODEX_VERSION, codexCommand, codexHasAgentsSwitch, codexOffPin, codexPath, parseCodexVersion } = await import('./codex-cli.js')
+const { CODEX_VERSION, codexCommand, codexHasAgentsSwitch, codexHasAppDefaults, codexOffPin, codexPath, parseCodexVersion } = await import('./codex-cli.js')
 
 const ENGINE_DIR = resolve(import.meta.dirname, '../..')
 const REPO_DIR = resolve(ENGINE_DIR, '../..')
@@ -115,6 +115,19 @@ describe('codexHasAgentsSwitch', () => {
     it('is false for an older Codex, which refuses to start on that key, and for one it could not read', () => {
         expect(codexHasAgentsSwitch('0.144.6')).toBe(false)
         expect(codexHasAgentsSwitch(null)).toBe(false)
+    })
+})
+
+describe('codexHasAppDefaults', () => {
+    it('is true from the Codex the app settings were read back against, the pinned one included', () => {
+        expect(codexHasAppDefaults('0.171.0')).toBe(true)
+        expect(codexHasAppDefaults(CODEX_VERSION)).toBe(true)
+    })
+
+    it('is false for an older Codex, the one the provider carries included, and for one it could not read', () => {
+        expect(codexHasAppDefaults('0.170.2')).toBe(false)
+        expect(codexHasAppDefaults('0.144.6')).toBe(false)
+        expect(codexHasAppDefaults(null)).toBe(false)
     })
 })
 

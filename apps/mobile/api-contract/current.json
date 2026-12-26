@@ -2872,6 +2872,10 @@
                                                                     "default": true,
                                                                     "type": "boolean"
                                                                 },
+                                                                "sound": {
+                                                                    "default": true,
+                                                                    "type": "boolean"
+                                                                },
                                                                 "suggestService": {
                                                                     "default": true,
                                                                     "type": "boolean"

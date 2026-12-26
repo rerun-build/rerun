@@ -147,14 +147,14 @@ const codexNamespaceOf = (serverName: string): string => `mcp__${serverName.repl
 // many tools it has: gpt-6-luna took 305 direct MCP tools and called the last one directly (0.177).
 // Two servers whose names clean to the same namespace are filed by Codex under hashed ones instead,
 // which no name here would reach: they stay deferred.
-export function codexDirectNamespaces(mcpServers: RunMcpServer[]): CodexConfigOverrides {
+export function codexDirectNamespaces(mcpServers: RunMcpServer[], extra: readonly string[] = []): CodexConfigOverrides {
     const byNamespace = new Map<string, string[]>()
     for (const server of mcpServers) {
         if (server.name === BRIDGE_SERVER_NAME || !codexMcpEntry(server)) continue
         const namespace = codexNamespaceOf(server.name)
         byNamespace.set(namespace, [...(byNamespace.get(namespace) ?? []), server.name])
     }
-    const namespaces = [codexNamespaceOf(BRIDGE_SERVER_NAME)]
+    const namespaces = [codexNamespaceOf(BRIDGE_SERVER_NAME), ...extra]
     for (const [namespace, servers] of byNamespace) {
         if (servers.length === 1) namespaces.push(namespace)
         else logger.warn({ servers, namespace }, 'codex: MCP servers whose names clean to one namespace stay deferred')

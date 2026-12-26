@@ -89,3 +89,11 @@ function runningCodexVersion(): string | null {
 export function codexHasAgentsSwitch(version: string | null = runningCodexVersion()): boolean {
     return version !== null && compareShellVersions(version, CODEX_AGENTS_SWITCH_SINCE) >= 0
 }
+
+// `apps._default`, which keeps closed every ChatGPT app not named, was read back from this version on.
+// An older Codex swallows the key, and opening one app there would open them all.
+const CODEX_APP_DEFAULTS_SINCE = '0.171.0'
+
+export function codexHasAppDefaults(version: string | null = runningCodexVersion()): boolean {
+    return version !== null && compareShellVersions(version, CODEX_APP_DEFAULTS_SINCE) >= 0
+}

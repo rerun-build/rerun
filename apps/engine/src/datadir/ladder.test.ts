@@ -592,6 +592,10 @@ describe('data-dir ladder', () => {
               17,
               "gemini-helium-api",
             ],
+            [
+              18,
+              "sound-chat-only",
+            ],
           ]
         `)
     })

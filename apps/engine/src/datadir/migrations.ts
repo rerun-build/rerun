@@ -17,6 +17,7 @@ import { gemini4Models } from './steps/14-gemini-4-models.js'
 import { geminiHeliumModel } from './steps/15-gemini-helium.js'
 import { claude56Models } from './steps/16-claude-5-6-models.js'
 import { geminiHeliumApiModel } from './steps/17-gemini-helium-api.js'
+import { soundChatOnly } from './steps/18-sound-chat-only.js'
 
 // One change to the layout of the data-dir: a file or folder moved, renamed, rewritten, or a schema
 // change of `rerun.db`. A shipped step is never edited nor removed, because an archived data-dir may
@@ -178,6 +179,17 @@ export const DATA_DIR_MIGRATIONS: DataDirMigration[] = [
         id: 'gemini-helium-api',
         up: async () => {
             await geminiHeliumApiModel(stepIo())
+            forgetStoreCaches()
+        },
+    },
+    {
+        // Sound (26/12/2026), on by default, written off for the coworkers already on the Chat only
+        // preset, as the preset writes it now. An engine from before this step reads the key as unknown
+        // and leaves it be.
+        version: 18,
+        id: 'sound-chat-only',
+        up: async () => {
+            await soundChatOnly(stepIo())
             forgetStoreCaches()
         },
     },

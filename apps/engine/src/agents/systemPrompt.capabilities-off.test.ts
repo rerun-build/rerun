@@ -101,6 +101,14 @@ describe('buildSystemPrompt capabilities a person switched off', () => {
         expect(off).not.toContain('soul')
     })
 
+    // Sound is a ChatGPT app: off the plan its switch is greyed out, there is nothing to switch back on.
+    it('names Sound only to a coworker on a ChatGPT subscription', async () => {
+        const soundOff = agentWith({ tools: { sound: false } })
+
+        expect(await buildSystemPrompt(soundOff)).not.toContain('<capabilities_off>')
+        expect(offSection(await buildSystemPrompt({ ...soundOff, resolved: { connection: null, provider: 'codex', model: 'gpt-5.5' } }))).toContain('so their tools are not in this run: sound.')
+    })
+
     it('names self-improvement a person switched off in a conversation of its own', async () => {
         const off = offSection(await buildSystemPrompt(agentWith({ selfImprovement: { enabled: false } })))
 
