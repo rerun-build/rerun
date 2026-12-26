@@ -17,7 +17,13 @@
         "offer.then": "Small line under the button: what the plan costs once the offer months are over.",
         "offer.pair": "Screen-reader label of the two logos joined by a dotted line at the top of the page: the partner's ({partner}, e.g. JoinSecret) and Rerun's.",
         "offer.headline.lead": "First line of the title of a page selling the first months of Rerun at a discount to a partner's members. <chip> wraps the word drawn as a coloured chip, <keep> keeps its words on one line, as on the home page.",
-        "offer.headline.tail": "Second line of the title: {months} is how many months, {price} the whole amount paid once, e.g. \"3 months for $9.\""
+        "offer.headline.tail": "Second line of the title: {months} is how many months, {price} the whole amount paid once, e.g. \"3 months for $9.\"",
+        "credits.items.media.album": "Made-up title of an album cover drawn on the Media tile, as a Coworker could make one.",
+        "credits.items.media.length": "Length shown on a made-up video clip drawn on the Media tile.",
+        "credits.instead": "Small label above the tools a kind of data replaces, e.g. \"Instead of Clay, Apollo\".",
+        "credits.packs.left": "After the number of credits on the meter, e.g. \"5,000 left\".",
+        "credits.packs.result": "After the credits a pack adds, e.g. \"+5,000 credits for $50, paid once\".",
+        "credits.packs.foot": "Under the packs: the rate of a credit, then what the trial comes with."
     },
     "seo": {
         "title": "Pricing",
@@ -372,6 +378,44 @@
                 "question": "I already pay for Rerun. Can I use the offer?",
                 "answer": "The offer starts a new subscription. Write to help@rerun.build and we sort it out."
             }
+        }
+    },
+    "credits": {
+        "title": "What Rerun credits buy.",
+        "line": "Data and media you'd usually buy another tool for, paid per use, no extra subscription.",
+        "items": {
+            "leads": {
+                "title": "Leads",
+                "body": "Prospects with work emails, phone numbers and company data."
+            },
+            "seo": {
+                "title": "SEO",
+                "body": "Search volumes, keyword ideas, backlinks, Google results, local businesses."
+            },
+            "social": {
+                "title": "Social",
+                "body": "Public profiles and posts on LinkedIn, TikTok, Instagram, X, YouTube, Facebook, Reddit."
+            },
+            "media": {
+                "title": "Media",
+                "body": "Video shots, video with sound, music and images, billed only once made.",
+                "note": "No extra account needed",
+                "album": "Night Drive",
+                "length": "0:08"
+            }
+        },
+        "instead": "Instead of",
+        "packs": {
+            "monthlyKicker": "Every month on Pro",
+            "meter": "Rerun credits",
+            "left": "left",
+            "monthly": "{credits} a month, reset monthly",
+            "fromPacks": "From packs, never expire",
+            "packKicker": "Need more? Add a pack",
+            "pick": "Pack amount",
+            "result": "credits for {price}, paid once",
+            "foot": "{credits} credits = {price} · Your trial comes with {trialCredits} credits, kept when Pro starts.",
+            "docs": "How credits work"
         }
     }
 }
