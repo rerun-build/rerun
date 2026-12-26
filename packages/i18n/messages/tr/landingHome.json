@@ -631,18 +631,6 @@
                 }
             }
         },
-        "together": {
-            "desks": {
-                "scout": "Lead Bulucu",
-                "quill": "Metin yazarı",
-                "ledger": "CRM yöneticisi"
-            },
-            "says": {
-                "scout": "50 yeni lead, hepsi senin.",
-                "quill": "50 e-posta taslağı hazır. Sıra sende.",
-                "ledger": "Tamam. 50'si de HubSpot'ta."
-            }
-        },
         "apps": {
             "caption": "{count, number}+ uygulama ve her MCP sunucusu",
             "beyond": "+{count, number}"

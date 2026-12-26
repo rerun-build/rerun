@@ -631,18 +631,6 @@
                 }
             }
         },
-        "together": {
-            "desks": {
-                "scout": "باحث عن العملاء",
-                "quill": "كاتب إعلانات",
-                "ledger": "مدير CRM"
-            },
-            "says": {
-                "scout": "50 عميلًا محتملًا جديدًا لك.",
-                "quill": "كُتبت 50 رسالة. دورك الآن.",
-                "ledger": "تم. الـ 50 كلهم في HubSpot."
-            }
-        },
         "apps": {
             "caption": "أكثر من {count, number} تطبيق، وأي خادم MCP",
             "beyond": "+{count, number}"

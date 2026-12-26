@@ -31,13 +31,6 @@
         "items.computer-use.steps.2.ui.3": "The app's own UI label: the main button, shown in the strip under the step. Use the label the translated app shows.",
         "items.computer-use.steps.3.ui.1": "The app's own UI label: the main button, shown in the strip under the step. Use the label the translated app shows.",
         "items.computer-use.steps.3.ui.2": "The app's own UI label: a button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.coworkers-work-together.plate.job": "Job of that example Coworker, under its name on the plate.",
-        "items.coworkers-work-together.plate.name": "Name of the example Coworker on the name plate of the demo.",
-        "items.coworkers-work-together.steps.1.ui.1": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.coworkers-work-together.steps.1.ui.2": "The app's own UI label: the main button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.coworkers-work-together.steps.2.ui.2": "The app's own UI label: a @handle or #computer name typed in the chat (keep the @ or #, the handle may stay as is), shown in the strip under the step. Use the label the translated app shows.",
-        "items.coworkers-work-together.steps.3.ui.1": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.coworkers-work-together.steps.3.ui.2": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
         "items.coworkers.scenes.files.sent.head": "The first lines of a CSV file shown in a file thumbnail: keep the commas and the line breaks.",
         "items.coworkers.scenes.hero.2": "@copywriter is the handle of a demo Coworker: keep it as it is.",
         "items.coworkers.scenes.hero.4": "@executive_assistant is the handle of a demo Coworker: keep it as it is.",
@@ -446,86 +439,6 @@
                 }
             },
             "docsLabel": "Read the Chief of Staff docs"
-        },
-        "coworkers-work-together": {
-            "crumb": "Working together",
-            "title": "Your Coworkers hand work to each other.",
-            "lede": "One finds the leads, the next writes to them, a third files them in your CRM. They call each other by handle and work from the same tables, files and Brain.",
-            "metaTitle": "AI Coworkers That Hand Work to Each Other",
-            "metaDescription": "Rerun Coworkers call each other by @handle, pass on what they found and share one database, one folder and one Brain. You read the chain in one place.",
-            "caption": "Three Coworkers passing the same job down the line, on one board.",
-            "plate": {
-                "name": "Lead Scout",
-                "job": "Finds leads for the Sales Rep"
-            },
-            "steps": {
-                "1": {
-                    "title": "Give each one its part",
-                    "body": "Hire a Coworker per step, or install a team template. Each soul says what it owns and who it hands work to.",
-                    "ui": {
-                        "1": "Templates",
-                        "2": "Use for free"
-                    }
-                },
-                "2": {
-                    "title": "They call each other",
-                    "body": "A Coworker messages the next one by its @handle with what it found. The one it calls is told who is calling.",
-                    "ui": {
-                        "2": "@sales_rep"
-                    }
-                },
-                "3": {
-                    "title": "Read the chain",
-                    "body": "Each handoff opens a conversation on the Coworker it reaches, listed under All, with what was asked and what came back.",
-                    "ui": {
-                        "1": "Conversations",
-                        "2": "All"
-                    }
-                }
-            },
-            "abilitiesTitle": "One team, one set of tables.",
-            "abilities": {
-                "handles": {
-                    "title": "Calls by @handle",
-                    "line": "Type @ to mention a Coworker. Rename one and every @handle in the others’ souls, skills and routines follows."
-                },
-                "shared-db": {
-                    "title": "One shared database",
-                    "line": "Every Coworker of the workspace reads and writes the same tables and folder, whichever Box it sits in."
-                },
-                "brain": {
-                    "title": "One Brain",
-                    "line": "They read the same pages about your company, so nothing has to be explained twice."
-                },
-                "team": {
-                    "title": "They see each other",
-                    "line": "A Coworker can read the others’ status, routines and recent runs, without changing any of them."
-                }
-            },
-            "templatesTitle": "Teams where several Coworkers share the job.",
-            "faq": {
-                "1": {
-                    "question": "How does one Coworker hand work to another?",
-                    "answer": "It messages the other by its @handle, the way you would, and passes on what it found. The other works in a conversation of its own and answers back. A Coworker woken by the end of a job picks up from there."
-                },
-                "2": {
-                    "question": "Do I have to wire the chain myself?",
-                    "answer": "No. Write in each soul what it owns and who comes next, or ask the Chief of Staff to set the team up. It knows who handles what and briefs the right one."
-                },
-                "3": {
-                    "question": "Where do they keep what they share?",
-                    "answer": "In the shared database and the shared folder, both under Brain, common to every Coworker of the workspace. Each one also keeps a database and a folder of its own, to keep its work apart from the others'."
-                },
-                "4": {
-                    "question": "Can one Coworker split a big task?",
-                    "answer": "Yes. With Delegate on, it hands self-contained subtasks to throwaway sub-coworkers that work in its own folder, on its own files, and it gathers what they bring back."
-                },
-                "5": {
-                    "question": "Is this a multi-agent workflow builder?",
-                    "answer": "It solves the same problem without a canvas. There are no nodes to maintain: you hire Coworkers for jobs, and the work moves between them the way it moves in a team."
-                }
-            },
-            "docsLabel": "Read how Coworkers share data"
         },
         "second-brain": {
             "crumb": "Second brain",

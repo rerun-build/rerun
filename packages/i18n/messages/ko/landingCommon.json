@@ -179,10 +179,6 @@
                 "label": "Chief of Staff",
                 "description": "필요한 걸 말하면 알맞은 동료에게 전달해요."
             },
-            "coworkers-work-together": {
-                "label": "동료끼리 협업",
-                "description": "한 동료가 리드를 찾고, 다음 동료가 연락해요."
-            },
             "second-brain": {
                 "label": "세컨드 브레인",
                 "description": "내 상품, 시장, 말투를 한곳에."

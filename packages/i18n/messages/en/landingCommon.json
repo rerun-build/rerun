@@ -179,10 +179,6 @@
                 "label": "Chief of Staff",
                 "description": "Say what you need, it briefs the right Coworker."
             },
-            "coworkers-work-together": {
-                "label": "Coworkers work together",
-                "description": "One finds the leads, the next writes to them."
-            },
             "second-brain": {
                 "label": "Second brain",
                 "description": "Your offer, your market and your tone, in one place."

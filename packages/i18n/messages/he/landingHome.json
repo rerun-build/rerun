@@ -631,18 +631,6 @@
                 }
             }
         },
-        "together": {
-            "desks": {
-                "scout": "מאתר לידים",
-                "quill": "קופירייטר",
-                "ledger": "מנהל CRM"
-            },
-            "says": {
-                "scout": "50 לידים חדשים, כולם שלך.",
-                "quill": "50 מיילים נוסחו. עכשיו תורך.",
-                "ledger": "בוצע. כל ה-50 ב-HubSpot."
-            }
-        },
         "apps": {
             "caption": "יותר מ-{count, number} אפליקציות, וכל שרת MCP",
             "beyond": "+{count, number}"

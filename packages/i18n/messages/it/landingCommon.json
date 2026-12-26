@@ -179,10 +179,6 @@
                 "label": "Chief of Staff",
                 "description": "Di' cosa ti serve, lui istruisce il coworker giusto."
             },
-            "coworkers-work-together": {
-                "label": "I coworker collaborano",
-                "description": "Uno trova i lead, l'altro gli scrive."
-            },
             "second-brain": {
                 "label": "Secondo cervello",
                 "description": "La tua offerta, il tuo mercato e il tuo tono, in un posto solo."

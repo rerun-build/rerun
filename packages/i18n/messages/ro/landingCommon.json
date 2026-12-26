@@ -179,10 +179,6 @@
                 "label": "Chief of Staff",
                 "description": "Spuneți ce vă trebuie, el dă sarcina coworkerului potrivit."
             },
-            "coworkers-work-together": {
-                "label": "Coworkerii colaborează",
-                "description": "Unul găsește lead-urile, următorul le scrie."
-            },
             "second-brain": {
                 "label": "Al doilea creier",
                 "description": "Oferta, piața și tonul dumneavoastră, într-un singur loc."

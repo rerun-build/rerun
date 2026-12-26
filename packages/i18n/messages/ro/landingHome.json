@@ -631,18 +631,6 @@
                 }
             }
         },
-        "together": {
-            "desks": {
-                "scout": "Căutător de lead-uri",
-                "quill": "Copywriter",
-                "ledger": "Manager CRM"
-            },
-            "says": {
-                "scout": "50 de lead-uri noi, gata de preluat.",
-                "quill": "50 de e-mailuri redactate. Predau mai departe.",
-                "ledger": "Gata. Toate 50 sunt în HubSpot."
-            }
-        },
         "apps": {
             "caption": "Peste {count, number} de aplicații și orice server MCP",
             "beyond": "+{count, number}"

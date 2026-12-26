@@ -631,18 +631,6 @@
                 }
             }
         },
-        "together": {
-            "desks": {
-                "scout": "Пошук лідів",
-                "quill": "Копірайтер",
-                "ledger": "CRM-менеджер"
-            },
-            "says": {
-                "scout": "50 нових лідів, усі ваші.",
-                "quill": "50 листів у чернетках. Далі ваш хід.",
-                "ledger": "Готово. Усі 50 у HubSpot."
-            }
-        },
         "apps": {
             "caption": "{count, number}+ застосунків і будь-який MCP-сервер",
             "beyond": "+{count, number}"

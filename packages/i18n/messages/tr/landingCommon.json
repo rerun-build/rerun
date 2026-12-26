@@ -179,10 +179,6 @@
                 "label": "Chief of Staff",
                 "description": "Ne istediğinizi söyleyin, işi doğru Coworker'a aktarsın."
             },
-            "coworkers-work-together": {
-                "label": "Coworker'lar birlikte çalışır",
-                "description": "Biri potansiyel müşterileri bulur, diğeri onlara yazar."
-            },
             "second-brain": {
                 "label": "İkinci beyin",
                 "description": "Teklifiniz, pazarınız ve üslubunuz tek bir yerde."

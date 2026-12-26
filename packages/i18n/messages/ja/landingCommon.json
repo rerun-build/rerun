@@ -179,10 +179,6 @@
                 "label": "Chief of Staff",
                 "description": "必要なことを伝えれば、適切なコワーカーに指示を出します。"
             },
-            "coworkers-work-together": {
-                "label": "コワーカー同士の連携",
-                "description": "1人がリードを見つけ、次の1人が連絡します。"
-            },
             "second-brain": {
                 "label": "セカンドブレイン",
                 "description": "あなたのサービス、市場、トーンを1か所に。"

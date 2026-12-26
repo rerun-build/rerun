@@ -631,18 +631,6 @@
                 }
             }
         },
-        "together": {
-            "desks": {
-                "scout": "Caçador de leads",
-                "quill": "Copywriter",
-                "ledger": "Gestor de CRM"
-            },
-            "says": {
-                "scout": "50 novos leads, todos seus.",
-                "quill": "50 e-mails rascunhados. Com você.",
-                "ledger": "Feito. Os 50 estão no HubSpot."
-            }
-        },
         "apps": {
             "caption": "Mais de {count, number} apps, e qualquer servidor MCP",
             "beyond": "+{count, number}"

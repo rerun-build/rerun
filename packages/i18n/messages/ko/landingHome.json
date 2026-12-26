@@ -631,18 +631,6 @@
                 }
             }
         },
-        "together": {
-            "desks": {
-                "scout": "리드 발굴 담당",
-                "quill": "카피라이터",
-                "ledger": "CRM 관리자"
-            },
-            "says": {
-                "scout": "새 리드 50개, 넘겨드려요.",
-                "quill": "이메일 50개 초안 완료. 넘겨드려요.",
-                "ledger": "완료. 50개 모두 HubSpot에."
-            }
-        },
         "apps": {
             "caption": "{count, number}개 이상의 앱과 모든 MCP 서버",
             "beyond": "+{count, number}"

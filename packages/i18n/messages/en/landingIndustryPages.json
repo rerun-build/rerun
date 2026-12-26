@@ -95,7 +95,7 @@
             "features": {
                 "workspaces": "A Box per client with access per person, or a workspace of its own for a hard wall.",
                 "second-brain": "Each client’s tone, offer and rules, read before any Coworker writes.",
-                "coworkers-work-together": "One audits the site, the next writes the brief, a third drafts the posts.",
+                "coworkers": "One audits the site, the next writes the brief, a third drafts the posts.",
                 "human-in-the-loop": "A budget move or a client email waits for your yes when you want it to."
             },
             "faq": {
@@ -239,7 +239,7 @@
             "features": {
                 "tools": "Shopify, Stripe, your email platform and your sheets, plus any MCP server.",
                 "computer-use": "A supplier portal with no API is still reachable, on its own screen.",
-                "coworkers-work-together": "Orders, stock and support Coworkers read the same shared tables.",
+                "coworkers": "Orders, stock and support Coworkers read the same shared tables.",
                 "human-in-the-loop": "Refunds are prepared for your approval, never sent on a guess."
             },
             "faq": {
@@ -667,7 +667,7 @@
             "features": {
                 "your-computer": "Heavy renders run on your own Mac or PC, linked from the desktop app.",
                 "coworkers": "Your hooks, your formats and your edit rules, learnt once.",
-                "coworkers-work-together": "The script, the clips and the posts, passed from one Coworker to the next.",
+                "chief-of-staff": "Say the series you need and it sets up the Coworkers that script, cut and post it.",
                 "mobile-app": "Approve a post or answer a question from your phone, on a shoot."
             },
             "faq": {
@@ -880,7 +880,7 @@
             "features": {
                 "second-brain": "Your positioning, your voice and your buyers, read before every draft.",
                 "lead-data": "Search volumes, keyword ideas, backlinks and social posts, paid per lookup.",
-                "coworkers-work-together": "The brief, the draft and the translation, passed between Coworkers.",
+                "coworkers": "The brief, the draft and the translation, passed between Coworkers.",
                 "chief-of-staff": "Ask for a campaign in one sentence, it briefs the right Coworkers."
             },
             "faq": {
@@ -954,7 +954,7 @@
             "features": {
                 "tools": "Prospect from your own LinkedIn account at a safe daily pace. A paid app.",
                 "lead-data": "Work emails, phone numbers and company data, paid from your credits.",
-                "coworkers-work-together": "One finds the accounts, the next writes to them, a third logs the reply.",
+                "coworkers": "One finds the accounts, the next writes to them, a third logs the reply.",
                 "mobile-app": "Read the brief and approve a follow-up between two meetings."
             },
             "faq": {

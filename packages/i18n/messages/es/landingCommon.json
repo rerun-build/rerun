@@ -179,10 +179,6 @@
                 "label": "Chief of Staff",
                 "description": "Di qué necesitas y da el encargo al coworker indicado."
             },
-            "coworkers-work-together": {
-                "label": "Coworkers en equipo",
-                "description": "Uno encuentra los leads, otro les escribe."
-            },
             "second-brain": {
                 "label": "Segundo cerebro",
                 "description": "Tu oferta, tu mercado y tu tono, en un solo sitio."

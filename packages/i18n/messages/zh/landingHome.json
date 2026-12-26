@@ -631,18 +631,6 @@
                 }
             }
         },
-        "together": {
-            "desks": {
-                "scout": "潜在客户搜寻员",
-                "quill": "文案撰稿人",
-                "ledger": "CRM 管理员"
-            },
-            "says": {
-                "scout": "50 个新潜在客户，交给你了。",
-                "quill": "50 封邮件已起草，交给你了。",
-                "ledger": "搞定。50 个都进 HubSpot 了。"
-            }
-        },
         "apps": {
             "caption": "{count, number}+ 款应用，及任何 MCP",
             "beyond": "+{count, number}"

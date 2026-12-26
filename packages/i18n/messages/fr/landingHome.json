@@ -631,18 +631,6 @@
                 }
             }
         },
-        "together": {
-            "desks": {
-                "scout": "Prospecteur",
-                "quill": "Copywriter",
-                "ledger": "Responsable CRM"
-            },
-            "says": {
-                "scout": "50 nouveaux prospects, pour toi.",
-                "quill": "50 e-mails rédigés. À toi.",
-                "ledger": "Fait. Les 50 sont dans HubSpot."
-            }
-        },
         "apps": {
             "caption": "Plus de {count, number} apps, et n'importe quel serveur MCP",
             "beyond": "+{count, number}"

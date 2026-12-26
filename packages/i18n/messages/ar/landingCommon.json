@@ -179,10 +179,6 @@
                 "label": "Chief of Staff",
                 "description": "قل ما تحتاجه، فيبلّغ الزميل المناسب."
             },
-            "coworkers-work-together": {
-                "label": "الزملاء يعملون معًا",
-                "description": "أحدهم يجد العملاء المحتملين، والتالي يراسلهم."
-            },
             "second-brain": {
                 "label": "عقل ثانٍ",
                 "description": "عرضك وسوقك وأسلوبك في مكان واحد."

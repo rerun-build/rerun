@@ -631,18 +631,6 @@
                 }
             }
         },
-        "together": {
-            "desks": {
-                "scout": "Leadzoeker",
-                "quill": "Copywriter",
-                "ledger": "CRM-beheerder"
-            },
-            "says": {
-                "scout": "50 nieuwe leads, voor jou.",
-                "quill": "50 e-mails klaar. Aan jou.",
-                "ledger": "Klaar. Alle 50 in HubSpot."
-            }
-        },
         "apps": {
             "caption": "{count, number}+ apps, en elke MCP-server",
             "beyond": "+{count, number}"

@@ -179,10 +179,6 @@
                 "label": "Chief of Staff",
                 "description": "說出需求，由它交給合適的同事。"
             },
-            "coworkers-work-together": {
-                "label": "同事彼此協作",
-                "description": "一位找出潛在客戶，下一位寫信給他們。"
-            },
             "second-brain": {
                 "label": "第二大腦",
                 "description": "您的產品、市場與語氣，集中一處。"

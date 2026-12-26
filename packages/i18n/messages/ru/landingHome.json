@@ -631,18 +631,6 @@
                 }
             }
         },
-        "together": {
-            "desks": {
-                "scout": "Поиск лидов",
-                "quill": "Копирайтер",
-                "ledger": "CRM-менеджер"
-            },
-            "says": {
-                "scout": "50 новых лидов, все ваши.",
-                "quill": "50 писем готово. Дальше вы.",
-                "ledger": "Готово. Все 50 в HubSpot."
-            }
-        },
         "apps": {
             "caption": "{count, number}+ приложений и любой MCP-сервер",
             "beyond": "+{count, number}"

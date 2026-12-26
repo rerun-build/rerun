@@ -631,18 +631,6 @@
                 }
             }
         },
-        "together": {
-            "desks": {
-                "scout": "潛在客戶開發員",
-                "quill": "文案撰寫員",
-                "ledger": "CRM 管理員"
-            },
-            "says": {
-                "scout": "50 位新潛在客戶，請接手。",
-                "quill": "50 封信已擬好，交給下一位。",
-                "ledger": "完成。50 位都已在 HubSpot。"
-            }
-        },
         "apps": {
             "caption": "{count, number}+ 應用程式，MCP 通吃",
             "beyond": "+{count, number}"

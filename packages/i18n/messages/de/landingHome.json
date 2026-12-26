@@ -631,18 +631,6 @@
                 }
             }
         },
-        "together": {
-            "desks": {
-                "scout": "Lead-Finder",
-                "quill": "Texter",
-                "ledger": "CRM-Manager"
-            },
-            "says": {
-                "scout": "50 neue Leads, alle deine.",
-                "quill": "50 E-Mails entworfen. Du bist dran.",
-                "ledger": "Erledigt. Alle 50 in HubSpot."
-            }
-        },
         "apps": {
             "caption": "{count, number}+ Apps und jeder MCP-Server",
             "beyond": "+{count, number}"

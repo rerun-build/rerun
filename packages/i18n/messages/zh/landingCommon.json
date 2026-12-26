@@ -179,10 +179,6 @@
                 "label": "Chief of Staff",
                 "description": "说出需求，它给合适的同事布置任务。"
             },
-            "coworkers-work-together": {
-                "label": "同事协同工作",
-                "description": "一个寻找潜在客户，下一个给他们写信。"
-            },
             "second-brain": {
                 "label": "第二大脑",
                 "description": "您的产品、市场和语气，集中一处。"

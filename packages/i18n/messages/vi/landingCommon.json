@@ -179,10 +179,6 @@
                 "label": "Chief of Staff",
                 "description": "Nói bạn cần gì, nó giao đúng coworker."
             },
-            "coworkers-work-together": {
-                "label": "Các coworker làm việc cùng nhau",
-                "description": "Một coworker tìm khách, coworker kia viết thư."
-            },
             "second-brain": {
                 "label": "Bộ não thứ hai",
                 "description": "Sản phẩm, thị trường, giọng văn của bạn, gói gọn một chỗ."

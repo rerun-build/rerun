@@ -631,18 +631,6 @@
                 }
             }
         },
-        "together": {
-            "desks": {
-                "scout": "見込み客の発掘担当",
-                "quill": "コピーライター",
-                "ledger": "CRM管理担当"
-            },
-            "says": {
-                "scout": "新規リード50件、お渡しします。",
-                "quill": "50件のメールを下書き済み。お任せします。",
-                "ledger": "完了。50件すべてHubSpotに登録。"
-            }
-        },
         "apps": {
             "caption": "{count, number}以上のアプリと、あらゆるMCPサーバー",
             "beyond": "+{count, number}"

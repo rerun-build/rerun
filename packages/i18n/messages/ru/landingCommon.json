@@ -179,10 +179,6 @@
                 "label": "Chief of Staff",
                 "description": "Скажите, что нужно, и он поручит это нужному коллеге."
             },
-            "coworkers-work-together": {
-                "label": "Коллеги в команде",
-                "description": "Один находит лидов, другой пишет им."
-            },
             "second-brain": {
                 "label": "Второй мозг",
                 "description": "Ваше предложение, рынок и тон в одном месте."

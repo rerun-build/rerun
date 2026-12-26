@@ -631,18 +631,6 @@
                 }
             }
         },
-        "together": {
-            "desks": {
-                "scout": "Търсач на клиенти",
-                "quill": "Копирайтър",
-                "ledger": "CRM мениджър"
-            },
-            "says": {
-                "scout": "50 нови клиента, всички твои.",
-                "quill": "50 имейла подготвени. Твой ред.",
-                "ledger": "Готово. И 50-те са в HubSpot."
-            }
-        },
         "apps": {
             "caption": "{count, number}+ приложения и всеки MCP сървър",
             "beyond": "+{count, number}"

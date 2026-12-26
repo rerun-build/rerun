@@ -631,18 +631,6 @@
                 }
             }
         },
-        "together": {
-            "desks": {
-                "scout": "Người tìm lead",
-                "quill": "Người viết nội dung",
-                "ledger": "Quản lý CRM"
-            },
-            "says": {
-                "scout": "50 lead mới, giao hết cho bạn.",
-                "quill": "Đã soạn 50 email. Đến lượt bạn.",
-                "ledger": "Xong. Cả 50 đã ở trong HubSpot."
-            }
-        },
         "apps": {
             "caption": "Hơn {count, number} ứng dụng, và mọi máy chủ MCP",
             "beyond": "+{count, number}"
