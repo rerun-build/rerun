@@ -27,6 +27,32 @@ describe('crewSnapshotOf', () => {
         expect(crew.waiting).toBe(1)
     })
 
+    // RER-1763: a coworker waiting in its install conversation, with newer messages from other coworkers since.
+    it('names the conversation a coworker waits in, not the one that moved last', () => {
+        const crew = crewSnapshotOf(
+            [
+                subject('seo', {
+                    status: 'waiting_human',
+                    needsYou: 1,
+                    latest: { title: 'from email_marketer: Nikhil has decided: you and t', updatedAt: '2026-12-25T15:45:00Z' },
+                    waiting: { title: 'Install SEO Strategist', updatedAt: '2026-12-24T11:27:07Z' },
+                }),
+            ],
+            t
+        )
+        expect(crew.members.map(member => [member.line, member.since])).toEqual([['Install SEO Strategist', '2026-12-24T11:27:07Z']])
+    })
+
+    it('keeps the latest conversation of a waiting coworker when an older hub does not name the one it waits in', () => {
+        const crew = crewSnapshotOf([subject('seo', { status: 'waiting_human', needsYou: 1, latest: { title: 'Weekly plan', updatedAt: '2026-12-25T15:45:00Z' } })], t)
+        expect(crew.members.map(member => [member.line, member.since])).toEqual([['Weekly plan', '2026-12-25T15:45:00Z']])
+    })
+
+    it('reads the latest conversation of a coworker at work, whatever it waits on elsewhere', () => {
+        const crew = crewSnapshotOf([subject('seo', { status: 'working', needsYou: 1, latest: { title: 'Audit', updatedAt: '2026-12-25T15:45:00Z' }, waiting: { title: 'Install SEO Strategist', updatedAt: '2026-12-24T11:27:07Z' } })], t)
+        expect(crew.members.map(member => [member.state, member.since])).toEqual([['working', '2026-12-25T15:45:00Z']])
+    })
+
     it('keeps a waiting coworker as it was when an older hub does not count the answers it waits on', () => {
         const crew = crewSnapshotOf([subject('closer', { status: 'waiting_human' })], t)
         expect(crew.members.map(member => member.state)).toEqual(['waiting'])

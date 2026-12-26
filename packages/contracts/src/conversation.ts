@@ -305,6 +305,9 @@ export const agentConversationsOverviewSchema = z.array(
         needsYou: z.number().optional(),
         // Its conversations that stopped on an error. Optional for a hub older than it.
         stopped: z.number().optional(),
+        // The most recent of the `needsYou` conversations, which may be older than `latest`: what the crew
+        // names and opens for a coworker waiting on you. Null when none waits, absent from a hub older than it.
+        waiting: z.object({ id: z.string(), title: z.string(), updatedAt: z.string() }).nullable().optional(),
     }),
 )
 export type AgentConversationsOverview = z.infer<typeof agentConversationsOverviewSchema>

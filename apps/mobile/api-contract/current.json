@@ -2082,6 +2082,26 @@
                                             },
                                             "stopped": {
                                                 "type": "number"
+                                            },
+                                            "waiting": {
+                                                "nullable": true,
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "title": {
+                                                        "type": "string"
+                                                    },
+                                                    "updatedAt": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "title",
+                                                    "updatedAt"
+                                                ],
+                                                "type": "object"
                                             }
                                         },
                                         "required": [

@@ -58,10 +58,10 @@ describe('a coworker in the mobile app', () => {
 
     it('lists each coworker with its latest conversation and what waits on a human', async () => {
         const { GET } = await import('@/app/api/v1/agents/conversations/route')
-        const overview = (await expectContract(mobileApi.getConversationsOverview, await callRoute(GET, mobileApi.getConversationsOverview))) as { agentId: string; latest: { id: string; lastMessage?: { text: string; mine: boolean } | null } | null; pending: number; needsYou?: number; stopped?: number; generalSessionId?: string | null }[]
-        expect(overview.map(row => [row.agentId, row.latest?.id ?? null, row.pending, row.needsYou, row.stopped, row.generalSessionId])).toEqual([
-            [SCOUT, THREAD, 1, 1, 0, GENERAL],
-            [LEDGER, null, 0, 0, 0, null],
+        const overview = (await expectContract(mobileApi.getConversationsOverview, await callRoute(GET, mobileApi.getConversationsOverview))) as { agentId: string; latest: { id: string; lastMessage?: { text: string; mine: boolean } | null } | null; pending: number; needsYou?: number; stopped?: number; waiting?: { id: string } | null; generalSessionId?: string | null }[]
+        expect(overview.map(row => [row.agentId, row.latest?.id ?? null, row.pending, row.needsYou, row.stopped, row.waiting?.id ?? null, row.generalSessionId])).toEqual([
+            [SCOUT, THREAD, 1, 1, 0, THREAD, GENERAL],
+            [LEDGER, null, 0, 0, 0, null, null],
         ])
         expect(overview[0].latest?.lastMessage).toEqual({ text: 'Should I include the bakeries of Villeurbanne?', mine: false })
     })

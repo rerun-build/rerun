@@ -104,7 +104,7 @@ export async function listWorkspaceConversationOverview(ctx: WorkspaceContext): 
     // A coworker has one General at most: that read is bounded by the coworkers too.
     const [previews, { data: pendingRows, error: pendingError }, { data: generalRows, error: generalError }] = await Promise.all([
         asCaller.rpc('coworker_previews', { p_workspace_id: ctx.workspace.id }),
-        selectMany(ctx.supabase, 'sessions', ['agent_id', 'status'] as const, { agent_id: agentIds, status: WAITING_STATUSES, ...NOT_ARCHIVED }),
+        selectMany(ctx.supabase, 'sessions', ['id', 'agent_id', 'status', 'title', 'updated_at'] as const, { agent_id: agentIds, status: WAITING_STATUSES, ...NOT_ARCHIVED }, { column: 'updated_at', ascending: false }),
         selectMany(ctx.supabase, 'sessions', ['id', 'agent_id'] as const, { agent_id: agentIds, kind: 'general' }),
     ])
     if (previews.error) throw previews.error
@@ -139,15 +139,17 @@ export async function listWorkspaceConversationOverview(ctx: WorkspaceContext): 
     const pendingByAgent = new Map<string, number>()
     const needsYouByAgent = new Map<string, number>()
     const stoppedByAgent = new Map<string, number>()
+    const waitingByAgent = new Map<string, { id: string; title: string; updatedAt: string }>()
     const countIn = (counts: Map<string, number>, agentId: string) => counts.set(agentId, (counts.get(agentId) ?? 0) + 1)
     for (const row of pendingRows ?? []) {
         if (pendingStatuses.has(row.status)) countIn(pendingByAgent, row.agent_id)
         if (needsYou(row.status)) countIn(needsYouByAgent, row.agent_id)
+        if (needsYou(row.status) && (waitingByAgent.get(row.agent_id)?.updatedAt ?? '') < row.updated_at) waitingByAgent.set(row.agent_id, { id: row.id, title: row.title ?? '', updatedAt: row.updated_at })
         if (row.status === 'error') countIn(stoppedByAgent, row.agent_id)
     }
     const generalByAgent = new Map((generalRows ?? []).map(row => [row.agent_id, row.id]))
 
-    return agentIds.map(agentId => ({ agentId, latest: latestByAgent.get(agentId) ?? null, pending: pendingByAgent.get(agentId) ?? 0, needsYou: needsYouByAgent.get(agentId) ?? 0, stopped: stoppedByAgent.get(agentId) ?? 0, generalSessionId: generalByAgent.get(agentId) ?? null }))
+    return agentIds.map(agentId => ({ agentId, latest: latestByAgent.get(agentId) ?? null, pending: pendingByAgent.get(agentId) ?? 0, needsYou: needsYouByAgent.get(agentId) ?? 0, stopped: stoppedByAgent.get(agentId) ?? 0, waiting: waitingByAgent.get(agentId) ?? null, generalSessionId: generalByAgent.get(agentId) ?? null }))
 }
 
 const SEARCH_COLUMNS = ['id', 'agent_id', 'title', 'status', 'updated_at'] as const

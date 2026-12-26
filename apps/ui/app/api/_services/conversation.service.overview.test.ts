@@ -23,7 +23,7 @@ const rpc = vi.fn()
 
 // The previews come from the caller's `coworker_previews`; selectMany answers in order: the agents, the
 // conversations waiting on someone, the Generals, then the engine ids and sources of the latest conversations.
-function answers(agents: { id: string }[], previews: Preview[], pending: { agent_id: string; status: string }[], generals: { id: string; agent_id: string }[] = []) {
+function answers(agents: { id: string }[], previews: Preview[], pending: { agent_id: string; status: string; id?: string; title?: string | null; updated_at?: string }[], generals: { id: string; agent_id: string }[] = []) {
     rpc.mockResolvedValueOnce({ data: previews, error: null })
     vi.mocked(createClient).mockResolvedValue({ rpc } as never)
     const details = previews.flatMap(row => (row.session_id ? [{ id: row.session_id, engine_session_id: `engine-${row.session_id}`, source: 'dashboard' }] : []))
@@ -55,7 +55,7 @@ describe('listWorkspaceConversationOverview', () => {
 
         const overview = await listWorkspaceConversationOverview(ctx)
 
-        expect(overview.find(row => row.agentId === 'quiet')).toEqual({ agentId: 'quiet', latest: null, pending: 0, needsYou: 0, stopped: 0, generalSessionId: null })
+        expect(overview.find(row => row.agentId === 'quiet')).toEqual({ agentId: 'quiet', latest: null, pending: 0, needsYou: 0, stopped: 0, waiting: null, generalSessionId: null })
     })
 
     // The Home says "You:" to the member who wrote the last message, never to their teammates.
@@ -107,7 +107,29 @@ describe('listWorkspaceConversationOverview', () => {
             ['a', 1, 0, 1],
             ['b', 1, 2, 0],
         ])
-        expect(vi.mocked(selectMany).mock.calls[1][2]).toEqual(['agent_id', 'status'])
+        expect(vi.mocked(selectMany).mock.calls[1][2]).toEqual(['id', 'agent_id', 'status', 'title', 'updated_at'])
+        expect(vi.mocked(selectMany).mock.calls[1][4]).toEqual({ column: 'updated_at', ascending: false })
+    })
+
+    // RER-1763: the crew names the conversation that waits, not the one that moved last.
+    it('names the most recent conversation waiting on an answer, even when a newer one moved since', async () => {
+        answers(
+            [{ id: 'seo' }, { id: 'b' }],
+            [preview('seo', 'from-email-marketer', '2026-12-25T15:45:00Z'), preview('b', 's2', '2026-12-25T10:00:00Z', 'awaiting_ack')],
+            [
+                { id: 'old-question', agent_id: 'seo', status: 'awaiting_question', title: 'Which domain?', updated_at: '2026-12-23T09:00:00Z' },
+                { id: 'install', agent_id: 'seo', status: 'awaiting_connector', title: 'Install SEO Strategist', updated_at: '2026-12-24T11:27:07Z' },
+                { id: 'broken', agent_id: 'seo', status: 'error', title: 'Crawl', updated_at: '2026-12-25T12:00:00Z' },
+                { id: 's2', agent_id: 'b', status: 'awaiting_ack', title: 'Report ready', updated_at: '2026-12-25T10:00:00Z' },
+            ]
+        )
+
+        const overview = await listWorkspaceConversationOverview(ctx)
+
+        expect(overview.map(row => [row.agentId, row.latest?.id, row.waiting])).toEqual([
+            ['seo', 'from-email-marketer', { id: 'install', title: 'Install SEO Strategist', updatedAt: '2026-12-24T11:27:07Z' }],
+            ['b', 's2', null],
+        ])
     })
 
     it('asks only for the agents of this workspace, and never touches a Box', async () => {
