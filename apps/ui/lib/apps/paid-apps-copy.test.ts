@@ -11,7 +11,7 @@ import { APP_ADDON_KEYS, APP_SLUGS } from './types'
 // The site and the billing docs tell a buyer which apps cost extra, but the list of apps is written by
 // hand in each of them, so a new paid app has to land everywhere, and the prices of the docs are checked
 // against `@rerun/contracts` here (the pricing page reads them from there).
-const pricingFaqAnswer = plans.faq['6'].answer
+const pricingFaqAnswer = plans.questions.items.extras.answer
 const sitePaidAppLists = {
     'the pricing FAQ': pricingFaqAnswer,
     'the features hub extras': featurePages.hub.included.extras,

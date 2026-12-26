@@ -1,11 +1,10 @@
 {
     "_context": {
-        "seo.title": "Title of the pricing page in the browser tab and search results, followed by \" | Rerun\".",
+        "seo.title": "Name of the pricing page in its breadcrumb, after \"Home\".",
         "billing.discount": "Badge on the yearly billing option: the saving, e.g. \"-20%\".",
         "price.perMonth": "Suffix right after a price, e.g. \"$29/month\".",
         "price.perMonthBilledYearly": "Suffix after the monthly price of a yearly plan; the argument \"total\" is the yearly amount, e.g. \"$276\".",
         "tiers.pro.creditsNote": "Small note next to the monthly included credits: more credits can be bought at any time.",
-        "socialApps.price": "Price of a paid app add-on, e.g. \"+$9/month\".",
         "addons.items.credit_pack.unit": "How many credits one pack adds, bought once and never expiring, e.g. \"+1,000 credits, never expire\".",
         "plan.trialNote": "The argument \"free\" is a zero price in the plan currency, e.g. \"$0\".",
         "faq.items.trial.answer": "The argument \"free\" is a zero price in the plan currency, e.g. \"$0\".",
@@ -30,8 +29,6 @@
     },
     "seo": {
         "title": "Pricing",
-        "headline": "One plan. Everything included.",
-        "description": "One Rerun plan from {price} a month: unlimited agents, unlimited seats, your own private machine, every app and unlimited runs. Free {trialDays}-day trial.",
         "breadcrumbHome": "Home",
         "pageTitle": "Rerun Pricing: Pro from {price}, White Label from {whiteLabelFrom}",
         "summary": "AI Coworkers that work all day, even with your laptop closed. Pro is {price} a month, white label from {whiteLabelFrom}. Every plan starts with a {trialDays}-day trial for {free}.",
@@ -85,12 +82,7 @@
         }
     },
     "socialApps": {
-        "label": "Add-ons",
-        "caption": "Your Coworkers, in the apps you work in.",
-        "lede": "Everything you do by hand, your Coworkers can do.",
         "details": "What {app} lets your Coworkers do",
-        "add": "Add {app}",
-        "price": "<b>+{price}</b>/month",
         "can": {
             "linkedin_slot": {
                 "search": "Search people, read profiles",
@@ -108,16 +100,8 @@
                 "post": "Post in channels, send DMs",
                 "read": "Read channels and threads",
                 "share": "Share files and react"
-            },
-            "x": {
-                "post": "Post, with images",
-                "reply": "Reply and delete posts",
-                "message": "Send direct messages",
-                "read": "Read mentions and profiles"
             }
-        },
-        "payAsYouGo": "<b>Pay as you go</b>, in credits",
-        "creditCaption": "Each post comes off your Rerun credits."
+        }
     },
     "enterprise": {
         "name": "Enterprise",
