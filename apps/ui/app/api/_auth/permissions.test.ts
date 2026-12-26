@@ -137,8 +137,14 @@ describe('personRunParams', () => {
         expect(run.permissions).not.toContain('brain.read')
         expect(run.permissions).not.toContain('brain.edit')
         expect(run.permissions).not.toContain('members.invite')
+        expect(run.brainReader).toEqual({ id: 'u-member', all: false, boxes: ['box-1'] })
         expect(verifyForemanHubToken(run.hubToken, 1)).toMatchObject({ ws: 1, uid: 'u-member' })
         vi.unstubAllEnvs()
+    })
+
+    it('lets an admin read every page of the Brain', async () => {
+        namedOnTheBox('use')
+        await expect(personRunParams(person('manager'))).resolves.toMatchObject({ brainReader: { id: 'u-manager', all: true, boxes: 'all' } })
     })
 
     it('hands nothing of a person to a run started by the workspace', async () => {

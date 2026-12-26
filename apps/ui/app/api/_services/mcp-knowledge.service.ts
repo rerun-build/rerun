@@ -3,6 +3,7 @@ import 'server-only'
 import { BRAIN_SEARCH_MAX_HITS, brainPageTypeSchema, ENGINE_CAPABILITY_BRAIN_SEARCH, ENGINE_CAPABILITY_MEMORY_UPDATE, MAX_MEMORY_CHARS, brainSlugSchema, normalizeBrainTags, splitStoragePath, type BrainPageSummary, type Memory } from '@rerun/contracts'
 
 import { assertSpaceAccess, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
+import { brainReaderOf } from '@/app/api/_auth/brain-reader'
 import { memberBrainAuthor } from '@/app/api/_auth/signature'
 import { agentFilesBase, deleteBrainPage, deleteMemory, EngineRequestError, getEngineHealth, listBrainPages, listFiles, listMemories, readBrainPage, recallMemories, searchBrain, setBrainFileMeta, setBrainPageMeta, SHARED_FILES_BASE, supportsBrainSearch, supportsMemoryUpdate, updateMemory, writeBrainPage } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
@@ -14,6 +15,13 @@ import { isTextSkillFile } from '@/lib/skills/folder-import'
 import { resolveAgentTarget } from './chat.service'
 import { dispatchBrainSkillTool } from './mcp-brain-skills.service'
 import { workspaceMachine } from './mcp-machine'
+
+// The machine as the caller reads its Brain: a person never reaches a page kept from them, the
+// workspace (an API key) reads every page.
+async function brainMachine(actor: Actor): Promise<EngineConnection> {
+    const conn = await workspaceMachine(actor.workspaceId)
+    return actor.kind === 'user' ? { ...conn, brainReader: await brainReaderOf(actor) } : conn
+}
 
 
 // A box from before the Brain answers 404 on every /brain route.
@@ -132,7 +140,7 @@ type VisibleSpaces = Awaited<ReturnType<typeof visibleSpaceIds>>
 const filedFor = (visible: VisibleSpaces) => (page: Pick<BrainPageSummary, 'spaceId'>) => (page.spaceId && (visible === 'all' || visible.has(page.spaceId)) ? page.spaceId : null)
 
 async function listPages(actor: Actor, args: Record<string, unknown>) {
-    const conn = await workspaceMachine(actor.workspaceId)
+    const conn = await brainMachine(actor)
     const type = asString(args.type)
     const spaceId = asString(args.spaceId)
     const [pages, visible] = await Promise.all([listBrainPages(conn).catch(err => Promise.reject(brainError(err))), visibleSpaceIds(actor)])
@@ -150,7 +158,7 @@ async function searchPages(actor: Actor, args: Record<string, unknown>) {
     const limit = clamp(asNumber(args.limit), 5, BRAIN_SEARCH_MAX_HITS)
     const tags = normalizeBrainTags(asStringArray(args.tags))
     const spaceId = asString(args.spaceId)
-    const conn = await workspaceMachine(actor.workspaceId)
+    const conn = await brainMachine(actor)
     const [canSearch, visible] = await Promise.all([supportsBrainSearch(conn), visibleSpaceIds(actor)])
     await requireCapability(conn, canSearch, ENGINE_CAPABILITY_BRAIN_SEARCH, 'The machine of this workspace must be updated before its Brain can be searched. Until then, list_brain_pages and get_brain_page read it.')
     const filedUnder = filedFor(visible)
@@ -163,7 +171,7 @@ async function searchPages(actor: Actor, args: Record<string, unknown>) {
 
 async function getPage(actor: Actor, args: Record<string, unknown>) {
     const slug = requireString(args.slug, 'slug')
-    const conn = await workspaceMachine(actor.workspaceId)
+    const conn = await brainMachine(actor)
     try {
         const { page, revisions } = await readBrainPage(conn, slug)
         return { ...page, revisions }
@@ -188,7 +196,7 @@ async function writePage(actor: Actor, args: Record<string, unknown>) {
     const { slug, ...page } = readPageWrite(args)
     const spaceId = asString(args.spaceId)
     if (spaceId) await assertSpaceAccess(spaceId, 'use', actor)
-    const conn = await workspaceMachine(actor.workspaceId)
+    const conn = await brainMachine(actor)
     const author = await memberBrainAuthor(member, await memberEmailOf(member))
 
     const written = await writeBrainPage(conn, slug, { ...page, author }).catch(err => Promise.reject(brainError(err, slug)))
@@ -235,7 +243,7 @@ async function fileInBox(actor: Actor, args: Record<string, unknown>) {
     if (!slugs.length && !paths.length) throw new Error('Pass the slugs of the pages and/or the paths of the shared files to file.')
     if (slugs.length > MAX_FILED_AT_ONCE || paths.length > MAX_FILED_AT_ONCE) throw new Error(`File ${MAX_FILED_AT_ONCE} pages and ${MAX_FILED_AT_ONCE} paths at most per call: send the rest in another one.`)
     if (spaceId) await assertSpaceAccess(spaceId, 'use', actor)
-    const conn = await workspaceMachine(actor.workspaceId)
+    const conn = await brainMachine(actor)
     const existing = paths.length ? await existingSharedPaths(conn, paths) : new Set<string>()
 
     const pages: Array<{ slug: string; title: string }> = []
@@ -264,7 +272,7 @@ async function fileInBox(actor: Actor, args: Record<string, unknown>) {
 async function deletePage(actor: Actor, args: Record<string, unknown>) {
     requireConfirmation(args, 'the page of the Brain')
     const slug = requireString(args.slug, 'slug')
-    const conn = await workspaceMachine(actor.workspaceId)
+    const conn = await brainMachine(actor)
     try {
         await deleteBrainPage(conn, slug)
     } catch (err) {

@@ -2,7 +2,7 @@ import type { BrainFileMeta, BrainPageSummary } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 import { addedByOf, allTags, coworkerOfAuthor, fileMetaOf } from './items'
 
-const page = (slug: string, spaceId: string | null, extra: Partial<BrainPageSummary> = {}): BrainPageSummary => ({ slug, title: slug, type: 'note', hash: slug, updatedAt: '', updatedBy: 'user:theo', tags: [], createdBy: null, spaceId, ...extra })
+const page = (slug: string, spaceId: string | null, extra: Partial<BrainPageSummary> = {}): BrainPageSummary => ({ slug, title: slug, type: 'note', hash: slug, updatedAt: '', updatedBy: 'user:theo', tags: [], createdBy: null, spaceId, access: null, ...extra })
 const file = (path: string, spaceId: string | null, tags: string[] = []): BrainFileMeta => ({ path, kind: 'file', tags, createdBy: 'user:theo', spaceId, createdAt: '' })
 
 describe('filing in the Brain', () => {

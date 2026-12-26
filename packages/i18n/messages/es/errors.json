@@ -434,6 +434,8 @@
     "shareBrainSkillFailed": "No se pudo compartir la skill",
     "brainSkillAudienceOutdated": "Actualiza la máquina de este workspace para elegir quién usa una skill del Brain.",
     "saveBrainSkillAudienceFailed": "No se pudo cambiar quién usa la skill",
+    "brainPageAccessOutdated": "Actualiza la máquina de este workspace para elegir quién lee una página del Brain.",
+    "saveBrainPageAccessFailed": "No se pudo cambiar quién lee la página",
     "brainSkillEditorsOutdated": "Actualiza la máquina de este workspace para que los coworkers puedan editar una skill del Brain.",
     "saveBrainSkillEditorsFailed": "No se pudo cambiar quién puede editar la skill",
     "brainSkillComesWithBox": "Este coworker recibe la skill de su Box o de todo el workspace. Cámbialo en el Brain.",

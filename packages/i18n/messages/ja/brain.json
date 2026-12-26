@@ -371,5 +371,20 @@
             "restoreDescription": "スキルは当時の内容に戻ります。現在のバージョンは履歴に残ります。",
             "empty": "このスキルにはまだ記録されたバージョンがありません。"
         }
+    },
+    "access": {
+        "label": "アクセス",
+        "everyone": "ワークスペース全体",
+        "search": "メンバー、Boxes、コワーカーを検索",
+        "empty": "見つかりませんでした",
+        "members": "メンバー",
+        "boxes": "Boxes",
+        "coworkers": "コワーカー",
+        "viaBox": "Box経由",
+        "readsAll": "すべてのページ",
+        "nobody": "まだ誰もいません",
+        "remove": "{name}を削除",
+        "edit": "編集",
+        "restricted": "制限付き"
     }
 }

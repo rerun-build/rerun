@@ -84,7 +84,17 @@
         "deleteBody": "הוא יימחק לצמיתות יחד עם היסטוריית הגרסאות שלו.",
         "conflict": "הדף השתנה במקום אחר. הקש כדי לטעון אותו מחדש.",
         "proposalBanner": "{name} מציע שינוי",
-        "backlinks": "{count, plural, one {דף # מקשר לכאן} two {# דפים מקשרים לכאן} other {# דפים מקשרים לכאן}}"
+        "backlinks": "{count, plural, one {דף # מקשר לכאן} two {# דפים מקשרים לכאן} other {# דפים מקשרים לכאן}}",
+        "access": {
+            "label": "גישה",
+            "everyone": "כל סביבת העבודה",
+            "members": "חברים",
+            "coworkers": "עמיתים",
+            "viaBox": "דרך Box",
+            "readsAll": "כל הדפים",
+            "nobody": "עדיין אף אחד",
+            "restricted": "מוגבל"
+        }
     },
     "editor": {
         "placeholder": "כתוב, או הקש על + להוספת בלוק",

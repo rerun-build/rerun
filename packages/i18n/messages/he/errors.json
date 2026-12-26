@@ -434,6 +434,8 @@
     "shareBrainSkillFailed": "לא ניתן היה לשתף את המיומנות",
     "brainSkillAudienceOutdated": "צריך לעדכן את המכונה של סביבת העבודה הזו כדי לבחור מי משתמש במיומנות של ה-Brain.",
     "saveBrainSkillAudienceFailed": "לא ניתן היה לשנות מי משתמש במיומנות",
+    "brainPageAccessOutdated": "צריך לעדכן את המכונה של סביבת העבודה הזו כדי לבחור מי קורא דף של ה-Brain.",
+    "saveBrainPageAccessFailed": "לא ניתן היה לשנות מי קורא את הדף",
     "brainSkillEditorsOutdated": "צריך לעדכן את המכונה של סביבת העבודה הזו כדי שעמיתים יוכלו לערוך מיומנות של ה-Brain.",
     "saveBrainSkillEditorsFailed": "לא ניתן היה לשנות מי יכול לערוך את המיומנות",
     "brainSkillComesWithBox": "העמית הזה מקבל את המיומנות מה-Box שלו או מכל סביבת העבודה. אפשר לשנות זאת ב-Brain.",

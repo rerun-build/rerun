@@ -434,6 +434,8 @@
     "shareBrainSkillFailed": "無法分享技能",
     "brainSkillAudienceOutdated": "請更新此工作區的機器，才能選擇誰使用 Brain 的技能。",
     "saveBrainSkillAudienceFailed": "無法變更技能的使用者",
+    "brainPageAccessOutdated": "請更新此工作區的機器，才能選擇誰可以閱讀 Brain 的頁面。",
+    "saveBrainPageAccessFailed": "無法變更頁面的閱讀者",
     "brainSkillEditorsOutdated": "請更新此工作區的機器，讓同事可以編輯 Brain 中的技能。",
     "saveBrainSkillEditorsFailed": "無法變更誰可以編輯該技能",
     "brainSkillComesWithBox": "這位同事從其 Box 或整個工作區取得該技能。請在 Brain 中變更。",

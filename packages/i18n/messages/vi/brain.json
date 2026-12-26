@@ -371,5 +371,20 @@
             "restoreDescription": "Skill sẽ trở lại nội dung lúc đó. Phiên bản hiện tại vẫn nằm trong lịch sử.",
             "empty": "Skill này chưa có phiên bản nào được ghi lại."
         }
+    },
+    "access": {
+        "label": "Quyền truy cập",
+        "everyone": "Toàn bộ workspace",
+        "search": "Tìm người, Boxes, coworker",
+        "empty": "Không tìm thấy",
+        "members": "Thành viên",
+        "boxes": "Boxes",
+        "coworkers": "Coworker",
+        "viaBox": "qua Box",
+        "readsAll": "Mọi trang",
+        "nobody": "Chưa có ai",
+        "remove": "Gỡ {name}",
+        "edit": "Chỉnh sửa",
+        "restricted": "Bị giới hạn"
     }
 }

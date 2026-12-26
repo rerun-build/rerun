@@ -51,7 +51,11 @@
         "skills.shareDialog.help": "{coworker} is the coworker the skill comes from: it keeps using it.",
         "skills.selfJoin": "Label of a switch on a skill of the Brain: on, a coworker that does not use the skill may add itself to it; off, only an admin adds coworkers.",
         "skills.history.undone": "Badge on a version of a skill: a change made to its files outside the Brain (from a coworker's shell), undone at once.",
-        "skills.history.outside": "Author of a version when no coworker can be named: the change was made to the files outside the Brain."
+        "skills.history.outside": "Author of a version when no coworker can be named: the change was made to the files outside the Brain.",
+        "access.label": "Property of a page of the Brain: who may read it (members, Boxes, coworkers).",
+        "access.viaBox": "Next to a member or coworker already let in because a chosen Box includes them.",
+        "access.restricted": "Accessible label of a lock on a page not open to the whole workspace.",
+        "access.readsAll": "Next to a member whose role runs every Box (Admin, Manager): they read every page, whatever its access."
     },
     "crumbs": {
         "brain": "Brain",
@@ -425,5 +429,20 @@
             "restoreDescription": "The skill goes back to what it said then. The current version stays in the history.",
             "empty": "No version recorded for this skill yet."
         }
+    },
+    "access": {
+        "label": "Access",
+        "everyone": "Whole workspace",
+        "search": "Search people, Boxes, coworkers",
+        "empty": "Nothing found",
+        "members": "Members",
+        "boxes": "Boxes",
+        "coworkers": "Coworkers",
+        "viaBox": "via Box",
+        "readsAll": "All pages",
+        "nobody": "Nobody yet",
+        "remove": "Remove {name}",
+        "edit": "Edit",
+        "restricted": "Restricted"
     }
 }

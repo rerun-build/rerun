@@ -2,7 +2,11 @@
     "_context": {
         "skill.selfJoin": "Label of a switch on a skill of the Brain: on, a coworker that does not use the skill may add itself to it; off, only an admin adds coworkers.",
         "history.undone": "Badge on a version of a skill: a change made to its files outside the Brain (from a coworker's shell), undone at once.",
-        "history.outside": "Author of a version when no coworker can be named: the change was made to the files outside the Brain."
+        "history.outside": "Author of a version when no coworker can be named: the change was made to the files outside the Brain.",
+        "page.access.label": "Property of a page of the Brain: who may read it (members, Boxes, coworkers).",
+        "page.access.viaBox": "Under a member or coworker already let in because a chosen Box includes them.",
+        "page.access.readsAll": "Under a member whose role runs every Box (Admin, Manager): they read every page, whatever its access.",
+        "page.access.restricted": "Accessible label of a lock on a page not open to the whole workspace."
     },
     "title": "Brain",
     "search": "Search",
@@ -89,7 +93,17 @@
         "deleteBody": "It is deleted for good with its version history.",
         "conflict": "This page changed elsewhere. Tap to load it again.",
         "proposalBanner": "{name} proposes a change",
-        "backlinks": "{count, plural, one {# page links here} other {# pages link here}}"
+        "backlinks": "{count, plural, one {# page links here} other {# pages link here}}",
+        "access": {
+            "label": "Access",
+            "everyone": "Whole workspace",
+            "members": "Members",
+            "coworkers": "Coworkers",
+            "viaBox": "via Box",
+            "readsAll": "All pages",
+            "nobody": "Nobody yet",
+            "restricted": "Restricted"
+        }
     },
     "editor": {
         "placeholder": "Write, or tap + for a block",

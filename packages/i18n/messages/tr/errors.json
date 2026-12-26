@@ -434,6 +434,8 @@
     "shareBrainSkillFailed": "Skill paylaşılamadı",
     "brainSkillAudienceOutdated": "Bir Brain skill'ini kimin kullanacağını seçmek için bu çalışma alanının makinesini güncelleyin.",
     "saveBrainSkillAudienceFailed": "Skill'i kimin kullandığı değiştirilemedi",
+    "brainPageAccessOutdated": "Bir Brain sayfasını kimin okuyacağını seçmek için bu çalışma alanının makinesini güncelleyin.",
+    "saveBrainPageAccessFailed": "Sayfayı kimin okuduğu değiştirilemedi",
     "brainSkillEditorsOutdated": "Coworker'ların bir Brain skill'ini düzenleyebilmesi için bu çalışma alanının makinesini güncelleyin.",
     "saveBrainSkillEditorsFailed": "Skill'i kimin düzenleyebileceği değiştirilemedi",
     "brainSkillComesWithBox": "Bu coworker skill'i Box'ından ya da tüm çalışma alanından alıyor. Brain'den değiştirin.",

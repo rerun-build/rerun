@@ -84,7 +84,17 @@
         "deleteBody": "此頁面將連同版本紀錄永久刪除。",
         "conflict": "此頁面已在別處變更。點一下以重新載入。",
         "proposalBanner": "{name} 提議了一項變更",
-        "backlinks": "{count, plural, other {# 個頁面連結到此處}}"
+        "backlinks": "{count, plural, other {# 個頁面連結到此處}}",
+        "access": {
+            "label": "存取權",
+            "everyone": "整個工作區",
+            "members": "成員",
+            "coworkers": "同事",
+            "viaBox": "透過 Box",
+            "readsAll": "所有頁面",
+            "nobody": "目前沒有",
+            "restricted": "受限"
+        }
     },
     "editor": {
         "placeholder": "輸入內容，或點一下 + 新增區塊",

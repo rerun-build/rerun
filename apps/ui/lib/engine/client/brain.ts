@@ -15,6 +15,7 @@ import {
     type BrainFileMeta,
     type BrainFilesMetaWrite,
     type BrainItemMetaPatch,
+    type BrainPageAccess,
     type BrainPage,
     type BrainPageSummary,
     type BrainPageWrite,
@@ -65,6 +66,11 @@ export async function writeBrainPage(conn: EngineConnection, slug: string, body:
 
 export async function setBrainPageMeta(conn: EngineConnection, slug: string, patch: BrainItemMetaPatch): Promise<BrainPageDetail> {
     return request(conn, `${pagePath(slug)}/meta`, { method: 'PATCH', body: JSON.stringify(patch) }, d => brainPageResponseSchema.parse(d))
+}
+
+// Who reads the page. Coworkers are engine agent ids, members the hub's user ids, Boxes its space ids.
+export async function setBrainPageAccess(conn: EngineConnection, slug: string, access: BrainPageAccess): Promise<BrainPageDetail> {
+    return request(conn, `${pagePath(slug)}/access`, { method: 'PUT', body: JSON.stringify({ access }) }, d => brainPageResponseSchema.parse(d))
 }
 
 export async function deleteBrainPage(conn: EngineConnection, slug: string): Promise<void> {

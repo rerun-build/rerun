@@ -64,7 +64,8 @@ export function BrainNewPage({ draft, boxes, onDraftChange, pages, titles, files
         setCreating(false)
         if (!result.ok) {
             started.current = false
-            setError(errorText(result))
+            // A page the person may not read holds that slug.
+            setError(result.conflict ? t('newPage.exists', { title: trimmed }) : errorText(result))
             return
         }
         onCreated(result.detail)

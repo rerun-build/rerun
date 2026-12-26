@@ -434,6 +434,8 @@
     "shareBrainSkillFailed": "스킬을 공유하지 못했어요",
     "brainSkillAudienceOutdated": "브레인 스킬을 쓸 대상을 고르려면 이 워크스페이스의 머신을 업데이트하세요.",
     "saveBrainSkillAudienceFailed": "스킬을 쓰는 대상을 바꾸지 못했어요",
+    "brainPageAccessOutdated": "브레인 페이지를 읽을 대상을 고르려면 이 워크스페이스의 머신을 업데이트하세요.",
+    "saveBrainPageAccessFailed": "페이지를 읽는 대상을 바꾸지 못했어요",
     "brainSkillEditorsOutdated": "동료가 브레인 스킬을 편집하려면 이 워크스페이스의 머신을 업데이트하세요.",
     "saveBrainSkillEditorsFailed": "스킬을 편집할 수 있는 대상을 바꾸지 못했어요",
     "brainSkillComesWithBox": "이 동료는 자신의 Box 또는 워크스페이스 전체에서 이 스킬을 받아요. 브레인에서 바꿀 수 있어요.",

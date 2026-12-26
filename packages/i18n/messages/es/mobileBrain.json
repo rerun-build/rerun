@@ -84,7 +84,17 @@
         "deleteBody": "Se elimina para siempre con su historial de versiones.",
         "conflict": "Esta página cambió en otro sitio. Toca para recargarla.",
         "proposalBanner": "{name} propone un cambio",
-        "backlinks": "{count, plural, one {# página enlazada} other {# páginas enlazadas}}"
+        "backlinks": "{count, plural, one {# página enlazada} other {# páginas enlazadas}}",
+        "access": {
+            "label": "Acceso",
+            "everyone": "Todo el workspace",
+            "members": "Miembros",
+            "coworkers": "Coworkers",
+            "viaBox": "por Box",
+            "readsAll": "Todas las páginas",
+            "nobody": "Nadie todavía",
+            "restricted": "Restringida"
+        }
     },
     "editor": {
         "placeholder": "Escribe, o toca + para un bloque",

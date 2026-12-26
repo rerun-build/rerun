@@ -371,5 +371,20 @@
             "restoreDescription": "技能将恢复到当时的内容。当前版本会保留在历史记录中。",
             "empty": "此技能还没有记录任何版本。"
         }
+    },
+    "access": {
+        "label": "访问权限",
+        "everyone": "整个工作区",
+        "search": "搜索成员、Boxes、同事",
+        "empty": "未找到结果",
+        "members": "成员",
+        "boxes": "Boxes",
+        "coworkers": "同事",
+        "viaBox": "通过 Box",
+        "readsAll": "所有页面",
+        "nobody": "暂无",
+        "remove": "移除 {name}",
+        "edit": "编辑",
+        "restricted": "受限"
     }
 }

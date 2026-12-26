@@ -434,6 +434,8 @@
     "shareBrainSkillFailed": "Умението не се сподели",
     "brainSkillAudienceOutdated": "Обнови машината на това работно пространство, за да избираш кой ползва умение от Brain.",
     "saveBrainSkillAudienceFailed": "Не се промени кой ползва умението",
+    "brainPageAccessOutdated": "Обнови машината на това работно пространство, за да избираш кой чете страница от Brain.",
+    "saveBrainPageAccessFailed": "Не се промени кой чете страницата",
     "brainSkillEditorsOutdated": "Обнови машината на това работно пространство, за да позволиш на колеги да редактират умение от Brain.",
     "saveBrainSkillEditorsFailed": "Не се промени кой може да редактира умението",
     "brainSkillComesWithBox": "Този колега получава умението от своя Box или от цялото работно пространство. Промени го в Brain.",

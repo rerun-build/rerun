@@ -1,4 +1,4 @@
-import { MESSAGE_NOT_FOUND, messageReactionsSchema, sideQuestionErrorOf, type MessageReaction, sideQuestionReplySchema, type ForemanBrief, type MessageAuthor, type ReasoningEffort, type SideQuestionError, type SideQuestionRequest, type VoiceCall } from '@rerun/contracts'
+import { MESSAGE_NOT_FOUND, messageReactionsSchema, sideQuestionErrorOf, type MessageReaction, sideQuestionReplySchema, type BrainReaderPerson, type ForemanBrief, type MessageAuthor, type ReasoningEffort, type SideQuestionError, type SideQuestionRequest, type VoiceCall } from '@rerun/contracts'
 
 import { pageOfMessages, type EngineMessagePage, type MessagePageQuery } from '../message-page'
 import { engineDeletedMessagesSchema, engineForkedConversationSchema, engineMessagesListSchema, engineSessionSchema, engineSessionsListSchema, type EngineConnection, type EngineForkedConversation, type EngineMessage, type EngineSession, type SessionSource } from '../types'
@@ -75,7 +75,7 @@ export async function deleteSession(conn: EngineConnection, agentId: string, ses
 // the caller can read the `x-session-id` header and pipe the body straight through to the browser.
 // `teamRequests` comes from `offersTeamRequests` on the server: this module also lands in the browser
 // bundle, so it cannot read a workspace's brand itself.
-export async function chat(conn: EngineConnection, agentId: string, params: { sessionId?: string; message: string; connectionId?: string; model?: string; effort?: ReasoningEffort | null; source?: SessionSource; foreman?: ForemanBrief; author?: MessageAuthor; install?: boolean; userLanguage?: string; callableAgentIds?: string[]; permissions?: string[]; hubToken?: string; teamRequests?: boolean; replaceFrom?: string; privateSetup?: boolean; call?: VoiceCall }): Promise<Response> {
+export async function chat(conn: EngineConnection, agentId: string, params: { sessionId?: string; message: string; connectionId?: string; model?: string; effort?: ReasoningEffort | null; source?: SessionSource; foreman?: ForemanBrief; author?: MessageAuthor; install?: boolean; userLanguage?: string; callableAgentIds?: string[]; permissions?: string[]; brainReader?: BrainReaderPerson; hubToken?: string; teamRequests?: boolean; replaceFrom?: string; privateSetup?: boolean; call?: VoiceCall }): Promise<Response> {
     return fetchEngine(`${conn.baseUrl}/agents/${encodeURIComponent(agentId)}/chat`, {
         method: 'POST',
         headers: buildHeaders(conn),

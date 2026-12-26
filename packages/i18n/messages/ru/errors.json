@@ -434,6 +434,8 @@
     "shareBrainSkillFailed": "Не удалось поделиться навыком",
     "brainSkillAudienceOutdated": "Обновите машину этого рабочего пространства, чтобы выбирать, кто использует навык Brain.",
     "saveBrainSkillAudienceFailed": "Не удалось изменить, кто использует навык",
+    "brainPageAccessOutdated": "Обновите машину этого рабочего пространства, чтобы выбирать, кто читает страницу Brain.",
+    "saveBrainPageAccessFailed": "Не удалось изменить, кто читает страницу",
     "brainSkillEditorsOutdated": "Обновите машину этого рабочего пространства, чтобы коллеги могли редактировать навык Brain.",
     "saveBrainSkillEditorsFailed": "Не удалось изменить, кто может редактировать навык",
     "brainSkillComesWithBox": "Этот коллега получает навык от своего Box или от всего рабочего пространства. Измените его в Brain.",

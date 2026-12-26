@@ -371,5 +371,20 @@
             "restoreDescription": "技能將恢復到當時的內容。目前版本會保留在記錄中。",
             "empty": "此技能尚無任何已記錄的版本。"
         }
+    },
+    "access": {
+        "label": "存取權",
+        "everyone": "整個工作區",
+        "search": "搜尋成員、Boxes、同事",
+        "empty": "找不到結果",
+        "members": "成員",
+        "boxes": "Boxes",
+        "coworkers": "同事",
+        "viaBox": "透過 Box",
+        "readsAll": "所有頁面",
+        "nobody": "目前沒有",
+        "remove": "移除 {name}",
+        "edit": "編輯",
+        "restricted": "受限"
     }
 }

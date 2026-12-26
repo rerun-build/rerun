@@ -84,7 +84,17 @@
         "deleteBody": "버전 기록과 함께 영구적으로 삭제돼요.",
         "conflict": "다른 곳에서 이 페이지가 변경됐어요. 탭해서 다시 불러오세요.",
         "proposalBanner": "변경 제안: {name}",
-        "backlinks": "{count, plural, other {#개 페이지가 여기에 링크해요}}"
+        "backlinks": "{count, plural, other {#개 페이지가 여기에 링크해요}}",
+        "access": {
+            "label": "접근 권한",
+            "everyone": "워크스페이스 전체",
+            "members": "멤버",
+            "coworkers": "동료",
+            "viaBox": "Box로 포함",
+            "readsAll": "모든 페이지",
+            "nobody": "아직 아무도 없어요",
+            "restricted": "제한됨"
+        }
     },
     "editor": {
         "placeholder": "입력하거나 +를 탭해 블록 추가",

@@ -84,7 +84,17 @@
         "deleteBody": "Sürüm geçmişiyle birlikte kalıcı olarak silinir.",
         "conflict": "Bu sayfa başka yerde değişti. Yeniden yüklemek için dokunun.",
         "proposalBanner": "{name} bir değişiklik öneriyor",
-        "backlinks": "{count, plural, one {# sayfa buraya bağlanıyor} other {# sayfa buraya bağlanıyor}}"
+        "backlinks": "{count, plural, one {# sayfa buraya bağlanıyor} other {# sayfa buraya bağlanıyor}}",
+        "access": {
+            "label": "Erişim",
+            "everyone": "Tüm çalışma alanı",
+            "members": "Üyeler",
+            "coworkers": "Coworker'lar",
+            "viaBox": "Box ile",
+            "readsAll": "Tüm sayfalar",
+            "nobody": "Henüz kimse yok",
+            "restricted": "Kısıtlı"
+        }
     },
     "editor": {
         "placeholder": "Yazın veya + ile blok ekleyin",

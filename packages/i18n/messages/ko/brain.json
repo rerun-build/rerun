@@ -371,5 +371,20 @@
             "restoreDescription": "스킬이 당시 내용으로 돌아가요. 현재 버전은 기록에 남아요.",
             "empty": "이 스킬에 기록된 버전이 아직 없어요."
         }
+    },
+    "access": {
+        "label": "접근 권한",
+        "everyone": "워크스페이스 전체",
+        "search": "사람, Boxes, 동료 검색",
+        "empty": "결과가 없어요",
+        "members": "멤버",
+        "boxes": "Boxes",
+        "coworkers": "동료",
+        "viaBox": "Box로 포함",
+        "readsAll": "모든 페이지",
+        "nobody": "아직 아무도 없어요",
+        "remove": "{name} 제거",
+        "edit": "편집",
+        "restricted": "제한됨"
     }
 }

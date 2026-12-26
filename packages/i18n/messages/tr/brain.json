@@ -371,5 +371,20 @@
             "restoreDescription": "Skill, o zamanki haline döner. Geçerli sürüm geçmişte kalır.",
             "empty": "Bu skill için henüz kayıtlı sürüm yok."
         }
+    },
+    "access": {
+        "label": "Erişim",
+        "everyone": "Tüm çalışma alanı",
+        "search": "Kişi, Boxes, coworker arayın",
+        "empty": "Sonuç yok",
+        "members": "Üyeler",
+        "boxes": "Boxes",
+        "coworkers": "Coworker'lar",
+        "viaBox": "Box ile",
+        "readsAll": "Tüm sayfalar",
+        "nobody": "Henüz kimse yok",
+        "remove": "{name} öğesini kaldır",
+        "edit": "Düzenle",
+        "restricted": "Kısıtlı"
     }
 }

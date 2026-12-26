@@ -434,6 +434,8 @@
     "shareBrainSkillFailed": "تعذّرت مشاركة المهارة",
     "brainSkillAudienceOutdated": "حدّث جهاز مساحة العمل هذه لتختار من يستخدم مهارة من Brain.",
     "saveBrainSkillAudienceFailed": "تعذّر تغيير من يستخدم المهارة",
+    "brainPageAccessOutdated": "حدّث جهاز مساحة العمل هذه لتختار من يقرأ صفحة من Brain.",
+    "saveBrainPageAccessFailed": "تعذّر تغيير من يقرأ الصفحة",
     "brainSkillEditorsOutdated": "حدّث جهاز مساحة العمل هذه ليتمكن الزملاء من تعديل مهارة من Brain.",
     "saveBrainSkillEditorsFailed": "تعذّر تغيير من يمكنه تعديل المهارة",
     "brainSkillComesWithBox": "يحصل هذا الزميل على المهارة من الـ Box الخاص به أو من مساحة العمل كلها. غيّر ذلك في Brain.",

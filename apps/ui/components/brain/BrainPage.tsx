@@ -3,13 +3,15 @@
 import { useErrorText } from '@/hooks/useErrorText'
 import { BrainEditor, type BrainEditorHandle } from '@/components/brain/editor/BrainEditor'
 import { BrainFilingProperties, useBrainAuthorLabel, useFilingCrumbs } from '@/components/brain/BrainItemProperties'
+import { BrainAccessProperty } from '@/components/brain/BrainPageAccess'
 import { PageColumn, PageProperty, PageTitle, PageTypeIcon, PageTypeSelect, UnconfirmedSections } from '@/components/brain/BrainPageParts'
 import { BrainTopBar } from '@/components/brain/BrainTopBar'
 import type { SharedFileRef } from '@/components/brain/useSharedFilesTree'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import { confirmBrainSectionsAction, setBrainPageMetaAction } from '@/app/api/_actions/brain.actions'
+import { confirmBrainSectionsAction, setBrainPageAccessAction, setBrainPageMetaAction } from '@/app/api/_actions/brain.actions'
+import { useCan } from '@/hooks/useCan'
 import { useBrainAutosave, type AutosaveStatus } from '@/hooks/useBrainAutosave'
 import { addedByOf, type BrainFiling } from '@/lib/brain/items'
 import { brainSourceLabels } from '@/lib/brain/labels'
@@ -18,7 +20,7 @@ import type { BrainPageDetail } from '@/lib/engine/client'
 import { ChevronRightIcon, CopyIcon, EllipsisIcon, HistoryIcon, Trash2Icon } from '@/lib/icons'
 import { shortRelativeTime } from '@/lib/time'
 import { cn } from '@/lib/utils'
-import type { BrainItemMetaPatch, BrainPage as BrainPageData, BrainPageSummary, BrainPageType, BrainProposal } from '@rerun/contracts'
+import { latestSaves, type BrainAccessMember, type BrainItemMetaPatch, type BrainPageAccess, type BrainPage as BrainPageData, type BrainPageSummary, type BrainPageType, type BrainProposal } from '@rerun/contracts'
 import { Badge } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
@@ -31,6 +33,8 @@ type BrainPageProps = {
     files: SharedFileRef[]
     proposal: BrainProposal | null
     filing: BrainFiling
+    // Null while the engine does not keep who reads a page, or the members could not be read.
+    accessMembers: BrainAccessMember[] | null
     tagSuggestions: string[]
     onOpenPage: (slug: string) => void
     onOpenFile: (path: string) => void
@@ -75,7 +79,7 @@ function Backlinks({ links, onOpenPage }: { links: BrainPageData['backlinks']; o
 
 // A brain page is its own editor: the title, the type and the body are typed in place and saved as
 // they change, the way Notion does it.
-export function BrainPage({ detail, pages, titles, files, proposal, filing, tagSuggestions, onOpenPage, onOpenFile, onReviewProposals, onSaved, onHistory, onDelete }: BrainPageProps) {
+export function BrainPage({ detail, pages, titles, files, proposal, filing, accessMembers, tagSuggestions, onOpenPage, onOpenFile, onReviewProposals, onSaved, onHistory, onDelete }: BrainPageProps) {
     const t = useTranslations('brain')
     const authorLabel = useBrainAuthorLabel()
     const tPage = useTranslations('brain.page')
@@ -94,6 +98,31 @@ export function BrainPage({ detail, pages, titles, files, proposal, filing, tagS
     const filingCrumbs = useFilingCrumbs()
     // Shown at once, then replaced by what the engine kept; put back if it refused.
     const [filed, setFiled] = useState({ tags: page.tags, spaceId: page.spaceId })
+    const [access, setAccess] = useState<BrainPageAccess>(page.access)
+    const canChooseReaders = useCan('brain.approve')
+
+    // Several ticks in a row: each is saved after the one before, and only the newest answer decides what
+    // the badges show. A refusal puts back what the engine last kept.
+    const [saveAccess] = useState(latestSaves)
+    const keptAccess = useRef(page.access)
+
+    const changeAccess = async (next: BrainPageAccess) => {
+        setAccess(next)
+        const saved = await saveAccess(async () => {
+            const result = await setBrainPageAccessAction(page.slug, next)
+            if (result.ok) {
+                keptAccess.current = result.value.page.access
+                onSaved(result.value)
+            }
+            return result
+        })
+        if (saved.superseded) return
+        if (saved.value.ok) setAccess(saved.value.value.page.access)
+        else {
+            setAccess(keptAccess.current)
+            toast.error(errorText(saved.value))
+        }
+    }
 
     const file = async (patch: BrainItemMetaPatch) => {
         const previous = filed
@@ -213,6 +242,7 @@ export function BrainPage({ detail, pages, titles, files, proposal, filing, tagS
 
                     <div className="mt-4 space-y-0.5 border-b border-border pb-4">
                         <BrainFilingProperties spaceId={filed.spaceId} tags={filed.tags} author={addedByOf(page)} filing={filing} suggestions={tagSuggestions} onChange={patch => void file(patch)} />
+                        {accessMembers && <BrainAccessProperty access={access} directory={{ boxes: filing.boxes, coworkers: filing.coworkers, members: accessMembers }} onChange={canChooseReaders ? next => void changeAccess(next) : undefined} />}
                         <PageProperty label={tPage('type')}>
                             <PageTypeSelect
                                 value={type}

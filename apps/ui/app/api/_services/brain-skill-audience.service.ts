@@ -28,8 +28,8 @@ export async function readAudienceDirectory(workspaceId: number): Promise<Audien
     return { coworkers, boxes: (spaces.data ?? []).map(space => ({ id: space.id, name: space.name?.trim() || null })) }
 }
 
-const engineToHub = (directory: AudienceDirectory) => new Map(directory.coworkers.map(coworker => [coworker.engineAgentId, coworker.id]))
-const hubToEngine = (directory: AudienceDirectory) => new Map(directory.coworkers.map(coworker => [coworker.id, coworker.engineAgentId]))
+export const engineToHub = (directory: AudienceDirectory) => new Map(directory.coworkers.map(coworker => [coworker.engineAgentId, coworker.id]))
+export const hubToEngine = (directory: AudienceDirectory) => new Map(directory.coworkers.map(coworker => [coworker.id, coworker.engineAgentId]))
 
 // The skill as the screen reads it: its audience and its editors in the hub's ids.
 export function hubSkillOf(skill: BrainSkill, directory: AudienceDirectory): BrainSkill {

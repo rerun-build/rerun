@@ -434,6 +434,8 @@
     "shareBrainSkillFailed": "Không thể chia sẻ skill",
     "brainSkillAudienceOutdated": "Hãy cập nhật máy của workspace để chọn ai dùng một skill của Brain.",
     "saveBrainSkillAudienceFailed": "Không thể thay đổi người dùng skill",
+    "brainPageAccessOutdated": "Hãy cập nhật máy của workspace để chọn ai đọc một trang của Brain.",
+    "saveBrainPageAccessFailed": "Không thể thay đổi người đọc trang",
     "brainSkillEditorsOutdated": "Hãy cập nhật máy của workspace để coworker có thể sửa một skill của Brain.",
     "saveBrainSkillEditorsFailed": "Không thể thay đổi người được sửa skill",
     "brainSkillComesWithBox": "Coworker này nhận skill từ Box của nó hoặc từ cả workspace. Hãy thay đổi trong Brain.",

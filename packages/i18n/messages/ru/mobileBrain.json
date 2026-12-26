@@ -84,7 +84,17 @@
         "deleteBody": "Она будет удалена навсегда вместе с историей версий.",
         "conflict": "Страница изменена в другом месте. Нажмите, чтобы загрузить заново.",
         "proposalBanner": "{name} предлагает изменение",
-        "backlinks": "{count, plural, one {# ссылка} few {# ссылки} many {# ссылок} other {# ссылки}}"
+        "backlinks": "{count, plural, one {# ссылка} few {# ссылки} many {# ссылок} other {# ссылки}}",
+        "access": {
+            "label": "Доступ",
+            "everyone": "Всё рабочее пространство",
+            "members": "Участники",
+            "coworkers": "Коллеги",
+            "viaBox": "через Box",
+            "readsAll": "Все страницы",
+            "nobody": "Пока никто",
+            "restricted": "Ограничена"
+        }
     },
     "editor": {
         "placeholder": "Пишите или + для блока",

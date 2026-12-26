@@ -1,8 +1,9 @@
 import 'server-only'
 
-import { FULL_ACCESS, canInBox, isPermissionKey, permissionBoxLevel, permissionOpen, type PermissionKey } from '@rerun/contracts'
+import { FULL_ACCESS, canInBox, isPermissionKey, permissionBoxLevel, permissionOpen, type BrainReaderPerson, type PermissionKey } from '@rerun/contracts'
 
 import { MissingPermissionError, actorPermissions, assertAgentAccess, assertSpaceAccess, callableEngineAgentIds, can, managesEveryBox, spaceAccessMap, type AccessedAgent, type Actor, type BoxAccess } from '@/app/api/_auth/access'
+import { brainReaderOf } from '@/app/api/_auth/brain-reader'
 import { contextPermissions, requireWorkspaceContext, type WorkspaceContext } from '@/app/api/_auth/ownership'
 import { mintForemanHubToken } from '@/lib/foreman/hub-token'
 import type { ErrorCode } from '@/lib/i18n/action-error'
@@ -82,20 +83,20 @@ export function appConnectNeed(actor: Actor | undefined): 'manage' | 'apps.conne
     return actor?.kind === 'workspace' ? 'manage' : 'apps.connect'
 }
 
-export type PersonRun = { callableAgentIds?: string[]; permissions?: string[]; hubToken?: string }
+export type PersonRun = { callableAgentIds?: string[]; permissions?: string[]; hubToken?: string; brainReader?: BrainReaderPerson }
 
 // What a run started in someone's name is handed with its message: the coworkers they reach, what their
 // role holds once the organization's switches cap it (the engine's own tools, the Brain first, never ask
-// the hub), and a token the engine hands back on the hub calls of the run and of every coworker it calls,
-// so the hub acts as them. The workspace (an API key) is nobody: the run keeps the rights of the
-// coworker's Box.
+// the hub), the pages of the Brain they read, and a token the engine hands back on the hub calls of the
+// run and of every coworker it calls, so the hub acts as them. The workspace (an API key) is nobody: the
+// run keeps the rights of the coworker's Box.
 export async function personRunParams(actor: Actor): Promise<PersonRun> {
     const callableAgentIds = await callableEngineAgentIds(actor)
     if (actor.kind !== 'user') return { callableAgentIds }
-    const features = await featuresForActor(actor)
+    const [features, brainReader] = await Promise.all([featuresForActor(actor), brainReaderOf(actor)])
     const permissions = [...actorPermissions(actor)].filter(key => permissionOpen(features, key))
     const hubToken = mintForemanHubToken(actor.workspaceId, actor.userId) ?? undefined
-    return { callableAgentIds, permissions, ...(hubToken ? { hubToken } : {}) }
+    return { callableAgentIds, permissions, brainReader, ...(hubToken ? { hubToken } : {}) }
 }
 
 // The same run, in the Box of the coworker it runs: a permission of a Box the person does not reach at

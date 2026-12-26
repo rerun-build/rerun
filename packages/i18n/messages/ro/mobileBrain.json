@@ -84,7 +84,17 @@
         "deleteBody": "Este ștearsă definitiv, împreună cu istoricul versiunilor.",
         "conflict": "Pagina a fost modificată în altă parte. Atingeți pentru a o reîncărca.",
         "proposalBanner": "{name} propune o modificare",
-        "backlinks": "{count, plural, one {# pagină legată} few {# pagini legate} other {# de pagini legate}}"
+        "backlinks": "{count, plural, one {# pagină legată} few {# pagini legate} other {# de pagini legate}}",
+        "access": {
+            "label": "Acces",
+            "everyone": "Tot spațiul de lucru",
+            "members": "Membri",
+            "coworkers": "Coworkeri",
+            "viaBox": "prin Box",
+            "readsAll": "Toate paginile",
+            "nobody": "Încă nimeni",
+            "restricted": "Restricționată"
+        }
     },
     "editor": {
         "placeholder": "Scrieți sau atingeți + pentru un bloc",

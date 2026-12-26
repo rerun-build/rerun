@@ -84,7 +84,17 @@
         "deleteBody": "Trang này sẽ bị xóa vĩnh viễn cùng lịch sử phiên bản.",
         "conflict": "Trang này đã đổi ở nơi khác. Chạm để tải lại.",
         "proposalBanner": "{name} đề xuất một thay đổi",
-        "backlinks": "{count, plural, other {# trang liên kết đến đây}}"
+        "backlinks": "{count, plural, other {# trang liên kết đến đây}}",
+        "access": {
+            "label": "Quyền truy cập",
+            "everyone": "Toàn bộ workspace",
+            "members": "Thành viên",
+            "coworkers": "Coworker",
+            "viaBox": "qua Box",
+            "readsAll": "Mọi trang",
+            "nobody": "Chưa có ai",
+            "restricted": "Bị giới hạn"
+        }
     },
     "editor": {
         "placeholder": "Viết hoặc chạm + để thêm khối",

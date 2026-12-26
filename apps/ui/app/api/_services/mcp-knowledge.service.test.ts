@@ -27,6 +27,7 @@ const mocks = vi.hoisted(() => ({
     setBrainPageMeta: vi.fn(),
     setBrainFileMeta: vi.fn(),
     deleteBrainPage: vi.fn(),
+    brainReaderOf: vi.fn(),
 }))
 
 class EngineRequestError extends Error {
@@ -42,6 +43,7 @@ vi.mock('./chat.service', () => ({ resolveAgentTarget: mocks.resolveAgentTarget 
 vi.mock('./workspace-engine.service', async () => ({ getWorkspaceConnection: mocks.getWorkspaceConnection, ...(await import('./no-engine-error')) }))
 vi.mock('./mcp-conversations.service', () => ({ dispatchConversationTool: mocks.dispatchConversationTool }))
 vi.mock('@/app/api/_auth/access', () => ({ visibleSpaceIds: mocks.visibleSpaceIds, assertSpaceAccess: mocks.assertSpaceAccess }))
+vi.mock('@/app/api/_auth/brain-reader', () => ({ brainReaderOf: mocks.brainReaderOf }))
 vi.mock('@/lib/mcp/member', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/mcp/member')>()), memberEmailOf: mocks.memberEmailOf }))
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: vi.fn(async () => ({ name: 'Nordlys' })) }))
 vi.mock('@/lib/engine/client', () => ({
@@ -201,6 +203,17 @@ describe('the Brain', () => {
 
         await expect(dispatchKnowledgeTool(MEMBER, 'list_brain_pages', { spaceId: 'box-hr' })).resolves.toEqual({ pages: [] })
         await expect(dispatchKnowledgeTool(MEMBER, 'list_brain_pages', { type: 'offering' })).resolves.toMatchObject({ pages: [{ slug: 'pricing' }] })
+    })
+
+    it('reads the Brain as the member behind the key, and every page for a key of the workspace', async () => {
+        const reader = { id: 'u-ada', all: false, boxes: ['box-sales'] }
+        mocks.brainReaderOf.mockResolvedValueOnce(reader)
+        mocks.listBrainPages.mockResolvedValue([])
+        await dispatchKnowledgeTool(MEMBER, 'list_brain_pages', {})
+        expect(mocks.listBrainPages).toHaveBeenLastCalledWith({ ...conn, brainReader: reader })
+        await dispatchKnowledgeTool(WORKSPACE, 'list_brain_pages', {})
+        expect(mocks.listBrainPages).toHaveBeenLastCalledWith(conn)
+        expect(mocks.brainReaderOf).toHaveBeenCalledTimes(1)
     })
 
     it('searches the Brain, a page filed under a Box the caller cannot open reading as filed for everyone', async () => {

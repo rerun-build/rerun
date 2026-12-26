@@ -4,6 +4,7 @@ import type { BrainNewPageDraft } from '@/components/brain/BrainNewPage'
 import { useBoxLabel } from '@/components/brain/BrainItemProperties'
 import { BrainTabBar, BrainTabPanel } from '@/components/brain/BrainTabBar'
 import { Chevron, Count, EmptyLine, FolderRows, SectionHeader, SHOWN_WITHOUT_HOVER, SidebarRow, fileIcon } from '@/components/brain/BrainSidebarRows'
+import { RestrictedMark } from '@/components/brain/BrainPageAccess'
 import { brainTabFor, brainTabOf, type BrainSelection, type BrainTabValue } from '@/components/brain/selection'
 import type { SharedFilesTree } from '@/components/brain/useSharedFilesTree'
 import { Button } from '@/components/ui/button'
@@ -111,6 +112,7 @@ export function BrainSidebar({ pages, skills = NO_SKILLS, skillsAvailable = fals
             depth={depth}
             leading={depth > 0 ? <span className="w-3.5 shrink-0" /> : undefined}
             active={isSelected(page)}
+            trailing={page.access && <RestrictedMark />}
             onClick={() => onSelect({ kind: 'page', slug: page.slug })}
         />
     )

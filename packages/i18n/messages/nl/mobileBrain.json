@@ -84,7 +84,17 @@
         "deleteBody": "Hij wordt definitief verwijderd, samen met zijn versiegeschiedenis.",
         "conflict": "Deze pagina is elders gewijzigd. Tik om opnieuw te laden.",
         "proposalBanner": "{name} stelt een wijziging voor",
-        "backlinks": "{count, plural, one {# pagina verwijst hiernaar} other {# pagina's verwijzen hiernaar}}"
+        "backlinks": "{count, plural, one {# pagina verwijst hiernaar} other {# pagina's verwijzen hiernaar}}",
+        "access": {
+            "label": "Toegang",
+            "everyone": "Hele workspace",
+            "members": "Leden",
+            "coworkers": "Coworkers",
+            "viaBox": "via Box",
+            "readsAll": "Alle pagina's",
+            "nobody": "Nog niemand",
+            "restricted": "Beperkt"
+        }
     },
     "editor": {
         "placeholder": "Schrijf, of tik op + voor een blok",

@@ -371,5 +371,20 @@
             "restoreDescription": "Skill-ul revine la ce conținea atunci. Versiunea curentă rămâne în istoric.",
             "empty": "Nicio versiune înregistrată încă pentru acest skill."
         }
+    },
+    "access": {
+        "label": "Acces",
+        "everyone": "Tot spațiul de lucru",
+        "search": "Căutați persoane, Boxes, coworkeri",
+        "empty": "Niciun rezultat",
+        "members": "Membri",
+        "boxes": "Boxes",
+        "coworkers": "Coworkeri",
+        "viaBox": "prin Box",
+        "readsAll": "Toate paginile",
+        "nobody": "Încă nimeni",
+        "remove": "Eliminați {name}",
+        "edit": "Editați",
+        "restricted": "Restricționată"
     }
 }

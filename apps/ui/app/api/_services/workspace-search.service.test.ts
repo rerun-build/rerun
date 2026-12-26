@@ -46,7 +46,7 @@ describe('searchWorkspaceContent', () => {
             ],
         })
         const answer = await searchWorkspaceContent(ctx, '  boost ')
-        expect(mocks.searchWorkspace).toHaveBeenCalledWith({ baseUrl: 'http://box' }, 'boost', ['eng-ada'], undefined)
+        expect(mocks.searchWorkspace).toHaveBeenCalledWith({ baseUrl: 'http://box', brainReader: { id: 'u1', all: false, boxes: ['growth'] } }, 'boost', ['eng-ada'], undefined)
         expect(mocks.selectMany).toHaveBeenCalledWith({}, 'agents', ['id', 'engine_agent_id', 'space_id'], { workspace_id: 7, kind: 'coworker' })
         expect(answer).toEqual({
             truncated: false,

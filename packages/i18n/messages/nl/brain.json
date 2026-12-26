@@ -371,5 +371,20 @@
             "restoreDescription": "De skill gaat terug naar wat er toen stond. De huidige versie blijft in de geschiedenis.",
             "empty": "Nog geen versie opgeslagen voor deze skill."
         }
+    },
+    "access": {
+        "label": "Toegang",
+        "everyone": "Hele workspace",
+        "search": "Zoek personen, Boxes, coworkers",
+        "empty": "Niets gevonden",
+        "members": "Leden",
+        "boxes": "Boxes",
+        "coworkers": "Coworkers",
+        "viaBox": "via Box",
+        "readsAll": "Alle pagina's",
+        "nobody": "Nog niemand",
+        "remove": "{name} verwijderen",
+        "edit": "Bewerken",
+        "restricted": "Beperkt"
     }
 }

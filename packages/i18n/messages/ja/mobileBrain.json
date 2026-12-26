@@ -84,7 +84,17 @@
         "deleteBody": "バージョン履歴とともに完全に削除されます。",
         "conflict": "このページは別の場所で変更されました。タップして再読み込みします。",
         "proposalBanner": "{name}が変更を提案しています",
-        "backlinks": "{count, plural, other {#ページからリンクされています}}"
+        "backlinks": "{count, plural, other {#ページからリンクされています}}",
+        "access": {
+            "label": "アクセス",
+            "everyone": "ワークスペース全体",
+            "members": "メンバー",
+            "coworkers": "コワーカー",
+            "viaBox": "Box経由",
+            "readsAll": "すべてのページ",
+            "nobody": "まだ誰もいません",
+            "restricted": "制限付き"
+        }
     },
     "editor": {
         "placeholder": "入力するか、+でブロックを追加",

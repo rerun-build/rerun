@@ -434,6 +434,8 @@
     "shareBrainSkillFailed": "Kan de skill niet delen",
     "brainSkillAudienceOutdated": "Werk de machine van deze workspace bij om te kiezen wie een skill van het Brain gebruikt.",
     "saveBrainSkillAudienceFailed": "Kon niet wijzigen wie de skill gebruikt",
+    "brainPageAccessOutdated": "Werk de machine van deze workspace bij om te kiezen wie een pagina van het Brain leest.",
+    "saveBrainPageAccessFailed": "Kon niet wijzigen wie de pagina leest",
     "brainSkillEditorsOutdated": "Werk de machine van deze workspace bij zodat coworkers een skill van het Brain kunnen bewerken.",
     "saveBrainSkillEditorsFailed": "Kon niet wijzigen wie de skill mag bewerken",
     "brainSkillComesWithBox": "Deze coworker krijgt de skill via zijn Box of de hele workspace. Wijzig dit in het Brain.",

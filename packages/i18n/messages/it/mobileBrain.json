@@ -84,7 +84,17 @@
         "deleteBody": "Viene eliminata per sempre insieme alla cronologia delle versioni.",
         "conflict": "Questa pagina è cambiata altrove. Tocca per ricaricarla.",
         "proposalBanner": "{name} propone una modifica",
-        "backlinks": "{count, plural, one {# pagina rimanda qui} other {# pagine rimandano qui}}"
+        "backlinks": "{count, plural, one {# pagina rimanda qui} other {# pagine rimandano qui}}",
+        "access": {
+            "label": "Accesso",
+            "everyone": "Tutto il workspace",
+            "members": "Membri",
+            "coworkers": "Coworker",
+            "viaBox": "tramite Box",
+            "readsAll": "Tutte le pagine",
+            "nobody": "Ancora nessuno",
+            "restricted": "Riservata"
+        }
     },
     "editor": {
         "placeholder": "Scrivi, oppure tocca + per un blocco",

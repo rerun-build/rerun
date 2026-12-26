@@ -1,6 +1,7 @@
 'use client'
 
 import { TagBadge, useBoxLabel } from '@/components/brain/BrainItemProperties'
+import { RestrictedMark } from '@/components/brain/BrainPageAccess'
 import { PageColumn } from '@/components/brain/BrainPageParts'
 import { BrainTopBar } from '@/components/brain/BrainTopBar'
 import type { BrainSelection } from '@/components/brain/selection'
@@ -12,7 +13,7 @@ import { filesOfBox, pagesOfBox, type BrainPageSummary } from '@rerun/contracts'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
 import { useTranslations } from 'next-intl'
 
-type Row = { key: string; icon: LucideIcon; title: string; tags: string[]; open: BrainSelection }
+type Row = { key: string; icon: LucideIcon; title: string; tags: string[]; restricted?: boolean; open: BrainSelection }
 
 function ItemRow({ row, onSelect }: { row: Row; onSelect: (selection: BrainSelection) => void }) {
     const Glyph = row.icon
@@ -20,6 +21,7 @@ function ItemRow({ row, onSelect }: { row: Row; onSelect: (selection: BrainSelec
         <button type="button" onClick={() => onSelect(row.open)} className="flex w-full items-center gap-3 py-2.5 text-start text-sm transition-colors hover:bg-accent/40">
             <Glyph className="size-4 shrink-0 text-muted-foreground" />
             <span className="min-w-0 flex-1 truncate">{row.title}</span>
+            {row.restricted && <RestrictedMark />}
             <span className="flex shrink-0 gap-1 max-sm:hidden">
                 {row.tags.map(tag => (
                     <TagBadge key={tag} tag={tag} />
@@ -38,7 +40,7 @@ export function BrainBoxView({ spaceId, pages, filing, onSelect, onImport }: { s
     const coworkers = filing.coworkers.filter(coworker => coworker.spaceId === spaceId)
     const files = filesOfBox(spaceId, filing.files)
     const rows: Row[] = [
-        ...pagesOfBox(spaceId, pages, filing.boxes).map(page => ({ key: `page:${page.slug}`, icon: BRAIN_PAGE_ICONS[page.type], title: page.title, tags: page.tags, open: { kind: 'page', slug: page.slug } as const })),
+        ...pagesOfBox(spaceId, pages, filing.boxes).map(page => ({ key: `page:${page.slug}`, icon: BRAIN_PAGE_ICONS[page.type], title: page.title, tags: page.tags, restricted: page.access !== null, open: { kind: 'page', slug: page.slug } as const })),
         ...files.map(file => {
             const folder = file.kind === 'dir'
             const icon = folder ? FolderIcon : file.path.toLowerCase().endsWith('.zip') ? ArchiveIcon : FileIcon

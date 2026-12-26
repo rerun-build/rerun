@@ -84,7 +84,17 @@
         "deleteBody": "تُحذف نهائيًا مع سجل إصداراتها.",
         "conflict": "تغيّرت هذه الصفحة في مكان آخر. المس لإعادة تحميلها.",
         "proposalBanner": "{name} يقترح تعديلًا",
-        "backlinks": "{count, plural, one {صفحة} two {صفحتان} few {# صفحات} other {# صفحة}}"
+        "backlinks": "{count, plural, one {صفحة} two {صفحتان} few {# صفحات} other {# صفحة}}",
+        "access": {
+            "label": "الوصول",
+            "everyone": "مساحة العمل كلها",
+            "members": "الأعضاء",
+            "coworkers": "الزملاء",
+            "viaBox": "عبر Box",
+            "readsAll": "كل الصفحات",
+            "nobody": "لا أحد بعد",
+            "restricted": "مقيّدة"
+        }
     },
     "editor": {
         "placeholder": "اكتب، أو المس + لإضافة كتلة",

@@ -38,6 +38,8 @@ const rows = vi.hoisted(() => ({ spaces: [] as unknown[], agents: [] as unknown[
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMany: async (_client: unknown, table: string) => ({ data: table === 'spaces' ? rows.spaces : rows.agents }) }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }))
 vi.mock('@/app/api/_auth/workspace-target', () => ({ requireWorkspaceConnection: vi.fn() }))
+vi.mock('@/app/api/_auth/brain-reader', () => ({ brainReaderOf: async () => undefined }))
+vi.mock('@/app/api/_services/brain-page-access.service', () => ({ hubPagesOf: async (_id: number, pages: unknown) => pages, hubDetailOf: async (_id: number, detail: unknown) => detail, readAccessDirectory: vi.fn(), saveBrainPageAccess: vi.fn() }))
 vi.mock('@/app/api/_services/workspace-engine.service', async () => ({ ...(await import('@/app/api/_services/no-engine-error')), getWorkspaceConnection: vi.fn() }))
 vi.mock('@/app/api/_services/file.service', () => ({ saveTextFile: vi.fn() }))
 vi.mock('@/lib/engine/client', () => ({
@@ -64,6 +66,7 @@ vi.mock('@/lib/engine/client', () => ({
     supportsBrainSkillAudience: vi.fn(async () => true),
     supportsBrainSkillEditors: vi.fn(async () => true),
     supportsBrainSkillHistory: vi.fn(async () => true),
+    supportsBrainPageAccess: vi.fn(async () => true),
     updateBrainSkill: vi.fn(),
     listBrainSkillRevisions: vi.fn(),
     revertBrainSkill: vi.fn(),
@@ -177,6 +180,7 @@ describe('the Boxes the Brain files under', () => {
             audienceAvailable: true,
             editorsAvailable: true,
             historyAvailable: true,
+            pageAccessAvailable: true,
         })
         expect(syncCoworkerBoxes).toHaveBeenCalledWith(7)
     })
@@ -214,9 +218,10 @@ describe('the Boxes the Brain files under', () => {
     })
 
     it('files an import as the person who made it', async () => {
+        vi.mocked(getWorkspaceConnection).mockResolvedValueOnce(conn)
         vi.mocked(engine.setBrainFileMeta).mockResolvedValue([])
         await expect(setBrainFilesMetaAction({ paths: ['brand-kit', 'brand-kit/logo.svg'], tags: ['brand'], spaceId: 'b2' })).resolves.toEqual({ ok: true, value: [] })
-        expect(engine.setBrainFileMeta).toHaveBeenCalledWith(undefined, { paths: ['brand-kit', 'brand-kit/logo.svg'], tags: ['brand'], spaceId: 'b2', author: 'user:theo@example.com' })
+        expect(engine.setBrainFileMeta).toHaveBeenCalledWith(conn, { paths: ['brand-kit', 'brand-kit/logo.svg'], tags: ['brand'], spaceId: 'b2', author: 'user:theo@example.com' })
     })
 })
 

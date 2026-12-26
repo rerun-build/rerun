@@ -84,7 +84,17 @@
         "deleteBody": "Sie wird endgültig mit ihrem Versionsverlauf gelöscht.",
         "conflict": "Diese Seite wurde anderswo geändert. Tippe, um sie neu zu laden.",
         "proposalBanner": "{name} schlägt eine Änderung vor",
-        "backlinks": "{count, plural, one {# Seite verlinkt hierher} other {# Seiten verlinken hierher}}"
+        "backlinks": "{count, plural, one {# Seite verlinkt hierher} other {# Seiten verlinken hierher}}",
+        "access": {
+            "label": "Zugriff",
+            "everyone": "Ganzer Workspace",
+            "members": "Mitglieder",
+            "coworkers": "Coworker",
+            "viaBox": "über Box",
+            "readsAll": "Alle Seiten",
+            "nobody": "Noch niemand",
+            "restricted": "Eingeschränkt"
+        }
     },
     "editor": {
         "placeholder": "Schreibe oder + für Block",

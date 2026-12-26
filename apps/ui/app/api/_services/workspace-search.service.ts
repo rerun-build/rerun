@@ -1,4 +1,5 @@
 import { actorFromContext, keepVisible, visibleSpaceIds } from '@/app/api/_auth/access'
+import { brainReaderOf } from '@/app/api/_auth/brain-reader'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import { searchWorkspace } from '@/lib/engine/client'
@@ -20,11 +21,11 @@ export async function searchWorkspaceContent(ctx: WorkspaceContext, query: strin
     if (q.length < WORKSPACE_SEARCH_MIN_CHARS) return NOTHING
     if (q.length > WORKSPACE_SEARCH_MAX_CHARS) return { ...NOTHING, unavailable: true }
     const actor = actorFromContext(ctx)
-    const [{ data, error }, spaces, features] = await Promise.all([selectMany(ctx.supabase, 'agents', ['id', 'engine_agent_id', 'space_id'] as const, { workspace_id: ctx.workspace.id, kind: 'coworker' }), visibleSpaceIds(actor), featuresForActor(actor)])
+    const [{ data, error }, spaces, features, brainReader] = await Promise.all([selectMany(ctx.supabase, 'agents', ['id', 'engine_agent_id', 'space_id'] as const, { workspace_id: ctx.workspace.id, kind: 'coworker' }), visibleSpaceIds(actor), featuresForActor(actor), brainReaderOf(actor)])
     if (error) throw error
     const appIdOf = new Map(keepVisible(data ?? [], spaces, agent => agent.space_id).flatMap(agent => (agent.engine_agent_id ? [[agent.engine_agent_id, agent.id] as const] : [])))
     try {
-        const conn = await getWorkspaceConnection(ctx.workspace.id)
+        const conn = { ...(await getWorkspaceConnection(ctx.workspace.id)), brainReader }
         const result = await searchWorkspace(conn, q, [...appIdOf.keys()], signal)
         const hits = result.hits.flatMap((hit): WorkspaceSearchHit[] => {
             if (!('agentId' in hit) || hit.agentId === null) return [hit]

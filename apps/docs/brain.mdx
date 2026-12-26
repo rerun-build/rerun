@@ -63,6 +63,7 @@ A page is a document you edit in place, and it saves as you type (**Saving…**,
 - A table a coworker writes (prices, a schedule, a comparison) shows as a table. Click a cell to change its text; the page keeps the table in Markdown, as coworkers read it. A wide table scrolls sideways.
 - Change the **Type** of the page from its properties, which also show its **Sources** and when it was **Last edited**, and by whom.
 - File it under a **Box** and give it **Tags** from the same properties. See [Filed by Box](#filed-by-box).
+- Choose who reads it from **Access**. See [Who reads a page](#who-reads-a-page).
 
 From the **More** menu of a page: **Copy link**, **Version history** or **Delete**. Deleting a page erases it for good, with its version history: coworkers stop reading it, and the pages linking to it lose the link. The [nightly backups](/concepts#backups) still hold it until they expire, after 7 days (4 weeks for the backup of the night from Saturday to Sunday).
 
@@ -110,13 +111,34 @@ There is one Brain per workspace, but every page and every file of the shared fo
 - **Tags**: free words like `#acme` or `#pricing`, added from the page or the file with **Add tag**. Coworkers tag what they write, and you can add or remove tags.
 - **Added by**: who first put it in the Brain: the Chief of Staff (under the name you gave it), a coworker, the routine that produced it (shown with its coworker), the person, or the website import. It stays the same after later edits. A file a coworker or a routine writes in the shared folder, with a tool, a command or a script, is added under its name once the run is over.
 
-Filing never hides anything: every coworker can still read every page and every file. A coworker reads the pages of its own Box first, its index lists them on top, and it can keep a search to its Box or to some tags when the whole Brain is too broad.
+Filing hides nothing: a coworker reads the pages of its own Box first, its index lists them on top, and it can keep a search to its Box or to some tags when the whole Brain is too broad.
 
 Moving a coworker to another Box leaves what it already added where it was; what it adds next goes under its new Box. A page filed under a Box you cannot open shows under **Everyone**.
 
 Click a Box in the sidebar to open it: **Read first by** lists its coworkers, then everything filed under it with its tags. **New page** at the top of it writes a page filed under that Box, **Import** files what you bring in under it.
 
 To write a page straight into a Box, open it and click **New page** at the top, point at its row in the sidebar and click **+** (on a phone or a touch screen the **+** is always there), or unfold the Box and click **New page** at the bottom of it. The page opens with the cursor on its title, already listed under the Box: it is written as soon as it has a title. **Type** and **Box** under the title change what it is and where it is filed before you start.
+
+## Who reads a page
+
+Every page is open to the whole workspace until you choose its readers. Under the title of a page, **Access** shows **Whole workspace** or one badge per member, Box and coworker who reads it. Click **Edit** next to it to tick **Whole workspace**, Boxes, members and coworkers, or click the cross of a badge to take it out. Choosing who reads a page takes the right to approve changes to the Brain (Admin, Manager and Member by default); anyone else sees **Access** without **Edit**.
+
+- A **Box** lets in every coworker of that Box and every member who reaches it, including the ones added later. They show ticked and greyed, with **via Box**.
+- A **member** or a **coworker** can be named on their own.
+- A role that runs every Box (**Admin** and **Manager** by default) reads every page, whatever its access: its people show ticked and greyed with **All pages**. So does the team of the [organization](/organizations) that runs the workspace.
+- If you keep a page from yourself, you stay among its readers: a page never disappears under your eyes.
+
+A page with chosen readers shows a lock in the sidebar and in its Box. For anyone it is not open to, it does not exist: it is not listed, not found by a search, not linked from other pages, and its proposals and versions stay out of sight.
+
+A coworker uses a page in its answers only when both it and the person talking to it may read it. A routine, a trigger or a meeting nobody is behind follows the coworker's right alone, so a page open only to some members serves no routine. The [Chief of Staff](/chief-of-staff) reads what the person talking to it reads; alone, it reads only the pages open to the whole workspace.
+
+Someone whose role does not read the Brain, or whose organization switched the Brain off, gets nothing of it, from any coworker.
+
+<Warning>
+A Box is not a wall. Every coworker runs on the same machine, and one with the shell can open the files of the Brain. A conversation shared with someone keeps what was already said in it. Data some members must never reach belongs in a workspace of its own. See [Its own, not locked](/agents/data#its-own-not-locked).
+</Warning>
+
+Boxes and coworkers you cannot open are not listed, and they keep their place when you change who reads a page.
 
 ## Import files, .zip archives and folders
 
@@ -144,7 +166,7 @@ When nothing waits, **Proposals** says **All caught up**.
 
 ## How coworkers read it
 
-Every coworker starts each run with the Company card and an index of the pages, the pages and files filed under its Box first. Before it writes about your company or one of your products, it searches the Brain and reads the page it needs. A page you just created is found by its title even before you write in it. What a person wrote or confirmed wins over its own memory.
+Every coworker starts each run with the Company card and an index of the pages it may read (see [Who reads a page](#who-reads-a-page)), the pages and files filed under its Box first. Before it writes about your company or one of your products, it searches the Brain and reads the page it needs. A page you just created is found by its title even before you write in it. What a person wrote or confirmed wins over its own memory.
 
 How a page changes depends on where the fact comes from:
 
@@ -162,4 +184,4 @@ To take the Brain away from a coworker, switch off **Use the company brain** in 
 
 ## From the API
 
-An AI assistant connected to your workspace through the [Rerun API](/api/introduction) lists, searches, reads, writes and deletes the pages of the Brain, signed with the name of the member who created its key. See [Brain tools](/api/tools/brain).
+An AI assistant connected to your workspace through the [Rerun API](/api/introduction) lists, searches, reads, writes and deletes the pages of the Brain, signed with the name of the member who created its key. It reaches only the pages that member reads. See [Brain tools](/api/tools/brain).

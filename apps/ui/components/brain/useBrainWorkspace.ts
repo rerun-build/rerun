@@ -2,7 +2,7 @@
 
 import { useErrorText } from '@/hooks/useErrorText'
 import { listWorkspaceTablesAction } from '@/app/api/_actions/workspace-db.actions'
-import { deleteBrainPageAction, listBrainFileMetaAction, listBrainProposalsAction, loadBrainAction, readBrainPageAction, revertBrainPageAction, setBrainFilesMetaAction } from '@/app/api/_actions/brain.actions'
+import { deleteBrainPageAction, listBrainFileMetaAction, listBrainProposalsAction, loadBrainAccessDirectoryAction, loadBrainAction, readBrainPageAction, revertBrainPageAction, setBrainFilesMetaAction } from '@/app/api/_actions/brain.actions'
 import { type BrainNewPageDraft } from '@/components/brain/BrainNewPage'
 import { useBrainTab } from '@/components/brain/BrainSidebar'
 import { useBrainSidebarFrame } from '@/components/brain/BrainSidebarFrame'
@@ -18,7 +18,7 @@ import type { UploadEntry } from '@/lib/files/upload'
 import { importedPaths, type ImportFile } from '@/lib/brain/import'
 import { allTags, EMPTY_FILING, type BrainFiling } from '@/lib/brain/items'
 import { useBrainStore } from '@/stores/brain.store'
-import type { BrainFileMeta, BrainOverview, BrainPageSummary, BrainProposal, BrainSkill } from '@rerun/contracts'
+import type { BrainAccessMember, BrainFileMeta, BrainOverview, BrainPageSummary, BrainProposal, BrainSkill } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
@@ -33,7 +33,7 @@ type Overview = BrainOverview | { available: false; reason: 'unreachable' }
 
 const UNREACHABLE: Overview = { available: false, reason: 'unreachable' }
 
-const toSummary = ({ slug, title, type, hash, updatedAt, updatedBy, tags, createdBy, spaceId }: BrainPageDetail['page']): BrainPageSummary => ({ slug, title, type, hash, updatedAt, updatedBy, tags, createdBy, spaceId })
+const toSummary = ({ slug, title, type, hash, updatedAt, updatedBy, tags, createdBy, spaceId, access }: BrainPageDetail['page']): BrainPageSummary => ({ slug, title, type, hash, updatedAt, updatedBy, tags, createdBy, spaceId, access })
 
 // The Brain's state: what it loaded, what is open in it, and every change made from its panes.
 export function useBrainWorkspace({ request, publishedEnabled, onRequestConsumed, onClose }: { request: BrainRequest | null; publishedEnabled: boolean; onRequestConsumed: () => void; onClose: () => void }) {
@@ -72,6 +72,13 @@ export function useBrainWorkspace({ request, publishedEnabled, onRequestConsumed
     const skills = useMemo(() => (overview?.available ? overview.skills : []), [overview])
     const skillsAvailable = overview?.available ? overview.skillsAvailable : false
     const audienceAvailable = overview?.available ? overview.audienceAvailable : false
+    const pageAccessAvailable = overview?.available ? overview.pageAccessAvailable : false
+    // The members a page's access offers, read once the engine keeps who reads a page.
+    const [accessMembers, setAccessMembers] = useState<BrainAccessMember[] | null>(null)
+    useEffect(() => {
+        if (!pageAccessAvailable || accessMembers) return
+        void loadBrainAccessDirectoryAction().then(directory => setAccessMembers(directory?.members ?? null))
+    }, [pageAccessAvailable, accessMembers])
     const titles = useMemo(() => new Map(pages.map(page => [page.slug, page.title])), [pages])
     const filing = useMemo<BrainFiling>(() => (overview?.available ? { boxes: overview.boxes, coworkers: overview.coworkers, files: overview.files } : EMPTY_FILING), [overview])
     const tagSuggestions = useMemo(() => allTags(pages, filing.files), [pages, filing.files])
@@ -330,7 +337,7 @@ export function useBrainWorkspace({ request, publishedEnabled, onRequestConsumed
     const available = overview?.available ?? false
     const noPagesYet = available && pages.length === 0
 
-    return { t, sharedTablesEmpty, sidebarFrame, overview, proposals, selection, setSelection, pageState, dataFocus, setDataFocus, tables, tablesError, seeding, setSeeding, newPageDraft, setNewPageDraft, importSpaceId, setImportSpaceId, importRun, openImport, selectionRef, files, pages, skills, skillsAvailable, audienceAvailable, titles, filing, tagSuggestions, sidebarTab, reloadOverview, loadPage, select, loadWorkspace, changeSkills, filedFiles, uploads, upload, importFiles, openPage, openFile, savedPage, createdPage, deletePage, restore, tableDropped, proposalDecided, offline, chrome, available, noPagesYet }
+    return { t, sharedTablesEmpty, sidebarFrame, overview, proposals, selection, setSelection, pageState, dataFocus, setDataFocus, tables, tablesError, seeding, setSeeding, newPageDraft, setNewPageDraft, importSpaceId, setImportSpaceId, importRun, openImport, selectionRef, files, pages, skills, skillsAvailable, audienceAvailable, accessMembers, titles, filing, tagSuggestions, sidebarTab, reloadOverview, loadPage, select, loadWorkspace, changeSkills, filedFiles, uploads, upload, importFiles, openPage, openFile, savedPage, createdPage, deletePage, restore, tableDropped, proposalDecided, offline, chrome, available, noPagesYet }
 }
 
 export type BrainWorkspaceState = ReturnType<typeof useBrainWorkspace>

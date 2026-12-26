@@ -1,3 +1,5 @@
+import { BRAIN_READER_HEADER } from '@rerun/contracts'
+
 import { forgetMachineAt } from '@/lib/engine/engine-memory'
 import { isNetworkFailure } from '@/lib/net/network-error'
 
@@ -18,7 +20,7 @@ export const DEFAULT_TIMEOUT_MS = 10_000
 export const ARCHIVE_TIMEOUT_MS = 5 * 60 * 1000
 
 export function authHeaders(conn: EngineConnection): Record<string, string> {
-    return conn.apiKey ? { Authorization: `Bearer ${conn.apiKey}` } : {}
+    return { ...(conn.apiKey ? { Authorization: `Bearer ${conn.apiKey}` } : {}), ...(conn.brainReader ? { [BRAIN_READER_HEADER]: JSON.stringify(conn.brainReader) } : {}) }
 }
 
 export function buildHeaders(conn: EngineConnection): Record<string, string> {

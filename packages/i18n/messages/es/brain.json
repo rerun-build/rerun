@@ -371,5 +371,20 @@
             "restoreDescription": "El skill vuelve a lo que decía entonces. La versión actual se queda en el historial.",
             "empty": "Aún no hay ninguna versión registrada para este skill."
         }
+    },
+    "access": {
+        "label": "Acceso",
+        "everyone": "Todo el workspace",
+        "search": "Buscar personas, Boxes, coworkers",
+        "empty": "Sin resultados",
+        "members": "Miembros",
+        "boxes": "Boxes",
+        "coworkers": "Coworkers",
+        "viaBox": "por Box",
+        "readsAll": "Todas las páginas",
+        "nobody": "Nadie todavía",
+        "remove": "Quitar {name}",
+        "edit": "Editar",
+        "restricted": "Restringida"
     }
 }

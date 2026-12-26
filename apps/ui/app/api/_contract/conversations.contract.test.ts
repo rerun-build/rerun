@@ -237,6 +237,7 @@ const revertedPage: BrainPageDetail = {
         tags: ['pricing'],
         createdBy: 'seed',
         spaceId: null,
+        access: null,
         content: '# Pricing\n\nCroissants at 1.20 EUR wholesale.',
         sources: [],
         unconfirmed: [],

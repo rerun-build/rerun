@@ -45,7 +45,7 @@ function PageSkeleton() {
 // What the main panel of the Brain shows for what is open. A function, not a component: the panel's
 // steps key on what it returns, as when it was written inline.
 export function renderBrainMain(brain: BrainWorkspaceState) {
-    const { t, sharedTablesEmpty, overview, proposals, selection, setSelection, pageState, dataFocus, setDataFocus, tables, tablesError, seeding, setSeeding, newPageDraft, setNewPageDraft, openImport, selectionRef, files, pages, skills, audienceAvailable, titles, filing, tagSuggestions, reloadOverview, loadPage, select, loadWorkspace, changeSkills, filedFiles, upload, openPage, openFile, savedPage, createdPage, deletePage, restore, tableDropped, proposalDecided, offline, available, noPagesYet } = brain
+    const { t, sharedTablesEmpty, overview, proposals, selection, setSelection, pageState, dataFocus, setDataFocus, tables, tablesError, seeding, setSeeding, newPageDraft, setNewPageDraft, openImport, selectionRef, files, pages, skills, audienceAvailable, accessMembers, titles, filing, tagSuggestions, reloadOverview, loadPage, select, loadWorkspace, changeSkills, filedFiles, upload, openPage, openFile, savedPage, createdPage, deletePage, restore, tableDropped, proposalDecided, offline, available, noPagesYet } = brain
 
     if (!overview) return <PageSkeleton />
 
@@ -146,6 +146,7 @@ export function renderBrainMain(brain: BrainWorkspaceState) {
                     files={files.knownFiles}
                     proposal={proposals?.find(proposal => proposal.slug === detail.page.slug && proposal.mode === 'edit') ?? null}
                     filing={filing}
+                    accessMembers={accessMembers}
                     tagSuggestions={tagSuggestions}
                     onOpenPage={openPage}
                     onOpenFile={openFile}

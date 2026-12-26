@@ -84,7 +84,17 @@
         "deleteBody": "此页面将连同其版本历史被永久删除。",
         "conflict": "此页面已在别处更改。点按以重新加载。",
         "proposalBanner": "{name} 提议了一项更改",
-        "backlinks": "{count, plural, other {# 个页面链接到此处}}"
+        "backlinks": "{count, plural, other {# 个页面链接到此处}}",
+        "access": {
+            "label": "访问权限",
+            "everyone": "整个工作区",
+            "members": "成员",
+            "coworkers": "同事",
+            "viaBox": "通过 Box",
+            "readsAll": "所有页面",
+            "nobody": "暂无",
+            "restricted": "受限"
+        }
     },
     "editor": {
         "placeholder": "输入内容，或点按 + 添加块",

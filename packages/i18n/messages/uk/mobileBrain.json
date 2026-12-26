@@ -84,7 +84,17 @@
         "deleteBody": "Її буде видалено назавжди разом з історією версій.",
         "conflict": "Цю сторінку змінено в іншому місці. Торкніться, щоб завантажити знову.",
         "proposalBanner": "{name} пропонує зміну",
-        "backlinks": "{count, plural, one {# сторінка} few {# сторінки} many {# сторінок} other {# сторінки}} тут"
+        "backlinks": "{count, plural, one {# сторінка} few {# сторінки} many {# сторінок} other {# сторінки}} тут",
+        "access": {
+            "label": "Доступ",
+            "everyone": "Увесь робочий простір",
+            "members": "Учасники",
+            "coworkers": "Колеги",
+            "viaBox": "через Box",
+            "readsAll": "Усі сторінки",
+            "nobody": "Поки нікого",
+            "restricted": "Обмежена"
+        }
     },
     "editor": {
         "placeholder": "Пишіть або додайте блок через +",

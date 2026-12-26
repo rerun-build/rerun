@@ -4,9 +4,11 @@ import { actorFromContext, can, visibleSpaceIds } from '@/app/api/_auth/access'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { contextCan, requirePermission, spaceIdsWhereCan } from '@/app/api/_auth/permissions'
 import { brainAuthorOf } from '@/app/api/_auth/signature'
+import { brainReaderOf } from '@/app/api/_auth/brain-reader'
 import { requireWorkspaceConnection } from '@/app/api/_auth/workspace-target'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { syncCoworkerBoxes } from '@/app/api/_services/coworker-box.service'
+import { hubDetailOf, hubPagesOf, readAccessDirectory, saveBrainPageAccess } from '@/app/api/_services/brain-page-access.service'
 import { engineAudienceOf, hubSkillOf, readAudienceDirectory, requireSkillAudience, saveSkillAudience, saveSkillEditors } from '@/app/api/_services/brain-skill-audience.service'
 import { reasonOf, toggleCoworker, type SkillAudience } from '@/lib/brain/skill-audience'
 import { getWorkspaceConnection, NoEngineError } from '@/app/api/_services/workspace-engine.service'
@@ -14,7 +16,7 @@ import * as engine from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
 import { connectorSkillSlugs, readRegistry } from '@/lib/services/registry'
 import { selectMany } from '@/supabase/supabase-helpers'
-import { brainFilesMetaWriteSchema, brainItemMetaPatchSchema, type BrainFileMeta, type BrainItemMetaPatch, type BrainPageType, type BrainProposal, type BrainRevision, type BrainSkill, type BrainSkillRevision, type BrainSkillRevisionContent, type BrainBox, type BrainCoworker, type BrainOverview, type BrainSkillsView, type ShareableSkills } from '@rerun/contracts'
+import { brainFilesMetaWriteSchema, brainItemMetaPatchSchema, type BrainFileMeta, type BrainItemMetaPatch, type BrainPageType, type BrainProposal, type BrainRevision, type BrainSkill, type BrainSkillRevision, type BrainSkillRevisionContent, type BrainBox, type BrainCoworker, type BrainOverview, type BrainSkillsView, type ShareableSkills, type BrainAccessDirectory, type BrainPageAccess } from '@rerun/contracts'
 import { AppError, failure, failureOf, refusal, refusalOf, type ActionFailure, type ActionRefusal } from '@/lib/i18n/action-error'
 import { sitsInABox } from '@/lib/agents/in-box'
 import { brainProposalPayload, emitCoworkerEvent } from '@/lib/webhooks/hub-events'
@@ -24,10 +26,17 @@ import { requireFeatureContext } from '@/lib/workspace/features.server'
 // your box" state rather than an error.
 const isMissingRoute = (err: unknown) => err instanceof engine.EngineRequestError && err.status === 404
 
+// The machine, as the person reads its Brain: the engine keeps out the pages they may not read.
+async function brainConnection(): Promise<EngineConnection> {
+    const ctx = await requireWorkspaceContext()
+    const [conn, brainReader] = await Promise.all([requireWorkspaceConnection(), brainReaderOf(actorFromContext(ctx))])
+    return { ...conn, brainReader }
+}
+
 async function authorContext() {
     const ctx = await requireWorkspaceContext()
-    const [conn, author] = await Promise.all([getWorkspaceConnection(ctx.workspace.id), brainAuthorOf({ ...ctx, email: ctx.userEmail })])
-    return { conn, author, workspaceId: ctx.workspace.id }
+    const [conn, author, brainReader] = await Promise.all([getWorkspaceConnection(ctx.workspace.id), brainAuthorOf({ ...ctx, email: ctx.userEmail }), brainReaderOf(actorFromContext(ctx))])
+    return { conn: { ...conn, brainReader }, author, workspaceId: ctx.workspace.id }
 }
 
 // The Boxes the person can open, in the order of the sidebar, and the coworkers sitting in them: a
@@ -75,6 +84,7 @@ async function readBrainSkills(conn: EngineConnection, workspaceId: number): Pro
 const readAudienceAvailable = (conn: EngineConnection) => engine.supportsBrainSkillAudience(conn).catch(() => false)
 const readEditorsAvailable = (conn: EngineConnection) => engine.supportsBrainSkillEditors(conn).catch(() => false)
 const readHistoryAvailable = (conn: EngineConnection) => engine.supportsBrainSkillHistory(conn).catch(() => false)
+const readPageAccessAvailable = (conn: EngineConnection) => engine.supportsBrainPageAccess(conn).catch(() => false)
 
 const visibleOf = ({ boxes, coworkers }: { boxes: BrainBox[]; coworkers: BrainCoworker[] }) => ({ boxes: new Set(boxes.map(box => box.id)), coworkers: new Set(coworkers.map(coworker => coworker.id)) })
 
@@ -82,7 +92,7 @@ const visibleOf = ({ boxes, coworkers }: { boxes: BrainBox[]; coworkers: BrainCo
 export async function listBrainFileMetaAction(): Promise<BrainFileMeta[] | null> {
     try {
         await requirePermission('brain.read')
-        return await readFileMeta(await requireWorkspaceConnection())
+        return await readFileMeta(await brainConnection())
     } catch {
         return null
     }
@@ -90,21 +100,22 @@ export async function listBrainFileMetaAction(): Promise<BrainFileMeta[] | null>
 
 export async function loadBrainAction(): Promise<BrainOverview> {
     try {
-        await requirePermission('brain.read')
-        const conn = await requireWorkspaceConnection()
+        const ctx = await requirePermission('brain.read')
+        const conn = await brainConnection()
         const seen = readBoxes()
-        const [pages, openProposals, files, skills, audienceAvailable, editorsAvailable, historyAvailable, { boxes, coworkers, workspaceId }] = await Promise.all([
-            engine.listBrainPages(conn),
+        const [pages, openProposals, files, skills, audienceAvailable, editorsAvailable, historyAvailable, pageAccessAvailable, { boxes, coworkers, workspaceId }] = await Promise.all([
+            engine.listBrainPages(conn).then(list => hubPagesOf(ctx.workspace.id, list)),
             engine.countBrainProposals(conn),
             readFileMeta(conn),
             seen.then(({ workspaceId }) => readBrainSkills(conn, workspaceId)),
             readAudienceAvailable(conn),
             readEditorsAvailable(conn),
             readHistoryAvailable(conn),
+            readPageAccessAvailable(conn),
             seen,
         ])
         await syncCoworkerBoxes(workspaceId)
-        return { available: true, pages, openProposals, boxes, coworkers, files, skills: skills ?? [], skillsAvailable: skills !== null, audienceAvailable, editorsAvailable, historyAvailable }
+        return { available: true, pages, openProposals, boxes, coworkers, files, skills: skills ?? [], skillsAvailable: skills !== null, audienceAvailable, editorsAvailable, historyAvailable, pageAccessAvailable }
     } catch (err) {
         if (err instanceof NoEngineError) return { available: false, reason: 'no_machine' }
         if (isMissingRoute(err)) return { available: false, reason: 'outdated' }
@@ -113,10 +124,10 @@ export async function loadBrainAction(): Promise<BrainOverview> {
 }
 
 export async function readBrainPageAction(slug: string): Promise<engine.BrainPageDetail | null> {
-    await requirePermission('brain.read')
-    const conn = await requireWorkspaceConnection()
+    const ctx = await requirePermission('brain.read')
+    const conn = await brainConnection()
     try {
-        return await engine.readBrainPage(conn, slug)
+        return await hubDetailOf(ctx.workspace.id, await engine.readBrainPage(conn, slug))
     } catch (err) {
         if (isMissingRoute(err)) return null
         throw err
@@ -133,11 +144,11 @@ export type BrainWriteResult = { ok: true; detail: engine.BrainPageDetail } | (A
 export async function saveBrainPageAction(slug: string, input: BrainPageInput, filing?: { spaceId: string }): Promise<BrainWriteResult> {
     try {
         await requirePermission('brain.edit')
-        const { conn, author } = await authorContext()
-        const detail = await engine.writeBrainPage(conn, slug, { ...input, author })
+        const { conn, author, workspaceId } = await authorContext()
+        const detail = await hubDetailOf(workspaceId, await engine.writeBrainPage(conn, slug, { ...input, author }))
         if (!filing) return { ok: true, detail }
         try {
-            return { ok: true, detail: await engine.setBrainPageMeta(conn, slug, brainItemMetaPatchSchema.parse(filing)) }
+            return { ok: true, detail: await hubDetailOf(workspaceId, await engine.setBrainPageMeta(conn, slug, brainItemMetaPatchSchema.parse(filing))) }
         } catch {
             return { ok: true, detail }
         }
@@ -151,11 +162,33 @@ export type BrainMetaResult<T> = { ok: true; value: T } | ActionFailure
 
 export async function setBrainPageMetaAction(slug: string, patch: BrainItemMetaPatch): Promise<BrainMetaResult<engine.BrainPageDetail>> {
     try {
-        await requirePermission('brain.edit')
-        const conn = await requireWorkspaceConnection()
-        return { ok: true, value: await engine.setBrainPageMeta(conn, slug, brainItemMetaPatchSchema.parse(patch)) }
+        const ctx = await requirePermission('brain.edit')
+        const conn = await brainConnection()
+        return { ok: true, value: await hubDetailOf(ctx.workspace.id, await engine.setBrainPageMeta(conn, slug, brainItemMetaPatchSchema.parse(patch))) }
     } catch (err) {
         return failureOf(err, 'fileBrainItemFailed')
+    }
+}
+
+// Who reads a page: `null` for the whole workspace, in the hub's ids. Choosing it takes `brain.approve`,
+// like the audience of a skill.
+export async function setBrainPageAccessAction(slug: string, access: BrainPageAccess): Promise<BrainMetaResult<engine.BrainPageDetail>> {
+    try {
+        const ctx = await requirePermission('brain.approve')
+        const [conn, seen] = await Promise.all([brainConnection(), readBoxes()])
+        return { ok: true, value: await saveBrainPageAccess({ conn, actor: actorFromContext(ctx), slug, access, visible: visibleOf(seen) }) }
+    } catch (err) {
+        return failureOf(err, 'saveBrainPageAccessFailed')
+    }
+}
+
+// The members the access of a page offers; null when it cannot be read.
+export async function loadBrainAccessDirectoryAction(): Promise<BrainAccessDirectory | null> {
+    try {
+        const ctx = await requirePermission('brain.read')
+        return await readAccessDirectory(ctx.workspace.id, await visibleSpaceIds(actorFromContext(ctx)))
+    } catch {
+        return null
     }
 }
 
@@ -173,7 +206,7 @@ export async function setBrainFilesMetaAction(input: { paths: string[] } & Brain
 export async function deleteBrainPageAction(slug: string): Promise<{ ok: boolean } & Partial<ActionRefusal>> {
     try {
         await requirePermission('brain.edit')
-        await engine.deleteBrainPage(await requireWorkspaceConnection(), slug)
+        await engine.deleteBrainPage(await brainConnection(), slug)
         return { ok: true }
     } catch (err) {
         return { ok: false, ...refusalOf(err, 'deleteBrainPageFailed') }
@@ -183,7 +216,7 @@ export async function deleteBrainPageAction(slug: string): Promise<{ ok: boolean
 export async function readBrainRevisionAction(slug: string, revisionId: string): Promise<{ revision: BrainRevision; content: string } | null> {
     try {
         await requirePermission('brain.read')
-        return await engine.readBrainRevision(await requireWorkspaceConnection(), slug, revisionId)
+        return await engine.readBrainRevision(await brainConnection(), slug, revisionId)
     } catch {
         return null
     }
@@ -192,8 +225,8 @@ export async function readBrainRevisionAction(slug: string, revisionId: string):
 export async function revertBrainPageAction(slug: string, revisionId: string, expectedHash?: string): Promise<BrainWriteResult> {
     try {
         await requirePermission('brain.edit')
-        const { conn, author } = await authorContext()
-        return { ok: true, detail: await engine.revertBrainPage(conn, slug, revisionId, author, expectedHash) }
+        const { conn, author, workspaceId } = await authorContext()
+        return { ok: true, detail: await hubDetailOf(workspaceId, await engine.revertBrainPage(conn, slug, revisionId, author, expectedHash)) }
     } catch (err) {
         const conflict = err instanceof engine.EngineRequestError && err.status === 409
         return { ok: false, conflict, ...(conflict ? refusal('brainPageChangedSince') : refusalOf(err, 'restoreVersionFailed')) }
@@ -202,8 +235,8 @@ export async function revertBrainPageAction(slug: string, revisionId: string, ex
 
 export async function confirmBrainSectionsAction(slug: string, headings: string[] | null): Promise<BrainWriteResult> {
     try {
-        await requirePermission('brain.edit')
-        return { ok: true, detail: await engine.confirmBrainSections(await requireWorkspaceConnection(), slug, headings) }
+        const ctx = await requirePermission('brain.edit')
+        return { ok: true, detail: await hubDetailOf(ctx.workspace.id, await engine.confirmBrainSections(await brainConnection(), slug, headings)) }
     } catch (err) {
         return { ok: false, conflict: false, ...refusalOf(err, 'confirmBrainPageFailed') }
     }
@@ -212,7 +245,7 @@ export async function confirmBrainSectionsAction(slug: string, headings: string[
 export async function listBrainProposalsAction(): Promise<BrainProposal[]> {
     try {
         await requirePermission('brain.read')
-        return await engine.listBrainProposals(await requireWorkspaceConnection(), 'proposed')
+        return await engine.listBrainProposals(await brainConnection(), 'proposed')
     } catch (err) {
         if (err instanceof NoEngineError || isMissingRoute(err)) return []
         throw err
@@ -224,7 +257,7 @@ export async function listBrainProposalsAction(): Promise<BrainProposal[]> {
 export async function countBrainProposalsAction(): Promise<number> {
     try {
         await requirePermission('brain.read')
-        return await engine.countBrainProposals(await requireWorkspaceConnection())
+        return await engine.countBrainProposals(await brainConnection())
     } catch {
         return 0
     }
@@ -269,7 +302,7 @@ const isConflict = (err: unknown) => err instanceof engine.EngineRequestError &&
 export async function listBrainSkillsAction(): Promise<BrainSkillsView | null> {
     try {
         if (!contextCan(await requireWorkspaceContext(), 'brain.read')) return null
-        const conn = await requireWorkspaceConnection()
+        const conn = await brainConnection()
         const { boxes, coworkers, workspaceId } = await readBoxes()
         const [skills, audienceAvailable, historyAvailable] = await Promise.all([readBrainSkills(conn, workspaceId), readAudienceAvailable(conn), readHistoryAvailable(conn)])
         return { available: skills !== null, audienceAvailable, historyAvailable, skills: skills ?? [], coworkers, boxes }
@@ -281,7 +314,7 @@ export async function listBrainSkillsAction(): Promise<BrainSkillsView | null> {
 export async function setBrainSkillAudienceAction(slug: string, audience: SkillAudience): Promise<BrainSkillResult> {
     try {
         await requirePermission('brain.approve')
-        const conn = await requireWorkspaceConnection()
+        const conn = await brainConnection()
         const seen = await readBoxes()
         return { ok: true, skill: await saveSkillAudience({ conn, workspaceId: seen.workspaceId, slug, audience, visible: visibleOf(seen) }) }
     } catch (err) {
@@ -293,7 +326,7 @@ export async function setBrainSkillAudienceAction(slug: string, audience: SkillA
 export async function setBrainSkillEditorsAction(slug: string, editors: string[]): Promise<BrainSkillResult> {
     try {
         const ctx = await requirePermission('brain.approve')
-        const conn = await requireWorkspaceConnection()
+        const conn = await brainConnection()
         return { ok: true, skill: await saveSkillEditors({ conn, workspaceId: ctx.workspace.id, slug, editors }) }
     } catch (err) {
         return failureOf(err, 'saveBrainSkillEditorsFailed')
@@ -350,7 +383,7 @@ async function requireSkillHistory(conn: EngineConnection): Promise<void> {
 export async function listBrainSkillRevisionsAction(slug: string): Promise<BrainSkillRevision[] | null> {
     try {
         await requirePermission('brain.read')
-        const conn = await requireWorkspaceConnection()
+        const conn = await brainConnection()
         await requireSkillHistory(conn)
         return await engine.listBrainSkillRevisions(conn, slug)
     } catch {
@@ -361,7 +394,7 @@ export async function listBrainSkillRevisionsAction(slug: string): Promise<Brain
 export async function readBrainSkillRevisionAction(slug: string, revisionId: string): Promise<BrainSkillRevisionContent | null> {
     try {
         await requirePermission('brain.read')
-        return await engine.readBrainSkillRevision(await requireWorkspaceConnection(), slug, revisionId)
+        return await engine.readBrainSkillRevision(await brainConnection(), slug, revisionId)
     } catch {
         return null
     }
@@ -384,7 +417,7 @@ export async function revertBrainSkillAction(slug: string, revisionId: string, e
 export async function setBrainSkillJoinLockAction(slug: string, locked: boolean): Promise<BrainSkillResult> {
     try {
         const ctx = await requirePermission('brain.approve')
-        const conn = await requireWorkspaceConnection()
+        const conn = await brainConnection()
         await requireSkillHistory(conn)
         const [skill, directory] = await Promise.all([engine.setBrainSkillJoinLock(conn, slug, locked), readAudienceDirectory(ctx.workspace.id)])
         return { ok: true, skill: hubSkillOf(skill, directory) }
@@ -396,7 +429,7 @@ export async function setBrainSkillJoinLockAction(slug: string, locked: boolean)
 export async function deleteBrainSkillAction(slug: string): Promise<{ ok: boolean } & Partial<ActionRefusal>> {
     try {
         await requirePermission('brain.approve')
-        await engine.deleteBrainSkill(await requireWorkspaceConnection(), slug)
+        await engine.deleteBrainSkill(await brainConnection(), slug)
         return { ok: true }
     } catch (err) {
         return { ok: false, ...refusalOf(err, 'deleteBrainSkillFailed') }
@@ -407,7 +440,7 @@ export async function deleteBrainSkillAction(slug: string): Promise<{ ok: boolea
 export async function listShareableSkillsAction(): Promise<ShareableSkills[]> {
     try {
         const actor = actorFromContext(await requirePermission('brain.read'))
-        const [conn, { coworkers, engineAgentIds }, editable] = await Promise.all([requireWorkspaceConnection(), readBoxes(), can(actor, 'brain.approve') ? spaceIdsWhereCan(actor, 'coworkers.edit') : new Set<string>()])
+        const [conn, { coworkers, engineAgentIds }, editable] = await Promise.all([brainConnection(), readBoxes(), can(actor, 'brain.approve') ? spaceIdsWhereCan(actor, 'coworkers.edit') : new Set<string>()])
         const lists = await Promise.all(
             coworkers.map(async coworker => {
                 const engineAgentId = engineAgentIds.get(coworker.id)

@@ -33,6 +33,7 @@ import {
     toolCallsListSchema,
 } from '@rerun/contracts'
 import type {
+    BrainReaderPerson,
     ToolFamily,
     SelfImprovement,
     McpServer,
@@ -73,6 +74,9 @@ export type EngineConnection = {
     apiKey: string | null
     // Whose machine it is, on a connection read for a workspace.
     workspaceId?: number
+    // The person the Brain is read for (BRAIN_READER_HEADER): a page they may not read does not exist
+    // for them. Absent, the workspace itself reads every page.
+    brainReader?: BrainReaderPerson
 }
 
 export const engineToolsListSchema = toolsListSchema

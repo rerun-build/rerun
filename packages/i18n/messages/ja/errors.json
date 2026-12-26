@@ -434,6 +434,8 @@
     "shareBrainSkillFailed": "スキルを共有できませんでした",
     "brainSkillAudienceOutdated": "Brainのスキルを誰が使うか選ぶには、このワークスペースのマシンをアップデートしてください。",
     "saveBrainSkillAudienceFailed": "スキルを使う対象を変更できませんでした",
+    "brainPageAccessOutdated": "Brainのページを誰が読めるか選ぶには、このワークスペースのマシンをアップデートしてください。",
+    "saveBrainPageAccessFailed": "ページを読める人を変更できませんでした",
     "brainSkillEditorsOutdated": "コワーカーがBrainのスキルを編集できるようにするには、このワークスペースのマシンをアップデートしてください。",
     "saveBrainSkillEditorsFailed": "スキルを編集できる対象を変更できませんでした",
     "brainSkillComesWithBox": "このコワーカーは、Boxまたはワークスペース全体からこのスキルを受け取っています。Brainで変更してください。",
