@@ -12,7 +12,7 @@ export const SELLING: StoreBilling = {
     productIds: STORE_PRODUCTS.map(product => product.id),
     plan: { offer: 'trial', reason: null, billedBy: null, status: null, interval: null, trialEndsAt: null, renewsAt: null, cancelAt: null },
     credits: 1250,
-    options: { machine: 'small', storagePacks: 0, linkedinSlots: 0, whatsappSlots: 1, slackSlots: 0, storeProducts: [] },
+    options: { machine: 'small', storagePacks: 0, linkedinSlots: 0, whatsappSlots: 1, slackSlots: 0, telegramSlots: 0, storeProducts: [] },
     webCheckout: false,
 }
 

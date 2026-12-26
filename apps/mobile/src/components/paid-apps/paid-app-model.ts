@@ -26,10 +26,13 @@ export function paidAppScreen(app: PaidAppSlug, { agentId = null, icon = null }:
 
 export const isPaidAppSlug = (value: string | undefined): value is PaidAppSlug => (PAID_APP_SLUGS as readonly (string | undefined)[]).includes(value)
 
-// The accounts a coworker may act with: one being signed in is not one yet. A coworker's Slack app is
-// its own, never another's to borrow.
+// Slack Pro and Telegram Pro: the account is the coworker itself (its Slack app, its bot), never
+// another's to borrow.
+export const isCoworkerApp = (app: PaidAppSlug): boolean => app === 'slack' || app === 'telegram'
+
+// The accounts a coworker may act with: one being signed in is not one yet.
 export function lendableAccounts(view: PaidAppView): PaidAppConnection[] {
-    if (view.app === 'slack') return []
+    if (isCoworkerApp(view.app)) return []
     return view.connections.filter(connection => connection.status !== 'connecting')
 }
 
@@ -37,9 +40,15 @@ export function holds(connection: PaidAppConnection, agentId: string): boolean {
     return connection.agents.some(agent => agent.id === agentId)
 }
 
-// Slack Pro: the coworker is in the customer's Slack, or waits for it to be allowed in.
-export function slackConnectionOf(view: PaidAppView, agentId: string): PaidAppConnection | null {
+// The coworker's own account of Slack Pro or Telegram Pro: connected, waiting, or to set up again.
+export function coworkerConnectionOf(view: PaidAppView, agentId: string): PaidAppConnection | null {
     return view.connections.find(connection => holds(connection, agentId)) ?? null
+}
+
+// The bot's chat in Telegram, from the label the hub gives it (@username).
+export function telegramBotLink(label: string | null): string | null {
+    const username = label?.replace(/^@/, '').trim()
+    return username ? `https://t.me/${username}` : null
 }
 
 // A LinkedIn code is typed by the person; an approval in the LinkedIn app and a WhatsApp number being

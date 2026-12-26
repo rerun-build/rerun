@@ -339,6 +339,7 @@
             "linkedin": "LinkedInで見込み客探し",
             "whatsapp": "WhatsAppで返信",
             "slack": "Slackに参加",
+            "telegram": "コワーカーごとのTelegramボット",
             "x": "Xに投稿、1件ごとに課金"
         }
     }

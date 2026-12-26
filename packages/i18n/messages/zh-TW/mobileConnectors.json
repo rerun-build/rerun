@@ -202,6 +202,19 @@
             "add": "將 {coworker} 新增至 Slack",
             "inSlack": "在 Slack 中",
             "setUp": "設定 Slack"
+        },
+        "telegram": {
+            "stepOpen": "在 Telegram 中開啟 @BotFather。",
+            "stepCreate": "傳送 /newbot，並將它命名為 {name}。",
+            "stepPaste": "貼上它傳回的權杖。",
+            "step": "{number}. {text}",
+            "openBotFather": "開啟 @BotFather",
+            "token": "機器人權杖",
+            "connect": "連接",
+            "give": "為同事設定一個機器人",
+            "add": "為 {coworker} 新增機器人",
+            "newToken": "貼上新權杖",
+            "open": "在 Telegram 中開啟"
         }
     },
     "own": {

@@ -374,6 +374,7 @@
             "linkedin": "Prospect from LinkedIn",
             "whatsapp": "Answer on WhatsApp",
             "slack": "Join your Slack",
+            "telegram": "A Telegram bot per coworker",
             "x": "Post on X, paid per post"
         }
     }

@@ -202,6 +202,19 @@
             "add": "Добави {coworker} в Slack",
             "inSlack": "В Slack",
             "setUp": "Настрой Slack"
+        },
+        "telegram": {
+            "stepOpen": "Отвори @BotFather в Telegram.",
+            "stepCreate": "Изпрати /newbot и го кръсти {name}.",
+            "stepPaste": "Постави токена, който ти върне.",
+            "step": "{number}. {text}",
+            "openBotFather": "Отваряне на @BotFather",
+            "token": "Токен на бота",
+            "connect": "Свързване",
+            "give": "Дай бот на колега",
+            "add": "Дай бот на {coworker}",
+            "newToken": "Поставяне на нов токен",
+            "open": "Отваряне в Telegram"
         }
     },
     "own": {

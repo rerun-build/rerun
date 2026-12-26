@@ -202,6 +202,19 @@
             "add": "{coworker}をSlackに追加",
             "inSlack": "Slack内",
             "setUp": "Slackを設定"
+        },
+        "telegram": {
+            "stepOpen": "Telegramで@BotFatherを開きます。",
+            "stepCreate": "/newbotを送信し、名前を{name}にします。",
+            "stepPaste": "返信されたトークンを貼り付けます。",
+            "step": "{number}. {text}",
+            "openBotFather": "@BotFatherを開く",
+            "token": "ボットトークン",
+            "connect": "接続",
+            "give": "コワーカーにボットを割り当てる",
+            "add": "{coworker}にボットを追加",
+            "newToken": "新しいトークンを貼り付け",
+            "open": "Telegramで開く"
         }
     },
     "own": {

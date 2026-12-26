@@ -1,11 +1,12 @@
-import { mobileApi, PAID_APP_REFUSALS, type LinkedinConnectRequest, type PaidAppConnectOutcome, type PaidAppLinkCode, type PaidAppRefusal, type PaidAppSlug, type PaidAppView, type WhatsappRouting, type WhatsappUnlistedRoute } from '@rerun/contracts'
+import { mobileApi, PAID_APP_REFUSALS, type LinkedinConnectRequest, type PaidAppConnectOutcome, type PaidAppLinkCode, type PaidAppRefusal, type PaidAppSlug, type PaidAppView, type TelegramBotAdded, type WhatsappRouting, type WhatsappUnlistedRoute } from '@rerun/contracts'
 
 import { ApiError, hub, type Caller } from '@/api/client'
 
 export type { PaidAppConnectOutcome, PaidAppSlug, PaidAppView, WhatsappRouting }
 
-// The paid apps (LinkedIn Pro, WhatsApp Pro, Slack Pro): the workspace's accounts, a sign-in and its
-// steps, who answers on a WhatsApp number, the customer's Slack, the coworkers an account is lent to.
+// The paid apps (LinkedIn Pro, WhatsApp Pro, Slack Pro, Telegram Pro): the workspace's accounts, a
+// sign-in and its steps, who answers on a WhatsApp number, the customer's Slack, a coworker's Telegram
+// bot, the coworkers an account is lent to.
 export function readPaidApp(caller: Caller, app: PaidAppSlug): Promise<PaidAppView> {
     return hub(mobileApi.getPaidApp, { ...caller, params: { app } })
 }
@@ -61,6 +62,11 @@ export async function connectSlackWorkspace(caller: Caller, pasted: string): Pro
 
 export function addCoworkerToSlack(caller: Caller, agentId: string): Promise<{ connectionId: string; authorizeUrl: string }> {
     return hub(mobileApi.addCoworkerToSlack, { ...caller, params: { id: agentId, app: 'slack' } })
+}
+
+// The token @BotFather gave: the bot becomes the coworker's, or replaces the one whose token was revoked.
+export function addTelegramBot(caller: Caller, agentId: string, token: string): Promise<TelegramBotAdded> {
+    return hub(mobileApi.addTelegramBot, { ...caller, params: { id: agentId, app: 'telegram' }, body: { token } })
 }
 
 export async function lendPaidAppAccount(caller: Caller, app: PaidAppSlug, agentId: string, connectionId: string): Promise<void> {

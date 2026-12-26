@@ -202,6 +202,19 @@
             "add": "Slack에 {coworker} 추가",
             "inSlack": "Slack에서",
             "setUp": "Slack 설정"
+        },
+        "telegram": {
+            "stepOpen": "Telegram에서 @BotFather를 여세요.",
+            "stepCreate": "/newbot을 보내고 다음 이름을 지정하세요: {name}",
+            "stepPaste": "받은 토큰을 붙여넣으세요.",
+            "step": "{number}. {text}",
+            "openBotFather": "@BotFather 열기",
+            "token": "봇 토큰",
+            "connect": "연결",
+            "give": "동료에게 봇 연결하기",
+            "add": "{coworker}에게 봇 주기",
+            "newToken": "새 토큰 붙여넣기",
+            "open": "Telegram에서 열기"
         }
     },
     "own": {

@@ -22,6 +22,7 @@ const apps = vi.hoisted(() => {
     return { AppActionError, getAppsOverview: vi.fn(), connectLinkedin: vi.fn(), connectWhatsapp: vi.fn(), submitAppCheckpoint: vi.fn(), cancelAppConnect: vi.fn(), resendAppCode: vi.fn(), disconnectConnection: vi.fn() }
 })
 const slack = vi.hoisted(() => ({ getSlackWorkspace: vi.fn(), connectSlackWorkspace: vi.fn(), addCoworkerToSlack: vi.fn(), removeCoworkerFromSlack: vi.fn() }))
+const telegram = vi.hoisted(() => ({ addCoworkerToTelegram: vi.fn() }))
 const routes = vi.hoisted(() => ({ getSenderRouting: vi.fn(), setUnlistedRoute: vi.fn(), addSenderRoute: vi.fn(), setSenderRouteAgent: vi.fn(), removeSenderRoute: vi.fn() }))
 const lending = vi.hoisted(() => ({ attachVaultPaidAccount: vi.fn(), detachVaultPaidAccount: vi.fn() }))
 const install = vi.hoisted(() => ({ addTestedVaultMcp: vi.fn(), addVaultSecret: vi.fn(), vaultCatalog: vi.fn() }))
@@ -31,6 +32,7 @@ const state = vi.hoisted(() => ({ ctx: null as WorkspaceContext | null, db: null
 
 vi.mock('@/app/api/_services/apps.service', () => apps)
 vi.mock('@/app/api/_services/slack-apps.service', () => slack)
+vi.mock('@/app/api/_services/telegram-apps.service', () => telegram)
 vi.mock('@/app/api/_services/sender-routes.service', () => routes)
 vi.mock('@/app/api/_services/vault-apps.service', () => lending)
 vi.mock('@/app/api/_services/vault-install.service', () => install)
@@ -244,6 +246,17 @@ describe('Slack Pro and the coworkers an account is lent to', () => {
         expect(slack.addCoworkerToSlack).toHaveBeenCalledWith(COWORKER)
     })
 
+    it("gives a coworker the bot whose token was pasted, never the Chief of Staff", async () => {
+        telegram.addCoworkerToTelegram.mockResolvedValue({ connectionId: CONNECTION, username: 'lea_octo_bot', trialEndsAt: null })
+        const { POST } = await import('@/app/api/v1/agents/[id]/apps/[app]/bot/route')
+        const body = { token: ' 123456:ABC-def ' }
+        const added = await expectContract(mobileApi.addTelegramBot, await callRoute(POST, mobileApi.addTelegramBot, { params: { id: COWORKER, app: 'telegram' }, body }))
+        expect(added).toEqual({ connectionId: CONNECTION, username: 'lea_octo_bot', trialEndsAt: null })
+        expect(telegram.addCoworkerToTelegram).toHaveBeenCalledWith(COWORKER, '123456:ABC-def')
+        const refused = (await expectContract(mobileApi.addTelegramBot, await callRoute(POST, mobileApi.addTelegramBot, { params: { id: 'foreman', app: 'telegram' }, body }), 422)) as { reason?: string }
+        expect(refused.reason).toBe('refused')
+    })
+
     it('lends an account to the Chief of Staff and takes it back', async () => {
         const route = await import('@/app/api/v1/agents/[id]/apps/[app]/connections/[connectionId]/route')
         const params = { id: 'foreman', app: 'linkedin', connectionId: CONNECTION }
@@ -284,6 +297,20 @@ describe('the Vault outside the catalog', () => {
             ['linkedin-pro', 'linkedin'],
             ['notion', undefined],
         ])
+    })
+
+    it('lists Telegram Pro only to the builds that know it', async () => {
+        vi.stubEnv('MOBILE_IOS_PAID_APPS_BUILD', '130')
+        vi.stubEnv('MOBILE_IOS_TELEGRAM_PRO_BUILD', '140')
+        install.vaultCatalog.mockResolvedValue([
+            { slug: 'slack-pro', name: 'Slack Pro', icon: null, category: 'communication', summary: 'Your Slack', multiInstance: false, thirdParty: false, authMethods: [], paidApp: 'slack' },
+            { slug: 'telegram-pro', name: 'Telegram Pro', icon: null, category: 'communication', summary: 'A bot per coworker', multiInstance: false, thirdParty: false, authMethods: [], paidApp: 'telegram' },
+        ])
+        const { GET } = await import('@/app/api/v1/vault/catalog/route')
+        const older = (await expectContract(mobileApi.browseVaultCatalog, await callRoute(GET, mobileApi.browseVaultCatalog, { client: 'ios/1.5.0 (139)' }))) as VaultCatalogAppView[]
+        const knowing = (await expectContract(mobileApi.browseVaultCatalog, await callRoute(GET, mobileApi.browseVaultCatalog, { client: 'ios/1.5.0 (140)' }))) as VaultCatalogAppView[]
+        expect(older.map(app => app.paidApp)).toEqual(['slack'])
+        expect(knowing.map(app => app.paidApp)).toEqual(['slack', 'telegram'])
     })
 })
 

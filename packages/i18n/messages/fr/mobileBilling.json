@@ -100,7 +100,8 @@
             "storage": "Stockage",
             "linkedin": "LinkedIn Pro",
             "whatsapp": "WhatsApp Pro",
-            "slack": "Slack Pro"
+            "slack": "Slack Pro",
+            "telegram": "Telegram Pro"
         },
         "storageValue": "+{gb} Go",
         "accounts": "{count, plural, one {# compte} other {# comptes}}",

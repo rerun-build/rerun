@@ -189,7 +189,7 @@ describe('the plan-less screen that sells', () => {
     })
 })
 
-const VIEW: SubscriptionView = { source: 'apple', interval: 'monthly', trialEndsAt: null, renewsAt: new Date('2027-01-06T10:00:00Z'), endsAt: null, credits: 1250, creditTotal: 3000, machine: 'small', storageGb: 0, accounts: { linkedin: 0, whatsapp: 1, slack: 0 } }
+const VIEW: SubscriptionView = { source: 'apple', interval: 'monthly', trialEndsAt: null, renewsAt: new Date('2027-01-06T10:00:00Z'), endsAt: null, credits: 1250, creditTotal: 3000, machine: 'small', storageGb: 0, accounts: { linkedin: 0, whatsapp: 1, slack: 0, telegram: 0 } }
 
 describe('the Subscription page', () => {
     const handlers = () => ({ onUpgrade: null, onManage: jest.fn(), onRestore: jest.fn(), onWeb: jest.fn(), onAddCredit: jest.fn(), onAddon: jest.fn() })

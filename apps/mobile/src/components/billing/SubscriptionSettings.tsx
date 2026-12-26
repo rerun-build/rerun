@@ -9,7 +9,7 @@ import { sellsKind, useUpgrade } from '@/store/useStoreBilling'
 import { useStorePurchase } from '@/store/useStorePurchase'
 
 // Every subscription of the store: Restore brings back any of them.
-const SUBSCRIPTION_KINDS: readonly StoreProductKind[] = ['plan', 'machine', 'storage', 'linkedin_slot', 'whatsapp_slot', 'slack_slot']
+const SUBSCRIPTION_KINDS: readonly StoreProductKind[] = ['plan', 'machine', 'storage', 'linkedin_slot', 'whatsapp_slot', 'slack_slot', 'telegram_slot']
 
 const ADDON_SHEETS: Record<SubscriptionAddon, { kind: 'machine' | 'storage' | 'slot'; app?: string }> = {
     machine: { kind: 'machine' },
@@ -17,6 +17,7 @@ const ADDON_SHEETS: Record<SubscriptionAddon, { kind: 'machine' | 'storage' | 's
     linkedin: { kind: 'slot', app: 'linkedin_slot' },
     whatsapp: { kind: 'slot', app: 'whatsapp_slot' },
     slack: { kind: 'slot', app: 'slack_slot' },
+    telegram: { kind: 'slot', app: 'telegram_slot' },
 }
 
 function subscriptionView(billing: StoreBilling): SubscriptionView {
@@ -29,7 +30,7 @@ function subscriptionView(billing: StoreBilling): SubscriptionView {
         creditTotal: billing.creditTotal ?? null,
         machine: options.machine,
         storageGb: options.storagePacks * STORAGE_PACK_GIB,
-        accounts: { linkedin: options.linkedinSlots, whatsapp: options.whatsappSlots, slack: options.slackSlots },
+        accounts: { linkedin: options.linkedinSlots, whatsapp: options.whatsappSlots, slack: options.slackSlots, telegram: options.telegramSlots ?? 0 },
     }
 }
 

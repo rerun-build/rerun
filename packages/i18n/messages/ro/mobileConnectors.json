@@ -202,6 +202,19 @@
             "add": "Adăugați {coworker} în Slack",
             "inSlack": "În Slack",
             "setUp": "Configurați Slack"
+        },
+        "telegram": {
+            "stepOpen": "Deschideți @BotFather în Telegram.",
+            "stepCreate": "Trimiteți /newbot și numiți-l {name}.",
+            "stepPaste": "Lipiți tokenul primit.",
+            "step": "{number}. {text}",
+            "openBotFather": "Deschideți @BotFather",
+            "token": "Token bot",
+            "connect": "Conectați",
+            "give": "Oferiți unui coworker un bot",
+            "add": "Dați un bot pentru {coworker}",
+            "newToken": "Lipiți un token nou",
+            "open": "Deschideți în Telegram"
         }
     },
     "own": {

@@ -30,11 +30,11 @@ function billedBy(workspace: StoreWorkspace): BillingProvider | null {
     return workspace.stripe_subscription_id ? 'stripe' : null
 }
 
-async function heldSlots(workspaceId: number): Promise<{ linkedinSlots: number; whatsappSlots: number; slackSlots: number }> {
+async function heldSlots(workspaceId: number): Promise<{ linkedinSlots: number; whatsappSlots: number; slackSlots: number; telegramSlots: number }> {
     const { data, error } = await selectMany(createServiceRoleClient(), 'workspace_apps', ['app_slug', 'slots'] as const, { workspace_id: workspaceId })
     if (error) throw new Error(`Could not read the app slots of workspace ${workspaceId}: ${error.message}`)
     const slotsOf = (slug: string) => data?.find(app => app.app_slug === slug)?.slots ?? 0
-    return { linkedinSlots: slotsOf('linkedin'), whatsappSlots: slotsOf('whatsapp'), slackSlots: slotsOf('slack') }
+    return { linkedinSlots: slotsOf('linkedin'), whatsappSlots: slotsOf('whatsapp'), slackSlots: slotsOf('slack'), telegramSlots: slotsOf('telegram') }
 }
 
 // The products this store bills the workspace now: its options still running, and the plan when the

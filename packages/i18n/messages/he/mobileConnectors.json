@@ -202,6 +202,19 @@
             "add": "הוספת {coworker} ל-Slack",
             "inSlack": "ב-Slack",
             "setUp": "הגדרת Slack"
+        },
+        "telegram": {
+            "stepOpen": "יש לפתוח את @BotFather ב-Telegram.",
+            "stepCreate": "יש לשלוח /newbot ולקרוא לו {name}.",
+            "stepPaste": "יש להדביק את הטוקן שהוא שולח.",
+            "step": "{number}. {text}",
+            "openBotFather": "לפתוח את @BotFather",
+            "token": "טוקן הבוט",
+            "connect": "לחבר",
+            "give": "לתת לעמית בוט",
+            "add": "לתת ל-{coworker} בוט",
+            "newToken": "להדביק טוקן חדש",
+            "open": "לפתוח ב-Telegram"
         }
     },
     "own": {
