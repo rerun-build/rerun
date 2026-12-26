@@ -21,7 +21,20 @@
         "credits.items.leads.insteadOf": "Product names: keep them as they are.",
         "credits.items.seo.insteadOf": "Product names: keep them as they are.",
         "credits.sources": "Screen reader label of a row of logos; \"sources\" is a list of company names.",
-        "faq.5.answer": "\"free\" is a zero price in the plan currency, e.g. \"$0\"."
+        "faq.5.answer": "\"free\" is a zero price in the plan currency, e.g. \"$0\".",
+        "top.title": "H1 of the pricing page, on two lines (<line>); <chip> puts the word Coworker in a pill with a mascot.",
+        "top.trialLine": "\"trialDays\" is the length of the trial, e.g. 5; \"free\" is a zero price, e.g. \"$0\".",
+        "top.discount": "Badge on the yearly option: \"percent\" already written as a percentage, e.g. \"17%\".",
+        "cards.pro.yearlyNote": "\"total\" is the yearly amount, e.g. \"$290\"; \"saving\" what a year saves against twelve months, e.g. \"$58\".",
+        "cards.pro.cta": "Trial button: \"trialDays\" e.g. 5, \"free\" a zero price, e.g. \"$0\".",
+        "cards.pro.terms": "Under the trial button: \"free\" a zero price, \"price\" the monthly price with the add-ons picked.",
+        "cards.pro.yearlyTerms": "Under the trial button: \"free\" a zero price, \"total\" the yearly price with the add-ons picked.",
+        "cards.pro.rows.apps": "\"connectors\" is a number of apps followed by a plus, e.g. \"3,000+\".",
+        "cards.machineSpec": "The size of the machine included: \"vcpus\" processors, \"memory\" and \"disk\" in gigabytes.",
+        "cards.addOnPrice": "Price of an add-on: \"price\" e.g. \"$10\", \"interval\" is yearly or monthly, \"per\" is account, number or coworker.",
+        "cards.whiteLabel.note": "\"min\" client workspaces at \"start\" each, down to \"floor\" each from \"floorFrom\" workspaces.",
+        "cards.whiteLabel.addOns.note": "\"both\" is the yearly price of the two apps together, \"setup\" the setup fee that is offered.",
+        "cards.info.clientCredit.rows.reserve.detail": "\"min\" and \"max\" are amounts of credit, e.g. \"$20\" and \"$5,000\"."
     },
     "hero": {
         "crumb": "Pricing",
@@ -146,6 +159,170 @@
         "10": {
             "question": "Are taxes included in the price?",
             "answer": "Prices are shown excluding tax. VAT or sales tax, when it applies to your country, is added at checkout. Add your VAT number or tax ID in Billing for your invoices."
+        }
+    },
+    "top": {
+        "label": "Pricing",
+        "title": "<line>Every <chip>Coworker</chip> included,</line> <line>on the AI you already pay for.</line>",
+        "line": "Pro runs your own business. White label puts Rerun under your name, for your clients. Enterprise is built around your needs.",
+        "trialLine": "Pro and white label start with a {trialDays}-day trial. {free} today, cancel before day {trialDays} and you pay nothing.",
+        "billingPeriod": "Billing period",
+        "monthly": "Monthly",
+        "yearly": "Yearly",
+        "discount": "-{percent}"
+    },
+    "cards": {
+        "perMonth": "/month",
+        "recommended": "Recommended",
+        "included": "Included",
+        "addOnsTitle": "Optional add-ons",
+        "machineSpec": "{vcpus} vCPU, {memory} GB, {disk} GB",
+        "addOnPrice": "{price}/{interval, select, yearly {year} other {month}} per {per, select, number {number} coworker {Coworker} other {account}}",
+        "pro": {
+            "name": "Pro",
+            "line": "For your business: your team and your Coworkers, together.",
+            "monthlyNote": "Per workspace, billed monthly.",
+            "yearlyNote": "{total} billed once a year, save {saving}.",
+            "cta": "Start a {trialDays}-day trial for {free}",
+            "terms": "{free} today, then {price}/month. Cancel anytime.",
+            "yearlyTerms": "{free} today, then {total}/year. Cancel anytime.",
+            "rows": {
+                "models": "Bring the AI of your choice",
+                "unlimited": "Unlimited Coworkers, runs and seats",
+                "machine": "Your own private machine, on 24/7",
+                "apps": "{connectors} apps, plus MCP and API",
+                "devices": "Mac, Windows, iPhone and Android apps",
+                "credits": "{credits} Rerun credits a month"
+            },
+            "info": {
+                "unlimited": {
+                    "open": "What's unlimited",
+                    "title": "What's unlimited",
+                    "lines": {
+                        "1": "Coworkers and teammates: no cap, no seat fee.",
+                        "2": "Runs: never counted, no per-task fee.",
+                        "3": "What a Coworker uses comes from your AI plan (its own limits) or your Rerun credits."
+                    }
+                },
+                "machine": {
+                    "open": "Where your Coworkers run",
+                    "lines": {
+                        "1": "A cloud computer for your workspace only ({machine}), on day and night, even with your laptop closed.",
+                        "2": "Bigger sizes below."
+                    }
+                }
+            },
+            "addOns": {
+                "linkedin_slot": {
+                    "label": "LinkedIn Pro",
+                    "info": "Your Coworkers prospect from your LinkedIn: messages, invitations, profile search. A reply wakes them up."
+                },
+                "whatsapp_slot": {
+                    "label": "WhatsApp Pro",
+                    "info": "Your Coworkers answer from your WhatsApp number: text, files, voice notes. A new message wakes them up."
+                },
+                "slack_slot": {
+                    "label": "Slack Pro",
+                    "info": "A Coworker joins your Slack as its own app. Mention it or DM it, it answers in the thread."
+                }
+            }
+        },
+        "whiteLabel": {
+            "name": "White label",
+            "line": "For anyone who sells AI to clients, under their own name.",
+            "from": "From",
+            "note": "{min} client workspaces at {start} each, down to {floor} each from {floorFrom}. Monthly.",
+            "monthlyOnly": "Monthly only",
+            "page": "See the white label page",
+            "rows": {
+                "brand": "White label, under your own brand",
+                "workspaces": "A private workspace for each client",
+                "buildOnce": "Build once, install in every client",
+                "unlimited": "Unlimited Coworkers and users per client",
+                "access": "Set what each client sees",
+                "ai": "Runs on their AI plan or your credit",
+                "billing": "Your clients pay you, at your price"
+            },
+            "info": {
+                "brand": {
+                    "open": "What carries your brand",
+                    "lines": {
+                        "1": "Your name, logo, colour, domain and support email on the app, its emails and every Coworker.",
+                        "2": "Your own phone and desktop apps: see below."
+                    }
+                },
+                "access": {
+                    "open": "What each client sees",
+                    "lines": {
+                        "1": "Full access, Standard or Use only.",
+                        "2": "Set each Coworker's setup to Edit, View or Hidden."
+                    }
+                }
+            },
+            "addOns": {
+                "mobile": {
+                    "label": "Mobile app, your brand",
+                    "price": "{price}/year · iPhone and Android",
+                    "info": "Your app on the App Store and Google Play, with your name, icon and colour. We build, test and publish it; you bring your D-U-N-S number and your Apple and Google accounts."
+                },
+                "desktop": {
+                    "label": "Desktop app, your brand",
+                    "price": "{price}/year · Mac, Windows and Linux",
+                    "info": "Your app for Mac, Windows and Linux, with your name, icon and colour. We build and test it; you sign the Windows app."
+                },
+                "note": "Both apps: {both}/year. Setup ({setup}) offered."
+            },
+            "cta": "Start a {trialDays}-day trial for {free}"
+        },
+        "enterprise": {
+            "name": "Enterprise",
+            "line": "For organizations with their own infrastructure and security needs.",
+            "price": "Custom",
+            "note": "Built with you, on your requirements.",
+            "cta": "Contact us",
+            "terms": "Write to {email}",
+            "lead": "Everything in Pro, plus:",
+            "rows": {
+                "hosting": "Self-hosted or dedicated servers",
+                "sso": "Single sign-on (SSO)",
+                "sla": "Uptime SLA",
+                "support": "Dedicated support"
+            }
+        },
+        "info": {
+            "credits": {
+                "open": "What credits are for",
+                "title": "Credits are optional",
+                "subtitle": "On your own AI, your Coworkers spend none on the AI.",
+                "rows": {
+                    "ai": {
+                        "label": "Rerun's own AI",
+                        "detail": "Runs on Claude models"
+                    },
+                    "data": {
+                        "label": "Paid data",
+                        "detail": "Work emails, SEO, social profiles"
+                    }
+                },
+                "spends": "Credits",
+                "docs": "How credits work"
+            },
+            "clientCredit": {
+                "open": "Who pays for the AI",
+                "title": "No credit included",
+                "subtitle": "Each client signs in with its own ChatGPT or Claude plan, or uses credit you hand out. One plan can't be shared across clients.",
+                "rows": {
+                    "reserve": {
+                        "label": "Credit reserve",
+                        "detail": "{min} to {max}, never expires"
+                    },
+                    "key": {
+                        "label": "Your OpenRouter key",
+                        "detail": "With a monthly cap per client"
+                    }
+                },
+                "docs": "How client credit works"
+            }
         }
     }
 }
