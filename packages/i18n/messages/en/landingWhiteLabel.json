@@ -660,5 +660,38 @@
         "agentCount": "{count, plural, one {# agent} other {# agents}}",
         "client": "Client {number}",
         "alt": "3D illustration of a woman handing out identical copies of one AI agent, one for each client."
+    },
+    "yours": {
+        "title": "An app under your own brand, everywhere.",
+        "you": "You",
+        "tiles": {
+            "theme": {
+                "title": "It looks like you built it.",
+                "sub": "Your name, icon, colors and fonts, in light and dark."
+            },
+            "domain": {
+                "title": "Your clients sign in at your address.",
+                "sub": "A subdomain of yours. HTTPS is handled for you."
+            },
+            "emails": {
+                "title": "Emails go out from your domain.",
+                "sub": "Sign-in codes, invitations and alerts, all under your name."
+            },
+            "apps": {
+                "title": "Your own white label apps.",
+                "sub": "We build and publish them, under your own developer accounts. A paid option."
+            }
+        },
+        "themes": {
+            "teal": "Teal",
+            "pink": "Pink",
+            "blue": "Blue"
+        },
+        "chat": {
+            "ask": "Can you remind tomorrow's patients?",
+            "answer": "Done. {count, plural, one {# reminder} other {# reminders}} sent by email."
+        },
+        "workspaceName": "Dental clinic",
+        "pageTitle": "Opening hours"
     }
 }
