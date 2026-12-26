@@ -38,14 +38,11 @@
         "items.coworkers-work-together.steps.2.ui.2": "The app's own UI label: a @handle or #computer name typed in the chat (keep the @ or #, the handle may stay as is), shown in the strip under the step. Use the label the translated app shows.",
         "items.coworkers-work-together.steps.3.ui.1": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
         "items.coworkers-work-together.steps.3.ui.2": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.coworkers.plate.job": "Job of that example Coworker, under its name on the plate.",
-        "items.coworkers.plate.name": "Name of the example Coworker on the name plate of the demo.",
-        "items.coworkers.steps.1.ui.2": "The app's own UI label: what a field holds (placeholder or example value), shown in the strip under the step. Use the label the translated app shows.",
-        "items.coworkers.steps.1.ui.3": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.coworkers.steps.2.ui.2": "The app's own UI label: the main button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.coworkers.steps.3.ui.1": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.coworkers.steps.3.ui.2": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.coworkers.steps.3.ui.3": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
+        "items.coworkers.scenes.files.sent.head": "The first lines of a CSV file shown in a file thumbnail: keep the commas and the line breaks.",
+        "items.coworkers.scenes.hero.2": "@copywriter is the handle of a demo Coworker: keep it as it is.",
+        "items.coworkers.scenes.hero.4": "@executive_assistant is the handle of a demo Coworker: keep it as it is.",
+        "items.coworkers.scenes.soul": "The instructions of a demo Coworker, written in Markdown in its settings. Keep the line breaks, the # title and the @handle.",
+        "items.coworkers.top.title.2": "<chip> holds the words in a pill with a Coworker’s face; <stop> keeps the full stop tight against it. Keep both tags.",
         "items.desktop-app.plate.job": "Job of that example Coworker, under its name on the plate.",
         "items.desktop-app.plate.name": "Name of the example Coworker on the name plate of the demo.",
         "items.desktop-app.steps.1.ui.1": "The app's own UI label: the main button, shown in the strip under the step. Use the label the translated app shows.",
@@ -212,84 +209,162 @@
     "items": {
         "coworkers": {
             "crumb": "Coworkers",
-            "title": "Hire an AI Coworker, not a workflow.",
-            "lede": "Give it a job in one sentence. It gets its own memory, skills, apps and computer, runs on its own schedule and tells you what it did.",
-            "metaTitle": "AI Coworkers: AI Agents That Hold a Job",
-            "metaDescription": "A Rerun Coworker is an AI agent hired for one job, with its own memory, skills, apps and cloud computer. It runs on a schedule and reports back every time.",
-            "caption": "A Coworker at work on its own screen, then saying what it just did.",
-            "plate": {
-                "name": "Sales Rep",
-                "job": "Finds new leads every morning"
+            "seo": {
+                "title": "AI Coworkers: A Team of AI Agents, One per Job",
+                "description": "Rerun Coworkers are AI agents, each with one job, its own memory and skills. They message each other and pass the work along. Try {trialDays} days for {free}."
             },
-            "steps": {
-                "1": {
-                    "title": "Describe the job",
-                    "body": "Tell your Chief of Staff what you need in one sentence, or install a ready-made Coworker from the template library.",
-                    "ui": {
-                        "2": "Build me a new coworker",
-                        "3": "Templates"
-                    }
+            "top": {
+                "label": "AI agents, one per job",
+                "title": {
+                    "1": "Not one bot.",
+                    "2": "A team of <chip>AI Coworkers</chip><stop>.</stop>"
                 },
-                "2": {
-                    "title": "It sets itself up",
-                    "body": "It writes its soul, its skills and its schedule, then shows a card for each app it needs you to sign in to.",
-                    "ui": {
-                        "2": "Sign in"
-                    }
+                "line": "Each Coworker gets one job, its own memory and its own skills. They message each other and hand the work down the line."
+            },
+            "oneJob": {
+                "title": {
+                    "1": "One Coworker, one job.",
+                    "2": "It learns how you do it."
                 },
-                "3": {
-                    "title": "It works and reports back",
-                    "body": "Each run leaves a conversation with what it did. It stops to ask when it needs you, and remembers each correction.",
-                    "ui": {
-                        "1": "Conversations",
-                        "2": "Automatic",
-                        "3": "Needs you"
+                "line": "Instructions, memory, skills, files and a database of its own, kept apart from the others' work.",
+                "items": {
+                    "soul": {
+                        "title": "A job in plain words.",
+                        "line": "Its soul says who it is, what it owns and how it works."
+                    },
+                    "memory": {
+                        "title": "It remembers.",
+                        "line": "Correct it once and it remembers the correction."
+                    },
+                    "skills": {
+                        "title": "It writes its own skills.",
+                        "line": "Teach it a procedure and it offers to keep it. You click Remember."
+                    },
+                    "data": {
+                        "title": "Its own files and tables.",
+                        "line": "Its work stays in its own folder and database, apart from the others'."
                     }
                 }
             },
-            "abilitiesTitle": "What every Coworker comes with.",
-            "abilities": {
+            "together": {
+                "title": {
+                    "1": "They hand the work down the line.",
+                    "2": "You ask once."
+                },
+                "line": "They message each other by name, check each other's runs and pass on what they found, without you in the middle.",
+                "tiles": {
+                    "call": {
+                        "title": "They call each other by name.",
+                        "line": "One messages the next by its @handle and passes on what it found."
+                    },
+                    "see": {
+                        "title": "They see each other's work.",
+                        "line": "A Coworker reads the others' status and recent runs, without changing them."
+                    },
+                    "hire": {
+                        "title": "One can hire the next.",
+                        "line": "Switch it on and a Coworker can create a new one, with your yes."
+                    }
+                }
+            },
+            "boxes": {
+                "title": {
+                    "1": "Your whole team on one board.",
+                    "2": "Grouped the way you work."
+                },
+                "line": "Put Coworkers in Boxes by team, client or project, and see at a glance who is working and who needs you.",
+                "items": {
+                    "boxes": {
+                        "title": "A Box for each project.",
+                        "line": "Group them by team, client or project. Make as many Boxes as you need."
+                    },
+                    "states": {
+                        "title": "See who works and who waits.",
+                        "line": "Amber while it works, cyan when it needs you, red when something broke."
+                    },
+                    "look": {
+                        "title": "Give each one its own look.",
+                        "line": "Pick its colour, material, face and sticker, so you spot it anywhere."
+                    }
+                }
+            },
+            "scenes": {
+                "mates": {
+                    "social": "Social Writer",
+                    "seo": "SEO Consultant",
+                    "books": "Bookkeeper"
+                },
+                "boxes": {
+                    "sales": "Sales",
+                    "marketing": "Marketing",
+                    "admin": "Admin"
+                },
+                "hero": {
+                    "1": "Found 20 new leads.",
+                    "2": "@copywriter Here are the 20 leads.",
+                    "3": "Writing email 3 of 20…",
+                    "4": "@executive_assistant 2 of them want a call.",
+                    "5": "Two calls to confirm with you."
+                },
+                "soul": "# Copywriter\nYou write the first email to every new lead.\n\n- Three short lines, one question.\n- No jargon. Sign as Sam.\n- Replies that want a call go to @executive_assistant.",
                 "memory": {
-                    "title": "Its own memory",
-                    "line": "It writes down durable facts and recalls them later. Correct it once and it remembers the correction."
+                    "you": "No, sign as Sam, not as the team.",
+                    "answer": "Got it. I’ll remember that.",
+                    "known": {
+                        "1": {
+                            "content": "Targets: agencies, 10 to 50 people",
+                            "tag": "leads"
+                        },
+                        "2": {
+                            "content": "Calls: Tuesday to Thursday, 30 min",
+                            "tag": "calls"
+                        }
+                    },
+                    "learned": {
+                        "content": "Sign every email as Sam, never as the team.",
+                        "tag": "emails"
+                    }
                 },
-                "skills": {
-                    "title": "Its own skills",
-                    "line": "Written procedures it opens only when a task matches, so its prompt stays short as it learns more."
+                "skill": {
+                    "you": "Always: three lines, one question, a link to book a call.",
+                    "answer": "Done for these 20 emails. Want me to keep this as a skill?",
+                    "title": "Write a cold email",
+                    "summary": "Three lines, one question, a link to book a call."
                 },
-                "computer": {
-                    "title": "Its own computer",
-                    "line": "A screen in the cloud with a browser, files and a terminal. Watch it live, or take control."
+                "files": {
+                    "folder": "drafts",
+                    "tone": {
+                        "name": "tone-of-voice.md",
+                        "head": "# Tone of voice\nShort. Warm. Plain.\nOne question per email.\nSign as Sam."
+                    },
+                    "sent": {
+                        "name": "sent-this-week.csv",
+                        "head": "lead,sent_at,status\nNorthwind,Mon,replied\nAtlas & Co,Mon,sent\nBright Fox,Tue,call"
+                    }
                 },
-                "routines": {
-                    "title": "Its own routines",
-                    "line": "A schedule in plain words, like every weekday at 8am, or a webhook another service calls."
+                "leads": {
+                    "1": {
+                        "lead": "Northwind Studio",
+                        "status": "Replied"
+                    },
+                    "2": {
+                        "lead": "Atlas & Co",
+                        "status": "Sent"
+                    },
+                    "3": {
+                        "lead": "Bright Fox Agency",
+                        "status": "Call booked"
+                    }
+                },
+                "call": {
+                    "ask": "Here are 20 new leads. Write to each one.",
+                    "reply": "Copywriter: 20 drafts ready for your review."
+                },
+                "hire": {
+                    "ask": "Create Social Writer in the Marketing Box?",
+                    "arrived": "New in Marketing"
                 }
-            },
-            "templatesTitle": "Coworkers you can hire today.",
-            "faq": {
-                "1": {
-                    "question": "What is an AI Coworker?",
-                    "answer": "An agent you hire for one job instead of a workflow you draw. It has a name, a soul that says what it owns, its own memory, skills, files and database, the apps it needs and its routines. It does that job run after run and records every step."
-                },
-                "2": {
-                    "question": "Do I need to write prompts or code?",
-                    "answer": "No. Describe the job in plain words and the Coworker writes its own soul, skills and schedule. Everything it set up stays readable and editable on its card: Settings, Skills, Routines and Apps."
-                },
-                "3": {
-                    "question": "How many Coworkers can I have?",
-                    "answer": "As many as you need: Pro has no limit. The {trialDays}-day trial runs {trialAgents} at once, and the others are built and wait, switched off, until Pro starts."
-                },
-                "4": {
-                    "question": "Can I change a Coworker once it is set up?",
-                    "answer": "Yes. Edit its soul in Settings, switch off a capability it has no business using, change its model per conversation, or ask it to rewrite its own instructions. Changes apply on its next run."
-                },
-                "5": {
-                    "question": "Can I copy a Coworker that works well?",
-                    "answer": "Yes. Duplicate copies it into the same workspace with its skills, memories, files, apps and routines. Share creates a link for someone outside the workspace: keys, connected accounts and chat history never travel with it."
-                }
-            },
-            "docsLabel": "Read what a Coworker is"
+            }
         },
         "chief-of-staff": {
             "crumb": "Chief of Staff",
