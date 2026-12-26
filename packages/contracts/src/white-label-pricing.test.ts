@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isSelfServeWorkspaceCount, tieredMonthlyCents, tieredWorkspaceCents, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_PRICE_RULE, WHITE_LABEL_SELF_SERVE_MAX, whiteLabelMonthlyCents, whiteLabelStripeTiers, whiteLabelTier, whiteLabelWorkspaceCents, type WhiteLabelStripeTier } from './white-label-pricing.js'
+import { isSelfServeWorkspaceCount, tieredMonthlyCents, tieredWorkspaceCents, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_PRICE_RULE, WHITE_LABEL_SELF_SERVE_MAX, WHITE_LABEL_SLIDER_MAX, whiteLabelMonthlyCents, whiteLabelSliderCount, whiteLabelSliderPosition, whiteLabelSliderStep, whiteLabelStripeTiers, whiteLabelTier, whiteLabelWorkspaceCents, type WhiteLabelStripeTier } from './white-label-pricing.js'
 
 describe('white label price', () => {
     it('takes 20 cents off per workspace from $20 at 5 to $19 at 10, then 10 cents down to a $14 floor', () => {
@@ -23,6 +23,17 @@ describe('white label price', () => {
         expect(whiteLabelTier(4)).toEqual({ from: 5, cents: 2000 })
         expect(whiteLabelTier(19)).toEqual({ from: 10, cents: 1900 })
         expect(whiteLabelTier(75)).toEqual({ from: 60, cents: 1400 })
+    })
+
+    it('spreads the tiers evenly along the slider, a count in between rounded to the nearest workspace', () => {
+        expect(WHITE_LABEL_SLIDER_MAX).toBe(60)
+        expect([0, 5, 10, 15, 60, 65].map(whiteLabelSliderCount)).toEqual([5, 8, 10, 15, 60, 60])
+        expect([5, 8, 60, 100].map(whiteLabelSliderPosition)).toEqual([0, 6, 60, 60])
+    })
+
+    it('moves the slider by one workspace when a keyboard step rounds back to the count it left', () => {
+        expect(whiteLabelSliderStep(11, 10)).toBe(11)
+        expect(whiteLabelSliderStep(3, 7)).toBe(6)
     })
 
     it('sells alone only a whole count between the minimum and the self-serve ceiling', () => {

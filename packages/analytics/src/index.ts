@@ -241,6 +241,11 @@ export interface AnalyticsEventMap {
     // visitor opens inside it on their own (the first page and the ones a point asked for are left out).
     white_label_console_point_picked: { point: 'needsYou' | 'stepIn' | 'api' }
     white_label_console_page_opened: { page: string }
+    // Its price (RER-1733): the count of workspaces changed by the slider, a stop or the +/- buttons, the
+    // founders' call booked from it, and the contact link of the apps add-on.
+    white_label_price_changed: { workspaces: number; input: 'slider' | 'stop' | 'plus' | 'minus' }
+    white_label_call_clicked: { placement: 'pricing'; workspaces: number }
+    white_label_addon_contact_clicked: { placement: 'pricing'; addon: 'apps' }
     // The earnings simulator of rerun.build/affiliates (RER-1729), sent when a slider is let go or a tab
     // or period changes, not at every step: what a would-be affiliate pictures bringing. `earned_cents`
     // is the commission shown, per month or per year as `interval` says.

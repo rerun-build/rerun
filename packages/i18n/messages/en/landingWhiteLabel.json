@@ -735,5 +735,55 @@
                 "alt": "{templates, plural, one {# template} other {# templates}} installed in a client's workspace from the Rerun console, with the confirmation {coworkers, plural, one {# coworker} other {# coworkers}} installed in Dental clinic"
             }
         }
+    },
+    "machine": {
+        "title": "Each one of your clients gets <br></br>its own private machine.",
+        "line": "Pick the country where each client's machine runs.",
+        "pick": "Server region",
+        "clients": {
+            "dental": "Dental clinic",
+            "store": "Online store",
+            "law": "Law firm"
+        },
+        "alt": "White label client workspaces of a dental clinic, an online store and a law firm, each on its own private machine of its own size, in the country picked for it: {countries}."
+    },
+    "price": {
+        "title": "Pay per client. <br></br>Pay less as you grow.",
+        "line": "From {monthly} a month for {count, plural, one {# client} other {# clients}}, down to {floor} a client from {floorFrom}. Monthly, cancel anytime.",
+        "name": "White label",
+        "nameLine": "Billed monthly, from {count, plural, one {# client workspace} other {# client workspaces}}.",
+        "question": "How many clients do you have?",
+        "fewer": "One workspace less",
+        "more": "One workspace more",
+        "valueText": "{count, plural, one {# client workspace} other {# client workspaces}}",
+        "rule": "Each client you add lowers the price of all of them: {firstStep} less up to {breakAt} clients, then {secondStep} less, never below {floor}.",
+        "beyond": "Need more than {max}? <link>Talk to our team.</link>",
+        "perWorkspace": "Per client workspace",
+        "perMonth": "/month",
+        "save": "Save {percent}",
+        "total": "{total} a month for {count, plural, one {# client} other {# clients}}",
+        "note": {
+            "trial": "{count, plural, one {# client workspace} other {# client workspaces}} to try",
+            "cancel": "Cancel anytime"
+        },
+        "call": {
+            "label": "Book a call with the founders"
+        },
+        "included": "Included",
+        "rows": {
+            "brand": "Your logo, your colour and your own domain",
+            "machine": "A workspace and a private machine per client",
+            "hidden": "Your team in every client workspace, invisible to them",
+            "price": "You set your own price. Your clients never see ours."
+        },
+        "addOn": {
+            "title": "Add-on",
+            "name": "Your own apps",
+            "line": "App Store, Google Play, Mac and Windows",
+            "price": "from {price}/year",
+            "contact": "Contact us",
+            "subject": "White label: our own apps"
+        },
+        "alt": "Rerun white label pricing calculator: {count, plural, one {# client workspace} other {# client workspaces}} at {price} each, {monthly} a month, {today} due today"
     }
 }

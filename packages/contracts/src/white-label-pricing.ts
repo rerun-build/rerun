@@ -45,6 +45,37 @@ export function whiteLabelTier(workspaces: number): { from: number; cents: numbe
     return WHITE_LABEL_TIERS.findLast(tier => workspaces >= tier.from) ?? WHITE_LABEL_TIERS[0]!
 }
 
+// The tiers sit evenly along the slider whatever their width in workspaces, in the app's picker as on the
+// landing: each tier is one segment of SLIDER_SEGMENT positions, and a position inside a segment is a count
+// between that tier and the next.
+const SLIDER_SEGMENT = 10
+const LAST_TIER = WHITE_LABEL_TIERS.length - 1
+export const WHITE_LABEL_SLIDER_MAX = LAST_TIER * SLIDER_SEGMENT
+
+export function whiteLabelSliderCount(position: number): number {
+    const segment = Math.min(Math.floor(position / SLIDER_SEGMENT), LAST_TIER)
+    const tier = WHITE_LABEL_TIERS[segment]!
+    const next = WHITE_LABEL_TIERS[segment + 1]
+    if (!next) return tier.from
+    return tier.from + Math.round(((position - segment * SLIDER_SEGMENT) / SLIDER_SEGMENT) * (next.from - tier.from))
+}
+
+export function whiteLabelSliderPosition(workspaces: number): number {
+    const segment = WHITE_LABEL_TIERS.findLastIndex(tier => workspaces >= tier.from)
+    const tier = WHITE_LABEL_TIERS[segment]!
+    const next = WHITE_LABEL_TIERS[segment + 1]
+    if (!next) return WHITE_LABEL_SLIDER_MAX
+    return segment * SLIDER_SEGMENT + ((workspaces - tier.from) / (next.from - tier.from)) * SLIDER_SEGMENT
+}
+
+// Where the slider was moved to. The first segment has more positions than workspaces, so a step of the
+// keyboard can round back to the count it left: it moves by one workspace instead.
+export function whiteLabelSliderStep(position: number, current: number): number {
+    const count = whiteLabelSliderCount(position)
+    if (count !== current) return count
+    return current + Math.sign(position - whiteLabelSliderPosition(current))
+}
+
 export function isSelfServeWorkspaceCount(workspaces: number): boolean {
     return Number.isInteger(workspaces) && workspaces >= WHITE_LABEL_MIN_WORKSPACES && workspaces <= WHITE_LABEL_SELF_SERVE_MAX
 }
