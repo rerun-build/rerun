@@ -230,6 +230,10 @@
             "workspaces": {
                 "label": "工作區與團隊",
                 "description": "每個事業一個工作區，全團隊免費。"
+            },
+            "team": {
+                "label": "團隊",
+                "description": "免費邀請所有人，決定誰能做什麼。"
             }
         },
         "industryPages": {

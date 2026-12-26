@@ -230,6 +230,10 @@
             "workspaces": {
                 "label": "Workspace và đội nhóm",
                 "description": "Mỗi doanh nghiệp một workspace, cả đội dùng miễn phí."
+            },
+            "team": {
+                "label": "Nhóm",
+                "description": "Mời mọi người miễn phí. Quyết định ai được làm gì."
             }
         },
         "industryPages": {

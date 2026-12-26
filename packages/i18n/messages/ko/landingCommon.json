@@ -230,6 +230,10 @@
             "workspaces": {
                 "label": "워크스페이스와 팀",
                 "description": "비즈니스마다 워크스페이스 하나, 팀 전체 무료."
+            },
+            "team": {
+                "label": "팀",
+                "description": "모두를 무료로 초대하세요. 누가 무엇을 할지 정하세요."
             }
         },
         "industryPages": {

@@ -230,6 +230,10 @@
             "workspaces": {
                 "label": "Workspace e team",
                 "description": "Un workspace per attività, tutto il team gratis."
+            },
+            "team": {
+                "label": "Team",
+                "description": "Invita tutti gratis. Decidi chi può fare cosa."
             }
         },
         "industryPages": {

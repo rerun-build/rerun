@@ -57,6 +57,9 @@
         "items.security.steps.2.ui.1": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
         "items.security.steps.2.ui.2": "The app's own UI label: what a field holds (placeholder or example value), shown in the strip under the step. Use the label the translated app shows.",
         "items.security.steps.2.ui.3": "The app's own UI label: the main button, shown in the strip under the step. Use the label the translated app shows.",
+        "items.team.scenes.frontDesk": "The name of a role a customer made for the people at the front desk, shown as a column of the roles matrix.",
+        "items.team.scenes.ownBox": "The name of a second Box in the demo, the one Tom created and manages, next to Sales.",
+        "items.team.scenes.supportMate": "The name of the Coworker in that second Box, whose soul Tom edits in the audit log.",
         "items.tools.seo.title": "{connectors} is the number of apps, already written as a number (3,000).",
         "items.tools.top.title.1": "{connectors} is the number of apps, already written as a number (3,000).",
         "items.tools.top.title.2": "Second half of the H1. <chip> wraps the word drawn as a chip of the app's coworkers: keep the tag around the noun.",
@@ -1626,8 +1629,8 @@
                     "answer": "Yes. A workspace is one plan, one machine and one set of members, which is what keeps it apart from the others. Switch between them from the pill in the top left corner."
                 },
                 "4": {
-                    "question": "Can I keep a Box private?",
-                    "answer": "Yes. Right-click it, pick Manage access, then Only selected people. Can use chats with its Coworkers and sees their work; Can manage also edits, moves and deletes them. Admins always reach every Box."
+                    "question": "Can I choose who uses a Box?",
+                    "answer": "Yes. Right-click it, pick Manage access, then Only selected people. Can use chats with its Coworkers and sees their work; Can manage also edits, moves and deletes them. Admins always reach every Box. Access decides who reaches its Coworkers, not what they can read: data some members must never see belongs in a workspace of its own."
                 },
                 "5": {
                     "question": "Can a colleague talk to a Coworker I hired?",
@@ -1635,6 +1638,84 @@
                 }
             },
             "docsLabel": "Read the Teams and workspaces docs"
+        },
+        "team": {
+            "crumb": "Team",
+            "seo": {
+                "title": "Invite Your Team for Free, With Roles and Access",
+                "description": "Invite your whole team to Rerun for free. Give each person a role, choose the AI Coworkers they can use, and see every change in the audit log."
+            },
+            "top": {
+                "label": "AI agents for teams",
+                "title": {
+                    "1": "Invite your whole team for free.",
+                    "2": "Decide who can do what."
+                },
+                "line": "One Pro plan covers everyone you invite. Give each person a role, and pick the Coworkers they can use."
+            },
+            "access": {
+                "title": {
+                    "1": "Give each person a role.",
+                    "2": "Choose the Coworkers they can use."
+                },
+                "line": "Admin, Manager, Member, Viewer, or a role you make yourself. Group your Coworkers in Boxes and say who can use each one.",
+                "tiles": {
+                    "roles": {
+                        "title": "Make a role for any job.",
+                        "line": "Front desk talks to the Coworkers but can’t change them."
+                    },
+                    "boxes": {
+                        "title": "Give Sarah the Sales Coworkers.",
+                        "line": "She can use them, or also edit and delete them."
+                    },
+                    "rights": {
+                        "title": "Nobody goes past their role.",
+                        "line": "Not in the app, and not through the Coworkers they talk to."
+                    }
+                }
+            },
+            "hands": {
+                "title": {
+                    "1": "Pull a teammate into the chat.",
+                    "2": "Let the right person say yes."
+                },
+                "line": "Mention a teammate and they see it at once. When a Coworker needs a yes, it waits for the person you named.",
+                "cards": {
+                    "mention": {
+                        "title": "Mention a teammate in the chat.",
+                        "line": "Only people who can use those Coworkers can be mentioned."
+                    },
+                    "approver": {
+                        "title": "Sarah approves before it goes out.",
+                        "line": "The Coworker waits for her yes before it acts."
+                    },
+                    "once": {
+                        "title": "See what’s waiting on you.",
+                        "line": "Every question and approval for you, in one list."
+                    }
+                }
+            },
+            "audit": {
+                "title": {
+                    "1": "See who changed what, and when.",
+                    "2": "Export it in one click."
+                },
+                "line": "The audit log keeps every change of role, access and approval, made from the app, the phone or by a Coworker."
+            },
+            "scenes": {
+                "box": "Sales",
+                "ownBox": "Support",
+                "supportMate": "Support Agent",
+                "frontDesk": "Front desk",
+                "mention": "can you check these 18 leads?",
+                "reminders": "Send 3 payment reminders",
+                "question": "Start with France or Germany?",
+                "options": {
+                    "france": "France",
+                    "germany": "Germany"
+                },
+                "leadList": "Q1 lead list"
+            }
         }
     },
     "mocks": {

@@ -230,6 +230,10 @@
             "workspaces": {
                 "label": "Spații de lucru și echipă",
                 "description": "Un spațiu de lucru pentru fiecare afacere, toată echipa gratuit."
+            },
+            "team": {
+                "label": "Echipă",
+                "description": "Invită pe toată lumea gratuit. Decide cine ce poate face."
             }
         },
         "industryPages": {

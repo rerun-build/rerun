@@ -230,6 +230,10 @@
             "workspaces": {
                 "label": "Workspaces en team",
                 "description": "Een workspace per bedrijf, je hele team gratis."
+            },
+            "team": {
+                "label": "Team",
+                "description": "Nodig iedereen gratis uit. Bepaal wie wat mag."
             }
         },
         "industryPages": {
