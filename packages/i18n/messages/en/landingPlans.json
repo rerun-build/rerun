@@ -42,7 +42,13 @@
         "grid.rows.plan.workspaces.whiteLabel": "Range of client workspaces, e.g. \"3 to 50+\".",
         "grid.rows.plan.bigger.cell": "Monthly prices of the Medium and Large machines.",
         "grid.rows.brand.clients.info": "The price per client workspace falls as the count grows: {from} at {min}, {breakPrice} at {breakAt}, {floor} from {floorFrom}.",
-        "grid.rows.extras.pack.cell": "The price of one credit pack, then the credits it adds."
+        "grid.rows.extras.pack.cell": "The price of one credit pack, then the credits it adds.",
+        "questions.items.payCredits.link": "The words of the answer that link to the credits section; they must appear as they are in the answer.",
+        "questions.items.runOut.link": "The words of the answer that link to the credit packs; they must appear as they are in the answer.",
+        "questions.items.cancel.link": "The words of the answer that link to the docs on cancelling; they must appear as they are in the answer.",
+        "questions.items.whiteLabel.link": "The words of the answer that link to the white label page; they must appear as they are in the answer.",
+        "questions.items.whiteLabelApps.link": "The words of the answer that link to the docs on branded apps; they must appear as they are in the answer.",
+        "questions.items.whiteLabelCost.answer": "{minTotal} is the monthly total at the smallest number of client workspaces."
     },
     "hero": {
         "crumb": "Pricing",
@@ -521,6 +527,95 @@
                     "label": "Dedicated support",
                     "info": "A direct line to the team that builds Rerun."
                 }
+            }
+        }
+    },
+    "questions": {
+        "line": "Credits, plans and the white label, in plain words.",
+        "tabs": {
+            "whiteLabel": "White label"
+        },
+        "items": {
+            "payCredits": {
+                "question": "Do I pay credits to use Rerun?",
+                "answer": "No. On your own AI plan or API key, your Coworkers spend no credit for the model. Credits pay only for Rerun's own AI, paid data such as work emails, media and posts on X. Pro includes {credits} a month.",
+                "link": "paid data"
+            },
+            "runOut": {
+                "question": "What happens when I run out of credits?",
+                "answer": "Rerun's AI and paid data pause until next month's {credits} credits, or until you add a pack, from {packPrice} for {packCredits} credits. Coworkers on your own AI keep working.",
+                "link": "add a pack"
+            },
+            "rollOver": {
+                "question": "Do unused credits roll over?",
+                "answer": "The {credits} Pro credits reset each month. Packs never expire and are used once the month's credits are spent. The {trialCredits} credits of your trial never expire either, and stay when Pro starts."
+            },
+            "perWhat": {
+                "question": "Do I pay per person, per Coworker or per run?",
+                "answer": "Per workspace: {price} a month, or {yearly} a year ({yearlyMonthly} a month). Your whole team, every Coworker and every template are included. Runs are never counted."
+            },
+            "severalBusinesses": {
+                "question": "I run several businesses. Do I need one plan each?",
+                "answer": "Yes, one Pro plan per workspace. Each workspace has its own cloud computer, Coworkers, credits and bill, and one login switches between them. Selling Rerun to clients? See the White label tab."
+            },
+            "extras": {
+                "question": "What costs extra?",
+                "answer": "Only what you add: LinkedIn Pro {linkedinPrice} a month per account, WhatsApp Pro {whatsappPrice} per number, Slack Pro {slackPrice} per Coworker. A Medium machine is +{medium} a month, Large +{large}, storage {storage} per {storageSize} GB. Data and media use credits."
+            },
+            "taxes": {
+                "question": "Are taxes included in the price?",
+                "answer": "Prices are shown excluding tax. VAT or sales tax, when it applies to your country, is added at checkout. Add your VAT number or tax ID in Billing for your invoices."
+            },
+            "trial": {
+                "question": "How does the free trial work?",
+                "answer": "{trialDays, plural, one {# day} other {# days}}, {free} today. We ask for a card, and Pro starts at {price} a month when the trial ends, unless you cancel. You get {trialCredits} credits and {trialCoworkers} Coworkers running at once. Cancel before the end and you pay nothing."
+            },
+            "cancel": {
+                "question": "Can I cancel anytime?",
+                "answer": "Yes, from Billing. We ask why, then confirm. Your Coworkers keep running until the end of the period you paid for, and your workspace is kept {keptDays} days in case you come back.",
+                "link": "from Billing"
+            },
+            "ownKey": {
+                "question": "Can I use an API key, OpenRouter or a local model?",
+                "answer": "Yes. Plug in an Anthropic, OpenAI or Google key, OpenRouter, OpenCode, Azure, or an open source model through Ollama or LM Studio. On your own key, the model costs no Rerun credit."
+            },
+            "machine": {
+                "question": "Is the cloud computer included? What if I need more power?",
+                "answer": "Yes. Your workspace has its own cloud computer, shared by all its Coworkers. Small is included: {vcpus} vCPU, {memory} GB of memory, {disk} GB of disk. Medium is +{medium} a month, Large +{large}."
+            },
+            "selfHost": {
+                "question": "Can I host Rerun myself?",
+                "answer": "Yes. Rerun is open source under AGPL and free to self-host. For dedicated servers, SSO or an uptime SLA, Enterprise is on quote: {email}."
+            },
+            "whiteLabel": {
+                "question": "I deliver AI to clients. Can I sell Rerun under my own brand?",
+                "answer": "Yes, with the white label: Rerun on your domain, with your logo and theme. Each client gets its own workspace and its own machine, and you run them all from one console. It is a separate monthly plan, priced per client.",
+                "link": "the white label"
+            },
+            "whiteLabelCost": {
+                "question": "How much does the white label cost?",
+                "answer": "Per client workspace, per month, from {min} workspaces: {from} each at {min} ({minTotal} a month), down to {breakPrice} each at {breakAt}, then {floor} each from {floorFrom}. Above {max}, talk to us. Never per seat. Monthly only, USD before tax."
+            },
+            "whiteLabelTrial": {
+                "question": "Can I try it, or start with one client?",
+                "answer": "Try it for {trialDays, plural, one {# day} other {# days}} with {trialWorkspaces, plural, one {# client workspace} other {# client workspaces}}: {free} today, card asked. After the trial, the white label starts at {min} client workspaces, and spare ones serve your own team or demos. No commitment, no setup fee."
+            },
+            "whiteLabelAi": {
+                "question": "Who pays for the AI?",
+                "answer": "You choose for each client. It signs in with its own ChatGPT, Claude or Grok plan, draws on a credit reserve you fill ({reserveMin} to {reserveMax} per payment), or runs on your OpenRouter key. No credit is included."
+            },
+            "whiteLabelBill": {
+                "question": "How do I bill my clients?",
+                "answer": "You set your own price and bill your clients yourself. Rerun bills you, never them, and they never see what you pay. You can link your own payment page from the app."
+            },
+            "whiteLabelApps": {
+                "question": "Can my clients get an app under my name?",
+                "answer": "Their workspace opens on their phone at your address. Apps under your name in the stores are yearly: mobile (iPhone and Android) {mobile}, desktop (Mac, Windows, Linux) {desktop}, both {pack}, setup offered. We build and submit them.",
+                "link": "We build and submit them"
+            },
+            "appSumo": {
+                "question": "Does my AppSumo deal include the white label?",
+                "answer": "No. The white label is a separate monthly plan. Your AppSumo deal stays on its own workspace, which cannot join a white label organization."
             }
         }
     }
