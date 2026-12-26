@@ -39,8 +39,8 @@ const doneCallName = (part: ToolCallPart) => (part.state === 'output-available' 
 
 export type ChatCard = { kind: 'table'; card: TableCard } | { kind: 'file'; card: FileCard }
 
-// A picture Codex generated on a ChatGPT plan comes back shaped like a file card.
-const FILE_CARD_TOOLS = new Set(['card_file', 'image_generation'])
+// A picture or a sound Codex generated on a ChatGPT plan comes back shaped like a file card.
+const FILE_CARD_TOOLS = new Set(['card_file', 'image_generation', 'sound_generation'])
 
 export function chatCardOf(part: ToolCallPart): ChatCard | null {
     const name = doneCallName(part)

@@ -107,6 +107,7 @@ const SYMBOL_OF_TOOL: Record<LabelledTool, ToolSymbol> = {
     card_table: 'database',
     card_file: 'file',
     image_generation: 'image',
+    sound_generation: 'megaphone',
     table_view_save: 'database',
     table_view_delete: 'database',
 
