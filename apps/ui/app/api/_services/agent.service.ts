@@ -11,7 +11,7 @@ import {
     patchAgent as enginePatchAgent,
     updateSchedule,
 } from '@/lib/engine/client'
-import { removeCoworkerSlackApps } from '@/lib/apps/slack/connections'
+import { removeCoworkerApps } from '@/lib/apps/coworker-apps'
 import { followCoworkerInSlack } from '@/lib/apps/slack/profile'
 import type { EngineAgentConfigPatch } from '@/lib/engine/types'
 import { agentKindPolicy, canInBox, FOREMAN_AGENT_ID, parseCoworkerLook, type CoworkerImageRef, type CoworkerLook, reportBestEffortFailure, type TemplateKeepOff } from '@rerun/contracts'
@@ -564,7 +564,7 @@ export async function deleteAgent(id: string) {
         throw new AppError(COWORKER_NOT_FOUND)
     }
 
-    await removeCoworkerSlackApps(supabase, agent.workspace_id, id).catch(err => console.warn('[apps:slack] could not take the coworker out of Slack', err))
+    await removeCoworkerApps(supabase, agent.workspace_id, id).catch(err => console.warn('[apps] could not take the coworker out of Slack and Telegram', err))
 
     if (agent.engine_agent_id) {
         const conn = await getWorkspaceConnection(agent.workspace_id)

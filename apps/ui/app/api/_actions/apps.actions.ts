@@ -14,7 +14,6 @@ import {
     cancelAppConnect,
     connectLinkedin,
     connectWhatsapp,
-    disconnectConnection,
     detachAgentFromConnection,
     getAgentAppAccounts,
     getAppsOverview,
@@ -29,6 +28,8 @@ import type { WhatsappChat } from '@/lib/apps/whatsapp/inbox'
 import { isLinkupSlug } from '@/lib/apps/registry'
 import { refreshTokenIn } from '@/lib/apps/slack/token-input'
 import { addCoworkerToSlack, connectSlackWorkspace, getSlackWorkspace, removeCoworkerFromSlack, type AddToSlackOutcome, type SlackWorkspaceView } from '@/app/api/_services/slack-apps.service'
+import { addCoworkerToTelegram, type AddToTelegramOutcome } from '@/app/api/_services/telegram-apps.service'
+import { disconnectPaidAppAccount } from '@/app/api/_services/paid-app-disconnect.service'
 import type { LinkupLinkCode } from '@/lib/apps/linkup/client'
 import { APP_SLUGS, type AgentAppAccount, type AppSlug, type AppsOverview, type ConnectOutcome } from '@/lib/apps/types'
 import { failure, failureOf, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-error'
@@ -120,9 +121,7 @@ export async function cancelAppConnectAction(slug: AppSlug, connectionId: string
 
 export async function disconnectAppConnectionAction(slug: AppSlug, connectionId: string): Promise<Result<null>> {
     return runWithPaidApps(slug, 'disconnectAccountFailed', async () => {
-        // A coworker leaves Slack the way Slack Pro takes it out, which works without a configuration token.
-        if (slug === 'slack') await removeCoworkerFromSlack(id.parse(connectionId))
-        else await disconnectConnection(slug, id.parse(connectionId))
+        await disconnectPaidAppAccount(slug, id.parse(connectionId))
         return null
     })
 }
@@ -170,6 +169,13 @@ export async function connectSlackWorkspaceAction(pasted: string): Promise<Resul
 
 export async function addCoworkerToSlackAction(agentId: string): Promise<Result<AddToSlackOutcome>> {
     return runWithPaidApps('slack', 'connectionFailedRetry', () => addCoworkerToSlack(id.parse(agentId)))
+}
+
+// --- Telegram Pro ---
+
+// The person pastes what @BotFather showed: the token alone, or the whole message around it.
+export async function addCoworkerToTelegramAction(agentId: string, pasted: string): Promise<Result<AddToTelegramOutcome>> {
+    return runWithPaidApps('telegram', 'connectionFailedRetry', () => addCoworkerToTelegram(id.parse(agentId), z.string().max(4000).parse(pasted)))
 }
 
 export async function removeCoworkerFromSlackAction(connectionId: string): Promise<Result<null>> {

@@ -24,7 +24,9 @@
             "invitation_received": "Надходить запрошення"
         },
         "slackOwnApp": "У Slack колега є окремим застосунком під власним іменем. Додайте його через Slack Pro.",
-        "slackOpen": "Відкрити Slack Pro"
+        "slackOpen": "Відкрити Slack Pro",
+        "telegramOwnApp": "У Telegram колега працює як окремий бот зі своїм іменем. Отримайте його в Telegram Pro.",
+        "telegramOpen": "Відкрити Telegram Pro"
     },
     "authMethod": {
         "label": {

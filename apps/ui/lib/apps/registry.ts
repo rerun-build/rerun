@@ -14,6 +14,9 @@ import { WHATSAPP_SCOPES, WHATSAPP_TOOLS } from './whatsapp/tools'
 import { deleteSlackApp } from './slack/connections'
 import * as slackQuotas from './slack/quotas'
 import { SLACK_SCOPES, SLACK_TOOLS } from './slack/tools'
+import { deleteTelegramBot } from './telegram/connections'
+import * as telegramQuotas from './telegram/quotas'
+import { TELEGRAM_SCOPES, TELEGRAM_TOOLS } from './telegram/tools'
 import type { AttachmentSummary } from './attachments'
 import type { AttachmentRef } from './linkup/client'
 import type { EnvelopeKind, LinkupEnvelope, WakeAccount } from './linkup/envelope'
@@ -37,7 +40,8 @@ type PaidApp = AppInfo & {
     // failure stops it.
     deleteProviderAccount: (accountId: string) => Promise<void>
     // While the workspace is frozen: Linkup bills every day an account stays, so it is deleted and
-    // reconnected after the restore; a coworker's Slack app costs nothing and is only paused.
+    // reconnected after the restore; a coworker's Slack app or Telegram bot costs nothing and is only
+    // paused.
     keepsAccountWhileFrozen: boolean
 }
 
@@ -69,9 +73,13 @@ export type LinkupApp = PaidApp & {
 
 // A coworker of its own in the customer's Slack: one Slack app per coworker, created with the
 // workspace's configuration token, woken by a DM or a mention (lib/apps/slack).
-export type SlackApp = PaidApp & { provider: 'slack' }
+type SlackApp = PaidApp & { provider: 'slack' }
 
-export type AppDefinition = LinkupApp | SlackApp
+// A coworker of its own on Telegram: one bot per coworker, made by the person with @BotFather, woken
+// by a message written to it (lib/apps/telegram).
+type TelegramApp = PaidApp & { provider: 'telegram' }
+
+export type AppDefinition = LinkupApp | SlackApp | TelegramApp
 
 const APPS: Record<AppSlug, AppDefinition> = {
     linkedin: {
@@ -128,6 +136,18 @@ const APPS: Record<AppSlug, AppDefinition> = {
         quotaNotice: slackQuotas.quotaNotice,
         quotaPace: slackQuotas.quotaPace,
         deleteProviderAccount: deleteSlackApp,
+        keepsAccountWhileFrozen: true,
+    },
+    telegram: {
+        ...APP_INFO.telegram,
+        provider: 'telegram',
+        addonKey: APP_ADDON_KEYS.telegram,
+        tools: TELEGRAM_TOOLS,
+        scopes: TELEGRAM_SCOPES,
+        quotaClaim: telegramQuotas.quotaClaim,
+        quotaNotice: telegramQuotas.quotaNotice,
+        quotaPace: telegramQuotas.quotaPace,
+        deleteProviderAccount: deleteTelegramBot,
         keepsAccountWhileFrozen: true,
     },
 }

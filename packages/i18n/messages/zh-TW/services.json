@@ -24,7 +24,9 @@
             "invitation_received": "收到邀請"
         },
         "slackOwnApp": "在 Slack 中，同事是一個獨立的應用程式，使用自己的名字。請從 Slack Pro 新增。",
-        "slackOpen": "開啟 Slack Pro"
+        "slackOpen": "開啟 Slack Pro",
+        "telegramOwnApp": "在 Telegram 中，同事是以自己名稱運作的獨立機器人。請從 Telegram Pro 為它取得一個。",
+        "telegramOpen": "開啟 Telegram Pro"
     },
     "authMethod": {
         "label": {

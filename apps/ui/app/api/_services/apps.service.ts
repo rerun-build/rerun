@@ -18,9 +18,10 @@ import { workspaceBrand } from '@/lib/brand/workspace'
 import { loginLinkedin, type LinkedinCredentials } from '@/lib/apps/linkedin/connect'
 import { loginWhatsapp } from '@/lib/apps/whatsapp/connect'
 import { LinkupError, createWebhook, deleteAccount, resendCheckpointCode, submitCheckpoint, type LinkupLinkCode, type LinkupLoginResult } from '@/lib/apps/linkup/client'
-import { linkupNamespace } from '@/lib/apps/linkup/namespace'
+import { linkupAccountName } from '@/lib/apps/linkup/namespace'
 import { DAILY_LOGIN_ATTEMPT_LIMIT, dayKey } from '@/lib/apps/quotas'
 import { appDefinition, linkupApp } from '@/lib/apps/registry'
+import { openChatCounts } from '@/lib/apps/telegram/connections'
 import { canRemoveSlot, type ConnectAllowance } from '@/lib/apps/slots'
 import { SLOT_PAUSE_REASONS, subscriberTrialOpen } from '@/lib/apps/slots-sync'
 import { addPaidSlot, addTrialSlot, slotQuantity } from '@/lib/apps/stripe-slots'
@@ -49,16 +50,6 @@ type WorkspaceAppUpdate = Database['public']['Tables']['workspace_apps']['Update
 type TrialClaimInsert = Database['public']['Tables']['app_trial_claims']['Insert']
 type BindingInsert = Database['public']['Tables']['app_connection_agents']['Insert']
 type BindingUpdate = Database['public']['Tables']['app_connection_agents']['Update']
-
-// Every account carries the environment it was created from: one Linkup key serves them all, and
-// each reconciliation only judges its own.
-function linkupAccountName(connectionId: string): string {
-    return `${linkupNamespace()}:${connectionId}`
-}
-
-function webhookUrl(): string {
-    return `${appUrl()}/api/webhooks/linkup`
-}
 
 export type AppRefusalReason = 'needs_slot' | 'not_entitled' | 'paused' | 'too_many_attempts' | 'refused' | 'trial_used' | 'duplicate' | 'unknown'
 
@@ -91,6 +82,7 @@ export async function getAppsOverview(slug: AppSlug): Promise<AppsOverview> {
     const { data: bindings } = connections.length ? await selectMany(supabase, 'app_connection_agents', ['agent_id', 'connection_id'] as const, { connection_id: connections.map(connection => connection.id) }) : { data: [] }
     const { data: agents } = bindings?.length ? await selectMany(supabase, 'agents', ['id', 'name'] as const, { id: bindings.map(binding => binding.agent_id) }) : { data: [] }
     const nameOf = new Map((agents ?? []).map(agent => [agent.id, agent.name]))
+    const chatsOf = slug === 'telegram' ? await openChatCounts(supabase, connections.map(connection => connection.id)) : null
     const interval = state.subscription ? intervalOfItems(state.subscription.items.data) : 'monthly'
     const slotsInUse = slotsInUseOf(state)
 
@@ -122,6 +114,7 @@ export async function getAppsOverview(slug: AppSlug): Promise<AppsOverview> {
             pausedUntil: connection.paused_until,
             createdAt: connection.created_at,
             agents: (bindings ?? []).filter(binding => binding.connection_id === connection.id).map(binding => ({ id: binding.agent_id, name: nameOf.get(binding.agent_id) ?? 'Coworker' })),
+            ...(chatsOf ? { chats: chatsOf.get(connection.id) ?? 0 } : {}),
         })),
     }
 }
@@ -343,25 +336,18 @@ async function finishConnection(supabase: Client, slug: AppSlug, workspaceId: nu
     const { data: twin } = await selectMany(supabase, 'app_connections', ['id'] as const, { workspace_id: workspaceId, app_slug: slug, provider_member_id: memberId, status: [...SLOT_HOLDING_STATUSES], id: { neq: connectionId } }, undefined, 1)
     if (twin?.length) throw new AppActionError('duplicate', 'appLabelAlreadyConnected', { label })
 
-    const state = reconnecting ? null : await readSlotState(supabase, workspaceId, slug)
-    const allowance: ConnectAllowance | 'reconnect' = state ? allowanceOf(state, connectionId) : 'reconnect'
+    const slot = reconnecting ? null : await readSlotClaim(supabase, workspaceId, slug, connectionId)
+    const allowance = slot?.allowance ?? 'reconnect'
     if (allowance === 'buy_slot') throw new AppActionError('needs_slot', 'appSlotsTaken', { provider: app.providerLabel })
 
     // What can still fail with Linkup goes first: past this point the trial is claimed and the slot
     // is on Stripe, and nothing left can throw but a write to our own database.
     if (!webhookKept) {
-        const webhook = await createWebhook(accountId, webhookUrl(), app.webhookEvents)
+        const webhook = await createWebhook(accountId, `${appUrl()}/api/webhooks/linkup`, app.webhookEvents)
         await updateConnection(supabase, connectionId, { provider_webhook_id: webhook.webhookId, provider_webhook_secret: webhook.secret })
     }
 
-    let trialEndsAt: string | null = null
-    if (state) {
-        if (allowance === 'subscriber_trial') trialEndsAt = await claimSubscriberTrial(supabase, slug, workspaceId, memberId)
-        if (allowance === 'workspace_trial_slot' && state.subscription) await addTrialSlot(state.subscription, app.addonKey, `trial-slot-${connectionId}`)
-        // An account put into a slot of a lifetime workspace whose slots were set to end keeps them.
-        if (state.lifetime && state.subscription?.cancel_at_period_end) await resumeLifetimeAddons(state.subscription)
-        await ensureWorkspaceApp(supabase, slug, workspaceId, trialEndsAt)
-    }
+    const trialEndsAt = slot ? await takeSlot(supabase, slug, slot, connectionId, memberId) : null
     await updateConnection(supabase, connectionId, { status: 'connected', label, provider_member_id: memberId, connected_by: userId, pause_reason: null, paused_until: null })
     const restore = reconnecting ? null : await restorePreviousSetup(supabase, slug, workspaceId, connectionId, memberId)
     markWorkToolConnected(workspaceId)
@@ -397,6 +383,23 @@ export async function ensureWorkspaceApp(supabase: Client, slug: AppSlug, worksp
         .eq('workspace_id', workspaceId)
         .eq('app_slug', slug)
     if (error) throw new Error(error.message)
+}
+
+export type SlotClaim = { state: SlotState; allowance: ConnectAllowance }
+
+export async function readSlotClaim(supabase: Client, workspaceId: number, slug: AppSlug, excludeConnectionId?: string): Promise<SlotClaim> {
+    const state = await readSlotState(supabase, workspaceId, slug)
+    return { state, allowance: allowanceOf(state, excludeConnectionId) }
+}
+
+// Puts a new account into its slot: its trial claimed or a trial slot added on Stripe, the slots of a
+// lifetime workspace that were set to end kept, the app active. Returns when the account's trial ends.
+export async function takeSlot(supabase: Client, slug: AppSlug, { state, allowance }: SlotClaim, connectionId: string, memberId: string): Promise<string | null> {
+    const trialEndsAt = allowance === 'subscriber_trial' ? await claimSubscriberTrial(supabase, slug, state.workspaceId, memberId) : null
+    if (allowance === 'workspace_trial_slot' && state.subscription) await addTrialSlot(state.subscription, appDefinition(slug).addonKey, `trial-slot-${connectionId}`)
+    if (state.lifetime && state.subscription?.cancel_at_period_end) await resumeLifetimeAddons(state.subscription)
+    await ensureWorkspaceApp(supabase, slug, state.workspaceId, trialEndsAt)
+    return trialEndsAt
 }
 
 // --- Disconnecting ---

@@ -24,7 +24,9 @@
             "invitation_received": "초대를 받았을 때"
         },
         "slackOwnApp": "Slack에서 동료는 자기 이름을 가진 별도의 앱이에요. Slack Pro에서 추가하세요.",
-        "slackOpen": "Slack Pro 열기"
+        "slackOpen": "Slack Pro 열기",
+        "telegramOwnApp": "Telegram에서 동료는 자기 이름을 가진 독립된 봇이에요. Telegram Pro에서 봇을 만들어 연결하세요.",
+        "telegramOpen": "Telegram Pro 열기"
     },
     "authMethod": {
         "label": {

@@ -24,7 +24,9 @@
             "invitation_received": "تُستلم دعوة"
         },
         "slackOwnApp": "في Slack، الزميل تطبيق مستقل باسمه. أضفه من Slack Pro.",
-        "slackOpen": "فتح Slack Pro"
+        "slackOpen": "فتح Slack Pro",
+        "telegramOwnApp": "في Telegram، يكون الزميل بوتًا مستقلًا باسمه الخاص. امنحه واحدًا من Telegram Pro.",
+        "telegramOpen": "افتح Telegram Pro"
     },
     "authMethod": {
         "label": {

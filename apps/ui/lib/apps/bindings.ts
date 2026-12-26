@@ -7,8 +7,8 @@ import { readRegistry, upsertRegistryEntry } from '@/lib/services/registry'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { appInfo } from './catalog'
 import { agentConnections, type AgentConnection } from './connections'
-import { removeCoworkerSlackApps } from './slack/connections'
-import type { AppSlug } from './types'
+import { removeCoworkerApps } from './coworker-apps'
+import { isCoworkerAppSlug, type AppSlug } from './types'
 import type { ChatAccessRow } from './whatsapp/chat-access'
 
 type Client = SupabaseClient<Database>
@@ -33,10 +33,10 @@ export async function dropWakeTrigger(supabase: Client, workspaceId: number, age
 }
 
 // What uninstalling the app's service from a coworker leaves behind: no account, no wake-ups. A
-// Linkup account stays connected for the other coworkers; a coworker's Slack app is its own, so it
-// leaves Slack with the service, and its slot is free again.
+// Linkup account stays connected for the other coworkers; a coworker's Slack app or Telegram bot is
+// its own, so it goes with the service, and its slot is free again.
 export async function unbindAgent(supabase: Client, workspaceId: number, agentId: string, slug: AppSlug): Promise<void> {
-    if (slug === 'slack') await removeCoworkerSlackApps(supabase, workspaceId, agentId)
+    if (isCoworkerAppSlug(slug)) await removeCoworkerApps(supabase, workspaceId, agentId, [slug])
     const { data: bindings } = await selectMany(supabase, 'app_connection_agents', ['connection_id'] as const, { agent_id: agentId, app_slug: slug })
     for (const binding of bindings ?? []) await dropWakeTrigger(supabase, workspaceId, agentId, binding.connection_id, slug)
     const { error } = await supabase.from('app_connection_agents').delete().eq('agent_id', agentId).eq('app_slug', slug)

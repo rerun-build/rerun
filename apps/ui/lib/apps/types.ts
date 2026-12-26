@@ -12,14 +12,24 @@ export const APP_SLUGS = PAID_APP_SLUGS
 
 export type AppSlug = (typeof APP_SLUGS)[number]
 
-export const APP_ADDON_KEYS: Record<AppSlug, AddonKey> = { linkedin: 'linkedin_slot', whatsapp: 'whatsapp_slot', slack: 'slack_slot' }
+export const APP_ADDON_KEYS: Record<AppSlug, AddonKey> = { linkedin: 'linkedin_slot', whatsapp: 'whatsapp_slot', slack: 'slack_slot', telegram: 'telegram_slot' }
 
 // The paid apps an organization may hand its client workspaces. It gives each one a number of slots
 // (accounts, or coworkers in the client's Slack) from its console, held in `workspace_apps.slots` and
 // billed to the organization.
-export const ORGANIZATION_APP_SLUGS = ['whatsapp', 'linkedin', 'slack'] as const satisfies readonly AppSlug[]
+export const ORGANIZATION_APP_SLUGS = ['whatsapp', 'linkedin', 'slack', 'telegram'] as const satisfies readonly AppSlug[]
 
 export type OrganizationAppSlug = (typeof ORGANIZATION_APP_SLUGS)[number]
+
+// The apps whose account is one coworker's own rather than lent to several: a Slack app or a Telegram
+// bot under the coworker's name, which goes when the coworker goes.
+export const COWORKER_APP_SLUGS = ['slack', 'telegram'] as const satisfies readonly AppSlug[]
+
+export type CoworkerAppSlug = (typeof COWORKER_APP_SLUGS)[number]
+
+export function isCoworkerAppSlug(slug: AppSlug): slug is CoworkerAppSlug {
+    return (COWORKER_APP_SLUGS as readonly AppSlug[]).includes(slug)
+}
 
 export function isOrganizationAppSlug(slug: AppSlug): slug is OrganizationAppSlug {
     return (ORGANIZATION_APP_SLUGS as readonly AppSlug[]).includes(slug)
@@ -68,6 +78,8 @@ export type AppConnectionView = {
     pausedUntil: string | null
     createdAt: string
     agents: { id: string; name: string }[]
+    // Telegram Pro: how many chats the coworker's bot is in.
+    chats?: number
 }
 
 export type AppsOverview = {

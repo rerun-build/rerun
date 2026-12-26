@@ -26,7 +26,7 @@ vi.mock('@/app/api/_auth/access', () => ({
 }))
 vi.mock('@/app/api/_auth/permissions', () => ({ assertPermissionAt: vi.fn() }))
 vi.mock('@/lib/engine/client', () => ({}))
-vi.mock('@/lib/apps/slack/connections', () => ({ removeCoworkerSlackApps: vi.fn() }))
+vi.mock('@/lib/apps/coworker-apps', () => ({ removeCoworkerApps: vi.fn() }))
 vi.mock('@/lib/apps/slack/profile', () => ({ followCoworkerInSlack: vi.fn() }))
 vi.mock('@/app/api/_services/agent-timezone.service', () => ({ workspaceTimezoneFor: vi.fn() }))
 vi.mock('@/app/api/_services/coworker-language.service', () => ({ coworkerLanguageFor: vi.fn() }))

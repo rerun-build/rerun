@@ -24,7 +24,9 @@
             "invitation_received": "Nhận được một lời mời"
         },
         "slackOwnApp": "Trên Slack, coworker là một ứng dụng riêng, mang tên của nó. Hãy thêm từ Slack Pro.",
-        "slackOpen": "Mở Slack Pro"
+        "slackOpen": "Mở Slack Pro",
+        "telegramOwnApp": "Trên Telegram, coworker là một bot riêng, mang tên riêng. Hãy tạo bot cho coworker từ Telegram Pro.",
+        "telegramOpen": "Mở Telegram Pro"
     },
     "authMethod": {
         "label": {

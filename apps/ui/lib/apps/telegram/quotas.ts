@@ -1,0 +1,25 @@
+import { defineQuotas, type QuotaLimit } from '@/lib/apps/quotas'
+
+// The pace recommended for one coworker's bot, which never refuses a call. Its answers in the chat it
+// was written in are not counted: only what it sends elsewhere on its own, where a loop or a
+// misunderstanding would flood a group.
+
+export type QuotaAction = 'send' | 'upload'
+
+const DEFAULT_QUOTAS: Record<QuotaAction, QuotaLimit[]> = {
+    send: [{ window: 'day', max: 200 }],
+    upload: [{ window: 'day', max: 50 }],
+}
+
+const QUOTA_NOUNS: Record<QuotaAction, string> = {
+    send: 'Telegram message',
+    upload: 'Telegram file',
+}
+
+export const { quotaClaim, quotaNotice, quotaPace } = defineQuotas<QuotaAction>({
+    envPrefix: 'TELEGRAM_QUOTA',
+    limits: DEFAULT_QUOTAS,
+    nouns: QUOTA_NOUNS,
+    notice: (noun, overage) =>
+        `You are past the recommended ${noun} pace on Telegram (${overage}). This call went through. Check you are not repeating yourself or writing where nobody asked, tell the user once in one line, and go on only with what they asked for.`,
+})

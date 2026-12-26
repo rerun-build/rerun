@@ -8,6 +8,7 @@ import { listedTools, readDirectory, resolveRunTool, takeAccount } from '@/lib/a
 import { runAction } from '@/lib/apps/linkup/client'
 import { linkupToolFailure } from '@/lib/apps/linkup/tool-failure'
 import { slackToolFailure } from '@/lib/apps/slack/tool-failure'
+import { telegramToolFailure } from '@/lib/apps/telegram/tool-failure'
 import { appDefinition } from '@/lib/apps/registry'
 import { AppToolRefusal, missingRequired, toolParams } from '@/lib/apps/tools'
 import { isAppSlug } from '@/lib/apps/types'
@@ -143,7 +144,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
         return toolResult(id, access ? visibleToolResult(tool.name, result, access) : result, notes)
     } catch (err) {
         if (err instanceof AppToolRefusal) return toolError(id, err.message)
-        const failure = app.provider === 'linkup' ? await linkupToolFailure(supabase, err, { slug, toolName: tool.name, connection }) : await slackToolFailure(supabase, err, { toolName: tool.name, connection })
+        const failure =
+            app.provider === 'linkup' ? await linkupToolFailure(supabase, err, { slug, toolName: tool.name, connection }) : app.provider === 'telegram' ? await telegramToolFailure(supabase, err, { toolName: tool.name, connection }) : await slackToolFailure(supabase, err, { toolName: tool.name, connection })
         return toolError(id, failure)
     }
 }
