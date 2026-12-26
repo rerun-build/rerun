@@ -1141,10 +1141,12 @@ for the ones you need. The Vault's servers count, the bridge does not.
 ```
 
 `status` is `connected`, `needs_auth` or `error`. An `http` server dialed with no credential (no token,
-header or key in its address) whose address answered `401` to a tool call reads `needs_auth` even when
-its handshake answers, whichever coworker or Vault entry made the call, until a call to that address
-goes through or a sign-in gives it a token. The engine keeps that refusal in memory: after a restart the
-server reads `connected` again until a call is refused. An `sse` server is never read this way.
+header or key in its address) whose address answered `401` to a tool call, or an error result carrying
+`_meta["mcp/www_authenticate"]`, reads `needs_auth` even when its handshake answers, whichever coworker
+or Vault entry made the call, until a call to that address goes through or a sign-in gives it a token.
+The engine keeps that refusal in memory: after a restart the server reads `connected` again until a call
+is refused. Such a server also reads `needs_auth` from the start when one of its tools declares
+`securitySchemes` (top level or `_meta`) that are all `oauth2`. An `sse` server is never read this way.
 
 ### `PUT /agents/:id/mcp/:name/token` · `DELETE /agents/:id/mcp/:name/token`
 

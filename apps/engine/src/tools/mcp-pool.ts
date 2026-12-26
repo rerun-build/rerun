@@ -13,7 +13,7 @@ import { agentConnectorStates, mcpSignInStep } from './mcp-index.js'
 import { childProcessEnv } from '../lib/child-env.js'
 import { logger } from '../lib/logger.js'
 import { withRetry } from '../lib/retry.js'
-import { callMcpTool, clearRefusedCall, listAllTools, mcpToolSet, noteRefusedCall, openMcpClient, prepareMcpServer, resolveTransport, type McpCallResult, type McpSpawn, type McpTool } from './mcp.js'
+import { callMcpTool, challengedInResult, clearRefusedCall, listAllTools, mcpToolSet, noteRefusedCall, openMcpClient, prepareMcpServer, resolveTransport, type McpCallResult, type McpSpawn, type McpTool } from './mcp.js'
 
 // A CLI provider starts a new process for every message, and that process used to connect to every
 // MCP server of the agent before calling the model: up to several seconds per message. The engine
@@ -164,6 +164,10 @@ type FailedDial = Extract<Dialed, { error: Error }>
 function failedDial(server: string, { error, token }: FailedDial, signInStep: string | undefined): Error {
     if (!isUnauthorized(error)) return new Error(`server "${server}" unreachable: ${error.message}`)
     if (!token) return error
+    return refusedSignIn(server, signInStep)
+}
+
+function refusedSignIn(server: string, signInStep: string | undefined): Error {
     return new Error(`${server} refused the sign-in it was called with (HTTP 401): ${signInStep ?? 'ask the user to connect it again'}.`)
 }
 
@@ -206,7 +210,8 @@ async function callOn(live: Live, server: McpServer, name: string, args: Record<
     const slot: CallSlot = {}
     try {
         const result = await callSlots.run(slot, () => callMcpTool(live.session.client, name, args, options))
-        clearRefusedCall(server)
+        if (challengedInResult(result)) noteRefusedCall(server)
+        else clearRefusedCall(server)
         return result
     } catch (error) {
         throw (await deniedCall(server.name, error, slot.denied)) ?? droppedCall(server.name, error, options)
@@ -268,18 +273,29 @@ export async function acquireMcp(agentId: string, server: McpServer, spawn: McpS
         call: async (name, args, options) => {
             const dialed = await dial()
             if ('error' in dialed) throw failed(dialed)
-            try {
-                return await callOn(dialed.live, server, name, args, options)
-            } catch (error) {
-                // A server dialed without a token keeps its own words: they tell the coworker what it lacks.
-                if (!isUnauthorized(error) || !dialed.token) throw error
-                const next = await renewed(dialed.token)
-                const again = next ? await dialWith(next) : { error: error as Error, token: dialed.token }
+            // A bearer turned down by a 401 or by a challenge in the answer (CapCut answers 200 to a
+            // revoked token, RER-1739) is refreshed once. A server dialed without a token keeps its own
+            // words: they tell the coworker what it lacks.
+            const callAgain = async (token: string): Promise<CallResult> => {
+                const next = await renewed(token)
+                if (!next) throw refusedSignIn(server.name, bearer?.signInStep)
+                const again = await dialWith(next)
                 if ('error' in again) throw failed(again)
-                return await callOn(again.live, server, name, args, options).catch(retried => {
-                    throw isUnauthorized(retried) ? failed({ error: retried as Error, token: again.token }) : retried
+                const retried = await callOn(again.live, server, name, args, options).catch(error => {
+                    throw isUnauthorized(error) ? failed({ error: error as Error, token: again.token }) : error
                 })
+                if (challengedInResult(retried)) throw refusedSignIn(server.name, bearer?.signInStep)
+                return retried
             }
+            let result: CallResult
+            try {
+                result = await callOn(dialed.live, server, name, args, options)
+            } catch (error) {
+                if (!isUnauthorized(error) || !dialed.token) throw error
+                return callAgain(dialed.token)
+            }
+            if (!dialed.token || !challengedInResult(result)) return result
+            return callAgain(dialed.token)
         },
     }
 }

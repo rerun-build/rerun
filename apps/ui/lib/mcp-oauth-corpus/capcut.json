@@ -1,0 +1,57 @@
+{
+    "ticket": "RER-1739",
+    "note": "CapCut's official server. initialize, tools/list and tools/call all answer 200 without a token: the sign-in is declared per tool in _meta.securitySchemes and asked for inside a tool's result (_meta[\"mcp/www_authenticate\"]), never with a 401. Its protected-resource document sits under the path of the server, its authorization server under the path of its issuer, with an open registration endpoint and PKCE.",
+    "readOn": "2026-12-26",
+    "mcpUrl": "https://www.capcut.com/api/external_mcp",
+    "documents": {
+        "https://www.capcut.com/.well-known/oauth-protected-resource/api/external_mcp": {
+            "authorization_servers": [
+                "https://www.capcut.com/api/external_mcp/oauth"
+            ],
+            "bearer_methods_supported": [
+                "header"
+            ],
+            "resource": "https://www.capcut.com/api/external_mcp",
+            "resource_name": "CapCut Creation",
+            "scopes_supported": [
+                "capcut:mcp"
+            ]
+        },
+        "https://www.capcut.com/.well-known/oauth-authorization-server/api/external_mcp/oauth": {
+            "authorization_endpoint": "https://www.capcut.com/api/external_mcp/oauth/authorize",
+            "code_challenge_methods_supported": [
+                "S256"
+            ],
+            "grant_types_supported": [
+                "authorization_code",
+                "refresh_token"
+            ],
+            "issuer": "https://www.capcut.com/api/external_mcp/oauth",
+            "registration_endpoint": "https://www.capcut.com/api/external_mcp/oauth/register",
+            "response_types_supported": [
+                "code"
+            ],
+            "revocation_endpoint": "https://www.capcut.com/api/external_mcp/oauth/revoke",
+            "revocation_endpoint_auth_methods_supported": [
+                "none"
+            ],
+            "scopes_supported": [
+                "capcut:mcp"
+            ],
+            "token_endpoint": "https://www.capcut.com/api/external_mcp/oauth/token",
+            "token_endpoint_auth_methods_supported": [
+                "none"
+            ]
+        }
+    },
+    "expected": {
+        "authorizationEndpoint": "https://www.capcut.com/api/external_mcp/oauth/authorize",
+        "tokenEndpoint": "https://www.capcut.com/api/external_mcp/oauth/token",
+        "registrationEndpoint": "https://www.capcut.com/api/external_mcp/oauth/register",
+        "scopesSupported": [
+            "capcut:mcp"
+        ],
+        "clientIdMetadataDocumentSupported": false,
+        "resource": "https://www.capcut.com/api/external_mcp"
+    }
+}

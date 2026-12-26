@@ -65,7 +65,8 @@ vi.mock('@modelcontextprotocol/sdk/client/index.js', () => ({
             if (listError) throw listError
             return { tools: mcp.toolNames.map(name => ({ name, inputSchema: { type: 'object' } })) }
         }
-        async request({ params }: { params: { name: string } }, _schema: unknown, options: unknown) {
+        async request({ method, params }: { method: string; params: { name: string } }, _schema: unknown, options: unknown) {
+            if (method === 'tools/list') return this.listTools()
             mcp.calls.push({ target: this.target, name: params.name, options })
             mcp.calledWith.push(this.bearer)
             if (this.bearer && mcp.refusedBearers.has(this.bearer)) throw refusal()
