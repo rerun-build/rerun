@@ -3,7 +3,7 @@
 import { useEffect, useState, type ComponentType } from 'react'
 import { useTranslations } from 'next-intl'
 import { Appear } from '@rerun/ui/motion'
-import { LinkedInIcon, SlackIcon, WhatsAppIcon, XIcon } from '@rerun/ui/experts'
+import { LinkedInIcon, SlackIcon, TelegramIcon, WhatsAppIcon, XIcon } from '@rerun/ui/experts'
 import { StatusDot, useIsMobile } from '@rerun/ui/primitives'
 import { MENU_ICON, MENU_ROW, offsetToMenuEdge } from '@/components/layout/workspace-menu/menu-surface'
 import { buttonVariants } from '@/components/ui/button'
@@ -22,6 +22,7 @@ const PAID_APP_LOOKS: Record<AppSlug, AppLook> = {
     linkedin: { glyph: LinkedInIcon, color: '#0a66c2' },
     whatsapp: { glyph: WhatsAppIcon, color: '#25d366' },
     slack: { glyph: SlackIcon, color: '#4a154b' },
+    telegram: { glyph: TelegramIcon, color: '#229ed9' },
 }
 
 // The apps sold per call on the Rerun credit that have a row of their own, by catalogue slug.

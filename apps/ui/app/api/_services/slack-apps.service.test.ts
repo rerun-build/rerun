@@ -10,7 +10,7 @@ import { openAppSecrets, removeSlackApp, sealAppSecrets } from '@/lib/apps/slack
 import { SLACK_BOT_SCOPES } from '@/lib/apps/slack/manifest'
 import { openOAuthState, sealOAuthState } from '@/lib/apps/slack/oauth-state'
 import { workspaceStableUrl } from '@/lib/brand/workspace'
-import { fakeSupabase, keeps, writeMethodOf, type FakeSupabase } from '@/test/supabase-fake'
+import { fakeTables, type FakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { addCoworkerToSlack, connectSlackWorkspace, finishSlackAuthorization, removeCoworkerFromSlack } from './slack-apps.service'
 
@@ -46,34 +46,12 @@ beforeAll(() => {
 
 type Row = Record<string, unknown>
 
-// Rows per table, read with the chain's filters and written in place, the way PostgREST would.
-function database(tables: Record<string, Row[]>): FakeSupabase {
-    return fakeSupabase((table, calls) => {
-        const rows = tables[table] ?? []
-        const write = writeMethodOf(calls)
-        const filters = calls.filter(call => !['from', 'select', 'update', 'insert', 'upsert', 'delete', 'order', 'limit', 'maybeSingle', 'single'].includes(call.method))
-        const matching = rows.filter(row => filters.every(call => keeps(row, call)))
-        if (write === 'insert') {
-            rows.push({ ...(calls.find(call => call.method === 'insert')!.args[0] as Row) })
-            tables[table] = rows
-            return { data: null }
-        }
-        if (write === 'update') {
-            for (const row of matching) Object.assign(row, calls.find(call => call.method === 'update')!.args[0] as Row)
-            return { data: matching }
-        }
-        if (calls.some(call => call.method === 'maybeSingle' || call.method === 'single')) return { data: matching[0] ?? null }
-        const limit = calls.find(call => call.method === 'limit')
-        return { data: limit ? matching.slice(0, limit.args[0] as number) : matching }
-    })
-}
-
 let db: FakeSupabase
 let tables: Record<string, Row[]>
 
 function workspace(rows: Record<string, Row[]>) {
     tables = { workspace_apps: [], app_connections: [], app_connection_agents: [], agents: [{ id: 'agent-1', name: 'Léa', description: 'Sales assistant.', engine_agent_id: 'eng-1' }], ...rows }
-    db = database(tables)
+    db = fakeTables(tables)
     withServiceRole(db)
     vi.mocked(requireWorkspaceContext).mockResolvedValue({ workspace: { id: 7 }, userId: 'user-1', supabase: db.client } as never)
 }

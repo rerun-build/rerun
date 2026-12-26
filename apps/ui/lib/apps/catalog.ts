@@ -23,6 +23,8 @@ export const APP_INFO: Record<AppSlug, AppInfo> = {
     whatsapp: { slug: 'whatsapp', name: 'WhatsApp Pro', providerLabel: 'WhatsApp', serviceSlug: PAID_APP_SERVICE_SLUGS.whatsapp, serverName: 'whatsapp_pro', brandSlug: 'whatsapp', wakeEventLabels: WHATSAPP_WAKE_EVENT_LABELS },
     // A coworker in Slack wakes on a DM or a mention, never on a chosen event.
     slack: { slug: 'slack', name: 'Slack Pro', providerLabel: 'Slack', serviceSlug: PAID_APP_SERVICE_SLUGS.slack, serverName: 'slack_pro', brandSlug: 'slack', wakeEventLabels: {} },
+    // A coworker's own bot, woken by a message written to it.
+    telegram: { slug: 'telegram', name: 'Telegram Pro', providerLabel: 'Telegram', serviceSlug: PAID_APP_SERVICE_SLUGS.telegram, serverName: 'telegram_pro', brandSlug: 'telegram', wakeEventLabels: {} },
 }
 
 // The two tools every paid app adds to its loaded ones: the directory of the rest, and the call that

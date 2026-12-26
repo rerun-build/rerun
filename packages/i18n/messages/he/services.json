@@ -24,7 +24,9 @@
             "invitation_received": "מתקבלת הזמנה"
         },
         "slackOwnApp": "ב-Slack, העמית הוא אפליקציה נפרדת, בשם שלו. אפשר להוסיף אותו מ-Slack Pro.",
-        "slackOpen": "לפתוח את Slack Pro"
+        "slackOpen": "לפתוח את Slack Pro",
+        "telegramOwnApp": "ב-Telegram העמית הוא בוט נפרד, בשמו שלו. אפשר לתת לו בוט מ-Telegram Pro.",
+        "telegramOpen": "לפתוח את Telegram Pro"
     },
     "authMethod": {
         "label": {

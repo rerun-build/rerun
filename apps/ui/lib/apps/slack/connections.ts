@@ -63,16 +63,3 @@ export async function deleteSlackApp(appId: string): Promise<void> {
     const row = data?.[0]
     if (row) await removeSlackApp(supabase, row)
 }
-
-// A coworker deleted from the workspace leaves Slack with it. Its binding goes with the agent row, so
-// this runs before, while the connection can still be found from the coworker.
-export async function removeCoworkerSlackApps(supabase: Client, workspaceId: number, agentId: string): Promise<void> {
-    const { data: bindings } = await selectMany(supabase, 'app_connection_agents', ['connection_id'] as const, { agent_id: agentId, app_slug: SLACK_APP_SLUG })
-    if (!bindings?.length) return
-    const { data: rows } = await selectMany(supabase, 'app_connections', ['id', 'workspace_id', 'provider_account_id', 'provider_credentials'] as const, { id: bindings.map(binding => binding.connection_id), workspace_id: workspaceId, status: { neq: 'deleted' } })
-    for (const row of rows ?? []) {
-        const { error } = await supabase.from('app_connections').update<ConnectionUpdate>({ status: 'deleted', pause_reason: null, paused_until: null, updated_at: new Date().toISOString() }).eq('id', row.id)
-        if (error) throw new Error(error.message)
-        await removeSlackApp(supabase, row).catch(err => console.warn('[apps:slack] the app stays in Slack until the daily task', err instanceof Error ? err.message : err))
-    }
-}
