@@ -2,14 +2,14 @@ import { z } from 'zod'
 
 import { hubErrorSchema } from './hub-endpoint.js'
 
-// The paid apps (LinkedIn Pro, WhatsApp Pro, Slack Pro): accounts of the workspace, each one in a slot
+// The paid apps (LinkedIn Pro, WhatsApp Pro, Slack Pro, Telegram Pro): accounts of the workspace, each one in a slot
 // the plan bills, lent to the coworkers that act with them.
-export const PAID_APP_SLUGS = ['linkedin', 'whatsapp', 'slack'] as const
+export const PAID_APP_SLUGS = ['linkedin', 'whatsapp', 'slack', 'telegram'] as const
 export const paidAppSlugSchema = z.enum(PAID_APP_SLUGS)
 export type PaidAppSlug = z.infer<typeof paidAppSlugSchema>
 
 // The catalogue row a coworker installs each paid app from.
-export const PAID_APP_SERVICE_SLUGS: Record<PaidAppSlug, string> = { linkedin: 'linkedin-pro', whatsapp: 'whatsapp-pro', slack: 'slack-pro' }
+export const PAID_APP_SERVICE_SLUGS: Record<PaidAppSlug, string> = { linkedin: 'linkedin-pro', whatsapp: 'whatsapp-pro', slack: 'slack-pro', telegram: 'telegram-pro' }
 
 export function paidAppOfService(serviceSlug: string): PaidAppSlug | null {
     return PAID_APP_SLUGS.find(app => PAID_APP_SERVICE_SLUGS[app] === serviceSlug) ?? null
@@ -27,7 +27,7 @@ export const paidAppConnectionSchema = z.object({
     // The profile's name or the number, once the sign-in went through.
     label: z.string().nullable(),
     status: z.enum(PAID_APP_CONNECTION_STATUSES),
-    // The coworkers that act with it; for Slack Pro, the coworker it is.
+    // The coworkers that act with it; for Slack Pro and Telegram Pro, the coworker it is.
     agents: z.array(z.object({ id: z.string(), name: z.string() })),
 })
 export type PaidAppConnection = z.infer<typeof paidAppConnectionSchema>
@@ -119,3 +119,8 @@ export const slackWorkspaceSchema = z.object({ teamId: z.string() })
 
 // The coworker's own app, created in the customer's Slack: the page that allows it in.
 export const slackCoworkerAddedSchema = z.object({ connectionId: z.string(), authorizeUrl: z.string() })
+
+// Telegram Pro: the token @BotFather gave for the coworker's bot, alone or with the whole message around it, as on the web.
+export const telegramBotRequestSchema = z.object({ token: z.string().trim().min(1).max(4000) })
+export const telegramBotAddedSchema = z.object({ connectionId: z.string(), username: z.string(), trialEndsAt: z.string().nullable() })
+export type TelegramBotAdded = z.infer<typeof telegramBotAddedSchema>

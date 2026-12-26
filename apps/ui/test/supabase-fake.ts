@@ -128,3 +128,26 @@ export function tableResolver(tables: Record<string, readonly object[]>): Supaba
         return { data: rows, count }
     }
 }
+
+// Rows per table, read with the chain's filters and written in place, the way PostgREST would: a test
+// reads back what the code inserted or updated.
+export function fakeTables(tables: Record<string, Row[]>): FakeSupabase {
+    return fakeSupabase((table, calls) => {
+        const rows = tables[table] ?? []
+        const write = writeMethodOf(calls)
+        const filters = calls.filter(call => !['from', 'select', 'update', 'insert', 'upsert', 'delete', 'order', 'limit', 'maybeSingle', 'single'].includes(call.method))
+        const matching = rows.filter(row => filters.every(call => keeps(row, call)))
+        if (write === 'insert') {
+            rows.push({ ...(calls.find(call => call.method === 'insert')!.args[0] as Row) })
+            tables[table] = rows
+            return { data: null }
+        }
+        if (write === 'update') {
+            for (const row of matching) Object.assign(row, calls.find(call => call.method === 'update')!.args[0] as Row)
+            return { data: matching }
+        }
+        if (calls.some(call => call.method === 'maybeSingle' || call.method === 'single')) return { data: matching[0] ?? null }
+        const limit = calls.find(call => call.method === 'limit')
+        return { data: limit ? matching.slice(0, limit.args[0] as number) : matching }
+    })
+}

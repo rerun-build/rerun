@@ -15,7 +15,7 @@ import { SkeletonPanelRows } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { appInfo } from '@/lib/apps/catalog'
 import type { WakeEvent as LinkedinWakeEvent } from '@/lib/apps/linkedin/wake-events'
-import type { AgentAppAccount, AppSlug, AppsOverview } from '@/lib/apps/types'
+import { isCoworkerAppSlug, type AgentAppAccount, type AppSlug, type AppsOverview, type CoworkerAppSlug } from '@/lib/apps/types'
 import type { WakeEvent as WhatsappWakeEvent } from '@/lib/apps/whatsapp/wake-events'
 import { MessageSquareIcon, PlusIcon, UserCheck, UserPlus } from '@/lib/icons'
 import { cn } from '@/lib/utils'
@@ -33,6 +33,7 @@ const WAKE_ROWS: Record<AppSlug, { event: LinkedinWakeEvent | WhatsappWakeEvent;
     ],
     whatsapp: [{ event: 'message_received', icon: MessageSquareIcon, timing: 'rightAway' }],
     slack: [],
+    telegram: [],
 }
 
 export type AppAccountPickerViewProps = {
@@ -171,23 +172,24 @@ function AccountCard({ slug, account, binding, isLast, disabled, onToggle, onWak
     )
 }
 
-// A coworker in Slack has no account to pick: it is its own app there, added from Slack Pro.
-function SlackCoworkerPicker({ title }: { title: string }) {
+// A coworker in Slack or Telegram has no account to pick: it is its own app or bot there, added from
+// Slack Pro or Telegram Pro.
+function CoworkerOwnAppPicker({ slug, title }: { slug: CoworkerAppSlug; title: string }) {
     const t = useTranslations('services.appAccount')
     const openApp = usePaidAppsStore(s => s.openApp)
     return (
         <div className="space-y-3">
             <p className="text-sm font-medium">{title}</p>
-            <p className="text-xs text-pretty text-muted-foreground">{t('slackOwnApp')}</p>
-            <Button size="sm" onClick={() => openApp('slack')}>
-                {t('slackOpen')}
+            <p className="text-xs text-pretty text-muted-foreground">{slug === 'telegram' ? t('telegramOwnApp') : t('slackOwnApp')}</p>
+            <Button size="sm" onClick={() => openApp(slug)}>
+                {slug === 'telegram' ? t('telegramOpen') : t('slackOpen')}
             </Button>
         </div>
     )
 }
 
 export function AppAccountPicker({ slug, title, agentId, onAuthorized }: { slug: AppSlug; title: string; agentId: string; onAuthorized: () => void }) {
-    if (slug === 'slack') return <SlackCoworkerPicker title={title} />
+    if (isCoworkerAppSlug(slug)) return <CoworkerOwnAppPicker slug={slug} title={title} />
     return <LinkupAccountPicker slug={slug} title={title} agentId={agentId} onAuthorized={onAuthorized} />
 }
 

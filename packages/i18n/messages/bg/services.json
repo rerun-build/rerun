@@ -24,7 +24,9 @@
             "invitation_received": "Получена е покана"
         },
         "slackOwnApp": "В Slack колегата е собствено приложение, под свое име. Добави го от Slack Pro.",
-        "slackOpen": "Отваряне на Slack Pro"
+        "slackOpen": "Отваряне на Slack Pro",
+        "telegramOwnApp": "В Telegram колегата е собствен бот със своето име. Вземи му такъв от Telegram Pro.",
+        "telegramOpen": "Отвори Telegram Pro"
     },
     "authMethod": {
         "label": {
