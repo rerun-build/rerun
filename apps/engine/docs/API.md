@@ -2712,6 +2712,11 @@ everyone, which clash on every coworker, present and future):
 }
 ```
 
+Two variables clash when they go to the same place. A variable that a server of an `mcp` item names
+only in its `url` or its `headers` is sent to that server's host and never reaches the shell: it
+clashes with the same key of another `mcp` item, not with a variable of the shell, so a `secret` item
+may carry its name. The server keeps resolving its own item's value, the shell gets the other one.
+
 ### Archives and duplicates
 
 `GET /agents/:id/archive` carries what a coworker holds from the Vault as its own (see

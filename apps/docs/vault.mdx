@@ -166,6 +166,8 @@ Since only Rerun dials the server, a remote server that does not answer when a c
 
 To check it before going live, ask the coworker to run `env` in its shell: the key is not there. Then ask it to use one of the server's tools: the call goes through.
 
+A script of a coworker that calls the service itself, outside the server's tools, does not get the key either. Add the key as a **Secret** and lend it to that coworker: the Secret may keep the very variable name the script reads, and the server keeps sending its own key.
+
 This keeps a key out of what a coworker does in its normal work, not out of reach of a coworker set on finding it: coworkers run as the same user as Rerun on the workspace's machine. The Vault's keys and sign-ins are written sealed when your workspace has a seal key (see [Engine credentials](/self-host/configuration#engine-credentials)), which protects a copy of the machine's disk, not the machine itself. To keep a key from the people who use a coworker, put that coworker in a workspace of its own.
 
 ## Share an entry
@@ -180,7 +182,7 @@ Open an entry and click **Coworkers that can use** the app, under its accounts:
 
 While **Every coworker** is on, every switch below shows on and is locked. A workspace whose coworkers all sit in one Box shows them without its header.
 
-A coworker cannot get the same variable or the same server name from two entries: the Vault refuses with **already gets {name} from another Vault entry**. An account added while its app took a single account shares its names with the first one: delete it and add it again to give it names of its own.
+A coworker cannot get the same variable or the same server name from two entries: the Vault refuses with **already gets {name} from another Vault entry**. One exception: a key that an MCP server you added only sends to its address is not a variable of the coworker, so a **Secret** may carry the same name (see [Where a server's keys go](#where-a-servers-keys-go)). Two such servers still cannot share the name of a key. An account added while its app took a single account shares its names with the first one: delete it and add it again to give it names of its own.
 
 The entry also lists the names of its **Variables**, never their values.
 

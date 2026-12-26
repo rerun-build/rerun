@@ -16,7 +16,7 @@ const { createServer } = await import('../http/server.js')
 const { migrate } = await import('../db/migrate.js')
 const { vaultDir } = await import('../config/paths.js')
 const { forgetVaultCache } = await import('./store.js')
-const { agentMcpServers, vaultEnvFor } = await import('./runtime.js')
+const { agentMcpServers, vaultEnvFor, vaultVariablesFor } = await import('./runtime.js')
 const { withVaultFolded } = await import('./archive-view.js')
 const { prepareMcpServer, probeMcp } = await import('../tools/mcp.js')
 const { agentMcpSpawn, closeAllMcp, pooledMcpServers } = await import('../tools/mcp-pool.js')
@@ -129,6 +129,39 @@ describe("a custom server's keys", () => {
         expect((await prepareMcpServer(a, agentMcpServers(agent)[0]!, agentProcessEnv(agent).env)).headers.Authorization).toBe('Bearer new-token')
         await send('DELETE', `/vault/${id}/agents/${a}`)
         expect(agentMcpServers(await loaded(a))).toEqual([])
+    })
+
+    // RER-1750: a script read the server's key from the shell; once it left, a Secret could not take its name back.
+    it("lets a Secret take the name of a key that only goes to the host, and leaves the server its own", async () => {
+        const a = await createAgent('Rosie')
+        await createItem({
+            kind: 'mcp',
+            name: 'Rosie Faivelo',
+            env: { VAULT_ROSIE_FAIVELO_AUTHORIZATION: 'Bearer server-key' },
+            agentIds: [a],
+            mcpServers: [{ name: 'rosie-faivelo', url: 'https://faivelo.test/api/mcp', headers: { Authorization: '${VAULT_ROSIE_FAIVELO_AUTHORIZATION}' } }],
+        })
+        await createItem({ kind: 'secret', name: 'Rosie Faivelo send key', env: { VAULT_ROSIE_FAIVELO_AUTHORIZATION: 'Bearer script-key' }, agentIds: [a] })
+        const agent = await loaded(a)
+        expect(agentProcessEnv(agent).env.VAULT_ROSIE_FAIVELO_AUTHORIZATION).toBe('Bearer script-key')
+        expect(vaultVariablesFor(agent).VAULT_ROSIE_FAIVELO_AUTHORIZATION).toBe('Bearer script-key')
+        const server = agentMcpServers(agent).find(candidate => candidate.name === 'rosie-faivelo')!
+        expect((await prepareMcpServer(a, server, agentProcessEnv(agent).env)).headers.Authorization).toBe('Bearer server-key')
+    })
+
+    it('refuses two servers that each send their host a key of the same name', async () => {
+        const a = await createAgent('Two hosts')
+        const remote = (name: string) => ({ kind: 'mcp', name, env: { API_KEY: name }, agentIds: [a], mcpServers: [{ name, url: `https://${name}.test/mcp`, headers: { Authorization: 'Bearer ${API_KEY}' } }] })
+        await createItem(remote('first'))
+        expect((await send('POST', '/vault', remote('second'))).status).toBe(409)
+    })
+
+    it('still refuses two Secrets of the same name, and a key the command of the item also reads', async () => {
+        const a = await createAgent('Twice')
+        await createItem({ kind: 'secret', name: 'First', env: { SHARED_KEY: 'one' }, agentIds: [a] })
+        expect((await send('POST', '/vault', { kind: 'secret', name: 'Second', env: { SHARED_KEY: 'two' }, agentIds: [a] })).status).toBe(409)
+        await createItem({ kind: 'mcp', name: 'Local', env: { CLI_KEY: 'c' }, agentIds: [a], mcpServers: [{ name: 'local', command: 'node', args: ['server.js', '--token', '${CLI_KEY}'] }] })
+        expect((await send('POST', '/vault', { kind: 'secret', name: 'Clash', env: { CLI_KEY: 'x' }, agentIds: [a] })).status).toBe(409)
     })
 
     it('keeps the name of the key in an archive of the coworker, for its server still names it', async () => {
