@@ -487,22 +487,6 @@
         }
     },
     "foreman": {
-        "role": "Votre Chief of Staff",
-        "title": "Votre nouveau collègue préféré.",
-        "powers": {
-            "voice": {
-                "title": "Dirigez vos Coworkers à la voix",
-                "detail": "Maintenez <kbd>Espace</kbd> et dites ce qu’il vous faut. Il prévient le bon Coworker."
-            },
-            "partner": {
-                "title": "Un partenaire proactif pour votre activité",
-                "detail": "Il agit avant que vous demandiez, sur toute votre activité et chaque Coworker."
-            },
-            "autopilot": {
-                "title": "Mettez votre activité en pilote automatique",
-                "detail": "En votre absence, il gère vos Coworkers et leur répond selon vos règles."
-            }
-        },
         "voice": {
             "listening": "Écoute · relâchez Espace pour envoyer",
             "transcribing": "Transcription...",
@@ -516,43 +500,6 @@
             },
             "reply": "Je m’en occupe ! 🙌 J’ai demandé à votre SDR les nouveaux leads de la semaine. Ils seront dans votre boîte avant midi.",
             "open": "Ouvrir la conversation"
-        },
-        "partner": {
-            "thinking": "Réflexion...",
-            "pastDue": "12 factures sont arrivées à échéance cette semaine.",
-            "offer": "J’embauche un Comptable pour les relancer chaque lundi ?",
-            "yes": "Oui, vas-y.",
-            "running": "Création du Coworker en cours",
-            "steps": "{count, plural, one {# étape} other {# étapes}}",
-            "done": "C’est fait ! Votre Comptable commence lundi à 9 h."
-        },
-        "autopilot": {
-            "name": "Autopilot",
-            "answering": "Réponse à {job}...",
-            "leftForYou": "Laissé pour vous",
-            "answered": "Répondu",
-            "rules": "Répond selon vos règles",
-            "now": "maintenant",
-            "waiting": "Vous attend",
-            "byAutopilot": "Répondu par l’Autopilot",
-            "to": "Autopilot · à votre {job}",
-            "asks": {
-                "reminder": {
-                    "topic": "Factures impayées",
-                    "question": "J’envoie la 3e relance à Acme aujourd’hui ?",
-                    "answer": "Oui, aujourd’hui. Reste cordial."
-                },
-                "leads": {
-                    "topic": "Nouveaux leads",
-                    "question": "J’écris aux 12 nouveaux leads maintenant ?",
-                    "answer": "Oui, avec le modèle d’avril."
-                },
-                "verify": {
-                    "topic": "Recherche de leads",
-                    "question": "Payer {amount} pour vérifier 50 leads ?",
-                    "answer": "Les dépenses attendent votre accord."
-                }
-            }
         }
     }
 }

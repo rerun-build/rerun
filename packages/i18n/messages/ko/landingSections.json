@@ -487,22 +487,6 @@
         }
     },
     "foreman": {
-        "role": "나의 Chief of Staff",
-        "title": "가장 아끼게 될 새 팀원을 만나 보세요.",
-        "powers": {
-            "voice": {
-                "title": "음성으로 동료에게 지시",
-                "detail": "<kbd>Space</kbd>를 누른 채 필요한 것을 말하세요. 알맞은 동료에게 전달해요."
-            },
-            "partner": {
-                "title": "먼저 움직이는 비즈니스 파트너",
-                "detail": "비즈니스 전체와 모든 동료를 살피며 요청하기 전에 먼저 움직여요."
-            },
-            "autopilot": {
-                "title": "비즈니스를 오토파일럿으로",
-                "detail": "내가 자리를 비우면 동료를 관리하고 내 규칙대로 답해요."
-            }
-        },
         "voice": {
             "listening": "듣는 중 · Space에서 손을 떼면 전송",
             "transcribing": "받아쓰는 중...",
@@ -516,43 +500,6 @@
             },
             "reply": "바로 할게요! 🙌 영업 개발 담당에게 이번 주 새 리드를 요청했어요. 정오까지 받은편지함에 도착할 거예요.",
             "open": "대화 열기"
-        },
-        "partner": {
-            "thinking": "생각하는 중...",
-            "pastDue": "이번 주에 청구서 12건이 연체됐어요.",
-            "offer": "매주 월요일 독촉할 회계 담당을 채용할까요?",
-            "yes": "네, 그렇게 해 주세요.",
-            "running": "동료 만들기 실행 중",
-            "steps": "{count, plural, other {#단계}}",
-            "done": "완료! 회계 담당이 월요일 9시에 시작해요."
-        },
-        "autopilot": {
-            "name": "오토파일럿",
-            "answering": "{job}에게 답하는 중...",
-            "leftForYou": "내가 처리할 일",
-            "answered": "답함",
-            "rules": "내 규칙대로 답해요",
-            "now": "지금",
-            "waiting": "내 답을 기다리는 중",
-            "byAutopilot": "오토파일럿이 답함",
-            "to": "오토파일럿 · 받는 동료: {job}",
-            "asks": {
-                "reminder": {
-                    "topic": "미수금 청구서",
-                    "question": "오늘 Acme에 세 번째 알림을 보낼까요?",
-                    "answer": "네, 오늘 보내 주세요. 친근하게요."
-                },
-                "leads": {
-                    "topic": "새 리드",
-                    "question": "새 리드 12명에게 메일을 보낼까요?",
-                    "answer": "네, 4월 템플릿으로요."
-                },
-                "verify": {
-                    "topic": "리드 조사",
-                    "question": "리드 50명을 검증할까요? 비용: {amount}",
-                    "answer": "지출은 내 승인을 기다려요."
-                }
-            }
         }
     }
 }

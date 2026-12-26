@@ -16,14 +16,12 @@
         "items.bring-your-own-ai.steps.3.ui.1": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
         "items.bring-your-own-ai.steps.3.ui.2": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
         "items.bring-your-own-ai.steps.3.ui.3": "The app's own UI label: the main button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.chief-of-staff.plate.job": "Job of that example Coworker, under its name on the plate.",
-        "items.chief-of-staff.plate.name": "Name of the example Coworker on the name plate of the demo.",
-        "items.chief-of-staff.steps.1.ui.1": "The app's own UI label: what a field holds (placeholder or example value), shown in the strip under the step. Use the label the translated app shows.",
-        "items.chief-of-staff.steps.1.ui.2": "The app's own UI label: the main button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.chief-of-staff.steps.2.ui.3": "The app's own UI label: what a field holds (placeholder or example value), shown in the strip under the step. Use the label the translated app shows.",
-        "items.chief-of-staff.steps.3.ui.1": "The app's own UI label: a switch, shown in the strip under the step. Use the label the translated app shows.",
-        "items.chief-of-staff.steps.3.ui.2": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.chief-of-staff.steps.3.ui.3": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
+        "items.chief-of-staff.build.stat": "A measured share of trials: read it again before the page ships.",
+        "items.chief-of-staff.scenes.ask.docs.topic": "The page of the docs the Chief of Staff searched, shown next to its tool.",
+        "items.chief-of-staff.scenes.build.coworker": "The name of a demo Coworker the Chief of Staff builds in the scene.",
+        "items.chief-of-staff.scenes.proactive.middle": "A small pill under the Chief of Staff's orb, between what it noticed and the conversation it opens.",
+        "items.chief-of-staff.top.title.2": "Second half of the H1. <keep> holds \"Your\" on one line with the chip, <chip> draws the Chief of Staff's orb in a pill around its name.",
+        "items.chief-of-staff.top.ways.shortcut": "The keyboard shortcut that opens the Chief of Staff on a computer. Keep the symbols as they are.",
         "items.computer-use.plate.job": "Job of that example Coworker, under its name on the plate.",
         "items.computer-use.plate.name": "Name of the example Coworker on the name plate of the demo.",
         "items.computer-use.steps.2.ui.1": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
@@ -361,84 +359,139 @@
         },
         "chief-of-staff": {
             "crumb": "Chief of Staff",
-            "title": "A Chief of Staff that runs your AI team.",
-            "lede": "Say what you need and it briefs the right Coworker, or builds one. It checks in on its own, answers your inbox once you say how, and takes the name you give it.",
-            "metaTitle": "Chief of Staff: The Manager of Your AI Team",
-            "metaDescription": "The Rerun Chief of Staff builds your team of AI Coworkers, briefs the right one, checks in daily, answers their questions in your name, by text or voice.",
-            "caption": "Hold Space, say what you need: the Chief of Staff briefs the Coworker that handles it.",
-            "plate": {
-                "name": "Content Writer",
-                "job": "Drafts the posts for Monday"
+            "seo": {
+                "title": "AI Chief of Staff for Your AI Agents",
+                "description": "Rerun's AI Chief of Staff builds your AI agents from one sentence, briefs the right one and tells you when something needs you. {trialDays}-day trial for {free}."
             },
-            "steps": {
-                "1": {
-                    "title": "Tell it about your business",
-                    "body": "During onboarding it reads your website, fills the Brain and proposes a starter team for your kind of business.",
-                    "ui": {
-                        "1": "acme.com",
-                        "2": "Continue"
+            "top": {
+                "label": "AI Chief of Staff",
+                "title": {
+                    "1": "Say what you need done.",
+                    "2": "<keep>Your <chip>Chief of Staff</chip></keep> builds it."
+                },
+                "line": "Your Chief of Staff builds your Coworkers, Rerun's AI agents, briefs the right one and tells you when something needs you.",
+                "ways": {
+                    "shortcut": "⌘K",
+                    "space": "Hold Space",
+                    "quickAsk": "Quick ask",
+                    "phones": "iPhone and Android",
+                    "assistant": "Your own AI assistant"
+                }
+            },
+            "build": {
+                "title": {
+                    "1": "You describe the job.",
+                    "2": "It builds the Coworker."
+                },
+                "line": "It writes the Coworker, adds its apps and sets when it runs. You sign in, and it gets to work.",
+                "items": {
+                    "say": {
+                        "title": "Say the job in your words",
+                        "line": "Tell the Chief of Staff what you need, like briefing a colleague."
+                    },
+                    "setup": {
+                        "title": "It sets up the Coworker",
+                        "line": "It writes its instructions, skills and schedule, and adds its apps."
+                    },
+                    "signIn": {
+                        "title": "You sign in to its apps",
+                        "line": "A sign-in row per app. It never asks for your password."
                     }
                 },
-                "2": {
-                    "title": "Ask in plain words",
-                    "body": "Click its orb, press ⌘K or hold Space. It builds a Coworker, sends a task to the right one and follows the run.",
-                    "ui": {
-                        "3": "What ran last night?"
-                    }
+                "stat": "In more than half of trials, the first Coworker is built this way."
+            },
+            "ask": {
+                "title": {
+                    "1": "Not sure what's going on?",
+                    "2": "Ask your Chief of Staff."
                 },
-                "3": {
-                    "title": "Let it check in",
-                    "body": "It looks at your workspace on its own. When something deserves your time, it opens a conversation with one next step.",
-                    "ui": {
-                        "1": "Check in on its own",
-                        "2": "General",
-                        "3": "Needs you"
+                "line": "It asks the right Coworker, reads why a run failed, and answers questions about Rerun with the link.",
+                "tiles": {
+                    "task": {
+                        "title": "Hand a Coworker a task"
+                    },
+                    "failed": {
+                        "title": "Find out why a run failed"
+                    },
+                    "docs": {
+                        "title": "Ask how Rerun works"
                     }
                 }
             },
-            "abilitiesTitle": "What it does for you.",
-            "abilities": {
-                "team": {
-                    "title": "It builds your team",
-                    "line": "It writes each Coworker’s soul, skills and schedule, places it in a Box, and installs templates from the library."
+            "proactive": {
+                "title": {
+                    "1": "Your Chief of Staff",
+                    "2": "is proactive."
                 },
-                "voice": {
-                    "title": "Hold Space and talk",
-                    "line": "On the board, hold Space, say what you need and let go. In the desktop app, Quick ask reaches it from any app."
-                },
-                "inbox": {
-                    "title": "It answers your inbox",
-                    "line": "Tell it what to say and it answers your Coworkers’ questions, approvals and skill proposals in your name."
-                },
-                "check-ins": {
-                    "title": "Daily check-ins",
-                    "line": "It reads the runs, the Brain and the shared data, changes nothing, and writes only when something is worth it."
+                "line": "It looks over the workspace, spots what slipped and writes to you first, with one next step. You decide.",
+                "cells": {
+                    "promise": {
+                        "title": "Comes back when it promised.",
+                        "line": "When it says it will check later, it sets itself a reminder and returns on time."
+                    },
+                    "next": {
+                        "title": "One click for the next step.",
+                        "line": "Its answers end with up to three suggested replies, so the obvious move is one click."
+                    },
+                    "quiet": {
+                        "title": "Quiet when nothing needs you.",
+                        "line": "It stays silent when nothing deserves your time, never repeats itself, and acts only once you decide."
+                    }
                 }
             },
-            "templatesTitle": "Give it a team to run.",
-            "faq": {
-                "1": {
-                    "question": "What is the Chief of Staff?",
-                    "answer": "The assistant every workspace comes with. It knows every Coworker, what each one does and what it is working on. It builds new ones, briefs them, explains a failed run, keeps the Brain with you and answers questions about Rerun from the docs."
+            "scenes": {
+                "build": {
+                    "ask": "Watch our 3 competitors' websites and tell me in Slack every Monday what changed.",
+                    "coworker": "Competitor Watch",
+                    "schedule": "Every Monday",
+                    "summary": "Checks your 3 competitors' websites every Monday and posts what changed in Slack.",
+                    "reply": "Slack is connected. Competitor Watch reports there every Monday."
                 },
-                "2": {
-                    "question": "Is it the same as the Coworker manager?",
-                    "answer": "Yes. The Coworker manager is now called the Chief of Staff, and it does more: it builds your first team, checks in on its own and answers your inbox. Same page, same place in a corner of the board."
+                "ask": {
+                    "task": {
+                        "ask": "Ask Lead Scout to add the 3 leads from today's call.",
+                        "reply": "Lead Scout added the 3 leads.",
+                        "job": "Finds the leads"
+                    },
+                    "failed": {
+                        "ask": "Why did that run fail?",
+                        "reply": "Its Gmail sign-in expired on Tuesday. Sign in again from its Apps tab and I'll run it."
+                    },
+                    "docs": {
+                        "ask": "How do I add a teammate?",
+                        "topic": "Teams",
+                        "reply": "Click the workspace pill, then Members, and type their email under Invite by email."
+                    }
                 },
-                "3": {
-                    "question": "Can I give it a name?",
-                    "answer": "Yes. It offers to take one early in a conversation, and an admin can change it on its card. The name belongs to the workspace: every member sees it in the list, the chat and the shortcuts. Empty the field to go back to Chief of Staff."
-                },
-                "4": {
-                    "question": "What happens during a check-in?",
-                    "answer": "Once a day, during your working hours, it reads your Coworkers, their runs, the Brain and the shared data. It changes nothing. If something needs you, it opens a conversation with what it saw and one suggested step, and sends it to your phone."
-                },
-                "5": {
-                    "question": "Will it approve things without me?",
-                    "answer": "Only what you told it to answer. It asks for your yes in its chat before approving a spend, and it never types a key, signs in to an app or takes over a browser in your name: those stay with you."
+                "proactive": {
+                    "noticed": "What it noticed",
+                    "rows": {
+                        "failed": {
+                            "title": "Lead Scout failed 3 times",
+                            "meta": "Today · LinkedIn signed out"
+                        },
+                        "waiting": {
+                            "title": "Copywriter waiting on your answer",
+                            "meta": "Since yesterday · 1 question"
+                        },
+                        "idle": {
+                            "title": "Executive Assistant idle for two weeks",
+                            "meta": "Last run 14 days ago"
+                        },
+                        "skill": {
+                            "title": "A skill waiting for your decision",
+                            "meta": "Copywriter · Tone of voice"
+                        }
+                    },
+                    "middle": "Writes to you first",
+                    "conversation": {
+                        "title": "Lead Scout failing on LinkedIn",
+                        "message": "Lead Scout failed 3 times today: LinkedIn needs signing in again. Want to reconnect it now?",
+                        "reconnect": "Reconnect LinkedIn",
+                        "later": "Not now"
+                    }
                 }
-            },
-            "docsLabel": "Read the Chief of Staff docs"
+            }
         },
         "second-brain": {
             "crumb": "Second brain",

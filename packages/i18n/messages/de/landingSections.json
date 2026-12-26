@@ -487,22 +487,6 @@
         }
     },
     "foreman": {
-        "role": "Dein Chief of Staff",
-        "title": "Dein neuer Lieblingskollege.",
-        "powers": {
-            "voice": {
-                "title": "Steuere Coworker per Sprache",
-                "detail": "Halte <kbd>Leertaste</kbd> und sag, was du brauchst. Er sagt es dem richtigen Coworker."
-            },
-            "partner": {
-                "title": "Ein proaktiver Partner für dein Business",
-                "detail": "Er handelt, bevor du fragst, über dein ganzes Business und alle Coworker."
-            },
-            "autopilot": {
-                "title": "Dein Business auf Autopilot",
-                "detail": "Wenn du weg bist, steuert er deine Coworker und antwortet nach deinen Regeln."
-            }
-        },
         "voice": {
             "listening": "Hört zu · Leertaste loslassen zum Senden",
             "transcribing": "Transkribiert...",
@@ -516,43 +500,6 @@
             },
             "reply": "Bin dran! 🙌 Ich habe deinen Sales Development Rep nach den neuen Leads der Woche gefragt. Bis Mittag in deinem Postfach.",
             "open": "Unterhaltung öffnen"
-        },
-        "partner": {
-            "thinking": "Denkt nach...",
-            "pastDue": "12 Rechnungen sind diese Woche überfällig.",
-            "offer": "Soll ich eine Buchhaltung einstellen, die sie jeden Montag anmahnt?",
-            "yes": "Ja, mach das.",
-            "running": "Führt Coworker erstellen aus",
-            "steps": "{count, plural, one {# Schritt} other {# Schritte}}",
-            "done": "Erledigt! Deine Buchhaltung startet Montag um 9."
-        },
-        "autopilot": {
-            "name": "Autopilot",
-            "answering": "Antwortet {job}...",
-            "leftForYou": "Für dich übrig",
-            "answered": "Beantwortet",
-            "rules": "Antwortet nach deinen Regeln",
-            "now": "jetzt",
-            "waiting": "Wartet auf dich",
-            "byAutopilot": "Vom Autopilot beantwortet",
-            "to": "Autopilot · an {job}",
-            "asks": {
-                "reminder": {
-                    "topic": "Offene Rechnungen",
-                    "question": "Acmes dritte Mahnung heute senden?",
-                    "answer": "Ja, heute. Freundlich bleiben."
-                },
-                "leads": {
-                    "topic": "Neue Leads",
-                    "question": "Den 12 neuen Leads jetzt mailen?",
-                    "answer": "Ja, mit der April-Vorlage."
-                },
-                "verify": {
-                    "topic": "Lead-Recherche",
-                    "question": "{amount} zahlen, um 50 Leads zu prüfen?",
-                    "answer": "Ausgaben warten auf dein Ja."
-                }
-            }
         }
     }
 }

@@ -487,22 +487,6 @@
         }
     },
     "foreman": {
-        "role": "Tu Chief of Staff",
-        "title": "Tu nuevo compañero favorito.",
-        "powers": {
-            "voice": {
-                "title": "Dirige tus Coworkers con la voz",
-                "detail": "Mantén <kbd>Espacio</kbd> y di lo que necesitas. Avisa al Coworker adecuado."
-            },
-            "partner": {
-                "title": "Un socio proactivo para tu negocio",
-                "detail": "Actúa antes de que lo pidas, en todo tu negocio y con cada Coworker."
-            },
-            "autopilot": {
-                "title": "Pon tu negocio en piloto automático",
-                "detail": "Cuando no estás, gestiona tus Coworkers y les responde según tus reglas."
-            }
-        },
         "voice": {
             "listening": "Escuchando · suelta Espacio para enviar",
             "transcribing": "Transcribiendo...",
@@ -516,43 +500,6 @@
             },
             "reply": "¡Hecho! 🙌 Le pedí a tu SDR los nuevos leads de esta semana. Estarán en tu bandeja antes del mediodía.",
             "open": "Abrir la conversación"
-        },
-        "partner": {
-            "thinking": "Pensando...",
-            "pastDue": "12 facturas vencieron esta semana.",
-            "offer": "¿Contrato un Contable para reclamarlas cada lunes?",
-            "yes": "Sí, adelante.",
-            "running": "Creando el Coworker",
-            "steps": "{count, plural, one {# paso} other {# pasos}}",
-            "done": "¡Listo! Tu Contable empieza el lunes a las 9."
-        },
-        "autopilot": {
-            "name": "Autopilot",
-            "answering": "Respondiendo a {job}...",
-            "leftForYou": "Pendiente para ti",
-            "answered": "Respondido",
-            "rules": "Responde según tus reglas",
-            "now": "ahora",
-            "waiting": "Te espera",
-            "byAutopilot": "Respondido por Autopilot",
-            "to": "Autopilot · a tu {job}",
-            "asks": {
-                "reminder": {
-                    "topic": "Facturas impagadas",
-                    "question": "¿Envío hoy el tercer recordatorio a Acme?",
-                    "answer": "Sí, hoy. Que sea amable."
-                },
-                "leads": {
-                    "topic": "Nuevos leads",
-                    "question": "¿Escribo ya a los 12 nuevos leads?",
-                    "answer": "Sí, con la plantilla de abril."
-                },
-                "verify": {
-                    "topic": "Búsqueda de leads",
-                    "question": "¿Pagar {amount} para verificar 50 leads?",
-                    "answer": "Los gastos esperan tu sí."
-                }
-            }
         }
     }
 }

@@ -487,22 +487,6 @@
         }
     },
     "foreman": {
-        "role": "Il tuo Chief of Staff",
-        "title": "Ti presentiamo il tuo collega preferito.",
-        "powers": {
-            "voice": {
-                "title": "Gestisci i tuoi coworker a voce",
-                "detail": "Tieni premuto <kbd>Spazio</kbd> e di' cosa ti serve. Lo dice al coworker giusto."
-            },
-            "partner": {
-                "title": "Un partner proattivo per la tua attività",
-                "detail": "Agisce prima che tu chieda, su tutta l'attività e su ogni coworker."
-            },
-            "autopilot": {
-                "title": "Metti la tua attività in pilota automatico",
-                "detail": "Quando non ci sei, gestisce i coworker e risponde loro secondo le tue regole."
-            }
-        },
         "voice": {
             "listening": "In ascolto · rilascia Spazio per inviare",
             "transcribing": "Trascrizione...",
@@ -516,43 +500,6 @@
             },
             "reply": "Ci penso io! 🙌 Ho chiesto al tuo Sales Development Rep i nuovi lead della settimana. Li trovi nella inbox entro mezzogiorno.",
             "open": "Apri la conversazione"
-        },
-        "partner": {
-            "thinking": "Sto pensando...",
-            "pastDue": "12 fatture sono scadute questa settimana.",
-            "offer": "Vuoi che assuma un contabile per sollecitarle ogni lunedì?",
-            "yes": "Sì, fallo.",
-            "running": "Crea un coworker",
-            "steps": "{count, plural, one {# passo} many {# passi} other {# passi}}",
-            "done": "Fatto! Il tuo contabile inizia lunedì alle 9."
-        },
-        "autopilot": {
-            "name": "Autopilot",
-            "answering": "Risposta a {job}...",
-            "leftForYou": "Lasciate a te",
-            "answered": "Risposto",
-            "rules": "Risponde secondo le tue regole",
-            "now": "ora",
-            "waiting": "Aspetta te",
-            "byAutopilot": "Risposto da Autopilot",
-            "to": "Autopilot · al tuo {job}",
-            "asks": {
-                "reminder": {
-                    "topic": "Fatture non pagate",
-                    "question": "Invio oggi il terzo sollecito ad Acme?",
-                    "answer": "Sì, oggi. Mantieni un tono cordiale."
-                },
-                "leads": {
-                    "topic": "Nuovi lead",
-                    "question": "Scrivo subito ai 12 nuovi lead?",
-                    "answer": "Sì, con il template di aprile."
-                },
-                "verify": {
-                    "topic": "Ricerca di lead",
-                    "question": "Pagare {amount} per verificare 50 lead?",
-                    "answer": "Le spese aspettano il tuo sì."
-                }
-            }
         }
     }
 }

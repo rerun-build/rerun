@@ -487,22 +487,6 @@
         }
     },
     "foreman": {
-        "role": "Your Chief of Staff",
-        "title": "Meet your new favorite teammate.",
-        "powers": {
-            "voice": {
-                "title": "Manage your Coworkers by voice",
-                "detail": "Hold <kbd>Space</kbd> and say what you need. It tells the right Coworker."
-            },
-            "partner": {
-                "title": "A proactive partner for your business",
-                "detail": "It acts before you ask, across your whole business and every Coworker."
-            },
-            "autopilot": {
-                "title": "Put your business on autopilot",
-                "detail": "When you’re off, it manages your Coworkers and answers them by your rules."
-            }
-        },
         "voice": {
             "listening": "Listening · release Space to send",
             "transcribing": "Transcribing...",
@@ -516,43 +500,6 @@
             },
             "reply": "On it! 🙌 I asked your Sales Development Rep for this week’s new leads. They’ll be in your inbox by noon.",
             "open": "Open the conversation"
-        },
-        "partner": {
-            "thinking": "Thinking...",
-            "pastDue": "12 invoices went past due this week.",
-            "offer": "Want me to hire a Bookkeeper to chase them every Monday?",
-            "yes": "Yes, do it.",
-            "running": "Running Create Coworker",
-            "steps": "{count, plural, one {# step} other {# steps}}",
-            "done": "Done! Your Bookkeeper starts Monday at 9."
-        },
-        "autopilot": {
-            "name": "Autopilot",
-            "answering": "Answering {job}...",
-            "leftForYou": "Left for you",
-            "answered": "Answered",
-            "rules": "Answers by your rules",
-            "now": "now",
-            "waiting": "Waiting for you",
-            "byAutopilot": "Answered by Autopilot",
-            "to": "Autopilot · to your {job}",
-            "asks": {
-                "reminder": {
-                    "topic": "Unpaid invoices",
-                    "question": "Send Acme’s third reminder today?",
-                    "answer": "Yes, today. Keep it friendly."
-                },
-                "leads": {
-                    "topic": "New leads",
-                    "question": "Email the 12 new leads now?",
-                    "answer": "Yes, with the April template."
-                },
-                "verify": {
-                    "topic": "Lead research",
-                    "question": "Pay {amount} to verify 50 leads?",
-                    "answer": "Spending waits for your yes."
-                }
-            }
         }
     },
     "_context": {
@@ -571,10 +518,7 @@
         "faq.items.experts.link": "The word of the answer that links to the experts page: must appear word for word in the answer.",
         "faq.items.tools.answer": "{connectors} is a number such as 3,000.",
         "faq.items.billing.answer": "{price} is the monthly price, already formatted in US dollars.",
-        "foreman.powers.voice.detail": "<kbd> draws the key as a keycap.",
         "foreman.voice.running": "A status line while the assistant runs its 'Message Coworker' tool.",
-        "foreman.partner.running": "A status line while the assistant runs its 'Create Coworker' tool.",
-        "foreman.autopilot.name": "The name of the feature, on a switch.",
         "plan.bring.body": "<chatgpt>, <claude> and <opencode> draw the logo of the product they name. Keep the three names as they are."
     }
 }

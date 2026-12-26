@@ -487,22 +487,6 @@
         }
     },
     "foreman": {
-        "role": "Je Chief of Staff",
-        "title": "Je nieuwe favoriete teamgenoot.",
-        "powers": {
-            "voice": {
-                "title": "Stuur je Coworkers aan met je stem",
-                "detail": "Houd <kbd>Space</kbd> ingedrukt en zeg wat je nodig hebt. De juiste Coworker regelt het."
-            },
-            "partner": {
-                "title": "Een proactieve partner voor je bedrijf",
-                "detail": "Hij handelt voordat je het vraagt, in je hele bedrijf en bij elke Coworker."
-            },
-            "autopilot": {
-                "title": "Zet je bedrijf op de automatische piloot",
-                "detail": "Ben je weg, dan stuurt hij je Coworkers aan en antwoordt hij ze volgens jouw regels."
-            }
-        },
         "voice": {
             "listening": "Luistert · laat Space los om te versturen",
             "transcribing": "Uitschrijven...",
@@ -516,43 +500,6 @@
             },
             "reply": "Komt eraan! 🙌 Ik heb je Sales Development Rep om de nieuwe leads van deze week gevraagd. Voor 12 uur in je inbox.",
             "open": "Gesprek openen"
-        },
-        "partner": {
-            "thinking": "Denkt na...",
-            "pastDue": "12 facturen zijn deze week te laat.",
-            "offer": "Zal ik een Boekhouder aannemen om ze elke maandag na te jagen?",
-            "yes": "Ja, doe maar.",
-            "running": "Voert Coworker maken uit",
-            "steps": "{count, plural, one {# stap} other {# stappen}}",
-            "done": "Klaar! Je Boekhouder begint maandag om 9 uur."
-        },
-        "autopilot": {
-            "name": "Autopilot",
-            "answering": "Beantwoordt {job}...",
-            "leftForYou": "Voor jou bewaard",
-            "answered": "Beantwoord",
-            "rules": "Antwoordt volgens jouw regels",
-            "now": "nu",
-            "waiting": "Wacht op jou",
-            "byAutopilot": "Beantwoord door Autopilot",
-            "to": "Autopilot · aan je {job}",
-            "asks": {
-                "reminder": {
-                    "topic": "Onbetaalde facturen",
-                    "question": "Vandaag de derde herinnering naar Acme sturen?",
-                    "answer": "Ja, vandaag. Houd het vriendelijk."
-                },
-                "leads": {
-                    "topic": "Nieuwe leads",
-                    "question": "De 12 nieuwe leads nu mailen?",
-                    "answer": "Ja, met de template van april."
-                },
-                "verify": {
-                    "topic": "Leadonderzoek",
-                    "question": "{amount} betalen om 50 leads te verifiëren?",
-                    "answer": "Uitgaven wachten op je ja."
-                }
-            }
         }
     }
 }

@@ -487,22 +487,6 @@
         }
     },
     "foreman": {
-        "role": "Chief of Staff của bạn",
-        "title": "Gặp người đồng đội mới bạn sẽ mê.",
-        "powers": {
-            "voice": {
-                "title": "Quản lý coworker bằng giọng nói",
-                "detail": "Giữ <kbd>Space</kbd> và nói điều bạn cần. Nó báo đúng coworker."
-            },
-            "partner": {
-                "title": "Một đối tác chủ động cho doanh nghiệp của bạn",
-                "detail": "Nó hành động trước khi bạn nhờ, trên toàn doanh nghiệp và mọi coworker."
-            },
-            "autopilot": {
-                "title": "Để doanh nghiệp tự chạy",
-                "detail": "Khi bạn vắng, nó quản lý coworker và trả lời họ theo quy tắc của bạn."
-            }
-        },
         "voice": {
             "listening": "Đang nghe · thả Space để gửi",
             "transcribing": "Đang chép lời...",
@@ -516,43 +500,6 @@
             },
             "reply": "Xong ngay! 🙌 Tôi đã nhờ Sales Development Rep lấy lead mới của tuần. Trước trưa sẽ có trong hộp thư của bạn.",
             "open": "Mở cuộc trò chuyện"
-        },
-        "partner": {
-            "thinking": "Đang suy nghĩ...",
-            "pastDue": "Tuần này có 12 hóa đơn quá hạn.",
-            "offer": "Muốn tôi thuê một Bookkeeper nhắc nợ mỗi thứ Hai không?",
-            "yes": "Có, làm đi.",
-            "running": "Đang chạy Create Coworker",
-            "steps": "{count, plural, other {# bước}}",
-            "done": "Xong! Bookkeeper bắt đầu lúc 9 giờ thứ Hai."
-        },
-        "autopilot": {
-            "name": "Autopilot",
-            "answering": "Đang trả lời {job}...",
-            "leftForYou": "Để lại cho bạn",
-            "answered": "Đã trả lời",
-            "rules": "Trả lời theo quy tắc của bạn",
-            "now": "bây giờ",
-            "waiting": "Đang chờ bạn",
-            "byAutopilot": "Autopilot đã trả lời",
-            "to": "Autopilot · gửi tới {job} của bạn",
-            "asks": {
-                "reminder": {
-                    "topic": "Hóa đơn chưa thanh toán",
-                    "question": "Hôm nay gửi lời nhắc thứ ba cho Acme nhé?",
-                    "answer": "Có, hôm nay. Giữ giọng thân thiện."
-                },
-                "leads": {
-                    "topic": "Lead mới",
-                    "question": "Gửi email cho 12 lead mới ngay nhé?",
-                    "answer": "Có, dùng mẫu tháng Tư."
-                },
-                "verify": {
-                    "topic": "Nghiên cứu lead",
-                    "question": "Trả {amount} để xác minh 50 lead nhé?",
-                    "answer": "Mọi khoản chi đều chờ bạn đồng ý."
-                }
-            }
         }
     }
 }

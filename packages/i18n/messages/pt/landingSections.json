@@ -487,22 +487,6 @@
         }
     },
     "foreman": {
-        "role": "Seu Chief of Staff",
-        "title": "Conheça seu novo colega favorito.",
-        "powers": {
-            "voice": {
-                "title": "Gerencie seus Coworkers por voz",
-                "detail": "Segure <kbd>Espaço</kbd> e diga o que precisa. Ele avisa o Coworker certo."
-            },
-            "partner": {
-                "title": "Um parceiro proativo para o seu negócio",
-                "detail": "Ele age antes de você pedir, em todo o seu negócio e com cada Coworker."
-            },
-            "autopilot": {
-                "title": "Coloque seu negócio no piloto automático",
-                "detail": "Quando você está fora, ele gerencia seus Coworkers e responde a eles com as suas regras."
-            }
-        },
         "voice": {
             "listening": "Ouvindo · solte Espaço para enviar",
             "transcribing": "Transcrevendo...",
@@ -516,43 +500,6 @@
             },
             "reply": "Deixa comigo! 🙌 Pedi ao seu SDR os novos leads desta semana. Eles chegam na sua caixa de entrada até o meio-dia.",
             "open": "Abrir a conversa"
-        },
-        "partner": {
-            "thinking": "Pensando...",
-            "pastDue": "12 faturas venceram esta semana.",
-            "offer": "Quer que eu contrate um Contador para cobrá-las toda segunda?",
-            "yes": "Sim, pode fazer.",
-            "running": "Executando Criar coworker",
-            "steps": "{count, plural, one {# etapa} other {# etapas}}",
-            "done": "Pronto! Seu Contador começa segunda às 9h."
-        },
-        "autopilot": {
-            "name": "Piloto automático",
-            "answering": "Respondendo {job}...",
-            "leftForYou": "Deixado para você",
-            "answered": "Respondido",
-            "rules": "Responde com as suas regras",
-            "now": "agora",
-            "waiting": "Esperando por você",
-            "byAutopilot": "Respondido pelo Piloto automático",
-            "to": "Piloto automático · para seu {job}",
-            "asks": {
-                "reminder": {
-                    "topic": "Faturas em aberto",
-                    "question": "Enviar hoje o terceiro lembrete à Acme?",
-                    "answer": "Sim, hoje. Mantenha o tom simpático."
-                },
-                "leads": {
-                    "topic": "Novos leads",
-                    "question": "Mandar e-mail aos 12 novos leads agora?",
-                    "answer": "Sim, com o modelo de abril."
-                },
-                "verify": {
-                    "topic": "Pesquisa de leads",
-                    "question": "Pagar {amount} para verificar 50 leads?",
-                    "answer": "Gastos esperam o seu sim."
-                }
-            }
         }
     }
 }

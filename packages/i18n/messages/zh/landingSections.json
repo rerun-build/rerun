@@ -487,22 +487,6 @@
         }
     },
     "foreman": {
-        "role": "您的 Chief of Staff",
-        "title": "认识您新的最佳搭档。",
-        "powers": {
-            "voice": {
-                "title": "用语音管理同事",
-                "detail": "按住<kbd>空格键</kbd>说需求，它转告合适的同事。"
-            },
-            "partner": {
-                "title": "主动出击的业务搭档",
-                "detail": "不等您开口就行动，全盘业务、每位同事都在它眼里。"
-            },
-            "autopilot": {
-                "title": "让业务自动驾驶",
-                "detail": "您不在时，它管着同事，并按您的规则回复它们。"
-            }
-        },
         "voice": {
             "listening": "正在聆听 · 松开空格键发送",
             "transcribing": "正在转写...",
@@ -516,43 +500,6 @@
             },
             "reply": "收到！🙌 我已让销售开发代表整理本周新线索，中午前送到您的收件箱。",
             "open": "打开对话"
-        },
-        "partner": {
-            "thinking": "正在思考...",
-            "pastDue": "本周有 12 张发票逾期。",
-            "offer": "要我雇一位记账员，每周一去催款吗？",
-            "yes": "好，去办吧。",
-            "running": "正在运行“创建同事”",
-            "steps": "{count, plural, other {# 个步骤}}",
-            "done": "搞定！记账员周一 9 点上岗。"
-        },
-        "autopilot": {
-            "name": "Autopilot",
-            "answering": "正在回复{job}...",
-            "leftForYou": "留给您",
-            "answered": "已回复",
-            "rules": "按您的规则回复",
-            "now": "刚刚",
-            "waiting": "等您处理",
-            "byAutopilot": "由 Autopilot 回复",
-            "to": "Autopilot · 致您的{job}",
-            "asks": {
-                "reminder": {
-                    "topic": "未付发票",
-                    "question": "今天给 Acme 发第三次提醒吗？",
-                    "answer": "发，今天。语气友好些。"
-                },
-                "leads": {
-                    "topic": "新线索",
-                    "question": "现在给 12 条新线索发邮件吗？",
-                    "answer": "发，用四月的模板。"
-                },
-                "verify": {
-                    "topic": "线索调研",
-                    "question": "花 {amount} 验证 50 条线索吗？",
-                    "answer": "花钱，等您点头。"
-                }
-            }
         }
     }
 }

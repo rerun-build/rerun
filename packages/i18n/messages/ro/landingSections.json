@@ -487,22 +487,6 @@
         }
     },
     "foreman": {
-        "role": "Chief of Staff-ul dumneavoastră",
-        "title": "Faceți cunoștință cu noul coleg preferat.",
-        "powers": {
-            "voice": {
-                "title": "Conduceți Coworkerii prin voce",
-                "detail": "Țineți apăsat <kbd>Space</kbd> și spuneți ce vă trebuie. Se ocupă el de Coworkerul potrivit."
-            },
-            "partner": {
-                "title": "Un partener proactiv pentru afacere",
-                "detail": "Acționează înainte să cereți, în toată afacerea și pentru fiecare Coworker."
-            },
-            "autopilot": {
-                "title": "Puneți afacerea pe pilot automat",
-                "detail": "Când lipsiți, conduce Coworkerii și le răspunde după regulile dumneavoastră."
-            }
-        },
         "voice": {
             "listening": "Ascult · lăsați Space ca să trimiteți",
             "transcribing": "Transcriu...",
@@ -516,43 +500,6 @@
             },
             "reply": "Mă ocup! 🙌 I-am cerut Reprezentantului de vânzări leadurile noi ale săptămânii. Le aveți în inbox până la prânz.",
             "open": "Deschideți conversația"
-        },
-        "partner": {
-            "thinking": "Mă gândesc...",
-            "pastDue": "12 facturi au depășit scadența săptămâna asta.",
-            "offer": "Angajez un Contabil care să le urmărească în fiecare luni?",
-            "yes": "Da, faceți-o.",
-            "running": "Rulez Creare Coworker",
-            "steps": "{count, plural, one {# pas} few {# pași} other {# de pași}}",
-            "done": "Gata! Contabilul începe luni la 9."
-        },
-        "autopilot": {
-            "name": "Pilot automat",
-            "answering": "Răspund pentru {job}...",
-            "leftForYou": "Pentru dumneavoastră",
-            "answered": "Cu răspuns",
-            "rules": "După regulile dumneavoastră",
-            "now": "acum",
-            "waiting": "Vă așteaptă",
-            "byAutopilot": "Răspuns de pilotul automat",
-            "to": "Pilot automat · către {job}",
-            "asks": {
-                "reminder": {
-                    "topic": "Facturi neplătite",
-                    "question": "Trimit azi al treilea memento către Acme?",
-                    "answer": "Da, azi. Pe un ton prietenos."
-                },
-                "leads": {
-                    "topic": "Leaduri noi",
-                    "question": "Scriu acum celor 12 leaduri noi?",
-                    "answer": "Da, cu șablonul din aprilie."
-                },
-                "verify": {
-                    "topic": "Cercetare de leaduri",
-                    "question": "Plătesc {amount} ca să verific 50 de leaduri?",
-                    "answer": "Banii cer acordul dumneavoastră."
-                }
-            }
         }
     }
 }

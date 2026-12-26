@@ -487,22 +487,6 @@
         }
     },
     "foreman": {
-        "role": "您的 Chief of Staff",
-        "title": "認識您最棒的新隊友。",
-        "powers": {
-            "voice": {
-                "title": "用語音管理您的同事",
-                "detail": "按住 <kbd>Space</kbd> 說出需求，它轉告對的同事。"
-            },
-            "partner": {
-                "title": "主動出擊的事業夥伴",
-                "detail": "不等您開口就先行動，照顧整個事業和每位同事。"
-            },
-            "autopilot": {
-                "title": "讓您的事業自動運轉",
-                "detail": "您不在時，它管理同事，並依您的規則回覆。"
-            }
-        },
         "voice": {
             "listening": "聆聽中 · 放開 Space 即可傳送",
             "transcribing": "轉錄中...",
@@ -516,43 +500,6 @@
             },
             "reply": "馬上處理！🙌 我已請您的業務開發代表整理本週新潛在客戶，中午前送到您的收件匣。",
             "open": "開啟對話"
-        },
-        "partner": {
-            "thinking": "思考中...",
-            "pastDue": "本週有 12 張發票逾期。",
-            "offer": "要我聘一位記帳員，每週一幫您催收嗎？",
-            "yes": "好，就這麼做。",
-            "running": "正在執行「建立同事」",
-            "steps": "{count, plural, other {# 個步驟}}",
-            "done": "完成！記帳員週一 9 點上工。"
-        },
-        "autopilot": {
-            "name": "自動駕駛",
-            "answering": "正在回覆{job}...",
-            "leftForYou": "留給您處理",
-            "answered": "已回覆",
-            "rules": "依您的規則回覆",
-            "now": "現在",
-            "waiting": "等待您回覆",
-            "byAutopilot": "已由自動駕駛回覆",
-            "to": "自動駕駛 · 回覆您的{job}",
-            "asks": {
-                "reminder": {
-                    "topic": "未付發票",
-                    "question": "今天要寄出給 Acme 的第三次提醒嗎？",
-                    "answer": "要，今天寄。語氣保持友善。"
-                },
-                "leads": {
-                    "topic": "新的潛在客戶",
-                    "question": "現在寄給 12 位新潛在客戶嗎？",
-                    "answer": "好，使用四月的範本。"
-                },
-                "verify": {
-                    "topic": "潛在客戶研究",
-                    "question": "付 {amount} 驗證 50 位潛在客戶？",
-                    "answer": "花費需要等您同意。"
-                }
-            }
         }
     }
 }

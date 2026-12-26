@@ -487,22 +487,6 @@
         }
     },
     "foreman": {
-        "role": "Chief of Staff'ınız",
-        "title": "Yeni favori ekip arkadaşınızla tanışın.",
-        "powers": {
-            "voice": {
-                "title": "Coworker'larınızı sesle yönetin",
-                "detail": "<kbd>Space</kbd> tuşunu basılı tutup isteğinizi söyleyin. Doğru Coworker'a iletir."
-            },
-            "partner": {
-                "title": "İşiniz için proaktif bir ortak",
-                "detail": "Siz sormadan harekete geçer: tüm işinizde, her Coworker'da."
-            },
-            "autopilot": {
-                "title": "İşinizi otomatik pilota alın",
-                "detail": "Siz yokken Coworker'larınızı yönetir, kurallarınıza göre yanıtlar."
-            }
-        },
         "voice": {
             "listening": "Dinliyor · göndermek için Space'i bırakın",
             "transcribing": "Yazıya dökülüyor...",
@@ -516,43 +500,6 @@
             },
             "reply": "Hemen! 🙌 Satış Geliştirme Temsilcinize bu haftanın yeni lead'lerini istedim. Öğlene kadar gelen kutunuzda.",
             "open": "Konuşmayı aç"
-        },
-        "partner": {
-            "thinking": "Düşünüyor...",
-            "pastDue": "Bu hafta 12 faturanın vadesi geçti.",
-            "offer": "Onları her pazartesi takip etmesi için bir Muhasebeci işe alayım mı?",
-            "yes": "Evet, yap.",
-            "running": "Create Coworker çalışıyor",
-            "steps": "{count, plural, one {# adım} other {# adım}}",
-            "done": "Tamam! Muhasebeciniz pazartesi 9'da başlıyor."
-        },
-        "autopilot": {
-            "name": "Otomatik pilot",
-            "answering": "Yanıtlanıyor: {job}...",
-            "leftForYou": "Size bırakılanlar",
-            "answered": "Yanıtlananlar",
-            "rules": "Kurallarınıza göre yanıtlar",
-            "now": "şimdi",
-            "waiting": "Sizi bekliyor",
-            "byAutopilot": "Otomatik pilot yanıtladı",
-            "to": "Otomatik pilot · {job} için",
-            "asks": {
-                "reminder": {
-                    "topic": "Ödenmemiş faturalar",
-                    "question": "Acme'ye üçüncü hatırlatma bugün gitsin mi?",
-                    "answer": "Evet, bugün. Samimi tut."
-                },
-                "leads": {
-                    "topic": "Yeni lead'ler",
-                    "question": "12 yeni lead'e şimdi e-posta gitsin mi?",
-                    "answer": "Evet, nisan şablonuyla."
-                },
-                "verify": {
-                    "topic": "Lead araştırması",
-                    "question": "50 lead doğrulamak için {amount} ödensin mi?",
-                    "answer": "Harcamalar onayınızı bekler."
-                }
-            }
         }
     }
 }
