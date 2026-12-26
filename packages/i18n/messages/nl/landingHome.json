@@ -710,16 +710,16 @@
         }
     },
     "everywhere": {
-        "title": "Je workspace, in de cloud en overal.",
-        "lead": "Je Coworkers werken 24/7 op hun eigen machine, ook met je laptop dicht. Volg ze vanaf elk scherm.",
-        "local": "Liever zelf draaien? Rerun is open source. <link>Host het zelf</link>",
+        "title": "Een nachtploeg die werkt terwijl jij slaapt.",
+        "line": {
+            "lead": "Elke workspace krijgt een eigen cloudcomputer.",
+            "rest": "Geen server om te beheren, geen Mac die aan moet."
+        },
         "web": "Web",
-        "scene": {
-            "ask": "Zoek SaaS-bedrijven in Frankrijk die net salesmensen zijn gaan werven.",
-            "found": "26 bedrijven gevonden. De top 3 staat in HubSpot.",
-            "routine": "Elke maandag om 9:00",
-            "composer": "Stuur een bericht…",
-            "online": "24/7 online · {time}"
+        "openSource": {
+            "title": "Open source, op jouw voorwaarden.",
+            "lead": "De code is openbaar onder AGPL‑3.0.",
+            "rest": "Lees hem, of draai Rerun op je eigen server."
         }
     },
     "tools": {

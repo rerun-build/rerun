@@ -20,7 +20,6 @@
         "abilities.card": "Labels of a Coworker's card in a picture of the app. Use the words the app uses. Keep them short.",
         "abilities.hubspot": "HubSpot's contacts page in a picture. Use the labels HubSpot shows in this language.",
         "abilities.hubspot.lead": "A stage of a contact in a CRM: a prospect. Very short.",
-        "everywhere.scene.online": "A pill over the picture: the machine answers at any hour. {time} is an hour such as 03:40.",
         "tools.title": "<chip> wraps the word drawn as a rotating avatar pill. <even> is greyed, at the end of the title.",
         "tools.count": "One line under a wall of app logos. <own> is greyed.",
         "hero.reviews": "The figure a customer review quotes (value), and what it measures (label), at the foot of the review card. The value stays a figure.",
@@ -750,16 +749,16 @@
         }
     },
     "everywhere": {
-        "title": "Your workspace, in the cloud and everywhere.",
-        "lead": "Your Coworkers work 24/7 on their own machine, even with your laptop shut. Follow them from any screen.",
-        "local": "Rather run it yourself? Rerun is open source. <link>Host it yourself</link>",
+        "title": "A night shift that works while you sleep.",
+        "line": {
+            "lead": "Each workspace gets its own cloud computer.",
+            "rest": "No server to manage, no Mac left running."
+        },
         "web": "Web",
-        "scene": {
-            "ask": "Find SaaS companies in France that just started hiring sales people.",
-            "found": "26 companies found. The top 3 are in HubSpot.",
-            "routine": "Every Monday at 9:00",
-            "composer": "Send a message…",
-            "online": "Online 24/7 · {time}"
+        "openSource": {
+            "title": "Open source, on your own terms.",
+            "lead": "The code is public under AGPL‑3.0.",
+            "rest": "Read it, or run Rerun on your own server."
         }
     },
     "tools": {

@@ -710,16 +710,16 @@
         }
     },
     "everywhere": {
-        "title": "Dein Workspace, in der Cloud und überall.",
-        "lead": "Deine Coworker arbeiten rund um die Uhr auf eigener Maschine, auch bei zugeklapptem Laptop. Sieh ihnen von jedem Bildschirm aus zu.",
-        "local": "Lieber selbst betreiben? Rerun ist Open Source. <link>Selbst hosten</link>",
+        "title": "Eine Nachtschicht, die arbeitet, während du schläfst.",
+        "line": {
+            "lead": "Jeder Workspace hat seinen eigenen Cloud-Computer.",
+            "rest": "Kein Server zu verwalten, kein Mac, der laufen muss."
+        },
         "web": "Web",
-        "scene": {
-            "ask": "Finde SaaS-Firmen in Frankreich, die gerade Vertriebler einstellen.",
-            "found": "26 Firmen gefunden. Die Top 3 sind in HubSpot.",
-            "routine": "Jeden Montag um 9:00",
-            "composer": "Nachricht senden…",
-            "online": "24/7 online · {time}"
+        "openSource": {
+            "title": "Open Source, ganz nach deinen Regeln.",
+            "lead": "Der Code ist öffentlich unter AGPL‑3.0.",
+            "rest": "Lies ihn, oder betreibe Rerun auf deinem Server."
         }
     },
     "tools": {

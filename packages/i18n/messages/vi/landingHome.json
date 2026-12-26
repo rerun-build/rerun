@@ -710,16 +710,16 @@
         }
     },
     "everywhere": {
-        "title": "Workspace của bạn, trên đám mây và ở mọi nơi.",
-        "lead": "Các coworker của bạn làm việc 24/7 trên máy riêng của chúng, kể cả khi laptop của bạn đã gập lại. Theo dõi chúng từ mọi màn hình.",
-        "local": "Muốn tự chạy? Rerun là mã nguồn mở. <link>Tự lưu trữ</link>",
+        "title": "Một ca đêm làm việc trong lúc bạn ngủ.",
+        "line": {
+            "lead": "Mỗi workspace có máy tính đám mây riêng.",
+            "rest": "Không máy chủ phải quản lý, không Mac phải để bật."
+        },
         "web": "Web",
-        "scene": {
-            "ask": "Tìm các công ty SaaS ở Pháp vừa bắt đầu tuyển nhân viên bán hàng.",
-            "found": "Tìm thấy 26 công ty. 3 công ty đầu đã ở trong HubSpot.",
-            "routine": "Mỗi thứ Hai lúc 9:00",
-            "composer": "Gửi một tin nhắn…",
-            "online": "Trực tuyến 24/7 · {time}"
+        "openSource": {
+            "title": "Mã nguồn mở, theo cách của bạn.",
+            "lead": "Mã nguồn công khai theo giấy phép AGPL‑3.0.",
+            "rest": "Đọc mã, hoặc chạy Rerun trên máy chủ của bạn."
         }
     },
     "tools": {

@@ -710,16 +710,16 @@
         }
     },
     "everywhere": {
-        "title": "Çalışma alanınız bulutta ve her yerde.",
-        "lead": "Coworker'larınız kendi makinelerinde 7/24 çalışır, dizüstünüz kapalıyken bile. Onları her ekrandan takip edin.",
-        "local": "Kendiniz mi çalıştırmak istiyorsunuz? Rerun açık kaynaktır. <link>Kendiniz barındırın</link>",
+        "title": "Siz uyurken çalışan bir gece vardiyası.",
+        "line": {
+            "lead": "Her çalışma alanının kendi bulut bilgisayarı var.",
+            "rest": "Yönetilecek sunucu yok, açık bırakılan Mac yok."
+        },
         "web": "Web",
-        "scene": {
-            "ask": "Fransa'da satış ekibi işe almaya yeni başlamış SaaS şirketlerini bul.",
-            "found": "26 şirket bulundu. İlk 3'ü HubSpot'ta.",
-            "routine": "Her pazartesi 09:00",
-            "composer": "Bir mesaj gönderin…",
-            "online": "7/24 çevrimiçi · {time}"
+        "openSource": {
+            "title": "Açık kaynak, sizin koşullarınızla.",
+            "lead": "Kod, AGPL‑3.0 lisansıyla herkese açık.",
+            "rest": "Okuyun ya da Rerun'ı kendi sunucunuzda çalıştırın."
         }
     },
     "tools": {

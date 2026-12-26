@@ -710,16 +710,16 @@
         }
     },
     "everywhere": {
-        "title": "Spațiul dumneavoastră de lucru, în cloud și oriunde.",
-        "lead": "Coworkerii lucrează 24/7 pe propria mașină, chiar cu laptopul închis. Urmăriți-i de pe orice ecran.",
-        "local": "Preferați să-l rulați singur? Rerun este open source. <link>Găzduiți-l singur</link>",
+        "title": "O tură de noapte care lucrează cât dormiți.",
+        "line": {
+            "lead": "Fiecare spațiu de lucru are propriul computer în cloud.",
+            "rest": "Niciun server de gestionat, niciun Mac lăsat pornit."
+        },
         "web": "Web",
-        "scene": {
-            "ask": "Găsiți firme SaaS din Franța care tocmai au început să angajeze oameni de vânzări.",
-            "found": "26 de firme găsite. Primele 3 sunt în HubSpot.",
-            "routine": "În fiecare luni la 9:00",
-            "composer": "Trimiteți un mesaj…",
-            "online": "Disponibil 24/7 · {time}"
+        "openSource": {
+            "title": "Open source, în condițiile dumneavoastră.",
+            "lead": "Codul este public, sub licența AGPL‑3.0.",
+            "rest": "Citiți-l sau rulați Rerun pe propriul server."
         }
     },
     "tools": {
