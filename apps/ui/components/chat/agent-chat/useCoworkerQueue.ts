@@ -43,7 +43,7 @@ type CoworkerQueueOptions = {
  */
 export function useCoworkerQueue({ active, sessionId, queue: queueState, status, busy, stopping, uploading, hasError, attachRunId, activeRunIdRef, snapshotRun, composerRef, conversationRef, send, stopRun, clearRunError, askNotificationPermission, onMessageSent }: CoworkerQueueOptions) {
     const t = useTranslations('chat.agentChat')
-    const { queue, restoredIds, enqueue, remove, promote, move, clear, claimFlush } = queueState
+    const { queue, restoredIds, leavingId, enqueue, remove, leave, stayed, promote, move, clear, claimFlush } = queueState
     const queued = queue[0] ?? null
     const onMessageSentRef = useRef(onMessageSent)
     onMessageSentRef.current = onMessageSent
@@ -78,8 +78,8 @@ export function useCoworkerQueue({ active, sessionId, queue: queueState, status,
 
     // The queued message leaves as soon as the conversation is free again. The engine only drops
     // its session claim once the run has torn its provider down, well after this stream closed, so
-    // the send often lands on a 409 first: the route retries, and the refused send goes back to the
-    // queue if it never got through.
+    // the send often lands on a 409 first: the route retries, and the message stays first in line
+    // until the hub names the run it started (`queue.accepted`, read with the answer's headers).
     // `stopping` holds it until the stop has answered, whichever button asked for it: `stopStream()`
     // frees this tab at once, while the engine is still cancelling the session's runs, the one this
     // message would start included.
@@ -92,9 +92,11 @@ export function useCoworkerQueue({ active, sessionId, queue: queueState, status,
         claimFlush,
         send: text => send({ text }, { body: { queued: true } }),
         onSent: id => {
-            remove(id)
+            leave(id)
             onMessageSentRef.current?.()
         },
+        leavingId,
+        onStayed: stayed,
     })
 
     // Sending a queued message right away means ending the run holding the conversation. The send
@@ -128,5 +130,7 @@ export function useCoworkerQueue({ active, sessionId, queue: queueState, status,
         [askNotificationPermission, enqueue, activeRunIdRef, conversationRef, sendQueuedNow]
     )
 
-    return { items: queue, pending: stopping, enqueue: enqueueFromComposer, onSendNow: (id: string) => void sendQueuedNow(id), onRemove: remove, onMove: move, onClear: clear }
+    // The message on its way already shows as its bubble in the transcript.
+    const waiting = leavingId === null ? queue : queue.filter(item => item.id !== leavingId)
+    return { items: waiting, pending: stopping, enqueue: enqueueFromComposer, onSendNow: (id: string) => void sendQueuedNow(id), onRemove: remove, onMove: move, onClear: clear }
 }

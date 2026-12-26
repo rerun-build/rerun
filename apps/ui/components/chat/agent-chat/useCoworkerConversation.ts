@@ -1,7 +1,7 @@
 'use client'
 
-import { useCallback, useMemo, useRef, type RefObject } from 'react'
-import { bestEffort, sleep } from '@rerun/contracts'
+import { useCallback, useEffect, useMemo, useRef, type RefObject } from 'react'
+import { bestEffort, sleep, withoutLastTurn } from '@rerun/contracts'
 
 import { cancelRunAction, getRunAction } from '@/app/api/_actions/agent.actions'
 import { cancelSessionRunsAction, finalizeSessionAction } from '@/app/api/_actions/session.actions'
@@ -19,6 +19,18 @@ import { useNotificationsStore } from '@/stores/notifications.store'
 // How long a stop waits for the hub to name a run it just started, before saying it could not stop it.
 const RUN_NAMED_WAIT_MS = 10_000
 
+// The text a send carries: only a run started by the message first in line (sent from the queue, or
+// sent again by Try again) takes it out of the queue, never one a typed message started.
+function sentText(init: RequestInit | undefined): string | null {
+    if (typeof init?.body !== 'string') return null
+    try {
+        const { text } = JSON.parse(init.body) as { text?: unknown }
+        return typeof text === 'string' ? text : null
+    } catch {
+        return null
+    }
+}
+
 export type AgentChatSessionInsert = {
     id: string
     agentId: string
@@ -28,8 +40,10 @@ export type AgentChatSessionInsert = {
 
 type QueueHandle = {
     length: number
+    accepted: (sentText: string) => void
+    stayed: () => void
     rebind: (runId: string) => void
-    enqueue: (text: string, behindRunId: string | null, options?: { front?: boolean }) => void
+    enqueue: (text: string, behindRunId: string | null) => void
 }
 
 type CoworkerConversationOptions = {
@@ -70,6 +84,8 @@ export function useCoworkerConversation({ uid, active, agentId, sessionId, sessi
     callbacks.current = { onSessionCreated, onSessionInserted, onRunFinished, queue }
 
     const activeRunIdRef = useRef<string | null>(null)
+    // Set once the conversation exists: the refusal of a queued message is read inside it.
+    const releaseRefusedRef = useRef<() => void>(() => {})
     // The message on its way, until the hub names its conversation and its run.
     const startingRef = useRef<Promise<unknown> | null>(null)
 
@@ -85,6 +101,8 @@ export function useCoworkerConversation({ uid, active, agentId, sessionId, sessi
             const runId = res.headers.get('X-Run-Id')
             if (runId) {
                 activeRunIdRef.current = runId
+                const text = sentText(init)
+                if (text !== null) callbacks.current.queue.accepted(text)
                 if (callbacks.current.queue.length > 0) callbacks.current.queue.rebind(runId)
             }
             return res
@@ -155,12 +173,19 @@ export function useCoworkerConversation({ uid, active, agentId, sessionId, sessi
             if (browserPermission() === 'default') askNotificationPermission()
             conversationRef.current?.scrollToBottom()
         },
-        // A queued message goes back to waiting rather than into the composer: it left on its own
-        // and it will leave on its own again, without asking the user to press send a second time,
-        // still first in line. So does a message that ran into a teammate's run: it is new to the
-        // agent, and the run holding the conversation is not this person's to stop.
+        // A queued message never left the line (RER-1768): it shows again first in line instead of as a
+        // bubble, waits behind the run that refused it (the board reads the conversation as working) and
+        // leaves on its own again, without asking the user to press send a second time. The refusal is
+        // no failure of the chat: left in error, it would hold the queue for good. A message that ran into
+        // a teammate's run joins the line: it is new to the agent, and the run holding the conversation is
+        // not this person's to stop.
         onRefused: ({ text, queued, teammateRun }) => {
-            if (queued || teammateRun) callbacks.current.queue.enqueue(text, teammateRun?.runId ?? activeRunIdRef.current, { front: queued })
+            const behindRunId = teammateRun?.runId ?? activeRunIdRef.current
+            if (queued) {
+                callbacks.current.queue.stayed()
+                if (behindRunId) callbacks.current.queue.rebind(behindRunId)
+                releaseRefusedRef.current()
+            } else if (teammateRun) callbacks.current.queue.enqueue(text, behindRunId)
             else composerRef.current?.restore(text)
         },
         onFinish: ({ isDisconnect, isError }) => {
@@ -177,7 +202,13 @@ export function useCoworkerConversation({ uid, active, agentId, sessionId, sessi
     // Awaited rather than fired and forgotten because `abortRun` frees the engine's session claim
     // before it answers, so this return is what says the next message may go out. A run the engine did
     // not confirm stopped may still be running: the conversation stays working and follows it again.
-    const { stopRun, stopStream, clearError, attachToRun } = conversation
+    const { stopRun, stopStream, clearError, attachToRun, setMessages } = conversation
+    useEffect(() => {
+        releaseRefusedRef.current = () => {
+            setMessages(withoutLastTurn)
+            clearError()
+        }
+    }, [setMessages, clearError])
     const stopCoworkerRun = useCallback(
         (): Promise<boolean> =>
             stopRun(async () => {

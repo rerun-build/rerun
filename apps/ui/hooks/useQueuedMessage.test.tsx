@@ -111,7 +111,7 @@ describe('useQueuedMessage', () => {
 
     it('tells how long the other tab still holds the hand, for a closed one to be taken over', async () => {
         await mount()
-        localStorage.setItem(`${KEY}:flushing`, JSON.stringify({ tab: 'closed-tab', at: Date.now() - 15_000 }))
+        localStorage.setItem(`${KEY}:flushing`, JSON.stringify({ tab: 'closed-tab', at: Date.now() - 25_000 }))
         const wait = queue.claimFlush()
         expect(wait).toBeGreaterThan(4_000)
         expect(wait).toBeLessThanOrEqual(5_000)

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, type RefObject } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 
 import type { QueuedMessage } from '@/lib/chat/queued-message'
 
@@ -19,6 +19,10 @@ type QueuedFlushOptions = {
     // Whether the chat took the message: a refused send keeps it waiting.
     send: (text: string) => boolean
     onSent: (id: string) => void
+    // The message on its way, still first in line until the hub names its run: nothing else leaves
+    // meanwhile, and a send that falls back to ready without that run hands it back (`onStayed`, RER-1768).
+    leavingId?: string | null
+    onStayed?: () => void
 }
 
 /**
@@ -27,14 +31,22 @@ type QueuedFlushOptions = {
  * would leave into the run the first one just started. It is asked again once its hold runs out, in
  * case that tab is gone.
  */
-export function useQueuedFlush({ flushingRef, queued, canFlush, status, mayLeave, claimFlush, send, onSent }: QueuedFlushOptions) {
+export function useQueuedFlush({ flushingRef, queued, canFlush, status, mayLeave, claimFlush, send, onSent, leavingId = null, onStayed }: QueuedFlushOptions) {
+    const sendEndedRef = useRef(false)
     useEffect(() => {
-        if (status !== 'ready') flushingRef.current = null
-    }, [status, flushingRef])
+        if (status !== 'ready') {
+            flushingRef.current = null
+            sendEndedRef.current = leavingId !== null
+            return
+        }
+        if (!sendEndedRef.current) return
+        sendEndedRef.current = false
+        if (leavingId !== null) onStayed?.()
+    }, [status, flushingRef, leavingId, onStayed])
 
     const [flushRetry, setFlushRetry] = useState(0)
     useEffect(() => {
-        if (!canFlush || !queued || flushingRef.current || !mayLeave()) return
+        if (!canFlush || !queued || flushingRef.current || leavingId !== null || !mayLeave()) return
         const wait = claimFlush()
         if (wait > 0) {
             const timer = setTimeout(() => setFlushRetry(count => count + 1), wait)
@@ -47,5 +59,5 @@ export function useQueuedFlush({ flushingRef, queued, canFlush, status, mayLeave
             return
         }
         onSent(queued.id)
-    }, [canFlush, queued, flushingRef, mayLeave, claimFlush, send, onSent, flushRetry])
+    }, [canFlush, queued, flushingRef, leavingId, mayLeave, claimFlush, send, onSent, flushRetry])
 }

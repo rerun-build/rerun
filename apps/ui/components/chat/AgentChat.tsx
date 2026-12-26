@@ -185,7 +185,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     const conversationRef = useRef<ConversationHandle | null>(null)
     const scrollRef = useMemo<RefObject<HTMLElement | null>>(() => ({ get current() { return conversationRef.current?.scrollRef.current ?? null } }), [])
 
-    const conversation = useCoworkerConversation({ uid, active, agentId, sessionId, sessionIdRef, authorId, model: modelSelection, body, focusMessageId, threadFeed, conversationRef, composerRef, queue: { length: queueState.queue.length, rebind: queueState.rebind, enqueue: queueState.enqueue }, onSessionCreated, onSessionInserted, onSessionStatusChange, onRunFinished })
+    const conversation = useCoworkerConversation({ uid, active, agentId, sessionId, sessionIdRef, authorId, model: modelSelection, body, focusMessageId, threadFeed, conversationRef, composerRef, queue: { length: queueState.queue.length, accepted: queueState.accepted, stayed: queueState.stayed, rebind: queueState.rebind, enqueue: queueState.enqueue }, onSessionCreated, onSessionInserted, onSessionStatusChange, onRunFinished })
     const { messages, setMessages, status, error, clearError, messagesRef, readHistoryOrNothing, applyHistory, reconnecting, runError, setRunError, contextStats, conversationTokens, send: sendMessage, regenerate: replayTurn, retryLastTurn, forgetLastSent, stopping, stopCoworkerRun: stopRun, activeRunIdRef, generalWindow, askNotificationPermission } = conversation
 
     const contextPercent = contextPercentOf(contextStats)

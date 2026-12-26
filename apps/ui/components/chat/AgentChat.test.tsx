@@ -353,9 +353,18 @@ describe('AgentChat', () => {
         expect(composer().queue.items).toEqual([])
         expect(onMessageSent).toHaveBeenCalled()
 
+        // Another device started a run meanwhile: the board reads the conversation as working again.
+        await chat.rerender({ sessionWorking: true })
         await act(async () => fakeChat.update({ status: 'error', error: REFUSED }))
         expect(composer().queue.items.map(item => item.text)).toEqual(['Later'])
         expect(ui.composerHandle.restore).not.toHaveBeenCalled()
+        expect(fakeChat.clearError).toHaveBeenCalled()
+        expect(fakeChat.sendMessage).toHaveBeenCalledTimes(1)
+
+        // RER-1768: the refusal does not hold the queue for good, the message leaves again once that run ends.
+        await chat.rerender({ sessionWorking: false })
+        expect(fakeChat.sendMessage).toHaveBeenCalledTimes(2)
+        expect(fakeChat.sendMessage).toHaveBeenLastCalledWith({ text: 'Later', metadata: { authorId: 'user-1' } }, { body: { queued: true } })
     })
 
     it('stops the run on the engine, the conversation with it', async () => {
