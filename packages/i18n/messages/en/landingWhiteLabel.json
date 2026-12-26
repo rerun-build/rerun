@@ -597,5 +597,68 @@
                 "alt": "3D illustration of a coach giving each student their own AI team"
             }
         }
+    },
+    "problem": {
+        "title": "Stop rebuilding the same agent for every client.",
+        "line": "A custom agent per client means a new server, a new setup and a chat group as the app. <next>Here the platform is ready and kept up to date: you build the agents, Rerun runs the rest.</next>",
+        "before": {
+            "label": "Without Rerun",
+            "line": "All of it on your shoulders.",
+            "alt": "3D illustration of a woman bent under a tall stack of servers, overwhelmed.",
+            "chips": {
+                "serverDown": {
+                    "title": "Server down",
+                    "meta": "Client 1 · 2am"
+                },
+                "serverUpdate": {
+                    "title": "Server needs updating",
+                    "meta": "Client 3"
+                },
+                "rebuild": {
+                    "title": "Rebuild from scratch",
+                    "meta": "New client"
+                },
+                "botStopped": {
+                    "title": "Telegram bot stopped",
+                    "meta": "Client 2"
+                }
+            }
+        },
+        "after": {
+            "label": "With Rerun",
+            "line": "We handle the rest. You focus on your business.",
+            "alt": "3D illustration of the same woman relaxed, hands behind her head, a small cloud beside her.",
+            "chips": {
+                "restarted": {
+                    "title": "Restarted by itself",
+                    "meta": "Client 1"
+                },
+                "engineUpdated": {
+                    "title": "Engine updated",
+                    "meta": "All clients"
+                },
+                "domain": {
+                    "title": "app.yourbrand.com",
+                    "meta": "New client"
+                },
+                "backedUp": {
+                    "title": "Backed up last night",
+                    "meta": "All clients"
+                }
+            }
+        }
+    },
+    "agents": {
+        "title": "Build an agent once. Drop it into every client.",
+        "line": "Save your agents as a template. Install a copy in each client, and tune it for them.",
+        "templates": "Your templates",
+        "templateNames": {
+            "seoWriter": "SEO writer",
+            "leadScout": "Lead Scout",
+            "dentalFrontDesk": "Dental front desk"
+        },
+        "agentCount": "{count, plural, one {# agent} other {# agents}}",
+        "client": "Client {number}",
+        "alt": "3D illustration of a woman handing out identical copies of one AI agent, one for each client."
     }
 }
