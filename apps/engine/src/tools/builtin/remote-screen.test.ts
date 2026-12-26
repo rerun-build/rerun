@@ -249,17 +249,55 @@ describe('a window kept for longer', () => {
         }
     })
 
-    it('tells a routine that looks before asking to ask, without closing the screen for the run', async () => {
-        await connect({ handlers: screenHandlers() })
+    // RER-1767: the first look of a later run said a yes was needed, the ask said the app was kept,
+    // and the coworker stopped between the two.
+    it('takes up the kept app on the first look of a chat or a routine, and again once given back', async () => {
+        const computer = await connect({ handlers: screenHandlers() })
         await keepWindows([kept()])
-        const ctx = newCtx(true)
-        const first = (await run(ctx, 'remote_screen', { computer: '#studio-pc', action: 'look' })) as { status: string; instruction: string }
-        expect(first.status).toBe('needs_approval')
-        expect(first.instruction).toContain('request_computer_access')
-        await expect(run(ctx, 'request_computer_access', { computer: '#studio-pc', reason: 'x', screen: { app: 'Chrome' } })).rejects.toThrow(/kept Chrome of #studio-pc/)
-        const looked = (await run(ctx, 'remote_screen', { computer: '#studio-pc', action: 'look' })) as { status: string }
-        expect(looked.status).toBe('done')
+        for (const unattended of [false, true]) {
+            granted.kept.clear()
+            const ctx = newCtx(unattended)
+            for (const action of ['look', 'done', 'look'] as const) {
+                const answer = (await run(ctx, 'remote_screen', { computer: '#studio-pc', action, summary: 'Checked' })) as { status: string }
+                expect(answer.status, `${unattended ? 'routine' : 'chat'}: ${action}`).toBe(action === 'done' ? 'gave_back' : 'done')
+            }
+            endRunScreenSessions(ctx)
+        }
+        expect(computer.requests.filter(request => request.method === 'screen.begin').map(request => request.params)).toMatchObject([{ windowId: 'w1' }, { windowId: 'w1' }, { windowId: 'w1' }, { windowId: 'w1' }])
+    })
+
+    it('moves to the window of the kept app the ask names, after the first look took the front-most one', async () => {
+        const GMAIL = { ...CHROME, id: 'w3', title: 'Gmail' }
+        const computer = await connect({
+            handlers: screenHandlers({
+                'screen.windows': () => ({ windows: [GMAIL, CHROME, NOTES] }),
+                'screen.begin': ({ windowId }: Record<string, unknown>) => ({ session: `sess-${windowId}`, window: windowId === 'w3' ? GMAIL : CHROME }),
+            }),
+        })
+        await keepWindows([kept()])
+        const ctx = newCtx()
+        expect(((await run(ctx, 'remote_screen', { computer: '#studio-pc', action: 'look' })) as { window: { title: string } }).window.title).toBe('Gmail')
+        await expect(run(ctx, 'request_computer_access', { computer: '#studio-pc', reason: 'x', screen: { app: 'Chrome', window: 'ChatGPT' } })).rejects.toThrow(/kept Chrome of #studio-pc/)
+        const looked = (await run(ctx, 'remote_screen', { computer: '#studio-pc', action: 'look' })) as { status: string; window: { title: string } }
+        expect(looked).toMatchObject({ status: 'done', window: { title: 'ChatGPT' } })
+        expect(computer.requests.filter(request => request.method === 'screen.begin').map(request => request.params)).toMatchObject([{ windowId: 'w3' }, { windowId: 'w1' }])
+        expect(computer.requests.filter(request => request.method === 'screen.end').map(request => request.params)).toMatchObject([{ session: 'sess-w3', reason: 'done' }])
         endRunScreenSessions(ctx)
+    })
+
+    it('names the kept apps when it cannot tell which one, and says the ask takes one up without a card', async () => {
+        const windows = { list: [CHROME, NOTES] }
+        const computer = await connect({ handlers: screenHandlers({ 'screen.windows': () => ({ windows: windows.list }) }) })
+        await keepWindows([kept(), kept({ app: 'Notes' })])
+        for (const open of [[CHROME, NOTES], []]) {
+            windows.list = open
+            const answer = (await run(newCtx(), 'remote_screen', { computer: '#studio-pc', action: 'look' })) as { status: string; instruction: string }
+            expect(answer.status).toBe('needs_approval')
+            expect(answer.instruction).toMatch(/kept Chrome and Notes of #studio-pc for you/)
+            expect(answer.instruction).toContain('without a card')
+            expect(answer.instruction).not.toContain('end your turn')
+        }
+        expect(computer.requests.some(request => request.method === 'screen.begin')).toBe(false)
     })
 
     it('does not take a kept window again in the run where the person took the screen back', async () => {
@@ -280,6 +318,9 @@ describe('a window kept for longer', () => {
         await expect(run(chat, 'request_computer_access', { computer: '#studio-pc', reason: 'x', screen: { app: 'Chrome' } })).rejects.toThrow(/kept Chrome of #studio-pc/)
         await run(chat, 'remote_screen', { computer: '#studio-pc', action: 'look' })
         expect(stopScreenSessions('a1', 's1')).toBe(1)
+        expect(((await run(chat, 'remote_screen', { computer: '#studio-pc', action: 'look' })) as { status: string }).status).toBe('ended')
+        expect(((await run(chat, 'remote_screen', { computer: '#studio-pc', action: 'look' })) as { status: string }).status).toBe('needs_approval')
+        expect(computer.requests.filter(request => request.method === 'screen.begin')).toHaveLength(2)
         const card = (await run(chat, 'request_computer_access', { computer: '#studio-pc', reason: 'x', screen: { app: 'Chrome' } })) as { status: string; card: { lasting: unknown } }
         expect(card.status).toBe('delivered')
         expect(card.card.lasting).toEqual({ agentId: 'a1', agentName: 'Julia', routines: true })

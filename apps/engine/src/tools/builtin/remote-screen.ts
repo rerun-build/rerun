@@ -4,16 +4,16 @@ import { resolve } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
-import { findScreenWindow, screenKeysLeavingTheWindow, screenKeysRefusal, type RemoteComputerView, type RemoteScreenAction, type RemoteScreenEndReason, type RemoteScreenWindow } from '@rerun/contracts'
+import { findScreenWindow, sameScreenApp, screenAppName, screenKeysLeavingTheWindow, screenKeysRefusal, type RemoteComputerView, type RemoteScreenAction, type RemoteScreenEndReason, type RemoteScreenGrant, type RemoteScreenWindow } from '@rerun/contracts'
 import { modelSeesImages } from '../../agents/opencode.js'
 import { opensToolImages } from '../../agents/types.js'
 import { productName } from '../../brand/brand.js'
 import { comparableView } from '../../desktop/control.js'
 import { newId } from '../../lib/ids.js'
-import { keptScreenGrant, screenGranted, type ScreenGrant } from '../../remote/access.js'
+import { keptScreenGrant, screenGranted, takeUpKeptScreen, type ScreenGrant } from '../../remote/access.js'
 import { RemoteCallError, type RemoteConnection } from '../../remote/connection.js'
 import { liveConnection } from '../../remote/registry.js'
-import { cardSpent, forgetScreenSession, keepScreenCapture, markScreenEnded, noteScreenTakenBack, openScreenSession, remoteScreensDir, screenSessionOf, spendCard, stoppedSince, type ScreenSession } from '../../remote/screen-sessions.js'
+import { cardSpent, forgetScreenSession, keepScreenCapture, keptCovers, keptScreenApps, letGoOfScreenSession, markScreenEnded, noteScreenTakenBack, openScreenSession, remoteScreensDir, screenSessionOf, screenTakenBackInRun, spendCard, stoppedSince, type ScreenSession } from '../../remote/screen-sessions.js'
 import type { RunContext } from '../../runtime/context.js'
 import { createScreenBudget, noScreenshotLeft } from '../../runtime/screen-budget.js'
 import { createScreenshotStore } from '../../runtime/screenshots.js'
@@ -199,6 +199,29 @@ export function remoteScreenTools(ctx: RunContext): ToolSet {
         return openScreenSession(ctx, { computerId: view.id, handle: view.handle, session: opened.session, window: opened.window, card: grant.card })
     }
 
+    // RER-1767: a run with no yes yet takes up an app the person kept for this coworker on its first
+    // look, as request_computer_access would: told "needs a yes" there and "already kept" on the ask,
+    // a model stopped between the two. Only when the open windows it covers are of one app, the
+    // front-most of them; otherwise the coworker names the app it needs on the ask.
+    async function takeUpKeptApp(view: RemoteComputerView, connection: RemoteConnection, kept: RemoteScreenGrant[]): Promise<ScreenGrant | null> {
+        const { windows } = await connection.call('screen.windows', { author })
+        const covered = windows.filter(window => !window.elevated && kept.some(grant => keptCovers(grant, window, windows)))
+        const window = covered[0]
+        if (!window || covered.some(other => !sameScreenApp(other.app, window.app))) return null
+        const grant: ScreenGrant = { card: `kept:${newId()}`, window: { app: window.app, title: window.title }, windowId: window.id, approvedAt: Date.now() }
+        takeUpKeptScreen(ctx, view.handle, grant)
+        return grant
+    }
+
+    function keptAppsNeedApproval(view: RemoteComputerView, kept: RemoteScreenGrant[]) {
+        const apps = [...new Set(kept.map(grant => screenAppName(grant.app)))]
+        const named = apps.length > 1 ? `${apps.slice(0, -1).join(', ')} and ${apps.at(-1)}` : apps[0]
+        return {
+            status: 'needs_approval',
+            instruction: `Not done: the user kept ${named} of #${view.handle} for you. Call request_computer_access with computer "#${view.handle}" and screen { app, window } naming the window you need: a window of an app they kept is taken up without a card, then start with remote_screen look.`,
+        }
+    }
+
     async function act(input: ScreenInput) {
         const { view, known } = await findComputer(input.computer)
         if (!view) return unknownComputer(input.computer, known)
@@ -209,9 +232,9 @@ export function remoteScreenTools(ctx: RunContext): ToolSet {
             return refused
         }
         if (ctx.unattended && !view.settings.unattended) return block(refusal(view, 'unattended', `#${view.handle} only takes work while someone is in the chat: its owner switched off work without anyone there`))
-        // With nobody in the chat, only an app the user kept for this coworker, taken up in this run:
-        // not one yet is no refusal, the ask that takes it up comes next.
-        if (ctx.unattended && !keptScreenGrant(ctx, view.handle)) {
+        // With nobody in the chat, only an app the user kept for this coworker: none kept is no
+        // refusal yet, the ask says whether they kept the one it needs.
+        if (ctx.unattended && !keptScreenGrant(ctx, view.handle) && keptScreenApps(view, ctx.agent.id).length === 0) {
             return {
                 status: 'needs_approval',
                 instruction: `Not done: nobody is in the chat, so only an app the user kept for you can be used on #${view.handle}. Call request_computer_access with computer "#${view.handle}" and screen { app, window } naming the window you need: it takes up that window without a card when the user kept its app, or says they did not.`,
@@ -224,13 +247,30 @@ export function remoteScreenTools(ctx: RunContext): ToolSet {
         if (!connection.offers('screen')) return block(refusal(view, 'capability_off', `#${view.handle} does not let coworkers use its screen: its owner turns Screen control on in the ${productName()} desktop app (account, Desktop app tab), on a Mac or a Windows PC`))
 
         let session = screenSessionOf(ctx, view.id)
+        const keptNow = keptScreenGrant(ctx, view.handle)
+        if (session && !session.ended && keptNow && keptNow.card !== session.card && !cardSpent(keptNow.card) && keptNow.windowId !== session.window.id) {
+            letGoOfScreenSession(session)
+            session = null
+        }
         if (session?.ended) {
             forgetScreenSession(session)
             return ended(session, session.ended)
         }
         if (!session) {
-            const grant = await screenGranted(ctx, view.handle)
-            if (!grant || cardSpent(grant.card)) {
+            let grant = ctx.unattended ? keptScreenGrant(ctx, view.handle) : await screenGranted(ctx, view.handle)
+            if (grant && cardSpent(grant.card)) grant = null
+            const kept = grant || input.action === 'done' || screenTakenBackInRun(ctx, view.id) ? [] : keptScreenApps(view, ctx.agent.id)
+            if (kept.length > 0) {
+                try {
+                    grant = await takeUpKeptApp(view, connection, kept)
+                } catch (err) {
+                    if (ctx.abortSignal?.aborted) throw err
+                    if (!(err instanceof RemoteCallError)) throw err
+                    return block(refusalOf(view, err))
+                }
+                if (!grant) return keptAppsNeedApproval(view, kept)
+            }
+            if (!grant) {
                 return {
                     status: 'needs_approval',
                     instruction: `Not done: using a window of #${view.handle} needs the user's yes first. Call request_computer_access with computer "#${view.handle}", screen { app, window } naming the window you need, and a short reason, then end your turn.`,

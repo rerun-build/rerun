@@ -1,6 +1,6 @@
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
-import { activeScreenGrants, alwaysAllowFor, bestEffort, DESKTOP_SHELL_APP_NAMES, findScreenWindow, foldText, isSensitiveRemotePath, remoteParentOf, resolveRemotePath, sameScreenApp, screenAppName, shellOfComputer, type ComputerAlways, type McpLaunch, type RemoteComputerView, type RemoteScreenGrant, type RemoteScreenWindow } from '@rerun/contracts'
+import { alwaysAllowFor, bestEffort, DESKTOP_SHELL_APP_NAMES, findScreenWindow, foldText, isSensitiveRemotePath, remoteParentOf, resolveRemotePath, screenAppName, shellOfComputer, type ComputerAlways, type McpLaunch, type RemoteComputerView, type RemoteScreenGrant } from '@rerun/contracts'
 import { newId } from '../../lib/ids.js'
 import { commandGranted, takeUpKeptScreen } from '../../remote/access.js'
 import { codexMcpApprovalNote, codexMcpRefusals } from '../../remote/codex-mcp-approval.js'
@@ -14,7 +14,7 @@ import { offersRemoteScreen, remoteScreenTools } from './remote-screen.js'
 import { RemoteCallError } from '../../remote/connection.js'
 import { jobContext } from '../../remote/job-wake.js'
 import { recordRemoteJob } from '../../db/repos/remote-jobs.js'
-import { screenTakenBackInRun } from '../../remote/screen-sessions.js'
+import { keptCovers, keptScreenApps, screenTakenBackInRun } from '../../remote/screen-sessions.js'
 import type { RemoteConnection } from '../../remote/connection.js'
 import type { RunContext } from '../../runtime/context.js'
 import { cardCallTiming } from '../../agents/turn-order.js'
@@ -126,13 +126,6 @@ function mcpLaunchCard(ctx: RunContext, view: RemoteComputerView, name: string):
     return { computerId: view.id, always: null, mcpLaunch: launch }
 }
 
-// A kept app covers every window of it, whatever its title now, and no app whose name holds it. A yes
-// kept before RER-1540 holds a title: it still covers only the window that title names.
-function keptCovers(grant: RemoteScreenGrant, window: RemoteScreenWindow, windows: RemoteScreenWindow[]): boolean {
-    if (!sameScreenApp(grant.app, window.app)) return false
-    return !grant.title || findScreenWindow(windows, grant.app, grant.title)?.id === window.id
-}
-
 export function remoteComputerTools(ctx: RunContext): ToolSet {
     const author = ctx.author?.name
 
@@ -158,7 +151,7 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
     // anyone in the chat.
     async function screenCard(view: RemoteComputerView, wanted: { app: string; window?: string }): Promise<{ window: { id: string; app: string; title: string }; kept: RemoteScreenGrant | null } | string> {
         const name = `#${view.handle}`
-        const kept = activeScreenGrants(view.settings.screenGrants, new Date()).filter(grant => grant.agentId === ctx.agent.id)
+        const kept = keptScreenApps(view, ctx.agent.id)
         const nobodyThere = `Not asked: nobody is in the chat to watch the screen of ${name}, and the user kept no such app of it for you. A person keeps one for your routines with "Allow for longer" on a screen card in a chat. Tell the user in your report.`
         if (ctx.unattended && kept.length === 0) return nobodyThere
         if (ctx.unattended && !view.settings.unattended) return `Not asked: ${name} only takes work while someone is in the chat (its owner switched off work without anyone there). Tell the user in your report.`

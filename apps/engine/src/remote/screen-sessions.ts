@@ -1,7 +1,7 @@
 import { rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
-import { bestEffort, type RemoteScreenEndReason, type RemoteScreenWindow } from '@rerun/contracts'
+import { activeScreenGrants, bestEffort, findScreenWindow, sameScreenApp, type RemoteComputerView, type RemoteScreenEndReason, type RemoteScreenGrant, type RemoteScreenWindow } from '@rerun/contracts'
 import { logger } from '../lib/logger.js'
 import { newId } from '../lib/ids.js'
 import type { RunContext } from '../runtime/context.js'
@@ -92,6 +92,15 @@ export function noteScreenTakenBack(run: RunContext, computerId: string): void {
 
 export const screenTakenBackInRun = (run: RunContext, computerId: string): boolean => takenBackByRun.get(run)?.has(computerId) ?? false
 
+// A kept app covers every window of it, whatever its title now, and no app whose name holds it. A yes
+// kept before RER-1540 holds a title: it still covers only the window that title names.
+export function keptCovers(grant: RemoteScreenGrant, window: RemoteScreenWindow, windows: RemoteScreenWindow[]): boolean {
+    if (!sameScreenApp(grant.app, window.app)) return false
+    return !grant.title || findScreenWindow(windows, grant.app, grant.title)?.id === window.id
+}
+
+export const keptScreenApps = (view: Pick<RemoteComputerView, 'settings'>, agentId: string): RemoteScreenGrant[] => activeScreenGrants(view.settings.screenGrants, new Date()).filter(grant => grant.agentId === agentId)
+
 // The session is over for good: its card is spent, and the next call of the coworker reads why.
 export function markScreenEnded(session: ScreenSession, reason: RemoteScreenEndReason): void {
     if (session.ended) return
@@ -109,6 +118,14 @@ function endOnComputer(session: ScreenSession, reason: 'done' | 'stopped'): void
     const connection = liveConnection(session.computerId)
     if (!connection) return
     void connection.call('screen.end', { session: session.session, reason }).catch(err => logger.warn({ err, computerId: session.computerId }, 'screen session not ended on the computer'))
+}
+
+// The coworker moves to another window of an app the person kept for it: its session on the first one
+// closes without an end the coworker would read, and the next call opens one on the window it asked for.
+export function letGoOfScreenSession(session: ScreenSession): void {
+    spend(session.card)
+    forgetScreenSession(session)
+    endOnComputer(session, 'done')
 }
 
 // Stop in the chat: every window a coworker drives in that conversation is let go at once, and a yes
