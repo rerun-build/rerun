@@ -148,6 +148,18 @@ describe('deciding a proposal', () => {
         await expect(acceptProposal('nope', 'user:1')).rejects.toMatchObject({ status: 404 })
         await expect(dismissProposal('nope', 'user:1')).rejects.toMatchObject({ status: 404 })
     })
+
+    it('forgets a change to a page deleted meanwhile once dismissed, and keeps a dismissed new page', async () => {
+        const page = await writePage('salaries', { title: 'Salaries', type: 'note', content: 'Ana earns 90k.', sources: [], baseHash: null, author: 'user:1' })
+        const change = JSON.parse(await propose(otherTools, { slug: 'salaries', title: 'Salaries', type: 'note', content: 'Ana earns 95k.', baseHash: page.hash }))
+        await deletePage('salaries')
+        expect(await dismissProposal(change.proposalId, 'user:1')).toMatchObject({ status: 'dismissed', currentContent: null })
+        expect(await getProposal(change.proposalId)).toBeNull()
+
+        const created = JSON.parse(await propose(otherTools, { slug: 'initech', title: 'Initech', type: 'competitor', content: 'Sells staplers.' }))
+        await dismissProposal(created.proposalId, 'user:1')
+        expect(await getProposal(created.proposalId)).toMatchObject({ status: 'dismissed' })
+    })
 })
 
 describe('the company brain section once pages exist', () => {

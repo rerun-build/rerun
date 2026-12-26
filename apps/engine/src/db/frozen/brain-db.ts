@@ -143,3 +143,18 @@ export async function brainSkillHistory(client: Client): Promise<void> {
                 );
             `)
 }
+
+// The versions and the decided proposals that deleted pages left behind. An index with no page at all
+// is one never rebuilt from disk rather than a Brain emptied by hand, so nothing goes then.
+export async function forgetDeletedPageHistory(client: Client): Promise<void> {
+    const indexed = await client.execute('SELECT 1 FROM brain_pages LIMIT 1')
+    if (!indexed.rows.length) return
+    await client.batch(
+        [
+            `DELETE FROM brain_proposals WHERE status != 'proposed'
+                 AND slug IN (SELECT slug FROM brain_revisions WHERE slug NOT IN (SELECT slug FROM brain_pages))`,
+            'DELETE FROM brain_revisions WHERE slug NOT IN (SELECT slug FROM brain_pages)',
+        ],
+        'write'
+    )
+}

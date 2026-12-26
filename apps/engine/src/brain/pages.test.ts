@@ -180,11 +180,11 @@ describe('backlinks, revisions and revert', () => {
         expect(await pages.listRevisions('drafting')).toHaveLength(6)
     })
 
-    it('reverts a page that was deleted meanwhile as a note', async () => {
+    it('cannot revert a page that was deleted meanwhile: its versions went with it', async () => {
         const [revision] = await pages.listRevisions('acme-corp')
         await pages.deletePage('acme-corp')
-        const restored = await pages.revertPage('acme-corp', revision.id, 'user:3')
-        expect(restored).toMatchObject({ type: 'note', sources: [] })
+        await expect(pages.revertPage('acme-corp', revision.id, 'user:3')).rejects.toMatchObject({ status: 404 })
+        await pages.writePage('acme-corp', { title: 'Acme Corp', type: 'customer', content: 'Our first customer.', sources: [], baseHash: null, author: 'seed' })
     })
 })
 
@@ -197,6 +197,54 @@ describe('deletePage', () => {
         const rs = await client.execute({ sql: 'SELECT COUNT(*) AS n FROM brain_chunks WHERE slug = ?', args: ['acme-corp'] })
         expect(Number(rs.rows[0].n)).toBe(0)
         await expect(pages.deletePage('acme-corp')).rejects.toMatchObject({ status: 404 })
+    })
+
+    const write = (content: string, author: string, baseHash: string | null) =>
+        pages.writePage('secret', { title: 'Secret', type: 'note', content, sources: [], baseHash, author, separateRevision: true })
+
+    const proposal = (id: string, status: string) =>
+        getBrainDb().then(client =>
+            client.execute({
+                sql: `INSERT INTO brain_proposals (id, agent_id, agent_name, session_id, slug, mode, title, type, content, reason, sources_json, fingerprint, status, created_at)
+                      VALUES (?, 'a1', 'Sales', 's1', 'secret', 'edit', 'Secret', 'note', 'Salary 95k', 'New', '[]', ?, ?, '2026-12-23')`,
+                args: [id, id, status],
+            })
+        )
+
+    it('takes the versions and the decided proposals with it: a page created again at its slug starts a new history', async () => {
+        const first = await write('Salary 90k', 'user:1', null)
+        const second = await write('Salary 95k', 'user:1', first.hash)
+        await write('Salary 99k', 'user:1', second.hash)
+        const [, , oldest] = await pages.listRevisions('secret')
+        await proposal('dismissed-1', 'dismissed')
+        await proposal('waiting-1', 'proposed')
+
+        await pages.deletePage('secret')
+        await write('A new page', 'user:2', null)
+
+        const history = await pages.listRevisions('secret')
+        expect(history.map(r => r.author)).toEqual(['user:2'])
+        expect(await pages.getRevision('secret', oldest.id)).toBeNull()
+        const client = await getBrainDb()
+        const left = await client.execute("SELECT id FROM brain_proposals WHERE slug = 'secret'")
+        expect(left.rows.map(r => r.id)).toEqual(['waiting-1'])
+        await client.execute("DELETE FROM brain_proposals WHERE slug = 'secret'")
+        await pages.deletePage('secret')
+    })
+
+    it('starts a new version when the same person creates the page again right after deleting it', async () => {
+        const edit = async (content: string) => {
+            const current = await pages.readPageFile('secret')
+            return pages.writePage('secret', { title: 'Secret', type: 'note', content, sources: [], baseHash: current?.hash ?? null, author: 'user:1' })
+        }
+        await edit('Salary 90k')
+        await pages.deletePage('secret')
+        await edit('Nothing secret')
+
+        const [only, ...rest] = await pages.listRevisions('secret')
+        expect(rest).toEqual([])
+        expect((await pages.getRevision('secret', only.id))!.content).toBe('Nothing secret')
+        await pages.deletePage('secret')
     })
 })
 

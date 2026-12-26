@@ -213,7 +213,14 @@ export async function acceptProposal(id: string, decidedBy: string, edits: Omit<
     return decided(id)
 }
 
+// A change to a page deleted meanwhile carries the whole deleted page: once dismissed it would outlive
+// the page's history, so it goes instead of being kept to block the same change coming back.
 export async function dismissProposal(id: string, decidedBy: string): Promise<BrainProposal> {
-    await transition(id, ['proposed'], 'dismissed', decidedBy)
-    return decided(id)
+    const dismissed = await transition(id, ['proposed'], 'dismissed', decidedBy)
+    const proposal = await decided(id)
+    if (dismissed && proposal.mode === 'edit' && proposal.currentContent === null) {
+        const client = await getBrainDb()
+        await client.execute({ sql: 'DELETE FROM brain_proposals WHERE id = ?', args: [id] })
+    }
+    return proposal
 }

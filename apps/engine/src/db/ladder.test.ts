@@ -213,6 +213,10 @@ describe('sqlite ladders', () => {
               5,
               "brain-skill-history",
             ],
+            [
+              6,
+              "forget-deleted-page-history",
+            ],
           ]
         `)
     })
@@ -352,5 +356,48 @@ describe('brain.db v4 to v5', () => {
         expect(await columns(client, 'brain_skill_blobs')).toEqual(['hash', 'content'])
         expect(await columns(client, 'brain_skill_meta')).toEqual(['id', 'content', 'updated_at'])
         expect((await client.execute('SELECT COUNT(*) AS n FROM brain_revisions')).rows[0]?.n).toBe(1)
+    })
+})
+
+describe('brain.db v5 to v6', () => {
+    const revision = (id: string, slug: string) =>
+        `INSERT INTO brain_revisions (id, slug, title, content, hash, author, created_at) VALUES ('${id}', '${slug}', 'T', 'c', 'h', 'user:1', '2026-12-01')`
+    const proposal = (id: string, slug: string, status: string) =>
+        `INSERT INTO brain_proposals (id, agent_id, agent_name, session_id, slug, mode, title, type, content, reason, sources_json, fingerprint, status, created_at) VALUES ('${id}', 'a1', 'Sales', 's1', '${slug}', 'edit', 'T', 'note', 'c', 'r', '[]', '${id}', '${status}', '2026-12-01')`
+    const ids = async (client: ReturnType<typeof freshFile>, table: string) =>
+        (await client.execute(`SELECT id FROM ${table} ORDER BY id`)).rows.map(r => String(r.id))
+
+    it('forgets the versions and the decided proposals of deleted pages, keeps the rest, and replays', async () => {
+        const client = freshFile('v5-brain')
+        await migrateSqlite(client, BRAIN_DB_MIGRATIONS.slice(0, 5), 'v5-brain.db')
+        expect(await sqliteVersion(client)).toBe(5)
+        await client.executeMultiple(`
+            INSERT INTO brain_pages (slug, title, type, hash, updated_at, updated_by) VALUES ('pricing', 'Pricing', 'note', 'h', '2026-12-01', 'user:1');
+            ${revision('kept-1', 'pricing')};
+            ${revision('gone-1', 'salaries')};
+            ${revision('gone-2', 'salaries')};
+            ${proposal('p-kept', 'pricing', 'dismissed')};
+            ${proposal('p-gone', 'salaries', 'accepted')};
+            ${proposal('p-waiting', 'salaries', 'proposed')};
+            ${proposal('p-never-created', 'roadmap', 'dismissed')};
+        `)
+
+        await migrateSqlite(client, BRAIN_DB_MIGRATIONS.slice(0, 6), 'v5-brain.db')
+        await BRAIN_DB_MIGRATIONS[5].up(client)
+
+        expect(await sqliteVersion(client)).toBe(6)
+        expect(await ids(client, 'brain_revisions')).toEqual(['kept-1'])
+        expect(await ids(client, 'brain_proposals')).toEqual(['p-kept', 'p-never-created', 'p-waiting'])
+    })
+
+    it('forgets nothing while no page is indexed', async () => {
+        const client = freshFile('v5-brain-unindexed')
+        await migrateSqlite(client, BRAIN_DB_MIGRATIONS.slice(0, 5), 'v5-brain-unindexed.db')
+        await client.executeMultiple(`${revision('r1', 'pricing')}; ${proposal('p1', 'pricing', 'accepted')};`)
+
+        await migrateSqlite(client, BRAIN_DB_MIGRATIONS.slice(0, 6), 'v5-brain-unindexed.db')
+
+        expect(await ids(client, 'brain_revisions')).toEqual(['r1'])
+        expect(await ids(client, 'brain_proposals')).toEqual(['p1'])
     })
 })

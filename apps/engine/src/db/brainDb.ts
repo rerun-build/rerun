@@ -37,6 +37,14 @@ export const BRAIN_DB_MIGRATIONS: SqliteMigration[] = [
         id: 'brain-skill-history',
         up: frozen.brainSkillHistory,
     },
+    {
+        // Deleting a page left its versions behind, and a page created later at the same slug got
+        // them back (RER-1709). Deleting now takes them; this clears what earlier deletions left. An
+        // older engine opening the file only misses history no page shows.
+        version: 6,
+        id: 'forget-deleted-page-history',
+        up: frozen.forgetDeletedPageHistory,
+    },
 ]
 
 export const BRAIN_DB_VERSION = latestVersion(BRAIN_DB_MIGRATIONS)

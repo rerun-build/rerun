@@ -210,17 +210,16 @@ async function creatorOf(current: BrainPageFile): Promise<string> {
     return current.createdBy ?? (await indexedCreator(current.slug)) ?? current.updatedBy
 }
 
+const unindexStatements = (slug: string) => [
+    { sql: 'DELETE FROM brain_chunks_fts WHERE chunk_id IN (SELECT id FROM brain_chunks WHERE slug = ?)', args: [slug] },
+    { sql: 'DELETE FROM brain_chunks WHERE slug = ?', args: [slug] },
+    { sql: 'DELETE FROM brain_links WHERE from_slug = ?', args: [slug] },
+    { sql: 'DELETE FROM brain_pages WHERE slug = ?', args: [slug] },
+]
+
 export async function unindexPage(slug: string): Promise<void> {
     const client = await getBrainDb()
-    await client.batch(
-        [
-            { sql: 'DELETE FROM brain_chunks_fts WHERE chunk_id IN (SELECT id FROM brain_chunks WHERE slug = ?)', args: [slug] },
-            { sql: 'DELETE FROM brain_chunks WHERE slug = ?', args: [slug] },
-            { sql: 'DELETE FROM brain_links WHERE from_slug = ?', args: [slug] },
-            { sql: 'DELETE FROM brain_pages WHERE slug = ?', args: [slug] },
-        ],
-        'write'
-    )
+    await client.batch(unindexStatements(slug), 'write')
 }
 
 const REVISION_MERGE_WINDOW_MS = 10 * 60_000
@@ -343,11 +342,23 @@ export async function reattributePages(fromAuthor: string, toAuthor: string): Pr
     await client.execute({ sql: 'UPDATE brain_pages SET created_by = ? WHERE created_by = ?', args: [toAuthor, fromAuthor] })
 }
 
+// A deleted page may have held something confidential: its versions and the decided proposals that
+// carried its content go with it, so a page created later at the same slug starts with an empty
+// history. A proposal still waiting stays for its author to see. The sync from disk only unindexes:
+// a file missing for a moment (a restore, a move by hand) must not cost the page its history.
+const forgetHistoryStatements = (slug: string) => [
+    { sql: 'DELETE FROM brain_revisions WHERE slug = ?', args: [slug] },
+    { sql: "DELETE FROM brain_proposals WHERE slug = ? AND status != 'proposed'", args: [slug] },
+]
+
+// The rows go first and in one transaction: a failure leaves the page whole to delete again, while
+// a file gone with its rows still there would leave a history no retry reaches.
 export async function deletePage(slug: string): Promise<void> {
     await withPageLock(slug, async () => {
         if (!(await readPageFile(slug))) throw notFound('page')
+        const client = await getBrainDb()
+        await client.batch([...unindexStatements(slug), ...forgetHistoryStatements(slug)], 'write')
         await rm(brainPagePath(slug), { force: true })
-        await unindexPage(slug)
     })
 }
 

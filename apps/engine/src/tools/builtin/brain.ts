@@ -227,7 +227,7 @@ export function foremanBrainTools(): ToolSet {
         ),
         brain_delete: tool({
             description:
-                'Delete a page of the company brain. Only once the user approved it through request_approval naming the page, then call it with confirm: true. Its history is kept, but no coworker reads it anymore.',
+                'Delete a page of the company brain. Only once the user approved it through request_approval naming the page, then call it with confirm: true. It is deleted for good with its version history, and no coworker reads it anymore.',
             inputSchema: z.object({ slug: z.string().min(1), confirm: z.literal(true) }),
             execute: async ({ slug }) =>
                 recoverable(async () => {
