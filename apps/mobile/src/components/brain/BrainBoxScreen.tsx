@@ -40,7 +40,7 @@ export function BrainBoxScreen({ id }: { id: string }) {
                         )}
                         <View style={{ height: 1, marginHorizontal: BRAIN.gutter, marginVertical: spacing.md, backgroundColor: theme.border }} />
                         {pages.map(page => (
-                            <TreeRow key={page.slug} leading={<PageIcon type={page.type} />} title={page.title} onPress={() => router.push({ pathname: '/brain/page/[slug]', params: { slug: page.slug } })} trailing={page.tags[0] ? <Chip label={`#${page.tags[0]}`} /> : undefined} />
+                            <TreeRow key={page.slug} leading={<PageIcon type={page.type} />} title={page.title} onPress={() => router.push({ pathname: '/brain/page/[slug]', params: { slug: page.slug } })} restricted={!!page.access} trailing={page.tags[0] ? <Chip label={`#${page.tags[0]}`} /> : undefined} />
                         ))}
                         {files.map(file => (
                             <FileRow key={file.path} file={file} depth={0} />

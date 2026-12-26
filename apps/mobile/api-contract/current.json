@@ -14717,9 +14717,52 @@
                                                     "minimum": 0,
                                                     "type": "integer"
                                                 },
+                                                "pageAccessAvailable": {
+                                                    "default": false,
+                                                    "type": "boolean"
+                                                },
                                                 "pages": {
                                                     "items": {
                                                         "properties": {
+                                                            "access": {
+                                                                "default": null,
+                                                                "nullable": true,
+                                                                "properties": {
+                                                                    "boxes": {
+                                                                        "items": {
+                                                                            "maxLength": 64,
+                                                                            "minLength": 1,
+                                                                            "type": "string"
+                                                                        },
+                                                                        "maxItems": 200,
+                                                                        "type": "array"
+                                                                    },
+                                                                    "coworkers": {
+                                                                        "items": {
+                                                                            "maxLength": 120,
+                                                                            "minLength": 1,
+                                                                            "type": "string"
+                                                                        },
+                                                                        "maxItems": 500,
+                                                                        "type": "array"
+                                                                    },
+                                                                    "members": {
+                                                                        "items": {
+                                                                            "maxLength": 64,
+                                                                            "minLength": 1,
+                                                                            "type": "string"
+                                                                        },
+                                                                        "maxItems": 500,
+                                                                        "type": "array"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "members",
+                                                                    "boxes",
+                                                                    "coworkers"
+                                                                ],
+                                                                "type": "object"
+                                                            },
                                                             "createdBy": {
                                                                 "default": null,
                                                                 "nullable": true,
@@ -14932,6 +14975,83 @@
                 "x-mobile-api": "getBrain"
             }
         },
+        "/api/v1/brain/access-directory": {
+            "get": {
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "members": {
+                                            "items": {
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "photo": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "reaches": {
+                                                        "anyOf": [
+                                                            {
+                                                                "enum": [
+                                                                    "all"
+                                                                ],
+                                                                "type": "string"
+                                                            },
+                                                            {
+                                                                "items": {
+                                                                    "type": "string"
+                                                                },
+                                                                "type": "array"
+                                                            }
+                                                        ]
+                                                    },
+                                                    "readsAll": {
+                                                        "type": "boolean"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name",
+                                                    "photo",
+                                                    "reaches",
+                                                    "readsAll"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "members"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "getBrainAccessDirectory"
+            }
+        },
         "/api/v1/brain/files": {
             "get": {
                 "parameters": [
@@ -15055,6 +15175,45 @@
                                     "properties": {
                                         "page": {
                                             "properties": {
+                                                "access": {
+                                                    "default": null,
+                                                    "nullable": true,
+                                                    "properties": {
+                                                        "boxes": {
+                                                            "items": {
+                                                                "maxLength": 64,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 200,
+                                                            "type": "array"
+                                                        },
+                                                        "coworkers": {
+                                                            "items": {
+                                                                "maxLength": 120,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 500,
+                                                            "type": "array"
+                                                        },
+                                                        "members": {
+                                                            "items": {
+                                                                "maxLength": 64,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 500,
+                                                            "type": "array"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "members",
+                                                        "boxes",
+                                                        "coworkers"
+                                                    ],
+                                                    "type": "object"
+                                                },
                                                 "backlinks": {
                                                     "items": {
                                                         "properties": {
@@ -15324,6 +15483,45 @@
                                     "properties": {
                                         "page": {
                                             "properties": {
+                                                "access": {
+                                                    "default": null,
+                                                    "nullable": true,
+                                                    "properties": {
+                                                        "boxes": {
+                                                            "items": {
+                                                                "maxLength": 64,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 200,
+                                                            "type": "array"
+                                                        },
+                                                        "coworkers": {
+                                                            "items": {
+                                                                "maxLength": 120,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 500,
+                                                            "type": "array"
+                                                        },
+                                                        "members": {
+                                                            "items": {
+                                                                "maxLength": 64,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 500,
+                                                            "type": "array"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "members",
+                                                        "boxes",
+                                                        "coworkers"
+                                                    ],
+                                                    "type": "object"
+                                                },
                                                 "backlinks": {
                                                     "items": {
                                                         "properties": {
@@ -15512,6 +15710,306 @@
                 "x-mobile-api": "saveBrainPage"
             }
         },
+        "/api/v1/brain/pages/{slug}/access": {
+            "put": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "slug",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "access": {
+                                        "nullable": true,
+                                        "properties": {
+                                            "boxes": {
+                                                "items": {
+                                                    "maxLength": 64,
+                                                    "minLength": 1,
+                                                    "type": "string"
+                                                },
+                                                "maxItems": 200,
+                                                "type": "array"
+                                            },
+                                            "coworkers": {
+                                                "items": {
+                                                    "maxLength": 120,
+                                                    "minLength": 1,
+                                                    "type": "string"
+                                                },
+                                                "maxItems": 500,
+                                                "type": "array"
+                                            },
+                                            "members": {
+                                                "items": {
+                                                    "maxLength": 64,
+                                                    "minLength": 1,
+                                                    "type": "string"
+                                                },
+                                                "maxItems": 500,
+                                                "type": "array"
+                                            }
+                                        },
+                                        "required": [
+                                            "members",
+                                            "boxes",
+                                            "coworkers"
+                                        ],
+                                        "type": "object"
+                                    }
+                                },
+                                "required": [
+                                    "access"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "page": {
+                                            "properties": {
+                                                "access": {
+                                                    "default": null,
+                                                    "nullable": true,
+                                                    "properties": {
+                                                        "boxes": {
+                                                            "items": {
+                                                                "maxLength": 64,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 200,
+                                                            "type": "array"
+                                                        },
+                                                        "coworkers": {
+                                                            "items": {
+                                                                "maxLength": 120,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 500,
+                                                            "type": "array"
+                                                        },
+                                                        "members": {
+                                                            "items": {
+                                                                "maxLength": 64,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 500,
+                                                            "type": "array"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "members",
+                                                        "boxes",
+                                                        "coworkers"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "backlinks": {
+                                                    "items": {
+                                                        "properties": {
+                                                            "slug": {
+                                                                "type": "string"
+                                                            },
+                                                            "title": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "slug",
+                                                            "title"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "content": {
+                                                    "type": "string"
+                                                },
+                                                "createdBy": {
+                                                    "default": null,
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "hash": {
+                                                    "type": "string"
+                                                },
+                                                "links": {
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "slug": {
+                                                    "type": "string"
+                                                },
+                                                "sources": {
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "spaceId": {
+                                                    "default": null,
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "tags": {
+                                                    "default": [],
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "title": {
+                                                    "type": "string"
+                                                },
+                                                "type": {
+                                                    "enum": [
+                                                        "company",
+                                                        "offering",
+                                                        "market",
+                                                        "team",
+                                                        "voice",
+                                                        "stack",
+                                                        "priorities",
+                                                        "customer",
+                                                        "competitor",
+                                                        "person",
+                                                        "product",
+                                                        "decision",
+                                                        "note"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "unconfirmed": {
+                                                    "default": [],
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "updatedAt": {
+                                                    "type": "string"
+                                                },
+                                                "updatedBy": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "slug",
+                                                "title",
+                                                "type",
+                                                "hash",
+                                                "updatedAt",
+                                                "updatedBy",
+                                                "content",
+                                                "sources",
+                                                "links",
+                                                "backlinks"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "revisions": {
+                                            "items": {
+                                                "properties": {
+                                                    "author": {
+                                                        "type": "string"
+                                                    },
+                                                    "createdAt": {
+                                                        "type": "string"
+                                                    },
+                                                    "hash": {
+                                                        "type": "string"
+                                                    },
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "proposalId": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "slug": {
+                                                        "type": "string"
+                                                    },
+                                                    "title": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "slug",
+                                                    "title",
+                                                    "hash",
+                                                    "author",
+                                                    "proposalId",
+                                                    "createdAt"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "page",
+                                        "revisions"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "setBrainPageAccess"
+            }
+        },
         "/api/v1/brain/pages/{slug}/confirm": {
             "post": {
                 "parameters": [
@@ -15557,6 +16055,45 @@
                                     "properties": {
                                         "page": {
                                             "properties": {
+                                                "access": {
+                                                    "default": null,
+                                                    "nullable": true,
+                                                    "properties": {
+                                                        "boxes": {
+                                                            "items": {
+                                                                "maxLength": 64,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 200,
+                                                            "type": "array"
+                                                        },
+                                                        "coworkers": {
+                                                            "items": {
+                                                                "maxLength": 120,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 500,
+                                                            "type": "array"
+                                                        },
+                                                        "members": {
+                                                            "items": {
+                                                                "maxLength": 64,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 500,
+                                                            "type": "array"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "members",
+                                                        "boxes",
+                                                        "coworkers"
+                                                    ],
+                                                    "type": "object"
+                                                },
                                                 "backlinks": {
                                                     "items": {
                                                         "properties": {
@@ -15773,6 +16310,45 @@
                                     "properties": {
                                         "page": {
                                             "properties": {
+                                                "access": {
+                                                    "default": null,
+                                                    "nullable": true,
+                                                    "properties": {
+                                                        "boxes": {
+                                                            "items": {
+                                                                "maxLength": 64,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 200,
+                                                            "type": "array"
+                                                        },
+                                                        "coworkers": {
+                                                            "items": {
+                                                                "maxLength": 120,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 500,
+                                                            "type": "array"
+                                                        },
+                                                        "members": {
+                                                            "items": {
+                                                                "maxLength": 64,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 500,
+                                                            "type": "array"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "members",
+                                                        "boxes",
+                                                        "coworkers"
+                                                    ],
+                                                    "type": "object"
+                                                },
                                                 "backlinks": {
                                                     "items": {
                                                         "properties": {

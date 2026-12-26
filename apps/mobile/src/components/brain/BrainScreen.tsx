@@ -194,16 +194,16 @@ function PagesTab({ brain }: { brain: Ready }) {
 
             <BrainSectionHeader title={t('everyone')} onAdd={() => router.push('/brain/new-page')} addLabel={t('newPage')} />
             {tab.cards.map(page => (
-                <TreeRow key={page.slug} leading={<PageIcon type={page.type} />} title={page.title} onPress={() => openPage(page.slug)} />
+                <TreeRow key={page.slug} leading={<PageIcon type={page.type} />} title={page.title} onPress={() => openPage(page.slug)} restricted={!!page.access} />
             ))}
             {tab.products.length > 0 && (
                 <>
                     <TreeRow icon="box" title={t('products')} expandable open={open.includes('products')} onToggle={() => toggle('products')} trailing={<RowCount count={tab.products.length} />} />
-                    {open.includes('products') && tab.products.map(page => <TreeRow key={page.slug} depth={1} leading={<PageIcon type={page.type} />} title={page.title} onPress={() => openPage(page.slug)} />)}
+                    {open.includes('products') && tab.products.map(page => <TreeRow key={page.slug} depth={1} leading={<PageIcon type={page.type} />} title={page.title} onPress={() => openPage(page.slug)} restricted={!!page.access} />)}
                 </>
             )}
             {tab.others.map(page => (
-                <TreeRow key={page.slug} leading={<PageIcon type={page.type} />} title={page.title} onPress={() => openPage(page.slug)} />
+                <TreeRow key={page.slug} leading={<PageIcon type={page.type} />} title={page.title} onPress={() => openPage(page.slug)} restricted={!!page.access} />
             ))}
 
             {brain.boxes.length > 0 && <BrainSectionHeader title={t('boxes')} />}
@@ -214,7 +214,7 @@ function PagesTab({ brain }: { brain: Ready }) {
                 return (
                     <View key={box.id}>
                         <TreeRow icon="box" title={box.name ?? t('untitledBox')} expandable open={isOpen} onToggle={() => toggle(`box-${box.id}`)} onPress={() => router.push({ pathname: '/brain/box/[id]', params: { id: box.id } })} trailing={<RowCount count={pages.length + files.length} />} />
-                        {isOpen && pages.map(page => <TreeRow key={page.slug} depth={1} leading={<PageIcon type={page.type} />} title={page.title} onPress={() => openPage(page.slug)} />)}
+                        {isOpen && pages.map(page => <TreeRow key={page.slug} depth={1} leading={<PageIcon type={page.type} />} title={page.title} onPress={() => openPage(page.slug)} restricted={!!page.access} />)}
                         {isOpen && files.map(file => <FileRow key={file.path} file={file} depth={1} />)}
                     </View>
                 )
@@ -292,7 +292,7 @@ function SearchResults({ brain, query }: { brain: Ready; query: string }) {
         <>
             {group(
                 t('tabs.pages'),
-                pages.map(page => <TreeRow key={page.slug} leading={<PageIcon type={page.type} />} title={page.title} onPress={() => openPage(page.slug)} />)
+                pages.map(page => <TreeRow key={page.slug} leading={<PageIcon type={page.type} />} title={page.title} onPress={() => openPage(page.slug)} restricted={!!page.access} />)
             )}
             {group(
                 t('tabs.skills'),

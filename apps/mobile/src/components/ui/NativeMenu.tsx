@@ -63,7 +63,9 @@ export function MenuItem({ label, icon, subtitle, destructive = false, disabled,
 
 export function MenuToggle({ label, icon, badge, subtitle, isOn, onChange }: MenuToggleProps) {
     if (subtitle) {
-        const image = badge ? 'imageUri' in badge ? <Image uiImage={badge.imageUri} /> : <Image systemName={initialSymbol(badge.initials)} /> : icon ? <Image systemName={systemSymbolOf(icon)} /> : <Text>{''}</Text>
+        // SwiftUI reads the first text of the label as its title: an empty one in place of a missing image
+        // would take the name's place and push the name down to the subtitle.
+        const image = badge ? 'imageUri' in badge ? <Image uiImage={badge.imageUri} /> : <Image systemName={initialSymbol(badge.initials)} /> : icon ? <Image systemName={systemSymbolOf(icon)} /> : null
         return (
             <Toggle isOn={isOn} onIsOnChange={onChange}>
                 {image}

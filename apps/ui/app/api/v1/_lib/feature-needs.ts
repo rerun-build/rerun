@@ -79,6 +79,8 @@ const CALL_NEEDS: Partial<Record<MobileCall, FeatureNeed>> = {
     saveBrainPage: brain,
     deleteBrainPage: brain,
     setBrainPageMeta: brain,
+    setBrainPageAccess: brain,
+    getBrainAccessDirectory: brain,
     confirmBrainSections: brain,
     getBrainRevision: brain,
     listBrainProposals: brain,

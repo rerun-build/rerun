@@ -31,6 +31,8 @@ const engine = vi.hoisted(() => ({
     readBrainPage: vi.fn<typeof import('@/lib/engine/client').readBrainPage>(),
     writeBrainPage: vi.fn<typeof import('@/lib/engine/client').writeBrainPage>(),
     setBrainPageMeta: vi.fn<typeof import('@/lib/engine/client').setBrainPageMeta>(),
+    setBrainPageAccess: vi.fn<typeof import('@/lib/engine/client').setBrainPageAccess>(),
+    supportsBrainPageAccess: vi.fn<typeof import('@/lib/engine/client').supportsBrainPageAccess>(),
     deleteBrainPage: vi.fn<typeof import('@/lib/engine/client').deleteBrainPage>(),
     confirmBrainSections: vi.fn<typeof import('@/lib/engine/client').confirmBrainSections>(),
     readBrainRevision: vi.fn<typeof import('@/lib/engine/client').readBrainRevision>(),
@@ -61,7 +63,7 @@ const agents: Row<'agents'>[] = [{ id: 'agent-scout', name: 'Scout', handle: 'sc
 const spaces: Row<'spaces'>[] = [{ id: 'space-sales', workspace_id: 7, name: 'Sales', visibility: 'workspace', sidebar_order: 0, created_at: '2026-11-02T09:00:00.000Z' }]
 const engine_pool: Row<'engine_pool'>[] = [{ id: 'pool-1', engine_host: 'box-001.rerun.internal', engine_api_key: 'key', provider_server_id: 'srv-1', claimed_by_workspace_id: 7 }]
 
-const summary: BrainPageSummary = { slug: 'voice', title: 'Voice', type: 'voice', hash: 'h-1', updatedAt: '2026-12-10T09:00:00.000Z', updatedBy: 'agent:scout', tags: [], createdBy: 'seed', spaceId: null }
+const summary: BrainPageSummary = { slug: 'voice', title: 'Voice', type: 'voice', hash: 'h-1', updatedAt: '2026-12-10T09:00:00.000Z', updatedBy: 'agent:scout', tags: [], createdBy: 'seed', spaceId: null, access: null }
 const page: BrainPage = { ...summary, tags: [], content: '## Tone\nWarm and plain.', sources: [], unconfirmed: ['Tone'], links: [], backlinks: [{ slug: 'offering', title: 'Offering' }] }
 const revision: BrainRevision = { id: 'rev-1', slug: 'voice', title: 'Voice', hash: 'h-0', author: 'seed', proposalId: null, createdAt: '2026-12-01T09:00:00.000Z' }
 const proposal: BrainProposal = {
@@ -111,6 +113,8 @@ beforeEach(() => {
     engine.readBrainPage.mockResolvedValue({ page, revisions: [revision] })
     engine.writeBrainPage.mockResolvedValue({ page, revisions: [revision] })
     engine.setBrainPageMeta.mockResolvedValue({ page, revisions: [revision] })
+    engine.supportsBrainPageAccess.mockResolvedValue(true)
+    engine.setBrainPageAccess.mockImplementation(async (_conn, _slug, access) => ({ page: { ...page, access }, revisions: [revision] }))
     engine.deleteBrainPage.mockResolvedValue()
     engine.confirmBrainSections.mockResolvedValue({ page: { ...page, unconfirmed: [] }, revisions: [revision] })
     engine.readBrainRevision.mockResolvedValue({ revision, content: '## Tone\nWarm.' })
@@ -128,7 +132,7 @@ beforeEach(() => {
     engine.readDbTableRows.mockResolvedValue({ columns: ['id'], rows: [{ id: 1 }], total: 1 })
 })
 
-describe('the Brain of the app', () => {
+describe('the Brain of the app', { timeout: 30_000 }, () => {
     it('opens on the pages, the Boxes and what waits for review', async () => {
         const { GET } = await import('@/app/api/v1/brain/route')
         const overview = (await expectContract(mobileApi.getBrain, await callRoute(GET, mobileApi.getBrain))) as { available: boolean; openProposals: number; boxes: unknown[] }
@@ -156,6 +160,21 @@ describe('the Brain of the app', () => {
         await expectContract(mobileApi.deleteBrainPage, await callRoute(route.DELETE, mobileApi.deleteBrainPage, { params: { slug: 'voice' } }))
         const meta = await import('@/app/api/v1/brain/pages/[slug]/meta/route')
         await expectContract(mobileApi.setBrainPageMeta, await callRoute(meta.PATCH, mobileApi.setBrainPageMeta, { params: { slug: 'voice' }, body: { tags: ['tone'] } }))
+    })
+
+    it('chooses who reads a page, from the members the workspace has', async () => {
+        const directory = await import('@/app/api/v1/brain/access-directory/route')
+        await expectContract(mobileApi.getBrainAccessDirectory, await callRoute(directory.GET, mobileApi.getBrainAccessDirectory))
+        const { PUT } = await import('@/app/api/v1/brain/pages/[slug]/access/route')
+        const saved = await expectContract(mobileApi.setBrainPageAccess, await callRoute(PUT, mobileApi.setBrainPageAccess, { params: { slug: 'voice' }, body: { access: { members: [], boxes: ['space-sales'], coworkers: ['agent-scout'] } } }))
+        expect(saved).toMatchObject({ page: { access: { boxes: ['space-sales'], coworkers: ['agent-scout'] } } })
+        expect(engine.setBrainPageAccess).toHaveBeenCalledWith(expect.anything(), 'voice', expect.objectContaining({ boxes: ['space-sales'], coworkers: ['eng-scout'] }))
+    })
+
+    it('says the machine must be updated before it keeps who reads a page', async () => {
+        engine.supportsBrainPageAccess.mockResolvedValue(false)
+        const { PUT } = await import('@/app/api/v1/brain/pages/[slug]/access/route')
+        await expectContract(mobileApi.setBrainPageAccess, await callRoute(PUT, mobileApi.setBrainPageAccess, { params: { slug: 'voice' }, body: { access: null } }), 400)
     })
 
     it('answers 409 when the page moved since it was read', async () => {

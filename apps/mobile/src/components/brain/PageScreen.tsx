@@ -1,11 +1,12 @@
-import { BRAIN_CARD_TYPES, BRAIN_ENTITY_TYPES, BRAIN_PAGE_TITLE_MAX, normalizeBrainTag, parseBrainAuthor, type BrainPage, type BrainPageType } from '@rerun/contracts'
+import { BRAIN_CARD_TYPES, BRAIN_ENTITY_TYPES, BRAIN_PAGE_TITLE_MAX, latestSaves, memberReadsBrainPage, NOBODY_YET, normalizeBrainTag, parseBrainAuthor, toggleBrainPageReader, type BrainAccessMember, type BrainPage, type BrainPageAccess, type BrainPageReaderKind, type BrainPageType } from '@rerun/contracts'
 import { router } from 'expo-router'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Alert, Pressable, TextInput, View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import { ApiError, type Caller } from '@/api/client'
-import { confirmBrainSections, deleteBrainPage, fetchBrainPage, fetchBrainProposals, saveBrainPage, setBrainPageMeta } from '@/api/brain'
+import { confirmBrainSections, deleteBrainPage, fetchBrainAccessDirectory, fetchBrainPage, fetchBrainProposals, saveBrainPage, setBrainPageAccess, setBrainPageMeta } from '@/api/brain'
+import { useCan } from '@/auth/AuthProvider'
 import { blocksOf, markdownOf, withPageLinks } from '@/components/brain/brain-model'
 import { useBlockEditor } from '@/components/brain/BlockEditor'
 import { BRAIN, BrainHeader, BrainScroll, Chip, EmptyState, PageIcon, PropRow } from '@/components/brain/BrainParts'
@@ -157,6 +158,31 @@ export function PageScreen({ slug: given, box }: { slug: string | null; box?: st
         }
     }
 
+    const chooseReaders = useCan('brain.approve')
+    const accessDirectory = useBrainRead(overview?.pageAccessAvailable && page ? 'access-directory' : null, fetchBrainAccessDirectory)
+    // Shown at once and kept until the newest save answers, so the next tick starts from it; each save
+    // waits for the one before. Wrapped: `null` is the whole workspace.
+    const [asked, setAsked] = useState<{ access: BrainPageAccess } | null>(null)
+    const [saveAccess] = useState(latestSaves)
+    const access = asked ? asked.access : (page?.access ?? null)
+    const setAccess = (next: BrainPageAccess) => {
+        if (!caller || !slug) return
+        setAsked({ access: next })
+        void saveAccess(() => setBrainPageAccess(caller, slug, next)).then(
+            saved => {
+                if (saved.superseded) return
+                putBrain(caller, `page:${slug}`, saved.value)
+                setAsked(null)
+                void brain.reload()
+            },
+            () => {
+                setAsked(null)
+                setStatus('failed')
+            }
+        )
+    }
+    const toggleReader = (kind: BrainPageReaderKind, id: string) => setAccess(toggleBrainPageReader(access, kind, id))
+
     const fileIn = (spaceId: string | null) => (slug ? void attempt((current, target) => setBrainPageMeta(current, target, { spaceId })) : setNewBox(spaceId))
 
     const addTag = () =>
@@ -271,6 +297,7 @@ export function PageScreen({ slug: given, box }: { slug: string | null; box?: st
                                 <AppText variant="callout">{authorLabel(author, tBrain)}</AppText>
                             </PropRow>
                         )}
+                        {page && overview && accessDirectory.value && <AccessRow access={access} overview={overview} members={accessDirectory.value.members} onToggle={chooseReaders ? toggleReader : undefined} onEveryone={() => setAccess(access === null ? NOBODY_YET : null)} />}
                         <PropRow icon="type" label={t('type')}>
                             <NativeMenu
                                 label={t('type')}
@@ -395,5 +422,49 @@ function Backlinks({ links }: { links: BrainPage['backlinks'] }) {
                     </Pressable>
                 ))}
         </View>
+    )
+}
+
+type Overview = Extract<NonNullable<ReturnType<typeof useBrain>['value']>, { available: true }>
+
+// Who reads the page: the whole workspace, or the members, Boxes and coworkers ticked. A member or a
+// coworker a ticked Box already lets in, and a member who reads every page, show ticked with why.
+function AccessRow({ access, overview, members, onToggle, onEveryone }: { access: BrainPageAccess; overview: Overview; members: BrainAccessMember[]; onToggle?: (kind: BrainPageReaderKind, id: string) => void; onEveryone: () => void }) {
+    const t = useTranslations('mobileBrain.page.access')
+    const tBrain = useTranslations('mobileBrain')
+    const names = access && [...members.filter(member => access.members.includes(member.id)).map(member => member.name), ...overview.boxes.filter(box => access.boxes.includes(box.id)).map(box => box.name ?? tBrain('untitledBox')), ...overview.coworkers.filter(coworker => access.coworkers.includes(coworker.id)).map(coworker => coworker.name)]
+    const label = access === null ? t('everyone') : names?.join(', ') || t('nobody')
+    const viaBox = (spaceId: string | null) => !!access && !!spaceId && access.boxes.includes(spaceId)
+    return (
+        <PropRow icon="lock" label={t('label')}>
+            {onToggle ? (
+                <NativeMenu label={t('label')} trigger={<AppText variant="callout" numberOfLines={2}>{label}</AppText>}>
+                    <MenuToggle label={t('everyone')} isOn={access === null} onChange={onEveryone} />
+                    {overview.boxes.length > 0 && (
+                        <MenuSection title={tBrain('boxes')}>
+                            {overview.boxes.map(box => (
+                                <MenuToggle key={box.id} label={box.name ?? tBrain('untitledBox')} isOn={access === null || access.boxes.includes(box.id)} onChange={() => access !== null && onToggle('boxes', box.id)} />
+                            ))}
+                        </MenuSection>
+                    )}
+                    <MenuSection title={t('members')}>
+                        {members.map(member => {
+                            const given = member.readsAll || (!!access && !access.members.includes(member.id) && memberReadsBrainPage(access, member))
+                            return <MenuToggle key={member.id} label={member.name} subtitle={given ? (member.readsAll ? t('readsAll') : t('viaBox')) : undefined} isOn={access === null || given || access.members.includes(member.id)} onChange={() => access !== null && !given && onToggle('members', member.id)} />
+                        })}
+                    </MenuSection>
+                    {overview.coworkers.length > 0 && (
+                        <MenuSection title={t('coworkers')}>
+                            {overview.coworkers.map(coworker => {
+                                const given = viaBox(coworker.spaceId)
+                                return <MenuToggle key={coworker.id} label={coworker.name} subtitle={given ? t('viaBox') : undefined} isOn={access === null || given || access.coworkers.includes(coworker.id)} onChange={() => access !== null && !given && onToggle('coworkers', coworker.id)} />
+                            })}
+                        </MenuSection>
+                    )}
+                </NativeMenu>
+            ) : (
+                <AppText variant="callout">{label}</AppText>
+            )}
+        </PropRow>
     )
 }

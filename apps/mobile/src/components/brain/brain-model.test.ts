@@ -2,7 +2,7 @@ import type { BrainFileMeta, BrainPageSummary } from '@rerun/contracts'
 
 import { blocksOf, filesInBox, markdownOf, matches, pagesTab, slugOf, uniqueSlug, withPageLinks } from '@/components/brain/brain-model'
 
-const page = (slug: string, patch: Partial<BrainPageSummary> = {}): BrainPageSummary => ({ slug, title: slug, type: 'note', hash: 'h', updatedAt: '2026-12-01T00:00:00Z', updatedBy: 'seed', tags: [], createdBy: null, spaceId: null, ...patch })
+const page = (slug: string, patch: Partial<BrainPageSummary> = {}): BrainPageSummary => ({ slug, title: slug, type: 'note', hash: 'h', updatedAt: '2026-12-01T00:00:00Z', updatedBy: 'seed', tags: [], createdBy: null, spaceId: null, access: null, ...patch })
 
 describe('the Pages tab', () => {
     it('lists the latest pages, the identity card in its order, the products apart and the rest by title', () => {

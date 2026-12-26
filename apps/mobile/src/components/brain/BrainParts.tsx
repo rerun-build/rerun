@@ -89,16 +89,19 @@ type TreeRowProps = {
     open?: boolean
     expandable?: boolean
     trailing?: ReactNode
+    // A page not open to the whole workspace: a lock at the end, and screen readers say so after the title.
+    restricted?: boolean
     onPress?: () => void
     onToggle?: () => void
 }
 
 // A row of the tree, like Notion's: the disclosure chevron in its own column, the icon, the title.
-export function TreeRow({ depth = 0, icon, leading, title, faint, open, expandable, trailing, onPress, onToggle }: TreeRowProps) {
+export function TreeRow({ depth = 0, icon, leading, title, faint, open, expandable, trailing, restricted, onPress, onToggle }: TreeRowProps) {
     const theme = useTheme()
     const t = useTranslations('mobileBrain')
     return (
-        <Pressable onPress={onPress ?? onToggle} accessibilityRole="button" accessibilityLabel={title} accessibilityState={expandable ? { expanded: !!open } : undefined} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', minHeight: BRAIN.row, paddingStart: BRAIN.gutter - 6 + depth * BRAIN.indent, paddingEnd: BRAIN.gutter, backgroundColor: pressed ? theme.muted : 'transparent' })}>
+        // Android keeps an accessibility value set to undefined: the row is mounted again when the page opens up.
+        <Pressable key={restricted ? 'restricted' : 'open'} onPress={onPress ?? onToggle} accessibilityRole="button" accessibilityLabel={title} accessibilityValue={restricted ? { text: t('page.access.restricted') } : undefined} accessibilityState={expandable ? { expanded: !!open } : undefined} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', minHeight: BRAIN.row, paddingStart: BRAIN.gutter - 6 + depth * BRAIN.indent, paddingEnd: BRAIN.gutter, backgroundColor: pressed ? theme.muted : 'transparent' })}>
             <Pressable onPress={expandable ? onToggle : onPress} disabled={!expandable} accessibilityLabel={expandable ? (open ? t('fold') : t('unfold')) : undefined} hitSlop={6} style={{ width: 24, alignItems: 'center' }}>
                 {expandable && <Icon name="chevron-right" size={13} color={theme.mutedForeground} style={{ transform: [{ rotate: open ? `${90 * READING_SIGN}deg` : '0deg' }] }} />}
             </Pressable>
@@ -107,6 +110,7 @@ export function TreeRow({ depth = 0, icon, leading, title, faint, open, expandab
                 <AppText variant="body" numberOfLines={1} tone={faint ? 'muted' : 'default'} style={{ flex: 1 }}>
                     {title}
                 </AppText>
+                {restricted && <Icon name="lock" size={13} color={theme.mutedForeground} />}
                 {trailing}
             </View>
         </Pressable>

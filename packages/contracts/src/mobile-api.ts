@@ -26,6 +26,7 @@ import {
     sharedTableQuerySchema,
     sharedTablesSchema,
 } from './brain-app.js'
+import { brainAccessDirectorySchema, brainPageAccessRequestSchema } from './brain-access.js'
 import { brainSkillJoinLockUpdateSchema, brainSkillRevisionContentSchema, brainSkillRevisionsListSchema, brainSkillUpdateSchema } from './skill.js'
 import { clientConfigSchema } from './client.js'
 import { machineHealthViewSchema, machineSaturationViewSchema } from './health.js'
@@ -481,6 +482,8 @@ export const mobileApi = {
     saveBrainPage: hubEndpoint({ method: 'PUT', path: '/api/v1/brain/pages/{slug}', body: brainPageSaveSchema, response: brainPageResponseSchema, errors: { 409: hubErrorSchema } }),
     deleteBrainPage: hubEndpoint({ method: 'DELETE', path: '/api/v1/brain/pages/{slug}', response: 'none' }),
     setBrainPageMeta: hubEndpoint({ method: 'PATCH', path: '/api/v1/brain/pages/{slug}/meta', body: brainItemMetaPatchSchema, response: brainPageResponseSchema }),
+    setBrainPageAccess: hubEndpoint({ method: 'PUT', path: '/api/v1/brain/pages/{slug}/access', body: brainPageAccessRequestSchema, response: brainPageResponseSchema, errors: { 400: hubErrorSchema } }),
+    getBrainAccessDirectory: hubEndpoint({ method: 'GET', path: '/api/v1/brain/access-directory', response: brainAccessDirectorySchema }),
     confirmBrainSections: hubEndpoint({ method: 'POST', path: '/api/v1/brain/pages/{slug}/confirm', body: brainConfirmSectionsSchema, response: brainPageResponseSchema }),
     getBrainRevision: hubEndpoint({ method: 'GET', path: '/api/v1/brain/pages/{slug}/revisions/{revisionId}', response: brainRevisionContentSchema, errors: { 404: hubErrorSchema } }),
     listBrainProposals: hubEndpoint({ method: 'GET', path: '/api/v1/brain/proposals', response: brainProposalsListSchema }),

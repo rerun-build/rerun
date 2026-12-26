@@ -1,4 +1,4 @@
-import { mobileApi, type BrainItemMetaPatch, type BrainPageSave, type BrainProposalDecision, type BrainSkillAudience } from '@rerun/contracts'
+import { mobileApi, type BrainItemMetaPatch, type BrainPageAccess, type BrainPageSave, type BrainProposalDecision, type BrainSkillAudience } from '@rerun/contracts'
 
 import { hub, type Caller } from '@/api/client'
 
@@ -13,6 +13,10 @@ export const saveBrainPage = (caller: Caller, slug: string, body: BrainPageSave)
 export const deleteBrainPage = (caller: Caller, slug: string) => hub(mobileApi.deleteBrainPage, { ...caller, params: { slug } })
 
 export const setBrainPageMeta = (caller: Caller, slug: string, body: BrainItemMetaPatch) => hub(mobileApi.setBrainPageMeta, { ...caller, params: { slug }, body })
+
+export const setBrainPageAccess = (caller: Caller, slug: string, access: BrainPageAccess) => hub(mobileApi.setBrainPageAccess, { ...caller, params: { slug }, body: { access } })
+
+export const fetchBrainAccessDirectory = (caller: Caller) => hub(mobileApi.getBrainAccessDirectory, caller)
 
 export const confirmBrainSections = (caller: Caller, slug: string, headings: string[] | null) => hub(mobileApi.confirmBrainSections, { ...caller, params: { slug }, body: { headings } })
 
