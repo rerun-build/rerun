@@ -1,5 +1,6 @@
 {
     "_context": {
+        "crew.scout": "The names of three Coworkers of a demo team, the same on every page of the site.",
         "hub.all.lead": "{count} is the number of features listed on the page.",
         "hub.included.extras": "{packPrice} and {packMaxPrice} are the prices of the smallest and the largest pack of Rerun credits.",
         "items.bring-your-own-ai.abilities.backups.line": "{maxBackups} is how many backup models a workspace can list.",
@@ -82,17 +83,9 @@
         "items.mobile-app.steps.3.ui.2": "The app's own UI label: a button, shown in the strip under the step. Use the label the translated app shows.",
         "items.mobile-app.steps.3.ui.3": "The app's own UI label: a button, shown in the strip under the step. Use the label the translated app shows.",
         "items.mobile-app.steps.3.ui.4": "The app's own UI label: a button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.runs-24-7.plate.job": "Job of that example Coworker, under its name on the plate.",
-        "items.runs-24-7.plate.name": "Name of the example Coworker on the name plate of the demo.",
-        "items.runs-24-7.steps.1.ui.1": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.runs-24-7.steps.1.ui.2": "The app's own UI label: a button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.runs-24-7.steps.1.ui.3": "The app's own UI label: what a field holds (placeholder or example value), shown in the strip under the step. Use the label the translated app shows.",
-        "items.runs-24-7.steps.1.ui.4": "The app's own UI label: the main button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.runs-24-7.steps.2.ui.1": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.runs-24-7.steps.2.ui.2": "The app's own UI label: the main button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.runs-24-7.steps.2.ui.3": "The app's own UI label: what a field holds (placeholder or example value), shown in the strip under the step. Use the label the translated app shows.",
-        "items.runs-24-7.steps.3.ui.1": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.runs-24-7.steps.3.ui.2": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
+        "items.runs-24-7.care.items.disk.line": "{diskWarn} is how full the disk is when the app warns, e.g. \"80%\".",
+        "items.runs-24-7.care.limit.plan": "The name of an AI subscription, a brand.",
+        "items.runs-24-7.top.time": "The hour of the night the machine is seen running, written as in the US.",
         "items.second-brain.plate.job": "Job of that example Coworker, under its name on the plate.",
         "items.second-brain.plate.name": "Name of the example Coworker on the name plate of the demo.",
         "items.second-brain.steps.1.ui.1": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
@@ -1053,87 +1046,113 @@
         },
         "runs-24-7": {
             "crumb": "Runs 24/7",
-            "title": "Runs 24/7, on a machine of its own.",
-            "lede": "Your workspace gets its own private machine in the cloud. Your Coworkers run on their schedules and on events, whether your laptop is open or not.",
-            "metaTitle": "AI Agents That Run 24/7 on a Private Machine",
-            "metaDescription": "Each Rerun workspace runs on its own private machine in the cloud. Coworkers start on schedules, webhooks and LinkedIn or WhatsApp replies, laptop shut.",
-            "caption": "The same workspace at 7am and at 3am: the run happens either way.",
-            "plate": {
-                "name": "Uptime Monitor",
-                "job": "Checks your sites every hour"
+            "seo": {
+                "title": "AI Agents That Run 24/7 on a Private Machine",
+                "description": "AI agents that run 24/7 on your workspace’s own private machine in the cloud. Close your laptop: your Coworkers work through the night."
             },
-            "steps": {
-                "1": {
-                    "title": "Describe the schedule",
-                    "body": "In its Routines, click New and type every weekday at 8am or tomorrow at 3pm. It becomes a schedule in your timezone.",
-                    "ui": {
-                        "1": "Routines",
-                        "2": "New",
-                        "3": "every weekday at 8am",
-                        "4": "Create task"
-                    }
+            "top": {
+                "label": "AI agents that run 24/7",
+                "title": {
+                    "1": "Close your laptop.",
+                    "2": "Your Coworkers keep working."
                 },
-                "2": {
-                    "title": "Or give it a webhook",
-                    "body": "Create a trigger, copy its Webhook URL and paste it in Stripe or any service. Each call starts a run with the payload.",
-                    "ui": {
-                        "1": "Triggers",
-                        "2": "Create trigger",
-                        "3": "Webhook URL"
-                    }
+                "line": "Your workspace gets a private machine in the cloud. Your AI Coworkers keep working there through nights, weekends and holidays.",
+                "time": "3:12 AM"
+            },
+            "night": {
+                "title": {
+                    "1": "Log off at six.",
+                    "2": "Wake up to work that’s done."
                 },
-                "3": {
-                    "title": "Read the run in the morning",
-                    "body": "Each automated run opens its own conversation. If it needs you at 3am, it pauses and waits for your answer.",
-                    "ui": {
-                        "1": "Automations",
-                        "2": "Needs you"
+                "line": "They run on your workspace’s machine in the cloud. Your evening is yours, the work goes on.",
+                "sides": {
+                    "laptop": {
+                        "label": "On your laptop",
+                        "line": "Close the lid and the work stops.",
+                        "chips": {
+                            "assistant": {
+                                "title": "End-of-day recap not sent",
+                                "meta": "Laptop asleep since 5:58 PM"
+                            },
+                            "writer": {
+                                "title": "Weekly newsletter missed",
+                                "meta": "Was due at 11:40 PM"
+                            },
+                            "scout": {
+                                "title": "Lead research stopped",
+                                "meta": "11 of 30 companies checked"
+                            }
+                        }
+                    },
+                    "machine": {
+                        "label": "On your Rerun machine",
+                        "line": "Close the lid and the work goes on.",
+                        "chips": {
+                            "assistant": {
+                                "title": "End-of-day recap sent",
+                                "meta": "Executive Assistant · 6:00 PM"
+                            },
+                            "writer": {
+                                "title": "Weekly newsletter ready",
+                                "meta": "Copywriter · 11:40 PM"
+                            },
+                            "scout": {
+                                "title": "18 new leads in HubSpot",
+                                "meta": "Lead Scout · 4:12 AM"
+                            }
+                        }
                     }
                 }
             },
-            "abilitiesTitle": "Always on, without your laptop.",
-            "abilities": {
-                "machine": {
-                    "title": "A machine of its own",
-                    "line": "Isolated from every other account, it holds your Coworkers’ files, databases, sessions and screens."
+            "machine": {
+                "title": {
+                    "1": "One private machine",
+                    "2": "for your whole workspace."
                 },
-                "europe": {
-                    "title": "Europe or North America",
-                    "line": "Your workspace’s machine sits in a data center in Europe or North America, and that is where your Coworkers work on your data."
-                },
-                "schedules": {
-                    "title": "Schedules in plain words",
-                    "line": "Recurring or one-off, in the timezone you pick, each with its own model when a nightly job should cost less."
-                },
-                "webhooks": {
-                    "title": "Webhooks and wake-ups",
-                    "line": "A public URL another service calls, or a LinkedIn or WhatsApp reply that wakes the Coworker up."
+                "line": "Every Coworker of the workspace lives there, with its files, the Brain and the shared database.",
+                "tiles": {
+                    "yours": {
+                        "title": "Yours alone",
+                        "line": "Isolated from every other account, shared by all your Coworkers."
+                    },
+                    "where": {
+                        "title": "In Europe or North America",
+                        "line": "Settings show the city it runs in, and the time there."
+                    },
+                    "bigger": {
+                        "title": "Upgrade the machine as you grow",
+                        "line": "More Coworkers, more work? Move up a size; everything stays in place."
+                    }
                 }
             },
-            "templatesTitle": "Coworkers that work while you sleep.",
-            "faq": {
-                "1": {
-                    "question": "Does my computer need to stay on?",
-                    "answer": "No. Your Coworkers run on your workspace’s machine in the cloud, not on your laptop. Close it, fly somewhere, and the Monday morning run still happens."
+            "care": {
+                "title": {
+                    "1": "When it trips at 3 AM,",
+                    "2": "nobody gets out of bed."
                 },
-                "2": {
-                    "question": "Where are the servers?",
-                    "answer": "In a data center in Europe or North America. Each workspace has a private machine there, isolated from every other account, and that is where your Coworkers work and keep what they need between runs."
+                "line": "The machine gets back up on its own and the work carries on till morning.",
+                "items": {
+                    "restart": {
+                        "title": "It gets back up by itself",
+                        "line": "If it crashes, it’s running again moments later. Nobody’s phone rings."
+                    },
+                    "limit": {
+                        "title": "It waits out your AI limit",
+                        "line": "Paused, not failed. It carries on as soon as your plan resets."
+                    },
+                    "disk": {
+                        "title": "It never fills up silently",
+                        "line": "It clears its own caches first, then warns you at {diskWarn} full."
+                    }
                 },
-                "3": {
-                    "question": "Does a scheduled run remember the last one?",
-                    "answer": "Each run opens a fresh conversation. What carries over is the Coworker’s memory and its database, so a task that must know where it left off writes it down there."
-                },
-                "4": {
-                    "question": "Can I test a routine before it goes live?",
-                    "answer": "Yes. Test Run fires the task right away, even while it is switched off, and leaves its schedule alone."
-                },
-                "5": {
-                    "question": "What if a webhook URL leaks?",
-                    "answer": "The URL is the credential, so click Rotate the secret: the old URL stops working at once, and you paste the new one wherever the trigger is called from."
+                "limit": {
+                    "routine": "Lead research",
+                    "progress": "Found 11 companies so far. Checking each one against your criteria…",
+                    "resumed": "Picking up where I stopped: 7 more to check.",
+                    "plan": "ChatGPT",
+                    "time": "4:40 AM"
                 }
-            },
-            "docsLabel": "Read the Automations docs"
+            }
         },
         "human-in-the-loop": {
             "crumb": "Human in the loop",
@@ -1557,5 +1576,10 @@
             "alwaysAllow": "Always allow {program}",
             "allow": "Allow"
         }
+    },
+    "crew": {
+        "scout": "Lead Scout",
+        "writer": "Copywriter",
+        "assistant": "Executive Assistant"
     }
 }

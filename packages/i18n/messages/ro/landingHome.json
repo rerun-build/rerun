@@ -599,27 +599,6 @@
                 "view": "Vedeți mesajul"
             }
         },
-        "always": {
-            "box": "Operațiuni",
-            "desks": {
-                "invoices": "Contabil",
-                "inbox": "Asistent executiv",
-                "nova": "Agent de suport"
-            },
-            "lines": {
-                "prep": "Pregătesc briefingul de la ora 9",
-                "tickets": "Am răspuns la 12 tichete",
-                "ready": "Briefingul este gata"
-            },
-            "place": "box-4417 · Falkenstein, Germania",
-            "clock": "Ora locală {time}",
-            "theme": "Temă",
-            "themes": {
-                "system": "Sistem",
-                "light": "Luminoasă",
-                "dark": "Întunecată"
-            }
-        },
         "asks": {
             "box": "Finanțe",
             "desk": "Contabil",

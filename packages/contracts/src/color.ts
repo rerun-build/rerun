@@ -68,6 +68,14 @@ export function oklchToHex(color: Oklch): string {
     return `#${channels.join('')}`
 }
 
+// The colour `share` of the way from `from` to `to` (0 to 1), both in `#rrggbb`: for what reads no `color-mix()`, a
+// shader or an SVG gradient.
+export function mixHex(from: string, to: string, share: number): string {
+    const channel = (hex: string, at: number) => parseInt(hex.slice(at, at + 2), 16)
+    const channels = [1, 3, 5].map(at => Math.round(channel(from, at) + (channel(to, at) - channel(from, at)) * share))
+    return `#${channels.map(value => value.toString(16).padStart(2, '0')).join('')}`
+}
+
 export const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value))
 
 export const hueDistance = (a: number, b: number) => Math.abs(((a - b + 540) % 360) - 180)

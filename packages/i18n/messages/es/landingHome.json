@@ -599,27 +599,6 @@
                 "view": "Ver mensaje"
             }
         },
-        "always": {
-            "box": "Operaciones",
-            "desks": {
-                "invoices": "Contable",
-                "inbox": "Asistente ejecutivo",
-                "nova": "Agente de soporte"
-            },
-            "lines": {
-                "prep": "Preparando tu resumen de las 9",
-                "tickets": "12 tickets respondidos",
-                "ready": "Tu resumen está listo"
-            },
-            "place": "box-4417 · Falkenstein, Alemania",
-            "clock": "Hora local {time}",
-            "theme": "Tema",
-            "themes": {
-                "system": "Sistema",
-                "light": "Claro",
-                "dark": "Oscuro"
-            }
-        },
         "asks": {
             "box": "Finanzas",
             "desk": "Contable",

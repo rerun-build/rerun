@@ -599,27 +599,6 @@
                 "view": "Nachricht ansehen"
             }
         },
-        "always": {
-            "box": "Betrieb",
-            "desks": {
-                "invoices": "Buchhalter",
-                "inbox": "Assistenz der Geschäftsführung",
-                "nova": "Support-Agent"
-            },
-            "lines": {
-                "prep": "Entwerfe dein Briefing für 9 Uhr",
-                "tickets": "12 Tickets beantwortet",
-                "ready": "Dein Briefing ist fertig"
-            },
-            "place": "box-4417 · Falkenstein, Deutschland",
-            "clock": "Ortszeit {time}",
-            "theme": "Design",
-            "themes": {
-                "system": "System",
-                "light": "Hell",
-                "dark": "Dunkel"
-            }
-        },
         "asks": {
             "box": "Finanzen",
             "desk": "Buchhalter",

@@ -599,27 +599,6 @@
                 "view": "Xem thư"
             }
         },
-        "always": {
-            "box": "Vận hành",
-            "desks": {
-                "invoices": "Kế toán",
-                "inbox": "Trợ lý điều hành",
-                "nova": "Nhân viên hỗ trợ"
-            },
-            "lines": {
-                "prep": "Đang soạn bản tóm tắt 9 giờ cho bạn",
-                "tickets": "Đã trả lời 12 ticket",
-                "ready": "Bản tóm tắt của bạn đã sẵn sàng"
-            },
-            "place": "box-4417 · Falkenstein, Đức",
-            "clock": "Giờ địa phương {time}",
-            "theme": "Giao diện",
-            "themes": {
-                "system": "Hệ thống",
-                "light": "Sáng",
-                "dark": "Tối"
-            }
-        },
         "asks": {
             "box": "Tài chính",
             "desk": "Kế toán",

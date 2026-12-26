@@ -599,27 +599,6 @@
                 "view": "İletiyi görüntüle"
             }
         },
-        "always": {
-            "box": "Operasyon",
-            "desks": {
-                "invoices": "Muhasebeci",
-                "inbox": "Yönetici asistanı",
-                "nova": "Destek uzmanı"
-            },
-            "lines": {
-                "prep": "Sabah 9 brifingi hazırlanıyor",
-                "tickets": "12 talep yanıtlandı",
-                "ready": "Brifinginiz hazır"
-            },
-            "place": "box-4417 · Falkenstein, Almanya",
-            "clock": "Yerel saat {time}",
-            "theme": "Tema",
-            "themes": {
-                "system": "Sistem",
-                "light": "Açık",
-                "dark": "Koyu"
-            }
-        },
         "asks": {
             "box": "Finans",
             "desk": "Muhasebeci",

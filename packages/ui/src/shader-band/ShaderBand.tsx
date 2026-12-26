@@ -1,6 +1,7 @@
 'use client'
 
 import { GrainGradient } from '@paper-design/shaders-react'
+import { mixHex } from '@rerun/contracts'
 import { useInView } from 'motion/react'
 import { useRef } from 'react'
 
@@ -22,6 +23,28 @@ export const BRAND_BAND_COLORS = ['#24188f', '#4d34f7', '#a99dff', '#7a68ff']
 // fields and white text sit right on the grain.
 export const DEEP_BAND_COLORS = ['#160d63', '#3220c8', '#4d34f7', '#2a1aa6']
 
+// A colour card's ink, the back of its grain: the card darkens toward it.
+const CARD_INK = '#0b0b10'
+
+/** The grain of a colour card (`look="card"`) from its one colour (hex): deep at the back, the colour and a lit shade drifting through it. */
+export const cardBandColors = (color: string) => [mixHex(color, CARD_INK, 0.3), color, mixHex(color, '#ffffff', 0.26), mixHex(color, CARD_INK, 0.15)]
+
+const tint = (color: string, share: number, toward = '#ffffff') => `color-mix(in oklab, ${color} ${share}%, ${toward})`
+
+/**
+ * A colour card's own paint, under its grain and in its place without WebGL: a shade deeper than the colour, so
+ * white words keep their contrast, lit from the top right and shaded toward the bottom left.
+ */
+export const cardBandPaint = (color: string) =>
+    `radial-gradient(70% 80% at 100% 0%, ${tint(color, 62)} 0%, transparent 62%), radial-gradient(60% 70% at 0% 100%, ${tint(color, 70, CARD_INK)} 0%, transparent 70%), linear-gradient(150deg, ${tint(color, 90, CARD_INK)}, ${tint(color, 80, CARD_INK)})`
+
+// `band`: the waves at the top of a hero or a dialog, on a flat fill. `card`: a softer grain from the corners
+// over a whole colour card, whose own paint (`cardBandPaint`) shows where there is no WebGL.
+const LOOKS = {
+    band: { shape: 'wave', softness: 0.8, noise: null, intensity: null, speed: 0.6, flat: true },
+    card: { shape: 'corners', softness: 1, noise: 0.12, intensity: 0.18, speed: 0.5, flat: false },
+} as const
+
 const CAPTURABLE_CONTEXT: WebGLContextAttributes = { preserveDrawingBuffer: true }
 
 // How much grain shows over the colours: `full` for a hero, `light` for a small surface such as a button.
@@ -35,6 +58,7 @@ type ShaderBandProps = {
     colors: string[]
     fade?: boolean
     grain?: keyof typeof GRAIN
+    look?: keyof typeof LOOKS
     // A picture captured once (an email's head) stands still whatever the reader's setting.
     still?: boolean
     // Saved as a picture from the page (the card of the year): the grain stays in the canvas between
@@ -47,7 +71,8 @@ type ShaderBandProps = {
 // still for reduced motion and keeps a flat colour where there is no WebGL. Its parent is `relative`.
 // The grain is drawn only near the screen: a browser keeps about 16 WebGL contexts, and a page of
 // bands (the Vault's categories) holds more than that.
-export function ShaderBand({ colors, fade = true, grain = 'full', still: alwaysStill = false, capturable = false, className }: ShaderBandProps) {
+export function ShaderBand({ colors, fade = true, grain = 'full', look: lookName = 'band', still: alwaysStill = false, capturable = false, className }: ShaderBandProps) {
+    const look = LOOKS[lookName]
     const still = usePrefersReducedMotion() || alwaysStill
     const ref = useRef<HTMLDivElement>(null)
     const near = useInView(ref, { margin: '200px' })
@@ -56,7 +81,7 @@ export function ShaderBand({ colors, fade = true, grain = 'full', still: alwaysS
 
     return (
         <div ref={ref} aria-hidden className={cn('pointer-events-none absolute inset-0 overflow-hidden', className)} style={mask}>
-            <div className="absolute inset-0" style={{ backgroundColor: colors[1] }} />
+            {look.flat && <div className="absolute inset-0" style={{ backgroundColor: colors[1] }} />}
             {drawn && (
                 <GrainGradient
                     className="absolute inset-0"
@@ -64,11 +89,11 @@ export function ShaderBand({ colors, fade = true, grain = 'full', still: alwaysS
                     maxPixelCount={MAX_PIXELS}
                     colorBack={colors[0]}
                     colors={colors.slice(1)}
-                    shape="wave"
-                    softness={0.8}
-                    intensity={GRAIN[grain].intensity}
-                    noise={GRAIN[grain].noise}
-                    speed={still ? 0 : 0.6}
+                    shape={look.shape}
+                    softness={look.softness}
+                    intensity={look.intensity ?? GRAIN[grain].intensity}
+                    noise={look.noise ?? GRAIN[grain].noise}
+                    speed={still ? 0 : look.speed}
                     webGlContextAttributes={capturable ? CAPTURABLE_CONTEXT : undefined}
                 />
             )}

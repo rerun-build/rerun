@@ -599,27 +599,6 @@
                 "view": "메일 보기"
             }
         },
-        "always": {
-            "box": "운영",
-            "desks": {
-                "invoices": "경리 담당",
-                "inbox": "임원 비서",
-                "nova": "지원 담당"
-            },
-            "lines": {
-                "prep": "오전 9시 브리핑 작성 중",
-                "tickets": "티켓 12개 답변",
-                "ready": "브리핑이 준비됐어요"
-            },
-            "place": "box-4417 · 독일 팔켄슈타인",
-            "clock": "현지 시간 {time}",
-            "theme": "테마",
-            "themes": {
-                "system": "시스템",
-                "light": "라이트",
-                "dark": "다크"
-            }
-        },
         "asks": {
             "box": "재무",
             "desk": "경리 담당",

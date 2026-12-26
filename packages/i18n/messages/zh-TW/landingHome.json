@@ -599,27 +599,6 @@
                 "view": "查看郵件"
             }
         },
-        "always": {
-            "box": "營運",
-            "desks": {
-                "invoices": "記帳員",
-                "inbox": "行政助理",
-                "nova": "客服專員"
-            },
-            "lines": {
-                "prep": "正在擬您上午 9 點的簡報",
-                "tickets": "已回覆 12 張工單",
-                "ready": "您的簡報已備妥"
-            },
-            "place": "box-4417 · 德國法爾肯施泰因",
-            "clock": "當地時間 {time}",
-            "theme": "主題",
-            "themes": {
-                "system": "系統",
-                "light": "淺色",
-                "dark": "深色"
-            }
-        },
         "asks": {
             "box": "財務",
             "desk": "記帳員",

@@ -599,27 +599,6 @@
                 "view": "查看邮件"
             }
         },
-        "always": {
-            "box": "运营",
-            "desks": {
-                "invoices": "簿记员",
-                "inbox": "行政助理",
-                "nova": "客服专员"
-            },
-            "lines": {
-                "prep": "正在起草您 9 点的简报",
-                "tickets": "已回复 12 个工单",
-                "ready": "您的简报已准备好"
-            },
-            "place": "box-4417 · 德国法尔肯施泰因",
-            "clock": "当地时间 {time}",
-            "theme": "主题",
-            "themes": {
-                "system": "跟随系统",
-                "light": "浅色",
-                "dark": "深色"
-            }
-        },
         "asks": {
             "box": "财务",
             "desk": "簿记员",

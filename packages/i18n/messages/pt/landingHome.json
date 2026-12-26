@@ -599,27 +599,6 @@
                 "view": "Ver mensagem"
             }
         },
-        "always": {
-            "box": "Operações",
-            "desks": {
-                "invoices": "Contador",
-                "inbox": "Assistente executivo",
-                "nova": "Agente de suporte"
-            },
-            "lines": {
-                "prep": "Escrevendo seu briefing das 9h",
-                "tickets": "Respondeu 12 tickets",
-                "ready": "Seu briefing está pronto"
-            },
-            "place": "box-4417 · Falkenstein, Alemanha",
-            "clock": "Hora local {time}",
-            "theme": "Tema",
-            "themes": {
-                "system": "Sistema",
-                "light": "Claro",
-                "dark": "Escuro"
-            }
-        },
         "asks": {
             "box": "Financeiro",
             "desk": "Contador",

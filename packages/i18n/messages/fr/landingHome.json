@@ -599,27 +599,6 @@
                 "view": "Afficher le message"
             }
         },
-        "always": {
-            "box": "Opérations",
-            "desks": {
-                "invoices": "Comptable",
-                "inbox": "Assistant de direction",
-                "nova": "Agent support"
-            },
-            "lines": {
-                "prep": "Prépare votre point de 9 h",
-                "tickets": "12 tickets traités",
-                "ready": "Votre point est prêt"
-            },
-            "place": "box-4417 · Falkenstein, Allemagne",
-            "clock": "Heure locale {time}",
-            "theme": "Thème",
-            "themes": {
-                "system": "Système",
-                "light": "Clair",
-                "dark": "Sombre"
-            }
-        },
         "asks": {
             "box": "Finance",
             "desk": "Comptable",

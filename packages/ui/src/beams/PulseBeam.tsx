@@ -1,18 +1,11 @@
 'use client'
 
+import { mixHex } from '@rerun/contracts'
 import { motion } from 'motion/react'
 
 const HEAD_LEN = 4
 const MAX_LEN = 36
 const STEPS = 16
-
-function mix(a: string, b: string, t: number) {
-    const parse = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16))
-    const [ar, ag, ab] = parse(a)
-    const [br, bg, bb] = parse(b)
-    const c = (x: number, y: number) => Math.round(x + (y - x) * t)
-    return `rgb(${c(ar, br)}, ${c(ag, bg)}, ${c(ab, bb)})`
-}
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 
@@ -26,7 +19,7 @@ const TRAIL = Array.from({ length: STEPS }, (_, i) => {
     const t = i / (STEPS - 1)
     return {
         len: lerp(MAX_LEN, HEAD_LEN, t),
-        color: mix(TAIL_COLOR, HEAD_COLOR, t),
+        color: mixHex(TAIL_COLOR, HEAD_COLOR, t),
         opacity: lerp(0.05, 0.95, t),
         width: lerp(3, 1, t),
     }

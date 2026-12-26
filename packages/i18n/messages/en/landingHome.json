@@ -10,7 +10,6 @@
         "coworker.tools.gmail": "A fake Gmail inbox shown in a demo. Use the labels Gmail shows in this language.",
         "coworker.tools.gmail.typed1": "Typed letter by letter in a fixed-width window: 43 characters at most.",
         "coworker.tools.gmail.typed2": "Typed letter by letter in a fixed-width window: 33 characters at most.",
-        "coworker.always.place": "Where the Coworker's machine runs: a box id, then a city and its country.",
         "hero.screen": "A demo of the product playing inside a screen on the home page: Coworkers on a board, their chat threads, an inbox, the Chief of Staff. Names of companies and people are fictional and stay as they are.",
         "hero.screen.foreman": "{writer}, {social}, {research}, {invoices} are Coworker job titles (hero.tiles.*.job) used as names: \"the Content Marketer\".",
         "hero.title.tail": "Second line of the home H1, about the AI Coworkers of the first line.",
@@ -623,27 +622,6 @@
                 "sent": "Message sent",
                 "undo": "Undo",
                 "view": "View message"
-            }
-        },
-        "always": {
-            "box": "Operations",
-            "desks": {
-                "invoices": "Bookkeeper",
-                "inbox": "Executive Assistant",
-                "nova": "Support Agent"
-            },
-            "lines": {
-                "prep": "Drafting your 9am briefing",
-                "tickets": "Answered 12 tickets",
-                "ready": "Your briefing is ready"
-            },
-            "place": "box-4417 · Falkenstein, Germany",
-            "clock": "Local time {time}",
-            "theme": "Theme",
-            "themes": {
-                "system": "System",
-                "light": "Light",
-                "dark": "Dark"
             }
         },
         "asks": {
