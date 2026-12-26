@@ -11,6 +11,20 @@ export const AFFILIATE_PROGRAM_ID = 'cmtiy5ghr0015cy8j2yvr4zrf'
 // not off the program, so this mirrors what the Affonso dashboard is set to.
 export const AFFILIATE_COOKIE_DURATION = '30'
 
+// What an affiliate earns, mirrored from the Affonso dashboard where it is actually set: this share
+// of every Pro or white label subscription payment, monthly or yearly, for as long as the customer
+// pays. Add-ons, credits and setup fees earn nothing.
+export const AFFILIATE_COMMISSION_PERCENT = 30
+
+export function affiliateCommissionCents(paymentCents: number): number {
+    return Math.round((paymentCents * AFFILIATE_COMMISSION_PERCENT) / 100)
+}
+
+// How Affonso pays out, mirrored from its payout settings: once a month, as soon as the confirmed
+// balance reaches the minimum.
+export const AFFILIATE_PAYOUT_MINIMUM_CENTS = 2000
+export const AFFILIATE_PAYOUT_INTERVAL = 'monthly'
+
 export const AFFILIATE_BASE_PATH = '/r'
 
 // Where an affiliate signs up and tracks their referrals. Hosted by the vendor on our subdomain, so
