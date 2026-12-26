@@ -181,7 +181,7 @@ export function callAgentTools(ctx: RunContext): ToolSet {
                     if (ctx.abortSignal?.aborted) throw new Error('the call was stopped before it started')
                     // `fullStream` tees, so following the run for the caller's progress block and
                     // publishing it to the run hub can happen side by side.
-                    run = await startHeadlessRun(callee, session.id, prompt, asked.override, { source: 'chat', callableAgentIds: ctx.callableAgentIds, permissions: ctx.permissions ? [...ctx.permissions] : undefined, hubToken: runHubToken(ctx.agent), privateSetup: ctx.privateSetup, calledBy: { id: ctx.agent.id, name: ctx.agent.config.name, waiting: wait, chain: link.chain, reply: link.reply, heldSelfImprovement, ...(memberId ? { memberId } : {}) }, ...(backups === false ? { withoutBackups: true as const } : {}) })
+                    run = await startHeadlessRun(callee, session.id, prompt, asked.override, { source: 'chat', callableAgentIds: ctx.callableAgentIds, permissions: ctx.permissions ? [...ctx.permissions] : undefined, brainReader: ctx.brainPerson, hubToken: runHubToken(ctx.agent), privateSetup: ctx.privateSetup, calledBy: { id: ctx.agent.id, name: ctx.agent.config.name, waiting: wait, chain: link.chain, reply: link.reply, heldSelfImprovement, ...(memberId ? { memberId } : {}) }, ...(backups === false ? { withoutBackups: true as const } : {}) })
                 } catch (err) {
                     // A run that never started emits no completion event of its own, so the session
                     // just mirrored on the hub would stay `working` forever.

@@ -1,7 +1,7 @@
 import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import matter from 'gray-matter'
-import { BRAIN_CARD_TYPES, BRAIN_SLUG_RE, brainPageTypeSchema, normalizeBrainTags, type BrainItemMetaPatch, type BrainPage, type BrainPageRef, type BrainPageSummary, type BrainPageType, type BrainRevision } from '@rerun/contracts'
+import { BRAIN_CARD_TYPES, BRAIN_SLUG_RE, brainPageAccessOf, brainPageTypeSchema, EVERY_PAGE, normalizeBrainTags, NOBODY_YET, readsBrainPage, type BrainItemMetaPatch, type BrainPageAccess, type BrainPageReader, type BrainPage, type BrainPageRef, type BrainPageSummary, type BrainPageType, type BrainRevision } from '@rerun/contracts'
 import { brainDbPath, brainDir, brainPagePath } from '../config/paths.js'
 import { getBrainDb } from '../db/brainDb.js'
 import { badRequest, HttpError, notFound } from '../lib/errors.js'
@@ -89,6 +89,7 @@ function parsePage(slug: string, raw: string): BrainPageFile {
         tags: Array.isArray(data.tags) ? normalizeBrainTags(data.tags.map(String)) : [],
         createdBy: asString(data.createdBy),
         spaceId: asString(data.spaceId),
+        access: brainPageAccessOf(data.access),
     }
     return { ...page, hash: pageHash(page) }
 }
@@ -122,6 +123,7 @@ async function writePageFile(page: BrainPageFile): Promise<void> {
         tags: page.tags,
         createdBy: page.createdBy,
         spaceId: page.spaceId,
+        access: page.access,
     })
     await writeFile(tmp, body, 'utf8')
     await rename(tmp, path)
@@ -184,10 +186,10 @@ export async function indexPage(page: BrainPageFile): Promise<void> {
 // the migration read off its oldest revision.
 function pageRowStatement(page: BrainPageFile): { sql: string; args: (string | null)[] } {
     return {
-        sql: `INSERT INTO brain_pages(slug, title, type, hash, updated_at, updated_by, tags_json, created_by, space_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        sql: `INSERT INTO brain_pages(slug, title, type, hash, updated_at, updated_by, tags_json, created_by, space_id, access_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
               ON CONFLICT(slug) DO UPDATE SET title = excluded.title, type = excluded.type, hash = excluded.hash, updated_at = excluded.updated_at, updated_by = excluded.updated_by,
-                  tags_json = excluded.tags_json, created_by = COALESCE(excluded.created_by, brain_pages.created_by), space_id = excluded.space_id`,
-        args: [page.slug, page.title, page.type, page.hash, page.updatedAt, page.updatedBy, JSON.stringify(page.tags), page.createdBy, page.spaceId],
+                  tags_json = excluded.tags_json, created_by = COALESCE(excluded.created_by, brain_pages.created_by), space_id = excluded.space_id, access_json = excluded.access_json`,
+        args: [page.slug, page.title, page.type, page.hash, page.updatedAt, page.updatedBy, JSON.stringify(page.tags), page.createdBy, page.spaceId, accessJson(page.access)],
     }
 }
 
@@ -276,6 +278,7 @@ export async function writePage(slug: string, input: WritePageInput): Promise<Br
             tags,
             createdBy: current ? await creatorOf(current) : input.author,
             spaceId: current ? current.spaceId : (input.spaceId ?? null),
+            access: current ? current.access : null,
         }
         await writePageFile(page)
         await indexPage(page)
@@ -321,6 +324,19 @@ export async function setPageMeta(slug: string, patch: BrainItemMetaPatch): Prom
         const current = await readPageFile(slug)
         if (!current) throw notFound('page')
         return fileAway(current, patch)
+    })
+}
+
+// Who reads the page is not part of its text either: neither its hash nor its history move.
+export async function setPageAccess(slug: string, access: BrainPageAccess): Promise<BrainPageFile> {
+    return withPageLock(slug, async () => {
+        const current = await readPageFile(slug)
+        if (!current) throw notFound('page')
+        const page = { ...current, access }
+        await writePageFile(page)
+        const client = await getBrainDb()
+        await client.execute({ sql: 'UPDATE brain_pages SET access_json = ? WHERE slug = ?', args: [accessJson(access), slug] })
+        return page
     })
 }
 
@@ -375,7 +391,7 @@ export function sortPages<T extends { type: string; title: string }>(pages: T[])
 
 export async function listPages(): Promise<BrainPageSummary[]> {
     const client = await getBrainDb()
-    const rs = await client.execute('SELECT slug, title, type, hash, updated_at, updated_by, tags_json, created_by, space_id FROM brain_pages')
+    const rs = await client.execute('SELECT slug, title, type, hash, updated_at, updated_by, tags_json, created_by, space_id, access_json FROM brain_pages')
     return sortPages(
         rs.rows.map(r => ({
             slug: String(r.slug),
@@ -387,8 +403,39 @@ export async function listPages(): Promise<BrainPageSummary[]> {
             tags: parseTags(r.tags_json),
             createdBy: r.created_by == null ? null : String(r.created_by),
             spaceId: r.space_id == null ? null : String(r.space_id),
+            access: parseAccess(r.access_json),
         }))
     )
+}
+
+export const accessJson = (access: BrainPageAccess): string | null => (access === null ? null : JSON.stringify(access))
+
+function parseAccess(json: unknown): BrainPageAccess {
+    if (typeof json !== 'string') return null
+    try {
+        return brainPageAccessOf(JSON.parse(json))
+    } catch {
+        return NOBODY_YET
+    }
+}
+
+const filters = (reader: BrainPageReader) => reader.coworker !== undefined || reader.person !== undefined
+
+// The pages a reader may not open, by slug: every read leaves them out, as if they did not exist.
+export async function hiddenSlugs(reader: BrainPageReader): Promise<Set<string>> {
+    if (!filters(reader)) return new Set()
+    return new Set((await listPages()).filter(page => !readsBrainPage(page.access, reader)).map(page => page.slug))
+}
+
+export async function readablePages(reader: BrainPageReader): Promise<BrainPageSummary[]> {
+    const pages = await listPages()
+    return filters(reader) ? pages.filter(page => readsBrainPage(page.access, reader)) : pages
+}
+
+// The page as the reader may see it, null when it is hidden from them.
+export async function readablePageFile(slug: string, reader: BrainPageReader): Promise<BrainPageFile | null> {
+    const page = await readPageFile(slug)
+    return page && readsBrainPage(page.access, reader) ? page : null
 }
 
 export function parseTags(json: unknown): string[] {
@@ -401,19 +448,20 @@ export function parseTags(json: unknown): string[] {
     }
 }
 
-export async function backlinks(slug: string): Promise<BrainPageRef[]> {
+export async function backlinks(slug: string, hidden: ReadonlySet<string> = new Set()): Promise<BrainPageRef[]> {
     const client = await getBrainDb()
     const rs = await client.execute({
         sql: 'SELECT l.from_slug AS slug, p.title AS title FROM brain_links l JOIN brain_pages p ON p.slug = l.from_slug WHERE l.to_slug = ? ORDER BY p.title',
         args: [slug],
     })
-    return rs.rows.map(r => ({ slug: String(r.slug), title: String(r.title) }))
+    return rs.rows.map(r => ({ slug: String(r.slug), title: String(r.title) })).filter(ref => !hidden.has(ref.slug))
 }
 
-export async function getPage(slug: string): Promise<BrainPage | null> {
-    const file = await readPageFile(slug)
+export async function getPage(slug: string, reader: BrainPageReader = EVERY_PAGE): Promise<BrainPage | null> {
+    const file = await readablePageFile(slug, reader)
     if (!file) return null
-    return { ...file, createdBy: await creatorOf(file), links: parseLinks(file.content, slug), backlinks: await backlinks(slug) }
+    const hidden = await hiddenSlugs(reader)
+    return { ...file, createdBy: await creatorOf(file), links: parseLinks(file.content, slug).filter(link => !hidden.has(link)), backlinks: await backlinks(slug, hidden) }
 }
 
 function toRevision(r: Record<string, unknown>): BrainRevision {

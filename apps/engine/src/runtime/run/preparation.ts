@@ -45,7 +45,7 @@ import { agentMcpServers } from '../../vault/runtime.js'
 import { compactIdleConversation, prepareRunHistory, summarizesFromCache } from '../compaction/compact.js'
 import { repairToolPairs, withToolResultsInToolMessages } from '../compaction/repair.js'
 import type { LastCall } from '../compaction/summary-from-cache.js'
-import { cachesBriefly, keepsSetupPrivate, offersTeamRequests, routineInConversation, routineOf, runsUnattended, runsWithoutBackups, type PartialResult, type RunContext, type RunTrigger, type SkillProposalNotice } from '../context.js'
+import { cachesBriefly, keepsSetupPrivate, offersTeamRequests, personOf, routineInConversation, routineOf, runsUnattended, runsWithoutBackups, type PartialResult, type RunContext, type RunTrigger, type SkillProposalNotice } from '../context.js'
 import { isSharedConversation } from '../message-authors.js'
 import { createScreenBudget } from '../screen-budget.js'
 import type { AttemptState } from './state.js'
@@ -150,7 +150,7 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
     const cachedForAnHour = cachesForAnHour(provider, model, answering, resolved.connection)
     // Only where the engine chooses the lifetime of a Claude cache: a CLI and an OpenAI model keep their own.
     const promptCacheTtl = cachesBriefly(trigger) ? '5m' : trigger.source === 'chat' && cachedForAnHour ? await chatTurnCacheTtl(baseAgent.id, sessionId) : undefined
-    const person = trigger.source === 'chat' || trigger.source === 'call_end' ? trigger : undefined
+    const person = personOf(trigger)
     const agent: LoadedAgent = { ...baseAgent, resolved, runClass: runsUnattended(trigger) ? 'background' : 'interactive', runSessionId: sessionId, ...(promptCacheTtl ? { promptCacheTtl } : {}), ...(trigger.source === 'chat' && trigger.hubToken ? { hubToken: trigger.hubToken } : {}) }
     state.agent = agent
     const order = turnOrder(provider, answering)
@@ -158,7 +158,7 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
     const permissions = person?.permissions ? new Set(person.permissions) : undefined
     // A call answers fast on the coworker's own model: at the lowest effort it takes, whatever its own.
     const effort = (trigger.source === 'chat' && trigger.call ? effortFor(provider, model, CALL_EFFORT) : null) ?? runEffort(baseAgent, state.runOverride, provider, model)
-    const ctx: RunContext = { agent, sessionId, logger, provider, model, effort, turnOrder: order, author, writer, abortSignal: attemptSignal, callTargets: [], callableAgentIds, permissions, privateSetup: keepsSetupPrivate(trigger), hostBreaker: new HostBreaker(), partialResults: setup.partialResults, skillProposals: setup.skillProposals, unattended: runsUnattended(trigger), inConversation: trigger.source === 'schedule' && trigger.inConversation === true, readOnly, routine: routineOf(trigger), noteNothingNew: routineInConversation(trigger) ? () => void (state.nothingNew = true) : undefined, called: trigger.source === 'chat' && trigger.calledBy !== undefined, calledBy: trigger.source === 'chat' ? trigger.calledBy : undefined, withoutBackups: runsWithoutBackups(trigger), callEndedFrom: trigger.source === 'call_end' && trigger.failed ? trigger.coworker : undefined, callChain: trigger.source === 'call_end' ? trigger.chain : undefined, teamRequests: offersTeamRequests(trigger), screenBudget: createScreenBudget(provider) }
+    const ctx: RunContext = { agent, sessionId, logger, provider, model, effort, turnOrder: order, author, writer, abortSignal: attemptSignal, callTargets: [], callableAgentIds, permissions, brainPerson: person?.brainReader, privateSetup: keepsSetupPrivate(trigger), hostBreaker: new HostBreaker(), partialResults: setup.partialResults, skillProposals: setup.skillProposals, unattended: runsUnattended(trigger), inConversation: trigger.source === 'schedule' && trigger.inConversation === true, readOnly, routine: routineOf(trigger), noteNothingNew: routineInConversation(trigger) ? () => void (state.nothingNew = true) : undefined, called: trigger.source === 'chat' && trigger.calledBy !== undefined, calledBy: trigger.source === 'chat' ? trigger.calledBy : undefined, withoutBackups: runsWithoutBackups(trigger), callEndedFrom: trigger.source === 'call_end' && trigger.failed ? trigger.coworker : undefined, callChain: trigger.source === 'call_end' ? trigger.chain : undefined, teamRequests: offersTeamRequests(trigger), screenBudget: createScreenBudget(provider) }
 
     ctx.runId = runId
     const triggerSlug = 'slug' in trigger ? trigger.slug : null

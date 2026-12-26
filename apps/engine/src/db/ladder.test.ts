@@ -217,6 +217,10 @@ describe('sqlite ladders', () => {
               6,
               "forget-deleted-page-history",
             ],
+            [
+              7,
+              "brain-page-access",
+            ],
           ]
         `)
     })
@@ -399,5 +403,21 @@ describe('brain.db v5 to v6', () => {
 
         expect(await ids(client, 'brain_revisions')).toEqual(['r1'])
         expect(await ids(client, 'brain_proposals')).toEqual(['p1'])
+    })
+})
+
+describe('brain.db v6 to v7', () => {
+    it('adds who reads each page, every page written before open to the whole workspace, and replays', async () => {
+        const client = freshFile('v6-brain')
+        await migrateSqlite(client, BRAIN_DB_MIGRATIONS.slice(0, 6), 'v6-brain.db')
+        expect(await sqliteVersion(client)).toBe(6)
+        await client.execute("INSERT INTO brain_pages (slug, title, type, hash, updated_at, updated_by) VALUES ('salaries', 'Salaries', 'team', 'h1', '2026-01-01', 'agent:payroll')")
+
+        await migrateSqlite(client, BRAIN_DB_MIGRATIONS.slice(0, 7), 'v6-brain.db')
+        await BRAIN_DB_MIGRATIONS[6].up(client)
+
+        expect(await sqliteVersion(client)).toBe(7)
+        expect(await columns(client, 'brain_pages')).toContain('access_json')
+        expect((await client.execute("SELECT access_json FROM brain_pages WHERE slug = 'salaries'")).rows[0]?.access_json).toBeNull()
     })
 })

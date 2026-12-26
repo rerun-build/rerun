@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { brainReaderPersonSchema } from './brain-access.js'
 import { providerSchema } from './agent.js'
 import { reasoningEffortSchema } from './reasoning-effort.js'
 import { sessionSourceSchema } from './session.js'
@@ -56,6 +57,9 @@ export const chatRequestSchema = z.object({
     // out its own tools that ask for one the role lacks (ENGINE_TOOL_PERMISSIONS), on this run and on every
     // coworker it calls. Absent, nobody is behind the run and nothing more is left out.
     permissions: z.array(z.string().min(1).max(64)).max(200).optional(),
+    // Who that person is for the pages of the Brain (brain-access.ts): the coworker of the run, and every
+    // coworker it calls, only uses a page both it and the person read. Absent, the coworker's own reach.
+    brainReader: brainReaderPersonSchema.optional(),
     // Signed by the hub for that person: the run hands it back on its calls to the hub, and passes it to
     // every coworker it calls, so the hub acts as them. The foreman's turn also carries it in its brief,
     // for an engine that predates this field.

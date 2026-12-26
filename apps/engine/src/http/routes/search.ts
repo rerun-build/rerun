@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 import { workspaceSearchQuerySchema } from '@rerun/contracts'
 import { searchWorkspace } from '../../search/workspaceSearch.js'
+import { brainReaderOf } from '../brain-reader.js'
 
 export const searchRoutes = new Hono()
 
@@ -9,5 +10,5 @@ export const searchRoutes = new Hono()
 searchRoutes.get('/', async c => {
     const parsed = workspaceSearchQuerySchema.safeParse({ q: c.req.query('q'), agents: c.req.query('agents') })
     if (!parsed.success) return c.json({ error: 'invalid search query' }, 400)
-    return c.json(await searchWorkspace(parsed.data.q, parsed.data.agents))
+    return c.json(await searchWorkspace(parsed.data.q, parsed.data.agents, undefined, brainReaderOf(c)))
 })

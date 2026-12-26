@@ -1,5 +1,6 @@
 import { z } from 'zod'
 
+import { brainPageAccessSchema } from './brain-access.js'
 import { parseHubOutput } from './tool-output.js'
 
 export const BRAIN_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -83,6 +84,8 @@ export const brainPageSummarySchema = z.object({
     // Who first put the page in the Brain; `updatedBy` only says who touched it last.
     createdBy: z.string().nullable().default(null),
     spaceId: z.string().nullable().default(null),
+    // Who reads it (brain-access.ts). An engine that predates it sends none: the whole workspace.
+    access: brainPageAccessSchema.default(null),
 })
 export type BrainPageSummary = z.infer<typeof brainPageSummarySchema>
 

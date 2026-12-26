@@ -158,3 +158,7 @@ export async function forgetDeletedPageHistory(client: Client): Promise<void> {
         'write'
     )
 }
+
+export async function brainPageAccess(client: Client): Promise<void> {
+    await addColumn(client, 'brain_pages', 'access_json', 'TEXT')
+}

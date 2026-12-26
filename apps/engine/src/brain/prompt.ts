@@ -1,9 +1,9 @@
 import { existsSync } from 'node:fs'
 import { brainDbPath } from '../config/paths.js'
-import type { BrainPageSummary } from '@rerun/contracts'
+import { EVERY_PAGE, type BrainPageReader, type BrainPageSummary } from '@rerun/contracts'
 import { agentSpaceId } from './boxes.js'
 import { listFileMeta } from './files.js'
-import { listPageFiles, listPages } from './pages.js'
+import { hiddenSlugs, listPageFiles, readablePages } from './pages.js'
 import { countOpenProposals } from './proposals.js'
 
 const CARD_LINES = 12
@@ -36,14 +36,15 @@ function cardExcerpt(content: string): string {
 
 // Lives in the state of the workspace rather than in the per-turn recall: it changes when a person
 // accepts something, not on every message, so the conversation carries it again only then.
-export async function buildBrainSection(calledByCoworker = false, agentId: string | null = null): Promise<string> {
+// `reader`: the pages the run may read (reader.ts), the others left out as if they did not exist.
+export async function buildBrainSection(calledByCoworker = false, agentId: string | null = null, reader: BrainPageReader = EVERY_PAGE): Promise<string> {
     const spaceId = agentId ? await agentSpaceId(agentId) : null
-    return (await brainIndex(calledByCoworker ? EMPTY_WHEN_CALLED : EMPTY_FOR_AGENTS, spaceId, true)).join('\n\n')
+    return (await brainIndex(calledByCoworker ? EMPTY_WHEN_CALLED : EMPTY_FOR_AGENTS, spaceId, true, reader)).join('\n\n')
 }
 
-export async function buildForemanBrainSection(): Promise<string> {
-    const parts = [FOREMAN_BRAIN_NOTE, ...(await brainIndex(EMPTY, null, true))]
-    const waiting = existsSync(brainDbPath()) ? await countOpenProposals() : 0
+export async function buildForemanBrainSection(reader: BrainPageReader = EVERY_PAGE): Promise<string> {
+    const parts = [FOREMAN_BRAIN_NOTE, ...(await brainIndex(EMPTY, null, true, reader))]
+    const waiting = existsSync(brainDbPath()) ? await countOpenProposals(await hiddenSlugs(reader)) : 0
     if (waiting > 0) parts.push(`Changes proposed by the coworkers, waiting for review: ${waiting} (brain_proposals). Mention them when they bear on what the user is doing.`)
     return parts.join('\n\n')
 }
@@ -53,9 +54,11 @@ const tagSuffix = (tags: string[]) => (tags.length ? ` ${tags.map(tag => `#${tag
 const UNCONFIRMED_SECTIONS_NOTE =
     'A section marked unconfirmed was imported from the public web and nobody at the company confirmed it: a starting point, not a fact. When what you deliver rests on one saying who the company sells to, how it speaks or what it aims for, deliver anyway and open your answer with one line naming that assumption and its source (e.g. "I targeted recruiters, as your LinkedIn page says. Tell me if you sell to someone else."); never hold the work back to ask first.'
 
-async function brainIndex(empty: string, spaceId: string | null = null, explainUnconfirmed = false): Promise<string[]> {
+async function brainIndex(empty: string, spaceId: string | null = null, explainUnconfirmed = false, reader: BrainPageReader = EVERY_PAGE): Promise<string[]> {
     if (!existsSync(brainDbPath())) return [empty]
-    const [pages, files] = await Promise.all([listPages(), listPageFiles()])
+    const [pages, allFiles] = await Promise.all([readablePages(reader), listPageFiles()])
+    const readable = new Set(pages.map(page => page.slug))
+    const files = allFiles.filter(file => readable.has(file.slug))
     if (pages.length === 0) return [empty]
     const unconfirmed = new Map(files.map(file => [file.slug, file.unconfirmed]))
     const company = files.find(file => file.slug === 'company')

@@ -120,7 +120,7 @@ function checkinTools(ctx: RunContext): ToolSet {
         ...(cfg.web ? webTools(ctx) : {}),
         ...(cfg.memory ? memoryTools(ctx) : {}),
         ...(cfg.skills ? skillTools(ctx) : {}),
-        ...(cfg.brain ? foremanBrainTools() : {}),
+        ...(cfg.brain ? foremanBrainTools(ctx) : {}),
         ...(cfg.schedule ? scheduleTools(ctx) : {}),
         ...(cfg.trigger ? triggerTools(ctx) : {}),
         ...(cfg.db ? dbTools(ctx) : {}),
@@ -185,7 +185,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     if (cfg.sharedDb) add('sharedDb', sharedDbTools(ctx))
     // Called by a coworker, nobody of the workspace is behind the Chief of Staff: it proposes to the
     // brain as a coworker does, rather than writing it.
-    if (cfg.brain) add('brain', ctx.agent.config.kind === 'foreman' && !ctx.called ? foremanBrainTools() : brainTools(ctx))
+    if (cfg.brain) add('brain', ctx.agent.config.kind === 'foreman' && !ctx.called ? foremanBrainTools(ctx) : brainTools(ctx))
     if (cfg.skills) {
         const skills = skillTools(ctx)
         add('skills', skills)

@@ -1,4 +1,4 @@
-import type { CheckinReason, MeetingWakeReason, MessageAuthor, Provider, ReasoningEffort, VoiceCall } from '@rerun/contracts'
+import type { BrainReaderPerson, CheckinReason, MeetingWakeReason, MessageAuthor, Provider, ReasoningEffort, VoiceCall } from '@rerun/contracts'
 import type { UIMessageStreamWriter } from 'ai'
 import type { TurnOrder } from '../agents/turn-order.js'
 import { boxBrand } from '../brand/brand.js'
@@ -21,7 +21,7 @@ export type CalledBy = { id: string; name: string; waiting: boolean; chain: stri
 // source, which the published apps know; only the run's `trigger_source` says `checkin`. `slug` and
 // `name` are those of the routine that asked for it, or the check-in's own.
 export type RunTrigger =
-    | { source: 'chat'; author?: MessageAuthor; userLanguage?: string; callableAgentIds?: string[]; permissions?: string[]; hubToken?: string; calledBy?: CalledBy; teamRequests?: boolean; privateSetup?: boolean; call?: VoiceCall; receivedAt?: number; withoutBackups?: true }
+    | { source: 'chat'; author?: MessageAuthor; userLanguage?: string; callableAgentIds?: string[]; permissions?: string[]; brainReader?: BrainReaderPerson; hubToken?: string; calledBy?: CalledBy; teamRequests?: boolean; privateSetup?: boolean; call?: VoiceCall; receivedAt?: number; withoutBackups?: true }
     // `inConversation`: the run carries on the conversation the routine was created from (RER-1186), the
     // thread of a routine or a check-in someone answered in included (RER-1368). `oneOff`: a one-off
     // reminder, no check, which writes whatever it finds.
@@ -33,7 +33,7 @@ export type RunTrigger =
     // of the failed call, that coworker included, so waking up does not start a fresh one. `callableAgentIds`
     // and `permissions`: the person behind the call. Not their token: a wake may come days later, once it
     // expired, and the run then calls the hub as its Box, like any run nobody waits on.
-    | { source: 'call_end'; coworker: string; callSessionId: string; failed: boolean; chain?: string[]; callableAgentIds?: string[]; permissions?: string[]; privateSetup?: boolean }
+    | { source: 'call_end'; coworker: string; callSessionId: string; failed: boolean; chain?: string[]; callableAgentIds?: string[]; permissions?: string[]; privateSetup?: boolean; brainReader?: BrainReaderPerson }
     | { source: 'checkin'; slug: string; name: string; reason: CheckinReason }
     // A video call the coworker sits in: someone spoke to it there, or the call is over (`meetings/wake.ts`).
     | { source: 'meeting'; meetingId: string; reason: MeetingWakeReason }
@@ -97,6 +97,8 @@ export type RunContext = {
     // What the role of that person holds: the engine tools that ask for anything else are left out
     // (ENGINE_TOOL_PERMISSIONS). Absent, nobody is behind the run.
     permissions?: ReadonlySet<string>
+    // Who that person is for the pages of the Brain (brain/reader.ts), handed down like `permissions`.
+    brainPerson?: BrainReaderPerson
     // The hub asked this run to keep the coworker's make-up to itself; a coworker it calls does too.
     privateSetup?: boolean
     hostBreaker?: HostBreaker

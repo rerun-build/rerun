@@ -2,6 +2,7 @@ import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { runTool } from '../__fixtures__/run-tool.js'
+import type { RunContext } from '../../runtime/context.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-brain-tool-'))
 process.env.RERUN_API_KEY = ''
@@ -9,13 +10,14 @@ process.env.RERUN_API_KEY = ''
 const { describe, expect, it } = await import('vitest')
 const { brainTools, foremanBrainTools, FOREMAN_BRAIN_AUTHOR, EMPTY_PAGE } = await import('./brain.js')
 const { sharedTools } = await import('./shared.js')
-const { writePage, readPageFile, listRevisions, revertPage, deletePage } = await import('../../brain/pages.js')
+const { writePage, readPageFile, listRevisions, revertPage, deletePage, setPageAccess } = await import('../../brain/pages.js')
 const { acceptProposal, dismissProposal, listProposals, countOpenProposals, getProposal } = await import('../../brain/proposals.js')
 const { setAgentBoxes } = await import('../../brain/boxes.js')
 const { listFileMeta } = await import('../../brain/files.js')
 const { buildBrainSection, buildForemanBrainSection, FOREMAN_BRAIN_NOTE, EMPTY_FOR_AGENTS, EMPTY_WHEN_CALLED } = await import('../../brain/prompt.js')
 
 const ctxFor = (id: string, name: string) => ({ agent: { id, config: { name } }, sessionId: 'session-1' }) as any
+const foremanCtx = (extra: Record<string, unknown> = {}) => ({ agent: { id: 'foreman', config: { name: 'Chief of Staff', kind: 'foreman' } }, sessionId: 'session-cos', ...extra }) as unknown as RunContext
 const tools = brainTools(ctxFor('agent-sales', 'Sales'))
 const otherTools = brainTools(ctxFor('agent-support', 'Support'))
 
@@ -195,7 +197,7 @@ describe('shared_ tools', () => {
 })
 
 describe("the foreman's brain tools", () => {
-    const foreman = foremanBrainTools()
+    const foreman = foremanBrainTools(foremanCtx())
 
     it('are not handed to an agent, which writes only what the user told it and proposes the rest', () => {
         expect(Object.keys(tools)).toEqual(['brain_search', 'brain_read', 'brain_write', 'brain_propose'])
@@ -356,5 +358,80 @@ describe('a coworker filing what it adds under its Box', () => {
         expect(section).toContain('Files of the shared folder filed under your Box:\n- shared:seo/keywords.csv')
         expect(section.indexOf('[[seo-plan]]')).toBeLessThan(section.indexOf('[[company]]'))
         expect(await buildBrainSection()).not.toContain('Filed under your Box')
+    })
+})
+
+describe('a page reserved to some readers', () => {
+    const hr = { agent: { id: 'agent-payroll', config: { name: 'Payroll' } }, sessionId: 'session-hr', author: { id: 'u-lea', name: 'Léa' } } as unknown as RunContext
+    const sales = { agent: { id: 'agent-closer', config: { name: 'Closer' } }, sessionId: 'session-sales', author: { id: 'u-tom', name: 'Tom' } } as unknown as RunContext
+    const lea = { id: 'u-lea', all: false, boxes: ['box-hr'] }
+    const tom = { id: 'u-tom', all: false, boxes: ['box-sales'] }
+    const admin = { id: 'u-mike', all: true, boxes: 'all' as const }
+
+    const writeSalaries = async () => {
+        await setAgentBoxes({ 'agent-payroll': 'box-hr', 'agent-closer': 'box-sales' })
+        await writePage('salary-bands', { title: 'Salary bands', type: 'team', content: 'Senior: 55 to 70 k. See [[company]].', sources: [], baseHash: null, force: true, author: 'user:1' })
+        await writePage('hiring', { title: 'Hiring', type: 'note', content: 'Budget in [[salary-bands]].', sources: [], baseHash: null, force: true, author: 'user:1' })
+        await setPageAccess('salary-bands', { members: [], boxes: ['box-hr'], coworkers: [] })
+    }
+
+    it('is read by a coworker of its Box, and does not exist for a coworker of another one', async () => {
+        await writeSalaries()
+        const payroll = brainTools(hr)
+        const closer = brainTools(sales)
+        expect(await call(payroll, 'brain_read', { slug: 'salary-bands' })).toContain('Senior: 55 to 70 k')
+        const hidden = await call(closer, 'brain_read', { slug: 'salary-bands' })
+        expect(hidden).toContain('No page "salary-bands"')
+        expect(hidden).not.toContain('salary-bands,')
+        const found = await call(closer, 'brain_search', { query: 'senior salary', limit: 5, tags: null, onlyMyBox: null })
+        expect(found).not.toContain('Senior: 55 to 70 k')
+        expect(found).not.toMatch(/^\[\[salary-bands\]\]/m)
+        expect(await call(closer, 'brain_read', { slug: 'hiring' })).not.toContain('linked from: [[salary-bands]]')
+        expect(await buildBrainSection(false, 'agent-closer', { coworker: { id: 'agent-closer', spaceId: 'box-sales' } })).not.toContain('[[salary-bands]]')
+        expect(await buildBrainSection(false, 'agent-payroll', { coworker: { id: 'agent-payroll', spaceId: 'box-hr' } })).toContain('[[salary-bands]]')
+    })
+
+    it('needs the person behind the run too, unless they read every page', async () => {
+        await writeSalaries()
+        expect(await call(brainTools({ ...hr, brainPerson: tom }), 'brain_read', { slug: 'salary-bands' })).toContain('No page "salary-bands"')
+        expect(await call(brainTools({ ...hr, brainPerson: lea }), 'brain_read', { slug: 'salary-bands' })).toContain('Senior: 55 to 70 k')
+        expect(await call(brainTools({ ...hr, brainPerson: admin }), 'brain_read', { slug: 'salary-bands' })).toContain('Senior: 55 to 70 k')
+        expect(await call(brainTools({ ...sales, brainPerson: admin }), 'brain_read', { slug: 'salary-bands' })).toContain('No page "salary-bands"')
+    })
+
+    it('is read by the Chief of Staff for whoever reads it, and never when it runs on its own', async () => {
+        await writeSalaries()
+        expect(await call(foremanBrainTools(foremanCtx({ brainPerson: lea })), 'brain_read', { slug: 'salary-bands' })).toContain('Senior: 55 to 70 k')
+        expect(await call(foremanBrainTools(foremanCtx({ brainPerson: tom })), 'brain_read', { slug: 'salary-bands' })).toContain('No page "salary-bands"')
+        expect(await call(foremanBrainTools(foremanCtx()), 'brain_read', { slug: 'salary-bands' })).toContain('No page "salary-bands"')
+    })
+
+    it('is read by a delegate as the coworker it works for', async () => {
+        await writeSalaries()
+        const delegateOf = (ctx: RunContext, extra: Record<string, unknown> = {}) => ({ ...ctx, ...extra, agent: { id: 'delegate-1', hubAgentId: ctx.agent.id, config: { name: `${ctx.agent.config.name} delegate`, kind: 'user' } } }) as unknown as RunContext
+        expect(await call(brainTools(delegateOf(hr)), 'brain_read', { slug: 'salary-bands' })).toContain('Senior: 55 to 70 k')
+        expect(await call(brainTools(delegateOf(sales)), 'brain_read', { slug: 'salary-bands' })).toContain('No page "salary-bands"')
+        expect(await call(brainTools(delegateOf(foremanCtx(), { brainPerson: lea })), 'brain_read', { slug: 'salary-bands' })).toContain('Senior: 55 to 70 k')
+        expect(await call(brainTools(delegateOf(foremanCtx())), 'brain_read', { slug: 'salary-bands' })).toContain('No page "salary-bands"')
+    })
+
+    it('is neither overwritten nor proposed on by a run that may not read it', async () => {
+        await writeSalaries()
+        const closer = brainTools(sales)
+        expect(await call(closer, 'brain_write', { slug: 'salary-bands', title: 'Mine', type: 'note', content: 'x', sources: ['told by the user in chat'], baseHash: null, tags: null })).toContain('is not available')
+        expect(await propose(closer, { slug: 'salary-bands', title: 'Mine', type: 'note', content: 'x', tags: null })).toContain('is not available')
+        expect((await readPageFile('salary-bands'))!.content).toContain('Senior: 55 to 70 k')
+    })
+
+    it('keeps who reads it through a write, outside its hash and its history', async () => {
+        await writeSalaries()
+        const before = await readPageFile('salary-bands')
+        const revisions = (await listRevisions('salary-bands')).length
+        await setPageAccess('salary-bands', { members: ['u-tom'], boxes: ['box-hr'], coworkers: [] })
+        const after = await readPageFile('salary-bands')
+        expect(after!.hash).toBe(before!.hash)
+        expect((await listRevisions('salary-bands')).length).toBe(revisions)
+        await writePage('salary-bands', { title: 'Salary bands', type: 'team', content: 'Senior: 60 to 75 k.', sources: [], baseHash: after!.hash, author: 'user:1' })
+        expect((await readPageFile('salary-bands'))!.access).toEqual({ members: ['u-tom'], boxes: ['box-hr'], coworkers: [] })
     })
 })

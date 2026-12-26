@@ -1,7 +1,8 @@
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
-import { bestEffort, BRAIN_SEARCH_MAX_HITS, brainProposalInputSchema, FOREMAN_AGENT_ID, normalizeBrainTags } from '@rerun/contracts'
-import { deletePage, getPage, listPages, listRevisions, pageHash, readPageFile, writePage } from '../../brain/pages.js'
+import { bestEffort, BRAIN_SEARCH_MAX_HITS, brainProposalInputSchema, FOREMAN_AGENT_ID, normalizeBrainTags, readsBrainPage, type BrainPageReader } from '@rerun/contracts'
+import { deletePage, getPage, hiddenSlugs, listRevisions, pageHash, readablePages, readPageFile, writePage, type BrainPageFile } from '../../brain/pages.js'
+import { runBrainReader } from '../../brain/reader.js'
 import { searchBrain } from '../../brain/search.js'
 import { agentSpaceId } from '../../brain/boxes.js'
 import { acceptProposal, dismissProposal, findProposalByFingerprint, getProposal, insertProposal, listProposals, openProposalFor, proposalFingerprint, replaceOpenProposal } from '../../brain/proposals.js'
@@ -47,7 +48,21 @@ type OwnBox = () => Promise<string | null>
 
 const NO_BOX: OwnBox = async () => null
 
-function readTools(ownBox: OwnBox): ToolSet {
+// Who the run reads the Brain as (brain/reader.ts): a page it may not read does not exist for it.
+type Reader = () => Promise<BrainPageReader>
+
+const readerOf = (ctx: RunContext): Reader => () => runBrainReader(ctx.agent, ctx.brainPerson)
+
+// A page that exists but is hidden from the run: its slug is taken, nothing more is said of it.
+const slugTaken = (slug: string) => `The slug "${slug}" is not available. Pick another one.`
+
+// The page under that slug and whether the run may read it: a hidden one is only ever a taken slug.
+async function pageFor(slug: string, reader: Reader): Promise<{ current: BrainPageFile | null; hidden: boolean }> {
+    const current = await readPageFile(slug)
+    return { current, hidden: current !== null && !readsBrainPage(current.access, await reader()) }
+}
+
+function readTools(ownBox: OwnBox, reader: Reader): ToolSet {
     return {
         brain_search: tool({
             description:
@@ -62,7 +77,8 @@ function readTools(ownBox: OwnBox): ToolSet {
                 const ownSpaceId = await ownBox()
                 if (onlyMyBox && !ownSpaceId) return 'You are not in a Box yet, so nothing is filed under yours. Search again without onlyMyBox.'
                 const wanted = tags ? normalizeBrainTags(tags) : []
-                const { hits, related } = await searchBrain(query, { limit, tags: wanted, onlySpaceId: onlyMyBox && ownSpaceId ? ownSpaceId : undefined, preferSpaceId: ownSpaceId })
+                const hidden = await hiddenSlugs(await reader())
+                const { hits, related } = await searchBrain(query, { limit, tags: wanted, onlySpaceId: onlyMyBox && ownSpaceId ? ownSpaceId : undefined, preferSpaceId: ownSpaceId, hidden })
                 if (hits.length === 0) {
                     const filtered = wanted.length > 0 || onlyMyBox
                     return filtered ? 'Nothing matches with these filters. Search again without them.' : 'Nothing in the company brain matches. It may simply not be written down yet.'
@@ -83,9 +99,10 @@ function readTools(ownBox: OwnBox): ToolSet {
                 'Read one page of the company brain in full, with its hash (needed to change it), its sources and the pages that link to it. Before you write about one of the company\'s products (an ad, a post, a description, an answer to a customer), read its page; when there is none or it lacks what you need, read the product\'s page on the company website and look at its picture first. Never describe a product you have not read, and when told you got one wrong, go back to the source rather than guess again. shared:<path> is a file of the shared folder: read it with shared_read.',
             inputSchema: z.object({ slug: z.string().min(1) }),
             execute: async ({ slug }) => {
-                const [page, ownSpaceId] = await Promise.all([getPage(slug), ownBox()])
+                const runReader = await reader()
+                const [page, ownSpaceId] = await Promise.all([getPage(slug, runReader), ownBox()])
                 if (!page) {
-                    const slugs = (await listPages()).map(p => p.slug)
+                    const slugs = (await readablePages(runReader)).map(p => p.slug)
                     return `No page "${slug}" in the company brain.${slugs.length ? ` Existing pages: ${slugs.join(', ')}.` : ' The brain is still empty.'}`
                 }
                 const meta = [
@@ -104,14 +121,16 @@ function readTools(ownBox: OwnBox): ToolSet {
 
 export function brainTools(ctx: RunContext): ToolSet {
     const ownBox: OwnBox = () => agentSpaceId(ctx.agent.id)
+    const reader = readerOf(ctx)
     return {
-        ...readTools(ownBox),
+        ...readTools(ownBox, reader),
         // A person correcting a fact in the chat already decided it: every coworker reads the fix
         // from its next run instead of the old version waiting behind a review.
         brain_write: writeTool(
             `agent:${ctx.agent.config.name}`,
             `Save at once a fact about the company the user told, corrected or confirmed in this conversation (sources: "told by the user in chat"); every coworker reads it from its next run, so say what changed in one line. A fact you found yourself goes to brain_propose. First brain_search the old fact and fix every page repeating it. ${WRITE_PAGE_HOW}`,
             ownBox,
+            reader,
             () => (ctx.author ? null : NO_PERSON_HERE)
         ),
         brain_propose: tool({
@@ -120,7 +139,8 @@ export function brainTools(ctx: RunContext): ToolSet {
             inputSchema: brainProposalInputSchema,
             execute: async input => {
                 const slug = input.slug
-                const current = await readPageFile(slug)
+                const { current, hidden } = await pageFor(slug, reader)
+                if (hidden) return slugTaken(slug)
                 if (current) {
                     if (!input.baseHash) return `The page "${slug}" already exists. brain_read it, then propose again with its hash as baseHash and the complete new content.`
                     if (input.baseHash !== current.hash) return `The page "${slug}" changed since you read it. brain_read it again and apply your change to the current version.`
@@ -179,7 +199,7 @@ async function recoverable(fn: () => Promise<string>): Promise<string> {
 const WRITE_PAGE_HOW =
     'content: the whole page in markdown, keeping what is still true; a diagram (flowchart, sequence, timeline) is a ```mermaid block, drawn on the page. baseHash: the hash brain_read gave, null for a new page. slug: kebab-case; link pages with [[slug]]. sources: where the fact comes from; tags: topic tags or null.'
 
-function writeTool(author: string, description: string, ownBox: OwnBox, refusal: () => string | null = () => null) {
+function writeTool(author: string, description: string, ownBox: OwnBox, reader: Reader, refusal: () => string | null = () => null) {
     return tool({
         description,
         inputSchema: brainProposalInputSchema.omit({ reason: true, headline: true, highlights: true }),
@@ -187,7 +207,8 @@ function writeTool(author: string, description: string, ownBox: OwnBox, refusal:
             recoverable(async () => {
                 const refused = refusal()
                 if (refused) return refused
-                const current = await readPageFile(input.slug)
+                const { current, hidden } = await pageFor(input.slug, reader)
+                if (hidden) return slugTaken(input.slug)
                 if (current && !input.baseHash) return `The page "${input.slug}" already exists. brain_read it, then write again with its hash as baseHash and the complete new content.`
                 const [before] = current ? await listRevisions(input.slug, 1) : []
                 const page = await writePage(input.slug, {
@@ -217,13 +238,15 @@ const NO_PERSON_HERE = 'No person is in this conversation, so nobody told you th
 
 // The foreman keeps the brain with the person rather than proposing to them: it writes, removes,
 // and settles what the agents proposed, each time because the person asked for it in the chat.
-export function foremanBrainTools(): ToolSet {
+export function foremanBrainTools(ctx: RunContext): ToolSet {
+    const reader = readerOf(ctx)
     return {
-        ...readTools(NO_BOX),
+        ...readTools(NO_BOX, reader),
         brain_write: writeTool(
             FOREMAN_BRAIN_AUTHOR,
             `Write a page of the company brain directly: it is saved at once and every coworker reads it from its next run. When the user tells you a fact about the company, asks for a change or confirms one, brain_read the page and brain_write the complete new version right away; a fact you found on your own goes to ask_user first. It files no page under a Box: file_in_box files pages and shared files under one, a new page once written. ${WRITE_PAGE_HOW}`,
-            NO_BOX
+            NO_BOX,
+            reader
         ),
         brain_delete: tool({
             description:
@@ -231,8 +254,8 @@ export function foremanBrainTools(): ToolSet {
             inputSchema: z.object({ slug: z.string().min(1), confirm: z.literal(true) }),
             execute: async ({ slug }) =>
                 recoverable(async () => {
-                    const page = await readPageFile(slug)
-                    if (!page) return `No page "${slug}" in the company brain.`
+                    const { current: page, hidden } = await pageFor(slug, reader)
+                    if (!page || hidden) return `No page "${slug}" in the company brain.`
                     await deletePage(slug)
                     return changeResult('deleted', slug, page.title)
                 }),
@@ -242,7 +265,8 @@ export function foremanBrainTools(): ToolSet {
                 'List the changes the coworkers proposed to the company brain that are still waiting for a decision: who proposed it, on which page, why, and the proposed content. brain_read the page to compare with what is there now.',
             inputSchema: z.object({}),
             execute: async () => {
-                const proposals = await listProposals('proposed')
+                const hidden = await hiddenSlugs(await reader())
+                const proposals = (await listProposals('proposed')).filter(p => !hidden.has(p.slug))
                 if (proposals.length === 0) return 'No change is waiting for review.'
                 return proposals
                     .map(p =>
@@ -270,7 +294,7 @@ export function foremanBrainTools(): ToolSet {
             execute: async ({ proposalId, decision, content }) =>
                 recoverable(async () => {
                     const row = await getProposal(proposalId)
-                    if (!row) return `No proposal "${proposalId}". brain_proposals lists the ones waiting.`
+                    if (!row || (await hiddenSlugs(await reader())).has(row.slug)) return `No proposal "${proposalId}". brain_proposals lists the ones waiting.`
                     if (row.status !== 'proposed') return `This change was already ${row.status}. Nothing done.`
                     const decided =
                         decision === 'accept' ? await acceptProposal(proposalId, FOREMAN_BRAIN_AUTHOR, content ? { content } : {}) : await dismissProposal(proposalId, FOREMAN_BRAIN_AUTHOR)

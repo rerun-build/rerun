@@ -276,6 +276,11 @@ export const ENGINE_CAPABILITY_AUTOMATION_EFFORT = 'automations.effort'
 // takes one, and a coworker only uses the skills of the Brain it is in the audience of.
 export const ENGINE_CAPABILITY_BRAIN_SKILL_AUDIENCE = 'brain.skills.audience'
 
+// A page of the Brain has an access (brain-access.ts): `PUT /brain/pages/:slug/access` answers, and the
+// reads of the Brain follow the `x-rerun-brain-reader` header the hub sends.
+export const ENGINE_CAPABILITY_BRAIN_PAGE_ACCESS = 'brain.pages.access'
+export const BRAIN_READER_HEADER = 'x-rerun-brain-reader'
+
 // A skill of the Brain has editors: `PUT /brain/skills/:slug/editors` answers, and the coworkers named
 // change its content with their own skill tools.
 export const ENGINE_CAPABILITY_BRAIN_SKILL_EDITORS = 'brain.skills.editors'

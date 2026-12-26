@@ -49,6 +49,8 @@ export const brainOverviewSchema = z.discriminatedUnion('available', [
         editorsAvailable: z.boolean(),
         // The engine keeps the versions of the skills and their join lock.
         historyAvailable: z.boolean().default(false),
+        // The engine keeps who reads each page (brain-access.ts).
+        pageAccessAvailable: z.boolean().default(false),
     }),
     z.object({ available: z.literal(false), reason: z.enum(['no_machine', 'outdated']) }),
 ])

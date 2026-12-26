@@ -174,3 +174,50 @@ describe('search route', () => {
         expect((await search('q=refunds&limit=11')).status).toBe(400)
     })
 })
+
+describe('a page reserved to some readers, over the routes', () => {
+    const as = (person: { id: string; all: boolean; boxes: string[] | 'all' }, init: RequestInit = {}) => ({ ...init, headers: { ...(init.headers as Record<string, string> | undefined), 'x-rerun-brain-reader': JSON.stringify(person) } })
+    const lea = { id: 'u-lea', all: false, boxes: ['box-hr'] }
+    const tom = { id: 'u-tom', all: false, boxes: ['box-sales'] }
+
+    it('answers 404 to whoever may not read it, read or written, and leaves it out of every list', async () => {
+        await app.request('/brain/pages/salaries', json('PUT', { title: 'Salaries', type: 'team', content: 'Senior: 55 to 70 k.', sources: [], baseHash: null, author: 'user:lea' }))
+        const set = await app.request('/brain/pages/salaries/access', as(lea, json('PUT', { access: { members: [], boxes: ['box-hr'], coworkers: [] } })))
+        expect(set.status).toBe(200)
+        expect(((await set.json()) as { page: { access: unknown } }).page.access).toEqual({ members: [], boxes: ['box-hr'], coworkers: [] })
+
+        expect((await app.request('/brain/pages/salaries', as(lea))).status).toBe(200)
+        expect((await app.request('/brain/pages/salaries', as(tom))).status).toBe(404)
+        expect((await app.request('/brain/pages/salaries', as({ id: 'u-mike', all: true, boxes: 'all' }))).status).toBe(200)
+        expect((await app.request('/brain/pages/salaries')).status).toBe(200)
+
+        const listed = async (person: typeof tom) => ((await (await app.request('/brain/pages', as(person))).json()) as { pages: { slug: string }[] }).pages.map(page => page.slug)
+        expect(await listed(lea)).toContain('salaries')
+        expect(await listed(tom)).not.toContain('salaries')
+        const found = (await (await app.request('/brain/search?q=senior', as(tom))).json()) as { hits: { slug: string }[] }
+        expect(found.hits.map(hit => hit.slug)).not.toContain('salaries')
+
+        expect((await app.request('/brain/pages/salaries', as(tom, json('PUT', { title: 'Mine', type: 'note', content: 'x', sources: [], baseHash: 'some-hash', author: 'user:tom' })))).status).toBe(404)
+        expect((await app.request('/brain/pages/salaries/meta', as(tom, json('PATCH', { tags: ['x'] })))).status).toBe(404)
+        expect((await app.request('/brain/pages/salaries/access', as(tom, json('PUT', { access: null })))).status).toBe(404)
+        expect((await app.request('/brain/pages/salaries', as(tom, { method: 'DELETE' }))).status).toBe(404)
+    })
+
+    it('takes its slug from whoever creates a page under it, so their app picks another one', async () => {
+        const created = await app.request('/brain/pages/salaries', as(tom, json('PUT', { title: 'Salaries', type: 'note', content: 'x', sources: [], baseHash: null, author: 'user:tom' })))
+        expect(created.status).toBe(409)
+        expect((await app.request('/brain/pages/salaries', as(lea))).status).toBe(200)
+    })
+
+    it('counts its proposals only for whoever reads it', async () => {
+        const before = async (person: typeof tom) => ((await (await app.request('/brain/proposals/count', as(person))).json()) as { count: number }).count
+        const [tomBefore, leaBefore] = [await before(tom), await before(lea)]
+        await insertProposal({ agentId: 'agent-1', agentName: 'Payroll', sessionId: 's', slug: 'salaries', mode: 'edit', title: 'Salaries', headline: 'Senior paid more', highlights: [], type: 'team', content: 'Senior: 60 to 75 k.', reason: 'Raise', sources: [], baseHash: null, tags: [], spaceId: null, fingerprint: proposalFingerprint({ slug: 'salaries', content: 'Senior: 60 to 75 k.' }) })
+        expect(await before(tom)).toBe(tomBefore)
+        expect(await before(lea)).toBe(leaBefore + 1)
+    })
+
+    it('refuses a reader it cannot read', async () => {
+        expect((await app.request('/brain/pages', { headers: { 'x-rerun-brain-reader': '{nope' } })).status).toBe(400)
+    })
+})

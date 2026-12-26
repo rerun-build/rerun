@@ -15,6 +15,8 @@ export type BrainSearchOptions = {
     onlySpaceId?: string
     // The searching coworker's Box: its pages come first at equal relevance.
     preferSpaceId?: string | null
+    // The pages the reader may not open (hiddenSlugs): never found, never related.
+    hidden?: ReadonlySet<string>
 }
 export type BrainSearchResult = { hits: BrainHit[]; related: BrainPageRef[] }
 
@@ -32,7 +34,7 @@ function addRanked(scores: Map<string, number>, ids: string[]): void {
     ids.forEach((id, rank) => scores.set(id, (scores.get(id) ?? 0) + 1 / (RRF_K + rank + 1)))
 }
 
-function pageFilter({ tags, onlySpaceId }: BrainSearchOptions): { sql: string; args: string[] } {
+function pageFilter({ tags, onlySpaceId, hidden }: BrainSearchOptions): { sql: string; args: string[] } {
     const clauses: string[] = []
     const args: string[] = []
     if (tags?.length) {
@@ -42,6 +44,10 @@ function pageFilter({ tags, onlySpaceId }: BrainSearchOptions): { sql: string; a
     if (onlySpaceId) {
         clauses.push('p.space_id = ?')
         args.push(onlySpaceId)
+    }
+    if (hidden?.size) {
+        clauses.push(`p.slug NOT IN (${[...hidden].map(() => '?').join(', ')})`)
+        args.push(...hidden)
     }
     return { sql: clauses.join(' AND '), args }
 }
@@ -111,21 +117,23 @@ export async function searchBrain(query: string, options: BrainSearchOptions = {
                 .map(r => r.passage),
         }))
 
-    return { hits, related: await relatedPages(hits.map(h => h.slug)) }
+    return { hits, related: await relatedPages(hits.map(h => h.slug), options.hidden) }
 }
 
 // One hop along the [[links]], both ways: the page about a customer surfaces the competitor it is
 // compared to even when the query only matched the customer.
-async function relatedPages(slugs: string[]): Promise<BrainPageRef[]> {
+async function relatedPages(slugs: string[], hidden: ReadonlySet<string> = new Set()): Promise<BrainPageRef[]> {
     if (slugs.length === 0) return []
     const client = await getBrainDb()
+    const left = [...slugs, ...hidden]
     const marks = slugs.map(() => '?').join(', ')
+    const leftMarks = left.map(() => '?').join(', ')
     const rs = await client.execute({
         sql: `SELECT DISTINCT p.slug, p.title FROM brain_links l
               JOIN brain_pages p ON p.slug = CASE WHEN l.from_slug IN (${marks}) THEN l.to_slug ELSE l.from_slug END
-              WHERE (l.from_slug IN (${marks}) OR l.to_slug IN (${marks})) AND p.slug NOT IN (${marks})
+              WHERE (l.from_slug IN (${marks}) OR l.to_slug IN (${marks})) AND p.slug NOT IN (${leftMarks})
               ORDER BY p.title LIMIT ?`,
-        args: [...slugs, ...slugs, ...slugs, ...slugs, MAX_RELATED],
+        args: [...slugs, ...slugs, ...slugs, ...left, MAX_RELATED],
     })
     return rs.rows.map(r => ({ slug: String(r.slug), title: String(r.title) }))
 }

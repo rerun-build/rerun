@@ -45,6 +45,14 @@ export const BRAIN_DB_MIGRATIONS: SqliteMigration[] = [
         id: 'forget-deleted-page-history',
         up: frozen.forgetDeletedPageHistory,
     },
+    {
+        // Who reads each page, the index's copy of its frontmatter: null is the whole workspace, which
+        // every page written before was. An older engine opening the file ignores the column and shows
+        // every page to everyone.
+        version: 7,
+        id: 'brain-page-access',
+        up: frozen.brainPageAccess,
+    },
 ]
 
 export const BRAIN_DB_VERSION = latestVersion(BRAIN_DB_MIGRATIONS)

@@ -6,7 +6,7 @@ const boxes = [
     { id: 'sales', name: 'Sales' },
     { id: 'support', name: null },
 ]
-const page = (slug: string, spaceId: string | null): BrainPageSummary => ({ slug, title: slug, type: 'note', hash: slug, updatedAt: '', updatedBy: 'user:theo', tags: [], createdBy: null, spaceId })
+const page = (slug: string, spaceId: string | null): BrainPageSummary => ({ slug, title: slug, type: 'note', hash: slug, updatedAt: '', updatedBy: 'user:theo', tags: [], createdBy: null, spaceId, access: null })
 const file = (path: string, spaceId: string | null): BrainFileMeta => ({ path, kind: 'file', tags: [], createdBy: 'user:theo', spaceId, createdAt: '' })
 
 describe('filing in the Brain', () => {

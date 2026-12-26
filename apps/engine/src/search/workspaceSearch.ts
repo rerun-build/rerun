@@ -2,9 +2,9 @@ import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { basename, relative, sep } from 'node:path'
 import type { Client } from '@libsql/client'
-import { snippetAround, WORKSPACE_SEARCH_HITS_PER_SOURCE, type WorkspaceSearchHit, type WorkspaceSearchResult } from '@rerun/contracts'
+import { EVERY_PAGE, snippetAround, type BrainPageReader, WORKSPACE_SEARCH_HITS_PER_SOURCE, type WorkspaceSearchHit, type WorkspaceSearchResult } from '@rerun/contracts'
 import { agentExists } from '../agents/loader.js'
-import { listPageFiles } from '../brain/pages.js'
+import { hiddenSlugs, listPageFiles } from '../brain/pages.js'
 import { isPathSegment, sharedDir, soulPath, workspaceDir } from '../config/paths.js'
 import { AGENT_HIDDEN_TABLES, agentDbExists, getAgentDb } from '../db/agentDb.js'
 import { getSharedDb, sharedDbExists, SHARED_HIDDEN_TABLES } from '../db/sharedDb.js'
@@ -83,9 +83,11 @@ async function searchFiles(run: SearchRun, agentIds: string[]): Promise<Workspac
     return hits
 }
 
-async function searchBrainPages(run: SearchRun): Promise<WorkspaceSearchHit[]> {
+async function searchBrainPages(run: SearchRun, reader: BrainPageReader): Promise<WorkspaceSearchHit[]> {
     const hits: WorkspaceSearchHit[] = []
+    const hidden = await hiddenSlugs(reader)
     for (const page of await listPageFiles()) {
+        if (hidden.has(page.slug)) continue
         if (hits.length >= run.limit || timeIsUp(run)) break
         const match = firstMatchingLine(page.content, run.needle)
         if (match) hits.push({ kind: 'brain', slug: page.slug, title: page.title, snippet: snippetAround(match.text, run.needle) })
@@ -125,9 +127,9 @@ async function searchTables(run: SearchRun, agentIds: string[]): Promise<Workspa
 // A source that fails (a corrupt database, a file gone mid-read) leaves the others standing.
 const settle = (search: Promise<WorkspaceSearchHit[]>) => search.catch(() => [] as WorkspaceSearchHit[])
 
-export async function searchWorkspace(query: string, requestedAgentIds: string[], limit = WORKSPACE_SEARCH_HITS_PER_SOURCE): Promise<WorkspaceSearchResult> {
+export async function searchWorkspace(query: string, requestedAgentIds: string[], limit = WORKSPACE_SEARCH_HITS_PER_SOURCE, reader: BrainPageReader = EVERY_PAGE): Promise<WorkspaceSearchResult> {
     const run: SearchRun = { needle: query.trim().toLowerCase(), limit, deadline: Date.now() + BUDGET_MS, outOfTime: false }
     const agentIds = [...new Set(requestedAgentIds)].filter(id => isPathSegment(id) && agentExists(id))
-    const sources = await Promise.all([searchSouls(run, agentIds), searchSkills(run, agentIds), searchFiles(run, agentIds), searchBrainPages(run), searchTables(run, agentIds)].map(settle))
+    const sources = await Promise.all([searchSouls(run, agentIds), searchSkills(run, agentIds), searchFiles(run, agentIds), searchBrainPages(run, reader), searchTables(run, agentIds)].map(settle))
     return { hits: sources.flat(), truncated: run.outOfTime }
 }

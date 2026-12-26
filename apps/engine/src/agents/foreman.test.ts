@@ -269,7 +269,7 @@ describe('foreman', () => {
         expect(prompt).toContain('<shared_database>')
         expect(prompt).toContain('<operating_notes>')
         expect(prompt).toContain('<company_brain>')
-        expect(foremanBrainTools().brain_write!.description).toContain('brain_write the complete new version')
+        expect(foremanBrainTools({ agent: { id: 'foreman', config: { name: 'Chief of Staff', kind: 'foreman' } } } as never).brain_write!.description).toContain('brain_write the complete new version')
         expect(prompt).not.toContain('You cannot write the brain.')
         expect(prompt).toContain('<skills>')
         expect(prompt).toContain('skill_propose')

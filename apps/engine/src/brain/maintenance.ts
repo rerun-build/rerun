@@ -1,7 +1,7 @@
 import { getBrainDb } from '../db/brainDb.js'
 import { logger } from '../lib/logger.js'
 import { embedPendingChunks } from './embedding.js'
-import { indexPage, listPageFiles, unindexPage } from './pages.js'
+import { accessJson, indexPage, listPageFiles, unindexPage } from './pages.js'
 
 const MAINTENANCE_INTERVAL_MS = 10 * 60 * 1000
 
@@ -13,15 +13,17 @@ export async function syncBrainIndex(): Promise<{ reindexed: number; removed: nu
     const client = await getBrainDb()
     const [files, rs, unchunked] = await Promise.all([
         listPageFiles(),
-        client.execute('SELECT slug, hash FROM brain_pages'),
+        client.execute('SELECT slug, hash, access_json FROM brain_pages'),
         client.execute('SELECT slug FROM brain_pages WHERE slug NOT IN (SELECT slug FROM brain_chunks)'),
     ])
     const indexed = new Map(rs.rows.map(r => [String(r.slug), String(r.hash)]))
+    // Who reads a page moves neither its hash, so an access changed by hand is caught on its own.
+    const accessOf = new Map(rs.rows.map(r => [String(r.slug), r.access_json == null ? null : String(r.access_json)]))
     // An empty page indexed before it got a chunk of its own keeps its hash, so only this finds it.
     const withoutChunks = new Set(unchunked.rows.map(r => String(r.slug)))
     let reindexed = 0
     for (const file of files) {
-        if (indexed.get(file.slug) !== file.hash || withoutChunks.has(file.slug)) {
+        if (indexed.get(file.slug) !== file.hash || withoutChunks.has(file.slug) || accessOf.get(file.slug) !== accessJson(file.access)) {
             await indexPage(file)
             reindexed++
         }

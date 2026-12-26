@@ -166,9 +166,11 @@ export async function listProposals(status?: BrainProposalStatus, limit = 100): 
     return rows.map(r => toBrainProposal(r, current.get(r.slug) ?? null))
 }
 
-export async function countOpenProposals(): Promise<number> {
+// `hidden`: the pages the reader may not open (hiddenSlugs), whose proposals they never see.
+export async function countOpenProposals(hidden: ReadonlySet<string> = new Set()): Promise<number> {
     const client = await getBrainDb()
-    const rs = await client.execute("SELECT COUNT(*) AS n FROM brain_proposals WHERE status = 'proposed'")
+    const left = [...hidden]
+    const rs = await client.execute({ sql: `SELECT COUNT(*) AS n FROM brain_proposals WHERE status = 'proposed'${left.length ? ` AND slug NOT IN (${left.map(() => '?').join(', ')})` : ''}`, args: left })
     return Number(rs.rows[0]?.n ?? 0)
 }
 
