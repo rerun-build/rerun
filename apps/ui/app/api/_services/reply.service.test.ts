@@ -132,6 +132,15 @@ describe('replyToConversation', () => {
         expect(recordMessageSent).toHaveBeenCalledWith('conv-1', member, expect.stringContaining('**APPROVED**'))
     })
 
+    it('runs with the rights it is given instead of the actor’s, for someone the actor only stands in for', async () => {
+        const admin = { kind: 'user', userId: 'u-1', workspaceId: 7, role: 'admin', boxScope: 'all' } as const
+        await replyAs(admin, { id: 'u-1', name: 'Paul (Telegram)' }, 'conv-1', { action: 'approve', toolCallId: 'call-1' }, { person: { callableAgentIds: ['box-mate'] }, privateSetup: true })
+        const body = engineChat.mock.calls[0][2]
+        expect(body).toMatchObject({ callableAgentIds: ['box-mate'], privateSetup: true })
+        expect(body).not.toHaveProperty('permissions')
+        expect(body).not.toHaveProperty('hubToken')
+    })
+
     it('answers a card with conversations.answer and sends a message of its own with coworkers.use', async () => {
         vi.mocked(resolveAgentTarget).mockClear()
         await replyToConversation(ctx, 'conv-1', { action: 'approve', toolCallId: 'call-1' })
