@@ -7,6 +7,12 @@ import { PanelDialogContent } from '@/components/dialogs/PanelDialogContent'
 import { Dialog, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import type { AppConnectionView, AppSlug, AppsOverview } from '@/lib/apps/types'
+import { cn } from '@/lib/utils'
+
+// Over a paid app's hero, the dialog's close button sits inside the card, white on a dark chip that
+// still reads if the card scrolls away from under it.
+const CLOSE_OVER_HERO =
+    '[&:has([data-paid-app-hero])_[data-slot=dialog-close]]:top-5 [&:has([data-paid-app-hero])_[data-slot=dialog-close]]:end-5 [&:has([data-paid-app-hero])_[data-slot=dialog-close]]:rounded-full [&:has([data-paid-app-hero])_[data-slot=dialog-close]]:bg-black/25 [&:has([data-paid-app-hero])_[data-slot=dialog-close]]:text-white [&:has([data-paid-app-hero])_[data-slot=dialog-close]]:hover:bg-black/40 [&:has([data-paid-app-hero])_[data-slot=dialog-close]]:hover:text-white'
 
 export type PaidAppHeader = { title: ReactNode; description?: ReactNode; onBack?: () => void; backLabel?: string }
 
@@ -28,7 +34,7 @@ type PaidAppDialogFrameProps = {
 export function PaidAppDialogFrame({ slug, name, hiddenDescription, open, onOpenChange, header, stepKey, depth, children }: PaidAppDialogFrameProps) {
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <PanelDialogContent className="sm:h-[min(42rem,88dvh)] sm:max-w-xl">
+            <PanelDialogContent className={cn('sm:h-[min(42rem,88dvh)] sm:max-w-xl', CLOSE_OVER_HERO)}>
                 {header ? (
                     <DialogHeaderBar icon={<AppIcon slug={slug} size="md" />} {...header} page={{ key: stepKey, depth }} />
                 ) : (

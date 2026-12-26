@@ -91,6 +91,10 @@
                 "slack_slot": {
                     "label": "Slack Pro",
                     "info": "A Coworker joins your Slack as its own app. Mention it or DM it, it answers in the thread."
+                },
+                "telegram_slot": {
+                    "label": "Telegram Pro",
+                    "info": "A Coworker gets its own Telegram bot. Write or send a voice note, in private or in a group, it answers in the same chat."
                 }
             }
         },

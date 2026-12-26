@@ -20,7 +20,7 @@ export function PaidAppHero({ slug, icon, pitch, children }: { slug: AppSlug; ic
     const t = useTranslations('apps')
     const { name, providerLabel, bandColors } = appInfo(slug)
     return (
-        <div className="dark relative isolate overflow-hidden rounded-2xl text-white">
+        <div data-paid-app-hero className="dark relative isolate overflow-hidden rounded-2xl text-white">
             <ShaderBand colors={bandColors} fade={false} className="-z-10" />
             <motion.div {...MOTION.rise} className="flex flex-col items-center gap-3 px-5 pt-10 pb-8 text-center max-sm:pt-8 sm:px-8">
                 <LinkedPair
