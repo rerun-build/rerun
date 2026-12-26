@@ -3,7 +3,9 @@
         "top.title": "H1 of rerun.build/affiliates, two lines from the tablet up. \"rate\" is the commission already written as a percentage, e.g. \"30%\", shown in a violet chip; <life> is underlined with a hand-drawn stroke.",
         "simulator.proMath": "Under the simulator's amount. \"price\" is what one Pro customer pays per payment, \"earned\" the affiliate's share of it, both already formatted, e.g. \"$29\" and \"$8.70\".",
         "simulator.whiteLabelMath": "Under the simulator's amount. \"total\" is what one agency pays a month, \"each\" the price of one client workspace at that count, both already formatted.",
-        "steps.items.paid.line": "\"rate\" is the commission already written as a percentage, e.g. \"30%\"."
+        "steps.items.paid.line": "\"rate\" is the commission already written as a percentage, e.g. \"30%\".",
+        "pays.title": "Title of the section of rerun.build/affiliates that shows what each payment earns, on two lines. \"rate\" is the commission already written as a percentage, e.g. \"30%\", in a violet chip; <life> is underlined with a hand-drawn stroke.",
+        "pays.yours": "Inside the violet part of a column that stands for one payment: the affiliate's share, e.g. \"30% yours\"."
     },
     "top": {
         "label": "Affiliate program",
@@ -47,5 +49,18 @@
         "pending": "Pending",
         "available": "Available",
         "payout": "Payout"
+    },
+    "pays": {
+        "title": "<line>They pay, <number>{rate}</number> is yours,</line> <line><life>for life</life>.</line>",
+        "offers": "Pro or white label, monthly or yearly.",
+        "addOns": "Add-ons are not included.",
+        "proMonthly": "Pro, monthly",
+        "proYearly": "Pro, yearly",
+        "whiteLabel": "White label",
+        "period": "{interval, select, yearly {a year} other {a month}}",
+        "yours": "{rate} yours",
+        "workspaces": "client workspaces",
+        "termsLink": "Read the full affiliate terms",
+        "button": "Become an affiliate"
     }
 }
