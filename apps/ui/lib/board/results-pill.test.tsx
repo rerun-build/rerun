@@ -37,8 +37,11 @@ async function renderTile(overrides: Partial<IsoAgent>, results: typeof RESULTS 
     // The countdown reads its clock once mounted, on the next tick.
     await act(async () => new Promise(resolve => setTimeout(resolve, 0)))
     const flag = [...container.querySelectorAll('svg')].find(icon => GREEN_FLAG.test(icon.getAttribute('style') ?? ''))
-    const hands = container.querySelectorAll('.text-info')
-    return { pill: flag?.closest('.iso-buddy-label') ?? null, hands, flagged: !!flag }
+    const hands = container.querySelectorAll('.text-info, .buddy-act-hand')
+    const pill = flag?.closest('.iso-buddy-label') ?? null
+    // The icons of the coworker's own label (its name, its pinned status), the pill left out.
+    const labelIcons = [...container.querySelectorAll('.iso-buddy-label')].filter(label => label !== pill).flatMap(label => [...label.querySelectorAll('svg')])
+    return { pill, hands, flagged: !!flag, labelIcons }
 }
 
 describe('the green pill of what a coworker finished', () => {
@@ -49,10 +52,11 @@ describe('the green pill of what a coworker finished', () => {
     })
 
     it('stays above a coworker waiting on the member, with the hand inside it', async () => {
-        const { pill, flagged, hands } = await renderTile({ status: 'waiting_human' })
+        const { pill, flagged, hands, labelIcons } = await renderTile({ status: 'waiting_human' })
         expect(flagged).toBe(true)
         expect(hands).toHaveLength(1)
         expect(pill?.contains(hands[0])).toBe(true)
+        expect(labelIcons).toHaveLength(0)
     })
 
     it('keeps the next run off a coworker waiting on the member, as before', async () => {
@@ -63,9 +67,22 @@ describe('the green pill of what a coworker finished', () => {
     })
 
     it('leaves the hand alone when the waiting coworker has nothing new', async () => {
-        const { pill, hands } = await renderTile({ status: 'waiting_human' }, null)
+        const { pill, hands, labelIcons } = await renderTile({ status: 'waiting_human' }, null)
         expect(pill).toBeNull()
         expect(hands).toHaveLength(1)
+        expect(labelIcons).toHaveLength(0)
+    })
+
+    it('takes the place of what the coworker holds over its head, its next run as well', async () => {
+        const held = () => container.querySelectorAll('.buddy-act-held')
+        await renderTile({ status: 'working' }, null)
+        expect(held()).toHaveLength(1)
+        await renderTile({ status: 'working' }, null, IN_TWO_HOURS)
+        expect(held()).toHaveLength(0)
+        await renderTile({ status: 'idle' }, null)
+        expect(held()).toHaveLength(1)
+        await renderTile({ status: 'idle' })
+        expect(held()).toHaveLength(0)
     })
 
     it('is not drawn on a switched-off coworker', async () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { englishTranslator } from '@/lib/i18n/english-translator'
-import { liveActivityLabel, stepGroupShowsActivity } from './agent-chat-loader'
+import { endsOnAnswer, isWriting, liveActivityLabel, stepGroupShowsActivity } from './agent-chat-loader'
 
 const copy = { t: englishTranslator('chat.activity'), subRuns: englishTranslator('subRuns'), toolLabel: (name: string) => (name === 'web_search' ? 'Web Search' : name) }
 type Parts = NonNullable<Parameters<typeof liveActivityLabel>[0]>['parts']
@@ -122,5 +122,29 @@ describe('stepGroupShowsActivity', () => {
             { type: 'data-delegate', id: 'call-5', data: { tasks: [{ title: 'A', status: 'running', steps: 1 }] } },
         ])
         expect(stepGroupShowsActivity(delegation)).toBe(false)
+    })
+
+    it('holds through the empty text a model opens beside each tool call', () => {
+        const running = assistant([
+            { type: 'tool-shell_exec', toolCallId: 'call-6', state: 'input-available' },
+            { type: 'text', text: '', state: 'done' },
+            { type: 'reasoning', text: '', state: 'done' },
+            { type: 'data-usage' },
+        ])
+        expect(stepGroupShowsActivity(running)).toBe(true)
+        expect(endsOnAnswer(running)).toBe(false)
+        expect(liveActivityLabel(running, copy)).toBe('Running shell_exec')
+    })
+})
+
+describe('isWriting and endsOnAnswer', () => {
+    it('tell the words coming in from the words that close the message', () => {
+        const writing = assistant([{ type: 'dynamic-tool', toolName: 'fs_read', toolCallId: 'call-1', state: 'output-available' }, { type: 'text', state: 'streaming' }])
+        const answered = assistant([{ type: 'dynamic-tool', toolName: 'fs_read', toolCallId: 'call-1', state: 'output-available' }, { type: 'text', text: 'Here it is.', state: 'done' }, { type: 'data-usage' }])
+        const stoppedOnTool = assistant([{ type: 'text', state: 'done' }, { type: 'dynamic-tool', toolName: 'fs_read', toolCallId: 'call-1', state: 'output-error' }])
+        expect([isWriting(writing), endsOnAnswer(writing)]).toEqual([true, true])
+        expect([isWriting(answered), endsOnAnswer(answered)]).toEqual([false, true])
+        expect([isWriting(stoppedOnTool), endsOnAnswer(stoppedOnTool)]).toEqual([false, false])
+        expect(endsOnAnswer({ role: 'user', parts: [{ type: 'text' }] })).toBe(false)
     })
 })

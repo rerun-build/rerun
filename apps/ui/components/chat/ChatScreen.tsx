@@ -1,10 +1,10 @@
 'use client'
 
 import { AnimatePresence } from 'motion/react'
-import { useCallback, useState, type ReactNode, type RefObject } from 'react'
+import { useCallback, useLayoutEffect, useMemo, useState, type ReactNode, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslations } from 'next-intl'
-import { FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, runUsesScreen } from '@rerun/contracts'
 
 import type { TakeoverRequestState } from '@/components/chat/TakeoverAsk'
 import { DesktopScreenLoader } from '@/components/desktop/DesktopScreenLoader'
@@ -20,6 +20,16 @@ import { type TakeoverAskInput, useTakeoverRequest } from '@/hooks/useTakeoverRe
 import { useBoardStore } from '@/stores/board.store'
 import { useDesktopStore } from '@/stores/desktop.store'
 
+// Whether a coworker's thread asks for its screen (its run works on it, or it asks to hand over), and
+// whether the screen itself is drawn there rather than its fallback: it then stands in for the line under
+// the thread, and the coworker stays by its steps.
+export function useChatScreenSlot(messages: Parameters<typeof runUsesScreen>[0], running: boolean, takeoverAsked: boolean) {
+    const runOnScreen = useMemo(() => runUsesScreen(messages), [messages])
+    const [onThread, setOnThread] = useState(false)
+    const shown = (running && runOnScreen) || takeoverAsked
+    return { shown, onThread: shown && onThread, setOnThread }
+}
+
 type ChatScreenProps = {
     agentId: string
     // Whether this conversation is the one on screen: a hidden one keeps its takeover but no connection.
@@ -34,6 +44,8 @@ type ChatScreenProps = {
     arriveRef?: RefObject<HTMLDivElement | null>
     // What the thread shows instead when there is no screen to show: the run's activity loader.
     fallback: ReactNode
+    // Told whether the screen itself is in the thread, rather than its fallback.
+    onScreenOnThread?: (shown: boolean) => void
 }
 
 // The coworker's screen as the last block of the run that uses it, with the takeover it asks for.
@@ -46,9 +58,9 @@ export function ChatScreen({ agentId, active, takeoverAsk, onTakeoverDone, onTak
     return <ScreenBlock agentId={agentId} takeover={takeover} {...block} />
 }
 
-type ScreenBlockProps = Pick<ChatScreenProps, 'agentId' | 'site' | 'scroller' | 'floatingHost' | 'arriveRef' | 'fallback'> & { takeover: TakeoverRequestState | undefined }
+type ScreenBlockProps = Pick<ChatScreenProps, 'agentId' | 'site' | 'scroller' | 'floatingHost' | 'arriveRef' | 'fallback' | 'onScreenOnThread'> & { takeover: TakeoverRequestState | undefined }
 
-function ScreenBlock({ agentId, site, takeover, scroller, floatingHost, arriveRef, fallback }: ScreenBlockProps) {
+function ScreenBlock({ agentId, site, takeover, scroller, floatingHost, arriveRef, fallback, onScreenOnThread }: ScreenBlockProps) {
     const t = useTranslations('chat.screen')
     const { screen, onDisconnect } = useAgentScreen(agentId)
     const openDesktop = useDesktopStore(s => s.openDesktop)
@@ -68,7 +80,13 @@ function ScreenBlock({ agentId, site, takeover, scroller, floatingHost, arriveRe
     const takeControl = () => (takeover ? takeover.onOpen() : openDesktop(agentId))
     const live = screen.status === 'live'
     const unavailable = screen.status === 'error' || screen.status === 'disconnected'
-    if (unavailable && !takeover) return fallback
+    const shown = !unavailable || !!takeover
+    useLayoutEffect(() => {
+        if (!shown) return
+        onScreenOnThread?.(true)
+        return () => onScreenOnThread?.(false)
+    }, [shown, onScreenOnThread])
+    if (!shown) return fallback
 
     return (
         <>

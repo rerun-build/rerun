@@ -22,7 +22,7 @@ import { useSentSinceIdle } from '@/components/chat/agent-chat/useSentSinceIdle'
 import { ChatActivityLoader } from '@/components/chat/ChatActivityLoader'
 import { ChatComposer, type ChatComposerHandle } from '@/components/chat/ChatComposer'
 import { useMachineComposerGate } from '@/components/machine/useMachineComposerGate'
-import { ChatScreen } from '@/components/chat/ChatScreen'
+import { ChatScreen, useChatScreenSlot } from '@/components/chat/ChatScreen'
 import { ChatTranscript } from '@/components/chat/ChatTranscript'
 import { ComposerSubscriptionCta } from '@/components/chat/ComposerSubscriptionCta'
 import { ConversationErrorNotice } from '@/components/chat/ConversationErrorNotice'
@@ -38,7 +38,6 @@ import { useMentionComputers } from '@/components/computers/useMentionComputers'
 import { SkeletonChat } from '@/components/ui/skeleton'
 import { BudgetExhaustedNotice } from '@rerun/cloud/billing.client'
 import type { QuestionFormHandle } from '@rerun/ui/chat'
-import { AgentBuddy } from '@rerun/ui/iso-grid'
 import type { CatalogEntry } from '@rerun/ui/new-agent'
 
 import { updateAgentConfigAction } from '@/app/api/_actions/agent.actions'
@@ -68,7 +67,7 @@ import { useApproverComposerGate } from '@/hooks/useApprovalApprover'
 import { cn } from '@/lib/utils'
 import { track } from '@rerun/analytics/client'
 import { isClaudePlanOffered } from '@rerun/cloud/billing'
-import { contextPercentOf, contextWindowOf, ORGANIZATION_AUTHOR_ID, QUOTE_FROM_USER, runUsesScreen, screenSite } from '@rerun/contracts'
+import { contextPercentOf, contextWindowOf, ORGANIZATION_AUTHOR_ID, QUOTE_FROM_USER, screenSite } from '@rerun/contracts'
 import { scrollFadeMask, useScrollEdges } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from 'react'
@@ -442,11 +441,10 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     const quoteSelection = useQuoteSelection({ rootRef: chatRootRef, scroller, enabled: canQuote, onQuote: quoteReply.quoteFrom })
 
     const takeoverAsk = pendingHitl?.kind === 'takeover' ? { callId: pendingHitl.toolCallId, request: pendingTakeover(pendingHitl.input) } : null
-    const runOnScreen = useMemo(() => runUsesScreen(messages), [messages])
-    // The live screen stands in for the activity loader while the run works on it.
-    const screenShown = (showLoader && runOnScreen) || !!takeoverAsk
+    const screen = useChatScreenSlot(messages, showLoader, !!takeoverAsk)
     const featureRequestConversation = useMemo(() => ({ sessionId: sessionId ?? null, scope: 'agent' as const }), [sessionId])
-    const activityLoader = showLoader && !stepGroupShowsActivity(messages.at(-1)) ? <ChatActivityLoader agentId={agentId} message={messages.at(-1)} indicator={<AgentBuddy agentId={agentId} mood="working" size={24} facing="right" />} /> : null
+    const coworkerBelow = showLoader && !stepGroupShowsActivity(messages.at(-1)) && !screen.onThread
+    const activityLoader = coworkerBelow ? <ChatActivityLoader agentId={agentId} message={messages.at(-1)} /> : null
     const modelSlot = <ModelSelector agentId={agentId} agentName={agentName} conversationId={conversationId} pickerKey={uid} {...models.selectorReports} />
     const switchModelAndContinue = features.modelPicker ? models.switchModelAndContinue : undefined
     const dockedMeeting = latestStartedMeeting(messages)
@@ -470,6 +468,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                                     sessionId={sessionId}
                                     streaming={status === 'streaming' || status === 'submitted'}
                                     showLoader={showLoader}
+                                    coworkerBelow={coworkerBelow}
                                     historyAwaited={historyAwaited}
                                     windowStart={generalWindow.windowStart}
                                     olderLeft={conversation.conversationWindow.olderLeft}
@@ -501,7 +500,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                                     <CoworkerEmptyState agentId={agentId} onSuggestion={text => sendMessage({ text })} />
                                 )}
                                 {pendingHitl && pendingHitl.kind !== 'takeover' && <AgentChatPendingHitl key={pendingHitl.toolCallId} pending={pendingHitl} agentId={agentId} agentName={agentName} sessionId={sessionId} blockRef={pendingHitlRef} questionFormRef={questionFormRef} textareaRef={inputRef} textareaProps={mentionTextareaProps} send={sendMessage} submitSpend={submitSpend} dismiss={dismissHitl} />}
-                                {screenShown && (
+                                {screen.shown && (
                                     <ChatScreen
                                         agentId={agentId}
                                         active={active}
@@ -513,9 +512,10 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                                         floatingHost={chatRoot}
                                         arriveRef={takeoverAsk ? pendingHitlRef : undefined}
                                         fallback={activityLoader}
+                                        onScreenOnThread={screen.setOnThread}
                                     />
                                 )}
-                                {!screenShown && activityLoader}
+                                {!screen.shown && activityLoader}
                                 {outOfPaidCredit && !showLoader && displayedError === null && (
                                     <Message from="assistant">
                                         {/* Paid data only runs on Rerun credit: connecting a Claude or ChatGPT plan would not buy it. */}

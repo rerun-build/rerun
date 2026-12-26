@@ -64,8 +64,9 @@ import { parseTriggerPayload } from '@/lib/triggers/trigger-payload'
 import { parseScheduledRun } from '@/lib/schedules/scheduled-run'
 import { parseVoiceMessage } from '@/lib/voice/marker'
 import { cn } from '@/lib/utils'
-import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, chatCardOf, connectCardOf, eventCardOf, messageText, parseCallEnd, parseForkedFrom, parseJobEnd, parseMeetingWake, providerSwitchSchema, parseQuote, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, skillProposalIdOf, startedComputerJobOf, startedMeetingOf, meetingNeedsMachineOf, tableRefsOfParts, toolActivityOf, toolNameOf, type EventCard, type TableRef, type TableTarget, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
+import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, chatCardOf, connectCardOf, eventCardOf, messageText, parseCallEnd, parseForkedFrom, parseJobEnd, parseMeetingWake, providerSwitchSchema, parseQuote, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, skillProposalIdOf, startedComputerJobOf, startedMeetingOf, meetingNeedsMachineOf, tableRefsOfParts, toolActivityOf, toolGestureOf, toolNameOf, type EventCard, type TableRef, type TableTarget, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
+import type { BuddyAct } from '@rerun/ui/iso-grid'
 import { BrainIcon, FoldVerticalIcon, RefreshCcwIcon, ThumbsDownIcon, ThumbsUpIcon } from '@/lib/icons'
 import { useTranslations } from 'next-intl'
 import { Fragment, isValidElement, memo, useMemo, type ReactNode } from 'react'
@@ -130,7 +131,11 @@ export type MessageViewProps = {
     // The run that wrote the message is over: nothing it delegated can still be live.
     settled?: boolean
     // Only the thread's last assistant message draws the coworker beside its steps.
-    isLastAssistant?: boolean
+    carriesCoworker?: boolean
+    // The line under the thread shows the coworker: its steps then leave it out.
+    coworkerBelow?: boolean
+    // What the coworker plays beside its steps once none runs: waiting on the person, done answering, at rest.
+    restAct?: BuddyAct
     agentId?: string
     pendingHitlToolCallId?: string
     // The custom MCP server a pending sign-in card is about: its Connect lives on that card.
@@ -207,7 +212,7 @@ export function UnderText({ children }: { children: ReactNode }) {
     return children
 }
 
-function MessageViewInner({ message, isActive = false, settled = false, isLastAssistant = false, agentId, pendingHitlToolCallId, pendingMcpSignIn, hitlCall, spentMicros, spendRunning, screenSession, onStopScreen, coworkerName, pendingAlertToolCallId, activeRunId, onStopTask: stopTaskOverride, onSendMessage, onOpenThread, onDraftReply, showQuickReplies = false, onRegenerate, onRateMessage, feedbackRating = null, rawUrlFor, readFile, sharedFiles, onOpenTable, turnTables, skillProposals, decidingProposalId, onDecideProposal, pinnedProposalIds, renderToolPart, installing, mentions, assistantLayout, createdAt, paidSources, opensThread = false, turnRunning = false, wroteNothing = false }: MessageViewProps) {
+function MessageViewInner({ message, isActive = false, settled = false, carriesCoworker = false, coworkerBelow = false, restAct = 'rest', agentId, pendingHitlToolCallId, pendingMcpSignIn, hitlCall, spentMicros, spendRunning, screenSession, onStopScreen, coworkerName, pendingAlertToolCallId, activeRunId, onStopTask: stopTaskOverride, onSendMessage, onOpenThread, onDraftReply, showQuickReplies = false, onRegenerate, onRateMessage, feedbackRating = null, rawUrlFor, readFile, sharedFiles, onOpenTable, turnTables, skillProposals, decidingProposalId, onDecideProposal, pinnedProposalIds, renderToolPart, installing, mentions, assistantLayout, createdAt, paidSources, opensThread = false, turnRunning = false, wroteNothing = false }: MessageViewProps) {
     const t = useTranslations('chat')
     const tTools = useTranslations('tools')
     const toolDisplay = useToolDisplay(agentId)
@@ -262,7 +267,7 @@ function MessageViewInner({ message, isActive = false, settled = false, isLastAs
                 const streaming = isActive && i === lastPart
                 if (!rp.text && !streaming) return null
                 const node = <ReasoningStep text={rp.text} isStreaming={streaming} />
-                return { kind: 'group-item', key: gkey, iconProps: { icon: BrainIcon }, node, status: streaming ? 'running' : 'done', runningLabel: t('steps.thinking') }
+                return { kind: 'group-item', key: gkey, iconProps: { icon: BrainIcon }, node, status: streaming ? 'running' : 'done', runningLabel: t('steps.thinking'), act: 'thinking' }
             }
             if (part.type === 'data-delegate' || part.type === 'data-call-agent') {
                 const orphan = subRuns.orphans.get((part as { id?: string }).id ?? '')
@@ -285,7 +290,7 @@ function MessageViewInner({ message, isActive = false, settled = false, isLastAs
                 const data = readCompactionData((part as { data?: unknown }).data)
                 if (!data) return null
                 const key = (part as { id?: string }).id ?? gkey
-                return { kind: 'group-item', key, iconProps: { icon: FoldVerticalIcon }, node: <CompactionStep data={data} />, status: data.status, runningLabel: t('steps.compacting') }
+                return { kind: 'group-item', key, iconProps: { icon: FoldVerticalIcon }, node: <CompactionStep data={data} />, status: data.status, runningLabel: t('steps.compacting'), act: 'thinking' }
             }
             if (part.type.startsWith('tool-') || part.type === 'dynamic-tool') {
                 const toolPart = part as { toolCallId: string; state: string; toolName?: string; input?: unknown; inputText?: string; output?: unknown; errorText?: string; type: string; approval?: { id: string } }
@@ -350,7 +355,7 @@ function MessageViewInner({ message, isActive = false, settled = false, isLastAs
                 if (toolName === 'remote_screen' && !progress && status !== 'error') {
                     const running = status === 'running'
                     const summary = screenStepSummary(toolPart.input, toolPart.output, running)
-                    return { kind: 'group-item', key, iconProps: summary.iconProps, node: <ScreenStep input={toolPart.input} output={toolPart.output} running={running} />, status: summary.status, runningLabel: toolActivityOf(toolName, toolPart.input, tTools) ?? t('activity.runningTool', { tool: toolName }) }
+                    return { kind: 'group-item', key, iconProps: summary.iconProps, node: <ScreenStep input={toolPart.input} output={toolPart.output} running={running} />, status: summary.status, runningLabel: toolActivityOf(toolName, toolPart.input, tTools) ?? t('activity.runningTool', { tool: toolName }), act: toolGestureOf(toolName, toolPart.input) }
                 }
                 const node = progress ? (
                     <SubRunBlock toolName={toolName} agentId={agentId} state={state} output={toolPart.output} errorText={toolPart.errorText} progress={progress} onStopTask={onStopTask} dense />
@@ -358,7 +363,7 @@ function MessageViewInner({ message, isActive = false, settled = false, isLastAs
                     <ToolCallStep toolName={toolName} agentId={agentId} state={state} input={toolPart.input} inputText={toolPart.inputText} output={toolPart.output} errorText={toolPart.errorText} rawUrlFor={rawUrlFor} />
                 )
                 const display = toolDisplay(toolName, toolPart.input)
-                return { kind: 'group-item', key, iconProps: display.iconProps, node, status, runningLabel: toolActivityOf(toolName, toolPart.input, tTools) ?? t('activity.runningTool', { tool: display.label }) }
+                return { kind: 'group-item', key, iconProps: display.iconProps, node, status, runningLabel: toolActivityOf(toolName, toolPart.input, tTools) ?? t('activity.runningTool', { tool: display.label }), act: toolGestureOf(toolName, toolPart.input) }
             }
             return null
         }
@@ -396,8 +401,9 @@ function MessageViewInner({ message, isActive = false, settled = false, isLastAs
         })
         flush()
         releaseUnderText()
-        // The coworker stands once in the thread, beside the last steps it took.
-        if (isLastAssistant && lastGroupAt >= 0) rendered[lastGroupAt] = { ...rendered[lastGroupAt], node: <StepGroup items={lastGroupItems} agentId={agentId} /> }
+        // The coworker stands once in the thread, beside the last steps it took, unless it is already
+        // under the thread saying what it does.
+        if (carriesCoworker && !coworkerBelow && lastGroupAt >= 0) rendered[lastGroupAt] = { ...rendered[lastGroupAt], node: <StepGroup items={lastGroupItems} agentId={agentId} act={restAct} /> }
         return rendered
     }
 
@@ -426,9 +432,10 @@ function MessageViewInner({ message, isActive = false, settled = false, isLastAs
     if (hitlReply) return <HitlReceipt reply={hitlReply} call={hitlCall} spentMicros={spentMicros} spendRunning={spendRunning} screenSession={screenSession} onStopScreen={onStopScreen} coworkerName={coworkerName} agentId={agentId} rawUrlFor={rawUrlFor} readFile={readFile} onSendMessage={onSendMessage} />
 
     const userText = attachments ? attachments.text : body
+    // The coworker at the head of the steps stands taller than its line: only the sides are clipped.
     const content = (
         <MessageTimeTooltip createdAt={inkBubble ? createdAt : undefined} side="left">
-            <MessageContent className={cn(USER_BUBBLE_SHAPE, inkBubble && USER_BUBBLE_INK, assistantSteps && assistantLayout && 'overflow-visible')} data-ink={inkBubble || undefined}>
+            <MessageContent className={cn(USER_BUBBLE_SHAPE, inkBubble && USER_BUBBLE_INK, assistantSteps && (assistantLayout ? 'overflow-visible' : 'overflow-x-clip overflow-y-visible'))} data-ink={inkBubble || undefined}>
                 {assistantSteps ? (
                     assistantLayout ? assistantLayout(assistantSteps) : assistantSteps.map(step => <Fragment key={step.key}>{step.node}</Fragment>)
                 ) : message.role === 'user' ? (

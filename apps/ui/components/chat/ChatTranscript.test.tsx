@@ -15,11 +15,11 @@ let drawCost = 0
 const drawsOf = new Map<string, number>()
 
 vi.mock('@/components/chat/MessageView', () => ({
-    MessageView: ({ message, wroteNothing }: { message: UIMessage; wroteNothing?: boolean }) => {
+    MessageView: ({ message, wroteNothing, restAct }: { message: UIMessage; wroteNothing?: boolean; restAct?: string }) => {
         clock.now += drawCost
         drawsOf.set(message.id, (drawsOf.get(message.id) ?? 0) + 1)
         const text = message.parts.map(part => (part.type === 'text' ? part.text : '')).join('')
-        return createElement('p', { 'data-id': message.id, 'data-wrote-nothing': String(wroteNothing) }, text)
+        return createElement('p', { 'data-id': message.id, 'data-wrote-nothing': String(wroteNothing), 'data-rest-act': restAct }, text)
     },
 }))
 vi.mock('@/components/agent/sheet/ThreadBranch', () => ({ ThreadBranch: () => null }))
@@ -58,6 +58,7 @@ const stableProps = {
     agentName: 'Poshmark Sharer',
     sessionId: 'session-1',
     showLoader: true,
+    coworkerBelow: true,
     historyAwaited: false,
     hitlPending: false,
     quickRepliesOpen: false,
@@ -79,9 +80,9 @@ const stableProps = {
     profileOf: () => null,
 }
 
-function Chat({ store, streaming }: { store: Store; streaming: boolean }) {
+function Chat({ store, streaming, showLoader = true }: { store: Store; streaming: boolean; showLoader?: boolean }) {
     const messages = useSyncExternalStore(store.subscribe, store.read)
-    return createElement(ChatTranscript, { messages, streaming, ...stableProps })
+    return createElement(ChatTranscript, { messages, streaming, ...stableProps, showLoader })
 }
 
 let container: HTMLDivElement
@@ -187,5 +188,18 @@ describe('ChatTranscript', () => {
 
         const wroteNothing = Object.fromEntries([...container.querySelectorAll('[data-id]')].map(node => [node.getAttribute('data-id'), node.getAttribute('data-wrote-nothing')]))
         expect(wroteNothing).toMatchObject({ wrote: 'false', failed: 'true', last: 'true' })
+    })
+
+    // RER-1723: between two tools the thread can still end on the coworker's words for a frame; it cheers
+    // only once the run is over.
+    it('has the coworker cheer an answer only once its run is over', () => {
+        const store = conversationStore([textMessage('ask', 'user', 'Search, then answer.'), textMessage('reply', 'assistant', 'I will search next.')])
+        const restAct = () => container.querySelector('[data-id="reply"]')?.getAttribute('data-rest-act')
+
+        act(() => root.render(createElement(Chat, { store, streaming: false, showLoader: true })))
+        expect(restAct()).toBe('rest')
+
+        act(() => root.render(createElement(Chat, { store, streaming: false, showLoader: false })))
+        expect(restAct()).toBe('done')
     })
 })

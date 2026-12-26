@@ -5,15 +5,16 @@ import type { ReactNode } from 'react'
 import { TextShimmer } from '@rerun/ui'
 
 import { Message, MessageContent } from '@/components/ai-elements/message'
+import { ChatFace } from '@/components/chat/ChatFace'
 import { DotSpinner } from '@/components/ui/dot-spinner'
 import { TextLoop } from '@/components/ui/text-loop'
 import { useToolDisplay } from '@/hooks/useToolDisplay'
-import { LOADING_ACTIVITIES, liveActivityLabel } from '@/lib/agent-chat-loader'
+import { LOADING_ACTIVITIES, isWriting, liveActivityLabel } from '@/lib/agent-chat-loader'
 
 type ChatActivityLoaderProps = {
     agentId?: string
     message?: Parameters<typeof liveActivityLabel>[0]
-    /** What spins left of the label. The Foreman puts its creature there, an agent keeps the dots. */
+    /** What spins left of the label: the Foreman's orb. Without it, the coworker of `agentId` thinks or writes, and with neither the dots spin. */
     indicator?: ReactNode
 }
 
@@ -30,7 +31,7 @@ export function ChatActivityLoader({ agentId, message, indicator }: ChatActivity
                 as at the top. Nothing else overflows here, the stack's `px-3` absorbs the rest. */}
             <MessageContent className="overflow-visible">
                 <div className="flex h-8 items-center gap-2">
-                    {indicator ?? <DotSpinner variant="light" size="xs" />}
+                    {indicator ?? (agentId ? <ChatFace agentId={agentId} act={isWriting(message) ? 'writing' : 'thinking'} /> : <DotSpinner variant="light" size="xs" />)}
                     {activity ? (
                         <TextShimmer className="text-sm">{activity}</TextShimmer>
                     ) : (

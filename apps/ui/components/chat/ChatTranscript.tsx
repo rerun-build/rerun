@@ -16,11 +16,12 @@ import { useTablesByTurn } from '@/hooks/useTablesByTurn'
 import type { useMessageFeedback } from '@/hooks/useMessageFeedback'
 import { useMessageTimes } from '@/hooks/useMessageTimes'
 import type { useSkillProposals } from '@/hooks/useSkillProposals'
+import { endsOnAnswer } from '@/lib/agent-chat-loader'
 import type { ComposerMention } from '@/lib/chat/composer-links'
 import { hitlCallBefore, hitlCallKind, isLatestUserMessage, screenSessionAfter, spentAfter } from '@/lib/chat/hitl-receipts'
 import { authorTurnsOf, type AuthorProfile } from '@/lib/chat/message-author'
 import { splitTurnsAtBreaks, timeBreaksOf } from '@/lib/chat/message-times'
-import { generalWindowOf, isUnwrittenCueMessage, messageText, paidDataSourcesByTurn, parseMeetingWake, placeRoutineRuns, type ConversationRoutine, type ThreadRow } from '@rerun/contracts'
+import { coworkerMessageIndex, generalWindowOf, isUnwrittenCueMessage, messageText, paidDataSourcesByTurn, parseMeetingWake, placeRoutineRuns, publishCardOf, type ConversationRoutine, type ThreadRow } from '@rerun/contracts'
 import { Appear } from '@rerun/ui/motion'
 
 type Feedback = ReturnType<typeof useMessageFeedback>
@@ -34,6 +35,8 @@ type TranscriptProps = {
     // The run of the conversation is being sent or streamed.
     streaming: boolean
     showLoader: boolean
+    // The line under the thread shows the coworker at work.
+    coworkerBelow: boolean
     historyAwaited: boolean
     // General shows nothing older than this time: what is held above it waits for the feed that has
     // read the least far back (`generalWindowStart`). Null shows everything held.
@@ -147,9 +150,11 @@ const TranscriptRow = memo(function TranscriptRow({ wrap, message, ...view }: Ro
     return wrap(message, <MessageView message={message} {...view} />)
 })
 
-const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentName, sessionId, streaming, showLoader, historyAwaited, windowStart = null, olderLeft = false, hitlPending, pendingHitlToolCallId, pendingMcpSignIn, pendingAlertToolCallId, quickRepliesOpen, activeRunId, installing, wrap, selectedId, onSendMessage, onDraftReply, onRegenerate, onRateMessage, votes, skillProposals, decidingProposalId, onDecideProposal, pinnedProposalIds, mentions, threads, onOpenThread, profileOf, routineRuns }: TranscriptProps) {
+const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentName, sessionId, streaming, showLoader, coworkerBelow, historyAwaited, windowStart = null, olderLeft = false, hitlPending, pendingHitlToolCallId, pendingMcpSignIn, pendingAlertToolCallId, quickRepliesOpen, activeRunId, installing, wrap, selectedId, onSendMessage, onDraftReply, onRegenerate, onRateMessage, votes, skillProposals, decidingProposalId, onDecideProposal, pinnedProposalIds, mentions, threads, onOpenThread, profileOf, routineRuns }: TranscriptProps) {
     const messageTimes = useMessageTimes(messages)
-    const lastAssistant = messages.findLastIndex(message => message.role === 'assistant')
+    // The web draws a published file as its card, out of the steps.
+    const coworkerAt = useMemo(() => coworkerMessageIndex(messages, part => !!publishCardOf(part)), [messages])
+    const endedOnAnswer = messages.at(-1)?.role === 'assistant' && endsOnAnswer(messages.at(-1))
     const timeBreaks = useMemo(() => timeBreaksOf(messageTimes), [messageTimes])
     const { firstMessage, placement: threadRows } = useMemo(() => generalWindowOf(messageTimes, threads ?? [], windowStart), [messageTimes, threads, windowStart])
     const authorTurns = useMemo(() => {
@@ -195,7 +200,9 @@ const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentNa
                             message={message}
                             isActive={isActive}
                             settled={!isLast || !showLoader}
-                            isLastAssistant={mi === lastAssistant}
+                            carriesCoworker={mi === coworkerAt}
+                            coworkerBelow={mi === coworkerAt && coworkerBelow}
+                            restAct={mi !== coworkerAt ? 'rest' : hitlPending ? 'waiting' : !showLoader && endedOnAnswer ? 'done' : 'rest'}
                             agentId={agentId}
                             pendingHitlToolCallId={pendingHitlToolCallId}
                             pendingMcpSignIn={pendingMcpSignIn}

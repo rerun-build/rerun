@@ -40,7 +40,8 @@ afterEach(() => {
 
 function layoutDependencies(items: StepGroupItem[]) {
     act(() => root.render(createElement(StepGroup, { items })))
-    return [...container.querySelectorAll('[data-layout="true"]')].map(icon => icon.getAttribute('data-layout-dependency'))
+    // The pill moves with its layout as well: the icons inside it are what is read.
+    return [...container.querySelectorAll('[data-layout="true"] [data-layout="true"]')].map(icon => icon.getAttribute('data-layout-dependency'))
 }
 
 // RER-1389: a reply being written renders its steps again on every update. An icon animated by its

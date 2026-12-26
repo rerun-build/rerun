@@ -26,7 +26,7 @@ function ChatWindow({ coworker, conversation, messages, composer }: { coworker: 
             <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-hidden p-4">
                 <BuddyLooksProvider looks={CAST_LOOKS}>
                     {messages.map((message, index) => (
-                        <MessageView key={message.id} message={message} agentId={coworker.id} settled isLastAssistant={index === messages.length - 1} />
+                        <MessageView key={message.id} message={message} agentId={coworker.id} settled carriesCoworker={index === messages.length - 1} />
                     ))}
                 </BuddyLooksProvider>
             </div>

@@ -117,7 +117,13 @@ vi.mock('@/components/chat/ActionApprovalBlock', () => ({ ActionApprovalBlock: (
 vi.mock('@/components/chat/AlertBlock', () => ({ AlertBlock: () => h('div', { 'data-alert': '' }) }))
 vi.mock('@/components/chat/McpSignInBlock', () => ({ McpSignInBlock: () => h('div', { 'data-hitl': 'mcp' }) }))
 vi.mock('@/components/chat/SecretRequestBlock', () => ({ SecretRequestBlock: () => h('div', { 'data-hitl': 'secret' }) }))
-vi.mock('@/components/chat/ChatScreen', () => ({ ChatScreen: () => h('div', { 'data-screen': '' }) }))
+vi.mock('@/components/chat/ChatScreen', async () => {
+    const { runUsesScreen } = await import('@rerun/contracts')
+    return {
+        ChatScreen: () => h('div', { 'data-screen': '' }),
+        useChatScreenSlot: (messages: Parameters<typeof runUsesScreen>[0], running: boolean, takeoverAsked: boolean) => ({ shown: (running && runUsesScreen(messages)) || takeoverAsked, onThread: false, setOnThread: () => {} }),
+    }
+})
 vi.mock('@/components/chat/ComposerSubscriptionCta', () => ({ ComposerSubscriptionCta: () => null }))
 vi.mock('@/components/chat/InstallGate', () => ({ InstallGate: () => h('div', { 'data-install-gate': '' }) }))
 vi.mock('@/components/chat/SkillProposalDock', () => ({ SkillProposalDock: () => null }))
