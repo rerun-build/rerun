@@ -297,6 +297,7 @@
         "unreachable": "Motorul acestui coworker nu a putut fi contactat.",
         "updateFailed": "Actualizarea a eșuat",
         "lockedByKind": "Chief of Staff păstrează mereu această capabilitate.",
+        "soundNeedsChatgpt": "Disponibil cu un abonament ChatGPT",
         "unavailableTitle": "Capabilități indisponibile",
         "intro": "Alegeți ce poate face acest coworker. Modificările se aplică la următoarea rulare.",
         "about": "Despre {capability}",
@@ -430,6 +431,11 @@
                 "label": "Folosirea computerelor asociate",
                 "blurb": "Lucrează pe PC-urile asociate de colegi",
                 "help": "Permite coworkerului să execute comenzi, să citească și să scrie fișiere și să pornească sarcini lungi pe computerele asociate spațiului de lucru din aplicația desktop {brand}, numite cu #. Fiecare comandă și fiecare dosar din afara celor permise așteaptă acordul persoanei din chat, cu excepția cazului în care proprietarul computerului a decis altfel."
+            },
+            "sound": {
+                "label": "Sound",
+                "blurb": "Muzică, efecte și voci",
+                "help": "Permite coworkerului să creeze efecte sonore, ambianțe, muzică instrumentală și voci cu OpenAI Sound, salvate în fișierele sale și redate în chat. Doar planuri ChatGPT plătite, fiecare generare se scade din plan, fără cântece și fără voce cântată."
             },
             "meetings": {
                 "label": "Intrare în apeluri",

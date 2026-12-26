@@ -297,6 +297,7 @@
         "unreachable": "Không thể kết nối với engine của coworker này.",
         "updateFailed": "Cập nhật không thành công",
         "lockedByKind": "Chief of Staff luôn giữ mục này.",
+        "soundNeedsChatgpt": "Có sẵn với gói đăng ký ChatGPT",
         "unavailableTitle": "Chưa có khả năng nào",
         "intro": "Chọn những gì coworker này có thể làm. Thay đổi áp dụng từ lượt chạy tiếp theo.",
         "about": "Về {capability}",
@@ -430,6 +431,11 @@
                 "label": "Dùng máy tính đã liên kết",
                 "blurb": "Làm việc trên các máy tính mọi người đã liên kết",
                 "help": "Cho phép coworker chạy lệnh, đọc và ghi tệp và bắt đầu các tác vụ dài trên những máy tính mà mọi người đã liên kết với workspace từ ứng dụng desktop {brand}, được gọi bằng #. Mỗi lệnh và mỗi thư mục nằm ngoài danh sách cho phép đều chờ người trong chat đồng ý, trừ khi chủ máy đã quy định khác."
+            },
+            "sound": {
+                "label": "Sound",
+                "blurb": "Nhạc, hiệu ứng và giọng nói",
+                "help": "Cho phép coworker tạo hiệu ứng âm thanh, âm thanh nền, nhạc không lời và giọng nói bằng OpenAI Sound, được lưu trong tệp của coworker và phát ngay trong chat. Chỉ dành cho gói ChatGPT trả phí, mỗi lần tạo được trừ vào gói, không có bài hát hay giọng hát."
             },
             "meetings": {
                 "label": "Tham gia cuộc gọi",

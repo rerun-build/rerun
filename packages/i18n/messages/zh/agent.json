@@ -297,6 +297,7 @@
         "unreachable": "无法连接此同事的引擎。",
         "updateFailed": "更新失败",
         "lockedByKind": "Chief of Staff 始终保留此项。",
+        "soundNeedsChatgpt": "订阅 ChatGPT 后可用",
         "unavailableTitle": "能力不可用",
         "intro": "选择此同事可以做什么。更改将在下次运行时生效。",
         "about": "关于{capability}",
@@ -430,6 +431,11 @@
                 "label": "使用已关联的电脑",
                 "blurb": "在成员关联的电脑上工作",
                 "help": "允许同事在成员通过 {brand} 桌面应用关联到工作区的电脑上运行命令、读写文件和启动长时间任务，这些电脑以 # 命名。每条命令以及允许范围之外的每个文件夹，都需要聊天中的相关人员同意，除非电脑的所有者另有设置。"
+            },
+            "sound": {
+                "label": "Sound",
+                "blurb": "音乐、音效和语音",
+                "help": "让同事使用 OpenAI Sound 制作音效、环境音、器乐和语音，保存在其文件中并在聊天中播放。仅限 ChatGPT 付费套餐，每次生成都会计入套餐用量，不支持歌曲和演唱。"
             },
             "meetings": {
                 "label": "加入通话",

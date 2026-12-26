@@ -297,6 +297,7 @@
         "unreachable": "Kon de engine van deze coworker niet bereiken.",
         "updateFailed": "Bijwerken mislukt",
         "lockedByKind": "De Chief of Staff houdt deze altijd.",
+        "soundNeedsChatgpt": "Beschikbaar met een ChatGPT-abonnement",
         "unavailableTitle": "Mogelijkheden niet beschikbaar",
         "intro": "Kies wat deze coworker kan doen. Wijzigingen gelden vanaf de volgende run.",
         "about": "Over {capability}",
@@ -430,6 +431,11 @@
                 "label": "Gekoppelde computers gebruiken",
                 "blurb": "Werken op de pc's die mensen koppelden",
                 "help": "Laat de coworker commando's uitvoeren, bestanden lezen en schrijven en lange taken starten op de computers die mensen vanuit de {brand}-desktop-app aan de workspace koppelden, genoemd met #. Elk commando en elke map buiten de toegestane wacht op een ja van de persoon in de chat, tenzij de eigenaar van de computer anders heeft ingesteld."
+            },
+            "sound": {
+                "label": "Sound",
+                "blurb": "Muziek, effecten en stemmen",
+                "help": "Laat de coworker met OpenAI Sound geluidseffecten, sferen, instrumentale muziek en stemmen maken, opgeslagen in zijn bestanden en afgespeeld in de chat. Alleen betaalde ChatGPT-abonnementen, elke generatie telt mee in het abonnement, en geen liedjes of zang."
             },
             "meetings": {
                 "label": "Gesprekken joinen",

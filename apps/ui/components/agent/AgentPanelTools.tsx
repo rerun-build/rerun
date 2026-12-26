@@ -15,7 +15,7 @@ import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { ENGINE_SELF_IMPROVEMENT_KEYS } from '@/lib/engine/constants'
 import type { EngineSelfImprovement, EngineToolFamily } from '@/lib/engine/types'
 import type { SuccessResult } from '@/lib/i18n/action-error'
-import { ActivityIcon, BrainIcon, CalendarClockIcon, CameraIcon, CardsIcon, CircleCheckIcon, CoinsIcon, CompassIcon, DatabaseIcon, FolderIcon, GaugeIcon, GlobeIcon, InfoIcon, LayersIcon, Loader2Icon, LockIcon, type LucideIcon, MessageCircleQuestionIcon, MonitorIcon, QuickReplyIcon, TerminalIcon, UserPlus, UsersIcon, WandSparklesIcon, WebhookIcon, WrenchIcon } from '@/lib/icons'
+import { ActivityIcon, AudioWaveformIcon, BrainIcon, CalendarClockIcon, CameraIcon, CardsIcon, CircleCheckIcon, CoinsIcon, CompassIcon, DatabaseIcon, FolderIcon, GaugeIcon, GlobeIcon, InfoIcon, LayersIcon, Loader2Icon, LockIcon, type LucideIcon, MessageCircleQuestionIcon, MonitorIcon, QuickReplyIcon, TerminalIcon, UserPlus, UsersIcon, WandSparklesIcon, WebhookIcon, WrenchIcon } from '@/lib/icons'
 import { EmptyState } from '@/components/ui/empty-state'
 import { PanelGrid, PanelList, PanelListHeader, PanelScroller } from '@/components/ui/panel-list'
 import { PanelToggle } from '@/components/ui/panel-row'
@@ -67,6 +67,7 @@ const CAPABILITY_ICONS = {
     remoteComputers: MonitorIcon,
     paidData: CoinsIcon,
     meetings: CameraIcon,
+    sound: AudioWaveformIcon,
     requestSecret: LockIcon,
 } satisfies Record<string, LucideIcon>
 
@@ -122,6 +123,7 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
     const [freshSession, setFreshSession] = useState(false)
     const [browserSupport, setBrowserSupport] = useState<BrowserSettingsSupport>(NO_BROWSER_SETTINGS)
     const [readOnly, setReadOnly] = useState(false)
+    const [onChatgptPlan, setOnChatgptPlan] = useState(false)
     const [readOnlySupported, setReadOnlySupported] = useState(false)
     const [approverChoices, setApproverChoices] = useState<ApproverChoices>({ supported: false, members: [] })
     const [approver, setApprover] = useState<ApproverChoice>(null)
@@ -153,6 +155,7 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
                 setFreshSession(detail.config.browserFreshSession ?? false)
                 setBrowserSupport(support)
                 setReadOnly(detail.config.readOnly)
+                setOnChatgptPlan(detail.resolvedProvider === 'codex')
                 setReadOnlySupported(readOnlyHeld)
                 setApproverChoices(choices)
                 setApprover(detail.config.approver?.id ?? null)
@@ -312,7 +315,9 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
             <PanelScroller>
                 <PanelGrid>
                 {[...families].sort((a, b) => Number(a.family === 'self') - Number(b.family === 'self')).map(family => {
-                    const checked = !!family.enabled
+                    // Sound is a ChatGPT app: off the plan, its switch has nothing to turn on.
+                    const unavailable = family.family === 'sound' && !onChatgptPlan
+                    const checked = !!family.enabled && !unavailable
                     const isPending = pending.has(family.family)
                     const meta = metaFor(family, capabilities)
                     const isSelf = family.family === 'self'
@@ -329,8 +334,8 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
                             title={meta.label}
                             description={meta.blurb}
                             checked={checked}
-                            disabled={!canManage || locked || isPending}
-                            disabledReason={locked ? t('lockedByKind') : manageReason}
+                            disabled={!canManage || locked || unavailable || isPending}
+                            disabledReason={locked ? t('lockedByKind') : unavailable ? t('soundNeedsChatgpt') : manageReason}
                             onCheckedChange={value => handleToggle(family.family, value)}
                             className={expanded ? '@sm:col-span-2' : undefined}
                             trailing={

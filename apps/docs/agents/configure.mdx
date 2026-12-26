@@ -315,6 +315,7 @@ On a ChatGPT plan, a coworker also generates and edits images with the image too
 | **Notify** | `notify` | Ask you to look at something without pausing |
 | **Hub** | `hub` | Search and install apps, publish files to links (and [pages that read your tables](/agents/data#pages-that-use-your-data)), and search the Rerun documentation |
 | **Leads, data & media** | `paidData` | Buy live data and make videos, music and images, paid from your Rerun credits. See below |
+| **Sound** | `sound` | Make sound effects, ambiences, instrumental music and voices with OpenAI Sound. For a coworker on a ChatGPT subscription only, on a paid plan: each generation counts against the plan, and it makes no songs nor singing. Each file lands in its folder under `sound/` and plays in the chat. Greyed out on any other provider |
 | **Show cards in chat** | `cards` | Drop a preview of one of its tables or files in the conversation |
 | **Suggest replies** | `quickReplies` | End a message with up to three short replies you send in one click |
 | **Ask you questions** | `askUser` | Ask you a question and pause until you answer |
@@ -337,7 +338,7 @@ See [Human in the loop](/agents/human-in-the-loop) for the families that pause t
 
 **Read only** is held by the coworker's machine, not by its instructions:
 
-- **Run commands**, **Use its computer**, **Use linked computers**, **Access shared data**, **Schedule tasks**, **React to webhooks**, **Work with other coworkers**, **Create other coworkers**, **Delegate**, **Leads, data & media**, **Hub** and **Improve itself** are off, and stay off even if a switch says otherwise.
+- **Run commands**, **Use its computer**, **Use linked computers**, **Access shared data**, **Schedule tasks**, **React to webhooks**, **Work with other coworkers**, **Create other coworkers**, **Delegate**, **Leads, data & media**, **Hub**, **Sound** and **Improve itself** are off, and stay off even if a switch says otherwise.
 - **Read & write files** and **Shared files** stay on but only read: they show **Reads only**. It cannot download a file into its folder, and it proposes changes to the Brain rather than writing them, and cannot share a skill to the Brain.
 - Of its apps, it only gets the actions that read: listing commits or fetching emails, never sending, creating or deleting. An app's own description of an action decides when it gives one, its name otherwise. An app that the machine cannot sort is left out.
 - Turning on one of the capabilities it turns off leaves **Read only**: the others stay off until you switch them on.

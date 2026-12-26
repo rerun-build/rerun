@@ -297,6 +297,7 @@
         "unreachable": "Bu coworker'ın engine'ine erişilemedi.",
         "updateFailed": "Güncellenemedi",
         "lockedByKind": "Chief of Staff bunu her zaman tutar.",
+        "soundNeedsChatgpt": "ChatGPT aboneliğiyle kullanılabilir",
         "unavailableTitle": "Yetenekler kullanılamıyor",
         "intro": "Bu coworker'ın neler yapabileceğini seçin. Değişiklikler bir sonraki çalıştırmada geçerli olur.",
         "about": "Hakkında: {capability}",
@@ -430,6 +431,11 @@
                 "label": "Bağlı bilgisayarları kullanma",
                 "blurb": "Bağlı bilgisayarlarda çalışır",
                 "help": "Coworker'ın, kişilerin {brand} masaüstü uygulamasından çalışma alanına bağladığı ve # ile adlandırılan bilgisayarlarda komut çalıştırmasına, dosya okuyup yazmasına ve uzun işler başlatmasına izin verir. Bilgisayarın sahibi aksini belirtmedikçe her komut ve izin verilenlerin dışındaki her klasör, sohbetteki kişinin onayını bekler."
+            },
+            "sound": {
+                "label": "Sound",
+                "blurb": "Müzik, efektler ve sesler",
+                "help": "Coworker'ın OpenAI Sound ile ses efektleri, ortam sesleri, enstrümantal müzik ve sesler oluşturmasını sağlar; bunlar dosyalarına kaydedilir ve sohbette çalınır. Yalnızca ücretli ChatGPT planları, her üretim plandan düşülür, şarkı ve vokal yoktur."
             },
             "meetings": {
                 "label": "Aramalara katıl",

@@ -297,6 +297,7 @@
         "unreachable": "Impossibile raggiungere l'engine di questo coworker.",
         "updateFailed": "Aggiornamento non riuscito",
         "lockedByKind": "Il Chief of Staff la mantiene sempre.",
+        "soundNeedsChatgpt": "Disponibile con un abbonamento ChatGPT",
         "unavailableTitle": "Capacità non disponibili",
         "intro": "Scegli cosa può fare questo coworker. Le modifiche valgono dalla prossima esecuzione.",
         "about": "Su {capability}",
@@ -430,6 +431,11 @@
                 "label": "Usa i computer collegati",
                 "blurb": "Lavora sui PC collegati dalle persone",
                 "help": "Permette al coworker di eseguire comandi, leggere e scrivere file e avviare lavori lunghi sui computer che le persone hanno collegato al workspace dall'app desktop di {brand}, indicati con #. Ogni comando e ogni cartella fuori da quelle consentite aspetta il sì della persona in chat, a meno che il proprietario del computer non abbia deciso diversamente."
+            },
+            "sound": {
+                "label": "Sound",
+                "blurb": "Musica, effetti e voci",
+                "help": "Permette al coworker di creare effetti sonori, atmosfere, musica strumentale e voci con OpenAI Sound, salvati nei suoi file e riprodotti nella chat. Solo piani ChatGPT a pagamento, ogni generazione conta sul piano, e niente canzoni né canto."
             },
             "meetings": {
                 "label": "Unisciti alle chiamate",
