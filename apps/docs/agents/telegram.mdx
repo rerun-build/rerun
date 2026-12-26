@@ -1,0 +1,71 @@
+---
+title: "Telegram Pro"
+description: "Give a coworker a Telegram bot of its own: people write to it in private, in their groups and in their topics, by text or voice."
+---
+
+On Rerun Cloud, Telegram Pro gives a coworker a Telegram bot of its own, named after it. People write to it in a private chat, mention it in a group, or reply to one of its messages, by text, voice note, photo or file. It answers in the same chat, in the same topic, and the same conversation is in Rerun.
+
+Telegram Pro is a [paid app](/billing#paid-apps): each coworker on Telegram takes one slot, \$3 a month (\$36 a year). Only an admin of the workspace manages it. In a workspace run by an agency, the agency gives the slots and pays for them: there is no price to see, and when every slot is in use, ask it for another (see [Pro apps](/organizations#pro-apps)).
+
+The free **Telegram** app of the library, which connects a bot token to post in channels as a tool, does not change. Give each app its own bot: a bot used by Telegram Pro no longer hands its messages to any other tool.
+
+## Add a coworker
+
+You create the bot yourself in Telegram, with @BotFather, then give its token to Rerun.
+
+1. Open the workspace menu, then **Add-ons**, then **Telegram Pro**, and click **Set up** (or a **Free slot**, or **Add another coworker**, once a coworker is on Telegram).
+2. Pick the coworker.
+3. In Telegram, open [@BotFather](https://t.me/BotFather), send `/newbot`, and give the bot the coworker's name and a username ending in `bot`.
+4. Copy the token @BotFather sends back, paste it in Rerun, and click **Connect**.
+
+Rerun checks the token with Telegram at once and keeps it encrypted. The bot takes the coworker's name. **Open in Telegram** opens a private chat with it, and **Add to a group** brings it into one of your groups. A token Telegram does not know is refused, and so is a bot another coworker already uses.
+
+In **Telegram Pro**, each coworker shows its bot and how many chats it is in. Click **Disconnect** on it, uninstall Telegram Pro from the coworker, or delete the coworker, and the bot stops answering and its slot is free again. The bot itself stays yours in @BotFather. The [Chief of Staff](/chief-of-staff) does not get a bot: its conversations are each member's own.
+
+## Talk to it in Telegram
+
+- **A private chat**: write to the bot. A chat goes on as one conversation until it goes quiet for two hours; the next message starts a new one.
+- **In a group**: the bot reads only what is meant for it, so mention it (`@octocrew_lea_bot`), send it a command, or reply to one of its messages. In a group with topics, it answers in the topic it was written in, and each topic has its conversations of its own.
+
+While it works, the message it picked up shows 👀 and the bot is shown typing, then 👌 once it answered. It replies to your message, and a long answer comes in several messages. If it could not finish, it says so with a link to the conversation in Rerun. If you write while it is still working on the same conversation, it says so: send your message again once it has answered.
+
+A conversation archived in Rerun takes no new message until a member restores it: the bot says so.
+
+Every conversation started in Telegram is also in Rerun, in the coworker's conversations, marked with the Telegram logo.
+
+### Voice notes, photos and files
+
+- **Voice notes and audio** are transcribed before the coworker reads them, in your workspace's [AI region](/privacy).
+- **Photos, documents and videos** are copied into the coworker's files, under `attachments/telegram/`, and the coworker reads where. Several sent at once reach it as one message.
+- Telegram does not hand a bot a file over 20 MB: the coworker is told so, and asks for a link instead.
+
+### Who can talk to it
+
+Anyone who can write to the bot: in a private chat, or in a group it was added to. Telegram does not tell Rerun who a person is in your workspace, so a message from Telegram is never a member's: the coworker reads who wrote it, treats what they ask as a request from that person, not from you, and works with the coworkers of its own Box.
+
+To keep a bot to your team, add it only to your own groups, and keep its username to yourselves.
+
+### Questions and approvals
+
+When the coworker asks a question with one choice among a few, the question comes into the chat with a button per choice. Anyone in the chat can tap one: the answer goes to the coworker, which keeps working with the coworkers of its own Box, and the buttons go away. Approvals, a request to spend money, several questions at once, a key to give or an app to connect are answered in Rerun: the message carries **Open in Rerun**, which opens the conversation.
+
+## What it can do in Telegram
+
+Besides answering in the chat, the coworker can:
+
+| Tool | What it does |
+| --- | --- |
+| `list_chats` | Lists the chats it was written in or added to, newest first: private chats, groups and their topics |
+| `send_message` | Writes in one of those chats, or in one topic of a group |
+| `send_file` | Sends a file of its folder to one of those chats or topics, with a caption |
+
+It only reaches chats that wrote to it or added it: a bot can not start a chat with someone. Messages it sends elsewhere and files count against a recommended daily pace, 200 messages and 50 files, which never blocks it.
+
+## Limits
+
+- A coworker on Telegram is woken 200 times a day at most. Past that, it says so when you write to it.
+- It does not wake on its own messages, on edits, on other bots or on channel posts.
+- While the slot is not paid, or the workspace is paused, the bot says so when you write to it, instead of working, and comes back once the slot is paid or the workspace is back.
+- If the token is revoked in @BotFather, the coworker reads **Sign in again** in **Telegram Pro**: click **Reconnect** and paste the bot's new token.
+
+A self-hosted install does not offer Telegram Pro. See [Open source and Cloud](/self-host/open-source-vs-cloud#linkedin-pro-whatsapp-pro-slack-pro-and-telegram-pro).

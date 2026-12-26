@@ -401,7 +401,7 @@
                 },
                 "5": {
                     "question": "Does the bill grow with the team?",
-                    "answer": "No. Coworkers, seats and runs are unlimited on Pro. What costs extra is what you choose to use: paid data on your Rerun credits, LinkedIn Pro or WhatsApp Pro per connected account, and Slack Pro per Coworker put in Slack."
+                    "answer": "No. Coworkers, seats and runs are unlimited on Pro. What costs extra is what you choose to use: paid data on your Rerun credits, LinkedIn Pro or WhatsApp Pro per connected account, and Slack Pro or Telegram Pro per Coworker put in Slack or given a Telegram bot."
                 }
             }
         },

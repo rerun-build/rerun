@@ -413,7 +413,7 @@
             },
             "extras": {
                 "question": "What costs extra?",
-                "answer": "Only what you add: LinkedIn Pro {linkedinPrice} a month per account, WhatsApp Pro {whatsappPrice} per number, Slack Pro {slackPrice} per Coworker. A Medium machine is +{medium} a month, Large +{large}, storage {storage} per {storageSize} GB. Data and media use credits."
+                "answer": "Only what you add: LinkedIn Pro {linkedinPrice} a month per account, WhatsApp Pro {whatsappPrice} per number, Slack Pro {slackPrice} per Coworker, Telegram Pro {telegramPrice} per Coworker. A Medium machine is +{medium} a month, Large +{large}, storage {storage} per {storageSize} GB. Data and media use credits."
             },
             "taxes": {
                 "question": "Are taxes included in the price?",
