@@ -6,15 +6,15 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
-import { ENGINE_PORT, fail, log } from '../verify/shared.mjs'
+import { ENGINE_PORT, fail, log, PORT } from '../verify/shared.mjs'
 
 export const DEMO_NOW = new Date('2026-11-12T09:30:00.000Z')
 
 const minutesAgo = (minutes) => new Date(DEMO_NOW.getTime() - minutes * 60_000).toISOString()
 
-const ACME_LOGO = `data:image/svg+xml,${encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#ff6b35"/><path d="M20 46 32 16l12 30h-7l-5-13-5 13z" fill="#fff"/></svg>',
-)}`
+// Served by the hub as a file, at the address the device reaches it on: the mobile app shows a workspace logo only
+// from a web address, and a data URL left it on the initials « AS ».
+const acmeLogo = (hubUrl) => `${hubUrl}/docs-media/acme-studio.svg`
 
 const BOXES = [
     { id: '7d1f3a52-5c3e-4c4f-9d0e-0a1b2c3d4e01', name: 'Sales', col: 0 },
@@ -353,7 +353,7 @@ async function seedTemplates(admin) {
     )
 }
 
-export async function seedDemoWorkspace({ admin, workspaceId, userId, email, apiKey, dataDir }) {
+export async function seedDemoWorkspace({ admin, workspaceId, userId, email, apiKey, dataDir, hubUrl = `http://localhost:${PORT}` }) {
     const engine = engineClient(apiKey)
 
     await check(
@@ -361,7 +361,7 @@ export async function seedDemoWorkspace({ admin, workspaceId, userId, email, api
             .from('workspaces')
             .update({
                 name: 'Acme Studio',
-                icon_url: ACME_LOGO,
+                icon_url: acmeLogo(hubUrl),
                 onboarded_at: minutesAgo(60 * 24 * 7),
                 subscription_status: 'active',
                 rerun_budget_micros: 0,

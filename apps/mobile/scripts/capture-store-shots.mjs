@@ -20,8 +20,10 @@
 //   node apps/mobile/scripts/capture-store-shots.mjs shoot [--ipad | --duo] [--out <dir>] [id ...]
 //
 // The device reaches the local stack through tunnels: the `expo-cloud-simulator` skill of Rerun Cloud
-// starts them (branch-stack.sh) and says how to sign the app in. Android is not covered: Expo Cloud
-// does not hold an Android session, the Play captures in place stay.
+// starts them (branch-stack.sh) and says how to sign the app in. Source the .context/expo-cloud/branch-stack.env
+// it writes before `seed`: the workspace logo is stored at the hub's address as the device sees it
+// (EXPO_PUBLIC_API_URL), and a device that cannot reach this machine's localhost shows the initials instead.
+// Android is not covered: Expo Cloud does not hold an Android session, the Play captures in place stay.
 //
 // On an iPad and an unfolded Duo the home is the two-column view (it opens the last conversation).
 
@@ -29,7 +31,7 @@ import { spawn, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, openSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { COWORKERS, seedDemoWorkspace } from '../../../scripts/docs-media/demo-workspace.mjs'
-import { ENGINE_PORT, PORT, REPO_ROOT, assertLocalProfile, assertMigrated, chromium, fail, linkTestEngine, listeningPid, localStack, log, signIn, testAccount, waitFor } from '../../../scripts/verify/shared.mjs'
+import { ENGINE_PORT, PORT, REPO_ROOT, assertLocalProfile, chromium, fail, failEnvironment, linkTestEngine, listeningPid, localStack, log, migrateLocalStack, signIn, testAccount, waitFor } from '../../../scripts/verify/shared.mjs'
 
 const MOBILE_DIR = join(REPO_ROOT, 'apps/mobile')
 const WORK_DIR = join(REPO_ROOT, '.context/store-shots')
@@ -98,8 +100,9 @@ async function seed() {
     mkdirSync(WORK_DIR, { recursive: true })
     const stack = localStack()
     assertLocalProfile(stack)
-    assertMigrated()
+    if (migrateLocalStack()) failEnvironment(`Migrations were just applied: restart the hub on port ${PORT}, it still holds the old schema, then run \`seed\` again.`)
     const base = `http://localhost:${PORT}`
+    const deviceHub = process.env.EXPO_PUBLIC_API_URL ?? base
     await waitFor(`${base}/api/version`)
 
     const account = await testAccount(stack, { fresh: false, email: STORE_EMAIL })
@@ -114,7 +117,8 @@ async function seed() {
     const { workspaceId, apiKey } = await linkTestEngine(account.admin, account.userId)
     await startDetachedEngine(base, apiKey)
     await waitFor(`http://127.0.0.1:${ENGINE_PORT}/health`)
-    await seedDemoWorkspace({ admin: account.admin, workspaceId, userId: account.userId, email: account.email, apiKey, dataDir: DATA_DIR })
+    log(`The workspace logo is served from ${deviceHub}.`)
+    await seedDemoWorkspace({ admin: account.admin, workspaceId, userId: account.userId, email: account.email, apiKey, dataDir: DATA_DIR, hubUrl: deviceHub })
     const connected = await addAiConnection(apiKey)
 
     // A code still good for the address makes the hub mail that one again, which never arrives locally.
