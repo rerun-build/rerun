@@ -282,6 +282,8 @@ export type SessionHistoryEntry = {
     archivedAt?: string | null
     // A conversation started from Slack, which answers there too.
     fromSlack?: boolean
+    // A conversation started from a coworker's Telegram bot, which answers there too.
+    fromTelegram?: boolean
     // When its run, paused on a spent plan, carries on by itself.
     limitResumesAt?: string | null
 }

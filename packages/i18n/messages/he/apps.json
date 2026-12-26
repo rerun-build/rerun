@@ -9,6 +9,7 @@
             "linkedin": "איתור לקוחות ב-LinkedIn",
             "whatsapp": "מענה ב-WhatsApp",
             "slack": "הצטרפות ל-Slack שלך",
+            "telegram": "לדבר ב-Telegram",
             "x": "פרסום ב-X, תשלום לפי פוסט"
         }
     },
@@ -88,7 +89,8 @@
         "pitch": {
             "linkedin": "העמיתים שלך מאתרים לקוחות פוטנציאליים מחשבון ה-LinkedIn שלך. הם כותבים, מתחברים ועוקבים בשבילך.",
             "whatsapp": "העמיתים שלך עונים ממספר ה-WhatsApp שלך. הם קוראים את השיחה, משיבים ועוקבים בשבילך.",
-            "slack": "העמיתים שלך מצטרפים ל-Slack שלך בשם שלהם. כל אחד יכול לתייג אותם או לשלוח להם הודעה ישירה."
+            "slack": "העמיתים שלך מצטרפים ל-Slack שלך בשם שלהם. כל אחד יכול לתייג אותם או לשלוח להם הודעה ישירה.",
+            "telegram": "כל עמית עונה מבוט Telegram משלו, בפרטי או בקבוצות שלך."
         },
         "capabilities": {
             "linkedinMessages": {
@@ -136,7 +138,8 @@
             "subscriberTrial": "לחבר חשבון, בחינם למשך {days} ימים",
             "workspaceTrial": "לחבר חשבון, $0 בתקופת הניסיון",
             "default": "לחבר חשבון {provider} כדי למלא אותה",
-            "slack": "אפשר להוסיף עמית ל-Slack כדי למלא את המשבצת"
+            "slack": "אפשר להוסיף עמית ל-Slack כדי למלא את המשבצת",
+            "telegram": "אפשר להוסיף עמית ל-Telegram כדי למלא את המשבצת"
         },
         "addAnother": "להוסיף חשבון נוסף",
         "addAnotherCoworker": "להוסיף עמית נוסף",
@@ -158,7 +161,9 @@
             "usedBy": "בשימוש של {names}",
             "slackIn": "ב-Slack",
             "slackWaiting": "ממתין לאישור ב-Slack",
-            "slackRemoved": "הוסר מ-Slack, צריך לאשר שוב"
+            "slackRemoved": "הוסר מ-Slack, צריך לאשר שוב",
+            "telegramIn": "@{username} · {count, plural, =0 {אין עדיין צ'אטים} one {צ'אט #} two {# צ'אטים} other {# צ'אטים}}",
+            "telegramTokenDead": "טוקן הבוט כבר לא עובד, יש להדביק חדש"
         },
         "defaultName": "חשבון {provider}",
         "reconnect": "לחבר מחדש",
@@ -173,7 +178,8 @@
         "disconnectTooltip": "לנתק את החשבון הזה",
         "giveBack": "להחזיר",
         "giveBackTitle": "להחזיר את משבצת ה-{provider} הזו?",
-        "giveBackDescription": "היא לא תחויב עוד החל מהחידוש הבא, ונשארת זמינה עד אז."
+        "giveBackDescription": "היא לא תחויב עוד החל מהחידוש הבא, ונשארת זמינה עד אז.",
+        "openBot": "לפתוח את @{username} ב-Telegram"
     },
     "success": {
         "connectedIcon": "{provider} מחובר",
@@ -263,6 +269,9 @@
         "askMore": "בקשו מ-{organization} להוסיף חשבון",
         "askMoreCoworker": "בקשו מ-{organization} משבצת Slack נוספת",
         "disconnectDescription": "ה-coworkers שלו מאבדים מיד את הכלים של {provider}. המקום שלו נשאר פנוי לחשבון אחר.",
-        "disconnectDescriptionCoworker": "הוא עוזב את ה-Slack שלך מיד. המקום שלו נשאר פנוי לעמית אחר."
+        "disconnectDescriptionCoworker": "הוא עוזב את ה-Slack שלך מיד. המקום שלו נשאר פנוי לעמית אחר.",
+        "fullTelegram": "כל משבצות Telegram בשימוש",
+        "askMoreTelegram": "לבקש מ-{organization} משבצת Telegram נוספת",
+        "disconnectDescriptionTelegram": "הבוט שלו מפסיק לענות מיד. המשבצת נשארת פנויה לעמית אחר."
     }
 }

@@ -9,6 +9,7 @@
             "linkedin": "Auf LinkedIn akquirieren",
             "whatsapp": "Auf WhatsApp antworten",
             "slack": "Deinem Slack beitreten",
+            "telegram": "Auf Telegram schreiben",
             "x": "Auf X posten, pro Post bezahlt"
         }
     },
@@ -88,7 +89,8 @@
         "pitch": {
             "linkedin": "Deine Coworker akquirieren über dein LinkedIn-Konto. Sie schreiben, vernetzen sich und fassen für dich nach.",
             "whatsapp": "Deine Coworker antworten über deine WhatsApp-Nummer. Sie lesen die Unterhaltung, antworten und fassen für dich nach.",
-            "slack": "Deine Coworker kommen unter eigenem Namen in dein Slack. Alle können sie erwähnen oder ihnen eine Direktnachricht schicken."
+            "slack": "Deine Coworker kommen unter eigenem Namen in dein Slack. Alle können sie erwähnen oder ihnen eine Direktnachricht schicken.",
+            "telegram": "Jeder Coworker antwortet über seinen eigenen Telegram-Bot, privat oder in deinen Gruppen."
         },
         "capabilities": {
             "linkedinMessages": {
@@ -136,7 +138,8 @@
             "subscriberTrial": "Verbinde ein Konto, {days} Tage kostenlos",
             "workspaceTrial": "Verbinde ein Konto, 0 $ während deiner Testphase",
             "default": "Verbinde ein {provider}-Konto, um ihn zu belegen",
-            "slack": "Füge einen Coworker zu Slack hinzu, um ihn zu belegen"
+            "slack": "Füge einen Coworker zu Slack hinzu, um ihn zu belegen",
+            "telegram": "Coworker zu Telegram hinzufügen"
         },
         "addAnother": "Weiteres Konto hinzufügen",
         "addAnotherCoworker": "Weiteren Coworker hinzufügen",
@@ -158,7 +161,9 @@
             "usedBy": "Genutzt von {names}",
             "slackIn": "In Slack",
             "slackWaiting": "Wartet auf Freigabe in Slack",
-            "slackRemoved": "Aus Slack entfernt, erneut zulassen"
+            "slackRemoved": "Aus Slack entfernt, erneut zulassen",
+            "telegramIn": "@{username} · {count, plural, =0 {noch kein Chat} one {# Chat} other {# Chats}}",
+            "telegramTokenDead": "Sein Bot-Token funktioniert nicht mehr, füge einen neuen ein"
         },
         "defaultName": "{provider}-Konto",
         "reconnect": "Neu verbinden",
@@ -173,7 +178,8 @@
         "disconnectTooltip": "Dieses Konto trennen",
         "giveBack": "Zurückgeben",
         "giveBackTitle": "Diesen {provider}-Platz zurückgeben?",
-        "giveBackDescription": "Ab deiner nächsten Verlängerung wird er nicht mehr berechnet und bleibt bis dahin nutzbar."
+        "giveBackDescription": "Ab deiner nächsten Verlängerung wird er nicht mehr berechnet und bleibt bis dahin nutzbar.",
+        "openBot": "@{username} in Telegram öffnen"
     },
     "success": {
         "connectedIcon": "{provider} verbunden",
@@ -263,6 +269,9 @@
         "askMore": "Bitte {organization}, ein Konto hinzuzufügen",
         "askMoreCoworker": "Bitte {organization} um einen weiteren Slack-Slot",
         "disconnectDescription": "Die Coworker verlieren sofort ihre {provider}-Tools. Der Platz bleibt für ein anderes Konto frei.",
-        "disconnectDescriptionCoworker": "Er verlässt dein Slack sofort. Sein Slot bleibt für einen anderen Coworker frei."
+        "disconnectDescriptionCoworker": "Er verlässt dein Slack sofort. Sein Slot bleibt für einen anderen Coworker frei.",
+        "fullTelegram": "Alle Telegram-Slots sind belegt",
+        "askMoreTelegram": "Bitte {organization} um einen weiteren Telegram-Slot",
+        "disconnectDescriptionTelegram": "Sein Bot antwortet ab sofort nicht mehr. Sein Slot bleibt für einen anderen Coworker frei."
     }
 }

@@ -9,6 +9,7 @@
             "linkedin": "Prospecter sur LinkedIn",
             "whatsapp": "Répondre sur WhatsApp",
             "slack": "Rejoindre votre Slack",
+            "telegram": "Discuter sur Telegram",
             "x": "Publier sur X, payé au post"
         }
     },
@@ -88,7 +89,8 @@
         "pitch": {
             "linkedin": "Vos coworkers prospectent depuis votre compte LinkedIn. Ils écrivent, se connectent et relancent pour vous.",
             "whatsapp": "Vos coworkers répondent depuis votre numéro WhatsApp. Ils lisent la conversation, répondent et relancent pour vous.",
-            "slack": "Vos coworkers rejoignent votre Slack sous leur propre nom. Tout le monde peut les mentionner ou leur envoyer un message direct."
+            "slack": "Vos coworkers rejoignent votre Slack sous leur propre nom. Tout le monde peut les mentionner ou leur envoyer un message direct.",
+            "telegram": "Chaque coworker répond depuis son propre bot Telegram, en privé ou dans vos groupes."
         },
         "capabilities": {
             "linkedinMessages": {
@@ -136,7 +138,8 @@
             "subscriberTrial": "Connectez un compte, gratuit pendant {days} jours",
             "workspaceTrial": "Connectez un compte, 0 $ pendant votre essai",
             "default": "Connectez un compte {provider} pour le remplir",
-            "slack": "Ajoutez un coworker à Slack pour le remplir"
+            "slack": "Ajoutez un coworker à Slack pour le remplir",
+            "telegram": "Ajoutez un coworker à Telegram pour l’occuper"
         },
         "addAnother": "Ajouter un autre compte",
         "addAnotherCoworker": "Ajouter un autre coworker",
@@ -158,7 +161,9 @@
             "usedBy": "Utilisé par {names}",
             "slackIn": "Dans Slack",
             "slackWaiting": "En attente d’autorisation dans Slack",
-            "slackRemoved": "Retiré de Slack, autorisez-le à nouveau"
+            "slackRemoved": "Retiré de Slack, autorisez-le à nouveau",
+            "telegramIn": "@{username} · {count, plural, =0 {aucun chat} one {# chat} many {# chats} other {# chats}}",
+            "telegramTokenDead": "Le jeton du bot ne fonctionne plus, collez-en un nouveau"
         },
         "defaultName": "Compte {provider}",
         "reconnect": "Reconnecter",
@@ -173,7 +178,8 @@
         "disconnectTooltip": "Déconnecter ce compte",
         "giveBack": "Rendre",
         "giveBackTitle": "Rendre cet emplacement {provider} ?",
-        "giveBackDescription": "Il n’est plus facturé à partir de votre prochain renouvellement et reste utilisable d’ici là."
+        "giveBackDescription": "Il n’est plus facturé à partir de votre prochain renouvellement et reste utilisable d’ici là.",
+        "openBot": "Ouvrir @{username} dans Telegram"
     },
     "success": {
         "connectedIcon": "{provider} connecté",
@@ -263,6 +269,9 @@
         "askMore": "Demandez à {organization} d'ajouter un compte",
         "askMoreCoworker": "Demandez à {organization} un emplacement Slack de plus",
         "disconnectDescription": "Ses coworkers perdent aussitôt leurs outils {provider}. Sa place reste libre pour un autre compte.",
-        "disconnectDescriptionCoworker": "Il quitte votre Slack aussitôt. Son emplacement reste libre pour un autre coworker."
+        "disconnectDescriptionCoworker": "Il quitte votre Slack aussitôt. Son emplacement reste libre pour un autre coworker.",
+        "fullTelegram": "Tous les emplacements Telegram sont pris",
+        "askMoreTelegram": "Demandez un autre emplacement Telegram à {organization}",
+        "disconnectDescriptionTelegram": "Son bot cesse de répondre aussitôt. Son emplacement reste libre pour un autre coworker."
     }
 }

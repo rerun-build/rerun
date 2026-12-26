@@ -52,6 +52,7 @@
         "moreFor": "Altro per {title}",
         "loadOlderFailed": "Impossibile caricare le conversazioni precedenti. Riprova",
         "fromSlack": "Avviato in Slack",
+        "fromTelegram": "Avviato in Telegram",
         "archive": "Archivia",
         "stopAndArchive": "Ferma e archivia",
         "archiveFor": "Archivia {title}",

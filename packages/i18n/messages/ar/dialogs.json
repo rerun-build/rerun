@@ -928,6 +928,47 @@
             "waiting": "تتابع هذه الصفحة تلقائيًا بمجرد السماح لـ {name}. إذا كان Slack الخاص بك يطلب موافقة مسؤول على التطبيقات، فستنتظرها."
         }
     },
+    "telegram": {
+        "description": "تحدث مع زملائك من Telegram.",
+        "intro": {
+            "pitch": "اكتب أو تحدث إلى زميل من Telegram. يرد حيث كتبت.",
+            "voice": {
+                "title": "الرسائل الصوتية",
+                "text": "تُحوَّل إلى نص قبل أن يقرأها الزميل."
+            },
+            "where": {
+                "title": "المحادثات الخاصة والمجموعات والمواضيع",
+                "text": "يصل كل رد إلى المحادثة التي جاء منها."
+            },
+            "files": {
+                "title": "الصور والملفات",
+                "text": "تصل إلى الزميل كمرفقات."
+            },
+            "start": "إعداد"
+        },
+        "pick": {
+            "title": "اختر زميلًا",
+            "description": "يرد من بوت خاص به.",
+            "empty": "كل الزملاء على Telegram بالفعل."
+        },
+        "token": {
+            "title": "أنشئ بوت {name}",
+            "description": "مرة واحدة، في Telegram.",
+            "stepOpen": "افتح @BotFather في Telegram.",
+            "stepCreate": "أرسل /newbot وسمّه {name}.",
+            "stepPaste": "الصق الرمز الذي يرسله.",
+            "label": "رمز البوت",
+            "helper": "محفوظ بشكل مشفّر.",
+            "save": "ربط"
+        },
+        "ready": {
+            "title": "{name} على Telegram",
+            "body": "راسل @{username} أو أضفه إلى مجموعة.",
+            "open": "فتح في Telegram",
+            "addToGroup": "إضافة إلى مجموعة",
+            "done": "تم"
+        }
+    },
     "deleteWorkspace": {
         "title": "حذف {name}؟",
         "description": "لا يمكن التراجع عن هذا.",

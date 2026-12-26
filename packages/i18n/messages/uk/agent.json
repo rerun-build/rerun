@@ -52,6 +52,7 @@
         "moreFor": "Більше для {title}",
         "loadOlderFailed": "Не вдалося завантажити старіші розмови. Спробуйте ще раз",
         "fromSlack": "Розпочато в Slack",
+        "fromTelegram": "Розпочато в Telegram",
         "archive": "Архівувати",
         "stopAndArchive": "Зупинити й архівувати",
         "archiveFor": "Архівувати {title}",

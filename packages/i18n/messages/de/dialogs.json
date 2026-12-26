@@ -928,6 +928,47 @@
             "waiting": "Diese Seite geht von selbst weiter, sobald {name} zugelassen ist. Wenn dein Slack Apps von einem Admin freigeben lässt, wartet sie darauf."
         }
     },
+    "telegram": {
+        "description": "Sprich mit deinen Coworkern über Telegram.",
+        "intro": {
+            "pitch": "Schreib oder sprich über Telegram mit einem Coworker. Er antwortet dort, wo du geschrieben hast.",
+            "voice": {
+                "title": "Sprachnachrichten",
+                "text": "Werden transkribiert, bevor der Coworker sie liest."
+            },
+            "where": {
+                "title": "Private Chats, Gruppen und Themen",
+                "text": "Jede Antwort landet in dem Chat, aus dem die Nachricht kam."
+            },
+            "files": {
+                "title": "Fotos und Dateien",
+                "text": "Sie kommen als Anhänge beim Coworker an."
+            },
+            "start": "Einrichten"
+        },
+        "pick": {
+            "title": "Wähle einen Coworker",
+            "description": "Er antwortet über seinen eigenen Bot.",
+            "empty": "Alle Coworker sind schon auf Telegram."
+        },
+        "token": {
+            "title": "Bot für {name} erstellen",
+            "description": "Einmalig, in Telegram.",
+            "stepOpen": "Öffne @BotFather in Telegram.",
+            "stepCreate": "Sende /newbot und nenne ihn {name}.",
+            "stepPaste": "Füge das Token ein, das er zurückschickt.",
+            "label": "Bot-Token",
+            "helper": "Verschlüsselt gespeichert.",
+            "save": "Verbinden"
+        },
+        "ready": {
+            "title": "{name} ist auf Telegram",
+            "body": "Schreib @{username} oder füge den Bot zu einer Gruppe hinzu.",
+            "open": "In Telegram öffnen",
+            "addToGroup": "Zu Gruppe hinzufügen",
+            "done": "Fertig"
+        }
+    },
     "deleteWorkspace": {
         "title": "{name} löschen?",
         "description": "Das kann nicht rückgängig gemacht werden.",

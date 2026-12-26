@@ -9,6 +9,7 @@
             "linkedin": "LinkedIn'de müşteri bulun",
             "whatsapp": "WhatsApp'ta yanıtlayın",
             "slack": "Slack'inize katılın",
+            "telegram": "Telegram'dan konuşun",
             "x": "X'te paylaş, gönderi başına"
         }
     },
@@ -88,7 +89,8 @@
         "pitch": {
             "linkedin": "Coworker'larınız LinkedIn hesabınızdan potansiyel müşteri arar. Sizin için yazar, bağlantı kurar ve takip eder.",
             "whatsapp": "Coworker'larınız WhatsApp numaranızdan yanıt verir. Sohbeti okur, yanıtlar ve sizin için takip eder.",
-            "slack": "Coworker'larınız Slack'inize kendi adlarıyla katılır. Herkes onlardan bahsedebilir veya onlara DM gönderebilir."
+            "slack": "Coworker'larınız Slack'inize kendi adlarıyla katılır. Herkes onlardan bahsedebilir veya onlara DM gönderebilir.",
+            "telegram": "Her coworker kendi Telegram botundan yanıt verir, özelde veya gruplarınızda."
         },
         "capabilities": {
             "linkedinMessages": {
@@ -136,7 +138,8 @@
             "subscriberTrial": "Bir hesap bağlayın, {days} gün ücretsiz",
             "workspaceTrial": "Bir hesap bağlayın, denemeniz boyunca $0",
             "default": "Doldurmak için bir {provider} hesabı bağlayın",
-            "slack": "Doldurmak için Slack'e bir coworker ekleyin"
+            "slack": "Doldurmak için Slack'e bir coworker ekleyin",
+            "telegram": "Doldurmak için Telegram'a bir coworker ekleyin"
         },
         "addAnother": "Başka bir hesap ekle",
         "addAnotherCoworker": "Başka bir coworker ekle",
@@ -158,7 +161,9 @@
             "usedBy": "Kullanan: {names}",
             "slackIn": "Slack'te",
             "slackWaiting": "Slack'te izin bekliyor",
-            "slackRemoved": "Slack'ten kaldırıldı, yeniden izin verin"
+            "slackRemoved": "Slack'ten kaldırıldı, yeniden izin verin",
+            "telegramIn": "@{username} · {count, plural, =0 {henüz sohbet yok} one {# sohbet} other {# sohbet}}",
+            "telegramTokenDead": "Bot token'ı artık çalışmıyor, yenisini yapıştırın"
         },
         "defaultName": "{provider} hesabı",
         "reconnect": "Yeniden bağla",
@@ -173,7 +178,8 @@
         "disconnectTooltip": "Bu hesabın bağlantısını kes",
         "giveBack": "İade et",
         "giveBackTitle": "Bu {provider} yeri iade edilsin mi?",
-        "giveBackDescription": "Bir sonraki yenilemenizden itibaren faturalandırılmaz ve o zamana kadar kullanılabilir kalır."
+        "giveBackDescription": "Bir sonraki yenilemenizden itibaren faturalandırılmaz ve o zamana kadar kullanılabilir kalır.",
+        "openBot": "Telegram'da aç: @{username}"
     },
     "success": {
         "connectedIcon": "{provider} bağlandı",
@@ -263,6 +269,9 @@
         "askMore": "{organization} kuruluşundan hesap eklemesini isteyin",
         "askMoreCoworker": "{organization} kuruluşundan bir Slack yeri daha isteyin",
         "disconnectDescription": "Coworker'ları {provider} araçlarını hemen kaybeder. Yeri başka bir hesap için boş kalır.",
-        "disconnectDescriptionCoworker": "Slack'inizden hemen ayrılır. Yeri başka bir coworker için boş kalır."
+        "disconnectDescriptionCoworker": "Slack'inizden hemen ayrılır. Yeri başka bir coworker için boş kalır.",
+        "fullTelegram": "Tüm Telegram yerleri kullanımda",
+        "askMoreTelegram": "{organization} kuruluşundan bir Telegram yeri daha isteyin",
+        "disconnectDescriptionTelegram": "Botu hemen yanıt vermeyi bırakır. Yeri başka bir coworker için boş kalır."
     }
 }

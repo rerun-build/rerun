@@ -52,6 +52,7 @@
         "moreFor": "Más opciones de {title}",
         "loadOlderFailed": "Error al cargar. Inténtalo de nuevo",
         "fromSlack": "Iniciado en Slack",
+        "fromTelegram": "Iniciado en Telegram",
         "archive": "Archivar",
         "stopAndArchive": "Detener y archivar",
         "archiveFor": "Archivar {title}",

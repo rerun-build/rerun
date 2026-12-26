@@ -12,7 +12,7 @@ import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useErrorText } from '@/hooks/useErrorText'
 import type { ProAppSlots, WorkspaceProAppLine } from '@/ee/services/organization-pro-apps.service'
 import { appInfo } from '@/lib/apps/catalog'
-import { APP_ADDON_KEYS, type OrganizationAppSlug } from '@/lib/apps/types'
+import { APP_ADDON_KEYS, isCoworkerAppSlug, type OrganizationAppSlug } from '@/lib/apps/types'
 
 import { CountStepper } from './CountStepper'
 import { Section } from './parts'
@@ -69,10 +69,10 @@ function useDraft<Value>(saved: Value, onSave: (draft: Value) => Promise<Console
 
 type ProAppsTranslator = ReturnType<typeof useTranslations<'organization.proApps'>>
 
-// A Slack Pro slot holds a coworker the client adds to its Slack, not an account of someone's.
+// A Slack Pro or Telegram Pro slot holds a coworker, not an account of someone's.
 function appCopy(t: ProAppsTranslator, app: WorkspaceProAppLine, slots: number, price: string) {
     const name = appInfo(app.slug).name
-    if (app.slug === 'slack') {
+    if (isCoworkerAppSlug(app.slug)) {
         return {
             used: app.accounts > 0 ? t('workspace.coworkers', { coworkers: app.accounts, slots }) : t('workspace.noCoworker'),
             price: t('workspace.pricePerCoworker', { price }),
