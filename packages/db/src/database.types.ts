@@ -477,6 +477,56 @@ export type Database = {
           },
         ]
       }
+      app_connection_chats: {
+        Row: {
+          chat_id: string
+          connection_id: string
+          created_at: string
+          kind: string
+          last_message_at: string
+          left_at: string | null
+          pending_question: Json | null
+          title: string
+          topic_id: number
+          topic_title: string | null
+          woken_by_message_id: number | null
+        }
+        Insert: {
+          chat_id: string
+          connection_id: string
+          created_at?: string
+          kind: string
+          last_message_at?: string
+          left_at?: string | null
+          pending_question?: Json | null
+          title: string
+          topic_id?: number
+          topic_title?: string | null
+          woken_by_message_id?: number | null
+        }
+        Update: {
+          chat_id?: string
+          connection_id?: string
+          created_at?: string
+          kind?: string
+          last_message_at?: string
+          left_at?: string | null
+          pending_question?: Json | null
+          title?: string
+          topic_id?: number
+          topic_title?: string | null
+          woken_by_message_id?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_connection_chats_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "app_connections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       app_connection_routes: {
         Row: {
           agent_id: string

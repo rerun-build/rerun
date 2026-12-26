@@ -27,7 +27,7 @@ const { BillingTiles } = await import('./BillingTiles')
 const PLAN: SubscriptionState = {
     entitled: true,
     status: 'active',
-    quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 },
+    quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 },
     interval: 'monthly',
     machineSize: 'small',
     machine: null,
@@ -35,7 +35,7 @@ const PLAN: SubscriptionState = {
     giftedStorageGib: 0,
     pendingSwitch: null,
     monthlyDiscountCents: 0,
-    addonDiscountCents: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 },
+    addonDiscountCents: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 },
     pendingDowngrade: {},
     periodEnd: '2027-01-19T18:28:15Z',
     card: { brand: 'visa', last4: '4242', expMonth: 4, expYear: 2030 },

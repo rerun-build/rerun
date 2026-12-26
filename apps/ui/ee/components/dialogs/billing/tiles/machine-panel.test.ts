@@ -47,7 +47,7 @@ describe('minPacksFor', () => {
 const TRIAL: SubscriptionState = {
     entitled: true,
     status: 'trialing',
-    quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 },
+    quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 },
     interval: 'monthly',
     machineSize: 'small',
     machine: null,
@@ -55,7 +55,7 @@ const TRIAL: SubscriptionState = {
     giftedStorageGib: 0,
     pendingSwitch: null,
     monthlyDiscountCents: 0,
-    addonDiscountCents: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 },
+    addonDiscountCents: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, telegram_slot: 0, storage_pack: 0 },
     pendingDowngrade: {},
     periodEnd: '2026-12-27T18:17:53Z',
     card: { brand: 'visa', last4: '4242', expMonth: 4, expYear: 2030 },

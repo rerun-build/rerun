@@ -83,6 +83,7 @@ const planSelectionSchema = z.object({
         linkedin_slot: z.number().int().min(0).max(ADDON_MAX_QUANTITIES.linkedin_slot),
         whatsapp_slot: z.number().int().min(0).max(ADDON_MAX_QUANTITIES.whatsapp_slot),
         slack_slot: z.number().int().min(0).max(ADDON_MAX_QUANTITIES.slack_slot),
+        telegram_slot: z.number().int().min(0).max(ADDON_MAX_QUANTITIES.telegram_slot),
         storage_pack: z.number().int().min(0).max(ADDON_MAX_QUANTITIES.storage_pack).optional(),
     }),
     interval: z.enum(BILLING_INTERVALS),
