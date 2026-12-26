@@ -16,7 +16,6 @@ const sitePaidAppLists = {
     'the pricing FAQ': pricingFaqAnswer,
     'the features hub extras': featurePages.hub.included.extras,
     'the features hub FAQ': featurePages.hub.faq['1'].answer,
-    'the tools FAQ': featurePages.items.tools.faq['3'].answer,
     'the startups FAQ': industryPages.items.startups.faq['5'].answer,
 }
 const billingDocs = readFileSync(path.resolve(__dirname, '../../../docs/billing.mdx'), 'utf8')

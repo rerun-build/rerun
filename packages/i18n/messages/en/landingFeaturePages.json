@@ -94,19 +94,12 @@
         "items.security.steps.2.ui.1": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
         "items.security.steps.2.ui.2": "The app's own UI label: what a field holds (placeholder or example value), shown in the strip under the step. Use the label the translated app shows.",
         "items.security.steps.2.ui.3": "The app's own UI label: the main button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.tools.abilities.linkedin-whatsapp.line": "{linkedinPrice} is the monthly price of one LinkedIn Pro account, with its currency.",
-        "items.tools.faq.6.answer": "'{VARIABLE_NAME}' is literal code, the way a key is named in a command: keep it as is.",
-        "items.tools.metaTitle": "{connectors} is the number of apps, already written as a number (3,000).",
-        "items.tools.plate.job": "Job of that example Coworker, under its name on the plate.",
-        "items.tools.plate.name": "Name of the example Coworker on the name plate of the demo.",
-        "items.tools.steps.1.ui.1": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.tools.steps.1.ui.2": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.tools.steps.1.ui.3": "The app's own UI label: what a field holds (placeholder or example value), shown in the strip under the step. Use the label the translated app shows.",
-        "items.tools.steps.2.ui.2": "The app's own UI label: the main button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.tools.steps.2.ui.3": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.tools.steps.3.ui.1": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.tools.steps.3.ui.2": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.tools.title": "{connectors} is the number of apps a Coworker reaches, already written as a number (3,000).",
+        "items.tools.seo.title": "{connectors} is the number of apps, already written as a number (3,000).",
+        "items.tools.top.title.1": "{connectors} is the number of apps, already written as a number (3,000).",
+        "items.tools.top.title.2": "Second half of the H1. <chip> wraps the word drawn as a chip of the app's coworkers: keep the tag around the noun.",
+        "items.tools.vault.scenes.search": "What a person types in the Vault’s search to find an app by what it does: one lowercase word.",
+        "items.tools.vault.scenes.summaries": "The one-line summary of an app in the app’s library.",
+        "items.tools.vault.steps.name.card.label": "The name given to an account in the app, as its own \"Work\" suggestion reads.",
         "items.workspaces.plate.job": "Job of that example Coworker, under its name on the plate.",
         "items.workspaces.plate.name": "Name of the example Coworker on the name plate of the demo.",
         "items.workspaces.steps.1.ui.1": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
@@ -751,93 +744,82 @@
         },
         "tools": {
             "crumb": "Tools",
-            "title": "Connected to {connectors}+ tools.",
-            "lede": "Gmail, Slack, Stripe, HubSpot, Notion, Shopify, your LinkedIn and your WhatsApp, and any MCP server you point it at. Sign in once, and every Coworker you pick can use it.",
-            "metaTitle": "{connectors}+ Tools and Integrations, Included",
-            "metaDescription": "Your Coworkers reach Gmail, Slack, Stripe, HubSpot, Shopify and {connectors}+ other tools, plus any MCP server or API. Sign in once, no fee per app.",
-            "caption": "The apps a Coworker can open, and the {connectors}+ it reaches beyond them.",
-            "plate": {
-                "name": "Support Agent",
-                "job": "Answers from Gmail and Shopify"
+            "seo": {
+                "title": "AI Agent Integrations: {connectors}+ Apps, MCP, Lead Data",
+                "description": "Connect Gmail, Slack, HubSpot, Stripe and {connectors}+ apps, or your own MCP server, once. Lead and SEO data too, priced before your Coworker buys."
             },
-            "steps": {
-                "1": {
-                    "title": "Pick the app",
-                    "body": "Open the Coworker’s Apps screen and search the library, or just name the service in the chat.",
-                    "ui": {
-                        "1": "Apps",
-                        "2": "Library",
-                        "3": "Search apps…"
+            "top": {
+                "label": "Tools and integrations",
+                "title": {
+                    "1": "{connectors}+ apps, connected once.",
+                    "2": "Ready for every <chip>Coworker</chip> you pick."
+                },
+                "line": "Gmail, Slack, HubSpot, Stripe, Notion, your own MCP server, even lead and SEO data. Connect it in the Vault, then pick who uses it."
+            },
+            "vault": {
+                "title": {
+                    "1": "Sign in once.",
+                    "2": "Pick who uses it."
+                },
+                "line": "Every app you connect lands in the Vault, ready for one Coworker, a whole Box or all of them.",
+                "steps": {
+                    "find": {
+                        "title": "Find the app",
+                        "line": "By its name or by what it does.",
+                        "card": {
+                            "label": "Gmail",
+                            "line": "Connected in one click."
+                        }
+                    },
+                    "name": {
+                        "title": "Name the account",
+                        "line": "Two Gmail accounts? Each gets its own name.",
+                        "card": {
+                            "label": "Work",
+                            "line": "Next to Personal, never mixed up."
+                        }
+                    },
+                    "share": {
+                        "title": "Pick its Coworkers",
+                        "line": "One, a whole Box, or every one of them.",
+                        "card": {
+                            "label": "Per Coworker",
+                            "line": "Only the ones you switch on can use it."
+                        }
                     }
                 },
-                "2": {
-                    "title": "Sign in once",
-                    "body": "Sign in, or paste a key in a masked form. The account goes to the Vault, ready for your other Coworkers.",
-                    "ui": {
-                        "2": "Connect",
-                        "3": "Vault"
-                    }
-                },
-                "3": {
-                    "title": "It uses it on its next run",
-                    "body": "The app brings its tools and a skill on how to use them. A large set of tools loads only when a task needs it.",
-                    "ui": {
-                        "1": "Installed",
-                        "2": "Skills"
+                "scenes": {
+                    "search": "email",
+                    "summaries": {
+                        "gmail": "Read, search, send and organize email in the user’s Gmail account.",
+                        "outlook": "Read, search, send and organize email, calendar and contacts in Outlook.",
+                        "google-calendar": "Read the user’s calendars, find free slots and manage events.",
+                        "notion": "Search, read and update your Notion pages and databases, comment on them and manage database views.",
+                        "hubspot": "Manage HubSpot CRM contacts, companies, deals and engagements."
                     }
                 }
             },
-            "abilitiesTitle": "Your tools, connected once.",
-            "abilities": {
-                "library": {
-                    "title": "A library of apps",
-                    "line": "Ready-made apps for email, calendars, CRMs, payments, stores, drives and ads, each with its own skill."
+            "own": {
+                "title": {
+                    "1": "Your own tool plugs in too.",
+                    "2": "Tested before it goes to work."
                 },
-                "mcp": {
-                    "title": "Any MCP server",
-                    "line": "Register a server by HTTP, SSE or a local command, with its headers and variables. Its tools merge in."
-                },
-                "linkedin-whatsapp": {
-                    "title": "LinkedIn & WhatsApp Pro",
-                    "line": "Prospect from your LinkedIn, answer from your WhatsApp number. A reply wakes the Coworker. {linkedinPrice} a month per account."
-                },
-                "included": {
-                    "title": "Included in the plan",
-                    "line": "Every other app of the library, several accounts per app, with no fee per app and no fee per run."
+                "line": "No app in the library? Add its MCP server or its API key in the Vault, and see its tools before a Coworker uses them.",
+                "tiles": {
+                    "mcp": {
+                        "title": "Any MCP server",
+                        "line": "By its address or a command, with its own key."
+                    },
+                    "test": {
+                        "title": "A test you can read",
+                        "line": "It stops at the step that fails, and says why."
+                    },
+                    "broken": {
+                        "title": "A heads-up when it breaks",
+                        "line": "Sign in again once, for every Coworker."
+                    }
                 }
-            },
-            "templatesTitle": "Coworkers that live in your apps.",
-            "faq": {
-                "1": {
-                    "question": "Which tools are in the {connectors}+?",
-                    "answer": "The library holds the apps a business runs on: Gmail and Outlook, the calendars, Slack, CRMs like HubSpot, Stripe, Shopify, Notion, the drives and the ad platforms. Hosted MCP servers reach the rest."
-                },
-                "2": {
-                    "question": "What if my tool is not in the library?",
-                    "answer": "Register its MCP server yourself from the MCP tab, or click Request an app under the library. If it has no API at all, the Coworker opens it on its own screen and clicks through it."
-                },
-                "3": {
-                    "question": "Do connected apps cost extra?",
-                    "answer": "No. Every app of the library is in the plan, and so is any MCP server or API you wire yourself. Only LinkedIn Pro, WhatsApp Pro, Slack Pro and Telegram Pro are sold apart, per connected account or per Coworker put in Slack or given a Telegram bot."
-                },
-                "4": {
-                    "question": "How much do LinkedIn Pro and WhatsApp Pro cost?",
-                    "answer": "Each connected account takes one slot: {linkedinPrice} a month for LinkedIn Pro, {whatsappPrice} a month for WhatsApp Pro, on the same invoice as your plan, whatever the number of Coworkers that use it. During the trial, one slot per app costs nothing until Pro starts."
-                },
-                "5": {
-                    "question": "Is my LinkedIn account at risk?",
-                    "answer": "Each account has a recommended daily pace of invitations and profile views. Past it, the Coworker still does what you ask and warns you once. If LinkedIn itself asks the account to slow down, Coworkers stop using it for a day."
-                },
-                "6": {
-                    "question": "Can a Coworker call an API that has no app?",
-                    "answer": "Yes. It asks for the key through a masked form, then calls the API from its machine, naming the key as $'{VARIABLE_NAME}'. The value resolves at run time and never reaches the model."
-                },
-                "7": {
-                    "question": "Does every Coworker get every app?",
-                    "answer": "Only the ones you pick. An app lives in the Vault: switch it on for the Coworkers that need it, or for Every coworker. An app installed from one Coworker is switched on for that Coworker only."
-                }
-            },
-            "docsLabel": "Read the Apps docs"
+            }
         },
         "routines": {
             "crumb": "Routines",
