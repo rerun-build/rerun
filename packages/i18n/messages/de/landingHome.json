@@ -789,5 +789,35 @@
             "apps": "Deine Apps",
             "appsLabel": "Deine Apps, aus über {count, number}"
         }
+    },
+    "ai": {
+        "title": "Nutze die KI, für die du schon zahlst.",
+        "tail": "Nimm das Modell, das du willst.",
+        "line": "Melde dich mit deinem Abo an, ohne extra KI-Rechnung. Wechsle jederzeit, ganz ohne Bindung.",
+        "plans": {
+            "label": "Mit deinen Abos anmelden",
+            "sub": "Mehrere Konten beim selben Anbieter."
+        },
+        "others": {
+            "label": "Oder bring ein Modell anders mit",
+            "sub": "Schlüssel, OpenRouter, Open Source, Rerun-Credits"
+        },
+        "caption": "Eingebaute Backups: bis zu 5 Modelle pro KI-Coworker.",
+        "hint": {
+            "click": "Klick auf eine KI zum Wechseln",
+            "tap": "Tippe auf eine KI zum Wechseln"
+        },
+        "limitReached": "{plan}-Limit erreicht",
+        "crew": {
+            "leadScout": "Kundenscout",
+            "copywriter": "Texter",
+            "executiveAssistant": "Assistenz der GF"
+        },
+        "sources": {
+            "claude": "Claude {number, number}",
+            "apiKey": "API-Schlüssel",
+            "openSource": "Open Source",
+            "credits": "Rerun-Credits"
+        }
     }
 }

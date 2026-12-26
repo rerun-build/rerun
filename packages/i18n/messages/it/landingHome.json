@@ -789,5 +789,35 @@
             "apps": "Le tue app",
             "appsLabel": "Le tue app, tra oltre {count, number}"
         }
+    },
+    "ai": {
+        "title": "Usa l’AI che paghi già.",
+        "tail": "Scegli il modello che preferisci.",
+        "line": "Accedi con il tuo piano, senza costi AI in più. Cambia quando vuoi, senza vincoli.",
+        "plans": {
+            "label": "Accedi con i tuoi piani",
+            "sub": "Più account dello stesso provider."
+        },
+        "others": {
+            "label": "Oppure porta un modello in altro modo",
+            "sub": "Chiave, OpenRouter, open source, crediti Rerun"
+        },
+        "caption": "Backup integrati: fino a 5 modelli per Coworker.",
+        "hint": {
+            "click": "Clicca un’AI per cambiare",
+            "tap": "Tocca un’AI per cambiare"
+        },
+        "limitReached": "Limite di {plan} raggiunto",
+        "crew": {
+            "leadScout": "Cacciatore di lead",
+            "copywriter": "Copywriter",
+            "executiveAssistant": "Assistente esecutivo"
+        },
+        "sources": {
+            "claude": "Claude {number, number}",
+            "apiKey": "Chiave API",
+            "openSource": "Open source",
+            "credits": "Crediti Rerun"
+        }
     }
 }

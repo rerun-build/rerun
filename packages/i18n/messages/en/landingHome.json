@@ -28,7 +28,12 @@
         "hero.demoTitle": "Accessible title of the live demo of the app framed on the home page.",
         "useCases.title": "Title of the home section of use cases. <chip> wraps the word drawn as a fluffy avatar pill.",
         "useCases.cases": "Six cards, one AI Coworker each: title = the job it does, badge = its job title on a small pill (20 characters at most), bubble = what the Coworker says about its work, in the first person.",
-        "useCases.worksWith": "Accessible label of a pill showing three app logos; {apps} is a list of app names."
+        "useCases.worksWith": "Accessible label of a pill showing three app logos; {apps} is a list of app names.",
+        "ai.title": "Section title on two lines with ai.tail; each line stays on one line on a computer, so keep it about as long as in English.",
+        "ai.plans": "Heading over the AI subscriptions a visitor can sign in with (Claude, ChatGPT, Grok, Gemini, Copilot).",
+        "ai.limitReached": "Shown under a Coworker when its AI plan ran out and a backup model took over. {plan} is a product name such as Claude Max.",
+        "ai.crew": "Names of demo Coworkers, written under their avatars: 20 characters at most.",
+        "ai.sources": "Labels under 84 px logo tiles, on one line: about 12 Latin characters, 10 Cyrillic, 5 CJK glyphs. Keep \"Rerun\" in credits: a shorter word for credits (balance) is fine. sources.claude names one of two Claude accounts (Claude 1, Claude 2)."
     },
     "hero": {
         "title": {
@@ -819,6 +824,36 @@
             "button": "Build your Coworker",
             "apps": "Your apps",
             "appsLabel": "Your apps, among {count, number}+"
+        }
+    },
+    "ai": {
+        "title": "Use the AI you already pay for.",
+        "tail": "Pick the model of your choice.",
+        "line": "Sign in with your plan, no extra AI bill. Switch anytime and never get locked in.",
+        "plans": {
+            "label": "Sign in with your plans",
+            "sub": "Multiple accounts of the same provider."
+        },
+        "others": {
+            "label": "Or bring a model another way",
+            "sub": "Key, OpenRouter, open source, Rerun credits"
+        },
+        "caption": "Built-in backups: up to 5 models per Coworker.",
+        "hint": {
+            "click": "Click an AI to switch",
+            "tap": "Tap an AI to switch"
+        },
+        "limitReached": "{plan} limit reached",
+        "crew": {
+            "leadScout": "Lead Scout",
+            "copywriter": "Copywriter",
+            "executiveAssistant": "Executive Assistant"
+        },
+        "sources": {
+            "claude": "Claude {number, number}",
+            "apiKey": "API key",
+            "openSource": "Open source",
+            "credits": "Rerun credits"
         }
     }
 }

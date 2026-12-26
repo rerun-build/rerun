@@ -789,5 +789,35 @@
             "apps": "Ứng dụng của bạn",
             "appsLabel": "Ứng dụng của bạn, trong hơn {count, number}"
         }
+    },
+    "ai": {
+        "title": "Dùng AI bạn đang trả tiền.",
+        "tail": "Chọn model bạn muốn.",
+        "line": "Đăng nhập bằng gói của bạn, không tốn thêm tiền AI. Đổi bất cứ lúc nào, không bị ràng buộc.",
+        "plans": {
+            "label": "Đăng nhập bằng các gói của bạn",
+            "sub": "Nhiều tài khoản của cùng nhà cung cấp."
+        },
+        "others": {
+            "label": "Hoặc thêm model theo cách khác",
+            "sub": "Khóa, OpenRouter, mã nguồn mở, credit Rerun"
+        },
+        "caption": "Dự phòng sẵn có: tối đa 5 model cho mỗi Coworker.",
+        "hint": {
+            "click": "Nhấp vào một AI để đổi",
+            "tap": "Chạm vào một AI để đổi"
+        },
+        "limitReached": "Đã hết hạn mức {plan}",
+        "crew": {
+            "leadScout": "Săn khách hàng",
+            "copywriter": "Copywriter",
+            "executiveAssistant": "Trợ lý điều hành"
+        },
+        "sources": {
+            "claude": "Claude {number, number}",
+            "apiKey": "Khóa API",
+            "openSource": "Mã nguồn mở",
+            "credits": "Credit Rerun"
+        }
     }
 }

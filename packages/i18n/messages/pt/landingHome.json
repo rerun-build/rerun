@@ -789,5 +789,35 @@
             "apps": "Seus apps",
             "appsLabel": "Seus apps, entre mais de {count, number}"
         }
+    },
+    "ai": {
+        "title": "Use a IA que você já paga.",
+        "tail": "Escolha o modelo que quiser.",
+        "line": "Entre com seu plano, sem conta extra de IA. Troque quando quiser, sem amarras.",
+        "plans": {
+            "label": "Entre com seus planos",
+            "sub": "Várias contas do mesmo provedor."
+        },
+        "others": {
+            "label": "Ou traga um modelo de outro jeito",
+            "sub": "Chave, OpenRouter, open source, créditos Rerun"
+        },
+        "caption": "Backups integrados: até 5 modelos por Coworker.",
+        "hint": {
+            "click": "Clique em uma IA para trocar",
+            "tap": "Toque em uma IA para trocar"
+        },
+        "limitReached": "Limite do {plan} atingido",
+        "crew": {
+            "leadScout": "Caçador de leads",
+            "copywriter": "Redator",
+            "executiveAssistant": "Assistente executivo"
+        },
+        "sources": {
+            "claude": "Claude {number, number}",
+            "apiKey": "Chave de API",
+            "openSource": "Open source",
+            "credits": "Saldo Rerun"
+        }
     }
 }

@@ -789,5 +789,35 @@
             "apps": "您的應用程式",
             "appsLabel": "您的應用程式，共 {count, number}+"
         }
+    },
+    "ai": {
+        "title": "直接用您已付費的 AI。",
+        "tail": "模型由您自由選擇。",
+        "line": "用您的方案登入，不必額外支付 AI 費用。隨時切換，絕不被綁定。",
+        "plans": {
+            "label": "用您的方案登入",
+            "sub": "同一服務供應商可加入多個帳號。"
+        },
+        "others": {
+            "label": "或透過其他方式接入模型",
+            "sub": "金鑰、OpenRouter、開源、Rerun 點數"
+        },
+        "caption": "內建備援：每位同事最多 5 個模型。",
+        "hint": {
+            "click": "點選一個 AI 即可切換",
+            "tap": "輕觸一個 AI 即可切換"
+        },
+        "limitReached": "{plan} 額度已用完",
+        "crew": {
+            "leadScout": "客戶開發",
+            "copywriter": "文案寫手",
+            "executiveAssistant": "行政助理"
+        },
+        "sources": {
+            "claude": "Claude {number, number}",
+            "apiKey": "API 金鑰",
+            "openSource": "開源",
+            "credits": "Rerun 點數"
+        }
     }
 }

@@ -789,5 +789,35 @@
             "apps": "Je apps",
             "appsLabel": "Je apps, uit {count, number}+"
         }
+    },
+    "ai": {
+        "title": "Gebruik de AI waar je al voor betaalt.",
+        "tail": "Kies het model dat jij wilt.",
+        "line": "Log in met je abonnement, zonder extra AI-rekening. Wissel wanneer je wilt, nergens aan vast.",
+        "plans": {
+            "label": "Log in met je abonnementen",
+            "sub": "Meerdere accounts bij dezelfde provider."
+        },
+        "others": {
+            "label": "Of koppel een model op een andere manier",
+            "sub": "Sleutel, OpenRouter, open source, Rerun-credits"
+        },
+        "caption": "Ingebouwde back-ups: tot 5 modellen per Coworker.",
+        "hint": {
+            "click": "Klik op een AI om te wisselen",
+            "tap": "Tik op een AI om te wisselen"
+        },
+        "limitReached": "Limiet van {plan} bereikt",
+        "crew": {
+            "leadScout": "Leadzoeker",
+            "copywriter": "Copywriter",
+            "executiveAssistant": "Directieassistent"
+        },
+        "sources": {
+            "claude": "Claude {number, number}",
+            "apiKey": "API-sleutel",
+            "openSource": "Open source",
+            "credits": "Rerun-credits"
+        }
     }
 }

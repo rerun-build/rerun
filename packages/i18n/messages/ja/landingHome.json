@@ -789,5 +789,35 @@
             "apps": "あなたのアプリ",
             "appsLabel": "あなたのアプリ（{count, number}以上から）"
         }
+    },
+    "ai": {
+        "title": "いま契約中のAIを、そのまま使う。",
+        "tail": "モデルは自由に選べます。",
+        "line": "プランでログインするだけ。AIの追加料金はなし。いつでも乗り換えられ、縛りもありません。",
+        "plans": {
+            "label": "プランでログイン",
+            "sub": "同じプロバイダーの複数アカウントに対応。"
+        },
+        "others": {
+            "label": "ほかの方法でモデルを追加",
+            "sub": "APIキー、OpenRouter、オープンソース、Rerunクレジット"
+        },
+        "caption": "バックアップ内蔵：コワーカー1人につき最大5モデル。",
+        "hint": {
+            "click": "AIをクリックして切り替え",
+            "tap": "AIをタップして切り替え"
+        },
+        "limitReached": "{plan}の上限に到達",
+        "crew": {
+            "leadScout": "リード発掘",
+            "copywriter": "コピーライター",
+            "executiveAssistant": "役員アシスタント"
+        },
+        "sources": {
+            "claude": "Claude {number, number}",
+            "apiKey": "APIキー",
+            "openSource": "OSS",
+            "credits": "Rerun残高"
+        }
     }
 }

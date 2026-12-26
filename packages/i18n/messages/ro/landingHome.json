@@ -789,5 +789,35 @@
             "apps": "Aplicațiile dvs.",
             "appsLabel": "Aplicațiile dvs., din {count, number}+"
         }
+    },
+    "ai": {
+        "title": "Folosiți AI-ul pe care îl plătiți deja.",
+        "tail": "Alegeți modelul care vă place.",
+        "line": "Conectați-vă cu abonamentul, fără factură AI în plus. Schimbați oricând, fără blocaje.",
+        "plans": {
+            "label": "Conectați-vă cu planurile",
+            "sub": "Mai multe conturi la același furnizor."
+        },
+        "others": {
+            "label": "Sau aduceți un model altfel",
+            "sub": "Cheie, OpenRouter, open source, credite Rerun"
+        },
+        "caption": "Rezerve integrate: până la 5 modele per coworker.",
+        "hint": {
+            "click": "Clic pe un AI pentru schimbare",
+            "tap": "Atingeți un AI pentru schimbare"
+        },
+        "limitReached": "Limita {plan} atinsă",
+        "crew": {
+            "leadScout": "Căutător de clienți",
+            "copywriter": "Copywriter",
+            "executiveAssistant": "Asistent executiv"
+        },
+        "sources": {
+            "claude": "Claude {number, number}",
+            "apiKey": "Cheie API",
+            "openSource": "Open source",
+            "credits": "Credite Rerun"
+        }
     }
 }

@@ -789,5 +789,35 @@
             "apps": "您的应用",
             "appsLabel": "您的应用，来自 {count, number}+ 款"
         }
+    },
+    "ai": {
+        "title": "直接用您已付费的 AI。",
+        "tail": "模型由您自由选择。",
+        "line": "用您的套餐登录，无需额外支付 AI 费用。随时切换，绝不被绑定。",
+        "plans": {
+            "label": "用您的套餐登录",
+            "sub": "同一服务商可添加多个账号。"
+        },
+        "others": {
+            "label": "或通过其他方式接入模型",
+            "sub": "密钥、OpenRouter、开源、Rerun 积分"
+        },
+        "caption": "内置备用：每位同事最多 5 个模型。",
+        "hint": {
+            "click": "点击一个 AI 即可切换",
+            "tap": "轻触一个 AI 即可切换"
+        },
+        "limitReached": "{plan} 额度已用完",
+        "crew": {
+            "leadScout": "线索猎手",
+            "copywriter": "文案写手",
+            "executiveAssistant": "行政助理"
+        },
+        "sources": {
+            "claude": "Claude {number, number}",
+            "apiKey": "API 密钥",
+            "openSource": "开源",
+            "credits": "Rerun 积分"
+        }
     }
 }

@@ -789,5 +789,35 @@
             "apps": "Uygulamalarınız",
             "appsLabel": "Uygulamalarınız, {count, number}+ arasından"
         }
+    },
+    "ai": {
+        "title": "Zaten ödediğiniz AI'ı kullanın.",
+        "tail": "Dilediğiniz modeli seçin.",
+        "line": "Planınızla giriş yapın, ek AI faturası yok. İstediğiniz an değiştirin, bağlı kalmayın.",
+        "plans": {
+            "label": "Planlarınızla giriş yapın",
+            "sub": "Aynı sağlayıcıdan birden fazla hesap."
+        },
+        "others": {
+            "label": "Ya da modeli başka yoldan getirin",
+            "sub": "Anahtar, OpenRouter, açık kaynak, Rerun kredisi"
+        },
+        "caption": "Yerleşik yedekler: Coworker başına 5 modele kadar.",
+        "hint": {
+            "click": "Değiştirmek için AI'a tıklayın",
+            "tap": "Değiştirmek için AI'a dokunun"
+        },
+        "limitReached": "{plan} limitine ulaşıldı",
+        "crew": {
+            "leadScout": "Müşteri Avcısı",
+            "copywriter": "Metin Yazarı",
+            "executiveAssistant": "Yönetici Asistanı"
+        },
+        "sources": {
+            "claude": "Claude {number, number}",
+            "apiKey": "API anahtarı",
+            "openSource": "Açık kaynak",
+            "credits": "Rerun kredisi"
+        }
     }
 }
