@@ -159,9 +159,8 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
         }, [])
     )
     const [endpoints] = useState(makeEndpoints)
-    // A message the engine refused while a run held the conversation waits behind it, as on the web:
-    // first in line when it came from the queue, behind what already waits when it was typed. And
-    // whatever waits follows each run a send starts.
+    // A message the engine refused while a run held the conversation waits behind it, as on the web: one from the
+    // queue never left the line, which it leaves once the hub names its run; one typed goes behind what waits.
     const queueRef = useRef<ReturnType<typeof useQueuedMessage> | null>(null)
     const queuedSendRef = useRef(false)
     const chat = useCoworkerChat({
@@ -171,8 +170,9 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
         onScreen: focused,
         seekId: focusMessageId,
         onSessionCreated,
-        onRefused: (text, behindRunId) => queueRef.current?.enqueue(text, behindRunId, { front: queuedSendRef.current }),
+        onRefused: (text, behindRunId) => (queuedSendRef.current ? behindRunId && queueRef.current?.rebind(behindRunId) : queueRef.current?.enqueue(text, behindRunId)),
         onRunStarted: runId => {
+            if (queuedSendRef.current) queueRef.current?.accepted()
             if (queueRef.current?.queue.length) queueRef.current.rebind(runId)
         },
     })
@@ -585,7 +585,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                         <ConversationFooter
                             onHeight={setFooterHeight} coworkerName={coworker.name} composerReplaced={composerReplaced} alert={alert} onAcknowledgeAlert={acknowledgeShownAlert}
                             skillProposals={skillProposals} routineOffer={routineOffer} aboveComposer={aboveComposer} machineNotice={machine.notice} replies={draft || queued ? [] : replies} onPickReply={pickReply}
-                            side={side} queue={queue} queued={!!queued} busy={chat.busy} stopping={stopping} onSendQueuedNow={sendQueuedNow}
+                            side={side} queue={queue} busy={chat.busy} stopping={stopping} onSendQueuedNow={sendQueuedNow}
                             editing={!!messageActions.editingId} onCancelEdit={cancelEdit}
                             sessionId={chat.sessionId} mentionsShown={focused && chat.history === 'ready'}
                             composer={<Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} mentionPeople={mentionPeople} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={stopRun} running={chat.busy} sending={uploading} placeholder={placeholder} model={model} onOpenModel={openModel} modelOf={{ agentId: coworker.id, name: coworker.name }} context={contextFigures && <ContextRing figures={contextFigures} />} canAttach={canAttach && !answersBlock} voice={voice} autoFocus={!initialSessionId} side={messageActions.editingId ? undefined : side} sendDisabled={machine.sendBlocked || awaitedApprover !== null} header={quote && !messageActions.editingId ? <QuoteBanner quote={quote} onShowSource={() => showQuoteSource(quote)} onRemove={() => setQuote(null)} /> : undefined} />}

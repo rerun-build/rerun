@@ -49,18 +49,29 @@ export function useQueueFlush({ queue, chat, status, draft, setDraft, uploading,
     // The message this render already handed over: until the send has turned the status, the next
     // one in line would otherwise leave right behind it.
     const flushing = useRef<string | null>(null)
+    // The message on its way stays first in line until the hub names its run (`queue.accepted`). A send
+    // that falls back to ready without one (refused, cut by the app leaving the screen) leaves it there.
+    const { leavingId, stayed } = queue
+    const sendEnded = useRef(false)
     useEffect(() => {
-        if (chat.status !== 'ready') flushing.current = null
-    }, [chat.status])
+        if (chat.status !== 'ready') {
+            flushing.current = null
+            sendEnded.current = leavingId !== null
+            return
+        }
+        if (!sendEnded.current) return
+        sendEnded.current = false
+        if (leavingId !== null) stayed()
+    }, [chat.status, leavingId, stayed])
     useEffect(() => {
-        if (!canFlush || !queued || flushing.current) return
+        if (!canFlush || !queued || flushing.current || leavingId) return
         if (restoredQueue && !(restoredJudged.current?.key === restoredKey && restoredJudged.current.kept)) return
         flushing.current = queued.id
         onFlush()
         queuedSendRef.current = true
+        queue.leave(queued.id)
         chat.send(queued.text, undefined, { queued: true })
-        queue.remove(queued.id)
-    }, [canFlush, queued, restoredQueue, restoredKey, queue, chat, onFlush, queuedSendRef])
+    }, [canFlush, queued, leavingId, restoredQueue, restoredKey, queue, chat, onFlush, queuedSendRef])
 
     // A queue found at load and not judged yet (another run held the conversation, or a draft was
     // written) is the person's to send: the tap decides, or the stop would leave nothing behind it.

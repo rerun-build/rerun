@@ -7,6 +7,7 @@ import type { ChatEndpoints } from '../endpoints'
 export const mockChat = {
     initialStatus: 'streaming',
     setStatus: (_status: string) => {},
+    setError: (_error: Error | undefined) => {},
     reconnected: () => {},
     streamEnded: () => {},
     stop: jest.fn(async (): Promise<void> => mockChat.setStatus('ready')),
@@ -35,7 +36,9 @@ export const aiSdk = {
         mockChat.initialMessages = messages
         const [status, setStatus] = useState(mockChat.initialStatus)
         mockChat.setStatus = setStatus
-        return { messages: mockChat.messages, status, error: undefined, clearError: mockChat.clearError, setMessages: mockChat.setMessages, resumeStream: mockChat.resumeStream, stop: mockChat.stop, sendMessage: jest.fn(), regenerate: mockChat.regenerate }
+        const [error, setError] = useState<Error | undefined>(undefined)
+        mockChat.setError = setError
+        return { messages: mockChat.messages, status, error, clearError: mockChat.clearError, setMessages: mockChat.setMessages, resumeStream: mockChat.resumeStream, stop: mockChat.stop, sendMessage: jest.fn(), regenerate: mockChat.regenerate }
     },
 }
 

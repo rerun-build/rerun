@@ -201,7 +201,10 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
     const awayRef = useRef(false)
     // A reply the network cut is being followed again: its attempts that fail are not the conversation's errors.
     const [recovering, setRecovering] = useState(false)
-    const busy = status === 'streaming' || status === 'submitted' || away || recovering
+    // A send was refused because a run still holds the conversation: busy until that run is followed
+    // again or known to be over, or what waits in line would leave straight back into it (RER-1768).
+    const [rejoining, setRejoining] = useState(false)
+    const busy = status === 'streaming' || status === 'submitted' || away || recovering || rejoining
     const busyRef = useRef(busy)
     useEffect(() => {
         busyRef.current = busy
@@ -410,14 +413,29 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
         void recoverDroppedStream()
     }, [error, recoverDroppedStream])
 
+    const rejoiningRef = useRef(false)
+    const rejoinRefusingRun = useCallback(async () => {
+        if (rejoiningRef.current) return
+        rejoiningRef.current = true
+        setRejoining(true)
+        clearError()
+        try {
+            await refresh({ resume: true })
+        } catch {
+            // The run already ended: the conversation is free, which `rejoining` going down says.
+        } finally {
+            rejoiningRef.current = false
+            setRejoining(false)
+        }
+    }, [clearError, refresh])
+
     useEffect(() => {
         if (!error || !error.message.includes('run_in_flight')) return
         const text = lastSentRef.current
         lastSentRef.current = null
         if (text) refusedRef.current?.(text, runRef.current)
-        clearError()
-        refresh({ resume: true }).catch(() => {})
-    }, [error, clearError, refresh])
+        void rejoinRefusingRun()
+    }, [error, rejoinRefusingRun])
 
     // The card this answer named was answered from the web, the island, a push or by a teammate while
     // the app still showed it: nothing was sent. The answer just put on screen goes first, so a read that

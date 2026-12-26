@@ -433,6 +433,40 @@ describe('useCoworkerChat on a page kept beside the one shown', () => {
 
 // A turn read back from the hub is one message per step: aimed at its last step, the SDK's regenerate
 // sends an empty text and the hub answers 400 "Missing message text" (RER-222).
+// RER-1768: a queued message refused by a run still going left again a second later, before the chat
+// had followed that run, and so on for the 75 minutes it lasted.
+describe('useCoworkerChat refused by a run still going', () => {
+    beforeEach(() => {
+        mockChat.initialStatus = 'ready'
+    })
+
+    it('stays busy until it follows that run again', async () => {
+        const endpoints = fakeEndpoints(null)
+        const { result } = await renderHook(() => useCoworkerChat({ endpoints, initialSessionId: 's1' }))
+        await act(async () => {})
+        jest.mocked(endpoints.activeRun).mockResolvedValue({ runId: 'run-75', lastError: null })
+
+        await act(async () => mockChat.setError(new Error('run_in_flight')))
+
+        expect(endpoints.activeRun).toHaveBeenCalled()
+        expect(mockChat.resumeStream).toHaveBeenCalled()
+        expect(result.current.busy).toBe(true)
+        await act(async () => mockChat.streamEnded())
+        expect(result.current.busy).toBe(false)
+    })
+
+    it('is free again at once when that run turns out to be over', async () => {
+        const endpoints = fakeEndpoints(null)
+        const { result } = await renderHook(() => useCoworkerChat({ endpoints, initialSessionId: 's1' }))
+        await act(async () => {})
+
+        await act(async () => mockChat.setError(new Error('run_in_flight')))
+
+        expect(endpoints.activeRun).toHaveBeenCalledTimes(2)
+        expect(result.current.busy).toBe(false)
+    })
+})
+
 describe('useCoworkerChat trying a failed turn again', () => {
     beforeEach(() => {
         clearLocalCache()

@@ -35,7 +35,6 @@ type ConversationFooterProps = {
     onPickReply: (reply: string) => void
     side: SideQuestionController
     queue: ReturnType<typeof useQueuedMessage>
-    queued: boolean
     busy: boolean
     stopping: boolean
     onSendQueuedNow: (id: string) => void
@@ -47,7 +46,9 @@ type ConversationFooterProps = {
 }
 
 // Everything under the transcript: what waits on the person, what they are about to send, and the composer.
-export function ConversationFooter({ onHeight, coworkerName, composerReplaced, alert, onAcknowledgeAlert, skillProposals, routineOffer, aboveComposer, machineNotice, replies, onPickReply, side, queue, queued, busy, stopping, onSendQueuedNow, editing, onCancelEdit, sessionId, mentionsShown, composer }: ConversationFooterProps) {
+export function ConversationFooter({ onHeight, coworkerName, composerReplaced, alert, onAcknowledgeAlert, skillProposals, routineOffer, aboveComposer, machineNotice, replies, onPickReply, side, queue, busy, stopping, onSendQueuedNow, editing, onCancelEdit, sessionId, mentionsShown, composer }: ConversationFooterProps) {
+    // The message on its way already shows as its bubble in the transcript.
+    const waiting = queue.queue.filter(item => item.id !== queue.leavingId)
     return (
         <View onLayout={event => onHeight(event.nativeEvent.layout.height)} style={{ gap: spacing.md, width: '100%', maxWidth: CHAT_COLUMN_MAX_WIDTH, alignSelf: 'center', paddingTop: composerReplaced && !alert ? 0 : spacing.sm }}>
             {alert && (
@@ -73,9 +74,9 @@ export function ConversationFooter({ onHeight, coworkerName, composerReplaced, a
                     <SideQuestionCard side={side.current} name={coworkerName} onClose={side.close} />
                 </Animated.View>
             )}
-            {queued && (
+            {waiting.length > 0 && (
                 <Animated.View entering={FadeInDown.duration(200)} exiting={FadeOutDown.duration(200)} style={{ paddingHorizontal: spacing.md }}>
-                    <QueuedMessagePill items={queue.queue} busy={busy} pending={stopping} onSendNow={onSendQueuedNow} onRemove={queue.remove} onMove={queue.move} onClear={queue.clear} />
+                    <QueuedMessagePill items={waiting} busy={busy} pending={stopping} onSendNow={onSendQueuedNow} onRemove={queue.remove} onMove={queue.move} onClear={queue.clear} />
                 </Animated.View>
             )}
             {/* The composer's glass goes blank under a parent below full opacity, and when it is laid while

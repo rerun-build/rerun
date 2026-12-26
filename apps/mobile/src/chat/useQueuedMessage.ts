@@ -1,7 +1,7 @@
 import { moveQueued, parseQueue, type QueuedMessage } from '@rerun/contracts'
 import { randomUUID } from 'expo-crypto'
 import { Directory, File, Paths } from 'expo-file-system'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 // A file per conversation, not SecureStore: a value there is capped at 2 KB and a message is not.
 const folder = () => new Directory(Paths.document, 'queued-messages')
@@ -31,18 +31,26 @@ function write(key: string, queue: QueuedMessage[]) {
 // `restoredIds` names what was already waiting when the conversation opened, as opposed to what the
 // person just queued: only the former has to prove the run it was queued behind is still the one
 // running.
-type QueueState = { queue: QueuedMessage[]; restoredIds: string[] }
+// `leavingId` is the message on its way: it stays in the file until the hub names the run it started,
+// so a send refused, cut by the app leaving the screen or by the network leaves it first in line (RER-1768).
+type QueueState = { queue: QueuedMessage[]; restoredIds: string[]; leavingId: string | null }
 
-const restoredFrom = (queue: QueuedMessage[]): QueueState => ({ queue, restoredIds: queue.map(item => item.id) })
+const restoredFrom = (queue: QueuedMessage[]): QueueState => ({ queue, restoredIds: queue.map(item => item.id), leavingId: null })
 
 /**
  * The web's `useQueuedMessage`: the messages waiting behind the run in flight, in the order they
  * leave, kept on the phone so they survive the app being closed while the run keeps going.
  */
 export function useQueuedMessage(key: string) {
-    const [{ queue, restoredIds }, setState] = useState<QueueState>(() => restoredFrom(read(key)))
+    const [{ queue, restoredIds, leavingId }, setState] = useState<QueueState>(() => restoredFrom(read(key)))
+    const leavingRef = useRef<string | null>(null)
+    const markLeaving = useCallback((id: string | null) => {
+        leavingRef.current = id
+        setState(prev => ({ ...prev, leavingId: id }))
+    }, [])
 
     useEffect(() => {
+        leavingRef.current = null
         setState(restoredFrom(read(key)))
     }, [key])
 
@@ -55,16 +63,28 @@ export function useQueuedMessage(key: string) {
         [key]
     )
 
-    // `front` is for a message that tried to leave and was refused: it was first in line.
     const enqueue = useCallback(
-        (text: string, behindRunId: string | null, options?: { front?: boolean }) => {
+        (text: string, behindRunId: string | null) => {
             const item: QueuedMessage = { id: randomUUID(), text, createdAt: Date.now(), behindRunId }
-            update(queue => (options?.front ? [item, ...queue] : [...queue, item]))
+            update(queue => [...queue, item])
         },
         [update]
     )
 
     const remove = useCallback((id: string) => update(queue => queue.filter(item => item.id !== id)), [update])
+
+    const leave = useCallback((id: string) => markLeaving(id), [markLeaving])
+
+    // The hub started the run of the message on its way: it has left for good.
+    const accepted = useCallback(() => {
+        const id = leavingRef.current
+        if (!id) return
+        markLeaving(null)
+        remove(id)
+    }, [markLeaving, remove])
+
+    // The send ended without a run: the message never left the line.
+    const stayed = useCallback(() => markLeaving(null), [markLeaving])
 
     const promote = useCallback(
         (id: string) =>
@@ -84,7 +104,8 @@ export function useQueuedMessage(key: string) {
         [update]
     )
 
-    const clear = useCallback(() => update(() => []), [update])
+    // The message on its way is not on the strip any more: clearing what waits leaves it to its send.
+    const clear = useCallback(() => update(queue => queue.filter(item => item.id === leavingRef.current)), [update])
 
-    return { queue, restoredIds, enqueue, remove, promote, move, rebind, clear }
+    return { queue, restoredIds, leavingId, enqueue, remove, leave, accepted, stayed, promote, move, rebind, clear }
 }
