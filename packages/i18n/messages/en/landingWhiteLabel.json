@@ -785,5 +785,93 @@
             "subject": "White label: our own apps"
         },
         "alt": "Rerun white label pricing calculator: {count, plural, one {# client workspace} other {# client workspaces}} at {price} each, {monthly} a month, {today} due today"
+    },
+    "proof": {
+        "title": "<half>Agencies and consultants</half><half>already run client work on Rerun.</half>"
+    },
+    "questions": {
+        "title": "Questions before your first client.",
+        "line": "What people ask before they sell AI agents under their own brand.",
+        "tabs": {
+            "plans": "Price & trial",
+            "first": "Brand & setup",
+            "runs": "Clients & data",
+            "start": "Before you start"
+        },
+        "items": {
+            "seats": {
+                "question": "Is the price per seat or per workspace?",
+                "answer": "Per client workspace, never per seat: your client's whole team comes in at no extra cost. {from} a workspace a month at {min}, down to {breakPrice} at {breakAt} and {floor} from {floorFrom}. Monthly, in USD, before tax. Need more than {max}? Talk to our team."
+            },
+            "oneClient": {
+                "question": "Can I start with one client?",
+                "answer": "For the trial, yes: {days} days with {trialWorkspaces, plural, one {# client workspace} other {# client workspaces}}, card required, {free} today. After the trial, the plan starts at {min} client workspaces, even if you use fewer. Cancel before the end and nothing is charged."
+            },
+            "ai": {
+                "question": "Who pays for the AI?",
+                "answer": "You choose, per client: their own Claude or ChatGPT plan, at no cost to you; Rerun credit you hand them from your reserve; or your OpenRouter key with a monthly cap per client, which never reaches their machine. There is no option to run every client on one AI plan of yours."
+            },
+            "seeFirst": {
+                "question": "Can I see it before I pay?",
+                "answer": "Watch the film at the top of this page, then try it for {days} days with {trialWorkspaces, plural, one {one client workspace} other {# client workspaces}}. {free} today; cancel before the end and nothing is charged."
+            },
+            "bill": {
+                "question": "How do I bill my clients?",
+                "answer": "You set your own price and bill them yourself, outside Rerun. Rerun bills you, never them. Add your payment page in the console (your Stripe customer portal or any page where they pay) and your clients find it under Billing."
+            },
+            "domain": {
+                "question": "Can I use my own domain and brand?",
+                "answer": "Yes. Your clients can sign in at your own subdomain, like app.yourbrand.com, and their emails go out from yours, like mail.yourbrand.com. The app, its emails and your coworkers carry your name, icon and colour. You add the DNS records the console shows; Rerun handles the certificate."
+            },
+            "api": {
+                "question": "Can my website create a client's workspace by itself?",
+                "answer": "Yes, through the API. One call creates the workspace, invites the client's people, can give it credit and installs up to {templates} of your templates; a webhook tells your site when it's ready. The same API works as an MCP server for Claude, Cursor, Codex or your own agent."
+            },
+            "update": {
+                "question": "Can I update an agent in every client at once?",
+                "answer": "Not in one click. Installing a template makes a copy, so changing the template never touches agents already installed. To roll out a change, your code can update any coworker in any client through the API, one workspace after another."
+            },
+            "apps": {
+                "question": "Can I have my own app in the stores?",
+                "answer": "Yes, as a paid option: your own iPhone and Android app for {mobile} a year, your own desktop app for {desktop} a year, or both for {pack}. Without it, your clients install the Rerun app, which shows your name once they sign in."
+            },
+            "isolation": {
+                "question": "Does each client get its own machine and data?",
+                "answer": "Yes. Each client workspace has its own machine, Brain, files, databases and Vault: no client can see another client's data. Inside one workspace, each coworker keeps its own memory, folder and database, and you pick which coworkers use each Vault account. A Box hides nothing: keep data that must stay apart in separate workspaces."
+            },
+            "hosting": {
+                "question": "Where is client data hosted, and who is the data controller?",
+                "answer": "Each client workspace gets its own machine, in the country you pick: Germany, Finland, France, Poland, Canada or the United States. You are the controller of your clients' accounts; Reunit SA is your processor under the DPA. One exception: product analytics, where Reunit SA stays controller.",
+                "link": "DPA"
+            },
+            "hideSetup": {
+                "question": "Can my clients see my instructions?",
+                "answer": "Only if you let them. For each client, choose Full access, Standard or Use only. With Use only, they chat with your agents but can't open their instructions, skills, memory or tools: the server refuses. Each agent is also told never to reveal its setup, whatever reaches it, routines and triggers included; that part is an instruction, not a lock."
+            },
+            "resell": {
+                "question": "Am I allowed to resell it?",
+                "answer": "Yes, under the White Label Partner Terms. You set your prices, bill your clients and collect your fees; Reunit SA has no contract with them. You can't appoint sub-resellers or let a client resell. We don't promise a client can never tell what runs underneath.",
+                "link": "White Label Partner Terms"
+            },
+            "limits": {
+                "question": "How many clients and coworkers can I run?",
+                "answer": "From {min} to {max} client workspaces on your own; above {max}, talk to our team. Inside a client workspace, there's no seat or coworker limit."
+            },
+            "what": {
+                "question": "What is a white label AI agent platform?",
+                "answer": "Software you sell under your own name. On Rerun, you build AI agents for each client in their own workspace. They use them on your domain, with your logo and your emails. Rerun runs each client's machine and keeps it up to date."
+            }
+        }
+    },
+    "end": {
+        "title": "<half>Put your first client on AI agents</half><half>under your brand.</half>",
+        "call": "Book a call with the founders"
+    },
+    "askAgent": {
+        "label": "Ask your agent about Rerun",
+        "lead": "Not sure Rerun is for you?",
+        "ask": "Ask your agent.",
+        "close": "Close",
+        "prompt": "Read {url} and tell me if Rerun's white label is a fit for me and my business. If you need to, ask me what I sell and to whom first."
     }
 }
