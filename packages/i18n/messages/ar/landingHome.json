@@ -723,8 +723,11 @@
         }
     },
     "tools": {
-        "title": "<chip>الزملاء</chip> يعملون بأدواتك، <even>حتى الداخلية منها.</even>",
-        "count": "أكثر من {count, number} تكامل، <own>وأدواتك الخاصة عبر MCP أو API.</own>"
+        "title": "<keep><chip>زملاؤك</chip></keep> ينجزون العمل في أدواتك.",
+        "lines": {
+            "apps": "أكثر من {count, number} تطبيق، وMCP أو API لأدواتك الخاصة.",
+            "noConnector": "لا يوجد موصل؟ يفتحونه على حاسوبهم في السحابة."
+        }
     },
     "useCases": {
         "title": "امنح كل <chip>زميل</chip> وظيفة.",

@@ -20,8 +20,8 @@
         "abilities.card": "Labels of a Coworker's card in a picture of the app. Use the words the app uses. Keep them short.",
         "abilities.hubspot": "HubSpot's contacts page in a picture. Use the labels HubSpot shows in this language.",
         "abilities.hubspot.lead": "A stage of a contact in a CRM: a prospect. Very short.",
-        "tools.title": "<chip> wraps the word drawn as a rotating avatar pill. <even> is greyed, at the end of the title.",
-        "tools.count": "One line under a wall of app logos. <own> is greyed.",
+        "tools.title": "<chip> wraps the word drawn as a rotating avatar pill. <keep> holds it and the words before it on one line.",
+        "tools.lines.apps": "{count} is the number of apps Coworkers connect to, shown as 3,000+.",
         "hero.reviews": "The figure a customer review quotes (value), and what it measures (label), at the foot of the review card. The value stays a figure.",
         "hero.demoTitle": "Accessible title of the live demo of the app framed on the home page.",
         "useCases.title": "Title of the home section of use cases. <chip> wraps the word drawn as a fluffy avatar pill.",
@@ -762,8 +762,11 @@
         }
     },
     "tools": {
-        "title": "<chip>Coworkers</chip> work with your tools, <even>even your internal ones.</even>",
-        "count": "{count, number}+ integrations, <own>and your own tools through MCP or API.</own>"
+        "title": "<keep>Your <chip>Coworkers</chip></keep> do the work in your tools.",
+        "lines": {
+            "apps": "{count, number}+ apps, plus MCP or API for your own tools.",
+            "noConnector": "No connector? They open it on their cloud computer."
+        }
     },
     "useCases": {
         "title": "Give each <chip>Coworker</chip> a job.",

@@ -723,8 +723,11 @@
         }
     },
     "tools": {
-        "title": "<chip>Coworker'lar</chip> araçlarınızla çalışır, <even>şirket içi olanlarla bile.</even>",
-        "count": "{count, number}+ entegrasyon, <own>MCP veya API ile kendi araçlarınız da dahil.</own>"
+        "title": "<keep><chip>Coworker</chip>'larınız</keep> işi araçlarınızda yapar.",
+        "lines": {
+            "apps": "{count, number}+ uygulama, kendi araçlarınız için MCP veya API.",
+            "noConnector": "Bağlayıcı yok mu? Onu kendi bulut bilgisayarlarında açarlar."
+        }
     },
     "useCases": {
         "title": "Her <chip>Coworker'a</chip> bir iş verin.",

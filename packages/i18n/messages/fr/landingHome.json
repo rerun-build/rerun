@@ -723,8 +723,11 @@
         }
     },
     "tools": {
-        "title": "Les <chip>Coworkers</chip> travaillent avec vos outils, <even>même vos outils internes.</even>",
-        "count": "Plus de {count, number} intégrations, <own>et vos propres outils via MCP ou API.</own>"
+        "title": "<keep>Vos <chip>Coworkers</chip></keep> font le travail dans vos outils.",
+        "lines": {
+            "apps": "{count, number}+ apps, plus MCP ou API pour vos propres outils.",
+            "noConnector": "Pas de connecteur ? Ils l’ouvrent sur leur ordinateur dans le cloud."
+        }
     },
     "useCases": {
         "title": "Donnez un métier à chaque <chip>Coworker</chip>.",

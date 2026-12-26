@@ -723,8 +723,11 @@
         }
     },
     "tools": {
-        "title": "<chip>동료</chip>는 내 도구로 일해요, <even>사내 도구까지도요.</even>",
-        "count": "{count, number}개 이상의 연동, <own>MCP나 API로 내 도구도 연결할 수 있어요.</own>"
+        "title": "<keep>내 <chip>동료</chip>가</keep> 내 도구에서 일을 해요.",
+        "lines": {
+            "apps": "{count, number}개 이상의 앱, 내 도구는 MCP나 API로 연결해요.",
+            "noConnector": "커넥터가 없나요? 클라우드 컴퓨터에서 직접 열어요."
+        }
     },
     "useCases": {
         "title": "<chip>동료</chip>마다 일을 맡기세요.",

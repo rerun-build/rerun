@@ -723,8 +723,11 @@
         }
     },
     "tools": {
-        "title": "<chip>Coworkers</chip> werken met je tools, <even>zelfs je interne.</even>",
-        "count": "{count, number}+ integraties, <own>en je eigen tools via MCP of API.</own>"
+        "title": "<keep>Je <chip>coworkers</chip></keep> doen het werk in je eigen tools.",
+        "lines": {
+            "apps": "{count, number}+ apps, plus MCP of API voor je eigen tools.",
+            "noConnector": "Geen connector? Ze openen het op hun cloudcomputer."
+        }
     },
     "useCases": {
         "title": "Geef elke <chip>Coworker</chip> een functie.",

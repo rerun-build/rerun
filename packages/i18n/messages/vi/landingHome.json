@@ -723,8 +723,11 @@
         }
     },
     "tools": {
-        "title": "<chip>Coworker</chip> làm việc với công cụ của bạn, <even>kể cả công cụ nội bộ.</even>",
-        "count": "Hơn {count, number} tích hợp, <own>cùng công cụ của riêng bạn qua MCP hoặc API.</own>"
+        "title": "<keep><chip>Coworker</chip> của bạn</keep> làm việc ngay trong công cụ của bạn.",
+        "lines": {
+            "apps": "{count, number}+ ứng dụng, cùng MCP hoặc API cho công cụ riêng.",
+            "noConnector": "Không có connector? Họ mở nó trên máy tính đám mây của mình."
+        }
     },
     "useCases": {
         "title": "Giao cho mỗi <chip>Coworker</chip> một việc.",

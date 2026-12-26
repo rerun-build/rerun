@@ -723,8 +723,11 @@
         }
     },
     "tools": {
-        "title": "<chip>עמיתים</chip> עובדים עם הכלים שלך, <even>גם עם הפנימיים.</even>",
-        "count": "יותר מ-{count, number} אינטגרציות, <own>וגם הכלים שלך דרך MCP או API.</own>"
+        "title": "<keep>ה<chip>עמיתים</chip> שלך</keep> עושים את העבודה בכלים שלך.",
+        "lines": {
+            "apps": "{count, number}+ אפליקציות, ועוד MCP או API לכלים שלך.",
+            "noConnector": "אין מחבר? הם פותחים את הכלי במחשב הענן שלהם."
+        }
     },
     "useCases": {
         "title": "לכל <chip>עמית</chip> יש תפקיד.",

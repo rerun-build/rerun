@@ -723,8 +723,11 @@
         }
     },
     "tools": {
-        "title": "<chip>同事</chip>使用您的工具工作，<even>内部工具也不例外。</even>",
-        "count": "{count, number}+ 项集成，<own>也可用 MCP 或 API 接入自有工具。</own>"
+        "title": "<keep>您的<chip>同事</chip></keep>在您的工具里完成工作。",
+        "lines": {
+            "apps": "{count, number}+ 款应用，自有工具用 MCP 或 API。",
+            "noConnector": "没有连接器？他们在自己的云端电脑上打开。"
+        }
     },
     "useCases": {
         "title": "给每位<chip>同事</chip>一份工作。",

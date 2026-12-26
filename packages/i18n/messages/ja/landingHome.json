@@ -723,8 +723,11 @@
         }
     },
     "tools": {
-        "title": "<chip>コワーカー</chip>はあなたのツールで働きます。<even>社内ツールでも。</even>",
-        "count": "{count, number}以上の連携。<own>MCPやAPIで自社ツールもつなげます。</own>"
+        "title": "<keep><chip>コワーカー</chip>が</keep>、いつものツールで仕事をします。",
+        "lines": {
+            "apps": "{count, number}以上のアプリ、自社ツールはMCPやAPIで。",
+            "noConnector": "コネクタがなくても、クラウドPCで直接開きます。"
+        }
     },
     "useCases": {
         "title": "<chip>コワーカー</chip>に、それぞれの仕事を。",

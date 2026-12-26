@@ -723,8 +723,11 @@
         }
     },
     "tools": {
-        "title": "<chip>Coworkerii</chip> lucrează cu instrumentele dumneavoastră, <even>chiar și cu cele interne.</even>",
-        "count": "Peste {count, number} de integrări, <own>plus propriile instrumente prin MCP sau API.</own>"
+        "title": "<keep><chip>Coworkerii</chip> dvs.</keep> lucrează în instrumentele pe care le folosiți.",
+        "lines": {
+            "apps": "{count, number}+ aplicații, plus MCP sau API pentru instrumente proprii.",
+            "noConnector": "Niciun conector? Îl deschid pe computerul lor din cloud."
+        }
     },
     "useCases": {
         "title": "Dați fiecărui <chip>coworker</chip> un rol.",
