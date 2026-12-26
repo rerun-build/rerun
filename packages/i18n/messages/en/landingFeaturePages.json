@@ -72,17 +72,9 @@
         "items.lead-data.steps.2.ui.2": "The app's own UI label: a button, shown in the strip under the step. Use the label the translated app shows.",
         "items.lead-data.steps.2.ui.3": "The app's own UI label: a button, shown in the strip under the step. Use the label the translated app shows.",
         "items.lead-data.steps.3.ui.1": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.mobile-app.plate.job": "Job of that example Coworker, under its name on the plate.",
-        "items.mobile-app.plate.name": "Name of the example Coworker on the name plate of the demo.",
-        "items.mobile-app.steps.1.ui.1": "The app's own UI label: the main button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.mobile-app.steps.1.ui.2": "The app's own UI label: a button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.mobile-app.steps.2.ui.1": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.mobile-app.steps.2.ui.2": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.mobile-app.steps.2.ui.3": "The app's own UI label: a switch, shown in the strip under the step. Use the label the translated app shows.",
-        "items.mobile-app.steps.3.ui.1": "The app's own UI label: the main button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.mobile-app.steps.3.ui.2": "The app's own UI label: a button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.mobile-app.steps.3.ui.3": "The app's own UI label: a button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.mobile-app.steps.3.ui.4": "The app's own UI label: a button, shown in the strip under the step. Use the label the translated app shows.",
+        "items.mobile-app.glance.tiles.widget.title": "\"Your crew\" is the name of the iOS home-screen widget, as shown in the widget gallery.",
+        "items.mobile-app.top.title.1": "First half of the H1. <chip> wraps the word drawn as a chip of the app's coworkers: keep the tag around the noun.",
+        "items.mobile-app.work.tiles.call.line": "A voice call with one Coworker in the mobile app. \"Call\" is the name of the conversation type in the app.",
         "items.runs-24-7.care.items.disk.line": "{diskWarn} is how full the disk is when the app warns, e.g. \"80%\".",
         "items.runs-24-7.care.limit.plan": "The name of an AI subscription, a brand.",
         "items.runs-24-7.top.time": "The hour of the night the machine is seen running, written as in the US.",
@@ -152,9 +144,6 @@
         "mocks.leadData.credits": "After the total number of credits, as in \"~3.12 credits\".",
         "mocks.leadData.intro": "{people} is a number of people.",
         "mocks.leadData.title": "{people} is a number of people.",
-        "mocks.mobileApp.faceId": "Apple's name for face recognition, as iOS writes it in the language.",
-        "mocks.mobileApp.now": "Time of the notification on the lock screen, as iOS writes it.",
-        "mocks.mobileApp.pushTitle": "Second line of a push notification: the routine, then its status.",
         "mocks.security.form.helper": "Where to find the key in the payroll tool, then the variable it is stored as. {key} is a variable name (PAYROLL_API_KEY).",
         "mocks.yourComputer.alwaysAllow": "{program} is the name of a program (ffmpeg).",
         "mocks.yourComputer.ask": "<computer> is replaced by the name of a linked computer (#studio-pc).",
@@ -962,87 +951,107 @@
         },
         "mobile-app": {
             "crumb": "Mobile app",
-            "title": "Your Coworkers in your pocket.",
-            "lede": "Rerun for iPhone, iPad and Android. Answer a Coworker from the notification, follow your crew from a widget, and talk to your Chief of Staff on the go.",
-            "metaTitle": "Mobile App for iPhone, iPad and Android",
-            "metaDescription": "The Rerun app for iPhone, iPad and Android: chat with your Coworkers, approve from the notification, and follow them in a widget and a Live Activity.",
-            "caption": "An approval answered from the notification with Face ID, the app still closed.",
-            "plate": {
-                "name": "Order Manager",
-                "job": "Flags late shipments"
+            "seo": {
+                "title": "Rerun Mobile App: AI Coworkers on iPhone and Android",
+                "description": "Rerun for iPhone, iPad and Android. Approve your AI Coworkers from the notification, see who needs you in a widget, and chat with them on the go."
             },
-            "steps": {
-                "1": {
-                    "title": "Sign in with your account",
-                    "body": "Continue with Apple, Google, your phone or your email. Your workspace, Coworkers and conversations are already there.",
-                    "ui": {
-                        "1": "Continue with Apple",
-                        "2": "Continue with Google"
-                    }
+            "top": {
+                "label": "Mobile app · iPhone, iPad, Android",
+                "title": {
+                    "1": "Run your <chip>Coworkers</chip>",
+                    "2": "from your phone."
                 },
-                "2": {
-                    "title": "Turn on notifications",
-                    "body": "In Preferences > Notifications, pick what reaches you. A Coworker that needs you sends a push.",
-                    "ui": {
-                        "1": "Preferences",
-                        "2": "Notifications",
-                        "3": "Push notifications"
-                    }
+                "line": "Rerun for iPhone, iPad and Android opens the same workspace as the web. Your Coworkers keep working in the cloud, laptop closed, and your phone tells you when one needs you.",
+                "stores": "Or get the app"
+            },
+            "approve": {
+                "title": {
+                    "1": "Approve from",
+                    "2": "the notification."
                 },
-                "3": {
-                    "title": "Answer from the push",
-                    "body": "Touch and hold it for Approve, Deny, Answer or Reply. On an iPhone, Face ID confirms and the app stays closed.",
-                    "ui": {
-                        "1": "Approve",
-                        "2": "Deny",
-                        "3": "Answer",
-                        "4": "Reply"
+                "line": "A Coworker asks before it sends, posts or spends. Touch and hold the notification, and answer.",
+                "actions": {
+                    "approve": {
+                        "title": "Approve or Deny",
+                        "line": "A send or a spend, settled in one tap.",
+                        "alt": "An Invoice Chaser notification held open on an iPhone, with Approve, Deny and Open under it"
+                    },
+                    "answer": {
+                        "title": "Answer",
+                        "line": "Type your answer, as you would in the chat.",
+                        "alt": "A question from Lead Scout answered from the notification: \"Only the Paris ones for now.\""
+                    },
+                    "reply": {
+                        "title": "Reply",
+                        "line": "A task is done. Send the next one.",
+                        "alt": "Inbox Triage is done, and the reply to it is typed in the notification"
                     }
                 }
             },
-            "abilitiesTitle": "Built for a small screen.",
-            "abilities": {
-                "widget": {
-                    "title": "The Your crew widget",
-                    "line": "On the home screen or the lock screen: whoever needs you, or your crew at work. On Android too."
+            "glance": {
+                "title": {
+                    "1": "See who needs you",
+                    "2": "at a glance."
                 },
-                "live-activity": {
-                    "title": "Live Activity",
-                    "line": "On iPhone, the lock screen and the Dynamic Island show who is at work and for how long."
-                },
-                "reply": {
-                    "title": "Reply from the notification",
-                    "line": "Approve a spend, answer a question or reply to a finished task straight from the push."
-                },
-                "chat": {
-                    "title": "Messages, photos, voice",
-                    "line": "Send a message, a photo, a file or a voice message, and use @, / and # as on the web."
+                "tiles": {
+                    "widget": {
+                        "title": "The Your crew widget",
+                        "line": "Whoever needs you, on your home screen.",
+                        "alt": "The Your crew widget on an iPhone home screen: Invoice Chaser needs you, Overdue invoices"
+                    },
+                    "live": {
+                        "title": "Live on your lock screen",
+                        "line": "Who needs you, without unlocking.",
+                        "alt": "An iPhone lock screen with the Rerun Live Activity, 1 needs you, above an approval notification"
+                    },
+                    "rules": {
+                        "title": "Only what matters",
+                        "line": "Rules per workspace and per Coworker.",
+                        "alt": "The Notifications settings of the Rerun app: Everything, My runs, Only when I am needed, Nothing"
+                    }
                 }
             },
-            "templatesTitle": "Coworkers you check on from your phone.",
-            "faq": {
-                "1": {
-                    "question": "Is there an Android app?",
-                    "answer": "Yes. Rerun is on the App Store for iPhone and iPad, and on Google Play for Android. Both open the same workspace as the web app, and a message sent from one shows up on the other."
+            "work": {
+                "title": {
+                    "1": "Give them work",
+                    "2": "from your phone too."
                 },
-                "2": {
-                    "question": "Can I approve something without opening the app?",
-                    "answer": "On an iPhone, yes: touch and hold the notification, tap Approve, Deny, Answer or Reply, and Face ID confirms. On Android the buttons unlock the phone and open Rerun. An app to connect or a key always opens the app."
-                },
-                "3": {
-                    "question": "What does the widget show?",
-                    "answer": "On the home screen, whoever needs you (small) or your crew at work (medium). On the lock screen, a line above the clock, three lines under it, or the face of whoever waits. A tap opens the conversation."
-                },
-                "4": {
-                    "question": "What can I not do on my phone?",
-                    "answer": "Settings that need a bigger screen, such as billing, stay in the web app. The rest is there: conversations, approvals, files, apps, routines, the model picker and your notification settings."
-                },
-                "5": {
-                    "question": "Can I start the trial from my phone?",
-                    "answer": "Yes. A trial started from the mobile app needs no card: it runs for {trialDays} days and stops at its end unless you add one."
+                "line": "Same workspace, same Coworkers. A message sent from your phone shows up on the web.",
+                "tiles": {
+                    "talk": {
+                        "title": "Type or talk",
+                        "line": "Voice messages up to {voiceMinutes} minutes, photos, videos and files up to {uploadMb} MB."
+                    },
+                    "call": {
+                        "title": "Call a Coworker",
+                        "line": "Talk out loud. It answers with its own model, memory and apps, even with your screen locked. The transcript stays in a Call conversation."
+                    },
+                    "chief": {
+                        "title": "Ask your Chief of Staff",
+                        "line": "\"What is everyone working on?\" or a new Coworker from one sentence."
+                    },
+                    "brain": {
+                        "title": "Brain and Vault",
+                        "line": "Read and write your Brain, accept what your Coworkers propose, connect or reconnect an app."
+                    },
+                    "routines": {
+                        "title": "Routines",
+                        "line": "Switch one on or off, Run now, change its time."
+                    },
+                    "plan": {
+                        "title": "Your own AI plan",
+                        "line": "Pick the model. A ring shows how much of your ChatGPT or Claude plan is left."
+                    },
+                    "browser": {
+                        "title": "Lend a hand",
+                        "line": "Take over a Coworker's browser for a sign-in or a captcha."
+                    }
                 }
             },
-            "docsLabel": "Read the mobile app docs"
+            "shots": {
+                "home": "Rerun mobile app home screen listing Coworkers by Box, with the Chief of Staff on top",
+                "chat": "A Coworker's answer in the Rerun mobile app: five leads added to HubSpot"
+            }
         },
         "runs-24-7": {
             "crumb": "Runs 24/7",
@@ -1532,17 +1541,6 @@
             "notNow": "Not now",
             "alwaysAllow": "Always allow",
             "approveOnce": "Approve once"
-        },
-        "mobileApp": {
-            "now": "now",
-            "pushTitle": "Late shipments · Needs approval",
-            "pushBody": "3 orders will ship 2 days late. Email the 3 customers with the new date before they ask?",
-            "actions": {
-                "1": "Approve",
-                "2": "Deny",
-                "3": "Open"
-            },
-            "faceId": "Face ID"
         },
         "security": {
             "ask": "To check the March payroll before the cut-off, I need to read the export in your payroll tool.",
