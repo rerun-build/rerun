@@ -7,6 +7,15 @@
     },
     "inbox": {
         "unknownCoworker": "コワーカー",
+        "markAll": {
+            "label": "通知を既読にする",
+            "markRead": "{count, plural, other {#件の通知を既読にする}}",
+            "nothingToMark": "既読にする通知はありません",
+            "clearAll": "{count, plural, other {すべてクリア（リクエスト#件を含む）}}",
+            "confirmTitle": "すべての通知をクリアしますか？",
+            "confirmDescription": "{count, plural, other {回答待ちのリクエスト#件が未回答のまま受信トレイから消え、コワーカーは待ち続けます。}}",
+            "confirm": "すべてクリア"
+        },
         "detail": {
             "close": "閉じる",
             "back": "戻る",

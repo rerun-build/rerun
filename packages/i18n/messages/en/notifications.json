@@ -40,6 +40,15 @@
     },
     "inbox": {
         "unknownCoworker": "Coworker",
+        "markAll": {
+            "label": "Mark notifications as read",
+            "markRead": "{count, plural, one {Mark # notification as read} other {Mark # notifications as read}}",
+            "nothingToMark": "No notification to mark",
+            "clearAll": "{count, plural, one {Clear all, including # request} other {Clear all, including # requests}}",
+            "confirmTitle": "Clear all notifications?",
+            "confirmDescription": "{count, plural, one {# waiting request leaves the inbox without an answer, and your coworker keeps waiting on it.} other {# waiting requests leave the inbox without an answer, and your coworkers keep waiting on them.}}",
+            "confirm": "Clear all"
+        },
         "detail": {
             "close": "Close",
             "back": "Back",

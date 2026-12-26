@@ -13,6 +13,10 @@ const state = vi.hoisted(() => ({
     peekPendingRequestAction: vi.fn(),
     openInboxItem: vi.fn(),
     card: null as null | { peek: InboxPeek; onClose: () => void; onBusyChange?: (busy: boolean) => void },
+    markInboxItemRead: vi.fn(),
+    markInboxItemsRead: vi.fn(),
+    keepOpen: false as boolean | undefined,
+    menu: null as null | { items: InboxItem[]; onMarkRead: (items: InboxItem[]) => void; onClearAll: (items: InboxItem[]) => void; onBusyChange: (busy: boolean) => void },
 }))
 
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }))
@@ -20,14 +24,18 @@ vi.mock('@rerun/ui/primitives', () => ({ Button: ({ children }: { children: Reac
 vi.mock('@rerun/ui/inbox', async () => {
     const { createElement: h } = await import('react')
     return {
-        InboxSurface: ({ items, onOpenItem, detail, announcement, onAnnouncementClick }: { items: InboxItem[]; onOpenItem: (item: InboxItem) => void; detail: ReactNode; announcement: { item: { id: string } } | null; onAnnouncementClick: () => void }) =>
-            h(
+        InboxSurface: ({ items, onOpenItem, onMarkRead, headerAction, keepOpen, detail, announcement, onAnnouncementClick }: { items: InboxItem[]; onOpenItem: (item: InboxItem) => void; onMarkRead?: (item: InboxItem) => void; headerAction?: ReactNode; keepOpen?: boolean; detail: ReactNode; announcement: { item: { id: string } } | null; onAnnouncementClick: () => void }) => {
+            state.keepOpen = keepOpen
+            return h(
                 'div',
                 null,
+                headerAction,
                 items.map(item => h('button', { key: item.id, 'data-row': item.id, onClick: () => onOpenItem(item) })),
+                items.map(item => h('button', { key: `read-${item.id}`, 'data-mark-read': item.id, onClick: () => onMarkRead?.(item) })),
                 announcement && h('button', { 'data-announcement': announcement.item.id, onClick: onAnnouncementClick }),
                 detail
-            ),
+            )
+        },
     }
 })
 vi.mock('@/components/notifications/InboxPeekCard', () => ({
@@ -36,15 +44,21 @@ vi.mock('@/components/notifications/InboxPeekCard', () => ({
         return null
     },
 }))
+vi.mock('@/components/notifications/InboxMarkAllMenu', () => ({
+    InboxMarkAllMenu: (props: NonNullable<typeof state.menu>) => {
+        state.menu = props
+        return null
+    },
+}))
 vi.mock('@/components/notifications/InboxDetailCard', () => ({ InboxDetailCard: () => null }))
 vi.mock('@/components/notifications/InboxQuickReply', () => ({ InboxQuickReply: () => null }))
 vi.mock('@/components/notifications/InboxRowDecision', () => ({ InboxRowDecision: () => null }))
 vi.mock('@/components/workspace/workspace-features', () => ({ useWorkspaceFeature: () => false }))
-vi.mock('@/hooks/useInboxItems', () => ({ useInboxItems: () => ({ items: state.items, sessions: [] }), inboxCount: () => 0 }))
+vi.mock('@/hooks/useInboxItems', () => ({ useInboxItems: () => ({ items: state.items, sessions: [] }) }))
 vi.mock('@/hooks/useQuickReplyPass', () => ({ hasQuickReply: () => false }))
 vi.mock('@/hooks/useTabSignals', () => ({ useTabSignals: () => {} }))
 vi.mock('@/lib/notifications/open-conversation', () => ({ openConversationFromNotification: vi.fn(), resolveSessionId: async () => null }))
-vi.mock('@/lib/notifications/open-inbox-item', () => ({ markInboxItemRead: vi.fn(), openForemanConversation: vi.fn(), openInboxItem: state.openInboxItem, openMention: vi.fn() }))
+vi.mock('@/lib/notifications/open-inbox-item', () => ({ markInboxItemRead: state.markInboxItemRead, markInboxItemsRead: state.markInboxItemsRead, openForemanConversation: vi.fn(), openInboxItem: state.openInboxItem, openMention: vi.fn() }))
 vi.mock('@/lib/notifications/open-run-alert', () => ({ openRunAlert: vi.fn() }))
 vi.mock('@/stores/board.store', () => {
     const board = { agents: [{ id: 'closer', name: 'Closer' }], hydrated: true, sessions: [] }
@@ -107,6 +121,8 @@ beforeEach(() => {
     state.items = [row('awaiting_question', '2026-12-11T10:00:00.000Z')]
     state.arrivals = []
     state.card = null
+    state.menu = null
+    state.keepOpen = undefined
     state.peekPendingRequestAction.mockResolvedValue(question)
 })
 
@@ -121,6 +137,40 @@ describe('WorkspaceInbox', () => {
         await act(async () => container.querySelector<HTMLButtonElement>('[data-row="session-1"]')!.click())
         expect(state.openInboxItem).toHaveBeenCalledWith(expect.objectContaining({ id: 'session-1' }))
         expect(state.card).toBeNull()
+    })
+
+    it('puts a row aside from its own mark-as-read', async () => {
+        await render()
+        await act(async () => container.querySelector<HTMLButtonElement>('[data-mark-read="session-1"]')!.click())
+        expect(state.markInboxItemRead).toHaveBeenCalledWith(expect.objectContaining({ id: 'session-1' }))
+        expect(state.openInboxItem).not.toHaveBeenCalled()
+    })
+
+    it('hands the menu what waits, and marks only what still informs once its status is read again', async () => {
+        const error = { ...row('error', '2026-12-11T10:00:00.000Z'), id: 'session-2' }
+        state.items = [row('awaiting_question', '2026-12-11T10:00:00.000Z'), error]
+        await render()
+        expect(state.menu!.items.map(item => item.id)).toEqual(['session-1', 'session-2'])
+        act(() => state.menu!.onMarkRead([error]))
+        const [marked, statuses] = state.markInboxItemsRead.mock.calls[0]
+        expect(marked).toEqual([error])
+        expect(statuses.has('error')).toBe(true)
+        expect(statuses.has('awaiting_question')).toBe(false)
+    })
+
+    it('clears every row it is handed, the requests included', async () => {
+        await render()
+        act(() => state.menu!.onClearAll(state.items))
+        expect(state.markInboxItemsRead).toHaveBeenCalledWith(state.items)
+    })
+
+    it('keeps the card open while the menu or its confirmation is up', async () => {
+        await render()
+        expect(state.keepOpen).toBe(false)
+        await act(async () => state.menu!.onBusyChange(true))
+        expect(state.keepOpen).toBe(true)
+        await act(async () => state.menu!.onBusyChange(false))
+        expect(state.keepOpen).toBe(false)
     })
 
     it('leaves finished runs and heads-ups out of the list', async () => {

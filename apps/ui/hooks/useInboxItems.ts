@@ -85,7 +85,3 @@ export function useInboxItems(): { items: InboxItem[]; sessions: AttentionSessio
 
     return { items, sessions }
 }
-
-export function inboxCount(items: readonly InboxItem[]): number {
-    return items.reduce((sum, item) => sum + (item.count ?? 1), 0)
-}

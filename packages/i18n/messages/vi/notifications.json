@@ -7,6 +7,15 @@
     },
     "inbox": {
         "unknownCoworker": "Coworker",
+        "markAll": {
+            "label": "Đánh dấu thông báo đã đọc",
+            "markRead": "{count, plural, other {Đánh dấu # thông báo đã đọc}}",
+            "nothingToMark": "Không có thông báo nào để đánh dấu",
+            "clearAll": "{count, plural, other {Xóa tất cả, gồm cả # yêu cầu}}",
+            "confirmTitle": "Xóa tất cả thông báo?",
+            "confirmDescription": "{count, plural, other {# yêu cầu đang chờ sẽ rời khỏi hộp thư mà chưa được trả lời, và các coworker của bạn vẫn tiếp tục chờ.}}",
+            "confirm": "Xóa tất cả"
+        },
         "detail": {
             "close": "Đóng",
             "back": "Quay lại",

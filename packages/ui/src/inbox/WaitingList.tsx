@@ -3,10 +3,10 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { memo, useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
 
-import { ChevronRightIcon } from '../icons'
+import { ChevronRightIcon, CircleCheckIcon } from '../icons'
 import { useKitTranslations, useUiLocale } from '../locale'
 import { MOTION } from '../motion'
-import { GlassStatus } from '../primitives'
+import { Button, GlassStatus } from '../primitives'
 import { AnimatedSize } from '../steps'
 import { shortRelativeTime } from '../time'
 import { AttentionBuddy } from './AttentionBuddy'
@@ -28,10 +28,12 @@ type WaitingListProps<T extends InboxEntry> = {
     onSettled: (item: T) => void
     /** False leaves the list empty rather than saying « All settled »: something else still speaks above it. */
     showSettled?: boolean
+    /** Puts the row aside without an answer. Without it a row has no such button. */
+    onMarkRead?: (item: T) => void
 }
 
 /** One list, no sections: a row folds away once settled, « All settled » once nothing is left. */
-export function WaitingList<T extends InboxEntry>({ items, startWithAllRows, onOpen, Decision, onHold, onSettled, showSettled = true }: WaitingListProps<T>) {
+export function WaitingList<T extends InboxEntry>({ items, startWithAllRows, onOpen, Decision, onHold, onSettled, showSettled = true, onMarkRead }: WaitingListProps<T>) {
     const budget = useDeferredRows(startWithAllRows)
     return (
         <AnimatePresence initial={false} mode="popLayout">
@@ -42,7 +44,7 @@ export function WaitingList<T extends InboxEntry>({ items, startWithAllRows, onO
                     <AnimatePresence initial={false}>
                         {items.slice(0, budget).map(item => (
                             <motion.div key={item.id} layout="position" {...MOTION.collapse} className="overflow-hidden">
-                                <WaitingRow item={item} onOpen={onOpen} Decision={Decision} onHold={onHold} onSettled={onSettled} />
+                                <WaitingRow item={item} onOpen={onOpen} Decision={Decision} onHold={onHold} onSettled={onSettled} onMarkRead={onMarkRead} />
                             </motion.div>
                         ))}
                     </AnimatePresence>
@@ -71,6 +73,7 @@ type WaitingRowProps<T extends InboxEntry> = {
     onHold: (item: T, held: boolean) => void
     /** Once its receipt has been read: the list folds the row away. */
     onSettled: (item: T) => void
+    onMarkRead?: (item: T) => void
 }
 
 /**
@@ -80,7 +83,7 @@ type WaitingRowProps<T extends InboxEntry> = {
  * which would hide them from a screen reader: that button stretches over the row, they sit above it.
  */
 // `memo` drops the type parameter: the cast gives it back, so a row hands its caller the item type it was given.
-const WaitingRow = memo(function WaitingRow({ item, onOpen, Decision, onHold, onSettled }: WaitingRowProps<InboxEntry>) {
+const WaitingRow = memo(function WaitingRow({ item, onOpen, Decision, onHold, onSettled, onMarkRead }: WaitingRowProps<InboxEntry>) {
     const t = useKitTranslations()
     const locale = useUiLocale()
     // A receipt belongs to the request it answered: the same conversation asking again shows its new buttons.
@@ -99,6 +102,14 @@ const WaitingRow = memo(function WaitingRow({ item, onOpen, Decision, onHold, on
         const timer = setTimeout(() => settleRef.current(), RECEIPT_MS)
         return () => clearTimeout(timer)
     }, [receipt])
+
+    const markRead = onMarkRead
+        ? () => {
+              onMarkRead(item)
+              settleRef.current()
+          }
+        : null
+    const label = t('inbox.markRead')
 
     return (
         <div className="group relative isolate flex cursor-pointer gap-3 rounded-xl bg-linear-to-r from-transparent to-transparent px-2.5 py-2.5 transition-colors duration-(--motion-fast) ease-standard hover:from-accent has-[[data-row-open]:focus-visible]:ring-2 has-[[data-row-open]:focus-visible]:ring-ring">
@@ -128,8 +139,7 @@ const WaitingRow = memo(function WaitingRow({ item, onOpen, Decision, onHold, on
                     </div>
                 )}
             </div>
-            {/* Always on show, not on hover only: it says the row opens, on a phone too. */}
-            <ChevronRightIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground/50 transition-colors duration-(--motion-fast) ease-standard group-hover:text-foreground" />
+            <RowEnd markRead={markRead} label={label} />
         </div>
     )
 }) as <T extends InboxEntry>(props: WaitingRowProps<T>) => ReactNode
@@ -140,5 +150,29 @@ function Receipt({ children }: { children: ReactNode }) {
             <GlassStatus tone="success" size="xs" animated />
             <span className="truncate">{children}</span>
         </motion.p>
+    )
+}
+
+const CHEVRON = 'size-4 text-muted-foreground/50 transition-colors duration-(--motion-fast) ease-standard group-hover:text-foreground'
+
+// The end of the row. A finger has no hover: the action is on show there, a pointer finds it on hover or focus.
+// Its place stays taken while it is hidden: the message never wraps differently under the pointer.
+function RowEnd({ markRead, label }: { markRead: (() => void) | null; label: string }) {
+    if (!markRead) return <ChevronRightIcon aria-hidden className={`${CHEVRON} mt-0.5 shrink-0`} />
+    return (
+        <span className="relative z-10 flex shrink-0 items-start gap-0.5">
+            <Button
+                type="button"
+                size="icon-xs"
+                variant="ghost"
+                aria-label={label}
+                title={label}
+                onClick={markRead}
+                className="text-muted-foreground transition-opacity duration-(--motion-fast) ease-standard hover:text-foreground motion-reduce:transition-none pointer-fine:opacity-0 pointer-fine:group-focus-within:opacity-100 pointer-fine:group-hover:opacity-100"
+            >
+                <CircleCheckIcon className="size-3.5" />
+            </Button>
+            <ChevronRightIcon aria-hidden className={`${CHEVRON} mt-1 shrink-0`} />
+        </span>
     )
 }

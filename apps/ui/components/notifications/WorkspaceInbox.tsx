@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
 import { InboxDetailCard } from '@/components/notifications/InboxDetailCard'
+import { InboxMarkAllMenu } from '@/components/notifications/InboxMarkAllMenu'
 import { InboxPeekCard } from '@/components/notifications/InboxPeekCard'
 import { InboxQuickReply } from '@/components/notifications/InboxQuickReply'
 import { InboxRowDecision } from '@/components/notifications/InboxRowDecision'
@@ -14,22 +15,29 @@ import { useHeldRevision } from '@/components/notifications/PendingRequestPeekBo
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { useChiefOfStaffRecap } from '@/hooks/useChiefOfStaffRecap'
 import { useInboxAnnouncer } from '@/hooks/useInboxAnnouncer'
-import { inboxCount, useInboxItems, type InboxItem } from '@/hooks/useInboxItems'
+import { useInboxItems, type InboxItem } from '@/hooks/useInboxItems'
 import { useInboxPeek, type InboxPeekTarget } from '@/hooks/useInboxPeek'
 import { InboxRowPeeksContext, useInboxRowPeeks } from '@/hooks/useInboxRowPeeks'
 import { hasQuickReply } from '@/hooks/useQuickReplyPass'
 import { useTabSignals } from '@/hooks/useTabSignals'
+import { ATTENTION_STATUSES } from '@/lib/board/attention'
+import type { SessionStatus } from '@/lib/board/types'
 import { PEEK_STATUSES } from '@/lib/chat/pending-request-peek'
 import { ArrowRight } from '@/lib/icons'
 import type { AnnouncedNotification } from '@/lib/notifications/announcement'
+import { inboxCount } from '@/lib/notifications/inbox-count'
 import { openConversationFromNotification } from '@/lib/notifications/open-conversation'
-import { markInboxItemRead, openForemanConversation, openInboxItem, openMention } from '@/lib/notifications/open-inbox-item'
+import { markInboxItemRead, markInboxItemsRead, openForemanConversation, openInboxItem, openMention } from '@/lib/notifications/open-inbox-item'
 import { openRunAlert } from '@/lib/notifications/open-run-alert'
 import { useBoardStore } from '@/stores/board.store'
 import { useForemanStore } from '@/stores/foreman.store'
 import { useNotificationsStore } from '@/stores/notifications.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
-import { firstNameOf, FOREMAN_AGENT_ID, waitsOnYou } from '@rerun/contracts'
+import { firstNameOf, FOREMAN_AGENT_ID, needsYou, waitsOnYou } from '@rerun/contracts'
+
+// What « Mark notifications as read » takes: a conversation that started waiting on an answer since the menu opened stays.
+const INFORMATIVE_STATUSES: ReadonlySet<SessionStatus> = new Set([...ATTENTION_STATUSES].filter(status => !needsYou(status)))
+const markInformativeRead = (items: InboxItem[]) => markInboxItemsRead(items, INFORMATIVE_STATUSES)
 
 type Peek = { entry: InboxEntry; target: InboxPeekTarget; engineRunId: string | null }
 
@@ -54,6 +62,7 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
     useTabSignals(shown ? inboxCount(items) : 0)
 
     const [view, setView] = useState<View>(null)
+    const [menuBusy, setMenuBusy] = useState(false)
     const rowPeeks = useInboxRowPeeks(items, view === 'hub')
     const [pulse, setPulse] = useState(0)
     const seenIds = useRef<Set<string> | null>(null)
@@ -238,8 +247,10 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
                 announcement={announcement}
                 onAnnouncementClick={openAnnouncement}
                 onAnnouncementHoldChange={setHeld}
-                // A half-written answer is not lost to a click elsewhere, nor to a portaled picker or tooltip.
-                keepOpen={peeking}
+                // A half-written answer is not lost to a click elsewhere, nor to a portaled picker or tooltip, nor the mark-all menu and its confirmation.
+                keepOpen={peeking || menuBusy}
+                onMarkRead={markInboxItemRead}
+                headerAction={<InboxMarkAllMenu items={items} onMarkRead={markInformativeRead} onClearAll={markInboxItemsRead} onBusyChange={setMenuBusy} />}
                 detail={detail}
                 detailKey={detailKey}
                 trigger={trigger}

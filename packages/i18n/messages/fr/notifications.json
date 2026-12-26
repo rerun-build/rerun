@@ -7,6 +7,15 @@
     },
     "inbox": {
         "unknownCoworker": "Coworker",
+        "markAll": {
+            "label": "Marquer les notifications comme lues",
+            "markRead": "{count, plural, one {Marquer # notification comme lue} other {Marquer # notifications comme lues}}",
+            "nothingToMark": "Aucune notification à marquer",
+            "clearAll": "{count, plural, one {Tout effacer, y compris # demande} other {Tout effacer, y compris # demandes}}",
+            "confirmTitle": "Effacer toutes les notifications ?",
+            "confirmDescription": "{count, plural, one {# demande en attente quitte la boîte de réception sans réponse, et votre coworker attend toujours.} other {# demandes en attente quittent la boîte de réception sans réponse, et vos coworkers attendent toujours.}}",
+            "confirm": "Tout effacer"
+        },
         "detail": {
             "close": "Fermer",
             "back": "Retour",

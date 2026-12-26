@@ -7,6 +7,15 @@
     },
     "inbox": {
         "unknownCoworker": "同事",
+        "markAll": {
+            "label": "将通知标为已读",
+            "markRead": "{count, plural, other {将 # 条通知标为已读}}",
+            "nothingToMark": "没有可标记的通知",
+            "clearAll": "{count, plural, other {全部清除，包括 # 个请求}}",
+            "confirmTitle": "清除所有通知？",
+            "confirmDescription": "{count, plural, other {# 个等待中的请求将离开收件箱且不会得到回答，您的同事会继续等待。}}",
+            "confirm": "全部清除"
+        },
         "detail": {
             "close": "关闭",
             "back": "返回",

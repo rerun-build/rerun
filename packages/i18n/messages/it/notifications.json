@@ -7,6 +7,15 @@
     },
     "inbox": {
         "unknownCoworker": "Coworker",
+        "markAll": {
+            "label": "Segna le notifiche come lette",
+            "markRead": "{count, plural, one {Segna # notifica come letta} other {Segna # notifiche come lette}}",
+            "nothingToMark": "Nessuna notifica da segnare",
+            "clearAll": "{count, plural, one {Cancella tutto, compresa # richiesta} other {Cancella tutto, comprese # richieste}}",
+            "confirmTitle": "Cancellare tutte le notifiche?",
+            "confirmDescription": "{count, plural, one {# richiesta in attesa lascia la posta in arrivo senza risposta e il tuo coworker continua ad aspettarla.} other {# richieste in attesa lasciano la posta in arrivo senza risposta e i tuoi coworker continuano ad aspettarle.}}",
+            "confirm": "Cancella tutto"
+        },
         "detail": {
             "close": "Chiudi",
             "back": "Indietro",

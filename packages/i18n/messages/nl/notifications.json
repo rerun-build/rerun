@@ -7,6 +7,15 @@
     },
     "inbox": {
         "unknownCoworker": "Coworker",
+        "markAll": {
+            "label": "Meldingen markeren als gelezen",
+            "markRead": "{count, plural, one {# melding markeren als gelezen} other {# meldingen markeren als gelezen}}",
+            "nothingToMark": "Geen melding om te markeren",
+            "clearAll": "{count, plural, one {Alles wissen, ook # verzoek} other {Alles wissen, ook # verzoeken}}",
+            "confirmTitle": "Alle meldingen wissen?",
+            "confirmDescription": "{count, plural, one {# openstaand verzoek verdwijnt zonder antwoord uit de inbox, en je coworker blijft erop wachten.} other {# openstaande verzoeken verdwijnen zonder antwoord uit de inbox, en je coworkers blijven erop wachten.}}",
+            "confirm": "Alles wissen"
+        },
         "detail": {
             "close": "Sluiten",
             "back": "Terug",

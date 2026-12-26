@@ -3,6 +3,7 @@
 import { FOREMAN_AGENT_ID, isScheduledSource } from '@rerun/contracts'
 
 import type { InboxItem } from '@/hooks/useInboxItems'
+import type { SessionStatus } from '@/lib/board/types'
 import type { UnseenRun } from '@/lib/notifications/unseen-runs'
 import { useBoardStore } from '@/stores/board.store'
 import { useForemanStore } from '@/stores/foreman.store'
@@ -35,11 +36,21 @@ export function openFromNumber(agentId: string, runs: readonly UnseenRun[], show
     return null
 }
 
+type ReadableItem = Pick<InboxItem, 'id' | 'sessionIds' | 'mention'>
+
 // A finished run is marked seen with the other runs of its task; a request is put aside, as « Mark as read » of the inbox does.
-export function markInboxItemRead(item: Pick<InboxItem, 'id' | 'sessionIds' | 'mention'>): void {
-    if (item.mention) return useMentionsStore.getState().markRead([item.mention.id])
-    if (item.sessionIds) void useUnseenRunsStore.getState().markSeen(item.sessionIds)
-    else useBoardStore.getState().markSessionsHandled([item.id])
+export function markInboxItemRead(item: ReadableItem): void {
+    markInboxItemsRead([item])
+}
+
+// `statuses` keeps a conversation that moved to another status since the list was drawn: only the ones still in them are put aside.
+export function markInboxItemsRead(items: readonly ReadableItem[], statuses?: ReadonlySet<SessionStatus>): void {
+    const conversations = items.filter(item => !item.sessionIds && !item.mention).map(item => item.id)
+    const mentions = items.flatMap(item => (item.mention ? [item.mention.id] : []))
+    const runs = items.flatMap(item => (item.mention ? [] : (item.sessionIds ?? [])))
+    if (conversations.length > 0) useBoardStore.getState().markSessionsHandled(conversations, statuses)
+    if (mentions.length > 0) useMentionsStore.getState().markRead(mentions)
+    if (runs.length > 0) void useUnseenRunsStore.getState().markSeen(runs)
 }
 
 // The Chief of Staff has no tile on the board: its conversation opens in its column.

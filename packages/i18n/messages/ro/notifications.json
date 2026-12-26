@@ -7,6 +7,15 @@
     },
     "inbox": {
         "unknownCoworker": "Coworker",
+        "markAll": {
+            "label": "Marcați notificările ca citite",
+            "markRead": "{count, plural, one {Marcați # notificare ca citită} few {Marcați # notificări ca citite} other {Marcați # de notificări ca citite}}",
+            "nothingToMark": "Nicio notificare de marcat",
+            "clearAll": "{count, plural, one {Ștergeți tot, inclusiv # cerere} few {Ștergeți tot, inclusiv # cereri} other {Ștergeți tot, inclusiv # de cereri}}",
+            "confirmTitle": "Ștergeți toate notificările?",
+            "confirmDescription": "{count, plural, one {# cerere în așteptare iese din inbox fără răspuns, iar coworkerul așteaptă în continuare.} few {# cereri în așteptare ies din inbox fără răspuns, iar coworkerii așteaptă în continuare.} other {# de cereri în așteptare ies din inbox fără răspuns, iar coworkerii așteaptă în continuare.}}",
+            "confirm": "Ștergeți tot"
+        },
         "detail": {
             "close": "Închideți",
             "back": "Înapoi",

@@ -65,6 +65,10 @@ export type InboxSurfaceProps<T extends InboxEntry> = {
     trigger?: 'pill' | 'row'
     /** At the right of the open card's footer, beside the counts that fold it back. A `row` card only has a footer when it is set. */
     footerAction?: ReactNode
+    /** Puts a row aside without answering it: the row folds away at once. Without it rows have no such button. */
+    onMarkRead?: (item: T) => void
+    /** Beside Preferences, at the top of the list: the app's menu that marks everything read or clears it. */
+    headerAction?: ReactNode
 }
 
 /**
@@ -96,6 +100,8 @@ export function InboxSurface<T extends InboxEntry>({
     detailClassName = 'w-[calc(100vw-2rem)] sm:w-[340px]',
     trigger = 'pill',
     footerAction = null,
+    onMarkRead,
+    headerAction = null,
 }: InboxSurfaceProps<T>) {
     const t = useKitTranslations()
     const reducedMotion = usePrefersReducedMotion()
@@ -222,19 +228,22 @@ export function InboxSurface<T extends InboxEntry>({
 
             <div className={cn('flex items-center justify-between gap-3 px-4 pb-2', resizable ? 'pt-5' : 'pt-3.5')}>
                 <h2 className="min-w-0 truncate text-base font-semibold text-foreground">{t('inbox.needsYouRow')}</h2>
-                {!showSettings ? null : onOpenSettings ? (
-                    <TooltipLabeled label={t('inbox.preferences')}>
-                        <Button size="icon-sm" variant="ghost" aria-label={t('inbox.preferences')} onClick={onOpenSettings}>
-                            <Settings2Icon className="size-4" />
-                        </Button>
-                    </TooltipLabeled>
-                ) : (
-                    <TooltipDisabledReason reason={settingsDisabledReason ?? t('inbox.preferencesUnavailable')}>
-                        <Button size="icon-sm" variant="ghost" aria-label={t('inbox.preferences')} disabled>
-                            <Settings2Icon className="size-4" />
-                        </Button>
-                    </TooltipDisabledReason>
-                )}
+                <div className="flex shrink-0 items-center gap-1">
+                    {headerAction}
+                    {!showSettings ? null : onOpenSettings ? (
+                        <TooltipLabeled label={t('inbox.preferences')}>
+                            <Button size="icon-sm" variant="ghost" aria-label={t('inbox.preferences')} onClick={onOpenSettings}>
+                                <Settings2Icon className="size-4" />
+                            </Button>
+                        </TooltipLabeled>
+                    ) : (
+                        <TooltipDisabledReason reason={settingsDisabledReason ?? t('inbox.preferencesUnavailable')}>
+                            <Button size="icon-sm" variant="ghost" aria-label={t('inbox.preferences')} disabled>
+                                <Settings2Icon className="size-4" />
+                            </Button>
+                        </TooltipDisabledReason>
+                    )}
+                </div>
             </div>
 
             <div
@@ -249,7 +258,7 @@ export function InboxSurface<T extends InboxEntry>({
                         </motion.div>
                     )}
                 </AnimatePresence>
-                <WaitingList items={waiting} startWithAllRows={scrolledBack} onOpen={onOpenItem} Decision={RowDecision} onHold={hold} onSettled={settle} showSettled={!pinned} />
+                <WaitingList items={waiting} startWithAllRows={scrolledBack} onOpen={onOpenItem} Decision={RowDecision} onHold={hold} onSettled={settle} showSettled={!pinned} onMarkRead={onMarkRead} />
             </div>
         </div>
     )

@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('@/stores/board.store', () => ({ useBoardStore: { getState: () => ({}) } }))
+const board = vi.hoisted(() => ({ markSessionsHandled: vi.fn() }))
+vi.mock('@/stores/board.store', () => ({ useBoardStore: { getState: () => board } }))
 vi.mock('@/lib/foreman-open', () => ({ rememberForemanOpen: vi.fn() }))
 vi.mock('@/lib/foreman-layout', () => ({ rememberForemanPlacement: vi.fn() }))
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
@@ -8,10 +9,14 @@ vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle: vi.fn() }))
 
 import type { UnseenRun } from '@/lib/notifications/unseen-runs'
 import { selectForemanInThread, useForemanStore } from '@/stores/foreman.store'
+import { useMentionsStore } from '@/stores/mentions.store'
 import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
-import { openFromNumber, showForemanConversation } from './open-inbox-item'
+import type { InboxItem } from '@/hooks/useInboxItems'
+import type { WaitingMention } from '@/stores/mentions.store'
+
+import { markInboxItemsRead, openFromNumber, showForemanConversation } from './open-inbox-item'
 
 const INITIAL = useForemanStore.getState()
 
@@ -90,6 +95,38 @@ describe('openFromNumber', () => {
     it('does nothing for a coworker its number does not count', () => {
         expect(openFromNumber('scout', [run('elsewhere', 'schedule', 'atlas')], showGeneral)).toBeNull()
         expect(showGeneral).not.toHaveBeenCalled()
+        expect(markSeen).not.toHaveBeenCalled()
+    })
+})
+
+// RER-1773: « Mark as read » on a row and the menu at the top of Needs you put rows aside without an answer.
+describe('markInboxItemsRead', () => {
+    const markSeen = vi.fn()
+    const markRead = vi.fn()
+    beforeEach(() => {
+        useUnseenRunsStore.setState({ markSeen })
+        useMentionsStore.setState({ markRead })
+    })
+
+    const item = (id: string, patch: Partial<InboxItem> = {}): InboxItem => ({ id, agentId: 'scout', agentName: 'Scout', engineSessionId: null, status: 'awaiting_connector', title: id, message: null, updatedAt: null, ...patch }) as InboxItem
+    const mention = { id: 'm-1' } as WaitingMention
+
+    it('puts each kind of row aside where it lives', () => {
+        markInboxItemsRead([item('request'), item('chief', { agentId: 'foreman' }), item('mention:m-1', { status: 'mentioned', mention }), item('done:task', { status: 'done', sessionIds: ['run-1', 'run-2'] })])
+        expect(board.markSessionsHandled).toHaveBeenCalledWith(['request', 'chief'], undefined)
+        expect(markRead).toHaveBeenCalledWith(['m-1'])
+        expect(markSeen).toHaveBeenCalledWith(['run-1', 'run-2'])
+    })
+
+    it('passes on the statuses that may still be put aside', () => {
+        const informative = new Set(['error'] as const)
+        markInboxItemsRead([item('error', { status: 'error' })], informative)
+        expect(board.markSessionsHandled).toHaveBeenCalledWith(['error'], informative)
+    })
+
+    it('writes nothing for a kind it was not handed', () => {
+        markInboxItemsRead([item('mention:m-1', { status: 'mentioned', mention })])
+        expect(board.markSessionsHandled).not.toHaveBeenCalled()
         expect(markSeen).not.toHaveBeenCalled()
     })
 })
