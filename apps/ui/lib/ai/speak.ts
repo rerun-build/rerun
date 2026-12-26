@@ -1,4 +1,4 @@
-import type { CallVoice } from '@rerun/contracts'
+import { sleep, type CallVoice } from '@rerun/contracts'
 
 // What a coworker says on a call, read out loud by ElevenLabs. The hub only speaks when it holds a
 // key: without one (a self-hosted install that set none), the phone reads the answer with its own voice.
@@ -8,6 +8,45 @@ const ELEVENLABS_MODEL = 'eleven_flash_v2_5'
 const ELEVENLABS_FORMAT = 'mp3_44100_64'
 const ELEVENLABS_SETTINGS = { stability: 0.45, similarity_boost: 0.8, style: 0, use_speaker_boost: true, speed: 1.05 }
 export const SPEAK_CONTEXT_CHARS = 300
+// Rerun's ElevenLabs plan runs 6 generations at once and refuses the 7th (429), for every call of every
+// workspace: one place stays free for anything else on the same key.
+const ELEVENLABS_CONCURRENCY = 5
+// ElevenLabs asks to try again shortly when it is busy: too many generations (429), or the same voice
+// being set up by another request (409 already_running).
+const ELEVENLABS_BUSY = new Set([409, 429])
+const ELEVENLABS_ATTEMPTS = 3
+const ELEVENLABS_RETRY_MS = 300
+
+// A refusal ElevenLabs would repeat (a key or a quota, a voice or a language it refuses) is `lasting`;
+// being busy or failing on its side is not.
+export class SpeechFailure extends Error {
+    readonly lasting: boolean
+
+    constructor(
+        readonly status: number,
+        detail: string,
+    ) {
+        super(`Speech failed (${status})${detail ? `: ${detail.slice(0, 200)}` : ''}`)
+        this.lasting = status < 500 && !ELEVENLABS_BUSY.has(status)
+    }
+}
+
+let speaking = 0
+const waitingTurn: (() => void)[] = []
+
+// A generation counts against the plan until its stream is read to the end, so `run` holds its place
+// for the whole read, and the next sentence starts as soon as one finishes.
+export async function withSpeechSlot<T>(run: () => Promise<T>): Promise<T> {
+    if (speaking >= ELEVENLABS_CONCURRENCY) await new Promise<void>(resolve => waitingTurn.push(resolve))
+    else speaking += 1
+    try {
+        return await run()
+    } finally {
+        const next = waitingTurn.shift()
+        if (next) next()
+        else speaking -= 1
+    }
+}
 
 export function speechAvailable(): boolean {
     return Boolean(process.env.ELEVENLABS_API_KEY)
@@ -20,10 +59,11 @@ export async function speechStream(text: string, voice: CallVoice, language: str
     const apiKey = process.env.ELEVENLABS_API_KEY
     if (!apiKey) throw new Error('ELEVENLABS_API_KEY is not set')
     const body = { text, model_id: ELEVENLABS_MODEL, voice_settings: ELEVENLABS_SETTINGS, language_code: language, ...(previous && { previous_text: previous.slice(-SPEAK_CONTEXT_CHARS) }) }
-    const res = await fetch(`${ELEVENLABS_ENDPOINT}/${voice.elevenLabsId}/stream?output_format=${ELEVENLABS_FORMAT}`, { method: 'POST', headers: { 'xi-api-key': apiKey, 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal })
-    if (!res.ok || !res.body) {
+    for (let attempt = 1; ; attempt++) {
+        const res = await fetch(`${ELEVENLABS_ENDPOINT}/${voice.elevenLabsId}/stream?output_format=${ELEVENLABS_FORMAT}`, { method: 'POST', headers: { 'xi-api-key': apiKey, 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal })
+        if (res.ok && res.body) return res.body
         const detail = await res.text().catch(() => '')
-        throw new Error(`Speech failed (${res.status})${detail ? `: ${detail.slice(0, 200)}` : ''}`)
+        if (!ELEVENLABS_BUSY.has(res.status) || attempt >= ELEVENLABS_ATTEMPTS) throw new SpeechFailure(res.status, detail)
+        await sleep(ELEVENLABS_RETRY_MS * attempt)
     }
-    return res.body
 }

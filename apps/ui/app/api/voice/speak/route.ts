@@ -1,5 +1,5 @@
 import { requireWorkspaceId } from '@/app/api/_auth/ownership'
-import { SPEAK_CONTEXT_CHARS, speechAvailable, speechStream } from '@/lib/ai/speak'
+import { SPEAK_CONTEXT_CHARS, SpeechFailure, speechAvailable, speechStream, withSpeechSlot } from '@/lib/ai/speak'
 import { callTokenValid } from '@/lib/voice/call-token'
 import { callSpeechLanguage, callVoiceById, speakQuerySchema } from '@rerun/contracts'
 
@@ -9,7 +9,14 @@ export const runtime = 'nodejs'
 // one generation, fanned out as it streams, so a sentence is paid for once.
 type Clip = { chunks: Uint8Array[]; done: boolean; failed: boolean; waiters: (() => void)[] }
 const CLIP_KEEP_MS = 30_000
+// A generation holds one of the hub's few places at ElevenLabs while it streams: one that hangs lets it
+// go well before undici's 300 s, and far later than any sentence takes.
+const SPEECH_TIMEOUT_MS = 20_000
 const clips = new Map<string, Clip>()
+
+function forget(key: string, clip: Clip): void {
+    if (clips.get(key) === clip) clips.delete(key)
+}
 
 async function callerAllowed(token: string | undefined): Promise<boolean> {
     if (callTokenValid(token)) return true
@@ -35,9 +42,10 @@ export async function GET(request: Request) {
     const key = [voice.id, language, previous ?? '', text].join('|')
     let clip = clips.get(key)
     if (!clip) {
-        clip = generate(text, voice, language, previous)
-        clips.set(key, clip)
-        setTimeout(() => clips.delete(key), CLIP_KEEP_MS).unref?.()
+        const fresh = generate(key, text, voice, language, previous)
+        clips.set(key, fresh)
+        setTimeout(() => forget(key, fresh), CLIP_KEEP_MS).unref?.()
+        clip = fresh
     }
     const shared = clip
     const body = new ReadableStream<Uint8Array>({
@@ -54,21 +62,26 @@ export async function GET(request: Request) {
     return new Response(body, { headers: { 'Content-Type': 'audio/mpeg', 'Cache-Control': 'no-store' } })
 }
 
-function generate(text: string, voice: NonNullable<ReturnType<typeof callVoiceById>>, language: string, previous: string | null): Clip {
+function generate(key: string, text: string, voice: NonNullable<ReturnType<typeof callVoiceById>>, language: string, previous: string | null): Clip {
     const clip: Clip = { chunks: [], done: false, failed: false, waiters: [] }
     const wake = () => clip.waiters.splice(0).forEach(resolve => resolve())
     void (async () => {
         try {
-            const reader = (await speechStream(text, voice, language, previous)).getReader()
-            for (;;) {
-                const { done, value } = await reader.read()
-                if (done) break
-                clip.chunks.push(value)
-                wake()
-            }
+            await withSpeechSlot(async () => {
+                const reader = (await speechStream(text, voice, language, previous, AbortSignal.timeout(SPEECH_TIMEOUT_MS))).getReader()
+                for (;;) {
+                    const { done, value } = await reader.read()
+                    if (done) break
+                    clip.chunks.push(value)
+                    wake()
+                }
+            })
         } catch (err) {
             console.warn('[voice] speech failed', err instanceof Error ? err.message : err)
             clip.failed = true
+            // The player asks again for a sentence that failed: after a passing failure it gets a new
+            // generation; a refusal ElevenLabs would repeat stays kept, so the asking again costs nothing.
+            if (!(err instanceof SpeechFailure && err.lasting)) forget(key, clip)
         }
         clip.done = true
         wake()
