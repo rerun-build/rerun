@@ -1,5 +1,9 @@
 import { cn } from '../cn'
 
+// Tight enough that the grid has melted away before the top and bottom of a short frame: a wider ellipse
+// left a hard line along the top edge of the AI section.
+const GRID_MASK = 'radial-gradient(ellipse 50% 50% at 50% 50%, black 35%, transparent 98%)'
+
 // The graph paper under the beams, masked in an ellipse so the grid fades out before the edges. The rect
 // overflows the viewBox widely: the pattern stays continuous whatever the framing. `id` is required, two
 // grids on the same page cannot share a pattern.
@@ -11,8 +15,8 @@ export function BeamGrid({ id, viewW, viewH, grid = 40, className }: { id: strin
             aria-hidden
             className={cn('pointer-events-none absolute inset-0 h-full w-full overflow-visible', className)}
             style={{
-                maskImage: 'radial-gradient(ellipse at 50% 50%, black 55%, transparent 90%)',
-                WebkitMaskImage: 'radial-gradient(ellipse at 50% 50%, black 55%, transparent 90%)',
+                maskImage: GRID_MASK,
+                WebkitMaskImage: GRID_MASK,
             }}
         >
             <defs>

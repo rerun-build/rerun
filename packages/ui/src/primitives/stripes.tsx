@@ -36,13 +36,14 @@ export function Stripes({
     period = DEFAULT_PERIOD,
 }: {
     className?: string
-    fade?: keyof typeof FADES | 'edges'
+    // `none`: a bar too thin for a fade to read, such as a meter.
+    fade?: keyof typeof FADES | 'edges' | 'none'
     edgeWidth?: number
     color?: string
     band?: number
     period?: number
 }) {
-    const mask = fade === 'edges' ? edgesFade(edgeWidth) : FADES[fade]
+    const mask = fade === 'none' ? undefined : fade === 'edges' ? edgesFade(edgeWidth) : FADES[fade]
     return (
         <span
             aria-hidden
