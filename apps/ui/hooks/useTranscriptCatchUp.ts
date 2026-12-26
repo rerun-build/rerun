@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef } from 'react'
 
-import { endsOnUnansweredCall, historyCovers, needsReconcile, userTurns } from '@/lib/chat/transcript-reconcile'
+import { endsOnUnansweredCall, historyCovers, historyExtendsLastTurn, needsReconcile, userTurns } from '@/lib/chat/transcript-reconcile'
 import { useRealtimeSubscription } from '@/supabase/useRealtimeSubscription'
 
 type MessageLike = Parameters<typeof historyCovers>[0][number]
@@ -29,7 +29,9 @@ type CatchUpSource<M extends MessageLike> = {
  * It also puts back the end of a reply this tab's own stream lost: a phone's browser in the
  * background can end the stream before its finish chunk, with no error, and the reply stays on a
  * call without its output, which a settled chat draws as stopped (RER-467). The transcript holds
- * that end once the run is over, whether it finished, stopped on a card or was stopped.
+ * that end once the run is over, whether it finished, stopped on a card or was stopped. A stream cut
+ * between two steps leaves nothing open on screen while the run goes on for hours: its end shows when
+ * the row says the run ended, or when the tab wakes up after it (RER-1719).
  */
 export function useTranscriptCatchUp<M extends MessageLike>(source: CatchUpSource<M>): void {
     const live = useRef(source)
@@ -48,7 +50,7 @@ export function useTranscriptCatchUp<M extends MessageLike>(source: CatchUpSourc
         const added = userTurns(fetched) > userTurns(now.messages) || (now.messages.at(-1)?.role === 'user' && fetched.at(-1)?.role === 'assistant')
         // A card already on screen is left alone: replacing it would remount it and drop an answer being typed.
         const completed = endsOnUnansweredCall(now.messages) && !endsOnUnansweredCall(fetched)
-        if (added || completed) now.setMessages(fetched)
+        if (added || completed || historyExtendsLastTurn(now.messages, fetched)) now.setMessages(fetched)
     }, [])
 
     // One read at a time. The read in flight may have left before the row changed, so a change is
@@ -74,12 +76,18 @@ export function useTranscriptCatchUp<M extends MessageLike>(source: CatchUpSourc
         [readTranscript]
     )
 
-    // A resync that came back while the cut stream was still open found the tab busy and read nothing.
+    // A resync that came back while the cut stream was still open, or still chased, found the tab busy
+    // and read nothing: it is read once the tab is idle again. A row update is not kept: the tab's own
+    // run updates the row as it starts and ends.
     const wasIdle = useRef(source.idle)
+    const missedResync = useRef(false)
     useEffect(() => {
         const becameIdle = source.idle && !wasIdle.current
         wasIdle.current = source.idle
-        if (becameIdle && needsReconcile(source.messages)) void catchUp(false)
+        if (!becameIdle) return
+        const missed = missedResync.current
+        missedResync.current = false
+        if (missed || needsReconcile(source.messages)) void catchUp(false)
     }, [source.idle, source.messages, catchUp])
 
     const { table, id, channelId, enabled } = source.row
@@ -96,6 +104,7 @@ export function useTranscriptCatchUp<M extends MessageLike>(source: CatchUpSourc
                 joinedFor.current = id ?? null
                 return
             }
+            if (!live.current.idle) missedResync.current = true
             void catchUp(false)
         },
     })

@@ -1,6 +1,6 @@
 import { hitlKindOf, isToolPart, QUICK_REPLIES_TOOL, toolNameOf } from '@rerun/contracts'
 
-type PartLike = { type: string; toolCallId?: string; toolName?: string; state?: string }
+type PartLike = { type: string; text?: string; toolCallId?: string; toolName?: string; state?: string }
 type MessageLike = { role: string; parts: readonly PartLike[] }
 
 // The engine hands the replies over as a call with an input and no output: there is nothing
@@ -62,4 +62,29 @@ export function needsReconcile(live: readonly MessageLike[]): boolean {
 export function endsOnUnansweredCall(messages: readonly MessageLike[]): boolean {
     const last = messages[messages.length - 1]
     return last?.role === 'assistant' && last.parts.some(part => isOpenCall(part) && !hitlKindOf(toolNameOf(part)))
+}
+
+const lastTurnParts = (messages: readonly MessageLike[]) => {
+    const start = messages.findLastIndex(message => message.role === 'user') + 1
+    return messages.slice(start).flatMap(message => message.parts)
+}
+
+const textLength = (parts: readonly PartLike[]) => parts.reduce((length, part) => length + (part.type === 'text' ? (part.text?.length ?? 0) : 0), 0)
+
+/**
+ * Whether the persisted transcript carries the last reply further than the screen: a stream cut
+ * between two steps leaves every call answered, so nothing on screen looks unfinished, yet the run
+ * went on with more calls and more text (RER-1719). Compared on content, not ids: a reply streamed
+ * whole keeps the ids the SDK gave it, and replacing it with the same reply would remount it. A
+ * card still open on screen is left alone, with whatever is being typed in it.
+ */
+export function historyExtendsLastTurn(live: readonly MessageLike[], history: readonly MessageLike[]): boolean {
+    if (live.at(-1)?.role !== 'assistant' || history.at(-1)?.role !== 'assistant') return false
+    if (userTurns(history) !== userTurns(live)) return false
+    const shown = lastTurnParts(live)
+    if (shown.some(isOpenCall)) return false
+    const persisted = lastTurnParts(history)
+    const shownCalls = new Set(shown.filter(isToolPart).map(part => part.toolCallId))
+    if (persisted.some(part => isToolPart(part) && !shownCalls.has(part.toolCallId))) return true
+    return textLength(persisted) > textLength(shown)
 }

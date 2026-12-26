@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { endsOnUnansweredCall, hasDuplicateToolParts, historyCovers, needsReconcile } from '@/lib/chat/transcript-reconcile'
+import { endsOnUnansweredCall, hasDuplicateToolParts, historyCovers, historyExtendsLastTurn, needsReconcile } from '@/lib/chat/transcript-reconcile'
 
 const user = { role: 'user', parts: [{ type: 'text' }] }
 const assistant = { role: 'assistant', parts: [{ type: 'text' }] }
@@ -97,5 +97,37 @@ describe('endsOnUnansweredCall', () => {
         expect(endsOnUnansweredCall([user, { role: 'assistant', parts: [{ ...open, state: 'output-available' }] }])).toBe(false)
         expect(endsOnUnansweredCall([user])).toBe(false)
         expect(endsOnUnansweredCall([])).toBe(false)
+    })
+})
+
+describe('historyExtendsLastTurn', () => {
+    const text = (value: string) => ({ type: 'text', text: value })
+    const call = (toolCallId: string, state = 'output-available') => ({ type: 'dynamic-tool', toolName: 'Bash', toolCallId, state })
+    const persistedCall = (toolCallId: string) => ({ type: 'tool-Bash', toolCallId, state: 'output-available' })
+    const reply = (...parts: { type: string }[]) => ({ role: 'assistant', parts })
+    const shown = [user, reply(text('On it.'), call('t1'), text('Queued.'))]
+
+    it('sees a call the screen never got', () => {
+        expect(historyExtendsLastTurn(shown, [user, reply(text('On it.'), persistedCall('t1'), text('Queued.'), persistedCall('t2'))])).toBe(true)
+    })
+
+    it('sees text the screen never got, split over several rows or not', () => {
+        expect(historyExtendsLastTurn(shown, [user, reply(text('On it.'), persistedCall('t1'), text('Queued. Done, it is ready.'))])).toBe(true)
+        expect(historyExtendsLastTurn(shown, [user, reply(text('On it.'), persistedCall('t1')), reply(text('Queued.')), reply(text('Ready.'))])).toBe(true)
+    })
+
+    it('leaves a reply the transcript holds the same way, whatever its ids', () => {
+        expect(historyExtendsLastTurn(shown, [user, reply(text('On it.'), persistedCall('t1'), text('Queued.'))])).toBe(false)
+    })
+
+    it('leaves the counting of new turns and unanswered calls to the other checks', () => {
+        expect(historyExtendsLastTurn(shown, [...shown, user, reply(text('More.'))])).toBe(false)
+        expect(historyExtendsLastTurn([user], [user, reply(text('Hi.'))])).toBe(false)
+        expect(historyExtendsLastTurn([user, reply(call('t1', 'input-available'))], [user, reply(persistedCall('t1'), text('Done.'))])).toBe(false)
+    })
+
+    it('leaves a card open on screen as it is', () => {
+        const card = { type: 'tool-ask_user', toolCallId: 'q1', state: 'input-available' }
+        expect(historyExtendsLastTurn([user, reply(card)], [user, reply(card, text('Asked.'))])).toBe(false)
     })
 })
