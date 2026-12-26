@@ -101,8 +101,12 @@ function badgeOf(member: CrewMember, now: number, t: HomeTranslator): string {
 
 export function crewWidgetPropsOf(coworkers: readonly HomeCoworker[], t: HomeTranslator, facesDirectory: string | null, brandName: string, now = Date.now()): CrewWidgetProps {
     const snapshot = crewSnapshotOf(coworkers, t)
-    const conversationOf = new Map(coworkers.map(coworker => [coworker.id, coworker.latest?.id ?? coworker.generalSessionId ?? 'new']))
-    const lookOf = new Map(coworkers.map(coworker => [coworker.id, coworker.look]))
+    const byId = new Map(coworkers.map(coworker => [coworker.id, coworker]))
+    const conversationOf = (member: CrewMember) => {
+        const coworker = byId.get(member.id)
+        const waitingIn = member.state === 'waiting' ? coworker?.waiting?.id : undefined
+        return waitingIn ?? coworker?.latest?.id ?? coworker?.generalSessionId ?? 'new'
+    }
     const members = snapshot.members.map(
         (member): CrewWidgetMember => ({
             id: member.id,
@@ -110,8 +114,8 @@ export function crewWidgetPropsOf(coworkers: readonly HomeCoworker[], t: HomeTra
             state: member.state,
             line: member.line,
             badge: badgeOf(member, now, t),
-            face: facePathOf(facesDirectory, member.id, member.state, lookOf.get(member.id)),
-            url: `rerun://chat/${conversationOf.get(member.id)}?to=${encodeURIComponent(member.id)}`,
+            face: facePathOf(facesDirectory, member.id, member.state, byId.get(member.id)?.look),
+            url: `rerun://chat/${conversationOf(member)}?to=${encodeURIComponent(member.id)}`,
             since: member.since,
         })
     )

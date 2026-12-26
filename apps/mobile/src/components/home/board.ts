@@ -20,6 +20,8 @@ export type HomeCoworker = {
     needsYou?: number
     // Its conversations that stopped on an error; undefined from an older hub.
     stopped?: number
+    // The conversation it waits on you in, which a newer one may hide from `latest`; undefined from an older hub.
+    waiting?: AgentConversationsOverview[number]['waiting']
     // Its General, the conversation a tap opens; null before its first message, or from an older hub.
     generalSessionId: string | null
     // The look it was given, for the face the widgets keep of it. Left out or null: the one hashed from its id.
@@ -32,7 +34,7 @@ export function toHomeCoworkers(agents: BoardAgent[], overview: AgentConversatio
     const byAgent = new Map(overview.map(entry => [entry.agentId, entry]))
     return agents.map(agent => {
         const entry = byAgent.get(agent.id)
-        return { id: agent.id, name: agent.name, handle: agent.handle, description: agent.description, status: agent.status, paused: Boolean(agent.disabledAt), spaceId: agent.spaceId, latest: entry?.latest ?? null, pending: entry?.pending ?? 0, needsYou: entry?.needsYou, stopped: entry?.stopped, generalSessionId: entry?.generalSessionId ?? null, look: agent.look ?? null }
+        return { id: agent.id, name: agent.name, handle: agent.handle, description: agent.description, status: agent.status, paused: Boolean(agent.disabledAt), spaceId: agent.spaceId, latest: entry?.latest ?? null, pending: entry?.pending ?? 0, needsYou: entry?.needsYou, stopped: entry?.stopped, waiting: entry?.waiting, generalSessionId: entry?.generalSessionId ?? null, look: agent.look ?? null }
     })
 }
 

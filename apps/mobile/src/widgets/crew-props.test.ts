@@ -12,6 +12,22 @@ function coworker(id: string, status: HomeCoworker['status'], title: string, upd
 const t = translatorFor('mobileHome')
 
 describe('crewWidgetPropsOf', () => {
+    // RER-1763: the Android notification named and opened the conversation that moved last, which waited on nothing.
+    it('names and opens the conversation a coworker waits in, not the one that moved last', () => {
+        const seo = coworker('seo', 'waiting_human', 'from email_marketer: Nikhil has decided: you and t', '2026-12-25T15:45:00Z', {
+            name: 'SEO Strategist',
+            needsYou: 1,
+            waiting: { id: '185b8fe1', title: 'Install SEO Strategist', updatedAt: '2026-12-24T11:27:07Z' },
+        })
+        const [member] = crewWidgetPropsOf([seo], t, null, 'Rerun', NOW).members
+        expect([member.line, member.url, member.since]).toEqual(['Install SEO Strategist', 'rerun://chat/185b8fe1?to=seo', '2026-12-24T11:27:07Z'])
+    })
+
+    it('opens the latest conversation of a coworker at work, whatever it waits on elsewhere', () => {
+        const scout = coworker('scout', 'working', 'Lyon agencies', '2026-11-19T11:47:00Z', { needsYou: 1, waiting: { id: 'older', title: 'Approve', updatedAt: '2026-11-18T10:00:00Z' } })
+        expect(crewWidgetPropsOf([scout], t, null, 'Rerun', NOW).members[0].url).toBe('rerun://chat/conv-scout?to=scout')
+    })
+
     it('puts whoever waits first, then whoever stopped, then the longest at work, three at most', () => {
         const props = crewWidgetPropsOf(
             [
