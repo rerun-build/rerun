@@ -106,6 +106,7 @@
         }
       ],
       "./plugins/with-notification-service",
+      "./plugins/with-watch",
       "./plugins/without-background-playback",
       "./plugins/with-storekit-config",
       "./plugins/with-home-launch-screen",

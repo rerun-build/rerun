@@ -98,7 +98,7 @@ function withPasskeyDomains(config: ConfigContext['config']): ConfigContext['con
     return { ...config, ios: { ...config.ios, associatedDomains } }
 }
 
-const PERSONAL_TEAM_DROPS: ReadonlySet<string | undefined> = new Set(['expo-notifications', 'expo-widgets', './plugins/with-notification-service'])
+const PERSONAL_TEAM_DROPS: ReadonlySet<string | undefined> = new Set(['expo-notifications', 'expo-widgets', './plugins/with-notification-service', './plugins/with-watch'])
 
 export default ({ config: base }: ConfigContext): ExpoConfig => {
     assertStoreBuildHasHub()
@@ -110,7 +110,7 @@ export default ({ config: base }: ConfigContext): ExpoConfig => {
         name: config.name!,
         slug: config.slug!,
         // A free Apple ID gets neither push, nor the communication notifications that carry a portrait, nor
-        // an app group, which the widgets share their data through.
+        // an app group, which the widgets and the watch app share their data through.
         // A paid one (RERUN_PAID_TEAM=1) keeps both, to try them on a phone.
         plugins: paidTeam ? config.plugins : config.plugins?.filter(plugin => !PERSONAL_TEAM_DROPS.has(Array.isArray(plugin) ? plugin[0] : plugin)),
         ios: {
