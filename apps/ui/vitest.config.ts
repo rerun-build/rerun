@@ -35,6 +35,8 @@ export default defineConfig({
             { find: /^@rerun\/cloud\/(.*)$/, replacement: `${CLOUD_IMPLEMENTATION}/$1` },
             { find: '@', replacement: path.resolve(import.meta.dirname, '.') },
             { find: 'server-only', replacement: path.resolve(import.meta.dirname, 'test/server-only-stub.ts') },
+            // Next's bundler gives the browser this specifier, which only loads under webpack.
+            { find: /^react-server-dom-webpack\/client$/, replacement: path.resolve(import.meta.dirname, 'test/react-server-dom-stub.ts') },
         ],
     },
     test: {

@@ -1,0 +1,262 @@
+import { connectionsListSchema, connectionSummarySchema, type Conversation, type OpenChats, type ThreadPage, type ThreadRow } from '@rerun/contracts'
+
+import type { Database } from '@/app/api/database.types'
+import { listConversationRoutineRunsAction } from '@/app/api/_actions/conversation-routine-runs.actions'
+import { loadCheckinPointsAction } from '@/app/api/_actions/foreman-checkins.actions'
+import { listMentionMembersAction } from '@/app/api/_actions/members.actions'
+import { fetchSessionFeedbackAction } from '@/app/api/_actions/message-feedback.actions'
+import { readRoutineOfferAction } from '@/app/api/_actions/routine-offer.actions'
+import { getCatalogServicesBySlugsAction } from '@/app/api/_actions/services.actions'
+import { listSkillProposalsAction } from '@/app/api/_actions/skill-proposal.actions'
+import { findIdleSessionsAction, peekPendingRequestsAction } from '@/app/api/_actions/session.actions'
+import { refreshAiConnectionsAction } from '@/app/api/_actions/workspace-connection.actions'
+import type { BootLine, BootParts } from '@/app/api/bootstrap/parts'
+import type { AgentHealthResult } from '@/app/api/_services/gateway.service'
+import type { HistoryMessage } from '@/lib/chat/engine-history'
+import type { SessionSnapshot, TranscriptTail } from '@/lib/chat/session-snapshot'
+import { answering, unanswered, type DemoBackend, type DemoRow } from '@/lib/demo/backend'
+import { randomUuid } from '@/lib/random-uuid'
+
+import { CARD_ACTIONS } from './northwind-card'
+import { SETTINGS_ACTIONS, SETTINGS_ROUTES } from './northwind-settings'
+import { AGENTS, conversationOf, FOREMAN_GENERAL_ID, FOREMAN_ID, FOREMAN_ROW, FOREMAN_SESSIONS, GENERALS, GROWTH_BOX, OPERATIONS_BOX, SESSIONS, SPACES, sessionsOf, type DemoMessage } from './northwind'
+
+type Session = Database['public']['Tables']['sessions']['Row']
+
+const ALL_SESSIONS: Session[] = [...SESSIONS, ...GENERALS, ...FOREMAN_SESSIONS.map(({ row }) => row)]
+const sessionOf = (id: string) => ALL_SESSIONS.find(session => session.id === id)
+
+function historyOf(messages: DemoMessage[], session: Session): HistoryMessage[] {
+    const end = Date.parse(session.updated_at)
+    return messages.map((message, index) => ({
+        id: `${session.id}-${index}`,
+        role: message.from,
+        parts: [{ type: 'text', text: message.text }],
+        metadata: { createdAt: new Date(end - (messages.length - 1 - index) * 90_000).toISOString() },
+    }))
+}
+
+function messagesOf(session: Session): HistoryMessage[] {
+    const foreman = FOREMAN_SESSIONS.find(({ row }) => row.id === session.id)
+    if (foreman) return historyOf(foreman.messages, session)
+    if (session.kind === 'general') {
+        const latest = sessionsOf(session.agent_id).at(-1)
+        return latest ? historyOf(conversationOf(latest), session) : []
+    }
+    return historyOf(conversationOf(session), session)
+}
+
+// What a visitor sent and the answer it got, by conversation, for as long as the page lives: a
+// conversation opened again shows them.
+const sentTurns = new Map<string, HistoryMessage[]>()
+
+const DEMO_REPLY = 'This is Northwind, a demo workspace. Start a trial to give me real work.'
+
+function textMessage(id: string, role: HistoryMessage['role'], text: string, createdAt: number): HistoryMessage {
+    return { id, role, parts: [{ type: 'text', text }], metadata: { createdAt: new Date(createdAt).toISOString() } }
+}
+
+// The answer of a send, streamed as the hub streams a run: the fixed line, a few words at a time. No run
+// id, so nothing reconnects to a run that does not exist; a new conversation gets its id.
+function reply(body: unknown, fallbackSessionId: string | null): Response {
+    const { sessionId, text } = (body ?? {}) as { sessionId?: string | null; text?: string }
+    const conversationId = sessionId ?? fallbackSessionId ?? randomUuid()
+    const now = Date.now()
+    const turns = sentTurns.get(conversationId) ?? []
+    sentTurns.set(conversationId, [...turns, textMessage(`${conversationId}-sent-${turns.length}`, 'user', text ?? '', now), textMessage(`${conversationId}-sent-${turns.length + 1}`, 'assistant', DEMO_REPLY, now + 1)])
+
+    const textId = `reply-${now}`
+    const words = DEMO_REPLY.split(/(?<= )/)
+    const events = [{ type: 'start' }, { type: 'text-start', id: textId }, ...words.map(delta => ({ type: 'text-delta', id: textId, delta })), { type: 'text-end', id: textId }, { type: 'finish' }]
+    const lines = [...events.map(event => `data: ${JSON.stringify(event)}\n\n`), 'data: [DONE]\n\n']
+    const encoder = new TextEncoder()
+    const stream = new ReadableStream<Uint8Array>({
+        async pull(controller) {
+            const line = lines.shift()
+            if (line === undefined) return controller.close()
+            await new Promise(resolve => setTimeout(resolve, 40))
+            controller.enqueue(encoder.encode(line))
+        },
+    })
+    const headers: Record<string, string> = { 'content-type': 'text/event-stream', 'x-vercel-ai-ui-message-stream': 'v1' }
+    if (!sessionId) headers['x-session-id'] = conversationId
+    return new Response(stream, { headers })
+}
+
+function snapshotOf(id: string): SessionSnapshot {
+    const session = sessionOf(id)
+    return { messages: [...(session ? messagesOf(session) : []), ...(sentTurns.get(id) ?? [])], olderCursor: null, usage: null, lastError: null, activeRunId: null, proposals: [] }
+}
+
+const threadOf = (session: Session): ThreadRow => ({
+    id: session.id,
+    title: session.title,
+    status: session.status,
+    source: session.source,
+    createdAt: session.created_at,
+    updatedAt: session.updated_at,
+    originAgentId: session.origin_agent_id,
+    automationName: session.automation_name,
+    outcome: session.outcome,
+    firstMessage: session.first_message,
+})
+
+const conversationRowOf = (session: Session): Conversation => ({
+    id: session.id,
+    agentId: session.agent_id,
+    engineSessionId: session.engine_session_id,
+    title: session.title,
+    status: session.status,
+    source: session.source,
+    updatedAt: session.updated_at,
+    originAgentId: session.origin_agent_id,
+    originAgentName: null,
+    automationName: session.automation_name,
+    outcome: session.outcome,
+    kind: session.kind,
+    createdAt: session.created_at,
+    firstMessage: session.first_message,
+    lastMessage: session.last_message ? { text: session.last_message, mine: session.last_message_from === 'user' } : null,
+    archivedAt: null,
+    limitResumesAt: null,
+})
+
+const threadsOf = (agentId: string): ThreadPage => ({
+    threads: (agentId === 'foreman' || agentId === FOREMAN_ID ? FOREMAN_SESSIONS.map(({ row }) => row) : sessionsOf(agentId)).map(threadOf).reverse(),
+    before: null,
+})
+
+const DEFAULT_MODEL = { connectionId: 'demo-claude', model: 'claude-sonnet-5-6' }
+
+const AI_CONNECTIONS: BootParts['aiConnections'] = {
+    ...connectionsListSchema.parse({
+        connections: [connectionSummarySchema.parse({ id: DEFAULT_MODEL.connectionId, name: 'Claude', provider: 'anthropic', models: [DEFAULT_MODEL.model], connected: true, createdAt: '2026-11-14T09:00:00.000Z' })],
+        default: DEFAULT_MODEL,
+    }),
+    opencodeOffered: false,
+    customOffered: false,
+    grokOffered: false,
+    antigravityOffered: false,
+    kimiOffered: false,
+    azureOffered: false,
+    azureSignInOffered: false,
+    microsoftOffered: false,
+    routingOffered: false,
+}
+
+const BOOT: { [K in keyof BootParts]?: (id: string | null) => BootParts[K] } = {
+    machineDisk: () => null,
+    machineSaturation: () => null,
+    machine: () => null,
+    brainProposals: () => 0,
+    changelog: () => ({ entries: [], seenAt: null, side: 'app' }),
+    mobileNudge: () => null,
+    agentIdeas: () => null,
+    aiConnections: () => AI_CONNECTIONS,
+    mentionComputers: () => ({ ok: true, computers: [], engine: 'none' }),
+    foremanConversations: () => FOREMAN_SESSIONS.map(({ row }) => conversationRowOf(row)),
+    foremanFiles: () => false,
+    foremanCoworker: () => ({ card: false, agent: false }),
+    agentThreads: id => threadsOf(id ?? ''),
+    agentArchived: () => ({ entries: [], total: 0 }),
+    agentSkills: () => [],
+    agentContext: () => ({
+        model: { connectionId: DEFAULT_MODEL.connectionId, model: DEFAULT_MODEL.model, effort: null, resolvedConnectionId: DEFAULT_MODEL.connectionId, resolvedModel: DEFAULT_MODEL.model, smartRouting: false, ownRoutes: null, loaded: true },
+        setup: null,
+    }),
+    agentConnectors: () => ({ services: [], custom: [] }),
+}
+
+function bootstrap(parts: string): Response {
+    const lines = parts.split(',').map((key): BootLine => {
+        const [name, id = null] = key.split(':') as [keyof BootParts, string?]
+        const answer = BOOT[name]
+        if (!answer) {
+            unanswered({ kind: 'route', what: `bootstrap ${name}` })
+            return { key, error: 'generic' }
+        }
+        return { key, data: answer(id) }
+    })
+    return new Response(lines.map(line => JSON.stringify(line)).join('\n') + '\n', { headers: { 'content-type': 'application/x-ndjson' } })
+}
+
+const NO_OPEN_CHATS: OpenChats = { chats: [], last: null }
+
+const HEALTH: AgentHealthResult = {
+    statuses: Object.fromEntries(AGENTS.map(agent => [agent.id, (agent.status as AgentHealthResult['statuses'][string]) ?? 'idle'])),
+    links: [],
+    spaceIds: [GROWTH_BOX, OPERATIONS_BOX],
+}
+
+const foremanConversation = (sessionId: string | null) => {
+    const session = sessionOf(sessionId ?? FOREMAN_GENERAL_ID) ?? FOREMAN_SESSIONS[0].row
+    return { sessionId: session.id, ...snapshotOf(session.id) }
+}
+
+const previews: Database['public']['Functions']['coworker_previews']['Returns'] = AGENTS.map(agent => {
+    const latest = sessionsOf(agent.id).at(-1)!
+    return {
+        agent_id: agent.id,
+        session_id: latest.id,
+        title: latest.title,
+        status: latest.status,
+        updated_at: latest.updated_at,
+        last_message: latest.last_message,
+        last_message_at: latest.last_message_at,
+        last_message_from: latest.last_message_from,
+        last_message_author_id: null,
+    }
+})
+
+export const NORTHWIND_BACKEND: DemoBackend = {
+    tables: {
+        agents: [...AGENTS, FOREMAN_ROW] as unknown as DemoRow[],
+        spaces: SPACES as unknown as DemoRow[],
+        space_members: [],
+        sessions: ALL_SESSIONS as unknown as DemoRow[],
+        notifications: [],
+        session_reads: [],
+        workspace_getting_started: [],
+    },
+    rpc: {
+        coworker_previews: () => previews,
+        unseen_runs: () => [],
+    },
+    routes: {
+        '/api/bootstrap': ({ url }) => bootstrap(url.searchParams.get('parts') ?? ''),
+        '/api/agents/health': () => HEALTH,
+        '/api/agents/schedules': () => [],
+        '/api/chat/foreman/state': () => ({ phase: 'companion', surface: 'engine' }),
+        '/api/chat/foreman/engine': ({ url }) => foremanConversation(url.searchParams.get('sessionId')),
+        '/api/chat/foreman/engine/messages': ({ url }): TranscriptTail => ({ ...snapshotOf(url.searchParams.get('sessionId') ?? ''), from: null }),
+        'POST /api/chat/foreman/engine': ({ body }) => reply(body, FOREMAN_GENERAL_ID),
+        'POST /api/chat': ({ body }) => reply(body, null),
+        '/api/agents/:id/open-chats': () => NO_OPEN_CHATS,
+        'POST /api/agents/:id/open-chats': () => NO_OPEN_CHATS,
+        '/api/agents/:id/general': ({ params }) => {
+            const general = GENERALS.find(session => session.agent_id === params.id)
+            return { general: general ? { id: general.id, engineSessionId: general.engine_session_id } : null }
+        },
+        '/api/sessions/:id/snapshot': ({ params }) => snapshotOf(params.id),
+        '/api/sessions/:id/transcript': ({ params }): TranscriptTail => ({ ...snapshotOf(params.id), from: null }),
+        'POST /api/getting-started/sync': () => ({ visible: false }),
+        '/api/provider-status': () => ({ incidents: [] }),
+        // The Rewind of the year is the visitor's own, never Northwind's.
+        '/api/v1/rewind': () => new Response(null, { status: 404 }),
+        ...SETTINGS_ROUTES,
+    },
+    actions: [
+        answering(findIdleSessionsAction, () => []),
+        answering(peekPendingRequestsAction, () => ({})),
+        answering(getCatalogServicesBySlugsAction, () => []),
+        answering(listMentionMembersAction, () => []),
+        answering(fetchSessionFeedbackAction, () => []),
+        answering(readRoutineOfferAction, () => null),
+        answering(listConversationRoutineRunsAction, () => null),
+        answering(loadCheckinPointsAction, () => []),
+        answering(listSkillProposalsAction, () => []),
+        answering(refreshAiConnectionsAction, () => AI_CONNECTIONS),
+        ...CARD_ACTIONS,
+        ...SETTINGS_ACTIONS,
+    ],
+}

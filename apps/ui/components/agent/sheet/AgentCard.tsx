@@ -177,7 +177,7 @@ function CardActions({ agent, onShare, shareDisabledReason }: { agent: IsoAgent;
             <CoworkerNotificationBell agentId={agent.id} name={agent.name} />
             {onShare && (
                 <TooltipDisabledReason reason={shareDisabledReason ?? undefined}>
-                    <Button variant="outline" size="sm" disabled={!!shareDisabledReason} onClick={onShare}>
+                    <Button variant="outline" size="sm" disabled={!!shareDisabledReason} onClick={onShare} data-place="share">
                         <Link2 className="size-4" />
                         {t('share')}
                     </Button>

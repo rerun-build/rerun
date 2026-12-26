@@ -114,7 +114,7 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
                 </TooltipLabeled>
             </div>
 
-            <div className="relative space-y-0.5 px-3 pt-2 pb-2">
+            <div data-place="inbox" className="relative space-y-0.5 px-3 pt-2 pb-2">
                 <Glide className="bg-accent" />
                 <WorkspaceInbox trigger="row" />
                 {createCoworkers && (
