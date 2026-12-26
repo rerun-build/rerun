@@ -195,6 +195,10 @@
                 "label": "{connectors}+ инструментов",
                 "description": "Gmail, Stripe, LinkedIn, WhatsApp и любой MCP-сервер."
             },
+            "routines": {
+                "label": "Рутины",
+                "description": "По расписанию или по вызову вебхука."
+            },
             "lead-data": {
                 "label": "Данные о лидах и SEO",
                 "description": "Почты, телефоны и позиции по запросу."

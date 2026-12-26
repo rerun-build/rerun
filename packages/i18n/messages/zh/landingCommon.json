@@ -195,6 +195,10 @@
                 "label": "{connectors}+ 种工具",
                 "description": "Gmail、Stripe、LinkedIn、WhatsApp 和任何 MCP。"
             },
+            "routines": {
+                "label": "定时任务",
+                "description": "按计划运行，或在 Webhook 调用时启动。"
+            },
             "lead-data": {
                 "label": "潜在客户与 SEO 数据",
                 "description": "按需获取邮箱、电话号码和排名。"

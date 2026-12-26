@@ -195,6 +195,10 @@
                 "label": "أكثر من {connectors} أداة",
                 "description": "Gmail وStripe وLinkedIn وWhatsApp وأي خادم MCP."
             },
+            "routines": {
+                "label": "الروتينات",
+                "description": "حسب جدول، أو عند استدعاء webhook."
+            },
             "lead-data": {
                 "label": "بيانات العملاء وSEO",
                 "description": "بريد وهواتف وترتيب البحث عند الطلب."

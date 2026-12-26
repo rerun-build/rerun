@@ -195,6 +195,10 @@
                 "label": "{connectors}+ araç",
                 "description": "Gmail, Stripe, LinkedIn, WhatsApp ve her MCP sunucusu."
             },
+            "routines": {
+                "label": "Rutinler",
+                "description": "Bir programla ya da webhook çağırınca."
+            },
             "lead-data": {
                 "label": "Aday ve SEO verileri",
                 "description": "İstediğiniz an e-postalar, telefonlar ve sıralamalar."

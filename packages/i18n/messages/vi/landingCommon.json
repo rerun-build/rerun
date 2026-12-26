@@ -195,6 +195,10 @@
                 "label": "Hơn {connectors} công cụ",
                 "description": "Gmail, Stripe, LinkedIn, WhatsApp và mọi máy chủ MCP."
             },
+            "routines": {
+                "label": "Tác vụ định kỳ",
+                "description": "Theo lịch hoặc khi webhook gọi tới."
+            },
             "lead-data": {
                 "label": "Dữ liệu lead và SEO",
                 "description": "Email, số điện thoại và thứ hạng theo yêu cầu."

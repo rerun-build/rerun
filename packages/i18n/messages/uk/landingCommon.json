@@ -195,6 +195,10 @@
                 "label": "{connectors}+ інструментів",
                 "description": "Gmail, Stripe, LinkedIn, WhatsApp і будь-який MCP-сервер."
             },
+            "routines": {
+                "label": "Рутини",
+                "description": "За розкладом або коли викликає вебхук."
+            },
             "lead-data": {
                 "label": "Дані про ліди й SEO",
                 "description": "Email, телефони й позиції на запит."

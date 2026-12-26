@@ -195,6 +195,10 @@
                 "label": "{connectors}+ unelte",
                 "description": "Gmail, Stripe, LinkedIn, WhatsApp și orice server MCP."
             },
+            "routines": {
+                "label": "Rutine",
+                "description": "După program sau când apelează un webhook."
+            },
             "lead-data": {
                 "label": "Date despre lead-uri și SEO",
                 "description": "E-mailuri, numere de telefon și poziționări, la cerere."

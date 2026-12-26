@@ -63,6 +63,17 @@
         "items.mobile-app.glance.tiles.widget.title": "\"Your crew\" is the name of the iOS home-screen widget, as shown in the widget gallery.",
         "items.mobile-app.top.title.1": "First half of the H1. <chip> wraps the word drawn as a chip of the app's coworkers: keep the tag around the noun.",
         "items.mobile-app.work.tiles.call.line": "A voice call with one Coworker in the mobile app. \"Call\" is the name of the conversation type in the app.",
+        "items.routines.runs.tiles.notify.line": "\"Notify me\" is the app’s switch on a routine.",
+        "items.routines.scheduled.items.model.line": "{haiku} and {opus} are names of Claude models, e.g. \"Haiku 4.5\".",
+        "items.routines.scheduled.items.test.line": "\"Test Run\" is the app’s button that starts a routine right away.",
+        "items.routines.scheduled.items.words.line": "\"Update schedule\" is the app’s button that turns the words into a schedule.",
+        "items.routines.scheduled.scenes.computer": "Name of a laptop, the computer a script runs on.",
+        "items.routines.scheduled.scenes.route": "Name of a model route of the app’s smart routing, a short noun.",
+        "items.routines.scheduled.scenes.typed": "What a person types in the app’s \"Describe the schedule\" field, in plain words.",
+        "items.routines.top.clock": "The day of the week under the Routines list, next to the clock that plays a Monday morning.",
+        "items.routines.top.routines": "Names of example routines, as a workspace would name them in the app.",
+        "items.routines.top.title.2": "Second half of the H1. <life> wraps the promise drawn with a hand-written stroke under it: keep the tag around it.",
+        "items.routines.triggers.calls": "What starts a Coworker: the name of a webhook trigger, or of the trigger Rerun manages for a paid app. \"placeholder\" is the end of a webhook address, lowercase with hyphens.",
         "items.runs-24-7.care.items.disk.line": "{diskWarn} is how full the disk is when the app warns, e.g. \"80%\".",
         "items.runs-24-7.care.limit.plan": "The name of an AI subscription, a brand.",
         "items.runs-24-7.top.time": "The hour of the night the machine is seen running, written as in the US.",
@@ -827,6 +838,133 @@
                 }
             },
             "docsLabel": "Read the Apps docs"
+        },
+        "routines": {
+            "crumb": "Routines",
+            "seo": {
+                "title": "Scheduled AI Agents: Routines and Webhooks",
+                "description": "Set AI agents to run every Monday at 9, every weekday at 8am, or when Stripe or GitHub calls a webhook. Plain words, no cron. {trialDays}-day trial for {free}."
+            },
+            "top": {
+                "label": "Scheduled AI agents",
+                "title": {
+                    "1": "Set it once.",
+                    "2": "It runs <life>every Monday at 9</life>."
+                },
+                "line": "Tell a Coworker when to work in plain words, or let Stripe, GitHub or your own app start it.",
+                "clock": "Monday",
+                "routines": {
+                    "enrich-new-leads": "Enrich new leads",
+                    "monday-prospects": "Monday prospects",
+                    "inbox-triage": "Inbox triage",
+                    "sync-prices": "Sync prices",
+                    "team-check-in": "Team check-in",
+                    "newsletter-draft": "Newsletter draft",
+                    "morning-brief": "Morning brief",
+                    "pipeline-report": "Weekly pipeline report",
+                    "competitor-digest": "Competitor digest"
+                }
+            },
+            "scheduled": {
+                "title": {
+                    "1": "Say when in plain words.",
+                    "2": "No cron to write."
+                },
+                "line": "Set it in the Routines tab, or just ask your Coworker in chat.",
+                "items": {
+                    "words": {
+                        "title": "Every weekday at 8am. Done.",
+                        "line": "Type it, hit Update schedule, and it runs in your time zone."
+                    },
+                    "model": {
+                        "title": "Small jobs on a cheaper model.",
+                        "line": "A daily digest can run on {haiku}, your Coworker on {opus}."
+                    },
+                    "test": {
+                        "title": "Try it now, not Monday.",
+                        "line": "Test Run starts it right away. The schedule stays as it was."
+                    },
+                    "script": {
+                        "title": "Run a script, spend no credit.",
+                        "line": "No AI model involved. Get pinged only when it fails."
+                    }
+                },
+                "scenes": {
+                    "typed": {
+                        "otherMonday": "every other Monday at 9am",
+                        "tomorrow": "tomorrow at 3pm"
+                    },
+                    "route": "Digests",
+                    "testReply": "Looking for companies that fit…",
+                    "backup": "Nightly backup",
+                    "computer": "MacBook Pro"
+                }
+            },
+            "triggers": {
+                "title": {
+                    "1": "Something happens.",
+                    "2": "Your Coworker starts."
+                },
+                "line": "Each trigger gets a webhook URL. Whatever calls it hands the Coworker what happened.",
+                "cells": {
+                    "reply": {
+                        "title": "A reply wakes it up.",
+                        "line": "With the LinkedIn Pro or WhatsApp Pro add-on, a message starts it."
+                    },
+                    "sender": {
+                        "title": "Only your sender gets in.",
+                        "line": "Verify each call with a signature or a token. Rotate it anytime."
+                    },
+                    "thread": {
+                        "title": "Follow-ups stay in one thread.",
+                        "line": "Events about the same order or lead land in one conversation."
+                    }
+                },
+                "sources": {
+                    "script": "Your script"
+                },
+                "calls": {
+                    "stripe": "Stripe payment",
+                    "github": "GitHub issue",
+                    "message": "A message arrives",
+                    "notify": "Notify me",
+                    "linkedin": "LinkedIn events",
+                    "whatsapp": "WhatsApp messages",
+                    "placeholder": "your-trigger"
+                }
+            },
+            "runs": {
+                "title": {
+                    "1": "See every run.",
+                    "2": "Hear only what’s new."
+                },
+                "line": "Each run opens its own conversation, never in the middle of yours.",
+                "tiles": {
+                    "thread": {
+                        "title": "Empty runs fold into one line.",
+                        "line": "Checked six times, nothing new? The answers stand out, not the noise."
+                    },
+                    "notify": {
+                        "title": "A ping when it’s done.",
+                        "line": "Switch on Notify me and the result lands on your phone."
+                    }
+                },
+                "thread": {
+                    "answered": "Found 20 companies that fit. Each one has a first email ready for you to review.",
+                    "webhook": "Prospect replied",
+                    "replied": "Acme wants a call on Thursday. I drafted the answer and it waits for your yes."
+                },
+                "links": {
+                    "laptop": {
+                        "label": "Runs with your laptop closed",
+                        "text": "Routines run on your workspace’s cloud machine, day and night."
+                    },
+                    "approval": {
+                        "label": "It still asks before it acts",
+                        "text": "A 3am run waits for your yes on the actions you choose."
+                    }
+                }
+            }
         },
         "lead-data": {
             "crumb": "Lead & SEO data",

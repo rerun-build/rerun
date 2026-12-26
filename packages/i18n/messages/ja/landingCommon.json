@@ -195,6 +195,10 @@
                 "label": "{connectors}以上のツール",
                 "description": "Gmail、Stripe、LinkedIn、WhatsApp、そしてあらゆるMCPサーバー。"
             },
+            "routines": {
+                "label": "ルーティン",
+                "description": "決まった時間か、Webhookの呼び出しで。"
+            },
             "lead-data": {
                 "label": "リード・SEOデータ",
                 "description": "メールアドレス、電話番号、検索順位をすぐに取得。"

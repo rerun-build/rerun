@@ -195,6 +195,10 @@
                 "label": "{connectors}개 이상의 도구",
                 "description": "Gmail, Stripe, LinkedIn, WhatsApp, 그리고 모든 MCP 서버."
             },
+            "routines": {
+                "label": "루틴",
+                "description": "정해진 시간에, 또는 웹훅이 부를 때."
+            },
             "lead-data": {
                 "label": "리드 및 SEO 데이터",
                 "description": "이메일, 전화번호, 순위를 필요할 때."

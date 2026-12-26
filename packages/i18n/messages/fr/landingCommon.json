@@ -195,6 +195,10 @@
                 "label": "{connectors}+ outils",
                 "description": "Gmail, Stripe, LinkedIn, WhatsApp et tout serveur MCP."
             },
+            "routines": {
+                "label": "Routines",
+                "description": "À heure fixe ou quand un webhook appelle."
+            },
             "lead-data": {
                 "label": "Données leads et SEO",
                 "description": "E-mails, numéros et classements à la demande."

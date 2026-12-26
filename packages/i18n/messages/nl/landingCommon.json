@@ -195,6 +195,10 @@
                 "label": "{connectors}+ tools",
                 "description": "Gmail, Stripe, LinkedIn, WhatsApp en elke MCP-server."
             },
+            "routines": {
+                "label": "Routines",
+                "description": "Op schema of als een webhook belt."
+            },
             "lead-data": {
                 "label": "Lead- en SEO-data",
                 "description": "E-mails, telefoonnummers en rankings op aanvraag."

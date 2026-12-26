@@ -195,6 +195,10 @@
                 "label": "יותר מ-{connectors} כלים",
                 "description": "Gmail, Stripe, LinkedIn, WhatsApp וכל שרת MCP."
             },
+            "routines": {
+                "label": "שגרות",
+                "description": "לפי לוח זמנים או כש-webhook קורא."
+            },
             "lead-data": {
                 "label": "נתוני לידים ו-SEO",
                 "description": "מיילים, מספרי טלפון ודירוגים לפי דרישה."
