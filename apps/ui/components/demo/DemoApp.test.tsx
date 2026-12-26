@@ -69,7 +69,7 @@ afterAll(() => act(() => root.unmount()))
 describe('the demo of the app', () => {
     it('shows Northwind’s coworkers and its Chief of Staff', () => {
         const text = document.body.textContent ?? ''
-        expect(text).toContain('Growth')
+        expect(text).toContain('Marketing')
         expect(text).toContain('B2B Sales Rep')
         expect(text).toContain('Chief of Staff')
     })

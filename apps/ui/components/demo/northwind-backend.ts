@@ -19,7 +19,7 @@ import { randomUuid } from '@/lib/random-uuid'
 
 import { CARD_ACTIONS } from './northwind-card'
 import { SETTINGS_ACTIONS, SETTINGS_ROUTES } from './northwind-settings'
-import { AGENTS, conversationOf, FOREMAN_GENERAL_ID, FOREMAN_ID, FOREMAN_ROW, FOREMAN_SESSIONS, GENERALS, GROWTH_BOX, OPERATIONS_BOX, SESSIONS, SPACES, sessionsOf, type DemoMessage } from './northwind'
+import { AGENTS, conversationOf, FOREMAN_GENERAL_ID, FOREMAN_ID, FOREMAN_ROW, FOREMAN_SESSIONS, GENERALS, SESSIONS, SPACE_IDS, SPACES, sessionsOf, type DemoMessage } from './northwind'
 
 type Session = Database['public']['Tables']['sessions']['Row']
 
@@ -185,7 +185,7 @@ const NO_OPEN_CHATS: OpenChats = { chats: [], last: null }
 const HEALTH: AgentHealthResult = {
     statuses: Object.fromEntries(AGENTS.map(agent => [agent.id, (agent.status as AgentHealthResult['statuses'][string]) ?? 'idle'])),
     links: [],
-    spaceIds: [GROWTH_BOX, OPERATIONS_BOX],
+    spaceIds: SPACE_IDS,
 }
 
 const foremanConversation = (sessionId: string | null) => {

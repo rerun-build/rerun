@@ -30,7 +30,7 @@ export function agentAnchorRange(bounds: NewSpaceRect) {
 // Three abreast fit in the frame.
 export const BOXES_PER_ROW = 3
 
-const SPACE_PITCH = SPACE_SIZE + SPACE_GAP
+export const SPACE_PITCH = SPACE_SIZE + SPACE_GAP
 
 // Enough rows for any real board. Beyond that, a hand-enlarged Box fills the whole lattice, and we
 // fall back to stacking, which always has an answer.

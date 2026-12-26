@@ -1,6 +1,7 @@
 import { COWORKER_EYES, COWORKER_MOUTHS, COWORKER_QUICK_COLORS, type CoworkerLook } from '@rerun/contracts'
 
 import type { Database } from '@/app/api/database.types'
+import { SPACE_PITCH, SPACE_SIZE } from '@/lib/board/space-layout'
 import type { BOARD_AGENT_COLUMNS } from '@/lib/board/types'
 
 // Northwind, the workspace the hero of rerun.build shows: a 12-person agency, made up from top to
@@ -21,24 +22,26 @@ export const USER_ID = '00000000-0000-4000-8000-00000000a1e1'
 export const USER_EMAIL = 'alex@northwind.example'
 export const USER_NAME = 'Alex Rivera'
 
-export const GROWTH_BOX = '00000000-0000-4000-8000-0000000b0001'
-export const OPERATIONS_BOX = '00000000-0000-4000-8000-0000000b0002'
+const MARKETING_BOX = '00000000-0000-4000-8000-0000000b0001'
+const OPERATIONS_BOX = '00000000-0000-4000-8000-0000000b0002'
+const SALES_BOX = '00000000-0000-4000-8000-0000000b0003'
+const SUPPORT_BOX = '00000000-0000-4000-8000-0000000b0004'
 
 type Status = 'idle' | 'working' | 'waiting_human' | 'offline'
 
 type Seed = { name: string; status: Status; title: string; last: string; since: number; box: string }
 
 const SEEDS: Seed[] = [
-    { name: 'Content Marketer', status: 'waiting_human', title: 'LinkedIn post ready to publish', last: 'Draft ready', since: 0.2 * MINUTE, box: GROWTH_BOX },
-    { name: 'Customer Support', status: 'waiting_human', title: 'Refund request from Brume, $240', last: 'Refund to approve', since: 4 * MINUTE, box: GROWTH_BOX },
-    { name: 'Executive Assistant', status: 'waiting_human', title: 'Thursday: 2 meetings overlap', last: 'Pick one', since: HOUR, box: GROWTH_BOX },
-    { name: 'SEO Consultant', status: 'waiting_human', title: '3 pages dropped in rankings this week', last: 'Fixes ready', since: 8 * MINUTE, box: GROWTH_BOX },
-    { name: 'B2B Sales Rep', status: 'waiting_human', title: 'Approve the follow-up for Brume', last: 'Approve', since: HOUR, box: GROWTH_BOX },
-    { name: 'Recruiter', status: 'waiting_human', title: 'React developer: 8 profiles shortlisted', last: 'Shortlist ready', since: 3 * MINUTE, box: GROWTH_BOX },
-    { name: 'Social Media Manager', status: 'working', title: 'Scheduling this week’s posts', last: 'Posting', since: 12 * MINUTE, box: GROWTH_BOX },
-    { name: 'Accounts Receivable', status: 'idle', title: 'December invoices', last: '6 unpaid invoices chased, 2 already paid.', since: 12 * HOUR, box: GROWTH_BOX },
+    { name: 'Content Marketer', status: 'waiting_human', title: 'LinkedIn post ready to publish', last: 'Draft ready', since: 0.2 * MINUTE, box: MARKETING_BOX },
+    { name: 'Customer Support', status: 'waiting_human', title: 'Refund request from Brume, $240', last: 'Refund to approve', since: 4 * MINUTE, box: SUPPORT_BOX },
+    { name: 'Executive Assistant', status: 'waiting_human', title: 'Thursday: 2 meetings overlap', last: 'Pick one', since: HOUR, box: SUPPORT_BOX },
+    { name: 'SEO Consultant', status: 'waiting_human', title: '3 pages dropped in rankings this week', last: 'Fixes ready', since: 8 * MINUTE, box: MARKETING_BOX },
+    { name: 'B2B Sales Rep', status: 'waiting_human', title: 'Approve the follow-up for Brume', last: 'Approve', since: HOUR, box: SALES_BOX },
+    { name: 'Recruiter', status: 'waiting_human', title: 'React developer: 8 profiles shortlisted', last: 'Shortlist ready', since: 3 * MINUTE, box: OPERATIONS_BOX },
+    { name: 'Social Media Manager', status: 'working', title: 'Scheduling this week’s posts', last: 'Posting', since: 12 * MINUTE, box: MARKETING_BOX },
+    { name: 'Accounts Receivable', status: 'idle', title: 'December invoices', last: '6 unpaid invoices chased, 2 already paid.', since: 12 * HOUR, box: OPERATIONS_BOX },
     { name: 'Bookkeeper', status: 'idle', title: 'November close', last: 'The books for November are closed.', since: 5 * HOUR, box: OPERATIONS_BOX },
-    { name: 'Market Watcher', status: 'idle', title: 'Competitor prices', last: 'Acme cut its Pro plan by 20%.', since: 40 * MINUTE, box: OPERATIONS_BOX },
+    { name: 'Market Watcher', status: 'idle', title: 'Competitor prices', last: 'Acme cut its Pro plan by 20%.', since: 40 * MINUTE, box: SALES_BOX },
     { name: 'Office Manager', status: 'idle', title: 'Office supplies', last: 'Order placed, delivery on Monday.', since: 26 * HOUR, box: OPERATIONS_BOX },
 ]
 
@@ -53,8 +56,48 @@ const lookOf = (index: number): CoworkerLook => ({
     material: 'classic',
 })
 
+// A 2 by 2 lattice of Boxes, one empty cell between them, as the board lays out the Boxes it creates.
+const BOXES = [
+    { id: MARKETING_BOX, name: 'Marketing', col: 0, row: 0 },
+    { id: SALES_BOX, name: 'Sales', col: 1, row: 0 },
+    { id: SUPPORT_BOX, name: 'Support', col: 0, row: 1 },
+    { id: OPERATIONS_BOX, name: 'Operations', col: 1, row: 1 },
+]
+
+// A coworker covers 2 by 2 cells: up to four of them per Box, one cell from its edge and two apart.
+const SLOTS = [
+    { col: 1, row: 1 },
+    { col: 5, row: 1 },
+    { col: 1, row: 5 },
+    { col: 5, row: 5 },
+]
+
+const originOf = (boxId: string) => {
+    const box = BOXES.find(candidate => candidate.id === boxId) ?? BOXES[0]
+    return { col: box.col * SPACE_PITCH, row: box.row * SPACE_PITCH }
+}
+
+export const SPACES: Row<'spaces'>[] = BOXES.map((box, index) => {
+    const origin = originOf(box.id)
+    return {
+        id: box.id,
+        name: box.name,
+        col_start: origin.col,
+        row_start: origin.row,
+        col_end: origin.col + SPACE_SIZE - 1,
+        row_end: origin.row + SPACE_SIZE - 1,
+        sidebar_order: index,
+        workspace_id: WORKSPACE_ID,
+        created_at: ago(40 * 24 * HOUR),
+        visibility: 'workspace',
+    } as Row<'spaces'>
+})
+
+export const SPACE_IDS = BOXES.map(box => box.id)
+
 export const AGENTS: AgentRow[] = SEEDS.map((seed, index) => {
     const inBox = SEEDS.slice(0, index).filter(other => other.box === seed.box).length
+    const origin = originOf(seed.box)
     return {
         id: idOf(index),
         name: seed.name,
@@ -62,8 +105,8 @@ export const AGENTS: AgentRow[] = SEEDS.map((seed, index) => {
         description: `${seed.name} of Northwind`,
         template_id: null,
         status: seed.status,
-        col: inBox,
-        row: seed.box === GROWTH_BOX ? 0 : 1,
+        col: origin.col + SLOTS[inBox].col,
+        row: origin.row + SLOTS[inBox].row,
         workspace_id: WORKSPACE_ID,
         space_id: seed.box,
         created_at: ago(40 * 24 * HOUR),
@@ -74,11 +117,6 @@ export const AGENTS: AgentRow[] = SEEDS.map((seed, index) => {
         kind: 'coworker',
     }
 })
-
-export const SPACES: Row<'spaces'>[] = [
-    { id: GROWTH_BOX, name: 'Growth', col_start: 0, row_start: 0, col_end: 8, row_end: 1, sidebar_order: 0 },
-    { id: OPERATIONS_BOX, name: 'Operations', col_start: 0, row_start: 1, col_end: 3, row_end: 2, sidebar_order: 1 },
-].map(space => ({ ...space, workspace_id: WORKSPACE_ID, created_at: ago(40 * 24 * HOUR), visibility: 'workspace' }) as Row<'spaces'>)
 
 type ThreadSeed = { title: string; source: 'dashboard' | 'schedule' | 'agent'; firstMessage: string | null; automationName: string | null; hours: number; status?: Status }
 
