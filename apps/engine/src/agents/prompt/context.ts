@@ -27,7 +27,7 @@ export type PromptKind = 'coworker' | 'foreman' | 'checkin'
 // The tools a run does not send to the model: the MCP tools of a heavy set, and its own tools of the
 // families reached on demand. `callAgent`: whether the run holds call_agent, which only a coworker it may
 // call brings.
-export type HeldBack = { mcp?: McpCatalogEntry[]; tools?: HeldGroup[]; callAgent?: boolean }
+export type HeldBack = { mcp?: McpCatalogEntry[]; tools?: HeldGroup[]; callAgent?: boolean; unreachableMcp?: string[] }
 
 export type PromptRun = { agent: LoadedAgent; trigger: RunTrigger; provider: Provider; order: TurnOrder; heldBack: Promise<HeldBack> }
 
@@ -80,7 +80,7 @@ export async function readPromptContext(kind: PromptKind, { agent, trigger, prov
         read('scheduled_tasks', tools.schedule, () => buildScheduleIndex(agent.id), ''),
         read('webhook_triggers', !checkin && tools.trigger, () => buildTriggerIndex(agent.id), ''),
         read('memory_index', tools.memory, () => buildMemoryIndex(agent.id), ''),
-        read('connected_services', !checkin, () => heldBack.then(held => buildMcpIndex(agent, provider, held.mcp)), ''),
+        read('connected_services', !checkin, () => heldBack.then(held => buildMcpIndex(agent, provider, held.mcp, held.unreachableMcp)), ''),
         read('database', !checkin && tools.db, () => readAgentDbSchema(agent.id), ''),
         read('shared_database', tools.sharedDb, () => readSharedDbSchema(SHARED_SCHEMA_BUDGET), ''),
         read('company_brain', tools.brain, () => readBrain(kind, agent.id, calledByCoworker), ''),

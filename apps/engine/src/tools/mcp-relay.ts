@@ -125,21 +125,27 @@ export async function serveRelaysOverHttp(servers: RunMcpServer[], callOptions: 
 // were prepared: the relay reads its OAuth bearer from them on every call.
 //
 // A custom server of the Vault the pool cannot reach is left out of the run instead: handed to the CLI,
-// its keys would sit in the CLI's arguments, which any process of the coworker reads (RER-1627).
-export async function withPooledRelays(agent: Pick<LoadedAgent, 'id' | 'env' | 'config' | 'hubAgentId'>, servers: McpServer[], guard?: GuardText, declared: AgentMcpServer[] = []): Promise<RunMcpServer[]> {
+// its keys would sit in the CLI's arguments, which any process of the coworker reads (RER-1627). When it
+// never answered, its name comes back in `leftOut`, so the coworker is told it is out of reach rather
+// than signed in (RER-1689); one that refused the run keeps the words `mcp_status` gets from it.
+export async function withPooledRelays(agent: Pick<LoadedAgent, 'id' | 'env' | 'config' | 'hubAgentId'>, servers: McpServer[], guard?: GuardText, declared: AgentMcpServer[] = []): Promise<{ servers: RunMcpServer[]; leftOut: string[] }> {
     const spawn = agentMcpSpawn(agent)
     const states = await agentConnectorStates(agent)
     const held = await Promise.all(
-        servers.map(async (server): Promise<RunMcpServer | null> => {
+        servers.map(async (server): Promise<{ server: RunMcpServer | null; unreachable: boolean }> => {
             const own = declared.find(candidate => candidate.name === server.name)
-            const relay = await acquireMcp(agent.id, server, spawn, agent.hubAgentId, own ? mcpBearerFor(agent, own, states.get(own.name)) : undefined)
-            if (relay) return { ...server, relay, guard }
+            let unreachable = false
+            const relay = await acquireMcp(agent.id, server, spawn, agent.hubAgentId, own ? mcpBearerFor(agent, own, states.get(own.name)) : undefined, () => (unreachable = true))
+            if (relay) return { server: { ...server, relay, guard }, unreachable }
             if (own?.vaultItemId && findVaultItem(own.vaultItemId)?.config.kind === 'mcp') {
                 logger.warn({ agent: agent.id, server: server.name }, 'mcp: a custom server of the Vault the pool could not reach is left out of the run')
-                return null
+                return { server: null, unreachable }
             }
-            return server
+            return { server, unreachable: false }
         })
     )
-    return held.filter(server => server !== null)
+    return {
+        servers: held.flatMap(entry => (entry.server ? [entry.server] : [])),
+        leftOut: held.flatMap((entry, index) => (entry.server === null && entry.unreachable ? [servers[index]!.name] : [])),
+    }
 }

@@ -254,7 +254,9 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     let heldBackMcp: McpCatalogEntry[] | undefined
     let mcpReach: McpReach = NO_MCP
     if (!CLI_PROVIDERS.has(ctx.provider) && agentMcpServers(ctx.agent).length > 0) {
-        const pooled = await pooledMcpServers(ctx.agent)
+        const unreachable: string[] = []
+        const pooled = await pooledMcpServers(ctx.agent, name => unreachable.push(name))
+        ctx.unreachableMcp = unreachable
         const servers = askingWhereAsked(config.readOnly ? pooled.map(readingMcp) : pooled, askingServers(agentMcpServers(ctx.agent)), ctx)
         const mcpTools = pooledMcpToolSet(servers)
         const listed: McpReach['tools'] = []

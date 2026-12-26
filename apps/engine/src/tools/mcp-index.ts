@@ -63,9 +63,12 @@ export async function catalogAppSignInNote(agent: Pick<LoadedAgent, 'id' | 'conf
     return state ? `"${name}" is the server of the catalog app "${state.slug}": the sign-in card cannot connect it, so ${catalogConnectStep(agent, state.slug)}.` : null
 }
 
+// Never the dial's own error: it can carry the server's address and the keys in it (RER-1627).
+export const MCP_LEFT_OUT_NOTE = 'did not answer when this run started, so its tools are not in this run; it is dialed again on the next run, tell the user if the task needs it'
+
 // `heldBack` is the catalog of a run that does not send its MCP tools to the model: it is told how
 // many each server holds, and how to find and run them.
-export async function buildMcpIndex(agent: LoadedAgent, provider?: Provider, heldBack?: McpCatalogEntry[]): Promise<string> {
+export async function buildMcpIndex(agent: LoadedAgent, provider?: Provider, heldBack?: McpCatalogEntry[], unreachable: string[] = []): Promise<string> {
     const servers = agentMcpServers(agent)
     if (servers.length === 0) return ''
     const states = await agentConnectorStates(agent)
@@ -88,6 +91,7 @@ export async function buildMcpIndex(agent: LoadedAgent, provider?: Provider, hel
             let auth = transport === 'stdio' ? commandWhere(server) : serverCarriesCredential(server) ? 'authenticated with a key in its url' : `not signed in — if its tools answer that sign-in is required, ${signInStep}`
             if (state) auth = connectorAuth(state, states)
             else if (server.vaultItemId && vaultServerSignedOut(server.name, agent)) auth = `not signed in yet — ${signInStep}; every call to its tools fails until then`
+            else if (unreachable.includes(server.name)) auth = MCP_LEFT_OUT_NOTE
             else if (Object.keys(server.headers).length > 0) auth = 'authenticated via request headers'
             else if (await tokenSlotFor(agent.id, server).load().catch(() => null)) auth = 'authenticated (OAuth)'
             return `- ${server.name} (${transport}): ${auth}${toolCounts ? `, ${toolCounts.get(server.name) ?? 0} tools` : ''}`

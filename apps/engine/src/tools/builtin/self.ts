@@ -14,7 +14,7 @@ import { withAgentLock } from '../../agents/lock.js'
 import { writeAgentConfig, mergeMcpServers, ReservedMcpServerNameError, InvalidMcpServerNameError } from '../../agents/config-write.js'
 import { mcpToolNameFor, probeMcp, resolveTransport, type McpProbe } from '../mcp.js'
 import { agentMcpSpawn } from '../mcp-pool.js'
-import { agentConnectorStates, catalogAppSignInNote, catalogConnectStep, describeConnectorState } from '../mcp-index.js'
+import { MCP_LEFT_OUT_NOTE, agentConnectorStates, catalogAppSignInNote, catalogConnectStep, describeConnectorState } from '../mcp-index.js'
 import { agentMcpServers, vaultServerNote, vaultServerSignedOut } from '../../vault/runtime.js'
 import {
     clearPending,
@@ -217,6 +217,7 @@ export function selfTools(ctx: RunContext): ToolSet {
                             return `not connected yet ${server.name}: ${describeConnectorState(state, states)} is waiting for the user to connect it (suggest_service), every call to its tools fails until then`
                         }
                         if (vaultServerSignedOut(server.name, ctx.agent)) return `needs sign-in ${server.name} (${resolveTransport(server)}): ${vaultServerNote(server.name, ctx.agent)}`
+                        if (ctx.unreachableMcp?.includes(server.name)) return `unreachable ${server.name}: ${MCP_LEFT_OUT_NOTE}`
                         const probe = await probeMcp(id, server, ctx.agent.env, { spawn: agentMcpSpawn(ctx.agent) })
                         if (probe.ok) return probe
                         if (server.url && isAuthError(probe.error) && !serverCarriesCredential(server)) {

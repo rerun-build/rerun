@@ -6,7 +6,7 @@ import { vi } from 'vitest'
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-mcp-relay-'))
 process.env.RERUN_LOG_LEVEL = 'fatal'
 
-const pool = vi.hoisted(() => ({ reachable: new Set<string>(), acquired: [] as Array<{ agentId: string; name: string; cwd: string }> }))
+const pool = vi.hoisted(() => ({ reachable: new Set<string>(), refusing: new Set<string>(), acquired: [] as Array<{ agentId: string; name: string; cwd: string }> }))
 const vaultKinds = vi.hoisted(() => new Map<string, string>())
 
 vi.mock('../vault/store.js', async importOriginal => ({
@@ -16,9 +16,11 @@ vi.mock('../vault/store.js', async importOriginal => ({
 
 vi.mock('./mcp-pool.js', async importOriginal => ({
     ...(await importOriginal<typeof import('./mcp-pool.js')>()),
-    acquireMcp: async (agentId: string, server: { name: string }, spawn: { cwd: string }) => {
+    acquireMcp: async (agentId: string, server: { name: string }, spawn: { cwd: string }, _owner?: string, _bearer?: unknown, onUnreachable?: () => void) => {
         pool.acquired.push({ agentId, name: server.name, cwd: spawn.cwd })
-        return pool.reachable.has(server.name) ? { agentId, name: server.name, tools: [], call: async () => ({ content: [] }) } : null
+        if (pool.reachable.has(server.name)) return { agentId, name: server.name, tools: [], call: async () => ({ content: [] }) }
+        if (!pool.refusing.has(server.name)) onUnreachable?.()
+        return null
     },
 }))
 
@@ -220,9 +222,10 @@ describe('withPooledRelays', () => {
             { name: 'discord', command: 'npx', args: [], env: {}, headers: {} },
             { name: 'down', url: 'https://down.example/mcp', args: [], env: {}, headers: {} },
         ]
-        const relayed = await withPooledRelays(agent, servers)
+        const { servers: relayed, leftOut } = await withPooledRelays(agent, servers)
         expect(relayed[0]!.relay?.name).toBe('discord')
         expect(relayed[1]).toEqual(servers[1])
+        expect(leftOut).toEqual([])
         expect(pool.acquired).toEqual([
             { agentId: 'relay-agent', name: 'discord', cwd: workspaceDir('relay-agent') },
             { agentId: 'relay-agent', name: 'down', cwd: workspaceDir('relay-agent') },
@@ -241,8 +244,20 @@ describe('withPooledRelays', () => {
             { ...remote('app'), vaultItemId: 'app-item' },
             remote('own'),
         ]
-        const relayed = await withPooledRelays(agent, servers, undefined, declared)
+        const { servers: relayed, leftOut } = await withPooledRelays(agent, servers, undefined, declared)
         expect(relayed.map(server => server.name)).toEqual(['app', 'own'])
+        expect(leftOut).toEqual(['cms'])
+    })
+
+    it('leaves out a custom server of the Vault that refused the run without telling it unreachable', async () => {
+        vaultKinds.set('cms-item', 'mcp')
+        pool.refusing.add('cms')
+        const agent = { id: 'relay-agent', env: {}, config: { tools: {}, selfImprovement: { enabled: false } } } as never
+        const cms = { name: 'cms', url: 'https://cms.example/mcp', args: [], env: {}, headers: { Authorization: 'Bearer cms-secret' } }
+        const { servers: relayed, leftOut } = await withPooledRelays(agent, [cms], undefined, [{ ...cms, vaultItemId: 'cms-item' }])
+        pool.refusing.clear()
+        expect(relayed).toEqual([])
+        expect(leftOut).toEqual([])
     })
 })
 

@@ -187,7 +187,17 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
     // On a call, the CLI keeps the relays its first turn handed it: a turn stopped there (the caller
     // cutting in) must not end the tool calls of the turns after it.
     const relaySignal = runtime.cli && trigger.source === 'chat' && trigger.call ? undefined : attemptSignal
-    const pooledRelaysP = runtime.mcpRelay !== 'none' ? preparedP.then(servers => withPooledRelays(agent, servers, guardText({ caller: agent, signal: relaySignal }), declaredMcp)) : preparedP
+    const pooledRelaysP =
+        runtime.mcpRelay !== 'none'
+            ? preparedP
+                  .then(servers => withPooledRelays(agent, servers, guardText({ caller: agent, signal: relaySignal }), declaredMcp))
+                  .then(pooled => {
+                      ctx.unreachableMcp = pooled.leftOut
+                      return pooled.servers
+                  })
+            : preparedP
+    // A pool that failed fails the run through `mcpServersP`: the prompt does not fail for it too.
+    const poolSettledP = pooledRelaysP.catch(() => undefined)
     const readingP = agent.config.readOnly ? pooledRelaysP.then(readingRunServers) : pooledRelaysP
     const relayedP = readingP.then(servers => askingRunServers(servers, askingServers(declaredMcp), ctx))
     const httpRelaysP = runtime.mcpRelay === 'loopback-http' ? relayedP.then(servers => serveRelaysOverHttp(servers, { ...MCP_TOOL_CALL_OPTIONS, signal: relaySignal })) : undefined
@@ -203,7 +213,8 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
         trigger,
         provider,
         order,
-        toolsP.then(built => ({ mcp: built.heldBackMcp, tools: built.heldBackTools, callAgent: Object.hasOwn(built.tools, 'call_agent') })),
+        // Set by the relays of a CLI, or by `buildTools` for a provider the engine drives itself.
+        Promise.all([toolsP, poolSettledP]).then(([built]) => ({ mcp: built.heldBackMcp, tools: built.heldBackTools, callAgent: Object.hasOwn(built.tools, 'call_agent'), unreachableMcp: ctx.unreachableMcp }))
     )
     // In a conversation the state of the workspace rides in the turn, so a change to it never moves
     // the start of the requests. A run nobody waits on opens a session of its own and is its only

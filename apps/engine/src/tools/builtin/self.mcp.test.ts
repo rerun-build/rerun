@@ -39,6 +39,7 @@ vi.mock('../mcp-auth.js', async importOriginal => ({
 const { beforeEach, describe, expect, it } = await import('vitest')
 const { mkdir, readFile, rm, writeFile } = await import('node:fs/promises')
 const { selfTools } = await import('./self.js')
+const { MCP_LEFT_OUT_NOTE } = await import('../mcp-index.js')
 const { agentConfigSchema } = await import('../../agents/types.js')
 const { writeAgentConfig } = await import('../../agents/config-write.js')
 const { getAgent } = await import('../../agents/registry.js')
@@ -305,6 +306,15 @@ describe('request_mcp_sign_in', () => {
 describe('mcp_status', () => {
     it('says when no server is registered', async () => {
         expect(await call('mcp_status', {})).toBe('No MCP servers registered.')
+    })
+
+    it('tells a server the run started without as unreachable, without dialing it again', async () => {
+        await seedServers([{ name: 'cms', url: 'https://cms.example/mcp' }, { name: 'linear', url: 'https://l.example/mcp' }])
+        mocks.probes.set('cms', { ok: true, transport: 'http', toolNames: ['a'] })
+        mocks.probes.set('linear', { ok: true, transport: 'http', toolNames: ['a'] })
+        const ctx = { ...ctxWith(), unreachableMcp: ['cms'] }
+        expect((await call('mcp_status', {}, ctx)).split('\n')).toEqual([`unreachable cms: ${MCP_LEFT_OUT_NOTE}`, 'connected linear (http): 1 tools — linear_a'])
+        expect(mocks.probed.map(p => p.name)).toEqual(['linear'])
     })
 
     it('probes every server and reports each one on its own line', async () => {

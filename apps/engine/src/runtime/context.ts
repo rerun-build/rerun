@@ -89,6 +89,8 @@ export type RunContext = {
     writer?: UIMessageStreamWriter
     abortSignal?: AbortSignal
     callTargets?: AgentRow[]
+    // The MCP servers the run started without, out of reach when it dialed them (RER-1689).
+    unreachableMcp?: string[]
     // Who the person behind the run reaches, handed down to every coworker it calls.
     callableAgentIds?: string[]
     // What the role of that person holds: the engine tools that ask for anything else are left out

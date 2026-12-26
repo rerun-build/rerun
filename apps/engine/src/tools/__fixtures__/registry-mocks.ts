@@ -16,6 +16,7 @@ export const registryState = {
     connected: [] as string[],
     mcpTools: {} as Record<string, unknown>,
     mcpServer: 'linear',
+    unreachable: [] as string[],
     schemaOnError: [] as boolean[],
     dbClosed: [] as string[],
     desktop: true,
@@ -27,6 +28,7 @@ export function resetRegistryState() {
     registryState.connected.length = 0
     registryState.mcpTools = {}
     registryState.mcpServer = 'linear'
+    registryState.unreachable.length = 0
     registryState.schemaOnError.length = 0
     registryState.dbClosed.length = 0
     registryState.desktop = true
@@ -37,8 +39,9 @@ export function resetRegistryState() {
 // The fake pool hands back one server, `registryState.mcpServer`, holding the tools of
 // `registryState.mcpTools` under the names the loop gives them.
 vi.mock('../mcp-pool.js', () => ({
-    pooledMcpServers: async (agent: { id: string }) => {
+    pooledMcpServers: async (agent: { id: string }, onUnreachable?: (name: string) => void) => {
         registryState.connected.push(agent.id)
+        for (const name of registryState.unreachable) onUnreachable?.(name)
         const prefix = `${registryState.mcpServer}_`
         return [{ agentId: agent.id, name: registryState.mcpServer, tools: Object.entries(registryState.mcpTools).map(([name, t]) => ({ name: name.slice(prefix.length), description: (t as { description?: string }).description, inputSchema: { type: 'object' } })), call: async () => ({ content: [] }) }]
     },

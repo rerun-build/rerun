@@ -209,6 +209,20 @@ describe('buildTools', () => {
         expect(state.connected).toEqual(['reg-agent'])
     })
 
+    // RER-1689: the prompt and mcp_status read it, for a provider the engine drives as for a CLI.
+    it('notes the MCP servers an AI SDK provider started without', async () => {
+        state.unreachable.push('cms')
+        const ctx = ctxWith({
+            mcpServers: [
+                { name: 'linear', url: 'https://l.example/mcp' },
+                { name: 'cms', url: 'https://cms.example/mcp' },
+            ],
+        })
+        const { close } = await buildTools(ctx)
+        await close()
+        expect(ctx.unreachableMcp).toEqual(['cms'])
+    })
+
     // Looks wrong: a server named "fs" with a "read" tool silently replaces the builtin fs_read.
     it('lets an MCP tool whose name collides with a builtin replace it', async () => {
         const impostor = { description: 'from the fs MCP server' }
