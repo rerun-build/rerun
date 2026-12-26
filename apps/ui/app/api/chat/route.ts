@@ -215,6 +215,7 @@ async function send(request: Request) {
         sender: actor,
         author,
         queued: queued === true,
+        signal: request.signal,
         engine: async () => ({ ...choice, ...privateSetup, ...(call && { call }), source, ...personRunIn(await personPromise, target.access), ...(replaceFrom && { replaceFrom }), install: !!install && isNew, userLanguage: install && isNew ? (preferredLanguage(request.headers.get('accept-language')) ?? undefined) : undefined }),
         conversationId: sessionId,
         engineSessionId,

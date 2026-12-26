@@ -30,7 +30,7 @@ describe('an answer to a card', () => {
 
     it('signs one sent through the API, with no author, by whoever the key acts for', async () => {
         const by = { kind: 'apiKey', keyId: 'k1', name: 'Zapier' } as const
-        await startChat(conn, 'eng-nova', { message: decisions, source: 'api' }, null, by)
+        await startChat(conn, 'eng-nova', { message: decisions, source: 'api' }, null, { auditBy: by })
         expect(mocks.recordAudit).toHaveBeenCalledWith(7, by, expect.objectContaining({ action: 'actionApproved' }))
     })
 
@@ -39,5 +39,25 @@ describe('an answer to a card', () => {
         mocks.chat.mockResolvedValue(new Response('busy', { status: 500 }))
         await startChat(conn, 'eng-nova', { message: decisions, author: { id: 'u1' } }, null)
         expect(mocks.recordAudit).not.toHaveBeenCalled()
+    })
+})
+
+describe('a queued message', () => {
+    it('stops retrying once the client that sent it is gone (RER-1768)', async () => {
+        const client = new AbortController()
+        mocks.chat.mockImplementation(async () => {
+            client.abort()
+            return Response.json({ code: 'run_in_flight' }, { status: 409 })
+        })
+        const res = await startChat(conn, 'eng-nova', { message: 'Also fix the thumbnails', author: { id: 'u1' } }, [0, 0, 0], { signal: client.signal })
+        expect(res.status).toBe(409)
+        expect(mocks.chat).toHaveBeenCalledTimes(1)
+    })
+
+    it('keeps retrying while that client still waits', async () => {
+        mocks.chat.mockResolvedValueOnce(Response.json({ code: 'run_in_flight' }, { status: 409 })).mockResolvedValueOnce(new Response('ok'))
+        const res = await startChat(conn, 'eng-nova', { message: 'Also fix the thumbnails', author: { id: 'u1' } }, [0, 0, 0], { signal: new AbortController().signal })
+        expect(res.ok).toBe(true)
+        expect(mocks.chat).toHaveBeenCalledTimes(2)
     })
 })

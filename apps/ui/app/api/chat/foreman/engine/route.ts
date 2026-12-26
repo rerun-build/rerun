@@ -123,6 +123,7 @@ export async function POST(req: Request): Promise<Response> {
         sender: ctx,
         author: await messageAuthorOf(ctx, timezone),
         queued,
+        signal: req.signal,
         engine: () => foremanTurnParams(ctx, state, target, { connectionId, model, effort, source: 'dashboard', call, greeting, typed: !greeting && !parseHitlReply(text) }),
         conversationId: sessionId,
         engineSessionId: existing?.engineSessionId ?? undefined,

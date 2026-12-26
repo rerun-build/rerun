@@ -23,6 +23,8 @@ export type Turn = {
     sender: Pick<UserActor, 'userId' | 'organizationStaff'>
     author: MessageAuthor
     queued: boolean
+    // The request of the client sending it: a queued message stops being retried once that client is gone.
+    signal?: AbortSignal
     // Read as the turn starts: a part that cannot be read (what the author reaches) fails the send
     // rather than letting it through.
     engine: () => Promise<Omit<ChatParams, 'sessionId' | 'message' | 'author'>>
@@ -71,7 +73,7 @@ export async function sendTurn(turn: Turn): Promise<Response> {
         try {
             console.log(`[CHAT START] ${turn.log} session=${conversationId ?? '(new)'} inputLength=${text.length}${queued ? ' queued' : ''}`)
             const sessionId = engineSessionId
-            engineRes = await startPastDepartedApprover(target.conn, target.engineAgentId, () => startChat(target.conn, target.engineAgentId, { ...engineParams, sessionId, message: text, author }, queued ? QUEUED_RETRY_DELAYS_MS : null))
+            engineRes = await startPastDepartedApprover(target.conn, target.engineAgentId, () => startChat(target.conn, target.engineAgentId, { ...engineParams, sessionId, message: text, author }, queued ? QUEUED_RETRY_DELAYS_MS : null, { signal: turn.signal }))
         } catch (err) {
             return Response.json({ error: `Engine error: ${err instanceof Error ? err.message : 'Failed to start chat'}` }, { status: 502 })
         }

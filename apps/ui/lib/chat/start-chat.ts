@@ -15,13 +15,17 @@ export type ChatParams = Parameters<typeof chat>[2]
 export const QUEUED_RETRY_DELAYS_MS = [250, 500, 1_000, 1_500, 2_500, 4_000, 4_000, 4_000, 4_000, 4_000]
 
 // `auditBy`: who decided, for a message with no author (an API key's), when it answers a card.
-export async function startChat(conn: EngineConnection, engineAgentId: string, chatParams: ChatParams, delays: readonly number[] | null, auditBy?: AuditAuthor): Promise<Response> {
+// `signal`: the request of the client that sent the message. Once that client is gone (the app left the
+// screen, a stop), the retries end: it puts the message back in its queue, and a run started behind its
+// back would answer the same message a second time (RER-1768).
+export async function startChat(conn: EngineConnection, engineAgentId: string, chatParams: ChatParams, delays: readonly number[] | null, { auditBy, signal }: { auditBy?: AuditAuthor; signal?: AbortSignal } = {}): Promise<Response> {
     const params = { ...chatParams, teamRequests: await offersTeamRequests(conn) }
     let res = await chat(conn, engineAgentId, params)
     for (const delay of delays ?? []) {
-        if (res.status !== 409 || (await refusedAsArchived(res))) break
+        if (res.status !== 409 || signal?.aborted || (await refusedAsArchived(res))) break
         discardBody(res)
         await sleep(delay)
+        if (signal?.aborted) break
         res = await chat(conn, engineAgentId, params)
     }
     // Every answer to a card goes through here, from the web, the app and the API alike.
