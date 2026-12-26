@@ -166,7 +166,7 @@ Since only Rerun dials the server, a remote server that does not answer when a c
 
 To check it before going live, ask the coworker to run `env` in its shell: the key is not there. Then ask it to use one of the server's tools: the call goes through.
 
-A script of a coworker that calls the service itself, outside the server's tools, does not get the key either. Add the key as a **Secret** and lend it to that coworker: the Secret may keep the very variable name the script reads, and the server keeps sending its own key.
+A script of a coworker that calls the service itself, outside the server's tools, does not get the key either. Add the key as a **Secret** and lend it to that coworker: the Secret may keep the very variable name the script reads, and the server keeps sending its own key. The coworker knows which servers' keys stay out of its shell, and says so when a script finds one missing.
 
 This keeps a key out of what a coworker does in its normal work, not out of reach of a coworker set on finding it: coworkers run as the same user as Rerun on the workspace's machine. The Vault's keys and sign-ins are written sealed when your workspace has a seal key (see [Engine credentials](/self-host/configuration#engine-credentials)), which protects a copy of the machine's disk, not the machine itself. To keep a key from the people who use a coworker, put that coworker in a workspace of its own.
 

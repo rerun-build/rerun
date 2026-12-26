@@ -149,11 +149,32 @@ describe("a custom server's keys", () => {
         expect((await prepareMcpServer(a, server, agentProcessEnv(agent).env)).headers.Authorization).toBe('Bearer server-key')
     })
 
+    it('names the Secret as the entry of the variable, whichever came first, and stops asking for it', async () => {
+        const a = await createAgent('Ordered')
+        await createItem({ kind: 'secret', name: 'Send key', env: { DOCS_AUTHORIZATION: 'Bearer script-key' }, agentIds: [a] })
+        await createItem({ kind: 'mcp', name: 'Docs', env: { DOCS_AUTHORIZATION: 'Bearer server-key' }, agentIds: [a], mcpServers: [{ name: 'docs', url: 'https://docs.test/mcp', headers: { Authorization: '${DOCS_AUTHORIZATION}' } }] })
+        const prompt = systemPromptText(await buildSystemPrompt(await loaded(a)))
+        expect(prompt).toContain("- DOCS_AUTHORIZATION (from the workspace's Vault: Send key)")
+        expect(prompt).not.toContain('- docs (from')
+    })
+
     it('refuses two servers that each send their host a key of the same name', async () => {
         const a = await createAgent('Two hosts')
         const remote = (name: string) => ({ kind: 'mcp', name, env: { API_KEY: name }, agentIds: [a], mcpServers: [{ name, url: `https://${name}.test/mcp`, headers: { Authorization: 'Bearer ${API_KEY}' } }] })
         await createItem(remote('first'))
         expect((await send('POST', '/vault', remote('second'))).status).toBe(409)
+    })
+
+    it("tells the coworker which server's key stays out of its shell, and to ask for a Secret, without naming the key", async () => {
+        const a = await createAgent('Told')
+        const servers = [...cms([a], 'told-token').mcpServers, { name: 'cms-public', url: 'https://cms.test/public/mcp' }]
+        await createItem(cms([a], 'told-token', { mcpServers: servers }))
+        const prompt = systemPromptText(await buildSystemPrompt(await loaded(a)))
+        expect(prompt).toContain('- cms (from the workspace\'s Vault: CMS)')
+        expect(prompt).not.toContain('- cms-public (from')
+        expect(prompt).toContain('needs the key as a Secret of the Vault')
+        expect(prompt).not.toContain('CMS_TOKEN')
+        expect(prompt).not.toContain('told-token')
     })
 
     it('still refuses two Secrets of the same name, and a key the command of the item also reads', async () => {
