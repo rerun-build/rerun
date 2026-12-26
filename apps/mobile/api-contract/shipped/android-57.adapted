@@ -1,0 +1,10 @@
+# This build parses a paid app against LinkedIn, WhatsApp and Slack and does not know Telegram Pro. The hub
+# leaves it out of the Vault's catalog below MOBILE_IOS_TELEGRAM_PRO_BUILD / MOBILE_ANDROID_TELEGRAM_PRO_BUILD:
+# apps/ui/app/api/v1/_lib/legacy-client.ts (clientConnectsPaidApp), tested in paid-apps.contract.test.ts.
+GET /api/v1/vault/catalog added the new `telegram` enum value to the `items/paidApp` response property for the response status `200`
+# This build opens a paid app's screen only on the slugs it knows (its catalog, paidAppOfService of its
+# commit), so it never asks the hub for Telegram Pro's, the only answer that names it.
+GET /api/v1/apps/{app} added the new `telegram` enum value to the `app` response property for the response status `200`
+# The hub answers the kind of the product bought: this build's STORE_PRODUCTS has no rerun.telegram.*, so
+# it never buys one and never reads telegram_slot.
+POST /api/v1/billing/store/purchases added the new `telegram_slot` enum value to the `oneOf[subschema #1]/kind` response property for the response status `200`

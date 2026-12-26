@@ -100,7 +100,8 @@
             "storage": "Dung lượng",
             "linkedin": "LinkedIn Pro",
             "whatsapp": "WhatsApp Pro",
-            "slack": "Slack Pro"
+            "slack": "Slack Pro",
+            "telegram": "Telegram Pro"
         },
         "storageValue": "+{gb} GB",
         "accounts": "{count, plural, other {# tài khoản}}",

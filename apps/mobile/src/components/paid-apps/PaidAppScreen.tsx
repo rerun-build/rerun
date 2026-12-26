@@ -1,4 +1,4 @@
-import { TRIAL_DAYS, type PaidAppConnection, type PaidAppLinkCode } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, TRIAL_DAYS, type BoardAgent, type PaidAppConnection, type PaidAppLinkCode } from '@rerun/contracts'
 import { router } from 'expo-router'
 import * as WebBrowser from 'expo-web-browser'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
@@ -9,6 +9,7 @@ import { useTranslations } from 'use-intl'
 
 import {
     addCoworkerToSlack,
+    addTelegramBot,
     cancelPaidAppSignIn,
     checkPaidAppSignIn,
     connectSlackWorkspace,
@@ -33,14 +34,16 @@ import { GlassStatus } from '@/components/ui/GlassStatus'
 import { SheetHeader } from '@/components/ui/SheetHeader'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { showActionSheet } from '@/components/ui/system-dialogs'
+import { useWorkspaceAgents } from '@/data/useWorkspaceAgents'
 import * as Haptics from '@/lib/haptics'
 import { useStableCallback } from '@/lib/use-stable-callback'
 import { FADE_IN, layoutTransition } from '@/theme/motion'
 import { spacing } from '@/theme/tokens'
 
-import { holds, lendableAccounts, nextStep, slackConnectionOf, slotPurchase, waitsOnThePhone } from './paid-app-model'
+import { coworkerConnectionOf, holds, isCoworkerApp, lendableAccounts, nextStep, slotPurchase, telegramBotLink, waitsOnThePhone } from './paid-app-model'
 import { ApprovalStep, PaidAppCodeStep, LinkedinForm, PairingStep, WhatsappForm } from './PaidAppSignIn'
 import { SlackAllowStep, SlackTokenStep } from './SlackSteps'
+import { TelegramOpenButton, TelegramTokenStep } from './TelegramSteps'
 import { usePaidApp, usePolling } from './usePaidApp'
 import { WhatsappRouting } from './WhatsappRouting'
 
@@ -50,6 +53,7 @@ type Step =
     | { kind: 'checkpoint'; connectionId: string; checkpointType: string; sentTo: string | null; link: PaidAppLinkCode | null; expired: boolean }
     | { kind: 'token' }
     | { kind: 'allow'; connectionId: string; authorizeUrl: string }
+    | { kind: 'botToken'; agent: { id: string; name: string } }
     | { kind: 'done'; label: string | null; connectionId: string }
     | { kind: 'routing'; connectionId: string }
 
@@ -73,13 +77,15 @@ type PaidAppScreenProps = {
 }
 
 // A paid app on the phone, as its web dialog: the workspace's accounts, a new one signed in (LinkedIn
-// with its credentials, WhatsApp with a pairing code, a coworker allowed into the customer's Slack),
+// with its credentials, WhatsApp with a pairing code, a coworker allowed into the customer's Slack, a
+// coworker given the Telegram bot made in @BotFather),
 // who answers on a WhatsApp number, and the account a coworker acts with. A slot to buy goes to the
 // store's sheet, which opens on the level above the one the workspace holds.
 export function PaidAppScreen({ app, agentId, icon, onClose }: PaidAppScreenProps) {
     const t = useTranslations('mobileConnectors.paidApp')
     const insets = useSafeAreaInsets()
     const coworker = useDoorCoworker(agentId)
+    const agents = useWorkspaceAgents()
     const { caller, view, failure: loadFailure, reload } = usePaidApp(app)
     const [step, setStep] = useState<Step>(ACCOUNTS)
     const [busy, setBusy] = useState<string | null>(null)
@@ -197,6 +203,12 @@ export function PaidAppScreen({ app, agentId, icon, onClose }: PaidAppScreenProp
 
     const startConnect = (reconnect: string | null = null) => {
         setFailure(null)
+        if (app === 'telegram') {
+            // A bot whose token was revoked takes a new token for the coworker it answers for.
+            const agent = reconnect ? view?.connections.find(connection => connection.id === reconnect)?.agents[0] : agentId ? { id: agentId, name: coworker?.name ?? '' } : null
+            if (agent) setStep({ kind: 'botToken', agent })
+            return
+        }
         if (app !== 'slack') return setStep({ kind: 'signIn', reconnect })
         if (!view?.slack?.tokenReady) return setStep({ kind: 'token' })
         if (agentId) void addToSlack()
@@ -221,6 +233,11 @@ export function PaidAppScreen({ app, agentId, icon, onClose }: PaidAppScreenProp
                 view={view}
                 agentId={agentId}
                 coworkerName={coworker?.name ?? ''}
+                coworkers={(agents ?? []).filter(agent => agent.id !== FOREMAN_AGENT_ID && !agent.disabledAt)}
+                onPickCoworker={picked => {
+                    router.setParams({ agent: picked.id })
+                    setStep({ kind: 'botToken', agent: { id: picked.id, name: picked.name } })
+                }}
                 busy={busy}
                 onConnect={() => startConnect()}
                 onSlack={addToSlack}
@@ -281,9 +298,27 @@ export function PaidAppScreen({ app, agentId, icon, onClose }: PaidAppScreenProp
         )
     } else if (step.kind === 'allow') {
         body = <SlackAllowStep authorizeUrl={step.authorizeUrl} />
+    } else if (step.kind === 'botToken') {
+        body = (
+            <TelegramTokenStep
+                coworker={step.agent.name}
+                busy={busy === 'botToken'}
+                onSubmit={token =>
+                    void attempt('botToken', async () => {
+                        if (!caller) return
+                        const added = await addTelegramBot(caller, step.agent.id, token)
+                        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
+                        setStep({ kind: 'done', label: `@${added.username}`, connectionId: added.connectionId })
+                        void reload()
+                    })
+                }
+            />
+        )
     } else if (step.kind === 'done') {
+        const botLink = app === 'telegram' ? telegramBotLink(step.label) : null
         body = (
             <View style={{ gap: spacing.md }}>
+                {botLink && <TelegramOpenButton link={botLink} />}
                 {app === 'whatsapp' && view.canConnect && <Button label={t('routing.open')} variant="outline" size="lg" onPress={() => setStep({ kind: 'routing', connectionId: step.connectionId })} />}
                 <Button label={t('done')} size="lg" onPress={agentId ? close : () => setStep(ACCOUNTS)} />
             </View>
@@ -330,8 +365,10 @@ type AccountsProps = {
     view: PaidAppView
     agentId: string | null
     coworkerName: string
+    coworkers: BoardAgent[]
     busy: string | null
     onConnect: () => void
+    onPickCoworker: (coworker: BoardAgent) => void
     onSlack: () => void
     onReconnect: (connection: PaidAppConnection) => void
     onRouting: (connection: PaidAppConnection) => void
@@ -339,11 +376,11 @@ type AccountsProps = {
     onDisconnect: (connection: PaidAppConnection) => void
 }
 
-function Accounts({ view, agentId, coworkerName, busy, onConnect, onSlack, onReconnect, onRouting, onToggle, onDisconnect }: AccountsProps) {
+function Accounts({ view, agentId, coworkerName, coworkers, busy, onConnect, onPickCoworker, onSlack, onReconnect, onRouting, onToggle, onDisconnect }: AccountsProps) {
     const t = useTranslations('mobileConnectors.paidApp')
     const next = nextStep(view)
     const lendable = agentId ? lendableAccounts(view) : view.connections
-    const inSlack = agentId && view.app === 'slack' ? slackConnectionOf(view, agentId) : null
+    const own = agentId && isCoworkerApp(view.app) ? coworkerConnectionOf(view, agentId) : null
     const statusOf = (connection: PaidAppConnection) => t(`status.${connection.status}`)
 
     // What an admin does with one account: who answers on a WhatsApp number, a signed-out account signed
@@ -351,30 +388,45 @@ function Accounts({ view, agentId, coworkerName, busy, onConnect, onSlack, onRec
     const openAccount = (connection: PaidAppConnection) => {
         const choices = [
             ...(view.app === 'whatsapp' && connection.status === 'connected' ? [{ label: t('routing.open'), run: () => onRouting(connection) }] : []),
-            ...(view.app !== 'slack' && connection.status === 'needs_reconnect' ? [{ label: t('reconnect'), run: () => onReconnect(connection) }] : []),
+            ...(view.app !== 'slack' && connection.status === 'needs_reconnect' && (view.app !== 'telegram' || connection.agents.length > 0) ? [{ label: t('reconnect'), run: () => onReconnect(connection) }] : []),
             { label: t('disconnect'), run: () => onDisconnect(connection) },
         ]
         showActionSheet({ title: connection.label ?? view.name, options: [...choices.map(choice => choice.label), t('cancel')], cancelButtonIndex: choices.length, destructiveButtonIndex: choices.length - 1 }, index => choices[index]?.run())
     }
 
     const action = (() => {
-        if (inSlack?.status === 'connected') return null
+        if (own?.status === 'connected') {
+            const botLink = view.app === 'telegram' ? telegramBotLink(own.label) : null
+            return botLink ? <TelegramOpenButton link={botLink} /> : null
+        }
+        if (view.app === 'telegram' && own?.status === 'needs_reconnect' && view.canConnect) return <Button label={t('telegram.newToken')} size="lg" onPress={() => onReconnect(own)} disabled={busy !== null} />
         if (next === 'buy') return <Button label={t('addSlot')} size="lg" symbol="user-plus" onPress={() => router.push(slotPurchase(view.app))} />
         if (next === 'subscribe') return <Button label={t('subscribe')} size="lg" onPress={() => router.push('/paywall')} />
         if (next !== 'connect') return <Hint text={t(next)} />
         if (view.app === 'slack' && agentId && view.slack?.tokenReady) return <Button label={t('slack.add', { coworker: coworkerName })} size="lg" onPress={onSlack} loading={busy === 'slack'} disabled={busy !== null} />
         if (view.app === 'slack' && agentId === null && view.slack?.tokenReady) return null
+        // A bot is made for one coworker: from the Vault, one without a bot is picked first.
+        if (view.app === 'telegram') {
+            if (agentId) return <Button label={t('telegram.add', { coworker: coworkerName })} size="lg" symbol="plus" onPress={onConnect} disabled={busy !== null} />
+            const withoutBot = coworkers.filter(candidate => !view.connections.some(connection => connection.agents.some(agent => agent.id === candidate.id)))
+            if (withoutBot.length === 0) return null
+            const pick = () =>
+                showActionSheet({ title: t('telegram.give'), options: [...withoutBot.map(candidate => candidate.name), t('cancel')], cancelButtonIndex: withoutBot.length }, index => {
+                    if (index < withoutBot.length) onPickCoworker(withoutBot[index])
+                })
+            return <Button label={t('telegram.give')} size="lg" symbol="plus" onPress={pick} disabled={busy !== null} />
+        }
         return <Button label={view.app === 'slack' ? t('slack.setUp') : t('connect')} size="lg" symbol="plus" onPress={onConnect} disabled={busy !== null} />
     })()
     const trial = next === 'connect' ? (view.allowance === 'subscriber_trial' ? t('trial', { days: TRIAL_DAYS }) : view.allowance === 'workspace_trial_slot' ? t('inTrial') : null) : null
 
     return (
         <>
-            {inSlack ? (
+            {own ? (
                 <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm }}>
-                    {inSlack.status === 'connected' && <GlassStatus size="sm" />}
+                    {own.status === 'connected' && <GlassStatus size="sm" />}
                     <AppText variant="callout" tone="muted">
-                        {inSlack.status === 'connected' ? t('slack.inSlack') : statusOf(inSlack)}
+                        {own.status !== 'connected' ? statusOf(own) : view.app === 'telegram' ? (own.label ?? t('connectedPlain')) : t('slack.inSlack')}
                     </AppText>
                 </View>
             ) : lendable.length > 0 ? (

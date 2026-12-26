@@ -61,7 +61,7 @@ describe('getStoreBilling', () => {
         )
         const view = await read()
         expect(view.plan).toMatchObject({ billedBy: 'apple', interval: 'yearly', renewsAt: at(NOW.getTime() + 30 * DAY), cancelAt: null })
-        expect(view.options).toEqual({ machine: 'medium', storagePacks: 2, linkedinSlots: 2, whatsappSlots: 0, slackSlots: 0, storeProducts: ['rerun.pro.yearly', 'rerun.machine.medium'] })
+        expect(view.options).toEqual({ machine: 'medium', storagePacks: 2, linkedinSlots: 2, whatsappSlots: 0, slackSlots: 0, telegramSlots: 0, storeProducts: ['rerun.pro.yearly', 'rerun.machine.medium'] })
     })
 
     it('hands a member no token, and the reason to ask an admin', async () => {

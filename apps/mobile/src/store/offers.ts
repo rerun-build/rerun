@@ -60,7 +60,8 @@ function storeMachine(billing: StoreBilling): MachineSize | null {
 
 function heldTotal(billing: StoreBilling, kind: LevelKind): number {
     if (kind === 'storage') return billing.options.storagePacks
-    return kind === 'linkedin_slot' ? billing.options.linkedinSlots : kind === 'whatsapp_slot' ? billing.options.whatsappSlots : billing.options.slackSlots
+    const held: Record<StoreSlotKind, number> = { linkedin_slot: billing.options.linkedinSlots, whatsapp_slot: billing.options.whatsappSlots, slack_slot: billing.options.slackSlots, telegram_slot: billing.options.telegramSlots ?? 0 }
+    return held[kind]
 }
 
 // What the workspace holds of a group beyond this store's subscription: Stripe's, billed on the web.
