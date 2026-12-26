@@ -341,7 +341,8 @@
         "label": "{name}: {phase}",
         "thinking": "Pensando",
         "waking": "Acordando",
-        "working": "Trabalhando"
+        "working": "Trabalhando",
+        "writing": "Escrevendo"
     },
     "resume": {
         "continue": "<verb>Continuar</verb> <name>{title}</name>",

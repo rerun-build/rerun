@@ -341,7 +341,8 @@
         "label": "{name}: {phase}",
         "thinking": "생각 중",
         "waking": "깨어나는 중",
-        "working": "일하는 중"
+        "working": "일하는 중",
+        "writing": "작성 중"
     },
     "resume": {
         "continue": "<name>{title}</name> <verb>이어 하기</verb>",

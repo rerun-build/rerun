@@ -1,4 +1,4 @@
-import { agentIdOf, argsOf, humanizeTableName, readableToolError, stripUntrusted, tableRefsOf, toolHeadline, toolImagePathOf, toolLabelOf, type CompactionData, type TableRef } from '@rerun/contracts'
+import { agentIdOf, argsOf, humanizeTableName, readableToolError, stripUntrusted, tableRefsOf, toolHeadline, toolImagePathOf, toolLabelOf, type CompactionData, type CoworkerAct, type TableRef } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { I18nManager, Pressable, ScrollView, StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance } from 'react-native'
@@ -6,7 +6,7 @@ import Animated, { FadeIn, FadeOut } from 'react-native-reanimated'
 import { useLocale, useTranslations } from 'use-intl'
 
 import { ownedFileUrl, type FileOwner } from '@/api/files'
-import { AgentBuddy } from '@/components/buddy/AgentBuddy'
+import { ChatFace } from '@/components/chat/ChatFace'
 import { openCoworkerTable } from '@/components/coworker/CoworkerTable'
 import { AppText } from '@/components/ui/AppText'
 import { EdgeFade } from '@/components/ui/EdgeFade'
@@ -24,7 +24,7 @@ const OPEN_ROTATION = I18nManager.isRTL ? '-90deg' : '90deg'
 
 export type StepStatus = 'done' | 'error' | 'running'
 
-export type StepItem = { key: string; symbol: IconName; node: ReactNode; status: StepStatus; runningLabel?: string }
+export type StepItem = { key: string; symbol: IconName; node: ReactNode; status: StepStatus; runningLabel?: string; act?: CoworkerAct }
 
 export type ToolState = 'input-streaming' | 'input-available' | 'output-available' | 'output-error' | 'output-denied' | 'approval-requested' | 'approval-responded'
 
@@ -128,7 +128,7 @@ function StepList({ items }: { items: StepItem[] }) {
  * The web's `StepGroup`: the run of steps between two pieces of text, the coworker and what it is
  * doing while it works, beside a pill with every tool used so far. The pill opens on the full list.
  */
-export function StepGroup({ items, agentId }: { items: StepItem[]; agentId: string | null }) {
+export function StepGroup({ items, agentId, act = 'rest' }: { items: StepItem[]; agentId: string | null; act?: CoworkerAct }) {
     const t = useTranslations('mobileSteps.group')
     const theme = useTheme()
     const [open, setOpen] = useState(false)
@@ -139,7 +139,7 @@ export function StepGroup({ items, agentId }: { items: StepItem[]; agentId: stri
     return (
         <View>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: ROW_HEIGHT }}>
-                {agentId && <AgentBuddy agentId={agentId} mood={live ? 'working' : 'idle'} size={24} facing="right" animated={live} />}
+                {agentId && <ChatFace agentId={agentId} act={running ? (running.act ?? 'using') : act} />}
                 {running?.runningLabel && <Activity label={running.runningLabel} />}
                 <Pressable
                     onPress={() => setOpen(current => !current)}

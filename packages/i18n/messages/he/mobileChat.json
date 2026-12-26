@@ -341,7 +341,8 @@
         "label": "{name}: {phase}",
         "thinking": "חושב",
         "waking": "מתעורר",
-        "working": "עובד"
+        "working": "עובד",
+        "writing": "כותב"
     },
     "resume": {
         "continue": "<verb>להמשיך</verb> <name>{title}</name>",

@@ -341,7 +341,8 @@
         "label": "{name}：{phase}",
         "thinking": "考え中",
         "waking": "起動中",
-        "working": "作業中"
+        "working": "作業中",
+        "writing": "書いています"
     },
     "resume": {
         "continue": "<name>{title}</name>を<verb>続ける</verb>",

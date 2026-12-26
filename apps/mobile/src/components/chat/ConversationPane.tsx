@@ -482,7 +482,8 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const modelNamesKey = models?.groups.flatMap(group => group.models.map(model => `${group.connectionId}\u0000${model.id}\u0000${model.label}`)).join('\u0001') ?? ''
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only the names matter, and the key holds them all
     const modelNames = useMemo(() => new Map(models?.groups.flatMap(group => group.models.map(model => [routeModelKey(group.connectionId, model.id), model.label] as const))), [modelNamesKey])
-    const transcript = { messages: shownMessages, busy: chat.busy, agentId: isForeman ? null : coworker.id, coworkerName: coworker.name, connectionNames, modelNames, fileOwner, hiddenCallId: alert?.toolCallId ?? null, skillProposals, onStopTask: stopTask, onRegenerate: pending ? undefined : regenerate, ratingOf: feedback.ratingOf, onRate: feedback.rate, paidSourcesByTurn, authorOf, startedBy: banner, threadRows, onOpenThread: openThread, onMessageActions: press.open, focusMessageId, focusRef: thread.focusRef, routineRuns, olderLeft: chat.olderLeft }
+    const coworkerBelow = chat.busy && !liveScreen.inThread && !stepGroupShowsActivity(chat.messages.at(-1))
+    const transcript = { messages: shownMessages, busy: chat.busy, coworkerBelow, awaitsReply: !!pending, agentId: isForeman ? null : coworker.id, coworkerName: coworker.name, connectionNames, modelNames, fileOwner, hiddenCallId: alert?.toolCallId ?? null, skillProposals, onStopTask: stopTask, onRegenerate: pending ? undefined : regenerate, ratingOf: feedback.ratingOf, onRate: feedback.rate, paidSourcesByTurn, authorOf, startedBy: banner, threadRows, onOpenThread: openThread, onMessageActions: press.open, focusMessageId, focusRef: thread.focusRef, routineRuns, olderLeft: chat.olderLeft }
     const placeholder = answersBlock || unknownCall ? t('answerPlaceholder', { name: coworker.name }) : side.mode ? tSide('placeholder', { name: coworker.name }) : quote ? tQuote('placeholder') : tComposer('request')
 
     const pullsNewThread = chat.history === 'ready' && chat.sessionId !== null && !empty && !chat.busy && !answersBlock && !unknownCall
@@ -559,7 +560,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                                         )}
                                         {unknownCall && <UnknownCallBlock call={unknownCall} coworkerName={coworker.name} webUrl={webUrl} />}
                                         {limitPaused ? <LimitPauseDivider message={shownError ?? undefined} resumesAt={limitResumesAt!} onSwitchModel={errorActions.onSwitchModel} /> : shownError !== null && <ErrorCard message={shownError} onRetry={chat.retryError} {...errorActions} />}
-                                        {chat.busy && !liveScreen.inThread && !stepGroupShowsActivity(chat.messages.at(-1)) && <RunStatus coworker={coworker} phase={phase} />}
+                                        {coworkerBelow && <RunStatus coworker={coworker} phase={phase} />}
                                         {pullsNewThread && <NewThreadPullHint progress={newThread.progress} />}
                                     </View>
                                 </LayoutAnimationConfig>
@@ -597,4 +598,3 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
         </ChatSubject>
     )
 }
-

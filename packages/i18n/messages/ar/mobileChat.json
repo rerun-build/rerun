@@ -341,7 +341,8 @@
         "label": "{name}: {phase}",
         "thinking": "يفكّر",
         "waking": "يستيقظ",
-        "working": "يعمل"
+        "working": "يعمل",
+        "writing": "جارٍ الكتابة"
     },
     "resume": {
         "continue": "<verb>متابعة</verb> <name>{title}</name>",

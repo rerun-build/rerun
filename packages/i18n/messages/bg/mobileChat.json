@@ -341,7 +341,8 @@
         "label": "{name}: {phase}",
         "thinking": "Мисли",
         "waking": "Събужда се",
-        "working": "Работи"
+        "working": "Работи",
+        "writing": "Пише"
     },
     "resume": {
         "continue": "<verb>Продължи</verb> <name>{title}</name>",

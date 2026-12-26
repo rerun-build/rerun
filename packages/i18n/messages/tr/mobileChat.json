@@ -341,7 +341,8 @@
         "label": "{name}: {phase}",
         "thinking": "Düşünüyor",
         "waking": "Uyanıyor",
-        "working": "Çalışıyor"
+        "working": "Çalışıyor",
+        "writing": "Yazıyor"
     },
     "resume": {
         "continue": "<verb>Devam et</verb> <name>{title}</name>",

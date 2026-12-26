@@ -25,8 +25,12 @@ describe('run phase', () => {
         ).toBe('thinking')
     })
 
-    it('works once the reasoning is done or the answer is being written', () => {
+    it('works once the reasoning is done', () => {
         expect(runPhase('streaming', assistant([{ type: 'reasoning', text: 'Plan', state: 'done' }]))).toBe('working')
+        expect(runPhase('streaming', assistant([{ type: 'text', text: 'Hi', state: 'done' }]))).toBe('working')
+    })
+
+    it('writes while the answer comes in', () => {
         expect(
             runPhase(
                 'streaming',
@@ -35,7 +39,7 @@ describe('run phase', () => {
                     { type: 'text', text: 'Hi', state: 'streaming' },
                 ])
             )
-        ).toBe('working')
+        ).toBe('writing')
     })
 
     it('works when the last message is not the assistant one', () => {
@@ -66,5 +70,14 @@ describe('step group shows activity', () => {
                 ])
             )
         ).toBe(false)
+    })
+
+    it('holds through the empty text a model opens beside each tool call', () => {
+        const running = assistant([
+            { type: 'tool-shell_exec', toolCallId: 'c5', state: 'input-available', input: {} },
+            { type: 'text', text: '', state: 'done' },
+        ])
+        expect(stepGroupShowsActivity(running)).toBe(true)
+        expect(runPhase('streaming', running)).toBe('working')
     })
 })

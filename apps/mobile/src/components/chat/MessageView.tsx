@@ -1,4 +1,4 @@
-import { chatCardOf, connectCardOf, eventCardOf, FOREMAN_AGENT_ID, hitlKindOf, isSubRunLive, pairSubRuns, parseForkedFrom, parseHitlReply, parseCallEnd, parseInstallMessage, parseJobEnd, parseMeetingWake, parseScheduledRun, parseTriggerPayload, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, isToolPart, readCompactionData, messageText, skillProposalIdOf, startedMeetingOf, meetingNeedsMachineOf, SUB_RUN_TOOL_NAMES, toolActivityOf, toolLabelOf, toolNameOf, type CallEnd, type ConversationMessageMetadata, type ForkedFrom, type JobEnd, type MessageFeedbackRating, type PaidTurnSources, type PublishCard, type TriggerPayload } from '@rerun/contracts'
+import { chatCardOf, connectCardOf, eventCardOf, FOREMAN_AGENT_ID, hitlKindOf, isSubRunLive, pairSubRuns, parseForkedFrom, parseHitlReply, parseCallEnd, parseInstallMessage, parseJobEnd, parseMeetingWake, parseScheduledRun, parseTriggerPayload, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, isToolPart, readCompactionData, messageText, skillProposalIdOf, startedMeetingOf, meetingNeedsMachineOf, SUB_RUN_TOOL_NAMES, toolActivityOf, toolGestureOf, toolLabelOf, toolNameOf, type CallEnd, type ConversationMessageMetadata, type ForkedFrom, type JobEnd, type MessageFeedbackRating, type PaidTurnSources, type PublishCard, type TriggerPayload } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { memo } from 'react'
 import { View } from 'react-native'
@@ -73,6 +73,12 @@ function originOf(message: UIMessage): Origin | null {
 type MessageViewProps = {
     message: UIMessage
     isLastAssistant: boolean
+    // The message of the turn the coworker stands in, beside its last steps: the last one unless told.
+    carriesCoworker?: boolean
+    // The line under the thread shows the coworker: its steps then leave it out.
+    coworkerBelow?: boolean
+    // A question of the coworker is waiting for the person.
+    awaitsReply?: boolean
     running: boolean
     // The run that wrote the message is over: nothing it delegated can still be live.
     settled?: boolean
@@ -141,7 +147,7 @@ function MessageViewBody(props: MessageViewProps) {
     return props.onActions ? <ParagraphSelectable value={false}>{body}</ParagraphSelectable> : body
 }
 
-function MessageViewContent({ message, isLastAssistant, running, settled = false, agentId, fileOwner, coworkerName, connectionNames, modelNames, hiddenCallId, skillProposals, onStopTask, onRegenerate, rating = null, onRate, stamp: timeStamp, paidSources, publishedCards, onActions, onOpenThread, opensThread = false, wroteNothing = false }: MessageViewProps) {
+function MessageViewContent({ message, isLastAssistant, carriesCoworker = isLastAssistant, coworkerBelow = false, awaitsReply = false, running, settled = false, agentId, fileOwner, coworkerName, connectionNames, modelNames, hiddenCallId, skillProposals, onStopTask, onRegenerate, rating = null, onRate, stamp: timeStamp, paidSources, publishedCards, onActions, onOpenThread, opensThread = false, wroteNothing = false }: MessageViewProps) {
     noteRender('MessageView')
     const stamp = timeStamp && onActions ? { ...timeStamp, onLongPress: (rect: MessageRect) => onActions(message, rect) } : timeStamp
     const t = useTranslations('mobileChat.messages')
@@ -226,7 +232,7 @@ function MessageViewContent({ message, isLastAssistant, running, settled = false
             const text = (part as { text: string }).text.trim()
             const streaming = isLastAssistant && running && index === lastPart
             if (!text && !streaming) return
-            addStep({ key: `r${index}`, symbol: 'brain', status: streaming ? 'running' : 'done', runningLabel: t('thinking'), node: <ReasoningStep text={text} streaming={streaming} /> }, index)
+            addStep({ key: `r${index}`, symbol: 'brain', status: streaming ? 'running' : 'done', runningLabel: t('thinking'), act: 'thinking', node: <ReasoningStep text={text} streaming={streaming} /> }, index)
             return
         }
         if (part.type === 'data-delegate' || part.type === 'data-call-agent') {
@@ -247,7 +253,7 @@ function MessageViewContent({ message, isLastAssistant, running, settled = false
         if (part.type === 'data-compaction') {
             const data = readCompactionData((part as { data?: unknown }).data)
             if (!data) return
-            addStep({ key: `k${index}`, symbol: 'minimize', status: data.status, runningLabel: t('compacting'), node: <CompactionStep data={data} /> }, index)
+            addStep({ key: `k${index}`, symbol: 'minimize', status: data.status, runningLabel: t('compacting'), act: 'thinking', node: <CompactionStep data={data} /> }, index)
             return
         }
         if (!isToolPart(part)) return
@@ -299,11 +305,12 @@ function MessageViewContent({ message, isLastAssistant, running, settled = false
             else addStep({ key: part.toolCallId ?? `s${index}`, symbol: toolIconOf(toolName), status, node }, index)
             return
         }
-        addStep({ key: part.toolCallId ?? `s${index}`, symbol: toolIconOf(toolName), status: toolStatusOf(part.state), runningLabel: toolActivityOf(toolName, part.input, tTools) ?? t('runningTool', { tool: toolLabelOf(toolName, part.input, tTools) }), node: <ToolCallStep toolName={toolName} state={part.state} input={part.input} inputText={part.inputText} output={part.output} errorText={part.errorText} owner={fileOwner} agentId={agentId ?? FOREMAN_AGENT_ID} /> }, index)
+        addStep({ key: part.toolCallId ?? `s${index}`, symbol: toolIconOf(toolName), status: toolStatusOf(part.state), runningLabel: toolActivityOf(toolName, part.input, tTools) ?? t('runningTool', { tool: toolLabelOf(toolName, part.input, tTools) }), act: toolGestureOf(toolName, part.input), node: <ToolCallStep toolName={toolName} state={part.state} input={part.input} inputText={part.inputText} output={part.output} errorText={part.errorText} owner={fileOwner} agentId={agentId ?? FOREMAN_AGENT_ID} /> }, index)
     })
     flushSteps()
-    // The coworker stands once in the thread, beside the last steps it took.
-    if (isLastAssistant && lastGroupAt >= 0) blocks[lastGroupAt] = { ...blocks[lastGroupAt], node: <StepGroup items={lastGroupItems} agentId={agentId} /> }
+    // The coworker stands once in the thread, beside the last steps it took, unless it is already under
+    // the thread saying what it does.
+    if (carriesCoworker && !coworkerBelow && lastGroupAt >= 0) blocks[lastGroupAt] = { ...blocks[lastGroupAt], node: <StepGroup items={lastGroupItems} agentId={agentId} act={awaitsReply ? 'waiting' : 'rest'} /> }
     const closing = buffer
     buffer = ''
     const held = underText

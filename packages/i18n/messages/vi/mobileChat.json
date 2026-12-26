@@ -341,7 +341,8 @@
         "label": "{name}: {phase}",
         "thinking": "Đang suy nghĩ",
         "waking": "Đang thức dậy",
-        "working": "Đang làm việc"
+        "working": "Đang làm việc",
+        "writing": "Đang viết"
     },
     "resume": {
         "continue": "<verb>Tiếp tục</verb> <name>{title}</name>",

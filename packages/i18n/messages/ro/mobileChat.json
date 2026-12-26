@@ -341,7 +341,8 @@
         "label": "{name}: {phase}",
         "thinking": "Se gândește",
         "waking": "Se trezește",
-        "working": "Lucrează"
+        "working": "Lucrează",
+        "writing": "Scrie"
     },
     "resume": {
         "continue": "<verb>Continuați</verb> <name>{title}</name>",

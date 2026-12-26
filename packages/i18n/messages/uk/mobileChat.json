@@ -341,7 +341,8 @@
         "label": "{name}: {phase}",
         "thinking": "Думає",
         "waking": "Прокидається",
-        "working": "Працює"
+        "working": "Працює",
+        "writing": "Пише"
     },
     "resume": {
         "continue": "<verb>Продовжити</verb> <name>{title}</name>",

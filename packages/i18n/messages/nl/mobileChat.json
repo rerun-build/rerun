@@ -341,7 +341,8 @@
         "label": "{name}: {phase}",
         "thinking": "Denkt na",
         "waking": "Wordt wakker",
-        "working": "Aan het werk"
+        "working": "Aan het werk",
+        "writing": "Schrijft"
     },
     "resume": {
         "continue": "<verb>Verdergaan met</verb> <name>{title}</name>",
