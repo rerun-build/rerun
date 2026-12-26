@@ -1,18 +1,13 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { agentKindPolicy, canInBox, FOREMAN_AGENT_ID, type Approver, type MessageAuthor, reportBestEffortFailure } from '@rerun/contracts'
+import { agentKindPolicy, type MessageAuthor, reportBestEffortFailure } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
-import { actorPermissions, agentAccessFor, memberActor, type Actor, type AgentAccessRow } from '@/app/api/_auth/access'
-import { personRunIn, personRunParams, type PersonRun } from '@/app/api/_auth/permissions'
+import { memberActor } from '@/app/api/_auth/access'
 import { ApiError } from '@/lib/api-error'
-import { ensureSessionRow } from '@/app/api/_services/chat.service'
-import { NOT_ARCHIVED } from '@/app/api/_services/session-history.service'
+import { conversationAt, recentConversation, startChannelTurn, type ChannelConversation, type ChannelTurnOutcome } from '@/app/api/_services/channel-turn.service'
 import { replyAs } from '@/app/api/_services/reply.service'
-import { approverOnlyRefusal, refusedForApprover, startPastDepartedApprover } from '@/app/api/_services/approver.service'
-import { recordSessionParticipant } from '@/app/api/_services/notification-audience.service'
 import { memberIdsByEmail } from '@/app/api/_services/member-emails.service'
-import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
-import { reportWorkspaceEvent } from '@/lib/apps/analytics'
+import { channelAnswers, conversationTitle } from '@/lib/apps/channel-conversation'
 import { claimQuota, connectionScope, markNeedsReconnect } from '@/lib/apps/connections'
 import { DAILY_WAKE_LIMIT, dayKey } from '@/lib/apps/quotas'
 import { slackApi } from '@/lib/apps/slack/client'
@@ -20,13 +15,10 @@ import { answeredCard, decodeCardAction } from '@/lib/apps/slack/cards'
 import { homeView } from '@/lib/apps/slack/home'
 import { brandAppUrl } from '@/lib/brand/urls'
 import { workspaceBrand } from '@/lib/brand/workspace'
-import { turnRulesFor, workspaceFeaturesOf } from '@/lib/workspace/features.server'
 import { openAppSecrets } from '@/lib/apps/slack/connections'
 import {
     RERUN_METADATA_TYPE,
     channelKey,
-    continuesDm,
-    conversationTitle,
     dmKeyPrefix,
     frameSlackMessage,
     readableSlackText,
@@ -35,13 +27,10 @@ import {
     type SlackSender,
     type WakeReason,
 } from '@/lib/apps/slack/events'
-import { QUEUED_RETRY_DELAYS_MS, refusedAsArchived, startChat } from '@/lib/chat/start-chat'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
-import { discardBody } from '@/lib/net/discard-body'
 
 type Client = SupabaseClient<Database>
 type SessionUpdate = Database['public']['Tables']['sessions']['Update']
-type ConnectionUpdate = Database['public']['Tables']['app_connections']['Update']
 
 export type SlackConnection = {
     id: string
@@ -104,60 +93,16 @@ async function senderOf(supabase: Client, workspaceId: number, botToken: string,
 
 // --- Which conversation ---
 
-type Conversation = { rowId: string | null; engineSessionId: string | null; key: string; archived: boolean }
-
-async function conversationOf(supabase: Client, agentId: string, teamId: string, event: SlackMessageEvent, reason: WakeReason, now: Date): Promise<Conversation> {
+function conversationOf(supabase: Client, agentId: string, teamId: string, event: SlackMessageEvent, reason: WakeReason, now: Date): Promise<ChannelConversation> {
     const channel = event.channel as string
-    if (reason !== 'dm') {
-        const key = channelKey(teamId, channel, event.thread_ts ?? (event.ts as string))
-        const { data } = await selectMaybeSingle(supabase, 'sessions', ['id', 'engine_session_id', 'archived_at'] as const, { agent_id: agentId, channel: key })
-        return { rowId: data?.id ?? null, engineSessionId: data?.engine_session_id ?? null, key, archived: !!data?.archived_at }
-    }
-    // A thread keeps its one conversation, archived or not. A DM has no thread to hold on to: a
-    // conversation archived in Rerun is left there, and the next message starts another.
-    const { data: recent } = await selectMany(supabase, 'sessions', ['id', 'engine_session_id', 'channel', 'last_message_at', 'updated_at'] as const, { agent_id: agentId, channel: { ilike: `${dmKeyPrefix(teamId, channel)}%` }, ...NOT_ARCHIVED }, { column: 'updated_at', ascending: false }, 1)
-    const last = recent?.[0]
-    if (last && continuesDm(last.last_message_at ?? last.updated_at, now)) return { rowId: last.id, engineSessionId: last.engine_session_id, key: last.channel as string, archived: false }
-    return { rowId: null, engineSessionId: null, key: channelKey(teamId, channel, event.ts as string), archived: false }
+    if (reason !== 'dm') return conversationAt(supabase, agentId, channelKey(teamId, channel, event.thread_ts ?? (event.ts as string)))
+    return recentConversation(supabase, agentId, dmKeyPrefix(teamId, channel), channelKey(teamId, channel, event.ts as string), now)
 }
 
 export async function threadHasConversation(supabase: Client, agentId: string, teamId: string, event: SlackMessageEvent): Promise<boolean> {
     if (!event.thread_ts || !event.channel) return false
     const { data } = await selectMaybeSingle(supabase, 'sessions', ['id'] as const, { agent_id: agentId, channel: channelKey(teamId, event.channel, event.thread_ts) })
     return !!data
-}
-
-// The coworkers a run woken from Slack may call: everyone in the Box for a member, as in the app;
-// for someone who is not a member, only the coworkers of its own Box.
-// A member who wrote acts with their role, in the Box of the coworker. One whose role does not let them
-// talk to it there writes as anyone else of the Slack does: the coworker keeps the rights of its Box.
-async function slackPersonRun(member: Actor, agent: AgentAccessRow): Promise<PersonRun> {
-    const access = await agentAccessFor(member, agent)
-    if (!canInBox(actorPermissions(member), 'coworkers.use', access)) return {}
-    return personRunIn(await personRunParams(member), access)
-}
-
-// Someone of the Slack who is not a member is one of the organization's clients as much as any.
-async function setupHiddenFrom(member: Actor | null, workspaceId: number): Promise<boolean> {
-    if (member) return (await turnRulesFor(member)).privateSetup
-    return (await workspaceFeaturesOf(workspaceId)).coworkerConfig === 'hidden'
-}
-
-async function callableFromSlack(supabase: Client, workspaceId: number, spaceId: string | null): Promise<string[]> {
-    const { data } = await selectMany(supabase, 'agents', ['engine_agent_id'] as const, { workspace_id: workspaceId, space_id: spaceId ?? { isNull: true } })
-    return [...(data ?? []).flatMap(agent => (agent.engine_agent_id ? [agent.engine_agent_id] : [])), FOREMAN_AGENT_ID]
-}
-
-// Everything the coworker says in Slack names the app its workspace runs in: an agency's, for its clients.
-function pausedAnswer(pauseReason: string | null, brandName: string): string {
-    if (pauseReason === 'slots') return `I am paused: my Slack slot in ${brandName} is not paid for. Ask an admin to add one in Billing.`
-    if (pauseReason === 'trial_payment_failed') return `I am paused: the payment for my Slack slot in ${brandName} failed. Ask an admin to check Billing.`
-    return `I am paused while this ${brandName} workspace is paused. Ask an admin to bring it back.`
-}
-
-// An archived conversation takes no new turn until a member restores it, in Slack as in the app.
-function archivedAnswer(brandName: string): string {
-    return `This conversation was archived in ${brandName}. Restore it there, or mention me in a new thread.`
 }
 
 /**
@@ -197,28 +142,29 @@ export async function handleSlackEvent(supabase: Client, connection: SlackConnec
 
     const decision = wakeDecision(event, { botUserId: connection.provider_member_id, appId: connection.provider_account_id }, await threadHasConversation(supabase, agent.id, teamId, event))
     if (!decision.wake) return
-    const brandName = (await workspaceBrand(connection.workspace_id)).name
+    const answers = channelAnswers({ provider: 'Slack', brandName: (await workspaceBrand(connection.workspace_id)).name, startAgain: 'mention me in a new thread' })
     const replyThread = decision.reason === 'dm' ? undefined : (event.thread_ts ?? event.ts)
+    const say = (text: string) => postInThread(botToken, event.channel as string, replyThread, text, decision.hops + 1).catch(err => reportBestEffortFailure(err, 'slack reply not posted'))
     // In a thread it only follows, nobody wrote to it: it stays quiet rather than say under every
     // message of the thread why it does not work.
     const asked = decision.reason !== 'thread'
 
     if (connection.status === 'paused' || app?.status !== 'active') {
-        if (asked) await postInThread(botToken, event.channel, replyThread, pausedAnswer(connection.pause_reason, brandName), decision.hops + 1).catch(err => reportBestEffortFailure(err, 'slack reply not posted'))
+        if (asked) await say(answers.paused(connection.pause_reason))
         return
     }
     if (connection.status !== 'connected') return
     if (agent.disabled_at) {
-        if (asked) await postInThread(botToken, event.channel, replyThread, `I am switched off in ${brandName} right now. Ask an admin to turn me back on.`, decision.hops + 1).catch(err => reportBestEffortFailure(err, 'slack reply not posted'))
+        if (asked) await say(answers.switchedOff)
         return
     }
     const conversation = await conversationOf(supabase, agent.id, teamId, event, decision.reason, now)
     if (conversation.archived) {
-        if (asked) await postInThread(botToken, event.channel, replyThread, archivedAnswer(brandName), decision.hops + 1).catch(err => reportBestEffortFailure(err, 'slack reply not posted'))
+        if (asked) await say(answers.archived)
         return
     }
     if (!(await claimQuota(supabase, connectionScope(connection.id), 'wake', [dayKey(now)], [DAILY_WAKE_LIMIT]))) {
-        if (asked) await postInThread(botToken, event.channel, replyThread, `I have reached my limit of requests for today. Try again tomorrow, or ask in ${brandName}.`, decision.hops + 1).catch(err => reportBestEffortFailure(err, 'slack reply not posted'))
+        if (asked) await say(answers.limitReached)
         return
     }
 
@@ -230,56 +176,23 @@ export async function handleSlackEvent(supabase: Client, connection: SlackConnec
     const message = frameSlackMessage({ text, sender, channelLabel, at: new Date((envelope.event_time ?? now.getTime() / 1000) * 1000), reason: decision.reason, files: event.files ?? [], thread })
     const author: MessageAuthor | undefined = sender.memberId ? { id: sender.memberId, name: sender.name.slice(0, 80), ...(sender.timezone ? { timezone: sender.timezone } : {}) } : undefined
 
-    let res: Response
-    let archived = false
-    let awaited: Approver | null = null
+    let outcome: ChannelTurnOutcome
     try {
-        const conn = await getWorkspaceConnection(connection.workspace_id)
-        const [boxCoworkers, member] = await Promise.all([callableFromSlack(supabase, connection.workspace_id, agent.space_id), sender.memberId ? memberActor(connection.workspace_id, sender.memberId) : null])
-        const [person, privateSetup]: [PersonRun, boolean] = await Promise.all([member ? slackPersonRun(member, { workspace_id: connection.workspace_id, kind: agent.kind, space_id: agent.space_id }) : {}, setupHiddenFrom(member, connection.workspace_id)])
-        // Within the coworkers of the Box Slack reaches, and of those the member reaches.
-        const callableAgentIds = person.callableAgentIds ? boxCoworkers.filter(id => person.callableAgentIds!.includes(id)) : boxCoworkers
-        const engineAgentId = agent.engine_agent_id
-        res = await startPastDepartedApprover(conn, engineAgentId, () => startChat(conn, engineAgentId, { message, sessionId: conversation.engineSessionId ?? undefined, source: 'api', author, ...person, callableAgentIds, ...(privateSetup ? { privateSetup } : {}) }, QUEUED_RETRY_DELAYS_MS))
-        archived = await refusedAsArchived(res)
-        awaited = await refusedForApprover(res)
-        discardBody(res)
-        if (!res.ok && res.status !== 409 && !awaited) throw new Error(`The engine refused the Slack message: ${res.status}`)
+        outcome = await startChannelTurn(supabase, { app: 'slack', connectionId: connection.id, workspaceId: connection.workspace_id, agent: { ...agent, engine_agent_id: agent.engine_agent_id }, conversation, message, title: conversationTitle(text, 'Slack'), author, reason: decision.reason, now })
     } catch (err) {
         // Slack does not deliver an event again once it was answered: the person hears it failed.
         console.error('[apps:slack] could not start the coworker', err)
         await react(botToken, event.channel, event.ts, 'x')
-        await postInThread(botToken, event.channel, replyThread, 'I could not start on this one. Try again in a minute.', decision.hops + 1).catch(err => reportBestEffortFailure(err, 'slack reply not posted'))
+        await say(answers.notStarted)
         return
     }
-
     // The machine holds it archived while the hub did not: the 👀 is already there, so it says why
     // nothing follows.
-    if (archived) {
-        await postInThread(botToken, event.channel, replyThread, archivedAnswer(brandName), decision.hops + 1).catch(err => reportBestEffortFailure(err, 'slack reply not posted'))
-        return
-    }
-    // The conversation waits on an approval addressed to someone else: only they answer it.
-    if (awaited) {
+    if (outcome.kind === 'archived') await say(answers.archived)
+    if (outcome.kind === 'awaited' || outcome.kind === 'busy') {
         await react(botToken, event.channel, event.ts, 'hourglass_flowing_sand')
-        await postInThread(botToken, event.channel, replyThread, (await approverOnlyRefusal(awaited, connection.workspace_id)).error, decision.hops + 1).catch(err => reportBestEffortFailure(err, 'slack reply not posted'))
-        return
+        await say(outcome.kind === 'awaited' ? outcome.refusal : answers.busy)
     }
-    if (res.status === 409) {
-        await react(botToken, event.channel, event.ts, 'hourglass_flowing_sand')
-        await postInThread(botToken, event.channel, replyThread, 'I am still working on the previous message here. Send this again once I have answered it.', decision.hops + 1).catch(err => reportBestEffortFailure(err, 'slack reply not posted'))
-        return
-    }
-
-    const engineSessionId = res.headers.get('x-session-id') ?? conversation.engineSessionId
-    const rowId = conversation.rowId ?? (engineSessionId ? await ensureSessionRow(agent.id, engineSessionId, conversationTitle(text), { source: 'api', status: 'working' }) : null)
-    if (rowId) {
-        const { error } = await supabase.from('sessions').update<SessionUpdate>({ channel: conversation.key, channel_run_id: res.headers.get('x-run-id') }).eq('id', rowId)
-        if (error) console.error('[apps:slack] could not tie the conversation to its thread', error)
-    }
-    if (rowId && sender.memberId) await recordSessionParticipant(rowId, sender.memberId)
-    await supabase.from('app_connections').update<ConnectionUpdate>({ last_event_at: now.toISOString() }).eq('id', connection.id)
-    await reportWorkspaceEvent(supabase, connection.workspace_id, 'app_event_fired', { app: 'slack', event: decision.reason, woken: 1 })
 }
 
 // --- A click on a card ---

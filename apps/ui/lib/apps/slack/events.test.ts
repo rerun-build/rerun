@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { MAX_COWORKER_HOPS, RERUN_METADATA_TYPE, channelKey, continuesDm, frameSlackMessage, parseChannelKey, readableSlackText, wakeDecision, type SlackMessageEvent } from './events'
+import { continuesConversation } from '@/lib/apps/channel-conversation'
+import { MAX_COWORKER_HOPS, RERUN_METADATA_TYPE, channelKey, frameSlackMessage, parseChannelKey, readableSlackText, wakeDecision, type SlackMessageEvent } from './events'
 
 const self = { botUserId: 'U_LEA', appId: 'A_LEA' }
 const member = { name: 'Paul Martin', email: 'paul@acme.test', member: true, guest: false, external: false, bot: false }
@@ -63,9 +64,9 @@ describe('where a conversation lives', () => {
 
     it('picks a DM up again within two hours, a new conversation after', () => {
         const now = new Date('2026-12-02T12:00:00Z')
-        expect(continuesDm('2026-12-02T10:30:00Z', now)).toBe(true)
-        expect(continuesDm('2026-12-02T09:59:00Z', now)).toBe(false)
-        expect(continuesDm(null, now)).toBe(false)
+        expect(continuesConversation('2026-12-02T10:30:00Z', now)).toBe(true)
+        expect(continuesConversation('2026-12-02T09:59:00Z', now)).toBe(false)
+        expect(continuesConversation(null, now)).toBe(false)
     })
 })
 

@@ -1,5 +1,5 @@
 import { actorFromContext, type UserActor } from '@/app/api/_auth/access'
-import { personRunIn, personRunParams } from '@/app/api/_auth/permissions'
+import { personRunIn, personRunParams, type PersonRun } from '@/app/api/_auth/permissions'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { approverOnlyRefusal, refusedForApprover, startPastDepartedApprover } from '@/app/api/_services/approver.service'
 import { claimWaitingSession, getExistingSession, recordMessageSent, resolveAgentTarget, updateSessionStatus } from '@/app/api/_services/chat.service'
@@ -59,9 +59,18 @@ export async function replyToConversation(ctx: WorkspaceContext, sessionId: stri
     return replyAs(actorFromContext(ctx), await messageAuthorOf(ctx), sessionId, reply)
 }
 
+// The rights a run takes when they are not the actor's: an answer from someone the actor only stands in
+// for (a click on a Telegram button), who keeps the rights of the coworker's Box.
+export type ReplyRun = { person: PersonRun; privateSetup: boolean }
+
+async function actorRun(actor: UserActor): Promise<ReplyRun> {
+    const [person, { privateSetup }] = await Promise.all([personRunParams(actor), turnRulesFor(actor)])
+    return { person, privateSetup }
+}
+
 // The same answer from a caller with no browser session: the Chief of Staff answering a card in the
 // name of the member it speaks for, whose author says so (`via`).
-export async function replyAs(actor: UserActor, author: MessageAuthor, sessionId: string, reply: ConversationReply): Promise<ConversationReplyResult> {
+export async function replyAs(actor: UserActor, author: MessageAuthor, sessionId: string, reply: ConversationReply, run?: ReplyRun): Promise<ConversationReplyResult> {
     const session = await getExistingSession(sessionId, actor)
     if (session.archived) throw new ApiError(409, refusal('conversationArchived'))
     // Without an engine session the engine would open a new conversation instead of answering this one.
@@ -82,7 +91,9 @@ export async function replyAs(actor: UserActor, author: MessageAuthor, sessionId
     if (!text) throw new ApiError(400, refusal('invalidRequest'))
 
     // Answering a card takes `conversations.answer`, a message of one's own `coworkers.use`.
-    const [target, person, { privateSetup }] = await Promise.all([resolveAgentTarget(session.agentId, toolCallId || parseHitlReply(text) ? 'conversations.answer' : 'coworkers.use', actor), personRunParams(actor), turnRulesFor(actor)])
+    const [target, runAs] = await Promise.all([resolveAgentTarget(session.agentId, toolCallId || parseHitlReply(text) ? 'conversations.answer' : 'coworkers.use', actor), run ?? actorRun(actor)])
+    const person = personRunIn(runAs.person, target.access)
+    const { privateSetup } = runAs
     if (waitingAs && !(await claimWaitingSession(session.sessionId, waitingAs))) throw alreadyAnswered()
     // An answer the engine did not take gives the card back, a 409 included: were it left working
     // with no run behind it, nothing would ever move it again. A run really under way sets it itself.
@@ -90,7 +101,7 @@ export async function replyAs(actor: UserActor, author: MessageAuthor, sessionId
         if (waitingAs) await updateSessionStatus(session.sessionId, waitingAs)
     }
     const engineSessionId = session.engineSessionId
-    const send = () => startChat(target.conn, target.engineAgentId, { sessionId: engineSessionId, message: text, author, ...personRunIn(person, target.access), ...(privateSetup ? { privateSetup } : {}) }, QUEUED_RETRY_DELAYS_MS)
+    const send = () => startChat(target.conn, target.engineAgentId, { sessionId: engineSessionId, message: text, author, ...person, ...(privateSetup ? { privateSetup } : {}) }, QUEUED_RETRY_DELAYS_MS)
     const response = await startPastDepartedApprover(target.conn, target.engineAgentId, send).catch(async error => {
         await giveBack()
         throw error
