@@ -314,24 +314,6 @@
                 "newWorkspace": "新增工作區"
             }
         },
-        "brain": {
-            "title": "Brain",
-            "search": "搜尋",
-            "company": "公司",
-            "lead": "每位同事都會讀取的內容。",
-            "pages": {
-                "offering": "產品與服務",
-                "market": "市場",
-                "voice": "語氣",
-                "team": "團隊",
-                "stack": "技術堆疊"
-            },
-            "sources": {
-                "pricingPage": "價格頁面",
-                "webSearch": "網路搜尋",
-                "website": "網站"
-            }
-        },
         "workspaces": {
             "new": "新增工作區",
             "newHint": "專屬的同事、專屬的機器、專屬的成員"

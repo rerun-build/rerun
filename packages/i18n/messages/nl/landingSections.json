@@ -314,24 +314,6 @@
                 "newWorkspace": "Nieuwe workspace"
             }
         },
-        "brain": {
-            "title": "Brain",
-            "search": "Zoeken",
-            "company": "Bedrijf",
-            "lead": "Wat elke Coworker leest.",
-            "pages": {
-                "offering": "Aanbod",
-                "market": "Markt",
-                "voice": "Toon",
-                "team": "Team",
-                "stack": "Stack"
-            },
-            "sources": {
-                "pricingPage": "Prijspagina",
-                "webSearch": "Zoeken op het web",
-                "website": "Website"
-            }
-        },
         "workspaces": {
             "new": "Nieuwe workspace",
             "newHint": "Eigen Coworkers, eigen machine, eigen leden"

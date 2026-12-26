@@ -314,24 +314,6 @@
                 "newWorkspace": "Spațiu de lucru nou"
             }
         },
-        "brain": {
-            "title": "Brain",
-            "search": "Căutare",
-            "company": "Companie",
-            "lead": "Ce citește fiecare Coworker.",
-            "pages": {
-                "offering": "Ofertă",
-                "market": "Piață",
-                "voice": "Ton",
-                "team": "Echipă",
-                "stack": "Instrumente"
-            },
-            "sources": {
-                "pricingPage": "Pagina de prețuri",
-                "webSearch": "Căutare web",
-                "website": "Site web"
-            }
-        },
         "workspaces": {
             "new": "Spațiu de lucru nou",
             "newHint": "Coworkeri proprii, mașină proprie, membri proprii"

@@ -314,24 +314,6 @@
                 "newWorkspace": "새 워크스페이스"
             }
         },
-        "brain": {
-            "title": "브레인",
-            "search": "검색",
-            "company": "회사",
-            "lead": "모든 동료가 읽는 내용이에요.",
-            "pages": {
-                "offering": "제품",
-                "market": "시장",
-                "voice": "어조",
-                "team": "팀",
-                "stack": "사용 도구"
-            },
-            "sources": {
-                "pricingPage": "가격 페이지",
-                "webSearch": "웹 검색",
-                "website": "웹사이트"
-            }
-        },
         "workspaces": {
             "new": "새 워크스페이스",
             "newHint": "고유한 동료, 머신, 멤버"

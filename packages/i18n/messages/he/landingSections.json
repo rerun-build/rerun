@@ -314,24 +314,6 @@
                 "newWorkspace": "סביבת עבודה חדשה"
             }
         },
-        "brain": {
-            "title": "Brain",
-            "search": "חיפוש",
-            "company": "החברה",
-            "lead": "מה שכל עמית קורא.",
-            "pages": {
-                "offering": "ההצעה",
-                "market": "השוק",
-                "voice": "הטון",
-                "team": "הצוות",
-                "stack": "הכלים"
-            },
-            "sources": {
-                "pricingPage": "דף התמחור",
-                "webSearch": "חיפוש באינטרנט",
-                "website": "אתר"
-            }
-        },
         "workspaces": {
             "new": "סביבת עבודה חדשה",
             "newHint": "עמיתים משלה, מכונה משלה, חברים משלה"

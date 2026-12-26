@@ -314,24 +314,6 @@
                 "newWorkspace": "Neuer Workspace"
             }
         },
-        "brain": {
-            "title": "Brain",
-            "search": "Suchen",
-            "company": "Unternehmen",
-            "lead": "Was jeder Coworker liest.",
-            "pages": {
-                "offering": "Angebot",
-                "market": "Markt",
-                "voice": "Tonalität",
-                "team": "Team",
-                "stack": "Stack"
-            },
-            "sources": {
-                "pricingPage": "Preisseite",
-                "webSearch": "Websuche",
-                "website": "Website"
-            }
-        },
         "workspaces": {
             "new": "Neuer Workspace",
             "newHint": "Eigene Coworker, eigene Maschine, eigene Mitglieder"

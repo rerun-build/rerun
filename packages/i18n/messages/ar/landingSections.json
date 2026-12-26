@@ -314,24 +314,6 @@
                 "newWorkspace": "مساحة عمل جديدة"
             }
         },
-        "brain": {
-            "title": "Brain",
-            "search": "بحث",
-            "company": "الشركة",
-            "lead": "ما يقرؤه كل زميل.",
-            "pages": {
-                "offering": "العرض",
-                "market": "السوق",
-                "voice": "الأسلوب",
-                "team": "الفريق",
-                "stack": "الأدوات"
-            },
-            "sources": {
-                "pricingPage": "صفحة الأسعار",
-                "webSearch": "بحث في الويب",
-                "website": "الموقع الإلكتروني"
-            }
-        },
         "workspaces": {
             "new": "مساحة عمل جديدة",
             "newHint": "زملاؤها، وجهازها، وأعضاؤها الخاصون بها"

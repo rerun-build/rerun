@@ -314,24 +314,6 @@
                 "newWorkspace": "新しいワークスペース"
             }
         },
-        "brain": {
-            "title": "Brain",
-            "search": "検索",
-            "company": "会社",
-            "lead": "すべてのコワーカーが読むもの。",
-            "pages": {
-                "offering": "商品・サービス",
-                "market": "市場",
-                "voice": "トーン",
-                "team": "チーム",
-                "stack": "ツール"
-            },
-            "sources": {
-                "pricingPage": "料金ページ",
-                "webSearch": "ウェブ検索",
-                "website": "ウェブサイト"
-            }
-        },
         "workspaces": {
             "new": "新しいワークスペース",
             "newHint": "専用のコワーカー、専用のマシン、専用のメンバー"

@@ -314,24 +314,6 @@
                 "newWorkspace": "新建工作区"
             }
         },
-        "brain": {
-            "title": "Brain",
-            "search": "搜索",
-            "company": "公司",
-            "lead": "每位同事都会读的内容。",
-            "pages": {
-                "offering": "产品",
-                "market": "市场",
-                "voice": "语气",
-                "team": "团队",
-                "stack": "技术栈"
-            },
-            "sources": {
-                "pricingPage": "定价页面",
-                "webSearch": "网页搜索",
-                "website": "网站"
-            }
-        },
         "workspaces": {
             "new": "新建工作区",
             "newHint": "自有同事、自有机器、自有成员"

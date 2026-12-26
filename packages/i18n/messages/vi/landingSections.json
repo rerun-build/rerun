@@ -314,24 +314,6 @@
                 "newWorkspace": "Workspace mới"
             }
         },
-        "brain": {
-            "title": "Brain",
-            "search": "Tìm kiếm",
-            "company": "Công ty",
-            "lead": "Những gì mọi coworker đều đọc.",
-            "pages": {
-                "offering": "Sản phẩm",
-                "market": "Thị trường",
-                "voice": "Giọng điệu",
-                "team": "Đội ngũ",
-                "stack": "Công cụ"
-            },
-            "sources": {
-                "pricingPage": "Trang bảng giá",
-                "webSearch": "Tìm kiếm web",
-                "website": "Trang web"
-            }
-        },
         "workspaces": {
             "new": "Workspace mới",
             "newHint": "Coworker riêng, máy riêng, thành viên riêng"

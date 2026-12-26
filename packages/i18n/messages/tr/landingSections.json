@@ -314,24 +314,6 @@
                 "newWorkspace": "Yeni çalışma alanı"
             }
         },
-        "brain": {
-            "title": "Brain",
-            "search": "Ara",
-            "company": "Şirket",
-            "lead": "Her Coworker'ın okuduğu şey.",
-            "pages": {
-                "offering": "Teklif",
-                "market": "Pazar",
-                "voice": "Üslup",
-                "team": "Ekip",
-                "stack": "Araçlar"
-            },
-            "sources": {
-                "pricingPage": "Fiyatlandırma sayfası",
-                "webSearch": "Web araması",
-                "website": "Web sitesi"
-            }
-        },
         "workspaces": {
             "new": "Yeni çalışma alanı",
             "newHint": "Kendi Coworker'ları, kendi makinesi, kendi üyeleri"

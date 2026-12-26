@@ -50,17 +50,7 @@
         "items.runs-24-7.care.items.disk.line": "{diskWarn} is how full the disk is when the app warns, e.g. \"80%\".",
         "items.runs-24-7.care.limit.plan": "The name of an AI subscription, a brand.",
         "items.runs-24-7.top.time": "The hour of the night the machine is seen running, written as in the US.",
-        "items.second-brain.plate.job": "Job of that example Coworker, under its name on the plate.",
-        "items.second-brain.plate.name": "Name of the example Coworker on the name plate of the demo.",
-        "items.second-brain.steps.1.ui.1": "The app's own UI label: a menu entry, tab or section name, shown in the strip under the step. Use the label the translated app shows.",
-        "items.second-brain.steps.1.ui.2": "The app's own UI label: what a field holds (placeholder or example value), shown in the strip under the step. Use the label the translated app shows.",
-        "items.second-brain.steps.1.ui.3": "The app's own UI label: the main button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.second-brain.steps.2.ui.1": "The app's own UI label: a button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.second-brain.steps.2.ui.2": "The app's own UI label: a button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.second-brain.steps.2.ui.3": "The app's own UI label: the main button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.second-brain.steps.3.ui.1": "The app's own UI label: a button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.second-brain.steps.3.ui.2": "The app's own UI label: the main button, shown in the strip under the step. Use the label the translated app shows.",
-        "items.second-brain.steps.3.ui.3": "The app's own UI label: a button, shown in the strip under the step. Use the label the translated app shows.",
+        "items.second-brain.scenes.pages.company": "The demo company of the site, a design studio; the name stays as it is.",
         "items.security.abilities.secrets.line": "'{NAME}' is literal code, the way a secret is named in a command: keep it as is.",
         "items.security.plate.job": "Job of that example Coworker, under its name on the plate.",
         "items.security.plate.name": "Name of the example Coworker on the name plate of the demo.",
@@ -467,87 +457,121 @@
         },
         "second-brain": {
             "crumb": "Second brain",
-            "title": "A second brain for your business.",
-            "lede": "What you sell, to whom, at what price and in what voice, written once in pages every Coworker reads before it works. Filled from your website, kept current with you.",
-            "metaTitle": "A Second Brain Your AI Coworkers Read",
-            "metaDescription": "The Rerun Brain holds your offer, market and voice in pages every Coworker reads. Import files and .zip archives, review proposals, restore any version.",
-            "caption": "The Brain open on your company page, with a Coworker’s proposal waiting.",
-            "plate": {
-                "name": "Copywriter",
-                "job": "Writes in your voice"
+            "seo": {
+                "title": "Company Second Brain for AI Agents",
+                "description": "Rerun’s Brain is your company second brain: offer, prices, customers and voice, written once and read by every AI Coworker before it works."
             },
-            "steps": {
-                "1": {
-                    "title": "Fill it from your website",
-                    "body": "Enter your site and click Fill from my website. Company, offering, market and voice pages appear in minutes, with sources.",
-                    "ui": {
-                        "1": "Brain",
-                        "2": "acme.com",
-                        "3": "Fill from my website"
-                    }
+            "top": {
+                "label": "Company second brain",
+                "title": {
+                    "1": "A shared brain",
+                    "2": "for your <chip>Coworkers</chip>"
                 },
-                "2": {
-                    "title": "Import what you have",
-                    "body": "Drop files, a .zip or a whole folder. A .zip is unpacked with its folders, filed under the Box and tags you pick.",
-                    "ui": {
-                        "1": "Import",
-                        "2": "Choose a folder",
-                        "3": "Import 12 files"
-                    }
+                "line": "Your offer, prices, customers and voice, in pages every Coworker reads before it works. Filled from your website, kept current with you."
+            },
+            "explain": {
+                "title": {
+                    "1": "Stop explaining your business",
+                    "2": "in every chat."
                 },
-                "3": {
-                    "title": "Review what they propose",
-                    "body": "When a Coworker finds a new fact, it proposes it. Click Review, read the before and after, then Accept or Dismiss.",
-                    "ui": {
-                        "1": "Review",
-                        "2": "Accept",
-                        "3": "Dismiss"
+                "line": "Write a fact once in the Brain. Every Coworker reads it from its next run.",
+                "hint": {
+                    "click": "Click a Coworker to see what it reads",
+                    "tap": "Tap the Coworker to see the next one"
+                },
+                "brain": {
+                    "label": "Your Brain",
+                    "sub": "Filled from your website, kept current with you"
+                },
+                "caption": "Change a page once: every Coworker reads it on its next run."
+            },
+            "fill": {
+                "title": {
+                    "1": "Filled from your site.",
+                    "2": "Kept true with you."
+                },
+                "line": "Start from your website, bring what you already wrote, then approve what your Coworkers find.",
+                "steps": {
+                    "site": {
+                        "title": "Fill it from your website",
+                        "line": "The Chief of Staff turns your site into pages, with sources."
+                    },
+                    "import": {
+                        "title": "Import what you already wrote",
+                        "line": "Drop files, a .zip or a folder: a Notion export, an Obsidian vault."
+                    },
+                    "approve": {
+                        "title": "Approve what they find",
+                        "line": "A Coworker proposes a new fact. You Accept or Dismiss."
                     }
                 }
             },
-            "abilitiesTitle": "Written once, read by every Coworker.",
-            "abilities": {
+            "share": {
+                "title": {
+                    "1": "One place for what",
+                    "2": "your Coworkers share."
+                },
+                "line": "Each Coworker keeps <memory>its own memory</memory>. The Brain is what they all read, and <member>every member</member> can edit.",
+                "tiles": {
+                    "doc": {
+                        "title": "Write it like a doc",
+                        "line": "Type / for headings, to-dos or a diagram. Type [[ to link pages."
+                    },
+                    "skill": {
+                        "title": "Share a skill once",
+                        "line": "One procedure, used by the whole workspace or the Coworkers you pick."
+                    },
+                    "versions": {
+                        "title": "Every version kept",
+                        "line": "See who changed what. Restore any version."
+                    },
+                    "boxes": {
+                        "title": "Filed by Box, hidden from no one",
+                        "line": "Each Box’s pages come first. Every Coworker can still read everything."
+                    }
+                }
+            },
+            "scenes": {
                 "pages": {
-                    "title": "Pages you edit in place",
-                    "line": "Type / for blocks and [[ to link another page. It saves as you type, and every member can edit."
-                },
-                "import": {
-                    "title": ".zip files and folders",
-                    "line": "An import keeps the tree of a folder or a .zip, and leaves out the files a Mac adds."
-                },
-                "history": {
-                    "title": "Every version kept",
-                    "line": "Version history shows who changed what: a person, a Coworker or the website import. Restore any version."
+                    "company": "Acme Studio",
+                    "offering": "Offering",
+                    "market": "Market",
+                    "team": "Team",
+                    "voice": "Voice",
+                    "stack": "Stack",
+                    "priorities": "Priorities",
+                    "pricing": "Pricing",
+                    "salesProcess": "Sales process"
                 },
                 "boxes": {
-                    "title": "Filed by Box",
-                    "line": "Each team’s pages come first for its Coworkers. Filing hides nothing: everyone can still read everything."
+                    "sales": "Sales",
+                    "content": "Content"
+                },
+                "company": {
+                    "sellHeading": "What we sell",
+                    "sell": {
+                        "sprints": "Brand identity sprints, 4 weeks",
+                        "sites": "Marketing websites on Framer and Webflow",
+                        "retainer": "A monthly design retainer"
+                    },
+                    "buyersHeading": "Who we sell to",
+                    "buyers": "Founders and heads of marketing of B2B software companies, 10 to 200 people, in Europe and North America."
+                },
+                "proposal": {
+                    "before": "4 people",
+                    "after": "5 people"
+                },
+                "diagram": {
+                    "lead": "Lead",
+                    "call": "Call",
+                    "proposal": "Proposal"
+                },
+                "skill": "Write in our voice",
+                "people": {
+                    "you": "You",
+                    "chief": "Chief of Staff"
                 }
-            },
-            "templatesTitle": "Coworkers that need to sound like you.",
-            "faq": {
-                "1": {
-                    "question": "What goes into the Brain?",
-                    "answer": "What you would tell a new hire: what you sell and at what price, who buys it, your team, your voice, your tools and your priorities, plus pages for customers, competitors, products and decisions. It also holds the shared folder and the shared database."
-                },
-                "2": {
-                    "question": "Can I import the documents I already have?",
-                    "answer": "Yes. Drop files, a .zip archive or a folder in the Files section or in a Box. A .zip is unpacked into a folder named after it, its own folders kept. You see the list, and can remove a file, before you click Import."
-                },
-                "3": {
-                    "question": "Can a Coworker change a page on its own?",
-                    "answer": "No. A fact it finds itself becomes a proposal you Accept or Dismiss, and a dismissed change is never proposed again. A fact you tell it in the chat is written at once, with Undo."
-                },
-                "4": {
-                    "question": "What if a page gets overwritten?",
-                    "answer": "Every change is kept. Open Version history from the More menu of the page, pick a version and click Restore this version. The current version stays in the history."
-                },
-                "5": {
-                    "question": "How is the Brain different from a Coworker’s memory?",
-                    "answer": "The Brain is what the whole workspace knows about the company. A Coworker’s memory holds facts about its own work, and fades when nothing uses it. What a person wrote or confirmed in the Brain wins over memory."
-                }
-            },
-            "docsLabel": "Read the Brain docs"
+            }
         },
         "computer-use": {
             "crumb": "Computer use",
