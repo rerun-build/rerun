@@ -1,6 +1,6 @@
 import { FOREMAN_AGENT_ID, toolActivityOf, toolLabelOf } from '@rerun/contracts'
 import { router } from 'expo-router'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { Pressable, StatusBar, Text, View } from 'react-native'
 import Animated, { FadeIn, FadeOut, useAnimatedStyle } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -16,11 +16,10 @@ import * as Haptics from '@/lib/haptics'
 import { ThemeScope, useTheme } from '@/theme/theme'
 import { brand, fonts, spacing } from '@/theme/tokens'
 
-import { onHangUpRequest } from './call-control'
+import { hangUpCall, joinCall, leaveCall, readCalls, useCalls, type LiveCall } from './active-call'
 import { changeCallPrefs, useCallPrefs } from './call-prefs'
 import { CallLight, Glow, useBuddyMotion, useCallSwell, type CallMoment } from './call-light'
 import type { CallState } from './session'
-import { useCall } from './useCall'
 
 const BUDDY = 148
 const HALO = 300
@@ -83,13 +82,14 @@ function Captions({ state }: { state: CallState }) {
     )
 }
 
-function CallBody({ agentId, name }: { agentId: string; name: string }) {
+function CallBody({ call, agentId, name }: { call: LiveCall; agentId: string; name: string }) {
     const theme = useTheme()
     const insets = useSafeAreaInsets()
     const t = useTranslations('mobileChat.call')
     const tTools = useTranslations('tools')
     const tMessages = useTranslations('mobileChat.messages')
-    const { state, session } = useCall(agentId, name)
+    const { session } = call
+    const state = useSyncExternalStore(session.subscribe, session.getSnapshot)
     const prefs = useCallPrefs()
     const foreman = agentId === FOREMAN_AGENT_ID
     const look = useBuddyLookOf(agentId)
@@ -116,14 +116,8 @@ function CallBody({ agentId, name }: { agentId: string; name: string }) {
 
     const hangUp = () => {
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {})
-        if (router.canGoBack()) router.back()
-        else router.replace('/')
+        hangUpCall()
     }
-    const hangUpRef = useRef(hangUp)
-    useEffect(() => {
-        hangUpRef.current = hangUp
-    })
-    useEffect(() => onHangUpRequest(() => hangUpRef.current()), [])
 
     const status = state.problem
         ? t(state.problem)
@@ -174,11 +168,46 @@ function CallBody({ agentId, name }: { agentId: string; name: string }) {
     )
 }
 
+function leaveCallScreen(): void {
+    if (router.canGoBack()) router.back()
+    else router.replace('/')
+}
+
+// The call this screen shows, placed or joined when it opens: the car may already be on it. Leaving the
+// screen leaves the call, which goes on while the car still shows it.
+function usePhoneCall(agentId: string, name: string): LiveCall | null {
+    const { placed, live } = useCalls()
+    const joined = useRef<number | null>(null)
+    useLayoutEffect(() => {
+        joined.current = joinCall('phone', agentId, name)
+        return () => {
+            joined.current = null
+            leaveCall('phone')
+        }
+    }, [agentId, name])
+    // Hung up from anywhere (this screen, the lock screen, the car), or replaced by a call from the car.
+    useEffect(() => {
+        if (joined.current !== null && readCalls().placed?.id !== joined.current) leaveCallScreen()
+    }, [placed])
+    const current = live && placed?.agentId === agentId && live.id === placed.id ? live : null
+    // Hung up, the call stays drawn while the screen slides away.
+    const [last, setLast] = useState<LiveCall | null>(null)
+    if (current && current !== last) setLast(current)
+    return current ?? last
+}
+
 // A call is dark whatever the phone's appearance: the light along its edge needs the night.
 export function CallScreen({ agentId, name }: { agentId: string; name: string }) {
+    const call = usePhoneCall(agentId, name)
     return (
         <ThemeScope scheme="dark">
-            <CallBody agentId={agentId} name={name} />
+            <CallFrame>{call && <CallBody key={call.id} call={call} agentId={agentId} name={name} />}</CallFrame>
         </ThemeScope>
     )
+}
+
+// The night behind the call, already there for the frame before its session starts.
+function CallFrame({ children }: { children: ReactNode }) {
+    const theme = useTheme()
+    return <View style={{ flex: 1, backgroundColor: theme.background }}>{children}</View>
 }

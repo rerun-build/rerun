@@ -469,6 +469,16 @@
         "ack4": "D’accord, je vérifie.",
         "hangingWords": "et, mais, donc, ou, car, parce, que, qui, le, la, les, un, une, de, du, des, pour, avec, alors, enfin, euh, heu, bah, ben"
     },
+    "car": {
+        "coworkers": "Coworkers",
+        "recent": "Récents",
+        "others": "Tous",
+        "signedOut": "Connectez-vous à {brand} sur votre téléphone",
+        "offline": "Pas de connexion",
+        "microphone": "Autorisez le micro sur votre téléphone",
+        "waitingOnPhone": "{name} attend votre accord sur votre téléphone",
+        "ok": "OK"
+    },
     "paused": {
         "title": "{name} est en pause",
         "body": "Votre offre n’a plus de place libre pour un coworker. Changez-la sur rerun.build."

@@ -531,6 +531,16 @@
         "ack4": "Okay, let me check.",
         "hangingWords": "and, but, so, or, because, that, the, a, to, of, with, uh, um"
     },
+    "car": {
+        "coworkers": "Coworkers",
+        "recent": "Recent",
+        "others": "Everyone",
+        "signedOut": "Sign in to {brand} on your phone",
+        "offline": "No connection",
+        "microphone": "Allow the microphone on your phone",
+        "waitingOnPhone": "{name} needs your OK on your phone",
+        "ok": "OK"
+    },
     "paused": {
         "title": "{name} is paused",
         "body": "Your plan has no free coworker slot. Change it on rerun.build."

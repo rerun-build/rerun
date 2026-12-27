@@ -469,6 +469,16 @@
         "ack4": "Ok, để mình kiểm tra.",
         "hangingWords": "và, nhưng, nên, hoặc, vì, mà, là, của, với, thì, ờ, ừm, à"
     },
+    "car": {
+        "coworkers": "Coworker",
+        "recent": "Gần đây",
+        "others": "Tất cả",
+        "signedOut": "Đăng nhập {brand} trên điện thoại",
+        "offline": "Không có kết nối",
+        "microphone": "Cho phép micrô trên điện thoại",
+        "waitingOnPhone": "{name} cần bạn đồng ý trên điện thoại",
+        "ok": "OK"
+    },
     "paused": {
         "title": "{name} đang tạm dừng",
         "body": "Gói của bạn không còn chỗ trống cho coworker. Hãy đổi gói trên rerun.build."

@@ -469,6 +469,16 @@
         "ack4": "Oké, ik check het.",
         "hangingWords": "en, maar, dus, of, omdat, dat, de, het, een, te, van, met, eh, uh, ehm"
     },
+    "car": {
+        "coworkers": "Coworkers",
+        "recent": "Recent",
+        "others": "Iedereen",
+        "signedOut": "Log in bij {brand} op je telefoon",
+        "offline": "Geen verbinding",
+        "microphone": "Sta de microfoon toe op je telefoon",
+        "waitingOnPhone": "{name} wacht op je OK op je telefoon",
+        "ok": "OK"
+    },
     "paused": {
         "title": "{name} is gepauzeerd",
         "body": "Je abonnement heeft geen vrije coworker-plek. Wijzig het op rerun.build."

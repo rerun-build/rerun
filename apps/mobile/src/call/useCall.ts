@@ -1,4 +1,4 @@
-import { callVoiceFor, FOREMAN_AGENT_ID, type CallVoice } from '@rerun/contracts'
+import { callVoiceFor, findPendingHitl, FOREMAN_AGENT_ID, type CallVoice } from '@rerun/contracts'
 import { getLocales } from 'expo-localization'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useLocale, useTranslations } from 'use-intl'
@@ -27,6 +27,7 @@ function newCallId(): string {
 
 // A call with a coworker or the Chief of Staff, in a conversation of its own that the pick-up opens.
 // Every message of the call names it, so the engine keeps the coworker's CLI open between turns.
+// Run by `CallHost`, at the root of the app: the phone's call screen and the car only show it.
 export function useCall(agentId: string, name: string) {
     const { me, session: signedIn } = useAuth()
     const locale = useLocale()
@@ -103,5 +104,7 @@ export function useCall(agentId: string, name: string) {
     useEffect(() => {
         if (state.pickedUpAt !== null) showCallPresence({ ...presence, since: state.pickedUpAt, channel: presence.text })
     }, [state.pickedUpAt, presence])
-    return { state, session }
+    // A card the coworker stopped on, once its answer is over: the coworker says it out loud, the phone answers it.
+    const waitingOnPhone = !chat.busy && findPendingHitl(chat.messages) !== null
+    return { session, waitingOnPhone }
 }

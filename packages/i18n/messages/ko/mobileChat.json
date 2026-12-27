@@ -469,6 +469,16 @@
         "ack4": "네, 확인해 볼게요.",
         "hangingWords": "그리고, 근데, 그래서, 또는, 왜냐하면, 그, 이, 저, 음, 어, 그러니까, 그런데"
     },
+    "car": {
+        "coworkers": "동료",
+        "recent": "최근",
+        "others": "전체",
+        "signedOut": "휴대폰에서 {brand}에 로그인하세요",
+        "offline": "연결 없음",
+        "microphone": "휴대폰에서 마이크를 허용하세요",
+        "waitingOnPhone": "{name}님이 휴대폰에서 확인을 기다려요",
+        "ok": "확인"
+    },
     "paused": {
         "title": "{name} 일시 중지됨",
         "body": "현재 플랜에는 빈 동료 슬롯이 없어요. rerun.build에서 변경하세요."

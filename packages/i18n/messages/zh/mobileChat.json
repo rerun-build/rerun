@@ -469,6 +469,16 @@
         "ack4": "好，我查一下。",
         "hangingWords": "和, 但是, 所以, 或者, 因为, 那, 这, 一个, 的, 跟, 呃, 嗯, 就是, 然后"
     },
+    "car": {
+        "coworkers": "同事",
+        "recent": "最近",
+        "others": "所有人",
+        "signedOut": "请在手机上登录 {brand}",
+        "offline": "无网络连接",
+        "microphone": "请在手机上允许使用麦克风",
+        "waitingOnPhone": "{name} 需要你在手机上确认",
+        "ok": "好"
+    },
     "paused": {
         "title": "{name} 已暂停",
         "body": "您的套餐没有空闲的同事名额。请在 rerun.build 上更改套餐。"

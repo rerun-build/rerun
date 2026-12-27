@@ -469,6 +469,16 @@
         "ack4": "Okay, ich prüfe das.",
         "hangingWords": "und, aber, also, oder, weil, dass, der, die, das, ein, zu, mit, äh, ähm"
     },
+    "car": {
+        "coworkers": "Coworker",
+        "recent": "Zuletzt",
+        "others": "Alle",
+        "signedOut": "Melde dich auf deinem Handy bei {brand} an",
+        "offline": "Keine Verbindung",
+        "microphone": "Erlaube das Mikrofon auf deinem Handy",
+        "waitingOnPhone": "{name} braucht dein OK auf dem Handy",
+        "ok": "OK"
+    },
     "paused": {
         "title": "{name} ist pausiert",
         "body": "Dein Tarif hat keinen freien Coworker-Platz. Ändere ihn auf rerun.build."

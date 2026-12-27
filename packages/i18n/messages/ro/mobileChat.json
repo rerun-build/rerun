@@ -469,6 +469,16 @@
         "ack4": "Bine, verific.",
         "hangingWords": "și, dar, deci, sau, pentru că, că, un, o, de, cu, ăă, mm, adică"
     },
+    "car": {
+        "coworkers": "Coworkeri",
+        "recent": "Recente",
+        "others": "Toți",
+        "signedOut": "Conectați-vă la {brand} pe telefon",
+        "offline": "Fără conexiune",
+        "microphone": "Permiteți microfonul pe telefon",
+        "waitingOnPhone": "{name} așteaptă OK-ul pe telefon",
+        "ok": "OK"
+    },
     "paused": {
         "title": "{name} este în pauză",
         "body": "Planul dumneavoastră nu are un loc liber pentru coworker. Schimbați-l pe rerun.build."

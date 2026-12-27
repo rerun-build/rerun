@@ -469,6 +469,16 @@
         "ack4": "好，我查一下。",
         "hangingWords": "和, 但是, 所以, 或者, 因為, 那, 這, 一個, 的, 跟, 呃, 嗯, 就是, 然後"
     },
+    "car": {
+        "coworkers": "同事",
+        "recent": "最近",
+        "others": "所有人",
+        "signedOut": "請在手機上登入 {brand}",
+        "offline": "沒有網路連線",
+        "microphone": "請在手機上允許使用麥克風",
+        "waitingOnPhone": "{name} 需要你在手機上確認",
+        "ok": "好"
+    },
     "paused": {
         "title": "{name} 已暫停",
         "body": "您的方案沒有空閒的同事名額。請在 rerun.build 上變更方案。"
