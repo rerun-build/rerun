@@ -1,8 +1,8 @@
-import { act, render } from '@testing-library/react-native'
+import { act, render, waitFor } from '@testing-library/react-native'
 import type { Me } from '@rerun/contracts'
 import { useEffect } from 'react'
 
-import { AuthProvider, useAuth } from './AuthProvider'
+import { AuthProvider, storedWorkspaceId, useAuth } from './AuthProvider'
 
 type Deferred<T> = { promise: Promise<T>; resolve: (value: T) => void; reject: (error: unknown) => void }
 function deferred<T>(): Deferred<T> {
@@ -74,9 +74,15 @@ jest.mock('@/data/local-cache', () => ({
     clearLocalCache: () => {},
 }))
 const mockStore = new Map<string, string>()
+// Who may read each entry: the Keychain keeps it beside the value.
+const mockAccess = new Map<string, string | undefined>()
 jest.mock('expo-secure-store', () => ({
+    AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY: 'AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY',
     getItemAsync: async (key: string) => mockStore.get(key) ?? null,
-    setItemAsync: async (key: string, value: string) => void mockStore.set(key, value),
+    setItemAsync: async (key: string, value: string, options?: { keychainAccessible?: string }) => {
+        mockStore.set(key, value)
+        mockAccess.set(key, options?.keychainAccessible)
+    },
     deleteItemAsync: async (key: string) => void mockStore.delete(key),
 }))
 jest.mock('@/auth/google', () => ({ forgetGoogleAccount: () => {} }))
@@ -220,9 +226,22 @@ describe('the second step of a sign-in', () => {
 describe('the active workspace', () => {
     beforeEach(() => {
         mockStore.clear()
+        mockAccess.clear()
         mockCached = null
         mockBootstrap.mockReset()
         mockFetchMe.mockReset()
+    })
+
+    it('keeps the picked workspace readable on a locked phone, and saves again one an older build kept for an unlocked phone only', async () => {
+        mockBootstrap.mockResolvedValue(meOf(B))
+        mockFetchMe.mockImplementation(async ({ workspaceId }) => meOf(workspaceId))
+        await renderSignedIn()
+        await act(() => auth.switchWorkspace(A))
+        expect(mockAccess.get('rerun.workspace-id')).toBe('AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY')
+
+        mockAccess.set('rerun.workspace-id', undefined)
+        expect(await storedWorkspaceId()).toBe(A)
+        await waitFor(() => expect(mockAccess.get('rerun.workspace-id')).toBe('AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY'))
     })
 
     it('keeps the workspace a push switched to when the launch read of the account answers after it, on screen and on disk', async () => {

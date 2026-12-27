@@ -3,7 +3,7 @@ import { Platform, StyleSheet, useWindowDimensions, View, type StyleProp, type V
 import Animated, { FadeIn, FadeOut, useAnimatedStyle, useFrameCallback, useReducedMotion, useSharedValue, withSpring, withTiming, type SharedValue } from 'react-native-reanimated'
 import Svg, { Defs, FeGaussianBlur, Filter, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg'
 
-import type { CallPhase } from './session'
+import type { CallPhase } from './call-phase'
 
 // The light of the call runs along the edge of the screen, like Siri's: a bright thread on the very
 // edge, a soft halo inside it and a wide wave the voice pushes in. Three colours turn around the

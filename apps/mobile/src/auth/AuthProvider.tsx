@@ -1,4 +1,4 @@
-import type { Me, PermissionKey } from '@rerun/contracts'
+import { bestEffort, type Me, type PermissionKey } from '@rerun/contracts'
 import type { Session } from '@supabase/supabase-js'
 import * as SecureStore from 'expo-secure-store'
 import { createContext, useCallback, useContext, useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from 'react'
@@ -8,6 +8,7 @@ import { workspacePermissions } from '@/auth/access'
 import { ApiError } from '@/api/client'
 import { forgetGoogleAccount } from '@/auth/google'
 import { readOwesSecondStep } from '@/auth/second-step'
+import { KEYCHAIN } from '@/auth/secure-storage'
 import { bootstrap } from '@/auth/sign-in'
 import { supabase } from '@/auth/supabase'
 import { forgetSupportChat } from '@/components/home/account-actions'
@@ -38,9 +39,19 @@ type AuthState = {
 
 const AuthContext = createContext<AuthState | null>(null)
 
+// Builds before RER-1724 saved it readable only while unlocked: saved again once a launch, the next locked
+// launch reads it. Once only, so an older read never lands over a workspace picked since.
+let workspaceResaved = false
+
+// Readable on a locked phone: CarPlay and a push answered from the car call the hub in its name.
 export async function storedWorkspaceId(): Promise<number | null> {
     const raw = await SecureStore.getItemAsync(WORKSPACE_KEY)
-    return raw && /^\d+$/.test(raw) ? Number(raw) : null
+    if (!raw || !/^\d+$/.test(raw)) return null
+    if (!workspaceResaved) {
+        workspaceResaved = true
+        bestEffort(SecureStore.setItemAsync(WORKSPACE_KEY, raw, KEYCHAIN), 'mobile.workspace.resave')
+    }
+    return Number(raw)
 }
 
 // The account's default workspace comes back from bootstrap. The one this device last picked wins over
@@ -179,7 +190,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             }
             // A later switch has taken over: the store follows it, not this answer.
             if (picked.current !== workspaceId) return
-            await SecureStore.setItemAsync(WORKSPACE_KEY, String(workspaceId))
+            await SecureStore.setItemAsync(WORKSPACE_KEY, String(workspaceId), KEYCHAIN)
         },
         [session, accepts, applyMe]
     )
