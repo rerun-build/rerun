@@ -110,6 +110,7 @@
       "./plugins/without-background-playback",
       "./plugins/with-storekit-config",
       "./plugins/with-home-launch-screen",
+      "./plugins/with-carplay",
       [
         "expo-splash-screen",
         {

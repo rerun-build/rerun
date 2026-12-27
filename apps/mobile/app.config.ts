@@ -99,6 +99,8 @@ function withPasskeyDomains(config: ConfigContext['config']): ConfigContext['con
 }
 
 const PERSONAL_TEAM_DROPS: ReadonlySet<string | undefined> = new Set(['expo-notifications', 'expo-widgets', './plugins/with-notification-service', './plugins/with-watch'])
+// Apple grants CarPlay to the app's own team only: no personal profile carries it, a paid one neither.
+const CAR_PLAY = './plugins/with-carplay'
 
 export default ({ config: base }: ConfigContext): ExpoConfig => {
     assertStoreBuildHasHub()
@@ -112,7 +114,10 @@ export default ({ config: base }: ConfigContext): ExpoConfig => {
         // A free Apple ID gets neither push, nor the communication notifications that carry a portrait, nor
         // an app group, which the widgets and the watch app share their data through.
         // A paid one (RERUN_PAID_TEAM=1) keeps both, to try them on a phone.
-        plugins: paidTeam ? config.plugins : config.plugins?.filter(plugin => !PERSONAL_TEAM_DROPS.has(Array.isArray(plugin) ? plugin[0] : plugin)),
+        plugins: config.plugins?.filter(plugin => {
+            const name = Array.isArray(plugin) ? plugin[0] : plugin
+            return name !== CAR_PLAY && (paidTeam || !PERSONAL_TEAM_DROPS.has(name))
+        }),
         ios: {
             ...config.ios,
             // Associated domains need a paid team too: a free one signs no passkey either.
