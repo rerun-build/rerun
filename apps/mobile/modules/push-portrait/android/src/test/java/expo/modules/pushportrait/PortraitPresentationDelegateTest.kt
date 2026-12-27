@@ -13,6 +13,7 @@ import expo.modules.notifications.notifications.model.NotificationAction
 import expo.modules.notifications.notifications.model.NotificationCategory
 import expo.modules.notifications.notifications.model.NotificationContent
 import expo.modules.notifications.notifications.model.NotificationRequest
+import expo.modules.notifications.notifications.model.TextInputNotificationAction
 import expo.modules.notifications.service.delegates.SharedPreferencesNotificationCategoriesStore
 import java.io.File
 import java.security.MessageDigest
@@ -22,7 +23,9 @@ import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -34,7 +37,8 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [30, 35])
 class PortraitPresentationDelegateTest {
   private val context: Context = ApplicationProvider.getApplicationContext()
-  private val delegate = PortraitPresentationDelegate(context)
+  private var inTheCar = false
+  private val delegate = PortraitPresentationDelegate(context) { inTheCar }
 
   @After
   fun tearDown() {
@@ -138,5 +142,38 @@ class PortraitPresentationDelegateTest {
 
     draw("agent-1")
     assertEquals("rerun://chat/general?to=agent-1&workspace=7", shortcuts().single().intent.dataString)
+  }
+
+  private fun questionWithItsButtons(): android.app.Notification {
+    download("agent-1")
+    val reply = TextInputNotificationAction("reply", "Answer", true, "Your answer")
+    SharedPreferencesNotificationCategoriesStore(context).saveNotificationCategory(NotificationCategory("rerun.question", listOf(reply, NotificationAction("open", "Open", true))))
+    return draw("agent-1", category = "rerun.question")
+  }
+
+  @Test
+  fun letsTheCarReadTheMessageAndDictateTheAnswerWithoutOpeningTheApp() {
+    inTheCar = true
+    val notification = questionWithItsButtons()
+
+    val actions = (0 until NotificationCompat.getActionCount(notification)).map { NotificationCompat.getAction(notification, it)!! }
+    assertEquals(listOf("Answer", "Open"), actions.map { it.title.toString() })
+    val reply = actions.first()
+    assertEquals(NotificationCompat.Action.SEMANTIC_ACTION_REPLY, reply.semanticAction)
+    assertFalse(reply.showsUserInterface)
+    assertEquals("Your answer", reply.remoteInputs!!.single().label)
+
+    val read = NotificationCompat.getInvisibleActions(notification).single()
+    assertEquals(NotificationCompat.Action.SEMANTIC_ACTION_MARK_AS_READ, read.semanticAction)
+    assertFalse(read.showsUserInterface)
+  }
+
+  @Test
+  fun leavesThePhonesOwnButtonsOutOfTheCar() {
+    val notification = questionWithItsButtons()
+
+    val reply = NotificationCompat.getAction(notification, 0)!!
+    assertEquals(NotificationCompat.Action.SEMANTIC_ACTION_NONE, reply.semanticAction)
+    assertTrue(NotificationCompat.getInvisibleActions(notification).isEmpty())
   }
 }

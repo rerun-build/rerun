@@ -1,11 +1,12 @@
-import { ANDROID_PUSH_CHANNELS, PUSH_ACTIONS, type ConversationReply, type PushData } from '@rerun/contracts'
+import { ANDROID_PUSH_CHANNELS, bestEffort, PUSH_ACTIONS, type ConversationReply, type PushData } from '@rerun/contracts'
 import * as Notifications from 'expo-notifications'
 
 import { replyToConversation } from '@/api/chat'
+import { markInboxRead } from '@/api/inbox'
 import { translatorFor } from '@/i18n/translator'
 
 import { backgroundCaller } from './background-caller'
-import { answersInPlace } from './categories'
+import { answersInPlace, CAR_READ_ACTION } from './categories'
 import { pushDataOf } from './push'
 
 type InPlaceAction = typeof PUSH_ACTIONS.approve | typeof PUSH_ACTIONS.deny | typeof PUSH_ACTIONS.reply
@@ -38,6 +39,7 @@ export async function answerFromPush(response: Notifications.NotificationRespons
     Notifications.clearLastNotificationResponse()
 
     const data = pushDataOf(response.notification)
+    if (response.actionIdentifier === CAR_READ_ACTION) return markReadFromTheCar(identifier, data)
     const action = response.actionIdentifier as InPlaceAction
     const reply = data ? replyOf(action, data, response.userText) : null
     if (!data?.conversationId || !reply) return
@@ -53,4 +55,12 @@ export async function answerFromPush(response: Notifications.NotificationRespons
     } catch (error) {
         await receipt(agent, t('notifications.receipts.failed', { reason: error instanceof Error ? error.message : '' }), data)
     }
+}
+
+// The car read the message out loud: it leaves the phone, and the conversation leaves the inbox.
+async function markReadFromTheCar(identifier: string, data: PushData | null): Promise<void> {
+    bestEffort(Notifications.dismissNotificationAsync(identifier), 'mobile.push.carDismiss')
+    if (!data?.conversationId) return
+    const caller = await backgroundCaller(data.workspaceId)
+    if (caller) await markInboxRead(caller, [data.conversationId]).catch(error => console.warn('[push] the car read a message the inbox still shows', error))
 }

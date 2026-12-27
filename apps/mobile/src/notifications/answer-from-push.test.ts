@@ -2,6 +2,8 @@ import { answerFromPush, replyOf } from './answer-from-push'
 
 const mockReply = jest.fn()
 jest.mock('@/api/chat', () => ({ replyToConversation: (...args: unknown[]) => mockReply(...args) }))
+const mockMarkRead = jest.fn()
+jest.mock('@/api/inbox', () => ({ markInboxRead: (...args: unknown[]) => mockMarkRead(...args) }))
 let mockSession: { access_token: string } | null = { access_token: 'token' }
 jest.mock('@/auth/supabase', () => ({ supabase: { auth: { getSession: async () => ({ data: { session: mockSession } }) } } }))
 jest.mock('@/auth/AuthProvider', () => ({ storedWorkspaceId: async () => 18259 }))
@@ -36,6 +38,7 @@ describe('replyOf', () => {
 describe('answerFromPush', () => {
     beforeEach(() => {
         mockReply.mockReset().mockResolvedValue({ runId: 'run-1' })
+        mockMarkRead.mockReset().mockResolvedValue(undefined)
         mockScheduled.length = 0
         mockDismissed.length = 0
         mockSession = { access_token: 'token' }
@@ -52,6 +55,20 @@ describe('answerFromPush', () => {
         const sender = { name: 'Scout', image: 'https://app.rerun.build/og/coworker/a', state: 'Needs approval' }
         await answerFromPush(response('approve', { ...approval, sender }, 'n7'))
         expect(mockScheduled[0].content).toMatchObject({ title: 'Scout', body: 'Approved. Scout is on it.', data: { sender: { ...sender, state: '' } } })
+    })
+
+    it('takes a message the car read out loud off the phone and out of the inbox, without a receipt', async () => {
+        await answerFromPush(response('read', { ...approval, kind: 'done', toolCallId: undefined }, 'n9'))
+        expect(mockDismissed).toEqual(['n9'])
+        expect(mockMarkRead).toHaveBeenCalledWith({ accessToken: 'token', workspaceId: 7 }, ['conv-1'])
+        expect(mockReply).not.toHaveBeenCalled()
+        expect(mockScheduled).toEqual([])
+    })
+
+    it('sends the answer dictated in the car like the one typed under the push', async () => {
+        await answerFromPush(response('reply', { ...approval, kind: 'done', toolCallId: undefined }, 'n10', 'Send it to Marie'))
+        expect(mockReply).toHaveBeenCalledWith({ accessToken: 'token', workspaceId: 7 }, 'conv-1', { action: 'reply', text: 'Send it to Marie' })
+        expect(mockScheduled[0].content).toMatchObject({ body: 'Sent. Closer is on it.' })
     })
 
     it('answers once, however many times the same tap reaches the app', async () => {

@@ -1,5 +1,15 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- Android Auto's own app answers whether the phone shows on a car (CarProjection): from Android 11, only once named here. -->
+  <queries>
+    <provider android:authorities="androidx.car.app.connection" />
+  </queries>
+
   <application>
+    <!-- Lists the app in Android Auto, for its coworkers' messages (PortraitPresentationDelegate). -->
+    <meta-data
+      android:name="com.google.android.gms.car.application"
+      android:resource="@xml/automotive_app_desc" />
+
     <!-- Both stand in for the ones of expo-notifications, which declares them at priority -1 for an app to do so. -->
     <service
       android:name=".PortraitMessagingService"
