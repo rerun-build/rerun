@@ -5,6 +5,7 @@ import { syncCodexAuth } from '../connections/codex-auth.js'
 import { syncAgyAuth } from '../connections/agy-auth.js'
 import { syncKimiAuth } from '../connections/kimi-auth.js'
 import type { LoadedConnection } from '../connections/types.js'
+import { grokWebSearchRefused } from './grok-search.js'
 import { CLAUDE_TOOL_SEARCH, CLI_PROVIDERS } from './types.js'
 
 // How a run reaches the MCP servers of the coworker through the engine's connections, whose relay
@@ -23,6 +24,8 @@ type ProviderRuntime = {
     // The CLI searches the web with a tool of its own, paid by the subscription: Rerun's web_search is
     // not offered. Antigravity's is closed with the rest of its tools.
     ownWebSearch: boolean
+    // Its own search, given out account by account, was refused this one: Rerun's is offered after all.
+    ownWebSearchRefused?: (connection: LoadedConnection | null) => boolean
     // The CLI's own tool that loads the MCP tools it holds back, out of reach of tool_search and tool_call.
     mcpToolSearch?: string
     // The keyless Rerun connection, billed on the workspace's Rerun credit.
@@ -67,7 +70,8 @@ const OWN_RUNTIMES: Partial<Record<Provider, Partial<ProviderRuntime>>> = {
         refusesUnlistedModels: true,
         syncAuthAfterExit: connection => syncCodexAuth(connection),
     },
-    grok: { refusesUnlistedModels: true },
+    // Its run asks the proxy for xAI's own web and X search (`grokSearchFetch`).
+    grok: { ownWebSearch: true, ownWebSearchRefused: connection => !!connection && grokWebSearchRefused(connection.id), refusesUnlistedModels: true },
     antigravity: {
         mcpRelay: 'loopback-http',
         keepsThread: true,

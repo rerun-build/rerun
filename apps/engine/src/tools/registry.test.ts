@@ -11,6 +11,7 @@ const { MAX_SENT_TOOLS, TOOL_CALL_TOOL, TOOL_SEARCH_TOOL, heldToolsOf } = await 
 const { asSchema, dynamicTool, jsonSchema } = await import('ai')
 const { toolCatalog } = await import('./catalog.js')
 const { agentConfigSchema } = await import('../agents/types.js')
+const { grokSearchFetch, resetGrokSearchRefusalsForTests } = await import('../agents/grok-search.js')
 const { TOOL_RESULT_CHAR_LIMIT, TOOL_RESULT_READ_TOOL } = await import('./builtin/tool-result-file.js')
 
 const quiet = { warn() {}, info() {}, error() {}, debug() {} }
@@ -158,11 +159,25 @@ describe('buildTools', () => {
 
     it('leaves the web search to the CLI on a subscription, and keeps web_fetch everywhere', async () => {
         expect(await namesOf(ctxWith())).toEqual(expect.arrayContaining(['web_search', 'web_fetch']))
-        for (const provider of ['claude', 'codex']) {
+        for (const provider of ['claude', 'codex', 'grok']) {
             const names = await namesOf(ctxWith({}, { provider }))
             expect(names).toContain('web_fetch')
             expect(names).not.toContain('web_search')
         }
+    })
+
+    it('gives back the web search to a Grok account that xAI refused any search', async () => {
+        resetGrokSearchRefusalsForTests()
+        const refusing = async () => new Response(JSON.stringify({ error: 'web_search is not available for this account' }), { status: 400 })
+        await grokSearchFetch('refused', refusing)('https://cli-chat-proxy.grok.com/v1/responses', { method: 'POST', body: '{}' })
+        const onGrok = (connectionId: string) => {
+            const ctx = ctxWith({}, { provider: 'grok' })
+            ctx.agent.resolved = { provider: 'grok', model: 'grok-4.7', connection: { id: connectionId } }
+            return ctx
+        }
+        expect(await namesOf(onGrok('refused'))).toContain('web_search')
+        expect(await namesOf(onGrok('offered'))).not.toContain('web_search')
+        resetGrokSearchRefusalsForTests()
     })
 
     it('offers skill_propose only with skills and self-improvement both on', async () => {

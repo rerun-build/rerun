@@ -107,6 +107,13 @@ export const CHECKIN_TOOL_NAMES: ReadonlySet<string> = new Set([
     'report_to_member',
 ])
 
+// A subscription searches with its own tool (a CLI's, see CLAUDE_RUN_TOOLS; Grok's, see grokSearchFetch), unless
+// the account was refused it.
+function ownsWebSearch(ctx: RunContext): boolean {
+    const runtime = providerRuntime(ctx.provider)
+    return runtime.ownWebSearch && !runtime.ownWebSearchRefused?.(ctx.agent.resolved.connection)
+}
+
 // With routines off, no coworker keeps any; the Chief of Staff still keeps its promises to come back.
 function routineTools(ctx: RunContext): ToolSet {
     if (boxHasRoutines()) return scheduleTools(ctx)
@@ -133,7 +140,7 @@ function checkinTools(ctx: RunContext): ToolSet {
         ...(cfg.sharedDb ? sharedDbTools(ctx) : {}),
         ...reportToMemberTool(ctx),
     }
-    if (providerRuntime(ctx.provider).ownWebSearch) delete offered.web_search
+    if (ownsWebSearch(ctx)) delete offered.web_search
     const tools = Object.fromEntries(Object.entries(offered).filter(([name]) => CHECKIN_TOOL_NAMES.has(name)))
     const hubSpecs = new Set((ctx.agent.brief?.tools ?? []).filter(spec => spec.kind === 'hub').map(spec => spec.name))
     for (const [name, hubTool] of Object.entries(foremanTools(ctx))) if (hubSpecs.has(name)) tools[name] = hubTool
@@ -184,8 +191,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     if (cfg.shared) add('shared', sharedTools(ctx))
     if (cfg.shell) add('shell', shellTools(ctx))
     if (cfg.web) add('web', webTools(ctx))
-    // A CLI searches with its own tool, on the subscription; see CLAUDE_RUN_TOOLS.
-    if (providerRuntime(ctx.provider).ownWebSearch) delete tools.web_search
+    if (ownsWebSearch(ctx)) delete tools.web_search
     if (cfg.memory) add('memory', memoryTools(ctx))
     if (cfg.db) add('db', dbTools(ctx))
     if (cfg.sharedDb) add('sharedDb', sharedDbTools(ctx))

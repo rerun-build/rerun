@@ -67,7 +67,6 @@ export const FROZEN = {
         'apps/engine/src/agents/acp/kimi-host.ts',
         'apps/engine/src/agents/antigravity-stream.ts',
         'apps/engine/src/agents/import.ts',
-        'apps/engine/src/agents/providers.ts',
         'apps/engine/src/agents/quick-replies-stream.ts',
         'apps/engine/src/brain/files.ts',
         'apps/engine/src/connections/custom-catalog.ts',

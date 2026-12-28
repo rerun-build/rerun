@@ -542,7 +542,7 @@ export function resolveModel(agent: LoadedAgent, override?: ModelOverride, tools
     }
     // Grok runs in Rerun's own loop too, on the Responses API of its subscription's proxy.
     if (provider === 'grok') {
-        const grok = grokLanguageModel(agent.resolved.connection, model, sessionId ?? oneShotSessionId(agent))
+        const grok = grokLanguageModel(agent.resolved.connection, model, sessionId ?? oneShotSessionId(agent), { search: agent.config.tools.web })
         return { model: wrapLanguageModel({ model: grok.model, middleware: [...grok.middleware, replies.middleware, cardTags, guard] }), close: noClose, quickReplies: replies.read }
     }
     const toolSchemaMiddleware = provider === 'google' ? [googleToolSchemaMiddleware] : provider === 'openai' ? [nonStrictToolsMiddleware] : []

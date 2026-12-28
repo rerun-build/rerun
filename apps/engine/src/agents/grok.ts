@@ -1,6 +1,6 @@
 import { createOpenAI } from '@ai-sdk/openai'
 import { formatResetTime } from '../lib/reset-time.js'
-import type { LanguageModelMiddleware, wrapLanguageModel } from 'ai'
+import { type LanguageModelMiddleware, wrapLanguageModel } from 'ai'
 import { GROK_MODEL_NOT_IN_PLAN, GROK_NO_SUBSCRIPTION, GROK_PROXY_BASE_URL, GROK_WEEKLY_LIMIT, grokSeesImages, type PlanLimitWindow } from '@rerun/contracts'
 
 // What a refusal of the allowance reads when the week's reading cannot tell which one it is: still a
@@ -12,6 +12,7 @@ import { grokFetch, type GrokRequestContext } from '../connections/grok-proxy.js
 import { spentPlanWindow } from '../connections/plan-limits.js'
 import type { LoadedConnection } from '../connections/types.js'
 import { refusalMessageOf, refusalResponse } from '../lib/refusal-body.js'
+import { grokSearchFetch, grokSearchReplayMiddleware, grokServerSearchMiddleware } from './grok-search.js'
 
 type FetchFunction = typeof globalThis.fetch
 type LanguageModelV3 = Parameters<typeof wrapLanguageModel>[0]['model']
@@ -87,7 +88,7 @@ function modelOfRequest(init: RequestInit | undefined, fallback: string): string
     }
 }
 
-export function grokRefusalFetch(context: GrokRequestContext & { model: string }, inner: FetchFunction = grokFetch(context)): FetchFunction {
+function grokRefusalFetch(context: GrokRequestContext & { model: string }, inner: FetchFunction = grokFetch(context)): FetchFunction {
     return async (input, init) => {
         const response = await inner(input, init)
         if (response.ok) return response
@@ -120,12 +121,16 @@ export type GrokLanguageModel = { model: LanguageModelV3; middleware: LanguageMo
 /**
  * A Grok model in Rerun's own loop, on the OpenAI SDK's Responses model: no `name` is passed, so it
  * reads the `openai` provider options every other Responses provider of the engine already writes
- * (caching, reasoning, effort).
+ * (caching, reasoning, effort). `search` gives a run the subscription's own X and web search, its
+ * steps turned into the provider's before any other middleware reads them. The searches a conversation
+ * already ran are left out of every request, with the web or without it.
  */
-export function grokLanguageModel(connection: LoadedConnection | null, modelId: string, sessionId: string): GrokLanguageModel {
+export function grokLanguageModel(connection: LoadedConnection | null, modelId: string, sessionId: string, { search = false }: { search?: boolean } = {}): GrokLanguageModel {
     if (!connection || connection.config.provider !== 'grok') throw new GrokModelError('This coworker has no Grok connection to run on. Pick another model.')
-    const grok = createOpenAI({ apiKey: 'grok-sign-in', baseURL: GROK_PROXY_BASE_URL, fetch: grokRefusalFetch({ connection, sessionId, model: modelId }) })
-    return { model: grok.responses(modelId), middleware: [grokResponsesMiddleware] }
+    const context = { connection, sessionId, model: modelId }
+    const grok = createOpenAI({ apiKey: 'grok-sign-in', baseURL: GROK_PROXY_BASE_URL, fetch: grokRefusalFetch(context, search ? grokSearchFetch(connection.id, grokFetch(context)) : undefined) })
+    const model = grok.responses(modelId)
+    return { model: search ? wrapLanguageModel({ model, middleware: grokServerSearchMiddleware }) : model, middleware: [grokResponsesMiddleware, grokSearchReplayMiddleware] }
 }
 
 // The model a `vision_analyze` call goes to when the run's own model cannot see: the first model

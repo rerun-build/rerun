@@ -9,6 +9,7 @@ import { connectedServicesSection } from './sections/connected-services.js'
 import { currentTimeSection } from './sections/current-time.js'
 import { databaseSection } from './sections/database.js'
 import { environmentSection } from './sections/environment.js'
+import { grokSearchSection } from './sections/grok-search.js'
 import { identitySection } from './sections/identity.js'
 import { keepingTheUserPostedSection } from './sections/keeping-the-user-posted.js'
 import { languageSection } from './sections/language.js'
@@ -63,11 +64,11 @@ type PromptLayout = { stable: PromptSection[]; volatile: PromptSection[] }
 // what it may not do is left out of its prompt as it is out of its tools.
 const PROMPT_LAYOUT: Record<PromptKind, PromptLayout> = {
     coworker: {
-        stable: [identitySection, vocabularySection, productSection, environmentSection, yourWorkspaceSection, bridgedToolsSection, toolsOnDemandSection, operatingNotesSection, readOnlySection, capabilitiesOffSection, setupSection, serviceCatalogSection, rerunDocsSection, paidDataSection, computerSection, soundSection, reportingFailuresSection, untrustedContentSection, whatTheUserSeesSection, keepingTheUserPostedSection, askingTheUserSection, teamRequestsSection, quickRepliesSection, turnOrderSection, languageSection, verbositySection, sharedConversationSection, unattendedRunSection, phoneCallSection],
+        stable: [identitySection, vocabularySection, productSection, environmentSection, yourWorkspaceSection, bridgedToolsSection, toolsOnDemandSection, operatingNotesSection, readOnlySection, capabilitiesOffSection, setupSection, serviceCatalogSection, rerunDocsSection, paidDataSection, grokSearchSection, computerSection, soundSection, reportingFailuresSection, untrustedContentSection, whatTheUserSeesSection, keepingTheUserPostedSection, askingTheUserSection, teamRequestsSection, quickRepliesSection, turnOrderSection, languageSection, verbositySection, sharedConversationSection, unattendedRunSection, phoneCallSection],
         volatile: [skillsSection, scheduledTasksSection, webhookTriggersSection, companyBrainSection, memoryIndexSection, databaseSection, sharedDatabaseSection, connectedServicesSection, variablesSection, linkedComputersSection, currentTimeSection],
     },
     foreman: {
-        stable: [identitySection, vocabularySection, productSection, environmentSection, yourWorkspaceSection, bridgedToolsSection, toolsOnDemandSection, operatingNotesSection, untrustedContentSection, serviceCatalogSection, paidDataSection, computerSection, soundSection, showingFilesSection, askingTheUserSection, quickRepliesSection, teamRequestsSection, turnOrderSection, verbositySection, sharedConversationSection, unattendedRunSection, phoneCallSection],
+        stable: [identitySection, vocabularySection, productSection, environmentSection, yourWorkspaceSection, bridgedToolsSection, toolsOnDemandSection, operatingNotesSection, untrustedContentSection, serviceCatalogSection, paidDataSection, grokSearchSection, computerSection, soundSection, showingFilesSection, askingTheUserSection, quickRepliesSection, teamRequestsSection, turnOrderSection, verbositySection, sharedConversationSection, unattendedRunSection, phoneCallSection],
         volatile: [skillsSection, scheduledTasksSection, webhookTriggersSection, companyBrainSection, linkedComputersSection, memoryIndexSection, databaseSection, sharedDatabaseSection, connectedServicesSection, variablesSection, currentTimeSection],
     },
     checkin: {

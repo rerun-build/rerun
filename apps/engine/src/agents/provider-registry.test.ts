@@ -24,7 +24,8 @@ describe('providerRuntime', () => {
     it('marks what a single provider does', () => {
         expect(providerRuntime('rerun').billsRerunCredit).toBe(true)
         expect(providerRuntime('custom').ownEndpoint).toBe(true)
-        expect(providerRuntime('grok')).toMatchObject({ cli: false, refusesUnlistedModels: true })
+        expect(providerRuntime('grok')).toMatchObject({ cli: false, ownWebSearch: true, refusesUnlistedModels: true })
+        expect(providerRuntime('grok').ownWebSearchRefused?.(null)).toBe(false)
         expect(providerRuntime('codex').syncAuthAfterExit).toBeTypeOf('function')
         expect(providerRuntime('claude').syncAuthAfterExit).toBeUndefined()
         expect(providerRuntime('claude').refreshPlanLimitsAfterRun).toBeTypeOf('function')

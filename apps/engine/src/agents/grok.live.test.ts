@@ -18,6 +18,7 @@ const { z } = await import('zod')
 const { GROK_CLIENT_VERSION, GROK_PROXY_BASE_URL, agentConfigSchema, connectionConfigSchema } = await import('@rerun/contracts')
 const { connectionConfigPath, connectionDir, connectionEnvPath } = await import('../config/paths.js')
 const { getConnection } = await import('../connections/registry.js')
+const { repairToolPairs, withToolResultsInToolMessages } = await import('../runtime/compaction/repair.js')
 const { ensureGrokToken, grokAccessToken } = await import('../connections/grok-token.js')
 const { readEnvFile } = await import('../lib/env-file.js')
 const { resolveModel } = await import('./providers.js')
@@ -101,6 +102,25 @@ describe.skipIf(!LIVE)('Grok, live', () => {
         expect(await result.text).toMatch(/25/)
         expect(steps.some(step => step.reasoning.length > 0)).toBe(true)
     }, 120_000)
+
+    it("searches X on the subscription, shows it as the provider's step, and carries the conversation on", async () => {
+        const agent = await agentOn('grok-4.6')
+        agent.config.tools.web = true
+        const { model } = resolveModel(agent, undefined, undefined, undefined, { sessionId: session() })
+        const fsRead = tool({ description: 'Read a file of the workspace', inputSchema: z.object({ path: z.string() }), execute: async () => 'empty' })
+        const first = streamText({ model, prompt: 'Find 3 recent posts on X about Grok Build, each with its link to x.com.', tools: { fs_read: fsRead }, stopWhen: stepCountIs(4) })
+        const steps = await first.steps
+        const searches = steps.flatMap(step => step.toolCalls).filter(call => call.toolName === 'x_search')
+        expect(searches.length).toBeGreaterThan(0)
+        expect(searches.every(call => call.providerExecuted)).toBe(true)
+        expect(steps.at(-1)!.finishReason).toBe('stop')
+        expect(await first.text).toMatch(/x\.com\/\S+\/status\/\d+/)
+
+        // The next message reads the turn back from the conversation's history, as a run does.
+        const history = repairToolPairs(withToolResultsInToolMessages([{ role: 'user', content: 'Find 3 recent posts on X about Grok Build, each with its link to x.com.' }, ...(await first.response).messages]))
+        const next = streamText({ model, messages: [...history, { role: 'user', content: 'Which of them has the most replies? One sentence.' }], tools: { fs_read: fsRead }, stopWhen: stepCountIs(4) })
+        expect(await next.text).toBeTruthy()
+    }, 240_000)
 
     it('sees an image, and a one-shot call goes through as well', async () => {
         const agent = await agentOn('grok-4.6')
