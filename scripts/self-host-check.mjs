@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Checks `.env` before the first `docker compose up`: fills the secrets left empty, stops on what
-// only you can provide, saying where to find it, then asks Supabase whether the schema is in place
-// and the secret key is the right one.
+// only you can provide, saying where to find it, then asks Supabase whether the schema is in place,
+// the secret key is the right one and Confirm email is on.
 //
 //   node scripts/self-host-check.mjs
 
@@ -50,7 +50,7 @@ if (problems.length) {
     process.exit(1)
 }
 
-const supabaseProblem = await askSupabase(supabaseUrl, valueOf('SUPABASE_SECRET_KEY'))
+const supabaseProblem = (await askSupabase(supabaseUrl, valueOf('SUPABASE_SECRET_KEY'))) ?? (await askAuthSettings(supabaseUrl, valueOf('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY')))
 if (supabaseProblem) {
     console.error(`\nx ${supabaseProblem}\n`)
     process.exit(1)
@@ -83,6 +83,17 @@ async function askSupabase(url, secretKey) {
     if (body.code === '42501') return secretKey.startsWith('sb_secret_') ? notThisProject : 'SUPABASE_SECRET_KEY holds the publishable (anon) key: put the secret (service_role) key there, from Supabase > Project settings > API keys'
     if (response.status === 401 || response.status === 403) return notThisProject
     return `Supabase answered ${response.status}: ${body.message ?? 'no detail'}`
+}
+
+// An address is an account only once its owner typed the code mailed to it: with Confirm email off,
+// Supabase opens a session for an address nobody proved.
+async function askAuthSettings(url, publishableKey) {
+    const response = await fetch(`${url}/auth/v1/settings`, { headers: { apikey: publishableKey }, signal: AbortSignal.timeout(10_000) }).catch(() => null)
+    if (!response?.ok) return `Supabase Auth does not answer at ${url}/auth/v1/settings: check NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+    const settings = await response.json().catch(() => null)
+    if (typeof settings?.mailer_autoconfirm !== 'boolean') return `Supabase Auth answered without its settings at ${url}/auth/v1/settings: check NEXT_PUBLIC_SUPABASE_URL`
+    if (settings.mailer_autoconfirm) return 'Confirm email is off: turn it on in Supabase > Authentication > Sign In / Providers (ENABLE_EMAIL_AUTOCONFIRM=false in the .env of open source Supabase)'
+    return null
 }
 
 function schemaCommand(url) {

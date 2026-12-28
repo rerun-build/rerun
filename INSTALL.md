@@ -90,10 +90,13 @@ one computer, never for a server reachable from the internet.
    templates, so the email arrives without the code, and that mailer sends 2 emails an hour, only
    to members of their Supabase organization.
 6. Once SMTP is saved, in **Authentication > Email Templates**, paste
-   `supabase/templates/magic_link.html` into **Magic Link**, **Confirm signup** and **Change Email
-   Address**, with the subject `Your Rerun code`. Rerun signs in with a 6-digit code, and the default
+   `supabase/templates/magic_link.html` into **Magic Link** and **Confirm signup**, and
+   `supabase/templates/email_change.html` into **Change Email Address**, all with the subject
+   `Your Rerun code`. Rerun signs in with a 6-digit code, and the default
    templates only carry a link. Set **Email OTP Expiration** to `900`.
 7. In **Authentication > URL Configuration**, set the **Site URL** to `NEXT_PUBLIC_APP_URL`.
+8. In **Authentication > Hooks**, add a **Before User Created** hook of type **Postgres**: schema
+   `public`, function `before_user_created`. It refuses accounts that Rerun did not open itself.
 
 ## 5. Fill the rest of `.env`
 
@@ -123,8 +126,8 @@ Without it, nothing is emailed except the sign-in codes Supabase sends.
 node scripts/self-host-check.mjs
 ```
 
-It generates the remaining secrets, asks Supabase whether the schema is in place and the secret
-key is the right one, and prints the exact start command. When it stops, its message says what to
+It generates the remaining secrets, asks Supabase whether the schema is in place, the secret
+key is the right one and Confirm email is on, and prints the exact start command. When it stops, its message says what to
 fix: do that and run it again. Then run the start command. With
 Supabase on this computer it is:
 

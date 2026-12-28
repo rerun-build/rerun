@@ -42,10 +42,11 @@ Pick one. The first is simpler to keep running, the second is the full open sour
 
     4. In **Authentication > Sign In / Providers**, leave **Allow anonymous sign-ins** off and keep **Confirm email** on. Every page of Rerun asks for an account: a visitor signs in or signs up first, then answers a few questions about their company and picks the board or the classic view before landing in the app.
     5. In **Authentication > Emails > SMTP Settings**, turn on **Custom SMTP** and enter your SMTP server. This step is required: on the Free plan, a project that keeps Supabase's own mailer cannot edit its email templates, so the email arrives without the code. That mailer also sends only 2 emails an hour, and only to the members of your Supabase organization.
-    6. Once SMTP is saved, in **Authentication > Email Templates**, paste the content of `supabase/templates/magic_link.html` from your clone into **Magic Link**, **Confirm signup** and **Change Email Address**, with the subject `Your Rerun code`. Rerun signs people in with a 6-digit code, and Supabase's default templates only carry a link.
+    6. Once SMTP is saved, in **Authentication > Email Templates**, paste the content of `supabase/templates/magic_link.html` from your clone into **Magic Link** and **Confirm signup**, and the content of `supabase/templates/email_change.html` into **Change Email Address**, all with the subject `Your Rerun code`. Rerun signs people in with a 6-digit code, and Supabase's default templates only carry a link.
     7. In **Authentication > URL Configuration**, set the **Site URL** to the address people open, the same as `NEXT_PUBLIC_APP_URL` below.
+    8. In **Authentication > Hooks**, add a **Before User Created** hook of type **Postgres**, with the schema `public` and the function `before_user_created`. Rerun opens email accounts itself and asks Supabase for the code: the hook refuses the accounts opened by Supabase's public signup, anonymous ones and the email domains you block.
 
-    The template carries the code (`{{ .Token }}`) and a sign-in link, in the language of the account: English, French, Spanish, Portuguese, German, Turkish, Arabic, Simplified Chinese, Traditional Chinese (Taiwan), Hebrew, Korean, Romanian, Ukrainian, Dutch, Vietnamese, Japanese, Italian, Russian or Bulgarian, read from the `locale` the app writes on the account, English otherwise. It says the code works for 15 minutes: set **Email OTP Expiration** to `900` seconds in the email provider settings to match, and keep **Email OTP Length** at 6.
+    The templates carry the code (`{{ .Token }}`), plus a sign-in link except for a change of address, in the language of the account: English, French, Spanish, Portuguese, German, Turkish, Arabic, Simplified Chinese, Traditional Chinese (Taiwan), Hebrew, Korean, Romanian, Ukrainian, Dutch, Vietnamese, Japanese, Italian, Russian or Bulgarian, read from the `locale` the app writes on the account, English otherwise. It says the code works for 15 minutes: set **Email OTP Expiration** to `900` seconds in the email provider settings to match, and keep **Email OTP Length** at 6.
 
     Fill `.env` with what you copied:
 
@@ -114,6 +115,8 @@ Pick one. The first is simpler to keep running, the second is the full open sour
           GOTRUE_MAILER_TEMPLATES_CONFIRMATION: http://mail-templates/confirmation.html
           GOTRUE_MAILER_TEMPLATES_MAGIC_LINK: http://mail-templates/magic_link.html
           GOTRUE_MAILER_TEMPLATES_EMAIL_CHANGE: http://mail-templates/email_change.html
+          GOTRUE_HOOK_BEFORE_USER_CREATED_ENABLED: "true"
+          GOTRUE_HOOK_BEFORE_USER_CREATED_URI: pg-functions://postgres/public/before_user_created
     ```
 
     4. Start it, then point `api.example.com` at port 8000 of this server, with HTTPS, as in [On a server](#on-a-server). This check answers with the version of the auth service:
@@ -191,7 +194,7 @@ Every other variable is optional: see [Configuration](/self-host/configuration).
 node scripts/self-host-check.mjs
 ```
 
-It generates the secrets left empty (`RERUN_ENGINE_API_KEY`, `FOREMAN_HUB_TOKEN_SECRET`, `BOARD_IMAGE_SECRET`, `MOBILE_OAUTH_TICKET_SECRET`, `UNSUBSCRIBE_SECRET` and `TWO_STEP_SEAL_KEY`), checks the required values, then asks Supabase whether the schema is in place and `SUPABASE_SECRET_KEY` is the secret key. It stops with a plain message on anything only you can fix, warns when `OPENROUTER_API_KEY` is empty, and prints the exact command to start.
+It generates the secrets left empty (`RERUN_ENGINE_API_KEY`, `FOREMAN_HUB_TOKEN_SECRET`, `BOARD_IMAGE_SECRET`, `MOBILE_OAUTH_TICKET_SECRET`, `UNSUBSCRIBE_SECRET` and `TWO_STEP_SEAL_KEY`), checks the required values, then asks Supabase whether the schema is in place, `SUPABASE_SECRET_KEY` is the secret key and **Confirm email** is on. It stops with a plain message on anything only you can fix, warns when `OPENROUTER_API_KEY` is empty, and prints the exact command to start.
 
 Without it, `RERUN_ENGINE_API_KEY` stays empty and `docker compose` refuses every command, `up`, `down` and `logs` included: `RERUN_ENGINE_API_KEY is empty, run node scripts/self-host-check.mjs first`. An engine without a key would answer anyone who reaches its port.
 
