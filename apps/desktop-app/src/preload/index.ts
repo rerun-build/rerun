@@ -141,6 +141,7 @@ if (bootstrap?.audience === 'app') {
             openChat: (agentId, sessionId) => void ipcRenderer.invoke(IPC.notchIslandOpenChat, String(agentId), String(sessionId)),
             markRead: (noteId) => void ipcRenderer.invoke(IPC.notchIslandMarkRead, String(noteId)),
             ask: () => void ipcRenderer.invoke(IPC.notchIslandAsk),
+            move: (x) => void ipcRenderer.invoke(IPC.notchIslandMove, Number(x)),
         },
         batteryMotion: {
             reducesMotion: bootstrap.batteryReducesMotion === true,

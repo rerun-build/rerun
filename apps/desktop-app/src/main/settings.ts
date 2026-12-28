@@ -47,7 +47,8 @@ export type ShellSettings = {
 // `arrangements`: the order and the hidden coworkers of each server and workspace (coworker-dock-arrangement).
 export type StoredCoworkerDock = { enabled?: boolean; edge?: 'left' | 'right'; y?: number; maxHeight?: number | null; displayId?: number; collapsed?: boolean; arrangements?: unknown }
 
-export type StoredNotchIsland = { enabled?: boolean; sounds?: boolean }
+// `x`: where the person slid the bar along the top edge of a screen without a notch, 0 to 1.
+export type StoredNotchIsland = { enabled?: boolean; sounds?: boolean; x?: number }
 
 const FILE_NAME = 'settings.json'
 

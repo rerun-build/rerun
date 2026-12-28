@@ -40,20 +40,35 @@ describe('islandDisplay', () => {
 })
 
 describe('islandBounds', () => {
-    it('centres the window on the top edge of the screen, over the menu bar', () => {
-        expect(islandBounds(builtIn.bounds)).toEqual({ x: 476, y: 0, width: 560, height: 320 })
-        expect(islandBounds(external.bounds)).toEqual({ x: 1512 + 1000, y: -200, width: 560, height: 320 })
+    const notch = { width: 185, height: 32 }
+
+    it('centres the window on the notch, over the menu bar', () => {
+        expect(islandBounds(builtIn.bounds, notch)).toEqual({ x: 476, y: 0, width: 560, height: 320 })
+        expect(islandBounds(external.bounds, notch)).toEqual({ x: 1512 + 1000, y: -200, width: 560, height: 320 })
+    })
+
+    it('spans the whole top edge of a screen without a notch, for the bar to slide along it', () => {
+        expect(islandBounds(external.bounds, null)).toEqual({ x: 1512, y: -200, width: 2560, height: 320 })
     })
 
     it('never grows past a small screen', () => {
-        expect(islandBounds({ x: 0, y: 0, width: 400, height: 200 })).toEqual({ x: 0, y: 0, width: 400, height: 200 })
+        expect(islandBounds({ x: 0, y: 0, width: 400, height: 200 }, notch)).toEqual({ x: 0, y: 0, width: 400, height: 200 })
+        expect(islandBounds({ x: 0, y: 0, width: 400, height: 200 }, null)).toEqual({ x: 0, y: 0, width: 400, height: 200 })
     })
 })
 
 describe('storedNotchIsland', () => {
     it('is on with its sounds until the person turns them off', () => {
-        expect(storedNotchIsland(undefined)).toEqual({ enabled: true, sounds: true })
-        expect(storedNotchIsland({ enabled: false })).toEqual({ enabled: false, sounds: true })
-        expect(storedNotchIsland({ sounds: false })).toEqual({ enabled: true, sounds: false })
+        expect(storedNotchIsland(undefined)).toEqual({ enabled: true, sounds: true, x: 0.5 })
+        expect(storedNotchIsland({ enabled: false })).toEqual({ enabled: false, sounds: true, x: 0.5 })
+        expect(storedNotchIsland({ sounds: false })).toEqual({ enabled: true, sounds: false, x: 0.5 })
+    })
+
+    it('keeps the bar where it was slid along the top edge, in the middle until then', () => {
+        expect(storedNotchIsland({ x: 0.8 }).x).toBe(0.8)
+        expect(storedNotchIsland({ x: 3 }).x).toBe(1)
+        expect(storedNotchIsland({ x: -1 }).x).toBe(0)
+        expect(storedNotchIsland({ x: Number.NaN }).x).toBe(0.5)
+        expect(storedNotchIsland({ x: '0.2' as unknown as number }).x).toBe(0.5)
     })
 })

@@ -1,6 +1,7 @@
 import { BrowserWindow, screen, type IpcMainInvokeEvent } from 'electron'
 import { NOTCH_ISLAND_PATH, type CoworkerDockState, type NotchIslandNotch, type NotchIslandView } from '@rerun/contracts'
 import { IPC_EVENTS } from '../shared/ipc-channels'
+import { clamp01 } from './coworker-dock-placement'
 import { coworkerDockState, onCoworkerDockState, setPanelFocusable, toMainWindow } from './coworker-dock'
 import { currentServer, getMainWindow, openExternal, PRELOAD_PATH } from './main-window'
 import { islandBounds, islandDisplay, notchesOf, storedNotchIsland, type NotchIslandSettings } from './notch-island-placement'
@@ -35,7 +36,8 @@ function liveWindow(): BrowserWindow | null {
 }
 
 function view(): NotchIslandView {
-    return { state: coworkerDockState(), notch, sounds: settings().sounds, quickAskShortcut: quickAskShortcut('text') }
+    const { sounds, x } = settings()
+    return { state: coworkerDockState(), notch, sounds, quickAskShortcut: quickAskShortcut('text'), ...(notch ? {} : { x }) }
 }
 
 function sendView(): void {
@@ -45,7 +47,7 @@ function sendView(): void {
 function place(window: BrowserWindow): void {
     const placed = islandDisplay(screen.getAllDisplays(), screen.getPrimaryDisplay(), notches)
     notch = placed.notch
-    window.setBounds(islandBounds(placed.display.bounds))
+    window.setBounds(islandBounds(placed.display.bounds, placed.notch))
 }
 
 // Electron cannot tell a notch from a plain top edge: the native helper reads it, once per change of
@@ -236,5 +238,11 @@ export const notchIslandHandlers = {
     },
     ask: (event: IpcMainInvokeEvent) => {
         if (fromIsland(event)) toggleQuickAsk()
+    },
+    move: (event: IpcMainInvokeEvent, x: unknown) => {
+        const at = Number(x)
+        if (!fromIsland(event) || notch || !Number.isFinite(at)) return
+        updateSettings({ notchIsland: { ...settings(), x: clamp01(at) } })
+        sendView()
     },
 }

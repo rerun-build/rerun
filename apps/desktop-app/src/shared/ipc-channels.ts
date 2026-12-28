@@ -71,6 +71,7 @@ export const IPC = {
     notchIslandOpenChat: 'rerun-shell:notch-island:open-chat',
     notchIslandMarkRead: 'rerun-shell:notch-island:mark-read',
     notchIslandAsk: 'rerun-shell:notch-island:ask',
+    notchIslandMove: 'rerun-shell:notch-island:move',
     batteryMotionGet: 'rerun-shell:battery-motion:get',
     reduceMotionPublish: 'rerun-shell:reduce-motion:publish',
     aiPlansGet: 'rerun-shell:ai-plans:get',

@@ -1,8 +1,10 @@
 import type { NotchIslandNotch } from '@rerun/contracts'
+import { clamp01 } from './coworker-dock-placement'
 import type { StoredNotchIsland } from './settings'
 
 // Where the notch island stands, without Electron: a transparent window hung from the top edge,
-// centred on the notch, large enough for the island at its widest and its shadow. Outside the island
+// centred on the notch, large enough for the island at its widest and its shadow. On a screen without
+// a notch it spans the whole top edge, so the page can slide the bar along it. Outside the island
 // itself, clicks go through to the menu bar and the apps under it.
 
 const ISLAND_WINDOW_WIDTH = 560
@@ -11,10 +13,11 @@ const ISLAND_WINDOW_HEIGHT = 320
 type Area = { x: number; y: number; width: number; height: number }
 type DisplayLike = { id: number; bounds: Area }
 
-export type NotchIslandSettings = { enabled: boolean; sounds: boolean }
+export type NotchIslandSettings = { enabled: boolean; sounds: boolean; x: number }
 
 export function storedNotchIsland(stored: StoredNotchIsland | undefined): NotchIslandSettings {
-    return { enabled: stored?.enabled !== false, sounds: stored?.sounds !== false }
+    const x = typeof stored?.x === 'number' && Number.isFinite(stored.x) ? clamp01(stored.x) : 0.5
+    return { enabled: stored?.enabled !== false, sounds: stored?.sounds !== false, x }
 }
 
 // What the screen helper answers to `screens`: each display's id and its notch, null without one.
@@ -45,7 +48,7 @@ export function islandDisplay<D extends DisplayLike>(displays: readonly D[], pri
     return notched ? { display: notched, notch: notches.get(notched.id) ?? null } : { display: primary, notch: null }
 }
 
-export function islandBounds(bounds: Area): Area {
-    const width = Math.min(ISLAND_WINDOW_WIDTH, bounds.width)
+export function islandBounds(bounds: Area, notch: NotchIslandNotch | null): Area {
+    const width = notch ? Math.min(ISLAND_WINDOW_WIDTH, bounds.width) : bounds.width
     return { x: Math.round(bounds.x + (bounds.width - width) / 2), y: bounds.y, width, height: Math.min(ISLAND_WINDOW_HEIGHT, bounds.height) }
 }
