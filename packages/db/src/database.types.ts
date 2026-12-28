@@ -1880,6 +1880,69 @@ export type Database = {
           },
         ]
       }
+      glossary_terms: {
+        Row: {
+          aliases: string[]
+          body_mdx: string
+          content_updated_at: string
+          created_at: string
+          faq: Json
+          id: string
+          in_rerun_mdx: string
+          in_rerun_title: string
+          meta_title: string | null
+          published: boolean
+          published_at: string | null
+          related_post: string | null
+          related_terms: string[]
+          rerun_page: string
+          short_definition: string
+          slug: string
+          term: string
+          updated_at: string
+        }
+        Insert: {
+          aliases?: string[]
+          body_mdx: string
+          content_updated_at?: string
+          created_at?: string
+          faq?: Json
+          id?: string
+          in_rerun_mdx: string
+          in_rerun_title: string
+          meta_title?: string | null
+          published?: boolean
+          published_at?: string | null
+          related_post?: string | null
+          related_terms?: string[]
+          rerun_page: string
+          short_definition: string
+          slug: string
+          term: string
+          updated_at?: string
+        }
+        Update: {
+          aliases?: string[]
+          body_mdx?: string
+          content_updated_at?: string
+          created_at?: string
+          faq?: Json
+          id?: string
+          in_rerun_mdx?: string
+          in_rerun_title?: string
+          meta_title?: string | null
+          published?: boolean
+          published_at?: string | null
+          related_post?: string | null
+          related_terms?: string[]
+          rerun_page?: string
+          short_definition?: string
+          slug?: string
+          term?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       invitation_codes: {
         Row: {
           active: boolean

@@ -36,6 +36,8 @@ describe('metaLengthProblem', () => {
     it('lets a title and a description that fit in a search result through', () => {
         expect(metaLengthProblem('landingCompare.matchup.items.n8n.seo.title', 'n8n Alternative: AI Agents on Your AI Plan | Rerun')).toBeNull()
         expect(metaLengthProblem('landingPricing.seo.summary', 'x'.repeat(155))).toBeNull()
+        expect(metaLengthProblem('landingGlossary.seo.term.metaTitle', 'What Is {term}?')).toBeNull()
+        expect(metaLengthProblem('landingGlossary.seo.metaDescription', 'x'.repeat(156))).toContain('a meta description takes 155 at most')
     })
 
     it('refuses a title over 60 characters and a description over 155', () => {
@@ -61,9 +63,12 @@ describe('isPageTitleKey', () => {
         expect(isPageTitleKey('landingCompare.models.hub.seo.title')).toBe(true)
         expect(isPageTitleKey('landingPricing.lifetime.seo.title')).toBe(true)
         expect(isPageTitleKey('landingCommunity.metadata.program.title')).toBe(true)
+        expect(isPageTitleKey('landingGlossary.seo.metaTitle')).toBe(true)
+        expect(isPageTitleKey('landingGlossary.seo.term.metaTitle')).toBe(true)
     })
 
     it('leaves the headings shown on the page alone', () => {
+        expect(isPageTitleKey('landingGlossary.preview.tabTitle')).toBe(false)
         expect(isPageTitleKey('landingCommunity.program.hero.title')).toBe(false)
         expect(isPageTitleKey('landingPricing.faq.title')).toBe(false)
     })

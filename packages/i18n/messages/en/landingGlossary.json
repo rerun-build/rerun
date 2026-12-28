@@ -1,0 +1,40 @@
+{
+    "_context": {
+        "index.title": "H1 of rerun.build/glossary, two lines from the tablet up.",
+        "index.letters": "Accessible name of the row of letters under the H1, each one a link to the terms that start with it.",
+        "index.guide": "Tag on a term of the glossary that a blog post already explains: the row opens that post.",
+        "term.updated": "Under the H1 of a term page. \"date\" is the date the definition last changed, already formatted, e.g. \"December 26, 2026\". <time> marks the date for machines.",
+        "seo.term.metaTitle": "Title of a term page in search results when it has none of its own. \"term\" is the term, e.g. \"BYOK (bring your own key)\".",
+        "preview.tabTitle": "Browser tab of the private preview of a draft term page. \"title\" is the page's title."
+    },
+    "label": "Glossary",
+    "index": {
+        "title": {
+            "1": "AI agent terms,",
+            "2": "explained in plain words."
+        },
+        "line": "One short answer per term, and how each one works in Rerun.",
+        "letters": "Jump to a letter",
+        "guide": "Guide"
+    },
+    "term": {
+        "breadcrumb": "Breadcrumb",
+        "updated": "Updated <time>{date}</time>",
+        "faq": "Frequently asked questions",
+        "related": "Related terms",
+        "goDeeper": "Go deeper"
+    },
+    "preview": {
+        "tabTitle": "[Preview] {title}",
+        "banner": "Preview: this draft is not published"
+    },
+    "seo": {
+        "metaTitle": "AI Glossary: AI Agent Terms in Plain Words",
+        "metaDescription": "Plain answers to the AI agent terms you keep running into, from BYOK to company brain, each with how it works inside Rerun.",
+        "setName": "Rerun AI Glossary",
+        "home": "Home",
+        "term": {
+            "metaTitle": "What Is {term}?"
+        }
+    }
+}

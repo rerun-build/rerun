@@ -33,6 +33,7 @@ import landingCompare from './landingCompare.json'
 import landingDownload from './landingDownload.json'
 import landingFeaturePages from './landingFeaturePages.json'
 import landingFeatures from './landingFeatures.json'
+import landingGlossary from './landingGlossary.json'
 import landingHome from './landingHome.json'
 import landingIndustries from './landingIndustries.json'
 import landingIndustryPages from './landingIndustryPages.json'
@@ -77,4 +78,4 @@ import vault from './vault.json'
 import workspace from './workspace.json'
 import workspaceView from './workspaceView.json'
 
-export default { account, agent, agentSuggestions, apps, auth, billing, brain, builder, changelog, chat, chatErrors, common, computers, connections, coworkerShare, data, desktop, desktopApp, desktopShell, dialogs, emails, errors, files, foreman, kit, landingAbout, landingAffiliates, landingBlog, landingCommon, landingCommunity, landingCompare, landingDownload, landingFeaturePages, landingFeatures, landingHome, landingIndustries, landingIndustryPages, landingPlans, landingPricing, landingResources, landingSections, landingTemplates, landingUseCases, landingWhiteLabel, layout, managed, mobileAuth, mobileBilling, mobileBrain, mobileCards, mobileChat, mobileCommon, mobileConnectors, mobileCoworker, mobileHitl, mobileHome, mobileOnboarding, mobileProviders, mobileSettings, mobileSteps, notifications, onboarding, organization, publicPages, published, push, rewind, services, storage, subRuns, templates, tools, ui, usage, vault, workspace, workspaceView }
+export default { account, agent, agentSuggestions, apps, auth, billing, brain, builder, changelog, chat, chatErrors, common, computers, connections, coworkerShare, data, desktop, desktopApp, desktopShell, dialogs, emails, errors, files, foreman, kit, landingAbout, landingAffiliates, landingBlog, landingCommon, landingCommunity, landingCompare, landingDownload, landingFeaturePages, landingFeatures, landingGlossary, landingHome, landingIndustries, landingIndustryPages, landingPlans, landingPricing, landingResources, landingSections, landingTemplates, landingUseCases, landingWhiteLabel, layout, managed, mobileAuth, mobileBilling, mobileBrain, mobileCards, mobileChat, mobileCommon, mobileConnectors, mobileCoworker, mobileHitl, mobileHome, mobileOnboarding, mobileProviders, mobileSettings, mobileSteps, notifications, onboarding, organization, publicPages, published, push, rewind, services, storage, subRuns, templates, tools, ui, usage, vault, workspace, workspaceView }
