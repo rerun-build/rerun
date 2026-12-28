@@ -92,7 +92,7 @@ export const brainSkillAudienceUpdateSchema = z.object({ audience: brainSkillAud
 export const brainSkillEditorsUpdateSchema = z.object({ editors: brainSkillEditorsSchema })
 
 export function brainSkillReadOnlyError(slug: string): string {
-    return `Skill "${slug}" is shared from the Brain and is read-only here. Ask a person to change it in the Brain or to let you edit it, or create a skill of your own under another name.`
+    return `Skill "${slug}" is shared from the Brain and is read-only here. Ask a person to change it in the Brain, or to add you under Can edit on its page there, or create a skill of your own under another name.`
 }
 
 export const brainSkillJoinLockUpdateSchema = z.object({ locked: z.boolean() })

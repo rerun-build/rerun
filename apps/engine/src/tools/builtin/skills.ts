@@ -3,13 +3,14 @@ import { cp, lstat, readFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
-import { errorMessage, FOREMAN_AGENT_ID, brainSkillJoinLockedError, brainSkillReadOnlyError, connectorSkillReadOnlyError } from '@rerun/contracts'
+import { errorMessage, FOREMAN_AGENT_ID, brainSkillJoinLockedError, connectorSkillReadOnlyError } from '@rerun/contracts'
 import { parseFrontmatter } from '../../lib/frontmatter.js'
 import { SKILL_STYLE } from '../../skills/style.js'
 import { deleteSkill, deleteSkillFile, readShelfSkill, readSkill, resolveShelfSkillFile, skillExists, skillSlugFor, writeSkill, writeSkillFile, agentSkillShelf, type SkillShelf } from '../../skills/loader.js'
 import {
     brainSkillEditableBy,
     brainSkillExists,
+    brainSkillReadOnlyFor,
     brainSkillShelf,
     brainSkillUsableBy,
     deleteBrainSkillFile,
@@ -53,7 +54,7 @@ export function skillTools(ctx: RunContext): ToolSet {
     }
 
     // A write names a skill the coworker does not hold: the Brain's is shared and read-only here.
-    const notOwn = (slug: string): string => (brainSkillExists(slug) ? brainSkillReadOnlyError(slug) : `Skill not found: ${slug}`)
+    const notOwn = (slug: string): string => (brainSkillExists(slug) ? brainSkillReadOnlyFor(id, slug) : `Skill not found: ${slug}`)
 
     // Where a write of the content lands: the coworker's own skill, or a skill of the Brain an admin
     // named it an editor of, changed in place so every coworker that uses it reads the new version.

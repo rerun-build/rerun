@@ -8,13 +8,13 @@ process.env.RERUN_DATA_DIR = dataDir
 
 const { describe, expect, it, beforeAll } = await import('vitest')
 const { z } = await import('zod')
-const { skillProposeTool, proposalFingerprint } = await import('./skill-propose.js')
+const { skillProposeTool, proposalFingerprint, proposalGuard } = await import('./skill-propose.js')
 const { isHitlToolName, lastStepHasHitlCall } = await import('./hitl.js')
 const { writeSkill } = await import('../../skills/loader.js')
 const { skillsDir } = await import('../../config/paths.js')
 const { listSessionSkillProposals, transitionSkillProposal } = await import('../../db/repos/skill-proposals.js')
 const { getSystemDb } = await import('../../db/systemDb.js')
-const { skillProposalInputSchema } = await import('@rerun/contracts')
+const { FOREMAN_AGENT_ID, skillProposalInputSchema } = await import('@rerun/contracts')
 
 const id = 'proposer'
 const announced: Array<{ proposalId: string; mode: string; title: string }> = []
@@ -133,6 +133,14 @@ describe('skill_propose', () => {
         const result = await propose(otherSession, { ...rule, mode: 'edit', slug: 'brand-voice' })
         expect(result).toContain('is shared from the Brain and is read-only')
         expect(await listSessionSkillProposals(id, 'session-2')).toHaveLength(0)
+    })
+
+    // RER-1765: nobody can put the Chief of Staff under Can edit, so it is pointed at update_brain_skill.
+    it('points the Chief of Staff at update_brain_skill rather than Can edit', async () => {
+        const refusal = await proposalGuard(FOREMAN_AGENT_ID, { ...rule, mode: 'edit', slug: 'brand-voice' })
+        expect(refusal).toContain('update_brain_skill')
+        expect(refusal).toContain('request_approval')
+        expect(refusal).not.toContain('Can edit')
     })
 
     it('points an editor of a skill of the Brain at skill_edit instead of a proposal', async () => {

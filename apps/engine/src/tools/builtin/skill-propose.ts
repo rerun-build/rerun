@@ -1,8 +1,8 @@
 import { createHash } from 'node:crypto'
 import { tool, type ToolSet } from 'ai'
-import { engineSlug, brainSkillReadOnlyError, connectorSkillReadOnlyError, skillProposalInputSchema, type SkillProposalInput } from '@rerun/contracts'
+import { engineSlug, connectorSkillReadOnlyError, skillProposalInputSchema, type SkillProposalInput } from '@rerun/contracts'
 import { skillExists } from '../../skills/loader.js'
-import { brainSkillEditableBy, brainSkillExists } from '../../skills/brain.js'
+import { brainSkillEditableBy, brainSkillExists, brainSkillReadOnlyFor } from '../../skills/brain.js'
 import { connectorSkillOwners } from '../../services/registry.js'
 import {
     appendSkillProposalInstruction,
@@ -46,7 +46,7 @@ export async function proposalGuard(agentId: string, input: SkillProposalInput):
         if (!input.slug) return 'An edit proposal needs the slug of the skill to change. Nothing shown.'
         if (!skillExists(agentId, input.slug)) {
             if (await brainSkillEditableBy(agentId, input.slug)) return `Skill "${input.slug}" is shared from the Brain and you can edit it: change it directly with skill_edit (or skill_update for a full rewrite). Nothing shown.`
-            return brainSkillExists(input.slug) ? brainSkillReadOnlyError(input.slug) : `No skill with slug "${input.slug}". Nothing shown.`
+            return brainSkillExists(input.slug) ? brainSkillReadOnlyFor(agentId, input.slug) : `No skill with slug "${input.slug}". Nothing shown.`
         }
         const service = (await connectorSkillOwners(agentId)).get(input.slug)
         if (service) return connectorSkillReadOnlyError(input.slug, service)

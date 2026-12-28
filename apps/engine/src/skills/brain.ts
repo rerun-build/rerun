@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { cp, mkdir, readFile, rename, rm, stat } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { z } from 'zod'
-import { brainSkillAudienceSchema, brainSkillJoinLockedError, type BrainSkill, type BrainSkillAudience, type BrainSkillRevision, type BrainSkillRevisionContent } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, brainSkillAudienceSchema, brainSkillJoinLockedError, brainSkillReadOnlyError, type BrainSkill, type BrainSkillAudience, type BrainSkillRevision, type BrainSkillRevisionContent } from '@rerun/contracts'
 import { agentSpaceId } from '../brain/boxes.js'
 import { brainSkillsDir } from '../config/paths.js'
 import { writeFileAtomic } from '../lib/atomic-write.js'
@@ -180,6 +180,13 @@ export async function brainSkillEditableBy(agentId: string, slug: string): Promi
     if (!brainSkillExists(slug)) return false
     await guardBrainSkills()
     return (await readMeta())[slug]?.editors?.includes(agentId) ?? false
+}
+
+// What an agent reads when it tries to change a skill of the Brain it may not edit. The Chief of Staff is
+// never among its editors: it changes one through the hub, once the user approved (RER-1765).
+export function brainSkillReadOnlyFor(agentId: string, slug: string): string {
+    if (agentId !== FOREMAN_AGENT_ID) return brainSkillReadOnlyError(slug)
+    return `Skill "${slug}" is shared from the Brain, and your skill_ tools only change your own skills. Change what it says with update_brain_skill, or delete it with delete_brain_skill, once the user approved it through request_approval. update_brain_skill changes its text only: its files stay as they are.`
 }
 
 // A coworker that needs a skill of the Brain takes it itself: it is named in the audience, which a

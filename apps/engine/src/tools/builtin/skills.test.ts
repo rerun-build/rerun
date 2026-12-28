@@ -302,6 +302,27 @@ describe('Brain skills', () => {
             expect(await run(name, args)).toContain('is shared from the Brain and is read-only')
         }
         expect(await run('skill_read', { slug: 'brand-voice' })).toContain('Short sentences.')
+        expect(await run('skill_edit', { slug: 'brand-voice', oldString: 'Short', newString: 'Long' })).toContain('add you under Can edit')
+    })
+
+    // RER-1765: the Chief of Staff read "ask a person to let you edit it", which no one can do for it.
+    it('points the Chief of Staff to update_brain_skill after the user approved it', async () => {
+        const { FOREMAN_AGENT_ID } = await import('@rerun/contracts')
+        const foremanTools = skillTools({ ...ctx, agent: { id: FOREMAN_AGENT_ID } })
+        for (const [name, args] of [
+            ['skill_edit', { slug: 'brand-voice', oldString: 'Short', newString: 'Long' }],
+            ['skill_update', { slug: 'brand-voice', description: 'x', body: 'x' }],
+            ['skill_delete', { slug: 'brand-voice' }],
+            ['skill_write_file', { slug: 'brand-voice', path: 'notes.md', content: 'x' }],
+            ['skill_delete_file', { slug: 'brand-voice', path: 'notes.md' }],
+        ] as const) {
+            const refusal = (await runTool(foremanTools[name], args, {})) as string
+            expect(refusal).toContain('update_brain_skill')
+            expect(refusal).toContain('request_approval')
+            expect(refusal).not.toContain('read-only')
+            expect(refusal).toContain('its files stay as they are')
+        }
+        expect(await run('skill_read', { slug: 'brand-voice' })).toContain('Short sentences.')
     })
 
     it('never hands out who added the Brain skills', async () => {
