@@ -23,6 +23,7 @@ The Vault lives on your workspace's machine. On Rerun Cloud, the entry stays dis
 | **Apps** | Apps of the library you signed in to, one entry per account, and the accounts of paid apps |
 | **MCP server** | A server of your own, by address or by command |
 | **Secret** | A key or a token your coworkers read as a variable |
+| **API** | An HTTPS API your coworkers call without a shell, with credentials they never see |
 
 The Vault opens on a column on the left, like the settings:
 
@@ -30,7 +31,7 @@ The Vault opens on a column on the left, like the settings:
 - **Discover**, open first: the **Featured** apps, then each category with five of its apps and a tile that opens the rest.
 - **Installed**, once the Vault holds something: one tile per account, server or secret, with the coworkers that use it and its status when it needs a hand, like **Signed out**. Click a tile to open it.
 - **Categories**, each with how many apps it has. A category opens on its logos going by, then a tile per app.
-- **Custom**, at the bottom, adds an [MCP server](#add-an-mcp-server) or a [secret](#add-a-secret).
+- **Custom**, at the bottom, adds an [MCP server](#add-an-mcp-server), a [secret](#add-a-secret) or an [API](#add-an-api).
 
 Each app tile reads **Connect** when the Vault holds no account of it, and **Manage**, with a green dot, when it does. On a narrow screen, the column lies across the top of the Vault and scrolls sideways. The [iPhone app](/iphone-app#what-you-can-do) has its own Vault, under **Vault and connectors** in its menu.
 
@@ -99,7 +100,7 @@ A refusal from the app itself, like a document not shared with the account, leav
 
 <Steps>
   <Step title="Find the app">
-    Pick it on **Discover** or in its category, or type its name in **Search apps**, then click **Connect**. For a server or a key of your own, click **Custom** at the bottom of the column, then **MCP server** or **Secret**.
+    Pick it on **Discover** or in its category, or type its name in **Search apps**, then click **Connect**. For a server or a key of your own, click **Custom** at the bottom of the column, then **MCP server**, **Secret** or **API**.
   </Step>
   <Step title="Sign in or fill the form">
     For an app, sign in or paste its key. A key is [tested](/agents/apps#the-connection-test) before the app shows **Connected**. Apps like Gmail, Google Drive and Outlook sign in here too, with no coworker needed. In the [desktop app](/desktop-app), the sign-in opens in your browser and the app picks it up once you approve. LinkedIn Pro and WhatsApp Pro carry a **Pro** badge and open their own window, where you connect the account and its slot: the account then opens in the Vault. See the forms below for a server or a secret.
@@ -125,6 +126,23 @@ Any app with an account can be added several times, one entry per account, and a
 Click **Add secret**.
 
 A coworker the secret is lent to is told the variable's name and the entry it comes from, not its value. It uses that variable in its commands and scripts before it asks you for a key. An MCP server the coworker registers itself cannot read it: to give a server the key, add that server to the Vault with the key in its **API key** field. An MCP server of the Vault cannot read it either: a server the machine starts by command reads only the variables of its own entry, never a secret's nor the coworker's own, so give it the key as an environment variable of its entry.
+
+### Add an API
+
+An API lets a coworker call a REST API over HTTPS on its own, without a shell, a browser or an MCP server, and without ever seeing its credentials. Click **Custom**, then **API**.
+
+| Field | What to enter |
+| --- | --- |
+| **Name** | What people and coworkers call it, like `Planning API` |
+| **Address** | Its `https://` address, like `https://api.example.com/v1`. Requests stay under it: same host, same path or below |
+| **Allowed methods** | The methods coworkers may use: `GET`, `POST`, `PUT`, `PATCH`, `DELETE`. Only `GET` is checked at first |
+| **Authentication** | **Basic** (a username and a password, or one of them alone for an API that takes its key as the username), **Bearer token**, or **None** |
+
+Click **Add API**. The entry opens: switch it on for the coworkers that should call it.
+
+A coworker holding the API calls it with its **API Request** tool: a method, a path under the address, and a body for `POST`, `PUT` and `PATCH`. Your machine adds the `Authorization` header to each request itself. The username, the password and the token are never a variable of the coworker, never in its prompt, and never in the chat: the step shows `Authorization: Basic ••••••`, and a value an API sends back is masked the same way. A request to another address or with a method you did not allow is refused before anything is sent. A redirect the API answers is shown, never followed, so the credentials never leave its address. A coworker on the [Read only](/agents/configure#presets) preset only gets `GET`. The address and its methods are shown in the entry; to change them, delete the entry and add it again. Your workspace's machine needs its latest update to keep an API.
+
+In the [mobile app](/iphone-app#what-you-can-do), **Add your own server or key** adds an API the same way.
 
 ### Add an MCP server
 

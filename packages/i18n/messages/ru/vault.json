@@ -102,7 +102,8 @@
     "addPage": {
         "title": "Добавить в Vault",
         "mcp": "MCP-сервер",
-        "secret": "Секрет"
+        "secret": "Секрет",
+        "api": "API"
     },
     "errors": {
         "changeFailed": "Не удалось сохранить изменение"
@@ -116,6 +117,22 @@
         "value": "Значение",
         "valueHint": "Оно больше не будет показано.",
         "add": "Добавить секрет"
+    },
+    "addApi": {
+        "name": "Название",
+        "namePlaceholder": "API планирования",
+        "url": "Адрес",
+        "urlHint": "Запросы отправляются только по этому адресу.",
+        "urlInvalid": "Адрес https://",
+        "methods": "Разрешённые методы",
+        "auth": "Аутентификация",
+        "authBasic": "Basic",
+        "authBearer": "Bearer-токен",
+        "authNone": "Нет",
+        "username": "Имя пользователя",
+        "password": "Пароль",
+        "token": "Токен",
+        "add": "Добавить API"
     },
     "addMcp": {
         "name": "Название",

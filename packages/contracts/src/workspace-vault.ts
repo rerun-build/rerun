@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { driveFolderPickSchema } from './drive-folders.js'
 import { paidAppSlugSchema } from './paid-app.js'
 import { authMethodSummarySchema } from './service.js'
-import { VAULT_ITEM_ID_RE, vaultItemKindSchema } from './vault.js'
+import { API_METHODS, isApiBaseUrl, VAULT_ITEM_ID_RE, vaultItemKindSchema } from './vault.js'
 
 // The workspace's Vault as the phone's "Vault and connectors" reads it: every entry, who may use it,
 // and the catalog to add an app from. Never a secret, never a token: names, labels and states only.
@@ -31,6 +31,9 @@ export const workspaceVaultEntrySchema = z.object({
     canChange: z.boolean(),
     // A server's host or a secret's variable, for the entries that are not catalog apps.
     detail: z.string().nullable(),
+    // A secret that opens an API the coworkers call without a shell (`detail` is then its host). Absent
+    // on any other entry.
+    api: z.boolean().optional(),
     // An app that asks before what a coworker posts or sends through it (X): whether it still does. Absent
     // on an app without the setting.
     askBeforeWriting: z.boolean().optional(),
@@ -115,6 +118,22 @@ export const addVaultSecretInputSchema = z.object({
     agentIds: z.array(z.string()).optional(),
 })
 export type AddVaultSecretInputView = z.infer<typeof addVaultSecretInputSchema>
+
+// An API the coworkers call without a shell: its address, the methods allowed under it, and the
+// credentials the box adds to each request, kept in the entry's secrets.
+// Basic takes a username or a password alone: many APIs read a key as the username with no password.
+const credential = z.string().min(1).max(4000)
+const basicAuthSchema = z
+    .object({ mode: z.literal('basic'), username: z.string().max(4000), password: z.string().max(4000) })
+    .refine(auth => auth.username !== '' || auth.password !== '', 'a username or a password')
+export const addVaultApiInputSchema = z.object({
+    name: z.string().trim().min(1).max(80),
+    baseUrl: z.string().trim().max(2000).refine(isApiBaseUrl, 'an https:// address without credentials, query or fragment'),
+    methods: z.array(z.enum(API_METHODS)).min(1),
+    auth: z.discriminatedUnion('mode', [z.object({ mode: z.literal('none') }), basicAuthSchema, z.object({ mode: z.literal('bearer'), token: credential })]),
+    agentIds: z.array(z.string()).optional(),
+})
+export type AddVaultApiInputView = z.infer<typeof addVaultApiInputSchema>
 
 // What adding (or keying) an app left: ready, a form still to fill, or a sign-in to run.
 export const vaultAddResultSchema = z.object({

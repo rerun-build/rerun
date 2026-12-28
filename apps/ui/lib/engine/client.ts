@@ -59,6 +59,7 @@ export {
     supportsSideQuestion,
     supportsStreamedUploads,
     supportsVault,
+    supportsVaultApi,
     supportsVaultInstance,
     supportsVaultOAuthClient,
     supportsVaultKeepScheme,

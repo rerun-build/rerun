@@ -1,9 +1,9 @@
 'use server'
 
 import { getLocale } from 'next-intl/server'
-import type { CoworkerVault, DriveFolderScope, VaultCoworker, VaultItemHealth, VaultItemSummary, VaultListing } from '@rerun/contracts'
+import { addVaultApiInputSchema, type AddVaultApiInputView, type CoworkerVault, type DriveFolderScope, type VaultCoworker, type VaultItemHealth, type VaultItemSummary, type VaultListing } from '@rerun/contracts'
 
-import { addTestedVaultMcp, addVaultSecret, addVaultService, editVaultMcp, reconfigureVaultService, creditSoldApps, vaultCatalog, type AddVaultSecretInput, type AddVaultServiceInput } from '@/app/api/_services/vault-install.service'
+import { addTestedVaultMcp, addVaultApi, addVaultSecret, addVaultService, editVaultMcp, reconfigureVaultService, creditSoldApps, vaultCatalog, type AddVaultSecretInput, type AddVaultServiceInput } from '@/app/api/_services/vault-install.service'
 import type { AddVaultMcpInput, EditVaultMcpInput, VaultAddResult, VaultCatalogApp, VaultPaidAccount } from '@/lib/vault/types'
 import { requireLightSessionActor } from '@/app/api/_auth/access'
 import { getCatalogCopy } from '@/app/api/_services/catalog-copy.service'
@@ -144,6 +144,11 @@ export async function coworkerVaultAction(agentId: string): Promise<CoworkerVaul
 export async function addVaultSecretAction(input: AddVaultSecretInput): Promise<Result<VaultItemSummary>> {
     await requireFeatureContext('vault')
     return attempt(() => addVaultSecret(input))
+}
+
+export async function addVaultApiAction(input: AddVaultApiInputView): Promise<Result<VaultItemSummary>> {
+    await requireFeatureContext('vault')
+    return attempt(() => addVaultApi(addVaultApiInputSchema.parse(input)))
 }
 
 export async function addVaultMcpAction(input: AddVaultMcpInput): Promise<Result<{ item: VaultItemSummary; test: ConnectionTest | null }>> {

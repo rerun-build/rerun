@@ -5,10 +5,12 @@ import { createVaultItem, deleteVaultItem, getVaultItem, getVaultItemMcpStatuses
 import { selectAll, selectMany } from '@/supabase/supabase-helpers'
 import { serviceManifestSchema } from '@/lib/services/manifest'
 import { fetchPublic } from '@/lib/net/public-fetch'
-import { addTestedVaultMcp, addVaultMcp, addVaultSecret, addVaultService, reconfigureVaultService, vaultCatalog } from './vault-install.service'
+import { addTestedVaultMcp, addVaultApi, addVaultMcp, addVaultSecret, addVaultService, reconfigureVaultService, vaultCatalog } from './vault-install.service'
 import { vaultServerName } from '@/lib/vault/server-name'
 import { loadManifest, toAuthMethodSummaries } from './services.service'
 import { assertManagesCoworker } from './vault.service'
+import { supportsVaultApi } from '@/lib/engine/client'
+import { addVaultApiInputSchema } from '@rerun/contracts'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectAll: vi.fn(), selectMany: vi.fn() }))
@@ -20,6 +22,7 @@ vi.mock('./services.service', () => {
 })
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: vi.fn(async () => ({ organizationId: null, name: 'Rerun' })) }))
 vi.mock('@/lib/net/public-fetch', () => ({ fetchPublic: vi.fn() }))
+vi.mock('@/lib/engine/client', async importOriginal => ({ ...(await importOriginal<object>()), supportsVaultApi: vi.fn(async () => true) }))
 vi.mock('./vault.service', async () => ({
     rethrowConflict: (await vi.importActual<typeof import('./vault.service')>('./vault.service')).rethrowConflict,
     requireManageShared: (await vi.importActual<typeof import('./vault.service')>('./vault.service')).requireManageShared,
@@ -289,6 +292,49 @@ describe('addVaultSecret', () => {
         await addVaultSecret({ name: 'Stripe key', key: ' STRIPE_API_KEY ', value: 'sk_live_1', agentIds: ['alice'] })
         expect(createVaultItem).toHaveBeenCalledWith({}, { kind: 'secret', name: 'Stripe key', env: { STRIPE_API_KEY: 'sk_live_1' }, agentIds: ['e-alice'], createdBy: 'user-1' })
         expect(assertManagesCoworker).toHaveBeenCalled()
+    })
+})
+
+describe('addVaultApi', () => {
+    const planning = { name: 'Planning API', baseUrl: 'https://api.planning.test/v1', methods: ['GET', 'POST'] as ('GET' | 'POST')[] }
+
+    it('keeps the credentials in variables of the entry, named after it, and the API beside them', async () => {
+        vi.mocked(listVaultItems).mockResolvedValue([{ envKeys: ['VAULT_PLANNING_API_USERNAME', 'VAULT_PLANNING_API_PASSWORD'] }] as never)
+        await addVaultApi({ ...planning, auth: { mode: 'basic', username: 'planner', password: 'pass' }, agentIds: ['alice'] })
+        expect(createVaultItem).toHaveBeenCalledWith({}, {
+            kind: 'secret',
+            name: 'Planning API',
+            env: { VAULT_PLANNING_API_2_USERNAME: 'planner', VAULT_PLANNING_API_2_PASSWORD: 'pass' },
+            api: { baseUrl: 'https://api.planning.test/v1', methods: ['GET', 'POST'], auth: { scheme: 'basic', usernameVar: 'VAULT_PLANNING_API_2_USERNAME', passwordVar: 'VAULT_PLANNING_API_2_PASSWORD' } },
+            agentIds: ['e-alice'],
+            createdBy: 'user-1',
+        })
+    })
+
+    it('stores a bearer token, or nothing for an API without authentication', async () => {
+        vi.mocked(listVaultItems).mockResolvedValue([])
+        await addVaultApi({ ...planning, auth: { mode: 'bearer', token: 'tok' } })
+        expect(vi.mocked(createVaultItem).mock.calls[0]![1]).toMatchObject({ env: { VAULT_PLANNING_API_TOKEN: 'tok' }, api: { auth: { scheme: 'bearer', tokenVar: 'VAULT_PLANNING_API_TOKEN' } } })
+        await addVaultApi({ ...planning, auth: { mode: 'none' } })
+        expect(vi.mocked(createVaultItem).mock.calls[1]![1]).toMatchObject({ env: {}, api: { auth: { scheme: 'none' } } })
+    })
+
+    it('keeps a key given as the username alone, without an empty password', async () => {
+        vi.mocked(listVaultItems).mockResolvedValue([])
+        await addVaultApi({ ...planning, auth: { mode: 'basic', username: 'sk_live_key', password: '' } })
+        expect(vi.mocked(createVaultItem).mock.calls[0]![1]).toMatchObject({ env: { VAULT_PLANNING_API_USERNAME: 'sk_live_key' }, api: { auth: { scheme: 'basic', usernameVar: 'VAULT_PLANNING_API_USERNAME', passwordVar: 'VAULT_PLANNING_API_PASSWORD' } } })
+        expect(vi.mocked(createVaultItem).mock.calls[0]![1].env).not.toHaveProperty('VAULT_PLANNING_API_PASSWORD')
+    })
+
+    it('refuses an API in Basic with neither a username nor a password', () => {
+        expect(addVaultApiInputSchema.safeParse({ ...planning, auth: { mode: 'basic', username: '', password: '' } }).success).toBe(false)
+        expect(addVaultApiInputSchema.safeParse({ ...planning, auth: { mode: 'basic', username: 'key', password: '' } }).success).toBe(true)
+    })
+
+    it('refuses on a machine that would hand the credentials to the shell', async () => {
+        vi.mocked(supportsVaultApi).mockResolvedValueOnce(false)
+        await expect(addVaultApi({ ...planning, auth: { mode: 'none' } })).rejects.toMatchObject({ code: 'vaultApiUnsupported' })
+        expect(createVaultItem).not.toHaveBeenCalled()
     })
 })
 

@@ -121,7 +121,8 @@
     "addPage": {
         "title": "Add to the Vault",
         "mcp": "MCP server",
-        "secret": "Secret"
+        "secret": "Secret",
+        "api": "API"
     },
     "errors": {
         "changeFailed": "Couldn't save the change"
@@ -135,6 +136,22 @@
         "value": "Value",
         "valueHint": "It is never shown again.",
         "add": "Add secret"
+    },
+    "addApi": {
+        "name": "Name",
+        "namePlaceholder": "Planning API",
+        "url": "Address",
+        "urlHint": "Requests stay under this address.",
+        "urlInvalid": "An https:// address",
+        "methods": "Allowed methods",
+        "auth": "Authentication",
+        "authBasic": "Basic",
+        "authBearer": "Bearer token",
+        "authNone": "None",
+        "username": "Username",
+        "password": "Password",
+        "token": "Token",
+        "add": "Add API"
     },
     "addMcp": {
         "name": "Name",

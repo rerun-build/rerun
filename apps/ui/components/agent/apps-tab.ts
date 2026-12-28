@@ -1,6 +1,7 @@
 import { vaultAccountLabel, type VaultItemSummary } from '@rerun/contracts'
 
 import type { AgentServiceStatus, CustomMcpServer, CustomMcpStatus, InstalledService } from '@/lib/services/types'
+import { customEntryDetail } from '@/components/vault/vault-text'
 
 // `unknown`: a custom server the engine could not probe, drawn without a status rather than a guess.
 export type TileStatus = AgentServiceStatus | 'unknown'
@@ -38,7 +39,7 @@ export function toTiles(installed: InstalledService[], custom: CustomMcpServer[]
             key: `vault:${item.id}`,
             slug: item.slug ?? null,
             name: item.name,
-            account: item.kind === 'secret' ? item.envKeys.join(', ') : vaultAccountLabel(item),
+            account: item.kind === 'secret' ? customEntryDetail(item) : vaultAccountLabel(item),
             status: item.status,
             item,
         })),

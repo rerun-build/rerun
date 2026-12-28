@@ -31,6 +31,8 @@ import type { VaultCatalogApp } from '@/lib/vault/types'
 import { showsConnectionHealth, VaultConnectionHealth, type VaultHealthRun } from './VaultConnectionHealth'
 import { VaultCoworkersGroup } from './VaultCoworkersGroup'
 import { VaultMcpServerGroup } from './VaultMcpServerGroup'
+import { VaultApiGroup } from './VaultApiGroup'
+import { customEntryDetail } from './vault-text'
 import { VaultApprovalGroup } from './VaultApprovalGroup'
 import { VaultEntryDriveAccess } from './VaultDriveAccess'
 import { VaultCreditBillingGroup } from './VaultCreditBillingGroup'
@@ -105,7 +107,8 @@ export function VaultEntryDetail({ entry, listing, app, iconOf, accounts, onOpen
             <VaultApprovalGroup entry={entry} changeReason={changeReason(entry, t)} onChanged={onChanged} />
             <VaultEntryDriveAccess entry={entry} changeReason={changeReason(entry, t)} onChanged={onChanged} />
             {health && showsConnectionHealth(entry) && <VaultConnectionHealth entry={entry} {...health} />}
-            {entry.envKeys.length > 0 && <VariablesGroup entry={entry} onChanged={onChanged} onTestChange={onTestChange} />}
+            {entry.api && <VaultApiGroup api={entry.api} />}
+            {entry.envKeys.length > 0 && !entry.api && <VariablesGroup entry={entry} onChanged={onChanged} onTestChange={onTestChange} />}
         </VaultAppDetail>
     )
 }
@@ -161,7 +164,7 @@ type EntryRenameProps = { entry: VaultEntryView; listing: VaultListing; onChange
 export function VaultEntrySubtitle({ entry, listing, onChanged }: EntryRenameProps) {
     const t = useTranslations('vault')
     const rename = useEntryRename(entry, onChanged)
-    if (entry.kind !== 'service') return entry.label || entry.envKeys.join(', ') || null
+    if (entry.kind !== 'service') return entry.label || customEntryDetail(entry) || null
     const label = vaultAccountLabel(entry)
     const reason = !listing.canRename ? t('reasons.updateBox') : changeReason(entry, t)
 

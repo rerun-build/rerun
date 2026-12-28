@@ -102,7 +102,8 @@
     "addPage": {
         "title": "Vaultに追加",
         "mcp": "MCPサーバー",
-        "secret": "シークレット"
+        "secret": "シークレット",
+        "api": "API"
     },
     "errors": {
         "changeFailed": "変更を保存できませんでした"
@@ -116,6 +117,22 @@
         "value": "値",
         "valueHint": "再表示されることはありません。",
         "add": "シークレットを追加"
+    },
+    "addApi": {
+        "name": "名前",
+        "namePlaceholder": "企画用API",
+        "url": "アドレス",
+        "urlHint": "リクエストはこのアドレス配下に限られます。",
+        "urlInvalid": "https://で始まるアドレスを入力してください",
+        "methods": "許可するメソッド",
+        "auth": "認証",
+        "authBasic": "Basic",
+        "authBearer": "Bearerトークン",
+        "authNone": "なし",
+        "username": "ユーザー名",
+        "password": "パスワード",
+        "token": "トークン",
+        "add": "APIを追加"
     },
     "addMcp": {
         "name": "名前",

@@ -102,7 +102,8 @@
     "addPage": {
         "title": "Thêm vào Vault",
         "mcp": "Máy chủ MCP",
-        "secret": "Secret"
+        "secret": "Secret",
+        "api": "API"
     },
     "errors": {
         "changeFailed": "Không lưu được thay đổi"
@@ -116,6 +117,22 @@
         "value": "Giá trị",
         "valueHint": "Giá trị sẽ không hiển thị lại.",
         "add": "Thêm secret"
+    },
+    "addApi": {
+        "name": "Tên",
+        "namePlaceholder": "API lập kế hoạch",
+        "url": "Địa chỉ",
+        "urlHint": "Các yêu cầu chỉ được gửi trong địa chỉ này.",
+        "urlInvalid": "Địa chỉ bắt đầu bằng https://",
+        "methods": "Phương thức được phép",
+        "auth": "Xác thực",
+        "authBasic": "Basic",
+        "authBearer": "Bearer token",
+        "authNone": "Không có",
+        "username": "Tên đăng nhập",
+        "password": "Mật khẩu",
+        "token": "Token",
+        "add": "Thêm API"
     },
     "addMcp": {
         "name": "Tên",

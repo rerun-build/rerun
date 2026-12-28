@@ -102,7 +102,8 @@
     "addPage": {
         "title": "Vault'a ekle",
         "mcp": "MCP sunucusu",
-        "secret": "Gizli anahtar"
+        "secret": "Gizli anahtar",
+        "api": "API"
     },
     "errors": {
         "changeFailed": "Değişiklik kaydedilemedi"
@@ -116,6 +117,22 @@
         "value": "Değer",
         "valueHint": "Bir daha asla gösterilmez.",
         "add": "Gizli anahtar ekle"
+    },
+    "addApi": {
+        "name": "Ad",
+        "namePlaceholder": "Planlama API'si",
+        "url": "Adres",
+        "urlHint": "İstekler bu adresin altında kalır.",
+        "urlInvalid": "https:// ile başlayan bir adres",
+        "methods": "İzin verilen yöntemler",
+        "auth": "Kimlik doğrulama",
+        "authBasic": "Temel",
+        "authBearer": "Bearer token",
+        "authNone": "Yok",
+        "username": "Kullanıcı adı",
+        "password": "Parola",
+        "token": "Token",
+        "add": "API ekle"
     },
     "addMcp": {
         "name": "Ad",

@@ -1,4 +1,6 @@
-import type { VaultEntryView } from '@rerun/contracts'
+import type { VaultEntryView, VaultItemSummary } from '@rerun/contracts'
+
+import { GlobeIcon, KeyIcon, ServerIcon } from '@/lib/icons'
 
 type VaultGroup = 'apps' | 'mcp' | 'secrets'
 
@@ -6,6 +8,17 @@ export function vaultGroupOf(entry: Pick<VaultEntryView, 'kind'>): VaultGroup {
     if (entry.kind === 'mcp') return 'mcp'
     if (entry.kind === 'secret') return 'secrets'
     return 'apps'
+}
+
+// The icon of an entry that is not an app of the catalog.
+export function customEntryIcon(entry: Pick<VaultItemSummary, 'kind' | 'api'>) {
+    if (entry.api) return GlobeIcon
+    return entry.kind === 'secret' ? KeyIcon : ServerIcon
+}
+
+// The line under an entry that is not an app of the catalog: an API's host, never its variables.
+export function customEntryDetail(entry: Pick<VaultItemSummary, 'api' | 'envKeys'>): string {
+    return entry.api ? new URL(entry.api.baseUrl).host : entry.envKeys.join(', ')
 }
 
 const SHOWN_NAMES = 2
@@ -38,8 +51,8 @@ export function coworkerFaces(entry: Pick<VaultEntryView, 'sharedWithAll' | 'cow
     return { everyone: false, ids, more: entry.coworkers.length - ids.length + entry.hiddenCoworkers }
 }
 
-export function matchesVaultQuery(entry: Pick<VaultEntryView, 'name' | 'label' | 'customLabel' | 'slug' | 'envKeys' | 'coworkers'>, query: string): boolean {
+export function matchesVaultQuery(entry: Pick<VaultEntryView, 'name' | 'label' | 'customLabel' | 'slug' | 'envKeys' | 'coworkers' | 'api'>, query: string): boolean {
     const q = query.trim().toLowerCase()
     if (!q) return true
-    return [entry.name, entry.label ?? '', entry.customLabel ?? '', entry.slug ?? '', ...entry.envKeys, ...entry.coworkers.map(c => c.name)].some(text => text.toLowerCase().includes(q))
+    return [entry.name, entry.label ?? '', entry.customLabel ?? '', entry.slug ?? '', entry.api?.baseUrl ?? '', ...entry.envKeys, ...entry.coworkers.map(c => c.name)].some(text => text.toLowerCase().includes(q))
 }

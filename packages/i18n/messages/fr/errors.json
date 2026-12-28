@@ -534,6 +534,7 @@
     "vaultMethodUnsupported": "Cette app ne peut pas être gardée dans le Vault. Connectez-la depuis l'onglet Apps d'un coworker.",
     "vaultRenameUnsupported": "La machine de votre workspace ne peut pas encore renommer un compte. Elle le pourra après sa prochaine mise à jour.",
     "vaultOAuthClientUnsupported": "La machine de votre workspace ne peut pas encore garder votre propre app OAuth. Elle le pourra après sa prochaine mise à jour.",
+    "vaultApiUnsupported": "La machine de votre workspace ne peut pas encore appeler une API depuis le Vault. Elle le pourra avec sa prochaine mise à jour.",
     "vaultTestUnsupported": "La machine de votre workspace ne peut pas encore tester une connexion. Elle le pourra après sa prochaine mise à jour.",
     "vaultTestNothingToDial": "{name} tourne sur la machine de votre workspace : il n'y a pas de serveur à tester d'ici.",
     "vaultConflictEveryone": "Chaque coworker reçoit déjà {name} d'une autre entrée du Vault partagée avec tous",

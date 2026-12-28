@@ -12,7 +12,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { ScrollFade } from '@rerun/ui/primitives'
 import { useCatalogServices } from '@/hooks/useCatalogServices'
 import { RefusalError, useThrownText } from '@/hooks/useErrorText'
-import { KeyIcon, LockKeyholeIcon, PlusIcon, SearchIcon, ServerIcon } from '@/lib/icons'
+import { LockKeyholeIcon, PlusIcon, SearchIcon } from '@/lib/icons'
 import { resolveServiceIcon, serviceIconProps } from '@/lib/services/icons'
 import { NO_CATALOG_FILTERS, isPremiumApp, passesCatalogFilters } from '@/lib/services/catalog-filters'
 import { Badge } from '@rerun/ui/primitives'
@@ -27,7 +27,7 @@ import type { VaultCatalogApp, VaultPaidAccount } from '@/lib/vault/types'
 import { showsConnectionHealth, VaultHealthBadge } from './VaultConnectionHealth'
 import { neverSignedIn, type VaultEntryHealth, type VaultTestStage } from '@/lib/vault/health'
 import type { VaultUsage } from './VaultCoworkerFaces'
-import { vaultGroupOf } from './vault-text'
+import { customEntryIcon, vaultGroupOf } from './vault-text'
 import type { AppSlug } from '@/lib/apps/types'
 import { appInfo } from '@/lib/apps/catalog'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
@@ -137,7 +137,7 @@ export function VaultPanel({ listing: loaded, paid = [], error, onChanged, loadC
     const iconOf = (entry: VaultEntryView, size: 'xs' | 'sm' | 'md' = 'sm') => {
         const row = entry.slug ? services.get(entry.slug) : undefined
         if (row) return <Icon {...serviceIconProps(row.icon, row.category)} size={size} />
-        return <Icon icon={entry.kind === 'secret' ? KeyIcon : ServerIcon} size={size} />
+        return <Icon icon={customEntryIcon(entry)} size={size} />
     }
 
     const [pickedSection, setSection] = useState<VaultSection>('discover')
@@ -409,7 +409,7 @@ function useVaultListItems({ listing, paid, iconOf, onOpen, onOpenPaid, running 
             appKey: entry.slug ?? entry.id,
             app: entry.name,
             account: entry.kind === 'service' ? vaultAccountLabel(entry) : undefined,
-            kindLabel: entry.kind === 'mcp' ? t('addPage.mcp') : t('addPage.secret'),
+            kindLabel: entry.kind === 'mcp' ? t('addPage.mcp') : entry.api ? t('addPage.api') : t('addPage.secret'),
             icon: (size: 'xs' | 'sm' | 'md') => iconOf(entry, size),
             status: <VaultStatusBadge entry={entry} running={!!running[entry.id]} />,
             attention: entry.status !== 'active' || !!entry.health?.lostAt,

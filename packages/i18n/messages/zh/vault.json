@@ -102,7 +102,8 @@
     "addPage": {
         "title": "添加到 Vault",
         "mcp": "MCP 服务器",
-        "secret": "密钥"
+        "secret": "密钥",
+        "api": "API"
     },
     "errors": {
         "changeFailed": "无法保存更改"
@@ -116,6 +117,22 @@
         "value": "值",
         "valueHint": "它不会再次显示。",
         "add": "添加密钥"
+    },
+    "addApi": {
+        "name": "名称",
+        "namePlaceholder": "规划 API",
+        "url": "地址",
+        "urlHint": "请求将保持在此地址之下。",
+        "urlInvalid": "请输入 https:// 开头的地址",
+        "methods": "允许的方法",
+        "auth": "身份验证",
+        "authBasic": "基本认证",
+        "authBearer": "Bearer 令牌",
+        "authNone": "无",
+        "username": "用户名",
+        "password": "密码",
+        "token": "令牌",
+        "add": "添加 API"
     },
     "addMcp": {
         "name": "名称",

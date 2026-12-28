@@ -25,6 +25,7 @@ const hostOf = (url: string | undefined) => {
 }
 
 function detailOf(entry: VaultEntryView): string | null {
+    if (entry.api) return hostOf(entry.api.baseUrl)
     if (entry.kind === 'secret') return entry.envKeys.join(', ') || null
     if (entry.kind === 'mcp') return hostOf(entry.oauth?.url ?? entry.mcpServers.find(server => server.url)?.url)
     return null
@@ -45,6 +46,7 @@ function toVaultEntryView(entry: VaultEntryView, icons: Map<string, string | nul
         hiddenCoworkers: entry.hiddenCoworkers,
         canChange: entry.canChange,
         detail: detailOf(entry),
+        ...(entry.api ? { api: true } : {}),
         ...askBeforeWritingOf(entry),
         ...(entry.driveFolders === undefined || (!scopesOneDrive && entry.composio?.toolkit === ONEDRIVE_TOOLKIT) ? {} : { driveFolders: entry.driveFolders }),
     }

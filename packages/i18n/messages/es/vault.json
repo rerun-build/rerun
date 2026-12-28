@@ -102,7 +102,8 @@
     "addPage": {
         "title": "Añadir al Vault",
         "mcp": "Servidor MCP",
-        "secret": "Secreto"
+        "secret": "Secreto",
+        "api": "API"
     },
     "errors": {
         "changeFailed": "No se pudo guardar el cambio"
@@ -116,6 +117,22 @@
         "value": "Valor",
         "valueHint": "No se vuelve a mostrar nunca.",
         "add": "Añadir secreto"
+    },
+    "addApi": {
+        "name": "Nombre",
+        "namePlaceholder": "API de planificación",
+        "url": "Dirección",
+        "urlHint": "Las solicitudes van bajo esta URL.",
+        "urlInvalid": "Una dirección https://",
+        "methods": "Métodos permitidos",
+        "auth": "Autenticación",
+        "authBasic": "Básica",
+        "authBearer": "Token Bearer",
+        "authNone": "Ninguna",
+        "username": "Usuario",
+        "password": "Contraseña",
+        "token": "Token",
+        "add": "Añadir API"
     },
     "addMcp": {
         "name": "Nombre",

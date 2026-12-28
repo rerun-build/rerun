@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { paidAppFlags } from '@rerun/cloud/apps.server'
-import { bestEffort, mcpPlaceholderNames, type SecretVaultTarget, type VaultItemSummary, VAULT_ENTRY_NAME_MAX } from '@rerun/contracts'
+import { bestEffort, mcpPlaceholderNames, trimEndMatching, type AddVaultApiInputView, type SecretVaultTarget, type VaultApiAuth, type VaultItemSummary, VAULT_ENTRY_NAME_MAX } from '@rerun/contracts'
 
 import { AccessDeniedError, signerIdOf, type Actor } from '@/app/api/_auth/access'
 import { appInfo } from '@/lib/apps/catalog'
@@ -30,7 +30,7 @@ import { composioProjectOf } from '@/lib/composio/project'
 import { type Edition, manifestForEdition, workspaceEdition } from '@/lib/services/editions'
 import { refuseMaskedKey, testConnection } from './connection-test.service'
 import type { EngineConnection } from '@/lib/engine/types'
-import { supportsVaultKeepScheme, supportsVaultOAuthClient } from '@/lib/engine/client'
+import { supportsVaultApi, supportsVaultKeepScheme, supportsVaultOAuthClient } from '@/lib/engine/client'
 import { AppError } from '@/lib/i18n/action-error'
 
 export type AddVaultServiceInput = {
@@ -226,6 +226,49 @@ async function addVaultSecrets(input: { name: string; env: Record<string, string
             agentIds: coworkers.map(c => c.engineAgentId),
             ...(input.sharedWithAll ? { sharedWithAll: true } : {}),
             createdBy,
+        }),
+    )
+    recordVaultAdded(ctx, item)
+    return item
+}
+
+// The first `VAULT_<NAME>` no entry of the Vault holds a variable under, so two APIs of one name never
+// clash on a coworker holding both.
+function freeVariablePrefix(name: string, taken: Set<string>): string {
+    const base = trimEndMatching(entryVariable(name, ''), /_/).slice(0, 100)
+    for (let n = 1; ; n++) {
+        const prefix = n === 1 ? base : `${base}_${n}`
+        if (![...taken].some(key => key.startsWith(`${prefix}_`))) return prefix
+    }
+}
+
+function apiAuthOf(auth: AddVaultApiInputView['auth'], prefix: string): { auth: VaultApiAuth; env: Record<string, string> } {
+    if (auth.mode === 'basic') {
+        // Only what was typed: a key given as the username alone leaves no empty password behind.
+        const env = Object.fromEntries([[`${prefix}_USERNAME`, auth.username], [`${prefix}_PASSWORD`, auth.password]].filter(([, value]) => value !== ''))
+        return { auth: { scheme: 'basic', usernameVar: `${prefix}_USERNAME`, passwordVar: `${prefix}_PASSWORD` }, env }
+    }
+    if (auth.mode === 'bearer') return { auth: { scheme: 'bearer', tokenVar: `${prefix}_TOKEN` }, env: { [`${prefix}_TOKEN`]: auth.token } }
+    return { auth: { scheme: 'none' }, env: {} }
+}
+
+// An API the attached coworkers call with `api_request`: the box adds its credentials to each request
+// and never hands them to a shell. A box without `vault.api` would drop the API and put them there.
+export async function addVaultApi(input: AddVaultApiInputView, actor?: Actor): Promise<VaultItemSummary> {
+    const ctx = await vaultContext(actor)
+    await assertCanAdd(ctx.actor)
+    if (!(await supportsVaultApi(ctx.conn))) throw new AppError('vaultApiUnsupported')
+    const coworkers = await Promise.all((input.agentIds ?? []).map(id => assertManagesCoworker(ctx, id)))
+    const taken = new Set((await listVaultItems(ctx.conn)).flatMap(item => item.envKeys))
+    const { auth, env } = apiAuthOf(input.auth, freeVariablePrefix(input.name, taken))
+    const item = await rethrowConflict(ctx, () =>
+        createVaultItem(ctx.conn, {
+            kind: 'secret',
+            name: input.name,
+            env,
+            api: { baseUrl: input.baseUrl, methods: input.methods, auth },
+            agentIds: coworkers.map(c => c.engineAgentId),
+            createdBy: signerIdOf(ctx.actor),
         }),
     )
     recordVaultAdded(ctx, item)

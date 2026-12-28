@@ -102,7 +102,8 @@
     "addPage": {
         "title": "新增到 Vault",
         "mcp": "MCP 伺服器",
-        "secret": "密鑰"
+        "secret": "密鑰",
+        "api": "API"
     },
     "errors": {
         "changeFailed": "無法儲存變更"
@@ -116,6 +117,22 @@
         "value": "值",
         "valueHint": "之後不會再顯示。",
         "add": "新增密鑰"
+    },
+    "addApi": {
+        "name": "名稱",
+        "namePlaceholder": "規劃 API",
+        "url": "位址",
+        "urlHint": "請求會限定在此位址之下。",
+        "urlInvalid": "請輸入 https:// 位址",
+        "methods": "允許的方法",
+        "auth": "驗證方式",
+        "authBasic": "基本驗證",
+        "authBearer": "Bearer 權杖",
+        "authNone": "無",
+        "username": "使用者名稱",
+        "password": "密碼",
+        "token": "權杖",
+        "add": "新增 API"
     },
     "addMcp": {
         "name": "名稱",

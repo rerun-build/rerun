@@ -102,7 +102,8 @@
     "addPage": {
         "title": "Toevoegen aan de Vault",
         "mcp": "MCP-server",
-        "secret": "Secret"
+        "secret": "Secret",
+        "api": "API"
     },
     "errors": {
         "changeFailed": "Kan de wijziging niet opslaan"
@@ -116,6 +117,22 @@
         "value": "Waarde",
         "valueHint": "Het wordt nooit meer getoond.",
         "add": "Secret toevoegen"
+    },
+    "addApi": {
+        "name": "Naam",
+        "namePlaceholder": "Planning-API",
+        "url": "Adres",
+        "urlHint": "Verzoeken blijven onder dit adres.",
+        "urlInvalid": "Een https://-adres",
+        "methods": "Toegestane methoden",
+        "auth": "Authenticatie",
+        "authBasic": "Basic",
+        "authBearer": "Bearer-token",
+        "authNone": "Geen",
+        "username": "Gebruikersnaam",
+        "password": "Wachtwoord",
+        "token": "Token",
+        "add": "API toevoegen"
     },
     "addMcp": {
         "name": "Naam",

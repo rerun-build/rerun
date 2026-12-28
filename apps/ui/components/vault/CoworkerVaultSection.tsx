@@ -13,9 +13,9 @@ import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useCatalogServices } from '@/hooks/useCatalogServices'
 import { useErrorText } from '@/hooks/useErrorText'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
-import { KeyIcon, ServerIcon } from '@/lib/icons'
 import { serviceIconProps } from '@/lib/services/icons'
 import { type CoworkerVault, vaultAccountLabel, type VaultItemSummary } from '@rerun/contracts'
+import { customEntryDetail, customEntryIcon } from './vault-text'
 
 type Change = (item: VaultItemSummary, attach: boolean) => Promise<void>
 
@@ -59,7 +59,7 @@ export function useVaultIcons(items: VaultItemSummary[]) {
     return function iconOf(item: VaultItemSummary) {
         const row = item.slug ? resolved.get(item.slug) : undefined
         if (row) return <Icon {...serviceIconProps(row.icon, row.category)} size="sm" />
-        return <Icon icon={item.kind === 'secret' ? KeyIcon : ServerIcon} size="sm" />
+        return <Icon icon={customEntryIcon(item)} size="sm" />
     }
 }
 
@@ -79,7 +79,7 @@ export function CoworkerVaultAvailable({ items, canAttach, busy, change, disable
                         key={item.id}
                         leading={iconOf(item)}
                         title={item.name}
-                        description={item.kind === 'secret' ? item.envKeys.join(', ') : vaultAccountLabel(item)}
+                        description={item.kind === 'secret' ? customEntryDetail(item) : vaultAccountLabel(item)}
                         actions={
                             <TooltipDisabledReason reason={reason}>
                                 <Button size="sm" variant="outline" disabled={!!reason || busy === item.id} onClick={() => void change(item, true)}>

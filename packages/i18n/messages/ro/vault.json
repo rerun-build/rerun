@@ -102,7 +102,8 @@
     "addPage": {
         "title": "Adăugați în Vault",
         "mcp": "Server MCP",
-        "secret": "Secret"
+        "secret": "Secret",
+        "api": "API"
     },
     "errors": {
         "changeFailed": "Modificarea nu a putut fi salvată"
@@ -116,6 +117,22 @@
         "value": "Valoare",
         "valueHint": "Nu mai este afișată niciodată.",
         "add": "Adăugați secretul"
+    },
+    "addApi": {
+        "name": "Nume",
+        "namePlaceholder": "API de planificare",
+        "url": "Adresă",
+        "urlHint": "Cererile rămân sub această adresă.",
+        "urlInvalid": "O adresă https://",
+        "methods": "Metode permise",
+        "auth": "Autentificare",
+        "authBasic": "Basic",
+        "authBearer": "Token Bearer",
+        "authNone": "Fără",
+        "username": "Nume de utilizator",
+        "password": "Parolă",
+        "token": "Token",
+        "add": "Adăugați API"
     },
     "addMcp": {
         "name": "Nume",

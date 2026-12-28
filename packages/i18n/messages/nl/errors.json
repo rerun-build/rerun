@@ -534,6 +534,7 @@
     "vaultMethodUnsupported": "Deze app kan niet in de Vault worden bewaard. Koppel hem via het tabblad Apps van een coworker.",
     "vaultRenameUnsupported": "De machine van je workspace kan nog geen account hernoemen. Dat kan na de volgende update.",
     "vaultOAuthClientUnsupported": "De machine van je workspace kan nog geen eigen OAuth-app bewaren. Dat kan na de volgende update.",
+    "vaultApiUnsupported": "De machine van je workspace kan nog geen API aanroepen vanuit de Vault. Na de volgende update lukt dat wel.",
     "vaultTestUnsupported": "De machine van je workspace kan een verbinding nog niet testen. Dat kan na de volgende update.",
     "vaultTestNothingToDial": "{name} draait op de machine van je workspace, dus er is hier geen server om te testen.",
     "vaultConflictEveryone": "Elke coworker krijgt {name} al uit een ander Vault-item dat met iedereen is gedeeld",
