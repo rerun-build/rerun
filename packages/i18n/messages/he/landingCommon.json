@@ -173,11 +173,11 @@
         "featurePages": {
             "coworkers": {
                 "label": "עמיתים",
-                "description": "נותנים לו משימה, והוא מחזיר אותה גמורה."
+                "description": "סוכני AI, משימה לכל אחד, שלומדים איך אתה עובד."
             },
             "chief-of-staff": {
                 "label": "ה-Chief of Staff",
-                "description": "אומרים מה צריך, והוא מתדרך את העמית המתאים."
+                "description": "תגיד מה צריך. הוא בונה את העמית."
             },
             "second-brain": {
                 "label": "מוח שני",
@@ -185,19 +185,19 @@
             },
             "computer-use": {
                 "label": "שימוש במחשב",
-                "description": "הוא עובד באפליקציות שלך כמו שאדם היה עובד."
+                "description": "מחשב משלו בענן, וגם ה-Mac או ה-PC שלך."
             },
             "your-computer": {
                 "label": "המחשב שלך",
                 "description": "לקשר את ה-Mac או ה-PC שלך ולקרוא לו עם # בצ׳אט."
             },
             "tools": {
-                "label": "יותר מ-{connectors} כלים",
-                "description": "Gmail, Stripe, LinkedIn, WhatsApp וכל שרת MCP."
+                "label": "{connectors}+ אפליקציות",
+                "description": "Gmail, Slack, HubSpot או שרת MCP משלך, מחברים פעם אחת."
             },
             "routines": {
                 "label": "שגרות",
-                "description": "לפי לוח זמנים או כש-webhook קורא."
+                "description": "תגיד מתי במילים פשוטות, או תן ל-webhook להפעיל."
             },
             "lead-data": {
                 "label": "נתוני לידים ו-SEO",
@@ -205,35 +205,43 @@
             },
             "desktop-app": {
                 "label": "אפליקציית מחשב",
-                "description": "שאלה מהירה מכל אפליקציה, העמיתים שלך ב-Dock."
+                "description": "Mac, Windows, Linux: לשאול ולענות מכל אפליקציה."
             },
             "mobile-app": {
                 "label": "אפליקציית מובייל",
-                "description": "iPhone, iPad ו-Android, עם ווידג׳טים."
+                "description": "iPhone, iPad ו-Android. מאשרים ישר מההתראה."
             },
             "runs-24-7": {
-                "label": "פועל 24/7, בענן",
-                "description": "שגרות ו-webhooks, גם כשהמחשב הנייד סגור."
+                "label": "פועל 24/7",
+                "description": "מכונת ענן פרטית שעובדת גם כשהמחשב הנייד סגור."
             },
             "human-in-the-loop": {
                 "label": "אדם בתהליך",
-                "description": "הם שואלים לפני כל פעולה משמעותית."
+                "description": "הוא שואל לפני שהוא שולח, מוציא כסף או מריץ פקודה."
             },
             "bring-your-own-ai": {
                 "label": "להביא AI משלך",
-                "description": "המנוי שלך ל-Claude או ל-ChatGPT, או מפתח API משלך."
+                "description": "מריצים אותם על מנוי Claude או ChatGPT שכבר משלמים עליו."
             },
             "security": {
                 "label": "אבטחה",
-                "description": "מכונה פרטית לכל סביבת עבודה, גיבויים מוצפנים כל לילה."
+                "description": "מכונה משלו, מפתחות מחוץ לצ'אט, קוד פתוח."
             },
             "workspaces": {
-                "label": "סביבות עבודה וצוות",
-                "description": "סביבת עבודה לכל עסק, כל הצוות שלך בחינם."
+                "label": "סביבות עבודה",
+                "description": "כניסה אחת, צוות AI נפרד לכל עסק."
             },
             "team": {
                 "label": "צוות",
                 "description": "הזמינו את כולם בחינם. החליטו מי יכול לעשות מה."
+            },
+            "channels": {
+                "label": "ערוצים",
+                "description": "אימייל משלו, ב-Slack שלך ובשיחות Meet שלך."
+            },
+            "api-and-mcp": {
+                "label": "API & MCP",
+                "description": "שולטים ב-Rerun מ-Claude, מ-Cursor או מכל סוכן."
             }
         },
         "industryPages": {

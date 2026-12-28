@@ -173,11 +173,11 @@
         "featurePages": {
             "coworkers": {
                 "label": "Coworker",
-                "description": "Gib einem Coworker einen Job, er liefert ihn erledigt zurück."
+                "description": "KI-Agenten mit je einer Aufgabe, die deine Arbeitsweise lernen."
             },
             "chief-of-staff": {
                 "label": "Chief of Staff",
-                "description": "Sag, was du brauchst, er instruiert den richtigen Coworker."
+                "description": "Sag, was du brauchst. Er baut den Coworker."
             },
             "second-brain": {
                 "label": "Second Brain",
@@ -185,19 +185,19 @@
             },
             "computer-use": {
                 "label": "Computernutzung",
-                "description": "Er arbeitet in deinen Apps wie ein Mensch."
+                "description": "Eigener Computer in der Cloud, plus dein Mac oder PC."
             },
             "your-computer": {
                 "label": "Dein eigener Computer",
                 "description": "Verbinde deinen Mac oder PC, ruf ihn im Chat mit # auf."
             },
             "tools": {
-                "label": "{connectors}+ Tools",
-                "description": "Gmail, Stripe, LinkedIn, WhatsApp und jeder MCP-Server."
+                "label": "{connectors}+ Apps",
+                "description": "Gmail, Slack, HubSpot oder dein eigener MCP-Server, einmal verbunden."
             },
             "routines": {
                 "label": "Routinen",
-                "description": "Nach Zeitplan oder wenn ein Webhook ruft."
+                "description": "Sag in eigenen Worten wann, oder starte per Webhook."
             },
             "lead-data": {
                 "label": "Lead- & SEO-Daten",
@@ -205,35 +205,43 @@
             },
             "desktop-app": {
                 "label": "Desktop-App",
-                "description": "Schnelle Frage aus jeder App, deine Coworker im Dock."
+                "description": "Mac, Windows, Linux: aus jeder App fragen und antworten."
             },
             "mobile-app": {
                 "label": "Mobile App",
-                "description": "iPhone, iPad und Android, mit Widgets."
+                "description": "iPhone, iPad und Android. Direkt aus der Mitteilung freigeben."
             },
             "runs-24-7": {
-                "label": "Läuft rund um die Uhr, in der Cloud",
-                "description": "Routinen und Webhooks, auch bei geschlossenem Laptop."
+                "label": "Läuft 24/7",
+                "description": "Eine private Cloud-Maschine, die bei zugeklapptem Laptop läuft."
             },
             "human-in-the-loop": {
                 "label": "Mensch im Loop",
-                "description": "Sie fragen, bevor es Folgen hat."
+                "description": "Er fragt, bevor er sendet, Geld ausgibt oder Befehle ausführt."
             },
             "bring-your-own-ai": {
                 "label": "Bring deine eigene KI mit",
-                "description": "Dein Claude- oder ChatGPT-Abo oder dein eigener API-Schlüssel."
+                "description": "Nutze dafür das Claude- oder ChatGPT-Abo, das du schon bezahlst."
             },
             "security": {
                 "label": "Sicherheit",
-                "description": "Eine private Maschine pro Workspace, nächtliche verschlüsselte Backups."
+                "description": "Eigene Maschine, Schlüssel nie im Chat, offener Code."
             },
             "workspaces": {
-                "label": "Workspaces & Team",
-                "description": "Ein Workspace pro Unternehmen, dein ganzes Team gratis."
+                "label": "Workspaces",
+                "description": "Ein Login, ein eigenes KI-Team für jedes Geschäft."
             },
             "team": {
                 "label": "Team",
                 "description": "Lade alle kostenlos ein. Leg fest, wer was darf."
+            },
+            "channels": {
+                "label": "Kanäle",
+                "description": "Eigene E-Mail, in deinem Slack und in deinen Meet-Calls."
+            },
+            "api-and-mcp": {
+                "label": "API & MCP",
+                "description": "Steuere Rerun aus Claude, Cursor oder jedem Agenten."
             }
         },
         "industryPages": {

@@ -173,11 +173,11 @@
         "featurePages": {
             "coworkers": {
                 "label": "Coworkers",
-                "description": "Geef een coworker een klus, hij levert af."
+                "description": "AI-agents, elk met één taak, die leren hoe jij werkt."
             },
             "chief-of-staff": {
                 "label": "Chief of Staff",
-                "description": "Zeg wat je nodig hebt, hij briefet de juiste coworker."
+                "description": "Zeg wat je nodig hebt. Hij bouwt de coworker."
             },
             "second-brain": {
                 "label": "Tweede brein",
@@ -185,19 +185,19 @@
             },
             "computer-use": {
                 "label": "Computergebruik",
-                "description": "Hij werkt in je apps zoals een mens dat zou doen."
+                "description": "Een eigen computer in de cloud, plus je Mac of pc."
             },
             "your-computer": {
                 "label": "Je eigen computer",
                 "description": "Koppel je Mac of pc, roep hem op met # in de chat."
             },
             "tools": {
-                "label": "{connectors}+ tools",
-                "description": "Gmail, Stripe, LinkedIn, WhatsApp en elke MCP-server."
+                "label": "{connectors}+ apps",
+                "description": "Gmail, Slack, HubSpot of je eigen MCP-server, één keer gekoppeld."
             },
             "routines": {
                 "label": "Routines",
-                "description": "Op schema of als een webhook belt."
+                "description": "Zeg wanneer in gewone taal, of start met een webhook."
             },
             "lead-data": {
                 "label": "Lead- en SEO-data",
@@ -205,35 +205,43 @@
             },
             "desktop-app": {
                 "label": "Desktop-app",
-                "description": "Snel vragen vanuit elke app, je coworkers in het dock."
+                "description": "Mac, Windows, Linux: vraag en antwoord vanuit elke app."
             },
             "mobile-app": {
                 "label": "Mobiele app",
-                "description": "iPhone, iPad en Android, met widgets."
+                "description": "iPhone, iPad en Android. Keur goed vanuit de melding."
             },
             "runs-24-7": {
-                "label": "Draait 24/7, in de cloud",
-                "description": "Routines en webhooks, ook als je laptop dicht is."
+                "label": "Draait 24/7",
+                "description": "Een eigen cloudmachine die doorwerkt met je laptop dicht."
             },
             "human-in-the-loop": {
                 "label": "Mens in de loop",
-                "description": "Ze vragen eerst bij alles wat ertoe doet."
+                "description": "Vraagt eerst voor het verzendt, uitgeeft of iets uitvoert."
             },
             "bring-your-own-ai": {
                 "label": "Neem je eigen AI mee",
-                "description": "Je Claude- of ChatGPT-abonnement, of je eigen API-sleutel."
+                "description": "Laat ze draaien op het Claude- of ChatGPT-abonnement dat je al hebt."
             },
             "security": {
                 "label": "Beveiliging",
-                "description": "Een eigen machine per workspace, versleutelde back-ups elke nacht."
+                "description": "Een eigen machine, sleutels buiten de chat, open code."
             },
             "workspaces": {
-                "label": "Workspaces en team",
-                "description": "Een workspace per bedrijf, je hele team gratis."
+                "label": "Workspaces",
+                "description": "Eén login, een apart AI-team voor elk bedrijf."
             },
             "team": {
                 "label": "Team",
                 "description": "Nodig iedereen gratis uit. Bepaal wie wat mag."
+            },
+            "channels": {
+                "label": "Kanalen",
+                "description": "Eigen e-mail, in je Slack en je Meet-gesprekken."
+            },
+            "api-and-mcp": {
+                "label": "API & MCP",
+                "description": "Stuur Rerun aan vanuit Claude, Cursor of elke agent."
             }
         },
         "industryPages": {

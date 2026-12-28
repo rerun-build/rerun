@@ -173,11 +173,11 @@
         "featurePages": {
             "coworkers": {
                 "label": "Колеги",
-                "description": "Дай му задача и ти връща свършената работа."
+                "description": "ИИ агенти, всеки с една задача, които учат как работиш."
             },
             "chief-of-staff": {
                 "label": "Chief of Staff",
-                "description": "Кажи какво ти трябва, той инструктира правилния колега."
+                "description": "Кажи какво ти трябва. Той създава колегата."
             },
             "second-brain": {
                 "label": "Втори мозък",
@@ -185,19 +185,19 @@
             },
             "computer-use": {
                 "label": "Работа с компютър",
-                "description": "Работи в твоите приложения като човек."
+                "description": "Свой компютър в облака, плюс твоя Mac или PC."
             },
             "your-computer": {
                 "label": "Твоят компютър",
                 "description": "Свържи Mac или PC и го викай с # в чата."
             },
             "tools": {
-                "label": "{connectors}+ инструмента",
-                "description": "Gmail, Stripe, LinkedIn, WhatsApp и всеки MCP сървър."
+                "label": "{connectors}+ приложения",
+                "description": "Gmail, Slack, HubSpot или твоят MCP сървър, свързани веднъж."
             },
             "routines": {
                 "label": "Рутини",
-                "description": "По график или когато уебхук извика."
+                "description": "Кажи кога с обикновени думи или стартирай с webhook."
             },
             "lead-data": {
                 "label": "Данни за клиенти и SEO",
@@ -205,35 +205,43 @@
             },
             "desktop-app": {
                 "label": "Десктоп приложение",
-                "description": "Бърз въпрос от всяко приложение, колегите ти в дока."
+                "description": "Mac, Windows, Linux: питай и отговаряй от всяко приложение."
             },
             "mobile-app": {
                 "label": "Мобилно приложение",
-                "description": "iPhone, iPad и Android, с уиджети."
+                "description": "iPhone, iPad и Android. Одобрявай направо от известието."
             },
             "runs-24-7": {
-                "label": "Работи 24/7, в облака",
-                "description": "Рутини и уебхукове, дори със затворен лаптоп."
+                "label": "Работи 24/7",
+                "description": "Лична облачна машина, която работи и при затворен лаптоп."
             },
             "human-in-the-loop": {
                 "label": "Човек в процеса",
-                "description": "Питат преди всяко важно действие."
+                "description": "Пита, преди да изпрати, похарчи или изпълни команда."
             },
             "bring-your-own-ai": {
                 "label": "Твоят собствен ИИ",
-                "description": "Планът ти за Claude или ChatGPT, или собствен API ключ."
+                "description": "Пускай ги на абонамента за Claude или ChatGPT, който вече плащаш."
             },
             "security": {
                 "label": "Сигурност",
-                "description": "Частна машина за всяко пространство, шифровани нощни копия."
+                "description": "Своя машина, ключове извън чата, отворен код."
             },
             "workspaces": {
-                "label": "Пространства и екип",
-                "description": "Пространство за всеки бизнес, целият екип безплатно."
+                "label": "Пространства",
+                "description": "Един вход и отделен ИИ екип за всеки бизнес."
             },
             "team": {
                 "label": "Екип",
                 "description": "Поканете всички безплатно. Решете кой какво може."
+            },
+            "channels": {
+                "label": "Канали",
+                "description": "Собствен имейл, в твоя Slack и в разговорите в Meet."
+            },
+            "api-and-mcp": {
+                "label": "API & MCP",
+                "description": "Управлявай Rerun от Claude, Cursor или всеки агент."
             }
         },
         "industryPages": {

@@ -173,11 +173,11 @@
         "featurePages": {
             "coworkers": {
                 "label": "الزملاء",
-                "description": "أسند إليه مهمة، فيعيدها إليك منجزة."
+                "description": "وكلاء ذكاء اصطناعي، لكلٍّ مهمة، يتعلمون أسلوب عملك."
             },
             "chief-of-staff": {
                 "label": "Chief of Staff",
-                "description": "قل ما تحتاجه، فيبلّغ الزميل المناسب."
+                "description": "قل ما تحتاجه. وهو يبني الزميل."
             },
             "second-brain": {
                 "label": "عقل ثانٍ",
@@ -185,19 +185,19 @@
             },
             "computer-use": {
                 "label": "استخدام الكمبيوتر",
-                "description": "يعمل في تطبيقاتك كما يفعل الإنسان."
+                "description": "حاسوبه الخاص في السحابة، وكذلك Mac أو PC لديك."
             },
             "your-computer": {
                 "label": "كمبيوترك الخاص",
                 "description": "اربط جهاز Mac أو PC، واستدعه بـ # في المحادثة."
             },
             "tools": {
-                "label": "أكثر من {connectors} أداة",
-                "description": "Gmail وStripe وLinkedIn وWhatsApp وأي خادم MCP."
+                "label": "{connectors}+ تطبيق",
+                "description": "Gmail أو Slack أو HubSpot أو خادم MCP الخاص بك، تربطه مرة واحدة."
             },
             "routines": {
                 "label": "الروتينات",
-                "description": "حسب جدول، أو عند استدعاء webhook."
+                "description": "حدّد الموعد بكلام عادي، أو شغّله عبر webhook."
             },
             "lead-data": {
                 "label": "بيانات العملاء وSEO",
@@ -205,35 +205,43 @@
             },
             "desktop-app": {
                 "label": "تطبيق سطح المكتب",
-                "description": "اسأل بسرعة من أي تطبيق، وزملاؤك في شريط التطبيقات."
+                "description": "Mac وWindows وLinux: اسأل وأجب من أي تطبيق."
             },
             "mobile-app": {
                 "label": "تطبيق الجوال",
-                "description": "iPhone وiPad وAndroid، مع ودجات."
+                "description": "iPhone وiPad وAndroid. وافق من الإشعار مباشرة."
             },
             "runs-24-7": {
-                "label": "يعمل 24/7، في السحابة",
-                "description": "روتينات وخطافات ويب، حتى والكمبيوتر مغلق."
+                "label": "يعمل 24/7",
+                "description": "جهاز سحابي خاص يعمل حتى وحاسوبك مغلق."
             },
             "human-in-the-loop": {
                 "label": "الإنسان في الحلقة",
-                "description": "يستأذنون قبل أي خطوة مؤثّرة."
+                "description": "يستأذنك قبل أن يرسل أو ينفق أو ينفذ أمرًا."
             },
             "bring-your-own-ai": {
                 "label": "أحضر ذكاءك الاصطناعي",
-                "description": "اشتراكك في Claude أو ChatGPT، أو مفتاح API الخاص بك."
+                "description": "شغّلهم على اشتراك Claude أو ChatGPT الذي تدفعه بالفعل."
             },
             "security": {
                 "label": "الأمان",
-                "description": "جهاز خاص لكل مساحة عمل، ونسخ احتياطية مشفّرة كل ليلة."
+                "description": "جهاز خاص، ومفاتيح خارج المحادثة، وشيفرة مفتوحة."
             },
             "workspaces": {
-                "label": "مساحات العمل والفريق",
-                "description": "مساحة عمل لكل نشاط، وفريقك كله مجانًا."
+                "label": "مساحات العمل",
+                "description": "تسجيل دخول واحد، وفريق ذكاء اصطناعي لكل نشاط."
             },
             "team": {
                 "label": "الفريق",
                 "description": "ادعُ الجميع مجانًا. وقرّر من يفعل ماذا."
+            },
+            "channels": {
+                "label": "القنوات",
+                "description": "بريده الخاص، وفي Slack ومكالمات Meet لديك."
+            },
+            "api-and-mcp": {
+                "label": "API & MCP",
+                "description": "تحكّم في Rerun من Claude أو Cursor أو أي وكيل."
             }
         },
         "industryPages": {

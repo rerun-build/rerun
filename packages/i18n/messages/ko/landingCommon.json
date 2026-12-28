@@ -173,11 +173,11 @@
         "featurePages": {
             "coworkers": {
                 "label": "동료",
-                "description": "업무를 맡기면 끝낸 결과를 가져와요."
+                "description": "한 가지씩 맡아 업무 방식을 배우는 AI 에이전트."
             },
             "chief-of-staff": {
                 "label": "Chief of Staff",
-                "description": "필요한 걸 말하면 알맞은 동료에게 전달해요."
+                "description": "필요한 걸 말하면 동료를 만들어 줘요."
             },
             "second-brain": {
                 "label": "세컨드 브레인",
@@ -185,19 +185,19 @@
             },
             "computer-use": {
                 "label": "컴퓨터 사용",
-                "description": "사람처럼 내 앱에서 일해요."
+                "description": "클라우드의 전용 컴퓨터, 그리고 내 Mac이나 PC."
             },
             "your-computer": {
                 "label": "내 컴퓨터",
                 "description": "Mac이나 PC를 연결하고 대화에서 #으로 불러요."
             },
             "tools": {
-                "label": "{connectors}개 이상의 도구",
-                "description": "Gmail, Stripe, LinkedIn, WhatsApp, 그리고 모든 MCP 서버."
+                "label": "{connectors}+개 앱",
+                "description": "Gmail, Slack, HubSpot, 내 MCP 서버까지 한 번만 연결."
             },
             "routines": {
                 "label": "루틴",
-                "description": "정해진 시간에, 또는 웹훅이 부를 때."
+                "description": "평소 말로 시간을 정하거나 webhook으로 시작해요."
             },
             "lead-data": {
                 "label": "리드 및 SEO 데이터",
@@ -205,35 +205,43 @@
             },
             "desktop-app": {
                 "label": "데스크톱 앱",
-                "description": "어떤 앱에서든 바로 질문하고, Dock에서 동료를 만나요."
+                "description": "Mac, Windows, Linux: 어느 앱에서든 묻고 답해요."
             },
             "mobile-app": {
                 "label": "모바일 앱",
-                "description": "iPhone, iPad, Android, 위젯까지."
+                "description": "iPhone, iPad, Android. 알림에서 바로 승인."
             },
             "runs-24-7": {
-                "label": "클라우드에서 연중무휴 실행",
-                "description": "노트북을 닫아도 루틴과 웹훅이 실행돼요."
+                "label": "24/7 실행",
+                "description": "노트북을 닫아도 돌아가는 전용 클라우드 머신."
             },
             "human-in-the-loop": {
                 "label": "사람의 승인",
-                "description": "중요한 일 앞에서는 먼저 물어봐요."
+                "description": "보내기, 결제, 명령 실행 전에 먼저 물어요."
             },
             "bring-your-own-ai": {
                 "label": "내 AI 사용",
-                "description": "Claude나 ChatGPT 요금제, 또는 내 API 키."
+                "description": "이미 결제 중인 Claude나 ChatGPT 요금제로 실행해요."
             },
             "security": {
                 "label": "보안",
-                "description": "워크스페이스마다 전용 머신, 매일 밤 암호화 백업."
+                "description": "전용 머신, 채팅 밖의 키, 공개된 코드."
             },
             "workspaces": {
-                "label": "워크스페이스와 팀",
-                "description": "비즈니스마다 워크스페이스 하나, 팀 전체 무료."
+                "label": "워크스페이스",
+                "description": "로그인은 하나, 사업마다 별도의 AI 팀."
             },
             "team": {
                 "label": "팀",
                 "description": "모두를 무료로 초대하세요. 누가 무엇을 할지 정하세요."
+            },
+            "channels": {
+                "label": "채널",
+                "description": "전용 이메일, 내 Slack과 Meet 통화까지."
+            },
+            "api-and-mcp": {
+                "label": "API & MCP",
+                "description": "Claude, Cursor, 어떤 에이전트로든 Rerun 제어."
             }
         },
         "industryPages": {

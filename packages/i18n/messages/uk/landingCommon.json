@@ -173,11 +173,11 @@
         "featurePages": {
             "coworkers": {
                 "label": "Колеги",
-                "description": "Дайте завдання, і колега поверне готову роботу."
+                "description": "ШІ-агенти, кожен зі своєю справою, вчаться працювати як ви."
             },
             "chief-of-staff": {
                 "label": "Chief of Staff",
-                "description": "Скажіть, що треба, і він поставить задачу потрібному колезі."
+                "description": "Скажіть, що треба. Він створить колегу."
             },
             "second-brain": {
                 "label": "Другий мозок",
@@ -185,19 +185,19 @@
             },
             "computer-use": {
                 "label": "Робота з комп'ютером",
-                "description": "Працює у ваших застосунках, як людина."
+                "description": "Власний компʼютер у хмарі, а ще ваш Mac чи PC."
             },
             "your-computer": {
                 "label": "Ваш комп'ютер",
                 "description": "Підключіть Mac чи ПК і викликайте його через # у чаті."
             },
             "tools": {
-                "label": "{connectors}+ інструментів",
-                "description": "Gmail, Stripe, LinkedIn, WhatsApp і будь-який MCP-сервер."
+                "label": "{connectors}+ застосунків",
+                "description": "Gmail, Slack, HubSpot або ваш MCP-сервер: підключіть один раз."
             },
             "routines": {
                 "label": "Рутини",
-                "description": "За розкладом або коли викликає вебхук."
+                "description": "Скажіть коли простими словами або запустіть через webhook."
             },
             "lead-data": {
                 "label": "Дані про ліди й SEO",
@@ -205,35 +205,43 @@
             },
             "desktop-app": {
                 "label": "Десктопний застосунок",
-                "description": "Швидке питання з будь-якого застосунку, колеги в доку."
+                "description": "Mac, Windows, Linux: питання й відповіді з будь-якої програми."
             },
             "mobile-app": {
                 "label": "Мобільний застосунок",
-                "description": "iPhone, iPad і Android, з віджетами."
+                "description": "iPhone, iPad та Android. Схвалюйте просто зі сповіщення."
             },
             "runs-24-7": {
-                "label": "Працює 24/7, у хмарі",
-                "description": "Рутини й вебхуки, навіть коли ноутбук закрито."
+                "label": "Працює 24/7",
+                "description": "Приватна хмарна машина працює, навіть коли ноутбук закритий."
             },
             "human-in-the-loop": {
                 "label": "Людина в процесі",
-                "description": "Перед важливими діями вони питають вас."
+                "description": "Запитає, перш ніж надіслати, витратити чи виконати команду."
             },
             "bring-your-own-ai": {
                 "label": "Ваш власний AI",
-                "description": "Ваш план Claude чи ChatGPT або власний ключ API."
+                "description": "Запускайте їх на тарифі Claude або ChatGPT, за який уже платите."
             },
             "security": {
                 "label": "Безпека",
-                "description": "Приватна машина на кожен робочий простір, щонічні зашифровані бекапи."
+                "description": "Своя машина, ключі поза чатом, відкритий код."
             },
             "workspaces": {
-                "label": "Простори й команда",
-                "description": "Простір для кожного бізнесу, уся команда безкоштовно."
+                "label": "Простори",
+                "description": "Один вхід і окрема ШІ-команда для кожного бізнесу."
             },
             "team": {
                 "label": "Команда",
                 "description": "Запрошуйте всіх безплатно. Вирішуйте, хто що може."
+            },
+            "channels": {
+                "label": "Канали",
+                "description": "Власна пошта, ваш Slack і ваші дзвінки в Meet."
+            },
+            "api-and-mcp": {
+                "label": "API & MCP",
+                "description": "Керуйте Rerun з Claude, Cursor чи будь-якого агента."
             }
         },
         "industryPages": {

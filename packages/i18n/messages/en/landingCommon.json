@@ -173,11 +173,11 @@
         "featurePages": {
             "coworkers": {
                 "label": "Coworkers",
-                "description": "Hand one a job, it brings the work back done."
+                "description": "AI agents, one job each, that learn how you work."
             },
             "chief-of-staff": {
                 "label": "Chief of Staff",
-                "description": "Say what you need, it briefs the right Coworker."
+                "description": "Say what you need. It builds the Coworker."
             },
             "second-brain": {
                 "label": "Second brain",
@@ -185,19 +185,19 @@
             },
             "computer-use": {
                 "label": "Computer use",
-                "description": "It works in your apps the way a person would."
+                "description": "Its own computer in the cloud, and your Mac or PC."
             },
             "your-computer": {
                 "label": "Your own computer",
                 "description": "Link your Mac or PC, call it with # in the chat."
             },
             "tools": {
-                "label": "{connectors}+ tools",
-                "description": "Gmail, Stripe, LinkedIn, WhatsApp and any MCP server."
+                "label": "{connectors}+ apps",
+                "description": "Gmail, Slack, HubSpot or your own MCP server, connected once."
             },
             "routines": {
                 "label": "Routines",
-                "description": "On a schedule or when a webhook calls."
+                "description": "Say when in plain words, or let a webhook start it."
             },
             "lead-data": {
                 "label": "Lead & SEO data",
@@ -205,35 +205,43 @@
             },
             "desktop-app": {
                 "label": "Desktop app",
-                "description": "Quick ask from any app, your Coworkers in the dock."
+                "description": "Mac, Windows, Linux: ask and answer from any app."
             },
             "mobile-app": {
                 "label": "Mobile app",
-                "description": "iPhone, iPad and Android, with widgets."
+                "description": "iPhone, iPad and Android. Approve from the notification."
             },
             "runs-24-7": {
-                "label": "Runs 24/7, in the cloud",
-                "description": "Routines and webhooks, even with your laptop shut."
+                "label": "Runs 24/7",
+                "description": "A private cloud machine that runs with your laptop shut."
             },
             "human-in-the-loop": {
                 "label": "Human in the loop",
-                "description": "They ask before anything consequential."
+                "description": "It asks before it sends, spends or runs a command."
             },
             "bring-your-own-ai": {
                 "label": "Bring your own AI",
-                "description": "Your Claude or ChatGPT plan, or your own API key."
+                "description": "Run them on the Claude or ChatGPT plan you already pay for."
             },
             "security": {
                 "label": "Security",
-                "description": "A private machine per workspace, encrypted nightly backups."
+                "description": "Its own machine, keys out of the chat, open code."
             },
             "workspaces": {
-                "label": "Workspaces & team",
-                "description": "A workspace per business, your whole team for free."
+                "label": "Workspaces",
+                "description": "One login, a separate AI team for each business."
             },
             "team": {
                 "label": "Team",
                 "description": "Invite everyone for free. Decide who can do what."
+            },
+            "channels": {
+                "label": "Channels",
+                "description": "Its own email, in your Slack and your Meet calls."
+            },
+            "api-and-mcp": {
+                "label": "API & MCP",
+                "description": "Drive Rerun from Claude, Cursor or any agent."
             }
         },
         "industryPages": {

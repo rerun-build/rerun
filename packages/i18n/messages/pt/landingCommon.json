@@ -173,11 +173,11 @@
         "featurePages": {
             "coworkers": {
                 "label": "Coworkers",
-                "description": "Dê uma tarefa, receba o trabalho pronto."
+                "description": "Agentes de IA, um trabalho cada, que aprendem como você trabalha."
             },
             "chief-of-staff": {
                 "label": "Chief of Staff",
-                "description": "Diga o que precisa, ele orienta o coworker certo."
+                "description": "Diga do que precisa. Ele cria o coworker."
             },
             "second-brain": {
                 "label": "Segundo cérebro",
@@ -185,19 +185,19 @@
             },
             "computer-use": {
                 "label": "Uso do computador",
-                "description": "Ele trabalha nos seus apps como uma pessoa faria."
+                "description": "Um computador próprio na nuvem, e seu Mac ou PC."
             },
             "your-computer": {
                 "label": "Seu próprio computador",
                 "description": "Conecte seu Mac ou PC e chame com # no chat."
             },
             "tools": {
-                "label": "{connectors}+ ferramentas",
-                "description": "Gmail, Stripe, LinkedIn, WhatsApp e qualquer servidor MCP."
+                "label": "{connectors}+ apps",
+                "description": "Gmail, Slack, HubSpot ou seu servidor MCP, conectados uma vez só."
             },
             "routines": {
                 "label": "Rotinas",
-                "description": "Com horário ou quando um webhook chama."
+                "description": "Diga quando com suas palavras, ou inicie por webhook."
             },
             "lead-data": {
                 "label": "Dados de leads e SEO",
@@ -205,35 +205,43 @@
             },
             "desktop-app": {
                 "label": "App desktop",
-                "description": "Pergunte rápido de qualquer app, coworkers no dock."
+                "description": "Mac, Windows, Linux: peça e responda de qualquer app."
             },
             "mobile-app": {
                 "label": "App mobile",
-                "description": "iPhone, iPad e Android, com widgets."
+                "description": "iPhone, iPad e Android. Aprove pela notificação."
             },
             "runs-24-7": {
-                "label": "Roda 24/7, na nuvem",
-                "description": "Rotinas e webhooks, mesmo com o notebook fechado."
+                "label": "Ativo 24/7",
+                "description": "Uma máquina privada na nuvem que roda com o notebook fechado."
             },
             "human-in-the-loop": {
                 "label": "Humano no circuito",
-                "description": "Perguntam antes de qualquer decisão importante."
+                "description": "Ele pergunta antes de enviar, gastar ou rodar um comando."
             },
             "bring-your-own-ai": {
                 "label": "Traga sua própria IA",
-                "description": "Seu plano Claude ou ChatGPT, ou sua própria chave de API."
+                "description": "Use o plano Claude ou ChatGPT que você já paga."
             },
             "security": {
                 "label": "Segurança",
-                "description": "Uma máquina privada por workspace, backups criptografados toda noite."
+                "description": "Máquina própria, chaves fora do chat, código aberto."
             },
             "workspaces": {
-                "label": "Workspaces e equipe",
-                "description": "Um workspace por negócio, equipe toda de graça."
+                "label": "Workspaces",
+                "description": "Um só login, um time de IA para cada negócio."
             },
             "team": {
                 "label": "Equipe",
                 "description": "Convide todo mundo de graça. Decida quem pode fazer o quê."
+            },
+            "channels": {
+                "label": "Canais",
+                "description": "E-mail próprio, no seu Slack e nas suas chamadas do Meet."
+            },
+            "api-and-mcp": {
+                "label": "API & MCP",
+                "description": "Controle o Rerun pelo Claude, Cursor ou qualquer agente."
             }
         },
         "industryPages": {

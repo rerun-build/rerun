@@ -173,11 +173,11 @@
         "featurePages": {
             "coworkers": {
                 "label": "Coworker",
-                "description": "Giao một việc, nhận lại công việc đã xong."
+                "description": "Agent AI, mỗi agent một việc, học cách bạn làm việc."
             },
             "chief-of-staff": {
                 "label": "Chief of Staff",
-                "description": "Nói bạn cần gì, nó giao đúng coworker."
+                "description": "Nói điều bạn cần. Nó tạo coworker."
             },
             "second-brain": {
                 "label": "Bộ não thứ hai",
@@ -185,19 +185,19 @@
             },
             "computer-use": {
                 "label": "Điều khiển máy tính",
-                "description": "Làm việc trong ứng dụng của bạn như người thật."
+                "description": "Máy tính riêng trên đám mây, cùng Mac hoặc PC của bạn."
             },
             "your-computer": {
                 "label": "Máy tính của riêng bạn",
                 "description": "Liên kết Mac hoặc PC, gọi bằng # trong chat."
             },
             "tools": {
-                "label": "Hơn {connectors} công cụ",
-                "description": "Gmail, Stripe, LinkedIn, WhatsApp và mọi máy chủ MCP."
+                "label": "{connectors}+ ứng dụng",
+                "description": "Gmail, Slack, HubSpot hay máy chủ MCP của bạn, kết nối một lần."
             },
             "routines": {
                 "label": "Tác vụ định kỳ",
-                "description": "Theo lịch hoặc khi webhook gọi tới."
+                "description": "Nói thời điểm bằng lời thường, hoặc chạy bằng webhook."
             },
             "lead-data": {
                 "label": "Dữ liệu lead và SEO",
@@ -205,35 +205,43 @@
             },
             "desktop-app": {
                 "label": "Ứng dụng desktop",
-                "description": "Hỏi nhanh từ mọi ứng dụng, coworker ngay trên dock."
+                "description": "Mac, Windows, Linux: hỏi và trả lời từ mọi ứng dụng."
             },
             "mobile-app": {
                 "label": "Ứng dụng di động",
-                "description": "iPhone, iPad và Android, có widget."
+                "description": "iPhone, iPad và Android. Duyệt ngay từ thông báo."
             },
             "runs-24-7": {
-                "label": "Chạy 24/7, trên đám mây",
-                "description": "Tác vụ định kỳ và webhook, kể cả khi laptop đóng."
+                "label": "Chạy 24/7",
+                "description": "Máy riêng trên đám mây, vẫn chạy khi laptop đã gập."
             },
             "human-in-the-loop": {
                 "label": "Có con người kiểm soát",
-                "description": "Hỏi bạn trước mọi việc quan trọng."
+                "description": "Hỏi trước khi gửi, chi tiền hay chạy lệnh."
             },
             "bring-your-own-ai": {
                 "label": "Dùng AI của riêng bạn",
-                "description": "Gói Claude hoặc ChatGPT của bạn, hoặc API key riêng."
+                "description": "Chạy bằng gói Claude hoặc ChatGPT bạn đang trả."
             },
             "security": {
                 "label": "Bảo mật",
-                "description": "Mỗi workspace một máy riêng, sao lưu mã hóa mỗi đêm."
+                "description": "Máy riêng, khóa nằm ngoài chat, mã nguồn mở."
             },
             "workspaces": {
-                "label": "Workspace và đội nhóm",
-                "description": "Mỗi doanh nghiệp một workspace, cả đội dùng miễn phí."
+                "label": "Workspace",
+                "description": "Một lần đăng nhập, mỗi việc kinh doanh một đội AI."
             },
             "team": {
                 "label": "Nhóm",
                 "description": "Mời mọi người miễn phí. Quyết định ai được làm gì."
+            },
+            "channels": {
+                "label": "Kênh",
+                "description": "Email riêng, có mặt trong Slack và cuộc gọi Meet của bạn."
+            },
+            "api-and-mcp": {
+                "label": "API & MCP",
+                "description": "Điều khiển Rerun từ Claude, Cursor hay bất kỳ agent nào."
             }
         },
         "industryPages": {

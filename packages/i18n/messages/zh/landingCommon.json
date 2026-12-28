@@ -173,11 +173,11 @@
         "featurePages": {
             "coworkers": {
                 "label": "同事",
-                "description": "交给它一项工作，成果带回来。"
+                "description": "AI 智能体，各司其职，学会您的工作方式。"
             },
             "chief-of-staff": {
                 "label": "Chief of Staff",
-                "description": "说出需求，它给合适的同事布置任务。"
+                "description": "说出需求，它来创建同事。"
             },
             "second-brain": {
                 "label": "第二大脑",
@@ -185,19 +185,19 @@
             },
             "computer-use": {
                 "label": "电脑操作",
-                "description": "像真人一样在您的应用里干活。"
+                "description": "云端专属电脑，还能用您的 Mac 或 PC。"
             },
             "your-computer": {
                 "label": "您自己的电脑",
                 "description": "连接您的 Mac 或 PC，在聊天中用 # 调用它。"
             },
             "tools": {
-                "label": "{connectors}+ 种工具",
-                "description": "Gmail、Stripe、LinkedIn、WhatsApp 和任何 MCP。"
+                "label": "{connectors}+ 应用",
+                "description": "Gmail、Slack、HubSpot 或您的 MCP 服务器，一次连接。"
             },
             "routines": {
                 "label": "定时任务",
-                "description": "按计划运行，或在 Webhook 调用时启动。"
+                "description": "用大白话说何时运行，或由 webhook 触发。"
             },
             "lead-data": {
                 "label": "潜在客户与 SEO 数据",
@@ -205,35 +205,43 @@
             },
             "desktop-app": {
                 "label": "桌面应用",
-                "description": "在任意应用中快速提问，同事就在程序坞里。"
+                "description": "Mac、Windows、Linux：在任意应用中提问和回复。"
             },
             "mobile-app": {
                 "label": "移动应用",
-                "description": "iPhone、iPad 和 Android，支持小组件。"
+                "description": "iPhone、iPad 和 Android。通知里直接批准。"
             },
             "runs-24-7": {
-                "label": "全天候运行，在云端",
-                "description": "定时任务和 Webhook，合上电脑照样运行。"
+                "label": "全天候运行",
+                "description": "专属云端机器，合上笔记本也照常运行。"
             },
             "human-in-the-loop": {
                 "label": "人工把关",
-                "description": "重要的事，先问过您。"
+                "description": "发送、花钱或运行命令前，它会先问您。"
             },
             "bring-your-own-ai": {
                 "label": "自带 AI",
-                "description": "您的 Claude 或 ChatGPT 套餐，或自有 API 密钥。"
+                "description": "用您已付费的 Claude 或 ChatGPT 订阅来运行。"
             },
             "security": {
                 "label": "安全",
-                "description": "每个工作区一台私有机器，每晚加密备份。"
+                "description": "独立机器，密钥不进聊天，代码开源。"
             },
             "workspaces": {
-                "label": "工作区与团队",
-                "description": "每项业务一个工作区，全团队免费。"
+                "label": "工作区",
+                "description": "一次登录，每项业务一支独立 AI 团队。"
             },
             "team": {
                 "label": "团队",
                 "description": "免费邀请所有人，决定谁能做什么。"
+            },
+            "channels": {
+                "label": "渠道",
+                "description": "专属邮箱，还能进您的 Slack 和 Meet 通话。"
+            },
+            "api-and-mcp": {
+                "label": "API & MCP",
+                "description": "从 Claude、Cursor 或任意智能体操控 Rerun。"
             }
         },
         "industryPages": {

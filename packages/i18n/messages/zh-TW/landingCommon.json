@@ -173,11 +173,11 @@
         "featurePages": {
             "coworkers": {
                 "label": "同事",
-                "description": "交代一件工作，成果直接交回。"
+                "description": "AI 代理，各司其職，學會您的工作方式。"
             },
             "chief-of-staff": {
                 "label": "Chief of Staff",
-                "description": "說出需求，由它交給合適的同事。"
+                "description": "說出需求，它來建立同事。"
             },
             "second-brain": {
                 "label": "第二大腦",
@@ -185,19 +185,19 @@
             },
             "computer-use": {
                 "label": "電腦操作",
-                "description": "它像真人一樣在您的 App 中工作。"
+                "description": "雲端專屬電腦，還能用您的 Mac 或 PC。"
             },
             "your-computer": {
                 "label": "您自己的電腦",
                 "description": "連結您的 Mac 或 PC，在聊天中用 # 呼叫。"
             },
             "tools": {
-                "label": "{connectors}+ 種工具",
-                "description": "Gmail、Stripe、LinkedIn、WhatsApp 與任何 MCP。"
+                "label": "{connectors}+ 應用程式",
+                "description": "Gmail、Slack、HubSpot 或您的 MCP 伺服器，連一次就好。"
             },
             "routines": {
                 "label": "例行工作",
-                "description": "依排程執行，或由 Webhook 觸發。"
+                "description": "用日常說法指定時間，或由 webhook 啟動。"
             },
             "lead-data": {
                 "label": "潛在客戶與 SEO 資料",
@@ -205,35 +205,43 @@
             },
             "desktop-app": {
                 "label": "桌面版 App",
-                "description": "任何 App 都能快問，同事就在 Dock。"
+                "description": "Mac、Windows、Linux：任何程式都能提問回覆。"
             },
             "mobile-app": {
                 "label": "行動版 App",
-                "description": "iPhone、iPad 和 Android，附小工具。"
+                "description": "iPhone、iPad 和 Android。直接從通知核准。"
             },
             "runs-24-7": {
-                "label": "全年無休，在雲端執行",
-                "description": "例行工作與 Webhook，筆電闔上照跑。"
+                "label": "全天候運作",
+                "description": "專屬雲端機器，闔上筆電照常運作。"
             },
             "human-in-the-loop": {
                 "label": "人工把關",
-                "description": "重要決定前，先問過您。"
+                "description": "寄送、花錢或執行指令前，它會先問您。"
             },
             "bring-your-own-ai": {
                 "label": "使用您自己的 AI",
-                "description": "您的 Claude 或 ChatGPT 方案，或自有 API 金鑰。"
+                "description": "用您已付費的 Claude 或 ChatGPT 方案來執行。"
             },
             "security": {
                 "label": "安全性",
-                "description": "每個工作區一台私人機器，每晚加密備份。"
+                "description": "專屬機器，金鑰不進聊天，程式碼公開。"
             },
             "workspaces": {
-                "label": "工作區與團隊",
-                "description": "每個事業一個工作區，全團隊免費。"
+                "label": "工作區",
+                "description": "一次登入，每項業務各有一支 AI 團隊。"
             },
             "team": {
                 "label": "團隊",
                 "description": "免費邀請所有人，決定誰能做什麼。"
+            },
+            "channels": {
+                "label": "頻道",
+                "description": "專屬電子郵件，也能進您的 Slack 和 Meet 通話。"
+            },
+            "api-and-mcp": {
+                "label": "API & MCP",
+                "description": "用 Claude、Cursor 或任何代理操控 Rerun。"
             }
         },
         "industryPages": {

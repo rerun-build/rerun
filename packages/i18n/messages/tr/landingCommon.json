@@ -173,11 +173,11 @@
         "featurePages": {
             "coworkers": {
                 "label": "Coworker'lar",
-                "description": "Birine bir iş verin, işi bitmiş olarak geri getirsin."
+                "description": "Her biri tek işe bakan, çalışma şeklinizi öğrenen AI ajanları."
             },
             "chief-of-staff": {
                 "label": "Chief of Staff",
-                "description": "Ne istediğinizi söyleyin, işi doğru Coworker'a aktarsın."
+                "description": "İhtiyacınızı söyleyin. Coworker'ı o kurar."
             },
             "second-brain": {
                 "label": "İkinci beyin",
@@ -185,19 +185,19 @@
             },
             "computer-use": {
                 "label": "Bilgisayar kullanımı",
-                "description": "Uygulamalarınızda bir insan gibi çalışır."
+                "description": "Bulutta kendi bilgisayarı, ayrıca Mac veya PC'niz."
             },
             "your-computer": {
                 "label": "Kendi bilgisayarınız",
                 "description": "Mac'inizi ya da PC'nizi bağlayın, sohbette # ile çağırın."
             },
             "tools": {
-                "label": "{connectors}+ araç",
-                "description": "Gmail, Stripe, LinkedIn, WhatsApp ve her MCP sunucusu."
+                "label": "{connectors}+ uygulama",
+                "description": "Gmail, Slack, HubSpot veya kendi MCP sunucunuz, tek seferde bağlanır."
             },
             "routines": {
                 "label": "Rutinler",
-                "description": "Bir programla ya da webhook çağırınca."
+                "description": "Zamanı kendi sözlerinizle söyleyin ya da webhook başlatsın."
             },
             "lead-data": {
                 "label": "Aday ve SEO verileri",
@@ -205,35 +205,43 @@
             },
             "desktop-app": {
                 "label": "Masaüstü uygulaması",
-                "description": "Her uygulamadan hızlı soru, Coworker'larınız dock'ta."
+                "description": "Mac, Windows, Linux: her uygulamadan sorun, yanıtlayın."
             },
             "mobile-app": {
                 "label": "Mobil uygulama",
-                "description": "iPhone, iPad ve Android, widget'larla."
+                "description": "iPhone, iPad ve Android. Bildirimden onaylayın."
             },
             "runs-24-7": {
-                "label": "7/24 çalışır, bulutta",
-                "description": "Rutinler ve webhook'lar, dizüstünüz kapalıyken bile."
+                "label": "7/24 çalışır",
+                "description": "Dizüstünüz kapalıyken de çalışan özel bir bulut makinesi."
             },
             "human-in-the-loop": {
                 "label": "Döngüde insan",
-                "description": "Önemli bir şey yapmadan önce size sorarlar."
+                "description": "Göndermeden, harcamadan veya komut çalıştırmadan önce sorar."
             },
             "bring-your-own-ai": {
                 "label": "Kendi yapay zekanızı getirin",
-                "description": "Claude ya da ChatGPT planınız veya kendi API anahtarınız."
+                "description": "Zaten ödediğiniz Claude veya ChatGPT planıyla çalıştırın."
             },
             "security": {
                 "label": "Güvenlik",
-                "description": "Çalışma alanı başına özel bir makine, gecelik şifreli yedekler."
+                "description": "Kendi makinesi, sohbet dışında anahtarlar, açık kod."
             },
             "workspaces": {
-                "label": "Çalışma alanları ve ekip",
-                "description": "Her işletme için bir çalışma alanı, tüm ekibiniz ücretsiz."
+                "label": "Çalışma alanları",
+                "description": "Tek giriş, her iş için ayrı bir AI ekibi."
             },
             "team": {
                 "label": "Ekip",
                 "description": "Herkesi ücretsiz davet edin. Kimin ne yapacağını seçin."
+            },
+            "channels": {
+                "label": "Kanallar",
+                "description": "Kendi e-postası; Slack'inizde ve Meet aramalarınızda."
+            },
+            "api-and-mcp": {
+                "label": "API & MCP",
+                "description": "Rerun'ı Claude, Cursor veya herhangi bir ajandan yönetin."
             }
         },
         "industryPages": {

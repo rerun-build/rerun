@@ -173,11 +173,11 @@
         "featurePages": {
             "coworkers": {
                 "label": "コワーカー",
-                "description": "仕事を任せれば、完了させて戻ってきます。"
+                "description": "1つずつ担当を持ち、仕事の進め方を学ぶAIエージェント。"
             },
             "chief-of-staff": {
                 "label": "Chief of Staff",
-                "description": "必要なことを伝えれば、適切なコワーカーに指示を出します。"
+                "description": "必要なことを伝えるだけ。コワーカーを作ります。"
             },
             "second-brain": {
                 "label": "セカンドブレイン",
@@ -185,19 +185,19 @@
             },
             "computer-use": {
                 "label": "コンピューター操作",
-                "description": "人と同じようにアプリを操作して働きます。"
+                "description": "クラウドの専用コンピューターと、お手元のMacやPC。"
             },
             "your-computer": {
                 "label": "あなたのパソコン",
                 "description": "MacやPCを接続し、チャットで#を付けて呼び出せます。"
             },
             "tools": {
-                "label": "{connectors}以上のツール",
-                "description": "Gmail、Stripe、LinkedIn、WhatsApp、そしてあらゆるMCPサーバー。"
+                "label": "{connectors}+のアプリ",
+                "description": "Gmail、Slack、HubSpotや独自のMCPサーバーを一度で接続。"
             },
             "routines": {
                 "label": "ルーティン",
-                "description": "決まった時間か、Webhookの呼び出しで。"
+                "description": "普段の言葉で日時を指定。webhookでも開始できます。"
             },
             "lead-data": {
                 "label": "リード・SEOデータ",
@@ -205,35 +205,43 @@
             },
             "desktop-app": {
                 "label": "デスクトップアプリ",
-                "description": "どのアプリからでもクイック質問、ドックにはコワーカー。"
+                "description": "Mac、Windows、Linux：どのアプリからでも依頼と回答。"
             },
             "mobile-app": {
                 "label": "モバイルアプリ",
-                "description": "iPhone、iPad、Androidに対応。ウィジェット付き。"
+                "description": "iPhone、iPad、Android。通知からそのまま承認。"
             },
             "runs-24-7": {
-                "label": "クラウドで24時間365日稼働",
-                "description": "ルーティンとWebhookで、ノートPCを閉じていても動きます。"
+                "label": "24時間稼働",
+                "description": "ノートPCを閉じても動く専用クラウドマシン。"
             },
             "human-in-the-loop": {
                 "label": "ヒューマン・イン・ザ・ループ",
-                "description": "重要な操作の前には必ず確認します。"
+                "description": "送信、支払い、コマンド実行の前に確認します。"
             },
             "bring-your-own-ai": {
                 "label": "お使いのAIをそのまま",
-                "description": "ClaudeやChatGPTのプラン、またはご自身のAPIキーで。"
+                "description": "契約中のClaudeやChatGPTのプランで動かせます。"
             },
             "security": {
                 "label": "セキュリティ",
-                "description": "ワークスペースごとのプライベートマシン、毎晩の暗号化バックアップ。"
+                "description": "専用マシン、キーはチャット外、コードは公開。"
             },
             "workspaces": {
-                "label": "ワークスペースとチーム",
-                "description": "事業ごとにワークスペース、チーム全員が無料。"
+                "label": "ワークスペース",
+                "description": "ログインは1つ、事業ごとに別のAIチーム。"
             },
             "team": {
                 "label": "チーム",
                 "description": "全員を無料で招待。誰が何をできるかを決めます。"
+            },
+            "channels": {
+                "label": "チャンネル",
+                "description": "専用メール。SlackにもMeet通話にも参加。"
+            },
+            "api-and-mcp": {
+                "label": "API & MCP",
+                "description": "Claude、Cursor などのエージェントから Rerun を操作。"
             }
         },
         "industryPages": {

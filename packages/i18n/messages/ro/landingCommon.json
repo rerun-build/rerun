@@ -173,11 +173,11 @@
         "featurePages": {
             "coworkers": {
                 "label": "Coworkeri",
-                "description": "Dați-i o sarcină, primiți munca făcută."
+                "description": "Agenți AI, fiecare cu o sarcină, care învață cum lucrați."
             },
             "chief-of-staff": {
                 "label": "Chief of Staff",
-                "description": "Spuneți ce vă trebuie, el dă sarcina coworkerului potrivit."
+                "description": "Spuneți ce vă trebuie. El creează coworkerul."
             },
             "second-brain": {
                 "label": "Al doilea creier",
@@ -185,19 +185,19 @@
             },
             "computer-use": {
                 "label": "Folosirea computerului",
-                "description": "Lucrează în aplicațiile dumneavoastră ca un om."
+                "description": "Propriul calculator în cloud, plus Mac-ul sau PC-ul dvs."
             },
             "your-computer": {
                 "label": "Propriul computer",
                 "description": "Conectați Mac-ul sau PC-ul și apelați-l cu # în chat."
             },
             "tools": {
-                "label": "{connectors}+ unelte",
-                "description": "Gmail, Stripe, LinkedIn, WhatsApp și orice server MCP."
+                "label": "{connectors}+ aplicații",
+                "description": "Gmail, Slack, HubSpot sau serverul dvs. MCP, conectate o singură dată."
             },
             "routines": {
                 "label": "Rutine",
-                "description": "După program sau când apelează un webhook."
+                "description": "Spuneți când, în cuvinte simple, sau porniți prin webhook."
             },
             "lead-data": {
                 "label": "Date despre lead-uri și SEO",
@@ -205,35 +205,43 @@
             },
             "desktop-app": {
                 "label": "Aplicația desktop",
-                "description": "Întrebări rapide din orice aplicație, coworkerii în dock."
+                "description": "Mac, Windows, Linux: întrebați și răspundeți din orice aplicație."
             },
             "mobile-app": {
                 "label": "Aplicația mobilă",
-                "description": "iPhone, iPad și Android, cu widgeturi."
+                "description": "iPhone, iPad și Android. Aprobați direct din notificare."
             },
             "runs-24-7": {
-                "label": "Rulează 24/7, în cloud",
-                "description": "Rutine și webhookuri, chiar și cu laptopul închis."
+                "label": "Activ 24/7",
+                "description": "O mașină cloud privată care merge și cu laptopul închis."
             },
             "human-in-the-loop": {
                 "label": "Omul decide",
-                "description": "Întreabă înainte de orice pas important."
+                "description": "Întreabă înainte să trimită, să cheltuie sau să ruleze comenzi."
             },
             "bring-your-own-ai": {
                 "label": "Propriul AI",
-                "description": "Planul Claude sau ChatGPT, ori propria cheie API."
+                "description": "Rulați-i pe abonamentul Claude sau ChatGPT pe care îl plătiți deja."
             },
             "security": {
                 "label": "Securitate",
-                "description": "O mașină privată per spațiu de lucru, backupuri criptate zilnic."
+                "description": "Mașină proprie, chei în afara chatului, cod deschis."
             },
             "workspaces": {
-                "label": "Spații de lucru și echipă",
-                "description": "Un spațiu de lucru pentru fiecare afacere, toată echipa gratuit."
+                "label": "Spații de lucru",
+                "description": "Un singur cont, o echipă AI pentru fiecare afacere."
             },
             "team": {
                 "label": "Echipă",
                 "description": "Invită pe toată lumea gratuit. Decide cine ce poate face."
+            },
+            "channels": {
+                "label": "Canale",
+                "description": "Propriul e-mail, în Slack și în apelurile dvs. Meet."
+            },
+            "api-and-mcp": {
+                "label": "API & MCP",
+                "description": "Controlați Rerun din Claude, Cursor sau orice agent."
             }
         },
         "industryPages": {
