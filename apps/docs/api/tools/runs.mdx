@@ -190,7 +190,7 @@ A run another coworker called also names the caller and the conversation it call
 }
 ```
 
-The caller's own tool call says which run it started: read it with `includeToolCalls` on the caller's run, under `call_agent`. Its `result` starts with `Called run: runId …, sessionId …, agentId …`, the run to read with `get_run` and the coworker that runs it.
+The caller's own tool call says which run it started: read it with `includeToolCalls` on the caller's run, under `call_agent`. Its `result` starts with `Called run: runId …, sessionId …, agentId …`, the run to read with `get_run` and the coworker that runs it. A call queued behind an earlier one in the same conversation gives the `runId` its run takes once that one ends; if that one stops on a question for a person, the run starts in a conversation of its own, under another `sessionId`.
 
 Run statuses are `running`, `done`, `error` and `cancelled`. `costUsd` is the model cost of that run, and is `null` while it is still running.
 

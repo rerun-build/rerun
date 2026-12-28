@@ -1,4 +1,4 @@
-import { and, desc, eq, isNotNull } from 'drizzle-orm'
+import { and, desc, eq, isNotNull, ne } from 'drizzle-orm'
 import type { SessionSource } from '@rerun/contracts'
 import { getSystemDb } from '../systemDb.js'
 import { compactionCheckpoints, messages, sessions, skillProposals, toolCalls, type SessionRow } from '../schema.js'
@@ -25,6 +25,19 @@ export async function createSession(agentId: string, title = 'Untitled', origin?
     const { db } = await getSystemDb(agentId)
     await db.insert(sessions).values(row)
     return row
+}
+
+// The thread a conversation of another coworker already holds with this one: every call it sends
+// carries on there, so five messages to the caller do not open five threads here (RER-1645).
+export async function findCallThread(agentId: string, origin: SessionOrigin): Promise<SessionRow | undefined> {
+    const { db } = await getSystemDb(agentId)
+    const rows = await db
+        .select()
+        .from(sessions)
+        .where(and(eq(sessions.agentId, agentId), eq(sessions.source, 'agent'), eq(sessions.originAgentId, origin.originAgentId), eq(sessions.originSessionId, origin.originSessionId), ne(sessions.status, SESSION_ARCHIVED)))
+        .orderBy(desc(sessions.updatedAt))
+        .limit(1)
+    return rows[0]
 }
 
 export async function getSession(agentId: string, id: string): Promise<SessionRow | undefined> {

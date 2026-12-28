@@ -82,6 +82,9 @@ export const chatRequestSchema = z.object({
     // run, so `message` takes its place (an edited message, a reply asked again). An engine without
     // ENGINE_CAPABILITY_MESSAGE_EDIT drops it and only appends.
     replaceFrom: z.string().min(1).max(64).optional(),
+    // The conversation is the coworker's General, shared by every member: a coworker it calls from
+    // there opens a thread of its own each time (RER-1645). An engine that predates it drops it.
+    general: z.boolean().optional(),
 })
 
 

@@ -15,13 +15,15 @@ import type { ScreenshotStore } from './screenshots.js'
 // `memberId`: the member the first run of the chain worked for, so a coworker called further down still
 // reaches them where it stops. `heldSelfImprovement`: the coworker called improves itself in its own
 // conversations, and the call takes that away for this run (its config arrives with it off either way).
-export type CalledBy = { id: string; name: string; waiting: boolean; chain: string[]; reply: boolean; memberId?: string; heldSelfImprovement?: boolean }
+// `continued`: the call carries on a thread its conversation already holds with this coworker (RER-1645).
+// `fromGeneral`: it comes from the caller's General, so the wake it may send lands there too.
+export type CalledBy = { id: string; name: string; waiting: boolean; chain: string[]; reply: boolean; memberId?: string; heldSelfImprovement?: boolean; continued?: true; fromGeneral?: true }
 
 // `checkin`: the Chief of Staff woke on its own (checkins/run.ts). Its session keeps the `schedule`
 // source, which the published apps know; only the run's `trigger_source` says `checkin`. `slug` and
 // `name` are those of the routine that asked for it, or the check-in's own.
 export type RunTrigger =
-    | { source: 'chat'; author?: MessageAuthor; userLanguage?: string; callableAgentIds?: string[]; permissions?: string[]; brainReader?: BrainReaderPerson; hubToken?: string; calledBy?: CalledBy; teamRequests?: boolean; privateSetup?: boolean; call?: VoiceCall; receivedAt?: number; withoutBackups?: true }
+    | { source: 'chat'; author?: MessageAuthor; userLanguage?: string; callableAgentIds?: string[]; permissions?: string[]; brainReader?: BrainReaderPerson; hubToken?: string; calledBy?: CalledBy; teamRequests?: boolean; privateSetup?: boolean; call?: VoiceCall; receivedAt?: number; withoutBackups?: true; general?: true }
     // `inConversation`: the run carries on the conversation the routine was created from (RER-1186), the
     // thread of a routine or a check-in someone answered in included (RER-1368). `oneOff`: a one-off
     // reminder, no check, which writes whatever it finds.
@@ -33,7 +35,7 @@ export type RunTrigger =
     // of the failed call, that coworker included, so waking up does not start a fresh one. `callableAgentIds`
     // and `permissions`: the person behind the call. Not their token: a wake may come days later, once it
     // expired, and the run then calls the hub as its Box, like any run nobody waits on.
-    | { source: 'call_end'; coworker: string; callSessionId: string; failed: boolean; chain?: string[]; callableAgentIds?: string[]; permissions?: string[]; privateSetup?: boolean; brainReader?: BrainReaderPerson }
+    | { source: 'call_end'; coworker: string; callSessionId: string; failed: boolean; endKey?: string; general?: true; chain?: string[]; callableAgentIds?: string[]; permissions?: string[]; privateSetup?: boolean; brainReader?: BrainReaderPerson }
     | { source: 'checkin'; slug: string; name: string; reason: CheckinReason }
     // A video call the coworker sits in: someone spoke to it there, or the call is over (`meetings/wake.ts`).
     | { source: 'meeting'; meetingId: string; reason: MeetingWakeReason }
@@ -42,11 +44,12 @@ export type RunTrigger =
 export const personOf = (trigger: RunTrigger): Extract<RunTrigger, { source: 'chat' | 'call_end' }> | undefined => (trigger.source === 'chat' || trigger.source === 'call_end' ? trigger : undefined)
 
 // No one is in the chat: a schedule, a trigger, a check-in, the end of a job on a linked computer or of
-// a call to another coworker, or another coworker started the run.
+// a call to another coworker, or another coworker started the run. A call that carries on a thread is a
+// turn of that conversation instead (RER-1645).
 // A run whose next step follows within minutes and that no one answers afterwards writes a cache that
 // lives five minutes. A job on a linked computer is left out: one run in five there waits more than
 // five minutes between two steps (prod, 06/12/2026), and a write lost after five minutes is paid again.
-export const cachesBriefly = (trigger: RunTrigger): boolean => trigger.source === 'schedule' || trigger.source === 'trigger' || trigger.source === 'checkin' || (trigger.source === 'chat' && trigger.calledBy !== undefined)
+export const cachesBriefly = (trigger: RunTrigger): boolean => trigger.source === 'schedule' || trigger.source === 'trigger' || trigger.source === 'checkin' || (trigger.source === 'chat' && trigger.calledBy !== undefined && !trigger.calledBy.continued)
 
 export const runsUnattended = (trigger: RunTrigger): boolean => trigger.source === 'schedule' || trigger.source === 'trigger' || trigger.source === 'checkin' || trigger.source === 'job' || trigger.source === 'call_end' || trigger.source === 'meeting' || (trigger.source === 'chat' && trigger.calledBy !== undefined)
 
@@ -126,6 +129,8 @@ export type RunContext = {
     callEndedFrom?: string
     // The chain of calls a run woken by a failed call carries on, for a run with no `calledBy`.
     callChain?: string[]
+    // The run is in the coworker's General: a call it sends opens a thread of its own (RER-1645).
+    inGeneral?: boolean
     // See `runsReadOnly`.
     readOnly?: boolean
     // The routine that started the run: what it writes in the shared folder is filed under it.

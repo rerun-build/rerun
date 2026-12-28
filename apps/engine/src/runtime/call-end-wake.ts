@@ -3,6 +3,7 @@ import type { ModelMessage } from 'ai'
 import { agentExists } from '../agents/loader.js'
 import { getAgent } from '../agents/registry.js'
 import { listMessages } from '../db/repos/messages.js'
+import { listRunsByAgent } from '../db/repos/runs.js'
 import { getSession, isArchived } from '../db/repos/sessions.js'
 import { newId } from '../lib/ids.js'
 import { logger } from '../lib/logger.js'
@@ -20,7 +21,9 @@ import { claimSession, releaseSession } from './run-control.js'
 // waits for that conversation to be free: a run in flight finishes first, a card waiting for the person
 // is answered first.
 
-export type CallRunEnd = { agentId: string; agentName: string; sessionId: string; trigger: RunTrigger; outcome: RunOutcome; text?: string }
+// `endedAt`: when the run let its thread go. A call queued behind it lands in the thread right after,
+// and is not what this run answered.
+export type CallRunEnd = { agentId: string; agentName: string; sessionId: string; trigger: RunTrigger; outcome: RunOutcome; text?: string; endedAt?: string }
 
 export type CallEndDeps = ConversationWait & { start?: typeof startHeadlessRun }
 
@@ -41,17 +44,31 @@ function callEndOf(trigger: ChatTrigger, outcome: RunOutcome): CallEndState | nu
 
 const clip = (text: string, max: number) => (text.length > max ? `${text.slice(0, max)}…` : text)
 
-async function sentMessage(agentId: string, sessionId: string): Promise<string> {
-    const first = (await listMessages(agentId, sessionId)).find(row => row.role === 'user')
-    return first ? visibleText(JSON.parse(first.contentJson), '\n').trim() : ''
+type MessageRow = Awaited<ReturnType<typeof listMessages>>[number]
+
+const textOf = (row: MessageRow) => visibleText(JSON.parse(row.contentJson), '\n').trim()
+
+// The last message the caller sent: every call of one conversation carries on the same thread (RER-1645),
+// and a person's answer to a card or the wake of a call the coworker made from there is not it.
+function sentMessage(rows: MessageRow[]): string {
+    const sent = rows.findLast(row => row.role === 'user' && !row.authorId && !parseCallEnd(textOf(row)))
+    return sent ? textOf(sent) : ''
 }
 
-async function reportOf(end: CallRunEnd, state: CallEndState): Promise<string> {
+// What a wake reports: the end of one call, named by the message its run answered (the caller's, or
+// the person's answer to a card) and its outcome. Every call of a conversation shares one thread, so
+// the thread alone no longer tells one call from the next.
+function endKeyOf(rows: MessageRow[], state: CallEndState): string {
+    const answered = rows.findLast(row => row.role === 'user')
+    return `${answered?.id ?? 'none'}:${state}`
+}
+
+function reportOf(end: CallRunEnd, state: CallEndState, rows: MessageRow[]): string {
     if (state === 'answered') {
         const answer = end.text?.trim() || '(no written answer: read its conversation)'
         return [`${end.agentName} finished what you sent it, after the user answered it. Its answer:`, clip(answer, ANSWER_LENGTH), 'Carry on with the task it was for, and tell the user what came out of it.'].join('\n\n')
     }
-    const sent = await sentMessage(end.agentId, end.sessionId)
+    const sent = sentMessage(rows)
     return [
         `The task you sent ${end.agentName} with call_agent failed: ${end.outcome.error ?? 'its run ended in an error'}.`,
         sent ? `What you sent it:\n${clip(sent, SENT_LENGTH)}` : '',
@@ -61,33 +78,32 @@ async function reportOf(end: CallRunEnd, state: CallEndState): Promise<string> {
         .join('\n\n')
 }
 
-async function answeredACard(agentId: string, sessionId: string): Promise<boolean> {
-    const messages = (await listMessages(agentId, sessionId)).map(row => ({ role: row.role, content: JSON.parse(row.contentJson) })) as ModelMessage[]
+function answeredACard(rows: MessageRow[]): boolean {
+    const messages = rows.map(row => ({ role: row.role, content: JSON.parse(row.contentJson) })) as ModelMessage[]
     const asked = messages.findLastIndex(message => message.role === 'user')
     return asked > 0 && findPendingHitl(messages.slice(0, asked)) !== null
 }
 
-async function alreadyWoken(agentId: string, sessionId: string, callSessionId: string, state: CallEndState): Promise<boolean> {
-    const rows = await listMessages(agentId, sessionId)
-    return rows.some(row => {
-        if (row.role !== 'user') return false
-        const end = parseCallEnd(visibleText(JSON.parse(row.contentJson), '\n'))
-        return end?.callSessionId === callSessionId && end.state === state
-    })
+// The wake run of an end carries its key as its trigger slug (`preparation.ts`): one wake per end, even
+// once the engine restarted.
+async function alreadyWoken(caller: { agentId: string; sessionId: string }, endKey: string): Promise<boolean> {
+    return (await listRunsByAgent(caller.agentId, { sessionId: caller.sessionId, triggerSlug: endKey, limit: 1 })).length > 0
 }
 
-// The calls being delivered, by conversation and outcome: a wake can wait hours for its caller.
+// The ends being delivered, by `endKeyOf`: a wake can wait hours for its caller.
 const delivering = new Set<string>()
 
 // The woken run stays in the chain of the call that failed, so a coworker cannot hop from one failed call
 // to the next without end (RER-409). A person in the loop starts afresh.
-function wakeTrigger(end: CallRunEnd & { trigger: ChatTrigger }, state: CallEndState): RunTrigger {
+function wakeTrigger(end: CallRunEnd & { trigger: ChatTrigger }, state: CallEndState, endKey: string): RunTrigger {
     const { calledBy, callableAgentIds, permissions, brainReader } = end.trigger
     return {
         source: 'call_end',
         coworker: end.agentId,
         callSessionId: end.sessionId,
         failed: state === 'failed',
+        endKey,
+        ...(calledBy?.fromGeneral ? { general: true as const } : {}),
         ...(calledBy ? { chain: [...calledBy.chain, end.agentId] } : {}),
         ...(callableAgentIds ? { callableAgentIds } : {}),
         ...(permissions ? { permissions } : {}),
@@ -103,13 +119,14 @@ export async function wakeCallerOnCallEnd(end: CallRunEnd, deps: CallEndDeps = {
     if (!state) return
     const call = await getSession(end.agentId, end.sessionId)
     if (call?.source !== 'agent' || !call.originAgentId || !call.originSessionId) return
-    if (!trigger.calledBy && !(await answeredACard(end.agentId, end.sessionId))) return
+    const rows = (await listMessages(end.agentId, end.sessionId)).filter(row => !end.endedAt || row.createdAt <= end.endedAt)
+    if (!trigger.calledBy && !answeredACard(rows)) return
     const caller = { agentId: call.originAgentId, sessionId: call.originSessionId }
-    const key = `${end.sessionId}:${state}`
+    const key = endKeyOf(rows, state)
     if (delivering.has(key)) return
     delivering.add(key)
     try {
-        const message = buildCallEndMessage({ coworker: end.agentName, callSessionId: end.sessionId, state, report: await reportOf(end, state) })
+        const message = buildCallEndMessage({ coworker: end.agentName, callSessionId: end.sessionId, state, report: reportOf(end, state, rows) })
         if (!agentExists(caller.agentId)) return
         // Claimed before the run starts, as a routine does: two calls that fail together would otherwise
         // wake two runs side by side in one conversation.
@@ -121,10 +138,10 @@ export async function wakeCallerOnCallEnd(end: CallRunEnd, deps: CallEndDeps = {
         let started = false
         try {
             if (isArchived(await getSession(caller.agentId, caller.sessionId))) return
-            if (await alreadyWoken(caller.agentId, caller.sessionId, end.sessionId, state)) return
+            if (await alreadyWoken(caller, key)) return
             const agent = await getAgent(caller.agentId)
             if (!agent.config.enabled) return
-            await (deps.start ?? startHeadlessRun)(agent, caller.sessionId, message, undefined, wakeTrigger({ ...end, trigger }, state), { runId })
+            await (deps.start ?? startHeadlessRun)(agent, caller.sessionId, message, undefined, wakeTrigger({ ...end, trigger }, state, key), { runId })
             started = true
         } finally {
             if (!started) releaseSession(runId)

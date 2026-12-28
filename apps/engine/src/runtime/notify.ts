@@ -43,6 +43,8 @@ export type NotificationPayload = {
     title: string | null
     source: string | null
     originAgentId: string | null
+    // The conversation of the caller a call came from: the hub names the called thread after it.
+    originSessionId?: string
     timestamp: string
 }
 
@@ -57,6 +59,7 @@ export type NotificationInput = {
     title?: string | null
     source?: string | null
     originAgentId?: string | null
+    originSessionId?: string | null
 }
 
 // The member whose chat message started the run, so the hub can route the event to them.
@@ -119,6 +122,7 @@ export async function sendNotification(input: NotificationInput, retry?: Notific
         title: input.title ?? null,
         source: input.source ?? null,
         originAgentId: input.originAgentId ?? null,
+        ...(input.originSessionId ? { originSessionId: input.originSessionId } : {}),
         timestamp: nowIso(),
     }
 

@@ -29,6 +29,7 @@ vi.mock('../../runtime/notify.js', async importOriginal => ({
 }))
 
 vi.mock('../../db/repos/sessions.js', () => ({
+    findCallThread: async () => undefined,
     createSession: async () => {
         if (state.deleteOnSession) state.deleted.add(state.deleteOnSession)
         return { id: `session-${++state.sessions}` }
@@ -36,8 +37,9 @@ vi.mock('../../db/repos/sessions.js', () => ({
 }))
 
 vi.mock('../../runtime/headless-run.js', () => ({
-    startHeadlessRun: async (callee: { id: string }, _sessionId: string, _prompt: string, _override: unknown, trigger: Started['trigger']) => {
+    startHeadlessRun: async (callee: { id: string }, _sessionId: string, _prompt: string, _override: unknown, trigger: Started['trigger'], opts?: { runId?: string }) => {
         state.started.push({ calleeId: callee.id, trigger })
+        if (opts?.runId) (await import('../../runtime/run-control.js')).releaseSession(opts.runId)
         return { runId: `run-${state.started.length}`, settled: Promise.resolve(), result: { fullStream: (async function* () {})() } }
     },
 }))

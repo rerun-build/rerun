@@ -19,6 +19,11 @@ describe('cachesBriefly', () => {
         expect(cachesBriefly({ source: 'chat' })).toBe(false)
         expect(cachesBriefly({ source: 'job' } as never)).toBe(false)
     })
+
+    // RER-1645: a call that carries on a thread is one more turn of that conversation.
+    it('caches a call that carries on a thread as a turn of its conversation', () => {
+        expect(cachesBriefly({ source: 'chat', calledBy: { id: 'a', name: 'A', continued: true } } as never)).toBe(false)
+    })
 })
 
 const UNSTARTED_BY_THE_HUB: RunTrigger[] = [

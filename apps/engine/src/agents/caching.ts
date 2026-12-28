@@ -20,7 +20,7 @@ const ephemeral = (ttl: PromptCacheTtl = '1h'): ProviderOptions => ({ anthropic:
 type CachingInput = { system: SystemPrompt; messages: ModelMessage[]; sessionId: string; model?: string; ttl?: PromptCacheTtl; cacheKey?: string; connection?: LoadedConnection | null }
 
 /**
- * A run nobody waits on (a routine, a webhook, a coworker's call) opens a session of its own, so a key
+ * A run nobody waits on (a routine, a webhook, a coworker's call that opens a thread) opens a session of its own, so a key
  * per session sends its first call to a cache nothing has written yet. Its coworker's other such runs
  * send the same instructions and tools: one key for all of them sends that first call to the cache
  * their previous run left, read at a tenth of the price.

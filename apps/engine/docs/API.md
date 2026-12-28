@@ -1313,6 +1313,9 @@ Only `message` is required.
   gets `request_feature`, the card that drafts a feature request, an improvement or a bug report for
   that team, which the person sends, edits or skips. Absent (a self-hosted app), the tool and its
   prompt section are not there, nor for a coworker another one called.
+- `general: true` says the conversation is the coworker's General, which every member shares: each
+  `call_agent` sent from it opens a session of its own on the coworker it calls, rather than carrying on
+  the one this conversation already has there.
 - `foreman` is read only on `/agents/foreman/chat`: the instructions and the tools the app hands the
   Chief of Staff for this turn.
 - `replaceFrom` names a message of the conversation (`sessionId` required): that message and every
@@ -1378,7 +1381,8 @@ List the agent's sessions, most recently updated first.
 ```
 
 `originAgentId` and `originSessionId` name the coworker and conversation that opened it through
-`call_agent`. When that call was not waited for, its failure, or the end of a run a person starts in it to
+`call_agent`. Every later call from that conversation carries on in it, unless it asks for `new_thread`, the
+session was archived, it waits on a card for the person, or the conversation it comes from is a General. When that call was not waited for, its failure, or the end of a run a person starts in it to
 answer a card it stopped on, wakes the caller in that conversation with a run whose `triggerSource` is `call_end`.
 
 ### `GET /agents/:id/sessions/:sid`
@@ -2244,7 +2248,7 @@ on a linked computer (see [Script tasks](#script-tasks)).
 ### `GET /agents/:id/runs`
 
 List runs for an agent, newest first. `?limit=` (default `50`, max `200`), `?session=<sid>`,
-`?status=<status>`, `?triggerSlug=<slug>` (the runs of one schedule or trigger). A script's run also
+`?status=<status>`, `?triggerSlug=<slug>` (the runs of one schedule or trigger; a `call_end` run's slug names the end of the call it reports, the message that call's run answered and its outcome). A script's run also
 carries its `exitCode`; the list never carries what it printed. The runs of the sub-agents its
 `delegate_tasks` started are kept under the agent, with `triggerSource: "delegate"`, but this list leaves
 them out: it only holds the agent's own turns.
@@ -2508,7 +2512,7 @@ Events (`src/runtime/notify.ts`):
 - `agent.message.completed`: an interactive run finished, failed or was stopped, or a coworker called through `call_agent` answered.
 - `agent.schedule.completed`: a scheduled run finished, failed or was stopped.
 - `agent.trigger.completed`: a webhook-triggered run finished, failed or was stopped.
-- `agent.session.created`: a session was opened by a schedule, a trigger or another coworker.
+- `agent.session.created`: a session was opened by a schedule, a trigger or another coworker. One opened by `call_agent` also carries `originSessionId`, the caller's conversation, except a session opened by `new_thread`, which keeps its own title; a later call that carries on that session sends no new one.
 - `agent.notification`: the agent needs the user: it called `notify_user`, a human-in-the-loop tool paused the run, or it proposed a skill.
 - `agent.schedule.created` · `agent.trigger.created`: an automation now exists, whoever made it.
 - `box.connection.connected`: a connection got its credential. `message` is its provider (`claude`, `openai`…): the app takes the conversations a refusal of that provider stopped out of **To handle**.

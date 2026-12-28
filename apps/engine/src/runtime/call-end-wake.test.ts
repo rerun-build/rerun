@@ -20,6 +20,7 @@ vi.doMock('../agents/registry.js', () => ({
 const { migrate } = await import('../db/migrate.js')
 const { createSession, setSessionArchived } = await import('../db/repos/sessions.js')
 const { appendMessage } = await import('../db/repos/messages.js')
+const { setRunContext, startRun } = await import('../db/repos/runs.js')
 const { wakeCallerOnCallEnd } = await import('./call-end-wake.js')
 const { claimSession, releaseSession, sessionClaim } = await import('./run-control.js')
 import type { RunTrigger } from './context.js'
@@ -27,9 +28,11 @@ import type { RunOutcome } from './loop.js'
 
 type Started = { agentId: string; sessionId: string; message: string; trigger: RunTrigger; claimed: boolean }
 let started: Started[] = []
-// A real run frees the conversation once it settles.
+// A real run frees the conversation once it settles, and its row carries the end it reports (`preparation.ts`).
 const start = (async (agent: { id: string }, sessionId: string, message: string, _override: unknown, trigger: RunTrigger, opts: { runId: string }) => {
     started.push({ agentId: agent.id, sessionId, message, trigger, claimed: sessionClaim(sessionId)?.runId === opts.runId })
+    await startRun(agent.id, sessionId, opts.runId)
+    await setRunContext(agent.id, opts.runId, { provider: 'claude', model: 'claude-opus-5-5', triggerSource: trigger.source, triggerSlug: trigger.source === 'call_end' ? (trigger.endKey ?? null) : null })
     await appendMessage(agent.id, sessionId, { role: 'user', content: [{ type: 'text', text: message }] })
     releaseSession(opts.runId)
     return {}
@@ -75,6 +78,47 @@ describe('the end of a call between coworkers', () => {
         expect(block).toMatchObject({ coworker: 'Enrich and Sync', callSessionId: callSession, state: 'failed' })
         expect(block?.report).toContain('requires more credits')
         expect(block?.report).toContain('Close the Fuse signal monitor now.')
+    })
+
+    // RER-1645: every call of one conversation carries on the same thread.
+    it('wakes the caller again when a later call in the same thread fails, quoting that call', async () => {
+        const { callerSession, callSession } = await aCall()
+        await wakeCallerOnCallEnd(end(callSession, dispatched(), failed), { start, pollMs: 1 })
+        await appendMessage('callee', callSession, { role: 'user', content: 'Archive the Fuse dashboards too.' })
+        await wakeCallerOnCallEnd(end(callSession, dispatched(), failed), { start, pollMs: 1 })
+        await wakeCallerOnCallEnd(end(callSession, dispatched(), failed), { start, pollMs: 1 })
+
+        expect(started.map(run => run.sessionId)).toEqual([callerSession, callerSession])
+        expect(parseCallEnd(started[1].message)?.report).toContain('Archive the Fuse dashboards too.')
+        expect(parseCallEnd(started[1].message)?.report).not.toContain('Close the Fuse signal monitor now.')
+    })
+
+    it('delivers both failures of one thread when the second ends while the first still waits for the caller', async () => {
+        const { callerSession, callSession } = await aCall()
+        const busy = 'caller-busy-two-calls'
+        claimSession(callerSession, busy)
+        const endedAt = new Date().toISOString()
+        await new Promise(done => setTimeout(done, 2))
+        const first = wakeCallerOnCallEnd({ ...end(callSession, dispatched(), failed), endedAt }, { start, pollMs: 1 })
+        // The call queued behind the first lands in the thread the moment its run let it go.
+        await appendMessage('callee', callSession, { role: 'user', content: 'Archive the Fuse dashboards too.' })
+        const second = wakeCallerOnCallEnd(end(callSession, dispatched(), failed), { start, pollMs: 1 })
+        releaseSession(busy)
+        await Promise.all([first, second])
+
+        expect(started).toHaveLength(2)
+        expect(started.map(run => parseCallEnd(run.message)?.report.includes('Archive the Fuse dashboards too.')).sort()).toEqual([false, true])
+    })
+
+    it('quotes what the caller sent, never the answer the person gave to a card', async () => {
+        const { callSession } = await aCall()
+        await appendMessage('callee', callSession, { role: 'assistant', content: [{ type: 'tool-call', toolCallId: 'card-2', toolName: 'ask_user', input: { question: 'Close it for good?' } }] })
+        await appendMessage('callee', callSession, { role: 'user', content: 'Yes, and wipe the history.' }, { id: 'member-1', name: 'Ana' })
+        await wakeCallerOnCallEnd(end(callSession, byPerson, failed), { start, pollMs: 1 })
+
+        const report = parseCallEnd(started[0].message)?.report
+        expect(report).toContain('Close the Fuse signal monitor now.')
+        expect(report).not.toContain('wipe the history')
     })
 
     // RER-1707: the wake runs in the caller's conversation, so it keeps the setup private as that chat did.

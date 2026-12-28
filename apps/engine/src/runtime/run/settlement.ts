@@ -235,6 +235,8 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
     if (pausedUntil) logger.info({ agent: state.agent.id, run: run.id, tried: [...tried], resumesAt: pausedUntil }, pausedForRetry ? 'endpoint failed every attempt, routine paused until it tries again' : 'subscription limit reached with no backup, run paused until a plan resets')
     // Last, not first: freeing the session claim before the transcript is written and before
     // the provider is down let a second send in on a history missing this turn.
+    // What the thread held then is what the run answered: a call queued behind it lands right after.
+    const endedAt = nowIso()
     unregisterRunAbort(run.id)
     resolveSettled(outcome)
 
@@ -265,7 +267,7 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
         // A paused run ends later, on its resume.
         if (!pausedUntil) {
             const agentName = state.agent.config.kind === 'foreman' ? FOREMAN_DISPLAY_NAME : state.agent.config.name
-            void wakeCallerOnCallEnd({ agentId: state.agent.id, agentName, sessionId, trigger, outcome, text }).catch(err => logger.warn({ err, agent: state.agent.id, session: sessionId }, 'waking the caller of a call failed'))
+            void wakeCallerOnCallEnd({ agentId: state.agent.id, agentName, sessionId, trigger, outcome, text, endedAt }).catch(err => logger.warn({ err, agent: state.agent.id, session: sessionId }, 'waking the caller of a call failed'))
         }
     }
 

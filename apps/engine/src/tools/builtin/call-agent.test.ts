@@ -10,10 +10,14 @@ process.env.RERUN_DATA_DIR = dataDir
 const { describe, expect, it, beforeAll, vi } = await import('vitest')
 const { migrate } = await import('../../db/migrate.js')
 const { insertAgentIndex, listAgentIndex } = await import('../../db/repos/agents.js')
-const { createSession, getSession } = await import('../../db/repos/sessions.js')
+const { createSession, getSession, setSessionArchived } = await import('../../db/repos/sessions.js')
+const { appendMessage } = await import('../../db/repos/messages.js')
+const { releaseSession, sessionClaim } = await import('../../runtime/run-control.js')
 
 type TracedEvent = { event: string; agentId?: string; sessionId?: string | null; title?: string | null; source?: string | null; originAgentId?: string | null; trigger?: unknown; override?: unknown }
 const traced: TracedEvent[] = []
+// A run that stays live once started, so its thread is busy for the next call.
+let holdRuns = false
 
 vi.doMock('../../runtime/notify.js', () => ({
     sendNotification: async (input: TracedEvent) => {
@@ -23,8 +27,10 @@ vi.doMock('../../runtime/notify.js', () => ({
 }))
 
 vi.doMock('../../runtime/headless-run.js', () => ({
-    startHeadlessRun: async (_callee: unknown, sessionId: string, _prompt: string, override: unknown, trigger: unknown) => {
+    startHeadlessRun: async (_callee: unknown, sessionId: string, _prompt: string, override: unknown, trigger: unknown, opts?: { runId?: string }) => {
         traced.push({ event: 'run.started', sessionId, trigger, override })
+        // The run is over at once: its conversation is free again, as a real run frees it once it settles.
+        if (opts?.runId && !holdRuns) (await import('../../runtime/run-control.js')).releaseSession(opts.runId)
         return { runId: 'run-1', result: { finishReason: Promise.resolve('stop'), fullStream: (async function* () {})() } }
     },
 }))
@@ -55,16 +61,25 @@ vi.doMock('../../brand/brand.js', async () => {
     return { ...original, boxHasChiefOfStaff: () => engineHasChiefOfStaff(brand) }
 })
 
+// The coworkers of this file live in the index alone, with no folder on disk: `deleted` and `switchedOff`
+// change them while a call waits.
+const deleted = new Set<string>()
+const switchedOff = new Set<string>()
+vi.doMock('../../agents/loader.js', async () => ({ ...(await vi.importActual<typeof import('../../agents/loader.js')>('../../agents/loader.js')), agentExists: (id: string) => !deleted.has(id) }))
+
 vi.doMock('../../agents/registry.js', () => ({
-    getAgent: async (id: string) => ({
-        id,
-        config:
-            id === 'foreman'
-                ? { name: 'foreman', kind: 'foreman', enabled: true, tools: { callAgent: true }, selfImprovement: { enabled: false } }
-                : id === 'agent-reader'
-                  ? { name: 'Reader', enabled: true, readOnly: true, tools: { callAgent: true }, selfImprovement: { enabled: true } }
-                  : { name: 'Bob', enabled: true, tools: { callAgent: true }, selfImprovement: { enabled: true } },
-    }),
+    getAgent: async (id: string) => {
+        if (deleted.has(id)) throw new Error('agent not found')
+        return {
+            id,
+            config:
+                id === 'foreman'
+                    ? { name: 'foreman', kind: 'foreman', enabled: true, tools: { callAgent: true }, selfImprovement: { enabled: false } }
+                    : id === 'agent-reader'
+                      ? { name: 'Reader', enabled: true, readOnly: true, tools: { callAgent: true }, selfImprovement: { enabled: true } }
+                      : { name: 'Bob', enabled: !switchedOff.has(id), tools: { callAgent: true }, selfImprovement: { enabled: true } },
+        }
+    },
 }))
 
 const { resolveTargetAgent, callAgentTools, callTargetsOf, withForeman } = await import('./call-agent.js')
@@ -179,7 +194,7 @@ describe('call_agent for someone kept out of a Box', () => {
     it('hands the same reach down to the coworker it calls', async () => {
         traced.length = 0
         const tools = callAgentTools(await restricted())
-        await runTool(tools.call_agent, { agent: 'agent-c', message: 'hi', wait: false }, {})
+        await runTool(tools.call_agent, { agent: 'agent-c', message: 'hi', wait: false, new_thread: true }, {})
         expect(traced.find(e => e.event === 'run.started')?.trigger).toEqual({ source: 'chat', callableAgentIds: ['agent-c'], calledBy: { id: 'agent-a', name: 'Alice', waiting: false, chain: ['agent-a'], reply: false, heldSelfImprovement: true } })
     })
 
@@ -228,7 +243,7 @@ describe('sessions origin trace', () => {
 describe('call_agent session mirroring', () => {
     it('announces the callee session to the hub before the run starts', async () => {
         traced.length = 0
-        const ctx = { agent: { id: 'agent-a', config: { name: 'Alice' } }, sessionId: 'session-1', callTargets: await agents() } as unknown as RunContext
+        const ctx = { agent: { id: 'agent-a', config: { name: 'Alice' } }, sessionId: 'session-mirrored', callTargets: await agents() } as unknown as RunContext
         const tools = callAgentTools(ctx)
         const answer = (await runTool(tools.call_agent, { agent: 'agent-c', message: 'tell a joke', wait: false }, {})) as string
 
@@ -239,6 +254,7 @@ describe('call_agent session mirroring', () => {
         expect(created.agentId).toBe('agent-c')
         expect(created.source).toBe('agent')
         expect(created.originAgentId).toBe('agent-a')
+        expect((created as { originSessionId?: string }).originSessionId).toBe('session-mirrored')
         expect(created.title).toBe('from Alice: tell a joke')
         expect(traced[1].sessionId).toBe(created.sessionId)
     })
@@ -248,7 +264,7 @@ describe('call_agent tells the coworker it calls who is calling', () => {
     it.each([true, false])('names the caller and says whether it waits (%s)', async wait => {
         traced.length = 0
         const ctx = { agent: { id: 'agent-a', config: { name: 'Alice' } }, sessionId: 'session-1', callTargets: await agents() } as unknown as RunContext
-        await runTool(callAgentTools(ctx).call_agent, { agent: 'agent-c', message: 'delete row 1', wait }, {})
+        await runTool(callAgentTools(ctx).call_agent, { agent: 'agent-c', message: 'delete row 1', wait, new_thread: true }, {})
         expect(traced.find(e => e.event === 'run.started')?.trigger).toEqual({ source: 'chat', calledBy: { id: 'agent-a', name: 'Alice', waiting: wait, chain: ['agent-a'], reply: false, heldSelfImprovement: true } })
     })
 })
@@ -365,5 +381,150 @@ describe('call_agent runs the coworker on the model the call asks for', () => {
     it('tells the run to stay on its model when the call cuts the backups, and only then', async () => {
         expect((await call({ model: 'grok-4.7', backups: false })).started?.trigger).toMatchObject({ withoutBackups: true })
         expect((await call({ model: 'grok-4.7', backups: true })).started?.trigger).not.toHaveProperty('withoutBackups')
+    })
+})
+
+// RER-1645: five messages to a coworker that calls another one at each used to open five threads there.
+describe('call_agent carries on the thread a conversation already has with the coworker', () => {
+    const from = async (sessionId: string, run: Partial<RunContext> = {}) => ({ agent: { id: 'agent-a', config: { name: 'Alice' } }, sessionId, callTargets: await agents(), ...run }) as unknown as RunContext
+    const call = async (sessionId: string, input: Record<string, unknown> = {}, run: Partial<RunContext> = {}) => {
+        traced.length = 0
+        const answer = (await runTool(callAgentTools(await from(sessionId, run)).call_agent, { agent: 'agent-c', message: 'next step', wait: false, ...input }, {})) as string
+        const started = traced.find(e => e.event === 'run.started')
+        return { answer, opened: traced.filter(e => e.event === 'agent.session.created').length, ran: started?.sessionId, calledBy: (started?.trigger as { calledBy?: Record<string, unknown> } | undefined)?.calledBy }
+    }
+    // A call that finds the thread busy with the run an earlier call left there.
+    const busyThread = async (origin: string) => {
+        holdRuns = true
+        const first = await call(origin)
+        holdRuns = false
+        return { thread: first.ran!, free: () => releaseSession(sessionClaim(first.ran!)!.runId) }
+    }
+    const settle = (ms: number) => new Promise(done => setTimeout(done, ms))
+
+    it('runs every call of one conversation in the same thread, and opens it once', async () => {
+        const first = await call('origin-same')
+        const second = await call('origin-same')
+        expect(first.opened).toBe(1)
+        expect(second.opened).toBe(0)
+        expect(second.ran).toBe(first.ran)
+        expect(second.answer).toContain('in the thread this conversation already has with it')
+        expect(first.calledBy).not.toHaveProperty('continued')
+        expect(second.calledBy).toMatchObject({ continued: true })
+        expect(await getSession('agent-c', second.ran!)).toMatchObject({ source: 'agent', originAgentId: 'agent-a', originSessionId: 'origin-same' })
+    })
+
+    it('opens a thread of its own for another conversation, or when the caller asks for one', async () => {
+        const first = await call('origin-new-thread')
+        const other = await call('origin-other')
+        const asked = await call('origin-new-thread', { new_thread: true })
+        const announced = traced.find(e => e.event === 'agent.session.created') as { originSessionId?: string } | undefined
+        expect(other.ran).not.toBe(first.ran)
+        expect(asked.opened).toBe(1)
+        expect(asked.ran).not.toBe(first.ran)
+        // On a new subject, the hub keeps the engine's title rather than the conversation's, which the first thread carries.
+        expect(announced).not.toHaveProperty('originSessionId')
+    })
+
+    it('opens a new thread once the old one is archived', async () => {
+        const first = await call('origin-archived')
+        await setSessionArchived('agent-c', first.ran!, true)
+        const next = await call('origin-archived')
+        expect(next.opened).toBe(1)
+        expect(next.ran).not.toBe(first.ran)
+    })
+
+    it('never lands under a card the thread waits on the person for', async () => {
+        const first = await call('origin-card')
+        await appendMessage('agent-c', first.ran!, { role: 'assistant', content: [{ type: 'tool-call', toolCallId: 'ask-1', toolName: 'ask_user', input: { questions: [{ question: 'Which stand?' }] } }] } as never)
+        const next = await call('origin-card')
+        expect(next.opened).toBe(1)
+        expect(next.ran).not.toBe(first.ran)
+    })
+
+    it('waits for the run an earlier call left in the thread, then carries on there', async () => {
+        holdRuns = true
+        const first = await call('origin-busy')
+        holdRuns = false
+        const queued = await call('origin-busy')
+        expect(queued.answer).toContain('finishes what it is doing there first')
+        expect(queued.answer).toMatch(new RegExp(`^Called run: runId \\S+, sessionId ${first.ran}, agentId agent-c\\.`))
+        expect(queued.ran).toBeUndefined()
+        releaseSession(sessionClaim(first.ran!)!.runId)
+        await vi.waitFor(() => expect(traced.find(e => e.event === 'run.started')?.sessionId).toBe(first.ran), { timeout: 4_000 })
+        expect(traced.filter(e => e.event === 'agent.session.created')).toHaveLength(0)
+    })
+
+    it('opens a thread of its own for every call sent from a General, which every member shares', async () => {
+        const first = await call('origin-general', {}, { inGeneral: true })
+        const second = await call('origin-general', {}, { inGeneral: true })
+        expect([first.opened, second.opened]).toEqual([1, 1])
+        expect(second.ran).not.toBe(first.ran)
+        expect(second.calledBy).toMatchObject({ fromGeneral: true })
+    })
+
+    it('keeps a queued call once sent, whatever becomes of the turn that sent it', async () => {
+        const { thread, free } = await busyThread('origin-queued-stopped')
+        const stopped = new AbortController()
+        stopped.abort()
+        const queued = await call('origin-queued-stopped', {}, { abortSignal: stopped.signal })
+        expect(queued.answer).toContain('finishes what it is doing there first')
+        free()
+        await vi.waitFor(() => expect(traced.find(e => e.event === 'run.started')?.sessionId).toBe(thread), { timeout: 4_000 })
+    })
+
+    it('drops a queued call once its caller is deleted, opening nothing', async () => {
+        const { free } = await busyThread('origin-queued-deleted')
+        await call('origin-queued-deleted')
+        deleted.add('agent-a')
+        try {
+            free()
+            await settle(1_500)
+            expect(traced.filter(e => e.event === 'run.started' || e.event === 'agent.session.created')).toHaveLength(0)
+        } finally {
+            deleted.delete('agent-a')
+        }
+    })
+
+    it('refuses, opening nothing, when the coworker is deleted while the call waits for its thread', async () => {
+        const { free } = await busyThread('origin-wait-deleted')
+        const waiting = call('origin-wait-deleted', { wait: true })
+        await settle(50)
+        deleted.add('agent-c')
+        try {
+            const { answer, opened } = await waiting
+            expect(answer).toContain('no longer exists')
+            expect(opened).toBe(0)
+        } finally {
+            deleted.delete('agent-c')
+            free()
+        }
+    })
+
+    it('opens nothing for a waiting call its caller stopped', async () => {
+        const { free } = await busyThread('origin-wait-stopped')
+        const stop = new AbortController()
+        const waiting = call('origin-wait-stopped', { wait: true }, { abortSignal: stop.signal })
+        await settle(50)
+        stop.abort()
+        const { answer, opened, ran } = await waiting
+        expect(answer).toContain('the call was stopped before it started')
+        expect([opened, ran]).toEqual([0, undefined])
+        free()
+    })
+
+    it('refuses a coworker switched off while the call waited for its thread', async () => {
+        const { free } = await busyThread('origin-wait-off')
+        const waiting = call('origin-wait-off', { wait: true })
+        await settle(50)
+        switchedOff.add('agent-c')
+        try {
+            free()
+            const { answer, ran } = await waiting
+            expect(answer).toContain('switched off')
+            expect(ran).toBeUndefined()
+        } finally {
+            switchedOff.delete('agent-c')
+        }
     })
 })

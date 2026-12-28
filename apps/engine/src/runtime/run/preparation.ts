@@ -158,10 +158,11 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
     const permissions = person?.permissions ? new Set(person.permissions) : undefined
     // A call answers fast on the coworker's own model: at the lowest effort it takes, whatever its own.
     const effort = (trigger.source === 'chat' && trigger.call ? effortFor(provider, model, CALL_EFFORT) : null) ?? runEffort(baseAgent, state.runOverride, provider, model)
-    const ctx: RunContext = { agent, sessionId, logger, provider, model, effort, turnOrder: order, author, writer, abortSignal: attemptSignal, callTargets: [], callableAgentIds, permissions, brainPerson: person?.brainReader, privateSetup: keepsSetupPrivate(trigger), hostBreaker: new HostBreaker(), partialResults: setup.partialResults, skillProposals: setup.skillProposals, unattended: runsUnattended(trigger), inConversation: trigger.source === 'schedule' && trigger.inConversation === true, readOnly, routine: routineOf(trigger), noteNothingNew: routineInConversation(trigger) ? () => void (state.nothingNew = true) : undefined, called: trigger.source === 'chat' && trigger.calledBy !== undefined, calledBy: trigger.source === 'chat' ? trigger.calledBy : undefined, withoutBackups: runsWithoutBackups(trigger), callEndedFrom: trigger.source === 'call_end' && trigger.failed ? trigger.coworker : undefined, callChain: trigger.source === 'call_end' ? trigger.chain : undefined, teamRequests: offersTeamRequests(trigger), screenBudget: createScreenBudget(provider) }
+    const ctx: RunContext = { agent, sessionId, logger, provider, model, effort, turnOrder: order, author, writer, abortSignal: attemptSignal, callTargets: [], callableAgentIds, permissions, brainPerson: person?.brainReader, privateSetup: keepsSetupPrivate(trigger), hostBreaker: new HostBreaker(), partialResults: setup.partialResults, skillProposals: setup.skillProposals, unattended: runsUnattended(trigger), inConversation: trigger.source === 'schedule' && trigger.inConversation === true, readOnly, routine: routineOf(trigger), noteNothingNew: routineInConversation(trigger) ? () => void (state.nothingNew = true) : undefined, called: trigger.source === 'chat' && trigger.calledBy !== undefined, calledBy: trigger.source === 'chat' ? trigger.calledBy : undefined, withoutBackups: runsWithoutBackups(trigger), callEndedFrom: trigger.source === 'call_end' && trigger.failed ? trigger.coworker : undefined, callChain: trigger.source === 'call_end' ? trigger.chain : undefined, inGeneral: (trigger.source === 'chat' || trigger.source === 'call_end') && trigger.general === true, teamRequests: offersTeamRequests(trigger), screenBudget: createScreenBudget(provider) }
 
     ctx.runId = runId
-    const triggerSlug = 'slug' in trigger ? trigger.slug : null
+    // A wake of a call names the end of the call it reports: it is delivered once (`call-end-wake.ts`).
+    const triggerSlug = 'slug' in trigger ? trigger.slug : trigger.source === 'call_end' ? (trigger.endKey ?? null) : null
     bestEffort(setRunContext(agent.id, runId, { provider, model, triggerSource: trigger.source, triggerSlug, routeJson: state.route ? JSON.stringify(state.route) : null }), 'storing the run context failed', { agent: agent.id, run: runId })
 
     const instructing = setup.handedTo ? undefined : instructingMember(ctx)
@@ -218,7 +219,7 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
     )
     // In a conversation the state of the workspace rides in the turn, so a change to it never moves
     // the start of the requests. A run nobody waits on opens a session of its own and is its only
-    // run: its state stays in the system prompt, where the next run of the coworker reads it back
+    // run (a call that carries on a thread is a turn of it, see `cachesBriefly`): its state stays in the system prompt, where the next run of the coworker reads it back
     // from the cache (a routine run cost 9 % more with it in the turn, 06/12/2026).
     const stateInSystem = cachesBriefly(trigger)
     const sentSystem = stateInSystem ? system : { stable: system.stable, volatile: '' }

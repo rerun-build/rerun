@@ -29,8 +29,9 @@ vi.mock('../../runtime/notify.js', async importOriginal => ({
 }))
 
 vi.mock('../../runtime/headless-run.js', () => ({
-    startHeadlessRun: async (callee: Target, sessionId: string, prompt: string) => {
+    startHeadlessRun: async (callee: Target, sessionId: string, prompt: string, _override: unknown, _trigger: unknown, opts?: { runId?: string }) => {
         state.runs.push({ callee, sessionId, prompt })
+        if (opts?.runId) (await import('../../runtime/run-control.js')).releaseSession(opts.runId)
         if (state.startError) throw state.startError
         return { runId: 'run-callee', settled: Promise.resolve(), result: { fullStream: state.stream } }
     },
@@ -56,9 +57,12 @@ function hangingStream(): AsyncIterable<unknown> {
     return { [Symbol.asyncIterator]: () => ({ next: () => new Promise<IteratorResult<unknown>>(() => {}) }) }
 }
 
+// Each call comes from a conversation of its own: a second one from the same conversation carries on its thread.
+let callerConversations = 0
+
 async function callBob(args: { message?: string; context?: string; wait?: boolean }, abortSignal?: AbortSignal) {
     const written: Written[] = []
-    const ctx = { agent: { id: 'agent-alice', config: { name: 'Alice' } }, sessionId: 'session-alice', callTargets: targets, writer: { write: (part: Written) => written.push(part) }, abortSignal }
+    const ctx = { agent: { id: 'agent-alice', config: { name: 'Alice' } }, sessionId: `session-alice-${++callerConversations}`, callTargets: targets, writer: { write: (part: Written) => written.push(part) }, abortSignal }
     const answer = (await runTool(callAgentTools(ctx as unknown as RunContext).call_agent, { agent: 'Bob', message: args.message ?? 'Summarize the week', context: args.context, wait: args.wait ?? true }, { toolCallId: 'tc-1' })) as string
     return { answer, written }
 }
@@ -110,7 +114,7 @@ describe('call_agent', () => {
     it('opens an agent-sourced session that records who called', async () => {
         await callBob({ message: 'x'.repeat(200), wait: false })
         const session = await getSession('agent-bob', state.runs[0].sessionId)
-        expect(session).toMatchObject({ title: `from Alice: ${'x'.repeat(80)}`, source: 'agent', originAgentId: 'agent-alice', originSessionId: 'session-alice' })
+        expect(session).toMatchObject({ title: `from Alice: ${'x'.repeat(80)}`, source: 'agent', originAgentId: 'agent-alice', originSessionId: `session-alice-${callerConversations}` })
     })
 
     it('closes the mirrored session with an error when the run cannot start', async () => {
