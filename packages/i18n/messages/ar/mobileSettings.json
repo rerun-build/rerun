@@ -27,6 +27,8 @@
         "deleteAccount": "حذف الحساب",
         "server": "الخادم",
         "voice": "صوت المكالمة",
+        "microphone": "الميكروفون",
+        "microphoneSystem": "تلقائي",
         "appLock": "قفل التطبيق",
         "openLinks": "فتح الروابط",
         "coworkerList": "قائمة الزملاء"

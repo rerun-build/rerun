@@ -26,10 +26,12 @@ import { environment, onCustomServer, webHost } from '@/config/environment'
 import { track } from '@/lib/analytics'
 import { useAppLockAvailable } from '@/lib/app-lock'
 import { useLinkTarget, type LinkTarget } from '@/lib/link-target'
+import { microphoneKey, useMicrophoneChoice } from '@/lib/microphone'
 import { usePushPermission } from '@/notifications/usePushPermission'
 import { useAddOns } from '@/components/settings/addons/useAddOns'
 import { MoodDot } from '@/components/settings/machine/MachineMood'
 import { useMachineLine } from '@/components/settings/machine/useMachineLine'
+import { useMicrophoneInputs } from '@/components/settings/useMicrophoneInputs'
 import { sellsHere, useStoreBilling } from '@/store/useStoreBilling'
 import { APPEARANCE_LABELS, useAppearancePreference } from '@/theme/appearance'
 import { useTheme } from '@/theme/theme'
@@ -47,6 +49,9 @@ const LINK_TARGETS: { value: LinkTarget; label: 'linksBrowser' | 'linksRerun' }[
 
 // Each language in its own words, whatever the current one: Hermes has no Intl.DisplayNames.
 const LANGUAGE_NAMES: Record<Locale, string> = { en: 'English', fr: 'Français', es: 'Español', pt: 'Português', de: 'Deutsch', tr: 'Türkçe', ar: 'العربية', zh: '简体中文', 'zh-TW': '繁體中文 (台灣)', he: 'עברית', ko: '한국어', ro: 'Română', uk: 'Українська', nl: 'Nederlands', vi: 'Tiếng Việt', ja: '日本語', it: 'Italiano', ru: 'Русский', bg: 'Български' }
+
+// The phone's own routing (AirPods, a headset, the built-in microphone) until another one is picked.
+const SYSTEM_MICROPHONE = 'system'
 
 const AVATAR_SIZE = 44
 
@@ -81,6 +86,8 @@ export function PreferencesSheet() {
     const tAddOns = useTranslations('mobileSettings.addOns')
     const locale = useLocale()
     const callVoice = callVoiceFor(locale, useCallPrefs().voices[locale])
+    const microphones = useMicrophoneInputs()
+    const [microphone, chooseMicrophone] = useMicrophoneChoice()
 
     const user = me?.user
     // An organization's own pages under its brand, and none of Rerun's.
@@ -161,6 +168,19 @@ export function PreferencesSheet() {
                         <SettingsRow key="links" testID="row-links" icon="globe" label={t('openLinks')} menu={{ options: LINK_TARGETS.map(option => ({ value: option.value, label: t(option.label) })), selected: linkTarget, onPick: value => chooseLinkTarget(value as LinkTarget) }} />,
                         <SettingsRow key="group" testID="row-group" icon="users" label={t('coworkerList')} menu={{ options: GROUPINGS.map(option => ({ value: option.value, label: t(option.label) })), selected: group, onPick: value => chooseGroup(value as GroupMode) }} />,
                         <SettingsRow key="voice" testID="row-voice" icon="phone" label={t('voice')} value={callVoice?.name ?? tVoice('phone')} accessory="chevron" onPress={() => router.push('/settings/voice')} />,
+                        microphones.length > 1 && (
+                            <SettingsRow
+                                key="microphone"
+                                testID="row-microphone"
+                                icon="mic"
+                                label={t('microphone')}
+                                menu={{
+                                    options: [{ value: SYSTEM_MICROPHONE, label: t('microphoneSystem') }, ...microphones.map(input => ({ value: microphoneKey(input), label: input.name }))],
+                                    selected: microphone && microphones.some(input => microphoneKey(input) === microphone) ? microphone : SYSTEM_MICROPHONE,
+                                    onPick: value => chooseMicrophone(value === SYSTEM_MICROPHONE ? null : value),
+                                }}
+                            />
+                        ),
                         holidaySeason && <SwitchRow key="holiday" testID="row-holiday-theme" icon="gift" label={t('holidayTheme')} value={holidayTheme} onValueChange={chooseHolidayTheme} />,
                     ]}
                 </Rows>

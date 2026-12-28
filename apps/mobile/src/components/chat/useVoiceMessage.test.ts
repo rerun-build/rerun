@@ -14,7 +14,20 @@ jest.mock('expo-audio', () => ({
     RecordingPresets: { HIGH_QUALITY: {} },
     requestRecordingPermissionsAsync: jest.fn(async () => ({ granted: true })),
     setAudioModeAsync: jest.fn(async () => {}),
-    useAudioRecorder: () => ({ uri: 'file:///recording.m4a', record: jest.fn(), stop: mockStop, prepareToRecordAsync: jest.fn(async () => {}), getStatus: () => ({ metering: -20, durationMillis: mockElapsedMs }) }),
+    useAudioRecorder: () => ({ uri: 'file:///recording.m4a', record: jest.fn(() => void mockSteps.push('record')), stop: jest.fn(async () => {
+        mockSteps.push('stop')
+        await mockStop()
+    }), prepareToRecordAsync: jest.fn(async () => void mockSteps.push('prepare')), getStatus: () => ({ metering: -20, durationMillis: mockElapsedMs }) }),
+}))
+
+// The order of the calls on the recorder: the microphone is picked between the prepare and the record,
+// and let go of once the recorder has stopped.
+const mockSteps: string[] = []
+jest.mock('@/lib/microphone', () => ({
+    takeMicrophone: jest.fn(async () => {
+        mockSteps.push('pick')
+        return () => void mockSteps.push('release')
+    }),
 }))
 
 jest.mock('expo-keep-awake', () => ({
@@ -27,6 +40,22 @@ const sender = { transcribe: jest.fn(async () => 'hello'), send: jest.fn(async (
 beforeEach(() => {
     jest.clearAllMocks()
     mockElapsedMs = 0
+    mockSteps.length = 0
+})
+
+describe('the microphone a voice message records from', () => {
+    it('RER-1699: is the one chosen in Preferences, picked once the recorder is prepared', async () => {
+        await recording()
+        expect(mockSteps).toEqual(['prepare', 'pick', 'record'])
+    })
+
+    it('RER-1699: is let go of once the recorder has stopped', async () => {
+        const { result } = await recording()
+        await act(async () => {
+            await result.current.discard()
+        })
+        expect(mockSteps).toEqual(['prepare', 'pick', 'record', 'stop', 'release'])
+    })
 })
 
 async function recording() {

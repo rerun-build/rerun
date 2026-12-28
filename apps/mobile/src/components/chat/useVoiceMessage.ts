@@ -4,6 +4,8 @@ import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { Platform } from 'react-native'
 
+import { takeMicrophone } from '@/lib/microphone'
+
 // `held`: stopped at the length cap and kept, waiting for the person to send it or throw it away.
 export type VoiceMessageStatus = 'idle' | 'starting' | 'recording' | 'held' | 'processing' | 'failed'
 
@@ -49,6 +51,8 @@ export function useVoiceMessage(sender: VoiceSender | undefined) {
     // Bumped by every start, stop and discard: an await that wakes up to a newer one gives up.
     const takeRef = useRef(0)
     const dictationRef = useRef<VoiceSender | undefined>(undefined)
+    // Lets go of the microphone the take was pointed at, once the recorder has stopped.
+    const releaseMicrophoneRef = useRef<() => void>(() => {})
 
     const process = useCallback(async (recording: Recording) => {
         const current = recording.sender ?? senderRef.current
@@ -85,6 +89,7 @@ export function useVoiceMessage(sender: VoiceSender | undefined) {
 
     const stopRecorder = useCallback(async () => {
         await recorder.stop()
+        releaseMicrophoneRef.current()
         await setAudioModeAsync({ allowsRecording: false })
         return recorder.uri
     }, [recorder])
@@ -128,6 +133,8 @@ export function useVoiceMessage(sender: VoiceSender | undefined) {
         holdRef.current = () => void hold()
     })
 
+    useEffect(() => () => releaseMicrophoneRef.current(), [])
+
     // A screen that goes dark sends the app to the background: Android silences its microphone and
     // expo-audio pauses the recorder until it comes back, so what is said meanwhile is lost (RER-1088).
     const keepAwakeTag = `voice-message-${useId()}`
@@ -166,7 +173,10 @@ export function useVoiceMessage(sender: VoiceSender | undefined) {
         // need a recording foreground service: the screen staying on is what keeps it going there.
         await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true, allowsBackgroundRecording: Platform.OS === 'ios' })
         await recorder.prepareToRecordAsync()
+        // After the prepare: Android points the recorder itself at the microphone, so it has to exist.
+        releaseMicrophoneRef.current = await takeMicrophone(recorder)
         if (take !== takeRef.current) {
+            releaseMicrophoneRef.current()
             await setAudioModeAsync({ allowsRecording: false })
             return false
         }

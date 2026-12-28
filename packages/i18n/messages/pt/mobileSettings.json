@@ -27,6 +27,8 @@
         "deleteAccount": "Excluir conta",
         "server": "Servidor",
         "voice": "Voz da chamada",
+        "microphone": "Microfone",
+        "microphoneSystem": "Automático",
         "appLock": "Bloqueio do app",
         "openLinks": "Abrir links",
         "coworkerList": "Lista de coworkers"

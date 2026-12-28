@@ -27,6 +27,8 @@
         "deleteAccount": "계정 삭제",
         "server": "서버",
         "voice": "통화 음성",
+        "microphone": "마이크",
+        "microphoneSystem": "자동",
         "appLock": "앱 잠금",
         "openLinks": "링크 열기",
         "coworkerList": "동료 목록"

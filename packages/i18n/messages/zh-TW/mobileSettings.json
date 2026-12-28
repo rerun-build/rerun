@@ -27,6 +27,8 @@
         "deleteAccount": "刪除帳號",
         "server": "伺服器",
         "voice": "通話語音",
+        "microphone": "麥克風",
+        "microphoneSystem": "自動",
         "appLock": "App 鎖定",
         "openLinks": "開啟連結",
         "coworkerList": "同事列表"

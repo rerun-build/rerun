@@ -27,6 +27,8 @@
         "deleteAccount": "Изтриване на акаунта",
         "server": "Сървър",
         "voice": "Глас при обаждане",
+        "microphone": "Микрофон",
+        "microphoneSystem": "Автоматично",
         "appLock": "Заключване",
         "openLinks": "Отваряне на връзки",
         "coworkerList": "Списък с колеги"

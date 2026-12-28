@@ -27,6 +27,8 @@
         "deleteAccount": "アカウントを削除",
         "server": "サーバー",
         "voice": "通話の音声",
+        "microphone": "マイク",
+        "microphoneSystem": "自動",
         "appLock": "アプリロック",
         "openLinks": "リンクを開く",
         "coworkerList": "コワーカー一覧"

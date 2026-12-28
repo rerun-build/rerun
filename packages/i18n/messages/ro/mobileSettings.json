@@ -27,6 +27,8 @@
         "deleteAccount": "Ștergeți contul",
         "server": "Server",
         "voice": "Vocea apelului",
+        "microphone": "Microfon",
+        "microphoneSystem": "Automat",
         "appLock": "Blocarea aplicației",
         "openLinks": "Deschiderea linkurilor",
         "coworkerList": "Lista de coworkeri"

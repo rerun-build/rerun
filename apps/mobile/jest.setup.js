@@ -22,7 +22,7 @@ jest.mock('expo-audio', () => ({
     RecordingPresets: { HIGH_QUALITY: {} },
     requestRecordingPermissionsAsync: jest.fn(async () => ({ granted: true })),
     setAudioModeAsync: jest.fn(async () => {}),
-    useAudioRecorder: () => ({ uri: 'file:///recording.m4a', record: jest.fn(), stop: jest.fn(async () => {}), prepareToRecordAsync: jest.fn(async () => {}), getStatus: () => ({ metering: -60, durationMillis: 0 }) }),
+    useAudioRecorder: () => ({ uri: 'file:///recording.m4a', record: jest.fn(), stop: jest.fn(async () => {}), prepareToRecordAsync: jest.fn(async () => {}), getStatus: () => ({ metering: -60, durationMillis: 0 }), getAvailableInputs: () => [], setInput: jest.fn() }),
     useAudioPlayer: () => ({ play: jest.fn(), pause: jest.fn(), seekTo: jest.fn(async () => {}), remove: jest.fn() }),
     useAudioPlayerStatus: () => ({ playing: false, currentTime: 0, duration: 0, isLoaded: false }),
 }))

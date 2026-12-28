@@ -27,6 +27,8 @@
         "deleteAccount": "删除账号",
         "server": "服务器",
         "voice": "通话语音",
+        "microphone": "麦克风",
+        "microphoneSystem": "自动",
         "appLock": "应用锁",
         "openLinks": "打开链接",
         "coworkerList": "同事列表"

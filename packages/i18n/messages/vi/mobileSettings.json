@@ -27,6 +27,8 @@
         "deleteAccount": "Xóa tài khoản",
         "server": "Máy chủ",
         "voice": "Giọng cuộc gọi",
+        "microphone": "Micrô",
+        "microphoneSystem": "Tự động",
         "appLock": "Khóa ứng dụng",
         "openLinks": "Mở liên kết",
         "coworkerList": "Danh sách coworker"

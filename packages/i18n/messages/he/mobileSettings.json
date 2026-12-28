@@ -27,6 +27,8 @@
         "deleteAccount": "למחוק את החשבון",
         "server": "שרת",
         "voice": "קול השיחה",
+        "microphone": "מיקרופון",
+        "microphoneSystem": "אוטומטי",
         "appLock": "נעילת אפליקציה",
         "openLinks": "פתיחת קישורים",
         "coworkerList": "רשימת עמיתים"

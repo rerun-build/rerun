@@ -27,6 +27,8 @@
         "deleteAccount": "Удалить аккаунт",
         "server": "Сервер",
         "voice": "Голос звонка",
+        "microphone": "Микрофон",
+        "microphoneSystem": "Автоматически",
         "appLock": "Блокировка",
         "openLinks": "Открытие ссылок",
         "coworkerList": "Список коллег"

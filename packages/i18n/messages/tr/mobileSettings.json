@@ -27,6 +27,8 @@
         "deleteAccount": "Hesabı sil",
         "server": "Sunucu",
         "voice": "Arama sesi",
+        "microphone": "Mikrofon",
+        "microphoneSystem": "Otomatik",
         "appLock": "Uygulama kilidi",
         "openLinks": "Bağlantıları aç",
         "coworkerList": "Coworker listesi"

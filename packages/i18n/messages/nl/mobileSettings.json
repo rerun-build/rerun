@@ -27,6 +27,8 @@
         "deleteAccount": "Account verwijderen",
         "server": "Server",
         "voice": "Gespreksstem",
+        "microphone": "Microfoon",
+        "microphoneSystem": "Automatisch",
         "appLock": "App-vergrendeling",
         "openLinks": "Links openen",
         "coworkerList": "Coworker-lijst"
