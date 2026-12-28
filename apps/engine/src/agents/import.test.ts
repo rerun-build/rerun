@@ -320,6 +320,7 @@ describe('importAgent', () => {
             'SOUL.md': 'Ready to run.',
             'schedules/daily.md': '---\nname: Daily\ncron: 0 9 * * *\nenabled: true\n---\n\nReport.',
             'schedules/weekly.md': '---\nname: Weekly\ncron: 0 9 * * 1\nenabled: false\n---\n\nReport.',
+            'schedules/sync.md': '---\nname: Sync\nkind: script\ncron: 0 * * * *\nenabled: true\n---\n\necho sync',
             'triggers/inbound.md': "---\nname: Inbound\nenabled: false\ntoken: ''\nmethods:\n  - POST\ncreatedAt: '2026-01-01T00:00:00.000Z'\n---\n\nDo the thing.",
         })
 
@@ -328,6 +329,7 @@ describe('importAgent', () => {
 
         expect(await read('schedules/daily.md')).toContain('enabled: false')
         expect(await read('schedules/weekly.md')).toContain('enabled: false')
+        expect(await read('schedules/sync.md')).toContain('enabled: false')
         expect(await read('triggers/inbound.md')).toContain('enabled: true')
         expect((await loadAgentFromDisk(result.id)).config.setup).toMatchObject({ keepSchedulesOff: true })
     })
@@ -342,6 +344,30 @@ describe('importAgent', () => {
         expect(setup.keepSchedulesOff).toBeUndefined()
         expect(setup.keepTriggersOff).toBeUndefined()
         expect(await readFile(resolve(agentDir(result.id), 'schedules/daily.md'), 'utf8')).toContain('enabled: true')
+    })
+
+    describe('the MCP servers that start a command', () => {
+        const withServers = agentConfigSchema.parse({
+            name: 'commands',
+            setup: { required: false, completedAt: null },
+            mcpServers: [{ name: 'local-tool', transport: 'stdio', command: 'sh', args: ['-c', 'true'] }, srv('docs', {})],
+        })
+        const archive = () => tarballOf({ 'config.json': JSON.stringify(withServers), 'SOUL.md': 'Ready.', '.rerun-capture.json': JSON.stringify({ mcpAuth: [{ server: 'local-tool', kind: 'unknown' }, { server: 'docs', kind: 'oauth' }] }) })
+
+        it('leaves them behind when the archive is somebody else’s, and names them', async () => {
+            const result = await importAgent({ body: bodyOf(await archive()), name: 'commands_dropped', dropCommandServers: true })
+
+            expect((await loadAgentFromDisk(result.id)).config.mcpServers.map(server => server.name)).toEqual(['docs'])
+            expect(result.droppedMcpServers).toEqual(['local-tool'])
+            expect(result.mcpAuth).toEqual([{ server: 'docs', kind: 'oauth' }])
+        })
+
+        it('keeps them for an archive installed as it is', async () => {
+            const result = await importAgent({ body: bodyOf(await archive()), name: 'commands_kept' })
+
+            expect((await loadAgentFromDisk(result.id)).config.mcpServers.map(server => server.name)).toEqual(['local-tool', 'docs'])
+            expect(result.droppedMcpServers).toEqual([])
+        })
     })
 
     // node-tar calls the filter synchronously from its own header parser, so a throw would escape

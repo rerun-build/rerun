@@ -386,6 +386,7 @@
     "staleEngineExport": "Ce workspace tourne sur une machine trop ancienne pour exporter des coworkers. Demandez à l'équipe {brand} de la mettre à jour, puis réessayez.",
     "staleEngineImport": "Ce workspace tourne sur une machine trop ancienne pour importer des coworkers. Demandez à l'équipe {brand} de la mettre à jour, puis réessayez.",
     "keepOffNeedsUpdate": "Ce workspace tourne sur une machine dont le moteur est trop ancien pour laisser les routines ou webhooks désactivés. Mettez-le à jour ou installez-les activés.",
+    "shareNeedsEngineUpdate": "Ce workspace tourne sur une machine dont le moteur est trop ancien pour ajouter un coworker partagé. Mettez-le à jour, puis rouvrez le lien.",
     "shareLinkGone": "Ce lien de partage n'est plus disponible.",
     "shareLinkNotFound": "Lien de partage introuvable",
     "selectedCoworkerLeftBox": "L'un des coworkers sélectionnés n'est plus dans cette Box.",

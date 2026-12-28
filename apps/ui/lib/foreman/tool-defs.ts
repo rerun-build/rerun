@@ -331,7 +331,7 @@ export const FOREMAN_ONBOARDING_TOOL_DEFS = [
     {
         name: 'install_shared_agent',
         description:
-            'Install the coworker behind a share link into a Box, with the SOUL, skills and schedules its sender froze into it. The token is the one the user arrived with. Needs a Box, so call create_boxes first when the board is empty, and read the answer: a coworker beyond the plan limit arrives switched off.',
+            'Install the coworker behind a share link into a Box, with the SOUL, skills and schedules its sender froze into it. Its schedules arrive switched off: the user switches on the ones they want. The token is the one the user arrived with. Needs a Box, so call create_boxes first when the board is empty, and read the answer: a coworker beyond the plan limit arrives switched off, and its warnings say what is left to do.',
         inputSchema: {
             type: 'object',
             properties: { token: { type: 'string' }, boxId: { type: 'string' } },

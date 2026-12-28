@@ -121,6 +121,7 @@ version the folder is at against the one this build takes it to.
   and the Chief of Staff's `save_instructions`, see [Member instructions](#member-instructions)),
   `agents.deep-effort` (an agent's `effort` and a chat turn's take `xhigh`, `max` and `ultra`),
   `agents.import.keep-off` (`POST /agents/import` takes `keepSchedulesOff` and `keepTriggersOff`, see [`POST /agents/import`](#post-agentsimport)),
+  `agents.import.drop-commands` (`POST /agents/import` takes `dropCommandServers`, see [`POST /agents/import`](#post-agentsimport)),
   `automations.effort` (a schedule and a trigger keep an `effort` of their own, see
   [`POST /agents/:id/schedules`](#post-agentsidschedules)), `brain.skills.audience` (a skill of the Brain has an
   audience), `brain.skills.editors` (a skill of the Brain has editors, see
@@ -1239,6 +1240,11 @@ nor on `POST /agents/:id/automations/activate`. The choice is kept in `config.se
 alone: a `config.json` that carries it is ignored. Somebody switches each one on later. A machine without
 the `agents.import.keep-off` capability ignores both.
 
+`?dropCommandServers=1` leaves out every MCP server of the archive's `config.json` that starts a command on the
+machine (a `command`, whatever its transport): the copy keeps its servers reached by URL, and the answer names
+the ones left out in `droppedMcpServers`. Meant for an archive somebody else wrote, such as a share link. A machine
+without the `agents.import.drop-commands` capability ignores it and keeps them all.
+
 ```bash
 curl -X POST "$B/agents/import?name=scout-copy&displayName=Scout" --data-binary @scout.tar.gz
 ```
@@ -1251,7 +1257,7 @@ Response `201`:
 
 `envKeys` are the variables the copy must be given again, `mcpAuth` the servers to re-authorize,
 `triggers` the webhooks it now owns behind new URLs, `skippedPaths` the entries refused on the way
-in (a path outside the agent folder). `400` for a body that is not an agent archive, has no
+in (a path outside the agent folder), `droppedMcpServers` the servers `dropCommandServers` left out. `400` for a body that is not an agent archive, has no
 readable `config.json`, or holds more than 100,000 entries.
 
 ---

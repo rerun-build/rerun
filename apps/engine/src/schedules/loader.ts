@@ -1,5 +1,6 @@
 import { readFile, readdir, mkdir, rm } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
+import { resolve } from 'node:path'
 import matter from 'gray-matter'
 import { engineSlug, asAutomationRoute, asReasoningEffort, keptAutomationRoute, everyWeeksOf, isValidWeeksFrom, providerSchema, scheduleScriptSchema, type AutomationRoute, type MessageAuthor, type Provider, type ReasoningEffort, type ScheduleKind, type ScheduleScript } from '@rerun/contracts'
 import { firstWeekOf } from './cron.js'
@@ -204,6 +205,20 @@ export async function listSchedules(agentId: string): Promise<Schedule[]> {
         if (raw !== null) schedules.push(toSchedule(slug, raw))
     }
     return schedules
+}
+
+// For a folder the scheduler cannot see yet (an import still in staging): once it lands among the agents,
+// a routine already on would be due at the next tick, before anything else could switch it off. Read as
+// the scheduler reads it: a routine with no clock never fires and is left as it is.
+export async function switchOffSchedulesIn(agentFolder: string): Promise<void> {
+    const root = resolve(agentFolder, 'schedules')
+    if (!existsSync(root)) return
+    for (const entry of await readdir(root, { withFileTypes: true })) {
+        if (!entry.isFile() || !entry.name.endsWith('.md')) continue
+        const path = resolve(root, entry.name)
+        const schedule = toSchedule(entry.name.slice(0, -3), await readFile(path, 'utf8'))
+        if (schedule.enabled && (schedule.cron || schedule.runAt)) await writeFileAtomic(path, serialize({ ...schedule, enabled: false }))
+    }
 }
 
 export async function readSchedule(agentId: string, slug: string): Promise<Schedule> {

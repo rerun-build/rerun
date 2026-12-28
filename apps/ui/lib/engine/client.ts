@@ -40,6 +40,7 @@ export {
     supportsMicrosoft,
     supportsHeldTrigger,
     supportsImportKeepOff,
+    supportsImportDropCommands,
     supportsMcpFileSecrets,
     supportsMemberInstructions,
     supportsMemoryUpdate,

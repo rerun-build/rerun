@@ -88,6 +88,7 @@ export async function installTemplate(
                 // An organization's own template is its words; only Rerun's are said under the workspace's brand.
                 rerunTexts: template.organization_id === null,
                 ...keepOff,
+                dropCommandServers: false,
             })
             imported += 1
             if (agent.disabled_at) inactive += 1

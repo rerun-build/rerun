@@ -5,7 +5,11 @@ import { BRIDGE_SERVER_NAME, MCP_SERVER_NAME_RE, type AgentConfig, type McpServe
 // Atomic so a concurrent reader (loadAgentFromDisk, GET /:id, mcp_status) never observes a
 // half-written file. 0600: the config carries MCP server headers and env, which are secrets.
 export async function writeAgentConfig(id: string, config: AgentConfig): Promise<void> {
-    await writeFileAtomic(configPath(id), JSON.stringify(config, null, 4), { mode: 0o600 })
+    await writeConfigFile(configPath(id), config)
+}
+
+export async function writeConfigFile(path: string, config: AgentConfig): Promise<void> {
+    await writeFileAtomic(path, JSON.stringify(config, null, 4), { mode: 0o600 })
 }
 
 // Refused here rather than at the provider, which can only drop the server and has nobody left to

@@ -117,5 +117,7 @@ export const agentImportResultSchema = z.object({
     memoriesIndexed: z.number().int().nonnegative().default(0),
     // Entries the extraction filter refused, e.g. a path outside the agent folder.
     skippedPaths: z.array(z.string()).default([]),
+    // The MCP servers that start a command, left out of a copy imported with `dropCommandServers`.
+    droppedMcpServers: z.array(z.string()).default([]),
 })
 export type AgentImportResult = z.infer<typeof agentImportResultSchema>

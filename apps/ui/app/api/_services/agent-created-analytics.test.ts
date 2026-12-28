@@ -61,11 +61,11 @@ describe('coworker_created', () => {
     it('reports a template install as template, and a share link as share', async () => {
         vi.mocked(importAgentArchive).mockResolvedValue({ id: 'eng-1', description: '' } as never)
 
-        await importAgent({ ...target, archive: new Blob(), name: 'Analyst', handle: 'analyst', templateId: 'tpl-1' })
+        await importAgent({ ...target, archive: new Blob(), name: 'Analyst', handle: 'analyst', templateId: 'tpl-1', keepRoutinesOff: false, keepWebhooksOff: false, dropCommandServers: false })
         expect(reportedOrigin()).toBe('template')
 
         vi.mocked(reportWorkspaceEvent).mockClear()
-        await importAgent({ ...target, archive: new Blob(), name: 'Analyst', handle: 'analyst' })
+        await importAgent({ ...target, archive: new Blob(), name: 'Analyst', handle: 'analyst', keepRoutinesOff: true, keepWebhooksOff: false, dropCommandServers: true })
         expect(reportedOrigin()).toBe('share')
     })
 

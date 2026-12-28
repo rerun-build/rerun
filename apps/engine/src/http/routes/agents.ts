@@ -72,6 +72,7 @@ agentRoutes.post('/import', async c => {
         rerunTexts: c.req.query('rerunTexts') === '1',
         keepSchedulesOff: c.req.query('keepSchedulesOff') === '1',
         keepTriggersOff: c.req.query('keepTriggersOff') === '1',
+        dropCommandServers: c.req.query('dropCommandServers') === '1',
     })
     await applyVaultChange([imported.id])
     return c.json(imported, 201)

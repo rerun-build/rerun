@@ -59,7 +59,7 @@ describe('installTemplate', () => {
 
         await installTemplate({} as never, 'ad-remaker', TARGET)
 
-        expect(importAgent).toHaveBeenCalledWith(expect.objectContaining({ keepRoutinesOff: false, keepWebhooksOff: false }))
+        expect(importAgent).toHaveBeenCalledWith(expect.objectContaining({ keepRoutinesOff: false, keepWebhooksOff: false, dropCommandServers: false }))
         expect(supportsImportKeepOff).not.toHaveBeenCalled()
     })
 

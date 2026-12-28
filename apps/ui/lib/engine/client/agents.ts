@@ -127,13 +127,15 @@ export async function fetchAgentArchive(conn: EngineConnection, agentId: string,
 // the copy is missing: `.env` keys to fill in and MCP servers to re-authorize. `rerunTexts`: the archive
 // is one of Rerun's own templates, whose texts the engine says under the workspace's brand.
 // `keepRoutinesOff` / `keepWebhooksOff`: that kind arrives off and stays off once the setup ends.
-export async function importAgentArchive(conn: EngineConnection, archive: Blob, name: string, displayName: string, options: { rerunTexts?: boolean } & TemplateKeepOff = {}): Promise<AgentImportResult> {
+// `dropCommandServers`: the copy keeps none of the MCP servers that start a command on the machine.
+export async function importAgentArchive(conn: EngineConnection, archive: Blob, name: string, displayName: string, options: { rerunTexts?: boolean; dropCommandServers?: boolean } & TemplateKeepOff = {}): Promise<AgentImportResult> {
     const query = new URLSearchParams({
         name,
         displayName,
         ...(options.rerunTexts ? { rerunTexts: '1' } : {}),
         ...(options.keepRoutinesOff ? { keepSchedulesOff: '1' } : {}),
         ...(options.keepWebhooksOff ? { keepTriggersOff: '1' } : {}),
+        ...(options.dropCommandServers ? { dropCommandServers: '1' } : {}),
     })
     const res = await fetchEngine(`${conn.baseUrl}/agents/import?${query}`, { method: 'POST', headers: { 'Content-Type': 'application/gzip', ...authHeaders(conn) }, body: archive, signal: AbortSignal.timeout(ARCHIVE_TIMEOUT_MS) })
     if (!res.ok) throw await refusedRequest(res, 'POST', '/agents/import')

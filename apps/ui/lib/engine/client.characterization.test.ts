@@ -263,6 +263,16 @@ describe('engine client errors', () => {
         await expect(engine.importAgentArchive(conn, new Blob(['x']), 'n', 'N')).rejects.toThrow('rerun-engine POST /agents/import failed: 500 boom')
     })
 
+    it('turns what an import keeps off and leaves out into the query the engine reads', async () => {
+        const sent = stubFetch(() => Response.json({ id: 'a', name: 'n' }, { status: 201 }))
+        await engine.importAgentArchive(conn, new Blob(['x']), 'n', 'N', { keepRoutinesOff: true, keepWebhooksOff: true, dropCommandServers: true })
+        await engine.importAgentArchive(conn, new Blob(['x']), 'n', 'N', { keepRoutinesOff: false, keepWebhooksOff: false, dropCommandServers: false })
+
+        const [kept, plain] = sent.map(call => new URL(call.url).searchParams)
+        expect(Object.fromEntries(kept)).toMatchObject({ keepSchedulesOff: '1', keepTriggersOff: '1', dropCommandServers: '1' })
+        expect([...plain.keys()].sort()).toEqual(['displayName', 'name'])
+    })
+
     it('keeps the status of a binary read the engine refuses', async () => {
         stubFetch(() => new Response('boom', { status: 500 }))
         const err = await engine.fetchEngineBytes(conn, '/captures/x.png').catch((e: unknown) => e)
@@ -371,6 +381,7 @@ describe('engine capabilities', () => {
         ['supportsMessageReactions', contracts.ENGINE_CAPABILITY_MESSAGE_REACTIONS],
         ['supportsHeldTrigger', contracts.ENGINE_CAPABILITY_HELD_TRIGGER],
         ['supportsImportKeepOff', contracts.ENGINE_CAPABILITY_IMPORT_KEEP_OFF],
+        ['supportsImportDropCommands', contracts.ENGINE_CAPABILITY_IMPORT_DROP_COMMANDS],
         ['supportsCustomProvider', contracts.ENGINE_CAPABILITY_CUSTOM],
         ['supportsCustomHeaders', contracts.ENGINE_CAPABILITY_CUSTOM_HEADERS],
         ['supportsOpenaiBaseUrl', contracts.ENGINE_CAPABILITY_OPENAI_BASE_URL],
@@ -442,6 +453,7 @@ describe('engine capabilities', () => {
                 'supportsForemanVault',
                 'supportsGrok',
                 'supportsHeldTrigger',
+                'supportsImportDropCommands',
                 'supportsImportKeepOff',
                 'supportsKimi',
                 'supportsMcpFileSecrets',
