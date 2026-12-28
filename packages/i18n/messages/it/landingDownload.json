@@ -56,13 +56,7 @@
         }
     },
     "section": {
-        "title": "Scarica Rerun",
-        "lead": "I tuoi coworker sul computer e in tasca. Collega ChatGPT, Claude o OpenCode una volta sola e seguili ovunque.",
-        "macMeta": "macOS 13+ · Apple Silicon e Intel",
-        "windowsMeta": "Windows 10+ · x64 e Arm",
-        "linuxMeta": "x64 · AppImage",
         "iphone": "iPhone",
-        "android": "Android",
-        "phoneMeta": "I tuoi coworker in tasca"
+        "android": "Android"
     }
 }

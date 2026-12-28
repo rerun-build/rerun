@@ -56,13 +56,7 @@
         }
     },
     "section": {
-        "title": "Rerun 다운로드",
-        "lead": "컴퓨터와 주머니 속 휴대폰에서 동료를 만나세요. ChatGPT, Claude, OpenCode를 한 번 연결하면 어디서든 지켜볼 수 있어요.",
-        "macMeta": "macOS 13+ · Apple Silicon 및 Intel",
-        "windowsMeta": "Windows 10+ · x64 및 Arm",
-        "linuxMeta": "x64 · AppImage",
         "iphone": "iPhone",
-        "android": "Android",
-        "phoneMeta": "주머니 속의 동료"
+        "android": "Android"
     }
 }

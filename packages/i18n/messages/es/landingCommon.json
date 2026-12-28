@@ -247,63 +247,51 @@
         "industryPages": {
             "agencies": {
                 "label": "Agencia",
-                "description": "Captación, entregas e informes a clientes."
+                "description": "Un workspace de coworkers para cada cliente."
             },
             "freelancers": {
                 "label": "Freelance",
-                "description": "El back office para el que nunca tuviste tiempo."
-            },
-            "ecommerce": {
-                "label": "E-commerce",
-                "description": "Pedidos, stock, reseñas y competencia."
-            },
-            "real-estate": {
-                "label": "Inmobiliaria",
-                "description": "Vendedores, consultas, anuncios y alquileres."
-            },
-            "startups": {
-                "label": "Startup",
-                "description": "Ronda, pipeline y lanzamiento."
-            },
-            "saas": {
-                "label": "SaaS",
-                "description": "Churn, soporte, onboarding y releases."
-            },
-            "legal": {
-                "label": "Legal y cumplimiento",
-                "description": "Contratos, obligaciones, plazos y auditorías."
-            },
-            "recruiting": {
-                "label": "Selección y RR. HH.",
-                "description": "Cribado, entrevistas y seguimiento de candidatos."
-            },
-            "creators": {
-                "label": "Creadores y medios",
-                "description": "Guiones, edición, patrocinadores y comunidad."
+                "description": "Un equipo entero para una sola persona."
             },
             "consulting": {
                 "label": "Consultoría y coaching",
-                "description": "Primeras llamadas, entregables y seguimientos."
+                "description": "Un briefing antes de cada llamada, notas durante."
             },
-            "accounting": {
-                "label": "Contabilidad y finanzas",
-                "description": "Cobros, pagos, cierre e impuestos."
+            "real-estate": {
+                "label": "Inmobiliaria",
+                "description": "Revisión matinal de cada alquiler, operaciones valoradas."
             },
-            "marketing": {
-                "label": "Equipo de marketing",
-                "description": "Campañas, contenido, SEO y números."
+            "saas": {
+                "label": "SaaS",
+                "description": "Leads encontrados, tickets ordenados, lanzamientos anunciados."
+            },
+            "ecommerce": {
+                "label": "E-commerce",
+                "description": "Cada pedido: respuestas, devoluciones y envíos."
+            },
+            "creators": {
+                "label": "Creadores y medios",
+                "description": "Clips, posts y respuestas a comentarios para cada vídeo."
+            },
+            "startups": {
+                "label": "Startup",
+                "description": "Coworkers para los puestos que aún no puedes cubrir."
             },
             "sales": {
-                "label": "Equipo comercial",
-                "description": "Prospección, pipeline y seguimiento de cuentas."
+                "label": "Ventas",
+                "description": "Cada llamada registrada en el CRM, el seguimiento redactado."
             },
-            "hospitality": {
-                "label": "Hostelería",
-                "description": "Huéspedes, reseñas, personal y eventos."
+            "marketing": {
+                "label": "Marketing",
+                "description": "De la palabra clave al post, para tu propia marca."
             },
-            "local-business": {
-                "label": "Negocio local",
-                "description": "Consultas, reseñas, facturas y contabilidad."
+            "legal": {
+                "label": "Legal y cumplimiento",
+                "description": "Una primera lectura de cada contrato y expediente."
+            },
+            "recruiting": {
+                "label": "Selección y RR. HH.",
+                "description": "Cada candidatura leída, una shortlist con sus motivos."
             }
         },
         "useCasePages": {

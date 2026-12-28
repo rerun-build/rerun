@@ -247,63 +247,51 @@
         "industryPages": {
             "agencies": {
                 "label": "代理机构",
-                "description": "新业务、交付和客户报告。"
+                "description": "为每位客户配一个同事工作区。"
             },
             "freelancers": {
                 "label": "自由职业",
-                "description": "您一直没空做的后台事务。"
-            },
-            "ecommerce": {
-                "label": "电商",
-                "description": "订单、库存、评价和竞争对手。"
-            },
-            "real-estate": {
-                "label": "房地产",
-                "description": "卖家、咨询、房源和租赁。"
-            },
-            "startups": {
-                "label": "创业公司",
-                "description": "融资、销售管道和产品发布。"
-            },
-            "saas": {
-                "label": "SaaS",
-                "description": "流失、支持、新用户引导和版本发布。"
-            },
-            "legal": {
-                "label": "法务与合规",
-                "description": "合同、义务、截止日期和审计。"
-            },
-            "recruiting": {
-                "label": "招聘与人力资源",
-                "description": "简历筛选、面试和候选人跟进。"
-            },
-            "creators": {
-                "label": "创作者与媒体",
-                "description": "脚本、剪辑、赞助商和社群。"
+                "description": "一个人，也有整支团队。"
             },
             "consulting": {
                 "label": "咨询与教练",
-                "description": "需求沟通、交付成果和后续跟进。"
+                "description": "通话前有简报，通话中有笔记。"
             },
-            "accounting": {
-                "label": "会计与财务",
-                "description": "应收、应付、结账和税务。"
+            "real-estate": {
+                "label": "房地产",
+                "description": "每天早上检查每套出租房，交易一一估价。"
             },
-            "marketing": {
-                "label": "营销团队",
-                "description": "推广活动、内容、SEO 和数据。"
+            "saas": {
+                "label": "SaaS",
+                "description": "找线索、分工单、发版本公告。"
+            },
+            "ecommerce": {
+                "label": "电商",
+                "description": "每笔订单：回复、退货和发货。"
+            },
+            "creators": {
+                "label": "创作者与媒体",
+                "description": "每个视频的剪辑、帖子和评论回复。"
+            },
+            "startups": {
+                "label": "创业公司",
+                "description": "还招不到人的岗位，交给同事。"
             },
             "sales": {
-                "label": "销售团队",
-                "description": "开发客户、销售管道和客户跟进。"
+                "label": "销售",
+                "description": "每通电话记入 CRM，跟进邮件已起草。"
             },
-            "hospitality": {
-                "label": "酒店餐饮",
-                "description": "客人、评价、员工和活动。"
+            "marketing": {
+                "label": "营销",
+                "description": "从关键词到帖子，为你自己的品牌。"
             },
-            "local-business": {
-                "label": "本地商家",
-                "description": "咨询、评价、发票和账目。"
+            "legal": {
+                "label": "法务与合规",
+                "description": "每份合同和案卷，先读一遍。"
+            },
+            "recruiting": {
+                "label": "招聘与人力资源",
+                "description": "每份申请都读过，附理由的候选名单。"
             }
         },
         "useCasePages": {

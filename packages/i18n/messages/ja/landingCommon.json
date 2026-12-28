@@ -247,63 +247,51 @@
         "industryPages": {
             "agencies": {
                 "label": "エージェンシー",
-                "description": "新規開拓、納品、クライアントへのレポート。"
+                "description": "クライアントごとに、コワーカーのワークスペースを。"
             },
             "freelancers": {
                 "label": "フリーランス",
-                "description": "手が回らなかったバックオフィス業務を。"
-            },
-            "ecommerce": {
-                "label": "EC",
-                "description": "注文、在庫、レビュー、競合の動向。"
-            },
-            "real-estate": {
-                "label": "不動産",
-                "description": "売主、問い合わせ、物件掲載、賃貸。"
-            },
-            "startups": {
-                "label": "スタートアップ",
-                "description": "資金調達、パイプライン、ローンチ。"
-            },
-            "saas": {
-                "label": "SaaS",
-                "description": "解約、サポート、オンボーディング、リリース。"
-            },
-            "legal": {
-                "label": "法務・コンプライアンス",
-                "description": "契約、義務、期限、監査。"
-            },
-            "recruiting": {
-                "label": "採用・人事",
-                "description": "書類選考、面接、候補者のフォローアップ。"
-            },
-            "creators": {
-                "label": "クリエイター・メディア",
-                "description": "台本、編集、スポンサー、コミュニティ。"
+                "description": "ひとりに、チームまるごと。"
             },
             "consulting": {
                 "label": "コンサルティング・コーチング",
-                "description": "ヒアリング、成果物、フォローアップ。"
+                "description": "通話前にブリーフ、通話中はメモ。"
             },
-            "accounting": {
-                "label": "会計・財務",
-                "description": "売掛金、買掛金、決算、税務。"
+            "real-estate": {
+                "label": "不動産",
+                "description": "毎朝すべての賃貸物件をチェック、案件には値付けを。"
             },
-            "marketing": {
-                "label": "マーケティングチーム",
-                "description": "キャンペーン、コンテンツ、SEO、数値管理。"
+            "saas": {
+                "label": "SaaS",
+                "description": "リード発掘、チケット仕分け、リリース告知。"
+            },
+            "ecommerce": {
+                "label": "EC",
+                "description": "すべての注文に、返信・返品・配送対応。"
+            },
+            "creators": {
+                "label": "クリエイター・メディア",
+                "description": "動画ごとに、クリップ・投稿・コメント返信を。"
+            },
+            "startups": {
+                "label": "スタートアップ",
+                "description": "まだ採用できない仕事を、コワーカーに。"
             },
             "sales": {
-                "label": "営業チーム",
-                "description": "見込み客開拓、パイプライン、既存顧客のフォロー。"
+                "label": "営業",
+                "description": "通話はすべてCRMに記録、フォローアップも下書き済み。"
             },
-            "hospitality": {
-                "label": "ホスピタリティ",
-                "description": "ゲスト、レビュー、スタッフ、イベント。"
+            "marketing": {
+                "label": "マーケティング",
+                "description": "キーワード選定から投稿まで、自社ブランドのために。"
             },
-            "local-business": {
-                "label": "地域ビジネス",
-                "description": "問い合わせ、レビュー、請求書、帳簿。"
+            "legal": {
+                "label": "法務・コンプライアンス",
+                "description": "すべての契約書と案件ファイルを、まず一読。"
+            },
+            "recruiting": {
+                "label": "採用・人事",
+                "description": "応募はすべて読み込み、理由つきの候補リストに。"
             }
         },
         "useCasePages": {

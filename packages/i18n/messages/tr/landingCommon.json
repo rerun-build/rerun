@@ -247,63 +247,51 @@
         "industryPages": {
             "agencies": {
                 "label": "Ajans",
-                "description": "Yeni iş, teslimat ve müşteri raporları."
+                "description": "Her müşteri için coworker'larla dolu bir çalışma alanı."
             },
             "freelancers": {
                 "label": "Serbest çalışan",
-                "description": "Hiç vakit bulamadığınız arka ofis."
-            },
-            "ecommerce": {
-                "label": "E-ticaret",
-                "description": "Siparişler, stok, yorumlar ve rakipler."
-            },
-            "real-estate": {
-                "label": "Gayrimenkul",
-                "description": "Satıcılar, talepler, ilanlar ve kiralamalar."
-            },
-            "startups": {
-                "label": "Girişim",
-                "description": "Yatırım turu, satış hattı ve lansman."
-            },
-            "saas": {
-                "label": "SaaS",
-                "description": "Kayıp, destek, ilk kurulum ve sürümler."
-            },
-            "legal": {
-                "label": "Hukuk ve uyum",
-                "description": "Sözleşmeler, yükümlülükler, son tarihler ve denetimler."
-            },
-            "recruiting": {
-                "label": "İşe alım ve İK",
-                "description": "Ön eleme, mülakatlar ve aday takibi."
-            },
-            "creators": {
-                "label": "İçerik üreticileri ve medya",
-                "description": "Senaryolar, kurgular, sponsorlar ve topluluk."
+                "description": "Tek bir kişi için koca bir ekip."
             },
             "consulting": {
                 "label": "Danışmanlık ve koçluk",
-                "description": "Keşif görüşmeleri, teslimatlar ve takipler."
+                "description": "Her görüşmeden önce brif, görüşme sırasında notlar."
             },
-            "accounting": {
-                "label": "Muhasebe ve finans",
-                "description": "Alacaklar, borçlar, kapanış ve vergiler."
+            "real-estate": {
+                "label": "Gayrimenkul",
+                "description": "Her kiralık mülke sabah kontrolü, fiyatlanmış fırsatlar."
             },
-            "marketing": {
-                "label": "Pazarlama ekibi",
-                "description": "Kampanyalar, içerik, SEO ve rakamlar."
+            "saas": {
+                "label": "SaaS",
+                "description": "Lead'ler bulunur, talepler ayrılır, sürümler duyurulur."
+            },
+            "ecommerce": {
+                "label": "E-ticaret",
+                "description": "Her sipariş: yanıtlar, iadeler ve kargo."
+            },
+            "creators": {
+                "label": "İçerik üreticileri ve medya",
+                "description": "Her video için klipler, gönderiler ve yorum yanıtları."
+            },
+            "startups": {
+                "label": "Girişim",
+                "description": "Henüz işe alım yapamadığınız işler için coworker'lar."
             },
             "sales": {
-                "label": "Satış ekibi",
-                "description": "Müşteri arama, satış hattı ve hesap takibi."
+                "label": "Satış",
+                "description": "Her görüşme CRM'e işlenir, takip e-postası hazırlanır."
             },
-            "hospitality": {
-                "label": "Konaklama ve ağırlama",
-                "description": "Misafirler, yorumlar, personel ve etkinlikler."
+            "marketing": {
+                "label": "Pazarlama",
+                "description": "Anahtar kelimeden gönderiye, kendi markanız için."
             },
-            "local-business": {
-                "label": "Yerel işletme",
-                "description": "Talepler, yorumlar, faturalar ve defterler."
+            "legal": {
+                "label": "Hukuk ve uyum",
+                "description": "Her sözleşmenin ve dava dosyasının ilk okuması."
+            },
+            "recruiting": {
+                "label": "İşe alım ve İK",
+                "description": "Her başvuru okunur, gerekçeli bir kısa liste çıkar."
             }
         },
         "useCasePages": {

@@ -56,13 +56,7 @@
         }
     },
     "section": {
-        "title": "Скачайте Rerun",
-        "lead": "Ваши коллеги на компьютере и в кармане. Подключите ChatGPT, Claude или OpenCode один раз и следите за ними откуда угодно.",
-        "macMeta": "macOS 13+ · Apple Silicon и Intel",
-        "windowsMeta": "Windows 10+ · x64 и Arm",
-        "linuxMeta": "x64 · AppImage",
         "iphone": "iPhone",
-        "android": "Android",
-        "phoneMeta": "Ваши коллеги в кармане"
+        "android": "Android"
     }
 }

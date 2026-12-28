@@ -56,13 +56,7 @@
         }
     },
     "section": {
-        "title": "Descărcați Rerun",
-        "lead": "Coworkerii dumneavoastră pe computer și în buzunar. Conectați o singură dată ChatGPT, Claude sau OpenCode și urmăriți-i de oriunde.",
-        "macMeta": "macOS 13+ · Apple Silicon și Intel",
-        "windowsMeta": "Windows 10+ · x64 și Arm",
-        "linuxMeta": "x64 · AppImage",
         "iphone": "iPhone",
-        "android": "Android",
-        "phoneMeta": "Coworkerii dumneavoastră în buzunar"
+        "android": "Android"
     }
 }

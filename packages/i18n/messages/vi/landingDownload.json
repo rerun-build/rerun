@@ -56,13 +56,7 @@
         }
     },
     "section": {
-        "title": "Tải Rerun",
-        "lead": "Coworker trên máy tính và trong túi bạn. Kết nối ChatGPT, Claude hoặc OpenCode một lần, theo dõi từ mọi nơi.",
-        "macMeta": "macOS 13+ · Apple Silicon và Intel",
-        "windowsMeta": "Windows 10+ · x64 và Arm",
-        "linuxMeta": "x64 · AppImage",
         "iphone": "iPhone",
-        "android": "Android",
-        "phoneMeta": "Coworker trong túi bạn"
+        "android": "Android"
     }
 }

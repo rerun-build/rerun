@@ -56,13 +56,7 @@
         }
     },
     "section": {
-        "title": "下載 Rerun",
-        "lead": "同事在電腦上，也在口袋裡。接上 ChatGPT、Claude 或 OpenCode 一次，隨處追蹤。",
-        "macMeta": "macOS 13+ · Apple Silicon 與 Intel",
-        "windowsMeta": "Windows 10+ · x64 與 Arm",
-        "linuxMeta": "x64 · AppImage",
         "iphone": "iPhone",
-        "android": "Android",
-        "phoneMeta": "同事就在口袋裡"
+        "android": "Android"
     }
 }

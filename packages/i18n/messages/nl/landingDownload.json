@@ -56,13 +56,7 @@
         }
     },
     "section": {
-        "title": "Download Rerun",
-        "lead": "Je Coworkers op je computer en in je broekzak. Koppel ChatGPT, Claude of OpenCode één keer en volg ze overal.",
-        "macMeta": "macOS 13+ · Apple Silicon en Intel",
-        "windowsMeta": "Windows 10+ · x64 en Arm",
-        "linuxMeta": "x64 · AppImage",
         "iphone": "iPhone",
-        "android": "Android",
-        "phoneMeta": "Je Coworkers in je broekzak"
+        "android": "Android"
     }
 }

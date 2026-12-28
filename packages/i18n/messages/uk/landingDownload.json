@@ -56,13 +56,7 @@
         }
     },
     "section": {
-        "title": "Завантажте Rerun",
-        "lead": "Ваші колеги на компʼютері й у кишені. Підключіть ChatGPT, Claude або OpenCode раз і стежте за ними звідусіль.",
-        "macMeta": "macOS 13+ · Apple Silicon та Intel",
-        "windowsMeta": "Windows 10+ · x64 та Arm",
-        "linuxMeta": "x64 · AppImage",
         "iphone": "iPhone",
-        "android": "Android",
-        "phoneMeta": "Ваші колеги в кишені"
+        "android": "Android"
     }
 }

@@ -247,63 +247,51 @@
         "industryPages": {
             "agencies": {
                 "label": "Agency",
-                "description": "Tìm khách mới, triển khai, báo cáo khách hàng."
+                "description": "Một workspace coworker cho mỗi khách hàng."
             },
             "freelancers": {
                 "label": "Freelance",
-                "description": "Phần hậu cần bạn chưa bao giờ có thời gian làm."
-            },
-            "ecommerce": {
-                "label": "Thương mại điện tử",
-                "description": "Đơn hàng, tồn kho, đánh giá và đối thủ."
-            },
-            "real-estate": {
-                "label": "Bất động sản",
-                "description": "Người bán, yêu cầu tư vấn, tin đăng và cho thuê."
-            },
-            "startups": {
-                "label": "Startup",
-                "description": "Gọi vốn, pipeline và ra mắt sản phẩm."
-            },
-            "saas": {
-                "label": "SaaS",
-                "description": "Tỷ lệ rời bỏ, hỗ trợ, onboarding và bản phát hành."
-            },
-            "legal": {
-                "label": "Pháp lý và tuân thủ",
-                "description": "Hợp đồng, nghĩa vụ, hạn chót và kiểm toán."
-            },
-            "recruiting": {
-                "label": "Tuyển dụng và nhân sự",
-                "description": "Sàng lọc, phỏng vấn và theo dõi ứng viên."
-            },
-            "creators": {
-                "label": "Nhà sáng tạo và truyền thông",
-                "description": "Kịch bản, dựng phim, nhà tài trợ và cộng đồng."
+                "description": "Cả một đội cho một người."
             },
             "consulting": {
                 "label": "Tư vấn và coaching",
-                "description": "Cuộc gọi khám phá, bàn giao và theo dõi sau đó."
+                "description": "Tóm tắt trước mỗi cuộc gọi, ghi chú trong lúc gọi."
             },
-            "accounting": {
-                "label": "Kế toán và tài chính",
-                "description": "Phải thu, phải trả, chốt sổ và thuế."
+            "real-estate": {
+                "label": "Bất động sản",
+                "description": "Kiểm tra mọi căn cho thuê mỗi sáng, định giá từng thương vụ."
             },
-            "marketing": {
-                "label": "Đội marketing",
-                "description": "Chiến dịch, nội dung, SEO và các con số."
+            "saas": {
+                "label": "SaaS",
+                "description": "Tìm lead, phân loại ticket, thông báo bản phát hành."
+            },
+            "ecommerce": {
+                "label": "Thương mại điện tử",
+                "description": "Mọi đơn hàng: trả lời, đổi trả và giao hàng."
+            },
+            "creators": {
+                "label": "Nhà sáng tạo và truyền thông",
+                "description": "Clip, bài đăng và trả lời bình luận cho mỗi video."
+            },
+            "startups": {
+                "label": "Startup",
+                "description": "Coworker cho những việc bạn chưa thể tuyển người."
             },
             "sales": {
-                "label": "Đội bán hàng",
-                "description": "Tìm khách, pipeline và chăm sóc tài khoản."
+                "label": "Bán hàng",
+                "description": "Mỗi cuộc gọi ghi vào CRM, email follow-up soạn sẵn."
             },
-            "hospitality": {
-                "label": "Khách sạn và nhà hàng",
-                "description": "Khách, đánh giá, nhân viên và sự kiện."
+            "marketing": {
+                "label": "Marketing",
+                "description": "Từ từ khóa đến bài đăng, cho thương hiệu của bạn."
             },
-            "local-business": {
-                "label": "Doanh nghiệp địa phương",
-                "description": "Yêu cầu, đánh giá, hóa đơn và sổ sách."
+            "legal": {
+                "label": "Pháp lý và tuân thủ",
+                "description": "Đọc trước mọi hợp đồng và hồ sơ vụ việc."
+            },
+            "recruiting": {
+                "label": "Tuyển dụng và nhân sự",
+                "description": "Đọc mọi hồ sơ ứng tuyển, lập danh sách rút gọn kèm lý do."
             }
         },
         "useCasePages": {

@@ -247,63 +247,51 @@
         "industryPages": {
             "agencies": {
                 "label": "Agency",
-                "description": "New business, delivery and client reporting."
+                "description": "A workspace of Coworkers for every client."
             },
             "freelancers": {
                 "label": "Freelance",
-                "description": "The back office you never had time for."
-            },
-            "ecommerce": {
-                "label": "E-commerce",
-                "description": "Orders, stock, reviews and the competition."
-            },
-            "real-estate": {
-                "label": "Real estate",
-                "description": "Sellers, enquiries, listings and rentals."
-            },
-            "startups": {
-                "label": "Startup",
-                "description": "Fundraising, pipeline and the launch."
-            },
-            "saas": {
-                "label": "SaaS",
-                "description": "Churn, support, onboarding and releases."
-            },
-            "legal": {
-                "label": "Legal & compliance",
-                "description": "Contracts, obligations, deadlines and audits."
-            },
-            "recruiting": {
-                "label": "Recruiting & HR",
-                "description": "Screening, interviews and candidate follow-up."
-            },
-            "creators": {
-                "label": "Creators & media",
-                "description": "Scripts, edits, sponsors and the community."
+                "description": "A whole team for one person."
             },
             "consulting": {
                 "label": "Consulting & coaching",
-                "description": "Discovery calls, deliverables and follow-ups."
+                "description": "A brief before each call, notes during it."
             },
-            "accounting": {
-                "label": "Accounting & finance",
-                "description": "Receivables, payables, close and taxes."
+            "real-estate": {
+                "label": "Real estate",
+                "description": "A morning check of every rental, deals priced."
             },
-            "marketing": {
-                "label": "Marketing team",
-                "description": "Campaigns, content, SEO and the numbers."
+            "saas": {
+                "label": "SaaS",
+                "description": "Leads found, tickets sorted, releases announced."
+            },
+            "ecommerce": {
+                "label": "E-commerce",
+                "description": "Every order: replies, returns and shipping."
+            },
+            "creators": {
+                "label": "Creators & media",
+                "description": "Clips, posts and comment replies for each video."
+            },
+            "startups": {
+                "label": "Startup",
+                "description": "Coworkers for the jobs you can't hire for yet."
             },
             "sales": {
-                "label": "Sales team",
-                "description": "Prospecting, pipeline and account follow-up."
+                "label": "Sales",
+                "description": "Every call logged in the CRM, follow-up drafted."
             },
-            "hospitality": {
-                "label": "Hospitality",
-                "description": "Guests, reviews, staff and events."
+            "marketing": {
+                "label": "Marketing",
+                "description": "From keyword to post, for your own brand."
             },
-            "local-business": {
-                "label": "Local business",
-                "description": "Enquiries, reviews, invoices and the books."
+            "legal": {
+                "label": "Legal & compliance",
+                "description": "A first read of every contract and case file."
+            },
+            "recruiting": {
+                "label": "Recruiting & HR",
+                "description": "Every application read, a shortlist with reasons."
             }
         },
         "useCasePages": {

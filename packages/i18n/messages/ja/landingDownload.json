@@ -56,13 +56,7 @@
         }
     },
     "section": {
-        "title": "Rerunをダウンロード",
-        "lead": "コワーカーを、パソコンにもポケットにも。ChatGPT、Claude、OpenCodeを一度つなげば、どこからでも見守れます。",
-        "macMeta": "macOS 13以降 · Apple SiliconとIntel",
-        "windowsMeta": "Windows 10以降 · x64とArm",
-        "linuxMeta": "x64 · AppImage",
         "iphone": "iPhone",
-        "android": "Android",
-        "phoneMeta": "コワーカーをポケットに"
+        "android": "Android"
     }
 }

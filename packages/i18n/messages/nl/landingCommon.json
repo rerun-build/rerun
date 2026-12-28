@@ -247,63 +247,51 @@
         "industryPages": {
             "agencies": {
                 "label": "Bureau",
-                "description": "Nieuwe klanten, oplevering en klantrapportages."
+                "description": "Een workspace met coworkers voor elke klant."
             },
             "freelancers": {
                 "label": "Freelance",
-                "description": "De backoffice waar je nooit tijd voor had."
-            },
-            "ecommerce": {
-                "label": "E-commerce",
-                "description": "Bestellingen, voorraad, reviews en de concurrentie."
-            },
-            "real-estate": {
-                "label": "Vastgoed",
-                "description": "Verkopers, aanvragen, aanbod en verhuur."
-            },
-            "startups": {
-                "label": "Startup",
-                "description": "Fundraising, pipeline en de lancering."
-            },
-            "saas": {
-                "label": "SaaS",
-                "description": "Churn, support, onboarding en releases."
-            },
-            "legal": {
-                "label": "Juridisch en compliance",
-                "description": "Contracten, verplichtingen, deadlines en audits."
-            },
-            "recruiting": {
-                "label": "Recruitment en hr",
-                "description": "Screening, gesprekken en opvolging van kandidaten."
-            },
-            "creators": {
-                "label": "Creators en media",
-                "description": "Scripts, montage, sponsors en de community."
+                "description": "Een heel team voor één persoon."
             },
             "consulting": {
                 "label": "Consultancy en coaching",
-                "description": "Kennismakingsgesprekken, deliverables en opvolging."
+                "description": "Een briefing voor elke call, notities tijdens."
             },
-            "accounting": {
-                "label": "Boekhouding en finance",
-                "description": "Debiteuren, crediteuren, afsluiting en belastingen."
+            "real-estate": {
+                "label": "Vastgoed",
+                "description": "Elke ochtend elke huurwoning gecheckt, deals geprijsd."
             },
-            "marketing": {
-                "label": "Marketingteam",
-                "description": "Campagnes, content, SEO en de cijfers."
+            "saas": {
+                "label": "SaaS",
+                "description": "Leads gevonden, tickets gesorteerd, releases aangekondigd."
+            },
+            "ecommerce": {
+                "label": "E-commerce",
+                "description": "Elke bestelling: antwoorden, retouren en verzending."
+            },
+            "creators": {
+                "label": "Creators en media",
+                "description": "Clips, posts en reacties op comments bij elke video."
+            },
+            "startups": {
+                "label": "Startup",
+                "description": "Coworkers voor de functies die je nog niet kunt invullen."
             },
             "sales": {
-                "label": "Salesteam",
-                "description": "Prospectie, pipeline en accountopvolging."
+                "label": "Sales",
+                "description": "Elke call in het CRM gelogd, de follow-up klaar."
             },
-            "hospitality": {
-                "label": "Horeca",
-                "description": "Gasten, reviews, personeel en evenementen."
+            "marketing": {
+                "label": "Marketing",
+                "description": "Van zoekwoord tot post, voor je eigen merk."
             },
-            "local-business": {
-                "label": "Lokaal bedrijf",
-                "description": "Aanvragen, reviews, facturen en de boekhouding."
+            "legal": {
+                "label": "Juridisch en compliance",
+                "description": "Een eerste lezing van elk contract en dossier."
+            },
+            "recruiting": {
+                "label": "Recruitment en hr",
+                "description": "Elke sollicitatie gelezen, een shortlist met redenen."
             }
         },
         "useCasePages": {

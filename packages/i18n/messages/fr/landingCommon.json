@@ -247,63 +247,51 @@
         "industryPages": {
             "agencies": {
                 "label": "Agence",
-                "description": "Prospection, production et reporting client."
+                "description": "Un workspace de coworkers par client."
             },
             "freelancers": {
                 "label": "Freelance",
-                "description": "Le back-office dont vous n’aviez pas le temps."
-            },
-            "ecommerce": {
-                "label": "E-commerce",
-                "description": "Commandes, stock, avis et concurrence."
-            },
-            "real-estate": {
-                "label": "Immobilier",
-                "description": "Vendeurs, demandes, annonces et locations."
-            },
-            "startups": {
-                "label": "Startup",
-                "description": "Levée de fonds, pipeline et lancement."
-            },
-            "saas": {
-                "label": "SaaS",
-                "description": "Churn, support, onboarding et releases."
-            },
-            "legal": {
-                "label": "Juridique et conformité",
-                "description": "Contrats, obligations, échéances et audits."
-            },
-            "recruiting": {
-                "label": "Recrutement et RH",
-                "description": "Tri des CV, entretiens et suivi des candidats."
-            },
-            "creators": {
-                "label": "Créateurs et médias",
-                "description": "Scripts, montage, sponsors et communauté."
+                "description": "Toute une équipe pour une seule personne."
             },
             "consulting": {
                 "label": "Conseil et coaching",
-                "description": "Appels découverte, livrables et relances."
+                "description": "Un brief avant chaque appel, des notes pendant."
             },
-            "accounting": {
-                "label": "Compta et finance",
-                "description": "Créances, dettes, clôture et impôts."
+            "real-estate": {
+                "label": "Immobilier",
+                "description": "Chaque location vérifiée le matin, chaque affaire chiffrée."
             },
-            "marketing": {
-                "label": "Équipe marketing",
-                "description": "Campagnes, contenu, SEO et chiffres."
+            "saas": {
+                "label": "SaaS",
+                "description": "Leads trouvés, tickets triés, releases annoncées."
+            },
+            "ecommerce": {
+                "label": "E-commerce",
+                "description": "Chaque commande : réponses, retours et livraison."
+            },
+            "creators": {
+                "label": "Créateurs et médias",
+                "description": "Clips, posts et réponses aux commentaires pour chaque vidéo."
+            },
+            "startups": {
+                "label": "Startup",
+                "description": "Des coworkers là où vous ne pouvez pas encore recruter."
             },
             "sales": {
-                "label": "Équipe commerciale",
-                "description": "Prospection, pipeline et suivi des comptes."
+                "label": "Ventes",
+                "description": "Chaque appel noté dans le CRM, la relance rédigée."
             },
-            "hospitality": {
-                "label": "Hôtellerie-restauration",
-                "description": "Clients, avis, équipe et événements."
+            "marketing": {
+                "label": "Marketing",
+                "description": "Du mot-clé au post, pour votre propre marque."
             },
-            "local-business": {
-                "label": "Commerce local",
-                "description": "Demandes, avis, factures et compta."
+            "legal": {
+                "label": "Juridique et conformité",
+                "description": "Une première lecture de chaque contrat et dossier."
+            },
+            "recruiting": {
+                "label": "Recrutement et RH",
+                "description": "Chaque candidature lue, une shortlist argumentée."
             }
         },
         "useCasePages": {

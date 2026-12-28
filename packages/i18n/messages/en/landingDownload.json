@@ -80,13 +80,7 @@
         }
     },
     "section": {
-        "title": "Download Rerun",
-        "lead": "Your Coworkers on your computer and in your pocket. Plug in ChatGPT, Claude or OpenCode once, follow them from anywhere.",
-        "macMeta": "macOS 13+ · Apple Silicon and Intel",
-        "windowsMeta": "Windows 10+ · x64 and Arm",
-        "linuxMeta": "x64 · AppImage",
         "iphone": "iPhone",
-        "android": "Android",
-        "phoneMeta": "Your Coworkers in your pocket"
+        "android": "Android"
     }
 }

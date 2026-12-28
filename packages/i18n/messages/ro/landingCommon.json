@@ -247,63 +247,51 @@
         "industryPages": {
             "agencies": {
                 "label": "Agenție",
-                "description": "Clienți noi, livrare și rapoarte pentru clienți."
+                "description": "Un spațiu de lucru cu coworkeri pentru fiecare client."
             },
             "freelancers": {
                 "label": "Freelance",
-                "description": "Back office-ul la care nu ați avut timp."
-            },
-            "ecommerce": {
-                "label": "E-commerce",
-                "description": "Comenzi, stocuri, recenzii și concurența."
-            },
-            "real-estate": {
-                "label": "Imobiliare",
-                "description": "Vânzători, solicitări, anunțuri și închirieri."
-            },
-            "startups": {
-                "label": "Startup",
-                "description": "Finanțare, pipeline și lansarea."
-            },
-            "saas": {
-                "label": "SaaS",
-                "description": "Churn, asistență, onboarding și versiuni noi."
-            },
-            "legal": {
-                "label": "Juridic și conformitate",
-                "description": "Contracte, obligații, termene și audituri."
-            },
-            "recruiting": {
-                "label": "Recrutare și HR",
-                "description": "Selecție, interviuri și urmărirea candidaților."
-            },
-            "creators": {
-                "label": "Creatori și media",
-                "description": "Scenarii, montaje, sponsori și comunitatea."
+                "description": "O echipă întreagă pentru un singur om."
             },
             "consulting": {
                 "label": "Consultanță și coaching",
-                "description": "Apeluri de descoperire, livrabile și follow-up."
+                "description": "Un brief înainte de fiecare apel, notițe în timpul lui."
             },
-            "accounting": {
-                "label": "Contabilitate și finanțe",
-                "description": "Încasări, plăți, închideri de lună și taxe."
+            "real-estate": {
+                "label": "Imobiliare",
+                "description": "Fiecare chirie verificată dimineața, ofertele evaluate."
             },
-            "marketing": {
-                "label": "Echipă de marketing",
-                "description": "Campanii, conținut, SEO și cifrele."
+            "saas": {
+                "label": "SaaS",
+                "description": "Lead-uri găsite, tichete sortate, lansări anunțate."
+            },
+            "ecommerce": {
+                "label": "E-commerce",
+                "description": "Fiecare comandă: răspunsuri, retururi și livrare."
+            },
+            "creators": {
+                "label": "Creatori și media",
+                "description": "Clipuri, postări și răspunsuri la comentarii, la fiecare video."
+            },
+            "startups": {
+                "label": "Startup",
+                "description": "Coworkeri pentru posturile pe care încă nu le puteți ocupa."
             },
             "sales": {
-                "label": "Echipă de vânzări",
-                "description": "Prospectare, pipeline și urmărirea conturilor."
+                "label": "Vânzări",
+                "description": "Fiecare apel notat în CRM, follow-up-ul redactat."
             },
-            "hospitality": {
-                "label": "Ospitalitate",
-                "description": "Oaspeți, recenzii, personal și evenimente."
+            "marketing": {
+                "label": "Marketing",
+                "description": "De la cuvântul-cheie la postare, pentru propriul brand."
             },
-            "local-business": {
-                "label": "Afacere locală",
-                "description": "Solicitări, recenzii, facturi și contabilitatea."
+            "legal": {
+                "label": "Juridic și conformitate",
+                "description": "O primă lectură a fiecărui contract și dosar."
+            },
+            "recruiting": {
+                "label": "Recrutare și HR",
+                "description": "Fiecare candidatură citită, o listă scurtă argumentată."
             }
         },
         "useCasePages": {

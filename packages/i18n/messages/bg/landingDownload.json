@@ -56,13 +56,7 @@
         }
     },
     "section": {
-        "title": "Изтегли Rerun",
-        "lead": "Колегите ти на компютъра и в джоба ти. Свържи ChatGPT, Claude или OpenCode веднъж и ги следи отвсякъде.",
-        "macMeta": "macOS 13+ · Apple Silicon и Intel",
-        "windowsMeta": "Windows 10+ · x64 и Arm",
-        "linuxMeta": "x64 · AppImage",
         "iphone": "iPhone",
-        "android": "Android",
-        "phoneMeta": "Колегите ти в джоба"
+        "android": "Android"
     }
 }

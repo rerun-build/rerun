@@ -247,63 +247,51 @@
         "industryPages": {
             "agencies": {
                 "label": "Agentur",
-                "description": "Neukundengewinnung, Umsetzung und Kunden-Reporting."
+                "description": "Ein Workspace voller Coworker für jeden Kunden."
             },
             "freelancers": {
                 "label": "Freelancer",
-                "description": "Das Backoffice, für das nie Zeit war."
-            },
-            "ecommerce": {
-                "label": "E-Commerce",
-                "description": "Bestellungen, Lager, Bewertungen und Wettbewerb."
-            },
-            "real-estate": {
-                "label": "Immobilien",
-                "description": "Verkäufer, Anfragen, Exposés und Vermietung."
-            },
-            "startups": {
-                "label": "Startup",
-                "description": "Fundraising, Pipeline und Launch."
-            },
-            "saas": {
-                "label": "SaaS",
-                "description": "Churn, Support, Onboarding und Releases."
-            },
-            "legal": {
-                "label": "Recht & Compliance",
-                "description": "Verträge, Pflichten, Fristen und Audits."
-            },
-            "recruiting": {
-                "label": "Recruiting & HR",
-                "description": "Screening, Interviews und Bewerber-Nachfassen."
-            },
-            "creators": {
-                "label": "Creator & Medien",
-                "description": "Skripte, Schnitt, Sponsoren und Community."
+                "description": "Ein ganzes Team für eine Person."
             },
             "consulting": {
                 "label": "Beratung & Coaching",
-                "description": "Erstgespräche, Ergebnisse und Nachfassen."
+                "description": "Ein Briefing vor jedem Call, Notizen währenddessen."
             },
-            "accounting": {
-                "label": "Buchhaltung & Finanzen",
-                "description": "Forderungen, Verbindlichkeiten, Abschluss und Steuern."
+            "real-estate": {
+                "label": "Immobilien",
+                "description": "Jeden Morgen alle Mietobjekte geprüft, Deals bewertet."
             },
-            "marketing": {
-                "label": "Marketingteam",
-                "description": "Kampagnen, Content, SEO und die Zahlen."
+            "saas": {
+                "label": "SaaS",
+                "description": "Leads gefunden, Tickets sortiert, Releases angekündigt."
+            },
+            "ecommerce": {
+                "label": "E-Commerce",
+                "description": "Jede Bestellung: Antworten, Retouren und Versand."
+            },
+            "creators": {
+                "label": "Creator & Medien",
+                "description": "Clips, Posts und Antworten auf Kommentare zu jedem Video."
+            },
+            "startups": {
+                "label": "Startup",
+                "description": "Coworker für die Jobs, die du noch nicht besetzen kannst."
             },
             "sales": {
-                "label": "Vertriebsteam",
-                "description": "Akquise, Pipeline und Kundenpflege."
+                "label": "Vertrieb",
+                "description": "Jeder Call im CRM erfasst, das Follow-up vorformuliert."
             },
-            "hospitality": {
-                "label": "Gastgewerbe",
-                "description": "Gäste, Bewertungen, Personal und Events."
+            "marketing": {
+                "label": "Marketing",
+                "description": "Vom Keyword zum Post, für deine eigene Marke."
             },
-            "local-business": {
-                "label": "Lokales Geschäft",
-                "description": "Anfragen, Bewertungen, Rechnungen und die Buchhaltung."
+            "legal": {
+                "label": "Recht & Compliance",
+                "description": "Eine erste Durchsicht jedes Vertrags und jeder Akte."
+            },
+            "recruiting": {
+                "label": "Recruiting & HR",
+                "description": "Jede Bewerbung gelesen, eine Shortlist mit Begründung."
             }
         },
         "useCasePages": {

@@ -56,13 +56,7 @@
         }
     },
     "section": {
-        "title": "Descarga Rerun",
-        "lead": "Tus Coworkers en tu ordenador y en tu bolsillo. Conecta ChatGPT, Claude u OpenCode una vez y síguelos desde donde estés.",
-        "macMeta": "macOS 13+ · Apple Silicon e Intel",
-        "windowsMeta": "Windows 10+ · x64 y Arm",
-        "linuxMeta": "x64 · AppImage",
         "iphone": "iPhone",
-        "android": "Android",
-        "phoneMeta": "Tus Coworkers en tu bolsillo"
+        "android": "Android"
     }
 }

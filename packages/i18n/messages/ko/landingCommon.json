@@ -247,63 +247,51 @@
         "industryPages": {
             "agencies": {
                 "label": "에이전시",
-                "description": "신규 영업, 납품, 고객 보고."
+                "description": "클라이언트마다 동료들로 채운 워크스페이스."
             },
             "freelancers": {
                 "label": "프리랜서",
-                "description": "늘 미뤄둔 백오피스 업무."
-            },
-            "ecommerce": {
-                "label": "이커머스",
-                "description": "주문, 재고, 리뷰, 경쟁사."
-            },
-            "real-estate": {
-                "label": "부동산",
-                "description": "매도인, 문의, 매물, 임대."
-            },
-            "startups": {
-                "label": "스타트업",
-                "description": "투자 유치, 파이프라인, 출시."
-            },
-            "saas": {
-                "label": "SaaS",
-                "description": "이탈, 고객 지원, 온보딩, 릴리스."
-            },
-            "legal": {
-                "label": "법무 및 컴플라이언스",
-                "description": "계약, 의무, 기한, 감사."
-            },
-            "recruiting": {
-                "label": "채용 및 HR",
-                "description": "서류 심사, 면접, 지원자 후속 연락."
-            },
-            "creators": {
-                "label": "크리에이터 및 미디어",
-                "description": "대본, 편집, 스폰서, 커뮤니티."
+                "description": "혼자서도 팀 전체를."
             },
             "consulting": {
                 "label": "컨설팅 및 코칭",
-                "description": "상담 통화, 산출물, 후속 연락."
+                "description": "통화 전엔 브리핑, 통화 중엔 메모."
             },
-            "accounting": {
-                "label": "회계 및 재무",
-                "description": "매출채권, 매입채무, 결산, 세금."
+            "real-estate": {
+                "label": "부동산",
+                "description": "매일 아침 모든 임대 물건 점검, 거래 가격 산정."
             },
-            "marketing": {
-                "label": "마케팅팀",
-                "description": "캠페인, 콘텐츠, SEO, 지표."
+            "saas": {
+                "label": "SaaS",
+                "description": "리드 발굴, 티켓 분류, 릴리스 공지."
+            },
+            "ecommerce": {
+                "label": "이커머스",
+                "description": "모든 주문의 답장, 반품, 배송까지."
+            },
+            "creators": {
+                "label": "크리에이터 및 미디어",
+                "description": "영상마다 클립, 게시물, 댓글 답글까지."
+            },
+            "startups": {
+                "label": "스타트업",
+                "description": "아직 채용할 수 없는 일을 맡을 동료."
             },
             "sales": {
-                "label": "영업팀",
-                "description": "잠재 고객 발굴, 파이프라인, 고객 관리."
+                "label": "영업",
+                "description": "모든 통화는 CRM에 기록, 후속 메일은 초안까지."
             },
-            "hospitality": {
-                "label": "호스피탈리티",
-                "description": "손님, 리뷰, 직원, 이벤트."
+            "marketing": {
+                "label": "마케팅",
+                "description": "키워드부터 게시물까지, 우리 브랜드를 위해."
             },
-            "local-business": {
-                "label": "지역 비즈니스",
-                "description": "문의, 리뷰, 청구서, 장부."
+            "legal": {
+                "label": "법무 및 컴플라이언스",
+                "description": "모든 계약서와 사건 파일을 먼저 검토."
+            },
+            "recruiting": {
+                "label": "채용 및 HR",
+                "description": "모든 지원서를 읽고, 이유를 붙인 후보 명단까지."
             }
         },
         "useCasePages": {

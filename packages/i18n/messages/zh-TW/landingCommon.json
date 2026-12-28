@@ -247,63 +247,51 @@
         "industryPages": {
             "agencies": {
                 "label": "代理商",
-                "description": "開發新客戶、交付、客戶報告。"
+                "description": "為每位客戶配一個同事工作區。"
             },
             "freelancers": {
                 "label": "自由工作者",
-                "description": "您一直沒空處理的後勤工作。"
-            },
-            "ecommerce": {
-                "label": "電子商務",
-                "description": "訂單、庫存、評價與競爭對手。"
-            },
-            "real-estate": {
-                "label": "房地產",
-                "description": "屋主、詢問、物件與租賃。"
-            },
-            "startups": {
-                "label": "新創公司",
-                "description": "募資、銷售管道與發布。"
-            },
-            "saas": {
-                "label": "SaaS",
-                "description": "流失、客服、新手引導與版本發布。"
-            },
-            "legal": {
-                "label": "法務與合規",
-                "description": "合約、義務、期限與稽核。"
-            },
-            "recruiting": {
-                "label": "招募與人資",
-                "description": "篩選、面試與候選人追蹤。"
-            },
-            "creators": {
-                "label": "創作者與媒體",
-                "description": "腳本、剪輯、贊助商與社群。"
+                "description": "一個人，也有整支團隊。"
             },
             "consulting": {
                 "label": "顧問與教練",
-                "description": "初談、交付與後續追蹤。"
+                "description": "通話前有簡報，通話中有筆記。"
             },
-            "accounting": {
-                "label": "會計與財務",
-                "description": "應收、應付、結帳與稅務。"
+            "real-estate": {
+                "label": "房地產",
+                "description": "每天早上檢查每間出租物件，交易逐一估價。"
             },
-            "marketing": {
-                "label": "行銷團隊",
-                "description": "活動、內容、SEO 與數字。"
+            "saas": {
+                "label": "SaaS",
+                "description": "找潛在客戶、分類工單、公告新版本。"
+            },
+            "ecommerce": {
+                "label": "電子商務",
+                "description": "每筆訂單：回覆、退貨與出貨。"
+            },
+            "creators": {
+                "label": "創作者與媒體",
+                "description": "每支影片的剪輯、貼文與留言回覆。"
+            },
+            "startups": {
+                "label": "新創公司",
+                "description": "還招不到人的職位，交給同事。"
             },
             "sales": {
-                "label": "業務團隊",
-                "description": "開發客戶、銷售管道與客戶追蹤。"
+                "label": "業務",
+                "description": "每通電話記入 CRM，後續追蹤信已擬好。"
             },
-            "hospitality": {
-                "label": "餐旅業",
-                "description": "賓客、評價、員工與活動。"
+            "marketing": {
+                "label": "行銷",
+                "description": "從關鍵字到貼文，為你自己的品牌。"
             },
-            "local-business": {
-                "label": "在地商家",
-                "description": "詢問、評價、發票與帳務。"
+            "legal": {
+                "label": "法務與合規",
+                "description": "每份合約與案件卷宗，先讀一遍。"
+            },
+            "recruiting": {
+                "label": "招募與人資",
+                "description": "每份應徵都讀過，附理由的候選名單。"
             }
         },
         "useCasePages": {
