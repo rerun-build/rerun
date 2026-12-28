@@ -34,7 +34,7 @@ describe('headlineCaseProblems', () => {
 
 describe('metaLengthProblem', () => {
     it('lets a title and a description that fit in a search result through', () => {
-        expect(metaLengthProblem('landingCompare.pages.n8n.metaTitle', 'Rerun vs n8n: AI Agents or Workflows? (2026)')).toBeNull()
+        expect(metaLengthProblem('landingCompare.matchup.items.n8n.seo.title', 'n8n Alternative: AI Agents on Your AI Plan | Rerun')).toBeNull()
         expect(metaLengthProblem('landingPricing.seo.summary', 'x'.repeat(155))).toBeNull()
     })
 
@@ -55,7 +55,8 @@ describe('metaLengthProblem', () => {
 describe('isPageTitleKey', () => {
     it('matches the keys that become a page title', () => {
         expect(isPageTitleKey('landingFeatures.items.tools.metaTitle')).toBe(true)
-        expect(isPageTitleKey('landingCompare.hub.title')).toBe(true)
+        expect(isPageTitleKey('landingCompare.hub.seo.title')).toBe(true)
+        expect(isPageTitleKey('landingCompare.matchup.items.n8n.seo.title')).toBe(true)
         expect(isPageTitleKey('landingPricing.lifetime.seo.title')).toBe(true)
         expect(isPageTitleKey('landingCommunity.metadata.program.title')).toBe(true)
     })
