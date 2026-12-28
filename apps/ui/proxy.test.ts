@@ -119,6 +119,51 @@ describe('proxy staging gate', () => {
     })
 })
 
+describe('proxy session origin', () => {
+    beforeEach(() => {
+        vi.spyOn(console, 'warn').mockImplementation(() => {})
+    })
+    afterEach(() => {
+        vi.mocked(console.warn).mockRestore()
+    })
+
+    const SESSION = { cookie: 'sb-x-auth-token=base64-session; rerun-theme=dark' }
+    const sendMessage = (headers: Record<string, string>) =>
+        new NextRequest('https://app.rerun.build/api/chat/foreman/engine', { method: 'POST', headers: { 'content-type': 'text/plain', ...headers }, body: JSON.stringify({ sessionId: 's', text: 'hello' }) })
+
+    it('refuses a session cookie on a write sent from another origin, before any session is read', async () => {
+        const response = await proxy(sendMessage({ ...SESSION, 'sec-fetch-site': 'same-site', origin: 'https://other.rerun.build' }))
+
+        expect(response.status).toBe(403)
+        expect(mocks.updateSession).not.toHaveBeenCalled()
+    })
+
+    it('refuses it on an older browser by the origin it names', async () => {
+        const response = await proxy(sendMessage({ ...SESSION, origin: 'https://other.rerun.build' }))
+
+        expect(response.status).toBe(403)
+    })
+
+    it('lets the app’s own calls through', async () => {
+        const response = await proxy(sendMessage({ ...SESSION, 'sec-fetch-site': 'same-origin', origin: 'https://app.rerun.build' }))
+
+        expect(response.status).toBe(200)
+        expect(mocks.updateSession).toHaveBeenCalledTimes(1)
+    })
+
+    it('lets a link from another host of the site open with the session', async () => {
+        const response = await proxy(new NextRequest('https://app.rerun.build/api/mcp/oauth/callback?code=c', { headers: { ...SESSION, 'sec-fetch-site': 'same-site' } }))
+
+        expect(response.status).toBe(200)
+        expect(mocks.updateSession).toHaveBeenCalledTimes(1)
+    })
+
+    it('lets a provider post without a session, and an app with its token', async () => {
+        expect((await proxy(new NextRequest('https://app.rerun.build/api/webhooks/email', { method: 'POST', headers: { 'sec-fetch-site': 'cross-site' } }))).status).toBe(200)
+        expect((await proxy(sendMessage({ ...SESSION, authorization: 'Bearer token', 'sec-fetch-site': 'same-site' }))).status).toBe(200)
+    })
+})
+
 describe('proxy matcher', () => {
     it('runs on app pages', () => {
         expect(matches('/')).toBe(true)

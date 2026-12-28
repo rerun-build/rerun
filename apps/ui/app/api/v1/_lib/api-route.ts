@@ -10,6 +10,7 @@ import { z } from 'zod'
 import { recordBuildDay } from '@/app/api/v1/_lib/build-days'
 import { readAccount, readSettledUser } from '@/lib/auth/two-step/gate'
 import { ApiError } from '@/lib/api-error'
+import { sessionOriginRefusal } from '@/lib/auth/session-origin'
 import { AppError, refusal, type ErrorCode, type ErrorParams } from '@/lib/i18n/action-error'
 import { assertContextNeeds } from '@/lib/workspace/features.server'
 import { serverTiming, withServerTiming } from '@/lib/perf/server-timing'
@@ -171,6 +172,8 @@ async function readValidBody(req: Request, options: Route): Promise<unknown> {
 function route(options: Route, handler: (args: HandlerArgs<AuthLevel, z.ZodType | undefined, z.ZodType | undefined>) => Promise<unknown>): ContractRoute {
     const { endpoint } = options
     const respond = async (req: Request, segment: RouteSegment): Promise<Response> => {
+        const refused = sessionOriginRefusal(req)
+        if (refused) return refused
         const client = req.headers.get(CLIENT_HEADER)
         const path = `${new URL(req.url).pathname}${client ? ` [${client}]` : ''}`
         const timing = serverTiming()

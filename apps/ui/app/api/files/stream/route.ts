@@ -1,5 +1,6 @@
 import { LEGACY_UPLOAD_MAX_BYTES, MAX_UPLOAD_FILE_BYTES, readCapped } from '@rerun/contracts'
 import { AuthorizationError } from '@/app/api/_auth/ownership'
+import { sessionOriginRefusal } from '@/lib/auth/session-origin'
 import { resolveRunTarget } from '@/app/api/_services/chat.service'
 import { requireWorkspaceConnection } from '@/app/api/_auth/workspace-target'
 import * as engine from '@/lib/engine/client'
@@ -24,6 +25,8 @@ async function resolveTarget(agentId: string | null, shared: boolean): Promise<{
 }
 
 async function upload(req: Request) {
+    const refused = sessionOriginRefusal(req)
+    if (refused) return refused
     const url = new URL(req.url)
     const agentId = url.searchParams.get('agentId')
     const shared = url.searchParams.get('scope') === 'shared'

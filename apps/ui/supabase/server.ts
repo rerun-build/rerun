@@ -2,12 +2,12 @@ import type { Database } from '@/app/api/database.types'
 import { createServerClient } from '@supabase/ssr'
 import { createClient as createTokenClient } from '@supabase/supabase-js'
 import { cookies, headers } from 'next/headers'
+import { SUPABASE_SESSION_COOKIE } from '@/lib/auth/session-origin'
 import { callerUserAgent } from '@/lib/auth/two-step/devices'
 import { readQueryWorkspace } from '@/lib/workspace/query-workspace'
 import { PAGE_HEADER, WORKSPACE_HEADER } from '@/lib/workspace/workspace-header'
 
 const BEARER_PREFIX = 'Bearer '
-const SUPABASE_SESSION_COOKIE = /^sb-.+-auth-token/
 
 // Whether the browser holds a Supabase session at all, valid or not.
 export function hasSessionCookie(cookieStore: Awaited<ReturnType<typeof cookies>>): boolean {

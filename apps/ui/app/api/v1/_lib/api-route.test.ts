@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { hubEndpoint, hubErrorSchema } from '@rerun/contracts'
 import { z } from 'zod'
 
@@ -57,6 +57,43 @@ describe('apiRoute', () => {
         expect(mocks.requirePermission).toHaveBeenCalledWith('ai.providers')
         expect(res.status).toBe(403)
         expect(handler).not.toHaveBeenCalled()
+    })
+
+    describe('a browser session', () => {
+        beforeEach(() => {
+            vi.spyOn(console, 'warn').mockImplementation(() => {})
+        })
+        afterEach(() => {
+            vi.mocked(console.warn).mockRestore()
+        })
+
+        const SESSION_COOKIE = 'sb-x-auth-token=base64-session'
+        const browserPost = (headers: Record<string, string>) =>
+            new Request('https://app.rerun.build/api/v1/members/invites', { method: 'POST', headers: { cookie: SESSION_COOKIE, 'content-type': 'text/plain', ...headers }, body: JSON.stringify({ email: 'someone@example.com' }) })
+        const inviteRoute = (handler: () => Promise<unknown>) => apiRoute({ auth: { permission: 'members.invite' }, body: z.object({ email: z.string() }) }, handler)
+
+        it('refuses a write sent from another origin without reading the session nor running the route', async () => {
+            const handler = vi.fn(async () => ({ inviteUrl: null }))
+            const res = await inviteRoute(handler)(browserPost({ 'sec-fetch-site': 'same-site', origin: 'https://other.rerun.build' }), segment)
+            expect(res.status).toBe(403)
+            expect(mocks.requirePermission).not.toHaveBeenCalled()
+            expect(mocks.requireWorkspaceContext).not.toHaveBeenCalled()
+            expect(handler).not.toHaveBeenCalled()
+        })
+
+        it('runs the write the app itself sends', async () => {
+            const handler = vi.fn(async () => ({ inviteUrl: null }))
+            const res = await inviteRoute(handler)(browserPost({ 'sec-fetch-site': 'same-origin', origin: 'https://app.rerun.build' }), segment)
+            expect(res.status).toBe(200)
+            expect(handler).toHaveBeenCalledTimes(1)
+        })
+
+        it('runs the write of the mobile app, which signs it with its token', async () => {
+            const handler = vi.fn(async () => ({ inviteUrl: null }))
+            const res = await inviteRoute(handler)(new Request('https://app.rerun.build/api/v1/members/invites', { method: 'POST', headers: { authorization: 'Bearer token', 'content-type': 'application/json' }, body: JSON.stringify({ email: 'someone@example.com' }) }), segment)
+            expect(res.status).toBe(200)
+            expect(handler).toHaveBeenCalledTimes(1)
+        })
     })
 
     it('runs a route for a role that holds its permission', async () => {

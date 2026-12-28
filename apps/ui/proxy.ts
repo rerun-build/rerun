@@ -12,6 +12,7 @@ import {
     siteFileExists,
 } from '@/lib/published/gate'
 import { HOST_UNAVAILABLE_ROUTE, isRerunOnlyPath } from '@/lib/brand/host-paths'
+import { sessionOriginRefusal } from '@/lib/auth/session-origin'
 import { isDemoPath } from '@/lib/demo/paths'
 import { appFramePolicy, demoFramePolicy } from '@/lib/frame-ancestors'
 import { organizationRootDomain } from '@/lib/brand/root-domain'
@@ -145,6 +146,9 @@ export async function proxy(request: NextRequest) {
             headers: { 'WWW-Authenticate': STAGING_GATE_CHALLENGE, 'Cache-Control': 'no-store' },
         })
     }
+
+    const refusal = sessionOriginRefusal(request)
+    if (refusal) return refusal
 
     const response = await updateSession(markPage(withDesktopShellPreview(request)), site)
     if (!request.nextUrl.pathname.startsWith('/api/')) response.headers.set('Content-Security-Policy', appFramePolicy(site.kind))
