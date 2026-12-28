@@ -111,7 +111,7 @@ version the folder is at against the one this build takes it to.
 - `capabilities`: `files.stream` (`PUT .../files/raw`), `files.zip` (`GET .../files/zip`), `foreman.files` (the Chief of Staff's file
   routes), `foreman.coworker` (its memories, skills, routines and connectors, and the routes for them), `foreman.checkins` (its check-ins and their settings, see [Check-ins](#check-ins)), `foreman.checkins.clear` (`DELETE /agents/foreman/checkins`), `schedules.rename` (a schedule `PATCH` takes `name`), `schedules.script` (a schedule can be a script, `kind: "script"`, see [Script tasks](#script-tasks)), `schedules.weeks` (a cron can run one week out of N, see [Every N weeks](#every-n-weeks)), `update.artifact` (`POST /update`
   takes a prebuilt artifact), `connections.opencode`, `connections.custom`, `connections.custom.headers` (a custom connection sends its stored headers, the probe takes `headers`), `connections.grok`, `connections.azure`, `connections.microsoft`, `connections.antigravity` (a Google AI plan runs on the box and signs in there, see Antigravity connections; absent on a machine Google publishes no CLI for, unless `RERUN_AGY_PATH` names one), `connections.kimi` (a Kimi Code plan runs on the box and signs in there by device code, see Kimi connections; absent on a machine Moonshot publishes no CLI for, unless `RERUN_KIMI_PATH` names one), `vault`, `vault.rename` (a
-  Vault item takes `customLabel`), `vault.instance` (`POST /vault/:id/instance`), `foreman.vault`, `foreman.agent` (the Chief of
+  Vault item takes `customLabel`), `vault.instance` (`POST /vault/:id/instance`), `vault.api` (a `secret` item takes `api`, see [`POST /vault`](#post-vault)), `foreman.vault`, `foreman.agent` (the Chief of
   Staff answers every coworker route but what its kind does not do, see above), `messages.edit`
   (`replaceFrom` on a chat message and `DELETE .../sessions/:sid/messages/:mid`), `messages.page`
   (`GET .../sessions/:sid/messages` reads a page: `?turns`, `?before`, `?from`), `mcp.file-secrets`
@@ -2592,6 +2592,12 @@ Staff holds no item; a delegate draws on the coworker it works for.
 are the variables an item holds, `tokens` the servers holding an OAuth token.
 
 Kinds: `service` (a catalog app, `slug` set), `mcp` (a custom MCP server), `secret` (variables only).
+
+A `secret` may carry `api` (only when `GET /health` lists `vault.api`): `{ "baseUrl": "https://…",
+"methods": ["GET", "POST"], "auth": { "scheme": "basic", "usernameVar": "…", "passwordVar": "…" } }`,
+`{ "scheme": "bearer", "tokenVar": "…" }` or `{ "scheme": "none" }`. The variables `auth` names never
+reach a coworker's shell, its prompt nor an archive: the coworkers the item is attached to call the API
+with `api_request`, which adds the `Authorization` header itself. An older engine drops `api`.
 Statuses: `active`, `needs_auth`, `needs_config`.
 
 `label` tells an account from the other ones of its app: the ordinal given to an extra account

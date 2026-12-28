@@ -61,6 +61,41 @@ export const vaultComposioSchema = z.object({
 })
 export const vaultAppSchema = z.object({ appSlug: z.string(), serverName: z.string(), accountLabel: z.string().optional() })
 
+export const API_METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'] as const
+export type ApiMethod = (typeof API_METHODS)[number]
+
+// An https address with no credentials, query nor fragment of its own: every request stays under it.
+export function isApiBaseUrl(text: string): boolean {
+    if (!URL.canParse(text)) return false
+    const url = new URL(text)
+    return url.protocol === 'https:' && !url.username && !url.password && !url.search && !url.hash && !text.includes('?') && !text.includes('#')
+}
+
+// An API the coworkers call without a shell (`api_request`): the methods allowed under one address, and
+// the variables of the item's `.env` the engine reads the credentials from, added to each request and
+// never handed to the coworker. Only the names are here.
+export const vaultApiAuthSchema = z.discriminatedUnion('scheme', [
+    z.object({ scheme: z.literal('none') }),
+    z.object({ scheme: z.literal('basic'), usernameVar: vaultEnvKeySchema, passwordVar: vaultEnvKeySchema }),
+    z.object({ scheme: z.literal('bearer'), tokenVar: vaultEnvKeySchema }),
+])
+export type VaultApiAuth = z.infer<typeof vaultApiAuthSchema>
+export const vaultApiSchema = z.object({
+    baseUrl: z.string().max(2000).refine(isApiBaseUrl, 'an https:// address without credentials, query or fragment'),
+    methods: z
+        .array(z.enum(API_METHODS))
+        .min(1)
+        .transform(methods => API_METHODS.filter(method => methods.includes(method))),
+    auth: vaultApiAuthSchema,
+})
+export type VaultApi = z.infer<typeof vaultApiSchema>
+
+export function vaultApiVariables(auth: VaultApiAuth): string[] {
+    if (auth.scheme === 'basic') return [auth.usernameVar, auth.passwordVar]
+    if (auth.scheme === 'bearer') return [auth.tokenVar]
+    return []
+}
+
 export const VAULT_ACCOUNT_LABEL_MAX = 60
 export const VAULT_ENTRY_NAME_MAX = 120
 
@@ -121,6 +156,9 @@ const itemFields = {
     managed: vaultManagedSchema.optional(),
     composio: vaultComposioSchema.optional(),
     app: vaultAppSchema.optional(),
+    // On a secret only: the API its variables open, called by `api_request`. Only once the box lists
+    // `vault.api`: an older one drops it and hands the variables to the shell.
+    api: vaultApiSchema.optional(),
     // Set on an extra account of an app: it suffixes the item's server names and variables, so a
     // second Gmail never collides with the first one on a coworker holding both.
     instanceId: z.string().optional(),

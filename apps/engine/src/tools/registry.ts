@@ -4,6 +4,7 @@ import { filesystemTools } from './builtin/filesystem.js'
 import { sharedTools } from './builtin/shared.js'
 import { shellTools } from './builtin/shell.js'
 import { webTools } from './builtin/web.js'
+import { apiRequestTools } from './builtin/api-request.js'
 import { memoryTools } from './builtin/memory.js'
 import { dbTools } from './builtin/db.js'
 import { sharedDbTools } from './builtin/shared-db.js'
@@ -230,6 +231,8 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     if (cfg.notify) add('notify', notifyTools(ctx))
     if (cfg.hub) add('hub', ctx.agent.config.kind === 'foreman' ? foremanHubTools(ctx) : hubTools(ctx))
     if (cfg.paidData && (await paidDataOffered())) add('paidData', paidDataTools(ctx))
+    // Only while an API of the Vault is attached: its credentials are added by the engine, never by a shell.
+    Object.assign(tools, apiRequestTools(ctx))
     if (cfg.meetings && meetingsRunHere()) add('meetings', meetingTools(ctx))
     if (cfg.cards) add('cards', cardTools(ctx))
     if (cfg.askUser) add('askUser', askUserTool(ctx))

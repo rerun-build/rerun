@@ -181,6 +181,10 @@ export const ENGINE_CAPABILITY_VAULT_OAUTH_CLIENT = 'vault.oauthClient'
 // `PATCH /vault/:id/env` reads `keepScheme`: a key pasted without a scheme over `Token old` keeps `Token`.
 export const ENGINE_CAPABILITY_VAULT_KEEP_SCHEME = 'vault.keepScheme'
 
+// A secret of the Vault may carry an `api`: its variables never reach the shell, and the coworkers it is
+// attached to call that API with `api_request`. An older engine drops `api` and hands them to the shell.
+export const ENGINE_CAPABILITY_VAULT_API = 'vault.api'
+
 // The Chief of Staff manages the Vault: its brief may carry up to 128 tools, and its request_secret
 // may hand the values to the Vault rather than to its own variables.
 export const ENGINE_CAPABILITY_FOREMAN_VAULT = 'foreman.vault'

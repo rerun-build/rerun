@@ -1,4 +1,4 @@
-import { MCP_PLACEHOLDER, mcpPlaceholderNames } from '@rerun/contracts'
+import { MCP_PLACEHOLDER, mcpPlaceholderNames, vaultApiVariables } from '@rerun/contracts'
 
 import type { LoadedVaultItem } from './types.js'
 
@@ -8,8 +8,10 @@ const namedIn = (text: string, name: string): boolean => new RegExp(`(?<![A-Za-z
 // The variables a custom server of the Vault names only in its address or its headers: the engine adds
 // them to the request it sends that server's host, and nothing of the coworker ever reads them. One a
 // command, a file or a skill of the item also reads stays a variable of the shell. An app of the
-// catalog keeps its keys in the shell: its skills may call its API with them.
+// catalog keeps its keys in the shell: its skills may call its API with them. The credentials of an API
+// go only to that API, added by `api_request`.
 export function transportOnlyVariables(item: Pick<LoadedVaultItem, 'config'>): Set<string> {
+    if (item.config.api) return new Set(vaultApiVariables(item.config.api.auth))
     if (item.config.kind !== 'mcp') return new Set()
     const sentToHost = new Set<string>()
     const readElsewhere = new Set<string>()

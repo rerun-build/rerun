@@ -130,6 +130,31 @@ describe('an archive of a coworker holding Vault entries', () => {
     })
 })
 
+describe('an archive of a coworker holding an API of the Vault', () => {
+    it('leaves its credentials out, never to be asked again nor put in a shell', async () => {
+        const caller = (await created<{ id: string }>(await send('POST', '/agents', { config: { name: 'planner' } }))).id
+        await created<Item>(
+            await send('POST', '/vault', {
+                kind: 'secret',
+                name: 'Planning API',
+                env: { PLANNING_API_USERNAME: 'planner', PLANNING_API_PASSWORD: 'api-pass-never-in-an-archive' },
+                api: { baseUrl: 'https://api.planning.test/v1', methods: ['GET'], auth: { scheme: 'basic', usernameVar: 'PLANNING_API_USERNAME', passwordVar: 'PLANNING_API_PASSWORD' } },
+                agentIds: [caller],
+            }),
+        )
+        const plan = (await (await send('GET', `/agents/${caller}/archive/plan`)).json()) as { envKeys: string[] }
+        expect(plan.envKeys).not.toContain('PLANNING_API_USERNAME')
+        expect(plan.envKeys).not.toContain('PLANNING_API_PASSWORD')
+
+        const dir = await unpack(await (await send('GET', `/agents/${caller}/archive`)).arrayBuffer())
+        const env = existsSync(resolve(dir, '.env')) ? await readFile(resolve(dir, '.env'), 'utf8') : ''
+        expect(env).not.toContain('PLANNING_API')
+        const files = await filesUnder(dir)
+        const everything = (await Promise.all(files.filter(file => !file.endsWith('.gz') && !file.endsWith('.db')).map(file => readFile(resolve(dir, file), 'utf8')))).join('\n')
+        expect(everything).not.toContain('api-pass-never-in-an-archive')
+    })
+})
+
 describe('a duplicate on the same box', () => {
     it('holds the Vault entries the coworker held', async () => {
         const copy = await created<{ id: string }>(await send('POST', `/agents/${agentId}/duplicate`, { name: 'seller_twin' }))

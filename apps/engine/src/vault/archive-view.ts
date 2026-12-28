@@ -1,4 +1,4 @@
-import { serviceRegistryKey } from '@rerun/contracts'
+import { serviceRegistryKey, vaultApiVariables } from '@rerun/contracts'
 import type { LoadedAgent } from '../agents/types.js'
 import type { RegistryEntry, ServiceRegistry } from '../services/registry.js'
 import { agentMcpServers, attachedVaultItems, vaultVariablesFor } from './runtime.js'
@@ -9,9 +9,13 @@ import type { LoadedVaultItem } from './types.js'
 // no Vault of ours to point to, so nothing here names an item; the archive's own redaction then
 // empties every value and puts every account back to needs_auth, as it does for the coworker's own.
 
+// The credentials of an API stay out: the copy holds no API to call with them, and in its `.env` they
+// would become variables of its shell.
 export function withVaultFolded(agent: LoadedAgent): LoadedAgent {
     const mcpServers = agentMcpServers(agent).map(({ vaultItemId: _item, ...server }) => server)
-    return { ...agent, env: { ...agent.env, ...vaultVariablesFor(agent) }, config: { ...agent.config, mcpServers } }
+    const apiVariables = new Set(attachedVaultItems(agent).flatMap(item => (item.config.api ? vaultApiVariables(item.config.api.auth) : [])))
+    const folded = Object.entries(vaultVariablesFor(agent)).filter(([name]) => !apiVariables.has(name))
+    return { ...agent, env: { ...agent.env, ...Object.fromEntries(folded) }, config: { ...agent.config, mcpServers } }
 }
 
 function registryEntryOf(item: LoadedVaultItem): RegistryEntry {

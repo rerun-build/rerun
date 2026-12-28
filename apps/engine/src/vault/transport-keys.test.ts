@@ -100,6 +100,26 @@ describe("a custom server's keys", () => {
         expect(vaultEnvFor(await loaded(a))).toEqual({ ALSO_CLI: 'c', AS_FILE: 'f', FREE_KEY: 'free', LINEAR_EXTRA: 'app' })
     })
 
+    // RER-1617: an API's credentials only go to that API, added by api_request.
+    it("keeps an API's credentials out of the shell and the prompt, and hands them to api_request", async () => {
+        const a = await createAgent('Planner')
+        await createItem({
+            kind: 'secret',
+            name: 'Planning API',
+            env: { PLANNING_API_USERNAME: 'planner', PLANNING_API_PASSWORD: 'api-secret-pass' },
+            agentIds: [a],
+            api: { baseUrl: 'https://api.planning.test/v1', methods: ['GET', 'POST'], auth: { scheme: 'basic', usernameVar: 'PLANNING_API_USERNAME', passwordVar: 'PLANNING_API_PASSWORD' } },
+        })
+        const agent = await loaded(a)
+        expect(vaultEnvFor(agent)).toEqual({})
+        expect(JSON.stringify(agentProcessEnv(agent).env)).not.toContain('api-secret-pass')
+        const prompt = systemPromptText(await buildSystemPrompt(agent))
+        expect(prompt).not.toContain('api-secret-pass')
+        expect(prompt).not.toContain('PLANNING_API_PASSWORD')
+        const { attachedApis } = await import('../tools/builtin/api-request.js')
+        expect(attachedApis(agent).map(item => item.env.PLANNING_API_PASSWORD)).toEqual(['api-secret-pass'])
+    })
+
     it('keeps in the shell a key a skill of the item names, and only that name', async () => {
         const a = await createAgent('Skilled')
         const skill = (slug: string, body: string) => ({ slug, name: slug, body })
