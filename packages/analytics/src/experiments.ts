@@ -25,8 +25,16 @@ export const EXPERIMENT_COOKIE_MAX_AGE = 90 * 24 * 60 * 60
 //
 // `hero_scene1` (December 2026) put the app's classic view against the 3D board in the home hero's screen. It
 // stopped with the redesigned home, whose screen is the public demo of the app: both scenes left the home,
-// and `ab_hero_scene1` joined `STALE_EXPERIMENT_PROPERTIES`. No test runs until the next key comes in here.
-export const EXPERIMENT_VALUES = {} as const satisfies Record<string, readonly string[]>
+// and `ab_hero_scene1` joined `STALE_EXPERIMENT_PROPERTIES`.
+//
+// `hero_title1` (from the redesigned home's release, 50/50) puts the first line of the home's H1 to the test:
+// `coworkers` « [AI Coworkers] for your business. », the canonical home that bots and every visitor outside the test
+// read, against `team` « An [AI team] for your business. ». The second line, the screen and every section are the
+// same in both arms. The proxy rewrites the home to a pre-rendered cell, so each response carries a single H1. It
+// stops after 28 days or once each arm has 3,640 visitors (RER-1613).
+export const EXPERIMENT_VALUES = {
+    hero_title1: ['coworkers', 'team'],
+} as const satisfies Record<string, readonly string[]>
 
 export type ExperimentKey = keyof typeof EXPERIMENT_VALUES
 

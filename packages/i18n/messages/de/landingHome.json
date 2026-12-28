@@ -2,6 +2,7 @@
     "hero": {
         "title": {
             "lead": "<chip>KI-Coworker</chip> <nowrap>für dein Unternehmen.</nowrap>",
+            "leadTeam": "Ein <chip>KI-Team</chip> <nowrap>für dein Unternehmen.</nowrap>",
             "tail": "Sie laufen auf jeder KI."
         },
         "subtitle": "Chatbots sagen dir, was zu tun ist. KI-Coworker erledigen die Arbeit. Verbinde das LLM, für das du schon zahlst, mit Rerun und gib ihnen Aufgaben.",

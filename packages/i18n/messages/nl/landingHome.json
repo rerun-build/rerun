@@ -2,6 +2,7 @@
     "hero": {
         "title": {
             "lead": "<chip>AI-Coworkers</chip> <nowrap>voor je bedrijf.</nowrap>",
+            "leadTeam": "Een <chip>AI-team</chip> <nowrap>voor je bedrijf.</nowrap>",
             "tail": "Ze draaien op elke AI."
         },
         "subtitle": "Chatbots vertellen je wat je moet doen. AI-Coworkers doen het werk. Koppel het LLM waar je al voor betaalt aan Rerun en geef ze werk.",

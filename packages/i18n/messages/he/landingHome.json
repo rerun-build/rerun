@@ -2,6 +2,7 @@
     "hero": {
         "title": {
             "lead": "<chip>עמיתי AI</chip> <nowrap>לעסק שלך.</nowrap>",
+            "leadTeam": "<chip>צוות AI</chip> <nowrap>לעסק שלך.</nowrap>",
             "tail": "רצים על כל AI."
         },
         "subtitle": "צ׳אטבוטים אומרים לך מה לעשות. עמיתי AI עושים את העבודה. מחברים ל-Rerun את ה-LLM שכבר משלמים עליו ונותנים להם משימות.",

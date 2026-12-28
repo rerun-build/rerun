@@ -2,6 +2,7 @@
     "hero": {
         "title": {
             "lead": "<chip>Coworker AI</chip> <nowrap>cho doanh nghiệp của bạn.</nowrap>",
+            "leadTeam": "Một <chip>đội ngũ AI</chip> <nowrap>cho doanh nghiệp của bạn.</nowrap>",
             "tail": "Chạy trên mọi AI."
         },
         "subtitle": "Chatbot chỉ bảo bạn làm gì. Coworker AI làm xong việc. Cắm LLM bạn đang trả tiền vào Rerun rồi giao việc.",

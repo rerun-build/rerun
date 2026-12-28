@@ -2,6 +2,7 @@
     "hero": {
         "title": {
             "lead": "<chip>AI 同事</chip> <nowrap>為您的企業而生。</nowrap>",
+            "leadTeam": "<chip>AI 團隊</chip> <nowrap>為您的企業而生。</nowrap>",
             "tail": "任何 AI 都能執行。"
         },
         "subtitle": "聊天機器人只會告訴您怎麼做，AI 同事直接把事做完。把您已付費的 LLM 接上 Rerun，交辦工作。",

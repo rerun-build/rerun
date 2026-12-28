@@ -2,6 +2,7 @@
     "hero": {
         "title": {
             "lead": "<chip>Coworkeri AI</chip> <nowrap>pentru afacerea dvs.</nowrap>",
+            "leadTeam": "O <chip>echipă AI</chip> <nowrap>pentru afacerea dvs.</nowrap>",
             "tail": "Funcționează cu orice AI."
         },
         "subtitle": "Chatboții vă spun ce să faceți. Coworkerii AI fac treaba. Conectați la Rerun LLM-ul pe care îl plătiți deja și dați-le de lucru.",

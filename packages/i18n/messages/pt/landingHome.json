@@ -2,6 +2,7 @@
     "hero": {
         "title": {
             "lead": "<chip>Coworkers de IA</chip> <nowrap>para o seu negócio.</nowrap>",
+            "leadTeam": "Uma <chip>equipe de IA</chip> <nowrap>para o seu negócio.</nowrap>",
             "tail": "Eles rodam em qualquer IA."
         },
         "subtitle": "Chatbots dizem o que fazer. Coworkers de IA fazem o trabalho. Conecte ao Rerun o LLM que você já paga e passe trabalho para eles.",

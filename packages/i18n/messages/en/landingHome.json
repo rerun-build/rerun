@@ -36,11 +36,13 @@
         "team.exchanges": "A short chat with the Chief of Staff in a demo. {first}, {second}, {third} and {coworker} are names of Coworkers (Lead Scout, Copywriter, Executive Assistant).",
         "team.mates": "What three demo Coworkers do, shown on small cards: job 24 characters at most, memory 40, skill 24. 'says' is what one says while it works, in a small pill: 26 characters at most.",
         "team.status": "Status pill of a Coworker in a demo: 12 characters at most.",
-        "team.approved": "Shown after you approve an action a Coworker asked about in a demo."
+        "team.approved": "Shown after you approve an action a Coworker asked about in a demo.",
+        "hero.title.leadTeam": "Second arm of an A/B test of the home title, against hero.title.lead: the same sentence with \"AI team\" in the chip instead of \"AI Coworkers\". Keep the two arms really different in every language."
     },
     "hero": {
         "title": {
             "lead": "<chip>AI Coworkers</chip> <nowrap>for your business.</nowrap>",
+            "leadTeam": "An <chip>AI team</chip> <nowrap>for your business.</nowrap>",
             "tail": "They run on any AI."
         },
         "subtitle": "Chatbots tell you what to do. AI Coworkers get the job done. Plug the LLM you already pay for into Rerun and give them work.",

@@ -2,6 +2,7 @@
     "hero": {
         "title": {
             "lead": "<chip>AIコワーカー</chip><nowrap>をあなたのビジネスに。</nowrap>",
+            "leadTeam": "<chip>AIチーム</chip><nowrap>をあなたのビジネスに。</nowrap>",
             "tail": "どんなAIでも動きます。"
         },
         "subtitle": "チャットボットは、やることを教えるだけ。AIコワーカーは、仕事をやり遂げます。いま契約中のLLMをRerunにつないで、仕事を任せましょう。",

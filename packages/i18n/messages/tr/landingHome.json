@@ -2,6 +2,7 @@
     "hero": {
         "title": {
             "lead": "<chip>AI Coworker'lar</chip> <nowrap>işletmeniz için.</nowrap>",
+            "leadTeam": "<chip>AI ekibi</chip> <nowrap>işletmeniz için.</nowrap>",
             "tail": "Her AI ile çalışırlar."
         },
         "subtitle": "Sohbet botları ne yapacağınızı söyler. AI Coworker'lar işi bitirir. Zaten ödediğiniz LLM'i Rerun'a bağlayın, onlara iş verin.",
