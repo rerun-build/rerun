@@ -95,8 +95,8 @@
                 },
                 "track-sales": {
                     "label": "跟踪销售",
-                    "ask": "盯着收入，真有变化再告诉我。",
-                    "request": "把两个下滑的客户发到 #sales"
+                    "ask": "每周一销售会议前过一遍销售管道，告诉我能不能完成目标。",
+                    "request": "发送 2 封跟进邮件"
                 },
                 "watch-competitors": {
                     "label": "监控竞争对手",
@@ -242,37 +242,37 @@
                 },
                 "track-sales": {
                     "steps": {
-                        "1": "汇总最近 30 天",
-                        "2": "阅读 54 笔进行中的交易",
-                        "3": "更新收入表"
+                        "1": "阅读 38 笔进行中的交易",
+                        "2": "查看每笔交易的最近动态",
+                        "3": "为每位负责人起草跟进邮件"
                     },
-                    "say": "本月收入涨 11%，达 $482k，但最大的五笔交易里有两笔倒退了。",
+                    "say": "已成交 $42k，预测 $31k：距 $90k 目标还差 $17k。",
                     "checks": {
-                        "stripe": "30 天 $482k",
-                        "hubspot": "读了 54 笔交易",
-                        "sheets": "更新 3 个工作表"
+                        "deals": "读了 38 笔交易",
+                        "activity": "2 笔 14 天以上无动静",
+                        "gmail": "起草 2 封跟进邮件"
                     },
-                    "found": "3 处变动，2 处是坏消息",
+                    "found": "3 笔交易决定本季度",
                     "cards": {
-                        "halden": {
-                            "name": "Halden Group",
-                            "meta": "$84,000",
-                            "line": "退回提案阶段，已过成交日"
+                        "larchmont": {
+                            "name": "Larchmont Freight",
+                            "meta": "$14,000",
+                            "line": "处于提案阶段，三笔中最大"
                         },
-                        "vessel": {
-                            "name": "Vessel",
-                            "meta": "$61,500",
-                            "line": "从成交退回谈判阶段"
+                        "halvorsen": {
+                            "name": "Halvorsen Dental",
+                            "meta": "$9,500",
+                            "line": "处于谈判阶段，最接近成交"
                         },
-                        "petra": {
-                            "name": "Petra",
-                            "meta": "$38,000",
-                            "line": "往前推进，从提案到成交"
+                        "brightline": {
+                            "name": "Brightline Studio",
+                            "meta": "$8,000",
+                            "line": "已演示，仍在最早阶段"
                         }
                     },
-                    "relay": "Petra 往前走，是因为对方销售副总裁昨天回复了。通话我已约好。",
-                    "reply": "好。工作日有变动就提醒我。",
-                    "routine": "每个工作日 8:00，有变动才报"
+                    "relay": "Brightline 看完演示要一份提案，我今天写好。",
+                    "reply": "两封都发吧。每周一开会前都这么做。",
+                    "routine": "每周一 8:00，销售会议前"
                 },
                 "watch-competitors": {
                     "steps": {

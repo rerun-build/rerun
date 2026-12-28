@@ -309,51 +309,43 @@
         "useCasePages": {
             "find-leads": {
                 "label": "Leads vinden",
-                "description": "Vacatures, teamgrootte en je CRM, gekruist."
+                "description": "Mensen die bij je aanbod passen, een eerste e-mail klaar."
             },
-            "track-sales": {
-                "label": "Sales volgen",
-                "description": "Omzet, pipeline en de sheet, elke ochtend."
-            },
-            "run-ads": {
-                "label": "Je ads runnen",
-                "description": "Dagelijks de uitgaven bekeken, verliesgevers gepauzeerd."
-            },
-            "watch-competitors": {
-                "label": "Concurrenten volgen",
-                "description": "Hun prijzen, hun lanceringen, jouw zoekwoordgaten."
+            "seo": {
+                "label": "Gevonden worden op Google",
+                "description": "Verbeteringen op impact, posities elke maandag gecheckt."
             },
             "create-content": {
                 "label": "Content maken",
-                "description": "Van wegzakkende zoekterm tot herpubliceerde post."
+                "description": "Je notities worden artikelen, in jouw toon."
             },
             "post-on-social": {
                 "label": "Posten op social media",
-                "description": "Elke ochtend een post, reacties beantwoord."
+                "description": "Een week aan posts, gepubliceerd zodra jij akkoord geeft."
+            },
+            "run-ads": {
+                "label": "Je ads runnen",
+                "description": "Elke ochtend de uitgaven bekeken, wijzigingen na jouw ja."
+            },
+            "triage-inbox": {
+                "label": "Je ochtendbriefing ontvangen",
+                "description": "Inbox gesorteerd, antwoorden klaargezet vóór 7:30."
             },
             "reply-to-customers": {
                 "label": "Klanten antwoorden",
-                "description": "Ongelezen threads gesorteerd en beantwoord in jouw toon."
+                "description": "Antwoorden klaargezet vanuit de bestelling en je regels."
             },
-            "triage-inbox": {
-                "label": "Je inbox sorteren",
-                "description": "Gelabeld, antwoorden klaargezet, twee voor jou."
+            "track-sales": {
+                "label": "Sales volgen",
+                "description": "De forecast klaar vóór de call op maandag."
             },
-            "prepare-meetings": {
-                "label": "Je meetings voorbereiden",
-                "description": "Voor elk gesprek een korte briefing over wie je spreekt."
+            "watch-competitors": {
+                "label": "Concurrenten volgen",
+                "description": "Hun prijs- en paginawijzigingen, voor en na."
             },
-            "track-orders": {
-                "label": "Je bestellingen volgen",
-                "description": "Vertragingen gespot, je klanten als eerste ingelicht."
-            },
-            "chase-invoices": {
-                "label": "Facturen najagen",
-                "description": "Achterstallige opgevolgd, betalingen gekoppeld."
-            },
-            "screen-candidates": {
-                "label": "Kandidaten screenen",
-                "description": "Sollicitaties gelezen, een shortlist met het waarom."
+            "build-software": {
+                "label": "Software bouwen",
+                "description": "Tickets omgezet in geteste wijzigingen die jij goedkeurt."
             }
         },
         "breadcrumb": "Kruimelpad"

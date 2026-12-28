@@ -95,8 +95,8 @@
                 },
                 "track-sales": {
                     "label": "Satışları takip et",
-                    "ask": "Geliri takip et ve gerçekten bir şey değiştiğinde bana haber ver.",
-                    "request": "Geriye kayan iki hesabı #sales kanalına gönder"
+                    "ask": "Her pazartesi satış görüşmesinden önce satış hattını incele. Hedefe ulaşıyor muyuz, söyle.",
+                    "request": "2 hatırlatma gönder"
                 },
                 "watch-competitors": {
                     "label": "Rakipleri izle",
@@ -242,37 +242,37 @@
                 },
                 "track-sales": {
                     "steps": {
-                        "1": "Son 30 gün toplanıyor",
-                        "2": "Açık 54 fırsat okunuyor",
-                        "3": "Gelir tablosu güncelleniyor"
+                        "1": "Açık 38 fırsat okunuyor",
+                        "2": "Her fırsatın son etkinliği kontrol ediliyor",
+                        "3": "Her sorumluya hatırlatma taslağı yazılıyor"
                     },
-                    "say": "Gelir aylık %11 arttı, 482 bin $, ama en büyük beş fırsatınızdan ikisi geri kaydı.",
+                    "say": "Kazanılan 42 bin $, tahmin 31 bin $: 90 bin $ hedefe 17 bin $ eksik.",
                     "checks": {
-                        "stripe": "30 günde 482 bin $",
-                        "hubspot": "Açık 54 fırsat okundu",
-                        "sheets": "3 sekme güncellendi"
+                        "deals": "Açık 38 fırsat okundu",
+                        "activity": "2'si 14+ gündür sessiz",
+                        "gmail": "2 hatırlatma taslağı hazır"
                     },
-                    "found": "3 hareket, 2'si ters yönde",
+                    "found": "Çeyreği 3 fırsat belirliyor",
                     "cards": {
-                        "halden": {
-                            "name": "Halden Group",
-                            "meta": "84.000 $",
-                            "line": "Teklif aşamasına döndü, kapanış tarihi geçti"
+                        "larchmont": {
+                            "name": "Larchmont Freight",
+                            "meta": "14.000 $",
+                            "line": "Teklif aşamasında, üçünün en büyüğü"
                         },
-                        "vessel": {
-                            "name": "Vessel",
-                            "meta": "61.500 $",
-                            "line": "Kapanıştan Müzakereye geriledi"
+                        "halvorsen": {
+                            "name": "Halvorsen Dental",
+                            "meta": "9.500 $",
+                            "line": "Müzakerede, kapanışa en yakın olanı"
                         },
-                        "petra": {
-                            "name": "Petra",
-                            "meta": "38.000 $",
-                            "line": "İlerledi, Tekliften Kapanışa"
+                        "brightline": {
+                            "name": "Brightline Studio",
+                            "meta": "8.000 $",
+                            "line": "Demo yapıldı, hâlâ en erken aşamada"
                         }
                     },
-                    "relay": "Petra'nın satış başkan yardımcısı dün yanıt verdi, o yüzden ilerledi. Görüşmeyi ayarladım.",
-                    "reply": "Güzel. Hafta içi bir şey değiştiğinde bana haber ver.",
-                    "routine": "Her hafta içi 08:00, yalnızca değişiklik olunca"
+                    "relay": "Brightline demodan sonra teklif istedi. Bugün yazıyorum.",
+                    "reply": "İkisini de gönder. Bunu her pazartesi görüşmeden önce yap.",
+                    "routine": "Her pazartesi 08:00, satış görüşmesinden önce"
                 },
                 "watch-competitors": {
                     "steps": {

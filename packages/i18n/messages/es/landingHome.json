@@ -95,8 +95,8 @@
                 },
                 "track-sales": {
                     "label": "Seguir las ventas",
-                    "ask": "Vigila los ingresos y avísame cuando algo se mueva de verdad.",
-                    "request": "Publicar las dos cuentas que se retrasan en #sales"
+                    "ask": "Revisa el pipeline cada lunes antes de la llamada de ventas. Dime si llegamos al objetivo.",
+                    "request": "Enviar 2 recordatorios"
                 },
                 "watch-competitors": {
                     "label": "Vigilar a la competencia",
@@ -242,37 +242,37 @@
                 },
                 "track-sales": {
                     "steps": {
-                        "1": "Sumando los últimos 30 días",
-                        "2": "Leyendo 54 oportunidades abiertas",
-                        "3": "Actualizando la hoja de ingresos"
+                        "1": "Leyendo 38 oportunidades abiertas",
+                        "2": "Revisando la última actividad de cada una",
+                        "3": "Redactando un recordatorio por responsable"
                     },
-                    "say": "Los ingresos suben un 11 % en el mes, 482k US$, pero dos de tus cinco mayores oportunidades retrocedieron.",
+                    "say": "Ganado 42k US$, previsto 31k US$: faltan 17k US$ para llegar a 90k US$.",
                     "checks": {
-                        "stripe": "482k US$ en 30 días",
-                        "hubspot": "54 oportunidades leídas",
-                        "sheets": "3 pestañas actualizadas"
+                        "deals": "38 oportunidades leídas",
+                        "activity": "2 sin actividad 14+ días",
+                        "gmail": "2 recordatorios redactados"
                     },
-                    "found": "3 movimientos, 2 a peor",
+                    "found": "3 oportunidades deciden el trimestre",
                     "cards": {
-                        "halden": {
-                            "name": "Halden Group",
-                            "meta": "84.000 US$",
-                            "line": "De vuelta a Propuesta, fuera de plazo"
+                        "larchmont": {
+                            "name": "Larchmont Freight",
+                            "meta": "14.000 US$",
+                            "line": "En Propuesta, la mayor de las tres"
                         },
-                        "vessel": {
-                            "name": "Vessel",
-                            "meta": "61.500 US$",
-                            "line": "Cayó de Cierre a Negociación"
+                        "halvorsen": {
+                            "name": "Halvorsen Dental",
+                            "meta": "9.500 US$",
+                            "line": "En Negociación, la más cerca del cierre"
                         },
-                        "petra": {
-                            "name": "Petra",
-                            "meta": "38.000 US$",
-                            "line": "Avanzó, de Propuesta a Cierre"
+                        "brightline": {
+                            "name": "Brightline Studio",
+                            "meta": "8.000 US$",
+                            "line": "Demo hecha, aún en la etapa más temprana"
                         }
                     },
-                    "relay": "Petra avanzó porque su VP Sales respondió ayer. Ya agendé la llamada.",
-                    "reply": "Bien. Avísame entre semana cuando algo se mueva.",
-                    "routine": "Cada día laborable a las 8:00, solo si algo se mueve"
+                    "relay": "Brightline pidió una propuesta tras la demo. La escribo hoy.",
+                    "reply": "Envía los dos recordatorios. Hazlo cada lunes antes de la llamada.",
+                    "routine": "Cada lunes a las 8:00, antes de la llamada de ventas"
                 },
                 "watch-competitors": {
                     "steps": {

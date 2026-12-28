@@ -309,51 +309,43 @@
         "useCasePages": {
             "find-leads": {
                 "label": "Müşteri adayı bulun",
-                "description": "İş ilanları, kadro ve CRM'iniz, çaprazlanmış."
+                "description": "Teklifinize uyan kişiler, ilk e-posta taslağı hazır."
             },
-            "track-sales": {
-                "label": "Satışları takip edin",
-                "description": "Gelir, satış hattı ve tablo, her sabah."
-            },
-            "run-ads": {
-                "label": "Reklamlarınızı yönetin",
-                "description": "Harcama her gün okunur, zarar edenler durdurulur."
-            },
-            "watch-competitors": {
-                "label": "Rakipleri izleyin",
-                "description": "Fiyatları, lansmanları, sizdeki anahtar kelime boşlukları."
+            "seo": {
+                "label": "Google'da görünür olun",
+                "description": "Etkiye göre düzeltmeler, her pazartesi sıralama kontrolü."
             },
             "create-content": {
                 "label": "İçerik üretin",
-                "description": "Düşen sorgudan yeniden yayımlanan yazıya."
+                "description": "Notlarınız, sizin üslubunuzla makaleye dönüşür."
             },
             "post-on-social": {
                 "label": "Sosyal medyada paylaşın",
-                "description": "Her sabah bir gönderi, yorumlar yanıtlanmış."
+                "description": "Bir haftalık gönderi, onayladığınızda yayımlanır."
+            },
+            "run-ads": {
+                "label": "Reklamlarınızı yönetin",
+                "description": "Reklam harcaması her sabah okunur, değişiklikler onayınızla."
+            },
+            "triage-inbox": {
+                "label": "Sabah özetinizi alın",
+                "description": "Gelen kutusu ayıklanır, yanıtlar 07:30'a kadar hazır."
             },
             "reply-to-customers": {
                 "label": "Müşterilere yanıt verin",
-                "description": "Okunmamışlar ayıklanır, sizin üslubunuzla yanıtlanır."
+                "description": "Siparişe ve kurallarınıza göre yanıt taslakları."
             },
-            "triage-inbox": {
-                "label": "Gelen kutunuzu ayıklayın",
-                "description": "Etiketlenmiş, yanıtlar taslak hazır, size ikisi kalır."
+            "track-sales": {
+                "label": "Satışları takip edin",
+                "description": "Tahmin, pazartesi görüşmesinden önce hazır."
             },
-            "prepare-meetings": {
-                "label": "Toplantılarınıza hazırlanın",
-                "description": "Her görüşmeden önce kiminle buluşacağınıza dair kısa bir özet."
+            "watch-competitors": {
+                "label": "Rakipleri izleyin",
+                "description": "Fiyat ve sayfa değişiklikleri, öncesi ve sonrasıyla."
             },
-            "track-orders": {
-                "label": "Siparişlerinizi takip edin",
-                "description": "Gecikenler bulunur, müşteri önce haberdar olur."
-            },
-            "chase-invoices": {
-                "label": "Faturaların peşine düşün",
-                "description": "Gecikenler hatırlatılır, ödemeler eşleştirilir."
-            },
-            "screen-candidates": {
-                "label": "Adayları eleyin",
-                "description": "Başvurular okunur, gerekçeleriyle bir kısa liste."
+            "build-software": {
+                "label": "Yazılım geliştirin",
+                "description": "Ticket'lar, onayınıza test edilmiş değişiklik olarak gelir."
             }
         },
         "breadcrumb": "Sayfa yolu"

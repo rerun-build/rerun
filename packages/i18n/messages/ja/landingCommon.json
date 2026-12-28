@@ -309,51 +309,43 @@
         "useCasePages": {
             "find-leads": {
                 "label": "リードを見つける",
-                "description": "求人情報、従業員数、CRMを掛け合わせて。"
+                "description": "提案に合う相手と、最初のメールの下書き。"
             },
-            "track-sales": {
-                "label": "売上を追跡する",
-                "description": "売上、パイプライン、シートを毎朝更新。"
-            },
-            "run-ads": {
-                "label": "広告を運用する",
-                "description": "広告費を毎日確認し、赤字の広告は停止。"
-            },
-            "watch-competitors": {
-                "label": "競合を監視する",
-                "description": "競合の価格、新製品、あなたのキーワードの穴。"
+            "seo": {
+                "label": "Googleで見つけてもらう",
+                "description": "影響度順の改善策と、毎週月曜の順位チェック。"
             },
             "create-content": {
                 "label": "コンテンツを作る",
-                "description": "順位が落ちた検索クエリから、記事の再公開まで。"
+                "description": "メモを、あなたの文体で記事に。"
             },
             "post-on-social": {
                 "label": "SNSに投稿する",
-                "description": "毎朝1件投稿し、コメントにも返信。"
+                "description": "1週間分の投稿を、承認後に公開。"
+            },
+            "run-ads": {
+                "label": "広告を運用する",
+                "description": "広告費を毎朝確認、変更はあなたの承認で。"
+            },
+            "triage-inbox": {
+                "label": "朝のブリーフィングを受け取る",
+                "description": "7:30までに受信トレイを整理し、返信を下書き。"
             },
             "reply-to-customers": {
                 "label": "顧客に返信する",
-                "description": "未読のスレッドを仕分け、あなたのトーンで返信。"
+                "description": "注文内容とルールから返信を下書き。"
             },
-            "triage-inbox": {
-                "label": "受信トレイを整理する",
-                "description": "ラベル付けと返信の下書きを済ませ、残り2件だけあなたに。"
+            "track-sales": {
+                "label": "売上を追跡する",
+                "description": "月曜の会議までに売上予測を用意。"
             },
-            "prepare-meetings": {
-                "label": "会議の準備をする",
-                "description": "通話の前に、相手についての短い資料を。"
+            "watch-competitors": {
+                "label": "競合を監視する",
+                "description": "競合の価格とページの変更を、前後で比較。"
             },
-            "track-orders": {
-                "label": "注文を追跡する",
-                "description": "遅れを見つけ、まず顧客に連絡。"
-            },
-            "chase-invoices": {
-                "label": "請求書を督促する",
-                "description": "期限切れの請求書をフォローし、入金を照合。"
-            },
-            "screen-candidates": {
-                "label": "候補者を選考する",
-                "description": "応募書類を読み、理由付きの候補者リストを。"
+            "build-software": {
+                "label": "ソフトウェアを作る",
+                "description": "チケットを、承認待ちのテスト済み変更に。"
             }
         },
         "breadcrumb": "パンくずリスト"

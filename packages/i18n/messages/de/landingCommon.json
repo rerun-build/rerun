@@ -309,51 +309,43 @@
         "useCasePages": {
             "find-leads": {
                 "label": "Leads finden",
-                "description": "Stellenanzeigen, Mitarbeiterzahl und dein CRM, abgeglichen."
+                "description": "Kontakte, die zu deinem Angebot passen, erste E-Mail entworfen."
             },
-            "track-sales": {
-                "label": "Verkäufe verfolgen",
-                "description": "Umsatz, Pipeline und die Tabelle, jeden Morgen."
-            },
-            "run-ads": {
-                "label": "Anzeigen betreuen",
-                "description": "Ausgaben täglich geprüft, Verlustbringer pausiert."
-            },
-            "watch-competitors": {
-                "label": "Wettbewerber beobachten",
-                "description": "Ihre Preise, ihre Launches, deine Keyword-Lücken."
+            "seo": {
+                "label": "Bei Google gefunden werden",
+                "description": "Korrekturen nach Wirkung sortiert, Rankings jeden Montag geprüft."
             },
             "create-content": {
                 "label": "Content erstellen",
-                "description": "Von der abrutschenden Suchanfrage zum neu veröffentlichten Beitrag."
+                "description": "Deine Notizen als Artikel, in deinem Ton."
             },
             "post-on-social": {
                 "label": "In Social Media posten",
-                "description": "Jeden Morgen ein Post, Kommentare beantwortet."
+                "description": "Eine Woche Posts, veröffentlicht nach deinem Okay."
+            },
+            "run-ads": {
+                "label": "Anzeigen betreuen",
+                "description": "Ausgaben jeden Morgen geprüft, Änderungen nach deinem Ja."
+            },
+            "triage-inbox": {
+                "label": "Dein Morgen-Briefing bekommen",
+                "description": "Posteingang sortiert, Antworten bis 7:30 entworfen."
             },
             "reply-to-customers": {
                 "label": "Kunden antworten",
-                "description": "Ungelesene Threads sortiert und in deinem Ton beantwortet."
+                "description": "Antworten aus Bestellung und deinen Regeln entworfen."
             },
-            "triage-inbox": {
-                "label": "Posteingang sortieren",
-                "description": "Gelabelt, Antworten entworfen, zwei bleiben für dich."
+            "track-sales": {
+                "label": "Verkäufe verfolgen",
+                "description": "Der Forecast steht vor dem Montags-Call."
             },
-            "prepare-meetings": {
-                "label": "Meetings vorbereiten",
-                "description": "Ein kurzes Briefing zu deinem Gegenüber, vor jedem Call."
+            "watch-competitors": {
+                "label": "Wettbewerber beobachten",
+                "description": "Ihre Preis- und Seitenänderungen, vorher und nachher."
             },
-            "track-orders": {
-                "label": "Bestellungen verfolgen",
-                "description": "Verspätete erkannt, deine Kunden zuerst informiert."
-            },
-            "chase-invoices": {
-                "label": "Rechnungen nachfassen",
-                "description": "Überfällige nachgefasst, Zahlungen zugeordnet."
-            },
-            "screen-candidates": {
-                "label": "Bewerber prüfen",
-                "description": "Bewerbungen gelesen, eine Shortlist mit Begründung."
+            "build-software": {
+                "label": "Software bauen",
+                "description": "Tickets werden zu getesteten Änderungen, die du freigibst."
             }
         },
         "breadcrumb": "Brotkrümelnavigation"

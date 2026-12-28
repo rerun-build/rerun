@@ -309,51 +309,43 @@
         "useCasePages": {
             "find-leads": {
                 "label": "寻找潜在客户",
-                "description": "招聘信息、员工人数和您的 CRM，交叉比对。"
+                "description": "符合您产品的人，首封邮件已起草。"
             },
-            "track-sales": {
-                "label": "跟踪销售",
-                "description": "营收、销售管道和表格，每天早上更新。"
-            },
-            "run-ads": {
-                "label": "投放广告",
-                "description": "每天查看花费，亏钱的广告自动暂停。"
-            },
-            "watch-competitors": {
-                "label": "监控竞争对手",
-                "description": "他们的价格、他们的发布、您的关键词缺口。"
+            "seo": {
+                "label": "让客户在 Google 找到您",
+                "description": "按影响排序修复，每周一检查排名。"
             },
             "create-content": {
                 "label": "创作内容",
-                "description": "从排名下滑的搜索词到重新发布的文章。"
+                "description": "把您的笔记写成文章，用您的语气。"
             },
             "post-on-social": {
                 "label": "发布社交媒体",
-                "description": "每天早上一篇帖子，评论都有回复。"
+                "description": "一周的帖子，您批准后发布。"
+            },
+            "run-ads": {
+                "label": "投放广告",
+                "description": "每天早上看广告花费，您同意才调整。"
+            },
+            "triage-inbox": {
+                "label": "获取晨间简报",
+                "description": "7:30 前整理好收件箱、拟好回复。"
             },
             "reply-to-customers": {
                 "label": "回复客户",
-                "description": "未读邮件已分类，并用您的语气回复。"
+                "description": "根据订单和您的规则起草回复。"
             },
-            "triage-inbox": {
-                "label": "整理收件箱",
-                "description": "已加标签，回复已起草，只留两封给您。"
+            "track-sales": {
+                "label": "跟踪销售",
+                "description": "周一例会前备好销售预测。"
             },
-            "prepare-meetings": {
-                "label": "准备会议",
-                "description": "每次通话前，一份关于对方的简短介绍。"
+            "watch-competitors": {
+                "label": "监控竞争对手",
+                "description": "他们的价格和页面变动，前后对比。"
             },
-            "track-orders": {
-                "label": "跟踪订单",
-                "description": "及时发现延误订单，先通知您的客户。"
-            },
-            "chase-invoices": {
-                "label": "催收发票",
-                "description": "逾期发票已跟进，付款已对账。"
-            },
-            "screen-candidates": {
-                "label": "筛选候选人",
-                "description": "申请已阅读，附理由的候选名单。"
+            "build-software": {
+                "label": "开发软件",
+                "description": "工单变成经过测试的改动，由您批准。"
             }
         },
         "breadcrumb": "面包屑导航"

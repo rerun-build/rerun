@@ -95,8 +95,8 @@
                 },
                 "track-sales": {
                     "label": "Segui le vendite",
-                    "ask": "Tieni d'occhio i ricavi e dimmi quando qualcosa si muove davvero.",
-                    "request": "Pubblica i due account in calo su #sales"
+                    "ask": "Rivedi la pipeline ogni lunedì prima della call vendite. Dimmi se centriamo l'obiettivo.",
+                    "request": "Invia 2 solleciti"
                 },
                 "watch-competitors": {
                     "label": "Monitora i concorrenti",
@@ -242,37 +242,37 @@
                 },
                 "track-sales": {
                     "steps": {
-                        "1": "Sommo gli ultimi 30 giorni",
-                        "2": "Leggo 54 trattative aperte",
-                        "3": "Aggiorno il foglio dei ricavi"
+                        "1": "Leggo 38 trattative aperte",
+                        "2": "Controllo l'ultima attività di ognuna",
+                        "3": "Scrivo un sollecito per ogni referente"
                     },
-                    "say": "Ricavi su dell'11% nel mese, $482k, ma due delle tue cinque trattative maggiori sono tornate indietro.",
+                    "say": "Vinti $42k, previsti $31k: mancano $17k all'obiettivo di $90k.",
                     "checks": {
-                        "stripe": "$482k in 30 giorni",
-                        "hubspot": "54 trattative aperte lette",
-                        "sheets": "3 schede aggiornate"
+                        "deals": "38 trattative aperte lette",
+                        "activity": "2 ferme da 14+ giorni",
+                        "gmail": "2 solleciti in bozza"
                     },
-                    "found": "3 movimenti, 2 in calo",
+                    "found": "3 trattative decidono il trimestre",
                     "cards": {
-                        "halden": {
-                            "name": "Halden Group",
-                            "meta": "$84,000",
-                            "line": "Tornata a Proposta, oltre la data di chiusura"
+                        "larchmont": {
+                            "name": "Larchmont Freight",
+                            "meta": "$14,000",
+                            "line": "In Proposta, la più grande delle tre"
                         },
-                        "vessel": {
-                            "name": "Vessel",
-                            "meta": "$61,500",
-                            "line": "Scesa da Chiusura a Negoziazione"
+                        "halvorsen": {
+                            "name": "Halvorsen Dental",
+                            "meta": "$9,500",
+                            "line": "In Negoziazione, la più vicina alla chiusura"
                         },
-                        "petra": {
-                            "name": "Petra",
-                            "meta": "$38,000",
-                            "line": "Avanzata, da Proposta a Chiusura"
+                        "brightline": {
+                            "name": "Brightline Studio",
+                            "meta": "$8,000",
+                            "line": "Demo fatta, ancora alla fase iniziale"
                         }
                     },
-                    "relay": "Petra è avanzata perché il loro VP Sales ha risposto ieri. Ho fissato la chiamata.",
-                    "reply": "Bene. Avvisami nei giorni feriali quando qualcosa si muove.",
-                    "routine": "Ogni giorno feriale alle 8:00, solo se c'è movimento"
+                    "relay": "Brightline ha chiesto una proposta dopo la demo. La scrivo oggi.",
+                    "reply": "Invia entrambi i solleciti. Fallo ogni lunedì prima della call.",
+                    "routine": "Ogni lunedì alle 8:00, prima della call vendite"
                 },
                 "watch-competitors": {
                     "steps": {

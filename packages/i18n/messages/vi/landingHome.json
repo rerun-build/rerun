@@ -95,8 +95,8 @@
                 },
                 "track-sales": {
                     "label": "Theo dõi doanh số",
-                    "ask": "Theo dõi doanh thu và báo tôi khi có biến động thật.",
-                    "request": "Đăng hai khách đang tụt lên #sales"
+                    "ask": "Xem lại pipeline mỗi thứ Hai trước cuộc họp bán hàng. Cho tôi biết mình có đạt mục tiêu không.",
+                    "request": "Gửi 2 email nhắc"
                 },
                 "watch-competitors": {
                     "label": "Theo dõi đối thủ",
@@ -242,37 +242,37 @@
                 },
                 "track-sales": {
                     "steps": {
-                        "1": "Đang cộng doanh thu 30 ngày qua",
-                        "2": "Đang đọc 54 deal đang mở",
-                        "3": "Đang cập nhật bảng doanh thu"
+                        "1": "Đang đọc 38 deal đang mở",
+                        "2": "Đang xem hoạt động gần nhất của từng deal",
+                        "3": "Đang soạn lời nhắc cho từng chủ deal"
                     },
-                    "say": "Doanh thu tháng tăng 11%, đạt $482k, nhưng hai trong năm deal lớn nhất đã tụt lại.",
+                    "say": "Đã chốt $42k, dự báo $31k: còn thiếu $17k so với mục tiêu $90k.",
                     "checks": {
-                        "stripe": "$482k trong 30 ngày",
-                        "hubspot": "Đã đọc 54 deal đang mở",
-                        "sheets": "Đã cập nhật 3 tab"
+                        "deals": "Đã đọc 38 deal đang mở",
+                        "activity": "2 deal im lặng 14+ ngày",
+                        "gmail": "Đã soạn 2 lời nhắc"
                     },
-                    "found": "3 thay đổi, 2 theo hướng xấu",
+                    "found": "3 deal quyết định cả quý",
                     "cards": {
-                        "halden": {
-                            "name": "Halden Group",
-                            "meta": "$84,000",
-                            "line": "Lùi về Đề xuất, quá ngày chốt"
+                        "larchmont": {
+                            "name": "Larchmont Freight",
+                            "meta": "$14,000",
+                            "line": "Ở bước Đề xuất, lớn nhất trong ba deal"
                         },
-                        "vessel": {
-                            "name": "Vessel",
-                            "meta": "$61,500",
-                            "line": "Rớt từ Chốt deal xuống Đàm phán"
+                        "halvorsen": {
+                            "name": "Halvorsen Dental",
+                            "meta": "$9,500",
+                            "line": "Ở bước Đàm phán, gần chốt nhất"
                         },
-                        "petra": {
-                            "name": "Petra",
-                            "meta": "$38,000",
-                            "line": "Tiến lên, từ Đề xuất sang Chốt deal"
+                        "brightline": {
+                            "name": "Brightline Studio",
+                            "meta": "$8,000",
+                            "line": "Đã demo, vẫn ở bước đầu tiên"
                         }
                     },
-                    "relay": "Petra tiến lên vì VP Sales của họ trả lời hôm qua. Tôi đã đặt lịch gọi.",
-                    "reply": "Tốt. Ngày thường có gì thay đổi thì nhắn tôi.",
-                    "routine": "Mỗi ngày làm việc 8:00, chỉ khi có thay đổi"
+                    "relay": "Brightline xin bản đề xuất sau buổi demo. Tôi sẽ viết ngay hôm nay.",
+                    "reply": "Gửi cả hai lời nhắc. Làm vậy mỗi thứ Hai trước cuộc họp.",
+                    "routine": "Mỗi thứ Hai lúc 8:00, trước cuộc họp bán hàng"
                 },
                 "watch-competitors": {
                     "steps": {

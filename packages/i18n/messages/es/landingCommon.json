@@ -309,51 +309,43 @@
         "useCasePages": {
             "find-leads": {
                 "label": "Encuentra leads",
-                "description": "Ofertas de empleo, plantilla y tu CRM, cruzados."
+                "description": "Perfiles afines a tu oferta, con un primer email redactado."
             },
-            "track-sales": {
-                "label": "Sigue las ventas",
-                "description": "Ingresos, pipeline y hoja, cada mañana."
-            },
-            "run-ads": {
-                "label": "Lleva tus anuncios",
-                "description": "Gasto revisado a diario, pausa para los que pierden."
-            },
-            "watch-competitors": {
-                "label": "Vigila a la competencia",
-                "description": "Sus precios, sus lanzamientos, tus huecos de keywords."
+            "seo": {
+                "label": "Aparece en Google",
+                "description": "Mejoras ordenadas por impacto, posiciones revisadas cada lunes."
             },
             "create-content": {
                 "label": "Crea contenido",
-                "description": "De la búsqueda que cae al post republicado."
+                "description": "Tus notas convertidas en artículos, con tu voz."
             },
             "post-on-social": {
                 "label": "Publica en redes",
-                "description": "Un post cada mañana, comentarios respondidos."
+                "description": "Una semana de posts, publicados cuando apruebas."
+            },
+            "run-ads": {
+                "label": "Lleva tus anuncios",
+                "description": "Gasto revisado cada mañana, cambios con tu sí."
+            },
+            "triage-inbox": {
+                "label": "Recibe tu resumen matinal",
+                "description": "Bandeja ordenada y borradores listos a las 7:30."
             },
             "reply-to-customers": {
                 "label": "Responde a clientes",
-                "description": "Hilos sin leer ordenados y respondidos a tu estilo."
+                "description": "Respuestas redactadas según el pedido y tus reglas."
             },
-            "triage-inbox": {
-                "label": "Ordena tu bandeja",
-                "description": "Etiquetado, respuestas listas, dos para ti."
+            "track-sales": {
+                "label": "Sigue las ventas",
+                "description": "La previsión lista antes de la llamada del lunes."
             },
-            "prepare-meetings": {
-                "label": "Prepara reuniones",
-                "description": "Un resumen de con quién hablas, antes de cada llamada."
+            "watch-competitors": {
+                "label": "Vigila a la competencia",
+                "description": "Sus cambios de precio y de página, antes y después."
             },
-            "track-orders": {
-                "label": "Sigue tus pedidos",
-                "description": "Retrasos detectados, tus clientes avisados antes."
-            },
-            "chase-invoices": {
-                "label": "Reclama facturas",
-                "description": "Impagos reclamados, cobros conciliados."
-            },
-            "screen-candidates": {
-                "label": "Filtra candidatos",
-                "description": "Candidaturas leídas, una preselección con el porqué."
+            "build-software": {
+                "label": "Crea software",
+                "description": "Tickets convertidos en cambios probados que tú apruebas."
             }
         },
         "breadcrumb": "Ruta de navegación"

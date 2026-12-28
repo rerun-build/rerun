@@ -309,51 +309,43 @@
         "useCasePages": {
             "find-leads": {
                 "label": "Find leads",
-                "description": "Job posts, headcount and your CRM, crossed."
+                "description": "People who fit your offer, a first email drafted."
             },
-            "track-sales": {
-                "label": "Track sales",
-                "description": "Revenue, pipeline and the sheet, every morning."
-            },
-            "run-ads": {
-                "label": "Run your ads",
-                "description": "Spend read daily, the ones losing money paused."
-            },
-            "watch-competitors": {
-                "label": "Watch competitors",
-                "description": "Their prices, their launches, your keyword gaps."
+            "seo": {
+                "label": "Get found on Google",
+                "description": "Fixes ranked by impact, rankings checked each Monday."
             },
             "create-content": {
                 "label": "Create content",
-                "description": "From the slipping query to the post republished."
+                "description": "Your notes turned into articles, in your voice."
             },
             "post-on-social": {
                 "label": "Post on social media",
-                "description": "A post every morning, comments answered."
+                "description": "A week of posts, published once you approve."
+            },
+            "run-ads": {
+                "label": "Run your ads",
+                "description": "Ad spend read each morning, changes on your yes."
+            },
+            "triage-inbox": {
+                "label": "Get your morning briefing",
+                "description": "Inbox sorted and replies drafted by 7:30."
             },
             "reply-to-customers": {
                 "label": "Reply to customers",
-                "description": "Unread threads sorted and answered in your tone."
+                "description": "Replies drafted from the order and your rules."
             },
-            "triage-inbox": {
-                "label": "Triage your inbox",
-                "description": "Labeled, replies drafted, two left for you."
+            "track-sales": {
+                "label": "Track sales",
+                "description": "The forecast ready before the Monday call."
             },
-            "prepare-meetings": {
-                "label": "Prepare your meetings",
-                "description": "A short brief on who you meet, before each call."
+            "watch-competitors": {
+                "label": "Watch competitors",
+                "description": "Their price and page changes, before and after."
             },
-            "track-orders": {
-                "label": "Track your orders",
-                "description": "Late ones spotted, your customers told first."
-            },
-            "chase-invoices": {
-                "label": "Chase invoices",
-                "description": "Overdue ones followed up, payments matched."
-            },
-            "screen-candidates": {
-                "label": "Screen candidates",
-                "description": "Applications read, a shortlist with the why."
+            "build-software": {
+                "label": "Build software",
+                "description": "Tickets turned into tested changes you approve."
             }
         },
         "breadcrumb": "Breadcrumb"

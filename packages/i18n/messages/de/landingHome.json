@@ -95,8 +95,8 @@
                 },
                 "track-sales": {
                     "label": "Umsatz verfolgen",
-                    "ask": "Behalte den Umsatz im Blick und sag mir, wenn sich wirklich etwas bewegt.",
-                    "request": "Die zwei abrutschenden Kunden in #sales posten"
+                    "ask": "Geh jeden Montag vor dem Sales-Call die Pipeline durch. Sag mir, ob wir das Ziel schaffen.",
+                    "request": "2 Nachfass-Mails senden"
                 },
                 "watch-competitors": {
                     "label": "Wettbewerb",
@@ -242,37 +242,37 @@
                 },
                 "track-sales": {
                     "steps": {
-                        "1": "Rechne die letzten 30 Tage zusammen",
-                        "2": "Lese 54 offene Deals",
-                        "3": "Aktualisiere die Umsatztabelle"
+                        "1": "Lese 38 offene Deals",
+                        "2": "Prüfe die letzte Aktivität jedes Deals",
+                        "3": "Entwerfe eine Nachfass-Mail je Deal-Owner"
                     },
-                    "say": "Umsatz +11 % im Monat, 482.000 $, aber zwei deiner fünf größten Deals sind zurückgefallen.",
+                    "say": "Gewonnen 42.000 $, Prognose 31.000 $: 17.000 $ unter dem Ziel von 90.000 $.",
                     "checks": {
-                        "stripe": "482.000 $ in 30 Tagen",
-                        "hubspot": "54 offene Deals gelesen",
-                        "sheets": "3 Tabs aktualisiert"
+                        "deals": "38 offene Deals gelesen",
+                        "activity": "2 seit 14+ Tagen still",
+                        "gmail": "2 Nachfass-Mails entworfen"
                     },
-                    "found": "3 Bewegungen, 2 negativ",
+                    "found": "3 Deals entscheiden das Quartal",
                     "cards": {
-                        "halden": {
-                            "name": "Halden Group",
-                            "meta": "84.000 $",
-                            "line": "Zurück auf Angebot, Abschlussdatum verpasst"
+                        "larchmont": {
+                            "name": "Larchmont Freight",
+                            "meta": "14.000 $",
+                            "line": "In der Angebotsphase, der größte der drei"
                         },
-                        "vessel": {
-                            "name": "Vessel",
-                            "meta": "61.500 $",
-                            "line": "Von Abschluss zurück in Verhandlung"
+                        "halvorsen": {
+                            "name": "Halvorsen Dental",
+                            "meta": "9.500 $",
+                            "line": "In Verhandlung, am nächsten am Abschluss"
                         },
-                        "petra": {
-                            "name": "Petra",
-                            "meta": "38.000 $",
-                            "line": "Vorgerückt, von Angebot zu Abschluss"
+                        "brightline": {
+                            "name": "Brightline Studio",
+                            "meta": "8.000 $",
+                            "line": "Demo erledigt, noch die früheste Phase"
                         }
                     },
-                    "relay": "Petra ist vorgerückt, weil ihr VP Sales gestern geantwortet hat. Ich habe den Call gebucht.",
-                    "reply": "Gut. Meld dich werktags, wenn sich etwas bewegt.",
-                    "routine": "Jeden Werktag um 8:00, nur bei Bewegung"
+                    "relay": "Brightline hat nach der Demo ein Angebot angefragt. Ich schreibe es heute.",
+                    "reply": "Schick beide Nachfass-Mails. Mach das jeden Montag vor dem Call.",
+                    "routine": "Jeden Montag um 8:00, vor dem Sales-Call"
                 },
                 "watch-competitors": {
                     "steps": {

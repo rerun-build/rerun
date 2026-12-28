@@ -309,51 +309,43 @@
         "useCasePages": {
             "find-leads": {
                 "label": "Encontrar leads",
-                "description": "Vagas, tamanho do time e seu CRM, cruzados."
+                "description": "Quem combina com a sua oferta, com um primeiro e-mail pronto."
             },
-            "track-sales": {
-                "label": "Acompanhar vendas",
-                "description": "Receita, pipeline e a planilha, toda manhã."
-            },
-            "run-ads": {
-                "label": "Gerenciar seus anúncios",
-                "description": "Gasto lido todo dia, anúncios no prejuízo pausados."
-            },
-            "watch-competitors": {
-                "label": "Monitorar concorrentes",
-                "description": "Preços, lançamentos e as palavras-chave que faltam."
+            "seo": {
+                "label": "Ser encontrado no Google",
+                "description": "Correções por impacto, posições checadas toda segunda."
             },
             "create-content": {
                 "label": "Criar conteúdo",
-                "description": "Da busca em queda ao post republicado."
+                "description": "Suas anotações viram artigos, com a sua voz."
             },
             "post-on-social": {
                 "label": "Postar nas redes sociais",
-                "description": "Um post toda manhã, comentários respondidos."
+                "description": "Uma semana de posts, publicados quando você aprovar."
+            },
+            "run-ads": {
+                "label": "Gerenciar seus anúncios",
+                "description": "Gastos lidos toda manhã, mudanças com o seu sim."
+            },
+            "triage-inbox": {
+                "label": "Receber seu briefing da manhã",
+                "description": "E-mails triados e respostas prontas até as 7:30."
             },
             "reply-to-customers": {
                 "label": "Responder clientes",
-                "description": "Conversas não lidas triadas e respondidas no seu tom."
+                "description": "Respostas prontas com base no pedido e nas suas regras."
             },
-            "triage-inbox": {
-                "label": "Triar seu e-mail",
-                "description": "Etiquetado, respostas prontas, duas sobram para você."
+            "track-sales": {
+                "label": "Acompanhar vendas",
+                "description": "A previsão pronta antes da reunião de segunda."
             },
-            "prepare-meetings": {
-                "label": "Preparar suas reuniões",
-                "description": "Um resumo curto de quem você vai ver, antes de cada call."
+            "watch-competitors": {
+                "label": "Monitorar concorrentes",
+                "description": "As mudanças de preço e de página deles, antes e depois."
             },
-            "track-orders": {
-                "label": "Acompanhar seus pedidos",
-                "description": "Atrasos achados, clientes avisados antes."
-            },
-            "chase-invoices": {
-                "label": "Cobrar faturas",
-                "description": "Atrasadas cobradas, pagamentos conciliados."
-            },
-            "screen-candidates": {
-                "label": "Triar candidatos",
-                "description": "Candidaturas lidas, shortlist com o porquê."
+            "build-software": {
+                "label": "Criar software",
+                "description": "Tickets viram mudanças testadas que você aprova."
             }
         },
         "breadcrumb": "Trilha de navegação"

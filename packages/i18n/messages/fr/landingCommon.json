@@ -309,51 +309,43 @@
         "useCasePages": {
             "find-leads": {
                 "label": "Trouver des leads",
-                "description": "Offres d’emploi, effectifs et CRM, croisés."
+                "description": "Des profils taillés pour votre offre, un premier e-mail rédigé."
             },
-            "track-sales": {
-                "label": "Suivre les ventes",
-                "description": "CA, pipeline et tableur, chaque matin."
-            },
-            "run-ads": {
-                "label": "Piloter vos pubs",
-                "description": "Dépenses lues chaque jour, pubs à perte coupées."
-            },
-            "watch-competitors": {
-                "label": "Surveiller la concurrence",
-                "description": "Leurs prix, leurs lancements, vos mots-clés manquants."
+            "seo": {
+                "label": "Être trouvé sur Google",
+                "description": "Correctifs classés par impact, positions vérifiées chaque lundi."
             },
             "create-content": {
                 "label": "Créer du contenu",
-                "description": "De la requête qui décroche à l’article republié."
+                "description": "Vos notes devenues articles, avec votre plume."
             },
             "post-on-social": {
                 "label": "Publier sur les réseaux",
-                "description": "Un post chaque matin, commentaires traités."
+                "description": "Une semaine de posts, publiés dès votre accord."
+            },
+            "run-ads": {
+                "label": "Piloter vos pubs",
+                "description": "Dépenses lues chaque matin, changements sur votre feu vert."
+            },
+            "triage-inbox": {
+                "label": "Recevoir votre brief du matin",
+                "description": "Boîte triée et réponses rédigées avant 7 h 30."
             },
             "reply-to-customers": {
                 "label": "Répondre aux clients",
-                "description": "Fils non lus triés et traités, avec votre ton."
+                "description": "Réponses rédigées d’après la commande et vos règles."
             },
-            "triage-inbox": {
-                "label": "Trier votre boîte mail",
-                "description": "Libellés posés, réponses rédigées, deux pour vous."
+            "track-sales": {
+                "label": "Suivre les ventes",
+                "description": "Les prévisions prêtes avant le point du lundi."
             },
-            "prepare-meetings": {
-                "label": "Préparer vos rendez-vous",
-                "description": "Un brief express sur votre interlocuteur, avant chaque appel."
+            "watch-competitors": {
+                "label": "Surveiller la concurrence",
+                "description": "Leurs changements de prix et de pages, avant et après."
             },
-            "track-orders": {
-                "label": "Suivre vos commandes",
-                "description": "Retards repérés, clients prévenus en premier."
-            },
-            "chase-invoices": {
-                "label": "Relancer les factures",
-                "description": "Impayés relancés, paiements rapprochés."
-            },
-            "screen-candidates": {
-                "label": "Trier les candidats",
-                "description": "Candidatures lues, présélection argumentée."
+            "build-software": {
+                "label": "Développer du logiciel",
+                "description": "Des tickets aux modifications testées, validées par vous."
             }
         },
         "breadcrumb": "Fil d’Ariane"

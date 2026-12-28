@@ -95,8 +95,8 @@
                 },
                 "track-sales": {
                     "label": "Suivre les ventes",
-                    "ask": "Garde un œil sur le CA et préviens-moi quand quelque chose bouge vraiment.",
-                    "request": "Publier les deux comptes qui glissent dans #sales"
+                    "ask": "Passe en revue le pipeline chaque lundi avant le point commercial. Dis-moi si on atteint l’objectif.",
+                    "request": "Envoyer les 2 relances"
                 },
                 "watch-competitors": {
                     "label": "Surveiller la concurrence",
@@ -242,37 +242,37 @@
                 },
                 "track-sales": {
                     "steps": {
-                        "1": "Total des 30 derniers jours",
-                        "2": "Lecture de 54 affaires ouvertes",
-                        "3": "Mise à jour du suivi du CA"
+                        "1": "Lecture de 38 affaires ouvertes",
+                        "2": "Contrôle de la dernière activité par affaire",
+                        "3": "Rédaction d’une relance par responsable"
                     },
-                    "say": "Le CA progresse de 11 % sur le mois, 482 k$US, mais deux de vos cinq plus grosses affaires ont reculé.",
+                    "say": "Gagné 42 k$US, prévu 31 k$US : 17 k$US sous l’objectif de 90 k$US.",
                     "checks": {
-                        "stripe": "482 k$US sur 30 jours",
-                        "hubspot": "54 affaires ouvertes lues",
-                        "sheets": "3 onglets mis à jour"
+                        "deals": "38 affaires ouvertes lues",
+                        "activity": "2 muettes depuis 14 j ou plus",
+                        "gmail": "2 relances rédigées"
                     },
-                    "found": "3 mouvements, dont 2 à contresens",
+                    "found": "3 affaires font le trimestre",
                     "cards": {
-                        "halden": {
-                            "name": "Halden Group",
-                            "meta": "84 000 $US",
-                            "line": "Revenu en Proposition, date de clôture dépassée"
+                        "larchmont": {
+                            "name": "Larchmont Freight",
+                            "meta": "14 000 $US",
+                            "line": "En Proposition, la plus grosse des trois"
                         },
-                        "vessel": {
-                            "name": "Vessel",
-                            "meta": "61 500 $US",
-                            "line": "Passé de Closing à Négociation"
+                        "halvorsen": {
+                            "name": "Halvorsen Dental",
+                            "meta": "9 500 $US",
+                            "line": "En Négociation, la plus proche de la signature"
                         },
-                        "petra": {
-                            "name": "Petra",
-                            "meta": "38 000 $US",
-                            "line": "En progrès, de Proposition à Closing"
+                        "brightline": {
+                            "name": "Brightline Studio",
+                            "meta": "8 000 $US",
+                            "line": "Démo faite, encore la moins avancée"
                         }
                     },
-                    "relay": "Petra a bougé parce que leur VP Sales a répondu hier. J’ai calé l’appel.",
-                    "reply": "Bien. Préviens-moi en semaine quand ça bouge.",
-                    "routine": "Chaque jour ouvré à 8 h, seulement si ça bouge"
+                    "relay": "Brightline a demandé une proposition après la démo. Je la rédige aujourd’hui.",
+                    "reply": "Envoie les deux relances. Fais ça chaque lundi avant le point.",
+                    "routine": "Chaque lundi à 8 h, avant le point commercial"
                 },
                 "watch-competitors": {
                     "steps": {

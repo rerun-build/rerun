@@ -309,51 +309,43 @@
         "useCasePages": {
             "find-leads": {
                 "label": "尋找潛在客戶",
-                "description": "交叉比對職缺、員工人數和您的 CRM。"
+                "description": "符合您產品的人選，並擬好第一封信。"
             },
-            "track-sales": {
-                "label": "追蹤銷售",
-                "description": "營收、銷售管道與試算表，每早更新。"
-            },
-            "run-ads": {
-                "label": "管理您的廣告",
-                "description": "每天看廣告支出，虧錢的先暫停。"
-            },
-            "watch-competitors": {
-                "label": "關注競爭對手",
-                "description": "他們的價格、新品發布，以及您的關鍵字缺口。"
+            "seo": {
+                "label": "讓客戶在 Google 找到您",
+                "description": "依影響排序的修正，每週一檢查排名。"
             },
             "create-content": {
                 "label": "製作內容",
-                "description": "從排名下滑的關鍵字到重新發布的文章。"
+                "description": "把您的筆記寫成文章，用您的語氣。"
             },
             "post-on-social": {
                 "label": "發布社群貼文",
-                "description": "每天早上一篇貼文，並回覆留言。"
+                "description": "一週份的貼文，經您核准後發布。"
+            },
+            "run-ads": {
+                "label": "管理您的廣告",
+                "description": "每天早上看廣告支出，經您同意才調整。"
+            },
+            "triage-inbox": {
+                "label": "取得晨間簡報",
+                "description": "7:30 前整理好收件匣、擬好回覆。"
             },
             "reply-to-customers": {
                 "label": "回覆客戶",
-                "description": "未讀對話整理好，用您的語氣回覆。"
+                "description": "依訂單和您的規則擬好回覆。"
             },
-            "triage-inbox": {
-                "label": "整理收件匣",
-                "description": "貼好標籤、擬好回覆，只剩兩封給您。"
+            "track-sales": {
+                "label": "追蹤銷售",
+                "description": "週一會議前備好銷售預測。"
             },
-            "prepare-meetings": {
-                "label": "準備會議",
-                "description": "每通電話前，附上對方的簡介。"
+            "watch-competitors": {
+                "label": "關注競爭對手",
+                "description": "他們的價格與頁面變動，前後對照。"
             },
-            "track-orders": {
-                "label": "追蹤訂單",
-                "description": "找出延遲的訂單，搶先通知您的客戶。"
-            },
-            "chase-invoices": {
-                "label": "催收發票",
-                "description": "追催逾期款項，核對每筆付款。"
-            },
-            "screen-candidates": {
-                "label": "篩選候選人",
-                "description": "每份履歷讀完，附理由的短名單。"
+            "build-software": {
+                "label": "開發軟體",
+                "description": "工單變成測試過的修改，由您核准。"
             }
         },
         "breadcrumb": "導覽路徑"

@@ -309,51 +309,43 @@
         "useCasePages": {
             "find-leads": {
                 "label": "Tìm khách tiềm năng",
-                "description": "Tin tuyển dụng, quy mô nhân sự và CRM, đối chiếu chéo."
+                "description": "Người hợp với sản phẩm của bạn, kèm email đầu soạn sẵn."
             },
-            "track-sales": {
-                "label": "Theo dõi doanh số",
-                "description": "Doanh thu, pipeline và bảng tính, mỗi sáng."
-            },
-            "run-ads": {
-                "label": "Chạy quảng cáo",
-                "description": "Đọc chi tiêu mỗi ngày, dừng quảng cáo đang lỗ."
-            },
-            "watch-competitors": {
-                "label": "Theo dõi đối thủ",
-                "description": "Giá, đợt ra mắt của họ, khoảng trống từ khóa của bạn."
+            "seo": {
+                "label": "Lên top Google",
+                "description": "Việc cần sửa xếp theo tác động, thứ hạng kiểm tra mỗi thứ Hai."
             },
             "create-content": {
                 "label": "Tạo nội dung",
-                "description": "Từ truy vấn đang tụt hạng đến bài viết được đăng lại."
+                "description": "Ghi chú của bạn thành bài viết, đúng giọng bạn."
             },
             "post-on-social": {
                 "label": "Đăng lên mạng xã hội",
-                "description": "Mỗi sáng một bài đăng, bình luận có người trả lời."
+                "description": "Bài đăng cho cả tuần, đăng khi bạn duyệt."
+            },
+            "run-ads": {
+                "label": "Chạy quảng cáo",
+                "description": "Đọc chi tiêu mỗi sáng, chỉ đổi khi bạn gật đầu."
+            },
+            "triage-inbox": {
+                "label": "Nhận bản tóm tắt buổi sáng",
+                "description": "Hộp thư đã phân loại, trả lời soạn sẵn trước 7:30."
             },
             "reply-to-customers": {
                 "label": "Trả lời khách hàng",
-                "description": "Thư chưa đọc được phân loại, trả lời đúng giọng bạn."
+                "description": "Trả lời soạn theo đơn hàng và quy tắc của bạn."
             },
-            "triage-inbox": {
-                "label": "Phân loại hộp thư",
-                "description": "Gắn nhãn, soạn sẵn thư trả lời, chỉ còn hai thư cho bạn."
+            "track-sales": {
+                "label": "Theo dõi doanh số",
+                "description": "Dự báo sẵn sàng trước cuộc họp thứ Hai."
             },
-            "prepare-meetings": {
-                "label": "Chuẩn bị cuộc họp",
-                "description": "Tóm tắt nhanh về người bạn gặp, trước mỗi cuộc gọi."
+            "watch-competitors": {
+                "label": "Theo dõi đối thủ",
+                "description": "Thay đổi giá và trang của họ, trước và sau."
             },
-            "track-orders": {
-                "label": "Theo dõi đơn hàng",
-                "description": "Đơn trễ bị phát hiện, khách được báo trước."
-            },
-            "chase-invoices": {
-                "label": "Đòi hóa đơn",
-                "description": "Nhắc hóa đơn quá hạn, đối soát thanh toán."
-            },
-            "screen-candidates": {
-                "label": "Sàng lọc ứng viên",
-                "description": "Đọc hồ sơ, lập danh sách rút gọn kèm lý do."
+            "build-software": {
+                "label": "Xây dựng phần mềm",
+                "description": "Ticket thành thay đổi đã kiểm thử, chờ bạn duyệt."
             }
         },
         "breadcrumb": "Đường dẫn"

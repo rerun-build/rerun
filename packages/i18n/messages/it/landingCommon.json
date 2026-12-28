@@ -309,51 +309,43 @@
         "useCasePages": {
             "find-leads": {
                 "label": "Trova lead",
-                "description": "Annunci di lavoro, organico e CRM, incrociati."
+                "description": "Profili adatti alla tua offerta, prima email in bozza."
             },
-            "track-sales": {
-                "label": "Monitora le vendite",
-                "description": "Ricavi, pipeline e foglio, ogni mattina."
-            },
-            "run-ads": {
-                "label": "Gestisci le tue ads",
-                "description": "Spesa letta ogni giorno, le campagne in perdita in pausa."
-            },
-            "watch-competitors": {
-                "label": "Osserva i concorrenti",
-                "description": "I loro prezzi, i loro lanci, le tue lacune di keyword."
+            "seo": {
+                "label": "Fatti trovare su Google",
+                "description": "Correzioni per impatto, posizioni controllate ogni lunedì."
             },
             "create-content": {
                 "label": "Crea contenuti",
-                "description": "Dalla query in calo al post ripubblicato."
+                "description": "I tuoi appunti diventano articoli, con la tua voce."
             },
             "post-on-social": {
                 "label": "Pubblica sui social",
-                "description": "Un post ogni mattina, commenti con risposta."
+                "description": "Una settimana di post, pubblicati dopo il tuo ok."
+            },
+            "run-ads": {
+                "label": "Gestisci le tue ads",
+                "description": "Spesa letta ogni mattina, modifiche col tuo sì."
+            },
+            "triage-inbox": {
+                "label": "Ricevi il briefing del mattino",
+                "description": "Posta smistata e risposte in bozza entro le 7:30."
             },
             "reply-to-customers": {
                 "label": "Rispondi ai clienti",
-                "description": "Conversazioni non lette smistate e risposte nel tuo tono."
+                "description": "Risposte in bozza dall'ordine e dalle tue regole."
             },
-            "triage-inbox": {
-                "label": "Smista la posta",
-                "description": "Etichettate, risposte in bozza, due lasciate a te."
+            "track-sales": {
+                "label": "Monitora le vendite",
+                "description": "La previsione pronta prima della call del lunedì."
             },
-            "prepare-meetings": {
-                "label": "Prepara le riunioni",
-                "description": "Un breve profilo di chi incontri, prima di ogni call."
+            "watch-competitors": {
+                "label": "Osserva i concorrenti",
+                "description": "Le loro modifiche a prezzi e pagine, prima e dopo."
             },
-            "track-orders": {
-                "label": "Monitora gli ordini",
-                "description": "Ritardi individuati, i clienti avvisati per primi."
-            },
-            "chase-invoices": {
-                "label": "Sollecita le fatture",
-                "description": "Scadute sollecitate, pagamenti riconciliati."
-            },
-            "screen-candidates": {
-                "label": "Seleziona i candidati",
-                "description": "Candidature lette, una shortlist con i motivi."
+            "build-software": {
+                "label": "Sviluppa software",
+                "description": "Ticket trasformati in modifiche testate che approvi tu."
             }
         },
         "breadcrumb": "Breadcrumb"

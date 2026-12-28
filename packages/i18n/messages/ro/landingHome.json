@@ -95,8 +95,8 @@
                 },
                 "track-sales": {
                     "label": "Urmăriți vânzările",
-                    "ask": "Țineți ochii pe venituri și spuneți-mi când se mișcă ceva cu adevărat.",
-                    "request": "Postați cele două conturi în scădere în #sales"
+                    "ask": "Verificați pipeline-ul în fiecare luni înainte de apelul de vânzări. Spuneți-mi dacă atingem ținta.",
+                    "request": "Trimiteți 2 mementouri"
                 },
                 "watch-competitors": {
                     "label": "Monitorizați concurența",
@@ -242,37 +242,37 @@
                 },
                 "track-sales": {
                     "steps": {
-                        "1": "Adun ultimele 30 de zile",
-                        "2": "Citesc 54 de oportunități",
-                        "3": "Actualizez foaia de venituri"
+                        "1": "Citesc 38 de oportunități deschise",
+                        "2": "Verific ultima activitate a fiecăreia",
+                        "3": "Redactez câte un memento pe responsabil"
                     },
-                    "say": "Veniturile cresc cu 11% pe lună, la 482.000 $, dar două din cele mai mari cinci oportunități au dat înapoi.",
+                    "say": "Câștigat 42.000 $, prognoză 31.000 $: 17.000 $ sub ținta de 90.000 $.",
                     "checks": {
-                        "stripe": "482.000 $ în 30 de zile",
-                        "hubspot": "54 de oportunități citite",
-                        "sheets": "3 file actualizate"
+                        "deals": "38 de oportunități citite",
+                        "activity": "2 inactive de 14+ zile",
+                        "gmail": "2 mementouri redactate"
                     },
-                    "found": "3 mișcări, 2 în sens greșit",
+                    "found": "3 oportunități decid trimestrul",
                     "cards": {
-                        "halden": {
-                            "name": "Halden Group",
-                            "meta": "84.000 $",
-                            "line": "Înapoi la Ofertă, după data de închidere"
+                        "larchmont": {
+                            "name": "Larchmont Freight",
+                            "meta": "14.000 $",
+                            "line": "La Ofertă, cea mai mare dintre cele trei"
                         },
-                        "vessel": {
-                            "name": "Vessel",
-                            "meta": "61.500 $",
-                            "line": "A căzut din Închidere în Negociere"
+                        "halvorsen": {
+                            "name": "Halvorsen Dental",
+                            "meta": "9.500 $",
+                            "line": "În Negociere, cea mai aproape de închidere"
                         },
-                        "petra": {
-                            "name": "Petra",
-                            "meta": "38.000 $",
-                            "line": "A avansat, de la Ofertă la Închidere"
+                        "brightline": {
+                            "name": "Brightline Studio",
+                            "meta": "8.000 $",
+                            "line": "Demo susținut, încă în prima etapă"
                         }
                     },
-                    "relay": "Petra a avansat fiindcă VP-ul lor de vânzări a răspuns ieri. Am programat apelul.",
-                    "reply": "Bine. Anunțați-mă în zilele lucrătoare când se mișcă ceva.",
-                    "routine": "În fiecare zi lucrătoare la 8:00, doar când se mișcă ceva"
+                    "relay": "Brightline a cerut o ofertă după demo. O scriu astăzi.",
+                    "reply": "Trimiteți-le pe amândouă. Faceți asta în fiecare luni, înainte de apel.",
+                    "routine": "În fiecare luni la 8:00, înainte de apelul de vânzări"
                 },
                 "watch-competitors": {
                     "steps": {

@@ -95,8 +95,8 @@
                 },
                 "track-sales": {
                     "label": "Sales volgen",
-                    "ask": "Houd de omzet in de gaten en meld het me als er echt iets verandert.",
-                    "request": "De twee wegglijdende accounts in #sales posten"
+                    "ask": "Bekijk de pipeline elke maandag vóór de salescall. Zeg me of we het target halen.",
+                    "request": "2 herinneringen mailen"
                 },
                 "watch-competitors": {
                     "label": "Concurrenten volgen",
@@ -242,37 +242,37 @@
                 },
                 "track-sales": {
                     "steps": {
-                        "1": "De laatste 30 dagen optellen",
-                        "2": "54 open deals lezen",
-                        "3": "De omzetsheet bijwerken"
+                        "1": "38 open deals lezen",
+                        "2": "De laatste activiteit per deal checken",
+                        "3": "Per eigenaar een herinnering opstellen"
                     },
-                    "say": "De omzet is deze maand 11% gestegen, naar $482k, maar twee van je vijf grootste deals zakten terug.",
+                    "say": "Gewonnen $42k, forecast $31k: $17k onder het target van $90k.",
                     "checks": {
-                        "stripe": "$482k in 30 dagen",
-                        "hubspot": "54 open deals gelezen",
-                        "sheets": "3 tabbladen bijgewerkt"
+                        "deals": "38 open deals gelezen",
+                        "activity": "2 al 14+ dagen stil",
+                        "gmail": "2 herinneringen opgesteld"
                     },
-                    "found": "3 bewegingen, 2 de foute kant op",
+                    "found": "3 deals bepalen het kwartaal",
                     "cards": {
-                        "halden": {
-                            "name": "Halden Group",
-                            "meta": "$84.000",
-                            "line": "Terug naar Offerte, sluitdatum verstreken"
+                        "larchmont": {
+                            "name": "Larchmont Freight",
+                            "meta": "$14.000",
+                            "line": "In Offerte, de grootste van de drie"
                         },
-                        "vessel": {
-                            "name": "Vessel",
-                            "meta": "$61.500",
-                            "line": "Van Afsluiten terug naar Onderhandeling"
+                        "halvorsen": {
+                            "name": "Halvorsen Dental",
+                            "meta": "$9.500",
+                            "line": "In Onderhandeling, het dichtst bij afsluiten"
                         },
-                        "petra": {
-                            "name": "Petra",
-                            "meta": "$38.000",
-                            "line": "Vooruit, van Offerte naar Afsluiten"
+                        "brightline": {
+                            "name": "Brightline Studio",
+                            "meta": "$8.000",
+                            "line": "Demo gedaan, nog in de vroegste fase"
                         }
                     },
-                    "relay": "Petra ging vooruit omdat hun VP Sales gisteren antwoordde. De call staat gepland.",
-                    "reply": "Goed. Ping me op werkdagen als er iets beweegt.",
-                    "routine": "Elke werkdag om 8:00, alleen als er iets beweegt"
+                    "relay": "Brightline vroeg na de demo om een offerte. Ik schrijf hem vandaag.",
+                    "reply": "Stuur beide herinneringen. Doe dit elke maandag vóór de call.",
+                    "routine": "Elke maandag om 8:00, vóór de salescall"
                 },
                 "watch-competitors": {
                     "steps": {

@@ -15,6 +15,8 @@
         "hero.title.tail": "Second line of the home H1, about the AI Coworkers of the first line.",
         "hero.lines.plans": "<chatgpt>, <claude>, <grok> and <copilot> draw the logo of the product they name: keep the four names as they are. <keep> holds a name and the comma or word after it on one line.",
         "hero.screen.classic": "Labels of the app's sidebar and phone home, in a demo. A Box is a group of coworkers.",
+        "hero.screen.scripts.track-sales.say": "The Coworker's weekly sales forecast. $42k, $31k, $17k and $90k are demo amounts in US dollars (k = thousand).",
+        "hero.screen.scripts.track-sales.checks.activity": "2 deals with no activity for 14 days or more.",
         "jobs.title": "<chip> wraps the word drawn as a rotating avatar pill. <end> goes to a second line on a wide screen.",
         "abilities.title": "<chip> wraps the word drawn as a rotating avatar pill.",
         "abilities.card": "Labels of a Coworker's card in a picture of the app. Use the words the app uses. Keep them short.",
@@ -135,8 +137,8 @@
                 },
                 "track-sales": {
                     "label": "Track sales",
-                    "ask": "Keep an eye on revenue and tell me when something actually moves.",
-                    "request": "Post the two slipping accounts to #sales"
+                    "ask": "Review the pipeline every Monday before the sales call. Tell me if we make the target.",
+                    "request": "Email 2 nudges"
                 },
                 "watch-competitors": {
                     "label": "Watch competitors",
@@ -282,37 +284,37 @@
                 },
                 "track-sales": {
                     "steps": {
-                        "1": "Adding up the last 30 days",
-                        "2": "Reading 54 open deals",
-                        "3": "Updating the revenue sheet"
+                        "1": "Reading 38 open deals",
+                        "2": "Checking each deal’s last activity",
+                        "3": "Drafting a nudge for each owner"
                     },
-                    "say": "Revenue is up 11% on the month, $482k, but two of your five biggest deals slipped back.",
+                    "say": "Won $42k, forecast $31k: $17k short of the $90k target.",
                     "checks": {
-                        "stripe": "$482k over 30 days",
-                        "hubspot": "54 open deals read",
-                        "sheets": "3 tabs updated"
+                        "deals": "38 open deals read",
+                        "activity": "2 silent 14+ days",
+                        "gmail": "2 nudges drafted"
                     },
-                    "found": "3 moves, 2 the wrong way",
+                    "found": "3 deals decide the quarter",
                     "cards": {
-                        "halden": {
-                            "name": "Halden Group",
-                            "meta": "$84,000",
-                            "line": "Back to Proposal, past its close date"
+                        "larchmont": {
+                            "name": "Larchmont Freight",
+                            "meta": "$14,000",
+                            "line": "At Proposal, the largest of the three"
                         },
-                        "vessel": {
-                            "name": "Vessel",
-                            "meta": "$61,500",
-                            "line": "Fell out of Closing into Negotiation"
+                        "halvorsen": {
+                            "name": "Halvorsen Dental",
+                            "meta": "$9,500",
+                            "line": "In Negotiation, the nearest to closing"
                         },
-                        "petra": {
-                            "name": "Petra",
-                            "meta": "$38,000",
-                            "line": "Moved forward, Proposal to Closing"
+                        "brightline": {
+                            "name": "Brightline Studio",
+                            "meta": "$8,000",
+                            "line": "Demo done, still the earliest stage"
                         }
                     },
-                    "relay": "Petra moved because their VP Sales replied yesterday. I booked the call.",
-                    "reply": "Good. Ping me on weekdays when something moves.",
-                    "routine": "Every weekday at 8:00, only when it moves"
+                    "relay": "Brightline asked for a proposal after the demo. I’m writing it today.",
+                    "reply": "Send both nudges. Do this every Monday before the call.",
+                    "routine": "Every Monday at 8:00, before the sales call"
                 },
                 "watch-competitors": {
                     "steps": {

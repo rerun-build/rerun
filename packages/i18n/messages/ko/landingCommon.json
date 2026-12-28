@@ -309,51 +309,43 @@
         "useCasePages": {
             "find-leads": {
                 "label": "리드 찾기",
-                "description": "채용 공고, 인원 규모, CRM을 교차 분석."
+                "description": "내 제안에 맞는 사람, 첫 이메일 초안까지."
             },
-            "track-sales": {
-                "label": "매출 추적",
-                "description": "매출, 파이프라인, 시트를 매일 아침."
-            },
-            "run-ads": {
-                "label": "광고 운영",
-                "description": "매일 지출을 확인하고 손해 보는 광고는 중지."
-            },
-            "watch-competitors": {
-                "label": "경쟁사 모니터링",
-                "description": "경쟁사 가격, 출시, 키워드 격차."
+            "seo": {
+                "label": "Google 검색에 노출",
+                "description": "영향도순 개선안, 매주 월요일 순위 확인."
             },
             "create-content": {
                 "label": "콘텐츠 제작",
-                "description": "순위가 떨어지는 검색어부터 글 재게시까지."
+                "description": "내 메모를 내 말투로 쓴 글로."
             },
             "post-on-social": {
                 "label": "SNS 게시",
-                "description": "매일 아침 게시물, 댓글 답변까지."
+                "description": "일주일 치 게시물, 승인하면 게시."
+            },
+            "run-ads": {
+                "label": "광고 운영",
+                "description": "매일 아침 광고비 확인, 변경은 승인 후."
+            },
+            "triage-inbox": {
+                "label": "아침 브리핑 받기",
+                "description": "7:30까지 받은편지함 정리와 답장 초안."
             },
             "reply-to-customers": {
                 "label": "고객 답장",
-                "description": "읽지 않은 스레드를 분류하고 내 말투로 답장."
+                "description": "주문 내역과 내 규칙으로 답장 초안."
             },
-            "triage-inbox": {
-                "label": "받은편지함 정리",
-                "description": "라벨 지정, 답장 초안, 직접 볼 메일 두 개만."
+            "track-sales": {
+                "label": "매출 추적",
+                "description": "월요일 회의 전에 준비된 매출 예측."
             },
-            "prepare-meetings": {
-                "label": "미팅 준비",
-                "description": "통화 전마다 만날 사람에 대한 짧은 브리핑."
+            "watch-competitors": {
+                "label": "경쟁사 모니터링",
+                "description": "경쟁사 가격과 페이지 변경, 전후 비교."
             },
-            "track-orders": {
-                "label": "주문 추적",
-                "description": "지연 주문을 찾아 고객에게 먼저 알려요."
-            },
-            "chase-invoices": {
-                "label": "청구서 독촉",
-                "description": "연체 청구서 후속 연락, 입금 대조."
-            },
-            "screen-candidates": {
-                "label": "지원자 심사",
-                "description": "지원서를 읽고 이유와 함께 후보 명단 작성."
+            "build-software": {
+                "label": "소프트웨어 개발",
+                "description": "티켓을 테스트된 변경으로, 승인은 내가."
             }
         },
         "breadcrumb": "탐색 경로"

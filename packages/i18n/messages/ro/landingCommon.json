@@ -309,51 +309,43 @@
         "useCasePages": {
             "find-leads": {
                 "label": "Găsiți lead-uri",
-                "description": "Anunțuri de angajare, efective și CRM-ul, corelate."
+                "description": "Oameni potriviți ofertei, cu un prim e-mail redactat."
             },
-            "track-sales": {
-                "label": "Urmăriți vânzările",
-                "description": "Venituri, pipeline și tabelul, în fiecare dimineață."
-            },
-            "run-ads": {
-                "label": "Gestionați reclamele",
-                "description": "Cheltuieli citite zilnic, reclamele care pierd bani, oprite."
-            },
-            "watch-competitors": {
-                "label": "Urmăriți concurența",
-                "description": "Prețurile lor, lansările lor, cuvintele cheie care vă lipsesc."
+            "seo": {
+                "label": "Apăreți în căutările Google",
+                "description": "Remedieri ordonate după impact, poziții verificate în fiecare luni."
             },
             "create-content": {
                 "label": "Creați conținut",
-                "description": "De la căutarea în scădere la articolul republicat."
+                "description": "Notițele dvs. devin articole, cu vocea dvs."
             },
             "post-on-social": {
                 "label": "Postați pe rețelele sociale",
-                "description": "O postare în fiecare dimineață, comentarii cu răspuns."
+                "description": "O săptămână de postări, publicate după ce le aprobați."
+            },
+            "run-ads": {
+                "label": "Gestionați reclamele",
+                "description": "Cheltuieli citite dimineața, modificări cu acordul dvs."
+            },
+            "triage-inbox": {
+                "label": "Primiți briefingul de dimineață",
+                "description": "Inbox sortat și răspunsuri redactate până la 7:30."
             },
             "reply-to-customers": {
                 "label": "Răspundeți clienților",
-                "description": "Mesajele necitite, sortate și cu răspuns pe tonul dumneavoastră."
+                "description": "Răspunsuri redactate pe baza comenzii și a regulilor dvs."
             },
-            "triage-inbox": {
-                "label": "Sortați inboxul",
-                "description": "Etichetat, răspunsuri gata, două pentru dvs."
+            "track-sales": {
+                "label": "Urmăriți vânzările",
+                "description": "Prognoza gata înainte de apelul de luni."
             },
-            "prepare-meetings": {
-                "label": "Pregătiți întâlnirile",
-                "description": "Un scurt dosar despre interlocutor, înainte de fiecare apel."
+            "watch-competitors": {
+                "label": "Urmăriți concurența",
+                "description": "Schimbările lor de preț și de pagină, înainte și după."
             },
-            "track-orders": {
-                "label": "Urmăriți comenzile",
-                "description": "Întârzierile depistate, clienții anunțați primii."
-            },
-            "chase-invoices": {
-                "label": "Urmăriți facturile",
-                "description": "Restanțele urmărite, plățile potrivite cu facturile."
-            },
-            "screen-candidates": {
-                "label": "Selectați candidații",
-                "description": "Aplicații citite, o listă scurtă cu motivele."
+            "build-software": {
+                "label": "Construiți software",
+                "description": "Tichete transformate în modificări testate, aprobate de dvs."
             }
         },
         "breadcrumb": "Fir de navigare"
