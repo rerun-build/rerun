@@ -1,6 +1,7 @@
 import matter from 'gray-matter'
 
-const KEY_LINE = /^([\w.-]+):[ \t]*(.*)$/
+const KEY_LINE = /^([\w.-]+):(.*)$/
+const LEADING_BLANKS = /^[ \t]+/
 
 type Engine = { parse: (str: string, options?: unknown) => object; stringify: (data: object, options?: unknown) => string }
 
@@ -60,7 +61,7 @@ function parseFlatFrontmatter(block: string): Record<string, string> {
         const match = KEY_LINE.exec(line)
         if (match) {
             key = match[1]!
-            data[key] = unquote(match[2]!)
+            data[key] = unquote(match[2]!.replace(LEADING_BLANKS, ''))
             continue
         }
         if (key) data[key] = `${data[key]} ${line.trim()}`.trim()

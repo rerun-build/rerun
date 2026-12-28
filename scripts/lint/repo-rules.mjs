@@ -5,6 +5,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { RegExpParser } from '@eslint-community/regexpp'
 import { builtinRules } from 'eslint/use-at-your-own-risk'
+import regexpPlugin from 'eslint-plugin-regexp'
 
 const REPO_ROOT = fileURLToPath(new URL('../..', import.meta.url))
 
@@ -120,6 +121,33 @@ export const FROZEN = {
         'packages/contracts/src/remote-paths.ts',
         'packages/contracts/src/slug.ts',
         'packages/ui/src/new-agent/fallback-agent-name.ts',
+    ],
+    'rerun/no-super-linear-regex': [
+        'apps/desktop-app/src/main/identity.ts',
+        'apps/engine/src/agents/acp/kimi-host.ts',
+        'apps/engine/src/agents/acp/turn.ts',
+        'apps/engine/src/agents/structured.ts',
+        'apps/engine/src/brain/chunks.ts',
+        'apps/engine/src/brain/links.ts',
+        'apps/engine/src/connections/kimi-auth.ts',
+        'apps/engine/src/datadir/steps/06-vault-adopt.ts',
+        'apps/engine/src/desktop/control.ts',
+        'apps/engine/src/remote/command-policy.ts',
+        'apps/engine/src/runtime/tool-repair.ts',
+        'apps/engine/src/tools/builtin/shared-db.ts',
+        'apps/ui/components/brain/proposals/Prose.tsx',
+        'apps/ui/lib/apps/slack/mrkdwn.ts',
+        'apps/ui/lib/apps/telegram/html.ts',
+        'apps/ui/lib/brain/seed-pages.ts',
+        'apps/ui/lib/brand/help-center.ts',
+        'apps/ui/lib/data/friendly-columns.ts',
+        'apps/ui/lib/email/coworker-senders.ts',
+        'apps/ui/lib/foreman/search-docs.ts',
+        'packages/contracts/src/brain-proposal-sections.ts',
+        'packages/contracts/src/chat-bubbles.ts',
+        'packages/contracts/src/message-preview.ts',
+        'packages/contracts/src/onboarding-intake.ts',
+        'packages/contracts/src/theme-variables.ts',
     ],
 }
 
@@ -247,6 +275,10 @@ const rerunPlugin = {
         'no-raw-supabase-read': restrictedSyntax,
         'no-next-in-kit': restrictedImports,
         'no-lucide-import': restrictedImports,
+        // Two quantifiers that can trade the same characters backtrack polynomially: read the text with indexOf and
+        // slice, or with quantifiers that cannot overlap. Not caught: a regex that rescans to the end from each start
+        // (`<[^>]+>` on a run of `<`).
+        'no-super-linear-regex': regexpPlugin.rules['no-super-linear-backtracking'],
         'no-cross-app-import': importTargetRule(
             "An app never imports another app's source: move what both need to a package (@rerun/contracts, @rerun/ui…).",
             (importer, target) => Boolean(appOf(target)) && appOf(target) !== appOf(importer),
@@ -287,6 +319,7 @@ const RULES = {
             },
         ],
     },
+    'rerun/no-super-linear-regex': { dirs: LINTED_DIRS, options: [] },
     'rerun/no-cross-app-import': { dirs: LINTED_DIRS, options: [], tests: true },
     'rerun/no-cloud-import': { dirs: LINTED_DIRS, options: [], tests: true },
     'rerun/no-leading-quantifier-regex': { dirs: LINTED_DIRS, options: [] },

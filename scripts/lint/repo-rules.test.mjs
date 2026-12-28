@@ -127,6 +127,21 @@ describe('rerun/no-leading-quantifier-regex', () => {
     })
 })
 
+describe('rerun/no-super-linear-regex', () => {
+    it.each([
+        String.raw`const url = /url\s*\(\s*(['"]?)([^'")]*)\1\s*\)/gi`,
+        String.raw`const name = /^\s*"?([^"<]*?)"?\s*</`,
+        String.raw`const value = /--([\w-]+)\s*:\s*([^;]+);/g`,
+    ])('refuses quantifiers that trade the same characters: %s', code => {
+        expect(new Set(problems('apps/ui/lib/new-file.mjs', code))).toEqual(new Set(['rerun/no-super-linear-regex']))
+        expect(new Set(problems('apps/engine/src/new-file.mjs', code))).toEqual(new Set(['rerun/no-super-linear-regex']))
+    })
+
+    it.each([String.raw`const url = /url\s*\(([^)]*)\)/gi`, String.raw`const value = /--([\w-]+)\s*:([^;]+);/g`])('lets a linear regex through: %s', code => {
+        expect(problems('packages/contracts/src/new-file.mjs', code)).toEqual([])
+    })
+})
+
 describe('the frozen lists', () => {
     it('let a frozen file through until RERUN_LINT_UNFREEZE=1', () => {
         const [file] = FROZEN['rerun/no-cross-app-import']
