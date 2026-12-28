@@ -17,6 +17,8 @@ const { agentDir, scheduleFile, schedulesDir } = await import('../../config/path
 const { readSchedule } = await import('../../schedules/loader.js')
 const { isDue } = await import('../../schedules/cron.js')
 const { restoreFinalizeCommand } = await import('./restore-finalize.js')
+const { setEnv } = await import('../../config/env.js')
+const { readComputers, upsertComputer } = await import('../../remote/store.js')
 
 const NOW = '2026-10-02T12:00:00.000Z'
 let out = ''
@@ -77,5 +79,18 @@ describe('rerun restore-finalize', () => {
         expect(await readSchedule('agent1', 'later')).toMatchObject({ enabled: true, lastRunAt: null })
         expect(await readSchedule('agent1', 'paused')).toMatchObject({ enabled: false, lastRunAt: '2026-09-01T09:00:00.000Z' })
         expect(JSON.parse(out).rebaselined).toEqual({})
+    })
+
+    it('signs the linked computers again with the key of the box it lands on', async () => {
+        vi.useRealTimers()
+        setEnv({ RERUN_API_KEY: 'key-of-the-archived-box' })
+        await upsertComputer({ id: 'c1', handle: 'studio-pc', name: 'Studio PC' }, { mode: 'full', allowedPrograms: ['ffmpeg'] })
+        setEnv({ RERUN_API_KEY: 'key-of-this-box' })
+        expect((await readComputers())[0]!.settings.mode).toBe('ask')
+
+        await restoreFinalizeCommand()
+
+        expect((await readComputers())[0]!.settings).toMatchObject({ mode: 'full', allowedPrograms: ['ffmpeg'] })
+        setEnv({ RERUN_API_KEY: '' })
     })
 })

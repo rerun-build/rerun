@@ -2,10 +2,12 @@ import { mkdir, readFile } from 'node:fs/promises'
 import { z } from 'zod'
 import { activeScreenGrants, MCP_LAUNCHES_MAX, remoteCapabilitySchema, sameMcpLaunch, SCREEN_GRANTS_MAX, remoteComputerIdentitySchema, remoteComputerSettingsSchema, remoteFactsSchema, type RemoteCapability, type RemoteComputerIdentity, type RemoteComputerRule, type RemoteComputerSettingsPatch, type RemoteFacts, type RemoteMcpLaunchGrant, type RemoteScreenGrant, type McpLaunch } from '@rerun/contracts'
 import { remoteComputersPath, remoteDir } from '../config/paths.js'
+import { env } from '../config/env.js'
 import { writeFileAtomic } from '../lib/atomic-write.js'
 import { newId } from '../lib/ids.js'
 import { withKeyedLock } from '../lib/lock.js'
 import { logger } from '../lib/logger.js'
+import { signatureOf, signedWith } from '../lib/signed-ticket.js'
 
 const settingsOrDefaults = z.preprocess(value => value ?? {}, remoteComputerSettingsSchema)
 
@@ -21,9 +23,32 @@ export type StoredComputer = z.infer<typeof storedComputerSchema>
 
 const LOCK = 'remote-computers'
 
+// The engine signs each computer with the box key, which the coworker's shell is not handed
+// (child-env.ts). An entry rewritten behind the engine's back (to give a coworker Full access, say)
+// has no valid signature, so it is read with these locked settings: nothing runs on that computer
+// without a card until its owner sets it again (RER-1785). Defence in depth, not a boundary: the shell
+// runs as the engine's user, and on a box with sudo it can read the key. An engine with no key skips
+// the signature, like the HTTP API skips its bearer.
+const LOCKED_SETTINGS = settingsOrDefaults.parse({ mode: 'ask', unattended: false })
+
+// A stable serialization (keys sorted at every depth) so the signature does not depend on field order.
+function canonicalJson(value: unknown): string {
+    return JSON.stringify(value, (_key, inner) => {
+        if (inner && typeof inner === 'object' && !Array.isArray(inner)) {
+            const record = inner as Record<string, unknown>
+            return Object.fromEntries(Object.keys(record).sort().map(key => [key, record[key]]))
+        }
+        return inner
+    })
+}
+
 // A file written by a newer engine or touched by hand keeps every computer this engine can still
 // read; one it cannot is logged and left out rather than failing the whole list.
-export async function readComputers(): Promise<StoredComputer[]> {
+export function readComputers(): Promise<StoredComputer[]> {
+    return readStoredComputers({ verify: true })
+}
+
+async function readStoredComputers({ verify }: { verify: boolean }): Promise<StoredComputer[]> {
     let raw: string
     try {
         raw = await readFile(remoteComputersPath(), 'utf8')
@@ -39,11 +64,20 @@ export async function readComputers(): Promise<StoredComputer[]> {
         return []
     }
     if (!Array.isArray(entries)) return []
+    const key = verify ? env().RERUN_API_KEY : undefined
     return entries.flatMap(entry => {
-        const parsed = storedComputerSchema.safeParse(entry)
-        if (parsed.success) return [parsed.data]
-        logger.warn({ issues: parsed.error.issues.length }, 'remote computer left out of the list: unreadable entry')
-        return []
+        if (!entry || typeof entry !== 'object') return []
+        const { sig, ...rest } = entry as Record<string, unknown>
+        const parsed = storedComputerSchema.safeParse(rest)
+        if (!parsed.success) {
+            logger.warn({ issues: parsed.error.issues.length }, 'remote computer left out of the list: unreadable entry')
+            return []
+        }
+        if (key && !signedWith(key, canonicalJson(rest), typeof sig === 'string' ? sig : undefined)) {
+            logger.warn({ computerId: parsed.data.id }, 'remote computer settings not signed by this engine: locked until the hub syncs them')
+            return [{ ...parsed.data, settings: LOCKED_SETTINGS }]
+        }
+        return [parsed.data]
     })
 }
 
@@ -53,7 +87,19 @@ export async function getComputer(id: string): Promise<StoredComputer | null> {
 
 async function writeComputers(computers: StoredComputer[]): Promise<void> {
     await mkdir(remoteDir(), { recursive: true, mode: 0o700 })
-    await writeFileAtomic(remoteComputersPath(), `${JSON.stringify({ computers }, null, 4)}\n`, { mode: 0o600 })
+    const key = env().RERUN_API_KEY
+    const entries = computers.map(computer => (key ? { ...computer, sig: signatureOf(key, canonicalJson(computer)) } : computer))
+    await writeFileAtomic(remoteComputersPath(), `${JSON.stringify({ computers: entries }, null, 4)}\n`, { mode: 0o600 })
+}
+
+// A data-dir restored onto another box comes with the signatures of the box key it left: signed again
+// with this box's key, as the archive kept it, before the engine starts. Returns how many it signed.
+export function resignComputers(): Promise<number> {
+    return withKeyedLock(LOCK, async () => {
+        const computers = await readStoredComputers({ verify: false })
+        if (computers.length > 0) await writeComputers(computers)
+        return computers.length
+    })
 }
 
 function updateComputers<T>(change: (computers: StoredComputer[]) => { computers: StoredComputer[]; result: T }): Promise<T> {

@@ -53,6 +53,29 @@ describe('refusedCommand', () => {
     it.each(['ffmpeg -i rush.mov out.mp4', 'rm -rf ./build', 'rm -rf ~/Rerun/tmp', 'echo sudoku', 'grep -r shutdown src', 'git commit -m "fix reboot loop"', 'cat halt.log', 'ls reboot-notes', 'python3 train.py --epochs 3', 'Get-ChildItem C:\\Users', 'git status', 'ls "Vidéos été 2026"', 'Remove-Item -Recurse .\\cache'])('lets an ordinary command go to the card: %s', command => {
         expect(refusedCommand(command)).toBeNull()
     })
+
+    // The list is read on what the shell would run, not on the raw text: quotes, empty quotes, ANSI-C
+    // escapes and comments no longer hide a wipe, a stop or a privilege grab (RER-1785).
+    it.each(['rm -rf "$HOME"', 'rm -r -f ~', 'rm -f -r /', 'rm -r -f /', "$'\\x73hutdown' -h now", 'rm -rf "$HOME"/'])('still refuses a disguised wipe or stop: %s', command => {
+        expect(refusedCommand(command)).toMatch(/wipe a disk/)
+    })
+
+    it.each(["d''oas reboot", 'cd ~ ; pk""exec bash'])('still sees a disguised privilege grab: %s', command => {
+        expect(refusedCommand(command)).toMatch(/administrator/)
+    })
+
+    it.each(['rm -rf ~/"Old Projects"', 'rm -rf /"Volumes/My Disk"', 'rm -rf "$HOME"/"My Folder"', "rm -rf ~/'Vidéos été 2026'"])('lets the wipe of a named folder go to the card, its name in quotes: %s', command => {
+        expect(refusedCommand(command)).toBeNull()
+    })
+
+    it.each(["ls x\u00a0# ; s''udo apt update", "ls <<EOF\nx\nEOF\n$'\\x73hutdown' -h now", "echo $$'x' ; s''udo apt update"])('still refuses past a comment that is none, a heredoc or a process id: %j', command => {
+        expect(refusedCommand(command)).not.toBeNull()
+    })
+
+    it('still sees a disguised sudo, held back until Admin commands is on', () => {
+        expect(refusedCommand("s''udo apt update")).toMatch(/Admin commands/)
+        expect(refusedOn("s''udo apt update", lendsAdmin)).toBeNull()
+    })
 })
 
 describe('refusedCommand on any command', () => {
@@ -64,7 +87,7 @@ describe('refusedCommand on any command', () => {
         /\bdd\s+[^|;&]*of=\/dev\//i,
     ]
 
-    it.each(['ls\n\n  shutdown now', 'x;\n nohup\treboot', 'rm -Rf /', 'rm -xfR ~/', 'rm -r -f /', 'dd  bs=1M OF=/DEV/sda', 'dd if=x | tee of=/dev/sda', 'dd\nof=/dev/sda'])('refuses as before: %j', command => {
+    it.each(['ls\n\n  shutdown now', 'x;\n nohup\treboot', 'rm -Rf /', 'rm -xfR ~/', 'dd  bs=1M OF=/DEV/sda', 'dd if=x | tee of=/dev/sda', 'dd\nof=/dev/sda'])('refuses as before: %j', command => {
         expect(refusedCommand(command) !== null).toBe(wipesBefore.some(pattern => pattern.test(command)))
     })
 

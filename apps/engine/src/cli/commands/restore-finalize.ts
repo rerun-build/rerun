@@ -4,15 +4,18 @@ import { listAgentIdsOnDisk } from '../../agents/loader.js'
 import { listSchedules, markFired } from '../../schedules/loader.js'
 import { isDue } from '../../schedules/cron.js'
 import { nowIso } from '../../lib/ids.js'
+import { resignComputers } from '../../remote/store.js'
 import { openSecretsForCommand } from '../secrets.js'
 
 // Run on a data-dir just restored from an archive, before the service starts. Weeks asleep leave
 // every timed schedule overdue, and the scheduler would fire them all on its first tick. Only the
 // overdue ones are marked as just fired: a cron keeps its next genuine slot, a one-shot whose moment
-// passed is retired, and a one-shot still ahead is left to fire.
+// passed is retired, and a one-shot still ahead is left to fire. The linked computers are signed again
+// with this box's key: the archive carries the signatures of the box it left.
 export async function restoreFinalizeCommand(): Promise<void> {
     await openSecretsForCommand()
     await prepareDataDir()
+    await resignComputers()
     const now = new Date()
     const rebaselined: Record<string, string[]> = {}
     for (const agentId of await listAgentIdsOnDisk()) {

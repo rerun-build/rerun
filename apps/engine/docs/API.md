@@ -384,7 +384,7 @@ and path it names already goes through by the rules below (`commandVerdict`, `fi
 `Not asked: …` and the coworker runs them directly. A command runs without a card when the
 computer's settings let it through (`full`, or `remember` and every program it starts is always
 allowed and it hides nothing it runs: no substitution, no shell or relay like `bash -c`, `xargs`,
-`env`, no variable set in front of the program, no program named by its path, read by
+`env`, no variable set in front of the program, no program named by its path, no heredoc, read by
 `analyzeCommand` of `@rerun/contracts` in the computer's own shell), and otherwise
 only once a yes in the conversation covers it, exactly as written and in the folder the card named
 (`cwd` of `request_computer_access`, the working folder without one): the yes of the latest card, for the run it starts and

@@ -243,7 +243,7 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
                 if ((!verdict.allowed || heldCwd(view, cwd)) && !(await commandGranted(ctx, view.handle, command, cwd, view.facts))) {
                     const askAlways = askAlwaysReason(view, verdict)
                     const holding = askAlwaysHolding(view, verdict)
-                    const why = askAlways ? ` ${askAlways}` : verdict.analysis.opaque ? ' It hides what it runs from the approval (a substitution, a shell or a program that starts others, a variable assigned before the program, a program named by its path), so it asks every time: prefer a plain command, the program by its name, when you can.' : ''
+                    const why = askAlways ? ` ${askAlways}` : verdict.analysis.opaque ? ' It hides what it runs from the approval (a substitution, a shell or a program that starts others, a variable assigned before the program, a program named by its path, a heredoc), so it asks every time: prefer a plain command, the program by its name, when you can.' : ''
                     // The card shows the coworker's reason: without this, the person never learns that their own list holds it back.
                     const reason = holding ? `a short reason that tells the user it waits for their yes because ${holding.join(', ')} ${holding.length > 1 ? 'are' : 'is'} under Always asks in the settings of #${view.handle}` : 'a short reason'
                     return {

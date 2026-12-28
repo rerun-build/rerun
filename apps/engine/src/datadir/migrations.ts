@@ -18,6 +18,7 @@ import { geminiHeliumModel } from './steps/15-gemini-helium.js'
 import { claude56Models } from './steps/16-claude-5-6-models.js'
 import { geminiHeliumApiModel } from './steps/17-gemini-helium-api.js'
 import { soundChatOnly } from './steps/18-sound-chat-only.js'
+import { remoteComputersSigned } from './steps/19-remote-computers-signed.js'
 
 // One change to the layout of the data-dir: a file or folder moved, renamed, rewritten, or a schema
 // change of `rerun.db`. A shipped step is never edited nor removed, because an archived data-dir may
@@ -192,6 +193,14 @@ export const DATA_DIR_MIGRATIONS: DataDirMigration[] = [
             await soundChatOnly(stepIo())
             forgetStoreCaches()
         },
+    },
+    {
+        // The linked computers written before the engine signed them (RER-1785), signed once as they are:
+        // otherwise every one would be read with its settings locked and lose them on its next write. An
+        // engine from before this step drops the signature as an unknown field.
+        version: 19,
+        id: 'remote-computers-signed',
+        up: () => remoteComputersSigned(stepIo()),
     },
 ]
 
