@@ -184,6 +184,7 @@ pnpm verify:desktop --signed-out --scenario apps/desktop-app/e2e/self-hosted.mjs
 pnpm verify:desktop --scenario apps/desktop-app/e2e/launch.mjs
 pnpm verify:desktop --packaged --scenario apps/desktop-app/e2e/shell.mjs # the packaged app, fuses on
 CSC_NAME="<a signing identity>" node apps/desktop-app/e2e/update-loop.mjs # 0.0.1 updates itself to 0.0.2
+node apps/desktop-app/native/mac/smoke.mjs [helper]                      # the Mac screen helper drives TextEdit
 ```
 
 CI builds the installers of every pull request that touches the app on macOS, Windows (NSIS) and

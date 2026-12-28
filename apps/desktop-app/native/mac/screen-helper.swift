@@ -149,8 +149,11 @@ func raise(pid: Int32, title: String, x: Double, y: Double) {
 
 let source = CGEventSource(stateID: .privateState)
 
-func post(_ event: CGEvent?) {
+// Every event states its modifiers: left unset, it would take the Cmd of the last combo from the source,
+// and a typed text would land as Cmd+text, which writes nothing.
+func post(_ event: CGEvent?, flags: CGEventFlags = []) {
     guard let event else { return }
+    event.flags = flags
     event.setIntegerValueField(.eventSourceUserData, value: EVENT_TAG)
     event.post(tap: .cghidEventTap)
 }
@@ -248,9 +251,7 @@ func pressCombo(_ combo: String) throws {
     }
     guard let key else { throw Failure(message: "\"\(combo)\" names no key, only modifiers.") }
     for down in [true, false] {
-        let event = CGEvent(keyboardEventSource: source, virtualKey: key, keyDown: down)
-        event?.flags = flags
-        post(event)
+        post(CGEvent(keyboardEventSource: source, virtualKey: key, keyDown: down), flags: flags)
     }
     usleep(20_000)
 }
