@@ -540,6 +540,11 @@ export function desktopShellScheme(channel: DesktopShellChannel): string {
     return channel === 'stable' ? 'rerun-desktop' : `rerun-desktop-${channel}`
 }
 
+// Opens `path`, a page of the server, in the desktop app of that channel.
+export function desktopOpenLinkOf(channel: DesktopShellChannel, path: string): string {
+    return `${desktopShellScheme(channel)}://${DESKTOP_OPEN_HOST}?path=${encodeURIComponent(path)}`
+}
+
 export function isDesktopShellChannel(value: unknown): value is DesktopShellChannel {
     return typeof value === 'string' && (DESKTOP_SHELL_CHANNELS as readonly string[]).includes(value)
 }
