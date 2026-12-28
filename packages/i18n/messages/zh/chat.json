@@ -13,6 +13,7 @@
         "regenerate": "重新生成",
         "copy": "复制",
         "copyLink": "复制链接",
+        "copyAppLink": "复制应用链接",
         "link": "链接",
         "fork": "分叉",
         "delete": "删除",

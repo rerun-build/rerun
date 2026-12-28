@@ -5,9 +5,15 @@ import { parseInstallMessage } from '@/lib/chat/install-marker'
 import { parseScheduledRun } from '@/lib/schedules/scheduled-run'
 import { parseTriggerPayload } from '@/lib/triggers/trigger-payload'
 
-export type MessageAction = 'edit' | 'regenerate' | 'copy' | 'link' | 'fork' | 'delete'
+// `appLink`: the link that opens the desktop app on the message, offered only in that app, from the menu.
+export type MessageAction = 'edit' | 'regenerate' | 'copy' | 'link' | 'appLink' | 'fork' | 'delete'
 
-export const MESSAGE_ACTION_KEYS: Record<MessageAction, string> = { edit: 'E', regenerate: 'R', copy: 'C', link: 'L', fork: 'F', delete: '⌫' }
+export const MESSAGE_ACTION_KEYS: Partial<Record<MessageAction, string>> = { edit: 'E', regenerate: 'R', copy: 'C', link: 'L', fork: 'F', delete: '⌫' }
+
+// `offered`: the actions a chat runs, all of them when absent. The link of the desktop app goes with Copy link.
+export function isActionOffered(action: MessageAction, offered?: readonly MessageAction[]): boolean {
+    return !offered || offered.includes(action === 'appLink' ? 'link' : action)
+}
 
 type PartLike = { type: string; text?: string }
 type MessageLike = { id: string; role: string; parts: readonly PartLike[] }

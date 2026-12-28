@@ -13,6 +13,7 @@
         "regenerate": "Regenerar",
         "copy": "Copiar",
         "copyLink": "Copiar link",
+        "copyAppLink": "Copiar link do app",
         "link": "Link",
         "fork": "Bifurcar",
         "delete": "Excluir",

@@ -13,7 +13,7 @@ import { QuickReactions } from '@/components/chat/reactions/MessageReactions'
 
 import type { MessageActionItem } from './message-action-items'
 
-const LABEL_KEYS = { edit: 'edit', regenerate: 'regenerate', copy: 'copy', link: 'link', fork: 'fork', delete: 'delete' } as const
+const LABEL_KEYS = { edit: 'edit', regenerate: 'regenerate', copy: 'copy', link: 'link', appLink: 'copyAppLink', fork: 'fork', delete: 'delete' } as const
 
 // Under the selected message, each action with its key. Below 480px of chat, the icons alone. Once the
 // message is let go, it fades and folds away so the thread closes up smoothly instead of jumping.
@@ -36,7 +36,7 @@ export function MessageSelectionBar({ items, isUser, leaving = false, onAction, 
                     <div aria-hidden className="mx-0.5 h-5 w-px bg-border" />
                 </>
             )}
-            {items.map(({ action, icon: Icon, disabledReason }) => (
+            {items.filter(item => !item.menuOnly).map(({ action, icon: Icon, disabledReason }) => (
                 <TooltipDisabledReason key={action} reason={disabledReason}>
                     <Button variant="ghost" size="sm" disabled={!!disabledReason} className={cn('h-7 gap-1.5 px-2 text-xs', action === 'delete' && 'text-destructive hover:text-destructive')} onClick={() => onAction(action)} aria-label={t(LABEL_KEYS[action])} aria-keyshortcuts={MESSAGE_ACTION_KEYS[action] === '⌫' ? 'Backspace' : MESSAGE_ACTION_KEYS[action]}>
                         <Icon className="size-3.5" />

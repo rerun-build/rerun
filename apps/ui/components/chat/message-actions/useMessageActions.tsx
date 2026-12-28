@@ -1,6 +1,6 @@
 'use client'
 
-import { counterpartIn, editableTextOf, engineMessageIdOf, messageEditRefusalOf, messageLinkOf, messageText, reactionChipsOf, replyBounds, toggledReactions, userIndexBefore, type ConversationMessageMetadata, type MessageReaction } from '@rerun/contracts'
+import { counterpartIn, desktopOpenLinkOf, editableTextOf, engineMessageIdOf, messageEditRefusalOf, messageLinkOf, messageText, reactionChipsOf, replyBounds, toggledReactions, userIndexBefore, type ConversationMessageMetadata, type MessageReaction } from '@rerun/contracts'
 import { generateId, type UIMessage } from 'ai'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactElement, type ReactNode, type RefObject } from 'react'
@@ -10,7 +10,8 @@ import { setMessageReactionAction } from '@/app/api/_actions/message-reactions.a
 import { deleteConversationMessageAction, forkConversationMessageAction, messageEditsAvailableAction } from '@/app/api/_actions/session.actions'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { useErrorText } from '@/hooks/useErrorText'
-import { actionForKey, isSelectableMessage, keepsMessageSelection, type MessageAction } from '@/lib/chat/message-actions'
+import { actionForKey, isActionOffered, isSelectableMessage, keepsMessageSelection, type MessageAction } from '@/lib/chat/message-actions'
+import { desktopShell, isDesktopShell } from '@/lib/desktop-shell/client'
 import { historyCovers } from '@/lib/chat/transcript-reconcile'
 import { isTypingTarget } from '@/lib/typing-target'
 
@@ -189,6 +190,19 @@ export function useMessageActions({ active, agentId, agentName, sessionId, messa
         [withEngineIds, sessionId, agentId, t]
     )
 
+    // The same page through the desktop app's scheme: pasted in another app, it brings the desktop app up
+    // on the message, without a browser tab nor a sign-in there.
+    const copyAppLink = useCallback(
+        async (messageId: string) => {
+            const shell = desktopShell()
+            const resolved = await withEngineIds(messageId)
+            if (!shell || !resolved || !sessionId) return void toast.error(t('notReady'))
+            await navigator.clipboard.writeText(desktopOpenLinkOf(shell.channel, messageLinkOf('', { agentId, sessionId, messageId: resolved.id })))
+            toast.success(t('linkCopied'))
+        },
+        [withEngineIds, sessionId, agentId, t]
+    )
+
     // A machine older than reactions refuses the first one: the reactions leave the conversation.
     const [reactionsRefused, setReactionsRefused] = useState(false)
 
@@ -235,7 +249,7 @@ export function useMessageActions({ active, agentId, agentName, sessionId, messa
 
     const run = useCallback(
         (action: MessageAction, message: UIMessage, selectedText?: string) => {
-            if (offered && !offered.includes(action)) return
+            if (!isActionOffered(action, offered)) return
             const changing = action === 'edit' || action === 'regenerate' || action === 'delete'
             if (changing && busy) return
             if (action === 'edit' && message.role === 'user' && editableTextOf(message)) {
@@ -248,10 +262,11 @@ export function useMessageActions({ active, agentId, agentName, sessionId, messa
                 void navigator.clipboard.writeText(text).then(() => toast.success(t(selectedText ? 'selectionCopied' : 'copied')))
             }
             if (action === 'link') void copyLink(message.id)
+            if (action === 'appLink') void copyAppLink(message.id)
             if (action === 'fork') void forkMessage(message.id)
             if (action === 'delete') setDeletingId(message.id)
         },
-        [offered, busy, regenerateReply, copyLink, forkMessage, t]
+        [offered, busy, regenerateReply, copyLink, copyAppLink, forkMessage, t]
     )
 
     const confirmDelete = useCallback(async () => {
@@ -351,7 +366,7 @@ export function useMessageActions({ active, agentId, agentName, sessionId, messa
             // Text selected in the thread takes R to quote it (QuoteSelectionPill), not to regenerate.
             if (action === 'regenerate' && hasQuotableSelection(rootRef.current)) return
             const message = messagesRef.current.find(item => item.id === selectedId)
-            if (!action || !message || (offered && !offered.includes(action))) return
+            if (!action || !message || !isActionOffered(action, offered)) return
             if (action === 'edit' && message.role !== 'user') return
             if (action === 'regenerate' && message.role !== 'assistant') return
             handled()
@@ -409,7 +424,7 @@ export function useMessageActions({ active, agentId, agentName, sessionId, messa
                 if (editable) return <InlineMessageEditor key={message.id} initial={editable.text} onSave={text => saveEdit(message.id, text)} onCancel={() => setEditingId(null)} />
             }
             const isUser = message.role === 'user'
-            const items = messageActionItems({ isUser, changeBlockedReason, editBlockedReason: isUser && !editableTextOf(message) ? t('voiceNotEditable') : undefined, offered })
+            const items = messageActionItems({ isUser, changeBlockedReason, editBlockedReason: isUser && !editableTextOf(message) ? t('voiceNotEditable') : undefined, offered, appLink: isDesktopShell() })
             const reactions = memberId && !reactionsRefused ? { chips: reactionChipsOf(reactionsOf(message), memberId), onReact: (emoji: string) => void react(message.id, emoji) } : undefined
             return (
                 <SelectableMessage key={message.id} messageId={message.id} isUser={isUser} selected={selectedId === message.id} leaving={leavingId === message.id} items={items} onSelect={() => (selectedId === message.id ? release() : select(message.id))} onAction={(action, selectedText) => run(action, message, selectedText)} reactions={reactions}>

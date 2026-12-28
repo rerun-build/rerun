@@ -13,7 +13,7 @@ import { MessageReactionChips } from '@/components/chat/reactions/MessageReactio
 import { MessageSelectionBar } from './MessageSelectionBar'
 import type { MessageActionItem } from './message-action-items'
 
-const MENU_LABEL_KEYS = { edit: 'edit', regenerate: 'regenerate', copy: 'copy', link: 'copyLink', fork: 'fork', delete: 'delete' } as const
+const MENU_LABEL_KEYS = { edit: 'edit', regenerate: 'regenerate', copy: 'copy', link: 'copyLink', appLink: 'copyAppLink', fork: 'fork', delete: 'delete' } as const
 
 // A click on a link, a button or a step of the message does what it does there, and dragging over
 // text to copy it selects nothing.
@@ -95,7 +95,7 @@ function MenuRow({ action, separated, disabled, onAction, children }: { action: 
             {separated && <ContextMenuSeparator />}
             <ContextMenuItem variant={action === 'delete' ? 'destructive' : 'default'} disabled={disabled} onSelect={() => onAction(action)}>
                 {children}
-                <span className="ms-auto ps-6 font-mono text-[11px] text-muted-foreground">{MESSAGE_ACTION_KEYS[action]}</span>
+                {MESSAGE_ACTION_KEYS[action] && <span className="ms-auto ps-6 font-mono text-[11px] text-muted-foreground">{MESSAGE_ACTION_KEYS[action]}</span>}
             </ContextMenuItem>
         </>
     )
