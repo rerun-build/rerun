@@ -1,7 +1,7 @@
 import { parseQuery, searchItems, type Box, type ConversationHit } from '@rerun/contracts'
-import { router } from 'expo-router'
-import { useEffect, useMemo, useState } from 'react'
-import { Pressable, ScrollView, View } from 'react-native'
+import { router, useFocusEffect } from 'expo-router'
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef } from 'react'
+import { Pressable, ScrollView, View, type TextInput } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
@@ -15,12 +15,15 @@ import { ForemanOrb } from '@/components/orb/ForemanOrb'
 import { detailOf, minutesSince, moodStatus, coworkerStateOf, toHomeCoworkers, type HomeCoworker } from '@/components/home/board'
 import { CoworkerRow } from '@/components/home/CoworkerRow'
 import { SectionHeader } from '@/components/home/SectionHeader'
+import { useInTab } from '@/components/layout/InTab'
 import { usePaneInsets } from '@/components/layout/PaneSize'
 import { AppText } from '@/components/ui/AppText'
 import { GlassButton } from '@/components/ui/GlassButton'
 import { SearchField } from '@/components/ui/SearchField'
+import { useHub } from '@/data/hub-store'
 import { useUnseenDone } from '@/data/InboxProvider'
 import { cachedBoard } from '@/data/local-cache'
+import { boardKey } from '@/data/useBoard'
 import { useTimeAgo } from '@/lib/time'
 import { spacing } from '@/theme/tokens'
 import { useTheme } from '@/theme/theme'
@@ -78,31 +81,21 @@ function ConversationRow({ hit, coworker, onPress }: { hit: ConversationHit; cow
 
 type Team = { coworkers: HomeCoworker[]; boxes: Box[] }
 
-// The coworkers and Boxes the Home kept, read again once without the Home's Realtime channel: the
-// Home stays mounted under this screen and already holds that channel's name.
+// The coworkers and Boxes of the board the Home reads, through its shared slot: the Home stays mounted
+// beside this screen (the tab next to it, the sidebar under it) and keeps that board live, so the search
+// opens no Realtime channel of its own and follows every read of the Home.
 function useTeam(): Team | null {
     const { session, me } = useAuth()
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id
-    const [team, setTeam] = useState<Team | null>(() => {
-        const kept = workspaceId === undefined ? null : cachedBoard(workspaceId).read()
-        return kept ? { coworkers: toHomeCoworkers(kept.agents, kept.overview), boxes: kept.boxes } : null
-    })
-    useEffect(() => {
-        if (!accessToken || workspaceId === undefined) return
-        let alive = true
-        const caller = { accessToken, workspaceId }
-        cachedBoard(workspaceId)
-            .load(() => fetchBoard(caller))
-            .then(({ agents, overview, boxes }) => alive && setTeam({ coworkers: toHomeCoworkers(agents, overview), boxes }))
-            .catch(() => {})
-        return () => {
-            alive = false
-        }
-    }, [accessToken, workspaceId])
-    return team
+    const caller = accessToken && workspaceId ? { accessToken, workspaceId } : null
+    const persisted = useMemo(() => (workspaceId === undefined ? undefined : cachedBoard(workspaceId)), [workspaceId])
+    const board = useHub(caller ? boardKey(caller.workspaceId) : null, () => fetchBoard(caller!), { persisted, freshFor: Infinity, foreground: false })
+    return useMemo(() => (board.value ? { coworkers: toHomeCoworkers(board.value.agents, board.value.overview), boxes: board.value.boxes } : null), [board.value])
 }
 
+// Pushed over the Home (an iPad's sidebar) it has a way back; as the tab bar's own search it is a place
+// of its own, its field taking the focus each time the tab is chosen.
 export function SearchScreen() {
     const theme = useTheme()
     const insets = useSafeAreaInsets()
@@ -114,6 +107,15 @@ export function SearchScreen() {
     const foremanName = useForemanName()
     const chiefOfStaff = useChiefOfStaff()
     const [query, setQuery] = useState('')
+    const inTab = useInTab()
+    const field = useRef<ComponentRef<typeof TextInput>>(null)
+    useFocusEffect(
+        useCallback(() => {
+            if (!inTab) return
+            field.current?.focus()
+            return () => field.current?.blur()
+        }, [inTab])
+    )
     const [collapsed, setCollapsed] = useState<string[]>([])
     const toggle = (key: string) => setCollapsed(current => (current.includes(key) ? current.filter(entry => entry !== key) : [...current, key]))
     const { scope, text } = parseQuery(query)
@@ -135,10 +137,10 @@ export function SearchScreen() {
     return (
         <View style={{ flex: 1, backgroundColor: theme.background, paddingTop: insets.top + spacing.sm, paddingLeft: pane.left, paddingRight: pane.right }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: spacing.lg, paddingBottom: spacing.md, marginLeft: topBar.left - pane.left, marginRight: topBar.right - pane.right }}>
-                <GlassButton symbol="chevron-left" label={t('search.back')} onPress={() => router.back()} />
-                <SearchField value={query} onChangeText={setQuery} placeholder={t('search.placeholder')} autoFocus />
+                {!inTab && <GlassButton symbol="chevron-left" label={t('search.back')} onPress={() => router.back()} />}
+                <SearchField ref={field} value={query} onChangeText={setQuery} placeholder={t('search.placeholder')} autoFocus={!inTab} />
             </View>
-            <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" contentContainerStyle={{ paddingBottom: insets.bottom + spacing.xl }}>
+            <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" contentInsetAdjustmentBehavior="never" contentContainerStyle={{ paddingBottom: insets.bottom + spacing.xl }}>
                 {asked.length > 0 && scope !== 'agents' && chiefOfStaff && (
                     <Pressable onPress={() => askRerun(asked)} accessibilityRole="button" style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.xl, paddingVertical: spacing.md, backgroundColor: pressed ? theme.muted : 'transparent' })}>
                         <ForemanOrb size={28} />

@@ -18,7 +18,6 @@ import { generalHref, LAST_CONVERSATION } from '@/components/chat/conversation-p
 import { CoworkerRow, HOME_GUTTER } from '@/components/home/CoworkerRow'
 import { ForemanRow } from '@/components/home/ForemanRow'
 import { HomeBottomBar, bottomBarInset } from '@/components/home/HomeBottomBar'
-import { TAB_BAR_GAP } from '@/components/ui/BottomSearchBar'
 import { HomeHeader } from '@/components/home/HomeHeader'
 import { HomeSkeleton } from '@/components/home/HomeSkeleton'
 import { MachineBanner } from '@/components/home/MachineBanner'
@@ -58,8 +57,10 @@ export function HomeScreen({ sidebar = false }: { sidebar?: boolean }) {
     const insets = useSafeAreaInsets()
     const pane = usePaneInsets()
     const topBar = usePaneInsets({ clearWindowControls: true })
-    // Under the tab bar, the bottom inset is the bar itself: the search sits above it as every bottom search does.
-    const searchBottom = useInTab() ? insets.bottom + TAB_BAR_GAP : bottomBarInset(insets.bottom)
+    // In a tab the search is the bar's own, and the bottom inset is the bar itself; the sidebar of a wide
+    // window has no bar and keeps its search at the bottom of the list.
+    const inTab = useInTab()
+    const bottomRoom = inTab ? spacing.xl : 120
     const { session, me } = useAuth()
     const board = useBoard()
     const inbox = useInbox()
@@ -140,7 +141,7 @@ export function HomeScreen({ sidebar = false }: { sidebar?: boolean }) {
             <View style={{ flex: 1, backgroundColor: theme.background }}>
                 {board.state === 'ready' && <WidgetSync coworkers={board.coworkers} />}
                 {board.state === 'ready' && <WatchSync coworkers={board.coworkers} />}
-                <ScrollView scrollEnabled={!reordering} contentContainerStyle={{ paddingTop: headerHeight + spacing.xl, paddingBottom: insets.bottom + 120, paddingLeft: pane.left, paddingRight: pane.right }} contentInsetAdjustmentBehavior="never">
+                <ScrollView scrollEnabled={!reordering} contentContainerStyle={{ paddingTop: headerHeight + spacing.xl, paddingBottom: insets.bottom + bottomRoom, paddingLeft: pane.left, paddingRight: pane.right }} contentInsetAdjustmentBehavior="never">
                     {board.state === 'ready' && <TrialNotice />}
                     {board.state === 'ready' && <MachineBanner />}
                     {board.state === 'ready' && <RewindBanner />}
@@ -205,13 +206,15 @@ export function HomeScreen({ sidebar = false }: { sidebar?: boolean }) {
                 </ScrollView>
 
                 <EdgeFade edge="top" height={headerHeight + spacing.xl} />
-                <EdgeFade edge="bottom" height={insets.bottom + 90} />
+                <EdgeFade edge="bottom" height={insets.bottom + (inTab ? spacing.xl : 90)} />
                 <Animated.View entering={fill.chromeEntering} pointerEvents="box-none" style={{ position: 'absolute', top: insets.top + spacing.sm, left: topBar.left, right: topBar.right }}>
                     <HomeHeader sidebar={sidebar} inboxCount={inbox.state === 'ready' ? inboxCount(inbox.items) : 0} onInbox={() => router.push('/inbox')} onNewCoworker={() => router.push('/new-coworker')} onFromTemplate={() => router.push('/templates')} onNewBox={() => router.push('/new-box')} />
                 </Animated.View>
-                <Animated.View entering={fill.chromeEntering} pointerEvents="box-none" style={{ position: 'absolute', left: pane.left, right: pane.right, bottom: searchBottom }}>
-                    <HomeBottomBar onSearch={() => router.push('/search')} />
-                </Animated.View>
+                {!inTab && (
+                    <Animated.View entering={fill.chromeEntering} pointerEvents="box-none" style={{ position: 'absolute', left: pane.left, right: pane.right, bottom: bottomBarInset(insets.bottom) }}>
+                        <HomeBottomBar onSearch={() => router.push('/search')} />
+                    </Animated.View>
+                )}
             </View>
         </BuddyClock>
     )
