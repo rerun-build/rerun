@@ -1,0 +1,143 @@
+{
+    "_context": {
+        "tool.tokens": "\"tokens\" is a number already formatted, e.g. \"2,340\"."
+    },
+    "seo": {
+        "title": "PDF to MD Converter: Clean Markdown for AI",
+        "description": "Convert a PDF to clean Markdown in your browser: headings, lists and paragraphs kept, ready to paste into Claude or ChatGPT. Copy or download the .md."
+    },
+    "top": {
+        "eyebrow": "Free · No account · Up to {maxMb} MB",
+        "title": {
+            "1": "PDF to MD converter.",
+            "2": "Clean Markdown, ready for your AI."
+        },
+        "line": "Drop a PDF and get clean Markdown: headings, lists and paragraphs kept, ready to paste into Claude, ChatGPT or Grok."
+    },
+    "rerun": {
+        "title": "Give your files to your Coworkers.",
+        "line": "Coworkers are Rerun's AI agents. Import your .md files into the Brain, one by one or as a whole folder or .zip, up to {brainFiles} files at once, and every Coworker of your workspace can open them when a job needs them."
+    },
+    "article": {
+        "what": {
+            "title": {
+                "1": "What a PDF to MD converter does",
+                "2": "It keeps the words and their order, and drops the layout."
+            },
+            "p1": "A PDF is built for printing. It stores where each piece of text sits on the page, in which font and at which size, but it does not store that one line is a title and the next one is a paragraph. That is why text copied out of a PDF often arrives with broken lines, page numbers in the middle of a sentence and headings that look like any other line.",
+            "p2": "A PDF to MD converter reads that text and writes it again as Markdown, a plain text format where the structure lives in the text itself. A heading becomes a line that starts with #, a list item a line that starts with a dash, and paragraphs are separated by an empty line. The result is a .md file any text editor opens, and any AI chat can read as it is."
+        },
+        "why": {
+            "title": {
+                "1": "Why Markdown suits Claude, ChatGPT and Grok",
+                "2": "The structure is in the text, so the AI does not have to guess it."
+            },
+            "p1": "When you give a PDF to an AI, it first has to turn the file into text. Depending on the tool, that step can lose the headings, mix two columns or skip a page, and you rarely see what it kept. With Markdown you hand over the text yourself, and you can read every line before it goes in.",
+            "p2": "Markdown also tells the AI how the document is organised. It can see that a list of steps belongs under the heading \"Refund policy\" and not under \"Shipping\", because the heading is written right above it. That helps when you ask a question about one part of a long document.",
+            "p3": "And you know what you paste. The converter shows a rough token count, so you can see whether a long report fits in one message or should be split before you send it."
+        },
+        "how": {
+            "title": {
+                "1": "How to convert a PDF to Markdown",
+                "2": "Three steps, no account."
+            },
+            "steps": {
+                "drop": "Drop your PDF in the box above, or click to choose it. Files up to {maxMb} MB are accepted.",
+                "wait": "Wait while it reads each page. Long files take longer.",
+                "check": "Check the preview, then click Copy Markdown to paste it into a chat, or Download .md to keep the file."
+            },
+            "p1": "If a page looks wrong in the preview, it will look wrong to your AI too. Fix it in the Markdown view before you copy, or cut the part you do not need: a shorter, cleaner document gets better answers than a long one full of page headers."
+        },
+        "limits": {
+            "title": {
+                "1": "What comes out clean, and what to check",
+                "2": "Text PDFs convert well. Scans, tables and columns need a look."
+            },
+            "p1": "The converter reads the text a PDF already contains. Reports, contracts, papers, invoices and slides exported from Word, Google Docs, Notion or PowerPoint usually come out clean: headings are found from the size of the text, lists keep their bullets, and paragraphs are joined back together across line breaks.",
+            "p2": "Some documents need a second look:",
+            "items": {
+                "scans": "<b>Scanned PDFs.</b> A scan is a picture of a page, with no text inside. The converter says so instead of returning an empty file. Run it through an app that does text recognition (OCR) first, save it as a PDF with text, then convert it here.",
+                "tables": "<b>Tables.</b> A PDF stores a table as pieces of text placed on a grid, not as rows and cells. The text comes out in reading order, one cell after the other. Check the numbers before you rely on them, or rebuild the table by hand if it matters.",
+                "columns": "<b>Two or more columns.</b> Most layouts are read in the right order. Some magazine or newsletter pages are not: read the preview.",
+                "images": "<b>Images and charts.</b> They are left out. Only the text is converted.",
+                "running": "<b>Headers, footers and page numbers.</b> They often repeat on every page. Delete them from the Markdown if they get in the way.",
+                "locked": "<b>Locked PDFs.</b> A PDF protected by a password cannot be read until you remove the password."
+            }
+        },
+        "where": {
+            "title": {
+                "1": "Where to use your .md file",
+                "2": "In a chat, a project, a repo or your notes."
+            },
+            "p1": "Paste it into a conversation with Claude, ChatGPT or Grok and ask your question below it. Add it to the files of a project when you want the AI to come back to the same document every time. Commit it next to your code, where a README already lives. Or drop it into a notes app that reads Markdown, such as Obsidian.",
+            "p2": "One converted file answers one question. When the same documents come back every week (your price list, your contracts, your onboarding guide), pasting them again each time gets old."
+        },
+        "coworkers": {
+            "title": {
+                "1": "Give your documents to your Coworkers",
+                "2": "From one file to a whole folder."
+            },
+            "p1": "Rerun gives your business AI Coworkers: AI agents that take on a recurring job, like answering customers, writing content or preparing reports, and run it in the cloud, all day, even with your laptop closed. They work on the AI plan you already pay for (Claude, ChatGPT or Grok) once an admin of the workspace connects it, or on Rerun credit.",
+            "p2": "In Rerun, the <brain>Brain</brain> holds what every Coworker should know about your company. Import your .md files there, one by one or as a whole folder or .zip, up to {brainFiles} files at once. They land in the shared folder, where every Coworker of the workspace can open them when a job needs them. Convert the PDFs here, then import the folder."
+        }
+    },
+    "questions": {
+        "free": {
+            "question": "Is this PDF to MD converter free?",
+            "answer": "Yes. There is no account to create and no watermark. Each PDF can weigh up to {maxMb} MB."
+        },
+        "upload": {
+            "question": "Is my PDF uploaded anywhere?",
+            "answer": "No. The conversion runs in your browser: the file is read on your device and is never sent to Rerun."
+        },
+        "scan": {
+            "question": "Can it convert a scanned PDF?",
+            "answer": "No. A scan is a picture of a page and has no text to read, so the converter tells you instead of returning an empty file. Run it through an app that does text recognition (OCR), then convert the new PDF here."
+        },
+        "tables": {
+            "question": "Does it keep tables?",
+            "answer": "Not as Markdown tables. A PDF stores a table as text placed on a grid, so the cells come out as lines of text in reading order. Check the numbers before you rely on them."
+        },
+        "rerun": {
+            "question": "What is Rerun?",
+            "answer": "Rerun gives your business AI Coworkers: AI agents that each take on a recurring job and run it in the cloud, all day, even with your laptop closed. They work on the Claude, ChatGPT or Grok plan you already pay for, once a workspace admin connects it, or on Rerun credit. Try it {trialDays} days for {free} on the web, then {price} a month, seats included."
+        }
+    },
+    "tool": {
+        "drop": "Drop a PDF here",
+        "choose": "or choose a file",
+        "hint": "PDF up to {maxMb} MB. Text PDFs, not scans.",
+        "opening": "Opening the PDF…",
+        "reading": "Reading page {page} of {total}…",
+        "done": "Done: {pages, plural, one {# page} other {# pages}}, {words, plural, one {# word} other {# words}}.",
+        "preview": "Preview",
+        "markdown": "Markdown",
+        "copy": "Copy Markdown",
+        "download": "Download .md",
+        "again": "Convert another PDF",
+        "emptyPages": "{count, plural, one {# page has no text (scans or images). It is left out.} other {# pages have no text (scans or images). They are left out.}}",
+        "tokens": "About {tokens} tokens (a rough count: 4 characters per token).",
+        "backToPdf": "Done editing? <link>Turn your Markdown back into a PDF</link>.",
+        "errors": {
+            "scanned": {
+                "lead": "This PDF is a scan: it has no text to convert.",
+                "next": "Run it through an app that does text recognition (OCR), save it as a PDF with text, then drop it here."
+            },
+            "tooBig": {
+                "lead": "This file is over {maxMb} MB. Compress it or split it, then try again."
+            },
+            "notPdf": {
+                "lead": "This is not a PDF. Drop a .pdf file."
+            },
+            "markdown": {
+                "lead": "<link>This is a Markdown file. To turn Markdown into a PDF, use the Markdown to PDF converter.</link>"
+            },
+            "locked": {
+                "lead": "This PDF is locked with a password. Remove the password, then drop it again."
+            },
+            "failed": {
+                "lead": "This PDF could not be read. Try saving it again as a PDF, then drop it here."
+            }
+        }
+    }
+}

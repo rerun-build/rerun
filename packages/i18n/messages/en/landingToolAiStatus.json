@@ -1,0 +1,275 @@
+{
+    "_context": {
+        "tool.health": "The one word a service says, repeating its official status page. unknown: the page couldn't be read, never shown as Working.",
+        "tool.headline": "The line above the list, read live. lab is Anthropic or OpenAI, name a service of tool.rows, health its word in tool.health. lost is followed by one of rest.*.",
+        "tool.hour": "One hour of the 24-hour bar: from and to are clock times, what the incident title or noProblem.",
+        "chatgpt.article.how-often": "count is the number of OpenAI incidents that touched ChatGPT since the 1st of this month (since, already formatted); unread when OpenAI's feed couldn't be read."
+    },
+    "seo": {
+        "title": "Is Anthropic Down? Claude and Codex Status, Live",
+        "description": "Is Anthropic down? Live status for Claude, Claude Code, Codex and the APIs, read from Anthropic's and OpenAI's official status pages every minute."
+    },
+    "top": {
+        "eyebrow": "Free · No account · Updates every minute",
+        "title": {
+            "1": "Is Anthropic down?",
+            "2": "Check Claude, Claude Code and Codex live."
+        },
+        "line": "Claude, Claude Code, Codex, ChatGPT and the APIs: working or not, from the official status pages."
+    },
+    "rerun": {
+        "title": "Keep your agents working when Claude or Codex goes down.",
+        "line": "Rerun Coworkers are AI agents on your own AI plan. If it fails or hits its limit, one of up to {maxBackups} backup models carries on."
+    },
+    "article": {
+        "anthropic": {
+            "title": {
+                "1": "Is Anthropic down, or is it you?",
+                "2": "Four checks in one minute."
+            },
+            "body": {
+                "steps": {
+                    "find": "Find the service you use in the list. It says Having issues, Partly working or Down: it's Anthropic. Open it to see what happened.",
+                    "limit": "It says Working and you see a limit message: it's your plan (table below).",
+                    "rate": "It says Working and you get a 429: it's your rate limit, not an outage.",
+                    "network": "Everything says Working and nothing works: try a private window, then another network. Anthropic may not have posted it yet, and this page checks again every minute."
+                }
+            }
+        },
+        "codex-parts": {
+            "title": {
+                "1": "Codex status, part by part:",
+                "2": "web, CLI, VS Code, API and Desktop."
+            },
+            "body": {
+                "places": "Codex status covers all five places OpenAI lists it: web, CLI, VS Code, the Codex API and Codex in ChatGPT Desktop. If any one has a problem, Codex shows it. Open it to see which in the incident title. Codex rarely breaks alone: all 6 OpenAI incidents that hit Codex since 1 Dec also hit ChatGPT (count of 26 Dec). When only ChatGPT is hit, see <chatgpt>Is ChatGPT down?</chatgpt>.",
+                "asideCodexIo": "Looking for codex.io, the blockchain data API? Its status is at status.codex.io."
+            }
+        },
+        "limits": {
+            "title": {
+                "1": "Down, or did you hit your limit?",
+                "2": "Read the message, not the status."
+            },
+            "body": {
+                "head": {
+                    "see": "You see",
+                    "is": "What it is",
+                    "do": "What to do"
+                },
+                "rows": {
+                    "session": {
+                        "see": "\"You've hit your session limit · resets 3:45pm\"",
+                        "is": "Your session limit, not an outage",
+                        "do": "Wait for the time shown, or check <limits>Claude usage limits</limits>"
+                    },
+                    "weekly": {
+                        "see": "A weekly, Opus or Sonnet limit message",
+                        "is": "Your plan's weekly or per-model limit",
+                        "do": "For an Opus or Sonnet limit, switch with <code>/model</code>. See your limits with <code>/usage</code>"
+                    },
+                    "overloaded": {
+                        "see": "\"API Error: Repeated 529 Overloaded errors\"",
+                        "is": "Anthropic is overloaded",
+                        "do": "Wait, or try another model"
+                    },
+                    "load": {
+                        "see": "\"Opus is experiencing high load\"",
+                        "is": "Anthropic's side, one model",
+                        "do": "Switch with <code>/model</code>"
+                    },
+                    "chatgpt": {
+                        "see": "A usage limit in ChatGPT or Codex",
+                        "is": "One allowance shared by both, 5-hour and weekly on Plus, weekly on Pro",
+                        "do": "Settings → Usage"
+                    }
+                },
+                "after": "Hit your Claude limit? See when it comes back with <limits>Claude usage limits</limits>."
+            }
+        },
+        "anthropic-api": {
+            "title": {
+                "1": "Which API errors mean Anthropic is down?",
+                "2": "Read the status code."
+            },
+            "body": {
+                "codes": "500, 529 and 504 come from Anthropic's side. A 429, 400 or 401 comes from your plan, your request or your key, so it isn't an outage. OpenAI works the same way: 500 and 503 are theirs, 429 is yours."
+            }
+        },
+        "rule": {
+            "title": {
+                "1": "What Working, Having issues and Down mean",
+                "2": "on this page."
+            },
+            "body": {
+                "words": "Each word repeats the official status page, simplified. Down means Anthropic or OpenAI reports a major or full outage. Partly working is a partial outage, Having issues is slower or failing more often. If we can't read a page, we say Can't check, never Working. Grok isn't listed: its status page blocks automatic reading. <grok>How to check Grok Bot</grok>."
+            }
+        }
+    },
+    "questions": {
+        "now": {
+            "question": "Is Anthropic down right now?",
+            "answer": "The line at the top of this page answers it live. It reads Anthropic's official status page every minute and says Working, Having issues or Down for each service."
+        },
+        "codex-limit": {
+            "question": "Codex says I hit a limit but Codex status is green. Is it down?",
+            "answer": "No. A limit message means your allowance ran out, not that Codex is down. Since December, ChatGPT and Codex share one allowance on Plus, Pro and Business. Settings → Usage shows where you stand."
+        },
+        "operational": {
+            "question": "Why is Claude not working when the status says Operational?",
+            "answer": "Because the problem is with your plan, your request or your network, or Anthropic hasn't posted it yet. The usual causes are a session or weekly limit, a 429, a model under high load, or an incident about to be posted. The message you see tells you which."
+        },
+        "errors": {
+            "question": "Which errors mean Anthropic is down?",
+            "answer": "500, 529 and 504. They come from Anthropic's side: an internal error, an overloaded service and a timeout. A 429 is your rate limit or spend cap, and a 400 or 401 comes from your request or your key, so none of these is an outage."
+        },
+        "rerun": {
+            "question": "What is Rerun?",
+            "answer": "Rerun is a platform where AI agents, called Coworkers, do your work all day in the cloud, even with your laptop closed. They run on the AI plan you already pay for, such as Claude or ChatGPT, with up to {maxBackups} backup models when one stops or runs out. {trialDays} days free on the web, then {rerunPrice} a month, seats included."
+        }
+    },
+    "tool": {
+        "rows": {
+            "claude": "Claude",
+            "claude-code": "Claude Code",
+            "claude-api": "Claude API",
+            "codex": "Codex",
+            "chatgpt": "ChatGPT",
+            "openai-api": "OpenAI API",
+            "chat": "Chat",
+            "login": "Login",
+            "voice": "Voice",
+            "images": "Images",
+            "file-uploads": "File uploads",
+            "search": "Search"
+        },
+        "health": {
+            "working": "Working",
+            "checking": "Being checked",
+            "maintenance": "Maintenance",
+            "slow": "Having issues",
+            "partial": "Partly working",
+            "down": "Down",
+            "unknown": "Can't check"
+        },
+        "headline": {
+            "unread": "We can't check the status pages right now.",
+            "lost": "We can't check {lab} right now.",
+            "fine": "No. Everything is working right now.",
+            "one": "{health, select, checking {{lab} is checking a problem with {name}. The rest is working.} maintenance {{name} is under maintenance. The rest is working.} slow {{name} is having issues. The rest is working.} partial {{name} is partly working. The rest is working.} other {{name} is down. The rest is working.}}",
+            "two": "{first} and {second} have problems.",
+            "many": "{count} services have problems right now.",
+            "rest": {
+                "fine": "{lab} is working.",
+                "one": "{health, select, checking {{lab} is checking a problem with {name}.} maintenance {{name} is under maintenance.} slow {{name} is having issues.} partial {{name} is partly working.} other {{name} is down.}}",
+                "many": "{count} {lab} services have problems."
+            }
+        },
+        "window": "Last 24 hours",
+        "windowStart": "24 h ago",
+        "windowEnd": "Now",
+        "hour": "{from} – {to} · {what}",
+        "noProblem": "No problem reported",
+        "nothing": "No problem reported in the last 24 hours.",
+        "unread": "We couldn't read the status page for some of these hours.",
+        "lasted": "Started {time} · lasted {length}",
+        "soFar": "Started {time} · {length} so far",
+        "latest": "Latest update: “{text}”",
+        "official": "Official status page",
+        "checked": "Checked at {time} from Anthropic's and OpenAI's official status pages. Updates every minute."
+    },
+    "chatgpt": {
+        "seo": {
+            "title": "Is ChatGPT Down? Live ChatGPT Status and Outages",
+            "description": "Is ChatGPT down or is it just you? Live status of chat, voice, images, file uploads and login, read from OpenAI's official page every minute."
+        },
+        "top": {
+            "eyebrow": "Free · No account · Updates every minute",
+            "title": {
+                "1": "Is ChatGPT down,",
+                "2": "or is it just you?"
+            },
+            "line": "Chat, login, voice, images, file uploads and search, from OpenAI's official status page every minute."
+        },
+        "rerun": {
+            "title": "Keep your agents working when ChatGPT is down.",
+            "line": "Rerun Coworkers are AI agents on your own AI plan. If it fails or hits its limit, one of up to {maxBackups} backup models carries on."
+        },
+        "article": {
+            "checks": {
+                "title": {
+                    "1": "Is ChatGPT down, or is it just you?",
+                    "2": "Four checks before you refresh."
+                },
+                "body": {
+                    "steps": {
+                        "part": "The part you use says Having issues, Partly working or Down: it's OpenAI. Open it to read OpenAI's latest update.",
+                        "limit": "Everything says Working and you see a limit message: it's your plan. Settings → Usage shows which limit.",
+                        "load": "Everything says Working and the page won't load: try a private window, another browser, then another network.",
+                        "stuck": "Still stuck: OpenAI may not have posted it yet. This page checks again every minute."
+                    }
+                }
+            },
+            "parts": {
+                "title": {
+                    "1": "One part of ChatGPT can break",
+                    "2": "while the rest keeps working."
+                },
+                "body": {
+                    "parts": "OpenAI tracks 14 parts of ChatGPT, from Conversations and Login to Voice mode, Image Generation and File uploads. On 14 December 2026, its incident was about files only: \"Delays opening and sharing files in ChatGPT\". This page shows the 6 most people use. Check the one you use."
+                }
+            },
+            "limits": {
+                "title": {
+                    "1": "Hit a limit, not an outage?",
+                    "2": "Settings → Usage tells you."
+                },
+                "body": {
+                    "limits": "Instant text chats on Plus, Pro and Business don't count toward your limits. Other use draws on one allowance shared with Codex: Plus has a five-hour and a weekly limit, Pro a weekly one. At the limit, wait for the reset or, on Plus or Pro, upgrade or buy credits. Settings → Usage tells you which one you hit."
+                }
+            },
+            "how-often": {
+                "title": {
+                    "1": "How often is ChatGPT down?",
+                    "2": "Counted from OpenAI's feed."
+                },
+                "body": {
+                    "count": "{count, plural, one {# OpenAI incident touched ChatGPT since {since}.} other {# OpenAI incidents touched ChatGPT since {since}.}}",
+                    "unread": "OpenAI's status page lists every incident with the parts of ChatGPT it touched. We couldn't read it just now, so the count is back on the next visit."
+                }
+            }
+        },
+        "questions": {
+            "now": {
+                "question": "Is ChatGPT down right now?",
+                "answer": "The line at the top of this page answers it live. It reads OpenAI's official status page every minute and says Working, Having issues or Down for chat, login, voice, images, file uploads and search."
+            },
+            "green": {
+                "question": "Why is ChatGPT not working when the status is green?",
+                "answer": "Because the problem is with your plan, browser or network, or OpenAI hasn't posted it yet. A usage limit shows its own message. Otherwise try a private window and another network, then check again in a minute."
+            },
+            "parts": {
+                "question": "Can voice or image generation be down while chat works?",
+                "answer": "Yes. OpenAI tracks Voice mode, Image Generation, File uploads and Conversations as separate parts, and an incident can touch only one. This page shows each one on its own line."
+            },
+            "codex": {
+                "question": "Is Codex down when ChatGPT is down?",
+                "answer": "Not always, but often: all 6 OpenAI incidents that hit Codex since 1 Dec also hit ChatGPT. Codex has its own status on the AI status page."
+            },
+            "rerun": {
+                "question": "What is Rerun?",
+                "answer": "Rerun is a platform where AI agents, called Coworkers, do your work all day in the cloud, even with your laptop closed. They run on the AI plan you already pay for, such as Claude or ChatGPT, with up to {maxBackups} backup models when one stops or runs out. {trialDays} days free on the web, then {rerunPrice} a month, seats included."
+            }
+        },
+        "tool": {
+            "headline": {
+                "unread": "We can't check ChatGPT right now.",
+                "down": "Yes. ChatGPT is down.",
+                "fine": "No. ChatGPT is working right now.",
+                "one": "{health, select, checking {OpenAI is checking a problem with {name}. The rest of ChatGPT is working.} maintenance {{name} is under maintenance. The rest of ChatGPT is working.} slow {{name} is having issues. The rest of ChatGPT is working.} partial {{name} is partly working. The rest of ChatGPT is working.} other {{name} is down. The rest of ChatGPT is working.}}",
+                "many": "{count} parts of ChatGPT have problems."
+            },
+            "checked": "Checked at {time} from OpenAI's official status page. Updates every minute."
+        }
+    }
+}

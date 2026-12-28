@@ -616,7 +616,8 @@
                     },
                     "import": {
                         "title": "Import what you already wrote",
-                        "line": "Drop files, a .zip or a folder: a Notion export, an Obsidian vault."
+                        "line": "Drop files, a .zip or a folder: a Notion export, an Obsidian vault.",
+                        "pdf": "<link>Convert your PDFs to Markdown first.</link>"
                     },
                     "approve": {
                         "title": "Approve what they find",
@@ -1654,6 +1655,7 @@
                     "2": "you already pay for."
                 },
                 "line": "Coworkers are Rerun’s AI agents. Connect your plans and keys once, and every Coworker in the workspace can run on them.",
+                "tools": "Not sure which one to pay for? <calculator>Price your Claude, ChatGPT or Grok plan</calculator>.",
                 "caption": "Several accounts of the same provider? Connect each one. Every Coworker runs on the one you pick.",
                 "quote": {
                     "text": "I don’t pay for a separate AI layer on top of what I already have.",
@@ -1689,6 +1691,7 @@
                     "2": "The work carries on."
                 },
                 "line": "Add up to {maxBackups} backups. The Coworker moves to the next one in the same conversation, and comes back when your plan resets.",
+                "tools": "See <limit>when your Claude limit resets</limit>, or the <status>live Claude and Codex status</status>.",
                 "caption": "No backup free? The run pauses and picks up by itself at the reset. Rerun credit is used only if you switch it on.",
                 "plan": "Claude",
                 "reset": "4:40 PM",

@@ -1,0 +1,155 @@
+{
+    "_context": {
+        "article.why.example": "A Markdown sample printed as code under the paragraph before it: keep its marks as they are.",
+        "tool.previewHead": "\"size\" is the page size already written (Letter or A4); \"pages\" is missing until the PDF is built.",
+        "tool.paper": "Page sizes: the US and Canada's Letter, and A4 everywhere else."
+    },
+    "seo": {
+        "title": "Markdown to PDF Converter: Turn .md Into a Clean PDF",
+        "description": "Convert Markdown to PDF in your browser: paste text or drop a .md file, get a clean PDF with tables, code blocks and links. Letter or A4, no watermark."
+    },
+    "top": {
+        "eyebrow": "Free · No account · No watermark",
+        "title": {
+            "1": "Markdown to PDF converter.",
+            "2": "A clean document, ready to send."
+        },
+        "line": "Paste Markdown or drop a .md file and get a PDF with real headings, tables, code blocks and links, the way your AI wrote it."
+    },
+    "rerun": {
+        "title": "Let a Coworker write the next one.",
+        "line": "Coworkers are Rerun's AI agents. Give one your weekly report and a schedule, and every Monday it writes it from the tools you connect, saves it as a PDF and gives you the link."
+    },
+    "article": {
+        "what": {
+            "title": {
+                "1": "What a Markdown to PDF converter does",
+                "2": "It turns plain text marks into a document anyone can open."
+            },
+            "p1": "Markdown is plain text with a few marks: a pound sign for a heading, a dash for a list item, two asterisks for bold, pipes for a table. It is easy to write and easy for an AI to read, but a client, a manager or a printer expects a PDF. A Markdown to PDF converter reads those marks and lays out the document they describe: real headings, real lists and real tables, with margins and page numbers. The words stay text in the PDF, so people can search them, select them and copy them. A PDF also looks the same on every screen and every printer, which a Markdown file does not."
+        },
+        "why": {
+            "title": {
+                "1": "Why AI answers come out in Markdown",
+                "2": "ChatGPT, Claude and Grok write their structure with symbols."
+            },
+            "p1": "Chat apps show their answers formatted, but underneath they are Markdown. Copy an answer with its copy button, or ask for it as a file, and you often get the raw marks: pound signs, asterisks, pipes. Pasted into an email or a Word file, it looks broken. Paste it here instead and the structure comes back: the headings, the bullet points and the comparison table the AI wrote. The same goes for README files, notes from Obsidian, Notion pages exported to Markdown and docs written in Markdown.",
+            "p2": "Take an answer that ends like this:",
+            "example": "## Q4 leads\n| Channel | Leads |\n|---|---|\n| Ads | 120 |",
+            "p3": "The PDF shows a heading, Q4 leads, and a two-column table with a grey header row. No pound sign, no pipe."
+        },
+        "how": {
+            "title": {
+                "1": "How to convert Markdown to PDF",
+                "2": "Three steps, no account."
+            },
+            "steps": {
+                "paste": "Paste your Markdown in the box, or drop a .md file on it, up to {maxMb} MB. The preview next to it updates as you type.",
+                "size": "Pick the page size: Letter for the US and Canada, A4 for most other countries. The tool picks one from your browser's language; switch if it is wrong.",
+                "download": "Click Download PDF. The file is built in your browser and saved under the name of your file, or of your first heading."
+            },
+            "p1": "Want to change a word? Edit the Markdown, the preview follows, then download again."
+        },
+        "looks": {
+            "title": {
+                "1": "What the PDF looks like",
+                "2": "Clean type, real tables, code that stays readable."
+            },
+            "p1": "One clean layout, made to be read on a screen and printed:",
+            "items": {
+                "text": "Text in Inter, {bodyPt} point, dark grey on white, with margins of {marginInch} inch.",
+                "headings": "Headings in bold, from {headingMaxPt} points down to {headingMinPt}. A heading never sits alone at the bottom of a page.",
+                "tables": "Tables with a grey header row and thin borders. A long table carries on across pages with its header row repeated.",
+                "code": "Code in JetBrains Mono on a light grey box, every space kept. Inline code gets the same font.",
+                "links": "Links stay clickable. Quotes get a grey bar on their left.",
+                "numbers": "Page numbers at the bottom, like 3 / 7. No logo, no watermark."
+            }
+        },
+        "check": {
+            "title": {
+                "1": "What to check before you send it",
+                "2": "Images, wide tables, emoji and diagrams."
+            },
+            "items": {
+                "images": "Images: an image stored on a website shows only if that site lets other pages load it. When it cannot be loaded, its description is printed in its place, and the tool tells you how many.",
+                "tables": "Wide tables: past {wideColumns} columns the text gets smaller to fit. Past nine or ten, split the table in two.",
+                "emoji": "Emoji and Chinese, Japanese or Korean characters: the PDF's font does not have them, so they are left out. The tool warns you when your text has some.",
+                "diagrams": "Diagrams and math: Mermaid diagrams and math formulas print as code, not drawn.",
+                "html": "HTML: tags inside your Markdown print as plain text. Nothing in them runs."
+            }
+        },
+        "other": {
+            "title": {
+                "1": "Other ways to convert Markdown to PDF",
+                "2": "Pandoc, your notes app or your code editor."
+            },
+            "p1": "If you convert files every day, a tool on your computer can make sense. Pandoc converts Markdown to PDF from the command line, through a LaTeX engine you install first. Obsidian has Export to PDF built in. VS Code has extensions that print a Markdown file to PDF. This page is for the times you just want the PDF: nothing to install, and the same result on a phone."
+        },
+        "coworkers": {
+            "title": {
+                "1": "Let a Coworker write the report",
+                "2": "From a blank page every Monday to a PDF link."
+            },
+            "p1": "If the Markdown you convert is a report you write every week, you can hand that job off. <coworkers>Coworkers</coworkers> are Rerun's AI agents. Give one the report to write and a schedule, like every Monday at 8, and it writes the report from the tools you connect, saves it as a PDF and gives you the link. Picture Monday at 8: the Coworker reads last week's numbers in the sheet you connected, writes the summary in your words, and the link to the PDF is waiting in your chat when you sit down. It runs in the cloud, all day, even with your laptop closed. It works on <byo>the AI plan you already pay for</byo>, Claude, ChatGPT or Grok, once an admin of your workspace connects it, or on Rerun credit. You can try it {trialDays} days for {free} on the web."
+        }
+    },
+    "questions": {
+        "free": {
+            "question": "Is this Markdown to PDF converter free?",
+            "answer": "Yes. No account and no watermark. Each file can be up to {maxMb} MB."
+        },
+        "upload": {
+            "question": "Is my Markdown uploaded anywhere?",
+            "answer": "No. The PDF is built in your browser and your text never leaves your computer. If your Markdown shows images from the web, your browser loads them from their own site, like any web page."
+        },
+        "tables": {
+            "question": "Does it keep tables and code blocks?",
+            "answer": "Yes. Tables become real tables with a grey header row, repeated on each page when a table runs long. Code blocks keep their spaces, in a monospace font on a light grey box, without colours."
+        },
+        "size": {
+            "question": "Can I choose A4 or Letter?",
+            "answer": "Yes. The tool picks one from your browser's language; switch between Letter and A4 above the preview before you download."
+        },
+        "rerun": {
+            "question": "What is Rerun?",
+            "answer": "Rerun gives your team AI Coworkers: AI agents that run in the cloud all day, even with your laptop closed, on the AI plan you already pay for once an admin connects it, or on Rerun credit. Try it {trialDays} days for {free} on the web, then {price} a month, seats included."
+        }
+    },
+    "tool": {
+        "markdown": "Markdown",
+        "preview": "Preview",
+        "placeholder": "Paste your Markdown here, or drop a .md file.",
+        "example": "Try an example",
+        "choose": "Choose a file",
+        "hint": "Up to {maxMb} MB. .md, .markdown or .txt.",
+        "dragging": "Drop your .md file",
+        "pageSize": "Page size",
+        "paper": {
+            "letter": "Letter",
+            "a4": "A4"
+        },
+        "previewHead": "Preview · {size}",
+        "previewHeadPages": "Preview · {size} · {pages, plural, one {# page} other {# pages}}",
+        "download": "Download PDF",
+        "building": "Building your PDF…",
+        "downloaded": "Downloaded",
+        "clear": "Clear",
+        "done": "Done: {pages, plural, one {# page} other {# pages}}, {words, plural, one {# word} other {# words}}.",
+        "again": "Download again",
+        "toPdfToMarkdown": "Have a PDF you want to edit? <link>Turn it into Markdown</link>.",
+        "warnings": {
+            "images": "{count, plural, one {# image could not be loaded from its site. Its description is printed instead.} other {# images could not be loaded from their sites. Their description is printed instead.}}",
+            "characters": "Some characters (emoji, Chinese, Japanese or Korean) are not in the PDF's font and are left out.",
+            "diagrams": "Diagrams (Mermaid) and math formulas are printed as code, not drawn.",
+            "html": "This Markdown contains HTML. It is printed as plain text."
+        },
+        "errors": {
+            "tooBig": "This file is over {maxMb} MB. Split it into smaller files, then try again.",
+            "pasteTooBig": "This text is over {maxMb} MB. Split it into smaller parts and convert each one.",
+            "scriptNotCovered": "This text is mostly in a script the PDF's font doesn't cover yet (such as Arabic, Hebrew, Thai, Hindi, Chinese, Japanese or Korean), so the PDF would come out nearly blank.",
+            "notMarkdown": "This is not a Markdown file. Drop a .md, .markdown or .txt file.",
+            "pdf": "This is a PDF. To turn a PDF into Markdown, use the <link>PDF to MD converter</link>.",
+            "failed": "This PDF could not be built. Copy your Markdown, reload the page and try again."
+        }
+    }
+}

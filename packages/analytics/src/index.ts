@@ -428,6 +428,32 @@ export interface AnalyticsEventMap {
     // Every call to action of the landing. `cta_id` names the button, `section` where it sits;
     // `destination` is the link without its query, so neither UTM nor a prompt rides along.
     cta_clicked: { cta_id: string; section: string | null; page: string; destination: string | null; label: string }
+    // The free tools of the landing (RER-1622): every event names its `tool` (the page's slug) and carries sizes, ranges
+    // and states, never what the visitor typed, pasted or dropped. `tool_used` is each tool's first real use, its other
+    // properties its own (the tool's tracking module types them). A tool's other events follow this line.
+    tool_used: { tool: string; [property: string]: string | number | boolean | null | readonly string[] }
+    pdf2md_result: { tool: 'pdf-to-markdown'; file_type: string; size_bucket: string; pages_bucket: string; state: string }
+    md2pdf_result: { tool: 'markdown-to-pdf'; input: string; size_bucket: string; pages_bucket: string; page_size: string; state: string; chars_left_out: boolean }
+    tool_result_copied: { tool: 'ai-plan-calculator'; list: 'picks' | 'all' } | { tool: 'prompt-optimizer'; ai: string; mode: string; checks_passed: number; checks_total: number; version: 'original' | 'rewritten' }
+    tool_generated: { tool: 'claude-prompt-generator'; ai: string; mode: string; source: 'starter' | 'typed' }
+    tool_starter_clicked: { tool: 'claude-prompt-generator'; starter_id: string }
+    tool_target_changed: { tool: 'claude-prompt-generator'; ai: string }
+    tool_mode_changed: { tool: 'claude-prompt-generator'; mode: string }
+    tool_copied: { tool: 'claude-prompt-generator'; ai: string; mode: string; part: 'prompt' | 'system' }
+    tool_reset: { tool: 'claude-prompt-generator' }
+    tool_template_link_clicked: { tool: 'claude-prompt-generator'; mode: string; starter_id: string | null }
+    tool_example_loaded: { tool: 'prompt-optimizer'; mode: string }
+    tool_option_changed: { tool: 'prompt-optimizer'; option: 'ai' | 'mode'; value: string }
+    tool_link_clicked: { tool: 'prompt-optimizer'; target: 'prompt_generator' }
+    tool_error_shown: { tool: 'prompt-optimizer'; error: 'empty' }
+    tool_rewrite_requested: { tool: 'prompt-optimizer'; ai: string; mode: string; checks_passed: number; checks_total: number; length_range: string; has_input: boolean; rewrites_left: number }
+    tool_rewrite_shown: { tool: 'prompt-optimizer'; ai: string; mode: string; checks_passed_before: number; checks_passed_after: number; checks_total: number; blanks_left: number; latency_range: string }
+    tool_rewrite_blocked: { tool: 'prompt-optimizer'; reason: 'too_long' | 'visitor_cap' | 'daily_cap' }
+    tool_rewrite_failed: { tool: 'prompt-optimizer'; reason: 'upstream' | 'network' }
+    tool_tab_switched: { tool: 'prompt-optimizer'; tab: 'original' | 'rewritten' }
+    tool_source_clicked: { tool: 'ai-plan-calculator'; list: 'picks' | 'all' }
+    reminder_added: { tool: 'claude-limit-reset'; kind: 'calendar' | 'notification' }
+    reminder_failed: { tool: 'claude-limit-reset'; reason: 'blocked' | 'unsupported' }
 
     // Exposure to the test, the first step of every funnel split by arm.
     experiment_viewed: ExperimentExposure

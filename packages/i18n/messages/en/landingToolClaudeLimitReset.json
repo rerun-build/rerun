@@ -1,0 +1,206 @@
+{
+    "_context": {
+        "article.five-hour.body.holiday": "Anthropic's holiday offer: the page leaves it out by itself from Jan 4, 2027 00:00 UTC, with sourceHoliday.",
+        "tool.left": "The time left before the reset, its two largest units: shape says which.",
+        "tool.backAt": "day is today, tomorrow or other; date is a day of the coming week (Mon, Dec 28), time a clock time, both already formatted.",
+        "tool.source": "date is the day Anthropic's pages were last checked, already formatted."
+    },
+    "seo": {
+        "title": "Claude 5-Hour Limit: When It Resets (and Weekly)",
+        "description": "How Claude's 5-hour limit works, when your weekly limit resets, and if you can reset early. Plus a free reminder for when your Claude usage limit is back."
+    },
+    "top": {
+        "eyebrow": "Free · No account · Runs in your browser",
+        "title": {
+            "1": "How the Claude 5-hour limit works",
+            "2": "and when your weekly limit resets."
+        },
+        "line": "Your 5-hour window starts with your first message and resets in full 5 hours later. Claude shows the exact time; get a reminder here when it comes."
+    },
+    "rerun": {
+        "title": "Next time Claude runs out, keep working.",
+        "line": "Rerun Coworkers are AI agents that run on the Claude plan your workspace already pays for. When Claude hits its 5-hour or weekly limit, a Coworker carries on with its next backup model in the same conversation, then goes back to Claude once it resets."
+    },
+    "article": {
+        "five-hour": {
+            "title": {
+                "1": "How the Claude 5-hour limit works",
+                "2": "It starts with your first message."
+            },
+            "body": {
+                "limits": "On paid plans, Claude has two usage limits: a session limit that resets every five hours, and a weekly limit. The session starts when you send your first message, and the limit resets in full five hours later. Start at 11:40 AM, hit the limit at 2:15 PM, and you can use Claude again at 4:40 PM, not at 7:15 PM.",
+                "start": "So your reset time depends on when you started, not on when you ran out. That's why two people on the same plan see different times. To know yours before you hit the limit, add five hours to your first message.",
+                "ultra": "On Ultra, a verified account has no 5-hour limit at all: if you see no Current session bar in Settings > Usage, your account is verified. On Free, Anthropic describes one limit, a session that resets every five hours.",
+                "size": "Anthropic doesn't publish how much usage fits in a session. It depends on how long your messages and files are, the model, the effort level and the tools Claude uses.",
+                "holiday": "<b>Holiday offer:</b> until Jan 3, 2027 at 4:00 PM PT, what you use counts half toward your limits on Pro, Max, Ultra, Team and seat-based Enterprise plans. Free isn't included, and your reset times don't change.",
+                "source": "Source: Anthropic help center, \"How do usage and length limits work?\", \"What is the Ultra plan?\", \"Get started with Claude\", read Dec 26, 2026.",
+                "sourceHoliday": "Source: Anthropic help center, \"How do usage and length limits work?\", \"What is the Ultra plan?\", \"Get started with Claude\", \"Holiday 2026 usage promotion\", read Dec 26, 2026."
+            }
+        },
+        "weekly": {
+            "title": {
+                "1": "When your Claude weekly limit resets",
+                "2": "The same day and time every week."
+            },
+            "body": {
+                "reset": "The weekly limit resets once a week, at a day and time Anthropic assigns to your account. It doesn't depend on the day you subscribed or on when you use Claude, and it never moves. You get your full weekly allowance each cycle. You'll find it in Settings > Usage, next to Weekly limits.",
+                "longer": "A 5-hour limit is never more than five hours away. So if Claude asks you to wait longer than that, you've most likely hit a weekly limit.",
+                "plans": "Some plans have more than one weekly limit:",
+                "list": {
+                    "max": "<b>Max and Ultra:</b> a weekly limit across all models, plus a separate weekly limit for Fable.",
+                    "team": "<b>Team:</b> each seat has its own 5-hour and weekly limits. Some Team plans also have shared daily and weekly limits on the whole team's usage.",
+                    "enterprise": "<b>Enterprise, usage-based:</b> no usage limits per seat. Every token is billed at API rates."
+                },
+                "source": "Source: Anthropic help center, \"How do usage and length limits work?\", \"What is the Max plan?\", \"What is the Team plan?\", \"What is the Enterprise plan?\", read Dec 26, 2026."
+            }
+        },
+        "reset-early": {
+            "title": {
+                "1": "Is there a way to reset your Claude limit?",
+                "2": "Sometimes, with a free reset. Or pay as you go."
+            },
+            "body": {
+                "free": "Anthropic sometimes gives eligible plans a one-off limit reset. If you have one, it's in Settings > Usage, under Limit resets, and on the message Claude shows when you reach a limit. The button says \"Reset for free.\" It works in Claude on the web, Claude Desktop and the mobile apps, not in Claude Code in your terminal or IDE. Your limits are shared, so Claude Code gets the usage back too.",
+                "kinds": "There are three kinds:",
+                "list": {
+                    "session": "<b>5-hour reset:</b> your session limit is full again right away.",
+                    "weekly": "<b>Weekly reset:</b> your weekly limit is full again right away.",
+                    "fable": "<b>Fable limit reset:</b> you get back the weekly usage you spent on Fable models, and a 5-hour limit, if your account has one, is refilled in full."
+                },
+                "not": "What it doesn't change: your weekly limit still resets on its usual day and time. On Team plans with shared daily and weekly team limits, a reset doesn't clear those. It doesn't refund extra usage you were already billed for, and it doesn't touch your usage credits.",
+                "use": "You can use it before you reach a limit. You can't undo it. An unused reset expires at the date shown in Settings > Usage, and it's gone if you cancel or downgrade. Anthropic doesn't say who gets the next one, or when your next 5-hour window starts after a 5-hour reset.",
+                "other": "No reset? Two other ways keep you going:",
+                "listOther": {
+                    "credits": "<b>Usage credits:</b> on Pro, Max and Ultra, your requests switch to pay-as-you-go at standard API rates once you reach a limit, instead of stopping. They don't change when your limits reset.",
+                    "upgrade": "<b>Upgrade:</b> a higher plan's limits apply right away."
+                },
+                "source": "Source: Anthropic help center, \"What is a limit reset?\", \"Manage usage credits for paid Claude plans\", \"How do usage and length limits work?\", read Dec 26, 2026."
+            }
+        },
+        "where-claude-shows-it": {
+            "title": {
+                "1": "Where Claude shows your reset time",
+                "2": "In Settings > Usage, and in Claude Code."
+            },
+            "body": {
+                "apps": "You don't need to work out your reset time: Claude shows it. On claude.ai, Claude Desktop and the mobile apps, open Settings > Usage. Current session shows how much of your 5-hour limit you've used and the time left, and the weekly bar shows your next reset.",
+                "code": "In Claude Code, the limit message gives the time (\"You've hit your session limit · resets 3:45pm\"), and /usage shows your limits and when they reset. Recent versions of Claude Code can also wait and continue your task shortly after the reset. In the Desktop app's Code tab, that's the \"Auto-continue when limits reset\" box.",
+                "alert": "Anthropic doesn't describe any alert on the web or on your phone when your limit comes back. That's what the reminder at the top of this page is for.",
+                "source": "Sources: Anthropic help center, \"How do usage and length limits work?\"; Claude Code docs, \"Error reference\". Read Dec 26, 2026."
+            }
+        },
+        "daily-limit": {
+            "title": {
+                "1": "Does Claude have a daily limit?",
+                "2": "Only on some Team plans, shared by the team."
+            },
+            "body": {
+                "daily": "On Free and paid individual plans, Anthropic names a 5-hour limit and, on paid plans, a weekly limit. No daily limit. Some Team plans also have shared daily and weekly limits on the whole team's total usage. If your team reaches one, you wait for it to reset, or continue on usage credits if your admin turned them on, even if your own bars have room.",
+                "source": "Source: Anthropic help center, \"What is the Team plan?\", \"How do usage and length limits work?\", read Dec 26, 2026."
+            }
+        },
+        "make-it-last": {
+            "title": {
+                "1": "How to make your Claude limit last",
+                "2": "Claude Code and chat draw from the same one."
+            },
+            "body": {
+                "shared": "Claude on the web, Claude Code, Claude Desktop and Claude Duet all count toward the same usage limit. An afternoon of Claude Code in the terminal uses the same session as your chats in the browser.",
+                "habits": "In Claude Code, each message costs more as the session grows: every turn resends the conversation so far, the files Claude has read and your CLAUDE.md. Six habits from Anthropic's own guides:",
+                "list": {
+                    "clear": "Start a new chat, or run /clear in Claude Code, when you change task. Old messages are sent again with every new one.",
+                    "model": "Match the model to the job. Opus uses more of your limit than Sonnet, and Sonnet more than Haiku.",
+                    "effort": "Lower the effort level for routine work. Higher effort uses more tokens.",
+                    "apps": "Turn off the apps a conversation doesn't need, and ask Claude not to search the web when you don't need fresh information.",
+                    "projects": "Put documents you reuse in a project. Cached project content counts less when you use it again.",
+                    "paths": "In Claude Code, point to a file path instead of pasting the file, and ask for a plan before a big change."
+                },
+                "source": "Source: Anthropic help center, \"Usage limit best practices\", \"Models, usage, and limits in Claude Code\", \"How do usage and length limits work?\", read Dec 26, 2026."
+            }
+        },
+        "what-to-do": {
+            "title": {
+                "1": "What to do when you hit your Claude usage limit",
+                "2": "Wait, pay as you go, or keep working on another model."
+            },
+            "body": {
+                "list": {
+                    "wait": "<b>Wait for the reset.</b> Claude shows the time. Set a reminder at the top of this page so you know when it's back.",
+                    "reset": "<b>Use a free limit reset if you have one.</b> See \"Is there a way to reset your Claude limit?\" above.",
+                    "credits": "<b>Turn on usage credits, or upgrade.</b> Credits keep you going at API rates. A new plan's limits apply right away. Neither moves your reset times.",
+                    "rerun": "<b>Keep working on another model.</b> Rerun does this. A Rerun Coworker runs on <byo>the Claude plan your workspace already pays for</byo>. When Claude hits its 5-hour or weekly limit, the Coworker carries on with the first backup model in its list, in the same conversation, without losing what it already did. The chat says which model took over and until when, for example \"Claude limit reached · GPT-6 Sol until 4:40 PM.\" Once Claude resets, the next message runs on Claude again. With no backup free, the run pauses and carries on by itself when Claude resets. You can set up to {maxBackups} <backups>backups</backups> for the workspace and for each Coworker."
+                },
+                "source": "Source: Anthropic help center, \"Manage usage credits for paid Claude plans\", \"What is a limit reset?\", read Dec 26, 2026; Rerun docs, \"Configure a coworker\" › Backups, read Dec 26, 2026."
+            }
+        }
+    },
+    "questions": {
+        "five-hours": {
+            "question": "Do Claude limits reset every 5 hours?",
+            "answer": "Yes, the session limit does. It starts with your first message and resets in full 5 hours later. Your weekly limit resets once a week, at a fixed day and time. Verified Ultra accounts have no 5-hour limit."
+        },
+        "reset": {
+            "question": "Is there a way to reset the Claude limit?",
+            "answer": "Sometimes. Anthropic now and then gives eligible paid plans a free limit reset, in Settings > Usage, under Limit resets. It isn't in Claude Code in the terminal. Otherwise, turn on usage credits to keep going at API rates, or upgrade: the new limits apply right away. Your weekly reset time never moves."
+        },
+        "daily": {
+            "question": "Does Claude have a limit per day?",
+            "answer": "Not for individual plans: a 5-hour limit, and a weekly limit on paid plans. Some Team plans add shared daily and weekly limits on the whole team's usage."
+        },
+        "claude-code": {
+            "question": "Does Claude Code count toward my Claude usage limit?",
+            "answer": "Yes. Claude Code, Claude on the web, Claude Desktop and Claude Duet all draw from the same usage limit. Duet's morning brief and check-ins count toward the weekly limit only."
+        },
+        "rerun": {
+            "question": "What is Rerun?",
+            "answer": "Rerun is a platform of AI agents called Coworkers. They run on the AI plan your workspace already pays for, Claude included, and keep working around the clock with your laptop closed. An admin connects the plan once for the whole workspace. When Claude hits its limit, a Coworker carries on with its next backup model and goes back to Claude once it resets. {trialDays} days free on the web, then {rerunPrice} a month, seats included."
+        }
+    },
+    "tool": {
+        "title": "Get a reminder when Claude is back",
+        "resetLabel": "Claude says your limit resets at",
+        "resetHelp": "Copy it from Claude's limit message or from /usage in Claude Code. Times are in your time zone ({zone}).",
+        "today": "Today",
+        "tomorrow": "Tomorrow",
+        "day": "Day",
+        "time": "Time",
+        "change": "Change",
+        "toTimeLeft": "Settings only shows the time left? Enter it instead.",
+        "toFirstMessage": "Not at your limit yet? Start from your first message.",
+        "toResetTime": "I have the reset time",
+        "timeLeft": "Time left in Settings > Usage",
+        "hours": "h",
+        "minutes": "min",
+        "firstMessage": "First message of this session sent at",
+        "now": "Now",
+        "hoursAgo": "{hours} h ago",
+        "otherTime": "Other time",
+        "empty": "Enter the time Claude shows, and the countdown starts here.",
+        "backAt": "Claude is back {day, select, today {at {time}} tomorrow {tomorrow at {time}} other {on {date} at {time}}}",
+        "sessionResetsAt": "Your 5-hour limit resets {day, select, today {at {time}} tomorrow {tomorrow at {time}} other {on {date} at {time}}}",
+        "afterFirstMessage": "5 hours after your first message at {time} · in {left}",
+        "inZone": "in {left} · {zone}",
+        "left": "{shape, select, daysHours {{days, plural, one {# day} other {# days}} {hours} h} days {{days, plural, one {# day} other {# days}}} hoursMinutes {{hours} h {minutes} min} hours {{hours} h} other {{minutes} min}}",
+        "weeklyLikely": "A 5-hour limit is never more than 5 hours away, so this is most likely your weekly limit.",
+        "passed": "That time has passed, so your limit should be back. Check Settings > Usage, or pick another day.",
+        "backNow": "Claude should be back now.",
+        "fullAgain": "Your 5-hour limit is full again.",
+        "newSession": "Your next message starts a new 5-hour session.",
+        "addToCalendar": "Add to calendar",
+        "notify": "Notify me",
+        "notifyOn": "On. We'll notify you {day, select, today {at {time}} tomorrow {tomorrow at {time}} other {on {date} at {time}}}. Keep this tab open: closing it cancels the reminder.",
+        "notifyBlocked": "Your browser blocks notifications from this site. Allow them in your browser's site settings, or add the reminder to your calendar.",
+        "notifyUnsupported": "This browser can't show notifications from a web page. Add the reminder to your calendar instead.",
+        "notification": {
+            "title": "Claude is back",
+            "body": "Your Claude usage limit has reset. Pick up where you left off."
+        },
+        "calendar": {
+            "title": "Claude usage limit resets",
+            "description": "Claude should be back now. Reminder from rerun.build/tools/claude-limit-reset"
+        },
+        "claudeCode": "Using Claude Code? Its limit message shows the reset time, and recent versions can wait and pick up your task after the reset by themselves.",
+        "status": "Is Anthropic down, or is it your limit?",
+        "source": "Rules from Anthropic: How do usage and length limits work?, What is a limit reset?, Claude Code error reference. Last checked {date}. Anthropic may change limits at any time and doesn't publish how much usage fits in a limit. Your reset time stays in your browser. Claude is a trademark of Anthropic. Rerun is not affiliated with Anthropic."
+    }
+}

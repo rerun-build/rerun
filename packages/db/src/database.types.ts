@@ -6233,6 +6233,14 @@ export type Database = {
         Args: { p_max: number; p_scopes: string[]; p_window_seconds: number }
         Returns: boolean
       }
+      claim_tool_rewrite: {
+        Args: { p_day_max: number; p_visitor: string; p_visitor_max: number }
+        Returns: {
+          claimed: boolean
+          reason: string
+          visitor_left: number
+        }[]
+      }
       consume_rerun_credit: {
         Args: { p_micros: number; p_workspace_id: number }
         Returns: undefined
@@ -6384,6 +6392,10 @@ export type Database = {
           micros: number
           source: string
         }[]
+      }
+      release_tool_rewrite: {
+        Args: { p_visitor: string }
+        Returns: undefined
       }
       resolve_notification_incidents: {
         Args: { p_source_key: string }

@@ -1,0 +1,261 @@
+{
+    "_context": {
+        "top.eyebrow": "readOn is the day the labs' pricing pages were read, already formatted. Every price of a lab comes from the calculator's dated data, every Rerun figure from the code.",
+        "article": "Quotes in double quotes are the labs' own words, word for word, with the day they were read.",
+        "tool.stepUp": "The line under each picked plan saying when the plan above is worth it, keyed by plan."
+    },
+    "seo": {
+        "title": "ChatGPT Plus vs Pro, Claude Pro vs Max Calculator",
+        "description": "Is ChatGPT Pro or Claude Max worth it? Compare ChatGPT Plus vs Pro and Claude Pro vs Max for your team, by month or year, each price dated. No signup."
+    },
+    "top": {
+        "eyebrow": "Free · No account · Prices read on {readOn}",
+        "title": {
+            "1": "ChatGPT Plus vs Pro,",
+            "2": "Claude Pro vs Max, priced."
+        },
+        "line": "ChatGPT Plus is {plusPrice}, Pro starts at {proFrom}. Claude Max is {maxPrice} for {maxUsage}x Pro's usage. Price every Claude, ChatGPT and Grok plan for your team, each one dated."
+    },
+    "rerun": {
+        "title": "Run a team of agents on your AI plan.",
+        "line": "Rerun runs a team of AI agents, called Coworkers, on any plan marked Yes above. An admin connects it once. {rerunMonthly} a month, or {rerunYearly} a month billed yearly, seats included, with {monthlyCredits} Rerun credits a month."
+    },
+    "article": {
+        "chatgpt-plus-vs-pro": {
+            "title": {
+                "1": "ChatGPT Plus vs Pro:",
+                "2": "$20, or $100 to $500 with no 5-hour limit."
+            },
+            "body": {
+                "intro": "ChatGPT Plus costs $20 a month. ChatGPT Pro comes in three tiers: \"Plans at $100, $200, or $500 USD per month\" (learn.chatgpt.com/docs/pricing, read 26 Dec 2026). Pro is billed monthly only: \"Annual billing and payment for multiple months in advance are not available\" (help.openai.com, article 9793128, read 26 Dec 2026).",
+                "list": {
+                    "limits": "<b>Limits:</b> Plus has a \"Five-hour and weekly\" limit. Pro 100, Pro 200 and Pro 500 are \"Weekly only\" (help.openai.com, article 20001625, read 26 Dec 2026). On Pro, \"There's no five-hour limit on that allowance\" (article 9793128).",
+                    "tiers": "<b>Pro tiers:</b> OpenAI ranks weekly usage as \"Lowest of the three tiers\" for Pro 100, \"More than Pro 100\" for Pro 200 and \"Highest of the three tiers\" for Pro 500. It doesn't say how many times Plus's usage any tier gives, so the calculator doesn't either.",
+                    "speed": "<b>Speed:</b> Ultrafast is \"Not included\" on Pro 100. Pro 200 has it on GPT-6.2 Sol Work, and Pro 500 adds \"up to 3 additional models\" (article 9793128).",
+                    "codex": "<b>Codex:</b> on both plans, one allowance covers ChatGPT and Codex. Text chats on Instant \"don't count toward your allowance\" (article 20001625)."
+                },
+                "worth": "Is ChatGPT Pro worth it? It pays off when Plus's five-hour limit stops you on most working days, usually during long Codex sessions or agent work. OpenAI sizes Plus to \"Power a few focused coding sessions each week\". If you hit the limit only now and then, there is a step before Pro: on Plus you can \"buy personal credits for eligible requests where available\" (article 20001625). Pick Pro 200 over Pro 100 for Ultrafast, or when Pro 100's weekly limit runs out.",
+                "short": "Plus has a five-hour and a weekly limit. Pro has only the weekly one."
+            }
+        },
+        "is-claude-max-worth-it": {
+            "title": {
+                "1": "Is Claude Max worth it?",
+                "2": "Yes, if you hit Pro's limit most days."
+            },
+            "body": {
+                "intro": "Claude Max costs $100 a month, five times Claude Pro's $20. Anthropic sells it as \"5x Pro usage every 5 hours and every week\" (claude.com/pricing, read 26 Dec 2026). Per unit of usage, Max costs the same as Pro: you pay for more room, not for a different set of models. Both plans include Opus, Sonnet and Claude Code.",
+                "beyond": "Max adds four things beyond usage:",
+                "list": {
+                    "fable": "\"Fable included, up to half your weekly limit\". On Pro, Fable is \"paid with usage credits\".",
+                    "priority": "\"Priority access at high traffic times\".",
+                    "early": "\"Early access to advanced Claude features\".",
+                    "api": "\"$100 a month in API credits\". Anthropic's help center says these \"can't be used in Claude Code or the Claude apps\" (support.claude.com, article 11145838, read 26 Dec 2026)."
+                },
+                "worth": "Max pays off when you reach Pro's 5-hour limit on most working days, when you already buy usage credits on top of Pro, or when you use Fable every week. If you use Claude a few times a week, stay on Pro: its limit resets every 5 hours."
+            }
+        },
+        "claude-pro-vs-max": {
+            "title": {
+                "1": "Claude Pro vs Max:",
+                "2": "5 times the usage for 5 times the price."
+            },
+            "body": {
+                "list": {
+                    "pro": "<b>Pro:</b> $20 a month, or $17 a month billed yearly ($200 up front).",
+                    "max": "<b>Max:</b> $100, billed monthly only.",
+                    "ultra": "<b>Ultra:</b> $200, billed monthly only."
+                },
+                "limits": "Anthropic's comparison table gives the 5-hour limit as 1x, 5x and \"No 5-hour limit\", and the weekly limit as 1x, 5x and 10x (claude.com/pricing, 26 Dec 2026). Only Pro has a yearly discount. One trap: Max's 5x applies to both limits, so a heavy week can still stop you on Max. Ultra removes the 5-hour limit, not the weekly one."
+            }
+        },
+        "claude-pro-vs-chatgpt-plus": {
+            "title": {
+                "1": "Claude Pro vs ChatGPT Plus:",
+                "2": "what the same $20 buys."
+            },
+            "body": {
+                "list": {
+                    "price": "<b>Price:</b> both cost $20 a month. Claude Pro also has a yearly price ($17 a month). OpenAI's dollar pricing page shows no yearly price for Plus (learn.chatgpt.com/docs/pricing, 26 Dec 2026).",
+                    "agent": "<b>Coding agent:</b> both include one. Claude Code comes with Pro. Codex comes with Plus \"on the web, in the CLI, in the IDE extension, and on iOS\".",
+                    "limits": "<b>Limits:</b> both have a 5-hour and a weekly limit, but they count differently. OpenAI says text chats on Instant \"don't count toward your allowance\" (help.openai.com, article 20001625, 26 Dec 2026). On Claude, every chat counts.",
+                    "numbers": "<b>Published numbers:</b> OpenAI gives ranges, for example 18 to 150 local messages per five hours on GPT-6.3 Astra for Plus, and calls them \"not fixed message limits\". Anthropic gives multipliers only."
+                },
+                "choose": "If most of your use is quick chat, Plus's Instant chats go further. If it is long work in one coding tool, compare the tools themselves: see <vs>Claude Code vs Codex</vs>. Grok's closest plan is Premium: $30, or $25 a month billed yearly, with \"4x more usage compared to Plus\"."
+            }
+        },
+        "claude-code-codex-pricing": {
+            "title": {
+                "1": "Claude Code and Codex pricing:",
+                "2": "no separate bill, one pool with chat."
+            },
+            "body": {
+                "claude": "On a plan, Claude Code has no price of its own. It comes with Pro ($20), Max ($100), Ultra ($200) and Team seats, and \"these limits are shared across Claude and Claude Code\" (article 11145838).",
+                "codex": "Codex comes with ChatGPT Go ($8, \"for lightweight coding tasks\"), Plus ($20), Pro (from $100) and Business. OpenAI writes: \"Starting in December, Plus, Pro, and Business plans' usage allowance will be shared across ChatGPT and Codex\" (article 20001625).",
+                "grok": "Grok Build comes with every paid X Subscription plan. On Plus it runs Grok models only, and third-party models are \"billed separately\" (docs.grok.com, 26 Dec 2026).",
+                "api": "Without a plan, each tool runs on an API key at API rates. Anthropic warns that if <code>ANTHROPIC_API_KEY</code> is set, Claude Code uses that key, \"resulting in API usage charges\". In short, a heavy coding week eats the room you had for chat. That is when a $100 plan pays off."
+            }
+        },
+        "team-plans": {
+            "title": {
+                "1": "Team plans vs one account each:",
+                "2": "what 2 or more people pay."
+            },
+            "body": {
+                "list": {
+                    "claude": "<b>Claude Team:</b> 2 to 150 people. Standard seat $25 a month, or $20 billed yearly. Premium seat $125, or $100 yearly, with \"5x more usage than standard seats\". You can mix seat types.",
+                    "chatgpt": "<b>ChatGPT Business:</b> $25 per user a month, or $20 billed yearly, for 2 users or more.",
+                    "grok": "<b>Grok Teams:</b> Premium $30, Super $100, Ultra $200 per seat, billed monthly only. Plus is not offered for teams, and \"Seats do not share weekly pools\"."
+                },
+                "admin": "Team plans add central billing and admin controls. Claude Team and ChatGPT Business also add single sign-on, and they don't train on your data by default. Plans are personal accounts under each lab's terms, so the calculator prices one seat per person."
+            }
+        },
+        "usage-limits": {
+            "title": {
+                "1": "Why no lab publishes",
+                "2": "a number for its usage limits."
+            },
+            "body": {
+                "quotes": "Anthropic: \"How fast you reach a limit depends on the model you use, how long your chats are, and how large your files are.\" OpenAI: \"These estimates are not fixed message limits.\" xAI: \"Usage rates vary by product.\" Because of this, the calculator shows each plan's usage in the lab's own words and never turns it into a message count."
+            }
+        },
+        "how-it-picks": {
+            "title": {
+                "1": "How the calculator picks",
+                "2": "and how fresh each price is."
+            },
+            "body": {
+                "rule": "Answer two questions: who it's for, and how often you use AI. A few times a week or every day gives each lab's everyday plan; all day, for coding or agents, gives the {maxPrice} plans, or the bigger team seats.",
+                "fresh": "This is our rule of thumb, not a lab's advice. We re-read every lab page by hand at least once a month. A price older than {staleDays} days is hidden, and the source link stays."
+            }
+        },
+        "rerun": {
+            "title": {
+                "1": "Put your plan to work",
+                "2": "with a team of AI agents."
+            },
+            "body": {
+                "rerun": "Rerun runs a team of AI agents, called Coworkers, on the AI your workspace already pays for. An admin connects it once: Claude Pro or Max, ChatGPT Plus or Pro, a Grok plan with Grok Build, or an API key. A Coworker on your plan spends no Rerun credit. It uses the plan's own usage, under the lab's terms (<legal>Anthropic's are here</legal>). Rerun costs {rerunMonthly} a month, or {rerunYearly} billed yearly, seats included, with {monthlyCredits} Rerun credits a month. <byo>How it works</byo> · <pricing>Pricing</pricing>"
+            }
+        }
+    },
+    "questions": {
+        "claude-max": {
+            "question": "Is Claude Max worth it?",
+            "answer": "Yes, if you reach Claude Pro's 5-hour limit on most working days. Max costs {maxPrice} a month for \"{maxUsage}x Pro usage\". That is the same price per unit of usage, with more room, Fable included and priority access. If you use Claude a few times a week, Pro is enough."
+        },
+        "claude-vs-chatgpt": {
+            "question": "Is Claude Pro better than ChatGPT Plus?",
+            "answer": "Neither is better for everyone. Both cost {plusPrice} a month and include a coding agent (Claude Code or Codex), with a 5-hour and a weekly limit. ChatGPT Plus doesn't count Instant text chats toward its allowance. Claude Pro has a yearly price of {claudeProYearly} a month."
+        },
+        "team": {
+            "question": "Does each person on my team need their own AI plan?",
+            "answer": "Each lab's terms decide: Claude, ChatGPT and Grok plans are personal accounts, and each lab sells team plans. In Rerun, an admin connects the workspace's AI, with a plan, a team plan or an API key."
+        },
+        "chatgpt-pro": {
+            "question": "Is ChatGPT Pro worth it?",
+            "answer": "Yes, if ChatGPT Plus's five-hour limit stops you on most working days. Pro starts at $100 a month, with tiers at $100, $200 and $500, billed monthly only. It has a weekly limit and no five-hour limit. If you hit Plus's limit only now and then, you can buy credits on Plus first."
+        },
+        "rerun": {
+            "question": "What is Rerun?",
+            "answer": "Rerun runs a team of AI agents, called Coworkers, on the Claude, ChatGPT or Grok plan you already pay for, or on an API key. It costs {rerunMonthly} a month, or {rerunYearly} billed yearly, seats included, with {monthlyCredits} Rerun credits a month. {trialDays} days free on the web."
+        }
+    },
+    "tool": {
+        "who": "Who is it for?",
+        "whoOptions": {
+            "me": "Just me",
+            "team": "My team"
+        },
+        "people": "{count, plural, one {# person} other {# people}}",
+        "fewer": "Fewer people",
+        "more": "More people",
+        "peopleMax": "More than {maxTeam} people? Check each lab's pricing page for larger teams.",
+        "usage": "How often do you use AI?",
+        "usageOptions": {
+            "weekly": "A few times a week",
+            "daily": "Every day",
+            "heavy": "All day, for coding or agents"
+        },
+        "verdict": {
+            "meLight": "The everyday plan of each lab fits you. Step up only when you hit the limit most days.",
+            "meHeavy": "For all-day coding or agents, the {maxPrice} plans fit you.",
+            "teamLight": "For a team of {people}, these team plans fit.",
+            "teamHeavy": "For a team of {people} coding or running agents all day, these seats fit."
+        },
+        "perMonth": "a month",
+        "perPerson": "per person",
+        "seatsTimes": "{seats} seats × {perSeat}",
+        "orYearly": "Or {total} a year, billed yearly.",
+        "monthlyOnly": "Monthly only.",
+        "yearTotal": "{total} a year",
+        "includes": "Includes {tool}",
+        "seatsCount": "{seats, plural, one {# seat} other {# seats}}",
+        "seatsPrice": "{seats, plural, one {# seat} other {# seats}} × {perSeat}",
+        "columns": {
+            "plan": "Plan",
+            "usage": "Usage, in the lab's words",
+            "perPerson": "Per person",
+            "perMonth": "Per month",
+            "perYear": "Per year",
+            "runsRerun": "Runs Rerun agents"
+        },
+        "tableMonthlyOnly": "Monthly only",
+        "individualNote": "Individual plans: one account per person, under each lab's terms. Priced per person only.",
+        "runsRerun": {
+            "label": "Runs Rerun agents: <answer></answer>",
+            "yes": "Yes",
+            "no": "Not listed yet"
+        },
+        "runsRerunHelp": {
+            "yes": "<label>Yes:</label> an admin connects it once in Rerun.",
+            "no": "<label>Not listed yet:</label> Rerun's app doesn't list this plan today."
+        },
+        "rerunLine": "+ Rerun, to run AI agents on a plan marked Yes: {rerunMonthly} a month, or {rerunYearly} a month billed yearly, seats included, {monthlyCredits} Rerun credits a month.",
+        "sourceLine": "Prices in US dollars, before tax, read on each lab's page on {readOn}. Labs can change them at any time: the source link has the latest.",
+        "otherPlans": "Rerun also connects Microsoft 365 Copilot and Kimi Code plans. They are not priced here.",
+        "leftOut": "Not priced here: free plans, enterprise plans (quoted or billed by usage), ChatGPT Business Premium seats (no dollar price published) and SuperGrok plans, which xAI no longer sells.",
+        "stale": "Prices hidden: last read on {readOn}, more than {staleDays} days ago. Open the lab's page for today's price.",
+        "copy": "Copy result",
+        "copiedText": "{people, plural, one {For one person} other {For a team of #}}: {picks}. Prices read on {readOn}. rerun.build/tools/ai-plan-calculator",
+        "copiedPick": "{name} {price} a month",
+        "compareAll": "Compare all {plans} plans",
+        "hideTable": "Hide the full table",
+        "stepUp": {
+            "claude-pro": {
+                "light": "Step up to Claude Max ({maxPrice}, {maxUsageLine}) when you hit the 5-hour limit most days."
+            },
+            "chatgpt-plus": {
+                "light": "Step up to ChatGPT Pro (from {proFrom}, no five-hour limit) when Plus's five-hour limit stops you most days."
+            },
+            "grok-premium": {
+                "light": "Step up to Grok Super ({grokSuperPrice}, {grokSuperUsage}x Plus usage instead of {grokPremiumUsage}x) when Premium's weekly usage runs out."
+            },
+            "claude-max": {
+                "light": "Over Pro: {maxUsage}x the usage every 5 hours and every week, for {maxPriceRatio}x the price."
+            },
+            "chatgpt-pro-100": {
+                "light": "Over Plus: no five-hour limit, a weekly one only. Pick Pro 200 for Ultrafast or more weekly usage."
+            },
+            "grok-super": {
+                "light": "Over Premium: {grokSuperUsage}x Plus usage instead of {grokPremiumUsage}x, for {grokSuperPrice} instead of {grokPremiumPrice}."
+            },
+            "claude-team-standard": {
+                "light": "Step up to Premium seats ({teamPremiumPrice}, or {teamPremiumYearly} billed yearly) for {teamPremiumUsage}x more usage than standard seats."
+            },
+            "claude-team-premium": {
+                "light": "Over standard seats: {teamPremiumUsage}x more usage, for {teamPremiumPrice} a seat (or {teamPremiumYearly} billed yearly)."
+            },
+            "chatgpt-business": {
+                "light": "Business seats have five-hour and weekly limits, like Plus.",
+                "heavy": "Business seats have five-hour and weekly limits. For one person who codes all day, ChatGPT Pro has no five-hour limit."
+            },
+            "grok-team-premium": {
+                "light": "Step up to Super seats ({grokSuperPrice}) for {grokSuperUsage}x Plus usage. Seats do not share weekly pools."
+            },
+            "grok-team-super": {
+                "light": "Over Premium seats: {grokSuperUsage}x Plus usage instead of {grokPremiumUsage}x. Seats do not share weekly pools."
+            }
+        }
+    }
+}

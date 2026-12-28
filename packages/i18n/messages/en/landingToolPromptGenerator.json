@@ -1,0 +1,287 @@
+{
+    "_context": {
+        "top.title": "H1 in two halves; \"Claude\" is the first query of the page (Growth, 26/12).",
+        "article.claude.example": "The fields of the example prompt the page lays out with the tool's own engine, in Claude's layout.",
+        "article.examples.items": "Ten prompts by job, each the first line of a job of the tool's dropdown. Brackets are blanks to fill.",
+        "tool.details.filled": "\"count\" and \"total\" are already formatted numbers; \"n\" picks the plural.",
+        "tool.size": "\"characters\" and \"tokens\" are already formatted numbers.",
+        "tool.slots": "\"[add: …]\" is the mark the prompt puts on what is left to fill: keep it as it is."
+    },
+    "seo": {
+        "title": "AI Prompt Generator for Claude: XML Prompts, Free",
+        "description": "Free Claude prompt generator: fill in a short form, get a prompt in XML tags as Anthropic's guide lays it out. Or agent instructions. Nothing stored.",
+        "appName": "AI Prompt Generator for Claude",
+        "alternateNames": {
+            "claude": "Claude prompt generator"
+        }
+    },
+    "top": {
+        "eyebrow": "Free · No account · Nothing stored",
+        "title": {
+            "1": "Describe your task.",
+            "2": "Get a prompt built for Claude."
+        },
+        "line": "This free Claude prompt generator turns a short form into a prompt in XML tags, laid out as Anthropic's guide recommends. Switch to ChatGPT or Grok for Markdown sections, or build instructions for an AI agent."
+    },
+    "rerun": {
+        "title": "Pasting the same prompt every week? Let a Coworker do the job.",
+        "line": "Rerun runs AI agents, called Coworkers, on the AI plan you already pay for. They work in the cloud on a schedule, even with your laptop closed."
+    },
+    "article": {
+        "parts": {
+            "title": {
+                "1": "Six parts make a good prompt.",
+                "2": "Only the task is required."
+            },
+            "intro": "A prompt works when the AI gets what a new colleague would need. Anthropic offers a simple test: show your prompt to a colleague with little context. If they would be confused, Claude will be too.",
+            "items": {
+                "task": "<b>Task.</b> One sentence with a verb and a result. \"Write this week's status update from my notes\" beats \"Help me with status updates\".",
+                "role": "<b>Role.</b> One sentence: \"You are a project manager who writes plain updates.\"",
+                "context": "<b>Context.</b> The notes, data or documents, and what each one is.",
+                "audience": "<b>Audience.</b> Who reads the result. A reply for an upset customer is not a reply for your accountant.",
+                "output": "<b>Output.</b> Format, tone and length, said plainly: \"three bullet points, under 100 words\".",
+                "rules": "<b>Rules.</b> The one or two limits that matter, with the reason: \"Use only my notes, because the client checks every date.\""
+            },
+            "outro": "Add an example when the shape of the answer matters. Anthropic suggests 3 to 5 for the best results, each in its own <tag>example</tag> tag. This AI prompt generator gives each part its own field and leaves out the ones you skip."
+        },
+        "claude": {
+            "title": {
+                "1": "How Claude reads a prompt.",
+                "2": "XML tags, documents first, task last."
+            },
+            "guide": "<anthropic>Anthropic's prompting guide</anthropic> says XML tags help Claude read prompts that mix instructions, context, examples and inputs. No tag name is official: use clear names and keep them the same from one prompt to the next. For long inputs, the guide puts the documents at the top and the question at the end. In Anthropic's tests, a query placed last improved answers by up to 30% on complex inputs with several documents.",
+            "order": "So this generator writes the role as a first sentence, then your context, audience, examples, rules and format, and the task last:",
+            "example": {
+                "role": "an accounts assistant who is polite and firm",
+                "context": "Invoice 1042, $1,800, due 1 December, 12 days late.",
+                "rules": "Give the amount and due date exactly. The client's accountant checks them.",
+                "output": "Subject line, then the email. Under 100 words.",
+                "task": "Write a reminder for this unpaid invoice."
+            },
+            "api": "If you use the API, the role sentence can go in the system prompt, which is where Anthropic places it."
+        },
+        "chatgpt": {
+            "title": {
+                "1": "Claude and ChatGPT want the same parts.",
+                "2": "Only the layout changes."
+            },
+            "guides": "<chatgptGuide>OpenAI's ChatGPT guide</chatgptGuide> names the same ingredients: a goal, context, the output you need, and boundaries. It adds that you don't need \"a rigid formula\". <apiGuide>OpenAI's developer guide</apiGuide> uses Markdown headings for sections and XML tags around examples. So when you switch to ChatGPT, the generator writes <code># Goal</code>, <code># Context</code>, <code># Output</code> and <code># Boundaries</code> instead of tags, with each example in its own <tag>example</tag> tag under <code># Examples</code>.",
+            "grok": "xAI publishes no prompt layout for Grok chats. Its docs show agent instructions as a few lines of Markdown, so Grok gets the ChatGPT layout. The parts matter more than the layout: a clear task with good context does well in all three."
+        },
+        "agent": {
+            "title": {
+                "1": "One prompt asks once.",
+                "2": "Agent instructions hold a job."
+            },
+            "intro": "A prompt is a message: you send it, read the answer, then move on. Agent instructions are the standing brief of an AI agent that does the same job again and again. They are its system prompt. As in a prompt, the role comes first, in one plain sentence. Then they need five more parts:",
+            "items": {
+                "when": "<b>When to act:</b> \"Every weekday at 10am\", or \"when a new invoice is 7 days late\".",
+                "steps": "<b>Steps:</b> the order of the work, one per line.",
+                "ask": "<b>Ask me before:</b> what it must check with you, such as sending an email.",
+                "never": "<b>Never:</b> the hard limits, each with its reason.",
+                "report": "<b>Report format:</b> what it hands back each time."
+            },
+            "outro": "Anthropic advises saying what to do rather than only what to avoid, and explaining why. OpenAI's ChatGPT guide gives the same kind of boundary: \"Prepare the message as a draft. Don't send it.\""
+        },
+        "examples": {
+            "title": {
+                "1": "Ten prompts by job.",
+                "2": "Copy one, then fill the brackets."
+            },
+            "items": {
+                "weekly_report": "Write this week's status update from my notes: Done, Next, Risks, under 200 words. Use only my notes.",
+                "sales_email": "Write a first email to [prospect] using this fact: [fact]. Under 120 words, one question at the end.",
+                "support_reply": "Draft a reply to this customer. Follow our refund policy exactly: [policy].",
+                "morning_briefing": "Turn these emails into my morning briefing: Meetings today, Replies needed, Can wait.",
+                "linkedin_post": "Write a LinkedIn post from this idea, first line on its own, no hashtags: [idea].",
+                "blog_draft": "Draft an article on [topic] from these sources only. Mark anything unsourced [source?].",
+                "landing_page": "Write a headline, subhead and 3 benefits for [product], in our customers' words.",
+                "invoice_reminder": "Write a polite, firm reminder for invoice [number], [amount], [days] days late.",
+                "cv_screening": "Compare this CV with the job description: score out of 5, strengths, gaps. Ignore name, age and photo.",
+                "kpi_report": "Summarize this week's numbers against last week. Give every change in %, and don't guess causes."
+            },
+            "outro": "Each one is a chip in the tool above, with every field filled in."
+        },
+        "rerun": {
+            "title": {
+                "1": "From an AI prompt generator",
+                "2": "to an agent that does the job."
+            },
+            "intro": "When you paste the same prompt every Monday, it has become a job. Rerun runs AI agents, called Coworkers, that do that job for you, all day, even with your laptop closed, on the <byo>AI plan you already pay for</byo>.",
+            "items": {
+                "task": "A one-off prompt becomes the <b>Task prompt</b> of a scheduled task: \"what the coworker does when it fires, written as if you were talking to it\". Test Run tries it straight away.",
+                "soul": "Agent instructions become a <b>Coworker's Soul</b>, its system prompt, in Settings › General. It is Markdown, so headings and lists are fine."
+            },
+            "outro": "Start from one of the <templates>templates</templates>, or <coworkers>meet the Coworkers</coworkers>."
+        }
+    },
+    "questions": {
+        "good-prompt": {
+            "question": "What makes a good Claude prompt?",
+            "answer": "A clear task, plus the context Claude can't guess. One sentence of role, long documents at the top, the task at the end, and the format, tone and length you want. Anthropic recommends XML tags to keep these parts apart, and 3 to 5 examples when the shape of the answer matters."
+        },
+        "claude-or-chatgpt": {
+            "question": "Should prompts be different for Claude and ChatGPT?",
+            "answer": "The parts are the same: task, context, audience, output, rules. Only the layout changes. Anthropic recommends XML tags for Claude, and OpenAI's developer guide uses Markdown headings. This generator switches the layout for you, and gives Grok the Markdown one."
+        },
+        "agent-instructions": {
+            "question": "What are agent instructions?",
+            "answer": "Agent instructions are the standing brief of an AI agent: who it is, its job, when to act, its steps, what to check with you first, what it must never do, and what to hand back. They act as its system prompt, so they stay in place for every run."
+        },
+        "storage": {
+            "question": "Do you store my prompts?",
+            "answer": "No. The prompt is built in your browser from what you type. No AI reads it and nothing is sent to us. Close the tab and it's gone."
+        },
+        "rerun": {
+            "question": "What is Rerun?",
+            "answer": "Rerun runs AI agents, called Coworkers, on the AI plan you already pay for. A workspace admin connects that plan once. Coworkers work all day in the cloud, even with your laptop closed, and everyone in the workspace can work with them."
+        }
+    },
+    "tool": {
+        "target": {
+            "label": "Prompt for",
+            "layout": {
+                "claude": "XML tags, task last, as Anthropic's guide recommends",
+                "chatgpt": "Goal, context, output, boundaries: the four parts of OpenAI's guide",
+                "grok": "The ChatGPT layout, in Markdown headings"
+            }
+        },
+        "kind": {
+            "label": "What you need",
+            "options": {
+                "prompt": "One prompt",
+                "agent": "Agent instructions"
+            }
+        },
+        "starters": {
+            "label": "Start from a job",
+            "items": {
+                "weekly_report": "Weekly report",
+                "sales_email": "Sales email",
+                "support_reply": "Support reply",
+                "morning_briefing": "Morning briefing",
+                "linkedin_post": "LinkedIn post",
+                "blog_draft": "Blog draft",
+                "landing_page": "Landing page",
+                "invoice_reminder": "Invoice reminder",
+                "cv_screening": "CV screening",
+                "seo_check": "SEO check",
+                "kpi_report": "KPI report",
+                "feature_launch": "Feature launch"
+            }
+        },
+        "fields": {
+            "task": {
+                "label": "What should the AI do?",
+                "placeholder": "Write a status update from this week's notes for the project team.",
+                "help": "One sentence with a verb. Say the result, not the steps."
+            },
+            "job": {
+                "label": "Its job",
+                "placeholder": "You follow up on unpaid invoices."
+            },
+            "role": {
+                "label": "Who should it be?",
+                "placeholder": "a project manager who writes short, plain updates",
+                "agentPlaceholder": "an accounts assistant who is polite and firm"
+            },
+            "context": {
+                "label": "What does it need to know?",
+                "placeholder": "Paste notes, data or a document. Say what each one is.",
+                "agentPlaceholder": "Your prices, your policies, the tools it works in",
+                "claudeHelp": "Long text goes at the top of the prompt, the task at the end."
+            },
+            "audience": {
+                "label": "Who will read the result?",
+                "agentLabel": "Who reads its work?",
+                "placeholder": "Clients who are not technical",
+                "agentPlaceholder": "Me, then the client"
+            },
+            "output": {
+                "label": "What should the result look like?",
+                "placeholder": "3 bullet points, then one line of next steps"
+            },
+            "tone": {
+                "label": "Tone",
+                "placeholder": "Plain and direct"
+            },
+            "length": {
+                "label": "Length",
+                "placeholder": "Under 200 words"
+            },
+            "rules": {
+                "label": "Rules to follow",
+                "placeholder": "One per line. Use only the notes I gave you.",
+                "help": "Add the reason after a rule. The AI follows it better when it knows why."
+            },
+            "whenToAct": {
+                "label": "When should it start?",
+                "placeholder": "Every weekday at 10am, or when an invoice is 7 days late"
+            },
+            "steps": {
+                "label": "What should it do, in order?",
+                "placeholder": "One step per line"
+            },
+            "askMeBefore": {
+                "label": "What must it check with you first?",
+                "placeholder": "Sending any email. Spending money."
+            },
+            "never": {
+                "label": "What must it never do?",
+                "placeholder": "Never change an amount. Say why."
+            },
+            "reportFormat": {
+                "label": "What should it hand back?",
+                "placeholder": "A table: client, days late, draft email"
+            },
+            "examples": {
+                "label": "Examples of a good result",
+                "more": "Example {number}",
+                "placeholder": "Paste a past answer you liked.",
+                "help": "Optional. Anthropic suggests 3 to 5.",
+                "add": "Add another example",
+                "remove": "Remove this example"
+            }
+        },
+        "splitSystem": "Put the role in a separate system prompt (for the API)",
+        "formTitle": {
+            "prompt": "Describe the task",
+            "agent": "Describe the job"
+        },
+        "details": {
+            "title": "Add details",
+            "line": {
+                "prompt": "Role, audience, format, tone, rules, examples",
+                "agent": "Role, timing, limits, report, tone, examples"
+            },
+            "filled": "{count} of {total} filled in",
+            "filledFromJob": "{count} of {total} filled in from the job"
+        },
+        "seeResult": {
+            "prompt": "See my prompt",
+            "agent": "See my instructions"
+        },
+        "empty": {
+            "prompt": "Pick a job or type your task. Your prompt builds here as you type.",
+            "agent": "Pick a job or describe your own. The instructions build here as you type."
+        },
+        "resultLabel": {
+            "prompt": "Your prompt",
+            "agent": "Your agent instructions"
+        },
+        "systemLabel": "System prompt",
+        "userLabel": "User message",
+        "copy": "Copy",
+        "reset": "Start over",
+        "size": "{characters} characters · {tokens} tokens",
+        "slots": "{n, plural, one {{count} part to fill in: look for [add: …]} other {{count} parts to fill in: look for [add: …]}}",
+        "next": {
+            "prompt": "Need this every week? A Rerun Coworker can run it on a schedule.",
+            "agent": "In Rerun, these instructions become a Coworker's Soul (Settings › General).",
+            "template": "See this job as a template",
+            "templates": "Browse the templates"
+        },
+        "optimizer": "Already have a prompt? <link>Check it with the prompt optimizer</link>",
+        "smallPrint": "Built in your browser from what you type. No AI reads it and nothing is saved. Not affiliated with Anthropic, OpenAI or xAI."
+    }
+}

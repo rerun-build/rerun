@@ -38,6 +38,9 @@ describe('metaLengthProblem', () => {
         expect(metaLengthProblem('landingPricing.seo.summary', 'x'.repeat(155))).toBeNull()
         expect(metaLengthProblem('landingGlossary.seo.term.metaTitle', 'What Is {term}?')).toBeNull()
         expect(metaLengthProblem('landingGlossary.seo.metaDescription', 'x'.repeat(156))).toContain('a meta description takes 155 at most')
+        expect(metaLengthProblem('landingToolAiStatus.chatgpt.seo.title', 'x'.repeat(61))).toContain('a page title takes 60 at most')
+        expect(metaLengthProblem('landingToolPromptOptimizer.seo.description', 'x'.repeat(156))).toContain('a meta description takes 155 at most')
+        expect(metaLengthProblem('landingToolPromptOptimizer.tool.description', 'x'.repeat(156))).toBeNull()
     })
 
     it('refuses a title over 60 characters and a description over 155', () => {

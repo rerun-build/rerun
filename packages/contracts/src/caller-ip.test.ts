@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { callerIp, callerRateKey } from './caller-ip'
+import { callerIp, callerRateKey } from './caller-ip.js'
 
 describe('callerIp', () => {
     it('reads the address the edge wrote, over the one the caller claims', () => {

@@ -1,0 +1,117 @@
+{
+    "_context": {
+        "label": "Plain label of the black top of every free tool page of rerun.build, above the H1. There is no page that lists the tools.",
+        "share.copied": "Replaces \"Share this tool\" for two seconds once the page's address is on the clipboard.",
+        "copy.copied": "Replaces the label of a copy button for two seconds once its text is on the clipboard.",
+        "questions.title": "H2 of the tool's own questions, the last part of its article, on two lines from the tablet up.",
+        "further.title": "H2 of the three cards to other free tools, on two lines from the tablet up.",
+        "further.cards": "The line of each card, by the page it sits on, then the tool it opens.",
+        "tokens.help.claudeFactor": "\"factor\" is a decimal such as 1.3, \"date\" the day it was measured, already formatted.",
+        "tokens.help.other": "\"lab\" is the AI company, e.g. \"xAI\"."
+    },
+    "label": "Free tool",
+    "share": {
+        "button": "Share this tool",
+        "copied": "Link copied"
+    },
+    "copy": {
+        "copied": "Copied"
+    },
+    "ais": {
+        "label": "AI",
+        "claude": "Claude",
+        "chatgpt": "ChatGPT",
+        "grok": "Grok"
+    },
+    "questions": {
+        "title": {
+            "1": "What people ask",
+            "2": "before they use it."
+        }
+    },
+    "further": {
+        "title": {
+            "1": "Go further",
+            "2": "with these tools."
+        },
+        "line": "Free, no account needed.",
+        "cards": {
+            "ai-plan-calculator": {
+                "claude-limit-reset": "How the 5-hour and weekly limits work, with a reminder when yours is back.",
+                "ai-status": "Check if Claude, ChatGPT or Codex is down right now.",
+                "claude-prompt-generator": "Describe a task, get a prompt for Claude, ChatGPT or Grok."
+            },
+            "claude-limit-reset": {
+                "ai-status": "Check whether Claude, Claude Code or Codex is down right now. A limit and an outage look the same.",
+                "ai-plan-calculator": "Claude, ChatGPT or Grok: see which plan your team would pay to run agents.",
+                "prompt-optimizer": "Before you spend your limit on a prompt, see what it's missing and get a rewrite."
+            },
+            "ai-status": {
+                "claude-limit-reset": "Hit your Claude limit? See when your 5-hour and weekly limits come back.",
+                "prompt-optimizer": "Not getting the answer you want? Paste your prompt and get a clearer rewrite for Claude or ChatGPT.",
+                "ai-plan-calculator": "Compare AI plans by what you use them for."
+            },
+            "is-chatgpt-down": {
+                "ai-status": "Is Anthropic down? Live status of Claude, Claude Code and Codex.",
+                "prompt-optimizer": "Not getting the answer you want? Paste your prompt and get a clearer rewrite for ChatGPT or Claude.",
+                "ai-plan-calculator": "Compare AI plans by what you use them for."
+            },
+            "claude-prompt-generator": {
+                "prompt-optimizer": "Paste a prompt, see which checks it passes and what it misses, then get a rewrite.",
+                "pdf-to-markdown": "Got a PDF to put in your prompt? Turn it into Markdown you can paste in as context.",
+                "markdown-to-pdf": "Got an AI answer in Markdown? Turn it into a clean PDF to share."
+            },
+            "prompt-optimizer": {
+                "claude-prompt-generator": "Starting from scratch? Describe the job and get a prompt in the same sections.",
+                "ai-plan-calculator": "Sending prompts every day? See which Claude, ChatGPT or Grok plan fits you or your team.",
+                "claude-limit-reset": "How the 5-hour and weekly limits work, with a reminder when yours is back."
+            },
+            "markdown-to-pdf": {
+                "pdf-to-markdown": "Turn a PDF back into Markdown your AI can read.",
+                "prompt-optimizer": "Already have a prompt? See what it misses, then get a rewrite.",
+                "claude-prompt-generator": "Write the prompt that gets you the report you want."
+            },
+            "pdf-to-markdown": {
+                "markdown-to-pdf": "Turn Markdown, or an answer from your AI, into a clean PDF to send.",
+                "claude-prompt-generator": "Write the question that goes with your document.",
+                "prompt-optimizer": "See what your prompt misses, then fix it."
+            }
+        }
+    },
+    "tools": {
+        "ai-plan-calculator": {
+            "name": "AI plan calculator"
+        },
+        "claude-limit-reset": {
+            "name": "Claude usage limits"
+        },
+        "ai-status": {
+            "name": "AI status"
+        },
+        "claude-prompt-generator": {
+            "name": "AI prompt generator"
+        },
+        "prompt-optimizer": {
+            "name": "Prompt optimizer"
+        },
+        "markdown-to-pdf": {
+            "name": "Markdown to PDF converter"
+        },
+        "pdf-to-markdown": {
+            "name": "PDF to MD converter"
+        }
+    },
+    "tokens": {
+        "badges": {
+            "counted": "Counted",
+            "estimate": "Estimate"
+        },
+        "help": {
+            "counted": "OpenAI's o200k_base tokenizer, the one OpenAI's own library uses for this model. Text only: a real API call adds a few tokens for the message format.",
+            "gpt6": "OpenAI hasn't published GPT-6's tokenizer. This is the o200k_base count, the one GPT-5 uses.",
+            "claudeFactor": "OpenAI's tokenizer × {factor}, measured against Anthropic's count on {date}.",
+            "claudeUnmeasured": "Estimate. Counted with OpenAI's o200k_base tokenizer, not Claude's. Claude splits text its own way, so its count can be higher or lower.",
+            "other": "Counted with OpenAI's tokenizer. {lab} doesn't publish its tokenizer, so the real count can differ."
+        }
+    }
+}

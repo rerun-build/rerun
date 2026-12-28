@@ -1,0 +1,273 @@
+{
+    "_context": {
+        "top.eyebrow": "\"rewrites\" is the number of rewrites a visitor gets a day.",
+        "article.rewrite": "\"model\" is the name of the model that rewrites, e.g. \"Claude Haiku 5.5\".",
+        "article.schedule.p2": "\"planPrice\" is Rerun's monthly price, already formatted.",
+        "tool.toFix": "\"n\" picks the plural, \"count\" is the same number already formatted.",
+        "tool.checks": "The names of the checks are short labels of chips and rows; each fix is one line that tells how to fix it.",
+        "tool.examples": "The two example texts the visitor can load into the box: they are prompts, kept in English."
+    },
+    "seo": {
+        "title": "Prompt Optimizer: Check and Rewrite Your AI Prompt",
+        "description": "Paste your prompt and see what it misses in a few quick checks. Then rewrite it for Claude, ChatGPT or Grok, with blanks for the facts only you know.",
+        "alternateNames": {
+            "enhancer": "Prompt enhancer",
+            "checker": "Prompt checker",
+            "analyzer": "Prompt analyzer"
+        },
+        "features": {
+            "checks": "Checks a prompt for task, context, format and limits",
+            "vague": "Flags vague words",
+            "tokens": "Counts tokens",
+            "layout": "Lays out your prompt for Claude, ChatGPT or Grok",
+            "rewrite": "Rewrites the prompt with an AI, keeping your names, numbers and facts",
+            "agent": "Checks instructions for an AI agent against eight points"
+        }
+    },
+    "top": {
+        "eyebrow": "Free · No account · {rewrites} rewrites a day",
+        "title": {
+            "1": "See what your prompt is missing,",
+            "2": "then rewrite it in one click."
+        },
+        "line": "This prompt optimizer shows what to add, right on this page. Then an AI rewrites your prompt for Claude, ChatGPT or Grok, with blanks for what only you know."
+    },
+    "rerun": {
+        "title": "Hand this prompt to an AI Coworker that runs it for you.",
+        "line": "On Rerun, paste it as a Coworker's instructions or as a task it runs every day or every week, and it reports back when it's done."
+    },
+    "article": {
+        "what": {
+            "title": {
+                "1": "What a prompt optimizer does,",
+                "2": "and why this one checks before it rewrites."
+            },
+            "p1": "A prompt optimizer takes a prompt you already wrote and makes it easier for an AI to follow. Some sites call the same thing a prompt enhancer. Most send your text straight to an AI model and hand back a new version, without showing what yours was missing.",
+            "p2": "This one starts with quick checks that run on this page and show which parts are missing: the task, the context, the format, the limits. Your own sentences come back in labelled sections, with a blank such as [add: who it's for and why you need it] wherever a part is missing. Then, if you want, Rewrite it sends the prompt to an AI that rewrites it in the same sections.",
+            "p3": "The checks can't tell what you meant. A prompt can pass every check and still ask for the wrong thing, and a short prompt can fail one and work fine. Read a failed check as a question to ask yourself, not a grade."
+        },
+        "checks": {
+            "title": {
+                "1": "Six checks for a one-off prompt,",
+                "2": "and what each one looks for."
+            },
+            "intro": "For a single prompt, this part works as a prompt checker. It looks for six things:",
+            "items": {
+                "task": "<b>Task.</b> A request with a verb, like \"Summarize\" or \"Compare\", or a direct question.",
+                "context": "<b>Context.</b> Who it's for and why you need it.",
+                "format": "<b>Format.</b> What the answer should look like: a list, a table, an email, a length.",
+                "limits": "<b>Limits.</b> Rules the answer must follow: what to avoid, what to leave out, a maximum.",
+                "vague": "<b>Vague words.</b> Two or more words like \"good\", \"some\" or \"etc.\" that leave the AI guessing.",
+                "length": "<b>Length.</b> A token count, so a prompt of a few words gets flagged."
+            },
+            "sources": "The first four come from the AI companies' own guides. <anthropic>Anthropic</anthropic> asks you to \"be specific about the output format and constraints you want\", and suggests a test: show your prompt to a colleague with little context, and if they'd be confused, Claude will be too. <chatgptGuide>OpenAI's ChatGPT guide</chatgptGuide> names four parts for bigger tasks (goal, context, output and boundaries) and adds that you don't need to fill in every one. <xaiGuide>xAI's API guide</xaiGuide> says, when you compare models, to \"state the task, constraints, and output format directly\"."
+        },
+        "rewrite": {
+            "title": {
+                "1": "The rewrite works like a prompt enhancer,",
+                "2": "but leaves blanks for what only you know."
+            },
+            "p1": "Rewrite it sends your prompt to {model}, a small, fast model from Anthropic. The rewrite turns a loose request into a clear sentence with a verb, puts steps in order, swaps vague words for concrete instructions, and suggests a shape for the answer when you gave none.",
+            "p2": "It is told to keep every name, number and fact you wrote, and never to add what only you know: your audience, your reasons, a length, a stat, a source. Where one is missing, it leaves the same [add: …] blank as the checks instead of guessing. Read the rewrite through before you use it: the checks run again on it, and your own version stays in the first tab.",
+            "p3": "You get {rewrites} rewrites a day, no signup. Anything you pasted under your prompt, like a document or a code block, stays on this page and is added back after the rewrite."
+        },
+        "formats": {
+            "title": {
+                "1": "Claude gets XML tags.",
+                "2": "ChatGPT and Grok get Markdown headings."
+            },
+            "p1": "Each AI company describes structure a little differently, so both versions, your words in sections and the rewrite, change with the AI you pick.",
+            "claude": "For Claude, <anthropic>Anthropic's prompting guide</anthropic> says XML tags \"help Claude parse complex prompts unambiguously, especially when your prompt mixes instructions, context, examples, and variable inputs\", and asks for consistent, descriptive tag names. Your prompt comes back in tags like <tag>context</tag>, <tag>rules</tag> and <tag>task</tag>. For inputs of 20,000 tokens or more, the same guide puts long documents at the top and the request at the end, and reports that this improved answers by up to 30 percent in its tests. The Claude layout follows that order: what you pasted first, your request last.",
+            "chatgpt": "For ChatGPT, the headings are the four parts of <chatgptGuide>OpenAI's ChatGPT prompting guide</chatgptGuide>: Goal, Context, Output and Boundaries. <apiGuide>OpenAI's API guide</apiGuide> adds that Markdown headers \"mark distinct sections of a prompt\" and that context is usually best placed near the end, so anything you pasted comes last.",
+            "grok": "For Grok, xAI publishes no prompting guide or tag convention for text chat. Its <xaiGuide>API guide</xaiGuide> says, when you compare models, to \"state the task, constraints, and output format directly\", and its <xaiAgents>Agent SDK guide</xaiAgents> writes an agent's instructions in Markdown. The Grok layout uses the same Markdown headings as ChatGPT."
+        },
+        "vague": {
+            "title": {
+                "1": "The vague words it flags,",
+                "2": "and what to write instead."
+            },
+            "list": "The checker flags these words once your prompt has two or more of them, outside the material you pasted: some, something, stuff, thing, things, etc., and so on, good, nice, great, better, best, interesting, engaging, appropriate, relevant, various, several, a few, a bit, kind of, sort of, maybe, somehow, properly, as needed, if needed, whatever, anything, high-quality, professional, detailed, comprehensive, creative, compelling.",
+            "swap": "Each one hides a decision the AI then makes for you. Swap it for what you mean:",
+            "items": {
+                "intro": "\"a good intro\" → \"an intro of two sentences that names the problem\"",
+                "examples": "\"some examples\" → \"three examples from retail\"",
+                "professional": "\"keep it professional\" → \"no slang, no emojis, address the reader as you\"",
+                "etc": "\"etc.\" → finish the list, or write \"only these\""
+            },
+            "outro": "One vague word is fine. That's why the check waits for two."
+        },
+        "agent": {
+            "title": {
+                "1": "Instructions for an agent",
+                "2": "need to say when to act and when to ask you."
+            },
+            "p1": "An agent follows its instructions on its own, often when nobody is watching. So when your text reads like instructions for an agent, the checker looks for eight things instead: who it is, when to act, its steps, what to ask you first, what it must never do, how it reports back, vague words and length. It reads your text that way when it finds a trigger like \"every morning\" or a line on what to ask you first, plus one more sign of an agent: a line on who it is, what never to do or how to report back. If it reads your text the wrong way, one click checks it the other way.",
+            "p2": "<docs>Rerun's docs</docs> give a close list for a Coworker's instructions: who it is and what job it holds, what it is responsible for, how it behaves, including when to ask before acting, and the rules that are not negotiable. The sectioned version keeps the same five sections for all three AIs (When to act, Steps, Ask me before, Never, Report format), with the agent's role on top."
+        },
+        "schedule": {
+            "title": {
+                "1": "A prompt you paste every week",
+                "2": "can run on a schedule instead."
+            },
+            "p1": "If you come back here to polish the same prompt every Monday, that prompt is a routine. On Rerun, a Coworker, an AI agent that works for your business, can run it for you. You type the schedule in plain words, like \"every Monday at 9am\", paste your prompt as the <task>task</task>, and turn on a notification for when it's done.",
+            "p2": "It runs on Rerun's cloud, all day, even with your laptop closed, on the Claude, ChatGPT or Grok plan you already pay for, connected once by your workspace admin. Rerun is {trialDays} days free on the web, then {planPrice} a month, seats included."
+        }
+    },
+    "questions": {
+        "ai-rewrite": {
+            "question": "Does an AI rewrite my prompt?",
+            "answer": "Only if you ask. The checks and the version in sections use fixed rules in your browser and keep your own words. Click Rewrite it and {model} rewrites the prompt in the same sections, like a prompt enhancer: it is told to keep your names, numbers and facts, and to leave [add] blanks for what only you know. Your own version stays in the first tab."
+        },
+        "xml-tags": {
+            "question": "Why does it use XML tags for Claude?",
+            "answer": "Because Anthropic's prompting guide recommends them. It says XML tags \"help Claude parse complex prompts unambiguously\" when a prompt mixes instructions, context, examples and inputs. ChatGPT and Grok get Markdown headings: OpenAI's guide suggests them for marking sections, and xAI writes its own agent instructions in Markdown."
+        },
+        "optimizer-or-generator": {
+            "question": "Prompt optimizer or prompt generator: which one do I need?",
+            "answer": "Use the optimizer when you already have a prompt and want to see what it misses. Use the AI prompt generator when you start from a blank page."
+        },
+        "privacy": {
+            "question": "Is my prompt sent anywhere?",
+            "answer": "Not while you check it: the checks run in your browser and no request carries your text. When you click Rewrite it, your prompt goes to Rerun's server, then through OpenRouter to {model} at Anthropic. Rerun keeps no copy and only counts how many rewrites ran. OpenRouter says it stores prompts only when an account opts in, and ours does not. Anthropic says it deletes API inputs and outputs within 30 days, longer only if a request is flagged under its usage policy, and does not train on them by default. Anything you pasted under your prompt, like a document or a code block, stays on this page."
+        },
+        "rerun": {
+            "question": "What is Rerun?",
+            "answer": "Rerun is a platform of AI Coworkers: AI agents that work for your business all day, on Rerun's cloud, even with your laptop closed. They run on the Claude, ChatGPT or Grok plan you already pay for, connected once by your workspace admin. {trialDays} days free on the web, then {planPrice} a month, seats included."
+        }
+    },
+    "tool": {
+        "aiLabel": "For",
+        "boxLabel": "Your prompt",
+        "placeholder": "Paste a prompt, or the instructions you give an agent",
+        "check": "Check my prompt",
+        "example": {
+            "lead": "Try an example:",
+            "prompt": "Prompt",
+            "agent": "Agent instructions"
+        },
+        "readAs": {
+            "prompt": {
+                "line": "Read as one prompt.",
+                "switch": "Check it as agent instructions"
+            },
+            "agent": {
+                "line": "Read as agent instructions.",
+                "switch": "Check it as one prompt"
+            }
+        },
+        "live": "Updates as you type",
+        "local": "The checks run in your browser. Nothing is sent until you click Rewrite it.",
+        "empty": "Paste a prompt or agent instructions. What's missing shows here, with one line to fix each, and your text comes back in sections.",
+        "emptyError": "Paste a prompt first, or try an example.",
+        "toFix": {
+            "prompt": "{n, plural, one {One thing to fix before you send this prompt.} other {{count} things to fix before you send this prompt.}}",
+            "agent": "{n, plural, one {One thing to fix before you give these instructions to your agent.} other {{count} things to fix before you give these instructions to your agent.}}"
+        },
+        "nothingToFix": {
+            "prompt": {
+                "title": "Nothing to fix: your prompt covers the basics.",
+                "line": "Run it once and check the answer is what you want. The checks can't tell what you meant."
+            },
+            "agent": {
+                "title": "Nothing to fix: your instructions cover the basics.",
+                "line": "Give it one test run and read its report before it works on its own."
+            }
+        },
+        "alreadyThere": "Already there:",
+        "noVagueWords": "No vague words",
+        "tabs": {
+            "original": "Your words",
+            "rewritten": "Rewritten"
+        },
+        "heading": {
+            "prompt": "Your prompt for {ai}",
+            "agent": "Your agent instructions for {ai}"
+        },
+        "hint": "Fill in each [add] slot, or delete the lines you don't need.",
+        "copy": "Copy",
+        "generator": "Starting from a blank page? Build one with the <link>AI prompt generator</link>.",
+        "rewrite": {
+            "idle": "Rewrite it",
+            "running": "Rewriting…",
+            "again": "Rewrite again"
+        },
+        "rewriteNote": "Sends your prompt to {model} through OpenRouter. Rerun keeps no copy. {left} of {total} rewrites left today.",
+        "rewriteHow": "How your prompt is handled",
+        "rewrittenWith": "Rewritten with {model}. Read it through and fill each [add] blank before you use it.",
+        "ownVersion": "Your own version stays in the first tab.",
+        "states": {
+            "too_long": "Rewrite takes prompts up to about 1,000 tokens, not counting what you paste under them. Yours is about {tokens}. Shorten it, or keep the version in sections: the checks work at any length.",
+            "visitor_cap": "That's your {total} rewrites for today. You can rewrite again at {time}. The checks still work.",
+            "daily_cap": "Today's rewrites are used up for everyone. They're back at {time}. The checks still work.",
+            "failed": "The rewrite didn't come through. Try again: it won't count against your {total}.",
+            "demo": "Demo: this is a fixed sample rewrite, not a rewrite of your prompt."
+        },
+        "bridge": {
+            "prompt": "To run it every week, copy it, then paste it into a scheduled task on Rerun.",
+            "agent": "To give it to a Coworker, copy it, then paste it into its instructions (the Soul field) on Rerun.",
+            "link": "Try Rerun for {trialDays} days"
+        },
+        "length": {
+            "fix": {
+                "prompt": "Say more: a few words leave the AI guessing most of what you want.",
+                "agent": "Say more: an agent needs enough to work without you."
+            },
+            "normal": "{tokens} tokens in your prompt.",
+            "longClaude": "{tokens} tokens. Long prompt: Anthropic suggests long material at the top and your request at the end. The sections below already do that.",
+            "long": "{tokens} tokens. Long prompt: the sections below keep your request at the top and the long material at the end."
+        },
+        "checks": {
+            "task": {
+                "name": "Task",
+                "fix": "Start with one sentence that says what you want done, with a verb: \"Write\", \"Summarize\", \"Compare\"."
+            },
+            "context": {
+                "name": "Context",
+                "fix": "Add one or two sentences on who it's for and why you need it."
+            },
+            "format": {
+                "name": "Format",
+                "fix": "Say what the answer should look like: a list, a table, an email, and how long."
+            },
+            "limits": {
+                "name": "Limits",
+                "fix": "Add one or two rules the answer must follow: what to avoid, what to leave out, a maximum."
+            },
+            "vague": {
+                "name": "Vague words"
+            },
+            "length": {
+                "name": "Length"
+            },
+            "role": {
+                "name": "Role",
+                "fix": "Start with one line on who it is and what it owns: \"You are our support assistant. You answer refund emails.\""
+            },
+            "when": {
+                "name": "When to act",
+                "fix": "Say what starts its work: a time (\"every Monday at 9am\") or an event (\"when a new lead arrives\")."
+            },
+            "steps": {
+                "name": "Steps",
+                "fix": "Write the work as numbered steps, one action per line."
+            },
+            "ask": {
+                "name": "Ask me before",
+                "fix": "Name the actions it must check with you first, like sending an email or spending money."
+            },
+            "never": {
+                "name": "Never",
+                "fix": "Add the things it must never do, one per line: \"Never share a customer's email.\""
+            },
+            "report": {
+                "name": "Report format",
+                "fix": "Say what you get back and in what form: \"Send me 3 bullet points: done, failed, needs you.\""
+            }
+        },
+        "vagueFix": "Replace {words}{more, plural, =0 {} other { (+{moreCount} more)}} with what you mean: a number, a name or an example.",
+        "examples": {
+            "prompt": "Write a blog post about our new product launch. Make it engaging and good for SEO, and add some stats etc.",
+            "agent": "You help with our support inbox. Every morning, go through the new emails and reply to customers. Flag anything urgent and keep it professional."
+        }
+    }
+}

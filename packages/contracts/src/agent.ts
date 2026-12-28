@@ -100,7 +100,7 @@ export const providerSchema = z.enum(['rerun', 'anthropic', 'claude', 'codex', '
 export type Provider = z.infer<typeof providerSchema>
 
 // The names the boxes know the Rerun models by. Aliases, not OpenRouter ids: the hub proxy resolves
-// each to whatever model that tier runs today (`RERUN_UPSTREAM_MODELS` in apps/ui), so changing a
+// each to whatever model that tier runs today (`RERUN_UPSTREAM_MODELS`), so changing a
 // model is a hub deploy and never a fleet update.
 //
 // Balanced keeps the id it had when it was the only one and was called Rerun Max: it is written in
@@ -110,6 +110,18 @@ export const RERUN_MODELS = { fast: 'rerun-fast', balanced: 'rerun-max', smart: 
 export type RerunTier = keyof typeof RERUN_MODELS
 
 export const RERUN_TIERS = Object.keys(RERUN_MODELS) as RerunTier[]
+
+// What each Rerun tier actually runs. The one place that choice lives: change a line, deploy the
+// hub (and the landing, whose free tools call the fast tier), and every box follows without an
+// update. A replacement must take images and tools, and its context window must not be smaller than
+// the tier's entry in MODEL_CONTEXT_WINDOW. Every tier stays on Claude: Rerun
+// Cloud's OpenRouter account routes Anthropic through its own key (BYOK), while any other provider
+// is paid out of the OpenRouter credit.
+export const RERUN_UPSTREAM_MODELS: Record<RerunTier, string> = {
+    fast: 'anthropic/claude-haiku-5.5',
+    balanced: 'anthropic/claude-haiku-5.5',
+    smart: 'anthropic/claude-sonnet-5.5',
+}
 
 export const RERUN_MODEL = RERUN_MODELS.balanced
 

@@ -121,7 +121,7 @@ export const MODEL_CONTEXT_WINDOW: Record<string, number> = {
     'deepseek/deepseek-v4-pro': 1_000_000,
     'deepseek/deepseek-v4-flash': 1_000_000,
     // A Rerun tier's window has to stay at or under the window of the model the hub resolves it to
-    // (`RERUN_UPSTREAM_MODELS` in apps/ui): the hub can swap that model without the boxes knowing.
+    // (`RERUN_UPSTREAM_MODELS` of @rerun/contracts): the hub can swap that model without the boxes knowing.
     'rerun-fast': 922_000,
     'rerun-max': 922_000,
     'rerun-smart': 922_000,
@@ -172,7 +172,7 @@ const CLI_CONTEXT_WINDOW: Partial<Record<Provider, (id: string) => number>> = {
 
 // Past this many tokens of prompt, cache reads included, the model bills every token of the call at a
 // higher rate: Haiku 5.5 five times over (a 93K read cost $0.00093, a 103K one $0.0052, 06/12/2026).
-// A Rerun tier follows the model the hub resolves it to (`RERUN_UPSTREAM_MODELS` in apps/ui), like
+// A Rerun tier follows the model the hub resolves it to (`RERUN_UPSTREAM_MODELS` of @rerun/contracts), like
 // its window: when the hub swaps that model, this line moves with it.
 export const MODEL_PRICE_STEP_TOKENS: Record<string, number> = {
     'anthropic/claude-haiku-5.5': 100_000,
