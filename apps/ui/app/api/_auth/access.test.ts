@@ -227,7 +227,7 @@ describe('requireAgentWorkspaceId', () => {
     })
 
     it("holds the Chief of Staff's sign-in to the workspace it started in, not to the one the session last picked", async () => {
-        readsAnswering({ workspace_members: { role: 'admin', box_scope: 'all' }, agents: { id: 'cos-1', workspace_id: 2, kind: 'foreman', space_id: null, engine_agent_id: 'foreman' } })
+        readsAnswering({ workspace_members: { workspace_id: 2, role: 'admin', box_scope: 'all' }, agents: { id: 'cos-1', workspace_id: 2, kind: 'foreman', space_id: null, engine_agent_id: 'foreman' } })
         await expect(requireAgentWorkspaceId('foreman', 'apps.connect', 2)).resolves.toBe(2)
         const [, table, , , filters] = mocks.selectMaybeSingleWithJoins.mock.calls[0]
         expect(table).toBe('workspace_members')
@@ -235,7 +235,7 @@ describe('requireAgentWorkspaceId', () => {
     })
 
     it('refuses the Chief of Staff to a member of that workspace, and to someone who left it', async () => {
-        readsAnswering({ workspace_members: { role: 'member', box_scope: 'all' }, agents: { id: 'cos-1', workspace_id: 2, kind: 'foreman', space_id: null, engine_agent_id: 'foreman' } })
+        readsAnswering({ workspace_members: { workspace_id: 2, role: 'member', box_scope: 'all' }, agents: { id: 'cos-1', workspace_id: 2, kind: 'foreman', space_id: null, engine_agent_id: 'foreman' } })
         await expect(requireAgentWorkspaceId('foreman', 'apps.connect', 2)).rejects.toBeInstanceOf(AccessDeniedError)
         readsAnswering({})
         await expect(requireAgentWorkspaceId('foreman', 'apps.connect', 2)).rejects.toThrow('Coworker not found')
@@ -248,7 +248,7 @@ describe('requireAgentWorkspaceId', () => {
     })
 
     it("answers a coworker's own workspace, whatever the sign-in names", async () => {
-        readsAnswering({ agents: { id: 'a1', workspace_id: 3, kind: 'coworker', space_id: 'box-1', engine_agent_id: 'e1' }, workspace_members: { role: 'admin', box_scope: 'all' }, spaces: { id: 'box-1', workspace_id: 3, visibility: 'workspace' } })
+        readsAnswering({ agents: { id: 'a1', workspace_id: 3, kind: 'coworker', space_id: 'box-1', engine_agent_id: 'e1' }, workspace_members: { workspace_id: 3, role: 'admin', box_scope: 'all' }, spaces: { id: 'box-1', workspace_id: 3, visibility: 'workspace' } })
         await expect(requireAgentWorkspaceId('a1', 'apps.connect', 2)).resolves.toBe(3)
     })
 })
@@ -262,9 +262,14 @@ describe('requireWorkspaceActor', () => {
     })
 
     it('answers the caller as a member of the workspace named, not of the one the session last picked', async () => {
-        readsAnswering({ workspace_members: { role: 'member', box_scope: 'assigned' } })
+        readsAnswering({ workspace_members: { workspace_id: 2, role: 'member', box_scope: 'assigned' } })
         await expect(requireWorkspaceActor(2)).resolves.toMatchObject({ kind: 'user', userId: 'u-1', workspaceId: 2, role: 'member', boxScope: 'assigned' })
         expect(mocks.selectMaybeSingleWithJoins.mock.calls[0][4]).toEqual({ user_id: 'u-1', workspace_id: 2 })
+    })
+
+    it('answers the workspace of the membership it read, not the value it was handed', async () => {
+        readsAnswering({ workspace_members: { workspace_id: 5, role: 'member', box_scope: 'all' } })
+        await expect(requireWorkspaceActor(2)).resolves.toMatchObject({ workspaceId: 5 })
     })
 
     it('refuses who is not a member of it, and who is not signed in', async () => {

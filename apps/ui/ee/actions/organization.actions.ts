@@ -1,6 +1,6 @@
 'use server'
 
-import { ADDON_MAX_QUANTITIES, ORGANIZATION_API_ACCESS, ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD, THEME_FONT_ROLES, updateOrganizationModelsSchema, updateWorkspaceModelsSchema, templateKeepOffSchema, type OrganizationTheme, workspaceSettingsSchema, type OrganizationModels, type RerunTier, type TemplateKeepOff, type UpdateOrganizationModels, type UpdateWorkspaceModels, type WorkspaceSettings } from '@rerun/contracts'
+import { ADDON_MAX_QUANTITIES, linkTokenSchema, ORGANIZATION_API_ACCESS, ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD, THEME_FONT_ROLES, updateOrganizationModelsSchema, updateWorkspaceModelsSchema, templateKeepOffSchema, type OrganizationTheme, workspaceSettingsSchema, type OrganizationModels, type RerunTier, type TemplateKeepOff, type UpdateOrganizationModels, type UpdateWorkspaceModels, type WorkspaceSettings } from '@rerun/contracts'
 import { getLocale } from 'next-intl/server'
 import { z } from 'zod'
 
@@ -55,7 +55,6 @@ const emailSchema = z.string().max(320)
 const workspaceRoleSchema = z.union([z.enum(['admin', 'member']), z.guid()])
 const boxScopeSchema = z.enum(['all', 'assigned'])
 const teamRoleSchema = z.enum(['owner', 'admin'])
-const tokenSchema = z.string().min(1).max(100)
 const creditChangeSchema = z.object({ workspaceId: workspaceIdSchema, credits: z.number().int().min(1).max(MAX_CREDITS_PER_MOVEMENT), requestId: uuidSchema })
 const startingCreditSchema = creditChangeSchema.omit({ workspaceId: true }).optional()
 const hostnameSchema = z.string().max(300)
@@ -332,7 +331,7 @@ export async function removeOrganizationTeamMemberAction(userId: string): Promis
 
 // Whoever holds the link reads the name and the address it was sent to, like a workspace's invitation.
 export async function loadOrganizationInvitationAction(token: string): Promise<TeamInvitationView> {
-    const parsed = tokenSchema.safeParse(token)
+    const parsed = linkTokenSchema.safeParse(token)
     return parsed.success ? viewTeamInvitation(parsed.data) : { status: 'not_found' }
 }
 
@@ -340,7 +339,7 @@ export async function acceptOrganizationInvitationAction(token: string): Promise
     try {
         const account = await getAuthUser()
         if (!account?.email) throw new AuthorizationError('signInToAcceptInvitation')
-        return { ok: true, ...(await acceptTeamInvitation(account, tokenSchema.parse(token))) }
+        return { ok: true, ...(await acceptTeamInvitation(account, linkTokenSchema.parse(token))) }
     } catch (err) {
         return refused(err)
     }

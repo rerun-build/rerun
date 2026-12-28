@@ -325,7 +325,7 @@ export async function requireAgentWorkspaceId(agentId: string, key: PermissionKe
     if (!actor) throw new AuthorizationError(COWORKER_NOT_FOUND)
     const { access } = await assertAgentAccess(agentId, permissionBoxLevel(key) ?? 'use', actor)
     if (!canInBox(actorPermissions(actor), key, access)) throw new MissingPermissionError(key)
-    return workspaceId
+    return actor.workspaceId
 }
 
 type OwnedSession = { id: string; agent_id: string; engine_session_id: string | null; engine_agent_id: string | null; updated_at: string; owner_user_id: string | null; archived_at: string | null }
@@ -367,7 +367,7 @@ export function memberActor(workspaceId: number, userId: string): Promise<UserAc
 }
 
 async function readMemberActor(workspaceId: number, userId: string): Promise<UserActor | null> {
-    const { data: membership } = await selectMaybeSingleWithJoins(createServiceRoleClient(), 'workspace_members', ['role', 'role_id', 'box_scope', 'organization_staff'] as const, ROLE_OF_MEMBERSHIP, { user_id: userId, workspace_id: workspaceId })
+    const { data: membership } = await selectMaybeSingleWithJoins(createServiceRoleClient(), 'workspace_members', ['workspace_id', 'role', 'role_id', 'box_scope', 'organization_staff'] as const, ROLE_OF_MEMBERSHIP, { user_id: userId, workspace_id: workspaceId })
     if (!membership) return null
-    return { kind: 'user', userId, workspaceId, role: membership.role, boxScope: toBoxScope(membership.box_scope), organizationStaff: membership.organization_staff, roleId: membership.role_id, permissions: permissionsOfMembership(membership) }
+    return { kind: 'user', userId, workspaceId: membership.workspace_id, role: membership.role, boxScope: toBoxScope(membership.box_scope), organizationStaff: membership.organization_staff, roleId: membership.role_id, permissions: permissionsOfMembership(membership) }
 }

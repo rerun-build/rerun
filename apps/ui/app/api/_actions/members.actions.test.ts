@@ -611,3 +611,26 @@ describe('an invitation and the host it is opened on', () => {
         await expect(acceptInvitationAction('tok')).resolves.toEqual({ ok: true, workspaceId: WORKSPACE_ID })
     })
 })
+
+describe('an invitation link whose token is not a string', () => {
+    const NOT_STRINGS: unknown[] = [{ like: 't%' }, { gte: 't', lt: 'u' }, { neq: '' }, ['tok']]
+
+    it('is read as a link that does not exist, before any lookup', async () => {
+        mocks.getAuthUser.mockResolvedValue({ id: ME, email: 'new@acme.test', identities: [] })
+        for (const token of NOT_STRINGS) {
+            const db = database({ workspace_invitations: [pendingInvite(), pendingInvite({ id: 'accepted', token: 'tok-2', status: 'accepted' })], workspace_members: [member(ME)] })
+
+            await expect(loadInvitationAction(token as string)).resolves.toEqual({ status: 'not_found' })
+            await expect(joinedWorkspaceForInvitationAction(token as string)).resolves.toBeNull()
+            await expect(acceptInvitationAction(token as string)).resolves.toMatchObject({ ok: false, code: 'invitationNotFound' })
+            expect(db.chainsOn('workspace_invitations')).toHaveLength(0)
+        }
+    })
+
+    it('still opens with the token of the email', async () => {
+        mocks.getAuthUser.mockResolvedValue({ id: ME, email: 'new@acme.test', identities: [] })
+        database({ workspace_invitations: [pendingInvite()], workspaces: [{ id: WORKSPACE_ID, name: 'Acme', organization_id: null, max_seats: null }] })
+
+        await expect(loadInvitationAction('tok')).resolves.toEqual({ status: 'ok', email: 'new@acme.test', workspaceName: 'Acme' })
+    })
+})

@@ -17,7 +17,7 @@ import { opensOnHost } from '@/lib/workspace/host-workspace'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { getAuthUser } from '@/supabase/session/getServerSession'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
-import { legacyRoleOf, type MemberProfile, type MentionMember } from '@rerun/contracts'
+import { legacyRoleOf, linkTokenSchema, type MemberProfile, type MentionMember } from '@rerun/contracts'
 
 import { failure, failureOf, type ErrorCode } from '@/lib/i18n/action-error'
 import type { ActionResult } from './space.actions'
@@ -117,14 +117,16 @@ export type InvitationView =
     | { status: 'expired' }
 
 export async function loadInvitationAction(token: string): Promise<InvitationView> {
+    const parsed = linkTokenSchema.safeParse(token)
+    if (!parsed.success) return { status: 'not_found' }
     const supabase = createServiceRoleClient()
-    const { data: invite } = await selectMaybeSingle(supabase, 'workspace_invitations', ['email', 'status', 'expires_at', 'workspace_id'] as const, { token })
+    const { data: invite } = await selectMaybeSingle(supabase, 'workspace_invitations', ['email', 'status', 'expires_at', 'workspace_id'] as const, { token: parsed.data })
     if (!invite) return { status: 'not_found' }
 
     const [scope, { data: workspace }] = await Promise.all([requestHostScope(), selectMaybeSingle(supabase, 'workspaces', ['name', 'organization_id'] as const, { id: invite.workspace_id })])
     if (!opensOnHost(scope, workspace?.organization_id ?? null)) {
         if (scope?.organizationId) return { status: 'not_found' }
-        return { status: 'elsewhere', url: `${await workspaceAppUrl(invite.workspace_id)}/invite/${encodeURIComponent(token)}` }
+        return { status: 'elsewhere', url: `${await workspaceAppUrl(invite.workspace_id)}/invite/${encodeURIComponent(parsed.data)}` }
     }
 
     if (invite.status !== 'pending') return { status: 'unavailable' }
@@ -135,11 +137,13 @@ export async function loadInvitationAction(token: string): Promise<InvitationVie
 // The page is rendered again after the one that accepted (a refresh racing the sign-in navigation,
 // a reload): whoever it was meant for, already a member, is let in rather than told it was used.
 export async function joinedWorkspaceForInvitationAction(token: string): Promise<number | null> {
+    const parsed = linkTokenSchema.safeParse(token)
+    if (!parsed.success) return null
     const account = await getAuthUser()
     if (!account?.email) return null
 
     const supabase = createServiceRoleClient()
-    const { data: invite } = await selectMaybeSingle(supabase, 'workspace_invitations', ['workspace_id', 'email', 'status'] as const, { token })
+    const { data: invite } = await selectMaybeSingle(supabase, 'workspace_invitations', ['workspace_id', 'email', 'status'] as const, { token: parsed.data })
     if (!invite || invite.status !== 'accepted') return null
     if (!ownsEmail(account, invite.email)) return null
 
@@ -150,11 +154,13 @@ export async function joinedWorkspaceForInvitationAction(token: string): Promise
 // Whoever is signed in, with or without a workspace open: the one they join may be their first on this
 // host.
 export async function acceptInvitationAction(token: string): Promise<ActionResult<{ workspaceId: number }>> {
+    const parsed = linkTokenSchema.safeParse(token)
+    if (!parsed.success) return failure('invitationNotFound')
     const account = await getAuthUser()
     if (!account?.email) return failure('signInToAcceptInvitation')
 
     const supabase = createServiceRoleClient()
-    const { data: invite } = await selectMaybeSingle(supabase, 'workspace_invitations', INVITATION_COLUMNS, { token })
+    const { data: invite } = await selectMaybeSingle(supabase, 'workspace_invitations', INVITATION_COLUMNS, { token: parsed.data })
     if (!invite) return failure('invitationNotFound')
     const scope = await requestHostScope()
     if (scope) {
