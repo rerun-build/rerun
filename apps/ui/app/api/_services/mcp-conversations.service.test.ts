@@ -88,7 +88,7 @@ describe('reading conversations', () => {
         expect(out).toMatchObject({ total: 60, from: 10, before: 10 })
         expect(out.messages).toHaveLength(50)
         const last = out.messages[49]
-        expect(last).toMatchObject({ id: 'm59', text: 'line 59', toolCalls: [{ tool: 'web_search', input: '{"q":"x"}' }] })
+        expect(last).toMatchObject({ id: 'm59', text: 'line 59', toolCalls: [{ toolCallId: 't1', tool: 'web_search', input: '{"q":"x"}' }] })
         expect(last.toolCalls?.[0].result).toContain('[truncated]')
 
         await expect(dispatchConversationTool(MEMBER, 'read_conversation', { conversationId: 'conv-1', before: 10 })).resolves.toMatchObject({ from: 0, before: null })

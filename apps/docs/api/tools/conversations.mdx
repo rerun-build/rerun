@@ -38,7 +38,7 @@ Lists the conversations of a coworker, newest first, 200 per page.
 
 ## read_conversation
 
-Reads the messages of one conversation, oldest to newest: who wrote each one, when, its `text`, and the `toolCalls` of the coworker with a preview of their input and result. Each preview keeps its first 2,000 characters.
+Reads the messages of one conversation, oldest to newest: who wrote each one, when, its `text`, and the `toolCalls` of the coworker with a preview of their input and result. Each preview keeps its first 2,000 characters. A tool call carries its `toolCallId`: for a card, the same id as `request.id` and `answer.request_id` in its [outgoing webhooks](/api/outgoing-webhooks).
 
 <ParamField body="conversationId" type="string" required>
   From `list_conversations`, `search_conversations`, `list_pending_cards` or `send_message`.

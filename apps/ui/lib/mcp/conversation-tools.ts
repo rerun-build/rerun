@@ -35,7 +35,7 @@ export const CONVERSATION_TOOL_DEFS = [
     },
     {
         name: 'read_conversation',
-        description: `Read the messages of one conversation, oldest to newest: who wrote each one, when, its text, and the tools the coworker called with a preview of their input and result (each cut at 2,000 characters). The last ${DEFAULT_CONVERSATION_MESSAGES} messages by default; the answer carries \`before\` when older ones remain, to pass back for the page before.`,
+        description: `Read the messages of one conversation, oldest to newest: who wrote each one, when, its text, and the tools the coworker called with their \`toolCallId\` (the \`request.id\` of a card's webhook) and a preview of their input and result (each cut at 2,000 characters). The last ${DEFAULT_CONVERSATION_MESSAGES} messages by default; the answer carries \`before\` when older ones remain, to pass back for the page before.`,
         inputSchema: {
             type: 'object',
             properties: {

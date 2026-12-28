@@ -45,7 +45,7 @@ function messageView(message: HistoryMessage) {
     const text = message.parts.flatMap(part => (part.type === 'text' ? [part.text] : [])).join('\n\n')
     const toolCalls = message.parts.flatMap(part =>
         part.type.startsWith('tool-') && 'toolCallId' in part
-            ? [{ tool: part.toolName, state: part.state, input: truncateField(asJson(part.input)), ...(part.output !== undefined ? { result: truncateField(asJson(part.output)) } : {}), ...(part.errorText ? { error: truncateField(part.errorText) } : {}) }]
+            ? [{ toolCallId: part.toolCallId, tool: part.toolName, state: part.state, input: truncateField(asJson(part.input)), ...(part.output !== undefined ? { result: truncateField(asJson(part.output)) } : {}), ...(part.errorText ? { error: truncateField(part.errorText) } : {}) }]
             : []
     )
     return {
