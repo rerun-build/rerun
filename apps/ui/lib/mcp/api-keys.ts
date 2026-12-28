@@ -93,6 +93,14 @@ export async function authenticateApiKey(token: string): Promise<AuthenticatedAp
     }
 }
 
+// A key that still opens what it opened: not revoked nor expired, in the same workspace. Read again
+// by what a key started and keeps going without it, a voice call.
+export async function apiKeyStillActive(keyId: string, workspaceId: number): Promise<boolean> {
+    const { data } = await selectMaybeSingle(createServiceRoleClient(), 'api_keys', ['workspace_id', 'revoked_at', 'expires_at'] as const, { id: keyId })
+    if (!data || data.revoked_at || data.workspace_id !== workspaceId) return false
+    return !data.expires_at || Date.parse(data.expires_at) > Date.now()
+}
+
 export const MAX_ACTIVE_KEYS = 20
 export const MAX_KEY_NAME_LENGTH = 60
 

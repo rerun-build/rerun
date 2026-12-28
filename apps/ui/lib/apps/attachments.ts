@@ -117,6 +117,7 @@ const EXTENSION_BY_MIME: Record<string, string> = {
     'audio/wave': 'wav',
     'audio/webm': 'webm',
     'audio/flac': 'flac',
+    'audio/x-flac': 'flac',
     'image/jpeg': 'jpg',
     'image/png': 'png',
     'image/webp': 'webp',

@@ -24,7 +24,7 @@ vi.mock('./state', () => ({ loadForemanState: mocks.loadForemanState }))
 vi.mock('./surface.server', () => ({ resolveForemanSurface: mocks.resolveForemanSurface }))
 vi.mock('@/lib/brand/workspace', async () => ({ workspaceBrand: vi.fn(async () => (await import('@rerun/contracts')).RERUN_BRAND) }))
 
-const { sendForemanTurnAsMember } = await import('./member-turn')
+const { sendForemanTurnAsMember, startForemanTurnAsMember } = await import('./member-turn')
 
 const ADA: UserActor = { kind: 'user', userId: 'u-ada', workspaceId: 7, role: 'member', boxScope: 'all' }
 const CTX = { userId: 'u-ada', authUser: { is_anonymous: false }, workspace: { id: 7 }, role: 'member', boxScope: 'all', supabase: {} }
@@ -102,5 +102,17 @@ describe('sendForemanTurnAsMember', () => {
         const busy = (await mocks.sendTurn.mock.calls[0][0].answerBusy({ runId: 'run-0' })) as Response
         expect(busy.status).toBe(409)
         await expect(busy.json()).resolves.toEqual({ error: 'run_in_flight', runId: 'run-0' })
+    })
+
+    it("writes no preview for the pick-up of a call, which nobody said, and waits behind the turn it cut off", async () => {
+        const { CALL_PICK_UP_MARKER } = await import('@rerun/contracts')
+        mocks.engineSessionOf.mockResolvedValue(null)
+        const call = { id: 'call-1', thinking: 'off' as const, language: 'de' }
+        const { res } = await startForemanTurnAsMember(ADA, CALL_PICK_UP_MARKER, undefined, { call })
+        await res.body?.cancel()
+        expect(mocks.sendTurn.mock.calls[0][0]).toMatchObject({ preview: null, queued: true })
+
+        await sendForemanTurnAsMember(ADA, 'Plan my week')
+        expect(mocks.sendTurn.mock.calls[1][0]).toMatchObject({ preview: 'Plan my week', queued: false })
     })
 })

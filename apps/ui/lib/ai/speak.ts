@@ -8,6 +8,9 @@ const ELEVENLABS_MODEL = 'eleven_flash_v2_5'
 const ELEVENLABS_FORMAT = 'mp3_44100_64'
 const ELEVENLABS_SETTINGS = { stability: 0.45, similarity_boost: 0.8, style: 0, use_speaker_boost: true, speed: 1.05 }
 export const SPEAK_CONTEXT_CHARS = 300
+// A generation holds one of the hub's few places at ElevenLabs while it streams: one that hangs lets it
+// go well before undici's 300 s, and far later than any sentence takes.
+export const SPEECH_TIMEOUT_MS = 20_000
 // Rerun's ElevenLabs plan runs 6 generations at once and refuses the 7th (429), for every call of every
 // workspace: one place stays free for anything else on the same key.
 const ELEVENLABS_CONCURRENCY = 5

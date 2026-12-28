@@ -148,6 +148,7 @@ const TOOL_PERMISSIONS: Readonly<Record<string, PermissionKey>> = {
     delete_brain_skill: 'brain.approve',
 
     send_message: 'coworkers.use',
+    start_call: 'coworkers.use',
     answer_card: 'conversations.answer',
 
     add_vault_entry: 'apps.connect',

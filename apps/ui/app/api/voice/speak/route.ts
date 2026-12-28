@@ -1,5 +1,5 @@
 import { requireWorkspaceId } from '@/app/api/_auth/ownership'
-import { SPEAK_CONTEXT_CHARS, SpeechFailure, speechAvailable, speechStream, withSpeechSlot } from '@/lib/ai/speak'
+import { SPEAK_CONTEXT_CHARS, SPEECH_TIMEOUT_MS, SpeechFailure, speechAvailable, speechStream, withSpeechSlot } from '@/lib/ai/speak'
 import { callTokenValid } from '@/lib/voice/call-token'
 import { callSpeechLanguage, callVoiceById, speakQuerySchema } from '@rerun/contracts'
 
@@ -9,9 +9,6 @@ export const runtime = 'nodejs'
 // one generation, fanned out as it streams, so a sentence is paid for once.
 type Clip = { chunks: Uint8Array[]; done: boolean; failed: boolean; waiters: (() => void)[] }
 const CLIP_KEEP_MS = 30_000
-// A generation holds one of the hub's few places at ElevenLabs while it streams: one that hangs lets it
-// go well before undici's 300 s, and far later than any sentence takes.
-const SPEECH_TIMEOUT_MS = 20_000
 const clips = new Map<string, Clip>()
 
 function forget(key: string, clip: Clip): void {

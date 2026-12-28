@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, isCallPickUp, type VoiceCall } from '@rerun/contracts'
 
 import { actorFromContext, type UserActor } from '@/app/api/_auth/access'
 import { resolveAgentTarget, type AgentChatTarget } from '@/app/api/_services/chat.service'
@@ -22,6 +22,15 @@ export type MemberForemanTurn = { target: AgentChatTarget; runId: string; conver
 // chat would send, in a conversation of their own (a new thread, or one of theirs to continue).
 // Nothing streams back: the caller reads the run once it ends.
 export async function sendForemanTurnAsMember(actor: UserActor, message: string, conversationId?: string): Promise<MemberForemanTurn> {
+    const { res, ...turn } = await startForemanTurnAsMember(actor, message, conversationId)
+    // The engine buffers the run on its side: leaving the stream reads as one reader leaving.
+    discardBody(res)
+    return turn
+}
+
+// The same turn with its stream still open in `res`. `call`: a turn of a voice call, which waits
+// behind the turn it cut off rather than failing on it.
+export async function startForemanTurnAsMember(actor: UserActor, message: string, conversationId?: string, { call, signal }: { call?: VoiceCall; signal?: AbortSignal } = {}): Promise<MemberForemanTurn & { res: Response }> {
     if (!(await workspaceHasChiefOfStaff(actor.workspaceId))) throw new Error('This workspace has no Chief of Staff: talk to one of its coworkers instead.')
     const ctx = await memberContext(actor.workspaceId, actor.userId)
     if (!ctx || ctx.authUser.is_anonymous) throw new Error('The member who created this key is no longer in the workspace.')
@@ -42,12 +51,14 @@ export async function sendForemanTurnAsMember(actor: UserActor, message: string,
         text: message,
         sender: ctx,
         author: await messageAuthorOf(ctx),
-        queued: false,
-        engine: () => foremanTurnParams(ctx, state, target, { source: 'api', typed: true }),
+        queued: !!call,
+        signal,
+        engine: () => foremanTurnParams(ctx, state, target, { source: 'api', typed: true, call }),
         conversationId: sessionId,
         engineSessionId: existing?.engineSessionId ?? undefined,
         log: 'agent=foreman source=api',
-        preview: message,
+        // The pick-up is nobody's message: the line under the conversation waits for the greeting.
+        preview: isCallPickUp(message) ? null : message,
         // Tailing the run in flight, as the browser's chat does, would hand back that run's answer
         // as the answer to this message, and drop this one.
         answerBusy: async busy => Response.json({ error: 'run_in_flight', runId: busy?.runId ?? null }, { status: 409 }),
@@ -64,8 +75,9 @@ export async function sendForemanTurnAsMember(actor: UserActor, message: string,
         throw new Error(body?.error ?? `The Chief of Staff could not be reached (${res.status}).`)
     }
     const runId = res.headers.get('x-run-id')
-    // The engine buffers the run on its side: leaving the stream reads as one reader leaving.
-    discardBody(res)
-    if (!runId) throw new Error('The engine accepted the message but did not return a run id.')
-    return { target, runId, conversationId: res.headers.get('x-session-id') ?? sessionId }
+    if (!runId) {
+        discardBody(res)
+        throw new Error('The engine accepted the message but did not return a run id.')
+    }
+    return { target, res, runId, conversationId: res.headers.get('x-session-id') ?? sessionId }
 }

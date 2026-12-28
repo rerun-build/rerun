@@ -480,6 +480,23 @@ export const AGENT_TOOL_DEFS = [
         },
     },
     {
+        name: 'start_call',
+        description:
+            'Open a live voice call with a coworker, or with the Chief of Staff (agentId "' +
+            FOREMAN_AGENT_ID +
+            '"), for an app of your own to talk through over HTTP: the same call as in the Rerun mobile app, in the same conversation. It answers a `token` (2 hours) and three URLs, each called with `Authorization: Bearer <token>`. POST `turn` with an empty body first: the coworker picks up and greets. Add ?conversationId= with the conversationId of that first `turn` event to every later turn, so the call keeps its conversation if Rerun restarts. Then POST `turn` with the recording of what the caller said (wav, mp3, m4a, webm, ogg or flac, under 10 MB, its format named by ?format= or the Content-Type), or with JSON {"text"} when your app transcribes itself. Each turn answers a stream of server-sent events: `heard` (what was understood), `turn` (conversationId, runId), then for each sentence of the answer `sentence` (index, text) followed by its voice in `audio` events (index, base64 MP3), and `done` (status) last. `speech` false means this server has no voice for the language of the call: read the sentences with your own. POST `interrupt` when the caller talks over the coworker, or simply send the next turn: the answer in flight stops and its run is cancelled. POST `end` to hang up. The conversation, titled "Call", shows in the Rerun app. Two calls at most are open at once in a workspace.',
+        inputSchema: {
+            type: 'object',
+            properties: {
+                agentId: { type: 'string', description: `A coworker's id, or "${FOREMAN_AGENT_ID}" for the Chief of Staff.` },
+                sessionId: { type: 'string', description: 'Continue this conversation, as send_message takes it. Omit to open a new one.' },
+                language: { type: 'string', description: 'The language the call is held in, e.g. "de" or "fr-CA". Default: the language of the member who created this key.' },
+                voice: { type: 'string', description: 'A voice id among the `voices` this call answers for its language. Default: the first one.' },
+            },
+            required: ['agentId'],
+        },
+    },
+    {
         name: 'list_runs',
         description: 'Recent executions of a coworker, newest first: status, what triggered them and who started them (`starter`), model, tokens (as in get_run: the cache and reasoning ones are parts of inputTokens and outputTokens), cost and error. Use it to see whether a scheduled task or a message actually did anything.',
         inputSchema: {

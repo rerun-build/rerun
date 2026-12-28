@@ -1,9 +1,7 @@
-import { agentKindPolicy, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, parseHitlReply, reportBestEffortFailure, sleep } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, reportBestEffortFailure, sleep } from '@rerun/contracts'
 import { z } from 'zod'
 
-import { assertAgentInWorkspace, assertRunInReach, coworkerRowIdsOf, runSessionsInReach, type Actor } from '@/app/api/_auth/access'
-import { personRunIn, personRunParams } from '@/app/api/_auth/permissions'
-import { refusedAsArchived, startChat } from '@/lib/chat/start-chat'
+import { assertRunInReach, coworkerRowIdsOf, runSessionsInReach, type Actor } from '@/app/api/_auth/access'
 import { waitingCardIn } from '@/lib/foreman/inbox-tools'
 import { sendForemanTurnAsMember } from '@/lib/foreman/member-turn'
 import { conversationUrl, webhookOrigin } from '@/lib/webhooks/payload'
@@ -13,14 +11,10 @@ import { mcpArg, parseArgs } from '@/lib/mcp/args'
 import { memberBehindKey } from '@/lib/mcp/member'
 import { projectOrigin, projectRun, projectStarter } from '@/lib/mcp/run-projection'
 import { truncateField } from '@/lib/mcp/truncate'
-import { turnRulesFor } from '@/lib/workspace/features.server'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
-import { approverOnlyRefusal, refusedForApprover, startPastDepartedApprover } from '../approver.service'
-import { ensureSessionRow, resolveAgentTarget } from '../chat.service'
-import { recordSessionParticipant } from '../notification-audience.service'
+import { resolveAgentTarget } from '../chat.service'
 import type { AccountToolHandler } from './context'
+import { startCoworkerTurn } from './coworker-turn'
 import { discardBody } from '@/lib/net/discard-body'
 
 const RUN_POLL_INTERVAL_MS = 2000
@@ -33,8 +27,6 @@ const MAX_WAIT_SECONDS = 150
 // A Claude or ChatGPT subscription runs its whole turn as one step: its steps, tokens and output
 // land when the turn ends, while each tool call is written as it finishes (RER-1097).
 const RUNNING_NOTE = 'Still running. On a Claude or ChatGPT subscription, steps, tokens and output are written when the turn ends: toolCallsSoFar and lastToolCallAt show its progress until then.'
-
-const ARCHIVED_CONVERSATION = 'This conversation is archived: restore it with restore_conversation before sending to it, or start a new one without sessionId.'
 
 // A card fills in only in the Rerun app, while the coworker's last message still points to "the card
 // below": a caller outside the app saw no card, and the user went round in circles (RER-1170). The
@@ -85,12 +77,6 @@ async function messageChiefOfStaff(actor: Actor, message: string, sessionId: str
     }
 }
 
-// The engine session a key continues, read by its row: a machine that predates archiving would take it.
-async function conversationArchivedOn(agentId: string, engineSessionId: string): Promise<boolean> {
-    const { data } = await selectMaybeSingle(createServiceRoleClient(), 'sessions', ['archived_at'] as const, { agent_id: agentId, engine_session_id: engineSessionId })
-    return !!data?.archived_at
-}
-
 const sendMessageArgs = z.object({
     agentId: mcpArg.required('agentId'),
     message: mcpArg.required('message'),
@@ -105,30 +91,10 @@ export const runTools: Record<string, AccountToolHandler> = {
         const { agentId, message, sessionId: continued, waitSeconds } = parseArgs(sendMessageArgs, args)
         if (agentId === FOREMAN_AGENT_ID) return await messageChiefOfStaff(actor, message, continued, waitSeconds)
 
-        const [{ conn, engineAgentId, access }, person, recipient, { privateSetup }] = await Promise.all([resolveAgentTarget(agentId, parseHitlReply(message) ? 'conversations.answer' : 'coworkers.use', actor), personRunParams(actor), assertAgentInWorkspace(agentId, 'use', actor), turnRulesFor(actor)])
-        // Its conversations are each member's own: they go through the door that opens one of the member's.
-        if (agentKindPolicy(recipient.kind).conversations === 'per-member') throw new Error(`Talk to the ${FOREMAN_DISPLAY_NAME} with agentId "${FOREMAN_AGENT_ID}".`)
-
-        if (continued && (await conversationArchivedOn(agentId, continued))) throw new Error(ARCHIVED_CONVERSATION)
-        const res = await startPastDepartedApprover(conn, engineAgentId, () => startChat(conn, engineAgentId, { message, sessionId: continued, source: 'api', ...personRunIn(person, access), ...(privateSetup ? { privateSetup } : {}) }, null))
-        if (await refusedAsArchived(res)) throw new Error(ARCHIVED_CONVERSATION)
-        const awaited = await refusedForApprover(res)
-        if (awaited) {
-            discardBody(res)
-            throw new Error(`${(await approverOnlyRefusal(awaited, conn.workspaceId)).error} They answer the card with answer_card; nothing else goes into this conversation until then.`)
-        }
-        if (!res.ok) throw new Error(`The coworker could not be reached: ${res.status} ${await res.text().catch(() => '')}`.trim())
-
-        const runId = res.headers.get('x-run-id')
-        const sessionId = res.headers.get('x-session-id')
+        const { conn, engineAgentId, res, runId, sessionId, conversationId } = await startCoworkerTurn(actor, agentId, message, continued, followerId)
         // The engine buffers the run's stream on its side, so dropping the response here
         // reads as one subscriber leaving: the agent keeps working either way.
         discardBody(res)
-        if (!runId) throw new Error('The engine accepted the message but did not return a run id.')
-        // Same reason as the foreman's setup hand-over: /chat announces no session, so without
-        // this the conversation never shows up in the agent's chat.
-        const conversationId = sessionId ? await ensureSessionRow(agentId, sessionId, message, { source: 'api', status: 'working' }) : null
-        if (conversationId) await recordSessionParticipant(conversationId, followerId)
 
         const run = await waitForRun(conn, engineAgentId, runId, waitSeconds)
         return {

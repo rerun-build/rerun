@@ -17,6 +17,8 @@ export type AccountToolContext = {
     args: Record<string, unknown>
     // The member who follows what the call starts, null when nobody should.
     followerId: string | null
+    // The workspace API key the call came with, null from the Chief of Staff or an organization.
+    apiKeyId?: string | null
     // The AI connections of the machine as the workspace sees them, its organization's catalog and
     // brand included.
     listConnections: (conn: EngineConnection) => Promise<BoxConnectionsList>

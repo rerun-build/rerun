@@ -7,7 +7,7 @@ import { dispatchAccountTool } from '@/app/api/_services/mcp-account.service'
 import { joinOrganizationWorkspaceAsStaff } from '@/ee/services/organization-staff.service'
 import type { OrganizationContext } from '@/ee/services/organization-context.service'
 import { EngineRequestError, engineRefusal } from '@/lib/engine/client/errors'
-import { ACCOUNT_TOOL_DEFS } from '@/lib/mcp/account-tools'
+import { ACCOUNT_TOOL_DEFS, API_KEY_ONLY_TOOLS } from '@/lib/mcp/account-tools'
 import { scopeRefusal, TOOL_ACCESS, withoutCredentialUrls } from '@/lib/mcp/key-access'
 import { LIBRARY_TOOL_DEFS } from '@/lib/mcp/library-tools'
 import { OrganizationApiFailure } from './errors'
@@ -23,7 +23,7 @@ type AccountToolDef = (typeof ACCOUNT_TOOL_DEFS)[number]
 // done through the API.
 export const ORGANIZATION_AUDIT_CALL = { source: 'api', by: { kind: 'organization' } satisfies AuditBy } as const
 
-export const WORKSPACE_TOOL_DEFS: readonly AccountToolDef[] = ACCOUNT_TOOL_DEFS.filter(def => !TEMPLATE_TOOLS.has(def.name) && TOOL_ACCESS[def.name])
+export const WORKSPACE_TOOL_DEFS: readonly AccountToolDef[] = ACCOUNT_TOOL_DEFS.filter(def => !TEMPLATE_TOOLS.has(def.name) && !API_KEY_ONLY_TOOLS.has(def.name) && TOOL_ACCESS[def.name])
 
 const WORKSPACE_TOOLS = new Set<string>(WORKSPACE_TOOL_DEFS.map(def => def.name))
 

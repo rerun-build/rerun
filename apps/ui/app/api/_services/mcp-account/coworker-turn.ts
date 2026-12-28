@@ -1,0 +1,60 @@
+import { agentKindPolicy, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, parseHitlReply, type VoiceCall } from '@rerun/contracts'
+
+import { assertAgentInWorkspace, type Actor } from '@/app/api/_auth/access'
+import { personRunIn, personRunParams } from '@/app/api/_auth/permissions'
+import { QUEUED_RETRY_DELAYS_MS, refusedAsArchived, startChat } from '@/lib/chat/start-chat'
+import type { EngineConnection } from '@/lib/engine/types'
+import { discardBody } from '@/lib/net/discard-body'
+import { turnRulesFor } from '@/lib/workspace/features.server'
+import { createServiceRoleClient } from '@/supabase/serviceRole'
+import { selectMaybeSingle } from '@/supabase/supabase-helpers'
+
+import { approverOnlyRefusal, refusedForApprover, startPastDepartedApprover } from '../approver.service'
+import { ensureSessionRow, resolveAgentTarget } from '../chat.service'
+import { recordSessionParticipant } from '../notification-audience.service'
+
+const ARCHIVED_CONVERSATION = 'This conversation is archived: restore it with restore_conversation before sending to it, or start a new one without sessionId.'
+
+// The engine session a key continues, read by its row: a machine that predates archiving would take it.
+async function conversationArchivedOn(agentId: string, engineSessionId: string): Promise<boolean> {
+    const { data } = await selectMaybeSingle(createServiceRoleClient(), 'sessions', ['archived_at'] as const, { agent_id: agentId, engine_session_id: engineSessionId })
+    return !!data?.archived_at
+}
+
+// `res` still holds the run's stream: a caller that does not read it lets it go with discardBody.
+// `sessionId` is the engine's, the one that continues the conversation; `conversationId` the row the
+// app opens it by.
+export type CoworkerTurn = { conn: EngineConnection; engineAgentId: string; res: Response; runId: string; sessionId: string | null; conversationId: string | null }
+
+// `call`: a turn of a voice call, which waits behind the turn it cut off rather than failing on it.
+// `title`: the name of the conversation it opens, when it should not be named after the message.
+type TurnOptions = { call?: VoiceCall; title?: string; signal?: AbortSignal }
+
+// A message an API key sends to a coworker other than the Chief of Staff, as its member would send it.
+export async function startCoworkerTurn(actor: Actor, agentId: string, message: string, continued: string | undefined, followerId: string | null, { call, title, signal }: TurnOptions = {}): Promise<CoworkerTurn> {
+    const [{ conn, engineAgentId, access }, person, recipient, { privateSetup }] = await Promise.all([resolveAgentTarget(agentId, parseHitlReply(message) ? 'conversations.answer' : 'coworkers.use', actor), personRunParams(actor), assertAgentInWorkspace(agentId, 'use', actor), turnRulesFor(actor)])
+    // Its conversations are each member's own: they go through the door that opens one of the member's.
+    if (agentKindPolicy(recipient.kind).conversations === 'per-member') throw new Error(`Talk to the ${FOREMAN_DISPLAY_NAME} with agentId "${FOREMAN_AGENT_ID}".`)
+
+    if (continued && (await conversationArchivedOn(agentId, continued))) throw new Error(ARCHIVED_CONVERSATION)
+    const res = await startPastDepartedApprover(conn, engineAgentId, () => startChat(conn, engineAgentId, { message, sessionId: continued, source: 'api', ...(call && { call }), ...personRunIn(person, access), ...(privateSetup ? { privateSetup } : {}) }, call ? QUEUED_RETRY_DELAYS_MS : null, { signal }))
+    if (await refusedAsArchived(res)) throw new Error(ARCHIVED_CONVERSATION)
+    const awaited = await refusedForApprover(res)
+    if (awaited) {
+        discardBody(res)
+        throw new Error(`${(await approverOnlyRefusal(awaited, conn.workspaceId)).error} They answer the card with answer_card; nothing else goes into this conversation until then.`)
+    }
+    if (!res.ok) throw new Error(`The coworker could not be reached: ${res.status} ${await res.text().catch(() => '')}`.trim())
+
+    const runId = res.headers.get('x-run-id')
+    const sessionId = res.headers.get('x-session-id')
+    if (!runId) {
+        discardBody(res)
+        throw new Error('The engine accepted the message but did not return a run id.')
+    }
+    // Same reason as the foreman's setup hand-over: /chat announces no session, so without
+    // this the conversation never shows up in the agent's chat.
+    const conversationId = sessionId ? await ensureSessionRow(agentId, sessionId, title ?? message, { source: 'api', status: 'working' }) : null
+    if (conversationId) await recordSessionParticipant(conversationId, followerId)
+    return { conn, engineAgentId, res, runId, sessionId, conversationId }
+}

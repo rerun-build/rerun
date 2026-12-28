@@ -121,7 +121,7 @@ export async function handleAccountMcp(req: Request, token: string, { importOnly
         if (retryAfter !== null) return rpcResult(id, { content: [{ type: 'text', text: JSON.stringify({ error: tooManyCalls(retryAfter) }) }], isError: true })
         try {
             if (isImportKey(key)) assertImportCall(key, name, args)
-            const out = withoutCredentialUrls(key, name, await withAuditCall({ source: 'api', ...(key.createdByUserId ? {} : { by: { kind: 'apiKey', keyId: key.keyId, name: key.name } }) }, () => dispatchAccountTool(actor, name, args, { actorUserId: key.createdByUserId })))
+            const out = withoutCredentialUrls(key, name, await withAuditCall({ source: 'api', ...(key.createdByUserId ? {} : { by: { kind: 'apiKey', keyId: key.keyId, name: key.name } }) }, () => dispatchAccountTool(actor, name, args, { actorUserId: key.createdByUserId, apiKeyId: key.keyId })))
             if (isImportKey(key) && name === 'create_agent') await bindCreatedAgent(key, out)
             const text = JSON.stringify(out)
             // Backstop under the per-field limits the handlers apply. A tool result stays in the

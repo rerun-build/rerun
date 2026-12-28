@@ -59,6 +59,7 @@ export const TOOL_ACCESS: Readonly<Record<string, ToolClass>> = {
     install_template: write('coworkers'),
 
     send_message: destroy('conversations'),
+    start_call: destroy('conversations'),
     list_runs: read('conversations'),
     get_run: read('conversations'),
     list_conversations: read('conversations'),

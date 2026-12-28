@@ -23,3 +23,6 @@ import { VAULT_TOOL_DEFS } from './vault-tools'
 export const ACCOUNT_TOOL_DEFS = [...AGENT_TOOL_DEFS, ...KNOWLEDGE_TOOL_DEFS, ...CONVERSATION_TOOL_DEFS, ...PUBLISH_TOOL_DEFS, ...LIBRARY_TOOL_DEFS, ...VAULT_TOOL_DEFS, ...SHARE_TOOL_DEFS]
 
 export const ACCOUNT_TOOL_NAMES = ACCOUNT_TOOL_DEFS.map(t => t.name)
+
+// What only a workspace's own API key opens: a voice call talks on with a token tied to that key.
+export const API_KEY_ONLY_TOOLS: ReadonlySet<string> = new Set(['start_call'])
