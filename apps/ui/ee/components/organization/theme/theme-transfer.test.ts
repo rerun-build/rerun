@@ -21,6 +21,13 @@ describe('readShadcnTheme', () => {
         })
     })
 
+    it('reads a value whatever the spaces around its colon, in linear time', () => {
+        expect(readShadcnTheme(':root { --radius :   0.5rem ; --background:#fff; }')).toEqual({ light: { radius: '0.5rem', background: '#fff' }, dark: {} })
+        const started = performance.now()
+        readShadcnTheme(`:root { --radius:${' '.repeat(60_000)}x }`)
+        expect(performance.now() - started).toBeLessThan(250)
+    })
+
     it('finds nothing in text that has neither block', () => {
         expect(readShadcnTheme('body { color: red }')).toBeNull()
     })

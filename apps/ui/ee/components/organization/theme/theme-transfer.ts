@@ -5,7 +5,7 @@ const BLOCK = (selector: string) => new RegExp(`${selector}\\s*\\{([^}]*)\\}`)
 
 function sideOf(block: string | undefined): ThemeSide {
     const side: ThemeSide = {}
-    for (const [, name, value] of block?.matchAll(/--([\w-]+)\s*:\s*([^;]+);/g) ?? []) if (KNOWN.has(name)) side[name] = value.trim()
+    for (const [, name, value] of block?.matchAll(/--([\w-]+)\s*:([^;]+);/g) ?? []) if (KNOWN.has(name)) side[name] = value.trim()
     return side
 }
 

@@ -94,8 +94,11 @@ async function organizationsOfWorkspaces(supabase: Client, workspaceIds: number[
 
 function senderName(email: ReceivedEmail): string | null {
     const from = email.headers.from ?? email.from
-    const name = from.match(/^\s*"?([^"<]*?)"?\s*</)?.[1]?.trim()
-    return name || null
+    const angle = from.indexOf('<')
+    if (angle < 0) return null
+    const display = from.slice(0, angle).trim()
+    const name = display.slice(display.startsWith('"') ? 1 : 0, display.length > 1 && display.endsWith('"') ? -1 : undefined)
+    return (!name.includes('"') && name.trim()) || null
 }
 
 async function ensureTrigger(supabase: Client, conn: EngineConnection, agent: Recipient, stale: boolean): Promise<{ slug: string; token: string }> {

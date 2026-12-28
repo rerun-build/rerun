@@ -85,18 +85,34 @@ function unescapeLetters(css: string): string {
 // nor pulls another sheet in: no `@import`, no `url()` but Rerun's own files and inline images, no
 // `image-set()` (it takes bare strings), and no `<` (nothing to close a <style> with).
 export function sanitizeThemeCss(css: string, allowedUrl: (url: string) => boolean = onlyData): string {
+    // `<` and NUL go before the escapes are read, and what goes after leaves a space: nothing dropped joins
+    // its two sides into a new escape, so the checks below read the text as it will be served.
+    const plain = unescapeLetters(css.slice(0, THEME_CSS_MAX_LENGTH).replace(/[<\u0000]/g, ''))
+        .replace(/\/\*[\s\S]*?(\*\/|$)/g, ' ')
+        .replace(/@import[^;]*(;|$)/gi, ' ')
+        .replace(/(?:-webkit-)?image-set\s*\(/gi, 'invalid(')
     // The addresses kept are set aside while every other `url(` is broken, then put back.
     const kept: string[] = []
-    const cleaned = unescapeLetters(css.slice(0, THEME_CSS_MAX_LENGTH))
-        .replace(/\/\*[\s\S]*?(\*\/|$)/g, '')
-        .replace(/@import[^;]*(;|$)/gi, '')
-        .replace(/(?:-webkit-)?image-set\s*\(/gi, 'invalid(')
-        .replace(/\u0000/g, '')
-        .replace(/url\s*\(\s*(['"]?)([^'")]*)\1\s*\)/gi, (match, _quote, url: string) => (isDataUrl(url.trim()) || allowedUrl(url.trim()) ? `\u0000${kept.push(match.replace(/</g, '')) - 1}\u0000` : 'none'))
+    const closed = plain.lastIndexOf(')') + 1
+    const cleaned = (
+        plain.slice(0, closed).replace(/url\s*\(([^)]*)\)/gi, (match, body: string) => {
+            const url = urlOf(body)
+            if (url === null) return match
+            return isDataUrl(url) || allowedUrl(url) ? `\u0000${kept.push(match) - 1}\u0000` : 'none'
+        }) + plain.slice(closed)
+    )
         .replace(/url\s*\(/gi, 'invalid(')
-        .replace(/</g, '')
         .replace(/\u0000(\d+)\u0000/g, (_match, index: string) => kept[Number(index)])
     return cleaned.trim()
+}
+
+// The address of `url(…)`, bare or between two quotes of a kind; null when its quotes do not pair.
+function urlOf(body: string): string | null {
+    const inner = body.trim()
+    const quote = inner[0]
+    const quoted = (quote === '"' || quote === "'") && inner.length > 1 && inner.endsWith(quote)
+    const url = quoted ? inner.slice(1, -1) : inner
+    return /['"]/.test(url) ? null : url.trim()
 }
 
 // The public address of the files Rerun keeps for its organizations, the only place a sheet may point to.

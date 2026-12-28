@@ -25,6 +25,29 @@ describe('htmlToText', () => {
     it('joins the text around an inline tag', () => {
         expect(htmlToText('a<b>c</b>d')).toBe('acd')
     })
+
+    it('reads on past an element that is never closed', () => {
+        expect(htmlToText('<p>One</p><style>.a{}<p>Two</p>')).toBe('One\n.a{}Two')
+        expect(htmlToText('<a href="https://acme.com">Acme <p>Next</p>', { links: true })).toBe('Acme Next')
+        expect(htmlToText('<a name="top">Top</a> <a href="https://acme.com">Acme</a>', { links: true })).toBe('Top Acme (https://acme.com)')
+    })
+})
+
+// Sizes that take a reading which is not linear one to seven seconds, yet still let it end.
+describe('reads in linear time', () => {
+    it.each([
+        ['a run of <', () => htmlToText('<'.repeat(60_000))],
+        ['a run of <li', () => htmlToText('<li'.repeat(20_000))],
+        ['a run of <style> never closed', () => htmlToText('<style>'.repeat(30_000))],
+        ['a run of links never closed', () => htmlToText('<a href="x">'.repeat(1_500), { links: true })],
+        ['a run of link openings', () => htmlToText('<a href="'.repeat(220), { links: true })],
+        ['a run of < to flatten', () => stripHtml('<'.repeat(60_000))],
+        ['a run of <script> never closed', () => stripHtml('<script>'.repeat(25_000))],
+    ])('%s', (_name, read) => {
+        const started = performance.now()
+        read()
+        expect(performance.now() - started).toBeLessThan(250)
+    })
 })
 
 describe('stripHtml', () => {

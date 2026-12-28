@@ -248,3 +248,32 @@ describe('a mail to a coworker’s address', () => {
         expect(engine.fires).toHaveLength(0)
     })
 })
+
+describe('the name of the sender', () => {
+    const nameOf = async (from: string) => {
+        mail.headers = { from }
+        engine.fires.length = 0
+        await handleReceivedEmail(world([nora()]).client, EVENT)
+        return JSON.parse(engine.fires[0].payload.body).from.name as string | null
+    }
+
+    it.each([
+        ['"Jane Doe" <jane@acme.com>', 'Jane Doe'],
+        ['Jane Doe <jane@acme.com>', 'Jane Doe'],
+        ['  "Jane Doe"   <jane@acme.com>', 'Jane Doe'],
+        ['"Jane Doe <jane@acme.com>', 'Jane Doe'],
+        ['jane@acme.com', null],
+        ['<jane@acme.com>', null],
+        ['"" <jane@acme.com>', null],
+        ['"Jane "JD" Doe" <jane@acme.com>', null],
+    ])('reads %s as %s', async (from, name) => {
+        expect(await nameOf(from)).toBe(name)
+    })
+
+    it('reads a long header in linear time', async () => {
+        const started = performance.now()
+        expect(await nameOf(`${' '.repeat(3000)}x`)).toBeNull()
+        expect(await nameOf(`${'\r\n '.repeat(1000)}x`)).toBeNull()
+        expect(performance.now() - started).toBeLessThan(250)
+    })
+})
