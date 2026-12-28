@@ -1,7 +1,6 @@
 'use server'
 
 import { parsePhoneNumberFromString } from 'libphonenumber-js/min'
-import { cookies, headers } from 'next/headers'
 import type { User } from '@supabase/supabase-js'
 
 import { AuthorizationError } from '@/app/api/_auth/ownership'
@@ -18,9 +17,9 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { getAuthUser } from '@/supabase/session/getServerSession'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import type { Database } from '@/app/api/database.types'
-import { isStableLocale, LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE, PSEUDO_LOCALE, type Locale } from '@rerun/i18n'
+import { isStableLocale, PSEUDO_LOCALE, type Locale } from '@rerun/i18n'
 import { failure, failureOf } from '@/lib/i18n/action-error'
-import { requestHost } from '@/lib/request-host'
+import { writeLocaleCookie } from '@/lib/i18n/locale-cookie.server'
 import type { ActionResult } from './space.actions'
 
 const USER_AVATARS_BUCKET = 'user-avatars'
@@ -76,11 +75,7 @@ export async function updateMyLocaleAction(params: { locale: Locale | typeof PSE
             if (metadataError) throw new Error(metadataError.message)
         }
 
-        const cookieStore = await cookies()
-        const host = (requestHost(await headers()) ?? '').split(':')[0]
-        const domain = host.endsWith('rerun.build') ? '.rerun.build' : undefined
-        if (locale === null) cookieStore.set(LOCALE_COOKIE, '', { path: '/', maxAge: 0, domain })
-        else cookieStore.set(LOCALE_COOKIE, locale, { path: '/', maxAge: LOCALE_COOKIE_MAX_AGE, sameSite: 'lax', domain })
+        await writeLocaleCookie(locale)
         return { ok: true }
     } catch (err) {
         return failureOf(err, 'changeLanguageFailed')

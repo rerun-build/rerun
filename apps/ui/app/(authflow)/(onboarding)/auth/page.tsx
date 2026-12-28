@@ -2,6 +2,7 @@ import { AuthTerms } from '@/components/auth/AuthShell'
 import { RerunOnly } from '@/components/brand/RerunOnly'
 import { OnboardingHeading, OnboardingPage, OnboardingStepLayout } from '@/components/onboarding/OnboardingPage'
 import { LazyShowcase } from '@/components/onboarding/panels/LazyPanels'
+import { SignInSettingsMenu } from '@/components/onboarding/SignInSettingsMenu'
 import { TrustStrip } from '@/components/onboarding/TrustStrip'
 import { AgencySubtitle } from '@/ee/components/organization/start/AgencySubtitle'
 import { LazyAgencyShowcase } from '@/ee/components/organization/start/LazyAgencyShowcase'
@@ -16,6 +17,7 @@ import { detectInAppBrowser } from '@/lib/in-app-browser'
 import { ORGANIZATIONS_ENABLED } from '@rerun/cloud/organizations'
 import { readUserCount } from '@rerun/cloud/testimonials.server'
 import { detectMobileOs, isWhiteLabel } from '@rerun/contracts'
+import { isStableLocale, LOCALE_COOKIE } from '@rerun/i18n'
 import { getTranslations } from 'next-intl/server'
 import { cookies, headers } from 'next/headers'
 import { Suspense } from 'react'
@@ -32,7 +34,9 @@ export default async function AuthPage({ searchParams }: { searchParams: Promise
     const invitedOnly = isWhiteLabel(await getBrand())
     const search = await searchParams
     const moved = invitedOnly && search[MOVED_PARAM] !== undefined
-    const referrer = invitedOnly ? null : await referrerOfCode((await cookies()).get(REFERRAL_COOKIE)?.value)
+    const cookieStore = await cookies()
+    const chosenLocale = cookieStore.get(LOCALE_COOKIE)?.value
+    const referrer = invitedOnly ? null : await referrerOfCode(cookieStore.get(REFERRAL_COOKIE)?.value)
     const userCount = invitedOnly ? 0 : await readUserCount()
     // An agency on its way from the white label page to its organization's form.
     const agency = ORGANIZATIONS_ENABLED && !invitedOnly ? agencyOfferOf(typeof search.next === 'string' ? search.next : null) : null
@@ -41,6 +45,7 @@ export default async function AuthPage({ searchParams }: { searchParams: Promise
     return (
         <OnboardingPage
             stepKey="signin"
+            corner={<SignInSettingsMenu language={isStableLocale(chosenLocale) ? chosenLocale : null} className="ms-auto" />}
             panel={agency ? <LazyAgencyShowcase offer={agency} /> : <LazyShowcase />}
             brandPanel={invitedOnly}
             footer={
