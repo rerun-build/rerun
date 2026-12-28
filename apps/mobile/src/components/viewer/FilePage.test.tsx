@@ -1,7 +1,8 @@
-import { render, screen } from '@testing-library/react-native'
+import { act, render, screen } from '@testing-library/react-native'
 import { Platform } from 'react-native'
 
 import { FilePage } from '@/components/viewer/FilePage'
+import { claimSound } from '@/lib/one-sound'
 
 jest.mock('react-native-safe-area-context', () => jest.requireActual('react-native-safe-area-context/jest/mock').default)
 jest.mock('react-native-webview', () => {
@@ -16,24 +17,79 @@ jest.mock('expo-file-system', () => ({
     },
 }))
 
+let mockPlayerStatus: { status: string; error?: { message: string } } = { status: 'readyToPlay' }
+jest.mock('expo-video', () => {
+    const { View: MockView } = jest.requireActual('react-native')
+    return {
+        useVideoPlayer: () => ({
+            play: jest.fn(),
+            pause: jest.fn(),
+            addListener: (_event: string, listener: (payload: typeof mockPlayerStatus) => void) => {
+                const timer = setTimeout(() => listener(mockPlayerStatus))
+                return { remove: () => clearTimeout(timer) }
+            },
+        }),
+        VideoView: () => <MockView testID="video-view" />,
+    }
+})
+
+beforeEach(() => {
+    mockPlayerStatus = { status: 'readyToPlay' }
+})
+
 const NO_PREVIEW = 'No preview for this file. Share it to open it in another app.'
 const onAndroid = Platform.OS === 'android'
 
 describe('FilePage', () => {
     it('loads a web page from its local copy', async () => {
-        await render(<FilePage url="https://hub/report.html" name="report.html" load={() => Promise.resolve('file:///cache/report.html')} />)
+        await render(<FilePage url="https://hub/report.html" name="report.html" active nearby load={() => Promise.resolve('file:///cache/report.html')} />)
         expect(await screen.findByText('file:///cache/report.html')).toBeTruthy()
     })
 
     it('shows a text file as text on Android, where the web view would try to download it', async () => {
-        await render(<FilePage url="https://hub/notes.md" name="notes.md" load={() => Promise.resolve('file:///cache/notes.md')} />)
+        await render(<FilePage url="https://hub/notes.md" name="notes.md" active nearby load={() => Promise.resolve('file:///cache/notes.md')} />)
         const page = await screen.findByTestId('web-view')
         if (onAndroid) expect(page).toHaveTextContent(/<pre[^>]*># Prospects\s&lt;b&gt;Acme&lt;\/b&gt;<\/pre>/)
         else expect(page).toHaveTextContent('file:///cache/notes.md')
     })
 
+    it('plays a video in the player instead of saying it has no preview', async () => {
+        await render(<FilePage url="https://hub/clip.mp4" name="clip.mp4" active nearby load={() => Promise.resolve('file:///cache/clip.mp4')} />)
+        expect(await screen.findByTestId('video-view')).toBeTruthy()
+        expect(screen.queryByText(NO_PREVIEW)).toBeNull()
+        expect(screen.queryByTestId('web-view')).toBeNull()
+    })
+
+    it('builds no player for a video far from the page on screen', async () => {
+        await render(<FilePage url="https://hub/clip.mp4" name="clip.mp4" active={false} nearby={false} load={() => Promise.resolve('file:///cache/clip.mp4')} />)
+        await act(async () => {})
+        expect(screen.queryByTestId('video-view')).toBeNull()
+        expect(screen.queryByText(NO_PREVIEW)).toBeNull()
+    })
+
+    it('loads no video into a web view before its page is on screen', async () => {
+        await render(<FilePage url="https://hub/clip.webm" name="clip.webm" active={false} nearby load={() => Promise.resolve('file:///cache/clip.webm')} />)
+        await act(async () => {})
+        expect(screen.queryByTestId('web-view')).toBeNull()
+    })
+
+    it('pauses the sound the chat was playing once a video comes on screen', async () => {
+        const audioCard = { pause: jest.fn() }
+        claimSound(audioCard)
+        await render(<FilePage url="https://hub/clip.mp4" name="clip.mp4" active nearby load={() => Promise.resolve('file:///cache/clip.mp4')} />)
+        expect(await screen.findByTestId('video-view')).toBeTruthy()
+        expect(audioCard.pause).toHaveBeenCalled()
+    })
+
+    it('says a video the phone cannot play has no preview, the share sheet stays a tap away', async () => {
+        mockPlayerStatus = { status: 'error', error: { message: 'unsupported codec' } }
+        await render(<FilePage url="https://hub/clip.mov" name="clip.mov" active nearby load={() => Promise.resolve('file:///cache/clip.mov')} />)
+        expect(await screen.findByText(NO_PREVIEW)).toBeTruthy()
+        expect(screen.queryByTestId('video-view')).toBeNull()
+    })
+
     it('sends a PDF to another app on Android instead of a blank page, and reads it in place on iOS', async () => {
-        await render(<FilePage url="https://hub/board.pdf" name="Board review Q3.pdf" load={() => Promise.resolve('file:///cache/board.pdf')} />)
+        await render(<FilePage url="https://hub/board.pdf" name="Board review Q3.pdf" active nearby load={() => Promise.resolve('file:///cache/board.pdf')} />)
         if (onAndroid) {
             expect(await screen.findByText(NO_PREVIEW)).toBeTruthy()
             expect(screen.queryByTestId('web-view')).toBeNull()

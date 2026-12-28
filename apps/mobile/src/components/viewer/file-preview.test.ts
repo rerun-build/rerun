@@ -15,6 +15,14 @@ describe('filePreviewOf', () => {
         expect(filePreviewOf('export.CSV')).toBe(onAndroid ? 'text' : 'page')
     })
 
+    it('plays videos and audio files in the player on both platforms', () => {
+        for (const name of ['clip.mp4', 'Reel 01.MOV', 'voice-over.mp3', 'memo.m4a']) expect(filePreviewOf(name)).toBe('media')
+    })
+
+    it('plays a WebM in the player on Android and leaves it to the web view on iOS, whose player opens none', () => {
+        expect(filePreviewOf('clip.webm')).toBe(onAndroid ? 'media' : 'page')
+    })
+
     it('sends PDFs and office documents to another app on Android, where the web view draws them blank', () => {
         for (const name of ['Board review Q3.pdf', 'budget.xlsx', 'no-extension']) expect(filePreviewOf(name)).toBe(onAndroid ? 'none' : 'page')
     })

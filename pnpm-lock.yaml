@@ -409,6 +409,9 @@ importers:
       expo-updates:
         specifier: ~58.0.21
         version: 58.0.21(expo-dev-client@58.0.18)(expo@58.0.23)(react-native@0.88.1)(react@19.3.0)
+      expo-video:
+        specifier: ~58.0.14
+        version: 58.0.14(expo@58.0.23)(react-native@0.88.1)(react@19.3.0)
       expo-web-browser:
         specifier: ~58.0.7
         version: 58.0.7(expo@58.0.23)(react-native@0.88.1)
@@ -15417,6 +15420,18 @@ packages:
       resolve-from: 5.0.0
     transitivePeerDependencies:
       - supports-color
+    dev: false
+
+  /expo-video@58.0.14(expo@58.0.23)(react-native@0.88.1)(react@19.3.0):
+    resolution: {integrity: sha512-PYB85kvyvTN8E40TUOgHTI+nucp9O2aFYf4IULZUE71l0iW+YmXIAcp+ZwsLuMSYtdt5QRPqdpdvbyXWeEZLPw==}
+    peerDependencies:
+      expo: '*'
+      react: '*'
+      react-native: '*'
+    dependencies:
+      expo: 58.0.23(@babel/core@7.29.7)(@expo/dom-webview@58.0.2)(@expo/metro-runtime@58.0.17)(expo-router@58.0.30)(expo-widgets@58.0.29)(react-dom@19.2.4)(react-native-webview@14.0.1)(react-native-worklets@0.13.0)(react-native@0.88.1)(react@19.3.0)(typescript@6.0.3)
+      react: 19.3.0
+      react-native: 0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.87.1)(@types/react@19.2.16)(react@19.3.0)
     dev: false
 
   /expo-web-browser@58.0.7(expo@58.0.23)(react-native@0.88.1):

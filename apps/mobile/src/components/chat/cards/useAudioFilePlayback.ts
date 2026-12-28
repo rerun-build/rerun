@@ -1,8 +1,9 @@
-import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus, type AudioPlayer, type AudioSource } from 'expo-audio'
+import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus, type AudioSource } from 'expo-audio'
 import { useEffect, useRef, useState } from 'react'
 
 import { fileHeadersFor } from '@/api/files'
 import { useCaller } from '@/auth/useCaller'
+import { claimSound, releaseSound } from '@/lib/one-sound'
 
 export type AudioFilePlayback = {
     playable: boolean
@@ -18,9 +19,6 @@ export type AudioFilePlayback = {
 
 type Caller = NonNullable<ReturnType<typeof useCaller>>
 type SignedSource = { token: string; source: AudioSource }
-
-// One file plays at a time across the chat, the way the web pauses the others.
-let playingNow: AudioPlayer | null = null
 
 const signedSource = (caller: Caller, url: string): SignedSource => ({ token: caller.accessToken, source: { uri: url, headers: fileHeadersFor(caller, url) } })
 
@@ -44,20 +42,14 @@ export function useAudioFilePlayback(url: string): AudioFilePlayback {
         void player.seekTo(0)
     }, [status.didJustFinish, player])
 
-    useEffect(
-        () => () => {
-            if (playingNow === player) playingNow = null
-        },
-        [player]
-    )
+    useEffect(() => () => releaseSound(player), [player])
 
     const durationMs = status.isLoaded && Number.isFinite(status.duration) ? status.duration * 1000 : 0
     const elapsedMs = status.currentTime * 1000
 
     const toggle = async () => {
         if (status.playing) return player.pause()
-        if (playingNow && playingNow !== player) playingNow.pause()
-        playingNow = player
+        claimSound(player)
         if (caller && first && caller.accessToken !== (swappedToken.current ?? first.token)) {
             const at = status.currentTime
             const fresh = signedSource(caller, url)

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 
 import { cachedFile, ownedFileUrl, type FileOwner } from '@/api/files'
 import { useCaller } from '@/auth/useCaller'
+import { claimSound, releaseSound } from '@/lib/one-sound'
 
 // A recording made in Chrome is WebM, which the iOS player does not read: the bubble still shows its
 // shape and length, with play turned off.
@@ -43,6 +44,8 @@ export function useVoicePlayback(voice: VoiceMessage, owner: FileOwner | null): 
         void player.seekTo(0)
     }, [status.didJustFinish, player])
 
+    useEffect(() => () => releaseSound(player), [player])
+
     const toggle = async () => {
         if (status.playing) {
             player.pause()
@@ -62,6 +65,7 @@ export function useVoicePlayback(voice: VoiceMessage, owner: FileOwner | null): 
             }
         }
         await setAudioModeAsync({ playsInSilentMode: true, allowsRecording: false })
+        claimSound(player)
         player.play()
     }
 

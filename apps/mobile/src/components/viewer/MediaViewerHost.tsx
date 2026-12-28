@@ -93,7 +93,7 @@ export function MediaViewerHost() {
                         isImageItem(item) ? (
                             <ZoomableImage key={`${at}:${item.url}`} uri={item.url} headers={headersFor(item.url)} active={at === index} onZoomChange={setZoomed} onDismiss={closeViewer} onDrag={setDrag} />
                         ) : (
-                            <FilePage key={`${at}:${item.url}`} url={item.url} name={item.name} load={() => localCopy(item)} />
+                            <FilePage key={`${at}:${item.url}`} url={item.url} name={item.name} active={at === index} nearby={Math.abs(at - index) <= 1} load={() => localCopy(item)} />
                         )
                     )}
                 </ScrollView>

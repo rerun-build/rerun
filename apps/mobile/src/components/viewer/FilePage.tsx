@@ -1,3 +1,4 @@
+import { isVideoFileName } from '@rerun/contracts'
 import { File } from 'expo-file-system'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityIndicator, useWindowDimensions, View } from 'react-native'
@@ -8,15 +9,18 @@ import { useTranslations } from 'use-intl'
 import { AppText } from '@/components/ui/AppText'
 import { Icon } from '@/components/ui/Icon'
 import { filePreviewOf } from '@/components/viewer/file-preview'
+import { MediaPage } from '@/components/viewer/MediaPage'
 import { textPageHtml } from '@/components/viewer/text-page'
 
 // Below the viewer's close button, title and counter.
 const HEADER_ROOM = 64
 
-// A file that is not a photo, read in a web view from its copy in the cache: iOS draws PDFs, text,
-// spreadsheets and office documents there, Android web pages and text (see filePreviewOf). What it cannot
-// draw says so, the share sheet stays a tap away.
-export function FilePage({ url, name, load }: { url: string; name: string; load: () => Promise<string> }) {
+// A file that is not a photo, read from its copy in the cache: a video or an audio file plays in the
+// phone's player, built only for the page on screen and its neighbours so a set of videos does not hold
+// every decoder at once; the rest goes to a web view, where iOS draws PDFs, text, spreadsheets and office
+// documents and Android web pages and text (see filePreviewOf). What it cannot draw or play says so, the
+// share sheet stays a tap away.
+export function FilePage({ url, name, active, nearby, load }: { url: string; name: string; active: boolean; nearby: boolean; load: () => Promise<string> }) {
     const t = useTranslations('mobileCommon')
     const { width, height } = useWindowDimensions()
     const insets = useSafeAreaInsets()
@@ -63,10 +67,19 @@ export function FilePage({ url, name, load }: { url: string; name: string; load:
             </View>
         )
     }
-    if (!uri || !source) {
+    // A video left to the web view (a WebM on iOS) starts on its own, full screen, as soon as it loads.
+    const waiting = preview === 'media' ? !nearby : isVideoFileName(name) && !active
+    if (!uri || !source || waiting) {
         return (
             <View style={{ width, height, alignItems: 'center', justifyContent: 'center' }}>
                 <ActivityIndicator color="#ffffff" />
+            </View>
+        )
+    }
+    if (preview === 'media') {
+        return (
+            <View style={{ width, height, paddingTop: insets.top + HEADER_ROOM, paddingBottom: insets.bottom }}>
+                <MediaPage uri={uri} active={active} onError={() => setFailed(true)} />
             </View>
         )
     }

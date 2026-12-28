@@ -90,6 +90,7 @@
           "microphonePermission": "Rerun uses the microphone for voice messages and calls."
         }
       ],
+      "expo-video",
       [
         "expo-speech-recognition",
         {

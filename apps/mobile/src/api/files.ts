@@ -49,9 +49,13 @@ export function fileHeadersFor(caller: Caller | null, url: string): Record<strin
 
 // A file fetched once into the cache and read from there, for what has to play or seek locally: the
 // engine streams a file whole, with no ranges. A web address never sees the person's token, whoever
-// the caller is.
+// the caller is. The viewer fetches every file of a message at once, several in the same millisecond:
+// each download gets a folder of its own.
+let downloads = 0
+
 export async function cachedFile(caller: Caller | null, url: string, name: string): Promise<string> {
-    const folder = new Directory(Paths.cache, 'files', String(Date.now()))
+    downloads += 1
+    const folder = new Directory(Paths.cache, 'files', `${Date.now()}-${downloads}`)
     folder.create({ intermediates: true })
     const file = await File.downloadFileAsync(url, new File(folder, name.replace(/[/\\]/g, '_')), { headers: fileHeadersFor(caller, url), idempotent: true })
     return file.uri

@@ -15,12 +15,20 @@ export const LEGACY_UPLOAD_MAX_BYTES = 25 * 1024 * 1024
 // The audio a browser and both phones play in place: the web's preview and the chat's player on both.
 const AUDIO_FILE_EXTENSIONS = new Set(['mp3', 'wav', 'ogg', 'm4a', 'flac'])
 
+// The videos a phone's native player reads (WebM on Android only): what a coworker renders and what a
+// gallery hands over.
+const VIDEO_FILE_EXTENSIONS = new Set(['mp4', 'm4v', 'mov', 'webm', '3gp'])
+
 export function fileExtension(name: string): string {
     return name.includes('.') ? name.split('.').pop()!.toLowerCase() : ''
 }
 
 export function isAudioFileName(name: string): boolean {
     return AUDIO_FILE_EXTENSIONS.has(fileExtension(name))
+}
+
+export function isVideoFileName(name: string): boolean {
+    return VIDEO_FILE_EXTENSIONS.has(fileExtension(name))
 }
 
 export const fileEntrySchema = z.object({
