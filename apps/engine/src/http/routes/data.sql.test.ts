@@ -78,6 +78,16 @@ describe('agent database over HTTP', () => {
         expect((await post(`/agents/${id}/data/execute`, { sql: "VACUUM INTO '/tmp/copy.db'" })).status).toBe(400)
     })
 
+    it('reads a quoted identifier as one token on the shared endpoint', async () => {
+        expect((await post('/shared/data/query', { sql: 'SELECT 1 AS "a--", readfile(?) AS v', params: ['/etc/hostname'] })).status).toBe(400)
+        expect((await post('/shared/data/query', { sql: 'SELECT 1 AS "a--", 2 AS v' })).status).toBe(200)
+    })
+
+    it('reads a parameter name and a table named as a string on the shared endpoint', async () => {
+        expect((await post('/shared/data/query', { sql: 'SELECT $a(--) AS x, readfile(?) AS v', params: [null, '/etc/hostname'] })).status).toBe(400)
+        expect((await post('/shared/data/query', { sql: "SELECT name FROM 'fsdir'(?)", params: ['/etc'] })).status).toBe(400)
+    })
+
     it('lets a write keyword through when it only appears inside a literal', async () => {
         const read = await post(`/agents/${id}/data/query`, { sql: "SELECT 'delete from nowhere' AS note" })
         expect(read.status).toBe(200)

@@ -327,16 +327,41 @@ export type SqlParam = string | number | boolean | null
 // treatment as a bare verb: `WITH x AS (…) DELETE FROM …` is valid SQLite.
 const WRITE_KEYWORDS = /\b(insert|update|delete|drop|alter|create|replace|attach|detach|vacuum|reindex|pragma|begin|commit|rollback)\b/i
 
-// Strings and comments are blanked in one pass, whichever starts first winning: blanking comments
-// first would let a `--` or `/*` inside a string swallow the rest of the statement from the check.
-const STRINGS_AND_COMMENTS = /'(?:[^']|'')*'|--[^\n]*|\/\*[\s\S]*?\*\//g
+// SQLite's delimited tokens, read in one pass where whichever starts first wins, as its tokenizer does:
+// a string, a quoted identifier in any of its three forms, a comment, or a parameter name, whose
+// parentheses may hold anything but a space (`$a(…)`, `:a(…)`, `@a(…)`, `#a(…)`; `$` inside a name is
+// part of the name). A quote or a comment marker inside one of them is part of it. A comment left open
+// runs to the end, as SQLite reads it; a string or an identifier left open is refused.
+const SQL_TOKENS = /'(?:[^']|'')*'?|"(?:[^"]|"")*"?|`(?:[^`]|``)*`?|\[[^\]]*\]?|--[^\n]*|\/\*[\s\S]*?(?:\*\/|$)|(?:(?<![\w$\u0080-\uffff])\$|[@:#])(?:[\w$\u0080-\uffff]|::)*\([^\x09-\x0d )]*\)?/g
+
+const CLOSED_TOKEN: Record<string, RegExp> = {
+    "'": /^'(?:[^']|'')*'$/,
+    '"': /^"(?:[^"]|"")*"$/,
+    '`': /^`(?:[^`]|``)*`$/,
+    '[': /^\[[^\]]*\]$/,
+}
+
+// SQLite takes a table name written as a string, and fsdir is the one file function read as a table.
+const FILE_TABLE_AS_STRING = /^'fsdir'$/i
+
+function blankSqlTokens(sql: string, keepIdentifiers: boolean): string {
+    return sql.replace(SQL_TOKENS, token => {
+        const first = token[0]
+        if (first === '-' || first === '/') return ' '
+        const closed = CLOSED_TOKEN[first]
+        if (!closed) return '?'
+        if (!closed.test(token)) throw new Error('Unterminated string or quoted identifier in SQL.')
+        if (first === "'") return keepIdentifiers && FILE_TABLE_AS_STRING.test(token) ? token : "''"
+        return keepIdentifiers ? token : '""'
+    })
+}
 
 function blankSqlStringsAndComments(sql: string): string {
-    return sql.replace(STRINGS_AND_COMMENTS, match => (match[0] === "'" ? "''" : ' '))
+    return blankSqlTokens(sql, true)
 }
 
 export function blankSqlLiterals(sql: string): string {
-    return blankSqlStringsAndComments(sql).replace(/"(?:[^"]|"")*"/g, '""')
+    return blankSqlTokens(sql, false)
 }
 
 // The libsql build ships SQLite's fileio extension, so a plain SELECT could read or write any

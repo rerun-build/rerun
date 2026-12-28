@@ -1,4 +1,4 @@
-import { mkdtempSync, statSync } from 'node:fs'
+import { existsSync, mkdtempSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 
@@ -173,6 +173,88 @@ describe('sqlStore hardening', () => {
         expect(() => assertReadOnlySql("WITH x AS (SELECT '--') DELETE FROM t")).toThrow(/writes/)
         expect(() => assertReadOnlySql("SELECT '/*' AS a, 1 AS b; DELETE FROM t; SELECT '*/'")).toThrow(/writes/)
         expect(() => assertReadOnlySql("SELECT 'it''s -- fine' AS s")).not.toThrow()
+    })
+
+    it('reads a quoted identifier as one token, whatever it holds', () => {
+        const prefixes = ['1 AS "x\'y"', "1 AS [x'y]", "1 AS `x'y`", '1 AS "a--"', '1 AS [a--]', '1 AS "a/*"']
+        const calls = ['readfile(?)', "readfile('/etc/passwd')", 'writefile(?, ?)', '(SELECT name FROM fsdir(?))', 'load_extension(?)']
+        for (const prefix of prefixes) {
+            for (const call of calls) {
+                const sql = `SELECT ${prefix}, ${call} AS v, 'z' AS w, 2 AS "*/"`
+                expect(() => assertNoSqlFileAccess(sql), sql).toThrow(/File access/)
+                expect(() => assertNoAttach(sql), sql).toThrow(/File access/)
+                expect(() => assertReadOnlySql(sql), sql).toThrow(/File access/)
+            }
+        }
+        expect(() => assertReadOnlySql(`WITH a AS (SELECT 1 AS "x'y") DELETE FROM t WHERE 'z' = 'z'`)).toThrow(/writes/)
+        expect(() => assertReadOnlySql('WITH a AS (SELECT 1 AS "a--") DELETE FROM t')).toThrow(/writes/)
+        expect(() => assertReadOnlySql('WITH a AS (SELECT 1 AS "a/*") DELETE FROM t')).toThrow(/writes/)
+    })
+
+    it('reads a parameter name as one token, whatever its parentheses hold', () => {
+        const prefixes = ['$a(--)', "$a(')", ':a(/*)', '@a([)', '#a(--)', "CASE WHEN@a(') THEN 1 END"]
+        const calls = ['readfile(?)', 'writefile(?, ?)', '(SELECT name FROM fsdir(?))']
+        for (const prefix of prefixes) {
+            for (const call of calls) {
+                const sql = `SELECT ${prefix} AS x, ${call} AS v`
+                expect(() => assertNoSqlFileAccess(sql), sql).toThrow(/File access/)
+                expect(() => assertNoAttach(sql), sql).toThrow(/File access/)
+                expect(() => assertReadOnlySql(sql), sql).toThrow(/File access/)
+            }
+        }
+        expect(() => assertReadOnlySql('WITH x AS (SELECT $a(--) AS n) DELETE FROM t')).toThrow(/writes/)
+        expect(() => assertReadOnlySql('WITH x AS (SELECT $a([) AS n) DELETE FROM t')).toThrow(/writes/)
+    })
+
+    it('refuses a file function after a parameter name on the query and execute paths', async () => {
+        const client = await getAgentDb(AGENT)
+        const target = resolve(dataDir, 'never-written-by-parameter.txt')
+        const sql = 'SELECT $a(--) AS x, writefile(?, ?) AS n'
+        await expect(queryStore(client, sql, [null, target, 'x'], 10)).rejects.toThrow(/File access/)
+        await expect(executeStore(client, { sql, params: [null, target, 'x'] })).rejects.toThrow(/File access/)
+        expect(existsSync(target)).toBe(false)
+    })
+
+    it('refuses fsdir named as a string', () => {
+        for (const sql of ["SELECT name, data FROM 'fsdir'(?)", "SELECT name, data FROM 'FSDIR' WHERE path = ?", "SELECT 1, (SELECT name FROM 'fsdir'(?)) AS v"]) {
+            expect(() => assertNoAttach(sql), sql).toThrow(/File access/)
+            expect(() => assertReadOnlySql(sql), sql).toThrow(/File access/)
+        }
+        expect(() => assertReadOnlySql("SELECT * FROM files WHERE path = 'fsdir(x)'")).not.toThrow()
+        expect(() => assertReadOnlySql("SELECT 'readfile' AS note")).not.toThrow()
+    })
+
+    it('refuses an unterminated string or quoted identifier', () => {
+        for (const sql of ["SELECT 'abc", "SELECT 'abc''", 'SELECT "a', 'SELECT `a', 'SELECT [a']) {
+            expect(() => assertNoAttach(sql), sql).toThrow(/Unterminated/)
+            expect(() => assertReadOnlySql(sql), sql).toThrow(/Unterminated/)
+        }
+    })
+
+    it('accepts ordinary parameter names and a comment left open at the end', () => {
+        for (const sql of ['SELECT :name AS a, $id AS b, @p AS c, ?1 AS d', "SELECT json_extract(x, '$.a[0]') FROM t", 'SELECT a$b FROM t', 'SELECT 1 AS n /* note']) {
+            expect(() => assertReadOnlySql(sql), sql).not.toThrow()
+        }
+    })
+
+    it('refuses a file function after a quoted identifier on the query and execute paths', async () => {
+        const client = await getAgentDb(AGENT)
+        const target = resolve(dataDir, 'never-written.txt')
+        const sql = `SELECT 1 AS "x'y", writefile(?, ?) AS n, 'z' AS w`
+        await expect(queryStore(client, sql, [target, 'x'], 10)).rejects.toThrow(/File access/)
+        await expect(executeStore(client, { sql, params: [target, 'x'] })).rejects.toThrow(/File access/)
+        await expect(executeStore(client, { params: [], statements: [{ sql: 'SELECT 1 AS "a--", writefile(?, ?)', params: [target, 'x'] }] })).rejects.toThrow(/File access/)
+        expect(existsSync(target)).toBe(false)
+    })
+
+    it('runs ordinary statements whose identifiers hold quotes, comment markers or keywords', async () => {
+        const client = await getAgentDb(AGENT)
+        expect((await queryStore(client, `SELECT 1 AS "x'y", 'it''s' AS s`, [], 10)).rows).toEqual([{ "x'y": 1, s: "it's" }])
+        expect((await queryStore(client, 'SELECT 1 AS "a--" -- note', [], 10)).rows).toEqual([{ 'a--': 1 }])
+        expect((await queryStore(client, 'WITH x AS (SELECT 1 AS n) SELECT n FROM x /* end */', [], 10)).rows).toEqual([{ n: 1 }])
+        await executeStore(client, { sql: 'CREATE TABLE odd_names ([delete] TEXT, "update" TEXT)', params: [] })
+        await executeStore(client, { sql: 'INSERT INTO odd_names VALUES (?, ?)', params: ['a', 'b'] })
+        expect((await queryStore(client, 'SELECT [delete], "update" FROM odd_names', [], 10)).rows).toEqual([{ delete: 'a', update: 'b' }])
     })
 
     it('refuses the file functions on the query and execute paths', async () => {
