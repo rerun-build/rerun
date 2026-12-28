@@ -422,7 +422,7 @@
             }
         },
         "lines": {
-            "plans": "Kết nối gói <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok>,</keep> <keep><gemini>Gemini</gemini> hoặc</keep> <copilot>Microsoft 365 Copilot</copilot> của bạn với Rerun.",
+            "plans": "Kết nối gói <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok> hoặc</keep> <copilot>Microsoft 365 Copilot</copilot> của bạn với Rerun.",
             "work": "Coworker của bạn tìm khách hàng tiềm năng, tạo nội dung, lo việc hành chính và nhiều hơn nữa, cả ngày, kể cả khi bạn gập laptop."
         },
         "reviews": {

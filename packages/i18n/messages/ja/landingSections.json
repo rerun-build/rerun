@@ -397,7 +397,7 @@
         "items": {
             "subscription": {
                 "question": "今お支払い中のAIを使えますか？",
-                "answer": "はい。Claude、ChatGPT、Grok、Gemini、Kimi、Microsoft 365 Copilotのプランでログインするか、APIキー、OpenRouter、OpenCode、オープンソースモデルを追加できます。その実行はRerunクレジットを一切消費しません。つなぐものがなくても大丈夫。すべてのプランにクレジットが付くので、コワーカーは初日から動き出します。"
+                "answer": "はい。Claude、ChatGPT、Grok、Kimi、Microsoft 365 Copilotのプランでログインするか、APIキー、OpenRouter、OpenCode、オープンソースモデルを追加できます。その実行はRerunクレジットを一切消費しません。つなぐものがなくても大丈夫。すべてのプランにクレジットが付くので、コワーカーは初日から動き出します。"
             },
             "usage": {
                 "question": "クレジットやClaudeの上限を使い果たしませんか？",

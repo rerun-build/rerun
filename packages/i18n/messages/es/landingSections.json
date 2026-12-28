@@ -397,7 +397,7 @@
         "items": {
             "subscription": {
                 "question": "¿Puedo usar la IA que ya pago?",
-                "answer": "Sí. Inicia sesión con tu plan de Claude, ChatGPT, Grok, Gemini, Kimi o Microsoft 365 Copilot, o añade una clave API, OpenRouter, OpenCode o un modelo open source. Esas ejecuciones nunca tocan tu crédito de Rerun. ¿Nada que conectar? Cada plan incluye crédito, así que tus Coworkers empiezan el primer día."
+                "answer": "Sí. Inicia sesión con tu plan de Claude, ChatGPT, Grok, Kimi o Microsoft 365 Copilot, o añade una clave API, OpenRouter, OpenCode o un modelo open source. Esas ejecuciones nunca tocan tu crédito de Rerun. ¿Nada que conectar? Cada plan incluye crédito, así que tus Coworkers empiezan el primer día."
             },
             "usage": {
                 "question": "¿Se comerá mis créditos o mis límites de Claude?",

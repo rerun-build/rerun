@@ -397,7 +397,7 @@
         "items": {
             "subscription": {
                 "question": "Kann ich die KI nutzen, die ich schon bezahle?",
-                "answer": "Ja. Melde dich mit deinem Abo bei Claude, ChatGPT, Grok, Gemini, Kimi oder Microsoft 365 Copilot an, oder füge einen API-Schlüssel, OpenRouter, OpenCode oder ein Open-Source-Modell hinzu. Diese Ausführungen berühren dein Rerun-Guthaben nie. Nichts zu verbinden? Jeder Plan enthält Guthaben, deine Coworker legen also ab Tag eins los."
+                "answer": "Ja. Melde dich mit deinem Abo bei Claude, ChatGPT, Grok, Kimi oder Microsoft 365 Copilot an, oder füge einen API-Schlüssel, OpenRouter, OpenCode oder ein Open-Source-Modell hinzu. Diese Ausführungen berühren dein Rerun-Guthaben nie. Nichts zu verbinden? Jeder Plan enthält Guthaben, deine Coworker legen also ab Tag eins los."
             },
             "usage": {
                 "question": "Frisst es meine Credits oder meine Claude-Limits auf?",

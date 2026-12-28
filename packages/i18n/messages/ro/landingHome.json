@@ -422,7 +422,7 @@
             }
         },
         "lines": {
-            "plans": "Conectați la Rerun abonamentul <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok>,</keep> <keep><gemini>Gemini</gemini> sau</keep> <copilot>Microsoft 365 Copilot</copilot>.",
+            "plans": "Conectați la Rerun abonamentul <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok> sau</keep> <copilot>Microsoft 365 Copilot</copilot>.",
             "work": "Coworkerii găsesc clienți potențiali, creează conținut, se ocupă de administrativ și multe altele, toată ziua, chiar și cu laptopul închis."
         },
         "reviews": {

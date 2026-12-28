@@ -13,7 +13,7 @@
         "hero.screen": "A demo of the product playing inside a screen on the home page: Coworkers on a board, their chat threads, an inbox, the Chief of Staff. Names of companies and people are fictional and stay as they are.",
         "hero.screen.foreman": "{writer}, {social}, {research}, {invoices} are Coworker job titles (hero.tiles.*.job) used as names: \"the Content Marketer\".",
         "hero.title.tail": "Second line of the home H1, about the AI Coworkers of the first line.",
-        "hero.lines.plans": "<chatgpt>, <claude>, <grok>, <gemini> and <copilot> draw the logo of the product they name: keep the five names as they are. <keep> holds a name and the comma or word after it on one line.",
+        "hero.lines.plans": "<chatgpt>, <claude>, <grok> and <copilot> draw the logo of the product they name: keep the four names as they are. <keep> holds a name and the comma or word after it on one line.",
         "hero.screen.classic": "Labels of the app's sidebar and phone home, in a demo. A Box is a group of coworkers.",
         "jobs.title": "<chip> wraps the word drawn as a rotating avatar pill. <end> goes to a second line on a wide screen.",
         "abilities.title": "<chip> wraps the word drawn as a rotating avatar pill.",
@@ -29,7 +29,7 @@
         "useCases.cases": "Six cards, one AI Coworker each: title = the job it does, badge = its job title on a small pill (20 characters at most), bubble = what the Coworker says about its work, in the first person.",
         "useCases.worksWith": "Accessible label of a pill showing three app logos; {apps} is a list of app names.",
         "ai.title": "Section title on two lines with ai.tail; each line stays on one line on a computer, so keep it about as long as in English.",
-        "ai.plans": "Heading over the AI subscriptions a visitor can sign in with (Claude, ChatGPT, Grok, Gemini, Copilot).",
+        "ai.plans": "Heading over the AI subscriptions a visitor can sign in with (Claude, ChatGPT, Grok, Copilot).",
         "ai.limitReached": "Shown under a Coworker when its AI plan ran out and a backup model took over. {plan} is a product name such as Claude Max.",
         "ai.crew": "Names of demo Coworkers, written under their avatars: 20 characters at most.",
         "ai.sources": "Labels under 84 px logo tiles, on one line: about 12 Latin characters, 10 Cyrillic, 5 CJK glyphs. Keep \"Rerun\" in credits: a shorter word for credits (balance) is fine. sources.claude names one of two Claude accounts (Claude 1, Claude 2).",
@@ -462,7 +462,7 @@
             }
         },
         "lines": {
-            "plans": "Plug your <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok>,</keep> <keep><gemini>Gemini</gemini> or</keep> <copilot>Microsoft 365 Copilot</copilot> subscription into Rerun.",
+            "plans": "Plug your <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok> or</keep> <copilot>Microsoft 365 Copilot</copilot> AI subscription into Rerun.",
             "work": "Your Coworkers find leads, create content, handle the admin and much more, all day, even with your laptop closed."
         },
         "reviews": {

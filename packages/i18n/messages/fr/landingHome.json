@@ -422,7 +422,7 @@
             }
         },
         "lines": {
-            "plans": "Branchez votre abonnement <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok>,</keep> <keep><gemini>Gemini</gemini> ou</keep> <copilot>Microsoft 365 Copilot</copilot> sur Rerun.",
+            "plans": "Branchez votre abonnement <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok> ou</keep> <copilot>Microsoft 365 Copilot</copilot> sur Rerun.",
             "work": "Vos Coworkers trouvent des prospects, créent du contenu, gèrent l’administratif et bien plus, toute la journée, même ordinateur fermé."
         },
         "reviews": {

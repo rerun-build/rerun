@@ -422,7 +422,7 @@
             }
         },
         "lines": {
-            "plans": "اربط اشتراكك في <keep><chatgpt>ChatGPT</chatgpt>،</keep> <keep><claude>Claude</claude>،</keep> <keep><grok>Grok</grok>،</keep> <keep><gemini>Gemini</gemini> أو</keep> <copilot>Microsoft 365 Copilot</copilot> بـ Rerun.",
+            "plans": "اربط اشتراكك في <keep><chatgpt>ChatGPT</chatgpt>،</keep> <keep><claude>Claude</claude>،</keep> <keep><grok>Grok</grok> أو</keep> <copilot>Microsoft 365 Copilot</copilot> بـ Rerun.",
             "work": "يجد زملاؤك العملاء المحتملين، وينشئون المحتوى، ويتولّون الإدارة وأكثر، طوال اليوم، حتى والحاسوب مغلق."
         },
         "reviews": {

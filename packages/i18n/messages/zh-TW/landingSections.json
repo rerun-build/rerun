@@ -397,7 +397,7 @@
         "items": {
             "subscription": {
                 "question": "可以用我已付費的 AI 嗎？",
-                "answer": "可以。用您的 Claude、ChatGPT、Grok、Gemini、Kimi 或 Microsoft 365 Copilot 方案登入，或加入 API 金鑰、OpenRouter、OpenCode 或開源模型。這些執行絕不會動用您的 Rerun 點數。沒有東西可連？每個方案都附點數，您的同事第一天就能開工。"
+                "answer": "可以。用您的 Claude、ChatGPT、Grok、Kimi 或 Microsoft 365 Copilot 方案登入，或加入 API 金鑰、OpenRouter、OpenCode 或開源模型。這些執行絕不會動用您的 Rerun 點數。沒有東西可連？每個方案都附點數，您的同事第一天就能開工。"
             },
             "usage": {
                 "question": "會耗光我的點數或 Claude 額度嗎？",

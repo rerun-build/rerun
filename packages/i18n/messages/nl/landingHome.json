@@ -422,7 +422,7 @@
             }
         },
         "lines": {
-            "plans": "Koppel je abonnement van <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok>,</keep> <keep><gemini>Gemini</gemini> of</keep> <copilot>Microsoft 365 Copilot</copilot> aan Rerun.",
+            "plans": "Koppel je abonnement van <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok> of</keep> <copilot>Microsoft 365 Copilot</copilot> aan Rerun.",
             "work": "Je coworkers vinden leads, maken content, regelen de administratie en nog veel meer, de hele dag, zelfs met je laptop dicht."
         },
         "reviews": {

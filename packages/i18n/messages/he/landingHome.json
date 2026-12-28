@@ -422,7 +422,7 @@
             }
         },
         "lines": {
-            "plans": "מחברים ל-Rerun את מנוי <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok>,</keep> <keep><gemini>Gemini</gemini> או</keep> <copilot>Microsoft 365 Copilot</copilot> שלך.",
+            "plans": "מחברים ל-Rerun את מנוי <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok> או</keep> <copilot>Microsoft 365 Copilot</copilot> שלך.",
             "work": "העמיתים שלך מוצאים לידים, יוצרים תוכן, מטפלים באדמיניסטרציה ועוד, כל היום, גם כשהמחשב סגור."
         },
         "reviews": {

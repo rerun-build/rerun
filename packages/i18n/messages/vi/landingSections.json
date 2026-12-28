@@ -397,7 +397,7 @@
         "items": {
             "subscription": {
                 "question": "Tôi dùng AI mình đang trả tiền được không?",
-                "answer": "Được. Đăng nhập bằng gói Claude, ChatGPT, Grok, Gemini, Kimi hoặc Microsoft 365 Copilot của bạn, hoặc thêm API key, OpenRouter, OpenCode hay một model mã nguồn mở. Các lượt chạy đó không đụng đến credit Rerun. Chưa có gì để kết nối? Mọi gói đều có credit, nên coworker bắt đầu ngay ngày đầu."
+                "answer": "Được. Đăng nhập bằng gói Claude, ChatGPT, Grok, Kimi hoặc Microsoft 365 Copilot của bạn, hoặc thêm API key, OpenRouter, OpenCode hay một model mã nguồn mở. Các lượt chạy đó không đụng đến credit Rerun. Chưa có gì để kết nối? Mọi gói đều có credit, nên coworker bắt đầu ngay ngày đầu."
             },
             "usage": {
                 "question": "Nó có đốt hết credit hay giới hạn Claude của tôi không?",

@@ -253,7 +253,7 @@
                 },
                 "ownAi": {
                     "label": "Bring your own AI",
-                    "info": "Sign in with ChatGPT, Claude, Grok, Gemini or Microsoft 365 Copilot, or add an API key."
+                    "info": "Sign in with ChatGPT, Claude, Grok or Microsoft 365 Copilot, or add an API key."
                 },
                 "machine": {
                     "label": "Private machine, on 24/7",

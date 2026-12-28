@@ -422,7 +422,7 @@
             }
         },
         "lines": {
-            "plans": "<keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok>,</keep> <keep><gemini>Gemini</gemini> 또는</keep> <copilot>Microsoft 365 Copilot</copilot> 구독을 Rerun에 연결하세요.",
+            "plans": "<keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok> 또는</keep> <copilot>Microsoft 365 Copilot</copilot> 구독을 Rerun에 연결하세요.",
             "work": "동료가 하루 종일 리드 발굴, 콘텐츠 제작, 관리 업무 등을 해요. 노트북을 닫아도요."
         },
         "reviews": {

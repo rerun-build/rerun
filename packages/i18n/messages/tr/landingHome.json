@@ -422,7 +422,7 @@
             }
         },
         "lines": {
-            "plans": "<keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok>,</keep> <keep><gemini>Gemini</gemini> veya</keep> <copilot>Microsoft 365 Copilot</copilot> aboneliğinizi Rerun'a bağlayın.",
+            "plans": "<keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok> veya</keep> <copilot>Microsoft 365 Copilot</copilot> aboneliğinizi Rerun'a bağlayın.",
             "work": "Coworker'larınız gün boyu müşteri adayı bulur, içerik üretir, idari işleri ve çok daha fazlasını halleder, dizüstünüz kapalıyken bile."
         },
         "reviews": {

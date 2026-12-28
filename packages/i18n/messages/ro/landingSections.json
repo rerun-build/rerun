@@ -397,7 +397,7 @@
         "items": {
             "subscription": {
                 "question": "Pot folosi AI-ul pe care îl plătesc deja?",
-                "answer": "Da. Conectați-vă cu planul Claude, ChatGPT, Grok, Gemini, Kimi sau Microsoft 365 Copilot ori adăugați o cheie API, OpenRouter, OpenCode sau un model open source. Acele rulări nu ating creditul Rerun. Nimic de conectat? Fiecare plan include credit, deci Coworkerii pornesc din prima zi."
+                "answer": "Da. Conectați-vă cu planul Claude, ChatGPT, Grok, Kimi sau Microsoft 365 Copilot ori adăugați o cheie API, OpenRouter, OpenCode sau un model open source. Acele rulări nu ating creditul Rerun. Nimic de conectat? Fiecare plan include credit, deci Coworkerii pornesc din prima zi."
             },
             "usage": {
                 "question": "Îmi va consuma creditele sau limitele Claude?",

@@ -397,7 +397,7 @@
         "items": {
             "subscription": {
                 "question": "Можно использовать ИИ, за который я уже плачу?",
-                "answer": "Да. Войдите со своим тарифом Claude, ChatGPT, Grok, Gemini, Kimi или Microsoft 365 Copilot либо добавьте API-ключ, OpenRouter, OpenCode или open source модель. Такие запуски не тратят кредит Rerun. Нечего подключать? В каждый тариф входит кредит, так что коллеги начинают в первый же день."
+                "answer": "Да. Войдите со своим тарифом Claude, ChatGPT, Grok, Kimi или Microsoft 365 Copilot либо добавьте API-ключ, OpenRouter, OpenCode или open source модель. Такие запуски не тратят кредит Rerun. Нечего подключать? В каждый тариф входит кредит, так что коллеги начинают в первый же день."
             },
             "usage": {
                 "question": "Не съест ли это мои кредиты или лимиты Claude?",

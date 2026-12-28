@@ -397,7 +397,7 @@
         "items": {
             "subscription": {
                 "question": "هل أستخدم الذكاء الاصطناعي الذي أدفع ثمنه؟",
-                "answer": "نعم. سجّل الدخول بخطتك في Claude أو ChatGPT أو Grok أو Gemini أو Kimi أو Microsoft 365 Copilot، أو أضف مفتاح API أو OpenRouter أو OpenCode أو نموذجًا مفتوح المصدر. هذه التشغيلات لا تمس رصيد Rerun أبدًا. لا شيء لتربطه؟ كل خطة تتضمن رصيدًا، فيبدأ زملاؤك من اليوم الأول."
+                "answer": "نعم. سجّل الدخول بخطتك في Claude أو ChatGPT أو Grok أو Kimi أو Microsoft 365 Copilot، أو أضف مفتاح API أو OpenRouter أو OpenCode أو نموذجًا مفتوح المصدر. هذه التشغيلات لا تمس رصيد Rerun أبدًا. لا شيء لتربطه؟ كل خطة تتضمن رصيدًا، فيبدأ زملاؤك من اليوم الأول."
             },
             "usage": {
                 "question": "هل سيستنزف رصيدي أو حدود Claude؟",

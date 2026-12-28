@@ -422,7 +422,7 @@
             }
         },
         "lines": {
-            "plans": "Свържи с Rerun абонамента си за <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok>,</keep> <keep><gemini>Gemini</gemini> или</keep> <copilot>Microsoft 365 Copilot</copilot>.",
+            "plans": "Свържи с Rerun абонамента си за <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok> или</keep> <copilot>Microsoft 365 Copilot</copilot>.",
             "work": "Колегите ти намират клиенти, създават съдържание, поемат администрацията и още много, цял ден, дори при затворен лаптоп."
         },
         "reviews": {

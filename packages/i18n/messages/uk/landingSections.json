@@ -397,7 +397,7 @@
         "items": {
             "subscription": {
                 "question": "Чи можна використати ШІ, за який я вже плачу?",
-                "answer": "Так. Увійдіть зі своїм планом Claude, ChatGPT, Grok, Gemini, Kimi чи Microsoft 365 Copilot або додайте API-ключ, OpenRouter, OpenCode чи open source модель. Такі запуски не витрачають кредити Rerun. Нічого підключати? Кожен план містить кредити, тож колеги починають з першого дня."
+                "answer": "Так. Увійдіть зі своїм планом Claude, ChatGPT, Grok, Kimi чи Microsoft 365 Copilot або додайте API-ключ, OpenRouter, OpenCode чи open source модель. Такі запуски не витрачають кредити Rerun. Нічого підключати? Кожен план містить кредити, тож колеги починають з першого дня."
             },
             "usage": {
                 "question": "Чи не з'їсть це мої кредити або ліміти Claude?",

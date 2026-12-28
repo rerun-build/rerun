@@ -422,7 +422,7 @@
             }
         },
         "lines": {
-            "plans": "將您的 <keep><chatgpt>ChatGPT</chatgpt>、</keep><keep><claude>Claude</claude>、</keep><keep><grok>Grok</grok>、</keep><keep><gemini>Gemini</gemini> 或</keep> <copilot>Microsoft 365 Copilot</copilot> 訂閱接上 Rerun。",
+            "plans": "將您的 <keep><chatgpt>ChatGPT</chatgpt>、</keep><keep><claude>Claude</claude>、</keep><keep><grok>Grok</grok> 或</keep> <copilot>Microsoft 365 Copilot</copilot> 訂閱接上 Rerun。",
             "work": "同事整天幫您找潛在客戶、做內容、處理行政等等，闔上筆電也不停。"
         },
         "reviews": {

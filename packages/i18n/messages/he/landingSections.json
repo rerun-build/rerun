@@ -397,7 +397,7 @@
         "items": {
             "subscription": {
                 "question": "אפשר להשתמש ב-AI שאני כבר משלם עליו?",
-                "answer": "כן. התחבר עם המינוי שלך ב-Claude, ChatGPT, Grok, Gemini, Kimi או Microsoft 365 Copilot, או הוסף מפתח API, OpenRouter, OpenCode או מודל קוד פתוח. ההרצות האלה אף פעם לא נוגעות בקרדיט שלך ב-Rerun. אין מה לחבר? כל תוכנית כוללת קרדיט, כך שהעמיתים שלך מתחילים מהיום הראשון."
+                "answer": "כן. התחבר עם המינוי שלך ב-Claude, ChatGPT, Grok, Kimi או Microsoft 365 Copilot, או הוסף מפתח API, OpenRouter, OpenCode או מודל קוד פתוח. ההרצות האלה אף פעם לא נוגעות בקרדיט שלך ב-Rerun. אין מה לחבר? כל תוכנית כוללת קרדיט, כך שהעמיתים שלך מתחילים מהיום הראשון."
             },
             "usage": {
                 "question": "זה ישרוף לי את הקרדיטים או את המגבלות של Claude?",

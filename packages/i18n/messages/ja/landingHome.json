@@ -422,7 +422,7 @@
             }
         },
         "lines": {
-            "plans": "<keep><chatgpt>ChatGPT</chatgpt>、</keep><keep><claude>Claude</claude>、</keep><keep><grok>Grok</grok>、</keep><keep><gemini>Gemini</gemini>、</keep><copilot>Microsoft 365 Copilot</copilot>のサブスクリプションをRerunにつなぎましょう。",
+            "plans": "<keep><chatgpt>ChatGPT</chatgpt>、</keep><keep><claude>Claude</claude>、</keep><keep><grok>Grok</grok>、</keep><copilot>Microsoft 365 Copilot</copilot>のサブスクリプションをRerunにつなぎましょう。",
             "work": "コワーカーが見込み客探し、コンテンツ制作、事務作業などを一日中こなします。ノートPCを閉じていても。"
         },
         "reviews": {

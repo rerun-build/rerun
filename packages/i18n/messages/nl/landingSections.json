@@ -397,7 +397,7 @@
         "items": {
             "subscription": {
                 "question": "Kan ik de AI gebruiken waar ik al voor betaal?",
-                "answer": "Ja. Log in met je abonnement van Claude, ChatGPT, Grok, Gemini, Kimi of Microsoft 365 Copilot, of voeg een API-sleutel, OpenRouter, OpenCode of een open source-model toe. Die runs raken je Rerun-tegoed nooit. Niets om te koppelen? Elk abonnement bevat tegoed, dus je Coworkers beginnen op dag één."
+                "answer": "Ja. Log in met je abonnement van Claude, ChatGPT, Grok, Kimi of Microsoft 365 Copilot, of voeg een API-sleutel, OpenRouter, OpenCode of een open source-model toe. Die runs raken je Rerun-tegoed nooit. Niets om te koppelen? Elk abonnement bevat tegoed, dus je Coworkers beginnen op dag één."
             },
             "usage": {
                 "question": "Gaat het door mijn credits of mijn Claude-limieten heen?",

@@ -397,7 +397,7 @@
         "items": {
             "subscription": {
                 "question": "Zaten ödediğim AI'ı kullanabilir miyim?",
-                "answer": "Evet. Claude, ChatGPT, Grok, Gemini, Kimi veya Microsoft 365 Copilot planınızla giriş yapın ya da bir API anahtarı, OpenRouter, OpenCode veya açık kaynak bir model ekleyin. Bu çalıştırmalar Rerun kredinize hiç dokunmaz. Bağlayacak bir şey yok mu? Her plan kredi içerir, Coworker'larınız ilk gün başlar."
+                "answer": "Evet. Claude, ChatGPT, Grok, Kimi veya Microsoft 365 Copilot planınızla giriş yapın ya da bir API anahtarı, OpenRouter, OpenCode veya açık kaynak bir model ekleyin. Bu çalıştırmalar Rerun kredinize hiç dokunmaz. Bağlayacak bir şey yok mu? Her plan kredi içerir, Coworker'larınız ilk gün başlar."
             },
             "usage": {
                 "question": "Kredilerimi veya Claude limitlerimi tüketir mi?",

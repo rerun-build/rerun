@@ -422,7 +422,7 @@
             }
         },
         "lines": {
-            "plans": "Підключіть до Rerun свою підписку <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok>,</keep> <keep><gemini>Gemini</gemini> або</keep> <copilot>Microsoft 365 Copilot</copilot>.",
+            "plans": "Підключіть до Rerun свою підписку <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok> або</keep> <copilot>Microsoft 365 Copilot</copilot>.",
             "work": "Ваші колеги шукають клієнтів, створюють контент, беруть на себе адміністрування й багато іншого цілий день, навіть із закритим ноутбуком."
         },
         "reviews": {

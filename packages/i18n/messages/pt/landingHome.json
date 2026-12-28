@@ -422,7 +422,7 @@
             }
         },
         "lines": {
-            "plans": "Conecte ao Rerun sua assinatura do <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok>,</keep> <keep><gemini>Gemini</gemini> ou</keep> <copilot>Microsoft 365 Copilot</copilot>.",
+            "plans": "Conecte ao Rerun sua assinatura do <keep><chatgpt>ChatGPT</chatgpt>,</keep> <keep><claude>Claude</claude>,</keep> <keep><grok>Grok</grok> ou</keep> <copilot>Microsoft 365 Copilot</copilot>.",
             "work": "Seus Coworkers encontram leads, criam conteúdo, cuidam do administrativo e muito mais, o dia todo, mesmo com o notebook fechado."
         },
         "reviews": {
