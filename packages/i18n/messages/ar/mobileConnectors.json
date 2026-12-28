@@ -120,6 +120,7 @@
         "folderCount": "{count, plural, zero {لا مجلدات} one {مجلد واحد} two {مجلدان} few {# مجلدات} many {# مجلدًا} other {# مجلد}}",
         "search": "ابحث في المجلدات",
         "myDrive": "My Drive",
+        "myFiles": "ملفاتي",
         "empty": "لا توجد مجلدات",
         "noResults": "لم يتم العثور على مجلد",
         "pickOne": "اختر مجلدًا",

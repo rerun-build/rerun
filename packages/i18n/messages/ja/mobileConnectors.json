@@ -120,6 +120,7 @@
         "folderCount": "{count, plural, other {#個のフォルダ}}",
         "search": "フォルダを検索",
         "myDrive": "マイドライブ",
+        "myFiles": "マイ ファイル",
         "empty": "フォルダがありません",
         "noResults": "フォルダが見つかりません",
         "pickOne": "フォルダを選択",

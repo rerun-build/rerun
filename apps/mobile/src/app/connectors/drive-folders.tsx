@@ -13,7 +13,7 @@ import { SearchField } from '@/components/ui/SearchField'
 import { SheetHeader } from '@/components/ui/SheetHeader'
 import { spacing } from '@/theme/tokens'
 
-// The folders a Google Drive account is held to, ticked in the tree of My Drive or found by name.
+// The folders a Google Drive or OneDrive account is held to, ticked in the tree of its drive or found by name.
 // Saved only with at least one folder: none would reach nothing.
 export default function DriveFoldersSheet() {
     const { id } = useLocalSearchParams<{ id: string }>()
@@ -51,7 +51,7 @@ export default function DriveFoldersSheet() {
                 <SearchField value={query} onChangeText={setQuery} placeholder={t('search')} />
             </View>
             <ScrollView style={{ flex: 1 }} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
-                <DriveFolderPicker caller={caller} itemId={entry.id} query={query} picks={chosen} onToggle={(pick, on) => setPicks(on ? withFolder(chosen, pick) : withoutFolder(chosen, pick.folderId))} />
+                <DriveFolderPicker caller={caller} itemId={entry.id} top={entry.slug === 'onedrive' ? 'myFiles' : 'myDrive'} query={query} picks={chosen} onToggle={(pick, on) => setPicks(on ? withFolder(chosen, pick) : withoutFolder(chosen, pick.folderId))} />
             </ScrollView>
             <PillButton label={chosen.length > 0 ? t('save') : t('pickOne')} onPress={save} loading={saving} disabled={chosen.length === 0 || !entry.canChange} />
         </View>

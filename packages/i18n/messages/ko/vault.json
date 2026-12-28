@@ -275,6 +275,7 @@
         "folderCount": "{count, plural, other {폴더 #개}}",
         "search": "폴더 검색",
         "myDrive": "내 드라이브",
+        "myFiles": "내 파일",
         "empty": "폴더 없음",
         "noResults": "폴더를 찾을 수 없어요",
         "pickOne": "폴더 선택",

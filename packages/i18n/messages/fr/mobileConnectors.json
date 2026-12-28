@@ -120,6 +120,7 @@
         "folderCount": "{count, plural, one {# dossier} many {# de dossiers} other {# dossiers}}",
         "search": "Rechercher des dossiers",
         "myDrive": "Mon Drive",
+        "myFiles": "Mes fichiers",
         "empty": "Aucun dossier",
         "noResults": "Aucun dossier trouvé",
         "pickOne": "Choisir un dossier",

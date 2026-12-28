@@ -32,7 +32,7 @@ function ReachRow({ icon, label, detail, chosen, disabled, onPress }: { icon: Ic
     )
 }
 
-// "Access" of a Google Drive account: the whole Drive, or some folders chosen on a page of their own.
+// "Access" of a Google Drive or OneDrive account: the whole drive, or some folders chosen on a page of their own.
 // Back to the whole Drive is saved at once; a refusal of the hub puts the choice back and says why.
 export function DriveAccessSetting({ caller, entry, onSaved }: { caller: Caller; entry: WorkspaceVaultEntry; onSaved: () => void }) {
     const t = useTranslations('mobileConnectors.driveAccess')

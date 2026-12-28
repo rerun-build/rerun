@@ -275,6 +275,7 @@
         "folderCount": "{count, plural, one {# folder} few {# foldere} other {# de foldere}}",
         "search": "Căutați foldere",
         "myDrive": "Drive-ul meu",
+        "myFiles": "Fișierele mele",
         "empty": "Niciun folder",
         "noResults": "Niciun folder găsit",
         "pickOne": "Alegeți un folder",

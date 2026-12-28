@@ -275,6 +275,7 @@
         "folderCount": "{count, plural, one {# папка} other {# папки}}",
         "search": "Търсене на папки",
         "myDrive": "Моят Drive",
+        "myFiles": "Моите файлове",
         "empty": "Няма папки",
         "noResults": "Не е намерена папка",
         "pickOne": "Избери папка",

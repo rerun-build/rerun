@@ -120,6 +120,7 @@
         "folderCount": "{count, plural, other {# 個資料夾}}",
         "search": "搜尋資料夾",
         "myDrive": "我的 Drive",
+        "myFiles": "我的檔案",
         "empty": "沒有資料夾",
         "noResults": "找不到資料夾",
         "pickOne": "請選擇資料夾",

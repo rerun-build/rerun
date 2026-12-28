@@ -120,6 +120,7 @@
         "folderCount": "{count, plural, one {# Ordner} other {# Ordner}}",
         "search": "Ordner suchen",
         "myDrive": "Mein Drive",
+        "myFiles": "Meine Dateien",
         "empty": "Keine Ordner",
         "noResults": "Kein Ordner gefunden",
         "pickOne": "Ordner auswählen",

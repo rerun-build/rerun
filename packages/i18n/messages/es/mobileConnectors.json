@@ -120,6 +120,7 @@
         "folderCount": "{count, plural, one {# carpeta} many {# carpetas} other {# carpetas}}",
         "search": "Buscar carpetas",
         "myDrive": "Mi unidad",
+        "myFiles": "Mis archivos",
         "empty": "Sin carpetas",
         "noResults": "Sin resultados",
         "pickOne": "Elige una carpeta",

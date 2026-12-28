@@ -120,6 +120,7 @@
         "folderCount": "{count, plural, other {# thư mục}}",
         "search": "Tìm thư mục",
         "myDrive": "My Drive",
+        "myFiles": "Tệp của tôi",
         "empty": "Không có thư mục",
         "noResults": "Không tìm thấy thư mục",
         "pickOne": "Chọn một thư mục",

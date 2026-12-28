@@ -164,7 +164,7 @@ function FolderTree({ caller, itemId, picks, onToggle }: { caller: Caller; itemI
     return <>{branch(null, [])}</>
 }
 
-function SearchResults({ caller, itemId, query, picks, onToggle }: { caller: Caller; itemId: string; query: string; picks: DriveFolderPicks; onToggle: DriveFolderToggle }) {
+function SearchResults({ caller, itemId, top, query, picks, onToggle }: { caller: Caller; itemId: string; top: DriveTop; query: string; picks: DriveFolderPicks; onToggle: DriveFolderToggle }) {
     const t = useTranslations('mobileConnectors.driveAccess')
     const hits = useFolderSearch(caller, itemId, query)
     if (hits === undefined) return <Loading />
@@ -173,13 +173,16 @@ function SearchResults({ caller, itemId, query, picks, onToggle }: { caller: Cal
     return (
         <>
             {hits.map(hit => (
-                <FolderRow key={hit.folder.id} name={hit.folder.name} detail={hitLocation(hit, t('myDrive'))} state={rowState(picks, hit.path)} onToggle={on => onToggle({ folderId: hit.folder.id, path: hit.path }, on)} />
+                <FolderRow key={hit.folder.id} name={hit.folder.name} detail={hitLocation(hit, t(top))} state={rowState(picks, hit.path)} onToggle={on => onToggle({ folderId: hit.folder.id, path: hit.path }, on)} />
             ))}
         </>
     )
 }
 
 // The tree of My Drive, each folder ticked on its own, or the folders found by name while a search is typed.
-export function DriveFolderPicker({ caller, itemId, query, picks, onToggle }: { caller: Caller; itemId: string; query: string; picks: DriveFolderPicks; onToggle: DriveFolderToggle }) {
-    return <View>{query.trim() ? <SearchResults caller={caller} itemId={itemId} query={query} picks={picks} onToggle={onToggle} /> : <FolderTree caller={caller} itemId={itemId} picks={picks} onToggle={onToggle} />}</View>
+// What the top of the drive is called: My Drive on Google Drive, My files on OneDrive.
+export type DriveTop = 'myDrive' | 'myFiles'
+
+export function DriveFolderPicker({ caller, itemId, top, query, picks, onToggle }: { caller: Caller; itemId: string; top: DriveTop; query: string; picks: DriveFolderPicks; onToggle: DriveFolderToggle }) {
+    return <View>{query.trim() ? <SearchResults caller={caller} itemId={itemId} top={top} query={query} picks={picks} onToggle={onToggle} /> : <FolderTree caller={caller} itemId={itemId} picks={picks} onToggle={onToggle} />}</View>
 }

@@ -2,12 +2,13 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
-import { hubPath, mobileApi, vaultDriveFoldersSchema, type DriveFolder, type DriveFolderHit, type VaultDriveFolders } from '@rerun/contracts'
+import { hubPath, mobileApi, ONEDRIVE_TOOLKIT, vaultDriveFoldersSchema, type DriveFolder, type DriveFolderHit, type VaultDriveFolders } from '@rerun/contracts'
 
-// `null` is My Drive itself.
+// `null` is the top of the drive itself, which `top` names: My Drive on Google Drive, My files on OneDrive.
 export type DriveFolderSource = {
     children: (parentId: string | null) => Promise<DriveFolder[]>
     search: (query: string) => Promise<DriveFolderHit[]>
+    top: 'myDrive' | 'myFiles'
 }
 
 async function askDrive(itemId: string, query: { parent?: string; q?: string }): Promise<VaultDriveFolders> {
@@ -16,14 +17,15 @@ async function askDrive(itemId: string, query: { parent?: string; q?: string }):
     return vaultDriveFoldersSchema.parse(await res.json())
 }
 
-// The Drive of a Vault entry's account, read through the hub.
-export function useVaultDriveSource(itemId: string): DriveFolderSource {
+// The drive of a Vault entry's account, read through the hub.
+export function useVaultDriveSource(itemId: string, toolkit: string | undefined): DriveFolderSource {
     return useMemo(
         () => ({
             children: async parentId => (await askDrive(itemId, parentId ? { parent: parentId } : {})).folders ?? [],
             search: async query => (await askDrive(itemId, { q: query })).hits ?? [],
+            top: toolkit === ONEDRIVE_TOOLKIT ? 'myFiles' : 'myDrive',
         }),
-        [itemId],
+        [itemId, toolkit],
     )
 }
 

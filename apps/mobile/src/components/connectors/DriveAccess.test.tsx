@@ -40,7 +40,7 @@ describe('Access of a Google Drive account', () => {
     it('ticks a folder, and shows the folders under a ticked one as ticked with it', async () => {
         jest.mocked(readDriveFolders).mockImplementation(async (_caller, _id, query) => ({ folders: query.parent === 'F1' ? [{ id: 'F2', name: 'Briefs', hasChildren: false }] : [{ id: 'F1', name: 'AI Marketing OS', hasChildren: true }] }))
         const onToggle = jest.fn()
-        await render(<DriveFolderPicker caller={caller} itemId="vlt_1" query="" picks={[MARKETING]} onToggle={onToggle} />)
+        await render(<DriveFolderPicker caller={caller} itemId="vlt_1" top="myDrive" query="" picks={[MARKETING]} onToggle={onToggle} />)
 
         await fireEvent.press(await screen.findByLabelText('AI Marketing OS'))
         const briefs = await screen.findByText('Briefs')
@@ -62,14 +62,14 @@ describe('Access of a Google Drive account', () => {
                 { folder: { id: 'S1', name: 'Briefs from the agency', hasChildren: false }, path: [{ id: 'S1', name: 'Briefs from the agency' }], inMyDrive: false },
             ],
         })
-        await render(<DriveFolderPicker caller={caller} itemId="vlt_1" query="brief" picks={[]} onToggle={jest.fn()} />)
+        await render(<DriveFolderPicker caller={caller} itemId="vlt_1" top="myDrive" query="brief" picks={[]} onToggle={jest.fn()} />)
         expect(await screen.findByText('Briefs from the agency')).toBeTruthy()
         expect(screen.getAllByText(/My Drive/).map(node => node.props.children)).toEqual(['My Drive / AI Marketing OS'])
     })
 
     it('says the folders could not be loaded rather than showing an empty Drive', async () => {
         jest.mocked(readDriveFolders).mockRejectedValue(new Error('500'))
-        await render(<DriveFolderPicker caller={caller} itemId="vlt_1" query="" picks={[]} onToggle={jest.fn()} />)
+        await render(<DriveFolderPicker caller={caller} itemId="vlt_1" top="myDrive" query="" picks={[]} onToggle={jest.fn()} />)
         expect(await screen.findByText("Couldn't load the folders")).toBeTruthy()
         expect(screen.queryByText('No folders')).toBeNull()
     })

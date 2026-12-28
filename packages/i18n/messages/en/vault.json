@@ -294,6 +294,7 @@
         "folderCount": "{count, plural, one {# folder} other {# folders}}",
         "search": "Search folders",
         "myDrive": "My Drive",
+        "myFiles": "My files",
         "empty": "No folders",
         "noResults": "No folder found",
         "pickOne": "Choose a folder",

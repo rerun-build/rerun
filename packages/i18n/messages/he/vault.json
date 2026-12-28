@@ -275,6 +275,7 @@
         "folderCount": "{count, plural, one {תיקייה #} two {# תיקיות} other {# תיקיות}}",
         "search": "חיפוש תיקיות",
         "myDrive": "ה-Drive שלי",
+        "myFiles": "הקבצים שלי",
         "empty": "אין תיקיות",
         "noResults": "לא נמצאה תיקייה",
         "pickOne": "לבחור תיקייה",

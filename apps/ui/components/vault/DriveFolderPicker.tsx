@@ -85,7 +85,7 @@ function SearchResults({ source, query, scope, onToggle }: { source: DriveFolder
     if (hits.length === 0) return <Empty>{t('noResults')}</Empty>
     return hits.map(hit => (
         <motion.div key={hit.folder.id} {...MOTION.fade}>
-            <FolderRow name={hit.folder.name} detail={hitLocation(hit, t('myDrive'))} state={rowState(scope, hit.path)} onToggle={on => onToggle({ folderId: hit.folder.id, path: hit.path }, on)} />
+            <FolderRow name={hit.folder.name} detail={hitLocation(hit, t(source.top))} state={rowState(scope, hit.path)} onToggle={on => onToggle({ folderId: hit.folder.id, path: hit.path }, on)} />
         </motion.div>
     ))
 }

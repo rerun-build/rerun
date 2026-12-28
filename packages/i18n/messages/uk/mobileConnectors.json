@@ -120,6 +120,7 @@
         "folderCount": "{count, plural, one {# папка} few {# папки} many {# папок} other {# папки}}",
         "search": "Пошук папок",
         "myDrive": "Мій Drive",
+        "myFiles": "Мої файли",
         "empty": "Немає папок",
         "noResults": "Папку не знайдено",
         "pickOne": "Виберіть папку",

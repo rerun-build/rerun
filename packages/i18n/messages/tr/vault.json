@@ -275,6 +275,7 @@
         "folderCount": "{count, plural, one {# klasör} other {# klasör}}",
         "search": "Klasörlerde ara",
         "myDrive": "Drive'ım",
+        "myFiles": "Dosyalarım",
         "empty": "Klasör yok",
         "noResults": "Klasör bulunamadı",
         "pickOne": "Bir klasör seçin",

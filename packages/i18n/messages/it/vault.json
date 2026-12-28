@@ -275,6 +275,7 @@
         "folderCount": "{count, plural, one {# cartella} other {# cartelle}}",
         "search": "Cerca cartelle",
         "myDrive": "Il mio Drive",
+        "myFiles": "I miei file",
         "empty": "Nessuna cartella",
         "noResults": "Nessuna cartella trovata",
         "pickOne": "Scegli una cartella",

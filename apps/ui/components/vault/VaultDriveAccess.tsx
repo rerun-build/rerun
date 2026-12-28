@@ -20,7 +20,7 @@ const savable = (scope: DriveFolderScope) => scope === null || scope.length > 0
 export function VaultNameDriveAccount({ entry, onSave, ...naming }: ComponentProps<typeof VaultNameAccount> & { entry: VaultEntryView }) {
     const t = useTranslations('vault')
     const errorText = useErrorText()
-    const source = useVaultDriveSource(entry.id)
+    const source = useVaultDriveSource(entry.id, entry.composio?.toolkit)
     const [scope, setScope] = useState<DriveFolderScope>(entry.driveFolders ?? null)
     // What the hub holds: a save whose naming then failed already wrote it.
     const written = useRef<DriveFolderScope>(entry.driveFolders ?? null)
@@ -49,7 +49,7 @@ export function VaultNameDriveAccount({ entry, onSave, ...naming }: ComponentPro
 export function VaultEntryDriveAccess({ entry, changeReason, onChanged }: { entry: VaultEntryView; changeReason?: string; onChanged: () => Promise<void> }) {
     const t = useTranslations('vault')
     const errorText = useErrorText()
-    const source = useVaultDriveSource(entry.id)
+    const source = useVaultDriveSource(entry.id, entry.composio?.toolkit)
     const [draft, setDraft] = useState<{ scope: DriveFolderScope } | null>(null)
     const saving = useRef(0)
     if (entry.driveFolders === undefined) return null
