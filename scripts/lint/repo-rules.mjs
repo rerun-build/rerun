@@ -114,7 +114,6 @@ export const FROZEN = {
         'packages/contracts/src/base-url.ts',
         'packages/contracts/src/chat-hitl-computer.ts',
         'packages/contracts/src/chat-hitl.ts',
-        'packages/contracts/src/chat-tool-display.ts',
         'packages/contracts/src/coworker-address.ts',
         'packages/contracts/src/message-preview.ts',
         'packages/contracts/src/opencode.ts',

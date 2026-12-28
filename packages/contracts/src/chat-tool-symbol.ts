@@ -32,6 +32,7 @@ const SYMBOL_OF_TOOL: Record<LabelledTool, ToolSymbol> = {
     web_fetch: 'globe',
     web_search: 'search',
     WebSearch: 'search',
+    x_search: 'search',
     leads_people_search: 'user-search',
     leads_email_find: 'mail',
     leads_email_verify: 'mail-check',
