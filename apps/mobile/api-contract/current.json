@@ -27116,6 +27116,9 @@
                                                         "nullable": true,
                                                         "type": "string"
                                                     },
+                                                    "api": {
+                                                        "type": "boolean"
+                                                    },
                                                     "askBeforeWriting": {
                                                         "type": "boolean"
                                                     },
@@ -27261,6 +27264,166 @@
                     }
                 },
                 "x-mobile-api": "listVault"
+            }
+        },
+        "/api/v1/vault/apis": {
+            "post": {
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "agentIds": {
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "type": "array"
+                                    },
+                                    "auth": {
+                                        "oneOf": [
+                                            {
+                                                "properties": {
+                                                    "mode": {
+                                                        "enum": [
+                                                            "none"
+                                                        ],
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "mode"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            {
+                                                "properties": {
+                                                    "mode": {
+                                                        "enum": [
+                                                            "basic"
+                                                        ],
+                                                        "type": "string"
+                                                    },
+                                                    "password": {
+                                                        "maxLength": 4000,
+                                                        "type": "string"
+                                                    },
+                                                    "username": {
+                                                        "maxLength": 4000,
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "mode",
+                                                    "username",
+                                                    "password"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            {
+                                                "properties": {
+                                                    "mode": {
+                                                        "enum": [
+                                                            "bearer"
+                                                        ],
+                                                        "type": "string"
+                                                    },
+                                                    "token": {
+                                                        "maxLength": 4000,
+                                                        "minLength": 1,
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "mode",
+                                                    "token"
+                                                ],
+                                                "type": "object"
+                                            }
+                                        ]
+                                    },
+                                    "baseUrl": {
+                                        "maxLength": 2000,
+                                        "type": "string"
+                                    },
+                                    "methods": {
+                                        "items": {
+                                            "enum": [
+                                                "GET",
+                                                "POST",
+                                                "PUT",
+                                                "PATCH",
+                                                "DELETE"
+                                            ],
+                                            "type": "string"
+                                        },
+                                        "minItems": 1,
+                                        "type": "array"
+                                    },
+                                    "name": {
+                                        "maxLength": 80,
+                                        "minLength": 1,
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "name",
+                                    "baseUrl",
+                                    "methods",
+                                    "auth"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "account": {
+                                            "nullable": true,
+                                            "type": "string"
+                                        },
+                                        "itemId": {
+                                            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                                            "type": "string"
+                                        },
+                                        "status": {
+                                            "enum": [
+                                                "installed",
+                                                "needs_config",
+                                                "needs_auth"
+                                            ],
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "itemId",
+                                        "account"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "addVaultApi"
             }
         },
         "/api/v1/vault/catalog": {

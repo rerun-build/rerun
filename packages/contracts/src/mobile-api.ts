@@ -83,6 +83,7 @@ import {
     foremanTrialResultSchema,
 } from './foreman.js'
 import { hubEndpoint, hubErrorSchema, type HubEndpoint, type HubPage } from './hub-endpoint.js'
+import { workspaceVaultEndpoints } from './mobile-api-vault.js'
 import { meetingActionSchema, meetingSchema } from './meeting.js'
 import { devicePushRequestSchema, devicePushSchema, deviceTokenSchema, meSchema, memberProfileSchema } from './me.js'
 import { inboxMentionSchema, mentionMemberSchema } from './member-mentions.js'
@@ -120,10 +121,8 @@ import { routineOfferDecidedSchema, routineOfferDecideRequestSchema, routineOffe
 import { conversationRoutineRunsSchema } from './routine-runs.js'
 import { skillProposalDecideRequestSchema, skillProposalSchema, skillProposalsListSchema } from './skill-proposal.js'
 import { skillSummariesViewSchema } from './skill.js'
-import { setVaultDriveScopeInputSchema, vaultDriveFoldersQuerySchema, vaultDriveFoldersSchema } from './drive-folders.js'
 import { attachVaultAccountInputSchema, coworkerVaultAccountsSchema } from './vault.js'
 import { voiceCallSchema } from './voice-call.js'
-import { addVaultMcpInputSchema, addVaultSecretInputSchema, addVaultServiceInputSchema, configureVaultEntryInputSchema, setVaultEntryAccessInputSchema, setVaultEntryApprovalInputSchema, vaultAddResultSchema, vaultCatalogAppSchema, workspaceVaultSchema } from './workspace-vault.js'
 
 // The bodies and queries of the calls that had no schema of their own: the hub read them by hand, or
 // declared them in its route file, and the app sent an object literal.
@@ -388,24 +387,7 @@ export const mobileApi = {
     claimServiceSignIn: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/services/{slug}/authorized', body: signInClaimSchema, response: 'none' }),
     listVaultAccounts: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/vault', response: coworkerVaultAccountsSchema }),
     lendVaultAccount: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/vault', body: attachVaultAccountInputSchema, response: 'none' }),
-    // The workspace's Vault ("Vault and connectors"): its entries, the catalog to add from, an entry
-    // signed in, keyed, shared or removed.
-    listVault: hubEndpoint({ method: 'GET', path: '/api/v1/vault', response: workspaceVaultSchema }),
-    browseVaultCatalog: hubEndpoint({ method: 'GET', path: '/api/v1/vault/catalog', response: z.array(vaultCatalogAppSchema) }),
-    addVaultService: hubEndpoint({ method: 'POST', path: '/api/v1/vault/services/{slug}', body: addVaultServiceInputSchema, response: vaultAddResultSchema }),
-    configureVaultEntry: hubEndpoint({ method: 'POST', path: '/api/v1/vault/{id}/configure', body: configureVaultEntryInputSchema, response: vaultAddResultSchema }),
-    connectVaultEntry: hubEndpoint({ method: 'POST', path: '/api/v1/vault/{id}/connect', response: connectTargetSchema }),
-    claimVaultSignIn: hubEndpoint({ method: 'POST', path: '/api/v1/vault/{id}/authorized', body: signInClaimSchema, response: 'none' }),
-    setVaultEntryAccess: hubEndpoint({ method: 'POST', path: '/api/v1/vault/{id}/coworkers', body: setVaultEntryAccessInputSchema, response: 'none' }),
-    // "Ask before posting" on an app that has it (X).
-    setVaultEntryApproval: hubEndpoint({ method: 'POST', path: '/api/v1/vault/{id}/approval', body: setVaultEntryApprovalInputSchema, response: 'none' }),
-    // The folders a Google Drive account is held to (RER-1616): browsing its Drive to choose them, and the choice.
-    listVaultDriveFolders: hubEndpoint({ method: 'GET', path: '/api/v1/vault/{id}/drive/folders', query: vaultDriveFoldersQuerySchema, response: vaultDriveFoldersSchema }),
-    setVaultDriveScope: hubEndpoint({ method: 'POST', path: '/api/v1/vault/{id}/drive/scope', body: setVaultDriveScopeInputSchema, response: 'none' }),
-    deleteVaultEntry: hubEndpoint({ method: 'DELETE', path: '/api/v1/vault/{id}', response: 'none' }),
-    // A server of one's own and a key of a service outside the catalog, as the web's "Other" adds them.
-    addVaultMcpServer: hubEndpoint({ method: 'POST', path: '/api/v1/vault/mcp', body: addVaultMcpInputSchema, response: vaultAddResultSchema }),
-    addVaultSecret: hubEndpoint({ method: 'POST', path: '/api/v1/vault/secrets', body: addVaultSecretInputSchema, response: vaultAddResultSchema }),
+    ...workspaceVaultEndpoints,
     // The paid apps (LinkedIn Pro, WhatsApp Pro, Slack Pro, Telegram Pro): the workspace's accounts and
     // what it may connect next, a sign-in and its steps, who answers on a WhatsApp number, the customer's
     // Slack, a coworker's Telegram bot, and the coworkers an account is lent to. A slot to buy goes through the store (postStorePurchase).

@@ -52,6 +52,7 @@ const CALL_NEEDS: Partial<Record<MobileCall, FeatureNeed>> = {
     deleteVaultEntry: { feature: 'vault' },
     addVaultMcpServer: { feature: 'vault' },
     addVaultSecret: { feature: 'vault' },
+    addVaultApi: { feature: 'vault' },
     getPaidApp: connectApps,
     connectPaidAppAccount: connectApps,
     disconnectPaidAppAccount: connectApps,

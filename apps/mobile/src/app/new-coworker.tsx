@@ -1,7 +1,7 @@
 import { bestEffort, localPartFromName, settledLocalPart, type Box, type CheckCoworkerAddress, type CoworkerLook } from '@rerun/contracts'
 import { router, useLocalSearchParams } from 'expo-router'
-import { type RefObject, useCallback, useEffect, useRef, useState } from 'react'
-import { Alert, Keyboard, type KeyboardEvent, Platform, ScrollView, type ScrollViewInstance, View } from 'react-native'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Alert, Keyboard, ScrollView, type ScrollViewInstance, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
@@ -14,6 +14,7 @@ import { CoworkerAddressField, useAddressAvailability } from '@/components/cowor
 import { BoxPills } from '@/components/coworker/BoxPills'
 import { CoworkerLookFields, hashedLook, previewOf } from '@/components/coworker/CoworkerLookEditor'
 import { SheetChrome } from '@/components/layout/SheetChrome'
+import { useKeyboardUp } from '@/components/layout/useKeyboardUp'
 import { AppText } from '@/components/ui/AppText'
 import { PillButton } from '@/components/ui/PillButton'
 import { SheetHeader } from '@/components/ui/SheetHeader'
@@ -26,30 +27,6 @@ import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 
 const NAME_MAX = 60
-
-// Up while the name is typed: the buddy shrinks so Create stays above the keyboard. An Android form
-// sheet is not resized by the keyboard and `automaticallyAdjustKeyboardInsets` is iOS only: there the
-// part of the sheet the keyboard covers is room left under the form, so it scrolls above it. The sheet
-// starts under the status bar and runs past the screen's bottom: the keyboard's height alone falls short.
-function useKeyboardUp(sheet: RefObject<ScrollViewInstance | null>) {
-    const [up, setUp] = useState(false)
-    const [androidRoom, setAndroidRoom] = useState(0)
-    useEffect(() => {
-        const shown = (event: KeyboardEvent) => {
-            setUp(true)
-            if (Platform.OS !== 'android') return
-            const keyboardTop = event.endCoordinates.screenY
-            sheet.current?.measureInWindow((_x, y, _width, height) => setAndroidRoom(Math.max(0, y + height - keyboardTop)))
-        }
-        const hidden = () => {
-            setUp(false)
-            setAndroidRoom(0)
-        }
-        const subscriptions = [Keyboard.addListener('keyboardWillShow', shown), Keyboard.addListener('keyboardDidShow', shown), Keyboard.addListener('keyboardWillHide', hidden), Keyboard.addListener('keyboardDidHide', hidden)]
-        return () => subscriptions.forEach(subscription => subscription.remove())
-    }, [sheet])
-    return { up, androidRoom }
-}
 
 // A new coworker on one page, the way Grok Bot does it: the buddy in large and its die, the colours,
 // the materials, the name, the Box among the ones the caller manages, Create. Its chat then opens and it

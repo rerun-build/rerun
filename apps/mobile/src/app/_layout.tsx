@@ -2,7 +2,7 @@ import { useFonts } from 'expo-font'
 import { DarkTheme, DefaultTheme, router, Stack, ThemeProvider, usePathname } from 'expo-router'
 import * as SplashScreen from 'expo-splash-screen'
 import { useEffect, useState } from 'react'
-import { StatusBar } from 'react-native'
+import { Platform, StatusBar } from 'react-native'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
 import { AuthProvider, useAuth } from '@/auth/AuthProvider'
@@ -157,7 +157,8 @@ function App() {
                                             <Stack.Screen name="connectors/connect" options={sheetOptions(scheme, 'fitToContents')} />
                                             <Stack.Screen name="connectors/entry" options={sheetOptions(scheme, 'fitToContents')} />
                                             <Stack.Screen name="connectors/drive-folders" options={sheetOptions(scheme, [1])} />
-                                            <Stack.Screen name="connectors/own" options={sheetOptions(scheme, 'fitToContents')} />
+                                            {/* A sheet fitted to its form has nothing to scroll on Android, where the keyboard covers it. */}
+                                            <Stack.Screen name="connectors/own" options={sheetOptions(scheme, Platform.OS === 'android' ? [1] : 'fitToContents')} />
                                             <Stack.Screen name="box/[id]" />
                                             <Stack.Screen name="brain/index" />
                                             <Stack.Screen name="brain/page/[slug]" />

@@ -75,14 +75,14 @@ function OtherRow({ entry, usedBy }: { entry: WorkspaceVaultEntry; usedBy: strin
     return (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 64, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm }}>
             <View style={{ width: 40, height: 40, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.muted }}>
-                <Icon name={entry.kind === 'secret' ? 'key' : 'server'} size={19} color={theme.foreground} />
+                <Icon name={entry.api ? 'globe' : entry.kind === 'secret' ? 'key' : 'server'} size={19} color={theme.foreground} />
             </View>
             <View style={{ flex: 1, minWidth: 0 }}>
                 <AppText numberOfLines={1} style={{ fontSize: 17, lineHeight: 22 }}>
                     {entry.name}
                 </AppText>
                 <AppText variant="footnote" tone="muted" numberOfLines={1}>
-                    {`${entry.kind === 'secret' ? t('secret') : t('server')} · ${usedBy}`}
+                    {`${entry.api ? t('api') : entry.kind === 'secret' ? t('secret') : t('server')} · ${usedBy}`}
                 </AppText>
             </View>
         </View>

@@ -1,4 +1,4 @@
-import { mobileApi, type AddVaultMcpInputView, type DriveFolderScope, type VaultDriveFolders, type AddVaultSecretInputView, type ConnectTarget, type CoworkerVaultAccounts, type SetVaultEntryAccessInput, type VaultAddResultView, type VaultCatalogAppView, type WorkspaceVault } from '@rerun/contracts'
+import { mobileApi, type AddVaultApiInputView, type AddVaultMcpInputView, type DriveFolderScope, type VaultDriveFolders, type AddVaultSecretInputView, type ConnectTarget, type CoworkerVaultAccounts, type SetVaultEntryAccessInput, type VaultAddResultView, type VaultCatalogAppView, type WorkspaceVault } from '@rerun/contracts'
 
 import { hub, type Caller } from '@/api/client'
 
@@ -50,6 +50,10 @@ export async function addOwnMcpServer(caller: Caller, input: AddVaultMcpInputVie
 
 export async function addOwnKey(caller: Caller, input: AddVaultSecretInputView): Promise<VaultAddResultView> {
     return hub(mobileApi.addVaultSecret, { ...caller, body: input })
+}
+
+export async function addOwnApi(caller: Caller, input: AddVaultApiInputView): Promise<VaultAddResultView> {
+    return hub(mobileApi.addVaultApi, { ...caller, body: input })
 }
 
 // "Ask before posting" on an app that has it (X).

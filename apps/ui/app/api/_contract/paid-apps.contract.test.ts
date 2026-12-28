@@ -25,7 +25,7 @@ const slack = vi.hoisted(() => ({ getSlackWorkspace: vi.fn(), connectSlackWorksp
 const telegram = vi.hoisted(() => ({ addCoworkerToTelegram: vi.fn() }))
 const routes = vi.hoisted(() => ({ getSenderRouting: vi.fn(), setUnlistedRoute: vi.fn(), addSenderRoute: vi.fn(), setSenderRouteAgent: vi.fn(), removeSenderRoute: vi.fn() }))
 const lending = vi.hoisted(() => ({ attachVaultPaidAccount: vi.fn(), detachVaultPaidAccount: vi.fn() }))
-const install = vi.hoisted(() => ({ addTestedVaultMcp: vi.fn(), addVaultSecret: vi.fn(), vaultCatalog: vi.fn() }))
+const install = vi.hoisted(() => ({ addTestedVaultMcp: vi.fn(), addVaultApi: vi.fn(), addVaultSecret: vi.fn(), vaultCatalog: vi.fn() }))
 const flags = vi.hoisted(() => ({ paidAppFlag: vi.fn(async () => true) }))
 const computers = vi.hoisted(() => ({ computersOpenTo: vi.fn(() => true), mentionComputerItems: vi.fn(async () => ({ computers: [], engine: 'none' })) }))
 const state = vi.hoisted(() => ({ ctx: null as WorkspaceContext | null, db: null as ReturnType<typeof fakeSupabase> | null }))
@@ -281,6 +281,15 @@ describe('the Vault outside the catalog', () => {
         const added = await expectContract(mobileApi.addVaultSecret, await callRoute(POST, mobileApi.addVaultSecret, { body: { name: 'Mistral', key: 'MISTRAL_API_KEY', value: 'sk-test' } }))
         expect(added).toEqual({ status: 'installed', itemId: 'vlt_key1', account: null })
         expect(install.addVaultSecret).toHaveBeenCalledWith({ name: 'Mistral', key: 'MISTRAL_API_KEY', value: 'sk-test' }, expect.objectContaining({ workspaceId: 7 }))
+    })
+
+    it('adds an API the coworkers call without a shell', async () => {
+        install.addVaultApi.mockResolvedValue({ id: 'vlt_api1', kind: 'secret', name: 'Planning API', status: 'active' })
+        const { POST } = await import('@/app/api/v1/vault/apis/route')
+        const body = { name: 'Planning API', baseUrl: 'https://api.planning.test/v1', methods: ['GET', 'POST'], auth: { mode: 'basic', username: 'planner', password: 'pass' } }
+        const added = await expectContract(mobileApi.addVaultApi, await callRoute(POST, mobileApi.addVaultApi, { body }))
+        expect(added).toEqual({ status: 'installed', itemId: 'vlt_api1', account: null })
+        expect(install.addVaultApi).toHaveBeenCalledWith(body, expect.objectContaining({ workspaceId: 7 }))
     })
 
     it('lists the paid apps in the catalog only to the builds that connect them', async () => {
