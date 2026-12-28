@@ -1,12 +1,12 @@
 import 'server-only'
 
-import { DRIVE_TOOLKIT, driveFolderScopeSchema, type DriveFolderScope, type VaultDriveFolders } from '@rerun/contracts'
+import { driveFolderScopeSchema, type DriveFolderScope, type VaultDriveFolders } from '@rerun/contracts'
 
 import type { Database } from '@/app/api/database.types'
 import type { Actor } from '@/app/api/_auth/access'
 import { executeTool } from '@/lib/composio/client'
 import { listDriveFolders, searchDriveFolders } from '@/lib/composio/drive-folders'
-import { connectionProject } from '@/lib/composio/project'
+import { actingAccount } from '@/lib/composio/project'
 import { composioVaultUserId } from '@/lib/vault/composio'
 import { forgetVaultDriveScope, isDriveEntry } from '@/lib/vault/drive-scope'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -46,8 +46,9 @@ export async function browseVaultDriveFolders(itemId: string, ask: { parent?: st
     const { ctx, item } = await changeableDriveEntry(itemId, actor)
     const workspaceId = ctx.actor.workspaceId
     const userId = await composioVaultUserId(workspaceId, item)
-    const project = await connectionProject(workspaceId, userId, DRIVE_TOOLKIT)
-    const execute = (tool: string, args: Record<string, unknown>) => executeTool(project, tool, userId, args)
+    const acting = await actingAccount(workspaceId, userId, item.composio?.connectedAccountId)
+    if (!acting) throw new Error('Connect this Google Drive account first')
+    const execute = (tool: string, args: Record<string, unknown>) => executeTool(acting.project, tool, acting.account, args)
     if (ask.q) return { hits: await searchDriveFolders(execute, ask.q) }
     return { folders: await listDriveFolders(execute, ask.parent ?? null) }
 }

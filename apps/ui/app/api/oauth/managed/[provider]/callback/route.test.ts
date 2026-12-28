@@ -25,7 +25,7 @@ vi.mock('@/app/api/_services/workspace-engine.service', async () => ({ getWorksp
 vi.mock('@/app/api/_services/services.service', () => ({ markManagedAuthorized: vi.fn() }))
 vi.mock('@/lib/engine/client', () => ({ putMcpToken: vi.fn(), deleteMcpToken: vi.fn(), supportsVault: vi.fn(async () => false), listRuns: vi.fn() }))
 vi.mock('@/app/api/_services/vault-sign-in.service', () => ({ connectVaultManaged: vi.fn(), vaultSignInContext: vi.fn() }))
-vi.mock('@/lib/oauth/pending-grant', () => ({ parkSignIn: vi.fn() }))
+vi.mock('@/lib/oauth/pending-grant', () => ({ parkSignIn: vi.fn(async (grant: { jti: string }) => `${grant.jti}.claim`) }))
 vi.mock('@/lib/managed/registry', () => ({ getManagedProvider: vi.fn() }))
 vi.mock('@/lib/managed/oauth', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/managed/oauth')>()), exchangeManagedCode: vi.fn() }))
 
@@ -280,7 +280,7 @@ describe('GET /api/oauth/managed/[provider]/callback', () => {
 
         const location = new URL(res.headers.get('location') ?? '')
         expect(location.searchParams.get('status')).toBe('success')
-        expect(location.searchParams.get('claim')).toBe('row-1')
+        expect(location.searchParams.get('claim')).toBe('row-1.claim')
         expect(putMcpToken).not.toHaveBeenCalled()
         expect(markManagedAuthorized).not.toHaveBeenCalled()
         expect(parkSignIn).toHaveBeenCalledWith(expect.objectContaining({ jti: 'row-1' }), { kind: 'managed', key: 'acme', provider: 'acme', serverName: 'acme', token: expect.objectContaining({ accessToken: expect.any(String) }), email: 'me@acme.test' })
@@ -319,7 +319,7 @@ describe('GET /api/oauth/managed/[provider]/callback', () => {
             const location = new URL((await callback({ code: 'code-1', state: STATE })).headers.get('location') ?? '')
 
             expect(location.protocol).toBe('rerun-desktop:')
-            expect(location.searchParams.get('claim')).toBe('row-1')
+            expect(location.searchParams.get('claim')).toBe('row-1.claim')
             expect(parkSignIn).toHaveBeenCalledWith(expect.objectContaining({ jti: 'row-1', vaultItem: 'item-1' }), expect.objectContaining({ kind: 'managed', key: 'item-1', provider: 'acme' }))
             expect(JSON.stringify(vi.mocked(parkSignIn).mock.calls[0][1])).not.toContain('secret')
             expect(connectVaultManaged).not.toHaveBeenCalled()

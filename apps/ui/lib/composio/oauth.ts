@@ -6,6 +6,7 @@
 
 import { appOrigin } from '@/lib/managed/oauth'
 import { openContext, sealContext } from '@/lib/oauth/context-cookie'
+import { openPrivate, sealPrivate } from '@/lib/oauth/mobile-ticket'
 import { randomBytes } from 'node:crypto'
 
 export const COMPOSIO_COOKIE_PREFIX = 'composio_oauth_'
@@ -34,8 +35,26 @@ export function createComposioState(): string {
     return randomBytes(24).toString('base64url')
 }
 
-export function composioCallbackUrl(req: Request, state: string): string {
-    return `${appOrigin(req)}${COMPOSIO_COOKIE_PATH}/callback?state=${encodeURIComponent(state)}`
+// Who the sign-in page makes its account for. It rides in the address Composio sends the browser back
+// to, encrypted, so a browser that comes back without the context cookie (someone else finished the
+// sign-in a link was forwarded to) still names the account to throw away, and only that user's.
+export type ComposioReturn = { workspaceId: number; userId: string; authConfigId: string }
+
+const RETURN_KIND = 'composio-return'
+const RETURN_TTL_MS = 600_000
+
+export function composioCallbackUrl(req: Request, state: string, back: ComposioReturn): string {
+    const params = new URLSearchParams({ state, b: sealPrivate({ ...back, kind: RETURN_KIND }, RETURN_TTL_MS) })
+    return `${appOrigin(req)}${COMPOSIO_COOKIE_PATH}/callback?${params.toString()}`
+}
+
+export function openComposioReturn(raw: string | null): ComposioReturn | null {
+    try {
+        const back = openPrivate<ComposioReturn & { kind?: string; exp: number }>(raw, 'sign-in return')
+        return back.kind === RETURN_KIND ? { workspaceId: back.workspaceId, userId: back.userId, authConfigId: back.authConfigId } : null
+    } catch {
+        return null
+    }
 }
 
 export function encodeComposioContext(ctx: ComposioOAuthContext): string {

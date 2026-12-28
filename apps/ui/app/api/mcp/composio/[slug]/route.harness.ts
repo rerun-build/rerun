@@ -1,9 +1,11 @@
 import { vi } from 'vitest'
 
+import { parseServiceRegistryKey } from '@rerun/contracts'
 import { loadManifest } from '@/app/api/_services/services.service'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
-import { executeTool } from '@/lib/composio/client'
+import { ComposioApiError, composioUserId, executeTool, getConnectedAccount, type ComposioActingAccount } from '@/lib/composio/client'
 import { serviceManifestSchema } from '@/lib/services/manifest'
+import { readRegistry, type RegistryEntry } from '@/lib/services/registry'
 import { withServiceRole } from '@/test/service-role'
 import { fakeSupabase, type FakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
 
@@ -41,6 +43,31 @@ export const manifest = serviceManifestSchema.parse({
     authMethods: [{ id: 'composio', kind: 'composio', composio: { toolkit: 'gmail', authConfigId: 'ac_1', allowedTools: ['GMAIL_SEND_EMAIL', 'GMAIL_LIST_THREADS', 'GMAIL_SEARCH_PEOPLE'] } }],
 })
 
+// The account a finished sign-in pinned for a Composio user, the one Composio answers for. The route
+// caches what it read of an account for the whole file, so a user keeps the same account in every test.
+export function pinnedAccountOf(userId: string): string {
+    return `ca:${userId}`
+}
+
+export function actingAs(userId: string): ComposioActingAccount {
+    return { userId, connectedAccountId: pinnedAccountOf(userId) }
+}
+
+function pinnedEntry(userId: string): RegistryEntry {
+    return { config: {}, mcpServers: [], envKeys: [], skills: [], installedAt: '2026-10-01T08:00:00Z', status: 'active', composio: { toolkit: 'gmail', serverName: 'gmail', connectedAccountId: pinnedAccountOf(userId) } }
+}
+
+// Every coworker's app is signed in, through the account of its own Composio user.
+function signedInEntry(engineAgentId: string, key: string): RegistryEntry | undefined {
+    const agent = AGENTS.find(row => row.engine_agent_id === engineAgentId)
+    return agent ? pinnedEntry(composioUserId(agent.id, parseServiceRegistryKey(key).instanceId)) : undefined
+}
+
+async function answerPinnedAccount(_project: unknown, connectedAccountId: string) {
+    if (!connectedAccountId.startsWith('ca:')) throw new ComposioApiError(404, `Connected account ${connectedAccountId} not found`)
+    return { id: connectedAccountId, userId: connectedAccountId.slice(3), authConfigId: 'ac_1', status: 'ACTIVE', toolkit: 'gmail' }
+}
+
 export function eqValue(calls: readonly SupabaseCall[], column: string): unknown {
     return calls.find(call => call.method === 'eq' && call.args[0] === column)?.args[1]
 }
@@ -76,5 +103,7 @@ export function resetComposioRoute(): FakeSupabase {
     vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === BOX_KEY ? { workspaceId: WORKSPACE_ID } : null))
     vi.mocked(loadManifest).mockResolvedValue(manifest)
     vi.mocked(executeTool).mockResolvedValue({ successful: true, data: { id: 'msg-1' }, error: null })
+    vi.mocked(readRegistry).mockImplementation(async (_conn, engineAgentId) => ({ services: new Proxy({}, { get: (_target, key) => (typeof key === 'string' ? signedInEntry(engineAgentId, key) : undefined) }) }))
+    vi.mocked(getConnectedAccount).mockImplementation(answerPinnedAccount)
     return db
 }

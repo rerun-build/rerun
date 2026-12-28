@@ -131,12 +131,6 @@ export async function getConnectedAccount(project: ComposioProject, id: string):
     return { id: data.id, userId: data.user_id, authConfigId: data.auth_config?.id ?? '', status: data.status, toolkit: data.toolkit?.slug ?? '', ...(grantedScopes ? { grantedScopes } : {}) }
 }
 
-export async function hasActiveAccount(project: ComposioProject, userId: string, toolkit: string): Promise<boolean> {
-    const params = new URLSearchParams({ user_ids: userId, toolkit_slugs: toolkit, statuses: 'ACTIVE', limit: '1' })
-    const data = await composioFetch<{ items?: unknown[] }>(project, `/connected_accounts?${params.toString()}`)
-    return (data.items?.length ?? 0) > 0
-}
-
 const AUTH_CONFIG_CACHE_TTL_MS = 10 * 60 * 1000
 const authConfigScopesCache = new Map<string, { scopes: string[]; fetchedAt: number }>()
 
@@ -213,10 +207,14 @@ export async function uploadComposioFile(project: ComposioProject, toolSlug: str
 
 export type ComposioExecuteResult = { successful: boolean; data: unknown; error: string | null }
 
-export async function executeTool(project: ComposioProject, toolSlug: string, userId: string, args: Record<string, unknown>): Promise<ComposioExecuteResult> {
+// The account a finished sign-in pinned: Composio acts through that one alone, never through another
+// account it holds for the same user.
+export type ComposioActingAccount = { userId: string; connectedAccountId: string }
+
+export async function executeTool(project: ComposioProject, toolSlug: string, account: ComposioActingAccount, args: Record<string, unknown>): Promise<ComposioExecuteResult> {
     const data = await composioFetch<{ successful?: boolean; data?: unknown; error?: string | null }>(project, `/tools/execute/${encodeURIComponent(toolSlug)}`, {
         method: 'POST',
-        body: JSON.stringify({ user_id: userId, arguments: args }),
+        body: JSON.stringify({ user_id: account.userId, connected_account_id: account.connectedAccountId, arguments: args }),
     })
     return { successful: Boolean(data.successful), data: data.data ?? null, error: data.error ?? null }
 }

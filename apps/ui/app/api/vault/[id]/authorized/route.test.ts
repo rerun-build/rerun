@@ -1,13 +1,13 @@
 import { AccessDeniedError } from '@/app/api/_auth/access'
 import { assertCanAdd, vaultContext } from '@/app/api/_services/vault.service'
-import { connectVaultComposio, connectVaultManaged, discardVaultComposioAccount } from '@/app/api/_services/vault-sign-in.service'
+import { connectVaultComposio, connectVaultManaged, discardAbandonedAccount, discardVaultComposioAccount } from '@/app/api/_services/vault-sign-in.service'
 import { getVaultItem, putVaultToken } from '@/lib/engine/vault-client'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const claimSignIn = vi.fn()
 vi.mock('@/lib/oauth/pending-grant', () => ({ claimSignIn: (...args: unknown[]) => claimSignIn(...args), SIGN_IN_EXPIRED: 'Sign-in expired, please retry', SignInClaimError: class SignInClaimError extends Error { constructor(message: string, readonly abandoned: unknown = null) { super(message) } } }))
 vi.mock('@/app/api/_services/vault.service', () => ({ vaultContext: vi.fn(), assertCanAdd: vi.fn() }))
-vi.mock('@/app/api/_services/vault-sign-in.service', () => ({ connectVaultComposio: vi.fn(), connectVaultManaged: vi.fn(), discardVaultComposioAccount: vi.fn() }))
+vi.mock('@/app/api/_services/vault-sign-in.service', () => ({ connectVaultComposio: vi.fn(), connectVaultManaged: vi.fn(), discardAbandonedAccount: vi.fn(), discardVaultComposioAccount: vi.fn() }))
 vi.mock('@/lib/engine/vault-client', () => ({ getVaultItem: vi.fn(), putVaultToken: vi.fn() }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn() }))
 vi.mock('@/app/api/_services/services.service', () => ({ markServiceAuthorized: vi.fn(), markManagedAuthorized: vi.fn(), markComposioAuthorized: vi.fn() }))
@@ -74,7 +74,7 @@ describe('POST /api/vault/[id]/authorized', () => {
         const abandoned = { workspaceId: 9, itemId: 'item-3', connectedAccountId: 'ca_3' }
         claimSignIn.mockRejectedValueOnce(new SignInClaimError('Sign-in expired, please retry', abandoned))
         expect((await call({ claim: 'row-1' })).status).toBe(409)
-        expect(discardVaultComposioAccount).toHaveBeenLastCalledWith(abandoned)
+        expect(discardAbandonedAccount).toHaveBeenLastCalledWith(abandoned)
     })
 
     it('refuses one parked for another entry of the workspace', async () => {

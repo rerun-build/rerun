@@ -4,7 +4,7 @@ import { getVaultItem } from '@/lib/engine/vault-client'
 import { readRegistry } from '@/lib/services/registry'
 import { fakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
-import { decodeComposioContext } from '@/lib/composio/oauth'
+import { decodeComposioContext, openComposioReturn } from '@/lib/composio/oauth'
 import { decodeManagedContext } from '@/lib/managed/oauth'
 import { decodeContext } from '@/lib/mcp-oauth'
 import { callbackGrant, mintConnectTicket } from '@/lib/oauth/mobile-ticket'
@@ -221,6 +221,8 @@ describe('GET /api/oauth/mobile/start, for an extra account of a Composio app', 
         expect(res.headers.get('location')).toBe('https://connect.composio.dev/link/x')
         expect(getServiceDetails).toHaveBeenCalledWith('agent-1', KEY, { kind: 'workspace', workspaceId: 7 })
         expect(initiateConnectedAccount).toHaveBeenCalledWith('rerun', composioUserId('agent-1', 'k3x9ab'), 'ac_1', expect.any(String))
+        const back = new URL(vi.mocked(initiateConnectedAccount).mock.lastCall![3]).searchParams.get('b')
+        expect(openComposioReturn(back)).toEqual({ workspaceId: 7, userId: composioUserId('agent-1', 'k3x9ab'), authConfigId: 'ac_1' })
         const [cookie] = res.cookies.getAll()
         const ctx = decodeComposioContext(cookie.value)
         expect(ctx).toMatchObject({ agentId: 'agent-1', key: KEY, serverName: 'gmail-k3x9ab' })

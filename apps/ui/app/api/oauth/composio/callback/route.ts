@@ -1,24 +1,24 @@
 import { loadManifest, markComposioAuthorized } from '@/app/api/_services/services.service'
 import { assertVaultComposioAccount, connectVaultComposio, discardVaultComposioAccount, vaultSignInContext } from '@/app/api/_services/vault-sign-in.service'
 import { vaultContext } from '@/app/api/_services/vault.service'
-import { assertConnectedAccount, connectedAccountEmail } from '@/lib/composio/connected-account'
+import { assertConnectedAccount, connectedAccountEmail, discardForeignSignIn } from '@/lib/composio/connected-account'
 import { authConfigIdFor } from '@/lib/composio/client'
-import { findConnectedAccount, forgetConnectionProject } from '@/lib/composio/project'
+import { findConnectedAccount } from '@/lib/composio/project'
 import { composioUserForKey } from '@/lib/vault/composio'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { appConnectNeed } from '@/app/api/_auth/permissions'
-import { COMPOSIO_COOKIE_PATH, COMPOSIO_COOKIE_PREFIX, type ComposioOAuthContext, decodeComposioContext } from '@/lib/composio/oauth'
+import { COMPOSIO_COOKIE_PATH, COMPOSIO_COOKIE_PREFIX, type ComposioOAuthContext, decodeComposioContext, openComposioReturn } from '@/lib/composio/oauth'
 import { oauthPopupResponse, popupFailureLabel, popupSuccessLabel } from '@/lib/oauth/popup-result'
 import { refusal, refusalOf, type ActionRefusal } from '@/lib/i18n/action-error'
 import { appReturnUrl } from '@/lib/oauth/app-return'
-import { callbackGrant, type CallbackGrant } from '@/lib/oauth/mobile-ticket'
+import { callbackGrant, type CallbackGrant, type SignInClaim } from '@/lib/oauth/mobile-ticket'
 import { holdsParkedSignIn, parkSignIn } from '@/lib/oauth/pending-grant'
 import { requireAgentWorkspaceId, workspaceActor } from '@/app/api/_auth/access'
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
 import type { DesktopShellChannel } from '@rerun/contracts'
 
-type CallbackResult = { ok: true; accountLabel?: string; claim?: string } | ({ ok: false } & ActionRefusal)
+type CallbackResult = { ok: true; accountLabel?: string; claim?: SignInClaim } | ({ ok: false } & ActionRefusal)
 
 // `key` lets a page holding several Connect buttons of one app tell which account just finished.
 // It is absent when the context could not be read, so every listener still hears that failure.
@@ -59,7 +59,12 @@ export async function GET(req: Request) {
         return res
     }
 
-    if (!raw) return finish({ ok: false, ...refusal('oauthSessionExpired') })
+    if (!raw) {
+        const back = openComposioReturn(url.searchParams.get('b'))
+        const accountId = url.searchParams.get('connected_account_id')
+        if (back && accountId) await discardForeignSignIn(back, accountId)
+        return finish({ ok: false, ...refusal('oauthSessionExpired') })
+    }
 
     // Decoded before the status check below so a refused sign-in also lands back in the app.
     let ctx: ComposioOAuthContext
@@ -87,8 +92,7 @@ export async function GET(req: Request) {
             // checked account waits under the grant for the app to claim it with its own.
             if (grant) {
                 await assertVaultComposioAccount(await vaultContext(workspaceActor(grant.workspaceId)), ctx.vault.itemId, ctx.connectedAccountId)
-                await parkSignIn(grant, { kind: 'composio', key: ctx.key, connectedAccountId: ctx.connectedAccountId })
-                return finish({ ok: true, claim: grant.jti })
+                return finish({ ok: true, claim: await parkSignIn(grant, { kind: 'composio', key: ctx.key, connectedAccountId: ctx.connectedAccountId }) })
             }
             const accountLabel = await connectVaultComposio(await vaultSignInContext(ctx.vault.workspaceId), ctx.vault.itemId, ctx.connectedAccountId)
             return finish({ ok: true, accountLabel })
@@ -105,13 +109,9 @@ export async function GET(req: Request) {
         const authConfigId = authConfigIdFor(method.composio, project)
         if (!authConfigId) return finish({ ok: false, ...refusal('connectionMismatch') })
         const account = await assertConnectedAccount(project, ctx.connectedAccountId, { userId, authConfigId })
-        forgetConnectionProject(userId, method.composio.toolkit)
         const accountLabel = await connectedAccountEmail(project, account)
 
-        if (grant) {
-            await parkSignIn(grant, { kind: 'composio', key: ctx.key, connectedAccountId: ctx.connectedAccountId, ...(accountLabel ? { accountLabel } : {}) })
-            return finish({ ok: true, claim: grant.jti })
-        }
+        if (grant) return finish({ ok: true, claim: await parkSignIn(grant, { kind: 'composio', key: ctx.key, connectedAccountId: ctx.connectedAccountId, ...(accountLabel ? { accountLabel } : {}) }) })
         await markComposioAuthorized(ctx.agentId, ctx.key, ctx.connectedAccountId, accountLabel, actor)
         return finish({ ok: true, accountLabel })
     } catch (err) {

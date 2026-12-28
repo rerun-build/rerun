@@ -4,11 +4,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
+import { drawSignInClaim } from '@/lib/oauth/mobile-ticket'
 import type { ParkedSignIn } from '@/lib/oauth/pending-grant'
 import type { serviceManifestSchema } from '@/lib/services/manifest'
 import type { ServiceRegistry } from '@/lib/services/registry'
 import { callRoute, contractContext, expectContract } from '@/test/mobile-contract'
-import { fakeSupabase, tableResolver, type FakeSupabase } from '@/test/supabase-fake'
+import { fakeSupabase, tableResolver, writeMethodOf, type FakeSupabase, type SupabaseResolver } from '@/test/supabase-fake'
 
 type Row<T extends keyof Database['public']['Tables']> = Database['public']['Tables'][T]['Row']
 type Rows<T extends keyof Database['public']['Tables']> = Partial<Row<T>>[]
@@ -108,10 +109,20 @@ const parkedLinear: ParkedSignIn = { kind: 'mcp', serverName: 'linear', token: {
 
 const inTenMinutes = () => new Date(Date.now() + 600_000).toISOString()
 
+const NOTION_CLAIM = drawSignInClaim('claim-notion')
+const LINEAR_CLAIM = drawSignInClaim('claim-linear')
+const GONE_CLAIM = drawSignInClaim('claim-gone')
+
 const pendingGrants = (): Rows<'oauth_pending_grants'> => [
-    { jti: 'claim-notion', agent_id: AGENT_ID, workspace_id: 7, user_id: 'user-ada', kind: 'mcp', payload: parkedMcp, expires_at: inTenMinutes(), created_at: '2026-11-19T09:00:00.000Z' },
-    { jti: 'claim-linear', agent_id: AGENT_ID, workspace_id: 7, user_id: 'user-ada', kind: 'mcp', payload: parkedLinear, expires_at: inTenMinutes(), created_at: '2026-11-19T09:00:00.000Z' },
+    { jti: 'claim-notion', agent_id: AGENT_ID, workspace_id: 7, user_id: 'user-ada', kind: 'mcp', payload: { ...parkedMcp, claimHash: NOTION_CLAIM.claimHash }, expires_at: inTenMinutes(), created_at: '2026-11-19T09:00:00.000Z' },
+    { jti: 'claim-linear', agent_id: AGENT_ID, workspace_id: 7, user_id: 'user-ada', kind: 'mcp', payload: { ...parkedLinear, claimHash: LINEAR_CLAIM.claimHash }, expires_at: inTenMinutes(), created_at: '2026-11-19T09:00:00.000Z' },
 ]
+
+// A claim spends its row with an update that reads back the rows it changed, as PostgREST answers it.
+const spendingGrants =
+    (resolve: SupabaseResolver): SupabaseResolver =>
+    (table, calls) =>
+        table === 'oauth_pending_grants' && writeMethodOf(calls) === 'update' ? resolve(table, calls.filter(call => call.method !== 'update')) : resolve(table, calls)
 
 const tables = () => ({
     agents,
@@ -165,7 +176,7 @@ const users: Record<string, { id: string; email: string; user_metadata: Record<s
 
 beforeEach(() => {
     vi.stubEnv('MOBILE_OAUTH_TICKET_SECRET', 'contract-test-secret')
-    const db = fakeSupabase(tableResolver(tables()))
+    const db = fakeSupabase(spendingGrants(tableResolver(tables())))
     Object.assign(db.client, { auth: { admin: { getUserById: async (id: string) => ({ data: { user: users[id] ?? null } }) } } })
     state.db = db
     state.ctx = contractContext(db)
@@ -225,14 +236,14 @@ describe('a server the coworker registered outside the catalog', { timeout: 30_0
 
     it('claims the parked sign-in and writes its token on the box', async () => {
         const { POST } = await import('@/app/api/v1/agents/[id]/mcp/[name]/authorized/route')
-        const res = await callRoute(POST, mobileApi.claimMcpSignIn, { params: { id: AGENT_ID, name: 'notion' }, body: { claim: 'claim-notion' } })
+        const res = await callRoute(POST, mobileApi.claimMcpSignIn, { params: { id: AGENT_ID, name: 'notion' }, body: { claim: NOTION_CLAIM.claim } })
         await expectContract(mobileApi.claimMcpSignIn, res)
         expect(engine.putMcpToken).toHaveBeenCalledWith(expect.anything(), ENGINE_AGENT_ID, 'notion', expect.objectContaining({ accessToken: 'ntn_at_9f2c', refreshToken: 'ntn_rt_41ab' }))
     })
 
     it('refuses with a 409 a claim parked for another server, and writes nothing', async () => {
         const { POST } = await import('@/app/api/v1/agents/[id]/mcp/[name]/authorized/route')
-        const res = await callRoute(POST, mobileApi.claimMcpSignIn, { params: { id: AGENT_ID, name: 'notion' }, body: { claim: 'claim-linear' } })
+        const res = await callRoute(POST, mobileApi.claimMcpSignIn, { params: { id: AGENT_ID, name: 'notion' }, body: { claim: LINEAR_CLAIM.claim } })
         expect(res.status).toBe(409)
         await expectContract(mobileApi.claimMcpSignIn, res, 409)
         expect(engine.putMcpToken).not.toHaveBeenCalled()
@@ -240,7 +251,7 @@ describe('a server the coworker registered outside the catalog', { timeout: 30_0
 
     it('refuses with a 409 a claim that expired or was already spent', async () => {
         const { POST } = await import('@/app/api/v1/agents/[id]/mcp/[name]/authorized/route')
-        const res = await callRoute(POST, mobileApi.claimMcpSignIn, { params: { id: AGENT_ID, name: 'notion' }, body: { claim: 'claim-gone' } })
+        const res = await callRoute(POST, mobileApi.claimMcpSignIn, { params: { id: AGENT_ID, name: 'notion' }, body: { claim: GONE_CLAIM.claim } })
         expect(res.status).toBe(409)
         expect(await expectContract(mobileApi.claimMcpSignIn, res, 409)).toMatchObject({ error: 'Sign-in expired, please retry' })
     })
@@ -367,14 +378,14 @@ describe('the apps of the catalog on a coworker', () => {
 
     it('claims the parked sign-in, writes the token and flips the app to active', async () => {
         const { POST } = await import('@/app/api/v1/agents/[id]/services/[slug]/authorized/route')
-        await expectContract(mobileApi.claimServiceSignIn, await callRoute(POST, mobileApi.claimServiceSignIn, { params: { id: AGENT_ID, slug: 'linear' }, body: { claim: 'claim-linear' } }))
+        await expectContract(mobileApi.claimServiceSignIn, await callRoute(POST, mobileApi.claimServiceSignIn, { params: { id: AGENT_ID, slug: 'linear' }, body: { claim: LINEAR_CLAIM.claim } }))
         expect(engine.putMcpToken).toHaveBeenCalledWith(expect.anything(), ENGINE_AGENT_ID, 'linear', expect.objectContaining({ accessToken: 'lin_oauth_7d1e' }))
         expect(writtenRegistry().services.linear.status).toBe('active')
     })
 
     it('refuses with a 409 a claim that expired or was already spent', async () => {
         const { POST } = await import('@/app/api/v1/agents/[id]/services/[slug]/authorized/route')
-        const res = await callRoute(POST, mobileApi.claimServiceSignIn, { params: { id: AGENT_ID, slug: 'linear' }, body: { claim: 'claim-gone' } })
+        const res = await callRoute(POST, mobileApi.claimServiceSignIn, { params: { id: AGENT_ID, slug: 'linear' }, body: { claim: GONE_CLAIM.claim } })
         expect(res.status).toBe(409)
         await expectContract(mobileApi.claimServiceSignIn, res, 409)
         expect(engine.putMcpToken).not.toHaveBeenCalled()

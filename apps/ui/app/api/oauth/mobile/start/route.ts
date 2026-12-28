@@ -17,7 +17,7 @@ import { createPkce } from '@/lib/oauth/pkce'
 import { appReturnUrl } from '@/lib/oauth/app-return'
 import { mintCallbackGrant, verifyConnectTicket, type ConnectTicket } from '@/lib/oauth/mobile-ticket'
 import { openPendingGrant, purgeExpiredGrants } from '@/lib/oauth/pending-grant'
-import { beginVaultComposio, beginVaultManaged, discardVaultComposioAccount } from '@/app/api/_services/vault-sign-in.service'
+import { beginVaultComposio, beginVaultManaged, discardAbandonedAccount } from '@/app/api/_services/vault-sign-in.service'
 import { vaultContext } from '@/app/api/_services/vault.service'
 import { type ContextCookie, setContextCookie } from '@/lib/oauth/context-cookie'
 import { getVaultItem } from '@/lib/engine/vault-client'
@@ -34,7 +34,7 @@ function redirect(url: string, cookie?: ContextCookie): NextResponse {
 // A sign-in nobody came back to claim leaves with its row.
 async function dropUnclaimedSignIns(): Promise<void> {
     try {
-        await Promise.all((await purgeExpiredGrants()).map(discardVaultComposioAccount))
+        await Promise.all((await purgeExpiredGrants()).map(discardAbandonedAccount))
     } catch (err) {
         console.warn('[oauth] expired sign-ins left in place:', err instanceof Error ? err.message : err)
     }
@@ -146,7 +146,7 @@ export async function GET(req: Request) {
             const state = createComposioState()
             const { conn, engineAgentId } = await resolveAgentTarget(agentId, appConnectNeed(actor), actor)
             const userId = await composioUserForKey(conn, workspaceId, engineAgentId, agentId, key)
-            const { connectedAccountId, redirectUrl } = await initiateConnectedAccount(project, userId, authConfigId, composioCallbackUrl(req, state))
+            const { connectedAccountId, redirectUrl } = await initiateConnectedAccount(project, userId, authConfigId, composioCallbackUrl(req, state, { workspaceId, userId, authConfigId }))
             const ctx: ComposioOAuthContext = { agentId, key, toolkit: method.composio.toolkit, serverName: details.composio.serverName, connectedAccountId, mobileGrant }
             return redirect(redirectUrl, { name: COMPOSIO_COOKIE_PREFIX + state, value: encodeComposioContext(ctx), path: COMPOSIO_COOKIE_PATH })
         }

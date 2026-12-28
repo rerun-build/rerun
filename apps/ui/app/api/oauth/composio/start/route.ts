@@ -52,7 +52,7 @@ export async function POST(req: Request) {
 
         const state = createComposioState()
         const userId = await composioUserForKey(conn, actor.workspaceId, engineAgentId, agentId, key)
-        const { connectedAccountId, redirectUrl } = await initiateConnectedAccount(project, userId, authConfigId, composioCallbackUrl(req, state))
+        const { connectedAccountId, redirectUrl } = await initiateConnectedAccount(project, userId, authConfigId, composioCallbackUrl(req, state, { workspaceId: actor.workspaceId, userId, authConfigId }))
 
         const ctx: ComposioOAuthContext = {
             agentId,

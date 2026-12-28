@@ -5,7 +5,7 @@ import { oauthPopupResponse, popupFailureLabel, popupSuccessLabel } from '@/lib/
 import { OAUTH_COOKIE_PATH, OAUTH_COOKIE_PREFIX, type ExchangedToken, type OAuthContext, decodeContext, engineClientSecret, exchangeCode, oauthResource } from '@/lib/mcp-oauth'
 import type { McpTokenBundle } from '@/lib/engine/client'
 import { appReturnUrl } from '@/lib/oauth/app-return'
-import { callbackGrant } from '@/lib/oauth/mobile-ticket'
+import { callbackGrant, type SignInClaim } from '@/lib/oauth/mobile-ticket'
 import { returnToHost, type HostReturn } from '@/lib/oauth/host-sign-in'
 import { parkForHost, parkSignIn } from '@/lib/oauth/pending-grant'
 import { requireAgentWorkspaceId, requireLightSessionActor, workspaceActor } from '@/app/api/_auth/access'
@@ -16,7 +16,7 @@ import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
 import type { DesktopShellChannel } from '@rerun/contracts'
 
-type CallbackResult = { ok: true; claim?: string } | ({ ok: false } & ActionRefusal)
+type CallbackResult = { ok: true; claim?: SignInClaim } | ({ ok: false } & ActionRefusal)
 
 // `serverName` lets a page holding several Connect buttons tell which server just finished, the
 // page then flips the registry entry it holds for it. It is absent when the context could not be
@@ -140,8 +140,7 @@ export async function GET(req: Request) {
             const vaultGrant = callbackGrant(ctx)
             if (vaultGrant) {
                 desktop = vaultGrant.desktop
-                await parkSignIn(vaultGrant, { kind: 'mcp', serverName: ctx.serverName, mcpUrl: ctx.mcpUrl, token: tokenBundle(ctx, await exchange(ctx, code)) })
-                return finish({ ok: true, claim: vaultGrant.jti })
+                return finish({ ok: true, claim: await parkSignIn(vaultGrant, { kind: 'mcp', serverName: ctx.serverName, mcpUrl: ctx.mcpUrl, token: tokenBundle(ctx, await exchange(ctx, code)) }) })
             }
             // The member who started it, still allowed to add to this workspace's Vault.
             const actor = await requireLightSessionActor()
@@ -159,10 +158,7 @@ export async function GET(req: Request) {
         const actor = workspaceActor(workspaceId)
         const { conn, engineAgentId } = await resolveAgentTarget(ctx.agentId, appConnectNeed(actor), actor)
         const bundle = tokenBundle(ctx, await exchange(ctx, code))
-        if (grant) {
-            await parkSignIn(grant, { kind: 'mcp', serverName: ctx.serverName, mcpUrl: ctx.mcpUrl, token: bundle })
-            return finish({ ok: true, claim: grant.jti })
-        }
+        if (grant) return finish({ ok: true, claim: await parkSignIn(grant, { kind: 'mcp', serverName: ctx.serverName, mcpUrl: ctx.mcpUrl, token: bundle }) })
         await putConnectorToken(conn, engineAgentId, ctx.serverName, { ...bundle, clientSecret: engineClientSecret({ ...ctx, refreshToken: bundle.refreshToken }) })
         return finish({ ok: true })
     } catch (err) {

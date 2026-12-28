@@ -4,7 +4,7 @@ const brands = vi.hoisted(() => new Map<number, string | null>())
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: async (workspaceId: number) => ({ organizationId: brands.get(workspaceId) ?? null }) }))
 
 import { authConfigIdFor } from './client'
-import { composioProjectOf, connectionProject, deleteConnectedAccountOf, findConnectedAccount } from './project'
+import { actingAccount, composioProjectOf, deleteConnectedAccountOf, findConnectedAccount } from './project'
 
 const AGENCY_WORKSPACE = 7
 const CLASSIC_WORKSPACE = 8
@@ -18,14 +18,9 @@ function composio(accounts: Record<string, { id: string; userId: string; toolkit
         'fetch',
         vi.fn(async (url: string, init?: RequestInit) => {
             const key = (init?.headers as Record<string, string>)['x-api-key']
-            const { pathname, searchParams } = new URL(url)
-            const path = pathname.replace('/api/v3.1', '')
+            const path = new URL(url).pathname.replace('/api/v3.1', '')
             calls.push({ key, path, method: init?.method ?? 'GET' })
             const held = accounts[key] ?? []
-            if (path === '/connected_accounts') {
-                const items = held.filter(account => account.userId === searchParams.get('user_ids') && account.toolkit === searchParams.get('toolkit_slugs'))
-                return Response.json({ items })
-            }
             const account = held.find(candidate => path === `/connected_accounts/${candidate.id}`)
             if (!account) return new Response('Connected account not found', { status: 404 })
             if (init?.method === 'DELETE') return Response.json({ success: true })
@@ -58,7 +53,6 @@ describe('the Composio project of a workspace', () => {
         vi.stubEnv('COMPOSIO_WHITE_LABEL_API_KEY', '')
         const calls = composio({})
         expect(await composioProjectOf(AGENCY_WORKSPACE)).toBe('rerun')
-        expect(await connectionProject(AGENCY_WORKSPACE, 'prod_agent_e', 'gmail')).toBe('rerun')
         expect(calls).toEqual([])
     })
 
@@ -69,20 +63,33 @@ describe('the Composio project of a workspace', () => {
     })
 
     it('keeps acting with an agency account made in Rerun’s project before it had its own', async () => {
-        composio({ 'rerun-key': [{ id: 'ca_old', userId: 'prod_agent_a', toolkit: 'gmail' }] })
-        expect(await connectionProject(AGENCY_WORKSPACE, 'prod_agent_a', 'gmail')).toBe('rerun')
+        composio({ 'rerun-key': [{ id: 'ca_agency_old', userId: 'prod_agent_a', toolkit: 'gmail' }] })
+        expect(await actingAccount(AGENCY_WORKSPACE, 'prod_agent_a', 'ca_agency_old')).toEqual({ project: 'rerun', account: { userId: 'prod_agent_a', connectedAccountId: 'ca_agency_old' } })
     })
 
     it('uses the workspace’s project once it holds the account', async () => {
-        composio({ 'rerun-key': [{ id: 'ca_old', userId: 'prod_agent_b', toolkit: 'gmail' }], 'neutral-key': [{ id: 'ca_new', userId: 'prod_agent_b', toolkit: 'gmail' }] })
-        expect(await connectionProject(AGENCY_WORKSPACE, 'prod_agent_b', 'gmail')).toBe('white_label')
+        composio({ 'rerun-key': [{ id: 'ca_old_b', userId: 'prod_agent_b', toolkit: 'gmail' }], 'neutral-key': [{ id: 'ca_new_b', userId: 'prod_agent_b', toolkit: 'gmail' }] })
+        expect(await actingAccount(AGENCY_WORKSPACE, 'prod_agent_b', 'ca_new_b')).toMatchObject({ project: 'white_label' })
     })
 
-    it('asks nothing when only one project is configured', async () => {
-        vi.stubEnv('COMPOSIO_WHITE_LABEL_API_KEY', '')
-        const calls = composio({})
-        expect(await connectionProject(CLASSIC_WORKSPACE, 'prod_agent_c', 'gmail')).toBe('rerun')
+    it('acts through no account a finished sign-in did not pin, whatever Composio holds for the user', async () => {
+        const calls = composio({ 'rerun-key': [{ id: 'ca_planted', userId: 'prod_agent_c', toolkit: 'gmail' }] })
+        expect(await actingAccount(CLASSIC_WORKSPACE, 'prod_agent_c', undefined)).toBeNull()
+        expect(await actingAccount(CLASSIC_WORKSPACE, 'prod_agent_c', null)).toBeNull()
         expect(calls).toEqual([])
+    })
+
+    it('acts through no account held by another user, nor one Composio no longer has', async () => {
+        composio({ 'rerun-key': [{ id: 'ca_foreign', userId: 'prod_agent_other', toolkit: 'gmail' }] })
+        expect(await actingAccount(CLASSIC_WORKSPACE, 'prod_agent_f', 'ca_foreign')).toBeNull()
+        expect(await actingAccount(CLASSIC_WORKSPACE, 'prod_agent_f', 'ca_gone')).toBeNull()
+    })
+
+    it('asks Composio once where a pinned account lives', async () => {
+        const calls = composio({ 'rerun-key': [{ id: 'ca_cached', userId: 'prod_agent_g', toolkit: 'gmail' }] })
+        await actingAccount(CLASSIC_WORKSPACE, 'prod_agent_g', 'ca_cached')
+        await actingAccount(CLASSIC_WORKSPACE, 'prod_agent_g', 'ca_cached')
+        expect(calls.filter(call => call.path === '/connected_accounts/ca_cached')).toHaveLength(1)
     })
 
     it('finds and deletes an account in the project that made it', async () => {

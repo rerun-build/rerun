@@ -533,3 +533,25 @@ describe('markComposioAuthorized', () => {
         expect(patchVaultItem).not.toHaveBeenCalled()
     })
 })
+
+// The web's MCP sign-in marks an app active once its token is on the box. A Composio or managed app is
+// marked by what verified its own account: its registry entry is a file the coworker can write, so an
+// MCP sign-in of the same key never makes it act.
+describe('markServiceAuthorized', () => {
+    it('activates an MCP app waiting for its sign-in', async () => {
+        useRegistry({ services: { notion: entry({ status: 'needs_auth' }) } })
+        await markServiceAuthorized('agent', 'notion')
+
+        expect(vi.mocked(upsertRegistryEntry).mock.calls[0][3]).toMatchObject({ status: 'active' })
+    })
+
+    it.each([
+        ['Composio', { composio: { toolkit: 'gmail', serverName: 'gmail' } }],
+        ['managed', { managed: { provider: 'typeform', serverName: 'typeform' } }],
+    ])('leaves a %s app as it is', async (_kind, over) => {
+        useRegistry({ services: { app: entry({ status: 'needs_auth', ...(over as Partial<RegistryEntry>) }) } })
+        await markServiceAuthorized('agent', 'app')
+
+        expect(upsertRegistryEntry).not.toHaveBeenCalled()
+    })
+})

@@ -22,7 +22,7 @@ vi.mock('@/supabase/session/getServerSession', () => {
 vi.mock('@/app/api/_services/workspace-engine.service', async () => ({ getWorkspaceConnection: vi.fn(), findWorkspaceEngine: vi.fn(), ...(await import('@/app/api/_services/no-engine-error')) }))
 vi.mock('@/lib/engine/client', () => ({ putMcpToken: vi.fn(), deleteMcpToken: vi.fn(), supportsVault: vi.fn(async () => false), supportsForemanCoworker: vi.fn(async () => false), listRuns: vi.fn() }))
 vi.mock('@/lib/engine/vault-client', () => ({ putVaultToken: vi.fn(), listVaultItems: vi.fn(async () => []), getVaultItem: vi.fn(), getVaultOAuthClient: vi.fn(), patchVaultItem: vi.fn() }))
-vi.mock('@/lib/oauth/pending-grant', () => ({ parkSignIn: vi.fn() }))
+vi.mock('@/lib/oauth/pending-grant', () => ({ parkSignIn: vi.fn(async (grant: { jti: string }) => `${grant.jti}.claim`) }))
 vi.mock('@/lib/mcp-oauth', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/mcp-oauth')>()), exchangeCode: vi.fn() }))
 
 const SESSION_WORKSPACE = 1
@@ -266,7 +266,7 @@ describe('GET /api/mcp/oauth/callback', () => {
 
         const location = new URL(res.headers.get('location') ?? '')
         expect(location.searchParams.get('status')).toBe('success')
-        expect(location.searchParams.get('claim')).toBe('row-1')
+        expect(location.searchParams.get('claim')).toBe('row-1.claim')
         expect(putMcpToken).not.toHaveBeenCalled()
         expect(parkSignIn).toHaveBeenCalledWith(expect.objectContaining({ jti: 'row-1', userId: 'user-1' }), { kind: 'mcp', serverName: 'acme', mcpUrl: CONTEXT.mcpUrl, token: expect.objectContaining({ accessToken: 'access', refreshToken: 'refresh', tokenEndpoint: CONTEXT.tokenEndpoint }) })
         expect(deletesStateCookie(res)).toBe(true)
@@ -519,7 +519,7 @@ describe('GET /api/mcp/oauth/callback with a Vault', () => {
                 const location = new URL(res.headers.get('location') ?? '')
                 expect(location.protocol).toBe('rerun-desktop:')
                 expect(location.searchParams.get('status')).toBe('success')
-                expect(location.searchParams.get('claim')).toBe('row-1')
+                expect(location.searchParams.get('claim')).toBe('row-1.claim')
                 expect(parkSignIn).toHaveBeenCalledWith(expect.objectContaining({ jti: 'row-1', vaultItem: 'item-1' }), { kind: 'mcp', serverName: 'acme', mcpUrl: CONTEXT.mcpUrl, token: expect.objectContaining({ accessToken: 'access', tokenEndpoint: CONTEXT.tokenEndpoint }) })
                 expect(putVaultToken).not.toHaveBeenCalled()
                 expect(deletesStateCookie(res)).toBe(true)

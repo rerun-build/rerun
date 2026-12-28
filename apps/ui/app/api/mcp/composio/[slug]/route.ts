@@ -5,7 +5,7 @@ import { loadManifest } from '@/app/api/_services/services.service'
 import { alertLostVaultEntry } from '@/app/api/_services/vault-alert.service'
 import { authenticateEngineToken, getWorkspaceConnection, type AuthenticatedWorkspace } from '@/app/api/_services/workspace-engine.service'
 import { ComposioApiError, type ComposioProject, authConfigIdFor, composioUserId, deleteConnectedAccount, executeTool, getConnectedAccount, listToolkitTools, uploadComposioFile, type ComposioExecuteResult } from '@/lib/composio/client'
-import { composioProjectOf, connectionProject, forgetConnectionProject } from '@/lib/composio/project'
+import { actingAccount, composioProjectOf, forgetPinnedAccount } from '@/lib/composio/project'
 import { missingRequestedScopes } from '@/lib/composio/connected-account'
 import { driveScopeArgs, driveScopeNote, driveScopeRefusal, keepInDriveScope, type DriveScopeCall } from '@/lib/composio/drive-scope'
 import { resolveFileArgs, withFilePaths, type ComposioFile } from '@/lib/composio/files'
@@ -210,6 +210,13 @@ async function settleMissingPermission(ctx: MissingPermissionContext): Promise<P
     }
 }
 
+// The account the finished sign-in of the coworker's app, or of the Vault entry, pinned.
+async function pinnedAccountOf(workspaceId: number, engineAgentId: string, key: string, vaultItem: VaultItemSummary | null): Promise<string | undefined> {
+    if (vaultItem) return vaultItem.composio?.connectedAccountId
+    const entry = (await readRegistry(await getWorkspaceConnection(workspaceId), engineAgentId)).services[key]
+    return entry?.composio?.connectedAccountId
+}
+
 // The entry behind a server of the Vault, read off the box of the authenticated workspace: the right
 // app, and held by the coworker calling.
 async function vaultEntryFor(workspaceId: number, itemId: string, engineAgentId: string, toolkit: string): Promise<VaultItemSummary | null> {
@@ -370,17 +377,24 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
         else if (agent) userId = composioUserId(agent.id, instanceId)
         else return rpcError(id, -32603, 'This coworker does not hold that Vault entry')
 
-        const project = await connectionProject(engine.workspaceId, userId, toolkit)
+        const key = serviceRegistryKey(slug, instanceId)
+        const settle = (message: string): Promise<Response> =>
+            vaultItem ? vaultNotConnected(id, engine, vaultItem, slug, manifest.name) : notConnectedResponse(id, { workspaceId: engine.workspaceId, engineAgentId, slug, instanceId, name: manifest.name, tool: name, rawMessage: message })
+        // An account Composio holds for this user acts only once a finished sign-in pinned it.
+        let acting: Awaited<ReturnType<typeof actingAccount>>
+        try {
+            acting = await actingAccount(engine.workspaceId, userId, await pinnedAccountOf(engine.workspaceId, engineAgentId, key, vaultItem))
+        } catch (err) {
+            console.error(`[composio:${slug}] tools/call ${name}: account unreadable:`, err instanceof Error ? err.message : err)
+            return toolError(id, `${manifest.name} is temporarily unavailable. Try again later.`)
+        }
+        if (!acting) return settle('no account pinned by a finished sign-in')
+        const { project, account } = acting
         const authConfigId = authConfigIdFor(method.composio, project)
-        const missingPermission = { workspaceId: engine.workspaceId, engineAgentId, key: serviceRegistryKey(slug, instanceId), userId, toolkit, project, authConfigId, vaultItem }
-        // Another process may still hold the project an account was in before it was signed in again:
-        // asked afresh, an account now in the other project is no lost connection.
-        const notConnected = async (message: string): Promise<Response> => {
-            forgetConnectionProject(userId, toolkit)
-            const now = await connectionProject(engine.workspaceId, userId, toolkit).catch(() => project)
-            if (now !== project) return toolError(id, `${manifest.name} was just reconnected. Call the tool again.`)
-            if (vaultItem) return vaultNotConnected(id, engine, vaultItem, slug, manifest.name)
-            return notConnectedResponse(id, { workspaceId: engine.workspaceId, engineAgentId, slug, instanceId, name: manifest.name, tool: name, rawMessage: message })
+        const missingPermission = { workspaceId: engine.workspaceId, engineAgentId, key, userId, toolkit, project, authConfigId, vaultItem }
+        const notConnected = (message: string): Promise<Response> => {
+            forgetPinnedAccount(account.connectedAccountId)
+            return settle(message)
         }
         const failure = async (message: string, providerStatus?: number): Promise<Response> => {
             if (isMissingPermissionError(message)) return missingPermissionResponse(id, missingPermission, manifest.name, slug, name, message)
@@ -402,7 +416,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
         if (toolkit === DRIVE_TOOLKIT) {
             try {
                 const picks = vaultItem ? await readVaultDriveScope(engine.workspaceId, vaultItem.id) : await driveScopeOfAccount(await getWorkspaceConnection(engine.workspaceId), engine.workspaceId, userId)
-                if (picks) drive = { picks, userId, execute: (tool, toolArgs) => executeTool(project, tool, userId, toolArgs) }
+                if (picks) drive = { picks, userId, execute: (tool, toolArgs) => executeTool(project, tool, account, toolArgs) }
             } catch (err) {
                 console.error(`[composio:${slug}] tools/call ${name}: Drive scope unreadable:`, err instanceof Error ? err.message : err)
                 return toolError(id, `${manifest.name} is temporarily unavailable. Try again later.`)
@@ -418,7 +432,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
             // Checked before any attachment is uploaded, since a refused sender sends nothing.
             const sender = requestedGmailSender(name, args)
             if (sender) {
-                const listing = await executeTool(project, GMAIL_LIST_SEND_AS, userId, { user_id: args.user_id ?? 'me' })
+                const listing = await executeTool(project, GMAIL_LIST_SEND_AS, account, { user_id: args.user_id ?? 'me' })
                 if (!listing.successful) return failed(listing)
                 const refusal = unverifiedSenderMessage(listing.data, sender)
                 if (refusal) return toolError(id, refusal)
@@ -434,7 +448,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
                 return toolError(id, `${manifest.name} is temporarily unavailable. Try again later.`)
             }
 
-            const out = await executeTool(project, name, userId, drive ? driveScopeArgs(name, toolArgs) : toolArgs)
+            const out = await executeTool(project, name, account, drive ? driveScopeArgs(name, toolArgs) : toolArgs)
             if (!out.successful) return failed(out)
             const data = drive ? await keepInDriveScope(drive, name, out.data) : out.data
             return rpcResult(id, { content: [{ type: 'text', text: JSON.stringify(data) }], structuredContent: data })

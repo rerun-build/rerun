@@ -10,7 +10,7 @@ import { getManagedProvider } from '@/lib/managed/registry'
 import { engineClientSecret } from '@/lib/mcp-oauth'
 import { claimSignIn, SIGN_IN_EXPIRED, SignInClaimError, type ParkedSignIn } from '@/lib/oauth/pending-grant'
 import { refusal } from '@/lib/i18n/action-error'
-import { discardVaultComposioAccount } from './vault-sign-in.service'
+import { discardAbandonedAccount } from './vault-sign-in.service'
 import { emitConnectionEvent } from '@/lib/webhooks/hub-events'
 
 type Claimant = { agentId: string; workspaceId: number; userId: string }
@@ -20,7 +20,7 @@ export async function claimParkedSignIn(claim: string, claimant: Claimant): Prom
         return await claimSignIn(claim, claimant)
     } catch (err) {
         if (!(err instanceof SignInClaimError)) throw err
-        if (err.abandoned) await discardVaultComposioAccount(err.abandoned)
+        if (err.abandoned) await discardAbandonedAccount(err.abandoned)
         throw new ApiError(409, err.message === SIGN_IN_EXPIRED ? refusal('signInExpired') : err.message)
     }
 }

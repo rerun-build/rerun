@@ -5,7 +5,7 @@ import type { VaultItemSummary } from '@rerun/contracts'
 import { requireWorkspaceActor } from '@/app/api/_auth/access'
 import { ComposioApiError, type ComposioConnectedAccount, type ComposioProject, authConfigIdFor, composioConfigured, initiateConnectedAccount } from '@/lib/composio/client'
 import { assertConnectedAccount, connectedAccountEmail, staleAccountLabel } from '@/lib/composio/connected-account'
-import { composioProjectOf, deleteConnectedAccountOf, findConnectedAccount, forgetConnectionProject } from '@/lib/composio/project'
+import { composioProjectOf, deleteConnectedAccountOf, findConnectedAccount } from '@/lib/composio/project'
 import { COMPOSIO_COOKIE_PATH, COMPOSIO_COOKIE_PREFIX, type ComposioOAuthContext, composioCallbackUrl, createComposioState, encodeComposioContext } from '@/lib/composio/oauth'
 import { getVaultItem, patchVaultItem, putVaultToken } from '@/lib/engine/vault-client'
 import { AppError } from '@/lib/i18n/action-error'
@@ -13,7 +13,7 @@ import { MANAGED_COOKIE_PATH, MANAGED_COOKIE_PREFIX, type ManagedOAuthContext, t
 import { createPkce } from '@/lib/oauth/pkce'
 import { getManagedProvider } from '@/lib/managed/registry'
 import type { ContextCookie } from '@/lib/oauth/context-cookie'
-import type { AbandonedVaultAccount } from '@/lib/oauth/pending-grant'
+import type { AbandonedComposioAccount, AbandonedVaultAccount } from '@/lib/oauth/pending-grant'
 import type { ManagedOAuthConfig } from '@/lib/managed/types'
 import type { AuthMethod, ServiceManifest } from '@/lib/services/manifest'
 import { composioVaultUserId, revokeVaultComposioAccount } from '@/lib/vault/composio'
@@ -64,7 +64,7 @@ export async function beginVaultComposio(req: Request, workspaceId: number, item
     const authConfigId = configuredAuthConfig(app)
     const state = createComposioState()
     const userId = await composioVaultUserId(workspaceId, item)
-    const { connectedAccountId, redirectUrl } = await initiateConnectedAccount(app.project, userId, authConfigId, composioCallbackUrl(req, state))
+    const { connectedAccountId, redirectUrl } = await initiateConnectedAccount(app.project, userId, authConfigId, composioCallbackUrl(req, state, { workspaceId, userId, authConfigId }))
     const ctx: ComposioOAuthContext = { agentId: '', key: item.id, toolkit: app.toolkit, serverName: app.serverName, connectedAccountId, vault: { itemId: item.id, workspaceId }, ...(mobileGrant ? { mobileGrant } : {}) }
     return { url: redirectUrl, cookie: { name: COMPOSIO_COOKIE_PREFIX + state, value: encodeComposioContext(ctx), path: COMPOSIO_COOKIE_PATH } }
 }
@@ -96,7 +96,6 @@ export async function assertVaultComposioAccount(ctx: VaultContext, itemId: stri
     if (!authConfigId) throw new AppError('connectionMismatch')
     const userId = await composioVaultUserId(ctx.actor.workspaceId, item)
     const account = await assertConnectedAccount(project, connectedAccountId, { userId, authConfigId })
-    forgetConnectionProject(userId, item.composio?.toolkit ?? '')
     return { item, account, project }
 }
 
@@ -130,6 +129,18 @@ export async function discardVaultComposioAccount({ workspaceId, itemId, connect
     } catch (err) {
         if (err instanceof ComposioApiError && err.status === 404) return
         console.warn(`[vault] unfinished Composio account of entry ${itemId} left connected:`, err instanceof Error ? err.message : err)
+    }
+}
+
+// A sign-in nobody finished: a coworker's account was never recorded, so it goes; a Vault entry's goes
+// unless the entry holds it.
+export async function discardAbandonedAccount(account: AbandonedComposioAccount): Promise<void> {
+    if (account.itemId !== undefined) return discardVaultComposioAccount(account)
+    try {
+        await deleteConnectedAccountOf(account.workspaceId, account.connectedAccountId)
+    } catch (err) {
+        if (err instanceof ComposioApiError && err.status === 404) return
+        console.warn(`[composio] unfinished account ${account.connectedAccountId} left connected:`, err instanceof Error ? err.message : err)
     }
 }
 

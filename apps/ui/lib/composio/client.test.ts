@@ -1,7 +1,27 @@
 import { createHash } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { ComposioApiError, getAuthConfigScopes, getConnectedAccount, googleAccountEmail, uploadComposioFile } from './client'
+import { ComposioApiError, executeTool, getAuthConfigScopes, getConnectedAccount, googleAccountEmail, uploadComposioFile } from './client'
+
+describe('executeTool', () => {
+    beforeEach(() => {
+        vi.stubEnv('COMPOSIO_API_KEY', 'composio-key')
+    })
+
+    afterEach(() => {
+        vi.unstubAllEnvs()
+        vi.unstubAllGlobals()
+    })
+
+    it('names the account a sign-in recorded, never the user alone', async () => {
+        const fetchMock = vi.fn<typeof fetch>(async () => Response.json({ successful: true, data: {} }))
+        vi.stubGlobal('fetch', fetchMock)
+
+        await executeTool('rerun', 'GMAIL_SEND_EMAIL', { userId: 'u', connectedAccountId: 'ca_1' }, { to: 'a@b.c' })
+
+        expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body))).toEqual({ user_id: 'u', connected_account_id: 'ca_1', arguments: { to: 'a@b.c' } })
+    })
+})
 
 describe('uploadComposioFile', () => {
     const bytes = new TextEncoder().encode('%PDF-1.4 media kit')

@@ -5,7 +5,7 @@ import { assertCanAdd, readItem } from '@/app/api/_services/vault.service'
 import { AppError } from '@/lib/i18n/action-error'
 import { loadManifest } from '@/app/api/_services/services.service'
 import { composioUserId, composioVaultOwnUserId, initiateConnectedAccount } from '@/lib/composio/client'
-import { decodeComposioContext } from '@/lib/composio/oauth'
+import { decodeComposioContext, openComposioReturn } from '@/lib/composio/oauth'
 import { getVaultItem } from '@/lib/engine/vault-client'
 import { serviceManifestSchema } from '@/lib/services/manifest'
 import { readRegistry, type RegistryEntry, type ServiceRegistry } from '@/lib/services/registry'
@@ -59,6 +59,8 @@ describe('POST /api/oauth/composio/start', () => {
 
         expect(await res.json()).toEqual({ authorizationUrl: 'https://connect.composio.dev/link/x' })
         expect(initiateConnectedAccount).toHaveBeenCalledWith('rerun', composioUserId(AGENT_ID), 'ac_gmail', expect.any(String))
+        const back = new URL(vi.mocked(initiateConnectedAccount).mock.lastCall![3]).searchParams.get('b')
+        expect(openComposioReturn(back)).toEqual({ workspaceId: expect.any(Number), userId: composioUserId(AGENT_ID), authConfigId: 'ac_gmail' })
     })
 
     it("names the workspace it started in, which the callback's popup cannot", async () => {

@@ -1,7 +1,9 @@
 import { sleep } from '@rerun/contracts'
 
 import { AppError } from '@/lib/i18n/action-error'
-import { type ComposioConnectedAccount, type ComposioProject, deleteConnectedAccount, getAuthConfigScopes, getConnectedAccount, googleAccountEmail } from './client'
+import { ComposioApiError, type ComposioConnectedAccount, type ComposioProject, deleteConnectedAccount, getAuthConfigScopes, getConnectedAccount, googleAccountEmail } from './client'
+import type { ComposioReturn } from './oauth'
+import { findConnectedAccount, forgetPinnedAccount } from './project'
 
 const ACTIVE_POLL_ATTEMPTS = 5
 const ACTIVE_POLL_DELAY_MS = 1000
@@ -83,4 +85,21 @@ export async function connectedAccountEmail(project: ComposioProject, account: P
 // the new one, it would name an account the entry no longer acts with.
 export function staleAccountLabel(entry: { label?: string; composio?: { accountLabel?: string } }, accountLabel: string | undefined): boolean {
     return !accountLabel && entry.label !== undefined && entry.label === entry.composio?.accountLabel
+}
+
+// A sign-in page that sent back a browser without its context cookie was finished by someone else: a
+// link to it was forwarded, and whoever holds the cookie could record that person's account. The
+// account it made for this user goes, so neither callback can hand it to a coworker. One the page made
+// for another user, or with another app's auth config, is left alone.
+export async function discardForeignSignIn(back: ComposioReturn, connectedAccountId: string): Promise<void> {
+    try {
+        const { project, account } = await findConnectedAccount(back.workspaceId, connectedAccountId)
+        if (account.userId !== back.userId || account.authConfigId !== back.authConfigId) return
+        await deleteConnectedAccount(project, connectedAccountId)
+        forgetPinnedAccount(connectedAccountId)
+        console.warn(`[composio] account ${connectedAccountId} came back to a browser without its sign-in context, deleted`)
+    } catch (err) {
+        if (err instanceof ComposioApiError && err.status === 404) return
+        console.warn(`[composio] account ${connectedAccountId} finished elsewhere left in place:`, err instanceof Error ? err.message : err)
+    }
 }

@@ -2,10 +2,10 @@ import { requireAgentWorkspaceId } from '@/app/api/_auth/access'
 import { assertVaultComposioAccount, connectVaultComposio, discardVaultComposioAccount, vaultSignInContext } from '@/app/api/_services/vault-sign-in.service'
 import { AppError } from '@/lib/i18n/action-error'
 import { loadManifest, markComposioAuthorized } from '@/app/api/_services/services.service'
-import { type ComposioConnectedAccount, deleteConnectedAccount, getAuthConfigScopes, getConnectedAccount, googleAccountEmail } from '@/lib/composio/client'
+import { ComposioApiError, type ComposioConnectedAccount, deleteConnectedAccount, getAuthConfigScopes, getConnectedAccount, googleAccountEmail } from '@/lib/composio/client'
 import { getVaultItem } from '@/lib/engine/vault-client'
 import { readRegistry } from '@/lib/services/registry'
-import { type ComposioOAuthContext, encodeComposioContext } from '@/lib/composio/oauth'
+import { type ComposioOAuthContext, type ComposioReturn, composioCallbackUrl, encodeComposioContext } from '@/lib/composio/oauth'
 import { mintCallbackGrant } from '@/lib/oauth/mobile-ticket'
 import { holdsParkedSignIn, parkSignIn } from '@/lib/oauth/pending-grant'
 import { serviceManifestSchema } from '@/lib/services/manifest'
@@ -22,7 +22,7 @@ vi.mock('@/app/api/_auth/access', () => ({ requireAgentWorkspaceId: vi.fn(async 
 vi.mock('@/app/api/_services/services.service', () => ({ markComposioAuthorized: vi.fn(), loadManifest: vi.fn() }))
 vi.mock('@/app/api/_services/vault.service', () => ({ vaultContext: vi.fn(async (actor: unknown) => ({ actor })) }))
 vi.mock('@/app/api/_services/vault-sign-in.service', () => ({ assertVaultComposioAccount: vi.fn(), connectVaultComposio: vi.fn(), discardVaultComposioAccount: vi.fn(), vaultSignInContext: vi.fn() }))
-vi.mock('@/lib/oauth/pending-grant', () => ({ holdsParkedSignIn: vi.fn(async () => false), parkSignIn: vi.fn() }))
+vi.mock('@/lib/oauth/pending-grant', () => ({ holdsParkedSignIn: vi.fn(async () => false), parkSignIn: vi.fn(async (grant: { jti: string }) => `${grant.jti}.claim`) }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn(async () => ({ conn: { baseUrl: 'https://engine.test', apiKey: null }, engineAgentId: 'engine-agent' })) }))
 vi.mock('@/lib/services/registry', () => ({ readRegistry: vi.fn(async () => ({ services: {} })) }))
 vi.mock('@/lib/engine/vault-client', () => ({ getVaultItem: vi.fn() }))
@@ -185,6 +185,57 @@ describe('GET /api/oauth/composio/callback', () => {
         expect(deletesStateCookie(res)).toBe(true)
     })
 
+    // An app's sign-in link opened in another browser: Composio makes the account under the coworker's
+    // user whoever approves, then sends that browser back here without the cookie of the one who asked.
+    describe('a return without the sign-in context', () => {
+        const BACK: ComposioReturn = { workspaceId: 7, userId: 'local_agent_agent-1', authConfigId: 'ac_gmail' }
+        const sealed = (back: ComposioReturn) => new URL(composioCallbackUrl(new Request('https://rerun.test/'), STATE, back)).searchParams.get('b')!
+
+        it('deletes the account its page made, and still asks to retry', async () => {
+            const res = await callback({ state: STATE, status: 'success', connected_account_id: 'ca_1', b: sealed(BACK) })
+
+            expect(await res.text()).toContain('Session expired, please retry')
+            expect(getConnectedAccount).toHaveBeenCalledWith('rerun', 'ca_1')
+            expect(deleteConnectedAccount).toHaveBeenCalledWith('rerun', 'ca_1')
+            expect(markComposioAuthorized).not.toHaveBeenCalled()
+        })
+
+        it('leaves the account of the one who asked unrecordable once it is deleted', async () => {
+            await callback({ state: STATE, status: 'success', connected_account_id: 'ca_1', b: sealed(BACK) })
+            vi.mocked(getConnectedAccount).mockRejectedValue(new ComposioApiError(404, 'Connected account ca_1 not found'))
+            withContext(CONTEXT)
+
+            const res = await callback({ state: STATE, status: 'success' })
+
+            expect(await res.text()).not.toContain('composio-oauth-success')
+            expect(markComposioAuthorized).not.toHaveBeenCalled()
+            expect(parkSignIn).not.toHaveBeenCalled()
+        })
+
+        it.each([
+            ['no sealed return', undefined],
+            ['a forged one', 'forged'],
+            ['one for another user', 'other-user'],
+            ['one for another auth config', 'other-config'],
+        ])('deletes nothing with %s', async (_what, which) => {
+            const b = which === 'forged' ? 'eyJ3b3Jrc3BhY2VJZCI6N30' : which === 'other-user' ? sealed({ ...BACK, userId: 'local_agent_agent-2' }) : which === 'other-config' ? sealed({ ...BACK, authConfigId: 'ac_other' }) : undefined
+
+            const res = await callback({ state: STATE, status: 'success', connected_account_id: 'ca_1', ...(b ? { b } : {}) })
+
+            expect(await res.text()).toContain('Session expired, please retry')
+            expect(deleteConnectedAccount).not.toHaveBeenCalled()
+        })
+
+        it('deletes nothing for an account Composio no longer has', async () => {
+            vi.mocked(getConnectedAccount).mockRejectedValue(new ComposioApiError(404, 'Connected account ca_1 not found'))
+
+            const res = await callback({ state: STATE, status: 'success', connected_account_id: 'ca_1', b: sealed(BACK) })
+
+            expect(await res.text()).toContain('Session expired, please retry')
+            expect(deleteConnectedAccount).not.toHaveBeenCalled()
+        })
+    })
+
     it('reports a refused sign-in without checking the account', async () => {
         withContext(CONTEXT)
 
@@ -288,7 +339,7 @@ describe('GET /api/oauth/composio/callback', () => {
 
         const location = new URL(res.headers.get('location') ?? '')
         expect(location.searchParams.get('status')).toBe('success')
-        expect(location.searchParams.get('claim')).toBe('row-1')
+        expect(location.searchParams.get('claim')).toBe('row-1.claim')
         expect(getConnectedAccount).toHaveBeenCalled()
         expect(markComposioAuthorized).not.toHaveBeenCalled()
         expect(parkSignIn).toHaveBeenCalledWith(expect.objectContaining({ jti: 'row-1', workspaceId: 7 }), { kind: 'composio', key: 'gmail', connectedAccountId: 'ca_1' })
@@ -370,7 +421,7 @@ describe('GET /api/oauth/composio/callback', () => {
             const location = new URL((await callback({ state: STATE, status: 'success' })).headers.get('location') ?? '')
 
             expect(location.protocol).toBe('rerun-desktop:')
-            expect(location.searchParams.get('claim')).toBe('row-1')
+            expect(location.searchParams.get('claim')).toBe('row-1.claim')
             expect(assertVaultComposioAccount).toHaveBeenCalledWith({ actor: { kind: 'workspace', workspaceId: 7 } }, 'item-1', 'ca_1')
             expect(parkSignIn).toHaveBeenCalledWith(expect.objectContaining({ jti: 'row-1', vaultItem: 'item-1' }), { kind: 'composio', key: 'item-1', connectedAccountId: 'ca_1' })
             expect(connectVaultComposio).not.toHaveBeenCalled()

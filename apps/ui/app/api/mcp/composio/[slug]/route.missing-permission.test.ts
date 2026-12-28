@@ -117,26 +117,29 @@ describe('POST /api/mcp/composio/[slug]: a connection missing a permission', () 
         expect(upsertRegistryEntry).not.toHaveBeenCalled()
     })
 
-    it('never judges an account the registry names for another user', async () => {
-        account('ca_partial', composioUserId(FOREIGN_COWORKER), ['openid'])
+    it('never acts through, nor deletes, an account the registry names for another user', async () => {
+        vi.mocked(readRegistry).mockResolvedValue({ services: { gmail: { ...entry, composio: { toolkit: 'gmail', serverName: 'gmail', connectedAccountId: 'ca_foreign' } } } })
+        account('ca_foreign', composioUserId(FOREIGN_COWORKER), ['openid'])
 
-        expect(await errorText(await POST(request(toolCall('GMAIL_LIST_THREADS')), context()))).toBe(SCOPE_INSUFFICIENT)
+        expect(await errorText(await POST(request(toolCall('GMAIL_LIST_THREADS')), context()))).toMatch(/^Gmail's connection expired or was revoked\./)
+        expect(executeTool).not.toHaveBeenCalled()
         expect(deleteConnectedAccount).not.toHaveBeenCalled()
-        expect(upsertRegistryEntry).not.toHaveBeenCalled()
     })
 
     // Two calls in one turn: the first sent the entry back to Connect and dropped its account.
-    it('passes the error on for an entry a parallel call already sent back to Connect', async () => {
+    it('acts through no account for an entry a parallel call already sent back to Connect', async () => {
         vi.mocked(readRegistry).mockResolvedValue({ services: { gmail: { ...entry, status: 'needs_auth', composio: { toolkit: 'gmail', serverName: 'gmail' } } } })
 
-        expect(await errorText(await POST(request(toolCall('GMAIL_LIST_THREADS')), context()))).toBe(SCOPE_INSUFFICIENT)
+        expect(await errorText(await POST(request(toolCall('GMAIL_LIST_THREADS')), context()))).toMatch(/^Gmail is not connected yet\./)
+        expect(executeTool).not.toHaveBeenCalled()
         expect(getConnectedAccount).not.toHaveBeenCalled()
         expect(deleteConnectedAccount).not.toHaveBeenCalled()
         expect(upsertRegistryEntry).not.toHaveBeenCalled()
     })
 
     it('passes the error on when Composio cannot read the account', async () => {
-        vi.mocked(getConnectedAccount).mockRejectedValue(new Error('Composio down'))
+        vi.mocked(readRegistry).mockResolvedValue({ services: { gmail: { ...entry, composio: { toolkit: 'gmail', serverName: 'gmail', connectedAccountId: 'ca_unreadable' } } } })
+        vi.mocked(getConnectedAccount).mockResolvedValueOnce({ id: 'ca_unreadable', userId: composioUserId('agent-own'), authConfigId: 'ac_1', status: 'ACTIVE', toolkit: 'gmail' }).mockRejectedValue(new Error('Composio down'))
 
         expect(await errorText(await POST(request(toolCall('GMAIL_LIST_THREADS')), context()))).toBe(SCOPE_INSUFFICIENT)
         expect(deleteConnectedAccount).not.toHaveBeenCalled()

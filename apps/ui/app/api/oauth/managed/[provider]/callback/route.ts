@@ -9,7 +9,7 @@ import type { ManagedProvider } from '@/lib/managed/types'
 import { oauthPopupResponse, popupFailureLabel, popupSuccessLabel } from '@/lib/oauth/popup-result'
 import { refusal, refusalOf, type ActionRefusal } from '@/lib/i18n/action-error'
 import { appReturnUrl } from '@/lib/oauth/app-return'
-import { callbackGrant, type CallbackGrant } from '@/lib/oauth/mobile-ticket'
+import { callbackGrant, type CallbackGrant, type SignInClaim } from '@/lib/oauth/mobile-ticket'
 import { returnToHost, type HostReturn } from '@/lib/oauth/host-sign-in'
 import { parkForHost, parkSignIn } from '@/lib/oauth/pending-grant'
 import { requireAgentWorkspaceId, workspaceActor } from '@/app/api/_auth/access'
@@ -17,7 +17,7 @@ import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
 import type { DesktopShellChannel } from '@rerun/contracts'
 
-type CallbackResult = { ok: true; email?: string; claim?: string } | ({ ok: false } & ActionRefusal)
+type CallbackResult = { ok: true; email?: string; claim?: SignInClaim } | ({ ok: false } & ActionRefusal)
 
 // `key` lets a page holding several Connect buttons of one app tell which account just finished.
 // It is absent when the context could not be read, so every listener still hears that failure.
@@ -104,8 +104,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ provider
         // The app has no session here: the token waits for its claim, the client secret stays in the env.
         const park = async (pending: CallbackGrant) => {
             const { token, email } = await exchange()
-            await parkSignIn(pending, { kind: 'managed', key: ctx.key, provider: ctx.provider, serverName: ctx.serverName, token, email })
-            return finish({ ok: true, email, claim: pending.jti })
+            return finish({ ok: true, email, claim: await parkSignIn(pending, { kind: 'managed', key: ctx.key, provider: ctx.provider, serverName: ctx.serverName, token, email }) })
         }
 
         if (ctx.vault) {

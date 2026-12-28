@@ -95,6 +95,31 @@ export function verifyConnectTicket(raw: string | null): ConnectTicket {
     return ticket
 }
 
+// What finishes a parked sign-in: a secret drawn by the callback as it parks, handed only to the
+// browser that came back through it, and kept by the hub as a hash next to what it parked. Nothing
+// known before the provider answered (the ticket, an earlier claim of the same row) can rebuild it.
+// 128 bits keep it inside the 64 characters the apps send.
+export type SignInClaim = string & { readonly signInClaim: unique symbol }
+
+const hashOfClaimSecret = (secret: string): string => createHash('sha256').update(secret).digest('base64url')
+
+export function drawSignInClaim(jti: string): { claim: SignInClaim; claimHash: string } {
+    const secret = randomBytes(16).toString('base64url')
+    return { claim: `${jti}.${secret}` as SignInClaim, claimHash: hashOfClaimSecret(secret) }
+}
+
+export function readSignInClaim(claim: string): { jti: string; claimHash: string } | null {
+    const [jti, secret, extra] = claim.split('.')
+    if (!jti || !secret || extra !== undefined) return null
+    return { jti, claimHash: hashOfClaimSecret(secret) }
+}
+
+export function sameClaimHash(given: string, expected: string): boolean {
+    const a = Buffer.from(given)
+    const b = Buffer.from(expected)
+    return a.length === b.length && timingSafeEqual(a, b)
+}
+
 export function mintCallbackGrant(grant: Omit<CallbackGrant, 'exp' | 'kind'>): string {
     return seal({ ...grant, kind: 'grant' }, GRANT_TTL_MS)
 }

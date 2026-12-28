@@ -1,5 +1,5 @@
 // Must stay the first import: it registers the mocks the modules imported below are bound to.
-import { context, request, resetComposioRoute } from './route.harness'
+import { actingAs, context, request, resetComposioRoute } from './route.harness'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { loadManifest } from '@/app/api/_services/services.service'
@@ -51,7 +51,7 @@ describe('POST /api/mcp/composio/[slug]: the rule a tool carries for every cowor
 
             await POST(request(mutate(operations)), context('google-ads'))
 
-            expect(executeTool).toHaveBeenCalledWith('rerun', 'GOOGLEADS_MUTATE_CONVERSION_ACTIONS', composioUserId('agent-own'), { customer_id: '7994573397', operations })
+            expect(executeTool).toHaveBeenCalledWith('rerun', 'GOOGLEADS_MUTATE_CONVERSION_ACTIONS', actingAs(composioUserId('agent-own')), { customer_id: '7994573397', operations })
         })
     })
 

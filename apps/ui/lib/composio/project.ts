@@ -1,5 +1,5 @@
 import { workspaceEdition } from '@/lib/services/editions'
-import { ComposioApiError, type ComposioConnectedAccount, type ComposioProject, composioConfigured, deleteConnectedAccount, getConnectedAccount, hasActiveAccount, signInProject } from './client'
+import { ComposioApiError, type ComposioActingAccount, type ComposioConnectedAccount, type ComposioProject, composioConfigured, deleteConnectedAccount, getConnectedAccount, signInProject } from './client'
 
 // The project a workspace signs in through today. A connection made before stays in the project that
 // made it: an agency's from before its workspaces had their own project, or one made before the
@@ -17,34 +17,7 @@ function otherProject(project: ComposioProject): ComposioProject | null {
 
 const isNotFound = (err: unknown) => err instanceof ComposioApiError && err.status === 404
 
-const PROJECT_CACHE_TTL_MS = 10 * 60 * 1000
-const connectionProjects = new Map<string, { project: ComposioProject; at: number }>()
-
-// Where a coworker's or a Vault entry's account of a toolkit lives: the workspace's own project unless
-// only the other one holds an active account for it.
-export async function connectionProject(workspaceId: number, userId: string, toolkit: string): Promise<ComposioProject> {
-    const primary = await composioProjectOf(workspaceId)
-    const other = otherProject(primary)
-    if (!other) return primary
-    const key = `${userId}:${toolkit}`
-    const cached = connectionProjects.get(key)
-    if (cached && Date.now() - cached.at < PROJECT_CACHE_TTL_MS) return cached.project
-    let project = primary
-    try {
-        if (!(await hasActiveAccount(primary, userId, toolkit)) && (await hasActiveAccount(other, userId, toolkit))) project = other
-    } catch (err) {
-        console.warn(`[composio] could not tell which project holds ${key}, using the workspace's:`, err instanceof Error ? err.message : err)
-        return primary
-    }
-    connectionProjects.set(key, { project, at: Date.now() })
-    return project
-}
-
-// A sign-in just made an account in the workspace's project: the next call must not keep using the
-// project an older account was found in.
-export function forgetConnectionProject(userId: string, toolkit: string): void {
-    connectionProjects.delete(`${userId}:${toolkit}`)
-}
+const PINNED_CACHE_TTL_MS = 10 * 60 * 1000
 
 export async function findConnectedAccount(workspaceId: number, connectedAccountId: string): Promise<{ project: ComposioProject; account: ComposioConnectedAccount }> {
     const primary = await composioProjectOf(workspaceId)
@@ -55,6 +28,40 @@ export async function findConnectedAccount(workspaceId: number, connectedAccount
         if (!other || !isNotFound(err)) throw err
         return { project: other, account: await getConnectedAccount(other, connectedAccountId) }
     }
+}
+
+const pinnedAccounts = new Map<string, { project: ComposioProject; userId: string; at: number }>()
+
+// Where the account a sign-in pinned lives, once it is proven to be the user's own: the box names the
+// account, and the box's registry is a file its coworker can write. Null for an account gone or held
+// by another user. An account never moves to another project nor another user, hence the cache.
+async function pinnedAccountProject(workspaceId: number, userId: string, connectedAccountId: string): Promise<ComposioProject | null> {
+    let pinned = pinnedAccounts.get(connectedAccountId)
+    if (!pinned || Date.now() - pinned.at >= PINNED_CACHE_TTL_MS) {
+        try {
+            const { project, account } = await findConnectedAccount(workspaceId, connectedAccountId)
+            pinned = { project, userId: account.userId, at: Date.now() }
+            pinnedAccounts.set(connectedAccountId, pinned)
+        } catch (err) {
+            if (isNotFound(err)) return null
+            throw err
+        }
+    }
+    return pinned.userId === userId ? pinned.project : null
+}
+
+// An account Composio no longer answers for is asked again next time.
+export function forgetPinnedAccount(connectedAccountId: string): void {
+    pinnedAccounts.delete(connectedAccountId)
+}
+
+// What a coworker's or a Vault entry's call acts through: the account its finished sign-in pinned, in
+// the project that holds it. Null while no finished sign-in pinned one, whatever Composio holds for
+// the user: an account someone else approved on this user's sign-in page is never acted through.
+export async function actingAccount(workspaceId: number, userId: string, connectedAccountId: string | null | undefined): Promise<{ project: ComposioProject; account: ComposioActingAccount } | null> {
+    if (!connectedAccountId) return null
+    const project = await pinnedAccountProject(workspaceId, userId, connectedAccountId)
+    return project ? { project, account: { userId, connectedAccountId } } : null
 }
 
 // A connection read without its workspace is looked for in Rerun's project first.

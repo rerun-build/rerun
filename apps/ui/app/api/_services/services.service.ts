@@ -671,11 +671,12 @@ async function installTarget(agentId: string, manifest: ServiceManifest, slugOrK
 }
 
 // Flip an OAuth service to active after the user completes the sign-in popup (the callback
-// route has already written the token to the engine token store).
+// route has already written the token to the engine token store). A managed or Composio sign-in is
+// recorded by what checked it, the callback or the claim, never by this flip.
 export async function markServiceAuthorized(agentId: string, key: string, actor?: Actor): Promise<void> {
     const { conn, engineAgentId } = await resolveAgentTarget(agentId, appConnectNeed(actor), actor)
     const entry = (await readRegistry(conn, engineAgentId)).services[key]
-    if (!entry) return
+    if (!entry || entry.managed || entry.composio) return
     await upsertRegistryEntry(conn, engineAgentId, key, { ...entry, status: 'active' })
     if (entry.status !== 'active') void recordSignedIn(agentId, key, entry.vaultItemId, actor)
 }
