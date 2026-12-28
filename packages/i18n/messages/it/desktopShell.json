@@ -155,7 +155,9 @@
         "allow": "Consenti",
         "askChief": "Chiedi al Chief of Staff",
         "openInRerun": "Apri in {brand}",
-        "dismiss": "Nascondi"
+        "dismiss": "Nascondi",
+        "move": "Sposta l’island",
+        "moveHint": "Trascinala lungo il bordo superiore dello schermo. Fai doppio clic per riportarla al centro."
     },
     "window": {
         "keepInView": "Tieni in vista",

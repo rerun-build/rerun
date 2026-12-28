@@ -155,7 +155,9 @@
         "allow": "許可",
         "askChief": "Chief of Staffに聞く",
         "openInRerun": "{brand}で開く",
-        "dismiss": "非表示"
+        "dismiss": "非表示",
+        "move": "アイランドを移動",
+        "moveHint": "画面の上端に沿ってドラッグします。ダブルクリックすると中央に戻ります。"
     },
     "window": {
         "keepInView": "表示したままにする",

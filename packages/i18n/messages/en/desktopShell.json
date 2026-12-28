@@ -197,7 +197,9 @@
         "allow": "Allow",
         "askChief": "Ask the Chief of Staff",
         "openInRerun": "Open in {brand}",
-        "dismiss": "Dismiss"
+        "dismiss": "Dismiss",
+        "move": "Move the island",
+        "moveHint": "Drag along the top of the screen. Double click to put it back in the middle."
     },
     "window": {
         "keepInView": "Keep in view",

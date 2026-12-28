@@ -1,10 +1,18 @@
 import type { CrewMember, NotchIslandNotch } from '@rerun/contracts'
+import type { PointerEvent as ReactPointerEvent } from 'react'
 
 // The notch of a MacBook, in points: the island is drawn around it, never over the menu bar items
 // either side of it. The app measures the real one; this is the size of a 14-inch MacBook Pro's.
 export const NOTCH: NotchIslandNotch = { width: 184, height: 32 }
 
 export type IslandPhase = 'rest' | 'open' | 'alert'
+
+// The island's window is a panel that never takes the focus: on a Mac, Chromium sends it a
+// `pointerleave` as each click is let go, with the pointer still on the island. Believed, it folds the
+// island and lets the next click through to the app under it, so a double click never lands.
+export function pointerStillOnIsland(event: { clientX: number; clientY: number }): boolean {
+    return document.elementFromPoint?.(event.clientX, event.clientY)?.closest('[data-island-shape]') != null
+}
 
 // What a coworker asks from the island: a yes or no, or a question with its options. `open`: a request
 // the island cannot answer (several questions, a secret, an app to connect), opened in the app instead.
@@ -18,6 +26,11 @@ export type IslandAlert = { kind: 'request'; request: IslandRequest } | { kind: 
 
 export type IslandProps = {
     crew: CrewMember[]
+    // On a screen without a notch, the open bar shows a grip in the middle of its top row: dragged along
+    // the top edge (`onGrab`), double clicked to put the bar back in the middle (`onRecentre`).
+    movable?: boolean
+    onGrab?: (event: ReactPointerEvent) => void
+    onRecentre?: () => void
     alert?: IslandAlert | null
     // False on a screen without a notch: a small floating bar under the top edge.
     hasNotch?: boolean

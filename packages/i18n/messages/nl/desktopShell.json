@@ -155,7 +155,9 @@
         "allow": "Toestaan",
         "askChief": "Vraag het aan de Chief of Staff",
         "openInRerun": "Openen in {brand}",
-        "dismiss": "Verbergen"
+        "dismiss": "Verbergen",
+        "move": "Eiland verplaatsen",
+        "moveHint": "Sleep het langs de bovenkant van het scherm. Dubbelklik om het terug in het midden te zetten."
     },
     "window": {
         "keepInView": "In beeld houden",

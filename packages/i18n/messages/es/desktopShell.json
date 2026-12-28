@@ -155,7 +155,9 @@
         "allow": "Permitir",
         "askChief": "Preguntar al Chief of Staff",
         "openInRerun": "Abrir en {brand}",
-        "dismiss": "Ocultar"
+        "dismiss": "Ocultar",
+        "move": "Mover la isla",
+        "moveHint": "Arrástrala por la parte superior de la pantalla. Haz doble clic para devolverla al centro."
     },
     "window": {
         "keepInView": "Mantener a la vista",

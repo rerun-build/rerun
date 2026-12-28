@@ -155,7 +155,9 @@
         "allow": "允许",
         "askChief": "询问 Chief of Staff",
         "openInRerun": "在 {brand} 中打开",
-        "dismiss": "隐藏"
+        "dismiss": "隐藏",
+        "move": "移动灵动岛",
+        "moveHint": "沿屏幕顶部拖动。双击可将其放回中间。"
     },
     "window": {
         "keepInView": "保持显示",

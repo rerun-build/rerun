@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { useNow } from '@/hooks/useNow'
+import { GripVerticalIcon } from '@/lib/icons'
 
 import { AskField, CrewBuddy, CrewMemberRow, CrewStateDot, DoneCard, RequestCard, requestHeight, Swap, Wings } from './IslandParts'
 import { NOTCH, type IslandAlert, type IslandPhase, type IslandProps, type IslandSize } from './island-model'
@@ -16,6 +17,8 @@ import { NotchShell } from './NotchShell'
 const OPEN_DELAY_MS = 90
 const CLOSE_DELAY_MS = 220
 const SHOWN_MAX = 3
+// Room in the middle of the top row of an open bar without a notch, for its grip.
+const GRIP_GAP = 36
 
 type Drawn = { size: IslandSize; wings: { left: ReactNode; right: ReactNode }; body?: ReactNode }
 
@@ -82,6 +85,24 @@ function draw(context: DrawContext): Drawn {
     return { size: { width: gap + 92, height: hasNotch ? notch.height : 28, radius: hasNotch ? 12 : 14 }, wings }
 }
 
+// In the middle of the top row of an open bar without a notch: drag it along the top edge, double click to recentre.
+function Grip({ height, onGrab, onRecentre }: { height: number; onGrab?: IslandProps['onGrab']; onRecentre?: IslandProps['onRecentre'] }) {
+    const t = useTranslations('desktopShell.notchIsland')
+    return (
+        <button
+            type="button"
+            aria-label={t('move')}
+            title={t('moveHint')}
+            onPointerDown={onGrab}
+            onDoubleClick={onRecentre}
+            style={{ height }}
+            className="absolute top-0 left-1/2 flex w-9 -translate-x-1/2 cursor-grab touch-none items-center justify-center text-muted-foreground/60 transition-colors duration-(--motion-fast) ease-standard hover:text-foreground active:cursor-grabbing"
+        >
+            <GripVerticalIcon className="size-3.5 rotate-90" />
+        </button>
+    )
+}
+
 function useHover() {
     const [hovered, setHovered] = useState(false)
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -113,7 +134,8 @@ export function NotchIsland(props: IslandProps) {
     if (folded && !hovered) setFolded(false)
     // A request or a run that ended holds the island open under the pointer that comes to answer it.
     const phase: IslandPhase = props.alert ? 'alert' : hovered && !folded ? 'open' : 'rest'
-    const context: DrawContext = { ...props, phase, now, hasNotch, notch, gap: hasNotch ? notch.width : 8 }
+    const withGrip = phase === 'open' && !hasNotch && props.movable === true
+    const context: DrawContext = { ...props, phase, now, hasNotch, notch, gap: hasNotch ? notch.width : withGrip ? GRIP_GAP : 8 }
     const drawn = draw(context)
     const bodyKey = phase === 'alert' && props.alert ? (props.alert.kind === 'done' ? props.alert.done.id : props.alert.request.id) : phase
 
@@ -122,6 +144,7 @@ export function NotchIsland(props: IslandProps) {
             {/* Laid out at its final width and centred on the notch: the spring uncovers it evenly on both sides. */}
             <div className="absolute inset-y-0 left-1/2 -translate-x-1/2" style={{ width: drawn.size.width }}>
                 <Wings gap={context.gap} height={notch.height} left={drawn.wings.left} right={drawn.wings.right} />
+                {withGrip && <Grip height={notch.height} onGrab={props.onGrab} onRecentre={props.onRecentre} />}
                 {drawn.body && (
                     <div className="absolute inset-x-0 bottom-0" style={{ top: notch.height }}>
                         <Swap id={bodyKey}>{drawn.body}</Swap>

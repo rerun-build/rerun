@@ -5,7 +5,7 @@ import type { ReactNode } from 'react'
 
 import { cn } from '@/lib/utils'
 
-import { SPRING, type IslandSize } from './island-model'
+import { pointerStillOnIsland, SPRING, type IslandSize } from './island-model'
 
 // The concave corners that pour the island into the top edge of the screen, like the notch itself.
 const SHOULDER = 8
@@ -36,7 +36,7 @@ export function NotchShell({ size, hasNotch, raised, label, onHoverChange, child
             animate={{ width: size.width, height: size.height, borderTopLeftRadius: top, borderTopRightRadius: top, borderBottomLeftRadius: size.radius, borderBottomRightRadius: size.radius }}
             transition={SPRING}
             onPointerEnter={() => onHoverChange(true)}
-            onPointerLeave={() => onHoverChange(false)}
+            onPointerLeave={(event) => !pointerStillOnIsland(event) && onHoverChange(false)}
             className={cn('dark relative bg-black text-foreground transition-shadow duration-300', raised && 'shadow-[0_18px_48px_rgb(0_0_0/0.45)]', !hasNotch && 'mt-1.5 ring-1 ring-white/10')}
         >
             {hasNotch && (

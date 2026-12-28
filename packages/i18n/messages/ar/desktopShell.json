@@ -155,7 +155,9 @@
         "allow": "سماح",
         "askChief": "اسأل Chief of Staff",
         "openInRerun": "فتح في {brand}",
-        "dismiss": "إخفاء"
+        "dismiss": "إخفاء",
+        "move": "نقل الجزيرة",
+        "moveHint": "اسحبها على طول أعلى الشاشة. انقر نقرًا مزدوجًا لإعادتها إلى المنتصف."
     },
     "window": {
         "keepInView": "إبقاؤها ظاهرة",

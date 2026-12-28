@@ -47,7 +47,7 @@ let container: HTMLDivElement
 let root: Root
 let push: (view: NotchIslandView) => void
 
-const island = { setInteractive: vi.fn(), setFocusable: vi.fn(), open: vi.fn(), openNote: vi.fn(), openChat: vi.fn(), markRead: vi.fn(), ask: vi.fn() }
+const island = { setInteractive: vi.fn(), setFocusable: vi.fn(), open: vi.fn(), openNote: vi.fn(), openChat: vi.fn(), markRead: vi.fn(), ask: vi.fn(), move: vi.fn() }
 
 const coworkers = [
     { id: 'lea', name: 'Léa', mood: 'waiting' as const, pending: 1, activity: { line: 'Q4 invoices', since: null } },
@@ -62,10 +62,10 @@ const OPENED_AT = '2026-12-11T10:02:00Z'
 const approval: CoworkerDockNote = { id: 'n1', agentId: 'lea', status: 'awaiting_approval', title: 'Q4 invoices', text: 'Send the invoices?', updatedAt: '2026-12-11T10:03:00Z', sessionId: 's1', engineSessionId: null }
 const done: CoworkerDockNote = { id: 'done:sam', agentId: 'sam', status: 'done', title: 'Weekly report', text: null, updatedAt: '2026-12-11T10:05:00Z', sessionId: 's9', engineSessionId: null }
 
-async function renderIsland(first: NotchIslandView) {
+async function renderIsland(first: NotchIslandView, capabilities: string[] = ['notchIsland']) {
     window.rerunShell = {
         apiVersion: DESKTOP_SHELL_API_VERSION,
-        capabilities: ['notchIsland'],
+        capabilities,
         notchIsland: {
             get: async () => first,
             onChange: (callback: (view: NotchIslandView) => void) => {
@@ -343,6 +343,113 @@ describe('NotchIslandWindow', () => {
         expect(island.setInteractive).toHaveBeenLastCalledWith(true)
         await act(async () => container.dispatchEvent(new PointerEvent('pointermove', { bubbles: true })))
         expect(island.setInteractive).toHaveBeenLastCalledWith(false)
+    })
+
+    describe('on a screen without a notch', () => {
+        const settle = (ms = 120) => act(async () => new Promise(resolve => setTimeout(resolve, ms)))
+        const floating = (x?: number): NotchIslandView => ({ ...viewWith([]), notch: null, ...(x === undefined ? {} : { x }) })
+        const grip = () => container.querySelector<HTMLButtonElement>('button[aria-label="move"]')
+        const slot = () => container.querySelector<HTMLElement>('[data-island-slot]')
+
+        async function openIsland() {
+            const shape = container.querySelector('[data-island-shape]') as Element
+            await act(async () => shape.dispatchEvent(new PointerEvent('pointerover', { bubbles: true })))
+            await settle()
+        }
+
+        beforeEach(() => {
+            Object.defineProperty(document.documentElement, 'clientWidth', { configurable: true, value: 1440 })
+        })
+
+        afterEach(() => {
+            delete (document.documentElement as { clientWidth?: number }).clientWidth
+        })
+
+        it('slides the bar along the top edge by its grip, and keeps the pointer while it is dragged', async () => {
+            await renderIsland(floating(0.5), ['notchIsland', 'notchIslandMove'])
+            expect(slot()?.style.left).toContain('0.5 *')
+            expect(grip()).toBeNull()
+            await openIsland()
+            expect(slot()?.className).toContain('transition-[left]')
+            await act(async () => grip()?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: 720 })))
+            expect(island.setInteractive).toHaveBeenLastCalledWith(true)
+            await act(async () => window.dispatchEvent(new PointerEvent('pointermove', { clientX: 920 })))
+            // Glued to the pointer while it is dragged.
+            expect(slot()?.className).not.toContain('transition-[left]')
+            await act(async () => window.dispatchEvent(new PointerEvent('pointerup', { clientX: 920 })))
+            expect(slot()?.className).toContain('transition-[left]')
+            // 1440 pt wide, 240 pt kept from each edge: 200 pt to the right of the middle.
+            expect(island.move).toHaveBeenCalledTimes(1)
+            expect(island.move.mock.calls[0]?.[0]).toBeCloseTo(680 / 960, 5)
+            expect(slot()?.style.left).toContain(`${680 / 960} *`)
+        })
+
+        it('stands where it was put, and goes back to the middle on a double click of its grip', async () => {
+            await renderIsland(floating(0.9), ['notchIsland', 'notchIslandMove'])
+            expect(slot()?.style.left).toContain('0.9 *')
+            await openIsland()
+            await act(async () => grip()?.dispatchEvent(new MouseEvent('dblclick', { bubbles: true })))
+            expect(island.move).toHaveBeenCalledWith(0.5)
+            expect(slot()?.style.left).toContain('0.5 *')
+        })
+
+        it('follows a new place the app publishes, after it was moved here', async () => {
+            await renderIsland(floating(0.9), ['notchIsland', 'notchIslandMove'])
+            await openIsland()
+            await act(async () => grip()?.dispatchEvent(new MouseEvent('dblclick', { bubbles: true })))
+            expect(slot()?.style.left).toContain('0.5 *')
+            await publish(floating(0.2))
+            expect(slot()?.style.left).toContain('0.2 *')
+        })
+
+        it('stays open and keeps the clicks when a click is let go on it, for the second click of a double click', async () => {
+            await renderIsland(floating(0.9), ['notchIsland', 'notchIslandMove'])
+            await openIsland()
+            const shape = container.querySelector('[data-island-shape]') as Element
+            await act(async () => shape.dispatchEvent(new PointerEvent('pointermove', { bubbles: true })))
+            const leave = async () => {
+                await act(async () => shape.dispatchEvent(new PointerEvent('pointerout', { bubbles: true, clientX: 1100, clientY: 20 })))
+                await act(async () => document.documentElement.dispatchEvent(new PointerEvent('pointerleave', { clientX: 1100, clientY: 20 })))
+                await settle(400)
+            }
+            // What a Mac sends as a click is let go on the panel: a leave, with the pointer still on the island.
+            // jsdom lays nothing out, so it has no `elementFromPoint` of its own.
+            document.elementFromPoint ??= () => null
+            const pointedAt = vi.spyOn(document, 'elementFromPoint').mockReturnValue(grip())
+            await leave()
+            expect(grip()).not.toBeNull()
+            expect(island.setInteractive).toHaveBeenLastCalledWith(true)
+            pointedAt.mockReturnValue(null)
+            await leave()
+            expect(grip()).toBeNull()
+            expect(island.setInteractive).toHaveBeenLastCalledWith(false)
+            pointedAt.mockRestore()
+        })
+
+        it('a click on the grip moves nothing', async () => {
+            await renderIsland(floating(0.5), ['notchIsland', 'notchIslandMove'])
+            await openIsland()
+            await act(async () => grip()?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: 720 })))
+            await act(async () => window.dispatchEvent(new PointerEvent('pointermove', { clientX: 722 })))
+            await act(async () => window.dispatchEvent(new PointerEvent('pointerup', { clientX: 722 })))
+            expect(island.move).not.toHaveBeenCalled()
+        })
+
+        it('stays in the middle with no grip in an app that cannot move it', async () => {
+            await renderIsland(floating(), ['notchIsland'])
+            await openIsland()
+            expect(container.textContent).toContain('askChief')
+            expect(grip()).toBeNull()
+            expect(slot()).toBeNull()
+        })
+
+        it('never shows the grip around a notch', async () => {
+            await renderIsland(viewWith([]), ['notchIsland', 'notchIslandMove'])
+            await openIsland()
+            expect(container.textContent).toContain('askChief')
+            expect(grip()).toBeNull()
+            expect(slot()).toBeNull()
+        })
     })
 
     describe('after a deploy', () => {

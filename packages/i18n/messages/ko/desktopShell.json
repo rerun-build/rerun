@@ -155,7 +155,9 @@
         "allow": "허용",
         "askChief": "Chief of Staff에게 묻기",
         "openInRerun": "{brand}에서 열기",
-        "dismiss": "숨기기"
+        "dismiss": "숨기기",
+        "move": "아일랜드 옮기기",
+        "moveHint": "화면 위쪽을 따라 드래그하세요. 두 번 클릭하면 가운데로 돌아가요."
     },
     "window": {
         "keepInView": "화면에 계속 표시",

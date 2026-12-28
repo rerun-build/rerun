@@ -155,7 +155,9 @@
         "allow": "Autoriser",
         "askChief": "Demander au Chief of Staff",
         "openInRerun": "Ouvrir dans {brand}",
-        "dismiss": "Masquer"
+        "dismiss": "Masquer",
+        "move": "Déplacer l’île",
+        "moveHint": "Faites-la glisser le long du haut de l’écran. Double-cliquez pour la remettre au milieu."
     },
     "window": {
         "keepInView": "Garder à l'écran",

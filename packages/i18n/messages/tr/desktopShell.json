@@ -155,7 +155,9 @@
         "allow": "İzin ver",
         "askChief": "Chief of Staff'a sor",
         "openInRerun": "{brand}'da aç",
-        "dismiss": "Gizle"
+        "dismiss": "Gizle",
+        "move": "Adayı taşı",
+        "moveHint": "Ekranın üst kenarı boyunca sürükleyin. Ortaya geri almak için çift tıklayın."
     },
     "window": {
         "keepInView": "Görünür tut",

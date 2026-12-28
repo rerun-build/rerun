@@ -3,9 +3,9 @@
 import { track } from '@rerun/analytics/client'
 import { agentKindOfEngineId, type CoworkerDockNote, type CrewMember, type NotchIslandView } from '@rerun/contracts'
 import { BuddyLooksProvider } from '@rerun/ui/iso-grid'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState, type PointerEvent as ReactPointerEvent } from 'react'
 
-import type { IslandAlert, IslandDone, IslandRequest } from '@/components/desktop-shell/notch-island/island-model'
+import { pointerStillOnIsland, type IslandAlert, type IslandDone, type IslandRequest } from '@/components/desktop-shell/notch-island/island-model'
 import { deployedBuildChanged, reloadAtMostEvery, VERSION_CHECK_INTERVAL_MS } from '@/components/deploy-update/deployed-build'
 import { islandCrew } from '@/components/desktop-shell/notch-island/island-state'
 import { NotchIsland } from '@/components/desktop-shell/notch-island/NotchIsland'
@@ -15,6 +15,7 @@ import { desktopShell } from '@/lib/desktop-shell/client'
 import { dockEntryIdOf, dockLooksOf } from '@/lib/desktop-shell/coworker-dock'
 import { DOCK_CLOCK_SKEW_MS } from '@/lib/desktop-shell/coworker-dock-notes'
 import { acceleratorKeycaps } from '@/lib/desktop-shell/shortcut'
+import { cn } from '@/lib/utils'
 import { installWorkspaceHeader, pinTabWorkspace } from '@/lib/workspace/tab-workspace'
 
 // The island's window is no tab of the app: its requests name the main window's workspace, which it
@@ -31,6 +32,68 @@ const RELOAD_AFTER_REST_MS = DOCK_CLOCK_SKEW_MS + 5_000
 
 function islandApi() {
     return desktopShell('notchIsland')?.notchIsland ?? null
+}
+
+// On a screen without a notch the window spans the whole top edge, and the bar slides along it: its
+// middle never comes closer to an edge than half the open island and its shadow.
+const EDGE_MARGIN = 240
+// As wide as the island's window on a screen with a notch: the island is laid out in it the same way.
+const SLOT_WIDTH = 560
+const DRAG_THRESHOLD_PX = 4
+const CENTRE = 0.5
+
+function islandMover() {
+    return desktopShell('notchIslandMove')?.notchIsland?.move ?? null
+}
+
+// The grip stays under the pointer: the bar moves by as much as the pointer does, within the top edge.
+function useSlide(saved: number) {
+    const [dragX, setDragX] = useState<number | null>(null)
+    // The bar stays where it was let go until the app publishes a new place, which then leads again.
+    const [seenSaved, setSeenSaved] = useState(saved)
+    if (saved !== seenSaved) {
+        setSeenSaved(saved)
+        setDragX(null)
+    }
+    const x = dragX ?? saved
+    const [dragging, setDragging] = useState(false)
+
+    const grab = useCallback(
+        (event: ReactPointerEvent) => {
+            const move = islandMover()
+            const width = document.documentElement.clientWidth
+            if (!move) return
+            event.preventDefault()
+            const travel = Math.max(0, width - EDGE_MARGIN * 2)
+            const startCentre = EDGE_MARGIN + x * travel
+            let moved = false
+            let next = x
+            setDragging(true)
+            const follow = (moving: PointerEvent) => {
+                if (!moved && Math.abs(moving.clientX - event.clientX) < DRAG_THRESHOLD_PX) return
+                moved = true
+                const centre = Math.min(EDGE_MARGIN + travel, Math.max(EDGE_MARGIN, startCentre + moving.clientX - event.clientX))
+                next = travel > 0 ? (centre - EDGE_MARGIN) / travel : CENTRE
+                setDragX(next)
+            }
+            const release = () => {
+                window.removeEventListener('pointermove', follow)
+                window.removeEventListener('pointerup', release)
+                setDragging(false)
+                if (moved) move(next)
+            }
+            window.addEventListener('pointermove', follow)
+            window.addEventListener('pointerup', release)
+        },
+        [x]
+    )
+
+    const recentre = useCallback(() => {
+        setDragX(CENTRE)
+        islandMover()?.(CENTRE)
+    }, [])
+
+    return { x, dragging, grab, recentre }
 }
 
 // ⌘Y allows, ⌘N denies, ⌘1 to ⌘4 pick an option: read only while the pointer is over the request.
@@ -83,7 +146,7 @@ export function NotchIslandWindow() {
     // pointer comes over the island, which then takes the clicks.
     useEffect(() => {
         const move = (event: PointerEvent) => setOver(event.target instanceof Element && event.target.closest('[data-island-shape]') !== null)
-        const leave = () => setOver(false)
+        const leave = (event: PointerEvent) => !pointerStillOnIsland(event) && setOver(false)
         window.addEventListener('pointermove', move)
         document.documentElement.addEventListener('pointerleave', leave)
         return () => {
@@ -91,7 +154,13 @@ export function NotchIslandWindow() {
             document.documentElement.removeEventListener('pointerleave', leave)
         }
     }, [])
-    useEffect(() => islandApi()?.setInteractive(over), [over])
+
+    const movable = view !== null && view.notch === null && islandMover() !== null
+    const slide = useSlide(view?.x ?? CENTRE)
+    // While the bar is dragged the window keeps the pointer, even where it outruns the bar: the release
+    // would reach the app under it otherwise.
+    const takesPointer = over || slide.dragging
+    useEffect(() => islandApi()?.setInteractive(takesPointer), [takesPointer])
 
     const coworkers = view?.state?.coworkers ?? NO_COWORKERS
     const crew = useMemo(() => islandCrew(coworkers), [coworkers])
@@ -165,7 +234,7 @@ export function NotchIslandWindow() {
     }, [takesKeys, alert, answer, dismiss])
 
     const buildChanged = useDeployedBuildChanged()
-    const resting = !note && !over
+    const resting = !note && !takesPointer
     useEffect(() => {
         if (!buildChanged || !resting) return
         const timer = window.setTimeout(() => reloadAtMostEvery(RELOAD_KEY, RELOAD_COOLDOWN_MS), RELOAD_AFTER_REST_MS)
@@ -174,27 +243,43 @@ export function NotchIslandWindow() {
 
     const askShortcut = view?.quickAskShortcut ? acceleratorKeycaps(view.quickAskShortcut, 'mac').join('') : null
 
+    const island = view?.state && (
+        <HolidayTheme>
+            <BuddyLooksProvider looks={looks}>
+                <NotchIsland
+                    crew={crew}
+                    movable={movable}
+                    onGrab={slide.grab}
+                    onRecentre={slide.recentre}
+                    alert={alert}
+                    hasNotch={view.notch !== null}
+                    notch={view.notch ?? undefined}
+                    askShortcut={askShortcut}
+                    onOpenMember={(member: CrewMember) => islandApi()?.open(member.id)}
+                    onAnswer={(shown, value) => void answer(shown, value)}
+                    onOpenRequest={() => note && openInApp(note)}
+                    onDismiss={dismiss}
+                    onOpenDone={openDone}
+                    onAsk={() => islandApi()?.ask()}
+                />
+            </BuddyLooksProvider>
+        </HolidayTheme>
+    )
+
+    // An app that cannot move the bar keeps a window as wide as the island, the island in its middle.
+    if (!movable) {
+        return (
+            <main data-notch-island className="flex h-dvh w-full justify-center overflow-hidden select-none">
+                {island}
+            </main>
+        )
+    }
     return (
-        <main data-notch-island className="flex h-dvh w-full justify-center overflow-hidden select-none">
-            {view?.state && (
-                <HolidayTheme>
-                    <BuddyLooksProvider looks={looks}>
-                        <NotchIsland
-                            crew={crew}
-                            alert={alert}
-                            hasNotch={view.notch !== null}
-                            notch={view.notch ?? undefined}
-                            askShortcut={askShortcut}
-                            onOpenMember={(member: CrewMember) => islandApi()?.open(member.id)}
-                            onAnswer={(shown, value) => void answer(shown, value)}
-                            onOpenRequest={() => note && openInApp(note)}
-                            onDismiss={dismiss}
-                            onOpenDone={openDone}
-                            onAsk={() => islandApi()?.ask()}
-                        />
-                    </BuddyLooksProvider>
-                </HolidayTheme>
-            )}
+        <main data-notch-island className="relative h-dvh w-full overflow-hidden select-none">
+            {/* Under the pointer while it is dragged, gliding when it goes back to the middle. */}
+            <div data-island-slot className={cn('absolute top-0 flex -translate-x-1/2 justify-center', !slide.dragging && 'transition-[left] duration-(--motion-base) ease-standard')} style={{ width: SLOT_WIDTH, left: `calc(${EDGE_MARGIN}px + ${slide.x} * max(0px, 100% - ${EDGE_MARGIN * 2}px))` }}>
+                {island}
+            </div>
         </main>
     )
 }

@@ -155,7 +155,9 @@
         "allow": "לאשר",
         "askChief": "לשאול את Chief of Staff",
         "openInRerun": "לפתוח ב-{brand}",
-        "dismiss": "הסתרה"
+        "dismiss": "הסתרה",
+        "move": "להזיז את האי",
+        "moveHint": "גוררים לאורך החלק העליון של המסך. לחיצה כפולה מחזירה אותו לאמצע."
     },
     "window": {
         "keepInView": "להשאיר מול העיניים",

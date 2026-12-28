@@ -155,7 +155,9 @@
         "allow": "Erlauben",
         "askChief": "Den Chief of Staff fragen",
         "openInRerun": "In {brand} öffnen",
-        "dismiss": "Ausblenden"
+        "dismiss": "Ausblenden",
+        "move": "Insel verschieben",
+        "moveHint": "Zieh sie am oberen Bildschirmrand entlang. Doppelklicke, um sie wieder in die Mitte zu setzen."
     },
     "window": {
         "keepInView": "Im Blick behalten",

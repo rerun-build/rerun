@@ -155,7 +155,9 @@
         "allow": "Permiteți",
         "askChief": "Întrebați Chief of Staff",
         "openInRerun": "Deschideți în {brand}",
-        "dismiss": "Ascunde"
+        "dismiss": "Ascunde",
+        "move": "Mutați insula",
+        "moveHint": "Trageți-o de-a lungul marginii de sus a ecranului. Faceți dublu clic pentru a o readuce la mijloc."
     },
     "window": {
         "keepInView": "Păstrează la vedere",

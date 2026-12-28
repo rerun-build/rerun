@@ -155,7 +155,9 @@
         "allow": "Cho phép",
         "askChief": "Hỏi Chief of Staff",
         "openInRerun": "Mở trong {brand}",
-        "dismiss": "Ẩn"
+        "dismiss": "Ẩn",
+        "move": "Di chuyển đảo",
+        "moveHint": "Kéo dọc theo cạnh trên của màn hình. Nhấp đúp để đưa về giữa."
     },
     "window": {
         "keepInView": "Giữ trong tầm nhìn",
