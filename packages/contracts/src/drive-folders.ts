@@ -1,12 +1,19 @@
 import { z } from 'zod'
 
-// A Google Drive account of the Vault held to some folders (RER-1616): its coworkers read, write and
-// search only in them and under them. The hub enforces it; the web and the phone choose it.
+// A Google Drive (RER-1616) or OneDrive (RER-1800) account of the Vault held to some folders: its
+// coworkers read, write and search only in them and under them. The hub enforces it; the web and the
+// phone choose it.
 
 export const DRIVE_TOOLKIT = 'googledrive'
+export const ONEDRIVE_TOOLKIT = 'one_drive'
 
-// A Drive folder's id: letters, digits, `-` and `_`. Anything else never reaches a Drive query.
-const DRIVE_FOLDER_ID_RE = /^[A-Za-z0-9_-]{1,200}$/
+export function isFolderScopedToolkit(toolkit: string | undefined): boolean {
+    return toolkit === DRIVE_TOOLKIT || toolkit === ONEDRIVE_TOOLKIT
+}
+
+// A folder's id: letters, digits, `-`, `_`, and the `!` of a personal OneDrive (`D4648F06C91D9D3D!54927`).
+// Anything else never reaches a query.
+const DRIVE_FOLDER_ID_RE = /^[A-Za-z0-9_!-]{1,200}$/
 
 const DRIVE_SCOPE_MAX_FOLDERS = 50
 

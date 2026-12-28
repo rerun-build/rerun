@@ -166,6 +166,20 @@ describe("the workspace's Vault", () => {
         await expectContract(mobileApi.setVaultDriveScope, await callRoute(scope.POST, mobileApi.setVaultDriveScope, { params: { id: STRIPE }, body: { folders: [] } as never }), 400)
     })
 
+    it("says which folders a OneDrive account is held to, only to the builds that read a OneDrive folder's id", async () => {
+        vi.stubEnv('MOBILE_IOS_ONEDRIVE_SCOPE_BUILD', '100')
+        const folders = [{ folderId: 'D4648F06C91D9D3D!54927', path: [{ id: 'D4648F06C91D9D3D!54927', name: 'Family' }] }]
+        const onedrive = { slug: 'onedrive', name: 'OneDrive', composio: { toolkit: 'one_drive', serverName: 'onedrive' } }
+        vault.listVault.mockResolvedValue({ entries: [entry({ id: STRIPE, ...onedrive, driveFolders: folders }), entry({ id: NOTION, ...onedrive, driveFolders: null }), entry({ slug: 'google-drive', name: 'Google Drive', composio: { toolkit: 'googledrive', serverName: 'google-drive' }, driveFolders: null })], coworkers: [], canAdd: true, isAdmin: false, canRename: true })
+        const { GET } = await import('@/app/api/v1/vault/route')
+
+        const older = (await expectContract(mobileApi.listVault, await callRoute(GET, mobileApi.listVault, { client: 'ios/1.4.0 (99)' }))) as { entries: { driveFolders?: unknown }[] }
+        const knowing = (await expectContract(mobileApi.listVault, await callRoute(GET, mobileApi.listVault, { client: 'ios/1.4.0 (100)' }))) as { entries: { driveFolders?: unknown }[] }
+        expect(older.entries.map(item => item.driveFolders)).toEqual([undefined, undefined, null])
+        expect(knowing.entries.map(item => item.driveFolders)).toEqual([folders, null, null])
+        vi.unstubAllEnvs()
+    })
+
     it('prices an app paid per call in the catalog', async () => {
         install.vaultCatalog.mockResolvedValue([{ slug: 'x', name: 'X (Twitter)', icon: null, category: 'marketing', summary: '', multiInstance: true, thirdParty: false, authMethods: [], usagePrice: { operation: 'post', billedMicros: 18_750 } }])
         const { GET } = await import('@/app/api/v1/vault/catalog/route')

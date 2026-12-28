@@ -147,6 +147,15 @@ export function clientConnectsPaidApp(req: Request, app: PaidAppSlug): boolean {
     return app !== 'telegram' || clientAtOrPast(req, FIRST_TELEGRAM_PRO_BUILD_ENV)
 }
 
+// A build reads the folders a OneDrive account is held to only since the one each variable names: an
+// older one checks a folder's id against Google's letters, and the `!` of a OneDrive id fails its whole
+// Vault. It gets no Access setting on a OneDrive account. Unset, no build of that platform gets it.
+const FIRST_ONEDRIVE_SCOPE_BUILD_ENV: Record<ClientPlatform, string> = { ios: 'MOBILE_IOS_ONEDRIVE_SCOPE_BUILD', android: 'MOBILE_ANDROID_ONEDRIVE_SCOPE_BUILD' }
+
+export function clientScopesOneDrive(req: Request): boolean {
+    return clientAtOrPast(req, FIRST_ONEDRIVE_SCOPE_BUILD_ENV)
+}
+
 function clientAtOrPast(req: Request, firstBuildEnv: Record<ClientPlatform, string>): boolean {
     const client = clientOf(req)
     if (!client) return false

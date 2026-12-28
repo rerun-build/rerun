@@ -2,64 +2,64 @@ import { isRecord, type DriveFolderPicks } from '@rerun/contracts'
 
 import type { ComposioExecuteResult } from './client'
 
-// A Google Drive account of the Vault held to some folders (RER-1616): the hub refuses, before Google
-// is called, any tool whose file or destination is not in a chosen folder or under one, and keeps out
-// of a search whatever lies elsewhere. A tool this table does not know is refused: a tool Composio adds
-// later reaches nothing until it is read and listed here.
+// A drive account of the Vault held to some folders (RER-1616 for Google Drive, RER-1800 for OneDrive):
+// the hub refuses, before the provider is called, any tool whose file or destination is not in a chosen
+// folder or under one, and keeps out of a search whatever lies elsewhere. A tool the provider's table does
+// not know is refused: a tool Composio adds later reaches nothing until it is read and listed there.
 
-type Execute = (tool: string, args: Record<string, unknown>) => Promise<ComposioExecuteResult>
+export type Execute = (tool: string, args: Record<string, unknown>) => Promise<ComposioExecuteResult>
 
-export type DriveScopeCall = { picks: DriveFolderPicks; execute: Execute; userId: string }
+// A file or folder, and the drive it sits in when the call names one.
+export type Place = { id: string; drive?: string }
+
+export type FileFacts = {
+    parents: Place[]
+    // What a shortcut stands for: reaching it reaches that file too.
+    alias?: Place
+}
 
 type Targets = {
     // Files or folders the call reads or changes; each must be in the scope.
-    files: string[]
+    files: Place[]
     // A call on a file that names none is refused: a parameter Composio renamed would pass unchecked.
     needsFile?: boolean
-    // Folders the call writes into; each must be in the scope, and a call that names none writes to My Drive.
-    into: string[]
+    // Folders the call writes into; each must be in the scope, and a call that names none writes to the top of the drive.
+    into: Place[]
     needsInto?: boolean
 }
 
-type ToolRule = { kind: 'search' } | { kind: 'refused' } | { kind: 'targets'; targets: (args: Record<string, unknown>) => Targets }
+// `search`: what comes back is kept to the scope. `placed`: the destination folder, given by id or by path
+// in `key`, is found, checked, then handed to the tool in the provider's own unambiguous form; the names
+// in `nameKeys` are joined to that path, so none may climb out of it.
+export type ToolRule =
+    | { kind: 'search' }
+    | { kind: 'refused' }
+    | { kind: 'targets'; targets: (args: Record<string, unknown>) => Targets }
+    | { kind: 'placed'; key: string; nameKeys: string[]; drive: (args: Record<string, unknown>) => string | undefined }
 
-const text = (value: unknown): string[] => (typeof value === 'string' && value.trim() ? [value.trim()] : [])
-const commaList = (value: unknown): string[] => (typeof value === 'string' ? value.split(',').map(part => part.trim()).filter(Boolean) : [])
-const list = (value: unknown): string[] => (Array.isArray(value) ? value.flatMap(text) : text(value))
+type ResolvedFolder = { place: Place; argument: string }
 
-const onFile = (key: string): ToolRule => ({ kind: 'targets', targets: args => ({ files: text(args[key]), needsFile: true, into: [] }) })
-const intoFolder = (key: string): ToolRule => ({ kind: 'targets', targets: args => ({ files: [], into: text(args[key]), needsInto: true }) })
-
-// Read off Composio's own input schemas of the googledrive toolkit (`drive-scope.tools.json`).
-export const DRIVE_TOOL_RULES: Record<string, ToolRule> = {
-    GOOGLEDRIVE_FIND_FILE: { kind: 'search' },
-    GOOGLEDRIVE_FIND_FOLDER: { kind: 'search' },
-    GOOGLEDRIVE_GET_FILE_METADATA: onFile('fileId'),
-    GOOGLEDRIVE_DOWNLOAD_FILE: onFile('fileId'),
-    GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE: onFile('fileId'),
-    GOOGLEDRIVE_EDIT_FILE: onFile('file_id'),
-    GOOGLEDRIVE_TRASH_FILE: onFile('file_id'),
-    GOOGLEDRIVE_LIST_PERMISSIONS: onFile('fileId'),
-    GOOGLEDRIVE_CREATE_PERMISSION: onFile('file_id'),
-    GOOGLEDRIVE_DELETE_PERMISSION: onFile('file_id'),
-    GOOGLEDRIVE_CREATE_FILE_FROM_TEXT: intoFolder('parent_id'),
-    GOOGLEDRIVE_CREATE_FOLDER: intoFolder('parent_id'),
-    GOOGLEDRIVE_UPLOAD_FILE: intoFolder('folder_to_upload_to'),
-    GOOGLEDRIVE_UPLOAD_FROM_URL: intoFolder('parent_folder_id'),
-    // Taken out of its folders without a new one in the scope, a file would leave it.
-    GOOGLEDRIVE_MOVE_FILE: { kind: 'targets', targets: args => ({ files: text(args.file_id), needsFile: true, into: commaList(args.add_parents), needsInto: true }) },
-    GOOGLEDRIVE_UPDATE_FILE_PUT: { kind: 'targets', targets: args => ({ files: text(args.fileId), needsFile: true, into: commaList(args.add_parents), needsInto: commaList(args.remove_parents).length > 0 }) },
-    // Without `parents`, the copy lands beside the original.
-    GOOGLEDRIVE_COPY_FILE_ADVANCED: { kind: 'targets', targets: args => ({ files: text(args.fileId), needsFile: true, into: list(args.parents) }) },
-    GOOGLEDRIVE_LIST_SHARED_DRIVES: { kind: 'refused' },
+export type DriveScopeProvider = {
+    name: string
+    rules: Record<string, ToolRule>
+    // Where a file sits; null when the provider does not know it. Throws when it cannot tell.
+    lookup: (execute: Execute, place: Place) => Promise<FileFacts | null>
+    // What an item a search returned already says of where it sits, so it is not looked up again.
+    placing: (item: Record<string, unknown>) => FileFacts | null
+    scopeArgs: (tool: string, args: Record<string, unknown>) => Record<string, unknown>
+    // A call aimed at another drive than the account's own (a site, a group, another person).
+    elsewhere?: (args: Record<string, unknown>) => boolean
+    resolveFolder?: (execute: Execute, value: string, drive: string | undefined) => Promise<ResolvedFolder | null>
 }
 
-const SHORTCUT = 'application/vnd.google-apps.shortcut'
+export type DriveScopeCall = { provider: DriveScopeProvider; picks: DriveFolderPicks; execute: Execute; userId: string }
+
+export const trimmedText = (value: unknown): string[] => (typeof value === 'string' && value.trim() ? [value.trim()] : [])
+
+export const placesOf = (ids: string[], drive?: string): Place[] => ids.map(id => (drive ? { id, drive } : { id }))
+
 const MAX_DEPTH = 40
-const SEARCH_PAGE_MAX = 100
 const LOOKUPS_AT_ONCE = 8
-// What a search must return of each file for the hub to place it without asking Google again.
-const PLACING_FIELDS = ['parents', 'mimeType', 'shortcutDetails']
 
 function folderNames(picks: DriveFolderPicks): string {
     const names = picks.map(pick => `"${pick.path.at(-1)?.name ?? pick.folderId}" (id ${pick.folderId})`)
@@ -67,30 +67,26 @@ function folderNames(picks: DriveFolderPicks): string {
 }
 
 // Told with every tool, so the coworker knows before it tries.
-export function driveScopeNote(picks: DriveFolderPicks): string {
-    return `This Google Drive account is limited to the folders ${folderNames(picks)} and everything under them: anything else is refused.`
+export function driveScopeNote(provider: DriveScopeProvider, picks: DriveFolderPicks): string {
+    return `This ${provider.name} account is limited to the folders ${folderNames(picks)} and everything under them: anything else is refused.`
 }
 
-function outsideMessage(picks: DriveFolderPicks, what: string): string {
-    return `${what} is outside the folders this Google Drive account is limited to: ${folderNames(picks)} and what is under them. Do not look for another way in; tell the user, who can widen the account's access in the Vault.`
+function outsideMessage(call: DriveScopeCall, what: string): string {
+    return `${what} is outside the folders this ${call.provider.name} account is limited to: ${folderNames(call.picks)} and what is under them. Do not look for another way in; tell the user, who can widen the account's access in the Vault.`
 }
 
 function needsFileMessage(tool: string): string {
     return `${tool} needs the id of the file it acts on.`
 }
 
-function needsFolderMessage(picks: DriveFolderPicks): string {
-    return `This Google Drive account is limited to ${folderNames(picks)} and what is under them. Give the id of one of those folders, or of a folder under them, as the destination.`
+function needsFolderMessage(call: DriveScopeCall): string {
+    return `This ${call.provider.name} account is limited to ${folderNames(call.picks)} and what is under them. Give the id of one of those folders, or of a folder under them, as the destination.`
 }
 
-type FileFacts = { parents: string[]; shortcutTarget?: string }
+const NAME_WITH_PATH = /[\\/]/
 
-function factsOf(data: unknown): FileFacts | null {
-    const record = isRecord(data) && typeof data.id === 'string' ? data : isRecord(data) ? Object.values(data).find(value => isRecord(value) && typeof value.id === 'string') : undefined
-    if (!isRecord(record)) return null
-    const details = isRecord(record.shortcutDetails) ? record.shortcutDetails : null
-    const shortcutTarget = record.mimeType === SHORTCUT && typeof details?.targetId === 'string' ? details.targetId : undefined
-    return { parents: Array.isArray(record.parents) ? record.parents.filter((id): id is string => typeof id === 'string') : [], shortcutTarget }
+function elsewhereMessage(call: DriveScopeCall): string {
+    return `This ${call.provider.name} account is limited to ${folderNames(call.picks)} and what is under them, in its own drive: a call on a site, a group or another person's drive is refused.`
 }
 
 const FOLDER_PARENTS_TTL_MS = 30_000
@@ -105,7 +101,7 @@ function cachedParents(key: string): FileFacts | null {
     return null
 }
 
-// Set once, when Google has just answered: reading it again never extends its life.
+// Set once, when the provider has just answered: reading it again never extends its life.
 function cacheParents(key: string, facts: FileFacts): void {
     if (folderParents.size >= FOLDER_PARENTS_SWEEP_AT) {
         const now = Date.now()
@@ -115,11 +111,13 @@ function cacheParents(key: string, facts: FileFacts): void {
 }
 
 // Composio may fail with an empty `error` and the provider's status in `data`.
-function isNotFound(out: ComposioExecuteResult): boolean {
+export function isNotFound(out: ComposioExecuteResult): boolean {
     return /not ?found|404/i.test(out.error ?? '') || (isRecord(out.data) && out.data.status_code === 404)
 }
 
-// Whether a file or folder is a chosen folder or sits somewhere under one. Unknown to Google, or
+const placeKey = (place: Place) => `${place.drive ?? ''}:${place.id}`
+
+// Whether a file or folder is a chosen folder or sits somewhere under one. Unknown to the provider, or
 // unreadable, counts as outside.
 class ScopeCheck {
     private readonly chosen: Set<string>
@@ -129,77 +127,60 @@ class ScopeCheck {
         this.chosen = new Set(call.picks.map(pick => pick.folderId))
     }
 
-    remember(id: string, facts: FileFacts): void {
-        if (!this.known.has(id)) this.known.set(id, Promise.resolve(facts))
+    remember(place: Place, facts: FileFacts): void {
+        if (!this.known.has(placeKey(place))) this.known.set(placeKey(place), Promise.resolve(facts))
     }
 
     // A folder's parents (`cacheable`) are kept a few seconds across calls; a file's never are.
-    private facts(id: string, cacheable: boolean): Promise<FileFacts | null> {
-        const cacheKey = `${this.call.userId}:${id}`
+    private facts(place: Place, cacheable: boolean): Promise<FileFacts | null> {
+        const cacheKey = `${this.call.userId}:${placeKey(place)}`
         const cached = cachedParents(cacheKey)
         if (cached) return Promise.resolve(cached)
-        let pending = this.known.get(id)
+        let pending = this.known.get(placeKey(place))
         if (!pending) {
-            pending = this.call.execute('GOOGLEDRIVE_GET_FILE_METADATA', { fileId: id, fields: 'id,parents,mimeType,shortcutDetails', supportsAllDrives: true }).then(out => {
-                if (out.successful) {
-                    const facts = factsOf(out.data)
-                    if (facts && cacheable) cacheParents(cacheKey, facts)
-                    return facts
-                }
-                if (isNotFound(out)) return null
-                // Thrown to the proxy, which tells a lost connection from an outage as for any call.
-                throw new Error(out.error || 'Google Drive could not tell where that file is')
+            pending = this.call.provider.lookup(this.call.execute, place).then(facts => {
+                if (facts && cacheable) cacheParents(cacheKey, facts)
+                return facts
             })
-            this.known.set(id, pending)
+            this.known.set(placeKey(place), pending)
         }
         return pending
     }
 
-    async inScope(id: string, depth = 0): Promise<boolean> {
-        if (this.chosen.has(id)) return true
+    async inScope(place: Place, depth = 0): Promise<boolean> {
+        if (this.chosen.has(place.id)) return true
         if (depth > MAX_DEPTH) return false
-        const facts = await this.facts(id, depth > 0)
+        const facts = await this.facts(place, depth > 0)
         if (!facts) return false
-        if (facts.shortcutTarget && depth === 0 && !(await this.inScope(facts.shortcutTarget, 0))) return false
+        if (facts.alias && depth === 0 && !(await this.inScope(facts.alias, 0))) return false
         for (const parent of facts.parents) if (await this.inScope(parent, depth + 1)) return true
         return false
     }
 }
 
-// The refusal the coworker gets instead of the call, or null when the call stays in the scope.
-export async function driveScopeRefusal(call: DriveScopeCall, tool: string, args: Record<string, unknown>): Promise<string | null> {
-    const rule = DRIVE_TOOL_RULES[tool]
-    if (!rule || rule.kind === 'refused') return `${tool} is not available on a Google Drive account limited to some folders. ${driveScopeNote(call.picks)}`
-    if (rule.kind === 'search') return null
-    const { files, needsFile, into, needsInto } = rule.targets(args)
-    if (needsFile && files.length === 0) return needsFileMessage(tool)
-    if (needsInto && into.length === 0) return needsFolderMessage(call.picks)
+// Either the refusal the coworker gets instead of the call, or the arguments the call goes on with.
+export type DriveScopeVerdict = { refusal: string } | { args: Record<string, unknown> }
+
+export async function driveScopeVerdict(call: DriveScopeCall, tool: string, args: Record<string, unknown>): Promise<DriveScopeVerdict> {
+    const rule = call.provider.rules[tool]
+    if (!rule || rule.kind === 'refused') return { refusal: `${tool} is not available on a ${call.provider.name} account limited to some folders. ${driveScopeNote(call.provider, call.picks)}` }
+    if (call.provider.elsewhere?.(args)) return { refusal: elsewhereMessage(call) }
+    if (rule.kind === 'search') return { args }
     const check = new ScopeCheck(call)
-    for (const id of files) if (!(await check.inScope(id))) return outsideMessage(call.picks, `The file ${id}`)
-    for (const id of into) if (!(await check.inScope(id))) return outsideMessage(call.picks, `The folder ${id}`)
-    return null
-}
-
-// Each file a search returns asks for what places it, so it is not looked up again.
-function withPlacingFields(fields: unknown): unknown {
-    if (typeof fields !== 'string') return fields
-    const open = fields.indexOf('files(')
-    const close = open < 0 ? -1 : fields.indexOf(')', open + 'files('.length)
-    if (close < 0) return fields
-    const inner = fields.slice(open + 'files('.length, close)
-    const asked = inner.split(',').map(field => field.trim())
-    const listed = [inner, ...PLACING_FIELDS.filter(field => !asked.includes(field))].filter(Boolean).join(',')
-    return `${fields.slice(0, open)}files(${listed})${fields.slice(close + 1)}`
-}
-
-// A search returns one bounded page, so the files it finds can each be placed.
-export function driveScopeArgs(tool: string, args: Record<string, unknown>): Record<string, unknown> {
-    if (tool === 'GOOGLEDRIVE_FIND_FILE') {
-        const bounded = { ...args, pageSize: Math.min(Number(args.pageSize) || SEARCH_PAGE_MAX, SEARCH_PAGE_MAX) }
-        return 'fields' in args ? { ...bounded, fields: withPlacingFields(args.fields) } : bounded
+    if (rule.kind === 'placed') {
+        if (rule.nameKeys.some(key => trimmedText(args[key]).some(name => NAME_WITH_PATH.test(name)))) return { refusal: 'A file or folder name cannot hold / or \\.' }
+        const value = trimmedText(args[rule.key])[0]
+        const folder = value && value !== '/' && call.provider.resolveFolder ? await call.provider.resolveFolder(call.execute, value, rule.drive(args)) : null
+        if (!folder) return { refusal: needsFolderMessage(call) }
+        if (!(await check.inScope(folder.place))) return { refusal: outsideMessage(call, `The folder ${value}`) }
+        return { args: { ...args, [rule.key]: folder.argument } }
     }
-    if (tool === 'GOOGLEDRIVE_FIND_FOLDER') return { ...args, page_size: Math.min(Number(args.page_size) || SEARCH_PAGE_MAX, SEARCH_PAGE_MAX) }
-    return args
+    const { files, needsFile, into, needsInto } = rule.targets(args)
+    if (needsFile && files.length === 0) return { refusal: needsFileMessage(tool) }
+    if (needsInto && into.length === 0) return { refusal: needsFolderMessage(call) }
+    for (const place of files) if (!(await check.inScope(place))) return { refusal: outsideMessage(call, `The file ${place.id}`) }
+    for (const place of into) if (!(await check.inScope(place))) return { refusal: outsideMessage(call, `The folder ${place.id}`) }
+    return { args }
 }
 
 async function keepEach<T>(items: T[], keep: (item: T) => Promise<boolean>): Promise<T[]> {
@@ -213,25 +194,34 @@ async function keepEach<T>(items: T[], keep: (item: T) => Promise<boolean>): Pro
 }
 
 const isFile = (item: unknown): item is Record<string, unknown> & { id: string } => isRecord(item) && typeof item.id === 'string'
+
+// The file an answer describes: the answer itself, or the first object in it that has an id.
+export function fileRecordOf(data: unknown): Record<string, unknown> | null {
+    if (isFile(data)) return data
+    return (isRecord(data) ? Object.values(data).find(isFile) : undefined) ?? null
+}
 const isPlain = (item: unknown) => item === null || ['string', 'number', 'boolean'].includes(typeof item)
 
 // Every list of files, wherever it sits in the answer, loses what lies outside the scope. A list the hub
 // cannot place (objects without an id) is dropped rather than passed on unchecked.
-async function scoped(check: ScopeCheck, value: unknown): Promise<unknown> {
+async function scoped(provider: DriveScopeProvider, check: ScopeCheck, value: unknown): Promise<unknown> {
     if (Array.isArray(value)) {
         if (value.every(isPlain)) return value
         if (!value.every(isFile)) return []
-        for (const item of value) if (Array.isArray(item.parents)) check.remember(item.id, factsOf(item) as FileFacts)
-        return keepEach(value, item => check.inScope(item.id))
+        for (const item of value) {
+            const facts = provider.placing(item)
+            if (facts) check.remember({ id: item.id }, facts)
+        }
+        return keepEach(value, item => check.inScope({ id: item.id }))
     }
     if (!isRecord(value)) return value
-    if (isFile(value)) return (await check.inScope(value.id)) ? value : {}
-    const entries = await Promise.all(Object.entries(value).map(async ([key, inner]) => [key, await scoped(check, inner)] as const))
+    if (isFile(value)) return (await check.inScope({ id: value.id })) ? value : {}
+    const entries = await Promise.all(Object.entries(value).map(async ([key, inner]) => [key, await scoped(provider, check, inner)] as const))
     return Object.fromEntries(entries)
 }
 
 // What a search found, less what lies outside the scope.
 export async function keepInDriveScope(call: DriveScopeCall, tool: string, data: unknown): Promise<unknown> {
-    if (DRIVE_TOOL_RULES[tool]?.kind !== 'search') return data
-    return scoped(new ScopeCheck(call), data)
+    if (call.provider.rules[tool]?.kind !== 'search') return data
+    return scoped(call.provider, new ScopeCheck(call), data)
 }

@@ -27136,14 +27136,14 @@
                                                         "items": {
                                                             "properties": {
                                                                 "folderId": {
-                                                                    "pattern": "^[A-Za-z0-9_-]{1,200}$",
+                                                                    "pattern": "^[A-Za-z0-9_!-]{1,200}$",
                                                                     "type": "string"
                                                                 },
                                                                 "path": {
                                                                     "items": {
                                                                         "properties": {
                                                                             "id": {
-                                                                                "pattern": "^[A-Za-z0-9_-]{1,200}$",
+                                                                                "pattern": "^[A-Za-z0-9_!-]{1,200}$",
                                                                                 "type": "string"
                                                                             },
                                                                             "name": {
@@ -28109,7 +28109,7 @@
                         "name": "parent",
                         "required": false,
                         "schema": {
-                            "pattern": "^[A-Za-z0-9_-]{1,200}$",
+                            "pattern": "^[A-Za-z0-9_!-]{1,200}$",
                             "type": "string"
                         }
                     },
@@ -28181,7 +28181,7 @@
                                                         "items": {
                                                             "properties": {
                                                                 "id": {
-                                                                    "pattern": "^[A-Za-z0-9_-]{1,200}$",
+                                                                    "pattern": "^[A-Za-z0-9_!-]{1,200}$",
                                                                     "type": "string"
                                                                 },
                                                                 "name": {
@@ -28251,14 +28251,14 @@
                                         "items": {
                                             "properties": {
                                                 "folderId": {
-                                                    "pattern": "^[A-Za-z0-9_-]{1,200}$",
+                                                    "pattern": "^[A-Za-z0-9_!-]{1,200}$",
                                                     "type": "string"
                                                 },
                                                 "path": {
                                                     "items": {
                                                         "properties": {
                                                             "id": {
-                                                                "pattern": "^[A-Za-z0-9_-]{1,200}$",
+                                                                "pattern": "^[A-Za-z0-9_!-]{1,200}$",
                                                                 "type": "string"
                                                             },
                                                             "name": {

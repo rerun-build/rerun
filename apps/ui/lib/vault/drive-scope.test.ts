@@ -15,7 +15,7 @@ const MIGRATED_COWORKER = '11111111-1111-4111-8111-111111111111'
 const conn = { baseUrl: 'https://engine.test', apiKey: null }
 const SCOPE = [{ folderId: 'X', path: [{ id: 'X', name: 'AI Marketing OS' }] }]
 
-const drive = (id: string, userId?: string) => ({ id, composio: { toolkit: 'googledrive', serverName: 'google-drive', ...(userId ? { userId } : {}) } })
+const drive = (id: string, userId?: string, toolkit = 'googledrive') => ({ id, composio: { toolkit, serverName: toolkit, ...(userId ? { userId } : {}) } })
 
 function eqValue(calls: readonly SupabaseCall[], column: string): unknown {
     return calls.find(call => call.method === 'eq' && call.args[0] === column)?.args[1]
@@ -48,22 +48,34 @@ describe('driveScopeOfAccount', () => {
             return (id === 'vlt_migrated' ? drive(id, composioUserId(MIGRATED_COWORKER)) : drive(id)) as never
         })
 
-        expect(await driveScopeOfAccount(conn, WORKSPACE_ID, composioUserId(MIGRATED_COWORKER))).toEqual(SCOPE)
-        expect(await driveScopeOfAccount(conn, WORKSPACE_ID, composioUserId('22222222-2222-4222-8222-222222222222'))).toBeNull()
+        expect(await driveScopeOfAccount(conn, WORKSPACE_ID, composioUserId(MIGRATED_COWORKER), 'googledrive')).toEqual(SCOPE)
+        expect(await driveScopeOfAccount(conn, WORKSPACE_ID, composioUserId('22222222-2222-4222-8222-222222222222'), 'googledrive')).toBeNull()
+    })
+
+    it('keeps the folders of a OneDrive entry to OneDrive, those of a Google Drive entry to Google Drive', async () => {
+        const ONEDRIVE_SCOPE = [{ folderId: 'D464!1', path: [{ id: 'D464!1', name: 'Family' }] }]
+        database([
+            { vault_item_id: 'vlt_onedrive', folders: ONEDRIVE_SCOPE },
+            { vault_item_id: 'vlt_drive', folders: SCOPE },
+        ])
+        vi.mocked(getVaultItem).mockImplementation(async (_conn, id) => (id === 'vlt_onedrive' ? drive(id, composioUserId(MIGRATED_COWORKER), 'one_drive') : drive(id, composioUserId(MIGRATED_COWORKER))) as never)
+
+        expect(await driveScopeOfAccount(conn, WORKSPACE_ID, composioUserId(MIGRATED_COWORKER), 'googledrive')).toEqual(SCOPE)
+        expect(await driveScopeOfAccount(conn, WORKSPACE_ID, composioUserId(MIGRATED_COWORKER), 'one_drive')).toEqual(ONEDRIVE_SCOPE)
     })
 
     it('reads no entry when no account of the workspace is held to folders', async () => {
         database([])
-        expect(await driveScopeOfAccount(conn, WORKSPACE_ID, composioUserId(MIGRATED_COWORKER))).toBeNull()
+        expect(await driveScopeOfAccount(conn, WORKSPACE_ID, composioUserId(MIGRATED_COWORKER), 'googledrive')).toBeNull()
         expect(getVaultItem).not.toHaveBeenCalled()
     })
 
     it('throws when it cannot tell, rather than open the whole Drive', async () => {
         database(new Error('database down'))
-        await expect(driveScopeOfAccount(conn, WORKSPACE_ID, composioUserId(MIGRATED_COWORKER))).rejects.toThrow('unreadable')
+        await expect(driveScopeOfAccount(conn, WORKSPACE_ID, composioUserId(MIGRATED_COWORKER), 'googledrive')).rejects.toThrow('unreadable')
 
         database([{ vault_item_id: 'vlt_migrated', folders: SCOPE }])
         vi.mocked(getVaultItem).mockRejectedValue(new EngineRequestError('engine down', 503))
-        await expect(driveScopeOfAccount(conn, WORKSPACE_ID, composioUserId(MIGRATED_COWORKER))).rejects.toThrow('engine down')
+        await expect(driveScopeOfAccount(conn, WORKSPACE_ID, composioUserId(MIGRATED_COWORKER), 'googledrive')).rejects.toThrow('engine down')
     })
 })

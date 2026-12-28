@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest'
 
 import { samplesOf } from '@/test/samples'
 import { LINEAR_BUDGET_MS, elapsedWarmMs } from '@/test/time-budget'
-import { driveScopeArgs } from './drive-scope'
+import { GOOGLE_DRIVE_SCOPE } from './drive-scope.googledrive'
 
-const fieldsOf = (fields: string) => driveScopeArgs('GOOGLEDRIVE_FIND_FILE', { q: 'x', fields }).fields
+const fieldsOf = (fields: string) => GOOGLE_DRIVE_SCOPE.scopeArgs('GOOGLEDRIVE_FIND_FILE', { q: 'x', fields }).fields
 
-describe('driveScopeArgs on the fields of a search', () => {
+describe('the Google Drive scope on the fields of a search', () => {
     it('asks for what places each file, in the list the pattern found', () => {
         const placing = ['parents', 'mimeType', 'shortcutDetails']
         const reference = (fields: string) =>

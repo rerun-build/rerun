@@ -1,0 +1,12 @@
+# A folder's id takes the `!` of a personal OneDrive (RER-1800). This build checks it against Google's
+# letters: the hub leaves the folders of a OneDrive account out of its Vault below
+# MOBILE_IOS_ONEDRIVE_SCOPE_BUILD / MOBILE_ANDROID_ONEDRIVE_SCOPE_BUILD (apps/ui/app/api/v1/_lib/legacy-client.ts,
+# clientScopesOneDrive, tested in workspace-vault.contract.test.ts), and a Google Drive folder's id never has one.
+GET /api/v1/vault the `entries/items/driveFolders/items/folderId` response's property pattern was changed from `^[A-Za-z0-9_-]{1,200}$` to `^[A-Za-z0-9_!-]{1,200}$` for the status `200`
+GET /api/v1/vault the `entries/items/driveFolders/items/path/items/id` response's property pattern was changed from `^[A-Za-z0-9_-]{1,200}$` to `^[A-Za-z0-9_!-]{1,200}$` for the status `200`
+# Without the folders of a OneDrive account, this build browses and sets only a Google Drive's, whose ids
+# its own pattern still reads; what it sends, the hub's wider pattern takes.
+GET /api/v1/vault/{id}/drive/folders changed the pattern of the `query` request parameter `parent` from `^[A-Za-z0-9_-]{1,200}$` to `^[A-Za-z0-9_!-]{1,200}$`
+GET /api/v1/vault/{id}/drive/folders the `hits/items/path/items/id` response's property pattern was changed from `^[A-Za-z0-9_-]{1,200}$` to `^[A-Za-z0-9_!-]{1,200}$` for the status `200`
+POST /api/v1/vault/{id}/drive/scope changed the pattern of the request property `folders/items/folderId` from `^[A-Za-z0-9_-]{1,200}$` to `^[A-Za-z0-9_!-]{1,200}$`
+POST /api/v1/vault/{id}/drive/scope changed the pattern of the request property `folders/items/path/items/id` from `^[A-Za-z0-9_-]{1,200}$` to `^[A-Za-z0-9_!-]{1,200}$`

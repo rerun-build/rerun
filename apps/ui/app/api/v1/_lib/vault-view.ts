@@ -1,4 +1,4 @@
-import { agentKindOfEngineId, vaultAccountLabel, type VaultAddResultView, type VaultItemSummary, type VaultEntryState, type VaultEntryView, type VaultListing, type WorkspaceVault, type WorkspaceVaultEntry } from '@rerun/contracts'
+import { agentKindOfEngineId, ONEDRIVE_TOOLKIT, vaultAccountLabel, type VaultAddResultView, type VaultItemSummary, type VaultEntryState, type VaultEntryView, type VaultListing, type WorkspaceVault, type WorkspaceVaultEntry } from '@rerun/contracts'
 
 import { neverSignedIn } from '@/lib/vault/health'
 import type { VaultAddResult } from '@/lib/vault/types'
@@ -30,7 +30,7 @@ function detailOf(entry: VaultEntryView): string | null {
     return null
 }
 
-function toVaultEntryView(entry: VaultEntryView, icons: Map<string, string | null>): WorkspaceVaultEntry {
+function toVaultEntryView(entry: VaultEntryView, icons: Map<string, string | null>, scopesOneDrive: boolean): WorkspaceVaultEntry {
     return {
         id: entry.id,
         kind: entry.kind,
@@ -46,7 +46,7 @@ function toVaultEntryView(entry: VaultEntryView, icons: Map<string, string | nul
         canChange: entry.canChange,
         detail: detailOf(entry),
         ...askBeforeWritingOf(entry),
-        ...(entry.driveFolders === undefined ? {} : { driveFolders: entry.driveFolders }),
+        ...(entry.driveFolders === undefined || (!scopesOneDrive && entry.composio?.toolkit === ONEDRIVE_TOOLKIT) ? {} : { driveFolders: entry.driveFolders }),
     }
 }
 
@@ -56,15 +56,16 @@ function askBeforeWritingOf(entry: VaultEntryView): { askBeforeWriting?: boolean
 }
 
 // The Vault as the phone reads it: the entries with their app's icon, the coworkers that may hold
-// them under the name of their Box.
-export async function toWorkspaceVault(listing: VaultListing, workspaceId: number): Promise<WorkspaceVault> {
+// them under the name of their Box. A build that cannot read a OneDrive account's folders
+// (`scopesOneDrive` false) does not get them.
+export async function toWorkspaceVault(listing: VaultListing, workspaceId: number, { scopesOneDrive }: { scopesOneDrive: boolean }): Promise<WorkspaceVault> {
     const supabase = createServiceRoleClient()
     const slugs = [...new Set(listing.entries.flatMap(entry => (entry.slug ? [entry.slug] : [])))]
     const [{ data: services }, { data: spaces }] = await Promise.all([slugs.length ? selectMany(supabase, 'services', ['slug', 'icon'] as const, { slug: slugs }) : Promise.resolve({ data: [] }), selectAll(supabase, 'spaces', ['id', 'name'] as const, { workspace_id: workspaceId })])
     const icons = new Map((services ?? []).map(row => [row.slug, row.icon]))
     const boxIds = new Set(listing.coworkers.map(coworker => coworker.spaceId))
     return {
-        entries: listing.entries.map(entry => toVaultEntryView(entry, icons)),
+        entries: listing.entries.map(entry => toVaultEntryView(entry, icons, scopesOneDrive)),
         coworkers: listing.coworkers.map(coworker => ({ id: coworker.id, name: coworker.name, kind: agentKindOfEngineId(coworker.engineAgentId), boxId: coworker.spaceId || null, canManage: coworker.canManage })),
         boxes: (spaces ?? []).filter(space => boxIds.has(space.id)).map(space => ({ id: space.id, name: space.name ?? '' })),
         canAdd: listing.canAdd,

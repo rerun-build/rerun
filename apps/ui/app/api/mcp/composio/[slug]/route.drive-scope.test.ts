@@ -6,7 +6,7 @@ import type { DriveFolderScope } from '@rerun/contracts'
 import { loadManifest } from '@/app/api/_services/services.service'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import { composioUserId, composioVaultOwnUserId, executeTool, listToolkitTools } from '@/lib/composio/client'
-import { DRIVE_TOOL_RULES } from '@/lib/composio/drive-scope'
+import { DRIVE_TOOL_RULES } from '@/lib/composio/drive-scope.googledrive'
 import DRIVE_TOOL_PARAMETERS from '@/lib/composio/drive-scope.tools.json'
 import type { EngineConnection } from '@/lib/engine/types'
 import { getVaultItem } from '@/lib/engine/vault-client'
@@ -107,7 +107,7 @@ describe('POST /api/mcp/composio/[slug]: a Google Drive account held to some fol
         vi.mocked(driveScopeOfAccount).mockResolvedValue(SCOPE)
         const result = (await (await POST(request(call('GOOGLEDRIVE_DOWNLOAD_FILE', { fileId: 'payroll' })), context('google-drive'))).json()).result
         expect(errorOf(result)).toContain('outside the folders')
-        expect(driveScopeOfAccount).toHaveBeenCalledWith(expect.anything(), WORKSPACE_ID, composioUserId('agent-own'))
+        expect(driveScopeOfAccount).toHaveBeenCalledWith(expect.anything(), WORKSPACE_ID, composioUserId('agent-own'), 'googledrive')
         expect(calledTools()).not.toContain('GOOGLEDRIVE_DOWNLOAD_FILE')
 
         vi.mocked(driveScopeOfAccount).mockRejectedValue(new Error('engine down'))

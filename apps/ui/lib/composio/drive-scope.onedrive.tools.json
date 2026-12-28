@@ -1,0 +1,234 @@
+{
+    "ONE_DRIVE_COPY_ITEM": [
+        "children_only",
+        "conflict_behavior",
+        "drive_id",
+        "group_id",
+        "include_all_version_history",
+        "item_id",
+        "name",
+        "parent_reference",
+        "site_id",
+        "user_id"
+    ],
+    "ONE_DRIVE_CREATE_LINK": [
+        "drive_id",
+        "expiration_date_time",
+        "group_id",
+        "item_id",
+        "password",
+        "recipients",
+        "retain_inherited_permissions",
+        "scope",
+        "site_id",
+        "type",
+        "user_id"
+    ],
+    "ONE_DRIVE_DELETE_ITEM": [
+        "drive_id",
+        "if_match",
+        "item_id",
+        "user_id"
+    ],
+    "ONE_DRIVE_DELETE_ITEM_PERMISSION": [
+        "drive_id",
+        "group_id",
+        "item_id",
+        "perm_id",
+        "site_id",
+        "user_id"
+    ],
+    "ONE_DRIVE_DOWNLOAD_FILE": [
+        "drive_id",
+        "file_name",
+        "format",
+        "if_none_match",
+        "item_id",
+        "user_id"
+    ],
+    "ONE_DRIVE_DOWNLOAD_ITEM_AS_FORMAT": [
+        "drive_id",
+        "file_name",
+        "format",
+        "item_id",
+        "path_and_filename",
+        "user_id"
+    ],
+    "ONE_DRIVE_GET_DOCUMENT_COMMENTS": [
+        "drive_id",
+        "item_id",
+        "user_id"
+    ],
+    "ONE_DRIVE_GET_DRIVE_ITEM_BY_SHARING_URL": [
+        "expand_children",
+        "prefer_redeem",
+        "select_fields",
+        "share_id_or_encoded_url",
+        "sharing_url"
+    ],
+    "ONE_DRIVE_GET_ITEM": [
+        "drive_id",
+        "expand_relations",
+        "item_id",
+        "select_fields"
+    ],
+    "ONE_DRIVE_GET_ITEM_BY_PATH": [
+        "drive_id",
+        "expand_relations",
+        "item_path",
+        "select_fields"
+    ],
+    "ONE_DRIVE_GET_ITEM_PERMISSIONS": [
+        "drive_id",
+        "group_id",
+        "if_none_match",
+        "item_id",
+        "item_path",
+        "page_token",
+        "select",
+        "site_id",
+        "user_id"
+    ],
+    "ONE_DRIVE_GET_ITEM_VERSIONS": [
+        "drive_id",
+        "group_id",
+        "item_id",
+        "site_id",
+        "user_id"
+    ],
+    "ONE_DRIVE_GET_ROOT": [
+        "select_fields",
+        "user_id"
+    ],
+    "ONE_DRIVE_INVITE_USER_TO_ITEM": [
+        "drive_id",
+        "expiration_date_time",
+        "group_id",
+        "item_id",
+        "message",
+        "password",
+        "recipients",
+        "require_sign_in",
+        "retain_inherited_permissions",
+        "roles",
+        "send_invitation",
+        "site_id",
+        "user_id"
+    ],
+    "ONE_DRIVE_LIST_DRIVES": [
+        "expand",
+        "group_id",
+        "orderby",
+        "page_token",
+        "select",
+        "site_id",
+        "top",
+        "user_id"
+    ],
+    "ONE_DRIVE_LIST_FOLDER_CHILDREN": [
+        "drive_id",
+        "expand",
+        "folder_item_id",
+        "folder_path",
+        "orderby",
+        "page_token",
+        "select",
+        "site_id",
+        "top",
+        "use_me_drive"
+    ],
+    "ONE_DRIVE_LIST_ONEDRIVE_SHARED_ITEMS": [
+        "fields",
+        "from",
+        "size"
+    ],
+    "ONE_DRIVE_MOVE_ITEM": [
+        "description",
+        "driveId",
+        "groupId",
+        "itemId",
+        "name",
+        "parentReference",
+        "siteId",
+        "userId"
+    ],
+    "ONE_DRIVE_ONEDRIVE_CREATE_FOLDER": [
+        "conflict_behavior",
+        "description",
+        "name",
+        "parent_folder",
+        "user_id"
+    ],
+    "ONE_DRIVE_ONEDRIVE_CREATE_TEXT_FILE": [
+        "conflict_behavior",
+        "content",
+        "folder",
+        "name",
+        "user_id"
+    ],
+    "ONE_DRIVE_ONEDRIVE_UPLOAD_FILE": [
+        "conflict_behavior",
+        "defer_commit",
+        "description",
+        "drive_id",
+        "file",
+        "file_name",
+        "file_system_info",
+        "folder",
+        "if_match_etag",
+        "site_id",
+        "source_headers",
+        "source_url",
+        "user_id",
+        "verify_ssl"
+    ],
+    "ONE_DRIVE_RESTORE_DRIVE_ITEM": [
+        "drive_id",
+        "item_id",
+        "name",
+        "parent_reference_id"
+    ],
+    "ONE_DRIVE_SEARCH_ITEMS": [
+        "drive_id",
+        "expand",
+        "orderby",
+        "page_token",
+        "q",
+        "search_scope",
+        "select",
+        "stripped_annotations",
+        "top",
+        "transformed_kql_operator",
+        "transformed_parent_query",
+        "transformed_path_query",
+        "transformed_wildcard_query"
+    ],
+    "ONE_DRIVE_UPDATE_DRIVE_ITEM_METADATA": [
+        "description",
+        "drive_id",
+        "file_system_info",
+        "group_id",
+        "if_match",
+        "item_id",
+        "name",
+        "parent_reference_drive_id",
+        "parent_reference_id",
+        "site_id",
+        "user_id"
+    ],
+    "ONE_DRIVE_UPDATE_FILE_CONTENT": [
+        "conflict_behavior",
+        "defer_commit",
+        "drive_id",
+        "drive_item_source",
+        "file",
+        "file_system_info",
+        "group_id",
+        "if_match_etag",
+        "if_none_match_etag",
+        "item_id",
+        "media_source",
+        "site_id",
+        "user_id"
+    ]
+}
