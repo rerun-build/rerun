@@ -156,6 +156,9 @@
             "label": "Browse all templates",
             "description": "The whole library, every category in one page."
         },
+        "allFeatures": "All features",
+        "allUseCases": "All use cases",
+        "allIndustries": "All industries",
         "becomeExpert": "Become an expert",
         "startFree": "Start for free",
         "goToApp": "Go to app",
@@ -355,20 +358,16 @@
         "productHuntAlt": "Rerun - Open-source AI coworkers that actually do the work | Product Hunt",
         "social": "Rerun on {network}",
         "columns": {
-            "product": "Product",
-            "useCases": "Use cases",
-            "industries": "Industries",
             "compare": "Compare",
+            "aiModels": "AI models",
             "resources": "Resources",
+            "freeTools": "Free tools",
             "company": "Company"
         },
         "links": {
             "download": "Download",
-            "allFeatures": "All features",
-            "allUseCases": "All use cases",
-            "agencies": "Agencies",
-            "allIndustries": "All industries",
             "allComparisons": "All comparisons",
+            "allModels": "All models",
             "blog": "Blog",
             "docs": "Docs",
             "academy": "Academy",
@@ -376,7 +375,7 @@
             "whatsNew": "What's new",
             "support": "Support",
             "personalAgents": "Personal AI agents",
-            "openSourceAgents": "Open-source AI agents",
+            "noCodeBuilders": "No-code AI agent builders",
             "about": "About",
             "findExpert": "Find an expert",
             "becomeExpert": "Become an expert",
@@ -385,7 +384,6 @@
             "community": "Community",
             "contact": "Contact"
         },
-        "compareLink": "Rerun vs {name}",
         "legal": {
             "terms": "Terms",
             "privacy": "Privacy",
@@ -466,6 +464,9 @@
         "nav.featureGroups": "Titles of the four groups the features menu is split into.",
         "nav.featurePages.tools.label": "{connectors} is the number of connected apps (3,000).",
         "nav.breadcrumb": "Accessible name of the breadcrumb at the top of a page, read by screen readers.",
+        "footer.columns.aiModels": "Footer column title over the pages of the AI plans a visitor can plug in (Claude, ChatGPT, Grok).",
+        "footer.links.allModels": "Last link of the footer's AI models column, to the page that lists them all.",
+        "footer.links.noCodeBuilders": "Footer link to a blog article comparing no-code tools to build AI agents.",
         "finalCta.title": "<chip> is a small animated badge around the word Coworker."
     },
     "dialog": {

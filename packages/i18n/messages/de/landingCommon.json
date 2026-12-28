@@ -156,6 +156,9 @@
             "label": "Alle Vorlagen ansehen",
             "description": "Die ganze Bibliothek, alle Kategorien auf einer Seite."
         },
+        "allFeatures": "Alle Funktionen",
+        "allUseCases": "Alle Anwendungsfälle",
+        "allIndustries": "Alle Branchen",
         "becomeExpert": "Experte werden",
         "startFree": "Kostenlos starten",
         "goToApp": "Zur App",
@@ -355,20 +358,16 @@
         "productHuntAlt": "Rerun - Open-Source-KI-Coworker, die die Arbeit wirklich erledigen | Product Hunt",
         "social": "Rerun auf {network}",
         "columns": {
-            "product": "Produkt",
-            "useCases": "Anwendungsfälle",
-            "industries": "Branchen",
             "compare": "Vergleich",
+            "aiModels": "KI-Modelle",
             "resources": "Ressourcen",
+            "freeTools": "Kostenlose Tools",
             "company": "Unternehmen"
         },
         "links": {
             "download": "Herunterladen",
-            "allFeatures": "Alle Funktionen",
-            "allUseCases": "Alle Anwendungsfälle",
-            "agencies": "Agenturen",
-            "allIndustries": "Alle Branchen",
             "allComparisons": "Alle Vergleiche",
+            "allModels": "Alle Modelle",
             "blog": "Blog",
             "docs": "Doku",
             "academy": "Academy",
@@ -376,7 +375,7 @@
             "whatsNew": "Neuigkeiten",
             "support": "Support",
             "personalAgents": "Persönliche KI-Agenten",
-            "openSourceAgents": "Open-Source-KI-Agenten",
+            "noCodeBuilders": "No-Code-KI-Agenten-Builder",
             "about": "Über uns",
             "findExpert": "Experten finden",
             "becomeExpert": "Experte werden",
@@ -385,7 +384,6 @@
             "community": "Community",
             "contact": "Kontakt"
         },
-        "compareLink": "Rerun vs. {name}",
         "legal": {
             "terms": "AGB",
             "privacy": "Datenschutz",

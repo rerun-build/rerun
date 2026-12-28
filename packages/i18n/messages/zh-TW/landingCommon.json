@@ -156,6 +156,9 @@
             "label": "瀏覽所有範本",
             "description": "完整範本庫，所有類別一頁看完。"
         },
+        "allFeatures": "所有功能",
+        "allUseCases": "所有使用情境",
+        "allIndustries": "所有產業",
         "becomeExpert": "成為專家",
         "startFree": "免費開始",
         "goToApp": "前往 App",
@@ -355,20 +358,16 @@
         "productHuntAlt": "Rerun：真正會做事的開源 AI 同事 | Product Hunt",
         "social": "Rerun 的 {network}",
         "columns": {
-            "product": "產品",
-            "useCases": "使用案例",
-            "industries": "產業",
             "compare": "比較",
+            "aiModels": "AI 模型",
             "resources": "資源",
+            "freeTools": "免費工具",
             "company": "公司"
         },
         "links": {
             "download": "下載",
-            "allFeatures": "所有功能",
-            "allUseCases": "所有使用情境",
-            "agencies": "代理商",
-            "allIndustries": "所有產業",
             "allComparisons": "所有比較",
+            "allModels": "全部模型",
             "blog": "部落格",
             "docs": "說明文件",
             "academy": "Academy",
@@ -376,7 +375,7 @@
             "whatsNew": "最新消息",
             "support": "支援",
             "personalAgents": "個人 AI 代理",
-            "openSourceAgents": "開源 AI 代理",
+            "noCodeBuilders": "無程式碼 AI 代理建構",
             "about": "關於我們",
             "findExpert": "尋找專家",
             "becomeExpert": "成為專家",
@@ -385,7 +384,6 @@
             "community": "社群",
             "contact": "聯絡我們"
         },
-        "compareLink": "Rerun 與 {name} 比較",
         "legal": {
             "terms": "條款",
             "privacy": "隱私權",

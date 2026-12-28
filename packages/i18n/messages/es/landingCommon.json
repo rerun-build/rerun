@@ -156,6 +156,9 @@
             "label": "Ver todas las plantillas",
             "description": "Toda la biblioteca, todas las categorías en una página."
         },
+        "allFeatures": "Todas las funciones",
+        "allUseCases": "Todos los casos de uso",
+        "allIndustries": "Todos los sectores",
         "becomeExpert": "Hazte experto",
         "startFree": "Empieza gratis",
         "goToApp": "Ir a la app",
@@ -355,20 +358,16 @@
         "productHuntAlt": "Rerun: coworkers de IA open source que de verdad hacen el trabajo | Product Hunt",
         "social": "Rerun en {network}",
         "columns": {
-            "product": "Producto",
-            "useCases": "Casos de uso",
-            "industries": "Sectores",
             "compare": "Comparar",
+            "aiModels": "Modelos de IA",
             "resources": "Recursos",
+            "freeTools": "Herramientas gratis",
             "company": "Empresa"
         },
         "links": {
             "download": "Descargar",
-            "allFeatures": "Todas las funciones",
-            "allUseCases": "Todos los casos de uso",
-            "agencies": "Agencias",
-            "allIndustries": "Todos los sectores",
             "allComparisons": "Todas las comparativas",
+            "allModels": "Todos los modelos",
             "blog": "Blog",
             "docs": "Docs",
             "academy": "Academy",
@@ -376,7 +375,7 @@
             "whatsNew": "Novedades",
             "support": "Soporte",
             "personalAgents": "Agentes de IA personales",
-            "openSourceAgents": "Agentes de IA de código abierto",
+            "noCodeBuilders": "Creadores de agentes sin código",
             "about": "Quiénes somos",
             "findExpert": "Busca un experto",
             "becomeExpert": "Hazte experto",
@@ -385,7 +384,6 @@
             "community": "Comunidad",
             "contact": "Contacto"
         },
-        "compareLink": "Rerun vs {name}",
         "legal": {
             "terms": "Términos",
             "privacy": "Privacidad",

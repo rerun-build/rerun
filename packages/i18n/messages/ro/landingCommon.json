@@ -156,6 +156,9 @@
             "label": "Toate șabloanele",
             "description": "Întreaga bibliotecă, toate categoriile pe o singură pagină."
         },
+        "allFeatures": "Toate funcțiile",
+        "allUseCases": "Toate utilizările",
+        "allIndustries": "Toate industriile",
         "becomeExpert": "Deveniți expert",
         "startFree": "Începeți gratuit",
         "goToApp": "Mergeți la aplicație",
@@ -355,20 +358,16 @@
         "productHuntAlt": "Rerun - Coworkeri AI open source care chiar fac treaba | Product Hunt",
         "social": "Rerun pe {network}",
         "columns": {
-            "product": "Produs",
-            "useCases": "Cazuri de utilizare",
-            "industries": "Domenii",
             "compare": "Comparații",
+            "aiModels": "Modele AI",
             "resources": "Resurse",
+            "freeTools": "Instrumente gratuite",
             "company": "Companie"
         },
         "links": {
             "download": "Descărcați",
-            "allFeatures": "Toate funcțiile",
-            "allUseCases": "Toate utilizările",
-            "agencies": "Agenții",
-            "allIndustries": "Toate industriile",
             "allComparisons": "Toate comparațiile",
+            "allModels": "Toate modelele",
             "blog": "Blog",
             "docs": "Documentație",
             "academy": "Academy",
@@ -376,7 +375,7 @@
             "whatsNew": "Noutăți",
             "support": "Asistență",
             "personalAgents": "Agenți AI personali",
-            "openSourceAgents": "Agenți AI open source",
+            "noCodeBuilders": "Constructori de agenți no-code",
             "about": "Despre",
             "findExpert": "Găsiți un expert",
             "becomeExpert": "Deveniți expert",
@@ -385,7 +384,6 @@
             "community": "Comunitate",
             "contact": "Contact"
         },
-        "compareLink": "Rerun vs {name}",
         "legal": {
             "terms": "Termeni",
             "privacy": "Confidențialitate",

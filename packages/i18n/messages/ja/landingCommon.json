@@ -156,6 +156,9 @@
             "label": "すべてのテンプレートを見る",
             "description": "ライブラリ全体を、全カテゴリ1ページで。"
         },
+        "allFeatures": "すべての機能",
+        "allUseCases": "すべてのユースケース",
+        "allIndustries": "すべての業界",
         "becomeExpert": "エキスパートになる",
         "startFree": "無料で始める",
         "goToApp": "アプリへ",
@@ -355,20 +358,16 @@
         "productHuntAlt": "Rerun - 実際に仕事をこなすオープンソースのAIコワーカー | Product Hunt",
         "social": "{network}のRerun",
         "columns": {
-            "product": "プロダクト",
-            "useCases": "活用例",
-            "industries": "業界",
             "compare": "比較",
+            "aiModels": "AIモデル",
             "resources": "リソース",
+            "freeTools": "無料ツール",
             "company": "会社情報"
         },
         "links": {
             "download": "ダウンロード",
-            "allFeatures": "すべての機能",
-            "allUseCases": "すべてのユースケース",
-            "agencies": "エージェンシー",
-            "allIndustries": "すべての業界",
             "allComparisons": "すべての比較",
+            "allModels": "すべてのモデル",
             "blog": "ブログ",
             "docs": "ドキュメント",
             "academy": "Academy",
@@ -376,7 +375,7 @@
             "whatsNew": "最新情報",
             "support": "サポート",
             "personalAgents": "パーソナルAIエージェント",
-            "openSourceAgents": "オープンソースのAIエージェント",
+            "noCodeBuilders": "ノーコードAIエージェント",
             "about": "会社概要",
             "findExpert": "エキスパートを探す",
             "becomeExpert": "エキスパートになる",
@@ -385,7 +384,6 @@
             "community": "コミュニティ",
             "contact": "お問い合わせ"
         },
-        "compareLink": "Rerun vs {name}",
         "legal": {
             "terms": "利用規約",
             "privacy": "プライバシー",

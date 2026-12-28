@@ -156,6 +156,9 @@
             "label": "Alle templates bekijken",
             "description": "De hele bibliotheek, elke categorie op één pagina."
         },
+        "allFeatures": "Alle functies",
+        "allUseCases": "Alle use cases",
+        "allIndustries": "Alle sectoren",
         "becomeExpert": "Word expert",
         "startFree": "Gratis beginnen",
         "goToApp": "Naar de app",
@@ -355,20 +358,16 @@
         "productHuntAlt": "Rerun - Open-source AI-coworkers die echt het werk doen | Product Hunt",
         "social": "Rerun op {network}",
         "columns": {
-            "product": "Product",
-            "useCases": "Toepassingen",
-            "industries": "Branches",
             "compare": "Vergelijken",
+            "aiModels": "AI-modellen",
             "resources": "Bronnen",
+            "freeTools": "Gratis tools",
             "company": "Bedrijf"
         },
         "links": {
             "download": "Downloaden",
-            "allFeatures": "Alle functies",
-            "allUseCases": "Alle use cases",
-            "agencies": "Bureaus",
-            "allIndustries": "Alle sectoren",
             "allComparisons": "Alle vergelijkingen",
+            "allModels": "Alle modellen",
             "blog": "Blog",
             "docs": "Docs",
             "academy": "Academy",
@@ -376,7 +375,7 @@
             "whatsNew": "Wat is er nieuw",
             "support": "Support",
             "personalAgents": "Persoonlijke AI-agents",
-            "openSourceAgents": "Open-source AI-agents",
+            "noCodeBuilders": "No-code AI-agentbouwers",
             "about": "Over ons",
             "findExpert": "Vind een expert",
             "becomeExpert": "Word expert",
@@ -385,7 +384,6 @@
             "community": "Community",
             "contact": "Contact"
         },
-        "compareLink": "Rerun vs {name}",
         "legal": {
             "terms": "Voorwaarden",
             "privacy": "Privacy",

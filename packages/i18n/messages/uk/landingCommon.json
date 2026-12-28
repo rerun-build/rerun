@@ -156,6 +156,9 @@
             "label": "Усі шаблони",
             "description": "Уся бібліотека, усі категорії на одній сторінці."
         },
+        "allFeatures": "Усі можливості",
+        "allUseCases": "Усі сценарії",
+        "allIndustries": "Усі галузі",
         "becomeExpert": "Стати експертом",
         "startFree": "Почати безкоштовно",
         "goToApp": "До застосунку",
@@ -355,20 +358,16 @@
         "productHuntAlt": "Rerun - AI-колеги з відкритим кодом, які справді виконують роботу | Product Hunt",
         "social": "Rerun у {network}",
         "columns": {
-            "product": "Продукт",
-            "useCases": "Сценарії",
-            "industries": "Галузі",
             "compare": "Порівняння",
+            "aiModels": "ШІ-моделі",
             "resources": "Ресурси",
+            "freeTools": "Безкоштовні засоби",
             "company": "Компанія"
         },
         "links": {
             "download": "Завантажити",
-            "allFeatures": "Усі можливості",
-            "allUseCases": "Усі сценарії",
-            "agencies": "Агенції",
-            "allIndustries": "Усі галузі",
             "allComparisons": "Усі порівняння",
+            "allModels": "Усі моделі",
             "blog": "Блог",
             "docs": "Документація",
             "academy": "Academy",
@@ -376,7 +375,7 @@
             "whatsNew": "Що нового",
             "support": "Підтримка",
             "personalAgents": "Персональні AI-агенти",
-            "openSourceAgents": "ШІ-агенти з відкритим кодом",
+            "noCodeBuilders": "No-code конструктори агентів",
             "about": "Про нас",
             "findExpert": "Знайти експерта",
             "becomeExpert": "Стати експертом",
@@ -385,7 +384,6 @@
             "community": "Спільнота",
             "contact": "Контакти"
         },
-        "compareLink": "Rerun чи {name}",
         "legal": {
             "terms": "Умови",
             "privacy": "Конфіденційність",

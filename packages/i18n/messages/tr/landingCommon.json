@@ -156,6 +156,9 @@
             "label": "Tüm şablonlara göz atın",
             "description": "Kütüphanenin tamamı, tüm kategoriler tek sayfada."
         },
+        "allFeatures": "Tüm özellikler",
+        "allUseCases": "Tüm kullanım alanları",
+        "allIndustries": "Tüm sektörler",
         "becomeExpert": "Uzman olun",
         "startFree": "Ücretsiz başlayın",
         "goToApp": "Uygulamaya git",
@@ -355,20 +358,16 @@
         "productHuntAlt": "Rerun - İşi gerçekten yapan açık kaynak yapay zeka coworker'ları | Product Hunt",
         "social": "{network} üzerinde Rerun",
         "columns": {
-            "product": "Ürün",
-            "useCases": "Kullanım alanları",
-            "industries": "Sektörler",
             "compare": "Karşılaştır",
+            "aiModels": "Yapay zekâ modelleri",
             "resources": "Kaynaklar",
+            "freeTools": "Ücretsiz araçlar",
             "company": "Şirket"
         },
         "links": {
             "download": "İndir",
-            "allFeatures": "Tüm özellikler",
-            "allUseCases": "Tüm kullanım alanları",
-            "agencies": "Ajanslar",
-            "allIndustries": "Tüm sektörler",
             "allComparisons": "Tüm karşılaştırmalar",
+            "allModels": "Tüm modeller",
             "blog": "Blog",
             "docs": "Dokümanlar",
             "academy": "Academy",
@@ -376,7 +375,7 @@
             "whatsNew": "Yenilikler",
             "support": "Destek",
             "personalAgents": "Kişisel yapay zeka ajanları",
-            "openSourceAgents": "Açık kaynak yapay zekâ ajanları",
+            "noCodeBuilders": "Kodsuz AI ajan araçları",
             "about": "Hakkımızda",
             "findExpert": "Uzman bulun",
             "becomeExpert": "Uzman olun",
@@ -385,7 +384,6 @@
             "community": "Topluluk",
             "contact": "İletişim"
         },
-        "compareLink": "Rerun ve {name}",
         "legal": {
             "terms": "Koşullar",
             "privacy": "Gizlilik",

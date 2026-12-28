@@ -156,6 +156,9 @@
             "label": "浏览全部模板",
             "description": "完整模板库，所有类别尽在一页。"
         },
+        "allFeatures": "全部功能",
+        "allUseCases": "全部使用场景",
+        "allIndustries": "全部行业",
         "becomeExpert": "成为专家",
         "startFree": "免费开始",
         "goToApp": "进入应用",
@@ -355,20 +358,16 @@
         "productHuntAlt": "Rerun - 真正动手干活的开源 AI 同事 | Product Hunt",
         "social": "Rerun 的 {network}",
         "columns": {
-            "product": "产品",
-            "useCases": "使用场景",
-            "industries": "行业",
             "compare": "对比",
+            "aiModels": "AI 模型",
             "resources": "资源",
+            "freeTools": "免费工具",
             "company": "公司"
         },
         "links": {
             "download": "下载",
-            "allFeatures": "全部功能",
-            "allUseCases": "全部使用场景",
-            "agencies": "代理机构",
-            "allIndustries": "全部行业",
             "allComparisons": "全部对比",
+            "allModels": "全部模型",
             "blog": "博客",
             "docs": "文档",
             "academy": "Academy",
@@ -376,7 +375,7 @@
             "whatsNew": "最新动态",
             "support": "支持",
             "personalAgents": "个人 AI 智能体",
-            "openSourceAgents": "开源 AI 智能体",
+            "noCodeBuilders": "无代码 AI 智能体搭建",
             "about": "关于",
             "findExpert": "寻找专家",
             "becomeExpert": "成为专家",
@@ -385,7 +384,6 @@
             "community": "社区",
             "contact": "联系我们"
         },
-        "compareLink": "Rerun 对比 {name}",
         "legal": {
             "terms": "条款",
             "privacy": "隐私",

@@ -156,6 +156,9 @@
             "label": "تصفّح كل القوالب",
             "description": "المكتبة كاملة، وكل الفئات في صفحة واحدة."
         },
+        "allFeatures": "كل الميزات",
+        "allUseCases": "كل حالات الاستخدام",
+        "allIndustries": "كل القطاعات",
         "becomeExpert": "كن خبيرًا",
         "startFree": "ابدأ مجانًا",
         "goToApp": "اذهب إلى التطبيق",
@@ -355,20 +358,16 @@
         "productHuntAlt": "Rerun: زملاء ذكاء اصطناعي مفتوحو المصدر ينجزون العمل فعلًا | Product Hunt",
         "social": "Rerun على {network}",
         "columns": {
-            "product": "المنتج",
-            "useCases": "حالات الاستخدام",
-            "industries": "القطاعات",
             "compare": "مقارنة",
+            "aiModels": "نماذج AI",
             "resources": "الموارد",
+            "freeTools": "أدوات مجانية",
             "company": "الشركة"
         },
         "links": {
             "download": "تنزيل",
-            "allFeatures": "كل الميزات",
-            "allUseCases": "كل حالات الاستخدام",
-            "agencies": "الوكالات",
-            "allIndustries": "كل القطاعات",
             "allComparisons": "كل المقارنات",
+            "allModels": "كل النماذج",
             "blog": "المدونة",
             "docs": "التوثيق",
             "academy": "الأكاديمية",
@@ -376,7 +375,7 @@
             "whatsNew": "ما الجديد",
             "support": "الدعم",
             "personalAgents": "وكلاء ذكاء اصطناعي شخصيون",
-            "openSourceAgents": "وكلاء AI مفتوحو المصدر",
+            "noCodeBuilders": "منصات وكلاء بلا كود",
             "about": "من نحن",
             "findExpert": "ابحث عن خبير",
             "becomeExpert": "كن خبيرًا",
@@ -385,7 +384,6 @@
             "community": "المجتمع",
             "contact": "تواصل معنا"
         },
-        "compareLink": "Rerun مقابل {name}",
         "legal": {
             "terms": "الشروط",
             "privacy": "الخصوصية",

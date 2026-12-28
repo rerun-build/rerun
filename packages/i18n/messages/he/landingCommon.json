@@ -156,6 +156,9 @@
             "label": "לעיין בכל התבניות",
             "description": "כל הספרייה, כל הקטגוריות בעמוד אחד."
         },
+        "allFeatures": "כל התכונות",
+        "allUseCases": "כל תרחישי השימוש",
+        "allIndustries": "כל התעשיות",
         "becomeExpert": "להפוך למומחה",
         "startFree": "להתחיל בחינם",
         "goToApp": "לעבור לאפליקציה",
@@ -355,20 +358,16 @@
         "productHuntAlt": "Rerun - עמיתי AI בקוד פתוח שבאמת עושים את העבודה | Product Hunt",
         "social": "Rerun ב-{network}",
         "columns": {
-            "product": "מוצר",
-            "useCases": "תרחישי שימוש",
-            "industries": "תעשיות",
             "compare": "השוואה",
+            "aiModels": "מודלי AI",
             "resources": "משאבים",
+            "freeTools": "כלים חינמיים",
             "company": "החברה"
         },
         "links": {
             "download": "להוריד",
-            "allFeatures": "כל התכונות",
-            "allUseCases": "כל תרחישי השימוש",
-            "agencies": "סוכנויות",
-            "allIndustries": "כל התעשיות",
             "allComparisons": "כל ההשוואות",
+            "allModels": "כל המודלים",
             "blog": "בלוג",
             "docs": "תיעוד",
             "academy": "אקדמיה",
@@ -376,7 +375,7 @@
             "whatsNew": "מה חדש",
             "support": "תמיכה",
             "personalAgents": "סוכני AI אישיים",
-            "openSourceAgents": "סוכני AI בקוד פתוח",
+            "noCodeBuilders": "בוני סוכני AI ללא קוד",
             "about": "אודות",
             "findExpert": "למצוא מומחה",
             "becomeExpert": "להפוך למומחה",
@@ -385,7 +384,6 @@
             "community": "קהילה",
             "contact": "יצירת קשר"
         },
-        "compareLink": "Rerun מול {name}",
         "legal": {
             "terms": "תנאים",
             "privacy": "פרטיות",

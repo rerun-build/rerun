@@ -156,6 +156,9 @@
             "label": "Все шаблоны",
             "description": "Вся библиотека, все категории на одной странице."
         },
+        "allFeatures": "Все возможности",
+        "allUseCases": "Все сценарии",
+        "allIndustries": "Все отрасли",
         "becomeExpert": "Стать экспертом",
         "startFree": "Начать бесплатно",
         "goToApp": "Перейти в приложение",
@@ -355,20 +358,16 @@
         "productHuntAlt": "Rerun: ИИ-коллеги с открытым кодом, которые правда выполняют работу | Product Hunt",
         "social": "Rerun в {network}",
         "columns": {
-            "product": "Продукт",
-            "useCases": "Сценарии",
-            "industries": "Отрасли",
             "compare": "Сравнение",
+            "aiModels": "ИИ-модели",
             "resources": "Ресурсы",
+            "freeTools": "Бесплатные инструменты",
             "company": "Компания"
         },
         "links": {
             "download": "Скачать",
-            "allFeatures": "Все возможности",
-            "allUseCases": "Все сценарии",
-            "agencies": "Агентства",
-            "allIndustries": "Все отрасли",
             "allComparisons": "Все сравнения",
+            "allModels": "Все модели",
             "blog": "Блог",
             "docs": "Документация",
             "academy": "Академия",
@@ -376,7 +375,7 @@
             "whatsNew": "Что нового",
             "support": "Поддержка",
             "personalAgents": "Личные ИИ-агенты",
-            "openSourceAgents": "ИИ-агенты с открытым кодом",
+            "noCodeBuilders": "No-code конструкторы агентов",
             "about": "О нас",
             "findExpert": "Найти эксперта",
             "becomeExpert": "Стать экспертом",
@@ -385,7 +384,6 @@
             "community": "Сообщество",
             "contact": "Контакты"
         },
-        "compareLink": "Rerun и {name}",
         "legal": {
             "terms": "Условия",
             "privacy": "Конфиденциальность",

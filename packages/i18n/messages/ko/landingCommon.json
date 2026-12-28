@@ -156,6 +156,9 @@
             "label": "모든 템플릿 보기",
             "description": "전체 라이브러리, 모든 카테고리를 한 페이지에."
         },
+        "allFeatures": "모든 기능",
+        "allUseCases": "모든 활용 사례",
+        "allIndustries": "모든 업종",
         "becomeExpert": "전문가 되기",
         "startFree": "무료로 시작",
         "goToApp": "앱으로 이동",
@@ -355,20 +358,16 @@
         "productHuntAlt": "Rerun - 실제로 일하는 오픈 소스 AI 동료 | Product Hunt",
         "social": "{network}의 Rerun",
         "columns": {
-            "product": "제품",
-            "useCases": "활용 사례",
-            "industries": "업종",
             "compare": "비교",
+            "aiModels": "AI 모델",
             "resources": "리소스",
+            "freeTools": "무료 도구",
             "company": "회사"
         },
         "links": {
             "download": "다운로드",
-            "allFeatures": "모든 기능",
-            "allUseCases": "모든 활용 사례",
-            "agencies": "에이전시",
-            "allIndustries": "모든 업종",
             "allComparisons": "모든 비교",
+            "allModels": "모든 모델",
             "blog": "블로그",
             "docs": "문서",
             "academy": "Academy",
@@ -376,7 +375,7 @@
             "whatsNew": "새로운 기능",
             "support": "지원",
             "personalAgents": "개인 AI 에이전트",
-            "openSourceAgents": "오픈 소스 AI 에이전트",
+            "noCodeBuilders": "노코드 AI 에이전트 빌더",
             "about": "회사 소개",
             "findExpert": "전문가 찾기",
             "becomeExpert": "전문가 되기",
@@ -385,7 +384,6 @@
             "community": "커뮤니티",
             "contact": "문의"
         },
-        "compareLink": "Rerun vs {name}",
         "legal": {
             "terms": "약관",
             "privacy": "개인정보",

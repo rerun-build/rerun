@@ -156,6 +156,9 @@
             "label": "Xem tất cả mẫu",
             "description": "Cả thư viện, mọi danh mục trên một trang."
         },
+        "allFeatures": "Tất cả tính năng",
+        "allUseCases": "Tất cả tình huống sử dụng",
+        "allIndustries": "Tất cả ngành",
         "becomeExpert": "Trở thành chuyên gia",
         "startFree": "Bắt đầu miễn phí",
         "goToApp": "Vào ứng dụng",
@@ -355,20 +358,16 @@
         "productHuntAlt": "Rerun - Coworker AI mã nguồn mở làm việc thật sự | Product Hunt",
         "social": "Rerun trên {network}",
         "columns": {
-            "product": "Sản phẩm",
-            "useCases": "Trường hợp sử dụng",
-            "industries": "Ngành",
             "compare": "So sánh",
+            "aiModels": "Mô hình AI",
             "resources": "Tài nguyên",
+            "freeTools": "Công cụ miễn phí",
             "company": "Công ty"
         },
         "links": {
             "download": "Tải xuống",
-            "allFeatures": "Tất cả tính năng",
-            "allUseCases": "Tất cả tình huống sử dụng",
-            "agencies": "Agency",
-            "allIndustries": "Tất cả ngành",
             "allComparisons": "Tất cả so sánh",
+            "allModels": "Tất cả mô hình",
             "blog": "Blog",
             "docs": "Tài liệu",
             "academy": "Academy",
@@ -376,7 +375,7 @@
             "whatsNew": "Có gì mới",
             "support": "Hỗ trợ",
             "personalAgents": "Agent AI cá nhân",
-            "openSourceAgents": "AI agent mã nguồn mở",
+            "noCodeBuilders": "Tạo AI agent không cần code",
             "about": "Giới thiệu",
             "findExpert": "Tìm chuyên gia",
             "becomeExpert": "Trở thành chuyên gia",
@@ -385,7 +384,6 @@
             "community": "Cộng đồng",
             "contact": "Liên hệ"
         },
-        "compareLink": "Rerun so với {name}",
         "legal": {
             "terms": "Điều khoản",
             "privacy": "Quyền riêng tư",

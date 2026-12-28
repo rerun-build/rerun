@@ -156,6 +156,9 @@
             "label": "Sfoglia tutti i template",
             "description": "Tutta la libreria, ogni categoria in una pagina."
         },
+        "allFeatures": "Tutte le funzionalità",
+        "allUseCases": "Tutti i casi d’uso",
+        "allIndustries": "Tutti i settori",
         "becomeExpert": "Diventa esperto",
         "startFree": "Inizia gratis",
         "goToApp": "Vai all'app",
@@ -355,20 +358,16 @@
         "productHuntAlt": "Rerun - Coworker AI open source che fanno davvero il lavoro | Product Hunt",
         "social": "Rerun su {network}",
         "columns": {
-            "product": "Prodotto",
-            "useCases": "Casi d'uso",
-            "industries": "Settori",
             "compare": "Confronti",
+            "aiModels": "Modelli di IA",
             "resources": "Risorse",
+            "freeTools": "Strumenti gratuiti",
             "company": "Azienda"
         },
         "links": {
             "download": "Scarica",
-            "allFeatures": "Tutte le funzionalità",
-            "allUseCases": "Tutti i casi d’uso",
-            "agencies": "Agenzie",
-            "allIndustries": "Tutti i settori",
             "allComparisons": "Tutti i confronti",
+            "allModels": "Tutti i modelli",
             "blog": "Blog",
             "docs": "Documentazione",
             "academy": "Academy",
@@ -376,7 +375,7 @@
             "whatsNew": "Novità",
             "support": "Assistenza",
             "personalAgents": "Agenti AI personali",
-            "openSourceAgents": "Agenti AI open source",
+            "noCodeBuilders": "Builder di agenti IA no-code",
             "about": "Chi siamo",
             "findExpert": "Trova un esperto",
             "becomeExpert": "Diventa esperto",
@@ -385,7 +384,6 @@
             "community": "Community",
             "contact": "Contatti"
         },
-        "compareLink": "Rerun vs {name}",
         "legal": {
             "terms": "Termini",
             "privacy": "Privacy",
