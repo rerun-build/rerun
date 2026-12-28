@@ -7,14 +7,14 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import type { AiRegion, TemplateCategory } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import type { OnboardingAnswers } from '@/app/actions/onboarding'
-import { hasOpenRouterKey, openrouter } from '@/lib/ai/openrouter'
+import { COPY_MODEL, hasOpenRouterKey, openrouter } from '@/lib/ai/openrouter'
 import { selectAll, type Filters } from '@/supabase/supabase-helpers'
 import { archiveAgentNames, archivesFromRow } from './archives'
 import { agentsFromRow, connectorsFromRow } from './document'
 import { templateCardStamp, templateEmailCardUrl } from './email-card'
 import { VOICE, clean } from './voice'
 
-const RECOMMEND_MODEL = process.env.RERUN_RECOMMEND_MODEL ?? 'anthropic/claude-haiku-4.5'
+const RECOMMEND_MODEL = process.env.RERUN_RECOMMEND_MODEL ?? COPY_MODEL
 
 const LINE_LIMIT = 90
 const SHORTLIST_SIZE = 8

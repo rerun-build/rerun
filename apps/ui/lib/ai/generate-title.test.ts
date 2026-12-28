@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('ai', () => ({ generateText: vi.fn() }))
-vi.mock('@/lib/ai/openrouter', () => ({ openrouter: (model: string) => ({ model }) }))
+vi.mock('@/lib/ai/openrouter', () => ({ lightModel: () => ({}) }))
 
 import { generateText } from 'ai'
 import { generateSessionTitle, sessionTitlePrompt, titleSeedOf } from './generate-title'

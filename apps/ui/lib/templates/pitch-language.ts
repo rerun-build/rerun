@@ -7,9 +7,8 @@ import glossary from '@rerun/i18n/glossary.json'
 import { generateObject } from 'ai'
 import { z } from 'zod'
 
-import { hasOpenRouterKey, openrouter } from '@/lib/ai/openrouter'
+import { COPY_MODEL, hasOpenRouterKey, openrouter } from '@/lib/ai/openrouter'
 
-const PITCH_MODEL = 'anthropic/claude-haiku-4.5'
 const TIMEOUT_MS = 20_000
 
 export type TemplatePitch = { title: string; line: string }
@@ -22,7 +21,7 @@ export async function templatePitchIn(pitch: TemplatePitch, locale: Locale): Pro
     if (!hasOpenRouterKey()) return null
     try {
         const { object } = await generateObject({
-            model: openrouter(PITCH_MODEL),
+            model: openrouter(COPY_MODEL),
             schema: pitchSchema,
             system: [
                 `You translate the title and the one-line description of an AI coworker template of Rerun from English to ${LANGUAGE_NAMES[locale] ?? locale}. They are quoted in an email to a customer.`,

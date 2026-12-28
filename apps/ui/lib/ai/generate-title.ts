@@ -1,7 +1,7 @@
 import type { AiRegion } from '@rerun/contracts'
 import { generateText } from 'ai'
 
-import { openrouter } from '@/lib/ai/openrouter'
+import { lightModel } from '@/lib/ai/openrouter'
 
 // A first message is often one word shared by several languages ("Regisseur") or a short request
 // above a long pasted text in another language: left to guess, the model picked German for a Dutch user.
@@ -21,7 +21,7 @@ export function titleSeedOf(firstMessage: string): string {
 
 export async function generateSessionTitle(firstMessage: string, region: AiRegion = 'global'): Promise<string> {
     const { text } = await generateText({
-        model: openrouter('anthropic/claude-haiku-4.5', region),
+        model: lightModel(region),
         prompt: sessionTitlePrompt(titleSeedOf(firstMessage)),
         maxOutputTokens: 60,
         abortSignal: AbortSignal.timeout(15_000),

@@ -2,14 +2,25 @@ import type { AiRegion } from '@rerun/contracts'
 import { generateObject } from 'ai'
 import { z } from 'zod'
 
-import { hasOpenRouterKey, openrouter } from '@/lib/ai/openrouter'
+import { hasOpenRouterKey, lightModel } from '@/lib/ai/openrouter'
 
 const RUN_TITLE_MAX = 80
 
-const schema = z.object({
-    title: z.string().describe('At most 8 words saying what the run did or found, with the concrete names and counts. No trailing period, never the routine name.'),
-    nothingToReport: z.boolean().describe('True when the run found nothing new and did nothing.'),
-})
+// The rules of each field sit in the prompt: several hosts of an open model only hold the answer to the
+// schema, and never show the model its descriptions.
+const schema = z.object({ title: z.string(), nothingToReport: z.boolean() })
+
+export function runTitlePrompt(routineName: string, report: string, failed: boolean): string {
+    const source = failed ? 'error' : 'report'
+    return `An automated routine named "${routineName}" just ${failed ? 'failed' : 'finished'}. Title its run in the list of conversations.
+
+Answer in JSON with two fields:
+- "title": at most 8 words saying what the run ${failed ? 'stumbled on, in plain words' : 'did or found, with the concrete names and counts'}. Write it in the language the ${source} is written in, whatever the language of the routine's name. No trailing period, never the routine's name nor a generic label such as "weekly report".
+- "nothingToReport": true only when the run found nothing new and did nothing.
+
+${failed ? 'Error' : 'Report'}:
+${report}`
+}
 
 export type RunTitle = { title: string; nothingToReport: boolean }
 
@@ -19,9 +30,9 @@ export async function generateRunTitle(routineName: string, report: string, fail
     if (!hasOpenRouterKey()) return null
     try {
         const { object } = await generateObject({
-            model: openrouter('anthropic/claude-haiku-4.5', region),
+            model: lightModel(region),
             schema,
-            prompt: `An automated routine named "${routineName}" just ${failed ? 'failed' : 'finished'}. Title its run in the list of conversations, in the same language as the ${failed ? 'error' : 'report'}.${failed ? ' Say what went wrong in plain words.' : ''}\n\n${failed ? 'Error' : 'Report'}:\n${report}`,
+            prompt: runTitlePrompt(routineName, report, failed),
             abortSignal: AbortSignal.timeout(15_000),
         })
         const title = object.title.trim().replace(/\.$/, '').slice(0, RUN_TITLE_MAX)

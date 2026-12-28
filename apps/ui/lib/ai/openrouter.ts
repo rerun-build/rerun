@@ -16,6 +16,36 @@ export function openrouter(modelId: string, region: AiRegion = 'global') {
     })(modelId)
 }
 
+// What writes a line a customer receives (an email, a WhatsApp message): DeepSeek answered in English to
+// a French and a Brazilian customer.
+export const COPY_MODEL = 'anthropic/claude-haiku-5.5'
+
+// The small calls Rerun makes on its own inside a workspace (titles, names, schedules), tens of thousands
+// a day: DeepSeek reads them for a fraction of Claude's price, Haiku takes over when no host answers.
+const LIGHT_MODEL = 'deepseek/deepseek-v4.1-flash-1214'
+const LIGHT_FALLBACK_MODEL = 'anthropic/claude-haiku-5.5'
+
+// These calls read customers' content, and an open model is also hosted in countries the privacy
+// policy does not name: the global route is held to hosts in the United States. A regional route
+// already keeps to its region, with hosts of its own.
+const LIGHT_GLOBAL_HOSTS = ['deepinfra', 'fireworks/us', 'inference-net/fp8/us', 'morph/fp8', 'together/us', 'wafer/us', 'anthropic']
+
+export function lightModel(region: AiRegion = 'global') {
+    return createOpenAICompatible({
+        name: 'openrouter',
+        apiKey: process.env.OPENROUTER_API_KEY,
+        baseURL: openRouterApiBase(region),
+        supportsStructuredOutputs: true,
+        transformRequestBody: body => ({
+            ...body,
+            models: [LIGHT_MODEL, LIGHT_FALLBACK_MODEL],
+            // Left on, its thinking spends a title's 60 tokens and the answer comes back empty.
+            reasoning: { enabled: false },
+            ...(region === 'global' && { provider: { only: LIGHT_GLOBAL_HOSTS } }),
+        }),
+    })(LIGHT_MODEL)
+}
+
 const REGION_NAMES: Record<Exclude<AiRegion, 'global'>, string> = { eu: 'Europe', us: 'United States' }
 
 const MODEL_NOT_IN_REGION_ERROR = 'rerun_model_not_in_region'

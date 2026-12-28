@@ -2,7 +2,7 @@ import { everyWeeksOf, isValidWeeksFrom, type AiRegion } from '@rerun/contracts'
 import { generateText } from 'ai'
 import cronstrue from 'cronstrue'
 
-import { openrouter } from '@/lib/ai/openrouter'
+import { lightModel } from '@/lib/ai/openrouter'
 import { jsonObjectInReply } from '@/lib/text-cuts'
 
 export type ParsedSchedule = {
@@ -59,7 +59,7 @@ Respond with ONLY a JSON object, no prose, no code fences:
 
     let text: string
     try {
-        const result = await generateText({ model: openrouter('anthropic/claude-haiku-4.5', region), prompt })
+        const result = await generateText({ model: lightModel(region), prompt })
         text = result.text
     } catch {
         return null

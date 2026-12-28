@@ -7,7 +7,7 @@ import { LINEAR_BUDGET_MS } from '@/test/time-budget'
 import { templatePitchIn } from './pitch-language'
 
 vi.mock('ai', () => ({ generateObject: vi.fn() }))
-vi.mock('@/lib/ai/openrouter', () => ({ hasOpenRouterKey: vi.fn(() => true), openrouter: vi.fn(() => 'model') }))
+vi.mock('@/lib/ai/openrouter', () => ({ COPY_MODEL: 'model', hasOpenRouterKey: vi.fn(() => true), openrouter: vi.fn(() => 'model') }))
 
 const PITCH = { title: 'Compile a daily news digest and send it via Gmail', line: 'Ranks and summarises your sources every morning' }
 
