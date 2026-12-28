@@ -3,11 +3,11 @@ import { repairBoxDefault } from '../../agents/availability.js'
 import { providerRuntime } from '../../agents/provider-registry.js'
 import { recordRefusedModel } from '../../connections/cli-models.js'
 import { recordCredentialRejected } from '../../connections/credential-rejections.js'
-import { armPlanLimitLatch } from '../../connections/plan-limits.js'
+import { armCreditLatch, armPlanLimitLatch } from '../../connections/plan-limits.js'
 import type { LoadedConnection } from '../../connections/types.js'
 import { logger } from '../../lib/logger.js'
 import { armBudgetLatch } from '../budget-latch.js'
-import { chatGptWorkspaceError, ClaudeSignInRenewedError, errorMessageOf, isFetchTimeout, openAiCreditsError, ProviderRefusedError, refusalReason, unreachableEndpointError } from '../provider-errors.js'
+import { chatGptWorkspaceError, ClaudeSignInRenewedError, errorMessageOf, isFetchTimeout, openAiCreditsError, paymentRequired, ProviderRefusedError, refusalReason, unreachableEndpointError } from '../provider-errors.js'
 import { DISK_FULL_MESSAGE, isDiskFullError } from '../resources/disk.js'
 import { diskIsShortNow, MACHINE_BUSY_MESSAGE, machineIsBusy } from '../resources/monitor.js'
 
@@ -37,6 +37,7 @@ export function explainRunError(failure: RunFailure, { provider, connection }: O
     const limit = errorCode === RUN_ERROR_CODES.usageLimit ? describeSubscriptionLimit(errorMessageOf(error)) : null
     // An Anthropic key at its spend limit gets its access back on the first of the month, or when its owner raises the limit.
     const stopsForGood = limit?.scope === 'no_subscription' || (limit?.plan === 'anthropic' && limit.scope === 'spend')
+    const outOfPaidCredit = errorCode === RUN_ERROR_CODES.usageLimit && paymentRequired(provider, failure.error)
     // A run whose writes failed for want of space says so instead of SQLITE_FULL.
     if (isDiskFullError(error) && diskIsShortNow()) error = new Error(DISK_FULL_MESSAGE)
     // A model that timed out on a loaded machine: the machine made the engine late, not the provider,
@@ -45,13 +46,16 @@ export function explainRunError(failure: RunFailure, { provider, connection }: O
         error = new Error(MACHINE_BUSY_MESSAGE)
         errorCode = null
     }
-    return { error, errorCode: errorCode ?? null, outOfCredits: outOfCredits !== null || stopsForGood }
+    return { error, errorCode: errorCode ?? null, outOfCredits: outOfCredits !== null || stopsForGood || outOfPaidCredit }
 }
 
 // What a failure says about the connection the run billed, kept for the runs that follow.
-export async function applyRunErrorEffects(errorCode: RunErrorCode | null, { provider, connection, model }: FailedOn): Promise<void> {
+export async function applyRunErrorEffects(errorCode: RunErrorCode | null, { provider, connection, model }: FailedOn, error: unknown): Promise<void> {
     if (errorCode === RERUN_BUDGET_ERROR_CODE) armBudgetLatch()
-    if (errorCode === RUN_ERROR_CODES.usageLimit && connection && connection.id !== RERUN_CONNECTION_ID) armPlanLimitLatch(connection.id, Date.now(), model)
+    if (errorCode === RUN_ERROR_CODES.usageLimit && connection && connection.id !== RERUN_CONNECTION_ID) {
+        if (paymentRequired(provider, error)) armCreditLatch(connection.id, model)
+        else armPlanLimitLatch(connection.id, Date.now(), model)
+    }
     // The token is still on file, so the connection would keep reading "Ready" while every
     // run on it fails. The keyless Rerun connection answers for the hub's key, not the user's.
     if (errorCode === RUN_ERROR_CODES.unauthorized && connection && connection.id !== RERUN_CONNECTION_ID) recordCredentialRejected(connection.id)

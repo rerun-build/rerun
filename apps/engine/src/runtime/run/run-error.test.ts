@@ -14,10 +14,12 @@ vi.mock('../resources/monitor.js', async importOriginal => ({
 }))
 
 const { afterEach, describe, expect, it } = await import('vitest')
-const { GROK_NO_SUBSCRIPTION, KIMI_NO_PLAN, KIMI_LIMIT, OPENAI_API_CREDITS_USED_UP, RUN_ERROR_CODES } = await import('@rerun/contracts')
+const { APICallError } = await import('ai')
+const { GROK_NO_SUBSCRIPTION, KIMI_NO_PLAN, KIMI_LIMIT, OPENAI_API_CREDITS_USED_UP, OPENCODE_CREDITS_USED_UP, RUN_ERROR_CODES } = await import('@rerun/contracts')
 const { DISK_FULL_MESSAGE } = await import('../resources/disk.js')
 const { MACHINE_BUSY_MESSAGE } = await import('../resources/monitor.js')
-const { explainRunError } = await import('./run-error.js')
+const { applyRunErrorEffects, explainRunError } = await import('./run-error.js')
+const { clearPlanLimitLatch, isPlanLimitLatched } = await import('../../connections/plan-limits.js')
 
 type Provider = import('@rerun/contracts').Provider
 
@@ -56,6 +58,14 @@ describe('explainRunError', () => {
         expect(explained.outOfCredits).toBe(true)
     })
 
+    // RER-1764: an OpenRouter key or a custom endpoint out of credit is not refilled by a plan window.
+    it('waits for no window on a connection that answered 402, and keeps waiting for OpenCode credits', () => {
+        const payment = new APICallError({ message: 'Insufficient credits. Add more using https://openrouter.ai/settings/credits', url: 'https://openrouter.ai/api/v1', requestBodyValues: {}, statusCode: 402 })
+        expect(explainRunError({ error: payment, errorCode: RUN_ERROR_CODES.usageLimit }, on('openrouter'), undefined).outOfCredits).toBe(true)
+        expect(explainRunError({ error: payment, errorCode: RUN_ERROR_CODES.usageLimit }, on('custom'), undefined).outOfCredits).toBe(true)
+        expect(explainRunError({ error: new Error(`${OPENCODE_CREDITS_USED_UP}: Insufficient balance`), errorCode: RUN_ERROR_CODES.usageLimit }, on('opencode'), undefined).outOfCredits).toBe(false)
+    })
+
     it('waits for no window on an account with no plan at all, and for one on a plan that ran out', () => {
         const usageLimit = (message: string, provider: Provider) => explainRunError({ error: new Error(message), errorCode: RUN_ERROR_CODES.usageLimit }, on(provider), undefined).outOfCredits
         expect(usageLimit(KIMI_NO_PLAN, 'kimi')).toBe(true)
@@ -85,5 +95,24 @@ describe('explainRunError', () => {
         const explained = explainRunError(failure, on('anthropic'), undefined)
         expect((explained.error as Error).message).toBe(MACHINE_BUSY_MESSAGE)
         expect(explained.errorCode).toBeNull()
+    })
+})
+
+describe('applyRunErrorEffects', () => {
+    const failedOn = (provider: Provider, id: string) => ({ provider, connection: { id } as never, model: 'model-a' })
+
+    // RER-1764: what one model cannot afford says nothing of the others the key still pays for.
+    it('holds only the model a connection could not pay for', async () => {
+        const payment = new APICallError({ message: 'This request requires more credits, or fewer max_tokens.', url: 'https://openrouter.ai/api/v1', requestBodyValues: {}, statusCode: 402 })
+        await applyRunErrorEffects(RUN_ERROR_CODES.usageLimit, failedOn('openrouter', 'or-key'), payment)
+        expect(isPlanLimitLatched('or-key', Date.now(), 'model-a')).toBe(true)
+        expect(isPlanLimitLatched('or-key', Date.now(), 'model-b')).toBe(false)
+        clearPlanLimitLatch('or-key')
+    })
+
+    it('holds a whole subscription that hit its limit, as before', async () => {
+        await applyRunErrorEffects(RUN_ERROR_CODES.usageLimit, failedOn('claude', 'claude-plan'), new Error("You've hit your session limit"))
+        expect(isPlanLimitLatched('claude-plan', Date.now(), 'model-b')).toBe(true)
+        clearPlanLimitLatch('claude-plan')
     })
 })

@@ -225,9 +225,28 @@ export function armPlanLimitLatch(connectionId: string, now = Date.now(), model?
     limitLatches.set(spentPlanWindow(connectionId, model)?.kind === 'model' ? ownKey(connectionId, model) : groupKey(connectionId, model), now)
 }
 
+// A key that cannot pay for one model (OpenRouter's "can only afford N", an endpoint's model outside
+// its subscription) may still pay for its others, and no window refills it: held per model until the
+// probe, and never what a paused run waits for (`planLimitLatchEndsAt` leaves it out).
+const creditLatches = new Map<string, number>()
+
+export function armCreditLatch(connectionId: string, model: string, now = Date.now()): void {
+    creditLatches.set(ownKey(connectionId, model), now)
+}
+
+const creditKeysOf = (connectionId: string, model: string | undefined): string[] => (model ? [ownKey(connectionId, model)] : [...creditLatches.keys()].filter(key => key.startsWith(`${connectionId}#`)))
+
+function isCreditLatched(connectionId: string, now: number, model: string | undefined): boolean {
+    return creditKeysOf(connectionId, model).some(key => {
+        const armedAt = creditLatches.get(key)
+        return armedAt !== undefined && now < armedAt + PLAN_LIMIT_PROBE_MS
+    })
+}
+
 // A run that went through frees what it ran on, and nothing else of the plan.
 export function clearPlanLimitLatch(connectionId: string, model?: string): void {
     for (const key of model ? keysOf(connectionId, model) : latchKeysOf(connectionId)) limitLatches.delete(key)
+    for (const key of creditKeysOf(connectionId, model)) creditLatches.delete(key)
 }
 
 function latchEndsAt(key: string, connectionId: string, model: string | undefined): number | null {
@@ -245,6 +264,7 @@ export function planLimitLatchEndsAt(connectionId: string, model?: string): numb
 }
 
 export function isPlanLimitLatched(connectionId: string, now = Date.now(), model?: string): boolean {
+    if (isCreditLatched(connectionId, now, model)) return true
     if (model) {
         const endsAt = planLimitLatchEndsAt(connectionId, model)
         return endsAt !== null && now < endsAt

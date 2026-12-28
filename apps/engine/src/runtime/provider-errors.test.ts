@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { createOpenAI } from '@ai-sdk/openai'
 import { APICallError, generateText, LoadAPIKeyError, RetryError } from 'ai'
 import { classifyChatError, describeSubscriptionLimit, RERUN_BUDGET_ERROR_CODE, RUN_ERROR_CODES } from '@rerun/contracts'
+import { customEndpointFetch } from '../agents/custom-endpoint-fetch.js'
 import { chatGptWorkspaceError, classifyFinishReason, classifyProviderError, errorMessageOf, isFailedFinish, isFetchTimeout, openAiCreditsError, ProviderRefusedError, refusalReason, STREAM_CUT_RAW_REASON, switchReasonOf, unreachableEndpointError, upstreamReason } from './provider-errors.js'
 
 const apiError = (init: { statusCode?: number; message?: string; data?: unknown; isRetryable?: boolean; responseBody?: string }) =>
@@ -289,6 +290,38 @@ describe('classifyProviderError', () => {
 
         it('reads a model with no paid quota as one the key does not include too', () => {
             expect(classifyProviderError('google', refused(noFreeTier.replaceAll('_free_tier_', '_paid_tier_')))).toBe(RUN_ERROR_CODES.modelNotInPlan)
+        })
+    })
+
+    // RER-1764: what OpenRouter and custom endpoints answered in production once their credit ran out,
+    // through the SDK the engine builds for them. A 402 used to fall to `null` and end the run.
+    describe('a connection out of credit', () => {
+        const answer402 = (body: unknown): typeof fetch => async () => new Response(JSON.stringify(body), { status: 402, statusText: 'Payment Required', headers: { 'content-type': 'application/json' } })
+        const failedCall = (refusing: typeof fetch) =>
+            generateText({ model: createOpenAI({ apiKey: 'k', baseURL: 'https://provider.test/v1', fetch: refusing }).chat('m'), prompt: 'hi', maxRetries: 0 }).then(
+                () => null,
+                (error: unknown) => error,
+            )
+        const cannotAfford = { error: { message: 'This request requires more credits, or fewer max_tokens. You requested up to 131072 tokens, but can only afford 13790. To increase, visit https://openrouter.ai/settings/keys and create a key with a higher total limit', code: 402 } }
+        const noCredits = { error: { message: 'Insufficient credits. Add more using https://openrouter.ai/settings/credits', code: 402 } }
+        const noBalance = { error: { message: 'Insufficient Balance', type: 'unknown_error', code: 'invalid_request_error' } }
+
+        it.each([
+            { what: 'an OpenRouter key that cannot afford the request', provider: 'openrouter', fetch: answer402(cannotAfford) },
+            { what: 'an OpenRouter key with no credit', provider: 'openrouter', fetch: answer402(noCredits) },
+            { what: 'a custom endpoint with no balance', provider: 'custom', fetch: customEndpointFetch(answer402(noBalance)) },
+            { what: 'an Azure resource refusing payment', provider: 'azure', fetch: customEndpointFetch(answer402(noBalance)) },
+        ] as const)('moves $what to a backup, as a limit', async ({ provider, fetch }) => {
+            const errorCode = classifyProviderError(provider, await failedCall(fetch))
+            expect(errorCode).toBe(RUN_ERROR_CODES.usageLimit)
+            expect(switchReasonOf(errorCode)).toBe('limit')
+        })
+
+        it('leaves the 402 of the providers that word their own', () => {
+            const payment = (message: string) => apiError({ statusCode: 402, message })
+            expect(classifyProviderError('rerun', payment('Payment Required'))).not.toBe(RUN_ERROR_CODES.usageLimit)
+            expect(classifyProviderError('codex', payment('deactivated_workspace'))).toBe(RUN_ERROR_CODES.unauthorized)
+            expect(classifyProviderError('anthropic', payment('Payment Required'))).toBeNull()
         })
     })
 })

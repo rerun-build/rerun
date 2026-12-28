@@ -188,7 +188,7 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
         await state.writeUnfinishedStep('error')
         forgetCliThread(state.agent.id, sessionId)
         logger.error({ err: errorMessage, errorCode, agent: state.agent.id, run: run.id }, 'run error')
-        await applyRunErrorEffects(errorCode, { provider: state.provider, connection: state.connection, model: state.model })
+        await applyRunErrorEffects(errorCode, { provider: state.provider, connection: state.connection, model: state.model }, settlement.error)
         // A turn that failed mid-flight still said things worth keeping; without this the user
         // loses everything the agent had already produced.
         await writeSidecar(await storeSwitches(await storeMessages(canonicalizeHitlNames(settlement.messages ?? []))))

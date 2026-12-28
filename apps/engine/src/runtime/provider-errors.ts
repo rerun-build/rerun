@@ -198,6 +198,17 @@ function apiCallErrorCode(error: unknown): RunErrorCode | null {
     return null
 }
 
+// The providers whose 402 nothing words: an OpenRouter key, and a custom endpoint or an Azure resource
+// (`customEndpointFetch` keeps the status under its own sentence). Whatever the server says after it, the
+// account behind the connection cannot pay for the request, and another connection of the chain can.
+const PAYS_FROM_ITS_OWN_CREDIT = new Set<Provider>(['openrouter', 'custom', 'azure'])
+
+export function paymentRequired(provider: Provider, error: unknown): boolean {
+    if (!PAYS_FROM_ITS_OWN_CREDIT.has(provider)) return false
+    const cause = RetryError.isInstance(error) ? error.lastError : error
+    return APICallError.isInstance(cause) && cause.statusCode === 402
+}
+
 function isServerError(error: unknown): boolean {
     const cause = RetryError.isInstance(error) ? error.lastError : error
     return APICallError.isInstance(cause) && cause.statusCode !== undefined && cause.statusCode >= 500
@@ -248,6 +259,7 @@ export function classifyProviderError(provider: Provider, error: unknown): RunEr
     if (fromApiCall) return fromApiCall
     if (ANTHROPIC_KEY_NOT_SCOPED.test(text)) return RUN_ERROR_CODES.unauthorized
     if (PROVIDER_UNAUTHORIZED.test(text)) return RUN_ERROR_CODES.unauthorized
+    if (paymentRequired(provider, error)) return RUN_ERROR_CODES.usageLimit
     if (PROVIDER_OVERLOADED.test(text)) return RUN_ERROR_CODES.overloaded
     if (CONTEXT_WINDOW.test(text)) return RUN_ERROR_CODES.contextWindow
     // After the reasons: a gateway answers a blown context or a refused key upstream with a 5xx of its own.

@@ -5,9 +5,9 @@ import { modelFor, type ModelOverride } from '../agents/providers.js'
 import { isUsable, resolveRunModel, type RunModel } from '../agents/availability.js'
 import { pickBackup } from '../agents/backups.js'
 import { providerRuntime } from '../agents/provider-registry.js'
-import { armPlanLimitLatch, isPlanLimitLatched } from '../connections/plan-limits.js'
+import { armCreditLatch, armPlanLimitLatch, isPlanLimitLatched } from '../connections/plan-limits.js'
 import { isBudgetLatched } from '../runtime/budget-latch.js'
-import { classifyProviderError } from '../runtime/provider-errors.js'
+import { classifyProviderError, paymentRequired } from '../runtime/provider-errors.js'
 import { ensureCliAuth } from '../connections/cli-auth.js'
 import { generateStructured } from '../agents/structured.js'
 import { connectorSkillOwners } from '../services/registry.js'
@@ -140,7 +140,8 @@ async function draftOrMoveOn(agent: LoadedAgent, writer: LoadedAgent, picked: Lo
             logger.warn({ agent: agent.id, proposal: row.id, from: `${connection?.id}:${failed.model}`, to: `${current.resolved.connection?.id}:${current.resolved.model}` }, 'writing the skill on the model the conversation is on now')
             return draftOn(current, row, abortSignal)
         }
-        armPlanLimitLatch(connection.id, Date.now(), writer.resolved.model)
+        if (paymentRequired(provider, err)) armCreditLatch(connection.id, writer.resolved.model)
+        else armPlanLimitLatch(connection.id, Date.now(), writer.resolved.model)
         const next = await freeWriter(agent, writer, picked)
         if (next === writer) throw err
         logger.warn({ agent: agent.id, proposal: row.id, from: `${connection.id}:${writer.resolved.model}`, to: `${next.resolved.connection?.id}:${next.resolved.model}` }, 'subscription limit reached, writing the skill on another model')

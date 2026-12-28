@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { armPlanLimitLatch, clearPlanLimitLatch, isPlanLimitLatched, forgetPlanLimits, planLimitLatchEndsAt, planLimitWindowsFromAgy, planLimitWindowsFromClaude, planLimitWindowsFromCodex, planLimitWindowsFromGrok, readPlanLimits, recordPlanLimits, spentPlanWindow } from './plan-limits.js'
+import { armCreditLatch, armPlanLimitLatch, clearPlanLimitLatch, isPlanLimitLatched, forgetPlanLimits, planLimitLatchEndsAt, planLimitWindowsFromAgy, planLimitWindowsFromClaude, planLimitWindowsFromCodex, planLimitWindowsFromGrok, readPlanLimits, recordPlanLimits, spentPlanWindow } from './plan-limits.js'
 
 describe('planLimitWindowsFromClaude', () => {
     it('reads the session, weekly and per-model windows', () => {
@@ -230,5 +230,30 @@ describe('a Google AI plan out of one group of models', () => {
         expect(isPlanLimitLatched(id, Date.now(), 'agy/gemini-4-argon')).toBe(true)
         clearPlanLimitLatch(id)
         forgetPlanLimits(id)
+    })
+})
+
+// RER-1764: an OpenRouter key or a custom endpoint answering 402 may still pay for its other models.
+describe('a connection that cannot pay for one model', () => {
+    const now = Date.parse('2026-12-28T15:00:00Z')
+
+    it('holds that model alone for half an hour', () => {
+        armCreditLatch('or', 'deepseek/deepseek-v4', now)
+        expect(isPlanLimitLatched('or', now, 'deepseek/deepseek-v4')).toBe(true)
+        expect(isPlanLimitLatched('or', now, 'mistral/mistral-small')).toBe(false)
+        expect(isPlanLimitLatched('or', now)).toBe(true)
+        expect(isPlanLimitLatched('or', now + 30 * 60_000, 'deepseek/deepseek-v4')).toBe(false)
+        clearPlanLimitLatch('or', 'mistral/mistral-small')
+        expect(isPlanLimitLatched('or', now, 'deepseek/deepseek-v4')).toBe(true)
+        clearPlanLimitLatch('or', 'deepseek/deepseek-v4')
+        expect(isPlanLimitLatched('or', now)).toBe(false)
+    })
+
+    it('is never what a paused run waits for', () => {
+        armCreditLatch('or', 'deepseek/deepseek-v4', now)
+        expect(planLimitLatchEndsAt('or')).toBeNull()
+        expect(planLimitLatchEndsAt('or', 'deepseek/deepseek-v4')).toBeNull()
+        clearPlanLimitLatch('or')
+        expect(isPlanLimitLatched('or', now)).toBe(false)
     })
 })
