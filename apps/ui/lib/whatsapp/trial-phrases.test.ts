@@ -5,7 +5,7 @@ import { LINEAR_BUDGET_MS } from '@/test/time-budget'
 import { workActionPhrase } from './trial-phrases'
 
 vi.mock('ai', () => ({ generateObject: vi.fn() }))
-vi.mock('@/lib/ai/openrouter', () => ({ hasOpenRouterKey: vi.fn(() => true), openrouter: vi.fn(() => 'model') }))
+vi.mock('@/lib/ai/openrouter', () => ({ COPY_MODEL: 'model', hasOpenRouterKey: vi.fn(() => true), openrouter: vi.fn(() => 'model') }))
 
 function modelWrites(phrase: string | null) {
     vi.mocked(generateObject).mockResolvedValue({ object: { phrase } } as never)
