@@ -136,7 +136,7 @@
           },
           {
             "group": "HTTP",
-            "pages": ["api/webhooks", "api/outgoing-webhooks", "api/limits"]
+            "pages": ["api/webhooks", "api/outgoing-webhooks", "api/voice-calls", "api/limits"]
           },
           {
             "group": "Organization API",

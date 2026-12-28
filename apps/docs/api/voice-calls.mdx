@@ -1,0 +1,129 @@
+---
+title: "Voice calls"
+description: "Talk live with a coworker or the Chief of Staff from an app of your own: speak, hear the answer as it streams, cut in."
+---
+
+A voice call is the call of the Rerun mobile app, opened from your own app. You send what the caller says, recorded or already transcribed, and the coworker's answer streams back sentence by sentence, in text and in voice. The call happens in a conversation titled **Call**, which shows in the coworker's chat in the app, like a call made from the phone.
+
+The call opens through the [MCP server](/api/protocol) with [`start_call`](/api/tools/runs#start_call), with your API key. It then goes on over three plain HTTP URLs, authenticated by the call's own token: your API key never travels on them.
+
+```mermaid
+sequenceDiagram
+  participant App as Your app
+  participant Rerun
+  App->>Rerun: start_call (MCP, Bearer rk_...)
+  Rerun-->>App: token, urls
+  App->>Rerun: POST turn (empty body)
+  Rerun-->>App: the coworker picks up and greets
+  App->>Rerun: POST turn (what the caller said)
+  Rerun-->>App: heard, turn, sentence, audio... done
+  App->>Rerun: POST interrupt (the caller cuts in)
+  App->>Rerun: POST end
+```
+
+## Open a call
+
+Call `start_call` with the coworker's id, or `foreman` for the Chief of Staff:
+
+```bash
+curl https://app.rerun.build/api/mcp/account \
+  -H "Authorization: Bearer $RERUN_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"start_call","arguments":{"agentId":"foreman","language":"de"}}}'
+```
+
+```json Answer (structuredContent)
+{
+  "callId": "6f1c…",
+  "token": "…",
+  "expiresAt": "2026-12-28T18:40:00.000Z",
+  "language": "de",
+  "speech": true,
+  "voice": "de-…",
+  "voices": [{ "id": "de-…", "name": "…" }, { "id": "de-…", "name": "…" }],
+  "urls": {
+    "turn": "https://app.rerun.build/api/voice/calls/6f1c…/turn",
+    "interrupt": "https://app.rerun.build/api/voice/calls/6f1c…/interrupt",
+    "end": "https://app.rerun.build/api/voice/calls/6f1c…/end"
+  }
+}
+```
+
+- `language` is the language the call is held in: the coworker picks up and answers in it. Without it, the call takes the language of the member who created the key.
+- `voice` is the voice the answer is read in, one of `voices`. Pass another `voice` to `start_call` to change it.
+- `speech: false` means this server holds no voice for the call's language (a self-hosted install without an ElevenLabs key, or a language with no voice yet, such as Hebrew): the answer comes as text only, and your app reads it with its own voice.
+- `sessionId` continues an existing conversation instead of opening a new one, the way [`send_message`](/api/tools/runs#send_message) takes it.
+
+The token lasts 2 hours. Send it on every URL as `Authorization: Bearer <token>`.
+
+## Talk
+
+Each `POST` to `turn` is one turn of the caller. Add `?conversationId=` with the `conversationId` of the first `turn` event to every turn after it: the call then goes on in its conversation even if Rerun restarted in between. Its body is one of:
+
+| Body | What it is |
+| --- | --- |
+| Empty | The pick-up. Send it first: the coworker answers the phone and greets the caller. Any `Content-Type` |
+| A recording | What the caller said, as `wav`, `mp3`, `m4a`, `webm`, `ogg` or `flac`, under 10 MB. Name the format with `?format=` or the `Content-Type` (`audio/wav`, `audio/mpeg`…) |
+| JSON `{ "text": "…" }` | What the caller said, when your app transcribes it itself. 4,000 characters at most |
+
+The answer is a stream of [server-sent events](https://developer.mozilla.org/docs/Web/API/Server-sent_events):
+
+| Event | Data | When |
+| --- | --- | --- |
+| `heard` | `text` | What the caller said, as transcribed. Not sent for the pick-up |
+| `turn` | `conversationId`, `runId` | The message reached the coworker. `conversationId` opens the conversation in the app |
+| `sentence` | `index`, `text` | The next sentence of the answer, once whole |
+| `audio` | `index`, `data` | A piece of that sentence's voice, MP3 in base64. Play the pieces of a sentence in order |
+| `speech-failed` | `index` | That sentence could not be read out: read its text with your own voice |
+| `error` | `code`, `message` | The turn failed: `transcription_failed` or `turn_failed` |
+| `done` | `status` | Last event: `completed`, `interrupted`, `failed`, or `nothing_heard` for a recording with no words |
+
+Sentences come in order, and each one's `audio` events follow its `sentence` event. The first sentence may stop at a comma, so the caller hears a voice sooner.
+
+```js
+const res = await fetch(urls.turn + '?format=wav', { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: recording })
+const reader = res.body.pipeThrough(new TextDecoderStream()).getReader()
+let buffer = ''
+for (;;) {
+  const { done, value } = await reader.read()
+  if (done) break
+  buffer += value
+  const events = buffer.split('\n\n')
+  buffer = events.pop()
+  for (const block of events) {
+    const [eventLine, dataLine] = block.split('\n')
+    const event = eventLine.slice('event: '.length)
+    const data = JSON.parse(dataLine.slice('data: '.length))
+    if (event === 'sentence') showCaption(data.text)
+    if (event === 'audio') player.enqueue(data.index, Uint8Array.from(atob(data.data), c => c.charCodeAt(0)))
+  }
+}
+```
+
+The call keeps the coworker ready between turns, so the next answer starts faster than a first message would. When to end a turn is up to your app: send the recording once the caller has stopped talking.
+
+## Cut in
+
+When the caller talks over the coworker, `POST` to `interrupt`: the answer stops at once, the stream of the turn ends with `done` `interrupted`, and the coworker's run is cancelled. What it did before stays done. Sending the next turn while an answer still streams does the same: one turn is answered at a time.
+
+```bash
+curl -X POST "$INTERRUPT_URL" -H "Authorization: Bearer $CALL_TOKEN"
+```
+
+## Hang up
+
+`POST` to `end` when the call is over. The answer in flight stops and Rerun lets go of what it kept ready for the call. The conversation stays in the app.
+
+## Limits
+
+| Limit | Value |
+| --- | --- |
+| Calls open at once | 2 per workspace. A call nobody talked in for 10 minutes no longer counts, and takes its place again at its next turn when one is free |
+| Token | 2 hours |
+| Turns | 30 a minute per call |
+| Recording | Under 10 MB per turn |
+| Text turn | 4,000 characters |
+
+A call needs a key that may send messages: a read only key, or a custom key without **Write** on Conversations, does not get `start_call`. A call to the Chief of Staff needs a key created by a member, and happens in that member's own conversations. The call stops working as soon as its key is revoked, or its member leaves the workspace.
+
+A call runs the coworker's model like any message: its turns count in [Usage](/usage).
