@@ -1550,5 +1550,8 @@
             "failed": "No verificada. Reintentando"
         },
         "pick": "Usar {address}"
+    },
+    "coworkerRequests": {
+        "askedBy": "{name} pidió · {title}"
     }
 }

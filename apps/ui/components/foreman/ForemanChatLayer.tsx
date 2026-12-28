@@ -13,6 +13,7 @@ import { Appear } from '@rerun/ui/motion'
 import { ChatPortrait, PORTRAIT_HOST } from '@/components/agent/sheet/ChatPortrait'
 import { BlurVeil } from '@/components/agent/sheet/floating'
 import { ThreadBranch } from '@/components/agent/sheet/ThreadBranch'
+import { CoworkerRequests } from '@/components/agent/sheet/CoworkerRequests'
 import { RoutineRunLines } from '@/components/chat/routine-runs/RoutineRunLines'
 import { RoutineStatusLine } from '@/components/chat/routine-runs/RoutineStatusLine'
 import { Conversation, ConversationContent, ConversationScrollButton, type ConversationHandle } from '@/components/ai-elements/conversation'
@@ -227,7 +228,7 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
     const threadBranches = (rows: ThreadRow[] | undefined) =>
         rows?.map(thread => (
             <Appear key={thread.id} initial={Date.parse(thread.createdAt) > paintedAt}>
-                <ThreadBranch thread={thread} owner={threadOwner} onOpen={() => onOpenThread?.(thread.id)} />
+                {thread.source === 'agent' ? <CoworkerRequests thread={thread} owner={threadOwner} onOpen={() => onOpenThread?.(thread.id)} /> : <ThreadBranch thread={thread} owner={threadOwner} onOpen={() => onOpenThread?.(thread.id)} />}
             </Appear>
         ))
 

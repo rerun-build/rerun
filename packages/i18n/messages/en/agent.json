@@ -1666,5 +1666,8 @@
             "failed": "Not checked. Trying again"
         },
         "pick": "Use {address}"
+    },
+    "coworkerRequests": {
+        "askedBy": "{name} asked · {title}"
     }
 }

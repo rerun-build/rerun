@@ -1550,5 +1550,8 @@
             "failed": "Non vérifiée. Nouvel essai en cours"
         },
         "pick": "Utiliser {address}"
+    },
+    "coworkerRequests": {
+        "askedBy": "{name} a demandé · {title}"
     }
 }

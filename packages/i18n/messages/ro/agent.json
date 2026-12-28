@@ -1550,5 +1550,8 @@
             "failed": "Neverificată. Se încearcă din nou"
         },
         "pick": "Folosiți {address}"
+    },
+    "coworkerRequests": {
+        "askedBy": "{name} a cerut · {title}"
     }
 }

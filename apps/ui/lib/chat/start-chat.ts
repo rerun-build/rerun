@@ -6,6 +6,8 @@ import { chat } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
 import { emitReplyWebhook } from '@/lib/webhooks/hub-events'
 import { discardBody } from '@/lib/net/discard-body'
+import { createServiceRoleClient } from '@/supabase/serviceRole'
+import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 export type ChatParams = Parameters<typeof chat>[2]
 
@@ -19,7 +21,7 @@ export const QUEUED_RETRY_DELAYS_MS = [250, 500, 1_000, 1_500, 2_500, 4_000, 4_0
 // screen, a stop), the retries end: it puts the message back in its queue, and a run started behind its
 // back would answer the same message a second time (RER-1768).
 export async function startChat(conn: EngineConnection, engineAgentId: string, chatParams: ChatParams, delays: readonly number[] | null, { auditBy, signal }: { auditBy?: AuditAuthor; signal?: AbortSignal } = {}): Promise<Response> {
-    const params = { ...chatParams, teamRequests: await offersTeamRequests(conn) }
+    const params = { ...chatParams, teamRequests: await offersTeamRequests(conn), ...((await inGeneral(chatParams.sessionId)) ? { general: true } : {}) }
     let res = await chat(conn, engineAgentId, params)
     for (const delay of delays ?? []) {
         if (res.status !== 409 || signal?.aborted || (await refusedAsArchived(res))) break
@@ -35,6 +37,15 @@ export async function startChat(conn: EngineConnection, engineAgentId: string, c
         if (conn.workspaceId && by) recordDecisions(conn.workspaceId, engineAgentId, chatParams.message, by)
     }
     return res
+}
+
+// A coworker called from a General, which every member shares, opens a thread of its own each time
+// (RER-1645). Unreadable, the run goes as from any other conversation.
+async function inGeneral(engineSessionId: string | undefined): Promise<boolean> {
+    if (!engineSessionId) return false
+    const { data, error } = await selectMaybeSingle(createServiceRoleClient(), 'sessions', ['kind'] as const, { engine_session_id: engineSessionId })
+    if (error) console.error('[chat] could not read whether the conversation is a General', error)
+    return data?.kind === 'general'
 }
 
 const authorOf = (author: MessageAuthor): AuditBy => (author.id === ORGANIZATION_AUTHOR_ID ? { kind: 'organization' } : { kind: 'member', userId: author.id })

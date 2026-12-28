@@ -1550,5 +1550,8 @@
             "failed": "Kontrol edilemedi. Yeniden deneniyor"
         },
         "pick": "{address} kullan"
+    },
+    "coworkerRequests": {
+        "askedBy": "{name} istedi · {title}"
     }
 }

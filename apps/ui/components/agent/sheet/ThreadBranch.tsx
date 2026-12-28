@@ -85,32 +85,42 @@ function genericOpener(thread: ThreadRow, originAgentName: string | null, t: Ret
  */
 export function ThreadBranch({ thread, onOpen, owner }: { thread: ThreadRow; onOpen: () => void; owner?: ThreadPeekOwner }) {
     const tOpener = useTranslations('agent.threadBranch.opener')
-    const state = threadStateOf(thread.status)
-    const originAgentName = useBoardStore(s => (thread.originAgentId ? (s.agents.find(agent => agent.id === thread.originAgentId)?.name ?? null) : null))
+    const originAgentName = useOriginAgentName(thread)
     const opener = thread.firstMessage ?? genericOpener(thread, originAgentName, tOpener)
-    const title = thread.automationName && thread.automationName !== thread.title ? thread.automationName : undefined
-    const peekable = owner !== undefined && PEEK_STATUSES.has(thread.status)
-    // Only a row that waits on an answer, or did, carries the card: General hangs up to 200 threads,
-    // and the others stay a plain button. Never taken back, so the receipt is not cut by a remount.
-    const [peeked, setPeeked] = useState(peekable)
-    if (peekable && !peeked) setPeeked(true)
     return (
         <div className="flex w-full flex-col gap-2" data-thread-row={thread.id}>
             {/* The clamp sits on an inner span: on the padded box itself, a third line would show through the bottom padding. Its right padding keeps the overhang of a last italic glyph. */}
             <div className={cn('w-fit max-w-full rounded-2xl rounded-es-md bg-muted px-3 py-1.5 text-xs text-foreground/80', !thread.firstMessage && 'text-muted-foreground italic')}>
                 <span className="line-clamp-2 pe-0.5 break-words">{opener}</span>
             </div>
-            {owner && peeked ? (
-                <ThreadPeek thread={thread} state={state} peekable={peekable} owner={owner} title={title} onOpen={onOpen} />
-            ) : (
-                <ThreadCurve state={state}>
-                    <button type="button" onClick={onOpen} title={title} className={cn(ROW, 'max-w-full rounded-lg border border-border transition-colors hover:border-foreground/20')}>
-                        <RowStripes />
-                        <ThreadRowContent thread={thread} state={state} badged open={false} />
-                    </button>
-                </ThreadCurve>
-            )}
+            <ThreadBranchRow thread={thread} owner={owner} onOpen={onOpen} />
         </div>
+    )
+}
+
+/** The name of the coworker that opened the thread, as the board knows it. */
+export function useOriginAgentName(thread: ThreadRow): string | null {
+    return useBoardStore(s => (thread.originAgentId ? (s.agents.find(agent => agent.id === thread.originAgentId)?.name ?? null) : null))
+}
+
+/** The row of a thread under its opener, joined to it by the curve: a button, or with its `owner` a row that waits on an answer grows into its request, see `ThreadPeek`. */
+export function ThreadBranchRow({ thread, onOpen, owner }: { thread: ThreadRow; onOpen: () => void; owner?: ThreadPeekOwner }) {
+    const state = threadStateOf(thread.status)
+    const title = thread.automationName && thread.automationName !== thread.title ? thread.automationName : undefined
+    const peekable = owner !== undefined && PEEK_STATUSES.has(thread.status)
+    // Only a row that waits on an answer, or did, carries the card: General hangs up to 200 threads,
+    // and the others stay a plain button. Never taken back, so the receipt is not cut by a remount.
+    const [peeked, setPeeked] = useState(peekable)
+    if (peekable && !peeked) setPeeked(true)
+    return owner && peeked ? (
+        <ThreadPeek thread={thread} state={state} peekable={peekable} owner={owner} title={title} onOpen={onOpen} />
+    ) : (
+        <ThreadCurve state={state}>
+            <button type="button" onClick={onOpen} title={title} className={cn(ROW, 'max-w-full rounded-lg border border-border transition-colors hover:border-foreground/20')}>
+                <RowStripes />
+                <ThreadRowContent thread={thread} state={state} badged open={false} />
+            </button>
+        </ThreadCurve>
     )
 }
 

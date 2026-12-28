@@ -1550,5 +1550,8 @@
             "failed": "Nicht geprüft. Neuer Versuch läuft"
         },
         "pick": "{address} verwenden"
+    },
+    "coworkerRequests": {
+        "askedBy": "{name} hat gefragt · {title}"
     }
 }

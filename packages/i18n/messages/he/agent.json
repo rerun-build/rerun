@@ -1550,5 +1550,8 @@
             "failed": "לא נבדק. מנסה שוב"
         },
         "pick": "להשתמש ב-{address}"
+    },
+    "coworkerRequests": {
+        "askedBy": "{name} ביקש · {title}"
     }
 }

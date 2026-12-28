@@ -213,6 +213,8 @@ export const notificationPayloadSchema = z.object({
     title: z.string().max(200).nullable().optional(),
     source: z.enum(['dashboard', 'builder', 'schedule', 'agent', 'delegate', 'api', 'trigger']).nullable().optional(),
     originAgentId: z.string().nullable().optional(),
+    // The caller's conversation, on a session `call_agent` opened: the thread is named after it.
+    originSessionId: z.string().nullable().optional(),
     timestamp: z.string(),
 })
 export type NotificationPayload = z.infer<typeof notificationPayloadSchema>

@@ -125,3 +125,37 @@ describe('recordNotification for the Chief of Staff', () => {
         expect(mocks.openForemanRoutineThread).not.toHaveBeenCalled()
     })
 })
+
+// RER-1645: every call of one conversation carries on the same thread of the coworker called.
+describe('the thread a coworker opens on another one', () => {
+    const called = { event: 'agent.session.created', kind: 'info', agentId: 'engine-sam', sessionId: 'engine-call', message: 'Called by Nora', title: 'from Nora: find out whether stand B14 needs power', source: 'agent', originAgentId: 'engine-nora', originSessionId: 'engine-lyon', timestamp: '2026-12-28T09:00:00.000Z' }
+    const rows = (caller: { title: string; kind: string } | null) => {
+        mocks.selectMaybeSingle.mockReset()
+        mocks.selectMaybeSingle.mockResolvedValueOnce({ data: { id: 'row-sam', name: 'Sam', space_id: null, kind: 'agent' }, error: null })
+        mocks.selectMaybeSingle.mockResolvedValueOnce({ data: { id: 'row-nora' }, error: null })
+        mocks.selectMaybeSingle.mockResolvedValueOnce({ data: caller, error: null })
+    }
+
+    beforeEach(async () => {
+        mocks.authenticateEngineToken.mockResolvedValue({ workspaceId: 7 })
+        vi.mocked((await import('./chat.service')).ensureSessionRow).mockReset()
+    })
+
+    it('is named after the conversation of the caller it serves', async () => {
+        rows({ title: 'Lyon trade show launch', kind: 'thread' })
+        expect(await recordNotification('token', called as never)).toEqual({ ok: true })
+        expect(mocks.selectMaybeSingle.mock.calls[2][3]).toEqual({ agent_id: 'row-nora', engine_session_id: 'engine-lyon' })
+        expect(vi.mocked((await import('./chat.service')).ensureSessionRow)).toHaveBeenCalledWith('row-sam', 'engine-call', 'Lyon trade show launch', { status: 'working', source: 'agent', originAgentId: 'row-nora' })
+    })
+
+    it("keeps the engine's name when the caller called from its General, or the engine names no conversation", async () => {
+        const { ensureSessionRow } = await import('./chat.service')
+        rows({ title: 'General', kind: 'general' })
+        await recordNotification('token', called as never)
+        expect(vi.mocked(ensureSessionRow).mock.calls[0][2]).toBe('from Nora: find out whether stand B14 needs power')
+
+        rows(null)
+        await recordNotification('token', { ...called, originSessionId: undefined } as never)
+        expect(vi.mocked(ensureSessionRow).mock.calls[1][2]).toBe('from Nora: find out whether stand B14 needs power')
+    })
+})

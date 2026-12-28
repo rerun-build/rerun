@@ -1,4 +1,5 @@
 import { after } from 'next/server'
+import { isRecord } from '@rerun/contracts'
 
 import { alertSignedOutAccounts, closeReconnectedAccounts, releaseSignedOutSessions } from '@/app/api/_services/ai-account-alert.service'
 import { recordGettingStartedEvent } from '@/app/api/_services/getting-started.service'
@@ -39,6 +40,10 @@ export async function POST(req: Request) {
     if (forwarded.success) {
         const event = forwarded.data
         if (event.event === 'agent.run.started' && event.sessionId) await liftLimitPause(engine.workspaceId, event.agentId, event.sessionId).catch(err => console.error('[webhooks:engine] lifting the paused session failed', err))
+        // Every call of one conversation carries on the same thread of the coworker called (RER-1645): only
+        // the first opens it, and the next ones say they work there by their run alone.
+        const starter = event.metadata?.starter
+        if (event.event === 'agent.run.started' && event.sessionId && isRecord(starter) && starter.kind === 'coworker') await markRunInConversation(engine.workspaceId, event.agentId, event.sessionId, true).catch(err => console.error('[webhooks:engine] marking the thread of a call failed', err))
         // A run back from its plan's pause names no routine: it carries on an occurrence that already fired.
         const firedRoutine = typeof event.metadata?.scheduleSlug === 'string' && event.metadata.scheduleSlug !== ''
         if (event.event === 'agent.run.started' && event.sessionId && event.source === 'schedule' && firedRoutine) {

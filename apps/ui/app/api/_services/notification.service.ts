@@ -231,7 +231,8 @@ async function mirrorSession(supabase: ServiceRoleClient, workspaceId: number, a
     if (!payload.sessionId) return
     try {
         const { data: origin } = payload.originAgentId ? await selectMaybeSingle(supabase, 'agents', ['id'] as const, { workspace_id: workspaceId, engine_agent_id: payload.originAgentId }) : { data: null }
-        const rowId = await ensureSessionRow(agentId, payload.sessionId, payload.title ?? 'Scheduled run', { status: 'working', source: (payload.source ?? 'schedule') as SessionSource, originAgentId: origin?.id ?? null })
+        const title = (origin ? await callerConversationTitle(supabase, origin.id, payload) : null) ?? payload.title ?? 'Scheduled run'
+        const rowId = await ensureSessionRow(agentId, payload.sessionId, title, { status: 'working', source: (payload.source ?? 'schedule') as SessionSource, originAgentId: origin?.id ?? null })
         // A coworker called on a member's behalf works for them: what it stops on reaches them, followed or not.
         const authorId = typeof payload.metadata?.authorId === 'string' ? payload.metadata.authorId : null
         const author = rowId && authorId ? await memberActor(workspaceId, authorId) : null
@@ -239,6 +240,14 @@ async function mirrorSession(supabase: ServiceRoleClient, workspaceId: number, a
     } catch (err) {
         console.error('[notification] failed to create session', err)
     }
+}
+
+// Every call of a conversation carries on one thread of the coworker called (RER-1645): it is named
+// after that conversation rather than after its first request. A General has no name of its own to give.
+async function callerConversationTitle(supabase: ServiceRoleClient, callerId: string, payload: NotificationPayload): Promise<string | null> {
+    if (!payload.originSessionId) return null
+    const { data } = await selectMaybeSingle(supabase, 'sessions', ['title', 'kind'] as const, { agent_id: callerId, engine_session_id: payload.originSessionId })
+    return data?.kind === 'thread' ? data.title : null
 }
 
 // A session the engine opened on its own for the Chief of Staff is a routine of its own, or a
@@ -250,7 +259,10 @@ async function openForemanSession(engine: { workspaceId: number }, payload: Noti
     // A coworker that called it on someone's behalf: the thread is that member's, while they still are one.
     const authorId = typeof payload.metadata?.authorId === 'string' ? payload.metadata.authorId : null
     const author = authorId ? await memberActor(engine.workspaceId, authorId).catch(() => null) : null
-    await openForemanRoutineThread(engine.workspaceId, payload.sessionId, payload.title ?? 'Scheduled run', author ? { userId: authorId, status: 'working' } : undefined, (payload.source ?? 'schedule') as SessionSource)
+    const supabase = createServiceRoleClient()
+    const { data: caller } = payload.originAgentId && payload.originSessionId ? await selectMaybeSingle(supabase, 'agents', ['id'] as const, { workspace_id: engine.workspaceId, engine_agent_id: payload.originAgentId }) : { data: null }
+    const title = (caller ? await callerConversationTitle(supabase, caller.id, payload) : null) ?? payload.title ?? 'Scheduled run'
+    await openForemanRoutineThread(engine.workspaceId, payload.sessionId, title, author ? { userId: authorId, status: 'working' } : undefined, (payload.source ?? 'schedule') as SessionSource)
 }
 
 // The coworker the engine speaks for. The Chief of Staff's row is written with its workspace, and

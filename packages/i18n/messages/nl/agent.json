@@ -1550,5 +1550,8 @@
             "failed": "Niet gecontroleerd. Opnieuw proberen"
         },
         "pick": "{address} gebruiken"
+    },
+    "coworkerRequests": {
+        "askedBy": "{name} vroeg · {title}"
     }
 }

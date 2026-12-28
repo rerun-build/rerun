@@ -1550,5 +1550,8 @@
             "failed": "Не перевірено. Повторна спроба"
         },
         "pick": "Використати {address}"
+    },
+    "coworkerRequests": {
+        "askedBy": "{name} попросив · {title}"
     }
 }

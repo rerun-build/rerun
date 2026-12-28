@@ -1550,5 +1550,8 @@
             "failed": "확인하지 못했어요. 다시 시도하는 중"
         },
         "pick": "{address} 사용"
+    },
+    "coworkerRequests": {
+        "askedBy": "{name} 요청 · {title}"
     }
 }

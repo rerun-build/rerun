@@ -1550,5 +1550,8 @@
             "failed": "Chưa kiểm tra được. Đang thử lại"
         },
         "pick": "Dùng {address}"
+    },
+    "coworkerRequests": {
+        "askedBy": "{name} đã yêu cầu · {title}"
     }
 }

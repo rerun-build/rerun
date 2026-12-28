@@ -1,7 +1,9 @@
 import { serializeApprovalDecisions } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-const mocks = vi.hoisted(() => ({ chat: vi.fn(), recordAudit: vi.fn(async () => {}) }))
+const mocks = vi.hoisted(() => ({ chat: vi.fn(), recordAudit: vi.fn(async () => {}), selectMaybeSingle: vi.fn<(...query: unknown[]) => Promise<{ data: { kind: string } | null; error: null }>>(async () => ({ data: null, error: null })) }))
+vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }))
+vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle: mocks.selectMaybeSingle }))
 vi.mock('@/lib/engine/client', () => ({ chat: mocks.chat }))
 vi.mock('@/lib/brand/connection', () => ({ offersTeamRequests: vi.fn(async () => false) }))
 vi.mock('@/lib/webhooks/hub-events', () => ({ emitReplyWebhook: vi.fn(async () => {}) }))
@@ -59,5 +61,19 @@ describe('a queued message', () => {
         const res = await startChat(conn, 'eng-nova', { message: 'Also fix the thumbnails', author: { id: 'u1' } }, [0, 0, 0], { signal: new AbortController().signal })
         expect(res.ok).toBe(true)
         expect(mocks.chat).toHaveBeenCalledTimes(2)
+    })
+})
+
+// RER-1645: a coworker called from a General opens a thread of its own each time.
+describe('a message in a General', () => {
+    it('tells the engine it is one, and only there', async () => {
+        mocks.selectMaybeSingle.mockResolvedValueOnce({ data: { kind: 'general' }, error: null })
+        await startChat(conn, 'eng-nova', { sessionId: 'engine-general', message: 'Ask Sam for the quotes', author: { id: 'u1' } }, null)
+        expect(mocks.chat.mock.calls[0][2]).toMatchObject({ general: true })
+        expect(mocks.selectMaybeSingle.mock.calls[0][3]).toEqual({ engine_session_id: 'engine-general' })
+
+        mocks.selectMaybeSingle.mockResolvedValueOnce({ data: { kind: 'thread' }, error: null })
+        await startChat(conn, 'eng-nova', { sessionId: 'engine-thread', message: 'Ask Sam for the quotes', author: { id: 'u1' } }, null)
+        expect(mocks.chat.mock.calls[1][2]).not.toHaveProperty('general')
     })
 })

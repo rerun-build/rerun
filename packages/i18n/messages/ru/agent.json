@@ -1550,5 +1550,8 @@
             "failed": "Не проверено. Повторная попытка"
         },
         "pick": "Использовать {address}"
+    },
+    "coworkerRequests": {
+        "askedBy": "{name} попросил · {title}"
     }
 }

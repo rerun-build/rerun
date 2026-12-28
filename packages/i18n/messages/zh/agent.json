@@ -1550,5 +1550,8 @@
             "failed": "未能检查，正在重试"
         },
         "pick": "使用 {address}"
+    },
+    "coworkerRequests": {
+        "askedBy": "{name} 请求 · {title}"
     }
 }

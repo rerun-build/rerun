@@ -1550,5 +1550,8 @@
             "failed": "Non verificato. Riprovo"
         },
         "pick": "Usa {address}"
+    },
+    "coworkerRequests": {
+        "askedBy": "{name} ha chiesto · {title}"
     }
 }

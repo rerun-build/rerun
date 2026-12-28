@@ -7,6 +7,7 @@ import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRe
 import { screenCaptureAction, stopScreenControlAction } from '@/app/api/_actions/remote-computers.actions'
 import { ScreenCaptureReader } from '@/components/chat/computer/ScreenStep'
 import { ThreadBranch } from '@/components/agent/sheet/ThreadBranch'
+import { CoworkerRequests } from '@/components/agent/sheet/CoworkerRequests'
 import { AuthoredGroup } from '@/components/chat/AuthoredGroup'
 import { ChatTimeSeparator } from '@/components/chat/ChatTimeSeparator'
 import { MessageView } from '@/components/chat/MessageView'
@@ -172,7 +173,7 @@ const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentNa
         (rows: ThreadRow[] | undefined) =>
             rows?.map(thread => (
                 <Appear key={thread.id} initial={Date.parse(thread.createdAt) > paintedAt}>
-                    <ThreadBranch thread={thread} owner={threadOwner} onOpen={() => onOpenThread(thread.id, thread.title)} />
+                    {thread.source === 'agent' ? <CoworkerRequests thread={thread} owner={threadOwner} onOpen={() => onOpenThread(thread.id, thread.title)} /> : <ThreadBranch thread={thread} owner={threadOwner} onOpen={() => onOpenThread(thread.id, thread.title)} />}
                 </Appear>
             )),
         [paintedAt, threadOwner, onOpenThread]

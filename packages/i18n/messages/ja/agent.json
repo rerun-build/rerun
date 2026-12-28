@@ -1550,5 +1550,8 @@
             "failed": "確認できませんでした。再試行中"
         },
         "pick": "{address}を使う"
+    },
+    "coworkerRequests": {
+        "askedBy": "{name} の依頼 · {title}"
     }
 }

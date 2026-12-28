@@ -72,3 +72,14 @@ describe('the start of a routine run in the chat it was created from', () => {
         expect(mocks.emitScheduleFiredInConversation).not.toHaveBeenCalled()
     })
 })
+
+// RER-1645: a call that carries on the thread a conversation already has with a coworker opens nothing.
+describe('the start of a run another coworker called', () => {
+    it('marks its thread working, whatever thread it carries on', async () => {
+        await post({ ...started, source: 'chat', metadata: { starter: { kind: 'coworker', id: 'engine-nora' } } })
+        await afterResponse()
+
+        expect(mocks.markRunInConversation).toHaveBeenCalledWith(7, 'engine-own', 'engine-chat', true)
+        expect(mocks.emitScheduleFiredInConversation).not.toHaveBeenCalled()
+    })
+})
