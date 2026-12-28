@@ -37,6 +37,12 @@
         "holidayTheme": "Tema delle feste",
         "holidayThemeHint": "Cappelli di Babbo Natale e neve, fino al 6 gennaio"
     },
+    "microphone": {
+        "title": "Microfono",
+        "input": "Ingresso",
+        "systemDefault": "Predefinito",
+        "numbered": "Microfono {index}"
+    },
     "profile": {
         "photo": "Foto",
         "photoHelp": "Mostrata ai tuoi colleghi, accanto ai tuoi messaggi e al tuo cursore.",

@@ -37,6 +37,12 @@
         "holidayTheme": "Празнична тема",
         "holidayThemeHint": "Дядоколедовски шапки и сняг до 6 януари"
     },
+    "microphone": {
+        "title": "Микрофон",
+        "input": "Вход",
+        "systemDefault": "Системен",
+        "numbered": "Микрофон {index}"
+    },
     "profile": {
         "photo": "Снимка",
         "photoHelp": "Показва се на колегите ти до съобщенията и курсора ти.",

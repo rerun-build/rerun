@@ -37,7 +37,9 @@
         "overview.share.fileName": "File name of the downloaded picture: lowercase, hyphens, no spaces, keep .png.",
         "overview.referrals.count": "The count of friends who signed up with the person's referral link.",
         "security.sessions.lastActive": "Under a device signed in to the account. {ago} is a relative time like \"8 hours ago\".",
-        "security.backup.few": "Shown in warning colour once 3 or fewer backup codes are left."
+        "security.backup.few": "Shown in warning colour once 3 or fewer backup codes are left.",
+        "microphone.input": "Row of Preferences: the microphone the voice input of the chat and of Quick ask records from.",
+        "microphone.numbered": "A microphone whose name the browser does not give yet. {index} is its position in the list, from 1."
     },
     "language": {
         "field": "Language",
@@ -76,6 +78,12 @@
         "reduceMotionSystem": "Your system already reduces motion",
         "holidayTheme": "Holiday theme",
         "holidayThemeHint": "Santa hats and snow, until January 6"
+    },
+    "microphone": {
+        "title": "Microphone",
+        "input": "Input",
+        "systemDefault": "System default",
+        "numbered": "Microphone {index}"
     },
     "profile": {
         "photo": "Photo",

@@ -37,6 +37,12 @@
         "holidayTheme": "연말 테마",
         "holidayThemeHint": "산타 모자와 눈, 1월 6일까지"
     },
+    "microphone": {
+        "title": "마이크",
+        "input": "입력",
+        "systemDefault": "시스템 기본값",
+        "numbered": "마이크 {index}"
+    },
     "profile": {
         "photo": "사진",
         "photoHelp": "메시지와 커서 옆에 팀원에게 표시돼요.",

@@ -37,6 +37,12 @@
         "holidayTheme": "Temă de sărbători",
         "holidayThemeHint": "Căciuli de Moș Crăciun și zăpadă, până pe 6 ianuarie"
     },
+    "microphone": {
+        "title": "Microfon",
+        "input": "Intrare",
+        "systemDefault": "Implicit sistem",
+        "numbered": "Microfon {index}"
+    },
     "profile": {
         "photo": "Fotografie",
         "photoHelp": "Afișată colegilor, lângă mesajele și cursorul dumneavoastră.",

@@ -37,6 +37,12 @@
         "holidayTheme": "سمة الأعياد",
         "holidayThemeHint": "قبعات بابا نويل والثلج، حتى 6 يناير"
     },
+    "microphone": {
+        "title": "الميكروفون",
+        "input": "الإدخال",
+        "systemDefault": "افتراضي النظام",
+        "numbered": "ميكروفون {index}"
+    },
     "profile": {
         "photo": "الصورة",
         "photoHelp": "تظهر لزملائك في الفريق، بجانب رسائلك ومؤشرك.",

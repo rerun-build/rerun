@@ -1,5 +1,6 @@
 'use client'
 
+import { isMissingMicrophone, microphoneAudio, readMicrophone } from '@/lib/voice/microphone'
 import { MAX_RECORDING_MS, RECORDING_BITS_PER_SECOND, markRecordingFormatBroken, pickBackupFormat, pickRecordingFormat, type RecordingFormat } from '@/lib/voice/recording'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -39,6 +40,18 @@ function startBackupTake(stream: MediaStream, primary: RecordingFormat): Take[] 
         return [startTake(stream, backup)]
     } catch {
         return []
+    }
+}
+
+// The microphone chosen in Preferences, or the system's default when it is unplugged: the choice is kept
+// for when it comes back.
+async function openMicrophone(): Promise<MediaStream> {
+    const chosen = readMicrophone()
+    try {
+        return await navigator.mediaDevices.getUserMedia({ audio: microphoneAudio(chosen) })
+    } catch (err) {
+        if (!chosen || !isMissingMicrophone(err)) throw err
+        return navigator.mediaDevices.getUserMedia({ audio: microphoneAudio(null) })
     }
 }
 
@@ -142,7 +155,7 @@ export function useVoiceRecorder({ onError, onLimitReached }: Options) {
         setStatus('starting')
         let stream: MediaStream
         try {
-            stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } })
+            stream = await openMicrophone()
         } catch (err) {
             if (session === sessionRef.current) setStatus('idle')
             const denied = err instanceof DOMException && (err.name === 'NotAllowedError' || err.name === 'SecurityError')

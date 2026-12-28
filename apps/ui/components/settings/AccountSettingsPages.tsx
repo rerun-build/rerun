@@ -17,6 +17,7 @@ import { DeleteAccountPanel } from '@/components/account/DeleteAccountPanel'
 import { DesktopAppPanel } from '@/components/account/DesktopAppPanel'
 import { DisplayPanel } from '@/components/account/DisplayPanel'
 import { LanguagePanel } from '@/components/account/LanguagePanel'
+import { MicrophonePanel } from '@/components/account/MicrophonePanel'
 import { ProfileOverview } from '@/components/account/ProfileOverview'
 import { ProfilePanel } from '@/components/account/ProfilePanel'
 import { SignInMethodsPanel } from '@/components/account/SignInMethodsPanel'
@@ -321,7 +322,7 @@ export function AccountProfilePage() {
     )
 }
 
-// What changes only for you: the language, how the app looks, and on the desktop app how it behaves.
+// What changes only for you: the language, how the app looks, the microphone, and on the desktop app how it behaves.
 export function AccountPreferencesPage() {
     const t = useTranslations('layout.settings')
     const showDesktop = useClientValue(() => desktopShell('settings') !== null, false)
@@ -331,6 +332,7 @@ export function AccountPreferencesPage() {
                 <div className="flex flex-col gap-5 px-4 py-5">
                     <Language />
                     <DisplayPanel />
+                    <MicrophonePanel />
                 </div>
             </SettingsPageSection>
             {showDesktop && (

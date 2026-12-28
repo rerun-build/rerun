@@ -37,6 +37,12 @@
         "holidayTheme": "節慶主題",
         "holidayThemeHint": "聖誕帽與雪花，持續到 1 月 6 日"
     },
+    "microphone": {
+        "title": "麥克風",
+        "input": "輸入",
+        "systemDefault": "系統預設",
+        "numbered": "麥克風 {index}"
+    },
     "profile": {
         "photo": "照片",
         "photoHelp": "會顯示給團隊成員，出現在您的訊息與游標旁。",

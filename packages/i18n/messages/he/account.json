@@ -37,6 +37,12 @@
         "holidayTheme": "ערכת חגים",
         "holidayThemeHint": "כובעי סנטה ושלג, עד 6 בינואר"
     },
+    "microphone": {
+        "title": "מיקרופון",
+        "input": "קלט",
+        "systemDefault": "ברירת מחדל",
+        "numbered": "מיקרופון {index}"
+    },
     "profile": {
         "photo": "תמונה",
         "photoHelp": "מוצגת לחברי הצוות, ליד ההודעות והסמן שלך.",

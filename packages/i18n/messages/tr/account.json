@@ -37,6 +37,12 @@
         "holidayTheme": "Yılbaşı teması",
         "holidayThemeHint": "Noel Baba şapkaları ve kar, 6 Ocak’a kadar"
     },
+    "microphone": {
+        "title": "Mikrofon",
+        "input": "Giriş",
+        "systemDefault": "Sistem varsayılanı",
+        "numbered": "Mikrofon {index}"
+    },
     "profile": {
         "photo": "Fotoğraf",
         "photoHelp": "Ekip arkadaşlarınıza mesajlarınızın ve imlecinizin yanında gösterilir.",

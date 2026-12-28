@@ -37,6 +37,12 @@
         "holidayTheme": "Праздничная тема",
         "holidayThemeHint": "Колпаки Санты и снег, до 6 января"
     },
+    "microphone": {
+        "title": "Микрофон",
+        "input": "Вход",
+        "systemDefault": "Системный",
+        "numbered": "Микрофон {index}"
+    },
     "profile": {
         "photo": "Фото",
         "photoHelp": "Видно вашим коллегам рядом с вашими сообщениями и курсором.",

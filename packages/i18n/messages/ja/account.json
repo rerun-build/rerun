@@ -37,6 +37,12 @@
         "holidayTheme": "ホリデーテーマ",
         "holidayThemeHint": "サンタ帽と雪、1月6日まで"
     },
+    "microphone": {
+        "title": "マイク",
+        "input": "入力",
+        "systemDefault": "システムのデフォルト",
+        "numbered": "マイク {index}"
+    },
     "profile": {
         "photo": "写真",
         "photoHelp": "メッセージやカーソルの横に表示され、チームメンバーに見えます。",

@@ -37,6 +37,12 @@
         "holidayTheme": "Святкова тема",
         "holidayThemeHint": "Шапки Санти й сніг, до 6 січня"
     },
+    "microphone": {
+        "title": "Мікрофон",
+        "input": "Вхід",
+        "systemDefault": "Системний",
+        "numbered": "Мікрофон {index}"
+    },
     "profile": {
         "photo": "Фото",
         "photoHelp": "Видно колегам по команді поруч із вашими повідомленнями й курсором.",

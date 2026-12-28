@@ -37,6 +37,12 @@
         "holidayTheme": "Festtags-Design",
         "holidayThemeHint": "Weihnachtsmützen und Schnee, bis zum 6. Januar"
     },
+    "microphone": {
+        "title": "Mikrofon",
+        "input": "Eingang",
+        "systemDefault": "Systemstandard",
+        "numbered": "Mikrofon {index}"
+    },
     "profile": {
         "photo": "Foto",
         "photoHelp": "Für dein Team sichtbar, neben deinen Nachrichten und deinem Cursor.",

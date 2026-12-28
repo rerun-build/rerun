@@ -37,6 +37,12 @@
         "holidayTheme": "Tema de festas",
         "holidayThemeHint": "Gorros de Papai Noel e neve, até 6 de janeiro"
     },
+    "microphone": {
+        "title": "Microfone",
+        "input": "Entrada",
+        "systemDefault": "Padrão do sistema",
+        "numbered": "Microfone {index}"
+    },
     "profile": {
         "photo": "Foto",
         "photoHelp": "Visível para seus colegas, ao lado das suas mensagens e do seu cursor.",

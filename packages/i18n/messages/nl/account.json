@@ -37,6 +37,12 @@
         "holidayTheme": "Feestdagenthema",
         "holidayThemeHint": "Kerstmutsen en sneeuw, tot 6 januari"
     },
+    "microphone": {
+        "title": "Microfoon",
+        "input": "Invoer",
+        "systemDefault": "Systeemstandaard",
+        "numbered": "Microfoon {index}"
+    },
     "profile": {
         "photo": "Foto",
         "photoHelp": "Zichtbaar voor je teamgenoten, naast je berichten en je cursor.",

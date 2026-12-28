@@ -37,6 +37,12 @@
         "holidayTheme": "Thème des fêtes",
         "holidayThemeHint": "Bonnets de Noël et neige, jusqu’au 6 janvier"
     },
+    "microphone": {
+        "title": "Micro",
+        "input": "Entrée",
+        "systemDefault": "Par défaut",
+        "numbered": "Micro {index}"
+    },
     "profile": {
         "photo": "Photo",
         "photoHelp": "Visible par votre équipe, à côté de vos messages et de votre curseur.",

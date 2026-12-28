@@ -37,6 +37,12 @@
         "holidayTheme": "Chủ đề mùa lễ",
         "holidayThemeHint": "Mũ ông già Noel và tuyết, đến ngày 6 tháng 1"
     },
+    "microphone": {
+        "title": "Micrô",
+        "input": "Đầu vào",
+        "systemDefault": "Mặc định hệ thống",
+        "numbered": "Micrô {index}"
+    },
     "profile": {
         "photo": "Ảnh",
         "photoHelp": "Hiển thị cho đồng đội, cạnh tin nhắn và con trỏ của bạn.",

@@ -37,6 +37,12 @@
         "holidayTheme": "节日主题",
         "holidayThemeHint": "圣诞帽和雪花，持续到 1 月 6 日"
     },
+    "microphone": {
+        "title": "麦克风",
+        "input": "输入",
+        "systemDefault": "系统默认",
+        "numbered": "麦克风 {index}"
+    },
     "profile": {
         "photo": "照片",
         "photoHelp": "显示给您的队友，位于您的消息和光标旁。",
