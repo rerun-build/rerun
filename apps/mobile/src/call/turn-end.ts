@@ -1,3 +1,5 @@
+import { UNSPACED, spokenWordsOf } from '@rerun/contracts'
+
 // When the caller is done talking. The recognizer's own pauses are too short for a person thinking
 // out loud, so the call keeps its own clock: a silence long enough after the last new word.
 export const TURN_SILENCE_MS = 1300
@@ -15,19 +17,6 @@ export const EARLY_SILENCE_MS = 500
 export const VOICE_LEVEL = 3
 export const VOICE_HOLD_MAX_MS = 1500
 
-// Kana and Han, written without spaces: each character counts as a word. A class of its own rather
-// than `\p{Script=…}`, which Hermes may not know.
-const UNSPACED = /[぀-ヿ㐀-䶿一-鿿豈-﫿]/
-const UNSPACED_CHARS = new RegExp(UNSPACED.source, 'g')
-
-export function wordsOf(transcript: string): string[] {
-    return transcript
-        .toLowerCase()
-        .replace(UNSPACED_CHARS, char => ` ${char} `)
-        .split(/[^\p{L}\p{N}']+/u)
-        .filter(Boolean)
-}
-
 // iOS refines a transcript after the person stopped talking (a capital, a comma): only new letters
 // count as speech, or the silence would never be long enough.
 export function lettersOf(transcript: string): string {
@@ -41,7 +30,7 @@ function endsOnQuestion(transcript: string): boolean {
 // How long a silence after `transcript` must last before the turn is over. `hanging`: the words of
 // the app's language that call for more.
 export function silenceAfter(transcript: string, hanging: ReadonlySet<string>): number {
-    const words = wordsOf(transcript)
+    const words = spokenWordsOf(transcript)
     if (words.length < MIN_TURN_WORDS) return HANGING_SILENCE_MS
     if (endsOnQuestion(transcript)) return QUESTION_SILENCE_MS
     if (endsHanging(transcript, words, hanging)) return HANGING_SILENCE_MS

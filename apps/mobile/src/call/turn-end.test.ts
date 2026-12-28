@@ -1,4 +1,4 @@
-import { HANGING_SILENCE_MS, lastActivityAt, lettersOf, QUESTION_SILENCE_MS, sendsEarly, silenceAfter, TURN_SILENCE_MS, VOICE_HOLD_MAX_MS, wordsOf } from './turn-end'
+import { HANGING_SILENCE_MS, lastActivityAt, lettersOf, QUESTION_SILENCE_MS, sendsEarly, silenceAfter, TURN_SILENCE_MS, VOICE_HOLD_MAX_MS } from './turn-end'
 
 const hanging = new Set(['et', 'euh', 'parce', 'que', 'and', 'uh', 'because'])
 
@@ -27,7 +27,6 @@ describe('the end of a turn', () => {
 
     it('reads Chinese and Japanese, written without spaces, a character at a time', () => {
         const unspaced = new Set(['然后', 'そして', '嗯'])
-        expect(wordsOf('今天天气怎么样？')).toHaveLength(7)
         expect(silenceAfter('今天天气怎么样？', unspaced)).toBe(QUESTION_SILENCE_MS)
         expect(sendsEarly('把报告发给莎拉', unspaced)).toBe(true)
         expect(silenceAfter('我想把报告发给莎拉然后', unspaced)).toBe(HANGING_SILENCE_MS)

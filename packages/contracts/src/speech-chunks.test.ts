@@ -1,4 +1,6 @@
-import { speakablePieces, spokenText, takeSentences } from './speech-chunks'
+import { describe, expect, it } from 'vitest'
+
+import { speakablePieces, spokenText, takeSentences, spokenWordsOf } from './speech-chunks.js'
 
 describe('takeSentences', () => {
     it('hands over a sentence once a space follows its terminator', () => {
@@ -15,6 +17,10 @@ describe('takeSentences', () => {
         const first = takeSentences(text.slice(0, 8), 0)
         expect(first.sentences).toEqual(['One.'])
         expect(takeSentences(text, first.next).sentences).toEqual(['Two!', 'Three?'])
+    })
+
+    it('keeps a run of terminators with its sentence', () => {
+        expect(takeSentences('Hmm... ok?! Next', 0).sentences).toEqual(['Hmm...', 'ok?!'])
     })
 
     it('ends a sentence on a line break', () => {
@@ -69,9 +75,23 @@ describe('spokenText', () => {
         expect(spokenText('## A `quick` **answer**')).toBe('A quick answer')
     })
 
+    it('reads the cells of a table row as a list', () => {
+        expect(spokenText('| Plan | Price |')).toBe('Plan, Price')
+        expect(spokenText('| Name |  | Price |')).toBe('Name, Price')
+        expect(spokenText('Pay 3,5 € | done')).toBe('Pay 3,5 €, done')
+        expect(spokenText(' , Done ,, ')).toBe('Done')
+    })
+
     it('is empty for a line that only draws something', () => {
         expect(spokenText('***')).toBe('')
         expect(spokenText('---')).toBe('')
         expect(spokenText('2.')).toBe('')
+    })
+})
+
+describe('spokenWordsOf', () => {
+    it('reads Chinese and Japanese, written without spaces, a character at a time', () => {
+        expect(spokenWordsOf('今天天气怎么样？')).toHaveLength(7)
+        expect(spokenWordsOf("Send the report, it's late")).toEqual(['send', 'the', 'report', "it's", 'late'])
     })
 })
