@@ -2090,7 +2090,7 @@ One-shot:
 
 `effort` (`low` … `ultra`, or `null`) is how long the model thinks on this schedule's runs. A run brings it down to the deepest level the model it lands on takes, after a fallback or on a backup too. Without one (`null`, the default) the run takes the agent's own `effort` when it runs the agent's model, and the provider's default otherwise. A `PATCH` that leaves it out keeps it, a model change included; it is written in the file only when set. A script takes none (`400`).
 
-Without `timezone`, a new schedule takes the agent's `config.timezone` (the workspace's time zone), or none (UTC) when it has none; a schedule written again under the same name keeps its own. Returns the created schedule `201`. `400` for an invalid cron, `runAt`, time zone, `everyWeeks` or `weeksFrom`.
+Without `timezone`, a new schedule takes the agent's `config.timezone` (the workspace's time zone), or none (UTC) when it has none; a schedule written again under the same name keeps its own, and counts from now when its timing changes, as with a `PATCH`. Returns the created schedule `201`. `400` for an invalid cron, `runAt`, time zone, `everyWeeks` or `weeksFrom`.
 
 #### Every N weeks
 
@@ -2132,6 +2132,8 @@ Return one schedule. `404` if unknown.
 ### `PATCH /agents/:id/schedules/:slug`
 
 Update a schedule. Body: any subset of `{ "name"?, "description"?, "body"?, "cron"?, "runAt"?, "timezone"?, "everyWeeks"?, "weeksFrom"?, "enabled"?, "connectionId"?, "provider"?, "model"?, "effort"?, "kind"?, "script"? }`. Set `"enabled": false` to pause it without deleting. A new `name` (max 120 characters) is written into the file; the slug does not change.
+
+A recurring schedule that is on counts from the call when it is switched back on, or given a `cron`, `timezone`, `everyWeeks` or `weeksFrom` other than the one it has: `lastRunAt` is set to now, so it waits for its next time instead of firing a slot of the new timing already passed, and a run it was still waiting to catch up on is dropped. Sending the values it already has changes nothing.
 
 `model: null` means "whatever the agent runs", which is itself the engine default when the agent picked nothing: the routine follows instead of freezing today's pair. It is what a schedule created without a model gets.
 

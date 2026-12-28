@@ -487,7 +487,7 @@ runAt: null                # e.g. '2026-06-03T15:00:00Z'
 timezone: Europe/Paris
 everyWeeks: 2              # optional, with a cron: one week out of N (left out: every week)
 weeksFrom: '2026-12-14'    # with everyWeeks: a day of the first week it runs, quoted
-lastRunAt: null            # written back by the scheduler after each fire
+lastRunAt: null            # written back by the scheduler after each fire, set to now when the timing changes or the task is switched back on
 createdAt: '2026-06-02T...'
 ---
 Summarize yesterday's notes and email me a digest.

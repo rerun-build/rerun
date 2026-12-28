@@ -129,6 +129,17 @@ function anchored(schedule: Schedule, previous: Schedule | null, givenWeeksFrom:
     return { ...schedule, weeksFrom }
 }
 
+const TIMING = ['cron', 'timezone', 'everyWeeks', 'weeksFrom'] as const
+
+// A recurring routine switched back on, or given a new time, counts from now: from its last run under
+// the old timing, a slot of the new one already passed would fire within a tick (RER-1819), and from the
+// run before it was switched off, a missed day of the old system included.
+function countedFromNow(previous: Schedule | null, next: Schedule): Schedule {
+    if (!previous || !next.enabled || !next.cron || next.runAt) return next
+    const timingChanged = TIMING.some(key => previous[key] !== next[key])
+    return !previous.enabled || timingChanged ? { ...next, lastRunAt: nowIso() } : next
+}
+
 function toSchedule(slug: string, raw: string): Schedule {
     const { data, body } = parseFrontmatter(raw)
     const kind: ScheduleKind = data.kind === 'script' ? 'script' : 'instruction'
@@ -270,7 +281,7 @@ export async function writeSchedule(agentId: string, input: ScheduleInput, autho
             body: input.body,
             createdAt: existing?.createdAt || nowIso(),
         }, input))
-        const next = anchored(draft, existing, input.weeksFrom)
+        const next = countedFromNow(existing, anchored(draft, existing, input.weeksFrom))
         await mkdir(schedulesDir(agentId), { recursive: true })
         await writeFileAtomic(scheduleFile(agentId, slug), serialize(next))
         return { schedule: next, created: !existing }
@@ -290,10 +301,7 @@ export async function updateScheduleAt(agentId: string, slug: string, patch: Sch
     return withScheduleLock(agentId, slug, async () => {
         const current = await readScheduleForUpdate(agentId, slug)
         const defined = Object.fromEntries(Object.entries(patch).filter(([, value]) => value !== undefined)) as SchedulePatch
-        const merged = anchored(normalized(retimed({ ...current, ...defined, smartRoute: keptAutomationRoute(patch, current) }, patch)), current, patch.weeksFrom)
-        // A cron switched back on counts from now: from the run before it was switched off, its next
-        // slot is long past and it would fire within a tick, a missed day of the old system included.
-        const next = patch.enabled === true && !current.enabled && merged.cron && !merged.runAt ? { ...merged, lastRunAt: nowIso() } : merged
+        const next = countedFromNow(current, anchored(normalized(retimed({ ...current, ...defined, smartRoute: keptAutomationRoute(patch, current) }, patch)), current, patch.weeksFrom))
         await writeFileAtomic(scheduleFile(agentId, slug), serialize(next))
         return next
     })
