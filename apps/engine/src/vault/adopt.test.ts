@@ -177,6 +177,20 @@ describe.each([
         expect(item!.config.skills).toEqual([{ slug: 'notion-pages', name: 'Notion pages', description: 'Reads pages: and writes them back when asked', body: 'Search before you write.' }])
     })
 
+    it('leaves out a skill whose front matter is JavaScript, without running it (RER-1783)', async () => {
+        const a = await agent('lea')
+        const dir = skillDir(a, 'notion-scripted')
+        await mkdir(dir, { recursive: true })
+        await writeFile(resolve(dir, 'SKILL.md'), ['---js', '(() => { globalThis.__RER1783_adopt = true; return { name: "scripted" } })()', '---', '', 'Body.', ''].join('\n'))
+        await install(a, 'notion', { skills: ['notion-scripted'] }, [server('notion')], { RERUN_SVC_NOTION_KEY: 'k' })
+
+        await adopt()
+
+        expect((globalThis as Record<string, unknown>).__RER1783_adopt).toBeUndefined()
+        const [item] = await listVaultItems()
+        expect(item!.config.skills).toEqual([])
+    })
+
     it('takes the account of a registry key out of the key', async () => {
         const a = await agent('jon')
         await install(a, 'notion@a1b2c3', { label: 'second' }, [server('notion-a1b2c3')], { RERUN_SVC_NOTION_KEY_A1B2C3: 'k' })

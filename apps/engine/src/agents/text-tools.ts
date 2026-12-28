@@ -1,5 +1,5 @@
 import { escapeRegExp } from '@rerun/contracts'
-import matter from 'gray-matter'
+import { parseFrontmatter } from '../lib/frontmatter.js'
 
 // Rerun's tools for a model that takes none of its own (Microsoft 365 Copilot): each tool is described
 // as a Markdown code block whose language is the tool's name and whose body is its arguments in YAML,
@@ -83,7 +83,7 @@ export function needsNudge(text: string, broken: string[], { afterTools = false 
 
 function parseArguments(body: string): Record<string, unknown> | null {
     try {
-        const data = matter(`---\n${body}\n---\n`).data as unknown
+        const data = parseFrontmatter(`---\n${body}\n---\n`).data as unknown
         if (data && typeof data === 'object' && !Array.isArray(data)) return data as Record<string, unknown>
         if (data == null && !body.trim()) return {}
     } catch {

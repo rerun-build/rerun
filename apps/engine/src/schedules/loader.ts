@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import matter from 'gray-matter'
 import { engineSlug, asAutomationRoute, asReasoningEffort, keptAutomationRoute, everyWeeksOf, isValidWeeksFrom, providerSchema, scheduleScriptSchema, type AutomationRoute, type MessageAuthor, type Provider, type ReasoningEffort, type ScheduleKind, type ScheduleScript } from '@rerun/contracts'
+import { parseFrontmatter } from '../lib/frontmatter.js'
 import { firstWeekOf } from './cron.js'
 import { scheduleFile, schedulesDir } from '../config/paths.js'
 import { writeFileAtomic } from '../lib/atomic-write.js'
@@ -129,8 +130,7 @@ function anchored(schedule: Schedule, previous: Schedule | null, givenWeeksFrom:
 }
 
 function toSchedule(slug: string, raw: string): Schedule {
-    const parsed = matter(raw)
-    const data = parsed.data as Record<string, unknown>
+    const { data, body } = parseFrontmatter(raw)
     const kind: ScheduleKind = data.kind === 'script' ? 'script' : 'instruction'
     // A cadence with no first week to count from runs every week, and is read as such.
     const weeksFrom = weeksFromOf(data.weeksFrom)
@@ -154,7 +154,7 @@ function toSchedule(slug: string, raw: string): Schedule {
         kind,
         script: kind === 'script' ? toScript(data) : null,
         conversationId: str(data.conversation),
-        body: parsed.content.trim(),
+        body: body.trim(),
         createdAt: typeof data.createdAt === 'string' ? data.createdAt : '',
     })
 }

@@ -1,12 +1,15 @@
 import { latestVersion } from '../db/ladder.js'
 import { ensureAgentsIndex } from '../db/migrate.js'
 import { reconcileConnections } from '../connections/migrate.js'
+import { closeScriptedEngines } from '../lib/frontmatter.js'
 import { logger } from '../lib/logger.js'
 import { secretsState } from '../secrets/keyring.js'
 import { DATA_DIR_MIGRATIONS, type DataDirMigration } from './migrations.js'
 import { readDataVersion, writeDataVersion } from './version.js'
 
 export async function migrateDataDir(steps: DataDirMigration[] = DATA_DIR_MIGRATIONS): Promise<void> {
+    // A frozen step parses the front matter of files it did not write with gray-matter itself (RER-1783).
+    closeScriptedEngines()
     const current = readDataVersion()
     const target = latestVersion(steps)
     // An engine rolled back over a folder a newer build already migrated. Refusing to boot would take

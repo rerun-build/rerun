@@ -2,6 +2,7 @@ import { readFile, writeFile, readdir, mkdir, rm, rename } from 'node:fs/promise
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import matter from 'gray-matter'
+import { parseFrontmatter } from '../lib/frontmatter.js'
 import { agentDir, pathSegment } from '../config/paths.js'
 import { newId, nowIso } from '../lib/ids.js'
 
@@ -53,15 +54,14 @@ export async function deleteAllMemoryFiles(agentId: string): Promise<void> {
 }
 
 export async function readMemoryFile(path: string): Promise<MemoryFile> {
-    const parsed = matter(await readFile(path, 'utf8'))
-    const data = parsed.data as Record<string, unknown>
+    const { data, body } = parseFrontmatter(await readFile(path, 'utf8'))
     return {
         id: typeof data.id === 'string' ? data.id : '',
         kind: typeof data.kind === 'string' ? data.kind : 'note',
         tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
         createdAt: typeof data.createdAt === 'string' ? data.createdAt : '',
         updatedAt: typeof data.updatedAt === 'string' ? data.updatedAt : undefined,
-        content: parsed.content.trim(),
+        content: body.trim(),
         path,
     }
 }

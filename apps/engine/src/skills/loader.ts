@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs'
 import { join, posix, relative, resolve, sep } from 'node:path'
 import { engineSlug } from '@rerun/contracts'
 import matter from 'gray-matter'
-import { parseFrontmatter } from './frontmatter.js'
+import { parseFrontmatter } from '../lib/frontmatter.js'
 import { agentDir, pathSegment, skillsDir } from '../config/paths.js'
 import { newId } from '../lib/ids.js'
 import { resolveWithinReal } from '../tools/sandbox.js'
@@ -69,7 +69,7 @@ async function listShelfSlugs(shelf: SkillShelf): Promise<string[]> {
 }
 
 export async function readShelfSkill(shelf: SkillShelf, slug: string): Promise<Skill> {
-    const { data, body } = parseFrontmatter(await readFile(shelfSkillFile(shelf, slug), 'utf8'))
+    const { data, body } = parseFrontmatter(await readFile(shelfSkillFile(shelf, slug), 'utf8'), { tolerant: true })
     return {
         slug,
         name: typeof data.name === 'string' ? data.name : slug,
@@ -88,7 +88,7 @@ export async function listShelfSkills(shelf: SkillShelf): Promise<Skill[]> {
 export async function listShelfSkillSummaries(shelf: SkillShelf): Promise<SkillSummary[]> {
     const summaries: SkillSummary[] = []
     for (const slug of await listShelfSlugs(shelf)) {
-        const { data } = parseFrontmatter(await readFile(shelfSkillFile(shelf, slug), 'utf8'))
+        const { data } = parseFrontmatter(await readFile(shelfSkillFile(shelf, slug), 'utf8'), { tolerant: true })
         summaries.push({
             slug,
             name: typeof data.name === 'string' ? data.name : slug,
@@ -161,7 +161,7 @@ export function listSkillSummaries(agentId: string): Promise<SkillSummary[]> {
 
 export function parseSkillMarkdown(content: string, overrides?: { name?: string; description?: string }): { name: string; description: string; body: string } {
     if (!content.trim()) throw new Error('File is empty')
-    const { data, body: raw } = parseFrontmatter(content)
+    const { data, body: raw } = parseFrontmatter(content, { tolerant: true })
     const name = overrides?.name ?? (typeof data.name === 'string' ? data.name.trim() : '')
     if (!name) throw new Error("Missing 'name' in frontmatter")
     const description = overrides?.description ?? (typeof data.description === 'string' ? data.description : '')

@@ -37,6 +37,10 @@ describe('parseToolCalls', () => {
     it('reads a JSON value on a line when the YAML does not parse', () => {
         expect(parseToolCalls('```tool_search\nquery: schedule: every monday\nlimit: 3\n```', NAMES).calls[0]?.input).toMatchObject({ limit: '3' })
     })
+
+    it('reads a list on a line when the YAML around it does not parse', () => {
+        expect(parseToolCalls('```tool_search\nquery: schedule: every monday\nids: [1, 2]\n```', NAMES).calls[0]?.input).toEqual({ query: 'schedule: every monday', ids: [1, 2] })
+    })
 })
 
 describe('needsNudge', () => {

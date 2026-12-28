@@ -2,6 +2,7 @@ import { readFile, readdir, mkdir, rm } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import matter from 'gray-matter'
 import { engineSlug, asAutomationRoute, asReasoningEffort, keptAutomationRoute, providerSchema, triggerMethodSchema, triggerVerificationSchema, type AutomationRoute, type MessageAuthor, type Provider, type ReasoningEffort, type TriggerMethod, type TriggerVerification } from '@rerun/contracts'
+import { parseFrontmatter } from '../lib/frontmatter.js'
 import { triggerFile, triggersDir } from '../config/paths.js'
 import { writeFileAtomic } from '../lib/atomic-write.js'
 import { newId, nowIso } from '../lib/ids.js'
@@ -90,8 +91,7 @@ function toVerification(value: unknown): Pick<Trigger, 'verification' | 'unreada
 }
 
 function toTrigger(slug: string, raw: string): Trigger {
-    const parsed = matter(raw)
-    const data = parsed.data as Record<string, unknown>
+    const { data, body } = parseFrontmatter(raw)
     return {
         slug,
         name: typeof data.name === 'string' ? data.name : slug,
@@ -109,7 +109,7 @@ function toTrigger(slug: string, raw: string): Trigger {
         ...toVerification(data.verification),
         deliveryHeader: str(data.deliveryHeader),
         conversationKey: str(data.conversationKey),
-        body: parsed.content.trim(),
+        body: body.trim(),
         createdAt: typeof data.createdAt === 'string' ? data.createdAt : '',
     }
 }

@@ -2,6 +2,7 @@ import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promise
 import { existsSync } from 'node:fs'
 import matter from 'gray-matter'
 import { BRAIN_CARD_TYPES, BRAIN_SLUG_RE, brainPageAccessOf, brainPageTypeSchema, EVERY_PAGE, normalizeBrainTags, NOBODY_YET, readsBrainPage, type BrainItemMetaPatch, type BrainPageAccess, type BrainPageReader, type BrainPage, type BrainPageRef, type BrainPageSummary, type BrainPageType, type BrainRevision } from '@rerun/contracts'
+import { parseFrontmatter } from '../lib/frontmatter.js'
 import { brainDbPath, brainDir, brainPagePath } from '../config/paths.js'
 import { getBrainDb } from '../db/brainDb.js'
 import { badRequest, HttpError, notFound } from '../lib/errors.js'
@@ -69,10 +70,9 @@ function asString(value: unknown): string | null {
 // Pages can also be dropped in by hand (an Obsidian vault copied over), so anything missing from
 // the frontmatter falls back to something usable rather than hiding the file.
 function parsePage(slug: string, raw: string): BrainPageFile {
-    const parsed = matter(raw)
-    const data = parsed.data as Record<string, unknown>
+    const { data, body } = parseFrontmatter(raw)
     const type = brainPageTypeSchema.safeParse(data.type)
-    const content = parsed.content.trim()
+    const content = body.trim()
     const updatedBy = asString(data.updatedBy) ?? 'user'
     const headings = sectionHeadings(content)
     // A page seeded before the engine tracked confirmations has no list: all of it came from the web.

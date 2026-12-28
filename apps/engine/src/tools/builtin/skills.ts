@@ -4,7 +4,7 @@ import { basename, join } from 'node:path'
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
 import { errorMessage, FOREMAN_AGENT_ID, brainSkillJoinLockedError, brainSkillReadOnlyError, connectorSkillReadOnlyError } from '@rerun/contracts'
-import { parseFrontmatter } from '../../skills/frontmatter.js'
+import { parseFrontmatter } from '../../lib/frontmatter.js'
 import { SKILL_STYLE } from '../../skills/style.js'
 import { deleteSkill, deleteSkillFile, readShelfSkill, readSkill, resolveShelfSkillFile, skillExists, skillSlugFor, writeSkill, writeSkillFile, agentSkillShelf, type SkillShelf } from '../../skills/loader.js'
 import {
@@ -260,7 +260,7 @@ export function skillTools(ctx: RunContext): ToolSet {
                 const isDir = statSync(source).isDirectory()
                 const markdownPath = isDir ? join(source, 'SKILL.md') : source
                 if (isDir && !existsSync(markdownPath)) return `No SKILL.md in ${sourcePath}`
-                const { data, body } = parseFrontmatter(await readFile(markdownPath, 'utf8'))
+                const { data, body } = parseFrontmatter(await readFile(markdownPath, 'utf8'), { tolerant: true })
                 const fallbackName = isDir ? basename(sourcePath) : basename(sourcePath).replace(/\.md$/, '')
                 const finalName = name ?? (typeof data.name === 'string' ? data.name : fallbackName)
                 const finalDescription = description ?? (typeof data.description === 'string' ? data.description : '')

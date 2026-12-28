@@ -9,7 +9,7 @@ import { getBrainDb } from '../db/brainDb.js'
 import { isPathGone } from '../lib/errors.js'
 import { newId, nowIso } from '../lib/ids.js'
 import { logger } from '../lib/logger.js'
-import { parseFrontmatter } from './frontmatter.js'
+import { parseFrontmatter } from '../lib/frontmatter.js'
 
 // A coworker's shell runs as the engine's own user, with sudo: nothing on disk keeps it out of the
 // skills of the Brain. What it changes there is put back instead. Every change made through the Brain
@@ -232,7 +232,7 @@ export async function readSkillVersion(slug: string, id: string): Promise<BrainS
     if (!found) return null
     const markdownHash = found.files[SKILL_FILE]
     const markdown = markdownHash ? (await readBlobs([markdownHash])).get(markdownHash) : undefined
-    const { data, body } = markdown ? parseFrontmatter(markdown.toString('utf8')) : { data: {}, body: '' }
+    const { data, body } = markdown ? parseFrontmatter(markdown.toString('utf8'), { tolerant: true }) : { data: {}, body: '' }
     return {
         revision: found.revision,
         description: typeof data.description === 'string' ? data.description : '',
