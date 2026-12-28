@@ -1,9 +1,10 @@
-import type { PaidAppView } from '@rerun/contracts'
+import type { PaidAppView, StoreBilling } from '@rerun/contracts'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native'
 import { router } from 'expo-router'
 
 import { checkPaidAppSignIn, lendPaidAppAccount, linkWhatsapp, readPaidApp, signInToLinkedin } from '@/api/paid-apps'
 import { showActionSheet } from '@/components/ui/system-dialogs'
+import { NOT_SOLD, SELLING } from '@/store/__fixtures__/store-billing'
 
 import { PaidAppScreen } from './PaidAppScreen'
 
@@ -17,6 +18,9 @@ jest.mock('@/lib/haptics', () => ({ notificationAsync: jest.fn(), NotificationFe
 jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ session: { access_token: 't' }, me: { workspace: { id: 7 } } }) }))
 jest.mock('@/components/connectors/door-actions', () => ({ useDoorCoworker: (id: string | null) => (id ? { id, kind: 'coworker', name: 'Scout', status: 'idle' } : null) }))
 jest.mock('@/components/ui/system-dialogs', () => ({ showActionSheet: jest.fn() }))
+let mockStoreBilling: StoreBilling | null = null
+let mockStoreFailed = false
+jest.mock('@/store/useStoreBilling', () => ({ ...jest.requireActual('@/store/useStoreBilling'), useStoreBilling: () => ({ billing: mockStoreBilling, failed: mockStoreFailed, reload: jest.fn() }) }))
 jest.mock('@/data/useWorkspaceAgents', () => ({
     useWorkspaceAgents: () => [
         { id: 'a1', name: 'Scout', disabledAt: null },
@@ -45,13 +49,40 @@ const saved = Object.fromEntries(HERMES_MISSING.map(name => [name, (Intl as Reco
 describe('a paid app on the phone', () => {
     beforeAll(() => HERMES_MISSING.forEach(name => delete (Intl as Record<string, unknown>)[name]))
     afterAll(() => Object.assign(Intl, saved))
-    beforeEach(() => jest.clearAllMocks())
+    beforeEach(() => {
+        jest.clearAllMocks()
+        mockStoreBilling = SELLING
+        mockStoreFailed = false
+    })
 
     it('sends a workspace whose accounts are all taken to the store, on the next level', async () => {
         jest.mocked(readPaidApp).mockResolvedValue(view({ allowance: 'buy_slot', connections: [{ id: 'c1', label: 'Ada Lovelace', status: 'connected', agents: [] }] }))
         await render(<PaidAppScreen app="linkedin" agentId="a1" icon={null} onClose={jest.fn()} />)
         await fireEvent.press(await screen.findByLabelText('Add an account'))
         expect(router.push).toHaveBeenCalledWith({ pathname: '/purchase', params: { kind: 'slot', app: 'linkedin' } })
+    })
+
+    // RER-1811: the store's sheet would wait for prices the hub never offers.
+    it('says to add the account on the web when the store does not sell it', async () => {
+        mockStoreBilling = NOT_SOLD
+        jest.mocked(readPaidApp).mockResolvedValue(view({ allowance: 'buy_slot' }))
+        await render(<PaidAppScreen app="linkedin" agentId="a1" icon={null} onClose={jest.fn()} />)
+        expect(await screen.findByText('Add an account on rerun.build')).toBeTruthy()
+        expect(screen.queryByLabelText('Add an account')).toBeNull()
+        expect(router.push).not.toHaveBeenCalled()
+    })
+
+    it('offers nothing to buy until the store says what it sells, and the web once its answer failed', async () => {
+        mockStoreBilling = null
+        jest.mocked(readPaidApp).mockResolvedValue(view({ allowance: 'buy_slot', connections: [{ id: 'c1', label: 'Ada Lovelace', status: 'connected', agents: [] }] }))
+        await render(<PaidAppScreen app="linkedin" agentId="a1" icon={null} onClose={jest.fn()} />)
+        expect(await screen.findByText('Ada Lovelace')).toBeTruthy()
+        expect(screen.queryByLabelText('Add an account')).toBeNull()
+        expect(screen.queryByText('Add an account on rerun.build')).toBeNull()
+
+        mockStoreFailed = true
+        await render(<PaidAppScreen app="linkedin" agentId="a1" icon={null} onClose={jest.fn()} />)
+        expect(await screen.findByText('Add an account on rerun.build')).toBeTruthy()
     })
 
     it("signs in to LinkedIn, types the code it sent, and lends the account to the coworker", async () => {

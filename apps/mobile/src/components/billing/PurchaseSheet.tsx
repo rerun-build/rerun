@@ -44,6 +44,8 @@ type PurchaseSheetProps = {
     held?: string | null
     // The store gave no price: the options give way to a retry.
     unpriced?: Unpriced | null
+    // The store sells nothing here: the options give way to the host to buy it on.
+    notSold?: string | null
 }
 
 const KIND_ICONS: Record<PurchaseKind, IconName> = { credit: 'circle-dollar-sign', machine: 'cpu', storage: 'database', slot: 'user-plus' }
@@ -65,7 +67,7 @@ function useOptionText() {
     }
 }
 
-export function PurchaseSheet({ kind, options, selectedId, app, reason, status, onSelect, onBuy, onWeb, onClose, held, unpriced }: PurchaseSheetProps) {
+export function PurchaseSheet({ kind, options, selectedId, app, reason, status, onSelect, onBuy, onWeb, onClose, held, unpriced, notSold }: PurchaseSheetProps) {
     const t = useTranslations('mobileBilling')
     const insets = useSafeAreaInsets()
     const theme = useTheme()
@@ -95,7 +97,17 @@ export function PurchaseSheet({ kind, options, selectedId, app, reason, status, 
                     </AppText>
                 ) : null}
             </View>
-            {unpriced ? <PricesUnavailable {...unpriced} /> : <Offers {...{ options, selected, recurring, status, line, onSelect, onBuy, onWeb }} />}
+            {notSold ? (
+                <Animated.View entering={FADE_IN}>
+                    <AppText variant="callout" tone="muted" style={{ textAlign: 'center' }} accessibilityLiveRegion="polite">
+                        {t('sheet.notSold', { host: notSold })}
+                    </AppText>
+                </Animated.View>
+            ) : unpriced ? (
+                <PricesUnavailable {...unpriced} />
+            ) : (
+                <Offers {...{ options, selected, recurring, status, line, onSelect, onBuy, onWeb }} />
+            )}
         </ScrollView>
     )
 }

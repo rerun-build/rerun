@@ -138,6 +138,7 @@
         "connect": "アカウントを接続",
         "reconnect": "再度サインイン",
         "addSlot": "アカウントを追加",
+        "addSlotOnWeb": "{host}からアカウントを追加してください",
         "subscribe": "プランを選ぶ",
         "askAdmin": "アカウントは管理者が接続します",
         "paused": "ワークスペースとともに一時停止中",

@@ -138,6 +138,7 @@
         "subscribe": "訂閱 · {price}/月",
         "choose": "購買",
         "web": "在網頁上購買",
+        "notSold": "請從 {host} 新增",
         "held": {
             "storage": "網頁版 +{gb} GB",
             "slot": "{count, plural, other {網頁版 +# 個帳號}}",

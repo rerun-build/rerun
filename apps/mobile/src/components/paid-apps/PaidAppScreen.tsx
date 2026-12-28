@@ -34,9 +34,11 @@ import { GlassStatus } from '@/components/ui/GlassStatus'
 import { SheetHeader } from '@/components/ui/SheetHeader'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { showActionSheet } from '@/components/ui/system-dialogs'
+import { webHost } from '@/config/environment'
 import { useWorkspaceAgents } from '@/data/useWorkspaceAgents'
 import * as Haptics from '@/lib/haptics'
 import { useStableCallback } from '@/lib/use-stable-callback'
+import { sellsKind, useStoreBilling } from '@/store/useStoreBilling'
 import { FADE_IN, layoutTransition } from '@/theme/motion'
 import { spacing } from '@/theme/tokens'
 
@@ -378,6 +380,7 @@ type AccountsProps = {
 
 function Accounts({ view, agentId, coworkerName, coworkers, busy, onConnect, onPickCoworker, onSlack, onReconnect, onRouting, onToggle, onDisconnect }: AccountsProps) {
     const t = useTranslations('mobileConnectors.paidApp')
+    const { billing, failed: billingFailed } = useStoreBilling()
     const next = nextStep(view)
     const lendable = agentId ? lendableAccounts(view) : view.connections
     const own = agentId && isCoworkerApp(view.app) ? coworkerConnectionOf(view, agentId) : null
@@ -400,7 +403,12 @@ function Accounts({ view, agentId, coworkerName, coworkers, busy, onConnect, onP
             return botLink ? <TelegramOpenButton link={botLink} /> : null
         }
         if (view.app === 'telegram' && own?.status === 'needs_reconnect' && view.canConnect) return <Button label={t('telegram.newToken')} size="lg" onPress={() => onReconnect(own)} disabled={busy !== null} />
-        if (next === 'buy') return <Button label={t('addSlot')} size="lg" symbol="user-plus" onPress={() => router.push(slotPurchase(view.app))} />
+        if (next === 'buy') {
+            // Where the store sells no account, its sheet would wait for prices that never come (RER-1811).
+            if (sellsKind(billing, `${view.app}_slot`)) return <Button label={t('addSlot')} size="lg" symbol="user-plus" onPress={() => router.push(slotPurchase(view.app))} />
+            if (billing === null && !billingFailed) return null
+            return <Hint text={t('addSlotOnWeb', { host: webHost })} />
+        }
         if (next === 'subscribe') return <Button label={t('subscribe')} size="lg" onPress={() => router.push('/paywall')} />
         if (next !== 'connect') return <Hint text={t(next)} />
         if (view.app === 'slack' && agentId && view.slack?.tokenReady) return <Button label={t('slack.add', { coworker: coworkerName })} size="lg" onPress={onSlack} loading={busy === 'slack'} disabled={busy !== null} />

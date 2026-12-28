@@ -138,6 +138,7 @@
         "subscribe": "Abone ol · {price}/ay",
         "choose": "Satın al",
         "web": "Web'den satın alın",
+        "notSold": "{host} üzerinden ekleyin",
         "held": {
             "storage": "Web'de +{gb} GB",
             "slot": "{count, plural, one {Web'de +# hesap} other {Web'de +# hesap}}",

@@ -138,6 +138,7 @@
         "connect": "連結帳號",
         "reconnect": "重新登入",
         "addSlot": "新增帳號",
+        "addSlotOnWeb": "請從 {host} 新增帳號",
         "subscribe": "選擇方案",
         "askAdmin": "由管理員連結帳號",
         "paused": "隨工作區一起暫停",

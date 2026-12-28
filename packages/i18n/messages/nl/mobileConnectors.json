@@ -138,6 +138,7 @@
         "connect": "Account koppelen",
         "reconnect": "Opnieuw inloggen",
         "addSlot": "Account toevoegen",
+        "addSlotOnWeb": "Voeg een account toe via {host}",
         "subscribe": "Kies een abonnement",
         "askAdmin": "Een beheerder koppelt de accounts",
         "paused": "Gepauzeerd met de workspace",

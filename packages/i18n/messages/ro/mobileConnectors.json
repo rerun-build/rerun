@@ -138,6 +138,7 @@
         "connect": "Conectați un cont",
         "reconnect": "Conectați-vă din nou",
         "addSlot": "Adăugați un cont",
+        "addSlotOnWeb": "Adăugați un cont de pe {host}",
         "subscribe": "Alegeți un plan",
         "askAdmin": "Un administrator conectează conturile",
         "paused": "În pauză odată cu spațiul de lucru",

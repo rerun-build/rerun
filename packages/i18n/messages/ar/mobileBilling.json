@@ -138,6 +138,7 @@
         "subscribe": "اشترك · {price}/شهر",
         "choose": "شراء",
         "web": "الشراء عبر الويب",
+        "notSold": "أضفه من {host}",
         "held": {
             "storage": "+{gb} غيغابايت عبر الويب",
             "slot": "{count, plural, one {+# حساب} two {+# حسابان} few {+# حسابات} many {+# حسابًا} other {+# حساب}} عبر الويب",

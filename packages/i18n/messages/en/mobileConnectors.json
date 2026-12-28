@@ -138,6 +138,7 @@
         "connect": "Connect an account",
         "reconnect": "Sign in again",
         "addSlot": "Add an account",
+        "addSlotOnWeb": "Add an account on {host}",
         "subscribe": "Choose a plan",
         "askAdmin": "An admin connects the accounts",
         "paused": "Paused with the workspace",
@@ -234,5 +235,8 @@
     },
     "usagePrice": {
         "post": "{count, plural, one {# credit} other {# credits}} per post"
+    },
+    "_context": {
+        "paidApp.addSlotOnWeb": "{host} is the web address of the Rerun server the app is connected to (rerun.build, or a self-hosted one). Shown instead of the Add an account button when the phone store does not sell accounts."
     }
 }

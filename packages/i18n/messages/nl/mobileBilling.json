@@ -138,6 +138,7 @@
         "subscribe": "Abonneren · {price}/mnd",
         "choose": "Kopen",
         "web": "Kopen op het web",
+        "notSold": "Voeg het toe via {host}",
         "held": {
             "storage": "+{gb} GB via het web",
             "slot": "{count, plural, one {+# account} other {+# accounts}} via het web",

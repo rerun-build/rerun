@@ -138,6 +138,7 @@
         "subscribe": "Абонирай се · {price}/мес.",
         "choose": "Купуване",
         "web": "Купи в уеб",
+        "notSold": "Добави го от {host}",
         "held": {
             "storage": "+{gb} GB в уеб",
             "slot": "{count, plural, one {+# профил} other {+# профила}} в уеб",

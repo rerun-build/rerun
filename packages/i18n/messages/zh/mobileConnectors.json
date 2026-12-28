@@ -138,6 +138,7 @@
         "connect": "连接账号",
         "reconnect": "重新登录",
         "addSlot": "添加账号",
+        "addSlotOnWeb": "请从 {host} 添加账号",
         "subscribe": "选择方案",
         "askAdmin": "由管理员连接账号",
         "paused": "随工作区一起暂停",

@@ -138,6 +138,7 @@
         "subscribe": "Abonați-vă · {price}/lună",
         "choose": "Cumpărați",
         "web": "Cumpărați pe web",
+        "notSold": "Adăugați-l de pe {host}",
         "held": {
             "storage": "+{gb} GB pe web",
             "slot": "{count, plural, one {+# cont} few {+# conturi} other {+# de conturi}} pe web",

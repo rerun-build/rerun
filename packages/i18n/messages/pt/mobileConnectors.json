@@ -138,6 +138,7 @@
         "connect": "Conectar uma conta",
         "reconnect": "Entrar novamente",
         "addSlot": "Adicionar uma conta",
+        "addSlotOnWeb": "Adicione uma conta em {host}",
         "subscribe": "Escolher um plano",
         "askAdmin": "Um administrador conecta as contas",
         "paused": "Pausada com o workspace",

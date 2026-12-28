@@ -138,6 +138,7 @@
         "subscribe": "Assinar · {price}/mês",
         "choose": "Comprar",
         "web": "Comprar pela web",
+        "notSold": "Adicione em {host}",
         "held": {
             "storage": "+{gb} GB na web",
             "slot": "{count, plural, one {+# conta} other {+# contas}} na web",

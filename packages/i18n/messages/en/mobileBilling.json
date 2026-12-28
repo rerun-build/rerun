@@ -138,6 +138,7 @@
         "subscribe": "Subscribe · {price}/mo",
         "choose": "Buy",
         "web": "Buy on the web",
+        "notSold": "Add it on {host}",
         "held": {
             "storage": "+{gb} GB on the web",
             "slot": "{count, plural, one {+# account} other {+# accounts}} on the web",
@@ -172,5 +173,8 @@
     "unpriced": {
         "title": "Couldn't load the prices",
         "retry": "Try again"
+    },
+    "_context": {
+        "sheet.notSold": "{host} is the web address of the Rerun server the app is connected to (rerun.build, or a self-hosted one). Shown on the purchase sheet when the phone store does not sell this option; it means the person adds it from the website."
     }
 }

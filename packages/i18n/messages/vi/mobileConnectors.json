@@ -138,6 +138,7 @@
         "connect": "Kết nối tài khoản",
         "reconnect": "Đăng nhập lại",
         "addSlot": "Thêm tài khoản",
+        "addSlotOnWeb": "Hãy thêm tài khoản từ {host}",
         "subscribe": "Chọn gói",
         "askAdmin": "Quản trị viên sẽ kết nối các tài khoản",
         "paused": "Tạm dừng cùng workspace",

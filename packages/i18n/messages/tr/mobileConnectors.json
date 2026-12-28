@@ -138,6 +138,7 @@
         "connect": "Hesap bağlayın",
         "reconnect": "Yeniden giriş yapın",
         "addSlot": "Hesap ekleyin",
+        "addSlotOnWeb": "{host} üzerinden hesap ekleyin",
         "subscribe": "Plan seçin",
         "askAdmin": "Hesapları bir yönetici bağlar",
         "paused": "Alanla birlikte duraklatıldı",

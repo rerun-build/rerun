@@ -138,6 +138,7 @@
         "subscribe": "登録 · {price}/月",
         "choose": "購入",
         "web": "Webで購入",
+        "notSold": "{host}から追加してください",
         "held": {
             "storage": "ウェブで +{gb} GB",
             "slot": "{count, plural, other {ウェブで +# アカウント}}",

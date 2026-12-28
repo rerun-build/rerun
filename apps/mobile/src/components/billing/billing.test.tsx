@@ -9,9 +9,10 @@ import { NoPlanOffer } from '@/components/billing/NoPlanOffer'
 import { Paywall } from '@/components/billing/Paywall'
 import { ProWelcome } from '@/components/billing/ProWelcome'
 import { PurchaseSheet } from '@/components/billing/PurchaseSheet'
+import { StorePurchaseSheet } from '@/components/billing/StorePurchaseSheet'
 import { SubscriptionScreen, type SubscriptionView } from '@/components/billing/SubscriptionScreen'
 import { TrialNotice, trialDaysLeft, TrialNoticeView } from '@/components/billing/TrialNotice'
-import { SELLING } from '@/store/__fixtures__/store-billing'
+import { NOT_SOLD, SELLING } from '@/store/__fixtures__/store-billing'
 import { palette } from '@/theme/tokens'
 
 let mockStoreBilling: StoreBilling | null = null
@@ -241,6 +242,10 @@ describe('the Subscription page', () => {
 })
 
 describe('the purchase sheet', () => {
+    afterEach(() => {
+        mockStoreBilling = null
+    })
+
     const sheet = { kind: 'machine' as const, app: undefined, reason: true, status: 'idle' as const, onSelect: jest.fn(), onBuy: jest.fn(), onClose: jest.fn() }
 
     it('waits for the store, then sells the option chosen', async () => {
@@ -275,6 +280,14 @@ describe('the purchase sheet', () => {
         await fireEvent.press(screen.getByText('Try again'))
         expect(onRetry).toHaveBeenCalled()
         expect(screen.queryByText('Buy')).toBeNull()
+    })
+
+    // RER-1811: without prices to ask for, the sheet used to wait on its placeholders for good.
+    it('says to add it on the web when the store does not sell it here', async () => {
+        mockStoreBilling = NOT_SOLD
+        await render(<StorePurchaseSheet kind="slot" app="linkedin_slot" reason={false} onDone={jest.fn()} onClose={jest.fn()} />)
+        expect(screen.getByText('Add it on rerun.build')).toBeTruthy()
+        expect(screen.queryByRole('button', { name: 'Buy' })).toBeNull()
     })
 
     it('buys credit once, and on the web too in the United States', async () => {

@@ -138,6 +138,7 @@
         "subscribe": "Abonnieren · {price}/Monat",
         "choose": "Kaufen",
         "web": "Im Web kaufen",
+        "notSold": "Füge es über {host} hinzu",
         "held": {
             "storage": "+{gb} GB im Web",
             "slot": "{count, plural, one {+# Konto} other {+# Konten}} im Web",

@@ -138,6 +138,7 @@
         "subscribe": "הרשמה · {price}/חודש",
         "choose": "רכישה",
         "web": "לקנות באתר",
+        "notSold": "הוסף דרך {host}",
         "held": {
             "storage": "+{gb} GB באתר",
             "slot": "{count, plural, one {+# חשבון} other {+# חשבונות}} באתר",

@@ -138,6 +138,7 @@
         "subscribe": "Đăng ký · {price}/tháng",
         "choose": "Mua",
         "web": "Mua trên web",
+        "notSold": "Hãy thêm từ {host}",
         "held": {
             "storage": "+{gb} GB trên web",
             "slot": "{count, plural, other {+# tài khoản}} trên web",
