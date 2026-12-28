@@ -47,6 +47,21 @@ describe('GET /api/files/zip', () => {
         expect(engine.fetchFolderZip).toHaveBeenCalledWith({ baseUrl: 'https://engine.test', apiKey: 'k' }, '/shared/files', 'handoff', expect.any(AbortSignal))
     })
 
+    it.each([
+        ['export', 'export.zip'],
+        ['reports/2026 Q4', '2026%20Q4.zip'],
+        ['.', 'files.zip'],
+    ])('names the download after the folder %s, whatever the engine answers', async (path, filename) => {
+        vi.mocked(engine.fetchFolderZip).mockResolvedValue(new Response(new Uint8Array([1]), { headers: { 'Content-Type': 'text/html', 'Content-Disposition': 'inline' } }))
+
+        const response = await GET(new Request(`https://rerun.test/api/files/zip?agentId=agent&path=${encodeURIComponent(path)}`))
+
+        expect(response.headers.get('Content-Type')).toBe('application/zip')
+        expect(response.headers.get('Content-Disposition')).toBe(`attachment; filename*=UTF-8''${filename}`)
+        expect(response.headers.get('X-Content-Type-Options')).toBe('nosniff')
+        expect(response.headers.get('Cache-Control')).toBe('private, no-store')
+    })
+
     it('says the machine needs an update rather than calling a route it does not have', async () => {
         vi.mocked(engine.supportsFolderZip).mockResolvedValue(false)
 

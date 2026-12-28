@@ -1,4 +1,5 @@
 import { resolveRunTarget } from '@/app/api/_services/chat.service'
+import { uiStreamHeaders } from '@/lib/chat/send-turn'
 import { reconnectRun } from '@/lib/engine/client'
 
 export async function GET(request: Request) {
@@ -26,9 +27,5 @@ export async function GET(request: Request) {
         return new Response(null, { status: 204 })
     }
 
-    const headers = new Headers()
-    headers.set('Content-Type', engineRes.headers.get('content-type') ?? 'text/event-stream')
-    headers.set('x-vercel-ai-ui-message-stream', engineRes.headers.get('x-vercel-ai-ui-message-stream') ?? 'v1')
-
-    return new Response(engineRes.body, { headers })
+    return new Response(engineRes.body, { headers: uiStreamHeaders(engineRes) })
 }

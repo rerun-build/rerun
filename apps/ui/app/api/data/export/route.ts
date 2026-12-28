@@ -1,6 +1,7 @@
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { requireWorkspaceConnection } from '@/app/api/_auth/workspace-target'
 import * as engine from '@/lib/engine/client'
+import { attachmentHeaders } from '@/lib/files/content-type'
 import { rowFilterSchema } from '@rerun/contracts'
 import { z } from 'zod'
 import { withQueryWorkspace } from '@/lib/workspace/query-workspace'
@@ -32,10 +33,7 @@ async function read(req: Request) {
 
         return new Response(res.body, {
             status: 200,
-            headers: {
-                'Content-Type': res.headers.get('Content-Type') ?? (format === 'json' ? 'application/json' : 'text/csv'),
-                'Content-Disposition': res.headers.get('Content-Disposition') ?? `attachment; filename="${table}.${format}"`,
-            },
+            headers: attachmentHeaders(format === 'json' ? 'application/json' : 'text/csv', `${table}.${format}`),
         })
     } catch (err) {
         return Response.json({ error: err instanceof Error ? err.message : 'Failed to export table' }, { status: 500 })

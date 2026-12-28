@@ -54,6 +54,6 @@ export async function capturePage(
 
     return {
         body: Buffer.from(await res.arrayBuffer()),
-        contentType: res.headers.get('content-type') ?? `image/${format}`,
+        contentType: `image/${format}`,
     }
 }

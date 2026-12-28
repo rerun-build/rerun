@@ -39,22 +39,38 @@ const INLINE_CONTENT_TYPES: Record<string, string> = {
 const INLINE_SAFE_PREFIXES = ['image/', 'audio/', 'video/']
 const INLINE_UNSAFE_IMAGES = new Set(['image/svg+xml'])
 
-export function isInlineSafeContentType(contentType: string): boolean {
+const MEDIA_TYPE = /^[a-z0-9!#$&^_.+-]+\/[a-z0-9!#$&^_.+-]+$/
+
+// A browser reading `image/png, text/html` keeps the last type it can parse, so only a single
+// well-formed type counts as a type at all.
+function bareMediaType(contentType: string): string | null {
     const bare = contentType.split(';')[0]!.trim().toLowerCase()
+    return MEDIA_TYPE.test(bare) ? bare : null
+}
+
+export function isInlineSafeContentType(contentType: string): boolean {
+    const bare = bareMediaType(contentType)
+    if (!bare) return false
     if (bare === 'application/pdf') return true
     return INLINE_SAFE_PREFIXES.some(prefix => bare.startsWith(prefix)) && !INLINE_UNSAFE_IMAGES.has(bare)
 }
 
 export function fileResponseHeaders(contentType: string, name: string): Record<string, string> {
-    const inline = isInlineSafeContentType(contentType)
+    const inlineType = isInlineSafeContentType(contentType) ? bareMediaType(contentType) : null
+    const inline = inlineType !== null
     const filename = `filename*=UTF-8''${encodeURIComponent(name)}`
     return {
-        'Content-Type': inline ? contentType : 'application/octet-stream',
+        'Content-Type': inlineType ?? 'application/octet-stream',
         'Content-Disposition': `${inline ? 'inline' : 'attachment'}; ${filename}`,
         'X-Content-Type-Options': 'nosniff',
         // Belt and braces for a download: should anything still render it as a document, no script runs.
         ...(inline ? {} : { 'Content-Security-Policy': "default-src 'none'; sandbox" }),
     }
+}
+
+// A download the hub assembles (an export, a zip): always saved, under the type the hub chose.
+export function attachmentHeaders(contentType: string, name: string): Record<string, string> {
+    return { ...fileResponseHeaders('application/octet-stream', name), 'Content-Type': withUtf8Charset(contentType) }
 }
 
 // The headers a file streamed back from a Box or a bucket carries, decided by its extension alone.

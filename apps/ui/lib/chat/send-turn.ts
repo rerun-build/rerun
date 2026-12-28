@@ -46,10 +46,14 @@ export type Turn = {
     log: string
 }
 
-function stream(engineRes: Response, conversationId: string | undefined, runId: string | null): Response {
-    const headers = new Headers()
-    headers.set('Content-Type', engineRes.headers.get('content-type') ?? 'text/event-stream')
+export function uiStreamHeaders(engineRes: Response): Headers {
+    const headers = new Headers({ 'Content-Type': 'text/event-stream', 'X-Content-Type-Options': 'nosniff' })
     headers.set('x-vercel-ai-ui-message-stream', engineRes.headers.get('x-vercel-ai-ui-message-stream') ?? 'v1')
+    return headers
+}
+
+function stream(engineRes: Response, conversationId: string | undefined, runId: string | null): Response {
+    const headers = uiStreamHeaders(engineRes)
     if (conversationId) headers.set('X-Session-Id', conversationId)
     if (runId) headers.set('X-Run-Id', runId)
     return new Response(engineRes.body, { headers })

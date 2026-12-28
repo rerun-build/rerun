@@ -39,6 +39,15 @@ describe('a file of the workspace lent through the public link', () => {
         expect(fetchRawFile).toHaveBeenCalledWith(conn, '/shared/files', 'quotes/q4.pdf')
     })
 
+    it('downloads a file whose type names more than one', async () => {
+        vi.mocked(fetchRawFile).mockResolvedValue(new Response('<script>document.title = "x"</script>', { headers: { 'Content-Type': 'image/png, text/html' } }))
+        const res = await call(GET, file)
+        expect(res.headers.get('Content-Type')).toBe('application/octet-stream')
+        expect(res.headers.get('Content-Disposition')).toBe("attachment; filename*=UTF-8''q4.pdf")
+        expect(res.headers.get('X-Content-Type-Options')).toBe('nosniff')
+        expect(res.headers.get('Content-Security-Policy')).toContain('sandbox')
+    })
+
     it('answers a probe from the ticket alone', async () => {
         const res = await call(HEAD, file)
         expect(res.status).toBe(200)

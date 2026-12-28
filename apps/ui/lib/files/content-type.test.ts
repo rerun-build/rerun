@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fileResponseHeaders, isInlineSafeContentType, rawFileHeaders, withUtf8Charset } from './content-type'
+import { attachmentHeaders, fileResponseHeaders, isInlineSafeContentType, rawFileHeaders, withUtf8Charset } from './content-type'
 
 describe('withUtf8Charset', () => {
     it('declares utf-8 on a text type that declares no charset', () => {
@@ -56,6 +56,22 @@ describe('fileResponseHeaders', () => {
         expect(isInlineSafeContentType('application/xhtml+xml')).toBe(false)
     })
 
+    it('trusts a single type only, never a list of them', () => {
+        for (const listed of ['image/png, text/html', 'image/png,text/html', 'image/svg+xml, image/png', 'image/png text/html', '']) {
+            expect(isInlineSafeContentType(listed)).toBe(false)
+            expect(fileResponseHeaders(listed, 'x.png')).toEqual({
+                'Content-Type': 'application/octet-stream',
+                'Content-Disposition': "attachment; filename*=UTF-8''x.png",
+                'X-Content-Type-Options': 'nosniff',
+                'Content-Security-Policy': "default-src 'none'; sandbox",
+            })
+        }
+    })
+
+    it('answers the bare type of what it shows inline', () => {
+        expect(fileResponseHeaders('Video/MP4; codecs=avc1', 'clip.mp4')).toMatchObject({ 'Content-Type': 'video/mp4', 'Content-Disposition': "inline; filename*=UTF-8''clip.mp4" })
+    })
+
     it('downgrades a mailed html attachment to a download', () => {
         expect(fileResponseHeaders('text/html', 'facture.html')).toEqual({
             'Content-Type': 'application/octet-stream',
@@ -64,5 +80,17 @@ describe('fileResponseHeaders', () => {
             'Content-Security-Policy': "default-src 'none'; sandbox",
         })
         expect(fileResponseHeaders('image/jpeg', 'photo.jpg')).toMatchObject({ 'Content-Type': 'image/jpeg', 'Content-Disposition': "inline; filename*=UTF-8''photo.jpg" })
+    })
+})
+
+describe('attachmentHeaders', () => {
+    it('downloads under the type the hub chose, never opened as a page', () => {
+        expect(attachmentHeaders('text/csv', 'leads.csv')).toEqual({
+            'Content-Type': 'text/csv; charset=utf-8',
+            'Content-Disposition': "attachment; filename*=UTF-8''leads.csv",
+            'X-Content-Type-Options': 'nosniff',
+            'Content-Security-Policy': "default-src 'none'; sandbox",
+        })
+        expect(attachmentHeaders('image/png', 'chart.png')).toMatchObject({ 'Content-Type': 'image/png', 'Content-Disposition': "attachment; filename*=UTF-8''chart.png" })
     })
 })

@@ -2,6 +2,7 @@ import { AccessDeniedError } from '@/app/api/_auth/access'
 import { AuthorizationError, UnauthenticatedError } from '@/app/api/_auth/errors'
 import { resolveFilesBase } from '@/app/api/files/_lib/files-base'
 import * as engine from '@/lib/engine/client'
+import { attachmentHeaders } from '@/lib/files/content-type'
 import { requireFeatureContext } from '@/lib/workspace/features.server'
 import { withQueryWorkspace } from '@/lib/workspace/query-workspace'
 
@@ -32,12 +33,9 @@ async function zip(req: Request) {
             return Response.json({ error: (await engineError(res)) ?? 'Failed to zip the folder' }, { status })
         }
 
+        const folder = path.split('/').filter(part => part && part !== '.').pop() ?? 'files'
         return new Response(res.body, {
-            headers: {
-                'Content-Type': 'application/zip',
-                'Content-Disposition': res.headers.get('Content-Disposition') ?? 'attachment',
-                'Cache-Control': 'private, no-store',
-            },
+            headers: { ...attachmentHeaders('application/zip', `${folder}.zip`), 'Cache-Control': 'private, no-store' },
         })
     } catch (err) {
         if (err instanceof UnauthenticatedError) return Response.json({ error: 'Unauthorized' }, { status: 401 })
