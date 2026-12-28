@@ -57,6 +57,8 @@ describe('isPageTitleKey', () => {
         expect(isPageTitleKey('landingFeatures.items.tools.metaTitle')).toBe(true)
         expect(isPageTitleKey('landingCompare.hub.seo.title')).toBe(true)
         expect(isPageTitleKey('landingCompare.matchup.items.n8n.seo.title')).toBe(true)
+        expect(isPageTitleKey('landingCompare.models.items.claude.seo.title')).toBe(true)
+        expect(isPageTitleKey('landingCompare.models.hub.seo.title')).toBe(true)
         expect(isPageTitleKey('landingPricing.lifetime.seo.title')).toBe(true)
         expect(isPageTitleKey('landingCommunity.metadata.program.title')).toBe(true)
     })

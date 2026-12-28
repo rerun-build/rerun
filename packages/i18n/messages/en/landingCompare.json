@@ -75,7 +75,8 @@
     },
     "_context": {
         "vs": "{competitor} is a product name (Zapier, n8n, Claude Cowork...). \"vs\" is kept as is.",
-        "matchup": "One page per competitor, in English only. Facts about each competitor (prices, limits, plan names) were read on its own pages on the date `asOf` gives: keep every number, currency and product or plan name as written. {price} is Rerun’s monthly price, already formatted (\"$29\"); {credits} the monthly credits; {trialDays} the trial’s length; {vcpus} and {memory} the included machine. <link> wraps the words that link; <line> a line of the H1; <chip> the AI plan in the H1’s pill."
+        "matchup": "One page per competitor, in English only. Facts about each competitor (prices, limits, plan names) were read on its own pages on the date `asOf` gives: keep every number, currency and product or plan name as written. {price} is Rerun’s monthly price, already formatted (\"$29\"); {credits} the monthly credits; {trialDays} the trial’s length; {vcpus} and {memory} the included machine. <link> wraps the words that link; <line> a line of the H1; <chip> the AI plan in the H1’s pill.",
+        "models": "The /ai-models pages (RER-1622, Rerun Growth, 26/12/2026). Facts on each AI company's own product were read on its own pages on 26/12/2026 (Claude: claude.com/pricing, code.claude.com; ChatGPT: learn.chatgpt.com, help.openai.com; Grok: docs.grok.com, grok.com, spacexsi.com/legal/terms-of-service); reread monthly. No promise on any AI company's terms: the pages link to them. The Grok page names no X Subscription tier (decision D1, 28/12/2026)."
     },
     "matchup": {
         "items": {
@@ -319,7 +320,7 @@
                         },
                         "sign-in": {
                             "title": "Sign Rerun in to Claude",
-                            "line": "The same Claude plan runs your Coworkers."
+                            "line": "The same <link>Claude plan</link> runs your Coworkers."
                         },
                         "repeat": {
                             "title": "Hand over what repeats",
@@ -1371,6 +1372,515 @@
                         "2": "Updated for you",
                         "3": "{credits} credits a month",
                         "4": "LinkedIn and Slack add-ons"
+                    }
+                }
+            }
+        }
+    },
+    "models": {
+        "breadcrumb": "AI models",
+        "hub": {
+            "seo": {
+                "title": "AI Agents on Your Own AI Subscription or Key | Rerun",
+                "description": "Run Rerun's AI agents on Claude, ChatGPT, Grok, Copilot or Kimi plans, API keys, OpenRouter or your own open model."
+            },
+            "top": {
+                "label": "AI agents with your own subscription",
+                "title": "<line>Pick the model for each AI agent</line> <line>on the <chip>AI plan</chip> you already pay for.</line>",
+                "line": "Sign in with Claude, ChatGPT, Grok and more, or add a key. Each Coworker runs on the model you pick, laptop closed.",
+                "note": "{trialDays} days free on the web. Then {price} a month, seats included."
+            },
+            "plans": {
+                "title": {
+                    "1": "Sign in with your AI plan.",
+                    "2": "No second AI bill for your agents."
+                },
+                "line": "Coworkers are Rerun's AI agents. <link>Sign in once</link>, and every Coworker in the workspace can run on that plan.",
+                "caption": "Rerun signs in through each AI company's own tools. Each one sets the terms and limits of its plans.",
+                "cards": {
+                    "claude": {
+                        "title": "Claude Pro or Max",
+                        "line": "Sign in on Claude's own page. Coworkers run Claude Code on your plan."
+                    },
+                    "codex": {
+                        "title": "ChatGPT Plus or Pro",
+                        "line": "Sign in with your ChatGPT account. Coworkers can make images too."
+                    },
+                    "grok": {
+                        "title": "SuperGrok",
+                        "line": "Sign in with your xAI account. Your Grok plan runs your Coworkers."
+                    }
+                }
+            },
+            "keys": {
+                "title": {
+                    "1": "No plan? Bring a key,",
+                    "2": "or your own open model."
+                },
+                "line": "Pay per token with your own key, or point Rerun at a server that runs open models.",
+                "titles": {
+                    "google": "Google API key"
+                }
+            },
+            "pricing": {
+                "title": {
+                    "1": "No AI plan yet?",
+                    "2": "Start on Rerun credit."
+                },
+                "line": "Pro includes {credits} Rerun credits a month. The plans and keys you add cost nothing on the Rerun side."
+            }
+        },
+        "items": {
+            "claude": {
+                "seo": {
+                    "title": "Claude Code Cloud vs Rerun: AI Agents on Your Claude Plan",
+                    "description": "Claude Code keeps working in the cloud on your plan. As of Dec 2026, what Rerun's AI agents add: backups at your limit, schedules to the minute."
+                },
+                "asOf": "as of Dec 2026",
+                "top": {
+                    "label": "For Claude and Claude Code users",
+                    "title": "<line>Keep Claude Code, add AI agents</line> <line>on the <chip>AI plan</chip> you already pay for.</line>",
+                    "line": "Rerun runs AI agents, called Coworkers, on Claude, ChatGPT, Grok or a key. When one plan hits its limit, the next one takes over.",
+                    "note": "{trialDays} days free on the web. Then {price} a month, seats included."
+                },
+                "grid": {
+                    "title": {
+                        "1": "Claude Code in the cloud or Rerun?",
+                        "2": "Here is how they compare."
+                    },
+                    "line": "Both keep working with your laptop closed. They differ at the limit, on schedules, models and price.",
+                    "rows": {
+                        "1": {
+                            "label": "Price",
+                            "them": "In Claude plans from Pro: $20 a month, $17 yearly",
+                            "rerun": "{price} a month per workspace, seats included"
+                        },
+                        "2": {
+                            "label": "AI usage",
+                            "them": "Your Claude limit, shared with chat and Duet",
+                            "rerun": "Your AI plans, or {credits} Rerun credits a month"
+                        },
+                        "3": {
+                            "label": "At your limit",
+                            "them": "Wait for the reset, or usage credits at API rates",
+                            "rerun": "The next backup takes over; back on Claude at the reset"
+                        },
+                        "4": {
+                            "label": "Schedules",
+                            "them": "Cloud: at most hourly, in research preview",
+                            "rerun": "Down to the minute, plus webhooks"
+                        },
+                        "5": {
+                            "label": "Models",
+                            "them": "Claude models only",
+                            "rerun": "Claude, ChatGPT, Grok, open models, API keys"
+                        },
+                        "6": {
+                            "label": "Team",
+                            "them": "Tasks and projects per person; Claude Tag in Slack on Team plans",
+                            "rerun": "Coworkers, routines and Brain shared by the workspace"
+                        },
+                        "7": {
+                            "label": "Runs on",
+                            "them": "Anthropic's cloud, fresh clone each session, or your computer",
+                            "rerun": "A cloud machine per workspace, files kept; or your linked computer"
+                        },
+                        "8": {
+                            "label": "Talk to it from",
+                            "them": "Terminal, IDE, desktop, web, iPhone, Android",
+                            "rerun": "Desktop, web, phone, Slack add-on"
+                        },
+                        "9": {
+                            "label": "Self-hosting",
+                            "them": "CLI on your computer; your org's own cloud environment",
+                            "rerun": "Yes, open source under AGPL-3.0"
+                        }
+                    },
+                    "footer": "Claude Code facts checked on claude.com and code.claude.com, 26 Dec 2026.",
+                    "terms": "Rerun runs Claude Code on your workspace's machine, and you sign in on Claude's own page. <link>Anthropic's terms for its plans</link> are on its page."
+                },
+                "backups": {
+                    "title": {
+                        "1": "Your Claude limit runs out.",
+                        "2": "Your Coworkers carry on."
+                    },
+                    "line": "Add up to {backups} <link>backups</link>: ChatGPT, Grok or an API key. The Coworker moves on in the same conversation, and back to Claude at the reset.",
+                    "caption": "No backup free? The run pauses and picks up by itself at the reset. Rerun credit is used only if you switch it on.",
+                    "plan": "Claude",
+                    "accounts": {
+                        "main": "Claude Max",
+                        "backup": "ChatGPT Plus"
+                    },
+                    "chat": {
+                        "ask": "Fix the login bug from ticket #482.",
+                        "start": "On it. Reading the session code first.",
+                        "fix": "Found it: the cookie expired before the refresh. Pull request opened."
+                    }
+                },
+                "duo": {
+                    "title": {
+                        "1": "Keep Claude Code for the code.",
+                        "2": "Give Rerun the routine work."
+                    },
+                    "them": {
+                        "eyebrow": "Claude Code · as of Dec 2026",
+                        "title": "Claude Code works on your repository",
+                        "line": "Cloud sessions start from a fresh clone of a GitHub repository. Scheduled tasks run at most hourly, under your own account.",
+                        "chips": {
+                            "1": "Fresh clone each session",
+                            "2": "Hourly at most",
+                            "3": "Your account only"
+                        },
+                        "notes": {
+                            "1": "GitHub repository or upload",
+                            "2": "Cloud scheduled tasks, preview",
+                            "3": "Not shared with teammates"
+                        }
+                    },
+                    "rerun": {
+                        "title": "Rerun handles the jobs around your code",
+                        "line": "Ask from Claude Code <link>over MCP</link>. A Coworker takes the job, keeps its files between runs, and runs it on its schedule.",
+                        "chips": {
+                            "called": "Called from Claude Code",
+                            "files": "Files kept between runs",
+                            "shared": "Shared with your workspace"
+                        },
+                        "notes": {
+                            "called": "MCP server, Rerun API key",
+                            "files": "A cloud machine per workspace",
+                            "shared": "Coworkers, routines, Brain"
+                        }
+                    }
+                },
+                "pricing": {
+                    "title": {
+                        "1": "One price for the workspace.",
+                        "2": "Your Claude plan stays yours."
+                    },
+                    "line": "Claude Code costs nothing on top of your Claude plan. Rerun adds {price} a month for the workspace, seats included."
+                },
+                "choose": {
+                    "title": {
+                        "1": "Claude Code alone, or with Rerun?",
+                        "2": "Pick what fits your work."
+                    },
+                    "them": {
+                        "label": "Claude Code alone is enough if",
+                        "lines": {
+                            "1": "Your work lives in a GitHub repository, and hourly runs are enough.",
+                            "2": "You want IDE, CI and code review tools from one company.",
+                            "3": "You want one assistant that messages you first: that is <link>Claude Duet</link>."
+                        }
+                    },
+                    "rerun": {
+                        "label": "Add Rerun if",
+                        "lines": {
+                            "1": "You want the work to carry on when your Claude limit runs out.",
+                            "2": "You need a job every few minutes, or each time a webhook calls.",
+                            "3": "You want <link>ChatGPT or Grok</link> beside Claude, one model per Coworker."
+                        }
+                    }
+                }
+            },
+            "chatgpt": {
+                "seo": {
+                    "title": "Codex vs Rerun: AI Agents on Your ChatGPT Plan",
+                    "description": "Codex keeps working in the cloud on your ChatGPT plan. As of Dec 2026, what Rerun's AI agents add: backups at your limit, files kept between runs."
+                },
+                "asOf": "as of Dec 2026",
+                "top": {
+                    "label": "For ChatGPT and Codex users",
+                    "title": "<line>Keep Codex, add AI agents</line> <line>on the <chip>AI plan</chip> you already pay for.</line>",
+                    "line": "Rerun runs AI agents, called Coworkers, on ChatGPT, Claude, Grok or a key. They do the work, and when one plan hits its limit, the next takes over.",
+                    "note": "{trialDays} days free on the web. Then {price} a month, seats included."
+                },
+                "grid": {
+                    "title": {
+                        "1": "Codex in the cloud or Rerun?",
+                        "2": "Here is how they compare."
+                    },
+                    "line": "Both keep working with your laptop closed. They differ at the limit, on models, kept files and price.",
+                    "rows": {
+                        "1": {
+                            "label": "Price",
+                            "them": "In ChatGPT plans: Go $8 on desktop, cloud from Plus at $20",
+                            "rerun": "{price} a month per workspace, seats included"
+                        },
+                        "2": {
+                            "label": "AI usage",
+                            "them": "One allowance for chat and Codex; Instant chats and dots don't count",
+                            "rerun": "Your AI plans, or {credits} Rerun credits a month"
+                        },
+                        "3": {
+                            "label": "At your limit",
+                            "them": "Wait for the reset, or buy credits on Plus and Pro",
+                            "rerun": "The next backup takes over; back on ChatGPT at the reset"
+                        },
+                        "4": {
+                            "label": "Schedules",
+                            "them": "Hourly on the web, minute loops in a chat; Gmail, Slack, GitHub events",
+                            "rerun": "Down to the minute, plus webhooks"
+                        },
+                        "5": {
+                            "label": "Models",
+                            "them": "OpenAI models; other providers only by CLI config",
+                            "rerun": "ChatGPT, Claude, Grok, open models, API keys"
+                        },
+                        "6": {
+                            "label": "Team",
+                            "them": "Personal on Plus and Pro; Team Tasks on Business, per seat",
+                            "rerun": "Coworkers, routines and Brain shared by the workspace"
+                        },
+                        "7": {
+                            "label": "Runs on",
+                            "them": "OpenAI's cloud, a fresh container per chat, or your computer kept on",
+                            "rerun": "A cloud machine per workspace, files kept; or your linked computer"
+                        },
+                        "8": {
+                            "label": "Talk to it from",
+                            "them": "Desktop, web, iOS, CLI, IDE, Slack; Teams on Business",
+                            "rerun": "Desktop, web, phone, Slack add-on"
+                        },
+                        "9": {
+                            "label": "Self-hosting",
+                            "them": "Codex CLI is open source and runs on your computer",
+                            "rerun": "Yes, open source under AGPL-3.0"
+                        }
+                    },
+                    "footer": "Codex facts checked on learn.chatgpt.com and help.openai.com, 26 Dec 2026.",
+                    "terms": "Rerun runs Codex, OpenAI's own tool, on your workspace's machine, and you sign in with a one-time code on OpenAI's page. Rerun isn't affiliated with OpenAI, and <link>OpenAI's terms for its plans</link> are on its page."
+                },
+                "backups": {
+                    "title": {
+                        "1": "Your ChatGPT limit runs out.",
+                        "2": "Your Coworkers carry on."
+                    },
+                    "line": "Plus has a 5-hour and a weekly limit for chat and Codex. Add up to {backups} <link>backups</link>, like Claude or Grok: the Coworker moves on in the same conversation, back to ChatGPT at the reset.",
+                    "caption": "Each Coworker has its own model and effort: keep the heavy ones for the work that needs them. No backup free? The run pauses and picks up by itself at the reset.",
+                    "plan": "ChatGPT",
+                    "accounts": {
+                        "main": "ChatGPT Plus",
+                        "backup": "Claude Pro"
+                    },
+                    "chat": {
+                        "ask": "Draft the weekly client report from the CRM.",
+                        "start": "On it. Pulling this week's deals first.",
+                        "fix": "Report ready in your Drive: 12 deals moved, 3 need a follow-up."
+                    }
+                },
+                "duo": {
+                    "title": {
+                        "1": "Keep Codex for the code.",
+                        "2": "Give Rerun the routine work."
+                    },
+                    "them": {
+                        "eyebrow": "Codex · as of Dec 2026",
+                        "title": "Codex works on your repository",
+                        "line": "Cloud chats start from a fresh container of your repository. Scheduled tasks that need your local files run only while your computer is on.",
+                        "chips": {
+                            "1": "Fresh container per chat",
+                            "2": "Local tasks need your computer",
+                            "3": "Team Tasks on Business"
+                        },
+                        "notes": {
+                            "1": "Repository checked out, cache up to 12 h",
+                            "2": "Kept on, with the app running",
+                            "3": "Service account, workspace credits"
+                        }
+                    },
+                    "rerun": {
+                        "title": "Rerun handles the jobs around your code",
+                        "line": "Ask from Codex <link>over MCP</link>. A Coworker takes the job, keeps its files between runs, and runs it on its schedule.",
+                        "chips": {
+                            "called": "Called from Codex",
+                            "files": "Files kept between runs",
+                            "shared": "Shared with your workspace"
+                        },
+                        "notes": {
+                            "called": "MCP server, Rerun API key",
+                            "files": "A cloud machine per workspace",
+                            "shared": "Coworkers, routines, Brain"
+                        }
+                    }
+                },
+                "pricing": {
+                    "title": {
+                        "1": "One price for the workspace.",
+                        "2": "Your ChatGPT plan stays yours."
+                    },
+                    "line": "Codex costs nothing on top of your ChatGPT plan. Rerun adds {price} a month for the workspace, seats included."
+                },
+                "choose": {
+                    "title": {
+                        "1": "Codex alone, or with Rerun?",
+                        "2": "Pick what fits your work."
+                    },
+                    "them": {
+                        "label": "Codex alone is enough if",
+                        "lines": {
+                            "1": "Your work is code in a repository, and a few scheduled tasks cover the week.",
+                            "2": "You want chat, Codex and voice on one ChatGPT allowance, nothing to add.",
+                            "3": "You want one assistant that messages you first: that is a <link>ChatGPT dot</link>."
+                        }
+                    },
+                    "rerun": {
+                        "label": "Add Rerun if",
+                        "lines": {
+                            "1": "You want the work to carry on when your ChatGPT limit runs out.",
+                            "2": "You need a job to start when any app calls a webhook, not just Gmail, Slack or GitHub.",
+                            "3": "You want <link>Claude or Grok</link> beside ChatGPT, one model per Coworker."
+                        }
+                    }
+                }
+            },
+            "grok": {
+                "seo": {
+                    "title": "Grok Build Cloud vs Rerun: AI Agents on Your Grok Plan",
+                    "description": "Grok Build keeps working in the cloud on your Grok plan. As of Dec 2026, what Rerun's AI agents add: backups when the week runs out, your other AI plans."
+                },
+                "asOf": "as of Dec 2026",
+                "top": {
+                    "label": "For Grok and Grok Build users",
+                    "title": "<line>Keep Grok Build, add AI agents</line> <line>on the <chip>AI plan</chip> you already pay for.</line>",
+                    "line": "Rerun runs AI agents, called Coworkers, on Grok, Claude, ChatGPT or a key. When one plan hits its limit, the next one takes over.",
+                    "note": "{trialDays} days free on the web. Then {price} a month, seats included."
+                },
+                "grid": {
+                    "title": {
+                        "1": "Grok Build in the cloud or Rerun?",
+                        "2": "Here is how they compare."
+                    },
+                    "line": "Both keep working with your laptop closed. They differ at the limit, on models, team and price.",
+                    "rows": {
+                        "1": {
+                            "label": "Price",
+                            "them": "In Grok plans: Grok Build from $8; cloud agents from $30 a month",
+                            "rerun": "{price} a month per workspace, seats included"
+                        },
+                        "2": {
+                            "label": "AI usage",
+                            "them": "One weekly pool, shared with Grok chat and Grok Bot",
+                            "rerun": "Your AI plans, or {credits} Rerun credits a month"
+                        },
+                        "3": {
+                            "label": "At your limit",
+                            "them": "Wait for the weekly reset, upgrade, or buy more usage",
+                            "rerun": "The next backup takes over; back on Grok at the reset"
+                        },
+                        "4": {
+                            "label": "Schedules",
+                            "them": "Automations: presets or cron, plus webhooks, from $30 a month",
+                            "rerun": "Down to the minute, plus webhooks"
+                        },
+                        "5": {
+                            "label": "Models",
+                            "them": "Grok's models in the pool; Claude and Gemini at API list price from $30 a month",
+                            "rerun": "Your Claude and ChatGPT plans beside Grok, open models, API keys"
+                        },
+                        "6": {
+                            "label": "Team",
+                            "them": "Teams from $30 per seat a month, each seat its own pool",
+                            "rerun": "Seats included; Coworkers, routines and Brain shared"
+                        },
+                        "7": {
+                            "label": "Runs on",
+                            "them": "A VM per cloud agent in xAI's cloud, or your own machines",
+                            "rerun": "A cloud machine per workspace, files kept; or your linked computer"
+                        },
+                        "8": {
+                            "label": "Talk to it from",
+                            "them": "Desktop, web, iPhone, Android, Slack, Linear, GitHub",
+                            "rerun": "Desktop, web, phone, Slack add-on"
+                        },
+                        "9": {
+                            "label": "Self-hosting",
+                            "them": "Tools on your machines; xAI still runs the agent and models",
+                            "rerun": "Yes, open source under AGPL-3.0"
+                        }
+                    },
+                    "footer": "Grok Build and Grok Bot facts checked on docs.grok.com and grok.com, 26 Dec 2026.",
+                    "terms": "Rerun runs Grok's models in its agents once you sign in on xAI's own page, and draws on your plan's weekly pool. <link>xAI's terms for its plans</link> are on its page."
+                },
+                "backups": {
+                    "title": {
+                        "1": "Grok's week runs out.",
+                        "2": "Your Coworkers carry on."
+                    },
+                    "line": "Add up to {backups} <link>backups</link>: Claude, ChatGPT or an API key. The Coworker moves on in the same conversation, and back to Grok at the reset.",
+                    "caption": "No backup free? The run pauses and picks up by itself at the reset. Rerun credit is used only if you switch it on.",
+                    "plan": "Grok",
+                    "accounts": {
+                        "main": "SuperGrok",
+                        "backup": "Claude Pro"
+                    },
+                    "chat": {
+                        "ask": "Update the outdated packages and run the tests.",
+                        "start": "On it. Listing the outdated packages first.",
+                        "fix": "Done: 6 packages updated, all tests pass. Pull request opened."
+                    }
+                },
+                "duo": {
+                    "title": {
+                        "1": "Keep Grok Build for the code.",
+                        "2": "Give Rerun the routine work."
+                    },
+                    "them": {
+                        "eyebrow": "Grok Build · as of Dec 2026",
+                        "title": "Grok Build works on your repositories",
+                        "line": "Each cloud agent starts on its own VM from a saved setup. Cloud agents and Automations start at $30 a month.",
+                        "chips": {
+                            "1": "A VM per cloud agent",
+                            "2": "From $30 a month",
+                            "3": "One weekly pool"
+                        },
+                        "notes": {
+                            "1": "Saved repos and setup",
+                            "2": "Not on the $8 plan",
+                            "3": "Shared with chat and Grok Bot"
+                        }
+                    },
+                    "rerun": {
+                        "title": "Rerun handles the jobs around your code",
+                        "line": "Ask from Grok Build <link>over MCP</link>. A Coworker takes the job, keeps its files between runs, and runs it on its schedule.",
+                        "chips": {
+                            "called": "Called from Grok Build",
+                            "files": "Files kept between runs",
+                            "shared": "Shared with your workspace"
+                        },
+                        "notes": {
+                            "called": "MCP server, Rerun API key",
+                            "files": "A cloud machine per workspace",
+                            "shared": "Coworkers, routines, Brain"
+                        }
+                    }
+                },
+                "pricing": {
+                    "title": {
+                        "1": "One price for the workspace.",
+                        "2": "Your Grok plan stays yours."
+                    },
+                    "line": "Grok Build comes with your Grok plan, and its cloud agents start at $30 a month. Rerun adds {price} a month for the workspace, seats included."
+                },
+                "choose": {
+                    "title": {
+                        "1": "Grok Build alone, or with Rerun?",
+                        "2": "Pick what fits your work."
+                    },
+                    "them": {
+                        "label": "Grok Build alone is enough if",
+                        "lines": {
+                            "1": "Your work lives in a repository, and Grok's own models cover it.",
+                            "2": "You start agents from Slack, Linear, GitHub or your phone.",
+                            "3": "You want one assistant on its own cloud computer: that is <link>Grok Bot</link>."
+                        }
+                    },
+                    "rerun": {
+                        "label": "Add Rerun if",
+                        "lines": {
+                            "1": "You want the work to carry on when Grok's week runs out.",
+                            "2": "You want the whole team in one workspace, for one price.",
+                            "3": "You want <link>Claude or ChatGPT</link> beside Grok, one model per Coworker."
+                        }
                     }
                 }
             }
