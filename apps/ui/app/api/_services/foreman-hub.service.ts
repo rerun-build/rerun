@@ -30,12 +30,18 @@ import { FOREMAN_AGENT_ID, grantsWithin, platformHost, rolePermissions } from '@
 const BOX_TOOL_NAMES = new Set<string>([...FOREMAN_BOX_TOOL_DEFS, ...FOREMAN_BOX_MOVE_TOOL_DEFS].map(def => def.name))
 const INBOX_TOOL_NAMES = new Set<string>(FOREMAN_INBOX_TOOL_DEFS.map(def => def.name))
 
+// RER-1765: a skill of the Brain changes for every coworker that uses it, so the hub holds the call until
+// the Chief of Staff says the user approved it. The API and the account MCP server never come through here.
+const BRAIN_SKILL_CHANGE_NEEDS_A_YES =
+    "Changing a skill of the Brain needs the user's own yes: ask them with request_approval, naming the skill and what changes, end your turn, then call again with userApproved: true once they approved."
+
 // What the engine foreman may do to its workspace, and nothing more: the same allowlist the hub
 // hands it as its belt, so a tool name it was never given is refused here too.
 export async function dispatchForemanHubTool(actor: Actor, tool: string, args: Record<string, unknown>): Promise<unknown> {
     const workspaceId = actor.workspaceId
     if (!FOREMAN_ENGINE_HUB_TOOL_NAMES.has(tool)) throw new Error(`Unknown foreman tool: ${tool}`)
     await assertToolAllowed(actor, tool, args)
+    if (tool === 'update_brain_skill' && args.userApproved !== true) throw new Error(BRAIN_SKILL_CHANGE_NEEDS_A_YES)
 
     if (tool === 'search_docs') return searchDocs(requireString(args.query, 'query'), await workspaceBrand(workspaceId), { chiefOfStaff: await workspaceHasChiefOfStaff(workspaceId) })
     if (tool === 'set_name') return setName(actor, args)

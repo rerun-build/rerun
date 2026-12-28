@@ -117,6 +117,18 @@ describe('foremanEngineBrief', () => {
         expect(foremanCheckinBrief(state, 'pulse', { brainSkills: true }).tools.map(tool => tool.name)).not.toContain('delete_brain_skill')
     })
 
+    // RER-1765: it could delete a skill of the Brain but not change what it says.
+    it('changes a skill of the Brain only once the user approved it, among the Brain skill tools on demand', () => {
+        const updated = foremanEngineBrief(state, { vault: true, brainSkills: true })
+        const update = updated.tools.find(tool => tool.name === 'update_brain_skill')
+        expect(update?.kind).toBe('hub')
+        expect(update?.description).toContain('request_approval')
+        expect(updated.toolsOnDemand?.find(group => group.name === 'brain_skills')?.tools).toContain('update_brain_skill')
+        expect(FOREMAN_ENGINE_HUB_TOOL_NAMES.has('update_brain_skill')).toBe(true)
+        expect(brief.tools.map(tool => tool.name)).not.toContain('update_brain_skill')
+        expect(foremanCheckinBrief(state, 'pulse', { brainSkills: true }).tools.map(tool => tool.name)).not.toContain('update_brain_skill')
+    })
+
     it('hands the Vault tools and their rules only to a box that takes them', () => {
         const names = brief.tools.map(tool => tool.name)
         for (const name of [...FOREMAN_VAULT_TOOL_NAMES, 'add_vault_entry', 'open_vault']) expect(names).not.toContain(name)

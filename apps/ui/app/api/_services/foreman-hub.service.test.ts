@@ -155,3 +155,18 @@ describe('send_message', () => {
         expect(dispatchAccountTool).not.toHaveBeenCalled()
     })
 })
+
+// RER-1765: a skill of the Brain changes for every coworker that uses it.
+describe('update_brain_skill', () => {
+    beforeEach(() => vi.clearAllMocks())
+
+    it('holds the change until the Chief of Staff says the user approved it', async () => {
+        await expect(dispatchForemanHubTool(admin, 'update_brain_skill', { slug: 'brand-voice', body: 'Long sentences.' })).rejects.toThrow(/request_approval.*userApproved: true/)
+        expect(dispatchAccountTool).not.toHaveBeenCalled()
+    })
+
+    it('changes it once the user approved it', async () => {
+        await dispatchForemanHubTool(admin, 'update_brain_skill', { slug: 'brand-voice', body: 'Long sentences.', userApproved: true })
+        expect(dispatchAccountTool).toHaveBeenCalledWith(admin, 'update_brain_skill', { slug: 'brand-voice', body: 'Long sentences.', userApproved: true }, { actorUserId: 'u-admin' })
+    })
+})

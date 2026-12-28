@@ -123,6 +123,7 @@
         "delete_skill": "Elimina skill",
         "list_brain_skills": "Elenca le skill del Brain",
         "get_brain_skill": "Leggi skill del Brain",
+        "update_brain_skill": "Modifica skill del Brain",
         "share_skill_to_brain": "Condividi skill nel Brain",
         "set_brain_skill_audience": "Scegli chi usa una skill",
         "delete_brain_skill": "Elimina skill del Brain",

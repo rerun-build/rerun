@@ -123,6 +123,7 @@
         "delete_skill": "スキルを削除",
         "list_brain_skills": "Brainのスキル一覧",
         "get_brain_skill": "Brainのスキルを読む",
+        "update_brain_skill": "Brainのスキルを編集",
         "share_skill_to_brain": "スキルをBrainに共有",
         "set_brain_skill_audience": "スキルの利用者を選択",
         "delete_brain_skill": "Brainのスキルを削除",

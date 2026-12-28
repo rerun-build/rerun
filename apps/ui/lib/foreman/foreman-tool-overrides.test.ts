@@ -23,8 +23,10 @@ function withoutDescriptions(value: unknown): unknown {
 // The account MCP server and the organizations API keep their descriptions: only the Chief of Staff,
 // who reads its charter beside them, gets them short (RER-1061).
 const FIELDS_APART: Record<string, string[]> = { create_agent: ['tools', 'selfImprovement'], update_agent: ['look', 'tools', 'selfImprovement'] }
+// Only the Chief of Staff sends them, for the hub to check (RER-1765).
+const FIELDS_ADDED: Record<string, string[]> = { update_brain_skill: ['userApproved'] }
 // Longer than the server's: each carries a rule its charter used to say (RER-678 for cancel_run).
-const RULE_CARRIERS = ['cancel_run', 'get_team_status', 'list_ai_connections', 'upsert_trigger']
+const RULE_CARRIERS = ['cancel_run', 'get_team_status', 'list_ai_connections', 'upsert_trigger', 'update_brain_skill']
 const updateAgentField = (field: string) => (original('update_agent').inputSchema as { properties: Record<string, unknown> }).properties[field]
 
 describe('the account tools the Chief of Staff is handed', () => {
@@ -32,8 +34,18 @@ describe('the account tools the Chief of Staff is handed', () => {
         for (const name of FOREMAN_OVERRIDDEN_TOOL_NAMES) {
             const expected = withoutDescriptions(original(name).inputSchema) as { properties: Record<string, unknown> }
             for (const field of FIELDS_APART[name] ?? []) delete expected.properties[field]
-            expect(withoutDescriptions(sent(name).inputSchema), name).toEqual(expected)
+            const actual = withoutDescriptions(sent(name).inputSchema) as { properties: Record<string, unknown> }
+            for (const field of FIELDS_ADDED[name] ?? []) delete actual.properties[field]
+            expect(actual, name).toEqual(expected)
         }
+    })
+
+    it('ask the hub for the user\'s yes before changing a skill of the Brain', () => {
+        const update = sent('update_brain_skill') as unknown as { description: string; inputSchema: { properties: Record<string, { type?: string }>; required: string[] } }
+        expect(update.inputSchema.properties.userApproved?.type).toBe('boolean')
+        expect(update.inputSchema.required).toEqual(['slug'])
+        expect(update.description).toContain('userApproved: true')
+        expect((original('update_brain_skill').inputSchema as { properties: Record<string, unknown> }).properties).not.toHaveProperty('userApproved')
     })
 
     it('are shorter than the account tools, but the ones that carry a rule of the charter', () => {

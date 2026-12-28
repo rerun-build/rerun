@@ -1850,6 +1850,35 @@
             "serial": false
         },
         {
+            "name": "update_brain_skill",
+            "description": "Change what a skill of the Brain says, for every coworker that uses it: the new `body` and/or `description` replace the old ones, its files stay. The version before is kept in its history in the Brain, signed by the member behind the key. Same right as Edit in the Brain. The one way to change a skill of the Brain: skill_edit and skill_update refuse it. It changes for every coworker that uses it, so first call request_approval naming the skill and what changes, end your turn, and call it with userApproved: true only once they approved, never after a no. Who uses it and who may edit it stay as they are.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "slug": {
+                        "type": "string"
+                    },
+                    "body": {
+                        "type": "string",
+                        "description": "The whole new text of the skill, in markdown."
+                    },
+                    "description": {
+                        "type": "string",
+                        "description": "When coworkers should use it."
+                    },
+                    "userApproved": {
+                        "type": "boolean",
+                        "description": "True only once the user approved this change with request_approval in this conversation."
+                    }
+                },
+                "required": [
+                    "slug"
+                ]
+            },
+            "kind": "hub",
+            "serial": false
+        },
+        {
             "name": "share_skill_to_brain",
             "description": "Move a coworker's own skill into the Brain, so other coworkers use the same copy instead of copies that drift apart. The coworker it comes from keeps using it. Without `boxes`, `coworkers` or `wholeWorkspace` it is used by that coworker alone; widen it here or later with set_brain_skill_audience. A skill an app installed cannot be shared.",
             "inputSchema": {
@@ -2278,10 +2307,11 @@
         },
         {
             "name": "brain_skills",
-            "description": "The skills of the Brain, one copy several coworkers share: list them, read one, share a coworker's skill into it, change who uses one, delete one.",
+            "description": "The skills of the Brain, one copy several coworkers share: list them, read one, change what one says once the user approved, share a coworker's skill into it, change who uses one, delete one.",
             "tools": [
                 "list_brain_skills",
                 "get_brain_skill",
+                "update_brain_skill",
                 "share_skill_to_brain",
                 "set_brain_skill_audience",
                 "delete_brain_skill"

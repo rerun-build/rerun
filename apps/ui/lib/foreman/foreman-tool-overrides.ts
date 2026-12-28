@@ -6,10 +6,11 @@ import type { ForemanToolDef } from './tool-defs'
 // enums as the account MCP server and the organizations API, with descriptions cut to what it does not
 // already read in its charter. Those other surfaces keep theirs: their clients read nothing else.
 // A description here is a whole replacement, an `append` goes after the server's own; a field path
-// (`setup.prompt`) names a nested property. A few tools come out longer than the server's: they carry a
-// rule the charter used to say, so it rides with the tool, even one sent on demand.
+// (`setup.prompt`) names a nested property, and `added` puts in a field only the Chief of Staff sends. A
+// few tools come out longer than the server's: they carry a rule the charter used to say, so it rides
+// with the tool, even one sent on demand.
 
-type Override = { description?: string; append?: string; fields: Record<string, string> }
+type Override = { description?: string; append?: string; fields: Record<string, string>; added?: Record<string, Schema> }
 
 const MODEL_PIN_FIELDS: Record<string, string> = {
     connectionId: 'The AI connection to run on, by its id from list_ai_connections.',
@@ -78,6 +79,12 @@ const OVERRIDES: Readonly<Record<string, Override>> = {
         append: 'test_trigger it after creating one.',
         fields: {},
     },
+    // RER-1765: asked to change a skill of the Brain, the Chief of Staff only had skill_edit, which refuses it.
+    update_brain_skill: {
+        append: 'The one way to change a skill of the Brain: skill_edit and skill_update refuse it. It changes for every coworker that uses it, so first call request_approval naming the skill and what changes, end your turn, and call it with userApproved: true only once they approved, never after a no. Who uses it and who may edit it stay as they are.',
+        fields: {},
+        added: { userApproved: { type: 'boolean', description: 'True only once the user approved this change with request_approval in this conversation.' } },
+    },
     upsert_schedule: {
         fields: {
             script: 'A shell command run as it is, with no model and no credit, for a fixed job that needs no judgement (a script, a backup, a sync) on the coworker whose files it runs; the team hears only of a failure.',
@@ -121,8 +128,9 @@ function propertyAt(schema: Schema, path: string[]): Schema | undefined {
     return rest.length === 0 || !next ? next : propertyAt(next, rest)
 }
 
-function withDescriptions(schema: Schema, fields: Record<string, string>): Schema {
+function withDescriptions(schema: Schema, fields: Record<string, string>, added: Record<string, Schema> = {}): Schema {
     const copy = structuredClone(schema)
+    if (Object.keys(added).length > 0) copy.properties = { ...copy.properties, ...structuredClone(added) }
     for (const [path, description] of Object.entries(fields)) {
         const property = propertyAt(copy, path.split('.'))
         if (!property) throw new Error(`No field ${path} to describe`)
@@ -185,7 +193,7 @@ export function forTheChiefOfStaff(def: ForemanToolDef): ForemanToolDef {
     const override = OVERRIDES[def.name]
     const own = withoutFieldsApart(def)
     if (!override) return own
-    return { ...own, description: describedAnew(own, override), inputSchema: withDescriptions(own.inputSchema as Schema, override.fields) }
+    return { ...own, description: describedAnew(own, override), inputSchema: withDescriptions(own.inputSchema as Schema, override.fields, override.added) }
 }
 
 export const FOREMAN_OVERRIDDEN_TOOL_NAMES: readonly string[] = Object.keys(OVERRIDES)

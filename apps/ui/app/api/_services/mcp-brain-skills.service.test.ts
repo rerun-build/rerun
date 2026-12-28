@@ -193,6 +193,18 @@ describe('update_brain_skill', () => {
         expect(mocks.updateBrainSkill).toHaveBeenCalledWith(conn, 'planning-qc', { body: 'New text.', description: undefined, author: 'user:ada@octo.test' })
     })
 
+    // RER-1765: the Chief of Staff changes the text of a skill, never who uses it nor who may edit it.
+    it('leaves who uses the skill and who may edit it as they were', async () => {
+        mocks.updateBrainSkill.mockResolvedValue({ ...skill({ boxes: [], coworkers: ['engine-beck'] }, ['engine-assistant']), body: 'New text.' })
+        const out = (await dispatchBrainSkillTool(ADMIN, 'update_brain_skill', { slug: 'planning-qc', body: 'New text.' })) as { skill: { editors: unknown } }
+        expect(out.skill.editors).toEqual([{ id: 'assistant', name: 'Assistant' }])
+        expect(mocks.updateBrainSkill).toHaveBeenCalledTimes(1)
+        expect(mocks.updateBrainSkill.mock.calls[0][2]).not.toHaveProperty('audience')
+        expect(mocks.updateBrainSkill.mock.calls[0][2]).not.toHaveProperty('editors')
+        expect(mocks.saveSkillAudience).not.toHaveBeenCalled()
+        expect(mocks.shareSkillToBrain).not.toHaveBeenCalled()
+    })
+
     it('signs with the brand when the staff of an organization changes it', async () => {
         mocks.updateBrainSkill.mockResolvedValue(skill(null))
         await dispatchBrainSkillTool({ ...ADMIN, organizationStaff: true }, 'update_brain_skill', { slug: 'planning-qc', description: 'Before a pour.' })

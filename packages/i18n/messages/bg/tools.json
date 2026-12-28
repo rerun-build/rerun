@@ -123,6 +123,7 @@
         "delete_skill": "Изтриване на умение",
         "list_brain_skills": "Умения в Brain",
         "get_brain_skill": "Четене на умение от Brain",
+        "update_brain_skill": "Промяна на умение в Brain",
         "share_skill_to_brain": "Споделяне на умение в Brain",
         "set_brain_skill_audience": "Кой ползва умение",
         "delete_brain_skill": "Изтриване на умение от Brain",

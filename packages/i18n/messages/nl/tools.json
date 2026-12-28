@@ -123,6 +123,7 @@
         "delete_skill": "Skill verwijderen",
         "list_brain_skills": "Skills van het Brain tonen",
         "get_brain_skill": "Skill van het Brain lezen",
+        "update_brain_skill": "Skill van het Brain bewerken",
         "share_skill_to_brain": "Skill delen met het Brain",
         "set_brain_skill_audience": "Kiezen wie een skill gebruikt",
         "delete_brain_skill": "Skill van het Brain verwijderen",
