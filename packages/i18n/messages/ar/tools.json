@@ -439,7 +439,10 @@
             "generate": "ينشئ موسيقى"
         },
         "image": {
-            "generate": "ينشئ صورة"
+            "generate": "ينشئ صورة",
+            "gpt": {
+                "generate": "ينشئ صورة GPT"
+            }
         }
     },
     "errors": {

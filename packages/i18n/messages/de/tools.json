@@ -439,7 +439,10 @@
             "generate": "Erstellt Musik"
         },
         "image": {
-            "generate": "Erstellt ein Bild"
+            "generate": "Erstellt ein Bild",
+            "gpt": {
+                "generate": "Erstellt ein GPT-Bild"
+            }
         }
     },
     "errors": {

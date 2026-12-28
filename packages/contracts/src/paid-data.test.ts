@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { billedMicrosOf, estimatePaidDataProviderCost, paidCallCostMicros, paidDataEntry, paidDataRouteMaxCostUsd, PAID_DATA_ROUTE_MAX_COST_FACTOR, readSpendQuote, usdToMicros } from './paid-data.js'
+import { billedMicrosOf, estimatePaidDataProviderCost, paidCallCostMicros, paidDataCapabilityDoc, paidDataEntry, paidDataRouteMaxCostUsd, paidGeneration, parsePaidDataParams, PAID_DATA_ROUTE_MAX_COST_FACTOR, readSpendQuote, usdToMicros } from './paid-data.js'
 
 const rowPrice = paidDataEntry('people.search').unitCostMicros
 const callPrice = paidDataEntry('people.email.find').unitCostMicros
@@ -26,6 +26,14 @@ describe('estimatePaidDataProviderCost', () => {
         expect(defaultLength.micros).toBe(paidDataEntry('video.generate').generate!.defaultSeconds! * paidDataEntry('video.generate').unitCostMicros)
     })
 
+    it('prices a GPT image at the quality asked, medium when it names none', () => {
+        const priced = (quality?: 'low' | 'medium' | 'high') => estimatePaidDataProviderCost({ calls: [{ capability: 'image.gpt.generate', count: 2, quality }] }).lines[0]!
+        expect(priced('low')).toMatchObject({ count: 2, units: 2, micros: 2 * 12_000 })
+        expect(priced('high').micros).toBe(2 * 128_000)
+        expect(priced().micros).toBe(2 * paidDataEntry('image.gpt.generate').unitCostMicros)
+        expect(priced('medium').micros).toBe(priced().micros)
+    })
+
     it('applies the multiplier per line, rounded to the micro, and sums the lines', () => {
         const estimate = estimatePaidDataProviderCost({ calls: [{ capability: 'people.search', count: 1, limit: 1 }, { capability: 'people.email.find', count: 1 }] }, 1.333)
         expect(estimate.lines.map(line => line.micros)).toEqual([Math.round(rowPrice * 1.333), Math.round(callPrice * 1.333)])
@@ -42,6 +50,33 @@ describe('the cost of one call', () => {
     it('caps what Treg may charge at a factor of the catalog cost, in dollars', () => {
         expect(paidDataRouteMaxCostUsd('people.search', {})).toBe((10 * rowPrice * PAID_DATA_ROUTE_MAX_COST_FACTOR) / 1_000_000)
         expect(usdToMicros(0.25)).toBe(250_000)
+    })
+
+    it('caps a GPT image at the price of the quality it asks', () => {
+        expect(paidCallCostMicros('image.gpt.generate', { quality: 'high' })).toBe(128_000)
+        expect(paidDataRouteMaxCostUsd('image.gpt.generate', { quality: 'low' })).toBe((12_000 * PAID_DATA_ROUTE_MAX_COST_FACTOR) / 1_000_000)
+    })
+})
+
+describe('a GPT image', () => {
+    const parse = (params: Record<string, unknown>) => parsePaidDataParams('image.gpt.generate', params)
+
+    it('asks Replicate for one PNG, with the defaults filled in', () => {
+        const parsed = parse({ prompt: 'A menu that reads "Brunch 12 €"', input_images: ['https://cdn.example.com/logo.png'] })
+        expect(parsed.ok && paidGeneration('image.gpt.generate')!.body(parsed.params)).toEqual({
+            input: { prompt: 'A menu that reads "Brunch 12 €"', quality: 'medium', aspect_ratio: '1:1', input_images: ['https://cdn.example.com/logo.png'], background: 'auto', number_of_images: 1, output_format: 'png' },
+        })
+    })
+
+    it('refuses a quality past high, several images and an image that is not a link', () => {
+        expect(parse({ prompt: 'a logo', quality: 'max' }).ok).toBe(false)
+        expect(parse({ prompt: 'a logo', number_of_images: 4 }).ok).toBe(false)
+        expect(parse({ prompt: 'a logo', input_images: ['logo.png'] }).ok).toBe(false)
+    })
+
+    it('says its price is the one of the default quality', () => {
+        expect(paidDataCapabilityDoc('image.gpt.generate', 1)).toMatch(/Billed per file made, about .+ each at the default settings/)
+        expect(paidDataCapabilityDoc('image.generate', 1)).not.toContain('at the default settings')
     })
 })
 

@@ -69,6 +69,7 @@ const CAPABILITY_ORIGINS: Partial<Record<PaidDataCapability, Brand>> = {
     'video.sound.generate': { name: 'Veo', domain: 'deepmind.google' },
     'music.generate': { name: 'Lyria', domain: 'deepmind.google' },
     'image.generate': { name: 'Flux', domain: 'bfl.ai' },
+    'image.gpt.generate': { name: 'GPT Image', domain: 'openai.com' },
 }
 
 // Resellers whose whole catalog is read from one platform, whatever group the call belongs to.

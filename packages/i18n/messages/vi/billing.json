@@ -838,7 +838,10 @@
                 "generate": "Bản nhạc"
             },
             "image": {
-                "generate": "Hình ảnh"
+                "generate": "Hình ảnh",
+                "gpt": {
+                    "generate": "Hình ảnh GPT"
+                }
             },
             "managed": {
                 "x": {

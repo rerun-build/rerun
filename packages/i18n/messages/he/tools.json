@@ -439,7 +439,10 @@
             "generate": "יוצר מוזיקה"
         },
         "image": {
-            "generate": "יוצר תמונה"
+            "generate": "יוצר תמונה",
+            "gpt": {
+                "generate": "יוצר תמונת GPT"
+            }
         }
     },
     "errors": {

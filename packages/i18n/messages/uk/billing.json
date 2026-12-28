@@ -838,7 +838,10 @@
                 "generate": "Музичні треки"
             },
             "image": {
-                "generate": "Зображення"
+                "generate": "Зображення",
+                "gpt": {
+                    "generate": "Зображення GPT"
+                }
             },
             "managed": {
                 "x": {

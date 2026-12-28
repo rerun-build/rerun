@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { paidDataRouteMaxCostUsd } from '@rerun/contracts'
 import { callTregCapability, pollTregGeneration, startTregGeneration } from './treg'
 
 const originalToken = process.env.TREG_API_TOKEN
@@ -242,6 +243,17 @@ describe('a generation', () => {
         await startTregGeneration('image.generate', { prompt: 'a logo', aspect_ratio: '1:1' }, { workspaceId: 1, agentId: null })
 
         expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ input: { prompt: 'a logo', aspect_ratio: '1:1', num_outputs: 1, output_format: 'png' } })
+    })
+
+    it('asks one GPT image in PNG, with a ceiling at the quality asked', async () => {
+        fetchMock.mockResolvedValue(answer({ id: 'p', status: 'starting' }, { cost: '128000' }))
+
+        await startTregGeneration('image.gpt.generate', { prompt: 'a poster that reads "Open"', quality: 'high', aspect_ratio: '2:3', background: 'auto' }, { workspaceId: 1, agentId: null })
+
+        const [url, init] = fetchMock.mock.calls[0]
+        expect(url).toBe('https://treg.to/call/replicate.image-gen.gpt-image-2-5-flare')
+        expect(JSON.parse(init.body)).toEqual({ input: { prompt: 'a poster that reads "Open"', quality: 'high', aspect_ratio: '2:3', background: 'auto', number_of_images: 1, output_format: 'png' } })
+        expect(init.headers['X-Treg-Route-Max-Cost']).toBe(paidDataRouteMaxCostUsd('image.gpt.generate', { quality: 'high' }).toFixed(4))
     })
 
     it('follows a task by its Treg call id until it is made, failed or still running', async () => {

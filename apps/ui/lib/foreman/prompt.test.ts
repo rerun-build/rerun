@@ -33,11 +33,14 @@ function stateWith(patch: Partial<ForemanState>): ForemanState {
 }
 
 describe('foremanEngineInstructions', () => {
-    it('knows that only a coworker on a ChatGPT connection can generate an image, and says who to hand it to', () => {
+    it('makes an image with paid data when it has it, a named model included, and otherwise hands it to a coworker on a ChatGPT connection', () => {
         const prompt = foremanEngineInstructions(stateWith({}))
-        expect(prompt).toContain('runs on a ChatGPT connection (provider codex) generates and edits images')
+        expect(prompt).toContain('with paid_data in your tools, make one yourself with its media group')
+        expect(prompt).toContain('always when the user names an image model (GPT Image, Flux)')
+        expect(prompt).not.toContain('You have no image tool')
+        expect(prompt).toContain('A coworker on a ChatGPT connection (provider codex) also makes and edits images')
         expect(prompt).toContain('hand it the request with send_message')
-        expect(prompt).toContain('Never tell the user that the ChatGPT plan only covers text')
+        expect(prompt).toContain('Never say the ChatGPT plan only covers text')
     })
 
     it('carries the coworker they agreed on and their correction, over what the interview heard first', () => {

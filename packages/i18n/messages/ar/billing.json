@@ -838,7 +838,10 @@
                 "generate": "مقطوعات موسيقية"
             },
             "image": {
-                "generate": "صور"
+                "generate": "صور",
+                "gpt": {
+                    "generate": "صور GPT"
+                }
             },
             "managed": {
                 "x": {

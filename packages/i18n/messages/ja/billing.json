@@ -838,7 +838,10 @@
                 "generate": "楽曲"
             },
             "image": {
-                "generate": "画像"
+                "generate": "画像",
+                "gpt": {
+                    "generate": "GPT 画像"
+                }
             },
             "managed": {
                 "x": {

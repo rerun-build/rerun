@@ -439,7 +439,10 @@
             "generate": "Creează muzică"
         },
         "image": {
-            "generate": "Creează o imagine"
+            "generate": "Creează o imagine",
+            "gpt": {
+                "generate": "Creează o imagine GPT"
+            }
         }
     },
     "errors": {

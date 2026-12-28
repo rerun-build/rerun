@@ -448,7 +448,10 @@
             "generate": "Making music"
         },
         "image": {
-            "generate": "Making an image"
+            "generate": "Making an image",
+            "gpt": {
+                "generate": "Making a GPT image"
+            }
         }
     },
     "errors": {

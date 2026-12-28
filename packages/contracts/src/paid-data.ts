@@ -5,6 +5,7 @@
 import { z } from 'zod'
 
 import { formatCreditsLabel } from './credits.js'
+import { GPT_IMAGE_QUALITIES, PAID_MEDIA_CATALOG, VIDEO_RESOLUTIONS } from './paid-data-media.js'
 import { unwrapToolOutputEnvelope } from './tool-output.js'
 
 const MICROS_PER_USD = 1_000_000
@@ -74,7 +75,7 @@ export type PaidGeneration = {
     defaultSeconds?: number
 }
 
-type CatalogEntry = {
+export type PaidDataCatalogEntry = {
     group: PaidDataGroup
     // The index line: the inputs it takes, then what it returns.
     summary: string
@@ -97,15 +98,6 @@ type CatalogEntry = {
     shownFields?: readonly string[]
     generate?: PaidGeneration
 }
-
-const prompt = text.max(2_000)
-const firstFrame = z.string().url().optional().describe('A public image URL the video starts from: the product photo, so the product looks like itself.')
-const replicateInput = (params: Record<string, unknown>) => ({ input: params })
-
-const VIDEO_RESOLUTIONS = ['480p', '720p', '1080p'] as const
-// Seedance 1 Lite, per second, as Treg reserves it: 720p is the catalog price.
-const SEEDANCE_SECOND_MICROS: Record<(typeof VIDEO_RESOLUTIONS)[number], number> = { '480p': 18_000, '720p': 36_000, '1080p': 72_000 }
-const seedanceSecondMicros = (params: Record<string, unknown>): number => SEEDANCE_SECOND_MICROS[params.resolution as keyof typeof SEEDANCE_SECOND_MICROS] ?? SEEDANCE_SECOND_MICROS['720p']
 
 export const PAID_DATA_CATALOG = {
     'people.search': {
@@ -668,67 +660,8 @@ export const PAID_DATA_CATALOG = {
         unitCostMicros: 3_000,
         label: 'Reddit posts',
     },
-    'video.generate': {
-        group: 'media',
-        summary: '(prompt, image, duration 4-12 s, resolution, aspect_ratio) a silent video shot from a description, Seedance 1 Lite. The default for video: cheap, up to 12 s a shot. Billed per second of video.',
-        params: z.strictObject({
-            prompt: prompt.describe('The shot: subject, action, camera move, light, style. Name the product the same way in every shot of one video.'),
-            image: firstFrame,
-            duration: z.number().int().min(4).max(12).default(5).describe('Seconds, 4 to 12.'),
-            resolution: z.enum(VIDEO_RESOLUTIONS).default('720p').describe('1080p costs twice 720p, 480p half.'),
-            aspect_ratio: z.enum(['16:9', '9:16', '1:1', '4:3', '3:4', '21:9']).default('16:9').describe('16:9 for a website or YouTube, 9:16 for Reels, TikTok and Stories, 1:1 for a feed.'),
-        }),
-        missField: 'media',
-        unit: 'second',
-        unitCostMicros: SEEDANCE_SECOND_MICROS['720p'],
-        unitCostMicrosFor: seedanceSecondMicros,
-        label: 'seconds of video',
-        generate: { endpoint: 'replicate.video-gen.seedance-1-lite', media: 'video', body: replicateInput, defaultSeconds: 5 },
-    },
-    'video.sound.generate': {
-        group: 'media',
-        summary: '(prompt, image, duration 4, 6 or 8 s, resolution, aspect_ratio, generate_audio) a video shot with its own synced sound (speech, sound effects, ambience), Veo 3.1 Fast. Four times the price of video.generate: only when a voice, synced sound or the best quality matters. Billed per second of video.',
-        params: z.strictObject({
-            prompt: prompt.describe('The shot, and what is heard in it: the words said, in quotes, and the sounds.'),
-            image: firstFrame,
-            duration: z.union([z.literal(4), z.literal(6), z.literal(8)]).default(8).describe('Seconds: 4, 6 or 8.'),
-            resolution: z.enum(['720p', '1080p']).default('1080p'),
-            aspect_ratio: z.enum(['16:9', '9:16']).default('16:9'),
-            generate_audio: z.boolean().default(true).describe('Leave it on: without sound, video.generate does the same for a quarter of the price.'),
-        }),
-        missField: 'media',
-        unit: 'second',
-        unitCostMicros: 150_000,
-        unitCostMicrosFor: params => (params.generate_audio === false ? 100_000 : 150_000),
-        label: 'seconds of video',
-        generate: { endpoint: 'replicate.video-gen.veo-3.1-fast', media: 'video', body: replicateInput, defaultSeconds: 8 },
-    },
-    'music.generate': {
-        group: 'media',
-        summary: '(prompt) a 30-second music track, MP3, Lyria 3: the soundtrack of a video, a jingle, a background loop.',
-        params: z.strictObject({
-            prompt: prompt.describe('Genre, mood, instruments, tempo, and "instrumental" or the lyrics to sing.'),
-        }),
-        missField: 'media',
-        unit: 'call',
-        unitCostMicros: 40_000,
-        label: 'music tracks',
-        generate: { endpoint: 'google-ai.music-gen.lyria-3-clip', query: { model: 'lyria-3-clip-preview' }, media: 'audio', body: params => ({ contents: [{ parts: [{ text: params.prompt }] }] }) },
-    },
-    'image.generate': {
-        group: 'media',
-        summary: '(prompt, aspect_ratio) one image from a description, PNG, Flux Schnell: a visual, a thumbnail, a first frame for a video.',
-        params: z.strictObject({
-            prompt: prompt.describe('Subject, setting, composition, light, style.'),
-            aspect_ratio: z.enum(['1:1', '16:9', '9:16', '4:5', '3:2', '2:3', '4:3', '3:4', '21:9']).default('1:1'),
-        }),
-        missField: 'media',
-        unit: 'call',
-        unitCostMicros: 3_000,
-        label: 'images',
-        generate: { endpoint: 'replicate.image-gen.flux-schnell', media: 'image', body: params => ({ input: { ...params, num_outputs: 1, output_format: 'png' } }) },
-    },
-} as const satisfies Record<string, CatalogEntry>
+    ...PAID_MEDIA_CATALOG,
+} as const satisfies Record<string, PaidDataCatalogEntry>
 
 export type PaidDataCapability = keyof typeof PAID_DATA_CATALOG
 
@@ -738,7 +671,7 @@ export function isPaidDataCapability(value: unknown): value is PaidDataCapabilit
     return typeof value === 'string' && Object.hasOwn(PAID_DATA_CATALOG, value)
 }
 
-export function paidDataEntry(capability: PaidDataCapability): CatalogEntry {
+export function paidDataEntry(capability: PaidDataCapability): PaidDataCatalogEntry {
     return PAID_DATA_CATALOG[capability]
 }
 
@@ -767,9 +700,9 @@ const GROUP_GUIDES: Partial<Record<PaidDataGroup, string>> = {
     media: [
         'How to make media:',
         '1. Frame it before request_spend: ask the user in one ask_user what the request leaves open and what changes the result or the price: where it goes (format: 16:9 site or YouTube, 9:16 Reels or TikTok, 1:1 feed), how long, the sound (a voice that speaks, ambience, music only, none), the style and tone, and the product visual (a public URL of its photo, or how it looks). Skip what the request already says.',
-        '2. Pick the model: video.generate for silent shots, the default; video.sound.generate only for a voice, synced sound or the best quality; music.generate for the soundtrack; image.generate for a still.',
+        '2. Pick the model: video.generate for silent shots, the default; video.sound.generate only for a voice, synced sound or the best quality; music.generate for the soundtrack; image.generate for a still, the default; image.gpt.generate only for text that must read right in the image, a precise brief, a transparent background, an edit of an existing image, or when the user asks for GPT Image by name.',
         '3. One shot is 12 s at most (8 s with sound). For a longer video, split it into shots that tell one story, with the same description of the product and the same style in every prompt, and make them in one step, side by side. Then join them on your computer with ffmpeg (sudo apt-get install -y ffmpeg when it is missing): concat the shots, lay the music under them, cut it to the length, fade it out at the end.',
-        '4. In request_spend, give each video capability its count of shots, as seconds the duration of each shot, and its resolution: the card prices the seconds at that resolution.',
+        '4. In request_spend, give each video capability its count of shots, as seconds the duration of each shot, and its resolution: the card prices the seconds at that resolution. Give image.gpt.generate its quality, which sets its price.',
         '5. Each call saves its file in generated-media/ and gives the path: show the final file to the user with card_file, never a path.',
     ].join('\n'),
 }
@@ -844,7 +777,7 @@ export function paidDataCapabilityDoc(capability: PaidDataCapability, multiplier
     const billing = {
         row: `Billed per row returned${each}, counted as "${entry.label}": limit sets how many.`,
         second: `Billed per second of video${each}${entry.unitCostMicrosFor ? ' at the default settings' : ''}, counted as "${entry.label}": duration sets how many. Billed only when the video is made.`,
-        call: entry.generate ? `Billed per file made${each}, counted as "${entry.label}". Billed only when it is made.` : `Billed per call${each}, counted as "${entry.label}".`,
+        call: entry.generate ? `Billed per file made${each}${entry.unitCostMicrosFor ? ' at the default settings' : ''}, counted as "${entry.label}". Billed only when it is made.` : `Billed per call${each}${entry.unitCostMicrosFor ? ' at the default settings' : ''}, counted as "${entry.label}".`,
     }[entry.unit]
     return [
         indexLine(capability, multiplier),
@@ -921,6 +854,7 @@ const plannedCallShape = {
     limit: z.number().int().min(1).max(100).optional().describe('For a capability billed per row (people.search, companies.search): the `limit` you will pass on each call.'),
     seconds: z.number().int().min(1).max(60).optional().describe('For a capability billed per second (video.generate): the `duration` you will pass on each call.'),
     resolution: z.enum(VIDEO_RESOLUTIONS).optional().describe('For a video: the `resolution` you will pass on each call, it sets the price.'),
+    quality: z.enum(GPT_IMAGE_QUALITIES).optional().describe('For image.gpt.generate: the `quality` you will pass on each call, it sets the price.'),
 }
 
 const plannedCallsSchema = z.array(z.object({ capability: z.enum(PAID_DATA_CAPABILITIES as [PaidDataCapability, ...PaidDataCapability[]]), ...plannedCallShape })).min(1)
@@ -958,8 +892,8 @@ export type SpendQuote = PaidDataEstimate & { creditLeftMicros: number }
 // a routed call costs whatever the provider that served it bills, so this only gives an order of
 // magnitude. The bill is always the real charge.
 export function estimatePaidDataProviderCost(input: PaidDataEstimateInput, multiplier = 1): PaidDataEstimate {
-    const lines = input.calls.map(({ capability, count, limit, seconds, resolution }) => {
-        const params = { limit, duration: seconds, resolution }
+    const lines = input.calls.map(({ capability, count, limit, seconds, resolution, quality }) => {
+        const params = { limit, duration: seconds, resolution, quality }
         const entry = paidDataEntry(capability)
         // Seconds would read as that many videos on the card, so a video counts its shots.
         const units = entry.unit === 'second' ? count : count * unitsOfCall(capability, params)

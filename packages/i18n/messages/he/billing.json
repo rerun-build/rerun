@@ -838,7 +838,10 @@
                 "generate": "קטעי מוזיקה"
             },
             "image": {
-                "generate": "תמונות"
+                "generate": "תמונות",
+                "gpt": {
+                    "generate": "תמונות GPT"
+                }
             },
             "managed": {
                 "x": {

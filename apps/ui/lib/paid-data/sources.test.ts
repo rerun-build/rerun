@@ -25,6 +25,11 @@ describe('paidDataSourceOf', () => {
         expect(paidDataSourceOf('companies.search', 'hunter.x.discover-companies')).toMatchObject({ name: 'Hunter', kind: 'vendor' })
     })
 
+    it('names the model that made a generation', () => {
+        expect(paidDataSourceOf('image.generate', 'replicate.image-gen.flux-schnell')).toMatchObject({ name: 'Flux', domain: 'bfl.ai' })
+        expect(paidDataSourceOf('image.gpt.generate', 'replicate.image-gen.gpt-image-2-5-flare')).toMatchObject({ name: 'GPT Image', domain: 'openai.com' })
+    })
+
     it('falls back to a generic provider for a reseller or an unknown vendor', () => {
         expect(paidDataSourceOf('people.search', 'crawl4ai.people.search')).toMatchObject({ name: 'Data provider', kind: 'generic', domain: null })
         expect(paidDataSourceOf('people.search', 'somenewvendor.people.search')).toMatchObject({ kind: 'generic' })

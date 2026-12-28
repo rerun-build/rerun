@@ -439,7 +439,10 @@
             "generate": "Maakt muziek"
         },
         "image": {
-            "generate": "Maakt een afbeelding"
+            "generate": "Maakt een afbeelding",
+            "gpt": {
+                "generate": "Maakt een GPT-afbeelding"
+            }
         }
     },
     "errors": {

@@ -838,7 +838,10 @@
                 "generate": "音樂曲目"
             },
             "image": {
-                "generate": "圖片"
+                "generate": "圖片",
+                "gpt": {
+                    "generate": "GPT 圖片"
+                }
             },
             "managed": {
                 "x": {

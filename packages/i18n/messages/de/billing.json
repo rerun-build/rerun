@@ -838,7 +838,10 @@
                 "generate": "Musikstücke"
             },
             "image": {
-                "generate": "Bilder"
+                "generate": "Bilder",
+                "gpt": {
+                    "generate": "GPT-Bilder"
+                }
             },
             "managed": {
                 "x": {

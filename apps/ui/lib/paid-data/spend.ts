@@ -50,6 +50,7 @@ const CAPABILITY_ICON: Partial<Record<PaidDataCapability, LucideIcon>> = {
     'video.sound.generate': Clapperboard,
     'music.generate': Music,
     'image.generate': ImageIcon,
+    'image.gpt.generate': ImageIcon,
 }
 
 export function paidDataIcon(capability: PaidDataCapability): LucideIcon {

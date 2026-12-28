@@ -969,7 +969,10 @@
                 "generate": "Music tracks"
             },
             "image": {
-                "generate": "Images"
+                "generate": "Images",
+                "gpt": {
+                    "generate": "GPT images"
+                }
             },
             "managed": {
                 "x": {

@@ -838,7 +838,10 @@
                 "generate": "Музикални парчета"
             },
             "image": {
-                "generate": "Изображения"
+                "generate": "Изображения",
+                "gpt": {
+                    "generate": "GPT изображения"
+                }
             },
             "managed": {
                 "x": {

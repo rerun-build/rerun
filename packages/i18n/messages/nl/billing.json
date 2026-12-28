@@ -838,7 +838,10 @@
                 "generate": "Muzieknummers"
             },
             "image": {
-                "generate": "Afbeeldingen"
+                "generate": "Afbeeldingen",
+                "gpt": {
+                    "generate": "GPT-afbeeldingen"
+                }
             },
             "managed": {
                 "x": {

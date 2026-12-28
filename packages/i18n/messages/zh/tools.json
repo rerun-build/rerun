@@ -439,7 +439,10 @@
             "generate": "正在生成音乐"
         },
         "image": {
-            "generate": "正在生成图片"
+            "generate": "正在生成图片",
+            "gpt": {
+                "generate": "正在生成 GPT 图片"
+            }
         }
     },
     "errors": {

@@ -838,7 +838,10 @@
                 "generate": "Müzik parçaları"
             },
             "image": {
-                "generate": "Görseller"
+                "generate": "Görseller",
+                "gpt": {
+                    "generate": "GPT görselleri"
+                }
             },
             "managed": {
                 "x": {

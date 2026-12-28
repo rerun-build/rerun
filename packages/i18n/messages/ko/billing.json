@@ -838,7 +838,10 @@
                 "generate": "음악 트랙"
             },
             "image": {
-                "generate": "이미지"
+                "generate": "이미지",
+                "gpt": {
+                    "generate": "GPT 이미지"
+                }
             },
             "managed": {
                 "x": {
