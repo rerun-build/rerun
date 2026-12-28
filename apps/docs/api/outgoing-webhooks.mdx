@@ -233,4 +233,17 @@ A self-hosted install can allow them with `RERUN_WEBHOOKS_PRIVATE_URLS=on`, to p
 - `machine.alert` and `machine.recovered` watch the disk of the machine, at 80 % and 95 %. They are sent where Rerun measures the disk, on Rerun Cloud.
 - `credit.*` concern the Rerun credit, on Rerun Cloud.
 - The Chief of Staff sends no events: webhooks follow the coworkers.
-- A request (`approval.requested`, `question.asked`…) carries the id of the tool call in `request.id`. The answer that closes it (`approval.approved`, `question.answered`…) carries the conversation in `answer.conversation_id`.
+- A request (`approval.requested`, `question.asked`…) carries the id of the tool call in `request.id`. The answer that closes it (`approval.approved`, `approval.refused`, `question.answered`, `spend.answered`, `credential.provided`, `takeover.ended`) carries the same id in `answer.request_id`, the conversation in `answer.conversation_id` and the member who answered in `answer.by`.
+- `answer.source` says how the answer was given: `app` (a button of a card on the web or desktop app, in Slack or in Telegram), `mobile` (the mobile app), `api` (`answer_card` from an API key or an MCP client), `run` (the Chief of Staff answering for a member), or `chat`: a message in the shape of an answer that no card's button sent, typed or pasted in the chat, or sent from an older version of the mobile app. A `chat` answer has an `answer.request_id` of `null`. A message written in your own words sends no answer event.
+
+```json
+"answer": {
+  "kind": "approval",
+  "decisions": [{ "action": "Roll back the release to v2.4.1", "decision": "approved" }],
+  "request_id": "toolu_01HcV7…",
+  "source": "mobile",
+  "by": { "id": "8a2e…", "name": "Ada" },
+  "conversation_id": "s_42ab",
+  "url": "https://app.rerun.build/?agent=6f1c…&session=s_42ab"
+}
+```

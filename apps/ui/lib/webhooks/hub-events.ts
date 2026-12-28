@@ -1,4 +1,4 @@
-import { isRecord, parseHitlReply, webhookEventOfReply, type MessageAuthor } from '@rerun/contracts'
+import { isRecord, parseHitlReply, webhookEventOfReply, type MessageAuthor, type WebhookAnswerSource } from '@rerun/contracts'
 
 import { coworkerRowIdsOf, workspaceActor } from '@/app/api/_auth/access'
 
@@ -60,9 +60,12 @@ export function emitScheduleFiredInConversation(workspaceId: number, event: Engi
     return emitAboutCoworker({ workspaceId, engineAgentId: event.agentId }, (origin, agentId) => scheduleFiredInConversation(event, agentId, origin))
 }
 
+type ReplyWebhook = { workspaceId: number | undefined; engineAgentId: string; engineSessionId: string | undefined; text: string; author?: MessageAuthor; requestId: string | null; source: WebhookAnswerSource }
+
 // A person answering what a coworker asked for: the text sent back is the protocol the engine reads,
-// so it says which request it closes and how.
-export async function emitReplyWebhook({ workspaceId, engineAgentId, engineSessionId, text, author }: { workspaceId: number | undefined; engineAgentId: string; engineSessionId: string | undefined; text: string; author?: MessageAuthor }): Promise<void> {
+// so it says how. `requestId` is the card's tool call, the `request.id` of the event that asked, when
+// a card's button sent the answer: a text of the same shape typed in the chat names none.
+export async function emitReplyWebhook({ workspaceId, engineAgentId, engineSessionId, text, author, requestId, source }: ReplyWebhook): Promise<void> {
     try {
         const reply = parseHitlReply(text)
         const type = reply ? webhookEventOfReply(reply) : null
@@ -74,8 +77,8 @@ export async function emitReplyWebhook({ workspaceId, engineAgentId, engineSessi
         await emitWebhookEvent(workspaceId, {
             type,
             agentId: agent.id,
-            dedupKey: `ans:${engineSessionId}:${Date.now()}`,
-            data: { answer: { kind, ...answer, by: author ? { id: author.id, name: author.name ?? null } : null, conversation_id: engineSessionId, url: conversationUrl(origin, agent.id, engineSessionId) } },
+            dedupKey: requestId ? `ans:${requestId}` : `ans:${engineSessionId}:${Date.now()}`,
+            data: { answer: { kind, ...answer, request_id: requestId, source, by: author ? { id: author.id, name: author.name ?? null } : null, conversation_id: engineSessionId, url: conversationUrl(origin, agent.id, engineSessionId) } },
         })
     } catch (err) {
         console.error('[webhooks] failed to emit an answer', err)

@@ -1,5 +1,6 @@
 // Outgoing webhooks: the events a workspace can have Rerun POST to its own URL. The ids are a public
 // protocol read by other people's servers, so an event is added, never renamed nor removed.
+import type { AuditSource } from './audit.js'
 import type { HitlKind, HitlReply } from './chat-hitl.js'
 
 export const WEBHOOK_EVENT_GROUPS = [
@@ -88,6 +89,11 @@ const REQUESTED_BY_KIND: Partial<Record<HitlKind, WebhookEventType>> = {
 export function webhookEventOfRequest(kind: HitlKind): WebhookEventType | null {
     return REQUESTED_BY_KIND[kind] ?? null
 }
+
+// How an answer was given, in `answer.source`: where the audit log says a card's button was pressed,
+// or `chat` for a text in the shape of an answer that no card's button sent (typed, pasted, or an app
+// older than the button naming its card). Kept apart from the audit's sources, which the engine checks.
+export type WebhookAnswerSource = AuditSource | 'chat'
 
 // The event a person's answer to a pending request stands for. Closing a block without answering
 // counts for a question (the run goes on without it) and a takeover (the computer is handed back);

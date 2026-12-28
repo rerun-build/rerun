@@ -91,7 +91,7 @@ async function actorOf(workspaceId: number, by: AuditBy): Promise<AuditActor> {
 
 // A coworker calls the hub with its engine id, the mobile app names itself, and the rest is the app.
 // A call with no request around it (a task) reads as the app too.
-async function requestSource(): Promise<AuditSource> {
+export async function auditSourceOfRequest(): Promise<AuditSource> {
     const marked = auditCall.getStore()?.source
     if (marked) return marked
     try {
@@ -109,7 +109,7 @@ const fit = <T extends string | null | undefined>(text: T): T => (typeof text ==
 // Never throws and never holds the action back: an engine that does not answer loses the line, and says so in the logs.
 export async function recordAudit(workspaceId: number, by: AuditAuthor, { about, target, ...entry }: AuditEntry): Promise<void> {
     try {
-        const [source, actor, coworker, conn] = await Promise.all([requestSource(), Promise.resolve(by).then(resolved => actorOf(workspaceId, resolved)), about ? coworkerOf(workspaceId, about) : null, getWorkspaceConnection(workspaceId)])
+        const [source, actor, coworker, conn] = await Promise.all([auditSourceOfRequest(), Promise.resolve(by).then(resolved => actorOf(workspaceId, resolved)), about ? coworkerOf(workspaceId, about) : null, getWorkspaceConnection(workspaceId)])
         const box = entry.box !== undefined ? entry.box : (coworker?.box ?? null)
         await recordAuditEvent(conn, { ...entry, target: fit(target ?? coworker?.name ?? ''), before: fit(entry.before), after: fit(entry.after), box: fit(box), actor, source })
     } catch (err) {

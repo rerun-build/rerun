@@ -506,8 +506,8 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                                         active={active}
                                         site={screenSite(messages, takeoverAsk?.request.url ?? null)}
                                         takeoverAsk={takeoverAsk}
-                                        onTakeoverDone={summary => sendMessage({ text: summary })}
-                                        onTakeoverSkip={() => sendMessage({ text: HITL_CANCELLED.takeover })}
+                                        onTakeoverDone={summary => sendMessage({ text: summary }, takeoverAsk ? { body: { answering: takeoverAsk.callId } } : undefined)}
+                                        onTakeoverSkip={() => sendMessage({ text: HITL_CANCELLED.takeover }, takeoverAsk ? { body: { answering: takeoverAsk.callId } } : undefined)}
                                         scroller={scroller}
                                         floatingHost={chatRoot}
                                         arriveRef={takeoverAsk ? pendingHitlRef : undefined}

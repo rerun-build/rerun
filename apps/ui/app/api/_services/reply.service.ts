@@ -101,7 +101,7 @@ export async function replyAs(actor: UserActor, author: MessageAuthor, sessionId
         if (waitingAs) await updateSessionStatus(session.sessionId, waitingAs)
     }
     const engineSessionId = session.engineSessionId
-    const send = () => startChat(target.conn, target.engineAgentId, { sessionId: engineSessionId, message: text, author, ...person, ...(privateSetup ? { privateSetup } : {}) }, QUEUED_RETRY_DELAYS_MS)
+    const send = () => startChat(target.conn, target.engineAgentId, { sessionId: engineSessionId, message: text, author, ...person, ...(privateSetup ? { privateSetup } : {}) }, QUEUED_RETRY_DELAYS_MS, { answering: pending?.toolCallId })
     const response = await startPastDepartedApprover(target.conn, target.engineAgentId, send).catch(async error => {
         await giveBack()
         throw error

@@ -1,13 +1,13 @@
 import { serializeApprovalDecisions } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-const mocks = vi.hoisted(() => ({ chat: vi.fn(), recordAudit: vi.fn(async () => {}), selectMaybeSingle: vi.fn<(...query: unknown[]) => Promise<{ data: { kind: string } | null; error: null }>>(async () => ({ data: null, error: null })) }))
+const mocks = vi.hoisted(() => ({ chat: vi.fn(), recordAudit: vi.fn(async () => {}), emitReplyWebhook: vi.fn(async () => {}), auditSourceOfRequest: vi.fn(async () => 'mobile'), selectMaybeSingle: vi.fn<(...query: unknown[]) => Promise<{ data: { kind: string } | null; error: null }>>(async () => ({ data: null, error: null })) }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle: mocks.selectMaybeSingle }))
 vi.mock('@/lib/engine/client', () => ({ chat: mocks.chat }))
 vi.mock('@/lib/brand/connection', () => ({ offersTeamRequests: vi.fn(async () => false) }))
-vi.mock('@/lib/webhooks/hub-events', () => ({ emitReplyWebhook: vi.fn(async () => {}) }))
-vi.mock('@/app/api/_services/audit.service', () => ({ recordAudit: mocks.recordAudit }))
+vi.mock('@/lib/webhooks/hub-events', () => ({ emitReplyWebhook: mocks.emitReplyWebhook }))
+vi.mock('@/app/api/_services/audit.service', () => ({ recordAudit: mocks.recordAudit, auditSourceOfRequest: mocks.auditSourceOfRequest }))
 
 const { startChat } = await import('./start-chat')
 
@@ -41,6 +41,19 @@ describe('an answer to a card', () => {
         mocks.chat.mockResolvedValue(new Response('busy', { status: 500 }))
         await startChat(conn, 'eng-nova', { message: decisions, author: { id: 'u1' } }, null)
         expect(mocks.recordAudit).not.toHaveBeenCalled()
+    })
+})
+
+describe('the webhook of an answer (RER-1775)', () => {
+    it("names the card whose button sent it, and where it was pressed", async () => {
+        await startChat(conn, 'eng-nova', { message: decisions, sessionId: 'eng-session', author: { id: 'u1' } }, null, { answering: 'call-1' })
+        expect(mocks.emitReplyWebhook).toHaveBeenCalledWith(expect.objectContaining({ engineSessionId: 'eng-session', requestId: 'call-1', source: 'mobile' }))
+    })
+
+    it('reads a text no card named as typed in the chat', async () => {
+        await startChat(conn, 'eng-nova', { message: decisions, sessionId: 'eng-session', author: { id: 'u1' } }, null)
+        expect(mocks.emitReplyWebhook).toHaveBeenCalledWith(expect.objectContaining({ requestId: null, source: 'chat' }))
+        expect(mocks.auditSourceOfRequest).not.toHaveBeenCalled()
     })
 })
 

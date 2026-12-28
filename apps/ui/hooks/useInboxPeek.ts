@@ -68,7 +68,7 @@ export function useInboxPeek({ agentId, sessionId, engineSessionId }: InboxPeekT
             if (fresh?.pending?.toolCallId !== peek.peek.pending.toolCallId) return 'stale'
             // The Chief of Staff's picker knows no conversation: its pick covers the agent (see useAgentModel).
             if (agentId === FOREMAN_AGENT_ID) return sendForemanThreadMessage({ sessionId: peek.sessionId, text, model: readAgentModel(agentId) })
-            return sendSessionMessage({ agentId, sessionId: peek.sessionId, text, model: readAgentModel(agentId, peek.sessionId) })
+            return sendSessionMessage({ agentId, sessionId: peek.sessionId, text, model: readAgentModel(agentId, peek.sessionId), answering: peek.peek.pending.toolCallId })
         },
         [agentId, peek]
     )

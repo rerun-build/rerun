@@ -30,6 +30,12 @@ describe('sendSessionMessage', () => {
         expect(cancel).toHaveBeenCalled()
     })
 
+    it("names the card a button answers", async () => {
+        const fetchMock = respondWith(new Response('ok'))
+        await sendSessionMessage({ ...ARGS, answering: 'call-1' })
+        expect(JSON.parse((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string)).toMatchObject({ answering: 'call-1' })
+    })
+
     it('reads a conversation still running as busy', async () => {
         respondWith(Response.json({ error: 'run_in_flight' }, { status: 409 }))
         expect(await sendSessionMessage(ARGS)).toBe('busy')

@@ -312,7 +312,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
         return answering ? chat.send(text, files, { answering }) : chat.send(text, files)
     }
 
-    const takeover = useTakeoverRequest(coworker.id, coworker.name, takeoverPending, text => send(text))
+    const takeover = useTakeoverRequest(coworker.id, coworker.name, takeoverPending, text => send(text, undefined, isForeman || !takeoverPending ? undefined : takeoverPending.toolCallId))
     const takeControl = () => {
         if (takeover) return takeover.onOpen()
         setPendingDesktopOpen({ agentId: coworker.id, name: coworker.name })

@@ -1,6 +1,6 @@
 import { ORGANIZATION_AUTHOR_ID, SESSION_ARCHIVED, parseApprovalDecisions, sleep, type MessageAuthor } from '@rerun/contracts'
 
-import { recordAudit, type AuditAuthor, type AuditBy } from '@/app/api/_services/audit.service'
+import { auditSourceOfRequest, recordAudit, type AuditAuthor, type AuditBy } from '@/app/api/_services/audit.service'
 import { offersTeamRequests } from '@/lib/brand/connection'
 import { chat } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
@@ -20,7 +20,9 @@ export const QUEUED_RETRY_DELAYS_MS = [250, 500, 1_000, 1_500, 2_500, 4_000, 4_0
 // `signal`: the request of the client that sent the message. Once that client is gone (the app left the
 // screen, a stop), the retries end: it puts the message back in its queue, and a run started behind its
 // back would answer the same message a second time (RER-1768).
-export async function startChat(conn: EngineConnection, engineAgentId: string, chatParams: ChatParams, delays: readonly number[] | null, { auditBy, signal }: { auditBy?: AuditAuthor; signal?: AbortSignal } = {}): Promise<Response> {
+// `answering`: the tool call of the card whose button sent the message, checked by the caller against
+// the card the conversation waits on.
+export async function startChat(conn: EngineConnection, engineAgentId: string, chatParams: ChatParams, delays: readonly number[] | null, { auditBy, signal, answering }: { auditBy?: AuditAuthor; signal?: AbortSignal; answering?: string | null } = {}): Promise<Response> {
     const params = { ...chatParams, teamRequests: await offersTeamRequests(conn), ...((await inGeneral(chatParams.sessionId)) ? { general: true } : {}) }
     let res = await chat(conn, engineAgentId, params)
     for (const delay of delays ?? []) {
@@ -32,7 +34,8 @@ export async function startChat(conn: EngineConnection, engineAgentId: string, c
     }
     // Every answer to a card goes through here, from the web, the app and the API alike.
     if (res.ok) {
-        void emitReplyWebhook({ workspaceId: conn.workspaceId, engineAgentId, engineSessionId: chatParams.sessionId, text: chatParams.message, author: chatParams.author })
+        const source = answering ? await auditSourceOfRequest() : 'chat'
+        void emitReplyWebhook({ workspaceId: conn.workspaceId, engineAgentId, engineSessionId: chatParams.sessionId, text: chatParams.message, author: chatParams.author, requestId: answering ?? null, source })
         const by = chatParams.author ? authorOf(chatParams.author) : auditBy
         if (conn.workspaceId && by) recordDecisions(conn.workspaceId, engineAgentId, chatParams.message, by)
     }

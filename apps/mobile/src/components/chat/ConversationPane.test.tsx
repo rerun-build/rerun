@@ -34,6 +34,7 @@ const mockQueue = { queue: [] as QueuedMessage[], restoredIds: [] as string[], l
 const mockDrafts = new Map<string, string>()
 const mockUploadChatFile = jest.fn((..._args: unknown[]) => Promise.resolve(''))
 const mockReturnKey = { press: () => {} }
+const mockTakeover: { answer: ((text: string) => void) | null } = { answer: null }
 
 jest.mock('@/chat/useCoworkerChat', () => {
     const { useState } = jest.requireActual<typeof import('react')>('react')
@@ -73,7 +74,7 @@ jest.mock('@/components/chat/hitl/HitlBlock', () => {
         UnknownCallBlock: ({ call }: { call: { toolName: string } }) => createElement(Text, { testID: 'unknown-call' }, call.toolName),
     }
 })
-jest.mock('@/components/chat/hitl/widgets', () => ({ HITL_WIDGETS: { question: { maxVersion: 2, render: () => null } } }))
+jest.mock('@/components/chat/hitl/widgets', () => ({ HITL_WIDGETS: { question: { maxVersion: 2, render: () => null }, takeover: { maxVersion: 1, render: () => null } } }))
 jest.mock('@/components/chat/RunStatus', () => {
     const { createElement } = jest.requireActual<typeof import('react')>('react')
     const { Text } = jest.requireActual<typeof import('react-native')>('react-native')
@@ -128,7 +129,12 @@ jest.mock('@/components/chat/screen/useAgentScreen', () => {
     const screen = { status: 'idle', uri: null, attachWebView: () => {}, onMessage: () => {}, frames: null, mirror: () => {} }
     return { useAgentScreen: () => screen }
 })
-jest.mock('@/components/chat/screen/useTakeoverRequest', () => ({ useTakeoverRequest: () => undefined }))
+jest.mock('@/components/chat/screen/useTakeoverRequest', () => ({
+    useTakeoverRequest: (_agentId: string, _name: string, _pending: unknown, onAnswer: (text: string) => void) => {
+        mockTakeover.answer = onAnswer
+        return undefined
+    },
+}))
 jest.mock('@/notifications/push', () => ({ askForPushOnce: async () => {}, setConversationOnScreen: () => {} }))
 jest.mock('@/api/uploads', () => ({ uploadChatFile: (...args: unknown[]) => mockUploadChatFile(...args), uploadVoiceRecording: jest.fn(async () => 'chat/voice.m4a'), transcribeRecording: jest.fn(async () => 'How far along are you?') }))
 // The real composer, its props kept: a recording cannot run in Jest, so the test drives its sender.
@@ -365,6 +371,15 @@ describeOnIos('a block that waits on an answer', () => {
         await fireEvent.press(screen.getByTestId('hitl-answer'))
         // It names its card: the hub refuses it once answered elsewhere (RER-1510).
         expect(mockChat.send).toHaveBeenCalledWith('Yes, the Pro plan', undefined, { answering: 'call-1' })
+    })
+
+    // RER-1775: its takeover.ended webhook carries the card's request_id.
+    it('answers a takeover naming its card', async () => {
+        const takingOver: UIMessage = { id: 'a4', role: 'assistant', parts: [{ type: 'tool-request_takeover', toolCallId: 'call-3', state: 'input-available', input: { url: 'https://shop.test/login', reason: 'Sign in' } } as never] }
+        chatIs({ messages: [...conversation, takingOver] })
+        await openPane({ status: 'awaiting_approval' })
+        await act(async () => mockTakeover.answer?.('Handed back'))
+        expect(mockChat.send).toHaveBeenCalledWith('Handed back', undefined, { answering: 'call-3' })
     })
 
     it('closes and stops the run when dismissed', async () => {

@@ -67,6 +67,7 @@ describe('replyToConversation', () => {
         expect(agentId).toBe('engine-agent')
         expect(params).toMatchObject({ sessionId: 'engine-session', author: { id: 'me' } })
         expect(params.message).toContain('1. **APPROVED** — Send 12 emails')
+        expect(engineChat.mock.calls[0][4]).toEqual({ answering: 'call-1' })
         expect(recordMessageSent).toHaveBeenCalledWith('conv-1', expect.objectContaining({ userId: 'me' }), params.message)
     })
 
@@ -105,6 +106,7 @@ describe('replyToConversation', () => {
         status = 'idle'
         await replyToConversation(ctx, 'conv-1', { action: 'reply', text: 'Now the Spanish one' })
         expect(engineChat.mock.calls[0][2].message).toBe('Now the Spanish one')
+        expect(engineChat.mock.calls[0][4]).toEqual({ answering: undefined })
     })
 
     it('says the coworker is still busy once the queue gave up, without recording anything', async () => {

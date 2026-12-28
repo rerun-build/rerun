@@ -75,6 +75,16 @@ describe('useInboxPeek', () => {
         expect(seen.peek.state).toBe('ready')
     })
 
+    it("answers a coworker's card naming it, so its webhook says which request it closes (RER-1775)", async () => {
+        mocks.peekPendingRequestAction.mockResolvedValue(approvalPeek('call-7'))
+        mocks.sendSessionMessage.mockResolvedValue('sent')
+        await render('closer')
+        await act(async () => {
+            await seen.answer('APPROVED')
+        })
+        expect(mocks.sendSessionMessage).toHaveBeenCalledWith({ agentId: 'closer', sessionId: 'session-1', text: 'APPROVED', model: {}, answering: 'call-7' })
+    })
+
     it('reads again when the conversation has moved, even if it never stopped waiting', async () => {
         mocks.peekPendingRequestAction.mockResolvedValueOnce(approvalPeek('call-1')).mockResolvedValueOnce(approvalPeek('call-2'))
         await render('closer', true, '2026-11-17T10:00:00Z')

@@ -11,6 +11,7 @@ import { fakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { AppError } from '@/lib/i18n/action-error'
+import { emitReplyWebhook } from '@/lib/webhooks/hub-events'
 import { POST } from './route'
 
 vi.mock('@/lib/i18n/request-locale', () => ({ requestTimeZone: vi.fn(async () => 'Europe/Paris') }))
@@ -39,6 +40,7 @@ vi.mock('@/lib/ai/generate-title', () => ({ generateSessionTitle: vi.fn().mockRe
 vi.mock('@/lib/workspace/ai-data.server', () => ({ workspaceAiRegion: vi.fn(async () => 'eu'), aiHelperOn: vi.fn(async () => true) }))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/engine/client', () => ({ chat: vi.fn(), reconnectRun: vi.fn(), cancelRun: vi.fn().mockResolvedValue(undefined), supportsMessageEdit: vi.fn() }))
+vi.mock('@/lib/webhooks/hub-events', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/webhooks/hub-events')>()), emitReplyWebhook: vi.fn(async () => {}) }))
 
 const busy = () => Response.json({ runId: 'run-1', startedAt: null }, { status: 409 })
 const streaming = (runId: string, sessionId = 'engine-session') => new Response('data: {}\n\n', { headers: { 'Content-Type': 'text/event-stream', 'x-run-id': runId, 'x-session-id': sessionId } })
@@ -196,6 +198,34 @@ describe('POST /api/chat', () => {
 
             expect(cardNoLongerWaits).not.toHaveBeenCalled()
             expect(engine.chat).toHaveBeenCalledTimes(2)
+        })
+
+        // RER-1775: the webhook names only a card the route checked.
+        it('names the card it checked to the webhook of the answer', async () => {
+            vi.mocked(engine.chat).mockImplementation(async () => streaming('run-6'))
+
+            await settle(POST(request(answer)))
+
+            expect(emitReplyWebhook).toHaveBeenCalledWith(expect.objectContaining({ requestId: 'call-1' }))
+        })
+
+        it('names no card for a reply asked again, which skips the check', async () => {
+            vi.mocked(engine.chat).mockImplementation(async () => streaming('run-7'))
+
+            await settle(POST(request({ ...answer, replaceFrom: 'engine-row-1' })))
+
+            expect(emitReplyWebhook).toHaveBeenCalledWith(expect.objectContaining({ requestId: null, source: 'chat' }))
+        })
+
+        it('names no card for an answer taken to a General reset meanwhile', async () => {
+            vi.mocked(getExistingSession).mockResolvedValue({ sessionId: SESSION, agentId: 'agent', engineSessionId: 'engine-session', archived: true, formerGeneral: true })
+            vi.mocked(findGeneralSession).mockResolvedValue({ id: 'general-row', engineSessionId: 'engine-general' })
+            vi.mocked(engine.chat).mockImplementation(async () => streaming('run-8', 'engine-general'))
+
+            await settle(POST(request(answer)))
+
+            expect(cardNoLongerWaits).not.toHaveBeenCalled()
+            expect(emitReplyWebhook).toHaveBeenCalledWith(expect.objectContaining({ engineSessionId: 'engine-general', requestId: null }))
         })
     })
 

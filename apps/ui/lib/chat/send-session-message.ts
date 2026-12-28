@@ -3,18 +3,19 @@ import { discardBody } from '@/lib/net/discard-body'
 
 export type SendSessionMessageResult = 'sent' | 'busy' | 'failed'
 
-type SendSessionMessageArgs = { agentId: string; sessionId: string; text: string; model?: ModelSelection }
+// `answering`: the tool call of the card the text answers, when a card's button sent it.
+type SendSessionMessageArgs = { agentId: string; sessionId: string; text: string; model?: ModelSelection; answering?: string }
 
 // Posts a message to a conversation without showing its answer: the same route as the chat, whose
 // stream is let go once the run has started. The engine runs it to the end on its own, and the chat
 // attaches to it when the conversation is opened. Sent as `queued`: a conversation still busy
 // answers `run_in_flight` rather than having this text dropped behind a run already under way.
-export async function sendSessionMessage({ agentId, sessionId, text, model }: SendSessionMessageArgs): Promise<SendSessionMessageResult> {
+export async function sendSessionMessage({ agentId, sessionId, text, model, answering }: SendSessionMessageArgs): Promise<SendSessionMessageResult> {
     try {
         const res = await fetch('/api/chat', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ agentId, sessionId, text, connectionId: model?.connectionId, model: model?.model, effort: model?.effort, queued: true }),
+            body: JSON.stringify({ agentId, sessionId, text, connectionId: model?.connectionId, model: model?.model, effort: model?.effort, queued: true, ...(answering && { answering }) }),
         })
         discardBody(res)
         if (res.ok) return 'sent'
