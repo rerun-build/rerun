@@ -20,7 +20,7 @@ import {
     KIMI_LIMIT,
     KIMI_MODEL_NOT_IN_PLAN,
     KIMI_NO_PLAN,
-    OPENAI_API_CREDITS,
+    isOpenaiApiCredits,
     OPENCODE_CREDITS_USED_UP,
     OPENCODE_GO_LIMIT,
     OPENCODE_PRIVACY_REFUSAL,
@@ -61,8 +61,29 @@ export const SUBSCRIPTION_PLAN_PROVIDERS = { claude: 'claude', anthropic: 'anthr
 
 // Claude appends " · resets 6:50pm (UTC)", Codex ends on "or try again at 4:44 PM.".
 function resetTimeOf(message: string): string | undefined {
-    const time = /· resets ([^·]+)/i.exec(message)?.[1] ?? /try again at (.+?)\.?$/i.exec(message)?.[1]
+    const time = /· resets ([^·]+)/i.exec(message)?.[1] ?? retryTimeOf(message)
     return time?.trim() || undefined
+}
+
+// "try again at <time>" ends the message, on its last line: the time is what follows, without a closing period.
+function retryTimeOf(message: string): string | undefined {
+    const lastLine = message.slice(Math.max(...['\n', '\r', '\u2028', '\u2029'].map(lineBreak => message.lastIndexOf(lineBreak))) + 1)
+    const said = /try again at /i.exec(lastLine)
+    if (!said) return undefined
+    const time = lastLine.slice(said.index + said[0].length)
+    return time.length > 1 && time.endsWith('.') ? time.slice(0, -1) : time || undefined
+}
+
+const MODEL_LABEL_CHARACTER = /[\w.\- ]/
+
+// The label is the run of name characters right before the first " requires usage credits" that has one.
+function labelRequiringCredits(message: string): string | undefined {
+    for (const { index } of message.matchAll(/ requires usage credits/gi)) {
+        let start = index
+        while (start > 0 && MODEL_LABEL_CHARACTER.test(message[start - 1])) start--
+        if (start < index) return message.slice(start, index)
+    }
+    return undefined
 }
 
 function withReset(limit: SubscriptionLimit, message: string): SubscriptionLimit {
@@ -73,7 +94,7 @@ function withReset(limit: SubscriptionLimit, message: string): SubscriptionLimit
 // Claude names the model by its label ("Fable 5.1 requires usage credits"), Codex by its id
 // ("The 'gpt-6-astra' model is not supported", "The model `gpt-5.5` does not exist").
 function modelNotInPlan(message: string): string | undefined {
-    const label = /([\w.\- ]+?) requires usage credits/i.exec(message)?.[1]
+    const label = labelRequiringCredits(message)
     if (label) return label.trim()
     const id = /the '([^']+)' model is not supported/i.exec(message)?.[1] ?? /the model `([^`]+)` does not exist/i.exec(message)?.[1]
     return id ? modelLabel(id) : undefined
@@ -159,7 +180,7 @@ export function describeSubscriptionLimit(raw: string): SubscriptionLimit {
     if (azure) return azure
     const microsoft = microsoftLimit(message, m)
     if (microsoft) return microsoft
-    if (OPENAI_API_CREDITS.test(message)) return { plan: 'openai', scope: 'credits' }
+    if (isOpenaiApiCredits(message)) return { plan: 'openai', scope: 'credits' }
     if (ANTHROPIC_API_CREDITS.test(message)) return { plan: 'anthropic', scope: 'credits' }
     if (ANTHROPIC_API_SPEND_LIMIT.test(message)) return { plan: 'anthropic', scope: 'spend' }
     const google = googleQuotaOf(message)

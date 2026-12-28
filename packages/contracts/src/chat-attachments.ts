@@ -5,7 +5,7 @@
 // the model the files are there.
 //
 // This lives in contracts because both the web composer and the iOS one write it.
-const BLOCK = /\n*\[Attachments added to your workspace: ([^\]\n]+)\]\s*$/
+const OPENING = '[Attachments added to your workspace: '
 
 // Paths are joined with ', '. A filename carrying that exact sequence would split into two
 // entries, which shows one broken tile and leaves the text intact. That beats escaping prose the
@@ -25,7 +25,19 @@ export function uniqueAttachmentName(fileName: string, token: string): string {
 }
 
 export function buildAttachmentsRef(paths: readonly string[]): string {
-    return `[Attachments added to your workspace: ${paths.join(SEPARATOR)}]`
+    return `${OPENING}${paths.join(SEPARATOR)}]`
+}
+
+// The marker closes the text and its list holds no `]` nor line break: it opens at the first
+// OPENING of the last stretch free of both.
+function trailingBlock(text: string): { start: number; list: string } | null {
+    const trimmed = text.trimEnd()
+    if (!trimmed.endsWith(']')) return null
+    const close = trimmed.length - 1
+    const stretch = Math.max(trimmed.lastIndexOf('\n', close - 1), trimmed.lastIndexOf(']', close - 1)) + 1
+    const start = trimmed.indexOf(OPENING, stretch)
+    if (start < 0 || start + OPENING.length >= close) return null
+    return { start, list: trimmed.slice(start + OPENING.length, close) }
 }
 
 export function appendAttachmentsRef(text: string, ref: string): string {
@@ -35,20 +47,21 @@ export function appendAttachmentsRef(text: string, ref: string): string {
 
 /** The message text without its attachments marker, for anything showing a preview (session titles). */
 export function stripAttachmentsRef(text: string): string {
-    return text.replace(BLOCK, '').trim()
+    const block = trailingBlock(text)
+    return (block ? text.slice(0, block.start) : text).trim()
 }
 
 export function parseAttachments(text: string): { text: string; paths: string[] } | null {
-    const match = BLOCK.exec(text)
-    if (!match) return null
+    const block = trailingBlock(text)
+    if (!block) return null
 
-    const paths = match[1]
+    const paths = block.list
         .split(SEPARATOR)
         .map(path => path.trim())
         .filter(Boolean)
     if (paths.length === 0) return null
 
-    return { text: text.slice(0, match.index).trim(), paths }
+    return { text: text.slice(0, block.start).trim(), paths }
 }
 
 export function attachmentDisplayName(path: string): string {

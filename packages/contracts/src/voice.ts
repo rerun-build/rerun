@@ -4,6 +4,8 @@
 //
 // This lives in contracts because both the web composer and the iOS one record voice messages.
 
+import { findOpeningTag, type OpeningTag } from './marker-attribute.js'
+
 export const PEAK_COUNT = 48
 
 export const MAX_RECORDING_MS = 5 * 60 * 1000
@@ -64,8 +66,8 @@ export type VoiceMessage = {
 // audio travels as a marker appended to the text, the same trick the engine uses for
 // <trigger_payload> (see lib/triggers/trigger-payload.ts). Attribute values are quoted with
 // their inner quotes escaped, so a value carrying a `>` cannot end the tag early.
-const BLOCK = /\n*<voice ((?:[^>"]|"[^"]*")*)>\s*$/
-const ATTRIBUTE = /([\w-]+)="([^"]*)"/g
+const VOICE_TAG = '<voice '
+const ATTRIBUTE = /(?<![\w-])([\w-]+)="([^"]*)"/g
 
 function escapeAttribute(value: string): string {
     return value.replaceAll('"', '&quot;')
@@ -82,15 +84,21 @@ export function appendVoiceMarker(transcript: string, marker: string): string {
 
 /** The message text without its voice marker, for anything that shows a preview (session titles). */
 export function stripVoiceMarker(text: string): string {
-    return text.replace(BLOCK, '').trim()
+    const tag = trailingVoiceTag(text)
+    return (tag ? text.slice(0, tag.start) : text).trim()
+}
+
+function trailingVoiceTag(text: string): OpeningTag | null {
+    const trimmed = text.trimEnd()
+    return findOpeningTag(trimmed, VOICE_TAG, end => end === trimmed.length - 1)
 }
 
 export function parseVoiceMessage(text: string): VoiceMessage | null {
-    const match = BLOCK.exec(text)
-    if (!match) return null
+    const tag = trailingVoiceTag(text)
+    if (!tag) return null
 
     const attributes = new Map<string, string>()
-    for (const [, name, value] of match[1].matchAll(ATTRIBUTE)) {
+    for (const [, name, value] of tag.attributes.matchAll(ATTRIBUTE)) {
         attributes.set(name, value.replaceAll('&quot;', '"'))
     }
 
@@ -98,7 +106,7 @@ export function parseVoiceMessage(text: string): VoiceMessage | null {
     if (!src) return null
 
     return {
-        transcript: text.slice(0, match.index).trim(),
+        transcript: text.slice(0, tag.start).trim(),
         src,
         durationMs: Number(attributes.get('ms') ?? 0) || 0,
         peaks: decodePeaks(attributes.get('peaks') ?? ''),

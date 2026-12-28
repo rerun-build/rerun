@@ -38,7 +38,7 @@ export function parseQuickReplies(input: unknown): QuickRepliesResult {
     return { ok: true, replies }
 }
 
-const AWAITS_VALUE_MARK = /\s*(?:…|\.{3}|:)$/
+const AWAITS_VALUE_MARKS = ['…', '...', ':']
 // The prompt forbids a reply that announces a value without holding it, but a model can still slip
 // and the rows stored before the rule carry such replies. "Voilà" is left out, it mostly says that
 // something is done, and so is a reply with punctuation of its own ("Here you go, all set!").
@@ -48,8 +48,9 @@ const ANNOUNCES_VALUE = /^(?:here(?:'s|’s| is| are)|voici|ci-joint)\s[^,;.!?]*
 // coworker empty-handed: it goes to the composer for the user to finish, never out on its own.
 export function quickReplyDraft(reply: string): string | null {
     const trimmed = reply.trim()
-    if (!AWAITS_VALUE_MARK.test(trimmed) && !ANNOUNCES_VALUE.test(trimmed)) return null
-    const lead = trimmed.replace(AWAITS_VALUE_MARK, '')
+    const mark = AWAITS_VALUE_MARKS.find(awaits => trimmed.endsWith(awaits))
+    if (!mark && !ANNOUNCES_VALUE.test(trimmed)) return null
+    const lead = mark ? trimmed.slice(0, -mark.length).trimEnd() : trimmed
     return lead ? `${lead}: ` : null
 }
 

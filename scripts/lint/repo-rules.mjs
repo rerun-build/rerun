@@ -3,6 +3,7 @@
 // when it came in sit in FROZEN and are left alone, every other file is refused.
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { RegExpParser } from '@eslint-community/regexpp'
 import { builtinRules } from 'eslint/use-at-your-own-risk'
 
 const REPO_ROOT = fileURLToPath(new URL('../..', import.meta.url))
@@ -59,6 +60,67 @@ export const FROZEN = {
     'rerun/no-cloud-import': [],
     'rerun/no-next-in-kit': [],
     'rerun/no-lucide-import': [],
+    // Frozen on 26/12/2026.
+    'rerun/no-leading-quantifier-regex': [
+        'apps/engine/bench/tokens/calibration.ts',
+        'apps/engine/src/agents/acp/kimi-host.ts',
+        'apps/engine/src/agents/antigravity-stream.ts',
+        'apps/engine/src/agents/import.ts',
+        'apps/engine/src/agents/providers.ts',
+        'apps/engine/src/agents/quick-replies-stream.ts',
+        'apps/engine/src/brain/files.ts',
+        'apps/engine/src/connections/custom-catalog.ts',
+        'apps/engine/src/connections/kimi-auth.ts',
+        'apps/engine/src/paid-data/sources.ts',
+        'apps/engine/src/runtime/codex-cli.ts',
+        'apps/engine/src/tools/builtin/browser.ts',
+        'apps/engine/src/tools/builtin/page-facts.ts',
+        'apps/engine/src/tools/mcp-auth.ts',
+        'apps/engine/src/tools/mcp-hub-headers.ts',
+        'apps/engine/src/tools/mcp.ts',
+        'apps/ui/app/api/_services/agent.service.ts',
+        'apps/ui/app/api/_services/mcp-knowledge.service.ts',
+        'apps/ui/app/api/_services/remote-computers.service.ts',
+        'apps/ui/app/api/v1/client/route.ts',
+        'apps/ui/components/agent/ScriptRoutine.tsx',
+        'apps/ui/components/brain/editor/table.ts',
+        'apps/ui/components/chat/DraftBlock.tsx',
+        'apps/ui/components/dialogs/WhatsappProDialogView.tsx',
+        'apps/ui/components/vault/VaultAddOther.tsx',
+        'apps/ui/ee/lib/lifecycle/send-customers.ts',
+        'apps/ui/ee/services/organization-signup.service.ts',
+        'apps/ui/lib/app-url.ts',
+        'apps/ui/lib/azure/arm.ts',
+        'apps/ui/lib/azure/entra.ts',
+        'apps/ui/lib/brain/labels.ts',
+        'apps/ui/lib/brain/seed-pages.ts',
+        'apps/ui/lib/brand/help-center.ts',
+        'apps/ui/lib/chat/composer-links.ts',
+        'apps/ui/lib/company/explore/catalog-collector.ts',
+        'apps/ui/lib/company/explore/company-name.ts',
+        'apps/ui/lib/email/ics.ts',
+        'apps/ui/lib/engine/parse-mcp-config.ts',
+        'apps/ui/lib/mcp-oauth.ts',
+        'apps/ui/lib/published/host.ts',
+        'apps/ui/lib/services/custom-mcp.ts',
+        'apps/ui/lib/skills/reference-files.ts',
+        'apps/ui/lib/templates/archives.ts',
+        'apps/ui/lib/templates/pitch-language.ts',
+        'apps/ui/lib/templates/voice.ts',
+        'apps/ui/lib/whatsapp/trial-phrases.ts',
+        'apps/ui/scripts/verify-template-prefill.mts',
+        'packages/contracts/src/azure.ts',
+        'packages/contracts/src/base-url.ts',
+        'packages/contracts/src/chat-hitl-computer.ts',
+        'packages/contracts/src/chat-hitl.ts',
+        'packages/contracts/src/chat-tool-display.ts',
+        'packages/contracts/src/coworker-address.ts',
+        'packages/contracts/src/message-preview.ts',
+        'packages/contracts/src/opencode.ts',
+        'packages/contracts/src/remote-paths.ts',
+        'packages/contracts/src/slug.ts',
+        'packages/ui/src/new-agent/fallback-agent-name.ts',
+    ],
 }
 
 // Where a rule does not apply, for good: the self-hosted icon sets are what `@/lib/icons` serves.
@@ -93,6 +155,88 @@ function importTargetRule(message, refuses) {
     }
 }
 
+// Whether a part of a pattern can refuse a position: what follows a leading quantifier then sends the
+// search back over the whole run, at every position of the text.
+function canFail(element) {
+    switch (element.type) {
+        case 'Quantifier':
+            return element.min > 0 && canFail(element.element)
+        case 'Group':
+        case 'CapturingGroup':
+            return element.alternatives.every(alternative => alternative.elements.some(canFail))
+        default:
+            return true
+    }
+}
+
+const LINE_FEED = 10
+
+// Whether a run of this element can hold a line break, and with it the line starts `^` matches under `m`.
+function crossesLines(element, flags) {
+    switch (element.type) {
+        case 'CharacterSet':
+            return element.kind === 'space' ? !element.negate : element.kind === 'any' ? flags.includes('s') : element.negate
+        case 'Character':
+            return element.value === LINE_FEED
+        case 'CharacterClassRange':
+            return element.min.value <= LINE_FEED && LINE_FEED <= element.max.value
+        case 'CharacterClass':
+            return element.negate !== element.elements.some(part => crossesLines(part, flags))
+        default:
+            return false
+    }
+}
+
+// An optional element (`-?`) refuses no position, nor does `^` or `$` under `m` before a run that crosses lines:
+// the run behind them still opens the pattern. `\b` and lookarounds do pick the positions, and are let through.
+function opensOnUnboundedQuantifier(elements, flags, afterLineAnchor = false) {
+    const [first, ...rest] = elements
+    if (!first) return false
+    switch (first.type) {
+        case 'Group':
+        case 'CapturingGroup':
+            return first.alternatives.some(alternative => opensOnUnboundedQuantifier([...alternative.elements, ...rest], flags, afterLineAnchor))
+        case 'Assertion':
+            return (first.kind === 'start' || first.kind === 'end') && flags.includes('m') && opensOnUnboundedQuantifier(rest, flags, true)
+        case 'Quantifier':
+            if (first.max !== Infinity) return first.min === 0 && opensOnUnboundedQuantifier(rest, flags, afterLineAnchor)
+            return (!afterLineAnchor || crossesLines(first.element, flags)) && rest.some(canFail)
+        default:
+            return false
+    }
+}
+
+const regexParser = new RegExpParser()
+
+function hasLeadingQuantifier({ pattern, flags }) {
+    if (flags.includes('y')) return false
+    try {
+        const parsed = regexParser.parsePattern(pattern, 0, pattern.length, { unicode: flags.includes('u'), unicodeSets: flags.includes('v') })
+        return parsed.alternatives.some(alternative => opensOnUnboundedQuantifier(alternative.elements, flags))
+    } catch {
+        // A pattern regexpp cannot read (a syntax newer than it) is let through rather than failing the lint of the whole file.
+        return false
+    }
+}
+
+const leadingQuantifierRule = {
+    meta: {
+        type: 'problem',
+        schema: [],
+        messages: {
+            refused:
+                'This pattern opens on an unbounded quantifier and is tried again from every position, which gets slow on a long text. Anchor it (^), read the text with indexOf / lastIndexOf / endsWith, or start it on a literal.',
+        },
+    },
+    create(context) {
+        return {
+            'Literal[regex]': node => {
+                if (hasLeadingQuantifier(node.regex)) context.report({ node, messageId: 'refused' })
+            },
+        }
+    },
+}
+
 const restrictedSyntax = builtinRules.get('no-restricted-syntax')
 const restrictedImports = builtinRules.get('no-restricted-imports')
 
@@ -107,6 +251,7 @@ const rerunPlugin = {
             "An app never imports another app's source: move what both need to a package (@rerun/contracts, @rerun/ui…).",
             (importer, target) => Boolean(appOf(target)) && appOf(target) !== appOf(importer),
         ),
+        'no-leading-quantifier-regex': leadingQuantifierRule,
         'no-cloud-import': importTargetRule(
             'Public code never imports the private cloud/ folder: reach it through @rerun/cloud/<domain>, with its twin in apps/ui/cloud-oss/.',
             (_importer, target) => /^cloud(\/|$)/.test(target),
@@ -144,6 +289,7 @@ const RULES = {
     },
     'rerun/no-cross-app-import': { dirs: LINTED_DIRS, options: [], tests: true },
     'rerun/no-cloud-import': { dirs: LINTED_DIRS, options: [], tests: true },
+    'rerun/no-leading-quantifier-regex': { dirs: LINTED_DIRS, options: [] },
     'rerun/no-next-in-kit': {
         dirs: ['packages/ui'],
         tests: true,

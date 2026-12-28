@@ -1,4 +1,4 @@
-import { escapeMarkerAttribute, unescapeMarkerAttribute } from './marker-attribute.js'
+import { escapeMarkerAttribute, findOpeningTag, unescapeMarkerAttribute } from './marker-attribute.js'
 import { remoteJobStateSchema, type RemoteJobState } from './remote-computer.js'
 
 // The ways a run starts without the user typing: a webhook, a routine, a guided install, the end of
@@ -21,15 +21,19 @@ export type TriggerPayload = {
 // Mirrors buildTriggerMessage in apps/engine/src/triggers/message.ts: the block is appended at the
 // very end of the run's first user message. Attribute values are always quoted and their inner
 // quotes are already escaped, so a value carrying a `>` cannot end the tag early.
-const TRIGGER_BLOCK = /\n*<trigger_payload ((?:[^>"]|"[^"]*")*)>\n?([\s\S]*?)\n?<\/trigger_payload>\s*$/
-const TRIGGER_ATTRIBUTE = /([\w-]+)="([^"]*)"/g
+const TRIGGER_TAG = '<trigger_payload '
+const TRIGGER_CLOSING_TAG = '</trigger_payload>'
+const TRIGGER_ATTRIBUTE = /(?<![\w-])([\w-]+)="([^"]*)"/g
 
 export function parseTriggerPayload(text: string): TriggerPayload | null {
-    const match = TRIGGER_BLOCK.exec(text)
-    if (!match) return null
+    const trimmed = text.trimEnd()
+    if (!trimmed.endsWith(TRIGGER_CLOSING_TAG)) return null
+    const closing = trimmed.length - TRIGGER_CLOSING_TAG.length
+    const tag = findOpeningTag(trimmed, TRIGGER_TAG, end => end < closing)
+    if (!tag) return null
 
     const attributes = new Map<string, string>()
-    for (const [, name, value] of match[1].matchAll(TRIGGER_ATTRIBUTE)) {
+    for (const [, name, value] of tag.attributes.matchAll(TRIGGER_ATTRIBUTE)) {
         attributes.set(name, value.replaceAll('&quot;', '"'))
     }
 
@@ -37,11 +41,11 @@ export function parseTriggerPayload(text: string): TriggerPayload | null {
     const method = attributes.get('method')
     if (!slug || !method) return null
 
-    const raw = match[2]
+    const raw = withoutEdgeLineBreaks(trimmed.slice(tag.end + 1, closing))
     const contentType = attributes.get('content-type')
 
     return {
-        prompt: text.slice(0, match.index).trim(),
+        prompt: text.slice(0, tag.start).trim(),
         slug,
         method,
         receivedAt: attributes.get('received') ?? '',
@@ -52,6 +56,12 @@ export function parseTriggerPayload(text: string): TriggerPayload | null {
         body: raw === '(no payload)' ? '' : raw.replaceAll('<\\/trigger_payload>', '</trigger_payload>'),
         isJson: !!contentType?.includes('json'),
     }
+}
+
+// The block puts its body on lines of its own: one line break after the opening tag and one before the closing tag.
+function withoutEdgeLineBreaks(body: string): string {
+    const opened = body.startsWith('\n') ? body.slice(1) : body
+    return opened.endsWith('\n') ? opened.slice(0, -1) : opened
 }
 
 export type ScheduledRun = { slug: string; name: string; prompt: string }
