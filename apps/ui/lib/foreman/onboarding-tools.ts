@@ -81,7 +81,7 @@ async function installFromLibrary(ctx: WorkspaceActor, args: Record<string, unkn
     return installTemplate(ctx.supabase, slug, { workspaceId: ctx.workspace.id, spaceId: boxId, actor: ctx.actor ?? workspaceActor(ctx.workspace.id) })
 }
 
-// The mirror of install_template, for a link that carries one agent. installAgentShare re-checks
+// The mirror of install_template, for a link and the coworkers it carries. installAgentShare re-checks
 // the plan itself, so a workspace without one is refused here too rather than half-installed.
 async function installFromShare(ctx: WorkspaceActor, args: Record<string, unknown>): Promise<AgentShareInstallOutcome> {
     const token = requireString(args.token, 'token')

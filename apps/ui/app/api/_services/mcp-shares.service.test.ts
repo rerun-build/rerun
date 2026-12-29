@@ -37,6 +37,7 @@ function database({ visibility = 'workspace', grant = null }: Box = {}) {
         if (table === 'agents') return single ? { data: { workspace_id: WORKSPACE_ID, space_id: SPACE_ID, engine_agent_id: 'engine-1' } } : { data: [{ id: AGENT_ID }] }
         if (table === 'spaces') return single ? { data: { id: SPACE_ID, workspace_id: WORKSPACE_ID, visibility } } : { data: [{ id: SPACE_ID, workspace_id: WORKSPACE_ID, visibility }] }
         if (table === 'space_members') return single ? { data: grant ? { access: grant } : null } : { data: grant ? [{ space_id: SPACE_ID, access: grant }] : [] }
+        if (table === 'agent_share_teammates') return { data: [] }
         if (table === 'agent_shares') return { data: single ? { id: SHARE_ID, source_agent_id: AGENT_ID } : [] }
         if (table === 'workspace_members') return { data: [{ user_id: FOUNDER_ID, role: 'admin' }] }
         return undefined
@@ -45,14 +46,15 @@ function database({ visibility = 'workspace', grant = null }: Box = {}) {
     return db
 }
 
-function share(agentId: string) {
-    return { id: `share-${agentId}`, url: `https://app.rerun.build/s/${agentId}`, sourceAgentId: agentId, agentName: agentId, createdAt: '2026-11-05', installCount: 0, include: {} }
+function share(...agentIds: string[]) {
+    const [first] = agentIds
+    return { id: `share-${agentIds.join('+')}`, url: `https://app.rerun.build/s/${first}`, coworkers: agentIds.map(agentId => ({ agentId, name: agentId })), createdAt: '2026-11-05', installCount: 0, include: {} }
 }
 
 beforeEach(() => {
     vi.clearAllMocks()
     mocks.createAgentShare.mockResolvedValue({ token: 'tok', url: 'https://app.rerun.build/s/tok', warnings: [], reused: false })
-    mocks.planAgentShare.mockResolvedValue({ agentName: 'Scout', contents: [], envKeyCount: 0, mcpAuthCount: 0, warnings: [] })
+    mocks.planAgentShare.mockResolvedValue({ agentName: 'Scout', contents: [], envKeyCount: 0, mcpAuthCount: 0, warnings: [], calls: [] })
     mocks.listWorkspaceShares.mockResolvedValue([share(AGENT_ID), share(OTHER_AGENT_ID)])
 })
 
@@ -78,7 +80,7 @@ describe('dispatchShareTool for a member', () => {
 
         await dispatchShareTool(MEMBER, 'create_agent_share', { agentId: AGENT_ID })
 
-        expect(mocks.createAgentShare).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ agentRowId: AGENT_ID, workspaceId: WORKSPACE_ID, userId: MEMBER_ID }))
+        expect(mocks.createAgentShare).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ agentRowIds: [AGENT_ID], workspaceId: WORKSPACE_ID, userId: MEMBER_ID }))
     })
 
     it('lists only the links of the coworkers they manage', async () => {
@@ -88,6 +90,15 @@ describe('dispatchShareTool for a member', () => {
 
         expect(result.shares.map(entry => entry.agentId)).toEqual([AGENT_ID])
         expect(result.activeCount).toBe(1)
+    })
+
+    it('hides a link that also carries a coworker they do not manage', async () => {
+        database({ grant: 'manage' })
+        mocks.listWorkspaceShares.mockResolvedValue([share(AGENT_ID, OTHER_AGENT_ID), share(AGENT_ID)])
+
+        const result = (await dispatchShareTool(MEMBER, 'list_agent_shares', {})) as { shares: { shareId: string }[] }
+
+        expect(result.shares.map(entry => entry.shareId)).toEqual([`share-${AGENT_ID}`])
     })
 
     it('cannot revoke the link of a coworker they do not reach', async () => {
@@ -105,6 +116,34 @@ describe('dispatchShareTool for an API key', () => {
         await dispatchShareTool(API_KEY, 'create_agent_share', { agentId: AGENT_ID })
 
         expect(mocks.createAgentShare).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ userId: FOUNDER_ID }))
+    })
+
+    it('puts several coworkers under one link, and asks before their data leaves', async () => {
+        database()
+
+        await expect(dispatchShareTool(API_KEY, 'create_agent_share', { agentIds: [AGENT_ID, OTHER_AGENT_ID], include: { memories: true } })).rejects.toThrow('the memories of these 2 coworkers')
+        await dispatchShareTool(API_KEY, 'create_agent_share', { agentIds: [AGENT_ID, OTHER_AGENT_ID, AGENT_ID] })
+
+        expect(mocks.createAgentShare).toHaveBeenCalledOnce()
+        expect(mocks.createAgentShare).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ agentRowIds: [AGENT_ID, OTHER_AGENT_ID] }))
+    })
+
+    it('refuses an empty list, a bad id and both ways at once', async () => {
+        database()
+
+        await expect(dispatchShareTool(API_KEY, 'create_agent_share', { agentIds: [] })).rejects.toThrow('1 to 20')
+        await expect(dispatchShareTool(API_KEY, 'create_agent_share', { agentIds: ['scout'] })).rejects.toThrow('1 to 20')
+        await expect(dispatchShareTool(API_KEY, 'create_agent_share', { agentId: AGENT_ID, agentIds: [OTHER_AGENT_ID] })).rejects.toThrow('not both')
+    })
+
+    it('says who the link carries, the first one where a single coworker was read before', async () => {
+        database()
+        mocks.listWorkspaceShares.mockResolvedValue([share(AGENT_ID, OTHER_AGENT_ID)])
+
+        const result = (await dispatchShareTool(API_KEY, 'list_agent_shares', {})) as { shares: { agentId: string; coworkers: { agentId: string }[] }[] }
+
+        expect(result.shares[0].agentId).toBe(AGENT_ID)
+        expect(result.shares[0].coworkers.map(coworker => coworker.agentId)).toEqual([AGENT_ID, OTHER_AGENT_ID])
     })
 
     it('lists every link of the workspace', async () => {

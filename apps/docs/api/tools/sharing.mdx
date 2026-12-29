@@ -1,12 +1,12 @@
 ---
 title: "Share links"
-description: "Hand one coworker to someone else by link, without going through the marketplace."
+description: "Hand one coworker or a whole team to someone else by link, without going through the marketplace."
 ---
 
-A share link is a copy of one coworker, frozen at the moment you create it, reachable at a URL. Whoever opens it signs in and the copy lands on their own board, with its apps disconnected, its webhooks reissued, its routines switched off until they switch each one on from the coworker's [Routines](/agents/automations), and without the MCP servers that start a command on the machine. Unlike a [template](/templates/install), it is a transfer to one person rather than a page anyone installs from: any workspace can send a coworker it owns. Every tool here needs **Can manage** on the coworker's Box.
+A share link is a copy of one coworker, or of up to 20 at once, frozen at the moment you create it, reachable at a URL. Whoever opens it signs in and the copy lands on their own board, with its apps disconnected, its webhooks reissued, its routines switched off until they switch each one on from the coworker's [Routines](/agents/automations), and without the MCP servers that start a command on the machine. Unlike a [template](/templates/install), it is a transfer to one person rather than a page anyone installs from: any workspace can send a coworker it owns. Every tool here needs **Can manage** on the Box of every coworker the link carries.
 
 <Warning>
-  **A link is a bearer capability.** No expiry, no password, no list of allowed recipients. Anyone holding the URL can install the coworker until `revoke_agent_share` kills it. Hand it only to the person it is for, and do not paste it anywhere it outlives the conversation.
+  **A link is a bearer capability.** No expiry, no password, no list of allowed recipients. Anyone holding the URL can install what it carries until `revoke_agent_share` kills it. Hand it only to the person it is for, and do not paste it anywhere it outlives the conversation.
 </Warning>
 
 Two things every tool here shares. **The copy is frozen at creation**: renaming, switching off or deleting the source coworker changes nothing about what was sent, and the link can never distribute data the coworker gained afterwards. And **the API only emits links, it never consumes them**: there is no tool that opens a link or installs a shared coworker. That is a browser flow, and it needs an active plan on the receiving side.
@@ -17,7 +17,7 @@ Two things every tool here shares. **The copy is frozen at creation**: renaming,
   <Step title="plan_agent_share">See what a link would carry, without creating one.</Step>
   <Step title="create_agent_share">Create the link and hand the URL over.</Step>
   <Step title="list_agent_shares">Find a link again, and see how often it has been used.</Step>
-  <Step title="revoke_agent_share">Kill a link and delete the archive behind it.</Step>
+  <Step title="revoke_agent_share">Kill a link and delete everything it carries.</Step>
 </Steps>
 
 ## What travels, and what never does
@@ -45,18 +45,24 @@ Dry run. Reads the coworker on its machine and prices what a link would carry, w
   From `list_agents`.
 </ParamField>
 
-Returns `agentId`, `agentName`, `contents` (the three buckets with a `count` and a `bytes` each), plus `envKeyCount` and `mcpAuthCount` (how many credentials the copy will have to be given again, counted, never named), `warnings`, and `includeDefaults`, which is what `create_agent_share` uses when you say nothing: all three buckets off.
+Returns `agentId`, `agentName`, `contents` (the three buckets with a `count` and a `bytes` each), plus `envKeyCount` and `mcpAuthCount` (how many credentials the copy will have to be given again, counted, never named), `warnings`, `calls` (the ids of the coworkers it hands work to and that you can share: left out of the link, those calls reach nobody), and `includeDefaults`, which is what `create_agent_share` uses when you say nothing: all three buckets off.
 
 Read it before creating a link. It is how you tell the account owner what turning a switch on would actually send.
 
 ## create_agent_share
 
-Captures the coworker and creates the link.
+Captures the coworker, or several, and creates one link.
 
-<ParamField body="agentId" type="string" required />
+<ParamField body="agentId" type="string">
+  The coworker to send, when there is only one. Pass this or `agentIds`, never both.
+</ParamField>
+
+<ParamField body="agentIds" type="string[]">
+  1 to 20 coworkers to send under one link, from any Box. Once installed, the copies call each other, even when one of them had to take another handle. If one of them cannot be captured, no link is made and the error names it.
+</ParamField>
 
 <ParamField body="include" type="object">
-  `{ memories: boolean, database: boolean, files: boolean }`. Everything left out stays in this workspace. **Empty by default**: a call that omits `include` sends the coworker alone.
+  `{ memories: boolean, database: boolean, files: boolean }`. It counts for every coworker of the link. Everything left out stays in this workspace. **Empty by default**: a call that omits `include` sends the coworkers alone.
 </ParamField>
 
 <ParamField body="confirm" type="boolean">
@@ -68,20 +74,20 @@ Returns `shareId`, `url`, the `include` actually applied, `reused`, `warnings` a
 Three behaviours worth knowing before the first call:
 
 - **The confirmation is about data, not about sharing.** Sending a coworker needs no ceremony. Sending someone's memories, database or files out of the workspace does, so the second case comes back as a tool error until you call again with `confirm: true`. Ask the account owner first: that is the point of the gate.
-- **Calling it twice is free.** The same coworker with the same `include` and a link that is still alive hands back the existing link with `reused: true`, rather than taking a second snapshot. Once what the link's card shows has changed (an app added, connected or not, a skill, a scheduled task, a webhook, a tool, a key to fill in, or data the link carries), the call takes a new snapshot and returns a new link; the older one stays alive until you revoke it. An edit the card does not show (the instructions, the body of a skill, the model) still hands back the existing link: revoke it first to send a fresh copy.
-- **It is not instant.** The call streams the whole coworker folder off its machine and uploads it. Give it time rather than retrying.
+- **Calling it twice is free.** The same coworkers, in any order, with the same `include` and a link that is still alive hands back the existing link with `reused: true`, rather than taking a second snapshot. Once what the link's card shows has changed (an app added, connected or not, a skill, a scheduled task, a webhook, a tool, a key to fill in, or data the link carries), the call takes a new snapshot and returns a new link; the older one stays alive until you revoke it. An edit the card does not show (the instructions, the body of a skill, the model) still hands back the existing link: revoke it first to send a fresh copy.
+- **It is not instant.** The call streams the whole folder of each coworker off the machine and uploads it, one coworker after the other. Give it time rather than retrying.
 
 ## list_agent_shares
 
 The links this workspace currently has out, for the coworkers the key manages. Takes no arguments.
 
-Each entry carries `shareId`, `url`, `agentId`, `agentName`, `createdAt`, `installCount` and `include`, alongside `activeCount`.
+Each entry carries `shareId`, `url`, `coworkers` (an `agentId` and a `name` for each coworker of the link), `agentId` and `agentName` (the first of them), `createdAt`, `installCount` and `include`, alongside `activeCount`. A link that carries several coworkers is listed, and revocable, only with a key that manages all of them.
 
-This is the only way to get a URL back after `create_agent_share` returned it. Every link listed is live. Revoked links are not listed. `agentId` comes back `null` once the source coworker has been deleted: the link keeps working, because the snapshot never depended on it, and `agentName` is the name frozen at creation rather than the current one. Such a link is only listed, and only revocable, with an admin's key.
+This is the only way to get a URL back after `create_agent_share` returned it. Every link listed is live. Revoked links are not listed. An `agentId` comes back `null` once that source coworker has been deleted: the link keeps working, because the snapshot never depended on it, and the name is the one frozen at creation rather than the current one. Such a link is only listed, and only revocable, with an admin's key.
 
 ## revoke_agent_share
 
-Kills a link and deletes the archive behind it.
+Kills a link and deletes the copy of every coworker it carries.
 
 <ParamField body="shareId" type="string" required>
   From `list_agent_shares`, never from the URL.

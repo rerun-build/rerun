@@ -166,7 +166,7 @@ export const FOREMAN_ON_DEMAND_GROUPS: readonly ForemanToolGroup[] = [
     { name: 'coworker_apps', description: "A coworker's apps from the catalog: search, list, attach, detach; yours are the rerun_hub_service_ tools.", tools: ['search_connectors', 'list_connectors', 'list_agent_connectors', 'attach_connector', 'detach_connector'] },
     // The twin of the Chief of Staff's own db_ tools, which stay in the list: its database section names these.
     { name: 'coworker_databases', description: "A coworker's own database, by its id: its tables, read it, change it; yours are the db_ tools.", tools: ['list_tables', 'coworker_db_query', 'coworker_db_execute'] },
-    { name: 'shares', description: 'Share a coworker as a template other workspaces install.', tools: ['plan_agent_share', 'create_agent_share', 'list_agent_shares', 'revoke_agent_share'] },
+    { name: 'shares', description: 'Share one or more coworkers by a link other workspaces install from.', tools: ['plan_agent_share', 'create_agent_share', 'list_agent_shares', 'revoke_agent_share'] },
     { name: 'coworker_look', description: 'How a coworker looks: colour, eyes, mouth, material, sticker.', tools: [LOOK_TOOL_NAME] },
     { name: 'coworker_capabilities', description: "What a coworker may use: switch its capability families or its self-improvement, only on the user's explicit word.", tools: [CAPABILITIES_TOOL_NAME] },
     { name: 'models', description: 'What the coworkers run on: AI connections, models, the default, the backups, Smart routing and its routes. For any question or change of a model, a subscription or an AI provider.', tools: ['list_ai_connections', 'set_default_model', 'set_backup_models', 'set_model_routes', 'enable_smart_routing_for_all'] },
