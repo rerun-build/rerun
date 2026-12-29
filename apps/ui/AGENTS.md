@@ -100,7 +100,10 @@ quelques pages qui lisent une vraie base).
   surface, le contenu en blanc par-dessus. Exemples : `/render/kit` › Surfaces. Jamais un dégradé CSS ni
   un halo flou à la place, et jamais derrière du texte courant ou une liste.
 - La retouche d'un écran qui existe déjà (un dialog, un panneau, le chat) se fait dans l'écran
-  lui-même, sans lab : `pnpm verify:ui` le capture dans le vrai shell, aux vraies largeurs.
+  lui-même. Tant que son design se choisit, une page de lab mince montre ce même composant et ses variantes
+  côte à côte ; une fois choisi, `pnpm verify:ui` le capture dans le vrai shell, aux vraies largeurs.
+- Le lab tourne toujours sur la machine de la personne qui le relit, jamais sur une machine distante, et son
+  URL arrive avec la première version (décidé le 29/12/2026, RER-1839).
 - Interdit : partir d'un lab existant (beaucoup figent un ancien design system), ou redessiner en
   markup un élément que l'app possède déjà (bulle de chat, carte, en-tête de dialog, layout).
 

@@ -151,8 +151,10 @@ the build carries on with that same component.
 - When what is designed sits inside a flow (several screens, or a moment that is not obvious), the lab
   opens on the whole journey from its first version: numbered steps side by side, where the person comes
   from, the prototyped step highlighted in its real screen, then what it changes. Never the element alone.
-- A change to a screen that already exists is made in that screen, without a lab, and shown with
-  `pnpm verify:ui`.
+- A change to a screen that already exists is made in that screen. While its design is being chosen, a thin
+  lab page shows that same component with its variants side by side; once chosen, `pnpm verify:ui` checks it.
+- A lab always runs on the machine of the person who reviews it, never on a remote one, and its URL comes
+  with the first version.
 - Never start from an existing lab, and never redraw in markup an element the app already has.
   Details in `apps/ui/AGENTS.md` ("Labs et UI kit").
 
