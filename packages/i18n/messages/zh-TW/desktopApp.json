@@ -7,6 +7,7 @@
             "showAll": "顯示全部",
             "quit": "結束 {name}",
             "checkForUpdates": "檢查更新…",
+            "settings": "設定…",
             "changeServer": "變更伺服器…"
         },
         "file": {

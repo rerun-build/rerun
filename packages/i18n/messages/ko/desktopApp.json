@@ -7,6 +7,7 @@
             "showAll": "모두 보기",
             "quit": "{name} 종료",
             "checkForUpdates": "업데이트 확인…",
+            "settings": "설정…",
             "changeServer": "서버 변경…"
         },
         "file": {

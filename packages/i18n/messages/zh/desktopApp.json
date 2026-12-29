@@ -7,6 +7,7 @@
             "showAll": "全部显示",
             "quit": "退出 {name}",
             "checkForUpdates": "检查更新…",
+            "settings": "设置…",
             "changeServer": "更换服务器…"
         },
         "file": {

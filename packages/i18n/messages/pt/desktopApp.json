@@ -7,6 +7,7 @@
             "showAll": "Mostrar tudo",
             "quit": "Sair do {name}",
             "checkForUpdates": "Buscar atualizações…",
+            "settings": "Ajustes…",
             "changeServer": "Trocar de servidor…"
         },
         "file": {

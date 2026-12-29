@@ -7,6 +7,7 @@
             "showAll": "Toon alles",
             "quit": "Stop {name}",
             "checkForUpdates": "Zoek naar updates…",
+            "settings": "Instellingen…",
             "changeServer": "Wijzig server…"
         },
         "file": {

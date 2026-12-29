@@ -7,6 +7,7 @@
             "showAll": "すべてを表示",
             "quit": "{name}を終了",
             "checkForUpdates": "アップデートを確認…",
+            "settings": "設定…",
             "changeServer": "サーバーを変更…"
         },
         "file": {

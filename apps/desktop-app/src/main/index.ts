@@ -127,6 +127,14 @@ function menu(): void {
             const window = getMainWindow()
             if (window) openFindBar(window)
         },
+        // The page opens its Preferences on ⌘, (ControlCenter.tsx of the web app): the menu presses it, with no message to version.
+        // A ⌘, from the main window that reaches the menu is one the page left (a dialog open, a shortcut being recorded).
+        openSettings: pressedIn => {
+            const window = getMainWindow()
+            if (!window || pressedIn === window) return
+            showMainWindow()
+            for (const type of ['keyDown', 'keyUp'] as const) window.webContents.sendInputEvent({ type, keyCode: ',', modifiers: ['meta'] })
+        },
         checkForUpdates: () => void checkForUpdates(true),
         changeServer: () => {
             closeFindBar()
