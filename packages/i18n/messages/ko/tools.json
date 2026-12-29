@@ -150,6 +150,7 @@
         "rename_vault_entry": "Vault 항목 이름 변경",
         "delete_vault_entry": "Vault 항목 삭제",
         "add_vault_entry": "Vault에 추가",
+        "move_variable_to_vault": "Vault로 이동",
         "open_vault": "Vault 열기",
         "send_message": "동료에게 메시지",
         "list_pending_cards": "받은편지함 읽기",

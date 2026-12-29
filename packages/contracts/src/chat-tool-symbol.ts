@@ -176,6 +176,7 @@ const SYMBOL_OF_TOOL: Record<LabelledTool, ToolSymbol> = {
     rename_vault_entry: 'pencil',
     delete_vault_entry: 'trash',
     add_vault_entry: 'plus',
+    move_variable_to_vault: 'lock',
     open_vault: 'lock',
     send_message: 'send',
     list_pending_cards: 'inbox',

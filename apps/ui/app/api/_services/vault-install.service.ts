@@ -1,13 +1,14 @@
 import 'server-only'
 
 import { paidAppFlags } from '@rerun/cloud/apps.server'
-import { bestEffort, mcpPlaceholderNames, trimEndMatching, type AddVaultApiInputView, type SecretVaultTarget, type VaultApiAuth, type VaultItemSummary, VAULT_ENTRY_NAME_MAX } from '@rerun/contracts'
+import { bestEffort, FOREMAN_AGENT_ID, mcpPlaceholderNames, trimEndMatching, type AddVaultApiInputView, type SecretVaultTarget, type VaultApiAuth, type VaultItemSummary, VAULT_ENTRY_NAME_MAX } from '@rerun/contracts'
 
 import { AccessDeniedError, signerIdOf, type Actor } from '@/app/api/_auth/access'
+import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { appInfo } from '@/lib/apps/catalog'
 import { asksForSignIn } from '@/lib/mcp-oauth'
 import { APP_SLUGS, isAppSlug, type AppSlug } from '@/lib/apps/types'
-import { attachVaultItem, createVaultItem, deleteVaultItem, deleteVaultToken, getVaultItem, getVaultItemMcpStatuses, listVaultItems, patchVaultItem, putVaultItemHealth, updateVaultItemEnv } from '@/lib/engine/vault-client'
+import { attachVaultItem, createVaultItem, deleteVaultItem, deleteVaultToken, getVaultItem, getVaultItemMcpStatuses, listVaultItems, moveAgentKeysToVault, patchVaultItem, putVaultItemHealth, updateVaultItemEnv } from '@/lib/engine/vault-client'
 import { appTarget, getMethod, goesThroughThirdParty, missingRequiredInputs, serviceManifestSchema, takesSeveralAccounts, type AuthMethod } from '@/lib/services/manifest'
 import { catalogUsagePrice } from '@/lib/managed/billing'
 import { creditSoldServiceSlugs } from '@/lib/managed/registry'
@@ -29,8 +30,9 @@ import { assertSignInConfigured } from './vault-sign-in.service'
 import { composioProjectOf } from '@/lib/composio/project'
 import { type Edition, manifestForEdition, workspaceEdition } from '@/lib/services/editions'
 import { refuseMaskedKey, testConnection } from './connection-test.service'
+import { readAgentVariables } from '@/lib/services/agent-variables.server'
 import type { EngineConnection } from '@/lib/engine/types'
-import { supportsVaultApi, supportsVaultKeepScheme, supportsVaultOAuthClient } from '@/lib/engine/client'
+import { supportsVaultApi, supportsVaultFromAgentKeys, supportsVaultKeepScheme, supportsVaultOAuthClient } from '@/lib/engine/client'
 import { AppError } from '@/lib/i18n/action-error'
 
 export type AddVaultServiceInput = {
@@ -341,6 +343,44 @@ export async function saveSecretsToVault(target: SecretVaultTarget, values: Reco
     const headers = server.headers.map(({ header, key, prefix }) => ({ name: header, value: prefix ? `${prefix.trim()} ${values[key]}` : values[key] }))
     const query = (server.params ?? []).map(({ param, key }) => ({ name: param, value: values[key] }))
     return addVaultMcp({ name: target.name ?? 'MCP server', url: server.url, headers, query, agentIds, sharedWithAll }, actor)
+}
+
+export type MoveVariablesToVaultInput = { keys: string[]; fromAgentId?: string; name: string; agentIds?: string[]; sharedWithAll?: boolean }
+
+// A key already given to one coworker, the Chief of Staff by default, becomes a secret of the Vault the
+// coworkers named draw on. The box moves the value itself: the hub only ever names the variables. It
+// leaves the coworker it came from, which takes the right to change that coworker's variables, as on the
+// web, on top of the right to lend to the ones it goes to.
+export async function moveVariablesToVault(input: MoveVariablesToVaultInput, actor?: Actor): Promise<VaultItemSummary> {
+    const ctx = await vaultContext(actor)
+    await assertCanAdd(ctx.actor)
+    if (input.sharedWithAll) requireManageShared(ctx.actor)
+    const source = await assertManagesCoworker(ctx, input.fromAgentId ?? FOREMAN_AGENT_ID)
+    if (source.id !== FOREMAN_AGENT_ID) await assertPermissionOnAgent(source.id, 'coworkers.edit', ctx.actor)
+    const coworkers = await Promise.all((input.agentIds ?? []).map(id => assertManagesCoworker(ctx, id)))
+    if (!(await supportsVaultFromAgentKeys(ctx.conn))) throw new AppError('dataNeedsEngineUpdate')
+    await refuseVariablesStillRead(ctx.conn, source, input.keys)
+    const item = await rethrowConflict(ctx, () =>
+        moveAgentKeysToVault(ctx.conn, {
+            agentId: source.engineAgentId,
+            keys: input.keys,
+            name: input.name,
+            agentIds: coworkers.map(c => c.engineAgentId),
+            ...(input.sharedWithAll ? { sharedWithAll: true } : {}),
+            createdBy: signerIdOf(ctx.actor),
+        }),
+    )
+    recordVaultAdded(ctx, item)
+    return item
+}
+
+// An app or an MCP server of the coworker's own reads its keys only from the coworker's own variables,
+// never from the Vault: a key one of them reads stays where it is, or it would cut them off.
+async function refuseVariablesStillRead(conn: EngineConnection, source: { engineAgentId: string; name: string }, keys: string[]): Promise<void> {
+    const read = (await readAgentVariables(conn, source.engineAgentId)).filter(variable => keys.includes(variable.name) && variable.usedBy.length > 0)
+    if (read.length === 0) return
+    const readers = read.map(variable => `${variable.name} is read by ${variable.usedBy.join(', ')}`).join('; ')
+    throw new Error(`${readers}, on ${source.name}, which reads only its own variables, never the Vault: moving it would cut them off. Leave it where it is and tell the user why.`)
 }
 
 function entryVariable(server: string, key: string): string {

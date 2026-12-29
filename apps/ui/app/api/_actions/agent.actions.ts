@@ -53,7 +53,8 @@ import type { CoworkerLook, ModelRoute, ReasoningEffort, StatsQuery, UsageTimeRa
 import { agentKindPolicy, coworkerLookSchema, FOREMAN_AGENT_ID, MAX_MEMORY_CHARS, statsQuerySchema } from '@rerun/contracts'
 import { engineSessionOf } from '@/lib/foreman/conversation'
 import { connectorMcpServerNames, readRegistry } from '@/lib/services/registry'
-import { agentVariableUsage, type AgentVariableItem } from '@/lib/services/agent-variables'
+import type { AgentVariableItem } from '@/lib/services/agent-variables'
+import { readAgentVariables } from '@/lib/services/agent-variables.server'
 import { failureOf, refusal, refusalOf, type ActionFailure, type ActionRefusal, type ErrorCode, type SuccessResult } from '@/lib/i18n/action-error'
 import { AGENT_MODEL_FIELDS, agentConfigNeeds } from '@/lib/workspace/feature-tools'
 import { requireContextWith, requireCoworkerConfigContext, requireFeatureContext } from '@/lib/workspace/features.server'
@@ -231,8 +232,7 @@ export async function listAgentVariablesAction(agentId: string): Promise<AgentVa
     try {
         await requireCoworkerConfigContext('view')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId)
-        const [{ keys }, detail, registry] = await Promise.all([engineGetAgentKeys(conn, engineAgentId), engineGetAgent(conn, engineAgentId), readRegistry(conn, engineAgentId)])
-        return agentVariableUsage(keys, detail.config.mcpServers, registry)
+        return await readAgentVariables(conn, engineAgentId)
     } catch {
         return null
     }

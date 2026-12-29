@@ -8,7 +8,7 @@ import { dispatchShareTool } from './mcp-shares.service'
 import { attachVaultPaidAccount, detachVaultPaidAccount, vaultPaidAccounts } from './vault-apps.service'
 import type { VaultPaidAccount } from '@/lib/vault/types'
 import { attachVaultEntry, canManageShared, deleteVaultEntry, detachVaultEntry, listVault, renameVaultEntry, shareVaultEntry, VaultConflictError, VaultUnavailableError } from './vault.service'
-import { addVaultMcp, addVaultService } from './vault-install.service'
+import { addVaultMcp, addVaultService, moveVariablesToVault } from './vault-install.service'
 import { NoEngineError } from './workspace-engine.service'
 
 const UNAVAILABLE = {
@@ -115,6 +115,16 @@ export async function addVaultEntry(actor: Actor, args: Record<string, unknown>)
         throw new Error('kind must be "app" or "mcp".')
     }
     return entryAfter(actor, entryId)
+}
+
+// The Chief of Staff names the variables, never their values: the box moves them.
+export async function moveVariableToVault(actor: Actor, args: Record<string, unknown>) {
+    const keys = asStringArray(args.keys)
+    if (keys.length === 0) throw new Error('keys: name at least one variable, like SERPER_API_KEY.')
+    const sharedWithAll = args.sharedWithAll === true
+    if (sharedWithAll && !canManageShared(actor)) throw new Error('Their role does not let them give an entry to every coworker. Name the coworkers instead, or tell the user to ask someone whose role does.')
+    const item = await moveVariablesToVault({ keys, fromAgentId: asString(args.fromAgentId), name: requireString(args.name, 'name'), agentIds: asStringArray(args.agentIds), sharedWithAll }, actor)
+    return entryAfter(actor, item.id)
 }
 
 async function attachEntry(actor: Actor, args: Record<string, unknown>) {

@@ -150,6 +150,7 @@
         "rename_vault_entry": "Vault girdisini yeniden adlandır",
         "delete_vault_entry": "Vault girdisini sil",
         "add_vault_entry": "Vault'a ekle",
+        "move_variable_to_vault": "Vault'a taşı",
         "open_vault": "Vault'u aç",
         "send_message": "Coworker'a mesaj gönder",
         "list_pending_cards": "Gelen kutunuzu okuyun",

@@ -60,6 +60,7 @@ const TOOL_NEEDS: Readonly<Record<string, FeatureNeed>> = {
 
     list_vault: feature('vault'),
     add_vault_entry: feature('vault'),
+    move_variable_to_vault: feature('vault'),
     attach_vault_entry: feature('vault'),
     detach_vault_entry: feature('vault'),
     share_vault_entry: feature('vault'),
@@ -152,6 +153,7 @@ const TOOL_PERMISSIONS: Readonly<Record<string, PermissionKey>> = {
     answer_card: 'conversations.answer',
 
     add_vault_entry: 'apps.connect',
+    move_variable_to_vault: 'apps.connect',
     attach_vault_entry: 'apps.connect',
     detach_vault_entry: 'apps.connect',
     attach_connector: 'apps.connect',

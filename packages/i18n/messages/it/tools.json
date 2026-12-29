@@ -150,6 +150,7 @@
         "rename_vault_entry": "Rinomina voce del Vault",
         "delete_vault_entry": "Elimina voce del Vault",
         "add_vault_entry": "Aggiungi al Vault",
+        "move_variable_to_vault": "Sposta nel Vault",
         "open_vault": "Apri il Vault",
         "send_message": "Scrivi a un coworker",
         "list_pending_cards": "Leggi la tua inbox",

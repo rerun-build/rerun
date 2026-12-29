@@ -58,6 +58,7 @@ import {
     ENGINE_CAPABILITY_SIDE_QUESTION,
     ENGINE_CAPABILITY_VAULT,
     ENGINE_CAPABILITY_VAULT_API,
+    ENGINE_CAPABILITY_VAULT_FROM_AGENT_KEYS,
     ENGINE_CAPABILITY_VAULT_INSTANCE,
     ENGINE_CAPABILITY_VAULT_KEEP_SCHEME,
     ENGINE_CAPABILITY_VAULT_OAUTH_CLIENT,
@@ -146,6 +147,8 @@ const CAPABILITY_CHECKS = {
     supportsVaultKeepScheme: ENGINE_CAPABILITY_VAULT_KEEP_SCHEME,
     // A secret may carry an API its coworkers call with `api_request`, its credentials kept out of the shell.
     supportsVaultApi: ENGINE_CAPABILITY_VAULT_API,
+    // Variables of a coworker move into a new secret of the Vault without leaving the box.
+    supportsVaultFromAgentKeys: ENGINE_CAPABILITY_VAULT_FROM_AGENT_KEYS,
     // The Chief of Staff manages the Vault, and its brief may carry more than 64 tools.
     supportsForemanVault: ENGINE_CAPABILITY_FOREMAN_VAULT,
     // The Chief of Staff's suggest_service keeps the coworker its card connects the apps to.
@@ -233,6 +236,7 @@ export const {
     supportsVaultOAuthClient,
     supportsVaultKeepScheme,
     supportsVaultApi,
+    supportsVaultFromAgentKeys,
     supportsForemanVault,
     supportsServiceTarget,
     supportsForemanToolRules,

@@ -36,7 +36,7 @@ describe('foremanEngineBrief', () => {
     describe('the tools on demand', () => {
         const withVault = foremanEngineBrief(state, { vault: true })
         const onDemand = (withVault.toolsOnDemand ?? []).flatMap(group => group.tools)
-        const everything = foremanEngineBrief(state, { vault: true, brainSkills: true })
+        const everything = foremanEngineBrief(state, { vault: true, brainSkills: true, variableMove: true })
 
         it('names whole groups of hub tools the brief carries, never a board gesture', () => {
             expect(withVault.toolsOnDemand?.map(group => group.name)).toEqual(['coworker_schedules', 'coworker_triggers', 'coworker_apps', 'coworker_databases', 'shares', 'coworker_look', 'coworker_capabilities', 'models', 'coworker_skills', 'conversations', 'inbox', 'members', 'vault'])
@@ -146,6 +146,19 @@ describe('foremanEngineBrief', () => {
         expect(withVault.tools.find(tool => tool.name === 'list_vault')?.description).toContain('add_vault_entry')
         expect(withVault.tools.find(tool => tool.name === 'list_vault')?.description).not.toContain('never here')
         for (const name of FOREMAN_VAULT_TOOL_NAMES) expect(FOREMAN_ENGINE_HUB_TOOL_NAMES.has(name)).toBe(true)
+    })
+
+    it('hands move_variable_to_vault only to a box that moves the value itself, and names it only then', () => {
+        const without = foremanEngineBrief(state, { vault: true, toolRules: true })
+        expect(without.tools.map(tool => tool.name)).not.toContain('move_variable_to_vault')
+        expect(without.tools.find(tool => tool.name === 'list_vault')?.description).not.toContain('move_variable_to_vault')
+        expect(foremanEngineBrief(state, { variableMove: true }).tools.map(tool => tool.name)).not.toContain('move_variable_to_vault')
+
+        const withMove = foremanEngineBrief(state, { vault: true, toolRules: true, variableMove: true })
+        expect(withMove.tools.find(tool => tool.name === 'move_variable_to_vault')?.kind).toBe('hub')
+        expect(withMove.tools.find(tool => tool.name === 'list_vault')?.description).toContain('move_variable_to_vault')
+        expect(withMove.toolsOnDemand?.find(group => group.name === 'vault')?.tools).toContain('move_variable_to_vault')
+        expect(FOREMAN_ENGINE_HUB_TOOL_NAMES.has('move_variable_to_vault')).toBe(true)
     })
 
     // The mobile app draws show_agents and open_connector_setup as rows under the message, and nothing

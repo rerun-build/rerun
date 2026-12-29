@@ -150,6 +150,7 @@
         "rename_vault_entry": "Renombrar entrada del Vault",
         "delete_vault_entry": "Eliminar entrada del Vault",
         "add_vault_entry": "Añadir al Vault",
+        "move_variable_to_vault": "Mover al Vault",
         "open_vault": "Abrir el Vault",
         "send_message": "Escribir a un coworker",
         "list_pending_cards": "Leer tu bandeja de entrada",

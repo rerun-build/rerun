@@ -150,6 +150,7 @@
         "rename_vault_entry": "Vaultの項目の名前を変更",
         "delete_vault_entry": "Vaultの項目を削除",
         "add_vault_entry": "Vaultに追加",
+        "move_variable_to_vault": "Vaultに移動",
         "open_vault": "Vaultを開く",
         "send_message": "コワーカーにメッセージ",
         "list_pending_cards": "受信トレイを確認",

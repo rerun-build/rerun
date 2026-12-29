@@ -150,6 +150,7 @@
         "rename_vault_entry": "إعادة تسمية عنصر في Vault",
         "delete_vault_entry": "حذف عنصر من Vault",
         "add_vault_entry": "إضافة إلى Vault",
+        "move_variable_to_vault": "نقل إلى Vault",
         "open_vault": "فتح Vault",
         "send_message": "مراسلة زميل",
         "list_pending_cards": "قراءة صندوق الوارد",

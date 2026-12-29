@@ -33,6 +33,7 @@ const engine = vi.hoisted(() => ({
     supportsBrainSkillAudience: vi.fn(async () => false),
     supportsServiceTarget: vi.fn(async () => false),
     supportsForemanToolRules: vi.fn(async () => false),
+    supportsVaultFromAgentKeys: vi.fn(async () => false),
 }))
 
 vi.mock('@/app/api/_auth/ownership', async importOriginal => (await import('@/test/mobile-contract')).ownershipMock(state, importOriginal))

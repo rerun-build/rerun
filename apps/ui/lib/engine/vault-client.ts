@@ -5,6 +5,7 @@ import {
     vaultOAuthClientSchema,
     type CreateVaultItemInput,
     type InstanceVaultItemInput,
+    type MoveAgentKeysToVaultInput,
     type UpdateVaultItemEnvInput,
     type UpdateVaultItemHealthInput,
     type UpdateVaultItemInput,
@@ -39,6 +40,10 @@ export async function getVaultItem(conn: EngineConnection, id: string): Promise<
 
 export async function createVaultItem(conn: EngineConnection, input: CreateVaultItemInput): Promise<VaultItemSummary> {
     return request(conn, '/vault', { method: 'POST', body: JSON.stringify(input) }, d => vaultItemSummarySchema.parse(d))
+}
+
+export async function moveAgentKeysToVault(conn: EngineConnection, input: MoveAgentKeysToVaultInput): Promise<VaultItemSummary> {
+    return request(conn, '/vault/from-agent-keys', { method: 'POST', body: JSON.stringify(input) }, d => vaultItemSummarySchema.parse(d))
 }
 
 export async function patchVaultItem(conn: EngineConnection, id: string, patch: UpdateVaultItemInput): Promise<VaultItemSummary> {

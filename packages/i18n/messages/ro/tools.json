@@ -150,6 +150,7 @@
         "rename_vault_entry": "Redenumire intrare Vault",
         "delete_vault_entry": "Ștergere intrare Vault",
         "add_vault_entry": "Adăugare în Vault",
+        "move_variable_to_vault": "Mutare în Vault",
         "open_vault": "Deschidere Vault",
         "send_message": "Mesaj către coworker",
         "list_pending_cards": "Citire inbox",

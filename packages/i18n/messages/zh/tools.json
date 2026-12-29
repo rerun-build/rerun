@@ -150,6 +150,7 @@
         "rename_vault_entry": "重命名 Vault 条目",
         "delete_vault_entry": "删除 Vault 条目",
         "add_vault_entry": "添加到 Vault",
+        "move_variable_to_vault": "移至 Vault",
         "open_vault": "打开 Vault",
         "send_message": "给同事发消息",
         "list_pending_cards": "读取您的收件箱",

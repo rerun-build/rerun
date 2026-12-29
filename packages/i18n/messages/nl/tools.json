@@ -150,6 +150,7 @@
         "rename_vault_entry": "Vault-item hernoemen",
         "delete_vault_entry": "Vault-item verwijderen",
         "add_vault_entry": "Toevoegen aan de Vault",
+        "move_variable_to_vault": "Verplaatsen naar de Vault",
         "open_vault": "Vault openen",
         "send_message": "Coworker berichten",
         "list_pending_cards": "Je inbox lezen",

@@ -19,6 +19,7 @@ const mocks = vi.hoisted(() => ({
     dispatchShareTool: vi.fn(),
     addVaultService: vi.fn(),
     addVaultMcp: vi.fn(),
+    moveVariablesToVault: vi.fn(),
 }))
 
 class VaultUnavailableError extends Error {}
@@ -47,11 +48,11 @@ vi.mock('./vault-apps.service', () => ({
     attachVaultPaidAccount: mocks.attachVaultPaidAccount,
     detachVaultPaidAccount: mocks.detachVaultPaidAccount,
 }))
-vi.mock('./vault-install.service', () => ({ addVaultService: mocks.addVaultService, addVaultMcp: mocks.addVaultMcp }))
+vi.mock('./vault-install.service', () => ({ addVaultService: mocks.addVaultService, addVaultMcp: mocks.addVaultMcp, moveVariablesToVault: mocks.moveVariablesToVault }))
 vi.mock('./workspace-engine.service', () => import('./no-engine-error'))
 vi.mock('./mcp-shares.service', () => ({ dispatchShareTool: mocks.dispatchShareTool }))
 
-const { dispatchVaultTool } = await import('./mcp-vault.service')
+const { dispatchVaultTool, moveVariableToVault } = await import('./mcp-vault.service')
 
 const ADMIN: Actor = { kind: 'user', userId: 'admin-1', workspaceId: 7, role: 'admin', boxScope: 'all' }
 const SCOUT = { id: 'agent-scout', engineAgentId: 'engine-scout', name: 'Scout', spaceId: 'space-1' }
@@ -325,5 +326,31 @@ describe('add_vault_entry', () => {
         await expect(dispatchVaultTool(ADMIN, 'add_vault_entry', { kind: 'secret' })).rejects.toThrow('kind')
         await expect(dispatchVaultTool(ADMIN, 'add_vault_entry', { kind: 'app' })).rejects.toThrow('slug')
         expect(mocks.addVaultService).not.toHaveBeenCalled()
+    })
+})
+
+describe('move_variable_to_vault', () => {
+    const MEMBER: Actor = { kind: 'user', userId: 'member-1', workspaceId: 7, role: 'member', boxScope: 'all' }
+
+    beforeEach(() => {
+        mocks.moveVariablesToVault.mockReset()
+        mocks.moveVariablesToVault.mockResolvedValue({ id: 'item-gmail' })
+    })
+
+    it('names the variables, never a value, and answers the entry as list_vault shows it', async () => {
+        await expect(moveVariableToVault(MEMBER, { keys: ['SERPER_API_KEY'], name: 'Serper', agentIds: ['agent-scout'] })).resolves.toMatchObject({ id: 'item-gmail', coworkers: [{ id: 'agent-scout', name: 'Scout' }] })
+        expect(mocks.moveVariablesToVault).toHaveBeenCalledWith({ keys: ['SERPER_API_KEY'], fromAgentId: undefined, name: 'Serper', agentIds: ['agent-scout'], sharedWithAll: false }, MEMBER)
+    })
+
+    it('takes the variables of a coworker named as their source', async () => {
+        await moveVariableToVault(ADMIN, { keys: ['A_KEY'], fromAgentId: 'agent-closer', name: 'A', sharedWithAll: true })
+        expect(mocks.moveVariablesToVault).toHaveBeenCalledWith({ keys: ['A_KEY'], fromAgentId: 'agent-closer', name: 'A', agentIds: [], sharedWithAll: true }, ADMIN)
+    })
+
+    it('refuses no variable, no name, and every coworker for a member, before moving anything', async () => {
+        await expect(moveVariableToVault(ADMIN, { keys: [], name: 'A' })).rejects.toThrow('keys')
+        await expect(moveVariableToVault(ADMIN, { keys: ['A_KEY'] })).rejects.toThrow('name')
+        await expect(moveVariableToVault(MEMBER, { keys: ['A_KEY'], name: 'A', sharedWithAll: true })).rejects.toThrow('Their role does not let them give an entry to every coworker')
+        expect(mocks.moveVariablesToVault).not.toHaveBeenCalled()
     })
 })

@@ -150,6 +150,7 @@
         "rename_vault_entry": "Перейменувати запис Vault",
         "delete_vault_entry": "Видалити запис Vault",
         "add_vault_entry": "Додати до Vault",
+        "move_variable_to_vault": "Перенести до Vault",
         "open_vault": "Відкрити Vault",
         "send_message": "Написати колезі",
         "list_pending_cards": "Прочитати вхідні",

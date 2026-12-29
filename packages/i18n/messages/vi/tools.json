@@ -150,6 +150,7 @@
         "rename_vault_entry": "Đổi tên mục Vault",
         "delete_vault_entry": "Xóa mục Vault",
         "add_vault_entry": "Thêm vào Vault",
+        "move_variable_to_vault": "Chuyển vào Vault",
         "open_vault": "Mở Vault",
         "send_message": "Nhắn tin cho coworker",
         "list_pending_cards": "Đọc hộp thư của bạn",

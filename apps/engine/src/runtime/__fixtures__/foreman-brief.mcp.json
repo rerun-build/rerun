@@ -1996,7 +1996,7 @@
         },
         {
             "name": "list_vault",
-            "description": "The workspace's Vault: every app account, custom MCP server and secret it keeps once for its coworkers, and the paid app accounts (LinkedIn Pro, WhatsApp Pro). Each entry says whether it works (`status`: \"active\", \"needs_auth\" waiting for a sign-in, \"needs_config\" waiting for a credential), which coworkers hold it, or `sharedWithAll` when every coworker does, and `canChange` when this key may change it. Coworkers this key cannot see are only counted in `hiddenCoworkers`. `coworkers` lists the ones it can see, with `canManage` when it may lend them an entry. No value, variable name or token ever comes out. Nothing is ever typed here: add an entry with add_vault_entry, a key with request_secret and its vault option, and open_vault on one that waits on a sign-in. Read it before plugging an app into a coworker, and when a coworker says it cannot reach an app: an entry waiting on a sign-in is the usual cause. You act with the rights of the person you are talking to: when a Vault tool refuses, say what it takes (an admin, or Can manage on the coworker's Box) rather than trying again. A workspace whose machine keeps no Vault answers available: false; its apps are then connected coworker by coworker with attach_connector.",
+            "description": "The workspace's Vault: every app account, custom MCP server and secret it keeps once for its coworkers, and the paid app accounts (LinkedIn Pro, WhatsApp Pro). Each entry says whether it works (`status`: \"active\", \"needs_auth\" waiting for a sign-in, \"needs_config\" waiting for a credential), which coworkers hold it, or `sharedWithAll` when every coworker does, and `canChange` when this key may change it. Coworkers this key cannot see are only counted in `hiddenCoworkers`. `coworkers` lists the ones it can see, with `canManage` when it may lend them an entry. No value, variable name or token ever comes out. Nothing is ever typed here: add an entry with add_vault_entry, a key with request_secret and its vault option, and open_vault on one that waits on a sign-in. Read it before plugging an app into a coworker, and when a coworker says it cannot reach an app: an entry waiting on a sign-in is the usual cause. You act with the rights of the person you are talking to: when a Vault tool refuses, say what it takes (an admin, or Can manage on the coworker's Box) rather than trying again. A key the user already gave as a variable, yours or a coworker's, reaches other coworkers with move_variable_to_vault, never by asking for it again. A workspace whose machine keeps no Vault answers available: false; its apps are then connected coworker by coworker with attach_connector.",
             "inputSchema": {
                 "type": "object",
                 "properties": {}
@@ -2168,6 +2168,47 @@
                 },
                 "required": [
                     "kind"
+                ]
+            },
+            "kind": "hub",
+            "serial": false
+        },
+        {
+            "name": "move_variable_to_vault",
+            "description": "Move variables a coworker already holds into a new secret of the Vault, lent at once to the coworkers you name, or to every coworker. Use it when a key the user gave through request_secret without its vault option, kept as your own variable or a single coworker's, has to reach other coworkers: never ask for it again. The value never goes through you, and it leaves the coworker it came from: that coworker's commands read it from the Vault only if it is among the coworkers you name. A variable an app or an MCP server of that coworker reads is refused, with what reads it: they never read the Vault. A name you give that it does not hold is refused, with the names of the variables it holds. The answer is the entry as list_vault shows it.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "keys": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "The names of the variables, as request_secret stored them, like SERPER_API_KEY."
+                    },
+                    "fromAgentId": {
+                        "type": "string",
+                        "description": "The coworker that holds them, from list_vault. Leave it out for your own variables."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "What people read in the Vault, like \"Serper API key\"."
+                    },
+                    "agentIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "The coworkers to lend it to, from list_vault. Include yourself to keep using it."
+                    },
+                    "sharedWithAll": {
+                        "type": "boolean",
+                        "description": "True to give it to every coworker, including the ones added later. Admins only."
+                    }
+                },
+                "required": [
+                    "keys",
+                    "name"
                 ]
             },
             "kind": "hub",
@@ -2705,6 +2746,7 @@
             "tools": [
                 "list_vault",
                 "add_vault_entry",
+                "move_variable_to_vault",
                 "attach_vault_entry",
                 "detach_vault_entry",
                 "share_vault_entry",

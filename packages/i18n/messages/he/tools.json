@@ -150,6 +150,7 @@
         "rename_vault_entry": "שינוי שם של פריט ב-Vault",
         "delete_vault_entry": "מחיקת פריט מה-Vault",
         "add_vault_entry": "הוספה ל-Vault",
+        "move_variable_to_vault": "העברה ל-Vault",
         "open_vault": "פתיחת ה-Vault",
         "send_message": "הודעה לעמית",
         "list_pending_cards": "קריאת תיבת הדואר שלך",

@@ -159,6 +159,7 @@
         "rename_vault_entry": "Rename Vault Entry",
         "delete_vault_entry": "Delete Vault Entry",
         "add_vault_entry": "Add to the Vault",
+        "move_variable_to_vault": "Move to the Vault",
         "open_vault": "Open the Vault",
         "send_message": "Message Coworker",
         "list_pending_cards": "Read Your Inbox",

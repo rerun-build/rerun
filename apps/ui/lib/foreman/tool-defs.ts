@@ -129,6 +129,27 @@ export const FOREMAN_VAULT_TOOL_DEFS = [
     },
 ] as const
 
+// Moving a key the user already gave as a variable into the Vault, handed over only to a box that moves
+// it itself (supportsVaultFromAgentKeys): the value never reaches the hub nor the model.
+export const FOREMAN_VARIABLE_MOVE_TOOL_DEFS = [
+    {
+        name: 'move_variable_to_vault',
+        description:
+            'Move variables a coworker already holds into a new secret of the Vault, lent at once to the coworkers you name, or to every coworker. Use it when a key the user gave through request_secret without its vault option, kept as your own variable or a single coworker\'s, has to reach other coworkers: never ask for it again. The value never goes through you, and it leaves the coworker it came from: that coworker\'s commands read it from the Vault only if it is among the coworkers you name. A variable an app or an MCP server of that coworker reads is refused, with what reads it: they never read the Vault. A name you give that it does not hold is refused, with the names of the variables it holds. The answer is the entry as list_vault shows it.',
+        inputSchema: {
+            type: 'object',
+            properties: {
+                keys: { type: 'array', items: { type: 'string' }, description: 'The names of the variables, as request_secret stored them, like SERPER_API_KEY.' },
+                fromAgentId: { type: 'string', description: 'The coworker that holds them, from list_vault. Leave it out for your own variables.' },
+                name: { type: 'string', description: 'What people read in the Vault, like "Serper API key".' },
+                agentIds: { type: 'array', items: { type: 'string' }, description: 'The coworkers to lend it to, from list_vault. Include yourself to keep using it.' },
+                sharedWithAll: { type: 'boolean', description: 'True to give it to every coworker, including the ones added later. Admins only.' },
+            },
+            required: ['keys', 'name'],
+        },
+    },
+] as const
+
 // No MCP tool covers the Boxes, but the app's own server actions do, so these three are declared
 // here and dispatched onto them.
 export const FOREMAN_BOX_TOOL_DEFS = [
