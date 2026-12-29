@@ -156,7 +156,6 @@
         "screen": "Bildschirm",
         "screenOn": "An. Ein Coworker darf ein Fenster dieses Computers nutzen, mit deiner Freigabe.",
         "screenOff": "Aus. Er lässt sich nur in der {brand}-App dieses Computers einschalten.",
-        "screenUnsupported": "Unter Linux noch nicht. Coworker können den Bildschirm eines Mac oder Windows-PCs nutzen.",
         "machine": "Gerät",
         "system": "System",
         "processor": "Prozessor",

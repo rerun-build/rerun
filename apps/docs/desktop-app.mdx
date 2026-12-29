@@ -13,7 +13,7 @@ Download Rerun from [rerun.build/download](https://rerun.build/download). The ap
 
 - **macOS** 13 or later: take the `.dmg` for your Mac's chip (Apple Silicon or Intel, shown in **Apple menu > About This Mac**), open it and drag **Rerun** to your **Applications** folder.
 - **Windows** 10 or later, in beta: run the installer for your PC (x64, or Arm on a Windows on Arm PC). The Windows app is not signed yet, so Windows may show **Windows protected your PC**: click **More info**, then **Run anyway**.
-- **Linux** x64: the AppImage runs on most distributions and updates itself (make it executable, then open it). A `.deb` and a `.rpm` are there too.
+- **Linux** x64: the AppImage runs on most distributions and updates itself (make it executable, then open it). A `.deb` and a `.rpm` are there too. In a Wayland session the app runs through XWayland, so it can place its windows and keep them on top; start it with `--ozone-platform=wayland` to run it on Wayland instead, without screen control's notch and outline in place.
 
 ## Sign in
 
@@ -34,7 +34,7 @@ You can also sign in with an email code or your phone number, right in the app.
 - **Links in Rerun**: a link to another site opens in your browser. Pick **In Rerun** under **Open links** in the settings to open it in Rerun instead, in a window over the app that stays while you go on writing to the coworker, with back, forward, reload and **Open in browser**. Drag it by its bar, enlarge it or minimize it to a small pill; press <kbd>Esc</kbd> in the page or click the cross to close it. One link at a time shows there: the next one replaces it. Pages there are kept apart from your Rerun account, and signing in to an app (Gmail, Slack…) still goes through your browser.
 - **More than one window**: **File** > **New Window**.
 - **Your AI plan, found on this computer**: on Rerun Cloud, once the onboarding is over, when Claude Code or Codex is signed in on the computer and the workspace runs on no AI plan of its own yet, an admin is offered to use that plan (**Claude Pro or Max**, **ChatGPT Plus or Pro**) in Rerun. The app only checks that the sign-in exists (an item of the keychain on a Mac, a file in your home folder), never what it holds: nothing is read or sent. **Connect** opens the provider's own sign-in in **AI providers**, **Not now** closes it, and it is not offered again for that workspace on this computer.
-- **Link this computer**: your coworkers run commands, use files and start long jobs on it, each time with your yes. On a Mac or a Windows PC, a coworker can also use one window of your screen, your own Chrome already signed in for instance, once you turn **Screen control** on (on a Mac, also allow Screen Recording and Accessibility). On a Mac, coworkers can also use your Reminders, Notes, Messages, Mail, Contacts and Calendar, each one once you turn it on under **Mac apps**. See [Computers](/computers#use-the-apps-of-your-mac).
+- **Link this computer**: your coworkers run commands, use files and start long jobs on it, each time with your yes. On a Mac, a Windows PC or a Linux desktop, a coworker can also use one window of your screen, your own Chrome already signed in for instance, once you turn **Screen control** on (on a Mac, also allow Screen Recording and Accessibility). On a Mac, coworkers can also use your Reminders, Notes, Messages, Mail, Contacts and Calendar, each one once you turn it on under **Mac apps**. See [Computers](/computers#use-the-apps-of-your-mac).
 
 <Shot src="/images/desktop-app/quick-ask" alt="The Quick ask window over another app, with a question for the Chief of Staff typed in" />
 
@@ -46,7 +46,7 @@ Click your name at the foot of the list on the left (on the board or a phone: th
 
 - **Open at login** starts Rerun with your computer, in the menu bar or the notification area.
 - **Quick ask** shows its shortcut. Click it and press the keys you want instead: the shortcut needs <kbd>⌘</kbd>, <kbd>⌥</kbd> or <kbd>⌃</kbd> (<kbd>Ctrl</kbd> or <kbd>Alt</kbd> on Windows and Linux), and keys the system or another app already uses are refused. Press <kbd>Esc</kbd> to keep the current one, or <kbd>⌫</kbd> to turn Quick ask off (the menu bar icon then opens its menu); record a shortcut again to turn it back on.
-- On a Mac and on Windows, the shortcut can also be <kbd>⌃</kbd> (<kbd>Ctrl</kbd>) tapped twice: click the shortcut and tap the key twice. A single <kbd>Ctrl</kbd>, or <kbd>Ctrl</kbd> with another key, does nothing. On a Mac, Rerun needs **Accessibility** to see it from other apps: the Mac asks for it, allow Rerun in **System Settings** > **Privacy & Security** > **Accessibility**, then record it again. While Rerun's window is in front, <kbd>Ctrl</kbd> tapped twice goes to the Chief of Staff's field there instead (see [Chief of Staff](/chief-of-staff)).
+- On a Mac, on Windows and on Linux in an X11 session, the shortcut can also be <kbd>⌃</kbd> (<kbd>Ctrl</kbd>) tapped twice: click the shortcut and tap the key twice. A single <kbd>Ctrl</kbd>, or <kbd>Ctrl</kbd> with another key, does nothing. On a Mac, Rerun needs **Accessibility** to see it from other apps: the Mac asks for it, allow Rerun in **System Settings** > **Privacy & Security** > **Accessibility**, then record it again. While Rerun's window is in front, <kbd>Ctrl</kbd> tapped twice goes to the Chief of Staff's field there instead (see [Chief of Staff](/chief-of-staff)).
 - **Voice quick ask** is the shortcut that opens Quick ask listening, changed or turned off the same way.
 - **Coworker dock** shows or hides the dock of coworkers on the edge of the screen. It is on by default.
 - **Island in the notch**, on a Mac, shows or hides the island at the top of the screen. It is on by default, and also in the menu of the menu bar icon. Turned off, for instance when another app uses the notch, the menu bar icon still opens Quick ask in one click.
@@ -56,7 +56,7 @@ Click your name at the foot of the list on the left (on the board or a phone: th
 - **Open links** picks where a link to another site opens: **In your browser**, the default, or **In Rerun**.
 - **Keep running when closed**, on Windows and Linux: closing the window leaves Rerun in the notification area, so notifications still arrive. Turn it off to quit when you close the window.
 - **Updates** shows the version and checks for a new one.
-- **This computer** links this computer to your workspace, or shows it linked, with **Pause**, **Screen control** (Mac and Windows), **Mac apps** (Mac) and **Unlink this computer**. See [Computers](/computers).
+- **This computer** links this computer to your workspace, or shows it linked, with **Pause**, **Screen control** (Mac, Windows and Linux), **Mac apps** (Mac) and **Unlink this computer**. See [Computers](/computers).
 
 <Shot src="/images/desktop-app/desktop-settings" alt="The Desktop app tab of the account: this computer linked to Acme Studio, Open at login, the Quick ask shortcuts, the coworker dock and Open links" />
 

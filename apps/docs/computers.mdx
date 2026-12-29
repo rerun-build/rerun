@@ -127,11 +127,11 @@ The computer checks every path itself, links followed, before it touches anythin
 
 ## Let a coworker use a window
 
-On a Mac or a Windows PC, a coworker can use one window of your screen with your mouse and keyboard: your own Chrome, already signed in to your accounts (ChatGPT, YouTube Studio…), so you do not sign in again in the coworker's browser. It is made for short tasks: each step is a click or some typing followed by a look at the window, and you cannot use your computer while it works.
+On a Mac, a Windows PC or a Linux desktop, a coworker can use one window of your screen with your mouse and keyboard: your own Chrome, already signed in to your accounts (ChatGPT, YouTube Studio…), so you do not sign in again in the coworker's browser. It is made for short tasks: each step is a click or some typing followed by a look at the window, and you cannot use your computer while it works.
 
 The windows of the Rerun desktop app itself are never offered: your approvals and settings live there, so you change them yourself. A coworker that needs one changed tells you which and where.
 
-**Turn it on, on the computer.** In **Preferences**, **Desktop app** section, under **This computer**, switch **Screen control** on. The same switch shows under **Screen** when you open this computer in the **Computers** dialog of the desktop app. It can only be turned on from the computer itself, never from the web. Windows asks for nothing more. macOS then asks for two permissions, and the section shows both:
+**Turn it on, on the computer.** In **Preferences**, **Desktop app** section, under **This computer**, switch **Screen control** on. The same switch shows under **Screen** when you open this computer in the **Computers** dialog of the desktop app. It can only be turned on from the computer itself, never from the web. Windows and Linux ask for nothing more. macOS then asks for two permissions, and the section shows both:
 
 - **Screen Recording**, to see the window you pick.
 - **Accessibility**, to click and type in it.
@@ -142,10 +142,10 @@ When one is missing, **Open System Settings** opens the right list: turn Rerun o
 
 **Kept apps** are listed under **Screen** when you open the computer in the **Computers** dialog, with the coworker, the app and until when: the cross next to one removes it, and its next session asks again. Only the people who manage the computer remove them.
 
-**While it works**, the edges of your screen glow and a black notch hangs from the top of it with the coworker's name and a **Stop** button (on a MacBook, it grows out of the camera notch). While you can see the window it uses, that window is outlined and the coworker's cursor carries its name. Your clicks go through the glow, and none of it shows in the coworker's captures. The coworker only sees that window, with the dialogs it opens there (on Windows, a file picker, moved inside the window when it reaches past it), and a click aimed outside it, or on something that covers it, is refused with what is in the way. It lets go at once when:
+**While it works**, the edges of your screen glow and a black notch hangs from the top of it with the coworker's name and a **Stop** button (on a MacBook, it grows out of the camera notch). While you can see the window it uses, that window is outlined and the coworker's cursor carries its name. Your clicks go through the glow, and none of it shows in the coworker's captures. The coworker only sees that window, with the dialogs it opens there (on Windows and Linux, a file picker, moved inside the window when it reaches past it), and a click aimed outside it, or on something that covers it, is refused with what is in the way. It lets go at once when:
 
 - you move the mouse or type,
-- you press **Stop** on the notch, **Control-Option-Escape** (⌃⌥⎋) on a Mac or **Ctrl+Alt+Esc** on Windows, or **Stop screen control** in the menu of the Rerun icon (right-click it, in the menu bar on a Mac, in the notification area on Windows),
+- you press **Stop** on the notch, **Control-Option-Escape** (⌃⌥⎋) on a Mac or **Ctrl+Alt+Esc** on Windows and Linux, or **Stop screen control** in the menu of the Rerun icon (right-click it, in the menu bar on a Mac, in the notification area on Windows and Linux),
 - you press **Stop** next to the line the card leaves in the chat,
 - it is done, or its run ends.
 
@@ -157,7 +157,7 @@ On Windows, a window of an app run as administrator (Task Manager, an installer)
 
 On Windows, the window has to be on the virtual desktop you are looking at: the coworker clicks and types with your mouse and keyboard, which reach only that desktop. A window on another desktop is refused with that reason, before any card shows or as soon as you move it there during a session. Move it to your desktop (**Win+Tab**, then drag it there), or switch to its desktop, then ask again.
 
-Screen control is on macOS and Windows. It is not on Linux yet.
+On Linux, screen control works in an X11 session. In a Wayland session (the default of recent Ubuntu and Fedora), only the windows of apps that run on X11 can be used: a window of an app that runs on Wayland is not listed, and the coworker tells you so. To give a coworker such a window, log in with an X11 session (**Ubuntu on Xorg** on the login screen), or start the app on X11 (`google-chrome --ozone-platform=x11` for Chrome). In a Wayland session, moving the mouse or typing outside the windows of X11 apps does not stop the coworker: press **Stop** on the notch or in the menu of the Rerun icon, or **Stop** in the chat. On a desktop without a compositing manager (i3, or Xfce with compositing off), only the notch with **Stop** shows, without the glow nor the outline. On Linux, a coworker's shortcuts take **Ctrl**: the Super key and the shortcuts of the desktop itself (switching windows or workspaces, locking the screen, opening a terminal) are refused.
 
 ## Use the apps of your Mac
 
@@ -203,7 +203,7 @@ An admin, or the person who linked a computer, can change its settings and remov
 In the **Desktop** tab of the app, under **This computer**:
 
 - **Pause** stops everything the coworkers run there and refuses anything new until you resume. The menu of the Rerun icon (right-click it, in the menu bar on a Mac) pauses and resumes too.
-- **Screen control** (Mac and Windows) lets a coworker use one window of your screen, with your yes for one session or for longer. See [Let a coworker use a window](#let-a-coworker-use-a-window).
+- **Screen control** (Mac, Windows and Linux) lets a coworker use one window of your screen, with your yes for one session or for longer. See [Let a coworker use a window](#let-a-coworker-use-a-window).
 - **Admin commands** (Mac and Linux) lets a coworker run `sudo`, with the password kept in your keychain. See [Run commands as an administrator](#run-commands-as-an-administrator).
 - **Mac apps** (Mac) lets coworkers use your Reminders, Notes, Messages, Mail, Contacts and Calendar, each one turned on here. See [Use the apps of your Mac](#use-the-apps-of-your-mac).
 - **Working folder** is where commands start and files land, `~/Rerun` unless you change it.

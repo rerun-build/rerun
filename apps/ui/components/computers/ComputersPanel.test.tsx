@@ -137,11 +137,18 @@ describe('the Screen block of a computer', () => {
         expect(screenSwitch()).not.toBeNull()
     })
 
-    it('says a Linux computer has no screen control', async () => {
+    it('reads the screen of a Linux computer as of any other, from what it offers', async () => {
         runInDesktopApp()
         await openDetail(LINUX)
-        expect(container.textContent).toContain('Not on Linux yet.')
+        expect(container.textContent).toContain(SCREEN_OFF)
+        expect(container.textContent).not.toContain('Not on Linux yet')
         expect(screenSwitch()).toBeNull()
+    })
+
+    it('says a Linux computer whose screen is on is on', async () => {
+        const linuxOn: ComputerItem = { ...LINUX, capabilities: [...LINUX.capabilities, 'screen'] }
+        await openDetail(linuxOn, [MBP, linuxOn, OTHER_MAC])
+        expect(container.textContent).toContain('On. A coworker may use one window of it, with your yes.')
     })
 
     it('sends to the app from the web', async () => {

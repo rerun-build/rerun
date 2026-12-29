@@ -404,6 +404,5 @@ function ScreenOfComputer({ computer }: { computer: ComputerItem }) {
     if (shell && !machine) return <Skeleton className="h-9 w-full" />
     const isThisComputer = machine?.links.some(link => link.computerId === computer.id && link.status !== 'revoked') ?? false
     if (isThisComputer && machine && shell && canSetScreenHere(machine, shell)) return <ScreenControlSetting state={machine} shell={shell} />
-    if (computer.os === 'linux') return <p className="text-xs text-muted-foreground">{tDetail('screenUnsupported')}</p>
     return <p className="text-xs text-muted-foreground">{computer.capabilities.includes('screen') ? tDetail('screenOn') : tDetail('screenOff')}</p>
 }

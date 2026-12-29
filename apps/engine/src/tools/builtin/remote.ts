@@ -159,10 +159,10 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
         if (busy) return busy
         const connection = liveConnection(view.id)
         if (!connection) return unavailable({ ...view, online: false }) as string
-        if (!connection.offers('screen')) return `Not asked: ${name} does not let coworkers use its screen. Its owner turns Screen control on in the ${productName()} desktop app (account, Desktop app tab), on a Mac or a Windows PC. Tell the user; do not retry.`
+        if (!connection.offers('screen')) return `Not asked: ${name} does not let coworkers use its screen. Its owner turns Screen control on in the ${productName()} desktop app (account, Desktop app tab), on a Mac, a Windows PC or a Linux desktop. Tell the user; do not retry.`
         if (isDesktopApp(wanted.app)) return `Not asked: the ${productName()} desktop app never lets coworkers use its own windows: they hold the approvals and the settings that govern you. Tell the user which setting to change and where, so they change it themselves; do not retry, and do not quit nor reconfigure the app through commands.`
         try {
-            const { windows } = await connection.call('screen.windows', { author })
+            const { windows, wayland } = await connection.call('screen.windows', { author })
             const window = findScreenWindow(windows, wanted.app, wanted.window)
             if (window?.elevated) return `Not asked: the ${window.app} window on ${name} runs as administrator, and Windows lets no other app click or type in it. Tell the user to pick another window, or to open that app without administrator rights; do not retry.`
             if (window?.otherDesktop) return `Not asked: the ${window.app} window on ${name} is on another desktop of Windows, where coworkers cannot use it. Tell the user to move it to the desktop they are on (Win+Tab, then drag it there), or to switch to its desktop, then ask again; do not retry.`
@@ -172,7 +172,9 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
                 return { window: { id: window.id, app: window.app, title: window.title }, kept: keptForIt }
             }
             const open = [...new Set(windows.slice(0, 15).map(item => `${item.app}${item.title ? ` (${item.title})` : ''}${item.otherDesktop ? ' on another desktop' : ''}`))].join(', ')
-            return `Not asked: no ${wanted.app}${wanted.window ? ` window "${wanted.window}"` : ' window'} is open on ${name}.${open ? ` Open windows: ${open}.` : ''} Ask again naming one of them, or tell the user to open it first.`
+            const notOpen = `Not asked: no ${wanted.app}${wanted.window ? ` window "${wanted.window}"` : ' window'} is open on ${name}.${open ? ` Open windows: ${open}.` : ''}`
+            if (wayland) return `${notOpen} ${name} runs Linux in a Wayland session, where only the windows of X11 apps can be used: if that window is open, its app runs on Wayland. Tell the user to log in with an X11 session (Ubuntu on Xorg), or to start that app on X11 (Chrome with --ozone-platform=x11); do not retry.`
+            return `${notOpen} Ask again naming one of them, or tell the user to open it first.`
         } catch (err) {
             if (!(err instanceof RemoteCallError)) throw err
             if (err.code === 'locked') return `Not asked: ${name} is locked. Tell the user to unlock it, then ask again; do not retry in a loop.`

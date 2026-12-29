@@ -31,6 +31,10 @@ type Action = (typeof ACTIONS)[number]
 const SETTLE_MS = 700
 const CAPTURE_MAX_WIDTH = 1280
 const ACT_TIMEOUT_MS = 30_000
+// A Linux computer paces its typing (an input method reads the keys after the fact): a long text takes longer.
+const TYPE_MS_PER_CHARACTER = 50
+
+const actTimeoutMs = (action: RemoteScreenAction): number => (action.action === 'type' ? ACT_TIMEOUT_MS + Array.from(action.text).length * TYPE_MS_PER_CHARACTER : ACT_TIMEOUT_MS)
 // A window that shows nothing new over this many captures in a row: the coworker is going in circles
 // on a person's own screen, and is stopped there.
 const SAME_CAPTURES_STUCK = 12
@@ -253,7 +257,7 @@ export function remoteScreenTools(ctx: RunContext): ToolSet {
         if (view.paused) return block(refusal(view, 'paused', `#${view.handle} is paused by its owner`))
         const connection = liveConnection(view.id)
         if (!connection) return block(refusal(view, 'offline', `#${view.handle} is offline`))
-        if (!connection.offers('screen')) return block(refusal(view, 'capability_off', `#${view.handle} does not let coworkers use its screen: its owner turns Screen control on in the ${productName()} desktop app (account, Desktop app tab), on a Mac or a Windows PC`))
+        if (!connection.offers('screen')) return block(refusal(view, 'capability_off', `#${view.handle} does not let coworkers use its screen: its owner turns Screen control on in the ${productName()} desktop app (account, Desktop app tab), on a Mac, a Windows PC or a Linux desktop`))
 
         let session = screenSessionOf(ctx, view.id)
         const keptNow = keptScreenGrant(ctx, view.handle)
@@ -329,7 +333,7 @@ export function remoteScreenTools(ctx: RunContext): ToolSet {
         let acted = false
         try {
             if (action) {
-                await connection.call('screen.act', { session: current.session, action, author }, { timeoutMs: ACT_TIMEOUT_MS, signal: ctx.abortSignal })
+                await connection.call('screen.act', { session: current.session, action, author }, { timeoutMs: actTimeoutMs(action), signal: ctx.abortSignal })
                 acted = true
                 await sleep(SETTLE_MS, undefined, { signal: ctx.abortSignal })
             }

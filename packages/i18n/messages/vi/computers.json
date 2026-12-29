@@ -156,7 +156,6 @@
         "screen": "Màn hình",
         "screenOn": "Đang bật. Coworker có thể dùng một cửa sổ, khi bạn đồng ý.",
         "screenOff": "Đang tắt. Chỉ có thể bật từ ứng dụng {brand} trên máy tính này.",
-        "screenUnsupported": "Chưa hỗ trợ trên Linux. Các coworker có thể dùng màn hình của Mac hoặc PC Windows.",
         "machine": "Máy",
         "system": "Hệ thống",
         "processor": "Bộ xử lý",

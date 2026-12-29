@@ -156,7 +156,6 @@
         "screen": "画面",
         "screenOn": "オン。コワーカーはそのウィンドウを1つ、あなたの許可を得て使えます。",
         "screenOff": "オフ。このコンピューターの{brand}アプリからのみオンにできます。",
-        "screenUnsupported": "Linuxにはまだ対応していません。コワーカーはMacまたはWindows PCの画面を使えます。",
         "machine": "マシン",
         "system": "システム",
         "processor": "プロセッサー",

@@ -27,6 +27,11 @@ describe('request_computer_access for the screen', () => {
         await expect(run(newCtx(), 'request_computer_access', { computer: '#studio-pc', reason: 'x', screen: { app: 'Figma' } })).rejects.toThrow(/no Figma window is open on #studio-pc\. Open windows: Google Chrome \(ChatGPT\), Notes \(Video ideas\)/)
     })
 
+    it('says a window not listed in a Wayland session may run on Wayland, instead of telling to open it', async () => {
+        await connect({ facts: { os: 'linux' }, handlers: screenHandlers({ 'screen.windows': () => ({ windows: [NOTES], wayland: true }) }) })
+        await expect(run(newCtx(), 'request_computer_access', { computer: '#studio-pc', reason: 'x', screen: { app: 'Google Chrome' } })).rejects.toThrow(/no Google Chrome window is open on #studio-pc\. Open windows: Notes \(Video ideas\)\. #studio-pc runs Linux in a Wayland session, where only the windows of X11 apps can be used/)
+    })
+
     // RER-1344: told "not open", a Chief of Staff had the app reopened, then quit it and rewrote its settings.
     it('says the Rerun app never offers its own windows, instead of calling it not open', async () => {
         let listed = 0
