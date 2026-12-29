@@ -71,7 +71,7 @@ export function makeFsTools({ prefix, label, rootDir, scope = {}, onWrite, image
             },
         }),
         [`${prefix}_search`]: tool({
-            description: `Search ${label} file contents with a regular expression. Returns matching lines as path:line: content. Skips node_modules, .git, binaries and files over 1 MB, and matches a line on its first ${store.SEARCH_LINE_CHARS.toLocaleString('en-US')} characters.`,
+            description: `Search ${label} file contents with a regular expression. Returns matching lines as path:line: content. Skips node_modules, .git, binaries, files over 1 MB, and .rerun/ unless path points into it, and matches a line on its first ${store.SEARCH_LINE_CHARS.toLocaleString('en-US')} characters.`,
             inputSchema: z.object({
                 ...scope,
                 pattern: z.string().describe('JavaScript regular expression to match against each line'),

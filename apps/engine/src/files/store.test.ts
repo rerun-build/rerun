@@ -72,17 +72,24 @@ describe('files store', () => {
         const { hits } = await store.searchText(root, '.', 'TODO', 50)
         expect(hits.some(h => h.includes('src/x.txt:2:') && h.includes('TODO: fix'))).toBe(true)
     })
+
+    it("leaves the engine's saved pages out of a search from above them, and searches them when asked", async () => {
+        await store.writeText(root, 'notes/iban.md', 'IBAN of the company')
+        await store.writeText(root, '.rerun/pages/x.com/a.served.html', 'IBAN of a page')
+        expect((await store.searchText(root, '.', 'IBAN', 50)).hits).toEqual(['notes/iban.md:1: IBAN of the company'])
+        expect((await store.searchText(root, '.rerun/pages', 'IBAN', 50)).hits).toEqual(['.rerun/pages/x.com/a.served.html:1: IBAN of a page'])
+    })
 })
 
 // RER-1674: a coworker's regex with an unanchored `.*X.*` costs O(L²) on a line that does not match,
-// and the engine's saved pages hold JSON of millions of characters on one line.
+// and a saved page holds JSON of millions of characters on one line.
 describe('searchText on long lines', () => {
     const searchRoot = resolve(dataDir, 'long-lines')
     const coworkerPattern = String.raw`^(OI-53a|OI-53b|Exact resume \(RERUN-53).*|.*(append (landed|receipt)|ledger-append batch|BATCH-\d).*`
 
     beforeAll(async () => {
-        await mkdir(resolve(searchRoot, '.rerun/pages'), { recursive: true })
-        for (let i = 0; i < 3; i++) await writeFile(resolve(searchRoot, `.rerun/pages/page-${i}.served.json`), `{"files":[${'x'.repeat(200_000)}]}`)
+        await mkdir(resolve(searchRoot, 'exports'), { recursive: true })
+        for (let i = 0; i < 3; i++) await writeFile(resolve(searchRoot, `exports/page-${i}.served.json`), `{"files":[${'x'.repeat(200_000)}]}`)
         await writeFile(resolve(searchRoot, 'notes.md'), `## RERUN-53\n${'y'.repeat(5_000)} BATCH-1 lost past the start\nBATCH-7 landed\n`)
     })
 

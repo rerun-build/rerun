@@ -27,6 +27,11 @@ export type TextPage = {
 
 const IGNORED_DIRS = new Set(['node_modules', '.git'])
 
+// What the engine keeps in a workspace: the pages and results it saved, written outside the workspace.
+// A search reaches them only when it is pointed there, so its result is marked (security/tool-sources.ts).
+export const ENGINE_FILES_DIR = '.rerun'
+const SEARCH_SKIPPED_DIRS = new Set([ENGINE_FILES_DIR])
+
 export async function listEntries(root: string, rel: string): Promise<FileEntry[]> {
     const target = await resolveWithinReal(root, rel)
     if (!existsSync(target)) return []
@@ -163,7 +168,7 @@ export async function stat(root: string, rel: string): Promise<FileEntry> {
 }
 
 // `keep` leaves out the files it refuses, and they do not count toward `limit`.
-type WalkOptions = { skipHidden?: boolean; keep?: (path: string) => Promise<boolean> }
+type WalkOptions = { skipHidden?: boolean; skipDirs?: ReadonlySet<string>; keep?: (path: string) => Promise<boolean> }
 
 export async function walkFiles(dir: string, out: string[], limit: number, options: WalkOptions = {}): Promise<void> {
     if (out.length >= limit) return
@@ -173,7 +178,7 @@ export async function walkFiles(dir: string, out: string[], limit: number, optio
         if (options.skipHidden && entry.name.startsWith('.')) continue
         const path = join(dir, entry.name)
         if (entry.isDirectory()) {
-            if (IGNORED_DIRS.has(entry.name)) continue
+            if (IGNORED_DIRS.has(entry.name) || options.skipDirs?.has(entry.name)) continue
             await walkFiles(path, out, limit, options)
         } else if (entry.isFile() && (!options.keep || (await options.keep(path)))) {
             out.push(path)
@@ -207,7 +212,7 @@ export async function searchText(root: string, rel: string, pattern: string, max
     const start = await resolveWithinReal(root, rel)
     if (!existsSync(start)) return { hits: [], outOfTime: false, cutLines: 0 }
     const files: string[] = []
-    await walkFiles(start, files, 20_000)
+    await walkFiles(start, files, 20_000, { skipDirs: SEARCH_SKIPPED_DIRS })
     const deadline = Date.now() + budgetMs
     let sliceStartedAt = Date.now()
     let cutLines = 0
