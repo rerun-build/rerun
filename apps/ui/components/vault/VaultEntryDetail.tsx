@@ -2,11 +2,13 @@
 
 import { FOREMAN_AGENT_ID, VAULT_ACCOUNT_LABEL_MAX, VAULT_ENTRY_NAME_MAX, vaultAccountLabel, type VaultEntryView, type VaultListing } from '@rerun/contracts'
 import { useRenameField } from '@rerun/ui/forms'
+import { clippedWhileMoving, MOTION } from '@rerun/ui/motion'
+import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 
-import { attachVaultEntryAction, deleteVaultEntryAction, detachVaultEntryAction, markVaultEntryAuthorizedAction, renameVaultEntryAction, setVaultEntryCoworkersAction, shareVaultEntryAction, vaultCatalogAction, vaultEntryUsageAction } from '@/app/api/_actions/vault.actions'
+import { attachVaultEntryAction, deleteVaultEntryAction, detachVaultEntryAction, markVaultEntryAuthorizedAction, renameVaultEntryAction, replaceVaultSecretAction, setVaultEntryCoworkersAction, shareVaultEntryAction, vaultCatalogAction, vaultEntryUsageAction } from '@/app/api/_actions/vault.actions'
 import { McpOAuthAuthorize, type AskCoworker } from '@/components/agent/McpOAuthAuthorize'
 import { Group } from '@/components/connections/AiProvidersPanel'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
@@ -19,6 +21,8 @@ import { useAskCoworkerInBrowser } from '@/components/services/useAskCoworkerInB
 import { openPendingSignInPopup } from '@/components/services/sign-in-popup'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
+import { Field } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
 import { PanelScroller } from '@/components/ui/panel-list'
 import { Spinner } from '@/components/ui/spinner'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
@@ -382,6 +386,8 @@ function BrokeredSignIn({ entry, popup, onSignIn, onChanged }: { entry: VaultEnt
 // wrong or expired key is changed, for every coworker using it, the entry and its variables kept.
 const changesCredentials = (entry: VaultEntryView) => entry.kind === 'service' && !!entry.slug && entry.status === 'active' && !entry.oauth && !entry.managed && !entry.composio && !entry.app
 
+const FORM_FOLD = clippedWhileMoving(MOTION.collapse)
+
 function VariablesGroup({ entry, onChanged, onTestChange }: { entry: VaultEntryView; onChanged: () => Promise<void>; onTestChange: (state: ConnectionTestState | null) => void }) {
     const t = useTranslations('vault')
     const tCommon = useTranslations('common')
@@ -394,10 +400,11 @@ function VariablesGroup({ entry, onChanged, onTestChange }: { entry: VaultEntryV
         onTestChange(null)
         await onChanged()
     }
-    const change = changesCredentials(entry) && (
+    const secret = entry.kind === 'secret'
+    const change = (secret || changesCredentials(entry)) && (
         <TooltipDisabledReason reason={reason} className="shrink-0">
             <Button size="xs" variant="outline" disabled={!!reason || testing} onClick={editing ? () => void cancel() : () => setEditing(true)}>
-                {editing ? tCommon('cancel') : t('detail.changeCredentials')}
+                {editing ? tCommon('cancel') : t(secret ? 'detail.replaceValue' : 'detail.changeCredentials')}
             </Button>
         </TooltipDisabledReason>
     )
@@ -420,12 +427,60 @@ function VariablesGroup({ entry, onChanged, onTestChange }: { entry: VaultEntryV
                     </code>
                 ))}
             </div>
-            {editing && (
-                <div className="pt-2">
-                    <SetupForm entry={entry} onDone={done} onTestChange={report} />
-                </div>
-            )}
+            <AnimatePresence initial={false}>
+                {editing && (
+                    <motion.div key="form" {...FORM_FOLD}>
+                        <div className="pt-2">{secret ? <SecretValueForm entry={entry} onDone={done} /> : <SetupForm entry={entry} onDone={done} onTestChange={report} />}</div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </Group>
+    )
+}
+
+// A secret's new values, one masked field per variable: a field left empty keeps its value. The
+// entry, its name and the coworkers it is lent to stay.
+function SecretValueForm({ entry, onDone }: { entry: VaultEntryView; onDone: () => Promise<void> }) {
+    const t = useTranslations('vault')
+    const errorText = useErrorText()
+    const [values, setValues] = useState<Record<string, string>>({})
+    const [error, setError] = useState<string | null>(null)
+    const [pending, setPending] = useState(false)
+    const typed = Object.fromEntries(Object.entries(values).filter(([, value]) => value))
+    const ready = Object.keys(typed).length > 0 && !pending
+    // The chips above already name a single variable.
+    const named = entry.envKeys.length > 1
+
+    const submit = async () => {
+        setPending(true)
+        setError(null)
+        const res = await replaceVaultSecretAction(entry.id, typed)
+        setPending(false)
+        if (!res.ok) return setError(errorText(res))
+        toast.success(t('detail.valueReplaced'))
+        await onDone()
+    }
+
+    return (
+        <form
+            className="space-y-3"
+            onSubmit={e => {
+                e.preventDefault()
+                if (ready) void submit()
+            }}
+        >
+            {entry.envKeys.map((key, index) => (
+                <Field key={key} label={named ? key : undefined} htmlFor={`vault-secret-value-${key}`}>
+                    <Input id={`vault-secret-value-${key}`} aria-label={key} type="password" autoComplete="off" autoFocus={index === 0} maxLength={10_000} readOnly={pending} value={values[key] ?? ''} onChange={e => setValues(current => ({ ...current, [key]: e.target.value }))} />
+                </Field>
+            ))}
+            {error && <p className="text-xs text-destructive">{error}</p>}
+            <div className="flex justify-end">
+                <Button type="submit" size="sm" loading={pending} disabled={!ready}>
+                    {t('detail.replace')}
+                </Button>
+            </div>
+        </form>
     )
 }
 

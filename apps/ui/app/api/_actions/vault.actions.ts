@@ -1,9 +1,9 @@
 'use server'
 
 import { getLocale } from 'next-intl/server'
-import { addVaultApiInputSchema, type AddVaultApiInputView, type CoworkerVault, type DriveFolderScope, type VaultCoworker, type VaultItemHealth, type VaultItemSummary, type VaultListing } from '@rerun/contracts'
+import { addVaultApiInputSchema, replaceVaultValuesInputSchema, type AddVaultApiInputView, type CoworkerVault, type DriveFolderScope, type VaultCoworker, type VaultItemHealth, type VaultItemSummary, type VaultListing } from '@rerun/contracts'
 
-import { addTestedVaultMcp, addVaultApi, addVaultSecret, addVaultService, editVaultMcp, reconfigureVaultService, creditSoldApps, vaultCatalog, type AddVaultSecretInput, type AddVaultServiceInput } from '@/app/api/_services/vault-install.service'
+import { addTestedVaultMcp, addVaultApi, addVaultSecret, addVaultService, editVaultMcp, reconfigureVaultService, replaceSecretValues, creditSoldApps, vaultCatalog, type AddVaultSecretInput, type AddVaultServiceInput } from '@/app/api/_services/vault-install.service'
 import type { AddVaultMcpInput, EditVaultMcpInput, VaultAddResult, VaultCatalogApp, VaultPaidAccount } from '@/lib/vault/types'
 import { requireLightSessionActor } from '@/app/api/_auth/access'
 import { getCatalogCopy } from '@/app/api/_services/catalog-copy.service'
@@ -77,6 +77,11 @@ export async function shareVaultEntryAction(itemId: string, sharedWithAll: boole
 export async function renameVaultEntryAction(itemId: string, name: string | null): Promise<Result<VaultItemSummary>> {
     await requireFeatureContext('vault')
     return attempt(() => renameVaultEntry(itemId, name))
+}
+
+export async function replaceVaultSecretAction(itemId: string, values: Record<string, string>): Promise<Result<VaultItemSummary>> {
+    await requireFeatureContext('vault')
+    return attempt(() => replaceSecretValues(itemId, replaceVaultValuesInputSchema.parse({ values }).values))
 }
 
 export async function setVaultEntryAskBeforeWritingAction(itemId: string, ask: boolean): Promise<Result<VaultItemSummary>> {

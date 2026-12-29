@@ -218,6 +218,12 @@ Open the secret and click the pencil next to its name, at the top. Type the new 
 
 Only the name changes. The values, the variable coworkers read them under, and the coworkers that use it stay as they are, so nothing has to be typed again and the coworkers keep working. The new name shows in the Vault, in a coworker's **Apps** tab and in what coworkers read about their Vault.
 
+### Replace a secret's value
+
+When a key, a login or a password changes, open the secret and click **Replace value** next to **Variables**. A masked field opens under the variables, one per variable when the secret has several. Type the new value and click **Replace**. A field left empty keeps its value. **Cancel** closes the form without changing anything.
+
+The name, the variables and the coworkers that use the secret stay as they are: they read the new value from their next run, with nothing else to change. The button is greyed out for a member who may not change the secret (see [Who can do what](#who-can-do-what)). The value is never shown, before or after.
+
 ### Limit Google Drive or OneDrive to some folders
 
 <a id="limit-google-drive-to-some-folders" />
@@ -295,7 +301,7 @@ The Vault follows the roles and the Box access of [Teams and workspaces](/teams)
 | Open the Vault | Every member |
 | Add an entry | A member who manages at least one Box (**Manage a Box to add to the Vault**) |
 | Switch an entry on or off for a coworker | A member who manages that coworker's Box (**You don't manage this coworker's Box**) |
-| Change an entry other coworkers use, rename an account or a secret, test its connection | An admin, or a member who manages the Box of every coworker that uses it |
+| Change an entry other coworkers use, rename an account or a secret, replace a secret's value, test its connection | An admin, or a member who manages the Box of every coworker that uses it |
 | Switch on **Every coworker**, change or rename an entry shared with every coworker, delete an entry | An admin (**Only an admin can do this**) |
 | Reconnect or disconnect an account of a paid app | An admin (**Only an admin can do this**) |
 
