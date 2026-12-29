@@ -3,8 +3,6 @@
     "chat": {
         "actionApproval": {
             "title": "נדרש אישור",
-            "previous": "האישור הקודם",
-            "next": "האישור הבא",
             "decline": "לא עכשיו",
             "explain": "להסביר",
             "approve": "לאשר",

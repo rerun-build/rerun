@@ -3,8 +3,6 @@
     "chat": {
         "actionApproval": {
             "title": "需要核准",
-            "previous": "上一個核准",
-            "next": "下一個核准",
             "decline": "暫時不要",
             "explain": "說明原因",
             "approve": "核准",

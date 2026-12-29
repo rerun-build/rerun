@@ -3,7 +3,7 @@
 import { Button, Icon, ScrollFade, TooltipDisabledReason } from '../primitives'
 import { BorderBeam } from '../BorderBeam'
 import { cn } from '../cn'
-import { CheckIcon, ChevronLeft, ChevronRight, ShieldAlertIcon } from '../icons'
+import { CheckIcon, ShieldAlertIcon } from '../icons'
 import { MemberAvatar } from '../inbox/MemberAvatar'
 import { AnimatePresence, motion } from 'motion/react'
 import { useRef, useState } from 'react'
@@ -124,20 +124,8 @@ function ApprovalCard({ approvals, onSubmit, disabled, inline, className }: Appr
     const progress =
         approvals.length <= 1 ? (
             <div />
-        ) : approvals.length <= 6 ? (
-            <StepDots count={approvals.length} current={current} answered={approvals.map((_, index) => !!decisions[index])} onSelect={goTo} disabled={locked || declining} />
         ) : (
-            <div className="flex items-center gap-1">
-                <Button size="icon-sm" variant="ghost" disabled={locked || declining || current === 0} onClick={() => goTo(current - 1)} aria-label={t('chat.actionApproval.previous')} className="-my-1 text-muted-foreground">
-                    <ChevronLeft className="size-4" />
-                </Button>
-                <span className="min-w-12 text-center text-xs tabular-nums text-muted-foreground">
-                    {current + 1} / {approvals.length}
-                </span>
-                <Button size="icon-sm" variant="ghost" disabled={locked || declining || current === approvals.length - 1} onClick={() => goTo(current + 1)} aria-label={t('chat.actionApproval.next')} className="-my-1 text-muted-foreground">
-                    <ChevronRight className="size-4" />
-                </Button>
-            </div>
+            <StepDots count={approvals.length} current={current} answered={approvals.map((_, index) => !!decisions[index])} onSelect={goTo} disabled={locked || declining} />
         )
 
     return (

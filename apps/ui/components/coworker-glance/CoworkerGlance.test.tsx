@@ -96,6 +96,19 @@ describe('CoworkerGlanceCard', () => {
         expect(text()).toContain('Second')
     })
 
+    it('counts the cards of a coworker with many waiting instead of drawing a dot for each', async () => {
+        const items = Array.from({ length: 41 }, (_, index) => item({ id: `session-${index}`, title: `Request ${index + 1}`, updatedAt: minutesAgo(index) }))
+        await render(items)
+        expect(text()).toContain('1 / 41')
+        expect(container.querySelectorAll('[aria-label^="Go to step"]')).toHaveLength(0)
+        await click(container.querySelector<HTMLButtonElement>('[aria-label="Next step"]') ?? undefined)
+        expect(text()).toContain('2 / 41')
+        await press('End')
+        expect(text()).toContain('41 / 41')
+        await click(button('Open chat'))
+        expect(onOpenItem).toHaveBeenCalledWith(items[40])
+    })
+
     it('answers one question in place, in the words of the question form', async () => {
         peeked.peek = ready({ kind: 'question', input: { question: 'Which city?' } })
         await render([item({ status: 'awaiting_question', title: 'Q4 prospects', message: 'Which city?' })])

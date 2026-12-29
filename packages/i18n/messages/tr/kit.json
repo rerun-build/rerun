@@ -3,8 +3,6 @@
     "chat": {
         "actionApproval": {
             "title": "Onay gerekli",
-            "previous": "Önceki onay",
-            "next": "Sonraki onay",
             "decline": "Şimdi değil",
             "explain": "Açıkla",
             "approve": "Onayla",

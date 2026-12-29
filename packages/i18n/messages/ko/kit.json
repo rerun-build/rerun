@@ -3,8 +3,6 @@
     "chat": {
         "actionApproval": {
             "title": "승인 필요",
-            "previous": "이전 승인",
-            "next": "다음 승인",
             "decline": "나중에",
             "explain": "이유 설명",
             "approve": "승인",

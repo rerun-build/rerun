@@ -96,8 +96,6 @@
     "chat": {
         "actionApproval": {
             "title": "Approval required",
-            "previous": "Previous approval",
-            "next": "Next approval",
             "decline": "Not now",
             "explain": "Explain",
             "approve": "Approve",

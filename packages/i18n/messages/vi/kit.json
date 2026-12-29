@@ -3,8 +3,6 @@
     "chat": {
         "actionApproval": {
             "title": "Cần phê duyệt",
-            "previous": "Phê duyệt trước",
-            "next": "Phê duyệt tiếp theo",
             "decline": "Không phải bây giờ",
             "explain": "Giải thích",
             "approve": "Phê duyệt",

@@ -380,7 +380,7 @@ export function QuestionForm({ ref, questions, onSubmit, onCancel, disabled, ren
                 </motion.div>
             </AnimatePresence>
 
-            <div className="flex items-center justify-between gap-2 px-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-1">
                 {paginated ? (
                     <StepDots
                         count={questions.length}
@@ -394,7 +394,7 @@ export function QuestionForm({ ref, questions, onSubmit, onCancel, disabled, ren
                 ) : (
                     <div />
                 )}
-                <div className="flex items-center gap-2">
+                <div className="ms-auto flex items-center gap-2">
                     {(attachments || voice) && (
                         <div className="flex items-center">
                             {attachButton}

@@ -3,8 +3,6 @@
     "chat": {
         "actionApproval": {
             "title": "Aprobare necesară",
-            "previous": "Aprobarea anterioară",
-            "next": "Aprobarea următoare",
             "decline": "Nu acum",
             "explain": "Explicați",
             "approve": "Aprobați",

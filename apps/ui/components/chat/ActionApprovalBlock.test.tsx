@@ -87,6 +87,14 @@ describe('ActionApprovalBlock', () => {
         ])
     })
 
+    it('counts a long batch and moves on after each decision', () => {
+        render(vi.fn(), Array.from({ length: 7 }, (_, index) => ({ action: `Archive thread ${index + 1}` })))
+        expect(container.textContent).toContain('1 / 7')
+        click('approve')
+        expect(container.textContent).toContain('2 / 7')
+        expect(container.textContent).toContain('Archive thread 2')
+    })
+
     it('goes back from "Explain" without deciding', () => {
         const onSubmit = vi.fn()
         render(onSubmit, [{ action: 'Delete old drafts' }])

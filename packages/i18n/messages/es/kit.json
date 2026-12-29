@@ -3,8 +3,6 @@
     "chat": {
         "actionApproval": {
             "title": "Se requiere aprobación",
-            "previous": "Aprobación anterior",
-            "next": "Aprobación siguiente",
             "decline": "Ahora no",
             "explain": "Explicar",
             "approve": "Aprobar",

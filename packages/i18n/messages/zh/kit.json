@@ -3,8 +3,6 @@
     "chat": {
         "actionApproval": {
             "title": "需要批准",
-            "previous": "上一项批准",
-            "next": "下一项批准",
             "decline": "暂不",
             "explain": "说明原因",
             "approve": "批准",
