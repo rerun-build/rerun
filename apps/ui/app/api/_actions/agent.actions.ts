@@ -3,7 +3,7 @@
 import { z } from 'zod'
 import { assertModelOffered } from '@/ee/services/organization-workspace-models.service'
 
-import { AccessDeniedError, actorFromContext, assertRunInReach, assertSessionInWorkspace, requireLightSessionActor, runSessionsInReach } from '@/app/api/_auth/access'
+import { assertRunInReach, assertSessionInWorkspace, requireLightSessionActor, runSessionsInReach } from '@/app/api/_auth/access'
 import { assertPermissionOnAgent, requirePermission } from '@/app/api/_auth/permissions'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { activateAgent, deactivateAgent } from '@/app/api/_services/agent-activation.service'
@@ -26,7 +26,6 @@ import {
     getRunTools as engineGetRunTools,
     getAgentUsage as engineGetAgentUsage,
     getAgentStats as engineGetAgentStats,
-    getSessionMessages as engineGetSessionMessages,
     listAgentTools as engineListAgentTools,
     agentDataBase,
     type ReadDbTableRowsParams,
@@ -44,14 +43,10 @@ import {
     updateAgentKeys as engineUpdateAgentKeys,
 } from '@/lib/engine/client'
 import type { TableListResult } from '@/lib/data/source'
-import { transformEngineMessages } from '@/lib/chat/engine-history'
-import { findPendingHitl, pendingSecrets, pendingSecretVault } from '@/lib/chat-hitl'
-import { saveSecretsToVault } from '@/app/api/_services/vault-install.service'
-import type { Actor } from '@/app/api/_auth/access'
+import { answerForemanSecretRequest, writeRequestedSecrets, type SavedVaultEntry } from '@/app/api/_services/secret-request.service'
 import type { EngineConnection, EngineAgentConfigPatch, EngineAgentDetail, EngineMcpServer, EngineDbRows, EngineMemory, EngineRun, EngineRunDetail, EngineRunStep, EngineToolCall, EngineToolFamily, EngineUsageBucket, EngineStatsPoint } from '@/lib/engine/types'
 import type { CoworkerLook, ModelRoute, ReasoningEffort, StatsQuery, UsageTimeRange } from '@rerun/contracts'
 import { agentKindPolicy, coworkerLookSchema, FOREMAN_AGENT_ID, MAX_MEMORY_CHARS, statsQuerySchema } from '@rerun/contracts'
-import { engineSessionOf } from '@/lib/foreman/conversation'
 import { connectorMcpServerNames, readRegistry } from '@/lib/services/registry'
 import type { AgentVariableItem } from '@/lib/services/agent-variables'
 import { readAgentVariables } from '@/lib/services/agent-variables.server'
@@ -314,36 +309,13 @@ export async function answerSecretRequestAction(sessionId: string, values: Recor
     }
 }
 
-// The same answer in a conversation with the Chief of Staff, one of the caller's own threads. Its form
-// may send the values to the Vault, with the caller's rights: the answer then names the entry.
-export async function answerForemanSecretRequestAction(conversationId: string, values: Record<string, string>): Promise<SuccessResult & { vaultEntry?: { id: string; name: string } }> {
+export async function answerForemanSecretRequestAction(conversationId: string, values: Record<string, string>): Promise<SuccessResult & { vaultEntry?: SavedVaultEntry }> {
     try {
-        const ctx = await requireWorkspaceContext()
-        const conversation = await engineSessionOf(ctx, conversationId)
-        if (!conversation) throw new AccessDeniedError('secretNotRequested')
-        const vaultEntry = await writeRequestedSecrets(await resolveAgentTarget(FOREMAN_AGENT_ID), conversation.engineSessionId, values, actorFromContext(ctx))
+        const vaultEntry = await answerForemanSecretRequest(await requireWorkspaceContext(), conversationId, values)
         return { success: true, ...(vaultEntry ? { vaultEntry } : {}) }
     } catch (err) {
         return { success: false, ...refusalOf(err, 'saveCredentialsFailed') }
     }
-}
-
-// Where the values go is read off the pending request on the engine, never from the caller: only the
-// Chief of Staff's form can name the Vault, and only the person typing them gives it their rights.
-async function writeRequestedSecrets({ conn, engineAgentId }: Awaited<ReturnType<typeof resolveAgentTarget>>, engineSessionId: string | null, values: Record<string, string>, vaultActor?: Actor): Promise<{ id: string; name: string } | null> {
-    const messages = engineSessionId ? transformEngineMessages(await engineGetSessionMessages(conn, engineAgentId, engineSessionId)) : []
-    const pending = findPendingHitl(messages)
-    const requested = new Set(pending?.kind === 'secret' ? pendingSecrets(pending.input).map(secret => secret.key) : [])
-    const keys = Object.keys(values)
-    if (keys.length === 0 || keys.some(key => !requested.has(key))) throw new AccessDeniedError('secretNotRequested')
-    const vault = pending?.kind === 'secret' ? pendingSecretVault(pending.input) : null
-    if (!vault) {
-        await engineUpdateAgentKeys(conn, engineAgentId, { set: values })
-        return null
-    }
-    if (engineAgentId !== FOREMAN_AGENT_ID || !vaultActor) throw new AccessDeniedError('secretNotRequested')
-    const item = await saveSecretsToVault(vault, values, vaultActor)
-    return { id: item.id, name: item.name }
 }
 
 // --- Data tab (agent's private SQLite database, read-only) ---

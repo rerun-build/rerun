@@ -75,6 +75,14 @@ export const checkinPointsSchema = z.array(z.string().trim().min(1).max(CHECKIN_
 export const checkinPointsResponseSchema = z.object({ points: z.array(z.string()) })
 export type CheckinPointsResponse = z.infer<typeof checkinPointsResponseSchema>
 
+// POST /api/v1/foreman/conversations/{id}/secret: the values a form of the Chief of Staff asked for in
+// that conversation, written where the form says (its variables, or the Vault with the caller's rights).
+// `vaultEntry` names the entry that now holds them, null when they went to its variables.
+export const foremanSecretAnswerSchema = z.object({ values: z.record(z.string(), z.string().min(1)) })
+export type ForemanSecretAnswer = z.infer<typeof foremanSecretAnswerSchema>
+export const foremanSecretAnsweredSchema = z.object({ vaultEntry: z.object({ id: z.string(), name: z.string() }).nullable() })
+export type ForemanSecretAnswered = z.infer<typeof foremanSecretAnsweredSchema>
+
 // A thread the Chief of Staff opened on its own to tell something (a check-in that spoke, a heads-up of
 // one of its routines): it waits to be read, not answered, and the newest is the card pinned on top of
 // « Needs you ».

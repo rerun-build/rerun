@@ -129,6 +129,8 @@ export type ForemanState = {
     // The card arm of the trial test: the trial is still free, but it starts through the card form.
     trialNeedsCard: boolean
     client: ForemanClient
+    // The mobile app build draws the form that sends a key to the Vault (clientDrawsVaultForm).
+    drawsVaultForm?: boolean
     workspaceName: string
     workspacePlan: string
     userEmail: string | null

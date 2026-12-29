@@ -244,6 +244,12 @@ describe('foremanEngineBrief', () => {
         expect(foremanEngineBrief(state, { vault: true }).instructions).not.toContain('mobile app, which cannot show a form')
     })
 
+    it('lets a phone whose build draws the Vault form take a key there, and still says open_vault opens nothing', () => {
+        const instructions = foremanEngineBrief({ ...state, client: 'ios', drawsVaultForm: true } as ForemanState, { vault: true }).instructions
+        expect(instructions).not.toContain('mobile app, which cannot show a form')
+        expect(instructions).toContain('open_vault does not open anything here')
+    })
+
     it('leaves open_vault off the phone, which cannot open the Vault', () => {
         const names = (client: string) => foremanEngineBrief({ ...state, client } as ForemanState, { vault: true }).tools.map(tool => tool.name)
         expect(names('ios')).not.toContain('open_vault')

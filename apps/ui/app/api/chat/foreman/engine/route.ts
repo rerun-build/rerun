@@ -21,6 +21,7 @@ import { resolveForemanSurface } from '@/lib/foreman/surface.server'
 import { chiefOfStaffRefusal, workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 import { drawsPlanCard } from '@/lib/foreman/subscription-offer'
 import { clientOf } from '@/app/api/v1/_lib/client-platform'
+import { clientDrawsVaultForm } from '@/app/api/v1/_lib/legacy-client'
 import { randomUuid } from '@/lib/random-uuid'
 
 // The foreman of every workspace past its onboarding, running on the workspace's engine. The loop,
@@ -84,7 +85,7 @@ export async function POST(req: Request): Promise<Response> {
     }
 
     // The app sends its platform (`x-rerun-client`), the web nothing.
-    const state = await loadForemanState(ctx, shownLanguage(req.headers), clientOf(req)?.platform ?? 'web')
+    const state = { ...(await loadForemanState(ctx, shownLanguage(req.headers), clientOf(req)?.platform ?? 'web')), drawsVaultForm: clientDrawsVaultForm(req) }
     const relaunch = !!state.subscriptionRelaunch && drawsPlanCard(state.client, 'dashboard')
     if (!existing && (await resolveForemanSurface(ctx.workspace.id, state, { canClaim: true })) !== 'engine') return Response.json({ error: 'foreman_unavailable' }, { status: 409 })
 

@@ -25,6 +25,17 @@ export function firstBuild(name: string): number | null {
     return Number.isInteger(build) && build > 0 ? build : null
 }
 
+// The builds before these draw the Chief of Staff's form that sends a key to the Vault (request_secret of
+// version 2) as a card that points to the web, so it is never asked for there. Unset, no build draws it.
+const FIRST_VAULT_FORM_BUILD_ENV: Record<ClientPlatform, string> = { ios: 'MOBILE_IOS_VAULT_FORM_BUILD', android: 'MOBILE_ANDROID_VAULT_FORM_BUILD' }
+
+export function clientDrawsVaultForm(req: Request): boolean {
+    const client = clientOf(req)
+    if (!client) return false
+    const first = firstBuild(FIRST_VAULT_FORM_BUILD_ENV[client.platform])
+    return first !== null && client.build >= first
+}
+
 // A request without the header is an old iOS build: only the app sends it, and only recent ones do.
 export function clientKnowsProvider(req: Request, provider: Provider): boolean {
     const builds = FIRST_BUILD_ENV[provider]
