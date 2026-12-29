@@ -1,5 +1,5 @@
 import { streamText, wrapLanguageModel, type ModelMessage, type StreamTextResult, type ToolSet, type UIMessageStreamWriter } from 'ai'
-import { bestEffort, RERUN_CONNECTION_ID, providerSwitchEntry, routeEntry, RUN_ERROR_CODES, type ContextOccupancy, type ProviderSwitch, type RouteChoice, type RunErrorCode } from '@rerun/contracts'
+import { bestEffort, RUN_ERROR_CODES, type ContextOccupancy, type ProviderSwitch, type RouteChoice, type RunErrorCode } from '@rerun/contracts'
 import { applyCaching, withTailBreakpoint } from '../agents/caching.js'
 import { mergeProviderOptions, requestProviderOptions } from '../agents/reasoning.js'
 import { billedModel, compactionThreshold, runContextWindow } from './compaction/compact.js'
@@ -15,7 +15,7 @@ import { resolveModel, type ModelOverride, type ResolvedModel } from '../agents/
 import { providerRuntime } from '../agents/provider-registry.js'
 import type { ClaudeCompaction } from '../agents/claude-context.js'
 import { offersQuickReplies, type QuickRepliesCapture } from '../agents/quick-replies-stream.js'
-import { cliThreadIdOf, forgetCliThread, rememberCliThread, resumeThreadOptions } from '../agents/cli-threads.js'
+import { cliThreadIdOf, forgetCliThread, resumeThreadOptions } from '../agents/cli-threads.js'
 import { toOverride, withCarriedEffort, type RunModel } from '../agents/availability.js'
 import { switchedTo, type SwitchReason } from '../agents/backups.js'
 import { routeTurn } from '../agents/routing.js'
@@ -24,8 +24,7 @@ import { ensureCliAuth } from '../connections/cli-auth.js'
 import { planLimitsReaderOf } from '../connections/plan-limit-readers.js'
 import { behaviourOf } from '../agents/opencode.js'
 import type { LoadedAgent } from '../agents/types.js'
-import { appendMessage, deleteMessage, lastMessageId, setMessageToolCalls } from '../db/repos/messages.js'
-import type { MessageRow } from '../db/schema.js'
+import { appendMessage, deleteMessage } from '../db/repos/messages.js'
 import { bumpRunStep, setRunStarter, startRun } from '../db/repos/runs.js'
 import { clearSessionRoute } from '../db/repos/sessions.js'
 import { settledWithin } from '../lib/abort.js'
@@ -53,6 +52,7 @@ import type { AttemptState } from './run/state.js'
 import { liveToolCallMiddleware, recordStepTelemetry, recordToolCall, type LiveToolCall } from './run/step-telemetry.js'
 import { stepUsageOf, type TurnUsage } from './run/live-usage.js'
 import { continuationTurn, modelTurnText, turnContext, userTurn } from './run/turn-message.js'
+import { turnWrites } from './run/turn-writes.js'
 
 // `awaitingHuman`: the turn ended on a card (a question, an approval) and the work it was for has
 // not happened yet.
@@ -249,31 +249,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         resolveStored = resolve
     })
 
-    const storeMessages = async (messages: ModelMessage[]): Promise<MessageRow[]> => {
-        const rows: MessageRow[] = []
-        for (const message of messages) {
-            const row = await appendMessage(state.agent.id, sessionId, message).catch(failed(`storing the ${message.role} message`, 'error'))
-            if (row) rows.push(row)
-        }
-        // The turn is in the transcript now: a side question asked before the run lets go of the
-        // session would otherwise read it twice.
-        setRunProgress(run.id, () => [])
-        return rows
-    }
-
-    // Each switch line this attempt opened with sits beside its first answer, where a reload puts it
-    // back. With nothing written, they wait for the next message the run stores.
-    const storeSwitches = async (rows: MessageRow[]): Promise<Map<string, unknown[]>> => {
-        const sidecar = new Map<string, unknown[]>()
-        const first = rows.find(row => row.role === 'assistant')
-        const route = first && state.unstoredRoute ? [routeEntry(state.unstoredRoute)] : []
-        if (route.length) state.unstoredRoute = undefined
-        if (first && (route.length || state.unstoredSwitches.length)) sidecar.set(first.id, [...route, ...state.unstoredSwitches.splice(0).map(providerSwitchEntry)])
-        return sidecar
-    }
-    const writeSidecar = async (sidecar: Map<string, unknown[]>): Promise<void> => {
-        for (const [rowId, calls] of sidecar) await setMessageToolCalls(state.agent.id, rowId, calls).catch(failed('storing the calls beside a message'))
-    }
+    const { storeMessages, storeSwitches, writeSidecar, keepCliThread } = turnWrites({ state, sessionId, runId: run.id, failed })
 
     // An app-server still up holds its thread's writer lock: resuming it would be refused.
     const closeOrForgetThread = async (): Promise<void> => {
@@ -323,14 +299,6 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         if (settlement.kind === 'error') attempt.abort()
         // Stop waits on the transcript: an end that fails on the way must still let it through.
         return endRun(settlement).finally(resolveStored)
-    }
-
-    // The thread is only worth resuming once it holds the same turns as the session: the marker is
-    // the last message written, so anything appended after this turn sends the next one to a new thread.
-    const keepCliThread = async (): Promise<void> => {
-        const throughMessageId = state.cliThreadId ? await lastMessageId(state.agent.id, sessionId) : undefined
-        if (!state.cliThreadId || !throughMessageId) return forgetCliThread(state.agent.id, sessionId)
-        rememberCliThread(state.agent.id, sessionId, { threadId: state.cliThreadId, connectionId: state.connection?.id ?? RERUN_CONNECTION_ID, throughMessageId })
     }
 
     // Stop has to be able to end a run the provider refuses to end: codex ignores the abort signal

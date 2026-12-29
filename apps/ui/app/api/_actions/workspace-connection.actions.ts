@@ -8,7 +8,6 @@ import {
     claudeKeysFromCode,
     codexKeysWhenApproved,
     createAiConnection,
-    grokKeysWhenApproved,
     deleteAiConnection,
     getAiConnectionUsage,
     listAiConnectionsWithOffers,
@@ -17,12 +16,11 @@ import {
     setWorkspaceDefaultModel,
     startClaudeSignIn,
     startCodexSignIn,
-    startGrokSignIn,
-    storeGrokSignIn,
     updateAiConnection,
     updateAiConnectionKeys,
     type AiConnectionsList,
 } from '@/app/api/_services/ai-connection.service'
+import { grokKeysWhenApproved, startGrokSignIn, storeGrokSignIn } from '@/app/api/_services/grok-sign-in.service'
 import { setSpaceRoutes, setWorkspaceRoutes } from '@/app/api/_services/model-routes.service'
 import { cancelAntigravitySignIn, finishAntigravitySignIn, openedAntigravitySignIn, startAntigravitySignIn } from '@/app/api/_services/antigravity-sign-in.service'
 import { NoPlanError } from '@/app/api/_services/capacity.service'

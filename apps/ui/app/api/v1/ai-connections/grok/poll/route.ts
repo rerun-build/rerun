@@ -1,4 +1,4 @@
-import { grokKeysWhenApproved, storeGrokSignIn } from '@/app/api/_services/ai-connection.service'
+import { grokKeysWhenApproved, storeGrokSignIn } from '@/app/api/_services/grok-sign-in.service'
 import { answeringConnectionErrors, signInStep } from '@/app/api/v1/_lib/ai-connection-errors'
 import { apiRoute } from '@/app/api/v1/_lib/api-route'
 import { openGrokSignIn } from '@/lib/engine/sign-in-ticket'
