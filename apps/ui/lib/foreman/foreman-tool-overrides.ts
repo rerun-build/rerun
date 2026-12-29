@@ -58,7 +58,7 @@ const OVERRIDES: Readonly<Record<string, Override>> = {
     },
     get_agent: {
         description:
-            'The whole picture of one coworker in one call: its SOUL, what it runs on (`runsOn`: connection, provider, model, its default effort, whether it follows the workspace default), its tool families, custom MCP servers and guided-setup answer, and its skills, scheduled tasks and apps in summary (get_skill and list_schedules for their full text). A part the Box could not read comes back empty and is named in `unavailable`: only a list absent from it is really empty. Read it before changing anything.',
+            'The whole picture of one coworker in one call: its SOUL, what it runs on (`runsOn`: connection, provider, model, its default effort, whether it follows the workspace default), its tool families, custom MCP servers and guided-setup answer, the template it came from (`template`, null if none or deleted; a duplicate keeps it, `installedAt` is then the date of the copy), and its skills, scheduled tasks and apps in summary (get_skill and list_schedules for their full text). A part the Box could not read comes back empty and is named in `unavailable`: only a list absent from it is really empty. Read it before changing anything.',
         fields: {},
     },
     get_team_status: {

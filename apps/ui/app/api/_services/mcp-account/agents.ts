@@ -3,7 +3,7 @@ import { z } from 'zod'
 
 import { activateAgent, deactivateAgent } from '@/app/api/_services/agent-activation.service'
 import { isServedInWorkspace } from '@/app/api/_services/service-editions.service'
-import { keepVisible, visibleAgentIds, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
+import { agentRowIdOf, keepVisible, visibleAgentIds, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
 import { assertPermissionOnAgent, spaceIdsWhereCan } from '@/app/api/_auth/permissions'
 import type { Database } from '@/app/api/database.types'
 import { followCoworkerInSlack } from '@/lib/apps/slack/profile'
@@ -13,7 +13,7 @@ import type { EngineAgentConfigPatch, EngineAgentDetail, EngineAgentSetup } from
 import { asStringList, mcpArg, parseArgs, requireConfirmation } from '@/lib/mcp/args'
 import { readEffort } from '@/lib/mcp/model-pin'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { selectMany, selectMaybeSingle, selectMaybeSingleWithJoins } from '@/supabase/supabase-helpers'
 
 import { changeAgentHandle, createAgent, deleteAgent, moveAgentToBox, readAgentLook, renameAgent, setAgentLook, setAgentPicture } from '../agent.service'
 import { libraryImageOf } from '../coworker-picture.service'
@@ -98,6 +98,20 @@ async function withWornSticker(agentId: string, { look, keepsSticker }: { look: 
     return worn ? { ...look, sticker: worn } : look
 }
 
+// Installing a template copies it, and the copy remembers where it came from. `installedAt` is when the
+// row was made: for a duplicate of an installed coworker, which keeps its template, that is the copy's date.
+async function readTemplateOrigin(agentId: string, workspaceId: number): Promise<{ id: string; slug: string; name: string; installedAt: string } | null> {
+    const { data, error } = await selectMaybeSingleWithJoins(
+        createServiceRoleClient(),
+        'agents',
+        ['created_at'] as const,
+        { template: { table: 'templates', foreignKey: 'templates!agents_template_id_fkey', columns: ['id', 'slug', 'title'] } } as const,
+        { id: await agentRowIdOf(agentId, workspaceId) },
+    )
+    if (error) throw new Error(error.message)
+    return data?.template ? { id: data.template.id, slug: data.template.slug, name: data.template.title, installedAt: data.created_at } : null
+}
+
 const listAgentsArgs = z.object({ spaceId: mcpArg.string() })
 const teamStatusArgs = z.object({ spaceId: mcpArg.string(), agentId: mcpArg.string() })
 
@@ -147,7 +161,7 @@ export const agentTools: Record<string, AccountToolHandler> = {
             unavailable.push(part)
             return []
         }
-        const [detail, aiConnections, skills, schedules, triggers, connectors] = await Promise.all([
+        const [detail, aiConnections, skills, schedules, triggers, connectors, template] = await Promise.all([
             engineGetAgent(conn, engineAgentId),
             listConnections(conn).catch(() => {
                 unavailable.push('runsOn', 'backups')
@@ -159,6 +173,10 @@ export const agentTools: Record<string, AccountToolHandler> = {
             listInstalledServices(agentId, actor)
                 .then(result => result.services)
                 .catch(unreadable('connectors')),
+            readTemplateOrigin(agentId, actor.workspaceId).catch(() => {
+                unavailable.push('template')
+                return null
+            }),
         ])
 
         return {
@@ -166,6 +184,7 @@ export const agentTools: Record<string, AccountToolHandler> = {
             handle: detail.config.name,
             name: detail.config.displayName ?? detail.config.name,
             description: detail.config.description,
+            template,
             soul: detail.soul,
             // The pair the box would actually run, not the pin: an agent that picked nothing
             // still has a provider and a model, they just come from the Box default.
