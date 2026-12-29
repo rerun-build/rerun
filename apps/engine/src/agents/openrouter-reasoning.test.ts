@@ -20,6 +20,16 @@ const streamOf = async (parts: unknown[]) => {
     return out
 }
 
+type GeneratedUsage = { providerMetadata: { openrouter: { usage: { cost: number } } }; usage: { inputTokenDetails: { cacheWriteTokens?: number } } }
+
+const generateOf = async (body: unknown) => {
+    const wrapGenerate = openrouterReasoningMiddleware.wrapGenerate!
+    const result = await wrapGenerate({
+        doGenerate: async () => ({ content: [], usage: { inputTokenDetails: {} }, response: { body } }),
+    } as unknown as Parameters<typeof wrapGenerate>[0])
+    return result as unknown as GeneratedUsage
+}
+
 describe('OpenRouter reasoning', () => {
     it('reads the reasoning of a chunk under either key', () => {
         expect(chunkReasoningDelta({ choices: [{ delta: { reasoning: 'Let me' } }] })).toBe('Let me')
@@ -131,7 +141,7 @@ describe('OpenRouter reasoning', () => {
     // The usage frame is the last chunk of the stream, after the one carrying the finish reason:
     // its cost and its cache writes land on the finish part, where the run loop reads them.
     it('grafts the cost and the cache writes of the usage frame onto the finish part', async () => {
-        const usageFrame = { type: 'raw', rawValue: { choices: [], usage: { prompt_tokens: 2723, cost: 0.0001, cost_details: { upstream_inference_cost: 0.0005 }, prompt_tokens_details: { cached_tokens: 0, cache_write_tokens: 2719 } } } }
+        const usageFrame = { type: 'raw', rawValue: { choices: [], usage: { prompt_tokens: 2723, cost: 0.0001, is_byok: true, cost_details: { upstream_inference_cost: 0.0005 }, prompt_tokens_details: { cached_tokens: 0, cache_write_tokens: 2719 } } } }
         const finish = { type: 'finish', finishReason: 'stop', usage: { inputTokens: 2723, inputTokenDetails: { noCacheTokens: 4, cacheReadTokens: 0, cacheWriteTokens: undefined } }, providerMetadata: { openai: {} } }
         const parts = await streamOf([chunk({ content: 'hi' }), usageFrame, finish])
 
@@ -139,6 +149,33 @@ describe('OpenRouter reasoning', () => {
         expect(out.usage.inputTokenDetails.cacheWriteTokens).toBe(2719)
         expect(out.providerMetadata.openai).toEqual({})
         expect(out.providerMetadata.openrouter.usage.cost).toBeCloseTo(0.0006, 10)
+    })
+
+    // Off the account's own key, OpenRouter repeats what it charged as the provider bill (RER-1845).
+    it('counts the cost of a streamed call that did not run on the account own key once', async () => {
+        const usageFrame = { type: 'raw', rawValue: { choices: [], usage: { prompt_tokens: 10, cost: 0.002, is_byok: false, cost_details: { upstream_inference_cost: 0.002 } } } }
+        const finish = { type: 'finish', finishReason: 'stop', usage: { inputTokens: 10, inputTokenDetails: { noCacheTokens: 10 } } }
+        const parts = await streamOf([chunk({ content: 'hi' }), usageFrame, finish])
+
+        expect(parts.find(p => p.type === 'finish').providerMetadata.openrouter.usage.cost).toBeCloseTo(0.002, 10)
+    })
+
+    it('counts the cost of a non-streamed call that did not run on the account own key once', async () => {
+        const result = await generateOf({ choices: [{ message: { content: 'ok' } }], usage: { cost: 0.002, is_byok: false, cost_details: { upstream_inference_cost: 0.002 } } })
+
+        expect(result.providerMetadata.openrouter.usage.cost).toBeCloseTo(0.002, 10)
+    })
+
+    it('adds the provider bill when OpenRouter does not say how the call was routed and the amounts differ', async () => {
+        const result = await generateOf({ choices: [{ message: { content: 'ok' } }], usage: { cost: 0.0001, cost_details: { upstream_inference_cost: 0.002 } } })
+
+        expect(result.providerMetadata.openrouter.usage.cost).toBeCloseTo(0.0021, 10)
+    })
+
+    it('counts the two amounts once when OpenRouter does not say how the call was routed and they are equal', async () => {
+        const result = await generateOf({ choices: [{ message: { content: 'ok' } }], usage: { cost: 0.002, cost_details: { upstream_inference_cost: 0.002 } } })
+
+        expect(result.providerMetadata.openrouter.usage.cost).toBeCloseTo(0.002, 10)
     })
 
     it('leaves a finish part alone when no usage frame came', async () => {
@@ -149,12 +186,9 @@ describe('OpenRouter reasoning', () => {
     })
 
     it('reads the usage of a non-streamed response', async () => {
-        const wrapGenerate = openrouterReasoningMiddleware.wrapGenerate!
-        const result = await wrapGenerate({
-            doGenerate: async () => ({ content: [], usage: { inputTokenDetails: {} }, response: { body: { choices: [{ message: { content: 'ok' } }], usage: { cost: 0.002, prompt_tokens_details: { cache_write_tokens: 40 } } } } }),
-        } as any)
+        const result = await generateOf({ choices: [{ message: { content: 'ok' } }], usage: { cost: 0.002, prompt_tokens_details: { cache_write_tokens: 40 } } })
 
-        expect((result as any).providerMetadata).toEqual({ openrouter: { usage: { cost: 0.002 } } })
-        expect((result as any).usage.inputTokenDetails.cacheWriteTokens).toBe(40)
+        expect(result.providerMetadata).toEqual({ openrouter: { usage: { cost: 0.002 } } })
+        expect(result.usage.inputTokenDetails.cacheWriteTokens).toBe(40)
     })
 })

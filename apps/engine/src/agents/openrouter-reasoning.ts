@@ -78,6 +78,7 @@ export function responseReasoning(body: unknown): string | undefined {
 
 export type OpenRouterUsage = {
     cost?: number
+    is_byok?: boolean
     cost_details?: { upstream_inference_cost?: number | null } | null
     prompt_tokens_details?: { cached_tokens?: number; cache_write_tokens?: number } | null
 }
@@ -89,12 +90,15 @@ export function usageOf(value: unknown): OpenRouterUsage | undefined {
     return usage && typeof usage === 'object' ? (usage as OpenRouterUsage) : undefined
 }
 
-// On a call served with a provider key of our own, `cost` is OpenRouter's fee alone and what the
-// provider billed comes apart in `upstream_inference_cost`, 0 or null on every other call.
+// On a call served with a provider key of the account (`is_byok`), `cost` is OpenRouter's fee alone
+// and what the provider billed comes apart in `upstream_inference_cost`. On any other call
+// `upstream_inference_cost` repeats `cost`, so it is counted once.
 export function usageCost(usage: OpenRouterUsage): number | undefined {
     if (typeof usage.cost !== 'number') return undefined
     const upstream = usage.cost_details?.upstream_inference_cost
-    return usage.cost + (typeof upstream === 'number' ? upstream : 0)
+    if (typeof upstream !== 'number') return usage.cost
+    const servedOnOwnKey = usage.is_byok ?? upstream !== usage.cost
+    return servedOnOwnKey ? usage.cost + upstream : usage.cost
 }
 
 type Metered = {
