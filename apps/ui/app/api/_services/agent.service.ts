@@ -372,7 +372,7 @@ export async function duplicateAgent(params: DuplicateAgentParams): Promise<Dupl
     const { agentRowId, workspaceId, spaceId, position } = params
 
     const supabase = createServiceRoleClient()
-    const { data: source } = await selectSingle(supabase, 'agents', ['name', 'space_id', 'engine_agent_id', 'description', 'template_id', 'workspace_id'] as const, { id: agentRowId })
+    const { data: source } = await selectSingle(supabase, 'agents', ['name', 'space_id', 'engine_agent_id', 'description', 'template_id', 'workspace_id', 'look'] as const, { id: agentRowId })
     if (!source || source.workspace_id !== workspaceId || !source.engine_agent_id) throw new AppError(COWORKER_NOT_FOUND)
     // A copy carries its source's whole setup, keys and connected services included, so both Boxes
     // have to be managed: the source like a share link, the copy's like any creation.
@@ -407,6 +407,8 @@ export async function duplicateAgent(params: DuplicateAgentParams): Promise<Dupl
             space_id: spaceId,
             // Inherited on purpose: a copy of a template's agent is still that template's.
             template_id: source.template_id,
+            // The same workspace, so the picture comes along with the face.
+            look: parseCoworkerLook(source.look),
             col: cell ? cell.col : UNPLACED_COL,
             row: cell ? cell.row : UNPLACED_COL,
             disabled_at: enabled ? null : new Date().toISOString(),

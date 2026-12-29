@@ -88,4 +88,13 @@ describe('the look a new coworker wears', () => {
 
         expect(insert.mock.calls.map(([row]) => row.look)).toEqual([LOOK, null])
     })
+
+    it('gives a copy the look of its source, picture included', async () => {
+        vi.mocked(selectSingle).mockResolvedValue({ data: { name: 'Analyst', space_id: 'box-1', engine_agent_id: 'eng-1', description: null, template_id: null, workspace_id: WORKSPACE_ID, look: LOOK }, error: null } as never)
+        vi.mocked(engineDuplicateAgent).mockResolvedValue({ id: 'eng-2', description: '', schedules: [], triggers: [] } as never)
+
+        await duplicateAgent({ actor, agentRowId: 'row-0', workspaceId: WORKSPACE_ID, spaceId: 'box-1', position: target.position })
+
+        expect(insert.mock.calls[0][0].look).toEqual(LOOK)
+    })
 })
