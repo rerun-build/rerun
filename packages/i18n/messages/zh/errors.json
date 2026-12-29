@@ -378,6 +378,7 @@
     "startTrialFailed": "无法开始试用",
     "uninstallServiceFailed": "无法卸载服务",
     "updatePlanFailed": "无法更新您的套餐",
+    "updateMachineFailed": "更新无法开始。请几分钟后重试。",
     "startCoworkerFailed": "无法启动同事。",
     "coworkerAlreadyInBox": "这位同事已在该 Box 中",
     "boxFull": "该 Box 已没有空间。请先腾出一个格子。",

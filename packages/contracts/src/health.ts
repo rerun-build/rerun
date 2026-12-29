@@ -378,6 +378,14 @@ export function settleMachineTransition(
     return { transition: unsure ? shown : reading, restartStrikes: strikes }
 }
 
+// A newer engine the workspace can put on its machine: `available`, `waiting` once someone asked for it
+// and until the machine restarts, `failed` when that attempt did not go through. `version` is the
+// commit it brings, what a dismissal remembers.
+export const MACHINE_UPDATE_STATES = ['available', 'waiting', 'failed'] as const
+export type MachineUpdateState = (typeof MACHINE_UPDATE_STATES)[number]
+export const machineUpdateSchema = z.object({ state: z.enum(MACHINE_UPDATE_STATES), version: z.string() })
+export type MachineUpdate = z.infer<typeof machineUpdateSchema>
+
 export const machineHealthViewSchema = z.object({
     // What stopped the machine, while it is away. Optional for the builds of the hub before it.
     transition: machineTransitionViewSchema.nullable().optional(),

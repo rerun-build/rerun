@@ -378,6 +378,7 @@
     "startTrialFailed": "Deneme başlatılamadı",
     "uninstallServiceFailed": "Servis kaldırılamadı",
     "updatePlanFailed": "Planınız güncellenemedi",
+    "updateMachineFailed": "Güncelleme başlatılamadı. Birkaç dakika sonra yeniden deneyin.",
     "startCoworkerFailed": "Coworker başlatılamadı.",
     "coworkerAlreadyInBox": "Bu coworker zaten o Box'ta",
     "boxFull": "O Box'ta yer kalmadı. Önce içinde bir hücre boşaltın.",

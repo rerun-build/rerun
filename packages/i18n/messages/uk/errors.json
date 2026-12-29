@@ -378,6 +378,7 @@
     "startTrialFailed": "Не вдалося почати пробний період",
     "uninstallServiceFailed": "Не вдалося видалити сервіс",
     "updatePlanFailed": "Не вдалося оновити план",
+    "updateMachineFailed": "Не вдалося почати оновлення. Спробуйте ще раз за кілька хвилин.",
     "startCoworkerFailed": "Не вдалося запустити колегу.",
     "coworkerAlreadyInBox": "Цей колега вже в тому Box",
     "boxFull": "У тому Box більше немає місця. Спершу звільніть у ньому клітинку.",

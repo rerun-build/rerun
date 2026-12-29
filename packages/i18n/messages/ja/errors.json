@@ -378,6 +378,7 @@
     "startTrialFailed": "トライアルを開始できませんでした",
     "uninstallServiceFailed": "サービスをアンインストールできませんでした",
     "updatePlanFailed": "プランを更新できませんでした",
+    "updateMachineFailed": "アップデートを開始できませんでした。数分後にもう一度お試しください。",
     "startCoworkerFailed": "コワーカーを起動できませんでした。",
     "coworkerAlreadyInBox": "このコワーカーはすでにそのBoxにいます",
     "boxFull": "そのBoxには空きがありません。先にセルを1つ空けてください。",

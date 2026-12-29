@@ -1479,6 +1479,8 @@ export type Database = {
           region: string | null
           server_type: string | null
           status: Database["public"]["Enums"]["engine_pool_status"]
+          update_queued_at: string | null
+          update_queued_by: string | null
           updated_at: string
         }
         Insert: {
@@ -1502,6 +1504,8 @@ export type Database = {
           region?: string | null
           server_type?: string | null
           status?: Database["public"]["Enums"]["engine_pool_status"]
+          update_queued_at?: string | null
+          update_queued_by?: string | null
           updated_at?: string
         }
         Update: {
@@ -1525,6 +1529,8 @@ export type Database = {
           region?: string | null
           server_type?: string | null
           status?: Database["public"]["Enums"]["engine_pool_status"]
+          update_queued_at?: string | null
+          update_queued_by?: string | null
           updated_at?: string
         }
         Relationships: [

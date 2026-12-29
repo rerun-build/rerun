@@ -378,6 +378,7 @@
     "startTrialFailed": "התחלת תקופת הניסיון נכשלה",
     "uninstallServiceFailed": "הסרת התקנת השירות נכשלה",
     "updatePlanFailed": "עדכון התוכנית שלך נכשל",
+    "updateMachineFailed": "לא ניתן היה להתחיל את העדכון. נסו שוב בעוד כמה דקות.",
     "startCoworkerFailed": "לא ניתן היה להפעיל את העמית.",
     "coworkerAlreadyInBox": "העמית הזה כבר נמצא ב-Box הזה",
     "boxFull": "אין יותר מקום ב-Box הזה. יש לפנות בו תא קודם.",

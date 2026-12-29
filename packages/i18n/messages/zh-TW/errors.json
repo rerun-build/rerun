@@ -378,6 +378,7 @@
     "startTrialFailed": "無法開始試用",
     "uninstallServiceFailed": "無法解除安裝服務",
     "updatePlanFailed": "無法更新您的方案",
+    "updateMachineFailed": "更新無法開始。請幾分鐘後再試一次。",
     "startCoworkerFailed": "無法啟動同事。",
     "coworkerAlreadyInBox": "這位同事已在該 Box 中",
     "boxFull": "該 Box 已沒有空位。請先在其中釋出一個格子。",

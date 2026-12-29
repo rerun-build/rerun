@@ -378,6 +378,7 @@
     "startTrialFailed": "Der Test konnte nicht gestartet werden",
     "uninstallServiceFailed": "Dienst konnte nicht deinstalliert werden",
     "updatePlanFailed": "Dein Tarif konnte nicht aktualisiert werden",
+    "updateMachineFailed": "Das Update konnte nicht starten. Versuch es in ein paar Minuten noch einmal.",
     "startCoworkerFailed": "Der Coworker konnte nicht gestartet werden.",
     "coworkerAlreadyInBox": "Dieser Coworker ist bereits in dieser Box",
     "boxFull": "Diese Box hat keinen Platz mehr. Mach zuerst eine Zelle darin frei.",

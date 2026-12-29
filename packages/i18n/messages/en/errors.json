@@ -485,6 +485,7 @@
     "startTrialFailed": "Failed to start the trial",
     "uninstallServiceFailed": "Failed to uninstall service",
     "updatePlanFailed": "Failed to update your plan",
+    "updateMachineFailed": "The update could not start. Try again in a few minutes.",
     "startCoworkerFailed": "The coworker could not be started.",
     "coworkerAlreadyInBox": "This coworker is already in that Box",
     "boxFull": "That Box has no room left. Free a cell in it first.",

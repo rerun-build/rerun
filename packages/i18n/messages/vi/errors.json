@@ -378,6 +378,7 @@
     "startTrialFailed": "Không thể bắt đầu dùng thử",
     "uninstallServiceFailed": "Không thể gỡ dịch vụ",
     "updatePlanFailed": "Không thể cập nhật gói của bạn",
+    "updateMachineFailed": "Không thể bắt đầu cập nhật. Hãy thử lại sau vài phút.",
     "startCoworkerFailed": "Không thể khởi động coworker.",
     "coworkerAlreadyInBox": "Coworker này đã ở trong Box đó",
     "boxFull": "Box đó không còn chỗ. Hãy giải phóng một ô trong đó trước.",

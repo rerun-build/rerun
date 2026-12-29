@@ -378,6 +378,7 @@
     "startTrialFailed": "Impossible de démarrer l'essai",
     "uninstallServiceFailed": "Impossible de désinstaller le service",
     "updatePlanFailed": "Impossible de mettre à jour votre abonnement",
+    "updateMachineFailed": "La mise à jour n'a pas pu démarrer. Réessayez dans quelques minutes.",
     "startCoworkerFailed": "Le coworker n'a pas pu démarrer.",
     "coworkerAlreadyInBox": "Ce coworker est déjà dans cette Box",
     "boxFull": "Cette Box n'a plus de place. Libérez d'abord une case.",

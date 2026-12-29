@@ -378,6 +378,7 @@
     "startTrialFailed": "No se pudo iniciar la prueba",
     "uninstallServiceFailed": "No se pudo desinstalar el servicio",
     "updatePlanFailed": "No se pudo actualizar tu plan",
+    "updateMachineFailed": "No se pudo iniciar la actualización. Inténtalo de nuevo en unos minutos.",
     "startCoworkerFailed": "No se pudo iniciar el coworker.",
     "coworkerAlreadyInBox": "Este coworker ya está en esa Box",
     "boxFull": "Esa Box no tiene más espacio. Libera primero una casilla.",

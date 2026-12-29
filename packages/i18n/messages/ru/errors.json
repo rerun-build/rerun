@@ -378,6 +378,7 @@
     "startTrialFailed": "Не удалось начать пробный период",
     "uninstallServiceFailed": "Не удалось удалить сервис",
     "updatePlanFailed": "Не удалось обновить ваш тариф",
+    "updateMachineFailed": "Не удалось начать обновление. Попробуйте ещё раз через несколько минут.",
     "startCoworkerFailed": "Не удалось запустить коллегу.",
     "coworkerAlreadyInBox": "Этот коллега уже в этом Box",
     "boxFull": "В этом Box не осталось места. Сначала освободите в нём ячейку.",

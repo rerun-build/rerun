@@ -378,6 +378,7 @@
     "startTrialFailed": "Kan de proefperiode niet starten",
     "uninstallServiceFailed": "Kan de dienst niet verwijderen",
     "updatePlanFailed": "Kan je abonnement niet bijwerken",
+    "updateMachineFailed": "De update kon niet starten. Probeer het over een paar minuten opnieuw.",
     "startCoworkerFailed": "De coworker kon niet worden gestart.",
     "coworkerAlreadyInBox": "Deze coworker zit al in die Box",
     "boxFull": "Die Box heeft geen ruimte meer. Maak er eerst een vak in vrij.",

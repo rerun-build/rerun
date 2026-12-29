@@ -378,6 +378,7 @@
     "startTrialFailed": "Пробният период не започна",
     "uninstallServiceFailed": "Услугата не се деинсталира",
     "updatePlanFailed": "Планът ти не се обнови",
+    "updateMachineFailed": "Обновяването не можа да започне. Опитай отново след няколко минути.",
     "startCoworkerFailed": "Колегата не можа да стартира.",
     "coworkerAlreadyInBox": "Този колега вече е в този Box",
     "boxFull": "В този Box няма място. Първо освободи клетка.",

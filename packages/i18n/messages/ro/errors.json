@@ -378,6 +378,7 @@
     "startTrialFailed": "Perioada de probă nu a putut fi începută",
     "uninstallServiceFailed": "Serviciul nu a putut fi dezinstalat",
     "updatePlanFailed": "Planul nu a putut fi actualizat",
+    "updateMachineFailed": "Actualizarea nu a putut porni. Încercați din nou peste câteva minute.",
     "startCoworkerFailed": "Coworkerul nu a putut fi pornit.",
     "coworkerAlreadyInBox": "Acest coworker este deja în acel Box",
     "boxFull": "Acel Box nu mai are loc. Eliberați mai întâi o celulă din el.",

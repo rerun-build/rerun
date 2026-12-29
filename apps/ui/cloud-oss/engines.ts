@@ -1,6 +1,6 @@
 import 'server-only'
 
-import type { MachinePressure, MachineReading, MachineSaturationSamples, MachineTransitionReading, OrganizationRegion } from '@rerun/contracts'
+import type { MachinePressure, MachineReading, MachineSaturationSamples, MachineTransitionReading, MachineUpdate, OrganizationRegion } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -98,6 +98,15 @@ export async function readMachinePressure(_workspaceId: number): Promise<Machine
 // only silent.
 export async function readMachineTransition(_workspaceId: number): Promise<MachineTransitionReading | null> {
     return null
+}
+
+// Whoever runs a self-hosted server updates it from the machine itself: the app offers nothing.
+export async function readMachineUpdate(_workspaceId: number, _commit: string | null): Promise<MachineUpdate | null> {
+    return null
+}
+
+export async function requestMachineUpdate(_workspaceId: number, _commit: string | null): Promise<boolean> {
+    return false
 }
 
 export async function readMachineSaturation(_workspaceId: number, _since: Date): Promise<MachineSaturationSamples | null> {

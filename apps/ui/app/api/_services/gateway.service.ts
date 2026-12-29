@@ -1,7 +1,7 @@
 import { spaceAccessMap, type Actor } from '@/app/api/_auth/access'
-import { isMachineSaturated, type AgentHealthResult, type AgentCallLink, type AgentStatus, type MachineResources } from '@rerun/contracts'
-import { readMachinePressure, readMachineTransition } from '@rerun/cloud/engines'
-import { getMachineResources, getSession, listRuns, listSessions } from '@/lib/engine/client'
+import { isMachineSaturated, type AgentHealthResult, type AgentCallLink, type AgentStatus, type MachineResources, type MachineUpdate } from '@rerun/contracts'
+import { readMachinePressure, readMachineTransition, readMachineUpdate, requestMachineUpdate } from '@rerun/cloud/engines'
+import { getEngineHealth, getMachineResources, getSession, listRuns, listSessions } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle, selectMany } from '@/supabase/supabase-helpers'
@@ -80,7 +80,7 @@ function statusFromEngine(statuses: Map<string, EngineAgent> | null, engineAgent
 // What the workspace's machine says, the same for every member who asks: read once every few
 // seconds however many tabs poll, and filtered for each of them afterwards. An engine slow to answer
 // is shown as it last answered, for a short while, rather than as off.
-type EngineReading = { statuses: Map<string, EngineAgent> | null; sample: MachineResources | null; callers: Map<string, string | null> }
+type EngineReading = { statuses: Map<string, EngineAgent> | null; sample: MachineResources | null; callers: Map<string, string | null>; update: MachineUpdate | null }
 
 const READING_TTL_MS = 5000
 const LAST_KNOWN_MS = 60_000
@@ -88,8 +88,14 @@ const MAX_READINGS = 5000
 const readings = new Map<string, { at: number; reading: Promise<EngineReading> }>()
 const lastKnown = new Map<string, { at: number; statuses: Map<string, EngineAgent> }>()
 
-async function readEngine(key: string, conn: EngineConnection): Promise<EngineReading> {
-    const [answer, sample] = await Promise.all([fetchEngineStatuses(conn), getMachineResources(conn).catch(() => null)])
+const runningCommit = (conn: EngineConnection): Promise<string | null> => getEngineHealth(conn).then(health => health.commit ?? null, () => null)
+
+async function readEngine(key: string, workspaceId: number, conn: EngineConnection): Promise<EngineReading> {
+    const [answer, sample, update] = await Promise.all([
+        fetchEngineStatuses(conn),
+        getMachineResources(conn).catch(() => null),
+        runningCommit(conn).then(commit => readMachineUpdate(workspaceId, commit)).catch(() => null),
+    ])
     let statuses: Map<string, EngineAgent> | null = null
     if (answer instanceof Map) {
         statuses = answer
@@ -107,19 +113,31 @@ async function readEngine(key: string, conn: EngineConnection): Promise<EngineRe
             })
         )
     }
-    return { statuses, sample, callers }
+    return { statuses, sample, callers, update }
 }
 
+const readingKey = (workspaceId: number, conn: EngineConnection) => `${workspaceId} ${conn.baseUrl}`
+
 function engineReading(workspaceId: number, conn: EngineConnection): Promise<EngineReading> {
-    const key = `${workspaceId} ${conn.baseUrl}`
+    const key = readingKey(workspaceId, conn)
     const held = readings.get(key)
     if (held && Date.now() - held.at < READING_TTL_MS) return held.reading
     if (readings.size >= MAX_READINGS) readings.clear()
     if (lastKnown.size >= MAX_READINGS) lastKnown.clear()
-    const reading = readEngine(key, conn)
+    const reading = readEngine(key, workspaceId, conn)
     readings.set(key, { at: Date.now(), reading })
     reading.catch(() => readings.delete(key))
     return reading
+}
+
+// The update a person asked for, on the web or on the phone. The reading held from before it is dropped:
+// the next poll would offer the update again.
+export async function startMachineUpdate(workspaceId: number): Promise<boolean> {
+    const engine = await findWorkspaceEngine(workspaceId)
+    if (!engine) return false
+    const started = await requestMachineUpdate(workspaceId, await runningCommit(engine.conn))
+    readings.delete(readingKey(workspaceId, engine.conn))
+    return started
 }
 
 // For a busy agent, resolve who triggered its current run: the running run pins
@@ -178,7 +196,7 @@ export async function checkAllAgentsHealth(actor: Actor): Promise<AgentHealthRes
     // A saturated machine has its own banner; a silent one that is not says what it is going through.
     const silent = engine !== null && engineStatuses === null && !saturated
     const transition = silent ? await readMachineTransition(workspaceId).catch(() => null) : null
-    const machine = { resources, saturated, transition: transition ? transitionView(transition) : null }
+    const machine = { resources, saturated, transition: transition ? transitionView(transition) : null, update: reading?.update ?? null }
     const statuses: Record<string, AgentStatus | 'unconfigured'> = {}
 
     for (const agent of agents) {

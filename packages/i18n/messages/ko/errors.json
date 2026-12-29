@@ -378,6 +378,7 @@
     "startTrialFailed": "체험을 시작하지 못했어요",
     "uninstallServiceFailed": "서비스를 제거하지 못했어요",
     "updatePlanFailed": "요금제를 업데이트하지 못했어요",
+    "updateMachineFailed": "업데이트를 시작하지 못했어요. 몇 분 뒤에 다시 시도하세요.",
     "startCoworkerFailed": "동료를 시작하지 못했어요.",
     "coworkerAlreadyInBox": "이 동료는 이미 해당 Box에 있어요",
     "boxFull": "해당 Box에 자리가 없어요. 먼저 칸 하나를 비우세요.",

@@ -378,6 +378,7 @@
     "startTrialFailed": "تعذّر بدء الفترة التجريبية",
     "uninstallServiceFailed": "تعذّر إلغاء تثبيت الخدمة",
     "updatePlanFailed": "تعذّر تحديث خطتك",
+    "updateMachineFailed": "تعذّر بدء التحديث. حاول مجددًا بعد بضع دقائق.",
     "startCoworkerFailed": "تعذّر تشغيل الزميل.",
     "coworkerAlreadyInBox": "هذا الزميل موجود بالفعل في هذا Box",
     "boxFull": "لم يعد في هذا Box مكان. أفرغ خلية فيه أولًا.",

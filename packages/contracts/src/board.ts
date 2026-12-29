@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { agentDetailSchema } from './agent.js'
 import { brandWordmarkSchema } from './brand.js'
 import { coworkerLookSchema } from './coworker-look.js'
-import type { MachineResources, MachineTransitionView } from './health.js'
+import type { MachineResources, MachineTransitionView, MachineUpdate } from './health.js'
 import { workspaceFeaturesSchema } from './workspace-features.js'
 
 // A member of the workspace. Admins run it (billing, members, keys, AI providers).
@@ -112,8 +112,8 @@ export type AgentHealthResult = {
     spaceIds: string[]
     // What the machine has left (the engine's sample), whether its host sees it saturated while the
     // engine does not answer, and otherwise what stopped it (a backup, an update, a restart) and when
-    // it comes back. Absent when the board has no coworker to read.
-    machine?: { resources: MachineResources | null; saturated: boolean; transition: MachineTransitionView | null }
+    // it comes back, and the newer engine it could run. Absent when the board has no coworker to read.
+    machine?: { resources: MachineResources | null; saturated: boolean; transition: MachineTransitionView | null; update: MachineUpdate | null }
 }
 
 // `agents.disabled_reason` when the plan had no slot for it (null is an older row of that same cause).
