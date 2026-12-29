@@ -143,7 +143,6 @@
             "confirm": "削除"
         },
         "removeNumber": "番号を削除",
-        "save": "保存",
         "footnote": "今後の請求書に表示されます。",
         "status": {
             "verified": "確認済み",

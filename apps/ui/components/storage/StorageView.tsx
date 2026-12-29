@@ -24,18 +24,20 @@ function StoragePage({ storage, manage, onFree, freeDisabledReason }: StorageVie
 
     return (
         <FreeDisabledReasonProvider value={freeDisabledReason}>
-            <div className="@container flex flex-col gap-8 px-4 pt-2 pb-8">
-                <PanelSection label={t('title')} description={t('hint')}>
-                    <PanelList>
-                        <div className="flex flex-col gap-4 p-4">
-                            <StorageHeadline storage={storage} manage={manage} bar={<StorageBar storage={storage} segments={totals} />} />
-                            <StorageLegend totals={totals} />
-                        </div>
-                    </PanelList>
-                </PanelSection>
-                <FreeNow storage={storage} onFree={confirm.ask} />
-                <MakeRoom storage={storage} onFree={confirm.ask} />
-                <KindList storage={storage} onFree={confirm.ask} />
+            <div className="@container flex flex-1 flex-col px-4 pt-2 pb-8">
+                <div className="flex flex-col gap-8 pb-8">
+                    <PanelSection label={t('title')} description={t('hint')}>
+                        <PanelList>
+                            <div className="flex flex-col gap-4 p-4">
+                                <StorageHeadline storage={storage} manage={manage} bar={<StorageBar storage={storage} segments={totals} />} />
+                                <StorageLegend totals={totals} />
+                            </div>
+                        </PanelList>
+                    </PanelSection>
+                    <FreeNow storage={storage} onFree={confirm.ask} />
+                    <MakeRoom storage={storage} onFree={confirm.ask} />
+                    <KindList storage={storage} onFree={confirm.ask} />
+                </div>
                 <LargestFiles storage={storage} onFree={confirm.ask} />
                 {confirm.dialog}
             </div>

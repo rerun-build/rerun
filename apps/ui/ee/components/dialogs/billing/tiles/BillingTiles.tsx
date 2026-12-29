@@ -202,7 +202,7 @@ export function BillingTiles({ state, initialView = 'home', onChanged }: { state
     )
 
     return (
-        <TilesFrame header={header} stepKey={stepKey} depth={depth} scrollKey={cancelHeader?.key}>
+        <TilesFrame header={header} stepKey={stepKey} depth={depth} fill={view === 'business' && !success} scrollKey={cancelHeader?.key}>
             {body}
         </TilesFrame>
     )

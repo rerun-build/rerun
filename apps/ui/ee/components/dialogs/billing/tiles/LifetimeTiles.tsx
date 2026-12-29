@@ -121,7 +121,7 @@ export function LifetimeTiles({
     )
 
     return (
-        <TilesFrame header={header} stepKey={stepKey} depth={depth}>
+        <TilesFrame header={header} stepKey={stepKey} depth={depth} fill={view === 'business' && !success}>
             {body}
         </TilesFrame>
     )

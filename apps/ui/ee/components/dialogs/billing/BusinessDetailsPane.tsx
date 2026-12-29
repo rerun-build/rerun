@@ -1,6 +1,7 @@
 'use client'
 
 import { useErrorText } from '@/hooks/useErrorText'
+import { UnsavedChangesBar } from '@rerun/ui/forms'
 import { Badge } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
@@ -14,8 +15,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { removeTaxIdAction, saveBusinessDetailsAction } from '@/ee/actions/billing.actions'
 import { TAX_ID_STATUS_BADGE, taxIdPlaceholder, taxIdTypeLabel, taxIdTypesFor, type TaxIdStatus, type TaxIdType } from '@/ee/lib/billing/tax-id'
 import type { BusinessDetails } from '@/ee/services/billing'
-
-import { PayFooter } from './parts'
 
 export function TaxIdStatusBadge({ status }: { status: TaxIdStatus | null }) {
     const t = useTranslations('billing.business.status')
@@ -36,14 +35,15 @@ export function BusinessDetailsForm({ business, onSaved, onDone }: { business: B
     const locale = useLocale()
     const country = business.country ?? ''
     const types = taxIdTypesFor(country)
+    const savedType = business.taxId?.type ?? types[0]
     const [name, setName] = useState(business.name ?? '')
-    const [type, setType] = useState<TaxIdType | undefined>(business.taxId?.type ?? types[0])
+    const [type, setType] = useState<TaxIdType | undefined>(savedType)
     const [value, setValue] = useState(business.taxId?.value ?? '')
     const [saving, setSaving] = useState(false)
     const [removing, setRemoving] = useState(false)
     const [error, setError] = useState<string | null>(null)
 
-    const unchanged = name.trim() === (business.name ?? '') && type === business.taxId?.type && value.trim() === (business.taxId?.value ?? '')
+    const unchanged = name.trim() === (business.name ?? '') && type === savedType && value.trim() === (business.taxId?.value ?? '')
     const savedNumberShown = !!business.taxId && type === business.taxId.type && value.trim() === business.taxId.value
 
     const save = async () => {
@@ -58,6 +58,13 @@ export function BusinessDetailsForm({ business, onSaved, onDone }: { business: B
         await onSaved()
         setSaving(false)
         onDone('saved')
+    }
+
+    const discard = () => {
+        setName(business.name ?? '')
+        setType(savedType)
+        setValue(business.taxId?.value ?? '')
+        setError(null)
     }
 
     const remove = async () => {
@@ -123,8 +130,9 @@ export function BusinessDetailsForm({ business, onSaved, onDone }: { business: B
                         </button>
                     </ConfirmDialog>
                 )}
+                <p className="text-xs text-muted-foreground">{t('footnote')}</p>
             </div>
-            <PayFooter cta={t('save')} footnote={t('footnote')} loading={saving} disabled={unchanged || !name.trim() || !value.trim()} error={error} />
+            <UnsavedChangesBar className="-mx-4 -mb-[calc(var(--page-end,0px)+1rem)]" dirty={!unchanged} saving={saving} error={error} saveDisabled={!name.trim() || !value.trim()} onDiscard={discard} />
         </form>
     )
 }

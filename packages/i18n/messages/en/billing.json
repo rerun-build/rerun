@@ -270,7 +270,6 @@
             "confirm": "Remove"
         },
         "removeNumber": "Remove number",
-        "save": "Save",
         "footnote": "Shown on your next invoices.",
         "status": {
             "verified": "Verified",

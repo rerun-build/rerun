@@ -1,6 +1,7 @@
 'use client'
 
 import { largestStorageItems, type MachineStorage, type StorageItem, type StorageKind, type StoragePlace, type StorageTarget } from '@rerun/contracts'
+import { ActionBar } from '@rerun/ui/forms'
 import { PANEL_CARD, PanelList, PanelRow, PanelSection } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
@@ -93,19 +94,14 @@ export function LargestFiles({ storage, onFree }: FreeProps) {
                     )}
                 </div>
             </PanelSection>
-            {pickedItems.length > 0 && (
-                <div className="sticky bottom-0 -mx-4 -mb-8 flex flex-wrap items-center justify-between gap-2 border-t bg-background/95 px-4 py-3 backdrop-blur">
-                    <span className="text-sm">{t('cleanup.picked', { count: pickedItems.length, size: format.bytes(pickedBytes) })}</span>
-                    <div className="flex gap-2">
-                        <Button size="sm" variant="ghost" onClick={() => setPicked(new Set())}>
-                            {t('cleanup.unpick')}
-                        </Button>
-                        <Button size="sm" variant="destructive" onClick={() => onFree({ kind: 'items', items: pickedItems })}>
-                            {t('cleanup.deletePicked')}
-                        </Button>
-                    </div>
-                </div>
-            )}
+            <ActionBar className="-mx-4 -mb-[calc(var(--page-end,0px)+2rem)]" open={pickedItems.length > 0} tone="strong" status={<span className="truncate tabular-nums">{t('cleanup.picked', { count: pickedItems.length, size: format.bytes(pickedBytes) })}</span>}>
+                <Button size="sm" variant="ghost" onClick={() => setPicked(new Set())}>
+                    {t('cleanup.unpick')}
+                </Button>
+                <Button size="sm" variant="destructive" onClick={() => onFree({ kind: 'items', items: pickedItems })}>
+                    {t('cleanup.deletePicked')}
+                </Button>
+            </ActionBar>
         </>
     )
 }

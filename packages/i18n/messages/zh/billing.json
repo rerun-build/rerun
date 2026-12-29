@@ -143,7 +143,6 @@
             "confirm": "移除"
         },
         "removeNumber": "移除号码",
-        "save": "保存",
         "footnote": "将显示在您之后的发票上。",
         "status": {
             "verified": "已验证",
