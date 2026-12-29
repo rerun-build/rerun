@@ -332,7 +332,16 @@
             "memory": "Geheugen",
             "cpu": "CPU"
         },
-        "upgrade": "Machine upgraden"
+        "upgrade": "Machine upgraden",
+        "update": {
+            "action": "Workspace bijwerken",
+            "scheduled": "Update gepland",
+            "available": "Update beschikbaar",
+            "failed": "Update niet voltooid",
+            "confirmTitle": "Workspace bijwerken?",
+            "confirmDescription": "Je machine start opnieuw op en is een paar seconden weg. Lopend werk stopt.",
+            "confirm": "Bijwerken"
+        }
     },
     "addOns": {
         "title": "Add-ons",

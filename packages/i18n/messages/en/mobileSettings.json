@@ -176,6 +176,9 @@
         "machine.meter.disk": "Label of the bar that shows how full the machine's disk is.",
         "machine.meter.memory": "Label of the bar that shows how much of the machine's memory is used, over the last minute.",
         "machine.meter.cpu": "Label of the bar that shows how busy the machine's processors are, over the last minute.",
+        "machine.update.available": "State beside the machine's row that installs a newer version of its software.",
+        "machine.update.scheduled": "The update was asked for and has not started yet.",
+        "machine.update.confirm": "Button that confirms the update. A verb.",
         "machine.upgrade": "Row that opens the purchase of a larger machine.",
         "addOns.title": "Settings row and screen listing the workspace add-ons: paid apps (LinkedIn Pro, WhatsApp Pro, Slack Pro) and X, paid per post",
         "addOns.connected": "Under a paid app: how many of its accounts are connected",
@@ -368,7 +371,16 @@
             "memory": "Memory",
             "cpu": "CPU"
         },
-        "upgrade": "Upgrade machine"
+        "upgrade": "Upgrade machine",
+        "update": {
+            "action": "Update workspace",
+            "scheduled": "Update scheduled",
+            "available": "Update available",
+            "failed": "Update didn't finish",
+            "confirmTitle": "Update workspace?",
+            "confirmDescription": "Your machine restarts for a few seconds. Work in progress stops.",
+            "confirm": "Update"
+        }
     },
     "addOns": {
         "title": "Add-ons",

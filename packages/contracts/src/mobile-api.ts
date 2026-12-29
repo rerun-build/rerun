@@ -277,6 +277,9 @@ export const mobileApi = {
     acceptInvitation: hubEndpoint({ method: 'POST', path: '/api/v1/invitations/{token}/accept', response: invitationAcceptedSchema, errors: { 403: hubErrorSchema, 404: hubErrorSchema, 409: hubErrorSchema, 410: hubErrorSchema } }),
     // The banner of the Home when the machine of the workspace is saturated, out of memory or its disk fills up.
     getMachineHealth: hubEndpoint({ method: 'GET', path: '/api/v1/machine', response: machineHealthViewSchema }),
+    // Restarts the machine on the latest engine, runs in progress included (whoever manages the machine). 409:
+    // the update could not be started.
+    updateMachine: hubEndpoint({ method: 'POST', path: '/api/v1/machine/update', response: 'none', errors: { 403: hubErrorSchema, 409: hubErrorSchema } }),
     // The yearly Rewind of the workspace, its card as a picture, and its public page.
     getRewind: hubEndpoint({ method: 'GET', path: '/api/v1/rewind', response: rewindViewSchema }),
     getRewindCard: hubEndpoint({ method: 'GET', path: '/api/v1/rewind/card', query: rewindCardQuerySchema, response: 'bytes', errors: { 404: hubErrorSchema } }),

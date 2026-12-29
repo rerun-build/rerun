@@ -332,7 +332,16 @@
             "memory": "Bellek",
             "cpu": "CPU"
         },
-        "upgrade": "Makineyi yükselt"
+        "upgrade": "Makineyi yükselt",
+        "update": {
+            "action": "Çalışma alanını güncelle",
+            "scheduled": "Güncelleme planlandı",
+            "available": "Güncelleme var",
+            "failed": "Güncelleme tamamlanmadı",
+            "confirmTitle": "Çalışma alanını güncelle?",
+            "confirmDescription": "Makineniz birkaç saniyeliğine yeniden başlar. Devam eden işler durur.",
+            "confirm": "Güncelle"
+        }
     },
     "addOns": {
         "title": "Eklentiler",

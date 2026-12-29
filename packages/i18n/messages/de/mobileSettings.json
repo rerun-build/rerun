@@ -332,7 +332,16 @@
             "memory": "Arbeitsspeicher",
             "cpu": "CPU"
         },
-        "upgrade": "Maschine upgraden"
+        "upgrade": "Maschine upgraden",
+        "update": {
+            "action": "Workspace aktualisieren",
+            "scheduled": "Update geplant",
+            "available": "Update verfügbar",
+            "failed": "Update nicht abgeschlossen",
+            "confirmTitle": "Workspace aktualisieren?",
+            "confirmDescription": "Deine Maschine startet neu (einige Sekunden). Laufende Arbeit stoppt.",
+            "confirm": "Aktualisieren"
+        }
     },
     "addOns": {
         "title": "Add-ons",

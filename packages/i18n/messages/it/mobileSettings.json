@@ -332,7 +332,16 @@
             "memory": "Memoria",
             "cpu": "CPU"
         },
-        "upgrade": "Macchina più grande"
+        "upgrade": "Macchina più grande",
+        "update": {
+            "action": "Aggiorna workspace",
+            "scheduled": "Aggiornamento programmato",
+            "available": "Aggiornamento disponibile",
+            "failed": "Aggiornamento non completato",
+            "confirmTitle": "Aggiornare il workspace?",
+            "confirmDescription": "La tua macchina si riavvia per qualche secondo. Il lavoro in corso si interrompe.",
+            "confirm": "Aggiorna"
+        }
     },
     "addOns": {
         "title": "Add-on",

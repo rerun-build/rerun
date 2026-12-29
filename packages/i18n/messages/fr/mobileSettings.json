@@ -332,7 +332,16 @@
             "memory": "Mémoire",
             "cpu": "CPU"
         },
-        "upgrade": "Machine plus grande"
+        "upgrade": "Machine plus grande",
+        "update": {
+            "action": "Mettre à jour le workspace",
+            "scheduled": "Mise à jour programmée",
+            "available": "Mise à jour disponible",
+            "failed": "La mise à jour n'a pas abouti",
+            "confirmTitle": "Mettre à jour le workspace ?",
+            "confirmDescription": "Votre machine redémarre pendant quelques secondes. Le travail en cours s'arrête.",
+            "confirm": "Mettre à jour"
+        }
     },
     "addOns": {
         "title": "Add-ons",

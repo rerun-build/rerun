@@ -1,4 +1,4 @@
-import type { MachineHealthView } from '@rerun/contracts'
+import type { MachineHealthView, MachineUpdateState } from '@rerun/contracts'
 import { useCallback, useState } from 'react'
 
 import { useMachineHealthPoll } from '@/data/machine-transition'
@@ -9,11 +9,19 @@ export type MachineLine = NonNullable<MachineHealthView['machine']>
 // it again every half minute while it is in front.
 const REFRESH_MS = 30_000
 
-// The machine's line of the settings: undefined while the hub answers, null without a machine to read
-// (before a plan, a self-hosted install, a hub from before the line).
-export function useMachineLine(): MachineLine | null | undefined {
-    const [line, setLine] = useState<MachineLine | null | undefined>(undefined)
-    const onView = useCallback((view: MachineHealthView) => setLine(view.machine ?? null), [])
+type MachineSettings = { line: MachineLine | null | undefined; update: MachineUpdateState | null }
+
+// The machine as the settings show it: its line (undefined while the hub answers, null without a machine
+// to read: before a plan, a self-hosted install, a hub from before the line), and the newer engine it
+// could run. `markUpdateWaiting`: someone just asked for it, ahead of the next read.
+export function useMachineSettings(): MachineSettings & { markUpdateWaiting: () => void } {
+    const [machine, setMachine] = useState<MachineSettings>({ line: undefined, update: null })
+    const onView = useCallback((view: MachineHealthView) => setMachine({ line: view.machine ?? null, update: view.update?.state ?? null }), [])
     useMachineHealthPoll(REFRESH_MS, onView)
-    return line
+    const markUpdateWaiting = useCallback(() => setMachine(current => ({ ...current, update: 'waiting' })), [])
+    return { ...machine, markUpdateWaiting }
+}
+
+export function useMachineLine(): MachineLine | null | undefined {
+    return useMachineSettings().line
 }

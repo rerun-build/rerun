@@ -332,7 +332,16 @@
             "memory": "記憶體",
             "cpu": "CPU"
         },
-        "upgrade": "升級機器"
+        "upgrade": "升級機器",
+        "update": {
+            "action": "更新工作區",
+            "scheduled": "已排定更新",
+            "available": "有可用的更新",
+            "failed": "更新未完成",
+            "confirmTitle": "要更新工作區嗎？",
+            "confirmDescription": "機器會重新啟動幾秒鐘，進行中的工作將停止。",
+            "confirm": "更新"
+        }
     },
     "addOns": {
         "title": "附加應用",

@@ -332,7 +332,16 @@
             "memory": "内存",
             "cpu": "CPU"
         },
-        "upgrade": "升级机器"
+        "upgrade": "升级机器",
+        "update": {
+            "action": "更新工作区",
+            "scheduled": "更新已安排",
+            "available": "有可用更新",
+            "failed": "更新未完成",
+            "confirmTitle": "更新工作区？",
+            "confirmDescription": "机器会重启几秒钟，正在进行的工作将停止。",
+            "confirm": "更新"
+        }
     },
     "addOns": {
         "title": "附加应用",

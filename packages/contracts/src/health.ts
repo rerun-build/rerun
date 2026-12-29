@@ -412,6 +412,8 @@ export const machineHealthViewSchema = z.object({
         })
         .nullable()
         .optional(),
+    // Null on the latest engine and on a self-hosted install; left out by the hubs before it.
+    update: machineUpdateSchema.nullable().optional(),
 })
 export type MachineHealthView = z.infer<typeof machineHealthViewSchema>
 

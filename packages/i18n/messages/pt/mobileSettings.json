@@ -332,7 +332,16 @@
             "memory": "Memória",
             "cpu": "CPU"
         },
-        "upgrade": "Melhorar máquina"
+        "upgrade": "Melhorar máquina",
+        "update": {
+            "action": "Atualizar workspace",
+            "scheduled": "Atualização agendada",
+            "available": "Atualização disponível",
+            "failed": "A atualização não terminou",
+            "confirmTitle": "Atualizar o workspace?",
+            "confirmDescription": "Sua máquina reinicia por alguns segundos. O trabalho em andamento é interrompido.",
+            "confirm": "Atualizar"
+        }
     },
     "addOns": {
         "title": "Complementos",

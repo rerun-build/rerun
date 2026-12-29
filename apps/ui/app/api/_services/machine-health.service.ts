@@ -3,7 +3,7 @@ import { connect } from 'node:net'
 
 import { diskAlertLevel, isMachineSaturated, machineMood, type MachineHealthView, type MachineReading, type MachineResources, type MachineTransitionView } from '@rerun/contracts'
 import { isMachineEntitled, isPausedAt } from '@rerun/cloud/billing'
-import { readMachine, readMachinePressure, readMachineTransition } from '@rerun/cloud/engines'
+import { readMachine, readMachinePressure, readMachineTransition, readMachineUpdate } from '@rerun/cloud/engines'
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { findWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
@@ -79,10 +79,12 @@ export async function readMachineHealthView(ctx: Pick<WorkspaceContext, 'workspa
     const transition = reading ? transitionView(reading) : null
     const kind = pickMachineAlert(resources, saturated, disk)
     const line = machineLine(machine, resources, saturated, transition)
-    if (!kind) return { alert: null, transition, machine: line }
+    const update = engine ? await readMachineUpdate(workspaceId, health?.commit ?? null).catch(() => null) : null
+    if (!kind) return { alert: null, transition, machine: line, update }
     return {
         transition,
         machine: line,
+        update,
         alert: {
             kind,
             diskLevel: kind === 'disk' ? diskLevel : null,

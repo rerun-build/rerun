@@ -332,7 +332,16 @@
             "memory": "Memorie",
             "cpu": "CPU"
         },
-        "upgrade": "Mașină mai mare"
+        "upgrade": "Mașină mai mare",
+        "update": {
+            "action": "Actualizați spațiul de lucru",
+            "scheduled": "Actualizare programată",
+            "available": "Actualizare disponibilă",
+            "failed": "Actualizarea nu s-a încheiat",
+            "confirmTitle": "Actualizați spațiul de lucru?",
+            "confirmDescription": "Mașina repornește timp de câteva secunde. Lucrările în curs se opresc.",
+            "confirm": "Actualizați"
+        }
     },
     "addOns": {
         "title": "Suplimente",

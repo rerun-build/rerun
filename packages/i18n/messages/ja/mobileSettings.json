@@ -332,7 +332,16 @@
             "memory": "メモリ",
             "cpu": "CPU"
         },
-        "upgrade": "マシンをアップグレード"
+        "upgrade": "マシンをアップグレード",
+        "update": {
+            "action": "ワークスペースをアップデート",
+            "scheduled": "アップデート予定",
+            "available": "アップデートがあります",
+            "failed": "アップデートが完了しませんでした",
+            "confirmTitle": "ワークスペースをアップデートしますか？",
+            "confirmDescription": "マシンが数秒間再起動します。進行中の作業は停止します。",
+            "confirm": "アップデート"
+        }
     },
     "addOns": {
         "title": "アドオン",

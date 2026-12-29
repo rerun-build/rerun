@@ -332,7 +332,16 @@
             "memory": "메모리",
             "cpu": "CPU"
         },
-        "upgrade": "머신 업그레이드"
+        "upgrade": "머신 업그레이드",
+        "update": {
+            "action": "워크스페이스 업데이트",
+            "scheduled": "업데이트 예약됨",
+            "available": "업데이트 있음",
+            "failed": "업데이트가 끝나지 않았어요",
+            "confirmTitle": "워크스페이스를 업데이트할까요?",
+            "confirmDescription": "머신이 몇 초 동안 다시 시작돼요. 진행 중인 작업은 중단돼요.",
+            "confirm": "업데이트"
+        }
     },
     "addOns": {
         "title": "애드온",

@@ -6,6 +6,11 @@ export async function fetchMachineHealth(caller: Caller): Promise<MachineHealthV
     return hub(mobileApi.getMachineHealth, caller)
 }
 
+// Restarts the machine on the latest engine: the runs in progress stop.
+export async function updateMachine(caller: Caller): Promise<void> {
+    await hub(mobileApi.updateMachine, caller)
+}
+
 export async function fetchMachineSaturation(caller: Caller): Promise<MachineSaturationView> {
     return hub(mobileApi.getMachineSaturation, caller)
 }

@@ -332,7 +332,16 @@
             "memory": "Bộ nhớ",
             "cpu": "CPU"
         },
-        "upgrade": "Nâng cấp máy"
+        "upgrade": "Nâng cấp máy",
+        "update": {
+            "action": "Cập nhật workspace",
+            "scheduled": "Đã lên lịch cập nhật",
+            "available": "Có bản cập nhật",
+            "failed": "Cập nhật chưa hoàn tất",
+            "confirmTitle": "Cập nhật workspace?",
+            "confirmDescription": "Máy của bạn khởi động lại trong vài giây. Công việc đang chạy sẽ dừng.",
+            "confirm": "Cập nhật"
+        }
     },
     "addOns": {
         "title": "Tiện ích bổ sung",
