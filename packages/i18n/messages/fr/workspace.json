@@ -70,6 +70,13 @@
     "aiData": {
         "managed": "Défini par {organization}",
         "saved": "Enregistré",
+        "replays": {
+            "title": "Enregistrement de l'écran",
+            "hint": "Les sessions sont enregistrées pour corriger les bugs que vous rencontrez. Les pages ouvertes et les erreurs restent envoyées quand il est coupé.",
+            "label": "Enregistrer l'écran",
+            "description": "Un replay de l'écran, avec la saisie masquée, pour tous les membres de ce workspace.",
+            "setBy": "Coupé par {organization}"
+        },
         "lock": {
             "member": "Vous voyez ces réglages ; un admin les modifie.",
             "managed": "L’organisation choisit les modèles et les fonctionnalités de ses workspaces."

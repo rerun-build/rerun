@@ -70,6 +70,13 @@
     "aiData": {
         "managed": "Do {organization} đặt",
         "saved": "Đã lưu",
+        "replays": {
+            "title": "Ghi lại màn hình",
+            "hint": "Phiên được ghi lại để sửa các lỗi bạn gặp. Khi tắt, các trang bạn mở và lỗi vẫn được gửi.",
+            "label": "Ghi lại màn hình",
+            "description": "Bản phát lại màn hình, che nội dung đã nhập, cho mọi người trong workspace này.",
+            "setBy": "{organization} đã tắt"
+        },
         "lock": {
             "member": "Bạn có thể xem các cài đặt này; quản trị viên sẽ thay đổi chúng.",
             "managed": "Tổ chức chọn model và tính năng cho các workspace của mình."

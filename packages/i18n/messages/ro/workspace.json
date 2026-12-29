@@ -70,6 +70,13 @@
     "aiData": {
         "managed": "Setat de {organization}",
         "saved": "Salvat",
+        "replays": {
+            "title": "Înregistrarea ecranului",
+            "hint": "Sesiunile sunt înregistrate pentru a corecta erorile pe care le întâlniți. Paginile deschise și erorile sunt trimise și când este oprită.",
+            "label": "Înregistrează ecranul",
+            "description": "O reluare a ecranului, cu textul tastat ascuns, pentru toți din acest spațiu de lucru.",
+            "setBy": "Oprită de {organization}"
+        },
         "lock": {
             "member": "Puteți vedea aceste setări; un administrator le modifică.",
             "managed": "Organizația alege modelele și funcțiile spațiilor sale de lucru."

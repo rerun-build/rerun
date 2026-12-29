@@ -1,5 +1,6 @@
 import { ANALYTICS_OFF_ATTRIBUTE, COWORKER_DOCK_PATH, NOTCH_ISLAND_PATH, QUICK_ASK_PATH, SESSION_REPLAY_OFF_ATTRIBUTE, SESSION_REPLAY_WORKSPACE_ATTRIBUTE } from '@rerun/contracts'
 import { startAnalytics, startEventAnalytics, startSessionReplay, stopAnalytics } from '@rerun/analytics/client'
+import { RERUN_CLOUD } from '@rerun/cloud/edition'
 
 import { isAdminEmail } from '@/lib/auth/admin-emails'
 import { readTabWorkspace, readUrlWorkspace } from '@/lib/workspace/tab-workspace'
@@ -17,6 +18,10 @@ const EVENTS_ONLY_PATHS = [QUICK_ASK_PATH, COWORKER_DOCK_PATH, NOTCH_ISLAND_PATH
 function onPathStartingWith(prefixes: readonly string[]): boolean {
     return prefixes.some(prefix => window.location.pathname.startsWith(prefix))
 }
+
+// Without PostHog nothing is measured nor recorded: no analytics cookie to ask about, no screen recording
+// to turn off.
+export const ANALYTICS_CONFIGURED = RERUN_CLOUD || !!process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN
 
 export function isAnalyticsSurface(): boolean {
     if (typeof window === 'undefined') return false

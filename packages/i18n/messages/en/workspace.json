@@ -86,6 +86,13 @@
     "aiData": {
         "managed": "Set by {organization}",
         "saved": "Saved",
+        "replays": {
+            "title": "Screen recording",
+            "hint": "Sessions are recorded to fix the bugs you run into. The pages you open and the errors you hit are still sent when it is off.",
+            "label": "Record screen",
+            "description": "A replay of the screen, with what is typed masked, for everyone in this workspace.",
+            "setBy": "Turned off by {organization}"
+        },
         "lock": {
             "member": "You can see these settings; an admin changes them.",
             "managed": "The organization picks the models and the features of its workspaces."

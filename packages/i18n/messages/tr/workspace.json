@@ -70,6 +70,13 @@
     "aiData": {
         "managed": "{organization} ayarladı",
         "saved": "Kaydedildi",
+        "replays": {
+            "title": "Ekran kaydı",
+            "hint": "Oturumlar, karşılaştığınız hataları düzeltmek için kaydedilir. Kapalıyken de açtığınız sayfalar ve hatalar gönderilir.",
+            "label": "Ekranı kaydet",
+            "description": "Yazılanlar gizlenmiş bir ekran kaydı, bu çalışma alanındaki herkes için.",
+            "setBy": "{organization} tarafından kapatıldı"
+        },
         "lock": {
             "member": "Bu ayarları görebilirsiniz; onları bir yönetici değiştirir.",
             "managed": "Modelleri ve çalışma alanlarının özelliklerini kuruluş seçer."

@@ -70,6 +70,13 @@
     "aiData": {
         "managed": "Definido por {organization}",
         "saved": "Salvo",
+        "replays": {
+            "title": "Gravação de tela",
+            "hint": "As sessões são gravadas para corrigir os bugs que você encontra. As páginas abertas e os erros continuam sendo enviados quando está desligada.",
+            "label": "Gravar a tela",
+            "description": "Um replay da tela, com o que é digitado oculto, para todos neste workspace.",
+            "setBy": "Desligada por {organization}"
+        },
         "lock": {
             "member": "Você pode ver estas configurações; um admin as altera.",
             "managed": "A organização escolhe os modelos e os recursos dos seus workspaces."

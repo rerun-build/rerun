@@ -1,9 +1,9 @@
 ---
 title: "Privacy"
-description: "Choose where the AI Rerun pays for runs, and turn off the features that read your workspace's content."
+description: "Choose where the AI Rerun pays for runs, turn off the features that read your workspace's content, and stop the recording of your screen."
 ---
 
-The **Privacy** page of the workspace settings shows where your workspace's machine stands, and decides two things: the region of the AI providers Rerun pays for, and which of Rerun's own features may read your workspace's content. Admins change it, or anyone whose [role](/teams#roles) allows the workspace settings; every member sees it, with a line at the top that says who decides. Each choice is saved as you make it: **Saved** shows beside the group's title for a moment.
+The **Privacy** page of the workspace settings shows where your workspace's machine stands, and decides three things: the region of the AI providers Rerun pays for, which of Rerun's own features may read your workspace's content, and whether your screen is recorded. Admins change it, or anyone whose [role](/teams#roles) allows the workspace settings; every member sees it, with a line at the top that says who decides. Each choice is saved as you make it: **Saved** shows beside the group's title for a moment.
 
 ## Your machine
 
@@ -52,10 +52,14 @@ Some of Rerun's features send part of your workspace's content to a decision mod
 
 Each feature is a switch. Every feature is on by default. On **In Europe only**, they are all off, because the decision model has no provider in the European Union: the switches turn back to your choices when you pick another region.
 
+## Screen recording
+
+To fix the bugs you run into, Rerun records its sessions with [PostHog](https://posthog.com), in the European Union: the pages you open, the errors you hit and a replay of your screen, with what you type masked. Turn off **Record screen** under **Screen recording** and the screen of everyone in the workspace stops being recorded: at once in the tab where you turned it off, from the next page they load everywhere else. The pages you open and the errors you hit are still sent, unless you refused analytics cookies. It is on by default.
+
 ## Organizations
 
-In a workspace an [organization](/organizations#privacy) runs, the organization sets the region and the features. Its admins can still change them unless the organization says otherwise, in which case the page reads **Set by** and the name of the organization.
+In a workspace an [organization](/organizations#privacy) runs, the organization sets the region and the features. Its admins can still change them unless the organization says otherwise, in which case the page reads **Set by** and the name of the organization. An organization can also turn off the [recording of a workspace's screen](/organizations#session-replays): **Record screen** then reads **Turned off by** and the name of the organization, and stays off.
 
 ## Self-hosted
 
-The same page is there. **In Europe only** and **In the United States only** need the key of an OpenRouter Business account: saving a region checks that `OPENROUTER_API_KEY` reaches its route, and refuses it otherwise. Embeddings follow the region unless you set `RERUN_EMBED_BASE_URL`. In Europe, voice messages are transcribed by `RERUN_TRANSCRIBE_EU_MODEL`: see [Configuration](/self-host/configuration#ai).
+The same page is there. **Screen recording** shows only when PostHog is set up (`NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN`): without it, nothing is recorded. **In Europe only** and **In the United States only** need the key of an OpenRouter Business account: saving a region checks that `OPENROUTER_API_KEY` reaches its route, and refuses it otherwise. Embeddings follow the region unless you set `RERUN_EMBED_BASE_URL`. In Europe, voice messages are transcribed by `RERUN_TRANSCRIBE_EU_MODEL`: see [Configuration](/self-host/configuration#ai).

@@ -70,6 +70,13 @@
     "aiData": {
         "managed": "Festgelegt von {organization}",
         "saved": "Gespeichert",
+        "replays": {
+            "title": "Bildschirmaufzeichnung",
+            "hint": "Sitzungen werden aufgezeichnet, um Fehler zu beheben, auf die du stößt. Geöffnete Seiten und Fehler werden auch ohne sie gesendet.",
+            "label": "Bildschirm aufzeichnen",
+            "description": "Eine Wiedergabe des Bildschirms, Eingaben maskiert, für alle in diesem Workspace.",
+            "setBy": "Von {organization} ausgeschaltet"
+        },
         "lock": {
             "member": "Du siehst diese Einstellungen; ändern kann sie ein Admin.",
             "managed": "Die Organisation wählt die Modelle und Funktionen ihrer Workspaces."

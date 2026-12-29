@@ -70,6 +70,13 @@
     "aiData": {
         "managed": "由 {organization} 設定",
         "saved": "已儲存",
+        "replays": {
+            "title": "螢幕錄製",
+            "hint": "錄製工作階段是為了修正您遇到的問題。關閉後，您開啟的頁面和遇到的錯誤仍會傳送。",
+            "label": "錄製螢幕",
+            "description": "螢幕重播，輸入內容已遮蓋，適用於此工作區的所有人。",
+            "setBy": "已由 {organization} 關閉"
+        },
         "lock": {
             "member": "您可以檢視這些設定，由管理員變更。",
             "managed": "由組織為其工作區選擇模型和功能。"

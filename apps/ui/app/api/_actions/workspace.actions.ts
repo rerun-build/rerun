@@ -16,7 +16,7 @@ import { accountFirstName } from '@/lib/naming/account-first-name'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { WORKSPACE_NAME_MAX, workspaceNameFrom } from '@/lib/naming/workspace-name'
 import { readWorkspaceLogo } from '@/lib/workspace/read-logo'
-import { sessionReplays } from '@/lib/workspace/replays.server'
+import { replaysTurnedOffBy, sessionReplays } from '@/lib/workspace/replays.server'
 import { getServerSession } from '@/supabase/session/getServerSession'
 import { selectMaybeSingle, selectSingle } from '@/supabase/supabase-helpers'
 
@@ -173,6 +173,31 @@ export async function deleteWorkspaceAction(params: { confirmation: string }): P
 export async function loadSessionReplaysAction(): Promise<ActionResult<{ workspaceId: number | null; on: boolean }>> {
     try {
         return { ok: true, ...(await sessionReplays()) }
+    } catch (err) {
+        return failureOf(err, 'generic')
+    }
+}
+
+// The Privacy page's switch: an organization that turned the recording off keeps it off.
+export async function loadSessionReplaysLockAction(): Promise<ActionResult<{ offBy: string | null }>> {
+    try {
+        const { workspace } = await requireWorkspaceContext()
+        return { ok: true, offBy: await replaysTurnedOffBy(workspace) }
+    } catch (err) {
+        return failureOf(err, 'generic')
+    }
+}
+
+// Its admins turn the recording of the workspace's screens off or back on; events and errors go out either way.
+export async function saveSessionReplaysAction(on: boolean): Promise<ActionResult> {
+    try {
+        const { workspace } = await requirePermission('workspace.settings', 'adminOnlySettings')
+        const { error } = await createServiceRoleClient()
+            .from('workspaces')
+            .update<Database['public']['Tables']['workspaces']['Update']>({ session_replays: on === true })
+            .eq('id', workspace.id)
+        if (error) throw new Error(error.message)
+        return { ok: true }
     } catch (err) {
         return failureOf(err, 'generic')
     }

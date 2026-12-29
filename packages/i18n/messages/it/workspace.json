@@ -70,6 +70,13 @@
     "aiData": {
         "managed": "Impostato da {organization}",
         "saved": "Salvato",
+        "replays": {
+            "title": "Registrazione dello schermo",
+            "hint": "Le sessioni vengono registrate per correggere i bug che incontri. Le pagine aperte e gli errori vengono inviati anche quando è disattivata.",
+            "label": "Registra lo schermo",
+            "description": "Una replica dello schermo, con il testo digitato nascosto, per tutti in questo workspace.",
+            "setBy": "Disattivata da {organization}"
+        },
         "lock": {
             "member": "Puoi vedere queste impostazioni; le modifica un admin.",
             "managed": "L'organizzazione sceglie i modelli e le funzionalità dei suoi workspace."

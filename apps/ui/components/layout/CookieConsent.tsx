@@ -1,7 +1,6 @@
 'use client'
 
-import { RERUN_CLOUD } from '@rerun/cloud/edition'
-import { isAnalyticsSurface, startAppAnalytics, stopAppAnalytics } from '@/lib/analytics'
+import { ANALYTICS_CONFIGURED, isAnalyticsSurface, startAppAnalytics, stopAppAnalytics } from '@/lib/analytics'
 import { CookieBanner } from '@rerun/ui/consent'
 import { useEffect, useState } from 'react'
 
@@ -13,8 +12,7 @@ export function CookieConsent({ policyHref, ads }: { policyHref: string | null; 
 
     useEffect(() => setSurface(isAnalyticsSurface()), [])
 
-    // Without PostHog there is no analytics cookie to ask about.
-    if (!surface || (!RERUN_CLOUD && !process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN)) return null
+    if (!surface || !ANALYTICS_CONFIGURED) return null
 
     return <CookieBanner policyHref={policyHref} ads={ads} onGrant={startAppAnalytics} onRevoke={stopAppAnalytics} />
 }

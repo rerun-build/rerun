@@ -70,6 +70,13 @@
     "aiData": {
         "managed": "Ingesteld door {organization}",
         "saved": "Opgeslagen",
+        "replays": {
+            "title": "Schermopname",
+            "hint": "Sessies worden opgenomen om de bugs die je tegenkomt op te lossen. Geopende pagina's en fouten worden ook verstuurd als dit uit staat.",
+            "label": "Scherm opnemen",
+            "description": "Een replay van het scherm, met wat er getypt wordt verborgen, voor iedereen in deze workspace.",
+            "setBy": "Uitgezet door {organization}"
+        },
         "lock": {
             "member": "Je kunt deze instellingen zien; een beheerder wijzigt ze.",
             "managed": "De organisatie kiest de modellen en functies van haar workspaces."

@@ -70,6 +70,13 @@
     "aiData": {
         "managed": "由 {organization} 设定",
         "saved": "已保存",
+        "replays": {
+            "title": "屏幕录制",
+            "hint": "录制会话是为了修复您遇到的问题。关闭后，您打开的页面和遇到的错误仍会发送。",
+            "label": "录制屏幕",
+            "description": "屏幕回放，输入内容已遮盖，适用于此工作区的所有人。",
+            "setBy": "已被 {organization} 关闭"
+        },
         "lock": {
             "member": "您可以查看这些设置，由管理员修改。",
             "managed": "由组织为其工作区选择模型和功能。"

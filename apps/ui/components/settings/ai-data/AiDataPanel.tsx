@@ -12,7 +12,7 @@ import { ChoiceCards } from '@/components/ui/choice-cards'
 import { Switch } from '@/components/ui/switch'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { BRAND_BAND_COLORS, ShaderBand } from '@/components/ui/shader-band'
-import { GlobeIcon, LockIcon, ShieldAlertIcon } from '@/lib/icons'
+import { GlobeIcon, LockIcon, MonitorIcon, ShieldAlertIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 import { AI_HELPERS, AI_REGIONS, helpersRunIn, type AiRegion } from '@rerun/contracts'
@@ -112,15 +112,38 @@ export function AiDataSections(props: AiDataProps) {
     )
 }
 
-// The Privacy page of Settings: who decides, where the machine stands, then what the AI may do.
-// `children`: the page's other sections, under the AI's.
-export function AiDataPage({ machine, children, ...props }: AiDataProps & { machine: RegionPlace | null; children?: ReactNode }) {
+export type ScreenRecordingProps = {
+    on: boolean
+    onChange: (on: boolean) => void
+    // A member who is not an admin, or the organization that turned it off.
+    disabledReason?: string
+    // The organization that turned it off, said on the row itself: a tooltip alone is out of reach on touch.
+    lockedBy?: string
+    savedAt?: number
+}
+
+// Whether PostHog records the screen of the workspace's sessions. Its events and errors go out either way.
+function ScreenRecording({ on, onChange, disabledReason, lockedBy, savedAt }: ScreenRecordingProps) {
+    const t = useTranslations('workspace.aiData.replays')
+    return (
+        <PanelSection label={t('title')} description={t('hint')} aside={<SavedMark at={savedAt} />}>
+            <PanelList>
+                <PanelToggle icon={MonitorIcon} title={t('label')} description={lockedBy ?? t('description')} checked={on} onCheckedChange={onChange} disabledReason={disabledReason} />
+            </PanelList>
+        </PanelSection>
+    )
+}
+
+// The Privacy page of Settings: who decides, where the machine stands, what the AI may do, then whether
+// the screen is recorded (absent where nothing records it). `children`: the page's other sections, under the AI's.
+export function AiDataPage({ machine, children, screenRecording, ...props }: AiDataProps & { machine: RegionPlace | null; children?: ReactNode; screenRecording?: ScreenRecordingProps }) {
     return (
         <div className="flex flex-col gap-8 px-4 pt-2 pb-8">
             <LockLine disabledReason={props.disabledReason} managedBy={props.managedBy} />
             {machine && <MachinePlace place={machine} />}
             <AiDataSections {...props} />
             {children}
+            {screenRecording && <ScreenRecording {...screenRecording} />}
         </div>
     )
 }
