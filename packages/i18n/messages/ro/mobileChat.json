@@ -1,6 +1,13 @@
 {
     "composer": {
         "attach": "Atașați",
+        "attachSelected": "Atașați",
+        "attachCount": "{count, plural, one {Atașați # element} few {Atașați # elemente} other {Atașați # de elemente}}",
+        "allPhotos": "Toate fotografiile",
+        "cameraOff": "Camera nu are acces",
+        "flipCamera": "Comutați camera",
+        "openSettings": "Deschideți Configurările",
+        "takePhoto": "Faceți o fotografie",
         "camera": "Cameră",
         "coworkers": "Coworkeri",
         "people": "Persoane",
@@ -44,8 +51,7 @@
                 "empty": "Niciun calculator conectat"
             },
             "side": {
-                "menuLabel": "/btw Întrebați în paralel",
-                "description": "O întrebare rapidă, coworkerul continuă să lucreze"
+                "menuLabel": "/btw Întrebați în paralel"
             }
         },
         "defaultFor": "Implicit pentru {name}",

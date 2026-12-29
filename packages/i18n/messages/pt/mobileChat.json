@@ -1,6 +1,13 @@
 {
     "composer": {
         "attach": "Anexar",
+        "attachSelected": "Anexar",
+        "attachCount": "{count, plural, one {Anexar # item} many {Anexar # de itens} other {Anexar # itens}}",
+        "allPhotos": "Todas as fotos",
+        "cameraOff": "Câmera sem permissão",
+        "flipCamera": "Virar a câmera",
+        "openSettings": "Abrir Ajustes",
+        "takePhoto": "Tirar uma foto",
         "camera": "Câmera",
         "coworkers": "Coworkers",
         "people": "Pessoas",
@@ -44,8 +51,7 @@
                 "empty": "Nenhum computador vinculado ainda"
             },
             "side": {
-                "menuLabel": "/btw Perguntar de passagem",
-                "description": "Pergunta rápida, seu coworker continua trabalhando"
+                "menuLabel": "/btw Perguntar de passagem"
             }
         },
         "defaultFor": "Padrão para {name}",

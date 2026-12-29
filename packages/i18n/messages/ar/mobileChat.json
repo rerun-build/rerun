@@ -1,6 +1,13 @@
 {
     "composer": {
         "attach": "إرفاق",
+        "attachSelected": "إرفاق",
+        "attachCount": "{count, plural, zero {إرفاق # عنصر} one {إرفاق عنصر واحد (#)} two {إرفاق عنصرين (#)} few {إرفاق # عناصر} many {إرفاق # عنصرًا} other {إرفاق # عنصر}}",
+        "allPhotos": "كل الصور",
+        "cameraOff": "الوصول إلى الكاميرا متوقف",
+        "flipCamera": "تبديل الكاميرا",
+        "openSettings": "فتح الإعدادات",
+        "takePhoto": "التقاط صورة",
         "camera": "الكاميرا",
         "coworkers": "الزملاء",
         "people": "أعضاء الفريق",
@@ -44,8 +51,7 @@
                 "empty": "لا يوجد جهاز مرتبط بعد"
             },
             "side": {
-                "menuLabel": "/btw اسأل جانبيًا",
-                "description": "سؤال سريع، ويواصل زميلك عمله"
+                "menuLabel": "/btw اسأل جانبيًا"
             }
         },
         "defaultFor": "افتراضي لـ {name}",

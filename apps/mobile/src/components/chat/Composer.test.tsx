@@ -1,8 +1,9 @@
 import { MAX_RECORDING_MS } from '@rerun/contracts'
-import { act, fireEvent, render, screen } from '@testing-library/react-native'
-import type { ComponentProps } from 'react'
+import { act, fireEvent, render as renderBare, screen } from '@testing-library/react-native'
+import type { ComponentProps, ReactElement } from 'react'
 import { Platform, StyleSheet } from 'react-native'
 
+import { AttachPanelProvider } from './attach/AttachPanelProvider'
 import { Composer } from './Composer'
 
 type Listener = () => void
@@ -34,10 +35,13 @@ jest.mock('expo-audio', () => ({
     useAudioPlayerStatus: () => ({ playing: false, currentTime: 0, duration: 0, isLoaded: false }),
 }))
 
+jest.mock('expo-router', () => ({ useFocusEffect: () => {} }))
 jest.mock('react-native-svg', () => ({ __esModule: true, default: () => null, Path: () => null, G: () => null, Circle: () => null, Rect: () => null }))
 
 const mockComposerModule = jest.requireMock<{ fakeComposerModule: FakeComposerModule }>('expo').fakeComposerModule
 const pressHardwareReturn = () => mockComposerModule.listeners.forEach(listener => listener())
+
+const render = (ui: ReactElement) => renderBare(ui, { wrapper: AttachPanelProvider })
 
 const describeOnIos = Platform.OS === 'ios' ? describe : describe.skip
 

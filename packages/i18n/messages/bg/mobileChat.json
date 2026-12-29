@@ -1,6 +1,13 @@
 {
     "composer": {
         "attach": "Прикачване",
+        "attachSelected": "Прикачване",
+        "attachCount": "{count, plural, one {Прикачване на # елемент} other {Прикачване на # елемента}}",
+        "allPhotos": "Всички снимки",
+        "cameraOff": "Достъпът до камерата е изключен",
+        "flipCamera": "Обръщане на камерата",
+        "openSettings": "Отваряне на настройките",
+        "takePhoto": "Заснемане на снимка",
         "camera": "Камера",
         "coworkers": "Колеги",
         "people": "Хора",
@@ -44,8 +51,7 @@
                 "empty": "Още няма свързан компютър"
             },
             "side": {
-                "menuLabel": "/btw Попитай встрани",
-                "description": "Бърз въпрос, колегата продължава да работи"
+                "menuLabel": "/btw Попитай встрани"
             }
         },
         "defaultFor": "По подразбиране за {name}",

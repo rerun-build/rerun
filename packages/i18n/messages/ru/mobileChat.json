@@ -1,6 +1,13 @@
 {
     "composer": {
         "attach": "Прикрепить",
+        "attachSelected": "Прикрепить",
+        "attachCount": "{count, plural, one {Прикрепить # объект} few {Прикрепить # объекта} many {Прикрепить # объектов} other {Прикрепить # объекта}}",
+        "allPhotos": "Все фото",
+        "cameraOff": "Доступ к камере выключен",
+        "flipCamera": "Переключить камеру",
+        "openSettings": "Открыть настройки",
+        "takePhoto": "Сделать фото",
         "camera": "Камера",
         "coworkers": "Коллеги",
         "people": "Люди",
@@ -44,8 +51,7 @@
                 "empty": "Компьютеров пока нет"
             },
             "side": {
-                "menuLabel": "/btw Спросить в сторонке",
-                "description": "Быстрый вопрос, коллега продолжает работу"
+                "menuLabel": "/btw Спросить в сторонке"
             }
         },
         "defaultFor": "По умолчанию для {name}",

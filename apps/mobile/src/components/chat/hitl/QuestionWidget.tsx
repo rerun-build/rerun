@@ -13,7 +13,7 @@ import { fonts, radius, spacing } from '@/theme/tokens'
 
 import { AttachmentStrip } from '../AttachmentStrip'
 import { attachFailureMessage, attachmentKey, imageAttachment, patchAttachment, type ComposerAttachment } from '../attachments'
-import { AttachMenu, RoundButton } from '../ComposerControls'
+import { AttachToggle, RoundButton } from '../ComposerControls'
 import { Markdown } from '../Markdown'
 import { useAttachmentPicker } from '../useAttachmentPicker'
 import { useAttachmentTransfers } from '../useAttachmentTransfers'
@@ -201,6 +201,7 @@ export function QuestionWidget({ pending, onAnswer, onDismiss, upload, transcrib
     }
 
     const startRecording = async () => {
+        if (picker.panel.shown) picker.panel.close({ toKeyboard: false })
         recordingAt.current = index
         if (questions[index].options.length > 0) openCustom(index)
         if (await recorder.start()) Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
@@ -215,7 +216,7 @@ export function QuestionWidget({ pending, onAnswer, onDismiss, upload, transcrib
         </>
     ) : (
         <>
-            {upload && <AttachMenu onPhotos={picker.pickPhotos} onCamera={picker.takePhoto} onFiles={picker.pickFiles} disabled={sending} />}
+            {upload && <AttachToggle panel={picker.panel} disabled={sending} />}
             {transcribe && <RoundButton symbol="mic" label={t('question.record')} tone="plain" disabled={sending} onPress={() => void startRecording()} />}
             <HitlAction label={t('actions.skip')} onPress={skip} disabled={sending} />
             <HitlAction label={last ? t('actions.send') : t('actions.next')} primary onPress={() => advance(answers)} disabled={sending} />

@@ -1,6 +1,13 @@
 {
     "composer": {
         "attach": "Allega",
+        "attachSelected": "Allega",
+        "attachCount": "{count, plural, one {Allega # elemento} many {Allega # di elementi} other {Allega # elementi}}",
+        "allPhotos": "Tutte le foto",
+        "cameraOff": "Fotocamera non autorizzata",
+        "flipCamera": "Gira la fotocamera",
+        "openSettings": "Apri Impostazioni",
+        "takePhoto": "Scatta una foto",
         "camera": "Fotocamera",
         "coworkers": "Coworker",
         "people": "Persone",
@@ -44,8 +51,7 @@
                 "empty": "Nessun computer collegato per ora"
             },
             "side": {
-                "menuLabel": "/btw Chiedi a parte",
-                "description": "Domanda veloce, il tuo coworker continua a lavorare"
+                "menuLabel": "/btw Chiedi a parte"
             }
         },
         "defaultFor": "Predefinito per {name}",

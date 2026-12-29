@@ -35,6 +35,8 @@ export function useKeyboardHeight() {
 // keyboard by its padding.
 export const LIFTS_BY_SLIDING = false
 
+export const raiseOf = (_keyboardHeight: number, _bottomInset: number) => 0
+
 export function useKeyboardLift(height: SharedValue<number>, bottomInset: number, _slides = true) {
     return useAnimatedStyle(() => ({ paddingBottom: Math.max(height.value + spacing.sm, bottomInset) }))
 }

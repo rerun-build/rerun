@@ -1,6 +1,6 @@
 import type { BoardAgent } from '@rerun/contracts'
 
-import { foremanMention, insertAtCaret, insertMention, insertTrigger, mentionAgentsOf, mentionItems, mentionQueryAt, mentionText, pickable, type MentionAgent } from './mentions'
+import { foremanMention, insertMention, insertTrigger, mentionAgentsOf, mentionItems, mentionQueryAt, mentionText, pickable, type MentionAgent } from './mentions'
 
 const agents: MentionAgent[] = [
     { id: 'b', name: 'Bob', handle: 'sales-bob' },
@@ -51,13 +51,6 @@ describe('insertMention', () => {
 
     it('falls back on the name for a coworker without a handle', () => {
         expect(insertMention('@z', 2, mentionQueryAt('@z', 2)!, { kind: 'agent', ...agents[2] }).text).toBe('@Zed ')
-    })
-})
-
-describe('insertAtCaret', () => {
-    it('spaces the token from the word before it', () => {
-        expect(insertAtCaret('please', 6, '/cold-email')).toEqual({ text: 'please /cold-email ', caret: 19 })
-        expect(insertAtCaret('', 0, '/cold-email')).toEqual({ text: '/cold-email ', caret: 12 })
     })
 })
 

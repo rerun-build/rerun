@@ -40,7 +40,7 @@ export function useKeyboardHeight() {
 // where a padding would lay the whole thread out again at every frame of the keyboard's move.
 export const LIFTS_BY_SLIDING = true
 
-const raiseOf = (keyboardHeight: number, bottomInset: number) => {
+export const raiseOf = (keyboardHeight: number, bottomInset: number) => {
     'worklet'
     return Math.max(keyboardHeight + spacing.sm, bottomInset) - bottomInset
 }

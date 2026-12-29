@@ -1,6 +1,8 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react-native'
 import { Alert } from 'react-native'
+import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
+import { AttachPanelScope } from '../attach/AttachPanel'
 import type { ComposerAttachment } from '../attachments'
 import { QuestionWidget } from './QuestionWidget'
 
@@ -28,28 +30,15 @@ jest.mock('@/lib/haptics', () => ({ selectionAsync: jest.fn(), impactAsync: jest
 jest.mock('@/components/ui/BorderBeam', () => ({ BorderBeam: () => null }))
 jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ session: null, me: null }) }))
 
-// The attach menu is a SwiftUI host, which Jest cannot mount: its rows are drawn as plain buttons so
-// the pick, the upload and the path the message names are exercised for real.
-jest.mock('@/components/ui/NativeMenu', () => {
-    const React = require('react')
-    const { Pressable, View } = require('react-native')
-    return {
-        NativeMenu: ({ trigger, children }: { trigger: unknown; children: unknown }) => React.createElement(View, null, trigger, children),
-        MenuItem: ({ label, onPress }: { label: string; onPress: () => void }) => React.createElement(Pressable, { accessibilityLabel: label, accessibilityRole: 'button', onPress }),
-        MenuToggle: () => null,
-        MenuSection: ({ children }: { children: unknown }) => children,
-        SubMenu: ({ children }: { children: unknown }) => children,
-    }
-})
-
+jest.mock('expo-router', () => ({ useFocusEffect: () => {} }))
+jest.mock('expo-camera', () => ({ CameraView: () => null, useCameraPermissions: () => [null, jest.fn()] }))
+jest.mock('react-native-safe-area-context', () => jest.requireActual('react-native-safe-area-context/jest/mock').default)
 jest.mock('expo-document-picker', () => ({
     getDocumentAsync: jest.fn(async () => ({ canceled: false, assets: [{ uri: 'file:///skill.zip', name: 'skill.zip', mimeType: 'application/zip', size: 2048 }] })),
 }))
 
 jest.mock('expo-image-picker', () => ({
     launchImageLibraryAsync: jest.fn(async () => ({ canceled: true })),
-    launchCameraAsync: jest.fn(async () => ({ canceled: true })),
-    requestCameraPermissionsAsync: jest.fn(async () => ({ granted: false })),
     UIImagePickerPreferredAssetRepresentationMode: { Compatible: 'compatible' },
 }))
 
@@ -60,7 +49,13 @@ type AnswerTools = { upload?: (attachment: ComposerAttachment) => Promise<string
 async function setup(input: Record<string, unknown>, tools: AnswerTools = {}) {
     const onAnswer = jest.fn()
     const onDismiss = jest.fn()
-    await render(<QuestionWidget pending={pending(input)} agentId="a1" coworkerName="Scout" webUrl="" onAnswer={onAnswer} onDismiss={onDismiss} {...tools} />)
+    await render(
+        <GestureHandlerRootView>
+            <AttachPanelScope topBar={0}>
+                <QuestionWidget pending={pending(input)} agentId="a1" coworkerName="Scout" webUrl="" onAnswer={onAnswer} onDismiss={onDismiss} {...tools} />
+            </AttachPanelScope>
+        </GestureHandlerRootView>
+    )
     return { onAnswer, onDismiss }
 }
 
@@ -127,6 +122,7 @@ describe('QuestionWidget', () => {
     it('attaches a file to the answer, uploads it, and names its path in the message', async () => {
         const upload = jest.fn(async () => 'chat-uploads/mtr4k52x-lBg1lF-skill.zip')
         const { onAnswer } = await setup({ questions: [{ question: 'Which folder?', options: [] }] }, { upload })
+        await fireEvent.press(screen.getByLabelText('Attach'))
         await fireEvent.press(screen.getByLabelText('Files'))
         await waitFor(() => expect(screen.getByText('skill.zip')).toBeTruthy())
         await fireEvent.press(screen.getByLabelText('Send'))
@@ -205,6 +201,7 @@ describe('QuestionWidget', () => {
         const upload = jest.fn(() => new Promise<string>(() => {}))
         const transcribe = jest.fn(async () => '')
         await setup({ questions: [{ question: 'Which folder?', options: [] }] }, { upload, transcribe })
+        await fireEvent.press(screen.getByLabelText('Attach'))
         await fireEvent.press(screen.getByLabelText('Files'))
         await waitFor(() => expect(screen.getByText('skill.zip')).toBeTruthy())
         await fireEvent.press(screen.getByLabelText('Send'))

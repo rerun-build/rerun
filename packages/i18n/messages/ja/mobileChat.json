@@ -1,6 +1,13 @@
 {
     "composer": {
         "attach": "添付",
+        "attachSelected": "添付",
+        "attachCount": "{count, plural, other {#件を添付}}",
+        "allPhotos": "すべての写真",
+        "cameraOff": "カメラへのアクセスがオフです",
+        "flipCamera": "カメラを切り替える",
+        "openSettings": "設定を開く",
+        "takePhoto": "写真を撮る",
         "camera": "カメラ",
         "coworkers": "コワーカー",
         "people": "メンバー",
@@ -44,8 +51,7 @@
                 "empty": "リンクしたコンピューターはまだありません"
             },
             "side": {
-                "menuLabel": "/btw 横から質問",
-                "description": "ちょっとした質問。コワーカーは作業を続けます"
+                "menuLabel": "/btw 横から質問"
             }
         },
         "defaultFor": "{name}のデフォルト",

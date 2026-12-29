@@ -1,6 +1,13 @@
 {
     "composer": {
         "attach": "לצרף",
+        "attachSelected": "לצרף",
+        "attachCount": "{count, plural, one {לצרף פריט אחד (#)} two {לצרף # פריטים} other {לצרף # פריטים}}",
+        "allPhotos": "כל התמונות",
+        "cameraOff": "הגישה למצלמה כבויה",
+        "flipCamera": "להפוך את המצלמה",
+        "openSettings": "לפתוח את ההגדרות",
+        "takePhoto": "לצלם תמונה",
         "camera": "מצלמה",
         "coworkers": "עמיתים",
         "people": "אנשי צוות",
@@ -44,8 +51,7 @@
                 "empty": "עדיין אין מחשב מקושר"
             },
             "side": {
-                "menuLabel": "/btw לשאול בצד",
-                "description": "שאלה מהירה, העמית שלך ממשיך לעבוד"
+                "menuLabel": "/btw לשאול בצד"
             }
         },
         "defaultFor": "ברירת מחדל עבור {name}",

@@ -1,6 +1,13 @@
 {
     "composer": {
         "attach": "Bijvoegen",
+        "attachSelected": "Bijvoegen",
+        "attachCount": "{count, plural, one {# item bijvoegen} other {# items bijvoegen}}",
+        "allPhotos": "Alle foto's",
+        "cameraOff": "Cameratoegang staat uit",
+        "flipCamera": "Camera omdraaien",
+        "openSettings": "Instellingen openen",
+        "takePhoto": "Foto maken",
         "camera": "Camera",
         "coworkers": "Coworkers",
         "people": "Mensen",
@@ -44,8 +51,7 @@
                 "empty": "Nog geen computer gekoppeld"
             },
             "side": {
-                "menuLabel": "/btw Tussendoor vragen",
-                "description": "Snelle vraag, je coworker werkt gewoon door"
+                "menuLabel": "/btw Tussendoor vragen"
             }
         },
         "defaultFor": "Standaard voor {name}",

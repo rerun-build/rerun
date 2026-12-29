@@ -1,6 +1,13 @@
 {
     "composer": {
         "attach": "Đính kèm",
+        "attachSelected": "Đính kèm",
+        "attachCount": "{count, plural, other {Đính kèm # mục}}",
+        "allPhotos": "Tất cả ảnh",
+        "cameraOff": "Quyền truy cập máy ảnh đang tắt",
+        "flipCamera": "Đổi máy ảnh",
+        "openSettings": "Mở Cài đặt",
+        "takePhoto": "Chụp ảnh",
         "camera": "Máy ảnh",
         "coworkers": "Coworker",
         "people": "Mọi người",
@@ -44,8 +51,7 @@
                 "empty": "Chưa liên kết máy tính nào"
             },
             "side": {
-                "menuLabel": "/btw Hỏi riêng",
-                "description": "Câu hỏi nhanh, coworker của bạn vẫn tiếp tục làm việc"
+                "menuLabel": "/btw Hỏi riêng"
             }
         },
         "defaultFor": "Mặc định cho {name}",

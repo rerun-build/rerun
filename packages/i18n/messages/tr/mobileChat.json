@@ -1,6 +1,13 @@
 {
     "composer": {
         "attach": "Ekle",
+        "attachSelected": "Ekle",
+        "attachCount": "{count, plural, one {# öğe ekle} other {# öğe ekle}}",
+        "allPhotos": "Tüm fotoğraflar",
+        "cameraOff": "Kamera erişimi kapalı",
+        "flipCamera": "Kamerayı çevir",
+        "openSettings": "Ayarları aç",
+        "takePhoto": "Fotoğraf çek",
         "camera": "Kamera",
         "coworkers": "Coworker'lar",
         "people": "Kişiler",
@@ -44,8 +51,7 @@
                 "empty": "Henüz bağlı bilgisayar yok"
             },
             "side": {
-                "menuLabel": "/btw Arada sor",
-                "description": "Kısa soru, coworker'ınız çalışmaya devam eder"
+                "menuLabel": "/btw Arada sor"
             }
         },
         "defaultFor": "{name} için varsayılan",

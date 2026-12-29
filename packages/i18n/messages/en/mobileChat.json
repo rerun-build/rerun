@@ -1,6 +1,13 @@
 {
     "composer": {
         "attach": "Attach",
+        "attachSelected": "Attach",
+        "attachCount": "{count, plural, one {Attach # item} other {Attach # items}}",
+        "allPhotos": "All photos",
+        "cameraOff": "Camera access is off",
+        "flipCamera": "Flip the camera",
+        "openSettings": "Open Settings",
+        "takePhoto": "Take a photo",
         "camera": "Camera",
         "coworkers": "Coworkers",
         "people": "People",
@@ -44,8 +51,7 @@
                 "empty": "No computer linked yet"
             },
             "side": {
-                "menuLabel": "/btw Ask on the side",
-                "description": "Quick question, your coworker keeps working"
+                "menuLabel": "/btw Ask on the side"
             }
         },
         "defaultFor": "Default for {name}",

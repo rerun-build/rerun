@@ -1,20 +1,19 @@
-import type { SkillSummary } from '@rerun/contracts'
 import { formatList } from '@rerun/i18n/format'
 import { ActivityIndicator, Pressable, View } from 'react-native'
+import Animated, { useAnimatedStyle, useDerivedValue, withTiming } from 'react-native-reanimated'
 import { useLocale, useTranslations } from 'use-intl'
 
 import { AppText } from '@/components/ui/AppText'
 import { Icon, type IconName } from '@/components/ui/Icon'
-import { MenuItem, MenuSection, NativeMenu, SubMenu } from '@/components/ui/NativeMenu'
 import { ProviderLogo } from '@/components/ui/ProviderLogo'
 import { ctaRelief } from '@/theme/relief'
 import { useModelConfirmation } from '@/data/model-confirmation'
+import { PANEL_TRAVEL } from '@/theme/motion'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing } from '@/theme/tokens'
 import type { Model } from '@/types/model'
 
 import { ConfirmingModelLabel } from './ConfirmingModelLabel'
-import { COMMAND_KEY, type MentionTrigger } from './mentions'
 import { UsageRing } from './UsageRing'
 
 export const CONTROL = 36
@@ -50,48 +49,29 @@ export function RoundButton({ symbol, label, onPress, tone = 'muted', disabled: 
     )
 }
 
-const COMMAND_ICONS = { '@': 'users', '/': 'book', '#': 'monitor' } as const
+export const COMMAND_ICONS = { '@': 'users', '/': 'book', '#': 'monitor' } as const
 
-// `onSide`: the web's `/btw`, a quick question answered on the side while the coworker keeps working.
-export function AttachMenu({ onPhotos, onCamera, onFiles, skills = [], onSkill, commands, onSide, disabled = false }: { onPhotos: () => void; onCamera: () => void; onFiles: () => void; skills?: SkillSummary[]; onSkill?: (slug: string) => void; commands?: { triggers: readonly MentionTrigger[]; onPick: (trigger: MentionTrigger) => void }; onSide?: () => void; disabled?: boolean }) {
+// The + turns into the cross that closes the panel it opened.
+function TurningPlus({ open, disabled }: { open: boolean; disabled: boolean }) {
     const theme = useTheme()
-    const t = useTranslations('mobileChat.composer')
-    const trigger = (
-        <View accessibilityLabel={t('attach')} accessibilityState={{ disabled }} style={{ width: CONTROL, height: CONTROL, alignItems: 'center', justifyContent: 'center' }}>
-            <Icon name="plus" size={20} color={disabled ? theme.mutedForeground : theme.foreground} />
-        </View>
-    )
-    // The menu is a SwiftUI host with no disabled state of its own: the bare trigger is drawn instead.
-    if (disabled) return trigger
-    // Sized here: Android's menu host is measured by Compose a frame late, and until then it stretched
-    // the composer's row to twice its height.
+    const turn = useDerivedValue(() => withTiming(open ? 1 : 0, PANEL_TRAVEL))
+    const style = useAnimatedStyle(() => ({ transform: [{ rotate: `${turn.get() * 45}deg` }] }))
     return (
-        <View style={{ width: CONTROL, height: CONTROL }}>
-            <NativeMenu trigger={trigger}>
-                <MenuItem label={t('photos')} icon="images" onPress={onPhotos} />
-                <MenuItem label={t('camera')} icon="camera" onPress={onCamera} />
-                <MenuItem label={t('files')} icon="folder" onPress={onFiles} />
-                {skills.length > 0 && onSkill && (
-                    <SubMenu label={t('skills')} icon="book">
-                        {skills.map(skill => (
-                            <MenuItem key={skill.slug} label={skill.name} onPress={() => onSkill(skill.slug)} />
-                        ))}
-                    </SubMenu>
-                )}
-                {onSide && (
-                    <MenuSection>
-                        <MenuItem label={t('commands.side.menuLabel')} subtitle={t('commands.side.description')} icon="message-circle-question-fill" onPress={onSide} />
-                    </MenuSection>
-                )}
-                {commands && commands.triggers.length > 0 && (
-                    <MenuSection>
-                        {commands.triggers.map(trigger => (
-                            <MenuItem key={trigger} label={t(`commands.${COMMAND_KEY[trigger]}.menuLabel`)} subtitle={t(`commands.${COMMAND_KEY[trigger]}.description`)} icon={COMMAND_ICONS[trigger]} onPress={() => commands.onPick(trigger)} />
-                        ))}
-                    </MenuSection>
-                )}
-            </NativeMenu>
-        </View>
+        <Animated.View style={style}>
+            <Icon name="plus" size={20} color={disabled ? theme.mutedForeground : theme.foreground} />
+        </Animated.View>
+    )
+}
+
+// Opens the panel of what a message can carry, and closes it.
+export function AttachToggle({ panel, disabled = false }: { panel: { shown: boolean; toggle: () => void }; disabled?: boolean }) {
+    const t = useTranslations('mobileChat.composer')
+    const tCommon = useTranslations('mobileCommon')
+    const open = panel.shown && !disabled
+    return (
+        <Pressable onPress={panel.toggle} disabled={disabled} accessibilityRole="button" accessibilityLabel={open ? tCommon('actions.close') : t('attach')} accessibilityState={{ disabled }} hitSlop={6} style={({ pressed }) => ({ width: CONTROL, height: CONTROL, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}>
+            <TurningPlus open={open} disabled={disabled} />
+        </Pressable>
     )
 }
 

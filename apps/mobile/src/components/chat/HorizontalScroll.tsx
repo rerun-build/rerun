@@ -28,7 +28,7 @@ export function HorizontalScroll({ children, ...props }: ScrollViewProps) {
 
 // A gesture that never activates: it only tells the drag of the panel, on the UI thread, that the finger
 // landed on the row.
-function RaisesOnTouch({ value, children }: { value: SharedValue<boolean>; children: ReactNode }) {
+export function RaisesOnTouch({ value, children }: { value: SharedValue<boolean>; children: ReactNode }) {
     const watch = useMemo(
         () =>
             Gesture.Manual().onTouchesDown(() => {

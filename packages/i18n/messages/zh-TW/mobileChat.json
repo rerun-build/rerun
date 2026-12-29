@@ -1,6 +1,13 @@
 {
     "composer": {
         "attach": "附加",
+        "attachSelected": "附加",
+        "attachCount": "{count, plural, other {附加 # 個項目}}",
+        "allPhotos": "所有照片",
+        "cameraOff": "相機存取權限已關閉",
+        "flipCamera": "翻轉相機",
+        "openSettings": "打開設定",
+        "takePhoto": "拍照",
         "camera": "相機",
         "coworkers": "同事",
         "people": "團隊成員",
@@ -44,8 +51,7 @@
                 "empty": "尚未連結任何電腦"
             },
             "side": {
-                "menuLabel": "/btw 順便問一下",
-                "description": "快速提問，你的同事會繼續工作"
+                "menuLabel": "/btw 順便問一下"
             }
         },
         "defaultFor": "{name} 的預設模型",

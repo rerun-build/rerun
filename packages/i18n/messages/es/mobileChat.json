@@ -1,6 +1,13 @@
 {
     "composer": {
         "attach": "Adjuntar",
+        "attachSelected": "Adjuntar",
+        "attachCount": "{count, plural, one {Adjuntar # elemento} many {Adjuntar # de elementos} other {Adjuntar # elementos}}",
+        "allPhotos": "Todas las fotos",
+        "cameraOff": "Cámara sin permiso",
+        "flipCamera": "Girar la cámara",
+        "openSettings": "Abrir Ajustes",
+        "takePhoto": "Hacer una foto",
         "camera": "Cámara",
         "coworkers": "Coworkers",
         "people": "Personas",
@@ -44,8 +51,7 @@
                 "empty": "Aún no hay ninguna computadora vinculada"
             },
             "side": {
-                "menuLabel": "/btw Preguntar al margen",
-                "description": "Pregunta rápida, tu coworker sigue trabajando"
+                "menuLabel": "/btw Preguntar al margen"
             }
         },
         "defaultFor": "Predeterminado para {name}",

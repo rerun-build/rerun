@@ -14,7 +14,7 @@ import { useCaller } from '@/auth/useCaller'
 import { setPendingDesktopOpen } from '@/desktop/pending-open'
 import { ChatSubject, useChatLook } from '@/lib/chat-look'
 import * as Haptics from '@/lib/haptics'
-import { LIFTS_BY_SLIDING, useKeyboardHeight, useKeyboardLift, useRaiseAtRest } from '@/lib/keyboard-height'
+import { LIFTS_BY_SLIDING, useKeyboardLift } from '@/lib/keyboard-height'
 import { useStableCallback } from '@/lib/use-stable-callback'
 import { askForPushOnce, setConversationOnScreen } from '@/notifications/push'
 import { noteRender } from '@/perf/renders'
@@ -46,6 +46,8 @@ import { PillButton } from '@/components/ui/PillButton'
 import { FADE_OUT } from '@/theme/motion'
 import { spacing } from '@/theme/tokens'
 
+import { AttachPanelScope } from './attach/AttachPanel'
+import { usePaneRaise } from './attach/usePaneRaise'
 import { attachFailureMessage, filePartsOf } from './attachments'
 import { FOLDED_HEADER_HEIGHT, useChatHeaderHeight } from './ChatHeader'
 import { ChatWallpaper } from './ChatWallpaper'
@@ -129,7 +131,9 @@ type ConversationPaneProps = {
 export function ConversationPane(props: ConversationPaneProps) {
     return (
         <LinkAuthorScope author={props.coworker}>
-            <ConversationPaneBody {...props} />
+            <AttachPanelScope topBar={FOLDED_HEADER_HEIGHT}>
+                <ConversationPaneBody {...props} />
+            </AttachPanelScope>
         </LinkAuthorScope>
     )
 }
@@ -202,8 +206,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const thread = useThreadScroll({ history: chat.history, messageCount: chat.messages.length, focusMessageId, topInset: insets.top, footerHeight })
     const { scroll, stick } = thread
 
-    const keyboard = useKeyboardHeight()
-    const keyboardRaise = useRaiseAtRest(insets.bottom)
+    const { covered, raise } = usePaneRaise(insets.bottom)
 
     const lastAssistant = chat.messages.findLastIndex(message => message.role === 'assistant')
     const messageTimes = useMessageTimes(chat.messages)
@@ -266,15 +269,15 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     // A General with no message yet but threads already opened shows them, not the empty state, as on the web.
     const empty = chat.history === 'ready' && chat.messages.length === 0 && !chat.busy && threadRows.leading.length === 0
     // The empty state is centered in the room the keyboard leaves: it is not slid under the header.
-    const lift = useKeyboardLift(keyboard.height, insets.bottom, !empty)
-    const raisedAtRest = empty ? 0 : keyboardRaise
+    const lift = useKeyboardLift(covered, insets.bottom, !empty)
+    const raisedAtRest = empty ? 0 : raise
     // A takeover the app can draw is asked on the screen it is about, not in a block of its own.
     const takeoverPending = pending?.kind === 'takeover' && composerReplaced ? pending : null
     const runOnScreen = useMemo(() => runUsesScreen(chat.messages), [chat.messages])
     const paidSourcesByTurn = useMemo(() => paidDataSourcesByTurn(chat.messages), [chat.messages])
     // The live screen stands in for the run's status while the run works on it.
     const screenShown = chat.history === 'ready' && ((chat.busy && runOnScreen) || !!takeoverPending)
-    const headerFold = useChatHeaderFold(keyboardRaise > 0, onHeaderFold)
+    const headerFold = useChatHeaderFold(raise > 0, onHeaderFold)
     const headerHeight = useChatHeaderHeight()
     const liveScreen = useScreenInThread({ agentId: coworker.id, shown: screenShown, takeover: !!takeoverPending, focused, raisedAtRest, topInset: insets.top, footerHeight })
     const { screen } = liveScreen
@@ -497,7 +500,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                                     <PillButton label={t('retry')} variant="secondary" onPress={chat.retry} />
                                 </View>
                             )}
-                            {empty && <Animated.View exiting={FADE_OUT}>{isForeman ? <ForemanEmptyState compact={keyboardRaise > 0} onSend={submit} onPrefill={setDraft} /> : <CoworkerEmptyState asleep={coworker.status === 'offline'} onSend={submit} />}</Animated.View>}
+                            {empty && <Animated.View exiting={FADE_OUT}>{isForeman ? <ForemanEmptyState compact={raise > 0} onSend={submit} onPrefill={setDraft} /> : <CoworkerEmptyState asleep={coworker.status === 'offline'} onSend={submit} />}</Animated.View>}
                             {chat.history === 'ready' && !empty && (
                                 <ConversationTranscript
                                     chat={chat} coworker={coworker} transcript={transcript} shown={transcriptWindow} loadingOlder={loadingOlder}

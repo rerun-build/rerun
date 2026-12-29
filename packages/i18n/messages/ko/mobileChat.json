@@ -1,6 +1,13 @@
 {
     "composer": {
         "attach": "첨부",
+        "attachSelected": "첨부",
+        "attachCount": "{count, plural, other {항목 #개 첨부}}",
+        "allPhotos": "모든 사진",
+        "cameraOff": "카메라 접근이 꺼져 있습니다",
+        "flipCamera": "카메라 전환",
+        "openSettings": "설정 열기",
+        "takePhoto": "사진 찍기",
         "camera": "카메라",
         "coworkers": "동료",
         "people": "팀원",
@@ -44,8 +51,7 @@
                 "empty": "아직 연결된 컴퓨터가 없어요"
             },
             "side": {
-                "menuLabel": "/btw 옆에서 질문하기",
-                "description": "빠른 질문, 코워커는 계속 작업합니다"
+                "menuLabel": "/btw 옆에서 질문하기"
             }
         },
         "defaultFor": "{name}의 기본 모델",

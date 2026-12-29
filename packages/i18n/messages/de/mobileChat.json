@@ -1,6 +1,13 @@
 {
     "composer": {
         "attach": "Anhängen",
+        "attachSelected": "Anhängen",
+        "attachCount": "{count, plural, one {# Element anhängen} other {# Elemente anhängen}}",
+        "allPhotos": "Alle Fotos",
+        "cameraOff": "Kamerazugriff ist deaktiviert",
+        "flipCamera": "Kamera wechseln",
+        "openSettings": "Einstellungen öffnen",
+        "takePhoto": "Foto aufnehmen",
         "camera": "Kamera",
         "coworkers": "Coworker",
         "people": "Personen",
@@ -44,8 +51,7 @@
                 "empty": "Noch kein Computer verknüpft"
             },
             "side": {
-                "menuLabel": "/btw Nebenbei fragen",
-                "description": "Kurze Frage, dein Coworker arbeitet weiter"
+                "menuLabel": "/btw Nebenbei fragen"
             }
         },
         "defaultFor": "Standard für {name}",

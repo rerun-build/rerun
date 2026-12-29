@@ -1,6 +1,13 @@
 {
     "composer": {
         "attach": "Додати",
+        "attachSelected": "Додати",
+        "attachCount": "{count, plural, one {Додати # елемент} few {Додати # елементи} many {Додати # елементів} other {Додати # елемента}}",
+        "allPhotos": "Усі фото",
+        "cameraOff": "Доступ до камери вимкнено",
+        "flipCamera": "Перемкнути камеру",
+        "openSettings": "Відкрити налаштування",
+        "takePhoto": "Зробити фото",
         "camera": "Камера",
         "coworkers": "Колеги",
         "people": "Люди",
@@ -44,8 +51,7 @@
                 "empty": "Ще немає підʼєднаних компʼютерів"
             },
             "side": {
-                "menuLabel": "/btw Спитати побіжно",
-                "description": "Швидке запитання, колега працює далі"
+                "menuLabel": "/btw Спитати побіжно"
             }
         },
         "defaultFor": "За замовчуванням для {name}",

@@ -1,7 +1,7 @@
 import type { QueuedMessage } from '@rerun/contracts'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native'
 import type { UIMessage } from 'ai'
-import { useMemo, type ReactNode } from 'react'
+import { useMemo } from 'react'
 import { Alert, AppState, Platform } from 'react-native'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
@@ -153,18 +153,6 @@ jest.mock('@/components/chat/Composer', () => {
     }
 })
 jest.mock('@/api/side-question', () => ({ askSideQuestion: jest.fn(async () => 'Halfway.') }))
-// The attach menu is a SwiftUI host, which Jest cannot mount: its rows are drawn as plain buttons.
-jest.mock('@/components/ui/NativeMenu', () => {
-    const { createElement } = jest.requireActual<typeof import('react')>('react')
-    const { Pressable, View } = jest.requireActual<typeof import('react-native')>('react-native')
-    return {
-        NativeMenu: ({ trigger, children }: { trigger: ReactNode; children: ReactNode }) => createElement(View, null, trigger, children),
-        MenuItem: ({ label, onPress }: { label: string; onPress: () => void }) => createElement(Pressable, { accessibilityLabel: label, accessibilityRole: 'button', onPress }),
-        MenuToggle: () => null,
-        MenuSection: ({ children }: { children: ReactNode }) => children,
-        SubMenu: ({ children }: { children: ReactNode }) => children,
-    }
-})
 // The hardware Return key sends as the Send button does, without a press of its own to wrap in act():
 // the test sends several times while the files are still on their way.
 jest.mock('@/chat/composer-paste', () => ({
@@ -539,6 +527,7 @@ describeOnIos('sending', () => {
         let arrive = (_path: string) => {}
         mockUploadChatFile.mockImplementation(() => new Promise<string>(resolve => (arrive = resolve)))
         await openPane()
+        await fireEvent.press(screen.getByLabelText('Attach'))
         await fireEvent.press(screen.getByLabelText('Files'))
         await waitFor(() => expect(screen.getByText('brief.pdf')).toBeTruthy())
         await type('Here is the brief')

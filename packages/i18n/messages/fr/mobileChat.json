@@ -1,6 +1,13 @@
 {
     "composer": {
         "attach": "Joindre",
+        "attachSelected": "Joindre",
+        "attachCount": "{count, plural, one {Joindre # élément} many {Joindre # d’éléments} other {Joindre # éléments}}",
+        "allPhotos": "Toutes les photos",
+        "cameraOff": "Appareil photo non autorisé",
+        "flipCamera": "Retourner la caméra",
+        "openSettings": "Ouvrir les réglages",
+        "takePhoto": "Prendre une photo",
         "camera": "Appareil photo",
         "coworkers": "Coworkers",
         "people": "Personnes",
@@ -44,8 +51,7 @@
                 "empty": "Aucun ordinateur lié pour l'instant"
             },
             "side": {
-                "menuLabel": "/btw Demander en passant",
-                "description": "Question rapide, votre coworker continue de travailler"
+                "menuLabel": "/btw Demander en passant"
             }
         },
         "defaultFor": "Par défaut pour {name}",

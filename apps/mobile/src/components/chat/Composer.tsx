@@ -14,9 +14,9 @@ import type { Model } from '@/types/model'
 
 import { AttachmentStrip } from './AttachmentStrip'
 import { attachmentKey, imageAttachment, type ComposerAttachment } from './attachments'
-import { AttachMenu, CONTROL, ModelChip, RoundButton } from './ComposerControls'
+import { AttachToggle, COMMAND_ICONS, CONTROL, ModelChip, RoundButton } from './ComposerControls'
 import { MentionSuggestions } from './MentionSuggestions'
-import { insertAtCaret, insertMention, insertTrigger, MENTION_TRIGGERS, mentionItems, mentionQueryAt, pickable, type MentionAgent, type MentionComputer, type MentionItem, type MentionPeople, type MentionTrigger } from './mentions'
+import { COMMAND_KEY, insertMention, insertTrigger, MENTION_TRIGGERS, mentionItems, mentionQueryAt, pickable, type MentionAgent, type MentionComputer, type MentionItem, type MentionPeople, type MentionTrigger } from './mentions'
 import { useAttachmentPicker } from './useAttachmentPicker'
 import { useVoiceMessage, type VoiceSender } from './useVoiceMessage'
 import { VoiceRecorderBar } from './VoiceRecorderBar'
@@ -91,12 +91,15 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
     // Where the caret goes once the text a menu just wrote is on screen.
     const pendingCaret = useRef<number | null>(null)
     const t = useTranslations('mobileChat.composer')
-    const { add, pickPhotos, takePhoto, pickFiles } = useAttachmentPicker(attachments, onAttachmentsChange)
+    const { add, panel } = useAttachmentPicker(attachments, onAttachmentsChange, {
+        focus: () => input.current?.focus(),
+        actions: [...(side && !side.mode ? [{ key: 'side', label: t('commands.side.menuLabel'), icon: 'message-circle-question-fill' as const, onPress: side.enter }] : []), ...triggers.map(trigger => ({ key: trigger, label: t(`commands.${COMMAND_KEY[trigger]}.menuLabel`), icon: COMMAND_ICONS[trigger], onPress: () => pickCommand(trigger) }))],
+    })
     const recorder = useVoiceMessage(voice)
     const recording = recorder.status !== 'idle'
     // A recording started before the machine left keeps its sender: only a new one waits.
     const canRecord = Boolean(voice) && !sendDisabled
-    const expanded = focused || value.length > 0 || attachments.length > 0 || recording
+    const expanded = panel.shown || focused || value.length > 0 || attachments.length > 0 || recording
     const card = expanded || Boolean(header)
     const hasText = value.trim().length > 0
     const canSend = (hasText || attachments.length > 0) && !sendDisabled
@@ -116,6 +119,7 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
     const lastSent = useRef<{ text: string; at: number } | null>(null)
     const send = () => {
         if (KEYBOARD_ECHOES_SENT_TEXT) lastSent.current = { text: value, at: Date.now() }
+        if (panel.shown) panel.close({ toKeyboard: false })
         onSend()
     }
 
@@ -130,7 +134,6 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
         }
         onChangeText(text)
     }
-    const onSide = side && !side.mode ? side.enter : undefined
 
     const write = (next: { text: string; caret: number }) => {
         pendingCaret.current = next.caret
@@ -146,11 +149,6 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
 
     const pickCommand = (trigger: MentionTrigger) => {
         write(insertTrigger(value, Math.min(caret, value.length), trigger))
-        input.current?.focus()
-    }
-
-    const pickSkill = (slug: string) => {
-        write(insertAtCaret(value, Math.min(caret, value.length), `/${slug}`))
         input.current?.focus()
     }
 
@@ -172,7 +170,13 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
     }, [focused])
 
     const startRecording = async () => {
+        if (panel.shown) panel.close({ toKeyboard: false })
         if (await recorder.start()) Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
+    }
+
+    const onFocus = () => {
+        setFocused(true)
+        if (panel.shown) panel.close({ toKeyboard: true })
     }
 
     const stop = () => {
@@ -220,7 +224,7 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
                 {header && <View style={{ paddingHorizontal: expanded ? 0 : spacing.xs }}>{header}</View>}
                 {expanded && attachments.length > 0 && <AttachmentStrip attachments={attachments} onRemove={key => onAttachmentsChange(attachments.filter(attachment => attachmentKey(attachment) !== key))} />}
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
-                    {!expanded && canAttach && <AttachMenu onPhotos={pickPhotos} onCamera={takePhoto} onFiles={pickFiles} skills={skills ?? []} onSkill={pickSkill} commands={{ triggers, onPick: pickCommand }} onSide={onSide} />}
+                    {!expanded && canAttach && <AttachToggle panel={panel} />}
                     {recorder.status === 'idle' ? (
                         <View style={{ flex: 1 }}>
                             {/* A multiline input wraps its placeholder: this one stays on a single line, cut short. */}
@@ -230,7 +234,7 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
                                 </Text>
                             )}
                             {/* Emptied from code after a send, iOS still measures the text it held: a fixed height while empty brings it back to one line. */}
-                            <TextInput ref={input} value={value} onChangeText={changeText} onSelectionChange={event => setCaret(event.nativeEvent.selection.end)} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} autoFocus={autoFocus} multiline accessibilityLabel={placeholder} testID={PASTE_TARGET_TEST_ID} style={[inputText, { minHeight: expanded ? 44 : CONTROL, maxHeight: 132, color: theme.foreground }, value.length === 0 && { height: expanded ? 44 : CONTROL }]} />
+                            <TextInput ref={input} value={value} onChangeText={changeText} onSelectionChange={event => setCaret(event.nativeEvent.selection.end)} onFocus={onFocus} onBlur={() => setFocused(false)} autoFocus={autoFocus} multiline accessibilityLabel={placeholder} testID={PASTE_TARGET_TEST_ID} style={[inputText, { minHeight: expanded ? 44 : CONTROL, maxHeight: 132, color: theme.foreground }, value.length === 0 && { height: expanded ? 44 : CONTROL }]} />
                         </View>
                     ) : (
                         <VoiceRecorderBar status={recorder.status} error={recorder.error} getLiveState={recorder.getLiveState} />
@@ -247,7 +251,7 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
                             </>
                         ) : (
                             <>
-                                {canAttach && <AttachMenu onPhotos={pickPhotos} onCamera={takePhoto} onFiles={pickFiles} skills={skills ?? []} onSkill={pickSkill} commands={{ triggers, onPick: pickCommand }} onSide={onSide} />}
+                                {canAttach && <AttachToggle panel={panel} />}
                                 <View style={{ flex: 1 }} />
                                 {context}
                                 {model && onOpenModel && <ModelChip model={model} onPress={onOpenModel} confirmation={modelOf} />}

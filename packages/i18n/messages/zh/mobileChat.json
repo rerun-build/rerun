@@ -1,6 +1,13 @@
 {
     "composer": {
         "attach": "附件",
+        "attachSelected": "添加",
+        "attachCount": "{count, plural, other {添加 # 个项目}}",
+        "allPhotos": "所有照片",
+        "cameraOff": "相机访问权限已关闭",
+        "flipCamera": "翻转相机",
+        "openSettings": "打开设置",
+        "takePhoto": "拍照",
         "camera": "相机",
         "coworkers": "同事",
         "people": "团队成员",
@@ -44,8 +51,7 @@
                 "empty": "尚未关联电脑"
             },
             "side": {
-                "menuLabel": "/btw 顺便问一下",
-                "description": "快速提问，您的同事继续工作"
+                "menuLabel": "/btw 顺便问一下"
             }
         },
         "defaultFor": "{name} 的默认模型",

@@ -64,14 +64,6 @@ export function insertMention(text: string, caret: number, mention: MentionQuery
     return { text: text.slice(0, mention.start) + inserted + text.slice(caret), caret: mention.start + inserted.length }
 }
 
-// A token dropped at the caret, from a menu rather than typed: spaced from the words around it.
-export function insertAtCaret(text: string, caret: number, token: string): { text: string; caret: number } {
-    const before = text.slice(0, caret)
-    const lead = before.length > 0 && !/\s$/.test(before) ? ' ' : ''
-    const inserted = `${lead}${token} `
-    return { text: before + inserted + text.slice(caret), caret: caret + inserted.length }
-}
-
 // A mention symbol typed from a menu: spaced from the word before it, and left bare so its suggestions open.
 export function insertTrigger(text: string, caret: number, trigger: MentionTrigger): { text: string; caret: number } {
     const before = text.slice(0, caret)
