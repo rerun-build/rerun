@@ -15,15 +15,16 @@ import { changelogEnglishText, changelogSourceHash, parseChangelogTranslations, 
 
 const TIMEOUT_MS = 120_000
 const TARGET_LOCALES = LOCALES.filter(locale => locale !== DEFAULT_LOCALE)
-const TRANSLATED_COLUMNS = ['id', 'slug', 'title', 'body_md', 'image_alt', 'level', 'translations'] as const
+const TRANSLATED_COLUMNS = ['id', 'slug', 'title', 'body_md', 'image_alt', 'level', 'for_clients', 'translations'] as const
 
 type TranslatedRow = Pick<Database['public']['Tables']['changelog_entries']['Row'], (typeof TRANSLATED_COLUMNS)[number]>
 
 const translationSchema = z.object({ title: z.string(), body_md: z.string(), image_alt: z.string() })
 
-// Only the announcements are shown in the app: an improvement or a fix lives on the English public page.
+// An announcement is read in the app, and whatever agency clients see is on their agency's page, in their
+// language. Any other improvement or fix lives on the English public page.
 export function staleLocales(row: TranslatedRow): string[] {
-    if (row.level !== 'highlight') return []
+    if (row.level !== 'highlight' && !row.for_clients) return []
     const source = changelogSourceHash(changelogEnglishText(row))
     const translations = parseChangelogTranslations(row.translations)
     return TARGET_LOCALES.filter(locale => translations[locale]?.source !== source)
@@ -66,7 +67,7 @@ async function translateInto(english: ChangelogText, locale: string): Promise<Ch
     }
 }
 
-// Translates the languages an announcement lacks, or whose translation was made from an older English
+// Translates the languages an entry lacks, or whose translation was made from an older English
 // text. A language that fails stays in English until the next write or the next catch-up. Without an
 // OpenRouter key (a self-hosted install), nothing is translated and the What's new stays in English.
 export async function translateChangelogEntry(supabase: SupabaseClient<Database>, id: string): Promise<string[]> {
@@ -101,20 +102,20 @@ export async function translateChangelogEntryInBackground(supabase: SupabaseClie
     }
 }
 
-async function readStaleAnnouncements(supabase: SupabaseClient<Database>): Promise<TranslatedRow[]> {
-    const { data, error } = await selectAll(supabase, 'changelog_entries', TRANSLATED_COLUMNS, { level: 'highlight' }, { column: 'created_at', ascending: false })
+async function readStaleEntries(supabase: SupabaseClient<Database>): Promise<TranslatedRow[]> {
+    const { data, error } = await selectAll(supabase, 'changelog_entries', TRANSLATED_COLUMNS, {}, { column: 'created_at', ascending: false })
     if (error) throw new Error(error.message)
     return (data ?? []).filter(row => staleLocales(row).length > 0)
 }
 
 export async function listStaleChangelogEntries(supabase: SupabaseClient<Database>): Promise<{ slug: string; locales: string[] }[]> {
-    return (await readStaleAnnouncements(supabase)).map(row => ({ slug: row.slug, locales: staleLocales(row) }))
+    return (await readStaleEntries(supabase)).map(row => ({ slug: row.slug, locales: staleLocales(row) }))
 }
 
-// The catch-up: every announcement with a language missing or outdated, one after the other.
+// The catch-up: every translated entry with a language missing or outdated, one after the other.
 export async function translateStaleChangelogEntries(supabase: SupabaseClient<Database>): Promise<{ slug: string; locales: string[] }[]> {
     if (!hasOpenRouterKey()) return []
     const translated: { slug: string; locales: string[] }[] = []
-    for (const row of await readStaleAnnouncements(supabase)) translated.push({ slug: row.slug, locales: await translateChangelogEntry(supabase, row.id) })
+    for (const row of await readStaleEntries(supabase)) translated.push({ slug: row.slug, locales: await translateChangelogEntry(supabase, row.id) })
     return translated
 }

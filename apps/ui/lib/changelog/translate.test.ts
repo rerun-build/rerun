@@ -19,7 +19,7 @@ const english = { title: 'Calendar sync', body_md: 'Read [the guide](https://doc
 const source = changelogSourceHash(english)
 const OTHER_LOCALES = 18
 
-const row = (translations: Json = {}, level = 'highlight') => ({ id: 'entry-id', slug: 'calendar-sync', ...english, level, translations })
+const row = (translations: Json = {}, level = 'highlight', for_clients = false) => ({ id: 'entry-id', slug: 'calendar-sync', ...english, level, for_clients, translations })
 
 function fakeClient() {
     const eq = vi.fn(async () => ({ error: null }))
@@ -43,9 +43,14 @@ describe('staleLocales', () => {
         expect(locales).toContain('fr')
     })
 
-    it('never translates an improvement nor a fix: they only show on the English public page', () => {
+    it('leaves in English an improvement or a fix that only shows on the public page', () => {
         expect(staleLocales(row({}, 'improvement'))).toEqual([])
         expect(staleLocales(row({}, 'fix'))).toEqual([])
+    })
+
+    it('lists every language for an improvement or a fix agency clients read', () => {
+        expect(staleLocales(row({}, 'improvement', true))).toHaveLength(OTHER_LOCALES)
+        expect(staleLocales(row({}, 'fix', true))).toHaveLength(OTHER_LOCALES)
     })
 })
 

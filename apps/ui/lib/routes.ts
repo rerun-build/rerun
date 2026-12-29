@@ -6,5 +6,6 @@ export const routes = {
     authCallback: '/auth/callback',
     authCodeError: '/auth/auth-code-error',
     helpCenter: '/help',
+    changelog: '/changelog',
     app: APP_URL,
 } as const

@@ -874,6 +874,7 @@ export type Database = {
           created_at: string
           dialog_image_dark_url: string | null
           dialog_image_url: string | null
+          for_clients: boolean
           id: string
           image_alt: string | null
           image_dark_url: string | null
@@ -891,6 +892,7 @@ export type Database = {
           created_at?: string
           dialog_image_dark_url?: string | null
           dialog_image_url?: string | null
+          for_clients?: boolean
           id?: string
           image_alt?: string | null
           image_dark_url?: string | null
@@ -908,6 +910,7 @@ export type Database = {
           created_at?: string
           dialog_image_dark_url?: string | null
           dialog_image_url?: string | null
+          for_clients?: boolean
           id?: string
           image_alt?: string | null
           image_dark_url?: string | null

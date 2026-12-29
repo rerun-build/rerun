@@ -78,12 +78,18 @@ function fromMintlify(markdown: string): string {
 
 // Only a page that is an article keeps its link; any other is left to `rewriteDocs`, which keeps its
 // words. Its anchor is Mintlify's (`#get_run`): the article's headings carry `docsAnchor`'s.
-function keepHelpLinks(markdown: string, currentPath: string, articles: ReadonlySet<string>): string {
+export function keepHelpLinks(markdown: string, currentPath: string, articles: ReadonlySet<string>): string {
     return markdown.replace(/\]\(((?:https?:\/\/docs\.rerun\.build)?\/[^)\s#]*|)(?:#([^)\s]*))?\)/gi, (link, target: string, hash: string | undefined) => {
         const path = target ? pathOf(target.replace(DOCS_HOST, '')) : currentPath
         return articles.has(path) ? `](${HELP_LINK}${path.slice(1)}${hash ? `#${docsAnchor(hash)}` : ''})` : link
     })
 }
+
+// The links `keepHelpLinks` kept, at the help center's address.
+export const openHelpLinks = (markdown: string, basePath: string): string => markdown.replaceAll(`](${HELP_LINK}`, `](${basePath}/`)
+
+// The pages of the documentation an organization's help center may show.
+export const helpArticlePaths = (reader: DocsReader): Set<string> => new Set<string>(HELP_CENTER_GROUPS.flatMap(group => group.pages.filter(path => isHelpPage(path, reader))))
 
 // Emphasis goes, the underscores inside a name (`send_message`) stay.
 const plainHeading = (heading: string): string =>
@@ -149,7 +155,7 @@ const searchHitHref = (url: string, basePath: string): string => `${basePath}/${
 // moment it is read: each shared page rewritten for its clients, in the groups of the documentation.
 export function helpCenterContent(llmsFull: string, brand: Brand, reader: DocsReader): HelpCenterContent {
     const pages = new Map(parseDocsPages(llmsFull).map(page => [pathOf(page.url), page]))
-    const articlePaths = new Set<string>(HELP_CENTER_GROUPS.flatMap(group => group.pages.filter(path => pages.has(path) && isHelpPage(path, reader))))
+    const articlePaths = new Set([...helpArticlePaths(reader)].filter(path => pages.has(path)))
 
     const groups = HELP_CENTER_GROUPS.map(group => ({
         key: group.key,
@@ -175,7 +181,7 @@ export function helpCenterIndex(content: HelpCenterContent): HelpIndex {
 export function findHelpArticle(content: HelpCenterContent, slug: string, basePath: string): { article: HelpArticle; groupKey: HelpGroupKey } | null {
     for (const group of content.groups) {
         const article = group.articles.find(item => item.slug === slug)
-        if (article) return { article: { ...article, markdown: article.markdown.replaceAll(`](${HELP_LINK}`, `](${basePath}/`) }, groupKey: group.key }
+        if (article) return { article: { ...article, markdown: openHelpLinks(article.markdown, basePath) }, groupKey: group.key }
     }
     return null
 }

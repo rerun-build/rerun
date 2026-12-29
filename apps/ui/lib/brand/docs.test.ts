@@ -2,7 +2,7 @@ import { RERUN_BRAND, type Brand } from '@rerun/contracts'
 import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import { isSharedDocsPage, rewriteDocs } from './docs'
+import { isSharedDocsPage, losesInRewrite, rewriteDocs } from './docs'
 
 const NORDLYS = { ...RERUN_BRAND, organizationId: 'org', name: 'Nordlys', supportEmail: 'help@nordlys.example' }
 const WITHOUT_CHIEF = { chiefOfStaff: false }
@@ -52,10 +52,23 @@ describe('a passage of the documentation under a brand', () => {
         expect(isSharedDocsPage('https://docs.rerun.build/chief-of-staff', WITHOUT_CHIEF)).toBe(false)
     })
 
+    it('names the phone app only to who reads in it', () => {
+        expect(said('Open the iPhone app.')).toBe('')
+        expect(rewriteDocs('Open the iPhone app.', NORDLYS, { ...WITH_CHIEF, mobileApp: true })).toBe('Open the iPhone app.')
+        expect(rewriteDocs('Open the desktop app.', NORDLYS, { ...WITH_CHIEF, mobileApp: true })).toBe('')
+    })
+
+    it('tells a renaming from a loss', () => {
+        expect(losesInRewrite('Rerun reads your Drive. It is quick.', NORDLYS, WITH_CHIEF)).toBe(false)
+        expect(losesInRewrite('It reads your Drive. Pro costs $29 a month.', NORDLYS, WITH_CHIEF)).toBe(true)
+        expect(losesInRewrite('Ask the Chief of Staff.', NORDLYS, WITHOUT_CHIEF)).toBe(true)
+    })
+
     it('answers help with the support of the organization', () => {
         expect(said('Write to [help@rerun.build](mailto:help@rerun.build) and we restore it.')).toBe('Write to help@nordlys.example and we restore it.')
         expect(said('Publishing is decided by the Rerun team.')).toBe('Publishing is decided by support (help@nordlys.example).')
         expect(said('Ask on [Discord](https://discord.gg/rerun).')).toBe('Ask at help@nordlys.example.')
+        expect(said('You can join our Discord.')).not.toMatch(/joat/)
         const noSupport = { ...NORDLYS, supportEmail: null }
         for (const line of ['Write to help@rerun.build.', 'Ask on Discord.', 'Ask the Rerun team.']) expect(said(line, noSupport), line).not.toMatch(/rerun|discord/i)
     })

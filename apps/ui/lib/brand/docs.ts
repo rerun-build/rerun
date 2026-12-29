@@ -10,8 +10,9 @@ import type { Brand } from '@rerun/contracts'
 const SHARED_PAGES = ['/agents/', '/api/', '/brain', '/concepts', '/teams', '/vault', '/templates/install']
 const CHIEF_OF_STAFF_PAGE = '/chief-of-staff'
 
-// Whether the workspace the documentation is read for has its Chief of Staff.
-export type DocsReader = { chiefOfStaff: boolean }
+// Whether the workspace the documentation is read for has its Chief of Staff. `mobileApp`: read in the
+// phone app itself, which may then be named.
+export type DocsReader = { chiefOfStaff: boolean; mobileApp?: boolean }
 
 export function isSharedDocsPage(url: string, { chiefOfStaff }: DocsReader): boolean {
     const path = URL.canParse(url) ? new URL(url).pathname : url
@@ -24,8 +25,9 @@ const RERUN_ONLY = [
     /\b(?:free trial|trial|paid plan|checkout|invoices? (?:of|for) your|subscription is over|active subscription|AppSumo|lifetime plan|enterprise plan|PRO\*{0,2} badge|paid apps?|sold by the account)\b/i,
     /\bplan(?:'s)? (?:quotas?|limits?)\b|\bneeds an active plan\b|\b(?:Pro|Rerun|your) plan\b|\*\*Subscribe\*\*/i,
     /\(\/billing|\(\/self-host|self-host/i,
-    /\b(?:mobile|iphone|android|desktop) app\b|linked computers?|\bApp Store\b|\bGoogle Play\b/i,
+    /\bdesktop app\b|linked computers?|\bApp Store\b|\bGoogle Play\b/i,
 ]
+const MOBILE_APP = /\b(?:mobile|iphone|android) app\b/i
 
 // The assistant a workspace has only once its organization gave it.
 const CHIEF_OF_STAFF = /\bChief of Staff\b/i
@@ -42,7 +44,7 @@ function redirectContacts(text: string, brand: Brand): string {
     return text
         .replace(CONTACT, support ?? `the people who set up ${brand.name}`)
         .replace(TEAM, support ? `support (${support})` : 'support')
-        .replace(/(?:on|in|through|via) (?=(?:the |our )?\[?Discord\b)/gi, 'at ')
+        .replace(/\b(?:on|in|through|via) (?=(?:the |our )?\[?Discord\b)/gi, 'at ')
         .replace(COMMUNITY, support ?? 'support')
 }
 
@@ -95,7 +97,8 @@ function namesRerun(text: string, brand: Brand): boolean {
     return LEFTOVER.test((app ? text.replaceAll(appHost(app), '') : text).replaceAll(brand.name, ''))
 }
 
-const isRerunOnly = (text: string, { chiefOfStaff }: DocsReader): boolean => RERUN_ONLY.some(pattern => pattern.test(text)) || (!chiefOfStaff && CHIEF_OF_STAFF.test(text))
+const isRerunOnly = (text: string, { chiefOfStaff, mobileApp }: DocsReader): boolean =>
+    RERUN_ONLY.some(pattern => pattern.test(text)) || (!mobileApp && MOBILE_APP.test(text)) || (!chiefOfStaff && CHIEF_OF_STAFF.test(text))
 
 function rewritePart(part: string, brand: Brand, reader: DocsReader): string {
     if (!part.trim() || isRerunOnly(part, reader)) return ''
@@ -107,10 +110,12 @@ function rewritePart(part: string, brand: Brand, reader: DocsReader): string {
 const WHOLE_LINE = /^\s*(?:>|\||[-*] |\d+\. |#)/
 const SENTENCES = /(?<=[.!?](?:\*\*)?) (?=[A-Z*`[])/
 
+const partsOf = (line: string): string[] => (WHOLE_LINE.test(line) ? [line] : line.split(SENTENCES))
+
 function rewriteLine(line: string, brand: Brand, reader: DocsReader): string | null {
     if (!line.trim()) return line
     if (RERUN_REQUEST.test(line)) return null
-    const rewritten = (WHOLE_LINE.test(line) ? [line] : line.split(SENTENCES))
+    const rewritten = partsOf(line)
         .map(part => rewritePart(part, brand, reader))
         .filter(part => part.trim())
         .join(' ')
@@ -133,4 +138,9 @@ export function rewriteDocs(text: string, brand: Brand, reader: DocsReader): str
             .join('\n')
     })
     return kept.join('').replace(/\n{3,}/g, '\n\n').trim()
+}
+
+// Whether `rewriteDocs` leaves something of a text out, rather than only renaming what it says.
+export function losesInRewrite(text: string, brand: Brand, reader: DocsReader): boolean {
+    return text.split('\n').some(line => RERUN_REQUEST.test(line) || partsOf(line).some(part => part.trim() && !rewritePart(part, brand, reader).trim()))
 }
