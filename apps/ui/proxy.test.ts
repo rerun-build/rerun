@@ -192,6 +192,10 @@ describe('proxy matcher', () => {
         expect(matches('/logo.png')).toBe(false)
     })
 
+    it('stays off the window an app is connected in, which reads nothing of the account', () => {
+        expect(matches('/app-sign-in')).toBe(false)
+    })
+
     it('puts the labs back in for the gate alone', () => {
         expect(matches('/render/lab')).toBe(true)
         expect(matches('/render/lab/motion/cards')).toBe(true)

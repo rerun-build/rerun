@@ -2,13 +2,14 @@
 
 import { useBrand } from '@/components/brand/BrandProvider'
 import { Button } from '@/components/ui/button'
-import { redirectPendingSignInPopup } from '@/components/services/sign-in-popup'
+import { openPendingSignInPopup, redirectPendingSignInPopup } from '@/components/services/sign-in-popup'
 import { RefusalError, useErrorText, useThrownText, type Refusal } from '@/hooks/useErrorText'
 import { useOAuthPopupResult } from '@/hooks/useOAuthPopupResult'
 import { usePopupClosePoll } from '@/hooks/usePopupClosePoll'
 import { CheckCircle2Icon, ExternalLinkIcon, Loader2Icon, XCircleIcon } from '@/lib/icons'
 import { useTranslations } from 'next-intl'
 import { desktopServiceSignInAvailable, signInThroughBrowser } from '@/lib/desktop-shell/service-sign-in'
+import type { SignInService } from '@/lib/oauth/sign-in-window'
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 
 const RESULT_TYPES = ['mcp-oauth-success', 'mcp-oauth-error'] as const
@@ -20,6 +21,8 @@ type McpOAuthAuthorizeProps = {
     url: string
     agentId: string
     serverName: string
+    // What the sign-in window says is being connected.
+    service: SignInService
     // The registry key when the server is a catalog app; absent for a server added by hand.
     serviceKey?: string
     onAuthorized: () => void
@@ -41,7 +44,7 @@ type DiscoveryResult = {
     clientInfo: Record<string, unknown> | null
 }
 
-export function McpOAuthAuthorize({ url, agentId, serverName, serviceKey, onAuthorized, autoStart, pendingPopup, vaultItemId, askCoworker }: McpOAuthAuthorizeProps) {
+export function McpOAuthAuthorize({ url, agentId, serverName, service, serviceKey, onAuthorized, autoStart, pendingPopup, vaultItemId, askCoworker }: McpOAuthAuthorizeProps) {
     const t = useTranslations('agent.mcpOAuthAuthorize')
     const brand = useBrand()
     const errorText = useErrorText()
@@ -50,7 +53,6 @@ export function McpOAuthAuthorize({ url, agentId, serverName, serviceKey, onAuth
     const [error, setError] = useState<string | null>(null)
     const [signInRefused, setSignInRefused] = useState(false)
     const [discovery, setDiscovery] = useState<DiscoveryResult | null>(null)
-    const popupRef = useRef<Window | null>(null)
 
     const discover = useCallback(async () => {
         if (!url.trim()) return
@@ -86,12 +88,11 @@ export function McpOAuthAuthorize({ url, agentId, serverName, serviceKey, onAuth
             setError(errorText(data, t('authorizationFailed')))
             setState('error')
         }
-        popupRef.current?.close()
     }, data => !data.serverName || data.serverName === serverName)
 
     const watchPopup = usePopupClosePoll(() => setState(s => (s === 'authorizing' ? 'ready' : s)))
 
-    const startAuth = async () => {
+    const startAuth = async (popup: Window | null) => {
         if (!discovery) return
         setState('authorizing')
         setError(null)
@@ -121,20 +122,9 @@ export function McpOAuthAuthorize({ url, agentId, serverName, serviceKey, onAuth
             const data = await res.json()
             if (!res.ok) throw new RefusalError(data)
 
-            const w = 500
-            const h = 600
-            const left = window.screenX + (window.outerWidth - w) / 2
-            const top = window.screenY + (window.outerHeight - h) / 2
-            popupRef.current =
-                redirectPendingSignInPopup(pendingPopup, data.authorizationUrl) ??
-                window.open(
-                    data.authorizationUrl,
-                    'mcp-oauth',
-                    `width=${w},height=${h},left=${left},top=${top},popup=yes`,
-                )
-            watchPopup(popupRef.current)
+            watchPopup(redirectPendingSignInPopup(popup, data.authorizationUrl))
         } catch (err) {
-            pendingPopup?.close()
+            popup?.close()
             setError(thrownText(err, t('startFailed')))
             setSignInRefused(err instanceof RefusalError && err.refusal.code === SIGN_IN_REFUSED)
             setState('error')
@@ -145,7 +135,7 @@ export function McpOAuthAuthorize({ url, agentId, serverName, serviceKey, onAuth
     const autoStartOnce = useEffectEvent(() => {
         if (autoStartedRef.current || (!desktopServiceSignInAvailable() && (!pendingPopup || pendingPopup.closed))) return
         autoStartedRef.current = true
-        startAuth()
+        startAuth(pendingPopup ?? null)
     })
     useEffect(() => {
         if (autoStart && state === 'ready') autoStartOnce()
@@ -199,7 +189,7 @@ export function McpOAuthAuthorize({ url, agentId, serverName, serviceKey, onAuth
             <Button
                 variant="outline"
                 size="sm"
-                onClick={startAuth}
+                onClick={() => startAuth(openPendingSignInPopup(service))}
                 disabled={state === 'authorizing'}
                 className="w-full"
             >

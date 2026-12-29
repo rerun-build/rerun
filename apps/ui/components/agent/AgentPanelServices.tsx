@@ -31,6 +31,7 @@ import { useCanOnAgent } from '@/hooks/useBoxAccess'
 import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { serviceIconProps } from '@/lib/services/icons'
 import { MAX_OFFERED_ALTERNATIVES } from '@/lib/services/alternatives'
+import { customMcpSignIn } from '@/lib/services/custom-mcp'
 import type { AppTarget, AuthMethodSummary, ComposioTarget, CustomMcpServer, InstalledService, ManagedTarget, OAuthTarget, ServiceAlternative, ServiceDetails, ServiceSearchResult } from '@/lib/services/types'
 import { Loader2Icon, ServerIcon } from '@/lib/icons'
 import { PanelScroller } from '@/components/ui/panel-list'
@@ -97,7 +98,6 @@ const BROWSE_PAGE_SIZE = 60
 export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
     const boxManageReason = useAgentPermissionReason('apps.connect', agentId)
     const t = useTranslations('agent.agentPanelServices')
-    const tServices = useTranslations('services')
     const tMcp = useTranslations('services.customMcp')
     const errorText = useErrorText()
     const [installed, setInstalled] = useState<InstalledService[]>([])
@@ -360,7 +360,7 @@ export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
             // A paid app's accounts are picked, and a signed-out one is reconnected, in its account picker.
             if (tile.kind === 'app') void (tile.service.app ? onReconnect(tile.key) : onInstall(tile.key))
             // The sign-in window opens inside the click, before anything is fetched, or the browser blocks it.
-            if (tile.kind === 'mcp') setCustomStep({ kind: 'connect', server: tile.server, popup: openPendingSignInPopup(tile.server.displayName, tServices('signInPopup.connecting', { name: tile.server.displayName })) })
+            if (tile.kind === 'mcp') setCustomStep({ kind: 'connect', server: tile.server, popup: openPendingSignInPopup(customMcpSignIn(tile.server)) })
             // A server of the Vault is signed in there, once for every coworker that has it.
             if (tile.kind === 'vault') useWorkspaceSettingsStore.getState().openVault(tile.item.id)
         },
@@ -409,7 +409,7 @@ export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
                     <PanelEditorHeader title={server.displayName} onBack={() => setCustomStep(null)} />
                     <PanelEditorBody>
                         <p className="text-xs text-muted-foreground">{t('signInHint', { host: server.host ?? server.displayName })}</p>
-                        <McpOAuthAuthorize url={signInUrl} agentId={agentId} serverName={server.name} autoStart pendingPopup={popup} askCoworker={askCoworker} onAuthorized={afterCustomChange} />
+                        <McpOAuthAuthorize url={signInUrl} agentId={agentId} serverName={server.name} service={customMcpSignIn(server)} autoStart pendingPopup={popup} askCoworker={askCoworker} onAuthorized={afterCustomChange} />
                     </PanelEditorBody>
                 </PanelEditorShell>
             </PanelSteps>
@@ -459,6 +459,7 @@ export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
                             instanceKey={setupTarget.key}
                             newInstance={setupTarget.newInstance}
                             name={setupTarget.name}
+                            icon={setupTarget.icon}
                             authMethods={setupTarget.authMethods}
                             initialMethodId={setupTarget.initialMethodId}
                             initialAuthTarget={setupTarget.initialAuthTarget}

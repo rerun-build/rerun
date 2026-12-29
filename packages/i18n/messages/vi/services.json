@@ -146,7 +146,13 @@
         }
     },
     "signInPopup": {
-        "connecting": "Đang kết nối với {name}…",
+        "title": "Kết nối {brand} với {name}",
+        "opening": "Đang mở…",
+        "connectedTitle": "Đã kết nối {name}",
+        "failedTitle": "Chưa kết nối {name}",
+        "connectedUnnamed": "Đã kết nối",
+        "failedUnnamed": "Chưa kết nối",
+        "close": "Đóng",
         "connected": "Đã kết nối. Bạn có thể đóng cửa sổ này.",
         "connectedAs": "Đã kết nối với tư cách {account}. Bạn có thể đóng cửa sổ này."
     },

@@ -146,7 +146,13 @@
         }
     },
     "signInPopup": {
-        "connecting": "Conectando con {name}…",
+        "title": "Conectar {brand} con {name}",
+        "opening": "Abriendo…",
+        "connectedTitle": "{name} conectado",
+        "failedTitle": "{name} no conectado",
+        "connectedUnnamed": "Conectado",
+        "failedUnnamed": "No conectado",
+        "close": "Cerrar",
         "connected": "Conectado. Puedes cerrar esta ventana.",
         "connectedAs": "Conectado como {account}. Puedes cerrar esta ventana."
     },

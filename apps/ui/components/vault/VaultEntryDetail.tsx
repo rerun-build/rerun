@@ -27,10 +27,12 @@ import { PanelScroller } from '@/components/ui/panel-list'
 import { Spinner } from '@/components/ui/spinner'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useErrorText } from '@/hooks/useErrorText'
+import { useCatalogServices } from '@/hooks/useCatalogServices'
 import { PencilIcon, Trash2Icon } from '@/lib/icons'
 import type { AuthMethodSummary } from '@/lib/services/types'
 import { cn } from '@/lib/utils'
 import { neverSignedIn } from '@/lib/vault/health'
+import type { SignInService } from '@/lib/oauth/sign-in-window'
 import type { VaultCatalogApp } from '@/lib/vault/types'
 import { showsConnectionHealth, VaultConnectionHealth, type VaultHealthRun } from './VaultConnectionHealth'
 import { VaultCoworkersGroup } from './VaultCoworkersGroup'
@@ -267,10 +269,17 @@ function signInKindOf(entry: VaultEntryView): SignInKind | null {
     return entry.managed || entry.composio ? 'brokered' : null
 }
 
+// The entry as the sign-in window shows it, with its app's look when it comes from the catalog.
+function useEntryService(entry: VaultEntryView): SignInService {
+    const { resolved } = useCatalogServices(entry.slug ? [entry.slug] : [])
+    const app = entry.slug ? resolved.get(entry.slug) : undefined
+    return { name: entry.name, icon: app?.icon ?? null, category: app?.category }
+}
+
 // A browser only lets the click itself open a window: a brokered sign-in opens its own here.
 function ReconnectButton({ entry, kind, canAdd, onSignIn }: { entry: VaultEntryView; kind: SignInKind; canAdd: boolean; onSignIn: (attempt: SignInAttempt) => void }) {
     const t = useTranslations('vault')
-    const tServices = useTranslations('services')
+    const service = useEntryService(entry)
     const reason = kind === 'brokered' && !canAdd ? t('reasons.manageAny') : undefined
     return (
         <TooltipDisabledReason reason={reason} className="shrink-0">
@@ -279,7 +288,7 @@ function ReconnectButton({ entry, kind, canAdd, onSignIn }: { entry: VaultEntryV
                 variant="outline"
                 className="shrink-0"
                 disabled={!!reason}
-                onClick={() => onSignIn({ popup: kind === 'brokered' ? openPendingSignInPopup(entry.name, tServices('signInPopup.connecting', { name: entry.name })) : null })}
+                onClick={() => onSignIn({ popup: kind === 'brokered' ? openPendingSignInPopup(service) : null })}
             >
                 {t('detail.reconnect')}
             </Button>
@@ -290,11 +299,11 @@ function ReconnectButton({ entry, kind, canAdd, onSignIn }: { entry: VaultEntryV
 // The way back in for a signed-out account, on its tile: the click opens the window the sign-in goes on in.
 function SignInAgainButton({ entry, canAdd, onSignIn }: { entry: VaultEntryView; canAdd: boolean; onSignIn: (attempt: SignInAttempt) => void }) {
     const t = useTranslations('vault')
-    const tServices = useTranslations('services')
+    const service = useEntryService(entry)
     const reason = signInKindOf(entry) === 'brokered' && !canAdd ? t('reasons.manageAny') : undefined
     return (
         <TooltipDisabledReason reason={reason} className="shrink-0">
-            <Button size="xs" variant="outline" disabled={!!reason} onClick={() => onSignIn({ popup: openPendingSignInPopup(entry.name, tServices('signInPopup.connecting', { name: entry.name })) })}>
+            <Button size="xs" variant="outline" disabled={!!reason} onClick={() => onSignIn({ popup: openPendingSignInPopup(service) })}>
                 {t(neverSignedIn(entry) ? 'apps.signInFirst' : 'apps.signIn')}
             </Button>
         </TooltipDisabledReason>
@@ -305,6 +314,7 @@ type SignInSectionProps = { entry: VaultEntryView; kind: SignInKind | null; canA
 
 function SignInSection({ entry, kind, canAdd, signIn, onSignIn, onChanged, onTestChange }: SignInSectionProps) {
     const t = useTranslations('vault')
+    const service = useEntryService(entry)
 
     // The one coworker that uses the entry, or else the Chief of Staff where there is one, picks the app up in its browser.
     const coworkers = entry.coworkers.filter(coworker => coworker.id !== FOREMAN_AGENT_ID)
@@ -331,6 +341,7 @@ function SignInSection({ entry, kind, canAdd, signIn, onSignIn, onChanged, onTes
                 agentId=""
                 vaultItemId={entry.id}
                 serverName={entry.oauth.serverName}
+                service={service}
                 autoStart={autoStart}
                 pendingPopup={signIn?.popup ?? null}
                 askCoworker={askCoworker}
@@ -367,11 +378,12 @@ function SignInSection({ entry, kind, canAdd, signIn, onSignIn, onChanged, onTes
 // A managed or Composio account signed in again, once for every coworker using it. The click opened the
 // window and this starts the sign-in, whose callback turns the entry active.
 function BrokeredSignIn({ entry, popup, onSignIn, onChanged }: { entry: VaultEntryView; popup: Window | null; onSignIn: (attempt: SignInAttempt | null) => void; onChanged: () => Promise<void> }) {
+    const service = useEntryService(entry)
     const connect = {
         agentId: '',
         vaultItemId: entry.id,
         instanceKey: entry.id,
-        name: entry.name,
+        service,
         autoStart: true,
         pendingPopup: popup,
         onAuthorized: async () => {
@@ -487,6 +499,7 @@ function SecretValueForm({ entry, onDone }: { entry: VaultEntryView; onDone: () 
 // The install form of the entry's app, filled in again with what the entry kept of it: its sign-in
 // methods come from the catalog.
 function SetupForm({ entry, onDone, onTestChange, askCoworker }: { entry: VaultEntryView; onDone: () => Promise<void>; onTestChange: (state: ConnectionTestState | null) => void; askCoworker?: AskCoworker }) {
+    const service = useEntryService(entry)
     const [methods, setMethods] = useState<AuthMethodSummary[] | null>(null)
     const driver = useMemo(() => vaultSetupDriver({ itemId: entry.id, agentIds: [], onItem: () => {} }, entry.name), [entry.id, entry.name])
 
@@ -503,7 +516,7 @@ function SetupForm({ entry, onDone, onTestChange, askCoworker }: { entry: VaultE
     if (!methods || methods.length === 0) return null
     return (
         <ServiceSetupDriverProvider value={driver}>
-            <ServiceConfigForm vault agentId="" slug={entry.slug ?? ''} instanceKey={entry.id} name={entry.name} authMethods={methods} initialMethodId={entry.authMethodId} initialValues={entry.config} onTestChange={onTestChange} onInstalled={() => void onDone()} askCoworker={askCoworker} />
+            <ServiceConfigForm vault agentId="" slug={entry.slug ?? ''} instanceKey={entry.id} name={entry.name} icon={service.icon} authMethods={methods} initialMethodId={entry.authMethodId} initialValues={entry.config} onTestChange={onTestChange} onInstalled={() => void onDone()} askCoworker={askCoworker} />
         </ServiceSetupDriverProvider>
     )
 }

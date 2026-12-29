@@ -266,7 +266,7 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
     const authTarget = s.installStatus === 'needs_auth' && (s.oauth || s.managed || s.composio) ? { oauth: s.oauth, managed: s.managed, composio: s.composio } : undefined
 
     const connect = () => {
-        if (connectsInOneClick(s.authMethods, s.installedMethodId, authTarget)) setAutoConnect({ slug: s.slug, popup: openPendingSignInPopup(s.name, t('signInPopup.connecting', { name: s.name })) })
+        if (connectsInOneClick(s.authMethods, s.installedMethodId, authTarget)) setAutoConnect({ slug: s.slug, popup: openPendingSignInPopup(s) })
         setOpen(s.slug, true)
     }
 
@@ -290,9 +290,11 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
         onDone(buildSummary(resolved, finalStatuses, resetSlugs))
     }
 
-    const advance = (nextStatuses: Record<string, CardStatus>) => {
+    // `signedIn`: the sign-in window says so and closes on its own.
+    const advance = (nextStatuses: Record<string, CardStatus>, { signedIn = false } = {}) => {
         if (submittedRef.current) return
-        dropAutoConnect()
+        if (signedIn) setAutoConnect(null)
+        else dropAutoConnect()
         if (current < last) setCurrent(c => c + 1)
         else finish(nextStatuses)
     }
@@ -448,6 +450,7 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
                             agentId={agentId}
                             slug={s.slug}
                             name={s.name}
+                            icon={s.icon}
                             authMethods={s.authMethods}
                             instanceKey={adding ? undefined : installedKeys[s.slug]}
                             newInstance={adding || (!installedKeys[s.slug] && vaultAccounts.length > 0 && !s.installStatus)}
@@ -461,7 +464,7 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
                                 setInstalledKeys(keys => ({ ...keys, [s.slug]: key }))
                                 const next = { ...statuses, [s.slug]: 'connected' as CardStatus }
                                 setStatuses(next)
-                                advance(next)
+                                advance(next, { signedIn: true })
                             }}
                         />
                     ) : status === 'computer' && computerSite ? (

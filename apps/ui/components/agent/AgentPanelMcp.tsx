@@ -19,6 +19,7 @@ import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { invalidateConnectorServices, useConnectorServices } from '@/hooks/useConnectorServices'
 import { refreshMcpServerStatuses, useMcpServerStatuses } from '@/hooks/useMcpServerStatuses'
 import type { EngineMcpServer } from '@/lib/engine/types'
+import { customMcpSignIn } from '@/lib/services/custom-mcp'
 import type { CustomMcpServer } from '@/lib/services/types'
 import { serviceIconProps } from '@/lib/services/icons'
 import { BlocksIcon, LockKeyholeIcon, PlugIcon, PlusIcon } from '@/lib/icons'
@@ -51,7 +52,6 @@ export function AgentPanelMcp({ agentId }: AgentPanelMcpProps) {
     const boxManageReason = useAgentPermissionReason('apps.connect', agentId)
     const t = useTranslations('agent.agentPanelMcp')
     const tApps = useTranslations('agent.agentPanelServices')
-    const tServices = useTranslations('services')
     const [servers, setServers] = useState<EngineMcpServer[]>([])
     // The connector store already joins every server name to the app or custom entry that owns it.
     const { map: connectors, custom, loaded: connectorsLoaded } = useConnectorServices(agentId)
@@ -165,6 +165,7 @@ export function AgentPanelMcp({ agentId }: AgentPanelMcpProps) {
                             url={view.server.signInUrl}
                             agentId={agentId}
                             serverName={view.server.name}
+                            service={customMcpSignIn(view.server)}
                             autoStart
                             pendingPopup={view.popup}
                             askCoworker={askCoworker}
@@ -248,7 +249,7 @@ export function AgentPanelMcp({ agentId }: AgentPanelMcpProps) {
                                             status={statuses.get(s.name)}
                                             statusLoading={statusesLoading}
                                             description={summaryOf(s)}
-                                            onConnect={() => setView({ mode: 'connect', server: customServer, popup: openPendingSignInPopup(customServer.displayName, tServices('signInPopup.connecting', { name: customServer.displayName })) })}
+                                            onConnect={() => setView({ mode: 'connect', server: customServer, popup: openPendingSignInPopup(customMcpSignIn(customServer)) })}
                                             onEdit={() => setView({ mode: 'edit', index: i, readOnly: false })}
                                             onRemove={() => void removeServer(s.name)}
                                             disabledReason={canManage ? undefined : boxManageReason}

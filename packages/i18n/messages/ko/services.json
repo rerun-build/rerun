@@ -146,7 +146,13 @@
         }
     },
     "signInPopup": {
-        "connecting": "{name}에 연결하는 중…",
+        "title": "{brand}와(과) {name} 연결",
+        "opening": "여는 중…",
+        "connectedTitle": "{name} 연결됨",
+        "failedTitle": "{name} 연결 안 됨",
+        "connectedUnnamed": "연결됨",
+        "failedUnnamed": "연결 안 됨",
+        "close": "닫기",
         "connected": "연결됐어요. 이 창을 닫아도 돼요.",
         "connectedAs": "연결된 계정: {account}. 이 창을 닫아도 돼요."
     },

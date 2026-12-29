@@ -146,7 +146,13 @@
         }
     },
     "signInPopup": {
-        "connecting": "{name}に接続中…",
+        "title": "{brand}を{name}に接続",
+        "opening": "開いています…",
+        "connectedTitle": "{name}を接続しました",
+        "failedTitle": "{name}を接続できませんでした",
+        "connectedUnnamed": "接続しました",
+        "failedUnnamed": "接続できませんでした",
+        "close": "閉じる",
         "connected": "接続しました。このウィンドウは閉じてかまいません。",
         "connectedAs": "{account}として接続しました。このウィンドウは閉じてかまいません。"
     },

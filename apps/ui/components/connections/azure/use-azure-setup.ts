@@ -7,12 +7,14 @@ import { usePopupClosePoll } from '@/hooks/usePopupClosePoll'
 import type { AzureAccount, AzureSubscription } from '@/lib/azure/arm'
 import type { AzureOfferModel } from '@/lib/azure/offer'
 import { useTranslations } from 'next-intl'
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 
 const RESULT_TYPES = ['azure-oauth-success', 'azure-oauth-error'] as const
 // A new resource takes about a minute to be made, a deployment a few seconds.
 const POLL_MS = 4000
 const POLL_ATTEMPTS = 60
+
+const MICROSOFT = { name: 'Microsoft', icon: '/services/microsoft.png' }
 
 export type AzurePhase = 'idle' | 'signing-in' | 'choosing' | 'creating' | 'connected'
 
@@ -45,7 +47,6 @@ export function useAzureSetup({ name, onConnected }: { name: string; onConnected
     const [models, setModels] = useState<AzureOfferModel[] | null>(null)
     const [picked, setPicked] = useState<Set<string>>(new Set())
     const [progress, setProgress] = useState<string[]>([])
-    const popupRef = useRef<Window | null>(null)
 
     const fail = (err: unknown) => setError(thrownText(err, t('setupFailed')))
 
@@ -92,7 +93,6 @@ export function useAzureSetup({ name, onConnected }: { name: string; onConnected
     }
 
     const armResult = useOAuthPopupResult<{ type: string } & Refusal>('azure-oauth', RESULT_TYPES, data => {
-        popupRef.current?.close()
         if (data.type === 'azure-oauth-success') return void afterSignIn()
         setError(errorText(data, t('signInFailed')))
         setPhase('idle')
@@ -102,14 +102,13 @@ export function useAzureSetup({ name, onConnected }: { name: string; onConnected
     const signIn = async () => {
         setError(null)
         setPhase('signing-in')
-        const pending = openPendingSignInPopup('Microsoft')
+        const pending = openPendingSignInPopup(MICROSOFT)
         armResult()
         try {
             const res = await fetch('/api/oauth/azure/start', { method: 'POST' })
             const data = await res.json()
             if (!res.ok) throw new RefusalError(data as Refusal)
-            popupRef.current = redirectPendingSignInPopup(pending, data.authorizationUrl) ?? window.open(data.authorizationUrl, 'rerun-sign-in', 'width=500,height=640,popup=yes')
-            watchPopup(popupRef.current)
+            watchPopup(redirectPendingSignInPopup(pending, data.authorizationUrl))
         } catch (err) {
             pending?.close()
             fail(err)

@@ -67,7 +67,7 @@ export function VaultAppSetup({ app, setup, onAdded, onTestChange }: { app: Vaul
         <PanelScroller className="space-y-6 p-4">
             {app.usagePrice && <VaultCreditBillingGroup price={app.usagePrice} />}
             <ServiceSetupDriverProvider value={driver}>
-                <ServiceConfigForm vault agentId="" slug={app.slug} name={app.name} authMethods={app.authMethods} onTestChange={onTestChange} onInstalled={key => void onAdded(key)} askCoworker={askCoworker} />
+                <ServiceConfigForm vault agentId="" slug={app.slug} name={app.name} icon={app.icon} authMethods={app.authMethods} onTestChange={onTestChange} onInstalled={key => void onAdded(key)} askCoworker={askCoworker} />
             </ServiceSetupDriverProvider>
         </PanelScroller>
     )

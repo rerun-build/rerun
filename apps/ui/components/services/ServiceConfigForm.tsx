@@ -28,6 +28,7 @@ type ServiceConfigFormProps = {
     // Adds another account next to the ones the coworker holds; its key comes back from the install.
     newInstance?: boolean
     name: string
+    icon?: string | null
     authMethods: AuthMethodSummary[]
     // Pre-select a method (e.g. the one a previous install used); defaults to recommended.
     initialMethodId?: string
@@ -85,10 +86,11 @@ export function connectsInOneClick(authMethods: AuthMethodSummary[], initialMeth
 // When a service offers several auth methods, a picker swaps the fields; submitting compiles
 // the selected method into engine primitives. OAuth methods surface an inline sign-in step,
 // so the form handles both credential and browser-sign-in flows end-to-end.
-export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, name, authMethods, initialMethodId, initialValues, initialAuthTarget, onInstalled, autoConnect, vault, onTestChange, signInHint, askCoworker }: ServiceConfigFormProps) {
+export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, name, icon = null, authMethods, initialMethodId, initialValues, initialAuthTarget, onInstalled, autoConnect, vault, onTestChange, signInHint, askCoworker }: ServiceConfigFormProps) {
     const t = useTranslations('services')
     const errorText = useErrorText()
     const driver = useServiceSetupDriver()
+    const service = { name, icon }
     // Null until the install allocated the new account's key, so a retry reuses it.
     const [activeKey, setActiveKey] = useState<string | null>(() => (newInstance ? null : (instanceKey ?? slug)))
     const [methodId, setMethodId] = useState(() => pickDefaultMethod(authMethods, initialMethodId).id)
@@ -258,6 +260,7 @@ export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, nam
                     url={authStep.url}
                     agentId={agentId}
                     serverName={authStep.serverName}
+                    service={service}
                     serviceKey={connectKey}
                     vaultItemId={vault ? connectKey : undefined}
                     autoStart={signInStart !== null}
@@ -300,7 +303,7 @@ export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, nam
                     agentId={agentId}
                     instanceKey={connectKey}
                     vaultItemId={vault ? connectKey : undefined}
-                    name={name}
+                    service={service}
                     onAuthorized={() => {
                         setInstalled(true)
                         onInstalled?.(connectKey, name)
@@ -325,7 +328,7 @@ export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, nam
                     vaultItemId={vault ? connectKey : undefined}
                     provider={managedStep.provider}
                     serverName={managedStep.serverName}
-                    name={name}
+                    service={service}
                     onAuthorized={() => {
                         setInstalled(true)
                         onInstalled?.(connectKey, name)
@@ -380,7 +383,7 @@ export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, nam
                     {isConnect && signInHint && <p className="text-xs text-muted-foreground">{signInHint}</p>}
 
                     {isConnect ? (
-                        <Button variant="outline" size="sm" disabled={loading || missingRequired} onClick={() => connect(openPendingSignInPopup(name, t('signInPopup.connecting', { name })))} className="w-full">
+                        <Button variant="outline" size="sm" disabled={loading || missingRequired} onClick={() => connect(openPendingSignInPopup(service))} className="w-full">
                             {loading ? <Loader2Icon className="size-3.5 animate-spin me-1.5" /> : <ExternalLinkIcon className="size-3.5 me-1.5" />}
                             {loading ? t('configForm.connecting') : t('configForm.connect')}
                         </Button>

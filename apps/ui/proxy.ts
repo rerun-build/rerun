@@ -233,6 +233,8 @@ export const config = {
          *   published host: a visitor without a session is sent to sign in, never handed one)
          * - desktop-view (the screen of a coworker in the iOS app's web view: the ticket in its
          *   fragment is the only key, there is no session to refresh nor one to provision)
+         * - app-sign-in (the window an app is connected in, before and after the provider's page: it reads
+         *   nothing of the account)
          * - rewind/ and rewind-embed (a shared Rewind, and the story the mobile app's web view draws
          *   from the year it hands over: anyone, no session)
          * - c/ (a shared coworker's page: anyone with the link, no session)
@@ -245,7 +247,7 @@ export const config = {
          *   domain: fetched by their servers, with no session)
          * Feel free to modify this pattern to include more paths.
          */
-        '/((?!_next/static|_next/image|favicon.ico|\\.well-known/|api/version|api/desktop/config|api/t/|api/files|api/llm/|api/v1/|api/host-metrics|api/edge/|api/public/|og/|render/|email/|r/|p/|rewind/|rewind-embed|c/|diagram-embed|math-embed|published-auth|desktop-view|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)',
+        '/((?!_next/static|_next/image|favicon.ico|\\.well-known/|api/version|api/desktop/config|api/t/|api/files|api/llm/|api/v1/|api/host-metrics|api/edge/|api/public/|og/|render/|email/|r/|p/|rewind/|rewind-embed|c/|diagram-embed|math-embed|published-auth|desktop-view|app-sign-in|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)',
         // The labs put back in, for the gate alone: proxy() returns before it ever reaches
         // updateSession(). The UI kit (/render/kit) and the OG renders, /render/brand and
         // /render/templates, stay out: the screenshot service captures those on every card.

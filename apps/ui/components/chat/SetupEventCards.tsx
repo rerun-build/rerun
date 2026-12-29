@@ -105,6 +105,7 @@ export function NeedsAuthCard({ agentId, slug, name }: { agentId?: string; slug:
                     agentId={agentId}
                     slug={slug}
                     name={name}
+                    icon={icon ?? null}
                     authMethods={details.authMethods}
                     initialMethodId={details.installedMethodId}
                     initialAuthTarget={{ oauth: details.oauth, managed: details.managed, composio: details.composio }}

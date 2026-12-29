@@ -146,7 +146,13 @@
         }
     },
     "signInPopup": {
-        "connecting": "מתחבר ל-{name}…",
+        "title": "חיבור {brand} ל-{name}",
+        "opening": "פותח…",
+        "connectedTitle": "{name} מחובר",
+        "failedTitle": "{name} לא מחובר",
+        "connectedUnnamed": "מחובר",
+        "failedUnnamed": "לא מחובר",
+        "close": "לסגור",
         "connected": "החיבור הושלם. אפשר לסגור את החלון הזה.",
         "connectedAs": "החיבור הושלם בתור {account}. אפשר לסגור את החלון הזה."
     },

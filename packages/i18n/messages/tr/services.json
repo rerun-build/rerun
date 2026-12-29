@@ -146,7 +146,13 @@
         }
     },
     "signInPopup": {
-        "connecting": "Bağlanılıyor: {name}…",
+        "title": "{brand} ile {name} bağlantısı",
+        "opening": "Açılıyor…",
+        "connectedTitle": "{name} bağlandı",
+        "failedTitle": "{name} bağlanamadı",
+        "connectedUnnamed": "Bağlandı",
+        "failedUnnamed": "Bağlanamadı",
+        "close": "Kapat",
         "connected": "Bağlandı. Bu pencereyi kapatabilirsiniz.",
         "connectedAs": "Bağlanan hesap: {account}. Bu pencereyi kapatabilirsiniz."
     },

@@ -146,7 +146,13 @@
         }
     },
     "signInPopup": {
-        "connecting": "Se conectează la {name}…",
+        "title": "Conectați {brand} la {name}",
+        "opening": "Se deschide…",
+        "connectedTitle": "{name} conectat",
+        "failedTitle": "{name} neconectat",
+        "connectedUnnamed": "Conectat",
+        "failedUnnamed": "Neconectat",
+        "close": "Închideți",
         "connected": "Conectat. Puteți închide această fereastră.",
         "connectedAs": "Conectat ca {account}. Puteți închide această fereastră."
     },

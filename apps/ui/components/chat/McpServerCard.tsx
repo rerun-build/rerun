@@ -24,7 +24,6 @@ type McpServerCardProps = McpRegisterCard & { agentId?: string; signInPending?: 
 // in the history follows the sign-in made since, and shows no status once the server is gone.
 export function McpServerCard({ agentId, name, url, outcome, failure, signInPending }: McpServerCardProps) {
     const t = useTranslations('chat')
-    const tServices = useTranslations('services')
     const connectors = useConnectorServices(outcome === 'saved' ? agentId : undefined)
     const { statuses, loading } = useMcpServerStatuses(outcome === 'saved' ? agentId : undefined)
     const [signIn, setSignIn] = useState<{ popup: Window | null } | null>(null)
@@ -43,6 +42,7 @@ export function McpServerCard({ agentId, name, url, outcome, failure, signInPend
     }, [agentId, outcome, connectors.loaded, loading, server, status])
 
     const displayName = server?.displayName ?? humanizeToolSegment(name)
+    const service = { name: displayName, icon: server?.icon ?? null }
     const host = server?.host ?? mcpServerHost(url)
 
     if (outcome === 'failed') {
@@ -72,7 +72,7 @@ export function McpServerCard({ agentId, name, url, outcome, failure, signInPend
                 </div>
                 <CustomMcpStatusBadge status={status} loading={loading || !connectors.loaded} />
                 {canSignIn && !signIn && (
-                    <Button size="sm" variant="outline" onClick={() => setSignIn({ popup: openPendingSignInPopup(displayName, tServices('signInPopup.connecting', { name: displayName })) })}>
+                    <Button size="sm" variant="outline" onClick={() => setSignIn({ popup: openPendingSignInPopup(service) })}>
                         <LogInIcon />
                         {t('actions.connect')}
                     </Button>
@@ -83,6 +83,7 @@ export function McpServerCard({ agentId, name, url, outcome, failure, signInPend
                     url={server.signInUrl}
                     agentId={agentId}
                     serverName={name}
+                    service={service}
                     autoStart
                     pendingPopup={signIn.popup}
                     onAuthorized={() => {

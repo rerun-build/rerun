@@ -18,6 +18,7 @@ vi.mock('next-intl', async () => {
 vi.mock('@/components/services/service-setup-driver', () => ({ useServiceSetupDriver: () => ({}) }))
 vi.mock('@/components/brand/BrandProvider', () => ({ useBrand: () => ({ name: 'Rerun' }) }))
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
+vi.mock('@/components/services/sign-in-popup', () => ({ openPendingSignInPopup: () => null }))
 
 const { ServiceConfigForm } = await import('./ServiceConfigForm')
 

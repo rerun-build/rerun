@@ -2,6 +2,7 @@ import { humanizeToolSegment } from '@/lib/chat/connector-tools'
 import type { EngineMcpServer } from '@/lib/engine/types'
 import { siteDomain } from '@/lib/onboarding/site-favicon'
 import { connectorMcpServerNames, type ServiceRegistry } from '@/lib/services/registry'
+import type { SignInService } from '@/lib/oauth/sign-in-window'
 import type { CustomMcpServer } from '@/lib/services/types'
 import type { McpTransport } from '@rerun/contracts'
 
@@ -74,6 +75,10 @@ export function brandLabel(domain: string): string {
 export function unclaimedMcpServers(servers: EngineMcpServer[], reg: ServiceRegistry): EngineMcpServer[] {
     const claimed = connectorMcpServerNames(reg)
     return servers.filter(server => server.name !== BRIDGE_SERVER_NAME && !claimed.has(server.name))
+}
+
+export function customMcpSignIn({ displayName, icon }: CustomMcpServer): SignInService {
+    return { name: displayName, icon }
 }
 
 export function toCustomMcpServer(server: EngineMcpServer, look: { displayName?: string; icon: string | null }): CustomMcpServer {

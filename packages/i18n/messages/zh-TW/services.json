@@ -146,7 +146,13 @@
         }
     },
     "signInPopup": {
-        "connecting": "正在連結 {name}…",
+        "title": "將 {brand} 連結到 {name}",
+        "opening": "正在開啟…",
+        "connectedTitle": "{name} 已連結",
+        "failedTitle": "{name} 未連結",
+        "connectedUnnamed": "已連結",
+        "failedUnnamed": "未連結",
+        "close": "關閉",
         "connected": "已連結。您可以關閉這個視窗。",
         "connectedAs": "已以 {account} 連結。您可以關閉這個視窗。"
     },

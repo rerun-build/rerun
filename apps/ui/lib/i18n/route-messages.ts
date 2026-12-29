@@ -26,6 +26,8 @@ export const ROUTE_MESSAGES = {
     coworkerShare: ['coworkerShare'],
     desktopView: ['desktop'],
     diagramEmbed: ['brain.editor.diagram'],
+    // The window an app is connected in, before and after the provider's page.
+    appSignIn: ['services.signInPopup'],
     hostUnavailable: ['managed'],
     // An organization's help center, opened by anyone.
     helpCenter: ['publicPages', 'brain.editor.diagram'],

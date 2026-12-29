@@ -30,7 +30,6 @@ type McpSignInBlockProps = McpSignInRequest & {
 // here and the agent picks up on its own, the way a suggested app does.
 export function McpSignInBlock({ agentId, name, reason, onDone, onSkip, inline }: McpSignInBlockProps) {
     const t = useTranslations('chat')
-    const tServices = useTranslations('services')
     const connectors = useConnectorServices(agentId)
     const { statuses, loading } = useMcpServerStatuses(agentId)
     const [signIn, setSignIn] = useState<{ popup: Window | null } | null>(null)
@@ -72,8 +71,9 @@ export function McpSignInBlock({ agentId, name, reason, onDone, onSkip, inline }
     }
 
     const displayName = server?.displayName ?? humanizeToolSegment(name)
+    const service = { name: displayName, icon: server?.icon ?? null }
     const subtitle = reason ?? (server?.host ? t('mcpServer.customWithHost', { host: server.host }) : t('mcpServer.custom'))
-    const startSignIn = () => setSignIn({ popup: openPendingSignInPopup(displayName, tServices('signInPopup.connecting', { name: displayName })) })
+    const startSignIn = () => setSignIn({ popup: openPendingSignInPopup(service) })
 
     return (
         <div className={cn('relative space-y-3 overflow-hidden rounded-lg border border-border bg-muted/30 p-3', !inline && 'mb-2')}>
@@ -126,6 +126,7 @@ export function McpSignInBlock({ agentId, name, reason, onDone, onSkip, inline }
                         url={server.signInUrl}
                         agentId={agentId}
                         serverName={name}
+                        service={service}
                         autoStart
                         pendingPopup={signIn.popup}
                         askCoworker={{ app: displayName, send: prompt => answer(() => onDone(prompt)) }}
