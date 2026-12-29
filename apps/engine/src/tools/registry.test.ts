@@ -364,17 +364,25 @@ describe('buildTools', () => {
     })
 
     describe('own tools on demand', () => {
-        const HELD_GROUPS = ['skillWriting', 'self', 'schedule', 'trigger', 'delegate', 'aiProviders', 'browser', 'vision', 'notify', 'hub']
+        const HELD_GROUPS = ['skillWriting', 'self', 'schedule', 'trigger', 'delegate', 'aiProviders', 'browser', 'vision', 'notify', 'hub', 'threads']
+        const THREAD_TOOLS = ['rerun_hub_list_threads', 'rerun_hub_show_conversations', 'rerun_hub_read_thread', 'rerun_hub_archive_thread']
+        // The Chief of Staff has no thread tool of its own: it reads conversations with read_conversation.
+        const FOREMAN_HELD_GROUPS = HELD_GROUPS.filter(group => group !== 'threads')
         const noFamilyOnDemand = { tools: { schedule: false, trigger: false, hub: false, paidData: false, delegate: false, aiProviders: false, browser: false, vision: false, notify: false, skills: false }, selfImprovement: { enabled: false } }
 
         it('holds back the families marked on demand, each one whole, behind the search and the call', async () => {
             const { tools, heldBackTools, close } = await buildTools(ctxWith())
             await close()
             expect(heldBackTools?.map(group => group.name)).toEqual(HELD_GROUPS)
-            for (const group of heldBackTools!.filter(group => group.name !== 'skillWriting')) {
-                expect(group.tools.map(held => held.name).sort(), group.name).toEqual([...familyTools[group.name]].sort())
+            for (const group of heldBackTools!.filter(group => group.name !== 'skillWriting' && group.name !== 'threads')) {
+                const expected = group.name === 'hub' ? familyTools.hub.filter(name => !THREAD_TOOLS.includes(name)) : familyTools[group.name]
+                expect(group.tools.map(held => held.name).sort(), group.name).toEqual([...expected].sort())
                 expect(group.description, group.name).toBe(toolCatalog().find(family => family.family === group.name)?.description)
             }
+            // RER-1638: a session id a person pastes is read from a group that says so, not from the hub's catalog.
+            const threads = heldBackTools!.find(group => group.name === 'threads')!
+            expect(threads.tools.map(held => held.name)).toEqual(THREAD_TOOLS)
+            expect(threads.description).toContain('session id')
             // A coworker reads its skills in the list, and searches for the tools that write one.
             const skillWriting = heldBackTools!.find(group => group.name === 'skillWriting')!.tools.map(held => held.name)
             expect(skillWriting).toEqual(expect.arrayContaining(['skill_create', 'skill_edit', 'skill_delete']))
@@ -549,7 +557,7 @@ describe('buildTools', () => {
             it('holds back the groups of its brief, each one whole, with the families of its own', async () => {
                 const { heldBackTools, close } = await buildTools(chiefOfStaff())
                 await close()
-                expect(heldBackTools?.map(group => group.name)).toEqual(['coworker_schedules', 'coworker_triggers', 'coworker_apps', 'shares', 'vault', 'tableViews', 'conversations', ...HELD_GROUPS])
+                expect(heldBackTools?.map(group => group.name)).toEqual(['coworker_schedules', 'coworker_triggers', 'coworker_apps', 'shares', 'vault', 'tableViews', 'conversations', ...FOREMAN_HELD_GROUPS])
                 for (const group of GROUPS) expect(heldBackTools!.find(held => held.name === group.name), group.name).toMatchObject({ description: group.description, tools: group.tools.map(name => expect.objectContaining({ name, description: `The ${name} tool.` })) })
             })
 
@@ -565,7 +573,7 @@ describe('buildTools', () => {
             it('sends every hub tool of a brief that names no group, as a hub that predates them does', async () => {
                 const { tools, heldBackTools, close } = await buildTools(chiefOfStaff(null))
                 await close()
-                expect(heldBackTools?.map(group => group.name)).toEqual(['tableViews', 'conversations', ...HELD_GROUPS])
+                expect(heldBackTools?.map(group => group.name)).toEqual(['tableViews', 'conversations', ...FOREMAN_HELD_GROUPS])
                 expect(sentToolNames(tools, heldToolsOf(heldBackTools!))).toEqual(expect.arrayContaining(['list_vault', 'upsert_trigger']))
             })
         })

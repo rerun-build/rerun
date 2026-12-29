@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import type { Actor, UserActor } from '@/app/api/_auth/access'
+
 const mocks = vi.hoisted(() => ({
     listAgentSessions: vi.fn(),
     listArchivedAgentSessions: vi.fn(),
@@ -9,6 +11,7 @@ const mocks = vi.hoisted(() => ({
     selectMaybeSingle: vi.fn(),
     resolveAgentTarget: vi.fn(),
     getSession: vi.fn(),
+    getSessionMessages: vi.fn(),
 }))
 
 vi.mock('./session-history.service', () => ({
@@ -19,13 +22,15 @@ vi.mock('./session-history.service', () => ({
 vi.mock('@/app/api/_auth/access', () => ({ workspaceActor: (workspaceId: number) => ({ kind: 'workspace', workspaceId }), assertAgentAccess: mocks.assertAgentAccess }))
 vi.mock('./conversation.service', () => ({ archiveConversation: mocks.archiveConversation, adoptEngineSession: mocks.adoptEngineSession }))
 vi.mock('./chat.service', () => ({ resolveAgentTarget: mocks.resolveAgentTarget }))
-vi.mock('@/lib/engine/client', () => ({ getSession: mocks.getSession }))
+vi.mock('@/lib/engine/client', () => ({ getSession: mocks.getSession, getSessionMessages: mocks.getSessionMessages }))
+vi.mock('@/lib/chat/engine-history', () => ({ transformEngineMessages: (messages: unknown[]) => messages }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle: mocks.selectMaybeSingle }))
 
 const { dispatchThreadHubTool, showMemberConversations } = await import('./thread-hub.service')
 
 const WORKSPACE = { kind: 'workspace', workspaceId: 7 }
+const WORKSPACE_ACTOR: Actor = { kind: 'workspace', workspaceId: 7 }
 const row = (overrides: Record<string, unknown> = {}) => ({ data: { id: 'row-1', kind: 'thread', source: 'dashboard', status: 'idle', archived_at: null, ...overrides } })
 const archive = (args: Record<string, unknown>) => dispatchThreadHubTool('agent-lea', 7, 'archive_thread', { currentSessionId: 'now', ...args })
 
@@ -173,5 +178,82 @@ describe('archive_thread', () => {
         await archive({ sessionId: 'e9' })
         expect(mocks.adoptEngineSession).toHaveBeenCalledWith('agent-lea', 'e9', 'Asked by Max', WORKSPACE)
         expect(mocks.archiveConversation).toHaveBeenCalledWith('row-9', WORKSPACE)
+    })
+})
+
+describe('read_thread', () => {
+    // Rows by the engine's id, with the row id the app copies.
+    const rows: Record<string, { id: string; owner_user_id: string | null } | undefined> = {}
+    const ANA: UserActor = { kind: 'user', userId: 'ana', workspaceId: 7, role: 'member', boxScope: 'all' }
+    const read = (args: Record<string, unknown>, caller: Actor = ANA) => dispatchThreadHubTool('agent-lea', 7, 'read_thread', { currentSessionId: 'now', ...args }, caller)
+    const said = (id: string, text: string) => ({ id, role: 'user', parts: [{ type: 'text', text }] })
+    const ROW_E1 = '16380000-0000-4000-8000-000000000001'
+
+    beforeEach(() => {
+        for (const key of Object.keys(rows)) delete rows[key]
+        mocks.getSession.mockReset()
+        mocks.selectMaybeSingle.mockImplementation(async (_client: unknown, _table: string, _columns: unknown, filter: { id?: string; engine_session_id?: string }) => {
+            const engineId = filter.id ? Object.keys(rows).find(key => rows[key]?.id === filter.id) : filter.engine_session_id
+            const row = engineId ? rows[engineId] : undefined
+            return { data: row ? { owner_user_id: row.owner_user_id, engine_session_id: engineId } : null }
+        })
+        mocks.resolveAgentTarget.mockResolvedValue({ conn: { baseUrl: 'https://engine.test' }, engineAgentId: 'lea' })
+        mocks.getSessionMessages.mockResolvedValue([said('m1', 'Draft the Q3 plan'), said('m2', 'Here it is')])
+    })
+
+    it('reads another thread word for word for the member who wrote, by the id the app copies', async () => {
+        rows.e1 = { id: ROW_E1, owner_user_id: 'ana' }
+        await expect(read({ sessionId: ROW_E1 })).resolves.toEqual({
+            sessionId: ROW_E1,
+            total: 2,
+            from: 0,
+            messages: [
+                { id: 'm1', role: 'user', text: 'Draft the Q3 plan' },
+                { id: 'm2', role: 'user', text: 'Here it is' },
+            ],
+            before: null,
+        })
+        expect(mocks.getSessionMessages).toHaveBeenCalledWith({ baseUrl: 'https://engine.test' }, 'lea', 'e1')
+        expect(mocks.resolveAgentTarget).toHaveBeenCalledWith('agent-lea', 'use', ANA)
+    })
+
+    it('reads a thread by the id rerun_hub_list_threads gives, one a teammate had with the coworker, and one another coworker opened that has no row yet', async () => {
+        rows.e1 = { id: ROW_E1, owner_user_id: null }
+        await expect(read({ sessionId: 'e1' })).resolves.toMatchObject({ sessionId: 'e1', total: 2 })
+        mocks.getSession.mockResolvedValue({ id: 'e9', title: 'Asked by Max' })
+        await expect(read({ sessionId: 'e9' })).resolves.toMatchObject({ sessionId: 'e9', total: 2 })
+        expect(mocks.getSessionMessages).toHaveBeenLastCalledWith({ baseUrl: 'https://engine.test' }, 'lea', 'e9')
+    })
+
+    // Telegram, someone of Slack who is no member, a routine, a trigger, a mail: nobody of the workspace wrote.
+    it('reads nothing for a run no member wrote, not even a thread nobody holds', async () => {
+        rows.e1 = { id: ROW_E1, owner_user_id: null }
+        await expect(read({ sessionId: 'e1' }, WORKSPACE_ACTOR)).rejects.toThrow('only in a conversation with a member')
+        await expect(read({ sessionId: ROW_E1 }, WORKSPACE_ACTOR)).rejects.toThrow('only in a conversation with a member')
+        expect(mocks.selectMaybeSingle).not.toHaveBeenCalled()
+        expect(mocks.getSessionMessages).not.toHaveBeenCalled()
+    })
+
+    it("refuses another member's thread as if it did not exist", async () => {
+        rows.e1 = { id: ROW_E1, owner_user_id: 'max' }
+        await expect(read({ sessionId: ROW_E1 })).rejects.toThrow(`No thread ${ROW_E1} of yours`)
+        await expect(read({ sessionId: 'e1' })).rejects.toThrow('No thread e1 of yours')
+        await expect(read({ sessionId: '16380000-0000-4000-8000-0000000000ff' })).rejects.toThrow('of yours')
+        mocks.getSession.mockResolvedValue(null)
+        await expect(read({ sessionId: 'gone' })).rejects.toThrow('No thread gone of yours')
+        expect(mocks.getSessionMessages).not.toHaveBeenCalled()
+    })
+
+    it('sends the thread it works in to conversation_read, by either id', async () => {
+        rows.now = { id: '16380000-0000-4000-8000-000000000002', owner_user_id: 'ana' }
+        await expect(read({ sessionId: 'now' })).rejects.toThrow(/conversation_read/)
+        await expect(read({ sessionId: '16380000-0000-4000-8000-000000000002' })).rejects.toThrow(/conversation_read/)
+    })
+
+    it('pages from the end, older pages by `before`', async () => {
+        rows.e1 = { id: ROW_E1, owner_user_id: null }
+        mocks.getSessionMessages.mockResolvedValue(Array.from({ length: 5 }, (_, index) => said(`m${index}`, `${index}`)))
+        await expect(read({ sessionId: 'e1', limit: 2 })).resolves.toMatchObject({ total: 5, from: 3, before: 3, messages: [{ id: 'm3' }, { id: 'm4' }] })
+        await expect(read({ sessionId: 'e1', limit: 2, before: 3 })).resolves.toMatchObject({ from: 1, before: 1, messages: [{ id: 'm1' }, { id: 'm2' }] })
     })
 })

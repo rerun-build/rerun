@@ -154,7 +154,14 @@ const SKILL_READING_TOOLS = new Set(['skill_read', 'skill_read_file', 'skill_lis
 const SKILL_WRITING_GROUP = 'skillWriting'
 const SKILL_WRITING_DESCRIPTION = 'Create, change, import, share and delete skills and their files, and join the skills of the company brain. For when the user asks for a skill or tells you to go ahead.'
 
-const FOREMAN_ENGINE_GROUPS: Readonly<Record<string, { description: string; names: string[] }>> = {
+// A coworker's other conversations, apart from the hub's catalog and docs: a person who pastes a session
+// id ("go on from session X") is understood only if the group says it reads them (RER-1638, a real model
+// searched the current conversation for the id instead).
+const THREAD_TOOLS = new Set(['rerun_hub_list_threads', 'rerun_hub_show_conversations', 'rerun_hub_read_thread', 'rerun_hub_archive_thread'])
+const THREADS_GROUP = 'threads'
+const THREADS_DESCRIPTION = 'Your other conversations: find one and show it as a card that reopens it, read one word for word by the session id a person pastes ("go on from session X"), archive a finished one.'
+
+const FOREMAN_ENGINE_GROUPS:Readonly<Record<string, { description: string; names: string[] }>> = {
     tableViews: { description: 'Save or delete a view of one of your tables: how it is drawn and which rows it shows, the tab the user opens and what card_table shows. For a table the user will browse.', names: ['table_view_save', 'table_view_delete'] },
     computerLink: { description: 'Offer the user to link a computer of their own to the workspace, for work that needs it.', names: ['request_computer_link'] },
     conversations: { description: 'Search and read word for word the earlier messages of this conversation, once a summary replaced them.', names: ['conversation_search', 'conversation_read'] },
@@ -229,7 +236,14 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
         if ((await listComputerViews()).some(view => offeredMacApps(view).length > 0)) add('remoteComputers', remoteMacAppTools(ctx))
     }
     if (cfg.notify) add('notify', notifyTools(ctx))
-    if (cfg.hub) add('hub', ctx.agent.config.kind === 'foreman' ? foremanHubTools(ctx) : hubTools(ctx))
+    if (cfg.hub) {
+        add('hub', ctx.agent.config.kind === 'foreman' ? foremanHubTools(ctx) : hubTools(ctx))
+        const hub = onDemand.get('hub')
+        if (hub) {
+            onDemand.set('hub', { ...hub, names: hub.names.filter(name => !THREAD_TOOLS.has(name)) })
+            onDemand.set(THREADS_GROUP, { description: THREADS_DESCRIPTION, names: [...THREAD_TOOLS] })
+        }
+    }
     if (cfg.paidData && (await paidDataOffered())) add('paidData', paidDataTools(ctx))
     // Only while an API of the Vault is attached: its credentials are added by the engine, never by a shell.
     Object.assign(tools, apiRequestTools(ctx))

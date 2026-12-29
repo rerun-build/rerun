@@ -2325,6 +2325,33 @@
             "serial": false
         },
         {
+            "name": "read_conversation",
+            "description": "Read the messages of one conversation, oldest to newest: who wrote each one, when, its text, and the tools the coworker called with their `toolCallId` (the `request.id` of a card's webhook) and a preview of their input and result (each cut at 2,000 characters). The last 50 messages by default; the answer carries `before` when older ones remain, to pass back for the page before.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "conversationId": {
+                        "type": "string",
+                        "description": "From list_conversations, search_conversations, list_pending_cards or send_message."
+                    },
+                    "before": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "Read the messages before this position, from the previous answer."
+                    },
+                    "limit": {
+                        "type": "number",
+                        "description": "Default 50, max 200."
+                    }
+                },
+                "required": [
+                    "conversationId"
+                ]
+            },
+            "kind": "hub",
+            "serial": false
+        },
+        {
             "name": "archive_conversations",
             "description": "Archive several conversations at once, up to 200, as archive_conversation does one: read them with list_conversations first and pass only those the person meant (finished ones are idle or error; one still working stops). Each comes back archived or with why it stayed. General is never archived.",
             "inputSchema": {
@@ -2648,9 +2675,10 @@
         },
         {
             "name": "conversations",
-            "description": "The coworkers' conversations and the user's own with you: find one and hand it back as a card that reopens it, or tidy them (archive, restore or delete several at once).",
+            "description": "The coworkers' conversations and the user's own with you: find one and hand it back as a card that reopens it, read one (the session id they paste is its conversationId), or tidy them (archive, restore or delete several at once).",
             "tools": [
                 "list_conversations",
+                "read_conversation",
                 "archive_conversations",
                 "restore_conversations",
                 "delete_conversations"

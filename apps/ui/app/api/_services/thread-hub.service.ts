@@ -1,7 +1,10 @@
 import { assertAgentAccess, workspaceActor, type Actor } from '@/app/api/_auth/access'
-import { getSession } from '@/lib/engine/client'
+import { isConversationId } from '@/lib/chat/conversation-id'
+import { transformEngineMessages } from '@/lib/chat/engine-history'
+import { getSession, getSessionMessages } from '@/lib/engine/client'
 import { isAutomatedSource } from '@/lib/chat/history-filter'
 import { asString, requireString } from '@/lib/mcp/args'
+import { transcriptPage } from '@/lib/mcp/transcript-view'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { SHOWN_CONVERSATIONS_MAX, agentKindPolicy, isUuid, type ConversationLink, type SessionHistoryEntry } from '@rerun/contracts'
@@ -9,7 +12,9 @@ import { resolveAgentTarget } from './chat.service'
 import { adoptEngineSession, archiveConversation } from './conversation.service'
 import { listAgentSessions, listArchivedAgentSessions, ownerFilterOf } from './session-history.service'
 
-const THREAD_TOOLS = new Set(['list_threads', 'archive_thread', 'show_conversations'])
+const THREAD_TOOLS = new Set(['list_threads', 'read_thread', 'archive_thread', 'show_conversations'])
+
+const notYours = (sessionId: string) => new Error(`No thread ${sessionId} of yours. rerun_hub_list_threads gives them.`)
 
 // Enough of the message that opened a thread to tell it from its neighbours.
 const FIRST_MESSAGE_PREVIEW = 160
@@ -18,8 +23,9 @@ export function isThreadHubTool(name: string): boolean {
     return THREAD_TOOLS.has(name)
 }
 
-// A coworker tidies its own threads, as the workspace: those of another coworker are not its to touch.
-export async function dispatchThreadHubTool(callerAgentId: string, workspaceId: number, name: string, args: Record<string, unknown>): Promise<unknown> {
+// A coworker reads and tidies its own threads, as the workspace: those of another coworker are not its to touch.
+// `caller`: who the run speaks for, a member only on a turn they wrote.
+export async function dispatchThreadHubTool(callerAgentId: string, workspaceId: number, name: string, args: Record<string, unknown>, caller: Actor = workspaceActor(workspaceId)): Promise<unknown> {
     const actor = workspaceActor(workspaceId)
     if (name === 'list_threads') return listThreads(callerAgentId, actor, args)
     if (name === 'show_conversations') {
@@ -30,6 +36,7 @@ export async function dispatchThreadHubTool(callerAgentId: string, workspaceId: 
     }
 
     const sessionId = requireString(args.sessionId, 'sessionId')
+    if (name === 'read_thread') return readThread(callerAgentId, sessionId, args, caller)
     if (sessionId === args.currentSessionId) throw new Error('This is the thread you are working in: it cannot be archived from inside.')
     const { data: row } = await selectMaybeSingle(createServiceRoleClient(), 'sessions', ['id', 'kind', 'source', 'status', 'archived_at'] as const, { agent_id: callerAgentId, engine_session_id: sessionId })
     if (row?.kind === 'general') throw new Error('General is never archived.')
@@ -38,9 +45,29 @@ export async function dispatchThreadHubTool(callerAgentId: string, workspaceId: 
     if (row && isAutomatedSource(row.source) && args.automation !== true) throw new Error('A scheduled task or a trigger opened this thread: archive it only when the person asked for exactly that, with automation: true.')
 
     const conversationId = row?.id ?? (await adoptEngineOnlyThread(callerAgentId, sessionId, actor))
-    if (!conversationId) throw new Error(`No thread ${sessionId} of yours. rerun_hub_list_threads gives them.`)
+    if (!conversationId) throw notYours(sessionId)
     await archiveConversation(conversationId, actor)
     return { sessionId, archived: true }
+}
+
+
+// A thread is named by its row (what the app copies) or by the engine's id (what rerun_hub_list_threads
+// gives). It is read for a member who wrote this turn, the coworker's threads being shared by those who
+// reach it, except one another member holds, refused as if it did not exist. A run nobody wrote (Telegram,
+// someone of Slack who is no member, a routine, a trigger, a mail) reads only its own thread.
+async function readThread(callerAgentId: string, sessionId: string, args: Record<string, unknown>, caller: Actor) {
+    if (caller.kind !== 'user') throw new Error('Another thread is read only in a conversation with a member of the workspace: here, read what was said with conversation_read.')
+    const currentSessionId = asString(args.currentSessionId)
+    const { data: target } = await selectMaybeSingle(createServiceRoleClient(), 'sessions', ['owner_user_id', 'engine_session_id'] as const, isConversationId(sessionId) ? { agent_id: callerAgentId, id: sessionId } : { agent_id: callerAgentId, engine_session_id: sessionId })
+    const engineSessionId = target?.engine_session_id || (isConversationId(sessionId) ? null : sessionId)
+    if (!engineSessionId) throw notYours(sessionId)
+    if (engineSessionId === currentSessionId) throw new Error('This is the thread you are working in: read it with conversation_read.')
+    if (target?.owner_user_id && target.owner_user_id !== caller.userId) throw notYours(sessionId)
+    const { conn, engineAgentId } = await resolveAgentTarget(callerAgentId, 'use', caller)
+    // A thread another coworker opened on this one has no row until someone opens it in the app.
+    if (!target && !(await getSession(conn, engineAgentId, engineSessionId))) throw notYours(sessionId)
+    const messages = transformEngineMessages(await getSessionMessages(conn, engineAgentId, engineSessionId))
+    return { sessionId, ...transcriptPage(messages, args) }
 }
 
 async function listThreads(agentId: string, actor: Actor, args: Record<string, unknown>) {

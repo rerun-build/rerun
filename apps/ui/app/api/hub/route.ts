@@ -114,7 +114,7 @@ export async function POST(req: Request): Promise<Response> {
                     : !isForeman && isBoardHubTool(tool)
                       ? dispatchBoardHubTool(callerAgentId, engine.workspaceId, tool, args)
                       : isThreadHubTool(tool)
-                        ? dispatchThreadHubTool(callerAgentId, engine.workspaceId, tool, args)
+                        ? dispatchThreadHubTool(callerAgentId, engine.workspaceId, tool, args, actor)
                         : isAiStatusHubTool(tool)
                           ? readRerunCredit(engine.workspaceId)
                           : dispatchHubTool(callerAgentId, tool, args, engine.workspaceId, actor),

@@ -73,9 +73,10 @@ export const FOREMAN_VAULT_TOOL_NAMES = ['list_vault', 'attach_vault_entry', 'de
 // (supportsForemanVault), like move_box: list_ai_connections reads them on every box.
 export const FOREMAN_ROUTE_TOOL_NAMES = ['set_model_routes'] as const
 
-// Tidying the conversations of the coworkers, and the person's own with the Chief of Staff, several at a
-// time, handed over only to a box that takes a brief of more than 64 tools (supportsForemanVault).
-export const FOREMAN_CONVERSATION_TOOL_NAMES = ['list_conversations', 'archive_conversations', 'restore_conversations', 'delete_conversations'] as const
+// Reading the conversations of the coworkers, and the person's own with the Chief of Staff (the one they
+// point it at by its id), and tidying them several at a time, handed over only to a box that takes a
+// brief of more than 64 tools (supportsForemanVault).
+export const FOREMAN_CONVERSATION_TOOL_NAMES = ['list_conversations', 'read_conversation', 'archive_conversations', 'restore_conversations', 'delete_conversations'] as const
 
 // The conversations the Chief of Staff found, handed back as cards the person reopens in one click. Its
 // own: the account MCP server answers assistants outside Rerun, where no card is drawn.

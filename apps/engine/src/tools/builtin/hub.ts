@@ -164,6 +164,16 @@ export function hubTools(ctx: RunContext): ToolSet {
             inputSchema: z.object({ sessionIds: z.array(z.string()).min(1).max(SHOWN_CONVERSATIONS_MAX).describe('The sessionId of each thread, from rerun_hub_list_threads.') }),
             execute: ({ sessionIds }) => call('show_conversations', { sessionIds, currentSessionId: ctx.sessionId }),
         }),
+        rerun_hub_read_thread: tool({
+            description:
+                'Read word for word another thread of yours, oldest to newest, by its session id: the one a person pasted to point you at an earlier conversation ("go on from session X", "read these sessions"), or one rerun_hub_list_threads gave. Only when a member of the workspace wrote this turn. The last 50 messages by default; pass `before` from the answer for older ones. The thread you are in is read with conversation_read.',
+            inputSchema: z.object({
+                sessionId: z.string(),
+                before: z.number().int().min(0).optional(),
+                limit: z.number().int().positive().max(200).optional(),
+            }),
+            execute: ({ sessionId, before, limit }) => call('read_thread', { sessionId, before, limit, currentSessionId: ctx.sessionId }),
+        }),
         rerun_hub_archive_thread: tool({
             description:
                 'Archive a finished thread of yours (a test, a setup, a failure dealt with): it leaves the list and never runs again until a person restores it. Never your current thread, a running one, or one a routine or trigger opened unless asked for exactly that (automation: true).',
@@ -177,7 +187,7 @@ export function hubTools(ctx: RunContext): ToolSet {
 // coworker. Its docs search is the search_docs of its brief.
 // Its threads are each member's own: archiving them is the member's, in the app. It has no cell on
 // the board to look from or move.
-const COWORKER_ONLY_HUB_TOOLS = new Set(['rerun_hub_search_docs', 'rerun_hub_list_threads', 'rerun_hub_show_conversations', 'rerun_hub_archive_thread', 'rerun_hub_board_look', 'rerun_hub_board_move'])
+const COWORKER_ONLY_HUB_TOOLS = new Set(['rerun_hub_search_docs', 'rerun_hub_list_threads', 'rerun_hub_show_conversations', 'rerun_hub_read_thread', 'rerun_hub_archive_thread', 'rerun_hub_board_look', 'rerun_hub_board_move'])
 
 export function foremanHubTools(ctx: RunContext): ToolSet {
     return Object.fromEntries(Object.entries(hubTools(ctx)).filter(([name]) => !COWORKER_ONLY_HUB_TOOLS.has(name)))

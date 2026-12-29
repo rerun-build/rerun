@@ -79,12 +79,12 @@ describe('foremanEngineBrief', () => {
     })
 
     it('hands the conversation tools, the cards that reopen one included, only to a box past the 64 tools, on demand together', () => {
-        const tidying = ['list_conversations', 'show_conversations', 'archive_conversations', 'restore_conversations', 'delete_conversations']
+        const conversationTools = ['list_conversations', 'show_conversations', 'read_conversation', 'archive_conversations', 'restore_conversations', 'delete_conversations']
         expect(brief.tools.map(tool => tool.name)).not.toContain('archive_conversations')
         const updated = foremanEngineBrief(state, { vault: true })
-        expect(updated.tools.map(tool => tool.name)).toEqual(expect.arrayContaining(tidying))
-        expect(updated.toolsOnDemand?.find(group => group.name === 'conversations')?.tools).toEqual(tidying)
-        expect(tidying.filter(name => !FOREMAN_ENGINE_HUB_TOOL_NAMES.has(name))).toEqual([])
+        expect(updated.tools.map(tool => tool.name)).toEqual(expect.arrayContaining(conversationTools))
+        expect(updated.toolsOnDemand?.find(group => group.name === 'conversations')?.tools).toEqual(conversationTools)
+        expect(conversationTools.filter(name => !FOREMAN_ENGINE_HUB_TOOL_NAMES.has(name))).toEqual([])
     })
 
     it('hands move_box only to a box past the 64 tools, among the Box tools on demand', () => {
