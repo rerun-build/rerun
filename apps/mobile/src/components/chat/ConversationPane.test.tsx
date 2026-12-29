@@ -167,6 +167,7 @@ jest.mock('@/components/ui/NativeMenu', () => {
 // The hardware Return key sends as the Send button does, without a press of its own to wrap in act():
 // the test sends several times while the files are still on their way.
 jest.mock('@/chat/composer-paste', () => ({
+    ...jest.requireActual('@/chat/composer-paste'),
     addPasteImagesListener: () => () => {},
     addHardwareReturnListener: (listener: () => void) => {
         mockReturnKey.press = listener

@@ -1,8 +1,9 @@
 import { pendingQuestions, serializeAnswers } from '@rerun/contracts'
-import { useRef, useState, type ReactNode } from 'react'
+import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react'
 import { Alert, Pressable, TextInput, View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
+import { addPasteImagesListener, PASTE_TARGET_TEST_ID } from '@/chat/composer-paste'
 import { AppText } from '@/components/ui/AppText'
 import { Icon } from '@/components/ui/Icon'
 import * as Haptics from '@/lib/haptics'
@@ -11,7 +12,7 @@ import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing } from '@/theme/tokens'
 
 import { AttachmentStrip } from '../AttachmentStrip'
-import { attachFailureMessage, oneAfterAnother, type ComposerAttachment } from '../attachments'
+import { attachFailureMessage, imageAttachment, oneAfterAnother, type ComposerAttachment } from '../attachments'
 import { AttachMenu, RoundButton } from '../ComposerControls'
 import { Markdown } from '../Markdown'
 import { useAttachmentPicker } from '../useAttachmentPicker'
@@ -58,11 +59,23 @@ function OptionRow({ index, label, description, selected, multiple, onPress }: {
     )
 }
 
-function AnswerInput({ value, onChangeText, onSubmit, placeholder, last, autoFocus }: { value: string; onChangeText: (text: string) => void; onSubmit: () => void; placeholder: string; last: boolean; autoFocus?: boolean }) {
+// The composer steps aside while a question waits, so the card's field takes the screenshots pasted into it.
+function AnswerInput({ value, onChangeText, onSubmit, onPasteImages, placeholder, last, autoFocus }: { value: string; onChangeText: (text: string) => void; onSubmit: () => void; onPasteImages?: (uris: string[]) => void; placeholder: string; last: boolean; autoFocus?: boolean }) {
     const t = useTranslations('mobileHitl.question')
     const theme = useTheme()
     const [focused, setFocused] = useState(false)
-    return <TextInput value={value} onChangeText={onChangeText} onSubmitEditing={onSubmit} submitBehavior="submit" returnKeyType={last ? 'send' : 'next'} multiline autoFocus={autoFocus} placeholder={placeholder} placeholderTextColor={theme.mutedForeground} accessibilityLabel={t('yourAnswer')} testID="hitl-answer" onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} style={{ flex: 1, minHeight: 48, maxHeight: 160, paddingHorizontal: spacing.md, paddingTop: spacing.md, paddingBottom: spacing.md, borderRadius: radius.md, borderCurve: 'continuous', ...fieldOutline(theme, { focused }), backgroundColor: theme.background, color: theme.foreground, fontFamily: fonts.regular, fontSize: 16 }} />
+    const takesImages = Boolean(onPasteImages)
+    const onPasted = useEffectEvent((uris: string[]) => onPasteImages?.(uris))
+    useEffect(() => {
+        if (!focused || !takesImages) return
+        return addPasteImagesListener(onPasted)
+    }, [focused, takesImages])
+    return (
+        // Not collapsable: flattened by Fabric, the view would not be the field's native ancestor the paste looks for.
+        <View testID={PASTE_TARGET_TEST_ID} collapsable={false} style={{ flex: 1 }}>
+            <TextInput value={value} onChangeText={onChangeText} onSubmitEditing={onSubmit} submitBehavior="submit" returnKeyType={last ? 'send' : 'next'} multiline autoFocus={autoFocus} placeholder={placeholder} placeholderTextColor={theme.mutedForeground} accessibilityLabel={t('yourAnswer')} testID="hitl-answer" onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} style={{ flex: 1, minHeight: 48, maxHeight: 160, paddingHorizontal: spacing.md, paddingTop: spacing.md, paddingBottom: spacing.md, borderRadius: radius.md, borderCurve: 'continuous', ...fieldOutline(theme, { focused }), backgroundColor: theme.background, color: theme.foreground, fontFamily: fonts.regular, fontSize: 16 }} />
+        </View>
+    )
 }
 
 // The web's "Something else" row: a pencil and a label until it is tapped, then the field itself.
@@ -164,7 +177,14 @@ export function QuestionWidget({ pending, onAnswer, onDismiss, upload, transcrib
         if (!questions[at].multiple) setAnswers(withAnswer(at, { ...EMPTY, files: answerAt(at).files }))
     }
 
-    const type = (at: number, typed: string) => setAnswers(withAnswer(at, { ...answerAt(at), typed }))
+    // Both functional: a paste of an image and its text hands both over before the card draws again.
+    const type = (at: number, typed: string) => setAnswers(current => current.map((value, step) => (step === at ? { ...value, typed } : value)))
+
+    const pasteImages = (at: number, uris: string[]) => {
+        const current = answerAt(at).files
+        const files = picker.keepFitting(current, uris.map((uri, offset) => imageAttachment(uri, current.length + offset)))
+        setAnswers(all => all.map((value, step) => (step === at ? { ...value, files } : value)))
+    }
 
     const skip = () => {
         setOpen(index, false)
@@ -205,7 +225,7 @@ export function QuestionWidget({ pending, onAnswer, onDismiss, upload, transcrib
                     const answer = answerAt(at)
                     const live = recorder.status !== 'idle' && at === recordingAt.current ? recorder.status : null
                     const input = (placeholder: string, autoFocus?: boolean) =>
-                        live ? <VoiceRecorderBar status={live} error={recorder.error} getLiveState={recorder.getLiveState} /> : <AnswerInput value={answer.typed} onChangeText={text => type(at, text)} onSubmit={() => advance(answers, at)} placeholder={placeholder} last={at === questions.length - 1} autoFocus={autoFocus} />
+                        live ? <VoiceRecorderBar status={live} error={recorder.error} getLiveState={recorder.getLiveState} /> : <AnswerInput value={answer.typed} onChangeText={text => type(at, text)} onSubmit={() => advance(answers, at)} onPasteImages={upload && !sending ? uris => pasteImages(at, uris) : undefined} placeholder={placeholder} last={at === questions.length - 1} autoFocus={autoFocus} />
                     return (
                         <>
                             <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm, paddingRight: spacing.xl }}>

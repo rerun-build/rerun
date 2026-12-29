@@ -13,12 +13,15 @@ import { fitAttachments, imageAttachment, libraryAttachment, MAX_ATTACHMENTS, ty
 export function useAttachmentPicker(attachments: ComposerAttachment[], onChange: (next: ComposerAttachment[]) => void) {
     const t = useTranslations('mobileChat.composer')
 
-    const add = (added: ComposerAttachment[]) => {
-        const { attachments: next, tooBig, noRoom } = fitAttachments(attachments, added)
+    // For a list other than the one the hook was given: the answer to another step of a question.
+    const keepFitting = (current: ComposerAttachment[], added: ComposerAttachment[]) => {
+        const { attachments: next, tooBig, noRoom } = fitAttachments(current, added)
         if (tooBig.length > 0) Alert.alert(t('tooLargeTitle', { count: tooBig.length }), t('tooLargeBody', { files: tooBig.map(file => file.name).join(', '), megabytes: MAX_UPLOAD_FILE_BYTES / 1024 / 1024 }))
         if (noRoom.length > 0) Alert.alert(t('tooManyTitle'), t('tooManyBody', { max: MAX_ATTACHMENTS, files: noRoom.map(file => file.name).join(', ') }))
-        onChange(next)
+        return next
     }
+
+    const add = (added: ComposerAttachment[]) => onChange(keepFitting(attachments, added))
 
     const pickPhotos = async () => {
         const room = MAX_ATTACHMENTS - attachments.length
@@ -43,5 +46,5 @@ export function useAttachmentPicker(attachments: ComposerAttachment[], onChange:
         if (result && !result.canceled) add(result.assets.map(asset => ({ uri: asset.uri, name: asset.name, mimeType: asset.mimeType ?? 'application/octet-stream', size: asset.size })))
     }
 
-    return { add, pickPhotos, takePhoto, pickFiles }
+    return { add, keepFitting, pickPhotos, takePhoto, pickFiles }
 }

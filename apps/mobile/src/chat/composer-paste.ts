@@ -6,6 +6,9 @@ declare class ComposerPasteModule extends NativeModule<{ onPasteImages: (event: 
 // Only in a binary built with it: elsewhere a pasted image is ignored, as before.
 const ComposerPaste = requireOptionalNativeModule<ComposerPasteModule>('ComposerPaste')
 
+// The testID the shipped binary looks for on a text field's ancestors: a field under it takes pasted images.
+export const PASTE_TARGET_TEST_ID = 'composer-input'
+
 // The images pasted into the composer, as JPEG files on the phone.
 export function addPasteImagesListener(listener: (uris: string[]) => void): () => void {
     if (!ComposerPaste) return () => {}

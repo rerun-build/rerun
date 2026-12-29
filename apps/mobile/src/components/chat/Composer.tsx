@@ -3,7 +3,7 @@ import { type ReactNode, type Ref, useEffect, useEffectEvent, useImperativeHandl
 import { Platform, StyleSheet, Text, TextInput, View, type TextInputInstance } from 'react-native'
 import { useTranslations } from 'use-intl'
 
-import { addHardwareReturnListener, addPasteImagesListener } from '@/chat/composer-paste'
+import { addHardwareReturnListener, addPasteImagesListener, PASTE_TARGET_TEST_ID } from '@/chat/composer-paste'
 import { useGlassStyle } from '@/components/ui/GlassButton'
 import { GlassSurface } from '@/components/ui/GlassSurface'
 import * as Haptics from '@/lib/haptics'
@@ -230,7 +230,7 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
                                 </Text>
                             )}
                             {/* Emptied from code after a send, iOS still measures the text it held: a fixed height while empty brings it back to one line. */}
-                            <TextInput ref={input} value={value} onChangeText={changeText} onSelectionChange={event => setCaret(event.nativeEvent.selection.end)} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} autoFocus={autoFocus} multiline accessibilityLabel={placeholder} testID="composer-input" style={[inputText, { minHeight: expanded ? 44 : CONTROL, maxHeight: 132, color: theme.foreground }, value.length === 0 && { height: expanded ? 44 : CONTROL }]} />
+                            <TextInput ref={input} value={value} onChangeText={changeText} onSelectionChange={event => setCaret(event.nativeEvent.selection.end)} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} autoFocus={autoFocus} multiline accessibilityLabel={placeholder} testID={PASTE_TARGET_TEST_ID} style={[inputText, { minHeight: expanded ? 44 : CONTROL, maxHeight: 132, color: theme.foreground }, value.length === 0 && { height: expanded ? 44 : CONTROL }]} />
                         </View>
                     ) : (
                         <VoiceRecorderBar status={recorder.status} error={recorder.error} getLiveState={recorder.getLiveState} />
