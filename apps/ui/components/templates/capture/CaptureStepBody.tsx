@@ -44,6 +44,8 @@ export function CaptureStepBody({ step, flow }: { step: CaptureStep; flow: Captu
                 onToggleFiles={flow.toggleFiles}
                 onApprove={flow.setApproval}
                 onSetupChange={flow.setSetup}
+                chiefOfStaffSetup={flow.chiefOfStaffSetup}
+                onChiefOfStaffSetupChange={flow.setChiefOfStaffSetup}
             />
         )
     }

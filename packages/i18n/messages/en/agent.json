@@ -55,6 +55,7 @@
         "agentPanelTools.capabilities.self.label": "A capability the coworker can be given: improving its own instructions and setup.",
         "agentPanelTriggers.paused": "Lowercase badge on a disabled trigger.",
         "agentPanelTriggers.summary": "{methods} lists the HTTP methods (POST, GET/POST). {count} is how many times the trigger URL was called.",
+        "agentSetupFields.chiefOfStaff.label": "Yes/No question asked to an organization writing a template: whether the Chief of Staff of the workspaces it goes to gets install instructions.",
         "agentSetupFields.needsSetup.label": "Yes/No question asked to a template author.",
         "agentSheetChat.replyPlaceholder": "Composer placeholder inside a conversation; {title} is the conversation's title.",
         "agentSheetChat.startedBy": "Banner over a conversation another coworker started; {name} is that coworker.",
@@ -1297,6 +1298,11 @@
         "needsSetup": {
             "label": "Does this coworker need to be configured after install?",
             "helper": "Answer once. Whoever installs this coworker sees the result, so an unanswered coworker cannot be published."
+        },
+        "chiefOfStaff": {
+            "label": "Should the Chief of Staff follow install instructions?",
+            "helper": "Sent as its first message in each workspace this template is installed in.",
+            "instructionsHelper": "Written to the Chief of Staff: it reads them and welcomes the person step by step."
         },
         "instructions": {
             "label": "Install instructions",

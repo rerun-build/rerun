@@ -1180,6 +1180,11 @@
             "label": "Muss dieser Coworker nach der Installation konfiguriert werden?",
             "helper": "Einmal beantworten. Wer diesen Coworker installiert, sieht das Ergebnis, deshalb kann ein unbeantworteter Coworker nicht veröffentlicht werden."
         },
+        "chiefOfStaff": {
+            "label": "Soll der Chief of Staff Installationsanweisungen befolgen?",
+            "helper": "Wird als erste Nachricht in jedem Workspace gesendet, in dem diese Vorlage installiert wird.",
+            "instructionsHelper": "An den Chief of Staff gerichtet: Er liest sie und begrüßt die Person Schritt für Schritt."
+        },
         "instructions": {
             "label": "Installationsanleitung",
             "helper": "An den Coworker geschrieben, nicht an den Nutzer: Er liest sie und führt ihn im Chat durch.",

@@ -248,6 +248,7 @@
             "flaggedKept": "認証情報を含むと思われるファイル{total}件のうち、{kept}件がまだ含まれています。これらはアーカイブに含まれて配布されます。",
             "flaggedOut": "{count, plural, other {#件のファイル}}が認証情報を含んでいるようです。これらはアーカイブから除外されます。",
             "install": "インストール",
+            "chiefOfStaff": "Chief of Staff",
             "filesGroup": "ファイル",
             "hideFolder": "フォルダを隠す",
             "showFolder": "フォルダを表示",

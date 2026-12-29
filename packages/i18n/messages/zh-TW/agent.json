@@ -1180,6 +1180,11 @@
             "label": "這位同事安裝後需要設定嗎？",
             "helper": "只需回答一次。安裝這位同事的人會看到結果，因此尚未回答的同事無法發布。"
         },
+        "chiefOfStaff": {
+            "label": "Chief of Staff 是否要遵循安裝說明？",
+            "helper": "會在安裝此範本的每個工作區中，作為其第一則訊息傳送。",
+            "instructionsHelper": "這是寫給 Chief of Staff 的內容：它會閱讀這些說明，並逐步歡迎使用者。"
+        },
         "instructions": {
             "label": "安裝說明",
             "helper": "這是寫給同事看的，不是寫給使用者：同事會讀取內容，並在聊天中一步步引導使用者。",

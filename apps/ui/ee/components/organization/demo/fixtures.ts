@@ -143,10 +143,10 @@ export const API_KEYS: OrganizationApiKeyEntry[] = [
 const saved = (coworkers: Coworker[]): ConsoleTemplate['coworkers'] => coworkers.map(({ id, name, look }) => ({ id, name, look }))
 
 export const TEMPLATES: ConsoleTemplate[] = [
-    { id: 'front-desk', name: 'Front desk team', description: 'Answers calls and messages, books appointments and sends the reminders.', coworkers: saved(WORKSPACES[0].coworkers.slice(0, 2)), source: { id: 1, name: 'Dental clinic' }, reach: { kind: 'all' }, installCount: 4, capturedAt: daysAgo(50, 10) },
-    { id: 'reviews', name: 'Review booster', description: 'Asks happy customers for a review and answers every new one the same day.', coworkers: saved(WORKSPACES[0].coworkers.slice(2)), source: { id: 1, name: 'Dental clinic' }, reach: { kind: 'chosen', workspaceIds: [1, 2, 4] }, installCount: 3, capturedAt: daysAgo(42, 15) },
-    { id: 'leads', name: 'Lead follow-up', description: 'Replies to every new lead within minutes and books the first visit.', coworkers: saved(WORKSPACES[2].coworkers.slice(0, 2)), source: { id: 3, name: 'Real estate agency' }, reach: { kind: 'all' }, installCount: 2, capturedAt: daysAgo(23) },
-    { id: 'intake', name: 'Client intake', description: 'Collects the documents a new file needs and keeps them in order.', coworkers: saved(WORKSPACES[4].coworkers), source: { id: 5, name: 'Law firm' }, reach: { kind: 'internal' }, installCount: 0, capturedAt: daysAgo(9, 11) },
+    { id: 'front-desk', name: 'Front desk team', description: 'Answers calls and messages, books appointments and sends the reminders.', coworkers: saved(WORKSPACES[0].coworkers.slice(0, 2)), source: { id: 1, name: 'Dental clinic' }, reach: { kind: 'all' }, installCount: 4, capturedAt: daysAgo(50, 10), chiefOfStaffInstall: null },
+    { id: 'reviews', name: 'Review booster', description: 'Asks happy customers for a review and answers every new one the same day.', coworkers: saved(WORKSPACES[0].coworkers.slice(2)), source: { id: 1, name: 'Dental clinic' }, reach: { kind: 'chosen', workspaceIds: [1, 2, 4] }, installCount: 3, capturedAt: daysAgo(42, 15), chiefOfStaffInstall: null },
+    { id: 'leads', name: 'Lead follow-up', description: 'Replies to every new lead within minutes and books the first visit.', coworkers: saved(WORKSPACES[2].coworkers.slice(0, 2)), source: { id: 3, name: 'Real estate agency' }, reach: { kind: 'all' }, installCount: 2, capturedAt: daysAgo(23), chiefOfStaffInstall: null },
+    { id: 'intake', name: 'Client intake', description: 'Collects the documents a new file needs and keeps them in order.', coworkers: saved(WORKSPACES[4].coworkers), source: { id: 5, name: 'Law firm' }, reach: { kind: 'internal' }, installCount: 0, capturedAt: daysAgo(9, 11), chiefOfStaffInstall: null },
 ]
 
 export const ACCESS: WorkspaceSettings = DEFAULT_WORKSPACE_SETTINGS

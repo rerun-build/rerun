@@ -248,6 +248,7 @@
             "flaggedKept": "{total} 个疑似包含凭据的文件中，仍有 {kept} 个被包含在内。它们会随归档一起带走。",
             "flaggedOut": "{count, plural, other {# 个文件}}疑似包含凭据。它们不会被放入归档。",
             "install": "安装",
+            "chiefOfStaff": "Chief of Staff",
             "filesGroup": "文件",
             "hideFolder": "隐藏文件夹",
             "showFolder": "显示文件夹",

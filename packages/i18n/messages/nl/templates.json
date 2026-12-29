@@ -248,6 +248,7 @@
             "flaggedKept": "{kept} van {total} bestanden die inloggegevens lijken te bevatten, zitten er nog in. Ze reizen mee in het archief.",
             "flaggedOut": "{count, plural, one {# bestand lijkt} other {# bestanden lijken}} inloggegevens te bevatten. Ze blijven buiten het archief.",
             "install": "Installatie",
+            "chiefOfStaff": "Chief of Staff",
             "filesGroup": "Bestanden",
             "hideFolder": "Map verbergen",
             "showFolder": "Map tonen",

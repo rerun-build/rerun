@@ -14,14 +14,15 @@ import { useConsoleChange } from './useConsoleChange'
 import { useConsoleData } from './useConsoleData'
 
 // A capture under way: into a new template once named, or into one that exists again.
-type Capturing = { kind: 'new'; template: NewTemplate } | { kind: 'again'; templateId: string; workspaceId: number }
+type Capturing = { kind: 'new'; template: NewTemplate } | { kind: 'again'; templateId: string; workspaceId: number; chiefOfStaffInstall: string | null }
 
 function captureActions(capturing: Capturing): CaptureActions {
     const workspaceId = capturing.kind === 'new' ? capturing.template.workspaceId : capturing.workspaceId
     return {
         listSources: () => listOrganizationCaptureSourcesAction(workspaceId),
         plan: ({ spaceId, agentIds }) => planOrganizationCaptureAction({ workspaceId, spaceId, agentIds }),
-        capture: ({ selections }) => (capturing.kind === 'new' ? createOrganizationTemplateAction({ ...capturing.template, selections }) : recaptureOrganizationTemplateAction(capturing.templateId, { selections })),
+        capture: ({ selections, chiefOfStaffInstall }) => (capturing.kind === 'new' ? createOrganizationTemplateAction({ ...capturing.template, selections, chiefOfStaffInstall }) : recaptureOrganizationTemplateAction(capturing.templateId, { selections, chiefOfStaffInstall })),
+        chiefOfStaff: { install: capturing.kind === 'again' ? capturing.chiefOfStaffInstall : null },
     }
 }
 
@@ -43,7 +44,7 @@ export function TemplatesScreen({ initial }: { initial: OrganizationTemplates })
                     const undo = expect(current => ({ ...current, templates: current.templates.map(other => (other.id === template.id ? { ...other, reach } : other)) }))
                     void change(() => setOrganizationTemplateReachAction(template.id, reach), undo)
                 }}
-                onRecapture={template => template.source && setCapturing({ kind: 'again', templateId: template.id, workspaceId: template.source.id })}
+                onRecapture={template => template.source && setCapturing({ kind: 'again', templateId: template.id, workspaceId: template.source.id, chiefOfStaffInstall: template.chiefOfStaffInstall })}
                 onDelete={template => {
                     const undo = expect(current => ({ ...current, templates: current.templates.filter(other => other.id !== template.id) }))
                     void change(() => deleteOrganizationTemplateAction(template.id), undo)

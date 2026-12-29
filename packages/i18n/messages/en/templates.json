@@ -281,6 +281,7 @@
             "flaggedKept": "{kept} of {total} files that look like they carry a credential are still included. They will travel inside the archive.",
             "flaggedOut": "{count, plural, one {# file} other {# files}} look like they carry a credential. They stay out of the archive.",
             "install": "Install",
+            "chiefOfStaff": "Chief of Staff",
             "filesGroup": "Files",
             "hideFolder": "Hide the folder",
             "showFolder": "Show the folder",

@@ -248,6 +248,7 @@
             "flaggedKept": "{kept} trên {total} tệp có vẻ chứa thông tin xác thực vẫn được đưa vào. Chúng sẽ đi cùng bản lưu trữ.",
             "flaggedOut": "{count, plural, other {# tệp}} có vẻ chứa thông tin xác thực. Chúng không được đưa vào bản lưu trữ.",
             "install": "Cài đặt",
+            "chiefOfStaff": "Chief of Staff",
             "filesGroup": "Tệp",
             "hideFolder": "Ẩn thư mục",
             "showFolder": "Hiện thư mục",

@@ -248,6 +248,7 @@
             "flaggedKept": "{kept} von {total} Dateien, die nach Zugangsdaten aussehen, sind noch enthalten. Sie reisen im Archiv mit.",
             "flaggedOut": "{count, plural, one {# Datei sieht} other {# Dateien sehen}} nach Zugangsdaten aus. Sie bleiben außerhalb des Archivs.",
             "install": "Installation",
+            "chiefOfStaff": "Chief of Staff",
             "filesGroup": "Dateien",
             "hideFolder": "Ordner ausblenden",
             "showFolder": "Ordner anzeigen",

@@ -1180,6 +1180,11 @@
             "label": "Moet deze coworker na installatie worden ingesteld?",
             "helper": "Eén keer beantwoorden. Wie deze coworker installeert, ziet het resultaat, dus een coworker zonder antwoord kan niet worden gepubliceerd."
         },
+        "chiefOfStaff": {
+            "label": "Moet de Chief of Staff installatie-instructies volgen?",
+            "helper": "Wordt als eerste bericht verstuurd in elke workspace waarin deze template is geïnstalleerd.",
+            "instructionsHelper": "Geschreven voor de Chief of Staff: die leest ze en verwelkomt de persoon stap voor stap."
+        },
         "instructions": {
             "label": "Installatie-instructies",
             "helper": "Geschreven voor de coworker, niet voor de gebruiker: hij leest dit en loodst de gebruiker er in de chat doorheen.",

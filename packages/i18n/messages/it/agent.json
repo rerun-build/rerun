@@ -1180,6 +1180,11 @@
             "label": "Questo coworker va configurato dopo l'installazione?",
             "helper": "Rispondi una volta. Chi installa questo coworker vede il risultato, quindi un coworker senza risposta non può essere pubblicato."
         },
+        "chiefOfStaff": {
+            "label": "Il Chief of Staff deve seguire le istruzioni di installazione?",
+            "helper": "Viene inviato come primo messaggio in ogni workspace in cui è installato questo template.",
+            "instructionsHelper": "Scritte per il Chief of Staff: le legge e accoglie la persona passo dopo passo."
+        },
         "instructions": {
             "label": "Istruzioni di installazione",
             "helper": "Scritte per il coworker, non per l'utente: le legge e guida la persona passo passo in chat.",

@@ -248,6 +248,7 @@
             "flaggedKept": "{kept} din {total} fișiere care par să conțină date de acces sunt încă incluse. Vor călători în arhivă.",
             "flaggedOut": "{count, plural, one {# fișier pare să conțină date de acces. Rămâne în afara arhivei.} few {# fișiere par să conțină date de acces. Rămân în afara arhivei.} other {# de fișiere par să conțină date de acces. Rămân în afara arhivei.}}",
             "install": "Instalare",
+            "chiefOfStaff": "Chief of Staff",
             "filesGroup": "Fișiere",
             "hideFolder": "Ascundeți dosarul",
             "showFolder": "Afișați dosarul",

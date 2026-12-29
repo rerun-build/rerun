@@ -17,6 +17,8 @@ const selectionsSchema = z
     .array(z.object({ agentRowId: z.guid(), exclude: z.array(z.string()).default([]), setup: captureSetupSchema.optional() }))
     .min(1, 'selectAtLeastOneCoworker')
     .max(20)
+// The Chief of Staff's install instructions, null for none: left out by a capture that does not ask.
+const chiefOfStaffInstallSchema = z.string().max(20_000).nullable().optional()
 const planSchema = z.object({ workspaceId: workspaceIdSchema, spaceId: z.guid(), agentIds: z.array(z.guid()).min(1, 'selectAtLeastOneCoworker').max(20) })
 
 export async function listOrganizationTemplatesAction(): Promise<Result<OrganizationTemplates>> {
@@ -74,23 +76,23 @@ export async function planOrganizationCaptureAction(input: { workspaceId: number
     }
 }
 
-const newTemplateSchema = z.object({ name: templateNameSchema, description: templateDescriptionSchema.default(''), workspaceId: workspaceIdSchema, selections: selectionsSchema })
+const newTemplateSchema = z.object({ name: templateNameSchema, description: templateDescriptionSchema.default(''), workspaceId: workspaceIdSchema, selections: selectionsSchema, chiefOfStaffInstall: chiefOfStaffInstallSchema })
 
 export async function createOrganizationTemplateAction(input: z.input<typeof newTemplateSchema>): Promise<Result<{ captured: number; warnings: string[] }>> {
     try {
         const ctx = await requireActiveOrganization()
-        const { name, description, workspaceId, selections } = newTemplateSchema.parse(input)
-        const created = await createOrganizationTemplate(ctx, { name, description, reach: { kind: 'internal' }, capture: { workspaceId, selections } })
+        const { name, description, workspaceId, selections, chiefOfStaffInstall } = newTemplateSchema.parse(input)
+        const created = await createOrganizationTemplate(ctx, { name, description, reach: { kind: 'internal' }, capture: { workspaceId, selections }, chiefOfStaffInstall })
         return { ok: true, captured: created.coworkers.length, warnings: created.warnings }
     } catch (err) {
         return failureOf(err, 'captureCoworkersFailed')
     }
 }
 
-export async function recaptureOrganizationTemplateAction(templateId: string, input: { selections: z.input<typeof selectionsSchema> }): Promise<Result<{ captured: number; warnings: string[] }>> {
+export async function recaptureOrganizationTemplateAction(templateId: string, input: { selections: z.input<typeof selectionsSchema>; chiefOfStaffInstall?: string | null }): Promise<Result<{ captured: number; warnings: string[] }>> {
     try {
         const ctx = await requireActiveOrganization()
-        const recaptured = await recaptureOrganizationTemplate(ctx, templateIdSchema.parse(templateId), { selections: selectionsSchema.parse(input.selections) })
+        const recaptured = await recaptureOrganizationTemplate(ctx, templateIdSchema.parse(templateId), { selections: selectionsSchema.parse(input.selections), chiefOfStaffInstall: chiefOfStaffInstallSchema.parse(input.chiefOfStaffInstall) })
         return { ok: true, captured: recaptured.coworkers.length, warnings: recaptured.warnings }
     } catch (err) {
         return failureOf(err, 'captureCoworkersFailed')
@@ -144,7 +146,7 @@ export async function planWorkspaceCaptureAction(input: { spaceId: string; agent
     }
 }
 
-const savedTemplateSchema = newTemplateSchema.omit({ workspaceId: true })
+const savedTemplateSchema = newTemplateSchema.omit({ workspaceId: true, chiefOfStaffInstall: true })
 
 export async function saveWorkspaceTemplateAction(input: z.input<typeof savedTemplateSchema>): Promise<Result<{ captured: number; warnings: string[] }>> {
     try {

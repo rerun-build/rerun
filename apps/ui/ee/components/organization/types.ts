@@ -84,6 +84,8 @@ export type ConsoleTemplate = {
     reach: TemplateReach
     installCount: number
     capturedAt: string
+    // The install instructions of the Chief of Staff, null when it is asked nothing.
+    chiefOfStaffInstall: string | null
 }
 
 // One word for where a workspace stands: what its organization did to it, then its machine, then its

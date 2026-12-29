@@ -248,6 +248,7 @@
             "flaggedKept": "인증 정보가 있어 보이는 파일 {total}개 중 {kept}개가 아직 포함되어 있어요. 아카이브에 함께 들어가요.",
             "flaggedOut": "{count, plural, other {파일 #개}}에 인증 정보가 있어 보여요. 아카이브에서 제외돼요.",
             "install": "설치",
+            "chiefOfStaff": "Chief of Staff",
             "filesGroup": "파일",
             "hideFolder": "폴더 숨기기",
             "showFolder": "폴더 보기",

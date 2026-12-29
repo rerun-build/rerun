@@ -27,6 +27,9 @@ export type CaptureFlow = {
     setApproval: (agentRowId: string, next: boolean) => void
     setups: Record<string, AgentSetupDraft>
     setSetup: (agentRowId: string, next: AgentSetupDraft) => void
+    // Null where the capture asks nothing of the Chief of Staff.
+    chiefOfStaffSetup: AgentSetupDraft | null
+    setChiefOfStaffSetup: (next: AgentSetupDraft) => void
     approvedCount: number
     allApproved: boolean
     warnings: string[]
@@ -52,6 +55,7 @@ export function useCaptureFlow(actions: CaptureActions): CaptureFlow {
     const [excluded, setExcluded] = React.useState<Record<string, string[]>>({})
     const [approved, setApproved] = React.useState<Record<string, boolean>>({})
     const [setups, setSetups] = React.useState<Record<string, AgentSetupDraft>>({})
+    const [chiefOfStaffSetup, setChiefOfStaffSetup] = React.useState<AgentSetupDraft | null>(() => (actions.chiefOfStaff ? { required: !!actions.chiefOfStaff.install, prompt: actions.chiefOfStaff.install ?? '' } : null))
     const [warnings, setWarnings] = React.useState<string[]>([])
     const [loadingSpaces, setLoadingSpaces] = React.useState(true)
     const [busy, setBusy] = React.useState(false)
@@ -151,7 +155,8 @@ export function useCaptureFlow(actions: CaptureActions): CaptureFlow {
                     ...(setup?.required === null || setup === undefined ? {} : { setup: { required: setup.required, prompt: setup.prompt } }),
                 }
             })
-            const result = await actions.capture({ spaceId, selections })
+            const chiefOfStaff = chiefOfStaffSetup ? { chiefOfStaffInstall: chiefOfStaffSetup.required ? chiefOfStaffSetup.prompt : null } : {}
+            const result = await actions.capture({ spaceId, selections, ...chiefOfStaff })
             if (!result.ok) {
                 setError(errorText(result))
                 return false
@@ -164,7 +169,7 @@ export function useCaptureFlow(actions: CaptureActions): CaptureFlow {
         } finally {
             setBusy(false)
         }
-    }, [actions, plans, excluded, setups, spaceId, failedRequest, errorText])
+    }, [actions, plans, excluded, setups, chiefOfStaffSetup, spaceId, failedRequest, errorText])
 
     // An agent whose setup question is still unanswered cannot be signed off: the answer is what a
     // template is submitted on, and after the capture it is too late to ask. Re-checked here rather
@@ -174,6 +179,9 @@ export function useCaptureFlow(actions: CaptureActions): CaptureFlow {
         const setup = setups[plan.agentRowId]
         return approved[plan.agentRowId] && setup !== undefined && isSetupAnswered(setup)
     }).length
+    // Nothing of the Chief of Staff travels but its instructions, so there is nothing to sign off: a
+    // "yes" only waits for them to be written.
+    const chiefOfStaffReady = chiefOfStaffSetup === null || isSetupAnswered(chiefOfStaffSetup)
 
     return {
         spaces,
@@ -190,8 +198,10 @@ export function useCaptureFlow(actions: CaptureActions): CaptureFlow {
         setApproval,
         setups,
         setSetup,
+        chiefOfStaffSetup,
+        setChiefOfStaffSetup,
         approvedCount,
-        allApproved: plans.length > 0 && approvedCount === plans.length,
+        allApproved: plans.length > 0 && approvedCount === plans.length && chiefOfStaffReady,
         warnings,
         busy,
         error,

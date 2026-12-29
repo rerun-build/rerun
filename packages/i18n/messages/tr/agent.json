@@ -1180,6 +1180,11 @@
             "label": "Bu coworker'ın kurulumdan sonra yapılandırılması gerekiyor mu?",
             "helper": "Bir kez yanıtlayın. Bu coworker'ı kuran herkes sonucu görür, bu yüzden yanıtlanmamış bir coworker yayınlanamaz."
         },
+        "chiefOfStaff": {
+            "label": "Chief of Staff kurulum talimatlarını takip etsin mi?",
+            "helper": "Bu şablonun kurulduğu her çalışma alanında ilk mesajı olarak gönderilir.",
+            "instructionsHelper": "Chief of Staff'a yazılır: talimatları okur ve kişiyi adım adım karşılar."
+        },
         "instructions": {
             "label": "Kurulum talimatları",
             "helper": "Kullanıcıya değil, coworker'a yazılır: coworker bunu okur ve sohbette kullanıcıya adım adım yol gösterir.",

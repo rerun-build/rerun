@@ -1180,6 +1180,11 @@
             "label": "此同事安装后是否需要配置？",
             "helper": "只需回答一次。安装此同事的人都会看到结果，因此未回答的同事无法发布。"
         },
+        "chiefOfStaff": {
+            "label": "Chief of Staff 是否需要遵循安装说明？",
+            "helper": "将作为其在每个安装此模板的工作区中的第一条消息发送。",
+            "instructionsHelper": "这是写给 Chief of Staff 的内容：它会阅读说明，并一步步引导欢迎对方。"
+        },
         "instructions": {
             "label": "安装说明",
             "helper": "写给同事而不是用户：它会读取这些内容，并在聊天中引导用户完成。",

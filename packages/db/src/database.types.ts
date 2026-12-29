@@ -4378,6 +4378,7 @@ export type Database = {
           card_image_dark_url: string | null
           card_image_light_url: string | null
           category: string
+          chief_of_staff_install: string | null
           connectors: Json
           created_at: string
           creator_id: string | null
@@ -4423,6 +4424,7 @@ export type Database = {
           card_image_dark_url?: string | null
           card_image_light_url?: string | null
           category?: string
+          chief_of_staff_install?: string | null
           connectors?: Json
           created_at?: string
           creator_id?: string | null
@@ -4468,6 +4470,7 @@ export type Database = {
           card_image_dark_url?: string | null
           card_image_light_url?: string | null
           category?: string
+          chief_of_staff_install?: string | null
           connectors?: Json
           created_at?: string
           creator_id?: string | null

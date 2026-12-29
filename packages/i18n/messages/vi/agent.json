@@ -1180,6 +1180,11 @@
             "label": "Coworker này có cần được cấu hình sau khi cài đặt không?",
             "helper": "Chỉ cần trả lời một lần. Người cài đặt coworker này sẽ thấy kết quả, nên coworker chưa có câu trả lời thì không thể xuất bản."
         },
+        "chiefOfStaff": {
+            "label": "Chief of Staff có nên làm theo hướng dẫn cài đặt không?",
+            "helper": "Được gửi làm tin nhắn đầu tiên trong mỗi workspace cài mẫu này.",
+            "instructionsHelper": "Viết cho Chief of Staff: Chief of Staff sẽ đọc và chào đón người dùng từng bước."
+        },
         "instructions": {
             "label": "Hướng dẫn cài đặt",
             "helper": "Viết cho coworker, không phải cho người dùng: coworker sẽ đọc và hướng dẫn họ từng bước trong chat.",

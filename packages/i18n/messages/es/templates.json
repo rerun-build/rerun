@@ -248,6 +248,7 @@
             "flaggedKept": "Siguen incluidos {kept} de {total} archivos que parecen contener una credencial. Viajarán dentro del archivo.",
             "flaggedOut": "{count, plural, one {# archivo parece contener una credencial. Se queda fuera del archivo.} other {# archivos parecen contener una credencial. Se quedan fuera del archivo.}}",
             "install": "Instalación",
+            "chiefOfStaff": "Chief of Staff",
             "filesGroup": "Archivos",
             "hideFolder": "Ocultar la carpeta",
             "showFolder": "Mostrar la carpeta",

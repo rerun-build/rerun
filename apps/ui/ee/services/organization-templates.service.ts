@@ -26,15 +26,21 @@ import { joinOrganizationWorkspaceAsStaff } from './organization-staff.service'
 
 type TemplateUpdate = Database['public']['Tables']['templates']['Update']
 
-const COLUMNS = ['id', 'slug', 'title', 'tagline', 'agents', 'agent_archives', 'source_workspace_id', 'organization_id', 'organization_reach', 'organization_workspace_ids', 'updated_at'] as const
+const COLUMNS = ['id', 'slug', 'title', 'tagline', 'agents', 'agent_archives', 'source_workspace_id', 'organization_id', 'organization_reach', 'organization_workspace_ids', 'chief_of_staff_install', 'updated_at'] as const
 
 // What the console and the API both start from: the API answers a part of it, the console draws its board.
-export type StoredOrganizationTemplate = Omit<OrganizationTemplate, 'coworkers'> & { slug: string; coworkers: TemplateAgent[] }
+// `chiefOfStaffInstall`: what the Chief of Staff of a workspace it is installed in is told to do first, or null.
+export type StoredOrganizationTemplate = Omit<OrganizationTemplate, 'coworkers'> & { slug: string; coworkers: TemplateAgent[]; chiefOfStaffInstall: string | null }
 
 // Coworkers named by their row ids, captured with what the capture would leave out on its own, or
 // with the choices a person made in the capture dialog.
 type TemplateCoworkers = { selections: CaptureSelection[] } | { coworkerIds: string[] }
 export type TemplateCapture = TemplateCoworkers & { workspaceId: number }
+
+// The answer of the capture review for the Chief of Staff: left out, the template keeps the one it has.
+type ChiefOfStaffInstall = { chiefOfStaffInstall?: string | null }
+
+const chiefOfStaffInstallColumn = ({ chiefOfStaffInstall }: ChiefOfStaffInstall): TemplateUpdate => (chiefOfStaffInstall === undefined ? {} : { chief_of_staff_install: chiefOfStaffInstall?.trim() || null })
 
 export function toApiTemplate({ id, name, description, coworkers, sourceWorkspaceId, reach, installCount, capturedAt }: StoredOrganizationTemplate): OrganizationTemplate {
     return { id, name, description, coworkers: coworkers.map(coworker => ({ name: coworker.name, role: coworker.role })), sourceWorkspaceId, reach, installCount, capturedAt }
@@ -67,6 +73,7 @@ function toStored(row: Row, installs: Map<string, number>, liveWorkspaceIds: Rea
         reach: reachOfRow(row, liveWorkspaceIds),
         installCount: installs.get(row.id) ?? 0,
         capturedAt: capturedAtOf(row),
+        chiefOfStaffInstall: row.chief_of_staff_install,
     }
 }
 
@@ -152,7 +159,7 @@ async function captureInto(ctx: OrganizationContext, slug: string, bySpace: Map<
     return outcome
 }
 
-export async function createOrganizationTemplate(ctx: OrganizationContext, input: Omit<CreateOrganizationTemplateInput, 'coworkerIds' | 'workspaceId'> & { capture: TemplateCapture }): Promise<StoredOrganizationTemplate & { warnings: string[] }> {
+export async function createOrganizationTemplate(ctx: OrganizationContext, input: Omit<CreateOrganizationTemplateInput, 'coworkerIds' | 'workspaceId'> & { capture: TemplateCapture } & ChiefOfStaffInstall): Promise<StoredOrganizationTemplate & { warnings: string[] }> {
     await assertReach(ctx, input.reach)
     const bySpace = await selectionsBySpace(ctx, input.capture)
 
@@ -172,6 +179,7 @@ export async function createOrganizationTemplate(ctx: OrganizationContext, input
             organization_id: ctx.organization.id,
             organization_reach: 'internal',
             source_workspace_id: input.capture.workspaceId,
+            ...chiefOfStaffInstallColumn(input),
         })
         .select('id')
         .single()
@@ -188,12 +196,12 @@ export async function createOrganizationTemplate(ctx: OrganizationContext, input
 }
 
 // Replaces what the template holds: the coworkers installed from it before keep what they got.
-export async function recaptureOrganizationTemplate(ctx: OrganizationContext, templateId: string, capture: TemplateCoworkers & { workspaceId?: number }): Promise<StoredOrganizationTemplate & { warnings: string[] }> {
+export async function recaptureOrganizationTemplate(ctx: OrganizationContext, templateId: string, capture: TemplateCoworkers & { workspaceId?: number } & ChiefOfStaffInstall): Promise<StoredOrganizationTemplate & { warnings: string[] }> {
     const row = await requireTemplate(ctx, templateId)
     const workspaceId = capture.workspaceId ?? row.source_workspace_id
     if (!workspaceId) throw new AuthorizationError('workspaceNotFound')
     const { warnings } = await captureInto(ctx, row.slug, await selectionsBySpace(ctx, { ...capture, workspaceId }))
-    await writeTemplate(ctx, row.id, { source_workspace_id: workspaceId })
+    await writeTemplate(ctx, row.id, { source_workspace_id: workspaceId, ...chiefOfStaffInstallColumn(capture) })
     return { ...(await loadOrganizationTemplate(ctx, row.id)), warnings }
 }
 
@@ -290,6 +298,7 @@ function toConsoleTemplate(template: StoredOrganizationTemplate, workspaces: Tem
         reach: template.reach,
         installCount: template.installCount,
         capturedAt: template.capturedAt,
+        chiefOfStaffInstall: template.chiefOfStaffInstall,
     }
 }
 

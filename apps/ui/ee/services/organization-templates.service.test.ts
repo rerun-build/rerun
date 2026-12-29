@@ -112,6 +112,22 @@ describe('createOrganizationTemplate', () => {
     })
 })
 
+describe("the Chief of Staff's install instructions", () => {
+    it('are kept with the template, and read back to prefill the next capture', async () => {
+        const created = await createOrganizationTemplate(ctx, { name: 'Welcome', description: '', reach: { kind: 'internal' }, capture: { workspaceId: AGENCY_HOME, coworkerIds: [ADA] }, chiefOfStaffInstall: '  Ask A or B.  ' })
+        expect(world.rows('templates').find(row => row.id === created.id)).toMatchObject({ chief_of_staff_install: 'Ask A or B.' })
+        expect(created.chiefOfStaffInstall).toBe('Ask A or B.')
+    })
+
+    it('are cleared by a capture that answers no, and left alone by one that does not ask', async () => {
+        world.rows('templates').find(row => row.id === DESK)!.chief_of_staff_install = 'Ask A or B.'
+        await recaptureOrganizationTemplate(ctx, DESK, { coworkerIds: [ADA] })
+        expect(world.rows('templates').find(row => row.id === DESK)).toMatchObject({ chief_of_staff_install: 'Ask A or B.' })
+        await recaptureOrganizationTemplate(ctx, DESK, { coworkerIds: [ADA], chiefOfStaffInstall: null })
+        expect(world.rows('templates').find(row => row.id === DESK)).toMatchObject({ chief_of_staff_install: null })
+    })
+})
+
 describe('the template of another organization', () => {
     it('reads as missing to every change', async () => {
         await expect(updateOrganizationTemplate(ctx, THEIRS, { name: 'Mine' })).rejects.toMatchObject({ code: 'templateNotFoundDot' })

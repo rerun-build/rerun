@@ -248,6 +248,7 @@
             "flaggedKept": "{kept} fichiers sur {total} qui semblent contenir un identifiant sont encore inclus. Ils voyageront dans l’archive.",
             "flaggedOut": "{count, plural, one {# fichier semble contenir un identifiant. Il reste hors de l’archive.} other {# fichiers semblent contenir un identifiant. Ils restent hors de l’archive.}}",
             "install": "Installation",
+            "chiefOfStaff": "Chief of Staff",
             "filesGroup": "Fichiers",
             "hideFolder": "Masquer le dossier",
             "showFolder": "Afficher le dossier",

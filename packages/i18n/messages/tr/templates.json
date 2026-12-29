@@ -248,6 +248,7 @@
             "flaggedKept": "Kimlik bilgisi içeriyor gibi görünen {total} dosyadan {kept} tanesi hâlâ dahil. Arşivin içinde taşınacaklar.",
             "flaggedOut": "{count, plural, one {# dosya} other {# dosya}} kimlik bilgisi içeriyor gibi görünüyor. Arşivin dışında kalır.",
             "install": "Kurulum",
+            "chiefOfStaff": "Chief of Staff",
             "filesGroup": "Dosyalar",
             "hideFolder": "Klasörü gizle",
             "showFolder": "Klasörü göster",

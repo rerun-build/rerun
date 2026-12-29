@@ -1,9 +1,13 @@
 'use client'
 
+import { FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { CoworkerFace } from '@rerun/ui/inbox'
 import { useTranslations } from 'next-intl'
-import type { AgentSetupDraft } from '@/components/agent/AgentSetupFields'
+import { AgentSetupFields, type AgentSetupDraft } from '@/components/agent/AgentSetupFields'
+import { WrenchIcon } from '@/lib/icons'
 import type { AgentCapturePlan } from '@/lib/templates/capture'
 import { CaptureAgentReviewSection } from './CaptureAgentReviewSection'
+import { CaptureReviewGroup } from './CaptureReviewGroup'
 
 // The archive is a copy of the whole agent folder, so this screen is where the reviewer sees what
 // the engine already rewrote on the way out and decides what else should not travel. Each agent
@@ -17,6 +21,8 @@ export function CaptureReviewStep({
     onToggleFiles,
     onApprove,
     onSetupChange,
+    chiefOfStaffSetup,
+    onChiefOfStaffSetupChange,
 }: {
     plans: AgentCapturePlan[]
     excluded: Record<string, string[]>
@@ -26,6 +32,8 @@ export function CaptureReviewStep({
     onToggleFiles: (agentRowId: string, paths: string[], keep: boolean) => void
     onApprove: (agentRowId: string, next: boolean) => void
     onSetupChange: (agentRowId: string, next: AgentSetupDraft) => void
+    chiefOfStaffSetup: AgentSetupDraft | null
+    onChiefOfStaffSetupChange: (next: AgentSetupDraft) => void
 }) {
     const t = useTranslations('templates.capture.review')
     return (
@@ -45,6 +53,18 @@ export function CaptureReviewStep({
                     onSetupChange={next => onSetupChange(plan.agentRowId, next)}
                 />
             ))}
+
+            {chiefOfStaffSetup && (
+                <div className="flex flex-col gap-3 rounded-lg border border-border/60 bg-card p-3">
+                    <span className="flex items-center gap-2 text-sm font-medium">
+                        <CoworkerFace agentId={FOREMAN_AGENT_ID} size={20} />
+                        {t('chiefOfStaff')}
+                    </span>
+                    <CaptureReviewGroup icon={WrenchIcon} title={t('install')}>
+                        <AgentSetupFields subject="chiefOfStaff" value={chiefOfStaffSetup} onChange={onChiefOfStaffSetupChange} />
+                    </CaptureReviewGroup>
+                </div>
+            )}
         </div>
     )
 }

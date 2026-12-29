@@ -248,6 +248,7 @@
             "flaggedKept": "{kept} de {total} arquivos que parecem conter uma credencial ainda estão incluídos. Eles vão dentro do pacote.",
             "flaggedOut": "{count, plural, one {# arquivo parece ter uma credencial e fica fora do pacote.} other {# arquivos parecem ter uma credencial e ficam fora do pacote.}}",
             "install": "Instalação",
+            "chiefOfStaff": "Chief of Staff",
             "filesGroup": "Arquivos",
             "hideFolder": "Ocultar a pasta",
             "showFolder": "Mostrar a pasta",

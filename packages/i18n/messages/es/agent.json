@@ -1180,6 +1180,11 @@
             "label": "¿Este coworker necesita configurarse después de instalarlo?",
             "helper": "Responde una vez. Quien instale este coworker verá el resultado, así que un coworker sin respuesta no se puede publicar."
         },
+        "chiefOfStaff": {
+            "label": "¿Debe el Chief of Staff seguir instrucciones de instalación?",
+            "helper": "Se envía como su primer mensaje en cada workspace donde se instale esta plantilla.",
+            "instructionsHelper": "Escritas para el Chief of Staff: las lee y da la bienvenida a la persona paso a paso."
+        },
         "instructions": {
             "label": "Instrucciones de instalación",
             "helper": "Escritas para el coworker, no para el usuario: las lee y lo guía paso a paso en el chat.",

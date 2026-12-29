@@ -1180,6 +1180,11 @@
             "label": "Trebuie configurat acest coworker după instalare?",
             "helper": "Răspundeți o singură dată. Cine instalează acest coworker vede rezultatul, așa că un coworker fără răspuns nu poate fi publicat."
         },
+        "chiefOfStaff": {
+            "label": "Să urmeze Chief of Staff instrucțiunile de instalare?",
+            "helper": "Se trimit ca prim mesaj în fiecare spațiu de lucru în care este instalat acest șablon.",
+            "instructionsHelper": "Scrise pentru Chief of Staff: le citește și întâmpină persoana pas cu pas."
+        },
         "instructions": {
             "label": "Instrucțiuni de instalare",
             "helper": "Scrise pentru coworker, nu pentru utilizator: coworkerul le citește și îl ghidează pe utilizator prin ele în chat.",
