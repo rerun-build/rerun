@@ -6,5 +6,17 @@
     "done": "Klaar",
     "corner": {
         "dismiss": "Sluiten"
+    },
+    "page": {
+        "title": "Wat is er nieuw",
+        "count": "{count, plural, one {# update} other {# updates}}, nieuwste eerst",
+        "improvements": "Verbeteringen",
+        "fixes": "Oplossingen",
+        "empty": "Nog niets nieuws",
+        "summary": {
+            "highlights": "{count, plural, one {# aankondiging} other {# aankondigingen}}",
+            "improvements": "{count, plural, one {# verbetering} other {# verbeteringen}}",
+            "fixes": "{count, plural, one {# oplossing} other {# oplossingen}}"
+        }
     }
 }

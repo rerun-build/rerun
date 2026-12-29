@@ -6,5 +6,17 @@
     "done": "تم",
     "corner": {
         "dismiss": "إغلاق"
+    },
+    "page": {
+        "title": "ما الجديد",
+        "count": "{count, plural, zero {لا تحديثات} one {تحديث واحد} two {تحديثان} few {# تحديثات} many {# تحديثًا} other {# تحديث}}، الأحدث أولًا",
+        "improvements": "التحسينات",
+        "fixes": "الإصلاحات",
+        "empty": "لا جديد بعد",
+        "summary": {
+            "highlights": "{count, plural, zero {لا إعلانات} one {إعلان واحد} two {إعلانان} few {# إعلانات} many {# إعلانًا} other {# إعلان}}",
+            "improvements": "{count, plural, zero {لا تحسينات} one {تحسين واحد} two {تحسينان} few {# تحسينات} many {# تحسينًا} other {# تحسين}}",
+            "fixes": "{count, plural, zero {لا إصلاحات} one {إصلاح واحد} two {إصلاحان} few {# إصلاحات} many {# إصلاحًا} other {# إصلاح}}"
+        }
     }
 }

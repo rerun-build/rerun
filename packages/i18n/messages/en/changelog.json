@@ -1,7 +1,8 @@
 {
     "_context": {
         "eyebrow": "Small caps line above a product announcement. {date} is a short date (\"Nov 9\").",
-        "seeAll": "Link to the public changelog page."
+        "seeAll": "Link to the public changelog page.",
+        "page.summary": "What a week holds, on the public changelog page: each part is left out at zero, the parts are joined by a middle dot."
     },
     "eyebrow": "What's new · {date}",
     "seeAll": "See all updates",
@@ -10,5 +11,17 @@
     "done": "Done",
     "corner": {
         "dismiss": "Dismiss"
+    },
+    "page": {
+        "title": "What's new",
+        "count": "{count, plural, one {# update} other {# updates}}, newest first",
+        "improvements": "Improvements",
+        "fixes": "Fixes",
+        "empty": "Nothing new yet",
+        "summary": {
+            "highlights": "{count, plural, one {# announcement} other {# announcements}}",
+            "improvements": "{count, plural, one {# improvement} other {# improvements}}",
+            "fixes": "{count, plural, one {# fix} other {# fixes}}"
+        }
     }
 }

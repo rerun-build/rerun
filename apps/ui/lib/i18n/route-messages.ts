@@ -29,6 +29,8 @@ export const ROUTE_MESSAGES = {
     hostUnavailable: ['managed'],
     // An organization's help center, opened by anyone.
     helpCenter: ['publicPages', 'brain.editor.diagram'],
+    // An organization's changelog, opened by anyone.
+    changelog: ['publicPages', 'changelog', 'brain.editor.diagram'],
 } as const satisfies Record<string, 'all' | readonly string[]>
 
 export type MessagesRoute = keyof typeof ROUTE_MESSAGES

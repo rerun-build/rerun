@@ -196,3 +196,8 @@ export function formatPlaybackClock({ started, elapsedMs, durationMs }: { starte
 export function formatDate(date: Date | string | number, locale: string = DEFAULT_LOCALE, options?: Intl.DateTimeFormatOptions): string {
     return new Date(date).toLocaleString(tag(locale, 'en-US'), options)
 }
+
+/** Two dates as one range: "Dec 28, 2026 – Jan 3, 2027". Node and the browsers do not put the same thin spaces around the dash. */
+export function formatDateRange(start: Date, end: Date, locale: string = DEFAULT_LOCALE, options?: Intl.DateTimeFormatOptions): string {
+    return new Intl.DateTimeFormat(tag(locale, 'en-US'), options).formatRange(start, end).replace(/[\u2009\u202f]/g, ' ')
+}

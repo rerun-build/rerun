@@ -6,5 +6,17 @@
     "done": "Gata",
     "corner": {
         "dismiss": "Închideți"
+    },
+    "page": {
+        "title": "Noutăți",
+        "count": "{count, plural, one {# noutate} few {# noutăți} other {# de noutăți}}, cele mai noi primele",
+        "improvements": "Îmbunătățiri",
+        "fixes": "Remedieri",
+        "empty": "Nimic nou încă",
+        "summary": {
+            "highlights": "{count, plural, one {# anunț} few {# anunțuri} other {# de anunțuri}}",
+            "improvements": "{count, plural, one {# îmbunătățire} few {# îmbunătățiri} other {# de îmbunătățiri}}",
+            "fixes": "{count, plural, one {# remediere} few {# remedieri} other {# de remedieri}}"
+        }
     }
 }

@@ -6,5 +6,17 @@
     "done": "Готово",
     "corner": {
         "dismiss": "Скрыть"
+    },
+    "page": {
+        "title": "Что нового",
+        "count": "{count, plural, one {# обновление} few {# обновления} many {# обновлений} other {# обновления}}, сначала новые",
+        "improvements": "Улучшения",
+        "fixes": "Исправления",
+        "empty": "Пока ничего нового",
+        "summary": {
+            "highlights": "{count, plural, one {# анонс} few {# анонса} many {# анонсов} other {# анонса}}",
+            "improvements": "{count, plural, one {# улучшение} few {# улучшения} many {# улучшений} other {# улучшения}}",
+            "fixes": "{count, plural, one {# исправление} few {# исправления} many {# исправлений} other {# исправления}}"
+        }
     }
 }

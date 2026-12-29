@@ -6,5 +6,17 @@
     "done": "Fertig",
     "corner": {
         "dismiss": "Ausblenden"
+    },
+    "page": {
+        "title": "Neuigkeiten",
+        "count": "{count, plural, one {# Update} other {# Updates}}, neueste zuerst",
+        "improvements": "Verbesserungen",
+        "fixes": "Fehlerbehebungen",
+        "empty": "Noch nichts Neues",
+        "summary": {
+            "highlights": "{count, plural, one {# Ankündigung} other {# Ankündigungen}}",
+            "improvements": "{count, plural, one {# Verbesserung} other {# Verbesserungen}}",
+            "fixes": "{count, plural, one {# Fehlerbehebung} other {# Fehlerbehebungen}}"
+        }
     }
 }

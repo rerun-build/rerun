@@ -6,5 +6,17 @@
     "done": "Concluído",
     "corner": {
         "dismiss": "Dispensar"
+    },
+    "page": {
+        "title": "Novidades",
+        "count": "{count, plural, one {# novidade} many {# novidades} other {# novidades}}, das mais recentes às mais antigas",
+        "improvements": "Melhorias",
+        "fixes": "Correções",
+        "empty": "Nada de novo ainda",
+        "summary": {
+            "highlights": "{count, plural, one {# anúncio} many {# anúncios} other {# anúncios}}",
+            "improvements": "{count, plural, one {# melhoria} many {# melhorias} other {# melhorias}}",
+            "fixes": "{count, plural, one {# correção} many {# correções} other {# correções}}"
+        }
     }
 }

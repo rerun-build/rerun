@@ -6,5 +6,17 @@
     "done": "완료",
     "corner": {
         "dismiss": "닫기"
+    },
+    "page": {
+        "title": "새로운 기능",
+        "count": "{count, plural, other {업데이트 #개}}, 최신순",
+        "improvements": "개선",
+        "fixes": "수정",
+        "empty": "아직 새로운 소식이 없어요",
+        "summary": {
+            "highlights": "{count, plural, other {공지 #개}}",
+            "improvements": "{count, plural, other {개선 #개}}",
+            "fixes": "{count, plural, other {수정 #개}}"
+        }
     }
 }

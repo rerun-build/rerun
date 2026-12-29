@@ -12,9 +12,9 @@ import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 const KEPT_COPIES = 50
 const copies = new Map<string, HelpCenterContent>()
 
-// The help center is public, so it reads for no workspace in particular: it says what the organization
-// gives a new client workspace, and its Chief of Staff only when that one has it.
-async function organizationReader(organizationId: string): Promise<DocsReader> {
+// The help center and the changelog are public, so they read for no workspace in particular: they say what
+// the organization gives a new client workspace, and its Chief of Staff only when that one has it.
+export async function organizationReader(organizationId: string): Promise<DocsReader> {
     const supabase = createServiceRoleClient()
     const { data, error } = await selectMaybeSingle(supabase, 'organizations', ['workspace_defaults'] as const, { id: organizationId })
     if (error) throw new Error(error.message)

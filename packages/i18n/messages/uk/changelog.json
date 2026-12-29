@@ -6,5 +6,17 @@
     "done": "Готово",
     "corner": {
         "dismiss": "Закрити"
+    },
+    "page": {
+        "title": "Що нового",
+        "count": "{count, plural, one {# оновлення} few {# оновлення} many {# оновлень} other {# оновлення}}, спочатку нові",
+        "improvements": "Покращення",
+        "fixes": "Виправлення",
+        "empty": "Поки нічого нового",
+        "summary": {
+            "highlights": "{count, plural, one {# анонс} few {# анонси} many {# анонсів} other {# анонсу}}",
+            "improvements": "{count, plural, one {# покращення} few {# покращення} many {# покращень} other {# покращення}}",
+            "fixes": "{count, plural, one {# виправлення} few {# виправлення} many {# виправлень} other {# виправлення}}"
+        }
     }
 }

@@ -28,8 +28,8 @@ export const helpHref = (basePath: string, slug?: string): string => (slug ? `${
 const SEARCH_DELAY_MS = 200
 
 // The organization's lettering, or its icon and its name, then what the page is.
-// `onColor`: laid on the coloured head of the home page, in white.
-export function HelpBrandMark({ basePath, onColor, className }: { basePath: string; onColor?: boolean; className?: string }) {
+// `onColor`: laid on the coloured head of the home page, in white. `title`: another page of the address.
+export function HelpBrandMark({ basePath, title, onColor, className }: { basePath: string; title?: string; onColor?: boolean; className?: string }) {
     const t = useTranslations('publicPages.helpCenter')
     const brand = useBrand()
     const wordmark = isWhiteLabel(brand) && hasWordmark(brand)
@@ -37,7 +37,7 @@ export function HelpBrandMark({ basePath, onColor, className }: { basePath: stri
         <Link href={basePath} className={cn('flex min-w-0 items-center gap-2.5', className)}>
             <BrandLogo size="sm" wordmark wordmarkTheme={onColor ? 'dark' : undefined} />
             {!wordmark && <span className={cn('truncate text-sm font-semibold', onColor && 'text-white')}>{brand.name}</span>}
-            <span className={cn('hidden shrink-0 text-sm sm:inline', onColor ? 'text-white/75' : 'text-muted-foreground')}>{t('title')}</span>
+            <span className={cn('hidden shrink-0 text-sm sm:inline', onColor ? 'text-white/75' : 'text-muted-foreground')}>{title ?? t('title')}</span>
         </Link>
     )
 }

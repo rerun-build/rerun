@@ -1,13 +1,15 @@
 import 'server-only'
-import { MOBILE_SIDE, RERUN_SIDE, WHITE_LABEL_SIDE } from '@rerun/contracts'
+import { isChangelogLevel, MOBILE_SIDE, RERUN_SIDE, WHITE_LABEL_SIDE, type Brand, type ChangelogLevel } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
+import type { DocsReader } from '@/lib/brand/docs'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
-import { localizedChangelogText } from './translations'
+import { clientChangelogText } from './client-text'
+import { localizedChangelogText, type ChangelogText } from './translations'
 
 // The menu reopens the latest announcements, not the history: the rest is read on the public page.
 const MAX_ENTRIES = 10
@@ -27,6 +29,10 @@ export type ChangelogEntryView = {
     publishedAt: string
     unread: boolean
 }
+
+export const CHANGELOG_VIEW_COLUMNS = ['id', 'slug', 'title', 'body_md', 'image_url', 'image_dark_url', 'dialog_image_url', 'dialog_image_dark_url', 'image_alt', 'level', 'translations', 'published_at'] as const
+
+type ViewRow = Pick<Database['public']['Tables']['changelog_entries']['Row'], (typeof CHANGELOG_VIEW_COLUMNS)[number]>
 
 export type ChangelogFeedSide = 'app' | 'console' | 'mobile'
 
@@ -48,12 +54,59 @@ export const isChangelogFeedSide = (value: unknown): value is ChangelogFeedSide 
 
 const cursorOf = (side: ChangelogFeedSide) => FEED_SIDES[side].cursor
 
+// The banner carries a tagline, and the popup already writes the title next to it. The two formats
+// do not mix: a popup visual without a dark version serves both themes, it does not fall back on the
+// dark banner.
+const rerunVisuals = (entry: ViewRow) => ({
+    imageUrl: entry.dialog_image_url ?? entry.image_url,
+    imageDarkUrl: entry.dialog_image_url ? entry.dialog_image_dark_url : entry.image_dark_url,
+    imageFill: entry.dialog_image_url !== null,
+    bannerUrl: entry.image_url,
+    bannerDarkUrl: entry.image_dark_url,
+})
+
+// The banner carries Rerun's logo too: the clients of an organization only ever see the popup visual.
+const clientVisuals = (entry: ViewRow) => ({
+    imageUrl: entry.dialog_image_url,
+    imageDarkUrl: entry.dialog_image_url && entry.dialog_image_dark_url,
+    imageFill: true,
+    bannerUrl: null,
+    bannerDarkUrl: null,
+})
+
+const viewOf = (entry: ViewRow, publishedAt: string, text: ChangelogText, visuals: ReturnType<typeof rerunVisuals>): Omit<ChangelogEntryView, 'unread'> => ({
+    id: entry.id,
+    slug: entry.slug,
+    title: text.title,
+    bodyMd: text.body_md,
+    imageAlt: text.image_alt,
+    publishedAt,
+    ...visuals,
+})
+
+// Who reads the entries in the name of an organization.
+export type ClientReader = { brand: Brand; reader: DocsReader }
+
+// The slug is the anchor of the entry in the address of the page, where the name of Rerun would show too.
+const clientAnchor = ({ id, slug }: ViewRow) => (/rerun/i.test(slug) ? id : slug)
+
+// An update as the clients of an organization read it: already in its name, nothing of Rerun left.
+export type ClientUpdate = Omit<ChangelogEntryView, 'unread'> & { level: ChangelogLevel }
+
+// An entry as the clients of an organization see it. Null when nothing of it holds for them.
+export function clientEntryView(entry: ViewRow, locale: string, { brand, reader }: ClientReader): ClientUpdate | null {
+    if (!entry.published_at || !isChangelogLevel(entry.level)) return null
+    const text = clientChangelogText({ ...entry, level: entry.level }, locale, brand, reader)
+    return text && { ...viewOf(entry, entry.published_at, text, clientVisuals(entry)), slug: clientAnchor(entry), level: entry.level }
+}
+
 // Only the announcements: an improvement or a fix is listed on the public page, never pushed in the app.
 // Newest first: the popup only shows what is unread, the menu reopens the latest ones, and one read
 // serves both. The client is a service role one, so RLS filters nothing: an account not yet signed up
 // has nothing to read, and an unpublished entry must not leak. The text is the one of the person's
-// interface language when the entry has it, English otherwise.
-export async function readChangelogFeed(supabase: SupabaseClient<Database>, userId: string, side: ChangelogFeedSide, locale: string): Promise<ChangelogFeed> {
+// interface language when the entry has it, English otherwise. `client`: read by the clients of an
+// organization, who only get the entries meant for them, in its name.
+export async function readChangelogFeed(supabase: SupabaseClient<Database>, userId: string, side: ChangelogFeedSide, locale: string, client?: ClientReader): Promise<ChangelogFeed> {
     const { audiences, cursor } = FEED_SIDES[side]
     const { data: me } = await selectMaybeSingle(supabase, 'users', ['signed_up_at', ...CURSOR_COLUMNS] as const, { id: userId })
     if (!me?.signed_up_at) return emptyFeed(side)
@@ -62,8 +115,8 @@ export async function readChangelogFeed(supabase: SupabaseClient<Database>, user
     const { data } = await selectMany(
         supabase,
         'changelog_entries',
-        ['id', 'slug', 'title', 'body_md', 'image_url', 'image_dark_url', 'dialog_image_url', 'dialog_image_dark_url', 'image_alt', 'translations', 'published_at'] as const,
-        { published_at: { lte: new Date().toISOString() }, audience: audiences, level: 'highlight' },
+        CHANGELOG_VIEW_COLUMNS,
+        { published_at: { lte: new Date().toISOString() }, audience: audiences, level: 'highlight', ...(client ? { for_clients: true } : {}) },
         { column: 'published_at', ascending: false },
         MAX_ENTRIES,
     )
@@ -72,26 +125,8 @@ export async function readChangelogFeed(supabase: SupabaseClient<Database>, user
     const seen = Date.parse(seenAt)
     const entries = data.flatMap<ChangelogEntryView>(entry => {
         if (!entry.published_at) return []
-        const text = localizedChangelogText(entry, locale)
-        return [
-            {
-                id: entry.id,
-                slug: entry.slug,
-                title: text.title,
-                bodyMd: text.body_md,
-                // The banner carries a tagline, and the popup already writes the title next to it. The two formats
-                // do not mix: a popup visual without a dark version serves both themes, it does not fall back on the
-                // dark banner.
-                imageUrl: entry.dialog_image_url ?? entry.image_url,
-                imageDarkUrl: entry.dialog_image_url ? entry.dialog_image_dark_url : entry.image_dark_url,
-                imageAlt: text.image_alt,
-                imageFill: entry.dialog_image_url !== null,
-                bannerUrl: entry.image_url,
-                bannerDarkUrl: entry.image_dark_url,
-                publishedAt: entry.published_at,
-                unread: Date.parse(entry.published_at) > seen,
-            },
-        ]
+        const view = client ? clientEntryView(entry, locale, client) : viewOf(entry, entry.published_at, localizedChangelogText(entry, locale), rerunVisuals(entry))
+        return view ? [{ ...view, unread: Date.parse(entry.published_at) > seen }] : []
     })
     return { entries, seenAt, side }
 }

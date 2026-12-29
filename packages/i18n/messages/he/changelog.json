@@ -6,5 +6,17 @@
     "done": "סיום",
     "corner": {
         "dismiss": "לסגור"
+    },
+    "page": {
+        "title": "מה חדש",
+        "count": "{count, plural, one {עדכון אחד} two {# עדכונים} other {# עדכונים}}, מהחדש לישן",
+        "improvements": "שיפורים",
+        "fixes": "תיקונים",
+        "empty": "אין עדיין חדש",
+        "summary": {
+            "highlights": "{count, plural, one {הכרזה אחת} two {# הכרזות} other {# הכרזות}}",
+            "improvements": "{count, plural, one {שיפור אחד} two {# שיפורים} other {# שיפורים}}",
+            "fixes": "{count, plural, one {תיקון אחד} two {# תיקונים} other {# תיקונים}}"
+        }
     }
 }

@@ -6,5 +6,17 @@
     "done": "Xong",
     "corner": {
         "dismiss": "Đóng"
+    },
+    "page": {
+        "title": "Có gì mới",
+        "count": "{count, plural, other {# cập nhật}}, mới nhất trước",
+        "improvements": "Cải tiến",
+        "fixes": "Sửa lỗi",
+        "empty": "Chưa có gì mới",
+        "summary": {
+            "highlights": "{count, plural, other {# thông báo}}",
+            "improvements": "{count, plural, other {# cải tiến}}",
+            "fixes": "{count, plural, other {# bản sửa lỗi}}"
+        }
     }
 }

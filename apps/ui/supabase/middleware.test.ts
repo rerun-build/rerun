@@ -462,6 +462,7 @@ describe('isPublicPath', () => {
         expect(isPublicPath('/get-app')).toBe(true)
         expect(isPublicPath('/help')).toBe(true)
         expect(isPublicPath('/help/agents/skills')).toBe(true)
+        expect(isPublicPath('/changelog')).toBe(true)
         expect(isPublicPath('/helpdesk')).toBe(false)
         expect(isPublicPath('/gold')).toBe(false)
         expect(isPublicPath('/organization')).toBe(false)
