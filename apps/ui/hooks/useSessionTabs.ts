@@ -226,11 +226,15 @@ export function useSessionTabs(agentId: string, { stored = true }: SessionTabsOp
         })
     }, [])
 
+    // The hub names a conversation as it creates it, often before the tab learns which one it shows.
+    const heardTitles = useRef(new Map<string, string>())
+
     // The pick moves before the tab learns its session: the first render that reads the session already
     // finds it, and the picker has nothing to repair.
     const updateTabByUid = useCallback(
-        (uid: string, sessionId: string, title?: string) => {
+        (uid: string, sessionId: string) => {
             adoptDraftModel(agentId, draftConversationId(uid), sessionId)
+            const title = heardTitles.current.get(sessionId)
             setState(prev => ({
                 ...prev,
                 tabs: prev.tabs.map(t => {
@@ -245,6 +249,7 @@ export function useSessionTabs(agentId: string, { stored = true }: SessionTabsOp
 
     // General keeps its name whatever the hub writes on its row.
     const updateTabTitle = useCallback((sessionId: string, title: string) => {
+        heardTitles.current.set(sessionId, title)
         setState(prev => ({
             ...prev,
             tabs: prev.tabs.map(t => (t.id === sessionId && !isGeneralTab(t) ? { ...t, title } : t)),

@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
-import { act, createElement } from 'react'
+import { act, createElement, useEffect } from 'react'
 import { createRoot, hydrateRoot, type Root } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { useSessionTabs } from './useSessionTabs'
+import { useSessionTabs, type SessionTabs } from './useSessionTabs'
 
 const thread = (n: number) => ({ uid: `uid-${n}`, id: `session-${n}`, title: `Thread ${n}` })
 const kept = (...threads: ReturnType<typeof thread>[]) => ({ tabs: threads, activeIndex: threads.length, pinned: 'general' })
@@ -93,5 +93,58 @@ describe('useSessionTabs when its key changes', () => {
         await show('foreman:w1')
         expect(shown()).toEqual(['General', 'Thread 1'])
         expect(storedTitles('foreman:w1')).toEqual(['Thread 1'])
+    })
+})
+
+describe('useSessionTabs when the hub names a conversation', () => {
+    let tabs: SessionTabs
+
+    function Host({ onTabs }: { onTabs: (current: SessionTabs) => void }) {
+        const current = useSessionTabs('agent-1')
+        useEffect(() => {
+            onTabs(current)
+        })
+        return null
+    }
+
+    beforeEach(async () => {
+        await act(async () => {
+            root = createRoot(container)
+            root.render(createElement(Host, { onTabs: current => (tabs = current) }))
+        })
+        act(() => tabs.createNew())
+    })
+
+    const titles = () => tabs.tabs.map(tab => tab.title)
+    const learnId = (index: number, sessionId: string) => act(() => tabs.updateTabByUid(tabs.tabs[index].uid, sessionId))
+    const hearTitle = (sessionId: string, title: string) => act(() => tabs.updateTabTitle(sessionId, title))
+
+    it('gives the tab a title written before it knew its conversation (RER-1930)', () => {
+        hearTitle('session-1', 'Quick question, is there')
+        hearTitle('session-1', 'Slow requests')
+        hearTitle('session-2', 'Another conversation')
+        learnId(1, 'session-1')
+        expect(titles()).toEqual(['General', 'Slow requests'])
+    })
+
+    it('gives the tab a title written after it knew its conversation', () => {
+        learnId(1, 'session-1')
+        expect(titles()).toEqual(['General', 'New conversation'])
+        hearTitle('session-1', 'Slow requests')
+        expect(titles()).toEqual(['General', 'Slow requests'])
+    })
+
+    it('shows the first words of the message until its title is written', () => {
+        hearTitle('session-1', 'Quick question, is there')
+        learnId(1, 'session-1')
+        expect(titles()).toEqual(['General', 'Quick question, is there'])
+        hearTitle('session-1', 'Slow requests')
+        expect(titles()).toEqual(['General', 'Slow requests'])
+    })
+
+    it('keeps the name of General whatever title its row carries', () => {
+        hearTitle('general-row', 'Slow requests')
+        learnId(0, 'general-row')
+        expect(titles()).toEqual(['General', 'New conversation'])
     })
 })
