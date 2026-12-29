@@ -15,6 +15,10 @@ Lists the conversations of a coworker, newest first, 200 per page.
   A coworker's id, or `foreman` for your conversations with the Chief of Staff.
 </ParamField>
 
+<ParamField body="query" type="string">
+  Keep only the conversations whose title, scheduled task or first message holds it, archived ones too when `includeArchived` is true.
+</ParamField>
+
 <ParamField body="before" type="string">
   From the previous answer, to read the next, older page.
 </ParamField>

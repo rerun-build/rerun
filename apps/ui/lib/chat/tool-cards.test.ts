@@ -1,4 +1,4 @@
-import { cardToneOf, chatCardOf, connectCardOf, eventCardOf, publishCardOf, publishCardsByMessage, publishedShowsLive, startedComputerJobOf } from '@rerun/contracts'
+import { cardToneOf, chatCardOf, connectCardOf, conversationLinksOf, eventCardOf, publishCardOf, publishCardsByMessage, publishedShowsLive, startedComputerJobOf } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 
 // The classifiers of @rerun/contracts, read alike by the web's transcript and the mobile app's.
@@ -117,6 +117,30 @@ describe('publishCardOf', () => {
         expect(publishCardOf(done('tool-rerun_hub_show_published', { output: shown }))).toEqual({ slug: 'command-center', url: 'https://command-center.rerun.site/', path: 'sites/command', title: 'Command center', access: 'workspace', requestedAccess: null, shown: true })
         expect(publishCardOf(done('tool-rerun_hub_show_published', { output: published }))).toBeNull()
         expect(publishCardOf(done('tool-rerun_hub_publish_file', { output: shown }))).toBeNull()
+    })
+})
+
+describe('conversationLinksOf', () => {
+    const stripe = { id: 'row-1', title: 'Weekly Stripe revenue report', updatedAt: '2026-12-22T09:00:00Z', firstMessage: 'Every Monday, pull last week’s Stripe payouts', automationName: null, archived: false }
+    const shown = { status: 'shown', conversations: [stripe, { id: 'row-2', title: 'Stripe report', updatedAt: '2026-12-28T13:56:00Z', automationName: 'Weekly Stripe report', archived: true, coworker: { agentId: 'ledger', name: 'Ledger' } }] }
+
+    it('reads the conversations a coworker or the Chief of Staff showed, live and reloaded', () => {
+        const links = conversationLinksOf(done('tool-rerun_hub_show_conversations', { output: shown }))
+        expect(links).toEqual(shown.conversations)
+        expect(conversationLinksOf(done('dynamic-tool', { toolName: 'rerun__rerun_hub_show_conversations', output: reloaded(shown) }))).toEqual(links)
+        expect(conversationLinksOf(done('tool-show_conversations', { output: shown }))).toEqual(links)
+    })
+
+    it('drops a conversation it cannot describe and keeps the others', () => {
+        const links = conversationLinksOf(done('tool-rerun_hub_show_conversations', { output: { status: 'shown', conversations: [{ id: 'row-3' }, { ...stripe, archived: 'yes', coworker: 'Ledger' }] } }))
+        expect(links).toEqual([{ ...stripe, archived: undefined, coworker: undefined }])
+    })
+
+    it('leaves a call still running, a failure, an empty answer and any other tool to the steps', () => {
+        expect(conversationLinksOf({ type: 'tool-rerun_hub_show_conversations', state: 'input-available' })).toBeNull()
+        expect(conversationLinksOf(done('tool-rerun_hub_show_conversations', { output: 'No conversation e9 there. rerun_hub_list_threads gives them.' }))).toBeNull()
+        expect(conversationLinksOf(done('tool-rerun_hub_show_conversations', { output: { status: 'shown', conversations: [] } }))).toBeNull()
+        expect(conversationLinksOf(done('tool-rerun_hub_list_threads', { output: shown }))).toBeNull()
     })
 })
 

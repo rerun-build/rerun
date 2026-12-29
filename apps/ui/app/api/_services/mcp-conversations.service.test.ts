@@ -70,7 +70,15 @@ describe('reading conversations', () => {
             ],
             before: '2026-11-20',
         })
-        expect(mocks.listAgentSessions).toHaveBeenCalledWith('agent-lea', MEMBER, 'all', '2026-11-27')
+        expect(mocks.listAgentSessions).toHaveBeenCalledWith('agent-lea', MEMBER, 'all', '2026-11-27', {})
+    })
+
+    it('keeps the conversations that hold a word, archived ones included when asked', async () => {
+        mocks.listAgentSessions.mockResolvedValue({ entries: [entry()], before: null })
+        mocks.listArchivedAgentSessions.mockResolvedValue({ entries: [entry({ id: 'conv-old', archivedAt: '2026-11-01' })], total: 1 })
+        await expect(dispatchConversationTool(MEMBER, 'list_conversations', { agentId: 'agent-lea', query: ' stripe ', includeArchived: true })).resolves.toMatchObject({ conversations: [{ conversationId: 'conv-1' }, { conversationId: 'conv-old', archivedAt: '2026-11-01' }], archivedTotal: 1 })
+        expect(mocks.listAgentSessions).toHaveBeenCalledWith('agent-lea', MEMBER, 'all', undefined, { query: 'stripe' })
+        expect(mocks.listArchivedAgentSessions).toHaveBeenCalledWith('agent-lea', MEMBER, 'stripe')
     })
 
     it('continues a conversation with the Chief of Staff by its own id, the one its turns go through', async () => {

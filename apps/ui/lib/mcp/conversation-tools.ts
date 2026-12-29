@@ -27,6 +27,7 @@ export const CONVERSATION_TOOL_DEFS = [
             type: 'object',
             properties: {
                 agentId: { type: 'string' },
+                query: { type: 'string', description: 'Keep the conversations whose title, routine or first message holds it, archived ones included when includeArchived is true.' },
                 before: { type: 'string', description: 'From the previous answer, to read the next, older page.' },
                 includeArchived: { type: 'boolean', description: 'Also give the archived conversations (up to 200, newest first), on the first page.' },
             },

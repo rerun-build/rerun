@@ -7,6 +7,7 @@ import { workspaceFounderUserId } from '@/app/api/_auth/ownership'
 import { earliestOrganizationStaff } from '@/app/api/_auth/workspace-members'
 import { dispatchAccountTool } from '@/app/api/_services/mcp-account.service'
 import { addVaultEntry } from '@/app/api/_services/mcp-vault.service'
+import { showMemberConversations } from '@/app/api/_services/thread-hub.service'
 import { dispatchBoxTool } from '@/lib/foreman/box-tools'
 import { dispatchInboxTool } from '@/lib/foreman/inbox-tools'
 import { FOREMAN_ENGINE_HUB_TOOL_NAMES, FOREMAN_ENGINE_ONBOARDING_TOOL_NAMES, accountToolNameOf } from '@/lib/foreman/engine-brief'
@@ -49,6 +50,7 @@ export async function dispatchForemanHubTool(actor: Actor, tool: string, args: R
     if (tool === 'save_company_website') return saveCompanyWebsite(actor, args)
     if (INBOX_TOOL_NAMES.has(tool)) return dispatchInboxTool(actor, tool, args)
     if (tool === 'add_vault_entry') return addVaultEntry(actor, args)
+    if (tool === 'show_conversations') return showMemberConversations(actor, args)
     if (tool === 'send_message' && args.agentId === FOREMAN_AGENT_ID) throw new Error('You are the Chief of Staff: send_message reaches the coworkers of the workspace, not you.')
 
     // The turn speaks for the member who wrote it: a Box they create is theirs to manage, a coworker

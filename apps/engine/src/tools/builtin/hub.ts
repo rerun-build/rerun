@@ -1,5 +1,6 @@
 import { tool, type ToolSet } from 'ai'
 import { relative } from 'node:path'
+import { SHOWN_CONVERSATIONS_MAX } from '@rerun/contracts'
 import { z } from 'zod'
 import type { RunContext } from '../../runtime/context.js'
 import { ACCOUNT_HUB_TIMEOUT_MS, callHub } from '../../runtime/hub.js'
@@ -149,9 +150,19 @@ export function hubTools(ctx: RunContext): ToolSet {
             execute: ({ to, cc, subject, text, html, fromName, inReplyTo, references }) => call('email_send', { to, cc, subject, text, html, fromName, inReplyTo, references }),
         }),
         rerun_hub_list_threads: tool({
-            description: 'List your threads, newest first, archived ones left out. Pass `before` from the answer for older ones.',
-            inputSchema: z.object({ before: z.string().optional() }),
-            execute: ({ before }) => call('list_threads', { before }),
+            description:
+                'Your past conversations with the person (threads), newest first, archived ones left out unless `archived` is true: where to look when they ask to find one, before memory or files. `query` keeps those whose title, routine or first message holds it: search with a word or two of the subject, then another word and the archived ones before saying none was found. Pass `before` from the answer for older ones.',
+            inputSchema: z.object({
+                query: z.string().optional().describe('A word or two of the subject, e.g. "stripe".'),
+                archived: z.boolean().optional().describe('Search the archived threads instead.'),
+                before: z.string().optional(),
+            }),
+            execute: ({ query, archived, before }) => call('list_threads', { query, archived, before }),
+        }),
+        rerun_hub_show_conversations: tool({
+            description: `When the person asks to find, reopen or go back to a past conversation with you: search it with rerun_hub_list_threads, write one short line, then call this with the ones that match. Each shows as a card with its title, date, first message and an Open button that reopens it in a tab, archived ones included: write nothing after it, never their titles or dates again, unless its answer says no card is drawn there. On a phone call, also say their titles out loud. At most ${SHOWN_CONVERSATIONS_MAX}, the best match first.`,
+            inputSchema: z.object({ sessionIds: z.array(z.string()).min(1).max(SHOWN_CONVERSATIONS_MAX).describe('The sessionId of each thread, from rerun_hub_list_threads.') }),
+            execute: ({ sessionIds }) => call('show_conversations', { sessionIds, currentSessionId: ctx.sessionId }),
         }),
         rerun_hub_archive_thread: tool({
             description:
@@ -166,7 +177,7 @@ export function hubTools(ctx: RunContext): ToolSet {
 // coworker. Its docs search is the search_docs of its brief.
 // Its threads are each member's own: archiving them is the member's, in the app. It has no cell on
 // the board to look from or move.
-const COWORKER_ONLY_HUB_TOOLS = new Set(['rerun_hub_search_docs', 'rerun_hub_list_threads', 'rerun_hub_archive_thread', 'rerun_hub_board_look', 'rerun_hub_board_move'])
+const COWORKER_ONLY_HUB_TOOLS = new Set(['rerun_hub_search_docs', 'rerun_hub_list_threads', 'rerun_hub_show_conversations', 'rerun_hub_archive_thread', 'rerun_hub_board_look', 'rerun_hub_board_move'])
 
 export function foremanHubTools(ctx: RunContext): ToolSet {
     return Object.fromEntries(Object.entries(hubTools(ctx)).filter(([name]) => !COWORKER_ONLY_HUB_TOOLS.has(name)))

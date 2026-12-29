@@ -78,8 +78,8 @@ describe('foremanEngineBrief', () => {
         expect(FOREMAN_ENGINE_HUB_TOOL_NAMES.has('set_model_routes')).toBe(true)
     })
 
-    it('hands the conversation tools only to a box past the 64 tools, on demand together', () => {
-        const tidying = ['list_conversations', 'archive_conversations', 'restore_conversations', 'delete_conversations']
+    it('hands the conversation tools, the cards that reopen one included, only to a box past the 64 tools, on demand together', () => {
+        const tidying = ['list_conversations', 'show_conversations', 'archive_conversations', 'restore_conversations', 'delete_conversations']
         expect(brief.tools.map(tool => tool.name)).not.toContain('archive_conversations')
         const updated = foremanEngineBrief(state, { vault: true })
         expect(updated.tools.map(tool => tool.name)).toEqual(expect.arrayContaining(tidying))
@@ -170,6 +170,15 @@ describe('foremanEngineBrief', () => {
                 expect(names(brief).filter(name => BOARD_ONLY.includes(name))).toEqual([])
                 expect(names(brief)).toEqual(expect.arrayContaining(['show_agents', 'open_connector_setup']))
             }
+        })
+
+        it('hands the cards that reopen a conversation only to a chat that draws them', () => {
+            const names = (brief: ReturnType<typeof sent>) => brief.tools.map(tool => tool.name)
+            expect(names(sent('board'))).toContain('show_conversations')
+            expect(names(sent('app', 'ios'))).toContain('show_conversations')
+            expect(names(sent('api'))).not.toContain('show_conversations')
+            expect(names(sent('api'))).toContain('list_conversations')
+            expect((sent('api').toolsOnDemand ?? []).flatMap(group => group.tools)).not.toContain('show_conversations')
         })
 
         // The rules of a gesture ride with it, so only a surface that draws the board reads them. On the board,

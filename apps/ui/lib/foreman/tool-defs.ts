@@ -1,4 +1,4 @@
-import type { Brand } from '@rerun/contracts'
+import { SHOWN_CONVERSATIONS_MAX, type Brand } from '@rerun/contracts'
 import { BOARD_DIRECTIONS } from '@/lib/board/space-layout'
 import { AGENT_FOCUS_TABS, AGENT_TAB_LABELS, type AgentFocusTab } from '@/lib/board/types'
 import { brandContact } from '@/lib/brand/text'
@@ -76,6 +76,28 @@ export const FOREMAN_ROUTE_TOOL_NAMES = ['set_model_routes'] as const
 // Tidying the conversations of the coworkers, and the person's own with the Chief of Staff, several at a
 // time, handed over only to a box that takes a brief of more than 64 tools (supportsForemanVault).
 export const FOREMAN_CONVERSATION_TOOL_NAMES = ['list_conversations', 'archive_conversations', 'restore_conversations', 'delete_conversations'] as const
+
+// The conversations the Chief of Staff found, handed back as cards the person reopens in one click. Its
+// own: the account MCP server answers assistants outside Rerun, where no card is drawn.
+export const FOREMAN_CONVERSATION_CARD_TOOL_DEFS = [
+    {
+        name: 'show_conversations',
+        description: `When the user asks to find, reopen or go back to a past conversation, theirs with you or a coworker's: search it with list_conversations and its query, write one short line, then call this with the ones that match. Each shows as a card with its title, date, first message and an Open button that reopens it, archived ones included: write nothing after it, never their titles or dates again. On a phone call, also say their titles out loud. At most ${SHOWN_CONVERSATIONS_MAX}, the best match first.`,
+        inputSchema: {
+            type: 'object',
+            properties: {
+                conversations: {
+                    type: 'array',
+                    minItems: 1,
+                    maxItems: SHOWN_CONVERSATIONS_MAX,
+                    items: { type: 'object', properties: { agentId: { type: 'string' }, sessionId: { type: 'string' } }, required: ['agentId', 'sessionId'] },
+                    description: 'Each as list_conversations gives it: the agentId asked, and its sessionId.',
+                },
+            },
+            required: ['conversations'],
+        },
+    },
+] as const
 
 // Filing pages of the Brain and shared files under a Box, handed over only to a box that takes a brief of more than 64
 // tools (supportsForemanVault), like move_box.

@@ -62,7 +62,8 @@ function messageView(message: HistoryMessage) {
 async function listConversations(actor: Actor, args: Record<string, unknown>) {
     const agentId = requireString(args.agentId, 'agentId')
     const before = asString(args.before)
-    const [page, archived] = await Promise.all([listAgentSessions(agentId, actor, 'all', before), args.includeArchived === true && !before ? listArchivedAgentSessions(agentId, actor) : null])
+    const query = asString(args.query)?.trim() || undefined
+    const [page, archived] = await Promise.all([listAgentSessions(agentId, actor, 'all', before, query ? { query } : {}), args.includeArchived === true && !before ? listArchivedAgentSessions(agentId, actor, query) : null])
     return { conversations: [...page.entries, ...(archived?.entries ?? [])].map(conversationView), before: page.before, ...(archived ? { archivedTotal: archived.total } : {}) }
 }
 

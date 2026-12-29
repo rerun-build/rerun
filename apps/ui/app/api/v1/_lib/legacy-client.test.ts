@@ -527,9 +527,31 @@ describe('messagesForClient', () => {
         vi.stubEnv('MOBILE_ANDROID_FORKED_FROM_BUILD', '19')
         vi.stubEnv('MOBILE_IOS_CALL_END_BUILD', '52')
         vi.stubEnv('MOBILE_ANDROID_CALL_END_BUILD', '19')
+        vi.stubEnv('MOBILE_IOS_CONVERSATION_LINK_BUILD', '52')
+        vi.stubEnv('MOBILE_ANDROID_CONVERSATION_LINK_BUILD', '19')
         expect(messagesForClient(request('ios/1.1.0 (52)'), messages)).toBe(messages)
         expect(messagesForClient(request('android/1.1.0 (19)'), messages)).toBe(messages)
         expect(messagesForClient(request('ios/1.0.9 (51)'), messages)[0].parts[0]).toMatchObject({ text: expect.stringMatching(/^> \*\*Nova\*\*/) })
+    })
+})
+
+describe('the conversations a coworker found', () => {
+    const shown = { status: 'shown', conversations: [{ id: 'row-1', title: 'Weekly Stripe report', updatedAt: '2026-12-22T09:00:00Z' }, { id: 'row-2', title: 'Old Stripe test', updatedAt: '2026-11-02T09:00:00Z', archived: true }] }
+    const step = { type: 'tool-rerun_hub_show_conversations', toolCallId: 'c1', state: 'output-available', input: { sessionIds: ['e1', 'e2'] }, output: shown }
+    const answer: ConversationMessage = { id: 'a1', role: 'assistant', parts: [{ type: 'text', text: 'Here they are.' }, step] }
+
+    it('reads as their titles under the step to a build from before the cards', () => {
+        for (const client of [undefined, 'ios/1.0.9 (51)', 'android/1.0.9 (18)']) {
+            expect(messagesForClient(request(client), [answer])[0].parts).toEqual([{ type: 'text', text: 'Here they are.' }, step, { type: 'text', text: '- **Weekly Stripe report**\n- **Old Stripe test**' }])
+        }
+    })
+
+    it('stays the cards from the build named for its platform', () => {
+        vi.stubEnv('MOBILE_IOS_CONVERSATION_LINK_BUILD', '90')
+        vi.stubEnv('MOBILE_ANDROID_CONVERSATION_LINK_BUILD', '50')
+        expect(messagesForClient(request('ios/1.3.0 (90)'), [answer])[0].parts).toEqual(answer.parts)
+        expect(messagesForClient(request('android/1.3.0 (50)'), [answer])[0].parts).toEqual(answer.parts)
+        expect(messagesForClient(request('ios/1.2.9 (89)'), [answer])[0].parts).toHaveLength(3)
     })
 })
 

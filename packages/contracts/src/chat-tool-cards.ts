@@ -23,6 +23,16 @@ const brainProposeOutputSchema = z.looseObject({ status: text, title: text })
 const serviceInstallOutputSchema = z.looseObject({ status: text, slug: text, name: text, toolNames: names })
 const publishFileOutputSchema = z.looseObject({ status: text, slug: text, url: text, path: text, title: text, access: text, requestedAccess: z.string().nullable().optional().catch(undefined) })
 const remoteExecOutputSchema = z.looseObject({ status: text, job: text, computer: text })
+const conversationLinkSchema = z.looseObject({
+    id: z.string(),
+    title: z.string(),
+    updatedAt: z.string(),
+    firstMessage: z.string().nullable().optional().catch(undefined),
+    automationName: z.string().nullable().optional().catch(undefined),
+    archived: z.boolean().optional().catch(undefined),
+    coworker: z.object({ agentId: z.string(), name: z.string() }).nullable().optional().catch(undefined),
+})
+const showConversationsOutputSchema = z.looseObject({ status: text, conversations: z.array(z.unknown()).optional().catch(undefined) })
 const joinMeetingOutputSchema = z.looseObject({ status: text, meetingId: text, agentId: text, provider: meetingProviderSchema.optional().catch(undefined), title: text, url: text, joinAt: text, requiredSize: text })
 
 function outputOf<S extends z.ZodType>(schema: S, output: unknown): z.output<S> | null {
@@ -201,4 +211,27 @@ export function meetingNeedsMachineOf(part: ToolCallPart): MeetingNeedsMachine |
     if (out?.status !== 'needs_machine') return null
     const parsed = meetingNeedsMachineSchema.safeParse({ requiredSize: out.requiredSize })
     return parsed.success ? parsed.data : null
+}
+
+// The most conversations a coworker or the Chief of Staff hands back as cards at once.
+export const SHOWN_CONVERSATIONS_MAX = 6
+
+// A past conversation handed back to be reopened in one click. `id` is the hub's row, what a tab
+// opens; `coworker` is set when the Chief of Staff points into a coworker's chats.
+export type ConversationLink = { id: string; title: string; updatedAt: string; firstMessage?: string | null; automationName?: string | null; archived?: boolean; coworker?: { agentId: string; name: string } | null }
+
+const SHOW_CONVERSATIONS_CALLS = new Set(['rerun_hub_show_conversations', 'show_conversations'])
+
+// The conversations a coworker (rerun_hub_show_conversations) or the Chief of Staff (show_conversations)
+// found and showed. One the output cannot describe is dropped rather than drawn half.
+export function conversationLinksOf(part: ToolCallPart): ConversationLink[] | null {
+    const name = doneCallName(part)
+    if (!name || !SHOW_CONVERSATIONS_CALLS.has(name)) return null
+    const out = outputOf(showConversationsOutputSchema, part.output)
+    if (out?.status !== 'shown') return null
+    const links = (out.conversations ?? []).flatMap(item => {
+        const link = conversationLinkSchema.safeParse(item)
+        return link.success ? [link.data] : []
+    })
+    return links.length > 0 ? links : null
 }

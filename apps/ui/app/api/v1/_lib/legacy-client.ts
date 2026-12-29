@@ -1,4 +1,4 @@
-import { type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ClientPlatform, type ConversationMessage, COWORKER_COLORS, parseCallEnd, parseForkedFrom, parseMeetingWake, nearestHashedCoworkerColor, type Provider, quoteAsMarkdown, commonReasoningEffort, type PaidAppSlug, parseServiceSetupResult, serializeServiceSetupResult } from '@rerun/contracts'
+import { type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ClientPlatform, type ConversationMessage, COWORKER_COLORS, conversationLinksOf, parseCallEnd, parseForkedFrom, parseMeetingWake, nearestHashedCoworkerColor, type Provider, quoteAsMarkdown, commonReasoningEffort, type PaidAppSlug, parseServiceSetupResult, serializeServiceSetupResult } from '@rerun/contracts'
 import { clientOf } from './client-platform'
 
 // The builds already in people's hands parse `providerSchema` strictly: one provider they do not know
@@ -248,10 +248,25 @@ const FIRST_MEETING_BUILD_ENV: Record<ClientPlatform, string> = { ios: 'MOBILE_I
 
 const isMeetingWake = (message: ConversationMessage): boolean => message.role === 'user' && message.parts.some(part => part.type === 'text' && typeof part.text === 'string' && parseMeetingWake(part.text) !== null)
 
+// The conversations a coworker or the Chief of Staff found are drawn as cards only since these builds:
+// an older one shows a plain step, and the coworker was told to write nothing after it. It reads their
+// titles under the step instead.
+const FIRST_CONVERSATION_LINK_BUILD_ENV: Record<ClientPlatform, string> = { ios: 'MOBILE_IOS_CONVERSATION_LINK_BUILD', android: 'MOBILE_ANDROID_CONVERSATION_LINK_BUILD' }
+
+function withConversationTitles(message: ConversationMessage): ConversationMessage {
+    if (message.role !== 'assistant') return message
+    const parts = message.parts.flatMap(part => {
+        const links = conversationLinksOf(part)
+        return links ? [part, { type: 'text', text: links.map(link => `- **${link.title}**`).join('\n') }] : [part]
+    })
+    return parts.length === message.parts.length ? message : { ...message, parts }
+}
+
 export function messagesForClient(req: Request, all: ConversationMessage[]): ConversationMessage[] {
     const messages = clientAtOrPast(req, FIRST_MEETING_BUILD_ENV) || !all.some(isMeetingWake) ? all : all.filter(message => !isMeetingWake(message))
     const quoted = clientAtOrPast(req, FIRST_QUOTE_BUILD_ENV) ? messages : messages.map(withUserText(quoteAsMarkdown))
     const chosen = clientAtOrPast(req, FIRST_SERVICE_COMPUTER_BUILD_ENV) ? quoted : quoted.map(withUserText(computerChoiceAsSkipped))
     const forked = clientAtOrPast(req, FIRST_FORKED_FROM_BUILD_ENV) ? chosen : chosen.map(withUserText(forkedFromInWords))
-    return clientAtOrPast(req, FIRST_CALL_END_BUILD_ENV) ? forked : forked.map(withUserText(callEndInWords))
+    const ended = clientAtOrPast(req, FIRST_CALL_END_BUILD_ENV) ? forked : forked.map(withUserText(callEndInWords))
+    return clientAtOrPast(req, FIRST_CONVERSATION_LINK_BUILD_ENV) ? ended : ended.map(withConversationTitles)
 }
