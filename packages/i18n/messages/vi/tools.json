@@ -51,6 +51,7 @@
         "team_get_run": "Đọc một lượt chạy của coworker",
         "ai_status": "Kiểm tra nhà cung cấp AI",
         "set_own_model": "Đổi mô hình",
+        "my_capabilities": "Kiểm tra khả năng",
         "schedule_list": "Liệt kê lịch",
         "schedule_create": "Tạo lịch",
         "schedule_update": "Cập nhật lịch",

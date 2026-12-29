@@ -474,6 +474,9 @@
             "label": "Chi tiêu không cần hỏi",
             "description": "Bỏ qua bước duyệt chi phí, để các lượt chạy theo lịch và tác vụ được giao có thể dùng dữ liệu trả phí khi bạn vắng mặt."
         },
+        "skillWriting": {
+            "label": "Tạo và sửa skill"
+        },
         "keepConsentBanners": {
             "label": "Giữ banner cookie",
             "description": "Để nguyên banner xin đồng ý trên trang và không chấp nhận gì, để xem trang như một người truy cập lần đầu."

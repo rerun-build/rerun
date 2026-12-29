@@ -307,6 +307,7 @@
     "smartRoutingNoRoute": "Ative o roteamento inteligente e adicione uma rota primeiro",
     "smartRoutingForAllFailed": "Não foi possível colocar os coworkers no roteamento inteligente",
     "readOnlyNeedsUpdate": "A máquina do seu workspace ainda não consegue limitar um coworker à leitura. Vai conseguir depois da próxima atualização.",
+    "skillWritingNeedsUpdate": "A máquina do seu workspace ainda não consegue limitar um coworker à leitura das suas skills. Vai conseguir depois da próxima atualização.",
     "describeSchedule": "Descreva quando a tarefa deve rodar",
     "scheduleNotUnderstood": "Não entendemos esse agendamento. Tente reformular.",
     "runScheduleFailed": "Falha ao executar o agendamento",

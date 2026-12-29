@@ -415,6 +415,7 @@
     "smartRoutingNoRoute": "Switch on Smart routing and add a route first",
     "smartRoutingForAllFailed": "Failed to put the coworkers on Smart routing",
     "readOnlyNeedsUpdate": "Your workspace's machine can't keep a coworker to reading yet. It can with its next update.",
+    "skillWritingNeedsUpdate": "Your workspace's machine can't keep a coworker to reading its skills yet. It can with its next update.",
     "describeSchedule": "Describe when the task should run",
     "scheduleNotUnderstood": "Couldn't understand that schedule. Try rephrasing.",
     "runScheduleFailed": "Failed to run schedule",

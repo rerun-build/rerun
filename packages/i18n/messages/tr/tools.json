@@ -51,6 +51,7 @@
         "team_get_run": "Coworker çalıştırmasını oku",
         "ai_status": "AI sağlayıcılarını kontrol et",
         "set_own_model": "Modeli değiştir",
+        "my_capabilities": "Yetenekleri kontrol et",
         "schedule_list": "Zamanlamaları listele",
         "schedule_create": "Zamanlama oluştur",
         "schedule_update": "Zamanlamayı güncelle",

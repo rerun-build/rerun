@@ -307,6 +307,7 @@
     "smartRoutingNoRoute": "Attiva prima lo smart routing e aggiungi una regola",
     "smartRoutingForAllFailed": "Impossibile passare i coworker allo smart routing",
     "readOnlyNeedsUpdate": "La macchina del tuo workspace non può ancora limitare un coworker alla sola lettura. Potrà farlo con il prossimo aggiornamento.",
+    "skillWritingNeedsUpdate": "La tua macchina non può ancora limitare un coworker alla lettura delle sue skill. Potrà farlo col prossimo aggiornamento.",
     "describeSchedule": "Descrivi quando deve essere eseguita l'attività",
     "scheduleNotUnderstood": "Non ho capito questa pianificazione. Prova a riformularla.",
     "runScheduleFailed": "Impossibile eseguire la pianificazione",

@@ -304,7 +304,7 @@ On a ChatGPT plan, a coworker also generates and edits images with the image too
 | **Access data** | `db` | Its own private SQLite database |
 | **Access shared data** | `sharedDb` | The database shared by every coworker of the workspace |
 | **Use the company brain** | `brain` | Search and read the [Brain](/brain), and propose changes you review before anything is saved |
-| **Use skills** | `skills` | Create, edit and use its skills, and propose a new one for you to approve |
+| **Use skills** | `skills` | Read and use its skills. With **Create and edit skills** on, it also creates, edits, shares and deletes them, and proposes a new one for you to approve. See [Skills it only reads](#skills-it-only-reads) |
 | **Schedule tasks** | `schedule` | Give itself recurring or one-off tasks |
 | **React to webhooks** | `trigger` | Give itself public webhook URLs |
 | **Delegate** | `delegate` | Hand self-contained subtasks to throwaway sub-coworkers, up to four running at a time. They work in its folder, on its own files |
@@ -329,6 +329,12 @@ On a ChatGPT plan, a coworker also generates and edits images with the image too
 | **Improve itself** | `self` | See [Self-improvement](#self-improvement) |
 
 See [Human in the loop](/agents/human-in-the-loop) for the families that pause the run.
+
+### Skills it only reads
+
+**Create and edit skills**, under **Use skills**, is on by default. Switch it off and the coworker still reads its skills and their reference files, and follows them, but cannot create, edit, import, share, join from the Brain, propose or delete one: its skill tools refuse, and the coworker tells you it is switched off in **Capabilities**. With **Run commands** on, it still reaches the files of its machine: for a limit that holds there too, switch **Run commands** off or choose **Read only**. You still edit its skills yourself in its **Skills** tab. It works under **Read only** too, and needs a machine up to date: an older one offers it with its next update.
+
+Ask the coworker what it may do and it reads back its capabilities as they stand: each one on or off, **Read only**, and for skills whether it reads only or also writes.
 
 ### Presets
 

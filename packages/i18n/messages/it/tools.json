@@ -51,6 +51,7 @@
         "team_get_run": "Leggi un'esecuzione di un coworker",
         "ai_status": "Controlla i provider AI",
         "set_own_model": "Cambia modello",
+        "my_capabilities": "Controlla le capacità",
         "schedule_list": "Elenca pianificazioni",
         "schedule_create": "Crea pianificazione",
         "schedule_update": "Aggiorna pianificazione",

@@ -474,6 +474,9 @@
             "label": "無需詢問即可花費",
             "description": "略過費用核准，讓排程執行和委派任務在您不在時也能使用付費資料。"
         },
+        "skillWriting": {
+            "label": "建立與編輯技能"
+        },
         "keepConsentBanners": {
             "label": "保留 Cookie 橫幅",
             "description": "將同意橫幅留在頁面上，不接受任何內容，以首次造訪者的角度查看網站。"

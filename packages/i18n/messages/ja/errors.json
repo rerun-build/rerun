@@ -307,6 +307,7 @@
     "smartRoutingNoRoute": "先にスマートルーティングをオンにしてルートを追加してください",
     "smartRoutingForAllFailed": "コワーカーをスマートルーティングに切り替えられませんでした",
     "readOnlyNeedsUpdate": "このワークスペースのマシンは、まだコワーカーを読み取りだけに制限できません。次回のアップデートで可能になります。",
+    "skillWritingNeedsUpdate": "このワークスペースのマシンは、まだコワーカーをスキルの読み取りだけに制限できません。次回のアップデートで可能になります。",
     "describeSchedule": "タスクを実行するタイミングを説明してください",
     "scheduleNotUnderstood": "そのスケジュールを理解できませんでした。言い換えてみてください。",
     "runScheduleFailed": "スケジュールを実行できませんでした",

@@ -57,7 +57,7 @@ That is why a skill can carry a long reference corpus without costing anything o
     To bring skills you already have, click **Upload** and pick a **Markdown file** or a **Skill folder**. Each file can be up to 10 MB; non-text files in a folder are skipped.
   </Tab>
   <Tab title="Ask the coworker">
-    Tell it what to do and to remember the procedure. It writes the skill itself, as long as **Use skills** is on in its [capabilities](/agents/configure#capabilities).
+    Tell it what to do and to remember the procedure. It writes the skill itself, as long as **Use skills** and **Create and edit skills** are on in its [capabilities](/agents/configure#capabilities). With **Create and edit skills** off, it only reads and follows its skills: see [Skills it only reads](/agents/configure#skills-it-only-reads).
   </Tab>
   <Tab title="From the API">
     [`upsert_skill`](/api/tools/skills#upsert_skill) writes the body and the reference files in one atomic call, and [`read_skill_file`](/api/tools/skills#read_skill_file) reads one back. This is how you version skills in a repository.
@@ -74,7 +74,7 @@ To run a skill on purpose, type `/` in the message box and pick it. **@** at the
 
 When you give a coworker a standing rule, or you finish building a flow together, it can offer to keep it as a skill. A row appears under its message with the name of the skill and one line saying what it will do differently: click **Remember** and the coworker writes the skill, or edits the one that already covers that ground, or click **No**. **Show details** lists the rules it would keep. Nothing is written until you accept. The skill is written with the model the conversation ran on. When that plan turns the request down, it is written with the model you picked in the chat since, or else the coworker's own model. When that plan has hit its usage limit, it is written with the model you picked in the chat since, then the coworker's own model, then your [backups](/agents/configure#backups); if none is free, the row says why and **Retry** tries again. The proposal also lands in the workspace inbox, where you can decide it without opening the conversation.
 
-A coworker proposes the same thing once, and adds to the proposal already waiting in the conversation rather than raising a second one: the name and the line then cover every rule. Proposals need **Use skills** and **Improve itself** on.
+A coworker proposes the same thing once, and adds to the proposal already waiting in the conversation rather than raising a second one: the name and the line then cover every rule. Proposals need **Use skills**, **Create and edit skills** and **Improve itself** on.
 
 ## Skills an app installed
 

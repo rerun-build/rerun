@@ -307,6 +307,7 @@
     "smartRoutingNoRoute": "請先開啟智慧路由並新增一條路由",
     "smartRoutingForAllFailed": "無法將同事切換到智慧路由",
     "readOnlyNeedsUpdate": "您工作區的機器還無法將同事限制為唯讀，下次更新後即可。",
+    "skillWritingNeedsUpdate": "您工作區的機器還無法將同事限制為只讀取技能，下次更新後即可。",
     "describeSchedule": "請描述任務應在何時執行",
     "scheduleNotUnderstood": "無法理解該排程。請換個說法試試。",
     "runScheduleFailed": "無法執行排程",

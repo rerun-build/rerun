@@ -307,6 +307,7 @@
     "smartRoutingNoRoute": "Activa el enrutamiento inteligente y añade primero una ruta",
     "smartRoutingForAllFailed": "No se pudo pasar los coworkers al enrutamiento inteligente",
     "readOnlyNeedsUpdate": "La máquina de tu workspace todavía no puede limitar a un coworker a la lectura. Podrá con su próxima actualización.",
+    "skillWritingNeedsUpdate": "La máquina de tu workspace todavía no puede limitar a un coworker a leer sus skills. Podrá con su próxima actualización.",
     "describeSchedule": "Describe cuándo debe ejecutarse la tarea",
     "scheduleNotUnderstood": "No se entendió esa programación. Prueba a reformularla.",
     "runScheduleFailed": "No se pudo ejecutar la rutina",

@@ -51,6 +51,7 @@
         "team_get_run": "Leer una ejecución de un coworker",
         "ai_status": "Consultar proveedores de IA",
         "set_own_model": "Cambiar de modelo",
+        "my_capabilities": "Consultar capacidades",
         "schedule_list": "Listar programaciones",
         "schedule_create": "Crear programación",
         "schedule_update": "Actualizar programación",

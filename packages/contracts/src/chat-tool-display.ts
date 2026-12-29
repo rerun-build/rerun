@@ -11,7 +11,7 @@ const LABELLED_TOOLS = [
     'leads_email_find', 'leads_email_verify', 'leads_phone_find', 'google_serp', 'google_maps_search', 'paid_data', 'paid_data_catalog',
     'paid_data_read', 'tool_result_read', 'download', 'memory_write', 'memory_recall', 'conversation_search', 'conversation_read', 'brain_search', 'brain_read', 'brain_propose', 'brain_write', 'brain_delete',
     'brain_proposals', 'brain_decide', 'vision_analyze', 'delegate_tasks', 'call_agent', 'team_status', 'team_list_schedules', 'team_list_triggers',
-    'team_list_runs', 'team_get_run', 'ai_status', 'set_own_model', 'schedule_list', 'schedule_create', 'schedule_update', 'schedule_delete', 'trigger_list', 'trigger_create',
+    'team_list_runs', 'team_get_run', 'ai_status', 'set_own_model', 'my_capabilities', 'schedule_list', 'schedule_create', 'schedule_update', 'schedule_delete', 'trigger_list', 'trigger_create',
     'trigger_get', 'trigger_update', 'trigger_rotate_token', 'trigger_delete', 'skill_list', 'skill_read', 'skill_read_file', 'skill_write_file',
     'skill_delete_file', 'skill_create', 'skill_import', 'skill_edit', 'skill_update', 'skill_delete', 'skill_propose', 'skill_brain_list', 'skill_brain_join', 'skill_share', 'soul_update',
     'verbosity_set', 'tool_install', 'mcp_register', 'mcp_login', 'mcp_login_complete', 'mcp_status', 'mcp_search', 'tool_search', 'ToolSearch', 'card_table', 'card_file', 'image_generation', 'sound_generation', 'table_view_save',

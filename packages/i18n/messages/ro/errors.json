@@ -307,6 +307,7 @@
     "smartRoutingNoRoute": "Activați întâi rutarea inteligentă și adăugați o rută",
     "smartRoutingForAllFailed": "Coworkerii nu au putut fi trecuți pe rutarea inteligentă",
     "readOnlyNeedsUpdate": "Mașina spațiului de lucru nu poate încă limita un coworker la citire. Va putea după următoarea actualizare.",
+    "skillWritingNeedsUpdate": "Mașina spațiului de lucru nu poate încă limita un coworker la citirea skill-urilor sale. Va putea după următoarea actualizare.",
     "describeSchedule": "Descrieți când ar trebui să ruleze sarcina",
     "scheduleNotUnderstood": "Programarea nu a putut fi înțeleasă. Încercați să o reformulați.",
     "runScheduleFailed": "Programarea nu a putut fi rulată",

@@ -6,7 +6,7 @@ import { type CapabilityPreset, READ_ONLY_NARROWED, capabilityLockedBy, leavesRe
 import { CapabilityPresetSelect } from '@/components/agent/CapabilityPresetSelect'
 import { getAgentDetailAction, listAgentToolsAction, updateAgentConfigAction } from '@/app/api/_actions/agent.actions'
 import { getBrowserSettingsSupportAction, updateBrowserAllowedSitesAction, updateBrowserSettingAction, type BrowserSetting, type BrowserSettingsSupport } from '@/app/api/_actions/browser-sites.actions'
-import { applyCapabilityPresetAction, getReadOnlySupportAction } from '@/app/api/_actions/capability-presets.actions'
+import { applyCapabilityPresetAction, getReadOnlySupportAction, getSkillWritingSupportAction, updateSkillWritingAction } from '@/app/api/_actions/capability-presets.actions'
 import { getApproverChoicesAction, setAgentApproverAction, type ApproverChoices } from '@/app/api/_actions/approver.actions'
 import { ApproverSetting, type ApproverChoice } from '@/components/agent/ApproverSetting'
 import { Tooltip, TooltipContent, TooltipDisabledReason, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
@@ -86,7 +86,7 @@ function useCapabilityMeta(): Record<string, CapabilityMeta> {
 
 type SettingSwitchProps = {
     label: string
-    description: string
+    description?: string
     checked: boolean
     pending: boolean
     disabled: boolean
@@ -118,6 +118,8 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
     const [families, setFamilies] = useState<EngineToolFamily[]>([])
     const [selfImprovement, setSelfImprovement] = useState<EngineSelfImprovement | null>(null)
     const [paidDataAlwaysAllow, setPaidDataAlwaysAllow] = useState(false)
+    const [skillWriting, setSkillWriting] = useState(true)
+    const [skillWritingSupported, setSkillWritingSupported] = useState(false)
     const [allowedSites, setAllowedSites] = useState<string[]>([])
     const [keepConsentBanners, setKeepConsentBanners] = useState(false)
     const [freshSession, setFreshSession] = useState(false)
@@ -141,8 +143,8 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
     useEffect(() => {
         setLoading(true)
         setError(null)
-        Promise.all([listAgentToolsAction(agentId), getAgentDetailAction(agentId), getBrowserSettingsSupportAction(agentId), getReadOnlySupportAction(agentId), getApproverChoicesAction(agentId)])
-            .then(([tools, detail, support, readOnlyHeld, choices]) => {
+        Promise.all([listAgentToolsAction(agentId), getAgentDetailAction(agentId), getBrowserSettingsSupportAction(agentId), getReadOnlySupportAction(agentId), getApproverChoicesAction(agentId), getSkillWritingSupportAction(agentId)])
+            .then(([tools, detail, support, readOnlyHeld, choices, skillWritingHeld]) => {
                 if (tools.length === 0 || !detail) {
                     setError(t('unreachable'))
                     return
@@ -150,6 +152,8 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
                 setFamilies(tools)
                 setSelfImprovement(detail.config.selfImprovement)
                 setPaidDataAlwaysAllow(detail.config.paidDataAlwaysAllow)
+                setSkillWriting(detail.config.skillWriting ?? true)
+                setSkillWritingSupported(skillWritingHeld)
                 setAllowedSites(detail.config.browserAllowedSites)
                 setKeepConsentBanners(detail.config.browserKeepConsentBanners ?? false)
                 setFreshSession(detail.config.browserFreshSession ?? false)
@@ -254,6 +258,23 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
         [withPending]
     )
 
+    // The tools Skills lists follow: what its runs get is what the panel shows.
+    const handleSkillWriting = useCallback(
+        async (value: boolean) => {
+            await withPending(
+                'skillWriting',
+                () => setSkillWriting(value),
+                () => setSkillWriting(!value),
+                async () => {
+                    const result = await updateSkillWritingAction(agentId, value)
+                    if (result.success) void listAgentToolsAction(agentId).then(fresh => setFamilies(prev => prev.map(f => (f.family === 'skills' ? { ...f, tools: fresh.find(x => x.family === 'skills')?.tools ?? f.tools } : f))))
+                    return result
+                }
+            )
+        },
+        [agentId, withPending]
+    )
+
     const handleApprover = useCallback(
         async (next: ApproverChoice) => {
             const previous = approver
@@ -322,10 +343,11 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
                     const meta = metaFor(family, capabilities)
                     const isSelf = family.family === 'self'
                     const isPaidData = family.family === 'paidData'
+                    const isSkills = family.family === 'skills' && skillWritingSupported
                     const isBrowser = family.family === 'browser' && (browserSupport.allowedSites || browserSupport.keepConsentBanners || browserSupport.freshSession)
                     // Approvals have someone to be addressed to once a second member reaches the coworker.
                     const isApproval = family.family === 'requestApproval' && approverChoices.supported && (approverChoices.members.length > 1 || approver !== null)
-                    const expanded = (isSelf || isPaidData || isBrowser || isApproval) && checked
+                    const expanded = (isSelf || isPaidData || isSkills || isBrowser || isApproval) && checked
                     const locked = lockedBy(family.family)
                     return (
                         <PanelToggle
@@ -371,7 +393,7 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
                                 </>
                             }
                         >
-                            {(isBrowser || isApproval || isPaidData || (isSelf && selfImprovement)) && (
+                            {(isBrowser || isApproval || isPaidData || isSkills || (isSelf && selfImprovement)) && (
                                 <div className="flex flex-col gap-3">
                                     {isBrowser && browserSupport.allowedSites && (
                                         <TooltipDisabledReason reason={manageReason} className="block">
@@ -415,6 +437,18 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
                                                 disabled={!canManage}
                                                 disabledReason={manageReason}
                                                 onCheckedChange={handlePaidDataAlwaysAllow}
+                                            />
+                                        </PanelList>
+                                    )}
+                                    {isSkills && (
+                                        <PanelList className={SUB_LIST}>
+                                            <SettingSwitch
+                                                label={t('skillWriting.label')}
+                                                checked={skillWriting}
+                                                pending={pending.has('skillWriting')}
+                                                disabled={!canManage || locked}
+                                                disabledReason={locked ? t('lockedByKind') : manageReason}
+                                                onCheckedChange={handleSkillWriting}
                                             />
                                         </PanelList>
                                     )}

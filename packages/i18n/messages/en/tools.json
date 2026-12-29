@@ -60,6 +60,7 @@
         "team_get_run": "Read a Coworker's Run",
         "ai_status": "Check AI Providers",
         "set_own_model": "Switch Model",
+        "my_capabilities": "Check Capabilities",
         "schedule_list": "List Schedules",
         "schedule_create": "Create Schedule",
         "schedule_update": "Update Schedule",

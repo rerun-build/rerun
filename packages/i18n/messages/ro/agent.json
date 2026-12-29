@@ -474,6 +474,9 @@
             "label": "Cheltuieli fără confirmare",
             "description": "Omite aprobarea costului, astfel încât rulările programate și sarcinile delegate pot folosi date plătite cât timp sunteți plecat."
         },
+        "skillWriting": {
+            "label": "Crearea și editarea skill-urilor"
+        },
         "keepConsentBanners": {
             "label": "Păstrează bannerele de cookie-uri",
             "description": "Lasă bannerele de consimțământ pe pagină fără să accepte nimic, ca să vezi un site așa cum îl vede un vizitator nou."

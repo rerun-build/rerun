@@ -51,6 +51,7 @@
         "team_get_run": "Ausführung eines Coworkers lesen",
         "ai_status": "KI-Anbieter prüfen",
         "set_own_model": "Modell wechseln",
+        "my_capabilities": "Fähigkeiten prüfen",
         "schedule_list": "Zeitpläne auflisten",
         "schedule_create": "Zeitplan erstellen",
         "schedule_update": "Zeitplan aktualisieren",

@@ -307,6 +307,7 @@
     "smartRoutingNoRoute": "Önce akıllı yönlendirmeyi açın ve bir rota ekleyin",
     "smartRoutingForAllFailed": "Coworker’lar akıllı yönlendirmeye geçirilemedi",
     "readOnlyNeedsUpdate": "Çalışma alanınızın makinesi henüz bir coworker'ı yalnızca okumayla sınırlayamıyor. Bir sonraki güncellemeyle yapabilecek.",
+    "skillWritingNeedsUpdate": "Çalışma alanınızın makinesi henüz bir coworker'ı yalnızca skill'lerini okumakla sınırlayamıyor. Bir sonraki güncellemeyle yapabilecek.",
     "describeSchedule": "Görevin ne zaman çalışacağını açıklayın",
     "scheduleNotUnderstood": "Bu zamanlama anlaşılamadı. Farklı ifade etmeyi deneyin.",
     "runScheduleFailed": "Zamanlama çalıştırılamadı",

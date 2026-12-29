@@ -474,6 +474,9 @@
             "label": "Uitgeven zonder te vragen",
             "description": "Sla de goedkeuring van de kosten over, zodat geplande runs en gedelegeerde taken betaalde data kunnen gebruiken terwijl jij weg bent."
         },
+        "skillWriting": {
+            "label": "Skills maken en bewerken"
+        },
         "keepConsentBanners": {
             "label": "Cookiebanners laten staan",
             "description": "Laat toestemmingsbanners op de pagina staan en accepteert niets, zodat je een site ziet zoals een eerste bezoeker."

@@ -474,6 +474,9 @@
             "label": "Gastar sin preguntar",
             "description": "Omite la aprobación del costo, para que las tareas programadas y delegadas usen datos de pago mientras no estás."
         },
+        "skillWriting": {
+            "label": "Crear y editar skills"
+        },
         "keepConsentBanners": {
             "label": "Mantener los avisos de cookies",
             "description": "Deja los avisos de consentimiento en la página sin aceptar nada, para ver un sitio como lo ve un primer visitante."

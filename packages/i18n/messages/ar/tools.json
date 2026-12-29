@@ -51,6 +51,7 @@
         "team_get_run": "قراءة تشغيل زميل",
         "ai_status": "التحقق من مزوّدي الذكاء الاصطناعي",
         "set_own_model": "تغيير النموذج",
+        "my_capabilities": "التحقق من القدرات",
         "schedule_list": "عرض الجداول",
         "schedule_create": "إنشاء جدول",
         "schedule_update": "تحديث جدول",

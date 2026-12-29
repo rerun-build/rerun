@@ -307,6 +307,7 @@
     "smartRoutingNoRoute": "Hãy bật định tuyến thông minh và thêm một tuyến trước",
     "smartRoutingForAllFailed": "Không thể chuyển các coworker sang định tuyến thông minh",
     "readOnlyNeedsUpdate": "Máy của workspace bạn chưa thể giới hạn coworker ở chế độ chỉ đọc. Máy sẽ làm được sau bản cập nhật tiếp theo.",
+    "skillWritingNeedsUpdate": "Máy của workspace bạn chưa thể giới hạn coworker ở việc chỉ đọc skill. Máy sẽ làm được sau bản cập nhật tiếp theo.",
     "describeSchedule": "Mô tả thời điểm tác vụ cần chạy",
     "scheduleNotUnderstood": "Không hiểu lịch này. Hãy thử diễn đạt lại.",
     "runScheduleFailed": "Không thể chạy lịch",

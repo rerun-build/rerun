@@ -51,6 +51,7 @@
         "team_get_run": "Прочитати запуск колеги",
         "ai_status": "Перевірити AI-провайдерів",
         "set_own_model": "Змінити модель",
+        "my_capabilities": "Перевірити можливості",
         "schedule_list": "Список розкладів",
         "schedule_create": "Створити розклад",
         "schedule_update": "Оновити розклад",

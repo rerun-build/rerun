@@ -474,6 +474,9 @@
             "label": "Spendi senza chiedere",
             "description": "Salta l'approvazione del costo, così esecuzioni pianificate e attività delegate possono usare dati a pagamento mentre sei via."
         },
+        "skillWriting": {
+            "label": "Crea e modifica skill"
+        },
         "keepConsentBanners": {
             "label": "Mantieni i banner dei cookie",
             "description": "Lascia i banner di consenso sulla pagina e non accetta nulla, per vedere un sito come lo vede un nuovo visitatore."

@@ -51,6 +51,7 @@
         "team_get_run": "Изпълнение на колега",
         "ai_status": "Проверка на ИИ доставчиците",
         "set_own_model": "Смяна на модел",
+        "my_capabilities": "Проверка на възможностите",
         "schedule_list": "Списък с графици",
         "schedule_create": "Създаване на график",
         "schedule_update": "Обновяване на график",

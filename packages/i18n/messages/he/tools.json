@@ -51,6 +51,7 @@
         "team_get_run": "קריאת הרצה של עמית",
         "ai_status": "בדיקת ספקי AI",
         "set_own_model": "החלפת מודל",
+        "my_capabilities": "בדיקת יכולות",
         "schedule_list": "רשימת תזמונים",
         "schedule_create": "יצירת תזמון",
         "schedule_update": "עדכון תזמון",

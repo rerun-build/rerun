@@ -51,6 +51,7 @@
         "team_get_run": "コワーカーの実行を読み込み",
         "ai_status": "AIプロバイダーを確認",
         "set_own_model": "モデルを切り替え",
+        "my_capabilities": "機能を確認",
         "schedule_list": "スケジュール一覧",
         "schedule_create": "スケジュールを作成",
         "schedule_update": "スケジュールを更新",

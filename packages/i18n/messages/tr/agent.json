@@ -474,6 +474,9 @@
             "label": "Sormadan harca",
             "description": "Maliyet onayını atlar; böylece siz yokken zamanlanmış çalıştırmalar ve devredilen görevler ücretli verileri kullanabilir."
         },
+        "skillWriting": {
+            "label": "Skill oluşturma ve düzenleme"
+        },
         "keepConsentBanners": {
             "label": "Çerez bannerlarını bırak",
             "description": "Onay bannerlarını sayfada bırakır ve hiçbir şeyi kabul etmez; böylece siteyi ilk kez gelen bir ziyaretçi gibi görürsünüz."

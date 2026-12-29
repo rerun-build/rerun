@@ -592,6 +592,9 @@
             "label": "Spend without asking",
             "description": "Skip the cost approval, so scheduled runs and delegated tasks can use paid data while you are away."
         },
+        "skillWriting": {
+            "label": "Create and edit skills"
+        },
         "keepConsentBanners": {
             "label": "Keep cookie banners",
             "description": "Leave consent banners on the page and accept nothing, to see a site as a first visitor does."

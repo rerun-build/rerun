@@ -474,6 +474,9 @@
             "label": "Ohne Nachfrage ausgeben",
             "description": "Überspringt die Kostenfreigabe, damit geplante und delegierte Aufgaben kostenpflichtige Daten nutzen können, während du weg bist."
         },
+        "skillWriting": {
+            "label": "Skills erstellen und bearbeiten"
+        },
         "keepConsentBanners": {
             "label": "Cookie-Banner stehen lassen",
             "description": "Lässt Einwilligungsbanner auf der Seite und akzeptiert nichts, um eine Website wie ein Erstbesucher zu sehen."

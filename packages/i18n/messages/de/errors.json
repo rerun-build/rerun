@@ -307,6 +307,7 @@
     "smartRoutingNoRoute": "Schalte zuerst intelligentes Routing ein und füge eine Route hinzu",
     "smartRoutingForAllFailed": "Die Coworker konnten nicht auf intelligentes Routing umgestellt werden",
     "readOnlyNeedsUpdate": "Die Maschine deines Workspace kann einen Coworker noch nicht aufs Lesen beschränken. Mit dem nächsten Update geht es.",
+    "skillWritingNeedsUpdate": "Die Maschine deines Workspace kann einen Coworker noch nicht aufs Lesen seiner Skills beschränken. Mit dem nächsten Update geht es.",
     "describeSchedule": "Beschreibe, wann die Aufgabe laufen soll",
     "scheduleNotUnderstood": "Dieser Zeitplan wurde nicht verstanden. Versuch es anders zu formulieren.",
     "runScheduleFailed": "Zeitplan konnte nicht ausgeführt werden",

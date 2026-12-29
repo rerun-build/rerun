@@ -51,6 +51,7 @@
         "team_get_run": "Run van een coworker lezen",
         "ai_status": "AI-providers controleren",
         "set_own_model": "Model wisselen",
+        "my_capabilities": "Mogelijkheden controleren",
         "schedule_list": "Planningen tonen",
         "schedule_create": "Planning maken",
         "schedule_update": "Planning bijwerken",

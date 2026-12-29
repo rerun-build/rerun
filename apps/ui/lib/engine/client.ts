@@ -23,6 +23,7 @@ export {
     supportsBoxRoutes,
     supportsModelCatalog,
     supportsReadOnly,
+    supportsSkillWriting,
     supportsCoworkerIntro,
     supportsCustomHeaders,
     supportsCustomProvider,

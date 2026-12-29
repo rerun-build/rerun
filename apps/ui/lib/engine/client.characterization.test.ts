@@ -442,6 +442,7 @@ describe('engine capabilities', () => {
                 'supportsModelRoutes',
                 'supportsBoxRoutes',
                 'supportsReadOnly',
+                'supportsSkillWriting',
                 'supportsBrainSkillAudience',
                 'supportsBrainSkillEditors',
                 'supportsBrainSkillHistory',

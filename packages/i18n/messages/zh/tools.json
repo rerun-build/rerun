@@ -51,6 +51,7 @@
         "team_get_run": "读取同事的运行",
         "ai_status": "检查 AI 提供商",
         "set_own_model": "切换模型",
+        "my_capabilities": "检查能力",
         "schedule_list": "列出计划",
         "schedule_create": "创建计划",
         "schedule_update": "更新计划",

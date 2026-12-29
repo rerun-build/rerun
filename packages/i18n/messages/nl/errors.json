@@ -307,6 +307,7 @@
     "smartRoutingNoRoute": "Zet eerst slimme routering aan en voeg een route toe",
     "smartRoutingForAllFailed": "De coworkers konden niet op slimme routering worden gezet",
     "readOnlyNeedsUpdate": "De machine van je workspace kan een coworker nog niet tot lezen beperken. Dat kan na de volgende update.",
+    "skillWritingNeedsUpdate": "De machine van je workspace kan een coworker nog niet tot het lezen van zijn skills beperken. Dat kan na de volgende update.",
     "describeSchedule": "Beschrijf wanneer de taak moet draaien",
     "scheduleNotUnderstood": "Kan die planning niet begrijpen. Probeer het anders te formuleren.",
     "runScheduleFailed": "Kan de planning niet uitvoeren",

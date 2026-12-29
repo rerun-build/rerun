@@ -51,6 +51,7 @@
         "team_get_run": "Citirea rulării unui coworker",
         "ai_status": "Verificare furnizori AI",
         "set_own_model": "Schimbă modelul",
+        "my_capabilities": "Verificare capabilități",
         "schedule_list": "Listare programări",
         "schedule_create": "Creare programare",
         "schedule_update": "Actualizare programare",

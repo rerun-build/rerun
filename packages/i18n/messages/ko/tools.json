@@ -51,6 +51,7 @@
         "team_get_run": "동료의 실행 읽기",
         "ai_status": "AI 제공업체 확인",
         "set_own_model": "모델 전환",
+        "my_capabilities": "기능 확인",
         "schedule_list": "일정 목록",
         "schedule_create": "일정 만들기",
         "schedule_update": "일정 수정",

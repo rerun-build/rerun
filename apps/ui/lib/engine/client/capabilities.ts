@@ -12,6 +12,7 @@ import {
     ENGINE_CAPABILITY_APPROVER,
     ENGINE_CAPABILITY_BROWSER_KEEP_CONSENT_BANNERS,
     ENGINE_CAPABILITY_READ_ONLY,
+    ENGINE_CAPABILITY_SKILL_WRITING,
     ENGINE_CAPABILITY_COWORKER_INTRO,
     ENGINE_CAPABILITY_BRAIN_SKILL_AUDIENCE,
     ENGINE_CAPABILITY_BRAIN_SKILL_EDITORS,
@@ -177,6 +178,8 @@ const CAPABILITY_CHECKS = {
     supportsBoxRoutes: ENGINE_CAPABILITY_BOX_ROUTES,
     // A read-only coworker only reads on a box that lists this: an older one keeps every tool.
     supportsReadOnly: ENGINE_CAPABILITY_READ_ONLY,
+    // A coworker reads its skills without writing them on a box that lists this: an older one keeps every skill tool.
+    supportsSkillWriting: ENGINE_CAPABILITY_SKILL_WRITING,
     supportsCoworkerIntro: ENGINE_CAPABILITY_COWORKER_INTRO,
     // A trigger call may ask to wait for a person: an older box would run it at once.
     supportsHeldTrigger: ENGINE_CAPABILITY_HELD_TRIGGER,
@@ -254,6 +257,7 @@ export const {
     supportsModelRoutes,
     supportsBoxRoutes,
     supportsReadOnly,
+    supportsSkillWriting,
     supportsCoworkerIntro,
     supportsHeldTrigger,
     supportsTriggerJwt,

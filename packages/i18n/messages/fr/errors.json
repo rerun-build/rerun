@@ -307,6 +307,7 @@
     "smartRoutingNoRoute": "Activez le routage intelligent et ajoutez d’abord une route",
     "smartRoutingForAllFailed": "Impossible de passer les coworkers en routage intelligent",
     "readOnlyNeedsUpdate": "La machine de votre workspace ne peut pas encore limiter un coworker à la lecture. Elle le pourra après sa prochaine mise à jour.",
+    "skillWritingNeedsUpdate": "Votre machine ne peut pas encore limiter un coworker à la lecture de ses skills. Ce sera possible à sa prochaine mise à jour.",
     "describeSchedule": "Décrivez quand la tâche doit tourner",
     "scheduleNotUnderstood": "Impossible de comprendre ce planning. Essayez de reformuler.",
     "runScheduleFailed": "Impossible de lancer la routine",
