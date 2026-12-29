@@ -187,6 +187,7 @@
         "archiveConversation": "归档",
         "archiveFailed": "无法归档",
         "back": "返回",
+        "copySessionId": "复制会话 ID",
         "coworkerDetails": "同事详情",
         "deleteConversation": "删除",
         "deleteFailed": "无法删除",

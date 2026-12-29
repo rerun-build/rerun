@@ -187,6 +187,7 @@
         "archiveConversation": "封存",
         "archiveFailed": "無法封存",
         "back": "返回",
+        "copySessionId": "複製對話 ID",
         "coworkerDetails": "同事詳細資料",
         "deleteConversation": "刪除",
         "deleteFailed": "無法刪除",

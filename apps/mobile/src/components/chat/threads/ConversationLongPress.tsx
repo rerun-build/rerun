@@ -1,16 +1,24 @@
+import * as Clipboard from 'expo-clipboard'
 import type { ReactElement } from 'react'
 import { useTranslations } from 'use-intl'
 
 import { MenuItem, MenuSection } from '@/components/ui/NativeMenu'
+import * as Haptics from '@/lib/haptics'
 
 import { RowLongPress } from './RowLongPress'
 import { MoveToFolderMenu, type FolderActions } from './ThreadFolders'
+
+async function copySessionId(sessionId: string) {
+    await Clipboard.setStringAsync(sessionId)
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
+}
 
 // `title`: what the rename opens on. `folders`: where the conversation can be filed, once the coworker's
 // engine keeps folders.
 export type ConversationActions = { onRename: (threadId: string, title: string) => void; onArchive: (threadId: string) => void; onDelete: (threadId: string) => void; folders?: FolderActions }
 
-// A conversation in a list: a tap opens it, a long press offers to rename, file, archive or delete it.
+// A conversation in a list: a tap opens it, a long press offers to rename it, copy its id (what a coworker
+// reads it by from another conversation), file, archive or delete it.
 export function ConversationLongPress({ threadId, title, label, onOpen, actions, children }: { threadId: string; title: string; label: string; onOpen: (threadId: string) => void; actions: ConversationActions; children: ReactElement }) {
     const t = useTranslations('mobileChat.header')
     return (
@@ -21,6 +29,7 @@ export function ConversationLongPress({ threadId, title, label, onOpen, actions,
                 <>
                     <MenuSection>
                         <MenuItem label={t('rename')} icon="pencil" onPress={() => actions.onRename(threadId, title)} />
+                        <MenuItem label={t('copySessionId')} icon="copy" onPress={() => void copySessionId(threadId)} />
                         {actions.folders && <MoveToFolderMenu conversationId={threadId} actions={actions.folders} />}
                         <MenuItem label={t('archiveConversation')} icon="archive" onPress={() => actions.onArchive(threadId)} />
                     </MenuSection>

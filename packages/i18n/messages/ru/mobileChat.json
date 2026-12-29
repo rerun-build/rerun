@@ -187,6 +187,7 @@
         "archiveConversation": "В архив",
         "archiveFailed": "Не удалось архивировать",
         "back": "Назад",
+        "copySessionId": "Скопировать ID сессии",
         "coworkerDetails": "О коллеге",
         "deleteConversation": "Удалить",
         "deleteFailed": "Не удалось удалить",

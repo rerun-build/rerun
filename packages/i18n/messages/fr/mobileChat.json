@@ -187,6 +187,7 @@
         "archiveConversation": "Archiver",
         "archiveFailed": "Impossible d’archiver",
         "back": "Retour",
+        "copySessionId": "Copier l'ID de session",
         "coworkerDetails": "Détails du coworker",
         "deleteConversation": "Supprimer",
         "deleteFailed": "Impossible de supprimer",
