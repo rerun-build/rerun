@@ -142,6 +142,7 @@ const AI_CONNECTIONS: BootParts['aiConnections'] = {
     azureSignInOffered: false,
     microsoftOffered: false,
     routingOffered: false,
+    boxRoutingOffered: false,
 }
 
 const BOOT: { [K in keyof BootParts]?: (id: string | null) => BootParts[K] } = {

@@ -8,7 +8,7 @@ import { mcpArg, parseArgs, requireConfirmation } from '@/lib/mcp/args'
 import { connectionModels, readModelPin } from '@/lib/mcp/model-pin'
 
 import { enableSmartRoutingForAllCoworkers } from '../agent-model.service'
-import { setWorkspaceRoutes } from '../ai-connection.service'
+import { setWorkspaceRoutes } from '../model-routes.service'
 import { getWorkspaceConnection } from '../workspace-engine.service'
 import type { AccountToolHandler } from './context'
 import { readBackupChain, readRoutes, routingView, workspaceBackupsView } from './model-pin'

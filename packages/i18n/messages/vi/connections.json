@@ -425,6 +425,21 @@
                 "label": "API key",
                 "description": "Trả tiền trực tiếp cho nhà cung cấp, theo token"
             }
+        },
+        "boxRoutes": {
+            "menu": "Định tuyến thông minh",
+            "title": "Định tuyến thông minh",
+            "follow": "Tuyến của workspace",
+            "followsReason": "Dùng tuyến riêng để thay đổi",
+            "workspace": "Workspace",
+            "scope": "Tuyến cho",
+            "done": "Xong",
+            "followsLine": "Theo tuyến của workspace",
+            "ownLine": "Tuyến riêng",
+            "customize": "Tùy chỉnh",
+            "reset": "Dùng tuyến của workspace",
+            "resetTitle": "Xóa tuyến của Box này?",
+            "ownDot": "Có tuyến riêng"
         }
     },
     "chatgpt": {

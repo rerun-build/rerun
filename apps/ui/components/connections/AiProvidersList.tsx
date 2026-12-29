@@ -3,7 +3,7 @@
 import { useBrand } from '@/components/brand/BrandProvider'
 import { DefaultRow, Group, SourceRow } from '@/components/connections/AiProvidersPanel'
 import { BackupsGroup } from '@/components/connections/BackupsGroup'
-import { RoutesGroup, type RoutesGroupProps } from '@/components/connections/routes/RoutesGroup'
+import { RoutesScopeGroup, type BoxRoutesScopeProps } from '@/components/connections/routes/RoutesScopeGroup'
 import { NoPlanNotice } from '@/components/connections/NoPlanNotice'
 import { AddSlot, PlanLimitMeter } from '@/components/connections/SourceBits'
 import { PanelList, PanelScroller } from '@/components/ui/panel-list'
@@ -40,7 +40,7 @@ type AiSectionsProps = {
     onPickDefault: (pick: BoxDefault) => void
     onSaveBackups: (next: BoxBackupModels) => void
     // The kinds of task Smart routing tells apart. Absent, the section keeps the default model and the backups only.
-    routes?: { list: ModelRoute[]; onSave: (next: ModelRoute[]) => void } & Pick<RoutesGroupProps, 'enabled' | 'onEnabledChange' | 'onUseForAll'>
+    routes?: { list: ModelRoute[]; onSave: (next: ModelRoute[]) => void } & Pick<BoxRoutesScopeProps, 'enabled' | 'onEnabledChange' | 'onUseForAll' | 'boxes' | 'onBoxChange'>
 }
 
 type ListedSection = Exclude<AiSection, 'included'>
@@ -155,7 +155,7 @@ function ModelsBlock({ connections, current, credit, backups, routes, routingRea
             <Group title={t('panel.groups.default')}>
                 <DefaultRow connections={connections} current={current} credit={credit} onPick={onPickDefault} onFix={onOpen} readOnlyReason={defaultReadOnlyReason} />
             </Group>
-            {routes && <RoutesGroup enabled={routes.enabled} onEnabledChange={routes.onEnabledChange} onUseForAll={routes.onUseForAll} routes={routes.list} connections={connections} current={current} credit={credit} onChange={routes.onSave} readOnlyReason={routingReadOnlyReason} />}
+            {routes && <RoutesScopeGroup enabled={routes.enabled} onEnabledChange={routes.onEnabledChange} onUseForAll={routes.onUseForAll} boxes={routes.boxes} onBoxChange={routes.onBoxChange} routes={routes.list} connections={connections} current={current} credit={credit} onChange={routes.onSave} readOnlyReason={routingReadOnlyReason} />}
             <BackupsGroup connections={connections} backups={backups} current={current} credit={credit} onChange={onSaveBackups} readOnlyReason={routingReadOnlyReason} />
         </>
     )

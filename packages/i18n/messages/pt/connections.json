@@ -425,6 +425,21 @@
                 "label": "Chaves de API",
                 "description": "Pague seu provedor diretamente, por token"
             }
+        },
+        "boxRoutes": {
+            "menu": "Roteamento inteligente",
+            "title": "Roteamento inteligente",
+            "follow": "Rotas do workspace",
+            "followsReason": "Use rotas próprias para alterá-las",
+            "workspace": "Workspace",
+            "scope": "Rotas para",
+            "done": "Concluir",
+            "followsLine": "Segue as rotas do workspace",
+            "ownLine": "Rotas próprias",
+            "customize": "Personalizar",
+            "reset": "Usar as rotas do workspace",
+            "resetTitle": "Excluir as rotas desta Box?",
+            "ownDot": "Tem rotas próprias"
         }
     },
     "chatgpt": {

@@ -1,7 +1,8 @@
 import 'server-only'
 
-import { ROUTE_MESSAGE_MAX_CHARS, routableRoutes, routeCriterion, type AutomationRoute, type ReasoningEffort } from '@rerun/contracts'
+import { ROUTE_MESSAGE_MAX_CHARS, routableRoutes, routeCriterion, routesFor, type AutomationRoute, type ReasoningEffort } from '@rerun/contracts'
 
+import { coworkerSpaceId } from '@/app/api/_services/coworker-box.service'
 import { routeMessage } from '@/lib/ai/route'
 import { aiHelperOn } from '@/lib/workspace/ai-data.server'
 import { getAgent as engineGetAgent, listConnections as engineListConnections } from '@/lib/engine/client'
@@ -13,8 +14,8 @@ export type RoutedAutomationModel = { connectionId: string | null; provider: Eng
 // runs then start on that pair without asking again. A route without a model of its own, one whose
 // connection is not there, or no route at all leaves the pair empty, which follows the coworker.
 export async function routeAutomation(conn: EngineConnection, engineAgentId: string, instruction: string): Promise<RoutedAutomationModel> {
-    const [list, agent] = await Promise.all([engineListConnections(conn), engineGetAgent(conn, engineAgentId)])
-    const routes = list.routes.enabled ? routableRoutes(agent.config.routes ?? list.routes.routes) : []
+    const [list, agent, spaceId] = await Promise.all([engineListConnections(conn), engineGetAgent(conn, engineAgentId), coworkerSpaceId(conn.workspaceId, engineAgentId)])
+    const routes = list.routes.enabled ? routableRoutes(routesFor(agent.config.routes, spaceId, list.spaceRoutes, list.routes.routes)) : []
     const message = instruction.trim().slice(0, ROUTE_MESSAGE_MAX_CHARS)
     const routingOn = conn.workspaceId === undefined || (await aiHelperOn(conn.workspaceId, 'routing'))
     const answer = routingOn && routes.length && message ? await routeMessage({ message, routes: routes.map(route => ({ name: route.name, criterion: routeCriterion(route) })) }) : null

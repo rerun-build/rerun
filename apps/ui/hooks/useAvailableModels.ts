@@ -6,16 +6,18 @@ import { patchAgentModel, useAgentContext } from '@/hooks/useAgentContext'
 import { useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import type { BoxDefault } from '@/lib/engine/types'
 import type { EngineProvider } from '@/lib/engine/types'
-import { routableRoutes, type ReasoningEffort } from '@rerun/contracts'
+import { routableRoutes, routesFor, type ReasoningEffort } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useCallback, useMemo } from 'react'
 import { boxDefaultPick as boxDefaultPickOf, connectionGroups, type ConnectionGroup } from '@/lib/engine/model-groups'
+import { useBoardStore } from '@/stores/board.store'
 
 export type { ConnectionGroup } from '@/lib/engine/model-groups'
 
 export function useAvailableModels(agentId: string) {
     const { context, loaded } = useAgentContext(agentId)
-    const { connections, boxDefault, routes, routingOffered, loading: connectionsLoading, refresh: refreshConnections } = useWorkspaceConnections()
+    const { connections, boxDefault, routes, spaceRoutes, routingOffered, loading: connectionsLoading, refresh: refreshConnections } = useWorkspaceConnections()
+    const spaceId = useBoardStore(state => state.agents.find(agent => agent.id === agentId)?.spaceId ?? null)
     const tConnections = useTranslations('connections')
     const { name: brandName } = useBrand()
 
@@ -67,9 +69,9 @@ export function useAvailableModels(agentId: string) {
     }, [agentId, boxDefaultPick])
 
     // Smart routing: a route per conversation, the coworker's model kept as the fallback. Offered once the
-    // machine routes and the routes it would follow (its own, or the workspace's) hold one to pick.
+    // machine routes and the routes it would follow (its own, its Box's or the workspace's) hold one to pick.
     const smartRouting = agentModel?.smartRouting === true
-    const smartRoutingAvailable = routingOffered && routes.enabled && routableRoutes(agentModel?.ownRoutes ?? routes.routes).length > 0
+    const smartRoutingAvailable = routingOffered && routes.enabled && routableRoutes(routesFor(agentModel?.ownRoutes, spaceId, spaceRoutes, routes.routes)).length > 0
     const useSmartRouting = useCallback(() => {
         patchAgentModel(agentId, { smartRouting: true })
         return updateAgentConfigAction(agentId, { smartRouting: true })

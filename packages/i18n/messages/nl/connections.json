@@ -425,6 +425,21 @@
                 "label": "API-sleutels",
                 "description": "Betaal je provider rechtstreeks, per token"
             }
+        },
+        "boxRoutes": {
+            "menu": "Slimme routering",
+            "title": "Slimme routering",
+            "follow": "Workspace-routes",
+            "followsReason": "Gebruik eigen routes om ze te wijzigen",
+            "workspace": "Workspace",
+            "scope": "Routes voor",
+            "done": "Klaar",
+            "followsLine": "Volgt de workspace-routes",
+            "ownLine": "Eigen routes",
+            "customize": "Aanpassen",
+            "reset": "Workspace-routes gebruiken",
+            "resetTitle": "Routes van deze Box verwijderen?",
+            "ownDot": "Heeft eigen routes"
         }
     },
     "chatgpt": {

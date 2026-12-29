@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { customProbeResultSchema, microsoftSignInStatusSchema, type BoxRoutes, type CustomProbeInput, type CustomProbeResult, type MicrosoftSignInStatus, type ModelRetirement } from '@rerun/contracts'
+import { customProbeResultSchema, microsoftSignInStatusSchema, type BoxRoutes, type ModelRoute, type CustomProbeInput, type CustomProbeResult, type MicrosoftSignInStatus, type ModelRetirement } from '@rerun/contracts'
 
 import {
     boxConnectionSchema,
@@ -44,6 +44,11 @@ export async function setBoxBackups(conn: EngineConnection, next: BoxBackupModel
 // Smart routing: its switch and the whole list at once, like the backups.
 export async function setBoxRoutes(conn: EngineConnection, next: BoxRoutes): Promise<void> {
     await request(conn, '/connections/routes', { method: 'PUT', body: JSON.stringify(next) }, () => undefined)
+}
+
+// The whole list of one Box, null to send it back to the workspace's routes.
+export async function setSpaceRoutes(conn: EngineConnection, spaceId: string, routes: ModelRoute[] | null): Promise<void> {
+    await request(conn, `/connections/space-routes/${encodeURIComponent(spaceId)}`, { method: 'PUT', body: JSON.stringify({ routes }) }, () => undefined)
 }
 
 // The engine stores a connection, then reads what it serves before it answers: a subscription's own

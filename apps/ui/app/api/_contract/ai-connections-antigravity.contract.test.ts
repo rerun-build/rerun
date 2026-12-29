@@ -80,7 +80,7 @@ describe('the Google AI plan sign-in of the mobile app', () => {
     })
 
     it('signs an existing Google connection in again, and refuses to land on another provider', async () => {
-        engine.listConnections.mockResolvedValue({ connections: [claude, rerun, agy], default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] } })
+        engine.listConnections.mockResolvedValue({ connections: [claude, rerun, agy], default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] }, spaceRoutes: {} })
         const { POST } = await import('@/app/api/v1/ai-connections/antigravity/finish/route')
         const ticket = mintAntigravitySignIn('user-ada', 7, { signInId: 'agy-session-1', expiresAt: Date.now() + 600_000 })
         expect(await expectContract(mobileApi.finishAntigravitySignIn, await callRoute(POST, mobileApi.finishAntigravitySignIn, { body: { ticket, code: '4/0-code', connectionId: 'cnx-agy' } }))).toEqual({ connectionId: 'cnx-agy' })

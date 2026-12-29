@@ -25,6 +25,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useRerunCredit } from '@/hooks/useRerunCredit'
 import { useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
+import { useBoardStore } from '@/stores/board.store'
 import {
     keyProviders,
     connectMethod,
@@ -89,7 +90,9 @@ export function AiProvidersPanel({
     const t = useTranslations('connections')
     const tDialog = useTranslations('dialogs.aiProviders')
     const errorText = useErrorText()
-    const { connections, boxDefault, backups, routes, routingOffered, opencodeOffered, customOffered, grokOffered, antigravityOffered, kimiOffered, azureOffered, azureSignInOffered, microsoftOffered, loading, create, update, updateKeys, signedIn, remove, setDefault, setBackups, setRoutes } = useWorkspaceConnections({ revalidate: true })
+    const { connections, boxDefault, backups, routes, spaceRoutes, boxRoutingOffered, routingOffered, opencodeOffered, customOffered, grokOffered, antigravityOffered, kimiOffered, azureOffered, azureSignInOffered, microsoftOffered, loading, create, update, updateKeys, signedIn, remove, setDefault, setBackups, setRoutes, setSpaceRoutes } = useWorkspaceConnections({ revalidate: true })
+    const spaces = useBoardStore(state => state.spaces)
+    const tBoard = useTranslations('builder.contextMenu')
     const credit = useRerunCredit()
     const needsPlan = useNeedsPlanToConnect()
     const claudePlanOffered = useClaudePlanOffered()
@@ -201,9 +204,15 @@ export function AiProvidersPanel({
                 else toast.success(result.switched > 0 ? t('panel.routes.forAllDone', { count: result.switched }) : t('panel.routes.forAllAlready'))
             })
             .catch(() => void toast.error(t('errors.smartRoutingForAllFailed')))
+    const saveSpaceRoutes = (spaceId: string, next: ModelRoute[] | null) =>
+        void setSpaceRoutes(spaceId, next).then(result => {
+            if (!result.success) toast.error(errorText(result, t('errors.routesFailed')))
+        })
+    // An engine older than routes per Box offers none.
+    const boxes = boxRoutingOffered ? spaces.map(space => ({ id: space.id, name: space.name || tBoard('untitledBox'), routes: spaceRoutes[space.id] ?? null })) : []
     // An engine older than Smart routing has no Routes to show.
     const routesSection = routingOffered
-        ? { list: routes.routes, onSave: (list: ModelRoute[]) => saveRoutes({ ...routes, routes: list }), enabled: routes.enabled, onEnabledChange: (enabled: boolean) => saveRoutes({ ...routes, enabled }), onUseForAll: routeEveryCoworker }
+        ? { list: routes.routes, onSave: (list: ModelRoute[]) => saveRoutes({ ...routes, routes: list }), enabled: routes.enabled, onEnabledChange: (enabled: boolean) => saveRoutes({ ...routes, enabled }), onUseForAll: routeEveryCoworker, boxes, onBoxChange: saveSpaceRoutes }
         : undefined
 
     const offeredPlans = planProviders(opencodeOffered, { claude: claudePlanOffered, grok: grokOffered, antigravity: antigravityOffered, kimi: kimiOffered, microsoft: microsoftOffered })

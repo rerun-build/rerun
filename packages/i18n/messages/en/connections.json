@@ -513,6 +513,21 @@
                 "label": "API keys",
                 "description": "Pay your provider directly, per token"
             }
+        },
+        "boxRoutes": {
+            "menu": "Smart routing",
+            "title": "Smart routing",
+            "follow": "Workspace routes",
+            "followsReason": "Use own routes to change them",
+            "workspace": "Workspace",
+            "scope": "Routes for",
+            "done": "Done",
+            "followsLine": "Follows the workspace routes",
+            "ownLine": "Own routes",
+            "customize": "Customize",
+            "reset": "Use the workspace routes",
+            "resetTitle": "Delete this Box's routes?",
+            "ownDot": "Has its own routes"
         }
     },
     "chatgpt": {

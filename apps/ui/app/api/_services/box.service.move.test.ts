@@ -6,6 +6,7 @@ import { UNPLACED_COL } from '@/lib/board/iso'
 type Rect = { id: string; name: string; col_start: number; row_start: number; col_end: number; row_end: number }
 
 const state = vi.hoisted(() => ({
+    forgetSpaceRoutes: vi.fn<(workspaceId: number, spaceId: string) => Promise<void>>(async () => {}),
     spaces: [] as Rect[],
     agents: [] as { id: string; col: number; row: number }[],
     writes: [] as { table: string; id: string; payload: Record<string, number> }[],
@@ -24,6 +25,7 @@ vi.mock('@/app/api/_auth/access', () => ({
     spaceAccessMap: async () => new Map(state.spaces.map(space => [space.id, state.hidden.has(space.id) ? 'none' : 'manage'])),
 }))
 vi.mock('@/app/api/_auth/permissions', () => ({ assertPermissionInSpace: state.assertPermissionInSpace }))
+vi.mock('@/app/api/_services/model-routes.service', () => ({ forgetSpaceRoutes: state.forgetSpaceRoutes }))
 vi.mock('@/app/api/_services/naming.service', () => ({ ensureWorkspaceNamed: vi.fn(), resolveBoxName: vi.fn() }))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ ensureWorkspaceEngine: vi.fn() }))
 vi.mock('@/supabase/supabase-helpers', () => ({

@@ -49,12 +49,12 @@ import {
     supportsAzure,
     supportsMicrosoft,
     supportsModelRoutes,
+    supportsBoxRoutes,
     supportsOpenaiBaseUrl,
     supportsOpencode,
     listConnections as engineListConnections,
     patchConnection as enginePatchConnection,
     setBoxBackups as engineSetBoxBackups,
-    setBoxRoutes as engineSetBoxRoutes,
     setBoxDefault as engineSetBoxDefault,
     updateConnectionKeys as engineUpdateConnectionKeys,
 } from '@/lib/engine/client'
@@ -74,7 +74,7 @@ import { ConnectionInputError } from '@/app/api/_services/connection-input-error
 import { azureProbeRefusal, withAzureEndpoint } from '@/app/api/_services/azure-connection-input'
 import { isAzureSignInOffered } from '@/lib/azure/entra'
 import { translatorFor } from '@/lib/i18n/server-translator'
-import { type BoxRoutes, type ModelRoute, NO_BOX_ROUTES, CLOUDFLARE_ACCESS_DETAIL, CONNECTION_SATELLITE_KEYS, CONNECTION_TOKEN_KEY, CUSTOM_MODELS_ON_AT_CONNECT, DEFAULT_CONNECTION_MODELS, NO_BOX_BACKUPS, RERUN_CONNECTION_ID, canonicalModelId, canonicalModelIds, claudeTokenIssue, customHeadersOf, customHeadersProblem, customProbeResultSchema, probeRefusalStatus, urlHost, type AddableProvider, type AiConnectionView, type AiConnectionsView, type CustomProbeInput, type CustomProbeResult } from '@rerun/contracts'
+import { type ModelRoute, NO_BOX_ROUTES, NO_SPACE_ROUTES, CLOUDFLARE_ACCESS_DETAIL, CONNECTION_SATELLITE_KEYS, CONNECTION_TOKEN_KEY, CUSTOM_MODELS_ON_AT_CONNECT, DEFAULT_CONNECTION_MODELS, NO_BOX_BACKUPS, RERUN_CONNECTION_ID, canonicalModelId, canonicalModelIds, claudeTokenIssue, customHeadersOf, customHeadersProblem, customProbeResultSchema, probeRefusalStatus, urlHost, type AddableProvider, type AiConnectionView, type AiConnectionsView, type CustomProbeInput, type CustomProbeResult } from '@rerun/contracts'
 import { z } from 'zod'
 
 // The AI providers of a workspace, for both the web dialog's server actions and the app's /api/v1
@@ -141,11 +141,6 @@ export async function setWorkspaceBackupModels(workspaceId: number, next: BoxBac
 // A route runs on a model the workspace may pick, like the default: an organization's catalogue holds.
 export async function assertRoutesOffered(workspaceId: number, routes: readonly ModelRoute[]): Promise<void> {
     for (const route of routes) if (route.pick) await assertModelOffered(workspaceId, route.pick)
-}
-
-export async function setWorkspaceRoutes(workspaceId: number, next: BoxRoutes): Promise<void> {
-    await assertRoutesOffered(workspaceId, next.routes)
-    await engineSetBoxRoutes(await getWorkspaceConnection(workspaceId), next)
 }
 
 // The widget already refuses these; this is the guard for every other caller.
@@ -219,14 +214,15 @@ async function isRoutingOffered(conn: EngineConnection | null | undefined): Prom
 // custom endpoints. `grokOffered`: whether it runs a Grok plan. `antigravityOffered`: whether it runs a
 // Google AI plan. `kimiOffered`: whether it runs a Kimi Code plan. `azureOffered`: whether it runs an Azure
 // resource, `azureSignInOffered` whether this server can set one up through a Microsoft sign-in.
-// `microsoftOffered`: whether it runs a Microsoft 365 Copilot licence. `routingOffered`: whether it routes.
-export type AiConnectionsList = BoxConnectionsList & { opencodeOffered: boolean; customOffered: boolean; grokOffered: boolean; antigravityOffered: boolean; kimiOffered: boolean; azureOffered: boolean; azureSignInOffered: boolean; microsoftOffered: boolean; routingOffered: boolean }
+// `microsoftOffered`: whether it runs a Microsoft 365 Copilot licence. `routingOffered`: whether it routes,
+// `boxRoutingOffered` whether a Box may have routes of its own.
+export type AiConnectionsList = BoxConnectionsList & { opencodeOffered: boolean; customOffered: boolean; grokOffered: boolean; antigravityOffered: boolean; kimiOffered: boolean; azureOffered: boolean; azureSignInOffered: boolean; microsoftOffered: boolean; routingOffered: boolean; boxRoutingOffered: boolean }
 
 // A workspace whose machine is not claimed yet has nothing plugged in, and is offered every provider.
 export async function listAiConnectionsWithOffers(workspaceId: number, { fresh = false }: { fresh?: boolean } = {}): Promise<AiConnectionsList> {
     const engine = await findWorkspaceEngine(workspaceId)
-    const [list, opencodeOffered, customOffered, grokOffered, antigravityOffered, kimiOffered, azureOffered, microsoftOffered, routingOffered] = await Promise.all([
-        engine ? listAiConnections(workspaceId, { fresh }) : { connections: [], default: null, backups: NO_BOX_BACKUPS, routes: NO_BOX_ROUTES },
+    const [list, opencodeOffered, customOffered, grokOffered, antigravityOffered, kimiOffered, azureOffered, microsoftOffered, routingOffered, boxRoutingOffered] = await Promise.all([
+        engine ? listAiConnections(workspaceId, { fresh }) : { connections: [], default: null, backups: NO_BOX_BACKUPS, routes: NO_BOX_ROUTES, spaceRoutes: NO_SPACE_ROUTES },
         isOpencodeOffered(engine?.conn).catch(() => false),
         isCustomOffered(engine?.conn).catch(() => false),
         isGrokOffered(engine?.conn).catch(() => false),
@@ -235,8 +231,9 @@ export async function listAiConnectionsWithOffers(workspaceId: number, { fresh =
         isAzureOffered(engine?.conn).catch(() => false),
         isMicrosoftOffered(engine?.conn).catch(() => false),
         isRoutingOffered(engine?.conn).catch(() => false),
+        (engine ? supportsBoxRoutes(engine.conn) : Promise.resolve(false)).catch(() => false),
     ])
-    return { ...list, opencodeOffered, customOffered, grokOffered, antigravityOffered, kimiOffered, azureOffered, azureSignInOffered: isAzureSignInOffered(), microsoftOffered, routingOffered }
+    return { ...list, opencodeOffered, customOffered, grokOffered, antigravityOffered, kimiOffered, azureOffered, azureSignInOffered: isAzureSignInOffered(), microsoftOffered, routingOffered, boxRoutingOffered }
 }
 
 // The mobile app and the routes reach this without the web's list, so the rule is held here too.
@@ -580,7 +577,7 @@ function connectionView(source: BoxConnection, list: BoxConnectionsList, credit:
 export async function readAiConnectionsView(ctx: WorkspaceContext): Promise<AiConnectionsView> {
     const engine = await findWorkspaceEngine(ctx.workspace.id)
     const brand = await getBrand()
-    const list = engine ? await withOrganizationCatalog(brandConnections(await renameAliasedModels(engine.conn, await engineListConnections(engine.conn)), brand), ctx.workspace.id) : { connections: [], default: null, backups: NO_BOX_BACKUPS, routes: NO_BOX_ROUTES }
+    const list = engine ? await withOrganizationCatalog(brandConnections(await renameAliasedModels(engine.conn, await engineListConnections(engine.conn)), brand), ctx.workspace.id) : { connections: [], default: null, backups: NO_BOX_BACKUPS, routes: NO_BOX_ROUTES, spaceRoutes: NO_SPACE_ROUTES }
     const credit = rerunCreditOf(ctx.workspace, { modelsOnOrganizationKey: await runsOnOrganizationKey(ctx.workspace) })
     const pick = effectiveDefault(list.default)
     const taken = list.connections.map(connection => connection.name)

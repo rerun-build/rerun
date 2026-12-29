@@ -438,6 +438,7 @@ describe('engine capabilities', () => {
                 'supportsBrowserKeepConsentBanners',
                 'supportsCoworkerIntro',
                 'supportsModelRoutes',
+                'supportsBoxRoutes',
                 'supportsReadOnly',
                 'supportsBrainSkillAudience',
                 'supportsBrainSkillEditors',

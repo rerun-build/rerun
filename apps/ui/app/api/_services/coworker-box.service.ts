@@ -3,7 +3,15 @@ import 'server-only'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import { setBrainAgentBoxes } from '@/lib/engine/client'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { selectMany } from '@/supabase/supabase-helpers'
+import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+
+// The Box a coworker sits in, from its id on the engine: what the hub reads to pick the routes it follows.
+export async function coworkerSpaceId(workspaceId: number | undefined, engineAgentId: string): Promise<string | null> {
+    if (workspaceId === undefined) return null
+    const { data, error } = await selectMaybeSingle(createServiceRoleClient(), 'agents', ['space_id'] as const, { workspace_id: workspaceId, engine_agent_id: engineAgentId })
+    if (error) throw error
+    return data?.space_id ?? null
+}
 
 // The Brain files what a coworker adds under its Box, but the Boxes live here: the engine gets the
 // whole map in one call. Sent when a coworker is made or moves and each time the Brain opens, which

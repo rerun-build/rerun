@@ -425,6 +425,21 @@
                 "label": "Chei API",
                 "description": "Plătiți direct furnizorului, per token"
             }
+        },
+        "boxRoutes": {
+            "menu": "Rutare inteligentă",
+            "title": "Rutare inteligentă",
+            "follow": "Rutele spațiului de lucru",
+            "followsReason": "Rute proprii pentru a le schimba",
+            "workspace": "Spațiu de lucru",
+            "scope": "Rute pentru",
+            "done": "Gata",
+            "followsLine": "Urmează rutele spațiului de lucru",
+            "ownLine": "Rute proprii",
+            "customize": "Personalizați",
+            "reset": "Folosiți rutele spațiului de lucru",
+            "resetTitle": "Ștergeți rutele acestui Box?",
+            "ownDot": "Are rute proprii"
         }
     },
     "chatgpt": {

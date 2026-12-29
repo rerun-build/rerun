@@ -28,7 +28,7 @@ describe('the AI providers of the mobile app', () => {
     it("names a custom endpoint's models as its server does, by their id otherwise", async () => {
         const uuid = '37f691dd-4788-4041-b199-ed083b8e3636'
         const named = boxConnection({ id: 'cnx-custom', name: 'NeuroBlock', provider: 'custom', models: [uuid, 'qwen3:4b'], baseUrl: 'https://llm.atelier-nord.fr/v1', discoveredModels: [{ id: uuid, contextWindow: null, name: 'Operador Rerun 20261216' }, { id: 'qwen3:4b', contextWindow: 32768 }] })
-        engine.listConnections.mockResolvedValue({ connections: [claude, named, rerun], default: { connectionId: 'cnx-custom', model: uuid }, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] } })
+        engine.listConnections.mockResolvedValue({ connections: [claude, named, rerun], default: { connectionId: 'cnx-custom', model: uuid }, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] }, spaceRoutes: {} })
         const { GET } = await import('@/app/api/v1/ai-connections/route')
         const view = (await expectContract(mobileApi.listAiConnections, await callRoute(GET, mobileApi.listAiConnections, { client: 'ios/1.5.0 (50)' }))) as z.infer<typeof aiConnectionsViewSchema>
         expect(view.connections.find(connection => connection.id === 'cnx-custom')?.models.map(model => [model.id, model.label])).toEqual([
@@ -286,7 +286,7 @@ describe('the Grok sign-in of the mobile app', () => {
     })
 
     it('signs an existing Grok connection in again, and refuses to land on another provider', async () => {
-        engine.listConnections.mockResolvedValue({ connections: [claude, rerun, boxConnection({ id: 'cnx-grok', name: 'Grok', provider: 'grok', models: ['grok-4.6'], credentialRejected: true })], default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] } })
+        engine.listConnections.mockResolvedValue({ connections: [claude, rerun, boxConnection({ id: 'cnx-grok', name: 'Grok', provider: 'grok', models: ['grok-4.6'], credentialRejected: true })], default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] }, spaceRoutes: {} })
         const { POST } = await import('@/app/api/v1/ai-connections/grok/poll/route')
         const ticket = mintGrokSignIn('user-ada', 7, { deviceCode: grokDeviceCode, expiresAt: Date.now() + 1_800_000 })
         providerEndpoints(grokPoll(grokApproved))
@@ -339,7 +339,7 @@ describe('the Grok sign-in of the mobile app', () => {
 
     const grokTicket = () => mintGrokSignIn('user-ada', 7, { deviceCode: grokDeviceCode, expiresAt: Date.now() + 1_800_000 })
     const revokedTokens = () => vi.mocked(fetch).mock.calls.filter(([url]) => String(url).endsWith('/oauth2/revoke'))
-    const machineHolding = (...connections: BoxConnection[]) => ({ connections: [rerun, ...connections], default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] } })
+    const machineHolding = (...connections: BoxConnection[]) => ({ connections: [rerun, ...connections], default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] }, spaceRoutes: {} })
     const grokOnMachine = (fields: Partial<BoxConnection> = {}) => boxConnection({ id: 'cnx-grok', name: 'Grok', provider: 'grok', models: ['grok-4.6'], ...fields })
 
     it('keeps a sign-in the machine stored although its answer never came back, and revokes nothing', async () => {
@@ -403,7 +403,7 @@ describe('the Grok sign-in of the mobile app', () => {
     })
 
     it('drops what an earlier Grok sign-in left that the new one does not carry', async () => {
-        engine.listConnections.mockResolvedValue({ connections: [rerun, boxConnection({ id: 'cnx-grok', name: 'Grok', provider: 'grok', models: ['grok-4.6'] })], default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] } })
+        engine.listConnections.mockResolvedValue({ connections: [rerun, boxConnection({ id: 'cnx-grok', name: 'Grok', provider: 'grok', models: ['grok-4.6'] })], default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] }, spaceRoutes: {} })
         providerEndpoints(grokPoll(() => Response.json({ access_token: 'grok-access', refresh_token: 'grok-refresh', expires_in: 21600 })))
         const { POST } = await import('@/app/api/v1/ai-connections/grok/poll/route')
         await callRoute(POST, mobileApi.pollGrokSignIn, { body: { ticket: mintGrokSignIn('user-ada', 7, { deviceCode: grokDeviceCode, expiresAt: Date.now() + 1_800_000 }), connectionId: 'cnx-grok' } })
@@ -433,7 +433,7 @@ describe('the Grok sign-in of the mobile app', () => {
         const added = await callRoute(list.POST, mobileApi.createAiConnection, { body: { provider: 'grok', apiKey: 'xai-token-from-elsewhere' } })
         expect(await expectContract(mobileApi.createAiConnection, added, 400)).toMatchObject({ code: 'grokSignInOnly' })
 
-        engine.listConnections.mockResolvedValue({ connections: [rerun, boxConnection({ id: 'cnx-grok', name: 'Grok', provider: 'grok', models: ['grok-4.6'] })], default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] } })
+        engine.listConnections.mockResolvedValue({ connections: [rerun, boxConnection({ id: 'cnx-grok', name: 'Grok', provider: 'grok', models: ['grok-4.6'] })], default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] }, spaceRoutes: {} })
         const keys = await import('@/app/api/v1/ai-connections/[id]/keys/route')
         const replaced = await callRoute(keys.PUT, mobileApi.replaceAiConnectionKey, { params: { id: 'cnx-grok' }, body: { apiKey: 'xai-token-from-elsewhere' } })
         expect(await expectContract(mobileApi.replaceAiConnectionKey, replaced, 400)).toMatchObject({ code: 'grokSignInOnly' })

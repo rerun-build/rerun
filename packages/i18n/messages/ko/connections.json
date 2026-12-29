@@ -425,6 +425,21 @@
                 "label": "API 키",
                 "description": "제공업체에 토큰 단위로 직접 결제"
             }
+        },
+        "boxRoutes": {
+            "menu": "스마트 라우팅",
+            "title": "스마트 라우팅",
+            "follow": "워크스페이스 라우트",
+            "followsReason": "변경하려면 자체 라우트를 사용하세요",
+            "workspace": "워크스페이스",
+            "scope": "라우트 대상",
+            "done": "완료",
+            "followsLine": "워크스페이스 라우트를 따름",
+            "ownLine": "자체 라우트",
+            "customize": "맞춤 설정",
+            "reset": "워크스페이스 라우트 사용",
+            "resetTitle": "이 Box의 라우트를 삭제할까요?",
+            "ownDot": "자체 라우트 있음"
         }
     },
     "chatgpt": {

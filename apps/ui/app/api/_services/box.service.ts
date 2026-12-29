@@ -3,6 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { BOX_NOT_FOUND, assertSpaceAccess, can, managesEveryBox, spaceAccessMap, type Actor } from '@/app/api/_auth/access'
 import { assertPermissionInSpace } from '@/app/api/_auth/permissions'
+import { forgetSpaceRoutes } from '@/app/api/_services/model-routes.service'
 import { ensureWorkspaceNamed, resolveBoxName } from '@/app/api/_services/naming.service'
 import { ensureWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
 import type { Database } from '@/app/api/database.types'
@@ -224,4 +225,5 @@ export async function deleteBox(actor: Actor, spaceId: string): Promise<void> {
 
     const { error } = await supabase.from('spaces').delete().eq('id', spaceId)
     if (error) throw new AppError('deleteBoxFailedBecause', { message: error.message })
+    await forgetSpaceRoutes(actor.workspaceId, spaceId)
 }

@@ -2,6 +2,7 @@ import {
     commonReasoningEffort,
     ENGINE_CAPABILITY_AGENT_BACKUPS,
     ENGINE_CAPABILITY_MODEL_ROUTES,
+    ENGINE_CAPABILITY_BOX_ROUTES,
     ENGINE_CAPABILITY_AUTOMATION_EFFORT,
     ENGINE_CAPABILITY_BRAIN_SEARCH,
     ENGINE_CAPABILITY_BRAIN_PAGE_ACCESS,
@@ -167,6 +168,8 @@ const CAPABILITY_CHECKS = {
     supportsAgentBackups: ENGINE_CAPABILITY_AGENT_BACKUPS,
     // Smart routing: the workspace's routes, a coworker's own, and a route picked per conversation.
     supportsModelRoutes: ENGINE_CAPABILITY_MODEL_ROUTES,
+    // Routes of a Box, picked before the workspace's: an older box runs every Box on the workspace's.
+    supportsBoxRoutes: ENGINE_CAPABILITY_BOX_ROUTES,
     // A read-only coworker only reads on a box that lists this: an older one keeps every tool.
     supportsReadOnly: ENGINE_CAPABILITY_READ_ONLY,
     supportsCoworkerIntro: ENGINE_CAPABILITY_COWORKER_INTRO,
@@ -239,6 +242,7 @@ export const {
     supportsApprover,
     supportsAgentBackups,
     supportsModelRoutes,
+    supportsBoxRoutes,
     supportsReadOnly,
     supportsCoworkerIntro,
     supportsHeldTrigger,

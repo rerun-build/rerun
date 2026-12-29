@@ -3,8 +3,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { NO_BOX_BACKUPS, NO_BOX_ROUTES } from '@rerun/contracts'
 
-const mocks = vi.hoisted(() => ({ getAgent: vi.fn(), listConnections: vi.fn(), patchAgent: vi.fn(), resolveRunTarget: vi.fn(), supportsModelRoutes: vi.fn(), selectMany: vi.fn(), emitCoworkerChange: vi.fn() }))
+const mocks = vi.hoisted(() => ({ getAgent: vi.fn(), listConnections: vi.fn(), patchAgent: vi.fn(), resolveRunTarget: vi.fn(), supportsModelRoutes: vi.fn(), selectMany: vi.fn(), emitCoworkerChange: vi.fn(), coworkerSpaceId: vi.fn() }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveRunTarget: mocks.resolveRunTarget }))
+vi.mock('@/app/api/_services/coworker-box.service', () => ({ coworkerSpaceId: mocks.coworkerSpaceId }))
 vi.mock('@/lib/engine/client', () => ({ getAgent: mocks.getAgent, listConnections: mocks.listConnections, patchAgent: mocks.patchAgent, supportsModelRoutes: mocks.supportsModelRoutes }))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ getWorkspaceConnection: vi.fn(async () => ({ host: 'box' })) }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }))
@@ -32,8 +33,9 @@ describe('agent models', () => {
     beforeEach(() => {
         Object.values(mocks).forEach(mock => mock.mockReset())
         mocks.resolveRunTarget.mockResolvedValue({ conn: { host: 'box' }, engineAgentId: 'eng-1' })
+        mocks.coworkerSpaceId.mockResolvedValue(null)
         readModelPins.mockReset().mockResolvedValue([])
-        mocks.listConnections.mockResolvedValue({ connections: [connection({}), connection({ id: 'rerun', name: 'Rerun', provider: 'openrouter', models: ['rerun-fast', 'rerun-max'] }), connection({ id: 'gone', connected: false })], default: null, backups: NO_BOX_BACKUPS, routes: NO_BOX_ROUTES })
+        mocks.listConnections.mockResolvedValue({ connections: [connection({}), connection({ id: 'rerun', name: 'Rerun', provider: 'openrouter', models: ['rerun-fast', 'rerun-max'] }), connection({ id: 'gone', connected: false })], default: null, backups: NO_BOX_BACKUPS, routes: NO_BOX_ROUTES, spaceRoutes: {} })
         mocks.getAgent.mockResolvedValue({ config: { connectionId: 'claude', model: 'claude-opus-5-5' }, resolvedConnectionId: 'claude', resolvedModel: 'claude-opus-5-5' })
     })
 
@@ -114,6 +116,17 @@ describe('agent models', () => {
     it('follows the box again by clearing all three fields', async () => {
         await setAgentModel(ctx, 'a1', { connectionId: null, model: null })
         expect(mocks.patchAgent).toHaveBeenCalledWith({ host: 'box' }, 'eng-1', { connectionId: null, provider: null, model: null })
+    })
+
+    it("offers Smart routing from the routes of the coworker's Box, before the workspace's", async () => {
+        const route = { id: 'r1', name: 'Code', description: 'asks for code', examples: [], pick: { connectionId: 'claude', model: 'claude-opus-5-5' }, effort: null, template: null }
+        const listWith = (workspace: unknown[], spaceRoutes: Record<string, unknown[]>) => mocks.listConnections.mockResolvedValue({ connections: [connection({})], default: null, backups: NO_BOX_BACKUPS, routes: { enabled: true, routes: workspace }, spaceRoutes })
+        mocks.coworkerSpaceId.mockResolvedValue('marketing')
+        listWith([], { marketing: [route] })
+        expect((await readAgentModels(ctx, 'a1')).smartRouting?.available).toBe(true)
+        expect(mocks.coworkerSpaceId).toHaveBeenCalledWith(7, 'eng-1')
+        listWith([route], { marketing: [] })
+        expect((await readAgentModels(ctx, 'a1')).smartRouting?.available).toBe(false)
     })
 
     it('reads and pins the Chief of Staff by its name', async () => {

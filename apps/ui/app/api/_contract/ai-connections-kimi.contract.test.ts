@@ -15,7 +15,7 @@ afterEach(() => {
 })
 
 const SESSION = { signInId: 'kimi-session-1', verificationUrl: 'https://www.kimi.com/code/authorize_device?user_code=WXYZ-1234', userCode: 'WXYZ-1234', pollIntervalMs: 5_000 }
-const LIST_DEFAULTS = { default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] } }
+const LIST_DEFAULTS = { default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] }, spaceRoutes: {} }
 
 describe('the Kimi Code plan sign-in of the mobile app', () => {
     const kimi = boxConnection({ id: 'cnx-kimi', name: 'Kimi', provider: 'kimi', models: ['kimi/kimi-for-coding'] })

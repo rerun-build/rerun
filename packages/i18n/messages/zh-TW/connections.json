@@ -425,6 +425,21 @@
                 "label": "API 金鑰",
                 "description": "直接向供應商按 token 付費"
             }
+        },
+        "boxRoutes": {
+            "menu": "智慧路由",
+            "title": "智慧路由",
+            "follow": "工作區路由",
+            "followsReason": "使用專屬路由即可變更",
+            "workspace": "工作區",
+            "scope": "路由適用於",
+            "done": "完成",
+            "followsLine": "沿用工作區路由",
+            "ownLine": "專屬路由",
+            "customize": "自訂",
+            "reset": "使用工作區路由",
+            "resetTitle": "刪除此 Box 的路由？",
+            "ownDot": "有專屬路由"
         }
     },
     "chatgpt": {

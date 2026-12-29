@@ -425,6 +425,21 @@
                 "label": "Clés API",
                 "description": "Payez votre fournisseur directement, au jeton"
             }
+        },
+        "boxRoutes": {
+            "menu": "Routage intelligent",
+            "title": "Routage intelligent",
+            "follow": "Routes du workspace",
+            "followsReason": "Routes propres pour les modifier",
+            "workspace": "Workspace",
+            "scope": "Routes pour",
+            "done": "Terminé",
+            "followsLine": "Suit les routes du workspace",
+            "ownLine": "Routes propres",
+            "customize": "Personnaliser",
+            "reset": "Utiliser les routes du workspace",
+            "resetTitle": "Supprimer les routes de cette Box ?",
+            "ownDot": "A ses propres routes"
         }
     },
     "chatgpt": {

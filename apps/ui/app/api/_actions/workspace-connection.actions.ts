@@ -14,7 +14,6 @@ import {
     listAiConnectionsWithOffers,
     probeCustomEndpoint,
     setWorkspaceBackupModels,
-    setWorkspaceRoutes,
     setWorkspaceDefaultModel,
     startClaudeSignIn,
     startCodexSignIn,
@@ -24,6 +23,7 @@ import {
     updateAiConnectionKeys,
     type AiConnectionsList,
 } from '@/app/api/_services/ai-connection.service'
+import { setSpaceRoutes, setWorkspaceRoutes } from '@/app/api/_services/model-routes.service'
 import { cancelAntigravitySignIn, finishAntigravitySignIn, openedAntigravitySignIn, startAntigravitySignIn } from '@/app/api/_services/antigravity-sign-in.service'
 import { NoPlanError } from '@/app/api/_services/capacity.service'
 import { cancelKimiSignIn, openedKimiSignIn, pollKimiSignIn, startKimiSignIn } from '@/app/api/_services/kimi-sign-in.service'
@@ -32,7 +32,7 @@ import type { ClaudeOAuthStart } from '@/lib/engine/claude-oauth'
 import type { CodexDeviceAuthStart } from '@/lib/engine/codex-oauth'
 import { mintAntigravitySignIn, mintGrokSignIn, mintKimiSignIn, openAntigravitySignIn, openGrokSignIn, openKimiSignIn } from '@/lib/engine/sign-in-ticket'
 import type { BoxBackupModels, BoxConnection, BoxConnectionUsage, BoxDefault, CreateBoxConnectionInput, UpdateBoxConnectionInput } from '@/lib/engine/types'
-import { NO_BOX_BACKUPS, NO_BOX_ROUTES, antigravitySignInFinishInputSchema, boxRoutesSchema, type AntigravitySignInFinishInput, type AntigravitySignInStart, customProbeInputSchema, grokSignInPollInputSchema, modelPinInputSchema, type BoxRoutes, type CustomProbeInput, type ModelChoice, type ModelPinInput, type CustomProbeResult, type GrokSignInPoll, type GrokSignInPollInput, type GrokSignInStart, kimiSignInPollInputSchema, type KimiSignInPoll, type KimiSignInPollInput, type KimiSignInStart } from '@rerun/contracts'
+import { NO_BOX_BACKUPS, NO_BOX_ROUTES, NO_SPACE_ROUTES, antigravitySignInFinishInputSchema, boxRoutesSchema, spaceRoutesWriteSchema, type ModelRoute, type AntigravitySignInFinishInput, type AntigravitySignInStart, customProbeInputSchema, grokSignInPollInputSchema, modelPinInputSchema, type BoxRoutes, type CustomProbeInput, type ModelChoice, type ModelPinInput, type CustomProbeResult, type GrokSignInPoll, type GrokSignInPollInput, type GrokSignInStart, kimiSignInPollInputSchema, type KimiSignInPoll, type KimiSignInPollInput, type KimiSignInStart } from '@rerun/contracts'
 import { failureOf, refusal, refusalOf, type ActionFailure, type ActionRefusal, type ErrorCode } from '@/lib/i18n/action-error'
 import { requireFeatureContext } from '@/lib/workspace/features.server'
 
@@ -80,7 +80,7 @@ export async function listAiConnectionsAction(): Promise<AiConnectionsList> {
     try {
         return await listAiConnectionsWithOffers(await requireWorkspaceId())
     } catch {
-        return { connections: [], default: null, backups: NO_BOX_BACKUPS, routes: NO_BOX_ROUTES, opencodeOffered: false, customOffered: false, grokOffered: false, antigravityOffered: false, kimiOffered: false, azureOffered: false, azureSignInOffered: false, microsoftOffered: false, routingOffered: false }
+        return { connections: [], default: null, backups: NO_BOX_BACKUPS, routes: NO_BOX_ROUTES, spaceRoutes: NO_SPACE_ROUTES, opencodeOffered: false, customOffered: false, grokOffered: false, antigravityOffered: false, kimiOffered: false, azureOffered: false, azureSignInOffered: false, microsoftOffered: false, routingOffered: false, boxRoutingOffered: false }
     }
 }
 
@@ -141,6 +141,18 @@ export async function setRoutesAction(input: BoxRoutes): Promise<Result> {
     if (!parsed.success) return { success: false, ...refusal('setRoutesFailed') }
     try {
         await setWorkspaceRoutes((await requireRouting()).workspace.id, parsed.data)
+        return { success: true }
+    } catch (err) {
+        return refused(err, 'setRoutesFailed')
+    }
+}
+
+// The routes of one Box, null to send it back to the workspace's: whoever may change the workspace's.
+export async function setSpaceRoutesAction(spaceId: string, routes: ModelRoute[] | null): Promise<Result> {
+    const parsed = spaceRoutesWriteSchema.safeParse({ routes })
+    if (!parsed.success || !spaceId) return { success: false, ...refusal('setRoutesFailed') }
+    try {
+        await setSpaceRoutes((await requireRouting()).workspace.id, spaceId, parsed.data.routes)
         return { success: true }
     } catch (err) {
         return refused(err, 'setRoutesFailed')

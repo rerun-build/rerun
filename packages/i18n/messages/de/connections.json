@@ -425,6 +425,21 @@
                 "label": "API-Schlüssel",
                 "description": "Bezahle deinen Anbieter direkt, pro Token"
             }
+        },
+        "boxRoutes": {
+            "menu": "Intelligentes Routing",
+            "title": "Intelligentes Routing",
+            "follow": "Workspace-Routen",
+            "followsReason": "Zum Ändern eigene Routen nutzen",
+            "workspace": "Workspace",
+            "scope": "Routen für",
+            "done": "Fertig",
+            "followsLine": "Folgt den Workspace-Routen",
+            "ownLine": "Eigene Routen",
+            "customize": "Anpassen",
+            "reset": "Workspace-Routen verwenden",
+            "resetTitle": "Routen dieser Box löschen?",
+            "ownDot": "Hat eigene Routen"
         }
     },
     "chatgpt": {

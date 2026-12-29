@@ -425,6 +425,21 @@
                 "label": "Claves API",
                 "description": "Paga directamente a tu proveedor, por token"
             }
+        },
+        "boxRoutes": {
+            "menu": "Enrutamiento inteligente",
+            "title": "Enrutamiento inteligente",
+            "follow": "Rutas del workspace",
+            "followsReason": "Usa rutas propias para cambiarlas",
+            "workspace": "Workspace",
+            "scope": "Rutas para",
+            "done": "Listo",
+            "followsLine": "Sigue las rutas del workspace",
+            "ownLine": "Rutas propias",
+            "customize": "Personalizar",
+            "reset": "Usar las rutas del workspace",
+            "resetTitle": "¿Eliminar las rutas de esta Box?",
+            "ownDot": "Tiene rutas propias"
         }
     },
     "chatgpt": {

@@ -425,6 +425,21 @@
                 "label": "API anahtarları",
                 "description": "Sağlayıcınıza doğrudan, token başına ödeyin"
             }
+        },
+        "boxRoutes": {
+            "menu": "Akıllı yönlendirme",
+            "title": "Akıllı yönlendirme",
+            "follow": "Çalışma alanı rotaları",
+            "followsReason": "Değiştirmek için özel rotalar kullanın",
+            "workspace": "Çalışma alanı",
+            "scope": "Rotaların kapsamı",
+            "done": "Bitti",
+            "followsLine": "Çalışma alanı rotalarını izliyor",
+            "ownLine": "Özel rotalar",
+            "customize": "Özelleştir",
+            "reset": "Çalışma alanı rotalarını kullan",
+            "resetTitle": "Bu Box'ın rotaları silinsin mi?",
+            "ownDot": "Kendi rotaları var"
         }
     },
     "chatgpt": {

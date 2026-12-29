@@ -4,15 +4,16 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ModelRoute } from '@rerun/contracts'
 import { TooltipProvider } from '@/components/ui/tooltip'
-import type { RoutesGroupProps } from './RoutesGroup'
+import type { BoxRoutesScopeProps } from './RoutesScopeGroup'
 
-// RoutesGroup sits in the AI providers panel's module, which reads the session and the workspace's connections.
+// The section's kit reads the session and the workspace's connections.
 vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ workspace: null, role: 'admin' }) }))
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
 vi.mock('@/hooks/useWorkspaceConnections', () => ({ useWorkspaceConnections: vi.fn() }))
 vi.mock('@/app/api/_actions/workspace-connection.actions', () => ({ enableSmartRoutingForAllAction: vi.fn() }))
 
-const { RoutesGroup } = await import('./RoutesGroup')
+const { RoutesScopeGroup } = await import('./RoutesScopeGroup')
+const { BoxRoutesEditor } = await import('./BoxRoutesEditor')
 
 const ROUTE: ModelRoute = { id: 'r1', name: 'Code', description: 'asks for code', examples: [], pick: null, effort: null, template: null }
 
@@ -31,11 +32,11 @@ afterEach(() => {
     container.remove()
 })
 
-const render = (props: Partial<RoutesGroupProps>) =>
+const render = (props: Partial<BoxRoutesScopeProps>) =>
     act(() =>
         root.render(
             <TooltipProvider>
-                <RoutesGroup
+                <RoutesScopeGroup
                     enabled
                     onEnabledChange={() => {}}
                     routes={[]}
@@ -43,6 +44,8 @@ const render = (props: Partial<RoutesGroupProps>) =>
                     current={{ connectionId: 'rerun', model: 'rerun-max' }}
                     credit={{ usedMicros: 0, budgetMicros: 10, resetAt: null, percent: 0 }}
                     onChange={() => {}}
+                    boxes={[]}
+                    onBoxChange={() => {}}
                     {...props}
                 />
             </TooltipProvider>
@@ -51,7 +54,7 @@ const render = (props: Partial<RoutesGroupProps>) =>
 
 const button = (label: string) => [...document.body.querySelectorAll<HTMLButtonElement>('button')].find(found => found.textContent === label)
 
-describe('RoutesGroup, Smart routing for every coworker', () => {
+describe('RoutesScopeGroup, Smart routing for every coworker', () => {
     it('offers it only while Smart routing is switched on', () => {
         render({ enabled: false, routes: [ROUTE], onUseForAll: async () => {} })
         expect(button('Use for all coworkers')).toBeUndefined()
@@ -70,5 +73,47 @@ describe('RoutesGroup, Smart routing for every coworker', () => {
         expect(document.body.textContent).toContain('Smart routing for every coworker?')
         await act(async () => button('Use for all')!.click())
         expect(onUseForAll).toHaveBeenCalledTimes(1)
+    })
+})
+
+describe('RoutesScopeGroup, the routes of a Box', () => {
+    const MARKETING = { id: 'marketing', name: 'Marketing', routes: null }
+
+    it('offers no Box while Smart routing is switched off or the workspace has none', () => {
+        render({ enabled: false, boxes: [MARKETING] })
+        expect(document.body.querySelector('[aria-label="Routes for"]')).toBeNull()
+        render({ enabled: true, boxes: [] })
+        expect(document.body.querySelector('[aria-label="Routes for"]')).toBeNull()
+        render({ enabled: true, boxes: [MARKETING] })
+        expect(document.body.querySelector('[aria-label="Routes for"]')).not.toBeNull()
+    })
+})
+
+describe('BoxRoutesEditor, back to the workspace routes', () => {
+    const renderEditor = (own: ModelRoute[] | null, workspaceRoutes: ModelRoute[], onChange: (next: ModelRoute[] | null) => void) =>
+        act(() =>
+            root.render(
+                <TooltipProvider>
+                    <BoxRoutesEditor control="customize" own={own} workspaceRoutes={workspaceRoutes} onChange={onChange} connections={[]} current={{ connectionId: 'rerun', model: 'rerun-max' }} credit={{ usedMicros: 0, budgetMicros: 10, resetAt: null, percent: 0 }} />
+                </TooltipProvider>
+            )
+        )
+
+    it('asks before deleting a list the Box changed', async () => {
+        const onChange = vi.fn()
+        renderEditor([ROUTE], [], onChange)
+        act(() => button('Use the workspace routes')!.click())
+        expect(onChange).not.toHaveBeenCalled()
+        expect(document.body.textContent).toContain("Delete this Box's routes?")
+        const confirm = [...document.body.querySelectorAll<HTMLButtonElement>('[role="alertdialog"] button')].find(found => found.textContent === 'Use the workspace routes')
+        await act(async () => confirm!.click())
+        expect(onChange).toHaveBeenCalledWith(null)
+    })
+
+    it('goes back at once when the Box still holds the workspace routes', () => {
+        const onChange = vi.fn()
+        renderEditor([ROUTE], [ROUTE], onChange)
+        act(() => button('Use the workspace routes')!.click())
+        expect(onChange).toHaveBeenCalledWith(null)
     })
 })

@@ -425,6 +425,21 @@
                 "label": "Chiavi API",
                 "description": "Paga direttamente il tuo provider, per token"
             }
+        },
+        "boxRoutes": {
+            "menu": "Smart routing",
+            "title": "Smart routing",
+            "follow": "Regole del workspace",
+            "followsReason": "Usa regole proprie per modificarle",
+            "workspace": "Workspace",
+            "scope": "Regole per",
+            "done": "Fine",
+            "followsLine": "Segue le regole del workspace",
+            "ownLine": "Regole proprie",
+            "customize": "Personalizza",
+            "reset": "Usa le regole del workspace",
+            "resetTitle": "Eliminare le regole di questa Box?",
+            "ownDot": "Ha regole proprie"
         }
     },
     "chatgpt": {

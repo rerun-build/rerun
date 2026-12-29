@@ -119,7 +119,7 @@ export function resetAiConnectionsContract(): void {
     vi.stubEnv('MOBILE_IOS_OPENCODE_BUILD', '40')
     vi.stubEnv('MOBILE_IOS_CUSTOM_BUILD', '50')
     openDatabase()
-    engine.listConnections.mockResolvedValue({ connections: [claude, opencode, custom, rerun], default: { connectionId: 'cnx-claude', model: 'claude-sonnet-4-6' }, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] } })
+    engine.listConnections.mockResolvedValue({ connections: [claude, opencode, custom, rerun], default: { connectionId: 'cnx-claude', model: 'claude-sonnet-4-6' }, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] }, spaceRoutes: {} })
     engine.supportsOpencode.mockResolvedValue(true)
     engine.supportsCustomProvider.mockResolvedValue(true)
     engine.supportsGrok.mockResolvedValue(true)

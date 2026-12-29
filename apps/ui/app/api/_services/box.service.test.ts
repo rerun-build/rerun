@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Actor } from '@/app/api/_auth/access'
 
 const state = vi.hoisted(() => ({
+    forgetSpaceRoutes: vi.fn<(workspaceId: number, spaceId: string) => Promise<void>>(async () => {}),
     agentCounts: [] as number[],
     boundaries: [] as string[],
     detachError: null as { message: string } | null,
@@ -14,6 +15,7 @@ const state = vi.hoisted(() => ({
 
 vi.mock('@/app/api/_auth/access', () => ({ BOX_NOT_FOUND: 'boxNotFound', assertSpaceAccess: async () => ({}), can: state.can }))
 vi.mock('@/app/api/_auth/permissions', () => ({ assertPermissionInSpace: state.assertPermissionInSpace }))
+vi.mock('@/app/api/_services/model-routes.service', () => ({ forgetSpaceRoutes: state.forgetSpaceRoutes }))
 vi.mock('@/app/api/_services/naming.service', () => ({ ensureWorkspaceNamed: vi.fn(), resolveBoxName: vi.fn() }))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ ensureWorkspaceEngine: vi.fn() }))
 vi.mock('@/supabase/supabase-helpers', () => ({
@@ -107,6 +109,16 @@ describe('deleting a Box', () => {
         state.detachError = { message: 'canceling statement due to statement timeout' }
         await expect(deleteBox(actor, 'box')).rejects.toMatchObject({ code: 'deleteBoxFailedBecause' })
         expect(state.calls).not.toContain('delete spaces')
+    })
+
+    it('takes its Smart routing routes with it, whoever deletes it, and only once it is gone', async () => {
+        state.forgetSpaceRoutes.mockClear()
+        await deleteBox(actor, 'box')
+        expect(state.forgetSpaceRoutes).toHaveBeenCalledWith(1, 'box')
+        state.forgetSpaceRoutes.mockClear()
+        state.detachError = { message: 'timeout' }
+        await expect(deleteBox(actor, 'box')).rejects.toMatchObject({ code: 'deleteBoxFailedBecause' })
+        expect(state.forgetSpaceRoutes).not.toHaveBeenCalled()
     })
 
     it('touches nothing while the Box still holds coworkers', async () => {

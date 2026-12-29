@@ -420,6 +420,7 @@ export async function duplicateAgent(params: DuplicateAgentParams): Promise<Dupl
     // on them, same rule as an import.
     if (!enabled) await pauseAgentSchedules(agent.id).catch(err => console.error('[activation] failed to pause the schedules of a duplicated agent', agent.id, err))
 
+    await syncCoworkerBoxes(workspaceId)
     void emitCoworkerChange(agent.id, 'coworker.created', { how: 'duplicated', duplicated_from: agentRowId, enabled })
     void reportWorkspaceEvent(supabase, workspaceId, 'coworker_created', { workspace_id: workspaceId, origin: 'duplicate' })
     return { agent, schedules: copy.schedules, triggers: copy.triggers }

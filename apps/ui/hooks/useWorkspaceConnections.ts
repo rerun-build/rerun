@@ -1,12 +1,12 @@
 'use client'
 
 import type { AiConnectionsList } from '@/app/api/_services/ai-connection.service'
-import { createAiConnectionAction, deleteAiConnectionAction, refreshAiConnectionsAction, setBackupModelsAction, setDefaultModelAction, setRoutesAction, updateAiConnectionAction, updateAiConnectionKeysAction } from '@/app/api/_actions/workspace-connection.actions'
+import { createAiConnectionAction, deleteAiConnectionAction, refreshAiConnectionsAction, setBackupModelsAction, setDefaultModelAction, setRoutesAction, setSpaceRoutesAction, updateAiConnectionAction, updateAiConnectionKeysAction } from '@/app/api/_actions/workspace-connection.actions'
 import { readBootPart } from '@/lib/boot/read-boot-part'
 import { invalidateLoadedAgentContexts } from '@/hooks/useAgentContext'
 import { connectionMethod, trackAiConnectionConnected, trackAiConnectionFailed } from '@/lib/engine/ai-connection-analytics'
 import type { BoxBackupModels, BoxConnection, BoxDefault, CreateBoxConnectionInput, UpdateBoxConnectionInput } from '@/lib/engine/types'
-import { CONNECTION_TOKEN_KEY, NO_BOX_BACKUPS, NO_BOX_ROUTES, rememberCatalogUpdates, type BoxRoutes, type Provider } from '@rerun/contracts'
+import { CONNECTION_TOKEN_KEY, NO_BOX_BACKUPS, NO_BOX_ROUTES, NO_SPACE_ROUTES, rememberCatalogUpdates, withSpaceRoutes, type BoxRoutes, type ModelRoute, type Provider, type SpaceRoutes } from '@rerun/contracts'
 import type { AiConnectionSurface } from '@rerun/analytics'
 import { track } from '@rerun/analytics/client'
 import { useCallback, useEffect, useSyncExternalStore } from 'react'
@@ -22,10 +22,10 @@ import { useCallback, useEffect, useSyncExternalStore } from 'react'
 // Mutations update the shared list from the connection the engine echoes back, so a rename or a
 // model toggle lands without a second round-trip.
 
-type ConnectionsState = { connections: BoxConnection[]; boxDefault: BoxDefault | null; backups: BoxBackupModels; routes: BoxRoutes; opencodeOffered: boolean; customOffered: boolean; grokOffered: boolean; antigravityOffered: boolean; kimiOffered: boolean; azureOffered: boolean; azureSignInOffered: boolean; microsoftOffered: boolean; routingOffered: boolean; loaded: boolean }
+type ConnectionsState = { connections: BoxConnection[]; boxDefault: BoxDefault | null; backups: BoxBackupModels; routes: BoxRoutes; spaceRoutes: SpaceRoutes; opencodeOffered: boolean; customOffered: boolean; grokOffered: boolean; antigravityOffered: boolean; kimiOffered: boolean; azureOffered: boolean; azureSignInOffered: boolean; microsoftOffered: boolean; routingOffered: boolean; boxRoutingOffered: boolean; loaded: boolean }
 
 // A shared constant, since useSyncExternalStore compares snapshots by reference.
-const EMPTY: ConnectionsState = { connections: [], boxDefault: null, backups: NO_BOX_BACKUPS, routes: NO_BOX_ROUTES, opencodeOffered: false, customOffered: false, grokOffered: false, antigravityOffered: false, kimiOffered: false, azureOffered: false, azureSignInOffered: false, microsoftOffered: false, routingOffered: false, loaded: false }
+const EMPTY: ConnectionsState = { connections: [], boxDefault: null, backups: NO_BOX_BACKUPS, routes: NO_BOX_ROUTES, spaceRoutes: NO_SPACE_ROUTES, opencodeOffered: false, customOffered: false, grokOffered: false, antigravityOffered: false, kimiOffered: false, azureOffered: false, azureSignInOffered: false, microsoftOffered: false, routingOffered: false, boxRoutingOffered: false, loaded: false }
 
 let snapshot: ConnectionsState = EMPTY
 const listeners = new Set<() => void>()
@@ -35,6 +35,10 @@ function setState(patch: Partial<ConnectionsState>) {
     snapshot = { ...snapshot, ...patch }
     if (patch.connections) rememberCatalogUpdates(patch.connections)
     for (const listener of listeners) listener()
+}
+
+function stateOf(list: AiConnectionsList): ConnectionsState {
+    return { connections: list.connections, boxDefault: list.default, backups: list.backups, routes: list.routes, spaceRoutes: list.spaceRoutes, opencodeOffered: list.opencodeOffered, customOffered: list.customOffered, grokOffered: list.grokOffered, antigravityOffered: list.antigravityOffered, kimiOffered: list.kimiOffered, azureOffered: list.azureOffered, azureSignInOffered: list.azureSignInOffered, microsoftOffered: list.microsoftOffered, routingOffered: list.routingOffered, boxRoutingOffered: list.boxRoutingOffered, loaded: true }
 }
 
 function subscribe(listener: () => void) {
@@ -65,7 +69,7 @@ function fetchList({ fresh = false }: { fresh?: boolean } = {}): Promise<void> {
         .then(list => {
             if (asked < lastLanded) return
             lastLanded = asked
-            setState({ connections: list.connections, boxDefault: list.default, backups: list.backups, routes: list.routes, opencodeOffered: list.opencodeOffered, customOffered: list.customOffered, grokOffered: list.grokOffered, antigravityOffered: list.antigravityOffered, kimiOffered: list.kimiOffered, azureOffered: list.azureOffered, azureSignInOffered: list.azureSignInOffered, microsoftOffered: list.microsoftOffered, routingOffered: list.routingOffered, loaded: true })
+            setState(stateOf(list))
         })
         .catch(() => {})
         .finally(() => {
@@ -96,6 +100,20 @@ function writeQueuedRoutes(): void {
     })
 }
 
+// The same delayed write for each Box, one queue per Box.
+type SpaceRoutesResult = Awaited<ReturnType<typeof setSpaceRoutesAction>>
+const spaceRoutesQueued = new Map<string, { next: ModelRoute[] | null; previous: ModelRoute[] | null; timer: ReturnType<typeof setTimeout>; settle: Array<(result: SpaceRoutesResult) => void> }>()
+
+function writeQueuedSpaceRoutes(spaceId: string): void {
+    const queued = spaceRoutesQueued.get(spaceId)
+    spaceRoutesQueued.delete(spaceId)
+    if (!queued) return
+    void setSpaceRoutesAction(spaceId, queued.next).then(result => {
+        if (!result.success && (snapshot.spaceRoutes[spaceId] ?? null) === queued.next) setState({ spaceRoutes: withSpaceRoutes(snapshot.spaceRoutes, spaceId, queued.previous) })
+        for (const settle of queued.settle) settle(result)
+    })
+}
+
 // A plan's limits move with every run, and the engine reads them as the run ends: a chat calls
 // this when one finishes so the rings of its model pill follow. A read that fails leaves the list
 // in place: an engine that just went away must not turn every picker into "Set up a model". A
@@ -105,7 +123,7 @@ export function refreshWorkspaceConnections(): Promise<void> {
     refreshing = (async () => {
         if (inflight) await inflight
         const list = await refreshAiConnectionsAction()
-        if (list) setState({ connections: list.connections, boxDefault: list.default, backups: list.backups, routes: list.routes, opencodeOffered: list.opencodeOffered, customOffered: list.customOffered, grokOffered: list.grokOffered, antigravityOffered: list.antigravityOffered, kimiOffered: list.kimiOffered, azureOffered: list.azureOffered, azureSignInOffered: list.azureSignInOffered, microsoftOffered: list.microsoftOffered, routingOffered: list.routingOffered, loaded: true })
+        if (list) setState(stateOf(list))
     })().finally(() => {
         refreshing = null
     })
@@ -250,5 +268,16 @@ export function useWorkspaceConnections({ revalidate = false }: { revalidate?: b
         })
     }, [])
 
-    return { connections: state.connections, boxDefault: state.boxDefault, backups: state.backups, setBackups, routes: state.routes, setRoutes, routingOffered: state.routingOffered, opencodeOffered: state.opencodeOffered, customOffered: state.customOffered, grokOffered: state.grokOffered, antigravityOffered: state.antigravityOffered, kimiOffered: state.kimiOffered, azureOffered: state.azureOffered, azureSignInOffered: state.azureSignInOffered, microsoftOffered: state.microsoftOffered, loading: !state.loaded, refresh, create, update, updateKeys, signedIn, remove, setDefault }
+    // Null sends the Box back to the workspace's routes. Optimistic and delayed like the workspace's.
+    const setSpaceRoutes = useCallback((spaceId: string, next: ModelRoute[] | null) => {
+        const queued = spaceRoutesQueued.get(spaceId)
+        const previous = queued ? queued.previous : (snapshot.spaceRoutes[spaceId] ?? null)
+        setState({ spaceRoutes: withSpaceRoutes(snapshot.spaceRoutes, spaceId, next) })
+        clearTimeout(queued?.timer)
+        return new Promise<SpaceRoutesResult>(settle => {
+            spaceRoutesQueued.set(spaceId, { next, previous, timer: setTimeout(() => writeQueuedSpaceRoutes(spaceId), ROUTES_WRITE_DELAY_MS), settle: [...(queued?.settle ?? []), settle] })
+        })
+    }, [])
+
+    return { connections: state.connections, boxDefault: state.boxDefault, backups: state.backups, setBackups, routes: state.routes, setRoutes, spaceRoutes: state.spaceRoutes, setSpaceRoutes, boxRoutingOffered: state.boxRoutingOffered, routingOffered: state.routingOffered, opencodeOffered: state.opencodeOffered, customOffered: state.customOffered, grokOffered: state.grokOffered, antigravityOffered: state.antigravityOffered, kimiOffered: state.kimiOffered, azureOffered: state.azureOffered, azureSignInOffered: state.azureSignInOffered, microsoftOffered: state.microsoftOffered, loading: !state.loaded, refresh, create, update, updateKeys, signedIn, remove, setDefault }
 }

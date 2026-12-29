@@ -45,7 +45,7 @@ const probeRefused = (error: string) => new EngineRequestError(`rerun-engine POS
 beforeEach(() => {
     engine.createConnection.mockReset().mockResolvedValue(azure())
     engine.patchConnection.mockReset().mockResolvedValue(azure())
-    engine.listConnections.mockReset().mockResolvedValue({ connections: [azure()], default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] } })
+    engine.listConnections.mockReset().mockResolvedValue({ connections: [azure()], default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] }, spaceRoutes: {} })
     engine.supportsAzure.mockReset().mockResolvedValue(true)
 })
 

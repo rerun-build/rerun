@@ -425,6 +425,21 @@
                 "label": "APIキー",
                 "description": "プロバイダーにトークン単位で直接支払い"
             }
+        },
+        "boxRoutes": {
+            "menu": "スマートルーティング",
+            "title": "スマートルーティング",
+            "follow": "ワークスペースのルート",
+            "followsReason": "変更するには独自ルートを使用してください",
+            "workspace": "ワークスペース",
+            "scope": "ルートの対象",
+            "done": "完了",
+            "followsLine": "ワークスペースのルートに準拠",
+            "ownLine": "独自ルート",
+            "customize": "カスタマイズ",
+            "reset": "ワークスペースのルートを使用",
+            "resetTitle": "このBoxのルートを削除しますか？",
+            "ownDot": "独自ルートあり"
         }
     },
     "chatgpt": {
