@@ -209,6 +209,16 @@
             "chromebook": "Chromebook",
             "securityKey": "Khóa bảo mật",
             "passkey": "Passkey"
+        },
+        "password": {
+            "title": "Mật khẩu",
+            "notSet": "Chưa đặt",
+            "changed": "Đã đổi {date}",
+            "set": "Đặt mật khẩu",
+            "change": "Đổi",
+            "stepTitle": "Mật khẩu",
+            "save": "Lưu mật khẩu",
+            "saved": "Đã lưu mật khẩu"
         }
     },
     "overview": {

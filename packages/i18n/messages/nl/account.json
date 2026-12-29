@@ -209,6 +209,16 @@
             "chromebook": "Chromebook",
             "securityKey": "Beveiligingssleutel",
             "passkey": "Passkey"
+        },
+        "password": {
+            "title": "Wachtwoord",
+            "notSet": "Niet ingesteld",
+            "changed": "Gewijzigd op {date}",
+            "set": "Wachtwoord instellen",
+            "change": "Wijzigen",
+            "stepTitle": "Wachtwoord",
+            "save": "Wachtwoord opslaan",
+            "saved": "Wachtwoord opgeslagen"
         }
     },
     "overview": {

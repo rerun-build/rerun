@@ -10,7 +10,7 @@ import { StepTransition } from '@rerun/ui/steps'
 import { useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
 
-function Divider({ children }: { children: ReactNode }) {
+export function AuthDivider({ children }: { children: ReactNode }) {
     return (
         <div className="flex items-center gap-2 text-xs uppercase">
             <span className="flex-1 border-t" />
@@ -74,7 +74,7 @@ export function AuthMethods({
                                 phoneLastUsed: usedLast === 'phone',
                                 afterPhone: (
                                     <>
-                                        <Divider>{t('or')}</Divider>
+                                        <AuthDivider>{t('or')}</AuthDivider>
                                         {oauth}
                                         {emailButton}
                                     </>
@@ -86,7 +86,7 @@ export function AuthMethods({
                                     <>
                                         {oauth}
                                         {emailButton}
-                                        <Divider>{t('orContinueWith')}</Divider>
+                                        <AuthDivider>{t('orContinueWith')}</AuthDivider>
                                     </>
                                 ),
                             }
@@ -101,7 +101,7 @@ export function AuthMethods({
                                   {usedLast === 'phone' && <LastUsedBadge />}
                               </Button>
                           )}
-                          {(oauth || phone) && <Divider>{t('orContinueWith')}</Divider>}
+                          {(oauth || phone) && <AuthDivider>{t('orContinueWith')}</AuthDivider>}
                       </>
                   )}
         </StepTransition>

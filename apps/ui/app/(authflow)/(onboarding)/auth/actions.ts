@@ -10,7 +10,9 @@ import { verifyCaptcha } from '@/lib/auth/captcha'
 import { captchaProofSchema, type CaptchaProof } from '@/lib/auth/captcha-proof'
 import { normalizeEmail } from '@/lib/email'
 import { createClient } from '@/supabase/server'
-import { askInvitedSignInCode } from '@rerun/cloud/organizations.server'
+import { askInvitedSignInCode, signInWithOrganizationPassword } from '@rerun/cloud/organizations.server'
+import { PASSWORD_MAX_LENGTH, reportBestEffortFailure } from '@rerun/contracts'
+import type { PasswordSignInError } from '@/components/auth/PasswordSignInForm'
 import { DEFAULT_LOCALE, isStableLocale } from '@rerun/i18n'
 import { getLocale } from 'next-intl/server'
 import { headers } from 'next/headers'
@@ -68,4 +70,29 @@ export async function askInvitedCode(rawEmail: string): Promise<{ ok: true } | (
     const locale = isStableLocale(spoken) ? spoken : DEFAULT_LOCALE
     const outcome = await askInvitedSignInCode({ organizationId: site.organizationId, brand: site.brand, email: normalizeEmail(parsed.data), ip: callerIp(await headers()), locale })
     return outcome === 'asked' ? { ok: true } : preparationRefused('too_many_codes')
+}
+
+// The way in by password on an organization's address that allows it. Every refusal reads the same,
+// so the answer tells nothing of the address; the hub counts the tries itself, as Supabase sees them all
+// come from here.
+export async function signInWithPasswordAction(rawEmail: string, password: string): Promise<PasswordSignInError | null> {
+    const site = await requestSite()
+    if (site.kind !== 'organization' || site.suspended) return 'wrong'
+    const parsed = prepareSchema.shape.email.safeParse(rawEmail)
+    if (!parsed.success || !password || password.length > PASSWORD_MAX_LENGTH) return 'wrong'
+
+    const email = normalizeEmail(parsed.data)
+    const supabase = await createClient()
+    let opened = false
+    const outcome = await signInWithOrganizationPassword({ organizationId: site.organizationId, email, ip: callerIp(await headers()) }, async () => {
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password })
+        if (error?.status === 429) return 'throttled'
+        if (error || !data.session) return null
+        opened = true
+        return { user: data.user, accessToken: data.session.access_token }
+    })
+    if (outcome === 'signed_in') return null
+    // Closed by the hub already: this takes its cookies away.
+    if (opened) await supabase.auth.signOut({ scope: 'local' }).catch(error => reportBestEffortFailure(error, 'auth.password.clearRefusedSession'))
+    return outcome === 'too_many' ? 'tooManyAttempts' : 'wrong'
 }

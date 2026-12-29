@@ -13,16 +13,18 @@ import {
     type SecurityPasskey,
     type SecurityState,
 } from '@/app/api/_actions/two-step.actions'
+import { getPasswordAction, savePasswordAction } from '@/app/api/_actions/password.actions'
 import type { ActionResult } from '@/app/api/_actions/space.actions'
 import { SecurityPanel } from '@/components/account/SecurityPanel'
 import { syncWebPush } from '@/lib/notifications/web-push'
-import { AuthenticatorAppStep, BackupCodesStep, PasskeyNameStep } from '@/components/account/SecuritySteps'
+import { AuthenticatorAppStep, BackupCodesStep, PasskeyNameStep, PasswordStep } from '@/components/account/SecuritySteps'
 import { useSettingsSubPage } from '@/components/settings/settings-sub-page'
 import { useBrand } from '@/components/brand/BrandProvider'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { useErrorText } from '@/hooks/useErrorText'
 import { desktopShell } from '@/lib/desktop-shell/client'
-import { KeyIcon, ShieldCheckIcon, Smartphone } from '@/lib/icons'
+import type { OrganizationPassword } from '@/lib/auth/organization-password'
+import { KeyIcon, LockIcon, ShieldCheckIcon, Smartphone } from '@/lib/icons'
 import { createClient } from '@/supabase/client'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { isWhiteLabel } from '@rerun/contracts'
@@ -36,6 +38,7 @@ type Step =
     | { kind: 'app'; factorId: string; qrCode: string; secret: string }
     | { kind: 'codes'; codes: string[] }
     | { kind: 'name'; passkeyId: string; name: string; renaming: boolean; codes: string[] | null }
+    | { kind: 'password' }
 
 type PasskeyNameKey = 'mac' | 'iphone' | 'ipad' | 'windows' | 'android' | 'chromebook' | 'passkey'
 
@@ -68,6 +71,8 @@ export function SecurityTab() {
     const [step, setStep] = useState<Step>({ kind: 'list' })
     const [busy, setBusy] = useState<string | null>(null)
     const [noPlatformPasskey, setNoPlatformPasskey] = useState(false)
+    // Where the organization of this address lets its clients sign in with one.
+    const [password, setPassword] = useState<OrganizationPassword | null>(null)
 
     // A load that finished a setup cut short hands back its backup codes, shown once.
     const applyLoad = (result: Awaited<ReturnType<typeof getSecurityAction>>) => {
@@ -95,6 +100,25 @@ export function SecurityTab() {
             mounted = false
         }
     }, [])
+
+    useEffect(() => {
+        let mounted = true
+        void getPasswordAction().then(result => {
+            if (mounted && result.ok) setPassword(result.password)
+        })
+        return () => {
+            mounted = false
+        }
+    }, [])
+
+    const savePassword = async (chosen: string) => {
+        const result = await savePasswordAction(chosen)
+        if (!result.ok) throw new Error(errorText(result))
+        toast.success(t('password.saved'))
+        const reread = await getPasswordAction()
+        if (reread.ok) setPassword(reread.password)
+        setStep({ kind: 'list' })
+    }
 
     // The desktop app's window reaches a security key but not always Touch ID: a passkey is then added
     // from the browser, where it syncs back to this computer.
@@ -250,7 +274,9 @@ export function SecurityTab() {
               ? { key: 'codes', icon: ShieldCheckIcon, title: t('setup.codes.title'), onBack: () => void backToList() }
               : step.kind === 'name'
                 ? { key: `name-${step.passkeyId}`, icon: KeyIcon, title: step.renaming ? t('setup.passkey.renameTitle') : t('setup.passkey.title'), onBack: () => void leavePasskeyName() }
-                : null
+                : step.kind === 'password'
+                  ? { key: 'password', icon: LockIcon, title: t('password.stepTitle'), onBack: () => setStep({ kind: 'list' }) }
+                  : null
     )
 
     if (step.kind === 'app') {
@@ -277,10 +303,19 @@ export function SecurityTab() {
         )
     }
 
+    if (step.kind === 'password') {
+        return (
+            <PanelSteps stepKey="password" depth={1}>
+                <PasswordStep onSave={savePassword} />
+            </PanelSteps>
+        )
+    }
+
     return (
         <PanelSteps stepKey="list" depth={0}>
             <SecurityPanel
                 security={security}
+                password={password ? { changedAt: password.setAt, onSet: () => setStep({ kind: 'password' }) } : undefined}
                 addPasskeyUnavailable={addPasskeyUnavailable}
                 busy={busy}
                 onSetUpApp={() => void setUpApp()}

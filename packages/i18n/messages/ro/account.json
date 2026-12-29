@@ -209,6 +209,16 @@
             "chromebook": "Chromebook",
             "securityKey": "Cheie de securitate",
             "passkey": "Cheie de acces"
+        },
+        "password": {
+            "title": "Parolă",
+            "notSet": "Nesetată",
+            "changed": "Schimbată: {date}",
+            "set": "Setați parola",
+            "change": "Schimbați",
+            "stepTitle": "Parolă",
+            "save": "Salvați parola",
+            "saved": "Parolă salvată"
         }
     },
     "overview": {

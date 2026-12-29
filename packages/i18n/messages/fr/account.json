@@ -209,6 +209,16 @@
             "chromebook": "Chromebook",
             "securityKey": "Clé de sécurité",
             "passkey": "Clé d'accès"
+        },
+        "password": {
+            "title": "Mot de passe",
+            "notSet": "Non défini",
+            "changed": "Modifié le {date}",
+            "set": "Définir",
+            "change": "Modifier",
+            "stepTitle": "Mot de passe",
+            "save": "Enregistrer",
+            "saved": "Mot de passe enregistré"
         }
     },
     "overview": {

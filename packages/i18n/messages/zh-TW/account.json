@@ -209,6 +209,16 @@
             "chromebook": "Chromebook",
             "securityKey": "安全金鑰",
             "passkey": "密碼金鑰"
+        },
+        "password": {
+            "title": "密碼",
+            "notSet": "尚未設定",
+            "changed": "變更於 {date}",
+            "set": "設定密碼",
+            "change": "變更",
+            "stepTitle": "密碼",
+            "save": "儲存密碼",
+            "saved": "密碼已儲存"
         }
     },
     "overview": {

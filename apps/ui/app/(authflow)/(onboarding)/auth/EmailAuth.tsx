@@ -1,10 +1,13 @@
 'use client'
 
 import { useErrorText } from '@/hooks/useErrorText'
-import { askInvitedCode, prepareEmailSignIn, resendLiveSignInCode } from '@/app/(authflow)/(onboarding)/auth/actions'
+import { askInvitedCode, prepareEmailSignIn, resendLiveSignInCode, signInWithPasswordAction } from '@/app/(authflow)/(onboarding)/auth/actions'
+import { getPasswordAction, savePasswordAction } from '@/app/api/_actions/password.actions'
 import { EmailCodeForm, type EmailCodeStep } from '@/components/auth/EmailCodeForm'
 import { useCaptcha } from '@/components/auth/captcha/useCaptcha'
 import { EmailSendError, trackEmailSend } from '@/components/auth/email-send'
+import { OrganizationSignIn } from '@/components/auth/OrganizationSignIn'
+import { asksSecondStep } from '@/lib/auth/two-step/gate'
 import { rememberSignInMethod } from '@/lib/auth/last-sign-in'
 import { cn } from '@/lib/utils'
 import { createClient } from '@/supabase/client'
@@ -23,6 +26,7 @@ export default function EmailAuth({
     onSignedIn,
     skipCaptcha = false,
     invitedOnly = false,
+    passwordAllowed = false,
 }: {
     beforeEmail?: ReactNode
     onStepChange: (step: EmailCodeStep) => void
@@ -30,6 +34,8 @@ export default function EmailAuth({
     skipCaptcha?: boolean
     // On an organization's address the server alone asks for the code, and only for whoever it invited.
     invitedOnly?: boolean
+    // On an organization's address that lets its clients sign in with a password too.
+    passwordAllowed?: boolean
 }) {
     const searchParams = useSearchParams()
     const errorText = useErrorText()
@@ -52,11 +58,44 @@ export default function EmailAuth({
             if (error) throw error
         })
 
-    const verifyCode = async (email: string, code: string) => {
-        const { error } = await supabase.auth.verifyOtp({ email, token: code, type: 'email' })
+    // `settled` is false while the account still owes its second step.
+    const proveCode = async (email: string, code: string) => {
+        const { data, error } = await supabase.auth.verifyOtp({ email, token: code, type: 'email' })
         if (error) throw error
         rememberSignInMethod('email')
+        return { settled: !data.user || !asksSecondStep(data.user) }
+    }
+
+    const verifyCode = async (email: string, code: string) => {
+        await proveCode(email, code)
         onSignedIn()
+    }
+
+    const savePassword = async (password: string) => {
+        const saved = await savePasswordAction(password)
+        if (!saved.ok) throw new Error(errorText(saved))
+    }
+
+    const passwordAvailable = async () => {
+        const read = await getPasswordAction()
+        return read.ok && read.password !== null
+    }
+
+    if (invitedOnly) {
+        return (
+            <OrganizationSignIn
+                passwordAllowed={passwordAllowed}
+                defaultEmail={searchParams.get('email') ?? ''}
+                beforeEmail={beforeEmail}
+                onStepChange={onStepChange}
+                sendCode={sendCode}
+                verifyCode={proveCode}
+                signInWithPassword={signInWithPasswordAction}
+                savePassword={savePassword}
+                passwordAvailable={passwordAvailable}
+                onSignedIn={onSignedIn}
+            />
+        )
     }
 
     return (

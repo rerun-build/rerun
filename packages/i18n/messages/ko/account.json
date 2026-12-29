@@ -209,6 +209,16 @@
             "chromebook": "Chromebook",
             "securityKey": "보안 키",
             "passkey": "패스키"
+        },
+        "password": {
+            "title": "비밀번호",
+            "notSet": "설정 안 됨",
+            "changed": "{date}에 변경",
+            "set": "비밀번호 설정",
+            "change": "변경",
+            "stepTitle": "비밀번호",
+            "save": "비밀번호 저장",
+            "saved": "비밀번호를 저장했어요"
         }
     },
     "overview": {

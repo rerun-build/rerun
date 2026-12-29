@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-const mocks = vi.hoisted(() => ({ verifyCaptcha: vi.fn(), ensureEmailAccount: vi.fn(), claimEmailCodeAsk: vi.fn(), getUser: vi.fn(), site: { kind: 'rerun' } as Record<string, unknown>, askInvitedSignInCode: vi.fn(), resend: vi.fn() }))
+const mocks = vi.hoisted(() => ({ verifyCaptcha: vi.fn(), ensureEmailAccount: vi.fn(), claimEmailCodeAsk: vi.fn(), getUser: vi.fn(), site: { kind: 'rerun' } as Record<string, unknown>, askInvitedSignInCode: vi.fn(), resend: vi.fn(), signInWithOrganizationPassword: vi.fn(), signInWithPassword: vi.fn(), signOut: vi.fn() }))
 
 vi.mock('next/headers', () => ({
     headers: async () => new Headers({ 'x-real-ip': '203.0.113.7', 'user-agent': 'Mozilla/5.0' }),
@@ -9,12 +9,12 @@ vi.mock('@/lib/auth/captcha', () => ({ verifyCaptcha: mocks.verifyCaptcha }))
 vi.mock('@/app/api/_services/email-sign-up.service', () => ({ ensureEmailAccount: mocks.ensureEmailAccount, claimEmailCodeAsk: mocks.claimEmailCodeAsk }))
 vi.mock('@/app/api/_services/sign-in-code.service', () => ({ resendSignInCodeIfLive: mocks.resend }))
 vi.mock('@/lib/brand/request-site', () => ({ requestSite: async () => mocks.site, isRerunHost: async () => mocks.site.kind === 'rerun' }))
-vi.mock('@rerun/cloud/organizations.server', () => ({ askInvitedSignInCode: mocks.askInvitedSignInCode }))
+vi.mock('@rerun/cloud/organizations.server', () => ({ askInvitedSignInCode: mocks.askInvitedSignInCode, signInWithOrganizationPassword: mocks.signInWithOrganizationPassword }))
 vi.mock('next-intl/server', () => ({ getLocale: async () => 'fr' }))
-vi.mock('@/supabase/server', () => ({ createClient: async () => ({ auth: { getUser: mocks.getUser } }) }))
+vi.mock('@/supabase/server', () => ({ createClient: async () => ({ auth: { getUser: mocks.getUser, signInWithPassword: mocks.signInWithPassword, signOut: mocks.signOut } }) }))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 
-const { askInvitedCode, prepareEmailSignIn, resendLiveSignInCode } = await import('./actions')
+const { askInvitedCode, prepareEmailSignIn, resendLiveSignInCode, signInWithPasswordAction } = await import('./actions')
 
 beforeEach(() => {
     vi.clearAllMocks()
@@ -24,6 +24,12 @@ beforeEach(() => {
     mocks.getUser.mockResolvedValue({ data: { user: { id: 'user-1' } } })
     mocks.site = { kind: 'rerun' }
     mocks.askInvitedSignInCode.mockResolvedValue('asked')
+    mocks.signOut.mockResolvedValue({ error: null })
+    mocks.signInWithPassword.mockResolvedValue({ data: { user: { id: 'user-1' }, session: { access_token: 'token' } }, error: null })
+    mocks.signInWithOrganizationPassword.mockImplementation(async (_ask: unknown, grant: () => Promise<unknown>) => {
+        const granted = await grant()
+        return granted === 'throttled' ? 'too_many' : granted ? 'signed_in' : 'wrong'
+    })
 })
 
 describe('prepareEmailSignIn', () => {
@@ -99,5 +105,39 @@ describe('on an organization’s address', () => {
             expect(await askInvitedCode('ada@example.com')).toMatchObject({ ok: false, reason: 'unavailable' })
         }
         expect(mocks.askInvitedSignInCode).not.toHaveBeenCalled()
+    })
+})
+
+describe('signInWithPasswordAction', () => {
+    const ORGANIZATION = { kind: 'organization', organizationId: 'org-1', suspended: false, brand: {} }
+
+    it('signs in through the organization, with the address normalized and the caller behind the edge', async () => {
+        mocks.site = ORGANIZATION
+        expect(await signInWithPasswordAction(' Ada@Example.com ', 'northwind2027')).toBeNull()
+        expect(mocks.signInWithOrganizationPassword).toHaveBeenCalledWith({ organizationId: 'org-1', email: 'ada@example.com', ip: '203.0.113.7' }, expect.any(Function))
+        expect(mocks.signInWithPassword).toHaveBeenCalledWith({ email: 'ada@example.com', password: 'northwind2027' })
+        expect(mocks.signOut).not.toHaveBeenCalled()
+    })
+
+    it('takes away the cookies of a session the organization refused', async () => {
+        mocks.site = ORGANIZATION
+        mocks.signInWithOrganizationPassword.mockImplementation(async (_ask: unknown, grant: () => Promise<unknown>) => (await grant(), 'wrong'))
+        expect(await signInWithPasswordAction('ada@example.com', 'northwind2027')).toBe('wrong')
+        expect(mocks.signOut).toHaveBeenCalledWith({ scope: 'local' })
+    })
+
+    it('says too many tries apart, Supabase’s own pace included', async () => {
+        mocks.site = ORGANIZATION
+        mocks.signInWithPassword.mockResolvedValue({ data: { user: null, session: null }, error: { status: 429, message: 'Request rate limit reached' } })
+        expect(await signInWithPasswordAction('ada@example.com', 'northwind2027')).toBe('tooManyAttempts')
+        mocks.signInWithOrganizationPassword.mockResolvedValue('too_many')
+        expect(await signInWithPasswordAction('ada@example.com', 'northwind2027')).toBe('tooManyAttempts')
+    })
+
+    it('is refused on Rerun’s own address and on a suspended organization, before any try', async () => {
+        expect(await signInWithPasswordAction('ada@example.com', 'northwind2027')).toBe('wrong')
+        mocks.site = { ...ORGANIZATION, suspended: true }
+        expect(await signInWithPasswordAction('ada@example.com', 'northwind2027')).toBe('wrong')
+        expect(mocks.signInWithOrganizationPassword).not.toHaveBeenCalled()
     })
 })

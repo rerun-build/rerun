@@ -209,6 +209,16 @@
             "chromebook": "Chromebook",
             "securityKey": "מפתח אבטחה",
             "passkey": "מפתח גישה"
+        },
+        "password": {
+            "title": "סיסמה",
+            "notSet": "לא הוגדרה",
+            "changed": "שונתה {date}",
+            "set": "להגדיר סיסמה",
+            "change": "לשנות",
+            "stepTitle": "סיסמה",
+            "save": "לשמור סיסמה",
+            "saved": "הסיסמה נשמרה"
         }
     },
     "overview": {

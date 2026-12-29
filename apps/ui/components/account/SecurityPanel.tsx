@@ -9,7 +9,7 @@ import { SkeletonPanelRows } from '@/components/ui/skeleton'
 import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
 import { BACKUP_CODE_COUNT } from '@/lib/auth/two-step/record'
 import type { SessionDevice } from '@/lib/auth/two-step/devices'
-import { AlertTriangleIcon, KeyIcon, LockKeyholeIcon, LogOutIcon, MonitorIcon, PencilIcon, PlusIcon, ShieldCheckIcon, Smartphone, Trash2Icon } from '@/lib/icons'
+import { AlertTriangleIcon, KeyIcon, LockIcon, LockKeyholeIcon, LogOutIcon, MonitorIcon, PencilIcon, PlusIcon, ShieldCheckIcon, Smartphone, Trash2Icon } from '@/lib/icons'
 import { shortDate, timeAgo } from '@rerun/i18n/format'
 import { Badge, PanelList, PanelSection } from '@rerun/ui/primitives'
 import { AnimatedSize } from '@rerun/ui/steps'
@@ -22,6 +22,8 @@ export type SecurityPanelProps = {
     // Why a passkey cannot be added here (the desktop app on a Mac reaches no Touch ID).
     addPasskeyUnavailable?: string
     busy?: string | null
+    // Offered where the organization lets its clients sign in with a password; absent elsewhere.
+    password?: { changedAt: string | null; onSet: () => void }
     onSetUpApp: () => void
     onAddPasskey: () => void
     onRenamePasskey: (passkey: SecurityPasskey) => void
@@ -148,7 +150,7 @@ function SessionRow({ session, busy, onSignOut }: { session: SecuritySession; bu
     )
 }
 
-export function SecurityPanel({ security, addPasskeyUnavailable, busy = null, onSetUpApp, onAddPasskey, onRenamePasskey, onRemoveMethod, onNewCodes, onSignOutSession, onSignOutOthers }: SecurityPanelProps) {
+export function SecurityPanel({ security, addPasskeyUnavailable, busy = null, password, onSetUpApp, onAddPasskey, onRenamePasskey, onRemoveMethod, onNewCodes, onSignOutSession, onSignOutOthers }: SecurityPanelProps) {
     const t = useTranslations('account.security')
     const locale = useLocale()
     if (!security) {
@@ -166,6 +168,23 @@ export function SecurityPanel({ security, addPasskeyUnavailable, busy = null, on
 
     return (
         <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-4 py-5 max-sm:pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
+            {password && (
+                <PanelSection label={t('password.title')}>
+                    <PanelList>
+                        <PanelRow
+                            icon={LockIcon}
+                            title={t('password.title')}
+                            description={password.changedAt ? t('password.changed', { date: timeAgo(password.changedAt, locale) }) : t('password.notSet')}
+                            actions={
+                                <Button type="button" variant="outline" size="sm" onClick={password.onSet}>
+                                    {password.changedAt ? t('password.change') : t('password.set')}
+                                </Button>
+                            }
+                        />
+                    </PanelList>
+                </PanelSection>
+            )}
+
             <PanelSection
                 label={t('twoStep')}
                 description={on ? t('onHint') : t('offHint')}

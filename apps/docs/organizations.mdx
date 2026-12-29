@@ -243,6 +243,8 @@ An SVG is turned into an image when you save, and the file itself is not kept. C
 
 Under **Sign-in page**, pick what fills the half of the sign-in page beside the form: **Form only**, **Your color** (your color, moving), or **Your image** (a PNG, JPEG or WebP image, 8 MB at most, cropped to fill the half). The half is hidden on a screen narrower than 1024 px, where the form is alone. The preview above the fields shows the app or the sign-in page: pick one with **App** and **Sign-in**.
 
+**Password sign-in** lets your clients sign in with a password as well as with the code sent to their email. It is off at first. Once you turn it on, a client sets a password from their account, under **Settings › Security › Password**, after signing in with a code; under the code form, **Sign in with a password** opens the other way in, with **Forgot password?**, which sends a code and then asks for a new password. A password only opens your address, and only for a client who works in your organization alone: someone who also works in a workspace outside it keeps signing in with a code, and a client's password is erased as soon as they start working outside it. Two-step verification still applies after the password. Turning it off asks you first, then erases the password of every one of your clients: they sign in with a code again.
+
 A button at the top of the sign-in form shows the current theme and language. Your clients click it to pick the theme (light, dark or as their device is set) and the language of the page before they sign in. Both choices stay once they are signed in, unless they already picked a language in their account.
 
 The screen of your clients' coworkers, where their browser opens, wears your brand too: your icon and your name above the line of its wallpaper, your color in the glow behind them and on the tiles of its dock. Without a color, or with pure black or white, the tiles are gray and there is no glow; on a light color, what is drawn on the tiles turns dark so it stays readable. A change you save shows there the next time a coworker of the workspace starts working or its screen opens, even on a screen already open.
@@ -401,9 +403,9 @@ Organizations used to get their address on `rerun.work`. It now sends every visi
 
 ## What your clients see
 
-Your clients sign in at your address with a code sent to their email, and only once you or an admin of their workspace invited them.
+Your clients sign in at your address with a code sent to their email, and only once you or an admin of their workspace invited them. With [**Password sign-in**](#brand) on, they may use a password instead.
 
-Your clients sign in from the mobile app the same way: on its first screen they tap **Use your own server**, enter your address, tap **Connect**, then sign in with the code sent to their email.
+Your clients sign in from the mobile app the same way: on its first screen they tap **Use your own server**, enter your address, tap **Connect**, then sign in with the code sent to their email. With **Password sign-in** on, **Sign in with a password** under the code form signs them in with their password, and **Forgot password?** sets a first or a new one with a code sent to their email.
 
 Inside, the app, its emails and its coworkers carry your name, your icon and your color. The [Chief of Staff](/chief-of-staff), in the workspaces you give one, and the coworkers name your brand, and send your clients to your support email. So do the messages a coworker posts in your client's Slack, the skills an app adds to a coworker, and Rerun's templates once installed in a workspace you run.
 

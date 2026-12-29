@@ -28,7 +28,7 @@ import Link from 'next/link'
 
 const PATH_BASE = 'http://next.invalid'
 
-export function AuthPageMethods({ phoneLeadsAlone, showGoogle, skipCaptcha, invitedOnly }: { phoneLeadsAlone: boolean; showGoogle: boolean; skipCaptcha: boolean; invitedOnly: boolean }) {
+export function AuthPageMethods({ phoneLeadsAlone, showGoogle, skipCaptcha, invitedOnly, passwordAllowed = false }: { phoneLeadsAlone: boolean; showGoogle: boolean; skipCaptcha: boolean; invitedOnly: boolean; passwordAllowed?: boolean }) {
     const searchParams = useSearchParams()
     const tRetry = useTranslations('auth.oauthRetry')
     const tPassword = useTranslations('auth.password')
@@ -103,7 +103,7 @@ export function AuthPageMethods({ phoneLeadsAlone, showGoogle, skipCaptcha, invi
                     )
                 }
                 phone={phoneOffered ? surroundings => <PhoneSignIn onSignedIn={enter} onStepChange={step => funnel.setStep(signupStep('phone', step === 'code'))} skipCaptcha={skipCaptcha} {...surroundings} /> : undefined}
-                email={beforeEmail => <EmailAuth beforeEmail={beforeEmail} onStepChange={step => funnel.setStep(signupStep('email', step === 'code'))} onSignedIn={enter} skipCaptcha={skipCaptcha} invitedOnly={invitedOnly} />}
+                email={beforeEmail => <EmailAuth beforeEmail={beforeEmail} onStepChange={step => funnel.setStep(signupStep('email', step === 'code'))} onSignedIn={enter} skipCaptcha={skipCaptcha} invitedOnly={invitedOnly} passwordAllowed={passwordAllowed} />}
             />
             {!invitedOnly && <DesktopServerLink />}
             {/* An app directory's reviewer (ChatGPT's) signs in with the password an admin gave its

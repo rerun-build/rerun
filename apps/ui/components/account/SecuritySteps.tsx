@@ -1,5 +1,6 @@
 'use client'
 
+import { NewPasswordForm } from '@/components/auth/NewPasswordForm'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 import { Input } from '@/components/ui/input'
@@ -150,6 +151,15 @@ export function PasskeyNameStep({ initialName, renaming, onSave }: { initialName
                     {t('save')}
                 </Button>
             </form>
+        </Step>
+    )
+}
+
+export function PasswordStep({ onSave }: { onSave: (password: string) => Promise<void> }) {
+    const t = useTranslations('account.security.password')
+    return (
+        <Step>
+            <NewPasswordForm submitLabel={t('save')} onSave={onSave} />
         </Step>
     )
 }

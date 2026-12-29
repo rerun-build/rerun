@@ -12,9 +12,11 @@ import { REFERRAL_COOKIE } from '@/ee/lib/billing/referral'
 import { referrerOfCode } from '@/ee/services/referral-attach.service'
 import { isTellaAutoCapture } from '@/lib/auth/tella-auto-capture'
 import { MOVED_PARAM } from '@/lib/brand/host-paths'
+import { requestSite } from '@/lib/brand/request-site'
 import { getBrand } from '@/lib/brand/server'
 import { detectInAppBrowser } from '@/lib/in-app-browser'
 import { ORGANIZATIONS_ENABLED } from '@rerun/cloud/organizations'
+import { passwordSignInAllowed } from '@rerun/cloud/organizations.server'
 import { readUserCount } from '@rerun/cloud/testimonials.server'
 import { detectMobileOs, isWhiteLabel } from '@rerun/contracts'
 import { isStableLocale, LOCALE_COOKIE } from '@rerun/i18n'
@@ -32,6 +34,8 @@ export default async function AuthPage({ searchParams }: { searchParams: Promise
     const showGoogle = !detectInAppBrowser(userAgent)
     const t = await getTranslations('auth.page')
     const invitedOnly = isWhiteLabel(await getBrand())
+    const site = await requestSite()
+    const passwordAllowed = site.kind === 'organization' && !site.suspended && (await passwordSignInAllowed(site.organizationId))
     const search = await searchParams
     const moved = invitedOnly && search[MOVED_PARAM] !== undefined
     const cookieStore = await cookies()
@@ -62,7 +66,7 @@ export default async function AuthPage({ searchParams }: { searchParams: Promise
                         </RerunOnly>
                     )}
                     <Suspense fallback={null}>
-                        <AuthPageMethods phoneLeadsAlone={phoneLeadsAlone} showGoogle={showGoogle} skipCaptcha={isTellaAutoCapture(requestHeaders)} invitedOnly={invitedOnly} />
+                        <AuthPageMethods phoneLeadsAlone={phoneLeadsAlone} showGoogle={showGoogle} skipCaptcha={isTellaAutoCapture(requestHeaders)} invitedOnly={invitedOnly} passwordAllowed={passwordAllowed} />
                     </Suspense>
                 </div>
             </OnboardingStepLayout>

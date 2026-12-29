@@ -209,6 +209,16 @@
             "chromebook": "Chromebook",
             "securityKey": "セキュリティキー",
             "passkey": "パスキー"
+        },
+        "password": {
+            "title": "パスワード",
+            "notSet": "未設定",
+            "changed": "{date}に変更",
+            "set": "パスワードを設定",
+            "change": "変更",
+            "stepTitle": "パスワード",
+            "save": "パスワードを保存",
+            "saved": "パスワードを保存しました"
         }
     },
     "overview": {

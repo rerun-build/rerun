@@ -209,6 +209,16 @@
             "chromebook": "Chromebook",
             "securityKey": "Güvenlik anahtarı",
             "passkey": "Geçiş anahtarı"
+        },
+        "password": {
+            "title": "Şifre",
+            "notSet": "Belirlenmedi",
+            "changed": "Değişti: {date}",
+            "set": "Şifre belirle",
+            "change": "Değiştir",
+            "stepTitle": "Şifre",
+            "save": "Şifreyi kaydet",
+            "saved": "Şifre kaydedildi"
         }
     },
     "overview": {

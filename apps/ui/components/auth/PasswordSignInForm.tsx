@@ -19,9 +19,25 @@ const passwordSignInSchemaFor = (t: ReturnType<typeof useTranslations<'auth.pass
         password: z.string().min(1, t('errors.passwordRequired')),
     })
 
-// Reached only through /auth?method=password, which nothing links to. A password exists only on
-// the accounts an admin gave one in /admin/users, so this form never signs anyone up.
-export function PasswordSignInForm({ onSignedIn }: { onSignedIn: () => void }) {
+export type PasswordSignInError = 'wrong' | 'tooManyAttempts'
+
+async function signInWithSupabase(email: string, password: string): Promise<PasswordSignInError | null> {
+    const { error } = await createClient().auth.signInWithPassword({ email, password })
+    if (!error) return null
+    return error.status === 429 ? 'tooManyAttempts' : 'wrong'
+}
+
+// Rerun's own address reaches it only through /auth?method=password, for the accounts an admin gave a
+// password in /admin/users. An organization that allows passwords offers it to its clients beside the code.
+export function PasswordSignInForm({
+    onSignedIn,
+    onForgotPassword,
+    signIn = signInWithSupabase,
+}: {
+    onSignedIn: () => void
+    onForgotPassword?: (email: string) => void
+    signIn?: (email: string, password: string) => Promise<PasswordSignInError | null>
+}) {
     const t = useTranslations('auth.password')
     const exampleDomain = exampleEmailDomain(useBrand())
     const passwordSignInSchema = useMemo(() => passwordSignInSchemaFor(t), [t])
@@ -31,9 +47,9 @@ export function PasswordSignInForm({ onSignedIn }: { onSignedIn: () => void }) {
     })
 
     const submit = form.handleSubmit(async ({ email, password }) => {
-        const { error } = await createClient().auth.signInWithPassword({ email: normalizeEmail(email), password })
-        if (error) {
-            form.setError('password', { message: error.status === 429 ? t('errors.tooManyAttempts') : t('errors.wrongCredentials') })
+        const failure = await signIn(normalizeEmail(email), password)
+        if (failure) {
+            form.setError('password', { message: failure === 'tooManyAttempts' ? t('errors.tooManyAttempts') : t('errors.wrongCredentials') })
             return
         }
         onSignedIn()
@@ -63,6 +79,11 @@ export function PasswordSignInForm({ onSignedIn }: { onSignedIn: () => void }) {
                                 <Input type="password" label={t('password')} autoComplete="current-password" {...field} />
                             </FormControl>
                             <FormMessage />
+                            {onForgotPassword && (
+                                <button type="button" className="self-start justify-self-start text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" onClick={() => onForgotPassword(normalizeEmail(form.getValues('email')))}>
+                                    {t('forgot')}
+                                </button>
+                            )}
                         </FormItem>
                     )}
                 />

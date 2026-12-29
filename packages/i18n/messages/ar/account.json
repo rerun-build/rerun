@@ -209,6 +209,16 @@
             "chromebook": "Chromebook",
             "securityKey": "مفتاح أمان",
             "passkey": "مفتاح مرور"
+        },
+        "password": {
+            "title": "كلمة المرور",
+            "notSet": "غير معيّنة",
+            "changed": "تم التغيير {date}",
+            "set": "تعيين كلمة مرور",
+            "change": "تغيير",
+            "stepTitle": "كلمة المرور",
+            "save": "حفظ كلمة المرور",
+            "saved": "تم حفظ كلمة المرور"
         }
     },
     "overview": {
