@@ -119,6 +119,11 @@
         "boxDatabase": "Cơ sở dữ liệu của Box",
         "empty": "Bảng này chưa có hàng nào."
     },
+    "conversationLink": {
+        "open": "Mở",
+        "archived": "Đã lưu trữ",
+        "withCoworker": "Với {name} · {when}"
+    },
     "published": {
         "asksPublic": "{coworker} muốn bất kỳ ai có liên kết đều mở được",
         "keepPrivate": "Giữ riêng tư",

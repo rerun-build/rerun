@@ -119,6 +119,11 @@
         "boxDatabase": "Base de datos de la Box",
         "empty": "Esta tabla aún no tiene filas."
     },
+    "conversationLink": {
+        "open": "Abrir",
+        "archived": "Archivada",
+        "withCoworker": "Con {name} · {when}"
+    },
     "published": {
         "asksPublic": "{coworker} quiere que cualquiera con el enlace pueda abrirlo",
         "keepPrivate": "Mantener privado",

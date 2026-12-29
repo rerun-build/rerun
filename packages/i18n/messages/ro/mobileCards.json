@@ -119,6 +119,11 @@
         "boxDatabase": "Baza de date a Box-ului",
         "empty": "Acest tabel nu are încă niciun rând."
     },
+    "conversationLink": {
+        "open": "Deschideți",
+        "archived": "Arhivată",
+        "withCoworker": "Cu {name} · {when}"
+    },
     "published": {
         "asksPublic": "{coworker} vrea ca oricine are linkul să o poată deschide",
         "keepPrivate": "Păstrați privat",

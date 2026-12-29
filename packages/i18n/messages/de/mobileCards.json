@@ -119,6 +119,11 @@
         "boxDatabase": "Datenbank der Box",
         "empty": "Diese Tabelle hat noch keine Zeilen."
     },
+    "conversationLink": {
+        "open": "Öffnen",
+        "archived": "Archiviert",
+        "withCoworker": "Mit {name} · {when}"
+    },
     "published": {
         "asksPublic": "{coworker} möchte, dass alle mit dem Link ihn öffnen können",
         "keepPrivate": "Privat lassen",

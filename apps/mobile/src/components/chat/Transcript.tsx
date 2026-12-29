@@ -1,4 +1,4 @@
-import { coworkerMessageIndex, placeRoutineRuns, publishCardsByMessage, type AuthorProfile, type ConversationRoutine, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
+import { conversationLinksOf, coworkerMessageIndex, placeRoutineRuns, publishCardsByMessage, type AuthorProfile, type ConversationRoutine, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { Fragment, memo, useMemo, type ReactNode, type RefObject } from 'react'
 import { View, type ViewInstance } from 'react-native'
@@ -60,7 +60,7 @@ type TranscriptProps = {
 // scrolling or a block coming up redraws none of them, and a streamed reply redraws its own message alone.
 export const Transcript = memo(function Transcript({ messages, from, to, busy, coworkerBelow, awaitsReply, agentId, coworkerName, connectionNames, modelNames, fileOwner, hiddenCallId, skillProposals, onStopTask, onRegenerate, ratingOf, onRate, paidSourcesByTurn, authorOf, startedBy, threadRows, onOpenThread, onMessageActions, focusMessageId, focusRef, routineRuns, olderLeft = false }: TranscriptProps) {
     const lastAssistant = messages.findLastIndex(message => message.role === 'assistant')
-    const coworkerAt = useMemo(() => coworkerMessageIndex(messages), [messages])
+    const coworkerAt = useMemo(() => coworkerMessageIndex(messages, part => !!conversationLinksOf(part)), [messages])
     // A run touches the turn it answers and the answer before it, whose buttons wait for it to end.
     const turnStart = messages.findLastIndex(message => message.role === 'user')
     const publishedCards = useMemo(() => publishCardsByMessage(messages), [messages])

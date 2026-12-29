@@ -119,6 +119,11 @@
         "boxDatabase": "מסד הנתונים של ה-Box",
         "empty": "בטבלה הזו עדיין אין שורות."
     },
+    "conversationLink": {
+        "open": "לפתוח",
+        "archived": "בארכיון",
+        "withCoworker": "עם {name} · {when}"
+    },
     "published": {
         "asksPublic": "{coworker} רוצה שכל מי שיש לו את הקישור יוכל לפתוח אותו",
         "keepPrivate": "להשאיר פרטי",

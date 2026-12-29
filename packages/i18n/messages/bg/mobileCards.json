@@ -119,6 +119,11 @@
         "boxDatabase": "База данни на Box",
         "empty": "Тази таблица още няма редове."
     },
+    "conversationLink": {
+        "open": "Отваряне",
+        "archived": "Архивиран",
+        "withCoworker": "С {name} · {when}"
+    },
     "published": {
         "asksPublic": "{coworker} иска всеки с връзката да може да я отвори",
         "keepPrivate": "Запазване като частна",

@@ -38,6 +38,15 @@ export function useOptionalSide(): SideControl | null {
     return use(SideContext)
 }
 
+// Raised on the UI thread when a finger lands on a row that scrolls sideways (HorizontalScroll): a drag
+// from anywhere that starts there fails at its first move, so the row keeps the touch. The drag lowers it
+// once it ends. Null where no such drag exists.
+const RowTouchContext = createContext<SharedValue<boolean> | null>(null)
+
+export function useRowTouch(): SharedValue<boolean> | null {
+    return use(RowTouchContext)
+}
+
 // For a layout that draws the panel its own way (the iPad's split view).
 export function ProvideSide({ control, children }: { control: SideControl; children: ReactNode }) {
     return <SideContext value={control}>{children}</SideContext>
@@ -94,7 +103,8 @@ export function SideShell({ panel, edge = 'start', anywhere = false, closeLabel,
     useSystemBack(open, control.hide)
 
     const drag = useDrag({ offset, width, sign, fromOpen: open, settle })
-    const dragAnywhere = useDrag({ offset, width, sign, fromOpen: false, settle, activeOffsetX: sign * ANYWHERE_START, failOffsetY: [-10, 10] })
+    const rowTouched = useSharedValue(false)
+    const dragAnywhere = useDrag({ offset, width, sign, fromOpen: false, settle, activeOffsetX: sign * ANYWHERE_START, failOffsetY: [-10, 10], heldBy: rowTouched })
 
     const screenStyle = useAnimatedStyle(() => {
         const progress = Math.min(1, Math.max(0, offset.get()) / width)
@@ -116,7 +126,7 @@ export function SideShell({ panel, edge = 'start', anywhere = false, closeLabel,
                     {anywhere ? (
                         <GestureDetector gesture={dragAnywhere}>
                             <View style={{ flex: 1 }} accessibilityElementsHidden={open} importantForAccessibility={open ? 'no-hide-descendants' : 'auto'}>
-                                {children}
+                                <RowTouchContext value={rowTouched}>{children}</RowTouchContext>
                             </View>
                         </GestureDetector>
                     ) : (
@@ -140,17 +150,20 @@ export function SideShell({ panel, edge = 'start', anywhere = false, closeLabel,
     )
 }
 
-type DragInput = { offset: SharedValue<number>; width: number; sign: number; fromOpen: boolean; settle: (to: boolean, velocity?: number) => void; activeOffsetX?: number | [number, number]; failOffsetY?: [number, number] }
+type DragInput = { offset: SharedValue<number>; width: number; sign: number; fromOpen: boolean; settle: (to: boolean, velocity?: number) => void; activeOffsetX?: number | [number, number]; failOffsetY?: [number, number]; heldBy?: SharedValue<boolean> }
 
 // Follows the finger with a rubber band past either end; on release, past the threshold or on a flick it
-// goes the way it was dragged, otherwise back.
-function useDrag({ offset, width, sign, fromOpen, settle, activeOffsetX = [-10, 10], failOffsetY = [-14, 14] }: DragInput) {
+// goes the way it was dragged, otherwise back. `heldBy` raised: the drag gives the touch up.
+function useDrag({ offset, width, sign, fromOpen, settle, activeOffsetX = [-10, 10], failOffsetY = [-14, 14], heldBy }: DragInput) {
     const start = useSharedValue(0)
     return Gesture.Pan()
         .activeOffsetX(activeOffsetX)
         .failOffsetY(failOffsetY)
         .onBegin(() => {
             start.set(offset.get())
+        })
+        .onTouchesMove((_, manager) => {
+            if (heldBy?.get()) manager.fail()
         })
         .onUpdate(event => {
             const value = start.get() + event.translationX * sign
@@ -162,5 +175,8 @@ function useDrag({ offset, width, sign, fromOpen, settle, activeOffsetX = [-10, 
             if (!fromOpen) return settle((offset.get() > pass && velocity > -SIDE_FLICK) || velocity > SIDE_FLICK, velocity)
             const closing = velocity < -SIDE_FLICK || start.get() - offset.get() > pass
             settle(!closing, velocity)
+        })
+        .onFinalize(() => {
+            heldBy?.set(false)
         })
 }

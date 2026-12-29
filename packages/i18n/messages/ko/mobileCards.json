@@ -119,6 +119,11 @@
         "boxDatabase": "Box 데이터베이스",
         "empty": "이 테이블에는 아직 행이 없어요."
     },
+    "conversationLink": {
+        "open": "열기",
+        "archived": "보관됨",
+        "withCoworker": "{name}의 대화 · {when}"
+    },
     "published": {
         "asksPublic": "{coworker}: 링크가 있는 누구나 열 수 있게 해 달라는 요청이에요",
         "keepPrivate": "비공개 유지",

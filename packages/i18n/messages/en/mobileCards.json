@@ -119,6 +119,11 @@
         "boxDatabase": "Box database",
         "empty": "This table has no rows yet."
     },
+    "conversationLink": {
+        "open": "Open",
+        "archived": "Archived",
+        "withCoworker": "With {name} · {when}"
+    },
     "published": {
         "asksPublic": "{coworker} wants anyone with the link to open it",
         "keepPrivate": "Keep private",

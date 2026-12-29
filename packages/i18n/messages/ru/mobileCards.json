@@ -119,6 +119,11 @@
         "boxDatabase": "База данных Box",
         "empty": "В этой таблице пока нет строк."
     },
+    "conversationLink": {
+        "open": "Открыть",
+        "archived": "В архиве",
+        "withCoworker": "С {name} · {when}"
+    },
     "published": {
         "asksPublic": "{coworker} хочет, чтобы страница открывалась всем, у кого есть ссылка",
         "keepPrivate": "Оставить закрытой",

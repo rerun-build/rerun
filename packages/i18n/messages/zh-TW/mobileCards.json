@@ -119,6 +119,11 @@
         "boxDatabase": "Box 資料庫",
         "empty": "該資料表目前沒有資料列。"
     },
+    "conversationLink": {
+        "open": "開啟",
+        "archived": "已封存",
+        "withCoworker": "與 {name} · {when}"
+    },
     "published": {
         "asksPublic": "{coworker} 希望任何擁有連結的人都能開啟",
         "keepPrivate": "保持私人",

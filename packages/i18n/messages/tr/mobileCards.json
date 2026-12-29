@@ -119,6 +119,11 @@
         "boxDatabase": "Box veritabanı",
         "empty": "Bu tabloda henüz satır yok."
     },
+    "conversationLink": {
+        "open": "Aç",
+        "archived": "Arşivlendi",
+        "withCoworker": "{name} ile · {when}"
+    },
     "published": {
         "asksPublic": "{coworker}, bağlantıya sahip herkesin açabilmesini istiyor",
         "keepPrivate": "Gizli tut",

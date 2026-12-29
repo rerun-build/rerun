@@ -1,5 +1,6 @@
-import { chatCardOf, connectCardOf, eventCardOf, FOREMAN_AGENT_ID, hitlKindOf, isSubRunLive, pairSubRuns, parseForkedFrom, parseHitlReply, parseCallEnd, parseInstallMessage, parseJobEnd, parseMeetingWake, parseScheduledRun, parseTriggerPayload, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, isToolPart, readCompactionData, messageText, skillProposalIdOf, startedMeetingOf, meetingNeedsMachineOf, SUB_RUN_TOOL_NAMES, toolActivityOf, toolGestureOf, toolLabelOf, toolNameOf, type CallEnd, type ConversationMessageMetadata, type ForkedFrom, type JobEnd, type MessageFeedbackRating, type PaidTurnSources, type PublishCard, type TriggerPayload } from '@rerun/contracts'
+import { chatCardOf, connectCardOf, conversationLinksOf, eventCardOf, FOREMAN_AGENT_ID, hitlKindOf, isSubRunLive, pairSubRuns, parseForkedFrom, parseHitlReply, parseCallEnd, parseInstallMessage, parseJobEnd, parseMeetingWake, parseScheduledRun, parseTriggerPayload, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, isToolPart, readCompactionData, messageText, skillProposalIdOf, startedMeetingOf, meetingNeedsMachineOf, SUB_RUN_TOOL_NAMES, toolActivityOf, toolGestureOf, toolLabelOf, toolNameOf, type CallEnd, type ConversationMessageMetadata, type ForkedFrom, type JobEnd, type MessageFeedbackRating, type PaidTurnSources, type PublishCard, type TriggerPayload } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
+import { router } from 'expo-router'
 import { memo } from 'react'
 import { View } from 'react-native'
 import { useTranslations } from 'use-intl'
@@ -12,6 +13,7 @@ import { spacing } from '@/theme/tokens'
 
 import { AgentPickerCard, readAgentPicks } from './cards/AgentPickerCard'
 import { ConnectCardView } from './cards/ConnectCards'
+import { ConversationLinkCardView } from './cards/ConversationLinkCardView'
 import { EventCardView } from './cards/EventCardView'
 import { PublishedCardView } from './cards/PublishedCardView'
 import { SkillProposalRow } from './cards/SkillProposalRow'
@@ -274,6 +276,11 @@ function MessageViewContent({ message, isLastAssistant, carriesCoworker = isLast
         const needsMachine = meetingNeedsMachineOf(part)
         if (needsMachine) {
             addBlock({ key: `m${index}`, node: <MeetingNeedsMachineView requiredSize={needsMachine.requiredSize} /> }, index)
+            return
+        }
+        const links = conversationLinksOf(part)
+        if (links) {
+            addBlock({ key: `l${index}`, node: <ConversationLinkCardView links={links} onOpen={link => (link.coworker ? router.push({ pathname: '/chat/[id]', params: { id: link.id, to: link.coworker.agentId } }) : onOpenThread?.(link.id))} /> }, index)
             return
         }
         const event = eventCardOf(part)

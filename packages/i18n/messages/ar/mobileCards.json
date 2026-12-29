@@ -119,6 +119,11 @@
         "boxDatabase": "قاعدة بيانات Box",
         "empty": "لا توجد صفوف في هذا الجدول بعد."
     },
+    "conversationLink": {
+        "open": "فتح",
+        "archived": "مؤرشفة",
+        "withCoworker": "مع {name} · {when}"
+    },
     "published": {
         "asksPublic": "يريد {coworker} أن يتمكن أي شخص لديه الرابط من فتحه",
         "keepPrivate": "إبقاؤه خاصًا",

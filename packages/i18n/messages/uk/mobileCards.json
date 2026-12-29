@@ -119,6 +119,11 @@
         "boxDatabase": "База даних Box",
         "empty": "У цій таблиці ще немає рядків."
     },
+    "conversationLink": {
+        "open": "Відкрити",
+        "archived": "В архіві",
+        "withCoworker": "З {name} · {when}"
+    },
     "published": {
         "asksPublic": "{coworker} хоче, щоб посилання міг відкрити будь-хто",
         "keepPrivate": "Залишити приватним",

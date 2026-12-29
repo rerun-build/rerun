@@ -119,6 +119,11 @@
         "boxDatabase": "Boxのデータベース",
         "empty": "このテーブルにはまだ行がありません。"
     },
+    "conversationLink": {
+        "open": "開く",
+        "archived": "アーカイブ済み",
+        "withCoworker": "{name}との会話 · {when}"
+    },
     "published": {
         "asksPublic": "{coworker}が、リンクを知っている全員が開けるようにしたいと求めています",
         "keepPrivate": "非公開のままにする",

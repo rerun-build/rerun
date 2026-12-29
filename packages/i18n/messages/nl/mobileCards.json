@@ -119,6 +119,11 @@
         "boxDatabase": "Database van de Box",
         "empty": "Deze tabel heeft nog geen rijen."
     },
+    "conversationLink": {
+        "open": "Openen",
+        "archived": "Gearchiveerd",
+        "withCoworker": "Met {name} · {when}"
+    },
     "published": {
         "asksPublic": "{coworker} wil dat iedereen met de link het kan openen",
         "keepPrivate": "Privé houden",
