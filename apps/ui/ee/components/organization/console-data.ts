@@ -1,6 +1,7 @@
 import type { OrganizationCredit } from '@/ee/services/organization-credit.service'
 import type { OrganizationDomain } from '@/ee/services/organization-domains.service'
-import type { EmailDomainProblem, OrganizationEmailDomain } from '@/ee/services/organization-email-domain.service'
+import type { EmailDomainProblem } from '@rerun/contracts'
+import type { OrganizationEmailDomain } from '@/ee/services/organization-email-domain.service'
 import type { DomainProblem } from '@/ee/lib/organizations/domain-state'
 import type { OrganizationTeam } from '@/ee/services/organization-team.service'
 import type { OrganizationWorkspaceDetail, OrganizationWorkspaceSummary } from '@/ee/services/organization-workspaces.service'

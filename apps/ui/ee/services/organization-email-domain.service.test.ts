@@ -16,8 +16,9 @@ vi.mock('@rerun/cloud/senders', async importOriginal => {
 })
 vi.mock('@/lib/email/client', async importOriginal => ({ ...(await importOriginal<object>()), getResendDomainsClient: () => mocks.resend }))
 
-const { checkOrganizationEmailDomain, checkOrganizationEmailDomains, nextEmailDomainState, readOrganizationEmailDomain, releaseOrganizationEmailDomain, removeOrganizationEmailDomain, setOrganizationEmailDomain } = await import('./organization-email-domain.service')
+const { checkOrganizationEmailDomain, checkOrganizationEmailDomains, readOrganizationEmailDomain, releaseOrganizationEmailDomain, removeOrganizationEmailDomain, setOrganizationEmailDomain } = await import('./organization-email-domain.service')
 const { forgetOrganizationBrands, organizationBrandOfWorkspace } = await import('./organization-brand.service')
+const { nextEmailDomainState } = await import('./email-domain-lifecycle')
 const { CLIENT } = await import('@/ee/test/organization-world')
 
 const DOMAIN = 'mail.nordlys.no'
@@ -72,7 +73,7 @@ beforeEach(() => {
     refuse = null
     mocks.resend = fakeResend()
     // The defaults of the table, which the fake database does not hold.
-    world = organizationWorld({ organization_email_domains: [] }, (table, calls) => {
+    world = organizationWorld({ organization_email_domains: [], workspace_email_domains: [] }, (table, calls) => {
         const insert = calls.find(call => call.method === 'insert')
         if (table === 'organization_email_domains' && insert) Object.assign(insert.args[0] as object, { last_checked_at: null, verified_at: null, problem: null, created_at: new Date().toISOString() })
     })

@@ -5369,6 +5369,53 @@ export type Database = {
           },
         ]
       }
+      workspace_email_domains: {
+        Row: {
+          created_at: string
+          domain: string
+          id: string
+          last_checked_at: string | null
+          problem: string | null
+          records: Json
+          resend_domain_id: string
+          status: string
+          verified_at: string | null
+          workspace_id: number
+        }
+        Insert: {
+          created_at?: string
+          domain: string
+          id?: string
+          last_checked_at?: string | null
+          problem?: string | null
+          records?: Json
+          resend_domain_id: string
+          status?: string
+          verified_at?: string | null
+          workspace_id: number
+        }
+        Update: {
+          created_at?: string
+          domain?: string
+          id?: string
+          last_checked_at?: string | null
+          problem?: string | null
+          records?: Json
+          resend_domain_id?: string
+          status?: string
+          verified_at?: string | null
+          workspace_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "workspace_email_domains_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: true
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       workspace_getting_started: {
         Row: {
           done_at: string

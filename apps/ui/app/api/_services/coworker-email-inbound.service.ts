@@ -1,5 +1,6 @@
 import 'server-only'
 
+import { workspacesOfCoworkerDomains } from '@rerun/cloud/coworker-domain.server'
 import { organizationsOfCoworkerDomains } from '@rerun/cloud/organizations.server'
 import { htmlToText, readCapped, reportBestEffortFailure } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
@@ -66,9 +67,13 @@ type FiledAttachment = { name: string; contentType: string | null; size: number 
 
 type CoworkerAddress = { localPart: string; domain: string; address: string }
 
-// Every address the mail was sent to on a domain coworkers have theirs on, and the organization each of
-// those domains is the own one of.
-async function coworkerAddressesOf(event: ReceivedEvent): Promise<{ addresses: CoworkerAddress[]; organizationOf: Map<string, string> }> {
+// Who each domain of their own belongs to: an organization's reaches its workspaces only, a
+// workspace's that workspace only.
+type DomainOwners = { organizationOf: Map<string, string>; workspaceOf: Map<string, number> }
+
+// Every address the mail was sent to on a domain coworkers have theirs on, and who owns each of those
+// domains that is not shared.
+async function coworkerAddressesOf(event: ReceivedEvent): Promise<{ addresses: CoworkerAddress[]; owners: DomainOwners }> {
     const sentTo = event.received_for?.length ? event.received_for : [...(event.to ?? []), ...(event.cc ?? [])]
     const split = new Map<string, CoworkerAddress>()
     for (const sent of sentTo) {
@@ -76,14 +81,21 @@ async function coworkerAddressesOf(event: ReceivedEvent): Promise<{ addresses: C
         if (parts) split.set(`${parts.localPart}@${parts.domain}`, { ...parts, address: `${parts.localPart}@${parts.domain}` })
     }
     const shared = new Set(sharedCoworkerEmailDomains())
-    const organizationOf = await organizationsOfCoworkerDomains([...new Set([...split.values()].map(address => address.domain).filter(domain => !shared.has(domain)))])
-    return { addresses: [...split.values()].filter(address => shared.has(address.domain) || organizationOf.has(address.domain)), organizationOf }
+    const ownDomains = [...new Set([...split.values()].map(address => address.domain).filter(domain => !shared.has(domain)))]
+    const [organizationOf, workspaceOf] = await Promise.all([organizationsOfCoworkerDomains(ownDomains), workspacesOfCoworkerDomains(ownDomains)])
+    return { addresses: [...split.values()].filter(address => shared.has(address.domain) || organizationOf.has(address.domain) || workspaceOf.has(address.domain)), owners: { organizationOf, workspaceOf } }
 }
 
-// The address a coworker was written at. An organization's own domain reaches its workspaces only.
-function addressOfRecipient(agent: Recipient, addresses: CoworkerAddress[], organizationOf: Map<string, string>, organizationOfWorkspace: Map<number, string | null>): string | null {
-    const organization = organizationOfWorkspace.get(agent.workspace_id) ?? null
-    return addresses.find(address => address.localPart === agent.email_local_part && (!organizationOf.has(address.domain) || organizationOf.get(address.domain) === organization))?.address ?? null
+function reaches(address: CoworkerAddress, agent: Recipient, { organizationOf, workspaceOf }: DomainOwners, organizationOfWorkspace: Map<number, string | null>): boolean {
+    const workspace = workspaceOf.get(address.domain)
+    if (workspace !== undefined) return workspace === agent.workspace_id
+    const organization = organizationOf.get(address.domain)
+    return organization === undefined || organization === (organizationOfWorkspace.get(agent.workspace_id) ?? null)
+}
+
+// The address a coworker was written at.
+function addressOfRecipient(agent: Recipient, addresses: CoworkerAddress[], owners: DomainOwners, organizationOfWorkspace: Map<number, string | null>): string | null {
+    return addresses.find(address => address.localPart === agent.email_local_part && reaches(address, agent, owners, organizationOfWorkspace))?.address ?? null
 }
 
 async function organizationsOfWorkspaces(supabase: Client, workspaceIds: number[]): Promise<Map<number, string | null>> {
@@ -213,14 +225,14 @@ async function deliverTo(supabase: Client, agent: Recipient, ownAddress: string,
 // waking the others twice.
 export async function handleReceivedEmail(supabase: Client, event: ReceivedEvent): Promise<{ failed: boolean }> {
     if (!coworkerEmailDomain()) return { failed: false }
-    const { addresses, organizationOf } = await coworkerAddressesOf(event)
+    const { addresses, owners } = await coworkerAddressesOf(event)
     if (addresses.length === 0) return { failed: false }
     const { data: agents, error } = await selectMany(supabase, 'agents', RECIPIENT_COLUMNS, { email_local_part: [...new Set(addresses.map(address => address.localPart))] })
     if (error) throw new Error(`Failed to read the coworkers a mail was sent to: ${error.message}`)
     if (!agents?.length) return { failed: false }
-    const organizationOfWorkspace = organizationOf.size > 0 ? await organizationsOfWorkspaces(supabase, [...new Set(agents.map(agent => agent.workspace_id))]) : new Map<number, string | null>()
+    const organizationOfWorkspace = owners.organizationOf.size > 0 ? await organizationsOfWorkspaces(supabase, [...new Set(agents.map(agent => agent.workspace_id))]) : new Map<number, string | null>()
     const recipients = agents.flatMap(agent => {
-        const ownAddress = addressOfRecipient(agent, addresses, organizationOf, organizationOfWorkspace)
+        const ownAddress = addressOfRecipient(agent, addresses, owners, organizationOfWorkspace)
         return ownAddress ? [{ agent, ownAddress }] : []
     })
     if (recipients.length === 0) return { failed: false }

@@ -1,6 +1,7 @@
 import 'server-only'
 
 import { randomInt } from 'node:crypto'
+import { verifiedWorkspaceCoworkerDomain } from '@rerun/cloud/coworker-domain.server'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { isAllowedLocalPart, isWhiteLabel, localPartFromName, settledLocalPart, slugify, typedLocalPart, type CoworkerAddressCheck } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
@@ -22,17 +23,19 @@ const SUFFIX_ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789'
 const ALLOCATION_ATTEMPTS = 5
 
 // An organization's clients never read Rerun's name: its coworkers are on its own domain, else on the
-// one its emails share, else have no address.
+// one its emails share, else have no address. Any other workspace's are on the domain it verified for
+// them, else on the shared one.
 export async function coworkerEmailDomainOf(workspaceId: number): Promise<string | null> {
     const domain = coworkerEmailDomain()
     if (!domain) return null
     const brand = await workspaceBrand(workspaceId)
-    if (!isWhiteLabel(brand)) return domain
+    if (!isWhiteLabel(brand)) return (await verifiedWorkspaceCoworkerDomain(workspaceId)) ?? domain
     return brand.coworkerEmailDomain ?? sharedOrganizationEmailDomain()
 }
 
 // Where a mail to a coworker is taken without asking whose it is: the domains every workspace's
-// addresses were ever given on. An organization's own domain reaches its workspaces only.
+// addresses were ever given on. An organization's or a workspace's own domain reaches its own
+// workspaces only.
 export function sharedCoworkerEmailDomains(): string[] {
     return [coworkerEmailDomain(), sharedOrganizationEmailDomain()].filter(domain => domain !== null)
 }

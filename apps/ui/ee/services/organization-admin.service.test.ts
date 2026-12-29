@@ -16,6 +16,7 @@ const mocks = vi.hoisted(() => ({
     retrieveSubscription: vi.fn(),
     updateSubscription: vi.fn(),
     revokeComputers: vi.fn(async () => {}),
+    releaseDomain: vi.fn(async () => {}),
 }))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: vi.fn() }))
@@ -32,6 +33,7 @@ vi.mock('@/lib/apps/lifecycle', () => ({ syncWorkspaceAppsSafely: vi.fn() }))
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOriginal<object>()), stripe: { subscriptions: { list: mocks.subscriptions, retrieve: mocks.retrieveSubscription, update: mocks.updateSubscription } } }))
 vi.mock('@/ee/lib/billing/stop-billing', () => ({ stopBilling: vi.fn() }))
 vi.mock('@/trigger/sync-agent-activation', () => ({ requestAgentActivationSync: mocks.sync }))
+vi.mock('@/ee/services/workspace-email-domain.service', () => ({ releaseWorkspaceCoworkerDomain: mocks.releaseDomain }))
 
 const { addOrganizationOwner, attachRefusal, attachWorkspace, createOrganization, detachWorkspace, findAttachableWorkspaces, listOrganizations, rerunOrganizationContext, updateOrganization } = await import('./organization-admin.service')
 const { adjustOrganizationCredit, allocateOrganizationCredit, purchaseOrganizationCredit } = await import('./organization-credit.service')
@@ -272,6 +274,7 @@ describe('attaching a workspace', () => {
         })
         expect(world.rows('workspace_members').filter(row => row.workspace_id === DIRECT)).toEqual([expect.objectContaining({ user_id: DIRECT_ADMIN, role: 'admin', organization_staff: false })])
         expect(mocks.restore).toHaveBeenCalledExactlyOnceWith(DIRECT)
+        expect(mocks.releaseDomain).toHaveBeenCalledExactlyOnceWith(expect.anything(), DIRECT)
     })
 
     it('arrives with no Pro apps account given, whatever it bought on its plan', async () => {

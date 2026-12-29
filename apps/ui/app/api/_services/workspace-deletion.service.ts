@@ -12,6 +12,7 @@ import { AppError, type ErrorCode } from '@/lib/i18n/action-error'
 import { DEFAULT_WORKSPACE_NAME } from '@/lib/naming/workspace-name'
 import { selectAll, selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { destroyWorkspaceMachine } from '@rerun/cloud/account'
+import { releaseWorkspaceCoworkerDomain } from '@rerun/cloud/coworker-domain.server'
 
 type Client = SupabaseClient<Database>
 type WorkspaceUpdate = Database['public']['Tables']['workspaces']['Update']
@@ -38,6 +39,7 @@ export async function shutDownWorkspace(supabase: Client, workspace: { id: numbe
     if (billingError) throw new Error(billingError)
     await syncWorkspaceAppsSafely(supabase, workspace.id, { uninstall: true })
     await destroyWorkspaceMachine(workspace.id)
+    await releaseWorkspaceCoworkerDomain(workspace.id)
 }
 
 // The people, then the rows. An organization's workspace is only deleted by its organization, a

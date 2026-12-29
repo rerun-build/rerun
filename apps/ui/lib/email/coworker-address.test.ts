@@ -5,9 +5,11 @@ import { RERUN_BRAND, type Brand } from '@rerun/contracts'
 import { fakeSupabase, writeMethodOf } from '@/test/supabase-fake'
 
 const brand = vi.hoisted(() => ({ current: null as Brand | null }))
+const workspaceDomain = vi.hoisted(() => ({ verified: null as string | null }))
 
 vi.mock('server-only', () => ({}))
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: async () => brand.current ?? RERUN_BRAND }))
+vi.mock('@rerun/cloud/coworker-domain.server', () => ({ verifiedWorkspaceCoworkerDomain: async () => workspaceDomain.verified }))
 vi.mock('@/lib/email/client', () => ({ TRANSACTIONAL_FROM: 'Rerun <hey@notifications.rerun.build>', MARKETING_FROM: 'Rerun <hey@marketing.rerun.build>', NEWSLETTER_FROM: 'Rerun <news@marketing.rerun.build>', REPLY_TO: 'help@rerun.build' }))
 
 const { coworkerAddressAvailability, coworkerEmailDomainOf, ensureCoworkerAddress, isAddressTaken, pickedCoworkerAddress, splitAddress } = await import('./coworker-address')
@@ -20,6 +22,7 @@ beforeEach(() => {
     vi.stubEnv('COWORKER_EMAIL_DOMAIN', 'Rerun.Email')
     vi.stubEnv('ORGANIZATION_EMAIL_FROM_DOMAIN', 'teamhq.cloud')
     brand.current = null
+    workspaceDomain.verified = null
 })
 afterEach(() => vi.unstubAllEnvs())
 
@@ -58,6 +61,13 @@ describe('ensureCoworkerAddress', () => {
 describe('the domain of a workspace’s coworkers', () => {
     it('is Rerun’s for a workspace of Rerun', async () => {
         expect(await coworkerEmailDomainOf(7)).toBe('rerun.email')
+    })
+
+    it('is the one the workspace verified for its coworkers, keeping the part before the @', async () => {
+        workspaceDomain.verified = 'agents.acme.com'
+        expect(await coworkerEmailDomainOf(7)).toBe('agents.acme.com')
+        const db = fakeSupabase(() => ({ data: { ...ROW, email_local_part: 'nora.k7f2' } }))
+        expect((await ensureCoworkerAddress(db.client, 'agent-1'))?.address).toBe('nora.k7f2@agents.acme.com')
     })
 
     it('is an organization’s own once verified, else the one its emails share, never Rerun’s', async () => {

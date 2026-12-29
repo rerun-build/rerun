@@ -16,6 +16,7 @@ import { clearGivenSlots } from '@/ee/services/organization-pro-apps.service'
 import { keepPushedRoles, pushOrganizationRolesInto } from '@/ee/services/organization-roles.service'
 import { removeStaffFromWorkspace } from '@/ee/services/organization-staff.service'
 import { inviteTeamMember, revokeTeamInvitation, setTeamMemberRole } from '@/ee/services/organization-team.service'
+import { releaseWorkspaceCoworkerDomain } from '@/ee/services/workspace-email-domain.service'
 import { assertMachineIdle } from '@/app/api/_services/workspace-deletion.service'
 import { assertStillAllowed, countActiveWorkspaces, limitReached, startRunning } from '@/ee/services/organization-workspaces.service'
 import { ownsEmail } from '@/lib/auth/account-emails'
@@ -323,6 +324,9 @@ export async function attachWorkspace(ctx: OrganizationContext, workspaceId: num
         throw err
     }
     await clearGivenSlots(supabase, workspaceId)
+    // Its coworkers now take the organization's domain, which may be this very one: left in place, it
+    // would stay on Resend with nothing to remove it from.
+    await releaseWorkspaceCoworkerDomain(supabase, workspaceId).catch(err => console.error('[organizations] the coworkers’ domain of an attached workspace was not released', { workspaceId, err }))
     // A larger machine it brings along joins the bill, from the next invoice.
     await resyncOrganizationItems(supabase, organization.id)
     await startRunning(before)

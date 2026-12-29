@@ -13,6 +13,8 @@ export const isSubscriptionEntitled = (_status: string | null | undefined): bool
 export const isMachineEntitled = (_status: string | null | undefined): boolean => true
 export const isPaidSubscription = (_status: string | null | undefined): boolean => true
 export const isWorkspaceApiEntitled = (_workspace: WorkspacePlan): boolean => true
+// The install puts every coworker on the domain it chose (COWORKER_EMAIL_DOMAIN): no workspace has its own.
+export const coworkerDomainOffer = (_workspace: { plan: string | null; subscription_status: string | null; organization_id: string | null }): 'none' | 'locked' | 'open' => 'none'
 // No store bills a plan on a self-hosted install.
 export const isStoreBilled: (workspace: { billing_provider: string | null; subscription_status: string | null } | null | undefined) => boolean = () => false
 // Nothing is ever billed here, so nothing is ever paused for want of a bill.

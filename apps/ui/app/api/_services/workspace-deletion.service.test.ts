@@ -8,9 +8,11 @@ const mocks = vi.hoisted(() => ({
     uninstallApps: vi.fn(async () => {}),
     destroy: vi.fn(async () => {}),
     stillCharges: vi.fn(async () => false),
+    releaseDomain: vi.fn(async () => {}),
 }))
 vi.mock('@rerun/cloud/account', () => ({ destroyWorkspaceMachine: mocks.destroy, subscriptionStillCharges: mocks.stillCharges }))
 vi.mock('@rerun/cloud/organizations.server', () => ({ leaveOrganizations: vi.fn() }))
+vi.mock('@rerun/cloud/coworker-domain.server', () => ({ releaseWorkspaceCoworkerDomain: mocks.releaseDomain }))
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_ENTITLEMENTS }))
 vi.mock('@/app/api/_services/remote-computers.service', () => ({ revokeMemberComputers: vi.fn(async () => {}) }))
 vi.mock('@/lib/apps/lifecycle', () => ({ syncWorkspaceAppsSafely: mocks.uninstallApps }))
@@ -75,6 +77,7 @@ describe('deleting a workspace of a personal account', () => {
         expect(world.rows('spaces').some(row => row.workspace_id === CLIP)).toBe(false)
         expect(mocks.stopBilling).toHaveBeenCalledExactlyOnceWith('cus_clip')
         expect(mocks.destroy).toHaveBeenCalledExactlyOnceWith(CLIP)
+        expect(mocks.releaseDomain).toHaveBeenCalledExactlyOnceWith(CLIP)
     })
 
     it('lands them on their other workspace', async () => {
@@ -111,6 +114,7 @@ describe('deleting a workspace of a personal account', () => {
         await expect(deletePersonalWorkspace(ctx(), 'clip work')).rejects.toMatchObject({ code: 'workspaceDeletionRenews' })
         expect(workspace(CLIP)).toMatchObject({ subscription_status: 'active' })
         expect(mocks.destroy).not.toHaveBeenCalled()
+        expect(mocks.releaseDomain).not.toHaveBeenCalled()
     })
 })
 

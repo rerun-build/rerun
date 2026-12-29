@@ -10,10 +10,13 @@ const engine = vi.hoisted(() => ({
 }))
 // The coworkers' domains organizations verified, and the organization of each workspace.
 const organizations = vi.hoisted(() => ({ ofDomain: new Map<string, string>(), ofWorkspace: new Map<number, string>() }))
+// The coworkers' domains workspaces outside any organization verified.
+const workspaceDomains = vi.hoisted(() => ({ ofDomain: new Map<string, number>() }))
 const mail = vi.hoisted(() => ({ verified: true, from: 'Jane Doe <jane@acme.com>', headers: {} as Record<string, string> }))
 
 vi.mock('server-only', () => ({}))
 vi.mock('@rerun/cloud/organizations.server', () => ({ organizationsOfCoworkerDomains: async (domains: string[]) => new Map([...organizations.ofDomain].filter(([domain]) => domains.includes(domain))) }))
+vi.mock('@rerun/cloud/coworker-domain.server', () => ({ workspacesOfCoworkerDomains: async (domains: string[]) => new Map([...workspaceDomains.ofDomain].filter(([domain]) => domains.includes(domain))) }))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ getWorkspaceConnection: async () => ({ baseUrl: 'http://engine', apiKey: 'k' }) }))
 vi.mock('@/app/api/_services/member-emails.service', () => ({ memberIdsByEmail: async () => new Map([['jane@acme.com', 'user-jane']]) }))
 vi.mock('@/lib/apps/connections', () => ({ claimQuota: async () => true }))
@@ -76,6 +79,7 @@ beforeEach(() => {
     vi.stubEnv('ORGANIZATION_EMAIL_FROM_DOMAIN', 'teamhq.cloud')
     organizations.ofDomain = new Map([['agents.nordlys.no', 'org-nordlys'], ['agents.havre.fr', 'org-havre']])
     organizations.ofWorkspace = new Map()
+    workspaceDomains.ofDomain = new Map([['agents.acme.com', 7], ['mail.rival.io', 8]])
     vi.stubGlobal('fetch', vi.fn(async () => new Response(ICS)))
     engine.fires.length = 0
     engine.outcomes.length = 0
@@ -239,6 +243,18 @@ describe('a mail to a coworker’s address', () => {
         await handleReceivedEmail(world([nora()]).client, { ...EVENT, to: ['nora.k7f2@agents.havre.fr'] })
         organizations.ofWorkspace.clear()
         await handleReceivedEmail(world([nora()]).client, { ...EVENT, email_id: 'email-2', to: ['nora.k7f2@agents.nordlys.no'] })
+        expect(engine.fires).toHaveLength(0)
+    })
+
+    it('reaches a coworker at the domain its workspace verified, and at the address it had before', async () => {
+        for (const [id, to] of [['email-own', 'nora.k7f2@agents.acme.com'], ['email-before', 'nora.k7f2@rerun.email']]) {
+            await handleReceivedEmail(world([nora()]).client, { ...EVENT, email_id: id, to: [to] })
+        }
+        expect(engine.fires.map(fire => JSON.parse(fire.payload.body).to)).toEqual(['nora.k7f2@agents.acme.com', 'nora.k7f2@rerun.email'])
+    })
+
+    it('never lets another workspace’s domain reach a coworker', async () => {
+        await handleReceivedEmail(world([nora()]).client, { ...EVENT, to: ['nora.k7f2@mail.rival.io'] })
         expect(engine.fires).toHaveLength(0)
     })
 

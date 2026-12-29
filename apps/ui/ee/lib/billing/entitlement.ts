@@ -69,3 +69,11 @@ export function isPausedAt(workspace: WorkspacePause, now: Date): boolean {
     if (!workspace.pause_starts_at || !workspace.pause_ends_at) return false
     return Date.parse(workspace.pause_starts_at) <= now.getTime() && now.getTime() < Date.parse(workspace.pause_ends_at)
 }
+
+// Whether a workspace may put its coworkers' addresses on a domain of its own: once its plan has been
+// paid for, or bought for life. A trial could otherwise send from any domain it verifies and leave. A
+// workspace an organization runs is on the organization's domain, set in its console.
+export function coworkerDomainOffer(workspace: { plan: string | null; subscription_status: string | null; organization_id: string | null }): 'none' | 'locked' | 'open' {
+    if (workspace.organization_id) return 'none'
+    return isLifetimePlan(workspace) || isPaidSubscription(workspace.subscription_status) ? 'open' : 'locked'
+}
