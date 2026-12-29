@@ -85,7 +85,8 @@ export function Timeline({ steps }: { steps: TimelineStep[] }) {
     )
 }
 
-export function IntervalToggle({ value, onChange, disabled }: { value: BillingInterval; onChange: (value: BillingInterval) => void; disabled?: boolean }) {
+// `yearlyBadge`: what the yearly option wins, the plan's discount unless the offer says otherwise.
+export function IntervalToggle({ value, onChange, disabled, yearlyBadge }: { value: BillingInterval; onChange: (value: BillingInterval) => void; disabled?: boolean; yearlyBadge?: string }) {
     const t = useTranslations('billing.parts.interval')
     return (
         <Segmented
@@ -102,7 +103,7 @@ export function IntervalToggle({ value, onChange, disabled }: { value: BillingIn
                         <>
                             {t('yearly')}
                             <Badge size="xs" tone="green">
-                                -{yearlyDiscountPercent()}%
+                                {yearlyBadge ?? `-${yearlyDiscountPercent()}%`}
                             </Badge>
                         </>
                     ),

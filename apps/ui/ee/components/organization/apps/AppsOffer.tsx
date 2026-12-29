@@ -1,7 +1,8 @@
 'use client'
 
-import { PACK_PLATFORMS, WHITE_LABEL_APPS_PACKS, WHITE_LABEL_APPS_SETUP_CENTS, WHITE_LABEL_APPS_YEARLY_CENTS, type Brand } from '@rerun/contracts'
+import { PACK_PLATFORMS, WHITE_LABEL_APPS_COMMITMENT_MONTHS, WHITE_LABEL_APPS_PACKS, WHITE_LABEL_APPS_SETUP_CENTS, whiteLabelAppsPriceCents, type BillingInterval, type Brand } from '@rerun/contracts'
 import { BorderBeam } from '@rerun/ui'
+import { MOTION } from '@rerun/ui/motion'
 import { Badge, GlassStatus, RadioDot, useClientValue, useResolvedIsMobile } from '@rerun/ui/primitives'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
@@ -10,7 +11,7 @@ import { useState, type ReactNode } from 'react'
 import { AppStoreLogo, GooglePlayLogo, PlatformLogo, WindowsLogo } from '@/components/brand/PlatformLogo'
 import { PanelGround } from '@/components/onboarding/panels/PanelGround'
 import { Button } from '@/components/ui/button'
-import { UsdFlow } from '@/ee/components/dialogs/billing/parts'
+import { IntervalToggle, UsdFlow } from '@/ee/components/dialogs/billing/parts'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
 
@@ -25,7 +26,7 @@ export type AppsOfferProps = {
     manual: boolean
     blockReason?: string
     pending: AppsPack | null
-    onBuy: (pack: AppsPack) => void
+    onBuy: (pack: AppsPack, interval: BillingInterval) => void
 }
 
 // One easing for every part of the price panel that changes with the offer picked.
@@ -34,7 +35,9 @@ const SWAP = { duration: 0.28, ease: [0.22, 1, 0.36, 1] } as const
 // Tailwind's `md:` starts at 768px.
 const BELOW_MD = '(max-width: 767.98px)'
 
-const SAVED_CENTS =WHITE_LABEL_APPS_YEARLY_CENTS.mobile + WHITE_LABEL_APPS_YEARLY_CENTS.desktop - WHITE_LABEL_APPS_YEARLY_CENTS.pack
+function savedCents(interval: BillingInterval): number {
+    return whiteLabelAppsPriceCents('mobile', interval) + whiteLabelAppsPriceCents('desktop', interval) - whiteLabelAppsPriceCents('pack', interval)
+}
 
 export function AppsOffer(props: AppsOfferProps) {
     return (
@@ -103,9 +106,13 @@ function Offers({ manual, blockReason, pending, onBuy }: AppsOfferProps) {
     const t = useTranslations('organization.apps.offer')
     const money = useMoney()
     const [chosen, setChosen] = useState<AppsPack>('pack')
+    const [interval, setBillingInterval] = useState<BillingInterval>('yearly')
     return (
         <section className="space-y-5">
-            <h2 className="text-2xl font-medium tracking-tight">{t('choose')}</h2>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 className="text-2xl font-medium tracking-tight">{t('choose')}</h2>
+                <IntervalToggle value={interval} onChange={setBillingInterval} yearlyBadge={t('setupOffered')} />
+            </div>
             <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                 <div role="radiogroup" aria-label={t('choose')} className="space-y-2">
                     {WHITE_LABEL_APPS_PACKS.map(pack => {
@@ -117,11 +124,11 @@ function Offers({ manual, blockReason, pending, onBuy }: AppsOfferProps) {
                                 <span className="min-w-0 flex-1 space-y-1.5">
                                     <span className={cn('flex flex-wrap items-center gap-2 font-medium', selected ? 'text-foreground' : 'text-muted-foreground')}>
                                         {t(`packs.${pack}`)}
-                                        {pack === 'pack' && <SaveBadge />}
+                                        {pack === 'pack' && <SaveBadge interval={interval} />}
                                     </span>
                                     <PlatformLogos platforms={PACK_PLATFORMS[pack]} />
                                 </span>
-                                <span className="shrink-0 text-sm tabular-nums">{money(WHITE_LABEL_APPS_YEARLY_CENTS[pack])}</span>
+                                <span className="shrink-0 text-sm tabular-nums">{t(interval === 'monthly' ? 'pricePerMonth' : 'pricePerYear', { amount: money(whiteLabelAppsPriceCents(pack, interval)) })}</span>
                             </button>
                         )
                     })}
@@ -134,8 +141,8 @@ function Offers({ manual, blockReason, pending, onBuy }: AppsOfferProps) {
                             </motion.p>
                         </AnimatePresence>
                         <p className="mt-1 text-4xl font-medium tracking-tight tabular-nums">
-                            <UsdFlow cents={WHITE_LABEL_APPS_YEARLY_CENTS[chosen]} />
-                            <span className="ms-1.5 text-base font-normal tracking-normal text-muted-foreground">{t('perYear')}</span>
+                            <UsdFlow cents={whiteLabelAppsPriceCents(chosen, interval)} />
+                            <span className="ms-1.5 text-base font-normal tracking-normal text-muted-foreground">{t(interval === 'monthly' ? 'perMonth' : 'perYear')}</span>
                         </p>
                     </div>
                     <ul>
@@ -151,11 +158,25 @@ function Offers({ manual, blockReason, pending, onBuy }: AppsOfferProps) {
                         </AnimatePresence>
                         <motion.li layout transition={SWAP} className="flex items-center gap-3 text-sm text-muted-foreground">
                             <GlassStatus size="xs" />
-                            {t.rich('setup', { amount: money(WHITE_LABEL_APPS_SETUP_CENTS), strike: chunks => <s>{chunks}</s> })}
+                            <AnimatePresence mode="popLayout" initial={false}>
+                                <motion.span key={interval} {...MOTION.fade}>
+                                    {interval === 'monthly' ? t('setupOnce', { amount: money(WHITE_LABEL_APPS_SETUP_CENTS[chosen]) }) : t.rich('setup', { amount: money(WHITE_LABEL_APPS_SETUP_CENTS[chosen]), strike: chunks => <s>{chunks}</s> })}
+                                </motion.span>
+                            </AnimatePresence>
                         </motion.li>
+                        <AnimatePresence initial={false}>
+                            {interval === 'monthly' && (
+                                <motion.li key="commitment" {...MOTION.collapse} className="overflow-hidden">
+                                    <span className="flex items-center gap-3 pt-3 text-sm text-muted-foreground">
+                                        <GlassStatus size="xs" />
+                                        {t('commitment', { months: WHITE_LABEL_APPS_COMMITMENT_MONTHS })}
+                                    </span>
+                                </motion.li>
+                            )}
+                        </AnimatePresence>
                     </ul>
                     <TooltipDisabledReason reason={blockReason}>
-                        <Button size="lg" className="mt-auto w-full" disabled={!!blockReason || (pending !== null && pending !== chosen)} loading={pending === chosen} onClick={() => onBuy(chosen)}>
+                        <Button size="lg" className="mt-auto w-full" disabled={!!blockReason || (pending !== null && pending !== chosen)} loading={pending === chosen} onClick={() => onBuy(chosen, interval)}>
                             {t(manual ? 'ask' : 'buy')}
                         </Button>
                     </TooltipDisabledReason>
@@ -165,12 +186,12 @@ function Offers({ manual, blockReason, pending, onBuy }: AppsOfferProps) {
     )
 }
 
-function SaveBadge() {
+function SaveBadge({ interval }: { interval: BillingInterval }) {
     const t = useTranslations('organization.apps.offer')
     const money = useMoney()
     return (
         <Badge size="xs" tone="green">
-            {t('save', { amount: money(SAVED_CENTS) })}
+            {t(interval === 'monthly' ? 'savePerMonth' : 'save', { amount: money(savedCents(interval)) })}
         </Badge>
     )
 }

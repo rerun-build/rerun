@@ -1,5 +1,6 @@
 'use client'
 
+import type { BillingInterval } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
@@ -33,17 +34,17 @@ export function AppsScreen({ initial, paid }: { initial: { apps: AppsState }; pa
 
     if (paid && data.apps.kind === 'offer') return <AppsSkeleton />
 
-    const buy = async (pack: AppsPack) => {
+    const buy = async (pack: AppsPack, interval: BillingInterval) => {
         setPending(pack)
         if (data.apps.kind === 'offer' && data.apps.manual) {
-            const result = await requestAppsPackAction(pack)
+            const result = await requestAppsPackAction(pack, interval)
             setPending(null)
             if (!result.ok) return void toast.error(errorText(result))
             setAsked(true)
             toast.success(t('asked'))
             return
         }
-        const result = await buyAppsPackAction(pack)
+        const result = await buyAppsPackAction(pack, interval)
         if (result.ok) return window.location.assign(result.url)
         setPending(null)
         toast.error(errorText(result))
