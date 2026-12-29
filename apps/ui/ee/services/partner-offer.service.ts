@@ -2,6 +2,7 @@ import 'server-only'
 
 import { DAY_MS, PARTNER_OFFERS, isPartnerOfferSlug, type PartnerOfferSlug } from '@rerun/contracts'
 import { isLocale } from '@rerun/i18n'
+import { after } from 'next/server'
 import type Stripe from 'stripe'
 import type { Database } from '@/app/api/database.types'
 import { sendPartnerOfferEmail } from '@/app/api/_services/email.service'
@@ -18,6 +19,7 @@ import { PARTNER_OFFER_CONSENT } from '@/ee/lib/billing/consent'
 import { BASE_PLAN_SLUG, PLAN_CURRENCY, isLifetimePlan } from '@/ee/lib/billing/plans'
 import { basePriceId, idOf, stripe } from '@/ee/lib/billing/stripe'
 import { selectSingle } from '@/supabase/supabase-helpers'
+import { reportPlanPaymentAdConversions } from './billing-ad-conversions.service'
 import { refuseSecondPlanSubscription } from './billing/checkout'
 import { PARTNER_OFFER_COUPON_PREFIX, PARTNER_OFFER_KIND } from './billing/subscription'
 import { adoptCheckoutPaymentMethodAsDefault, applySubscriptionToWorkspace, stampFirstPlanPayment } from './billing/webhooks'
@@ -153,7 +155,7 @@ export async function claimPartnerOffer(sessionId: string): Promise<void> {
     // would switch its coworkers off. Now its webhook finds another plan on the workspace and leaves it.
     if (trial) await stripe.subscriptions.cancel(trial.id)
 
-    await settleOfferPayment(checkout)
+    await settleOfferPayment(checkout, { firstClaim: !claimedBy })
 }
 
 // The trial a workspace is on when it claims an offer: the offer replaces it, and any other live plan
@@ -176,14 +178,17 @@ async function claimSubscription(subscriptionId: string, workspaceId: number): P
 }
 
 // The offer's charge was paid before any workspace held the subscription, so its `invoice.paid` could
-// neither stamp the first payment nor reward a referral. Both run here once a workspace does, and both
-// stand down on a second run.
-async function settleOfferPayment(checkout: Stripe.Checkout.Session): Promise<void> {
+// neither stamp the first payment, reward a referral nor tell the ads. All three run here once a
+// workspace does. The first two stand down on a second run; the ads remember nothing past 48 hours,
+// so only the claim that puts the workspace on the subscription tells them, and a claim cut short
+// after that point loses its event, best effort like every report to the ads.
+async function settleOfferPayment(checkout: Stripe.Checkout.Session, { firstClaim }: { firstClaim: boolean }): Promise<void> {
     const invoiceId = idOf(checkout.invoice)
     if (!invoiceId) return
     const invoice = await stripe.invoices.retrieve(invoiceId)
     await stampFirstPlanPayment(invoice)
     await rewardReferral(invoice)
+    if (firstClaim) after(() => reportPlanPaymentAdConversions(invoice))
 }
 
 // A day before the first full-price renewal, unless a workspace claims it first: a buyer who never

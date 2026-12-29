@@ -4,6 +4,7 @@ import { requirePermission } from '@/app/api/_auth/permissions'
 import { sendPartnerOfferEmail } from '@/app/api/_services/email.service'
 import { stripe } from '@/ee/lib/billing/stripe'
 import { fakeSupabase, writeMethodOf, type FakeSupabase } from '@/test/supabase-fake'
+import { reportPlanPaymentAdConversions } from './billing-ad-conversions.service'
 import { refuseSecondPlanSubscription } from './billing/checkout'
 import { adoptCheckoutPaymentMethodAsDefault, applySubscriptionToWorkspace, stampFirstPlanPayment } from './billing/webhooks'
 import { claimPartnerOffer, createPartnerOfferCheckoutUrl, deliverPartnerOfferCheckout, offerRenewsAt } from './partner-offer.service'
@@ -14,6 +15,8 @@ vi.mock('@/app/api/_auth/permissions', () => ({ requirePermission: vi.fn() }))
 vi.mock('./billing/checkout', () => ({ refuseSecondPlanSubscription: vi.fn() }))
 vi.mock('./billing/webhooks', () => ({ applySubscriptionToWorkspace: vi.fn(), adoptCheckoutPaymentMethodAsDefault: vi.fn(), stampFirstPlanPayment: vi.fn() }))
 vi.mock('./referral.service', () => ({ rewardReferral: vi.fn() }))
+vi.mock('./billing-ad-conversions.service', () => ({ reportPlanPaymentAdConversions: vi.fn() }))
+vi.mock('next/server', () => ({ after: (task: () => unknown) => task() }))
 vi.mock('@/app/api/_services/email.service', () => ({ sendPartnerOfferEmail: vi.fn() }))
 vi.mock('@/lib/i18n/request-locale', () => ({ requestLocale: vi.fn().mockResolvedValue('fr') }))
 vi.mock('@/lib/app-origin', () => ({ getAppOrigin: vi.fn().mockResolvedValue('https://app.rerun.test') }))
@@ -127,11 +130,13 @@ describe('claimPartnerOffer', () => {
         expect(stripe.subscriptions.cancel).not.toHaveBeenCalled()
     })
 
-    it('stamps the first payment and rewards a referral on the offer charge the webhook could not place', async () => {
+    // RER-1361: paid before the account existed, the offer's charge never reached the ads.
+    it('stamps the first payment, rewards a referral and tells the ads about the offer charge the webhook could not place', async () => {
         await claimPartnerOffer('cs_test_1')
         expect(stripe.invoices.retrieve).toHaveBeenCalledWith('in_offer')
         expect(stampFirstPlanPayment).toHaveBeenCalledWith(expect.objectContaining({ id: 'in_offer' }))
         expect(rewardReferral).toHaveBeenCalledWith(expect.objectContaining({ id: 'in_offer' }))
+        expect(reportPlanPaymentAdConversions).toHaveBeenCalledWith(expect.objectContaining({ id: 'in_offer' }))
     })
 
     it('runs every step again when the same workspace comes back, so a claim cut short finishes', async () => {
@@ -140,6 +145,8 @@ describe('claimPartnerOffer', () => {
         expect(stripe.customers.update).toHaveBeenCalledWith('cus_offer', { metadata: { workspace_id: '7' } })
         expect(db.writes('workspaces')).toEqual([expect.objectContaining({ payload: { stripe_customer_id: 'cus_offer' } })])
         expect(applySubscriptionToWorkspace).toHaveBeenCalled()
+        expect(stampFirstPlanPayment).toHaveBeenCalledWith(expect.objectContaining({ id: 'in_offer' }))
+        expect(reportPlanPaymentAdConversions).not.toHaveBeenCalled()
     })
 
     it('refuses the second of two workspaces racing for the same offer', async () => {
