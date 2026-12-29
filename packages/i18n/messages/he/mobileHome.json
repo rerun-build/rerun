@@ -171,6 +171,18 @@
         "count": "{count, plural, one {עמית אחד} two {# עמיתים} other {# עמיתים}}",
         "openToAll": "פתוח לסביבת העבודה",
         "restricted": "מוגבל",
+        "share": {
+            "open": "שיתוף עמיתים",
+            "title": "שיתוף עמיתים",
+            "full": "עד {max} עמיתים",
+            "count": "{count, plural, one {עמית אחד} two {שני עמיתים} other {# עמיתים}}",
+            "all": "לבחור הכול",
+            "none": "לנקות",
+            "leftBehind": "{from} מעביר עבודה אל {to}",
+            "add": "להוסיף",
+            "continue": "{count, plural, =0 {המשך} one {המשך · #} two {המשך · #} other {המשך · #}}",
+            "refused": "לא ניתן לשתף את העמיתים האלה"
+        },
         "create": {
             "title": "Box חדש",
             "stage": "תנו שם ל-Box",

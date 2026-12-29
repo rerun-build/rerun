@@ -171,6 +171,18 @@
         "count": "{count, plural, other {동료 #명}}",
         "openToAll": "워크스페이스에 공개",
         "restricted": "제한됨",
+        "share": {
+            "open": "동료 공유",
+            "title": "동료 공유",
+            "full": "최대 {max}명",
+            "count": "{count, plural, other {동료 #명}}",
+            "all": "모두 선택",
+            "none": "선택 해제",
+            "leftBehind": "{from}에서 {to}에게 작업 전달",
+            "add": "추가",
+            "continue": "{count, plural, =0 {계속} other {계속 · #}}",
+            "refused": "이 동료들은 공유할 수 없어요"
+        },
         "create": {
             "title": "새 Box",
             "stage": "Box 이름 정하기",

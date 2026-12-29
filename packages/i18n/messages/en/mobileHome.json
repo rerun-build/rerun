@@ -171,6 +171,18 @@
         "count": "{count, plural, one {# coworker} other {# coworkers}}",
         "openToAll": "Open to the workspace",
         "restricted": "Restricted",
+        "share": {
+            "open": "Share coworkers",
+            "title": "Share coworkers",
+            "full": "{max} coworkers at most",
+            "count": "{count, plural, one {# coworker} other {# coworkers}}",
+            "all": "Select all",
+            "none": "Clear",
+            "leftBehind": "{from} hands work to {to}",
+            "add": "Add",
+            "continue": "{count, plural, =0 {Continue} other {Continue · #}}",
+            "refused": "You can’t share these coworkers"
+        },
         "create": {
             "title": "New Box",
             "stage": "Name your Box",

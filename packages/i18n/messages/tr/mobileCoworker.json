@@ -258,14 +258,14 @@
             "stats": "İstatistiklerini gösterin"
         },
         "copy": {
-            "alwaysTitle": "Her zaman onunla",
+            "alwaysTitle": "{count, plural, one {Her zaman onunla} other {Her zaman onlarla}}",
             "always": {
-                "personality": "Kişiliği",
-                "skills": "Skill'leri",
-                "routines": "Rutinleri",
-                "webhooks": "Webhook'ları"
+                "personality": "{count, plural, one {Kişiliği} other {Kişilikleri}}",
+                "skills": "{count, plural, one {Skill'leri} other {Skill'leri}}",
+                "routines": "{count, plural, one {Rutinleri} other {Rutinleri}}",
+                "webhooks": "{count, plural, one {Webhook'ları} other {Webhook'ları}}"
             },
-            "dataTitle": "Verileri, isterseniz",
+            "dataTitle": "{count, plural, one {Verileri, isterseniz} other {Verileri, isterseniz}}",
             "memories": "Anılar",
             "memoriesCount": "{count, plural, one {# anı} other {# anı}} · {size}",
             "memoriesEmpty": "Henüz hatırlanan bir şey yok",
@@ -281,21 +281,21 @@
                 "accounts": "{count, plural, =0 {Bağlı hesaplarınız} one {# bağlı hesabınız} other {# bağlı hesabınız}}",
                 "conversations": "Sohbetleriniz"
             },
-            "packing": "Coworker paketleniyor…",
+            "packing": "{count, plural, one {Coworker paketleniyor…} other {# coworker paketleniyor…}}",
             "createLink": "Bağlantı oluştur",
             "carried": {
                 "memories": "{count, plural, one {# anı} other {# anı}}",
-                "database": "veritabanı ({size}, gizli bilgiler için taranmadı)",
+                "database": "{count, plural, one {veritabanı} other {veritabanları}} ({size}, gizli bilgiler için taranmadı)",
                 "files": "{count, plural, one {# çalışma alanı dosyası} other {# çalışma alanı dosyası}}"
             },
-            "confirmTitle": "{name} verileriyle gitsin mi?",
-            "confirmDescription": "Kopya şunları taşıyacak: {items}. Siz iptal edene kadar bağlantıya sahip olan herkes hepsini okuyabilir.",
+            "confirmTitle": "{count, plural, one {{name} verileriyle gitsin mi?} other {# coworker verileriyle gitsin mi?}}",
+            "confirmDescription": "{count, plural, one {Kopya şunları taşıyacak} other {Kopyalar şunları taşıyacak}}: {items}. Siz iptal edene kadar bağlantıya sahip olan herkes hepsini okuyabilir.",
             "cancel": "İptal",
-            "linkTitle": "Bağlantısı",
+            "linkTitle": "{count, plural, one {Bağlantısı} other {Bağlantıları}}",
             "failed": "Bağlantı oluşturulamadı. Tekrar dene.",
-            "loadFailed": "Coworker okunamadı.",
+            "loadFailed": "{count, plural, one {Coworker okunamadı.} other {Coworker'lar okunamadı.}}",
             "retry": "Tekrar deneyin",
-            "shareMessage": "{name} ile tanışın, AI coworker'ım: {link}"
+            "shareMessage": "{name} ile tanışın, {count, plural, one {AI coworker'ım} other {AI coworker'larım}}: {link}"
         }
     },
     "profile": {

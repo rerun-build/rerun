@@ -258,14 +258,14 @@
             "stats": "Khoe số liệu của nó"
         },
         "copy": {
-            "alwaysTitle": "Luôn đi cùng",
+            "alwaysTitle": "{count, plural, other {Luôn đi cùng}}",
             "always": {
-                "personality": "Tính cách",
-                "skills": "Các skill",
-                "routines": "Các tác vụ định kỳ",
-                "webhooks": "Webhook"
+                "personality": "{count, plural, other {Tính cách}}",
+                "skills": "{count, plural, other {Các skill}}",
+                "routines": "{count, plural, other {Các tác vụ định kỳ}}",
+                "webhooks": "{count, plural, other {Webhook}}"
             },
-            "dataTitle": "Dữ liệu của nó, nếu bạn muốn",
+            "dataTitle": "{count, plural, =1 {Dữ liệu của nó, nếu bạn muốn} other {Dữ liệu của chúng, nếu bạn muốn}}",
             "memories": "Bộ nhớ",
             "memoriesCount": "{count, plural, other {# mục ghi nhớ}} · {size}",
             "memoriesEmpty": "Chưa ghi nhớ gì",
@@ -281,21 +281,21 @@
                 "accounts": "{count, plural, =0 {Tài khoản đã kết nối của bạn} other {# tài khoản đã kết nối của bạn}}",
                 "conversations": "Các cuộc trò chuyện của bạn"
             },
-            "packing": "Đang đóng gói coworker…",
+            "packing": "{count, plural, =1 {Đang đóng gói coworker…} other {Đang đóng gói # coworker…}}",
             "createLink": "Tạo liên kết",
             "carried": {
                 "memories": "{count, plural, other {# ký ức}}",
-                "database": "cơ sở dữ liệu của nó ({size}, chưa quét tìm bí mật)",
+                "database": "{count, plural, =1 {cơ sở dữ liệu của nó} other {cơ sở dữ liệu của chúng}} ({size}, chưa quét tìm bí mật)",
                 "files": "{count, plural, other {# file workspace}}"
             },
-            "confirmTitle": "Gửi {name} kèm dữ liệu?",
-            "confirmDescription": "Bản sao sẽ gồm {items}. Bất kỳ ai có liên kết đều có thể đọc toàn bộ cho đến khi bạn thu hồi.",
+            "confirmTitle": "{count, plural, =1 {Gửi {name} kèm dữ liệu?} other {Gửi # coworker kèm dữ liệu?}}",
+            "confirmDescription": "{count, plural, =1 {Bản sao} other {Các bản sao}} sẽ gồm {items}. Bất kỳ ai có liên kết đều có thể đọc toàn bộ cho đến khi bạn thu hồi.",
             "cancel": "Hủy",
-            "linkTitle": "Liên kết của nó",
+            "linkTitle": "{count, plural, =1 {Liên kết của nó} other {Liên kết của chúng}}",
             "failed": "Không tạo được liên kết. Hãy thử lại.",
-            "loadFailed": "Không đọc được coworker.",
+            "loadFailed": "{count, plural, =1 {Không đọc được coworker.} other {Không đọc được các coworker.}}",
             "retry": "Thử lại",
-            "shareMessage": "Gặp {name}, coworker AI của mình: {link}"
+            "shareMessage": "Gặp {name}, {count, plural, =1 {coworker AI của mình} other {các coworker AI của mình}}: {link}"
         }
     },
     "profile": {

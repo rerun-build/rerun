@@ -13,7 +13,7 @@ import { machineHealthViewSchema, machineSaturationViewSchema } from './health.j
 import { planNudgeRecordSchema, planNudgeStateSchema } from './plan-nudge.js'
 import { markWhatsNewSeenSchema, whatsNewFeedSchema, whatsNewQuerySchema } from './whats-new.js'
 import { referralViewSchema } from './referral.js'
-import { agentShareLinkRequestSchema, agentShareLinkSchema, agentSharePlanSchema } from './agent-share.js'
+import { agentShareLinkRequestSchema, agentShareLinkSchema, agentSharePlanSchema, teamShareLinkRequestSchema } from './agent-share.js'
 import { coworkerShareCardQuerySchema, coworkerSharedSchema, coworkerShareViewSchema } from './coworker-share.js'
 import { rewindCardQuerySchema, rewindSharedSchema, rewindViewSchema } from './rewind.js'
 import { freeMachineStorageRequestSchema, machineStorageQuerySchema, machineStorageViewSchema } from './storage.js'
@@ -327,6 +327,8 @@ export const mobileApi = {
     // 403 for a member who may not share it, who keeps its stats.
     planCoworkerCopy: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/copy', response: agentSharePlanSchema, errors: { 403: hubErrorSchema, 404: hubErrorSchema } }),
     createCoworkerCopyLink: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/copy', body: agentShareLinkRequestSchema, response: agentShareLinkSchema, errors: { 403: hubErrorSchema, 404: hubErrorSchema } }),
+    // Several coworkers behind one link: 403 as soon as one of them is not the person's to share.
+    createTeamCopyLink: hubEndpoint({ method: 'POST', path: '/api/v1/coworker-copies', body: teamShareLinkRequestSchema, response: agentShareLinkSchema, errors: { 403: hubErrorSchema, 404: hubErrorSchema } }),
     // The coworker's own email address, the Chief of Staff's under `foreman`: null when the install sends no mail.
     getAgentEmail: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/email', response: coworkerEmailViewSchema }),
     // What a mail to it may do, and a fresh address in place of its own, by whoever manages it: 403 for

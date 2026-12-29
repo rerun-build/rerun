@@ -258,14 +258,14 @@
             "stats": "Mostra le sue stats"
         },
         "copy": {
-            "alwaysTitle": "Sempre con lui",
+            "alwaysTitle": "{count, plural, one {Sempre con lui} other {Sempre con loro}}",
             "always": {
-                "personality": "La sua personalità",
-                "skills": "Le sue skill",
-                "routines": "Le sue routine",
-                "webhooks": "I suoi webhook"
+                "personality": "{count, plural, one {La sua personalità} other {Le loro personalità}}",
+                "skills": "{count, plural, one {Le sue skill} other {Le loro skill}}",
+                "routines": "{count, plural, one {Le sue routine} other {Le loro routine}}",
+                "webhooks": "{count, plural, one {I suoi webhook} other {I loro webhook}}"
             },
-            "dataTitle": "I suoi dati, se vuoi",
+            "dataTitle": "{count, plural, one {I suoi dati, se vuoi} other {I loro dati, se vuoi}}",
             "memories": "Ricordi",
             "memoriesCount": "{count, plural, one {# ricordo} other {# ricordi}} · {size}",
             "memoriesEmpty": "Ancora nulla di ricordato",
@@ -281,21 +281,21 @@
                 "accounts": "{count, plural, =0 {I tuoi account collegati} one {Il tuo account collegato} other {I tuoi # account collegati}}",
                 "conversations": "Le tue conversazioni"
             },
-            "packing": "Preparo il coworker…",
+            "packing": "{count, plural, one {Preparo il coworker…} other {Preparo # coworker…}}",
             "createLink": "Crea link",
             "carried": {
                 "memories": "{count, plural, one {# ricordo} other {# ricordi}}",
-                "database": "il suo database ({size}, non analizzato per i segreti)",
+                "database": "{count, plural, one {il suo database} other {i loro database}} ({size}, non analizzato per i segreti)",
                 "files": "{count, plural, one {# file del workspace} other {# file del workspace}}"
             },
-            "confirmTitle": "Inviare {name} con i suoi dati?",
-            "confirmDescription": "La copia conterrà {items}. Chiunque abbia il link può leggere tutto finché non lo revochi.",
+            "confirmTitle": "{count, plural, one {Inviare {name} con i suoi dati?} other {Inviare # coworker con i loro dati?}}",
+            "confirmDescription": "{count, plural, one {La copia conterrà} other {Le copie conterranno}} {items}. Chiunque abbia il link può leggere tutto finché non lo revochi.",
             "cancel": "Annulla",
-            "linkTitle": "Il suo link",
+            "linkTitle": "{count, plural, one {Il suo link} other {Il loro link}}",
             "failed": "Impossibile creare il link. Riprova.",
-            "loadFailed": "Impossibile leggere il coworker.",
+            "loadFailed": "{count, plural, one {Impossibile leggere il coworker.} other {Impossibile leggere i coworker.}}",
             "retry": "Riprova",
-            "shareMessage": "Ti presento {name}, il mio coworker AI: {link}"
+            "shareMessage": "Ti presento {name}, {count, plural, one {il mio coworker AI} other {i miei coworker AI}}: {link}"
         }
     },
     "profile": {

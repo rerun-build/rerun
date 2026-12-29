@@ -268,14 +268,14 @@
             "stats": "Show its stats"
         },
         "copy": {
-            "alwaysTitle": "Always with it",
+            "alwaysTitle": "{count, plural, one {Always with it} other {Always with them}}",
             "always": {
-                "personality": "Its personality",
-                "skills": "Its skills",
-                "routines": "Its routines",
-                "webhooks": "Its webhooks"
+                "personality": "{count, plural, one {Its personality} other {Their personalities}}",
+                "skills": "{count, plural, one {Its skills} other {Their skills}}",
+                "routines": "{count, plural, one {Its routines} other {Their routines}}",
+                "webhooks": "{count, plural, one {Its webhooks} other {Their webhooks}}"
             },
-            "dataTitle": "Its data, if you want",
+            "dataTitle": "{count, plural, one {Its data, if you want} other {Their data, if you want}}",
             "memories": "Memories",
             "memoriesCount": "{count, plural, one {# memory} other {# memories}} · {size}",
             "memoriesEmpty": "Nothing remembered yet",
@@ -291,21 +291,21 @@
                 "accounts": "{count, plural, =0 {Your connected accounts} one {Your # connected account} other {Your # connected accounts}}",
                 "conversations": "Your conversations"
             },
-            "packing": "Packing the coworker…",
+            "packing": "{count, plural, one {Packing the coworker…} other {Packing # coworkers…}}",
             "createLink": "Create link",
             "carried": {
                 "memories": "{count, plural, one {# memory} other {# memories}}",
-                "database": "its database ({size}, not scanned for secrets)",
+                "database": "{count, plural, one {its database} other {their databases}} ({size}, not scanned for secrets)",
                 "files": "{count, plural, one {# workspace file} other {# workspace files}}"
             },
-            "confirmTitle": "Send {name} with its data?",
-            "confirmDescription": "The copy will carry {items}. Anyone holding the link can read all of it until you revoke it.",
+            "confirmTitle": "{count, plural, one {Send {name} with its data?} other {Send # coworkers with their data?}}",
+            "confirmDescription": "{count, plural, one {The copy} other {The copies}} will carry {items}. Anyone holding the link can read all of it until you revoke it.",
             "cancel": "Cancel",
-            "linkTitle": "Its link",
+            "linkTitle": "{count, plural, one {Its link} other {Their link}}",
             "failed": "Couldn't create the link. Try again.",
-            "loadFailed": "Couldn't read the coworker.",
+            "loadFailed": "{count, plural, one {Couldn’t read the coworker.} other {Couldn’t read the coworkers.}}",
             "retry": "Try again",
-            "shareMessage": "Meet {name}, my AI coworker: {link}"
+            "shareMessage": "Meet {name}, my AI {count, plural, one {coworker} other {coworkers}}: {link}"
         }
     },
     "profile": {

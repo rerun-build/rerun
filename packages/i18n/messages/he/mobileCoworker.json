@@ -258,14 +258,14 @@
             "stats": "הצגת הנתונים שלו"
         },
         "copy": {
-            "alwaysTitle": "תמיד איתו",
+            "alwaysTitle": "{count, plural, one {תמיד איתו} two {תמיד איתם} other {תמיד איתם}}",
             "always": {
-                "personality": "האישיות שלו",
-                "skills": "המיומנויות שלו",
-                "routines": "השגרות שלו",
-                "webhooks": "ה-webhooks שלו"
+                "personality": "{count, plural, one {האישיות שלו} two {האישיות שלהם} other {האישיות שלהם}}",
+                "skills": "{count, plural, one {המיומנויות שלו} two {המיומנויות שלהם} other {המיומנויות שלהם}}",
+                "routines": "{count, plural, one {השגרות שלו} two {השגרות שלהם} other {השגרות שלהם}}",
+                "webhooks": "{count, plural, one {ה-webhooks שלו} two {ה-webhooks שלהם} other {ה-webhooks שלהם}}"
             },
-            "dataTitle": "הנתונים שלו, אם תרצו",
+            "dataTitle": "{count, plural, one {הנתונים שלו, אם תרצו} two {הנתונים שלהם, אם תרצו} other {הנתונים שלהם, אם תרצו}}",
             "memories": "זיכרונות",
             "memoriesCount": "{count, plural, one {זיכרון אחד} two {שני זיכרונות} other {# זיכרונות}} · {size}",
             "memoriesEmpty": "עדיין לא נשמר שום זיכרון",
@@ -281,21 +281,21 @@
                 "accounts": "{count, plural, =0 {החשבונות המחוברים שלכם} one {חשבון מחובר אחד שלכם} two {שני החשבונות המחוברים שלכם} other {# החשבונות המחוברים שלכם}}",
                 "conversations": "השיחות שלכם"
             },
-            "packing": "אורז את העמית…",
+            "packing": "{count, plural, one {אורז את העמית…} two {אורז # עמיתים…} other {אורז # עמיתים…}}",
             "createLink": "ליצור קישור",
             "carried": {
                 "memories": "{count, plural, one {זיכרון אחד} two {שני זיכרונות} other {# זיכרונות}}",
-                "database": "מסד הנתונים שלו ({size}, לא נסרק לאיתור סודות)",
+                "database": "{count, plural, one {מסד הנתונים שלו ({size}, לא נסרק לאיתור סודות)} two {מסדי הנתונים שלהם ({size}, לא נסרקו לאיתור סודות)} other {מסדי הנתונים שלהם ({size}, לא נסרקו לאיתור סודות)}}",
                 "files": "{count, plural, one {קובץ אחד מסביבת העבודה} two {שני קבצים מסביבת העבודה} other {# קבצים מסביבת העבודה}}"
             },
-            "confirmTitle": "לשלוח את {name} עם הנתונים שלו?",
-            "confirmDescription": "העותק יכלול {items}. כל מי שמחזיק את הקישור יכול לקרוא את כל זה עד שתבטל אותו.",
+            "confirmTitle": "{count, plural, one {לשלוח את {name} עם הנתונים שלו?} two {לשלוח # עמיתים עם הנתונים שלהם?} other {לשלוח # עמיתים עם הנתונים שלהם?}}",
+            "confirmDescription": "{count, plural, one {העותק יכלול {items}. כל מי שמחזיק את הקישור יכול לקרוא את כל זה עד שתבטל אותו.} two {העותקים יכללו {items}. כל מי שמחזיק את הקישור יכול לקרוא את כל זה עד שתבטל אותו.} other {העותקים יכללו {items}. כל מי שמחזיק את הקישור יכול לקרוא את כל זה עד שתבטל אותו.}}",
             "cancel": "ביטול",
-            "linkTitle": "הקישור שלו",
+            "linkTitle": "{count, plural, one {הקישור שלו} two {הקישור שלהם} other {הקישור שלהם}}",
             "failed": "לא ניתן ליצור את הקישור. נסה שוב.",
-            "loadFailed": "לא ניתן לקרוא את העמית.",
+            "loadFailed": "{count, plural, one {לא ניתן לקרוא את העמית.} two {לא ניתן לקרוא את העמיתים.} other {לא ניתן לקרוא את העמיתים.}}",
             "retry": "לנסות שוב",
-            "shareMessage": "הכר את {name}, עמית ה-AI שלי: {link}"
+            "shareMessage": "הכר את {name}, {count, plural, one {עמית ה-AI שלי} two {עמיתי ה-AI שלי} other {עמיתי ה-AI שלי}}: {link}"
         }
     },
     "profile": {

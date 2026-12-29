@@ -171,6 +171,18 @@
         "count": "{count, plural, one {# coworker} other {# coworker}}",
         "openToAll": "Çalışma alanına açık",
         "restricted": "Kısıtlı",
+        "share": {
+            "open": "Coworker'ları paylaş",
+            "title": "Coworker'ları paylaş",
+            "full": "En fazla {max} coworker",
+            "count": "{count, plural, one {# coworker} other {# coworker}}",
+            "all": "Tümünü seç",
+            "none": "Temizle",
+            "leftBehind": "{from} iş devrediyor: {to}",
+            "add": "Ekle",
+            "continue": "{count, plural, =0 {Devam} one {Devam · #} other {Devam · #}}",
+            "refused": "Bu coworker'ları paylaşamazsınız"
+        },
         "create": {
             "title": "Yeni Box",
             "stage": "Box'ınıza bir ad verin",

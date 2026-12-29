@@ -171,6 +171,18 @@
         "count": "{count, plural, other {# coworker}}",
         "openToAll": "Mở cho workspace",
         "restricted": "Bị giới hạn",
+        "share": {
+            "open": "Chia sẻ coworker",
+            "title": "Chia sẻ coworker",
+            "full": "Tối đa {max} coworker",
+            "count": "{count, plural, other {# coworker}}",
+            "all": "Chọn tất cả",
+            "none": "Bỏ chọn",
+            "leftBehind": "{from} giao việc cho {to}",
+            "add": "Thêm",
+            "continue": "{count, plural, =0 {Tiếp tục} =1 {Tiếp tục · #} other {Tiếp tục · #}}",
+            "refused": "Bạn không thể chia sẻ các coworker này"
+        },
         "create": {
             "title": "Box mới",
             "stage": "Đặt tên cho Box",

@@ -171,6 +171,18 @@
         "count": "{count, plural, other {#人のコワーカー}}",
         "openToAll": "ワークスペースに公開",
         "restricted": "制限付き",
+        "share": {
+            "open": "コワーカーを共有",
+            "title": "コワーカーを共有",
+            "full": "最大{max}人",
+            "count": "{count, plural, other {コワーカー#人}}",
+            "all": "すべて選択",
+            "none": "クリア",
+            "leftBehind": "{from}は{to}に仕事を引き継ぎます",
+            "add": "追加",
+            "continue": "{count, plural, =0 {続ける} other {続ける · #}}",
+            "refused": "これらのコワーカーは共有できません"
+        },
         "create": {
             "title": "新しいBox",
             "stage": "Boxに名前を付ける",

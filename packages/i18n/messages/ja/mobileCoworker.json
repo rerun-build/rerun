@@ -258,14 +258,14 @@
             "stats": "スタッツを見せる"
         },
         "copy": {
-            "alwaysTitle": "いつも一緒に",
+            "alwaysTitle": "{count, plural, other {いつも一緒に}}",
             "always": {
-                "personality": "パーソナリティ",
-                "skills": "スキル",
-                "routines": "ルーティン",
-                "webhooks": "Webhook"
+                "personality": "{count, plural, other {パーソナリティ}}",
+                "skills": "{count, plural, other {スキル}}",
+                "routines": "{count, plural, other {ルーティン}}",
+                "webhooks": "{count, plural, other {Webhook}}"
             },
-            "dataTitle": "データ（必要なら）",
+            "dataTitle": "{count, plural, other {データ（必要なら）}}",
             "memories": "メモリ",
             "memoriesCount": "{count, plural, other {#件のメモリ}} · {size}",
             "memoriesEmpty": "まだ何も記憶していません",
@@ -281,21 +281,21 @@
                 "accounts": "{count, plural, =0 {接続済みアカウント} other {接続済みアカウント # 件}}",
                 "conversations": "会話"
             },
-            "packing": "コワーカーをまとめています…",
+            "packing": "{count, plural, =1 {コワーカーをまとめています…} other {#人のコワーカーをまとめています…}}",
             "createLink": "リンクを作成",
             "carried": {
                 "memories": "{count, plural, other {#件のメモリ}}",
-                "database": "データベース（{size}、シークレットのスキャンなし）",
+                "database": "{count, plural, other {データベース（{size}、シークレットのスキャンなし）}}",
                 "files": "{count, plural, other {#件のワークスペースファイル}}"
             },
-            "confirmTitle": "{name}をデータと一緒に送りますか？",
-            "confirmDescription": "コピーには{items}が含まれます。取り消すまで、リンクを持っている人は誰でもそのすべてを読めます。",
+            "confirmTitle": "{count, plural, =1 {{name}をデータと一緒に送りますか？} other {#人のコワーカーをデータと一緒に送りますか？}}",
+            "confirmDescription": "{count, plural, other {コピーには{items}が含まれます。取り消すまで、リンクを持っている人は誰でもそのすべてを読めます。}}",
             "cancel": "キャンセル",
-            "linkTitle": "リンク",
+            "linkTitle": "{count, plural, other {リンク}}",
             "failed": "リンクを作成できませんでした。もう一度お試しください。",
-            "loadFailed": "コワーカーを読み込めませんでした。",
+            "loadFailed": "{count, plural, other {コワーカーを読み込めませんでした。}}",
             "retry": "再試行",
-            "shareMessage": "AIコワーカーの{name}を紹介します：{link}"
+            "shareMessage": "AI{count, plural, other {コワーカー}}の{name}を紹介します：{link}"
         }
     },
     "profile": {

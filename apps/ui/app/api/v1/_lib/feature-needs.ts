@@ -14,6 +14,7 @@ const CALL_NEEDS: Partial<Record<MobileCall, FeatureNeed>> = {
     createAgent: { feature: 'createCoworkers' },
     planCoworkerCopy: { feature: 'shareLinks' },
     createCoworkerCopyLink: { feature: 'shareLinks' },
+    createTeamCopyLink: { feature: 'shareLinks' },
     checkCoworkerAddress: { feature: 'createCoworkers' },
     createBox: { feature: 'createCoworkers' },
     deleteAgent: { feature: 'createCoworkers' },

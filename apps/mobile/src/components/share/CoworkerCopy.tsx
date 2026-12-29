@@ -1,4 +1,4 @@
-import { AGENT_SHARE_INCLUDE_NONE, type AgentShareInclude, type AgentSharePlan } from '@rerun/contracts'
+import { AGENT_SHARE_INCLUDE_NONE, type AgentShareInclude, type AgentShareLink, type AgentSharePlan } from '@rerun/contracts'
 import { formatBytes, formatList } from '@rerun/i18n/format'
 import { useState, type ReactNode } from 'react'
 import { Alert, ScrollView, View } from 'react-native'
@@ -31,35 +31,50 @@ const BUCKETS: { bucket: Bucket; icon: IconName }[] = [
     { bucket: 'files', icon: 'folder' },
 ]
 
-// « Send the coworker », as the web's dialog: what always travels, the data the person may add, what
-// never leaves, then the link that hands the copy to one person. Sending its data out asks first.
 export function CoworkerCopy({ caller, agentId, bottomInset, onRefused }: { caller: Caller; agentId: string; bottomInset: number; onRefused: () => void }) {
-    const t = useTranslations('mobileCoworker.share.copy')
-    const ts = useTranslations('mobileHome.share')
-    const locale = useLocale()
     const { value: plan, failed, reload } = useHub<AgentSharePlan>(`coworker-copy:${caller.workspaceId}:${agentId}`, () =>
         planCoworkerCopy(caller, agentId).catch((error: unknown) => {
             if (error instanceof ApiError && error.status === 403) onRefused()
             throw error
         }),
     )
+    return <CopyPanel plan={plan} failed={failed} onRetry={() => void reload()} names={[plan?.agentName ?? '']} bottomInset={bottomInset} createLink={include => createCoworkerCopyLink(caller, agentId, include)} />
+}
+
+type CopyPanelProps = {
+    plan: AgentSharePlan | null
+    failed: boolean
+    onRetry: () => void
+    // The coworkers the link carries.
+    names: string[]
+    bottomInset: number
+    createLink: (include: AgentShareInclude) => Promise<AgentShareLink>
+}
+
+// « Send the coworker », as the web's dialog: what always travels, the data the person may add, what
+// never leaves, then the link that hands the copy to one person. Sending its data out asks first.
+export function CopyPanel({ plan, failed, onRetry, names, bottomInset, createLink }: CopyPanelProps) {
+    const t = useTranslations('mobileCoworker.share.copy')
+    const ts = useTranslations('mobileHome.share')
+    const locale = useLocale()
     const [include, setInclude] = useState<AgentShareInclude>(AGENT_SHARE_INCLUDE_NONE)
     const [busy, setBusy] = useState(false)
     const [url, setUrl] = useState<string | null>(null)
     const [toast, setToast] = useState<ToastSignal>(null)
+    const count = names.length
 
     const create = () => {
         setBusy(true)
-        void createCoworkerCopyLink(caller, agentId, include)
+        void createLink(include)
             .then(link => setUrl(link.url))
-            .catch(() => Alert.alert(t('failed')))
+            .catch((error: unknown) => Alert.alert(error instanceof ApiError && error.code ? error.message : t('failed')))
             .finally(() => setBusy(false))
     }
 
     const carried = plan
         ? [
               include.memories && plan.contents.memories.count > 0 ? t('carried.memories', { count: plan.contents.memories.count }) : null,
-              include.database && plan.contents.database.count > 0 ? t('carried.database', { size: formatBytes(plan.contents.database.bytes, locale) }) : null,
+              include.database && plan.contents.database.count > 0 ? t('carried.database', { size: formatBytes(plan.contents.database.bytes, locale), count }) : null,
               include.files && plan.contents.files.count > 0 ? t('carried.files', { count: plan.contents.files.count }) : null,
           ].filter((entry): entry is string => entry !== null)
         : []
@@ -67,14 +82,14 @@ export function CoworkerCopy({ caller, agentId, bottomInset, onRefused }: { call
     const ask = () => {
         if (!plan) return
         if (carried.length === 0) return create()
-        Alert.alert(t('confirmTitle', { name: plan.agentName }), t('confirmDescription', { items: formatList(carried, locale) }), [
+        Alert.alert(t('confirmTitle', { name: names[0], count }), t('confirmDescription', { items: formatList(carried, locale), count }), [
             { text: t('cancel'), style: 'cancel' },
             { text: t('createLink'), style: 'default', isPreferred: true, onPress: create },
         ])
     }
 
     if (url) {
-        const payload: SharePayload = { text: t('shareMessage', { name: plan?.agentName ?? '', link: url }), url }
+        const payload: SharePayload = { text: t('shareMessage', { name: formatList(names, locale), link: url, count }), url }
         const targets: ShareTarget[] = [
             { id: 'more', label: ts('more'), icon: 'share', onPress: () => void shareWithSystem(payload) },
             { id: 'messages', label: ts('messages'), icon: 'message-circle', onPress: () => void shareByMessages(payload) },
@@ -84,7 +99,7 @@ export function CoworkerCopy({ caller, agentId, bottomInset, onRefused }: { call
         return (
             <Animated.View entering={FadeIn.duration(MOTION.base)} style={{ flex: 1 }}>
                 <View style={{ flex: 1, justifyContent: 'center', gap: spacing.sm, paddingHorizontal: spacing.lg }}>
-                    <SectionTitle>{t('linkTitle')}</SectionTitle>
+                    <SectionTitle>{t('linkTitle', { count })}</SectionTitle>
                     <Section>
                         <AppText variant="callout" numberOfLines={2} selectable style={{ padding: spacing.lg }}>
                             {url}
@@ -101,16 +116,16 @@ export function CoworkerCopy({ caller, agentId, bottomInset, onRefused }: { call
         <View style={{ flex: 1 }}>
             <ScrollView contentContainerStyle={{ gap: spacing.xl, padding: spacing.lg }}>
                 <View style={{ gap: spacing.sm }}>
-                    <SectionTitle>{t('alwaysTitle')}</SectionTitle>
+                    <SectionTitle>{t('alwaysTitle', { count })}</SectionTitle>
                     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, paddingHorizontal: spacing.lg }}>
                         {ALWAYS.map(item => (
-                            <Chip key={item} label={t(`always.${item}`)} lead={<GlassStatus size="xs" />} />
+                            <Chip key={item} label={t(`always.${item}`, { count })} lead={<GlassStatus size="xs" />} />
                         ))}
                     </View>
                 </View>
                 {plan ? (
                     <View style={{ gap: spacing.sm }}>
-                        <DataSwitches plan={plan} include={include} disabled={busy} onChange={next => setInclude(current => ({ ...current, ...next }))} />
+                        <DataSwitches plan={plan} count={count} include={include} disabled={busy} onChange={next => setInclude(current => ({ ...current, ...next }))} />
                         {plan.warnings.map(warning => (
                             <AppText key={warning} variant="footnote" tone="muted" style={{ paddingHorizontal: spacing.lg }}>
                                 {warning}
@@ -120,9 +135,9 @@ export function CoworkerCopy({ caller, agentId, bottomInset, onRefused }: { call
                 ) : failed ? (
                     <View style={{ alignItems: 'flex-start', gap: spacing.md, paddingHorizontal: spacing.lg }}>
                         <AppText variant="callout" tone="muted">
-                            {t('loadFailed')}
+                            {t('loadFailed', { count })}
                         </AppText>
-                        <Button label={t('retry')} variant="secondary" size="sm" symbol="rotate-cw" onPress={() => void reload()} />
+                        <Button label={t('retry')} variant="secondary" size="sm" symbol="rotate-cw" onPress={onRetry} />
                     </View>
                 ) : (
                     <Skeleton style={{ height: 3 * 64, borderRadius: 24 }} />
@@ -137,14 +152,14 @@ export function CoworkerCopy({ caller, agentId, bottomInset, onRefused }: { call
                 </View>
             </ScrollView>
             <View style={{ paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: bottomInset + spacing.md }}>
-                <Button label={busy ? t('packing') : t('createLink')} symbol="link" loading={busy} disabled={!plan || busy} onPress={ask} />
+                <Button label={busy ? t('packing', { count }) : t('createLink')} symbol="link" loading={busy} disabled={!plan || busy} onPress={ask} />
             </View>
         </View>
     )
 }
 
 // Each switch is priced with what it would carry, so the decision is made on numbers.
-function DataSwitches({ plan, include, disabled, onChange }: { plan: AgentSharePlan; include: AgentShareInclude; disabled: boolean; onChange: (next: Partial<AgentShareInclude>) => void }) {
+function DataSwitches({ plan, count, include, disabled, onChange }: { plan: AgentSharePlan; count: number; include: AgentShareInclude; disabled: boolean; onChange: (next: Partial<AgentShareInclude>) => void }) {
     const t = useTranslations('mobileCoworker.share.copy')
     const locale = useLocale()
     const { memories, database, files } = plan.contents
@@ -154,7 +169,7 @@ function DataSwitches({ plan, include, disabled, onChange }: { plan: AgentShareP
         files: files.count === 0 ? t('filesEmpty') : t('filesCount', { count: files.count, size: formatBytes(files.bytes, locale) }),
     }
     return (
-        <Section title={t('dataTitle')}>
+        <Section title={t('dataTitle', { count })}>
             <Rows>
                 {BUCKETS.map(({ bucket, icon }) => (
                     <SwitchRow key={bucket} icon={icon} label={t(bucket)} detail={detail[bucket]} value={include[bucket]} disabled={disabled} onValueChange={value => onChange({ [bucket]: value })} />

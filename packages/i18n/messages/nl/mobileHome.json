@@ -171,6 +171,18 @@
         "count": "{count, plural, one {# coworker} other {# coworkers}}",
         "openToAll": "Open voor de workspace",
         "restricted": "Beperkt",
+        "share": {
+            "open": "Coworkers delen",
+            "title": "Coworkers delen",
+            "full": "Maximaal {max} coworkers",
+            "count": "{count, plural, one {# coworker} other {# coworkers}}",
+            "all": "Alles selecteren",
+            "none": "Deselecteren",
+            "leftBehind": "{from} geeft werk door aan {to}",
+            "add": "Toevoegen",
+            "continue": "{count, plural, =0 {Doorgaan} one {Doorgaan · #} other {Doorgaan · #}}",
+            "refused": "Je kunt deze coworkers niet delen"
+        },
         "create": {
             "title": "Nieuwe Box",
             "stage": "Geef je Box een naam",

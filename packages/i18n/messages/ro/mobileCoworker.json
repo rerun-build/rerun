@@ -258,14 +258,14 @@
             "stats": "Arătați statisticile lui"
         },
         "copy": {
-            "alwaysTitle": "Mereu cu el",
+            "alwaysTitle": "{count, plural, one {Mereu cu el} few {Mereu cu ei} other {Mereu cu ei}}",
             "always": {
-                "personality": "Personalitatea lui",
-                "skills": "Skill-urile lui",
-                "routines": "Rutinele lui",
-                "webhooks": "Webhook-urile lui"
+                "personality": "{count, plural, one {Personalitatea lui} few {Personalitățile lor} other {Personalitățile lor}}",
+                "skills": "{count, plural, one {Skill-urile lui} few {Skill-urile lor} other {Skill-urile lor}}",
+                "routines": "{count, plural, one {Rutinele lui} few {Rutinele lor} other {Rutinele lor}}",
+                "webhooks": "{count, plural, one {Webhook-urile lui} few {Webhook-urile lor} other {Webhook-urile lor}}"
             },
-            "dataTitle": "Datele lui, dacă doriți",
+            "dataTitle": "{count, plural, one {Datele lui, dacă doriți} few {Datele lor, dacă doriți} other {Datele lor, dacă doriți}}",
             "memories": "Amintiri",
             "memoriesCount": "{count, plural, one {# amintire} few {# amintiri} other {# de amintiri}} · {size}",
             "memoriesEmpty": "Nimic memorat încă",
@@ -281,21 +281,21 @@
                 "accounts": "{count, plural, =0 {Conturile dumneavoastră conectate} one {Contul dumneavoastră conectat} few {Cele # conturi conectate ale dumneavoastră} other {Cele # de conturi conectate ale dumneavoastră}}",
                 "conversations": "Conversațiile dumneavoastră"
             },
-            "packing": "Se pregătește coworkerul…",
+            "packing": "{count, plural, one {Se pregătește coworkerul…} few {Se pregătesc # coworkeri…} other {Se pregătesc # de coworkeri…}}",
             "createLink": "Creați linkul",
             "carried": {
                 "memories": "{count, plural, one {# amintire} few {# amintiri} other {# de amintiri}}",
-                "database": "baza sa de date ({size}, nescanată pentru secrete)",
+                "database": "{count, plural, one {baza sa de date} few {bazele lor de date} other {bazele lor de date}} ({size}, nescanată pentru secrete)",
                 "files": "{count, plural, one {# fișier din spațiul de lucru} few {# fișiere din spațiul de lucru} other {# de fișiere din spațiul de lucru}}"
             },
-            "confirmTitle": "Trimiteți {name} cu datele sale?",
-            "confirmDescription": "Copia va conține {items}. Oricine are linkul poate citi totul până când îl revocați.",
+            "confirmTitle": "{count, plural, one {Trimiteți {name} cu datele sale?} few {Trimiteți # coworkeri cu datele lor?} other {Trimiteți # de coworkeri cu datele lor?}}",
+            "confirmDescription": "{count, plural, one {Copia va conține} few {Copiile vor conține} other {Copiile vor conține}} {items}. Oricine are linkul poate citi totul până când îl revocați.",
             "cancel": "Anulați",
-            "linkTitle": "Linkul lui",
+            "linkTitle": "{count, plural, one {Linkul lui} few {Linkul lor} other {Linkul lor}}",
             "failed": "Nu s-a putut crea linkul. Încearcă din nou.",
-            "loadFailed": "Coworkerul nu a putut fi citit.",
+            "loadFailed": "{count, plural, one {Coworkerul nu a putut fi citit.} few {Coworkerii nu au putut fi citiți.} other {Coworkerii nu au putut fi citiți.}}",
             "retry": "Reîncercați",
-            "shareMessage": "Cunoaște {name}, coworkerul meu AI: {link}"
+            "shareMessage": "Faceți cunoștință cu {name}, {count, plural, one {coworkerul meu AI} few {coworkerii mei AI} other {coworkerii mei AI}}: {link}"
         }
     },
     "profile": {

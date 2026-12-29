@@ -258,14 +258,14 @@
             "stats": "Покажи статистиките му"
         },
         "copy": {
-            "alwaysTitle": "Винаги с него",
+            "alwaysTitle": "{count, plural, one {Винаги с него} other {Винаги с тях}}",
             "always": {
-                "personality": "Личността му",
-                "skills": "Уменията му",
-                "routines": "Рутините му",
-                "webhooks": "Уебхуковете му"
+                "personality": "{count, plural, one {Личността му} other {Личностите им}}",
+                "skills": "{count, plural, one {Уменията му} other {Уменията им}}",
+                "routines": "{count, plural, one {Рутините му} other {Рутините им}}",
+                "webhooks": "{count, plural, one {Уебхуковете му} other {Уебхуковете им}}"
             },
-            "dataTitle": "Данните му, ако искаш",
+            "dataTitle": "{count, plural, one {Данните му, ако искаш} other {Данните им, ако искаш}}",
             "memories": "Спомени",
             "memoriesCount": "{count, plural, one {# спомен} other {# спомена}} · {size}",
             "memoriesEmpty": "Още няма спомени",
@@ -281,21 +281,21 @@
                 "accounts": "{count, plural, =0 {Свързаните ти акаунти} one {Твоят # свързан акаунт} other {Твоите # свързани акаунта}}",
                 "conversations": "Разговорите ти"
             },
-            "packing": "Колегата се опакова…",
+            "packing": "{count, plural, one {Колегата се опакова…} other {Опаковане на # колеги…}}",
             "createLink": "Създаване на връзка",
             "carried": {
                 "memories": "{count, plural, one {# спомен} other {# спомена}}",
-                "database": "базата му данни ({size}, непроверена за тайни)",
+                "database": "{count, plural, one {базата му данни ({size}, непроверена за тайни)} other {базите им данни ({size}, непроверени за тайни)}}",
                 "files": "{count, plural, one {# файл от пространството} other {# файла от пространството}}"
             },
-            "confirmTitle": "Да се изпрати ли {name} с данните му?",
-            "confirmDescription": "Копието ще носи {items}. Всеки, който има връзката, може да прочете всичко това, докато не я отмениш.",
+            "confirmTitle": "{count, plural, one {Да се изпрати ли {name} с данните му?} other {Да се изпратят ли # колеги с данните им?}}",
+            "confirmDescription": "{count, plural, one {Копието ще носи {items}. Всеки, който има връзката, може да прочете всичко това, докато не я отмениш.} other {Копията ще носят {items}. Всеки, който има връзката, може да прочете всичко това, докато не я отмениш.}}",
             "cancel": "Отказ",
-            "linkTitle": "Връзката му",
+            "linkTitle": "{count, plural, one {Връзката му} other {Връзката им}}",
             "failed": "Връзката не можа да се създаде. Опитай пак.",
-            "loadFailed": "Колегата не можа да се зареди.",
+            "loadFailed": "{count, plural, one {Колегата не можа да се зареди.} other {Колегите не можаха да се заредят.}}",
             "retry": "Опитай отново",
-            "shareMessage": "Запознай се с {name}, моя ИИ колега: {link}"
+            "shareMessage": "Запознай се с {name}, {count, plural, one {моя ИИ колега} other {моите ИИ колеги}}: {link}"
         }
     },
     "profile": {

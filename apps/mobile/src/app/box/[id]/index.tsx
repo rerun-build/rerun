@@ -31,9 +31,11 @@ export default function BoxScreen() {
     const topBar = usePaneInsets({ clearWindowControls: true })
     const board = useBoard()
     const createsCoworkers = useCan('coworkers.create')
+    const sharesCoworkers = useCan('coworkers.share')
     const tHome = useTranslations('mobileHome')
     const unseen = useUnseenDone()
     const t = useTranslations('mobileHome.boxes')
+    const tShare = useTranslations('mobileHome.boxes.share')
     const section = board.state === 'ready' ? sectionsByBox(board.coworkers, board.boxes, tHome('untitledBox'), { keepEmpty: true }).find(entry => entry.key === id) : undefined
 
     const open = (coworker: HomeCoworker) => router.push(generalHref(coworker.id, coworker.generalSessionId))
@@ -82,9 +84,10 @@ export default function BoxScreen() {
                         )}
                     </View>
 
-                    {createsCoworkers && canManage(section.box.access) && (
-                        <View style={{ paddingHorizontal: HOME_GUTTER }}>
-                            <PillButton label={t('newCoworkerIn', { box: section.label })} variant={section.members.length === 0 ? 'primary' : 'secondary'} icon={<Icon name="plus" size={16} color={section.members.length === 0 ? theme.primaryForeground : theme.foreground} />} onPress={addCoworker} />
+                    {canManage(section.box.access) && (
+                        <View style={{ gap: spacing.md, paddingHorizontal: HOME_GUTTER }}>
+                            {createsCoworkers && <PillButton label={t('newCoworkerIn', { box: section.label })} variant={section.members.length === 0 ? 'primary' : 'secondary'} icon={<Icon name="plus" size={16} color={section.members.length === 0 ? theme.primaryForeground : theme.foreground} />} onPress={addCoworker} />}
+                            {sharesCoworkers && section.members.length > 0 && <PillButton label={tShare('open')} variant="secondary" icon={<Icon name="link" size={16} color={theme.foreground} />} onPress={() => router.push({ pathname: '/box/[id]/share', params: { id } })} />}
                         </View>
                     )}
                 </>

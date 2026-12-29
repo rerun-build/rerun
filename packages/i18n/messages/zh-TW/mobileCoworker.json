@@ -258,14 +258,14 @@
             "stats": "展示它的數據"
         },
         "copy": {
-            "alwaysTitle": "永遠跟著它",
+            "alwaysTitle": "{count, plural, =1 {永遠跟著它} other {永遠跟著它們}}",
             "always": {
-                "personality": "個性",
-                "skills": "技能",
-                "routines": "例行任務",
-                "webhooks": "Webhook"
+                "personality": "{count, plural, other {個性}}",
+                "skills": "{count, plural, other {技能}}",
+                "routines": "{count, plural, other {例行任務}}",
+                "webhooks": "{count, plural, other {Webhook}}"
             },
-            "dataTitle": "它的資料（可選）",
+            "dataTitle": "{count, plural, =1 {它的資料（可選）} other {它們的資料（可選）}}",
             "memories": "記憶",
             "memoriesCount": "{count, plural, other {# 則記憶}} · {size}",
             "memoriesEmpty": "還沒有任何記憶",
@@ -281,21 +281,21 @@
                 "accounts": "{count, plural, =0 {你的已連結帳號} other {你的 # 個已連結帳號}}",
                 "conversations": "你的對話"
             },
-            "packing": "正在打包同事…",
+            "packing": "{count, plural, =1 {正在打包同事…} other {正在打包 # 位同事…}}",
             "createLink": "建立連結",
             "carried": {
                 "memories": "{count, plural, other {# 則記憶}}",
-                "database": "它的資料庫（{size}，未掃描機密資訊）",
+                "database": "{count, plural, =1 {它的資料庫（{size}，未掃描機密資訊）} other {它們的資料庫（{size}，未掃描機密資訊）}}",
                 "files": "{count, plural, other {# 個工作區檔案}}"
             },
-            "confirmTitle": "要連同資料一起傳送 {name} 嗎？",
-            "confirmDescription": "副本會包含 {items}。在您撤銷之前，任何持有連結的人都能讀取全部內容。",
+            "confirmTitle": "{count, plural, =1 {要連同資料一起傳送 {name} 嗎？} other {要連同資料一起傳送 # 位同事嗎？}}",
+            "confirmDescription": "{count, plural, other {副本會包含 {items}。在您撤銷之前，任何持有連結的人都能讀取全部內容。}}",
             "cancel": "取消",
-            "linkTitle": "它的連結",
+            "linkTitle": "{count, plural, =1 {它的連結} other {它們的連結}}",
             "failed": "無法建立連結，請再試一次。",
-            "loadFailed": "無法讀取該同事。",
+            "loadFailed": "{count, plural, =1 {無法讀取該同事。} other {無法讀取這些同事。}}",
             "retry": "重試",
-            "shareMessage": "認識 {name}，我的 AI 同事：{link}"
+            "shareMessage": "認識 {name}，我的 AI {count, plural, other {同事}}：{link}"
         }
     },
     "profile": {

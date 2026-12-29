@@ -171,6 +171,18 @@
         "count": "{count, plural, other {# 位同事}}",
         "openToAll": "對工作區開放",
         "restricted": "受限",
+        "share": {
+            "open": "分享同事",
+            "title": "分享同事",
+            "full": "最多 {max} 位同事",
+            "count": "{count, plural, other {# 位同事}}",
+            "all": "全選",
+            "none": "清除",
+            "leftBehind": "{from} 會把工作交給 {to}",
+            "add": "新增",
+            "continue": "{count, plural, =0 {繼續} other {繼續 · #}}",
+            "refused": "您無法分享這些同事"
+        },
         "create": {
             "title": "新增 Box",
             "stage": "為你的 Box 命名",

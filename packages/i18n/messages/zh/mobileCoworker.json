@@ -258,14 +258,14 @@
             "stats": "展示它的数据"
         },
         "copy": {
-            "alwaysTitle": "始终随行",
+            "alwaysTitle": "{count, plural, =1 {始终随行} other {始终随行}}",
             "always": {
-                "personality": "个性",
-                "skills": "技能",
-                "routines": "例行任务",
-                "webhooks": "Webhook"
+                "personality": "{count, plural, other {个性}}",
+                "skills": "{count, plural, other {技能}}",
+                "routines": "{count, plural, other {例行任务}}",
+                "webhooks": "{count, plural, other {Webhook}}"
             },
-            "dataTitle": "它的数据（可选）",
+            "dataTitle": "{count, plural, =1 {它的数据（可选）} other {它们的数据（可选）}}",
             "memories": "记忆",
             "memoriesCount": "{count, plural, other {# 条记忆}} · {size}",
             "memoriesEmpty": "还没有任何记忆",
@@ -281,21 +281,21 @@
                 "accounts": "{count, plural, =0 {你的已连接账号} other {你的 # 个已连接账号}}",
                 "conversations": "你的对话"
             },
-            "packing": "正在打包同事…",
+            "packing": "{count, plural, =1 {正在打包同事…} other {正在打包 # 位同事…}}",
             "createLink": "创建链接",
             "carried": {
                 "memories": "{count, plural, other {# 条记忆}}",
-                "database": "其数据库（{size}，未扫描密钥）",
+                "database": "{count, plural, other {其数据库（{size}，未扫描密钥）}}",
                 "files": "{count, plural, other {# 个工作区文件}}"
             },
-            "confirmTitle": "连同数据一起发送 {name}？",
-            "confirmDescription": "副本将包含 {items}。在您撤销之前，持有链接的任何人都能读取全部内容。",
+            "confirmTitle": "{count, plural, =1 {连同数据一起发送 {name}？} other {连同数据一起发送 # 位同事？}}",
+            "confirmDescription": "{count, plural, other {副本将包含 {items}。在您撤销之前，持有链接的任何人都能读取全部内容。}}",
             "cancel": "取消",
-            "linkTitle": "它的链接",
+            "linkTitle": "{count, plural, =1 {它的链接} other {它们的链接}}",
             "failed": "无法创建链接，请重试。",
-            "loadFailed": "无法读取该同事。",
+            "loadFailed": "{count, plural, =1 {无法读取该同事。} other {无法读取这些同事。}}",
             "retry": "重试",
-            "shareMessage": "认识 {name}，我的 AI 同事：{link}"
+            "shareMessage": "认识 {name}，我的 AI {count, plural, other {同事}}：{link}"
         }
     },
     "profile": {

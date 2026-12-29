@@ -171,6 +171,18 @@
         "count": "{count, plural, one {# coworker} other {# coworkers}}",
         "openToAll": "Abierta al workspace",
         "restricted": "Restringida",
+        "share": {
+            "open": "Compartir coworkers",
+            "title": "Compartir coworkers",
+            "full": "{max} coworkers como máximo",
+            "count": "{count, plural, one {# coworker} other {# coworkers}}",
+            "all": "Seleccionar todo",
+            "none": "Deseleccionar",
+            "leftBehind": "{from} delega trabajo en {to}",
+            "add": "Añadir",
+            "continue": "{count, plural, =0 {Continuar} one {Continuar · #} other {Continuar · #}}",
+            "refused": "No puedes compartir estos coworkers"
+        },
         "create": {
             "title": "Nueva Box",
             "stage": "Ponle nombre a tu Box",

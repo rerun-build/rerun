@@ -258,14 +258,14 @@
             "stats": "통계 보여주기"
         },
         "copy": {
-            "alwaysTitle": "항상 함께",
+            "alwaysTitle": "{count, plural, other {항상 함께}}",
             "always": {
-                "personality": "성격",
-                "skills": "스킬",
-                "routines": "루틴",
-                "webhooks": "웹훅"
+                "personality": "{count, plural, other {성격}}",
+                "skills": "{count, plural, other {스킬}}",
+                "routines": "{count, plural, other {루틴}}",
+                "webhooks": "{count, plural, other {웹훅}}"
             },
-            "dataTitle": "데이터, 원하면",
+            "dataTitle": "{count, plural, other {데이터, 원하면}}",
             "memories": "기억",
             "memoriesCount": "{count, plural, other {기억 #개}} · {size}",
             "memoriesEmpty": "아직 기억한 내용이 없어요",
@@ -281,21 +281,21 @@
                 "accounts": "{count, plural, =0 {연결된 계정} other {연결된 계정 #개}}",
                 "conversations": "대화"
             },
-            "packing": "동료 준비 중…",
+            "packing": "{count, plural, =1 {동료 준비 중…} other {동료 #명 준비 중…}}",
             "createLink": "링크 만들기",
             "carried": {
                 "memories": "{count, plural, other {기억 #개}}",
-                "database": "데이터베이스({size}, 비밀 값 검사 안 함)",
+                "database": "{count, plural, other {데이터베이스({size}, 비밀 값 검사 안 함)}}",
                 "files": "{count, plural, other {작업 공간 파일 #개}}"
             },
-            "confirmTitle": "{name} 동료를 데이터와 함께 보낼까요?",
-            "confirmDescription": "복사본에 포함되는 항목: {items}. 링크를 가진 누구나 취소하기 전까지 모두 읽을 수 있어요.",
+            "confirmTitle": "{count, plural, =1 {{name} 동료를 데이터와 함께 보낼까요?} other {동료 #명을 데이터와 함께 보낼까요?}}",
+            "confirmDescription": "{count, plural, other {복사본에 포함되는 항목: {items}. 링크를 가진 누구나 취소하기 전까지 모두 읽을 수 있어요.}}",
             "cancel": "취소",
-            "linkTitle": "링크",
+            "linkTitle": "{count, plural, other {링크}}",
             "failed": "링크를 만들 수 없습니다. 다시 시도하세요.",
-            "loadFailed": "동료를 불러올 수 없습니다.",
+            "loadFailed": "{count, plural, other {동료를 불러올 수 없습니다.}}",
             "retry": "다시 시도",
-            "shareMessage": "제 AI 동료 {name}, 소개해요: {link}"
+            "shareMessage": "제 AI {count, plural, other {동료}} {name}, 소개해요: {link}"
         }
     },
     "profile": {

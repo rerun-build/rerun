@@ -171,6 +171,18 @@
         "count": "{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}",
         "openToAll": "Deschis spațiului de lucru",
         "restricted": "Restricționat",
+        "share": {
+            "open": "Partajați coworkeri",
+            "title": "Partajați coworkeri",
+            "full": "Cel mult {max} coworkeri",
+            "count": "{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}",
+            "all": "Selectați tot",
+            "none": "Deselectați",
+            "leftBehind": "{from} deleagă sarcini către {to}",
+            "add": "Adăugați",
+            "continue": "{count, plural, =0 {Continuați} one {Continuați · #} few {Continuați · #} other {Continuați · #}}",
+            "refused": "Nu puteți partaja acești coworkeri"
+        },
         "create": {
             "title": "Box nou",
             "stage": "Denumește Box-ul",
