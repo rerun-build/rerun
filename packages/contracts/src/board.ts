@@ -114,7 +114,28 @@ export const agentViewSchema = z.object({
 })
 export type AgentView = z.infer<typeof agentViewSchema>
 
+// What a mail to a coworker's address may do: `open`, the members and the listed addresses wake it;
+// `strict`, only the listed addresses, in a run that reads and asks before it acts; `off`, nothing.
+export const COWORKER_MAIL_LEVELS = ['open', 'strict', 'off'] as const
+export const coworkerMailLevelSchema = z.enum(COWORKER_MAIL_LEVELS)
+export type CoworkerMailLevel = z.infer<typeof coworkerMailLevelSchema>
+
+export function isCoworkerMailLevel(value: unknown): value is CoworkerMailLevel {
+    return COWORKER_MAIL_LEVELS.includes(value as CoworkerMailLevel)
+}
+
 // A coworker's own email address, read apart from its sheet so the Chief of Staff, who sits in no Box,
-// has one too. Null when the install sends no mail.
-export const coworkerEmailViewSchema = z.object({ address: z.string().nullable() })
+// has one too. Null when the install sends no mail. `level`, `workspaceReceives` and `canManage`:
+// optional, a server older than them sends none.
+export const coworkerEmailViewSchema = z.object({
+    address: z.string().nullable(),
+    level: coworkerMailLevelSchema.optional(),
+    // The workspace's admin left its coworkers' mail on.
+    workspaceReceives: z.boolean().optional(),
+    // The member may change the level and the address.
+    canManage: z.boolean().optional(),
+})
 export type CoworkerEmailView = z.infer<typeof coworkerEmailViewSchema>
+
+export const coworkerEmailLevelPatchSchema = z.object({ level: coworkerMailLevelSchema })
+export type CoworkerEmailLevelPatch = z.infer<typeof coworkerEmailLevelPatchSchema>

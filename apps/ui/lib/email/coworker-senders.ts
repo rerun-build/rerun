@@ -1,4 +1,4 @@
-import { EMAIL_SHAPE } from '@rerun/contracts'
+import { EMAIL_SHAPE, type CoworkerMailLevel } from '@rerun/contracts'
 
 // Who may write to a coworker's address without asking, besides the workspace's members: outside
 // addresses, or whole domains written `@company.com`. Shared by the popover, the server action that
@@ -6,10 +6,14 @@ import { EMAIL_SHAPE } from '@rerun/contracts'
 
 export type UnknownSenderPolicy = 'ask' | 'ignore'
 
-// A member of the workspace may always write; `allowedSenders` are the outside addresses, or whole
-// domains written `@company.com`, whose mail is read without asking. `senderName` signs what it sends,
-// null for the coworker's own name.
-export type CoworkerEmailSettings = { address: string; senderName: string | null; allowedSenders: string[]; unknownSenders: UnknownSenderPolicy }
+// `allowedSenders` are the outside addresses, or whole domains written `@company.com`, whose mail is
+// read without asking; at the `open` level a member of the workspace may write too, and anyone else
+// waits or is never read as `unknownSenders` says. `senderName` signs what it sends, null for the
+// coworker's own name.
+export type CoworkerEmailSettings = { address: string; senderName: string | null; allowedSenders: string[]; unknownSenders: UnknownSenderPolicy; level: CoworkerMailLevel }
+
+// As a member reads it: the coworker's own settings, and whether its workspace receives mail at all.
+export type CoworkerEmailState = CoworkerEmailSettings & { workspaceReceives: boolean }
 
 export const UNKNOWN_SENDER_POLICIES: readonly UnknownSenderPolicy[] = ['ask', 'ignore']
 

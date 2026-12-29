@@ -12,11 +12,11 @@ vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: async () => brand.curr
 vi.mock('@rerun/cloud/coworker-domain.server', () => ({ verifiedWorkspaceCoworkerDomain: async () => workspaceDomain.verified }))
 vi.mock('@/lib/email/client', () => ({ TRANSACTIONAL_FROM: 'Rerun <hey@notifications.rerun.build>', MARKETING_FROM: 'Rerun <hey@marketing.rerun.build>', NEWSLETTER_FROM: 'Rerun <news@marketing.rerun.build>', REPLY_TO: 'help@rerun.build' }))
 
-const { coworkerAddressAvailability, coworkerEmailDomainOf, ensureCoworkerAddress, isAddressTaken, pickedCoworkerAddress, splitAddress } = await import('./coworker-address')
+const { coworkerAddressAvailability, coworkerEmailDomainOf, ensureCoworkerAddress, isAddressTaken, pickedCoworkerAddress, renewCoworkerAddress, splitAddress } = await import('./coworker-address')
 
 const AGENCY: Brand = { ...RERUN_BRAND, organizationId: 'org-nordlys', name: 'Nordlys' }
 
-const ROW = { workspace_id: 7, kind: 'coworker', handle: 'nora', name: 'Nora', email_local_part: null, email_sender_name: 'Nora at Acme', email_allowed_senders: ['@clientco.com'], email_unknown_senders: 'ignore' }
+const ROW = { workspace_id: 7, kind: 'coworker', handle: 'nora', name: 'Nora', email_local_part: null, email_sender_name: 'Nora at Acme', email_allowed_senders: ['@clientco.com'], email_unknown_senders: 'ignore', email_level: 'strict' }
 
 beforeEach(() => {
     vi.stubEnv('COWORKER_EMAIL_DOMAIN', 'Rerun.Email')
@@ -34,7 +34,7 @@ describe('ensureCoworkerAddress', () => {
         })
         const email = await ensureCoworkerAddress(db.client, 'agent-1')
         expect(email?.address).toMatch(/^nora\.[a-hj-km-np-z2-9]{4}@rerun\.email$/)
-        expect(email).toMatchObject({ senderName: 'Nora at Acme', allowedSenders: ['@clientco.com'], unknownSenders: 'ignore' })
+        expect(email).toMatchObject({ senderName: 'Nora at Acme', allowedSenders: ['@clientco.com'], unknownSenders: 'ignore', level: 'strict' })
         const update = db.chainsOn('agents').find(chain => writeMethodOf(chain))
         expect(update?.find(call => call.method === 'is')?.args).toEqual(['email_local_part', null])
     })
@@ -55,6 +55,46 @@ describe('ensureCoworkerAddress', () => {
         const db = fakeSupabase(() => ({ data: ROW }))
         expect(await ensureCoworkerAddress(db.client, 'agent-1')).toBeNull()
         expect(db.calls).toHaveLength(0)
+    })
+})
+
+describe('renewCoworkerAddress', () => {
+    // The agent row as the database holds it, written by the update the function sends.
+    function renewing(over: { taken?: boolean } = {}) {
+        let localPart = 'nora.k7f2'
+        return fakeSupabase((table, calls) => {
+            if (table === 'retired_coworker_addresses') return writeMethodOf(calls) ? undefined : { data: [] }
+            const update = calls.find(call => call.method === 'update')
+            if (update) {
+                if (over.taken) return { error: { code: '23505', message: 'duplicate key value violates unique constraint "agents_email_local_part_key"' } }
+                localPart = (update.args[0] as { email_local_part: string }).email_local_part
+                return { data: { email_local_part: localPart } }
+            }
+            if (calls.some(call => call.method === 'in')) return { data: [] }
+            return { data: { ...ROW, email_local_part: localPart } }
+        })
+    }
+
+    it('draws a fresh address over the one it had, and retires the old one for good', async () => {
+        const db = renewing()
+        const email = await renewCoworkerAddress(db.client, 'agent-1')
+        expect(email?.address).toMatch(/^nora\.[a-hj-km-np-z2-9]{4}@rerun\.email$/)
+        expect(email?.address).not.toBe('nora.k7f2@rerun.email')
+        const update = db.chainsOn('agents').find(chain => writeMethodOf(chain))
+        expect(update?.filter(call => call.method === 'eq').map(call => call.args)).toContainEqual(['email_local_part', 'nora.k7f2'])
+        expect(db.writes('retired_coworker_addresses')[0]?.payload).toMatchObject({ local_part: 'nora.k7f2', workspace_id: 7, replaced: true })
+    })
+
+    it('gives up after a few draws another coworker took first, retiring nothing', async () => {
+        const db = renewing({ taken: true })
+        await expect(renewCoworkerAddress(db.client, 'agent-1')).rejects.toThrow('No free email address')
+        expect(db.writes('retired_coworker_addresses')).toHaveLength(0)
+    })
+
+    it('replaces nothing for a coworker without an address', async () => {
+        const db = fakeSupabase(() => ({ data: ROW }))
+        expect(await renewCoworkerAddress(db.client, 'agent-1')).toBeNull()
+        expect(db.writes('agents')).toHaveLength(0)
     })
 })
 
@@ -104,7 +144,7 @@ describe('splitAddress', () => {
 })
 
 // The addresses other coworkers have, and those deleted coworkers had (with their workspace).
-function takenAddresses(taken: string[], retired: Array<{ local_part: string; workspace_id: number }> = []) {
+function takenAddresses(taken: string[], retired: Array<{ local_part: string; workspace_id: number; replaced?: boolean }> = []) {
     return fakeSupabase(table => ({ data: table === 'retired_coworker_addresses' ? retired : taken.map(email_local_part => ({ email_local_part })) }))
 }
 
@@ -144,6 +184,9 @@ describe('coworkerAddressAvailability', () => {
         const retired = [{ local_part: 'invoices', workspace_id: 9 }]
         expect((await coworkerAddressAvailability(takenAddresses([], retired).client, 'invoices', OURS)).available).toBe(false)
         expect((await coworkerAddressAvailability(takenAddresses([], retired).client, 'invoices', { workspaceId: 9 })).available).toBe(true)
+        // RER-1637: replaced by a new address, it is given to nobody again, its own workspace included.
+        const replaced = [{ local_part: 'invoices', workspace_id: 9, replaced: true }]
+        expect((await coworkerAddressAvailability(takenAddresses([], replaced).client, 'invoices', { workspaceId: 9 })).available).toBe(false)
     })
 })
 

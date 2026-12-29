@@ -9,6 +9,8 @@ const facts = (over: Partial<SenderFacts> = {}): SenderFacts => ({
     memberId: null,
     allowedSenders: [],
     unknownSenders: 'ask',
+    level: 'open',
+    workspaceReceives: true,
     ownAddress: 'nora.k7f2@rerun.email',
     headers: {},
     ...over,
@@ -16,12 +18,12 @@ const facts = (over: Partial<SenderFacts> = {}): SenderFacts => ({
 
 describe('decideSender', () => {
     it('wakes the coworker for a member whose domain vouched for the mail', () => {
-        expect(decideSender(facts({ memberId: 'user-1' }))).toEqual({ action: 'wake', memberId: 'user-1' })
+        expect(decideSender(facts({ memberId: 'user-1' }))).toEqual({ action: 'wake', memberId: 'user-1', readOnly: false })
     })
 
     it('wakes it for an allowed address or a whole allowed domain', () => {
-        expect(decideSender(facts({ allowedSenders: ['paul@client.com'] }))).toEqual({ action: 'wake', memberId: null })
-        expect(decideSender(facts({ allowedSenders: ['@client.com'] }))).toEqual({ action: 'wake', memberId: null })
+        expect(decideSender(facts({ allowedSenders: ['paul@client.com'] }))).toEqual({ action: 'wake', memberId: null, readOnly: false })
+        expect(decideSender(facts({ allowedSenders: ['@client.com'] }))).toEqual({ action: 'wake', memberId: null, readOnly: false })
     })
 
     it('never trusts a From its domain did not vouch for, even a member', () => {
@@ -32,6 +34,22 @@ describe('decideSender', () => {
     it('holds a stranger in ask mode and drops one in ignore mode', () => {
         expect(decideSender(facts())).toEqual({ action: 'hold' })
         expect(decideSender(facts({ unknownSenders: 'ignore' }))).toEqual({ action: 'drop', reason: 'ignored' })
+    })
+
+    it('at strict, wakes only the listed addresses, a member included, in a run that only reads', () => {
+        const strict = (over: Partial<SenderFacts>) => decideSender(facts({ level: 'strict', ...over }))
+        expect(strict({ allowedSenders: ['paul@client.com'] })).toEqual({ action: 'wake', memberId: null, readOnly: true })
+        expect(strict({ allowedSenders: ['@client.com'], memberId: 'user-1' })).toEqual({ action: 'wake', memberId: 'user-1', readOnly: true })
+        expect(strict({ memberId: 'user-1' })).toEqual({ action: 'drop', reason: 'ignored' })
+        expect(strict({ unknownSenders: 'ask' })).toEqual({ action: 'drop', reason: 'ignored' })
+        expect(strict({ verified: false, allowedSenders: ['paul@client.com'] })).toEqual({ action: 'drop', reason: 'ignored' })
+    })
+
+    it('reads nothing at off, nor anything once the workspace turned mail off', () => {
+        expect(decideSender(facts({ level: 'off', memberId: 'user-1' }))).toEqual({ action: 'drop', reason: 'off' })
+        expect(decideSender(facts({ level: 'off', allowedSenders: ['paul@client.com'] }))).toEqual({ action: 'drop', reason: 'off' })
+        expect(decideSender(facts({ workspaceReceives: false, memberId: 'user-1' }))).toEqual({ action: 'drop', reason: 'off' })
+        expect(decideSender(facts({ workspaceReceives: false, level: 'strict', allowedSenders: ['paul@client.com'] }))).toEqual({ action: 'drop', reason: 'off' })
     })
 
     it('drops its own mail and automated answers, whoever sent them', () => {

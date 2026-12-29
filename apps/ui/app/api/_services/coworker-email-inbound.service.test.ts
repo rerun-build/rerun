@@ -3,13 +3,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeSupabase, writeMethodOf, type SupabaseCall } from '@/test/supabase-fake'
 
 const engine = vi.hoisted(() => ({
-    fires: [] as Array<{ slug: string; payload: { token: string; body: string; hold?: string; fromMember?: true } }>,
+    fires: [] as Array<{ slug: string; payload: { token: string; body: string; hold?: string; fromMember?: true; readOnly?: true } }>,
     created: 0,
     outcomes: [] as Array<Record<string, unknown>>,
     heldSupported: true,
+    readOnlySupported: true,
 }))
 // The coworkers' domains organizations verified, and the organization of each workspace.
-const organizations = vi.hoisted(() => ({ ofDomain: new Map<string, string>(), ofWorkspace: new Map<number, string>() }))
+const organizations = vi.hoisted(() => ({ ofDomain: new Map<string, string>(), ofWorkspace: new Map<number, string>(), mailOff: new Set<number>() }))
 // The coworkers' domains workspaces outside any organization verified.
 const workspaceDomains = vi.hoisted(() => ({ ofDomain: new Map<string, number>() }))
 const mail = vi.hoisted(() => ({ verified: true, from: 'Jane Doe <jane@acme.com>', headers: {} as Record<string, string> }))
@@ -28,11 +29,12 @@ vi.mock('@/lib/email/received', () => ({
 }))
 vi.mock('@/lib/engine/client', () => ({
     supportsHeldTrigger: async () => engine.heldSupported,
+    supportsReadOnlyTrigger: async () => engine.readOnlySupported,
     createTrigger: async () => {
         engine.created++
         return { slug: `email-to-your-address-${engine.created}`, token: `token-${engine.created}` }
     },
-    fireTrigger: async (_conn: unknown, _agent: string, slug: string, payload: { token: string; body: string; hold?: string; fromMember?: true }) => {
+    fireTrigger: async (_conn: unknown, _agent: string, slug: string, payload: { token: string; body: string; hold?: string; fromMember?: true; readOnly?: true }) => {
         engine.fires.push({ slug, payload })
         return engine.outcomes.shift() ?? { fired: true, status: 202, runId: 'run-1', sessionId: 'session-1' }
     },
@@ -54,6 +56,7 @@ const nora = (over: AgentRow = {}): AgentRow => ({
     email_local_part: 'nora.k7f2',
     email_allowed_senders: [],
     email_unknown_senders: 'ask',
+    email_level: 'open',
     email_trigger_slug: 'email-to-your-address',
     email_trigger_token: 'secret',
     ...over,
@@ -62,7 +65,7 @@ const nora = (over: AgentRow = {}): AgentRow => ({
 function world(agents: AgentRow[], deliveries = new Set<string>()) {
     return fakeSupabase((table: string, calls: readonly SupabaseCall[]) => {
         if (table === 'agents' && !writeMethodOf(calls)) return { data: agents }
-        if (table === 'workspaces') return { data: [...new Set(agents.map(agent => agent.workspace_id as number))].map(id => ({ id, organization_id: organizations.ofWorkspace.get(id) ?? null })) }
+        if (table === 'workspaces') return { data: [...new Set(agents.map(agent => agent.workspace_id as number))].map(id => ({ id, organization_id: organizations.ofWorkspace.get(id) ?? null, coworker_mail_enabled: !organizations.mailOff.has(id) })) }
         if (table === 'app_webhook_events' && writeMethodOf(calls) === 'insert') {
             const id = (calls.find(call => call.method === 'insert')?.args[0] as { event_id: string }).event_id
             if (deliveries.has(id)) return { error: { code: '23505', message: 'duplicate' } }
@@ -80,11 +83,13 @@ beforeEach(() => {
     organizations.ofDomain = new Map([['agents.nordlys.no', 'org-nordlys'], ['agents.havre.fr', 'org-havre']])
     organizations.ofWorkspace = new Map()
     workspaceDomains.ofDomain = new Map([['agents.acme.com', 7], ['mail.rival.io', 8]])
+    organizations.mailOff = new Set()
     vi.stubGlobal('fetch', vi.fn(async () => new Response(ICS)))
     engine.fires.length = 0
     engine.outcomes.length = 0
     engine.created = 0
     engine.heldSupported = true
+    engine.readOnlySupported = true
     mail.verified = true
     mail.from = 'Jane Doe <jane@acme.com>'
     mail.headers = {}
@@ -126,6 +131,41 @@ describe('a mail to a coworker’s address', () => {
 
         engine.fires.length = 0
         engine.heldSupported = false
+        await handleReceivedEmail(world([nora()]).client, { ...EVENT, email_id: 'email-2' })
+        expect(engine.fires).toHaveLength(0)
+    })
+
+    it('at strict, runs a listed address read-only and leaves a member or a stranger unread', async () => {
+        mail.from = 'paul@client.com'
+        await handleReceivedEmail(world([nora({ email_level: 'strict', email_allowed_senders: ['@client.com'] })]).client, EVENT)
+        expect(engine.fires[0].payload).toMatchObject({ readOnly: true })
+        expect(engine.fires[0].payload.hold).toBeUndefined()
+        expect(engine.fires[0].payload.fromMember).toBeUndefined()
+
+        engine.fires.length = 0
+        mail.from = 'Jane Doe <jane@acme.com>'
+        await handleReceivedEmail(world([nora({ email_level: 'strict' })]).client, { ...EVENT, email_id: 'email-2' })
+        mail.from = 'paul@unknown.io'
+        await handleReceivedEmail(world([nora({ email_level: 'strict' })]).client, { ...EVENT, email_id: 'email-3' })
+        expect(engine.fires).toHaveLength(0)
+    })
+
+    it('holds a strict mail for a person on a box that cannot run it read-only, and never runs it in full', async () => {
+        engine.readOnlySupported = false
+        mail.from = 'paul@client.com'
+        await handleReceivedEmail(world([nora({ email_level: 'strict', email_allowed_senders: ['paul@client.com'] })]).client, EVENT)
+        expect(engine.fires[0].payload).toMatchObject({ hold: 'unknown-sender' })
+        expect(engine.fires[0].payload.readOnly).toBeUndefined()
+
+        engine.fires.length = 0
+        engine.heldSupported = false
+        await handleReceivedEmail(world([nora({ email_level: 'strict', email_allowed_senders: ['paul@client.com'] })]).client, { ...EVENT, email_id: 'email-2' })
+        expect(engine.fires).toHaveLength(0)
+    })
+
+    it('wakes nobody at off, nor anyone of a workspace whose admin turned mail off', async () => {
+        await handleReceivedEmail(world([nora({ email_level: 'off' })]).client, EVENT)
+        organizations.mailOff = new Set([7])
         await handleReceivedEmail(world([nora()]).client, { ...EVENT, email_id: 'email-2' })
         expect(engine.fires).toHaveLength(0)
     })
@@ -220,6 +260,14 @@ describe('a mail to a coworker’s address', () => {
 
     it('opens the Chief of Staff’s thread for the member who wrote', async () => {
         await handleReceivedEmail(world([nora({ id: 'agent-cos', kind: 'foreman', engine_agent_id: 'foreman', email_local_part: 'chief.m3p8' })]).client, { ...EVENT, to: ['chief.m3p8@rerun.email'] })
+        expect(openForemanRoutineThread).toHaveBeenCalledWith(7, 'session-1', 'Pipeline review', expect.objectContaining({ userId: 'user-jane' }), 'trigger')
+    })
+
+    it('at strict, still gives the Chief of Staff’s thread to the listed member who wrote, in a run that only reads', async () => {
+        vi.mocked(openForemanRoutineThread).mockClear()
+        await handleReceivedEmail(world([nora({ id: 'agent-cos', kind: 'foreman', engine_agent_id: 'foreman', email_local_part: 'chief.m3p8', email_level: 'strict', email_allowed_senders: ['jane@acme.com'] })]).client, { ...EVENT, to: ['chief.m3p8@rerun.email'] })
+        expect(engine.fires[0].payload).toMatchObject({ readOnly: true })
+        expect(engine.fires[0].payload.fromMember).toBeUndefined()
         expect(openForemanRoutineThread).toHaveBeenCalledWith(7, 'session-1', 'Pipeline review', expect.objectContaining({ userId: 'user-jane' }), 'trigger')
     })
 

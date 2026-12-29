@@ -176,6 +176,7 @@ export type Database = {
           disabled_reason: string | null
           disabled_schedule_slugs: string[]
           email_allowed_senders: string[]
+          email_level: string
           email_local_part: string | null
           email_sender_name: string | null
           email_trigger_slug: string | null
@@ -203,6 +204,7 @@ export type Database = {
           disabled_reason?: string | null
           disabled_schedule_slugs?: string[]
           email_allowed_senders?: string[]
+          email_level?: string
           email_local_part?: string | null
           email_sender_name?: string | null
           email_trigger_slug?: string | null
@@ -230,6 +232,7 @@ export type Database = {
           disabled_reason?: string | null
           disabled_schedule_slugs?: string[]
           email_allowed_senders?: string[]
+          email_level?: string
           email_local_part?: string | null
           email_sender_name?: string | null
           email_trigger_slug?: string | null
@@ -3601,16 +3604,19 @@ export type Database = {
       retired_coworker_addresses: {
         Row: {
           local_part: string
+          replaced: boolean
           retired_at: string
           workspace_id: number
         }
         Insert: {
           local_part: string
+          replaced?: boolean
           retired_at?: string
           workspace_id: number
         }
         Update: {
           local_part?: string
+          replaced?: boolean
           retired_at?: string
           workspace_id?: number
         }
@@ -5725,6 +5731,7 @@ export type Database = {
           boxes_archived_at: string | null
           boxes_deleted_at: string | null
           boxes_disabled_at: string | null
+          coworker_mail_enabled: boolean
           created_at: string
           current_period_end: string | null
           custom_integrations: boolean
@@ -5792,6 +5799,7 @@ export type Database = {
           boxes_archived_at?: string | null
           boxes_deleted_at?: string | null
           boxes_disabled_at?: string | null
+          coworker_mail_enabled?: boolean
           created_at?: string
           current_period_end?: string | null
           custom_integrations?: boolean
@@ -5859,6 +5867,7 @@ export type Database = {
           boxes_archived_at?: string | null
           boxes_deleted_at?: string | null
           boxes_disabled_at?: string | null
+          coworker_mail_enabled?: boolean
           created_at?: string
           current_period_end?: string | null
           custom_integrations?: boolean

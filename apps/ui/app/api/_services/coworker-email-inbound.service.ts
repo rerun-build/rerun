@@ -2,7 +2,7 @@ import 'server-only'
 
 import { workspacesOfCoworkerDomains } from '@rerun/cloud/coworker-domain.server'
 import { organizationsOfCoworkerDomains } from '@rerun/cloud/organizations.server'
-import { htmlToText, readCapped, reportBestEffortFailure } from '@rerun/contracts'
+import { htmlToText, isCoworkerMailLevel, readCapped, reportBestEffortFailure } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@/app/api/database.types'
 import { memberIdsByEmail } from '@/app/api/_services/member-emails.service'
@@ -18,7 +18,7 @@ import { isCalendarFile, readInvitation, type Invitation } from '@/lib/email/ics
 import { decideSender } from '@/lib/email/inbound-policy'
 import { listReceivedAttachments, readReceivedEmail, type ReceivedAttachment, type ReceivedEmail } from '@/lib/email/received'
 import { addressOf, coworkerEmailDomain } from '@/lib/email/sender'
-import { createTrigger, fireTrigger, supportsHeldTrigger, type TriggerFireOutcome } from '@/lib/engine/client'
+import { createTrigger, fireTrigger, supportsHeldTrigger, supportsReadOnlyTrigger, type TriggerFireOutcome } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
 import { openForemanRoutineThread } from '@/lib/foreman/conversation'
 import { selectMany } from '@/supabase/supabase-helpers'
@@ -48,7 +48,7 @@ const TRIGGER_BODY = [
 // What Resend's `email.received` webhook carries: who and what, never the body.
 export type ReceivedEvent = { email_id: string; to?: string[] | null; cc?: string[] | null; received_for?: string[] | null }
 
-const RECIPIENT_COLUMNS = ['id', 'workspace_id', 'kind', 'engine_agent_id', 'disabled_at', 'email_local_part', 'email_allowed_senders', 'email_unknown_senders', 'email_trigger_slug', 'email_trigger_token'] as const
+const RECIPIENT_COLUMNS = ['id', 'workspace_id', 'kind', 'engine_agent_id', 'disabled_at', 'email_local_part', 'email_allowed_senders', 'email_unknown_senders', 'email_level', 'email_trigger_slug', 'email_trigger_token'] as const
 
 type Recipient = {
     id: string
@@ -59,6 +59,7 @@ type Recipient = {
     email_local_part: string | null
     email_allowed_senders: string[]
     email_unknown_senders: string
+    email_level: string
     email_trigger_slug: string | null
     email_trigger_token: string | null
 }
@@ -86,22 +87,25 @@ async function coworkerAddressesOf(event: ReceivedEvent): Promise<{ addresses: C
     return { addresses: [...split.values()].filter(address => shared.has(address.domain) || organizationOf.has(address.domain) || workspaceOf.has(address.domain)), owners: { organizationOf, workspaceOf } }
 }
 
-function reaches(address: CoworkerAddress, agent: Recipient, { organizationOf, workspaceOf }: DomainOwners, organizationOfWorkspace: Map<number, string | null>): boolean {
+function reaches(address: CoworkerAddress, agent: Recipient, { organizationOf, workspaceOf }: DomainOwners, workspaces: Map<number, RecipientWorkspace>): boolean {
     const workspace = workspaceOf.get(address.domain)
     if (workspace !== undefined) return workspace === agent.workspace_id
     const organization = organizationOf.get(address.domain)
-    return organization === undefined || organization === (organizationOfWorkspace.get(agent.workspace_id) ?? null)
+    return organization === undefined || organization === (workspaces.get(agent.workspace_id)?.organization_id ?? null)
 }
 
 // The address a coworker was written at.
-function addressOfRecipient(agent: Recipient, addresses: CoworkerAddress[], owners: DomainOwners, organizationOfWorkspace: Map<number, string | null>): string | null {
-    return addresses.find(address => address.localPart === agent.email_local_part && reaches(address, agent, owners, organizationOfWorkspace))?.address ?? null
+function addressOfRecipient(agent: Recipient, addresses: CoworkerAddress[], owners: DomainOwners, workspaces: Map<number, RecipientWorkspace>): string | null {
+    return addresses.find(address => address.localPart === agent.email_local_part && reaches(address, agent, owners, workspaces))?.address ?? null
 }
 
-async function organizationsOfWorkspaces(supabase: Client, workspaceIds: number[]): Promise<Map<number, string | null>> {
-    const { data, error } = await selectMany(supabase, 'workspaces', ['id', 'organization_id'] as const, { id: workspaceIds })
-    if (error) throw new Error(`Failed to read the organizations of the workspaces a mail was sent to: ${error.message}`)
-    return new Map((data ?? []).map(workspace => [workspace.id, workspace.organization_id]))
+type RecipientWorkspace = { organization_id: string | null; coworker_mail_enabled: boolean }
+
+// The organization of each workspace a mail was sent to, and whether its admin left its mail on.
+async function workspacesOf(supabase: Client, workspaceIds: number[]): Promise<Map<number, RecipientWorkspace>> {
+    const { data, error } = await selectMany(supabase, 'workspaces', ['id', 'organization_id', 'coworker_mail_enabled'] as const, { id: workspaceIds })
+    if (error) throw new Error(`Failed to read the workspaces a mail was sent to: ${error.message}`)
+    return new Map((data ?? []).map(workspace => [workspace.id, workspace]))
 }
 
 function senderName(email: ReceivedEmail): string | null {
@@ -172,7 +176,7 @@ async function giveThreadToMember(supabase: Client, workspaceId: number, agentRo
 
 type Delivery = { email: ReceivedEmail; attachments: () => Promise<ReceivedAttachment[]> }
 
-async function deliverTo(supabase: Client, agent: Recipient, ownAddress: string, delivery: Delivery): Promise<void> {
+async function deliverTo(supabase: Client, agent: Recipient, ownAddress: string, workspaceReceives: boolean, delivery: Delivery): Promise<void> {
     const { email } = delivery
     if (!agent.engine_agent_id || agent.disabled_at) return
     const fromAddress = addressOf(email.from).trim().toLowerCase()
@@ -183,18 +187,25 @@ async function deliverTo(supabase: Client, agent: Recipient, ownAddress: string,
         memberId,
         allowedSenders: agent.email_allowed_senders,
         unknownSenders: isUnknownSenderPolicy(agent.email_unknown_senders) ? agent.email_unknown_senders : 'ask',
+        level: isCoworkerMailLevel(agent.email_level) ? agent.email_level : 'open',
+        workspaceReceives,
         ownAddress,
         headers: email.headers,
     })
     if (decision.action === 'drop') return
 
     const conn = await getWorkspaceConnection(agent.workspace_id)
+    // An older box would run with every tool a call asked to only read: the mail waits for a person
+    // there instead, or for nobody on a box older still.
+    const readOnly = decision.action === 'wake' && decision.readOnly
+    const hold = decision.action === 'hold' || (readOnly && !(await supportsReadOnlyTrigger(conn)))
     // An older box would run a call asked to wait: the mail of a stranger then waits for nobody.
-    if (decision.action === 'hold' && !(await supportsHeldTrigger(conn))) return
+    if (hold && !(await supportsHeldTrigger(conn))) return
     if (!(await claimQuota(supabase, `agent:${agent.id}`, 'email_wake', [dayKey(new Date())], [DAILY_EMAIL_WAKE_LIMIT]))) return
 
-    const { files, invitations } = await fileAttachments(conn, agent.engine_agent_id, await delivery.attachments(), decision.action === 'wake')
-    const fromMember = decision.action === 'wake' && decision.memberId !== null
+    const { files, invitations } = await fileAttachments(conn, agent.engine_agent_id, await delivery.attachments(), !hold)
+    // A member at `strict` is read like anyone listed: screened, never taken as their own request.
+    const fromMember = !hold && decision.action === 'wake' && decision.memberId !== null && !decision.readOnly
     const text = email.text ?? (email.html ? htmlToText(email.html) : '')
     const body = JSON.stringify({
         to: ownAddress,
@@ -208,7 +219,7 @@ async function deliverTo(supabase: Client, agent: Recipient, ownAddress: string,
         attachments: files,
         invitations,
     })
-    const call = (trigger: { token: string }) => ({ token: trigger.token, method: 'POST' as const, query: '', contentType: 'application/json', body, bodyBytes: Buffer.byteLength(body, 'utf8'), ...(decision.action === 'hold' ? { hold: 'unknown-sender' as const } : {}), ...(fromMember ? { fromMember: true as const } : {}) })
+    const call = (trigger: { token: string }) => ({ token: trigger.token, method: 'POST' as const, query: '', contentType: 'application/json', body, bodyBytes: Buffer.byteLength(body, 'utf8'), ...(hold ? { hold: 'unknown-sender' as const } : {}), ...(fromMember ? { fromMember: true as const } : {}), ...(readOnly && !hold ? { readOnly: true as const } : {}) })
 
     let trigger = await ensureTrigger(supabase, conn, agent, false)
     let outcome: TriggerFireOutcome = await fireTrigger(conn, agent.engine_agent_id, trigger.slug, call(trigger))
@@ -230,10 +241,10 @@ export async function handleReceivedEmail(supabase: Client, event: ReceivedEvent
     const { data: agents, error } = await selectMany(supabase, 'agents', RECIPIENT_COLUMNS, { email_local_part: [...new Set(addresses.map(address => address.localPart))] })
     if (error) throw new Error(`Failed to read the coworkers a mail was sent to: ${error.message}`)
     if (!agents?.length) return { failed: false }
-    const organizationOfWorkspace = owners.organizationOf.size > 0 ? await organizationsOfWorkspaces(supabase, [...new Set(agents.map(agent => agent.workspace_id))]) : new Map<number, string | null>()
+    const workspaces = await workspacesOf(supabase, [...new Set(agents.map(agent => agent.workspace_id))])
     const recipients = agents.flatMap(agent => {
-        const ownAddress = addressOfRecipient(agent, addresses, owners, organizationOfWorkspace)
-        return ownAddress ? [{ agent, ownAddress }] : []
+        const ownAddress = addressOfRecipient(agent, addresses, owners, workspaces)
+        return ownAddress ? [{ agent, ownAddress, workspaceReceives: workspaces.get(agent.workspace_id)?.coworker_mail_enabled ?? true }] : []
     })
     if (recipients.length === 0) return { failed: false }
 
@@ -243,7 +254,7 @@ export async function handleReceivedEmail(supabase: Client, event: ReceivedEvent
     const delivery: Delivery = { email, attachments: () => (listed ??= listReceivedAttachments(event.email_id)) }
     let failed = false
     await Promise.all(
-        recipients.map(async ({ agent, ownAddress }) => {
+        recipients.map(async ({ agent, ownAddress, workspaceReceives }) => {
             // Claimed per coworker before anything runs, stamped once it did: Resend redelivers until
             // it is answered, and one mail to two coworkers wakes each once.
             const eventId = `email:${event.email_id}:${agent.id}`
@@ -255,7 +266,7 @@ export async function handleReceivedEmail(supabase: Client, event: ReceivedEvent
                 return
             }
             try {
-                await deliverTo(supabase, agent, ownAddress, delivery)
+                await deliverTo(supabase, agent, ownAddress, workspaceReceives, delivery)
                 await markDeliveryProcessed(supabase, eventId)
             } catch (err) {
                 failed = true

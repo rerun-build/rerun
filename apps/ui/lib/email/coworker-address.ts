@@ -3,7 +3,7 @@ import 'server-only'
 import { randomInt } from 'node:crypto'
 import { verifiedWorkspaceCoworkerDomain } from '@rerun/cloud/coworker-domain.server'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { isAllowedLocalPart, isWhiteLabel, localPartFromName, settledLocalPart, slugify, typedLocalPart, type CoworkerAddressCheck } from '@rerun/contracts'
+import { isAllowedLocalPart, isCoworkerMailLevel, isWhiteLabel, localPartFromName, settledLocalPart, slugify, typedLocalPart, type CoworkerAddressCheck } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { isUnknownSenderPolicy, type CoworkerEmailSettings } from '@/lib/email/coworker-senders'
@@ -14,6 +14,7 @@ import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 type Client = SupabaseClient<Database>
 type AgentUpdate = Database['public']['Tables']['agents']['Update']
+type RetiredAddressInsert = Database['public']['Tables']['retired_coworker_addresses']['Insert']
 
 const UNIQUE_VIOLATION = '23505'
 const ADDRESS_INDEX = 'agents_email_local_part_key'
@@ -67,16 +68,16 @@ function isGivableLocalPart(localPart: string): boolean {
     return isAllowedLocalPart(localPart) && !platformSenderLocalParts().has(localPart)
 }
 
-// The addresses among these that a coworker of this workspace cannot be given: another coworker's, or
-// one a deleted coworker of another workspace had.
+// The addresses among these that a coworker of this workspace cannot be given: another coworker's, one a
+// deleted coworker of another workspace had, or one replaced by a new address anywhere.
 async function takenLocalParts(supabase: Client, workspaceId: number, localParts: string[]): Promise<Set<string>> {
     const [given, retired] = await Promise.all([
         selectMany(supabase, 'agents', ['email_local_part'] as const, { email_local_part: localParts }),
-        selectMany(supabase, 'retired_coworker_addresses', ['local_part', 'workspace_id'] as const, { local_part: localParts }),
+        selectMany(supabase, 'retired_coworker_addresses', ['local_part', 'workspace_id', 'replaced'] as const, { local_part: localParts }),
     ])
     const error = given.error ?? retired.error
     if (error) throw new Error(`Failed to read the taken coworker addresses: ${error.message}`)
-    return new Set([...(given.data ?? []).flatMap(row => (row.email_local_part ? [row.email_local_part] : [])), ...(retired.data ?? []).filter(row => row.workspace_id !== workspaceId).map(row => row.local_part)])
+    return new Set([...(given.data ?? []).flatMap(row => (row.email_local_part ? [row.email_local_part] : [])), ...(retired.data ?? []).filter(row => row.workspace_id !== workspaceId || row.replaced).map(row => row.local_part)])
 }
 
 // Whether a coworker of this workspace may be given this address now, and else up to three that are
@@ -122,7 +123,7 @@ export function splitAddress(address: string): { localPart: string; domain: stri
     return { localPart: lower.slice(0, at), domain: lower.slice(at + 1) }
 }
 
-const SETTINGS_COLUMNS = ['workspace_id', 'kind', 'handle', 'name', 'email_local_part', 'email_sender_name', 'email_allowed_senders', 'email_unknown_senders'] as const
+const SETTINGS_COLUMNS = ['workspace_id', 'kind', 'handle', 'name', 'email_local_part', 'email_sender_name', 'email_allowed_senders', 'email_unknown_senders', 'email_level'] as const
 
 // A coworker's address, given the first time it is asked for and kept through a rename. Null when
 // the feature is off or the coworker is gone.
@@ -138,6 +139,7 @@ export async function ensureCoworkerAddress(supabase: Client, agentRowId: string
         senderName: agent.email_sender_name,
         allowedSenders: agent.email_allowed_senders,
         unknownSenders: isUnknownSenderPolicy(agent.email_unknown_senders) ? agent.email_unknown_senders : 'ask',
+        level: isCoworkerMailLevel(agent.email_level) ? agent.email_level : 'open',
     })
     if (agent.email_local_part) return settings(agent.email_local_part)
 
@@ -154,4 +156,36 @@ export async function ensureCoworkerAddress(supabase: Client, agentRowId: string
         }
     }
     throw new Error(`No free email address found for coworker ${agentRowId}`)
+}
+
+// A fresh address in place of the one the coworker has, drawn like the Chief of Staff's: the old one
+// reaches nobody from then on, and is never given again. Null when the coworker has no
+// address to replace.
+export async function renewCoworkerAddress(supabase: Client, agentRowId: string): Promise<CoworkerEmailSettings | null> {
+    const { data: agent, error } = await selectMaybeSingle(supabase, 'agents', SETTINGS_COLUMNS, { id: agentRowId })
+    if (error) throw new Error(`Failed to read the email address of coworker ${agentRowId}: ${error.message}`)
+    if (!agent?.email_local_part) return null
+    const previous = agent.email_local_part
+
+    for (let attempt = 0; attempt < ALLOCATION_ATTEMPTS; attempt++) {
+        const localPart = localPartOf(agent)
+        if (!isGivableLocalPart(localPart) || (await takenLocalParts(supabase, agent.workspace_id, [localPart])).has(localPart)) continue
+        // Only over the address read above: a second click racing this one keeps the first's.
+        const { data: written, error: writeError } = await supabase.from('agents').update<AgentUpdate>({ email_local_part: localPart }).eq('id', agentRowId).eq('email_local_part', previous).select('email_local_part').maybeSingle()
+        if (writeError && !isAddressTaken(writeError)) throw new Error(`Failed to write the new email address of coworker ${agentRowId}: ${writeError.message}`)
+        if (writeError) continue
+        if (written?.email_local_part) {
+            const { error: retireError } = await supabase.from('retired_coworker_addresses').upsert<RetiredAddressInsert>({ local_part: previous, workspace_id: agent.workspace_id, replaced: true, retired_at: new Date().toISOString() }, { onConflict: 'local_part' })
+            if (retireError) throw new Error(`Failed to retire the old email address of coworker ${agentRowId}: ${retireError.message}`)
+        }
+        return ensureCoworkerAddress(supabase, agentRowId)
+    }
+    throw new Error(`No free email address found for coworker ${agentRowId}`)
+}
+
+// Whether the workspace's admin left mail on for its coworkers, the Chief of Staff included.
+export async function workspaceReceivesMail(supabase: Client, workspaceId: number): Promise<boolean> {
+    const { data, error } = await selectMaybeSingle(supabase, 'workspaces', ['coworker_mail_enabled'] as const, { id: workspaceId })
+    if (error) throw new Error(`Failed to read whether workspace ${workspaceId} receives mail: ${error.message}`)
+    return data?.coworker_mail_enabled ?? true
 }

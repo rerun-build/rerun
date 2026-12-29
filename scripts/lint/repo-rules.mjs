@@ -139,7 +139,6 @@ export const FROZEN = {
         'apps/ui/lib/brain/seed-pages.ts',
         'apps/ui/lib/brand/help-center.ts',
         'apps/ui/lib/data/friendly-columns.ts',
-        'apps/ui/lib/email/coworker-senders.ts',
         'apps/ui/lib/foreman/search-docs.ts',
         'packages/contracts/src/brain-proposal-sections.ts',
         'packages/contracts/src/chat-bubbles.ts',
