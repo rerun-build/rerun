@@ -1,4 +1,4 @@
-import { boxDefaultModelSchema, effortFor, isRecord, MAX_BOX_BACKUPS, MAX_MODEL_ROUTES, modelRouteSchema, providerSchema, RERUN_CONNECTION_ID, sameRoutePick, SELF_IMPROVEMENT_KEYS, TOOL_KEYS, verbositySchema, type BoxRoutes, type ModelRoute, type ReasoningEffort } from '@rerun/contracts'
+import { boxDefaultModelSchema, effortFor, isRecord, MAX_BOX_BACKUPS, MAX_MODEL_ROUTES, modelRouteSchema, providerSchema, RERUN_CONNECTION_ID, sameRoutePick, SELF_IMPROVEMENT_KEYS, TOOL_KEYS, verbositySchema, type BoxRoutes, type ModelRoute, type ReasoningEffort, type SpaceRoutes } from '@rerun/contracts'
 import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
 
@@ -144,19 +144,26 @@ export function workspaceBackupsView(backups: BoxBackupModels, connections: BoxC
 
 // The workspace's routes as the tools show them: each pick with the name of its connection, null for
 // the fallback model.
-export function routingView(routing: BoxRoutes, connections: BoxConnection[]) {
+function routesView(routes: readonly ModelRoute[], connections: BoxConnection[]) {
+    return routes.map(route => ({
+        id: route.id,
+        name: route.name,
+        description: route.description,
+        examples: route.examples,
+        connectionId: route.pick?.connectionId ?? null,
+        connectionName: connections.find(connection => connection.id === route.pick?.connectionId)?.name ?? null,
+        model: route.pick?.model ?? null,
+        effort: route.effort,
+    }))
+}
+
+// `boxes`: the Boxes with routes of their own, which their coworkers pick from instead of the
+// workspace's. A Box left out follows the workspace's.
+export function routingView(routing: BoxRoutes, connections: BoxConnection[], boxes: { id: string; name: string }[], spaceRoutes: SpaceRoutes) {
     return {
         enabled: routing.enabled,
-        routes: routing.routes.map(route => ({
-            id: route.id,
-            name: route.name,
-            description: route.description,
-            examples: route.examples,
-            connectionId: route.pick?.connectionId ?? null,
-            connectionName: connections.find(connection => connection.id === route.pick?.connectionId)?.name ?? null,
-            model: route.pick?.model ?? null,
-            effort: route.effort,
-        })),
+        routes: routesView(routing.routes, connections),
+        boxes: boxes.filter(box => spaceRoutes[box.id]).map(box => ({ boxId: box.id, boxName: box.name, routes: routesView(spaceRoutes[box.id] ?? [], connections) })),
     }
 }
 

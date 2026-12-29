@@ -54,13 +54,13 @@ export const MODEL_TOOL_DEFS = [
     {
         name: 'set_model_routes',
         description:
-            "Write the workspace's Smart routing routes: each one is a kind of conversation, told apart by its first message, with the model it runs on. A coworker on Smart routing reads the first message of each conversation and takes the route it fits, or its own model when none does. Admins only. The whole list is written at once, in order: pass it complete, every saved route you keep with its `id`, a new one without. Never call it to read the routes: list_ai_connections does, and it comes first, for the routes saved and the connections. A saved route left out is deleted, which needs `confirm: true` once the user asked for it. The response carries `routing`, the list as saved: report that one. Then enable_smart_routing_for_all puts the coworkers on it.",
+            "Write the workspace's Smart routing routes: each one is a kind of conversation, told apart by its first message, with the model it runs on. A coworker on Smart routing reads the first message of each conversation and takes the route it fits, or its own model when none does. Admins only. The whole list is written at once, in order: pass it complete, every saved route you keep with its `id`, a new one without. Never call it to read the routes: list_ai_connections does, and it comes first, for the routes saved and the connections. A saved route left out is deleted, which needs `confirm: true` once the user asked for it. The response carries `routing`, the list as saved: report that one. Then enable_smart_routing_for_all puts the coworkers on it. With `box`, it writes that Box's own routes instead, which its coworkers pick from before the workspace's.",
         inputSchema: {
             type: 'object',
             properties: {
                 routes: {
-                    type: 'array',
-                    description: `Up to ${MAX_MODEL_ROUTES} routes.`,
+                    type: ['array', 'null'],
+                    description: `Up to ${MAX_MODEL_ROUTES} routes. Null, with \`box\`, sends that Box back to the workspace's routes.`,
                     items: {
                         type: 'object',
                         properties: {
@@ -76,6 +76,7 @@ export const MODEL_TOOL_DEFS = [
                     },
                 },
                 enabled: { type: 'boolean', description: 'Smart routing switched on for the workspace. Left out, it stays as it is.' },
+                box: { type: 'string', description: 'The id or the name of a Box, for its own routes. A Box with none follows the workspace\'s.' },
                 confirm: { type: 'boolean', description: 'true when the call deletes saved routes the user asked to delete. Without it, such a call is refused and changes nothing.' },
             },
             required: ['routes'],

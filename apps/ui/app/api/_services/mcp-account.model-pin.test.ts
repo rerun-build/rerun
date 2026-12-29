@@ -2,21 +2,23 @@ import type { ModelRoute, ReasoningEffort } from '@rerun/contracts'
 import { workspaceActor } from '@/app/api/_auth/access'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { createSchedule, deleteSchedule, getAgent, getSchedule, listConnections, listSchedules, listSkills, listTriggers, patchAgent, setBoxBackups, setBoxDefault, supportsAgentBackups, supportsAutomationEffort, supportsModelRoutes, supportsScheduleRename, supportsScriptRoutines, updateSchedule, updateTrigger } from '@/lib/engine/client'
+import { createSchedule, deleteSchedule, getAgent, getSchedule, listConnections, listSchedules, listSkills, listTriggers, patchAgent, setBoxBackups, setBoxDefault, supportsAgentBackups, supportsAutomationEffort, supportsBoxRoutes, supportsModelRoutes, supportsScheduleRename, supportsScriptRoutines, updateSchedule, updateTrigger } from '@/lib/engine/client'
 import type { BoxConnection, EngineAgentDetail } from '@/lib/engine/types'
 
 import { renameAgent } from './agent.service'
-import { setWorkspaceRoutes } from './ai-connection.service'
+import { setSpaceRoutes, setWorkspaceRoutes } from './model-routes.service'
 import { resolveAgentTarget } from './chat.service'
 import { dispatchAccountTool } from './mcp-account.service'
 import { listInstalledServices } from './services.service'
 import { getWorkspaceConnection } from './workspace-engine.service'
+import { withServiceRole } from '@/test/service-role'
+import { fakeSupabase } from '@/test/supabase-fake'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_auth/access', async importOriginal => ({ ...(await importOriginal<typeof import('@/app/api/_auth/access')>()), agentRowIdOfAnyId: async (agentId: string) => agentId }))
 vi.mock('@/lib/engine/client')
 vi.mock('@/lib/triggers/webhook', () => ({ MAX_TRIGGER_BODY_BYTES: 1, triggerWebhookUrl: vi.fn(async () => 'https://hook') }))
-vi.mock('./ai-connection.service', () => ({ setWorkspaceRoutes: vi.fn() }))
+vi.mock('./model-routes.service', () => ({ setWorkspaceRoutes: vi.fn(), setSpaceRoutes: vi.fn() }))
 vi.mock('./chat.service', () => ({ ensureSessionRow: vi.fn(), resolveAgentTarget: vi.fn() }))
 vi.mock('./workspace-engine.service', async () => ({ ...(await import('@/app/api/_services/no-engine-error')), getWorkspaceConnection: vi.fn() }))
 vi.mock('./agent.service', () => ({ changeAgentHandle: vi.fn(), createAgent: vi.fn(), deleteAgent: vi.fn(), moveAgentToBox: vi.fn(), renameAgent: vi.fn() }))
@@ -48,7 +50,7 @@ describe('dispatchAccountTool, what a coworker runs on', () => {
         vi.clearAllMocks()
         vi.mocked(resolveAgentTarget).mockResolvedValue({ conn: CONN, engineAgentId: 'engine-agent' })
         vi.mocked(getWorkspaceConnection).mockResolvedValue(CONN)
-        vi.mocked(listConnections).mockResolvedValue({ connections: CONNECTIONS, default: { connectionId: 'claude-rerun', model: 'claude-opus-5-5' }, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] } })
+        vi.mocked(listConnections).mockResolvedValue({ connections: CONNECTIONS, default: { connectionId: 'claude-rerun', model: 'claude-opus-5-5' }, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] }, spaceRoutes: {} })
         vi.mocked(getAgent).mockResolvedValue(onCodex(null))
     })
 
@@ -61,7 +63,7 @@ describe('dispatchAccountTool, what a coworker runs on', () => {
                 { id: 'claude-rerun', name: 'Rerun (person@example.com)', provider: 'claude', models: ['claude-opus-5-5'], connected: true, isDefault: true },
             ],
             backups: { chain: [], creditLastResort: false },
-            routing: { enabled: false, routes: [] },
+            routing: { enabled: false, routes: [], boxes: [] },
         })
     })
 
@@ -269,7 +271,7 @@ describe('dispatchAccountTool, backup models', () => {
         vi.clearAllMocks()
         vi.mocked(resolveAgentTarget).mockResolvedValue({ conn: CONN, engineAgentId: 'engine-agent' })
         vi.mocked(getWorkspaceConnection).mockResolvedValue(CONN)
-        vi.mocked(listConnections).mockResolvedValue({ connections: CONNECTIONS, default: null, backups: WORKSPACE_CHAIN, routes: { enabled: false, routes: [] } })
+        vi.mocked(listConnections).mockResolvedValue({ connections: CONNECTIONS, default: null, backups: WORKSPACE_CHAIN, routes: { enabled: false, routes: [] }, spaceRoutes: {} })
         vi.mocked(supportsAgentBackups).mockResolvedValue(true)
         vi.mocked(listSkills).mockResolvedValue([])
         vi.mocked(listSchedules).mockResolvedValue([])
@@ -353,7 +355,7 @@ describe('dispatchAccountTool, the routes of Smart routing', () => {
         vi.clearAllMocks()
         vi.mocked(getWorkspaceConnection).mockResolvedValue(CONN)
         vi.mocked(supportsModelRoutes).mockResolvedValue(true)
-        vi.mocked(listConnections).mockResolvedValue({ connections: CONNECTIONS, default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: true, routes: [CODE] } })
+        vi.mocked(listConnections).mockResolvedValue({ connections: CONNECTIONS, default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: true, routes: [CODE] }, spaceRoutes: {} })
     })
 
     it('lists the routes with the name of their connection', async () => {
@@ -389,7 +391,7 @@ describe('dispatchAccountTool, the routes of Smart routing', () => {
 
     it('keeps a saved pick whose connection signed out, and refuses a new one on it', async () => {
         const signedOut = [connection('codex-clem', 'Codex Clem', 'codex', ['gpt-6-sol'], false), ...CONNECTIONS.slice(1)]
-        vi.mocked(listConnections).mockResolvedValue({ connections: signedOut, default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: true, routes: [CODE] } })
+        vi.mocked(listConnections).mockResolvedValue({ connections: signedOut, default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: true, routes: [CODE] }, spaceRoutes: {} })
         await setRoutes({ routes: [{ id: 'route-code', name: 'Code', description: 'asks for code', connectionId: 'codex-clem', model: 'gpt-6-sol' }] })
         expect(written()?.routes[0]?.pick).toEqual(CODE.pick)
         await expect(setRoutes({ routes: [{ name: 'Codex', description: 'asks for codex', connectionId: 'codex-clem', model: 'gpt-6-sol' }] })).rejects.toThrow(/not signed in/)
@@ -397,7 +399,7 @@ describe('dispatchAccountTool, the routes of Smart routing', () => {
 
     it('keeps the level of a route on the fallback model, takes any level for it, and clears it on null', async () => {
         const fallback: ModelRoute = { ...CODE, pick: null, effort: 'high' }
-        vi.mocked(listConnections).mockResolvedValue({ connections: CONNECTIONS, default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: true, routes: [fallback] } })
+        vi.mocked(listConnections).mockResolvedValue({ connections: CONNECTIONS, default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: true, routes: [fallback] }, spaceRoutes: {} })
         const again = (extra: Record<string, unknown>) => setRoutes({ routes: [{ id: 'route-code', name: 'Code', description: 'asks for code', ...extra }] })
         await again({})
         expect(written()?.routes[0]).toMatchObject({ pick: null, effort: 'high' })
@@ -410,7 +412,7 @@ describe('dispatchAccountTool, the routes of Smart routing', () => {
     })
 
     it('keeps the examples of a saved route left out, and clears them on []', async () => {
-        vi.mocked(listConnections).mockResolvedValue({ connections: CONNECTIONS, default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: true, routes: [{ ...CODE, examples: ['fix this bug'] }] } })
+        vi.mocked(listConnections).mockResolvedValue({ connections: CONNECTIONS, default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: true, routes: [{ ...CODE, examples: ['fix this bug'] }] }, spaceRoutes: {} })
         const again = (extra: Record<string, unknown>) => setRoutes({ routes: [{ id: 'route-code', name: 'Code', description: 'asks for code', connectionId: 'codex-clem', model: 'gpt-6-sol', ...extra }] })
         await again({})
         expect(written()?.routes[0]?.examples).toEqual(['fix this bug'])
@@ -428,6 +430,37 @@ describe('dispatchAccountTool, the routes of Smart routing', () => {
         await expect(setRoutes({ routes: Array.from({ length: 7 }, (_, index) => ({ name: `R${index}`, description: 'x' })) })).rejects.toThrow(/up to 6 routes/)
         await expect(setRoutes({ routes: [{ name: 'x'.repeat(61), description: 'x' }] })).rejects.toThrow(/routes\.0 name/)
         expect(setWorkspaceRoutes).not.toHaveBeenCalled()
+    })
+
+    it("writes the routes of a Box named by its name, starting from the workspace's, and lists them", async () => {
+        withServiceRole(fakeSupabase(table => (table === 'spaces' ? { data: [{ id: 'box-marketing', name: 'Marketing' }] } : undefined)))
+        vi.mocked(supportsBoxRoutes).mockResolvedValue(true)
+        await setRoutes({ box: 'marketing', routes: [{ id: 'route-code', name: 'Code', description: 'asks for code', connectionId: 'codex-clem', model: 'gpt-6-sol' }] })
+        expect(setSpaceRoutes).toHaveBeenCalledWith(WORKSPACE_ID, 'box-marketing', [expect.objectContaining({ id: 'route-code', name: 'Code' })])
+        expect(setWorkspaceRoutes).not.toHaveBeenCalled()
+
+        vi.mocked(listConnections).mockResolvedValue({ connections: CONNECTIONS, default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: true, routes: [CODE] }, spaceRoutes: { 'box-marketing': [CODE] } })
+        await expect(dispatchAccountTool(member, 'list_ai_connections', {})).resolves.toMatchObject({ routing: { boxes: [{ boxId: 'box-marketing', boxName: 'Marketing', routes: [{ id: 'route-code', connectionName: 'Codex Clem' }] }] } })
+    })
+
+    it('asks before sending a Box with routes of its own back to the workspace, and refuses a Box it does not know', async () => {
+        withServiceRole(fakeSupabase(table => (table === 'spaces' ? { data: [{ id: 'box-marketing', name: 'Marketing' }] } : undefined)))
+        vi.mocked(supportsBoxRoutes).mockResolvedValue(true)
+        vi.mocked(listConnections).mockResolvedValue({ connections: CONNECTIONS, default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: true, routes: [CODE] }, spaceRoutes: { 'box-marketing': [CODE] } })
+        await expect(setRoutes({ box: 'Marketing', routes: null })).rejects.toThrow(/confirm: true/)
+        await expect(setRoutes({ box: 'Sales', routes: [CODE] })).rejects.toThrow(/No Box is named "Sales"/)
+        expect(setSpaceRoutes).not.toHaveBeenCalled()
+        await setRoutes({ box: 'box-marketing', routes: null, confirm: true })
+        expect(setSpaceRoutes).toHaveBeenCalledWith(WORKSPACE_ID, 'box-marketing', null)
+    })
+
+    it('asks for the id when two Boxes share the name it was given', async () => {
+        withServiceRole(fakeSupabase(table => (table === 'spaces' ? { data: [{ id: 'box-a', name: 'Marketing' }, { id: 'box-b', name: 'marketing' }] } : undefined)))
+        vi.mocked(supportsBoxRoutes).mockResolvedValue(true)
+        await expect(setRoutes({ box: 'Marketing', routes: [CODE] })).rejects.toThrow(/2 Boxes are named "Marketing": pass the id of one, "box-a" or "box-b"/)
+        expect(setSpaceRoutes).not.toHaveBeenCalled()
+        await setRoutes({ box: 'box-b', routes: [CODE] })
+        expect(setSpaceRoutes).toHaveBeenCalledWith(WORKSPACE_ID, 'box-b', [expect.objectContaining({ id: 'route-code' })])
     })
 
     it('leaves the routes to admins, on an engine that keeps them', async () => {
