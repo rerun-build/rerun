@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native'
 
-import { saveAgentKeys } from '@/api/agent-keys'
+import { fetchAgentKeys, saveAgentKeys } from '@/api/agent-keys'
+import { answerForemanSecretRequest } from '@/api/foreman-secret'
 import { installService, resolveServices } from '@/api/services'
 import { runConnect } from '@/lib/oauth-connect'
 
@@ -14,6 +15,7 @@ jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn() }))
 jest.mock('react-native-webview', () => ({ WebView: () => null }))
 jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ session: { access_token: 't' }, me: { workspace: { id: 7 } } }) }))
 jest.mock('@/api/agent-keys', () => ({ fetchAgentKeys: jest.fn().mockResolvedValue({ keys: ['OLD_KEY'] }), saveAgentKeys: jest.fn().mockResolvedValue({ keys: [] }) }))
+jest.mock('@/api/foreman-secret', () => ({ answerForemanSecretRequest: jest.fn().mockResolvedValue({ vaultEntry: { id: 'item-1', name: 'Serper' } }) }))
 jest.mock('@/api/services', () => ({ resolveServices: jest.fn(), installService: jest.fn() }))
 jest.mock('@/lib/oauth-connect', () => ({ runConnect: jest.fn() }))
 
@@ -40,9 +42,35 @@ describe('SecretWidget', () => {
     })
 })
 
+describe('a form of the Chief of Staff that sends the key to the Vault', () => {
+    const vaultForm = { v: 2, secrets: [{ key: 'SERPER_API_KEY', label: 'Serper key' }], vault: { name: 'Serper', agentIds: ['nova'] } }
+
+    it('answers it through its conversation, and tells the Chief of Staff the Vault holds the key', async () => {
+        const secret = { ...props('secret', vaultForm), agentId: 'foreman', conversation: { sessionId: 'conv-1', scope: 'foreman' as const } }
+        await render(<HitlBlock {...secret} />)
+        expect(screen.getByText("Saved in your workspace's Vault. Never sent to the model.")).toBeTruthy()
+        await fireEvent.changeText(screen.getByLabelText('Serper key'), 'serper-123')
+        await fireEvent.press(screen.getByLabelText('Save'))
+        await waitFor(() => expect(secret.onAnswer).toHaveBeenCalled())
+        expect(answerForemanSecretRequest).toHaveBeenCalledWith({ accessToken: 't', workspaceId: 7 }, 'conv-1', { SERPER_API_KEY: 'serper-123' })
+        expect(secret.onAnswer.mock.calls[0][0]).toContain('- SERPER_API_KEY: provided (stored in the Vault)')
+        expect(saveAgentKeys).not.toHaveBeenCalledWith(expect.anything(), 'foreman', expect.anything())
+        expect(fetchAgentKeys).not.toHaveBeenCalledWith(expect.anything(), 'foreman')
+    })
+
+    it('saves nothing outside a conversation of the Chief of Staff', async () => {
+        const secret = { ...props('secret', vaultForm), conversation: { sessionId: 's1', scope: 'agent' as const } }
+        await render(<SecretWidget {...secret} />)
+        await fireEvent.changeText(screen.getByLabelText('Serper key'), 'serper-123')
+        await fireEvent.press(screen.getByLabelText('Save'))
+        expect(await screen.findByText('Could not save the credentials')).toBeTruthy()
+        expect(secret.onAnswer).not.toHaveBeenCalled()
+    })
+})
+
 describe('a key request the app cannot draw', () => {
     it('sends it to the web, never to the chat', async () => {
-        const secret = props('secret', { v: 2, secrets: [{ key: 'API_KEY', label: 'API key' }], vault: { name: 'API key' } })
+        const secret = props('secret', { v: 3, secrets: [{ key: 'API_KEY', label: 'API key' }], vault: { name: 'API key' } })
         await render(<HitlBlock {...secret} />)
         expect(screen.getByText('Type it from Rerun on the web, never in this chat.')).toBeTruthy()
         expect(screen.queryByText('Reply below, or')).toBeNull()

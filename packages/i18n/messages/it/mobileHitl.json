@@ -90,6 +90,7 @@
         "paste": "Incolla il valore",
         "whereToFind": "Dove trovarla",
         "storedNote": "Salvata sul tuo Box come variabile del coworker. Mai inviata al modello.",
+        "vaultNote": "Salvata nel Vault del tuo workspace. Mai inviata al modello.",
         "saveFailed": "Impossibile salvare le credenziali"
     },
     "service": {
@@ -137,6 +138,7 @@
         "keysStored": "{stored} salvate su {total}",
         "stored": "Salvata",
         "storedOnBox": "Salvata sul Box. Il coworker vede solo i nomi.",
+        "storedInVault": "Salvate nel Vault. Il Chief of Staff vede solo i nomi.",
         "mcpServer": "Server MCP",
         "handedBackOn": "Hai restituito il browser su {url}",
         "handedBack": "Hai restituito il browser",

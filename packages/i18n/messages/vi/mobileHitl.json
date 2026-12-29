@@ -90,6 +90,7 @@
         "paste": "Dán giá trị",
         "whereToFind": "Tìm ở đâu",
         "storedNote": "Được lưu trên Box của bạn dưới dạng biến của coworker. Không bao giờ gửi cho model.",
+        "vaultNote": "Được lưu trong Vault của workspace của bạn. Không bao giờ gửi cho model.",
         "saveFailed": "Không thể lưu thông tin xác thực"
     },
     "service": {
@@ -137,6 +138,7 @@
         "keysStored": "Đã lưu {stored} trên {total}",
         "stored": "Đã lưu",
         "storedOnBox": "Được lưu trên Box. Coworker chỉ thấy tên.",
+        "storedInVault": "Được lưu trong Vault. Chief of Staff chỉ thấy tên khóa.",
         "mcpServer": "Máy chủ MCP",
         "handedBackOn": "Bạn đã giao lại trình duyệt tại {url}",
         "handedBack": "Bạn đã giao lại trình duyệt",

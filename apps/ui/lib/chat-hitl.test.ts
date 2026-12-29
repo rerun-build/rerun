@@ -372,7 +372,7 @@ describe('parseHitlReply', () => {
         const text = serializeSecretResult([{ key: 'OPENAI_API_KEY', label: 'OpenAI key' }], ['OPENAI_API_KEY'], { id: 'item-openai', name: 'OpenAI key' })
         expect(text).toContain('entryId item-openai')
         expect(text).not.toContain('${KEY}')
-        expect(parseHitlReply(text)).toEqual({ kind: 'secret', entries: [{ key: 'OPENAI_API_KEY', provided: true }] })
+        expect(parseHitlReply(text)).toEqual({ kind: 'secret', entries: [{ key: 'OPENAI_API_KEY', provided: true }], inVault: true })
     })
 
     it('reads back credentials by name only', () => {
@@ -389,12 +389,13 @@ describe('parseHitlReply', () => {
                 { key: 'SHOPIFY_ADMIN_TOKEN', provided: true },
                 { key: 'SHOPIFY_WEBHOOK_SECRET', provided: false },
             ],
+            inVault: false,
         })
     })
 
     it('reads back credentials stored before the copy said coworker', () => {
         const text = 'Credential setup result:\n- LINEAR_API_KEY: provided (stored as an agent variable)\n\nReference a provided variable as ${KEY} in an MCP server config (headers, url, env, args) or in a command. Never ask for the value itself: it is not available to you.'
-        expect(parseHitlReply(text)).toEqual({ kind: 'secret', entries: [{ key: 'LINEAR_API_KEY', provided: true }] })
+        expect(parseHitlReply(text)).toEqual({ kind: 'secret', entries: [{ key: 'LINEAR_API_KEY', provided: true }], inVault: false })
     })
 
     it('reads back an MCP sign-in', () => {

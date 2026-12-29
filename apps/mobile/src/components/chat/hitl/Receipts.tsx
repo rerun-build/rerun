@@ -158,7 +158,7 @@ export function ServiceReceipt({ entries }: { entries: ServiceSetupEntry[] }) {
     )
 }
 
-export function SecretReceipt({ entries }: { entries: { key: string; provided: boolean }[] }) {
+export function SecretReceipt({ entries, inVault }: { entries: { key: string; provided: boolean }[]; inVault: boolean }) {
     const t = useTranslations('mobileHitl.receipts')
     const stored = entries.filter(entry => entry.provided).length
     return (
@@ -167,7 +167,7 @@ export function SecretReceipt({ entries }: { entries: { key: string; provided: b
                 <StatusRow key={entry.key} text={entry.key} approved={entry.provided} label={entry.provided ? t('stored') : t('skipped')} />
             ))}
             <AppText variant="footnote" tone="muted">
-                {t('storedOnBox')}
+                {inVault ? t('storedInVault') : t('storedOnBox')}
             </AppText>
         </ReceiptCard>
     )

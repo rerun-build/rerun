@@ -90,6 +90,7 @@
         "paste": "الصق القيمة",
         "whereToFind": "أين تجدها",
         "storedNote": "تُحفظ على Box الخاص بك كمتغير للزميل. لا تُرسل إلى النموذج أبدًا.",
+        "vaultNote": "يُحفظ في Vault مساحة العمل. لا يُرسل إلى النموذج أبدًا.",
         "saveFailed": "تعذّر حفظ بيانات الاعتماد"
     },
     "service": {
@@ -137,6 +138,7 @@
         "keysStored": "تم حفظ {stored} من {total}",
         "stored": "محفوظ",
         "storedOnBox": "محفوظة على Box. لا يرى الزميل سوى الأسماء.",
+        "storedInVault": "محفوظة في Vault. لا يرى Chief of Staff سوى الأسماء.",
         "mcpServer": "خادم MCP",
         "handedBackOn": "أعدت المتصفح على {url}",
         "handedBack": "أعدت المتصفح",

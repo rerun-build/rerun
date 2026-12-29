@@ -1,10 +1,12 @@
-import { HITL_CANCELLED, pendingSecrets, serializeSecretResult } from '@rerun/contracts'
+import { HITL_CANCELLED, pendingSecrets, pendingSecretVault, serializeSecretResult } from '@rerun/contracts'
 import { useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import { fetchAgentKeys, saveAgentKeys } from '@/api/agent-keys'
+import { answerForemanSecretRequest } from '@/api/foreman-secret'
 import { useCaller } from '@/auth/useCaller'
+import { reloadWorkspaceVault } from '@/components/connectors/useConnectors'
 import { AppText } from '@/components/ui/AppText'
 import { TextField } from '@/components/ui/TextField'
 import { hostOf, openExternalUrl } from '@/lib/url'
@@ -14,11 +16,13 @@ import { HitlAction, HitlCard } from './HitlCard'
 import type { HitlWidgetProps } from './registry'
 
 // The keys a coworker needs, written straight onto the Box as its variables: the hub passes them on
-// and the model never sees a value, only that it was provided.
-export function SecretWidget({ pending, agentId, onAnswer, onDismiss }: HitlWidgetProps) {
+// and the model never sees a value, only that it was provided. A form of the Chief of Staff may send
+// them to the Vault instead: the hub reads that off its request, never off the app.
+export function SecretWidget({ pending, agentId, conversation, onAnswer, onDismiss }: HitlWidgetProps) {
     const t = useTranslations('mobileHitl')
     const caller = useCaller()
     const secrets = pendingSecrets(pending.input)
+    const toVault = pendingSecretVault(pending.input) !== null
     const [values, setValues] = useState<Record<string, string>>({})
     const [saved, setSaved] = useState<string[]>([])
     const [saving, setSaving] = useState(false)
@@ -28,11 +32,11 @@ export function SecretWidget({ pending, agentId, onAnswer, onDismiss }: HitlWidg
     const workspaceId = caller?.workspaceId
 
     useEffect(() => {
-        if (!accessToken || !workspaceId) return
+        if (toVault || !accessToken || !workspaceId) return
         fetchAgentKeys({ accessToken, workspaceId }, agentId)
             .then(list => setSaved(list.keys))
             .catch(() => {})
-    }, [accessToken, workspaceId, agentId])
+    }, [toVault, accessToken, workspaceId, agentId])
 
     const answer = (text: string) => {
         if (sent.current) return
@@ -47,8 +51,15 @@ export function SecretWidget({ pending, agentId, onAnswer, onDismiss }: HitlWidg
         setSaving(true)
         setError(null)
         try {
-            await saveAgentKeys(caller, agentId, filled)
-            answer(serializeSecretResult(secrets, Object.keys(filled)))
+            if (toVault) {
+                if (conversation?.scope !== 'foreman' || !conversation.sessionId) throw new Error(t('secret.saveFailed'))
+                const { vaultEntry } = await answerForemanSecretRequest(caller, conversation.sessionId, filled)
+                if (vaultEntry) reloadWorkspaceVault(caller)
+                answer(serializeSecretResult(secrets, Object.keys(filled), vaultEntry ?? undefined))
+            } else {
+                await saveAgentKeys(caller, agentId, filled)
+                answer(serializeSecretResult(secrets, Object.keys(filled)))
+            }
         } catch (err) {
             setError(err instanceof Error ? err.message : t('secret.saveFailed'))
         } finally {
@@ -63,7 +74,7 @@ export function SecretWidget({ pending, agentId, onAnswer, onDismiss }: HitlWidg
             {reason && <AppText variant="body">{reason}</AppText>}
             {secrets.map(secret => (
                 <View key={secret.key} style={{ gap: spacing.xs }}>
-                    <TextField id={secret.key} label={secret.label} help={[secret.help, t('secret.storedAs', { key: secret.key })].filter(Boolean).join(' · ')} value={values[secret.key] ?? ''} onChangeText={text => setValues(current => ({ ...current, [secret.key]: text }))} placeholder={saved.includes(secret.key) ? t('secret.alreadySaved') : t('secret.paste')} secret />
+                    <TextField id={secret.key} label={secret.label} help={toVault ? secret.help : [secret.help, t('secret.storedAs', { key: secret.key })].filter(Boolean).join(' · ')} value={values[secret.key] ?? ''} onChangeText={text => setValues(current => ({ ...current, [secret.key]: text }))} placeholder={saved.includes(secret.key) ? t('secret.alreadySaved') : t('secret.paste')} secret />
                     {secret.docsUrl && hostOf(secret.docsUrl) && (
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
                             <HitlAction label={t('secret.whereToFind')} onPress={() => openExternalUrl(secret.docsUrl!)} />
@@ -80,7 +91,7 @@ export function SecretWidget({ pending, agentId, onAnswer, onDismiss }: HitlWidg
                 </AppText>
             )}
             <AppText variant="footnote" tone="muted">
-                {t('secret.storedNote')}
+                {toVault ? t('secret.vaultNote') : t('secret.storedNote')}
             </AppText>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', gap: spacing.sm }}>
                 <HitlAction label={t('actions.skip')} onPress={() => answer(HITL_CANCELLED.secret)} />

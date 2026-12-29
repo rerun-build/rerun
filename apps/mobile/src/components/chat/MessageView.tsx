@@ -172,7 +172,7 @@ function MessageViewContent({ message, isLastAssistant, carriesCoworker = isLast
         if (reply?.kind === 'question') return <QuestionReceipt answers={reply.answers} />
         if (reply?.kind === 'approval') return <ApprovalReceipt decisions={reply.decisions} />
         if (reply?.kind === 'service') return <ServiceReceipt entries={reply.entries} />
-        if (reply?.kind === 'secret') return <SecretReceipt entries={reply.entries} />
+        if (reply?.kind === 'secret') return <SecretReceipt entries={reply.entries} inVault={reply.inVault} />
         if (reply?.kind === 'mcp') return <McpReceipt name={reply.name} />
         if (reply?.kind === 'takeover') return <TakeoverReceipt url={reply.url} />
         if (reply?.kind === 'spend') return <SpendReceipt decision={reply} />

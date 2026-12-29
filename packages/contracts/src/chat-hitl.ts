@@ -614,7 +614,7 @@ export function parseAnswers(text: string): QuestionAnswer[] | null {
 export type HitlReply =
     | { kind: 'service'; entries: ServiceSetupEntry[] }
     | { kind: 'question'; answers: QuestionAnswer[] }
-    | { kind: 'secret'; entries: { key: string; provided: boolean }[] }
+    | { kind: 'secret'; entries: { key: string; provided: boolean }[]; inVault: boolean }
     | { kind: 'mcp'; name: string }
     | { kind: 'approval'; decisions: Omit<ApprovalDecision, 'detail'>[] }
     | { kind: 'takeover'; url: string | null }
@@ -633,7 +633,7 @@ export function parseHitlReply(text: string): HitlReply | null {
     const answers = parseAnswers(trimmed)
     if (answers) return { kind: 'question', answers }
     const secrets = parseSecretResult(trimmed)
-    if (secrets) return { kind: 'secret', entries: secrets }
+    if (secrets) return { kind: 'secret', entries: secrets, inVault: /\n\nThe Vault entry /.test(trimmed) }
     const mcp = parseMcpSignInResult(trimmed)
     if (mcp) return { kind: 'mcp', name: mcp.name }
     const decisions = parseApprovalDecisions(trimmed)

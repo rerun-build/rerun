@@ -90,6 +90,7 @@
         "paste": "粘贴值",
         "whereToFind": "在哪里找到",
         "storedNote": "作为同事变量保存在您的 Box 上，绝不会发送给模型。",
+        "vaultNote": "保存在您工作区的 Vault 中，绝不会发送给模型。",
         "saveFailed": "无法保存凭据"
     },
     "service": {
@@ -137,6 +138,7 @@
         "keysStored": "已保存 {stored}/{total}",
         "stored": "已保存",
         "storedOnBox": "保存在 Box 上。同事只能看到名称。",
+        "storedInVault": "保存在 Vault 中。Chief of Staff 只能看到名称。",
         "mcpServer": "MCP 服务器",
         "handedBackOn": "您在 {url} 交还了浏览器",
         "handedBack": "您交还了浏览器",

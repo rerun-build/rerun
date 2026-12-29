@@ -26,6 +26,12 @@ async function readCoworkerCatalog(caller: Caller, agentId: string): Promise<Con
     }
 }
 
+// A change made outside the Vault's screen (a key typed in a form of the Chief of Staff) reads it again,
+// so the screen shows it the next time it opens.
+export function reloadWorkspaceVault(caller: Caller): void {
+    bestEffort(loadHub(vaultKey(caller.workspaceId), () => readWorkspaceVault(caller), undefined, { again: true }), 'mobile.connectors.reloadVault')
+}
+
 function readCatalog(caller: Caller, agentId: string | null): Promise<Connector[]> {
     if (agentId) return readCoworkerCatalog(caller, agentId)
     return readVaultCatalog(caller).then(found => found.map(fromVaultCatalog))
@@ -61,7 +67,7 @@ export function useConnectors(agentId: string | null, { vault: withVault = true 
     const reload = useCallback(() => {
         if (!caller) return
         bestEffort(loadHub(catalogKey(caller.workspaceId, agentId), () => readCatalog(caller, agentId), undefined, { again: true }), 'mobile.connectors.reloadCatalog')
-        if (readsVault) bestEffort(loadHub(vaultKey(caller.workspaceId), () => readWorkspaceVault(caller), undefined, { again: true }), 'mobile.connectors.reloadVault')
+        if (readsVault) reloadWorkspaceVault(caller)
     }, [caller, agentId, readsVault])
 
     return { caller, connectors: catalog.value, failed: catalog.failed && !catalog.value, vault: vault.value, entriesOf, rowStateOf, reload }

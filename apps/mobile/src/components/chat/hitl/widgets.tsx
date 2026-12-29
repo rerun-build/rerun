@@ -14,7 +14,7 @@ import { TakeoverWidget } from './TakeoverWidget'
 export const HITL_WIDGETS: HitlWidgets = {
     question: { maxVersion: 2, render: props => <QuestionWidget {...props} /> },
     approval: { maxVersion: 1, render: props => <ApprovalWidget {...props} /> },
-    secret: { maxVersion: 1, render: props => <SecretWidget {...props} /> },
+    secret: { maxVersion: 2, render: props => <SecretWidget {...props} /> },
     service: { maxVersion: 2, render: props => <ServiceWidget {...props} /> },
     takeover: { maxVersion: 1, render: props => <TakeoverWidget {...props} /> },
     mcp: { maxVersion: 1, render: props => <McpWidget {...props} /> },

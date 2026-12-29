@@ -90,6 +90,7 @@
         "paste": "값 붙여넣기",
         "whereToFind": "찾는 방법",
         "storedNote": "Box에 동료 변수로 저장돼요. 모델에는 절대 보내지 않아요.",
+        "vaultNote": "워크스페이스의 Vault에 저장돼요. 모델에는 절대 보내지 않아요.",
         "saveFailed": "인증 정보를 저장할 수 없어요"
     },
     "service": {
@@ -137,6 +138,7 @@
         "keysStored": "{total}개 중 {stored}개 저장됨",
         "stored": "저장됨",
         "storedOnBox": "Box에 저장됐어요. 동료는 이름만 볼 수 있어요.",
+        "storedInVault": "Vault에 저장됐어요. Chief of Staff는 이름만 볼 수 있어요.",
         "mcpServer": "MCP 서버",
         "handedBackOn": "{url}에서 브라우저를 돌려줬어요",
         "handedBack": "브라우저를 돌려줬어요",

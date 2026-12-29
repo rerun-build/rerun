@@ -90,6 +90,7 @@
         "paste": "Değeri yapıştırın",
         "whereToFind": "Nerede bulunur",
         "storedNote": "Box'ınızda bir coworker değişkeni olarak saklanır. Modele asla gönderilmez.",
+        "vaultNote": "Çalışma alanınızın Vault'unda saklanır. Modele asla gönderilmez.",
         "saveFailed": "Kimlik bilgileri kaydedilemedi"
     },
     "service": {
@@ -137,6 +138,7 @@
         "keysStored": "{stored} / {total} saklandı",
         "stored": "Saklandı",
         "storedOnBox": "Box'ta saklanır. Coworker yalnızca adları görür.",
+        "storedInVault": "Vault'ta saklandı. Chief of Staff yalnızca adları görür.",
         "mcpServer": "MCP sunucusu",
         "handedBackOn": "Tarayıcıyı şu adreste geri verdiniz: {url}",
         "handedBack": "Tarayıcıyı geri verdiniz",

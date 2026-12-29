@@ -90,6 +90,7 @@
         "paste": "Collez la valeur",
         "whereToFind": "Où le trouver",
         "storedNote": "Enregistré sur votre Box comme variable du coworker. Jamais envoyé au modèle.",
+        "vaultNote": "Enregistré dans le Vault de votre workspace. Jamais envoyé au modèle.",
         "saveFailed": "Impossible d'enregistrer les identifiants"
     },
     "service": {
@@ -137,6 +138,7 @@
         "keysStored": "{stored} sur {total} enregistrées",
         "stored": "Enregistrée",
         "storedOnBox": "Enregistrées sur la Box. Le coworker ne voit que les noms.",
+        "storedInVault": "Enregistré dans le Vault. Le Chief of Staff ne voit que les noms.",
         "mcpServer": "Serveur MCP",
         "handedBackOn": "Vous avez rendu le navigateur sur {url}",
         "handedBack": "Vous avez rendu le navigateur",
