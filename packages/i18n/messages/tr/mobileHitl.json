@@ -33,6 +33,8 @@
     },
     "alert": {
         "label": "Bildirim",
+        "heldLabel": "Mesaj bekletildi",
+        "runAnyway": "Yine de çalıştır",
         "failed": "Okundu olarak işaretlenemedi. Tekrar deneyin.",
         "marking": "İşaretleniyor…",
         "markAsRead": "Okundu olarak işaretle"

@@ -33,6 +33,8 @@
     },
     "alert": {
         "label": "Notification",
+        "heldLabel": "Message retenu",
+        "runAnyway": "Lancer quand même",
         "failed": "Impossible de la marquer comme lue. Réessayez.",
         "marking": "En cours…",
         "markAsRead": "Marquer comme lue"

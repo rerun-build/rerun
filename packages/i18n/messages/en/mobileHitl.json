@@ -33,6 +33,8 @@
     },
     "alert": {
         "label": "Notification",
+        "heldLabel": "Message held",
+        "runAnyway": "Run anyway",
         "failed": "Could not mark it as read. Try again.",
         "marking": "Marking…",
         "markAsRead": "Mark as read"

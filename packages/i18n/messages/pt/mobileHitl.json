@@ -33,6 +33,8 @@
     },
     "alert": {
         "label": "Notificação",
+        "heldLabel": "Mensagem retida",
+        "runAnyway": "Executar mesmo assim",
         "failed": "Não foi possível marcar como lida. Tente novamente.",
         "marking": "Marcando…",
         "markAsRead": "Marcar como lida"

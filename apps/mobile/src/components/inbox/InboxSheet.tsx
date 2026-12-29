@@ -48,10 +48,13 @@ export function InboxSheet() {
         router.push({ pathname: '/chat/[id]', params: { id: item.sessionId, to: item.agentId, ...(message && { message }) } })
     }
 
-    // Read once opened: the Chief of Staff's conversation does not clear a heads-up on its own.
+    // Read once opened: the Chief of Staff's conversation does not clear a heads-up on its own. A held
+    // message keeps waiting, or its « Run anyway » would be gone before it shows.
     const openRecap = (item: InboxRowItem) => {
-        setSettled(current => new Set(current).add(settledKeyOf(item)))
-        inbox.markRead([item])
+        if (!item.held) {
+            setSettled(current => new Set(current).add(settledKeyOf(item)))
+            inbox.markRead([item])
+        }
         router.back()
         router.push({ pathname: '/chat/[id]', params: { id: item.sessionId } })
     }

@@ -33,6 +33,8 @@
     },
     "alert": {
         "label": "Notificación",
+        "heldLabel": "Mensaje retenido",
+        "runAnyway": "Ejecutar de todos modos",
         "failed": "No se pudo marcar como leída. Inténtalo de nuevo.",
         "marking": "Marcando…",
         "markAsRead": "Marcar como leída"

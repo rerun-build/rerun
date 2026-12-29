@@ -33,6 +33,8 @@
     },
     "alert": {
         "label": "Benachrichtigung",
+        "heldLabel": "Nachricht zurückgehalten",
+        "runAnyway": "Trotzdem ausführen",
         "failed": "Konnte nicht als gelesen markiert werden. Versuch es noch einmal.",
         "marking": "Wird markiert…",
         "markAsRead": "Als gelesen markieren"

@@ -33,6 +33,8 @@
     },
     "alert": {
         "label": "Thông báo",
+        "heldLabel": "Tin nhắn bị giữ lại",
+        "runAnyway": "Vẫn chạy",
         "failed": "Không thể đánh dấu là đã đọc. Hãy thử lại.",
         "marking": "Đang đánh dấu…",
         "markAsRead": "Đánh dấu đã đọc"

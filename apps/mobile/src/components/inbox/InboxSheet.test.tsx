@@ -143,6 +143,16 @@ describe('Needs you on the phone', () => {
         expect(router.push).toHaveBeenCalledWith({ pathname: '/chat/[id]', params: { id: 'cos-1' } })
         expect(screen.queryByText('card Your morning')).toBeNull()
     })
+
+    it('leaves a held message of the Chief of Staff waiting when its card opens the conversation', async () => {
+        const heldRecap = { ...recap, held: true as const }
+        mockInbox.items = [heldRecap]
+        await render(<InboxSheet />)
+        await fireEvent.press(screen.getByText('card Your morning'))
+        expect(router.push).toHaveBeenCalledWith({ pathname: '/chat/[id]', params: { id: 'cos-1' } })
+        expect(mockInbox.markRead).not.toHaveBeenCalled()
+        expect(screen.getByText('card Your morning')).toBeTruthy()
+    })
 })
 
 // RER-1773: a row and the whole list can be put aside without an answer, the requests only after a confirmation.

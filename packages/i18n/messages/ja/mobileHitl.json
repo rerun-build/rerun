@@ -33,6 +33,8 @@
     },
     "alert": {
         "label": "通知",
+        "heldLabel": "メッセージを保留しました",
+        "runAnyway": "それでも実行",
         "failed": "既読にできませんでした。もう一度お試しください。",
         "marking": "既読にしています…",
         "markAsRead": "既読にする"

@@ -52,7 +52,7 @@ export function HitlCard({ symbol, label, beam = 'brand', onClose, closeLabel, c
 }
 
 // A small action under a widget, the web's: the main one filled, the others outlined, a quiet one bare.
-export function HitlAction({ label, onPress, primary, tone, disabled }: { label: string; onPress: () => void; primary?: boolean; tone?: 'destructive' | 'quiet'; disabled?: boolean }) {
-    return <Button label={label} onPress={onPress} size="sm" disabled={disabled} variant={primary ? 'default' : tone === 'destructive' ? 'destructive' : tone === 'quiet' ? 'ghost' : 'outline'} />
+export function HitlAction({ label, onPress, primary, tone, disabled, loading }: { label: string; onPress: () => void; primary?: boolean; tone?: 'destructive' | 'quiet'; disabled?: boolean; loading?: boolean }) {
+    return <Button label={label} onPress={onPress} size="sm" disabled={disabled} loading={loading} variant={primary ? 'default' : tone === 'destructive' ? 'destructive' : tone === 'quiet' ? 'ghost' : 'outline'} />
 }
 

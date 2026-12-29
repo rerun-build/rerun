@@ -33,6 +33,8 @@
     },
     "alert": {
         "label": "通知",
+        "heldLabel": "消息已拦截",
+        "runAnyway": "仍然运行",
         "failed": "无法标记为已读，请重试。",
         "marking": "正在标记…",
         "markAsRead": "标记为已读"

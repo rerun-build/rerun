@@ -33,6 +33,8 @@
     },
     "alert": {
         "label": "通知",
+        "heldLabel": "訊息已攔截",
+        "runAnyway": "仍要執行",
         "failed": "無法標示為已讀，請再試一次。",
         "marking": "標示中…",
         "markAsRead": "標示為已讀"

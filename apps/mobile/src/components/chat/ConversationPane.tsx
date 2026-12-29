@@ -1,4 +1,4 @@
-import { FORMER_MEMBER, QUOTE_FROM_USER, approvalApproverId, appendAttachmentsRef, authorShortName, prependQuote, generalWindowOf, generalWindowStart, feedsToExtend, authorIdOf, runUsesScreen, scrollCueOf, buildAttachmentsRef, findPendingAlert, findPendingHitl, findUnknownPendingCall, needsHuman, paidDataSourcesByTurn, quickRepliesOf, quickReplyDraft, type AgentModels, type AgentView, type PendingAlert, type SessionStatus, classifyChatError, resumesByItself, contextStatsOf, conversationTokensOf } from '@rerun/contracts'
+import { FORMER_MEMBER, QUOTE_FROM_USER, approvalApproverId, appendAttachmentsRef, authorShortName, prependQuote, generalWindowOf, generalWindowStart, feedsToExtend, authorIdOf, runUsesScreen, scrollCueOf, buildAttachmentsRef, findPendingHitl, findUnknownPendingCall, needsHuman, paidDataSourcesByTurn, quickRepliesOf, quickReplyDraft, type AgentModels, type AgentView, type SessionStatus, classifyChatError, resumesByItself, contextStatsOf, conversationTokensOf } from '@rerun/contracts'
 import { router, useFocusEffect } from 'expo-router'
 import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Alert, View } from 'react-native'
@@ -6,7 +6,7 @@ import Animated from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
-import { acknowledgeAlert, cancelSubRun } from '@/api/chat'
+import { cancelSubRun } from '@/api/chat'
 import type { Caller } from '@/api/client'
 import { modelChip } from '@/api/models'
 import { transcribeRecording, uploadVoiceRecording } from '@/api/uploads'
@@ -27,6 +27,7 @@ import { useAcknowledgeSeenError } from '@/chat/useAcknowledgeSeenError'
 import { useCoworkerChat } from '@/chat/useCoworkerChat'
 import { useMessageTimes } from '@/chat/useMessageTimes'
 import { useMessageFeedback } from '@/chat/useMessageFeedback'
+import { usePendingAlert } from '@/chat/usePendingAlert'
 import { useQueueFlush } from '@/chat/useQueueFlush'
 import { useQueuedMessage } from '@/chat/useQueuedMessage'
 import { useSideQuestion } from '@/chat/useSideQuestion'
@@ -258,16 +259,8 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const answersBlock = pending !== null && pending.kind !== 'feature'
     // Scrolled up past the whole block: the cue says what waits down the thread, as on the web.
     const blockOutOfSight = pending !== null && thread.blockHeight > 0 && thread.pastBlock
-    const [acknowledged, setAcknowledged] = useState<string | null>(null)
     const waitingOnHuman = status !== null && status !== 'error' && needsHuman(status)
-    const pendingAlert = status === 'awaiting_ack' && settled ? findPendingAlert(chat.messages) : null
-    const alert = pendingAlert && (pendingAlert.toolCallId ?? pendingAlert.message) !== acknowledged ? pendingAlert : null
-    const acknowledgeShownAlert = async (shown: PendingAlert) => {
-        if (!caller || !chat.sessionId) return
-        await acknowledgeAlert(caller, chat.sessionId)
-        setAcknowledged(shown.toolCallId ?? shown.message)
-        onStatusChange()
-    }
+    const { alert, acknowledge, runHeld } = usePendingAlert({ caller, chat, status, settled, onStatusChange })
     const unknownCall = pending || alert || !settled || !waitingOnHuman ? null : findUnknownPendingCall(chat.messages)
     const replies = !settled || pending || unknownCall || lastAssistant < 0 || lastAssistant !== chat.messages.length - 1 ? [] : quickRepliesOf(chat.messages[lastAssistant])
     // A General with no message yet but threads already opened shows them, not the empty state, as on the web.
@@ -539,7 +532,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                         )}
 
                         <ConversationFooter
-                            onHeight={setFooterHeight} coworkerName={coworker.name} composerReplaced={composerReplaced} alert={alert} onAcknowledgeAlert={acknowledgeShownAlert}
+                            onHeight={setFooterHeight} coworkerName={coworker.name} composerReplaced={composerReplaced} alert={alert} onAcknowledgeAlert={acknowledge} onRunHeldMessage={runHeld}
                             skillProposals={skillProposals} routineOffer={routineOffer} aboveComposer={aboveComposer} machineNotice={machine.notice} replies={draft || queued ? [] : replies} onPickReply={pickReply}
                             side={side} queue={queue} busy={chat.busy} stopping={stopping} onSendQueuedNow={sendQueuedNow}
                             editing={!!messageActions.editingId} onCancelEdit={cancelEdit}

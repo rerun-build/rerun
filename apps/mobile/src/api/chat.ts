@@ -85,6 +85,11 @@ export async function acknowledgeAlert(caller: Caller, sessionId: string): Promi
     await hub(mobileApi.acknowledgeConversation, { ...caller, params: { id: sessionId } })
 }
 
+// The message held before it ran is run anyway. `runId` is null when nothing was left to run.
+export async function runHeldMessage(caller: Caller, sessionId: string): Promise<ConversationReplyResult> {
+    return hub(mobileApi.runHeldMessage, { ...caller, params: { id: sessionId } })
+}
+
 export async function replyToConversation(caller: Caller, sessionId: string, reply: ConversationReply): Promise<ConversationReplyResult> {
     return hub(mobileApi.replyToConversation, { ...caller, params: { id: sessionId }, body: reply })
 }

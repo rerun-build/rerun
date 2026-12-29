@@ -33,6 +33,8 @@
     },
     "alert": {
         "label": "Notificare",
+        "heldLabel": "Mesaj reținut",
+        "runAnyway": "Rulează oricum",
         "failed": "Nu s-a putut marca drept citit. Încercați din nou.",
         "marking": "Se marchează…",
         "markAsRead": "Marcați drept citit"

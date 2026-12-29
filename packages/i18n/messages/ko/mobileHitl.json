@@ -33,6 +33,8 @@
     },
     "alert": {
         "label": "알림",
+        "heldLabel": "메시지 보류됨",
+        "runAnyway": "그래도 실행",
         "failed": "읽음으로 표시할 수 없어요. 다시 시도하세요.",
         "marking": "표시 중…",
         "markAsRead": "읽음으로 표시"

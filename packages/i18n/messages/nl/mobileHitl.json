@@ -33,6 +33,8 @@
     },
     "alert": {
         "label": "Melding",
+        "heldLabel": "Bericht vastgehouden",
+        "runAnyway": "Toch uitvoeren",
         "failed": "Kan het niet als gelezen markeren. Probeer het opnieuw.",
         "marking": "Markeren…",
         "markAsRead": "Markeren als gelezen"

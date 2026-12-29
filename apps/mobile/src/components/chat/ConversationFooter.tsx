@@ -27,6 +27,7 @@ type ConversationFooterProps = {
     composerReplaced: boolean
     alert: PendingAlert | null
     onAcknowledgeAlert: (alert: PendingAlert) => Promise<void>
+    onRunHeldMessage: (alert: PendingAlert) => Promise<void>
     skillProposals: Pick<SkillProposals, 'pinned' | 'pendingId' | 'decide'>
     routineOffer: RoutineOffer
     aboveComposer?: ReactNode
@@ -47,14 +48,14 @@ type ConversationFooterProps = {
 }
 
 // Everything under the transcript: what waits on the person, what they are about to send, and the composer.
-export function ConversationFooter({ onHeight, coworkerName, composerReplaced, alert, onAcknowledgeAlert, skillProposals, routineOffer, aboveComposer, machineNotice, replies, onPickReply, side, queue, busy, stopping, onSendQueuedNow, editing, onCancelEdit, sessionId, mentionsShown, composer }: ConversationFooterProps) {
+export function ConversationFooter({ onHeight, coworkerName, composerReplaced, alert, onAcknowledgeAlert, onRunHeldMessage, skillProposals, routineOffer, aboveComposer, machineNotice, replies, onPickReply, side, queue, busy, stopping, onSendQueuedNow, editing, onCancelEdit, sessionId, mentionsShown, composer }: ConversationFooterProps) {
     // The message on its way already shows as its bubble in the transcript.
     const waiting = queue.queue.filter(item => item.id !== queue.leavingId)
     return (
         <View onLayout={event => onHeight(event.nativeEvent.layout.height)} style={{ gap: spacing.md, width: '100%', maxWidth: CHAT_COLUMN_MAX_WIDTH, alignSelf: 'center', paddingTop: composerReplaced && !alert ? 0 : spacing.sm }}>
             {alert && (
                 <Animated.View entering={RISE_IN_BLOCK} exiting={SINK_OUT_BLOCK} style={{ paddingHorizontal: spacing.md }}>
-                    <AlertWidget message={alert.message} onAcknowledge={() => onAcknowledgeAlert(alert)} />
+                    <AlertWidget message={alert.message} onAcknowledge={() => onAcknowledgeAlert(alert)} onRunAnyway={alert.held ? () => onRunHeldMessage(alert) : undefined} />
                 </Animated.View>
             )}
             {routineOffer.shown && (

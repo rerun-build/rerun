@@ -33,6 +33,8 @@
     },
     "alert": {
         "label": "Notifica",
+        "heldLabel": "Messaggio trattenuto",
+        "runAnyway": "Esegui comunque",
         "failed": "Impossibile segnarla come letta. Riprova.",
         "marking": "Segno come letta…",
         "markAsRead": "Segna come letta"
