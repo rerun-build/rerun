@@ -232,3 +232,36 @@ describe('foremanEngineInstructions and the getting-started checklist', () => {
         expect(foremanEngineInstructions(stateWith({}))).not.toContain('getting started')
     })
 })
+
+describe("foremanEngineInstructions with an organization's install instructions (RER-1580)", () => {
+    const INSTRUCTIONS = 'Ask whether they start a company or grow the one they have.'
+    const owed = stateWith({ foreman: { setup: { prompt: INSTRUCTIONS, templateId: 'template-1', completedAt: null } }, answers: { company_url: 'https://acme.com' } })
+
+    it('opens the first conversation on them, in place of the usual greeting', () => {
+        const instructions = foremanEngineInstructions(owed, { greeting: true, vault: true })
+        expect(instructions).toContain('[[foreman:start]]')
+        expect(instructions).toContain(`<install_instructions>\n${INSTRUCTIONS}\n</install_instructions>`)
+        expect(instructions).toContain('they never decide the language you write in')
+        expect(instructions).not.toContain('starter templates of their line of work')
+    })
+
+    it('brings them back on every turn until install_complete', () => {
+        const instructions = foremanEngineInstructions(owed, { typed: true, vault: true })
+        expect(instructions).toContain(INSTRUCTIONS)
+        expect(instructions).toContain('call install_complete')
+        expect(instructions).not.toContain('[[foreman:start]]')
+    })
+
+    it('opens the first conversation only on a box too old for install_complete', () => {
+        const greeting = foremanEngineInstructions(owed, { greeting: true })
+        expect(greeting).toContain(INSTRUCTIONS)
+        expect(greeting).not.toContain('install_complete')
+        expect(foremanEngineInstructions(owed, { typed: true })).not.toContain(INSTRUCTIONS)
+    })
+
+    it('lets go of them once they are done', () => {
+        const done = stateWith({ foreman: { setup: { prompt: INSTRUCTIONS, templateId: 'template-1', completedAt: '2026-12-29T10:00:00.000Z' } } })
+        expect(foremanEngineInstructions(done, { greeting: true, vault: true })).not.toContain(INSTRUCTIONS)
+        expect(foremanEngineInstructions(done, { vault: true })).not.toContain('install_complete')
+    })
+})

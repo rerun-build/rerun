@@ -10,13 +10,14 @@ import { messageAuthorOf } from '@/app/api/_services/me.service'
 import { requestTimeZone } from '@/lib/i18n/request-locale'
 import { getWorkspaceConnection, NoEngineError } from '@/app/api/_services/workspace-engine.service'
 import { embedTextShared } from '@/lib/services/embed'
-import { cancelRun, getRun } from '@/lib/engine/client'
+import { cancelRun, getRun, supportsForemanVault } from '@/lib/engine/client'
 import { cancelForemanSessionRuns, copyToShippedForemanRow, engineSessionOf, findForemanGeneral, loadForemanConversation, loadForemanConversationById, startEngineConversation } from '@/lib/foreman/conversation'
 import { foremanTurnParams } from '@/lib/foreman/engine-turn'
 import { isKickoffText } from '@/lib/foreman/kickoff-marker'
 import { readAnswers, writeAnswers } from '@/lib/foreman/profile'
 import { shownLanguage } from '@/lib/foreman/language'
 import { loadForemanState } from '@/lib/foreman/state'
+import { pendingForemanInstall, type ForemanProfile } from '@/lib/foreman/phase'
 import { resolveForemanSurface } from '@/lib/foreman/surface.server'
 import { chiefOfStaffRefusal, workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 import { drawsPlanCard } from '@/lib/foreman/subscription-offer'
@@ -91,8 +92,9 @@ export async function POST(req: Request): Promise<Response> {
 
     // The first words the welcome page left owed: said once, and spent only once the engine took the
     // turn, so a machine that was not answering yet leaves them owed for the next load.
+    // Never spent by the organization's team: they are owed to the people of the workspace.
     const greeting = isKickoffText(text)
-    if (greeting && !state.answers.onboarding?.greetPending) return Response.json({ error: 'greeting_spent' }, { status: 409 })
+    if (greeting && (ctx.organizationStaff || !state.answers.onboarding?.greetPending)) return Response.json({ error: 'greeting_spent' }, { status: 409 })
 
     // A new conversation is a thread unless the client opens General. A client older than threads
     // names neither: its first conversation becomes General, every later one a thread. A General
@@ -137,7 +139,8 @@ export async function POST(req: Request): Promise<Response> {
             const answers = await readAnswers(ctx)
             const appsFiled = greeting && answers.onboarding?.appsPending ? await filePendingApps(answers.tools ?? [], actorFromContext(ctx)) : false
             const onboarding = greeting ? { ...answers.onboarding, greetPending: false, ...(appsFiled ? { appsPending: false } : {}) } : answers.onboarding
-            const foreman = relaunch ? { ...answers.foreman, subscriptionOffer: { ...answers.foreman?.subscriptionOffer, relaunchedAt: new Date().toISOString() } } : answers.foreman
+            const relaunched = relaunch ? { ...answers.foreman, subscriptionOffer: { ...answers.foreman?.subscriptionOffer, relaunchedAt: new Date().toISOString() } } : answers.foreman
+            const foreman = greeting ? await withInstallPlayedOnce(relaunched, target) : relaunched
             await writeAnswers(ctx, { ...answers, onboarding, foreman }, false)
         },
         open: async engineSessionId => {
@@ -207,6 +210,14 @@ export async function DELETE(req: Request): Promise<Response> {
         return Response.json({ error: err instanceof Error ? err.message : 'Failed to stop the run' }, { status: 502 })
     }
     return Response.json({ ok: true })
+}
+
+// A box too old for install_complete reads an organization's install instructions on the greeting only
+// (RER-1580): that turn plays them, so they are done there, rather than coming back on every turn once
+// the box is updated.
+async function withInstallPlayedOnce(foreman: ForemanProfile | undefined, target: AgentChatTarget): Promise<ForemanProfile | undefined> {
+    if (!foreman?.setup || !pendingForemanInstall(foreman) || (await supportsForemanVault(target.conn))) return foreman
+    return { ...foreman, setup: { ...foreman.setup, completedAt: new Date().toISOString() } }
 }
 
 // The machine took the greeting turn, so its Vault answers: the apps picked on the phone that the close

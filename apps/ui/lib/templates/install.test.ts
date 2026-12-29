@@ -12,6 +12,9 @@ const supportsImportKeepOff = vi.fn(async () => true)
 vi.mock('@/lib/storage/private', () => ({ downloadPrivateFile }))
 vi.mock('@/lib/engine/client', () => ({ supportsImportKeepOff }))
 vi.mock('@/app/api/_services/space.service', () => ({ getSpaceConnection: async () => ({ baseUrl: 'http://box' }) }))
+const handForemanInstall = vi.fn()
+vi.mock('@/lib/foreman/profile', () => ({ handForemanInstall }))
+vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({ role: 'service' }) }))
 
 const { installTemplate } = await import('./install')
 
@@ -52,6 +55,38 @@ describe('installTemplate', () => {
 
         expect(outcome).toMatchObject({ imported: 1, agentIds: ['agent-new'], alreadyInstalled: false })
         expect(importAgent).toHaveBeenCalledWith(expect.objectContaining({ templateId: 'template-1', workspaceId: 13119, spaceId: 'space-1', rerunTexts: true }))
+    })
+
+    it("hands the Chief of Staff the install instructions of an organization's template", async () => {
+        selectMany.mockResolvedValue({ data: [] })
+        selectSingle.mockResolvedValue({ data: { ...TEMPLATE, organization_id: 'org-1', chief_of_staff_install: ' Ask A or B. ' } })
+
+        await installTemplate({} as never, 'ad-remaker', TARGET)
+
+        expect(handForemanInstall).toHaveBeenCalledExactlyOnceWith({ supabase: { role: 'service' }, workspace: { id: 13119 } }, { prompt: 'Ask A or B.', templateId: 'template-1' })
+    })
+
+    it('hands nothing over for a template of the catalogue, nor for one already installed', async () => {
+        selectSingle.mockResolvedValue({ data: { ...TEMPLATE, chief_of_staff_install: 'Ask A or B.' } })
+        selectMany.mockResolvedValue({ data: [] })
+        await installTemplate({} as never, 'ad-remaker', TARGET)
+
+        selectSingle.mockResolvedValue({ data: { ...TEMPLATE, organization_id: 'org-1', chief_of_staff_install: 'Ask A or B.' } })
+        selectMany.mockResolvedValue({ data: [{ id: 'agent-1' }] })
+        await installTemplate({} as never, 'ad-remaker', TARGET)
+
+        expect(handForemanInstall).not.toHaveBeenCalled()
+    })
+
+    it('says so when the instructions could not be handed over, and keeps the coworkers it installed', async () => {
+        selectMany.mockResolvedValue({ data: [] })
+        selectSingle.mockResolvedValue({ data: { ...TEMPLATE, organization_id: 'org-1', chief_of_staff_install: 'Ask A or B.' } })
+        handForemanInstall.mockRejectedValueOnce(new Error('database down'))
+
+        const outcome = await installTemplate({} as never, 'ad-remaker', TARGET)
+
+        expect(outcome).toMatchObject({ imported: 1, agentIds: ['agent-new'] })
+        expect(outcome.warnings).toEqual([expect.stringContaining('database down')])
     })
 
     it('installs with everything switching on as before when nothing is kept off, without asking the box', async () => {

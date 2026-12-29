@@ -54,6 +54,15 @@ describe('GET /api/chat/foreman/state', () => {
         expect(app).toMatchObject({ surface: 'none', greet: false })
     })
 
+    it("owes the first words to the people of the workspace, never to the organization's team", async () => {
+        vi.mocked(loadForemanState).mockResolvedValue({ ...state, phase: 'companion', answers: { onboarding: { greetPending: true } } } as never)
+        expect(await (await GET(new Request('http://hub.test/api/chat/foreman/state'))).json()).toMatchObject({ greet: true })
+
+        const { requireWorkspaceContext } = await import('@/app/api/_auth/ownership')
+        vi.mocked(requireWorkspaceContext).mockResolvedValueOnce({ ...ctx, organizationStaff: true } as never)
+        expect(await (await GET(new Request('http://hub.test/api/chat/foreman/state'))).json()).toMatchObject({ greet: false })
+    })
+
     // RER-1169: a thread of the Chief of Staff the hub left working once its run was over showed it busy for weeks.
     it("sweeps the caller's threads left working after answering, on a workspace whose Chief of Staff runs on the machine", async () => {
         vi.mocked(loadForemanState).mockResolvedValue({ ...state, phase: 'companion' } as never)

@@ -70,6 +70,18 @@ describe('foremanEngineBrief', () => {
         expect(brief.tools.length).toBeLessThanOrEqual(FOREMAN_LEGACY_MAX_TOOLS)
     })
 
+    it("hands install_complete only to a box past the 64 tools, while an organization's install instructions are still to follow (RER-1580)", () => {
+        const owedState = { ...state, foreman: { setup: { prompt: 'Ask A or B.', templateId: 't', completedAt: null } } }
+        expect(foremanEngineBrief(state, { vault: true }).tools.map(tool => tool.name)).not.toContain('install_complete')
+        expect(foremanEngineBrief(owedState, { vault: true }).tools.map(tool => tool.name)).toContain('install_complete')
+        const legacy = foremanEngineBrief(owedState)
+        expect(legacy.tools.map(tool => tool.name)).not.toContain('install_complete')
+        expect(legacy.tools.length).toBeLessThanOrEqual(FOREMAN_LEGACY_MAX_TOOLS)
+        const done = foremanEngineBrief({ ...state, foreman: { setup: { prompt: 'Ask A or B.', templateId: 't', completedAt: '2026-12-29T10:00:00.000Z' } } }, { vault: true })
+        expect(done.tools.map(tool => tool.name)).not.toContain('install_complete')
+        expect(FOREMAN_ENGINE_HUB_TOOL_NAMES.has('install_complete')).toBe(true)
+    })
+
     it('hands set_model_routes only to a box past the 64 tools, among the model tools on demand', () => {
         expect(brief.tools.map(tool => tool.name)).not.toContain('set_model_routes')
         const updated = foremanEngineBrief(state, { vault: true })

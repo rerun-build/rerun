@@ -3,10 +3,10 @@ import 'server-only'
 import type { Database } from '@/app/api/database.types'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { FOREMAN_DISPLAY_NAME } from '@rerun/contracts'
-import { selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { selectAll, selectCount, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { toJson } from '@rerun/db/json'
 import { ensureForemanAgentRow } from './agent-row'
-import type { ForemanAnswers, ForemanProfile } from './phase'
+import type { ForemanAnswers, ForemanInstall, ForemanProfile } from './phase'
 
 // The profile and the date belong to the workspace, not to whoever filled them in: a workspace is
 // onboarded once, when it is created, and a member invited later inherits it rather than owing it.
@@ -69,3 +69,33 @@ export async function saveFirstName(ctx: WorkspaceContext, firstName: string): P
     await ctx.supabase.auth.admin.updateUserById(ctx.userId, { user_metadata: { first_name: firstName, full_name: fullName } })
 }
 
+// An organization's template was installed with install instructions for the Chief of Staff: they wait
+// in the workspace until it speaks there. Its first words are owed only while nobody of the workspace talks
+// to it yet: the chat sends them into an empty conversation, and someone already talking gets the
+// instructions with their next message instead. A later template's instructions replace the earlier ones.
+export async function handForemanInstall(ctx: AnswersScope, install: Omit<ForemanInstall, 'completedAt'>): Promise<void> {
+    const [answers, talking] = await Promise.all([readAnswers(ctx), someoneTalksToTheChiefOfStaff(ctx)])
+    const onboarding = talking ? answers.onboarding : { ...answers.onboarding, greetPending: true }
+    await writeAnswers(ctx, { ...answers, onboarding, foreman: { ...answers.foreman, setup: { ...install, completedAt: null } } }, false)
+}
+
+// The organization's team is no one of the workspace: what it said to the Chief of Staff while checking
+// the workspace does not count. Read without creating the Chief of Staff's row.
+async function someoneTalksToTheChiefOfStaff(ctx: AnswersScope): Promise<boolean> {
+    const [{ data: foreman }, { data: staff }] = await Promise.all([
+        selectMaybeSingle(ctx.supabase, 'agents', ['id'] as const, { workspace_id: ctx.workspace.id, kind: 'foreman' }),
+        selectAll(ctx.supabase, 'workspace_members', ['user_id'] as const, { workspace_id: ctx.workspace.id, organization_staff: true }),
+    ])
+    if (!foreman) return false
+    const staffIds = (staff ?? []).map(member => member.user_id)
+    const { data: count } = await selectCount(ctx.supabase, 'sessions', { agent_id: foreman.id, owner_user_id: staffIds.length > 0 ? { notIn: staffIds } : { notNull: true } })
+    return (count ?? 0) > 0
+}
+
+export async function completeForemanInstall(ctx: AnswersScope): Promise<boolean> {
+    const answers = await readAnswers(ctx)
+    const setup = answers.foreman?.setup
+    if (!setup || setup.completedAt) return false
+    await writeAnswers(ctx, { ...answers, foreman: { ...answers.foreman, setup: { ...setup, completedAt: new Date().toISOString() } } }, false)
+    return true
+}

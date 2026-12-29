@@ -4,7 +4,7 @@ import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.ser
 import { GeneralAlreadyOpenError, recordMessageSent, resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { startChat } from '@/lib/chat/start-chat'
 import { addPickedAppsToVault } from '@/app/api/_services/vault-install.service'
-import { cancelRun } from '@/lib/engine/client'
+import { cancelRun, supportsForemanVault } from '@/lib/engine/client'
 import { cancelForemanSessionRuns, copyToShippedForemanRow, engineSessionOf, findForemanGeneral, loadForemanConversation, loadForemanConversationById, startEngineConversation } from '@/lib/foreman/conversation'
 import { foremanEngineBrief } from '@/lib/foreman/engine-brief'
 import { readAnswers, writeAnswers } from '@/lib/foreman/profile'
@@ -188,6 +188,36 @@ describe('/api/chat/foreman/engine', () => {
             expect(response.status).toBe(409)
             expect(await response.json()).toEqual({ error: 'greeting_spent' })
             expect(startChat).not.toHaveBeenCalled()
+        })
+
+        it("leaves the greeting to the people of the workspace when the organization's team opens it", async () => {
+            onTheEngine()
+            vi.mocked(requireWorkspaceContext).mockResolvedValue({ userId: 'staff-1', organizationStaff: true, authUser: { is_anonymous: false }, workspace: { id: 7 }, supabase: {} } as never)
+            vi.mocked(loadForemanState).mockResolvedValue({ phase: 'companion', answers: { onboarding: { greetPending: true } } } as never)
+
+            const response = await POST(kickoff())
+
+            expect(response.status).toBe(409)
+            expect(await response.json()).toEqual({ error: 'greeting_spent' })
+            expect(startChat).not.toHaveBeenCalled()
+            expect(writeAnswers).not.toHaveBeenCalled()
+        })
+
+        it("marks an organization's install instructions done on a box that reads them on the greeting only", async () => {
+            const setup = { prompt: 'Ask A or B.', templateId: 'template-1', completedAt: null }
+            for (const vault of [false, true]) {
+                vi.clearAllMocks()
+                onTheEngine()
+                vi.mocked(supportsForemanVault).mockResolvedValue(vault)
+                vi.mocked(loadForemanState).mockResolvedValue({ phase: 'companion', answers: { onboarding: { greetPending: true } } } as never)
+                vi.mocked(readAnswers).mockResolvedValue({ onboarding: { greetPending: true }, foreman: { setup } })
+                vi.mocked(startChat).mockResolvedValue(engineStream('engine-1', 'run-1'))
+
+                expect((await POST(kickoff())).status).toBe(200)
+                const completedAt = vault ? null : expect.any(String)
+                expect(writeAnswers).toHaveBeenCalledWith(expect.anything(), { onboarding: { greetPending: false }, foreman: { setup: { ...setup, completedAt } } }, false)
+            }
+            vi.mocked(supportsForemanVault).mockResolvedValue(false)
         })
 
         it('briefs an ordinary message without the greeting', async () => {

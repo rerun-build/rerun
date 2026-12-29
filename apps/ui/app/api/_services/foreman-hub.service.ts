@@ -15,7 +15,7 @@ import { dispatchWorkspaceOnboardingTool } from '@/lib/foreman/onboarding-tools'
 import { assertToolAllowed } from '@/lib/workspace/features.server'
 import { FOREMAN_NAME_MAX, sanitizeForemanName } from '@/lib/foreman/name'
 import { firstCoworkersOffer } from '@/lib/foreman/prompt'
-import { saveForemanName } from '@/lib/foreman/profile'
+import { completeForemanInstall, saveForemanName } from '@/lib/foreman/profile'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { searchDocs } from '@/lib/foreman/search-docs'
 import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
@@ -48,6 +48,8 @@ export async function dispatchForemanHubTool(actor: Actor, tool: string, args: R
     if (tool === 'set_name') return setName(actor, args)
     if (tool === 'invite_members') return inviteMembers(actor, args)
     if (tool === 'save_company_website') return saveCompanyWebsite(actor, args)
+    // The organization's team never closes the welcome it wrote for the people of the workspace.
+    if (tool === 'install_complete') return { completed: actor.kind === 'user' && actor.organizationStaff ? false : await completeForemanInstall({ supabase: createServiceRoleClient(), workspace: { id: workspaceId } }) }
     if (INBOX_TOOL_NAMES.has(tool)) return dispatchInboxTool(actor, tool, args)
     if (tool === 'add_vault_entry') return addVaultEntry(actor, args)
     if (tool === 'show_conversations') return showMemberConversations(actor, args)

@@ -47,7 +47,10 @@ export async function loadForemanState(ctx: WorkspaceContext, shownLanguage: str
 
     const answers = readAnswers(onboarding.data?.answers)
     // Read back through the same rule it was written with: the name goes into the prompt on every turn.
-    const { name: storedName, ...profile } = answers.foreman ?? {}
+    // An organization's install instructions welcome the people of the workspace, never its own team,
+    // who would otherwise play them in their place, and could close them (RER-1580).
+    const { name: storedName, setup, ...shared } = answers.foreman ?? {}
+    const profile = setup && !ctx.organizationStaff ? { ...shared, setup } : shared
     const name = sanitizeForemanName(storedName)
     const foreman = name ? { ...profile, name } : profile
     const entitled = isSubscriptionEntitled(ctx.workspace.subscription_status)

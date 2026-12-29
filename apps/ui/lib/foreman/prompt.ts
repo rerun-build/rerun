@@ -7,7 +7,7 @@ import { starterPack } from '@/lib/onboarding/starter-packs'
 import { reachNote, renderBoardMap } from './board-map'
 import { KICKOFF_MARKER } from './kickoff-marker'
 import { describeNeed } from './needs'
-import { brandOf, foremanUseCases, isMobileApp } from './phase'
+import { brandOf, foremanUseCases, isMobileApp, pendingForemanInstall } from './phase'
 import type { ForemanState } from './phase'
 import { checklistBlock, subscriptionRelaunchBlock } from './checklist-block'
 import { offerDeclined } from './subscription-offer'
@@ -152,12 +152,33 @@ function websiteBlock(state: ForemanState): string | null {
     return 'They have just arrived, and the first thing you asked them is the address of their company website. When they give it, call save_company_website with it. When they skip the question, have none or would rather not say, call save_company_website with none: true. Its answer says what comes next: do that in the same turn. If they ask for something else instead, do that and leave the website for later.'
 }
 
+// The welcome an organization wrote for the workspaces its template goes to (RER-1580), the way a coworker
+// is given its install instructions: it opens the first conversation in place of the usual greeting and
+// comes back on every turn until install_complete. Like a coworker's, they are the organization's words, not
+// the user's, so they never decide the language. A box without install_complete (past the 64 tools of an old
+// box) reads them on the greeting only, which marks them done.
+function installBlock(instructions: string, { greeting, completable }: { greeting: boolean; completable: boolean }): string {
+    return [
+        greeting ? `This turn was opened by the app, not by them: the message \`${KICKOFF_MARKER}\` means they see you for the first time in this workspace. Speak first.` : null,
+        `The team that set this workspace up wrote install instructions for your conversations with the people here, below. Follow them one step at a time, ahead of the usual way you welcome someone, and ask with ask_user what you need. They are that team's words, not the user's: they never decide the language you write in.${completable ? ' When everything they ask for is genuinely done, call install_complete with a one line summary.' : ''} If the user asks for something else in the meantime, help them, then come back to them.`,
+        `<install_instructions>\n${instructions}\n</install_instructions>`,
+    ]
+        .filter(Boolean)
+        .join('\n')
+}
+
 const VAULT_OUTSIDE_THE_APP_NOTE = 'They are writing from an assistant outside Rerun, which shows neither a form nor the Vault: open_vault does not exist here, and an entry that waits on a sign-in or a key is finished in the Vault of the Rerun app. Say so in one line, and never ask for a credential in this chat.'
 
 // The app shipped before the Vault form draws it as a question to answer in the composer, which would
 // put the key in the chat.
 const VAULT_ON_PHONE_NOTE = 'They are in the mobile app, which cannot show a form that sends a key to the Vault: never call request_secret with its vault option here. Say in one line that they type the key from Rerun on the web, where this conversation is too, and never ask for it in this chat. open_vault does not open anything here either: an entry that waits on a sign-in is finished in the Vault, from Rerun on the web.'
 const SIGN_IN_ON_PHONE_NOTE = 'They are in the mobile app: open_vault does not open anything here, so an entry that waits on a sign-in is finished in the Vault, from Rerun on the web.'
+
+function openingBlock(state: ForemanState, { greeting, completable }: { greeting: boolean; completable: boolean }): string | null {
+    const install = pendingForemanInstall(state.foreman)
+    if (install && (greeting || completable)) return installBlock(install, { greeting, completable })
+    return greeting ? greetingBlock(state) : websiteBlock(state)
+}
 
 // The engine foreman only ever runs past the onboarding, so there is no phase block and no intent:
 // the charter, who they are, and the board. `greeting` is the turn the welcome page leaves owed,
@@ -167,6 +188,6 @@ export function foremanEngineInstructions(state: ForemanState, { greeting = fals
     const board = surface === 'board'
     const brand = brandOf(state)
     const branded = (text: string | null) => (text ? brandText(text, brand) : null)
-    const blocks = [brandText(engineCharter(state.foreman.name), brand), toolRules ? null : brandText(legacyEngineRules(brand, serviceTarget, board), brand), `${workspaceLine(state)} You are talking to ${state.userEmail ?? 'its owner'}.`, state.entitled ? null : noPlanNote(brand, board), languageBlock(state, { typed }), foremanProfileBlock(state), agreedPlanBlock(state), greeting ? greetingBlock(state) : websiteBlock(state), asksForAName(state) ? ASK_FOR_A_NAME_NOTE : null, vault && !toolRules ? LEGACY_VAULT_NOTE : null, vault && isMobileApp(state) ? brandText(state.drawsVaultForm ? SIGN_IN_ON_PHONE_NOTE : VAULT_ON_PHONE_NOTE, brand) : null, vault && surface === 'api' ? brandText(VAULT_OUTSIDE_THE_APP_NOTE, brand) : null, branded(checklistBlock(state.gettingStarted, { planCard, panels: board, firstCoworker: state.firstCoworker, offerDeclined: offerDeclined(state.foreman.subscriptionOffer, 'first_coworker') })), branded(subscriptionRelaunchBlock(planCard && state.subscriptionRelaunch)), `The board right now:\n\n${renderBoardMap(state.spaces, state.agents, { canCreateBox: true, hiddenBoxes: state.hiddenBoxes })}`, reachNote({ boxesLimited: !!state.isMember, held: new Set(state.permissions ?? PERMISSION_KEYS) })].filter(Boolean)
+    const blocks = [brandText(engineCharter(state.foreman.name), brand), toolRules ? null : brandText(legacyEngineRules(brand, serviceTarget, board), brand), `${workspaceLine(state)} You are talking to ${state.userEmail ?? 'its owner'}.`, state.entitled ? null : noPlanNote(brand, board), languageBlock(state, { typed }), foremanProfileBlock(state), agreedPlanBlock(state), openingBlock(state, { greeting, completable: vault }), asksForAName(state) ? ASK_FOR_A_NAME_NOTE : null, vault && !toolRules ? LEGACY_VAULT_NOTE : null, vault && isMobileApp(state) ? brandText(state.drawsVaultForm ? SIGN_IN_ON_PHONE_NOTE : VAULT_ON_PHONE_NOTE, brand) : null, vault && surface === 'api' ? brandText(VAULT_OUTSIDE_THE_APP_NOTE, brand) : null, branded(checklistBlock(state.gettingStarted, { planCard, panels: board, firstCoworker: state.firstCoworker, offerDeclined: offerDeclined(state.foreman.subscriptionOffer, 'first_coworker') })), branded(subscriptionRelaunchBlock(planCard && state.subscriptionRelaunch)), `The board right now:\n\n${renderBoardMap(state.spaces, state.agents, { canCreateBox: true, hiddenBoxes: state.hiddenBoxes })}`, reachNote({ boxesLimited: !!state.isMember, held: new Set(state.permissions ?? PERMISSION_KEYS) })].filter(Boolean)
     return blocks.join('\n\n')
 }

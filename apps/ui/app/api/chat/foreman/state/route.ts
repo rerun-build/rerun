@@ -30,7 +30,8 @@ export async function GET(req: Request): Promise<Response> {
     // inbox needs one) and hides the Chief by the brand; the app, whose older builds only know this
     // answer, reads that there is none to talk to.
     if (!(await workspaceHasChiefOfStaff(ctx.workspace.id))) return Response.json({ phase: state.phase, firstName: state.firstName, surface: clientOf(req) ? 'none' : surface, greet: false })
-    // The welcome page just handed over: the Chief of Staff on the engine owes them its first words.
-    const greet = surface === 'engine' && !!state.answers.onboarding?.greetPending
+    // The welcome page just handed over: the Chief of Staff on the engine owes them its first words. Never
+    // to the organization's team, who would spend them in the place of the people of the workspace.
+    const greet = surface === 'engine' && !ctx.organizationStaff && !!state.answers.onboarding?.greetPending
     return Response.json({ phase: state.phase, firstName: state.firstName, surface, greet, ...(state.foreman.name ? { name: state.foreman.name } : {}) })
 }

@@ -1,4 +1,4 @@
-import type { TemplateInstallOutcome, TemplateKeepOff } from '@rerun/contracts'
+import { reportBestEffortFailure, type TemplateInstallOutcome, type TemplateKeepOff } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Actor } from '@/app/api/_auth/access'
 import type { Database } from '@/app/api/database.types'
@@ -12,6 +12,8 @@ import { AppError } from '@/lib/i18n/action-error'
 import { agentsFromRow } from './document'
 import { AGENT_ARCHIVE_BUCKET, archiveAgentNames, archivesFromRow } from './archives'
 import { AGENT_SPAN, containerContainsTile } from '@/lib/board/iso'
+import { handForemanInstall } from '@/lib/foreman/profile'
+import { createServiceRoleClient } from '@/supabase/serviceRole'
 import type { GridPosition } from '@/lib/board/types'
 
 // Narrower than the shared `isMissingRoute`: only the import route being absent means the whole
@@ -42,7 +44,7 @@ export async function installTemplate(
     slug: string,
     target: { workspaceId: number; spaceId: string; actor: Actor; positions?: GridPosition[]; again?: boolean } & TemplateKeepOff,
 ): Promise<TemplateInstallOutcome> {
-    const { data: template } = await selectSingle(supabase, 'templates', ['id', 'title', 'agents', 'agent_archives', 'organization_id'] as const, { slug })
+    const { data: template } = await selectSingle(supabase, 'templates', ['id', 'title', 'agents', 'agent_archives', 'organization_id', 'chief_of_staff_install'] as const, { slug })
     if (!template) throw new AppError('templateSlugNotFound', { slug })
 
     // A replayed install (the foreman calling twice, a retry after checkout, a second tab) would land
@@ -112,6 +114,19 @@ export async function installTemplate(
     }
 
     if (imported === 0) throw new Error(failed[0]?.error ?? `"${template.title}" imported no coworker.`)
+
+    // Only an organization writes the Chief of Staff's instructions (RER-1580): a template of the
+    // catalogue speaks to its own coworkers alone. Written as the workspace, as its Chief of Staff
+    // writes its answers: whoever installs was already allowed to, member or not.
+    const chiefOfStaffInstall = template.organization_id ? template.chief_of_staff_install?.trim() : null
+    if (chiefOfStaffInstall) {
+        try {
+            await handForemanInstall({ supabase: createServiceRoleClient(), workspace: { id: target.workspaceId } }, { prompt: chiefOfStaffInstall, templateId: template.id })
+        } catch (err) {
+            reportBestEffortFailure(err, 'chief of staff install not handed over')
+            warnings.push(`The Chief of Staff's install instructions were not handed over: ${err instanceof Error ? err.message : 'unknown error'}.`)
+        }
+    }
 
     return { imported, inactive, agentIds, failed, warnings, alreadyInstalled: false }
 }

@@ -246,6 +246,19 @@ export const FOREMAN_SELF_TOOL_DEFS = [
     },
 ] as const
 
+// Offered only while the install instructions an organization's template left are still to follow (RER-1580).
+export const FOREMAN_INSTALL_TOOL_DEFS = [
+    {
+        name: 'install_complete',
+        description: 'Say the install instructions of this workspace are done, once everything they asked for is genuinely in place: they stop coming back on every turn. Never before, and never on a turn where the user only asked for something else.',
+        inputSchema: {
+            type: 'object',
+            properties: { summary: { type: 'string', description: 'One line on what is now set up.' } },
+            required: ['summary'],
+        },
+    },
+] as const
+
 // The only tool that reads something outside the workspace. Rerun's own documentation is the one
 // place where the answer to "what is a trigger", "what does a run cost" or "can I plug my own key"
 // is written down; without it the model answers those from whatever it remembers of the charter.
