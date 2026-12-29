@@ -24,7 +24,7 @@ describe('reading what started a run', () => {
         mocks.getTrigger.mockResolvedValue({ slug: 'stripe', name: 'Stripe' })
         await expect(readTriggerAction('agent-1', 'stripe')).resolves.toEqual({ status: 'found', item: { slug: 'stripe', name: 'Stripe' } })
         expect(mocks.getTrigger).toHaveBeenCalledWith(conn, 'engine-1', 'stripe')
-        expect(mocks.requireFeatureContext).toHaveBeenCalledWith('routines')
+        expect(mocks.requireFeatureContext).toHaveBeenCalledWith('triggers')
     })
 
     it("calls it deleted only on the engine's own not found", async () => {

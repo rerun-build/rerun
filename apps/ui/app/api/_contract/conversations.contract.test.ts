@@ -167,9 +167,11 @@ describe('a conversation in the mobile app', () => {
         })
 
         it('approves from a push the card it names, and refuses it once it no longer waits', async () => {
-            engine.getSessionMessages.mockResolvedValue([
+            const waiting: Awaited<ReturnType<typeof engine.getSessionMessages>> = [
                 { id: 'msg-g1', sessionId: 'eng-grace', role: 'assistant', contentJson: JSON.stringify([{ type: 'text', text: 'Ready to send.' }, { type: 'tool-call', toolCallId: 'call-grace', toolName: 'request_approval', input: { approvals: [{ action: 'Send the Q4 deck to the board' }] } }]), toolCallsJson: null, authorId: null, createdAt: '2026-11-19T06:00:00.000Z' },
-            ])
+            ]
+            engine.getSessionMessages.mockResolvedValue(waiting)
+            engine.getSessionMessagePage.mockImplementation(async (_conn, _agent, _session, query) => pageOfMessages(waiting, query))
             engine.chat.mockResolvedValue(new Response('data: {}\n\n', { headers: { 'x-run-id': 'run-grace' } }))
             const { POST } = await import('@/app/api/v1/conversations/[id]/reply/route')
             expect(await expectContract(mobileApi.replyToConversation, await callRoute(POST, mobileApi.replyToConversation, { params: { id: FOR_GRACE }, body: { action: 'approve', toolCallId: 'call-grace' } }))).toEqual({ runId: 'run-grace' })

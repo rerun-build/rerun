@@ -6,7 +6,8 @@ import { z } from 'zod'
 
 import { CLAUDE_OAUTH } from '@/lib/engine/claude-oauth'
 import { CODEX_OAUTH } from '@/lib/engine/codex-oauth'
-import { mintClaudeSignIn, mintCodexSignIn, mintGrokSignIn } from '@/lib/engine/sign-in-ticket'
+import { mintClaudeSignIn, mintCodexSignIn, mintGrokSignIn, mintMicrosoftSignIn } from '@/lib/engine/sign-in-ticket'
+import { EngineRequestError } from '@/lib/engine/client/errors'
 import type { BoxConnection } from '@/lib/engine/types'
 import { callRoute, expectContract } from '@/test/mobile-contract'
 import { shippedIosConnectionsViewSchema } from '@/test/shipped-ios'
@@ -442,6 +443,44 @@ describe('the Grok sign-in of the mobile app', () => {
     })
 })
 
+describe('the Microsoft sign-in of the mobile app', () => {
+    const session = () => ({ signInId: 'ms-sign-in-01', userCode: 'F7KQ2MZP', verificationUrl: 'https://microsoft.com/devicelogin', pollIntervalMs: 5000, expiresAt: Date.now() + 900_000 })
+
+    it('starts on the machine, whose session stays sealed in the ticket', async () => {
+        engine.supportsMicrosoft.mockResolvedValue(true)
+        const started = session()
+        engine.startMicrosoftSignIn.mockResolvedValue(started)
+        const { POST } = await import('@/app/api/v1/ai-connections/microsoft/start/route')
+        const start = await expectContract(mobileApi.startMicrosoftSignIn, await callRoute(POST, mobileApi.startMicrosoftSignIn, { body: {} }))
+        expect(start).toEqual({ ticket: expect.any(String), userCode: started.userCode, verificationUrl: started.verificationUrl, pollIntervalMs: 5000, expiresAt: started.expiresAt })
+        expect(JSON.stringify(start)).not.toContain(started.signInId)
+    })
+
+    it('says the machine has to update first when its engine does not run Copilot', async () => {
+        const { POST } = await import('@/app/api/v1/ai-connections/microsoft/start/route')
+        const res = await callRoute(POST, mobileApi.startMicrosoftSignIn, { body: {} })
+        expect(await expectContract(mobileApi.startMicrosoftSignIn, res, 400)).toMatchObject({ code: 'microsoftNeedsUpdate' })
+        expect(engine.startMicrosoftSignIn).not.toHaveBeenCalled()
+    })
+
+    it('reads where the sign-in the ticket names stands', async () => {
+        const { POST } = await import('@/app/api/v1/ai-connections/microsoft/poll/route')
+        const ticket = mintMicrosoftSignIn('user-ada', 7, session())
+        for (const status of [{ state: 'waiting', connectionId: null, error: null }, { state: 'connected', connectionId: 'cnx-microsoft', error: null }] as const) {
+            engine.readMicrosoftSignIn.mockResolvedValue(status)
+            expect(await expectContract(mobileApi.pollMicrosoftSignIn, await callRoute(POST, mobileApi.pollMicrosoftSignIn, { body: { ticket } }))).toEqual(status)
+        }
+        expect(engine.readMicrosoftSignIn).toHaveBeenCalledWith(expect.anything(), 'ms-sign-in-01')
+    })
+
+    it('says a sign-in the machine let go of has expired', async () => {
+        engine.readMicrosoftSignIn.mockRejectedValue(new EngineRequestError('sign-in expired', 400, { method: 'GET', path: '/x', body: { code: 'expired' } }))
+        const { POST } = await import('@/app/api/v1/ai-connections/microsoft/poll/route')
+        const res = await callRoute(POST, mobileApi.pollMicrosoftSignIn, { body: { ticket: mintMicrosoftSignIn('user-ada', 7, session()) } })
+        expect(await expectContract(mobileApi.pollMicrosoftSignIn, res, 400)).toMatchObject({ code: 'microsoftSignInExpired' })
+    })
+})
+
 // Every write on the providers is the admin's: a member reads the list and the usage, and gets the
 // 403 the app reads with the same schema as a missing plan.
 describe('a member who does not run the workspace', () => {
@@ -457,6 +496,8 @@ describe('a member who does not run the workspace', () => {
         ['pollCodexSignIn', mobileApi.pollCodexSignIn, async () => callRoute((await import('@/app/api/v1/ai-connections/codex/poll/route')).POST, mobileApi.pollCodexSignIn, { body: { ticket: mintCodexSignIn('user-ada', { deviceAuthId: 'deviceauth_01', userCode: 'K7QX-M2PL' }) } })],
         ['startGrokSignIn', mobileApi.startGrokSignIn, async () => callRoute((await import('@/app/api/v1/ai-connections/grok/start/route')).POST, mobileApi.startGrokSignIn)],
         ['pollGrokSignIn', mobileApi.pollGrokSignIn, async () => callRoute((await import('@/app/api/v1/ai-connections/grok/poll/route')).POST, mobileApi.pollGrokSignIn, { body: { ticket: mintGrokSignIn('user-ada', 7, { deviceCode: 'xai-device-code-01', expiresAt: Date.now() + 1_800_000 }) } })],
+        ['startMicrosoftSignIn', mobileApi.startMicrosoftSignIn, async () => callRoute((await import('@/app/api/v1/ai-connections/microsoft/start/route')).POST, mobileApi.startMicrosoftSignIn, { body: {} })],
+        ['pollMicrosoftSignIn', mobileApi.pollMicrosoftSignIn, async () => callRoute((await import('@/app/api/v1/ai-connections/microsoft/poll/route')).POST, mobileApi.pollMicrosoftSignIn, { body: { ticket: mintMicrosoftSignIn('user-ada', 7, { signInId: 'ms-sign-in-01', expiresAt: Date.now() + 900_000 }) } })],
     ]
 
     it.each(calls)('gets a 403 the app reads from %s', async (_name, endpoint, call) => {

@@ -151,13 +151,13 @@ describe('POST /api/mcp/account', () => {
     it('acts as the workspace for a key without a recorded creator', async () => {
         await POST(mcpRequest(LIVE_KEY, toolCall('list_agents', {})))
 
-        expect(dispatchAccountTool).toHaveBeenCalledWith({ kind: 'workspace', workspaceId: WORKSPACE_ID }, 'list_agents', {}, { actorUserId: null })
+        expect(dispatchAccountTool).toHaveBeenCalledWith({ kind: 'workspace', workspaceId: WORKSPACE_ID }, 'list_agents', {}, { actorUserId: null, apiKeyId: 'key-1' })
     })
 
     it('acts with the access of the member who created the key', async () => {
         await POST(mcpRequest(MEMBER_KEY, toolCall('list_agents', {})))
 
-        expect(dispatchAccountTool).toHaveBeenCalledWith({ kind: 'user', userId: MEMBER_ID, workspaceId: WORKSPACE_ID, role: 'member', boxScope: 'assigned', permissions: new Set(DEFAULT_ROLE_PERMISSIONS.member) }, 'list_agents', {}, { actorUserId: MEMBER_ID })
+        expect(dispatchAccountTool).toHaveBeenCalledWith({ kind: 'user', userId: MEMBER_ID, workspaceId: WORKSPACE_ID, role: 'member', boxScope: 'assigned', permissions: new Set(DEFAULT_ROLE_PERMISSIONS.member) }, 'list_agents', {}, { actorUserId: MEMBER_ID, apiKeyId: 'key-3' })
     })
 
     it('refuses a key whose creator has left the workspace, without running the tool', async () => {

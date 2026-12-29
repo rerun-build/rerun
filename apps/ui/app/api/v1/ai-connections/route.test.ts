@@ -54,6 +54,8 @@ const engine = {
     supportsGrok: vi.fn(),
     supportsAntigravity: vi.fn(),
     supportsKimi: vi.fn(),
+    supportsAzure: vi.fn(),
+    supportsMicrosoft: vi.fn(),
     probeCustomEndpoint: vi.fn(),
     listConnections: vi.fn(),
     createConnection: vi.fn(),
@@ -71,6 +73,8 @@ vi.mock('@/lib/engine/client', async importOriginal => ({
     supportsGrok: (...args: unknown[]) => engine.supportsGrok(...args),
     supportsAntigravity: (...args: unknown[]) => engine.supportsAntigravity(...args),
     supportsKimi: (...args: unknown[]) => engine.supportsKimi(...args),
+    supportsAzure: (...args: unknown[]) => engine.supportsAzure(...args),
+    supportsMicrosoft: (...args: unknown[]) => engine.supportsMicrosoft(...args),
     probeCustomEndpoint: (...args: unknown[]) => engine.probeCustomEndpoint(...args),
     createConnection: (...args: unknown[]) => engine.createConnection(...args),
     patchConnection: (...args: unknown[]) => engine.patchConnection(...args),
@@ -123,6 +127,8 @@ beforeEach(() => {
     engine.supportsGrok.mockResolvedValue(false)
     engine.supportsAntigravity.mockResolvedValue(false)
     engine.supportsKimi.mockResolvedValue(false)
+    engine.supportsAzure.mockResolvedValue(false)
+    engine.supportsMicrosoft.mockResolvedValue(false)
     engine.probeCustomEndpoint.mockImplementation(async (_conn: unknown, input: { baseUrl: string; model?: string }) => ({ baseUrl: input.baseUrl, models: [{ id: input.model ?? 'qwen3:4b', contextWindow: null }], problem: null, detail: null }))
     cloud = true
     vi.unstubAllEnvs()

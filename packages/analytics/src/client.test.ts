@@ -346,11 +346,13 @@ describe('attribution', () => {
     })
 })
 
+// A negative age: happy-dom keeps a cookie of age 0 until its clock moves on, and the clock of these
+// tests is set in the past.
 function clearCookies() {
     for (const cookie of document.cookie.split('; ')) {
         const name = cookie.split('=')[0]
         if (!name) continue
-        for (const domain of ['', '; domain=.rerun.build']) document.cookie = `${name}=; path=/; max-age=0${domain}`
+        for (const domain of ['', '; domain=.rerun.build']) document.cookie = `${name}=; path=/; max-age=-1${domain}`
     }
 }
 

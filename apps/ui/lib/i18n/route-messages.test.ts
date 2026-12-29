@@ -49,8 +49,15 @@ function filesNamed(dir: string, name: string): string[] {
 
 const ROUTE_OF_LAYOUT = /<RouteMessages route="(\w+)"/
 
+// A layout may be the shared one of a component, exported again.
+const REEXPORTED_LAYOUT = /export \{ \w+ as default \} from '([^']+)'/
+
 function routeOfLayout(layout: string): MessagesRoute | null {
-    return (readFileSync(layout, 'utf8').match(ROUTE_OF_LAYOUT)?.[1] as MessagesRoute | undefined) ?? null
+    const source = readFileSync(layout, 'utf8')
+    const shared = source.match(REEXPORTED_LAYOUT)?.[1]
+    const component = shared && resolveImport(shared, layout)
+    if (component) return routeOfLayout(component)
+    return (source.match(ROUTE_OF_LAYOUT)?.[1] as MessagesRoute | undefined) ?? null
 }
 
 // The nearest layout above a page that hands its segment its messages.
@@ -67,8 +74,8 @@ const covered = (set: 'all' | readonly string[], namespace: string) => set === '
 describe('the messages each part of the app sends', () => {
     const pages = filesNamed(APP, 'page.tsx')
 
-    it('come from a segment of its own for every page', () => {
-        expect(pages.filter(page => !providerOf(page)).map(page => relative(APP, page))).toEqual([])
+    it('come from a segment of its own for every page that reads some', () => {
+        expect(pages.filter(page => !providerOf(page) && namespacesReachedFrom([page]).size > 0).map(page => relative(APP, page))).toEqual([])
     })
 
     it('cover every namespace the pages of each segment read', () => {

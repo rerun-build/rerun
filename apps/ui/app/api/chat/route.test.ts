@@ -61,6 +61,7 @@ describe('POST /api/chat', () => {
     beforeEach(() => {
         vi.clearAllMocks()
         vi.useFakeTimers()
+        withServiceRole(fakeSupabase())
         vi.mocked(resolveAgentTarget).mockResolvedValue({ engineAgentId: 'engine-agent', conn: { baseUrl: 'https://engine.test', apiKey: null } })
         vi.mocked(getExistingSession).mockResolvedValue({ sessionId: SESSION, agentId: 'agent', engineSessionId: 'engine-session', archived: false, formerGeneral: false })
         vi.mocked(callableEngineAgentIds).mockResolvedValue(undefined)

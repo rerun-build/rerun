@@ -24,7 +24,8 @@ const channel = {
 const opened = vi.hoisted(() => ({ count: 0 }))
 const shell = vi.hoisted(() => ({ current: null as null | { state: DesktopWindowState; onState: (state: DesktopWindowState) => void } }))
 vi.mock('@/lib/desktop-shell/client', () => ({
-    desktopShell: () =>
+    desktopShell: (capability: string) =>
+        capability === 'window' &&
         shell.current && {
             window: {
                 getState: async () => shell.current?.state,

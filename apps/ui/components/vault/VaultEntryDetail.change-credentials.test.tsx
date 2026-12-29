@@ -13,7 +13,7 @@ vi.mock('next-intl', async () => {
     const messages = await loadMessages('en')
     return { useLocale: () => 'en', useTranslations: (namespace: string) => createTranslator({ locale: 'en', messages, namespace: namespace as never }) }
 })
-vi.mock('@/app/api/_actions/vault.actions', () => ({ vaultCatalogAction: async () => ({ ok: true, result: [{ slug: 'email-imap-smtp', authMethods: [{ id: 'default', kind: 'key', inputs: [] }] }] }) }))
+vi.mock('@/app/api/_actions/vault.actions', () => ({ attachVaultEntryAction: vi.fn(), vaultCatalogAction: async () => ({ ok: true, result: [{ slug: 'email-imap-smtp', authMethods: [{ id: 'default', kind: 'key', inputs: [] }] }] }) }))
 vi.mock('@/app/api/_actions/chat.actions', () => ({}))
 vi.mock('@/components/brand/BrandProvider', () => ({ useBrand: () => ({}) }))
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))

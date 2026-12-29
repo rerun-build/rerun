@@ -73,6 +73,8 @@ const NAMES_ALLOWED: Record<string, string> = {
     'app/api/_services/account-deletion.service.ts': 'the member who inherits the workspace, never staff (selectWorkspaceMembers), named in the audit log',
     'app/api/_services/me.service.ts': 'the caller reading their own profile, and messageAuthorOf, which signs staff with the brand',
     'app/api/_actions/space-access.actions.ts': 'the members the helper lists',
+    'app/api/_services/brain-page-access.service.ts': 'the members the helper lists, to pick who reads a page',
+    'components/settings/AccountSettingsPages.tsx': 'the caller reading their own name, on their profile',
     'app/api/_services/mention.service.ts': 'the members the helper lists, and the author of a mention as messageAuthorOf signed it',
     'app/api/_services/workspace-owner.service.ts': 'the owner and the author for analytics, staff left out',
     'lib/auth/account-email.ts': 'the email an account signs in with, for whoever already settled whose account it is',

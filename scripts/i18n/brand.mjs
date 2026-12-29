@@ -6,7 +6,6 @@
 const RERUN_NAMESPACES = /^landing[A-Z]|^mobileAuth$/
 
 export const RERUN_KEYS = [
-    /^account\.tabs\.desktop\./,
     /^desktopApp\.server\./,
     /^desktopShell\.server\.otherServer$/,
     /^mobileChat\.(empty\.team|foreman)\./,

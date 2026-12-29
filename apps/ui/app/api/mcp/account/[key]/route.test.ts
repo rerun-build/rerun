@@ -122,7 +122,7 @@ describe('the import key on the account MCP', () => {
     it('passes a call on its own coworker through', async () => {
         await viaPath(BOUND_KEY, toolCall('write_memory', { agentId: 'agent-mine', memories: [{ content: 'Likes tea' }] }))
 
-        expect(dispatchAccountTool).toHaveBeenCalledWith({ kind: 'workspace', workspaceId: WORKSPACE_ID }, 'write_memory', { agentId: 'agent-mine', memories: [{ content: 'Likes tea' }] }, { actorUserId: null })
+        expect(dispatchAccountTool).toHaveBeenCalledWith({ kind: 'workspace', workspaceId: WORKSPACE_ID }, 'write_memory', { agentId: 'agent-mine', memories: [{ content: 'Likes tea' }] }, { actorUserId: null, apiKeyId: 'key-bound' })
     })
 
     it('refuses writes before the coworker exists', async () => {

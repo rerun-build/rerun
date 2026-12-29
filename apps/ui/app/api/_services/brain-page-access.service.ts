@@ -36,7 +36,7 @@ export async function readAccessDirectory(workspaceId: number, visibleBoxes: 'al
     return {
         members: rows.map(row => {
             const permissions = permissionsOfMembership(row)
-            const actor = { kind: 'user' as const, userId: row.user_id, workspaceId, role: row.role, boxScope: toBoxScope(row.box_scope), permissions }
+            const actor = { kind: 'user' as const, userId: row.user_id, workspaceId, role: row.role, boxScope: toBoxScope(row.box_scope), organizationStaff: false, permissions }
             const seesEvery = permissions.has('boxes.manageAll') || permissions.has('boxes.seeAll')
             const identity = identities.get(row.user_id)
             return {

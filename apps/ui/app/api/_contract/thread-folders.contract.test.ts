@@ -74,7 +74,9 @@ describe("the folders of a coworker's conversations in the mobile app", () => {
         const { PATCH, DELETE } = await import('@/app/api/v1/agents/[id]/thread-folders/[folderId]/route')
         engine.renameThreadFolder.mockResolvedValue()
         engine.deleteThreadFolder.mockResolvedValue()
-        expect((await callRoute(PATCH, mobileApi.renameThreadFolder, { params: { id: SCOUT, folderId: 'f-acme' }, body: { name: 'Acme Corp' } })).status).toBe(204)
+        const renamed = await callRoute(PATCH, mobileApi.renameThreadFolder, { params: { id: SCOUT, folderId: 'f-acme' }, body: { name: 'Acme Corp' } })
+        expect(renamed.status).toBe(204)
+        await expectContract(mobileApi.renameThreadFolder, renamed)
         expect(engine.renameThreadFolder).toHaveBeenCalledWith(expect.anything(), 'scout', null, 'f-acme', 'Acme Corp')
         expect((await callRoute(DELETE, mobileApi.deleteThreadFolder, { params: { id: SCOUT, folderId: 'f-clients' } })).status).toBe(204)
 

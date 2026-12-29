@@ -1,5 +1,5 @@
 // Must stay the first import: it registers the mocks the modules imported below are bound to.
-import { AGENT, BAKERIES, ELSEWHERE, PRICING, type Row, agentInBox, engine, notifications, resetConversationsContract, sessions, state, transcript } from './conversations-contract.harness'
+import { AGENT, BAKERIES, ELSEWHERE, PRICING, type Row, agentInBox, engine, notifications, resetConversationsContract, sessions, state, tables, transcript } from './conversations-contract.harness'
 import { CONVERSATION_TITLE_MAX, mobileApi } from '@rerun/contracts'
 import { beforeEach, describe, expect, it } from 'vitest'
 

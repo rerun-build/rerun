@@ -44,10 +44,10 @@ describe('GET /api/v1/agents/[id]/vault', () => {
         expect(await res.json()).toEqual({
             canAttach: true,
             accounts: [
-                { id: 'a', slug: 'gmail', label: 'sales@acme.test' },
-                { id: 'b', slug: 'gmail', label: 'Personal' },
-                { id: 'c', slug: 'slack', label: 'Slack' },
-                { id: 'd', slug: 'gmail', label: 'Gmail' },
+                { id: 'a', slug: 'gmail', name: 'Gmail', label: 'sales@acme.test' },
+                { id: 'b', slug: 'gmail', name: 'Gmail', label: 'Personal' },
+                { id: 'c', slug: 'slack', name: 'Slack', label: 'Slack' },
+                { id: 'd', slug: 'gmail', name: 'Gmail', label: 'Gmail' },
             ],
         })
         expect(coworkerVault).toHaveBeenCalledWith('agent-1', ACTOR)

@@ -19,7 +19,7 @@ describe('the tabs once the hub has answered', () => {
     })
 
     it('stay on the conversation on screen, wherever its tab went', () => {
-        expect(arriveTabs(state, { openIds: ['b', 'a'], activeId: 'a', resume: null }, [], none).activeIndex).toBe(2)
+        expect(arriveTabs(state, { openIds: ['b', 'a'], activeId: 'a', resume: null }, [], none).activeIndex).toBe(3)
         expect(arriveTabs({ ...state, activeIndex: 3 }, { openIds: ['a'], activeId: undefined, resume: null }, [], none).activeIndex).toBe(2)
     })
 

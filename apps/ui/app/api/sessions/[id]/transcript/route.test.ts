@@ -1,3 +1,4 @@
+import { MESSAGE_PAGE_TURNS } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const mocks = vi.hoisted(() => ({ readSessionMessages: vi.fn(), readSessionTail: vi.fn() }))
@@ -22,14 +23,14 @@ describe('GET /api/sessions/:id/transcript', () => {
         const response = await read('?from=engine-u9')
 
         expect(await response.json()).toEqual(tail)
-        expect(mocks.readSessionTail).toHaveBeenCalledWith('session-1', 'engine-u9', 30)
+        expect(mocks.readSessionTail).toHaveBeenCalledWith('session-1', 'engine-u9', MESSAGE_PAGE_TURNS)
         expect(mocks.readSessionMessages).not.toHaveBeenCalled()
     })
 
     it('reads the last turns for a chat that holds no message of the user yet', async () => {
         mocks.readSessionTail.mockResolvedValue({ messages: [], olderCursor: null, from: null })
         await read('?from=')
-        expect(mocks.readSessionTail).toHaveBeenCalledWith('session-1', null, 30)
+        expect(mocks.readSessionTail).toHaveBeenCalledWith('session-1', null, MESSAGE_PAGE_TURNS)
     })
 
     it('reads as many turns as the chat asks to cover, within a page, or the default', async () => {
@@ -38,7 +39,7 @@ describe('GET /api/sessions/:id/transcript', () => {
         expect(mocks.readSessionTail).toHaveBeenLastCalledWith('session-1', null, 45)
         for (const turns of ['0', '201', '2.5', 'lots']) {
             await read(`?from=&turns=${turns}`)
-            expect(mocks.readSessionTail).toHaveBeenLastCalledWith('session-1', null, 30)
+            expect(mocks.readSessionTail).toHaveBeenLastCalledWith('session-1', null, MESSAGE_PAGE_TURNS)
         }
     })
 

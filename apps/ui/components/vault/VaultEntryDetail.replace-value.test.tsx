@@ -11,7 +11,7 @@ vi.mock('next-intl', async () => {
     const messages = await loadMessages('en')
     return { useLocale: () => 'en', useTranslations: (namespace: string) => createTranslator({ locale: 'en', messages, namespace: namespace as never }) }
 })
-const actions = vi.hoisted(() => ({ replaceVaultSecretAction: vi.fn() }))
+const actions = vi.hoisted(() => ({ attachVaultEntryAction: vi.fn(), replaceVaultSecretAction: vi.fn() }))
 vi.mock('@/app/api/_actions/vault.actions', () => actions)
 vi.mock('@/app/api/_actions/chat.actions', () => ({}))
 vi.mock('@/components/brand/BrandProvider', () => ({ useBrand: () => ({}) }))

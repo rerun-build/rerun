@@ -115,7 +115,7 @@ const messageFeedback: Row<'message_feedback'>[] = [
     { id: 'e4930abc-03b5-44d6-97f8-92a3b4c5d6e7', workspace_id: 7, session_id: PRICING, agent_id: AGENT, message_id: 'engine-msg-x', rating: 'down', user_id: 'user-ada' },
 ]
 
-const tables = {
+export const tables = {
     spaces,
     agents,
     sessions,

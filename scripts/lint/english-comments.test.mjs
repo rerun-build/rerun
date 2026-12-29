@@ -20,11 +20,17 @@ const FRENCH_LETTER = /[éèêàùçôîûïëâœ]/iu
 const ALLOWED_QUOTES = {
     // A file name, as an example of output that has to come back as written.
     'apps/desktop-app/src/worker/shell.ts': ['Vidéos été 2026'],
+    // The name of a database, as Notion answers it.
+    'apps/engine/bench/tokens/fixtures/notion-mcp.mjs': ['Tâches'],
     // Words a person types, as examples of what an ASCII-only tokenizer would break.
-    'apps/engine/src/brain/search.ts': ['procédure'],
+    'apps/engine/src/lib/fts.ts': ['procédure'],
     'apps/engine/src/db/repos/memories.ts': ['comptabilité'],
+    // The Latin letters a slug drops.
+    'apps/engine/src/tools/builtin/skill-propose.ts': ['œ, ß, ø'],
     // The name of a person in the fixture.
     'apps/ui/app/api/_services/mention.service.test.ts': ['Chloé'],
+    // A French date, whose short month ends on its own period.
+    'apps/ui/ee/components/dialogs/cancel-subscription/cancel-flow-copy.ts': ['18 déc..'],
     // A recurrence a person may write, as an example of the input.
     'apps/ui/lib/ai/parse-schedule.ts': ['demain à 15h'],
     // A name Slack refuses as an app handle.
@@ -38,6 +44,8 @@ const ALLOWED_QUOTES = {
     'apps/ui/lib/whatsapp/recipient.ts': ['Clément'],
     // French replies the rule reads.
     'packages/contracts/src/chat-quick-replies.ts': ['Voilà', 'accès'],
+    // The French name of an overseas region.
+    'packages/contracts/src/eu-time-zones.ts': ['Réunion'],
     // Each language written in its own words.
     'packages/i18n/src/locales.ts': ['Français'],
     // The label of a button of the French /admin back office.
@@ -111,7 +119,7 @@ describe('comments in English', () => {
     })
 
     it('lets an allowed quote through, but nothing else in the same file', () => {
-        const file = 'apps/engine/src/brain/search.ts'
+        const file = 'apps/engine/src/lib/fts.ts'
         expect(frenchComments(file, '// would turn "procédure" into "proc dure".')).toEqual([])
         expect(frenchComments(file, '// Découpe la requête.')).toEqual([`${file}:1 // Découpe la requête.`])
     })

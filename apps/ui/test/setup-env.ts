@@ -27,3 +27,8 @@ process.env.STRIPE_PRICE_MACHINE_MEDIUM ??= 'price_machine_medium'
 process.env.STRIPE_PRICE_MACHINE_MEDIUM_YEARLY ??= 'price_machine_medium_yearly'
 process.env.STRIPE_PRICE_MACHINE_LARGE ??= 'price_machine_large'
 process.env.STRIPE_PRICE_MACHINE_LARGE_YEARLY ??= 'price_machine_large_yearly'
+
+// A store or a hook builds its Supabase client when it is imported, and the client refuses to exist
+// without an address and a key. Nothing listens there: a test that reads data brings its own client.
+process.env.NEXT_PUBLIC_SUPABASE_URL ??= 'http://127.0.0.1:54321'
+process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??= 'sb_publishable_vitest'
