@@ -77,8 +77,8 @@ export function shortUntil(iso: string, locale: string = DEFAULT_LOCALE, now: Da
     return new Intl.RelativeTimeFormat(intlLocale(locale), { style: 'short' }).format(value, unit)
 }
 
-export function fullDateTime(iso: string, locale: string = DEFAULT_LOCALE): string {
-    return new Date(iso).toLocaleString(tag(locale, 'en-GB'), { dateStyle: 'medium', timeStyle: 'short' })
+export function fullDateTime(iso: string, locale: string = DEFAULT_LOCALE, timeZone?: string): string {
+    return new Date(iso).toLocaleString(tag(locale, 'en-GB'), { dateStyle: 'medium', timeStyle: 'short', timeZone })
 }
 
 const clocks = new Map<string, Intl.DateTimeFormat>()
@@ -200,4 +200,10 @@ export function formatDate(date: Date | string | number, locale: string = DEFAUL
 /** Two dates as one range: "Dec 28, 2026 – Jan 3, 2027". Node and the browsers do not put the same thin spaces around the dash. */
 export function formatDateRange(start: Date, end: Date, locale: string = DEFAULT_LOCALE, options?: Intl.DateTimeFormatOptions): string {
     return new Intl.DateTimeFormat(tag(locale, 'en-US'), options).formatRange(start, end).replace(/[\u2009\u202f]/g, ' ')
+}
+
+/** "Monday", "Mon" or "M": a day of the week as a cron numbers it, 0 for Sunday. */
+export function weekdayName(day: number, locale: string = DEFAULT_LOCALE, weekday: 'long' | 'short' | 'narrow' = 'long'): string {
+    // 7 January 2024 was a Sunday.
+    return formatDate(Date.UTC(2024, 0, 7 + day), locale, { weekday, timeZone: 'UTC' })
 }

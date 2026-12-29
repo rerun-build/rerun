@@ -627,7 +627,22 @@
             "notSet": "غير محدد",
             "describe": "صف الجدول",
             "describePlaceholder": "كل يوم عمل الساعة 8 صباحًا",
-            "update": "تحديث الجدول"
+            "update": "تحديث الجدول",
+            "once": "مرة واحدة",
+            "repeats": "متكرر",
+            "date": "التاريخ",
+            "time": "الوقت",
+            "minute": "الدقيقة",
+            "dayOfMonth": "يوم من الشهر",
+            "repeat": {
+                "hourly": "كل ساعة",
+                "daily": "كل يوم",
+                "weekly": "{count, plural, zero {كل # أسبوع} one {كل أسبوع} two {كل أسبوعين} few {كل # أسابيع} many {كل # أسبوعًا} other {كل # أسبوع}}",
+                "monthly": "كل شهر",
+                "custom": "مخصص"
+            },
+            "nextRun": "التشغيل التالي <strong>{date}</strong>",
+            "past": "لقد مضى هذا الوقت"
         },
         "editor": {
             "saveFailed": "فشل الحفظ",
@@ -1469,6 +1484,7 @@
         "everyDay": "كل يوم الساعة {time}",
         "weekdays": "أيام العمل الساعة {time}",
         "everyWeekday": "كل {day} الساعة {time}",
+        "someDays": "{days} الساعة {time}",
         "monthly": "شهريًا في اليوم {day} الساعة {time}",
         "everyWeeksWeekday": "{count, plural, =2 {كل أسبوعين يوم {day} الساعة {time}} few {كل # أسابيع يوم {day} الساعة {time}} many {كل # أسبوعًا يوم {day} الساعة {time}} other {كل # أسبوع يوم {day} الساعة {time}}}",
         "everyWeeks": "{count, plural, =2 {كل أسبوعين} few {كل # أسابيع} many {كل # أسبوعًا} other {كل # أسبوع}}: {schedule}"

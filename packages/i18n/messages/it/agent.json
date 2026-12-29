@@ -627,7 +627,22 @@
             "notSet": "Non impostato",
             "describe": "Descrivi la pianificazione",
             "describePlaceholder": "ogni giorno feriale alle 8",
-            "update": "Aggiorna pianificazione"
+            "update": "Aggiorna pianificazione",
+            "once": "Una volta",
+            "repeats": "Si ripete",
+            "date": "Data",
+            "time": "Ora",
+            "minute": "Minuto",
+            "dayOfMonth": "Giorno del mese",
+            "repeat": {
+                "hourly": "Ogni ora",
+                "daily": "Ogni giorno",
+                "weekly": "{count, plural, one {Ogni settimana} other {Ogni # settimane}}",
+                "monthly": "Ogni mese",
+                "custom": "Personalizzato"
+            },
+            "nextRun": "Prossima esecuzione <strong>{date}</strong>",
+            "past": "Questo orario è già passato"
         },
         "editor": {
             "saveFailed": "Salvataggio non riuscito",
@@ -1469,6 +1484,7 @@
         "everyDay": "Ogni giorno alle {time}",
         "weekdays": "Nei giorni feriali alle {time}",
         "everyWeekday": "Ogni {day} alle {time}",
+        "someDays": "{days} alle {time}",
         "monthly": "Ogni mese il giorno {day} alle {time}",
         "everyWeeksWeekday": "{count, plural, =2 {Ogni due settimane, {day} alle {time}} one {Ogni settimana, {day} alle {time}} other {Ogni # sett., {day} alle {time}}}",
         "everyWeeks": "{count, plural, =2 {Ogni due settimane} one {Ogni settimana} other {Ogni # settimane}}: {schedule}"

@@ -627,7 +627,22 @@
             "notSet": "Chưa đặt",
             "describe": "Mô tả lịch",
             "describePlaceholder": "mỗi ngày làm việc lúc 8 giờ sáng",
-            "update": "Cập nhật lịch"
+            "update": "Cập nhật lịch",
+            "once": "Một lần",
+            "repeats": "Lặp lại",
+            "date": "Ngày",
+            "time": "Giờ",
+            "minute": "Phút",
+            "dayOfMonth": "Ngày trong tháng",
+            "repeat": {
+                "hourly": "Mỗi giờ",
+                "daily": "Mỗi ngày",
+                "weekly": "{count, plural, =1 {Mỗi tuần} other {Mỗi # tuần}}",
+                "monthly": "Mỗi tháng",
+                "custom": "Tùy chỉnh"
+            },
+            "nextRun": "Lần chạy tiếp theo <strong>{date}</strong>",
+            "past": "Thời điểm này đã qua"
         },
         "editor": {
             "saveFailed": "Không lưu được",
@@ -1469,6 +1484,7 @@
         "everyDay": "Mỗi ngày lúc {time}",
         "weekdays": "Các ngày trong tuần lúc {time}",
         "everyWeekday": "Mỗi {day} lúc {time}",
+        "someDays": "{days} lúc {time}",
         "monthly": "Hằng tháng vào ngày {day} lúc {time}",
         "everyWeeksWeekday": "{count, plural, =2 {Cách tuần một lần vào {day} lúc {time}} other {Mỗi # tuần vào {day} lúc {time}}}",
         "everyWeeks": "{count, plural, =2 {Cách tuần một lần} other {Mỗi # tuần}}: {schedule}"

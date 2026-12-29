@@ -65,6 +65,11 @@ export function localIsoDate(date: Date, timezone: string | null): string {
     return new Date(localDay(date, timezone) * DAY_MS).toISOString().slice(0, 10)
 }
 
+// The wall clock of `date` in `timezone`, as YYYY-MM-DDTHH:mm.
+export function localIsoMinute(date: Date, timezone: string | null): string {
+    return new Date(wallTime(date, timezone)).toISOString().slice(0, 16)
+}
+
 function firstWeek(cadence: WeeksCadence): number | null {
     if (!everyWeeksOf(cadence.everyWeeks) || !cadence.weeksFrom) return null
     const day = dayOfIsoDate(cadence.weeksFrom)

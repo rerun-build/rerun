@@ -43,13 +43,17 @@ During a trial, once a coworker (or the Chief of Staff) finishes its first real 
 </ParamField>
 
 <ParamField path="When" type="schedule">
-  Click it and type in **Describe the schedule**, for example `every weekday at 8am`, `every other Monday at 9am` or `tomorrow at 3pm`, then **Update schedule**. Rerun turns it into a 5-field cron expression, or into a date for a one-off, in the timezone of your browser. A new day, time or timezone counts from when you save it: the task waits for its next time instead of running at once.
+  Set it by hand, or type it. **Once** takes a date and a time. **Repeats** runs every hour, day, 1 to 4 weeks or month: pick the days of the week, the day of the month and the time. The line under the controls shows the **Next run** before you save, and says **This time has passed** for a date already gone, which cannot be saved.
+
+  To type it, write for example `every weekday at 8am`, `every other Monday at 9am` or `tomorrow at 3pm` in the field at the top and press Enter: Rerun fills the controls with what it understood, and the **Timezone** when you name one. A rhythm the controls cannot show, like `every 10 minutes from 8am to 7pm`, reads **Custom** with its rule in words, and stays as it is until you pick another one.
+
+  Times are read in the **Timezone** below. A new day, time or timezone counts from when you save it: the task waits for its next time instead of running at once.
 
   A task every few weeks (`every other Monday`, `every 3 weeks on Friday`) runs only on its weeks: the coworker is not woken up the weeks in between. It starts on the week of its next run, or the week you name (`every other Monday starting December 14`), and keeps its weeks when you change its day or its time.
 </ParamField>
 
 <ParamField path="Timezone" type="string">
-  An IANA timezone, for example `Europe/Paris`. A new routine starts in the [time zone of your workspace](/teams#time-zone) when it has one. Left empty, the schedule follows the timezone of your workspace's machine.
+  An IANA timezone, for example `Europe/Paris`. A new routine starts in the [time zone of your workspace](/teams#time-zone), or in the one of your browser when it has none. A routine with no timezone, set up elsewhere, follows the one of your workspace's machine: its next run is not shown.
 </ParamField>
 
 <ParamField path="Model" type="string">
@@ -68,7 +72,7 @@ Once the task exists, its editor also shows **Enabled**, to pause it without del
 
 A task never runs twice at the same time. If a run is still going when the next one is due, the next one starts once it ends, a single time however many were missed. The same goes for a run that waited for your subscription or your endpoint to come back: it never carries on beside another run of its task.
 
-A one-off task fires once at its date. Once its run succeeds, it deletes itself: the run stays in the coworker's conversations, or in the chat it followed up. If the run fails, is stopped or ends on a question waiting for your answer, the task stays, switched off, so you can see what happened and run it again: **Run now** at once, or give it a new date and switch it on to run it then. Changing a task from one-off to recurring, or back, keeps only the schedule you give it last: made recurring, it first runs at its next time.
+A one-off task fires once at its date. Once its run succeeds, it deletes itself: the run stays in the coworker's conversations, or in the chat it followed up. If the run fails, is stopped or ends on a question waiting for your answer, the task stays, switched off, so you can see what happened and run it again: **Run now** at once, or give it a new date, which switches it back on, to run it then. Changing a task from one-off to recurring, or back, keeps only the schedule you give it last: made recurring, it first runs at its next time.
 
 The **Scheduled** tab lists the tasks by when they run next (**This morning**, **Tomorrow**, **This week**, **Later**…), the paused ones folded under **Paused**, the same list as the [Chief of Staff's routines](/chief-of-staff#its-chat). Each row has a switch to pause or resume the task, and a menu to **Rename**, **Edit** or **Run now**. You can also ask the coworker or the Chief of Staff to rename it: the task keeps its runs.
 

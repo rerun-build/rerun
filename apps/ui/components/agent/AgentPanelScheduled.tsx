@@ -13,21 +13,21 @@ import { TimezoneCombobox } from '@/components/agent/TimezoneCombobox'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { MarkdownTextarea } from '@/components/ui/markdown-textarea'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useCanOnAgent } from '@/hooks/useBoxAccess'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
+import { useNow } from '@/hooks/useNow'
 import { usePanelFocusRequest } from '@/hooks/usePanelFocusRequest'
 import type { EngineRun, EngineSchedule } from '@/lib/engine/types'
-import { humanCron, routineFrequency } from '@/lib/schedules/cron'
 import { outcomeKey, type TaskOutcome } from '@/lib/schedules/outcomes'
-import { CalendarClockIcon, HistoryIcon, PencilIcon, PlusIcon } from '@/lib/icons'
+import { CalendarClockIcon, HistoryIcon, PlusIcon } from '@/lib/icons'
 import { EmptyState } from '@/components/ui/empty-state'
 import { PanelList, PanelListHeader } from '@/components/ui/panel-list'
 import { PanelToggle } from '@/components/ui/panel-row'
 import { RoutineMenu } from '@/components/routines/RoutineMenu'
+import { SchedulePicker } from '@/components/routines/schedule/SchedulePicker'
 import { RoutinesSkeleton } from '@/components/routines/RoutinesSkeleton'
 import { useRoutines } from '@/components/routines/useRoutines'
 import { PanelSteps } from '@/components/ui/panel-steps'
@@ -35,12 +35,11 @@ import { SkeletonRows } from '@/components/ui/skeleton'
 import { useBoardStore } from '@/stores/board.store'
 import { RoutineList } from '@rerun/ui/foreman'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
-import type { ScheduleKind } from '@rerun/contracts'
+import { nextRunOf, runAtIso, sameTiming, timingOf, validTimeZone, type RoutineTiming, type ScheduleKind } from '@rerun/contracts'
 import { ModeLink, newScriptDraft, ScriptFields, ScriptGlyph, ScriptNotifyToggle, ScriptLastRunCard, ScriptOutcomeFooter, ScriptRunHistory, type ScriptDraft } from '@/components/agent/ScriptRoutine'
 import { useMentionComputers } from '@/components/computers/useMentionComputers'
-import { formatDate } from '@rerun/i18n/format'
-import { useLocale, useTranslations } from 'next-intl'
-import { useCallback, useEffect, useState } from 'react'
+import { useTranslations } from 'next-intl'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 
 type AgentPanelScheduledProps = {
     agentId: string
@@ -184,112 +183,8 @@ function CoworkerGlyph({ agentId }: { agentId: string }) {
     )
 }
 
-// datetime-local <-> ISO helpers (the engine stores runAt as an ISO instant).
-function isoToLocalInput(iso?: string | null): string {
-    if (!iso) return ''
-    const d = new Date(iso)
-    if (Number.isNaN(d.getTime())) return ''
-    const tzOffset = d.getTimezoneOffset() * 60000
-    return new Date(d.getTime() - tzOffset).toISOString().slice(0, 16)
-}
-
-function localInputToIso(local: string): string {
-    return new Date(local).toISOString()
-}
-
-// `everyWeeks` null is every week; `weeksFrom` is only the date a person said it starts.
-type ScheduleWeeks = { everyWeeks: number | null; weeksFrom?: string }
-type ScheduleSelection = { mode: 'cron' | 'runAt'; cron?: string; runAtLocal?: string; timezone?: string; weeks?: ScheduleWeeks }
-
-function SchedulePicker({
-    mode,
-    cron,
-    everyWeeks,
-    runAtLocal,
-    disabled,
-    onChange,
-}: {
-    mode: 'cron' | 'runAt'
-    cron: string
-    everyWeeks: number | null
-    runAtLocal: string
-    timezone: string
-    disabled?: boolean
-    onChange: (next: ScheduleSelection) => void
-}) {
-    const t = useTranslations('agent.agentPanelScheduled.picker')
-    const tAgent = useTranslations('agent')
-    const locale = useLocale()
-    const [open, setOpen] = useState(false)
-    const [input, setInput] = useState('')
-    const [busy, setBusy] = useState(false)
-    const [error, setError] = useState<string | null>(null)
-    const errorText = useErrorText()
-
-    const cronSummary = everyWeeks ? routineFrequency({ cron, runAt: null, everyWeeks }, tAgent, locale) : (humanCron(cron, locale) ?? cron)
-    const summary = mode === 'cron' ? (cron.trim() ? cronSummary : '') : runAtLocal ? formatDate(localInputToIso(runAtLocal), locale) : ''
-
-    const handleGenerate = useCallback(async () => {
-        if (!input.trim()) return
-        setBusy(true)
-        setError(null)
-        const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone
-        const result = await parseScheduleAction(input, { nowIso: new Date().toISOString(), timezone })
-        setBusy(false)
-        if (!result.success) {
-            setError(errorText(result))
-            return
-        }
-        const data = result.data
-        onChange(
-            data.mode === 'cron'
-                ? { mode: 'cron', cron: data.cron, timezone: data.timezone, weeks: { everyWeeks: data.everyWeeks ?? null, weeksFrom: data.weeksFrom } }
-                : { mode: 'runAt', runAtLocal: isoToLocalInput(data.runAt), timezone: data.timezone },
-        )
-        setInput('')
-        setOpen(false)
-    }, [input, onChange, errorText])
-
-    return (
-        <Field label={t('when')}>
-            <div className="flex items-center gap-1.5">
-                <div className="flex h-8 flex-1 items-center rounded-md border border-input bg-muted/40 px-3 text-sm">
-                    <span className={summary ? '' : 'text-muted-foreground'}>{summary || t('notSet')}</span>
-                </div>
-                <Popover open={open} onOpenChange={setOpen}>
-                    <PopoverTrigger asChild>
-                        <Button size="icon-sm" variant="outline" disabled={disabled}>
-                            <PencilIcon className="size-3.5" />
-                        </Button>
-                    </PopoverTrigger>
-                    <PopoverContent align="end" className="w-72 space-y-2 p-3">
-                        <Input
-                            label={t('describe')}
-                            hideRequired
-                            autoFocus
-                            value={input}
-                            onChange={e => setInput(e.target.value)}
-                            onKeyDown={e => {
-                                if (e.key === 'Enter') {
-                                    e.preventDefault()
-                                    handleGenerate()
-                                }
-                            }}
-                            placeholder={t('describePlaceholder')}
-                            className="h-8 text-sm"
-                        />
-                        {error && <p className="text-[10px] text-destructive">{error}</p>}
-                        <div className="flex justify-end">
-                            <Button size="sm" loading={busy} disabled={!input.trim()} onClick={handleGenerate}>
-                                {t('update')}
-                            </Button>
-                        </div>
-                    </PopoverContent>
-                </Popover>
-            </div>
-        </Field>
-    )
-}
+const NEW_ROUTINE: RoutineTiming = { mode: 'cron', cron: '0 8 * * *', everyWeeks: null }
+const browserZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone
 
 function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistory, onOpenSession }: { agentId: string; agentName: string; slug?: string; onDone: () => void; onBack: () => void; onShowHistory?: (script: boolean) => void; onOpenSession?: (sessionId: string, title: string, runId: string | null) => void }) {
     const boxManageReason = useAgentPermissionReason('coworkers.edit', agentId)
@@ -304,13 +199,14 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
     const [loading, setLoading] = useState(isEdit)
     const [name, setName] = useState('')
     const [description, setDescription] = useState('')
-    const [scheduleMode, setScheduleMode] = useState<'cron' | 'runAt'>('cron')
-    const [cron, setCron] = useState('0 8 * * *')
-    const [weeks, setWeeks] = useState<ScheduleWeeks>({ everyWeeks: null })
-    const [runAtLocal, setRunAtLocal] = useState('')
-    // A new routine starts in the workspace's zone; an existing one is read back with its own below.
-    const workspaceTimezone = useSession().workspace?.timezone ?? ''
-    const [timezone, setTimezone] = useState(slug ? '' : workspaceTimezone)
+    const [timing, setTiming] = useState<RoutineTiming>(NEW_ROUTINE)
+    // As the engine keeps it, null for a new routine. `ranOnce`: a one-off its run switched off.
+    const [saved, setSaved] = useState<{ timing: RoutineTiming; timezone: string; ranOnce: boolean } | null>(null)
+    const nowMs = useNow(30_000)
+    const now = useMemo(() => new Date(nowMs), [nowMs])
+    // A new routine starts in the workspace's zone, or the browser's; an existing one is read back with its own below.
+    const workspaceTimezone = useSession().workspace?.timezone
+    const [timezone, setTimezone] = useState(() => (slug ? '' : workspaceTimezone || browserZone()))
     const [enabled, setEnabled] = useState(true)
     const [savedEnabled, setSavedEnabled] = useState(true)
     const [body, setBody] = useState('')
@@ -346,15 +242,11 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
                     setCanRename(found.canRename)
                     setName(s.name)
                     setDescription(s.description ?? '')
-                    if (s.runAt) {
-                        setScheduleMode('runAt')
-                        setRunAtLocal(isoToLocalInput(s.runAt))
-                    } else {
-                        setScheduleMode('cron')
-                        setCron(s.cron ?? '')
-                        setWeeks({ everyWeeks: s.everyWeeks ?? null })
-                    }
-                    setTimezone(s.timezone ?? '')
+                    const zone = validTimeZone(s.timezone) ?? ''
+                    const read = timingOf(s, zone)
+                    setTiming(read)
+                    setTimezone(zone)
+                    setSaved({ timing: read, timezone: zone, ranOnce: Boolean(s.runAt && s.lastRunAt && !s.enabled) })
                     setEnabled(s.enabled ?? true)
                     setSavedEnabled(s.enabled ?? true)
                     setPick({ connectionId: s.connectionId ?? null, model: s.model, smartRoute: s.smartRoute })
@@ -368,14 +260,37 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
             .finally(() => setLoading(false))
     }, [agentId, slug, setPick])
 
+    const retimed = !saved || timezone !== saved.timezone || !sameTiming(timing, saved.timing)
+
+    // A one-off is switched off by its run: a new time is asked for it to run again.
+    const changeTiming = (next: RoutineTiming) => {
+        setTiming(next)
+        if (!saved?.ranOnce) return
+        setEnabled(true)
+        setSaved({ ...saved, ranOnce: false })
+    }
+
+    const describeTiming = async (text: string) => {
+        const result = await parseScheduleAction(text, { nowIso: new Date().toISOString(), timezone: timezone || browserZone() })
+        if (!result.success) return { error: errorText(result) }
+        const { cron, runAt, everyWeeks, weeksFrom } = result.data
+        const namedZone = validTimeZone(result.data.timezone)
+        // A date is an instant, right in any zone; a rhythm would run at the hour of another zone than the one named.
+        if (cron && result.data.timezone && !namedZone) return { error: errorText({ code: 'scheduleNotUnderstood' }) }
+        if (namedZone) setTimezone(namedZone)
+        return { timing: timingOf({ cron: cron ?? null, runAt: runAt ?? null, everyWeeks, weeksFrom }, namedZone || timezone) }
+    }
+
     const handleSave = useCallback(async () => {
         setSaving(true)
         setError(null)
-        // Every week is sent as 1, so a routine described again as weekly drops its cadence.
-        const scheduling =
-            scheduleMode === 'cron'
-                ? { cron: cron.trim(), runAt: undefined, everyWeeks: weeks.everyWeeks ?? 1, weeksFrom: weeks.weeksFrom }
-                : { runAt: runAtLocal ? localInputToIso(runAtLocal) : '', cron: undefined }
+        // Every week is sent as 1, so a routine made weekly again drops its cadence. A timing left as it was
+        // is not sent: a one-off that ran can be renamed.
+        const scheduling = !retimed
+            ? {}
+            : timing.mode === 'cron'
+              ? { cron: timing.cron.trim(), runAt: undefined, everyWeeks: timing.everyWeeks ?? 1, weeksFrom: timing.weeksFrom }
+              : { runAt: runAtIso(timing.runAtLocal, timezone) ?? '', cron: undefined }
         // A script runs no model: it carries its command and its settings instead.
         const run = kind === 'script' ? { kind, script, body: command, connectionId: null, provider: null, model: null } : { kind, script: null, body, connectionId: pick.connectionId, provider: providerFor(pick), model: pick.model, smartRouting: !!pick.smartRoute }
         const result = isEdit
@@ -385,7 +300,7 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
         if (result.success) useBoardStore.getState().requestSchedulesRefresh()
         if (result.success) onDone()
         else setError(errorText(result, t('saveFailed')))
-    }, [agentId, slug, isEdit, canRename, name, description, scheduleMode, cron, weeks, runAtLocal, timezone, enabled, pick, body, command, kind, script, onDone, providerFor, t, errorText])
+    }, [agentId, slug, isEdit, canRename, name, description, timing, retimed, timezone, enabled, pick, body, command, kind, script, onDone, providerFor, t, errorText])
 
     const handleTest = useCallback(async () => {
         if (!slug) return
@@ -430,7 +345,7 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
     }
 
     const isScript = kind === 'script'
-    const canSave = name.trim() && (isScript ? command.trim() : body.trim()) && (scheduleMode === 'cron' ? cron.trim() : runAtLocal)
+    const canSave = name.trim() && (isScript ? command.trim() : body.trim()) && (timing.mode === 'cron' ? timing.cron.trim() : !retimed || nextRunOf(timing, timezone, now))
     // Mirrors the engine, which refuses a manual run of a task still paused for the install: that run
     // would get the install prompt and ask its questions a second time.
     const waitingForSetup = setup.pending && !savedEnabled
@@ -450,21 +365,7 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
                 <Input label={t('name')} helperText={isEdit && !canRename ? t('nameLockedHelper') : undefined} hideRequired value={name} onChange={e => setName(e.target.value)} disabled={!canManage || (isEdit && !canRename)} maxLength={120} placeholder={t('namePlaceholder')} className="h-8 text-sm" />
                 <Input label={t('description')} hideRequired value={description} onChange={e => setDescription(e.target.value)} disabled={!canManage} placeholder={t('descriptionPlaceholder')} className="h-8 text-sm" />
 
-                <SchedulePicker
-                    mode={scheduleMode}
-                    cron={cron}
-                    everyWeeks={weeks.everyWeeks}
-                    runAtLocal={runAtLocal}
-                    timezone={timezone}
-                    disabled={!canManage}
-                    onChange={next => {
-                        setScheduleMode(next.mode)
-                        if (next.mode === 'cron' && next.cron !== undefined) setCron(next.cron)
-                        if (next.mode === 'cron' && next.weeks) setWeeks(next.weeks)
-                        if (next.mode === 'runAt' && next.runAtLocal !== undefined) setRunAtLocal(next.runAtLocal)
-                        if (next.timezone) setTimezone(next.timezone)
-                    }}
-                />
+                <SchedulePicker timing={timing} saved={saved?.timing} timezone={timezone} now={now} disabled={!canManage} onChange={changeTiming} onDescribe={describeTiming} />
 
                 <Field label={t('timezone')}>
                     <TimezoneCombobox value={timezone} onChange={setTimezone} placeholder="Europe/Paris" disabled={!canManage} />

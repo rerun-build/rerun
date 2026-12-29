@@ -627,7 +627,22 @@
             "notSet": "Não definido",
             "describe": "Descreva a agenda",
             "describePlaceholder": "todo dia útil às 8h",
-            "update": "Atualizar agenda"
+            "update": "Atualizar agenda",
+            "once": "Uma vez",
+            "repeats": "Repetir",
+            "date": "Data",
+            "time": "Horário",
+            "minute": "Minuto",
+            "dayOfMonth": "Dia do mês",
+            "repeat": {
+                "hourly": "A cada hora",
+                "daily": "Todos os dias",
+                "weekly": "{count, plural, one {Toda semana} other {A cada # semanas}}",
+                "monthly": "Todo mês",
+                "custom": "Personalizado"
+            },
+            "nextRun": "Próxima execução <strong>{date}</strong>",
+            "past": "Este horário já passou"
         },
         "editor": {
             "saveFailed": "Falha ao salvar",
@@ -1469,6 +1484,7 @@
         "everyDay": "Todo dia às {time}",
         "weekdays": "Dias úteis às {time}",
         "everyWeekday": "Semanal, {day} às {time}",
+        "someDays": "{days} às {time}",
         "monthly": "Mensal, no dia {day} às {time}",
         "everyWeeksWeekday": "{count, plural, =2 {A cada duas semanas, {day} às {time}} other {A cada # semanas, {day} às {time}}}",
         "everyWeeks": "{count, plural, =2 {A cada duas semanas} other {A cada # semanas}}: {schedule}"

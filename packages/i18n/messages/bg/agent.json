@@ -627,7 +627,22 @@
             "notSet": "Не е зададено",
             "describe": "Опиши графика",
             "describePlaceholder": "всеки делничен ден в 8 ч.",
-            "update": "Обновяване на графика"
+            "update": "Обновяване на графика",
+            "once": "Еднократно",
+            "repeats": "Повтаря се",
+            "date": "Дата",
+            "time": "Час",
+            "minute": "Минута",
+            "dayOfMonth": "Ден от месеца",
+            "repeat": {
+                "hourly": "Всеки час",
+                "daily": "Всеки ден",
+                "weekly": "{count, plural, one {Всяка седмица} other {На всеки # седмици}}",
+                "monthly": "Всеки месец",
+                "custom": "По избор"
+            },
+            "nextRun": "Следващо изпълнение <strong>{date}</strong>",
+            "past": "Това време вече мина"
         },
         "editor": {
             "saveFailed": "Запазването не успя",
@@ -1469,6 +1484,7 @@
         "everyDay": "Всеки ден в {time}",
         "weekdays": "В делничните дни в {time}",
         "everyWeekday": "Всяка седмица, {day}, в {time}",
+        "someDays": "{days} в {time}",
         "monthly": "Месечно, на {day}-о число в {time}",
         "everyWeeksWeekday": "{count, plural, =2 {На всеки две седмици, {day}, в {time}} other {На всеки # седмици, {day}, в {time}}}",
         "everyWeeks": "{count, plural, =2 {На всеки две седмици} other {На всеки # седмици}}: {schedule}"

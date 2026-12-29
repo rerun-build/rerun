@@ -627,7 +627,22 @@
             "notSet": "Nesetat",
             "describe": "Descrieți programul",
             "describePlaceholder": "în fiecare zi lucrătoare la ora 8",
-            "update": "Actualizați programul"
+            "update": "Actualizați programul",
+            "once": "O dată",
+            "repeats": "Se repetă",
+            "date": "Dată",
+            "time": "Oră",
+            "minute": "Minut",
+            "dayOfMonth": "Ziua din lună",
+            "repeat": {
+                "hourly": "În fiecare oră",
+                "daily": "În fiecare zi",
+                "weekly": "{count, plural, one {În fiecare săptămână} few {O dată la # săptămâni} other {O dată la # de săptămâni}}",
+                "monthly": "În fiecare lună",
+                "custom": "Personalizat"
+            },
+            "nextRun": "Următoarea rulare <strong>{date}</strong>",
+            "past": "Această oră a trecut"
         },
         "editor": {
             "saveFailed": "Salvarea a eșuat",
@@ -1469,6 +1484,7 @@
         "everyDay": "Zilnic la {time}",
         "weekdays": "În zilele lucrătoare la {time}",
         "everyWeekday": "În fiecare {day} la {time}",
+        "someDays": "{days} la {time}",
         "monthly": "Lunar, în ziua {day}, la {time}",
         "everyWeeksWeekday": "{count, plural, =2 {O dată la două săptămâni, {day} la {time}} few {O dată la # săptămâni, {day} la {time}} other {O dată la # de săptămâni, {day} la {time}}}",
         "everyWeeks": "{count, plural, =2 {O dată la două săptămâni} few {O dată la # săptămâni} other {O dată la # de săptămâni}}: {schedule}"

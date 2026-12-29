@@ -627,7 +627,22 @@
             "notSet": "未設定",
             "describe": "描述排程",
             "describePlaceholder": "每個工作日早上 8 點",
-            "update": "更新排程"
+            "update": "更新排程",
+            "once": "一次",
+            "repeats": "重複",
+            "date": "日期",
+            "time": "時間",
+            "minute": "分鐘",
+            "dayOfMonth": "每月日期",
+            "repeat": {
+                "hourly": "每小時",
+                "daily": "每天",
+                "weekly": "{count, plural, =1 {每週} other {每 # 週}}",
+                "monthly": "每月",
+                "custom": "自訂"
+            },
+            "nextRun": "下次執行 <strong>{date}</strong>",
+            "past": "此時間已過"
         },
         "editor": {
             "saveFailed": "無法儲存",
@@ -1469,6 +1484,7 @@
         "everyDay": "每天 {time}",
         "weekdays": "工作日 {time}",
         "everyWeekday": "每{day} {time}",
+        "someDays": "{days} {time}",
         "monthly": "每月 {day} 日 {time}",
         "everyWeeksWeekday": "{count, plural, =2 {每兩週的{day} {time}} other {每 # 週的{day} {time}}}",
         "everyWeeks": "{count, plural, =2 {每兩週} other {每 # 週}}：{schedule}"

@@ -627,7 +627,22 @@
             "notSet": "未設定",
             "describe": "スケジュールを説明",
             "describePlaceholder": "平日の毎朝8時",
-            "update": "スケジュールを更新"
+            "update": "スケジュールを更新",
+            "once": "1回",
+            "repeats": "繰り返し",
+            "date": "日付",
+            "time": "時刻",
+            "minute": "分",
+            "dayOfMonth": "毎月の日付",
+            "repeat": {
+                "hourly": "1時間ごと",
+                "daily": "毎日",
+                "weekly": "{count, plural, =1 {毎週} other {#週間ごと}}",
+                "monthly": "毎月",
+                "custom": "カスタム"
+            },
+            "nextRun": "次回の実行 <strong>{date}</strong>",
+            "past": "この時刻は過ぎています"
         },
         "editor": {
             "saveFailed": "保存できませんでした",
@@ -1469,6 +1484,7 @@
         "everyDay": "毎日{time}",
         "weekdays": "平日の{time}",
         "everyWeekday": "毎週{day}の{time}",
+        "someDays": "{days}の{time}",
         "monthly": "毎月{day}日の{time}",
         "everyWeeksWeekday": "{count, plural, =2 {隔週{day}の{time}} other {#週間ごとの{day}の{time}}}",
         "everyWeeks": "{count, plural, =2 {隔週} other {#週間ごと}}：{schedule}"

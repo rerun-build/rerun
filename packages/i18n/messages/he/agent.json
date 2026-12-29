@@ -627,7 +627,22 @@
             "notSet": "לא מוגדר",
             "describe": "לתאר את התזמון",
             "describePlaceholder": "כל יום חול ב-8 בבוקר",
-            "update": "לעדכן את התזמון"
+            "update": "לעדכן את התזמון",
+            "once": "פעם אחת",
+            "repeats": "חוזר",
+            "date": "תאריך",
+            "time": "שעה",
+            "minute": "דקה",
+            "dayOfMonth": "יום בחודש",
+            "repeat": {
+                "hourly": "כל שעה",
+                "daily": "כל יום",
+                "weekly": "{count, plural, one {כל שבוע} two {כל שבועיים} other {כל # שבועות}}",
+                "monthly": "כל חודש",
+                "custom": "מותאם אישית"
+            },
+            "nextRun": "ההרצה הבאה <strong>{date}</strong>",
+            "past": "המועד הזה כבר עבר"
         },
         "editor": {
             "saveFailed": "השמירה נכשלה",
@@ -1469,6 +1484,7 @@
         "everyDay": "כל יום ב-{time}",
         "weekdays": "בימי חול ב-{time}",
         "everyWeekday": "כל יום {day} ב-{time}",
+        "someDays": "{days} ב-{time}",
         "monthly": "כל חודש ביום {day} ב-{time}",
         "everyWeeksWeekday": "{count, plural, =2 {כל שבועיים ביום {day} ב-{time}} other {כל # שבועות ביום {day} ב-{time}}}",
         "everyWeeks": "{count, plural, =2 {כל שבועיים} other {כל # שבועות}}: {schedule}"

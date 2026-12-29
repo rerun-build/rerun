@@ -1,5 +1,5 @@
-import { everyWeeksOf, nextRunOnWeeks } from '@rerun/contracts'
-import { formatDate } from '@rerun/i18n/format'
+import { everyWeeksOf, nextRunOnWeeks, ROUTINE_WEEKDAYS, validTimeZone } from '@rerun/contracts'
+import { formatDate, formatList, weekdayName } from '@rerun/i18n/format'
 import { Cron } from 'croner'
 import cronstrue from 'cronstrue'
 import 'cronstrue/locales/ar'
@@ -27,7 +27,7 @@ type ScheduleTiming = Pick<EngineSchedule, 'enabled' | 'cron' | 'runAt' | 'timez
 
 // The `agent` namespace, as far as a routine's timing reads it.
 export type ScheduleCopy = (
-    key: `schedule.${'onceOn' | 'everyMinutes' | 'everyDay' | 'weekdays' | 'everyWeekday' | 'monthly' | 'everyWeeksWeekday' | 'everyWeeks'}`,
+    key: `schedule.${'onceOn' | 'everyMinutes' | 'everyDay' | 'weekdays' | 'everyWeekday' | 'someDays' | 'monthly' | 'everyWeeksWeekday' | 'everyWeeks'}`,
     values?: Record<string, string | number>,
 ) => string
 
@@ -52,15 +52,16 @@ function clockTimes(hours: string, minute: number, locale?: string): string | nu
     return list.map(hour => clockTime(hour, minute, locale)).join(', ')
 }
 
-// 2024-01-07 is a Sunday, the cron's day 0.
-function weekdayName(day: number, locale?: string): string {
-    return formatDate(Date.UTC(2024, 0, 7 + day), locale, { weekday: 'long', timeZone: 'UTC' })
+// The days of a cron's list, Monday first.
+function weekdayList(dayOfWeek: string, locale?: string): string {
+    const listed = dayOfWeek.split(',').map(Number)
+    return formatList(ROUTINE_WEEKDAYS.filter(day => listed.includes(day)).map(day => weekdayName(day, locale, 'short')), locale)
 }
 
 // "Every day at 8:15 AM" where cronstrue says "At 08:15 AM": covers the shapes coworkers write and
 // falls back to cronstrue for the rest. Times are the cron's own, read in the routine's timezone.
-export function routineFrequency(schedule: Pick<EngineSchedule, 'cron' | 'runAt'> & Partial<Pick<EngineSchedule, 'everyWeeks'>>, t: ScheduleCopy, locale?: string): string {
-    if (schedule.runAt) return t('schedule.onceOn', { date: formatDate(schedule.runAt, locale, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) })
+export function routineFrequency(schedule: Pick<EngineSchedule, 'cron' | 'runAt'> & Partial<Pick<EngineSchedule, 'everyWeeks' | 'timezone'>>, t: ScheduleCopy, locale?: string): string {
+    if (schedule.runAt) return t('schedule.onceOn', { date: formatDate(schedule.runAt, locale, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: validTimeZone(schedule.timezone) }) })
     if (!schedule.cron) return ''
     const everyWeeks = everyWeeksOf(schedule.everyWeeks)
     const fields = schedule.cron.trim().split(/\s+/)
@@ -85,6 +86,7 @@ function weeklyFrequency(cron: string, t: ScheduleCopy, locale?: string): string
         if (dayOfMonth === '*' && dayOfWeek === '*') return t('schedule.everyDay', { time })
         if (dayOfMonth === '*' && dayOfWeek === '1-5') return t('schedule.weekdays', { time })
         if (dayOfMonth === '*' && /^[0-6]$/.test(dayOfWeek)) return t('schedule.everyWeekday', { day: weekdayName(Number(dayOfWeek), locale), time })
+        if (dayOfMonth === '*' && /^[0-6](,[0-6])+$/.test(dayOfWeek)) return t('schedule.someDays', { days: weekdayList(dayOfWeek, locale), time })
         if (/^\d+$/.test(dayOfMonth) && dayOfWeek === '*') return t('schedule.monthly', { day: dayOfMonth, time })
     }
     return humanCron(cron, locale) ?? cron

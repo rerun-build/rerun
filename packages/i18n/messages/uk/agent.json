@@ -627,7 +627,22 @@
             "notSet": "Не задано",
             "describe": "Опишіть розклад",
             "describePlaceholder": "щобудня о 8:00",
-            "update": "Оновити розклад"
+            "update": "Оновити розклад",
+            "once": "Один раз",
+            "repeats": "Повторювати",
+            "date": "Дата",
+            "time": "Час",
+            "minute": "Хвилина",
+            "dayOfMonth": "День місяця",
+            "repeat": {
+                "hourly": "Щогодини",
+                "daily": "Щодня",
+                "weekly": "{count, plural, =1 {Щотижня} one {Кожен # тиждень} few {Кожні # тижні} many {Кожні # тижнів} other {Кожні # тижня}}",
+                "monthly": "Щомісяця",
+                "custom": "Власний"
+            },
+            "nextRun": "Наступний запуск <strong>{date}</strong>",
+            "past": "Цей час уже минув"
         },
         "editor": {
             "saveFailed": "Не вдалося зберегти",
@@ -1469,6 +1484,7 @@
         "everyDay": "Щодня о {time}",
         "weekdays": "Щобудня о {time}",
         "everyWeekday": "Щотижня: {day} о {time}",
+        "someDays": "{days} о {time}",
         "monthly": "Щомісяця {day} числа о {time}",
         "everyWeeksWeekday": "{count, plural, =2 {Раз на два тижні: {day} о {time}} one {Кожен # тиждень: {day} о {time}} few {Кожні # тижні: {day} о {time}} many {Кожні # тижнів: {day} о {time}} other {Кожні # тижня: {day} о {time}}}",
         "everyWeeks": "{count, plural, =2 {Раз на два тижні} one {Кожен # тиждень} few {Кожні # тижні} many {Кожні # тижнів} other {Кожні # тижня}}: {schedule}"

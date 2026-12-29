@@ -1,9 +1,11 @@
 "use client";
 
+import { formatDate } from "@rerun/i18n/format";
 import { DayPicker, type DayPickerProps } from "react-day-picker";
 
 import { cn } from "../cn";
 import { ChevronLeft, ChevronRight } from "../icons";
+import { useUiLocale } from "../locale";
 import { buttonVariants } from "../primitives/button-variants";
 
 const NAV_BUTTON = cn(
@@ -13,6 +15,31 @@ const NAV_BUTTON = cn(
 const RANGE_EDGE =
   "bg-primary/15 [&>button]:bg-primary [&>button]:text-primary-foreground [&>button]:hover:bg-primary";
 
+// The calendar's words in the reader's language, from Intl: a date-fns locale per pack would weigh on
+// every page. English keeps react-day-picker's own.
+function calendarLocale(
+  locale: string,
+): Pick<DayPickerProps, "formatters" | "labels"> {
+  if (locale === "en") return {};
+  const monthOf = (month: Date) =>
+    formatDate(month, locale, { month: "long", year: "numeric" });
+  const arrowTo = (month: Date | undefined) => (month ? monthOf(month) : "");
+  return {
+    formatters: {
+      formatCaption: monthOf,
+      formatWeekdayName: (day) =>
+        formatDate(day, locale, { weekday: "narrow" }),
+    },
+    labels: {
+      labelGrid: monthOf,
+      labelPrevious: arrowTo,
+      labelNext: arrowTo,
+      labelWeekday: (day) => formatDate(day, locale, { weekday: "long" }),
+      labelDayButton: (day) => formatDate(day, locale, { dateStyle: "full" }),
+    },
+  };
+}
+
 function Calendar({
   className,
   classNames,
@@ -20,6 +47,7 @@ function Calendar({
   showOutsideDays = false,
   ...props
 }: DayPickerProps) {
+  const locale = useUiLocale();
   return (
     <DayPicker
       data-slot="calendar"
@@ -61,6 +89,7 @@ function Calendar({
           ),
         ...components,
       }}
+      {...(props.locale ? {} : calendarLocale(locale))}
       {...props}
     />
   );

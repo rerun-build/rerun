@@ -627,7 +627,22 @@
             "notSet": "설정 안 됨",
             "describe": "일정 설명",
             "describePlaceholder": "평일 오전 8시마다",
-            "update": "일정 업데이트"
+            "update": "일정 업데이트",
+            "once": "한 번",
+            "repeats": "반복",
+            "date": "날짜",
+            "time": "시간",
+            "minute": "분",
+            "dayOfMonth": "매월 날짜",
+            "repeat": {
+                "hourly": "매시간",
+                "daily": "매일",
+                "weekly": "{count, plural, =1 {매주} other {#주마다}}",
+                "monthly": "매월",
+                "custom": "사용자 지정"
+            },
+            "nextRun": "다음 실행 <strong>{date}</strong>",
+            "past": "이미 지난 시간입니다"
         },
         "editor": {
             "saveFailed": "저장하지 못했어요",
@@ -1469,6 +1484,7 @@
         "everyDay": "매일 {time}",
         "weekdays": "평일 {time}",
         "everyWeekday": "매주 {day} {time}",
+        "someDays": "{days} {time}",
         "monthly": "매월 {day}일 {time}",
         "everyWeeksWeekday": "{count, plural, =2 {격주 {day} {time}} other {#주마다 {day} {time}}}",
         "everyWeeks": "{count, plural, =2 {격주} other {#주마다}}: {schedule}"

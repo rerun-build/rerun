@@ -41,6 +41,7 @@ describe('routineFrequency', () => {
         expect(cron('15 12,16 * * *')).toBe('Every day at 12:15 PM, 4:15 PM')
         expect(cron('30 10 * * 1-5')).toBe('Weekdays at 10:30 AM')
         expect(cron('0 9 * * 1')).toBe('Every Monday at 9:00 AM')
+        expect(cron('0 8 * * 0,1,3')).toBe('Mon, Wed, and Sun at 8:00 AM')
         expect(cron('0 6 1 * *')).toBe('Monthly on day 1 at 6:00 AM')
         expect(cron('*/15 * * * *')).toBe('Every 15 minutes')
     })
@@ -52,6 +53,8 @@ describe('routineFrequency', () => {
 
     it('reads a one-off as its date', () => {
         expect(routineFrequency({ cron: null, runAt: '2026-10-24T11:00:00.000Z' }, english)).toMatch(/^Once, Oct 24, /)
+        expect(routineFrequency({ cron: null, runAt: '2026-10-24T11:00:00.000Z', timezone: 'Asia/Tokyo' }, english)).toBe('Once, Oct 24, 8:00 PM')
+        expect(routineFrequency({ cron: null, runAt: '2026-10-24T11:00:00.000Z', timezone: 'Not/AZone' }, english)).toMatch(/^Once, Oct 24, /)
     })
 })
 
@@ -107,7 +110,7 @@ describe('a routine every N weeks', () => {
     it('puts the cadence in words', () => {
         expect(routineFrequency(FORTNIGHT, english)).toBe('Every other Monday at 9:00 AM')
         expect(routineFrequency({ ...FORTNIGHT, everyWeeks: 3 }, english)).toBe('Every 3 weeks on Monday at 9:00 AM')
-        expect(routineFrequency({ ...FORTNIGHT, cron: '0 9 * * 1,4' }, english)).toMatch(/^Every other week: /)
+        expect(routineFrequency({ ...FORTNIGHT, cron: '0 9 * * 1,4' }, english)).toBe('Every other week: Mon and Thu at 9:00 AM')
         expect(routineFrequency(FORTNIGHT, french, 'fr')).toMatch(/lundi/)
     })
 

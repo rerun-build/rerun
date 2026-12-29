@@ -627,7 +627,22 @@
             "notSet": "Nicht festgelegt",
             "describe": "Zeitplan beschreiben",
             "describePlaceholder": "jeden Werktag um 8 Uhr",
-            "update": "Zeitplan aktualisieren"
+            "update": "Zeitplan aktualisieren",
+            "once": "Einmal",
+            "repeats": "Wiederholt",
+            "date": "Datum",
+            "time": "Uhrzeit",
+            "minute": "Minute",
+            "dayOfMonth": "Tag des Monats",
+            "repeat": {
+                "hourly": "Jede Stunde",
+                "daily": "Jeden Tag",
+                "weekly": "{count, plural, one {Jede Woche} other {Alle # Wochen}}",
+                "monthly": "Jeden Monat",
+                "custom": "Benutzerdefiniert"
+            },
+            "nextRun": "Nächste Ausführung <strong>{date}</strong>",
+            "past": "Dieser Zeitpunkt ist vorbei"
         },
         "editor": {
             "saveFailed": "Speichern fehlgeschlagen",
@@ -1469,6 +1484,7 @@
         "everyDay": "Jeden Tag um {time}",
         "weekdays": "Werktags um {time}",
         "everyWeekday": "Jeden {day} um {time}",
+        "someDays": "{days} um {time}",
         "monthly": "Monatlich am {day}. um {time}",
         "everyWeeksWeekday": "{count, plural, =2 {Jeden zweiten {day} um {time}} other {Alle # Wochen am {day} um {time}}}",
         "everyWeeks": "{count, plural, =2 {Jede zweite Woche} other {Alle # Wochen}}: {schedule}"

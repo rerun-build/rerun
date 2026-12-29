@@ -627,7 +627,22 @@
             "notSet": "Не задано",
             "describe": "Опишите расписание",
             "describePlaceholder": "каждый будний день в 8:00",
-            "update": "Обновить расписание"
+            "update": "Обновить расписание",
+            "once": "Один раз",
+            "repeats": "Повторять",
+            "date": "Дата",
+            "time": "Время",
+            "minute": "Минута",
+            "dayOfMonth": "День месяца",
+            "repeat": {
+                "hourly": "Каждый час",
+                "daily": "Каждый день",
+                "weekly": "{count, plural, =1 {Каждую неделю} one {Каждую # неделю} few {Каждые # недели} many {Каждые # недель} other {Каждые # недели}}",
+                "monthly": "Каждый месяц",
+                "custom": "Свой вариант"
+            },
+            "nextRun": "Следующий запуск <strong>{date}</strong>",
+            "past": "Это время уже прошло"
         },
         "editor": {
             "saveFailed": "Не удалось сохранить",
@@ -1469,6 +1484,7 @@
         "everyDay": "Каждый день в {time}",
         "weekdays": "По будням в {time}",
         "everyWeekday": "Еженедельно, {day} в {time}",
+        "someDays": "{days} в {time}",
         "monthly": "Ежемесячно, {day}-го числа в {time}",
         "everyWeeksWeekday": "{count, plural, =2 {Через неделю, {day} в {time}} one {Каждую # неделю, {day} в {time}} few {Каждые # недели, {day} в {time}} many {Каждые # недель, {day} в {time}} other {Каждые # недели, {day} в {time}}}",
         "everyWeeks": "{count, plural, =2 {Через неделю} one {Каждую # неделю} few {Каждые # недели} many {Каждые # недель} other {Каждые # недели}}: {schedule}"

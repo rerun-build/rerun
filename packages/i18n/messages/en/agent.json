@@ -95,6 +95,8 @@
         "threadBranch.opener.askedBy": "Stands in for the first message of a conversation another coworker asked for. {name} is that coworker's name.",
         "threadBranch.opener.schedule": "Stands in for the first message of a conversation a schedule started. {name} is the routine's name.",
         "threadBranch.opener.trigger": "Stands in for the first message of a conversation a webhook started. {name} is the trigger's name.",
+        "agentPanelScheduled.picker.nextRun": "Under the controls that set when a routine runs: the date and time of its next run, in bold.",
+        "schedule.someDays": "{days} is a list of short weekday names such as Mon, Wed, and Fri; {time} a clock time such as 9:00 AM.",
         "schedule.everyMinutes": "{count} is a number of minutes, such as 15.",
         "schedule.everyWeekday": "{day} is a weekday name such as Monday; {time} a clock time such as 9:00 AM.",
         "schedule.monthly": "{day} is a day of the month, a number such as 1 or 15; {time} a clock time.",
@@ -746,7 +748,22 @@
             "notSet": "Not set",
             "describe": "Describe the schedule",
             "describePlaceholder": "every weekday at 8am",
-            "update": "Update schedule"
+            "update": "Update schedule",
+            "once": "Once",
+            "repeats": "Repeats",
+            "date": "Date",
+            "time": "Time",
+            "minute": "Minute",
+            "dayOfMonth": "Day of the month",
+            "repeat": {
+                "hourly": "Every hour",
+                "daily": "Every day",
+                "weekly": "{count, plural, one {Every week} other {Every # weeks}}",
+                "monthly": "Every month",
+                "custom": "Custom"
+            },
+            "nextRun": "Next run <strong>{date}</strong>",
+            "past": "This time has passed"
         },
         "editor": {
             "saveFailed": "Failed to save",
@@ -1588,6 +1605,7 @@
         "everyDay": "Every day at {time}",
         "weekdays": "Weekdays at {time}",
         "everyWeekday": "Every {day} at {time}",
+        "someDays": "{days} at {time}",
         "monthly": "Monthly on day {day} at {time}",
         "everyWeeksWeekday": "{count, plural, =2 {Every other {day} at {time}} other {Every # weeks on {day} at {time}}}",
         "everyWeeks": "{count, plural, =2 {Every other week} other {Every # weeks}}: {schedule}"
