@@ -87,6 +87,8 @@ The engine is the one that calls the server, so the address has to work from the
 
 A server behind a gate that wants more than a key, such as Cloudflare Access, takes headers of your own: click **Add headers** under the key and add each one by name and value (`CF-Access-Client-Id` and `CF-Access-Client-Secret` for a Cloudflare service token, see [Behind Cloudflare Access](/agents/configure#behind-cloudflare-access)). Up to 20 headers, stored as secrets: `Authorization` stays the key's, and `Host`, `Content-Type`, `Content-Length`, `Connection`, `Transfer-Encoding`, `Keep-Alive`, `Upgrade` and `Expect` are refused. A value takes plain characters only: a pasted curly quote or a line break is refused.
 
+[Command Code](https://commandcode.ai/docs/provider#session-id) refuses a request that does not name its conversation. Rerun sends that header, `CommandCode-Session-Id`, on its own when the address is on `commandcode.ai`, with one value per conversation: there is nothing to add, and a value typed by hand is replaced.
+
 <Warning>
   Ollama keeps a 4k-token context by default, and a coworker's instructions and tools alone take about 21k. Start Ollama with `OLLAMA_CONTEXT_LENGTH=32768` (or more) or the model reads a cut prompt without saying so. On Linux, also set `OLLAMA_HOST=0.0.0.0` so the engine's container can reach it.
 </Warning>

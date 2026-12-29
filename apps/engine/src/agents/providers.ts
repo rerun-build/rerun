@@ -34,6 +34,7 @@ import { antigravityLanguageModel } from './antigravity.js'
 import { kimiLanguageModel } from './kimi.js'
 import { azureAnthropicModel, azureTarget } from './azure.js'
 import { copilotLanguageModel } from './microsoft/model.js'
+import { withConversationId } from '../connections/command-code.js'
 import { MICROSOFT_AGENT_KEY, ensureMicrosoftToken } from '../connections/microsoft-token.js'
 import { customEndpointFetch, ownAttemptsMiddleware } from './custom-endpoint-fetch.js'
 import { googleFetch } from './google-fetch.js'
@@ -163,7 +164,7 @@ function openaiChat(options: Parameters<typeof createOpenAI>[0]) {
 export type CliModelOptions = { system?: string; claudeTools?: readonly string[]; screenshots?: ScreenshotLookup; sessionId?: string; readOnly?: boolean; historyAsBlocks?: boolean; liveTurn?: CallSession['liveTurn'] }
 
 // What a run hands its model beyond the tools: the prompt and the screenshots for the CLIs, the
-// conversation for OpenCode. `effort` reaches the transports that take it in their settings or their
+// conversation for OpenCode and Command Code. `effort` reaches the transports that take it in their settings or their
 // request (the Claude CLI, OpenRouter); the others read it from the run's provider options.
 export type ResolveModelOptions = { system?: string; screenshots?: ScreenshotLookup; sessionId?: string; readOnly?: boolean; effort?: ReasoningEffort | null; onClaudeCompaction?: (compaction: ClaudeCompaction) => void; call?: CallSession; runSignal?: AbortSignal }
 
@@ -360,11 +361,12 @@ function openrouterCompatibleOptions(agent: LoadedAgent, provider: 'rerun' | 'op
 // Any server that speaks the OpenAI chat format, at the address its owner gave. Nothing of
 // OpenRouter's dialect is added to the request: a strict server answers an unknown field with a 400.
 // The SDK refuses to build without a key, and a local server ignores the header it puts it in.
-function customOptions(agent: LoadedAgent): NonNullable<Parameters<typeof createOpenAI>[0]> {
+function customOptions(agent: LoadedAgent, sessionId: string): NonNullable<Parameters<typeof createOpenAI>[0]> {
+    const baseURL = trimBaseUrl(agent.resolved.connection?.config.baseUrl ?? '')
     return {
         apiKey: connectionEnv(agent)[CONNECTION_TOKEN_KEY.custom] || 'none',
-        headers: customHeadersOf(connectionEnv(agent)),
-        baseURL: trimBaseUrl(agent.resolved.connection?.config.baseUrl ?? ''),
+        headers: withConversationId(customHeadersOf(connectionEnv(agent)), baseURL, sessionId),
+        baseURL,
         fetch: customEndpointFetch(undefined, undefined, customRetryPolicy(agent.resolved.connection?.config ?? {})),
     }
 }
@@ -381,8 +383,8 @@ function openaiCompatibleModel(options: NonNullable<Parameters<typeof createOpen
     return { model: chatThenResponsesModel({ baseUrl: options.baseURL ?? '', chat, responses }), middleware: [] }
 }
 
-function customLanguageModel(agent: LoadedAgent, model: string): WrappedModel {
-    const wrapped = openaiCompatibleModel(customOptions(agent), model, agent.resolved.connection?.config.wire)
+function customLanguageModel(agent: LoadedAgent, model: string, sessionId: string): WrappedModel {
+    const wrapped = openaiCompatibleModel(customOptions(agent, sessionId), model, agent.resolved.connection?.config.wire)
     return customRetryPolicy(agent.resolved.connection?.config ?? {}) ? { ...wrapped, middleware: [ownAttemptsMiddleware, ...wrapped.middleware] } : wrapped
 }
 
@@ -465,7 +467,7 @@ export function modelFor(agent: LoadedAgent, override?: ModelOverride, tools?: T
         return wrapLanguageModel({ model: opencode.model, middleware: opencode.middleware })
     }
     if (provider === 'custom' || provider === 'azure') {
-        const wrapped = provider === 'custom' ? customLanguageModel(agent, model) : azureLanguageModel(agent, model)
+        const wrapped = provider === 'custom' ? customLanguageModel(agent, model, oneShotSessionId(agent, options)) : azureLanguageModel(agent, model)
         return wrapLanguageModel({ model: wrapped.model, middleware: wrapped.middleware })
     }
     // A conversation of its own, never one a run keeps.
@@ -532,7 +534,7 @@ export function resolveModel(agent: LoadedAgent, override?: ModelOverride, tools
         return { model: wrapLanguageModel({ model: openrouter.languageModel(model), middleware: [openrouterStreamRetryMiddleware, openrouterReasoningMiddleware, replies.middleware, cardTags, guard] }), close: noClose, quickReplies: replies.read }
     }
     if (provider === 'custom' || provider === 'azure') {
-        const wrapped = provider === 'custom' ? customLanguageModel(agent, model) : azureLanguageModel(agent, model)
+        const wrapped = provider === 'custom' ? customLanguageModel(agent, model, sessionId ?? oneShotSessionId(agent)) : azureLanguageModel(agent, model)
         return { model: wrapLanguageModel({ model: wrapped.model, middleware: [...wrapped.middleware, replies.middleware, cardTags, guard] }), close: noClose, quickReplies: replies.read }
     }
     // Copilot runs in Rerun's own loop, its tools read as text, one Copilot conversation per session.

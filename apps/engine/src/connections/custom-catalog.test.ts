@@ -236,6 +236,22 @@ describe('an endpoint behind Cloudflare Access', () => {
     })
 })
 
+describe('probeCustomEndpoint on Command Code', () => {
+    afterEach(() => {
+        vi.restoreAllMocks()
+    })
+
+    it('names a conversation when it tries a typed model, which is refused without one', async () => {
+        vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
+            if (String(input).endsWith('/models')) return Response.json({ data: [{ id: 'a' }] })
+            if (!new Headers(init?.headers).get('CommandCode-Session-Id')) return Response.json({ error: { message: 'Missing session ID.', code: 'session_id_required' } }, { status: 400 })
+            return Response.json({ choices: [{ message: { content: 'ok' } }] })
+        })
+
+        expect(await probeCustomEndpoint({ baseUrl: 'https://api.commandcode.ai/provider/v1', apiKey: 'k-1', model: 'b' })).toMatchObject({ problem: null, models: [{ id: 'b' }, { id: 'a' }] })
+    })
+})
+
 describe('probeCustomEndpoint on a host that does not answer every form', () => {
     const failing = (code: string) => Object.assign(new TypeError('fetch failed'), { cause: { code } })
 

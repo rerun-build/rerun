@@ -897,6 +897,12 @@ in `keys` at creation or through `PATCH /connections/:id/keys`. Their values are
 `Upgrade` and `Expect` are refused with a `400`, as is a value past Latin-1 or with a control character
 other than a tab (fetch could not send it).
 
+An address on `commandcode.ai` also gets `CommandCode-Session-Id`, which Command Code refuses a request
+without: the conversation id in a run, a fixed value per coworker and task in a call made outside one
+(`<agent id>:curator`, `:memory-reconcile`, `:side-question`, `:skill-proposal`), a new value each time in
+the probe of a model. It replaces a header of that name the connection holds. `GET {baseUrl}/models` goes
+without it.
+
 - Requests carry nothing of OpenRouter's dialect (`reasoning`, `usage`, `provider`, `cache_control`,
   `prompt_cache_key`). A `reasoning_content` the server streams back shows as the model's thought.
 - `GET {baseUrl}/models` is read at boot, on `GET /connections` when older than 30 minutes, on

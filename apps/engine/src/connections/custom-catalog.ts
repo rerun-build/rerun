@@ -1,5 +1,7 @@
+import { randomUUID } from 'node:crypto'
 import { CLOUDFLARE_ACCESS_DETAIL, CONNECTION_TOKEN_KEY, CUSTOM_DEFAULT_CONTEXT_WINDOW, customHeadersOf, errorMessage, trimBaseUrl, type CustomProbeInput, type CustomProbeResult, type DiscoveredModel } from '@rerun/contracts'
 import { logger } from '../lib/logger.js'
+import { withConversationId } from './command-code.js'
 import type { LoadedConnection } from './types.js'
 
 const FETCH_TIMEOUT_MS = 10_000
@@ -83,7 +85,7 @@ async function askOneToken(baseUrl: string, credentials: Credentials, model: str
     try {
         response = await fetch(`${baseUrl}/chat/completions`, {
             method: 'POST',
-            headers: { ...requestHeaders(credentials), 'Content-Type': 'application/json' },
+            headers: { ...withConversationId(requestHeaders(credentials), baseUrl, randomUUID()), 'Content-Type': 'application/json' },
             body: JSON.stringify({ model, messages: [{ role: 'user', content: 'Say ok.' }], max_tokens: 1 }),
             redirect: 'manual',
             signal: AbortSignal.timeout(FETCH_TIMEOUT_MS * 3),
