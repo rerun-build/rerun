@@ -4,7 +4,7 @@ import { IPC_EVENTS } from '../shared/ipc-channels'
 import { createDoubleControl } from './double-control'
 import { boundsUnder, centeredBounds } from './quick-ask-placement'
 import { appPageHasKeyboard, currentServer, getMainWindow, loadAppPath, openExternal, PRELOAD_PATH, showMainWindow } from './main-window'
-import { helperAvailable, ScreenHelper } from './remote-computer/screen/helper'
+import { helperHearsEveryKey, ScreenHelper } from './remote-computer/screen/helper'
 import { partitionFor } from './server'
 import { decideNavigation } from './url-policy'
 
@@ -177,7 +177,7 @@ export function quickAskSent(path: string): void {
 // --- the global shortcuts -----------------------------------------------------------------------------
 
 const doubleControl = createDoubleControl({
-    supported: helperAvailable,
+    supported: helperHearsEveryKey,
     permitted: () => process.platform !== 'darwin' || systemPreferences.isTrustedAccessibilityClient(false),
     helper: events => new ScreenHelper(events),
     appPageFocused: appPageHasKeyboard,

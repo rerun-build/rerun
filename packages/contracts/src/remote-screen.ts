@@ -39,10 +39,41 @@ const MAC_KEYS_LEAVING_THE_WINDOW = new Set([
 // ctrl+shift+w closes the whole browser window, every tab of the person's; ctrl+shift+q quits Firefox.
 const WIN_KEYS_LEAVING_THE_WINDOW = new Set(['alt+tab', 'alt+shift+tab', 'ctrl+alt+tab', 'alt+f4', 'alt+escape', 'alt+shift+escape', 'ctrl+escape', 'ctrl+shift+escape', 'ctrl+alt+delete', 'ctrl+shift+w', 'ctrl+shift+q'])
 
-const leavesTheWindow = (combo: string, os: RemoteOs): boolean => (os === 'win' ? combo === 'cmd' || combo.startsWith('cmd+') || WIN_KEYS_LEAVING_THE_WINDOW.has(combo) : MAC_KEYS_LEAVING_THE_WINDOW.has(combo))
+// On Linux, every combo with the Super key (normalized `cmd`) too, as on Windows: the overview, the lock
+// screen, the workspaces. Then what the desktops (GNOME, KDE, Xfce) and the X server keep for themselves:
+// switching window or workspace, the window menu, the run box, a terminal, the lock screen, logging out,
+// ctrl+alt+backspace that ends the whole session on some, and ctrl+alt+F1 to F12 that switch to a console.
+const LINUX_KEYS_LEAVING_THE_WINDOW = new Set([
+    'alt+tab',
+    'alt+shift+tab',
+    'alt+`',
+    'ctrl+alt+tab',
+    'alt+escape',
+    'alt+space',
+    'alt+f1',
+    'alt+f2',
+    'alt+f4',
+    'alt+f7',
+    'alt+f8',
+    'ctrl+escape',
+    'ctrl+alt+escape',
+    'ctrl+alt+delete',
+    'ctrl+alt+backspace',
+    'ctrl+alt+l',
+    'ctrl+alt+t',
+    'ctrl+alt+d',
+    ...['left', 'right', 'up', 'down'].flatMap(arrow => [`ctrl+alt+${arrow}`, `ctrl+alt+shift+${arrow}`]),
+    ...Array.from({ length: 12 }, (_, index) => `ctrl+alt+f${index + 1}`),
+    'ctrl+shift+w',
+    'ctrl+shift+q',
+])
+
+const LEAVING_BY_OS: Record<RemoteOs, ReadonlySet<string>> = { mac: MAC_KEYS_LEAVING_THE_WINDOW, win: WIN_KEYS_LEAVING_THE_WINDOW, linux: LINUX_KEYS_LEAVING_THE_WINDOW }
+
+const leavesTheWindow = (combo: string, os: RemoteOs): boolean => (os !== 'mac' && (combo === 'cmd' || combo.startsWith('cmd+'))) || LEAVING_BY_OS[os].has(combo)
 
 // The other names the computer's helper accepts for one key (`native/mac/screen-helper.swift`).
-const KEY_ALIASES: Record<string, string> = { esc: 'escape', arrowleft: 'left', arrowright: 'right', arrowup: 'up', arrowdown: 'down', page_up: 'pageup', page_down: 'pagedown', return: 'enter' }
+const KEY_ALIASES: Record<string, string> = { esc: 'escape', arrowleft: 'left', arrowright: 'right', arrowup: 'up', arrowdown: 'down', page_up: 'pageup', page_down: 'pagedown', return: 'enter', del: 'delete', forwarddelete: 'delete' }
 
 // The combo a key press names, modifiers first in one order: `Command+Shift+t` → `cmd+shift+t`.
 export function normalizeScreenCombo(combo: string): string {
@@ -69,11 +100,11 @@ export function screenKeysLeavingTheWindow(keys: string, os: RemoteOs = 'mac'): 
     )
 }
 
-// Why a key press is refused, in the words the coworker reads. A combo with the Windows key on a
-// Windows computer is mostly a coworker writing cmd as on a Mac.
+// Why a key press is refused, in the words the coworker reads. A combo with the Windows or Super key on
+// a Windows or Linux computer is mostly a coworker writing cmd as on a Mac.
 export function screenKeysRefusal(combo: string, os: RemoteOs, app?: string): string {
     const window = app ? `the ${app} window` : 'the window'
-    if (os === 'win' && normalizeScreenCombo(combo).split('+').includes('cmd')) return `${combo} uses the Windows key, which leaves ${window}: on Windows, shortcuts take ctrl (ctrl+a, ctrl+c).`
+    if (os !== 'mac' && normalizeScreenCombo(combo).split('+').includes('cmd')) return os === 'win' ? `${combo} uses the Windows key, which leaves ${window}: on Windows, shortcuts take ctrl (ctrl+a, ctrl+c).` : `${combo} uses the Super key, which leaves ${window}: on Linux, shortcuts take ctrl (ctrl+a, ctrl+c).`
     return `${combo} would leave ${window}.`
 }
 

@@ -1,4 +1,5 @@
 import { app, BrowserWindow, globalShortcut, session as electronSession } from 'electron'
+import { spawn } from 'node:child_process'
 import { join, resolve } from 'node:path'
 import { completeFromLink } from './browser-sign-in'
 import { deepLinkInArgv, parseDeepLink } from './deep-links'
@@ -19,6 +20,7 @@ import { checkForUpdates, startUpdater } from './updater'
 import { createTray, desktopSettings, refreshTray, startedAtLogin } from './native'
 import { onQuickAskShortcutChange, restoreQuickAskShortcuts, toggleQuickAsk, voiceQuickAsk } from './quick-ask'
 import { confirmQuitWithJobs, hasLinkedComputers, onRemoteComputerChange, remoteComputerTrayItems, startRemoteComputer, stopRemoteComputer } from './remote-computer'
+import { waylandSession } from './remote-computer/screen/helper'
 
 // Each channel keeps its own data: a staging or development app never reads the production session.
 app.setName(PRODUCT_NAME)
@@ -26,6 +28,14 @@ app.setName(PRODUCT_NAME)
 if (process.platform === 'win32') app.setAppUserModelId(APP_ID)
 // Linux docks match the badge and the global shortcut portal by the app's desktop entry.
 if (process.platform === 'linux') app.setDesktopName(`${EXECUTABLE_NAME}.desktop`)
+// On X11, through XWayland in a Wayland session: there the app places its windows (the overlay of screen
+// control, the coworker dock, Quick ask) and keeps them on top, which Wayland lets no app do. A person may
+// still start it with --ozone-platform=wayland. Electron picks its platform, and writes it among its own
+// switches, before this code runs: the app starts again with the switch, as a plain child (app.relaunch
+// forbids new privileges, which breaks Chromium's sandbox and an AppImage's mount), and this one quits
+// without taking the single instance lock.
+const restartsOnX11 = waylandSession() && !process.argv.some(arg => arg === '--ozone-platform' || arg.startsWith('--ozone-platform='))
+if (restartsOnX11) spawn(process.env.APPIMAGE || process.execPath, [...process.argv.slice(1), '--ozone-platform=x11'], { detached: true, stdio: 'inherit' }).unref()
 const userDataOverride = !app.isPackaged || CHANNEL !== 'stable' ? process.env.RERUN_DESKTOP_USER_DATA : undefined
 app.setPath('userData', userDataOverride ?? join(app.getPath('appData'), PRODUCT_NAME))
 
@@ -58,7 +68,7 @@ app.on('open-url', (event, url) => {
     receiveLink(url)
 })
 
-if (!app.requestSingleInstanceLock()) {
+if (restartsOnX11 || !app.requestSingleInstanceLock()) {
     app.quit()
 } else {
     app.on('second-instance', (_event, argv) => {

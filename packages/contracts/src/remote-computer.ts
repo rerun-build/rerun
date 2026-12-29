@@ -266,7 +266,8 @@ export const REMOTE_METHODS = {
     // The screen: the open windows, then a session on one of them the person said yes to. The computer
     // shows that a coworker drives (a banner with Stop), sees and clicks only that window, and ends the
     // session the moment the person moves the mouse or types (`screen.ended`).
-    'screen.windows': { params: z.object({ author }), result: z.object({ windows: z.array(remoteScreenWindowSchema).max(200) }) },
+    // `wayland`: a Linux computer in a Wayland session, which lists only the windows of X11 apps.
+    'screen.windows': { params: z.object({ author }), result: z.object({ windows: z.array(remoteScreenWindowSchema).max(200), wayland: z.literal(true).optional() }) },
     'screen.begin': {
         params: z.object({ windowId: z.string().min(1).max(64), coworker: z.object({ id: z.string().max(100), name: z.string().max(100) }), author }),
         result: z.object({ session: z.string().max(64), window: remoteScreenWindowSchema }),

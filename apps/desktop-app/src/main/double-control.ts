@@ -11,7 +11,7 @@ type DoubleControlStart = 'ok' | 'unsupported' | 'permission'
 type KeyHelper = { request(cmd: string, fields?: Record<string, unknown>): Promise<unknown>; stop(): void }
 
 export type DoubleControlDeps = {
-    // macOS and Windows, with the helper built.
+    // macOS, Windows and Linux in an X11 session, with the helper built.
     supported: () => boolean
     // False on a Mac without Accessibility. Never asks the system: the caller does, when a person
     // just picked the double Ctrl, not at every launch.

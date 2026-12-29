@@ -22,13 +22,13 @@ import { checkForUpdates, installUpdate, updatesEnabled, updateState } from './u
 import { normalizeServerUrl } from './url-policy'
 import { readSettings, updateSettings } from './settings'
 import { registerRemoteComputerHandlers } from './remote-computer'
-import { helperAvailable } from './remote-computer/screen/helper'
+import { helperHearsEveryKey } from './remote-computer/screen/helper'
 
 export function registerIpcHandlers(): void {
     ipcMain.on(IPC.bootstrap, (event) => {
         const audience = audienceOf(event)
         let payload: ShellBootstrap = null
-        if (audience === 'app') payload = { audience, ...bootstrapPayload([...(updatesEnabled() ? (['update'] as const) : []), ...(helperAvailable() ? (['quickAskDoubleControl'] as const) : []), ...(process.platform === 'darwin' ? (['notchIsland', 'notchIslandMove'] as const) : []), ...(batteryMotionSupported ? (['batteryMotion'] as const) : [])]), ...(batteryMotionSupported ? { batteryReducesMotion: batteryReducesMotion() } : {}) }
+        if (audience === 'app') payload = { audience, ...bootstrapPayload([...(updatesEnabled() ? (['update'] as const) : []), ...(helperHearsEveryKey() ? (['quickAskDoubleControl'] as const) : []), ...(process.platform === 'darwin' ? (['notchIsland', 'notchIslandMove'] as const) : []), ...(batteryMotionSupported ? (['batteryMotion'] as const) : [])]), ...(batteryMotionSupported ? { batteryReducesMotion: batteryReducesMotion() } : {}) }
         if (audience === 'local') payload = { audience, locale: shellLocale(), brandName: brandName(), platform: shellPlatform() }
         event.returnValue = payload
     })

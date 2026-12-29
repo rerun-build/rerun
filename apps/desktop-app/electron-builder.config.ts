@@ -132,6 +132,8 @@ const config: Configuration = {
         icon,
         category: 'Office',
         executableName: identity.executableName,
+        // The helper of screen control, out of the asar: a program the app starts.
+        extraResources: [{ from: 'native/linux/build', to: '.', filter: ['rerun-screen-helper'] }],
         artifactName: `${identity.executableName}-\${version}-linux-\${arch}.\${ext}`,
         desktop: { entry: { StartupWMClass: identity.productName } },
     },

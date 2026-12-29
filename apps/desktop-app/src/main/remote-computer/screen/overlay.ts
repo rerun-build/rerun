@@ -44,7 +44,9 @@ function create(part: 'stage' | 'banner'): BrowserWindow {
     })
     window.setAlwaysOnTop(true, 'screen-saver')
     window.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true, skipTransformProcessType: true })
-    // Left out of screenshots and screen recordings, the coworker's captures included.
+    // Left out of screenshots and screen recordings, the coworker's captures included. Linux has no such
+    // protection: there, the coworker's capture is of its one window, which the overlay is not part of
+    // (the helper keeps that window drawn on its own, `keep_drawn` of `native/linux/src/capture.rs`).
     window.setContentProtection(true)
     window.webContents.on('will-navigate', event => event.preventDefault())
     window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
@@ -72,33 +74,46 @@ function send(view: OverlayView | null): void {
     }
 }
 
-function place(view: OverlayView): void {
+function place(view: OverlayView, withStage: boolean): void {
     const display = screen.getDisplayMatching({ x: Math.round(view.bounds.x), y: Math.round(view.bounds.y), width: Math.round(view.bounds.width), height: Math.round(view.bounds.height) })
     const area = display.bounds
-    stage = live(stage) ?? create('stage')
+    stage = withStage ? (live(stage) ?? create('stage')) : live(stage)
     banner = live(banner) ?? create('banner')
     notch = process.platform === 'darwin' ? notchOf(display.id) : null
-    stage.setBounds(area)
+    if (withStage) stage?.setBounds(area)
     const width = Math.min(BANNER_WIDTH, area.width - 24)
     banner.setBounds({ x: Math.round(area.x + (area.width - width) / 2), y: area.y, width, height: BANNER_HEIGHT + (notch?.height ?? 0) })
+    // X11 window managers drop "on top" once a window is moved.
+    if (process.platform === 'linux') for (const window of [stage, banner]) live(window)?.setAlwaysOnTop(true, 'screen-saver')
 }
 
-// The helper speaks in physical pixels on Windows, where Electron places windows in DIPs: at 150 % a
-// window's outline would be drawn half as big again otherwise.
+// The helper speaks in physical pixels on Windows and Linux, where Electron places windows in DIPs: at
+// 150 % a window's outline would be drawn half as big again otherwise. Linux has no screenToDipRect: its
+// corners are converted one by one.
+function dipRectOf(bounds: OverlayView['bounds']): OverlayView['bounds'] {
+    const physical = { x: Math.round(bounds.x), y: Math.round(bounds.y), width: Math.round(bounds.width), height: Math.round(bounds.height) }
+    if (process.platform === 'win32') return screen.screenToDipRect(null, physical)
+    const start = screen.screenToDipPoint({ x: physical.x, y: physical.y })
+    const end = screen.screenToDipPoint({ x: physical.x + physical.width, y: physical.y + physical.height })
+    return { x: start.x, y: start.y, width: end.x - start.x, height: end.y - start.y }
+}
+
 function inDips(view: OverlayView): OverlayView {
-    if (process.platform !== 'win32') return view
-    const bounds = screen.screenToDipRect(null, { x: Math.round(view.bounds.x), y: Math.round(view.bounds.y), width: Math.round(view.bounds.width), height: Math.round(view.bounds.height) })
+    if (process.platform !== 'win32' && process.platform !== 'linux') return view
     const cursor = view.cursor ? screen.screenToDipPoint({ x: Math.round(view.cursor.x), y: Math.round(view.cursor.y) }) : null
-    return { ...view, bounds, cursor }
+    return { ...view, bounds: dipRectOf(view.bounds), cursor }
 }
 
-export function showOverlay(physical: OverlayView): void {
+// `withStage` false: a Linux desktop without a compositing manager, which would draw the transparent stage
+// (the glow, the outline, the named cursor) as a black screen. The banner with Stop shows alone there.
+export function showOverlay(physical: OverlayView, withStage = true): void {
     const view = inDips(physical)
     current = view
-    place(view)
+    place(view, withStage)
+    if (!withStage) live(stage)?.hide()
     holdNotchIsland(true)
     send(view)
-    for (const window of [stage, banner]) {
+    for (const window of withStage ? [stage, banner] : [banner]) {
         const target = live(window)
         if (!target || target.isVisible()) continue
         target.showInactive()
@@ -120,8 +135,8 @@ export function refreshOverlay(): void {
     if (current) send(current)
 }
 
-// A media source id carries the window number on macOS and the HWND on Windows, as the helper names
-// windows: `window:<number>:0`.
+// A media source id carries the window number on macOS, the HWND on Windows and the XID on Linux, as the
+// helper names windows: `window:<number>:0`.
 function helperIdsOf(window: BrowserWindow | null): string[] {
     const number = live(window)?.getMediaSourceId().split(':')[1]
     return number ? [number] : []

@@ -10,7 +10,7 @@ import { helperAvailable, ScreenHelper } from './helper'
 import { bannerIds, hideOverlay, passThroughIds, showOverlay } from './overlay'
 
 // Screen control on this computer, put together from the controller, the native helper, the system's
-// permissions and the overlay. On macOS and Windows, once the helper ships with the app.
+// permissions and the overlay. On macOS, Windows and Linux, once the helper ships with the app.
 
 export const STOP_SHORTCUT = 'Control+Alt+Escape'
 const JPEG_QUALITY = 75
@@ -22,10 +22,9 @@ const SETTINGS_PANES: Record<DesktopScreenPermission, string> = {
 
 export const screenSupported = (): boolean => helperAvailable()
 
-// Windows asks nothing of the app: no permission stands between it and the screen.
+// Windows and X11 ask nothing of the app: no permission stands between it and the screen.
 export function screenPermissions(): ScreenPermissions {
-    if (process.platform === 'win32') return { screenRecording: true, accessibility: true }
-    if (process.platform !== 'darwin') return { screenRecording: false, accessibility: false }
+    if (process.platform !== 'darwin') return { screenRecording: true, accessibility: true }
     return { screenRecording: systemPreferences.getMediaAccessStatus('screen') === 'granted', accessibility: systemPreferences.isTrustedAccessibilityClient(false) }
 }
 
@@ -42,14 +41,14 @@ export async function openScreenPermission(permission: DesktopScreenPermission):
     await shell.openExternal(SETTINGS_PANES[permission])
 }
 
-// One window alone, without its shadow: by the system's own tool on a Mac, by the helper on Windows,
-// which writes its pixels as raw BGRA. Then scaled down to what the coworker's model reads.
+// One window alone, without its shadow: by the system's own tool on a Mac, by the helper on Windows and
+// Linux, which writes its pixels as raw BGRA. Then scaled down to what the coworker's model reads.
 async function captureWindow(helper: ScreenHelper, windowId: string, maxWidth: number): Promise<{ jpeg: Buffer; width: number; height: number }> {
     if (!/^\d+$/.test(windowId)) throw new ScreenFailure('invalid', 'Not a window.')
     const dir = await mkdtemp(join(tmpdir(), 'rerun-screen-'))
     try {
         let image: Electron.NativeImage
-        if (process.platform === 'win32') {
+        if (process.platform !== 'darwin') {
             const file = join(dir, 'window.bgra')
             const { width, height } = (await helper.request('capture', { windowId, path: file })) as { width: number; height: number }
             image = nativeImage.createFromBitmap(await readFile(file), { width, height })
@@ -76,12 +75,22 @@ let controller: ScreenController | null = null
 export function screenController(hooks: Hooks): ScreenController {
     if (controller) return controller
     const helper = new ScreenHelper({ onHuman: kind => controller?.human(kind) })
+    // Read with every state the controller asks for, before it shows the overlay.
+    let composited = true
     const created = new ScreenController({
         os: shellPlatform(),
-        helper,
+        helper: {
+            windows: () => helper.windows(),
+            request: (cmd, fields) => helper.request(cmd, fields),
+            state: async () => {
+                const state = await helper.state()
+                composited = state.composited !== false
+                return state
+            },
+        },
         permissions: screenPermissions,
         capture: (windowId, maxWidth) => captureWindow(helper, windowId, maxWidth),
-        overlay: { show: showOverlay, hide: hideOverlay, passThroughIds, bannerIds },
+        overlay: { show: view => showOverlay(view, composited), hide: hideOverlay, passThroughIds, bannerIds },
         onEnded: hooks.onEnded,
         onChange: hooks.onChange,
         shortcut: {

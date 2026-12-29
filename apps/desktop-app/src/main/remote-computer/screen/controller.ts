@@ -56,7 +56,7 @@ const MODIFIERS = new Set(['cmd', 'ctrl', 'alt', 'shift'])
 const ENDED_SHOWN_MS = 2_500
 const RAISE_SETTLE_MS = 600
 
-export const screenWindowOf = (window: HelperWindow): RemoteScreenWindow => ({
+const screenWindowOf = (window: HelperWindow): RemoteScreenWindow => ({
     id: window.id,
     app: window.app,
     title: window.title,
@@ -105,13 +105,14 @@ export class ScreenController {
         return this.session ? { coworker: this.session.coworker.name, app: screenAppName(this.session.window.app) } : null
     }
 
-    private async usable(needs: (keyof ScreenPermissions)[]): Promise<void> {
+    private async usable(needs: (keyof ScreenPermissions)[]): Promise<HelperState> {
         const permissions = this.deps.permissions()
         if (needs.includes('screenRecording') && !permissions.screenRecording) throw new ScreenFailure('permission', 'Screen Recording is off for Rerun on this Mac.')
         if (needs.includes('accessibility') && !permissions.accessibility) throw new ScreenFailure('permission', 'Accessibility is off for Rerun on this Mac.')
         const state = await this.deps.helper.state()
         if (state.locked) throw new ScreenFailure('locked', 'The screen is locked.')
         if (state.displayAsleep) throw new ScreenFailure('asleep', 'The screen is asleep.')
+        return state
     }
 
     private sessionOf(computerId: string, id: unknown): Session {
@@ -146,11 +147,12 @@ export class ScreenController {
     async handle(computerId: string, method: string, params: Record<string, unknown>): Promise<unknown> {
         switch (method) {
             case 'screen.windows': {
-                await this.usable(['screenRecording'])
+                const state = await this.usable(['screenRecording'])
                 // The desktop on screen first: an engine that does not read `otherDesktop` takes the first window of an app.
+                // A Wayland session lists only the windows of X11 apps: the engine says so when the one asked for is not there.
                 const choosable = choosableWindows(await this.deps.helper.windows())
                 const ordered = [...choosable.filter(window => !window.otherDesktop), ...choosable.filter(window => window.otherDesktop)]
-                return { windows: ordered.slice(0, 200).map(screenWindowOf) }
+                return { windows: ordered.slice(0, 200).map(screenWindowOf), ...(state.wayland ? { wayland: true } : {}) }
             }
             case 'screen.begin':
                 return this.begin(computerId, String(params.windowId), params.coworker as { id: string; name: string })

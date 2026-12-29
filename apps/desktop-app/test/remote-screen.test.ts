@@ -265,6 +265,23 @@ describe('screen control on a Windows PC', () => {
         expect(requests.filter(request => request.cmd === 'key').map(request => request.fields.combo)).toEqual(['ctrl+left', 'ctrl+shift+right'])
     })
 
+    it('reads the keys for Linux: ctrl+arrows stay in the window, the Super key and the desktop shortcuts leave it', async () => {
+        const { controller, session, requests } = await begun(setup({ os: 'linux' }))
+        await controller.handle('c1', 'screen.act', { session, action: { action: 'key', keys: 'ctrl+left ctrl+l' } })
+        expect(requests.filter(request => request.cmd === 'key').map(request => request.fields.combo)).toEqual(['ctrl+left', 'ctrl+l'])
+        const superKey = await failure(controller.handle('c1', 'screen.act', { session, action: { action: 'key', keys: 'cmd+a' } }))
+        expect(superKey.code).toBe('outside_window')
+        expect(superKey.message).toContain('on Linux, shortcuts take ctrl')
+        for (const keys of ['alt+f2', 'ctrl+alt+right', 'ctrl+alt+f3', 'ctrl+alt+l']) expect((await failure(controller.handle('c1', 'screen.act', { session, action: { action: 'key', keys } }))).code).toBe('outside_window')
+        expect(requests.filter(request => request.cmd === 'key')).toHaveLength(2)
+    })
+
+    it('tells the engine that a Wayland session lists only the windows of X11 apps', async () => {
+        const wayland = setup({ os: 'linux', state: { wayland: true }, windows: [NOTES] })
+        expect(await wayland.controller.handle('c1', 'screen.windows', {})).toEqual({ windows: [{ id: '43', app: 'Notes', title: 'Video ideas', bounds: { x: 0, y: 0, width: 500, height: 400 } }], wayland: true })
+        expect(await setup({ os: 'linux', windows: [NOTES] }).controller.handle('c1', 'screen.windows', {})).not.toHaveProperty('wayland')
+    })
+
     it('lets go of the watch when Windows keeps another window in front', async () => {
         const { controller, requests } = setup({ os: 'win', onRequest: cmd => {
             if (cmd === 'raise') throw new Error('Windows kept another window in front of the Google Chrome window.')
