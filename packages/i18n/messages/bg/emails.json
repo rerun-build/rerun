@@ -57,6 +57,7 @@
         "archiveExpiring": "Спряното ти пространство в {brand} се изтрива на {date}",
         "renewalReminder": "{daysLeft, plural, =1 {Планът ти за {brand} се подновява утре} other {Планът ти за {brand} се подновява след # дни}}",
         "organizationCreditOut": "{workspaceName} остана без кредити",
+        "expertHireRequest": "{visitor} иска да работи с {expert}",
         "organizationBillingWelcome": "{organization} е готова в {brand}",
         "organizationBillingTrialStarted": "Безплатният пробен период на {organization} започна",
         "organizationBillingTrialEnding": "Безплатният пробен период на {organization} свършва утре",
@@ -317,6 +318,13 @@
         "bodyUnnamed": "Едно от работните ти пространства е използвало кредитите, които са му отпуснати от теб. Планираните и задействаните изпълнения в него са на пауза, докато добавиш още.",
         "members": "Членовете му виждат, че кредитите са свършили, и са помолени да се свържат с теб.",
         "button": "Добавяне на кредити"
+    },
+    "expertHireRequest": {
+        "heading": "{visitor} иска да работи с теб",
+        "body": "Тази заявка идва от профила на <strong>{expert}</strong> в страницата с експерти на {brand}.",
+        "email": "Имейл",
+        "website": "Уебсайт",
+        "reply": "Отговори на този имейл: отговорът ти отива направо при подателя."
     },
     "organizationBilling": {
         "welcome": {

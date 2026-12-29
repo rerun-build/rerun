@@ -57,6 +57,7 @@
         "archiveExpiring": "Ваш призупинений робочий простір {brand} буде видалено {date}",
         "renewalReminder": "{daysLeft, plural, =1 {Ваш план {brand} поновлюється завтра} one {Ваш план {brand} поновлюється через # день} few {Ваш план {brand} поновлюється через # дні} many {Ваш план {brand} поновлюється через # днів} other {Ваш план {brand} поновлюється через # дня}}",
         "organizationCreditOut": "У {workspaceName} закінчилися кредити",
+        "expertHireRequest": "{visitor} хоче працювати з {expert}",
         "organizationBillingWelcome": "{organization} готова в {brand}",
         "organizationBillingTrialStarted": "Безкоштовний пробний період {organization} розпочато",
         "organizationBillingTrialEnding": "Безкоштовний пробний період {organization} завершується завтра",
@@ -317,6 +318,13 @@
         "bodyUnnamed": "Один із ваших робочих просторів використав кредити, які ви йому виділили. Його заплановані й автоматичні запуски призупинено, доки ви не додасте ще.",
         "members": "Його учасники бачать, що кредити закінчилися, і їх просять звернутися до вас.",
         "button": "Додати кредити"
+    },
+    "expertHireRequest": {
+        "heading": "{visitor} хоче працювати з вами",
+        "body": "Цей запит надійшов із профілю <strong>{expert}</strong> на сторінці експертів {brand}.",
+        "email": "Електронна пошта",
+        "website": "Вебсайт",
+        "reply": "Відповідайте на цей лист: ваша відповідь надійде відправнику напряму."
     },
     "organizationBilling": {
         "welcome": {

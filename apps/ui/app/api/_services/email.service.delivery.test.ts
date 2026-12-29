@@ -19,6 +19,7 @@ vi.mock('@/lib/email/client', async importOriginal => ({
 import {
     sendAccountSignedOutEmail,
     sendBudgetExhaustedEmail,
+    sendExpertHireRequestEmail,
     sendLifetimeCodeEmail,
     sendMachineDiskEmail,
     sendNotificationEmail,
@@ -43,6 +44,7 @@ const EMAILS: [string, () => Promise<SendEmailResult>][] = [
     ['run alert', () => sendRunAlertEmail({ to: TO, kind: 'failures', sentence: '3 runs failed in the last 24 hours.', url: 'https://app.example/?notification=1', unsubscribeUrl: UNSUBSCRIBE, brand: AGENCY })],
     ['organization credit out', () => sendOrganizationCreditOutEmail({ to: TO, workspaceName: 'Acme', consoleUrl: 'https://app.example/organization', locale: 'en', brand: AGENCY })],
     ['organization billing', () => sendOrganizationBillingEmail({ to: TO, kind: 'paymentFailed', organizationName: 'Nordlys', actionUrl: 'https://app.example/organization/billing' })],
+    ['expert hire request', () => sendExpertHireRequestEmail({ to: TO, expertName: 'Studio Nova', visitorName: 'Grace', visitorEmail: 'grace@acme.com', message: 'Can you help us?' })],
     ['account signed out', () => sendAccountSignedOutEmail({ to: TO, kind: 'subscription', account: 'Claude', coworkers: ['Atlas'], workspaceName: 'Acme', reconnectUrl: 'https://app.example/?reconnect=1', unsubscribeUrl: UNSUBSCRIBE, brand: AGENCY })],
     ['workspace invite', () => sendWorkspaceInviteEmail({ to: TO, workspaceName: 'Acme', inviteUrl: 'https://app.example/invite/x', brand: AGENCY })],
     ['published access code', () => sendPublishedAccessCodeEmail({ to: TO, code: '123456', workspaceName: 'Acme', pageTitle: 'Report', expiresInMinutes: 10, brand: AGENCY })],

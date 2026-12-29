@@ -136,8 +136,8 @@ describe('email templates in the reader\'s language', () => {
 const AGENCY: Brand = { ...RERUN_BRAND, organizationId: 'org', name: 'Nordlys & Co', iconUrl: 'https://cdn.example/nordlys.png', supportEmail: 'help@nordlys.no' }
 const AGENCY_APP = 'https://agents.nordlys.no'
 
-// Rerun's own offers, never sent under an organization's brand.
-const RERUN_ONLY = /^(lifetime-code|partner-offer|agency-white-label|trustpilot-invite)\//
+// Rerun's own offers, and the requests of its Experts page: never sent under an organization's brand.
+const RERUN_ONLY = /^(lifetime-code|partner-offer|agency-white-label|trustpilot-invite)\/|^expert-hire-request$/
 
 type BrandedElement = React.ReactElement<{ brand?: Brand; locale?: string }>
 

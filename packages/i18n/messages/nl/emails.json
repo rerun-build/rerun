@@ -57,6 +57,7 @@
         "archiveExpiring": "Je gepauzeerde {brand}-workspace wordt verwijderd op {date}",
         "renewalReminder": "{daysLeft, plural, =1 {Je {brand}-abonnement verlengt morgen} other {Je {brand}-abonnement verlengt over # dagen}}",
         "organizationCreditOut": "{workspaceName} heeft geen tegoed meer",
+        "expertHireRequest": "{visitor} wil met {expert} werken",
         "organizationBillingWelcome": "{organization} staat klaar op {brand}",
         "organizationBillingTrialStarted": "Je gratis proefperiode van {organization} is gestart",
         "organizationBillingTrialEnding": "Je gratis proefperiode van {organization} eindigt morgen",
@@ -317,6 +318,13 @@
         "bodyUnnamed": "Een van je workspaces heeft de credits gebruikt die je hebt gegeven. Geplande en getriggerde runs zijn gepauzeerd tot je er meer toevoegt.",
         "members": "De leden zien dat het tegoed op is en worden gevraagd contact met je op te nemen.",
         "button": "Credits toevoegen"
+    },
+    "expertHireRequest": {
+        "heading": "{visitor} wil met je werken",
+        "body": "Deze aanvraag komt van het profiel van <strong>{expert}</strong> op de Experts-pagina van {brand}.",
+        "email": "E-mail",
+        "website": "Website",
+        "reply": "Beantwoord deze e-mail: je antwoord gaat rechtstreeks naar de afzender."
     },
     "organizationBilling": {
         "welcome": {

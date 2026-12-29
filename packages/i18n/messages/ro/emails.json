@@ -57,6 +57,7 @@
         "archiveExpiring": "Spațiul de lucru {brand} pus pe pauză va fi șters pe {date}",
         "renewalReminder": "{daysLeft, plural, =1 {Planul {brand} se reînnoiește mâine} one {Planul {brand} se reînnoiește în # zi} few {Planul {brand} se reînnoiește în # zile} other {Planul {brand} se reînnoiește în # de zile}}",
         "organizationCreditOut": "{workspaceName} a rămas fără credite",
+        "expertHireRequest": "{visitor} vrea să lucreze cu {expert}",
         "organizationBillingWelcome": "{organization} este gata pe {brand}",
         "organizationBillingTrialStarted": "Perioada de probă gratuită pentru {organization} a început",
         "organizationBillingTrialEnding": "Perioada de probă gratuită pentru {organization} se încheie mâine",
@@ -317,6 +318,13 @@
         "bodyUnnamed": "Unul dintre spațiile dumneavoastră de lucru a consumat creditele pe care i le-ați acordat. Rulările sale programate și declanșate sunt puse pe pauză până când adăugați altele.",
         "members": "Membrii săi văd că a rămas fără credite și sunt rugați să vă contacteze.",
         "button": "Adăugați credite"
+    },
+    "expertHireRequest": {
+        "heading": "{visitor} vrea să lucreze cu dumneavoastră",
+        "body": "Această cerere vine din profilul <strong>{expert}</strong> de pe pagina Experți {brand}.",
+        "email": "E-mail",
+        "website": "Site web",
+        "reply": "Răspundeți la acest e-mail: răspunsul ajunge direct la expeditor."
     },
     "organizationBilling": {
         "welcome": {

@@ -57,6 +57,7 @@
         "archiveExpiring": "Duraklatılan {brand} çalışma alanınız {date} tarihinde silinecek",
         "renewalReminder": "{daysLeft, plural, =1 {{brand} planınız yarın yenileniyor} other {{brand} planınız # gün içinde yenileniyor}}",
         "organizationCreditOut": "{workspaceName} çalışma alanının kredisi kalmadı",
+        "expertHireRequest": "{visitor}, {expert} ile çalışmak istiyor",
         "organizationBillingWelcome": "{organization}, {brand} üzerinde hazır",
         "organizationBillingTrialStarted": "{organization} için ücretsiz denemeniz başladı",
         "organizationBillingTrialEnding": "{organization} için ücretsiz denemeniz yarın bitiyor",
@@ -317,6 +318,13 @@
         "bodyUnnamed": "Çalışma alanlarınızdan biri verdiğiniz kredileri kullandı. Zamanlanmış ve tetiklenmiş çalıştırmaları, siz yenilerini ekleyene kadar duraklatıldı.",
         "members": "Üyeler kredinin kalmadığını görür ve sizinle iletişime geçmeleri istenir.",
         "button": "Kredi ekle"
+    },
+    "expertHireRequest": {
+        "heading": "{visitor} sizinle çalışmak istiyor",
+        "body": "Bu istek, {brand} Uzmanlar sayfasındaki <strong>{expert}</strong> profilinden gönderildi.",
+        "email": "E-posta",
+        "website": "Web sitesi",
+        "reply": "Bu e-postayı yanıtlayın: yanıtınız doğrudan ona gider."
     },
     "organizationBilling": {
         "welcome": {

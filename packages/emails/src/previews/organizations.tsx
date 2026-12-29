@@ -1,5 +1,6 @@
 import OrganizationCreditOut from "../../emails/organization-credit-out";
 import OrganizationBilling from "../../emails/organization-billing";
+import ExpertHireRequest from "../../emails/expert-hire-request";
 import OrganizationCheckoutAbandoned from "../../emails/organization-checkout-abandoned";
 import { type EmailPreview, APP_URL } from "./shared";
 
@@ -31,6 +32,12 @@ export const ORGANIZATION_PREVIEWS: EmailPreview[] = [
         appUrl={APP_URL}
       />
     ),
+  },
+  {
+    id: "expert-hire-request",
+    group: "Organization profile",
+    label: "A request from its Expert profile",
+    element: <ExpertHireRequest {...ExpertHireRequest.PreviewProps} />,
   },
   {
     id: "organization-billing/welcome",

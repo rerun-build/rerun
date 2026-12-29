@@ -57,6 +57,7 @@
         "archiveExpiring": "Workspace {brand} đang tạm dừng của bạn sẽ bị xóa vào {date}",
         "renewalReminder": "{daysLeft, plural, =1 {Gói {brand} của bạn gia hạn vào ngày mai} other {Gói {brand} của bạn gia hạn sau # ngày}}",
         "organizationCreditOut": "{workspaceName} đã hết credit",
+        "expertHireRequest": "{visitor} muốn làm việc với {expert}",
         "organizationBillingWelcome": "{organization} đã sẵn sàng trên {brand}",
         "organizationBillingTrialStarted": "Bản dùng thử miễn phí của {organization} đã bắt đầu",
         "organizationBillingTrialEnding": "Bản dùng thử miễn phí của {organization} kết thúc vào ngày mai",
@@ -317,6 +318,13 @@
         "bodyUnnamed": "Một trong các workspace của bạn đã dùng hết credit bạn cấp. Các lượt chạy theo lịch và theo kích hoạt bị tạm dừng cho đến khi bạn thêm credit.",
         "members": "Các thành viên sẽ thấy workspace đã hết credit và được đề nghị liên hệ với bạn.",
         "button": "Thêm credit"
+    },
+    "expertHireRequest": {
+        "heading": "{visitor} muốn làm việc với bạn",
+        "body": "Yêu cầu này được gửi từ hồ sơ của <strong>{expert}</strong> trên trang Chuyên gia {brand}.",
+        "email": "Email",
+        "website": "Trang web",
+        "reply": "Trả lời email này: câu trả lời của bạn đến thẳng người gửi."
     },
     "organizationBilling": {
         "welcome": {

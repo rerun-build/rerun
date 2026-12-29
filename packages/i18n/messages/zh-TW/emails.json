@@ -57,6 +57,7 @@
         "archiveExpiring": "您已暫停的 {brand} 工作區將於 {date} 刪除",
         "renewalReminder": "{daysLeft, plural, =1 {您的 {brand} 方案將於明天續訂} other {您的 {brand} 方案將於 # 天後續訂}}",
         "organizationCreditOut": "{workspaceName} 的點數已用完",
+        "expertHireRequest": "{visitor} 想與 {expert} 合作",
         "organizationBillingWelcome": "{organization} 已在 {brand} 上準備就緒",
         "organizationBillingTrialStarted": "{organization} 的免費試用已開始",
         "organizationBillingTrialEnding": "{organization} 的免費試用將於明天結束",
@@ -317,6 +318,13 @@
         "bodyUnnamed": "您的其中一個工作區已用完您提供的點數。它的排程執行與觸發執行已暫停，直到您加購為止。",
         "members": "它的成員會看到點數已用完，並被請求與您聯絡。",
         "button": "加購點數"
+    },
+    "expertHireRequest": {
+        "heading": "{visitor} 想與您合作",
+        "body": "這項請求來自 {brand} 專家頁面上 <strong>{expert}</strong> 的個人檔案。",
+        "email": "電子郵件",
+        "website": "網站",
+        "reply": "直接回覆這封郵件，對方就會收到。"
     },
     "organizationBilling": {
         "welcome": {

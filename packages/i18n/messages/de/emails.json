@@ -57,6 +57,7 @@
         "archiveExpiring": "Dein pausierter {brand}-Workspace wird am {date} gelöscht",
         "renewalReminder": "{daysLeft, plural, =1 {Dein {brand}-Tarif verlängert sich morgen} other {Dein {brand}-Tarif verlängert sich in # Tagen}}",
         "organizationCreditOut": "Guthaben von {workspaceName} aufgebraucht",
+        "expertHireRequest": "{visitor} möchte mit {expert} arbeiten",
         "organizationBillingWelcome": "{organization} ist bereit auf {brand}",
         "organizationBillingTrialStarted": "Dein kostenloser Test von {organization} hat begonnen",
         "organizationBillingTrialEnding": "Dein kostenloser Test von {organization} endet morgen",
@@ -317,6 +318,13 @@
         "bodyUnnamed": "Einer deiner Workspaces hat das Guthaben verbraucht, das du zugeteilt hast. Geplante und ausgelöste Ausführungen sind pausiert, bis du mehr hinzufügst.",
         "members": "Die Mitglieder sehen, dass das Guthaben aufgebraucht ist, und werden gebeten, sich an dich zu wenden.",
         "button": "Guthaben hinzufügen"
+    },
+    "expertHireRequest": {
+        "heading": "{visitor} möchte mit dir arbeiten",
+        "body": "Diese Anfrage kommt vom Profil von <strong>{expert}</strong> auf der Experten-Seite von {brand}.",
+        "email": "E-Mail",
+        "website": "Website",
+        "reply": "Antworte auf diese E-Mail: Deine Antwort geht direkt an die Person."
     },
     "organizationBilling": {
         "welcome": {

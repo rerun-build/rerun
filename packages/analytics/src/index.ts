@@ -306,6 +306,8 @@ export interface AnalyticsEventMap {
 
     creator_application_accepted: ExpertProps
     creator_application_rejected: ExpertProps
+    // A visitor's request from a listed profile, for the owners of its organization.
+    expert_hire_request_sent: { expert_id: string; organization_id: string }
 
     template_link_opened: { slug: string; has_space: boolean }
     template_import_completed: { slug: string; imported: number; failed: number }

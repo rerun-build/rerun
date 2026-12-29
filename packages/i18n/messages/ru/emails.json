@@ -57,6 +57,7 @@
         "archiveExpiring": "Приостановленное рабочее пространство {brand} будет удалено {date}",
         "renewalReminder": "{daysLeft, plural, =1 {Тариф {brand} продлевается завтра} one {Тариф {brand} продлевается через # день} few {Тариф {brand} продлевается через # дня} many {Тариф {brand} продлевается через # дней} other {Тариф {brand} продлевается через # дня}}",
         "organizationCreditOut": "В {workspaceName} закончились кредиты",
+        "expertHireRequest": "{visitor} хочет работать с {expert}",
         "organizationBillingWelcome": "{organization} готова к работе в {brand}",
         "organizationBillingTrialStarted": "Бесплатный пробный период {organization} начался",
         "organizationBillingTrialEnding": "Бесплатный пробный период {organization} заканчивается завтра",
@@ -317,6 +318,13 @@
         "bodyUnnamed": "Одно из ваших рабочих пространств израсходовало выданные вами кредиты. Запуски по расписанию и по триггеру приостановлены, пока вы не добавите ещё.",
         "members": "Его участники видят, что кредиты закончились, и им предложено связаться с вами.",
         "button": "Добавить кредиты"
+    },
+    "expertHireRequest": {
+        "heading": "{visitor} хочет работать с вами",
+        "body": "Этот запрос отправлен из профиля <strong>{expert}</strong> на странице экспертов {brand}.",
+        "email": "Эл. почта",
+        "website": "Сайт",
+        "reply": "Ответьте на это письмо: ваш ответ придёт отправителю напрямую."
     },
     "organizationBilling": {
         "welcome": {

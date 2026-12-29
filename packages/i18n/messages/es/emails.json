@@ -57,6 +57,7 @@
         "archiveExpiring": "Tu workspace de {brand} en pausa se elimina el {date}",
         "renewalReminder": "{daysLeft, plural, =1 {Tu plan de {brand} se renueva mañana} other {Tu plan de {brand} se renueva en # días}}",
         "organizationCreditOut": "{workspaceName} se quedó sin créditos",
+        "expertHireRequest": "{visitor} quiere trabajar con {expert}",
         "organizationBillingWelcome": "{organization} ya está lista en {brand}",
         "organizationBillingTrialStarted": "Tu prueba gratuita de {organization} ha empezado",
         "organizationBillingTrialEnding": "Tu prueba gratuita de {organization} termina mañana",
@@ -317,6 +318,13 @@
         "bodyUnnamed": "Uno de tus workspaces ha usado los créditos que le diste. Sus ejecuciones programadas y activadas están en pausa hasta que añadas más.",
         "members": "Sus miembros ven que no le quedan créditos y se les pide que te contacten.",
         "button": "Añadir créditos"
+    },
+    "expertHireRequest": {
+        "heading": "{visitor} quiere trabajar contigo",
+        "body": "Esta solicitud llega desde el perfil de <strong>{expert}</strong> en la página de Expertos de {brand}.",
+        "email": "Correo",
+        "website": "Sitio web",
+        "reply": "Responde a este correo: tu respuesta le llega directamente."
     },
     "organizationBilling": {
         "welcome": {

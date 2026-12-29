@@ -57,6 +57,7 @@
         "archiveExpiring": "סביבת העבודה המושהית של {brand} תימחק ב-{date}",
         "renewalReminder": "{daysLeft, plural, =1 {תוכנית {brand} שלך מתחדשת מחר} one {תוכנית {brand} שלך מתחדשת מחר} two {תוכנית {brand} שלך מתחדשת בעוד יומיים} other {תוכנית {brand} שלך מתחדשת בעוד # ימים}}",
         "organizationCreditOut": "הקרדיטים של {workspaceName} נגמרו",
+        "expertHireRequest": "{visitor} רוצה לעבוד עם {expert}",
         "organizationBillingWelcome": "{organization} מוכן ב-{brand}",
         "organizationBillingTrialStarted": "ניסיון החינם של {organization} התחיל",
         "organizationBillingTrialEnding": "ניסיון החינם של {organization} מסתיים מחר",
@@ -317,6 +318,13 @@
         "bodyUnnamed": "אחת מסביבות העבודה שלך השתמשה בקרדיטים שהענקת לה. ההרצות המתוזמנות וההרצות המופעלות מושהות עד שתוסיף עוד.",
         "members": "החברים בה רואים שהקרדיטים נגמרו, ומתבקשים לפנות אליך.",
         "button": "להוסיף קרדיטים"
+    },
+    "expertHireRequest": {
+        "heading": "{visitor} רוצה לעבוד איתך",
+        "body": "הפנייה נשלחה מהפרופיל של <strong>{expert}</strong> בעמוד המומחים של {brand}.",
+        "email": "אימייל",
+        "website": "אתר",
+        "reply": "אפשר להשיב לאימייל הזה: התשובה מגיעה ישירות לשולח הפנייה."
     },
     "organizationBilling": {
         "welcome": {

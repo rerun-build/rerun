@@ -57,6 +57,7 @@
         "archiveExpiring": "一時停止中の{brand}ワークスペースは{date}に削除されます",
         "renewalReminder": "{daysLeft, plural, =1 {{brand}のプランは明日更新されます} other {{brand}のプランは#日後に更新されます}}",
         "organizationCreditOut": "{workspaceName}のクレジットがなくなりました",
+        "expertHireRequest": "{visitor}さんが{expert}への依頼を希望しています",
         "organizationBillingWelcome": "{brand}で{organization}の準備ができました",
         "organizationBillingTrialStarted": "{organization}の無料トライアルが始まりました",
         "organizationBillingTrialEnding": "{organization}の無料トライアルは明日終了します",
@@ -317,6 +318,13 @@
         "bodyUnnamed": "ワークスペースの1つが割り当てたクレジットを使い切りました。クレジットを追加するまで、スケジュール実行とトリガー実行は一時停止されます。",
         "members": "メンバーにはクレジットがなくなったことが表示され、あなたに連絡するよう案内されます。",
         "button": "クレジットを追加"
+    },
+    "expertHireRequest": {
+        "heading": "{visitor}さんから仕事の依頼です",
+        "body": "{brand}のエキスパートページにある<strong>{expert}</strong>のプロフィールから送信されました。",
+        "email": "メール",
+        "website": "ウェブサイト",
+        "reply": "このメールに返信すると、相手に直接届きます。"
     },
     "organizationBilling": {
         "welcome": {

@@ -14,6 +14,7 @@
         "accountSignedOut.more": "Last item of the list of coworkers: \"Lead Scout, Blog Writer and 2 more\".",
         "paymentFailed": "{pausedAt} is a day and an hour in UTC (\"25 November, 16:00 UTC\"), {amount} an amount with its currency.",
         "organizationCreditOut.bodyNamed": "To the team of an agency: one of the workspaces it runs for a client has no AI credits left.",
+        "expertHireRequest": "To the owners of an agency listed on the public Experts page of rerun.build: a visitor sent a project request from the agency's profile. {visitor} is the visitor's name, {expert} the name shown on the profile. \"{brand} Experts\" is the name of the page.",
         "organizationBilling": "To the owners of an organization: an agency that resells Rerun to its own clients under its own brand, and pays Rerun a monthly subscription for a number of client workspaces. {organization} is the agency's name, kept as is.",
         "subjects.paymentFailed": "{days} is how many days the workspace keeps running before it pauses: 1 for a first charge, 3 to 7 for a customer who has paid before.",
         "subjects.organizationBillingWelcome": "{organization} is the name of the agency's organization, kept as is. {date} is a day, \"28 February 2027\".",
@@ -81,6 +82,7 @@
         "archiveExpiring": "Your paused {brand} workspace is deleted on {date}",
         "renewalReminder": "{daysLeft, plural, =1 {Your {brand} plan renews tomorrow} other {Your {brand} plan renews in # days}}",
         "organizationCreditOut": "{workspaceName} is out of credits",
+        "expertHireRequest": "{visitor} wants to work with {expert}",
         "organizationBillingWelcome": "{organization} is ready on {brand}",
         "organizationBillingTrialStarted": "Your free trial of {organization} has started",
         "organizationBillingTrialEnding": "Your free trial of {organization} ends tomorrow",
@@ -341,6 +343,13 @@
         "bodyUnnamed": "One of your workspaces has used the credits you gave it. Its scheduled and triggered runs are paused until you add more.",
         "members": "Its members see that it is out of credits, and are asked to contact you.",
         "button": "Add credits"
+    },
+    "expertHireRequest": {
+        "heading": "{visitor} wants to work with you",
+        "body": "They sent this from the profile of <strong>{expert}</strong> on the {brand} Experts page.",
+        "email": "Email",
+        "website": "Website",
+        "reply": "Reply to this email: your answer goes straight to them."
     },
     "organizationBilling": {
         "welcome": {

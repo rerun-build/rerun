@@ -40,6 +40,26 @@ exports[`the delivery of every email > gives back the error of Resend on budget 
 }
 `;
 
+exports[`the delivery of every email > gives back the error of Resend on expert hire request 1`] = `
+{
+  "logged": {
+    "error": [
+      [
+        "[email] failed to send expert hire request email",
+        {
+          "message": "rate limited",
+        },
+      ],
+    ],
+    "warn": [],
+  },
+  "result": {
+    "error": "rate limited",
+    "ok": false,
+  },
+}
+`;
+
 exports[`the delivery of every email > gives back the error of Resend on lifetime code 1`] = `
 {
   "logged": {
@@ -277,6 +297,25 @@ exports[`the delivery of every email > sends budget exhausted once, to Resend 1`
     },
     "replyTo": "help@rerun.build",
     "subject": "Acme is out of Rerun credits",
+    "to": "ada@acme.com",
+  },
+  "result": {
+    "id": "email_1",
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > sends expert hire request once, to Resend 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [],
+  },
+  "payload": {
+    "from": "Rerun <hey@notifications.rerun.build>",
+    "replyTo": "grace@acme.com",
+    "subject": "Grace wants to work with Studio Nova",
     "to": "ada@acme.com",
   },
   "result": {
@@ -546,6 +585,40 @@ exports[`the delivery of every email > skips budget exhausted without a Resend k
     "warn": [
       [
         "[email] RESEND_API_KEY missing, skipping budget exhausted email",
+      ],
+    ],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips expert hire request without a Resend key, on the production mailer 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [
+      [
+        "[email] RESEND_API_KEY missing, skipping expert hire request email",
+      ],
+    ],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips expert hire request without a Resend key, outside the production mailer 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [
+      [
+        "[email] RESEND_API_KEY missing, skipping expert hire request email",
       ],
     ],
   },

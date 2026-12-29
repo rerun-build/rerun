@@ -1,6 +1,6 @@
 import 'server-only'
 import * as React from 'react'
-import { AccountSignedOut, AgentNotification, BudgetExhausted, LifetimeCode, PartnerOffer, OrganizationBilling, OrganizationCreditOut, organizationBillingSubject, type OrganizationBillingKind, PublishedAccessCode, SignInCode, WorkspaceInvite, accountSignedOutSubject, agentNotificationTitle, renderEmail, type AccountSignedOutProps, MachineDisk, type MachineDiskProps, RunAlert, type RunAlertProps } from '@rerun/emails'
+import { AccountSignedOut, AgentNotification, BudgetExhausted, ExpertHireRequest, type ExpertHireRequestProps, LifetimeCode, PartnerOffer, OrganizationBilling, OrganizationCreditOut, organizationBillingSubject, type OrganizationBillingKind, PublishedAccessCode, SignInCode, WorkspaceInvite, accountSignedOutSubject, agentNotificationTitle, renderEmail, type AccountSignedOutProps, MachineDisk, type MachineDiskProps, RunAlert, type RunAlertProps } from '@rerun/emails'
 import { emailTranslator } from '@rerun/emails/i18n'
 import type { Locale } from '@rerun/i18n'
 import { RERUN_BRAND, type Brand } from '@rerun/contracts'
@@ -40,10 +40,12 @@ type Delivery = {
     devHint?: string
     // The List-Unsubscribe headers, on the emails a member can turn off.
     unsubscribe?: { url: string | undefined }
+    // Who an answer goes to, instead of the support address of the sender.
+    replyTo?: string
     build: () => { element: React.ReactElement; subject: string }
 }
 
-async function deliverEmail({ to, brand, label, devHint, unsubscribe, build }: Delivery): Promise<SendEmailResult> {
+async function deliverEmail({ to, brand, label, devHint, unsubscribe, replyTo, build }: Delivery): Promise<SendEmailResult> {
     const resend = getClient()
     if (!resend) {
         if (devHint === undefined) console.warn(`[email] RESEND_API_KEY missing, skipping ${label} email`)
@@ -56,7 +58,7 @@ async function deliverEmail({ to, brand, label, devHint, unsubscribe, build }: D
     const { html, text } = await renderEmail(element)
     const delivery = redirectDelivery(to, subject)
     const { data, error } = await sendThrottled(() =>
-        resend.emails.send({ ...emailSender(brand), to: delivery.to, subject: delivery.subject, html, text, ...(unsubscribe && { headers: listUnsubscribeHeaders(unsubscribe.url) }) }),
+        resend.emails.send({ ...emailSender(brand), ...(replyTo && { replyTo }), to: delivery.to, subject: delivery.subject, html, text, ...(unsubscribe && { headers: listUnsubscribeHeaders(unsubscribe.url) }) }),
     )
     if (error) {
         console.error(`[email] failed to send ${label} email`, error)
@@ -189,6 +191,21 @@ export function sendOrganizationBillingEmail({ to, ...props }: OrganizationBilli
         build: () => ({
             element: React.createElement(OrganizationBilling, { ...props, appUrl: APP_URL, brand: RERUN_BRAND }),
             subject: organizationBillingSubject(props.kind, props.organizationName, props.locale, props.deletionLabel),
+        }),
+    })
+}
+
+// To an owner of an organization listed on the Experts page: in Rerun's brand, since the page is
+// Rerun's, and answered straight to the visitor.
+export function sendExpertHireRequestEmail({ to, ...props }: Omit<ExpertHireRequestProps, 'appUrl'> & { to: string }): Promise<SendEmailResult> {
+    return deliverEmail({
+        to,
+        brand: RERUN_BRAND,
+        label: 'expert hire request',
+        replyTo: props.visitorEmail,
+        build: () => ({
+            element: React.createElement(ExpertHireRequest, { ...props, appUrl: APP_URL }),
+            subject: emailTranslator(props.locale)('subjects.expertHireRequest', { visitor: props.visitorName, expert: props.expertName }),
         }),
     })
 }

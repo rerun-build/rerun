@@ -57,6 +57,7 @@
         "archiveExpiring": "تُحذف مساحة العمل المتوقفة في {brand} في {date}",
         "renewalReminder": "{daysLeft, plural, =1 {تتجدد خطة {brand} غدًا} zero {تتجدد خطة {brand} اليوم} one {تتجدد خطة {brand} غدًا} two {تتجدد خطة {brand} خلال يومين} few {تتجدد خطة {brand} خلال # أيام} many {تتجدد خطة {brand} خلال # يومًا} other {تتجدد خطة {brand} خلال # يوم}}",
         "organizationCreditOut": "نفدت أرصدة {workspaceName}",
+        "expertHireRequest": "{visitor} يريد العمل مع {expert}",
         "organizationBillingWelcome": "{organization} جاهزة على {brand}",
         "organizationBillingTrialStarted": "بدأت تجربتك المجانية لمنظمة {organization}",
         "organizationBillingTrialEnding": "تنتهي تجربتك المجانية لمنظمة {organization} غدًا",
@@ -317,6 +318,13 @@
         "bodyUnnamed": "استهلكت إحدى مساحات عملك الأرصدة التي منحتها إياها. تم إيقاف عمليات التشغيل المجدولة والمُفعَّلة مؤقتًا إلى أن تضيف المزيد.",
         "members": "يرى أعضاؤها أن الأرصدة نفدت، ويُطلب منهم التواصل معك.",
         "button": "إضافة أرصدة"
+    },
+    "expertHireRequest": {
+        "heading": "{visitor} يريد العمل معك",
+        "body": "وصل هذا الطلب من ملف <strong>{expert}</strong> في صفحة خبراء {brand}.",
+        "email": "البريد الإلكتروني",
+        "website": "الموقع الإلكتروني",
+        "reply": "رُدّ على هذه الرسالة: يصل ردك إليه مباشرةً."
     },
     "organizationBilling": {
         "welcome": {

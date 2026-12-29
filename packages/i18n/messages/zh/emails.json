@@ -57,6 +57,7 @@
         "archiveExpiring": "您已暂停的 {brand} 工作区将于 {date} 删除",
         "renewalReminder": "{daysLeft, plural, =1 {您的 {brand} 套餐将于明天续订} other {您的 {brand} 套餐将于 # 天后续订}}",
         "organizationCreditOut": "{workspaceName} 的积分已用完",
+        "expertHireRequest": "{visitor} 想与 {expert} 合作",
         "organizationBillingWelcome": "{organization} 已在 {brand} 上开通",
         "organizationBillingTrialStarted": "{organization} 的免费试用已开始",
         "organizationBillingTrialEnding": "{organization} 的免费试用将于明天结束",
@@ -317,6 +318,13 @@
         "bodyUnnamed": "您的某个工作区已用完您分配的积分。在您补充之前，其定时和触发的运行将暂停。",
         "members": "其成员会看到积分已用完，并被提示联系您。",
         "button": "添加积分"
+    },
+    "expertHireRequest": {
+        "heading": "{visitor} 想与您合作",
+        "body": "此请求来自 {brand} 专家页面上 <strong>{expert}</strong> 的资料页。",
+        "email": "邮箱",
+        "website": "网站",
+        "reply": "直接回复此邮件，对方即可收到。"
     },
     "organizationBilling": {
         "welcome": {

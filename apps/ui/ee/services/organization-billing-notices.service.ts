@@ -45,7 +45,7 @@ async function organizationOf(supabase: Client, organizationId: string) {
 
 // False when it has owners and none was written to: that notice is tried again. With no owner left to
 // tell, there is nothing to try again.
-async function tellOwners(supabase: Client, organizationId: string, write: (owner: Owner) => Promise<{ ok: boolean }>): Promise<boolean> {
+export async function tellOwners(supabase: Client, organizationId: string, write: (owner: Owner) => Promise<{ ok: boolean }>): Promise<boolean> {
     const owners = await ownersOf(supabase, organizationId)
     if (owners.length === 0) return true
     const results = await Promise.allSettled(owners.map(write))
