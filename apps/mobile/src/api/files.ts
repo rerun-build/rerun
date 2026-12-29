@@ -6,8 +6,8 @@ import { environment } from '@/config/environment'
 
 export type FileRef = { agentId: string; path: string; scope?: 'agent' | 'shared' }
 
-// Who holds a conversation's uploads: a coworker keeps them on its Box, the Foreman in a hub bucket
-// keyed by conversation.
+// Who holds a conversation's uploads: a coworker its folder on the machine. The Foreman's route keyed
+// by conversation, which builds already installed call, reaches its folder on the machine too.
 export type FileOwner = { kind: 'agent'; agentId: string } | { kind: 'foreman'; sessionId: string }
 
 // The hub streams a file back from the Box; the shared folder of the workspace has no agent to name.

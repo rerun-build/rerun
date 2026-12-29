@@ -8,7 +8,6 @@ import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 
 import { deleteFileAction } from '@/app/api/_actions/file.actions'
-import { deleteForemanFileAction } from '@/app/api/_actions/foreman-file.actions'
 import { PromptInput, PromptInputDropOverlay, PromptInputFooter, PromptInputTextarea, usePromptInputAttachments } from '@/components/ai-elements/prompt-input'
 import { AttachButton, ChatAttachments } from '@/components/chat/ChatAttachments'
 import { ComposerLinkMirror } from '@/components/chat/ComposerLinkMirror'
@@ -271,7 +270,6 @@ export function ChatComposer({
     const deleteUploaded = useCallback(
         (path: string) => {
             if (uploadTarget.kind === 'agent') deleteFileAction(uploadTarget.agentId, path).catch(() => {})
-            else if (uploadTarget.kind === 'foreman') deleteForemanFileAction(uploadTarget.sessionId, path).catch(() => {})
         },
         [uploadTarget]
     )

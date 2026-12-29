@@ -212,7 +212,7 @@ Two things hold your data, and you back up both.
 pg_dump postgresql://postgres:postgres@localhost:54422/postgres -Fc -f rerun-db.dump
 ```
 
-Files people upload to the app live in Supabase Storage, which a database dump does not include.
+Supabase Storage holds what the app keeps beside the database (published files, logos, avatars, coworkers shared by link), which a database dump does not include. Files attached in a conversation are not there: they are in the engine data-dir, with the coworker or the Chief of Staff they were sent to.
 
 **The engine data-dir**: everything the coworkers know and do. It holds their credentials too, so store the archive like a password.
 

@@ -9,9 +9,9 @@ import { readBootPart } from '@/lib/boot/read-boot-part'
 import { agentFileRawUrl, foremanFileRawUrl, sharedFileRawUrl } from '@/lib/files/raw-url'
 import { useForemanStore } from '@/stores/foreman.store'
 
-// The Foreman's files do not live on a Box: thumbnails, the lightbox and voice playback go
-// through the hub's bucket, under this conversation's key.
-// On the engine they live in the foreman's own workspace there, once the engine can take them.
+// The Foreman's files live in its own folder on the workspace's machine. Its older routes, keyed by
+// conversation, land in that same folder: they stay for the app builds already installed, and for
+// the moment before `filesOnEngine` answers.
 // Read as soon as it is called on from its pill too: a screen of its card it opens from there has to
 // know the card is there, before the column is ever opened.
 export function useForemanFiles({ open, sessionId }: { open: boolean | null; sessionId: string }) {

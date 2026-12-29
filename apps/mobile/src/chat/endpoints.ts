@@ -48,8 +48,8 @@ export function coworkerEndpoints(agentId: string, { general = false }: { genera
     }
 }
 
-// Its files live in its own workspace on the machine once the machine takes them, in the hub's
-// bucket before: the web column switches the same way. `general`: the page is the Foreman's General,
+// Its files live in its own workspace on the machine. Until the probe answers, they go through its route
+// keyed by conversation, which lands in that same folder: the web column switches the same way. `general`: the page is the Foreman's General,
 // which the hub continues if another device opened it first, and then names in a header.
 export function foremanEndpoints(filesOnEngine: () => boolean, { general = false }: { general?: boolean } = {}): ChatEndpoints {
     const draftId = randomUUID()

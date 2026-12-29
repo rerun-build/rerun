@@ -1,4 +1,4 @@
-import { mobileApi } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, mobileApi } from '@rerun/contracts'
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest'
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
@@ -9,11 +9,10 @@ import { fakeSupabase, tableResolver, type FakeSupabase } from '@/test/supabase-
 
 type Tables = Database['public']['Tables']
 type Row<T extends keyof Tables> = Partial<Tables[T]['Row']>
-type Storage = NonNullable<Parameters<typeof import('@/lib/storage/private').uploadPrivateFile>[0]>['storage']
 
 // What the composer sends and shows: a file for a coworker's folder or for the Chief of Staff, the
-// file read back for its preview, and a voice note turned into text. The bytes go to the engine, to
-// the foreman's bucket and to OpenRouter, which are what is replaced.
+// file read back for its preview, and a voice note turned into text. The bytes go to the engine and
+// to OpenRouter, which are what is replaced.
 const state = vi.hoisted(() => ({ db: null as FakeSupabase | null, ctx: null as WorkspaceContext | null }))
 
 const engine = vi.hoisted(() => ({
@@ -27,42 +26,24 @@ vi.mock('@/app/api/_auth/ownership', async importOriginal => (await import('@/te
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => state.db?.client }))
 vi.mock('@/supabase/session/getServerSession', async importOriginal => (await import('@/test/mobile-contract')).workspaceSessionMock(state, importOriginal))
 vi.mock('@/lib/engine/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/engine/client')>()), ...engine }))
+// A workspace no organization runs, read from the fake database: its Chief of Staff is open to every member.
+vi.unmock('@/lib/workspace/features.server')
 
-type AgentRow = Row<'agents'> & { space: Pick<Tables['spaces']['Row'], 'visibility'> }
+type AgentRow = Row<'agents'> & { space?: Pick<Tables['spaces']['Row'], 'visibility'> }
 
-const agents: AgentRow[] = [{ id: 'agent-scout', name: 'Scout', workspace_id: 7, space_id: 'space-sales', engine_agent_id: 'eng-scout', disabled_at: null, disabled_reason: null, space: { visibility: 'workspace' } }]
+const agents: AgentRow[] = [
+    { id: 'agent-scout', name: 'Scout', kind: 'coworker', workspace_id: 7, space_id: 'space-sales', engine_agent_id: 'eng-scout', disabled_at: null, disabled_reason: null, space: { visibility: 'workspace' } },
+    { id: 'agent-cos', name: 'Chief of Staff', kind: 'foreman', workspace_id: 7, space_id: null, engine_agent_id: FOREMAN_AGENT_ID, disabled_at: null, disabled_reason: null },
+]
 const engine_pool: Row<'engine_pool'>[] = [{ id: 'pool-1', engine_host: 'box-001.rerun.internal', engine_api_key: 'key', provider_server_id: 'srv-1', claimed_by_workspace_id: 7 }]
 const spaces: Row<'spaces'>[] = [{ id: 'space-sales', workspace_id: 7, visibility: 'workspace' }]
-
-// The foreman's bucket, held in memory the way Storage keeps an object: its bytes and its type.
-function memoryStorage() {
-    const objects = new Map<string, Blob>()
-    const storage = {
-        createBucket: async () => ({ data: null, error: null }),
-        from: (bucket: string) => ({
-            upload: async (path: string, body: Uint8Array<ArrayBuffer>, options: { contentType: string }) => {
-                objects.set(`${bucket}/${path}`, new Blob([body], { type: options.contentType }))
-                return { data: { path }, error: null }
-            },
-            download: async (path: string) => {
-                const blob = objects.get(`${bucket}/${path}`)
-                return blob ? { data: blob, error: null } : { data: null, error: { name: 'StorageApiError', status: 400, message: 'Object not found' } }
-            },
-        }),
-    }
-    return { objects, storage: storage as unknown as Storage }
-}
 
 const pdf = new TextEncoder().encode('%PDF-1.7\n1 0 obj << /Type /Catalog >> endobj\n%%EOF')
 const voiceNote = new Uint8Array([0x00, 0x00, 0x00, 0x20, 0x66, 0x74, 0x79, 0x70, 0x4d, 0x34, 0x41, 0x20])
 
-let bucket: ReturnType<typeof memoryStorage>
-
 beforeEach(() => {
     forgetMachine(7)
-    const db = fakeSupabase(tableResolver({ agents, engine_pool, spaces, space_members: [] }))
-    bucket = memoryStorage()
-    Object.assign(db.client, { storage: bucket.storage })
+    const db = fakeSupabase(tableResolver({ agents, engine_pool, spaces, space_members: [], workspaces: [{ id: 7, waitlisted_at: null, boxes_archived_at: null }] }))
     state.db = db
     state.ctx = contractContext(db)
     engine.supportsStreamedUploads.mockReset().mockResolvedValue(true)
@@ -97,19 +78,62 @@ describe("a coworker's files", () => {
 })
 
 describe("the Chief of Staff's files", () => {
-    it('keeps an attachment in the conversation it was sent to', async () => {
+    // Older app builds still send a voice note with the conversation it belongs to: it lands in the
+    // Chief of Staff's folder on the machine, where the web and the newer builds read it.
+    it("keeps an attachment in the Chief of Staff's folder on the machine", async () => {
         const { POST } = await import('@/app/api/foreman/files/stream/route')
-        const res = await callRoute(POST, mobileApi.uploadForemanFile, { query: { sessionId: 'fm-general', name: 'note.m4a', size: String(voiceNote.byteLength), dir: 'voice' }, body: voiceNote })
-        expect(await expectContract(mobileApi.uploadForemanFile, res)).toEqual({ path: 'voice/note.m4a' })
-        expect([...bucket.objects.keys()]).toEqual(['foreman-files/7/user-ada/fm-general/voice/note.m4a'])
+        const res = await callRoute(POST, mobileApi.uploadForemanFile, { query: { sessionId: 'fm-general', name: 'note.m4a', size: String(voiceNote.byteLength), dir: 'chat-uploads' }, body: voiceNote })
+        expect(await expectContract(mobileApi.uploadForemanFile, res)).toEqual({ path: 'chat-uploads/note.m4a' })
+        expect(engine.uploadFileStream).toHaveBeenCalledWith(expect.objectContaining({ apiKey: 'key' }), `/agents/${FOREMAN_AGENT_ID}/files`, expect.objectContaining({ name: 'note.m4a', dir: 'chat-uploads', size: voiceNote.byteLength }))
     })
 
     it('reads an attachment back', async () => {
-        bucket.objects.set('foreman-files/7/user-ada/fm-general/voice/note.m4a', new Blob([voiceNote], { type: 'application/octet-stream' }))
+        engine.fetchRawFile.mockResolvedValue(new Response(voiceNote, { status: 200, headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': String(voiceNote.byteLength), 'Accept-Ranges': 'bytes' } }))
         const { GET } = await import('@/app/api/foreman/files/raw/route')
-        const res = await callRoute(GET, mobileApi.readForemanFile, { query: { sessionId: 'fm-general', path: 'voice/note.m4a' } })
+        const res = await callRoute(GET, mobileApi.readForemanFile, { query: { sessionId: 'fm-general', path: 'chat-uploads/note.m4a' } })
         expect(await expectContract(mobileApi.readForemanFile, res)).toEqual(voiceNote)
         expect(res.headers.get('content-type')).toBe('audio/mp4')
+        expect(engine.fetchRawFile).toHaveBeenCalledWith(expect.anything(), `/agents/${FOREMAN_AGENT_ID}/files`, 'chat-uploads/note.m4a', null)
+    })
+
+    it('hands a player the byte range it asks for', async () => {
+        engine.fetchRawFile.mockResolvedValue(new Response(voiceNote.slice(4), { status: 206, headers: { 'Content-Range': `bytes 4-11/${voiceNote.byteLength}`, 'Content-Length': '8', 'Accept-Ranges': 'bytes' } }))
+        const { GET } = await import('@/app/api/foreman/files/raw/route')
+        const res = await callRoute(GET, mobileApi.readForemanFile, { query: { sessionId: 'fm-general', path: 'chat-uploads/note.m4a' }, headers: { range: 'bytes=4-' } })
+        expect(res.status).toBe(206)
+        expect(new Uint8Array(await res.arrayBuffer())).toEqual(voiceNote.slice(4))
+        expect(res.headers.get('content-range')).toBe(`bytes 4-11/${voiceNote.byteLength}`)
+        expect(engine.fetchRawFile).toHaveBeenCalledWith(expect.anything(), `/agents/${FOREMAN_AGENT_ID}/files`, 'chat-uploads/note.m4a', 'bytes=4-')
+    })
+
+    it('answers 404 for a file the machine does not have', async () => {
+        engine.fetchRawFile.mockResolvedValue(new Response('missing', { status: 404 }))
+        const { GET } = await import('@/app/api/foreman/files/raw/route')
+        const res = await callRoute(GET, mobileApi.readForemanFile, { query: { sessionId: 'fm-general', path: 'chat-uploads/gone.m4a' } })
+        expect(res.status).toBe(404)
+    })
+
+    it('tells the app the machine is updating when it cannot take the file yet', async () => {
+        engine.uploadFileStream.mockRejectedValue(new (await import('@/lib/engine/client')).EngineUploadError(404, 'Not found'))
+        const { POST } = await import('@/app/api/foreman/files/stream/route')
+        const res = await callRoute(POST, mobileApi.uploadForemanFile, { query: { sessionId: 'fm-general', name: 'note.m4a', size: String(voiceNote.byteLength) }, body: voiceNote })
+        expect(res.status).toBe(409)
+    })
+
+    it('refuses a session id that is not one', async () => {
+        const { GET } = await import('@/app/api/foreman/files/raw/route')
+        const res = await callRoute(GET, mobileApi.readForemanFile, { query: { sessionId: '../fm-general', path: 'chat-uploads/note.m4a' } })
+        expect(res.status).toBe(400)
+        expect(engine.fetchRawFile).not.toHaveBeenCalled()
+    })
+
+    it('refuses a path out of the folder before the machine sees it', async () => {
+        const { GET } = await import('@/app/api/foreman/files/raw/route')
+        for (const path of ['../../etc/passwd', '/etc/passwd', 'chat-uploads/%2e%2e/%2e%2e/x']) {
+            const res = await callRoute(GET, mobileApi.readForemanFile, { query: { sessionId: 'fm-general', path } })
+            expect(res.status).toBe(400)
+        }
+        expect(engine.fetchRawFile).not.toHaveBeenCalled()
     })
 })
 

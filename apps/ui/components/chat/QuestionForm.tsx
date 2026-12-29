@@ -1,7 +1,6 @@
 'use client'
 
 import { deleteFileAction } from '@/app/api/_actions/file.actions'
-import { deleteForemanFileAction } from '@/app/api/_actions/foreman-file.actions'
 import { MessageResponse } from '@/components/ai-elements/message'
 import { QuestionAttachmentStack } from '@/components/chat/QuestionAttachmentStack'
 import { useFileUploads } from '@/hooks/useFileUploads'
@@ -75,10 +74,7 @@ export function QuestionForm({ ref, target, maxFileSize = MAX_UPLOAD_FILE_BYTES,
     const discard = (entries: AttachedFile[]) => {
         for (const entry of entries) {
             const item = uploads.byId.get(entry.uploadId)
-            if (item?.status === 'done' && target) {
-                if (target.kind === 'agent') deleteFileAction(target.agentId, item.path).catch(() => {})
-                else if (target.kind === 'foreman') deleteForemanFileAction(target.sessionId, item.path).catch(() => {})
-            }
+            if (item?.status === 'done' && target?.kind === 'agent') deleteFileAction(target.agentId, item.path).catch(() => {})
             uploads.cancel(entry.uploadId)
             revokePreview(entry)
         }
