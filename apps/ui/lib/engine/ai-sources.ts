@@ -1,7 +1,7 @@
 import { BILLING_ENABLED, isLifetimePlan, rerunCreditTotalMicros, type RerunCreditColumns } from '@rerun/cloud/billing'
 import { catalogFor, modelLabel, modelPower, type CatalogModel } from '@/lib/engine/models'
 import { withCatalogUpdate } from '@/lib/engine/model-catalog'
-import type { BoxConnection, BoxConnectionsList, BoxDefault } from '@/lib/engine/types'
+import type { BoxConnection, BoxConnectionsList, BoxDefault, EngineAgentDetail } from '@/lib/engine/types'
 import type { SubscriptionProvider } from '@/lib/engine/subscription-providers'
 import { shortUntil } from '@/lib/time'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
@@ -131,6 +131,11 @@ const RERUN_FALLBACK: BoxDefault = { connectionId: RERUN_CONNECTION_ID, model: R
 // What agents with no model of their own run on: a fresh workspace has no default, and runs on Rerun.
 export function effectiveDefault(boxDefault: BoxDefault | null): BoxDefault {
     return boxDefault ?? RERUN_FALLBACK
+}
+
+// The model a coworker's runs start on: the one its engine resolved, else what the workspace runs on.
+export function coworkerMain({ resolvedConnectionId, resolvedModel }: Pick<EngineAgentDetail, 'resolvedConnectionId' | 'resolvedModel'>, boxDefault: BoxDefault | null): BoxDefault {
+    return resolvedConnectionId && resolvedModel ? { connectionId: resolvedConnectionId, model: resolvedModel } : effectiveDefault(boxDefault)
 }
 
 // `paused`: a member turned the credit off, and the hub refuses every Rerun call until it is resumed.

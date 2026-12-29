@@ -20,6 +20,8 @@ type AgentVariablesProps = {
     onReplace: (name: string, value: string) => Promise<string | null>
     onRemove: (name: string) => Promise<string | null>
     disabledReason?: string
+    // False where the screen around it already carries the title.
+    titled?: boolean
 }
 
 function ReplaceField({ name, onSubmit, onCancel }: { name: string; onSubmit: (value: string) => Promise<string | null>; onCancel: () => void }) {
@@ -69,7 +71,7 @@ function ReplaceField({ name, onSubmit, onCancel }: { name: string; onSubmit: (v
 }
 
 // The keys of a coworker's .env, names only: a pencil opens the field under its row, the bin erases it from the machine.
-export function AgentVariables({ variables, onReplace, onRemove, disabledReason }: AgentVariablesProps) {
+export function AgentVariables({ variables, onReplace, onRemove, disabledReason, titled = true }: AgentVariablesProps) {
     const t = useTranslations('agent.agentVariables')
     const locale = useLocale()
     const [editing, setEditing] = useState<string | null>(null)
@@ -81,8 +83,8 @@ export function AgentVariables({ variables, onReplace, onRemove, disabledReason 
     // app listed as connected while it no longer works.
     const lockReason = (item: AgentVariableItem) => disabledReason ?? (item.app ? t('ownedByApp', { app: item.app }) : undefined)
 
-    return (
-        <PanelSection label={t('title')} description={t('hint')}>
+    const list = (
+        <>
             {variables.length === 0 ? (
                 <p className={cn(PANEL_CARD, 'px-4 py-3 text-xs text-muted-foreground')}>{t('empty')}</p>
             ) : (
@@ -147,6 +149,13 @@ export function AgentVariables({ variables, onReplace, onRemove, disabledReason 
                     }}
                 />
             )}
+        </>
+    )
+
+    if (!titled) return <div className="flex flex-col gap-2">{list}</div>
+    return (
+        <PanelSection label={t('title')} description={t('hint')}>
+            {list}
         </PanelSection>
     )
 }

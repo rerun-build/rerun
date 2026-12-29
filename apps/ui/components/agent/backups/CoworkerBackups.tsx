@@ -29,10 +29,12 @@ export type CoworkerBackupsProps = {
     // Left out for whoever cannot edit the workspace chain: only an admin reaches AI providers.
     onOpenWorkspaceChain?: () => void
     readOnlyReason?: string
+    // False where the screen around it already carries the title.
+    titled?: boolean
 }
 
 // The whole way a run takes, from the coworker's own model down to the Rerun credit, as one path.
-export function CoworkerBackups({ connections, workspace, own, main, credit, onChange, onOpenWorkspaceChain, readOnlyReason }: CoworkerBackupsProps) {
+export function CoworkerBackups({ connections, workspace, own, main, credit, onChange, onOpenWorkspaceChain, readOnlyReason, titled = true }: CoworkerBackupsProps) {
     const t = useTranslations('agent.coworkerBackups')
     const { name: brandName } = useBrand()
     const mainName = modelName(main.connectionId, main.model, brandName, connections)
@@ -43,15 +45,8 @@ export function CoworkerBackups({ connections, workspace, own, main, credit, onC
     const addReason = readOnlyReason ?? (chain.length >= MAX_BOX_BACKUPS ? t('path.full', { max: MAX_BOX_BACKUPS }) : backupModelsLeft(connections, credit, taken) ? undefined : t('path.noneLeft'))
     const move = (index: number, by: -1 | 1) => onChange(swapBackups(chain, index, by))
 
-    return (
-        <PanelSection
-            label={t('path.title', { model: mainName })}
-            aside={
-                <Badge size="xs" tone={follows ? 'neutral' : 'brand'}>
-                    {follows ? t('workspaceChain') : t('ownChain')}
-                </Badge>
-            }
-        >
+    const path = (
+        <>
             <ol className="flex flex-col">
                 <PathStep provider={mainSource?.provider ?? 'rerun'} title={mainName} description={t('path.main')} />
                 {chain.map((step, index) => {
@@ -120,6 +115,20 @@ export function CoworkerBackups({ connections, workspace, own, main, credit, onC
                     </>
                 )}
             </div>
+        </>
+    )
+
+    if (!titled) return <div className="flex flex-col gap-3">{path}</div>
+    return (
+        <PanelSection
+            label={t('path.title', { model: mainName })}
+            aside={
+                <Badge size="xs" tone={follows ? 'neutral' : 'brand'}>
+                    {follows ? t('workspaceChain') : t('ownChain')}
+                </Badge>
+            }
+        >
+            {path}
         </PanelSection>
     )
 }
