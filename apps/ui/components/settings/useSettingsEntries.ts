@@ -57,7 +57,7 @@ export function useSettingsEntries(): SettingsEntry[] {
               window.open(billingUrl, '_blank', 'noopener,noreferrer')
           }
         : undefined
-    const billingPage = BILLING_ENABLED && !managed && !noWorkspace
+    const billingPage = features.billing && BILLING_ENABLED && !managed && !noWorkspace
 
     // A workspace without API access is offered the plan that has it, from the same entries.
     const developers = (page: 'api_keys' | 'webhooks'): EntryExtra => ({

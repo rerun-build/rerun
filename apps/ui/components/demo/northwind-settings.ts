@@ -1,15 +1,52 @@
-import { DEFAULT_ROLE_KEYS, DEFAULT_ROLE_PERMISSIONS, type MemberProfile } from '@rerun/contracts'
+import {
+    DEFAULT_AI_DATA,
+    DEFAULT_ROLE_KEYS,
+    DEFAULT_ROLE_PERMISSIONS,
+    WEBHOOK_DELIVERY_HEADER,
+    WEBHOOK_EVENT_HEADER,
+    WEBHOOK_SECRET_PREFIX,
+    WEBHOOK_SIGNATURE_HEADER,
+    type AuditEvent,
+    type MachineStorageView,
+    type MemberProfile,
+    type StoragePlace,
+    type WebhookEventType,
+} from '@rerun/contracts'
 
 import { getAccountDeletionStatusAction, getSignInMethodsAction } from '@/app/api/_actions/account.actions'
+import { loadAiDataAction, loadOffRegionAction, saveAiDataAction } from '@/app/api/_actions/ai-data.actions'
+import { createApiKeyAction, listApiKeysAction, revokeApiKeyAction } from '@/app/api/_actions/api-keys.actions'
+import { readWorkspaceAuditAction } from '@/app/api/_actions/audit.actions'
 import { listMemberProfilesAction, listWorkspaceMembersAction } from '@/app/api/_actions/members.actions'
+import { getPublishSettingsAction, updatePublishPolicyAction } from '@/app/api/_actions/publish.actions'
 import { listRolesAction } from '@/app/api/_actions/roles.actions'
+import { estimateRunAlertAction, loadRunAlertsAction, saveRunAlertsAction } from '@/app/api/_actions/run-alerts.actions'
+import { freeMachineStorageAction, readMachineStorageAction } from '@/app/api/_actions/storage.actions'
+import { getSecurityAction } from '@/app/api/_actions/two-step.actions'
 import { readWorkspaceUsageAction } from '@/app/api/_actions/usage.actions'
+import { creditSoldAppsAction } from '@/app/api/_actions/vault.actions'
+import {
+    createWebhookAction,
+    deleteWebhookAction,
+    getWebhookAction,
+    listWebhooksAction,
+    redeliverWebhookAction,
+    rotateWebhookSecretAction,
+    sendTestWebhookAction,
+    setWebhookEnabledAction,
+    updateWebhookAction,
+    type WebhookDeliveryView,
+    type WebhookDetail,
+    type WebhookView,
+} from '@/app/api/_actions/webhooks.actions'
+import { getWorkspaceDeletionStatusAction, updateWorkspaceAction } from '@/app/api/_actions/workspace.actions'
 import type { WorkspaceRoleEntry } from '@/app/api/_services/roles.service'
 import type { WorkspaceUsageRun } from '@/app/api/_services/usage.service'
 import { graphWindow, streaks, type AccountYearView, type ActivityDay } from '@/lib/account/year'
 import { answering, type DemoBackend } from '@/lib/demo/backend'
+import { browserMcpAccountUrl } from '@/lib/mcp/connect'
 
-import { AGENTS, FOREMAN_ID, FOREMAN_ROW, USER_EMAIL, USER_ID, USER_NAME, WORKSPACE } from './northwind'
+import { AGENTS, ago, FOREMAN_ID, FOREMAN_ROW, USER_EMAIL, USER_ID, USER_NAME, WORKSPACE } from './northwind'
 
 const DAY_MS = 86_400_000
 
@@ -89,6 +126,151 @@ function accountYear(): AccountYearView {
     return { year: { days, runs, hoursWorked: Math.round(runs * 0.18), activeDays: days.filter(day => day.here).length, currentStreak: current, longestStreak: longest, crew }, referral: null, cardLink: null }
 }
 
+const HOUR_MS = 3_600_000
+const gib = (count: number) => Math.round(count * 2 ** 30)
+
+const SAM = TEAMMATES[1]
+const PRIYA = TEAMMATES[2]
+const ALEX = { kind: 'member' as const, id: USER_ID, name: USER_NAME, email: USER_EMAIL, photo: null }
+const coworkerNamed = (name: string) => AGENTS.find(agent => agent.name === name) ?? AGENTS[0]
+
+// A week of the log, newest first: who joined, what was approved, what went public.
+function auditEvents(): AuditEvent[] {
+    const sales = coworkerNamed('B2B Sales Rep')
+    const content = coworkerNamed('Content Marketer')
+    const lines: Omit<AuditEvent, 'id'>[] = [
+        { at: ago(2 * HOUR_MS), action: 'actionApproved', actor: ALEX, target: 'the follow-up email to Brume', box: 'Sales', source: 'app' },
+        { at: ago(5 * HOUR_MS), action: 'pagePublished', actor: { kind: 'coworker', id: content.id, name: content.name }, target: 'December newsletter', box: 'Marketing', source: 'run' },
+        { at: ago(26 * HOUR_MS), action: 'actionDenied', actor: { kind: 'member', id: SAM.userId, name: SAM.name, email: SAM.email, photo: null }, target: 'a $240 refund to Brume', box: 'Support', source: 'mobile' },
+        { at: ago(2 * DAY_MS), action: 'vaultAppAdded', actor: ALEX, target: 'HubSpot', source: 'app' },
+        { at: ago(3 * DAY_MS), action: 'roleChanged', actor: ALEX, target: PRIYA.name, before: 'Viewer', after: 'Member', source: 'app' },
+        { at: ago(4 * DAY_MS), action: 'memberJoined', actor: { kind: 'member', id: PRIYA.userId, name: PRIYA.name, email: PRIYA.email, photo: null }, target: PRIYA.name, after: 'Viewer', source: 'app' },
+        { at: ago(4 * DAY_MS + 3 * HOUR_MS), action: 'memberInvited', actor: ALEX, target: PRIYA.email, source: 'app' },
+        { at: ago(6 * DAY_MS), action: 'soulChanged', actor: ALEX, target: sales.name, box: 'Sales', source: 'app' },
+    ]
+    return lines.map((line, index) => ({ ...line, id: `audit-${index + 1}` }))
+}
+
+const coworkerPlace = (name: string, bytes: number, grewBytes: number): StoragePlace => {
+    const agent = coworkerNamed(name)
+    return { id: `coworker:${agent.id}`, kind: 'coworker', bytes, grewBytes, coworker: { id: agent.id, name: agent.name }, largest: [], clearable: false }
+}
+
+const STORAGE: MachineStorageView = {
+    state: 'ready',
+    measuring: false,
+    canFree: true,
+    addStorage: null,
+    storage: {
+        diskBytes: gib(80),
+        usedBytes: gib(31),
+        measuredAt: ago(20 * 60_000),
+        places: [
+            coworkerPlace('Content Marketer', gib(4.2), gib(0.6)),
+            coworkerPlace('SEO Consultant', gib(2.8), gib(0.2)),
+            coworkerPlace('Recruiter', gib(1.9), gib(0.4)),
+            coworkerPlace('Bookkeeper', gib(1.1), 0),
+            { id: 'uploads', kind: 'uploads', bytes: gib(3.4), grewBytes: gib(0.3), largest: [], clearable: false },
+            { id: 'shared', kind: 'shared', bytes: gib(6.5), grewBytes: gib(0.8), largest: [], clearable: false },
+            { id: 'brain', kind: 'brain', bytes: gib(0.4), grewBytes: 0, largest: [], clearable: false },
+            { id: 'caches', kind: 'caches', bytes: gib(2.7), grewBytes: gib(0.5), largest: [], clearable: true },
+            { id: 'logs', kind: 'logs', bytes: gib(0.6), grewBytes: 0, largest: [], clearable: true },
+            { id: 'system', kind: 'system', bytes: gib(7.4), grewBytes: 0, largest: [], clearable: false },
+        ],
+    },
+}
+
+const DONE = { ok: true as const }
+
+const CRM_WEBHOOK: WebhookView = {
+    id: 'webhook-crm',
+    name: 'CRM sync',
+    url: 'https://hooks.northwind.example/rerun',
+    events: ['run.completed', 'approval.approved'],
+    agentIds: null,
+    enabled: true,
+    health: 'ok',
+    lastDelivery: { status: 'delivered', code: 200, attemptedAt: ago(2 * HOUR_MS), nextAttemptAt: null },
+}
+
+function delivery(index: number, type: WebhookEventType, coworker: string, at: string, status: 'delivered' | 'failed', code: number): WebhookDeliveryView {
+    const id = `delivery-${index}`
+    const eventId = `event-${index}`
+    const payload = { id: eventId, type, createdAt: at, workspace: { id: String(WORKSPACE.id), name: WORKSPACE.name }, coworker: { id: coworkerNamed(coworker).id, name: coworker } }
+    const headers = ['POST /rerun', 'Content-Type: application/json', `${WEBHOOK_EVENT_HEADER}: ${type}`, `${WEBHOOK_DELIVERY_HEADER}: ${id}`, `${WEBHOOK_SIGNATURE_HEADER}: t=…,v1=4f1c0a…9e2b`].join('\n')
+    return { id, eventId, type, coworkerName: coworker, status, code, attempt: 1, durationMs: status === 'delivered' ? 180 : 2_400, nextAttemptAt: null, createdAt: at, headers, payload: JSON.stringify(payload, null, 2) }
+}
+
+const CRM_SECRET = `${WEBHOOK_SECRET_PREFIX}northwindDemoSigningSecret`
+
+const CRM_WEBHOOK_DETAIL: WebhookDetail = {
+    ...CRM_WEBHOOK,
+    secret: CRM_SECRET,
+    deliveries: [
+        delivery(3, 'run.completed', 'B2B Sales Rep', ago(2 * HOUR_MS), 'delivered', 200),
+        delivery(2, 'approval.approved', 'Customer Support', ago(26 * HOUR_MS), 'delivered', 200),
+        delivery(1, 'run.completed', 'Bookkeeper', ago(3 * DAY_MS), 'failed', 500),
+    ],
+}
+
+// The demo answers what a page reads as it opens; a write answers that it went through and changes nothing.
+const PAGE_ACTIONS: DemoBackend['actions'] = [
+    answering(getPublishSettingsAction, () => ({ policy: 'people' as const, publicLinks: 3, invitesAvailable: true })),
+    answering(getWorkspaceDeletionStatusAction, () => ({ ok: true as const, blocked: null, lifetime: false })),
+    answering(loadAiDataAction, () => ({
+        ok: true as const,
+        view: { settings: DEFAULT_AI_DATA, lockedBy: null, machine: { id: 'de', country: 'DE', city: 'Falkenstein', timeZone: 'Europe/Berlin', continent: 'europe' as const } },
+    })),
+    answering(loadOffRegionAction, () => ({})),
+    answering(readMachineStorageAction, () => STORAGE),
+    answering(freeMachineStorageAction, () => STORAGE),
+    answering(listApiKeysAction, () => ({
+        ok: true as const,
+        keys: [
+            { id: 'key-zapier', name: 'Zapier', keyPrefix: 'rk_4fQ2', type: 'full' as const, createdBy: USER_NAME, lastUsedAt: ago(3 * HOUR_MS), createdAt: ago(21 * DAY_MS) },
+            { id: 'key-dashboard', name: 'Reporting dashboard', keyPrefix: 'rk_9xLm', type: 'read_only' as const, createdBy: SAM.name, lastUsedAt: ago(2 * DAY_MS), createdAt: ago(35 * DAY_MS) },
+        ],
+        mcpUrl: browserMcpAccountUrl(),
+        entitled: true,
+    })),
+    answering(listWebhooksAction, () => ({ ok: true as const, webhooks: [CRM_WEBHOOK] })),
+    answering(getWebhookAction, () => ({ ok: true as const, webhook: CRM_WEBHOOK_DETAIL })),
+    answering(loadRunAlertsAction, () => ({
+        ok: true as const,
+        alerts: [
+            { id: 'alert-failures', kind: 'failures' as const, agentIds: [], threshold: 3, windowHours: 24 as const, enabled: true, email: true },
+            { id: 'alert-approvals', kind: 'approvals' as const, agentIds: [], threshold: 4, windowHours: 24 as const, enabled: true, email: false },
+        ],
+        fired: {},
+    })),
+    answering(estimateRunAlertAction, () => ({ count: 1 })),
+    answering(readWorkspaceAuditAction, ({ from, to }) => ({ ok: true as const, events: auditEvents().filter(event => event.at >= from && event.at <= to), truncated: false })),
+    answering(getSecurityAction, () => ({
+        ok: true as const,
+        security: {
+            app: null,
+            passkeys: [],
+            backupCodesLeft: null,
+            sessions: [{ id: 'session-mac', device: { app: 'browser' as const, browser: 'Chrome' as const, os: 'macOS' as const, phone: false }, signedInAt: ago(9 * DAY_MS), lastActiveAt: ago(60_000), activeNow: true, current: true }],
+        },
+        codes: null,
+    })),
+    answering(creditSoldAppsAction, () => ({ ok: true as const, result: [] })),
+    answering(updateWorkspaceAction, () => DONE),
+    answering(updatePublishPolicyAction, () => ({ ok: true as const, closed: 0 })),
+    answering(saveAiDataAction, () => DONE),
+    answering(saveRunAlertsAction, () => DONE),
+    answering(createApiKeyAction, () => ({ ok: true as const, key: 'rk_demo_northwind' })),
+    answering(revokeApiKeyAction, () => DONE),
+    answering(createWebhookAction, () => ({ ok: true as const, id: CRM_WEBHOOK.id })),
+    answering(updateWebhookAction, () => DONE),
+    answering(setWebhookEnabledAction, () => DONE),
+    answering(deleteWebhookAction, () => DONE),
+    answering(rotateWebhookSecretAction, () => ({ ok: true as const, secret: CRM_SECRET })),
+    answering(sendTestWebhookAction, () => DONE),
+    answering(redeliverWebhookAction, () => DONE),
+]
+
 export const SETTINGS_ROUTES: DemoBackend['routes'] = {
     '/api/account/year': accountYear,
 }
@@ -106,4 +288,5 @@ export const SETTINGS_ACTIONS: DemoBackend['actions'] = [
     answering(listMemberProfilesAction, () => PROFILES),
     answering(getSignInMethodsAction, () => ({ ok: true as const, methods: { email: USER_EMAIL, oauth: { google: { email: USER_EMAIL, canDisconnect: true }, apple: null }, phone: null } })),
     answering(getAccountDeletionStatusAction, () => ({ ok: true as const, blockers: [] })),
+    ...PAGE_ACTIONS,
 ]

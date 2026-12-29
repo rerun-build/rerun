@@ -31,9 +31,9 @@ useAgentPresetStore.setState({ presets: Object.fromEntries(AGENTS.map(agent => [
 // The coworker the site points at: the one waiting for an approval.
 const FEATURED = AGENTS.find(agent => agent.name === 'B2B Sales Rep') ?? AGENTS[0]
 
-// What the demo leaves out: the coworker's computer (its thumbnail reaches the machine) and what
-// creates or deletes a coworker.
-const DEMO_FEATURES = { ...FULL_ACCESS, computer: false, createCoworkers: false }
+// What the demo leaves out: the coworker's computer (its thumbnail reaches the machine), what
+// creates or deletes a coworker, and Billing, whose every button sells through Stripe.
+const DEMO_FEATURES = { ...FULL_ACCESS, billing: false, computer: false, createCoworkers: false }
 
 const SESSION = {
     access_token: 'demo',
