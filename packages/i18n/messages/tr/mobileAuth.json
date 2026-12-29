@@ -39,6 +39,25 @@
         "differentNumber": "Başka bir numara kullan",
         "differentEmail": "Başka bir e-posta kullan"
     },
+    "password": {
+        "use": "Şifreyle giriş yap",
+        "label": "Şifre",
+        "signIn": "Giriş yap",
+        "forgot": "Şifrenizi mi unuttunuz?",
+        "useCode": "E-postayla kod gönder",
+        "newTitle": "Yeni bir şifre belirleyin",
+        "new": "Yeni şifre",
+        "save": "Kaydet ve devam et",
+        "tooShort": "En az {min} karakter kullanın",
+        "tooLong": "En fazla {max} karakter kullanın",
+        "notSaved": {
+            "title": "Şifre kaydedilmedi",
+            "two_step": "İki adımlı doğrulamayı tamamlayın, ardından şifrenizi web'de Ayarlar › Güvenlik bölümünden belirleyin.",
+            "same_password": "Bu zaten şifreniz.",
+            "weak_password": "Bu şifre çok kolay tahmin edilir. Başka bir şifre seçmek için yeniden \"Şifrenizi mi unuttunuz?\" seçeneğini kullanın.",
+            "unavailable": "Hesabınız için şifre kullanılamıyor. Bir kodla giriş yapın."
+        }
+    },
     "country": {
         "search": "Ara",
         "searchLabel": "Ülke ara"
@@ -83,6 +102,12 @@
         "passkey": {
             "refused": "Bu geçiş anahtarı burada oturum açamaz. Başka bir yöntemle giriş yapın, ardından geçiş anahtarlarınızı web'den kontrol edin.",
             "too_many": "Çok fazla deneme. Birkaç dakika bekleyip tekrar deneyin."
+        },
+        "password": {
+            "wrong_password": "E-posta veya şifre yanlış.",
+            "wrong_code": "Bu kod yanlış ya da süresi dolmuş. Geri dönüp yeni bir kod isteyin.",
+            "unavailable": "Burada şifreyle giriş yapılamıyor. E-postayla kod isteyin.",
+            "too_many": "Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar deneyin."
         }
     },
     "consent": {

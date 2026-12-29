@@ -5,7 +5,7 @@ import { hubForemanSideQuestionRequestSchema, hubSideQuestionRequestSchema, side
 import { antigravitySignInFinishInputSchema, antigravitySignInStartSchema } from './antigravity.js'
 import { microsoftSignInPollInputSchema, microsoftSignInStartInputSchema, microsoftSignInStartSchema, microsoftSignInStatusSchema } from './microsoft.js'
 import { agentKeysListSchema, createCoworkerSchema, createdCoworkerSchema, updateAgentKeysSchema, updateCoworkerSchema } from './agent.js'
-import { accountDeletionStatusSchema, appSessionSchema, backupCodeRequestSchema, deleteAccountRequestSchema, emailCodePreparedSchema, emailCodeRequestSchema, passkeyAloneSignInRequestSchema, passkeyOptionsSchema, passkeySignInRequestSchema, phoneCodeRequestSchema, phoneCodeSentSchema, phoneSignInRequestSchema, raisedSessionSchema, signInRefusalSchema } from './app-auth.js'
+import { accountDeletionStatusSchema, appSessionSchema, backupCodeRequestSchema, deleteAccountRequestSchema, emailCodePreparedSchema, emailCodeRequestSchema, passkeyAloneSignInRequestSchema, passwordResetRequestSchema, passwordResetSchema, passwordSignInRequestSchema, passkeyOptionsSchema, passkeySignInRequestSchema, phoneCodeRequestSchema, phoneCodeSentSchema, phoneSignInRequestSchema, raisedSessionSchema, signInRefusalSchema } from './app-auth.js'
 import { agentViewSchema, boardAgentSchema, boxSchema, coworkerEmailLevelPatchSchema, coworkerEmailViewSchema, workspaceSummarySchema } from './board.js'
 import { coworkerAddressAvailabilitySchema, coworkerAddressQuerySchema } from './coworker-address.js'
 import { clientConfigSchema } from './client.js'
@@ -256,6 +256,8 @@ export const mobileApi = {
     signInWithPasskey: hubEndpoint({ method: 'POST', path: '/api/v1/auth/two-step/passkey', body: passkeySignInRequestSchema, response: raisedSessionSchema, errors: { 400: hubErrorSchema, 401: hubErrorSchema, 429: hubErrorSchema } }),
     passkeyAloneOptions: hubEndpoint({ method: 'POST', path: '/api/v1/auth/passkey/options', response: passkeyOptionsSchema }),
     signInWithPasskeyAlone: hubEndpoint({ method: 'POST', path: '/api/v1/auth/passkey/session', body: passkeyAloneSignInRequestSchema, response: raisedSessionSchema, errors: { 400: hubErrorSchema, 429: hubErrorSchema } }),
+    signInWithPassword: hubEndpoint({ method: 'POST', path: '/api/v1/auth/password/session', body: passwordSignInRequestSchema, response: raisedSessionSchema, errors: SIGN_IN_REFUSALS }),
+    resetPassword: hubEndpoint({ method: 'POST', path: '/api/v1/auth/password/reset', body: passwordResetRequestSchema, response: passwordResetSchema, errors: SIGN_IN_REFUSALS }),
 
     getMe: hubEndpoint({ method: 'GET', path: '/api/v1/me', response: meSchema, errors: { 403: hubErrorSchema, 404: hubErrorSchema } }),
     listWorkspaces: hubEndpoint({ method: 'GET', path: '/api/v1/workspaces', response: z.array(workspaceSummarySchema) }),

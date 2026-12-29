@@ -1,6 +1,6 @@
-import { looksLikeEmail, reachableChannels, type PhoneChannel } from '@rerun/contracts'
+import { bestEffort, looksLikeEmail, reachableChannels, type PhoneChannel } from '@rerun/contracts'
 import { formatDuration } from '@rerun/i18n/format'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocale, useTranslations } from 'use-intl'
 
 import { useSignInFlow } from '@/components/auth/SignInFlow'
@@ -8,9 +8,11 @@ import { signInWithApple } from '@/auth/apple'
 import { passkeyDomain, signInWithPasskeyAlone } from '@/auth/second-step'
 import { signInWithGoogle } from '@/auth/google'
 import { SignInError } from '@/auth/sign-in'
+import { fetchClientConfig } from '@/api/client-config'
 import { sendTrackedEmailCode, sendTrackedPhoneCode } from '@/components/auth/code-send'
 import { track } from '@/lib/analytics'
 import { isPossibleNumber } from '@/lib/phone'
+import { onCustomServer } from '@/config/environment'
 
 const SEND_BY_KEYS = { whatsapp: 'phone.sendByWhatsapp', sms: 'phone.sendBySms' } as const
 
@@ -74,7 +76,8 @@ export function usePhoneCode() {
     return { channels, send, sending, error, clearError: () => setError(null) }
 }
 
-export function useEmailCode() {
+// `forgotPassword`: the code then goes with a new password rather than open the session itself.
+export function useEmailCode({ forgotPassword = false }: { forgotPassword?: boolean } = {}) {
     const { email, goTo, setThinking } = useSignInFlow()
     const t = useTranslations('mobileAuth')
     const errorText = useSignInErrorText()
@@ -89,7 +92,7 @@ export function useEmailCode() {
         setError(null)
         try {
             await sendTrackedEmailCode(email.trim())
-            goTo({ name: 'code', method: 'email' })
+            goTo({ name: 'code', method: 'email', forgotPassword })
         } catch (failure) {
             setError(errorText(failure))
         } finally {
@@ -99,6 +102,24 @@ export function useEmailCode() {
     }
 
     return { send, sending, error, clearError: () => setError(null) }
+}
+
+// Only an organization's server offers a password, and only while it allows one: read each time the step
+// opens, never kept from when the server was connected. Nothing shows until the server answers.
+export function usePasswordOffered(): boolean {
+    const [offered, setOffered] = useState(false)
+    useEffect(() => {
+        if (!onCustomServer) return
+        let live = true
+        bestEffort(
+            fetchClientConfig().then(config => live && setOffered(config.signIn?.password === true)),
+            'mobile.signIn.passwordOffered',
+        )
+        return () => {
+            live = false
+        }
+    }, [])
+    return offered
 }
 
 // Once the session opens, the root layout swaps the sign-in screens for the app on its own.

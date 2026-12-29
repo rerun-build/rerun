@@ -1,5 +1,7 @@
 import { apiRoute } from '@/app/api/v1/_lib/api-route'
 import { appPlatformOf } from '@/app/api/v1/_lib/client-platform'
+import { requestSite } from '@/lib/brand/request-site'
+import { passwordSignInAllowed } from '@rerun/cloud/organizations.server'
 import { mobileApi, type ClientConfig, type ClientPlatform, type ClientServer } from '@rerun/contracts'
 
 export const dynamic = 'force-dynamic'
@@ -38,4 +40,10 @@ function serverOf(req: Request): ClientServer | undefined {
     return { supabaseUrl: supabaseUrlSeenFrom(req, supabaseUrl), supabasePublishableKey }
 }
 
-export const GET = apiRoute(mobileApi.getClientConfig, { auth: 'public' }, async ({ req }): Promise<ClientConfig> => ({ minBuild: minBuildOf(appPlatformOf(req)), server: serverOf(req) }))
+// An organization's server that lets its clients sign in with a password too (RER-1878).
+async function passwordOffered(): Promise<boolean> {
+    const site = await requestSite()
+    return site.kind === 'organization' && !site.suspended && (await passwordSignInAllowed(site.organizationId))
+}
+
+export const GET = apiRoute(mobileApi.getClientConfig, { auth: 'public' }, async ({ req }): Promise<ClientConfig> => ({ minBuild: minBuildOf(appPlatformOf(req)), server: serverOf(req), signIn: { password: await passwordOffered() } }))

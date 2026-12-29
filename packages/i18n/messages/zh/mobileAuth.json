@@ -39,6 +39,25 @@
         "differentNumber": "使用其他号码",
         "differentEmail": "使用其他邮箱"
     },
+    "password": {
+        "use": "使用密码登录",
+        "label": "密码",
+        "signIn": "登录",
+        "forgot": "忘记密码？",
+        "useCode": "改用邮件验证码",
+        "newTitle": "设置新密码",
+        "new": "新密码",
+        "save": "保存并继续",
+        "tooShort": "至少使用 {min} 个字符",
+        "tooLong": "最多使用 {max} 个字符",
+        "notSaved": {
+            "title": "密码未保存",
+            "two_step": "请先完成两步验证，然后在网页版的“设置 › 安全”中设置密码。",
+            "same_password": "这已经是你的密码了。",
+            "weak_password": "这个密码太容易被猜到。请再次使用“忘记密码？”选择另一个。",
+            "unavailable": "你的账号无法使用密码，请使用验证码登录。"
+        }
+    },
     "country": {
         "search": "搜索",
         "searchLabel": "搜索国家或地区"
@@ -83,6 +102,12 @@
         "passkey": {
             "refused": "此通行密钥无法在这里登录。请使用其他方式登录，然后在网页端检查您的通行密钥。",
             "too_many": "尝试次数过多。请等待几分钟后再试。"
+        },
+        "password": {
+            "wrong_password": "邮箱或密码错误。",
+            "wrong_code": "验证码错误或已过期。请返回并重新获取。",
+            "unavailable": "此处无法使用密码登录。请改用邮件验证码。",
+            "too_many": "尝试次数过多，请几分钟后重试。"
         }
     },
     "consent": {

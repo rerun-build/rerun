@@ -39,6 +39,25 @@
         "differentNumber": "Usar outro número",
         "differentEmail": "Usar outro e-mail"
     },
+    "password": {
+        "use": "Entrar com senha",
+        "label": "Senha",
+        "signIn": "Entrar",
+        "forgot": "Esqueceu a senha?",
+        "useCode": "Receber um código por e-mail",
+        "newTitle": "Escolha uma nova senha",
+        "new": "Nova senha",
+        "save": "Salvar e continuar",
+        "tooShort": "Use pelo menos {min} caracteres",
+        "tooLong": "Use no máximo {max} caracteres",
+        "notSaved": {
+            "title": "Senha não salva",
+            "two_step": "Conclua a verificação em duas etapas e depois defina sua senha em Configurações › Segurança na web.",
+            "same_password": "Esta já é sua senha.",
+            "weak_password": "Esta senha é fácil demais de adivinhar. Use “Esqueceu a senha?” de novo para escolher outra.",
+            "unavailable": "Não há senha disponível para sua conta. Entre com um código."
+        }
+    },
     "country": {
         "search": "Pesquisar",
         "searchLabel": "Pesquisar países"
@@ -83,6 +102,12 @@
         "passkey": {
             "refused": "Esta chave de acesso não pode fazer seu login aqui. Entre de outra forma e depois confira suas chaves de acesso na web.",
             "too_many": "Muitas tentativas. Aguarde alguns minutos e tente de novo."
+        },
+        "password": {
+            "wrong_password": "E-mail ou senha incorretos.",
+            "wrong_code": "Este código está errado ou expirou. Volte e peça um novo.",
+            "unavailable": "O login com senha não está disponível aqui. Peça um código por e-mail.",
+            "too_many": "Tentativas demais. Tente de novo em alguns minutos."
         }
     },
     "consent": {

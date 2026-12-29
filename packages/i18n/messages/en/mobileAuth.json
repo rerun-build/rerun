@@ -39,6 +39,25 @@
         "differentNumber": "Use a different number",
         "differentEmail": "Use a different email"
     },
+    "password": {
+        "use": "Sign in with a password",
+        "label": "Password",
+        "signIn": "Sign in",
+        "forgot": "Forgot password?",
+        "useCode": "Email me a code instead",
+        "newTitle": "Choose a new password",
+        "new": "New password",
+        "save": "Save and continue",
+        "tooShort": "Use at least {min} characters",
+        "tooLong": "Use at most {max} characters",
+        "notSaved": {
+            "title": "Password not saved",
+            "two_step": "Finish two-step verification, then set your password in Settings › Security on the web.",
+            "same_password": "This is already your password.",
+            "weak_password": "This password is too easy to guess. Use Forgot password? again to choose another one.",
+            "unavailable": "A password is not available for your account. Sign in with a code."
+        }
+    },
     "country": {
         "search": "Search",
         "searchLabel": "Search countries"
@@ -83,6 +102,12 @@
         "passkey": {
             "refused": "This passkey cannot sign you in here. Sign in another way, then check your passkeys on the web.",
             "too_many": "Too many tries. Wait a few minutes, then try again."
+        },
+        "password": {
+            "wrong_password": "Wrong email or password.",
+            "wrong_code": "This code is wrong or has expired. Go back and ask for a new one.",
+            "unavailable": "Password sign-in is not available here. Email me a code instead.",
+            "too_many": "Too many attempts. Try again in a few minutes."
         }
     },
     "consent": {
@@ -104,7 +129,10 @@
         "start.useCloud": "Link that leaves a self-hosted server and goes back to Rerun Cloud.",
         "server.address": "VoiceOver label of the field where the person types the address of their Rerun server.",
         "secondStep.code.title": "Second step of the sign-in on an account with two-step verification, after the email, phone, Google or Apple.",
-        "secondStep.backup.placeholder": "The shape of a backup code: 4 characters, a dash, 4 characters. Keep it as is."
+        "secondStep.backup.placeholder": "The shape of a backup code: 4 characters, a dash, 4 characters. Keep it as is.",
+        "password.tooShort": "{min} is a number of characters.",
+        "password.tooLong": "{max} is a number of characters.",
+        "password.use": "Link and title of the sign-in step on an organization's own server that allows passwords."
     },
     "server": {
         "title": "Your Rerun server",

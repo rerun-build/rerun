@@ -32,8 +32,13 @@ export type ClientServer = z.infer<typeof clientServerSchema>
 
 // A binary older than minBuild cannot follow the hub any more and must be updated from its store. The
 // hub answers with the minimum of the platform the `x-rerun-client` header names.
+// How a phone signs in to this hub besides the email code. Optional because hubs from before
+// passwords on an organization's server do not send it (RER-1878).
+export const clientSignInSchema = z.object({ password: z.boolean() })
+
 export const clientConfigSchema = z.object({
     minBuild: z.number().int().nonnegative(),
     server: clientServerSchema.optional(),
+    signIn: clientSignInSchema.optional(),
 })
 export type ClientConfig = z.infer<typeof clientConfigSchema>

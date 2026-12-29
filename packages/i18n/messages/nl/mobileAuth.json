@@ -39,6 +39,25 @@
         "differentNumber": "Ander nummer gebruiken",
         "differentEmail": "Ander e-mailadres gebruiken"
     },
+    "password": {
+        "use": "Inloggen met wachtwoord",
+        "label": "Wachtwoord",
+        "signIn": "Inloggen",
+        "forgot": "Wachtwoord vergeten?",
+        "useCode": "Mail me liever een code",
+        "newTitle": "Kies een nieuw wachtwoord",
+        "new": "Nieuw wachtwoord",
+        "save": "Opslaan en doorgaan",
+        "tooShort": "Gebruik minimaal {min} tekens",
+        "tooLong": "Gebruik maximaal {max} tekens",
+        "notSaved": {
+            "title": "Wachtwoord niet opgeslagen",
+            "two_step": "Rond de verificatie in twee stappen af en stel daarna je wachtwoord in via Instellingen › Beveiliging op het web.",
+            "same_password": "Dit is al je wachtwoord.",
+            "weak_password": "Dit wachtwoord is te makkelijk te raden. Gebruik opnieuw ‘Wachtwoord vergeten?’ om een ander te kiezen.",
+            "unavailable": "Er is geen wachtwoord beschikbaar voor je account. Log in met een code."
+        }
+    },
     "country": {
         "search": "Zoeken",
         "searchLabel": "Landen zoeken"
@@ -83,6 +102,12 @@
         "passkey": {
             "refused": "Met deze passkey kun je hier niet inloggen. Log op een andere manier in en check daarna je passkeys op het web.",
             "too_many": "Te veel pogingen. Wacht een paar minuten en probeer het dan opnieuw."
+        },
+        "password": {
+            "wrong_password": "Onjuist e-mailadres of wachtwoord.",
+            "wrong_code": "Deze code is onjuist of verlopen. Ga terug en vraag een nieuwe aan.",
+            "unavailable": "Inloggen met een wachtwoord kan hier niet. Laat je een code mailen.",
+            "too_many": "Te veel pogingen. Probeer het over een paar minuten opnieuw."
         }
     },
     "consent": {

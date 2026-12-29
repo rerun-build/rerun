@@ -8,6 +8,8 @@ import { AuthBoard } from '@/components/auth/AuthBoard'
 import { useSignInFlow } from '@/components/auth/SignInFlow'
 import { CodeStep } from '@/components/auth/steps/CodeStep'
 import { EmailStep } from '@/components/auth/steps/EmailStep'
+import { NewPasswordStep } from '@/components/auth/steps/NewPasswordStep'
+import { PasswordStep } from '@/components/auth/steps/PasswordStep'
 import { PhoneStep } from '@/components/auth/steps/PhoneStep'
 import { ServerStep } from '@/components/auth/steps/ServerStep'
 import { StartStep, type StartLayout } from '@/components/auth/steps/StartStep'
@@ -81,7 +83,7 @@ export function SignInSheet({ startLayout = 'phone-first' }: { startLayout?: Sta
 
     const sheetHeight = Math.min(restingContent, windowHeight - topRoom - paddingTop - paddingBottom) + paddingTop + paddingBottom
     const boardHeight = windowHeight - sheetHeight + radius.xl
-    const stepKey = step.name === 'code' ? `code-${step.method}` : step.name
+    const stepKey = step.name === 'code' ? `code-${step.method}${step.method === 'email' && step.forgotPassword ? '-forgot' : ''}` : step.name
 
     return (
         <View style={{ flex: 1, backgroundColor: theme.background }}>
@@ -123,6 +125,8 @@ export function SignInSheet({ startLayout = 'phone-first' }: { startLayout?: Sta
                                 {step.name === 'email' && <EmailStep />}
                                 {step.name === 'server' && <ServerStep />}
                                 {step.name === 'code' && <CodeStep step={step} />}
+                                {step.name === 'password' && <PasswordStep />}
+                                {step.name === 'new-password' && <NewPasswordStep code={step.code} />}
                             </Animated.View>
                         </View>
                     </ScrollView>

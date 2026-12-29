@@ -1,48 +1,37 @@
-import { useState } from 'react'
-import { TextInput } from 'react-native'
+import { View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
-import { FIELD_HEIGHT, FIELD_RADIUS } from '@/components/auth/PhoneField'
+import { AuthField } from '@/components/auth/AuthField'
 import { useSignInFlow } from '@/components/auth/SignInFlow'
 import { StepTitle } from '@/components/auth/steps/StepTitle'
-import { useEmailCode } from '@/components/auth/useSignInActions'
+import { TextLink } from '@/components/auth/TextLink'
+import { useEmailCode, usePasswordOffered } from '@/components/auth/useSignInActions'
 import { AppText } from '@/components/ui/AppText'
 import { Button } from '@/components/ui/Button'
-import { fieldOutline } from '@/theme/field'
-import { useTheme } from '@/theme/theme'
-import { fonts, spacing } from '@/theme/tokens'
+import { spacing } from '@/theme/tokens'
 
 export function EmailStep() {
-    const theme = useTheme()
-    const [focused, setFocused] = useState(false)
-    const { email, setEmail } = useSignInFlow()
+    const { email, setEmail, goTo } = useSignInFlow()
     const { send, sending, error, clearError } = useEmailCode()
+    const passwordOffered = usePasswordOffered()
     const t = useTranslations('mobileAuth')
 
     return (
         <>
             <StepTitle title={t('email.title')} />
-            <TextInput
+            <AuthField
+                kind="email"
+                label={t('email.label')}
                 value={email}
                 onChangeText={text => {
                     setEmail(text)
                     clearError()
                 }}
-                onSubmitEditing={send}
+                onSubmit={send}
                 placeholder={t('email.placeholder')}
-                placeholderTextColor={theme.mutedForeground}
-                keyboardType="email-address"
-                textContentType="emailAddress"
-                autoComplete="email"
-                autoCapitalize="none"
-                autoCorrect={false}
+                invalid={!!error}
                 autoFocus
                 returnKeyType="send"
-                accessibilityLabel={t('email.label')}
-                onFocus={() => setFocused(true)}
-                onBlur={() => setFocused(false)}
-                maxFontSizeMultiplier={1.3}
-                style={{ height: FIELD_HEIGHT, paddingHorizontal: spacing.lg, borderRadius: FIELD_RADIUS, borderCurve: 'continuous', ...fieldOutline(theme, { focused, invalid: !!error }), backgroundColor: theme.card, fontFamily: fonts.regular, fontSize: 17, color: theme.foreground }}
             />
             {error && (
                 <AppText variant="footnote" tone="destructive">
@@ -50,6 +39,11 @@ export function EmailStep() {
                 </AppText>
             )}
             <Button label={t('email.send')} size="lg" loading={sending} disabled={!email.trim()} onPress={send} />
+            {passwordOffered && (
+                <View style={{ alignItems: 'center', marginTop: spacing.xs }}>
+                    <TextLink label={t('password.use')} onPress={() => goTo({ name: 'password' })} />
+                </View>
+            )}
         </>
     )
 }

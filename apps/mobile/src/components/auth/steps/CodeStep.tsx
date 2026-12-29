@@ -23,7 +23,7 @@ const SWITCH_AFTER_SECONDS = 20
 const CHANNEL_NAMES: Record<PhoneChannel, string> = { whatsapp: 'WhatsApp', sms: 'SMS' }
 
 export function CodeStep({ step }: { step: Extract<SignInStep, { name: 'code' }> }) {
-    const { country, phone, email, back, setThinking } = useSignInFlow()
+    const { country, phone, email, back, goTo, setThinking } = useSignInFlow()
     const t = useTranslations('mobileAuth')
     const errorText = useSignInErrorText()
     const byPhone = step.method === 'phone'
@@ -40,6 +40,7 @@ export function CodeStep({ step }: { step: Extract<SignInStep, { name: 'code' }>
 
     // Once the session opens, the root layout swaps the sign-in screens for the app on its own.
     const verify = async (value: string) => {
+        if (step.method === 'email' && step.forgotPassword) return goTo({ name: 'new-password', code: value })
         setVerifying(true)
         setThinking(true)
         setError(null)

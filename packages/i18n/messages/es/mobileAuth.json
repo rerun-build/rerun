@@ -39,6 +39,25 @@
         "differentNumber": "Usar otro número",
         "differentEmail": "Usar otro correo"
     },
+    "password": {
+        "use": "Iniciar sesión con contraseña",
+        "label": "Contraseña",
+        "signIn": "Iniciar sesión",
+        "forgot": "¿Olvidaste tu contraseña?",
+        "useCode": "Enviarme un código por email",
+        "newTitle": "Elige una nueva contraseña",
+        "new": "Nueva contraseña",
+        "save": "Guardar y continuar",
+        "tooShort": "Usa al menos {min} caracteres",
+        "tooLong": "Usa como máximo {max} caracteres",
+        "notSaved": {
+            "title": "Contraseña no guardada",
+            "two_step": "Completa la verificación en dos pasos y luego define tu contraseña en Ajustes › Seguridad en la web.",
+            "same_password": "Esta ya es tu contraseña.",
+            "weak_password": "Esta contraseña es demasiado fácil de adivinar. Usa de nuevo «¿Olvidaste tu contraseña?» para elegir otra.",
+            "unavailable": "No hay contraseña disponible para tu cuenta. Inicia sesión con un código."
+        }
+    },
     "country": {
         "search": "Buscar",
         "searchLabel": "Buscar países"
@@ -83,6 +102,12 @@
         "passkey": {
             "refused": "Esta llave de acceso no puede iniciar tu sesión aquí. Inicia sesión de otra forma y luego revisa tus llaves de acceso en la web.",
             "too_many": "Demasiados intentos. Espera unos minutos y vuelve a intentarlo."
+        },
+        "password": {
+            "wrong_password": "Email o contraseña incorrectos.",
+            "wrong_code": "Este código es incorrecto o ha caducado. Vuelve atrás y pide uno nuevo.",
+            "unavailable": "El inicio de sesión con contraseña no está disponible aquí. Pide un código por email.",
+            "too_many": "Demasiados intentos. Inténtalo de nuevo en unos minutos."
         }
     },
     "consent": {

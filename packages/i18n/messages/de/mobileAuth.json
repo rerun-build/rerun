@@ -39,6 +39,25 @@
         "differentNumber": "Andere Nummer verwenden",
         "differentEmail": "Andere E-Mail verwenden"
     },
+    "password": {
+        "use": "Mit Passwort anmelden",
+        "label": "Passwort",
+        "signIn": "Anmelden",
+        "forgot": "Passwort vergessen?",
+        "useCode": "Code per E-Mail senden",
+        "newTitle": "Wähle ein neues Passwort",
+        "new": "Neues Passwort",
+        "save": "Speichern und weiter",
+        "tooShort": "Mindestens {min} Zeichen verwenden",
+        "tooLong": "Höchstens {max} Zeichen verwenden",
+        "notSaved": {
+            "title": "Passwort nicht gespeichert",
+            "two_step": "Schließe die Bestätigung in zwei Schritten ab und lege dann dein Passwort im Web unter Einstellungen › Sicherheit fest.",
+            "same_password": "Das ist bereits dein Passwort.",
+            "weak_password": "Dieses Passwort ist zu leicht zu erraten. Nutze erneut „Passwort vergessen?“, um ein anderes zu wählen.",
+            "unavailable": "Für dein Konto ist kein Passwort verfügbar. Melde dich mit einem Code an."
+        }
+    },
     "country": {
         "search": "Suchen",
         "searchLabel": "Länder suchen"
@@ -83,6 +102,12 @@
         "passkey": {
             "refused": "Mit diesem Passkey kannst du dich hier nicht anmelden. Melde dich anders an und prüf dann deine Passkeys im Web.",
             "too_many": "Zu viele Versuche. Warte ein paar Minuten und versuch es dann erneut."
+        },
+        "password": {
+            "wrong_password": "E-Mail oder Passwort falsch.",
+            "wrong_code": "Dieser Code ist falsch oder abgelaufen. Geh zurück und fordere einen neuen an.",
+            "unavailable": "Hier gibt es keine Passwort-Anmeldung. Code per E-Mail anfordern.",
+            "too_many": "Zu viele Versuche. Versuch es in ein paar Minuten erneut."
         }
     },
     "consent": {

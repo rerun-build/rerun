@@ -39,6 +39,25 @@
         "differentNumber": "Usa un altro numero",
         "differentEmail": "Usa un'altra email"
     },
+    "password": {
+        "use": "Accedi con una password",
+        "label": "Password",
+        "signIn": "Accedi",
+        "forgot": "Password dimenticata?",
+        "useCode": "Inviami invece un codice",
+        "newTitle": "Scegli una nuova password",
+        "new": "Nuova password",
+        "save": "Salva e continua",
+        "tooShort": "Usa almeno {min} caratteri",
+        "tooLong": "Usa al massimo {max} caratteri",
+        "notSaved": {
+            "title": "Password non salvata",
+            "two_step": "Completa la verifica in due passaggi, poi imposta la password in Impostazioni › Sicurezza sul web.",
+            "same_password": "Questa è già la tua password.",
+            "weak_password": "Questa password è troppo facile da indovinare. Usa di nuovo «Password dimenticata?» per sceglierne un’altra.",
+            "unavailable": "Nessuna password disponibile per il tuo account. Accedi con un codice."
+        }
+    },
     "country": {
         "search": "Cerca",
         "searchLabel": "Cerca paesi"
@@ -83,6 +102,12 @@
         "passkey": {
             "refused": "Questa passkey non può farti accedere qui. Accedi in un altro modo, poi controlla le tue passkey sul web.",
             "too_many": "Troppi tentativi. Aspetta qualche minuto, poi riprova."
+        },
+        "password": {
+            "wrong_password": "Email o password errata.",
+            "wrong_code": "Questo codice è sbagliato o è scaduto. Torna indietro e chiedine uno nuovo.",
+            "unavailable": "L'accesso con password non è disponibile qui. Fatti inviare un codice via email.",
+            "too_many": "Troppi tentativi. Riprova tra qualche minuto."
         }
     },
     "consent": {

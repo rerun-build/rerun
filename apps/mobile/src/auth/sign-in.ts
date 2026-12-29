@@ -7,6 +7,8 @@ export const CODE_LENGTH = 6
 
 export type CodeMethod = 'phone' | 'email'
 
+export type SignInMethod = CodeMethod | 'password'
+
 // `reason` (with the `method` the code went by) picks the sentence the screen shows in the app's
 // language; `message` is the English one, shown as it is for a reason the app does not know yet.
 export class SignInError extends Error {
@@ -14,7 +16,7 @@ export class SignInError extends Error {
         message: string,
         readonly reason: string,
         readonly retryAfterSeconds?: number,
-        readonly method?: CodeMethod
+        readonly method?: SignInMethod
     ) {
         super(message)
         this.name = 'SignInError'
@@ -23,9 +25,10 @@ export class SignInError extends Error {
 
 const OFFLINE = new SignInError('We could not reach Rerun. Check your connection and try again.', 'network')
 
-const UNREADABLE_INPUT: Record<CodeMethod, SignInError> = {
+const UNREADABLE_INPUT: Record<SignInMethod, SignInError> = {
     phone: new SignInError('Enter a valid mobile number.', 'invalid_number', undefined, 'phone'),
     email: new SignInError('Enter a valid email', 'invalid_email', undefined, 'email'),
+    password: new SignInError('Wrong email or password.', 'wrong_password', undefined, 'password'),
 }
 
 const failed = () => new SignInError('Something went wrong. Try again.', 'generic')
@@ -37,7 +40,7 @@ const isUnreadableAnswer = (error: unknown) => error instanceof Error && error.n
 // Only a call that got no answer is a connection problem: a hub that answered without a refusal the
 // app can read still turned down what was typed (400) or failed on its side, and one whose answer
 // this build cannot read did answer.
-async function hubCall<T>(method: CodeMethod, call: () => Promise<T>): Promise<T> {
+async function hubCall<T>(method: SignInMethod, call: () => Promise<T>): Promise<T> {
     try {
         return await call()
     } catch (error) {
@@ -63,9 +66,28 @@ export async function signInWithPhone(request: PhoneCodeRequest, code: string): 
     const { created, session } = await hubCall('phone', () => hub(mobileApi.signInWithPhone, { body: { ...request, code } })).catch(failure => {
         throw triesRefusal(failure)
     })
+    await openSession(session)
+    return created
+}
+
+async function openSession(session: { accessToken: string; refreshToken: string }): Promise<void> {
     const { error } = await supabase.auth.setSession({ access_token: session.accessToken, refresh_token: session.refreshToken })
     if (error) throw new SignInError('We could not open your session. Try again.', 'session')
-    return created
+}
+
+// Offered only by an organization's server that allows it: the hub checks the account each time.
+export async function signInWithPassword(email: string, password: string): Promise<void> {
+    const { session } = await hubCall('password', () => hub(mobileApi.signInWithPassword, { body: { email, password } }))
+    await openSession(session)
+}
+
+// The code of a forgotten password is checked by the hub with the new password. The code proves the
+// address, so the session opens even when the password could not be saved: `notSaved` says why (an
+// account with two-step verification goes through its second step first).
+export async function resetPassword(email: string, code: string, password: string): Promise<{ notSaved: string | null }> {
+    const { saved, reason, session } = await hubCall('password', () => hub(mobileApi.resetPassword, { body: { email, code, password } }))
+    await openSession(session)
+    return { notSaved: saved ? null : (reason ?? 'unavailable') }
 }
 
 // The hub mails a code still good again rather than let Supabase void it, or opens the account of a new

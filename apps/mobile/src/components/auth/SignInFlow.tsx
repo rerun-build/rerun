@@ -12,7 +12,10 @@ export type SignInStep =
     | { name: 'server' }
     // `resendIn` is what the hub said is left of a code sent earlier.
     | { name: 'code'; method: 'phone'; channel: PhoneChannel; resendIn?: number }
-    | { name: 'code'; method: 'email' }
+    // `forgotPassword`: the code is not checked here but with the new password, on the next step.
+    | { name: 'code'; method: 'email'; forgotPassword?: boolean }
+    | { name: 'password' }
+    | { name: 'new-password'; code: string }
 
 type SignInFlow = {
     country: CountryCode

@@ -39,6 +39,25 @@
         "differentNumber": "Folosiți alt număr",
         "differentEmail": "Folosiți alt e-mail"
     },
+    "password": {
+        "use": "Conectați-vă cu parolă",
+        "label": "Parolă",
+        "signIn": "Conectați-vă",
+        "forgot": "Ați uitat parola?",
+        "useCode": "Primiți un cod pe e-mail",
+        "newTitle": "Alegeți o parolă nouă",
+        "new": "Parolă nouă",
+        "save": "Salvați și continuați",
+        "tooShort": "Folosiți cel puțin {min} caractere",
+        "tooLong": "Folosiți cel mult {max} caractere",
+        "notSaved": {
+            "title": "Parola nu a fost salvată",
+            "two_step": "Finalizați verificarea în doi pași, apoi setați parola din Setări › Securitate pe web.",
+            "same_password": "Aceasta este deja parola dvs.",
+            "weak_password": "Această parolă este prea ușor de ghicit. Folosiți din nou „Ați uitat parola?” pentru a alege alta.",
+            "unavailable": "Nu este disponibilă nicio parolă pentru contul dvs. Conectați-vă cu un cod."
+        }
+    },
     "country": {
         "search": "Căutați",
         "searchLabel": "Căutați țări"
@@ -83,6 +102,12 @@
         "passkey": {
             "refused": "Această cheie de acces nu vă poate conecta aici. Conectați-vă altfel, apoi verificați cheile de acces pe web.",
             "too_many": "Prea multe încercări. Așteptați câteva minute, apoi încercați din nou."
+        },
+        "password": {
+            "wrong_password": "E-mail sau parolă greșită.",
+            "wrong_code": "Acest cod este greșit sau a expirat. Reveniți și cereți unul nou.",
+            "unavailable": "Conectarea cu parolă nu este disponibilă aici. Cereți un cod pe e-mail.",
+            "too_many": "Prea multe încercări. Încercați din nou peste câteva minute."
         }
     },
     "consent": {

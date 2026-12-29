@@ -1,5 +1,5 @@
 import { ApiError } from '@/api/client'
-import { sendEmailCode, sendPhoneCode, signInWithPhone, SignInError } from '@/auth/sign-in'
+import { resetPassword, sendEmailCode, sendPhoneCode, signInWithPassword, signInWithPhone, SignInError } from '@/auth/sign-in'
 
 const mockApi = jest.fn()
 jest.mock('@/api/client', () => {
@@ -81,5 +81,37 @@ describe('sign-in calls', () => {
         mockApi.mockResolvedValue({ mailed: false })
         await sendEmailCode('ada@example.com')
         expect(mockSignInWithOtp).toHaveBeenCalledWith({ email: 'ada@example.com', options: { shouldCreateUser: false } })
+    })
+
+    it('opens the session of a password the hub accepted', async () => {
+        mockApi.mockResolvedValue({ session: { accessToken: 'access', refreshToken: 'refresh' } })
+        await signInWithPassword('ada@example.com', 'correct horse')
+        expect(mockApi).toHaveBeenCalledWith('/api/v1/auth/password/session', { method: 'POST', body: { email: 'ada@example.com', password: 'correct horse' } })
+        expect(mockSetSession).toHaveBeenCalledWith({ access_token: 'access', refresh_token: 'refresh' })
+    })
+
+    it('reads a refused password as a wrong password, never as a connection problem', async () => {
+        mockApi.mockRejectedValue(new ApiError(400, 'Wrong email or password.', { error: 'Wrong email or password.', reason: 'wrong_password' }))
+        await expect(signInWithPassword('ada@example.com', 'guess')).rejects.toMatchObject({ reason: 'wrong_password', method: 'password' })
+        mockApi.mockRejectedValue(new ApiError(400, 'Invalid request', { error: 'Invalid request', issues: [] }))
+        await expect(signInWithPassword('ada@example.com', 'guess')).rejects.toMatchObject({ reason: 'wrong_password', method: 'password' })
+        expect(mockSetSession).not.toHaveBeenCalled()
+    })
+
+    it('sends the code with the new password and opens the session only once the hub took both', async () => {
+        mockApi.mockRejectedValueOnce(new ApiError(400, 'This code is wrong or has expired.', { error: 'This code is wrong or has expired.', reason: 'wrong_code' }))
+        await expect(resetPassword('ada@example.com', '123456', 'correct horse')).rejects.toMatchObject({ reason: 'wrong_code', method: 'password' })
+        expect(mockSetSession).not.toHaveBeenCalled()
+
+        mockApi.mockResolvedValue({ saved: true, session: { accessToken: 'access', refreshToken: 'refresh' } })
+        expect(await resetPassword('ada@example.com', '123456', 'correct horse')).toEqual({ notSaved: null })
+        expect(mockApi).toHaveBeenLastCalledWith('/api/v1/auth/password/reset', { method: 'POST', body: { email: 'ada@example.com', code: '123456', password: 'correct horse' } })
+        expect(mockSetSession).toHaveBeenCalledWith({ access_token: 'access', refresh_token: 'refresh' })
+    })
+
+    it('opens the session of a code the hub took, and says why the password was not saved', async () => {
+        mockApi.mockResolvedValue({ saved: false, reason: 'two_step', session: { accessToken: 'access', refreshToken: 'refresh' } })
+        expect(await resetPassword('ada@example.com', '123456', 'correct horse')).toEqual({ notSaved: 'two_step' })
+        expect(mockSetSession).toHaveBeenCalledWith({ access_token: 'access', refresh_token: 'refresh' })
     })
 })

@@ -39,6 +39,25 @@
         "differentNumber": "Dùng số khác",
         "differentEmail": "Dùng email khác"
     },
+    "password": {
+        "use": "Đăng nhập bằng mật khẩu",
+        "label": "Mật khẩu",
+        "signIn": "Đăng nhập",
+        "forgot": "Quên mật khẩu?",
+        "useCode": "Gửi mã qua email",
+        "newTitle": "Chọn mật khẩu mới",
+        "new": "Mật khẩu mới",
+        "save": "Lưu và tiếp tục",
+        "tooShort": "Dùng ít nhất {min} ký tự",
+        "tooLong": "Dùng tối đa {max} ký tự",
+        "notSaved": {
+            "title": "Chưa lưu mật khẩu",
+            "two_step": "Hoàn tất xác minh hai bước, rồi đặt mật khẩu trong Cài đặt › Bảo mật trên web.",
+            "same_password": "Đây đã là mật khẩu của bạn.",
+            "weak_password": "Mật khẩu này quá dễ đoán. Dùng lại “Quên mật khẩu?” để chọn mật khẩu khác.",
+            "unavailable": "Tài khoản của bạn không dùng được mật khẩu. Hãy đăng nhập bằng mã."
+        }
+    },
     "country": {
         "search": "Tìm kiếm",
         "searchLabel": "Tìm quốc gia"
@@ -83,6 +102,12 @@
         "passkey": {
             "refused": "Passkey này không thể đăng nhập bạn ở đây. Hãy đăng nhập bằng cách khác, rồi kiểm tra passkey của bạn trên web.",
             "too_many": "Quá nhiều lần thử. Hãy chờ vài phút rồi thử lại."
+        },
+        "password": {
+            "wrong_password": "Email hoặc mật khẩu không đúng.",
+            "wrong_code": "Mã này sai hoặc đã hết hạn. Hãy quay lại và yêu cầu mã mới.",
+            "unavailable": "Không thể đăng nhập bằng mật khẩu ở đây. Hãy nhận mã qua email.",
+            "too_many": "Quá nhiều lần thử. Hãy thử lại sau vài phút."
         }
     },
     "consent": {

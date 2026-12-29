@@ -22,6 +22,12 @@ describe('useSignInErrorText', () => {
         expect(result.current(refusal('too_many', 2400))).toBe('Too many codes requested for this number. Try again in 40 min, or sign in another way.')
     })
 
+    it('has a sentence for each refusal of a password', async () => {
+        const { result } = await renderHook(() => useSignInErrorText())
+        expect(result.current(new SignInError('Wrong email or password.', 'wrong_password', undefined, 'password'))).toBe('Wrong email or password.')
+        expect(result.current(new SignInError('This code is wrong or has expired.', 'wrong_code', undefined, 'password'))).toBe('This code is wrong or has expired. Go back and ask for a new one.')
+    })
+
     it('keeps the sentence without a wait when the hub gives none', async () => {
         const { result } = await renderHook(() => useSignInErrorText())
         expect(result.current(refusal('too_many'))).toBe('Too many codes requested for this number. Try again later.')

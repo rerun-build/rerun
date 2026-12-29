@@ -29,6 +29,19 @@ export function emailRefused(reason: EmailPreparationFailure): Response {
     return refusal(reason, EMAIL_PREPARATION_MESSAGES[reason])
 }
 
+// One sentence for every password refused, so the answer tells nothing of the address.
+const PASSWORD_REFUSALS = {
+    wrong_password: 'Wrong email or password.',
+    wrong_code: 'This code is wrong or has expired.',
+    unavailable: 'A password is not available here.',
+    too_many: 'Too many attempts. Try again in a few minutes.',
+} as const
+
+export function passwordRefused(reason: keyof typeof PASSWORD_REFUSALS): Response {
+    const body: SignInRefusal = { error: PASSWORD_REFUSALS[reason], reason }
+    return Response.json(body, { status: reason === 'too_many' ? 429 : reason === 'unavailable' ? 422 : 400 })
+}
+
 // A way in this address does not offer: an organization's has the email code by invitation alone.
 export function notOnThisHost(): Response {
     return Response.json({ error: 'Not found' }, { status: 404 })

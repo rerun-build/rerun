@@ -39,6 +39,25 @@
         "differentNumber": "使用其他號碼",
         "differentEmail": "使用其他電子郵件"
     },
+    "password": {
+        "use": "使用密碼登入",
+        "label": "密碼",
+        "signIn": "登入",
+        "forgot": "忘記密碼？",
+        "useCode": "改用電子郵件驗證碼",
+        "newTitle": "設定新密碼",
+        "new": "新密碼",
+        "save": "儲存並繼續",
+        "tooShort": "至少使用 {min} 個字元",
+        "tooLong": "最多使用 {max} 個字元",
+        "notSaved": {
+            "title": "密碼未儲存",
+            "two_step": "請先完成兩步驟驗證，再到網頁版的「設定 › 安全性」中設定密碼。",
+            "same_password": "這已經是你的密碼了。",
+            "weak_password": "這個密碼太容易被猜到。請再次使用「忘記密碼？」選擇另一個。",
+            "unavailable": "你的帳號無法使用密碼，請使用驗證碼登入。"
+        }
+    },
     "country": {
         "search": "搜尋",
         "searchLabel": "搜尋國家"
@@ -83,6 +102,12 @@
         "passkey": {
             "refused": "此密碼金鑰無法在這裡登入。請改用其他方式登入，然後在網頁版檢查您的密碼金鑰。",
             "too_many": "嘗試次數過多。請稍候幾分鐘再試。"
+        },
+        "password": {
+            "wrong_password": "電子郵件或密碼錯誤。",
+            "wrong_code": "驗證碼錯誤或已過期。請返回並要求新的驗證碼。",
+            "unavailable": "此處無法使用密碼登入。請改用電子郵件驗證碼。",
+            "too_many": "嘗試次數過多，請幾分鐘後再試。"
         }
     },
     "consent": {

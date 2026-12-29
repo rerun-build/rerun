@@ -40,6 +40,7 @@ const provider = vi.hoisted(() => ({
     verifyOtp: vi.fn<Auth['verifyOtp']>(),
     askInvitedSignInCode: vi.fn<typeof import('@rerun/cloud/organizations.server').askInvitedSignInCode>(),
     joinOrganization: vi.fn<typeof import('@rerun/cloud/organizations.server').joinOrganization>(),
+    passwordSignInAllowed: vi.fn<typeof import('@rerun/cloud/organizations.server').passwordSignInAllowed>(),
 }))
 
 vi.mock('@/app/api/_auth/ownership', async importOriginal => ({
@@ -65,6 +66,7 @@ vi.mock('@rerun/cloud/organizations.server', async importOriginal => ({
     ...(await importOriginal<typeof import('@rerun/cloud/organizations.server')>()),
     askInvitedSignInCode: provider.askInvitedSignInCode,
     joinOrganization: provider.joinOrganization,
+    passwordSignInAllowed: provider.passwordSignInAllowed,
 }))
 vi.mock('@rerun/cloud/billing.server', async importOriginal => ({ ...(await importOriginal<typeof import('@rerun/cloud/billing.server')>()), grantRerunTopup: provider.grantRerunTopup }))
 
@@ -152,6 +154,7 @@ describe('signing in from the mobile app and its account', () => {
         provider.checkVerification.mockResolvedValue({ ok: true })
         provider.subscriptionStillCharges.mockResolvedValue(false)
         provider.sendSignInCodeEmail.mockResolvedValue({ ok: true, id: 're_7f3k2m' })
+        provider.passwordSignInAllowed.mockResolvedValue(false)
     })
 
     afterEach(() => {
@@ -165,7 +168,7 @@ describe('signing in from the mobile app and its account', () => {
             vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://api.rerun.build/')
             vi.stubEnv('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY', 'sb_publishable_Xk2m9Qd')
             const { GET } = await import('@/app/api/v1/client/route')
-            expect(await expectContract(mobileApi.getClientConfig, await callRoute(GET, mobileApi.getClientConfig))).toEqual({ minBuild: 36, server: { supabaseUrl: 'https://api.rerun.build', supabasePublishableKey: 'sb_publishable_Xk2m9Qd' } })
+            expect(await expectContract(mobileApi.getClientConfig, await callRoute(GET, mobileApi.getClientConfig))).toEqual({ minBuild: 36, server: { supabaseUrl: 'https://api.rerun.build', supabasePublishableKey: 'sb_publishable_Xk2m9Qd' }, signIn: { password: false } })
             expect(await expectContract(mobileApi.getClientConfig, await callRoute(GET, mobileApi.getClientConfig, { client: 'android/1.0.0 (5)' }))).toMatchObject({ minBuild: 5 })
         })
 
@@ -174,7 +177,15 @@ describe('signing in from the mobile app and its account', () => {
             vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', '')
             vi.stubEnv('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY', '')
             const { GET } = await import('@/app/api/v1/client/route')
-            expect(await expectContract(mobileApi.getClientConfig, await callRoute(GET, mobileApi.getClientConfig))).toEqual({ minBuild: 0 })
+            expect(await expectContract(mobileApi.getClientConfig, await callRoute(GET, mobileApi.getClientConfig))).toEqual({ minBuild: 0, signIn: { password: false } })
+        })
+
+        it('says an organization’s server lets its clients sign in with a password', async () => {
+            state.site = ORGANIZATION_SITE
+            provider.passwordSignInAllowed.mockResolvedValue(true)
+            const { GET } = await import('@/app/api/v1/client/route')
+            expect(await expectContract(mobileApi.getClientConfig, await callRoute(GET, mobileApi.getClientConfig))).toMatchObject({ signIn: { password: true } })
+            expect(provider.passwordSignInAllowed).toHaveBeenCalledWith('org-nordlys')
         })
     })
 

@@ -39,6 +39,25 @@
         "differentNumber": "Utiliser un autre numéro",
         "differentEmail": "Utiliser un autre e-mail"
     },
+    "password": {
+        "use": "Se connecter avec un mot de passe",
+        "label": "Mot de passe",
+        "signIn": "Se connecter",
+        "forgot": "Mot de passe oublié ?",
+        "useCode": "Recevoir un code par e-mail",
+        "newTitle": "Nouveau mot de passe",
+        "new": "Nouveau mot de passe",
+        "save": "Enregistrer et continuer",
+        "tooShort": "Utilisez au moins {min} caractères",
+        "tooLong": "Utilisez {max} caractères au maximum",
+        "notSaved": {
+            "title": "Mot de passe non enregistré",
+            "two_step": "Terminez la vérification en deux étapes, puis définissez votre mot de passe dans Paramètres › Sécurité sur le web.",
+            "same_password": "C’est déjà votre mot de passe.",
+            "weak_password": "Ce mot de passe est trop facile à deviner. Repassez par « Mot de passe oublié ? » pour en choisir un autre.",
+            "unavailable": "Aucun mot de passe n’est disponible pour votre compte. Connectez-vous avec un code."
+        }
+    },
     "country": {
         "search": "Rechercher",
         "searchLabel": "Rechercher un pays"
@@ -83,6 +102,12 @@
         "passkey": {
             "refused": "Cette clé d'accès ne peut pas vous connecter ici. Connectez-vous autrement, puis vérifiez vos clés d'accès sur le web.",
             "too_many": "Trop de tentatives. Patientez quelques minutes, puis réessayez."
+        },
+        "password": {
+            "wrong_password": "E-mail ou mot de passe incorrect.",
+            "wrong_code": "Ce code est erroné ou a expiré. Revenez en arrière pour en demander un nouveau.",
+            "unavailable": "Pas de mot de passe ici. Recevez plutôt un code.",
+            "too_many": "Trop de tentatives. Réessayez dans quelques minutes."
         }
     },
     "consent": {
