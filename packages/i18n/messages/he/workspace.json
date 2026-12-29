@@ -34,6 +34,25 @@
                 "renews": "המינוי שלה עדיין מתחדש. יש לבטל אותו קודם.",
                 "busy": "עמית עדיין פועל. אפשר לנסות שוב כשיסיים."
             }
+        },
+        "coworkerDomain": {
+            "next": "הבא",
+            "done": "סיום",
+            "wizard": {
+                "domainTitle": "הדומיין שלך",
+                "domainDescription": "דומיין בבעלותך.",
+                "recordsTitle": "רשומות DNS",
+                "recordsDescription": "הוסף אותן היכן שקנית את הדומיין.",
+                "liveTitle": "העמיתים שלך עברו"
+            },
+            "invalid": "הזן דומיין, כמו acme.com",
+            "domainSection": "דומיין",
+            "coworkersSection": "עמיתים",
+            "status": {
+                "pending": "ממתין ל-DNS",
+                "error": "הבדיקה נכשלה",
+                "verified": "מאומת"
+            }
         }
     },
     "access": {

@@ -384,6 +384,10 @@
             "preferences": {
                 "label": "Tùy chọn",
                 "description": "Ngôn ngữ, giao diện và cỡ chữ."
+            },
+            "email": {
+                "label": "Email",
+                "description": "Địa chỉ của các coworker."
             }
         },
         "signOut": "Đăng xuất",

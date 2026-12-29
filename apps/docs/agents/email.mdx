@@ -19,6 +19,24 @@ An address made of a plain name is easy to guess. With **Ask me first**, the def
 
 In a workspace of an [organization](/organizations), the address never names Rerun: it is on `teamhq.cloud`, a domain shared between organizations, or on the organization's own domain once it adds one (see [Coworker addresses](/organizations#coworker-addresses)). Only the part after the `@` changes, and a mail to an address the coworker had before still reaches it.
 
+## Your own domain
+
+An admin can put the addresses of every coworker of the workspace on a domain of yours, like `nora.k7f2@agents.acme.com`, once the workspace's plan is paid for (Pro after its trial, or the lifetime plan). Open **Settings > Email**: the page shows the domain the addresses are on and every coworker's address.
+
+<Steps>
+  <Step title="Add the domain">
+    Click **Use your domain** and enter a domain you own: a subdomain like `agents.acme.com`, or a whole domain like `acme.com`. A domain that already receives mail (Google Workspace, Outlook…) is refused, as its mail would stop reaching your own inboxes: use a subdomain of it instead.
+  </Step>
+  <Step title="Publish the records">
+    Add the DNS records shown where you bought the domain: the ones that let it send, and an MX record that brings the mail sent to your coworkers. **Copy prompt** copies them all, ready to paste to an AI assistant that manages your DNS.
+  </Step>
+  <Step title="Check">
+    Click **Check now**. Once the records are read, every coworker of the workspace, the Chief of Staff included, writes from and receives on your domain. The part before the `@` stays the same, and mail to the `rerun.email` address still reaches the coworker. The domain is checked again every hour.
+  </Step>
+</Steps>
+
+If the records go missing, the addresses go back to `rerun.email` until the domain checks again. To stop using it, open the **…** menu next to it and click **Remove**. In a workspace of an organization, the organization sets the domain in its console instead.
+
 ## Find the address
 
 Open the coworker's card: the address sits under its name. Click the copy button next to it, or click the address to see who may write to it. On the iPhone and Android apps, tap the address under the name to copy it.

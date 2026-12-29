@@ -34,6 +34,25 @@
                 "renews": "Su suscripción aún se renueva. Cancélala primero.",
                 "busy": "Un coworker sigue en ejecución. Vuelve a intentarlo cuando termine."
             }
+        },
+        "coworkerDomain": {
+            "next": "Siguiente",
+            "done": "Listo",
+            "wizard": {
+                "domainTitle": "Tu dominio",
+                "domainDescription": "Un dominio que sea tuyo.",
+                "recordsTitle": "Registros DNS",
+                "recordsDescription": "Añádelos donde compraste el dominio.",
+                "liveTitle": "Tus coworkers se han mudado"
+            },
+            "invalid": "Escribe un dominio, como acme.com",
+            "domainSection": "Dominio",
+            "coworkersSection": "Coworkers",
+            "status": {
+                "pending": "Esperando el DNS",
+                "error": "Verificación fallida",
+                "verified": "Verificado"
+            }
         }
     },
     "access": {

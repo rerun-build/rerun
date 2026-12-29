@@ -14,6 +14,7 @@ import { useSettingsUrl } from '@/components/settings/useSettingsUrl'
 import { useSettingsEntries } from '@/components/settings/useSettingsEntries'
 import { WorkspaceGeneralPage } from '@/components/settings/WorkspaceGeneralPage'
 import { WorkspacePrivacyPage } from '@/components/settings/WorkspacePrivacyPage'
+import { CoworkerDomainSettings } from '@/components/coworker-domain/CoworkerDomainSettings'
 import { WorkspaceMembersPage } from '@/components/settings/WorkspaceMembersPage'
 import { UsagePage } from '@/components/usage/UsagePage'
 import { StoragePageHost } from '@/components/storage/StoragePageHost'
@@ -101,6 +102,8 @@ function SettingsPageContent({ page, workspaceName, fallbackIconUrl, onClose }: 
             return <WorkspaceGeneralPage fallbackIconUrl={fallbackIconUrl} onClose={onClose} />
         case 'privacy':
             return <WorkspacePrivacyPage />
+        case 'email':
+            return <CoworkerDomainSettings />
         case 'members':
             return <WorkspaceMembersPage />
         case 'roles':

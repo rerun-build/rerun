@@ -64,7 +64,7 @@ export function CoworkerAddressField({ label, value, onChange, domain, availabil
                     inputMode="email"
                     className="min-w-[6ch] pe-0 font-mono text-sm"
                 />
-                <InputGroupAddon align="inline-end" className="max-w-1/2 min-w-0 shrink font-mono text-sm font-normal">
+                <InputGroupAddon align="inline-end" className="max-w-2/3 min-w-0 shrink font-mono text-sm font-normal">
                     <span className="truncate">@{domain}</span>
                     <StatusIcon availability={availability} />
                 </InputGroupAddon>

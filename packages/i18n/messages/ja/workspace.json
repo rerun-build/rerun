@@ -34,6 +34,25 @@
                 "renews": "サブスクリプションがまだ更新されます。先に解約してください。",
                 "busy": "実行中のコワーカーがいます。停止してから再試行してください。"
             }
+        },
+        "coworkerDomain": {
+            "next": "次へ",
+            "done": "完了",
+            "wizard": {
+                "domainTitle": "あなたのドメイン",
+                "domainDescription": "所有しているドメイン。",
+                "recordsTitle": "DNSレコード",
+                "recordsDescription": "ドメインを購入したサービスで追加してください。",
+                "liveTitle": "コワーカーが移行しました"
+            },
+            "invalid": "acme.comのようなドメインを入力してください",
+            "domainSection": "ドメイン",
+            "coworkersSection": "コワーカー",
+            "status": {
+                "pending": "DNS待ち",
+                "error": "確認に失敗",
+                "verified": "確認済み"
+            }
         }
     },
     "access": {

@@ -36,6 +36,7 @@ export type KnowledgeBaseTab = (typeof KNOWLEDGE_BASE_TABS)[number]
 const SETTINGS_PAGES = [
     'general',
     'privacy',
+    'email',
     'storage',
     'members',
     'roles',

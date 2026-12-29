@@ -34,6 +34,25 @@
                 "renews": "Abonamentul lui încă se reînnoiește. Anulați-l mai întâi.",
                 "busy": "Un coworker încă rulează. Încercați din nou după ce se oprește."
             }
+        },
+        "coworkerDomain": {
+            "next": "Înainte",
+            "done": "Gata",
+            "wizard": {
+                "domainTitle": "Domeniul dvs.",
+                "domainDescription": "Un domeniu al dvs.",
+                "recordsTitle": "Înregistrări DNS",
+                "recordsDescription": "Adăugați-le acolo unde ați cumpărat domeniul.",
+                "liveTitle": "Coworkerii s-au mutat"
+            },
+            "invalid": "Introduceți un domeniu, precum acme.com",
+            "domainSection": "Domeniu",
+            "coworkersSection": "Coworkeri",
+            "status": {
+                "pending": "Se așteaptă DNS",
+                "error": "Verificare eșuată",
+                "verified": "Verificat"
+            }
         }
     },
     "access": {

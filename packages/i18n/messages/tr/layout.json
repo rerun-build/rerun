@@ -384,6 +384,10 @@
             "preferences": {
                 "label": "Tercihler",
                 "description": "Dil, tema ve metin boyutu."
+            },
+            "email": {
+                "label": "E-posta",
+                "description": "Coworker'larınızın adresleri."
             }
         },
         "signOut": "Oturumu kapat",

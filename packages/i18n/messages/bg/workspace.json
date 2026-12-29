@@ -34,6 +34,25 @@
                 "renews": "Абонаментът му още се подновява. Първо го прекрати.",
                 "busy": "Колега още работи. Опитай пак, когато спре."
             }
+        },
+        "coworkerDomain": {
+            "next": "Напред",
+            "done": "Готово",
+            "wizard": {
+                "domainTitle": "Твоят домейн",
+                "domainDescription": "Домейн, който притежаваш.",
+                "recordsTitle": "DNS записи",
+                "recordsDescription": "Добави ги там, откъдето е купен домейнът.",
+                "liveTitle": "Колегите ти се преместиха"
+            },
+            "invalid": "Въведи домейн, например acme.com",
+            "domainSection": "Домейн",
+            "coworkersSection": "Колеги",
+            "status": {
+                "pending": "Изчаква се DNS",
+                "error": "Неуспешна проверка",
+                "verified": "Потвърден"
+            }
         }
     },
     "access": {

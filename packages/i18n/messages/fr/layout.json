@@ -384,6 +384,10 @@
             "preferences": {
                 "label": "Préférences",
                 "description": "Langue, thème et taille du texte."
+            },
+            "email": {
+                "label": "E-mail",
+                "description": "Les adresses de vos coworkers."
             }
         },
         "signOut": "Se déconnecter",

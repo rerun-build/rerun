@@ -34,6 +34,25 @@
                 "renews": "Gói đăng ký vẫn đang tự gia hạn. Hãy hủy gói trước.",
                 "busy": "Một coworker vẫn đang chạy. Hãy thử lại khi nó dừng."
             }
+        },
+        "coworkerDomain": {
+            "next": "Tiếp",
+            "done": "Xong",
+            "wizard": {
+                "domainTitle": "Tên miền của bạn",
+                "domainDescription": "Một tên miền bạn sở hữu.",
+                "recordsTitle": "Bản ghi DNS",
+                "recordsDescription": "Thêm tại nơi bạn mua tên miền.",
+                "liveTitle": "Các coworker đã chuyển"
+            },
+            "invalid": "Nhập tên miền, như acme.com",
+            "domainSection": "Tên miền",
+            "coworkersSection": "Coworker",
+            "status": {
+                "pending": "Đang chờ DNS",
+                "error": "Kiểm tra thất bại",
+                "verified": "Đã xác minh"
+            }
         }
     },
     "access": {

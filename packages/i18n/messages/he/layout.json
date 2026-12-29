@@ -384,6 +384,10 @@
             "preferences": {
                 "label": "העדפות",
                 "description": "שפה, ערכת נושא וגודל טקסט."
+            },
+            "email": {
+                "label": "אימייל",
+                "description": "הכתובות של העמיתים שלך."
             }
         },
         "signOut": "להתנתק",

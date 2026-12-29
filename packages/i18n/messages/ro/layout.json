@@ -384,6 +384,10 @@
             "preferences": {
                 "label": "Preferințe",
                 "description": "Limbă, temă și dimensiunea textului."
+            },
+            "email": {
+                "label": "E-mail",
+                "description": "Adresele coworkerilor."
             }
         },
         "signOut": "Deconectați-vă",

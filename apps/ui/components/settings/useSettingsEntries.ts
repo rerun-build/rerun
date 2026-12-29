@@ -12,11 +12,11 @@ import { settingsScopeOf, type SettingsPage } from '@/lib/settings/panels'
 import { useBillingStore } from '@/stores/billing.store'
 import { useSettingsStore } from '@/stores/settings.store'
 import { useSession } from '@/supabase/session/SessionProvider'
-import { BILLING_ENABLED, isWorkspaceApiEntitled } from '@rerun/cloud/billing'
+import { BILLING_ENABLED, coworkerDomainOffer, isWorkspaceApiEntitled } from '@rerun/cloud/billing'
 import { isWhiteLabel } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 
-type EntryText = 'general' | 'privacy' | 'members' | 'roles' | 'billing' | 'usage' | 'storage' | 'apiKeys' | 'webhooks' | 'auditLog' | 'profile' | 'invite' | 'security' | 'coworkerNotifications' | 'alerts' | 'emails' | 'preferences'
+type EntryText = 'general' | 'privacy' | 'members' | 'roles' | 'billing' | 'usage' | 'storage' | 'email' | 'apiKeys' | 'webhooks' | 'auditLog' | 'profile' | 'invite' | 'security' | 'coworkerNotifications' | 'alerts' | 'emails' | 'preferences'
 
 type EntryExtra = Pick<SettingsEntry, 'disabledReason' | 'action'>
 
@@ -68,6 +68,8 @@ export function useSettingsEntries(): SettingsEntry[] {
     const workspaceEntries: (SettingsEntry | false)[] = [
         !noWorkspace && entry('general', 'workspace', Settings2Icon, 'general', { disabledReason: adminOnly('settings') }),
         !noWorkspace && entry('privacy', 'workspace', LockKeyholeIcon, 'privacy', { disabledReason: adminOnly('settings') }),
+        // An organization's workspace is on the domain its organization set, in its console.
+        !!workspace && !whiteLabel && coworkerDomainOffer(workspace) !== 'none' && entry('email', 'workspace', MailIcon, 'email', { disabledReason: adminOnly('settings') }),
         !noWorkspace && entry('storage', 'workspace', ServerIcon, 'storage'),
         !noWorkspace && entry('members', 'team', UsersIcon, 'members'),
         !noWorkspace && entry('roles', 'team', UserCogIcon, 'roles'),

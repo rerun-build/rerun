@@ -34,6 +34,25 @@
                 "renews": "لا يزال اشتراكها يتجدد. ألغه أولًا.",
                 "busy": "لا يزال أحد الزملاء يعمل. حاول مجددًا بعد أن يتوقف."
             }
+        },
+        "coworkerDomain": {
+            "next": "التالي",
+            "done": "تم",
+            "wizard": {
+                "domainTitle": "نطاقك",
+                "domainDescription": "نطاق تملكه.",
+                "recordsTitle": "سجلات DNS",
+                "recordsDescription": "أضفها حيث اشتريت النطاق.",
+                "liveTitle": "انتقل زملاؤك"
+            },
+            "invalid": "أدخل نطاقًا، مثل acme.com",
+            "domainSection": "النطاق",
+            "coworkersSection": "الزملاء",
+            "status": {
+                "pending": "بانتظار DNS",
+                "error": "فشل التحقق",
+                "verified": "تم التحقق"
+            }
         }
     },
     "access": {

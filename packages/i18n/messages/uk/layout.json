@@ -384,6 +384,10 @@
             "preferences": {
                 "label": "Параметри",
                 "description": "Мова, тема й розмір тексту."
+            },
+            "email": {
+                "label": "Ел. пошта",
+                "description": "Адреси ваших колег."
             }
         },
         "signOut": "Вийти",

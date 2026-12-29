@@ -384,6 +384,10 @@
             "preferences": {
                 "label": "偏好设置",
                 "description": "语言、主题和文字大小。"
+            },
+            "email": {
+                "label": "邮箱",
+                "description": "同事的邮箱地址。"
             }
         },
         "signOut": "退出登录",

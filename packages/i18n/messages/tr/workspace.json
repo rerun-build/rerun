@@ -34,6 +34,25 @@
                 "renews": "Aboneliği hâlâ yenileniyor. Önce iptal edin.",
                 "busy": "Bir coworker hâlâ çalışıyor. Durduğunda tekrar deneyin."
             }
+        },
+        "coworkerDomain": {
+            "next": "İleri",
+            "done": "Bitti",
+            "wizard": {
+                "domainTitle": "Alan adınız",
+                "domainDescription": "Size ait bir alan adı.",
+                "recordsTitle": "DNS kayıtları",
+                "recordsDescription": "Alan adını aldığınız yerde ekleyin.",
+                "liveTitle": "Coworker'larınız taşındı"
+            },
+            "invalid": "acme.com gibi bir alan adı girin",
+            "domainSection": "Alan adı",
+            "coworkersSection": "Coworker'lar",
+            "status": {
+                "pending": "DNS bekleniyor",
+                "error": "Kontrol başarısız",
+                "verified": "Doğrulandı"
+            }
         }
     },
     "access": {

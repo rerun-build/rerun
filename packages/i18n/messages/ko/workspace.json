@@ -34,6 +34,25 @@
                 "renews": "구독이 아직 갱신돼요. 먼저 해지하세요.",
                 "busy": "동료가 아직 실행 중이에요. 멈춘 뒤 다시 시도하세요."
             }
+        },
+        "coworkerDomain": {
+            "next": "다음",
+            "done": "완료",
+            "wizard": {
+                "domainTitle": "내 도메인",
+                "domainDescription": "소유한 도메인이에요.",
+                "recordsTitle": "DNS 레코드",
+                "recordsDescription": "도메인을 구매한 곳에서 추가하세요.",
+                "liveTitle": "동료의 주소를 옮겼어요"
+            },
+            "invalid": "acme.com 같은 도메인을 입력하세요",
+            "domainSection": "도메인",
+            "coworkersSection": "동료",
+            "status": {
+                "pending": "DNS 대기 중",
+                "error": "확인 실패",
+                "verified": "확인됨"
+            }
         }
     },
     "access": {

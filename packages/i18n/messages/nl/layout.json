@@ -384,6 +384,10 @@
             "preferences": {
                 "label": "Voorkeuren",
                 "description": "Taal, thema en tekstgrootte."
+            },
+            "email": {
+                "label": "E-mail",
+                "description": "Adressen van je coworkers."
             }
         },
         "signOut": "Uitloggen",

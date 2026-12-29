@@ -34,6 +34,25 @@
                 "renews": "Het abonnement wordt nog verlengd. Zeg het eerst op.",
                 "busy": "Er draait nog een coworker. Probeer het opnieuw zodra die klaar is."
             }
+        },
+        "coworkerDomain": {
+            "next": "Volgende",
+            "done": "Klaar",
+            "wizard": {
+                "domainTitle": "Je domein",
+                "domainDescription": "Een domein dat van jou is.",
+                "recordsTitle": "DNS-records",
+                "recordsDescription": "Voeg ze toe waar je het domein kocht.",
+                "liveTitle": "Je coworkers zijn verhuisd"
+            },
+            "invalid": "Voer een domein in, zoals acme.com",
+            "domainSection": "Domein",
+            "coworkersSection": "Coworkers",
+            "status": {
+                "pending": "Wachten op DNS",
+                "error": "Controle mislukt",
+                "verified": "Geverifieerd"
+            }
         }
     },
     "access": {

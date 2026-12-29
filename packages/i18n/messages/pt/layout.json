@@ -384,6 +384,10 @@
             "preferences": {
                 "label": "Preferências",
                 "description": "Idioma, tema e tamanho do texto."
+            },
+            "email": {
+                "label": "E-mail",
+                "description": "Endereços dos seus coworkers."
             }
         },
         "signOut": "Sair",

@@ -445,6 +445,10 @@
             "preferences": {
                 "label": "Preferences",
                 "description": "Language, theme and text size."
+            },
+            "email": {
+                "label": "Email",
+                "description": "Your coworkers' addresses."
             }
         },
         "signOut": "Sign out",

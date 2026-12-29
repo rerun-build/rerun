@@ -34,6 +34,25 @@
                 "renews": "Подписка ещё продлевается. Сначала отмените её.",
                 "busy": "Один из коллег ещё работает. Попробуйте, когда он закончит."
             }
+        },
+        "coworkerDomain": {
+            "next": "Далее",
+            "done": "Готово",
+            "wizard": {
+                "domainTitle": "Ваш домен",
+                "domainDescription": "Домен, которым вы владеете.",
+                "recordsTitle": "DNS-записи",
+                "recordsDescription": "Добавьте их там, где купили домен.",
+                "liveTitle": "Ваши коллеги переехали"
+            },
+            "invalid": "Введите домен, например acme.com",
+            "domainSection": "Домен",
+            "coworkersSection": "Коллеги",
+            "status": {
+                "pending": "Ожидание DNS",
+                "error": "Проверка не пройдена",
+                "verified": "Подтверждён"
+            }
         }
     },
     "access": {

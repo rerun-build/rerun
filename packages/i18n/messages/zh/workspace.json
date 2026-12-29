@@ -34,6 +34,25 @@
                 "renews": "它的订阅仍会续订。请先取消。",
                 "busy": "仍有同事在运行。请在其停止后重试。"
             }
+        },
+        "coworkerDomain": {
+            "next": "下一步",
+            "done": "完成",
+            "wizard": {
+                "domainTitle": "您的域名",
+                "domainDescription": "您拥有的域名。",
+                "recordsTitle": "DNS 记录",
+                "recordsDescription": "在您购买域名的地方添加。",
+                "liveTitle": "您的同事已迁移"
+            },
+            "invalid": "请输入域名，例如 acme.com",
+            "domainSection": "域名",
+            "coworkersSection": "同事",
+            "status": {
+                "pending": "等待 DNS",
+                "error": "验证失败",
+                "verified": "已验证"
+            }
         }
     },
     "access": {

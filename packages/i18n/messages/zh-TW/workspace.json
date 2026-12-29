@@ -34,6 +34,25 @@
                 "renews": "它的訂閱仍會續訂。請先取消。",
                 "busy": "仍有同事在執行中。請在停止後再試一次。"
             }
+        },
+        "coworkerDomain": {
+            "next": "下一步",
+            "done": "完成",
+            "wizard": {
+                "domainTitle": "您的網域",
+                "domainDescription": "您擁有的網域。",
+                "recordsTitle": "DNS 記錄",
+                "recordsDescription": "請在您購買網域的地方新增。",
+                "liveTitle": "您的同事已移轉"
+            },
+            "invalid": "請輸入網域，例如 acme.com",
+            "domainSection": "網域",
+            "coworkersSection": "同事",
+            "status": {
+                "pending": "等待 DNS",
+                "error": "驗證失敗",
+                "verified": "已驗證"
+            }
         }
     },
     "access": {
