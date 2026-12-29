@@ -106,6 +106,7 @@ export function ControlCenterView({ open, onOpenChange, anchorToOrb = false, ...
         <Dialog open={open} onOpenChange={onOpenChange} asSheet={false}>
             {anchor ? (
                 <DialogContent
+                    data-control-center
                     showCloseButton={false}
                     onCloseAutoFocus={keepPillFocus}
                     style={anchor.style}
@@ -119,7 +120,7 @@ export function ControlCenterView({ open, onOpenChange, anchorToOrb = false, ...
                     <Orb size={anchor.orbSize} state="listening" facing={anchor.horizontal === 'left' ? 'right' : 'left'} />
                 </DialogContent>
             ) : (
-                <DialogContent showCloseButton={false} onCloseAutoFocus={keepPillFocus} className={CENTERED}>
+                <DialogContent data-control-center showCloseButton={false} onCloseAutoFocus={keepPillFocus} className={CENTERED}>
                     {header}
                     <ControlCenterPanel {...panel} />
                 </DialogContent>

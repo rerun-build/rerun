@@ -7,8 +7,10 @@ vi.mock('@/hooks/useForemanName', () => ({ useForemanName: () => ({ name: 'Chief
 vi.mock('@/hooks/usePageAttention', () => ({ usePageAttention: () => 'focused', usePageAnimates: () => true }))
 vi.mock('./ForemanPillVoice', () => ({ ForemanPillVoice: () => null }))
 vi.mock('./ForemanPillTicker', () => ({ ForemanPillTicker: () => null }))
+vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
 
 const { ForemanDockPill } = await import('./ForemanDockPill')
+const { useBoardStore } = await import('@/stores/board.store')
 
 // The pill stays mounted while it is hidden: always on a phone, and under the open column on a desktop.
 // Its placeholder kept typing there, a render every 16 to 42 ms for nobody (RER-291).
@@ -66,5 +68,22 @@ describe('the placeholder of the Chief of Staff pill', () => {
         render(false)
         expect(placeholder()).toBe(stopped)
         expect(wait()).toBeGreaterThan(10)
+    })
+})
+
+describe('the ⌘K of the Chief of Staff pill', () => {
+    const keys = () => [...container.querySelectorAll('kbd')].map(kbd => kbd.textContent)
+
+    afterEach(() => act(() => useBoardStore.setState({ selectedAgentId: null })))
+
+    it('shows where ⌘K writes to the Chief of Staff', () => {
+        render(false)
+        expect(keys()).toContain('⌘K')
+    })
+
+    it('is not shown while an open coworker panel takes ⌘K for a new conversation', () => {
+        useBoardStore.setState({ selectedAgentId: 'ada' })
+        render(false)
+        expect(keys()).not.toContain('⌘K')
     })
 })

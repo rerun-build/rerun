@@ -657,6 +657,8 @@
         },
         "actions": {
             "controlCenter": "Mở trung tâm điều khiển",
+            "searchConversations": "Tìm trong cuộc trò chuyện",
+            "preferences": "Mở tùy chọn của bạn",
             "askRerun": "{named, select, yes {Hỏi {name}, ngoài cuộc trò chuyện} other {Hỏi Chief of Staff của bạn, ngoài cuộc trò chuyện}}",
             "askRerunAnywhere": "{named, select, yes {Hỏi {name}, từ bất cứ đâu} other {Hỏi Chief of Staff của bạn, từ bất cứ đâu}}",
             "holdToTalk": "{named, select, yes {Nhấn giữ để nói chuyện với {name}} other {Nhấn giữ để nói chuyện với Chief of Staff của bạn}}",

@@ -41,6 +41,7 @@ describe('shortcutProblem', () => {
         expect(shortcutProblem({ modifiers: ['Shift', 'Alt'], key: 'Tab' }, 'win')).toEqual({ problem: 'reserved', owner: 'appSwitcher' })
         expect(shortcutProblem({ modifiers: ['Command'], key: 'C' }, 'mac')).toEqual({ problem: 'reserved', owner: 'everyApp' })
         expect(shortcutProblem({ modifiers: ['Control'], key: 'V' }, 'linux')).toEqual({ problem: 'reserved', owner: 'everyApp' })
+        expect(shortcutProblem({ modifiers: ['Command'], key: ',' }, 'mac')).toEqual({ problem: 'reserved', owner: 'everyApp' })
     })
 
     it('lets the default and an unused combination through', () => {

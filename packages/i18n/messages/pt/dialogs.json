@@ -657,6 +657,8 @@
         },
         "actions": {
             "controlCenter": "Abrir a central de controle",
+            "searchConversations": "Pesquisar suas conversas",
+            "preferences": "Abrir suas preferências",
             "askRerun": "{named, select, yes {Perguntar a {name}, fora de um chat} other {Perguntar ao seu Chief of Staff, fora de um chat}}",
             "askRerunAnywhere": "{named, select, yes {Perguntar a {name}, de qualquer lugar} other {Perguntar ao seu Chief of Staff, de qualquer lugar}}",
             "holdToTalk": "{named, select, yes {Segure para falar com {name}} other {Segure para falar com seu Chief of Staff}}",

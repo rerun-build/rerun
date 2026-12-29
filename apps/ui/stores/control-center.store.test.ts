@@ -22,3 +22,14 @@ describe('recent agents', () => {
         expect(useControlCenterStore.getState().recentAgentIds).toEqual(['a'])
     })
 })
+
+describe('the chip the search opens on', () => {
+    it('opens on the conversations for ⌘P, and on every chip again once closed', () => {
+        const store = useControlCenterStore.getState()
+        store.openConversationSearch()
+        expect(useControlCenterStore.getState()).toMatchObject({ open: true, openFilter: 'conversation' })
+        store.setOpen(false)
+        store.openControlCenter()
+        expect(useControlCenterStore.getState()).toMatchObject({ open: true, openFilter: 'all' })
+    })
+})

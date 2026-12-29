@@ -657,6 +657,8 @@
         },
         "actions": {
             "controlCenter": "Kontrol merkezini aç",
+            "searchConversations": "Konuşmalarınızda arayın",
+            "preferences": "Tercihlerinizi açın",
             "askRerun": "{named, select, yes {Sohbet dışında {name} ile konuşun} other {Sohbet dışında Chief of Staff'ınıza sorun}}",
             "askRerunAnywhere": "{named, select, yes {Her yerden {name} ile konuşun} other {Her yerden Chief of Staff'ınıza sorun}}",
             "holdToTalk": "{named, select, yes {{name} ile konuşmak için basılı tutun} other {Chief of Staff'ınızla konuşmak için basılı tutun}}",

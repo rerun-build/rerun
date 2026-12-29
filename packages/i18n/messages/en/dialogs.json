@@ -747,6 +747,8 @@
         },
         "actions": {
             "controlCenter": "Open the control center",
+            "searchConversations": "Search your conversations",
+            "preferences": "Open your preferences",
             "askRerun": "{named, select, yes {Ask {name}, outside a chat} other {Ask your Chief of Staff, outside a chat}}",
             "askRerunAnywhere": "{named, select, yes {Ask {name}, from anywhere} other {Ask your Chief of Staff, from anywhere}}",
             "holdToTalk": "{named, select, yes {Hold to talk to {name}} other {Hold to talk to your Chief of Staff}}",

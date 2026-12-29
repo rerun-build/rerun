@@ -657,6 +657,8 @@
         },
         "actions": {
             "controlCenter": "開啟控制中心",
+            "searchConversations": "搜尋你的對話",
+            "preferences": "開啟你的偏好設定",
             "askRerun": "{named, select, yes {在對話外詢問 {name}} other {在對話外詢問您的 Chief of Staff}}",
             "askRerunAnywhere": "{named, select, yes {隨時隨地詢問 {name}} other {隨時隨地詢問您的 Chief of Staff}}",
             "holdToTalk": "{named, select, yes {按住以與 {name} 交談} other {按住以與您的 Chief of Staff 交談}}",

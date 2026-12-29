@@ -9,6 +9,7 @@ import { Kbd } from '@/components/ui/kbd'
 import { usePageAnimates } from '@/hooks/usePageAttention'
 import { MicIcon, SendIcon } from '@/lib/icons'
 import { useForemanName } from '@/hooks/useForemanName'
+import { useBoardStore } from '@/stores/board.store'
 
 import { useTypewriter } from './useTypewriter'
 
@@ -45,6 +46,8 @@ export function ForemanPillField({ inputRef, mod, draft, focused, hidden = false
     const unattended = !usePageAnimates()
     const suggestion = useTypewriter(prompts, { paused: !!reducedMotion || focused, frozen: unattended || hidden })
     const writing = focused || draft.length > 0
+    // An open coworker panel takes ⌘K for a new conversation (ControlCenter.tsx): the key is not shown where it does not come here.
+    const modKReachesPill = !useBoardStore(s => s.selectedAgentId)
 
     useEffect(() => {
         const input = inputRef.current
@@ -87,7 +90,7 @@ export function ForemanPillField({ inputRef, mod, draft, focused, hidden = false
                 />
                 {!writing && (
                     <span aria-hidden className="flex shrink-0 items-center gap-1 pe-1">
-                        <Kbd className={KEY}>{mod}K</Kbd>
+                        {modKReachesPill && <Kbd className={KEY}>{mod}K</Kbd>}
                         <Kbd className={KEY}>
                             <MicIcon className="size-2.5" />
                             Space

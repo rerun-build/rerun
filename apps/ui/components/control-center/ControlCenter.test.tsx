@@ -12,7 +12,9 @@ const mocks = vi.hoisted(() => ({
     view: null as ControlCenterViewProps | null,
     machine: { hits: [] as WorkspaceSearchHit[], loading: false, unavailable: false, truncated: false },
     conversations: { hits: [], loading: false },
+    mac: true,
 }))
+vi.mock('@/lib/platform', async importOriginal => ({ ...(await importOriginal<object>()), isApplePlatform: () => mocks.mac }))
 vi.mock('./ControlCenterView', async importOriginal => ({
     ...(await importOriginal<typeof import('./ControlCenterView')>()),
     ControlCenterView: (props: ControlCenterViewProps) => {
@@ -34,6 +36,7 @@ const { ControlCenter } = await import('./ControlCenter')
 const { ControlCenterPanel } = await import('./ControlCenterView')
 const { useBoardStore } = await import('@/stores/board.store')
 const { useControlCenterStore } = await import('@/stores/control-center.store')
+const { useSettingsStore } = await import('@/stores/settings.store')
 
 const coworker = (id: string, name: string, description: string | null = null) => ({ id, name, handle: null, description, status: 'idle', spaceId: 'growth', disabledAt: null }) as never
 const soul = (agentId: string, snippet: string): WorkspaceSearchHit => ({ kind: 'coworker', agentId, field: 'soul', line: 1, snippet })
@@ -95,6 +98,98 @@ describe('the global search of the control center', () => {
         expect(hits(await search('zzz')).loading).toBe(true)
         expect(hits(await search('zzz', 'conversation')).loading).toBe(true)
         expect(hits(await search('zzz', 'file')).loading).toBe(false)
+    })
+})
+
+describe('the shortcuts of the control center', () => {
+    const press = (key: string, modifiers: { metaKey?: boolean; ctrlKey?: boolean }, target: EventTarget = window) =>
+        act(async () => {
+            target.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...modifiers }))
+        })
+    const field = () => {
+        const textarea = document.createElement('textarea')
+        document.body.append(textarea)
+        textarea.focus()
+        return textarea
+    }
+
+    beforeEach(async () => {
+        mocks.mac = true
+        useControlCenterStore.setState({ open: false, openFilter: 'all' })
+        useSettingsStore.setState({ open: false, page: null })
+        await act(async () => root.render(createElement(ControlCenter)))
+    })
+
+    it('opens the Preferences on ⌘, from the message field, and closes the center on the way', async () => {
+        useControlCenterStore.setState({ open: true })
+        const textarea = field()
+        await press(',', { metaKey: true }, textarea)
+        expect(useSettingsStore.getState()).toMatchObject({ open: true, page: 'preferences' })
+        expect(useControlCenterStore.getState().open).toBe(false)
+        textarea.remove()
+    })
+
+    it('turns the settings to the Preferences on ⌘, from another of their pages', async () => {
+        useSettingsStore.getState().openSettings('members')
+        await press(',', { metaKey: true })
+        expect(useSettingsStore.getState()).toMatchObject({ open: true, page: 'preferences' })
+    })
+
+    it('leaves ⌘, and ⌘P alone while a dialog is open', async () => {
+        const dialog = document.createElement('div')
+        dialog.setAttribute('role', 'dialog')
+        document.body.append(dialog)
+        await press(',', { metaKey: true })
+        await press('p', { metaKey: true })
+        expect(useSettingsStore.getState().open).toBe(false)
+        expect(useControlCenterStore.getState().open).toBe(false)
+        dialog.remove()
+    })
+
+    it('takes Ctrl, not ⌘, away from a Mac', async () => {
+        mocks.mac = false
+        await press(',', { metaKey: true })
+        expect(useSettingsStore.getState().open).toBe(false)
+        await press(',', { ctrlKey: true })
+        expect(useSettingsStore.getState().open).toBe(true)
+    })
+
+    it('opens the search on the conversations on ⌘P, and closes it on the next one', async () => {
+        await press('p', { metaKey: true })
+        expect(useControlCenterStore.getState().open).toBe(true)
+        await act(async () => mocks.view!.onQueryChange('budget'))
+        expect(mocks.view!.filter).toBe('conversation')
+        await press('p', { metaKey: true })
+        expect(useControlCenterStore.getState().open).toBe(false)
+    })
+
+    it('turns an open center to the conversations on ⌘P, keeping what was typed', async () => {
+        useControlCenterStore.getState().openControlCenter()
+        await act(async () => root.render(createElement(ControlCenter)))
+        await act(async () => mocks.view!.onQueryChange('budget'))
+        expect(mocks.view!.filter).toBe('all')
+        await press('p', { metaKey: true })
+        expect(useControlCenterStore.getState().open).toBe(true)
+        expect(mocks.view!.query).toBe('budget')
+        expect(mocks.view!.filter).toBe('conversation')
+    })
+
+    it('turns back to the conversations on ⌘P once another chip is picked', async () => {
+        await press('p', { metaKey: true })
+        await act(async () => mocks.view!.onQueryChange('budget'))
+        await act(async () => mocks.view!.onFilterChange!('all'))
+        expect(mocks.view!.filter).toBe('all')
+        await press('p', { metaKey: true })
+        expect(useControlCenterStore.getState().open).toBe(true)
+        expect(mocks.view!.filter).toBe('conversation')
+    })
+
+    it('opens the search on every chip again after ⌘P', async () => {
+        await press('p', { metaKey: true })
+        await press('p', { metaKey: true })
+        await press('f', { metaKey: true })
+        await act(async () => mocks.view!.onQueryChange('budget'))
+        expect(mocks.view!.filter).toBe('all')
     })
 })
 

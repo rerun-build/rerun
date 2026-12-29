@@ -657,6 +657,8 @@
         },
         "actions": {
             "controlCenter": "Открыть центр управления",
+            "searchConversations": "Поиск по вашим разговорам",
+            "preferences": "Открыть ваши предпочтения",
             "askRerun": "{named, select, yes {Спросить: {name}, вне чата} other {Спросить Chief of Staff вне чата}}",
             "askRerunAnywhere": "{named, select, yes {Спросить: {name}, откуда угодно} other {Спросить Chief of Staff откуда угодно}}",
             "holdToTalk": "{named, select, yes {Удерживайте, чтобы говорить: {name}} other {Удерживайте, чтобы говорить с Chief of Staff}}",

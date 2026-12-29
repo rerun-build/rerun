@@ -13,7 +13,7 @@ import { useTranslations } from 'next-intl'
 import { type EnterKeyMode, useEnterKey } from '@/lib/chat/enter-key'
 import { useHasChiefOfStaff } from '@/components/foreman/useHasChiefOfStaff'
 
-type ShortcutAction = 'controlCenter' | 'askRerun' | 'askRerunAnywhere' | 'holdToTalk' | 'searchInPage' | 'newConversation' | 'closeTab' | 'sendMessage' | 'newLine' | 'sendNow' | 'selectMessage' | 'editMessage' | 'regenerateReply' | 'quoteSelection' | 'copyMessage' | 'copyMessageLink' | 'deleteMessage' | 'deselectMessage' | 'previousFile' | 'nextFile' | 'zoomIn' | 'zoomOut' | 'fitBoard' | 'fitBox'
+type ShortcutAction = 'controlCenter' | 'searchConversations' | 'preferences' | 'askRerun' | 'askRerunAnywhere' | 'holdToTalk' | 'searchInPage' | 'newConversation' | 'closeTab' | 'sendMessage' | 'newLine' | 'sendNow' | 'selectMessage' | 'editMessage' | 'regenerateReply' | 'quoteSelection' | 'copyMessage' | 'copyMessageLink' | 'deleteMessage' | 'deselectMessage' | 'previousFile' | 'nextFile' | 'zoomIn' | 'zoomOut' | 'fitBoard' | 'fitBox'
 type Shortcut = { keys: string[]; action: ShortcutAction }
 type ShortcutGroup = { title: 'general' | 'chat' | 'files' | 'board'; shortcuts: Shortcut[] }
 
@@ -41,6 +41,8 @@ function buildGroups(mod: string, chiefOfStaff: boolean, enterKey: EnterKeyMode)
             title: 'general',
             shortcuts: [
                 { keys: [mod, 'F'], action: 'controlCenter' },
+                { keys: [mod, 'P'], action: 'searchConversations' },
+                { keys: [mod, ','], action: 'preferences' },
                 { keys: [mod, 'K'], action: 'askRerun' },
                 { keys: [mod === '⌘' ? '⌃' : 'Ctrl', '×2'], action: 'askRerunAnywhere' },
                 { keys: ['Space'], action: 'holdToTalk' },

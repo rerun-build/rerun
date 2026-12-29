@@ -657,6 +657,8 @@
         },
         "actions": {
             "controlCenter": "Deschideți centrul de control",
+            "searchConversations": "Caută în conversațiile tale",
+            "preferences": "Deschideți preferințele",
             "askRerun": "{named, select, yes {Întrebați-l pe {name}, în afara unui chat} other {Întrebați-l pe Chief of Staff, în afara unui chat}}",
             "askRerunAnywhere": "{named, select, yes {Întrebați-l pe {name}, de oriunde} other {Întrebați-l pe Chief of Staff, de oriunde}}",
             "holdToTalk": "{named, select, yes {Țineți apăsat pentru a vorbi cu {name}} other {Țineți apăsat pentru a vorbi cu Chief of Staff}}",

@@ -657,6 +657,8 @@
         },
         "actions": {
             "controlCenter": "제어 센터 열기",
+            "searchConversations": "대화 검색",
+            "preferences": "환경설정 열기",
             "askRerun": "{named, select, yes {대화 밖에서 {name}에게 묻기} other {대화 밖에서 Chief of Staff에게 묻기}}",
             "askRerunAnywhere": "{named, select, yes {어디서든 {name}에게 묻기} other {어디서든 Chief of Staff에게 묻기}}",
             "holdToTalk": "{named, select, yes {누른 채로 {name}에게 말하기} other {누른 채로 Chief of Staff에게 말하기}}",

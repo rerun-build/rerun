@@ -1,4 +1,5 @@
 import { pushRecentAgent } from '@/lib/control-center/commands'
+import type { SearchFilter } from '@/lib/control-center/global-search'
 import { create } from 'zustand'
 
 const RECENT_AGENTS_KEY = 'control-center-recent-agents'
@@ -15,17 +16,24 @@ function readRecentAgents(): string[] {
 
 type ControlCenterState = {
     open: boolean
+    // The chip the search shows: ⌘P puts it on the conversations, closing puts it back on every source.
+    openFilter: SearchFilter
     recentAgentIds: string[]
     setOpen: (open: boolean) => void
+    setOpenFilter: (filter: SearchFilter) => void
     openControlCenter: () => void
+    openConversationSearch: () => void
     rememberAgent: (agentId: string) => void
 }
 
 export const useControlCenterStore = create<ControlCenterState>((set, get) => ({
     open: false,
+    openFilter: 'all',
     recentAgentIds: readRecentAgents(),
-    setOpen: open => set({ open }),
+    setOpen: open => set(open ? { open } : { open: false, openFilter: 'all' }),
+    setOpenFilter: openFilter => set({ openFilter }),
     openControlCenter: () => get().setOpen(true),
+    openConversationSearch: () => set({ open: true, openFilter: 'conversation' }),
     rememberAgent: agentId => {
         const recentAgentIds = pushRecentAgent(get().recentAgentIds, agentId)
         set({ recentAgentIds })

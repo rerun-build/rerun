@@ -84,8 +84,8 @@ const OTHER_RESERVED: Record<string, ShortcutOwner> = {
     'Shift+Super+S': 'screenshot',
 }
 
-// The editing keys every app answers: a global shortcut on them would take copy and paste away.
-const EDITING_KEYS = new Set(['A', 'C', 'F', 'N', 'O', 'P', 'Q', 'S', 'T', 'V', 'W', 'X', 'Y', 'Z'])
+// The keys every app answers (copy, paste, ⌘, for the settings…): a global shortcut on them would take them from every app.
+const EDITING_KEYS = new Set(['A', 'C', 'F', 'N', 'O', 'P', 'Q', 'S', 'T', 'V', 'W', 'X', 'Y', 'Z', ','])
 
 export type ShortcutProblem = { problem: 'needsModifier' } | { problem: 'reserved'; owner: ShortcutOwner }
 

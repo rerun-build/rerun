@@ -25,6 +25,7 @@ import { useDesktopStore } from '@/stores/desktop.store'
 import { selectForemanOpen, useForemanStore } from '@/stores/foreman.store'
 import { useForemanVisible } from '@/components/foreman/useForemanVisible'
 import { useNotificationsStore } from '@/stores/notifications.store'
+import { useSettingsStore } from '@/stores/settings.store'
 import { useShortcutsStore } from '@/stores/shortcuts.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { useSession } from '@/supabase/session/SessionProvider'
@@ -55,6 +56,12 @@ const ROOT: Page = { kind: 'root' }
 const AGENT_RESULTS = 8
 const BOX_RESULTS = 5
 const MIN_CONVERSATION_QUERY = 2
+// With ⌘ on a Mac, Ctrl elsewhere.
+const CENTER_KEYS = new Set(['f', 'k', ',', 'p'])
+const OPEN_LAYERS = '[role="dialog"], [role="alertdialog"]'
+
+// A dialog other than the settings and the center: ⌘, and ⌘P would open over it, its focus trapped.
+const layerInTheWay = () => Array.from(document.querySelectorAll(OPEN_LAYERS)).some(layer => !layer.closest('[data-settings-view], [data-control-center]'))
 
 type HitRow = ControlRow & { source: SearchSource }
 
@@ -109,8 +116,10 @@ export function ControlCenter() {
     const agentTabs = useAgentTabs()
     const features = useWorkspaceFeatures()
     const open = useControlCenterStore(s => s.open)
+    const openFilter = useControlCenterStore(s => s.openFilter)
     const viewMounted = useLazyMount(open, loadControlCenterView)
     const setOpen = useControlCenterStore(s => s.setOpen)
+    const setOpenFilter = useControlCenterStore(s => s.setOpenFilter)
     const recentAgentIds = useControlCenterStore(s => s.recentAgentIds)
     const agents = useBoardStore(s => s.agents)
     const spaces = useBoardStore(s => s.spaces)
@@ -133,12 +142,15 @@ export function ControlCenter() {
     const [query, setQuery] = useState('')
     const [filter, setFilter] = useState<SearchFilter>('all')
     const [wasOpen, setWasOpen] = useState(open)
-    if (wasOpen !== open) {
+    const [openedOn, setOpenedOn] = useState(openFilter)
+    if (wasOpen !== open || openedOn !== openFilter) {
+        const opening = open && !wasOpen
         setWasOpen(open)
+        setOpenedOn(openFilter)
+        if (opening) setQuery('')
         if (open) {
             setPages([ROOT])
-            setQuery('')
-            setFilter('all')
+            setFilter(openFilter)
         }
     }
 
@@ -163,6 +175,8 @@ export function ControlCenter() {
     // Without an assistant to write to (a phone, the onboarding, an organization's workspace) it toggles the center as ⌘F does.
     // The chats of closed panels stay mounted and listen for ⌘K on the document, hence the
     // stopPropagation.
+    // ⌘, opens the Preferences and ⌘P the search on the conversations, a field holding the caret
+    // included, but not over a dialog.
     // Ctrl tapped twice (⌃ on a Mac too) goes to the same place as ⌘K, from anywhere: alone, Ctrl
     // means nothing else. Not while a shortcut field of the desktop settings records one.
     useEffect(() => {
@@ -187,10 +201,24 @@ export function ControlCenter() {
         const onKey = (event: KeyboardEvent) => {
             // Chrome autofill fires keydown events without a key.
             const key = event.key?.toLowerCase()
-            if ((key !== 'f' && key !== 'k') || event.shiftKey || event.altKey) return
+            if (!key || !CENTER_KEYS.has(key) || event.shiftKey || event.altKey) return
             const mac = isApplePlatform()
             if (mac ? !event.metaKey || event.ctrlKey : !event.ctrlKey || event.metaKey) return
             const center = useControlCenterStore.getState()
+            if (key === ',' || key === 'p') {
+                if (document.querySelector('[data-shortcut-recording]') || layerInTheWay()) return
+                event.preventDefault()
+                event.stopPropagation()
+                if (key === ',') {
+                    if (center.open) center.setOpen(false)
+                    const settings = useSettingsStore.getState()
+                    if (!settings.open || settings.page !== 'preferences') settings.openSettings('preferences')
+                    return
+                }
+                if (center.open && center.openFilter === 'conversation') center.setOpen(false)
+                else center.openConversationSearch()
+                return
+            }
             if (key === 'k') {
                 if (!center.open && (useBoardStore.getState().selectedAgentId || document.querySelector('[data-brain-workspace]'))) return
                 event.preventDefault()
@@ -523,7 +551,7 @@ export function ControlCenter() {
             mod={mod}
             chips={searchingEverything ? sourceChips() : undefined}
             filter={shownFilter}
-            onFilterChange={setFilter}
+            onFilterChange={setOpenFilter}
             onAsk={searchingEverything && assistantReady ? run(commandActions.ask_assistant) : undefined}
         />
     )
