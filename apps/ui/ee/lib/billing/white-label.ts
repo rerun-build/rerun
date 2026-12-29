@@ -15,15 +15,19 @@ export function whiteLabelPriceId(): string {
     return id
 }
 
-function isWhiteLabelPriceId(priceId: string | null | undefined): boolean {
-    return !!priceId && priceId === process.env[PRICE_ENV]
+// The configured price, or an older one an agency kept once a new grid was minted: the script writes
+// this metadata on every white label price it creates.
+function isWhiteLabelPrice(price: Pick<Stripe.Price, 'id' | 'metadata'> | null | undefined): boolean {
+    if (!price) return false
+    if (price.id === process.env[PRICE_ENV]) return true
+    return price.metadata?.rerun === 'plan' && price.metadata?.key === 'white_label'
 }
 
 // The kind is written on the subscription by the checkout; the price is the fallback for one opened by
 // hand in the dashboard.
 export function isOrganizationSubscription(subscription: Pick<Stripe.Subscription, 'metadata' | 'items'>): boolean {
     if (subscription.metadata?.kind === ORGANIZATION_SUBSCRIPTION_KIND) return true
-    return (subscription.items?.data ?? []).some(item => isWhiteLabelPriceId(item.price?.id))
+    return (subscription.items?.data ?? []).some(item => isWhiteLabelPrice(item.price))
 }
 
 export function isOrganizationCheckoutSession(session: Pick<Stripe.Checkout.Session, 'metadata'>): boolean {
@@ -47,7 +51,7 @@ export function seatsOfSubscription(subscription: Pick<Stripe.Subscription, 'ite
 
 export function seatItemOf(subscription: Pick<Stripe.Subscription, 'items'>): Stripe.SubscriptionItem | null {
     const items = subscription.items?.data ?? []
-    return items.find(candidate => isWhiteLabelPriceId(candidate.price?.id)) ?? items.find(candidate => !ADD_ON_ITEM_KINDS.includes(candidate.metadata?.kind ?? '')) ?? null
+    return items.find(candidate => isWhiteLabelPrice(candidate.price)) ?? items.find(candidate => !ADD_ON_ITEM_KINDS.includes(candidate.metadata?.kind ?? '')) ?? null
 }
 
 // A new organization, or the renewal of one whose subscription ended (`organizationId`). `color` and

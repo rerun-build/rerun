@@ -80,8 +80,8 @@ function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKee
     const date = (iso: string | null) => (iso ? longDate(iso, locale) : '')
     const { status, seats, activeWorkspaces, workspaceCents, proAppsCents, machinesCents, monthlyCents, periodEnd, trialEndsAt, cancelAt, deletionAt, card } = billing
     const addOnsCents = proAppsCents + machinesCents
-    const monthlyDetail = () => {
-        const parts = { workspace: money(workspaceCents), apps: money(proAppsCents), machines: money(machinesCents) }
+    const monthlyDetail = (perWorkspaceCents: number) => {
+        const parts = { workspace: money(perWorkspaceCents), apps: money(proAppsCents), machines: money(machinesCents) }
         if (proAppsCents > 0 && machinesCents > 0) return t('perWorkspaceAppsAndMachines', parts)
         if (proAppsCents > 0) return t('perWorkspaceAndApps', parts)
         if (machinesCents > 0) return t('perWorkspaceAndMachines', parts)
@@ -117,7 +117,7 @@ function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKee
                         </TooltipDisabledReason>
                     }
                 />
-                <Row label={t('monthly', { amount: money(monthlyCents) })} detail={monthlyDetail()} />
+                {monthlyCents !== null && workspaceCents !== null && <Row label={t('monthly', { amount: money(monthlyCents) })} detail={monthlyDetail(workspaceCents)} />}
                 <Row label={when[status]} detail={hint[status]} />
             </Section>
             <Section title={t('payment')}>
@@ -162,7 +162,7 @@ function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKee
                 </div>
             )}
             {error && <p className="text-sm text-destructive">{error}</p>}
-            <SeatsDialog open={changing} onOpenChange={setChanging} seats={seats} floor={activeWorkspaces} addOnsCents={addOnsCents} endsTrial={status === 'trialing'} onQuote={onQuote} onChange={onChangeSeats} />
+            <SeatsDialog open={changing} onOpenChange={setChanging} seats={seats} floor={activeWorkspaces} tiers={billing.priceTiers} addOnsCents={addOnsCents} endsTrial={status === 'trialing'} onQuote={onQuote} onChange={onChangeSeats} />
         </>
     )
 }

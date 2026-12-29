@@ -18,6 +18,7 @@ describe('the console’s Billing', () => {
         seats: 10,
         activeWorkspaces: 7,
         workspaceCents: 1500,
+        priceTiers: [{ up_to: 'inf', unit_amount: 1500 }],
         proAppsCents: 0,
         machinesCents: 0,
         monthlyCents: 15_000,
@@ -52,6 +53,13 @@ describe('the console’s Billing', () => {
         expect(text()).toContain('$15 per workspace and $90 for larger machines')
         await render(<BillingView billing={stripe({ proAppsCents: 900, machinesCents: 2_000, monthlyCents: 17_900 })} block={null} {...handlers()} />)
         expect(text()).toContain('$15 per workspace, $9 for Pro apps and $20 for larger machines')
+    })
+
+    it('says no amount rather than a wrong one when Stripe did not tell the price', async () => {
+        await render(<BillingView billing={stripe({ priceTiers: null, workspaceCents: null, monthlyCents: null })} block={null} {...handlers()} />)
+        expect(text()).toContain('10 client workspaces')
+        expect(text()).not.toContain('per month')
+        expect(button('Change')!.disabled).toBe(false)
     })
 
     it('says an organization billed by hand is', async () => {

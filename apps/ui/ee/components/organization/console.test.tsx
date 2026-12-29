@@ -209,6 +209,15 @@ describe('NewWorkspaceView', () => {
         expect(await reasonOf(button('Create and invite'))).toContain('suspended')
         expect(onCreate).not.toHaveBeenCalled()
     })
+
+    it('offers one more place at the price of its own grid, and still offers it when the grid could not be read', async () => {
+        const addPlace = { seats: 10, floor: 10, tiers: [{ up_to: 'inf' as const, unit_amount: 1500 }], onQuote: vi.fn(() => new Promise<never>(noop)), onChange: vi.fn(ok) }
+        await render(view({ limitReached: 10, addPlace }))
+        expect(button('Add a workspace for $15 more per month').disabled).toBe(false)
+        await render(view({ limitReached: 10, addPlace: { ...addPlace, tiers: null } }))
+        await click(button('Client workspaces'))
+        expect(document.body.textContent).toContain('Workspaces you pay for')
+    })
 })
 
 describe('CreditView', () => {

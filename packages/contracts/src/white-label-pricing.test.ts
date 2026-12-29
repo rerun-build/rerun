@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isSelfServeWorkspaceCount, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_PRICE_RULE, WHITE_LABEL_SELF_SERVE_MAX, whiteLabelMonthlyCents, whiteLabelStripeTiers, whiteLabelTier, whiteLabelWorkspaceCents } from './white-label-pricing.js'
+import { isSelfServeWorkspaceCount, tieredMonthlyCents, tieredWorkspaceCents, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_PRICE_RULE, WHITE_LABEL_SELF_SERVE_MAX, whiteLabelMonthlyCents, whiteLabelStripeTiers, whiteLabelTier, whiteLabelWorkspaceCents, type WhiteLabelStripeTier } from './white-label-pricing.js'
 
 describe('white label price', () => {
     it('takes $1 off per workspace from $20 at 5 to $15 at 10, then 10 cents down to a $10 floor', () => {
@@ -40,5 +40,31 @@ describe('white label price', () => {
         expect(tiers.at(-2)).toEqual({ up_to: WHITE_LABEL_SELF_SERVE_MAX - 1, unit_amount: 1010 })
         expect(tiers.at(-1)).toEqual({ up_to: 'inf', unit_amount: 1000 })
         for (const tier of tiers.slice(0, -1)) expect(tier.unit_amount).toBe(whiteLabelWorkspaceCents(tier.up_to as number))
+    })
+})
+
+describe('the price of a count on the tiers of a Stripe price', () => {
+    it('is the formula on the tiers the formula writes', () => {
+        const tiers = whiteLabelStripeTiers()
+        for (let workspaces = 1; workspaces <= 200; workspaces++) {
+            expect(tieredWorkspaceCents(tiers, workspaces)).toBe(whiteLabelWorkspaceCents(workspaces))
+            expect(tieredMonthlyCents(tiers, workspaces)).toBe(whiteLabelMonthlyCents(workspaces))
+        }
+    })
+
+    it('keeps the grid an agency subscribed on', () => {
+        const older: WhiteLabelStripeTier[] = [
+            { up_to: 5, unit_amount: 2000 },
+            { up_to: 10, unit_amount: 1500 },
+            { up_to: 'inf', unit_amount: 1000 },
+        ]
+        expect(tieredWorkspaceCents(older, 3)).toBe(2000)
+        expect(tieredMonthlyCents(older, 3)).toBe(5 * 2000)
+        expect(tieredMonthlyCents(older, 10)).toBe(10 * 1500)
+        expect(tieredMonthlyCents(older, 40)).toBe(40 * 1000)
+    })
+
+    it('reads a flat price as one open tier', () => {
+        expect(tieredMonthlyCents([{ up_to: 'inf', unit_amount: 1200 }], 12)).toBe(12 * 1200)
     })
 })

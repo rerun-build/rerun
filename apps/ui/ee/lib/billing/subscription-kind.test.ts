@@ -29,6 +29,13 @@ describe('subscriptionKindOf', () => {
         expect(subscriptionKindOf(subscription({}, ['price_white_label']))).toBe('organization')
     })
 
+    it('knows an organization by an older white label price, never by an apps pack price', () => {
+        vi.stubEnv('STRIPE_PRICE_WHITE_LABEL_MONTHLY', 'price_white_label')
+        const on = (metadata: Record<string, string>) => ({ id: 'sub_1', metadata: {}, items: { data: [{ price: { id: 'price_older', metadata } }] } }) as unknown as Stripe.Subscription
+        expect(subscriptionKindOf(on({ rerun: 'plan', key: 'white_label' }))).toBe('organization')
+        expect(subscriptionKindOf(on({ rerun: 'plan', key: 'white_label_apps_pack' }))).not.toBe('organization')
+    })
+
     it('reads an organization first, then the lifetime slots, before the template fallback on unknown prices', () => {
         vi.stubEnv('STRIPE_PRICE_WHITE_LABEL_MONTHLY', 'price_white_label')
         expect(subscriptionKindOf(subscription({ kind: 'lifetime_addons' }, ['price_white_label']))).toBe('organization')

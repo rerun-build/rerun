@@ -59,4 +59,11 @@ describe('seatsOfSubscription', () => {
     it('never counts the accounts an organization gives as its workspaces', () => {
         expect(seatsOfSubscription({ items: { data: [appItem, seatItem] } } as never)).toBe(4)
     })
+
+    // A renewal's add-on lines carry no kind: an older white label price is told by its metadata.
+    it('counts the seats on an older white label price, before an add-on without a kind', () => {
+        const machineItem = { price: { id: 'price_machine_medium', metadata: {} }, quantity: 2, metadata: {} }
+        const olderSeats = { price: { id: 'price_white_label_2026', metadata: { rerun: 'plan', key: 'white_label' } }, quantity: 12, metadata: {} }
+        expect(seatsOfSubscription({ items: { data: [machineItem, olderSeats] } } as never)).toBe(12)
+    })
 })

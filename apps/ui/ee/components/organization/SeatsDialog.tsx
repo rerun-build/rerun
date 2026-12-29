@@ -1,6 +1,6 @@
 'use client'
 
-import { formatAmount, PLAN_CURRENCY, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, whiteLabelMonthlyCents, whiteLabelWorkspaceCents } from '@rerun/contracts'
+import { formatAmount, PLAN_CURRENCY, tieredMonthlyCents, tieredWorkspaceCents, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, type WhiteLabelStripeTier } from '@rerun/contracts'
 import { longDate } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
@@ -30,6 +30,9 @@ type SeatsFormProps = {
     floor: number
     // The count it opens on: one more, from a console that reached its maximum.
     initial?: number
+    // The tiers of the price the organization subscribed on: a change of its count keeps that price. Null
+    // when Stripe did not tell them: the quote alone says the price.
+    tiers: WhiteLabelStripeTier[] | null
     // The Pro apps accounts it gives its workspaces and their larger machines, on the same monthly bill.
     addOnsCents?: number
     // On the free trial: paying ends it, on the count it chose or another one.
@@ -72,7 +75,7 @@ function useQuote(target: number, current: number | null, onQuote: SeatsFormProp
 // How many client workspaces the organization pays for. A raise is charged today, prorated; a cut
 // starts from the next invoice. Everyone pays the price the total reaches. On the free trial, paying
 // ends it: the first invoice is charged today.
-function SeatsForm({ seats, floor, initial, addOnsCents = 0, endsTrial = false, onQuote, onChange, hold, onClose }: SeatsFormProps & { hold: Hold; onClose: () => void }) {
+function SeatsForm({ seats, floor, initial, tiers, addOnsCents = 0, endsTrial = false, onQuote, onChange, hold, onClose }: SeatsFormProps & { hold: Hold; onClose: () => void }) {
     const t = useTranslations('organization.seats')
     const tCommon = useTranslations('common')
     const locale = useLocale()
@@ -108,27 +111,35 @@ function SeatsForm({ seats, floor, initial, addOnsCents = 0, endsTrial = false, 
                 <Field label={t('count')} htmlFor="seats-count" error={error ?? undefined} helperText={floor > WHITE_LABEL_MIN_WORKSPACES && target <= min ? t('floor', { count: floor }) : undefined}>
                     <CountStepper id="seats-count" value={target} min={min} max={WHITE_LABEL_SELF_SERVE_MAX} labels={{ fewer: t('fewer'), more: t('more') }} onChange={next => (setTarget(next), setError(null))} />
                 </Field>
-                <dl className={cn('space-y-2 p-3 text-sm', PANEL_CARD)}>
-                    <Line label={t('perWorkspace')} value={money(whiteLabelWorkspaceCents(target))} />
-                    <Line label={t('monthly')} value={money(whiteLabelMonthlyCents(target) + addOnsCents)} />
-                    {!unchanged && (
-                        <div className="border-t border-border pt-2">
-                            {quote ? (
-                                <p className="text-sm text-pretty">
-                                    {quote.endsTrial
-                                        ? t('trial.due', { amount: money(quote.dueNowCents) })
-                                        : quote.direction === 'up'
-                                        ? t('up', { amount: money(quote.dueNowCents) })
-                                        : t('down', { date: quote.periodEnd ? longDate(quote.periodEnd, locale) : '', amount: money(quote.nextMonthlyCents) })}
-                                </p>
-                            ) : failed ? (
-                                <p className="text-sm text-destructive">{t('quoteFailed')}</p>
-                            ) : (
-                                <Skeleton className="h-4 w-3/4" />
-                            )}
-                        </div>
-                    )}
-                </dl>
+                {(tiers || !unchanged) && (
+                    <dl className={cn('space-y-2 p-3 text-sm', PANEL_CARD)}>
+                        {tiers ? (
+                            <>
+                                <Line label={t('perWorkspace')} value={money(tieredWorkspaceCents(tiers, target))} />
+                                <Line label={t('monthly')} value={money(tieredMonthlyCents(tiers, target) + addOnsCents)} />
+                            </>
+                        ) : (
+                            quote && <Line label={t('monthly')} value={money(quote.nextMonthlyCents)} />
+                        )}
+                        {!unchanged && (
+                            <div className={cn((tiers || quote) && 'border-t border-border pt-2')}>
+                                {quote ? (
+                                    <p className="text-sm text-pretty">
+                                        {quote.endsTrial
+                                            ? t('trial.due', { amount: money(quote.dueNowCents) })
+                                            : quote.direction === 'up'
+                                            ? t('up', { amount: money(quote.dueNowCents) })
+                                            : t('down', { date: quote.periodEnd ? longDate(quote.periodEnd, locale) : '', amount: money(quote.nextMonthlyCents) })}
+                                    </p>
+                                ) : failed ? (
+                                    <p className="text-sm text-destructive">{t('quoteFailed')}</p>
+                                ) : (
+                                    <Skeleton className="h-4 w-3/4" />
+                                )}
+                            </div>
+                        )}
+                    </dl>
+                )}
                 {target >= WHITE_LABEL_SELF_SERVE_MAX && (
                     <p className="text-xs text-muted-foreground">
                         {t.rich('max', {

@@ -1,4 +1,4 @@
-import { DEFAULT_WORKSPACE_SETTINGS, MICROS_PER_CREDIT, PERMISSION_GROUPS, RERUN_BRAND, RERUN_CATALOG_ENTRIES, whiteLabelMonthlyCents, whiteLabelWorkspaceCents, type Brand, type CoworkerLook, type OrganizationModels, type OrganizationRoleTemplate, type PermissionKey, type WorkspaceSettings } from '@rerun/contracts'
+import { DEFAULT_WORKSPACE_SETTINGS, MICROS_PER_CREDIT, PERMISSION_GROUPS, RERUN_BRAND, RERUN_CATALOG_ENTRIES, whiteLabelMonthlyCents, whiteLabelStripeTiers, whiteLabelWorkspaceCents, type Brand, type CoworkerLook, type OrganizationModels, type OrganizationRoleTemplate, type PermissionKey, type WorkspaceSettings } from '@rerun/contracts'
 import type { WorkspaceRegion } from '@rerun/cloud/engines'
 
 import type { Role } from '@/components/settings/roles/permission-catalog'
@@ -182,6 +182,7 @@ export const BILLING: OrganizationBilling = {
     seats: MAX_WORKSPACES,
     activeWorkspaces: WORKSPACES.length,
     workspaceCents: whiteLabelWorkspaceCents(MAX_WORKSPACES),
+    priceTiers: whiteLabelStripeTiers(),
     proAppsCents: 0,
     machinesCents: 0,
     monthlyCents: whiteLabelMonthlyCents(MAX_WORKSPACES),

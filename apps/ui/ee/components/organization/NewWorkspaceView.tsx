@@ -1,8 +1,9 @@
 'use client'
 
 import type { WorkspaceRegion } from '@rerun/cloud/engines'
-import { DEFAULT_AI_DATA, formatAmount, PLAN_CURRENCY, whiteLabelMonthlyCents, type AiDataSettings, type AiRegion, type Brand, type TemplateKeepOff } from '@rerun/contracts'
+import { DEFAULT_AI_DATA, formatAmount, PLAN_CURRENCY, tieredMonthlyCents, type AiDataSettings, type AiRegion, type Brand, type TemplateKeepOff, type WhiteLabelStripeTier } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
+import { Appear } from '@rerun/ui/motion'
 import { useTimeZone } from '@rerun/ui/new-agent'
 import { ScrollFade } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
@@ -41,7 +42,7 @@ import { useBlockReason } from './useBlockReason'
 
 export type NewWorkspace = { name: string; adminEmail: string; logo: File | null; starting: StartingCredit | null; templateIds: string[]; keepOff: TemplateKeepOff; region: string | null; aiRegion: AiRegion }
 
-export type AddPlace = { seats: number; floor: number; onQuote: (seats: number) => Promise<ConsoleResult<{ quote: SeatsQuote }>>; onChange: (seats: number) => Promise<ConsoleResult> }
+type AddPlace = { seats: number; floor: number; tiers: WhiteLabelStripeTier[] | null; onQuote: (seats: number) => Promise<ConsoleResult<{ quote: SeatsQuote }>>; onChange: (seats: number) => Promise<ConsoleResult> }
 
 const FORM_ID = 'new-workspace'
 const AMOUNTS = [0, 250, 500, 1000]
@@ -158,7 +159,7 @@ export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limi
                         ) : (
                             <form id={FORM_ID} onSubmit={submit} className="space-y-6">
                                 <h1 className="text-3xl font-medium tracking-tight text-balance">{t('question')}</h1>
-                                {limitReached !== null && addPlace && !blockReason && <AddPlaceNotice seats={addPlace.seats} onAdd={() => setAddingPlace(true)} />}
+                                <Appear show={limitReached !== null && !!addPlace && !blockReason}>{addPlace && <AddPlaceNotice seats={addPlace.seats} tiers={addPlace.tiers} onAdd={() => setAddingPlace(true)} />}</Appear>
                                 <div className="flex items-end gap-4">
                                     <FileDropzone onFiles={files => pickLogo(files[0])} accept={LOGO_ACCEPT} overlayLabel="" className="shrink-0">
                                         {({ inputId }) => (
@@ -196,7 +197,7 @@ export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limi
                         )}
                     </div>
                 </ScrollFade>
-                {addPlace && <SeatsDialog open={addingPlace} onOpenChange={setAddingPlace} seats={addPlace.seats} floor={addPlace.floor} initial={addPlace.seats + 1} onQuote={addPlace.onQuote} onChange={addPlace.onChange} />}
+                {addPlace && <SeatsDialog open={addingPlace} onOpenChange={setAddingPlace} seats={addPlace.seats} floor={addPlace.floor} initial={addPlace.seats + 1} tiers={addPlace.tiers} onQuote={addPlace.onQuote} onChange={addPlace.onChange} />}
                 <div className="hidden min-h-0 flex-col bg-muted/60 p-8 lg:flex xl:p-12">
                     <Browser address={t('mailTo', { email: adminEmail || t('emailPlaceholder') })} className="mx-auto w-full max-w-xl flex-1">
                         <ScaledFrame title={t('mailTitle')} srcDoc={html} sandbox="" width={EMAIL_WIDTH} className="min-h-0 flex-1" />
@@ -207,11 +208,13 @@ export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limi
     )
 }
 
-// The organization uses every place it pays for: one more costs the price of the new total.
-function AddPlaceNotice({ seats, onAdd }: { seats: number; onAdd: () => void }) {
+// The organization uses every place it pays for: one more costs the price of the new total, on the
+// grid of the price it subscribed on. Without that grid, the dialog's quote says the price.
+function AddPlaceNotice({ seats, tiers, onAdd }: { seats: number; tiers: WhiteLabelStripeTier[] | null; onAdd: () => void }) {
     const t = useTranslations('organization.create.addPlace')
+    const tSeats = useTranslations('organization.seats')
     const locale = useLocale()
-    const more = whiteLabelMonthlyCents(seats + 1) - whiteLabelMonthlyCents(seats)
+    const more = tiers ? tieredMonthlyCents(tiers, seats + 1) - tieredMonthlyCents(tiers, seats) : null
     return (
         <Alert variant="brand" animated={false} glow={false}>
             <LayoutGridIcon />
@@ -219,7 +222,7 @@ function AddPlaceNotice({ seats, onAdd }: { seats: number; onAdd: () => void }) 
             <AlertDescription>{t('description')}</AlertDescription>
             <div className="col-start-2 mt-2">
                 <Button type="button" size="sm" onClick={onAdd}>
-                    {t('add', { amount: formatAmount(more, PLAN_CURRENCY, locale) })}
+                    {more === null ? tSeats('title') : t('add', { amount: formatAmount(more, PLAN_CURRENCY, locale) })}
                 </Button>
             </div>
         </Alert>

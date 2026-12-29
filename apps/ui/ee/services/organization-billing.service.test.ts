@@ -1,5 +1,5 @@
 import type Stripe from 'stripe'
-import { whiteLabelMonthlyCents } from '@rerun/contracts'
+import { whiteLabelMonthlyCents, whiteLabelStripeTiers } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { CLIENT, organizationContext, organizationRow, organizationWorld, workspaceRow, type OrganizationWorld } from '@/ee/test/organization-world'
@@ -64,7 +64,7 @@ function subscription(overrides: Partial<Stripe.Subscription> & { quantity?: num
         cancel_at_period_end: false,
         pending_update: null,
         latest_invoice: 'in_1',
-        items: { data: [{ id: 'si_1', quantity, price: { id: PRICE }, current_period_end: PERIOD_END }] },
+        items: { data: [{ id: 'si_1', quantity, price: { id: PRICE, billing_scheme: 'tiered', tiers: whiteLabelStripeTiers() }, current_period_end: PERIOD_END }] },
         ...rest,
     } as unknown as Stripe.Subscription
 }
@@ -378,7 +378,22 @@ describe('the console’s Billing', () => {
 
     it('counts the price of every workspace at the total, and when an ended one is deleted', async () => {
         open(paidOrganization({ ended_at: '2026-12-01T00:00:00.000Z', subscription_status: 'canceled' }))
+        mocks.stripe.subscriptions.retrieve.mockResolvedValue(subscription({ status: 'canceled' }))
         expect(await billing.loadOrganizationBilling(ctx())).toMatchObject({ mode: 'stripe', status: 'ended', seats: 10, activeWorkspaces: 1, workspaceCents: 1500, monthlyCents: 15_000, deletionAt: '2027-03-01T00:00:00.000Z', heldByRerun: false })
+    })
+
+    it('says no amount rather than the formula when Stripe does not tell its price', async () => {
+        mocks.stripe.subscriptions.retrieve.mockRejectedValue(new Error('stripe down'))
+        expect(await billing.loadOrganizationBilling(ctx())).toMatchObject({ seats: 10, priceTiers: null, workspaceCents: null, monthlyCents: null })
+    })
+
+    it('counts an agency that kept an older price on the tiers of that price', async () => {
+        const older = { id: 'price_older', billing_scheme: 'tiered', tiers: [{ up_to: 9, unit_amount: 2000 }, { up_to: 'inf', unit_amount: 1500 }] }
+        const onOlderPrice = subscription({ items: { data: [{ id: 'si_1', quantity: 10, price: older, current_period_end: PERIOD_END }] } as unknown as Stripe.ApiList<Stripe.SubscriptionItem> })
+        mocks.stripe.subscriptions.retrieve.mockResolvedValue(onOlderPrice)
+        mocks.stripe.invoices.createPreview.mockResolvedValue({ amount_due: 3_000, total: 3_000 })
+        expect(await billing.loadOrganizationBilling(ctx())).toMatchObject({ seats: 10, workspaceCents: 1500, monthlyCents: 15_000, priceTiers: [{ up_to: 9, unit_amount: 2000 }, { up_to: 'inf', unit_amount: 1500 }] })
+        expect(await billing.quoteOrganizationSeats(ctx(), 12)).toMatchObject({ nextMonthlyCents: 12 * 1500 })
     })
 
     it('puts the deletion 14 days after a notice that came late', async () => {

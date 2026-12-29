@@ -1,7 +1,8 @@
 // The white label's price, per client workspace and per month, read by the landing, the app and the
 // script that writes it into Stripe. Every workspace pays the price the agency's count reaches:
 // $1 less per workspace from $20 at 5 to $15 at 10, then 10 cents less per workspace down to $10 from
-// 60 on (RER-434). Billed in USD before tax, monthly only.
+// 60 on (RER-434). Billed in USD before tax, monthly only. An agency that subscribed on an older grid
+// keeps it (`tieredWorkspaceCents`).
 export const WHITE_LABEL_MIN_WORKSPACES = 5
 
 // Bought alone up to here; beyond it, the agency talks to the team first.
@@ -56,6 +57,18 @@ export function whiteLabelStripeTiers(): WhiteLabelStripeTier[] {
     for (let workspaces = WHITE_LABEL_MIN_WORKSPACES; workspaces < WHITE_LABEL_SELF_SERVE_MAX; workspaces++) tiers.push({ up_to: workspaces, unit_amount: whiteLabelWorkspaceCents(workspaces) })
     tiers.push({ up_to: 'inf', unit_amount: whiteLabelWorkspaceCents(WHITE_LABEL_SELF_SERVE_MAX) })
     return tiers
+}
+
+// The price of a count on the tiers of the Stripe price an agency subscribed on: an agency keeps the
+// grid it signed up with, which the formula above no longer tells once it changes.
+export function tieredWorkspaceCents(tiers: readonly WhiteLabelStripeTier[], workspaces: number): number {
+    const count = Math.max(workspaces, WHITE_LABEL_MIN_WORKSPACES)
+    const tier = tiers.find(candidate => candidate.up_to === 'inf' || count <= candidate.up_to) ?? tiers.at(-1)
+    return tier?.unit_amount ?? whiteLabelWorkspaceCents(count)
+}
+
+export function tieredMonthlyCents(tiers: readonly WhiteLabelStripeTier[], workspaces: number): number {
+    return Math.max(workspaces, WHITE_LABEL_MIN_WORKSPACES) * tieredWorkspaceCents(tiers, workspaces)
 }
 
 // After an organization's subscription ends, its workspaces and their archives are kept this long,

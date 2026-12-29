@@ -1,6 +1,6 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, WHITE_LABEL_TRIAL_WORKSPACES, whiteLabelMonthlyCents, whiteLabelWorkspaceCents } from '@rerun/contracts'
+import { tieredMonthlyCents, tieredWorkspaceCents, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, WHITE_LABEL_TRIAL_WORKSPACES, whiteLabelStripeTiers, type WhiteLabelStripeTier } from '@rerun/contracts'
 import type Stripe from 'stripe'
 
 import type { Database } from '@/app/api/database.types'
@@ -179,12 +179,15 @@ export type OrganizationBilling =
           status: OrganizationBillingStatus
           seats: number
           activeWorkspaces: number
-          workspaceCents: number
+          // Null with `monthlyCents` when Stripe did not tell the price: no amount beats a wrong one.
+          workspaceCents: number | null
+          // The tiers of the price it subscribed on, which a change of its count keeps.
+          priceTiers: WhiteLabelStripeTier[] | null
           // The WhatsApp Pro, LinkedIn Pro and Slack Pro slots it gives its workspaces, inside `monthlyCents`.
           proAppsCents: number
           // The Medium and Large machines its workspaces run on, inside `monthlyCents`.
           machinesCents: number
-          monthlyCents: number
+          monthlyCents: number | null
           periodEnd: string | null
           // While the free trial runs: when it ends and Stripe bills `seats`, which it holds only one of meanwhile.
           trialEndsAt: string | null
@@ -197,20 +200,53 @@ export type OrganizationBilling =
           card: SavedCard | null
       }
 
-// The card, and the workspaces the subscription bills: during the trial the organization holds fewer
-// than that, so the row does not say it.
-async function subscriptionOf(row: BillingRow): Promise<{ card: SavedCard | null; seats: number | null }> {
-    const customerId = row.stripe_customer_id
-    if (!row.stripe_subscription_id || !customerId) return { card: null, seats: null }
-    let read: { seats: number | null; card: SavedCard | null }
+// --- The grid it is billed on ----------------------------------------------------------------------
+
+// An agency keeps the price it subscribed on, and that price's tiers once the formula has moved on: the
+// console counts on them so it says what Stripe charges. A price's amounts never change, so its tiers
+// are read once per process. Null when Stripe does not tell them: the formula may no longer be its price.
+const tiersByPrice = new Map<string, WhiteLabelStripeTier[]>()
+
+function tiersOfPrice(price: Stripe.Price): WhiteLabelStripeTier[] | null {
+    if (price.billing_scheme === 'tiered') {
+        const tiers = (price.tiers ?? []).flatMap(tier => (typeof tier.unit_amount === 'number' ? [{ up_to: tier.up_to ?? ('inf' as const), unit_amount: tier.unit_amount }] : []))
+        return tiers.length ? tiers : null
+    }
+    return typeof price.unit_amount === 'number' ? [{ up_to: 'inf', unit_amount: price.unit_amount }] : null
+}
+
+async function priceTiersOf(item: Stripe.SubscriptionItem | null): Promise<WhiteLabelStripeTier[] | null> {
+    const price = item?.price
+    if (!price) return null
+    const known = tiersByPrice.get(price.id)
+    if (known) return known
     try {
-        const subscription = await stripe.subscriptions.retrieve(row.stripe_subscription_id, { expand: ['default_payment_method'] })
-        read = { seats: seatItemOf(subscription)?.quantity ?? null, card: savedCard(subscription.default_payment_method) }
+        const tiers = tiersOfPrice(price.billing_scheme === 'tiered' && !price.tiers ? await stripe.prices.retrieve(price.id, { expand: ['tiers'] }) : price)
+        if (tiers) tiersByPrice.set(price.id, tiers)
+        return tiers
+    } catch (err) {
+        console.error('[organizations] could not read the tiers of a white label price', price.id, err)
+        return null
+    }
+}
+
+// The card, the workspaces the subscription bills (during the trial the organization holds fewer than
+// that, so the row does not say it) and the grid of its price. Without a subscription, a new one would
+// be on the formula.
+async function subscriptionOf(row: BillingRow): Promise<{ card: SavedCard | null; seats: number | null; tiers: WhiteLabelStripeTier[] | null }> {
+    const customerId = row.stripe_customer_id
+    if (!row.stripe_subscription_id || !customerId) return { card: null, seats: null, tiers: whiteLabelStripeTiers() }
+    let read: { seats: number | null; card: SavedCard | null; item: Stripe.SubscriptionItem | null }
+    try {
+        const subscription = await stripe.subscriptions.retrieve(row.stripe_subscription_id, { expand: ['default_payment_method', 'items.data.price.tiers'] })
+        const item = seatItemOf(subscription)
+        read = { seats: item?.quantity ?? null, card: savedCard(subscription.default_payment_method), item }
     } catch (err) {
         console.error('[organizations] could not read the subscription of an organization', row.id, err)
-        return { card: null, seats: null }
+        return { card: null, seats: null, tiers: null }
     }
-    return { seats: read.seats, card: read.card ?? (await customerCard(row.id, customerId)) }
+    const [card, tiers] = await Promise.all([read.card ?? customerCard(row.id, customerId), priceTiersOf(read.item)])
+    return { seats: read.seats, card, tiers }
 }
 
 async function customerCard(organizationId: string, customerId: string): Promise<SavedCard | null> {
@@ -226,7 +262,7 @@ async function customerCard(organizationId: string, customerId: string): Promise
 export async function loadOrganizationBilling({ supabase, organization }: OrganizationContext): Promise<OrganizationBilling> {
     const row = await readBillingRow(supabase, organization.id)
     if (row.billing !== 'stripe') return { mode: 'manual' }
-    const [activeWorkspaces, { card, seats: billedSeats }, proAppsCents, machinesCents] = await Promise.all([countActiveWorkspaces(supabase, row.id), subscriptionOf(row), proAppsMonthlyCents(supabase, row.id), machinesMonthlyCents(supabase, row.id)])
+    const [activeWorkspaces, { card, seats: billedSeats, tiers }, proAppsCents, machinesCents] = await Promise.all([countActiveWorkspaces(supabase, row.id), subscriptionOf(row), proAppsMonthlyCents(supabase, row.id), machinesMonthlyCents(supabase, row.id)])
     const trialing = row.subscription_status === 'trialing'
     const seats = trialing ? (billedSeats ?? row.max_workspaces) : row.max_workspaces
     return {
@@ -234,10 +270,11 @@ export async function loadOrganizationBilling({ supabase, organization }: Organi
         status: organizationBillingStatus({ subscriptionStatus: row.subscription_status, cancelAt: row.cancel_at, endedAt: row.ended_at }),
         seats,
         activeWorkspaces,
-        workspaceCents: whiteLabelWorkspaceCents(seats),
+        workspaceCents: tiers ? tieredWorkspaceCents(tiers, seats) : null,
+        priceTiers: tiers,
         proAppsCents,
         machinesCents,
-        monthlyCents: whiteLabelMonthlyCents(seats) + proAppsCents + machinesCents,
+        monthlyCents: tiers ? tieredMonthlyCents(tiers, seats) + proAppsCents + machinesCents : null,
         periodEnd: row.current_period_end,
         trialEndsAt: trialing ? row.trial_ends_at : null,
         cancelAt: row.cancel_at,
@@ -257,7 +294,7 @@ async function requireEditableSubscription({ supabase, organization }: Organizat
     const row = await readBillingRow(supabase, organization.id)
     if (row.billing !== 'stripe') throw new AppError('organizationBillingManual')
     if (!row.stripe_subscription_id) throw new AppError('organizationSubscriptionMissing')
-    const subscription = await stripe.subscriptions.retrieve(row.stripe_subscription_id)
+    const subscription = await stripe.subscriptions.retrieve(row.stripe_subscription_id, { expand: ['items.data.price.tiers'] })
     assertSubscriptionEditable(subscription)
     const item = seatItemOf(subscription)
     if (!item) throw new AppError('organizationSubscriptionMissing')
@@ -273,9 +310,11 @@ function assertSeats(seats: number, { subscription, item, activeWorkspaces }: Pi
     if (seats === item.quantity && subscription.status !== 'trialing') throw new AppError('organizationSeatsUnchanged')
 }
 
-async function addOnsMonthlyCents(supabase: SupabaseClient<Database>, organizationId: string): Promise<number> {
-    const [proApps, machines] = await Promise.all([proAppsMonthlyCents(supabase, organizationId), machinesMonthlyCents(supabase, organizationId)])
-    return proApps + machines
+// On the grid of its own price, with the Pro apps accounts it gives and its larger machines.
+async function nextMonthlyCents(supabase: SupabaseClient<Database>, organizationId: string, item: Stripe.SubscriptionItem, seats: number): Promise<number> {
+    const [tiers, proApps, machines] = await Promise.all([priceTiersOf(item), proAppsMonthlyCents(supabase, organizationId), machinesMonthlyCents(supabase, organizationId)])
+    if (!tiers) throw new Error(`The tiers of the white label price of organization ${organizationId} could not be read`)
+    return tieredMonthlyCents(tiers, seats) + proApps + machines
 }
 
 export type SeatsQuote = {
@@ -305,7 +344,7 @@ export async function quoteOrganizationSeats(ctx: OrganizationContext, seats: nu
         })
         dueNowCents = Math.max(preview.amount_due ?? preview.total, 0)
     }
-    return { seats, direction, endsTrial: false, dueNowCents, nextMonthlyCents: whiteLabelMonthlyCents(seats) + (await addOnsMonthlyCents(ctx.supabase, row.id)), periodEnd: row.current_period_end }
+    return { seats, direction, endsTrial: false, dueNowCents, nextMonthlyCents: await nextMonthlyCents(ctx.supabase, row.id, item, seats), periodEnd: row.current_period_end }
 }
 
 // The trial ends now on `seats` workspaces: the whole first invoice is due, tax included, and the next
@@ -316,7 +355,7 @@ async function quoteOrganizationTrialEnd(ctx: OrganizationContext, { row, subscr
         subscription: subscription.id,
         subscription_details: { items: [{ id: item.id, quantity: seats }], trial_end: 'now', proration_behavior: 'none' },
     })
-    return { seats, direction: 'up', endsTrial: true, dueNowCents: Math.max(preview.amount_due ?? preview.total, 0), nextMonthlyCents: whiteLabelMonthlyCents(seats) + (await addOnsMonthlyCents(ctx.supabase, row.id)), periodEnd: null }
+    return { seats, direction: 'up', endsTrial: true, dueNowCents: Math.max(preview.amount_due ?? preview.total, 0), nextMonthlyCents: await nextMonthlyCents(ctx.supabase, row.id, item, seats), periodEnd: null }
 }
 
 export type SeatsChange = { paymentClientSecret: string | null }
