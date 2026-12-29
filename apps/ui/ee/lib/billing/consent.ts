@@ -1,3 +1,4 @@
+import { WHITE_LABEL_APPS_COMMITMENT_MONTHS, type BillingInterval } from '@rerun/contracts'
 import type Stripe from 'stripe'
 
 // A buyer who is not acting professionally keeps a 14 day withdrawal right on a distance contract,
@@ -87,8 +88,10 @@ export function whiteLabelSubscriptionConsent(partnerTermsUrl: string): Pick<Str
     return { consent_collection: { terms_of_service: 'required' }, custom_text: { terms_of_service_acceptance: { message } } }
 }
 
-// The agency's own apps: bought for a year at a time, built and published for it from the day it pays.
-export function appsPackSubscriptionConsent(partnerTermsUrl: string): Pick<Stripe.Checkout.SessionCreateParams, 'consent_collection' | 'custom_text'> {
-    const message = `I accept the Terms of Service and the [White Label Partner Terms](${partnerTermsUrl}) on behalf of my business. The subscription starts now and renews every year until it is cancelled; the setup of the apps starts with it.`
+// The agency's own apps: bought for a year at a time, or monthly with a commitment and a setup billed
+// once, built and published for it from the day it pays.
+export function appsPackSubscriptionConsent(partnerTermsUrl: string, interval: BillingInterval): Pick<Stripe.Checkout.SessionCreateParams, 'consent_collection' | 'custom_text'> {
+    const terms = interval === 'monthly' ? `The subscription starts now with a ${WHITE_LABEL_APPS_COMMITMENT_MONTHS}-month commitment, then renews every month until it is cancelled; a cancellation asked during the first ${WHITE_LABEL_APPS_COMMITMENT_MONTHS} months takes effect at their end. The setup is billed once, on the first invoice, and starts with it.` : 'The subscription starts now and renews every year until it is cancelled; the setup of the apps starts with it.'
+    const message = `I accept the Terms of Service and the [White Label Partner Terms](${partnerTermsUrl}) on behalf of my business. ${terms}`
     return { consent_collection: { terms_of_service: 'required' }, custom_text: { terms_of_service_acceptance: { message } } }
 }

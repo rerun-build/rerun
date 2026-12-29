@@ -70,6 +70,8 @@ beforeEach(() => {
     vi.clearAllMocks()
     vi.stubEnv('STRIPE_PRICE_WHITE_LABEL_APPS_MOBILE', 'price_apps_mobile')
     vi.stubEnv('STRIPE_PRICE_WHITE_LABEL_APPS_PACK', 'price_apps_pack')
+    vi.stubEnv('STRIPE_PRICE_WHITE_LABEL_APPS_DESKTOP_MONTHLY', 'price_apps_desktop_monthly')
+    vi.stubEnv('STRIPE_PRICE_WHITE_LABEL_APPS_DESKTOP_SETUP', 'price_apps_desktop_setup')
     mocks.stripe = fakeStripe()
     mocks.invoiceSubscription = null
 })
@@ -119,38 +121,56 @@ describe('buying the pack', () => {
     it('opens a yearly Checkout on the organization’s customer, back to the Apps tab', async () => {
         open({ billing: 'stripe', stripe_customer_id: 'cus_nordlys' })
         mocks.stripe.checkout.sessions.create.mockResolvedValue({ url: 'https://checkout.stripe.test/s' })
-        expect(await apps.createAppsPackCheckout(organizationContext(world), 'pack')).toEqual({ url: 'https://checkout.stripe.test/s' })
+        expect(await apps.createAppsPackCheckout(organizationContext(world), 'pack', 'yearly')).toEqual({ url: 'https://checkout.stripe.test/s' })
         const session = mocks.stripe.checkout.sessions.create.mock.calls[0]![0]
         expect(session).toMatchObject({
             mode: 'subscription',
             customer: 'cus_nordlys',
             line_items: [{ price: 'price_apps_pack', quantity: 1 }],
-            metadata: { kind: 'organization_apps_pack', organization_id: NORDLYS, pack: 'pack' },
-            subscription_data: { metadata: { kind: 'organization_apps_pack', organization_id: NORDLYS, pack: 'pack' } },
+            metadata: { kind: 'organization_apps_pack', organization_id: NORDLYS, pack: 'pack', interval: 'yearly' },
+            subscription_data: { metadata: { kind: 'organization_apps_pack', organization_id: NORDLYS, pack: 'pack', interval: 'yearly' } },
             success_url: 'https://console.nordlys.test/organization/apps?apps=success',
             cancel_url: 'https://console.nordlys.test/organization/apps',
         })
+        expect(session.custom_text.terms_of_service_acceptance.message).toContain('renews every year')
+    })
+
+    it('opens a monthly Checkout with the setup billed once and the commitment agreed to', async () => {
+        open({ billing: 'stripe', stripe_customer_id: 'cus_nordlys' })
+        mocks.stripe.checkout.sessions.create.mockResolvedValue({ url: 'https://checkout.stripe.test/s' })
+        await apps.createAppsPackCheckout(organizationContext(world), 'desktop', 'monthly')
+        const session = mocks.stripe.checkout.sessions.create.mock.calls[0]![0]
+        expect(session).toMatchObject({
+            mode: 'subscription',
+            line_items: [
+                { price: 'price_apps_desktop_monthly', quantity: 1 },
+                { price: 'price_apps_desktop_setup', quantity: 1 },
+            ],
+            subscription_data: { metadata: { pack: 'desktop', interval: 'monthly' } },
+        })
+        expect(session.custom_text.terms_of_service_acceptance.message).toContain('12-month commitment')
     })
 
     it('is refused to an agency billed by hand, a pack already held and an unknown pack', async () => {
         open()
-        await expect(apps.createAppsPackCheckout(organizationContext(world), 'pack')).rejects.toMatchObject({ code: 'organizationBillingManual' })
+        await expect(apps.createAppsPackCheckout(organizationContext(world), 'pack', 'yearly')).rejects.toMatchObject({ code: 'organizationBillingManual' })
         open({ billing: 'stripe', stripe_customer_id: 'cus_nordlys', apps_pack: 'mobile' })
-        await expect(apps.createAppsPackCheckout(organizationContext(world), 'pack')).rejects.toMatchObject({ code: 'organizationAppsPackOwned' })
-        await expect(apps.createAppsPackCheckout(organizationContext(world), 'tablet')).rejects.toMatchObject({ code: 'invalidRequest' })
+        await expect(apps.createAppsPackCheckout(organizationContext(world), 'pack', 'yearly')).rejects.toMatchObject({ code: 'organizationAppsPackOwned' })
+        await expect(apps.createAppsPackCheckout(organizationContext(world), 'tablet', 'yearly')).rejects.toMatchObject({ code: 'invalidRequest' })
+        await expect(apps.createAppsPackCheckout(organizationContext(world), 'pack', 'weekly')).rejects.toMatchObject({ code: 'invalidRequest' })
         open({ billing: 'stripe', stripe_customer_id: 'cus_nordlys', apps_pack_subscription_id: 'sub_apps' })
-        await expect(apps.createAppsPackCheckout(organizationContext(world), 'pack')).rejects.toMatchObject({ code: 'organizationStillSubscribed' })
+        await expect(apps.createAppsPackCheckout(organizationContext(world), 'pack', 'yearly')).rejects.toMatchObject({ code: 'organizationStillSubscribed' })
         expect(mocks.stripe.checkout.sessions.create).not.toHaveBeenCalled()
     })
 
     it('tells the team when an agency billed by hand asks for it, never for one that pays on Stripe', async () => {
         open()
-        await apps.requestAppsPack(organizationContext(world), 'mobile')
-        expect(mocks.announce).toHaveBeenCalledWith({ organizationId: NORDLYS, name: 'Nordlys', pack: 'mobile', email: 'owner@nordlys.test', paid: false })
+        await apps.requestAppsPack(organizationContext(world), 'mobile', 'monthly')
+        expect(mocks.announce).toHaveBeenCalledWith({ organizationId: NORDLYS, name: 'Nordlys', pack: 'mobile', interval: 'monthly', email: 'owner@nordlys.test', paid: false })
 
         mocks.announce.mockClear()
         open({ billing: 'stripe' })
-        await expect(apps.requestAppsPack(organizationContext(world), 'mobile')).rejects.toMatchObject({ code: 'invalidRequest' })
+        await expect(apps.requestAppsPack(organizationContext(world), 'mobile', 'monthly')).rejects.toMatchObject({ code: 'invalidRequest' })
         expect(mocks.announce).not.toHaveBeenCalled()
     })
 })
@@ -165,7 +185,7 @@ describe('the pack’s subscription', () => {
         expect(organization()).toMatchObject({ apps_pack: 'mobile', apps_pack_subscription_id: 'sub_apps', apps_pack_period_end: new Date(PERIOD_END * 1000).toISOString() })
         expect(mocks.sendEmail).toHaveBeenCalledOnce()
         expect(mocks.sendEmail).toHaveBeenCalledWith(expect.objectContaining({ kind: 'appsPack', to: 'owner@nordlys.test', actionUrl: expect.stringMatching(/\/guide$/) }))
-        expect(mocks.announce).toHaveBeenCalledWith(expect.objectContaining({ paid: true, pack: 'mobile' }))
+        expect(mocks.announce).toHaveBeenCalledWith(expect.objectContaining({ paid: true, pack: 'mobile', interval: 'yearly' }))
 
         await apps.deliverAppsPackCheckout(session)
         expect(mocks.sendEmail).toHaveBeenCalledOnce()
@@ -189,6 +209,47 @@ describe('the pack’s subscription', () => {
 
         await apps.applyAppsPackSubscription(subscription({ cancel_at_period_end: false }))
         expect(await apps.loadOrganizationApps(organizationContext(world))).toMatchObject({ renewsAt: end, endsAt: null })
+    })
+
+    it('holds a monthly pack cancelled during its commitment until the commitment ends', async () => {
+        open({ apps_pack: 'mobile', apps_pack_subscription_id: 'sub_apps' })
+        const anchor = Date.UTC(2027, 0, 31) / 1000
+        const commitmentEnd = Date.UTC(2028, 0, 31) / 1000
+        const monthly = { metadata: { kind: 'organization_apps_pack', organization_id: NORDLYS, pack: 'mobile', interval: 'monthly', user_id: 'owner' }, billing_cycle_anchor: anchor }
+        const cancelled = subscription({ ...monthly, cancel_at_period_end: true })
+        mocks.stripe.subscriptions.retrieve.mockResolvedValue(cancelled)
+        mocks.stripe.subscriptions.update.mockResolvedValue(subscription({ ...monthly, cancel_at: commitmentEnd }))
+
+        await apps.applyAppsPackSubscription(cancelled)
+        expect(mocks.stripe.subscriptions.retrieve).toHaveBeenCalledExactlyOnceWith('sub_apps')
+        expect(mocks.stripe.subscriptions.update).toHaveBeenCalledExactlyOnceWith('sub_apps', { cancel_at: commitmentEnd, proration_behavior: 'none' })
+        expect(organization()).toMatchObject({ apps_pack: 'mobile', apps_pack_cancel_at: new Date(commitmentEnd * 1000).toISOString() })
+
+        mocks.stripe.subscriptions.retrieve.mockClear()
+        mocks.stripe.subscriptions.update.mockClear()
+        await apps.applyAppsPackSubscription(subscription({ ...monthly, cancel_at: commitmentEnd }))
+        await apps.applyAppsPackSubscription(subscription({ ...monthly, cancel_at: commitmentEnd + 31 * 86_400 }))
+        expect(mocks.stripe.subscriptions.retrieve).not.toHaveBeenCalled()
+        expect(mocks.stripe.subscriptions.update).not.toHaveBeenCalled()
+        expect(organization()).toMatchObject({ apps_pack_cancel_at: new Date((commitmentEnd + 31 * 86_400) * 1000).toISOString() })
+    })
+
+    it('leaves alone a monthly pack kept again before its cancellation’s event lands', async () => {
+        open({ apps_pack: 'mobile', apps_pack_subscription_id: 'sub_apps' })
+        const monthly = { metadata: { kind: 'organization_apps_pack', organization_id: NORDLYS, pack: 'mobile', interval: 'monthly', user_id: 'owner' }, billing_cycle_anchor: Date.UTC(2027, 0, 31) / 1000 }
+        mocks.stripe.subscriptions.retrieve.mockResolvedValue(subscription(monthly))
+
+        await apps.applyAppsPackSubscription(subscription({ ...monthly, cancel_at_period_end: true }))
+        expect(mocks.stripe.subscriptions.update).not.toHaveBeenCalled()
+        expect(organization()).toMatchObject({ apps_pack: 'mobile', apps_pack_cancel_at: null })
+    })
+
+    it('never holds a yearly pack, nor one bought before the monthly existed', async () => {
+        open({ apps_pack: 'mobile', apps_pack_subscription_id: 'sub_apps' })
+        await apps.applyAppsPackSubscription(subscription({ cancel_at_period_end: true, billing_cycle_anchor: Date.UTC(2027, 0, 31) / 1000 }))
+        expect(mocks.stripe.subscriptions.retrieve).not.toHaveBeenCalled()
+        expect(mocks.stripe.subscriptions.update).not.toHaveBeenCalled()
+        expect(organization()).toMatchObject({ apps_pack_cancel_at: new Date(PERIOD_END * 1000).toISOString() })
     })
 
     it('is followed by the organization holding it, and ends its pack, keeping what was done', async () => {

@@ -1,5 +1,5 @@
 import type { User } from '@supabase/supabase-js'
-import type { Brand, OrganizationCoworkerImage } from '@rerun/contracts'
+import type { BillingInterval, Brand, OrganizationCoworkerImage } from '@rerun/contracts'
 import type { Locale } from '@rerun/i18n'
 
 import type { ImageFile } from '@/lib/images/upload'
@@ -112,6 +112,6 @@ export async function announceNewOrganization(_organization: NewOrganization): P
 
 // An agency bought its apps pack (`paid`), or asked for it while billed by hand. `duplicateOf`: the
 // subscription its pack already holds, when `subscriptionId` paid for it a second time.
-export type AppsPackNews = { organizationId: string; name: string; pack: string; email: string | null; paid: boolean; duplicateOf?: string; subscriptionId?: string }
+export type AppsPackNews = { organizationId: string; name: string; pack: string; interval: BillingInterval; email: string | null; paid: boolean; duplicateOf?: string; subscriptionId?: string }
 
 export async function announceAppsPack(_news: AppsPackNews): Promise<void> {}

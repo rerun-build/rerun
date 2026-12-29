@@ -1,12 +1,13 @@
 import 'server-only'
-import { APP_PLATFORMS, APPS_SETUP_STEP_IDS, MOBILE_APP_PLATFORMS, PACK_PLATFORMS, reportBestEffortFailure, stepsOfPack, type AppPlatform, type AppsSetupStepId, type OrganizationAppStatus, type WhiteLabelAppsPack } from '@rerun/contracts'
+import { APP_PLATFORMS, APPS_SETUP_STEP_IDS, MOBILE_APP_PLATFORMS, PACK_PLATFORMS, reportBestEffortFailure, stepsOfPack, WHITE_LABEL_APPS_COMMITMENT_MONTHS, type AppPlatform, type AppsSetupStepId, type OrganizationAppStatus, type WhiteLabelAppsPack } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { headers } from 'next/headers'
 import type Stripe from 'stripe'
 
 import type { Database, Json } from '@/app/api/database.types'
 import type { AppsSetupStep, AppsState, OrganizationApp } from '@/ee/components/organization/apps/types'
-import { appsPackMetadata, appsPackPriceId, isAppsPack, isAppsPackSubscription, readAppsPackMetadata } from '@/ee/lib/billing/apps-pack'
+import { appsPackMetadata, appsPackPriceId, appsPackSetupPriceId, isAppsPack, isAppsPackSubscription, isBillingInterval, readAppsPackMetadata, type AppsPackMetadata } from '@/ee/lib/billing/apps-pack'
+import { addMonthsOnDay } from '@/ee/lib/billing/cancel-flow'
 import { appsPackSubscriptionConsent } from '@/ee/lib/billing/consent'
 import { subscriptionCancelAtIso, subscriptionPeriodEndIso } from '@/ee/lib/billing/marketplace'
 import { idOf, stripe, subscriptionOfInvoice } from '@/ee/lib/billing/stripe'
@@ -24,7 +25,7 @@ import { selectAll, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { APPS_SETUP_EMAIL, APPS_SETUP_STEPS, appsSetupHref } from '@rerun/cloud/apps-setup'
 import { announceAppsPack } from '@rerun/cloud/organizations.server'
 
-// An agency's own apps under its brand (RER-1254): the yearly pack it buys from its console, the steps
+// An agency's own apps under its brand (RER-1254): the pack it buys from its console, yearly or monthly, the steps
 // of their setup and each app of the pack. Rerun's team ticks the steps and writes where each app stands
 // from the admin; nothing reads the stores.
 
@@ -96,10 +97,11 @@ export async function loadOrganizationApps({ supabase, organization }: Pick<Orga
     return { kind: 'owned', pack, renewsAt: endsAt ? null : row.apps_pack_period_end, endsAt, steps: appsSetupStepsOf(pack, row.apps_setup), apps: appsOfPack(pack, apps), usage, setupEmail: APPS_SETUP_EMAIL }
 }
 
-// Paid on a Stripe Checkout page, for a year, by an agency that pays Rerun on its own. One billed by
-// hand asks instead (`requestAppsPack`).
-export async function createAppsPackCheckout(ctx: OrganizationContext, pack: unknown): Promise<{ url: string }> {
-    if (!isAppsPack(pack)) throw new AppError('invalidRequest')
+// Paid on a Stripe Checkout page, for a year or monthly, by an agency that pays Rerun on its own. One
+// billed by hand asks instead (`requestAppsPack`). Monthly, the setup is a one-time line: Stripe bills
+// it with the first invoice only.
+export async function createAppsPackCheckout(ctx: OrganizationContext, pack: unknown, interval: unknown): Promise<{ url: string }> {
+    if (!isAppsPack(pack) || !isBillingInterval(interval)) throw new AppError('invalidRequest')
     const row = await readPack(ctx.supabase, ctx.organization.id)
     if (row.billing !== 'stripe') throw new AppError('organizationBillingManual')
     if (row.apps_pack) throw new AppError('organizationAppsPackOwned')
@@ -110,18 +112,19 @@ export async function createAppsPackCheckout(ctx: OrganizationContext, pack: unk
     // Back to the tab it was bought from, on the host the team is using: the console may be served on
     // the agency's own domain.
     const page = `${requestOrigin(await headers())}${CONSOLE_HOME}/apps`
-    const metadata = appsPackMetadata({ organizationId: row.id, pack, userId: ctx.userId })
+    const metadata = appsPackMetadata({ organizationId: row.id, pack, interval, userId: ctx.userId })
+    const lineItems = [{ price: appsPackPriceId(pack, interval), quantity: 1 }, ...(interval === 'monthly' ? [{ price: appsPackSetupPriceId(pack), quantity: 1 }] : [])]
     const checkout = await stripe.checkout.sessions.create({
         mode: 'subscription',
         customer,
         customer_update: { address: 'auto', name: 'auto' },
         client_reference_id: ctx.userId,
-        line_items: [{ price: appsPackPriceId(pack), quantity: 1 }],
+        line_items: lineItems,
         payment_method_types: ['card'],
         billing_address_collection: 'required',
         automatic_tax: { enabled: true },
         tax_id_collection: { enabled: true },
-        ...appsPackSubscriptionConsent(landingUrl('/white-label-terms')),
+        ...appsPackSubscriptionConsent(landingUrl('/white-label-terms'), interval),
         subscription_data: { metadata, description: `Rerun apps: ${row.name}` },
         metadata,
         success_url: `${page}?apps=success`,
@@ -131,12 +134,12 @@ export async function createAppsPackCheckout(ctx: OrganizationContext, pack: unk
     return { url: checkout.url }
 }
 
-export async function requestAppsPack(ctx: OrganizationContext, pack: unknown): Promise<void> {
-    if (!isAppsPack(pack)) throw new AppError('invalidRequest')
+export async function requestAppsPack(ctx: OrganizationContext, pack: unknown, interval: unknown): Promise<void> {
+    if (!isAppsPack(pack) || !isBillingInterval(interval)) throw new AppError('invalidRequest')
     const row = await readPack(ctx.supabase, ctx.organization.id)
     if (row.billing === 'stripe') throw new AppError('invalidRequest')
     if (row.apps_pack) throw new AppError('organizationAppsPackOwned')
-    await announceAppsPack({ organizationId: row.id, name: row.name, pack, email: ctx.userEmail, paid: false })
+    await announceAppsPack({ organizationId: row.id, name: row.name, pack, interval, email: ctx.userEmail, paid: false })
 }
 
 const NO_PACK: OrganizationUpdate = { apps_pack: null, apps_pack_subscription_id: null, apps_pack_period_end: null, apps_pack_cancel_at: null }
@@ -164,7 +167,7 @@ export async function deliverAppsPackCheckout(session: Stripe.Checkout.Session):
     // Two checkouts opened before the first was paid, both paid: the pack keeps the subscription it
     // holds, and the team cancels and refunds the other, which nothing here would follow.
     if (row.apps_pack_subscription_id && row.apps_pack_subscription_id !== subscription.id) {
-        await announceAppsPack({ organizationId: row.id, name: row.name, pack: meta.pack, email, paid: true, duplicateOf: row.apps_pack_subscription_id, subscriptionId: subscription.id })
+        await announceAppsPack({ organizationId: row.id, name: row.name, pack: meta.pack, interval: meta.interval, email, paid: true, duplicateOf: row.apps_pack_subscription_id, subscriptionId: subscription.id })
         return
     }
     const columns = packColumnsOf(subscription, meta.pack)
@@ -176,16 +179,38 @@ export async function deliverAppsPackCheckout(session: Stripe.Checkout.Session):
     const reportFailure = (label: string) => (error: unknown) => reportBestEffortFailure(error, label, { organizationId: row.id })
     await Promise.all([
         noticeAppsPackStarted(supabase, row.id, guideUrlOf('')).catch(reportFailure('apps-pack-guide-email')),
-        announceAppsPack({ organizationId: row.id, name: row.name, pack: meta.pack, email, paid: true }).catch(reportFailure('apps-pack-announce')),
+        announceAppsPack({ organizationId: row.id, name: row.name, pack: meta.pack, interval: meta.interval, email, paid: true }).catch(reportFailure('apps-pack-announce')),
     ])
+}
+
+// The day a monthly pack's commitment ends: its first months are owed whatever happens.
+function appsPackCommitmentEnd(subscription: Pick<Stripe.Subscription, 'billing_cycle_anchor'>): number {
+    return Math.floor(addMonthsOnDay(new Date(subscription.billing_cycle_anchor * 1000), WHITE_LABEL_APPS_COMMITMENT_MONTHS).getTime() / 1000)
+}
+
+function endsBeforeCommitment(subscription: Stripe.Subscription): boolean {
+    if (ENDED_SUBSCRIPTION_STATUSES.includes(subscription.status)) return false
+    const cancelAt = subscriptionCancelAtIso(subscription)
+    return !!cancelAt && Date.parse(cancelAt) / 1000 < appsPackCommitmentEnd(subscription)
+}
+
+// A monthly pack cancelled from Stripe's portal before its commitment ends stops at that end instead,
+// where the console shows it. The team ending one early deletes the subscription, which this never sees.
+// Read again before writing: an event delivered late may carry a cancellation the agency took back since.
+async function holdAppsPackCommitment(subscription: Stripe.Subscription, meta: AppsPackMetadata): Promise<Stripe.Subscription> {
+    if (meta.interval !== 'monthly' || !endsBeforeCommitment(subscription)) return subscription
+    const live = await stripe.subscriptions.retrieve(subscription.id)
+    if (!endsBeforeCommitment(live)) return live
+    return stripe.subscriptions.update(live.id, { cancel_at: appsPackCommitmentEnd(live), proration_behavior: 'none' })
 }
 
 // A renewal, a cancellation planned or its end: the organization holding that subscription follows it.
 export async function applyAppsPackSubscription(subscription: Stripe.Subscription): Promise<void> {
     const meta = readAppsPackMetadata(subscription.metadata)
     if (!meta) return
+    const held = await holdAppsPackCommitment(subscription, meta)
     const supabase = createServiceRoleClient()
-    const { error } = await supabase.from('organizations').update<OrganizationUpdate>(packColumnsOf(subscription, meta.pack)).eq('apps_pack_subscription_id', subscription.id)
+    const { error } = await supabase.from('organizations').update<OrganizationUpdate>(packColumnsOf(held, meta.pack)).eq('apps_pack_subscription_id', subscription.id)
     if (error) throw new Error(`Failed to follow the apps pack's subscription: ${error.message}`)
 }
 

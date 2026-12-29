@@ -61,8 +61,8 @@ const SALES: [string, () => Promise<unknown>][] = [
     ['the renewal of an organization', () => renewOrganizationAction(3)],
     ['more workspaces for an organization', () => changeOrganizationSeatsAction(4)],
     ['credit for an organization', () => buyOrganizationCreditAction({ dollars: 100 })],
-    ["an organization's apps pack", () => buyAppsPackAction('pack')],
-    ["an organization's request for its apps pack", () => requestAppsPackAction('pack')],
+    ["an organization's apps pack", () => buyAppsPackAction('pack', 'monthly')],
+    ["an organization's request for its apps pack", () => requestAppsPackAction('pack', 'monthly')],
 ]
 
 beforeEach(() => {

@@ -1,3 +1,5 @@
+import type { BillingInterval } from './billing.js'
+
 // The white label's price, per client workspace and per month, read by the landing, the app and the
 // script that writes it into Stripe. Every workspace pays the price the agency's count reaches:
 // $1 less per workspace from $20 at 5 to $15 at 10, then 10 cents less per workspace down to $10 from
@@ -68,11 +70,22 @@ export const WHITE_LABEL_DELETION_NOTICE_DAYS = 14
 export const WHITE_LABEL_TRIAL_WORKSPACES = 1
 export const WHITE_LABEL_TRIAL_RETENTION_DAYS = 30
 
-// An agency's own apps under its brand (RER-1254), billed yearly. The pack is both for less than the two.
+// An agency's own apps under its brand (RER-1254), billed yearly or monthly (RER-1720). The pack is
+// both for less than the two.
 export const WHITE_LABEL_APPS_PACKS = ['mobile', 'desktop', 'pack'] as const
 export type WhiteLabelAppsPack = (typeof WHITE_LABEL_APPS_PACKS)[number]
 
 export const WHITE_LABEL_APPS_YEARLY_CENTS: Record<WhiteLabelAppsPack, number> = { mobile: 480_000, desktop: 120_000, pack: 540_000 }
 
-// Shown as offered: nothing of it is billed.
-export const WHITE_LABEL_APPS_SETUP_CENTS = 100_000
+export const WHITE_LABEL_APPS_MONTHLY_CENTS: Record<WhiteLabelAppsPack, number> = { mobile: 40_000, desktop: 10_000, pack: 45_000 }
+
+// Billed once, on the first invoice, when the apps are bought monthly; offered when they are bought
+// yearly. The pack's is the mobile one: its desktop setup is offered.
+export const WHITE_LABEL_APPS_SETUP_CENTS: Record<WhiteLabelAppsPack, number> = { mobile: 100_000, desktop: 25_000, pack: 100_000 }
+
+// Bought monthly, the apps are paid for this many months at least, then month to month.
+export const WHITE_LABEL_APPS_COMMITMENT_MONTHS = 12
+
+export function whiteLabelAppsPriceCents(pack: WhiteLabelAppsPack, interval: BillingInterval): number {
+    return (interval === 'monthly' ? WHITE_LABEL_APPS_MONTHLY_CENTS : WHITE_LABEL_APPS_YEARLY_CENTS)[pack]
+}
