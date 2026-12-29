@@ -13,7 +13,7 @@ export const SURFACE_EASE = [0.22, 1, 0.36, 1] as const
  * fade, so the pill never sits on sharp text. At rest the first message stays sharp.
  */
 export function BlurVeil() {
-    return <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28 bg-background/30 [mask-image:linear-gradient(to_bottom,black_45%,transparent)] backdrop-blur-[2px] transition-opacity duration-(--motion-base) ease-standard [opacity:var(--chat-veil,0)]" />
+    return <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-36 bg-background/30 [mask-image:linear-gradient(to_bottom,black_65%,transparent)] backdrop-blur-[2px] transition-opacity duration-(--motion-base) ease-standard [opacity:var(--chat-veil,0)]" />
 }
 
 export function Scrim({ onClose }: { onClose: () => void }) {
