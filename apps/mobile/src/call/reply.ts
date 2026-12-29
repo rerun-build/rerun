@@ -1,18 +1,5 @@
-import { messageText, stripBridgePrefix } from '@rerun/contracts'
-import { isTextUIPart, isToolUIPart, type UIMessage } from 'ai'
-
-// The answer to the message a turn sent, once the stream holds it.
-export function replyTo(messages: readonly UIMessage[], sent: string): UIMessage | undefined {
-    const asked = messages.findLastIndex(message => message.role === 'user')
-    if (asked < 0 || messageText(messages[asked]!) !== sent) return undefined
-    return messages.slice(asked + 1).findLast(message => message.role === 'assistant')
-}
-
-// A text part the model has closed ends its sentence even without a terminator: what comes next is
-// a tool call, and the announcement before it has to be said now.
-export function replyText(message: UIMessage): string {
-    return message.parts.map(part => (isTextUIPart(part) ? part.text + (part.state === 'done' ? '\n' : '') : '')).join('')
-}
+import { stripBridgePrefix } from '@rerun/contracts'
+import { isToolUIPart, type UIMessage } from 'ai'
 
 export type LiveTool = { name: string; input: unknown }
 
