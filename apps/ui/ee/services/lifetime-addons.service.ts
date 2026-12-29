@@ -8,6 +8,7 @@ import { isLifetimeAddonsCheckoutSession, isLifetimeAddonsSubscription, LIFETIME
 import { arePaidAppsOffered, LIFETIME_PLAN_SLUG } from '@/ee/lib/billing/plans'
 import { subscriptionPeriodEndIso } from '@/ee/lib/billing/marketplace'
 import { hasPeriodAdvanced } from '@/ee/lib/billing/period'
+import { storeOptionTotals, withStoreOptions } from '@/ee/lib/billing/store/options'
 import { addonForPriceId, idOf, machineOfItems, machinePriceId, machineSizeForPriceId, priceIdForAddon, quantitiesFromItems, stripe } from '@/ee/lib/billing/stripe'
 import { AppError } from '@/lib/i18n/action-error'
 import { getAppOrigin } from '@/lib/app-origin'
@@ -25,7 +26,7 @@ type WorkspaceUpdate = Database['public']['Tables']['workspaces']['Update']
 // The slots, the machine size and the storage of a lifetime workspace, from the subscription that
 // carries nothing but them. The plan, its status and its limits are never touched: the machine of a
 // lifetime workspace keeps running whatever becomes of this subscription, at the included size once
-// nothing pays for a larger one.
+// neither it nor a store pays for a larger one.
 //
 // `adopt` is true for a purchase (Checkout completed, subscription created), false for the lifecycle
 // events of a subscription that must already be the workspace's own.
@@ -45,19 +46,22 @@ export async function applyLifetimeAddonsSubscription(subscription: Stripe.Subsc
     const live = isSubscriptionEntitled(subscription.status)
     const periodEnd = subscriptionPeriodEndIso(subscription)
     const periodAdvanced = !live || hasPeriodAdvanced(workspace.addons_current_period_end, periodEnd)
+    const items = live ? (subscription.items?.data ?? []) : []
+    const { quantities } = quantitiesFromItems(items)
+    // A machine or storage bought in the mobile app's store is the store's to take back, not Stripe's.
+    const storeOptions = await storeOptionTotals(supabase, workspaceId, new Date())
 
     const { error } = await supabase
         .from('workspaces')
         .update<WorkspaceUpdate>({
             stripe_addons_subscription_id: subscription.id,
             addons_current_period_end: periodEnd,
-            ...machineColumns(live ? (subscription.items?.data ?? []) : [], workspace, { held: !periodAdvanced }),
+            ...withStoreOptions(machineColumns(items, workspace, { held: !periodAdvanced }), quantities.storage_pack, storeOptions),
         })
         .eq('id', workspaceId)
     if (error) throw error
 
-    const { quantities } = quantitiesFromItems(subscription.items?.data ?? [])
-    await syncWorkspaceAppSlots(supabase, workspaceId, live ? quantities : ZERO_QUANTITIES, { periodAdvanced })
+    await syncWorkspaceAppSlots(supabase, workspaceId, quantities, { periodAdvanced })
     await applyMachineSize(workspaceId)
 }
 

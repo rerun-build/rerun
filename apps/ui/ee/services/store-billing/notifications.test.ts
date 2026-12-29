@@ -92,6 +92,20 @@ describe('handleAppleNotification · the options and packs', () => {
         expect(row(1).machine_size).toBe('small')
     })
 
+    it('keeps the slot and the machine a lifetime workspace pays on Stripe when an option it bought before lapses (EXPIRED)', async () => {
+        const over = new Date(NOW.getTime() + 2 * DAY)
+        const lapsing = [appleOption('rerun.linkedin.1', { expiresDate: NOW.getTime() + DAY }, NOW.getTime()), appleOption('rerun.machine.medium', { transactionId: '3000000002', originalTransactionId: '3000000002', expiresDate: NOW.getTime() + DAY }, NOW.getTime())]
+        useStoreDb(mine(onPlan))
+        for (const option of lapsing) await recordStorePurchase(adminOf(1), { store: 'apple', jws: signAppleJws(option) }, NOW)
+        Object.assign(row(1), { plan: 'lifetime', billing_provider: null, store_subscription_id: null, stripe_addons_subscription_id: 'sub_addons' })
+        m.retrieveStripeSubscription.mockResolvedValue({ status: 'active', items: { data: [{ price: { id: 'price_linkedin_slot' }, quantity: 1 }, { price: { id: 'price_machine_medium' }, quantity: 1 }] } })
+
+        for (const option of lapsing) expect(await notify('EXPIRED', option, 'VOLUNTARY', undefined, over)).toBe('applied')
+        expect(m.retrieveStripeSubscription).toHaveBeenCalledWith('sub_addons')
+        expect(m.syncWorkspaceAppSlots).toHaveBeenLastCalledWith(expect.anything(), 1, expect.objectContaining({ linkedin_slot: 1 }), { periodAdvanced: true })
+        expect(row(1).machine_size).toBe('medium')
+    })
+
     it('grants a pack the app never reported, then takes back a refund of it once (ONE_TIME_CHARGE, REFUND)', async () => {
         useStoreDb(mine(onPlan))
         expect(await notify('ONE_TIME_CHARGE', appleConsumableTransaction('rerun.credit.2000', {}, NOW.getTime()))).toBe('applied')

@@ -46,8 +46,12 @@ function subscription(fields: Partial<Stripe.Subscription> = {}): Stripe.Subscri
     } as unknown as Stripe.Subscription
 }
 
-function useDb(row: { stripe_addons_subscription_id: string | null; addons_current_period_end: string | null; machine_size?: string; storage_packs?: number; plan?: string; organization_id?: string | null } | null) {
-    const fake = fakeSupabase((table, calls) => (table === 'workspaces' && !writeMethodOf(calls) ? { data: row } : undefined))
+function useDb(row: { stripe_addons_subscription_id: string | null; addons_current_period_end: string | null; machine_size?: string; storage_packs?: number; plan?: string; organization_id?: string | null } | null, storeProducts: string[] = []) {
+    const storePurchases = storeProducts.map(product_id => ({ product_id, expires_at: '2099-01-01T00:00:00Z' }))
+    const fake = fakeSupabase((table, calls) => {
+        if (table === 'store_purchases') return { data: storePurchases }
+        return table === 'workspaces' && !writeMethodOf(calls) ? { data: row } : undefined
+    })
     m.createServiceRoleClient.mockReturnValue(fake.client)
     return { ...fake, updates: () => fake.writes('workspaces').map(write => write.payload) }
 }
@@ -256,6 +260,19 @@ describe('the machine of a lifetime workspace', () => {
         const db = useDb({ ...LIFETIME, machine_size: 'large', storage_packs: 2 })
         await applyLifetimeAddonsSubscription(subscription({ status: 'canceled' }), { adopt: false })
         expect(db.updates()).toEqual([expect.objectContaining({ machine_size: 'small', storage_packs: 0 })])
+    })
+
+    it('keeps the machine and the storage a store still bills when the first slot is bought on the web', async () => {
+        const db = useDb({ ...LIFETIME, stripe_addons_subscription_id: null, addons_current_period_end: null, machine_size: 'medium', storage_packs: 3 }, ['rerun.machine.medium', 'rerun.storage.3'])
+        await applyLifetimeAddonsSubscription(withMachine(), { adopt: true })
+        expect(db.updates()).toEqual([expect.objectContaining({ stripe_addons_subscription_id: 'sub_addons', machine_size: 'medium', storage_packs: 3 })])
+    })
+
+    it('keeps only what a store bills once the subscription is over', async () => {
+        const db = useDb({ ...LIFETIME, machine_size: 'large', storage_packs: 5 }, ['rerun.machine.medium', 'rerun.storage.3'])
+        const items = withMachine({ id: 'si_m', price: { id: 'price_machine_large' }, quantity: 1, current_period_end: PERIOD_END }, { id: 'si_s', price: { id: 'price_storage_pack' }, quantity: 2, current_period_end: PERIOD_END }).items
+        await applyLifetimeAddonsSubscription(subscription({ status: 'canceled', items }), { adopt: false })
+        expect(db.updates()).toEqual([expect.objectContaining({ machine_size: 'medium', storage_packs: 3 })])
     })
 
     it('refuses an AppSumo workspace and a plan that sells sizes itself', async () => {
