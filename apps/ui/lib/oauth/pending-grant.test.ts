@@ -12,10 +12,10 @@ const ABANDONED = { workspaceId: 7, itemId: 'item-1', connectedAccountId: 'ca_1'
 const CLAIMANT = { agentId: '', workspaceId: 7, userId: 'user-1' }
 
 // Built here rather than with the hub's helper: the test reads the stored format itself, a claim
-// `<row>.<secret>` whose row keeps only the SHA-256 of the secret.
+// `<row><secret>`, the secret its last 22 characters, whose row keeps only the SHA-256 of the secret.
 function drawnClaim(jti: string): { claim: string; claimHash: string } {
     const secret = randomBytes(16).toString('base64url')
-    return { claim: `${jti}.${secret}`, claimHash: createHash('sha256').update(secret).digest('base64url') }
+    return { claim: `${jti}${secret}`, claimHash: createHash('sha256').update(secret).digest('base64url') }
 }
 
 const { claim: CLAIM, claimHash: CLAIM_HASH } = drawnClaim('row-1')
@@ -69,10 +69,10 @@ describe('parkSignIn', () => {
         const first = await parkSignIn(grant, COMPOSIO as never)
         const second = await parkSignIn(grant, COMPOSIO as never)
 
-        expect(first).toMatch(/^row-1\.[\w-]{22}$/)
+        expect(first).toMatch(/^row-1[\w-]{22}$/)
         expect(second).not.toBe(first)
         const [write] = db.writes('oauth_pending_grants')
-        expect(JSON.stringify(write.payload)).not.toContain(first.split('.')[1])
+        expect(JSON.stringify(write.payload)).not.toContain(first.slice(-22))
         expect(write.payload).toMatchObject({ kind: 'composio', payload: { ...COMPOSIO, claimHash: expect.any(String) } })
     })
 
@@ -96,7 +96,7 @@ describe('claimSignIn', () => {
     // whoever holds the id cannot burn the right person's sign-in.
     it('refuses a claim that is not the one drawn for the row, and leaves the row to its owner', async () => {
         const db = withRows(row())
-        await expect(claimSignIn(`row-1.${drawnClaim('row-1').claim.split('.')[1]}`, CLAIMANT)).rejects.toMatchObject({ message: SIGN_IN_EXPIRED, abandoned: null })
+        await expect(claimSignIn(drawnClaim('row-1').claim, CLAIMANT)).rejects.toMatchObject({ message: SIGN_IN_EXPIRED, abandoned: null })
         expect(spends(db)).toEqual([])
         expect(await claimSignIn(CLAIM, CLAIMANT)).toEqual(COMPOSIO)
     })

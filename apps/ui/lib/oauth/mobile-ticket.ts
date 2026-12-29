@@ -98,20 +98,25 @@ export function verifyConnectTicket(raw: string | null): ConnectTicket {
 // What finishes a parked sign-in: a secret drawn by the callback as it parks, handed only to the
 // browser that came back through it, and kept by the hub as a hash next to what it parked. Nothing
 // known before the provider answered (the ticket, an earlier claim of the same row) can rebuild it.
-// 128 bits keep it inside the 64 characters the apps send.
+// 128 bits keep it inside the 64 characters the apps send. The secret follows the row id with no
+// separator: the desktop builds already installed drop a return link whose claim holds anything but
+// base64url characters (RER-1848), so the secret is told apart by its fixed length.
 export type SignInClaim = string & { readonly signInClaim: unique symbol }
+
+const CLAIM_SECRET_BYTES = 16
+const CLAIM_SECRET_LENGTH = Math.ceil((CLAIM_SECRET_BYTES * 4) / 3)
+const CLAIM_CHARACTERS = /^[A-Za-z0-9_-]+$/
 
 const hashOfClaimSecret = (secret: string): string => createHash('sha256').update(secret).digest('base64url')
 
 export function drawSignInClaim(jti: string): { claim: SignInClaim; claimHash: string } {
-    const secret = randomBytes(16).toString('base64url')
-    return { claim: `${jti}.${secret}` as SignInClaim, claimHash: hashOfClaimSecret(secret) }
+    const secret = randomBytes(CLAIM_SECRET_BYTES).toString('base64url')
+    return { claim: `${jti}${secret}` as SignInClaim, claimHash: hashOfClaimSecret(secret) }
 }
 
 export function readSignInClaim(claim: string): { jti: string; claimHash: string } | null {
-    const [jti, secret, extra] = claim.split('.')
-    if (!jti || !secret || extra !== undefined) return null
-    return { jti, claimHash: hashOfClaimSecret(secret) }
+    if (claim.length <= CLAIM_SECRET_LENGTH || !CLAIM_CHARACTERS.test(claim)) return null
+    return { jti: claim.slice(0, -CLAIM_SECRET_LENGTH), claimHash: hashOfClaimSecret(claim.slice(-CLAIM_SECRET_LENGTH)) }
 }
 
 export function sameClaimHash(given: string, expected: string): boolean {

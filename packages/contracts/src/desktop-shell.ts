@@ -96,6 +96,10 @@ export type DesktopOAuthReturn = { status: 'success'; claim?: string } | { statu
 
 export const DESKTOP_OAUTH_RETURN_HOST = 'oauth'
 
+// A one-time value a link to the desktop app carries (a sign-in code, its state, a claim): the app drops
+// the link otherwise. Installed builds keep this pattern, so what the hub sends them must fit it (RER-1848).
+export const DESKTOP_LINK_TOKEN = /^[A-Za-z0-9_-]{16,128}$/
+
 // `rerun-desktop://open?path=/…`: a page of the server, opened in the app from a browser.
 export const DESKTOP_OPEN_HOST = 'open'
 

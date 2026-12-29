@@ -1,5 +1,7 @@
+import { randomBytes } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { callbackGrant, mintCallbackGrant, mintConnectTicket, verifyConnectTicket } from './mobile-ticket'
+import { appReturnUrl } from './app-return'
+import { callbackGrant, drawSignInClaim, mintCallbackGrant, mintConnectTicket, readSignInClaim, verifyConnectTicket } from './mobile-ticket'
 
 const TICKET = { agentId: 'agent-1', key: 'notion@k3x9ab', workspaceId: 42, userId: 'user-1' }
 
@@ -81,5 +83,35 @@ describe('callback grant', () => {
         expect(() => callbackGrant({ agentId: '', vault: { itemId: 'item-2' }, mobileGrant: vaultGrant })).toThrow('Invalid sign-in grant')
         expect(() => callbackGrant({ agentId: '', mobileGrant: vaultGrant })).toThrow('Invalid sign-in grant')
         expect(() => callbackGrant({ agentId: '', vault: { itemId: 'item-1' }, mobileGrant: mintCallbackGrant({ agentId: '', workspaceId: 42, userId: 'user-1', jti: 'row-1' }) })).toThrow('Invalid sign-in grant')
+    })
+})
+
+describe('sign-in claim', () => {
+    const jti = randomBytes(16).toString('base64url')
+    // What the desktop builds up to 0.19.x carry, frozen here: never aligned on DESKTOP_LINK_TOKEN,
+    // which may move while those builds stay installed.
+    const SHIPPED_DESKTOP_LINK_TOKEN = /^[A-Za-z0-9_-]{16,128}$/
+
+    // The desktop builds already installed drop a return link whose claim does not fit their pattern,
+    // and the person waits until the sign-in times out (RER-1848).
+    it('reaches the desktop app through its return link', () => {
+        const { claim } = drawSignInClaim(jti)
+        const returned = new URL(appReturnUrl({ ok: true, claim }, 'stable')).searchParams.get('claim')
+        expect(returned).toBe(claim)
+        expect(returned).toMatch(SHIPPED_DESKTOP_LINK_TOKEN)
+    })
+
+    it('reads back the row and the hash it was drawn with', () => {
+        const { claim, claimHash } = drawSignInClaim(jti)
+        expect(readSignInClaim(claim)).toEqual({ jti, claimHash })
+        expect(readSignInClaim(drawSignInClaim('claim-notion').claim)?.jti).toBe('claim-notion')
+    })
+
+    it('reads nothing from a claim too short, or with a character the apps do not carry', () => {
+        const { claim } = drawSignInClaim(jti)
+        expect(readSignInClaim(claim.slice(-22))).toBeNull()
+        expect(readSignInClaim(`${jti}.${claim.slice(-22)}`)).toBeNull()
+        expect(readSignInClaim(`${claim}=`)).toBeNull()
+        expect(readSignInClaim('')).toBeNull()
     })
 })
