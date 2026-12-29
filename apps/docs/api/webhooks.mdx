@@ -153,6 +153,7 @@ sequenceDiagram
 | `200` | `{ "runId": "…", "sessionId": "…", "trigger": "…" }` | The run started |
 | `200` | `{ "runId": "…", "sessionId": "…", "trigger": "…", "queued": true }` | The conversation of the call's [Conversation key](#one-conversation-per-issue) is busy: the run starts there once it is free |
 | `200` | `{ "trigger": "…" }` | The payload reads as orders planted for the coworker: its conversation was opened with nothing run, and the owner decides. See [Prompt injection](/prompt-injection#held-messages) |
+| `200` | `{ "runId": null, "sessionId": "…", "trigger": "…", "held": true }` | The same, on a trigger that [verifies the sender](#verify-the-sender): the caller proved who it is, so it gets the conversation where its message waits |
 | `200` | `{ "trigger": "…" }` | The trigger already took in this delivery: nothing run again. See [One run per delivery](#one-run-per-delivery) |
 | `204` | empty | Passive visit, or `OPTIONS` |
 | `200` | empty | `HEAD` |

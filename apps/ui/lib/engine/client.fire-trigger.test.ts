@@ -26,6 +26,12 @@ describe('fireTrigger', () => {
         expect(await fireTrigger(conn, 'a1', 'hook', payload)).toEqual({ status, fired: false, held: true, sessionId: 'session-1' })
     })
 
+    it('says a held message came from a caller the trigger verified', async () => {
+        engineAnswers(202, { runId: null, sessionId: 'session-1', triggerSlug: 'hook', held: true, verified: true })
+
+        expect(await fireTrigger(conn, 'a1', 'hook', payload)).toEqual({ status: 202, fired: false, held: true, verified: true, sessionId: 'session-1' })
+    })
+
     it('reads a delivery the engine already took in: nothing fired, nothing to open', async () => {
         engineAnswers(200, { runId: null, sessionId: null, triggerSlug: 'hook', duplicate: true })
 

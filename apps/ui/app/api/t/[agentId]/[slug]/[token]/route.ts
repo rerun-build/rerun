@@ -66,7 +66,9 @@ async function handle(req: Request, ctx: Params): Promise<Response> {
         )
         if (!outcome.fired) {
             // A held message, or a delivery already taken in, answers like any accepted one, without
-            // the ids of its conversation.
+            // the ids of its conversation. A caller the trigger verified knows the secret already: it
+            // gets the conversation, to find the message held there.
+            if (outcome.held && outcome.verified) return Response.json({ runId: null, sessionId: outcome.sessionId ?? null, trigger: slug, held: true }, { status: 200 })
             if (outcome.held || outcome.duplicate) return Response.json({ trigger: slug }, { status: 200 })
             if (outcome.status !== 405) return notFound()
             const allow = outcome.allow ?? []
