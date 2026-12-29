@@ -11,6 +11,7 @@ import { holdsParkedSignIn, parkSignIn } from '@/lib/oauth/pending-grant'
 import { serviceManifestSchema } from '@/lib/services/manifest'
 import { fakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
+import { refused } from '@/test/sign-in-page'
 import { cookies } from 'next/headers'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { GET } from './route'
@@ -241,7 +242,7 @@ describe('GET /api/oauth/composio/callback', () => {
 
         const res = await callback({ state: STATE, status: 'failed', error: 'user_cancelled' })
 
-        expect(await res.text()).toContain('Authorization failed: user_cancelled')
+        expect(await res.text()).toContain(refused('user_cancelled'))
         expect(getConnectedAccount).not.toHaveBeenCalled()
         expect(markComposioAuthorized).not.toHaveBeenCalled()
         expect(deletesStateCookie(res)).toBe(true)
@@ -255,7 +256,7 @@ describe('GET /api/oauth/composio/callback', () => {
         const body = await res.text()
 
         expect(body).not.toContain('<img')
-        expect(body).toContain('Authorization failed: Connection &lt;/script&gt;&lt;img src=x onerror=alert(1)&gt;')
+        expect(body).toContain('\\u003c/script\\u003e\\u003cimg src=x onerror=alert(1)\\u003e')
         expect(res.headers.get('x-content-type-options')).toBe('nosniff')
         expect(res.headers.get('content-security-policy')).toContain("default-src 'none'")
     })

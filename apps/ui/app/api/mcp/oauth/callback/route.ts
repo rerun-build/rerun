@@ -1,7 +1,7 @@
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { appConnectNeed } from '@/app/api/_auth/permissions'
 import { putConnectorToken } from '@/lib/vault/tokens'
-import { oauthPopupResponse, popupFailureLabel, popupSuccessLabel } from '@/lib/oauth/popup-result'
+import { failedSignIn, oauthPopupResponse } from '@/lib/oauth/popup-result'
 import { OAUTH_COOKIE_PATH, OAUTH_COOKIE_PREFIX, type ExchangedToken, type OAuthContext, decodeContext, engineClientSecret, exchangeCode, oauthResource } from '@/lib/mcp-oauth'
 import type { McpTokenBundle } from '@/lib/engine/client'
 import { appReturnUrl } from '@/lib/oauth/app-return'
@@ -23,9 +23,9 @@ type CallbackResult = { ok: true; claim?: SignInClaim } | ({ ok: false } & Actio
 // read, so every listener still hears that failure.
 async function htmlResult(result: CallbackResult, serverName?: string): Promise<NextResponse> {
     const target = serverName ? { serverName } : {}
-    if (result.ok) return oauthPopupResponse({ channel: 'mcp-oauth', message: { type: 'mcp-oauth-success', ...target }, label: await popupSuccessLabel() })
+    if (result.ok) return oauthPopupResponse({ channel: 'mcp-oauth', message: { type: 'mcp-oauth-success', ...target }, outcome: { state: 'connected' } })
     const { ok: _ok, ...failure } = result
-    return oauthPopupResponse({ channel: 'mcp-oauth', message: { type: 'mcp-oauth-error', ...target, ...failure }, label: await popupFailureLabel(failure) })
+    return oauthPopupResponse({ channel: 'mcp-oauth', message: { type: 'mcp-oauth-error', ...target, ...failure }, outcome: await failedSignIn(failure) })
 }
 
 // `ctx.clientSecret` is only ever a dynamically registered client's, which belongs to that registration

@@ -152,9 +152,7 @@
         "failedTitle": "{name} не підключено",
         "connectedUnnamed": "Підключено",
         "failedUnnamed": "Не підключено",
-        "close": "Закрити",
-        "connected": "Підключено. Можете закрити це вікно.",
-        "connectedAs": "Підключено як {account}. Можете закрити це вікно."
+        "close": "Закрити"
     },
     "categories": {
         "payments": "Платежі",

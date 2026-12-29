@@ -573,7 +573,6 @@
     "passwordWeak": "Mật khẩu này quá dễ đoán. Hãy chọn mật khẩu khác.",
     "signInAgainToChangePassword": "Đăng nhập lại để đổi mật khẩu.",
     "authorizationFailed": "Ủy quyền thất bại",
-    "authorizationFailedBecause": "Ủy quyền thất bại: {reason}",
     "missingCodeOrState": "Thiếu code hoặc state",
     "missingState": "Thiếu state",
     "oauthSessionExpired": "Phiên đã hết hạn, vui lòng thử lại",

@@ -152,9 +152,7 @@
         "failedTitle": "{name} bağlanamadı",
         "connectedUnnamed": "Bağlandı",
         "failedUnnamed": "Bağlanamadı",
-        "close": "Kapat",
-        "connected": "Bağlandı. Bu pencereyi kapatabilirsiniz.",
-        "connectedAs": "Bağlanan hesap: {account}. Bu pencereyi kapatabilirsiniz."
+        "close": "Kapat"
     },
     "categories": {
         "payments": "Ödemeler",

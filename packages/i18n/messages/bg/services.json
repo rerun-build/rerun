@@ -152,9 +152,7 @@
         "failedTitle": "{name} не е свързано",
         "connectedUnnamed": "Свързано",
         "failedUnnamed": "Не е свързано",
-        "close": "Затваряне",
-        "connected": "Свързано. Можеш да затвориш този прозорец.",
-        "connectedAs": "Свързано като {account}. Можеш да затвориш този прозорец."
+        "close": "Затваряне"
     },
     "categories": {
         "payments": "Плащания",

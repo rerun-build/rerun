@@ -152,9 +152,7 @@
         "failedTitle": "{name} niet gekoppeld",
         "connectedUnnamed": "Gekoppeld",
         "failedUnnamed": "Niet gekoppeld",
-        "close": "Sluiten",
-        "connected": "Gekoppeld. Je kunt dit venster sluiten.",
-        "connectedAs": "Gekoppeld als {account}. Je kunt dit venster sluiten."
+        "close": "Sluiten"
     },
     "categories": {
         "payments": "Betalingen",

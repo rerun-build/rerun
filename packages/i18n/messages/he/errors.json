@@ -573,7 +573,6 @@
     "passwordWeak": "קל מדי לנחש את הסיסמה הזו. כדאי לבחור אחרת.",
     "signInAgainToChangePassword": "יש להתחבר שוב כדי לשנות את הסיסמה.",
     "authorizationFailed": "ההרשאה נכשלה",
-    "authorizationFailedBecause": "ההרשאה נכשלה: {reason}",
     "missingCodeOrState": "חסר code או state",
     "missingState": "חסר state",
     "oauthSessionExpired": "פג תוקף הסשן, יש לנסות שוב",

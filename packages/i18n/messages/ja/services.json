@@ -152,9 +152,7 @@
         "failedTitle": "{name}を接続できませんでした",
         "connectedUnnamed": "接続しました",
         "failedUnnamed": "接続できませんでした",
-        "close": "閉じる",
-        "connected": "接続しました。このウィンドウは閉じてかまいません。",
-        "connectedAs": "{account}として接続しました。このウィンドウは閉じてかまいません。"
+        "close": "閉じる"
     },
     "categories": {
         "payments": "決済",

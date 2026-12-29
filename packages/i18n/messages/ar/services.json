@@ -152,9 +152,7 @@
         "failedTitle": "لم يتم ربط {name}",
         "connectedUnnamed": "تم الربط",
         "failedUnnamed": "لم يتم الربط",
-        "close": "إغلاق",
-        "connected": "تم الاتصال. يمكنك إغلاق هذه النافذة.",
-        "connectedAs": "تم الاتصال باسم {account}. يمكنك إغلاق هذه النافذة."
+        "close": "إغلاق"
     },
     "categories": {
         "payments": "المدفوعات",

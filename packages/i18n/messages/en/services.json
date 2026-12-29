@@ -1,6 +1,5 @@
 {
     "_context": {
-        "signInPopup.connectedAs": "Shown in the sign-in popup of a connected app as it closes. {account} is the address or the name of the account that signed in.",
         "signInPopup.title": "Title of the small window an app is connected in, while it opens. {name} is the app: Gmail, Notion.",
         "signInPopup.opening": "Disabled button of that window while the app's own sign-in page is being opened.",
         "signInPopup.connectedTitle": "Title of that window once the app is connected. {name} is the app: Gmail, Notion.",
@@ -188,9 +187,7 @@
         "failedTitle": "{name} not connected",
         "connectedUnnamed": "Connected",
         "failedUnnamed": "Not connected",
-        "close": "Close",
-        "connected": "Connected. You can close this window.",
-        "connectedAs": "Connected as {account}. You can close this window."
+        "close": "Close"
     },
     "categories": {
         "payments": "Payments",

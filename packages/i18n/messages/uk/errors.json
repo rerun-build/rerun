@@ -573,7 +573,6 @@
     "passwordWeak": "Цей пароль надто легко вгадати. Виберіть інший.",
     "signInAgainToChangePassword": "Увійдіть знову, щоб змінити пароль.",
     "authorizationFailed": "Не вдалося авторизуватися",
-    "authorizationFailedBecause": "Не вдалося авторизуватися: {reason}",
     "missingCodeOrState": "Бракує code або state",
     "missingState": "Бракує state",
     "oauthSessionExpired": "Сеанс завершився, спробуйте ще раз",

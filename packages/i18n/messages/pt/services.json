@@ -152,9 +152,7 @@
         "failedTitle": "{name} não conectado",
         "connectedUnnamed": "Conectado",
         "failedUnnamed": "Não conectado",
-        "close": "Fechar",
-        "connected": "Conectado. Você pode fechar esta janela.",
-        "connectedAs": "Conectado como {account}. Você pode fechar esta janela."
+        "close": "Fechar"
     },
     "categories": {
         "payments": "Pagamentos",

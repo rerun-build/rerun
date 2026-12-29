@@ -573,7 +573,6 @@
     "passwordWeak": "Bu şifre çok kolay tahmin edilir. Başka bir şifre seçin.",
     "signInAgainToChangePassword": "Şifrenizi değiştirmek için yeniden giriş yapın.",
     "authorizationFailed": "Yetkilendirme başarısız oldu",
-    "authorizationFailedBecause": "Yetkilendirme başarısız oldu: {reason}",
     "missingCodeOrState": "Kod veya state parametresi eksik",
     "missingState": "State parametresi eksik",
     "oauthSessionExpired": "Oturumun süresi doldu, lütfen tekrar deneyin",

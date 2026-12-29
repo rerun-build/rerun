@@ -152,9 +152,7 @@
         "failedTitle": "{name} 未連結",
         "connectedUnnamed": "已連結",
         "failedUnnamed": "未連結",
-        "close": "關閉",
-        "connected": "已連結。您可以關閉這個視窗。",
-        "connectedAs": "已以 {account} 連結。您可以關閉這個視窗。"
+        "close": "關閉"
     },
     "categories": {
         "payments": "金流",

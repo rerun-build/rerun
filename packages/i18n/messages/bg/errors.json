@@ -573,7 +573,6 @@
     "passwordWeak": "Тази парола се отгатва твърде лесно. Избери друга.",
     "signInAgainToChangePassword": "Влез отново, за да смениш паролата си.",
     "authorizationFailed": "Авторизацията не успя",
-    "authorizationFailedBecause": "Авторизацията не успя: {reason}",
     "missingCodeOrState": "Липсва code или state",
     "missingState": "Липсва state",
     "oauthSessionExpired": "Сесията изтече, опитай отново",

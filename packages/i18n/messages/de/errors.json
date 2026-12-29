@@ -573,7 +573,6 @@
     "passwordWeak": "Dieses Passwort ist zu leicht zu erraten. Wähle ein anderes.",
     "signInAgainToChangePassword": "Melde dich erneut an, um dein Passwort zu ändern.",
     "authorizationFailed": "Autorisierung fehlgeschlagen",
-    "authorizationFailedBecause": "Autorisierung fehlgeschlagen: {reason}",
     "missingCodeOrState": "Code oder State fehlt",
     "missingState": "State fehlt",
     "oauthSessionExpired": "Sitzung abgelaufen, bitte versuch es erneut",

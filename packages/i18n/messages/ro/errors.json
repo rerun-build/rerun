@@ -573,7 +573,6 @@
     "passwordWeak": "Această parolă este prea ușor de ghicit. Alegeți alta.",
     "signInAgainToChangePassword": "Conectați-vă din nou pentru a schimba parola.",
     "authorizationFailed": "Autorizarea a eșuat",
-    "authorizationFailedBecause": "Autorizarea a eșuat: {reason}",
     "missingCodeOrState": "Lipsește codul sau starea",
     "missingState": "Lipsește starea",
     "oauthSessionExpired": "Sesiunea a expirat, încercați din nou",

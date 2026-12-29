@@ -573,7 +573,6 @@
     "passwordWeak": "Esta senha é fácil demais de adivinhar. Escolha outra.",
     "signInAgainToChangePassword": "Entre novamente para alterar sua senha.",
     "authorizationFailed": "Falha na autorização",
-    "authorizationFailedBecause": "Falha na autorização: {reason}",
     "missingCodeOrState": "Falta o code ou o state",
     "missingState": "Falta o state",
     "oauthSessionExpired": "A sessão expirou, tente de novo",

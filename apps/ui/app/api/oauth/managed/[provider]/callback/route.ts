@@ -6,7 +6,7 @@ import { putConnectorToken } from '@/lib/vault/tokens'
 import { MANAGED_COOKIE_PATH, MANAGED_COOKIE_PREFIX, decodeManagedContext, exchangeManagedCode, managedTokenBundle } from '@/lib/managed/oauth'
 import { getManagedProvider } from '@/lib/managed/registry'
 import type { ManagedProvider } from '@/lib/managed/types'
-import { oauthPopupResponse, popupFailureLabel, popupSuccessLabel } from '@/lib/oauth/popup-result'
+import { failedSignIn, oauthPopupResponse } from '@/lib/oauth/popup-result'
 import { refusal, refusalOf, type ActionRefusal } from '@/lib/i18n/action-error'
 import { appReturnUrl } from '@/lib/oauth/app-return'
 import { callbackGrant, type CallbackGrant, type SignInClaim } from '@/lib/oauth/mobile-ticket'
@@ -27,11 +27,11 @@ async function htmlResult(result: CallbackResult, key?: string): Promise<NextRes
         return oauthPopupResponse({
             channel: 'managed-oauth',
             message: { type: 'managed-oauth-success', ...target, email: result.email },
-            label: await popupSuccessLabel(result.email),
+            outcome: { state: 'connected', account: result.email },
         })
     }
     const { ok: _ok, ...failure } = result
-    return oauthPopupResponse({ channel: 'managed-oauth', message: { type: 'managed-oauth-error', ...target, ...failure }, label: await popupFailureLabel(failure) })
+    return oauthPopupResponse({ channel: 'managed-oauth', message: { type: 'managed-oauth-error', ...target, ...failure }, outcome: await failedSignIn(failure) })
 }
 
 async function accountEmailOf(provider: ManagedProvider, accessToken: string): Promise<string | undefined> {

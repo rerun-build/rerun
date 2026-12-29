@@ -573,7 +573,6 @@
     "passwordWeak": "這個密碼太容易被猜到，請換一個。",
     "signInAgainToChangePassword": "請重新登入後再變更密碼。",
     "authorizationFailed": "授權失敗",
-    "authorizationFailedBecause": "授權失敗：{reason}",
     "missingCodeOrState": "缺少 code 或 state",
     "missingState": "缺少 state",
     "oauthSessionExpired": "工作階段已過期，請重試",

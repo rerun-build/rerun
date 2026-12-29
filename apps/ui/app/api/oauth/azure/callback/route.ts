@@ -2,7 +2,7 @@ import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { AZURE_COOKIE_PATH, azureAdminConsentUrl, azureClient, azureTokenEndpoint, openSignInContext, signInContextCookieName, withArmToken } from '@/lib/azure/entra'
 import { refusal, type ActionRefusal } from '@/lib/i18n/action-error'
 import { exchangeManagedCode } from '@/lib/managed/oauth'
-import { oauthPopupResponse, popupFailureLabel, popupSuccessLabel } from '@/lib/oauth/popup-result'
+import { failedSignIn, oauthPopupResponse } from '@/lib/oauth/popup-result'
 import { cookies } from 'next/headers'
 import type { NextResponse } from 'next/server'
 
@@ -12,8 +12,8 @@ const CHANNEL = 'azure-oauth'
 const NEEDS_ADMIN = /AADSTS(?:65001|90094|90008|90099)\b/
 
 async function popup(failure: ActionRefusal | null): Promise<NextResponse> {
-    if (!failure) return oauthPopupResponse({ channel: CHANNEL, message: { type: 'azure-oauth-success' }, label: await popupSuccessLabel() })
-    return oauthPopupResponse({ channel: CHANNEL, message: { type: 'azure-oauth-error', ...failure }, label: await popupFailureLabel(failure) })
+    if (!failure) return oauthPopupResponse({ channel: CHANNEL, message: { type: 'azure-oauth-success' }, outcome: { state: 'connected' } })
+    return oauthPopupResponse({ channel: CHANNEL, message: { type: 'azure-oauth-error', ...failure }, outcome: await failedSignIn(failure) })
 }
 
 // Where Microsoft sends the admin back: the code becomes an ARM token, sealed in an httpOnly cookie

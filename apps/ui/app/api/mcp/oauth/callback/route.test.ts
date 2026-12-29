@@ -8,6 +8,7 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { getServerSession } from '@/supabase/session/getServerSession'
 import { fakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
+import { refused } from '@/test/sign-in-page'
 import { agentAccessDb } from '@/test/agent-access-db'
 import { cookies } from 'next/headers'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -106,7 +107,7 @@ describe('GET /api/mcp/oauth/callback', () => {
 
         const res = await callback({ error: 'access_denied', state: STATE })
 
-        expect(await res.text()).toContain('Authorization failed: access_denied')
+        expect(await res.text()).toContain(refused('access_denied'))
         expect(exchangeCode).not.toHaveBeenCalled()
         expect(putMcpToken).not.toHaveBeenCalled()
     })
@@ -116,7 +117,7 @@ describe('GET /api/mcp/oauth/callback', () => {
         const body = await res.text()
 
         expect(body).not.toContain('<img')
-        expect(body).toContain('Authorization failed: &lt;/script&gt;&lt;img src=x onerror=alert(1)&gt;')
+        expect(body).toContain('\\u003c/script\\u003e\\u003cimg src=x onerror=alert(1)\\u003e')
         expect(res.headers.get('x-content-type-options')).toBe('nosniff')
         expect(res.headers.get('content-security-policy')).toContain("default-src 'none'")
     })
@@ -165,7 +166,7 @@ describe('GET /api/mcp/oauth/callback', () => {
 
         const res = await callback({ code: 'code-1', state: STATE })
 
-        expect(await res.text()).toContain('Authorization failed: Coworker not found')
+        expect(await res.text()).toContain(refused('Coworker not found'))
         expect(putMcpToken).not.toHaveBeenCalled()
         expect(deletesStateCookie(res)).toBe(true)
     })
@@ -193,7 +194,7 @@ describe('GET /api/mcp/oauth/callback', () => {
 
     it('writes no token for the Chief of Staff when its sign-in names no workspace, or for a member who is no admin', async () => {
         withContext({ ...CONTEXT, agentId: 'foreman' })
-        expect(await (await callback({ code: 'code-1', state: STATE })).text()).toContain('Authorization failed: Coworker not found')
+        expect(await (await callback({ code: 'code-1', state: STATE })).text()).toContain(refused('Coworker not found'))
 
         role = 'member'
         withContext({ ...CONTEXT, agentId: 'foreman', workspaceId: OTHER_WORKSPACE })

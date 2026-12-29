@@ -573,7 +573,6 @@
     "passwordWeak": "Dit wachtwoord is te makkelijk te raden. Kies een ander.",
     "signInAgainToChangePassword": "Log opnieuw in om je wachtwoord te wijzigen.",
     "authorizationFailed": "Autorisatie mislukt",
-    "authorizationFailedBecause": "Autorisatie mislukt: {reason}",
     "missingCodeOrState": "Code of state ontbreekt",
     "missingState": "State ontbreekt",
     "oauthSessionExpired": "Sessie verlopen, probeer het opnieuw",

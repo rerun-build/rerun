@@ -573,7 +573,6 @@
     "passwordWeak": "このパスワードは推測されやすすぎます。別のものを選んでください。",
     "signInAgainToChangePassword": "パスワードを変更するには、もう一度サインインしてください。",
     "authorizationFailed": "認可に失敗しました",
-    "authorizationFailedBecause": "認可に失敗しました：{reason}",
     "missingCodeOrState": "codeまたはstateがありません",
     "missingState": "stateがありません",
     "oauthSessionExpired": "セッションの期限が切れました。再試行してください",

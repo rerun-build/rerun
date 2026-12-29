@@ -573,7 +573,6 @@
     "passwordWeak": "كلمة المرور هذه سهلة التخمين. اختر كلمة أخرى.",
     "signInAgainToChangePassword": "سجّل الدخول مجددًا لتغيير كلمة المرور.",
     "authorizationFailed": "فشل التفويض",
-    "authorizationFailedBecause": "فشل التفويض: {reason}",
     "missingCodeOrState": "الرمز أو الحالة مفقودان",
     "missingState": "الحالة مفقودة",
     "oauthSessionExpired": "انتهت صلاحية الجلسة، يُرجى إعادة المحاولة",

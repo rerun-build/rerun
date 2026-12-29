@@ -573,7 +573,6 @@
     "passwordWeak": "Этот пароль слишком легко угадать. Выберите другой.",
     "signInAgainToChangePassword": "Войдите снова, чтобы сменить пароль.",
     "authorizationFailed": "Не удалось авторизоваться",
-    "authorizationFailedBecause": "Не удалось авторизоваться: {reason}",
     "missingCodeOrState": "Нет кода или state",
     "missingState": "Нет state",
     "oauthSessionExpired": "Сеанс истёк, попробуйте ещё раз",

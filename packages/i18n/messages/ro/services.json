@@ -152,9 +152,7 @@
         "failedTitle": "{name} neconectat",
         "connectedUnnamed": "Conectat",
         "failedUnnamed": "Neconectat",
-        "close": "Închideți",
-        "connected": "Conectat. Puteți închide această fereastră.",
-        "connectedAs": "Conectat ca {account}. Puteți închide această fereastră."
+        "close": "Închideți"
     },
     "categories": {
         "payments": "Plăți",

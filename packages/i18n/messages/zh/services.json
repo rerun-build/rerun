@@ -152,9 +152,7 @@
         "failedTitle": "{name} 未连接",
         "connectedUnnamed": "已连接",
         "failedUnnamed": "未连接",
-        "close": "关闭",
-        "connected": "已连接。您可以关闭此窗口。",
-        "connectedAs": "已以 {account} 连接。您可以关闭此窗口。"
+        "close": "关闭"
     },
     "categories": {
         "payments": "支付",

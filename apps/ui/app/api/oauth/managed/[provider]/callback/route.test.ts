@@ -10,6 +10,7 @@ import { mintCallbackGrant } from '@/lib/oauth/mobile-ticket'
 import { parkSignIn } from '@/lib/oauth/pending-grant'
 import { getServerSession } from '@/supabase/session/getServerSession'
 import { withServiceRole } from '@/test/service-role'
+import { connected, refused } from '@/test/sign-in-page'
 import { agentAccessDb } from '@/test/agent-access-db'
 import { cookies } from 'next/headers'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -104,7 +105,7 @@ describe('GET /api/oauth/managed/[provider]/callback', () => {
         const res = await callback({ code: 'code-1', state: STATE })
 
         const html = await res.text()
-        expect(html).toContain('Connected as me@acme.test')
+        expect(html).toContain(connected('me@acme.test'))
         expect(html).toContain('"key":"acme"')
         expect(putMcpToken).toHaveBeenCalledWith(
             { baseUrl: 'https://engine.test', apiKey: null },
@@ -121,7 +122,7 @@ describe('GET /api/oauth/managed/[provider]/callback', () => {
 
         const res = await callback({ code: 'code-1', state: STATE })
 
-        expect(await res.text()).toContain('Connected as me@acme.test')
+        expect(await res.text()).toContain(connected('me@acme.test'))
         expect(findWorkspaceEngine).toHaveBeenCalledWith(OTHER_WORKSPACE)
         expect(findWorkspaceEngine).not.toHaveBeenCalledWith(SESSION_WORKSPACE)
         expect(putMcpToken).toHaveBeenCalledWith({ baseUrl: 'https://engine.test', apiKey: null }, 'foreman', 'acme', expect.objectContaining({ accessToken: 'access' }))
@@ -143,7 +144,7 @@ describe('GET /api/oauth/managed/[provider]/callback', () => {
 
         const res = await callback({ error: 'access_denied', error_description: 'User said no', state: STATE })
 
-        expect(await res.text()).toContain('Authorization failed: access_denied: User said no')
+        expect(await res.text()).toContain(refused('access_denied: User said no'))
         expect(exchangeManagedCode).not.toHaveBeenCalled()
         expect(putMcpToken).not.toHaveBeenCalled()
         expect(markManagedAuthorized).not.toHaveBeenCalled()
@@ -156,7 +157,7 @@ describe('GET /api/oauth/managed/[provider]/callback', () => {
         const body = await res.text()
 
         expect(body).not.toContain('<img')
-        expect(body).toContain('Authorization failed: access_denied: &lt;/script&gt;&lt;img src=x onerror=alert(1)&gt;')
+        expect(body).toContain('\\u003c/script\\u003e\\u003cimg src=x onerror=alert(1)\\u003e')
         expect(res.headers.get('x-content-type-options')).toBe('nosniff')
         expect(res.headers.get('content-security-policy')).toContain("default-src 'none'")
     })
@@ -240,7 +241,7 @@ describe('GET /api/oauth/managed/[provider]/callback', () => {
 
         const res = await callback({ code: 'code-1', state: STATE })
 
-        expect(await res.text()).toContain('Authorization failed: Coworker not found')
+        expect(await res.text()).toContain(refused('Coworker not found'))
         expect(exchangeManagedCode).not.toHaveBeenCalled()
         expect(putMcpToken).not.toHaveBeenCalled()
         expect(markManagedAuthorized).not.toHaveBeenCalled()
@@ -296,7 +297,7 @@ describe('GET /api/oauth/managed/[provider]/callback', () => {
 
             const html = await (await callback({ code: 'code-1', state: STATE })).text()
 
-            expect(html).toContain('Connected as me@acme.test')
+            expect(html).toContain(connected('me@acme.test'))
             expect(html).toContain('"key":"item-1"')
             expect(vaultSignInContext).toHaveBeenCalledWith(OTHER_WORKSPACE)
             expect(connectVaultManaged).toHaveBeenCalledWith({ conn: 'of-2' }, 'item-1', 'acme', { accessToken: 'access', refreshToken: 'refresh' }, 'me@acme.test')

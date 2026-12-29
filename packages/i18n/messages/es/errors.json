@@ -573,7 +573,6 @@
     "passwordWeak": "Esta contraseña es demasiado fácil de adivinar. Elige otra.",
     "signInAgainToChangePassword": "Vuelve a iniciar sesión para cambiar tu contraseña.",
     "authorizationFailed": "La autorización falló",
-    "authorizationFailedBecause": "La autorización falló: {reason}",
     "missingCodeOrState": "Falta el código o el estado",
     "missingState": "Falta el estado",
     "oauthSessionExpired": "La sesión caducó, inténtalo de nuevo",
