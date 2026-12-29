@@ -7,6 +7,7 @@ import { EngineWaitlistDialog } from '@/components/dialogs/EngineWaitlistDialog'
 import { BuilderView } from '@/components/builder/BuilderView'
 import { WorkspaceGlanceProvider } from '@/components/coworker-glance/WorkspaceGlanceProvider'
 import { AgentPanel } from '@/components/agent/AgentPanel'
+import { CallPill } from '@/components/voice/CallPill'
 import { SimplePhoneHome } from '@/components/workspace-view/SimplePhoneHome'
 import { SimpleWorkspace } from '@/components/workspace-view/SimpleWorkspace'
 import { useWorkspaceView } from '@/components/workspace-view/WorkspaceViewProvider'
@@ -210,6 +211,7 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
             <WorkspaceDialogs />
             <SaveAsTemplateHost />
             {hydrated && <CoworkerDockPublisher />}
+            <CallPill />
         </div>
     )
 }

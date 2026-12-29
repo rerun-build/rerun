@@ -79,7 +79,10 @@
         "reduceMotionHint": "Windows and lists appear without movement.",
         "reduceMotionSystem": "Your system already reduces motion",
         "holidayTheme": "Holiday theme",
-        "holidayThemeHint": "Santa hats and snow, until January 6"
+        "holidayThemeHint": "Santa hats and snow, until January 6",
+        "voice": "Voice",
+        "readAloud": "Read replies aloud",
+        "readAloudHint": "Each new reply of a coworker is read as soon as it arrives."
     },
     "microphone": {
         "title": "Microphone",

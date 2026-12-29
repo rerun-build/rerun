@@ -38,7 +38,10 @@
         "reduceMotionHint": "Ferestrele și listele apar fără mișcare.",
         "reduceMotionSystem": "Sistemul dumneavoastră reduce deja animațiile",
         "holidayTheme": "Temă de sărbători",
-        "holidayThemeHint": "Căciuli de Moș Crăciun și zăpadă, până pe 6 ianuarie"
+        "holidayThemeHint": "Căciuli de Moș Crăciun și zăpadă, până pe 6 ianuarie",
+        "voice": "Voce",
+        "readAloud": "Citește cu voce",
+        "readAloudHint": "Fiecare răspuns nou al unui coworker este citit imediat ce sosește."
     },
     "microphone": {
         "title": "Microfon",

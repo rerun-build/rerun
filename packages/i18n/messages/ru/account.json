@@ -38,7 +38,10 @@
         "reduceMotionHint": "Окна и списки появляются без движения.",
         "reduceMotionSystem": "Ваша система уже уменьшает анимацию",
         "holidayTheme": "Праздничная тема",
-        "holidayThemeHint": "Колпаки Санты и снег, до 6 января"
+        "holidayThemeHint": "Колпаки Санты и снег, до 6 января",
+        "voice": "Голос",
+        "readAloud": "Читать ответы вслух",
+        "readAloudHint": "Каждый новый ответ coworker читается, как только приходит."
     },
     "microphone": {
         "title": "Микрофон",

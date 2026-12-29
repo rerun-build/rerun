@@ -38,7 +38,10 @@
         "reduceMotionHint": "Pencereler ve listeler hareketsiz görünür.",
         "reduceMotionSystem": "Sisteminiz hareketi zaten azaltıyor",
         "holidayTheme": "Yılbaşı teması",
-        "holidayThemeHint": "Noel Baba şapkaları ve kar, 6 Ocak’a kadar"
+        "holidayThemeHint": "Noel Baba şapkaları ve kar, 6 Ocak’a kadar",
+        "voice": "Ses",
+        "readAloud": "Yanıtları sesli oku",
+        "readAloudHint": "Bir coworker’ın her yeni yanıtı gelir gelmez okunur."
     },
     "microphone": {
         "title": "Mikrofon",

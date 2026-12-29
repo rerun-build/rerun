@@ -195,6 +195,7 @@ Click a message to select it, or press <kbd>↑</kbd> in an empty message box to
 
 - **Edit** (<kbd>E</kbd>), on a message you wrote: the message becomes a field, and **Send** replaces it. Every message after it is removed, and the coworker answers again from there. A voice message cannot be edited.
 - **Regenerate** (<kbd>R</kbd>), on an answer of the coworker: the answer and every message after it are removed, and the coworker answers the message before it again.
+- **Read aloud**, in the right-click menu of an answer of the coworker, reads it out loud, in the voice its calls use. A small **Reading aloud** chip shows under the message while it is read: **Stop** ends it, as does **Stop reading** in the same menu. One answer is read at a time: another one takes its place. Nothing is read during a [call](#call-a-coworker). To hear every new answer without asking, turn on [Read replies aloud](/teams#read-replies-aloud).
 - **Copy** (<kbd>C</kbd>) copies the text of the message. From the right-click menu over a passage you highlighted, it copies only that passage.
 - **Copy link** (<kbd>L</kbd>) copies a link that opens the conversation on that message, to send to a teammate or paste into a message to another coworker.
 - **Copy app link**, in the right-click menu of the [desktop app](/desktop-app) only, copies a link that brings the desktop app up on that message, without a browser: paste it in a task or a note of another app.
@@ -203,7 +204,18 @@ Click a message to select it, or press <kbd>↑</kbd> in an empty message box to
 
 The bar opens on 8 quick reactions, before the actions: 👍 ❤️ 😂 😮 😢 🙏 🔥 🎉. A reaction shows as a chip under the message, with its count from 2: click a chip, or the reaction in the bar, to add yours or take it back. The whole workspace sees them, in a coworker's conversations and in the Chief of Staff's. A machine that has not updated yet answers **Update the machine of this workspace to react to messages.** In the [iPhone and Android app](/iphone-app), touch and hold a message to react.
 
-Edit, Regenerate and Delete wait while the coworker is answering. In your conversations with the Chief of Staff, a selected message offers its reactions, **Copy**, **Fork** and **Delete** only; to start **General** over, see [Reset General](#reset-general). On a self-hosted install, they need an engine that has been updated since they shipped.
+Edit, Regenerate and Delete wait while the coworker is answering. In your conversations with the Chief of Staff, a selected message offers its reactions, **Copy**, **Fork** and **Delete** only, and the right-click menu of one of its answers **Read aloud** too; to start **General** over, see [Reset General](#reset-general). On a self-hosted install, they need an engine that has been updated since they shipped.
+
+### Call a coworker
+
+On the web and in the [desktop app](/desktop-app), the phone at the top of a coworker's chat, beside the button of its conversations, calls it, as the [iPhone and Android app](/iphone-app#call-a-coworker) does. It is the coworker itself that answers, on its own model, with its memory, its apps and its Brain, in a new conversation named **Call**, the transcript of what was said included.
+
+- The browser asks for the microphone at your first call. It records from the one picked under [Microphone](/teams#microphone).
+- It picks up by itself while the line rings, then listens. Speak normally: what you said is written out once you stop for a moment, then sent, and the coworker answers out loud, a sentence at a time. A bar takes the place of the message box, with a light around it that follows who speaks.
+- Click the coworker in the bar, or talk over it, to stop it and take the floor; its own voice coming back from your speakers does not stop it. The microphone button mutes you, the red button hangs up, and the captions button shows or hides the sentence being said.
+- The call speaks the language of the app, in its first voice for that language (the voice picked on the phone stays on the phone). Without a voice for it, in Hebrew or on a self-hosted install without an [ElevenLabs key](/self-host/configuration#optional-services), the browser reads the answers with its own voice.
+- The call goes on when you close the chat or open another coworker: a pill in the middle of the window, above the message box, keeps it, with the coworker, who is speaking and how long the call has lasted. Drag it anywhere, click the coworker to go back to the call, or mute and hang up from it.
+- One call at a time: calling another coworker hangs up the first one. Your Chief of Staff is called from the phone.
 
 ### Reply to a passage
 

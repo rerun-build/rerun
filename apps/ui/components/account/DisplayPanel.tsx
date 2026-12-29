@@ -20,7 +20,8 @@ import { setContextGauge, useContextGauge } from '@/lib/chat/context-gauge'
 import { isDesktopShell } from '@/lib/desktop-shell/client'
 import { CHAT_TEXT_SIZES } from '@/lib/chat/chat-text-size-keys'
 import { ENTER_KEY_MODES, setEnterKey, useEnterKey } from '@/lib/chat/enter-key'
-import { CornerDownLeftIcon, ExternalLinkIcon, GaugeIcon, Maximize2Icon, SunMoonIcon, TextSizeIcon, TypeIcon } from '@/lib/icons'
+import { AudioWaveformIcon, CornerDownLeftIcon, ExternalLinkIcon, GaugeIcon, Maximize2Icon, SunMoonIcon, TextSizeIcon, TypeIcon } from '@/lib/icons'
+import { setReadAloud, useReadAloud } from '@/lib/voice/read-aloud'
 
 const OPTION_LABEL = { small: 'small', default: 'default', large: 'large', wide: 'wide', full: 'full' } as const
 const ENTER_KEY_LABEL = { send: 'enterKeySend', newline: 'enterKeyNewLine' } as const
@@ -38,6 +39,7 @@ export function DisplayPanel() {
     const contextGauge = useContextGauge()
     const mod = useModKeyLabel()
     const linkTarget = useLinkTarget()
+    const readAloud = useReadAloud()
     // The desktop app keeps its own choice, under Desktop app.
     const desktop = useClientValue(isDesktopShell, false)
     return (
@@ -79,6 +81,11 @@ export function DisplayPanel() {
                     />
                     <PanelToggle icon={GaugeIcon} title={t('contextGauge')} description={t('contextGaugeHint')} checked={contextGauge} onCheckedChange={setContextGauge} />
                     {!desktop && <LinkTargetField icon={ExternalLinkIcon} description={t('linksHint')} value={linkTarget} onChange={setLinkTarget} />}
+                </PanelList>
+            </PanelSection>
+            <PanelSection label={t('voice')}>
+                <PanelList>
+                    <PanelToggle icon={AudioWaveformIcon} title={t('readAloud')} description={t('readAloudHint')} checked={readAloud} onCheckedChange={setReadAloud} />
                 </PanelList>
             </PanelSection>
             <PanelSection label={t('animations')}>

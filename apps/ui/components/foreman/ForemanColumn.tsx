@@ -68,7 +68,7 @@ import { useIsMobile } from '@rerun/ui/primitives/use-is-mobile'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 
-const FOREMAN_MESSAGE_ACTIONS = ['copy', 'fork', 'delete'] as const satisfies readonly MessageAction[]
+const FOREMAN_MESSAGE_ACTIONS = ['readAloud', 'copy', 'fork', 'delete'] as const satisfies readonly MessageAction[]
 const NO_REPLAY = () => {}
 
 // `open` is `null` until the preference is settled, during hydration: the grid track opens anyway

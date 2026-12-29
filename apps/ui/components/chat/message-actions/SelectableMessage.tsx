@@ -13,7 +13,7 @@ import { MessageReactionChips } from '@/components/chat/reactions/MessageReactio
 import { MessageSelectionBar } from './MessageSelectionBar'
 import type { MessageActionItem } from './message-action-items'
 
-const MENU_LABEL_KEYS = { edit: 'edit', regenerate: 'regenerate', copy: 'copy', link: 'copyLink', appLink: 'copyAppLink', fork: 'fork', delete: 'delete' } as const
+const MENU_LABEL_KEYS = { edit: 'edit', regenerate: 'regenerate', readAloud: 'readAloud', copy: 'copy', link: 'copyLink', appLink: 'copyAppLink', fork: 'fork', delete: 'delete' } as const
 
 // A click on a link, a button or a step of the message does what it does there, and dragging over
 // text to copy it selects nothing.
@@ -35,12 +35,14 @@ type SelectableMessageProps = {
     onAction: (action: MessageAction, selectedText?: string) => void
     // The emojis set on it and how to set one, in a conversation that takes reactions.
     reactions?: { chips: ReactionChip[]; onReact: (emoji: string) => void }
+    // Under the message while it is read out loud.
+    reading?: ReactNode
     children: ReactNode
 }
 
 // One message of the chat as the actions see it: a click or the arrows select it, the bar under it
 // and the menu of a right click (a long press on a touch screen) run the same actions.
-export function SelectableMessage({ messageId, isUser, selected, leaving = false, items, onSelect, onAction, reactions, children }: SelectableMessageProps) {
+export function SelectableMessage({ messageId, isUser, selected, leaving = false, items, onSelect, onAction, reactions, reading, children }: SelectableMessageProps) {
     const t = useTranslations('chat.messageActions')
     // Kept when the menu opens, since a click in the menu may clear the highlight before Copy runs.
     // Only a highlight already there at the press counts: Safari selects the word under the right
@@ -73,15 +75,17 @@ export function SelectableMessage({ messageId, isUser, selected, leaving = false
                     )}
                 >
                     {children}
+                    {/* Below the row of actions a reply shows on hover, which takes no room of its own. */}
+                    {reading && <div className="mt-4 self-start">{reading}</div>}
                     {reactions && <MessageReactionChips chips={reactions.chips} isUser={isUser} onToggle={reactions.onReact} />}
                     {(selected || leaving) && <MessageSelectionBar items={items} isUser={isUser} leaving={leaving} onAction={onAction} reactions={reactions} />}
                 </div>
             </ContextMenuTrigger>
             <ContextMenuContent className="min-w-48">
-                {items.map(({ action, icon: Icon, disabledReason }) => (
+                {items.map(({ action, icon: Icon, disabledReason, label }) => (
                     <MenuRow key={action} action={action} separated={action === 'delete'} disabled={!!disabledReason} onAction={action => onAction(action, menuSelection.current ?? undefined)}>
                         <Icon className="size-4" />
-                        {t(MENU_LABEL_KEYS[action])}
+                        {t(label ?? MENU_LABEL_KEYS[action])}
                     </MenuRow>
                 ))}
             </ContextMenuContent>

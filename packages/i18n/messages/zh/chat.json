@@ -31,7 +31,9 @@
         "busy": "请等待回复完成后再更改消息。",
         "engineOutdated": "请更新此工作区的机器以编辑消息。",
         "notReady": "此消息仍在保存中，请稍后重试。",
-        "failed": "无法更改消息，请重试。"
+        "failed": "无法更改消息，请重试。",
+        "readAloud": "朗读",
+        "stopReading": "停止朗读"
     },
     "sources": {
         "used": "使用了 {count, plural, other {# 个来源}}"
@@ -879,5 +881,29 @@
             "fire": "火焰",
             "party": "庆祝"
         }
+    },
+    "call": {
+        "callName": "呼叫 {name}",
+        "calling": "正在呼叫…",
+        "listening": "正在聆听",
+        "thinking": "正在思考…",
+        "speaking": "正在说话",
+        "muted": "已静音",
+        "mute": "静音",
+        "unmute": "取消静音",
+        "end": "结束通话",
+        "showCaptions": "显示字幕",
+        "hideCaptions": "隐藏字幕",
+        "interrupt": "打断",
+        "microphoneBlocked": "请在浏览器中允许使用麦克风，以便与 {name} 对话。",
+        "transcriptionFailed": "没有听清，请再说一遍。",
+        "sendFailed": "回答中断了，请再说一遍。",
+        "pill": {
+            "back": "返回与 {name} 的通话"
+        }
+    },
+    "readAloud": {
+        "reading": "正在朗读",
+        "stop": "停止"
     }
 }

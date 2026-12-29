@@ -38,7 +38,10 @@
         "reduceMotionHint": "Fenster und Listen erscheinen ohne Bewegung.",
         "reduceMotionSystem": "Dein System reduziert Bewegungen bereits",
         "holidayTheme": "Festtags-Design",
-        "holidayThemeHint": "Weihnachtsmützen und Schnee, bis zum 6. Januar"
+        "holidayThemeHint": "Weihnachtsmützen und Schnee, bis zum 6. Januar",
+        "voice": "Sprache",
+        "readAloud": "Antworten vorlesen",
+        "readAloudHint": "Jede neue Antwort eines Coworkers wird vorgelesen, sobald sie ankommt."
     },
     "microphone": {
         "title": "Mikrofon",

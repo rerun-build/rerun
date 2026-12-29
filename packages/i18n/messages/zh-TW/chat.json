@@ -31,7 +31,9 @@
         "busy": "請等回覆完成後再修改訊息。",
         "engineOutdated": "請更新這個工作區的機器，才能編輯訊息。",
         "notReady": "這則訊息仍在儲存中，請稍後再試。",
-        "failed": "無法修改這則訊息，請再試一次。"
+        "failed": "無法修改這則訊息，請再試一次。",
+        "readAloud": "朗讀",
+        "stopReading": "停止朗讀"
     },
     "sources": {
         "used": "使用了 {count, plural, other {# 個來源}}"
@@ -879,5 +881,29 @@
             "fire": "火焰",
             "party": "慶祝"
         }
+    },
+    "call": {
+        "callName": "呼叫 {name}",
+        "calling": "撥號中…",
+        "listening": "聆聽中",
+        "thinking": "思考中…",
+        "speaking": "說話中",
+        "muted": "已靜音",
+        "mute": "靜音",
+        "unmute": "取消靜音",
+        "end": "結束通話",
+        "showCaptions": "顯示字幕",
+        "hideCaptions": "隱藏字幕",
+        "interrupt": "打斷",
+        "microphoneBlocked": "請在瀏覽器中允許使用麥克風，才能與 {name} 對話。",
+        "transcriptionFailed": "沒有聽清楚，請再說一次。",
+        "sendFailed": "回答中斷了，請再說一次。",
+        "pill": {
+            "back": "返回與 {name} 的通話"
+        }
+    },
+    "readAloud": {
+        "reading": "朗讀中",
+        "stop": "停止"
     }
 }

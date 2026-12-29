@@ -38,7 +38,10 @@
         "reduceMotionHint": "視窗和清單出現時不帶動畫。",
         "reduceMotionSystem": "您的系統已開啟減少動態效果",
         "holidayTheme": "節慶主題",
-        "holidayThemeHint": "聖誕帽與雪花，持續到 1 月 6 日"
+        "holidayThemeHint": "聖誕帽與雪花，持續到 1 月 6 日",
+        "voice": "語音",
+        "readAloud": "朗讀回覆",
+        "readAloudHint": "coworker 的每則新回覆一送達就會朗讀。"
     },
     "microphone": {
         "title": "麥克風",

@@ -31,7 +31,9 @@
         "busy": "メッセージを変更する前に、返信が終わるまでお待ちください。",
         "engineOutdated": "メッセージを編集するには、このワークスペースのマシンを更新してください。",
         "notReady": "このメッセージはまだ保存中です。しばらくしてからもう一度お試しください。",
-        "failed": "メッセージを変更できませんでした。もう一度お試しください。"
+        "failed": "メッセージを変更できませんでした。もう一度お試しください。",
+        "readAloud": "読み上げる",
+        "stopReading": "読み上げを停止"
     },
     "sources": {
         "used": "{count, plural, other {#件のソースを使用}}"
@@ -879,5 +881,29 @@
             "fire": "炎",
             "party": "お祝い"
         }
+    },
+    "call": {
+        "callName": "{name} に電話",
+        "calling": "呼び出し中…",
+        "listening": "聞き取り中",
+        "thinking": "考え中…",
+        "speaking": "話しています",
+        "muted": "ミュート中",
+        "mute": "ミュート",
+        "unmute": "ミュート解除",
+        "end": "通話を終了",
+        "showCaptions": "字幕を表示",
+        "hideCaptions": "字幕を非表示",
+        "interrupt": "割り込む",
+        "microphoneBlocked": "{name} と話すには、ブラウザでマイクを許可してください。",
+        "transcriptionFailed": "聞き取れませんでした。もう一度話してください。",
+        "sendFailed": "返答が途切れました。もう一度話してください。",
+        "pill": {
+            "back": "{name} との通話に戻る"
+        }
+    },
+    "readAloud": {
+        "reading": "読み上げ中",
+        "stop": "停止"
     }
 }

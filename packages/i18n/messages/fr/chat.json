@@ -31,7 +31,9 @@
         "busy": "Attendez la fin de la réponse avant de modifier un message.",
         "engineOutdated": "Mettez à jour la machine de ce workspace pour modifier les messages.",
         "notReady": "Ce message est encore en cours d'enregistrement. Réessayez dans un instant.",
-        "failed": "Le message n'a pas pu être modifié. Réessayez."
+        "failed": "Le message n'a pas pu être modifié. Réessayez.",
+        "readAloud": "Lire à voix haute",
+        "stopReading": "Arrêter la lecture"
     },
     "sources": {
         "used": "{count, plural, one {# source utilisée} other {# sources utilisées}}"
@@ -879,5 +881,29 @@
             "fire": "Feu",
             "party": "Fête"
         }
+    },
+    "call": {
+        "callName": "Appeler {name}",
+        "calling": "Appel…",
+        "listening": "À l’écoute",
+        "thinking": "Réflexion…",
+        "speaking": "Parle",
+        "muted": "Micro coupé",
+        "mute": "Couper le micro",
+        "unmute": "Réactiver le micro",
+        "end": "Raccrocher",
+        "showCaptions": "Afficher les sous-titres",
+        "hideCaptions": "Masquer les sous-titres",
+        "interrupt": "Interrompre",
+        "microphoneBlocked": "Autorisez le micro dans votre navigateur pour parler à {name}.",
+        "transcriptionFailed": "Ça n’est pas passé. Répétez.",
+        "sendFailed": "La réponse s’est arrêtée. Répétez.",
+        "pill": {
+            "back": "Revenir à l’appel avec {name}"
+        }
+    },
+    "readAloud": {
+        "reading": "Lecture à voix haute",
+        "stop": "Arrêter"
     }
 }

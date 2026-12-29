@@ -31,7 +31,9 @@
         "busy": "Așteptați să se termine răspunsul înainte de a modifica un mesaj.",
         "engineOutdated": "Actualizați mașina acestui spațiu de lucru pentru a edita mesajele.",
         "notReady": "Acest mesaj încă se salvează. Încercați din nou peste câteva momente.",
-        "failed": "Mesajul nu a putut fi modificat. Încercați din nou."
+        "failed": "Mesajul nu a putut fi modificat. Încercați din nou.",
+        "readAloud": "Citește cu voce tare",
+        "stopReading": "Oprește citirea"
     },
     "sources": {
         "used": "{count, plural, one {# sursă folosită} few {# surse folosite} other {# de surse folosite}}"
@@ -879,5 +881,29 @@
             "fire": "Foc",
             "party": "Sărbătoare"
         }
+    },
+    "call": {
+        "callName": "Sună la {name}",
+        "calling": "Se apelează…",
+        "listening": "Ascultă",
+        "thinking": "Se gândește…",
+        "speaking": "Vorbește",
+        "muted": "Fără sunet",
+        "mute": "Fără sunet",
+        "unmute": "Cu sunet",
+        "end": "Încheie apelul",
+        "showCaptions": "Arată subtitrările",
+        "hideCaptions": "Ascunde subtitrările",
+        "interrupt": "Întrerupe",
+        "microphoneBlocked": "Permite microfonul în browser ca să vorbești cu {name}.",
+        "transcriptionFailed": "Nu s-a înțeles. Spune din nou.",
+        "sendFailed": "Răspunsul s-a oprit. Spune din nou.",
+        "pill": {
+            "back": "Înapoi la apelul cu {name}"
+        }
+    },
+    "readAloud": {
+        "reading": "Se citește cu voce tare",
+        "stop": "Oprește"
     }
 }

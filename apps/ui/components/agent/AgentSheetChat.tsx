@@ -46,9 +46,10 @@ type AgentSheetChatProps = {
     generalReset?: GeneralReset
     onOpenThread?: (sessionId: string, title: string) => void
     aboveComposer?: ReactNode
+    call?: { id: string; onEnd: () => void; onReveal: () => void } | null
 }
 
-export function AgentSheetChat({ uid, active, onScreen, agentId, sessionId, sessionPending, onSessionCreated, initialRunId, arrival, focusMessageId, setup, onSetupSkipped, onOpenInstall, onRunFinished, onNewConversation, kind, title, threadFeed, generalReset, onOpenThread, aboveComposer }: AgentSheetChatProps) {
+export function AgentSheetChat({ uid, active, onScreen, agentId, sessionId, sessionPending, onSessionCreated, initialRunId, arrival, focusMessageId, setup, onSetupSkipped, onOpenInstall, onRunFinished, onNewConversation, kind, title, threadFeed, generalReset, onOpenThread, aboveComposer, call }: AgentSheetChatProps) {
     const t = useTranslations('agent')
     const boardAgents = useBoardStore(s => s.agents)
     const spaces = useBoardStore(s => s.spaces)
@@ -132,6 +133,7 @@ export function AgentSheetChat({ uid, active, onScreen, agentId, sessionId, sess
         <AgentChat
             uid={uid}
             active={active}
+            onScreen={onScreen}
             agentId={agentId}
             agentName={agentName}
             sessionId={sessionId}
@@ -160,6 +162,7 @@ export function AgentSheetChat({ uid, active, onScreen, agentId, sessionId, sess
             onOpenThread={onOpenThread}
             composerPlaceholder={composerPlaceholder}
             aboveComposer={aboveComposer}
+            call={call}
         />
     )
 }

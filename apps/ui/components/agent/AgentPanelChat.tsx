@@ -16,7 +16,7 @@ import { SLIDE } from '@rerun/ui/motion'
 import { useUiDirection } from '@rerun/ui/locale'
 import { motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { AgentSheetChat } from '@/components/agent/AgentSheetChat'
 import { useTabTravel } from '@/hooks/useTabTravel'
 import { AgentChatsList, type ChatsFilter } from '@/components/agent/sheet/AgentChatsList'
@@ -27,6 +27,7 @@ import { useResetGeneral } from '@/components/agent/sheet/ResetGeneralDialog'
 import { ResumeChatPill } from '@/components/agent/sheet/ResumeChatPill'
 import { useSessionRename } from '@/components/agent/sheet/SessionRename'
 import { CloseRunningTabDialog } from '@/components/dialogs/CloseRunningTabDialog'
+import { CallButton } from '@/components/voice/CallButton'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { ArrowRightIcon, MessageCircle, WrenchIcon } from '@/lib/icons'
@@ -47,6 +48,8 @@ function trimMountedTabs(uids: string[], busy: Set<string>): string[] {
     }
     return kept
 }
+
+const newCallId = (): string => `call-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
 
 const isWorking = (tab: SessionTab | undefined): boolean => !!tab?.id && useBoardStore.getState().sessions.some(session => session.id === tab.id && session.status === 'working')
 
@@ -146,6 +149,28 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
 
     const activeUid = tabs[activeIndex]?.uid
 
+    // A call opens a conversation of its own, the blank tab `createNew` lands on, and lives in it until it ends.
+    const [call, setCall] = useState<{ id: string; uid: string | null } | null>(null)
+    if (call && !call.uid && activeUid) setCall({ ...call, uid: activeUid })
+    if (call?.uid && !tabs.some(tab => tab.uid === call.uid)) setCall(null)
+    const endCall = useCallback(() => setCall(null), [])
+    const placeCall = useCallback(() => {
+        stay()
+        if (call?.uid) {
+            const index = tabs.findIndex(tab => tab.uid === call.uid)
+            if (index >= 0) selectTab(index)
+            return
+        }
+        createNew()
+        setCall({ id: newCallId(), uid: null })
+    }, [call, tabs, selectTab, createNew, stay])
+    // From the pill of the shell: the coworker comes back on screen, on the conversation of its call.
+    const revealCall = useCallback(() => {
+        useBoardStore.getState().openAgentChat(agentId)
+        placeCall()
+    }, [agentId, placeCall])
+    const liveCall = useMemo(() => (call?.uid ? { uid: call.uid, value: { id: call.id, onEnd: endCall, onReveal: revealCall } } : null), [call, endCall, revealCall])
+
     // The content of the tab picked comes in from its side, the one it replaces leaves the other way.
     // The first tab on screen is simply there.
     const rtl = useUiDirection() === 'rtl'
@@ -208,8 +233,9 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
         if (!activeUid) return
         const working = new Set(useBoardStore.getState().sessions.filter(s => s.status === 'working').map(s => s.id))
         const busy = new Set(tabs.filter(t => t.id && working.has(t.id)).map(t => t.uid))
+        if (liveCall) busy.add(liveCall.uid)
         setMountedUids(prev => (prev[prev.length - 1] === activeUid ? prev : trimMountedTabs([...prev.filter(uid => uid !== activeUid), activeUid], busy)))
-    }, [activeUid, tabs])
+    }, [activeUid, tabs, liveCall])
 
     // Forget closed tabs to free memory.
     useEffect(() => {
@@ -338,6 +364,7 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
                 <div data-slot="tabs" className="min-w-0 flex-1">
                     {openChatsTabs}
                 </div>
+                <CallButton name={agentName} active={!!call} onCall={placeCall} />
                 <Popover open={chats !== null} onOpenChange={open => (open ? onOpenChats?.() : onCloseChats())}>
                     <PopoverTrigger asChild>
                         <Button variant="ghost" size="icon-sm" aria-label={tView('allConversations')} className={cn(chats && 'bg-accent')}>
@@ -416,6 +443,7 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
                                     generalReset={isGeneralTab(tab) && tab.id ? generalReset : undefined}
                                     onOpenThread={openTab}
                                     aboveComposer={active && <ResumeChatPill resume={resume} onContinue={openTab} onDismiss={dismissResume} />}
+                                    call={liveCall?.uid === tab.uid ? liveCall.value : null}
                                 />
                             </motion.div>
                         )

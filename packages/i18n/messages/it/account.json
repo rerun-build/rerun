@@ -38,7 +38,10 @@
         "reduceMotionHint": "Finestre ed elenchi compaiono senza movimento.",
         "reduceMotionSystem": "Il tuo sistema riduce già le animazioni",
         "holidayTheme": "Tema delle feste",
-        "holidayThemeHint": "Cappelli di Babbo Natale e neve, fino al 6 gennaio"
+        "holidayThemeHint": "Cappelli di Babbo Natale e neve, fino al 6 gennaio",
+        "voice": "Voce",
+        "readAloud": "Leggi le risposte ad alta voce",
+        "readAloudHint": "Ogni nuova risposta di un coworker viene letta appena arriva."
     },
     "microphone": {
         "title": "Microfono",

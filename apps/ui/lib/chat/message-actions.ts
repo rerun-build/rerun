@@ -6,7 +6,7 @@ import { parseScheduledRun } from '@/lib/schedules/scheduled-run'
 import { parseTriggerPayload } from '@/lib/triggers/trigger-payload'
 
 // `appLink`: the link that opens the desktop app on the message, offered only in that app, from the menu.
-export type MessageAction = 'edit' | 'regenerate' | 'copy' | 'link' | 'appLink' | 'fork' | 'delete'
+export type MessageAction = 'edit' | 'regenerate' | 'readAloud' | 'copy' | 'link' | 'appLink' | 'fork' | 'delete'
 
 export const MESSAGE_ACTION_KEYS: Partial<Record<MessageAction, string>> = { edit: 'E', regenerate: 'R', copy: 'C', link: 'L', fork: 'F', delete: '⌫' }
 

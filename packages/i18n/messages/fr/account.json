@@ -38,7 +38,10 @@
         "reduceMotionHint": "Les fenêtres et les listes apparaissent sans mouvement.",
         "reduceMotionSystem": "Votre système réduit déjà les animations",
         "holidayTheme": "Thème des fêtes",
-        "holidayThemeHint": "Bonnets de Noël et neige, jusqu’au 6 janvier"
+        "holidayThemeHint": "Bonnets de Noël et neige, jusqu’au 6 janvier",
+        "voice": "Voix",
+        "readAloud": "Lire les réponses à voix haute",
+        "readAloudHint": "Chaque nouvelle réponse d’un coworker est lue dès son arrivée."
     },
     "microphone": {
         "title": "Micro",

@@ -38,7 +38,10 @@
         "reduceMotionHint": "تظهر النوافذ والقوائم بلا حركة.",
         "reduceMotionSystem": "نظامك يقلّل الحركة بالفعل",
         "holidayTheme": "سمة الأعياد",
-        "holidayThemeHint": "قبعات بابا نويل والثلج، حتى 6 يناير"
+        "holidayThemeHint": "قبعات بابا نويل والثلج، حتى 6 يناير",
+        "voice": "الصوت",
+        "readAloud": "قراءة الردود بصوت عالٍ",
+        "readAloudHint": "يُقرأ كل رد جديد من زميل فور وصوله."
     },
     "microphone": {
         "title": "الميكروفون",

@@ -19,6 +19,9 @@ import { InlineMessageEditor } from './InlineMessageEditor'
 import { messageActionItems } from './message-action-items'
 import { SelectableMessage } from './SelectableMessage'
 import { hasQuotableSelection } from '@/components/chat/quote/QuoteSelectionPill'
+import { LiveReadingChip } from '@/components/voice/ReadingAloud'
+import { useReplyReader } from '@/components/voice/useReplyReader'
+import { useCallHeld } from '@/lib/voice/active-call'
 
 type ReplayOptions = { body: { replaceFrom: string } }
 
@@ -54,6 +57,9 @@ type MessageActionsOptions = {
     onOpenThread?: (sessionId: string, title: string) => void
     // The person signed in, who reacts to messages. Without it the chat shows no reactions.
     memberId?: string | null
+    // The conversation shows, its panel open and its tab picked: only then are new replies read out
+    // loud. `active` when absent.
+    onScreen?: boolean
 }
 
 const reactionsOf = (message: UIMessage): MessageReaction[] => (message.metadata as ConversationMessageMetadata | undefined)?.reactions ?? []
@@ -77,7 +83,7 @@ function rowOf(root: HTMLElement | null, messageId: string): HTMLElement | null 
     return root?.querySelector<HTMLElement>(`[data-message-id="${CSS.escape(messageId)}"]`) ?? null
 }
 
-export function useMessageActions({ active, agentId, agentName, sessionId, messages, setMessages, readHistory, applyHistory, replay, busy, rootRef, stopFollowing, inputRef, focusMessageId, arrival, error, clearError, offered, onOpenThread, memberId }: MessageActionsOptions) {
+export function useMessageActions({ active, agentId, agentName, sessionId, messages, setMessages, readHistory, applyHistory, replay, busy, rootRef, stopFollowing, inputRef, focusMessageId, arrival, error, clearError, offered, onOpenThread, memberId, onScreen = active }: MessageActionsOptions) {
     const t = useTranslations('chat.messageActions')
     const tFork = useTranslations('chat.fork')
     const errorText = useErrorText()
@@ -85,6 +91,8 @@ export function useMessageActions({ active, agentId, agentName, sessionId, messa
     const [editingId, setEditingId] = useState<string | null>(null)
     const [deletingId, setDeletingId] = useState<string | null>(null)
     const [deleting, setDeleting] = useState(false)
+    const callHeld = useCallHeld()
+    const { readingId, toggle: toggleReading } = useReplyReader({ messages, busy, listening: onScreen && !callHeld })
     const messagesRef = useRef(messages)
     useEffect(() => {
         messagesRef.current = messages
@@ -263,10 +271,11 @@ export function useMessageActions({ active, agentId, agentName, sessionId, messa
             }
             if (action === 'link') void copyLink(message.id)
             if (action === 'appLink') void copyAppLink(message.id)
+            if (action === 'readAloud' && message.role === 'assistant') toggleReading(message)
             if (action === 'fork') void forkMessage(message.id)
             if (action === 'delete') setDeletingId(message.id)
         },
-        [offered, busy, regenerateReply, copyLink, copyAppLink, forkMessage, t]
+        [offered, busy, regenerateReply, copyLink, copyAppLink, forkMessage, toggleReading, t]
     )
 
     const confirmDelete = useCallback(async () => {
@@ -424,15 +433,16 @@ export function useMessageActions({ active, agentId, agentName, sessionId, messa
                 if (editable) return <InlineMessageEditor key={message.id} initial={editable.text} onSave={text => saveEdit(message.id, text)} onCancel={() => setEditingId(null)} />
             }
             const isUser = message.role === 'user'
-            const items = messageActionItems({ isUser, changeBlockedReason, editBlockedReason: isUser && !editableTextOf(message) ? t('voiceNotEditable') : undefined, offered, appLink: isDesktopShell() })
+            const reading = readingId === message.id
+            const items = messageActionItems({ isUser, changeBlockedReason, editBlockedReason: isUser && !editableTextOf(message) ? t('voiceNotEditable') : undefined, offered, appLink: isDesktopShell(), reading, callHeld })
             const reactions = memberId && !reactionsRefused ? { chips: reactionChipsOf(reactionsOf(message), memberId), onReact: (emoji: string) => void react(message.id, emoji) } : undefined
             return (
-                <SelectableMessage key={message.id} messageId={message.id} isUser={isUser} selected={selectedId === message.id} leaving={leavingId === message.id} items={items} onSelect={() => (selectedId === message.id ? release() : select(message.id))} onAction={(action, selectedText) => run(action, message, selectedText)} reactions={reactions}>
+                <SelectableMessage key={message.id} messageId={message.id} isUser={isUser} selected={selectedId === message.id} leaving={leavingId === message.id} items={items} onSelect={() => (selectedId === message.id ? release() : select(message.id))} onAction={(action, selectedText) => run(action, message, selectedText)} reactions={reactions} reading={reading && <LiveReadingChip />}>
                     {view}
                 </SelectableMessage>
             )
         },
-        [editingId, selectedId, leavingId, changeBlockedReason, offered, saveEdit, release, select, run, memberId, reactionsRefused, react, t]
+        [editingId, selectedId, leavingId, changeBlockedReason, offered, saveEdit, release, select, run, memberId, reactionsRefused, react, readingId, callHeld, t]
     )
 
     const deletingMessage = messages.find(message => message.id === deletingId)

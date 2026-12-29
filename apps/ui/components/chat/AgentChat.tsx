@@ -18,7 +18,9 @@ import { useCoworkerHistory } from '@/components/chat/agent-chat/useCoworkerHist
 import { useCoworkerQueue } from '@/components/chat/agent-chat/useCoworkerQueue'
 import { useReplayedRunError } from '@/components/chat/agent-chat/useReplayedRunError'
 import { useResumeAfterUpgrade } from '@/components/chat/agent-chat/useResumeAfterUpgrade'
+import { useRunTracking } from '@/components/chat/agent-chat/useRunTracking'
 import { useSentSinceIdle } from '@/components/chat/agent-chat/useSentSinceIdle'
+import { LiveCall } from '@/components/voice/LiveCall'
 import { ChatActivityLoader } from '@/components/chat/ChatActivityLoader'
 import { ChatComposer, type ChatComposerHandle } from '@/components/chat/ChatComposer'
 import { useMachineComposerGate } from '@/components/machine/useMachineComposerGate'
@@ -80,6 +82,8 @@ const SCROLL_FADE = 32
 type AgentChatProps = {
     uid: string
     active: boolean
+    // Active, and its coworker's panel open on it. `active` when absent.
+    onScreen?: boolean
     agentId: string
     agentName: string
     sessionId: string | null
@@ -121,11 +125,13 @@ type AgentChatProps = {
     composerPlaceholder?: string
     // Floats between the transcript and the composer.
     aboveComposer?: ReactNode
+    // A voice call placed in this conversation: its bar stands where the composer was until it ends.
+    call?: { id: string; onEnd: () => void; onReveal: () => void } | null
 }
 
 const NO_SIDE_COMMANDS: MentionSlashCommand[] = []
 
-export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionPending = false, onSessionCreated, initialRunId, arrival = 0, focusMessageId, mentionAgents = [], mentionSkills = [], mentionPeople = null, sessionWorking = false, sessionIdle = false, alertPending = false, body, header, suppressEmptyState = false, setup, onSetupSkipped, onOpenInstall, onRunFinished, onSessionInserted, onSessionStatusChange, onMessageSent, onNewConversation, threadFeed, generalReset, onOpenThread, composerPlaceholder, aboveComposer }: AgentChatProps) {
+export function AgentChat({ uid, active, onScreen = active, agentId, agentName, sessionId, sessionPending = false, onSessionCreated, initialRunId, arrival = 0, focusMessageId, mentionAgents = [], mentionSkills = [], mentionPeople = null, sessionWorking = false, sessionIdle = false, alertPending = false, body, header, suppressEmptyState = false, setup, onSetupSkipped, onOpenInstall, onRunFinished, onSessionInserted, onSessionStatusChange, onMessageSent, onNewConversation, threadFeed, generalReset, onOpenThread, composerPlaceholder, aboveComposer, call = null }: AgentChatProps) {
     const t = useTranslations('chat.agentChat')
     const tHitlCue = useTranslations('chat.hitlCue')
     const { workspace, user, organizationStaff } = useSession()
@@ -293,23 +299,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     // loader, whether a message goes out or waits in the queue, and what the send button offers.
     const showLoader = status === 'submitted' || status === 'streaming' || sessionWorking || reconnecting
 
-    const prevStatusRef = useRef(status)
-    useEffect(() => {
-        if (status === 'submitted' && prevStatusRef.current !== 'submitted') {
-            track('agent_run_started', { agent_id: agentId })
-        }
-        prevStatusRef.current = status
-    }, [status, agentId])
-
-    const prevRunErrorRef = useRef<string | null>(null)
-    useEffect(() => {
-        // A run that reached the engine is reported by the hub when it ends. A budget refusal can stop
-        // the request before any run exists, so that one is only visible from here.
-        if (runError && !prevRunErrorRef.current && runError !== replayedRunErrorRef.current && classifyChatError(unwrapChatError(runError)) === 'budget') {
-            track('agent_run_failed', { agent_id: agentId, error_type: 'budget_exhausted' })
-        }
-        prevRunErrorRef.current = runError
-    }, [runError, agentId, replayedRunErrorRef])
+    useRunTracking({ agentId, status, runError, replayedRunErrorRef })
 
     // A run the engine did not confirm stopped is followed again: the person is told it goes on.
     const handleStop = useCallback(() => {
@@ -376,7 +366,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     const openThread = useCallback((threadId: string, title: string) => onOpenThreadRef.current?.(threadId, title), [])
     const stopFollowing = useCallback(() => conversationRef.current?.stopScroll(), [])
     const focusComposer = useCallback(() => composerRef.current?.focus(), [])
-    const messageActions = useMessageActions({ active, agentId, agentName, sessionId, messages, setMessages, readHistory: readHistoryOrNothing, applyHistory, replay: replayTurn, busy: status === 'submitted' || status === 'streaming', rootRef: chatRootRef, stopFollowing, inputRef, focusMessageId, arrival, error, clearError, onOpenThread: openThread, memberId: authorId ?? null })
+    const messageActions = useMessageActions({ active, agentId, agentName, sessionId, messages, setMessages, readHistory: readHistoryOrNothing, applyHistory, replay: replayTurn, busy: status === 'submitted' || status === 'streaming', onScreen, rootRef: chatRootRef, stopFollowing, inputRef, focusMessageId, arrival, error, clearError, onOpenThread: openThread, memberId: authorId ?? null })
     // Inline, this arrow would be a new prop on every render and would defeat the transcript's memo.
     const { regenerateReply: handleRegenerate, onComposerKeyDown } = messageActions
     const composerTextareaProps = useMemo(
@@ -433,9 +423,9 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     // A request for the Rerun team leaves the composer in place: the person may skip it by just
     // going on with the conversation, and an approval another member answers keeps it, held.
     const composerKept = !pendingHitl || pendingHitl.kind === 'feature' || composer.held
-    const footerVisible = composerKept || !!alert.pendingAlert || skillProposals.pinned.length > 0
-    // A quote goes to the composer: none while it is away (a question, the install's gate).
-    const composerHoldsField = composerKept && !showInstallGate
+    const footerVisible = composerKept || !!call || !!alert.pendingAlert || skillProposals.pinned.length > 0
+    // A quote goes to the composer: none while it is away (a question, the install's gate, a call).
+    const composerHoldsField = composerKept && !showInstallGate && !call
     const canQuote = active && composerHoldsField
     if (sideOffered !== composerHoldsField) setSideOffered(composerHoldsField)
     const quoteSelection = useQuoteSelection({ rootRef: chatRootRef, scroller, enabled: canQuote, onQuote: quoteReply.quoteFrom })
@@ -552,45 +542,47 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                         routineOffer={<RoutineOfferDock agentId={agentId} sessionId={sessionId ?? null} runStatus={status} />}
                         meeting={dockedMeeting && <MeetingCard key={dockedMeeting.meetingId} started={dockedMeeting} docked />}
                         field={
-                            !composerKept
-                                ? null
-                                : showInstallGate
-                                  ? {
-                                        key: 'install-gate',
-                                        content: (
-                                            <InstallGate
-                                                agentId={agentId}
-                                                agentName={agentName}
-                                                apps={installApps}
-                                                inProgress={!!setup?.sessionId && setup.sessionId !== sessionId}
-                                                onContinue={() => setup?.sessionId && onOpenInstall?.(setup.sessionId)}
-                                                disabled={status === 'streaming' || status === 'submitted'}
-                                                hint={models.modelHint}
-                                                modelSlot={modelSlot}
-                                                onStart={() => {
-                                                    if (!models.modelReady) {
-                                                        models.blockSend()
-                                                        return false
-                                                    }
-                                                    track('agent_install_started', { agent_id: agentId })
-                                                    return sendMessage({ text: buildInstallMessage(setup!.prompt, agentName) })
-                                                }}
-                                                onSkip={() => {
-                                                    track('agent_install_skipped', { agent_id: agentId })
-                                                    onSetupSkipped?.()
-                                                }}
-                                            />
-                                        ),
-                                    }
-                                  : {
-                                        key: 'composer',
-                                        content: (
-                                            <>
-                                                <ChatComposer ref={composerRef} uid={uid} active={active} placeholder={composerPlaceholder} uploadTarget={uploadTarget} status={status} busy={showLoader} onSend={text => sendMessage({ text })} onSent={() => onMessageSentRef.current?.()} onStop={handleStop} onUploadingChange={setUploading} queue={queue} gate={composer.gate} modelSlot={modelSlot} contextSlot={contextStats && <Context usedTokens={contextStats.used} maxTokens={contextWindowOf(contextStats)} usage={contextStats.usage} conversationTokens={conversationTokens} action={generalReset && !showLoader && <ResetGeneralAction onReset={generalReset.request} />} />} textareaRef={inputRef} textareaProps={composerTextareaProps} mentionTokens={mentionTokens} commands={mentionCommands} quote={quoteReply.quote} onClearQuote={quoteReply.clear} onShowQuoteSource={quoteReply.showSource} side={side} />
-                                                <ComposerSubscriptionCta open={!models.hasOwnConnection && features.aiProviders} claudePlanOffered={isClaudePlanOffered(workspace)} grokOffered={models.grokOffered} antigravityOffered={models.antigravityOffered} kimiOffered={models.kimiOffered} onClick={models.connectSubscription} />
-                                            </>
-                                        ),
-                                    }
+                            call
+                                ? { key: 'call', content: <LiveCall agentId={agentId} name={agentName} callId={call.id} messages={messages} busy={status === 'submitted' || status === 'streaming' || stopping} error={error} send={sendMessage} stop={handleStop} onScreen={onScreen} onReveal={call.onReveal} onEnd={call.onEnd} /> }
+                                : !composerKept
+                                  ? null
+                                  : showInstallGate
+                                    ? {
+                                          key: 'install-gate',
+                                          content: (
+                                              <InstallGate
+                                                  agentId={agentId}
+                                                  agentName={agentName}
+                                                  apps={installApps}
+                                                  inProgress={!!setup?.sessionId && setup.sessionId !== sessionId}
+                                                  onContinue={() => setup?.sessionId && onOpenInstall?.(setup.sessionId)}
+                                                  disabled={status === 'streaming' || status === 'submitted'}
+                                                  hint={models.modelHint}
+                                                  modelSlot={modelSlot}
+                                                  onStart={() => {
+                                                      if (!models.modelReady) {
+                                                          models.blockSend()
+                                                          return false
+                                                      }
+                                                      track('agent_install_started', { agent_id: agentId })
+                                                      return sendMessage({ text: buildInstallMessage(setup!.prompt, agentName) })
+                                                  }}
+                                                  onSkip={() => {
+                                                      track('agent_install_skipped', { agent_id: agentId })
+                                                      onSetupSkipped?.()
+                                                  }}
+                                              />
+                                          ),
+                                      }
+                                    : {
+                                          key: 'composer',
+                                          content: (
+                                              <>
+                                                  <ChatComposer ref={composerRef} uid={uid} active={active} placeholder={composerPlaceholder} uploadTarget={uploadTarget} status={status} busy={showLoader} onSend={text => sendMessage({ text })} onSent={() => onMessageSentRef.current?.()} onStop={handleStop} onUploadingChange={setUploading} queue={queue} gate={composer.gate} modelSlot={modelSlot} contextSlot={contextStats && <Context usedTokens={contextStats.used} maxTokens={contextWindowOf(contextStats)} usage={contextStats.usage} conversationTokens={conversationTokens} action={generalReset && !showLoader && <ResetGeneralAction onReset={generalReset.request} />} />} textareaRef={inputRef} textareaProps={composerTextareaProps} mentionTokens={mentionTokens} commands={mentionCommands} quote={quoteReply.quote} onClearQuote={quoteReply.clear} onShowQuoteSource={quoteReply.showSource} side={side} />
+                                                  <ComposerSubscriptionCta open={!models.hasOwnConnection && features.aiProviders} claudePlanOffered={isClaudePlanOffered(workspace)} grokOffered={models.grokOffered} antigravityOffered={models.antigravityOffered} kimiOffered={models.kimiOffered} onClick={models.connectSubscription} />
+                                              </>
+                                          ),
+                                      }
                         }
                     />
                 )}

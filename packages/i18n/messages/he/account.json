@@ -38,7 +38,10 @@
         "reduceMotionHint": "חלונות ורשימות מופיעים בלי תנועה.",
         "reduceMotionSystem": "המערכת שלך כבר מפחיתה תנועה",
         "holidayTheme": "ערכת חגים",
-        "holidayThemeHint": "כובעי סנטה ושלג, עד 6 בינואר"
+        "holidayThemeHint": "כובעי סנטה ושלג, עד 6 בינואר",
+        "voice": "קול",
+        "readAloud": "הקראת תשובות",
+        "readAloudHint": "כל תשובה חדשה של coworker מוקראת ברגע שהיא מגיעה."
     },
     "microphone": {
         "title": "מיקרופון",

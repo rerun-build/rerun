@@ -38,7 +38,10 @@
         "reduceMotionHint": "窗口和列表出现时不带动画。",
         "reduceMotionSystem": "您的系统已开启减弱动态效果",
         "holidayTheme": "节日主题",
-        "holidayThemeHint": "圣诞帽和雪花，持续到 1 月 6 日"
+        "holidayThemeHint": "圣诞帽和雪花，持续到 1 月 6 日",
+        "voice": "语音",
+        "readAloud": "朗读回复",
+        "readAloudHint": "coworker 的每条新回复一到达就会朗读。"
     },
     "microphone": {
         "title": "麦克风",

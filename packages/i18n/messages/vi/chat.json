@@ -31,7 +31,9 @@
         "busy": "Hãy đợi câu trả lời hoàn tất trước khi thay đổi tin nhắn.",
         "engineOutdated": "Hãy cập nhật máy của workspace này để sửa tin nhắn.",
         "notReady": "Tin nhắn này vẫn đang được lưu. Hãy thử lại sau giây lát.",
-        "failed": "Không thể thay đổi tin nhắn. Hãy thử lại."
+        "failed": "Không thể thay đổi tin nhắn. Hãy thử lại.",
+        "readAloud": "Đọc to",
+        "stopReading": "Dừng đọc"
     },
     "sources": {
         "used": "Đã dùng {count, plural, other {# nguồn}}"
@@ -879,5 +881,29 @@
             "fire": "Lửa",
             "party": "Ăn mừng"
         }
+    },
+    "call": {
+        "callName": "Gọi {name}",
+        "calling": "Đang gọi…",
+        "listening": "Đang nghe",
+        "thinking": "Đang suy nghĩ…",
+        "speaking": "Đang nói",
+        "muted": "Đã tắt tiếng",
+        "mute": "Tắt tiếng",
+        "unmute": "Bật tiếng",
+        "end": "Kết thúc cuộc gọi",
+        "showCaptions": "Hiện phụ đề",
+        "hideCaptions": "Ẩn phụ đề",
+        "interrupt": "Ngắt lời",
+        "microphoneBlocked": "Cho phép micrô trong trình duyệt để nói chuyện với {name}.",
+        "transcriptionFailed": "Chưa nghe rõ. Hãy nói lại.",
+        "sendFailed": "Câu trả lời đã dừng. Hãy nói lại.",
+        "pill": {
+            "back": "Quay lại cuộc gọi với {name}"
+        }
+    },
+    "readAloud": {
+        "reading": "Đang đọc to",
+        "stop": "Dừng"
     }
 }

@@ -38,7 +38,10 @@
         "reduceMotionHint": "Vensters en lijsten verschijnen zonder beweging.",
         "reduceMotionSystem": "Je systeem beperkt beweging al",
         "holidayTheme": "Feestdagenthema",
-        "holidayThemeHint": "Kerstmutsen en sneeuw, tot 6 januari"
+        "holidayThemeHint": "Kerstmutsen en sneeuw, tot 6 januari",
+        "voice": "Stem",
+        "readAloud": "Antwoorden voorlezen",
+        "readAloudHint": "Elk nieuw antwoord van een coworker wordt voorgelezen zodra het binnenkomt."
     },
     "microphone": {
         "title": "Microfoon",

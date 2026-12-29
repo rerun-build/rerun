@@ -38,7 +38,10 @@
         "reduceMotionHint": "Janelas e listas aparecem sem movimento.",
         "reduceMotionSystem": "Seu sistema já reduz o movimento",
         "holidayTheme": "Tema de festas",
-        "holidayThemeHint": "Gorros de Papai Noel e neve, até 6 de janeiro"
+        "holidayThemeHint": "Gorros de Papai Noel e neve, até 6 de janeiro",
+        "voice": "Voz",
+        "readAloud": "Ler as respostas em voz alta",
+        "readAloudHint": "Cada nova resposta de um coworker é lida assim que chega."
     },
     "microphone": {
         "title": "Microfone",

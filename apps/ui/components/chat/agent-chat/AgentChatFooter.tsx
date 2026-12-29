@@ -20,7 +20,7 @@ type AgentChatFooterProps = {
     // The video call the coworker sits in, on the composer while it lasts.
     meeting?: ReactNode
     // The field at the bottom: the composer, the install's gate, or nothing while a request holds it.
-    field: { key: 'composer' | 'install-gate'; content: ReactNode } | null
+    field: { key: 'composer' | 'install-gate' | 'call'; content: ReactNode } | null
 }
 
 /** The bottom of a coworker's conversation: the unread alert, the routine offer, the pinned skill proposals, the live call, and the field. */

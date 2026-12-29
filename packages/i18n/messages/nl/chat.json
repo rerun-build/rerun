@@ -31,7 +31,9 @@
         "busy": "Wacht tot het antwoord klaar is voordat je een bericht wijzigt.",
         "engineOutdated": "Werk de machine van deze workspace bij om berichten te bewerken.",
         "notReady": "Dit bericht wordt nog opgeslagen. Probeer het zo opnieuw.",
-        "failed": "Het bericht kon niet worden gewijzigd. Probeer het opnieuw."
+        "failed": "Het bericht kon niet worden gewijzigd. Probeer het opnieuw.",
+        "readAloud": "Voorlezen",
+        "stopReading": "Voorlezen stoppen"
     },
     "sources": {
         "used": "{count, plural, one {# bron} other {# bronnen}} gebruikt"
@@ -879,5 +881,29 @@
             "fire": "Vuur",
             "party": "Feest"
         }
+    },
+    "call": {
+        "callName": "{name} bellen",
+        "calling": "Bellen…",
+        "listening": "Luistert",
+        "thinking": "Denkt na…",
+        "speaking": "Spreekt",
+        "muted": "Gedempt",
+        "mute": "Dempen",
+        "unmute": "Dempen opheffen",
+        "end": "Ophangen",
+        "showCaptions": "Ondertitels tonen",
+        "hideCaptions": "Ondertitels verbergen",
+        "interrupt": "Onderbreken",
+        "microphoneBlocked": "Sta de microfoon toe in je browser om met {name} te praten.",
+        "transcriptionFailed": "Dat kwam niet door. Zeg het opnieuw.",
+        "sendFailed": "Het antwoord stopte. Zeg het opnieuw.",
+        "pill": {
+            "back": "Terug naar het gesprek met {name}"
+        }
+    },
+    "readAloud": {
+        "reading": "Wordt voorgelezen",
+        "stop": "Stoppen"
     }
 }

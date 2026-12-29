@@ -38,7 +38,10 @@
         "reduceMotionHint": "Вікна та списки з'являються без руху.",
         "reduceMotionSystem": "Ваша система вже зменшує анімацію",
         "holidayTheme": "Святкова тема",
-        "holidayThemeHint": "Шапки Санти й сніг, до 6 січня"
+        "holidayThemeHint": "Шапки Санти й сніг, до 6 січня",
+        "voice": "Голос",
+        "readAloud": "Читати відповіді вголос",
+        "readAloudHint": "Кожна нова відповідь coworker читається, щойно надходить."
     },
     "microphone": {
         "title": "Мікрофон",

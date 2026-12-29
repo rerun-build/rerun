@@ -31,7 +31,9 @@
         "busy": "Warte, bis die Antwort fertig ist, bevor du eine Nachricht änderst.",
         "engineOutdated": "Aktualisiere die Maschine dieses Workspace, um Nachrichten zu bearbeiten.",
         "notReady": "Diese Nachricht wird noch gespeichert. Versuch es gleich noch einmal.",
-        "failed": "Die Nachricht konnte nicht geändert werden. Versuch es erneut."
+        "failed": "Die Nachricht konnte nicht geändert werden. Versuch es erneut.",
+        "readAloud": "Vorlesen",
+        "stopReading": "Vorlesen beenden"
     },
     "sources": {
         "used": "{count, plural, one {# Quelle} other {# Quellen}} genutzt"
@@ -879,5 +881,29 @@
             "fire": "Feuer",
             "party": "Party"
         }
+    },
+    "call": {
+        "callName": "{name} anrufen",
+        "calling": "Anruf läuft…",
+        "listening": "Hört zu",
+        "thinking": "Denkt nach…",
+        "speaking": "Spricht",
+        "muted": "Stumm",
+        "mute": "Stummschalten",
+        "unmute": "Mikrofon an",
+        "end": "Auflegen",
+        "showCaptions": "Untertitel zeigen",
+        "hideCaptions": "Untertitel ausblenden",
+        "interrupt": "Unterbrechen",
+        "microphoneBlocked": "Erlaube das Mikrofon in deinem Browser, um mit {name} zu sprechen.",
+        "transcriptionFailed": "Das kam nicht an. Sag es noch einmal.",
+        "sendFailed": "Die Antwort brach ab. Sag es noch einmal.",
+        "pill": {
+            "back": "Zurück zum Anruf mit {name}"
+        }
+    },
+    "readAloud": {
+        "reading": "Wird vorgelesen",
+        "stop": "Stopp"
     }
 }

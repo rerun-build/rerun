@@ -38,7 +38,10 @@
         "reduceMotionHint": "ウィンドウやリストが動きなしで表示されます。",
         "reduceMotionSystem": "システムで動きを減らす設定がすでにオンになっています",
         "holidayTheme": "ホリデーテーマ",
-        "holidayThemeHint": "サンタ帽と雪、1月6日まで"
+        "holidayThemeHint": "サンタ帽と雪、1月6日まで",
+        "voice": "音声",
+        "readAloud": "返信を読み上げる",
+        "readAloudHint": "coworker の新しい返信は、届き次第読み上げられます。"
     },
     "microphone": {
         "title": "マイク",

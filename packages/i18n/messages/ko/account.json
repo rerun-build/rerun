@@ -38,7 +38,10 @@
         "reduceMotionHint": "창과 목록이 움직임 없이 나타나요.",
         "reduceMotionSystem": "시스템에서 이미 동작을 줄이고 있어요",
         "holidayTheme": "연말 테마",
-        "holidayThemeHint": "산타 모자와 눈, 1월 6일까지"
+        "holidayThemeHint": "산타 모자와 눈, 1월 6일까지",
+        "voice": "음성",
+        "readAloud": "답변 소리 내어 읽기",
+        "readAloudHint": "coworker의 새 답변이 도착하는 대로 읽어 줍니다."
     },
     "microphone": {
         "title": "마이크",
