@@ -2,26 +2,26 @@
 
 import type { CoworkerShareFormat } from '@rerun/contracts'
 import { AnimatedSize, StepTransition } from '@rerun/ui/steps'
-import { useLocale, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import * as React from 'react'
 
 import { createAgentShareAction, planAgentShareAction } from '@/app/api/_actions/agent-share.actions'
-import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogFooter } from '@/components/ui/dialog'
-import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useCanOnAgent } from '@/hooks/useBoxAccess'
 import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import type { CoworkerShareCardId } from '@/lib/coworker-share/stats'
-import { formatBytes } from '@/lib/files/format'
-import { Link2 } from '@/lib/icons'
+import { Link2, PlusIcon } from '@/lib/icons'
+import { useBoardStore } from '@/stores/board.store'
 
+import { CreateLinkButton } from './CreateLinkButton'
 import { ShareAgentSend } from './ShareAgentSend'
 import { ShareAgentStats, ShareStatsActions, type StatsPick } from './ShareAgentStats'
 import { ShareChoiceTiles, type ShareChoice } from './ShareChoiceTiles'
 import { useCoworkerShareCards } from './useCoworkerShareCards'
-import { useShareAgentFlow, type ShareActions, type ShareFlow } from './useShareAgentFlow'
+import { ShareTeamContent, useShareableBoxes } from './team/ShareTeamDialog'
+import { useShareAgentFlow, type ShareActions } from './useShareAgentFlow'
 
 // One dialog for both ways of sharing a coworker: send a copy of it (the archive is built when the
 // link is created and never again, so what is agreed to here is exactly what the recipient gets), or
@@ -33,22 +33,34 @@ export function ShareAgentDialog({ agentId, agentName, open, onOpenChange }: { a
             {/* `p-0`: the header and the footer bring their own padding and the body scrolls between
                 them. The body is mounted only while the dialog is open: its inspection streams an
                 archive plan off the machine, and closing throws the answers away. */}
-            <DialogContent className="flex max-h-[92dvh] flex-col gap-0 overflow-hidden p-0 sm:max-w-4xl">{open && <ShareAgentBody agentId={agentId} agentName={agentName} onClose={() => onOpenChange(false)} />}</DialogContent>
+            <DialogContent className="flex max-h-[92dvh] flex-col gap-0 overflow-hidden p-0 sm:max-w-4xl">{open && <ShareContent agentId={agentId} agentName={agentName} onClose={() => onOpenChange(false)} />}</DialogContent>
         </Dialog>
     )
 }
 
-function ShareAgentBody({ agentId, agentName, onClose }: { agentId: string; agentName: string; onClose: () => void }) {
+type ShareContentProps = { agentId: string; agentName: string; onClose: () => void }
+
+function ShareContent({ agentId, agentName, onClose }: ShareContentProps) {
+    const boxId = useBoardStore(state => state.agents.find(agent => agent.id === agentId)?.spaceId)
+    const others = useShareableBoxes().some(box => box.members.some(member => member.id !== agentId))
+    const [withOthers, setWithOthers] = React.useState(false)
+    if (withOthers && boxId) return <ShareTeamContent fromBoxId={boxId} agentId={agentId} onClose={onClose} />
+    return <ShareAgentBody agentId={agentId} agentName={agentName} onClose={onClose} onAddCoworkers={boxId && others ? () => setWithOthers(true) : undefined} />
+}
+
+function ShareAgentBody({ agentId, agentName, onClose, onAddCoworkers }: ShareContentProps & { onAddCoworkers?: () => void }) {
     const actions = React.useMemo<ShareActions>(
         () => ({
             plan: () => planAgentShareAction(agentId),
-            create: include => createAgentShareAction({ agentId, include }),
+            create: include => createAgentShareAction({ agentIds: [agentId], include }),
         }),
         [agentId],
     )
     const flow = useShareAgentFlow(actions)
     const cards = useCoworkerShareCards(agentId)
     const t = useTranslations('agent.shareAgentDialog')
+    const canManage = useCanOnAgent('coworkers.share', agentId)
+    const manageReason = useAgentPermissionReason('coworkers.share', agentId)
     const [choice, setChoice] = React.useState<ShareChoice>('copy')
     const [format, setFormat] = React.useState<CoworkerShareFormat>('story')
     const [picked, setPicked] = React.useState<CoworkerShareCardId | null>(null)
@@ -78,52 +90,19 @@ function ShareAgentBody({ agentId, agentName, onClose }: { agentId: string; agen
                     </Button>
                 ) : (
                     <>
+                        {onAddCoworkers && canManage && (
+                            <Button type="button" variant="ghost" size="lg" disabled={flow.busy} onClick={onAddCoworkers} className="sm:me-auto">
+                                <PlusIcon className="size-4" />
+                                {t('addCoworkers')}
+                            </Button>
+                        )}
                         <Button type="button" variant="outline" size="lg" onClick={onClose}>
                             {t('cancel')}
                         </Button>
-                        <CreateLinkButton flow={flow} agentId={agentId} agentName={agentName} />
+                        <CreateLinkButton flow={flow} count={1} confirmTitle={t('confirmTitle', { name: agentName })} packing={t('packing')} refusedReason={canManage ? undefined : manageReason} />
                     </>
                 )}
             </DialogFooter>
         </>
-    )
-}
-
-// Sending the coworker alone needs no ceremony. Sending someone's memories, database or files out of
-// the workspace does, and the confirmation spells out what that means rather than asking twice.
-function CreateLinkButton({ flow, agentId, agentName }: { flow: ShareFlow; agentId: string; agentName: string }) {
-    const locale = useLocale()
-    const t = useTranslations('agent.shareAgentDialog')
-    const canManage = useCanOnAgent('coworkers.share', agentId)
-    const manageReason = useAgentPermissionReason('coworkers.share', agentId)
-    const button = (
-        <Button type="button" size="lg" disabled={!canManage || flow.busy || flow.loading || !flow.plan} onClick={flow.carriesData ? undefined : () => void flow.create()}>
-            <Link2 className="size-4" />
-            {flow.busy ? t('packing') : t('createLink')}
-        </Button>
-    )
-    if (!canManage) return <TooltipDisabledReason reason={manageReason}>{button}</TooltipDisabledReason>
-    if (!flow.carriesData || !flow.plan) return button
-
-    const carried = [
-        flow.include.memories && flow.plan.contents.memories.count > 0 ? t('carried.memories', { count: flow.plan.contents.memories.count }) : null,
-        flow.include.database && flow.plan.contents.database.count > 0 ? t('carried.database', { size: formatBytes(flow.plan.contents.database.bytes, locale) }) : null,
-        flow.include.files && flow.plan.contents.files.count > 0 ? t('carried.files', { count: flow.plan.contents.files.count }) : null,
-    ].filter((entry): entry is string => entry !== null)
-
-    // A switch turned on over an empty bucket carries nothing, so there is nothing to confirm.
-    if (carried.length === 0) return button
-
-    return (
-        <ConfirmDialog
-            title={t('confirmTitle', { name: agentName })}
-            description={t('confirmDescription', { items: new Intl.ListFormat(locale, { style: 'short', type: 'unit' }).format(carried) })}
-            confirmVariant="default"
-            confirmLabel={t('createLink')}
-            pending={flow.busy}
-            onConfirm={() => void flow.create()}
-        >
-            {button}
-        </ConfirmDialog>
     )
 }

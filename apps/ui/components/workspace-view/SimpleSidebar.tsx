@@ -28,6 +28,7 @@ import { CoworkerTile } from '@/components/workspace-view/CoworkerTile'
 import { ForemanTile } from '@/components/workspace-view/ForemanTile'
 import { SidebarBoxList } from '@/components/workspace-view/SidebarBoxList'
 import { SidebarCreateMenu } from '@/components/workspace-view/SidebarCreateMenu'
+import { ShareTeamDialog } from '@/components/agent/share/team/ShareTeamDialog'
 import type { BoxDialogKind } from '@/components/workspace-view/SidebarBoxSection'
 import { useBoxViewer, useCan } from '@/hooks/useBoxAccess'
 import { useCountedUnseenRuns } from '@/hooks/useUnseenGroups'
@@ -198,6 +199,7 @@ function BoxDialogs({ dialog, onClose }: { dialog: { kind: BoxDialogKind; boxId:
         <>
             <RenameBoxDialog space={kind === 'rename' ? box : undefined} open={kind === 'rename'} onOpenChange={closeOn} />
             <BoxAccessDialog spaceId={kind === 'access' && box ? box.id : null} boxName={box?.name} open={kind === 'access'} onOpenChange={closeOn} />
+            <ShareTeamDialog boxId={kind === 'share' && box ? box.id : null} onClose={onClose} />
             <DeleteSpaceDialog
                 open={kind === 'delete'}
                 spaceId={box?.id}

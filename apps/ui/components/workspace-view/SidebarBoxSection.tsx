@@ -15,10 +15,10 @@ import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { useCan, useCanInSpace } from '@/hooks/useBoxAccess'
 import { useSpacePermissionReason } from '@/hooks/useBoxManageReason'
 import type { IsoAgent, SpacePublic } from '@/lib/board/types'
-import { ChevronDownIcon, EllipsisIcon, PencilIcon, Trash2Icon, UsersIcon } from '@/lib/icons'
+import { ChevronDownIcon, EllipsisIcon, Link2, PencilIcon, Trash2Icon, UsersIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
-export type BoxDialogKind = 'rename' | 'access' | 'delete'
+export type BoxDialogKind = 'rename' | 'share' | 'access' | 'delete'
 
 type SidebarBoxSectionProps = {
     box: SpacePublic
@@ -106,7 +106,10 @@ function BoxItems({ boxId, onDialog, kit: { Item, Separator } }: { boxId: string
     const canManage = useCanInSpace('boxes.delete', boxId)
     const manageReason = useSpacePermissionReason('boxes.delete', boxId)
     const canChangeAccess = useCan('boxes.access')
+    const canShare = useCanInSpace('coworkers.share', boxId)
+    const shareReason = useSpacePermissionReason('coworkers.share', boxId)
     const createCoworkers = useWorkspaceFeature('createCoworkers')
+    const shareLinks = useWorkspaceFeature('shareLinks')
     const reason = canManage ? undefined : manageReason
     return (
         <>
@@ -115,6 +118,14 @@ function BoxItems({ boxId, onDialog, kit: { Item, Separator } }: { boxId: string
                     <Item disabled={!canManage} onSelect={() => onDialog('rename')} className="w-full gap-2 whitespace-nowrap">
                         <PencilIcon className="size-4" />
                         {tMenu('rename')}
+                    </Item>
+                </TooltipDisabledReason>
+            )}
+            {shareLinks && (
+                <TooltipDisabledReason reason={canShare ? undefined : shareReason} side="right" className="flex w-full">
+                    <Item disabled={!canShare} onSelect={() => onDialog('share')} className="w-full gap-2 whitespace-nowrap">
+                        <Link2 className="size-4" />
+                        {tMenu('share')}
                     </Item>
                 </TooltipDisabledReason>
             )}

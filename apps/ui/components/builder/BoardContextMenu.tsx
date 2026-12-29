@@ -2,6 +2,7 @@
 
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { CONTEXT_KIT, CoworkerMenuItems, useCoworkerMenu } from '@/components/agent/CoworkerMenuItems'
+import { ShareTeamDialog } from '@/components/agent/share/team/ShareTeamDialog'
 import { BoxAccessDialog } from '@/components/dialogs/BoxAccessDialog'
 import { SpaceRoutesDialog } from '@/components/connections/routes/BoxRoutesDialog'
 import { DeleteSpaceDialog } from '@/components/dialogs/DeleteSpaceDialog'
@@ -13,7 +14,7 @@ import { useRoleCan } from '@/hooks/useCan'
 import { useSpacePermissionReason } from '@/hooks/useBoxManageReason'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import { useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
-import { CirclePlusIcon, PencilIcon, Trash2Icon, UsersIcon, ZapIcon } from '@/lib/icons'
+import { CirclePlusIcon, Link2, PencilIcon, Trash2Icon, UsersIcon, ZapIcon } from '@/lib/icons'
 import { useBoardStore } from '@/stores/board.store'
 import { useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
@@ -46,6 +47,7 @@ export function BoardContextMenu({ children, target, onTargetClear, onNewCoworke
     const [deleteSpaceId, setDeleteSpaceId] = useState<string | null>(null)
     const [renameSpaceId, setRenameSpaceId] = useState<string | null>(null)
     const [accessSpaceId, setAccessSpaceId] = useState<string | null>(null)
+    const [shareSpaceId, setShareSpaceId] = useState<string | null>(null)
     const [routesSpaceId, setRoutesSpaceId] = useState<string | null>(null)
     const tRoutes = useTranslations('connections.panel')
     const { routes, boxRoutingOffered } = useWorkspaceConnections()
@@ -63,6 +65,8 @@ export function BoardContextMenu({ children, target, onTargetClear, onNewCoworke
     const createReason = useSpacePermissionReason('coworkers.create', targetSpace?.id)
     const canManageSpace = useCanInSpace('boxes.delete', targetSpace?.id)
     const manageReason = useSpacePermissionReason('boxes.delete', targetSpace?.id)
+    const canShare = useCanInSpace('coworkers.share', targetSpace?.id)
+    const shareReason = useSpacePermissionReason('coworkers.share', targetSpace?.id)
     const viewer = useBoxViewer()
     const { needsMachineReason } = useWorkspaceAccess()
     const features = useWorkspaceFeatures()
@@ -105,6 +109,14 @@ export function BoardContextMenu({ children, target, onTargetClear, onNewCoworke
                                     </ContextMenuItem>
                                 </Forbidden>
                             </>
+                        )}
+                        {features.shareLinks && (
+                            <Forbidden reason={canShare ? undefined : shareReason}>
+                                <ContextMenuItem disabled={!canShare} className="w-full" onSelect={() => setShareSpaceId(targetSpace.id)}>
+                                    <Link2 className="size-4" />
+                                    {t('share')}
+                                </ContextMenuItem>
+                            </Forbidden>
                         )}
                         <Forbidden reason={canChangeAccess ? undefined : t('boxAccessAdminOnly')}>
                             <ContextMenuItem disabled={!canChangeAccess} className="w-full" onSelect={() => setAccessSpaceId(targetSpace.id)}>
@@ -153,6 +165,8 @@ export function BoardContextMenu({ children, target, onTargetClear, onNewCoworke
                     if (!open) setAccessSpaceId(null)
                 }}
             />
+
+            <ShareTeamDialog boxId={shareSpaceId} onClose={() => setShareSpaceId(null)} />
 
             <SpaceRoutesDialog
                 spaceId={routesSpaceId}

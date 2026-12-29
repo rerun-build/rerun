@@ -17,6 +17,6 @@ export function useSharedLinks(agentId: string | null): SharedLinks {
         if (!result.ok) throw new RefusalError(result)
         // Filtered on the id rather than the name: two agents can share a name, and the name on
         // a link is the one frozen when it was made.
-        return result.shares.filter(share => share.sourceAgentId === agentId)
+        return result.shares.filter(share => share.coworkers.some(coworker => coworker.agentId === agentId))
     })
 }

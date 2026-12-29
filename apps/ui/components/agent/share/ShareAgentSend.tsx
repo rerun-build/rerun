@@ -23,12 +23,12 @@ const BUCKET_ICONS: Record<Bucket, Glyph> = { memories: BrainIcon, database: Dat
 
 // What travels whatever is picked, what the person may add, and what never leaves: the copy's whole
 // contract, read before the link exists.
-export function ShareAgentSend({ flow }: { flow: ShareFlow }) {
+export function ShareAgentSend({ flow, count = 1 }: { flow: ShareFlow; count?: number }) {
     const t = useTranslations('agent.shareAgentSend')
     if (flow.step === 'link' && flow.url) {
         return (
             <div className="px-4 pt-6 pb-4">
-                <ShareAgentLink url={flow.url} reused={flow.reused} />
+                <ShareAgentLink url={flow.url} reused={flow.reused} count={count} />
             </div>
         )
     }
@@ -39,18 +39,18 @@ export function ShareAgentSend({ flow }: { flow: ShareFlow }) {
     ]
     return (
         <div className="flex flex-col gap-7 px-4 pt-6 pb-4">
-            <PanelSection label={t('alwaysTitle')}>
+            <PanelSection label={t('alwaysTitle', { count })}>
                 <div className="flex flex-wrap gap-1.5">
                     {ALWAYS.map(item => (
                         <span key={item} className="flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-xs font-medium">
                             <GlassStatus size="xs" />
-                            {t(`always.${item}`)}
+                            {t(`always.${item}`, { count })}
                         </span>
                     ))}
                 </div>
             </PanelSection>
             {(flow.plan || flow.loading) && (
-                <PanelSection label={t('dataTitle')}>
+                <PanelSection label={t('dataTitle', { count })}>
                     {flow.plan ? <DataToggles flow={flow} plan={flow.plan} /> : <DataSkeleton />}
                     {flow.plan && flow.plan.warnings.length > 0 && (
                         <ul className="space-y-1.5">
