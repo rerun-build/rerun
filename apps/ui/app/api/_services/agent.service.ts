@@ -10,6 +10,7 @@ import {
     listSchedules,
     patchAgent as enginePatchAgent,
     updateSchedule,
+    type AgentRename,
 } from '@/lib/engine/client'
 import { removeCoworkerApps } from '@/lib/apps/coworker-apps'
 import { followCoworkerInSlack } from '@/lib/apps/slack/profile'
@@ -186,7 +187,7 @@ function allocateHandle(displayName: string, taken: Set<string>): string {
 // @mentions resolve on the engine. Workspace-wide rather than per Box, because every Box of a
 // workspace now runs on the same engine, where one name means one agent. `foreman` is always taken:
 // the Chief of Staff is mentioned by its fixed id, which its row does not carry as a handle.
-export async function deriveUniqueHandle(supabase: ReturnType<typeof createServiceRoleClient>, workspaceId: number, displayName: string, excludeAgentId?: string): Promise<string> {
+async function deriveUniqueHandle(supabase: ReturnType<typeof createServiceRoleClient>, workspaceId: number, displayName: string, excludeAgentId?: string): Promise<string> {
     const { data } = await selectMany(supabase, 'agents', ['id', 'handle'] as const, { workspace_id: workspaceId })
     const taken = new Set([FOREMAN_AGENT_ID, ...(data ?? []).filter(a => a.id !== excludeAgentId && a.handle).map(a => a.handle as string)])
     return allocateHandle(displayName, taken)
@@ -284,13 +285,15 @@ type ImportAgentParams = {
     dropCommandServers: boolean
     // The face it was captured with, picture included only when the caller may hand it over.
     look?: CoworkerLook | null
+    // Coworkers that arrive together: the handles that change, so each one calls the copies of the others.
+    renames?: AgentRename[]
 } & Required<TemplateKeepOff>
 
 // The mirror of createAgent for a captured folder: the engine unpacks the archive instead of
 // scaffolding a new agent, and everything it needs to describe itself (soul, description) comes
 // back from the tarball rather than from the caller.
 export async function importAgent(params: ImportAgentParams) {
-    const { archive, name, handle, workspaceId, spaceId, position, templateId, rerunTexts, keepRoutinesOff, keepWebhooksOff, dropCommandServers, look } = params
+    const { archive, name, handle, workspaceId, spaceId, position, templateId, rerunTexts, keepRoutinesOff, keepWebhooksOff, dropCommandServers, look, renames } = params
     await assertCanCreateIn(params.actor, workspaceId, spaceId)
 
     const enabled = await hasFreeAgentSlot(workspaceId)
@@ -298,7 +301,7 @@ export async function importAgent(params: ImportAgentParams) {
     const conn = await getSpaceConnection(spaceId)
     const supabase = createServiceRoleClient()
 
-    const imported = await importAgentArchive(conn, archive, handle, name, { rerunTexts, keepRoutinesOff, keepWebhooksOff, dropCommandServers })
+    const imported = await importAgentArchive(conn, archive, handle, name, { rerunTexts, keepRoutinesOff, keepWebhooksOff, dropCommandServers, renames })
     // The archive carries its own config, so unlike createAgent the flag has to be applied after
     // the unpack rather than passed into it.
     // The archive may carry the language and the time zone of the workspace it was captured in: this one's replace them.

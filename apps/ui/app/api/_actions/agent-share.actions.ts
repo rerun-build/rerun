@@ -1,13 +1,13 @@
 'use server'
 
-import { agentShareIncludeSchema, type AgentShareLink, type AgentSharePlan, type AgentSharePreview } from '@rerun/contracts'
+import { AGENT_SHARE_MAX_COWORKERS, teamShareLinkRequestSchema, type AgentShareLink, type AgentSharePlan, type SharedCoworkers } from '@rerun/contracts'
 import { z } from 'zod'
 import { getAdminEmail } from '@/lib/auth/admin'
-import { actorFromContext, keepVisible } from '@/app/api/_auth/access'
+import { actorFromContext } from '@/app/api/_auth/access'
 import { assertPermissionInSpace } from '@/app/api/_auth/permissions'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
-import { assertCanManageShare, shareManageableAgentIds } from '@/lib/agents/share-access'
-import { createCoworkerCopyLink, planCoworkerCopy } from '@/app/api/_services/agent-share.service'
+import { assertCanManageShare, manageableShares, shareManageableAgentIds } from '@/lib/agents/share-access'
+import { createCoworkerCopyLink, planCoworkerCopies, planCoworkerCopy } from '@/app/api/_services/agent-share.service'
 import { installAgentShare, type AgentShareInstallOutcome } from '@/lib/agents/share-install'
 import { readBoardAgents } from '@/app/api/_services/agent.service'
 import type { IsoAgent } from '@/lib/board/types'
@@ -34,13 +34,22 @@ export async function planAgentShareAction(agentId: string): Promise<ActionResul
     }
 }
 
-const createInputSchema = z.object({ agentId: z.string().uuid(), include: agentShareIncludeSchema })
+// In one call: Next runs the actions of a page one after the other, and a team would wait for each plan.
+export async function planAgentSharesAction(agentIds: string[]): Promise<ActionResult<{ plans: AgentSharePlan[] }>> {
+    try {
+        await requireFeatureContext('shareLinks')
+        const ids = z.array(z.uuid()).min(1).max(AGENT_SHARE_MAX_COWORKERS).parse(agentIds)
+        return { ok: true, plans: await planCoworkerCopies(await requireWorkspaceContext(), ids) }
+    } catch (err) {
+        return failureOf(err, 'inspectCoworkerFailed')
+    }
+}
 
 export async function createAgentShareAction(input: unknown): Promise<ActionResult<AgentShareLink>> {
     try {
         await requireFeatureContext('shareLinks')
-        const { agentId, include } = createInputSchema.parse(input)
-        return { ok: true, ...(await createCoworkerCopyLink(await requireWorkspaceContext(), agentId, include)) }
+        const { agentIds, include } = teamShareLinkRequestSchema.parse(input)
+        return { ok: true, ...(await createCoworkerCopyLink(await requireWorkspaceContext(), agentIds, include)) }
     } catch (err) {
         return failureOf(err, 'createShareLinkFailed')
     }
@@ -51,7 +60,7 @@ export async function listAgentSharesAction(): Promise<ActionResult<{ shares: Wo
         await requireFeatureContext('shareLinks')
         const ctx = await requireWorkspaceContext()
         const [shares, manageable] = await Promise.all([listWorkspaceShares(ctx.supabase, ctx.workspace.id), shareManageableAgentIds(actorFromContext(ctx))])
-        return { ok: true, shares: keepVisible(shares, manageable, share => share.sourceAgentId) }
+        return { ok: true, shares: manageableShares(shares, manageable) }
     } catch (err) {
         return failureOf(err, 'readShareLinksFailed')
     }
@@ -73,7 +82,7 @@ export async function revokeAgentShareAction(shareId: string): Promise<ActionRes
 // No session at all: the token is the capability, and this is what a visitor without an account
 // reads before deciding to sign up. A revoked, swept or never-real token answers the same `null`,
 // so the link cannot be used to confirm that something once existed here.
-export async function getSharedAgentAction(token: string): Promise<AgentSharePreview | null> {
+export async function getSharedAgentAction(token: string): Promise<SharedCoworkers | null> {
     const parsed = z.string().trim().max(64).safeParse(token)
     if (!parsed.success) return null
     return readAgentShare(createServiceRoleClient(), parsed.data)
@@ -108,7 +117,7 @@ export async function installSharedAgentAction(input: unknown): Promise<InstallS
         }
 
         const outcome = await installAgentShare(supabase, token, { workspaceId: workspace_id, spaceId, actor, position })
-        return { ok: true, ...outcome, agents: await readBoardAgents([outcome.agentId]) }
+        return { ok: true, ...outcome, agents: await readBoardAgents(outcome.agentIds) }
     } catch (err) {
         return failureOf(err, 'addSharedCoworkerFailed')
     }

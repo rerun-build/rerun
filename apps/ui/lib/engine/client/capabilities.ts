@@ -42,6 +42,7 @@ import {
     ENGINE_CAPABILITY_READ_ONLY_TRIGGER,
     ENGINE_CAPABILITY_IMPORT_KEEP_OFF,
     ENGINE_CAPABILITY_IMPORT_DROP_COMMANDS,
+    ENGINE_CAPABILITY_IMPORT_RENAME_MENTIONS,
     ENGINE_CAPABILITY_MCP_FILE_SECRETS,
     ENGINE_CAPABILITY_MEMBER_INSTRUCTIONS,
     ENGINE_CAPABILITY_MEMORY_UPDATE,
@@ -191,6 +192,8 @@ const CAPABILITY_CHECKS = {
     supportsImportKeepOff: ENGINE_CAPABILITY_IMPORT_KEEP_OFF,
     // A copy from a share link may leave out the MCP servers that start a command: an older box keeps them.
     supportsImportDropCommands: ENGINE_CAPABILITY_IMPORT_DROP_COMMANDS,
+    // Coworkers copied together may call each other's copies: an older box leaves the old mentions.
+    supportsImportRenameMentions: ENGINE_CAPABILITY_IMPORT_RENAME_MENTIONS,
 } as const
 
 type CapabilityCheck = (conn: EngineConnection) => Promise<boolean>
@@ -264,6 +267,7 @@ export const {
     supportsReadOnlyTrigger,
     supportsImportKeepOff,
     supportsImportDropCommands,
+    supportsImportRenameMentions,
 } = capabilityChecks(CAPABILITY_CHECKS)
 
 // A box older than ENGINE_CAPABILITY_DEEP_EFFORT refuses an effort past `high`, in an agent's config as

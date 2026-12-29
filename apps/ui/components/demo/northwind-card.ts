@@ -60,6 +60,7 @@ export const CARD_ACTIONS: DemoBackend['actions'] = [
             warnings: [],
             envKeyCount: 0,
             mcpAuthCount: 0,
+            calls: [],
         },
     })),
     answering(readCoworkerShareAction, agentId => ({ stats: statsOf(agentId), link: '', shared: false })),

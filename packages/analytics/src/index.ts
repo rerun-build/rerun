@@ -310,9 +310,10 @@ export interface AnalyticsEventMap {
 
     // Sending an agent to someone by link. `carries_*` is what will say, in a month, whether the
     // safe defaults held or whether everybody turns everything on.
-    agent_share_created: { carries_memories: boolean; carries_database: boolean; carries_files: boolean }
-    agent_share_opened: Record<string, never>
-    agent_share_installed: { inactive: boolean }
+    agent_share_created: { carries_memories: boolean; carries_database: boolean; carries_files: boolean; coworkers: number }
+    agent_share_opened: { coworkers: number }
+    // `inactive`: at least one landed switched off, the plan had no place left.
+    agent_share_installed: { inactive: boolean; coworkers: number; failed: number }
 
     // Copying an agent inside its own Box. The two counts say what the copy carries that now runs
     // twice, which is what would make the feature a nuisance rather than a shortcut.

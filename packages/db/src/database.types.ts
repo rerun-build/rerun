@@ -88,6 +88,57 @@ export type Database = {
           },
         ]
       }
+      agent_share_teammates: {
+        Row: {
+          archive_bytes: number
+          archive_path: string
+          engine_commit: string | null
+          position: number
+          preview: Json
+          share_id: string
+          source_agent_id: string | null
+          source_agent_name: string
+          source_handle: string
+        }
+        Insert: {
+          archive_bytes: number
+          archive_path: string
+          engine_commit?: string | null
+          position: number
+          preview: Json
+          share_id: string
+          source_agent_id?: string | null
+          source_agent_name: string
+          source_handle: string
+        }
+        Update: {
+          archive_bytes?: number
+          archive_path?: string
+          engine_commit?: string | null
+          position?: number
+          preview?: Json
+          share_id?: string
+          source_agent_id?: string | null
+          source_agent_name?: string
+          source_handle?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agent_share_teammates_share_id_fkey"
+            columns: ["share_id"]
+            isOneToOne: false
+            referencedRelation: "agent_shares"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "agent_share_teammates_source_agent_id_fkey"
+            columns: ["source_agent_id"]
+            isOneToOne: false
+            referencedRelation: "agents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       agent_shares: {
         Row: {
           archive_bytes: number
@@ -104,6 +155,7 @@ export type Database = {
           revoked_at: string | null
           source_agent_id: string | null
           source_agent_name: string
+          source_handle: string | null
           token: string
           workspace_id: number
         }
@@ -122,6 +174,7 @@ export type Database = {
           revoked_at?: string | null
           source_agent_id?: string | null
           source_agent_name: string
+          source_handle?: string | null
           token: string
           workspace_id: number
         }
@@ -140,6 +193,7 @@ export type Database = {
           revoked_at?: string | null
           source_agent_id?: string | null
           source_agent_name?: string
+          source_handle?: string | null
           token?: string
           workspace_id?: number
         }

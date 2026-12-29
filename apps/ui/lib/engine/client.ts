@@ -46,6 +46,7 @@ export {
     supportsReadOnlyTrigger,
     supportsImportKeepOff,
     supportsImportDropCommands,
+    supportsImportRenameMentions,
     supportsMcpFileSecrets,
     supportsMemberInstructions,
     supportsMemoryUpdate,
@@ -123,7 +124,7 @@ export {
     putMcpToken,
     updateAgentKeys,
 } from './client/agents'
-export type { McpTokenBundle } from './client/agents'
+export type { AgentRename, McpTokenBundle } from './client/agents'
 
 export {
     agentDataBase,

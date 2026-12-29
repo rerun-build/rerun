@@ -26,12 +26,12 @@ const AGENT_ID = '11111111-1111-4111-8111-111111111111'
 const SPACE_ID = '22222222-2222-4222-8222-222222222222'
 const SHARE_ID = '33333333-3333-4333-8333-333333333333'
 
-type Owners = { agentWorkspace?: number; spaceWorkspace?: number; subscriptionStatus?: string | null; role?: 'admin' | 'member'; grant?: 'use' | 'manage' | null; shareAgentId?: string | null }
+type Owners = { agentWorkspace?: number; spaceWorkspace?: number; subscriptionStatus?: string | null; role?: 'admin' | 'member'; grant?: 'use' | 'manage' | null; shareAgentId?: string | null; teammateIds?: (string | null)[] }
 
 const OTHER_AGENT_ID = '44444444-4444-4444-8444-444444444444'
 const OTHER_SPACE_ID = '55555555-5555-4555-8555-555555555555'
 
-function database({ agentWorkspace = WORKSPACE_ID, spaceWorkspace = WORKSPACE_ID, subscriptionStatus = 'active', role = 'admin', grant = null, shareAgentId = AGENT_ID }: Owners = {}): FakeSupabase {
+function database({ agentWorkspace = WORKSPACE_ID, spaceWorkspace = WORKSPACE_ID, subscriptionStatus = 'active', role = 'admin', grant = null, shareAgentId = AGENT_ID, teammateIds = [] }: Owners = {}): FakeSupabase {
     mocks.getServerSession.mockResolvedValue({ ...SESSION, membership: { role, box_scope: 'all' } })
     const db = fakeSupabase((table, calls) => {
         const single = calls.some(call => call.method === 'maybeSingle' || call.method === 'single')
@@ -48,6 +48,7 @@ function database({ agentWorkspace = WORKSPACE_ID, spaceWorkspace = WORKSPACE_ID
                   }
         }
         if (table === 'space_members') return single ? { data: grant ? { access: grant } : null } : { data: grant ? [{ space_id: SPACE_ID, access: grant }] : [] }
+        if (table === 'agent_share_teammates') return { data: teammateIds.map(source_agent_id => ({ source_agent_id })) }
         if (table === 'agent_shares') return { data: { source_agent_id: shareAgentId } }
         if (table === 'workspaces') return { data: { subscription_status: subscriptionStatus } }
         return undefined
@@ -67,43 +68,50 @@ beforeEach(() => {
     vi.clearAllMocks()
     mocks.getAdminEmail.mockResolvedValue(null)
     mocks.createAgentShare.mockResolvedValue({ url: 'https://app.rerun.build/s/tok', warnings: [], reused: false })
-    mocks.installAgentShare.mockResolvedValue({ agentId: 'new-agent' })
+    mocks.installAgentShare.mockResolvedValue({ agentIds: ['new-agent'], names: ['Scout'], inactive: 0, failed: [], warnings: [] })
 })
 
 describe('createAgentShareAction', () => {
     it('refuses an agent of another workspace without creating a share', async () => {
         database({ agentWorkspace: 99 })
 
-        await expect(createAgentShareAction({ agentId: AGENT_ID, include: {} })).resolves.toEqual({ ok: false, error: 'Coworker not found', code: 'coworkerNotFound' })
+        await expect(createAgentShareAction({ agentIds: [AGENT_ID], include: {} })).resolves.toEqual({ ok: false, error: 'Coworker not found', code: 'coworkerNotFound' })
         expect(mocks.createAgentShare).not.toHaveBeenCalled()
     })
 
     it('creates the share for the caller workspace', async () => {
         database()
 
-        await expect(createAgentShareAction({ agentId: AGENT_ID, include: { files: false } })).resolves.toEqual({ ok: true, url: 'https://app.rerun.build/s/tok', warnings: [], reused: false })
-        expect(mocks.createAgentShare.mock.calls[0][1]).toEqual({ agentRowId: AGENT_ID, workspaceId: WORKSPACE_ID, userId: 'user-1', include: { memories: false, database: false, files: false } })
+        await expect(createAgentShareAction({ agentIds: [AGENT_ID], include: { files: false } })).resolves.toEqual({ ok: true, url: 'https://app.rerun.build/s/tok', warnings: [], reused: false })
+        expect(mocks.createAgentShare.mock.calls[0][1]).toEqual({ agentRowIds: [AGENT_ID], workspaceId: WORKSPACE_ID, userId: 'user-1', include: { memories: false, database: false, files: false } })
     })
 
     it('refuses a member who only uses the Box: a link exports the whole coworker', async () => {
         database({ role: 'member' })
 
-        await expect(createAgentShareAction({ agentId: AGENT_ID, include: {} })).resolves.toEqual({ ok: false, error: 'Only an admin or a manager of this Box can do this', code: 'boxManagerOnly' })
+        await expect(createAgentShareAction({ agentIds: [AGENT_ID], include: {} })).resolves.toEqual({ ok: false, error: 'Only an admin or a manager of this Box can do this', code: 'boxManagerOnly' })
         expect(mocks.createAgentShare).not.toHaveBeenCalled()
     })
 
     it('lets a member who manages the Box share its coworker', async () => {
         database({ role: 'member', grant: 'manage' })
 
-        await expect(createAgentShareAction({ agentId: AGENT_ID, include: {} })).resolves.toMatchObject({ ok: true })
+        await expect(createAgentShareAction({ agentIds: [AGENT_ID], include: {} })).resolves.toMatchObject({ ok: true })
     })
 })
 
 describe('listAgentSharesAction', () => {
     const shares = [
-        { id: 'share-1', sourceAgentId: AGENT_ID },
-        { id: 'share-2', sourceAgentId: OTHER_AGENT_ID },
-        { id: 'share-3', sourceAgentId: null },
+        { id: 'share-1', coworkers: [{ agentId: AGENT_ID, name: 'Scout' }] },
+        { id: 'share-2', coworkers: [{ agentId: OTHER_AGENT_ID, name: 'Penny' }] },
+        { id: 'share-3', coworkers: [{ agentId: null, name: 'Gone' }] },
+        {
+            id: 'share-4',
+            coworkers: [
+                { agentId: AGENT_ID, name: 'Scout' },
+                { agentId: OTHER_AGENT_ID, name: 'Penny' },
+            ],
+        },
     ]
 
     it('hands an admin every link of the workspace', async () => {
@@ -113,7 +121,7 @@ describe('listAgentSharesAction', () => {
         await expect(listAgentSharesAction()).resolves.toEqual({ ok: true, shares })
     })
 
-    it('hands a member only the links of the coworkers they manage', async () => {
+    it('hands a member only the links whose coworkers they all manage', async () => {
         database({ role: 'member', grant: 'manage' })
         mocks.listWorkspaceShares.mockResolvedValue(shares)
 
@@ -147,14 +155,14 @@ describe('installSharedAgentAction', () => {
         mocks.getAdminEmail.mockResolvedValue('admin@rerun.build')
         const db = database({ subscriptionStatus: null })
 
-        await expect(installSharedAgentAction({ token: 'tok', spaceId: SPACE_ID })).resolves.toMatchObject({ ok: true, agentId: 'new-agent' })
+        await expect(installSharedAgentAction({ token: 'tok', spaceId: SPACE_ID })).resolves.toMatchObject({ ok: true, agentIds: ['new-agent'] })
         expect(db.chainsOn('workspaces')).toHaveLength(0)
     })
 
     it('installs on a trialing workspace, into the Box it was asked for', async () => {
         database({ subscriptionStatus: 'trialing' })
 
-        await expect(installSharedAgentAction({ token: 'tok', spaceId: SPACE_ID, position: { col: 1, row: 2 } })).resolves.toMatchObject({ ok: true, agentId: 'new-agent' })
+        await expect(installSharedAgentAction({ token: 'tok', spaceId: SPACE_ID, position: { col: 1, row: 2 } })).resolves.toMatchObject({ ok: true, agentIds: ['new-agent'] })
         expect(mocks.installAgentShare).toHaveBeenCalledWith(expect.anything(), 'tok', { workspaceId: WORKSPACE_ID, spaceId: SPACE_ID, actor: expect.objectContaining({ userId: 'user-1', workspaceId: WORKSPACE_ID }), position: { col: 1, row: 2 } })
     })
 })
@@ -178,6 +186,13 @@ describe('revokeAgentShareAction', () => {
         database({ role: 'member', grant: 'manage', shareAgentId: null })
 
         await expect(revokeAgentShareAction(SHARE_ID)).resolves.toEqual({ ok: false, error: 'Only an admin or a manager of this Box can do this', code: 'boxManagerOnly' })
+        expect(mocks.revokeAgentShare).not.toHaveBeenCalled()
+    })
+
+    it('leaves a link of several coworkers, one of them deleted, to the admins', async () => {
+        database({ role: 'member', grant: 'manage', teammateIds: [null] })
+
+        await expect(revokeAgentShareAction(SHARE_ID)).resolves.toMatchObject({ ok: false, code: 'boxManagerOnly' })
         expect(mocks.revokeAgentShare).not.toHaveBeenCalled()
     })
 

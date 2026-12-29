@@ -392,6 +392,7 @@
     "staleEngineImport": "Deze workspace draait op een machine met een te oude engine om coworkers te importeren. Vraag het {brand}-team om hem bij te werken en probeer het opnieuw.",
     "keepOffNeedsUpdate": "Deze workspace draait op een machine waarvan de engine te oud is om routines of webhooks uit te laten. Werk hem bij of installeer met ze aan.",
     "shareNeedsEngineUpdate": "Deze workspace draait op een machine waarvan de engine te oud is om een gedeelde coworker toe te voegen. Werk hem bij en open de link opnieuw.",
+    "shareCoworkerNotPacked": "{name} kon niet worden ingepakt, dus er is geen link gemaakt. Haal hem eruit of probeer het opnieuw.",
     "shareLinkGone": "Deze deellink is niet meer beschikbaar.",
     "shareLinkNotFound": "Deellink niet gevonden",
     "selectedCoworkerLeftBox": "Een van de geselecteerde coworkers zit niet meer in deze Box.",

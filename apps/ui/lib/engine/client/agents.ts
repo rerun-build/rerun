@@ -122,13 +122,16 @@ export async function fetchAgentArchive(conn: EngineConnection, agentId: string,
     return fetchEngine(`${conn.baseUrl}/agents/${encodeURIComponent(agentId)}/archive${excludeQuery(exclude)}`, { method: 'GET', headers: authHeaders(conn), signal: AbortSignal.timeout(ARCHIVE_TIMEOUT_MS) })
 }
 
+export type AgentRename = { from: string; to: string }
+
 // The tarball is the body rather than a multipart field, so it travels from private storage to
 // the engine without being copied into a form. The engine allocates the id and answers with what
 // the copy is missing: `.env` keys to fill in and MCP servers to re-authorize. `rerunTexts`: the archive
 // is one of Rerun's own templates, whose texts the engine says under the workspace's brand.
 // `keepRoutinesOff` / `keepWebhooksOff`: that kind arrives off and stays off once the setup ends.
 // `dropCommandServers`: the copy keeps none of the MCP servers that start a command on the machine.
-export async function importAgentArchive(conn: EngineConnection, archive: Blob, name: string, displayName: string, options: { rerunTexts?: boolean; dropCommandServers?: boolean } & TemplateKeepOff = {}): Promise<AgentImportResult> {
+// `renames`: coworkers copied together, each one's handle at the source and the one its copy has here.
+export async function importAgentArchive(conn: EngineConnection, archive: Blob, name: string, displayName: string, options: { rerunTexts?: boolean; dropCommandServers?: boolean; renames?: AgentRename[] } & TemplateKeepOff = {}): Promise<AgentImportResult> {
     const query = new URLSearchParams({
         name,
         displayName,
@@ -137,6 +140,7 @@ export async function importAgentArchive(conn: EngineConnection, archive: Blob, 
         ...(options.keepWebhooksOff ? { keepTriggersOff: '1' } : {}),
         ...(options.dropCommandServers ? { dropCommandServers: '1' } : {}),
     })
+    for (const { from, to } of options.renames ?? []) query.append('rename', `${from}:${to}`)
     const res = await fetchEngine(`${conn.baseUrl}/agents/import?${query}`, { method: 'POST', headers: { 'Content-Type': 'application/gzip', ...authHeaders(conn) }, body: archive, signal: AbortSignal.timeout(ARCHIVE_TIMEOUT_MS) })
     if (!res.ok) throw await refusedRequest(res, 'POST', '/agents/import')
     return agentImportResultSchema.parse(await res.json())

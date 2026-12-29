@@ -1,19 +1,21 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { agentArchivePlanSchema, type AgentShareInclude, type AgentSharePreview } from '@rerun/contracts'
 import { selectMany } from '@/supabase/supabase-helpers'
+import { appOriginOf } from '@/lib/app-origin'
+import { removePrivateFiles } from '@/lib/storage/private'
 import { captureAgentArchive } from './capture-archive'
 import { createAgentShare, previewUnchanged } from './share-create'
 
 vi.mock('@/supabase/supabase-helpers', () => ({
     selectSingle: vi.fn(async () => ({ data: { name: 'Outreach', kind: 'agent', engine_agent_id: 'eng-1', workspace_id: 7 }, error: null })),
     selectMaybeSingle: vi.fn(async () => ({ data: { name: 'Fieldnote Studio' }, error: null })),
-    selectMany: vi.fn(),
+    selectMany: vi.fn(async () => ({ data: [], error: null })),
 }))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ getWorkspaceConnection: vi.fn(async () => ({})) }))
 vi.mock('@/lib/engine/client', () => ({ planAgentArchive: vi.fn(async () => PLAN) }))
 vi.mock('@/lib/services/registry', () => ({ readRegistry: vi.fn(async () => ({ services: {} })), connectorSkillSlugs: () => new Set<string>() }))
-vi.mock('@/lib/app-origin', () => ({ appOriginOf: async () => 'https://app.test' }))
-vi.mock('@/lib/storage/private', () => ({ uploadPrivateFile: vi.fn(async () => undefined) }))
+vi.mock('@/lib/app-origin', () => ({ appOriginOf: vi.fn(async () => 'https://app.test') }))
+vi.mock('@/lib/storage/private', () => ({ uploadPrivateFile: vi.fn(async () => undefined), removePrivateFiles: vi.fn(async () => undefined) }))
 vi.mock('@/lib/templates/connectors', () => ({ resolveAgentConnectors: async () => ({ connectors: [] }) }))
 vi.mock('./capture-archive', async importOriginal => ({
     ...(await importOriginal<typeof import('./capture-archive')>()),
@@ -94,33 +96,120 @@ const PLAN = agentArchivePlanSchema.parse({
 })
 
 describe('createAgentShare', () => {
-    const insert = vi.fn(async () => ({ error: null }))
-    const supabase = { from: () => ({ insert }) } as never
-    const input = { agentRowId: '00000000-0000-4000-8000-000000000001', workspaceId: 7, userId: 'user-1', include: NONE }
+    const FIRST = '00000000-0000-4000-8000-000000000001'
+    const SECOND = '00000000-0000-4000-8000-000000000002'
+    const insertShare = vi.fn<(row: Record<string, unknown>) => unknown>(() => ({ select: () => ({ single: async () => ({ data: { id: 'share-1' }, error: null }) }) }))
+    const insertTeammates = vi.fn<(rows: Record<string, unknown>[]) => Promise<{ error: { message: string } | null }>>(async () => ({ error: null }))
+    const deleteShare = vi.fn(async () => ({ error: null }))
+    const supabase = { from: (table: string) => (table === 'agent_shares' ? { insert: insertShare, delete: () => ({ eq: deleteShare }) } : { insert: insertTeammates }) } as never
+    const input = { agentRowIds: [FIRST], workspaceId: 7, userId: 'user-1', include: NONE }
 
     beforeEach(() => vi.clearAllMocks())
 
     // Two links stay alive once the coworker changed after the first: the newest one decides.
     it('hands back the newest live link while its card still tells the coworker', async () => {
         const current = { ...stored(), agent: { key: 'agent', name: 'Outreach', description: 'Books meetings', connectorSlugs: ['gmail', 'linkedin-pro'], setupRequired: false }, mcpAuthCount: 0 }
-        vi.mocked(selectMany).mockResolvedValueOnce({ data: [{ token: 'newest', preview: current }], error: null } as never)
+        vi.mocked(selectMany).mockResolvedValueOnce({ data: [{ id: 'newest', token: 'newest', source_agent_id: FIRST, preview: current }], error: null } as never)
 
         const share = await createAgentShare(supabase, input)
 
         expect(share).toMatchObject({ token: 'newest', reused: true })
-        expect(vi.mocked(selectMany).mock.calls[0]?.slice(4)).toEqual([{ column: 'created_at', ascending: false }, 1])
+        expect(vi.mocked(selectMany).mock.calls[0]?.slice(4)).toEqual([{ column: 'created_at', ascending: false }, 20])
         expect(captureAgentArchive).not.toHaveBeenCalled()
-        expect(insert).not.toHaveBeenCalled()
+        expect(insertShare).not.toHaveBeenCalled()
     })
 
     it('takes a new snapshot when the newest live link shows the coworker without an app added since', async () => {
-        vi.mocked(selectMany).mockResolvedValueOnce({ data: [{ token: 'stale', preview: stored() }], error: null } as never)
+        vi.mocked(selectMany).mockResolvedValueOnce({ data: [{ id: 'stale', token: 'stale', source_agent_id: FIRST, preview: stored() }], error: null } as never)
 
         const share = await createAgentShare(supabase, input)
 
         expect(share.reused).toBe(false)
         expect(share.token).not.toBe('stale')
         expect(captureAgentArchive).toHaveBeenCalledOnce()
-        expect(insert).toHaveBeenCalledOnce()
+        expect(insertShare).toHaveBeenCalledOnce()
+        expect(insertShare.mock.calls[0][0]).toMatchObject({ source_agent_id: FIRST, source_handle: null })
+        expect(insertTeammates).not.toHaveBeenCalled()
+    })
+
+    describe('of several coworkers', () => {
+        const team = { ...input, agentRowIds: [FIRST, SECOND] }
+        const current = { ...stored(), agent: { key: 'agent', name: 'Outreach', description: 'Books meetings', connectorSlugs: ['gmail', 'linkedin-pro'], setupRequired: false }, mcpAuthCount: 0 }
+        const live = (id: string, source_agent_id: string) => ({ id, token: id, source_agent_id, preview: current })
+        const teammate = (share_id: string, source_agent_id: string) => ({ share_id, source_agent_id, preview: current })
+        const existing = (shares: unknown[], teammates: unknown[]) => {
+            vi.mocked(selectMany).mockResolvedValueOnce({ data: shares, error: null } as never)
+            if (shares.length > 0) vi.mocked(selectMany).mockResolvedValueOnce({ data: teammates, error: null } as never)
+        }
+
+        it('records the first on the link and the others beside it, each with its own archive and face', async () => {
+            existing([], [])
+
+            const share = await createAgentShare(supabase, team)
+
+            expect(share.reused).toBe(false)
+            const first = insertShare.mock.calls[0][0] as { archive_path: string; preview: AgentSharePreview }
+            const [second] = insertTeammates.mock.calls[0][0] as { archive_path: string; preview: AgentSharePreview }[]
+            expect(first).toMatchObject({ source_agent_id: FIRST, source_handle: 'outreach' })
+            expect(second).toMatchObject({ share_id: 'share-1', position: 2, source_agent_id: SECOND, source_handle: 'outreach' })
+            expect(second.archive_path).not.toBe(first.archive_path)
+            expect(second.preview.agent.key).not.toBe(first.preview.agent.key)
+        })
+
+        it('hands back the link of the same coworkers whatever the order they were picked in', async () => {
+            existing([live('pair', SECOND)], [teammate('pair', FIRST)])
+
+            await expect(createAgentShare(supabase, team)).resolves.toMatchObject({ token: 'pair', reused: true })
+        })
+
+        it('never hands back the link of one coworker for two, nor of two for one', async () => {
+            existing([live('alone', FIRST)], [])
+            await expect(createAgentShare(supabase, team)).resolves.toMatchObject({ reused: false })
+
+            existing([live('pair', FIRST)], [teammate('pair', SECOND)])
+            await expect(createAgentShare(supabase, input)).resolves.toMatchObject({ reused: false })
+        })
+
+        it('makes no link while it cannot tell a team link from the link of one coworker', async () => {
+            vi.mocked(selectMany)
+                .mockResolvedValueOnce({ data: [live('pair', FIRST)], error: null } as never)
+                .mockResolvedValueOnce({ data: null, error: { message: 'timeout' } } as never)
+
+            await expect(createAgentShare(supabase, input)).rejects.toThrow('timeout')
+
+            expect(insertShare).not.toHaveBeenCalled()
+        })
+
+        it('makes no link when one coworker cannot be packed, names it and removes what was sent', async () => {
+            existing([], [])
+            vi.mocked(captureAgentArchive).mockResolvedValueOnce({ plan: PLAN, bytes: new Uint8Array([1]) } as never).mockRejectedValueOnce(new Error('socket hang up'))
+            vi.spyOn(console, 'error').mockImplementationOnce(() => undefined)
+
+            await expect(createAgentShare(supabase, team)).rejects.toMatchObject({ code: 'shareCoworkerNotPacked', params: { name: 'Outreach' } })
+
+            expect(insertShare).not.toHaveBeenCalled()
+            expect(vi.mocked(removePrivateFiles).mock.calls[0]?.[2]).toHaveLength(2)
+        })
+
+        it('sends and records nothing when the address of the link cannot be told', async () => {
+            existing([], [])
+            vi.mocked(appOriginOf).mockRejectedValueOnce(new Error('brand not read'))
+
+            await expect(createAgentShare(supabase, team)).rejects.toThrow('brand not read')
+
+            expect(captureAgentArchive).not.toHaveBeenCalled()
+            expect(insertShare).not.toHaveBeenCalled()
+            expect(removePrivateFiles).not.toHaveBeenCalled()
+        })
+
+        it('leaves no half link when the others cannot be recorded', async () => {
+            existing([], [])
+            insertTeammates.mockResolvedValueOnce({ error: { message: 'insert failed' } })
+
+            await expect(createAgentShare(supabase, team)).rejects.toThrow('insert failed')
+
+            expect(deleteShare).toHaveBeenCalledWith('id', 'share-1')
+            expect(removePrivateFiles).toHaveBeenCalledOnce()
+        })
     })
 })

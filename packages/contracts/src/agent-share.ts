@@ -68,10 +68,53 @@ export const agentSharePlanSchema = z.object({
     warnings: z.array(z.string()),
     envKeyCount: z.number().int().nonnegative(),
     mcpAuthCount: z.number().int().nonnegative(),
+    // The coworkers it hands work to, by id, among the ones the person may share: sent without them, its
+    // copy calls nobody. Empty on a machine whose engine does not tell.
+    calls: z.array(z.string()).default([]),
 })
 export type AgentSharePlan = z.infer<typeof agentSharePlanSchema>
 
+// What one link carries of several coworkers, each bucket added up.
+export function teamSharePlan(plans: AgentSharePlan[]): AgentSharePlan {
+    const sum = (bucket: keyof AgentShareContents): ShareBucket => ({
+        count: plans.reduce((total, plan) => total + plan.contents[bucket].count, 0),
+        bytes: plans.reduce((total, plan) => total + plan.contents[bucket].bytes, 0),
+    })
+    return {
+        agentName: '',
+        contents: { memories: sum('memories'), database: sum('database'), files: sum('files') },
+        warnings: [...new Set(plans.flatMap(plan => plan.warnings))],
+        envKeyCount: plans.reduce((total, plan) => total + plan.envKeyCount, 0),
+        mcpAuthCount: plans.reduce((total, plan) => total + plan.mcpAuthCount, 0),
+        calls: [],
+    }
+}
+
 export const agentShareLinkRequestSchema = z.object({ include: agentShareIncludeSchema })
+
+// Several coworkers behind one link. The ceiling keeps one request to a machine within reach: each of
+// them is an archive of its own.
+export const AGENT_SHARE_MAX_COWORKERS = 20
+
+// The coworkers of a link once `ids` are added to it or taken out: past the ceiling, the ones that no
+// longer fit stay out.
+export function withPicked(picked: ReadonlySet<string>, ids: string[], on: boolean): Set<string> {
+    const next = new Set(picked)
+    for (const id of ids) {
+        if (!on) next.delete(id)
+        else if (next.size < AGENT_SHARE_MAX_COWORKERS) next.add(id)
+    }
+    return next
+}
+
+// The coworkers someone picked hands work to and that stay behind: `to` is one the person could add.
+export function callsLeftBehind<T extends { id: string }>(picked: T[], plans: ReadonlyMap<string, AgentSharePlan>, shareable: T[]): { from: T; to: T }[] {
+    const going = new Set(picked.map(({ id }) => id))
+    return picked.flatMap(from => (plans.get(from.id)?.calls ?? []).filter(id => !going.has(id)).flatMap(id => shareable.filter(coworker => coworker.id === id).map(to => ({ from, to }))))
+}
+
+export const teamShareLinkRequestSchema = z.object({ agentIds: z.array(z.uuid()).min(1).max(AGENT_SHARE_MAX_COWORKERS), include: agentShareIncludeSchema })
+export type TeamShareLinkRequest = z.infer<typeof teamShareLinkRequestSchema>
 
 // `reused`: the same choices already made a link that still works, handed back rather than a second one.
 export const agentShareLinkSchema = z.object({ url: z.string(), warnings: z.array(z.string()), reused: z.boolean() })
@@ -112,3 +155,6 @@ export const agentSharePreviewSchema = z.object({
     sharedBy: z.string().nullable().default(null),
 })
 export type AgentSharePreview = z.infer<typeof agentSharePreviewSchema>
+
+// What a link opens on: its coworkers in the order they were picked, one or several.
+export type SharedCoworkers = { coworkers: AgentSharePreview[]; sharedBy: string | null }

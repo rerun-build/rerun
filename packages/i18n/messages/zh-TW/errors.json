@@ -392,6 +392,7 @@
     "staleEngineImport": "此工作區所在機器的引擎版本過舊，無法匯入同事。請聯絡 {brand} 團隊更新，然後再試一次。",
     "keepOffNeedsUpdate": "此工作區所在機器的引擎版本過舊，無法讓例行工作或 Webhooks 保持關閉。請更新引擎，或在開啟狀態下安裝。",
     "shareNeedsEngineUpdate": "此工作區所在機器的引擎版本過舊，無法新增共享的同事。請更新引擎，然後重新開啟連結。",
+    "shareCoworkerNotPacked": "無法打包 {name}，因此未建立連結。請將它移除，或再試一次。",
     "shareLinkGone": "此分享連結已無法使用。",
     "shareLinkNotFound": "找不到分享連結",
     "selectedCoworkerLeftBox": "所選的其中一位同事已不在此 Box 中。",

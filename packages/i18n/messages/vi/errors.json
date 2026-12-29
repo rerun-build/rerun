@@ -392,6 +392,7 @@
     "staleEngineImport": "Workspace này chạy trên một máy có engine quá cũ để nhập coworker. Hãy nhờ đội ngũ {brand} cập nhật, rồi thử lại.",
     "keepOffNeedsUpdate": "Workspace này chạy trên máy có engine quá cũ nên không thể để tắt tác vụ định kỳ hoặc webhook. Hãy cập nhật, hoặc cài đặt khi vẫn bật.",
     "shareNeedsEngineUpdate": "Workspace này chạy trên máy có engine quá cũ nên không thể thêm coworker được chia sẻ. Hãy cập nhật rồi mở lại liên kết.",
+    "shareCoworkerNotPacked": "Không đóng gói được {name} nên chưa tạo liên kết nào. Hãy bỏ ra hoặc thử lại.",
     "shareLinkGone": "Liên kết chia sẻ này không còn khả dụng.",
     "shareLinkNotFound": "Không tìm thấy liên kết chia sẻ",
     "selectedCoworkerLeftBox": "Một trong các coworker đã chọn không còn ở trong Box này.",
