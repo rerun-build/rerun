@@ -32,7 +32,7 @@ const ACCOUNT_TOOLS = new Map<string, AccountToolHandler>(
 )
 
 // The keyless connection goes by the name of the workspace's brand.
-async function listWorkspaceConnections(conn: EngineConnection): Promise<BoxConnectionsList> {
+export async function listWorkspaceConnections(conn: EngineConnection): Promise<BoxConnectionsList> {
     const [list, brand] = await Promise.all([listConnections(conn).then(list => withOrganizationCatalog(list, conn.workspaceId)), connectionBrand(conn)])
     return brandConnections(list, brand)
 }

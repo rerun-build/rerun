@@ -2,6 +2,7 @@ import { memberActor, workspaceActor, type Actor } from '@/app/api/_auth/access'
 import { FOREMAN_AGENT_ID, FOREMAN_HUB_TOKEN_HEADER } from '@rerun/contracts'
 
 import { isAiStatusHubTool, readRerunCredit } from '@/app/api/_services/ai-status-hub.service'
+import { isOwnModelHubTool, setOwnModel } from '@/app/api/_services/own-model-hub.service'
 import { withAuditCall } from '@/app/api/_services/audit.service'
 import { dispatchBoardHubTool, isBoardHubTool } from '@/app/api/_services/board-hub.service'
 import { dispatchCreateAgentHubTool, isCreateAgentHubTool } from '@/app/api/_services/create-agent-hub.service'
@@ -32,7 +33,7 @@ export const dynamic = 'force-dynamic'
 // or a webhook run of the foreman, which carries no brief and so no token, still reach them, as the
 // workspace. A turn whose token names a member still acts with that member's access. Its published
 // files belong to its agent row, as a coworker's to its own, and it writes from its own address.
-const FOREMAN_COWORKER_HUB_TOOLS = new Set(['team_status', 'team_list_schedules', 'team_list_triggers', 'team_list_runs', 'team_get_run', 'rerun_credit', 'service_search', 'service_details', 'service_install', 'service_list_installed', 'service_uninstall', 'trigger_url', 'publish_file', 'unpublish_file', 'list_published', 'show_published', 'email_send'])
+const FOREMAN_COWORKER_HUB_TOOLS = new Set(['team_status', 'team_list_schedules', 'team_list_triggers', 'team_list_runs', 'team_get_run', 'rerun_credit', 'service_search', 'service_details', 'service_install', 'service_list_installed', 'service_uninstall', 'trigger_url', 'publish_file', 'unpublish_file', 'list_published', 'show_published', 'email_send', 'set_own_model'])
 
 // A coworker's run calls a tool every few seconds at most: past these, it is a loop, and it is held
 // back before it loads the hub for everyone. Counted per coworker first, so one that loops does not
@@ -117,7 +118,9 @@ export async function POST(req: Request): Promise<Response> {
                         ? dispatchThreadHubTool(callerAgentId, engine.workspaceId, tool, args, actor)
                         : isAiStatusHubTool(tool)
                           ? readRerunCredit(engine.workspaceId)
-                          : dispatchHubTool(callerAgentId, tool, args, engine.workspaceId, actor),
+                          : isOwnModelHubTool(tool)
+                            ? setOwnModel(callerAgentId, actor, args)
+                            : dispatchHubTool(callerAgentId, tool, args, engine.workspaceId, actor),
         )
         return Response.json(out)
     } catch (err) {

@@ -35,7 +35,7 @@ describe('toolFeatureNeeds', () => {
     })
 
     it('knows every tool it gates', () => {
-        const hubOnly = new Set(['install_shared_agent', 'start_agent_setup', 'invite_members', 'service_search', 'service_details', 'service_install', 'service_uninstall', 'trigger_url', 'unpublish_file', 'list_published', 'show_published'])
+        const hubOnly = new Set(['install_shared_agent', 'start_agent_setup', 'invite_members', 'service_search', 'service_details', 'service_install', 'service_uninstall', 'trigger_url', 'unpublish_file', 'list_published', 'show_published', 'set_own_model'])
         const gated = Object.keys(TOOL_ACCESS).filter(tool => toolFeatureNeeds(tool).length > 0)
         expect(gated.length).toBeGreaterThan(40)
         for (const tool of hubOnly) expect(toolFeatureNeeds(tool).length).toBe(1)

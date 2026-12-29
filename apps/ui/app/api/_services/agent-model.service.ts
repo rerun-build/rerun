@@ -15,7 +15,7 @@ import { getAgent as engineGetAgent, listConnections, patchAgent as enginePatchA
 import { brandConnections, creditGatesModels, creditWindowView, planWindowView, rerunCreditOf } from '@/lib/engine/ai-sources'
 import { assertModelOffered, runsOnOrganizationKey, withOrganizationCatalog } from '@/ee/services/organization-workspace-models.service'
 import { boxDefaultPick, connectionGroups } from '@/lib/engine/model-groups'
-import type { EngineAgentConfigPatch, EngineConnection } from '@/lib/engine/types'
+import type { EngineAgentConfigPatch, EngineAgentDetail, EngineConnection } from '@/lib/engine/types'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { translatorFor } from '@/lib/i18n/server-translator'
 import { mapWithConcurrency, RERUN_CONNECTION_ID, routableRoutes, routesFor, type AgentModels, type ModelChoice, type PinnedModel, type ReasoningEffort, type SetAgentModelInput } from '@rerun/contracts'
@@ -117,10 +117,17 @@ export async function enableSmartRoutingForAllCoworkers(actor: Actor, workspaceI
 // sends one: a build without the setting leaves it to the engine, and an engine older than the setting
 // refuses the field on the Chief of Staff.
 export async function setAgentModel(ctx: WorkspaceContext, agentId: string, choice: SetAgentModelInput): Promise<void> {
-    const { conn, engineAgentId } = await targetOf(ctx, agentId, 'coworkers.edit')
-    await assertModelOffered(ctx.workspace.id, choice)
-    await enginePatchAgent(conn, engineAgentId, choice.model === null ? { connectionId: null, provider: null, model: null } : await modelPinOnMachine(conn, choice))
+    await setAgentModelAs(actorFromContext(ctx), agentId, choice)
+}
+
+// The same change made for whoever the actor is: a member at the picker, or the member a coworker's
+// chat turn speaks for when it switches its own model (set_own_model).
+export async function setAgentModelAs(actor: Actor, agentId: string, choice: SetAgentModelInput): Promise<EngineAgentDetail> {
+    const { conn, engineAgentId } = await resolveRunTarget(agentId, 'coworkers.edit', actor)
+    await assertModelOffered(actor.workspaceId, choice)
+    const patched = await enginePatchAgent(conn, engineAgentId, choice.model === null ? { connectionId: null, provider: null, model: null } : await modelPinOnMachine(conn, choice))
     void emitCoworkerChange(agentId, 'coworker.updated', { fields: ['model'], model: choice.model })
+    return patched
 }
 
 // The config fields that pin a coworker to a model, once the machine is known to hold its connection,
