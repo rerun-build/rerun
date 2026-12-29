@@ -161,7 +161,10 @@
     "sessionRename": {
         "rename": "Umbenennen",
         "label": "Name der Unterhaltung",
-        "failed": "Umbenennen fehlgeschlagen. Versuch es noch einmal."
+        "failed": "Umbenennen fehlgeschlagen. Versuch es noch einmal.",
+        "copySessionId": "Sitzungs-ID kopieren",
+        "sessionIdCopied": "Sitzungs-ID kopiert",
+        "sessionIdCopyFailed": "Sitzungs-ID konnte nicht kopiert werden"
     },
     "threadBranch": {
         "needs": "Braucht dich",

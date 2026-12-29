@@ -161,7 +161,10 @@
     "sessionRename": {
         "rename": "Rinomina",
         "label": "Nome della conversazione",
-        "failed": "Impossibile rinominare. Riprova."
+        "failed": "Impossibile rinominare. Riprova.",
+        "copySessionId": "Copia ID sessione",
+        "sessionIdCopied": "ID sessione copiato",
+        "sessionIdCopyFailed": "Copia non riuscita"
     },
     "threadBranch": {
         "needs": "Tocca a te",

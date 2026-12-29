@@ -161,7 +161,10 @@
     "sessionRename": {
         "rename": "Hernoemen",
         "label": "Naam van het gesprek",
-        "failed": "Hernoemen mislukt. Probeer het opnieuw."
+        "failed": "Hernoemen mislukt. Probeer het opnieuw.",
+        "copySessionId": "Sessie-ID kopiëren",
+        "sessionIdCopied": "Sessie-ID gekopieerd",
+        "sessionIdCopyFailed": "Kopiëren mislukt"
     },
     "threadBranch": {
         "needs": "Wacht op jou",

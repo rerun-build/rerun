@@ -161,7 +161,10 @@
     "sessionRename": {
         "rename": "Преименуване",
         "label": "Име на разговора",
-        "failed": "Не се преименува. Опитай пак."
+        "failed": "Не се преименува. Опитай пак.",
+        "copySessionId": "Копиране на ID на сесията",
+        "sessionIdCopied": "ID на сесията е копирано",
+        "sessionIdCopyFailed": "ID на сесията не можа да се копира"
     },
     "threadBranch": {
         "needs": "Чака те",

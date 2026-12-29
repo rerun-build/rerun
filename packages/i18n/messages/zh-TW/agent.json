@@ -161,7 +161,10 @@
     "sessionRename": {
         "rename": "重新命名",
         "label": "對話名稱",
-        "failed": "無法重新命名，請再試一次。"
+        "failed": "無法重新命名，請再試一次。",
+        "copySessionId": "複製對話 ID",
+        "sessionIdCopied": "已複製對話 ID",
+        "sessionIdCopyFailed": "無法複製對話 ID"
     },
     "threadBranch": {
         "needs": "需要您處理",

@@ -161,7 +161,10 @@
     "sessionRename": {
         "rename": "Renomear",
         "label": "Nome da conversa",
-        "failed": "Não foi possível renomear. Tente de novo."
+        "failed": "Não foi possível renomear. Tente de novo.",
+        "copySessionId": "Copiar ID da sessão",
+        "sessionIdCopied": "ID da sessão copiado",
+        "sessionIdCopyFailed": "Não foi possível copiar o ID da sessão"
     },
     "threadBranch": {
         "needs": "Precisa de você",

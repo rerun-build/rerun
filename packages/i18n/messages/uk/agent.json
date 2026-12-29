@@ -161,7 +161,10 @@
     "sessionRename": {
         "rename": "Перейменувати",
         "label": "Назва розмови",
-        "failed": "Не вдалося перейменувати. Спробуйте ще раз."
+        "failed": "Не вдалося перейменувати. Спробуйте ще раз.",
+        "copySessionId": "Копіювати ID сесії",
+        "sessionIdCopied": "ID сесії скопійовано",
+        "sessionIdCopyFailed": "Не вдалося скопіювати ID сесії"
     },
     "threadBranch": {
         "needs": "Чекає на вас",

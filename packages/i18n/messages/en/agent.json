@@ -18,6 +18,8 @@
         "openChatsTabs.closeOtherTabs": "Right-click menu item on the tab of an open conversation: closes every other open conversation tab, keeping this one.",
         "sessionRename.rename": "Menu item: give this conversation another title.",
         "sessionRename.label": "Accessible name of the field where the title of a conversation is typed.",
+        "sessionRename.copySessionId": "Menu item: copy the id of this conversation, to paste it in another conversation so the AI coworker reads it. \"Session\" means conversation here.",
+        "sessionRename.sessionIdCopied": "Toast once the id of the conversation is in the clipboard.",
         "agentComputerThumbnail.computer": "Label above the preview of the coworker's virtual computer screen.",
         "agentLockedOverlay.saved": "Shown on a paused or archived coworker. Followed by a second sentence saying how to get it back.",
         "agentLockedOverlay.slot.activeCount": "Under the upgrade button: how many coworkers run out of the plan's maximum.",
@@ -277,7 +279,10 @@
     "sessionRename": {
         "rename": "Rename",
         "label": "Conversation name",
-        "failed": "Couldn't rename. Try again."
+        "failed": "Couldn't rename. Try again.",
+        "copySessionId": "Copy session ID",
+        "sessionIdCopied": "Session ID copied",
+        "sessionIdCopyFailed": "Couldn't copy the session ID"
     },
     "threadBranch": {
         "needs": "Needs you",

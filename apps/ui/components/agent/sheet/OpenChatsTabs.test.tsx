@@ -86,6 +86,25 @@ describe('OpenChatsTabs', () => {
         expect(menuOf(renderRow([general, threads[0]], undefined, { onCloseOthers, rename }), 'Thread 1').hasAttribute('data-disabled')).toBe(true)
     })
 
+    // RER-1638: the id a coworker reads the conversation by, pasted in another one.
+    it('copies the session id of a thread from its menu, once it has one', async () => {
+        const writeText = vi.fn().mockResolvedValue(undefined)
+        Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
+        const rename: SessionRename = { rename: null, start: vi.fn(), cancel: vi.fn(), submit: vi.fn() }
+        const copyOf = (host: HTMLElement, title: string) => {
+            const chip = [...host.querySelectorAll<HTMLElement>('[data-active]')].find(node => node.textContent === title)!
+            act(() => void chip.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: 10, clientY: 10 })))
+            return [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')].find(item => item.textContent === 'Copy session ID')!
+        }
+
+        const entry = copyOf(renderRow([general, threads[0], draft], undefined, { rename }), 'Thread 1')
+        await act(async () => entry.click())
+        expect(writeText).toHaveBeenCalledWith('s1')
+        unmount()
+
+        expect(copyOf(renderRow([general, threads[0], draft], undefined, { rename }), NEW_THREAD_TITLE).hasAttribute('data-disabled')).toBe(true)
+    })
+
     it('starts General over from its right-click menu, once General has a row', () => {
         const onResetGeneral = vi.fn()
         const resetOf = (host: HTMLElement) => {

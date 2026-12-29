@@ -4,6 +4,7 @@ import { CONVERSATION_TITLE_MAX } from '@rerun/contracts'
 import { useRenameField } from '@rerun/ui/forms'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
+import { toast } from 'sonner'
 
 import { Input } from '@/components/ui/input'
 import { Spinner } from '@/components/ui/spinner'
@@ -34,6 +35,16 @@ export function useSessionRename(onRename: (id: string, title: string) => Promis
 }
 
 export type SessionRename = ReturnType<typeof useSessionRename>
+
+// The menus of a conversation close on the click, so the copy says how it went in a toast.
+export function useCopySessionId() {
+    const t = useTranslations('agent.sessionRename')
+    return (sessionId: string) =>
+        navigator.clipboard.writeText(sessionId).then(
+            () => void toast.success(t('sessionIdCopied')),
+            () => void toast.error(t('sessionIdCopyFailed'))
+        )
+}
 
 type RenameFieldProps = { title: string; status: RenameStatus; focus: boolean; onSubmit: (title: string) => void; onCancel: () => void }
 

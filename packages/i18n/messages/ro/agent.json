@@ -161,7 +161,10 @@
     "sessionRename": {
         "rename": "Redenumiți",
         "label": "Numele conversației",
-        "failed": "Redenumirea nu a reușit. Încercați din nou."
+        "failed": "Redenumirea nu a reușit. Încercați din nou.",
+        "copySessionId": "Copiați ID-ul sesiunii",
+        "sessionIdCopied": "ID-ul sesiunii a fost copiat",
+        "sessionIdCopyFailed": "ID-ul sesiunii nu a putut fi copiat"
     },
     "threadBranch": {
         "needs": "Vă așteaptă",

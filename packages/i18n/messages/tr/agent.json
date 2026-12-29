@@ -161,7 +161,10 @@
     "sessionRename": {
         "rename": "Yeniden adlandır",
         "label": "Sohbet adı",
-        "failed": "Yeniden adlandırılamadı. Tekrar deneyin."
+        "failed": "Yeniden adlandırılamadı. Tekrar deneyin.",
+        "copySessionId": "Oturum kimliğini kopyala",
+        "sessionIdCopied": "Oturum kimliği kopyalandı",
+        "sessionIdCopyFailed": "Oturum kimliği kopyalanamadı"
     },
     "threadBranch": {
         "needs": "Sizi bekliyor",

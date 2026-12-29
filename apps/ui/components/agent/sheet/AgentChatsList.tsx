@@ -19,12 +19,12 @@ import { useAgentLiveSessions } from '@/hooks/useAgentLiveSessions'
 import { useAttentionSessions } from '@/hooks/useAttentionSessions'
 import { useCountedUnseenSessionIds } from '@/hooks/useUnseenGroups'
 import { isAutomatedSource } from '@/lib/chat/history-filter'
-import { ArchiveIcon, CalendarClock, CheckCheckIcon, EllipsisIcon, InboxIcon, LoaderIcon, PencilIcon, Trash2Icon, WebhookIcon } from '@/lib/icons'
+import { ArchiveIcon, CalendarClock, CheckCheckIcon, CopyIcon, EllipsisIcon, InboxIcon, LoaderIcon, PencilIcon, Trash2Icon, WebhookIcon } from '@/lib/icons'
 import { messageDayLabel, messageTime } from '@/lib/time'
 import { cn } from '@/lib/utils'
 import { useBoardStore } from '@/stores/board.store'
 
-import { ChatRowRenameField, useSessionRename, type SessionRename } from './SessionRename'
+import { ChatRowRenameField, useCopySessionId, useSessionRename, type SessionRename } from './SessionRename'
 import { ArchivedThreads, InboxThreadActions, InboxThreadMenu, useThreadArchive, type ThreadRowActions } from './ThreadArchive'
 import { folderOfPlace } from './thread-folders'
 import { DraggableThread, ThreadMoveMenu, useAfterMenuClose, type ThreadFoldersModel } from './ThreadFolders'
@@ -377,6 +377,7 @@ type ChatRowLook = { inset?: boolean }
 export function ChatListRow({ rename, actions, selection, move, ...row }: ChatRowProps & { rename: SessionRename; actions?: ThreadRowActions; selection?: RowSelection; move?: RowMove }) {
     const t = useTranslations('agent.agentChatsList')
     const tRename = useTranslations('agent.sessionRename')
+    const copySessionId = useCopySessionId()
     const { entry, running } = row
     const archived = !!entry.archivedAt
     const renaming = rename.rename?.id === entry.engineSessionId ? rename.rename : null
@@ -445,6 +446,10 @@ export function ChatListRow({ rename, actions, selection, move, ...row }: ChatRo
                                 )}
                             </>
                         )}
+                        <DropdownMenuItem onSelect={() => void copySessionId(entry.id ?? entry.engineSessionId)}>
+                            <CopyIcon />
+                            {tRename('copySessionId')}
+                        </DropdownMenuItem>
                         {actions && (
                             <>
                                 <DropdownMenuSeparator />

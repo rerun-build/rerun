@@ -161,7 +161,10 @@
     "sessionRename": {
         "rename": "이름 바꾸기",
         "label": "대화 이름",
-        "failed": "이름을 바꿀 수 없어요. 다시 시도하세요."
+        "failed": "이름을 바꿀 수 없어요. 다시 시도하세요.",
+        "copySessionId": "세션 ID 복사",
+        "sessionIdCopied": "세션 ID를 복사했어요",
+        "sessionIdCopyFailed": "세션 ID를 복사하지 못했어요"
     },
     "threadBranch": {
         "needs": "확인 필요",

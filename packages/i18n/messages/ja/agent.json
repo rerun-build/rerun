@@ -161,7 +161,10 @@
     "sessionRename": {
         "rename": "名前を変更",
         "label": "会話の名前",
-        "failed": "名前を変更できませんでした。もう一度お試しください。"
+        "failed": "名前を変更できませんでした。もう一度お試しください。",
+        "copySessionId": "セッションIDをコピー",
+        "sessionIdCopied": "セッションIDをコピーしました",
+        "sessionIdCopyFailed": "セッションIDをコピーできませんでした"
     },
     "threadBranch": {
         "needs": "対応待ち",

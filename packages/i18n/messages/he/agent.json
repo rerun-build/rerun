@@ -161,7 +161,10 @@
     "sessionRename": {
         "rename": "לשנות שם",
         "label": "שם השיחה",
-        "failed": "לא הצלחנו לשנות את השם. כדאי לנסות שוב."
+        "failed": "לא הצלחנו לשנות את השם. כדאי לנסות שוב.",
+        "copySessionId": "להעתיק מזהה שיחה",
+        "sessionIdCopied": "מזהה השיחה הועתק",
+        "sessionIdCopyFailed": "לא ניתן להעתיק את מזהה השיחה"
     },
     "threadBranch": {
         "needs": "מחכה לך",

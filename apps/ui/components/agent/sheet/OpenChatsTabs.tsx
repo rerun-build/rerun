@@ -16,11 +16,11 @@ import { isGeneralTab, type SessionTab } from '@/hooks/useSessionTabs'
 import { ATTENTION_STATUSES } from '@/lib/board/attention'
 import type { SessionStatus } from '@/lib/board/types'
 import { alongTheAxis } from '@/lib/dnd'
-import { MessagesSquare, PencilIcon, PlusIcon, RefreshCcwIcon, XIcon } from '@/lib/icons'
+import { CopyIcon, MessagesSquare, PencilIcon, PlusIcon, RefreshCcwIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useBoardStore } from '@/stores/board.store'
 
-import { TabRenameField, type SessionRename } from './SessionRename'
+import { TabRenameField, useCopySessionId, type SessionRename } from './SessionRename'
 
 export type TabState = 'live' | 'needs' | 'quiet'
 
@@ -81,6 +81,7 @@ export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOth
     const fillId = useId()
     const row = useMemo(() => ({ look, fillId }), [look, fillId])
     const browser = look === 'browser'
+    const copySessionId = useCopySessionId()
 
     useEffect(() => {
         if (!scroller) return
@@ -145,6 +146,7 @@ export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOth
                                                             onClose={() => onClose(index)}
                                                             onCloseOthers={onCloseOthers && threads.length > 1 ? () => onCloseOthers(index) : undefined}
                                                             onRename={rename && sessionId ? () => rename.start(sessionId) : undefined}
+                                                            onCopyId={sessionId ? () => void copySessionId(sessionId) : undefined}
                                                             renamable={!!rename}
                                                         />
                                                     </SortableThread>
@@ -242,12 +244,13 @@ type ThreadTabProps = {
     onClose: () => void
     // Undefined when no other thread is open.
     onCloseOthers?: () => void
-    // Undefined on a tab nobody has spoken in yet: there is no conversation to rename.
+    // Undefined on a tab nobody has spoken in yet: there is no conversation to rename nor to point at.
     onRename?: () => void
+    onCopyId?: () => void
     renamable: boolean
 }
 
-function ThreadTab({ tab, active, state, onSelect, onClose, onCloseOthers, onRename, renamable }: ThreadTabProps) {
+function ThreadTab({ tab, active, state, onSelect, onClose, onCloseOthers, onRename, onCopyId, renamable }: ThreadTabProps) {
     const t = useTranslations('agent.openChatsTabs')
     const tRename = useTranslations('agent.sessionRename')
     const browser = use(RowContext).look === 'browser'
@@ -285,6 +288,10 @@ function ThreadTab({ tab, active, state, onSelect, onClose, onCloseOthers, onRen
                 <ContextMenuItem disabled={!onRename} onSelect={onRename}>
                     <PencilIcon className="size-4" />
                     {tRename('rename')}
+                </ContextMenuItem>
+                <ContextMenuItem disabled={!onCopyId} onSelect={onCopyId}>
+                    <CopyIcon className="size-4" />
+                    {tRename('copySessionId')}
                 </ContextMenuItem>
                 <ContextMenuSeparator />
                 <ContextMenuItem onSelect={onClose}>

@@ -161,7 +161,10 @@
     "sessionRename": {
         "rename": "إعادة تسمية",
         "label": "اسم المحادثة",
-        "failed": "تعذّرت إعادة التسمية. حاول مجددًا."
+        "failed": "تعذّرت إعادة التسمية. حاول مجددًا.",
+        "copySessionId": "نسخ معرّف الجلسة",
+        "sessionIdCopied": "تم نسخ معرّف الجلسة",
+        "sessionIdCopyFailed": "تعذّر نسخ معرّف الجلسة"
     },
     "threadBranch": {
         "needs": "تحتاجك",
