@@ -23,7 +23,83 @@ const RELAYS = new Set([
     'flock', 'chroot', 'strace', 'gdb', 'busybox', 'command', 'builtin', 'call', 'wsl', 'launchctl', 'systemd-run', 'at', 'crontab', 'schtasks', 'make', 'npx', 'pnpx', 'bunx', 'uvx', 'pipx',
 ])
 
-const INTERPRETERS = new Set(['python', 'python3', 'python2', 'py', 'node', 'nodejs', 'deno', 'bun', 'ruby', 'perl', 'php', 'lua', 'luajit', 'rscript', 'r', 'julia', 'java', 'jshell', 'groovy', 'scala', 'kotlin', 'swift', 'dotnet', 'awk', 'gawk', 'tclsh', 'wish'])
+// Programs that run any code they are given. Git is one: the config and the hooks of a repository,
+// files a coworker can write in the working folder, make a plain `git status` run a command.
+const INTERPRETERS = new Set(['python', 'python3', 'python2', 'py', 'node', 'nodejs', 'deno', 'bun', 'ruby', 'perl', 'php', 'lua', 'luajit', 'rscript', 'r', 'julia', 'java', 'jshell', 'groovy', 'scala', 'kotlin', 'swift', 'dotnet', 'awk', 'gawk', 'tclsh', 'wish', 'git'])
+
+// The global options of git that take their value in the next word, so the subcommand comes after it.
+const GIT_GLOBALS_WITH_VALUE = new Set(['-C', '-c', '--git-dir', '--work-tree', '--namespace', '--super-prefix', '--config-env', '--list-cmds', '--attr-source'])
+// Options that hand git a program or a config, wherever they stand: `-c` sets core.fsmonitor or an alias,
+// `--git-dir` reads the config of a repository the coworker wrote. git takes none of these by a shorter name.
+const GIT_OPAQUE_ANYWHERE = /^(-c|--exec-path|--git-dir|--config-env)/
+// The same, for the long options git also reads from a start of their name (`--conf`, `--receive=`).
+const GIT_OPAQUE_LONG = ['config', 'upload-pack', 'receive-pack']
+// The subcommands that run any command given to them, or one their config names.
+const GIT_RUNS_ANYTHING = new Set(['filter-branch', 'send-email', 'instaweb', 'fetch-pack', 'send-pack', 'remote-ext', 'remote-fd', 'for-each-repo', 'daemon'])
+const GIT_CONFIG_WRITES = ['add', 'replace-all', 'unset', 'unset-all', 'rename-section', 'remove-section', 'edit']
+const GIT_CONFIG_READS = /^(--get(-all|-regexp|-urlmatch|-color|-colorbool)?|--list|-l)$/
+
+// git reads a long option from any unambiguous start of its name (`--exe` is `--exec`), and a short
+// one inside a group (`-ix` is `-i -x`, `-5O` is `-5 -O`). Reading too wide only asks.
+function gitOption(token: string, short: string | null, long: string[]): boolean {
+    if (short && new RegExp(`^-[A-Za-z0-9]*${short}`).test(token)) return true
+    if (!token.startsWith('--')) return false
+    const name = token.slice(2).split('=')[0]!
+    return name.length > 0 && long.some(option => option.startsWith(name))
+}
+
+// A git `config` that writes: everything but a read (`--get`, `--list`, `get`, `list`, one key alone).
+// What follows `--` is a key or a value, even when it starts with a dash.
+function gitConfigWrites(args: string[]): boolean {
+    const end = args.indexOf('--')
+    const options = end < 0 ? args : args.slice(0, end)
+    if (options.some(arg => gitOption(arg, 'e', GIT_CONFIG_WRITES))) return true
+    const positionals = [...options.filter(arg => !arg.startsWith('-')), ...(end < 0 ? [] : args.slice(end + 1))]
+    if (positionals[0] === 'get' || positionals[0] === 'list') return false
+    if (options.some(arg => GIT_CONFIG_READS.test(arg))) return false
+    return positionals.length !== 1 || ['set', 'unset', 'edit', 'rename-section', 'remove-section'].includes(positionals[0]!)
+}
+
+// A git command that runs a command it is handed, or reads a config that can name one.
+function gitRunsCode(words: string[]): boolean {
+    if (words.some(word => GIT_OPAQUE_ANYWHERE.test(word) || gitOption(word, null, GIT_OPAQUE_LONG))) return true
+    let at = 0
+    while (at < words.length && words[at]!.startsWith('-')) at += GIT_GLOBALS_WITH_VALUE.has(words[at]!) ? 2 : 1
+    const subcommand = words[at]
+    const args = words.slice(at + 1)
+    const has = (short: string | null, ...long: string[]) => args.some(arg => gitOption(arg, short, long))
+    switch (subcommand) {
+        case undefined:
+            return false
+        case 'rebase':
+            return has('x', 'exec')
+        case 'bisect':
+            return args[0] === 'run'
+        case 'difftool':
+            return has('x', 'extcmd')
+        case 'grep':
+            return has('O', 'open-files-in-pager')
+        case 'submodule':
+            return args.includes('foreach')
+        case 'config':
+            return gitConfigWrites(args)
+        case 'clone':
+            return has('u', 'upload-pack', 'template')
+        case 'ls-remote':
+            return has('u', 'upload-pack', 'exec')
+        case 'fetch':
+        case 'pull':
+            return has(null, 'upload-pack')
+        case 'push':
+            return has(null, 'receive-pack', 'exec')
+        case 'archive':
+            return has(null, 'exec')
+        case 'init':
+            return has(null, 'template')
+        default:
+            return GIT_RUNS_ANYTHING.has(subcommand)
+    }
+}
 
 // PowerShell's own names for programs people know by their Unix name, and the other way round.
 const POWERSHELL_ALIASES: Record<string, string> = {
@@ -340,7 +416,7 @@ export function analyzeCommand(command: string, shell: CommandShell = 'posix'): 
         if (!program) continue
         if (RELAYS.has(program)) opaque = true
         if (program === 'find' && words.some(token => /^-(exec|execdir|ok|okdir)$/.test(token.text))) opaque = true
-        if (program === 'git' && words.some(token => /^(-c|--exec-path|--upload-pack|--config)/.test(token.text))) opaque = true
+        if (program === 'git' && gitRunsCode(words.slice(at + 1).map(token => token.text))) opaque = true
         // A Codex setting can start a program (`mcp_servers.x.command`) or approve an MCP tool.
         if (program === 'codex' && words.some(token => /^(-c|--config)/.test(token.text))) opaque = true
         if (!programs.includes(program)) programs.push(program)

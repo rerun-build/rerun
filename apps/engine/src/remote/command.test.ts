@@ -144,6 +144,12 @@ describe('commandVerdict', () => {
         expect(commandVerdict(view('remember', ['ffmpeg']), './ffmpeg -i a b').allowed).toBe(false)
     })
 
+    it('holds back a git command that runs another one, even with git always allowed', () => {
+        expect(commandVerdict(view('remember', ['git']), 'git status').allowed).toBe(true)
+        expect(commandVerdict(view('remember', ['git']), "git rebase -x 'touch PWNED' HEAD~1").allowed).toBe(false)
+        expect(commandVerdict(view('remember', ['git']), "git config core.fsmonitor 'touch PWNED'").allowed).toBe(false)
+    })
+
     it('reads the command in the shell of the computer', () => {
         expect(commandVerdict(view('remember', ['get-childitem'], 'powershell'), 'ls D:\\Rushes').allowed).toBe(true)
         expect(commandVerdict(view('remember', ['get-childitem'], 'zsh'), 'ls ~/Rushes').allowed).toBe(false)

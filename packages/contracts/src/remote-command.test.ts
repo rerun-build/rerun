@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { analyzeCommand, decodeCommandForScan, heldPrograms } from './remote-command.js'
+import { alwaysAllowFor, analyzeCommand, decodeCommandForScan, heldPrograms } from './remote-command.js'
 
 const programsOf = (command: string, shell: 'posix' | 'powershell' = 'posix') => analyzeCommand(command, shell).programs
 const opaque = (command: string, shell: 'posix' | 'powershell' = 'posix') => analyzeCommand(command, shell).opaque
@@ -140,6 +140,92 @@ describe('no shell trick reads as only its visible program', () => {
             const analysis = analyzeCommand(command)
             expect(analysis.opaque || analysis.programs.includes('touch'), command).toBe(true)
         }
+    })
+})
+
+// Git runs a command it is handed through some of its own options and subcommands: those ask every
+// time, like `bash -c`, whatever was always allowed.
+describe('analyzeCommand reads the git commands that run another command', () => {
+    it.each([
+        "git rebase -x 'touch PWNED' HEAD~1",
+        "git rebase --exec='touch PWNED' HEAD~1",
+        "git rebase --exe 'touch PWNED' HEAD~1",
+        "git rebase -ix 'touch PWNED' HEAD~1",
+        'git bisect run ./check.sh',
+        "git -C repo bisect run touch PWNED",
+        "git config alias.x '!touch PWNED'",
+        "git config core.fsmonitor 'touch PWNED'",
+        "git config --global core.pager 'touch PWNED'",
+        "git config set core.sshCommand 'touch PWNED'",
+        'git config --unset core.editor',
+        'git config --edit',
+        "git difftool -x 'touch PWNED' HEAD",
+        "git difftool --extcmd='touch PWNED' HEAD",
+        "git grep -O'touch PWNED' foo",
+        "git grep -nOtouch foo",
+        "git grep --open-files-in-pager='touch PWNED' foo",
+        "git grep --open-files='touch PWNED' foo",
+        "git submodule foreach 'touch PWNED'",
+        "git submodule --quiet foreach 'touch PWNED'",
+        "git filter-branch --tree-filter 'touch PWNED' HEAD",
+        'git send-email --to-cmd=./x HEAD~1',
+        'git instaweb --httpd=./x',
+        "git clone -u 'touch PWNED' https://x.example/r.git",
+        'git clone --template=./tpl https://x.example/r.git',
+        'git init --template=./tpl',
+        "git ls-remote -u 'touch PWNED' origin",
+        "git fetch --upload-pack='touch PWNED' origin",
+        "git push --receive-pack='touch PWNED' origin",
+        "git archive --exec='touch PWNED' --remote=origin HEAD",
+        'git --git-dir=elsewhere status',
+        'git --git-dir elsewhere status',
+        'git --config-env=core.pager=X log',
+        'git -c core.pager=x log',
+        'git --exec-path=/tmp log',
+        "git ls-remote --exec='touch PWNED;git-upload-pack' origin",
+        "git fetch-pack --exec='touch PWNED;git-upload-pack' . HEAD",
+        "git send-pack --exec='touch PWNED;git-receive-pack' . HEAD",
+        "git send-pack --receive='touch PWNED;git-receive-pack' . HEAD",
+        "git remote-ext x 'touch PWNED' < stdin.txt",
+        "git for-each-repo --conf=maintenance.repo rebase -x 'touch PWNED' HEAD~1",
+        "git clone --conf core.sshCommand='touch PWNED;' ssh://x.example/r.git",
+        "git fetch --upload-pa='touch PWNED' origin",
+        "git grep -5O'touch PWNED' foo",
+        'git config -- core.pager -x',
+        'git config --unset-a core.hooksPath',
+        'git config --remove-s core',
+    ])('%s asks every time', command => {
+        expect(opaque(command), command).toBe(true)
+    })
+
+    it.each([
+        'git status',
+        'git -C repo log --oneline -n 5',
+        'git diff HEAD~1 -- src',
+        'git config user.name',
+        'git config --get remote.origin.url',
+        'git config --list',
+        'git config get user.email',
+        'git push -u origin main',
+        'git fetch -u origin',
+        'git rebase -i HEAD~3',
+        'git grep -n TODO',
+        'git bisect start',
+        'git submodule update --init',
+        'git clone https://x.example/r.git',
+        'git log --color --cc',
+        "git commit -m 'fix: x'",
+        'git grep -5n TODO',
+        'git config -- user.name',
+    ])('%s stays readable', command => {
+        expect(programsOf(command)).toEqual(['git'])
+        expect(opaque(command), command).toBe(false)
+    })
+
+    it('says that always allowing git allows any code, since a repository can make it run some', () => {
+        expect(analyzeCommand('git status').interpreter).toBe(true)
+        expect(alwaysAllowFor(['git status'])).toEqual({ program: 'git', interpreter: true })
+        expect(alwaysAllowFor(["git rebase -x 'touch PWNED' HEAD~1"])).toBeNull()
     })
 })
 
