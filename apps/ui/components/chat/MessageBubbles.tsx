@@ -20,7 +20,7 @@ type MessageBubblesProps = {
 const FRAME_CLASSES: Record<BubbleFrame, string> = {
     bubble: `${AGENT_BUBBLE_SURFACE} px-3.5 py-2 [&_[data-streamdown=inline-code]]:bg-background/70!`,
     bare: 'w-full',
-    media: 'max-w-[88%]',
+    media: 'max-w-[88%] md:max-w-[92%]',
 }
 
 /** An answer drawn as a stack of bubbles, one per section. */
@@ -44,7 +44,7 @@ export function MessageBubbles({ agentId, children, isAnimating = false, created
                 // quoted by selecting in it, without an icon or a swipe.
                 if (bubble.frame !== 'bubble') return <Fragment key={i}>{frame}</Fragment>
                 return (
-                    <QuotableBubble key={i} side="assistant" bubbleClassName="max-w-[88%]">
+                    <QuotableBubble key={i} side="assistant" bubbleClassName="max-w-[88%] md:max-w-[92%]">
                         {frame}
                     </QuotableBubble>
                 )

@@ -10,7 +10,7 @@ import { ArrowDownIcon } from '@/lib/icons';
 import { AnimatePresence, motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import type { ComponentProps, RefObject } from "react";
-import { useCallback } from "react";
+import { useCallback, useLayoutEffect } from "react";
 import { StickToBottom, type StickToBottomContext, useStickToBottomContext } from "use-stick-to-bottom";
 
 export type ConversationProps = ComponentProps<typeof StickToBottom>;
@@ -36,12 +36,39 @@ export type ConversationContentProps = ComponentProps<
 export const ConversationContent = ({
   className,
   ...props
-}: ConversationContentProps) => (
-  <StickToBottom.Content
-    className={cn("flex flex-col gap-6 p-4", className)}
-    {...props}
-  />
-);
+}: ConversationContentProps) => {
+  usePublishedScrollbarGutter();
+  return (
+    <StickToBottom.Content
+      className={cn("flex flex-col gap-6 p-4", className)}
+      {...props}
+    />
+  );
+};
+
+// The thread of a framed chat, as wide as the field under it: the footer pads 12px around a field capped
+// at --chat-column (AgentChatFooter, ForemanComposerSlot), while the scroller also reserves a scrollbar
+// gutter on both edges. The thread pads 12px less that gutter and takes the column plus that padding, so
+// the edges of the bubbles fall on the edges of the field. The pad never drops under the 8px a message row
+// bleeds out (SelectableMessage): a thread filling its pane beside a classic scrollbar sits 4px in instead
+// of scrolling sideways. Under md the thread keeps its 16px.
+export const CHAT_THREAD_COLUMN =
+  "mx-auto w-full max-w-[calc(var(--chat-column,100%)_+_2_*_var(--thread-pad))] px-(--thread-pad) [--thread-pad:max(0.5rem,calc(0.75rem_-_var(--chat-gutter,0px)))] max-md:px-4";
+
+// use-stick-to-bottom gives its scroller `scrollbar-gutter: stable both-edges`: one gutter's width, 0 with
+// overlay scrollbars, is published on it as --chat-gutter.
+function usePublishedScrollbarGutter() {
+  const { scrollRef } = useStickToBottomContext();
+  useLayoutEffect(() => {
+    const scroller = scrollRef.current;
+    if (!scroller) return;
+    const publish = () => scroller.style.setProperty("--chat-gutter", `${(scroller.offsetWidth - scroller.clientWidth) / 2}px`);
+    publish();
+    const observer = new ResizeObserver(publish);
+    observer.observe(scroller);
+    return () => observer.disconnect();
+  }, [scrollRef]);
+}
 
 export type ConversationEmptyStateProps = ComponentProps<"div"> & {
   title?: string;

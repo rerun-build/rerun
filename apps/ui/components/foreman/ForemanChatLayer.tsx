@@ -16,7 +16,7 @@ import { ThreadBranch } from '@/components/agent/sheet/ThreadBranch'
 import { CoworkerRequests } from '@/components/agent/sheet/CoworkerRequests'
 import { RoutineRunLines } from '@/components/chat/routine-runs/RoutineRunLines'
 import { RoutineStatusLine } from '@/components/chat/routine-runs/RoutineStatusLine'
-import { Conversation, ConversationContent, ConversationScrollButton, type ConversationHandle } from '@/components/ai-elements/conversation'
+import { CHAT_THREAD_COLUMN, Conversation, ConversationContent, ConversationScrollButton, type ConversationHandle } from '@/components/ai-elements/conversation'
 import { mentionTokensOf } from '@/components/chat/MentionAutocomplete'
 import { ChatActivityLoader } from '@/components/chat/ChatActivityLoader'
 import { ChatScreen } from '@/components/chat/ChatScreen'
@@ -264,7 +264,7 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
                         <ConversationContent
                             scrollClassName="max-md:flex max-md:flex-col md:[container-type:size]"
                             className={cn(
-                                framed ? cn('mx-auto w-full max-w-[var(--chat-column,none)]', portrait && 'pt-[var(--chat-top)]') : cn('justify-end gap-4 px-3 pb-5 max-md:mt-auto max-md:shrink-0 md:min-h-full', underCrumb ? 'pt-[8.5rem]' : 'pt-24'),
+                                framed ? cn(CHAT_THREAD_COLUMN, portrait && 'pt-[var(--chat-top)]') : cn('justify-end gap-4 px-3 pb-5 max-md:mt-auto max-md:shrink-0 md:min-h-full', underCrumb ? 'pt-[8.5rem]' : 'pt-24'),
                                 'max-md:min-h-36'
                             )}
                         >

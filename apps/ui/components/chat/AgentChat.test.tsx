@@ -63,7 +63,8 @@ vi.mock('@ai-sdk/react', async () => ({ useChat: (await import('@/test/fake-use-
 vi.mock('motion/react', async () => (await import('@/test/motion-mock')).motionMock())
 
 vi.mock('@/components/ai-elements/conversation', () => ({
-    Conversation: ({ contextRef, children }: { contextRef: { current: unknown }; children: ReactNode }) => {
+    CHAT_THREAD_COLUMN: '',
+    Conversation:({ contextRef, children }: { contextRef: { current: unknown }; children: ReactNode }) => {
         contextRef.current = { scrollRef: { current: null }, contentRef: { current: null }, scrollToBottom: () => {}, stopScroll: () => {} }
         return h('div', null, children)
     },

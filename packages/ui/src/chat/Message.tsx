@@ -7,7 +7,7 @@ export type MessageProps = HTMLAttributes<HTMLDivElement> & {
     from: MessageRole
 }
 
-export const Message = ({ className, from, ...props }: MessageProps) => <div className={cn('group flex w-full max-w-[95%] flex-col gap-2', from === 'user' ? 'is-user ms-auto justify-end' : 'is-assistant', className)} {...props} />
+export const Message = ({ className, from, ...props }: MessageProps) => <div className={cn('group flex w-full max-w-[95%] flex-col gap-2 md:max-w-full', from === 'user' ? 'is-user ms-auto justify-end' : 'is-assistant', className)} {...props} />
 
 export type MessageContentProps = HTMLAttributes<HTMLDivElement>
 

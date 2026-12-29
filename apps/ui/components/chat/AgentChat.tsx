@@ -3,7 +3,7 @@
 import { ModelSelector } from '@/components/agent/ModelSelector'
 import { ResetGeneralAction, type GeneralReset } from '@/components/agent/sheet/ResetGeneralDialog'
 import { Context } from '@/components/ai-elements/context'
-import { Conversation, ConversationContent, type ConversationHandle, ConversationScrollButton } from '@/components/ai-elements/conversation'
+import { CHAT_THREAD_COLUMN, Conversation, ConversationContent, type ConversationHandle, ConversationScrollButton } from '@/components/ai-elements/conversation'
 import { Message, MessageContent } from '@/components/ai-elements/message'
 import { AgentChatFooter } from '@/components/chat/agent-chat/AgentChatFooter'
 import { CoworkerEmptyState } from '@/components/chat/agent-chat/CoworkerEmptyState'
@@ -458,7 +458,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                 <QuoteReplyContext value={canQuote ? quoteReply.context : null}>
                     <Conversation className="flex-1" contextRef={conversationRef} initial="instant">
                         <div className="h-full" style={{ maskImage: scrollMask, WebkitMaskImage: scrollMask }}>
-                            <ConversationContent className={cn('mx-auto w-full max-w-[var(--chat-column,none)]', !header && 'pt-[var(--chat-top,1rem)]')}>
+                            <ConversationContent className={cn(CHAT_THREAD_COLUMN, !header && 'pt-[var(--chat-top,1rem)]')}>
                                 {historyAwaited && <SkeletonChat className="py-2" />}
                                 <OlderMessagesEdge rootRef={scrollRef} {...generalWindow.edge} />
                                 <ChatTranscript

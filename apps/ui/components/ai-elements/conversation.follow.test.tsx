@@ -20,11 +20,13 @@ const UPDATE_EVERY_MS = 80
 
 let root: Root | null = null
 let resized: ((height: number) => void) | null = null
+// The scroller is observed too (the width of its scrollbar gutter): only the content's growth is replayed.
+const observed = new Map<Element, (height: number) => void>()
 
 class FakeResizeObserver {
     constructor(private readonly callback: ResizeObserverCallback) {}
-    observe() {
-        resized = height => this.callback([{ contentRect: { height } } as ResizeObserverEntry], this as unknown as ResizeObserver)
+    observe(target: Element) {
+        observed.set(target, height => this.callback([{ contentRect: { height } } as ResizeObserverEntry], this as unknown as ResizeObserver))
     }
     unobserve() {}
     disconnect() {}
@@ -59,6 +61,7 @@ async function mount() {
         ),
     )
     const scroller = handle.current!.scrollRef.current as HTMLElement
+    resized = observed.get(handle.current!.contentRef.current as Element)!
     const content = { height: 2000 }
     const box = fakeScroller(scroller, content)
     await act(async () => resized!(content.height))
@@ -76,6 +79,7 @@ afterEach(() => {
     act(() => root?.unmount())
     root = null
     resized = null
+    observed.clear()
     vi.useRealTimers()
     vi.unstubAllGlobals()
     document.body.innerHTML = ''

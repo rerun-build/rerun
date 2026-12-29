@@ -17,7 +17,7 @@ export function InlineMessageEditor({ initial, onSave, onCancel }: { initial: st
         if (!unchanged) onSave(value)
     }
     return (
-        <div data-message-editor="" className="ms-auto flex w-full max-w-[95%] flex-col gap-2 rounded-2xl border border-border bg-background p-2 shadow-sm ring-2 ring-ring/20">
+        <div data-message-editor="" className="ms-auto flex w-full max-w-[95%] md:max-w-full flex-col gap-2 rounded-2xl border border-border bg-background p-2 shadow-sm ring-2 ring-ring/20">
             <textarea
                 autoFocus
                 value={value}
