@@ -9,6 +9,7 @@ import type { HeaderConversation } from './ChatHeader'
 import { GENERAL_PAGE_ID, generalPaneKey, pageOf } from './conversation-pages'
 import { stateOf } from './conversation-sections'
 import type { ConversationActions } from './threads/ConversationLongPress'
+import { panelThreads } from './threads/conversation-panel'
 import type { MarkAllReadProps } from './threads/MarkAllRead'
 import { waitingThreads } from './threads/general-threads'
 import { opensGeneral, useThreadNavigation } from './threads/thread-navigation'
@@ -64,6 +65,8 @@ export function useConversationPages(list: LiveConversations, { agentId, session
     const generalThreads = useGeneralThreads(caller, agentId, conversations, list.complete)
     const { openThread, backToGeneral } = useThreadNavigation(agentId, generalId)
     const { forget, settle } = generalThreads
+    // What the Conversations panel lists: General's threads, and the old ones used again the pages stop before.
+    const panelFeed = useMemo(() => ({ ...generalThreads, threads: panelThreads(conversations, generalThreads.threads) }), [generalThreads, conversations])
     const threadGone = useCallback(
         (id: string) => {
             forget(id)
@@ -95,7 +98,7 @@ export function useConversationPages(list: LiveConversations, { agentId, session
     // line leave at once and stay gone until the list is read again; the older pages of threads, which
     // the hub does not read again, are set to idle where they are.
     const [handled, setHandled] = useState<ReadonlySet<string> | null>(null)
-    const waiting = waitingThreads(generalThreads.threads).filter(thread => !handled?.has(thread.id))
+    const waiting = waitingThreads(panelFeed.threads).filter(thread => !handled?.has(thread.id))
     const markAllRead: MarkAllReadProps = {
         count: waiting.length,
         onConfirm: async () => {
@@ -155,7 +158,7 @@ export function useConversationPages(list: LiveConversations, { agentId, session
         threadFeed: general ? generalThreads : undefined,
         // Every thread of the coworker, read a page at a time: what the Conversations panel lists. `listed`:
         // the list followed live, for the panel to read the runs of one routine over it.
-        threads: generalThreads,
+        threads: panelFeed,
         listed: { conversations, complete: list.complete },
         waitingThreads: waiting.length,
         markAllRead,

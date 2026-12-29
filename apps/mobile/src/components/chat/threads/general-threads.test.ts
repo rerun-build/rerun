@@ -7,7 +7,7 @@ const conversation = (id: string | null, createdAt: string | undefined, extra: P
 describe('generalThreadsOf', () => {
     it('keeps the threads with their opening message, General left out', () => {
         const threads = generalThreadsOf([conversation('g', '2026-11-08T08:00:00Z', { kind: 'general' }), conversation('t', '2026-11-08T10:00:00Z', { firstMessage: 'Plan the posts', automationName: null, outcome: null })])
-        expect(threads).toEqual([{ id: 't', title: 't title', status: 'idle', source: 'dashboard', automationName: null, outcome: null, originAgentName: null, createdAt: '2026-11-08T10:00:00Z', firstMessage: 'Plan the posts' }])
+        expect(threads).toEqual([{ id: 't', title: 't title', status: 'idle', source: 'dashboard', automationName: null, outcome: null, originAgentName: null, createdAt: '2026-11-08T10:00:00Z', updatedAt: '2026-11-10T09:00:00Z', firstMessage: 'Plan the posts' }])
     })
 
     it('leaves out a conversation nobody adopted yet, and one from a hub that does not date it', () => {
@@ -22,7 +22,7 @@ describe('generalThreadsOf', () => {
 })
 
 describe('what waits on the person', () => {
-    const thread = (id: string, status: ThreadItem['status']): ThreadItem => ({ id, title: id, status, source: 'dashboard', automationName: null, outcome: null, originAgentName: null, createdAt: '2026-11-08T08:00:00Z' })
+    const thread = (id: string, status: ThreadItem['status']): ThreadItem => ({ id, title: id, status, source: 'dashboard', automationName: null, outcome: null, originAgentName: null, createdAt: '2026-11-08T08:00:00Z', updatedAt: '2026-11-08T08:00:00Z' })
 
     it('is a question, an approval or a failure, in the order they came', () => {
         const threads = [thread('done', 'idle'), thread('asks', 'awaiting_question'), thread('runs', 'working'), thread('failed', 'error'), thread('approve', 'awaiting_approval')]
@@ -32,7 +32,7 @@ describe('what waits on the person', () => {
 })
 
 describe('the place of a thread', () => {
-    const from = (id: string, source: ThreadItem['source'], automationName: string | null = null): ThreadItem => ({ id, title: id, status: 'idle', source, automationName, outcome: null, originAgentName: null, createdAt: '2026-11-08T08:00:00Z' })
+    const from = (id: string, source: ThreadItem['source'], automationName: string | null = null): ThreadItem => ({ id, title: id, status: 'idle', source, automationName, outcome: null, originAgentName: null, createdAt: '2026-11-08T08:00:00Z', updatedAt: '2026-11-08T08:00:00Z' })
 
     it('tells a chat and another coworker apart', () => {
         const threads = (['dashboard', 'builder', 'api', 'schedule', 'trigger', 'agent', 'delegate'] as const).map(source => from(source, source))

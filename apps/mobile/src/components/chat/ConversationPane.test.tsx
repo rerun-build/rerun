@@ -280,7 +280,7 @@ describeOnIos('what a conversation shows', () => {
 
     it('shows General’s threads instead of the empty state when it has no message yet', async () => {
         chatIs({ messages: [] })
-        await openPane({ threads: [{ id: 't1', title: 'Webhook run', status: 'idle', source: 'trigger', automationName: null, outcome: null, originAgentName: null, createdAt: '2026-12-01T09:00:00Z', firstMessage: null }] })
+        await openPane({ threads: [{ id: 't1', title: 'Webhook run', status: 'idle', source: 'trigger', automationName: null, outcome: null, originAgentName: null, createdAt: '2026-12-01T09:00:00Z', updatedAt: '2026-12-01T09:00:00Z', firstMessage: null }] })
         expect(screen.queryByTestId('coworker-empty')).toBeNull()
     })
 

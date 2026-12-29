@@ -11,13 +11,14 @@ import { useOptionalSide } from '@/components/layout/SideShell'
 import type { ConversationActions } from './ConversationLongPress'
 import type { MarkAllReadProps } from './MarkAllRead'
 import { placesHeld, type ThreadItem } from './general-threads'
+import { byLastUse } from './conversation-panel'
 import { NEW_THREAD, threadHref } from './thread-navigation'
 import { FolderView } from './ThreadFolders'
 import { PanelRow, RoutineView, ShowOlder, ThreadsPanel } from './ThreadsPanel'
 import { useGeneralThreads, type FilteredThreadFeed } from './useGeneralThreads'
 import { useThreadFolders, type ThreadFolderBook } from './useThreadFolders'
 
-const threadOfHit = (hit: ConversationHit): ThreadItem => ({ id: hit.id, title: hit.title, status: hit.status, source: 'dashboard', automationName: null, outcome: null, originAgentName: null, createdAt: hit.updatedAt })
+const threadOfHit = (hit: ConversationHit): ThreadItem => ({ id: hit.id, title: hit.title, status: hit.status, source: 'dashboard', updatedAt: hit.updatedAt, automationName: null, outcome: null, originAgentName: null, createdAt: hit.updatedAt })
 
 // The routines and triggers of the coworker, read once the panel first opens. When the hub could not
 // count them (a hub older than them, no network), those the list holds, with the runs it holds.
@@ -82,7 +83,7 @@ function FolderPanel({ agentId, folderId, book, listed, currentId, onOpen, actio
     const caller = useCaller()
     const feed = useGeneralThreads(caller, agentId, listed.conversations, listed.complete, { folder: folderId }, book.filedIn)
     // A page read from the hub keeps the folder of when it was read: a conversation taken out since leaves here.
-    const threads = feed.threads.filter(thread => book.filedIn.get(thread.id) === folderId)
+    const threads = feed.threads.filter(thread => book.filedIn.get(thread.id) === folderId).sort(byLastUse)
     const rows = (
         <>
             {threads.map(thread => (

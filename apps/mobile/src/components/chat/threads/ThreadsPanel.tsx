@@ -204,7 +204,7 @@ export function PanelRow({ thread, current, withTime, query, onOpen, actions }: 
     const from = handedByCoworker(thread) ? thread.originAgentName : null
     const fromId = handedByCoworker(thread) ? thread.originAgentId : null
     const label = from ? t('handedBy', { title: thread.title, from }) : thread.title
-    const time = timeAgo(minutesSince(thread.createdAt) ?? 0)
+    const time = timeAgo(minutesSince(thread.updatedAt) ?? 0)
 
     const trailing = (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>

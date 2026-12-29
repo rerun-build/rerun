@@ -104,7 +104,7 @@ async function openLongConversation(messages = longTranscript()) {
 // General's 30 newest threads, opened after its last message, as the list reads them: new objects at every read.
 function generalThreads(): ThreadItem[] {
     const after = Date.parse('2026-11-20T00:00:00Z')
-    return Array.from({ length: 30 }, (_, i) => ({ id: `perf-thread-${i}`, title: `Webhook run ${i}`, status: 'idle', source: 'trigger', automationName: 'sales-alerts', outcome: null, originAgentName: null, createdAt: new Date(after - i * 30 * 60_000).toISOString(), firstMessage: null }))
+    return Array.from({ length: 30 }, (_, i) => ({ id: `perf-thread-${i}`, title: `Webhook run ${i}`, status: 'idle', source: 'trigger', automationName: 'sales-alerts', outcome: null, originAgentName: null, createdAt: new Date(after - i * 30 * 60_000).toISOString(), updatedAt: new Date(after - i * 30 * 60_000).toISOString(), firstMessage: null }))
 }
 
 const threadList = { set: (_threads: ThreadItem[]) => {} }
