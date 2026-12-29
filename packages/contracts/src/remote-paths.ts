@@ -8,14 +8,14 @@ import { trimEndMatching } from './slug.js'
 // credentials. A file there always asks, even on a computer in full access.
 const SENSITIVE_UNDER_HOME = [
     '.ssh', '.gnupg', '.aws', '.azure', '.kube', '.docker', '.config/gcloud', '.config/gh', '.config/op', '.netrc', '.npmrc', '.pypirc', '.git-credentials', '.password-store', '.local/share/keyrings',
-    '.mozilla', '.config/google-chrome', '.config/chromium', '.config/BraveSoftware', '.config/microsoft-edge', '.bitcoin', '.ethereum', '.electrum', '.config/Exodus', '.zsh_history', '.bash_history',
+    '.mozilla', '.config/google-chrome', '.config/chromium', '.config/BraveSoftware', '.config/microsoft-edge', '.bitcoin', '.ethereum', '.electrum', '.config/Exodus', '.config/nault', 'Nano/backup', '.zsh_history', '.bash_history',
     'Library/Keychains', 'Library/Cookies', 'Library/Application Support/Google/Chrome', 'Library/Application Support/Firefox', 'Library/Application Support/BraveSoftware', 'Library/Application Support/Microsoft Edge',
-    'Library/Application Support/1Password', 'Library/Application Support/Exodus', 'Library/Application Support/Electrum', 'Library/Group Containers/2BUA8C4S2C.com.1password', 'Library/Messages', 'Library/Mail',
+    'Library/Application Support/1Password', 'Library/Application Support/Exodus', 'Library/Application Support/Electrum', 'Library/Application Support/nault', 'Library/Nano', 'Library/Group Containers/2BUA8C4S2C.com.1password', 'Library/Messages', 'Library/Mail',
     'AppData/Local/Google/Chrome/User Data', 'AppData/Local/Microsoft/Edge/User Data', 'AppData/Local/BraveSoftware', 'AppData/Roaming/Mozilla', 'AppData/Roaming/Microsoft/Credentials', 'AppData/Local/Microsoft/Credentials',
-    'AppData/Roaming/Microsoft/Protect', 'AppData/Local/1Password', 'AppData/Roaming/Exodus', 'AppData/Roaming/Electrum', 'AppData/Roaming/Bitcoin',
+    'AppData/Roaming/Microsoft/Protect', 'AppData/Local/1Password', 'AppData/Roaming/Exodus', 'AppData/Roaming/Electrum', 'AppData/Roaming/Bitcoin', 'AppData/Roaming/nault', 'AppData/Local/Nano',
 ]
 
-const SENSITIVE_ANYWHERE = [/^\/etc\/(shadow|gshadow|sudoers)/i, /^[a-z]:\/windows\/system32\/config(\/|$)/i, /\/\.env(\.[\w-]+)?$/i, /\/id_(rsa|ed25519|ecdsa|dsa)(\.pub)?$/i, /\.(pem|p12|pfx|key|kdbx|keychain-db)$/i]
+const SENSITIVE_ANYWHERE = [/^\/etc\/(shadow|gshadow|sudoers)/i, /^[a-z]:\/windows\/system32\/config(\/|$)/i, /\/\.env(\.[\w-]+)?$/i, /\/id_(rsa|ed25519|ecdsa|dsa)(\.pub)?$/i, /\.(pem|p12|pfx|key|kdbx|keychain-db)$/i, /\/nano\/(wallets(_backup_\d+)?\.ldb|backup\/[\da-f]{64}\.json)$/i]
 
 // Forward slashes, no trailing one, `~` expanded, lower case on Windows and macOS where the disk ignores case.
 export function normalizeRemotePath(path: string, os: RemoteOs, home: string): string {

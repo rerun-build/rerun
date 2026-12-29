@@ -36,6 +36,17 @@ describe('paths on a linked computer', () => {
         ['C:\\Windows\\System32\\config\\SAM', 'win', WIN_HOME],
         ['D:\\keys\\server.pem', 'win', WIN_HOME],
         ['/Users/claire/Passwords.kdbx', 'mac', MAC_HOME],
+        ['~/Nano/wallets.ldb', 'linux', '/home/a'],
+        ['~/Nano/backup/wallet.json', 'linux', '/home/a'],
+        ['~/Nano/wallets_backup_1766975400000000000.ldb', 'linux', '/home/a'],
+        ['/srv/node/Nano/wallets.ldb', 'linux', '/home/a'],
+        ['/var/nanocurrency/Nano/wallets_backup_1766975400000000000.ldb', 'linux', '/home/a'],
+        ['/srv/node/Nano/backup/1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F.json', 'linux', '/home/a'],
+        ['~/Library/Nano/wallets.ldb', 'mac', MAC_HOME],
+        ['C:\\Users\\Claire\\AppData\\Local\\Nano\\wallets.ldb', 'win', WIN_HOME],
+        ['~/.config/nault/Local Storage/leveldb/000003.log', 'linux', '/home/a'],
+        ['~/Library/Application Support/Nault/Local Storage/leveldb/000003.log', 'mac', MAC_HOME],
+        ['C:\\Users\\Claire\\AppData\\Roaming\\nault\\Local Storage\\leveldb\\000003.log', 'win', WIN_HOME],
     ] as const)('knows %s holds secrets', (path, os, home) => {
         expect(isSensitiveRemotePath(path, os, home)).toBe(true)
     })
@@ -45,6 +56,10 @@ describe('paths on a linked computer', () => {
         ['/Users/claire/Movies/day2.mov', 'mac', MAC_HOME],
         ['D:\\Rushes\\Vidéos été 2026\\day2.mov', 'win', WIN_HOME],
         ['/home/a/environment.md', 'linux', '/home/a'],
+        ['~/Nano/notes.md', 'linux', '/home/a'],
+        ['~/Nano/wallets_backup_notes.txt', 'linux', '/home/a'],
+        ['/srv/node/Nano/data.ldb', 'linux', '/home/a'],
+        ['/srv/node/Nano/backup/notes.json', 'linux', '/home/a'],
     ] as const)('lets %s be an ordinary file', (path, os, home) => {
         expect(isSensitiveRemotePath(path, os, home)).toBe(false)
     })
