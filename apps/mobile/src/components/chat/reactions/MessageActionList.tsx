@@ -9,7 +9,7 @@ import { spacing } from '@/theme/tokens'
 
 import type { MessageAction } from './reactions'
 
-const ACTION_ICONS: Record<MessageAction, IconName> = { reply: 'reply', copy: 'copy', select: 'square-dashed', share: 'share', edit: 'pencil', regenerate: 'rotate-cw', copyLink: 'link', fork: 'git-fork', delete: 'trash' }
+const ACTION_ICONS: Record<MessageAction, IconName> = { reply: 'reply', copy: 'copy', select: 'square-dashed', share: 'share', edit: 'pencil', regenerate: 'rotate-cw', readAloud: 'audio-waveform', stopReading: 'square', copyLink: 'link', fork: 'git-fork', delete: 'trash' }
 export const ACTION_ROW_HEIGHT = 44
 
 // The rows of a message's menu, Delete set apart at the end.

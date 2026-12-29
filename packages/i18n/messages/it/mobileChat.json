@@ -416,6 +416,8 @@
         "reply": "Rispondi",
         "edit": "Modifica",
         "regenerate": "Rigenera",
+        "readAloud": "Leggi ad alta voce",
+        "stopReading": "Interrompi lettura",
         "copy": "Copia",
         "copyLink": "Copia link",
         "fork": "Dirama",

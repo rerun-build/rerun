@@ -416,6 +416,8 @@
         "reply": "להשיב",
         "edit": "לערוך",
         "regenerate": "ליצור מחדש",
+        "readAloud": "הקראה בקול",
+        "stopReading": "הפסקת ההקראה",
         "copy": "להעתיק",
         "copyLink": "להעתיק קישור",
         "fork": "פיצול",

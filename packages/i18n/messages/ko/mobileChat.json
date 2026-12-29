@@ -416,6 +416,8 @@
         "reply": "답장",
         "edit": "수정",
         "regenerate": "다시 생성",
+        "readAloud": "소리 내어 읽기",
+        "stopReading": "읽기 중지",
         "copy": "복사",
         "copyLink": "링크 복사",
         "fork": "포크",

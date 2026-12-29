@@ -416,6 +416,8 @@
         "reply": "回复",
         "edit": "编辑",
         "regenerate": "重新生成",
+        "readAloud": "朗读",
+        "stopReading": "停止朗读",
         "copy": "复制",
         "copyLink": "复制链接",
         "fork": "分叉",

@@ -416,6 +416,8 @@
         "reply": "Répondre",
         "edit": "Modifier",
         "regenerate": "Régénérer",
+        "readAloud": "Lire à voix haute",
+        "stopReading": "Arrêter la lecture",
         "copy": "Copier",
         "copyLink": "Copier le lien",
         "fork": "Bifurquer",

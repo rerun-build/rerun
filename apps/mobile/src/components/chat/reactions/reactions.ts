@@ -11,4 +11,4 @@ export function withReactions(message: UIMessage, reactions: MessageReaction[]):
 }
 
 // What can be done with a message, in the order its menu lists them.
-export type MessageAction = 'reply' | 'copy' | 'select' | 'share' | 'edit' | 'regenerate' | 'copyLink' | 'fork' | 'delete'
+export type MessageAction = 'reply' | 'copy' | 'select' | 'share' | 'edit' | 'regenerate' | 'readAloud' | 'stopReading' | 'copyLink' | 'fork' | 'delete'

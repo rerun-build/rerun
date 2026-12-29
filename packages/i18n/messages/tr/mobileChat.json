@@ -416,6 +416,8 @@
         "reply": "Yanıtla",
         "edit": "Düzenle",
         "regenerate": "Yeniden oluştur",
+        "readAloud": "Sesli oku",
+        "stopReading": "Okumayı durdur",
         "copy": "Kopyala",
         "copyLink": "Bağlantıyı kopyala",
         "fork": "Dallandır",

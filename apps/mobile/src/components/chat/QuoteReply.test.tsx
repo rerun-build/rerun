@@ -20,6 +20,8 @@ const quoteReply = () => {
 
 const pressing = (messageId: string, text: string) => ({ side: 'assistant' as const, read: () => ({ messageId, text }) })
 
+jest.mock('@/call/read-aloud', () => ({ readAloud: jest.fn(), stopReading: jest.fn(), useReadingMessageId: () => null }))
+
 describe('useQuoteReply, a long press on a bubble', () => {
     it('quotes the bubble under the finger, not the rest of the answer', async () => {
         const { hook, focusComposer } = quoteReply()
@@ -78,21 +80,21 @@ describe('useMessageActions, the Reply action', () => {
         const quote = jest.fn()
         const { result } = await actionsWith(() => quote)
         const menu = result.current.menuOf(answer)
-        expect(menu.actions).toEqual(['reply', 'copy', 'select', 'share', 'regenerate', 'copyLink', 'fork', 'delete'])
+        expect(menu.actions).toEqual(['reply', 'copy', 'select', 'share', 'regenerate', 'readAloud', 'copyLink', 'fork', 'delete'])
         await act(async () => menu.run('reply'))
         expect(quote).toHaveBeenCalledTimes(1)
     })
 
     it('is left out when the press landed on nothing quotable', async () => {
         const { result } = await actionsWith(() => null)
-        expect(result.current.menuOf(answer).actions).toEqual(['copy', 'select', 'share', 'regenerate', 'copyLink', 'fork', 'delete'])
+        expect(result.current.menuOf(answer).actions).toEqual(['copy', 'select', 'share', 'regenerate', 'readAloud', 'copyLink', 'fork', 'delete'])
     })
 
     it('quotes a bubble of the Chief of Staff too, beside reading and passing on its words, Fork and Delete', async () => {
         const quote = jest.fn()
         const { result } = await actionsWith(() => quote, true)
         const menu = result.current.menuOf(answer)
-        expect(menu.actions).toEqual(['reply', 'copy', 'select', 'share', 'fork', 'delete'])
+        expect(menu.actions).toEqual(['reply', 'copy', 'select', 'share', 'readAloud', 'fork', 'delete'])
         await act(async () => menu.run('reply'))
         expect(quote).toHaveBeenCalledTimes(1)
     })

@@ -1,12 +1,14 @@
 import { counterpartIn, editableTextOf, engineMessageIdOf, messageEditRefusalOf, messageLinkOf, messageText, replyBounds, toggledReactions, userIndexBefore, type MessageReaction } from '@rerun/contracts'
 import { generateId, type UIMessage } from 'ai'
 import * as Clipboard from 'expo-clipboard'
-import { useTranslations } from 'use-intl'
+import { useLocale, useTranslations } from 'use-intl'
 import { useEffect, useRef, useState } from 'react'
 import { Alert, Share } from 'react-native'
 
 import { ApiError, type Caller } from '@/api/client'
 import { deleteConversationMessage, forkConversationMessage, setMessageReaction } from '@/api/chat'
+import { readCalls } from '@/call/active-call'
+import { readAloud, stopReading, useReadingMessageId } from '@/call/read-aloud'
 import type { ChatEndpoints } from '@/chat/endpoints'
 import { reactionsOf, withReactions, type MessageAction } from '@/components/chat/reactions/reactions'
 import { environment } from '@/config/environment'
@@ -55,6 +57,8 @@ export type MessageActionsOptions = {
 export function useMessageActions({ chat, caller, endpoints, agentId, coworkerName, onEdit, replyTo, onOpenThread, foreman = false, memberId, onSelect }: MessageActionsOptions) {
     const t = useTranslations('mobileChat.messageActions')
     const tFork = useTranslations('mobileChat.fork')
+    const locale = useLocale()
+    const readingId = useReadingMessageId()
     const [editingId, setEditingId] = useState<string | null>(null)
     const live = useRef(chat)
     useEffect(() => {
@@ -199,6 +203,10 @@ export function useMessageActions({ chat, caller, endpoints, agentId, coworkerNa
                 })
             case 'regenerate':
                 return changing(() => void regenerateReply(message.id))
+            case 'readAloud':
+                return void readAloud(caller, message, locale)
+            case 'stopReading':
+                return stopReading()
             case 'copyLink':
                 return void copyLink(message.id)
             case 'fork':
@@ -210,12 +218,12 @@ export function useMessageActions({ chat, caller, endpoints, agentId, coworkerNa
 
     // The menu of a message held down, in its order. Reply quotes the bubble under the finger, read while
     // it is still down. The Chief of Staff's conversation keeps Reply, what reads or passes on its words,
-    // Fork and Delete.
+    // Fork and Delete. A reply is read out loud from here, never during a call, which has the phone's audio.
     const menuOf = useStableCallback((message: UIMessage): MessageMenu => {
         const isUser = message.role === 'user'
         const reply = replyTo?.(message) ?? null
         const canEdit = isUser && !foreman && editableTextOf(message) !== null
-        const actions: MessageAction[] = [...(reply ? (['reply'] as const) : []), 'copy', 'select', 'share', ...(canEdit ? (['edit'] as const) : []), ...(!isUser && !foreman ? (['regenerate'] as const) : []), ...(!foreman ? (['copyLink'] as const) : []), 'fork', 'delete']
+        const actions: MessageAction[] = [...(reply ? (['reply'] as const) : []), 'copy', 'select', 'share', ...(canEdit ? (['edit'] as const) : []), ...(!isUser && !foreman ? (['regenerate'] as const) : []), ...(isUser || readCalls().placed ? [] : [readingId === message.id ? ('stopReading' as const) : ('readAloud' as const)]), ...(!foreman ? (['copyLink'] as const) : []), 'fork', 'delete']
         return { actions, run: action => run(action, message, reply) }
     })
 

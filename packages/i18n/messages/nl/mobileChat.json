@@ -416,6 +416,8 @@
         "reply": "Antwoorden",
         "edit": "Bewerken",
         "regenerate": "Opnieuw genereren",
+        "readAloud": "Voorlezen",
+        "stopReading": "Voorlezen stoppen",
         "copy": "Kopiëren",
         "copyLink": "Link kopiëren",
         "fork": "Afsplitsen",

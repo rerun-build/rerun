@@ -9,6 +9,7 @@ export const ICON_NAMES = [
     'arrow-up',
     'arrow-up-down',
     'arrow-up-right',
+    'audio-waveform',
     'badge-check',
     'bell',
     'bell-dot',

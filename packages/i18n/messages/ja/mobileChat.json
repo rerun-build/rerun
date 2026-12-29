@@ -416,6 +416,8 @@
         "reply": "返信",
         "edit": "編集",
         "regenerate": "再生成",
+        "readAloud": "読み上げる",
+        "stopReading": "読み上げを停止",
         "copy": "コピー",
         "copyLink": "リンクをコピー",
         "fork": "フォーク",

@@ -416,6 +416,8 @@
         "reply": "Trả lời",
         "edit": "Sửa",
         "regenerate": "Tạo lại",
+        "readAloud": "Đọc to",
+        "stopReading": "Dừng đọc",
         "copy": "Sao chép",
         "copyLink": "Sao chép liên kết",
         "fork": "Tách nhánh",
