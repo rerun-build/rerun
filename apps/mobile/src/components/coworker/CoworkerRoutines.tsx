@@ -1,4 +1,4 @@
-import type { RoutineView } from '@rerun/contracts'
+import { validTimeZone, type RoutineView } from '@rerun/contracts'
 import { fullDateTime } from '@rerun/i18n/format'
 import { Fragment } from 'react'
 import { View } from 'react-native'
@@ -22,7 +22,7 @@ export const routineKey = (routine: Pick<RoutineView, 'kind' | 'slug'>) => `${ro
 export function whenOf(routine: RoutineView): string {
     if (routine.cronLabel) return routine.cronLabel
     const t = translatorFor('mobileCoworker')
-    if (routine.runAt) return t('routines.once', { date: fullDateTime(routine.runAt, currentLocale()) })
+    if (routine.runAt) return t('routines.once', { date: fullDateTime(routine.runAt, currentLocale(), validTimeZone(routine.timezone)) })
     return routine.kind === 'trigger' ? t('routines.webhook') : ''
 }
 

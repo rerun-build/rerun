@@ -68,12 +68,16 @@ type MenuOption<T extends string> = { value: T; label: string }
 type SettingsRowProps = {
     label: string
     value?: string
+    // How many lines a long value may take.
+    valueLines?: number
     // Drawn just before the value, a provider's logo before its model.
     valueIcon?: ReactNode
     // The value is still on its way: a placeholder holds its place.
     loading?: boolean
     icon?: IconName
     accessory?: 'external' | 'chevron'
+    // A control drawn in the place of the value.
+    trailing?: ReactNode
     // A choice of two or three values: its value and ⌃⌄ open the system menu in place.
     menu?: { options: MenuOption<string>[]; selected: string; onPick: (value: string) => void }
     tone?: 'default' | 'warning' | 'destructive'
@@ -91,11 +95,11 @@ function RowIcon({ name, color }: { name: IconName; color: string }) {
     return <Icon name={name} size={ROW_ICON} color={color} />
 }
 
-export function SettingsRow({ label, value, valueIcon, loading, icon, accessory, menu, tone = 'default', disabled, onPress, testID }: SettingsRowProps) {
+export function SettingsRow({ label, value, valueLines = 1, valueIcon, loading, icon, accessory, trailing, menu, tone = 'default', disabled, onPress, testID }: SettingsRowProps) {
     const theme = useTheme()
     const trailingSymbol: IconName | null = accessory === 'external' ? 'arrow-up-right' : accessory === 'chevron' ? 'chevron-right' : null
     const valueText = (
-        <AppText variant="body" tone="muted" numberOfLines={1} style={[LABEL, { flexShrink: 1, textAlign: 'right' }]}>
+        <AppText variant="body" tone="muted" numberOfLines={valueLines} style={[LABEL, { flexShrink: 1, textAlign: 'right' }]}>
             {value}
         </AppText>
     )
@@ -124,6 +128,7 @@ export function SettingsRow({ label, value, valueIcon, loading, icon, accessory,
             {icon && <RowIcon name={icon} color={tone === 'destructive' ? theme.destructive : tone === 'warning' ? theme.warning : theme.foreground} />}
             {label17}
             <View style={{ flex: 1 }} />
+            {trailing}
             {loading ? (
                 <Skeleton style={{ width: 72, height: 14 }} />
             ) : value && valueIcon ? (
