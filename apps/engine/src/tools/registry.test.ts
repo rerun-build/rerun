@@ -1,4 +1,5 @@
 import { registryState as state, resetRegistryState } from './__fixtures__/registry-mocks.js'
+import { ctxWith, namesOf } from './__fixtures__/registry-ctx.js'
 import { runTool } from './__fixtures__/run-tool.js'
 
 const { beforeEach, describe, expect, it } = await import('vitest')
@@ -10,25 +11,10 @@ const { sentToolNames } = await import('./held-search.js')
 const { MAX_SENT_TOOLS, TOOL_CALL_TOOL, TOOL_SEARCH_TOOL, heldToolsOf } = await import('./tool-search.js')
 const { asSchema, dynamicTool, jsonSchema } = await import('ai')
 const { toolCatalog } = await import('./catalog.js')
-const { agentConfigSchema } = await import('../agents/types.js')
 const { grokSearchFetch, resetGrokSearchRefusalsForTests } = await import('../agents/grok-search.js')
 const { TOOL_RESULT_CHAR_LIMIT, TOOL_RESULT_READ_TOOL } = await import('./builtin/tool-result-file.js')
 
-const quiet = { warn() {}, info() {}, error() {}, debug() {} }
 const familyTools = Object.fromEntries(toolCatalog().map(f => [f.family, f.tools.map(t => t.name)]))
-
-type ConfigInput = Record<string, unknown>
-
-function ctxWith(config: ConfigInput = {}, extra: Record<string, unknown> = {}, install = '') {
-    const agent = { id: 'reg-agent', config: agentConfigSchema.parse({ name: 'reg', ...config }), soul: '', install, env: {}, resolved: { provider: 'rerun', model: 'rerun-max', connection: null } }
-    return { agent, sessionId: 's', logger: quiet, provider: 'rerun', model: 'rerun-max', turnOrder: 'message-first', ...extra } as any
-}
-
-async function namesOf(ctx: ReturnType<typeof ctxWith>): Promise<string[]> {
-    const { tools, close } = await buildTools(ctx)
-    await close()
-    return Object.keys(tools)
-}
 
 beforeEach(resetRegistryState)
 
@@ -179,7 +165,7 @@ describe('buildTools', () => {
         await grokSearchFetch('refused', refusing)('https://cli-chat-proxy.grok.com/v1/responses', { method: 'POST', body: '{}' })
         const onGrok = (connectionId: string) => {
             const ctx = ctxWith({}, { provider: 'grok' })
-            ctx.agent.resolved = { provider: 'grok', model: 'grok-4.7', connection: { id: connectionId } }
+            ctx.agent.resolved = { provider: 'grok', model: 'grok-4.7', connection: { id: connectionId } } as typeof ctx.agent.resolved
             return ctx
         }
         expect(await namesOf(onGrok('refused'))).toContain('web_search')
@@ -371,7 +357,7 @@ describe('buildTools', () => {
     })
 
     describe('own tools on demand', () => {
-        const HELD_GROUPS = ['skillWriting', 'self', 'schedule', 'trigger', 'delegate', 'aiProviders', 'browser', 'vision', 'notify', 'hub', 'threads']
+        const HELD_GROUPS = ['capabilities', 'skillWriting', 'self', 'schedule', 'trigger', 'delegate', 'aiProviders', 'browser', 'vision', 'notify', 'hub', 'threads']
         const THREAD_TOOLS = ['rerun_hub_list_threads', 'rerun_hub_show_conversations', 'rerun_hub_read_thread', 'rerun_hub_archive_thread']
         // The Chief of Staff has no thread tool of its own: it reads conversations with read_conversation.
         const FOREMAN_HELD_GROUPS = HELD_GROUPS.filter(group => group !== 'threads')
@@ -381,7 +367,7 @@ describe('buildTools', () => {
             const { tools, heldBackTools, close } = await buildTools(ctxWith())
             await close()
             expect(heldBackTools?.map(group => group.name)).toEqual(HELD_GROUPS)
-            for (const group of heldBackTools!.filter(group => group.name !== 'skillWriting' && group.name !== 'threads')) {
+            for (const group of heldBackTools!.filter(group => group.name !== 'skillWriting' && group.name !== 'threads' && group.name !== 'capabilities')) {
                 const expected = group.name === 'hub' ? familyTools.hub.filter(name => !THREAD_TOOLS.includes(name)) : familyTools[group.name]
                 expect(group.tools.map(held => held.name).sort(), group.name).toEqual([...expected].sort())
                 expect(group.description, group.name).toBe(toolCatalog().find(family => family.family === group.name)?.description)
@@ -416,6 +402,7 @@ describe('buildTools', () => {
             const { tools, heldBackTools, close } = await buildTools(ctxWith(noFamilyOnDemand))
             await close()
             expect(heldBackTools).toBeUndefined()
+            expect(tools).toHaveProperty('my_capabilities')
             expect(tools).not.toHaveProperty(TOOL_SEARCH_TOOL)
             expect(tools).not.toHaveProperty(TOOL_CALL_TOOL)
         })
@@ -494,7 +481,7 @@ describe('buildTools', () => {
                 { name: 'vault', description: 'The Vault.', tools: ['list_vault', 'add_vault_entry', 'attach_vault_entry', 'detach_vault_entry', 'share_vault_entry', 'rename_vault_entry', 'delete_vault_entry'] },
             ]
             const spec = (name: string, kind: 'hub' | 'intent') => ({ name, description: `The ${name} tool.`, inputSchema: { type: 'object', properties: { id: { type: 'string' } } }, kind, serial: false })
-            const chiefOfStaff = (toolsOnDemand: unknown = GROUPS, extra: Record<string, unknown> = {}) => {
+            const chiefOfStaff = (toolsOnDemand: typeof GROUPS | null = GROUPS, extra: Record<string, unknown> = {}) => {
                 const ctx = ctxWith({ kind: 'foreman' }, { provider: 'custom', callTargets: [{ id: 'peer', name: 'Peer' }], teamRequests: true, ...extra })
                 ctx.agent.brief = { instructions: 'Run the team.', tools: [...HUB_TOOLS.map(name => spec(name, 'hub')), ...BOARD_GESTURES.map(name => spec(name, 'intent'))], ...(toolsOnDemand ? { toolsOnDemand } : {}) }
                 return ctx

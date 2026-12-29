@@ -2,8 +2,9 @@ import { listBrainSkillSummariesFor, listUsableSkillSummaries } from './brain.js
 
 const MORE_IN_BRAIN = 'The company Brain holds skills you do not use yet: when none of yours fits a task, look with skill_brain_list and join one with skill_brain_join before writing your own.'
 
-export async function buildSkillIndex(agentId: string): Promise<string> {
-    const [skills, unused] = await Promise.all([listUsableSkillSummaries(agentId), listBrainSkillSummariesFor(agentId, false)])
+// `offersBrain` is false for a coworker whose skill writing is off: it cannot join a skill of the Brain.
+export async function buildSkillIndex(agentId: string, { offersBrain = true }: { offersBrain?: boolean } = {}): Promise<string> {
+    const [skills, unused] = await Promise.all([listUsableSkillSummaries(agentId), offersBrain ? listBrainSkillSummariesFor(agentId, false) : []])
     const taken = new Set(skills.map(s => s.slug))
     const more = unused.some(s => !taken.has(s.slug)) ? MORE_IN_BRAIN : ''
     if (skills.length === 0) return more

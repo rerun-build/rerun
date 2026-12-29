@@ -31,6 +31,15 @@ import { skillDir, workspaceDir } from '../../config/paths.js'
 import { connectorSkillOwners } from '../../services/registry.js'
 import type { RunContext } from '../../runtime/context.js'
 
+// What a coworker keeps with `skillWriting` off. Every other skill tool, skill_propose included,
+// creates, changes, shares, joins or deletes a skill, and so does any new one until it is listed here.
+// Listing the Brain goes with joining it: joining writes who uses the skill, in the Brain.
+export const SKILL_READING_TOOL_NAMES: ReadonlySet<string> = new Set(['skill_list', 'skill_read', 'skill_read_file'])
+
+export function onlySkillReading(tools: ToolSet): ToolSet {
+    return Object.fromEntries(Object.entries(tools).filter(([name]) => SKILL_READING_TOOL_NAMES.has(name)))
+}
+
 export function skillTools(ctx: RunContext): ToolSet {
     const id = ctx.agent.id
     const author = `agent:${ctx.agent.config?.name ?? id}`

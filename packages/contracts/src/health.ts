@@ -229,6 +229,10 @@ export const ENGINE_CAPABILITY_BOX_ROUTES = 'agent.boxRoutes'
 // PATCH without a word, so the hub only offers the read-only preset to a box that lists this.
 export const ENGINE_CAPABILITY_READ_ONLY = 'agent.readOnly'
 
+// An agent's config keeps `skillWriting`, and with it off its runs only read their skills. An older
+// engine drops the field from a PATCH without a word and keeps every skill tool.
+export const ENGINE_CAPABILITY_SKILL_WRITING = 'agent.skillWriting'
+
 // A conversation that opens on COWORKER_INTRO_MARKER has the coworker introduce itself and ask what it
 // should do. An older engine reads the marker as a message and answers it, so the hub sends it only here.
 export const ENGINE_CAPABILITY_COWORKER_INTRO = 'agent.coworkerIntro'

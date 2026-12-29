@@ -7,6 +7,10 @@ const SKILL_PROPOSAL_REMINDER = 'A rule the user gives you for how future work s
 const WHERE_IT_BELONGS_NOTE =
     'Before you write anything down, decide where it belongs. Anything that says how the work is done — a procedure, a workflow, an output format, a calibre or a length target, a naming or style convention, a rule for a recurring task, a correction of something you produced — belongs in a skill, and editing the skill that already covers it comes before creating a new one. memory_write is the fallback for what no skill governs: standalone facts and standing preferences. The same rule never lives in both places, so once it is in a skill, delete the memory that held it with memory_delete.'
 
+// With skill writing off, the memory is the only place a standing rule can still be kept.
+const SKILLS_READ_ONLY_MEMORY_NOTE =
+    'You only read your skills: a rule the user gives you for how future work should be done is kept with memory_write, unless a skill you follow already covers it, and never left behind a bare "noted".'
+
 const MISFILED_PROCEDURE_NOTE =
     'A procedure sitting in your memory is misfiled: when you are asked whether something is saved and the only trace is a memory holding a rule about how to work, say so and move it into the skill instead of calling it saved.'
 
@@ -32,11 +36,15 @@ const foremanOperatingNotes = (callAgent: boolean, coworkerSchedules: boolean, r
 const CHECKIN_OPERATING_NOTES =
     'This run is a check-in: you woke up on your own and nobody is reading as you work. Every tool you hold here reads: there is no shell, no sub-coworker, no call to a coworker, no card that asks someone, and nothing that creates, changes, sends or deletes anything. Do not try to work around that, and never say you did something you could only suggest. Read only what your decision needs, and keep the run short.'
 
-export const operatingNotesSection: PromptSection = ({ kind, tools, learns, callAgent, heldTools }) => {
+function whereItBelongsNote(writesSkills: boolean): string {
+    return writesSkills ? `${WHERE_IT_BELONGS_NOTE} ${MISFILED_PROCEDURE_NOTE}` : SKILLS_READ_ONLY_MEMORY_NOTE
+}
+
+export const operatingNotesSection: PromptSection = ({ kind, agent, tools, learns, callAgent, heldTools }) => {
     if (kind === 'checkin') return section('operating_notes', CHECKIN_OPERATING_NOTES)
-    const skillProposal = tools.skills && learns ? SKILL_PROPOSAL_REMINDER : ''
-    const skillsAndMemory = tools.skills && tools.memory
-    const whereItBelongs = skillsAndMemory ? `${WHERE_IT_BELONGS_NOTE} ${MISFILED_PROCEDURE_NOTE}` : ''
+    const writesSkills = tools.skills && agent.config.skillWriting
+    const skillProposal = writesSkills && learns ? SKILL_PROPOSAL_REMINDER : ''
+    const whereItBelongs = tools.skills && tools.memory ? whereItBelongsNote(writesSkills) : ''
     if (kind === 'foreman') return section('operating_notes', [foremanOperatingNotes(callAgent, heldTools.some(group => group.name === 'coworker_schedules'), boxHasRoutines()), skillProposal, whereItBelongs].filter(Boolean).join(' '))
     return section('operating_notes', [OPERATING_NOTES, tools.hub ? PUBLISH_NOTE : '', skillProposal, whereItBelongs].filter(Boolean).join(' '))
 }

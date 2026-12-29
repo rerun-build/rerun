@@ -116,6 +116,16 @@ describe('agentToolCatalog', () => {
         expect(agentToolCatalog(agentConfigSchema.parse({ name: 'x' })).filter(f => !f.enabled).map(f => f.family)).toEqual(['createAgent'])
     })
 
+    it('lists only the tools that read a skill with skill writing off, Skills itself staying on', () => {
+        const skills = agentToolCatalog(agentConfigSchema.parse({ name: 'x', skillWriting: false })).find(f => f.family === 'skills')
+        expect(skills?.enabled).toBe(true)
+        expect(skills?.tools.map(t => t.name).sort()).toEqual(['skill_list', 'skill_read', 'skill_read_file'])
+    })
+
+    it('reads skill writing on in a config written before it existed', () => {
+        expect(agentConfigSchema.parse({ name: 'x' }).skillWriting).toBe(true)
+    })
+
     it('follows each tool switch one by one', () => {
         const allOn = Object.fromEntries(TOOL_KEYS.map(key => [key, true]))
         for (const key of TOOL_KEYS) {
@@ -139,5 +149,18 @@ describe('switchedOffFamilies', () => {
 
     it('names self-improvement a person switched off before the call', () => {
         expect(switchedOffFamilies(config, { heldSelfImprovement: false }).map(f => f.name)).toEqual(['shell', 'self-improvement'])
+    })
+})
+
+describe('switchedOffFamilies with skill writing off', () => {
+    it('names skill writing and its tools, never the ones that read a skill', () => {
+        const off = switchedOffFamilies(agentConfigSchema.parse({ name: 'x', skillWriting: false }))
+        expect(off.map(f => f.name)).toEqual(['skill writing'])
+        expect(off[0].tools).toEqual(expect.arrayContaining(['skill_create', 'skill_edit', 'skill_update', 'skill_delete', 'skill_write_file', 'skill_delete_file', 'skill_import', 'skill_share', 'skill_brain_join', 'skill_brain_list', 'skill_propose']))
+        expect(off[0].tools).not.toEqual(expect.arrayContaining(['skill_read']))
+    })
+
+    it('names Skills alone when the whole family is off', () => {
+        expect(switchedOffFamilies(agentConfigSchema.parse({ name: 'x', skillWriting: false, tools: { skills: false } })).map(f => f.name)).toEqual(['skills'])
     })
 })

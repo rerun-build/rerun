@@ -10,7 +10,7 @@ function skillCaptureNote({ hasSkills }: { hasSkills: boolean }): string {
     ].join('\n\n')
 }
 
-export const skillsSection: PromptSection = ({ tools, learns, skillIndex }) => {
-    const capture = tools.skills && learns ? skillCaptureNote({ hasSkills: Boolean(skillIndex) }) : ''
+export const skillsSection: PromptSection = ({ agent, tools, learns, skillIndex }) => {
+    const capture = tools.skills && agent.config.skillWriting && learns ? skillCaptureNote({ hasSkills: Boolean(skillIndex) }) : ''
     return section('skills', [skillIndex, capture].filter(Boolean).join('\n\n'))
 }

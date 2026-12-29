@@ -7,7 +7,7 @@ import { memoryTools } from './builtin/memory.js'
 import { dbTools } from './builtin/db.js'
 import { sharedDbTools } from './builtin/shared-db.js'
 import { brainTools } from './builtin/brain.js'
-import { skillTools } from './builtin/skills.js'
+import { SKILL_READING_TOOL_NAMES, skillTools } from './builtin/skills.js'
 import { skillProposeTool } from './builtin/skill-propose.js'
 import { selfTools } from './builtin/self.js'
 import { scheduleTools } from './builtin/schedule.js'
@@ -113,11 +113,22 @@ export function toolCatalog(): FamilyInfo[] {
     return shownFamilies().map(def => ({ family: def.family, description: productText(def.description), tools: toolsOf(def) }))
 }
 
-// What the agent's runs get: a read-only agent's families as it holds them, its file tools reading only.
+// A skill tool that writes, which a coworker with its skill writing off goes without.
+const writesSkills = (family: CapabilityKey, name: string): boolean => family === 'skills' && !SKILL_READING_TOOL_NAMES.has(name)
+
+// What the agent's runs get: a read-only agent's families as it holds them, its file tools reading only,
+// and its skills only read with its skill writing off.
 export function agentToolCatalog(config: AgentConfig): AgentFamilyInfo[] {
     const held = runToolsConfig(config)
-    return shownFamilies().map(def => ({ family: def.family, description: productText(def.description), enabled: def.enabled(held), tools: toolsOf(def).filter(info => !(held.readOnly && isWritingTool(info.name))) }))
+    const kept = (family: CapabilityKey, name: string): boolean => !(held.readOnly && isWritingTool(name)) && (held.skillWriting || !writesSkills(family, name))
+    return shownFamilies().map(def => ({ family: def.family, description: productText(def.description), enabled: def.enabled(held), tools: toolsOf(def).filter(info => kept(def.family, info.name)) }))
 }
+
+// How the prompt and a refused call name the writing half of Skills, switched off on its own.
+export const SKILL_WRITING_NAME = 'skill writing'
+
+// How the prompt and the coworker's own read of its settings name a family.
+export const familyName = (family: CapabilityKey): string => (family === 'self' ? 'self-improvement' : family)
 
 export type SwitchedOffFamily = { family: CapabilityKey; name: string; tools: string[] }
 
@@ -129,8 +140,12 @@ export function switchedOffFamilies(config: AgentConfig, { heldSelfImprovement =
     if (config.ephemeral) return []
     const base = runToolsConfig({ ...introspectionCtx.agent.config, readOnly: config.readOnly })
     const held = runToolsConfig(config)
-    return shownFamilies()
+    const shown = shownFamilies()
+    const off = shown
         .filter(def => !(heldSelfImprovement && def.family === 'self'))
         .filter(def => def.enabled(base) && !def.enabled(held))
-        .map(def => ({ family: def.family, name: def.family === 'self' ? 'self-improvement' : def.family, tools: toolsOf(def).map(info => info.name) }))
+        .map(def => ({ family: def.family, name: familyName(def.family), tools: toolsOf(def).map(info => info.name) }))
+    const skills = shown.find(def => def.family === 'skills')
+    if (!skills || !skills.enabled(held) || held.skillWriting) return off
+    return [...off, { family: 'skills', name: SKILL_WRITING_NAME, tools: toolsOf(skills).map(info => info.name).filter(name => writesSkills('skills', name)) }]
 }

@@ -151,6 +151,8 @@ describe('Brain skill audience', () => {
         expect(await summaries('assistant')).toContain('planning-qc')
         expect(await summaries('ivy')).not.toContain('planning-qc')
         expect(await buildSkillIndex('ivy')).toContain('skill_brain_list')
+        // RER-1631: a coworker that only reads its skills cannot join one of the Brain.
+        expect(await buildSkillIndex('ivy', { offersBrain: false })).not.toContain('skill_brain_list')
         expect(await buildSkillIndex('beck')).toContain('Planning QC (slug: planning-qc)')
     })
 

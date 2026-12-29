@@ -82,7 +82,7 @@ export async function readPromptContext(kind: PromptKind, { agent, trigger, prov
     const read = <T>(sectionName: string, wanted: boolean, work: () => Promise<T>, fallback: T): Promise<T> => (wanted ? readOrLeaveOut(sectionName, agent.id, work(), fallback) : Promise.resolve(fallback))
 
     const [skillIndex, scheduleIndex, triggerIndex, memoryIndex, mcpIndex, dbSchema, sharedDbSchema, brain, held, paidDataShown, computers, computerLink, members] = await Promise.all([
-        read('skills', tools.skills, () => buildSkillIndex(agent.id), ''),
+        read('skills', tools.skills, () => buildSkillIndex(agent.id, { offersBrain: agent.config.skillWriting }), ''),
         read('scheduled_tasks', tools.schedule && boxHasRoutines(), () => buildScheduleIndex(agent.id), ''),
         read('webhook_triggers', !checkin && tools.trigger && boxHasTriggers(), () => buildTriggerIndex(agent.id), ''),
         read('memory_index', tools.memory, () => buildMemoryIndex(agent.id), ''),

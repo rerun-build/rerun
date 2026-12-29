@@ -36,7 +36,7 @@ function turnClosers(agent: LoadedAgent, tools: LoadedAgent['config']['tools'], 
     }
     return {
         cards: HITL_TOOL_NAMES.filter(name => offered[name]),
-        skillPropose: tools.skills && learns,
+        skillPropose: tools.skills && agent.config.skillWriting && learns,
     }
 }
 

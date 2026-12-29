@@ -249,6 +249,9 @@ export const agentConfigSchema = z.object({
     // Set when the user picks "Always allow" on a spend approval: paid data then runs without asking
     // again, which is what lets a delegate spend credit with nobody watching.
     paidDataAlwaysAllow: z.boolean().default(false),
+    // With `tools.skills` on: off, it reads its skills and their files but creates, changes, shares,
+    // joins, proposes and deletes none.
+    skillWriting: z.boolean().default(true),
     // The one member who answers its approval cards, by hub user id. The hub writes the name for the
     // prompt and shows the card to that member only; null leaves them to whoever is in the chat.
     approver: approverSchema.nullable().default(null),

@@ -2760,6 +2760,10 @@
                                                             },
                                                             "type": "object"
                                                         },
+                                                        "skillWriting": {
+                                                            "default": true,
+                                                            "type": "boolean"
+                                                        },
                                                         "smartRouting": {
                                                             "default": false,
                                                             "type": "boolean"

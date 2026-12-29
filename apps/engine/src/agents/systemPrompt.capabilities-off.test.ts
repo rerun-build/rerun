@@ -115,4 +115,36 @@ describe('buildSystemPrompt capabilities a person switched off', () => {
         expect(off).toContain('so their tools are not in this run: self-improvement.')
         expect(off).not.toContain('Another coworker started this run')
     })
+
+    // RER-1631: Skills stays on, its writing half is off.
+    it('names skill writing, keeps the skills to read, and drops the proposal of a skill', async () => {
+        const prompt = await buildSystemPrompt(agentWith({ skillWriting: false }))
+        const off = offSection(prompt)
+
+        expect(off).toContain('so their tools are not in this run: skill writing.')
+        expect(off).toContain('You still read your skills and their files with skill_list, skill_read and skill_read_file')
+        expect(prompt).not.toContain('skill_propose')
+    })
+
+    it('keeps a standing rule in memory, never in a skill nor a proposal, once skill writing is off', async () => {
+        const prompt = await buildSystemPrompt(agentWith({ skillWriting: false }))
+        const notes = prompt.match(/<operating_notes>[\s\S]*?<\/operating_notes>/)?.[0] ?? ''
+
+        expect(notes).toContain('You only read your skills: a rule the user gives you for how future work should be done is kept with memory_write')
+        expect(notes).not.toContain('skill proposal')
+        expect(notes).not.toContain('belongs in a skill')
+    })
+
+    it('leaves skills out of what a read-only coworker with skill writing off still changes', async () => {
+        const prompt = await buildSystemPrompt(agentWith({ readOnly: true, skillWriting: false }))
+
+        expect(prompt).toContain('you change nothing outside your own memory:')
+        expect(offSection(prompt)).toContain('not in this run: skill writing.')
+    })
+
+    it('does not tell a coworker another one called that it cannot propose skills when it never could', async () => {
+        const off = offSection(await buildSystemPrompt(agentWith({ skillWriting: false, selfImprovement: { enabled: false } }), calledBy))
+
+        expect(off).toContain('so you cannot change your soul or install tools in it.')
+    })
 })
