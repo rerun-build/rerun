@@ -112,7 +112,10 @@
         "removeConfirmBody": "Mọi coworker đang dùng sẽ mất nó.",
         "failed": "Không lưu được thay đổi",
         "posting": "Đăng bài",
-        "askBeforePosting": "Hỏi trước khi đăng"
+        "askBeforePosting": "Hỏi trước khi đăng",
+        "value": "Giá trị",
+        "replace": "Thay thế",
+        "replaced": "Đã thay thế"
     },
     "driveAccess": {
         "title": "Quyền truy cập",

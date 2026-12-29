@@ -112,7 +112,10 @@
         "removeConfirmBody": "Every coworker using it loses it.",
         "failed": "Could not save the change",
         "posting": "Posting",
-        "askBeforePosting": "Ask before posting"
+        "askBeforePosting": "Ask before posting",
+        "value": "Value",
+        "replace": "Replace",
+        "replaced": "Replaced"
     },
     "driveAccess": {
         "title": "Access",

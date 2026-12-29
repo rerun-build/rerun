@@ -27,6 +27,11 @@ export async function keyVaultEntry(caller: Caller, itemId: string, values: Reco
     return hub(mobileApi.configureVaultEntry, { ...caller, params: { id: itemId }, body: { values, authMethodId } })
 }
 
+// New values for the variables of a secret: its name and the coworkers holding it stay.
+export async function replaceVaultValues(caller: Caller, itemId: string, values: Record<string, string>): Promise<void> {
+    await hub(mobileApi.replaceVaultValues, { ...caller, params: { id: itemId }, body: { values } })
+}
+
 export async function connectVaultEntry(caller: Caller, itemId: string): Promise<ConnectTarget> {
     return hub(mobileApi.connectVaultEntry, { ...caller, params: { id: itemId } })
 }

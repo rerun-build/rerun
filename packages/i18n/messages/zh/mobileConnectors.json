@@ -112,7 +112,10 @@
         "removeConfirmBody": "所有正在使用它的同事都将失去它。",
         "failed": "无法保存更改",
         "posting": "发帖",
-        "askBeforePosting": "发帖前询问"
+        "askBeforePosting": "发帖前询问",
+        "value": "值",
+        "replace": "替换",
+        "replaced": "已替换"
     },
     "driveAccess": {
         "title": "访问权限",

@@ -112,7 +112,10 @@
         "removeConfirmBody": "Alle coworkers raken hem kwijt.",
         "failed": "Opslaan mislukt",
         "posting": "Posten",
-        "askBeforePosting": "Vraag voor het posten"
+        "askBeforePosting": "Vraag voor het posten",
+        "value": "Waarde",
+        "replace": "Vervangen",
+        "replaced": "Vervangen"
     },
     "driveAccess": {
         "title": "Toegang",

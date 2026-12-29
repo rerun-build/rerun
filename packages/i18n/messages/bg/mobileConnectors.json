@@ -112,7 +112,10 @@
         "removeConfirmBody": "Всеки колега, който го ползва, го губи.",
         "failed": "Промяната не можа да се запази",
         "posting": "Публикуване",
-        "askBeforePosting": "Питане преди публикуване"
+        "askBeforePosting": "Питане преди публикуване",
+        "value": "Стойност",
+        "replace": "Замяна",
+        "replaced": "Заменено"
     },
     "driveAccess": {
         "title": "Достъп",

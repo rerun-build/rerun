@@ -112,7 +112,10 @@
         "removeConfirmBody": "Колеги втратять доступ.",
         "failed": "Не вдалося зберегти",
         "posting": "Публікації",
-        "askBeforePosting": "Питати перед публікацією"
+        "askBeforePosting": "Питати перед публікацією",
+        "value": "Значення",
+        "replace": "Замінити",
+        "replaced": "Замінено"
     },
     "driveAccess": {
         "title": "Доступ",

@@ -69,11 +69,17 @@ export function ReconnectButton({ connector, onPress, busy = false }: { connecto
     )
 }
 
-function OtherRow({ entry, usedBy }: { entry: WorkspaceVaultEntry; usedBy: string }) {
+// A secret opens its entry, where its value is replaced; a server or an API is read here and changed on the web.
+function OtherRow({ entry, usedBy, onOpen }: { entry: WorkspaceVaultEntry; usedBy: string; onOpen?: () => void }) {
     const theme = useTheme()
     const t = useTranslations('mobileConnectors.connected')
     return (
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 64, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm }}>
+        <Pressable
+            onPress={onOpen}
+            disabled={!onOpen}
+            accessibilityRole={onOpen ? 'button' : undefined}
+            style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 64, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm, backgroundColor: pressed ? theme.muted : 'transparent' })}
+        >
             <View style={{ width: 40, height: 40, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.muted }}>
                 <Icon name={entry.api ? 'globe' : entry.kind === 'secret' ? 'key' : 'server'} size={19} color={theme.foreground} />
             </View>
@@ -85,7 +91,8 @@ function OtherRow({ entry, usedBy }: { entry: WorkspaceVaultEntry; usedBy: strin
                     {`${entry.api ? t('api') : entry.kind === 'secret' ? t('secret') : t('server')} · ${usedBy}`}
                 </AppText>
             </View>
-        </View>
+            {onOpen && <Icon name="chevron-right" size={14} color={theme.mutedForeground} />}
+        </Pressable>
     )
 }
 
@@ -101,7 +108,7 @@ type VaultConnectedProps = {
 }
 
 // "Connected" from the menu: the whole Vault. What lost its sign-in first, then the apps (the ones
-// waiting for their first sign-in say so), then the servers and keys, read here and added on the web.
+// waiting for their first sign-in say so), then the servers and keys, added on the web: a key opens its entry.
 export function VaultConnected({ vault, catalog, reconnecting, onEntry, onReconnect, onConnect, onWeb, onBrowse }: VaultConnectedProps) {
     const theme = useTheme()
     const t = useTranslations('mobileConnectors')
@@ -147,7 +154,7 @@ export function VaultConnected({ vault, catalog, reconnecting, onEntry, onReconn
                         {others.map((entry, index) => (
                             <Fragment key={entry.id}>
                                 {index > 0 && <Separator inset={ROW_INSET} />}
-                                <OtherRow entry={entry} usedBy={usedBy(entry)} />
+                                <OtherRow entry={entry} usedBy={usedBy(entry)} onOpen={entry.kind === 'secret' && !entry.api ? () => onEntry(entry) : undefined} />
                             </Fragment>
                         ))}
                     </Card>

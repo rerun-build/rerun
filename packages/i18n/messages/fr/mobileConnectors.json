@@ -112,7 +112,10 @@
         "removeConfirmBody": "Tous les coworkers qui l’utilisent la perdent.",
         "failed": "Échec de l’enregistrement",
         "posting": "Publication",
-        "askBeforePosting": "Demander avant de publier"
+        "askBeforePosting": "Demander avant de publier",
+        "value": "Valeur",
+        "replace": "Remplacer",
+        "replaced": "Remplacé"
     },
     "driveAccess": {
         "title": "Accès",

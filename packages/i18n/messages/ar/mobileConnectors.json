@@ -112,7 +112,10 @@
         "removeConfirmBody": "سيفقده كل زميل يستخدمه.",
         "failed": "تعذّر حفظ التغيير",
         "posting": "النشر",
-        "askBeforePosting": "اسأل قبل النشر"
+        "askBeforePosting": "اسأل قبل النشر",
+        "value": "القيمة",
+        "replace": "استبدال",
+        "replaced": "تم الاستبدال"
     },
     "driveAccess": {
         "title": "الوصول",

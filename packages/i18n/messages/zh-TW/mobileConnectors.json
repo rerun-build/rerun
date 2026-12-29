@@ -112,7 +112,10 @@
         "removeConfirmBody": "所有正在使用它的同事都將失去它。",
         "failed": "無法儲存變更",
         "posting": "發文",
-        "askBeforePosting": "發文前先詢問"
+        "askBeforePosting": "發文前先詢問",
+        "value": "值",
+        "replace": "取代",
+        "replaced": "已取代"
     },
     "driveAccess": {
         "title": "存取權限",

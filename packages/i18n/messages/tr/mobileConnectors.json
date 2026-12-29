@@ -112,7 +112,10 @@
         "removeConfirmBody": "Kullanan her coworker erişimini kaybeder.",
         "failed": "Değişiklik kaydedilemedi",
         "posting": "Gönderi paylaşma",
-        "askBeforePosting": "Paylaşmadan önce sor"
+        "askBeforePosting": "Paylaşmadan önce sor",
+        "value": "Değer",
+        "replace": "Değiştir",
+        "replaced": "Değiştirildi"
     },
     "driveAccess": {
         "title": "Erişim",

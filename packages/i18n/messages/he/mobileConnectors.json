@@ -112,7 +112,10 @@
         "removeConfirmBody": "כל עמית שמשתמש בה יאבד אותה.",
         "failed": "השמירה נכשלה",
         "posting": "פרסום",
-        "askBeforePosting": "לשאול לפני פרסום"
+        "askBeforePosting": "לשאול לפני פרסום",
+        "value": "ערך",
+        "replace": "להחליף",
+        "replaced": "הוחלף"
     },
     "driveAccess": {
         "title": "גישה",

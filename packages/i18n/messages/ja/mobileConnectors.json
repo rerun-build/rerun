@@ -112,7 +112,10 @@
         "removeConfirmBody": "使用中のすべてのコワーカーが使えなくなります。",
         "failed": "変更を保存できませんでした",
         "posting": "投稿",
-        "askBeforePosting": "投稿前に確認"
+        "askBeforePosting": "投稿前に確認",
+        "value": "値",
+        "replace": "置き換え",
+        "replaced": "置き換えました"
     },
     "driveAccess": {
         "title": "アクセス",

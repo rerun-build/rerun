@@ -112,7 +112,10 @@
         "removeConfirmBody": "Fiecare coworker care o folosește o pierde.",
         "failed": "Nu s-a putut salva",
         "posting": "Postare",
-        "askBeforePosting": "Întrebați înainte"
+        "askBeforePosting": "Întrebați înainte",
+        "value": "Valoare",
+        "replace": "Înlocuiți",
+        "replaced": "Înlocuit"
     },
     "driveAccess": {
         "title": "Acces",

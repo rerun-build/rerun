@@ -112,7 +112,10 @@
         "removeConfirmBody": "Jeder Coworker, der es nutzt, verliert es.",
         "failed": "Speichern fehlgeschlagen",
         "posting": "Posten",
-        "askBeforePosting": "Vor dem Posten fragen"
+        "askBeforePosting": "Vor dem Posten fragen",
+        "value": "Wert",
+        "replace": "Ersetzen",
+        "replaced": "Ersetzt"
     },
     "driveAccess": {
         "title": "Zugriff",

@@ -112,7 +112,10 @@
         "removeConfirmBody": "Коллеги потеряют доступ.",
         "failed": "Не удалось сохранить",
         "posting": "Публикации",
-        "askBeforePosting": "Спрашивать перед публикацией"
+        "askBeforePosting": "Спрашивать перед публикацией",
+        "value": "Значение",
+        "replace": "Заменить",
+        "replaced": "Заменено"
     },
     "driveAccess": {
         "title": "Доступ",
