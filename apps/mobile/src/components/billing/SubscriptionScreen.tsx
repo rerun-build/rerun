@@ -39,11 +39,12 @@ type SubscriptionScreenProps = {
     onRestore: () => void
     onWeb: () => void
     onAddCredit: (() => void) | null
+    addons?: readonly SubscriptionAddon[]
     onAddon: (addon: SubscriptionAddon) => void
 }
 
 const ADDON_ICONS: Record<SubscriptionAddon, IconName> = { machine: 'cpu', storage: 'database', linkedin: 'user', whatsapp: 'message-circle', slack: 'messages-square', telegram: 'send' }
-const ADDONS: SubscriptionAddon[] = ['machine', 'storage', 'linkedin', 'whatsapp', 'slack', 'telegram']
+export const ADDONS: readonly SubscriptionAddon[] = ['machine', 'storage', 'linkedin', 'whatsapp', 'slack', 'telegram']
 
 // Orange under a quarter of the credit left, red under a tenth, as in the workspace menu of the web.
 const BALANCE_TONES: Record<CreditTone, 'default' | 'warning' | 'destructive'> = { ok: 'default', low: 'warning', critical: 'destructive', out: 'destructive' }
@@ -87,7 +88,7 @@ function PlanSummary({ view }: { view: SubscriptionView }) {
     )
 }
 
-function ListBody({ view, store, webCheckout, onUpgrade, onManage, onRestore, onWeb, onAddCredit, onAddon }: SubscriptionScreenProps & { view: SubscriptionView }) {
+function ListBody({ view, store, webCheckout, onUpgrade, onManage, onRestore, onWeb, onAddCredit, addons = ADDONS, onAddon }: SubscriptionScreenProps & { view: SubscriptionView }) {
     const t = useTranslations('mobileBilling.subscription')
     const locale = useLocale()
     const valueOf = useAddonValue(view)
@@ -130,7 +131,7 @@ function ListBody({ view, store, webCheckout, onUpgrade, onManage, onRestore, on
                 )}
             </Section>
             <Section title={t('options')}>
-                {ADDONS.map((addon, index) => (
+                {addons.map((addon, index) => (
                     <View key={addon}>
                         {index > 0 && <Separator inset={ICON_ROW_INSET} />}
                         <SettingsRow label={t(`addon.${addon}`)} icon={ADDON_ICONS[addon]} value={valueOf(addon) ?? t('off')} accessory="chevron" onPress={() => onAddon(addon)} />

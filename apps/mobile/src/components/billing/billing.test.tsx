@@ -11,6 +11,7 @@ import { ProWelcome } from '@/components/billing/ProWelcome'
 import { PurchaseSheet } from '@/components/billing/PurchaseSheet'
 import { StorePurchaseSheet } from '@/components/billing/StorePurchaseSheet'
 import { SubscriptionScreen, type SubscriptionView } from '@/components/billing/SubscriptionScreen'
+import { SubscriptionSettings } from '@/components/billing/SubscriptionSettings'
 import { TrialNotice, trialDaysLeft, TrialNoticeView } from '@/components/billing/TrialNotice'
 import { NOT_SOLD, SELLING } from '@/store/__fixtures__/store-billing'
 import { palette } from '@/theme/tokens'
@@ -238,6 +239,17 @@ describe('the Subscription page', () => {
         expect(screen.getByText('Trial')).toBeTruthy()
         await fireEvent.press(screen.getByText('Upgrade to Pro'))
         expect(onUpgrade).toHaveBeenCalled()
+    })
+
+    it('leaves out the accounts the store does not sell, but for those the workspace holds', async () => {
+        const productIds = SELLING.productIds.filter(id => !/slack|telegram/.test(id))
+        mockStoreBilling = { ...SELLING, productIds, options: { ...SELLING.options, telegramSlots: 1 } }
+        await render(<SubscriptionSettings />)
+        expect(screen.getByText('LinkedIn Pro')).toBeTruthy()
+        expect(screen.getByText('Machine')).toBeTruthy()
+        expect(screen.getByText('Telegram Pro')).toBeTruthy()
+        expect(screen.queryByText('Slack Pro')).toBeNull()
+        mockStoreBilling = null
     })
 })
 
