@@ -27923,6 +27923,12 @@
                                                             "signedOut"
                                                         ],
                                                         "type": "string"
+                                                    },
+                                                    "variables": {
+                                                        "items": {
+                                                            "type": "string"
+                                                        },
+                                                        "type": "array"
                                                     }
                                                 },
                                                 "required": [
@@ -29186,6 +29192,59 @@
                     }
                 },
                 "x-mobile-api": "setVaultDriveScope"
+            }
+        },
+        "/api/v1/vault/{id}/values": {
+            "post": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "values": {
+                                        "additionalProperties": {
+                                            "maxLength": 10000,
+                                            "minLength": 1,
+                                            "type": "string"
+                                        },
+                                        "type": "object"
+                                    }
+                                },
+                                "required": [
+                                    "values"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "replaceVaultValues"
             }
         },
         "/api/v1/workspaces": {

@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { driveFolderPickSchema } from './drive-folders.js'
 import { paidAppSlugSchema } from './paid-app.js'
 import { authMethodSummarySchema } from './service.js'
-import { API_METHODS, isApiBaseUrl, VAULT_ITEM_ID_RE, vaultItemKindSchema } from './vault.js'
+import { API_METHODS, isApiBaseUrl, VAULT_ITEM_ID_RE, vaultEnvKeySchema, vaultItemKindSchema } from './vault.js'
 
 // The workspace's Vault as the phone's "Vault and connectors" reads it: every entry, who may use it,
 // and the catalog to add an app from. Never a secret, never a token: names, labels and states only.
@@ -40,6 +40,8 @@ export const workspaceVaultEntrySchema = z.object({
     // A Google Drive account: the folders its coworkers are held to, null for the whole Drive. Absent on
     // any other app.
     driveFolders: z.array(driveFolderPickSchema).nullable().optional(),
+    // A secret: the names of its variables, each of which may get a new value. Absent on any other entry.
+    variables: z.array(z.string()).optional(),
 })
 export type WorkspaceVaultEntry = z.infer<typeof workspaceVaultEntrySchema>
 
@@ -134,6 +136,12 @@ export const addVaultApiInputSchema = z.object({
     agentIds: z.array(z.string()).optional(),
 })
 export type AddVaultApiInputView = z.infer<typeof addVaultApiInputSchema>
+
+// New values for variables a secret already holds: its name, its variables and the coworkers it is lent to stay.
+export const replaceVaultValuesInputSchema = z.object({
+    values: z.record(vaultEnvKeySchema, z.string().min(1).max(10_000)).refine(values => Object.keys(values).length > 0, 'at least one value'),
+})
+export type ReplaceVaultValuesInput = z.infer<typeof replaceVaultValuesInputSchema>
 
 // What adding (or keying) an app left: ready, a form still to fill, or a sign-in to run.
 export const vaultAddResultSchema = z.object({

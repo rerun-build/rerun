@@ -8,7 +8,7 @@ import { fakeSupabase } from '@/test/supabase-fake'
 
 // The workspace's Vault as the phone's "Vault and connectors" reads and changes it.
 const vault = vi.hoisted(() => ({ listVault: vi.fn(), deleteVaultEntry: vi.fn(), shareVaultEntry: vi.fn(), setVaultEntryCoworkers: vi.fn(), setVaultEntryAskBeforeWriting: vi.fn() }))
-const install = vi.hoisted(() => ({ vaultCatalog: vi.fn(), addVaultService: vi.fn(), reconfigureVaultService: vi.fn() }))
+const install = vi.hoisted(() => ({ vaultCatalog: vi.fn(), addVaultService: vi.fn(), reconfigureVaultService: vi.fn(), replaceSecretValues: vi.fn() }))
 const connect = vi.hoisted(() => ({ startVaultSignIn: vi.fn(), claimVaultSignIn: vi.fn() }))
 const services = vi.hoisted(() => ({ getCatalogCopy: vi.fn() }))
 const drive = vi.hoisted(() => ({ browseVaultDriveFolders: vi.fn(), setVaultDriveScope: vi.fn() }))
@@ -65,7 +65,7 @@ describe("the workspace's Vault", () => {
         })
         const { GET } = await import('@/app/api/v1/vault/route')
 
-        const read = (await expectContract(mobileApi.listVault, await callRoute(GET, mobileApi.listVault))) as { entries: { id: string; state: string; icon: string | null; account: string | null; detail: string | null; coworkerIds: string[] }[]; boxes: unknown; coworkers: { kind: string; boxId: string | null }[] }
+        const read = (await expectContract(mobileApi.listVault, await callRoute(GET, mobileApi.listVault))) as { entries: { id: string; state: string; icon: string | null; account: string | null; detail: string | null; coworkerIds: string[]; variables?: string[] }[]; boxes: unknown; coworkers: { kind: string; boxId: string | null }[] }
 
         expect(read.entries.map(({ id, state, icon }) => ({ id, state, icon }))).toEqual([
             { id: GMAIL, state: 'connected', icon: '/services/gmail.svg' },
@@ -76,6 +76,8 @@ describe("the workspace's Vault", () => {
         expect(read.entries[0].account).toBe('theo@rerun.build')
         expect(read.entries[1].coworkerIds).toEqual([SOCIALS])
         expect(read.entries[3].detail).toBe('OPENAI_API_KEY')
+        expect(read.entries[3].variables).toEqual(['OPENAI_API_KEY'])
+        expect(read.entries[0]).not.toHaveProperty('variables')
         expect(read.boxes).toEqual([{ id: BOX, name: 'Growth' }])
         expect(read.coworkers.map(({ kind, boxId }) => ({ kind, boxId }))).toEqual([
             { kind: 'foreman', boxId: null },
@@ -111,6 +113,18 @@ describe("the workspace's Vault", () => {
         const { POST } = await import('@/app/api/v1/vault/[id]/configure/route')
 
         expect(await expectContract(mobileApi.configureVaultEntry, await callRoute(POST, mobileApi.configureVaultEntry, { params: { id: STRIPE }, body: { values: { STRIPE_SECRET_KEY: 'rk_live_x' } } }))).toEqual({ status: 'installed', itemId: STRIPE, account: 'Rerun (live)' })
+    })
+
+    it('replaces the value of a secret, and refuses a variable it does not hold or no value at all', async () => {
+        const { POST } = await import('@/app/api/v1/vault/[id]/values/route')
+
+        expect(await expectContract(mobileApi.replaceVaultValues, await callRoute(POST, mobileApi.replaceVaultValues, { params: { id: 'vlt_key' }, body: { values: { OPENAI_API_KEY: 'sk-new' } } }))).toBeUndefined()
+        expect(install.replaceSecretValues).toHaveBeenCalledWith('vlt_key', { OPENAI_API_KEY: 'sk-new' }, expect.objectContaining({ workspaceId: 7 }))
+
+        install.replaceSecretValues.mockRejectedValueOnce(new AccessDeniedError('vaultKeysUnknown'))
+        await expectContract(mobileApi.replaceVaultValues, await callRoute(POST, mobileApi.replaceVaultValues, { params: { id: 'vlt_key' }, body: { values: { OTHER_KEY: 'x' } } }), 403)
+
+        expect((await callRoute(POST, mobileApi.replaceVaultValues, { params: { id: 'vlt_key' }, body: { values: {} } })).status).toBe(400)
     })
 
     it('starts a sign-in and claims it for its entry', async () => {

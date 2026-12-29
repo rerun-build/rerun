@@ -49,6 +49,7 @@ function toVaultEntryView(entry: VaultEntryView, icons: Map<string, string | nul
         ...(entry.api ? { api: true } : {}),
         ...askBeforeWritingOf(entry),
         ...(entry.driveFolders === undefined || (!scopesOneDrive && entry.composio?.toolkit === ONEDRIVE_TOOLKIT) ? {} : { driveFolders: entry.driveFolders }),
+        ...(entry.kind === 'secret' && !entry.api ? { variables: entry.envKeys } : {}),
     }
 }
 

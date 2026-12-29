@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { EngineRequestError, supportsVaultKeepScheme } from '@/lib/engine/client'
 import { createVaultItem, getVaultItem, updateVaultItemEnv } from '@/lib/engine/vault-client'
-import { addVaultMcp, saveSecretsToVault } from './vault-install.service'
+import { addVaultMcp, replaceSecretValues, saveSecretsToVault } from './vault-install.service'
 import { assertManagesCoworker, shareVaultEntry } from './vault.service'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
@@ -163,6 +163,28 @@ describe('saveSecretsToVault', () => {
         await expect(saveSecretsToVault({ entryId: 'item-two' }, { C_KEY: 'x' }, ACTOR)).rejects.toThrow('other keys')
         vi.mocked(getVaultItem).mockResolvedValue({ id: 'item-app', kind: 'service', envKeys: ['NOTION_TOKEN'] } as never)
         await expect(saveSecretsToVault({ entryId: 'item-app' }, { NOTION_TOKEN: 'x' }, ACTOR)).rejects.toThrow('other keys')
+        expect(updateVaultItemEnv).not.toHaveBeenCalled()
+    })
+})
+
+describe('replaceSecretValues (RER-1640)', () => {
+    it('replaces only the variables of the secret it is sent, as typed', async () => {
+        vi.mocked(getVaultItem).mockResolvedValue({ id: 'item-wp', kind: 'secret', envKeys: ['WP_USER', 'WP_APP_PASSWORD'], mcpServers: [] } as never)
+        await replaceSecretValues('item-wp', { WP_USER: ' admin2 ' })
+        expect(updateVaultItemEnv).toHaveBeenCalledWith({}, 'item-wp', { set: { WP_USER: ' admin2 ' } })
+    })
+
+    it('refuses a variable the secret does not hold, even when it holds a single one', async () => {
+        vi.mocked(getVaultItem).mockResolvedValue({ id: 'item-openai', kind: 'secret', envKeys: ['OPENAI_API_KEY'], mcpServers: [] } as never)
+        await expect(replaceSecretValues('item-openai', { OTHER_KEY: 'x' })).rejects.toThrow('other keys')
+        expect(updateVaultItemEnv).not.toHaveBeenCalled()
+    })
+
+    it('refuses any entry that is not a secret, even with a variable it holds', async () => {
+        vi.mocked(getVaultItem).mockResolvedValue({ id: 'item-stdio', kind: 'mcp', envKeys: ['HOSTINGER_API_TOKEN'], mcpServers: [{ name: 'hostinger', command: 'hostinger-api-mcp', headers: {}, env: {} }] } as never)
+        await expect(replaceSecretValues('item-stdio', { HOSTINGER_API_TOKEN: 'tok' })).rejects.toThrow('other keys')
+        vi.mocked(getVaultItem).mockResolvedValue({ id: 'item-app', kind: 'service', envKeys: ['NOTION_TOKEN'], mcpServers: [] } as never)
+        await expect(replaceSecretValues('item-app', { NOTION_TOKEN: 'x' })).rejects.toThrow('other keys')
         expect(updateVaultItemEnv).not.toHaveBeenCalled()
     })
 })

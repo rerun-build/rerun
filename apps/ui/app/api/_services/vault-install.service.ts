@@ -275,6 +275,17 @@ export async function addVaultApi(input: AddVaultApiInputView, actor?: Actor): P
     return item
 }
 
+// A secret's new values from its page (RER-1640): only the variables it already holds, never another
+// kind of entry. A secret has no server, so its values are kept as typed.
+export async function replaceSecretValues(entryId: string, values: Record<string, string>, actor?: Actor): Promise<VaultItemSummary> {
+    const ctx = await vaultContext(actor)
+    const current = await getVaultItem(ctx.conn, entryId)
+    await assertCanChangeItem(ctx.actor, current, ctx)
+    if (current.kind !== 'secret' || !Object.keys(values).every(key => current.envKeys.includes(key))) throw new AccessDeniedError('vaultKeysUnknown')
+    await rethrowConflict(ctx, () => updateVaultItemEnv(ctx.conn, entryId, { set: values }))
+    return getVaultItem(ctx.conn, entryId)
+}
+
 // The model never reads the names of an entry's variables, so a key it asks to replace is matched by
 // name when the entry has it, or taken as the one key of an entry that holds a single one. A custom
 // server started by command whose keys were given as named (none of them behind a ${VAR} of its
