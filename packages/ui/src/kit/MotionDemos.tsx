@@ -6,7 +6,7 @@ import { useState, type ComponentType, type ReactNode } from 'react'
 import { cn } from '../cn'
 import { Bell, Pencil, RefreshCw, Server, Share2, Wrench } from '../icons'
 import { useUiDirection } from '../locale'
-import { AnimatedList, AnimatedListItem, Appear, cssBezier, FILL, HOP, ICON_MOVE, ICON_POSES, ICON_REST, LAND, Marquee, SLIDE, type IconPose, type MotionPresetName } from '../motion'
+import { AnimatedList, AnimatedListItem, Appear, cssBezier, FILL, HOP, ICON_MOVE, ICON_POSES, ICON_REST, LAND, Marquee, ScrambleText, SLIDE, type IconPose, type MotionPresetName } from '../motion'
 import { Button } from '../primitives/button'
 import { Glide } from '../primitives/glide'
 import { AnimatedSize, StepTransition, useStepDirection } from '../steps'
@@ -339,6 +339,26 @@ export function MarqueeDemo() {
                     {Array.from({ length: 8 }, (_, index) => chip(index))}
                 </Marquee>
             </div>
+        </DemoFrame>
+    )
+}
+
+const SCRAMBLE_NAMES = ['New conversation', 'Bakeries in Lyon', 'Q4 report', 'اجتماع الفريق', '東京の売上レポート']
+
+export function ScrambleDemo() {
+    const [index, setIndex] = useState(0)
+    return (
+        <DemoFrame
+            toolbar={
+                <>
+                    <Button size="xs" variant="outline" onClick={() => setIndex(value => (value + 1) % SCRAMBLE_NAMES.length)}>
+                        Rename
+                    </Button>
+                    <span className="font-mono text-[11px] text-foreground/40">ScrambleText</span>
+                </>
+            }
+        >
+            <ScrambleText text={SCRAMBLE_NAMES[index]} className="max-w-56 truncate rounded-lg bg-popover px-3 py-2 text-sm font-medium text-foreground ring-1 ring-foreground/10" />
         </DemoFrame>
     )
 }

@@ -6,3 +6,4 @@ export { clippedWhileMoving, FILL, GLIDE, HOP, ICON_MOVE, ICON_POSES, ICON_REST,
 export { Appear } from './Appear'
 export { AnimatedList, AnimatedListItem } from './AnimatedList'
 export { Marquee, MARQUEE_SPEED } from './Marquee'
+export { ScrambleText } from './ScrambleText'
