@@ -25,8 +25,15 @@ describe('install feedback', () => {
     })
 
     it('says a shared agent landed inactive', () => {
-        expect(shareInstallDescription({ inactive: true, warnings: [] } as unknown as Shared, t)).toBe('It landed inactive: your plan has no free coworker slot.')
-        expect(shareInstallDescription({ inactive: false, warnings: [] } as unknown as Shared, t)).toBe('Open it and start its installation: it connects what it needs with you.')
+        const shared = (patch: Partial<Shared>) => ({ names: ['Scout'], inactive: 0, failed: [], warnings: [], ...patch }) as Shared
+        expect(shareInstallDescription(shared({ inactive: 1 }), t)).toBe('It landed inactive: your plan has no free coworker slot.')
+        expect(shareInstallDescription(shared({}), t)).toBe('Open it and start its installation: it connects what it needs with you.')
+    })
+
+    it('names who is missing from a link of several coworkers, even when a single one landed', () => {
+        const shared = { names: ['Scout'], inactive: 0, failed: [{ name: 'Penny', error: 'boom' }], warnings: ['2 API key(s) have to be filled in again before it can run.'] } as unknown as Shared
+        expect(shareInstallDescription(shared, t)).toBe('Penny could not be imported. 2 API key(s) have to be filled in again before it can run.')
+        expect(t('teamLanded', { count: 3 })).toContain('3 coworkers')
     })
 
     it('names the side effects of a copy', () => {

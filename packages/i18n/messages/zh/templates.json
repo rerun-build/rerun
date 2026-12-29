@@ -9,6 +9,7 @@
         "openOne": "打开其中一位并开始安装：它会与您一起连接所需的一切。",
         "landedInactive": "它以未激活状态加入：您的套餐没有空余的同事名额。",
         "agentLanded": "“{name}”已加入您的看板",
+        "teamLanded": "{count, plural, other {# 位同事已来到您的看板}}",
         "openIt": "打开它并开始安装：它会与您一起连接所需的一切。",
         "webhooksMoved": "{count, plural, other {# 个 Webhook 获得了新 URL：请将您的服务指向副本自己的地址。}}",
         "schedulesDoubled": "{count, plural, other {# 个计划任务也会在副本上运行。如果这些工作不应执行两次，请将其关闭。}}",

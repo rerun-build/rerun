@@ -934,29 +934,30 @@
         "cancel": "Abbrechen",
         "packing": "Coworker wird verpackt…",
         "createLink": "Link erstellen",
+        "addCoworkers": "Coworker hinzufügen",
         "carried": {
             "memories": "{count, plural, one {# Erinnerung} other {# Erinnerungen}}",
-            "database": "seine Datenbank ({size}, nicht auf Secrets geprüft)",
+            "database": "{count, plural, one {seine Datenbank} other {ihre Datenbanken}} ({size}, nicht auf Secrets geprüft)",
             "files": "{count, plural, one {# Workspace-Datei} other {# Workspace-Dateien}}"
         },
         "confirmTitle": "{name} mit seinen Daten senden?",
-        "confirmDescription": "Die Kopie enthält {items}. Wer den Link hat, kann alles lesen, bis du ihn widerrufst."
+        "confirmDescription": "{count, plural, one {Die Kopie enthält} other {Die Kopien enthalten}} {items}. Wer den Link hat, kann alles lesen, bis du ihn widerrufst."
     },
     "shareAgentLink": {
         "label": "Freigabelink",
-        "reused": "Für diesen Coworker gab es schon einen Link mit genau diesen Antworten, deshalb bekommst du ihn statt einer zweiten Kopie.",
-        "fresh": "Wer diesen Link hat, kann eine Kopie dieses Coworkers zu seinem eigenen Board hinzufügen. Widerrufe ihn, wann immer du willst.",
+        "reused": "{count, plural, one {Für diesen Coworker gab es schon einen Link mit genau diesen Antworten, deshalb bekommst du ihn statt einer zweiten Kopie.} other {Für diese Coworker gab es schon einen Link mit genau diesen Antworten, deshalb bekommst du ihn statt einer zweiten Kopie.}}",
+        "fresh": "{count, plural, one {Wer diesen Link hat, kann eine Kopie dieses Coworkers zu seinem eigenen Board hinzufügen. Widerrufe ihn, wann immer du willst.} other {Wer diesen Link hat, kann eine Kopie dieser # Coworker zu seinem eigenen Board hinzufügen. Widerrufe ihn, wann immer du willst.}}",
         "copy": "Freigabelink kopieren"
     },
     "shareAgentSend": {
-        "alwaysTitle": "Immer dabei",
+        "alwaysTitle": "{count, plural, one {Immer dabei} other {Immer dabei}}",
         "always": {
-            "personality": "Seine Persönlichkeit",
-            "skills": "Seine Skills",
-            "routines": "Seine Routinen",
-            "webhooks": "Seine Webhooks"
+            "personality": "{count, plural, one {Seine Persönlichkeit} other {Ihre Persönlichkeiten}}",
+            "skills": "{count, plural, one {Seine Skills} other {Ihre Skills}}",
+            "routines": "{count, plural, one {Seine Routinen} other {Ihre Routinen}}",
+            "webhooks": "{count, plural, one {Seine Webhooks} other {Ihre Webhooks}}"
         },
-        "dataTitle": "Seine Daten, wenn du willst",
+        "dataTitle": "{count, plural, one {Seine Daten, wenn du willst} other {Ihre Daten, wenn du willst}}",
         "memories": "Erinnerungen",
         "memoriesCount": "{count, plural, one {# Erinnerung} other {# Erinnerungen}} · {size}",
         "memoriesEmpty": "Noch nichts gemerkt",
@@ -1005,7 +1006,7 @@
     "sharedLinksSection": {
         "revokeFailed": "Dieser Link konnte nicht widerrufen werden",
         "revoked": "Link widerrufen",
-        "revokedDescription": "Die enthaltene Kopie wurde gelöscht. Wer ihn jetzt öffnet, bekommt nichts.",
+        "revokedDescription": "{count, plural, one {Die enthaltene Kopie wurde gelöscht. Wer ihn jetzt öffnet, bekommt nichts.} other {Die enthaltenen Kopien wurden gelöscht. Wer ihn jetzt öffnet, bekommt nichts.}}",
         "label": "Freigabelinks",
         "helper": "Wer einen davon hat, kann eine Kopie dieses Coworkers zu seinem eigenen Board hinzufügen.",
         "carried": {
@@ -1016,9 +1017,10 @@
         "notUsed": "Noch nicht genutzt",
         "added": "{count, plural, one {# Mal} other {# Mal}} hinzugefügt",
         "agentOnly": "Nur der Coworker, keine Daten",
+        "with": "Mit {names}",
         "copy": "Freigabelink kopieren",
         "revokeTitle": "Diesen Freigabelink widerrufen?",
-        "revokeDescription": "Die enthaltene Kopie wird sofort gelöscht. Wer den Coworker schon hinzugefügt hat, behält seinen.",
+        "revokeDescription": "{count, plural, one {Die enthaltene Kopie wird sofort gelöscht. Wer den Coworker schon hinzugefügt hat, behält seinen.} other {Die # enthaltenen Kopien werden sofort gelöscht. Wer sie schon hinzugefügt hat, behält seine.}}",
         "revoke": "Widerrufen",
         "revokeLabel": "Diesen Link widerrufen"
     },
@@ -1465,7 +1467,8 @@
         "placeCaption": "Leg ihn auf dein Board, startklar.",
         "trialAdd": "Kostenlos testen & hinzufügen",
         "planAdd": "Für {price}/Monat abonnieren & hinzufügen",
-        "add": "Zu meinem Board hinzufügen"
+        "add": "Zu meinem Board hinzufügen",
+        "addAll": "{count, plural, one {Zu meinem Board hinzufügen} other {Alle # zu meinem Board hinzufügen}}"
     },
     "schedule": {
         "onceOn": "Einmalig, {date}",
@@ -1611,5 +1614,24 @@
     },
     "coworkerRequests": {
         "askedBy": "{name} hat gefragt · {title}"
+    },
+    "shareTeam": {
+        "title": "Coworker teilen",
+        "full": "{max} Coworker, mehr fasst ein Link nicht",
+        "confirmTitle": "{count, plural, one {# Coworker mit seinen Daten senden?} other {# Coworker mit ihren Daten senden?}}",
+        "description": "{count, plural, =0 {Wähle, wer mitgeht} one {# Coworker, ein Link} other {# Coworker, ein Link}}",
+        "packing": "{count, plural, one {# Coworker wird verpackt…} other {# Coworker werden verpackt…}}",
+        "selectAll": "Alle auswählen",
+        "clear": "Abwählen",
+        "search": "Coworker suchen",
+        "nobody": "Noch niemand",
+        "leftBehind": "{from} gibt Arbeit an {to} ab",
+        "add": "Hinzufügen"
+    },
+    "sharedTeam": {
+        "names": "{names} und {count, plural, one {# weiterer} other {# weitere}}",
+        "sentBy": "{name} hat dir {count, plural, one {# Coworker} other {# Coworker}} geschickt.",
+        "sentBySomeone": "Jemand hat dir {count, plural, one {# Coworker} other {# Coworker}} geschickt.",
+        "apps": "Apps zum Verbinden"
     }
 }

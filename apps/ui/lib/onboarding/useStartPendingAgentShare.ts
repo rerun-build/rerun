@@ -1,6 +1,7 @@
 'use client'
 
 import { getSharedAgentAction } from '@/app/api/_actions/agent-share.actions'
+import { useCoworkerNames } from '@/components/agent/share/useCoworkerNames'
 import { claimSpaceAction } from '@/app/api/_actions/space.actions'
 import { resolveTargetSpace } from '@/lib/onboarding/target-space'
 import { useAgentShareStore } from '@/stores/agent-share.store'
@@ -24,6 +25,7 @@ export function useStartPendingAgentShare() {
     const viewer = useBoxViewer()
     const t = useTranslations('builder.boardToasts')
     const errorText = useErrorText()
+    const namesOf = useCoworkerNames()
 
     return async function startPendingAgentShare(): Promise<boolean> {
         if (!workspace) return false
@@ -51,7 +53,7 @@ export function useStartPendingAgentShare() {
         // Cleared only now: up to here the entry is what brings the card back on a reload.
         useOnboardingStore.getState().clearPendingShareLink()
         useAgentShareStore.getState().closeLink()
-        requestCreation({ kind: 'share', token, agentName: preview.agent.name }, viewer)
+        requestCreation({ kind: 'share', token, agentName: namesOf(preview.coworkers.map(({ agent }) => agent.name)) }, viewer)
         return true
     }
 }

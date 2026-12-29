@@ -160,7 +160,7 @@ describe('landing what a placement created', () => {
         {
             kind: 'share',
             begin: () => useBoardStore.getState().beginAgentSharePlacement({ token: 'tok', agentName: 'Payroll Specialist' }),
-            answer: () => actions.installSharedAgentAction.mockResolvedValue({ ok: true, agents: [created], agentId: 'payroll', agentName: 'Payroll Specialist', inactive: false, warnings: [] }),
+            answer: () => actions.installSharedAgentAction.mockResolvedValue({ ok: true, agents: [created], agentIds: ['payroll'], names: ['Payroll Specialist'], inactive: 0, failed: [], warnings: [] }),
         },
         {
             kind: 'copy',
@@ -267,7 +267,7 @@ describe('requestCreation', () => {
         })
 
         it('counts only the Boxes a member manages, and refuses when there is none', async () => {
-            actions.installSharedAgentAction.mockResolvedValue({ ok: true, agents: [], agentId: 'a3', inactive: false })
+            actions.installSharedAgentAction.mockResolvedValue({ ok: true, agents: [], agentIds: ['a3'], names: ['Scout'], inactive: 0, failed: [], warnings: [] })
             useBoardStore.setState({ spaces: [space('used', 0, 7), space('managed', 9, 16)], spaceGrants: [{ space_id: 'managed', user_id: 'member', access: 'manage' }] })
             useBoardStore.getState().requestCreation({ kind: 'share', token: 'tok', agentName: 'Scout' }, MEMBER)
             await vi.waitFor(() => expect(actions.installSharedAgentAction).toHaveBeenCalledWith({ token: 'tok', spaceId: 'managed', position: undefined }))

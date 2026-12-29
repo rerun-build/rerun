@@ -329,7 +329,7 @@
         "unavailable": "Ce lien de partage n’est plus disponible",
         "titleNamed": "Ajouter {name}",
         "title": "Ajouter ce coworker",
-        "description": "Voyez ce que fait ce coworker, puis placez-le sur votre tableau.",
+        "description": "{count, plural, one {Voyez ce que fait ce coworker, puis placez-le sur votre board.} other {Voyez ce que font ces coworkers, puis placez-les sur votre board.}}",
         "sentBy": "{name} vous a envoyé une copie de ce coworker. Il tournera sur votre propre Box.",
         "sentBySomeone": "Quelqu’un vous a envoyé une copie de ce coworker. Il tournera sur votre propre Box."
     },

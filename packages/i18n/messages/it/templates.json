@@ -9,6 +9,7 @@
         "openOne": "Aprine uno e avvia la sua installazione: collega con te ciò che gli serve.",
         "landedInactive": "È arrivato inattivo: il tuo piano non ha uno slot coworker libero.",
         "agentLanded": "\"{name}\" è arrivato sulla tua board",
+        "teamLanded": "{count, plural, one {# coworker è arrivato sulla tua board} other {# coworker sono arrivati sulla tua board}}",
         "openIt": "Aprilo e avvia la sua installazione: collega con te ciò che gli serve.",
         "webhooksMoved": "{count, plural, one {# webhook ha un nuovo URL: punta i tuoi servizi all'indirizzo della copia.} other {# webhook hanno un nuovo URL: punta i tuoi servizi all'indirizzo della copia.}}",
         "schedulesDoubled": "{count, plural, one {# pianificazione viene eseguita anche sulla copia. Disattivala se il lavoro non deve essere fatto due volte.} other {# pianificazioni vengono eseguite anche sulla copia. Disattivale se il lavoro non deve essere fatto due volte.}}",

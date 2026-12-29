@@ -11,7 +11,7 @@ type SharedInstalled = Extract<InstallSharedAgentResult, { ok: true }>
 type Duplicated = Extract<DuplicateAgentResult, { ok: true }>
 
 export type InstallFeedbackCopy = (
-    key: 'alreadyOnBoard' | 'alreadyOnBoardHint' | 'notImported' | 'inactiveCount' | 'landed' | 'openOne' | 'landedInactive' | 'agentLanded' | 'openIt' | 'webhooksMoved' | 'schedulesDoubled' | 'copyReady',
+    key: 'alreadyOnBoard' | 'alreadyOnBoardHint' | 'notImported' | 'inactiveCount' | 'landed' | 'openOne' | 'landedInactive' | 'agentLanded' | 'teamLanded' | 'openIt' | 'webhooksMoved' | 'schedulesDoubled' | 'copyReady',
     values?: Record<string, string | number>
 ) => string
 
@@ -26,14 +26,15 @@ const translated = (text: (t: InstallFeedbackCopy) => string) => <InReadersLangu
 
 // What the user still has to do once a template landed: the connectors arrive disconnected. An agent
 // placed but switched off looks installed and yet will do nothing, so it is said first.
-export function installDescription(result: Installed, t: InstallFeedbackCopy): string {
+export function installDescription(result: Pick<Installed, 'inactive' | 'failed' | 'warnings'>, t: InstallFeedbackCopy): string {
     const problems = installProblems(result, t)
     return problems.length > 0 ? problems.join(' ') : t('openOne')
 }
 
 export function shareInstallDescription(result: SharedInstalled, t: InstallFeedbackCopy): string {
+    if (result.names.length + result.failed.length > 1) return installDescription(result, t)
     const problems = [...result.warnings]
-    if (result.inactive) problems.unshift(t('landedInactive'))
+    if (result.inactive > 0) problems.unshift(t('landedInactive'))
     return problems.length > 0 ? problems.join(' ') : t('openIt')
 }
 
@@ -62,8 +63,8 @@ export function reportInstall(result: Installed, title: string): void {
 }
 
 export function reportShareInstall(result: SharedInstalled): void {
-    if (!result.inactive) void fireRerunConfetti()
-    toast.success(translated(t => t('agentLanded', { name: result.agentName })), { description: translated(t => shareInstallDescription(result, t)) })
+    if (result.inactive < result.names.length) void fireRerunConfetti()
+    toast.success(translated(t => (result.names.length > 1 ? t('teamLanded', { count: result.names.length }) : t('agentLanded', { name: result.names[0] }))), { description: translated(t => shareInstallDescription(result, t)) })
 }
 
 export function reportDuplicate(result: Duplicated): void {

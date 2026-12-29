@@ -934,29 +934,30 @@
         "cancel": "İptal",
         "packing": "Coworker paketleniyor…",
         "createLink": "Bağlantı oluştur",
+        "addCoworkers": "Coworker ekle",
         "carried": {
             "memories": "{count, plural, one {# anı} other {# anı}}",
-            "database": "veritabanı ({size}, gizli bilgiler için taranmadı)",
+            "database": "{count, plural, one {veritabanı} other {veritabanları}} ({size}, gizli bilgiler için taranmadı)",
             "files": "{count, plural, one {# çalışma alanı dosyası} other {# çalışma alanı dosyası}}"
         },
         "confirmTitle": "{name} verileriyle birlikte gönderilsin mi?",
-        "confirmDescription": "Kopya şunları taşıyacak: {items}. Siz iptal edene kadar bağlantıya sahip olan herkes hepsini okuyabilir."
+        "confirmDescription": "{count, plural, one {Kopya şunları taşıyacak} other {Kopyalar şunları taşıyacak}}: {items}. Siz iptal edene kadar bağlantıya sahip olan herkes hepsini okuyabilir."
     },
     "shareAgentLink": {
         "label": "Paylaşım bağlantısı",
-        "reused": "Bu coworker için aynı yanıtlarla bir bağlantı zaten vardı, ikinci bir kopya yerine o gösteriliyor.",
-        "fresh": "Bu bağlantıya sahip olan herkes bu coworker'ın bir kopyasını kendi panosuna ekleyebilir. İstediğiniz zaman iptal edin.",
+        "reused": "{count, plural, one {Bu coworker için aynı yanıtlarla bir bağlantı zaten vardı, ikinci bir kopya yerine o gösteriliyor.} other {Bu coworker'lar için aynı yanıtlarla bir bağlantı zaten vardı, ikinci bir kopya yerine o gösteriliyor.}}",
+        "fresh": "{count, plural, one {Bu bağlantıya sahip olan herkes bu coworker'ın bir kopyasını kendi panosuna ekleyebilir. İstediğiniz zaman iptal edin.} other {Bu bağlantıya sahip olan herkes bu # coworker'ın birer kopyasını kendi panosuna ekleyebilir. İstediğiniz zaman iptal edin.}}",
         "copy": "Paylaşım bağlantısını kopyala"
     },
     "shareAgentSend": {
-        "alwaysTitle": "Her zaman onunla",
+        "alwaysTitle": "{count, plural, one {Her zaman onunla} other {Her zaman onlarla}}",
         "always": {
-            "personality": "Kişiliği",
-            "skills": "Skill'leri",
-            "routines": "Rutinleri",
-            "webhooks": "Webhook'ları"
+            "personality": "{count, plural, one {Kişiliği} other {Kişilikleri}}",
+            "skills": "{count, plural, one {Skill'leri} other {Skill'leri}}",
+            "routines": "{count, plural, one {Rutinleri} other {Rutinleri}}",
+            "webhooks": "{count, plural, one {Webhook'ları} other {Webhook'ları}}"
         },
-        "dataTitle": "Verileri, isterseniz",
+        "dataTitle": "{count, plural, one {Verileri, isterseniz} other {Verileri, isterseniz}}",
         "memories": "Anılar",
         "memoriesCount": "{count, plural, one {# anı} other {# anı}} · {size}",
         "memoriesEmpty": "Henüz hatırlanan bir şey yok",
@@ -1005,7 +1006,7 @@
     "sharedLinksSection": {
         "revokeFailed": "Bu bağlantı iptal edilemedi",
         "revoked": "Bağlantı iptal edildi",
-        "revokedDescription": "Taşıdığı kopya silindi. Şimdi açan kişi hiçbir şey almaz.",
+        "revokedDescription": "{count, plural, one {Taşıdığı kopya silindi. Şimdi açan kişi hiçbir şey almaz.} other {Taşıdığı kopyalar silindi. Şimdi açan kişi hiçbir şey almaz.}}",
         "label": "Paylaşım bağlantıları",
         "helper": "Birine sahip olan herkes bu coworker'ın bir kopyasını kendi panosuna ekleyebilir.",
         "carried": {
@@ -1016,9 +1017,10 @@
         "notUsed": "Henüz kullanılmadı",
         "added": "{count, plural, one {# kez eklendi} other {# kez eklendi}}",
         "agentOnly": "Yalnızca coworker, veri yok",
+        "with": "Birlikte: {names}",
         "copy": "Paylaşım bağlantısını kopyala",
         "revokeTitle": "Bu paylaşım bağlantısı iptal edilsin mi?",
-        "revokeDescription": "Taşıdığı kopya hemen silinir. Coworker'ı zaten eklemiş olanlar kendi kopyalarını korur.",
+        "revokeDescription": "{count, plural, one {Taşıdığı kopya hemen silinir. Coworker'ı zaten eklemiş olanlar kendi kopyalarını korur.} other {Taşıdığı # kopya hemen silinir. Onları zaten eklemiş olanlar kendi kopyalarını korur.}}",
         "revoke": "İptal et",
         "revokeLabel": "Bu bağlantıyı iptal et"
     },
@@ -1465,7 +1467,8 @@
         "placeCaption": "Panonuza bırakın, çalışmaya hazır.",
         "trialAdd": "Ücretsiz denemeyi başlat ve ekle",
         "planAdd": "{price}/ay abone ol ve ekle",
-        "add": "Panoma ekle"
+        "add": "Panoma ekle",
+        "addAll": "{count, plural, one {Panoma ekle} other {# coworker'ın tümünü panoma ekle}}"
     },
     "schedule": {
         "onceOn": "Bir kez, {date}",
@@ -1611,5 +1614,24 @@
     },
     "coworkerRequests": {
         "askedBy": "{name} istedi · {title}"
+    },
+    "shareTeam": {
+        "title": "Coworker'ları paylaş",
+        "full": "{max} coworker, bir bağlantının sınırı",
+        "confirmTitle": "{count, plural, one {# coworker verileriyle gönderilsin mi?} other {# coworker verileriyle gönderilsin mi?}}",
+        "description": "{count, plural, =0 {Kimin gideceğini seçin} one {# coworker, tek bağlantı} other {# coworker, tek bağlantı}}",
+        "packing": "{count, plural, one {# coworker paketleniyor…} other {# coworker paketleniyor…}}",
+        "selectAll": "Tümünü seç",
+        "clear": "Temizle",
+        "search": "Coworker ara",
+        "nobody": "Henüz kimse yok",
+        "leftBehind": "{from} iş devrediyor: {to}",
+        "add": "Ekle"
+    },
+    "sharedTeam": {
+        "names": "{names} ve {count, plural, one {# kişi daha} other {# kişi daha}}",
+        "sentBy": "{name} size {count, plural, one {# coworker} other {# coworker}} gönderdi.",
+        "sentBySomeone": "Biri size {count, plural, one {# coworker} other {# coworker}} gönderdi.",
+        "apps": "Bağlanacak uygulamalar"
     }
 }

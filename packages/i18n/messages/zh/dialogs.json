@@ -329,7 +329,7 @@
         "unavailable": "此分享链接已失效",
         "titleNamed": "添加 {name}",
         "title": "添加此同事",
-        "description": "查看此同事的工作内容，然后将其放到您的看板上。",
+        "description": "{count, plural, =1 {查看此同事的工作内容，然后将其放到您的看板上。} other {查看这些同事的工作内容，然后将他们放到您的看板上。}}",
         "sentBy": "{name} 向您发送了此同事的副本。它将在您自己的 Box 上运行。",
         "sentBySomeone": "有人向您发送了此同事的副本。它将在您自己的 Box 上运行。"
     },

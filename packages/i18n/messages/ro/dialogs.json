@@ -329,7 +329,7 @@
         "unavailable": "Acest link de partajare nu mai este disponibil",
         "titleNamed": "Adăugați {name}",
         "title": "Adăugați acest coworker",
-        "description": "Verificați ce face acest coworker, apoi plasați-l pe panoul dumneavoastră.",
+        "description": "{count, plural, one {Verificați ce face acest coworker, apoi plasați-l pe panoul dumneavoastră.} few {Verificați ce fac acești coworkeri, apoi plasați-i pe panoul dumneavoastră.} other {Verificați ce fac acești coworkeri, apoi plasați-i pe panoul dumneavoastră.}}",
         "sentBy": "{name} v-a trimis o copie a acestui coworker. Va rula în propriul dumneavoastră Box.",
         "sentBySomeone": "Cineva v-a trimis o copie a acestui coworker. Va rula în propriul dumneavoastră Box."
     },

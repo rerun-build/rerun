@@ -934,29 +934,30 @@
         "cancel": "取消",
         "packing": "正在打包同事…",
         "createLink": "建立連結",
+        "addCoworkers": "新增同事",
         "carried": {
             "memories": "{count, plural, other {# 則記憶}}",
-            "database": "它的資料庫（{size}，未掃描機密資訊）",
+            "database": "{count, plural, =1 {它的資料庫（{size}，未掃描機密資訊）} other {它們的資料庫（{size}，未掃描機密資訊）}}",
             "files": "{count, plural, other {# 個工作區檔案}}"
         },
         "confirmTitle": "要連同資料一起傳送 {name} 嗎？",
-        "confirmDescription": "副本會包含 {items}。在您撤銷之前，任何持有連結的人都能讀取全部內容。"
+        "confirmDescription": "{count, plural, other {副本會包含 {items}。在您撤銷之前，任何持有連結的人都能讀取全部內容。}}"
     },
     "shareAgentLink": {
         "label": "分享連結",
-        "reused": "這位同事已經有一個相同答案的連結，因此直接提供該連結，而不建立第二份副本。",
-        "fresh": "任何持有此連結的人都能把這位同事的副本加到自己的看板上。您可以隨時撤銷。",
+        "reused": "{count, plural, =1 {這位同事已經有一個相同答案的連結，因此直接提供該連結，而不建立第二份副本。} other {這些同事已經有一個相同答案的連結，因此直接提供該連結，而不建立第二份副本。}}",
+        "fresh": "{count, plural, =1 {任何持有此連結的人都能把這位同事的副本加到自己的看板上。您可以隨時撤銷。} other {任何持有此連結的人都能把這 # 位同事的副本加到自己的看板上。您可以隨時撤銷。}}",
         "copy": "複製分享連結"
     },
     "shareAgentSend": {
-        "alwaysTitle": "永遠跟著它",
+        "alwaysTitle": "{count, plural, =1 {永遠跟著它} other {永遠跟著它們}}",
         "always": {
-            "personality": "個性",
-            "skills": "技能",
-            "routines": "例行任務",
-            "webhooks": "Webhook"
+            "personality": "{count, plural, other {個性}}",
+            "skills": "{count, plural, other {技能}}",
+            "routines": "{count, plural, other {例行任務}}",
+            "webhooks": "{count, plural, other {Webhook}}"
         },
-        "dataTitle": "它的資料（可選）",
+        "dataTitle": "{count, plural, =1 {它的資料（可選）} other {它們的資料（可選）}}",
         "memories": "記憶",
         "memoriesCount": "{count, plural, other {# 則記憶}} · {size}",
         "memoriesEmpty": "還沒有任何記憶",
@@ -1005,7 +1006,7 @@
     "sharedLinksSection": {
         "revokeFailed": "無法撤銷此連結",
         "revoked": "已撤銷連結",
-        "revokedDescription": "它所帶的副本已刪除。現在開啟它的人將什麼也拿不到。",
+        "revokedDescription": "{count, plural, other {它所帶的副本已刪除。現在開啟它的人將什麼也拿不到。}}",
         "label": "分享連結",
         "helper": "任何持有連結的人都能把這位同事的副本加到自己的看板上。",
         "carried": {
@@ -1016,9 +1017,10 @@
         "notUsed": "尚未使用",
         "added": "已新增 {count, plural, other {# 次}}",
         "agentOnly": "僅同事本身，不含資料",
+        "with": "同時包含 {names}",
         "copy": "複製分享連結",
         "revokeTitle": "要撤銷此分享連結嗎？",
-        "revokeDescription": "它所帶的副本會立即刪除。已經新增這位同事的人會保留他們的副本。",
+        "revokeDescription": "{count, plural, =1 {它所帶的副本會立即刪除。已經新增這位同事的人會保留他們的副本。} other {它所帶的 # 份副本會立即刪除。已經新增這些同事的人會保留他們的副本。}}",
         "revoke": "撤銷",
         "revokeLabel": "撤銷此連結"
     },
@@ -1465,7 +1467,8 @@
         "placeCaption": "放到您的看板上，隨時可以執行。",
         "trialAdd": "開始免費試用並新增",
         "planAdd": "訂閱 {price}/月並新增",
-        "add": "加到我的看板"
+        "add": "加到我的看板",
+        "addAll": "{count, plural, =1 {加到我的看板} other {將全部 # 位加到我的看板}}"
     },
     "schedule": {
         "onceOn": "一次，{date}",
@@ -1611,5 +1614,24 @@
     },
     "coworkerRequests": {
         "askedBy": "{name} 請求 · {title}"
+    },
+    "shareTeam": {
+        "title": "分享同事",
+        "full": "{max} 位同事，單一連結的上限",
+        "confirmTitle": "{count, plural, other {要連同資料一起傳送 # 位同事嗎？}}",
+        "description": "{count, plural, =0 {選擇要傳送的同事} other {# 位同事，一個連結}}",
+        "packing": "{count, plural, other {正在打包 # 位同事…}}",
+        "selectAll": "全選",
+        "clear": "清除",
+        "search": "搜尋同事",
+        "nobody": "尚未選擇",
+        "leftBehind": "{from} 會把工作交給 {to}",
+        "add": "新增"
+    },
+    "sharedTeam": {
+        "names": "{count, plural, other {{names} 和另外 # 位}}",
+        "sentBy": "{count, plural, other {{name} 傳送了 # 位同事給您。}}",
+        "sentBySomeone": "{count, plural, other {有人傳送了 # 位同事給您。}}",
+        "apps": "待連接的應用程式"
     }
 }

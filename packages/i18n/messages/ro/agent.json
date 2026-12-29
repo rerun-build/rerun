@@ -934,29 +934,30 @@
         "cancel": "Anulați",
         "packing": "Se pregătește coworkerul…",
         "createLink": "Creați linkul",
+        "addCoworkers": "Adăugați coworkeri",
         "carried": {
             "memories": "{count, plural, one {# amintire} few {# amintiri} other {# de amintiri}}",
-            "database": "baza sa de date ({size}, nescanată pentru secrete)",
+            "database": "{count, plural, one {baza sa de date} few {bazele lor de date} other {bazele lor de date}} ({size}, nescanată pentru secrete)",
             "files": "{count, plural, one {# fișier din spațiul de lucru} few {# fișiere din spațiul de lucru} other {# de fișiere din spațiul de lucru}}"
         },
         "confirmTitle": "Trimiteți {name} cu datele sale?",
-        "confirmDescription": "Copia va conține {items}. Oricine are linkul poate citi totul până când îl revocați."
+        "confirmDescription": "{count, plural, one {Copia va conține} few {Copiile vor conține} other {Copiile vor conține}} {items}. Oricine are linkul poate citi totul până când îl revocați."
     },
     "shareAgentLink": {
         "label": "Link de partajare",
-        "reused": "Exista deja un link cu aceleași răspunsuri pentru acest coworker, așa că îl primiți pe acela în locul unei a doua copii.",
-        "fresh": "Oricine are acest link poate adăuga o copie a acestui coworker pe propriul panou. Îl puteți revoca oricând.",
+        "reused": "{count, plural, one {Exista deja un link cu aceleași răspunsuri pentru acest coworker, așa că îl primiți pe acela în locul unei a doua copii.} few {Exista deja un link cu aceleași răspunsuri pentru acești coworkeri, așa că îl primiți pe acela în locul unei a doua copii.} other {Exista deja un link cu aceleași răspunsuri pentru acești coworkeri, așa că îl primiți pe acela în locul unei a doua copii.}}",
+        "fresh": "{count, plural, one {Oricine are acest link poate adăuga o copie a acestui coworker pe propriul panou. Îl puteți revoca oricând.} few {Oricine are acest link poate adăuga o copie a acestor # coworkeri pe propriul panou. Îl puteți revoca oricând.} other {Oricine are acest link poate adăuga o copie a acestor # de coworkeri pe propriul panou. Îl puteți revoca oricând.}}",
         "copy": "Copiați linkul de partajare"
     },
     "shareAgentSend": {
-        "alwaysTitle": "Mereu cu el",
+        "alwaysTitle": "{count, plural, one {Mereu cu el} few {Mereu cu ei} other {Mereu cu ei}}",
         "always": {
-            "personality": "Personalitatea lui",
-            "skills": "Skill-urile lui",
-            "routines": "Rutinele lui",
-            "webhooks": "Webhook-urile lui"
+            "personality": "{count, plural, one {Personalitatea lui} few {Personalitățile lor} other {Personalitățile lor}}",
+            "skills": "{count, plural, one {Skill-urile lui} few {Skill-urile lor} other {Skill-urile lor}}",
+            "routines": "{count, plural, one {Rutinele lui} few {Rutinele lor} other {Rutinele lor}}",
+            "webhooks": "{count, plural, one {Webhook-urile lui} few {Webhook-urile lor} other {Webhook-urile lor}}"
         },
-        "dataTitle": "Datele lui, dacă doriți",
+        "dataTitle": "{count, plural, one {Datele lui, dacă doriți} few {Datele lor, dacă doriți} other {Datele lor, dacă doriți}}",
         "memories": "Amintiri",
         "memoriesCount": "{count, plural, one {# amintire} few {# amintiri} other {# de amintiri}} · {size}",
         "memoriesEmpty": "Nimic memorat încă",
@@ -1005,7 +1006,7 @@
     "sharedLinksSection": {
         "revokeFailed": "Acest link nu a putut fi revocat",
         "revoked": "Link revocat",
-        "revokedDescription": "Copia pe care o conținea a fost ștearsă. Cine îl deschide acum nu primește nimic.",
+        "revokedDescription": "{count, plural, one {Copia pe care o conținea a fost ștearsă. Cine îl deschide acum nu primește nimic.} few {Copiile pe care le conținea au fost șterse. Cine îl deschide acum nu primește nimic.} other {Copiile pe care le conținea au fost șterse. Cine îl deschide acum nu primește nimic.}}",
         "label": "Linkuri de partajare",
         "helper": "Oricine are un astfel de link poate adăuga o copie a acestui coworker pe propriul panou.",
         "carried": {
@@ -1016,9 +1017,10 @@
         "notUsed": "Încă nefolosit",
         "added": "Adăugat {count, plural, one {o dată} few {de # ori} other {de # de ori}}",
         "agentOnly": "Doar coworkerul, fără date",
+        "with": "Cu {names}",
         "copy": "Copiați linkul de partajare",
         "revokeTitle": "Revocați acest link de partajare?",
-        "revokeDescription": "Copia pe care o conține este ștearsă imediat. Cei care au adăugat deja coworkerul îl păstrează pe al lor.",
+        "revokeDescription": "{count, plural, one {Copia pe care o conține este ștearsă imediat. Cei care au adăugat deja coworkerul îl păstrează pe al lor.} few {Cele # copii pe care le conține sunt șterse imediat. Cei care le-au adăugat deja le păstrează pe ale lor.} other {Cele # de copii pe care le conține sunt șterse imediat. Cei care le-au adăugat deja le păstrează pe ale lor.}}",
         "revoke": "Revocați",
         "revokeLabel": "Revocați acest link"
     },
@@ -1465,7 +1467,8 @@
         "placeCaption": "Puneți-l pe panou, gata de lucru.",
         "trialAdd": "Încercați gratuit și adăugați-l",
         "planAdd": "Abonați-vă la {price}/lună și adăugați-l",
-        "add": "Adăugați pe panoul meu"
+        "add": "Adăugați pe panoul meu",
+        "addAll": "{count, plural, one {Adăugați pe panoul meu} few {Adăugați toți cei # pe panoul meu} other {Adăugați toți cei # de coworkeri pe panoul meu}}"
     },
     "schedule": {
         "onceOn": "O dată, {date}",
@@ -1611,5 +1614,24 @@
     },
     "coworkerRequests": {
         "askedBy": "{name} a cerut · {title}"
+    },
+    "shareTeam": {
+        "title": "Partajați coworkeri",
+        "full": "{max} coworkeri, maximul pentru un link",
+        "confirmTitle": "{count, plural, one {Trimiteți # coworker cu datele sale?} few {Trimiteți # coworkeri cu datele lor?} other {Trimiteți # de coworkeri cu datele lor?}}",
+        "description": "{count, plural, =0 {Alegeți cine pleacă} one {# coworker, un link} few {# coworkeri, un link} other {# de coworkeri, un link}}",
+        "packing": "{count, plural, one {Se pregătește # coworker…} few {Se pregătesc # coworkeri…} other {Se pregătesc # de coworkeri…}}",
+        "selectAll": "Selectați tot",
+        "clear": "Deselectați",
+        "search": "Căutați un coworker",
+        "nobody": "Nimeni deocamdată",
+        "leftBehind": "{from} deleagă sarcini către {to}",
+        "add": "Adăugați"
+    },
+    "sharedTeam": {
+        "names": "{names} și {count, plural, one {încă #} few {încă #} other {încă # de alții}}",
+        "sentBy": "{name} v-a trimis {count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}.",
+        "sentBySomeone": "Cineva v-a trimis {count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}.",
+        "apps": "Aplicații de conectat"
     }
 }

@@ -329,7 +329,7 @@
         "unavailable": "이 공유 링크는 더 이상 사용할 수 없어요",
         "titleNamed": "{name} 추가",
         "title": "이 동료 추가",
-        "description": "이 동료가 하는 일을 확인한 다음 보드에 배치하세요.",
+        "description": "{count, plural, =1 {이 동료가 하는 일을 살펴본 다음 보드에 배치하세요.} other {이 동료들이 하는 일을 살펴본 다음 보드에 배치하세요.}}",
         "sentBy": "{name} 님이 이 동료의 사본을 보냈어요. 내 Box에서 실행돼요.",
         "sentBySomeone": "누군가 이 동료의 사본을 보냈어요. 내 Box에서 실행돼요."
     },

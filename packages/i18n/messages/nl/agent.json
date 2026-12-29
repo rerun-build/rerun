@@ -934,29 +934,30 @@
         "cancel": "Annuleren",
         "packing": "Coworker inpakken…",
         "createLink": "Link maken",
+        "addCoworkers": "Coworkers toevoegen",
         "carried": {
             "memories": "{count, plural, one {# herinnering} other {# herinneringen}}",
-            "database": "zijn database ({size}, niet gescand op geheimen)",
+            "database": "{count, plural, one {zijn database} other {hun databases}} ({size}, niet gescand op geheimen)",
             "files": "{count, plural, one {# bestand uit de workspace} other {# bestanden uit de workspace}}"
         },
         "confirmTitle": "{name} met zijn data versturen?",
-        "confirmDescription": "De kopie bevat {items}. Iedereen met de link kan dat allemaal lezen tot je hem intrekt."
+        "confirmDescription": "{count, plural, one {De kopie bevat} other {De kopieën bevatten}} {items}. Iedereen met de link kan dat allemaal lezen tot je hem intrekt."
     },
     "shareAgentLink": {
         "label": "Deellink",
-        "reused": "Er bestond al een link met dezelfde antwoorden voor deze coworker, dus hier is die in plaats van een tweede kopie.",
-        "fresh": "Iedereen met deze link kan een kopie van deze coworker aan zijn eigen bord toevoegen. Trek hem in wanneer je wilt.",
+        "reused": "{count, plural, one {Er bestond al een link met dezelfde antwoorden voor deze coworker, dus hier is die in plaats van een tweede kopie.} other {Er bestond al een link met dezelfde antwoorden voor deze coworkers, dus hier is die in plaats van een tweede kopie.}}",
+        "fresh": "{count, plural, one {Iedereen met deze link kan een kopie van deze coworker aan zijn eigen bord toevoegen. Trek hem in wanneer je wilt.} other {Iedereen met deze link kan een kopie van deze # coworkers aan zijn eigen bord toevoegen. Trek hem in wanneer je wilt.}}",
         "copy": "Deellink kopiëren"
     },
     "shareAgentSend": {
-        "alwaysTitle": "Altijd mee",
+        "alwaysTitle": "{count, plural, one {Altijd mee} other {Altijd mee}}",
         "always": {
-            "personality": "Zijn persoonlijkheid",
-            "skills": "Zijn skills",
-            "routines": "Zijn routines",
-            "webhooks": "Zijn webhooks"
+            "personality": "{count, plural, one {Zijn persoonlijkheid} other {Hun persoonlijkheden}}",
+            "skills": "{count, plural, one {Zijn skills} other {Hun skills}}",
+            "routines": "{count, plural, one {Zijn routines} other {Hun routines}}",
+            "webhooks": "{count, plural, one {Zijn webhooks} other {Hun webhooks}}"
         },
-        "dataTitle": "Zijn data, als je wilt",
+        "dataTitle": "{count, plural, one {Zijn data, als je wilt} other {Hun data, als je wilt}}",
         "memories": "Herinneringen",
         "memoriesCount": "{count, plural, one {# herinnering} other {# herinneringen}} · {size}",
         "memoriesEmpty": "Nog niets onthouden",
@@ -1005,7 +1006,7 @@
     "sharedLinksSection": {
         "revokeFailed": "Kon deze link niet intrekken",
         "revoked": "Link ingetrokken",
-        "revokedDescription": "De kopie die hij bevatte is verwijderd. Wie hem nu opent, krijgt niets.",
+        "revokedDescription": "{count, plural, one {De kopie die hij bevatte is verwijderd. Wie hem nu opent, krijgt niets.} other {De kopieën die hij bevatte zijn verwijderd. Wie hem nu opent, krijgt niets.}}",
         "label": "Deellinks",
         "helper": "Iedereen met een link kan een kopie van deze coworker aan zijn eigen bord toevoegen.",
         "carried": {
@@ -1016,9 +1017,10 @@
         "notUsed": "Nog niet gebruikt",
         "added": "{count, plural, one {# keer toegevoegd} other {# keer toegevoegd}}",
         "agentOnly": "Alleen de coworker, geen data",
+        "with": "Met {names}",
         "copy": "Deellink kopiëren",
         "revokeTitle": "Deze deellink intrekken?",
-        "revokeDescription": "De kopie die hij bevat wordt meteen verwijderd. Wie de coworker al toevoegde, houdt de zijne.",
+        "revokeDescription": "{count, plural, one {De kopie die hij bevat wordt meteen verwijderd. Wie de coworker al toevoegde, houdt de zijne.} other {De # kopieën die hij bevat worden meteen verwijderd. Wie ze al toevoegde, houdt de zijne.}}",
         "revoke": "Intrekken",
         "revokeLabel": "Deze link intrekken"
     },
@@ -1465,7 +1467,8 @@
         "placeCaption": "Zet hem op je bord, klaar om te draaien.",
         "trialAdd": "Gratis proberen & toevoegen",
         "planAdd": "Abonneren {price}/mnd & toevoegen",
-        "add": "Aan mijn bord toevoegen"
+        "add": "Aan mijn bord toevoegen",
+        "addAll": "{count, plural, one {Aan mijn bord toevoegen} other {Alle # aan mijn bord toevoegen}}"
     },
     "schedule": {
         "onceOn": "Eenmalig, {date}",
@@ -1611,5 +1614,24 @@
     },
     "coworkerRequests": {
         "askedBy": "{name} vroeg · {title}"
+    },
+    "shareTeam": {
+        "title": "Coworkers delen",
+        "full": "{max} coworkers, het maximum per link",
+        "confirmTitle": "{count, plural, one {# coworker met zijn data versturen?} other {# coworkers met hun data versturen?}}",
+        "description": "{count, plural, =0 {Kies wie meegaat} one {# coworker, één link} other {# coworkers, één link}}",
+        "packing": "{count, plural, one {# coworker inpakken…} other {# coworkers inpakken…}}",
+        "selectAll": "Alles selecteren",
+        "clear": "Deselecteren",
+        "search": "Coworker zoeken",
+        "nobody": "Nog niemand",
+        "leftBehind": "{from} geeft werk door aan {to}",
+        "add": "Toevoegen"
+    },
+    "sharedTeam": {
+        "names": "{names} en {count, plural, one {# andere} other {# anderen}}",
+        "sentBy": "{name} heeft je {count, plural, one {# coworker} other {# coworkers}} gestuurd.",
+        "sentBySomeone": "Iemand heeft je {count, plural, one {# coworker} other {# coworkers}} gestuurd.",
+        "apps": "Te koppelen apps"
     }
 }

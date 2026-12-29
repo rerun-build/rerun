@@ -9,6 +9,7 @@
         "openOne": "1人を開いてインストールを始めてください。必要なものをあなたと一緒に接続します。",
         "landedInactive": "無効の状態で追加されました：プランにコワーカーの空き枠がありません。",
         "agentLanded": "「{name}」がボードに追加されました",
+        "teamLanded": "{count, plural, other {#人のコワーカーがボードに加わりました}}",
         "openIt": "開いてインストールを始めてください。必要なものをあなたと一緒に接続します。",
         "webhooksMoved": "{count, plural, other {#件のWebhookに新しいURLが割り当てられました。サービスの送信先をコピーのアドレスに変更してください。}}",
         "schedulesDoubled": "{count, plural, other {#件のスケジュールがコピーでも実行されます。同じ作業を二重に行うべきでない場合はオフにしてください。}}",

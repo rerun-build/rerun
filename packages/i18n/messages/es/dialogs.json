@@ -329,7 +329,7 @@
         "unavailable": "Este enlace ya no está disponible",
         "titleNamed": "Añadir {name}",
         "title": "Añadir este coworker",
-        "description": "Revisa lo que hace este coworker y colócalo en tu tablero.",
+        "description": "{count, plural, one {Revisa lo que hace este coworker y colócalo en tu tablero.} other {Revisa lo que hacen estos coworkers y colócalos en tu tablero.}}",
         "sentBy": "{name} te envió una copia de este coworker. Funcionará en tu propia Box.",
         "sentBySomeone": "Alguien te envió una copia de este coworker. Funcionará en tu propia Box."
     },

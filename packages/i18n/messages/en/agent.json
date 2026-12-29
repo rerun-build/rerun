@@ -86,6 +86,8 @@
         "planLimitHint.windows.session": "Name of a usage window of an AI subscription: the current session.",
         "shareAgentDialog.carried.database": "{size} is a size like 2.4 MB.",
         "shareAgentDialog.packing": "Button label while the share link is being built.",
+        "sharedLinksSection.with": "Under a share link that carries several coworkers. {names} are the names of the others, e.g. \"Penny and Atlas\".",
+        "shareAgentDialog.addCoworkers": "Button of the dialog sharing one coworker: turns it into a link that carries several.",
         "sharedLinksSection.added": "How many times someone added a copy of the coworker through this link.",
         "skillEditor.namePlaceholder": "Example skill name.",
         "skillEditor.procedure": "Label of the field holding the step-by-step instructions of the skill.",
@@ -1048,29 +1050,30 @@
         "cancel": "Cancel",
         "packing": "Packing the coworker…",
         "createLink": "Create link",
+        "addCoworkers": "Add coworkers",
         "carried": {
             "memories": "{count, plural, one {# memory} other {# memories}}",
-            "database": "its database ({size}, not scanned for secrets)",
+            "database": "{count, plural, one {its database} other {their databases}} ({size}, not scanned for secrets)",
             "files": "{count, plural, one {# workspace file} other {# workspace files}}"
         },
         "confirmTitle": "Send {name} with its data?",
-        "confirmDescription": "The copy will carry {items}. Anyone holding the link can read all of it until you revoke it."
+        "confirmDescription": "{count, plural, one {The copy} other {The copies}} will carry {items}. Anyone holding the link can read all of it until you revoke it."
     },
     "shareAgentLink": {
         "label": "Share link",
-        "reused": "A link with these same answers already existed for this coworker, so here it is rather than a second copy.",
-        "fresh": "Anyone holding this link can add a copy of this coworker to their own board. Revoke it whenever you want.",
+        "reused": "{count, plural, one {A link with these same answers already existed for this coworker, so here it is rather than a second copy.} other {A link with these same answers already existed for these coworkers, so here it is rather than a second copy.}}",
+        "fresh": "{count, plural, one {Anyone holding this link can add a copy of this coworker to their own board. Revoke it whenever you want.} other {Anyone holding this link can add a copy of these # coworkers to their own board. Revoke it whenever you want.}}",
         "copy": "Copy the share link"
     },
     "shareAgentSend": {
-        "alwaysTitle": "Always with it",
+        "alwaysTitle": "{count, plural, one {Always with it} other {Always with them}}",
         "always": {
-            "personality": "Its personality",
-            "skills": "Its skills",
-            "routines": "Its routines",
-            "webhooks": "Its webhooks"
+            "personality": "{count, plural, one {Its personality} other {Their personalities}}",
+            "skills": "{count, plural, one {Its skills} other {Their skills}}",
+            "routines": "{count, plural, one {Its routines} other {Their routines}}",
+            "webhooks": "{count, plural, one {Its webhooks} other {Their webhooks}}"
         },
-        "dataTitle": "Its data, if you want",
+        "dataTitle": "{count, plural, one {Its data, if you want} other {Their data, if you want}}",
         "memories": "Memories",
         "memoriesCount": "{count, plural, one {# memory} other {# memories}} · {size}",
         "memoriesEmpty": "Nothing remembered yet",
@@ -1119,7 +1122,7 @@
     "sharedLinksSection": {
         "revokeFailed": "Could not revoke this link",
         "revoked": "Link revoked",
-        "revokedDescription": "The copy it carried has been deleted. Anyone opening it now gets nothing.",
+        "revokedDescription": "{count, plural, one {The copy it carried has been deleted. Anyone opening it now gets nothing.} other {The copies it carried have been deleted. Anyone opening it now gets nothing.}}",
         "label": "Share links",
         "helper": "Anyone holding one can add a copy of this coworker to their own board.",
         "carried": {
@@ -1130,9 +1133,10 @@
         "notUsed": "Not used yet",
         "added": "Added {count, plural, one {# time} other {# times}}",
         "agentOnly": "The coworker only, no data",
+        "with": "With {names}",
         "copy": "Copy the share link",
         "revokeTitle": "Revoke this share link?",
-        "revokeDescription": "The copy it carries is deleted right away. Anyone who already added the coworker keeps theirs.",
+        "revokeDescription": "{count, plural, one {The copy it carries is deleted right away. Anyone who already added the coworker keeps theirs.} other {The # copies it carries are deleted right away. Anyone who already added them keeps theirs.}}",
         "revoke": "Revoke",
         "revokeLabel": "Revoke this link"
     },
@@ -1579,7 +1583,8 @@
         "placeCaption": "Drop it on your board, ready to run.",
         "trialAdd": "Start free trial & add it",
         "planAdd": "Subscribe {price}/mo & add it",
-        "add": "Add to my board"
+        "add": "Add to my board",
+        "addAll": "{count, plural, one {Add to my board} other {Add all # to my board}}"
     },
     "schedule": {
         "onceOn": "Once, {date}",
@@ -1725,5 +1730,24 @@
     },
     "coworkerRequests": {
         "askedBy": "{name} asked · {title}"
+    },
+    "shareTeam": {
+        "title": "Share coworkers",
+        "full": "{max} coworkers, the most a link carries",
+        "confirmTitle": "{count, plural, one {Send # coworker with its data?} other {Send # coworkers with their data?}}",
+        "description": "{count, plural, =0 {Pick who goes} one {# coworker, one link} other {# coworkers, one link}}",
+        "packing": "{count, plural, one {Packing # coworker…} other {Packing # coworkers…}}",
+        "selectAll": "Select all",
+        "clear": "Clear",
+        "search": "Search a coworker",
+        "nobody": "Nobody yet",
+        "leftBehind": "{from} hands work to {to}",
+        "add": "Add"
+    },
+    "sharedTeam": {
+        "names": "{names} and {count, plural, one {# other} other {# others}}",
+        "sentBy": "{name} sent you {count, plural, one {# coworker} other {# coworkers}}.",
+        "sentBySomeone": "Someone sent you {count, plural, one {# coworker} other {# coworkers}}.",
+        "apps": "Apps to connect"
     }
 }

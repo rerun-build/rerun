@@ -25,7 +25,7 @@ import { boardDb, canInBoxes, refuseGesture, type BoardSlice, type BoardState } 
 export type PendingAgentDraft = { name: string; description?: string; look?: CoworkerLook; serviceSlugs: string[]; kickoff?: string; model?: PinnedModel; emailLocalPart?: string }
 
 // What the placement puts down: a coworker started from scratch, the coworkers a template captured,
-// the single coworker a share link carries, or a copy of one.
+// the coworkers a share link carries, or a copy of one.
 type PlacementSource =
     | { kind: 'scratch'; draft: PendingAgentDraft }
     | { kind: 'template'; slug: string; title: string; again?: boolean; keepOff?: TemplateKeepOff }
@@ -174,10 +174,10 @@ async function createFromSource(store: Creator, source: PlacementSource, space: 
                 toast.error(translated('builder.boardToasts.addFailed'), { description: refusalText(res) })
                 return
             }
-            track('agent_share_installed', { inactive: res.inactive })
+            track('agent_share_installed', { inactive: res.inactive > 0, coworkers: res.names.length, failed: res.failed.length })
             reportShareInstall(res)
             landCreated(store, res.agents)
-            store.selectAgentWhenReady(res.agentId)
+            store.selectAgentWhenReady(res.agentIds[0])
             return
         }
 
@@ -248,7 +248,8 @@ export const createPlacementSlice: BoardSlice<PlacementSlice> = (set, get) => ({
         set({ placement: { source: { kind: 'template', slug: template.slug, title: template.title, again: template.again, keepOff: template.keepOff }, labels: template.agentNames, placed: [], spaceId: null, installing: false }, selectedAgentId: null, selectedSpaceId: null })
     },
 
-    // A share link carries a single coworker, so a single tile: the queue closes on the first drop.
+    // One gesture for the whole link: the queue closes on the first drop, and the server finds the other
+    // coworkers a cell beside the first.
     beginAgentSharePlacement: share => {
         set({ placement: { source: { kind: 'share', token: share.token, title: share.agentName }, labels: [share.agentName], placed: [], spaceId: null, installing: false }, selectedAgentId: null, selectedSpaceId: null })
     },

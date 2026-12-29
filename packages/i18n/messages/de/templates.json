@@ -9,6 +9,7 @@
         "openOne": "Öffne einen und starte seine Installation: Er verbindet mit dir, was er braucht.",
         "landedInactive": "Er ist inaktiv gelandet: Dein Tarif hat keinen freien Coworker-Slot.",
         "agentLanded": "\"{name}\" ist auf deinem Board gelandet",
+        "teamLanded": "{count, plural, one {# Coworker ist auf deinem Board gelandet} other {# Coworker sind auf deinem Board gelandet}}",
         "openIt": "Öffne ihn und starte seine Installation: Er verbindet mit dir, was er braucht.",
         "webhooksMoved": "{count, plural, one {# Webhook hat eine neue URL bekommen: Richte deine Dienste auf die eigene Adresse der Kopie aus.} other {# Webhooks haben eine neue URL bekommen: Richte deine Dienste auf die eigene Adresse der Kopie aus.}}",
         "schedulesDoubled": "{count, plural, one {# Zeitplan läuft auch auf der Kopie. Schalte ihn aus, wenn die Arbeit nicht doppelt passieren soll.} other {# Zeitpläne laufen auch auf der Kopie. Schalte sie aus, wenn die Arbeit nicht doppelt passieren soll.}}",

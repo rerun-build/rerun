@@ -1,17 +1,18 @@
 'use client'
 
-import type { AgentSharePreview } from '@rerun/contracts'
+import type { SharedCoworkers } from '@rerun/contracts'
 import { track } from '@rerun/analytics/client'
 import { useTranslations } from 'next-intl'
-import { useEffect } from 'react'
+import { useEffect, useMemo, type ReactNode } from 'react'
 import { toast } from 'sonner'
 import { ScrollFade } from '@rerun/ui/primitives'
 import { getSharedAgentAction } from '@/app/api/_actions/agent-share.actions'
 import { SharedAgentBoard } from '@/components/agent/share/SharedAgentBoard'
-import { sharedAgentCardProps } from '@/components/agent/share/shared-agent-contents'
+import { SharedInstallFooter } from '@/components/agent/share/SharedInstallFooter'
+import { useSharedAgentCardProps } from '@/components/agent/share/shared-agent-contents'
+import { SharedTeamPanel } from '@/components/agent/share/team/SharedTeamPanel'
+import { useCoworkerNames } from '@/components/agent/share/useCoworkerNames'
 import { TemplateDetailAgentCard } from '@/components/templates/TemplateDetailAgentCard'
-import { TemplateInstallSteps } from '@/components/templates/TemplateInstallSteps'
-import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useAgentShareCta } from '@/lib/agents/useAgentShareCta'
@@ -23,6 +24,8 @@ export function AgentShareDeepLinkDialog({ token }: { token: string }) {
     const t = useTranslations('dialogs.agentShare')
     const preview = useAgentShareStore(s => s.preview)
     const closeLink = useAgentShareStore(s => s.closeLink)
+    const namesOf = useCoworkerNames()
+    const count = preview?.coworkers.length ?? 1
 
     useEffect(() => {
         if (useAgentShareStore.getState().preview) return
@@ -48,23 +51,32 @@ export function AgentShareDeepLinkDialog({ token }: { token: string }) {
                     {/* The panel already shows the title: this only exists for Radix, which requires
                         an accessible title and description on any dialog content. */}
                     <DialogHeader className="sr-only">
-                        <DialogTitle>{preview ? t('titleNamed', { name: preview.agent.name }) : t('title')}</DialogTitle>
-                        <DialogDescription>{t('description')}</DialogDescription>
+                        <DialogTitle>{preview ? t('titleNamed', { name: namesOf(preview.coworkers.map(({ agent }) => agent.name)) }) : t('title')}</DialogTitle>
+                        <DialogDescription>{t('description', { count })}</DialogDescription>
                     </DialogHeader>
-                    {preview ? <SharedAgentPanel token={token} preview={preview} onDone={closeLink} /> : <SharedAgentSkeleton />}
+                    {preview ? <SharedCoworkersPanel token={token} preview={preview} onDone={closeLink} /> : <SharedAgentSkeleton />}
                 </div>
             </DialogContent>
         </Dialog>
     )
 }
 
-function SharedAgentPanel({ token, preview, onDone }: { token: string; preview: AgentSharePreview; onDone: () => void }) {
-    const t = useTranslations('dialogs.agentShare')
+function SharedCoworkersPanel({ token, preview, onDone }: { token: string; preview: SharedCoworkers; onDone: () => void }) {
+    const count = preview.coworkers.length
     useEffect(() => {
-        track('agent_share_opened', {})
-    }, [])
+        track('agent_share_opened', { coworkers: count })
+    }, [count])
 
-    const { comesWith, notes } = sharedAgentCardProps(preview)
+    const footer = <SharedInstallFooter cta={useAgentShareCta(token, preview, onDone)} />
+    return count > 1 ? <SharedTeamPanel preview={preview} footer={footer} /> : <SharedAgentPanel preview={preview} footer={footer} />
+}
+
+function SharedAgentPanel({ preview: { coworkers, sharedBy }, footer }: { preview: SharedCoworkers; footer: ReactNode }) {
+    const t = useTranslations('dialogs.agentShare')
+    const [coworker] = coworkers
+    const { agent, connectors } = coworker
+    const { comesWith, notes } = useSharedAgentCardProps(coworker)
+    const agents = useMemo(() => [agent], [agent])
 
     return (
         <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col">
@@ -72,30 +84,17 @@ function SharedAgentPanel({ token, preview, onDone }: { token: string; preview: 
                 only page this coworker has, and a picture framed inside the padding would read as an
                 illustration of the card rather than as the agent itself. */}
             <ScrollFade className="min-h-0 flex-1">
-                <SharedAgentBoard agent={preview.agent} connectors={preview.connectors} />
+                <SharedAgentBoard agents={agents} connectors={connectors} />
                 <div className="flex flex-col gap-5 p-5">
                     <div className="space-y-1.5">
-                        <h2 className="text-lg font-medium">{preview.agent.name}</h2>
-                        <p className="text-sm text-muted-foreground">{preview.sharedBy ? t('sentBy', { name: preview.sharedBy }) : t('sentBySomeone')}</p>
+                        <h2 className="text-lg font-medium">{agent.name}</h2>
+                        <p className="text-sm text-muted-foreground">{sharedBy ? t('sentBy', { name: sharedBy }) : t('sentBySomeone')}</p>
                     </div>
 
-                    <TemplateDetailAgentCard agent={preview.agent} connectors={preview.connectors} comesWith={comesWith} notes={notes} />
+                    <TemplateDetailAgentCard agent={agent} connectors={connectors} comesWith={comesWith} notes={notes} />
                 </div>
             </ScrollFade>
-            <InstallFooter token={token} preview={preview} onDone={onDone} />
-        </div>
-    )
-}
-
-function InstallFooter({ token, preview, onDone }: { token: string; preview: AgentSharePreview; onDone: () => void }) {
-    const cta = useAgentShareCta(token, preview, onDone)
-    return (
-        <div className="flex flex-col gap-3 border-t bg-muted/50 px-5 py-4 max-sm:pb-[calc(1rem+env(safe-area-inset-bottom))]">
-            {cta.steps.length > 1 && <TemplateInstallSteps steps={cta.steps} />}
-            <Button className="w-full" loading={cta.pending} disabled={!!cta.disabledReason} onClick={cta.run}>
-                {cta.label}
-            </Button>
-            {(cta.disabledReason || cta.note) && <p className="text-center text-xs text-muted-foreground">{cta.disabledReason ?? cta.note}</p>}
+            {footer}
         </div>
     )
 }

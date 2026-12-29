@@ -934,29 +934,30 @@
         "cancel": "취소",
         "packing": "동료 준비 중…",
         "createLink": "링크 만들기",
+        "addCoworkers": "동료 추가",
         "carried": {
             "memories": "{count, plural, other {기억 #개}}",
-            "database": "데이터베이스({size}, 비밀 값 검사 안 함)",
+            "database": "{count, plural, other {데이터베이스({size}, 비밀 값 검사 안 함)}}",
             "files": "{count, plural, other {작업 공간 파일 #개}}"
         },
         "confirmTitle": "{name} 동료를 데이터와 함께 보낼까요?",
-        "confirmDescription": "복사본에 포함되는 항목: {items}. 링크를 가진 누구나 취소하기 전까지 모두 읽을 수 있어요."
+        "confirmDescription": "{count, plural, other {복사본에 포함되는 항목: {items}. 링크를 가진 누구나 취소하기 전까지 모두 읽을 수 있어요.}}"
     },
     "shareAgentLink": {
         "label": "공유 링크",
-        "reused": "이 동료에 대해 같은 선택으로 만든 링크가 이미 있어서, 복사본을 하나 더 만들지 않고 그 링크를 드려요.",
-        "fresh": "이 링크를 가진 누구나 자기 보드에 이 동료의 복사본을 추가할 수 있어요. 언제든 취소할 수 있어요.",
+        "reused": "{count, plural, =1 {이 동료에 대해 같은 선택으로 만든 링크가 이미 있어서, 복사본을 하나 더 만들지 않고 그 링크를 드려요.} other {이 동료들에 대해 같은 선택으로 만든 링크가 이미 있어서, 복사본을 하나 더 만들지 않고 그 링크를 드려요.}}",
+        "fresh": "{count, plural, =1 {이 링크를 가진 누구나 자기 보드에 이 동료의 복사본을 추가할 수 있어요. 언제든 취소할 수 있어요.} other {이 링크를 가진 누구나 자기 보드에 이 동료 #명의 복사본을 추가할 수 있어요. 언제든 취소할 수 있어요.}}",
         "copy": "공유 링크 복사"
     },
     "shareAgentSend": {
-        "alwaysTitle": "항상 함께",
+        "alwaysTitle": "{count, plural, other {항상 함께}}",
         "always": {
-            "personality": "성격",
-            "skills": "스킬",
-            "routines": "루틴",
-            "webhooks": "웹훅"
+            "personality": "{count, plural, other {성격}}",
+            "skills": "{count, plural, other {스킬}}",
+            "routines": "{count, plural, other {루틴}}",
+            "webhooks": "{count, plural, other {웹훅}}"
         },
-        "dataTitle": "데이터, 원하면",
+        "dataTitle": "{count, plural, other {데이터, 원하면}}",
         "memories": "기억",
         "memoriesCount": "{count, plural, other {기억 #개}} · {size}",
         "memoriesEmpty": "아직 기억한 내용이 없어요",
@@ -1005,7 +1006,7 @@
     "sharedLinksSection": {
         "revokeFailed": "이 링크를 취소할 수 없어요",
         "revoked": "링크를 취소했어요",
-        "revokedDescription": "링크에 담긴 복사본이 삭제됐어요. 이제 링크를 열어도 아무것도 받을 수 없어요.",
+        "revokedDescription": "{count, plural, other {링크에 담긴 복사본이 삭제됐어요. 이제 링크를 열어도 아무것도 받을 수 없어요.}}",
         "label": "공유 링크",
         "helper": "링크를 가진 누구나 자기 보드에 이 동료의 복사본을 추가할 수 있어요.",
         "carried": {
@@ -1016,9 +1017,10 @@
         "notUsed": "아직 사용 안 됨",
         "added": "{count, plural, other {#회 추가됨}}",
         "agentOnly": "데이터 없이 동료만",
+        "with": "함께 담긴 동료: {names}",
         "copy": "공유 링크 복사",
         "revokeTitle": "이 공유 링크를 취소할까요?",
-        "revokeDescription": "링크에 담긴 복사본이 즉시 삭제돼요. 이미 동료를 추가한 사람은 그대로 유지해요.",
+        "revokeDescription": "{count, plural, =1 {링크에 담긴 복사본이 즉시 삭제돼요. 이미 동료를 추가한 사람은 그대로 유지해요.} other {링크에 담긴 복사본 #개가 즉시 삭제돼요. 이미 동료를 추가한 사람은 그대로 유지해요.}}",
         "revoke": "취소",
         "revokeLabel": "이 링크 취소"
     },
@@ -1465,7 +1467,8 @@
         "placeCaption": "보드에 놓으면 바로 실행할 수 있어요.",
         "trialAdd": "무료 체험 시작하고 추가",
         "planAdd": "{price}/월 구독하고 추가",
-        "add": "내 보드에 추가"
+        "add": "내 보드에 추가",
+        "addAll": "{count, plural, =1 {내 보드에 추가} other {#명 모두 내 보드에 추가}}"
     },
     "schedule": {
         "onceOn": "1회, {date}",
@@ -1611,5 +1614,24 @@
     },
     "coworkerRequests": {
         "askedBy": "{name} 요청 · {title}"
+    },
+    "shareTeam": {
+        "title": "동료 공유",
+        "full": "동료 {max}명, 링크당 최대치",
+        "confirmTitle": "{count, plural, other {동료 #명을 데이터와 함께 보낼까요?}}",
+        "description": "{count, plural, =0 {보낼 동료를 선택하세요} other {동료 #명, 링크 하나}}",
+        "packing": "{count, plural, other {동료 #명 준비 중…}}",
+        "selectAll": "모두 선택",
+        "clear": "선택 해제",
+        "search": "동료 검색",
+        "nobody": "아직 없음",
+        "leftBehind": "{from}에서 {to}에게 작업 전달",
+        "add": "추가"
+    },
+    "sharedTeam": {
+        "names": "{count, plural, other {{names} 외 #명}}",
+        "sentBy": "{count, plural, other {{name}님이 동료 #명을 보냈어요.}}",
+        "sentBySomeone": "{count, plural, other {누군가 동료 #명을 보냈어요.}}",
+        "apps": "연결할 앱"
     }
 }

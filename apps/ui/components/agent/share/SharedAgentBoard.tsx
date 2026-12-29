@@ -2,7 +2,6 @@
 
 import type { TemplateAgent, TemplateConnector } from '@rerun/contracts'
 import { TemplateCardBoard } from '@rerun/ui/iso-grid'
-import { useMemo } from 'react'
 
 const SHARE_MAX_ZOOM = 3
 
@@ -18,11 +17,10 @@ const SHARE_MAX_ZOOM = 3
 // The zoom ceiling is lowered from the cards' own: a template ships a handful of connectors and the
 // fit never reaches it, where a share is one agent and often a single service, which at 4.8 turns
 // into one diamond filling the banner edge to edge.
-export function SharedAgentBoard({ agent, connectors }: { agent: TemplateAgent; connectors: TemplateConnector[] }) {
-    // buildTiles memoizes on the array itself: a literal written inline hands it a new one on every
-    // render of the panel, and the entrance cascade restarts under its own feet.
-    const agents = useMemo(() => [agent], [agent])
-
+//
+// `agents` keeps its identity from one render to the next: buildTiles memoizes on the array itself, and a
+// literal written inline would restart the entrance cascade under its own feet.
+export function SharedAgentBoard({ agents, connectors }: { agents: TemplateAgent[]; connectors: TemplateConnector[] }) {
     return (
         // The background is repeated here because the board measures its frame before drawing and
         // renders nothing for one paint, which would otherwise flash the popover behind it.

@@ -934,29 +934,30 @@
         "cancel": "Hủy",
         "packing": "Đang đóng gói coworker…",
         "createLink": "Tạo liên kết",
+        "addCoworkers": "Thêm coworker",
         "carried": {
             "memories": "{count, plural, other {# ký ức}}",
-            "database": "cơ sở dữ liệu của nó ({size}, chưa quét tìm bí mật)",
+            "database": "{count, plural, =1 {cơ sở dữ liệu của nó} other {cơ sở dữ liệu của chúng}} ({size}, chưa quét tìm bí mật)",
             "files": "{count, plural, other {# file workspace}}"
         },
         "confirmTitle": "Gửi {name} kèm dữ liệu?",
-        "confirmDescription": "Bản sao sẽ gồm {items}. Bất kỳ ai có liên kết đều có thể đọc toàn bộ cho đến khi bạn thu hồi."
+        "confirmDescription": "{count, plural, =1 {Bản sao} other {Các bản sao}} sẽ gồm {items}. Bất kỳ ai có liên kết đều có thể đọc toàn bộ cho đến khi bạn thu hồi."
     },
     "shareAgentLink": {
         "label": "Liên kết chia sẻ",
-        "reused": "Coworker này đã có sẵn một liên kết với đúng các câu trả lời này, nên đây là liên kết đó thay vì tạo thêm một bản sao.",
-        "fresh": "Bất kỳ ai có liên kết này đều có thể thêm một bản sao coworker này vào board của họ. Bạn có thể thu hồi bất cứ lúc nào.",
+        "reused": "{count, plural, =1 {Coworker này đã có sẵn một liên kết với đúng các câu trả lời này, nên đây là liên kết đó thay vì tạo thêm một bản sao.} other {Các coworker này đã có sẵn một liên kết với đúng các câu trả lời này, nên đây là liên kết đó thay vì tạo thêm một bản sao.}}",
+        "fresh": "{count, plural, =1 {Bất kỳ ai có liên kết này đều có thể thêm một bản sao coworker này vào board của họ. Bạn có thể thu hồi bất cứ lúc nào.} other {Bất kỳ ai có liên kết này đều có thể thêm bản sao của # coworker này vào board của họ. Bạn có thể thu hồi bất cứ lúc nào.}}",
         "copy": "Sao chép liên kết chia sẻ"
     },
     "shareAgentSend": {
-        "alwaysTitle": "Luôn đi cùng",
+        "alwaysTitle": "{count, plural, other {Luôn đi cùng}}",
         "always": {
-            "personality": "Tính cách",
-            "skills": "Các skill",
-            "routines": "Các tác vụ định kỳ",
-            "webhooks": "Webhook"
+            "personality": "{count, plural, other {Tính cách}}",
+            "skills": "{count, plural, other {Các skill}}",
+            "routines": "{count, plural, other {Các tác vụ định kỳ}}",
+            "webhooks": "{count, plural, other {Webhook}}"
         },
-        "dataTitle": "Dữ liệu của nó, nếu bạn muốn",
+        "dataTitle": "{count, plural, =1 {Dữ liệu của nó, nếu bạn muốn} other {Dữ liệu của chúng, nếu bạn muốn}}",
         "memories": "Bộ nhớ",
         "memoriesCount": "{count, plural, other {# mục ghi nhớ}} · {size}",
         "memoriesEmpty": "Chưa ghi nhớ gì",
@@ -1005,7 +1006,7 @@
     "sharedLinksSection": {
         "revokeFailed": "Không thể thu hồi liên kết này",
         "revoked": "Đã thu hồi liên kết",
-        "revokedDescription": "Bản sao đi kèm đã bị xóa. Ai mở liên kết lúc này sẽ không nhận được gì.",
+        "revokedDescription": "{count, plural, other {Bản sao đi kèm đã bị xóa. Ai mở liên kết lúc này sẽ không nhận được gì.}}",
         "label": "Liên kết chia sẻ",
         "helper": "Bất kỳ ai có liên kết đều có thể thêm một bản sao coworker này vào board của họ.",
         "carried": {
@@ -1016,9 +1017,10 @@
         "notUsed": "Chưa được dùng",
         "added": "Đã thêm {count, plural, other {# lần}}",
         "agentOnly": "Chỉ coworker, không kèm dữ liệu",
+        "with": "Cùng {names}",
         "copy": "Sao chép liên kết chia sẻ",
         "revokeTitle": "Thu hồi liên kết chia sẻ này?",
-        "revokeDescription": "Bản sao đi kèm sẽ bị xóa ngay. Những ai đã thêm coworker vẫn giữ bản của họ.",
+        "revokeDescription": "{count, plural, =1 {Bản sao đi kèm sẽ bị xóa ngay. Những ai đã thêm coworker vẫn giữ bản của họ.} other {# bản sao đi kèm sẽ bị xóa ngay. Những ai đã thêm các coworker đó vẫn giữ bản của họ.}}",
         "revoke": "Thu hồi",
         "revokeLabel": "Thu hồi liên kết này"
     },
@@ -1465,7 +1467,8 @@
         "placeCaption": "Thả vào board của bạn, sẵn sàng chạy.",
         "trialAdd": "Dùng thử miễn phí và thêm",
         "planAdd": "Đăng ký {price}/tháng và thêm",
-        "add": "Thêm vào board của tôi"
+        "add": "Thêm vào board của tôi",
+        "addAll": "{count, plural, =1 {Thêm vào board của tôi} other {Thêm cả # vào board của tôi}}"
     },
     "schedule": {
         "onceOn": "Một lần, {date}",
@@ -1611,5 +1614,24 @@
     },
     "coworkerRequests": {
         "askedBy": "{name} đã yêu cầu · {title}"
+    },
+    "shareTeam": {
+        "title": "Chia sẻ coworker",
+        "full": "{max} coworker, tối đa cho một liên kết",
+        "confirmTitle": "{count, plural, other {Gửi # coworker kèm dữ liệu?}}",
+        "description": "{count, plural, =0 {Chọn coworker để gửi} other {# coworker, một liên kết}}",
+        "packing": "{count, plural, other {Đang đóng gói # coworker…}}",
+        "selectAll": "Chọn tất cả",
+        "clear": "Bỏ chọn",
+        "search": "Tìm coworker",
+        "nobody": "Chưa có ai",
+        "leftBehind": "{from} giao việc cho {to}",
+        "add": "Thêm"
+    },
+    "sharedTeam": {
+        "names": "{names} và {count, plural, other {# coworker khác}}",
+        "sentBy": "{name} đã gửi cho bạn {count, plural, other {# coworker}}.",
+        "sentBySomeone": "Ai đó đã gửi cho bạn {count, plural, other {# coworker}}.",
+        "apps": "Ứng dụng cần kết nối"
     }
 }

@@ -329,7 +329,7 @@
         "unavailable": "Bu paylaşım bağlantısı artık kullanılamıyor",
         "titleNamed": "Ekle: {name}",
         "title": "Bu coworker'ı ekle",
-        "description": "Bu coworker'ın ne yaptığını inceleyin, ardından panonuza yerleştirin.",
+        "description": "{count, plural, one {Bu coworker'ın ne yaptığını inceleyin, ardından panonuza yerleştirin.} other {Bu coworker'ların ne yaptığını inceleyin, ardından panonuza yerleştirin.}}",
         "sentBy": "{name} size bu coworker'ın bir kopyasını gönderdi. Kendi Box'ınızda çalışacak.",
         "sentBySomeone": "Biri size bu coworker'ın bir kopyasını gönderdi. Kendi Box'ınızda çalışacak."
     },

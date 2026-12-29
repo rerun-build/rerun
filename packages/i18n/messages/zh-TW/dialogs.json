@@ -329,7 +329,7 @@
         "unavailable": "此分享連結已無法使用",
         "titleNamed": "新增 {name}",
         "title": "新增這位同事",
-        "description": "查看這位同事的工作內容，然後將它放到您的看板上。",
+        "description": "{count, plural, =1 {查看這位同事的工作內容，然後把它放到您的看板上。} other {查看這些同事的工作內容，然後把他們放到您的看板上。}}",
         "sentBy": "{name} 傳送了這位同事的副本給您。它會在您自己的 Box 上運作。",
         "sentBySomeone": "有人傳送了這位同事的副本給您。它會在您自己的 Box 上運作。"
     },

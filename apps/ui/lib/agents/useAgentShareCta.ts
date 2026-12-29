@@ -1,12 +1,13 @@
 'use client'
 
-import type { AgentSharePreview } from '@rerun/contracts'
+import type { SharedCoworkers } from '@rerun/contracts'
 import { useLocale, useTranslations } from 'next-intl'
 import { useTransition } from 'react'
 import { isSubscriptionEntitled, PLAN_CURRENCY, basePriceCents, trialOffer, trialOfferLine } from '@rerun/cloud/billing'
 import { startPlan } from '@rerun/cloud/billing.client'
 import { CreditCard, LayoutGridIcon, type LucideIcon } from '@/lib/icons'
 import { TRIAL_DAYS, formatAmount, trialLimitsCaption } from '@rerun/contracts'
+import { useCoworkerNames } from '@/components/agent/share/useCoworkerNames'
 import { useWorkspaceManager } from '@/components/brand/useWorkspaceManager'
 import { useBoxViewer } from '@/hooks/useBoxAccess'
 import { useBoardStore } from '@/stores/board.store'
@@ -31,7 +32,7 @@ export type AgentShareCta = {
     run: () => void
 }
 
-export function useAgentShareCta(token: string, preview: AgentSharePreview, onDone: () => void): AgentShareCta {
+export function useAgentShareCta(token: string, { coworkers }: SharedCoworkers, onDone: () => void): AgentShareCta {
     const { workspace } = useSession()
     const [pending, startTransition] = useTransition()
     const requestCreation = useBoardStore(s => s.requestCreation)
@@ -42,6 +43,7 @@ export function useAgentShareCta(token: string, preview: AgentSharePreview, onDo
     const tManaged = useTranslations('managed.paused')
     const manager = useWorkspaceManager()
     const locale = useLocale()
+    const namesOf = useCoworkerNames()
 
     const planPrice = formatAmount(basePriceCents(), PLAN_CURRENCY, locale)
     const offer = trialOffer(workspace)
@@ -52,8 +54,10 @@ export function useAgentShareCta(token: string, preview: AgentSharePreview, onDo
         : { label: tTrial('subscribe', { price: planPrice }), caption: tTrial('billedToday'), icon: CreditCard }
     const placeStep: ShareStep = { label: t('placeLabel'), caption: t('placeCaption'), icon: LayoutGridIcon }
 
+    const addLabel = coworkers.length > 1 ? t('addAll', { count: coworkers.length }) : t('add')
+
     const place = () => {
-        requestCreation({ kind: 'share', token, agentName: preview.agent.name }, viewer)
+        requestCreation({ kind: 'share', token, agentName: namesOf(coworkers.map(({ agent }) => agent.name)) }, viewer)
         onDone()
     }
 
@@ -68,7 +72,7 @@ export function useAgentShareCta(token: string, preview: AgentSharePreview, onDo
     // triggers signup and the paywall, so gating here would only get in the way of that moment.
     const hasSpace = useBoardStore.getState().spaces.length > 0
     if (manager && !isSubscriptionEntitled(workspace?.subscription_status)) {
-        return { gate: 'place', label: t('add'), note: null, steps: [], pending, disabledReason: tManaged('reason', { manager: manager.name }), run: () => {} }
+        return { gate: 'place', label: addLabel, note: null, steps: [], pending, disabledReason: tManaged('reason', { manager: manager.name }), run: () => {} }
     }
     if (hasSpace && !isSubscriptionEntitled(workspace?.subscription_status)) {
         return {
@@ -81,5 +85,5 @@ export function useAgentShareCta(token: string, preview: AgentSharePreview, onDo
         }
     }
 
-    return { gate: 'place', label: t('add'), note: null, steps: [], pending, run: place }
+    return { gate: 'place', label: addLabel, note: null, steps: [], pending, run: place }
 }

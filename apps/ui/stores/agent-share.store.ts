@@ -1,7 +1,7 @@
 import { create } from 'zustand'
-import type { AgentSharePreview } from '@rerun/contracts'
+import type { SharedCoworkers } from '@rerun/contracts'
 
-// The card of an agent received by link (`?share=<token>`). Same role as template-flow.store: it
+// The coworkers received by link (`?share=<token>`). Same role as template-flow.store: it
 // lives in a store because the board must know an install journey holds the screen, otherwise it
 // opens its library or its recruiting wizard on top.
 //
@@ -11,9 +11,9 @@ type AgentShareFlowState = {
     // Set as soon as the param is read, even before the fetch: without it the library's auto-open
     // rushes into the time of the request.
     token: string | null
-    preview: AgentSharePreview | null
+    preview: SharedCoworkers | null
     openLink: (token: string) => void
-    resolveLink: (preview: AgentSharePreview) => void
+    resolveLink: (preview: SharedCoworkers) => void
     closeLink: () => void
 }
 

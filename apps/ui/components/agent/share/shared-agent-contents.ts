@@ -27,7 +27,3 @@ export function useSharedAgentCardProps(preview: AgentSharePreview): { comesWith
         },
     }
 }
-
-// The name AgentShareDeepLinkDialog still calls, unconditionally in its render body: a hook under its
-// old name until that dialog switches to useSharedAgentCardProps.
-export const sharedAgentCardProps = useSharedAgentCardProps

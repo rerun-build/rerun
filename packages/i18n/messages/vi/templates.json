@@ -9,6 +9,7 @@
         "openOne": "Hãy mở một coworker và bắt đầu cài đặt: nó sẽ cùng bạn kết nối những gì cần thiết.",
         "landedInactive": "Nó đang không hoạt động: gói của bạn không còn chỗ trống cho coworker.",
         "agentLanded": "\"{name}\" đã xuất hiện trên board của bạn",
+        "teamLanded": "{count, plural, other {# coworker đã xuất hiện trên board của bạn}}",
         "openIt": "Hãy mở nó và bắt đầu cài đặt: nó sẽ cùng bạn kết nối những gì cần thiết.",
         "webhooksMoved": "{count, plural, other {# webhook có URL mới: hãy trỏ các dịch vụ của bạn tới địa chỉ riêng của bản sao.}}",
         "schedulesDoubled": "{count, plural, other {# lịch cũng chạy trên bản sao. Hãy tắt nếu công việc không nên diễn ra hai lần.}}",

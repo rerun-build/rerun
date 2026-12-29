@@ -9,6 +9,7 @@
         "openOne": "Open one and start its installation: it connects what it needs with you.",
         "landedInactive": "It landed inactive: your plan has no free coworker slot.",
         "agentLanded": "\"{name}\" landed on your board",
+        "teamLanded": "{count, plural, one {# coworker landed on your board} other {# coworkers landed on your board}}",
         "openIt": "Open it and start its installation: it connects what it needs with you.",
         "webhooksMoved": "{count, plural, one {# webhook got a new URL: point your services at the copy's own address.} other {# webhooks got a new URL: point your services at the copy's own address.}}",
         "schedulesDoubled": "{count, plural, one {# schedule runs on the copy too. Turn it off if the work should not happen twice.} other {# schedules run on the copy too. Turn them off if the work should not happen twice.}}",

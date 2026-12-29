@@ -9,6 +9,7 @@
         "openOne": "Open er een en start de installatie: hij koppelt samen met jou wat hij nodig heeft.",
         "landedInactive": "Hij staat inactief op je board: je abonnement heeft geen vrije coworker-plek.",
         "agentLanded": "\"{name}\" staat nu op je board",
+        "teamLanded": "{count, plural, one {# coworker staat nu op je bord} other {# coworkers staan nu op je bord}}",
         "openIt": "Open hem en start de installatie: hij koppelt samen met jou wat hij nodig heeft.",
         "webhooksMoved": "{count, plural, one {# webhook heeft een nieuwe URL: laat je diensten naar het eigen adres van de kopie wijzen.} other {# webhooks hebben een nieuwe URL: laat je diensten naar het eigen adres van de kopie wijzen.}}",
         "schedulesDoubled": "{count, plural, one {# planning draait ook op de kopie. Zet hem uit als het werk niet twee keer moet gebeuren.} other {# planningen draaien ook op de kopie. Zet ze uit als het werk niet twee keer moet gebeuren.}}",

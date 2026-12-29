@@ -329,7 +329,7 @@
         "unavailable": "Deze deellink is niet meer beschikbaar",
         "titleNamed": "{name} toevoegen",
         "title": "Deze coworker toevoegen",
-        "description": "Bekijk wat deze coworker doet en zet hem dan op je bord.",
+        "description": "{count, plural, one {Bekijk wat deze coworker doet en zet hem dan op je bord.} other {Bekijk wat deze coworkers doen en zet ze dan op je bord.}}",
         "sentBy": "{name} heeft je een kopie van deze coworker gestuurd. Hij draait op je eigen Box.",
         "sentBySomeone": "Iemand heeft je een kopie van deze coworker gestuurd. Hij draait op je eigen Box."
     },

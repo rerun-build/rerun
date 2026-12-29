@@ -9,6 +9,7 @@
         "openOne": "Abre uno e inicia su instalación: conecta contigo lo que necesita.",
         "landedInactive": "Llegó inactivo: tu plan no tiene ningún hueco de coworker libre.",
         "agentLanded": "\"{name}\" llegó a tu tablero",
+        "teamLanded": "{count, plural, one {# coworker llegó a tu tablero} other {# coworkers llegaron a tu tablero}}",
         "openIt": "Ábrelo e inicia su instalación: conecta contigo lo que necesita.",
         "webhooksMoved": "{count, plural, one {# webhook tiene una nueva URL: apunta tus servicios a la dirección de la copia.} other {# webhooks tienen una nueva URL: apunta tus servicios a la dirección de la copia.}}",
         "schedulesDoubled": "{count, plural, one {# programación también se ejecuta en la copia. Desactívala si el trabajo no debe hacerse dos veces.} other {# programaciones también se ejecutan en la copia. Desactívalas si el trabajo no debe hacerse dos veces.}}",

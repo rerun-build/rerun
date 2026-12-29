@@ -9,6 +9,7 @@
         "openOne": "Deschideți unul și porniți instalarea: conectează împreună cu dumneavoastră ce îi trebuie.",
         "landedInactive": "A ajuns inactiv: abonamentul nu mai are niciun loc liber pentru coworkeri.",
         "agentLanded": "„{name}” a ajuns pe panoul dumneavoastră",
+        "teamLanded": "{count, plural, one {# coworker a ajuns pe panoul dumneavoastră} few {# coworkeri au ajuns pe panoul dumneavoastră} other {# de coworkeri au ajuns pe panoul dumneavoastră}}",
         "openIt": "Deschideți-l și porniți instalarea: conectează împreună cu dumneavoastră ce îi trebuie.",
         "webhooksMoved": "{count, plural, one {# webhook a primit un URL nou: direcționați serviciile către adresa proprie a copiei.} few {# webhook-uri au primit un URL nou: direcționați serviciile către adresa proprie a copiei.} other {# de webhook-uri au primit un URL nou: direcționați serviciile către adresa proprie a copiei.}}",
         "schedulesDoubled": "{count, plural, one {# programare rulează și pe copie. Dezactivați-o dacă munca nu trebuie făcută de două ori.} few {# programări rulează și pe copie. Dezactivați-le dacă munca nu trebuie făcută de două ori.} other {# de programări rulează și pe copie. Dezactivați-le dacă munca nu trebuie făcută de două ori.}}",

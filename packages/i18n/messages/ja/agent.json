@@ -934,29 +934,30 @@
         "cancel": "キャンセル",
         "packing": "コワーカーをまとめています…",
         "createLink": "リンクを作成",
+        "addCoworkers": "コワーカーを追加",
         "carried": {
             "memories": "{count, plural, other {#件のメモリ}}",
-            "database": "データベース（{size}、シークレットのスキャンなし）",
+            "database": "{count, plural, other {データベース（{size}、シークレットのスキャンなし）}}",
             "files": "{count, plural, other {#件のワークスペースファイル}}"
         },
         "confirmTitle": "{name}をデータと一緒に送りますか？",
-        "confirmDescription": "コピーには{items}が含まれます。取り消すまで、リンクを持っている人は誰でもそのすべてを読めます。"
+        "confirmDescription": "{count, plural, other {コピーには{items}が含まれます。取り消すまで、リンクを持っている人は誰でもそのすべてを読めます。}}"
     },
     "shareAgentLink": {
         "label": "共有リンク",
-        "reused": "このコワーカーには同じ回答のリンクがすでにあったため、2つ目のコピーを作らずにそちらを表示しています。",
-        "fresh": "このリンクを持っている人は誰でも、このコワーカーのコピーを自分のボードに追加できます。いつでも取り消せます。",
+        "reused": "{count, plural, =1 {このコワーカーには同じ回答のリンクがすでにあったため、2つ目のコピーを作らずにそちらを表示しています。} other {これらのコワーカーには同じ回答のリンクがすでにあったため、2つ目のコピーを作らずにそちらを表示しています。}}",
+        "fresh": "{count, plural, =1 {このリンクを持っている人は誰でも、このコワーカーのコピーを自分のボードに追加できます。いつでも取り消せます。} other {このリンクを持っている人は誰でも、この#人のコワーカーのコピーを自分のボードに追加できます。いつでも取り消せます。}}",
         "copy": "共有リンクをコピー"
     },
     "shareAgentSend": {
-        "alwaysTitle": "いつも一緒に",
+        "alwaysTitle": "{count, plural, other {いつも一緒に}}",
         "always": {
-            "personality": "パーソナリティ",
-            "skills": "スキル",
-            "routines": "ルーティン",
-            "webhooks": "Webhook"
+            "personality": "{count, plural, other {パーソナリティ}}",
+            "skills": "{count, plural, other {スキル}}",
+            "routines": "{count, plural, other {ルーティン}}",
+            "webhooks": "{count, plural, other {Webhook}}"
         },
-        "dataTitle": "データ（必要なら）",
+        "dataTitle": "{count, plural, other {データ（必要なら）}}",
         "memories": "メモリ",
         "memoriesCount": "{count, plural, other {#件のメモリ}} · {size}",
         "memoriesEmpty": "まだ何も記憶していません",
@@ -1005,7 +1006,7 @@
     "sharedLinksSection": {
         "revokeFailed": "このリンクを取り消せませんでした",
         "revoked": "リンクを取り消しました",
-        "revokedDescription": "リンクに含まれていたコピーは削除されました。今リンクを開いても何も得られません。",
+        "revokedDescription": "{count, plural, other {リンクに含まれていたコピーは削除されました。今リンクを開いても何も得られません。}}",
         "label": "共有リンク",
         "helper": "リンクを持っている人は誰でも、このコワーカーのコピーを自分のボードに追加できます。",
         "carried": {
@@ -1016,9 +1017,10 @@
         "notUsed": "まだ使われていません",
         "added": "{count, plural, other {#回追加されました}}",
         "agentOnly": "コワーカーのみ、データなし",
+        "with": "一緒に: {names}",
         "copy": "共有リンクをコピー",
         "revokeTitle": "この共有リンクを取り消しますか？",
-        "revokeDescription": "リンクに含まれるコピーはすぐに削除されます。すでにコワーカーを追加した人の分はそのまま残ります。",
+        "revokeDescription": "{count, plural, =1 {リンクに含まれるコピーはすぐに削除されます。すでにコワーカーを追加した人の分はそのまま残ります。} other {リンクに含まれる#件のコピーはすぐに削除されます。すでにコワーカーを追加した人の分はそのまま残ります。}}",
         "revoke": "取り消す",
         "revokeLabel": "このリンクを取り消す"
     },
@@ -1465,7 +1467,8 @@
         "placeCaption": "ボードに置けば、すぐに動かせます。",
         "trialAdd": "無料トライアルを始めて追加",
         "planAdd": "月額{price}で購読して追加",
-        "add": "ボードに追加"
+        "add": "ボードに追加",
+        "addAll": "{count, plural, =1 {ボードに追加} other {#人すべてをボードに追加}}"
     },
     "schedule": {
         "onceOn": "1回のみ、{date}",
@@ -1611,5 +1614,24 @@
     },
     "coworkerRequests": {
         "askedBy": "{name} の依頼 · {title}"
+    },
+    "shareTeam": {
+        "title": "コワーカーを共有",
+        "full": "コワーカー{max}人（リンクの上限）",
+        "confirmTitle": "{count, plural, other {#人のコワーカーをデータと一緒に送りますか？}}",
+        "description": "{count, plural, =0 {送るコワーカーを選択} other {コワーカー#人、リンク1つ}}",
+        "packing": "{count, plural, other {#人のコワーカーをまとめています…}}",
+        "selectAll": "すべて選択",
+        "clear": "クリア",
+        "search": "コワーカーを検索",
+        "nobody": "まだいません",
+        "leftBehind": "{from}は{to}に仕事を引き継ぎます",
+        "add": "追加"
+    },
+    "sharedTeam": {
+        "names": "{count, plural, other {{names}ほか#人}}",
+        "sentBy": "{count, plural, other {{name}さんから#人のコワーカーが届きました。}}",
+        "sentBySomeone": "{count, plural, other {#人のコワーカーが届きました。}}",
+        "apps": "接続するアプリ"
     }
 }

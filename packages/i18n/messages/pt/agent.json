@@ -934,29 +934,30 @@
         "cancel": "Cancelar",
         "packing": "Empacotando o coworker…",
         "createLink": "Criar link",
+        "addCoworkers": "Adicionar coworkers",
         "carried": {
             "memories": "{count, plural, one {# memória} other {# memórias}}",
-            "database": "o banco de dados dele ({size}, sem verificação de segredos)",
+            "database": "{count, plural, one {o banco de dados dele} other {os bancos de dados deles}} ({size}, sem verificação de segredos)",
             "files": "{count, plural, one {# arquivo do workspace} other {# arquivos do workspace}}"
         },
         "confirmTitle": "Enviar {name} com os dados?",
-        "confirmDescription": "A cópia vai levar {items}. Qualquer pessoa com o link pode ler tudo até você revogá-lo."
+        "confirmDescription": "{count, plural, one {A cópia vai levar} other {As cópias vão levar}} {items}. Qualquer pessoa com o link pode ler tudo até você revogá-lo."
     },
     "shareAgentLink": {
         "label": "Link de compartilhamento",
-        "reused": "Já existia um link com essas mesmas respostas para este coworker, então ele está aqui em vez de uma segunda cópia.",
-        "fresh": "Qualquer pessoa com este link pode adicionar uma cópia deste coworker ao próprio quadro. Revogue quando quiser.",
+        "reused": "{count, plural, one {Já existia um link com essas mesmas respostas para este coworker, então ele está aqui em vez de uma segunda cópia.} other {Já existia um link com essas mesmas respostas para estes coworkers, então ele está aqui em vez de uma segunda cópia.}}",
+        "fresh": "{count, plural, one {Qualquer pessoa com este link pode adicionar uma cópia deste coworker ao próprio quadro. Revogue quando quiser.} other {Qualquer pessoa com este link pode adicionar uma cópia destes # coworkers ao próprio quadro. Revogue quando quiser.}}",
         "copy": "Copiar o link"
     },
     "shareAgentSend": {
-        "alwaysTitle": "Sempre com ele",
+        "alwaysTitle": "{count, plural, one {Sempre com ele} other {Sempre com eles}}",
         "always": {
-            "personality": "Sua personalidade",
-            "skills": "Suas skills",
-            "routines": "Suas rotinas",
-            "webhooks": "Seus webhooks"
+            "personality": "{count, plural, one {Sua personalidade} other {Suas personalidades}}",
+            "skills": "{count, plural, one {Suas skills} other {Suas skills}}",
+            "routines": "{count, plural, one {Suas rotinas} other {Suas rotinas}}",
+            "webhooks": "{count, plural, one {Seus webhooks} other {Seus webhooks}}"
         },
-        "dataTitle": "Seus dados, se você quiser",
+        "dataTitle": "{count, plural, one {Seus dados, se você quiser} other {Os dados deles, se você quiser}}",
         "memories": "Memórias",
         "memoriesCount": "{count, plural, one {# memória} other {# memórias}} · {size}",
         "memoriesEmpty": "Nada memorizado ainda",
@@ -1005,7 +1006,7 @@
     "sharedLinksSection": {
         "revokeFailed": "Não foi possível revogar este link",
         "revoked": "Link revogado",
-        "revokedDescription": "A cópia que ele levava foi excluída. Quem abrir agora não recebe nada.",
+        "revokedDescription": "{count, plural, one {A cópia que ele levava foi excluída. Quem abrir agora não recebe nada.} other {As cópias que ele levava foram excluídas. Quem abrir agora não recebe nada.}}",
         "label": "Links de compartilhamento",
         "helper": "Qualquer pessoa com um deles pode adicionar uma cópia deste coworker ao próprio quadro.",
         "carried": {
@@ -1016,9 +1017,10 @@
         "notUsed": "Ainda não usado",
         "added": "Adicionado {count, plural, one {# vez} other {# vezes}}",
         "agentOnly": "Só o coworker, sem dados",
+        "with": "Com {names}",
         "copy": "Copiar o link",
         "revokeTitle": "Revogar este link?",
-        "revokeDescription": "A cópia que ele leva é excluída na hora. Quem já adicionou o coworker fica com a sua.",
+        "revokeDescription": "{count, plural, one {A cópia que ele leva é excluída na hora. Quem já adicionou o coworker fica com a sua.} other {As # cópias que ele leva são excluídas na hora. Quem já as adicionou fica com as suas.}}",
         "revoke": "Revogar",
         "revokeLabel": "Revogar este link"
     },
@@ -1465,7 +1467,8 @@
         "placeCaption": "Coloque-o no seu quadro, pronto para rodar.",
         "trialAdd": "Começar teste grátis e adicionar",
         "planAdd": "Assinar por {price}/mês e adicionar",
-        "add": "Adicionar ao meu quadro"
+        "add": "Adicionar ao meu quadro",
+        "addAll": "{count, plural, one {Adicionar ao meu quadro} other {Adicionar os # ao meu quadro}}"
     },
     "schedule": {
         "onceOn": "Uma vez, {date}",
@@ -1611,5 +1614,24 @@
     },
     "coworkerRequests": {
         "askedBy": "{name} pediu · {title}"
+    },
+    "shareTeam": {
+        "title": "Compartilhar coworkers",
+        "full": "{max} coworkers, o máximo por link",
+        "confirmTitle": "{count, plural, one {Enviar # coworker com os dados?} other {Enviar # coworkers com os dados?}}",
+        "description": "{count, plural, =0 {Escolha quem vai} one {# coworker, um link} other {# coworkers, um link}}",
+        "packing": "{count, plural, one {Empacotando # coworker…} other {Empacotando # coworkers…}}",
+        "selectAll": "Selecionar tudo",
+        "clear": "Limpar",
+        "search": "Buscar um coworker",
+        "nobody": "Ninguém ainda",
+        "leftBehind": "{from} delega trabalho para {to}",
+        "add": "Adicionar"
+    },
+    "sharedTeam": {
+        "names": "{names} e {count, plural, one {mais #} other {mais #}}",
+        "sentBy": "{name} enviou para você {count, plural, one {# coworker} other {# coworkers}}.",
+        "sentBySomeone": "Alguém enviou para você {count, plural, one {# coworker} other {# coworkers}}.",
+        "apps": "Apps para conectar"
     }
 }

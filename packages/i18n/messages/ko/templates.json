@@ -9,6 +9,7 @@
         "openOne": "하나를 열고 설치를 시작하세요. 필요한 것을 함께 연결해요.",
         "landedInactive": "비활성 상태로 도착했어요. 요금제에 빈 동료 슬롯이 없어요.",
         "agentLanded": "\"{name}\" 동료가 보드에 도착했어요",
+        "teamLanded": "{count, plural, other {동료 #명이 보드에 도착했어요}}",
         "openIt": "동료를 열고 설치를 시작하세요. 필요한 것을 함께 연결해요.",
         "webhooksMoved": "{count, plural, other {웹훅 #개의 URL이 바뀌었어요. 서비스가 복사본의 주소를 가리키도록 바꾸세요.}}",
         "schedulesDoubled": "{count, plural, other {일정 #개가 복사본에서도 실행돼요. 작업이 두 번 실행되면 안 된다면 끄세요.}}",

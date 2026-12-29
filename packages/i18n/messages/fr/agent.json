@@ -934,29 +934,30 @@
         "cancel": "Annuler",
         "packing": "Préparation du coworker…",
         "createLink": "Créer le lien",
+        "addCoworkers": "Ajouter des coworkers",
         "carried": {
             "memories": "{count, plural, one {# souvenir} other {# souvenirs}}",
-            "database": "sa base de données ({size}, non analysée pour les secrets)",
+            "database": "{count, plural, one {sa base de données} other {leurs bases de données}} ({size}, non analysée pour les secrets)",
             "files": "{count, plural, one {# fichier du workspace} other {# fichiers du workspace}}"
         },
         "confirmTitle": "Envoyer {name} avec ses données ?",
-        "confirmDescription": "La copie contiendra {items}. Toute personne ayant le lien peut tout lire jusqu'à ce que vous le révoquiez."
+        "confirmDescription": "{count, plural, one {La copie contiendra} other {Les copies contiendront}} {items}. Toute personne ayant le lien peut tout lire jusqu'à ce que vous le révoquiez."
     },
     "shareAgentLink": {
         "label": "Lien de partage",
-        "reused": "Un lien avec ces mêmes réponses existait déjà pour ce coworker : le voici, plutôt qu'une deuxième copie.",
-        "fresh": "Toute personne ayant ce lien peut ajouter une copie de ce coworker à son propre board. Révoquez-le quand vous voulez.",
+        "reused": "{count, plural, one {Un lien avec ces mêmes réponses existait déjà pour ce coworker : le voici, plutôt qu'une deuxième copie.} other {Un lien avec ces mêmes réponses existait déjà pour ces coworkers : le voici, plutôt qu'une deuxième copie.}}",
+        "fresh": "{count, plural, one {Toute personne ayant ce lien peut ajouter une copie de ce coworker à son propre board. Révoquez-le quand vous voulez.} other {Toute personne ayant ce lien peut ajouter une copie de ces # coworkers à son propre board. Révoquez-le quand vous voulez.}}",
         "copy": "Copier le lien de partage"
     },
     "shareAgentSend": {
-        "alwaysTitle": "Toujours avec lui",
+        "alwaysTitle": "{count, plural, one {Toujours avec lui} other {Toujours avec eux}}",
         "always": {
-            "personality": "Sa personnalité",
-            "skills": "Ses skills",
-            "routines": "Ses routines",
-            "webhooks": "Ses webhooks"
+            "personality": "{count, plural, one {Sa personnalité} other {Leurs personnalités}}",
+            "skills": "{count, plural, one {Ses skills} other {Leurs skills}}",
+            "routines": "{count, plural, one {Ses routines} other {Leurs routines}}",
+            "webhooks": "{count, plural, one {Ses webhooks} other {Leurs webhooks}}"
         },
-        "dataTitle": "Ses données, si vous voulez",
+        "dataTitle": "{count, plural, one {Ses données, si vous voulez} other {Leurs données, si vous voulez}}",
         "memories": "Souvenirs",
         "memoriesCount": "{count, plural, one {# souvenir} other {# souvenirs}} · {size}",
         "memoriesEmpty": "Aucun souvenir pour l'instant",
@@ -1005,7 +1006,7 @@
     "sharedLinksSection": {
         "revokeFailed": "Impossible de révoquer ce lien",
         "revoked": "Lien révoqué",
-        "revokedDescription": "La copie qu'il contenait a été supprimée. Qui l'ouvre maintenant n'obtient rien.",
+        "revokedDescription": "{count, plural, one {La copie qu'il contenait a été supprimée. Qui l'ouvre maintenant n'obtient rien.} other {Les copies qu'il contenait ont été supprimées. Qui l'ouvre maintenant n'obtient rien.}}",
         "label": "Liens de partage",
         "helper": "Toute personne en ayant un peut ajouter une copie de ce coworker à son propre board.",
         "carried": {
@@ -1016,9 +1017,10 @@
         "notUsed": "Pas encore utilisé",
         "added": "Ajouté {count, plural, one {# fois} other {# fois}}",
         "agentOnly": "Le coworker seul, sans données",
+        "with": "Avec {names}",
         "copy": "Copier le lien de partage",
         "revokeTitle": "Révoquer ce lien de partage ?",
-        "revokeDescription": "La copie qu'il contient est supprimée immédiatement. Ceux qui ont déjà ajouté le coworker gardent le leur.",
+        "revokeDescription": "{count, plural, one {La copie qu'il contient est supprimée immédiatement. Ceux qui ont déjà ajouté le coworker gardent le leur.} other {Les # copies qu'il contient sont supprimées immédiatement. Ceux qui les ont déjà ajoutés gardent les leurs.}}",
         "revoke": "Révoquer",
         "revokeLabel": "Révoquer ce lien"
     },
@@ -1465,7 +1467,8 @@
         "placeCaption": "Déposez-le sur votre board, prêt à tourner.",
         "trialAdd": "Démarrer l'essai et l'ajouter",
         "planAdd": "S'abonner à {price}/mois et l'ajouter",
-        "add": "Ajouter à mon board"
+        "add": "Ajouter à mon board",
+        "addAll": "{count, plural, one {Ajouter à mon board} other {Ajouter les # à mon board}}"
     },
     "schedule": {
         "onceOn": "Une fois, {date}",
@@ -1611,5 +1614,24 @@
     },
     "coworkerRequests": {
         "askedBy": "{name} a demandé · {title}"
+    },
+    "shareTeam": {
+        "title": "Partager des coworkers",
+        "full": "{max} coworkers, le maximum par lien",
+        "confirmTitle": "{count, plural, one {Envoyer # coworker avec ses données ?} other {Envoyer # coworkers avec leurs données ?}}",
+        "description": "{count, plural, =0 {Choisissez qui part} one {# coworker, un lien} other {# coworkers, un lien}}",
+        "packing": "{count, plural, one {Préparation de # coworker…} other {Préparation de # coworkers…}}",
+        "selectAll": "Tout sélectionner",
+        "clear": "Désélectionner",
+        "search": "Rechercher un coworker",
+        "nobody": "Personne",
+        "leftBehind": "{from} délègue à {to}",
+        "add": "Ajouter"
+    },
+    "sharedTeam": {
+        "names": "{names} et {count, plural, one {# autre} other {# autres}}",
+        "sentBy": "{name} vous a envoyé {count, plural, one {# coworker} other {# coworkers}}.",
+        "sentBySomeone": "Quelqu'un vous a envoyé {count, plural, one {# coworker} other {# coworkers}}.",
+        "apps": "Apps à connecter"
     }
 }
