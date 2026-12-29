@@ -398,6 +398,30 @@
             "photo": "相片和名稱"
         }
     },
+    "machineUpdate": {
+        "available": {
+            "title": "有可用的更新",
+            "short": "更新",
+            "description": "安裝期間，同事會暫停工作。"
+        },
+        "waiting": {
+            "title": "已排定更新",
+            "short": "已排定",
+            "description": "機器即將重新啟動。"
+        },
+        "failed": {
+            "title": "更新未完成",
+            "short": "更新",
+            "description": "機器仍在使用上一個版本。"
+        },
+        "confirm": {
+            "title": "要更新工作區嗎？",
+            "description": "機器會重新啟動幾秒鐘，進行中的工作將停止。",
+            "action": "更新"
+        },
+        "action": "更新工作區",
+        "dismiss": "隱藏至下次更新"
+    },
     "machineState": {
         "backup": {
             "title": "正在進行夜間備份",

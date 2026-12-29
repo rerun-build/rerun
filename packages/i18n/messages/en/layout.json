@@ -1,5 +1,11 @@
 {
     "_context": {
+        "machineUpdate.available.title": "A newer version of the software on the workspace's machine (the server its coworkers run on) can be installed.",
+        "machineUpdate.available.short": "The same in one word, next to a red dot on the machine's line of the workspace menu. A noun: there is an update.",
+        "machineUpdate.failed.short": "Same word as machineUpdate.available.short.",
+        "machineUpdate.waiting.short": "In one word: the update was asked for and has not started yet.",
+        "machineUpdate.confirm.description": "Said before the update starts: the coworkers' runs in progress are cut.",
+        "machineUpdate.confirm.action": "Button that confirms. A verb.",
         "signIn": "Button for an anonymous visitor to sign in.",
         "settings.breadcrumb": "Accessible name of the path above the title of a settings page (Workspace settings › Team), read by screen readers.",
         "mobileApp.appStore": "Button opening the app's page on Apple's store: the store's own name, usually left as is.",
@@ -459,6 +465,30 @@
             "desktop": "Desktop app",
             "photo": "Photo and name"
         }
+    },
+    "machineUpdate": {
+        "available": {
+            "title": "Update available",
+            "short": "Update",
+            "description": "Your coworkers pause while it installs."
+        },
+        "waiting": {
+            "title": "Update scheduled",
+            "short": "Scheduled",
+            "description": "Your machine restarts in a moment."
+        },
+        "failed": {
+            "title": "Update didn't finish",
+            "short": "Update",
+            "description": "Your machine is still on the previous version."
+        },
+        "confirm": {
+            "title": "Update workspace?",
+            "description": "Your machine restarts for a few seconds. Work in progress stops.",
+            "action": "Update"
+        },
+        "action": "Update workspace",
+        "dismiss": "Hide until the next update"
     },
     "machineState": {
         "backup": {

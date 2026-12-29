@@ -24,6 +24,7 @@ import { WorkspaceMenuWorkspaces } from '@/components/layout/workspace-menu/Work
 import { WorkspaceLogoImage, WorkspacePill } from '@rerun/ui/chrome'
 import { PRICING_ICONS, switchableWorkspaces } from '@/components/layout/WorkspaceSwitchItems'
 import { useIsMobile } from '@rerun/ui/primitives'
+import { useMachineUpdate } from '@/components/machine/useMachineUpdate'
 import { useNeedsPlanToConnect } from '@/components/connections/NoPlanNotice'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { useBrainProposalCount } from '@/hooks/useBrainProposalCount'
@@ -61,6 +62,8 @@ export function WorkspaceSwitcher({ placement = 'corner', accountAtFoot = false 
     const canRefer = useCanRefer()
     const credit = useRerunCredit()
     const isMobile = useIsMobile()
+    const machineUpdate = useMachineUpdate()
+    const redDot = brainProposals > 0 || (machineUpdate !== null && machineUpdate !== 'waiting')
     const [switching, setSwitching] = useState(false)
     const nudgeMobileApp = useNudgeMobileApp()
     const refreshMachine = useMachineHealthStore(s => s.refreshMachine)
@@ -155,7 +158,7 @@ export function WorkspaceSwitcher({ placement = 'corner', accountAtFoot = false 
                         <button type="button" aria-label={wordmark ? name : undefined} className="relative flex h-8 max-w-full min-w-0 items-center gap-2 rounded-md px-1.5 text-sm font-medium text-foreground transition-colors hover:bg-accent data-[state=open]:bg-accent">
                             <span className={cn('relative', wordmark ? 'flex min-w-0' : 'shrink-0')}>
                                 {wordmark ?? <WorkspaceLogoImage src={workspace.icon_url || activeIcon} fallbackSrc={activeIcon} className="size-6 rounded-md object-cover" />}
-                                {brainProposals > 0 && <span className="pointer-events-none absolute -top-0.5 -end-0.5 size-2 rounded-full bg-destructive ring-2 ring-sidebar" />}
+                                {redDot && <span className="pointer-events-none absolute -top-0.5 -end-0.5 size-2 rounded-full bg-destructive ring-2 ring-sidebar" />}
                             </span>
                             {!wordmark && <span dir="auto" className="relative truncate">{name}</span>}
                             <ChevronDownIcon className="relative size-3.5 shrink-0 text-muted-foreground" />
@@ -166,7 +169,7 @@ export function WorkspaceSwitcher({ placement = 'corner', accountAtFoot = false 
                         <DropdownMenuTrigger asChild>
                             <WorkspacePill className="max-w-full shrink" name={name} iconUrl={workspace.icon_url || activeIcon} fallbackIconUrl={activeIcon} logo={wordmark} />
                         </DropdownMenuTrigger>
-                        {brainProposals > 0 && <span className="pointer-events-none absolute top-0.5 end-0.5 size-2 rounded-full bg-destructive ring-2 ring-card" />}
+                        {redDot && <span className="pointer-events-none absolute top-0.5 end-0.5 size-2 rounded-full bg-destructive ring-2 ring-card" />}
                     </div>
                 )}
                 <DropdownMenuContent

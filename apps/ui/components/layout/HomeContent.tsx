@@ -25,6 +25,7 @@ import { useShareLink } from '@/components/layout/home/useShareLink'
 import { useSignInLinks } from '@/components/layout/home/useSignInLinks'
 import { useTemplateLinks } from '@/components/layout/home/useTemplateLinks'
 import { MachineTransitionOverlay } from '@/components/machine/MachineTransitionOverlay'
+import { MachineUpdateConfirm } from '@/components/machine/MachineUpdateConfirm'
 import { WorkspaceDialogs } from '@/components/layout/WorkspaceDialogs'
 import { WorkspaceSwitcher } from '@/components/layout/WorkspaceSwitcher'
 import { ChangelogDialog } from '@/components/changelog/ChangelogDialog'
@@ -196,6 +197,7 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
                 depend on where it is mounted. Here it stays behind the loading screen. No machine
                 outside onboarding, no Foreman. */}
             {foremanVisible && view !== 'simple' && <ForemanDock />}
+            <MachineUpdateConfirm />
             {/* The number of a trial owner, asked once right after their first coworker. */}
             <PhoneVerifyPrompt blocked={!hydrated || foremanWaitlisted || postPaymentOpen || !!templateLinkSlug || !!shareLinkToken} />
             {/* The capacity wall, for an account created while the engine pool is empty. It falls by

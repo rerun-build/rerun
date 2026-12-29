@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 
 import { readWorkspaceAuditAction, type WorkspaceAuditResult } from '@/app/api/_actions/audit.actions'
+import { OutdatedMachineAction } from '@/components/machine/MachineUpdate'
 import { ScrollTextIcon, ServerIcon } from '@/lib/icons'
 
 import { AuditEventsTable } from './AuditEventsTable'
@@ -42,7 +43,7 @@ export function AuditLogPage({ workspaceName }: { workspaceName: string }) {
 
 function AuditLogUnavailable({ reason }: { reason: 'noEngine' | 'unreachable' | 'outdated' }) {
     const t = useTranslations('dialogs.auditLog')
-    return <EmptyState icon={ServerIcon} title={t(`error.${reason}.title`)} description={t(`error.${reason}.description`)} className="py-24" />
+    return <EmptyState icon={ServerIcon} title={t(`error.${reason}.title`)} description={t(`error.${reason}.description`)} action={reason === 'outdated' && <OutdatedMachineAction />} className="py-24" />
 }
 
 // The filter bar over the events of the workspace: who changed what, day by day.

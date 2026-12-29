@@ -398,6 +398,30 @@
             "photo": "写真と名前"
         }
     },
+    "machineUpdate": {
+        "available": {
+            "title": "アップデートがあります",
+            "short": "アップデート",
+            "description": "インストール中、コワーカーは一時停止します。"
+        },
+        "waiting": {
+            "title": "アップデート予定",
+            "short": "予定",
+            "description": "まもなくマシンが再起動します。"
+        },
+        "failed": {
+            "title": "アップデートが完了しませんでした",
+            "short": "アップデート",
+            "description": "マシンは以前のバージョンのままです。"
+        },
+        "confirm": {
+            "title": "ワークスペースをアップデートしますか？",
+            "description": "マシンが数秒間再起動します。進行中の作業は停止します。",
+            "action": "アップデート"
+        },
+        "action": "ワークスペースをアップデート",
+        "dismiss": "次のアップデートまで非表示"
+    },
     "machineState": {
         "backup": {
             "title": "夜間バックアップ中",

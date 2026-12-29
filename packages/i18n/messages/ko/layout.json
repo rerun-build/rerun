@@ -398,6 +398,30 @@
             "photo": "사진과 이름"
         }
     },
+    "machineUpdate": {
+        "available": {
+            "title": "업데이트 있음",
+            "short": "업데이트",
+            "description": "설치하는 동안 동료들이 잠시 멈춰요."
+        },
+        "waiting": {
+            "title": "업데이트 예약됨",
+            "short": "예약됨",
+            "description": "머신이 곧 다시 시작돼요."
+        },
+        "failed": {
+            "title": "업데이트가 끝나지 않았어요",
+            "short": "업데이트",
+            "description": "머신이 아직 이전 버전이에요."
+        },
+        "confirm": {
+            "title": "워크스페이스를 업데이트할까요?",
+            "description": "머신이 몇 초 동안 다시 시작돼요. 진행 중인 작업은 중단돼요.",
+            "action": "업데이트"
+        },
+        "action": "워크스페이스 업데이트",
+        "dismiss": "다음 업데이트까지 숨기기"
+    },
     "machineState": {
         "backup": {
             "title": "야간 백업 진행 중",

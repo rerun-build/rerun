@@ -398,6 +398,30 @@
             "photo": "照片和姓名"
         }
     },
+    "machineUpdate": {
+        "available": {
+            "title": "有可用更新",
+            "short": "更新",
+            "description": "安装期间，同事会暂停工作。"
+        },
+        "waiting": {
+            "title": "更新已安排",
+            "short": "已安排",
+            "description": "机器即将重启。"
+        },
+        "failed": {
+            "title": "更新未完成",
+            "short": "更新",
+            "description": "机器仍在使用上一个版本。"
+        },
+        "confirm": {
+            "title": "更新工作区？",
+            "description": "机器会重启几秒钟，正在进行的工作将停止。",
+            "action": "更新"
+        },
+        "action": "更新工作区",
+        "dismiss": "隐藏至下次更新"
+    },
     "machineState": {
         "backup": {
             "title": "正在进行夜间备份",

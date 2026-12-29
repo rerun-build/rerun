@@ -45,6 +45,6 @@ The filters in effect show as chips under the bar, and **Clear all** removes the
 
 ## Where it is kept
 
-The log lives on the workspace's machine, beside its coworkers, and nothing is ever deleted from it. It goes with the machine's backups and archives. A machine that runs an older version shows **The audit log needs a newer machine** until it is updated. On a [self-hosted install](/self-host/install), it is the `audit_events` table of the Chief of Staff's `system.db`.
+The log lives on the workspace's machine, beside its coworkers, and nothing is ever deleted from it. It goes with the machine's backups and archives. A machine that runs an older version shows **The audit log needs a newer machine** until it is [updated](/machine-resources#update-the-machine). On a [self-hosted install](/self-host/install), it is the `audit_events` table of the Chief of Staff's `system.db`.
 
 A line is written on the machine as the change is made. A change made while the machine does not answer (stopped, archived, being updated, or on a version from before the log) is not kept, though the change itself goes through.

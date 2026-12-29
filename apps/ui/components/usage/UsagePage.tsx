@@ -8,6 +8,7 @@ import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react'
 
 import { readWorkspaceUsageAction } from '@/app/api/_actions/usage.actions'
 import type { UsageCoworker, UsagePerson } from '@/app/api/_services/usage.service'
+import { OutdatedMachineAction } from '@/components/machine/MachineUpdate'
 import { useSettingsSubPage } from '@/components/settings/settings-sub-page'
 import type { FilterOption } from '@/components/ui/filter-select'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -279,7 +280,7 @@ export function UsagePage() {
     return (
         <>
             {state.status === 'error' ? (
-                <EmptyState icon={ServerIcon} title={t(`error.${state.reason}.title`)} description={t(`error.${state.reason}.description`)} />
+                <EmptyState icon={ServerIcon} title={t(`error.${state.reason}.title`)} description={t(`error.${state.reason}.description`)} action={state.reason === 'outdated' && <OutdatedMachineAction />} />
             ) : state.status === 'loading' ? (
                 <UsageSkeleton />
             ) : (

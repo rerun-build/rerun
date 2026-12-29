@@ -398,6 +398,30 @@
             "photo": "Foto en naam"
         }
     },
+    "machineUpdate": {
+        "available": {
+            "title": "Update beschikbaar",
+            "short": "Update",
+            "description": "Je coworkers pauzeren tijdens de installatie."
+        },
+        "waiting": {
+            "title": "Update gepland",
+            "short": "Gepland",
+            "description": "Je machine start zo opnieuw op."
+        },
+        "failed": {
+            "title": "Update niet voltooid",
+            "short": "Update",
+            "description": "Je machine draait nog op de vorige versie."
+        },
+        "confirm": {
+            "title": "Workspace bijwerken?",
+            "description": "Je machine start opnieuw op en is een paar seconden weg. Lopend werk stopt.",
+            "action": "Bijwerken"
+        },
+        "action": "Workspace bijwerken",
+        "dismiss": "Verbergen tot de volgende update"
+    },
     "machineState": {
         "backup": {
             "title": "Nachtelijke back-up bezig",

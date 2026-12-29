@@ -10,6 +10,7 @@ const FADES = {
     right: 'linear-gradient(to right, black, transparent)',
     // Both ends fade out, so a band of stripes can sit inside a taller surface without a hard seam.
     vertical: 'linear-gradient(to bottom, transparent, black 50%, transparent)',
+    center: 'radial-gradient(ellipse closest-side, black, transparent)',
 } as const
 
 // Union of four inward fades: mask layers composite as `add`, so the stripes survive only in a

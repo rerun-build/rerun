@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react'
 
 import { DiscordInviteCornerCard } from '@/components/community/DiscordCornerCard'
 import { WhatsNewCornerCard } from '@/components/changelog/WhatsNewCorner'
+import { MachineUpdateCard } from '@/components/machine/MachineUpdate'
 import { RewindCornerCard } from '@/components/rewind/RewindEntry'
 import { MobileAppCornerCard } from '@/components/mobile-app/MobileAppNudge'
 import { GettingStartedPill } from '@/components/foreman/getting-started/GettingStartedPill'
@@ -35,6 +36,7 @@ export function BoardCornerActions() {
             {/* Perched where the inbox announces an arrival: it gives way while the inbox speaks. No room
                 for it on a phone, where the menu keeps the updates. */}
             <div data-corner-cards className="absolute bottom-full start-0 flex flex-col gap-2 pb-2 empty:hidden max-sm:hidden">
+                <MachineUpdateCard />
                 <RewindCornerCard />
                 <WhatsNewCornerCard />
                 <MobileAppCornerCard />

@@ -398,6 +398,30 @@
             "photo": "Fotoğraf ve ad"
         }
     },
+    "machineUpdate": {
+        "available": {
+            "title": "Güncelleme var",
+            "short": "Güncelleme",
+            "description": "Yükleme sırasında coworker'larınız ara verir."
+        },
+        "waiting": {
+            "title": "Güncelleme planlandı",
+            "short": "Planlandı",
+            "description": "Makineniz birazdan yeniden başlayacak."
+        },
+        "failed": {
+            "title": "Güncelleme tamamlanmadı",
+            "short": "Güncelleme",
+            "description": "Makineniz hâlâ önceki sürümde."
+        },
+        "confirm": {
+            "title": "Çalışma alanını güncelle?",
+            "description": "Makineniz birkaç saniyeliğine yeniden başlar. Devam eden işler durur.",
+            "action": "Güncelle"
+        },
+        "action": "Çalışma alanını güncelle",
+        "dismiss": "Sonraki güncellemeye kadar gizle"
+    },
     "machineState": {
         "backup": {
             "title": "Gece yedeklemesi sürüyor",

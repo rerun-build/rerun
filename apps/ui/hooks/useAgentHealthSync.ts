@@ -40,6 +40,7 @@ export function useAgentHealthSync(workspaceId: number | undefined) {
             if (!res.ok) return
             const { statuses, links, spaceIds, machine } = (await res.json()) as AgentHealthResult
             if (machine) applyMachineHealth(machine, restartStrikes)
+            else useMachineHealthStore.setState({ update: null })
             const { agents, agentOnlineMap, agentEngineBusyMap, setAgentOnline, setAgentEngineBusy, setLiveLinks } = useBoardStore.getState()
 
             setLiveLinks(links)
@@ -95,7 +96,7 @@ function applyMachineHealth(machine: NonNullable<AgentHealthResult['machine']>, 
     restartStrikes.current = settled.restartStrikes
     const transition = settled.transition
     const wasAway = store.transition !== null
-    store.setMachineHealth({ resources: machine.resources, saturated: machine.saturated, transition })
+    store.setMachineHealth({ resources: machine.resources, saturated: machine.saturated, transition, update: machine.update ?? null })
     if (wasAway && !reading && !machine.saturated) {
         store.markBack()
         reloadUnreadAgentContexts()

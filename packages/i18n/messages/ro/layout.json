@@ -398,6 +398,30 @@
             "photo": "Fotografie și nume"
         }
     },
+    "machineUpdate": {
+        "available": {
+            "title": "Actualizare disponibilă",
+            "short": "Actualizare",
+            "description": "Coworkerii fac o pauză în timpul instalării."
+        },
+        "waiting": {
+            "title": "Actualizare programată",
+            "short": "Programată",
+            "description": "Mașina repornește imediat."
+        },
+        "failed": {
+            "title": "Actualizarea nu s-a încheiat",
+            "short": "Actualizare",
+            "description": "Mașina este încă la versiunea anterioară."
+        },
+        "confirm": {
+            "title": "Actualizați spațiul de lucru?",
+            "description": "Mașina repornește timp de câteva secunde. Lucrările în curs se opresc.",
+            "action": "Actualizați"
+        },
+        "action": "Actualizați spațiul de lucru",
+        "dismiss": "Ascundeți până la următoarea"
+    },
     "machineState": {
         "backup": {
             "title": "Copie de siguranță nocturnă în curs",

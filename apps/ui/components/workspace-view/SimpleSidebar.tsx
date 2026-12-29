@@ -7,6 +7,7 @@ import { EmptyState, Glide, useScrollFade } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import { memo, useMemo, useState } from 'react'
 
+import { MachineUpdateCard } from '@/components/machine/MachineUpdate'
 import { useMachineAway } from '@/components/machine/useMachineTransition'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -228,6 +229,7 @@ function SidebarFoot() {
     return (
         <div className="px-3 py-2">
             <div className="flex flex-col gap-2 pb-2 empty:hidden max-sm:hidden">
+                <MachineUpdateCard className="w-full" />
                 <RewindCornerCard className="w-full" />
                 <WhatsNewCornerCard className="w-full" />
                 <DiscordInviteCornerCard className="w-full" />

@@ -60,7 +60,15 @@ Everything that leaves the disk is confirmed first, with the space it frees, and
 
 Every member can open the page, but only an admin of the workspace can delete a file or clear a cache. A member kept out of some Boxes sees the coworkers of those Boxes on one **Other coworkers** line, without their names or files. **Add storage** opens the **Machine** tile of [Billing](/billing#machine-sizes) for an admin of a workspace that sells storage; it is absent on a self-hosted server and in the mobile app.
 
-The machine measures again when the page opens and the last measure is more than 10 minutes old, and right after something is deleted or cleared. A machine whose engine predates the page says it needs a newer machine.
+The machine measures again when the page opens and the last measure is more than 10 minutes old, and right after something is deleted or cleared. A machine whose engine predates the page says it needs a newer machine, with [**Update workspace**](#update-the-machine) for whoever manages it.
+
+## Update the machine
+
+On Rerun Cloud, Rerun updates every machine with each release. A machine that missed one (its coworkers were too busy, for instance) says **Update available**: on a card at the foot of the sidebar or in the corner of the board, and in the workspace menu, where a red dot marks the workspace's name and the machine's line. Only the people who manage the machine see it, admins to begin with. The card can be closed until the next version; the menu keeps the update. The offer opens an hour after a release at the earliest, the time Rerun takes to update the machines itself, and waits while the server that hosts the machine cannot take an update.
+
+**Update workspace** asks first, because the machine restarts for a few seconds and the work in progress stops: a run that was cut shows as interrupted in its conversation. Then the machine reads **Update scheduled** until its turn comes, updates, and its coworkers answer again. If it reads **Update didn't finish**, the machine still runs its previous version: start the update again from the same place.
+
+A screen the machine is too old for ([Storage](#see-what-fills-the-disk), [Usage](/usage), the [audit log](/audit-log)) has the same button. In the mobile app it is in **Preferences** > **Machine**. On a self-hosted server there is no button: you [update the engine yourself](/self-host/servers#updating).
 
 ## When the machine was full while you were away
 

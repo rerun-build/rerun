@@ -398,6 +398,30 @@
             "photo": "Ảnh và tên"
         }
     },
+    "machineUpdate": {
+        "available": {
+            "title": "Có bản cập nhật",
+            "short": "Cập nhật",
+            "description": "Các coworker tạm dừng trong lúc cài đặt."
+        },
+        "waiting": {
+            "title": "Đã lên lịch cập nhật",
+            "short": "Đã lên lịch",
+            "description": "Máy của bạn sẽ khởi động lại ngay."
+        },
+        "failed": {
+            "title": "Cập nhật chưa hoàn tất",
+            "short": "Cập nhật",
+            "description": "Máy của bạn vẫn ở phiên bản trước."
+        },
+        "confirm": {
+            "title": "Cập nhật workspace?",
+            "description": "Máy của bạn khởi động lại trong vài giây. Công việc đang chạy sẽ dừng.",
+            "action": "Cập nhật"
+        },
+        "action": "Cập nhật workspace",
+        "dismiss": "Ẩn đến bản cập nhật tiếp theo"
+    },
     "machineState": {
         "backup": {
             "title": "Đang sao lưu hằng đêm",

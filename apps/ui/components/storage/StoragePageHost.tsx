@@ -7,6 +7,7 @@ import { useCallback, useRef, useState } from 'react'
 import { toast } from 'sonner'
 
 import { freeMachineStorageAction, readMachineStorageAction } from '@/app/api/_actions/storage.actions'
+import { OutdatedMachineAction } from '@/components/machine/MachineUpdate'
 import { useVisibleInterval } from '@/hooks/useVisibleInterval'
 import { ServerIcon } from '@/lib/icons'
 import { useBillingStore } from '@/stores/billing.store'
@@ -55,7 +56,7 @@ export function StoragePageHost() {
     }
 
     if (!view) return <StorageSkeleton />
-    if (view.state !== 'ready') return <EmptyState icon={ServerIcon} title={t(`error.${view.state}.title`)} description={t(`error.${view.state}.description`)} />
+    if (view.state !== 'ready') return <EmptyState icon={ServerIcon} title={t(`error.${view.state}.title`)} description={t(`error.${view.state}.description`)} action={view.state === 'outdated' && <OutdatedMachineAction />} />
 
     const manage: ManageMachine = view.addStorage
         ? {

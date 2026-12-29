@@ -398,6 +398,30 @@
             "photo": "Photo et nom"
         }
     },
+    "machineUpdate": {
+        "available": {
+            "title": "Mise à jour disponible",
+            "short": "Mise à jour",
+            "description": "Vos coworkers font une pause pendant l'installation."
+        },
+        "waiting": {
+            "title": "Mise à jour programmée",
+            "short": "Programmée",
+            "description": "Votre machine redémarre dans un instant."
+        },
+        "failed": {
+            "title": "La mise à jour n'a pas abouti",
+            "short": "Mise à jour",
+            "description": "Votre machine est toujours sur la version précédente."
+        },
+        "confirm": {
+            "title": "Mettre à jour le workspace ?",
+            "description": "Votre machine redémarre pendant quelques secondes. Le travail en cours s'arrête.",
+            "action": "Mettre à jour"
+        },
+        "action": "Mettre à jour le workspace",
+        "dismiss": "Masquer jusqu'à la prochaine"
+    },
     "machineState": {
         "backup": {
             "title": "Sauvegarde nocturne en cours",

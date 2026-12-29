@@ -1,6 +1,6 @@
 'use client'
 
-import { isMachineAway, isMachineStrained, MACHINE_SIZES, MACHINE_SPECS, machineMood, machineMoodTone, type MachineMood, type MachineReading } from '@rerun/contracts'
+import { isMachineAway, isMachineStrained, MACHINE_SIZES, MACHINE_SPECS, machineMood, machineMoodTone, type MachineMood, type MachineReading, type MachineUpdateState } from '@rerun/contracts'
 import { isStoragePackOffered } from '@rerun/cloud/billing'
 import { MachineGauges, MachineUsage } from '@rerun/cloud/billing.client'
 import { Appear } from '@rerun/ui/motion'
@@ -10,7 +10,9 @@ import { useState } from 'react'
 
 import { RAISED, RAISED_CHIP } from '@/components/layout/workspace-menu/menu-surface'
 import { useEtaText, type MachineTransitionEta } from '@/components/machine/MachineTransition'
+import { MachineUpdateNote } from '@/components/machine/MachineUpdate'
 import { useMachineAway, useMachineTransition } from '@/components/machine/useMachineTransition'
+import { useMachineUpdate } from '@/components/machine/useMachineUpdate'
 import { buttonVariants } from '@/components/ui/button'
 import { DropdownMenuIcon, DropdownMenuItem, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger } from '@/components/ui/dropdown-menu'
 import { useCan } from '@/hooks/useCan'
@@ -51,8 +53,9 @@ function MachineMark({ mood }: { mood: MachineMood }) {
     )
 }
 
-function MachineLine({ mood, reading }: { mood: MachineMood; reading: MachineReading }) {
+function MachineLine({ mood, reading, update }: { mood: MachineMood; reading: MachineReading; update: MachineUpdateState | null }) {
     const t = useTranslations('layout.workspaceMenu.machine')
+    const tUpdate = useTranslations('layout.machineUpdate')
     return (
         <div className="flex min-w-0 flex-1 items-center gap-2">
             <MachineMark mood={mood} />
@@ -61,6 +64,11 @@ function MachineLine({ mood, reading }: { mood: MachineMood; reading: MachineRea
             {isMachineAway(mood) ? (
                 <span className="ms-auto shrink-0 text-xs text-muted-foreground" aria-hidden>
                     {t(`state.${mood}`)}
+                </span>
+            ) : update ? (
+                <span className="ms-auto flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
+                    {update !== 'waiting' && <StatusDot tone="destructive" />}
+                    {tUpdate(`${update}.short`)}
                 </span>
             ) : (
                 <MachineGauges size={reading.size} diskGib={reading.diskGib} machine={reading} className="ms-auto shrink-0" />
@@ -84,9 +92,20 @@ function AwayNote({ mood }: { mood: Exclude<MachineMood, 'running' | 'memory' | 
     )
 }
 
+// The question it opens lives outside the menu, which closes behind it.
+function UpdateItem() {
+    const t = useTranslations('layout.machineUpdate')
+    const setConfirming = useMachineHealthStore(s => s.setConfirmingUpdate)
+    return (
+        <DropdownMenuItem data-glide="off" onSelect={() => setConfirming(true)} className={cn(buttonVariants({ size: 'sm' }), 'w-full justify-center focus:bg-primary/90 focus:text-primary-foreground')}>
+            {t('action')}
+        </DropdownMenuItem>
+    )
+}
+
 // The size and the specs, how full the machine is, and the way to a larger one. Under the line on a
 // phone, which already names the machine: there only its state and specs open the detail.
-function MachineDetail({ mood, reading, inline }: { mood: MachineMood; reading: MachineReading; inline: boolean }) {
+function MachineDetail({ mood, reading, update, inline }: { mood: MachineMood; reading: MachineReading; update: MachineUpdateState | null; inline: boolean }) {
     const t = useTranslations('layout.workspaceMenu.machine')
     const tStorage = useTranslations('storage')
     const { workspace } = useSession()
@@ -116,6 +135,7 @@ function MachineDetail({ mood, reading, inline }: { mood: MachineMood; reading: 
                     <MoodLabel mood={mood} className="pt-0.5" />
                 </div>
             )}
+            {update && <MachineUpdateNote update={update} action={<UpdateItem />} />}
             {isMachineAway(mood) ? <AwayNote mood={mood} /> : <MachineUsage size={reading.size} diskGib={reading.diskGib} machine={reading} />}
             {!isMachineAway(mood) && canUpgrade && (
                 <DropdownMenuItem
@@ -140,6 +160,7 @@ export function WorkspaceMenuMachineCard({ isMobile }: { isMobile: boolean }) {
     const resources = useMachineHealthStore(s => s.resources)
     const saturated = useMachineHealthStore(s => s.saturated)
     const reading = useMachineHealthStore(s => (s.machine && s.machine.workspaceId === workspace?.id ? s.machine.reading : null))
+    const update = useMachineUpdate()
     const [unfolded, setUnfolded] = useState(false)
     const mood = machineMood(resources, saturated, away, reading)
 
@@ -164,12 +185,12 @@ export function WorkspaceMenuMachineCard({ isMobile }: { isMobile: boolean }) {
                     }}
                     className={cn(LINE, RAISED_CHIP, unfolded && 'shadow-(--shadow-popover-raised-hover)')}
                 >
-                    <MachineLine mood={mood} reading={reading} />
+                    <MachineLine mood={mood} reading={reading} update={update} />
                     <ChevronRightIcon className={cn('size-3.5 shrink-0 text-muted-foreground transition-transform duration-(--motion-fast) ease-standard', unfolded && 'rotate-90')} />
                 </DropdownMenuItem>
                 <Appear preset="collapse" show={unfolded} initial={false}>
                     <div className={cn('rounded-[10px]', RAISED)}>
-                        <MachineDetail mood={mood} reading={reading} inline />
+                        <MachineDetail mood={mood} reading={reading} update={update} inline />
                     </div>
                 </Appear>
             </div>
@@ -178,10 +199,10 @@ export function WorkspaceMenuMachineCard({ isMobile }: { isMobile: boolean }) {
     return (
         <DropdownMenuSub>
             <DropdownMenuSubTrigger data-glide="off" className={cn(LINE, RAISED_CHIP, LINE_OPEN, '[&>svg:last-child]:size-3.5 [&>svg:last-child]:text-muted-foreground')}>
-                <MachineLine mood={mood} reading={reading} />
+                <MachineLine mood={mood} reading={reading} update={update} />
             </DropdownMenuSubTrigger>
             <DropdownMenuSubContent className="w-72">
-                <MachineDetail mood={mood} reading={reading} inline={false} />
+                <MachineDetail mood={mood} reading={reading} update={update} inline={false} />
             </DropdownMenuSubContent>
         </DropdownMenuSub>
     )

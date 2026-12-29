@@ -398,6 +398,30 @@
             "photo": "Foto y nombre"
         }
     },
+    "machineUpdate": {
+        "available": {
+            "title": "Actualización disponible",
+            "short": "Actualización",
+            "description": "Tus coworkers hacen una pausa mientras se instala."
+        },
+        "waiting": {
+            "title": "Actualización programada",
+            "short": "Programada",
+            "description": "Tu máquina se reinicia en un momento."
+        },
+        "failed": {
+            "title": "La actualización no terminó",
+            "short": "Actualización",
+            "description": "Tu máquina sigue en la versión anterior."
+        },
+        "confirm": {
+            "title": "¿Actualizar el workspace?",
+            "description": "Tu máquina se reinicia durante unos segundos. El trabajo en curso se detiene.",
+            "action": "Actualizar"
+        },
+        "action": "Actualizar workspace",
+        "dismiss": "Ocultar hasta la próxima actualización"
+    },
     "machineState": {
         "backup": {
             "title": "Copia de seguridad nocturna en curso",
