@@ -11,7 +11,8 @@
         "cards.machineSpec": "The size of the machine included: \"vcpus\" processors, \"memory\" and \"disk\" in gigabytes.",
         "cards.addOnPrice": "Price of an add-on: \"price\" e.g. \"$10\", \"interval\" is yearly or monthly, \"per\" is account, number or coworker.",
         "cards.whiteLabel.note": "\"min\" client workspaces at \"start\" each, down to \"floor\" each from \"floorFrom\" workspaces.",
-        "cards.whiteLabel.addOns.note": "\"both\" is the yearly price of the two apps together, \"setup\" the setup fee that is offered.",
+        "cards.whiteLabel.addOns.note": "\"both\" is the yearly price of the two apps together and \"bothMonthly\" their monthly price, \"setup\" the setup fee, offered yearly and billed once monthly; \"commitmentMonths\" is a number of months, e.g. 12.",
+        "grid.rows.brand.apps.info": "Yearly then monthly prices of the apps; \"setup\" is the setup fee of the mobile apps and of both, \"desktopSetup\" the one of the desktop app alone; \"commitmentMonths\" is a number of months, e.g. 12.",
         "cards.info.clientCredit.rows.reserve.detail": "\"min\" and \"max\" are amounts of credit, e.g. \"$20\" and \"$5,000\".",
         "grid.show": "Label of the pills that pick which plan's column a phone shows.",
         "grid.seeFeatures": "Button that unfolds every row of the features group; {count} is how many.",
@@ -141,7 +142,7 @@
                     "price": "{price}/year · Mac, Windows and Linux",
                     "info": "Your app for Mac, Windows and Linux, with your name, icon and colour. We build and test it; you sign the Windows app."
                 },
-                "note": "Both apps: {both}/year. Setup ({setup}) offered."
+                "note": "Both apps: {both}/year, setup ({setup}) offered. Or {bothMonthly}/month, with the setup billed once and a {commitmentMonths}-month commitment."
             },
             "cta": "Start a {trialDays}-day trial for {free}"
         },
@@ -320,7 +321,7 @@
                 },
                 "apps": {
                     "label": "Branded apps",
-                    "info": "Your own app on phones and computers. Mobile {mobile}, desktop {desktop}, both {pack} a year. Setup ({setup}) offered.",
+                    "info": "Your own app on phones and computers. Mobile {mobile}, desktop {desktop}, both {pack} a year, setup ({setup}) offered. Or monthly with a {commitmentMonths}-month commitment: mobile {mobileMonthly}, desktop {desktopMonthly}, both {packMonthly} a month, plus the setup once ({setup}, {desktopSetup} for desktop alone).",
                     "cell": "From {price}/year"
                 }
             },
@@ -467,7 +468,7 @@
             },
             "whiteLabelApps": {
                 "question": "Can my clients get an app under my name?",
-                "answer": "Their workspace opens on their phone at your address. Apps under your name in the stores are yearly: mobile (iPhone and Android) {mobile}, desktop (Mac, Windows, Linux) {desktop}, both {pack}, setup offered. We build and submit them.",
+                "answer": "Their workspace opens on their phone at your address. Apps under your name in the stores are yearly with the setup offered: mobile (iPhone and Android) {mobile}, desktop (Mac, Windows, Linux) {desktop}, both {pack}. Or monthly, with a {commitmentMonths}-month commitment and the setup billed once: {mobileMonthly}, {desktopMonthly} and {packMonthly} a month. We build and submit them.",
                 "link": "We build and submit them"
             },
             "appSumo": {
