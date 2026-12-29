@@ -514,7 +514,7 @@ describe('v10 to v11: mcp-credentials', () => {
 })
 
 // Append-only: a shipped step is never removed nor renamed, because a data-dir archived before it
-// still needs it. Updating this snapshot is the change to look at twice.
+// still needs it. Editing this list is the change to look at twice.
 describe('data-dir ladder', () => {
     it('numbers its steps from 1 without gaps', () => {
         expect(DATA_DIR_MIGRATIONS.map(s => s.version)).toEqual(DATA_DIR_MIGRATIONS.map((_, i) => i + 1))
@@ -522,89 +522,27 @@ describe('data-dir ladder', () => {
     })
 
     it('keeps every shipped step', () => {
-        expect(DATA_DIR_MIGRATIONS.map(s => [s.version, s.id])).toMatchInlineSnapshot(`
-          [
-            [
-              1,
-              "baseline",
-            ],
-            [
-              2,
-              "box-plan",
-            ],
-            [
-              3,
-              "mcp-packages",
-            ],
-            [
-              4,
-              "secret-file-modes",
-            ],
-            [
-              5,
-              "vault",
-            ],
-            [
-              6,
-              "vault-adopt",
-            ],
-            [
-              7,
-              "gpt-6-2-models",
-            ],
-            [
-              8,
-              "remote-computers",
-            ],
-            [
-              9,
-              "brain-skills",
-            ],
-            [
-              10,
-              "box-brand",
-            ],
-            [
-              11,
-              "mcp-credentials",
-            ],
-            [
-              12,
-              "box-routes",
-            ],
-            [
-              13,
-              "gpt-6-3-models",
-            ],
-            [
-              14,
-              "gemini-4-models",
-            ],
-            [
-              15,
-              "gemini-helium",
-            ],
-            [
-              16,
-              "claude-5-6-models",
-            ],
-            [
-              17,
-              "gemini-helium-api",
-            ],
-            [
-              18,
-              "sound-chat-only",
-            ],
-            [
-              19,
-              "remote-computers-signed",
-            ],
-            [
-              20,
-              "space-routes",
-            ],
-          ]
-        `)
+        expect(DATA_DIR_MIGRATIONS.map(s => `${s.version} ${s.id}`)).toEqual([
+            '1 baseline',
+            '2 box-plan',
+            '3 mcp-packages',
+            '4 secret-file-modes',
+            '5 vault',
+            '6 vault-adopt',
+            '7 gpt-6-2-models',
+            '8 remote-computers',
+            '9 brain-skills',
+            '10 box-brand',
+            '11 mcp-credentials',
+            '12 box-routes',
+            '13 gpt-6-3-models',
+            '14 gemini-4-models',
+            '15 gemini-helium',
+            '16 claude-5-6-models',
+            '17 gemini-helium-api',
+            '18 sound-chat-only',
+            '19 remote-computers-signed',
+            '20 space-routes',
+        ])
     })
 })
