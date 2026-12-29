@@ -213,6 +213,19 @@
                 "description": "Their messages are gone for good. Archive them instead to keep them.",
                 "confirm": "Delete"
             }
+        },
+        "folders": {
+            "title": "Folders",
+            "new": "New folder",
+            "name": "Folder name",
+            "rename": "Rename",
+            "delete": "Delete folder",
+            "moreFor": "More for {name}",
+            "moveTo": "Move to folder",
+            "takeOut": "Take out of folder",
+            "path": "Folder path",
+            "up": "Up one level",
+            "empty": "Empty folder"
         }
     },
     "agentComputerThumbnail": {

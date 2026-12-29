@@ -1,16 +1,19 @@
 'use client'
 
 import { BorderBeam } from '@rerun/ui'
+import { folderPath, folderTree, totalOf } from '@rerun/contracts'
 import { Glide, ScrollFade, useScrollFade } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Chip } from '@/components/ui/chip'
-import { CalendarClock, HandIcon, MessageCircle, MessageSquareIcon, PlusIcon, SearchIcon, UsersIcon, WebhookIcon, XIcon } from '@/lib/icons'
+import { CalendarClock, FolderIcon, HandIcon, MessageCircle, MessageSquareIcon, PlusIcon, SearchIcon, UsersIcon, WebhookIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
+import { folderOfPlace, folderPlace } from './thread-folders'
 import { routinePlace, type ThreadPlace } from './thread-groups'
+import { CHATS_DROP, FolderDraftLine, FolderRailSection, FolderView, ThreadsDrag, useDropTarget } from './ThreadFolders'
 import { EmptyLine, ThreadsSearch, type ThreadsBodyProps } from './ThreadsParts'
 
 type RailPlace = { place: ThreadPlace; label: string; count: number | null; icon: ReactNode; attention?: boolean; failed?: boolean }
@@ -23,7 +26,7 @@ type RailPlace = { place: ThreadPlace; label: string; count: number | null; icon
  */
 export function ThreadsRail(props: ThreadsBodyProps) {
     const t = useTranslations('agent.agentChatsList')
-    const { place, onPlaceChange, needs, needsCount, markAllRead, chatsCount, fromCoworkersCount, routines, listed, archived, byDay, skeleton, loadMore, query, onQueryChange, scrollRef, onCreateNew, onClose, pinned } = props
+    const { place, onPlaceChange, needs, needsCount, markAllRead, chatsCount, fromCoworkersCount, routines, listed, archived, byDay, skeleton, loadMore, query, onQueryChange, scrollRef, onCreateNew, onClose, pinned, folders } = props
     const title = props.labels?.title ?? t('title')
     const create = props.labels?.create ?? t('newThread')
     const [searchOpen, setSearchOpen] = useState(false)
@@ -33,6 +36,9 @@ export function ThreadsRail(props: ThreadsBodyProps) {
     const searched = query.trim().length > 0
     const searching = searchOpen || searched
     const shown = searched ? null : place
+    const folderShown = shown?.startsWith('folder:') ?? false
+    const folderId = (shown && folderOfPlace(shown)) || null
+    const topFolderId = folders && folderId ? folderPath(folders.folders, folderId)[0]?.id : undefined
 
     const places: RailPlace[] = [
         { place: 'needs', label: t('places.needsYou'), count: needsCount, icon: <HandIcon className="size-3.5" />, attention: needsCount > 0 },
@@ -40,6 +46,8 @@ export function ThreadsRail(props: ThreadsBodyProps) {
         // Always there: the conversations another coworker opened on the engine alone are not counted.
         { place: 'coworkers', label: t('places.fromCoworkers'), count: fromCoworkersCount || null, icon: <UsersIcon className="size-3.5" /> },
     ]
+    // On a phone the rail is a row of chips: the top folders join it, their sub-folders open in the list.
+    const folderChips: RailPlace[] = folders ? folderTree(folders.folders).map(folder => ({ place: folderPlace(folder.id), label: folder.name, count: totalOf(folder) || null, icon: <FolderIcon className="size-3.5" /> })) : []
     const routinePlaces: RailPlace[] = routines.map(routine => ({
         place: routinePlace(routine),
         label: routine.name,
@@ -54,82 +62,86 @@ export function ThreadsRail(props: ThreadsBodyProps) {
     }
 
     return (
-        <div className="flex min-h-0 flex-col">
-            <div className="flex h-12 shrink-0 items-center gap-2 border-b border-border px-3">
-                {searching ? (
-                    <div className="min-w-0 flex-1">
-                        <ThreadsSearch query={query} onQueryChange={onQueryChange} className="h-7" autoFocus onDismiss={() => setSearchOpen(false)} />
-                    </div>
-                ) : (
-                    <>
-                        <span className="me-auto flex items-center gap-2 ps-1 text-sm font-semibold">
-                            <MessageCircle className="size-4 text-muted-foreground" />
-                            {title}
-                        </span>
-                        <Button aria-label={t('search')} variant="ghost" size="icon-sm" onClick={() => setSearchOpen(true)} className="shrink-0">
-                            <SearchIcon className="size-4" />
-                        </Button>
-                    </>
-                )}
-                <Button size="sm" onClick={onCreateNew} aria-label={create} className="shrink-0">
-                    <PlusIcon className="size-3.5" />
-                    <span className="max-sm:hidden">{create}</span>
-                </Button>
-                <Button aria-label={t('close')} variant="ghost" size="icon-sm" onClick={onClose} className="shrink-0">
-                    <XIcon className="size-4" />
-                </Button>
-            </div>
-            <div className="flex min-h-0 flex-col sm:h-[min(440px,calc(100dvh-12rem))] sm:flex-row">
-                <ScrollFade className="hidden w-44 shrink-0 border-e border-border sm:block">
-                    <nav aria-label={title} className="relative flex flex-col gap-0.5 p-2">
-                        <Glide className="bg-muted/50" />
-                        {places.map(item => (
-                            <RailItem key={item.place} item={item} active={shown === item.place} onClick={() => choose(item.place)} />
-                        ))}
-                        {routinePlaces.length > 0 && <p className="px-2 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{t('places.automations')}</p>}
-                        {routinePlaces.map(item => (
-                            <RailItem key={item.place} item={item} active={shown === item.place} onClick={() => choose(item.place)} />
-                        ))}
-                    </nav>
-                </ScrollFade>
-                <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-                    <div ref={setChipsRow} className="flex shrink-0 items-center gap-1.5 overflow-x-auto px-3 pt-2 [scrollbar-width:none] sm:hidden" style={{ maskImage: chipsFade, WebkitMaskImage: chipsFade }}>
-                        {[...places, ...routinePlaces].map(item => (
-                            <span key={item.place} className="relative shrink-0 rounded-full">
-                                {item.attention && <BorderBeam pattern="arcs" tone="orange" animated glow className="rounded-full" />}
-                                <Chip selected={shown === item.place} onClick={() => choose(item.place)}>
-                                    {item.label} {item.count !== null && <span className="ms-1 tabular-nums opacity-60">{item.count}</span>}
-                                </Chip>
-                            </span>
-                        ))}
-                    </div>
-                    {shown === 'needs' && needsCount > 0 && <div className="flex shrink-0 justify-end px-3 pt-1.5">{markAllRead}</div>}
-                    <ScrollFade scrollRef={scrollRef} className="max-h-[420px] min-h-0 flex-1 px-2 pb-2 sm:max-h-none">
-                        <div className="space-y-0.5">
-                            {shown !== 'needs' && props.listTop}
-                            {shown === 'needs' && (needsCount > 0 ? needs : <EmptyLine>{t('emptyNeeds')}</EmptyLine>)}
-                            {shown === 'chats' && pinned}
-                            {shown !== 'needs' && listed === null && skeleton}
-                            {shown !== 'needs' && listed !== null && (listed.length > 0 ? byDay(listed) : !(shown === 'chats' && pinned) && <EmptyLine>{searched ? t('noMatch') : shown === 'chats' ? t('emptyChats') : t('emptyThreads')}</EmptyLine>)}
-                            {shown !== 'needs' && listed !== null && loadMore}
-                            {shown === 'chats' && listed !== null && archived}
+        <ThreadsDrag model={folders}>
+            <div className="flex min-h-0 flex-col">
+                <div className="flex h-12 shrink-0 items-center gap-2 border-b border-border px-3">
+                    {searching ? (
+                        <div className="min-w-0 flex-1">
+                            <ThreadsSearch query={query} onQueryChange={onQueryChange} className="h-7" autoFocus onDismiss={() => setSearchOpen(false)} />
                         </div>
+                    ) : (
+                        <>
+                            <span className="me-auto flex items-center gap-2 ps-1 text-sm font-semibold">
+                                <MessageCircle className="size-4 text-muted-foreground" />
+                                {title}
+                            </span>
+                            <Button aria-label={t('search')} variant="ghost" size="icon-sm" onClick={() => setSearchOpen(true)} className="shrink-0">
+                                <SearchIcon className="size-4" />
+                            </Button>
+                        </>
+                    )}
+                    <Button size="sm" onClick={onCreateNew} aria-label={create} className="shrink-0">
+                        <PlusIcon className="size-3.5" />
+                        <span className="max-sm:hidden">{create}</span>
+                    </Button>
+                    <Button aria-label={t('close')} variant="ghost" size="icon-sm" onClick={onClose} className="shrink-0">
+                        <XIcon className="size-4" />
+                    </Button>
+                </div>
+                <div className="flex min-h-0 flex-col sm:h-[min(440px,calc(100dvh-12rem))] sm:flex-row">
+                    <ScrollFade className="hidden w-44 shrink-0 border-e border-border sm:block">
+                        <nav aria-label={title} className="relative flex flex-col gap-0.5 p-2">
+                            <Glide className="bg-muted/50" />
+                            {places.map(item => (
+                                <RailItem key={item.place} item={item} active={shown === item.place} onClick={() => choose(item.place)} dropId={folders && item.place === 'chats' ? CHATS_DROP : undefined} />
+                            ))}
+                            {routinePlaces.length > 0 && <p className="px-2 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{t('places.automations')}</p>}
+                            {routinePlaces.map(item => (
+                                <RailItem key={item.place} item={item} active={shown === item.place} onClick={() => choose(item.place)} />
+                            ))}
+                            {folders && <FolderRailSection model={folders} activeId={folderId} onOpen={id => choose(folderPlace(id))} />}
+                        </nav>
                     </ScrollFade>
+                    <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+                        <div ref={setChipsRow} className="flex shrink-0 items-center gap-1.5 overflow-x-auto px-3 pt-2 [scrollbar-width:none] sm:hidden" style={{ maskImage: chipsFade, WebkitMaskImage: chipsFade }}>
+                            {[...places, ...routinePlaces, ...folderChips].map(item => (
+                                <span key={item.place} className="relative shrink-0 rounded-full">
+                                    {item.attention && <BorderBeam pattern="arcs" tone="orange" animated glow className="rounded-full" />}
+                                    <Chip selected={shown === item.place || (!!topFolderId && item.place === folderPlace(topFolderId))} onClick={() => choose(item.place)}>
+                                        {item.label} {item.count !== null && <span className="ms-1 tabular-nums opacity-60">{item.count}</span>}
+                                    </Chip>
+                                </span>
+                            ))}
+                        </div>
+                        {shown === 'needs' && needsCount > 0 && <div className="flex shrink-0 justify-end px-3 pt-1.5">{markAllRead}</div>}
+                        <ScrollFade scrollRef={scrollRef} className="max-h-[420px] min-h-0 flex-1 px-2 pb-2 sm:max-h-none">
+                            {folders && <FolderDraftLine model={folders} />}
+                            {folders && folderShown ? (
+                                <FolderView model={folders} folderId={folderId} onOpen={id => choose(id ? folderPlace(id) : 'chats')} />
+                            ) : (
+                                <div className="space-y-0.5">
+                                    {shown !== 'needs' && props.listTop}
+                                    {shown === 'needs' && (needsCount > 0 ? needs : <EmptyLine>{t('emptyNeeds')}</EmptyLine>)}
+                                    {shown === 'chats' && pinned}
+                                    {shown !== 'needs' && listed === null && skeleton}
+                                    {shown !== 'needs' && listed !== null && (listed.length > 0 ? byDay(listed) : !(shown === 'chats' && pinned) && <EmptyLine>{searched ? t('noMatch') : shown === 'chats' ? t('emptyChats') : t('emptyThreads')}</EmptyLine>)}
+                                    {shown !== 'needs' && listed !== null && loadMore}
+                                    {shown === 'chats' && listed !== null && archived}
+                                </div>
+                            )}
+                        </ScrollFade>
+                    </div>
                 </div>
             </div>
-        </div>
+        </ThreadsDrag>
     )
 }
 
-function RailItem({ item, active, onClick }: { item: RailPlace; active: boolean; onClick: () => void }) {
+// `dropId`: a conversation dropped on it goes there, as Chats takes one out of its folder.
+function RailItem({ item, active, onClick, dropId }: { item: RailPlace; active: boolean; onClick: () => void; dropId?: string }) {
+    const { setNode: setDropNode, over: dropOver } = useDropTarget(dropId)
     return (
-        <button
-            type="button"
-            onClick={onClick}
-            data-glide-row={active ? undefined : ''}
-            aria-current={active ? 'page' : undefined}
-            className={cn('relative flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-start text-xs transition-colors', active ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground hover:text-foreground')}
-        >
+        <button ref={setDropNode} type="button" onClick={onClick} data-glide-row={active ? undefined : ''} aria-current={active ? 'page' : undefined} className={cn('relative flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-start text-xs transition-colors', active ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground hover:text-foreground', dropOver && 'bg-accent text-foreground ring-1 ring-inset ring-border')}>
             {item.attention && <BorderBeam pattern="arcs" tone="orange" animated glow />}
             <span className={cn('shrink-0', item.attention && 'text-attention')}>{item.icon}</span>
             <span className="min-w-0 flex-1 truncate">{item.label}</span>

@@ -20,9 +20,11 @@ const requestOf = (key: string) => (JSON.parse(key) as [string, ThreadsRequest])
  * the end of the list comes into view (a busy coworker has thousands). Another place, or another
  * search, drops whatever the previous one was still bringing.
  */
-export function useThreadPages(agentId: string, request: ThreadsRequest | null, rootRef: RefObject<Element | null>) {
+// `generation`: a change reads the place again from its newest page, as when deleted folders send
+// their threads back to it.
+export function useThreadPages(agentId: string, request: ThreadsRequest | null, rootRef: RefObject<Element | null>, generation = 0) {
     // The request is read through its key: an object in the deps would read the page again on every render.
-    const key = request ? JSON.stringify([agentId, request]) : null
+    const key = request ? JSON.stringify([agentId, request, generation]) : null
     const [pages, setPages] = useState<Pages | null>(null)
     const [loadingOlder, setLoadingOlder] = useState(false)
     const loadingOlderRef = useRef(false)

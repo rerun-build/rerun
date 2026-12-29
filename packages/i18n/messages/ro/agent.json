@@ -97,6 +97,19 @@
                 "description": "Mesajele vor fi pierdute definitiv. Arhivați-le pentru a le păstra.",
                 "confirm": "Ștergeți"
             }
+        },
+        "folders": {
+            "title": "Foldere",
+            "new": "Folder nou",
+            "name": "Numele folderului",
+            "rename": "Redenumiți",
+            "delete": "Ștergeți folderul",
+            "moreFor": "Mai multe pentru {name}",
+            "moveTo": "Mutați în folder",
+            "takeOut": "Scoateți din folder",
+            "path": "Calea folderului",
+            "up": "Un nivel mai sus",
+            "empty": "Folder gol"
         }
     },
     "agentComputerThumbnail": {

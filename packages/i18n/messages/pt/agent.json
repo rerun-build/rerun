@@ -97,6 +97,19 @@
                 "description": "As mensagens serão perdidas para sempre. Arquive-as para mantê-las.",
                 "confirm": "Excluir"
             }
+        },
+        "folders": {
+            "title": "Pastas",
+            "new": "Nova pasta",
+            "name": "Nome da pasta",
+            "rename": "Renomear",
+            "delete": "Excluir pasta",
+            "moreFor": "Mais opções de {name}",
+            "moveTo": "Mover para pasta",
+            "takeOut": "Tirar da pasta",
+            "path": "Caminho da pasta",
+            "up": "Subir um nível",
+            "empty": "Pasta vazia"
         }
     },
     "agentComputerThumbnail": {

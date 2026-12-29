@@ -97,6 +97,19 @@
                 "description": "Leurs messages seront définitivement perdus. Archivez-les plutôt pour les garder.",
                 "confirm": "Supprimer"
             }
+        },
+        "folders": {
+            "title": "Dossiers",
+            "new": "Nouveau dossier",
+            "name": "Nom du dossier",
+            "rename": "Renommer",
+            "delete": "Supprimer le dossier",
+            "moreFor": "Plus d’actions pour {name}",
+            "moveTo": "Déplacer vers un dossier",
+            "takeOut": "Retirer du dossier",
+            "path": "Chemin du dossier",
+            "up": "Niveau supérieur",
+            "empty": "Dossier vide"
         }
     },
     "agentComputerThumbnail": {

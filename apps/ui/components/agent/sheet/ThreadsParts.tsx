@@ -10,6 +10,7 @@ import { SearchIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 import type { ThreadPlace } from './thread-groups'
+import type { ThreadFoldersModel } from './ThreadFolders'
 
 export type ThreadsBodyProps = {
     place: ThreadPlace
@@ -37,6 +38,7 @@ export type ThreadsBodyProps = {
     labels?: ThreadsLabels
     // On top of the threads, above the pinned General: what the selection offers while threads are ticked.
     listTop?: ReactNode
+    folders?: ThreadFoldersModel
 }
 
 export type ThreadsLabels = { title: string; create: string }

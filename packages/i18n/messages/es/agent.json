@@ -97,6 +97,19 @@
                 "description": "Sus mensajes se perderán para siempre. Archívalas para conservarlas.",
                 "confirm": "Eliminar"
             }
+        },
+        "folders": {
+            "title": "Carpetas",
+            "new": "Nueva carpeta",
+            "name": "Nombre de la carpeta",
+            "rename": "Renombrar",
+            "delete": "Eliminar carpeta",
+            "moreFor": "Más de {name}",
+            "moveTo": "Mover a carpeta",
+            "takeOut": "Sacar de la carpeta",
+            "path": "Ruta de la carpeta",
+            "up": "Subir un nivel",
+            "empty": "Carpeta vacía"
         }
     },
     "agentComputerThumbnail": {

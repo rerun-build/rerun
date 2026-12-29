@@ -171,6 +171,14 @@ The conversations you leave open on a coworker are the same on the web and in th
 
 Rename a conversation wherever you use Rerun, and the new name shows on every device. On the web and in the [desktop app](/desktop-app), double-click its tab, or right-click the tab and pick **Rename**; in the coworker's **Conversations**, open the **…** menu of its row and pick **Rename**. In the [iPhone and Android app](/iphone-app), touch and hold it in the **Conversations** panel and pick **Rename**. **General** keeps its name, and a new conversation can be renamed once it has its first message. Through the API, see [`rename_conversation`](/api/tools/conversations#rename_conversation).
 
+### Sort conversations into folders
+
+In the coworker's **Conversations**, **Folders** sits under **Automations** in the left column: **+** names a new folder, and the **…** menu of a folder adds a sub-folder inside it, renames it or deletes it. A folder holds sub-folders one level deep, and a name is 60 characters at most.
+
+To file a conversation, drag it onto a folder of the column, or open the **…** menu of its row, then **Move to folder**: pick a folder, or **New folder** to name one and file it there at once. A filed conversation leaves **Chats**, **From coworkers** or the line of its scheduled task, and shows in its folder only; **Needs you** and the search still find it. Drag it onto **Chats**, or pick **Take out of folder**, to send it back to its place. Each folder shows how many conversations it holds; a folded folder counts its sub-folders too. Open a folder to see its sub-folders, then its conversations. **Delete folder** deletes its sub-folders with it, without asking: their conversations go back to their places, nothing else is deleted. On a phone, the folders join the row of chips above the list.
+
+A coworker's folders are shared by the whole workspace, like its conversations; the folders of your Chief of Staff are yours alone. They are the same on every device: in the [iPhone and Android app](/iphone-app), touch and hold a conversation, then **Move to folder**. A machine that has not updated yet shows no folders, and answers **Update the machine of this workspace to sort conversations into folders.**
+
 ### Write while it works
 
 A message you send while the coworker is still answering waits above the message box, marked **Queued**, and leaves on its own once the run ends. Write as many as you like: each waits on its own line, in the order you wrote them, under **Queued** with their count. They leave one by one: the first once the run ends, the next once the coworker has answered the first, and so on. They stay in line if you reload the page or close the app meanwhile.

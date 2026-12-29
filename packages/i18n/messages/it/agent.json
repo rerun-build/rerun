@@ -97,6 +97,19 @@
                 "description": "I loro messaggi andranno persi per sempre. Archiviale per conservarle.",
                 "confirm": "Elimina"
             }
+        },
+        "folders": {
+            "title": "Cartelle",
+            "new": "Nuova cartella",
+            "name": "Nome della cartella",
+            "rename": "Rinomina",
+            "delete": "Elimina cartella",
+            "moreFor": "Altro per {name}",
+            "moveTo": "Sposta nella cartella",
+            "takeOut": "Togli dalla cartella",
+            "path": "Percorso della cartella",
+            "up": "Su di un livello",
+            "empty": "Cartella vuota"
         }
     },
     "agentComputerThumbnail": {

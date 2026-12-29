@@ -97,6 +97,19 @@
                 "description": "Mesajları kalıcı olarak silinir. Saklamak için bunun yerine arşivleyin.",
                 "confirm": "Sil"
             }
+        },
+        "folders": {
+            "title": "Klasörler",
+            "new": "Yeni klasör",
+            "name": "Klasör adı",
+            "rename": "Yeniden adlandır",
+            "delete": "Klasörü sil",
+            "moreFor": "Diğer seçenekler: {name}",
+            "moveTo": "Klasöre taşı",
+            "takeOut": "Klasörden çıkar",
+            "path": "Klasör yolu",
+            "up": "Bir üst düzey",
+            "empty": "Boş klasör"
         }
     },
     "agentComputerThumbnail": {

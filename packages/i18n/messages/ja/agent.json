@@ -97,6 +97,19 @@
                 "description": "メッセージは完全に削除されます。残す場合は代わりにアーカイブしてください。",
                 "confirm": "削除"
             }
+        },
+        "folders": {
+            "title": "フォルダ",
+            "new": "新規フォルダ",
+            "name": "フォルダ名",
+            "rename": "名前を変更",
+            "delete": "フォルダを削除",
+            "moreFor": "{name}のその他の操作",
+            "moveTo": "フォルダに移動",
+            "takeOut": "フォルダから出す",
+            "path": "フォルダのパス",
+            "up": "1つ上の階層へ",
+            "empty": "空のフォルダ"
         }
     },
     "agentComputerThumbnail": {

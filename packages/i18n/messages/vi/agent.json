@@ -97,6 +97,19 @@
                 "description": "Tin nhắn sẽ mất vĩnh viễn. Hãy lưu trữ để giữ lại.",
                 "confirm": "Xóa"
             }
+        },
+        "folders": {
+            "title": "Thư mục",
+            "new": "Thư mục mới",
+            "name": "Tên thư mục",
+            "rename": "Đổi tên",
+            "delete": "Xóa thư mục",
+            "moreFor": "Thêm cho {name}",
+            "moveTo": "Chuyển vào thư mục",
+            "takeOut": "Đưa ra khỏi thư mục",
+            "path": "Đường dẫn thư mục",
+            "up": "Lên một cấp",
+            "empty": "Thư mục trống"
         }
     },
     "agentComputerThumbnail": {

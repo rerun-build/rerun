@@ -97,6 +97,19 @@
                 "description": "Die Nachrichten sind endgültig weg. Archiviere sie stattdessen, um sie zu behalten.",
                 "confirm": "Löschen"
             }
+        },
+        "folders": {
+            "title": "Ordner",
+            "new": "Neuer Ordner",
+            "name": "Ordnername",
+            "rename": "Umbenennen",
+            "delete": "Ordner löschen",
+            "moreFor": "Mehr zu {name}",
+            "moveTo": "In Ordner verschieben",
+            "takeOut": "Aus Ordner entfernen",
+            "path": "Ordnerpfad",
+            "up": "Eine Ebene höher",
+            "empty": "Leerer Ordner"
         }
     },
     "agentComputerThumbnail": {

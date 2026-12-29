@@ -97,6 +97,19 @@
                 "description": "消息将被永久删除。如需保留，请改为归档。",
                 "confirm": "删除"
             }
+        },
+        "folders": {
+            "title": "文件夹",
+            "new": "新建文件夹",
+            "name": "文件夹名称",
+            "rename": "重命名",
+            "delete": "删除文件夹",
+            "moreFor": "{name} 的更多操作",
+            "moveTo": "移至文件夹",
+            "takeOut": "移出文件夹",
+            "path": "文件夹路径",
+            "up": "返回上一级",
+            "empty": "空文件夹"
         }
     },
     "agentComputerThumbnail": {

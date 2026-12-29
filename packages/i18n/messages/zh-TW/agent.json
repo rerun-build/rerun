@@ -97,6 +97,19 @@
                 "description": "訊息將永久刪除。若要保留，請改為封存。",
                 "confirm": "刪除"
             }
+        },
+        "folders": {
+            "title": "資料夾",
+            "new": "新增資料夾",
+            "name": "資料夾名稱",
+            "rename": "重新命名",
+            "delete": "刪除資料夾",
+            "moreFor": "{name} 的更多操作",
+            "moveTo": "移至資料夾",
+            "takeOut": "移出資料夾",
+            "path": "資料夾路徑",
+            "up": "回到上一層",
+            "empty": "空資料夾"
         }
     },
     "agentComputerThumbnail": {

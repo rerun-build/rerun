@@ -97,6 +97,19 @@
                 "description": "De berichten zijn definitief weg. Archiveer ze om ze te bewaren.",
                 "confirm": "Verwijderen"
             }
+        },
+        "folders": {
+            "title": "Mappen",
+            "new": "Nieuwe map",
+            "name": "Mapnaam",
+            "rename": "Naam wijzigen",
+            "delete": "Map verwijderen",
+            "moreFor": "Meer voor {name}",
+            "moveTo": "Verplaatsen naar map",
+            "takeOut": "Uit map halen",
+            "path": "Mappad",
+            "up": "Eén niveau omhoog",
+            "empty": "Lege map"
         }
     },
     "agentComputerThumbnail": {
