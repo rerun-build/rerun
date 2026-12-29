@@ -13,6 +13,7 @@ import { isGeneralTab } from '@/hooks/useSessionTabs'
 import { useCountedUnseenSessionIds } from '@/hooks/useUnseenGroups'
 import { isTypingTarget } from '@/lib/typing-target'
 import { cn } from '@/lib/utils'
+import { useForemanThreadsStore } from '@/stores/foreman-threads.store'
 
 type ForemanTopBarProps = {
     conversations: ForemanTabs
@@ -43,7 +44,7 @@ type ForemanTopBarProps = {
 export function ForemanTopBar({ conversations, onNewTask, start, history, end, onConversation, onDragPointerDown, active = true, generalId = null, onResetGeneral }: ForemanTopBarProps) {
     const t = useTranslations('foreman.threads')
     const generalTitle = t('general')
-    const { tabs, activeIndex, rowById, show, close, closeOthers, move, updateTabTitle } = conversations
+    const { tabs, activeIndex, rowById, show, close, closeOthers, move, updateTabTitle, titlesRead } = conversations
     const [pendingCloseIndex, setPendingCloseIndex] = useState<number | null>(null)
     const unseenIds = useCountedUnseenSessionIds(FOREMAN_AGENT_ID)
 
@@ -73,13 +74,15 @@ export function ForemanTopBar({ conversations, onNewTask, start, history, end, o
         return () => document.removeEventListener('keydown', handleKeyDown)
     }, [active, requestClose, activeIndex])
 
-    // The tab takes the new title at once: the sessions channel brings it to the list.
+    // The tab takes the new title at once, from the list it reads it in: the sessions channel is slower.
     const rename = useSessionRename(
         useCallback(
             async (id: string, title: string) => {
                 const renamed = await renameSessionAction(id, title)
-                if (renamed) updateTabTitle(id, title)
-                return renamed
+                if (!renamed) return false
+                updateTabTitle(id, title)
+                useForemanThreadsStore.getState().rename(id, title)
+                return true
             },
             [updateTabTitle]
         )
@@ -89,7 +92,7 @@ export function ForemanTopBar({ conversations, onNewTask, start, history, end, o
         <div onPointerDown={onDragPointerDown} className={cn('relative z-10 flex min-h-12 shrink-0 items-end gap-1 px-2 [--accent:var(--shell-hover)] *:not-data-[slot=tabs]:mb-1.5', onDragPointerDown && 'md:cursor-grab')}>
             {start}
             <div data-slot="tabs" className="min-w-0 flex-1">
-                <OpenChatsTabs look="browser" tabs={shownTabs} activeIndex={activeIndex} onSelect={index => { show(index); onConversation?.() }} onClose={requestClose} onCloseOthers={index => closeOthers(index, tab => !!tab.id && rowById.get(tab.id)?.status === 'working')} onCreate={() => { onNewTask(); onConversation?.() }} onMove={move} rename={rename} statusOf={tab => (tab.id ? rowById.get(tab.id)?.status : undefined)} unseenIds={unseenIds} onResetGeneral={onResetGeneral} />
+                <OpenChatsTabs look="browser" tabs={shownTabs} activeIndex={activeIndex} onSelect={index => { show(index); onConversation?.() }} onClose={requestClose} onCloseOthers={index => closeOthers(index, tab => !!tab.id && rowById.get(tab.id)?.status === 'working')} onCreate={() => { onNewTask(); onConversation?.() }} onMove={move} rename={rename} titlesRead={titlesRead} statusOf={tab => (tab.id ? rowById.get(tab.id)?.status : undefined)} unseenIds={unseenIds} onResetGeneral={onResetGeneral} />
             </div>
             {history}
             {end}

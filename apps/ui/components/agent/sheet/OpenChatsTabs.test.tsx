@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
-import { act, createElement } from 'react'
+import { act, createElement, type ComponentProps } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import type { SessionRename } from '@/components/agent/sheet/SessionRename'
+import type { SessionRename, SessionRenameState } from '@/components/agent/sheet/SessionRename'
 import { NEW_THREAD_TITLE, type SessionTab } from '@/hooks/useSessionTabs'
 
 vi.mock('next-intl', async () => {
@@ -26,15 +26,21 @@ const draft: SessionTab = { uid: 'draft', id: null, title: NEW_THREAD_TITLE }
 let unmount = () => {}
 afterEach(() => unmount())
 
-function renderRow(tabs: SessionTab[], unseenIds?: ReadonlySet<string>, handlers: { onSelect?: (index: number) => void; onMove?: (from: number, to: number) => void; onCloseOthers?: (index: number) => void; rename?: SessionRename; onResetGeneral?: () => void; look?: 'chip' | 'browser' } = {}) {
+function mountRow() {
     const host = document.createElement('div')
     document.body.appendChild(host)
     const root = createRoot(host)
-    act(() => root.render(createElement(OpenChatsTabs, { tabs, activeIndex: tabs.length - 1, onSelect: () => {}, onClose: () => {}, onCreate: () => {}, unseenIds, ...handlers })))
     unmount = () => {
         act(() => root.unmount())
         host.remove()
     }
+    const show = (props: Pick<ComponentProps<typeof OpenChatsTabs>, 'tabs' | 'activeIndex'> & Partial<ComponentProps<typeof OpenChatsTabs>>) => act(() => root.render(createElement(OpenChatsTabs, { onSelect: () => {}, onClose: () => {}, onCreate: () => {}, ...props })))
+    return { host, show }
+}
+
+function renderRow(tabs: SessionTab[], unseenIds?: ReadonlySet<string>, handlers: { onSelect?: (index: number) => void; onMove?: (from: number, to: number) => void; onCloseOthers?: (index: number) => void; rename?: SessionRename; onResetGeneral?: () => void; look?: 'chip' | 'browser' } = {}) {
+    const { host, show } = mountRow()
+    show({ tabs, activeIndex: tabs.length - 1, unseenIds, ...handlers })
     return host
 }
 
@@ -133,5 +139,52 @@ describe('OpenChatsTabs', () => {
         })
         expect(onSelect).toHaveBeenCalledWith(2)
         expect(onMove).not.toHaveBeenCalled()
+    })
+
+    // RER-1906: a title that changes turns into the new one letter by letter, whatever changed it.
+    describe('a title that changes', () => {
+        const quarterly: SessionTab = { uid: 'q', id: 's1', title: 'Quarterly review' }
+        const renameOf = (rename: SessionRenameState | null): SessionRename => ({ rename, start: vi.fn(), cancel: vi.fn(), submit: vi.fn() })
+
+        function mountRenamable() {
+            const { host, show } = mountRow()
+            return {
+                host,
+                show: (props: Partial<ComponentProps<typeof OpenChatsTabs>>) => show({ tabs: [general, quarterly], activeIndex: 1, onMove: () => {}, rename: renameOf(null), titlesRead: 0, ...props }),
+                letters: () => host.querySelector('[data-active] span.truncate [aria-hidden]')?.textContent ?? null,
+            }
+        }
+
+        it('scrambles once the field that renamed it closes, from the title it replaced', () => {
+            const { host, show, letters } = mountRenamable()
+            show({})
+            expect(letters()).toBeNull()
+            show({ rename: renameOf({ id: 's1', status: 'saving', focus: true }) })
+            expect(host.querySelector('input')).not.toBeNull()
+            // The title is written while the field is still there.
+            show({ tabs: [general, { ...quarterly, title: 'Pipeline' }], rename: renameOf({ id: 's1', status: 'saving', focus: true }) })
+            show({ tabs: [general, { ...quarterly, title: 'Pipeline' }] })
+            expect(letters()).toBe('Quarterly review')
+            expect(host.querySelector('[data-active] span.truncate .sr-only')?.textContent).toBe('Pipeline')
+        })
+
+        it('scrambles nothing once a rename is cancelled, nor on the way to another tab', () => {
+            const { show, letters } = mountRenamable()
+            show({})
+            show({ rename: renameOf({ id: 's1', status: 'editing', focus: true }) })
+            show({})
+            show({ activeIndex: 0 })
+            show({ activeIndex: 1 })
+            expect(letters()).toBeNull()
+        })
+
+        it('scrambles when Rerun names a new conversation, and not when the hub is read again', () => {
+            const { show, letters } = mountRenamable()
+            show({ tabs: [general, { ...quarterly, title: NEW_THREAD_TITLE }] })
+            show({ titlesRead: 1 })
+            expect(letters()).toBeNull()
+            show({ tabs: [general, { ...quarterly, title: 'Bakeries in Lyon' }], titlesRead: 1 })
+            expect(letters()).toBe('Quarterly review')
+        })
     })
 })

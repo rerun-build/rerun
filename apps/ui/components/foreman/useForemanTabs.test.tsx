@@ -27,7 +27,7 @@ const rowOf = (id: string): ThreadRow => ({ id, title: `Title ${id[0]}`, status:
 let root: Root
 let store: typeof ForemanStore
 let conversations: ForemanTabs
-let show: (props: { onScreen: boolean; threads?: ThreadRow[] }) => Promise<void>
+let show: (props: { onScreen: boolean; threads?: ThreadRow[]; threadListRead?: boolean }) => Promise<void>
 let bodies: ChangeOpenChatsInput[]
 let onHub: OpenChats
 
@@ -78,13 +78,13 @@ describe('the Chief of Staff conversations as its column comes on screen', () =>
         store.getState().setSurface('engine')
         store.getState().setGeneral('general')
         const { openThread, showGeneral } = store.getState()
-        function Column({ onScreen, threads = [] }: { onScreen: boolean; threads?: ThreadRow[] }) {
+        function Column({ onScreen, threads = [], threadListRead = false }: { onScreen: boolean; threads?: ThreadRow[]; threadListRead?: boolean }) {
             const sessionId = useForemanStore(state => state.sessionId)
             const draftId = useForemanStore(state => state.draftId)
             const threadOpenRequest = useForemanStore(state => state.threadOpenRequest)
             const inThread = useForemanStore(selectForemanInThread)
             const hasThreads = useForemanStore(state => state.surface === 'engine')
-            conversations = useForemanTabs({ sessionId, inThread, draftId, blankDraft: draftId === sessionId, threadOpenRequest, threads, untitled: 'New conversation', hasThreads, onScreen, onShowGeneral: showGeneral, onOpenThread: openThread })
+            conversations = useForemanTabs({ sessionId, inThread, draftId, blankDraft: draftId === sessionId, threadOpenRequest, threads, threadListRead, untitled: 'New conversation', hasThreads, onScreen, onShowGeneral: showGeneral, onOpenThread: openThread })
             return null
         }
         root = createRoot(document.createElement('div'))
@@ -95,6 +95,42 @@ describe('the Chief of Staff conversations as its column comes on screen', () =>
         await act(async () => root.unmount())
         vi.useRealTimers()
         vi.unstubAllGlobals()
+    })
+
+    // RER-1906: a title scrambles when it changes, not when the list that holds it comes or goes.
+    it('says when the titles were read again: the list coming, the list going, never a thread changing', async () => {
+        await show({ onScreen: false })
+        const closed = conversations.titlesRead
+        await show({ onScreen: false, threads: [rowOf(ASKED)], threadListRead: true })
+        const read = conversations.titlesRead
+        expect(read).not.toBe(closed)
+        await show({ onScreen: false, threads: [{ ...rowOf(ASKED), title: 'Renamed' }], threadListRead: true })
+        expect(conversations.titlesRead).toBe(read)
+        await show({ onScreen: false })
+        expect(conversations.titlesRead).not.toBe(read)
+    })
+
+    it('reads the title of a thread older than the list as its row comes, and takes the next one for a change', async () => {
+        await show({ onScreen: false, threads: [rowOf(KEPT)], threadListRead: true })
+        await act(async () => store.getState().openThread(ASKED))
+        const unnamed = conversations.titlesRead
+        await show({ onScreen: false, threads: [rowOf(KEPT), rowOf(ASKED)], threadListRead: true })
+        const read = conversations.titlesRead
+        expect(read).not.toBe(unnamed)
+        await show({ onScreen: false, threads: [rowOf(KEPT), { ...rowOf(ASKED), title: 'Renamed' }], threadListRead: true })
+        expect(conversations.titlesRead).toBe(read)
+    })
+
+    it('takes the title Rerun gives a new conversation for a change, and leaving it for nothing', async () => {
+        await show({ onScreen: false, threads: [rowOf(KEPT)], threadListRead: true })
+        await act(async () => store.getState().newChat())
+        const draft = screenId()
+        const unnamed = conversations.titlesRead
+        expect(threadIds()).toEqual([draft])
+        await show({ onScreen: false, threads: [rowOf(KEPT), rowOf(draft)], threadListRead: true })
+        expect(conversations.titlesRead).toBe(unnamed)
+        await act(async () => store.getState().openThread(KEPT))
+        expect(conversations.titlesRead).toBe(unnamed)
     })
 
     it('stays on the thread it was opened on, before its list of threads is read', async () => {

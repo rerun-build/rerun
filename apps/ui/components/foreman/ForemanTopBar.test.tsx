@@ -1,14 +1,16 @@
 // @vitest-environment happy-dom
+import type { Conversation } from '@rerun/contracts'
 import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import type { SessionRename } from '@/components/agent/sheet/SessionRename'
 import type { SessionTab } from '@/hooks/useSessionTabs'
 
 // The Chief of Staff's "+" used to swap the thread on screen for the new one: its bar only ever held
 // General and the conversation on screen, where a coworker's keeps every thread opened.
 
-type TabsProps = { tabs: SessionTab[]; activeIndex: number; onSelect: (index: number) => void; onClose: (index: number) => void; onCreate: () => void }
+type TabsProps = { rename: SessionRename; tabs: SessionTab[]; activeIndex: number; onSelect: (index: number) => void; onClose: (index: number) => void; onCreate: () => void }
 const bar = vi.hoisted(() => ({ props: null as TabsProps | null, workspaceId: 1, generalId: null as string | null }))
 
 vi.mock('@/components/agent/sheet/OpenChatsTabs', () => ({
@@ -17,6 +19,7 @@ vi.mock('@/components/agent/sheet/OpenChatsTabs', () => ({
         return null
     },
 }))
+vi.mock('@/app/api/_actions/session.actions', () => ({ renameSessionAction: vi.fn(async () => true), listArchivedAgentSessionsAction: vi.fn() }))
 vi.mock('@/stores/board.store', () => ({ useBoardStore: { getState: () => ({ selectAgent: vi.fn(), selectSpace: vi.fn() }) } }))
 vi.mock('@/lib/foreman-open', () => ({ rememberForemanOpen: vi.fn() }))
 vi.mock('@/lib/foreman-layout', () => ({ rememberForemanPlacement: vi.fn() }))
@@ -26,6 +29,7 @@ vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ work
 const { ForemanTopBar } = await import('./ForemanTopBar')
 const { useForemanTabs } = await import('./useForemanTabs')
 const { selectForemanInThread, useForemanStore } = await import('@/stores/foreman.store')
+const { useForemanThreadsStore } = await import('@/stores/foreman-threads.store')
 
 const written = new Set<string>()
 
@@ -35,7 +39,7 @@ function Harness() {
     const draftId = useForemanStore(state => state.draftId)
     const blankDraft = draftId === sessionId && !written.has(sessionId)
     const store = useForemanStore.getState()
-    const conversations = useForemanTabs({ sessionId, inThread, draftId, blankDraft, threadOpenRequest: 0, threads: [], untitled: 'untitled', hasThreads: true, onScreen: false, onShowGeneral: store.showGeneral, onOpenThread: store.openThread })
+    const conversations = useForemanTabs({ sessionId, inThread, draftId, blankDraft, threadOpenRequest: 0, threads: [], threadListRead: true, untitled: 'untitled', hasThreads: true, onScreen: false, onShowGeneral: store.showGeneral, onOpenThread: store.openThread })
     return createElement(ForemanTopBar, { conversations, generalId: bar.generalId, onNewTask: () => !blankDraft && store.newChat() })
 }
 
@@ -124,6 +128,13 @@ describe('the Chief of Staff tabs', () => {
         press(props => props.onCreate())
         press(props => props.onSelect(1))
         expect(bar.props!.tabs.map(tab => tab.id)).toEqual([null, 'thread-1'])
+    })
+
+    // The tab reads its title in the list, which the sessions channel brings half a second later.
+    it('writes a title renamed from its tab into the list at once', async () => {
+        useForemanThreadsStore.setState({ conversations: [{ id: 'thread-1', title: 'Quarterly review', kind: 'thread' } as Conversation] })
+        await act(async () => bar.props!.rename.submit('thread-1', 'Pipeline'))
+        expect(useForemanThreadsStore.getState().conversations.map(conversation => conversation.title)).toEqual(['Pipeline'])
     })
 
     it('keeps its tabs per workspace', () => {

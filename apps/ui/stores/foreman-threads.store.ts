@@ -29,6 +29,7 @@ type ForemanThreadsState = {
     open: (owner: string) => void
     show: (sessionId: string | null) => void
     forget: (sessionId: string) => void
+    rename: (sessionId: string, title: string) => void
     load: () => Promise<void>
     refresh: () => void
     holds: (sessionId: string) => boolean
@@ -90,6 +91,7 @@ export const useForemanThreadsStore = create<ForemanThreadsState>()((set, get) =
         set(state => ({ gone: new Set(state.gone).add(sessionId) }))
         if (held) get().refresh()
     },
+    rename: (sessionId, title) => set(state => ({ conversations: state.conversations.map(conversation => (conversation.id === sessionId ? { ...conversation, title } : conversation)) })),
     // A read the network drops is taken again at the next realtime event or resync; the rows in
     // hand stay until then.
     load: async () => {

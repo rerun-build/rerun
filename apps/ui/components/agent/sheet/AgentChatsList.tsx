@@ -2,9 +2,10 @@
 
 import { SlackIcon, TelegramIcon } from '@rerun/ui/experts'
 import { InboxRow } from '@rerun/ui/inbox'
+import { ScrambleText } from '@rerun/ui/motion'
 import { Badge, StatusDot } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
-import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { toast as notify } from 'sonner'
 
 import { adoptEngineSessionAction, listAgentThreadPlacesAction, listArchivedAgentSessionsAction, listFinishedThreadsAction } from '@/app/api/_actions/session.actions'
@@ -224,10 +225,10 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
 
     const rowOf = (entry: SessionHistoryEntry) => {
         const row = <ChatListRow key={entry.engineSessionId} entry={entry} active={!!entry.id && entry.id === activeSessionId} running={!!entry.id && runningIds.has(entry.id)} unseen={!!entry.id && unseenIds.has(entry.id)} adopting={adopting === entry.engineSessionId} onOpen={() => void open(entry)} rename={rename} actions={threads.actionsFor(entry)} selection={{ selecting: selection.selecting, selected: selection.selected.has(entry.engineSessionId), onToggle: range => tick(entry, range) }} move={folderBook.available ? moveOf(entry) : undefined} />
+        if (!folderBook.available) return row
         // A row being renamed is a field: a drag would take its text selection.
-        if (!folderBook.available || rename.rename?.id === entry.engineSessionId) return row
         return (
-            <DraggableThread key={entry.engineSessionId} id={entry.engineSessionId} title={entry.title}>
+            <DraggableThread key={entry.engineSessionId} id={entry.engineSessionId} title={entry.title} disabled={rename.rename?.id === entry.engineSessionId}>
                 {row}
             </DraggableThread>
         )
@@ -367,7 +368,8 @@ type RowSelection = { selecting: boolean; selected: boolean; onToggle: (range: b
 // `unseen`: a run finished in it that the reader has not opened, one of those its coworker's number counts.
 type ChatRowProps = { entry: SessionHistoryEntry; active: boolean; running: boolean; unseen?: boolean; adopting: boolean; onOpen: () => void }
 // `inset`: the row sits in a surface that already draws its hover and its state, after a box.
-type ChatRowLook = { inset?: boolean }
+// `shownTitle`: the title last seen, kept while the row is a field.
+type ChatRowLook = { inset?: boolean; shownTitle: RefObject<string | null> }
 
 /**
  * A row of the list with what can be done to it. The row is one button from edge to edge, so its
@@ -382,6 +384,7 @@ export function ChatListRow({ rename, actions, selection, move, ...row }: ChatRo
     const archived = !!entry.archivedAt
     const renaming = rename.rename?.id === entry.engineSessionId ? rename.rename : null
     const afterClose = useAfterMenuClose()
+    const shownTitle = useRef<string | null>(null)
     if (renaming) {
         return <ChatRowRenameField title={entry.title} status={renaming.status} focus={renaming.focus} onSubmit={title => void rename.submit(entry.engineSessionId, title)} onCancel={rename.cancel} />
     }
@@ -395,11 +398,11 @@ export function ChatListRow({ rename, actions, selection, move, ...row }: ChatRo
                 selection.onToggle(event.shiftKey)
             }}
         >
-            <ChatRow {...row} inset />
+            <ChatRow {...row} inset shownTitle={shownTitle} />
         </div>
     ) : (
         <div className={cn('group/row relative', archived || !actions ? '[@media(hover:none)]:pe-8' : '[@media(hover:none)]:pe-16 [&:focus-within>button>span:last-child]:invisible [&:hover>button>span:last-child]:invisible')}>
-            <ChatRow {...row} inset={!!selection} />
+            <ChatRow {...row} inset={!!selection} shownTitle={shownTitle} />
             <div className="absolute end-1.5 top-1/2 flex -translate-y-1/2 items-center [@media(hover:none)]:end-0">
                 {actions && !archived && (
                     <TooltipLabeled label={archiveLabel} side="top">
@@ -476,7 +479,7 @@ export function ChatListRow({ rename, actions, selection, move, ...row }: ChatRo
     )
 }
 
-function ChatRow({ entry, active, running, unseen = false, adopting, onOpen, inset = false }: ChatRowProps & ChatRowLook) {
+function ChatRow({ entry, active, running, unseen = false, adopting, onOpen, inset = false, shownTitle }: ChatRowProps & ChatRowLook) {
     const t = useTranslations('agent.agentChatsList')
     const locale = useLocale()
     const SourceIcon = entry.source === 'trigger' ? WebhookIcon : CalendarClock
@@ -490,7 +493,7 @@ function ChatRow({ entry, active, running, unseen = false, adopting, onOpen, ins
                     {isAutomated(entry) && !routine && <SourceIcon aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />}
                     {entry.fromSlack && <SlackIcon label={t('fromSlack')} className="size-3.5 shrink-0 text-muted-foreground" />}
                     {entry.fromTelegram && <TelegramIcon label={t('fromTelegram')} className="size-3.5 shrink-0 text-muted-foreground" />}
-                    <span className={cn('truncate text-sm', unseen ? 'font-semibold' : 'font-medium', entry.outcome === 'failed' && 'text-destructive', entry.outcome === 'nothing' && 'text-muted-foreground')}>{entry.title}</span>
+                    <ScrambleText text={entry.title} shown={shownTitle} className={cn('truncate text-sm', unseen ? 'font-semibold' : 'font-medium', entry.outcome === 'failed' && 'text-destructive', entry.outcome === 'nothing' && 'text-muted-foreground')} />
                     {running && (
                         <Badge size="xs" tone="green" glow={false}>
                             {t('running')}

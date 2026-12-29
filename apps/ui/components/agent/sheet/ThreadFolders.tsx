@@ -83,10 +83,10 @@ export function ThreadsDrag({ model, children }: { model?: ThreadFoldersModel; c
 }
 
 /** A row of the list that can be dragged onto a folder. Outside `ThreadsDrag` it is the row alone. */
-export function DraggableThread({ id, title, children }: { id: string; title: string; children: ReactNode }) {
-    const { setNodeRef, listeners, attributes, isDragging } = useDraggable({ id, data: { id, title } satisfies DraggedThread })
+export function DraggableThread({ id, title, disabled, children }: { id: string; title: string; disabled: boolean; children: ReactNode }) {
+    const { setNodeRef, listeners, attributes, isDragging } = useDraggable({ id, disabled, data: { id, title } satisfies DraggedThread })
     return (
-        <div ref={setNodeRef} {...listeners} {...attributes} role={undefined} tabIndex={undefined} className={cn('touch-pan-y', isDragging && 'opacity-40')}>
+        <div ref={setNodeRef} {...listeners} {...attributes} role={undefined} tabIndex={undefined} aria-disabled={undefined} className={cn(!disabled && 'touch-pan-y', isDragging && 'opacity-40')}>
             {children}
         </div>
     )

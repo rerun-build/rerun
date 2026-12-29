@@ -19,6 +19,8 @@ type ForemanTabsOptions = {
     /** Moves on each time a thread is asked for, the one on screen included. */
     threadOpenRequest: number
     threads: ThreadRow[]
+    /** Whether `threads` holds the list as read: a tab's title comes from there, or from this device before. */
+    threadListRead: boolean
     untitled: string
     /** The Chief of Staff of the engine is known: only it has threads, and until then the tabs decide nothing. */
     hasThreads: boolean
@@ -33,12 +35,12 @@ type ForemanTabsOptions = {
  * here, kept across reloads and devices. The store says which conversation is on screen; the tabs
  * follow it, whoever opened it (+, the history, a notification).
  */
-export function useForemanTabs({ sessionId, inThread, draftId, blankDraft, threadOpenRequest, threads, untitled, hasThreads, onScreen, onShowGeneral, onOpenThread }: ForemanTabsOptions) {
+export function useForemanTabs({ sessionId, inThread, draftId, blankDraft, threadOpenRequest, threads, threadListRead, untitled, hasThreads, onScreen, onShowGeneral, onOpenThread }: ForemanTabsOptions) {
     // The foreman's id is the same in every workspace: its tabs are kept per workspace, once it is known.
     const workspaceId = useSession().workspace?.id
     const storageKey = `${FOREMAN_AGENT_ID}:${workspaceId ?? 'none'}`
     const sessionTabs = useSessionTabs(storageKey, { stored: workspaceId !== undefined })
-    const { tabs, activeIndex, selectTab, closeTab, closeOtherTabs, moveTab, openTab, updateTabTitle } = sessionTabs
+    const { tabs, activeIndex, selectTab, closeTab, closeOtherTabs, moveTab, openTab, updateTabTitle, hubRevision } = sessionTabs
 
     // The store opens on General after a reload, the tabs on the conversation left on this device (RER-679):
     // it comes back once, and the hub's arrival then moves it to General if another device was picked since,
@@ -130,7 +132,12 @@ export function useForemanTabs({ sessionId, inThread, draftId, blankDraft, threa
         [activeIndex, show, closeOtherTabs]
     )
 
-    return { tabs, activeIndex, rowById, show, close, closeOthers, move: moveTab, showGeneral, updateTabTitle, resume, dismissResume: dismiss }
+    // A thread older than the list opens unnamed, and its row brings its title a moment later: read, not
+    // changed. The draft is left out, for the title Rerun gives it is a change.
+    const unreadIds = tabs.flatMap(tab => (tab.id && !isGeneralTab(tab) && tab.id !== draftId && !rowById.has(tab.id) ? tab.id : []))
+    const titlesRead = `${hubRevision}:${threadListRead}:${unreadIds.join()}`
+
+    return { tabs, activeIndex, rowById, show, close, closeOthers, move: moveTab, showGeneral, updateTabTitle, titlesRead, resume, dismissResume: dismiss }
 }
 
 export type ForemanTabs = ReturnType<typeof useForemanTabs>

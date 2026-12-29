@@ -4,7 +4,7 @@ import { closestCenter, DndContext, MouseSensor, TouchSensor, useSensor, useSens
 import { horizontalListSortingStrategy, SortableContext, useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { BorderBeam } from '@rerun/ui'
-import { MOTION, TRANSITION } from '@rerun/ui/motion'
+import { MOTION, ScrambleText, TRANSITION } from '@rerun/ui/motion'
 import { StatusDot, useScrollFade } from '@rerun/ui/primitives'
 import { AnimatePresence, motion } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
@@ -20,7 +20,7 @@ import { CopyIcon, MessagesSquare, PencilIcon, PlusIcon, RefreshCcwIcon, XIcon }
 import { cn } from '@/lib/utils'
 import { useBoardStore } from '@/stores/board.store'
 
-import { TabRenameField, useCopySessionId, type SessionRename } from './SessionRename'
+import { TabRenameField, useCopySessionId, type SessionRename, type SessionRenameState } from './SessionRename'
 
 export type TabState = 'live' | 'needs' | 'quiet'
 
@@ -60,6 +60,8 @@ type OpenChatsTabsProps = {
     unseenIds?: ReadonlySet<string>
     // General's right-click menu; without it, General has none.
     onResetGeneral?: () => void
+    // Moves on when the titles are read again rather than changed: none of them scrambles then.
+    titlesRead?: string | number
     look?: TabsLook
 }
 
@@ -71,7 +73,7 @@ type OpenChatsTabsProps = {
  * into a field, and a save that failed says so under the row.
  * A thread is dragged left or right to another place, never before General.
  */
-export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOthers, onCreate, onMove, rename, statusOf, unseenIds, onResetGeneral, look = 'chip' }: OpenChatsTabsProps) {
+export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOthers, onCreate, onMove, rename, statusOf, unseenIds, onResetGeneral, titlesRead, look = 'chip' }: OpenChatsTabsProps) {
     const t = useTranslations('agent.openChatsTabs')
     const tRename = useTranslations('agent.sessionRename')
     const [scroller, setScroller] = useState<HTMLDivElement | null>(null)
@@ -129,28 +131,24 @@ export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOth
                                 {threads.map((tab, i) => {
                                     const index = i + offset
                                     const sessionId = tab.id
+                                    const renamed = sessionId && renaming?.id === sessionId ? renaming : null
                                     return (
                                         <motion.div key={tab.uid} {...TAB_ROOM} className="shrink-0 [clip-path:inset(-1rem_-13px)]">
                                             <motion.div {...MOTION.fade}>
-                                                {rename && renaming && sessionId && renaming.id === sessionId ? (
-                                                    <SortableThread uid={tab.uid} sortable={!!onMove} disabled>
-                                                        <TabRenameField title={tab.title} status={renaming.status} focus={renaming.focus} onSubmit={title => void rename.submit(sessionId, title)} onCancel={rename.cancel} />
-                                                    </SortableThread>
-                                                ) : (
-                                                    <SortableThread uid={tab.uid} sortable={!!onMove}>
-                                                        <ThreadTab
-                                                            tab={tab}
-                                                            active={index === activeIndex}
-                                                            state={stateOf(tab)}
-                                                            onSelect={() => onSelect(index)}
-                                                            onClose={() => onClose(index)}
-                                                            onCloseOthers={onCloseOthers && threads.length > 1 ? () => onCloseOthers(index) : undefined}
-                                                            onRename={rename && sessionId ? () => rename.start(sessionId) : undefined}
-                                                            onCopyId={sessionId ? () => void copySessionId(sessionId) : undefined}
-                                                            renamable={!!rename}
-                                                        />
-                                                    </SortableThread>
-                                                )}
+                                                <SortableThread uid={tab.uid} sortable={!!onMove} disabled={!!renamed}>
+                                                    <ThreadTab
+                                                        tab={tab}
+                                                        active={index === activeIndex}
+                                                        state={stateOf(tab)}
+                                                        onSelect={() => onSelect(index)}
+                                                        onClose={() => onClose(index)}
+                                                        onCloseOthers={onCloseOthers && threads.length > 1 ? () => onCloseOthers(index) : undefined}
+                                                        onCopyId={sessionId ? () => void copySessionId(sessionId) : undefined}
+                                                        rename={rename}
+                                                        renaming={renamed}
+                                                        titlesRead={titlesRead}
+                                                    />
+                                                </SortableThread>
                                             </motion.div>
                                         </motion.div>
                                     )
@@ -200,7 +198,7 @@ function SortableThreads({ uids, onMove, children }: { uids: string[]; onMove?: 
     )
 }
 
-function SortableThread({ uid, sortable, disabled = false, children }: { uid: string; sortable: boolean; disabled?: boolean; children: ReactNode }) {
+function SortableThread({ uid, sortable, disabled, children }: { uid: string; sortable: boolean; disabled: boolean; children: ReactNode }) {
     if (!sortable) return children
     return (
         <DraggableThread uid={uid} disabled={disabled}>
@@ -244,16 +242,24 @@ type ThreadTabProps = {
     onClose: () => void
     // Undefined when no other thread is open.
     onCloseOthers?: () => void
-    // Undefined on a tab nobody has spoken in yet: there is no conversation to rename nor to point at.
-    onRename?: () => void
+    // Undefined on a tab nobody has spoken in yet: there is no conversation to point at, nor to rename.
     onCopyId?: () => void
-    renamable: boolean
+    rename?: SessionRename
+    // Set while this tab is the one being renamed: it turns into the field.
+    renaming: SessionRenameState | null
+    titlesRead?: string | number
 }
 
-function ThreadTab({ tab, active, state, onSelect, onClose, onCloseOthers, onRename, onCopyId, renamable }: ThreadTabProps) {
+function ThreadTab({ tab, active, state, onSelect, onClose, onCloseOthers, onCopyId, rename, renaming, titlesRead }: ThreadTabProps) {
     const t = useTranslations('agent.openChatsTabs')
     const tRename = useTranslations('agent.sessionRename')
     const browser = use(RowContext).look === 'browser'
+    const shownTitle = useRef<string | null>(null)
+    const { id: sessionId, title } = tab
+    if (rename && renaming && sessionId) {
+        return <TabRenameField title={title} status={renaming.status} focus={renaming.focus} onSubmit={next => void rename.submit(sessionId, next)} onCancel={rename.cancel} />
+    }
+    const onRename = rename && sessionId ? () => rename.start(sessionId) : undefined
     // The title's button is not `relative`: its `after` layer then covers the whole tab and half the gap on
     // each side, so a click anywhere on the tab opens it.
     const chip = (
@@ -268,11 +274,11 @@ function ThreadTab({ tab, active, state, onSelect, onClose, onCloseOthers, onRen
             {active && <ActiveFill />}
             <button type="button" onClick={onSelect} onDoubleClick={onRename} className="flex min-w-0 items-center gap-1.5 after:absolute after:-inset-x-0.5 after:inset-y-0 after:content-['']">
                 <TabStateMark state={state} />
-                <span className="relative max-w-[160px] truncate">{tab.title}</span>
+                <ScrambleText text={title} shown={shownTitle} readKey={titlesRead} className="max-w-[160px] truncate" />
             </button>
             <button
                 type="button"
-                aria-label={t('closeTab', { title: tab.title })}
+                aria-label={t('closeTab', { title })}
                 onClick={onClose}
                 className={cn('relative z-10 flex size-5 shrink-0 items-center justify-center rounded hover:bg-background/60', !active && 'opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100')}
             >
@@ -280,7 +286,7 @@ function ThreadTab({ tab, active, state, onSelect, onClose, onCloseOthers, onRen
             </button>
         </div>
     )
-    if (!renamable) return chip
+    if (!rename) return chip
     return (
         <ContextMenu>
             <ContextMenuTrigger asChild>{chip}</ContextMenuTrigger>

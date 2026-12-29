@@ -74,8 +74,16 @@ describe("the Chief of Staff's list, shown in several places of a tab", () => {
         expect(seen.inbox.sessionIds).toEqual(new Set(['general', 'thread-open', 'thread-archived']))
     })
 
+    it('says it was read once it was, even empty', async () => {
+        vi.mocked(listForemanConversationsAction).mockResolvedValue([])
+        await mount({ column: false, inbox: true })
+        expect(seen.inbox.read).toBe(true)
+        expect(seen.column.read).toBe(false)
+    })
+
     it('is neither read nor followed while nothing shows it', async () => {
         await mount({ column: false })
+        expect(seen.column.read).toBe(false)
         expect(listForemanConversationsAction).not.toHaveBeenCalled()
         expect(subscription().enabled).toBe(false)
     })

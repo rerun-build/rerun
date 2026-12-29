@@ -15,6 +15,7 @@ import { useCountedUnseenSessionIds } from '@/hooks/useUnseenGroups'
 import { EllipsisIcon, HistoryIcon, MessageCircle, MessagesSquare, RefreshCcwIcon } from '@/lib/icons'
 import { isTypingTarget } from '@/lib/typing-target'
 import { cn } from '@/lib/utils'
+import { useForemanThreadsStore } from '@/stores/foreman-threads.store'
 
 type ForemanHistoryProps = {
     open: boolean
@@ -88,8 +89,10 @@ export function ForemanHistory({ open, onOpenChange, waiting, activeThreadId, on
                     onSelect={sessionId => pick(() => onOpenThread(sessionId))()}
                     onRename={async (sessionId, title) => {
                         const renamed = await renameSessionAction(sessionId, title)
-                        if (renamed) onChanged()
-                        return renamed
+                        if (!renamed) return false
+                        useForemanThreadsStore.getState().rename(sessionId, title)
+                        onChanged()
+                        return true
                     }}
                     onThreadGone={onThreadGone}
                     onCreateNew={pick(onNewTask)}

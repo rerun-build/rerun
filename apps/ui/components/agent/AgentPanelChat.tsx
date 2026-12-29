@@ -328,7 +328,7 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
     })
 
     const onFrame = surfaceClassName !== undefined
-    const openChatsTabs = <OpenChatsTabs look={onFrame ? 'browser' : 'chip'} tabs={tabs} activeIndex={activeIndex} onSelect={selectTab} onClose={requestCloseTab} onCloseOthers={closeOtherThreads} onCreate={createNew} onMove={moveTab} rename={tabRename} unseenIds={unseenIds} onResetGeneral={generalWorking ? undefined : generalReset.request} />
+    const openChatsTabs = <OpenChatsTabs look={onFrame ? 'browser' : 'chip'} tabs={tabs} activeIndex={activeIndex} onSelect={selectTab} onClose={requestCloseTab} onCloseOthers={closeOtherThreads} onCreate={createNew} onMove={moveTab} rename={tabRename} titlesRead={sessionTabs.hubRevision} unseenIds={unseenIds} onResetGeneral={generalWorking ? undefined : generalReset.request} />
     // Closing sets `chats` to null while the popover is still fading out: its list stays on the last filter until it has left.
     const [lastChats, setLastChats] = useState(chats)
     if (chats && chats !== lastChats) setLastChats(chats)

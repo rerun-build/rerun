@@ -31,8 +31,8 @@ function historyEntryOf(conversation: Thread): SessionHistoryEntry {
     return { ...threadRowOf(conversation), agentId: conversation.agentId, engineSessionId: conversation.engineSessionId, originAgentName: null, kind: 'thread', archivedAt: conversation.archivedAt ?? null }
 }
 
-// `general`: this person's General once they spoke in it, null before.
-export type ForemanThreads = { threads: ThreadRow[]; entries: SessionHistoryEntry[]; archived: SessionHistoryEntry[]; sessionIds: ReadonlySet<string>; general: { id: string; status: SessionStatus } | null; refresh: () => void }
+// `general`: this person's General once they spoke in it, null before. `read`: the list was read, even empty.
+export type ForemanThreads = { read: boolean; threads: ThreadRow[]; entries: SessionHistoryEntry[]; archived: SessionHistoryEntry[]; sessionIds: ReadonlySet<string>; general: { id: string; status: SessionStatus } | null; refresh: () => void }
 
 const NONE: Conversation[] = []
 const NO_ENTRIES: SessionHistoryEntry[] = []
@@ -48,6 +48,7 @@ export function useForemanThreads(enabled: boolean): ForemanThreads {
     const conversations = useForemanThreadsStore(state => (enabled ? state.conversations : NONE))
     const archived = useForemanThreadsStore(state => (enabled ? state.archived : NO_ENTRIES))
     const refresh = useForemanThreadsStore(state => state.refresh)
+    const read = useForemanThreadsStore(state => enabled && state.revision > 0)
     const hidden = useHiddenThreadIds(enabled)
 
     useEffect(() => (enabled ? useForemanThreadsStore.getState().watch() : undefined), [enabled])
@@ -56,6 +57,7 @@ export function useForemanThreads(enabled: boolean): ForemanThreads {
         const threads = conversations.filter(isThread).filter(thread => !thread.archivedAt && !hidden.has(thread.id))
         const general = conversations.find(conversation => conversation.kind === 'general' && conversation.id)
         return {
+            read,
             threads: threads.map(threadRowOf),
             entries: threads.map(historyEntryOf),
             archived,
@@ -63,7 +65,7 @@ export function useForemanThreads(enabled: boolean): ForemanThreads {
             general: general?.id ? { id: general.id, status: general.status } : null,
             refresh,
         }
-    }, [conversations, archived, refresh, hidden])
+    }, [read, conversations, archived, refresh, hidden])
 }
 
 // The thread on screen comes with the list however far back it sits: its crumb and its tab name it.
