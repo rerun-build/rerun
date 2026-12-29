@@ -93,7 +93,17 @@
         "failedSignIn": "Het inloggen bij {name} is niet afgerond. Probeer opnieuw en accepteer de toegang die {name} vraagt.",
         "webOnly": "Deze app kiest zijn account op het web. Voeg hem toe via {host}.",
         "finePrintPlain": "{brand} wisselt informatie uit met {name} om je account te verbinden.",
-        "priceTitle": "Betaald met je {brand}-credits"
+        "priceTitle": "Betaald met je {brand}-credits",
+        "nameTitle": "Geef dit account een naam",
+        "nameFailed": "De naam kon niet worden opgeslagen. Probeer opnieuw."
+    },
+    "naming": {
+        "label": "Accountnaam",
+        "work": "Werk",
+        "personal": "Privé",
+        "required": "Geef dit account een naam.",
+        "taken": "Een ander {app}-account heeft deze naam al.",
+        "save": "Opslaan"
     },
     "access": {
         "title": "Wie kan hem gebruiken?",

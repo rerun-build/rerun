@@ -93,7 +93,17 @@
         "failedSignIn": "{name}へのサインインが完了しませんでした。もう一度試し、{name}が求める権限を許可してください。",
         "webOnly": "このアプリはウェブでアカウントを選びます。{host}から追加してください。",
         "finePrintPlain": "{brand}は、アカウントを接続するために{name}と情報をやり取りします。",
-        "priceTitle": "{brand} クレジットで支払い"
+        "priceTitle": "{brand} クレジットで支払い",
+        "nameTitle": "このアカウントに名前を付ける",
+        "nameFailed": "名前を保存できませんでした。もう一度お試しください。"
+    },
+    "naming": {
+        "label": "アカウント名",
+        "work": "仕事用",
+        "personal": "個人用",
+        "required": "このアカウントに名前を付けてください。",
+        "taken": "この名前は別の{app}アカウントで使われています。",
+        "save": "保存"
     },
     "access": {
         "title": "使える人",

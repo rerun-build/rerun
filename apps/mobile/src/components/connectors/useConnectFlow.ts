@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { useTranslations } from 'use-intl'
 
 import { readService } from '@/api/services'
-import { addToVault, keyVaultEntry, removeVaultEntry } from '@/api/vault'
+import { addToVault, keyVaultEntry, readWorkspaceVault, removeVaultEntry, renameVaultEntry } from '@/api/vault'
 import { webHost } from '@/config/environment'
 import type { VaultLending } from '@/data/useVaultAccounts'
 import { addService } from '@/lib/add-service'
@@ -12,7 +12,7 @@ import { runVaultConnect } from '@/lib/oauth-connect'
 import { paidAppScreen } from '@/components/paid-apps/paid-app-model'
 import { methodOf } from '@/components/services/ServiceSetupFields'
 
-import { recommendedMethod, type Connector } from './connectors-model'
+import { accountNaming, recommendedMethod, type AccountNaming, type Connector } from './connectors-model'
 import type { ConnectPhase } from './ConnectSheet'
 import type { ConnectorsDoor } from './useConnectors'
 
@@ -27,6 +27,11 @@ type Flow = {
     failure: string | null
     // The Vault entry the sheet connected, for "Who can use it?".
     itemId: string | null
+    // "Name this account", between the sign-in and "is connected".
+    naming: AccountNaming | null
+    savingName: boolean
+    nameFailure: string | null
+    saveName: (name: string) => void
     start: () => void
     retry: () => void
 }
@@ -54,6 +59,9 @@ export function useConnectFlow({ door, connector, agentId, lending }: { door: Co
     const [connectedAs, setConnectedAs] = useState<string | null>(null)
     const [failure, setFailure] = useState<string | null>(null)
     const [itemId, setItemId] = useState<string | null>(null)
+    const [naming, setNaming] = useState<AccountNaming | null>(null)
+    const [savingName, setSavingName] = useState(false)
+    const [nameFailure, setNameFailure] = useState<string | null>(null)
     // The entry this sheet added and left waiting (a sign-in left half-way, a key refused), reused by the
     // next "Connect" until the Vault read again lists it.
     const [kept, setKept] = useState<Pick<WorkspaceVaultEntry, 'id' | 'signsIn' | 'account'> | null>(null)
@@ -88,6 +96,34 @@ export function useConnectFlow({ door, connector, agentId, lending }: { door: Co
         door.reload()
     }
 
+    // An account the Vault just took in is named first, as on the web, when the box keeps a name. Read
+    // again for the name its sign-in reported and the names its app's other accounts already have.
+    const nameOrDone = async (id: string, account: string | null) => {
+        if (!caller || !connector) return done(account)
+        const vault = await readWorkspaceVault(caller).catch(err => (reportBestEffortFailure(err, 'mobile.connectors.readNaming'), null))
+        const entry = vault?.entries.find(candidate => candidate.id === id)
+        if (!vault?.canRename || entry?.kind !== 'service') return done(entry?.account ?? account)
+        door.reload()
+        setNaming(accountNaming(entry, vault.entries.filter(candidate => candidate.slug === entry.slug), connector.name))
+        setPhase('name')
+    }
+
+    const saveName = (name: string) => {
+        if (!caller || !itemId) return
+        setSavingName(true)
+        setNameFailure(null)
+        renameVaultEntry(caller, itemId, name).then(
+            () => {
+                setSavingName(false)
+                done(name)
+            },
+            err => {
+                setSavingName(false)
+                setNameFailure(messageOf(err) ?? t('nameFailed'))
+            },
+        )
+    }
+
     const fromCoworker = async () => {
         if (!caller || !connector || !agentId) return
         const lent = accounts.find(entry => entry.id === account)
@@ -111,21 +147,24 @@ export function useConnectFlow({ door, connector, agentId, lending }: { door: Co
         if (!caller || !connector) return
         if (connector.requiresSecrets && phase === 'intro') return setPhase('key')
         setPhase('connecting')
-        const waiting = pendingEntryOf(door.entriesOf(connector.slug)) ?? kept
+        const pending = pendingEntryOf(door.entriesOf(connector.slug))
+        const waiting = pending ?? kept
+        // An account that lost its sign-in keeps the name it had; one never connected is named.
+        const named = (id: string, account: string | null) => (pending?.state === 'signedOut' ? done(account) : nameOrDone(id, account))
         const keyed = connector.requiresSecrets && !waiting?.signsIn
         if (keyed) {
             const added = waiting ? await keyVaultEntry(caller, waiting.id, values, method?.id) : await addToVault(caller, connector.slug, { values, authMethodId: method?.id })
             setItemId(added.itemId)
-            if (added.status === 'installed') return done(added.account)
+            if (added.status === 'installed') return named(added.itemId, added.account)
             setKept({ id: added.itemId, signsIn: false, account: added.account })
             door.reload()
             return fail(null)
         }
         const added = waiting ? { status: 'needs_auth' as const, itemId: waiting.id, account: waiting.account } : await addToVault(caller, connector.slug)
         setItemId(added.itemId)
-        if (added.status === 'installed') return done(added.account)
+        if (added.status === 'installed') return named(added.itemId, added.account)
         const outcome = await runVaultConnect(caller, added.itemId)
-        if (outcome.status === 'connected') return done(null)
+        if (outcome.status === 'connected') return named(added.itemId, null)
         // A sign-in left half-way takes back the entry it added, which only an admin may remove: for anyone
         // else it stays "to connect", and the next "Connect" signs that one in rather than adding another.
         const removed = !waiting && door.vault?.isAdmin ? await removeVaultEntry(caller, added.itemId).then(() => true, err => (reportBestEffortFailure(err, 'mobile.connectors.dropHalfSignIn'), false)) : false
@@ -150,6 +189,10 @@ export function useConnectFlow({ door, connector, agentId, lending }: { door: Co
         connectedAs,
         failure,
         itemId,
+        naming,
+        savingName,
+        nameFailure,
+        saveName,
         start,
         retry: () => {
             setFailure(null)

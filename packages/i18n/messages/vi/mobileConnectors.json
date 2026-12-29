@@ -93,7 +93,17 @@
         "failedSignIn": "Chưa đăng nhập xong {name}. Hãy thử lại và chấp nhận quyền truy cập {name} yêu cầu.",
         "webOnly": "Ứng dụng này chọn tài khoản trên web. Hãy thêm từ {host}.",
         "finePrintPlain": "{brand} sẽ trao đổi thông tin với {name} để kết nối tài khoản của bạn.",
-        "priceTitle": "Thanh toán bằng credit {brand} của bạn"
+        "priceTitle": "Thanh toán bằng credit {brand} của bạn",
+        "nameTitle": "Đặt tên tài khoản này",
+        "nameFailed": "Không lưu được tên. Hãy thử lại."
+    },
+    "naming": {
+        "label": "Tên tài khoản",
+        "work": "Công việc",
+        "personal": "Cá nhân",
+        "required": "Hãy đặt tên cho tài khoản này.",
+        "taken": "Một tài khoản {app} khác đã có tên này.",
+        "save": "Lưu"
     },
     "access": {
         "title": "Ai được dùng?",

@@ -1,9 +1,10 @@
 import type { AuthMethodSummary, VaultAccount } from '@rerun/contracts'
-import type { ReactNode } from 'react'
-import { Pressable, ScrollView, View } from 'react-native'
+import { useRef, type ReactNode } from 'react'
+import { Pressable, ScrollView, type ScrollViewInstance, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
+import { useKeyboardUp } from '@/components/layout/useKeyboardUp'
 import { AppText } from '@/components/ui/AppText'
 import { CoworkerAvatar } from '@/components/ui/CoworkerAvatar'
 import { Card, Separator } from '@/components/ui/GroupedList'
@@ -14,12 +15,13 @@ import { TextField } from '@/components/ui/TextField'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 
-import type { Connector } from './connectors-model'
+import type { AccountNaming, Connector } from './connectors-model'
 import type { ConnectorsCoworker } from './ConnectorsScreen'
 import { ConnectorLogo } from './ConnectorLogo'
+import { NameAccount } from './NameAccount'
 import { useUsagePriceText } from './UsagePrice'
 
-export type ConnectPhase = 'intro' | 'key' | 'connecting' | 'success' | 'failed'
+export type ConnectPhase = 'intro' | 'key' | 'connecting' | 'name' | 'success' | 'failed'
 
 const SHEET_GUTTER = 20
 
@@ -131,6 +133,8 @@ export type ConnectSheetProps = {
     onAccount: (id: string) => void
     connectedAs: string | null
     failure: string | null
+    // "Name this account", from the Vault, once the account is in.
+    naming?: { value: AccountNaming; saving: boolean; failure: string | null; onSave: (name: string) => void } | null
     // Under "is connected", from the Vault: who may use the account.
     access?: ReactNode
     onStart: () => void
@@ -141,8 +145,10 @@ export type ConnectSheetProps = {
 
 // The "Connect" sheet: what the app is, what the coworkers will do with it, the fine print, the button.
 // Then the key or the sign-in, and what follows it: who may use the account, or the coworker that has it.
-export function ConnectSheet({ connector, coworker, phase, method, values, onValue, accounts, account, onAccount, connectedAs, failure, access, onStart, onRetry, onClose, onPrivacy }: ConnectSheetProps) {
+export function ConnectSheet({ connector, coworker, phase, method, values, onValue, accounts, account, onAccount, connectedAs, failure, naming, access, onStart, onRetry, onClose, onPrivacy }: ConnectSheetProps) {
     const insets = useSafeAreaInsets()
+    const scroll = useRef<ScrollViewInstance>(null)
+    const { androidRoom } = useKeyboardUp(scroll)
     const t = useTranslations('mobileConnectors.sheet')
     const price = useUsagePriceText()(connector.usagePrice)
     const lending = coworker !== null && account !== 'new'
@@ -151,7 +157,15 @@ export function ConnectSheet({ connector, coworker, phase, method, values, onVal
 
     let body: ReactNode
     let footer: ReactNode
-    if (phase === 'success') {
+    if (phase === 'name' && naming) {
+        body = (
+            <View>
+                <SheetHead connector={connector} badge="success" title={t('nameTitle')} body={connector.name} />
+                <NameAccount app={connector.name} naming={naming.value} saving={naming.saving} error={naming.failure} onSave={naming.onSave} gutter={SHEET_GUTTER} />
+            </View>
+        )
+        footer = null
+    } else if (phase === 'success') {
         body = coworker ? (
             <SheetHead connector={connector} coworker={coworker} badge="success" title={t('coworkerConnectedTitle', { coworker: coworker.name, name: connector.name })} body={connectedAs ? t('coworkerConnectedBody', { account: connectedAs }) : undefined} />
         ) : (
@@ -224,10 +238,10 @@ export function ConnectSheet({ connector, coworker, phase, method, values, onVal
     }
 
     return (
-        <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingTop: spacing.xl, paddingBottom: Math.max(insets.bottom, spacing.lg) }}>
+        <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets contentContainerStyle={{ paddingTop: spacing.xl, paddingBottom: Math.max(insets.bottom, spacing.lg) + androidRoom }}>
             <View style={{ width: '100%', maxWidth: 540, alignSelf: 'center' }}>
                 {body}
-                <View style={{ gap: spacing.sm, paddingHorizontal: SHEET_GUTTER, marginTop: spacing.xl }}>{footer}</View>
+                {footer ? <View style={{ gap: spacing.sm, paddingHorizontal: SHEET_GUTTER, marginTop: spacing.xl }}>{footer}</View> : null}
             </View>
         </ScrollView>
     )

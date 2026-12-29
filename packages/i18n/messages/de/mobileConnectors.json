@@ -93,7 +93,17 @@
         "failedSignIn": "Die Anmeldung bei {name} wurde nicht abgeschlossen. Versuche es erneut und akzeptiere den Zugriff, den {name} verlangt.",
         "webOnly": "Diese App wählt ihr Konto im Web aus. Füge sie über {host} hinzu.",
         "finePrintPlain": "{brand} tauscht Informationen mit {name} aus, um dein Konto zu verbinden.",
-        "priceTitle": "Mit deinen {brand}-Credits bezahlt"
+        "priceTitle": "Mit deinen {brand}-Credits bezahlt",
+        "nameTitle": "Konto benennen",
+        "nameFailed": "Speichern fehlgeschlagen. Erneut versuchen."
+    },
+    "naming": {
+        "label": "Kontoname",
+        "work": "Arbeit",
+        "personal": "Privat",
+        "required": "Gib diesem Konto einen Namen.",
+        "taken": "Ein anderes {app}-Konto hat diesen Namen bereits.",
+        "save": "Speichern"
     },
     "access": {
         "title": "Wer darf es nutzen?",

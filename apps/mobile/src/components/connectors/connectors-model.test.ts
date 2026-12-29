@@ -1,6 +1,6 @@
 import type { WorkspaceVaultEntry } from '@rerun/contracts'
 
-import { connectorSections, coworkerRowState, featuredConnectors, fromVaultCatalog, searchConnectors, vaultRowState, type Connector } from './connectors-model'
+import { accountNaming, connectorSections, coworkerRowState, featuredConnectors, fromVaultCatalog, searchConnectors, vaultRowState, type Connector } from './connectors-model'
 
 const connector = (over: Partial<Connector>): Connector => ({ slug: 'gmail', name: 'Gmail', category: 'productivity', summary: 'Read and send emails.', can: '', icon: null, featuredRank: null, requiresSecrets: false, authMethods: null, installStatus: null, usagePrice: null, ...over })
 
@@ -46,5 +46,17 @@ describe('what a row shows', () => {
         expect(coworkerRowState(connector({ installStatus: 'active' }), WORDS).action).toBe('added')
         expect(coworkerRowState(connector({ installStatus: 'needs_auth' }), WORDS)).toEqual({ action: 'add', detail: { text: 'To connect', tone: 'muted' } })
         expect(coworkerRowState(connector({}), WORDS)).toEqual({ action: 'add', detail: null })
+    })
+})
+
+// RER-1666: « Instagram », « Instagram 2 », « Instagram 3 », and nothing said which account was which.
+describe('naming an account just added to the Vault', () => {
+    it('opens on the name its sign-in reported', () => {
+        expect(accountNaming(entry({ id: 'v2', account: '@northwind.studio' }), [entry({ id: 'v1', account: '@rerun.build' }), entry({ id: 'v2', account: '@northwind.studio' })], 'Instagram')).toEqual({ suggestion: '@northwind.studio', reported: '@northwind.studio', others: ['@rerun.build'] })
+    })
+
+    it('numbers it after the other accounts of its app when its sign-in said nothing', () => {
+        expect(accountNaming(entry({ id: 'v3' }), [entry({ id: 'v1', account: 'Work' }), entry({ id: 'v2' }), entry({ id: 'v3' })], 'Instagram')).toEqual({ suggestion: 'Instagram 3', reported: null, others: ['Work', 'Instagram'] })
+        expect(accountNaming(entry({ id: 'v1' }), [entry({ id: 'v1' })], 'Instagram').suggestion).toBe('Instagram')
     })
 })

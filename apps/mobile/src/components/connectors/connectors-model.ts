@@ -86,3 +86,17 @@ export function coworkerRowState(connector: Connector, words: RowWords): RowStat
     if (connector.installStatus === 'needs_auth') return { action: 'add', detail: { text: words.toConnect, tone: 'muted' } }
     return { action: 'add', detail: null }
 }
+
+// "Name this account" once an app is added to the Vault, as the web asks it (RER-1666): the name its
+// sign-in reported (`@northwind.studio`, an email), else the app and a number (`Gmail 2`).
+export type AccountNaming = { suggestion: string; reported: string | null; others: string[] }
+
+export function accountNaming(entry: Pick<WorkspaceVaultEntry, 'id' | 'account'>, sameApp: readonly Pick<WorkspaceVaultEntry, 'id' | 'account'>[], app: string): AccountNaming {
+    const siblings = sameApp.filter(other => other.id !== entry.id)
+    return {
+        suggestion: entry.account ?? (siblings.length > 0 ? `${app} ${siblings.length + 1}` : app),
+        reported: entry.account,
+        // An account with no name of its own shows as the app: that name is taken too.
+        others: [...new Set(siblings.map(other => other.account ?? app))],
+    }
+}

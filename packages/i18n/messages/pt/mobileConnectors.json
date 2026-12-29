@@ -93,7 +93,17 @@
         "failedSignIn": "O login em {name} não foi concluído. Tente de novo e aceite o acesso que {name} pede.",
         "webOnly": "Este app escolhe a conta pela web. Adicione em {host}.",
         "finePrintPlain": "{brand} vai trocar informações com {name} para conectar sua conta.",
-        "priceTitle": "Pago com seus créditos {brand}"
+        "priceTitle": "Pago com seus créditos {brand}",
+        "nameTitle": "Dê um nome a esta conta",
+        "nameFailed": "Não foi possível salvar o nome. Tente de novo."
+    },
+    "naming": {
+        "label": "Nome da conta",
+        "work": "Trabalho",
+        "personal": "Pessoal",
+        "required": "Dê um nome a esta conta.",
+        "taken": "Outra conta {app} já tem este nome.",
+        "save": "Salvar"
     },
     "access": {
         "title": "Quem pode usar?",

@@ -93,7 +93,17 @@
         "failedSignIn": "{name} 로그인이 끝나지 않았어요. 다시 시도하고 요청하는 권한을 허용하세요.",
         "webOnly": "이 앱은 웹에서 계정을 선택해요. {host}에서 추가하세요.",
         "finePrintPlain": "{brand} ↔ {name}: 계정 연결을 위해 정보를 주고받아요.",
-        "priceTitle": "내 {brand} 크레딧으로 결제"
+        "priceTitle": "내 {brand} 크레딧으로 결제",
+        "nameTitle": "계정 이름 지정",
+        "nameFailed": "이름을 저장하지 못했어요. 다시 시도하세요."
+    },
+    "naming": {
+        "label": "계정 이름",
+        "work": "업무",
+        "personal": "개인",
+        "required": "이 계정의 이름을 입력하세요.",
+        "taken": "다른 {app} 계정이 이미 이 이름을 사용해요.",
+        "save": "저장"
     },
     "access": {
         "title": "누가 사용할 수 있나요?",

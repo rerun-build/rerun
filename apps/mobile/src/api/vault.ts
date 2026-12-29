@@ -44,6 +44,11 @@ export async function setVaultEntryAccess(caller: Caller, itemId: string, access
     await hub(mobileApi.setVaultEntryAccess, { ...caller, params: { id: itemId }, body: access })
 }
 
+// The name a person gives the account of an app, shown over the one its sign-in reported.
+export async function renameVaultEntry(caller: Caller, itemId: string, name: string): Promise<void> {
+    await hub(mobileApi.renameVaultEntry, { ...caller, params: { id: itemId }, body: { name } })
+}
+
 export async function removeVaultEntry(caller: Caller, itemId: string): Promise<void> {
     await hub(mobileApi.deleteVaultEntry, { ...caller, params: { id: itemId } })
 }

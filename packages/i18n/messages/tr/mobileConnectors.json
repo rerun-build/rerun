@@ -93,7 +93,17 @@
         "failedSignIn": "{name} girişi tamamlanmadı. Tekrar deneyin ve {name} uygulamasının istediği erişimi kabul edin.",
         "webOnly": "Bu uygulama hesabını web'de seçer. {host} üzerinden ekleyin.",
         "finePrintPlain": "{brand}, hesabınızı bağlamak için {name} ile bilgi alışverişi yapar.",
-        "priceTitle": "{brand} kredilerinizle ödenir"
+        "priceTitle": "{brand} kredilerinizle ödenir",
+        "nameTitle": "Bu hesaba ad verin",
+        "nameFailed": "Ad kaydedilemedi. Tekrar deneyin."
+    },
+    "naming": {
+        "label": "Hesap adı",
+        "work": "İş",
+        "personal": "Kişisel",
+        "required": "Bu hesaba bir ad verin.",
+        "taken": "Başka bir {app} hesabı bu adı kullanıyor.",
+        "save": "Kaydet"
     },
     "access": {
         "title": "Kimler kullanabilir?",

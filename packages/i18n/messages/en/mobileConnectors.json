@@ -93,7 +93,17 @@
         "failedSignIn": "The sign-in to {name} did not finish. Try again, and accept the access {name} asks for.",
         "webOnly": "This app picks its account on the web. Add it from {host}.",
         "finePrintPlain": "{brand} will exchange information with {name} to connect your account.",
-        "priceTitle": "Paid with your {brand} credits"
+        "priceTitle": "Paid with your {brand} credits",
+        "nameTitle": "Name this account",
+        "nameFailed": "The name could not be saved. Try again."
+    },
+    "naming": {
+        "label": "Account name",
+        "work": "Work",
+        "personal": "Personal",
+        "required": "Give this account a name.",
+        "taken": "Another {app} account already has this name.",
+        "save": "Save"
     },
     "access": {
         "title": "Who can use it?",
@@ -251,6 +261,9 @@
         "post": "{count, plural, one {# credit} other {# credits}} per post"
     },
     "_context": {
-        "paidApp.addSlotOnWeb": "{host} is the web address of the Rerun server the app is connected to (rerun.build, or a self-hosted one). Shown instead of the Add an account button when the phone store does not sell accounts."
+        "paidApp.addSlotOnWeb": "{host} is the web address of the Rerun server the app is connected to (rerun.build, or a self-hosted one). Shown instead of the Add an account button when the phone store does not sell accounts.",
+        "naming.work": "A suggested name for a connected account, such as a work Gmail. One short word.",
+        "naming.personal": "A suggested name for a connected account, such as a personal Gmail. One short word.",
+        "naming.taken": "{app} is the name of an app, such as Instagram."
     }
 }

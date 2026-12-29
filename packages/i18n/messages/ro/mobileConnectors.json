@@ -93,7 +93,17 @@
         "failedSignIn": "Conectarea la {name} nu s-a încheiat. Reîncercați și acceptați accesul cerut de {name}.",
         "webOnly": "Această aplicație își alege contul pe web. Adăugați-o de pe {host}.",
         "finePrintPlain": "{brand} va schimba informații cu {name} pentru a vă conecta contul.",
-        "priceTitle": "Plătit cu creditele dumneavoastră {brand}"
+        "priceTitle": "Plătit cu creditele dumneavoastră {brand}",
+        "nameTitle": "Denumiți acest cont",
+        "nameFailed": "Numele nu a putut fi salvat. Reîncercați."
+    },
+    "naming": {
+        "label": "Numele contului",
+        "work": "Serviciu",
+        "personal": "Personal",
+        "required": "Dați un nume acestui cont.",
+        "taken": "Alt cont {app} are deja acest nume.",
+        "save": "Salvare"
     },
     "access": {
         "title": "Cine o poate folosi?",
