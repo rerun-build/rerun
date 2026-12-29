@@ -47,7 +47,7 @@ export function TextShimmer({
     return (
         <Tag
             className={cn(
-                'relative inline-block bg-[length:250%_100%,auto] bg-clip-text text-transparent [background-repeat:no-repeat,padding-box]',
+                'shimmering-text relative inline-block bg-[length:250%_100%,auto] bg-clip-text text-transparent [background-repeat:no-repeat,padding-box]',
                 '[--bg:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--shimmer-highlight),#0000_calc(50%+var(--spread)))]',
                 '[--shimmer-base:var(--muted-foreground)] [--shimmer-highlight:var(--foreground)]',
                 className,

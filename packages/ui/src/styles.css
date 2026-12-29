@@ -410,6 +410,18 @@ html:not(.dark) .border-beam--arcs.border-beam--white { --beam-1: rgba(0, 0, 0, 
     animation-play-state: inherit;
 }
 
+html[data-reduce-motion] .border-beam--spin::before,
+html[data-reduce-motion] .shimmering-text {
+    animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .border-beam--spin::before,
+    .shimmering-text {
+        animation: none !important;
+    }
+}
+
 .border-beam--glow {
     filter: drop-shadow(0 0 2px var(--beam-1));
 }
