@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react'
+import { moduleStore } from '@/lib/module-store'
 
 import type { CallSession } from './session'
 
@@ -15,31 +15,20 @@ export type LiveCall = { id: number; session: CallSession; waitingOnPhone: boole
 export type Calls = { placed: PlacedCall | null; live: LiveCall | null }
 
 // One call at a time on this phone, whichever screen started it, run by `CallHost` at the root of the app.
-let calls: Calls = { placed: null, live: null }
+const calls = moduleStore<Calls>(() => ({ placed: null, live: null }))
 let nextId = 1
-const listeners = new Set<() => void>()
 
 function change(next: Partial<Calls>): void {
-    calls = { ...calls, ...next }
-    listeners.forEach(listener => listener())
+    calls.set({ ...calls.get(), ...next })
 }
 
-const subscribe = (listener: () => void) => {
-    listeners.add(listener)
-    return () => listeners.delete(listener)
-}
+export const useCalls = calls.useValue
 
-export function useCalls(): Calls {
-    return useSyncExternalStore(subscribe, () => calls)
-}
-
-export function readCalls(): Calls {
-    return calls
-}
+export const readCalls = calls.get
 
 // The call with this coworker, joined when it is already up, else placed instead of any other.
 export function joinCall(viewer: CallViewer, agentId: string, name: string): number {
-    const { placed } = calls
+    const { placed } = calls.get()
     if (placed?.agentId === agentId) {
         if (!placed.viewers.has(viewer)) change({ placed: { ...placed, viewers: new Set([...placed.viewers, viewer]) } })
         return placed.id
@@ -50,7 +39,7 @@ export function joinCall(viewer: CallViewer, agentId: string, name: string): num
 }
 
 export function leaveCall(viewer: CallViewer): void {
-    const { placed } = calls
+    const { placed } = calls.get()
     if (!placed?.viewers.has(viewer)) return
     const viewers = new Set(placed.viewers)
     viewers.delete(viewer)
@@ -58,13 +47,13 @@ export function leaveCall(viewer: CallViewer): void {
 }
 
 export function hangUpCall(): void {
-    if (calls.placed) change({ placed: null, live: null })
+    if (calls.get().placed) change({ placed: null, live: null })
 }
 
 export function publishCall(live: LiveCall): void {
-    if (live.id === calls.placed?.id) change({ live })
+    if (live.id === calls.get().placed?.id) change({ live })
 }
 
 export function unpublishCall(id: number): void {
-    if (calls.live?.id === id) change({ live: null })
+    if (calls.get().live?.id === id) change({ live: null })
 }

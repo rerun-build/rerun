@@ -1,43 +1,29 @@
-import { useEffect, useMemo, useSyncExternalStore } from 'react'
+import { useEffect } from 'react'
 import { AppState } from 'react-native'
 
 import type { Caller } from '@/api/client'
 import { fetchStickerIcon } from '@/api/sticker-icons'
+import { moduleStore } from '@/lib/module-store'
 
 // The SVG of each sticker icon the hub answered this launch, shared by every buddy that wears it.
-// null: the pack has no icon of that name. A name whose read failed is in neither set, so it is
+// null: the pack has no icon of that name. A name whose read failed is in neither, so it is
 // asked again.
-const answered = new Map<string, string | null>()
+const answered = moduleStore<ReadonlyMap<string, string | null>>(() => new Map())
 const asking = new Set<string>()
-const listeners = new Set<() => void>()
-
-function subscribe(listener: () => void) {
-    listeners.add(listener)
-    return () => {
-        listeners.delete(listener)
-    }
-}
 
 function ask(names: readonly string[], caller: Caller) {
     for (const name of names) {
-        if (answered.has(name) || asking.has(name)) continue
+        if (answered.get().has(name) || asking.has(name)) continue
         asking.add(name)
         fetchStickerIcon(caller, name)
-            .then(svg => {
-                answered.set(name, svg)
-                listeners.forEach(listener => listener())
-            })
+            .then(svg => answered.set(new Map(answered.get()).set(name, svg)))
             .catch(() => {})
             .finally(() => asking.delete(name))
     }
 }
 
 // The icons the hub answered this launch, a new map each time one more arrives.
-export function useAnsweredStickerIcons(): ReadonlyMap<string, string | null> {
-    const count = useSyncExternalStore(subscribe, () => answered.size)
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `answered` is filled in place: its size says it grew
-    return useMemo(() => new Map(answered), [count])
-}
+export const useAnsweredStickerIcons = answered.useValue
 
 // Asks the hub for the icons named. A name still without an answer is asked again when the app comes
 // back to the foreground, when the token changes and when `hubAnswers` does: the hub answers again

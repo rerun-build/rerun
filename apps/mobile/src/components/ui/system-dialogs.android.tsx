@@ -1,10 +1,11 @@
-import { useRef, useState, useSyncExternalStore } from 'react'
+import { useRef, useState } from 'react'
 import { Modal, Pressable, ScrollView, StyleSheet, TextInput, useWindowDimensions, View, type TextInputInstance } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { AppText } from '@/components/ui/AppText'
 import type { ActionSheetRequest, TextPromptRequest } from '@/components/ui/dialog-types'
 import { translatorFor } from '@/i18n/translator'
+import { moduleStore } from '@/lib/module-store'
 import { fieldOutline } from '@/theme/field'
 import { useTheme } from '@/theme/theme'
 import { controlSize, fonts, radius, spacing, withAlpha } from '@/theme/tokens'
@@ -13,32 +14,19 @@ export type { ActionSheetRequest, TextPromptRequest } from '@/components/ui/dial
 
 type Shown = { kind: 'sheet'; request: ActionSheetRequest; onSelect: (index: number) => void } | { kind: 'prompt'; request: TextPromptRequest; opening: number }
 
-let shown: Shown | null = null
+const shown = moduleStore<Shown | null>(() => null)
 let openings = 0
-const listeners = new Set<() => void>()
-
-function show(next: Shown | null) {
-    shown = next
-    listeners.forEach(listener => listener())
-}
-
-function subscribe(listener: () => void) {
-    listeners.add(listener)
-    return () => {
-        listeners.delete(listener)
-    }
-}
 
 // iOS's action sheet on Android: a bottom sheet of rows, dismissed by the back gesture or a tap
 // outside, which answers the cancel index as iOS does.
 export function showActionSheet(request: ActionSheetRequest, onSelect: (index: number) => void): void {
-    show({ kind: 'sheet', request, onSelect })
+    shown.set({ kind: 'sheet', request, onSelect })
 }
 
 // iOS's Alert.prompt, which Android does not have: a dialog with one text field.
 export function promptText(request: TextPromptRequest): void {
     openings += 1
-    show({ kind: 'prompt', request, opening: openings })
+    shown.set({ kind: 'prompt', request, opening: openings })
 }
 
 const GRABBER = { width: 36, height: 4 }
@@ -53,7 +41,7 @@ function ActionSheet({ request, onSelect }: { request: ActionSheetRequest; onSel
     const insets = useSafeAreaInsets()
     const { height } = useWindowDimensions()
     const answer = (index: number) => {
-        show(null)
+        shown.set(null)
         onSelect(index)
     }
     const cancel = () => answer(request.cancelButtonIndex)
@@ -101,14 +89,14 @@ function TextPrompt({ request }: { request: TextPromptRequest }) {
     const input = useRef<TextInputInstance>(null)
     const t = translatorFor('mobileCommon')
     const cancel = () => {
-        show(null)
+        shown.set(null)
         request.onCancel?.()
     }
     const focusWhenShown = () => {
         setTimeout(() => input.current?.focus(), KEYBOARD_DELAY_MS)
     }
     const submit = () => {
-        show(null)
+        shown.set(null)
         request.onSubmit(text)
     }
     return (
@@ -148,7 +136,7 @@ function DialogButton({ label, color, onPress }: { label: string; color: string;
 }
 
 export function SystemDialogHost() {
-    const current = useSyncExternalStore(subscribe, () => shown)
+    const current = shown.useValue()
     if (!current) return null
     if (current.kind === 'sheet') return <ActionSheet request={current.request} onSelect={current.onSelect} />
     return <TextPrompt key={current.opening} request={current.request} />

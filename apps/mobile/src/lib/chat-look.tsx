@@ -1,12 +1,13 @@
 import { bestEffort, COWORKER_QUICK_COLORS, hexContrast, normalizeHex } from '@rerun/contracts'
 import { Directory, File, Paths } from 'expo-file-system'
 import * as SecureStore from 'expo-secure-store'
-import { createContext, use, useSyncExternalStore, type ReactNode } from 'react'
+import { createContext, use, type ReactNode } from 'react'
 import type { TextStyle } from 'react-native'
 
 import { buddyColor } from '@/components/buddy/look'
 import { useBuddyLookOf } from '@/components/buddy/looks'
 import { READABLE_WHEN_LOCKED, readWhenUnlocked } from '@/lib/keychain-read'
+import { moduleStore } from '@/lib/module-store'
 import { brand } from '@/theme/tokens'
 
 // How a conversation looks, chosen on the Appearance page: the colour of my bubbles, the coworker's face
@@ -75,9 +76,8 @@ export function forgetWallpaper() {
     if (folder.exists) folder.delete()
 }
 
-let current: ChatLook = DEFAULT_CHAT_LOOK
+const store = moduleStore<ChatLook>(() => DEFAULT_CHAT_LOOK, load)
 let loading: Promise<void> | null = null
-const listeners = new Set<() => void>()
 
 export function parseChatLook(stored: string | null): ChatLook {
     if (!stored) return DEFAULT_CHAT_LOOK
@@ -96,25 +96,15 @@ export function parseChatLook(stored: string | null): ChatLook {
     }
 }
 
-function publish(next: ChatLook) {
-    current = next
-    listeners.forEach(listener => listener())
-}
-
-function subscribe(listener: () => void) {
-    listeners.add(listener)
-    if (!loading) {
-        loading = readWhenUnlocked(CHAT_LOOK_KEY).then(stored => publish(parseChatLook(stored)))
-        bestEffort(loading, 'mobile.chat-look.load')
-    }
-    return () => {
-        listeners.delete(listener)
-    }
+function load() {
+    if (loading) return
+    loading = readWhenUnlocked(CHAT_LOOK_KEY).then(stored => store.set(parseChatLook(stored)))
+    bestEffort(loading, 'mobile.chat-look.load')
 }
 
 function setChatLook(patch: Partial<ChatLook>) {
-    const next = { ...current, ...patch }
-    publish(next)
+    const next = { ...store.get(), ...patch }
+    store.set(next)
     bestEffort(SecureStore.setItemAsync(CHAT_LOOK_KEY, JSON.stringify({ ...next, wallpaper: storedWallpaper(next.wallpaper) }), READABLE_WHEN_LOCKED), 'mobile.chat-look.save')
 }
 
@@ -128,7 +118,7 @@ export function ChatLookPreview({ look, children }: { look: ChatLook; children: 
 }
 
 export function useChatLook(): LookState {
-    const kept = useSyncExternalStore(subscribe, () => current)
+    const kept = store.useValue()
     const preview = use(PreviewContext)
     return { look: preview ?? kept, setLook: setChatLook }
 }

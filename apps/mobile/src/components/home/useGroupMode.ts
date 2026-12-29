@@ -1,55 +1,41 @@
+import { bestEffort } from '@rerun/contracts'
 import * as SecureStore from 'expo-secure-store'
-import { useEffect, useSyncExternalStore } from 'react'
+import { useEffect } from 'react'
+
+import { moduleStore } from '@/lib/module-store'
 
 export type GroupMode = 'recent' | 'box'
 
 const GROUP_KEY = 'rerun.home-group'
 
-// Shared by the Home and the Preferences sheet above it: a choice made in the sheet regroups the Home
-// underneath before the sheet closes. `undefined` until the device's choice is read, null when none was made.
-let chosen: GroupMode | null | undefined
-// The Home's last suggestion, for the sheet, which has no board of its own, to show what the Home lists.
-let suggested: GroupMode = 'recent'
-const listeners = new Set<() => void>()
-
-function publish() {
-    listeners.forEach(listener => listener())
-}
-
 function readChoice(): GroupMode | null {
-    if (chosen !== undefined) return chosen
     try {
         const stored = SecureStore.getItem(GROUP_KEY)
-        chosen = stored === 'box' || stored === 'recent' ? stored : null
+        return stored === 'box' || stored === 'recent' ? stored : null
     } catch {
-        chosen = null
+        return null
     }
-    return chosen
 }
 
-function subscribe(listener: () => void) {
-    listeners.add(listener)
-    return () => {
-        listeners.delete(listener)
-    }
-}
+// Shared by the Home and the Preferences sheet above it: a choice made in the sheet regroups the Home
+// underneath before the sheet closes. `suggested` is the Home's last suggestion, for the sheet, which has
+// no board of its own, to show what the Home lists.
+const store = moduleStore<{ chosen: GroupMode | null; suggested: GroupMode }>(() => ({ chosen: readChoice(), suggested: 'recent' }))
 
 // How the Home lists the coworkers: the person's choice, kept on the device from one launch to the
 // next, else the way the Home suggests for its board.
 export function useGroupMode(suggestion?: GroupMode): [GroupMode, (mode: GroupMode) => void] {
-    const mode = useSyncExternalStore(subscribe, () => readChoice() ?? suggestion ?? suggested)
+    const { chosen, suggested } = store.useValue()
 
     useEffect(() => {
-        if (!suggestion || suggestion === suggested) return
-        suggested = suggestion
-        publish()
+        if (!suggestion || suggestion === store.get().suggested) return
+        store.set({ ...store.get(), suggested: suggestion })
     }, [suggestion])
 
     const choose = (next: GroupMode) => {
-        chosen = next
-        publish()
-        SecureStore.setItemAsync(GROUP_KEY, next).catch(() => {})
+        store.set({ ...store.get(), chosen: next })
+        bestEffort(SecureStore.setItemAsync(GROUP_KEY, next), 'home-group.save')
     }
 
-    return [mode, choose]
+    return [chosen ?? suggestion ?? suggested, choose]
 }

@@ -1,10 +1,11 @@
 import { bestEffort, reportBestEffortFailure } from '@rerun/contracts'
 import { requireOptionalNativeModule } from 'expo'
 import * as SecureStore from 'expo-secure-store'
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useEffect, useState } from 'react'
 import { AppState, Platform } from 'react-native'
 
 import { READABLE_WHEN_LOCKED, readWhenUnlocked } from '@/lib/keychain-read'
+import { moduleStore } from '@/lib/module-store'
 
 // The app asks for Face ID (Touch ID, the passcode) to open again once it has been in the background longer
 // than the delay. Kept on the phone.
@@ -31,9 +32,8 @@ const DEFAULT_APP_LOCK: AppLock = { on: false, delay: 0 }
 
 type Snapshot = { lock: AppLock; loaded: boolean }
 
-let snapshot: Snapshot = { lock: DEFAULT_APP_LOCK, loaded: false }
+const store = moduleStore<Snapshot>(() => ({ lock: DEFAULT_APP_LOCK, loaded: false }), load)
 let loading: Promise<void> | null = null
-const listeners = new Set<() => void>()
 
 export function parseAppLock(stored: string | null): AppLock {
     if (!stored) return DEFAULT_APP_LOCK
@@ -59,37 +59,28 @@ export function shouldLock(lock: AppLock, backgroundedAt: number | null, now: nu
     return lock.on && backgroundedAt !== null && now - backgroundedAt >= lock.delay * 1000
 }
 
-function publish(next: Snapshot) {
-    snapshot = next
-    listeners.forEach(listener => listener())
-}
-
-function subscribe(listener: () => void) {
-    listeners.add(listener)
+function load() {
     loading ??= readWhenUnlocked(APP_LOCK_KEY)
-        .then(stored => publish({ lock: parseAppLock(stored), loaded: true }))
+        .then(stored => store.set({ lock: parseAppLock(stored), loaded: true }))
         .catch(error => {
             reportBestEffortFailure(error, 'mobile.app-lock.load')
-            publish({ lock: DEFAULT_APP_LOCK, loaded: true })
+            store.set({ lock: DEFAULT_APP_LOCK, loaded: true })
         })
-    return () => {
-        listeners.delete(listener)
-    }
 }
 
 export function setAppLock(patch: Partial<AppLock>) {
-    const lock = { ...snapshot.lock, ...patch }
-    publish({ lock, loaded: true })
+    const lock = { ...store.get().lock, ...patch }
+    store.set({ lock, loaded: true })
     bestEffort(SecureStore.setItemAsync(APP_LOCK_KEY, JSON.stringify(lock), READABLE_WHEN_LOCKED), 'mobile.app-lock.save')
 }
 
 export function useAppLock(): AppLock {
-    return useSyncExternalStore(subscribe, () => snapshot).lock
+    return store.useValue().lock
 }
 
 // The splash screen stays until the setting is read, so a locked app never shows a conversation first.
 export function useAppLockLoaded(): boolean {
-    return useSyncExternalStore(subscribe, () => snapshot).loaded
+    return store.useValue().loaded
 }
 
 export function useAppLockAvailable(): boolean {

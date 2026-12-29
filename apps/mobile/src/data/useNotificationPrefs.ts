@@ -1,6 +1,6 @@
 import { coworkerRuleOf, mergeNotificationPrefs, type CoworkerRule, type NotificationPrefs, type NotificationPrefsPatch } from '@rerun/contracts'
 import { useFocusEffect } from 'expo-router'
-import { useCallback, useMemo, useSyncExternalStore } from 'react'
+import { useCallback, useMemo } from 'react'
 import { Alert } from 'react-native'
 
 import type { Caller } from '@/api/client'
@@ -8,6 +8,7 @@ import { fetchNotificationPrefs, patchNotificationPrefs } from '@/api/notificati
 import { useAuth } from '@/auth/AuthProvider'
 import { cachedNotificationPrefs } from '@/data/local-cache'
 import { translatorFor } from '@/i18n/translator'
+import { moduleStore } from '@/lib/module-store'
 
 // The settings are the account's in one workspace: `owner` names both, so a switch never shows the
 // settings of the workspace left behind.
@@ -16,8 +17,7 @@ type Store = { owner: string | null; prefs: NotificationPrefs | null; failed: bo
 
 // One copy for every screen that shows a rule (the settings, a coworker's page, an inbox row), so a
 // change made on one is already there when the next opens.
-let store: Store = { owner: null, prefs: null, failed: false }
-const listeners = new Set<() => void>()
+const store = moduleStore<Store>(() => ({ owner: null, prefs: null, failed: false }))
 // Writes go out one after the other, and the hub's answer is only taken once none is left on its way:
 // an earlier answer would put back what a later tap just changed. A read that left before a write
 // is dropped the same way, even if it lands after the write answered.
@@ -26,19 +26,13 @@ let pending = 0
 let writes = 0
 
 function set(next: Partial<Store>) {
-    store = { ...store, ...next }
-    listeners.forEach(listener => listener())
-}
-
-const subscribe = (listener: () => void) => {
-    listeners.add(listener)
-    return () => listeners.delete(listener)
+    store.set({ ...store.get(), ...next })
 }
 
 const cacheOf = (owner: Owner) => cachedNotificationPrefs(owner.userId, owner.workspaceId)
 
 function ownStore(owner: Owner) {
-    if (store.owner !== owner.key) set({ owner: owner.key, prefs: cacheOf(owner).read(), failed: false })
+    if (store.get().owner !== owner.key) set({ owner: owner.key, prefs: cacheOf(owner).read(), failed: false })
 }
 
 async function reload(owner: Owner, caller: Caller) {
@@ -46,17 +40,18 @@ async function reload(owner: Owner, caller: Caller) {
     const writesBefore = writes
     try {
         const prefs = await fetchNotificationPrefs(caller)
-        if (store.owner !== owner.key || pending > 0 || writes !== writesBefore) return
+        if (store.get().owner !== owner.key || pending > 0 || writes !== writesBefore) return
         cacheOf(owner).save(prefs)
         set({ prefs, failed: false })
     } catch {
-        if (store.owner === owner.key) set({ failed: true })
+        if (store.get().owner === owner.key) set({ failed: true })
     }
 }
 
 function update(owner: Owner, caller: Caller, patch: NotificationPrefsPatch) {
-    if (store.owner !== owner.key || !store.prefs) return
-    set({ prefs: mergeNotificationPrefs(store.prefs, patch) })
+    const { owner: held, prefs } = store.get()
+    if (held !== owner.key || !prefs) return
+    set({ prefs: mergeNotificationPrefs(prefs, patch) })
     pending += 1
     writes += 1
     queue = queue
@@ -64,7 +59,7 @@ function update(owner: Owner, caller: Caller, patch: NotificationPrefsPatch) {
         .then(
             prefs => {
                 pending -= 1
-                if (pending > 0 || store.owner !== owner.key) return
+                if (pending > 0 || store.get().owner !== owner.key) return
                 cacheOf(owner).save(prefs)
                 set({ prefs })
             },
@@ -72,7 +67,7 @@ function update(owner: Owner, caller: Caller, patch: NotificationPrefsPatch) {
                 pending -= 1
                 const t = translatorFor('mobileSettings')
                 Alert.alert(t('notifications.saveFailed'), err instanceof Error && err.message ? err.message : t('notifications.tryAgainShortly'))
-                if (pending === 0 && store.owner === owner.key) reload(owner, caller)
+                if (pending === 0 && store.get().owner === owner.key) reload(owner, caller)
             }
         )
 }
@@ -84,7 +79,7 @@ export function useNotificationPrefs() {
     const workspaceId = me?.workspace.id
     const caller = useMemo(() => (accessToken && workspaceId ? { accessToken, workspaceId } : null), [accessToken, workspaceId])
     const owner = useMemo(() => (userId && workspaceId ? { userId, workspaceId, key: `${userId}:${workspaceId}` } : null), [userId, workspaceId])
-    const snapshot = useSyncExternalStore(subscribe, () => store)
+    const snapshot = store.useValue()
     const mine = owner !== null && snapshot.owner === owner.key
     const prefs = mine ? snapshot.prefs : owner ? cacheOf(owner).read() : null
 

@@ -1,15 +1,15 @@
-import { FORMER_MEMBER, QUOTE_FROM_USER, approvalApproverId, appendAttachmentsRef, authorShortName, prependQuote, generalWindowOf, generalWindowStart, feedsToExtend, authorIdOf, runUsesScreen, scrollCueOf, screenSite, buildAttachmentsRef, findPendingAlert, findPendingHitl, findUnknownPendingCall, needsHuman, paidDataSourcesByTurn, pendingTakeover, quickRepliesOf, quickReplyDraft, type AgentModels, type AgentView, type PendingAlert, type SessionStatus, classifyChatError, resumesByItself, contextStatsOf, conversationTokensOf } from '@rerun/contracts'
+import { FORMER_MEMBER, QUOTE_FROM_USER, approvalApproverId, appendAttachmentsRef, authorShortName, prependQuote, generalWindowOf, generalWindowStart, feedsToExtend, authorIdOf, runUsesScreen, scrollCueOf, buildAttachmentsRef, findPendingAlert, findPendingHitl, findUnknownPendingCall, needsHuman, paidDataSourcesByTurn, quickRepliesOf, quickReplyDraft, type AgentModels, type AgentView, type PendingAlert, type SessionStatus, classifyChatError, resumesByItself, contextStatsOf, conversationTokensOf } from '@rerun/contracts'
 import { router, useFocusEffect } from 'expo-router'
-import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Alert, View } from 'react-native'
-import Animated, { LayoutAnimationConfig } from 'react-native-reanimated'
+import Animated from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
 import { acknowledgeAlert, cancelSubRun } from '@/api/chat'
 import type { Caller } from '@/api/client'
 import { modelChip } from '@/api/models'
-import { transcribeRecording, uploadChatFile, uploadVoiceRecording } from '@/api/uploads'
+import { transcribeRecording, uploadVoiceRecording } from '@/api/uploads'
 import { useAuth } from '@/auth/AuthProvider'
 import { useCaller } from '@/auth/useCaller'
 import { setPendingDesktopOpen } from '@/desktop/pending-open'
@@ -43,7 +43,7 @@ import { useMemberProfiles } from '@/data/useMemberProfiles'
 import { useWorkspaceAgents } from '@/data/useWorkspaceAgents'
 import { AppText } from '@/components/ui/AppText'
 import { PillButton } from '@/components/ui/PillButton'
-import { FADE_IN, FADE_OUT, RISE_IN_BLOCK, layoutTransition } from '@/theme/motion'
+import { FADE_OUT } from '@/theme/motion'
 import { spacing } from '@/theme/tokens'
 
 import { attachFailureMessage, uploadAttachments, type ComposerAttachment } from './attachments'
@@ -55,15 +55,14 @@ import { useMessagePress } from './reactions/useMessagePress'
 import { Composer, type ComposerHandle } from './Composer'
 import { ContextRing, contextFiguresOf } from './ContextRing'
 import { useChatMachineGate } from './MachineComposerNotice'
-import { ErrorCard, useErrorCardActions } from './ErrorCard'
-import { LimitPauseDivider } from './LimitPauseDivider'
+import { useErrorCardActions } from './ErrorCard'
 import { ConversationFooter } from './ConversationFooter'
 import { ConversationSkeleton } from './ConversationSkeleton'
+import { ConversationTranscript } from './ConversationTranscript'
 import { CoworkerEmptyState, ForemanEmptyState } from './EmptyStates'
 import { routeModelKey } from './origins/RunOrigins'
 import type { StartedBy } from './origins/StartedByBanner'
 import type { VoiceSender } from './useVoiceMessage'
-import { HitlBlock, UnknownCallBlock } from './hitl/HitlBlock'
 import { LinkAuthorScope } from './link-origin'
 import { PendingHitlPill } from './hitl/PendingHitlPill'
 import { RISE_IN, ScrollToEndButton, SINK_OUT } from './ScrollToEndButton'
@@ -71,20 +70,16 @@ import { replacesComposer, type AwaitedApprover } from './hitl/registry'
 import { HITL_WIDGETS } from './hitl/widgets'
 import { foremanMention, mentionAgentsOf, type MentionPeople, type MentionTrigger } from './mentions'
 import { runPhase, stepGroupShowsActivity } from './run-phase'
-import { RunStatus } from './RunStatus'
-import { ChatScreen } from './screen/ChatScreen'
 import { FloatingScreen, ScreenMirror } from './screen/FloatingScreen'
 import { useScreenInThread } from './screen/useScreenInThread'
 import { useTakeoverRequest } from './screen/useTakeoverRequest'
 import type { GeneralThreadFeed } from './threads/useGeneralThreads'
-import { Transcript } from './Transcript'
 import { QuoteBanner, QuoteReplyContext, useQuoteReply, type QuoteSide } from './QuoteReply'
 import { useTranscriptWindow } from './transcript-window'
 import { transcriptScrollProps } from './transcript-scroll'
 import { TranscriptScrollView } from './TranscriptScrollView'
 import { useReadAbove } from './useReadAbove'
 import { useThreadScroll } from './useThreadScroll'
-import { NewThreadPullHint } from './pull-new-thread/NewThreadPullHint'
 import { usePullForNewThread } from './pull-new-thread/usePullForNewThread'
 
 // The Chief of Staff has no skill of its own: `/` is not one of its symbols.
@@ -192,7 +187,9 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const { proposals: proposalsById, pinned: pinnedProposals, pinnedIds, pendingId: pendingProposalId, decide: decideProposal } = proposals
     const skillProposals = useMemo(() => ({ proposals: proposalsById, pinned: pinnedProposals, pinnedIds, pendingId: pendingProposalId, decide: (proposalId: string, decision: 'accept' | 'dismiss') => decideProposal(proposalId, decision).then(statusChanged) }), [proposalsById, pinnedProposals, pinnedIds, pendingProposalId, decideProposal, statusChanged])
     const feedback = useMessageFeedback(chat.sessionId, coworker.kind === 'foreman' ? 'foreman' : 'agent')
-    queueRef.current = queue
+    useLayoutEffect(() => {
+        queueRef.current = queue
+    })
     const [draft, setDraft, keptDraft] = useConversationDraft(me?.workspace.id, coworker.id, chat.sessionId ?? (threadFeed ? 'general' : 'new'))
     const composer = useRef<ComposerHandle>(null)
     const machine = useChatMachineGate()
@@ -202,7 +199,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const uploadingRef = useRef(false)
     const [footerHeight, setFooterHeight] = useState(0)
     const thread = useThreadScroll({ history: chat.history, messageCount: chat.messages.length, focusMessageId, topInset: insets.top, footerHeight })
-    const { scroll, stick, blockRef } = thread
+    const { scroll, stick } = thread
 
     const keyboard = useKeyboardHeight()
     const keyboardRaise = useRaiseAtRest(insets.bottom)
@@ -512,58 +509,17 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                             )}
                             {empty && <Animated.View exiting={FADE_OUT}>{isForeman ? <ForemanEmptyState compact={keyboardRaise > 0} onSend={submit} onPrefill={setDraft} /> : <CoworkerEmptyState asleep={coworker.status === 'offline'} onSend={submit} />}</Animated.View>}
                             {chat.history === 'ready' && !empty && (
-                                // The transcript a conversation opens on is already there; the first bubble of a
-                                // new conversation, sent as the list appears, still rises.
-                                <LayoutAnimationConfig skipEntering={!chat.busy}>
-                                    {loadingOlder && !transcriptWindow.hasEarlier && (
-                                        <View style={{ marginBottom: spacing.xl }}>
-                                            <ConversationSkeleton />
-                                        </View>
-                                    )}
-                                    {transcriptWindow.earlier.map(range => (
-                                        <View key={range.key} style={{ gap: spacing.xl, marginBottom: spacing.xl }}>
-                                            <Transcript {...transcript} from={range.from} to={range.to} />
-                                        </View>
-                                    ))}
-                                    <Animated.View key="recent" layout={layoutTransition} style={{ gap: spacing.xl }} onLayout={event => liveScreen.onThreadTop(event.nativeEvent.layout.y)}>
-                                        {transcriptWindow.recent ? <Transcript {...transcript} from={transcriptWindow.recent.from} to={transcriptWindow.recent.to} /> : threadRows.leading.length > 0 && <Transcript {...transcript} from={0} to={0} />}
-                                        {pending && !takeoverPending && (
-                                            <Animated.View key={pending.toolCallId} ref={blockRef} entering={RISE_IN_BLOCK} onLayout={event => thread.measureBlock(event.nativeEvent.layout.height, pending.toolCallId)}>
-                                                <HitlBlock
-                                                    pending={pending}
-                                                    conversation={{ sessionId: chat.sessionId, scope: isForeman ? 'foreman' : 'agent' }}
-                                                    agentId={coworker.id}
-                                                    coworkerName={coworker.name}
-                                                    webUrl={webUrl}
-                                                    awaitedApprover={awaitedApprover}
-                                                    upload={canAttach && caller ? attachment => uploadChatFile(caller, coworker.id, attachment.uri, attachment.name) : undefined}
-                                                    transcribe={caller ? uri => transcribeRecording(caller, uri) : undefined}
-                                                    onAnswer={text => send(text, undefined, isForeman ? undefined : pending.toolCallId)}
-                                                    onDismiss={() => {
-                                                        setDismissedCallId(pending.toolCallId)
-                                                        void stopRun()
-                                                    }}
-                                                />
-                                            </Animated.View>
-                                        )}
-                                        {liveScreen.inThread && (
-                                            <Animated.View ref={takeoverPending ? blockRef : undefined}
-                                                entering={RISE_IN_BLOCK}
-                                                onLayout={event => {
-                                                    const { y, height } = event.nativeEvent.layout
-                                                    liveScreen.onBox({ y, height })
-                                                    if (takeoverPending) thread.measureBlock(height, takeoverPending.toolCallId)
-                                                }}
-                                            >
-                                                <ChatScreen status={screen.status} uri={screen.uri} onMessage={screen.onMessage} attachWebView={screen.attachWebView} site={screenSite(chat.messages, takeoverPending ? (pendingTakeover(takeoverPending.input).url ?? null) : null)} takeover={takeover} onTakeControl={takeControl} />
-                                            </Animated.View>
-                                        )}
-                                        {unknownCall && <UnknownCallBlock call={unknownCall} coworkerName={coworker.name} webUrl={webUrl} />}
-                                        {limitPaused ? <LimitPauseDivider message={shownError ?? undefined} resumesAt={limitResumesAt!} onSwitchModel={errorActions.onSwitchModel} /> : shownError !== null && <ErrorCard message={shownError} onRetry={chat.retryError} {...errorActions} />}
-                                        {coworkerBelow && <Animated.View entering={FADE_IN} exiting={FADE_OUT} layout={layoutTransition}><RunStatus coworker={coworker} phase={phase} /></Animated.View>}
-                                        {pullsNewThread && <NewThreadPullHint progress={newThread.progress} />}
-                                    </Animated.View>
-                                </LayoutAnimationConfig>
+                                <ConversationTranscript
+                                    chat={chat} coworker={coworker} transcript={transcript} shown={transcriptWindow} loadingOlder={loadingOlder}
+                                    thread={thread} liveScreen={liveScreen} takeover={takeover} takeoverPending={takeoverPending} onTakeControl={takeControl}
+                                    pending={pending} awaitedApprover={awaitedApprover} unknownCall={unknownCall} webUrl={webUrl} caller={caller} canAttach={canAttach}
+                                    onAnswer={(text, toolCallId) => send(text, undefined, isForeman ? undefined : toolCallId)}
+                                    onDismiss={toolCallId => {
+                                        setDismissedCallId(toolCallId)
+                                        void stopRun()
+                                    }}
+                                    shownError={shownError} pausedUntil={limitPaused ? limitResumesAt : null} errorActions={errorActions} phase={phase} newThreadPull={pullsNewThread ? newThread.progress : null}
+                                />
                             )}
                         </TranscriptScrollView>
                         {liveScreen.floating && (

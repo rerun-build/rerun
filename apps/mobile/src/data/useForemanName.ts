@@ -1,29 +1,23 @@
 import { FOREMAN_DISPLAY_NAME, type ForemanSurface } from '@rerun/contracts'
 import { useFocusEffect } from 'expo-router'
-import { useCallback, useSyncExternalStore } from 'react'
+import { useCallback } from 'react'
 
 import { fetchForemanState } from '@/api/foreman'
 import { useAuth } from '@/auth/AuthProvider'
 import { cachedForeman } from '@/data/local-cache'
+import { moduleStore } from '@/lib/module-store'
 
 type Store = { workspaceId: number | null; name: string | null }
 
 // One copy for every screen that names the Chief of Staff (the Home's row, its page, the search), so
 // a name given on the web shows everywhere at once on the next read.
-let store: Store = { workspaceId: null, name: null }
-const listeners = new Set<() => void>()
-
-const subscribe = (listener: () => void) => {
-    listeners.add(listener)
-    return () => listeners.delete(listener)
-}
+const store = moduleStore<Store>(() => ({ workspaceId: null, name: null }))
 
 // Kept on the phone with what it knew of the Chief of Staff, for the next launch to open on it.
 export function rememberForemanName(workspaceId: number, name: string | null, surface: ForemanSurface) {
     const kept = cachedForeman(workspaceId).read()
     cachedForeman(workspaceId).save({ surface, last: kept?.last ?? null, ...(name ? { name } : {}) })
-    store = { workspaceId, name }
-    listeners.forEach(listener => listener())
+    store.set({ workspaceId, name })
 }
 
 // A name given from the phone, shown everywhere at once before the next read confirms it.
@@ -36,7 +30,7 @@ export function useForemanName(): string | null {
     const { session, me } = useAuth()
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id
-    const snapshot = useSyncExternalStore(subscribe, () => store)
+    const snapshot = store.useValue()
 
     useFocusEffect(
         useCallback(() => {

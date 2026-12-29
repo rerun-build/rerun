@@ -1,9 +1,10 @@
 import { isEngineTransition, settleMachineTransition, type EngineTransition, type MachineHealthView, type MachineTransition, type MachineTransitionView } from '@rerun/contracts'
 import { useFocusEffect } from 'expo-router'
-import { useCallback, useSyncExternalStore } from 'react'
+import { useCallback } from 'react'
 
 import { fetchMachineHealth } from '@/api/machine'
 import { useAuth } from '@/auth/AuthProvider'
+import { moduleStore } from '@/lib/module-store'
 
 // How long the Home says the machine is back before the banner goes away.
 const BACK_MS = 5_000
@@ -17,41 +18,27 @@ const DUPLICATE_READ_MS = 5_000
 // the reads in a row that found the engine silent for no recorded reason. `readAt`: the last read kept.
 type MachineState = { workspaceId: number | null; transition: MachineTransitionView | null; back: boolean; restartStrikes: number; readAt: number }
 
-let state: MachineState = { workspaceId: null, transition: null, back: false, restartStrikes: 0, readAt: 0 }
+const store = moduleStore<MachineState>(() => ({ workspaceId: null, transition: null, back: false, restartStrikes: 0, readAt: 0 }))
 let backTimer: ReturnType<typeof setTimeout> | null = null
-const listeners = new Set<() => void>()
-
-function setState(next: MachineState) {
-    state = next
-    for (const listener of listeners) listener()
-}
-
-function subscribe(listener: () => void) {
-    listeners.add(listener)
-    return () => {
-        listeners.delete(listener)
-    }
-}
 
 // What the last read of the hub said of the workspace's machine. An older hub sends no `transition`:
 // nothing is away. A saturated machine is silent too, with its own banner: it has not come back.
 export function reportMachineHealth(workspaceId: number, view: MachineHealthView) {
     const now = Date.now()
+    const state = store.get()
     const sameWorkspace = state.workspaceId === workspaceId
     if (sameWorkspace && now - state.readAt < DUPLICATE_READ_MS) return
     const reading = view.transition ?? null
     const settled = settleMachineTransition(reading, sameWorkspace ? state.transition : null, sameWorkspace ? state.restartStrikes : 0)
     const transition = settled.transition
     const cameBack = sameWorkspace && state.transition !== null && reading === null && view.alert?.kind !== 'saturated'
-    setState({ workspaceId, transition, back: cameBack || (sameWorkspace && state.back && !transition), restartStrikes: settled.restartStrikes, readAt: now })
+    store.set({ workspaceId, transition, back: cameBack || (sameWorkspace && state.back && !transition), restartStrikes: settled.restartStrikes, readAt: now })
     if (!cameBack) return
     if (backTimer) clearTimeout(backTimer)
-    backTimer = setTimeout(() => setState({ ...state, back: false }), BACK_MS)
+    backTimer = setTimeout(() => store.set({ ...store.get(), back: false }), BACK_MS)
 }
 
-function useMachineState(): MachineState {
-    return useSyncExternalStore(subscribe, () => state)
-}
+const useMachineState = store.useValue
 
 // What the machine of the signed-in workspace goes through, null when it answers.
 export function useMachineTransition(): MachineTransitionView | null {

@@ -1,12 +1,12 @@
 import type { AgentModels } from '@rerun/contracts'
-import { useFocusEffect } from 'expo-router'
-import { useCallback, useMemo, useRef } from 'react'
+import { useMemo } from 'react'
 import { useTranslations } from 'use-intl'
 
 import { fetchAgentModels, modelChip } from '@/api/models'
 import { useAuth } from '@/auth/AuthProvider'
 import { useHub } from '@/data/hub-store'
 import { coworkerScreenPart } from '@/data/local-cache'
+import { useReloadOnReturn } from '@/lib/reload-on-return'
 import type { Model } from '@/types/model'
 
 // The model as the coworker's details name it: null while on its way, undefined when the hub
@@ -24,17 +24,7 @@ export function useAgentModels(agentId: string | null): { models: AgentModels | 
     const ready = agentId !== null && accessToken !== undefined && workspaceId !== undefined
     const persisted = useMemo(() => (agentId !== null && workspaceId !== undefined ? coworkerScreenPart(workspaceId, agentId, 'models') : undefined), [workspaceId, agentId])
     const { value, failed, reload } = useHub(ready ? `models:${workspaceId}:${agentId}` : null, () => fetchAgentModels({ accessToken: accessToken!, workspaceId: workspaceId! }, agentId!), { persisted })
-    // The first focus is the opening, which the read above already covers.
-    const focusedBefore = useRef(false)
-    useFocusEffect(
-        useCallback(() => {
-            if (!focusedBefore.current) {
-                focusedBefore.current = true
-                return
-            }
-            reload()
-        }, [reload])
-    )
+    useReloadOnReturn(reload)
     const models = agentId === null ? null : value
     const shown = models ? modelChip(models, label => t('defaultModel', { model: label }), t('smartRouting')) : failed || agentId === null ? undefined : null
     return { models, shown, reload }
