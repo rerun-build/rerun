@@ -24,6 +24,8 @@ export const sessions = sqliteTable('sessions', {
     // The last message the curator read (`curator-batch.ts`).
     curatedThroughId: text('curated_through_id'),
     curatedThroughAt: text('curated_through_at'),
+    // The folder of `thread_folders` it is filed in (RER-1643), null when it is in none.
+    folderId: text('folder_id'),
 })
 
 export const messages = sqliteTable('messages', {
@@ -146,6 +148,15 @@ export const skillProposals = sqliteTable('skill_proposals', {
     model: text('model'),
 })
 
+export const threadFolders = sqliteTable('thread_folders', {
+    id: text('id').primaryKey(),
+    ownerUserId: text('owner_user_id'),
+    parentId: text('parent_id'),
+    name: text('name').notNull(),
+    createdAt: text('created_at').notNull(),
+    updatedAt: text('updated_at').notNull(),
+})
+
 export type AgentRow = typeof agents.$inferSelect
 export type SessionRow = typeof sessions.$inferSelect
 export type MessageRow = typeof messages.$inferSelect
@@ -154,3 +165,4 @@ export type RunStepRow = typeof runSteps.$inferSelect
 export type ToolCallRow = typeof toolCalls.$inferSelect
 export type CompactionCheckpointRow = typeof compactionCheckpoints.$inferSelect
 export type SkillProposalRow = typeof skillProposals.$inferSelect
+export type ThreadFolderRow = typeof threadFolders.$inferSelect

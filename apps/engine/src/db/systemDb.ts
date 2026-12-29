@@ -2,12 +2,12 @@ import { mkdirSync, existsSync } from 'node:fs'
 import { createClient, type Client } from '@libsql/client'
 import { drizzle, type LibSQLDatabase } from 'drizzle-orm/libsql'
 import { agentDataDir, systemDbPath } from '../config/paths.js'
-import { sessions, messages, runs, runSteps, toolCalls, compactionCheckpoints, skillProposals } from './schema.js'
+import { sessions, messages, runs, runSteps, toolCalls, compactionCheckpoints, skillProposals, threadFolders } from './schema.js'
 import { latestVersion, migrateSqlite, type SqliteMigration } from './ladder.js'
 import * as frozen from './frozen/system-db.js'
 import { scheduleBackfillPaidSources } from '../paid-data/backfill.js'
 
-const schema = { sessions, messages, runs, runSteps, toolCalls, compactionCheckpoints, skillProposals }
+const schema = { sessions, messages, runs, runSteps, toolCalls, compactionCheckpoints, skillProposals, threadFolders }
 
 export type SystemDb = { client: Client; db: LibSQLDatabase<typeof schema> }
 
@@ -63,6 +63,7 @@ export const SYSTEM_DB_MIGRATIONS: SqliteMigration[] = [
     },
     { version: 25, id: 'meetings', up: frozen.meetings },
     { version: 26, id: 'limit-resume-reason', up: frozen.limitResumeReason },
+    { version: 27, id: 'thread-folders', up: frozen.threadFolders },
 ]
 
 export const SYSTEM_DB_VERSION = latestVersion(SYSTEM_DB_MIGRATIONS)

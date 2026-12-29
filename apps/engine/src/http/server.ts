@@ -13,6 +13,7 @@ import { callRoutes } from './routes/call.js'
 import { sideQuestionRoutes } from './routes/side-question.js'
 import { checkinRoutes } from './routes/checkins.js'
 import { sessionRoutes } from './routes/sessions.js'
+import { sessionFolderRoutes, threadFolderRoutes } from './routes/thread-folders.js'
 import { memoryRoutes } from './routes/memories.js'
 import { createDataRouter } from './routes/data.js'
 import { createSkillFilesRouter, skillRoutes } from './routes/skills.js'
@@ -66,7 +67,9 @@ export function createServer(): Hono {
     api.route('/vault', vaultRoutes)
     api.route('/remote', remoteRoutes)
     api.route('/agents', agentRoutes)
+    api.route('/agents/:id/sessions/:sid/folder', sessionFolderRoutes)
     api.route('/agents/:id/sessions', sessionRoutes)
+    api.route('/agents/:id/thread-folders', threadFolderRoutes)
     api.route('/agents/:id/memories', memoryRoutes)
     api.route(
         '/agents/:id/data',

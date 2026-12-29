@@ -470,3 +470,24 @@ describe('system.db v25 to v26', () => {
         ])
     })
 })
+
+describe('system.db v26 to v27', () => {
+    it('adds the folders of the conversations, leaves every conversation in none, lets an older engine still write its sessions, and replays without harm', async () => {
+        const client = freshFile('v26-system')
+        await migrateSqlite(client, SYSTEM_DB_MIGRATIONS.slice(0, 26), 'v26-system.db')
+        const session = (sid: string) => client.execute({ sql: 'INSERT INTO sessions (id, agent_id, title, created_at, updated_at) VALUES (?, ?, ?, ?, ?)', args: [sid, 'a1', 'Quote for Acme', '2026-12-28T10:00:00.000Z', '2026-12-28T10:00:00.000Z'] })
+        await session('s1')
+
+        await migrateSystemDb(client, 'v26-system.db')
+        expect(await sqliteVersion(client)).toBe(SYSTEM_DB_VERSION)
+        await SYSTEM_DB_MIGRATIONS[26].up(client)
+        await session('s2')
+
+        expect(await columns(client, 'sessions')).toContain('folder_id')
+        expect(await columns(client, 'thread_folders')).toEqual(expect.arrayContaining(['id', 'owner_user_id', 'parent_id', 'name']))
+        expect((await client.execute('SELECT id, folder_id FROM sessions ORDER BY id')).rows.map(row => ({ ...row }))).toEqual([
+            { id: 's1', folder_id: null },
+            { id: 's2', folder_id: null },
+        ])
+    })
+})

@@ -21,6 +21,7 @@ export async function createSession(agentId: string, title = 'Untitled', origin?
         routeJson: null,
         curatedThroughId: null,
         curatedThroughAt: null,
+        folderId: null,
     }
     const { db } = await getSystemDb(agentId)
     await db.insert(sessions).values(row)

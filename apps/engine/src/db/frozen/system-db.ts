@@ -486,3 +486,22 @@ CREATE INDEX IF NOT EXISTS meetings_state_idx ON meetings(state);
 export async function limitResumeReason(client: Client): Promise<void> {
     await ensureColumns(client, 'limit_resumes', ["reason TEXT NOT NULL DEFAULT 'limit'"])
 }
+
+// The folders a person sorts a coworker's conversations into (RER-1643): a folder at the top or inside
+// another one, and the folder a conversation is filed in. `owner_user_id` is null when the coworker's
+// conversations are shared by the members; an older engine opening the file leaves both alone.
+export async function threadFolders(client: Client): Promise<void> {
+    await client.executeMultiple(`
+CREATE TABLE IF NOT EXISTS thread_folders (
+    id TEXT PRIMARY KEY,
+    owner_user_id TEXT,
+    parent_id TEXT,
+    name TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS thread_folders_owner_idx ON thread_folders(owner_user_id);
+`)
+    await ensureColumns(client, 'sessions', ['folder_id TEXT'])
+    await client.execute('CREATE INDEX IF NOT EXISTS sessions_folder_idx ON sessions(folder_id)')
+}

@@ -268,6 +268,10 @@ export const ENGINE_CAPABILITY_MEMBER_INSTRUCTIONS = 'members.instructions'
 // and `DELETE /agents/:id/sessions/:sid` deletes it.
 export const ENGINE_CAPABILITY_SESSION_ARCHIVE = 'sessions.archive'
 
+// `/agents/:id/thread-folders` answers and `PUT /agents/:id/sessions/:sid/folder` files a conversation:
+// the folders a person sorts a coworker's conversations into. A hub shows them only to a box that says so.
+export const ENGINE_CAPABILITY_THREAD_FOLDERS = 'sessions.folders'
+
 // An agent's config and a chat turn take an effort past `high` (`xhigh`, `max`, `ultra`). An older box
 // refuses them, so the hub sends it `high` instead.
 export const ENGINE_CAPABILITY_DEEP_EFFORT = 'agents.deep-effort'

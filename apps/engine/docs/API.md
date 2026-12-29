@@ -117,7 +117,7 @@ version the folder is at against the one this build takes it to.
   (`GET .../sessions/:sid/messages` reads a page: `?turns`, `?before`, `?from`), `mcp.file-secrets`
   (an MCP server may read a variable as `${file:VAR}`, the path of a file holding it), `memories.update`
   (`PATCH /agents/:id/memories/:memoryId`), `brain.search` (`GET /brain/search`), `chat.side-question`
-  (`POST /agents/:id/side-question`), `sessions.archive` (`PATCH` and `DELETE /agents/:id/sessions/:sid`), `members.instructions` (`GET`/`PUT /members/:id/instructions`
+  (`POST /agents/:id/side-question`), `sessions.archive` (`PATCH` and `DELETE /agents/:id/sessions/:sid`), `sessions.folders` (the folders a session is filed in, see [Thread folders](#thread-folders)), `members.instructions` (`GET`/`PUT /members/:id/instructions`
   and the Chief of Staff's `save_instructions`, see [Member instructions](#member-instructions)),
   `agents.deep-effort` (an agent's `effort` and a chat turn's take `xhigh`, `max` and `ultra`),
   `agents.import.keep-off` (`POST /agents/import` takes `keepSchedulesOff` and `keepTriggersOff`, see [`POST /agents/import`](#post-agentsimport)),
@@ -1438,6 +1438,45 @@ another agent.
 Deletes a session for good, stopping its run in flight first: its messages and their search index
 rows, its tool calls, its compaction summaries, its skill proposals and its jobs on linked computers.
 Its runs and their steps stay, for the usage they count. `204`, `404` when it belongs to another agent.
+
+---
+
+## Thread folders
+
+The folders a person sorts an agent's sessions into, kept in its `system.db` (`thread_folders`, and
+`folder_id` on `sessions`). A folder sits at the top or inside a top folder: two levels, and a
+sub-folder holds sessions only. A session is filed in one folder at most. Advertised by
+`sessions.folders` on `GET /health`.
+
+Every route takes `?owner=<member id>`, the member whose folders these are; without it, the folders
+every member shares. A folder of another owner answers as if it were not there.
+
+### `GET /agents/:id/thread-folders`
+
+`{ "folders": [{ "id", "name", "parentId", "sessionIds" }] }`: `parentId` is `null` for a top folder,
+`sessionIds` are the sessions filed directly in it, not in its sub-folders.
+
+### `POST /agents/:id/thread-folders`
+
+`{ "name": "Clients", "parentId": null }`, or the `id` of a top folder for a sub-folder. The name is
+trimmed, 1 to 60 characters. Answers `201` with the folder (`sessionIds: []`); `400` for an invalid
+body, `400 { "code": "folder_too_deep" }` for a parent that is itself a sub-folder,
+`404 { "code": "folder_not_found" }` for a parent that is gone.
+
+### `PATCH /agents/:id/thread-folders/:fid`
+
+`{ "name": "Acme" }`, with the same rule. `204`, `404 { "code": "folder_not_found" }`.
+
+### `DELETE /agents/:id/thread-folders/:fid`
+
+Deletes the folder with its sub-folders; the sessions they held are filed in none, in the same
+transaction. Nothing else is deleted. `204`, `404 { "code": "folder_not_found" }`.
+
+### `PUT /agents/:id/sessions/:sid/folder`
+
+`{ "folderId": "<id>" }` files the session in one of the owner's folders, `{ "folderId": null }` takes
+it out. `204`; `404 { "error": "session not found" }` for a session of another agent,
+`404 { "code": "folder_not_found" }` for a folder that is gone.
 
 ---
 
