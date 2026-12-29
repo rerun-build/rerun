@@ -6,7 +6,9 @@
         "page.access.label": "Property of a page of the Brain: who may read it (members, Boxes, coworkers).",
         "page.access.viaBox": "Under a member or coworker already let in because a chosen Box includes them.",
         "page.access.readsAll": "Under a member whose role runs every Box (Admin, Manager): they read every page, whatever its access.",
-        "page.access.restricted": "Accessible label of a lock on a page not open to the whole workspace."
+        "page.access.restricted": "Accessible label of a lock on a page not open to the whole workspace.",
+        "downloadAllPages": "Menu entry: shares a ZIP of every page of the Brain the person may read, one Markdown file each.",
+        "page.download": "Menu entry: shares the page as a Markdown file through the phone share sheet."
     },
     "title": "Brain",
     "search": "Search",
@@ -21,6 +23,7 @@
         "add": "Add to the Brain"
     },
     "importFiles": "Import files",
+    "downloadAllPages": "Download all pages",
     "proposals": "Proposals",
     "proposalsEmpty": "All up to date",
     "everyone": "Everyone",
@@ -86,6 +89,7 @@
         "saving": "Saving…",
         "done": "Done",
         "history": "Version history",
+        "download": "Download",
         "more": "More",
         "delete": "Delete",
         "cancel": "Cancel",

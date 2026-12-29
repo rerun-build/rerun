@@ -1,11 +1,12 @@
 import { BRAIN_CARD_TYPES, BRAIN_ENTITY_TYPES, BRAIN_PAGE_TITLE_MAX, latestSaves, memberReadsBrainPage, NOBODY_YET, normalizeBrainTag, parseBrainAuthor, toggleBrainPageReader, type BrainAccessMember, type BrainPage, type BrainPageAccess, type BrainPageReaderKind, type BrainPageType } from '@rerun/contracts'
 import { router } from 'expo-router'
+import * as Sharing from 'expo-sharing'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Alert, Pressable, TextInput, View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import { ApiError, type Caller } from '@/api/client'
-import { confirmBrainSections, deleteBrainPage, fetchBrainAccessDirectory, fetchBrainPage, fetchBrainProposals, saveBrainPage, setBrainPageAccess, setBrainPageMeta } from '@/api/brain'
+import { brainPageFile, confirmBrainSections, deleteBrainPage, fetchBrainAccessDirectory, fetchBrainPage, fetchBrainProposals, saveBrainPage, setBrainPageAccess, setBrainPageMeta } from '@/api/brain'
 import { useCan } from '@/auth/AuthProvider'
 import { blocksOf, markdownOf, withPageLinks } from '@/components/brain/brain-model'
 import { useBlockEditor } from '@/components/brain/BlockEditor'
@@ -195,6 +196,13 @@ export function PageScreen({ slug: given, box }: { slug: string | null; box?: st
             },
         })
 
+    const download = () => {
+        if (!page) return
+        brainPageFile(page)
+            .then(uri => Sharing.shareAsync(uri, { mimeType: 'text/markdown', UTI: 'net.daringfireball.markdown' }))
+            .catch(() => Alert.alert(tCommon('errors.generic')))
+    }
+
     const confirm = () => void attempt((current, target) => confirmBrainSections(current, target, null))
 
     const remove = () =>
@@ -372,6 +380,7 @@ export function PageScreen({ slug: given, box }: { slug: string | null; box?: st
                                 <GlassButton symbol="history" label={t('history')} onPress={() => router.push({ pathname: '/brain/history/[slug]', params: { slug } })} />
                                 <NativeMenu glass="circle" label={t('more')} trigger={<CircleTrigger symbol="ellipsis" />}>
                                     <MenuItem label={t('history')} icon="history" onPress={() => router.push({ pathname: '/brain/history/[slug]', params: { slug } })} />
+                                    <MenuItem label={t('download')} icon="download" onPress={download} />
                                     <MenuSection>
                                         <MenuItem label={t('delete')} icon="trash" destructive onPress={remove} />
                                     </MenuSection>

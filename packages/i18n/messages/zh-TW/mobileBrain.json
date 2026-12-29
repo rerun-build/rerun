@@ -12,6 +12,7 @@
         "add": "新增至 Brain"
     },
     "importFiles": "匯入檔案",
+    "downloadAllPages": "下載所有頁面",
     "proposals": "提案",
     "proposalsEmpty": "全部都是最新",
     "everyone": "所有人",
@@ -77,6 +78,7 @@
         "saving": "正在儲存…",
         "done": "完成",
         "history": "版本記錄",
+        "download": "下載",
         "more": "更多",
         "delete": "刪除",
         "cancel": "取消",

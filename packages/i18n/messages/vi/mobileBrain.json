@@ -12,6 +12,7 @@
         "add": "Thêm vào Brain"
     },
     "importFiles": "Nhập tệp",
+    "downloadAllPages": "Tải xuống tất cả trang",
     "proposals": "Đề xuất",
     "proposalsEmpty": "Mọi thứ đã cập nhật",
     "everyone": "Mọi người",
@@ -77,6 +78,7 @@
         "saving": "Đang lưu…",
         "done": "Xong",
         "history": "Lịch sử phiên bản",
+        "download": "Tải xuống",
         "more": "Thêm",
         "delete": "Xóa",
         "cancel": "Hủy",

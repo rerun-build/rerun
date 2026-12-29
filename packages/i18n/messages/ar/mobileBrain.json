@@ -12,6 +12,7 @@
         "add": "أضف إلى Brain"
     },
     "importFiles": "استيراد الملفات",
+    "downloadAllPages": "تنزيل كل الصفحات",
     "proposals": "الاقتراحات",
     "proposalsEmpty": "كل شيء محدّث",
     "everyone": "الجميع",
@@ -77,6 +78,7 @@
         "saving": "جارٍ الحفظ…",
         "done": "تم",
         "history": "سجل الإصدارات",
+        "download": "تنزيل",
         "more": "المزيد",
         "delete": "حذف",
         "cancel": "إلغاء",

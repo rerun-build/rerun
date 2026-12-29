@@ -12,6 +12,7 @@
         "add": "Toevoegen aan de Brain"
     },
     "importFiles": "Bestanden importeren",
+    "downloadAllPages": "Alle pagina's downloaden",
     "proposals": "Voorstellen",
     "proposalsEmpty": "Alles is bijgewerkt",
     "everyone": "Iedereen",
@@ -77,6 +78,7 @@
         "saving": "Opslaan…",
         "done": "Klaar",
         "history": "Versiegeschiedenis",
+        "download": "Downloaden",
         "more": "Meer",
         "delete": "Verwijderen",
         "cancel": "Annuleren",

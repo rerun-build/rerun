@@ -12,6 +12,7 @@
         "add": "Brain'e ekle"
     },
     "importFiles": "Dosyaları içe aktar",
+    "downloadAllPages": "Tüm sayfaları indir",
     "proposals": "Öneriler",
     "proposalsEmpty": "Her şey güncel",
     "everyone": "Herkes",
@@ -77,6 +78,7 @@
         "saving": "Kaydediliyor…",
         "done": "Bitti",
         "history": "Sürüm geçmişi",
+        "download": "İndir",
         "more": "Daha fazla",
         "delete": "Sil",
         "cancel": "İptal",

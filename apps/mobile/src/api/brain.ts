@@ -1,6 +1,10 @@
-import { mobileApi, type BrainItemMetaPatch, type BrainPageAccess, type BrainPageSave, type BrainProposalDecision, type BrainSkillAudience } from '@rerun/contracts'
+import { brainPageMarkdown, hubPath, mobileApi, type BrainItemMetaPatch, type BrainPage, type BrainPageAccess, type BrainPageSave, type BrainProposalDecision, type BrainSkillAudience } from '@rerun/contracts'
+import { Directory, File, Paths } from 'expo-file-system'
 
-import { hub, type Caller } from '@/api/client'
+import { apiErrorOf, hub, type Caller } from '@/api/client'
+import { fileHeaders } from '@/api/files'
+import { environment } from '@/config/environment'
+import { translatorFor } from '@/i18n/translator'
 
 export const fetchBrain = (caller: Caller) => hub(mobileApi.getBrain, caller)
 
@@ -57,3 +61,26 @@ export const fetchSharedFiles = (caller: Caller, path: string) => hub(mobileApi.
 export const fetchSharedTables = async (caller: Caller) => (await hub(mobileApi.listSharedTables, caller)).tables
 
 export const fetchSharedTable = (caller: Caller, table: string, offset: number) => hub(mobileApi.readSharedTable, { ...caller, params: { table }, query: { offset, limit: 50 } })
+
+function exportFolder(): Directory {
+    const folder = new Directory(Paths.cache, 'brain-export', String(Date.now()))
+    folder.create({ intermediates: true })
+    return folder
+}
+
+// The page as the Markdown file the web downloads, in the cache, for the share sheet.
+export async function brainPageFile(page: Pick<BrainPage, 'slug' | 'title' | 'content'>): Promise<string> {
+    const file = new File(exportFolder(), `${page.slug}.md`)
+    await file.write(brainPageMarkdown(page))
+    return file.uri
+}
+
+// Every page the person may read, as the hub's ZIP, in the cache. Read by fetch rather than downloaded,
+// so a refusal (a machine not updated yet) keeps its code and reads in the person's language.
+export async function downloadBrainPages(caller: Caller): Promise<string> {
+    const res = await fetch(`${environment.apiUrl}${hubPath(mobileApi.exportBrainPages, {})}`, { headers: fileHeaders(caller) })
+    if (!res.ok) throw apiErrorOf(res.status, await res.json().catch(() => null), translatorFor('mobileCommon')('errors.generic'))
+    const file = new File(exportFolder(), 'brain-pages.zip')
+    await file.write(new Uint8Array(await res.arrayBuffer()))
+    return file.uri
+}

@@ -12,6 +12,7 @@
         "add": "Brainに追加"
     },
     "importFiles": "ファイルを読み込む",
+    "downloadAllPages": "すべてのページをダウンロード",
     "proposals": "提案",
     "proposalsEmpty": "すべて最新です",
     "everyone": "全員",
@@ -77,6 +78,7 @@
         "saving": "保存中…",
         "done": "完了",
         "history": "バージョン履歴",
+        "download": "ダウンロード",
         "more": "その他",
         "delete": "削除",
         "cancel": "キャンセル",

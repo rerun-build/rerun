@@ -1,10 +1,12 @@
 import type { BrainFileMeta, BrainOverview, BrainPageSummary } from '@rerun/contracts'
 import { router } from 'expo-router'
+import * as Sharing from 'expo-sharing'
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react'
-import { Pressable, ScrollView, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native'
+import { Alert, Pressable, ScrollView, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native'
 import { useTranslations } from 'use-intl'
 
-import { fetchSharedTables, seedBrain } from '@/api/brain'
+import { downloadBrainPages, fetchSharedTables, seedBrain } from '@/api/brain'
+import { ApiError } from '@/api/client'
 import { filesInBox, matches, pagesInBox, pagesTab } from '@/components/brain/brain-model'
 import { BRAIN, BrainHeader, BrainScroll, BrainSectionHeader, EmptyState, PageIcon, RowCount, TreeRow } from '@/components/brain/BrainParts'
 import { openSharedFile, SharedFolder, useImportFiles } from '@/components/brain/SharedFolder'
@@ -16,7 +18,7 @@ import { usePaneSize } from '@/components/layout/PaneSize'
 import { AppText } from '@/components/ui/AppText'
 import { BOTTOM_SEARCH_HEIGHT, BottomSearchBar, TAB_BAR_GAP } from '@/components/ui/BottomSearchBar'
 import { CountBadge } from '@/components/ui/CountBadge'
-import { CircleTrigger, MenuItem, NativeMenu } from '@/components/ui/NativeMenu'
+import { CircleTrigger, MenuItem, MenuSection, NativeMenu } from '@/components/ui/NativeMenu'
 import { Icon, type IconName } from '@/components/ui/Icon'
 import { PillButton } from '@/components/ui/PillButton'
 import { Skeleton } from '@/components/ui/Skeleton'
@@ -52,9 +54,24 @@ export function BrainScreen() {
     const [seeding, setSeeding] = useState(false)
     const pager = useRef<ComponentRef<typeof ScrollView>>(null)
     const importFiles = useImportFiles()
+    const caller = useCaller()
+    const tCommon = useTranslations('mobileCommon')
     const overview = brain.value
     const ready = overview?.available ? overview : null
     const empty = ready !== null && ready.pages.length === 0
+
+    const [exporting, setExporting] = useState(false)
+    const downloadAll = async () => {
+        if (!caller || exporting) return
+        setExporting(true)
+        try {
+            await Sharing.shareAsync(await downloadBrainPages(caller), { mimeType: 'application/zip', UTI: 'public.zip-archive' })
+        } catch (err) {
+            Alert.alert(err instanceof ApiError ? err.message : tCommon('errors.generic'))
+        } finally {
+            setExporting(false)
+        }
+    }
 
     // While Rerun reads the website, the Brain is read again until its pages land.
     const reload = brain.reload
@@ -140,6 +157,9 @@ export function BrainScreen() {
                             <MenuItem label={t('newPage')} icon="file-text" onPress={() => router.push('/brain/new-page')} />
                             {ready.skillsAvailable && <MenuItem label={t('createSkill')} icon="layers" onPress={() => router.push('/brain/new-skill')} />}
                             <MenuItem label={t('importFiles')} icon="upload" onPress={() => void importFiles.pick('').then(count => count > 0 && goTo('files'))} />
+                            <MenuSection>
+                                <MenuItem label={t('downloadAllPages')} icon="download" disabled={exporting} onPress={() => void downloadAll()} />
+                            </MenuSection>
                         </NativeMenu>
                     }
                 />

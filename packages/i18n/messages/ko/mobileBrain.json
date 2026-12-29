@@ -12,6 +12,7 @@
         "add": "Brain에 추가"
     },
     "importFiles": "파일 가져오기",
+    "downloadAllPages": "모든 페이지 다운로드",
     "proposals": "제안",
     "proposalsEmpty": "모두 최신 상태예요",
     "everyone": "모두",
@@ -77,6 +78,7 @@
         "saving": "저장 중…",
         "done": "완료",
         "history": "버전 기록",
+        "download": "다운로드",
         "more": "더 보기",
         "delete": "삭제",
         "cancel": "취소",

@@ -12,6 +12,7 @@
         "add": "Добавить в Brain"
     },
     "importFiles": "Импортировать файлы",
+    "downloadAllPages": "Скачать все страницы",
     "proposals": "Предложения",
     "proposalsEmpty": "Всё актуально",
     "everyone": "Все",
@@ -77,6 +78,7 @@
         "saving": "Сохранение…",
         "done": "Готово",
         "history": "История версий",
+        "download": "Скачать",
         "more": "Ещё",
         "delete": "Удалить",
         "cancel": "Отмена",

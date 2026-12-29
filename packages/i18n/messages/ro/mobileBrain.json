@@ -12,6 +12,7 @@
         "add": "Adăugați în Brain"
     },
     "importFiles": "Importați fișiere",
+    "downloadAllPages": "Descarcă toate paginile",
     "proposals": "Propuneri",
     "proposalsEmpty": "Totul este la zi",
     "everyone": "Toți",
@@ -77,6 +78,7 @@
         "saving": "Se salvează…",
         "done": "Gata",
         "history": "Istoricul versiunilor",
+        "download": "Descarcă",
         "more": "Mai multe",
         "delete": "Ștergeți",
         "cancel": "Anulați",

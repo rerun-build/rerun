@@ -12,6 +12,7 @@
         "add": "Añadir al Brain"
     },
     "importFiles": "Importar archivos",
+    "downloadAllPages": "Descargar todas las páginas",
     "proposals": "Propuestas",
     "proposalsEmpty": "Todo al día",
     "everyone": "Todos",
@@ -77,6 +78,7 @@
         "saving": "Guardando…",
         "done": "Listo",
         "history": "Historial de versiones",
+        "download": "Descargar",
         "more": "Más",
         "delete": "Eliminar",
         "cancel": "Cancelar",

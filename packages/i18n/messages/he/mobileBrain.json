@@ -12,6 +12,7 @@
         "add": "להוסיף ל-Brain"
     },
     "importFiles": "ייבוא קבצים",
+    "downloadAllPages": "הורדת כל הדפים",
     "proposals": "הצעות",
     "proposalsEmpty": "הכול מעודכן",
     "everyone": "כולם",
@@ -77,6 +78,7 @@
         "saving": "שומר…",
         "done": "סיום",
         "history": "היסטוריית גרסאות",
+        "download": "הורדה",
         "more": "עוד",
         "delete": "למחוק",
         "cancel": "לבטל",
