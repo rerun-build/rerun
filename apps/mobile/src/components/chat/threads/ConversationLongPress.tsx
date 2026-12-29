@@ -1,39 +1,36 @@
-import { useState, type ReactElement } from 'react'
-import { View } from 'react-native'
+import type { ReactElement } from 'react'
 import { useTranslations } from 'use-intl'
 
-import { LongPressMenu, MenuItem, MenuSection } from '@/components/ui/NativeMenu'
+import { MenuItem, MenuSection } from '@/components/ui/NativeMenu'
 
-// `title`: what the rename opens on.
-export type ConversationActions = { onRename: (threadId: string, title: string) => void; onArchive: (threadId: string) => void; onDelete: (threadId: string) => void }
+import { RowLongPress } from './RowLongPress'
+import { MoveToFolderMenu, type FolderActions } from './ThreadFolders'
 
-// A conversation in a list: a tap opens it, a long press offers to rename, archive or delete it. The
-// native menu takes the size of what it holds: the row is given the width of its place, so a long title
-// is cut at the edge of the list.
+// `title`: what the rename opens on. `folders`: where the conversation can be filed, once the coworker's
+// engine keeps folders.
+export type ConversationActions = { onRename: (threadId: string, title: string) => void; onArchive: (threadId: string) => void; onDelete: (threadId: string) => void; folders?: FolderActions }
+
+// A conversation in a list: a tap opens it, a long press offers to rename, file, archive or delete it.
 export function ConversationLongPress({ threadId, title, label, onOpen, actions, children }: { threadId: string; title: string; label: string; onOpen: (threadId: string) => void; actions: ConversationActions; children: ReactElement }) {
     const t = useTranslations('mobileChat.header')
-    const [width, setWidth] = useState(0)
     return (
-        <View onLayout={event => setWidth(event.nativeEvent.layout.width)}>
-            {width > 0 && (
-                <LongPressMenu
-                    label={label}
-                    onPress={() => onOpen(threadId)}
-                    items={
-                        <>
-                            <MenuSection>
-                                <MenuItem label={t('rename')} icon="pencil" onPress={() => actions.onRename(threadId, title)} />
-                                <MenuItem label={t('archiveConversation')} icon="archive" onPress={() => actions.onArchive(threadId)} />
-                            </MenuSection>
-                            <MenuSection>
-                                <MenuItem label={t('deleteConversation')} icon="trash" destructive onPress={() => actions.onDelete(threadId)} />
-                            </MenuSection>
-                        </>
-                    }
-                >
-                    <View style={{ width }}>{children}</View>
-                </LongPressMenu>
-            )}
-        </View>
+        <RowLongPress
+            label={label}
+            onPress={() => onOpen(threadId)}
+            items={
+                <>
+                    <MenuSection>
+                        <MenuItem label={t('rename')} icon="pencil" onPress={() => actions.onRename(threadId, title)} />
+                        {actions.folders && <MoveToFolderMenu conversationId={threadId} actions={actions.folders} />}
+                        <MenuItem label={t('archiveConversation')} icon="archive" onPress={() => actions.onArchive(threadId)} />
+                    </MenuSection>
+                    <MenuSection>
+                        <MenuItem label={t('deleteConversation')} icon="trash" destructive onPress={() => actions.onDelete(threadId)} />
+                    </MenuSection>
+                </>
+            }
+        >
+            {children}
+        </RowLongPress>
     )
 }

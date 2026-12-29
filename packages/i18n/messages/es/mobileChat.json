@@ -518,6 +518,18 @@
             "description": "Las preguntas y aprobaciones que esperan tu respuesta se eliminarán sin responder.",
             "confirm": "Marcar todo como leído",
             "failed": "No se pudieron marcar como leídas"
+        },
+        "folders": {
+            "title": "Carpetas",
+            "new": "Nueva carpeta",
+            "create": "Crear",
+            "rename": "Renombrar carpeta",
+            "save": "Guardar",
+            "delete": "Eliminar carpeta",
+            "moveTo": "Mover a carpeta",
+            "takeOut": "Sacar de la carpeta",
+            "empty": "Carpeta vacía",
+            "failed": "No se pudieron cambiar las carpetas"
         }
     },
     "reactions": {

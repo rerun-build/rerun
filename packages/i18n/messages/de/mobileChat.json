@@ -518,6 +518,18 @@
             "description": "Fragen und Freigaben, die auf dich warten, werden ohne Antwort entfernt.",
             "confirm": "Alle als gelesen markieren",
             "failed": "Markieren fehlgeschlagen"
+        },
+        "folders": {
+            "title": "Ordner",
+            "new": "Neuer Ordner",
+            "create": "Erstellen",
+            "rename": "Ordner umbenennen",
+            "save": "Speichern",
+            "delete": "Ordner löschen",
+            "moveTo": "In Ordner verschieben",
+            "takeOut": "Aus Ordner entfernen",
+            "empty": "Leerer Ordner",
+            "failed": "Ordner konnten nicht geändert werden"
         }
     },
     "reactions": {

@@ -518,6 +518,18 @@
             "description": "等待您回覆的問題和核准事項將被清除，且不會送出任何回覆。",
             "confirm": "全部標示為已讀",
             "failed": "無法標示為已讀"
+        },
+        "folders": {
+            "title": "資料夾",
+            "new": "新增資料夾",
+            "create": "建立",
+            "rename": "重新命名資料夾",
+            "save": "儲存",
+            "delete": "刪除資料夾",
+            "moveTo": "移至資料夾",
+            "takeOut": "移出資料夾",
+            "empty": "空資料夾",
+            "failed": "無法變更資料夾"
         }
     },
     "reactions": {

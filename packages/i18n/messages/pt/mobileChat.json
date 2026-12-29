@@ -518,6 +518,18 @@
             "description": "As perguntas e aprovações que aguardam você serão limpas sem resposta.",
             "confirm": "Marcar tudo como lido",
             "failed": "Não foi possível marcar como lidas"
+        },
+        "folders": {
+            "title": "Pastas",
+            "new": "Nova pasta",
+            "create": "Criar",
+            "rename": "Renomear pasta",
+            "save": "Salvar",
+            "delete": "Excluir pasta",
+            "moveTo": "Mover para pasta",
+            "takeOut": "Tirar da pasta",
+            "empty": "Pasta vazia",
+            "failed": "Não foi possível alterar as pastas"
         }
     },
     "reactions": {

@@ -34,10 +34,11 @@ const RETRY_MS = 5_000
  * page at a time by the time they were opened, from the newest, and what the list knows of a thread
  * (a status, a title, one just opened) stays over it.
  *
- * With a `filter`, only the threads one origin started or the runs of one routine.
+ * With a `filter`, only the threads one origin started, the runs of one routine, or the threads of one
+ * folder: `filedIn` says where the list's own threads are filed.
  */
-export function useGeneralThreads(caller: Caller | null, agentId: string, conversations: readonly Conversation[], complete: boolean, filter: ThreadFilter = NO_FILTER): FilteredThreadFeed {
-    const listed = useMemo(() => generalThreadsOf(conversations), [conversations])
+export function useGeneralThreads(caller: Caller | null, agentId: string, conversations: readonly Conversation[], complete: boolean, filter: ThreadFilter = NO_FILTER, filedIn?: ReadonlyMap<string, string>): FilteredThreadFeed {
+    const listed = useMemo(() => generalThreadsOf(conversations).map(thread => (filedIn ? { ...thread, folderId: filedIn.get(thread.id) ?? null } : thread)), [conversations, filedIn])
     // The filter is read through its key: an object in the deps would read the hub on every render.
     const key = JSON.stringify(filter)
     const readsHub = !complete
@@ -76,7 +77,7 @@ export function useGeneralThreads(caller: Caller | null, agentId: string, conver
         const keep = (update: (current: Pages) => Pages) => setRead(current => (keyRef.current === key ? update(current.key === key ? current : unread(key)) : current))
         const asked = JSON.parse(key) as ThreadFilter
         try {
-            const page = await fetchGeneralThreads(caller, agentId, before, asked.origin, asked.routine)
+            const page = await fetchGeneralThreads(caller, agentId, before, asked)
             // A hub older than the filter sends every thread: it is filtered here.
             const fresh = threadsIn(page.threads, asked)
             // A page that does not move back (threads opened at the very same instant fill it) ends the read.
@@ -102,7 +103,7 @@ export function useGeneralThreads(caller: Caller | null, agentId: string, conver
         if (!readsHub || !newestRead || !caller || loading.current) return
         loading.current = true
         const asked = JSON.parse(key) as ThreadFilter
-        fetchGeneralThreads(caller, agentId, undefined, asked.origin, asked.routine)
+        fetchGeneralThreads(caller, agentId, undefined, asked)
             .then(page => {
                 const fresh = threadsIn(page.threads, asked)
                 setRead(current => {

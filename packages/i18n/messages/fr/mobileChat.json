@@ -518,6 +518,18 @@
             "description": "Les questions et approbations qui attendent votre réponse seront effacées sans réponse.",
             "confirm": "Tout marquer comme lu",
             "failed": "Impossible de les marquer comme lues"
+        },
+        "folders": {
+            "title": "Dossiers",
+            "new": "Nouveau dossier",
+            "create": "Créer",
+            "rename": "Renommer le dossier",
+            "save": "Enregistrer",
+            "delete": "Supprimer le dossier",
+            "moveTo": "Déplacer vers un dossier",
+            "takeOut": "Retirer du dossier",
+            "empty": "Dossier vide",
+            "failed": "Impossible de modifier les dossiers"
         }
     },
     "reactions": {

@@ -518,6 +518,18 @@
             "description": "Yanıtınızı bekleyen sorular ve onaylar yanıtsız kapatılır.",
             "confirm": "Hepsini oku",
             "failed": "Okundu olarak işaretlenemedi"
+        },
+        "folders": {
+            "title": "Klasörler",
+            "new": "Yeni klasör",
+            "create": "Oluştur",
+            "rename": "Klasörü yeniden adlandır",
+            "save": "Kaydet",
+            "delete": "Klasörü sil",
+            "moveTo": "Klasöre taşı",
+            "takeOut": "Klasörden çıkar",
+            "empty": "Boş klasör",
+            "failed": "Klasörler değiştirilemedi"
         }
     },
     "reactions": {

@@ -518,6 +518,18 @@
             "description": "Întrebările și aprobările care așteaptă răspunsul dumneavoastră sunt șterse fără un răspuns.",
             "confirm": "Marcați tot ca citit",
             "failed": "Nu s-au putut marca drept citite"
+        },
+        "folders": {
+            "title": "Foldere",
+            "new": "Folder nou",
+            "create": "Creați",
+            "rename": "Redenumiți folderul",
+            "save": "Salvați",
+            "delete": "Ștergeți folderul",
+            "moveTo": "Mutați în folder",
+            "takeOut": "Scoateți din folder",
+            "empty": "Folder gol",
+            "failed": "Folderele nu au putut fi modificate"
         }
     },
     "reactions": {

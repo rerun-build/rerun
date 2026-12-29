@@ -518,6 +518,18 @@
             "description": "답변을 기다리는 질문과 승인 요청이 답변 없이 지워져요.",
             "confirm": "모두 읽음으로 표시",
             "failed": "읽음으로 표시하지 못했어요"
+        },
+        "folders": {
+            "title": "폴더",
+            "new": "새 폴더",
+            "create": "만들기",
+            "rename": "폴더 이름 바꾸기",
+            "save": "저장",
+            "delete": "폴더 삭제",
+            "moveTo": "폴더로 이동",
+            "takeOut": "폴더에서 빼기",
+            "empty": "빈 폴더",
+            "failed": "폴더를 변경할 수 없어요"
         }
     },
     "reactions": {

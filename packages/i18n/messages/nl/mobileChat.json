@@ -518,6 +518,18 @@
             "description": "Vragen en goedkeuringen die op jou wachten, worden gewist zonder antwoord.",
             "confirm": "Alles als gelezen markeren",
             "failed": "Markeren als gelezen is niet gelukt"
+        },
+        "folders": {
+            "title": "Mappen",
+            "new": "Nieuwe map",
+            "create": "Aanmaken",
+            "rename": "Mapnaam wijzigen",
+            "save": "Opslaan",
+            "delete": "Map verwijderen",
+            "moveTo": "Verplaatsen naar map",
+            "takeOut": "Uit map halen",
+            "empty": "Lege map",
+            "failed": "Mappen wijzigen mislukt"
         }
     },
     "reactions": {

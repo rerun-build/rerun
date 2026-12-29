@@ -518,6 +518,18 @@
             "description": "Các câu hỏi và yêu cầu phê duyệt đang chờ bạn sẽ bị xóa mà không cần trả lời.",
             "confirm": "Đánh dấu tất cả là đã đọc",
             "failed": "Không thể đánh dấu là đã đọc"
+        },
+        "folders": {
+            "title": "Thư mục",
+            "new": "Thư mục mới",
+            "create": "Tạo",
+            "rename": "Đổi tên thư mục",
+            "save": "Lưu",
+            "delete": "Xóa thư mục",
+            "moveTo": "Chuyển vào thư mục",
+            "takeOut": "Đưa ra khỏi thư mục",
+            "empty": "Thư mục trống",
+            "failed": "Không thể thay đổi thư mục"
         }
     },
     "reactions": {

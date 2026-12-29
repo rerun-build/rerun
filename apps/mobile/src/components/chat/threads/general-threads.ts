@@ -1,6 +1,6 @@
 import { isRunOf, needsHuman, routineRefOf, threadOriginOf, type Conversation, type RoutineRef, type SessionStatus, type ThreadOrigin, type ThreadRoutine } from '@rerun/contracts'
 
-export type ThreadItem = Pick<Conversation, 'title' | 'status' | 'source' | 'automationName' | 'outcome' | 'originAgentName' | 'originAgentId'> & { id: string; createdAt: string; firstMessage?: string | null }
+export type ThreadItem = Pick<Conversation, 'title' | 'status' | 'source' | 'automationName' | 'outcome' | 'originAgentName' | 'originAgentId'> & { id: string; createdAt: string; firstMessage?: string | null; folderId?: string | null }
 
 /**
  * The threads General hangs between its messages, as the web lists them: the coworker's
@@ -42,9 +42,10 @@ export const waitingThreads = (threads: readonly ThreadItem[]) => threads.filter
 
 // The threads of one place of the Threads sheet: those one kind of event started, or the runs of one
 // routine. An empty filter keeps them all.
-export type ThreadFilter = { origin?: ThreadOrigin; routine?: RoutineRef }
+// `folder`: the threads filed in that folder.
+export type ThreadFilter = { origin?: ThreadOrigin; routine?: RoutineRef; folder?: string }
 
-export const threadsIn = (threads: readonly ThreadItem[], filter: ThreadFilter) => threads.filter(thread => (!filter.origin || threadOriginOf(thread.source) === filter.origin) && (!filter.routine || isRunOf(thread, filter.routine)))
+export const threadsIn = (threads: readonly ThreadItem[], filter: ThreadFilter) => threads.filter(thread => (!filter.origin || threadOriginOf(thread.source) === filter.origin) && (!filter.routine || isRunOf(thread, filter.routine)) && (!filter.folder || thread.folderId === filter.folder))
 
 export type HeldRoutine = Omit<ThreadRoutine, 'runs'>
 

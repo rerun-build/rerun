@@ -20,6 +20,7 @@ import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing } from '@/theme/tokens'
 
 import { ConversationLongPress, type ConversationActions } from './ConversationLongPress'
+import { FolderSection } from './ThreadFolders'
 import { MarkAllReadLine, type MarkAllReadProps } from './MarkAllRead'
 import { byDate, handedByCoworker, matching, startedByPerson, type DateSection, type PanelFilter } from './conversation-panel'
 import { threadStateOf, type ThreadItem } from './general-threads'
@@ -36,6 +37,8 @@ export type ThreadsPanelProps = {
     onNew: () => void
     // Pushes the runs of a routine over the list.
     onOpenRoutine: (routine: ThreadRoutine) => void
+    // Pushes a folder over the list; the folders come with `actions.folders`.
+    onOpenFolder?: (folderId: string) => void
     actions: ConversationActions
     // The conversations further back, read a page at a time from the end of the list.
     olderLeft: boolean
@@ -74,14 +77,15 @@ function useFoundElsewhere(query: string, held: readonly ThreadItem[], search: T
     return found.threads.filter(thread => !known.has(thread.id))
 }
 
-export function ThreadsPanel({ title, caption, threads, routines, currentId, onOpen, onNew, onOpenRoutine, actions, olderLeft, loadingOlder, onLoadOlder, search, markAllRead, now = new Date() }: ThreadsPanelProps) {
+export function ThreadsPanel({ title, caption, threads, routines, currentId, onOpen, onNew, onOpenRoutine, onOpenFolder, actions, olderLeft, loadingOlder, onLoadOlder, search, markAllRead, now = new Date() }: ThreadsPanelProps) {
     const theme = useTheme()
     const insets = useSafeAreaInsets()
     const t = useTranslations('mobileChat.panel')
     const [filter, setFilter] = useState<PanelFilter>('all')
     const [query, setQuery] = useState('')
     const searching = query.trim().length > 0
-    const empty = threads.length === 0 && routines.length === 0
+    const folders = actions.folders
+    const empty = threads.length === 0 && routines.length === 0 && !folders?.folders.length
     const row = (thread: ThreadItem, withTime: boolean) => <PanelRow key={thread.id} thread={thread} current={thread.id === currentId} withTime={withTime} query={query} onOpen={onOpen} actions={actions} />
     const elsewhere = useFoundElsewhere(query, threads, search)
     // Under Automatic, older pages only bring more of what other coworkers handed over: a routine reads
@@ -163,6 +167,7 @@ export function ThreadsPanel({ title, caption, threads, routines, currentId, onO
                                 ))}
                             </View>
                         )}
+                        {filter === 'all' && folders && onOpenFolder && <FolderSection actions={folders} onOpen={onOpenFolder} label={text => <SectionLabel text={text} />} />}
                         {filter === 'automatic' && threads.some(handedByCoworker) && (
                             <View>
                                 <SectionLabel text={t('sections.fromCoworkers')} />
@@ -179,7 +184,7 @@ export function ThreadsPanel({ title, caption, threads, routines, currentId, onO
     )
 }
 
-function SectionLabel({ text }: { text: string }) {
+export function SectionLabel({ text }: { text: string }) {
     return (
         <AppText variant="caption" tone="muted" medium maxFontSizeMultiplier={1.4} style={{ paddingHorizontal: spacing.lg + spacing.sm, paddingTop: spacing.lg, paddingBottom: spacing.xs }}>
             {text}
@@ -190,7 +195,7 @@ function SectionLabel({ text }: { text: string }) {
 type PanelRowProps = { thread: ThreadItem; current: boolean; withTime: boolean; query: string; onOpen: (threadId: string) => void; actions: ConversationActions }
 
 // A conversation of the panel. A tap opens it, a long press offers to rename, archive or delete it.
-function PanelRow({ thread, current, withTime, query, onOpen, actions }: PanelRowProps) {
+export function PanelRow({ thread, current, withTime, query, onOpen, actions }: PanelRowProps) {
     const theme = useTheme()
     const t = useTranslations('mobileChat.panel')
     const timeAgo = useTimeAgo()
@@ -263,7 +268,7 @@ function RoutineRow({ routine, onOpen }: { routine: ThreadRoutine; onOpen: () =>
     )
 }
 
-function ShowOlder({ loading, onPress }: { loading: boolean; onPress: () => void }) {
+export function ShowOlder({ loading, onPress }: { loading: boolean; onPress: () => void }) {
     const t = useTranslations('mobileChat.panel')
     return (
         <View style={{ alignItems: 'center', paddingTop: spacing.lg }}>

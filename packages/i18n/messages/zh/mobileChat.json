@@ -518,6 +518,18 @@
             "description": "等待您回复的问题和审批将被清除，且不会作答。",
             "confirm": "全部标为已读",
             "failed": "无法标为已读"
+        },
+        "folders": {
+            "title": "文件夹",
+            "new": "新建文件夹",
+            "create": "创建",
+            "rename": "重命名文件夹",
+            "save": "保存",
+            "delete": "删除文件夹",
+            "moveTo": "移至文件夹",
+            "takeOut": "移出文件夹",
+            "empty": "空文件夹",
+            "failed": "无法更改文件夹"
         }
     },
     "reactions": {

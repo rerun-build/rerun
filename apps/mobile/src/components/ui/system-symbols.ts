@@ -28,6 +28,7 @@ const SYSTEM_SYMBOLS = {
     layers: 'square.stack',
     trash: 'trash',
     archive: 'archivebox',
+    'circle-minus': 'folder.badge.minus',
     pin: 'pin',
     'pin-off': 'pin.slash',
     'arrow-up-down': 'arrow.up.arrow.down',

@@ -580,6 +580,18 @@
             "description": "Questions and approvals waiting on you are cleared without an answer.",
             "confirm": "Mark all as read",
             "failed": "Could not mark them as read"
+        },
+        "folders": {
+            "title": "Folders",
+            "new": "New folder",
+            "create": "Create",
+            "rename": "Rename folder",
+            "save": "Save",
+            "delete": "Delete folder",
+            "moveTo": "Move to folder",
+            "takeOut": "Take out of folder",
+            "empty": "Empty folder",
+            "failed": "Could not change the folders"
         }
     },
     "reactions": {
