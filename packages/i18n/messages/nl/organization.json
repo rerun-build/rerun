@@ -343,7 +343,7 @@
             }
         },
         "iconProblems": {
-            "type": "Gebruik een PNG-, JPEG- of WebP-afbeelding",
+            "type": "Gebruik PNG, JPEG, SVG of WebP",
             "notSquare": "Deze afbeelding is {width} × {height} px: hij moet vierkant zijn",
             "tooSmall": "Deze afbeelding is {width} px breed: er is 512 px of meer nodig",
             "tooLarge": "Deze afbeelding is groter dan 8 MB",

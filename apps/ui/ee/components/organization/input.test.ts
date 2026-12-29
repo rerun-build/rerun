@@ -1,9 +1,10 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { normalizeHostname } from '@/ee/lib/organizations/hostname'
+import { LOGO_ACCEPT } from '@/lib/workspace/logo-input'
 import { LINEAR_BUDGET_MS, elapsedMs } from '@/test/time-budget'
 
-import { brandProblems, iconProblem, isHttpsUrl, readCredits, readHostname, wholeCredits } from './input'
+import { brandProblems, coworkerImageProblem, iconProblem, isHttpsUrl, readCredits, readHostname, readIcon, wholeCredits } from './input'
 import type { BrandFields } from './types'
 
 const FIELDS: BrandFields = { name: 'Nordlys', color: '#1668e3', supportEmail: 'help@nordlys.agency', docsUrl: 'https://help.nordlys.agency', termsUrl: '', privacyUrl: '', billingUrl: 'https://billing.stripe.com/p/login/nordlys' }
@@ -105,6 +106,44 @@ describe('iconProblem', () => {
         expect(iconProblem(png, 512, 400)?.kind).toBe('notSquare')
         expect(iconProblem(png, 511, 511)?.kind).toBe('tooSmall')
         expect(iconProblem({ ...png, size: 9 * 1024 * 1024 }, 512, 512)?.kind).toBe('tooLarge')
-        expect(iconProblem({ ...png, type: 'image/svg+xml' }, 512, 512)?.kind).toBe('type')
+        expect(iconProblem({ ...png, type: 'image/gif' }, 512, 512)?.kind).toBe('type')
+    })
+
+    it('takes a square vector of any size', () => {
+        const svg = { type: 'image/svg+xml', size: 2_000 }
+        expect(iconProblem(svg, 24, 24)).toBeNull()
+        expect(iconProblem(svg, 48, 24)?.kind).toBe('notSquare')
+        expect(iconProblem({ ...svg, size: 9 * 1024 * 1024 }, 24, 24)?.kind).toBe('tooLarge')
+    })
+})
+
+describe('readIcon', () => {
+    const svg = new File(['<svg/>'], 'logo.svg', { type: 'image/svg+xml' })
+    const drawnAs = (naturalWidth: number, naturalHeight: number, decode = async () => {}) => vi.stubGlobal('Image', class { src = ''; naturalWidth = naturalWidth; naturalHeight = naturalHeight; decode = decode })
+    afterEach(() => vi.unstubAllGlobals())
+
+    it('measures a vector the way the page draws it', async () => {
+        drawnAs(24, 24)
+        await expect(readIcon(svg)).resolves.toBeNull()
+        drawnAs(300, 150)
+        await expect(readIcon(svg)).resolves.toEqual({ kind: 'notSquare', width: 300, height: 150 })
+    })
+
+    it('leaves a vector without a size of its own to the server', async () => {
+        drawnAs(0, 0)
+        await expect(readIcon(svg)).resolves.toBeNull()
+    })
+
+    it('refuses a vector the page cannot draw', async () => {
+        drawnAs(0, 0, async () => { throw new Error('broken') })
+        await expect(readIcon(svg)).resolves.toMatchObject({ kind: 'unreadable' })
+    })
+})
+
+describe('coworkerImageProblem', () => {
+    it('takes a vector only where a logo goes', () => {
+        const svg = { type: 'image/svg+xml', size: 2_000 }
+        expect(coworkerImageProblem(svg)).toBe('type')
+        expect(coworkerImageProblem(svg, LOGO_ACCEPT)).toBeNull()
     })
 })

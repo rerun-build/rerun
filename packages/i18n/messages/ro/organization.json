@@ -343,7 +343,7 @@
             }
         },
         "iconProblems": {
-            "type": "Folosiți o imagine PNG, JPEG sau WebP",
+            "type": "Folosiți o imagine PNG, JPEG, SVG sau WebP",
             "notSquare": "Această imagine are {width} × {height} px: trebuie să fie pătrată",
             "tooSmall": "Această imagine are {width} px lățime: sunt necesari cel puțin 512 px",
             "tooLarge": "Această imagine depășește 8 MB",

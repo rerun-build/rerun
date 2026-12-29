@@ -343,7 +343,7 @@
             }
         },
         "iconProblems": {
-            "type": "יש להשתמש בתמונת PNG, JPEG או WebP",
+            "type": "יש להשתמש בתמונת PNG, JPEG, SVG או WebP",
             "notSquare": "התמונה הזו היא {width} × {height} פיקסלים: היא חייבת להיות ריבועית",
             "tooSmall": "רוחב התמונה הזו הוא {width} פיקסלים: נדרשים 512 או יותר",
             "tooLarge": "התמונה הזו גדולה מ-8MB",

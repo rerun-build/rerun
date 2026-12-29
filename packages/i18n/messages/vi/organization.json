@@ -343,7 +343,7 @@
             }
         },
         "iconProblems": {
-            "type": "Hãy dùng ảnh PNG, JPEG hoặc WebP",
+            "type": "Hãy dùng ảnh PNG, JPEG, SVG hoặc WebP",
             "notSquare": "Ảnh này có kích thước {width} × {height} px: ảnh phải là hình vuông",
             "tooSmall": "Ảnh này rộng {width} px: cần từ 512 px trở lên",
             "tooLarge": "Ảnh này lớn hơn 8 MB",

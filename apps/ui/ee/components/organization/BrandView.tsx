@@ -17,12 +17,12 @@ import type { BrandPictures } from '@/ee/services/organization-settings.service'
 import { helpCenterUrl } from '@/lib/brand/links'
 import { ArrowRightIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
-import { LOGO_MAX_BYTES } from '@/lib/workspace/logo-input'
+import { LOGO_ACCEPT, LOGO_MAX_BYTES } from '@/lib/workspace/logo-input'
 import { UnsavedChangesBar } from '@rerun/ui/forms'
 import { Segmented } from '@rerun/ui/primitives'
 
 import { CoworkerImages } from './CoworkerImages'
-import { BRAND_IMAGE_ACCEPT, BRAND_NAME_REFUSED, brandProblems, coworkerImageProblem, readIcon, type IconProblem } from './input'
+import { BRAND_NAME_REFUSED, brandProblems, coworkerImageProblem, readIcon, type IconProblem } from './input'
 import { Heading, Page, Section } from './parts'
 import { PreviewCompare } from './PreviewCompare'
 import { SignInPanelField } from './SignInPanelField'
@@ -125,8 +125,8 @@ export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, chief
     const imagesDirty = chiefOfStaff !== null || librarySignature(images) !== librarySignature(savedImages)
     const picturesDirty = picturesSignature(pictures) !== picturesSignature(savedPictures)
 
-    const problemOf = (file: File) => {
-        const problem = coworkerImageProblem(file)
+    const problemOf = (file: File, accept?: string) => {
+        const problem = coworkerImageProblem(file, accept)
         return problem && tImages(`problems.${problem}`, { name: file.name, max: LOGO_MAX_BYTES / (1024 * 1024) })
     }
     const addImages = (files: File[]) => {
@@ -163,15 +163,15 @@ export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, chief
     const signInPanel: SignInPanel = pictures.panel === 'image' ? { kind: 'image', url: pictures.image?.url ?? null } : { kind: pictures.panel }
 
     // A picture refused says why under its field and changes nothing.
-    const pickPicture = (file: File, problem: (text: string | null) => void, keep: (picture: DraftPicture) => void) => {
+    const pickPicture = (file: File, text: string | null, problem: (text: string | null) => void, keep: (picture: DraftPicture) => void) => {
         setError(null)
-        const text = problemOf(file)
         problem(text)
         if (!text) keep({ url: urlOf(file), file })
     }
     const pickWordmark = (side: WordmarkSide, file: File) => {
         setSurface('app')
-        pickPicture(file, setWordmarkProblem, picture => setPictures(current => ({ ...current, [side]: picture })))
+        const text = coworkerImageProblem(file, LOGO_ACCEPT) === 'type' ? t('iconProblems.type') : problemOf(file, LOGO_ACCEPT)
+        pickPicture(file, text, setWordmarkProblem, picture => setPictures(current => ({ ...current, [side]: picture })))
     }
     const clearWordmark = (side: WordmarkSide) => {
         setWordmarkProblem(null)
@@ -189,7 +189,7 @@ export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, chief
     }
     const pickSignInImage = (file: File) => {
         setSurface('auth')
-        pickPicture(file, setSignInProblem, picture => setPictures(current => ({ ...current, panel: 'image', image: picture })))
+        pickPicture(file, problemOf(file), setSignInProblem, picture => setPictures(current => ({ ...current, panel: 'image', image: picture })))
     }
 
     const set = (key: keyof BrandFields, value: string) => {
@@ -261,7 +261,7 @@ export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, chief
                         <Section title={t('identity')}>
                             <fieldset disabled={blocked} className="space-y-5 pt-4">
                                 <Field label={t('icon')} helperText={t('iconHint')} error={iconProblem ? t(`iconProblems.${iconProblem.kind}`, { width: iconProblem.width, height: iconProblem.height }) : undefined}>
-                                    <FileDropzone onFiles={files => pickIcon(files[0])} accept={BRAND_IMAGE_ACCEPT} disabled={blocked} overlayLabel="">
+                                    <FileDropzone onFiles={files => pickIcon(files[0])} accept={LOGO_ACCEPT} disabled={blocked} overlayLabel="">
                                         {({ inputId }) => (
                                             <label htmlFor={inputId} className={cn('group flex w-fit items-center gap-4 text-sm font-medium', blocked ? 'cursor-not-allowed opacity-50' : 'cursor-pointer')}>
                                                 <SquareLogo name={draft.name || saved.name} iconUrl={shownIcon} className="size-16 rounded-2xl" />

@@ -343,7 +343,7 @@
             }
         },
         "iconProblems": {
-            "type": "PNG, JPEG, WebP 이미지를 사용하세요",
+            "type": "PNG, JPEG, SVG, WebP 이미지를 사용하세요",
             "notSquare": "이 이미지는 {width} × {height}px예요. 정사각형이어야 해요",
             "tooSmall": "이 이미지의 너비는 {width}px예요. 512px 이상이어야 해요",
             "tooLarge": "이미지가 8MB보다 커요",

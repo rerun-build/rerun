@@ -11,8 +11,7 @@ import { Field } from '@/components/ui/field'
 import { FileDropzone } from '@/components/ui/file-dropzone'
 import { ImageIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
-
-import { BRAND_IMAGE_ACCEPT } from './input'
+import { LOGO_ACCEPT } from '@/lib/workspace/logo-input'
 
 export type WordmarkSide = 'light' | 'dark'
 
@@ -66,7 +65,7 @@ function WordmarkTile({ side, url, disabled, onPick, onClear }: { side: Wordmark
     const t = useTranslations('organization.brand.wordmark')
     return (
         <div className="group relative h-20">
-            <FileDropzone onFiles={files => onPick(files[0])} accept={BRAND_IMAGE_ACCEPT} disabled={disabled} overlayLabel="" className="size-full">
+            <FileDropzone onFiles={files => onPick(files[0])} accept={LOGO_ACCEPT} disabled={disabled} overlayLabel="" className="size-full">
                 {({ inputId }) => (
                     <label htmlFor={inputId} aria-label={t(url ? 'replaceSide' : 'uploadSide', { side })} className={cn('flex size-full items-center justify-center overflow-hidden rounded-xl p-4 ring-1 ring-border', GROUND[side], disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer')}>
                         <AnimatePresence mode="wait" initial={false}>

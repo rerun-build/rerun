@@ -343,7 +343,7 @@
             }
         },
         "iconProblems": {
-            "type": "PNG、JPEG、WebPの画像を使用してください",
+            "type": "PNG、JPEG、SVG、WebPの画像を使用してください",
             "notSquare": "この画像は{width} × {height} pxです。正方形にしてください",
             "tooSmall": "この画像の幅は{width} pxです。512 px以上が必要です",
             "tooLarge": "この画像は8 MBを超えています",

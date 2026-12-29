@@ -343,7 +343,7 @@
             }
         },
         "iconProblems": {
-            "type": "請使用 PNG、JPEG 或 WebP 圖片",
+            "type": "請使用 PNG、JPEG、SVG 或 WebP 圖片",
             "notSquare": "這張圖片為 {width} × {height} px：必須是正方形",
             "tooSmall": "這張圖片寬 {width} px：需要 512 px 以上",
             "tooLarge": "這張圖片超過 8 MB",

@@ -304,7 +304,7 @@ describe('the white label sign-up', () => {
         await rendered
         await submitForm()
         await pickLogo(new File(['gif'], 'logo.gif', { type: 'image/gif' }))
-        expect(text()).toContain('Use a PNG, JPEG or WebP image')
+        expect(text()).toContain('Use a PNG, JPEG, SVG or WebP image')
         await act(async () => button('No color')!.click())
         await submitForm()
         expect(onContinue).toHaveBeenCalledExactlyOnceWith({ name: 'Studio', workspaces: 10, trial: true }, { color: null, icon: null })

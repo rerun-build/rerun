@@ -343,7 +343,7 @@
             }
         },
         "iconProblems": {
-            "type": "PNG, JPEG veya WebP görsel kullanın",
+            "type": "PNG, JPEG, SVG veya WebP görsel kullanın",
             "notSquare": "Bu görsel {width} × {height} px: kare olmalı",
             "tooSmall": "Bu görselin genişliği {width} px: en az 512 px gerekir",
             "tooLarge": "Bu görsel 8 MB'tan büyük",

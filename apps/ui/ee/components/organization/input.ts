@@ -3,7 +3,7 @@ import { z } from 'zod'
 
 import { normalizeHostname } from '@/ee/lib/organizations/hostname'
 import { cutLastLineAt } from '@/lib/text-cuts'
-import { LOGO_MAX_BYTES } from '@/lib/workspace/logo-input'
+import { LOGO_ACCEPT, LOGO_MAX_BYTES } from '@/lib/workspace/logo-input'
 
 import type { BrandFields } from './types'
 
@@ -54,6 +54,7 @@ export function brandProblems(fields: BrandFields): Partial<Record<keyof BrandFi
     return problems
 }
 
+// The coworker and sign-in pictures of the Brand page. Its icon and full logo take LOGO_ACCEPT, a vector included.
 export const BRAND_IMAGE_ACCEPT = 'image/png,image/jpeg,image/webp'
 export const BRAND_ICON_MIN = 512
 
@@ -61,18 +62,35 @@ export type IconProblem = { kind: 'type' | 'notSquare' | 'tooSmall' | 'tooLarge'
 
 export function iconProblem(file: { type: string; size: number }, width: number, height: number): IconProblem | null {
     const problem = (kind: IconProblem['kind']) => ({ kind, width, height })
-    if (!BRAND_IMAGE_ACCEPT.split(',').includes(file.type)) return problem('type')
+    if (!LOGO_ACCEPT.split(',').includes(file.type)) return problem('type')
     if (file.size > LOGO_MAX_BYTES) return problem('tooLarge')
     if (width !== height) return problem('notSquare')
-    if (width < BRAND_ICON_MIN) return problem('tooSmall')
+    if (!isVector(file) && width < BRAND_ICON_MIN) return problem('tooSmall')
     return null
+}
+
+const isVector = (file: { type: string }) => file.type === 'image/svg+xml'
+
+// createImageBitmap reads no vector. An <img> does, and runs nothing it holds. A vector without a size of its
+// own may read as 0 × 0: a square then, which the server measures.
+async function measure(file: File): Promise<{ width: number; height: number }> {
+    if (!isVector(file)) return createImageBitmap(file)
+    const url = URL.createObjectURL(file)
+    try {
+        const image = new Image()
+        image.src = url
+        await image.decode()
+        return { width: image.naturalWidth, height: image.naturalHeight }
+    } finally {
+        URL.revokeObjectURL(url)
+    }
 }
 
 export async function readIcon(file: File): Promise<IconProblem | null> {
     const unread = iconProblem(file, BRAND_ICON_MIN, BRAND_ICON_MIN)
     if (unread) return unread
     try {
-        const { width, height } = await createImageBitmap(file)
+        const { width, height } = await measure(file)
         return iconProblem(file, width, height)
     } catch {
         return { kind: 'unreadable', width: 0, height: 0 }
@@ -80,7 +98,8 @@ export async function readIcon(file: File): Promise<IconProblem | null> {
 }
 
 // A coworker image is cut to its centred square by the server: only its kind and its weight matter.
-export function coworkerImageProblem(file: { type: string; size: number }): 'type' | 'tooLarge' | null {
-    if (!BRAND_IMAGE_ACCEPT.split(',').includes(file.type)) return 'type'
+// `accept`: what a full logo takes, kept whole and drawn from a vector too.
+export function coworkerImageProblem(file: { type: string; size: number }, accept: string = BRAND_IMAGE_ACCEPT): 'type' | 'tooLarge' | null {
+    if (!accept.split(',').includes(file.type)) return 'type'
     return file.size > LOGO_MAX_BYTES ? 'tooLarge' : null
 }

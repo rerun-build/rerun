@@ -343,7 +343,7 @@
             }
         },
         "iconProblems": {
-            "type": "请使用 PNG、JPEG 或 WebP 图片",
+            "type": "请使用 PNG、JPEG、SVG 或 WebP 图片",
             "notSquare": "此图片为 {width} × {height} px：必须是正方形",
             "tooSmall": "此图片宽 {width} px：需要 512 px 或更大",
             "tooLarge": "此图片超过 8 MB",

@@ -424,7 +424,7 @@
             }
         },
         "iconProblems": {
-            "type": "Use a PNG, JPEG or WebP image",
+            "type": "Use a PNG, JPEG, SVG or WebP image",
             "notSquare": "This image is {width} × {height} px: it has to be square",
             "tooSmall": "This image is {width} px wide: it takes 512 px or more",
             "tooLarge": "This image is larger than 8 MB",

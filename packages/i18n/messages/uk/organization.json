@@ -343,7 +343,7 @@
             }
         },
         "iconProblems": {
-            "type": "Використайте зображення PNG, JPEG або WebP",
+            "type": "Використайте зображення PNG, JPEG, SVG або WebP",
             "notSquare": "Це зображення {width} × {height} px: воно має бути квадратним",
             "tooSmall": "Ширина зображення {width} px: потрібно від 512 px",
             "tooLarge": "Це зображення більше за 8 МБ",

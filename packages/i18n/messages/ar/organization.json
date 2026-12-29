@@ -343,7 +343,7 @@
             }
         },
         "iconProblems": {
-            "type": "استخدم صورة PNG أو JPEG أو WebP",
+            "type": "استخدم صورة PNG أو JPEG أو SVG أو WebP",
             "notSquare": "أبعاد هذه الصورة {width} × {height} بكسل: يجب أن تكون مربعة",
             "tooSmall": "عرض هذه الصورة {width} بكسل: يلزم 512 بكسل أو أكثر",
             "tooLarge": "هذه الصورة أكبر من 8 ميغابايت",
