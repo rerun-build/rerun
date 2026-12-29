@@ -2,8 +2,10 @@ import 'server-only'
 
 import type { Database } from '@/app/api/database.types'
 import { ENTITLED_STATUSES, isSubscriptionEntitled } from '@/ee/lib/billing/entitlement'
-import { isLifetimePlan, isOrganizationPlan } from '@/ee/lib/billing/plans'
+import { arePaidAppsOffered, isLifetimePlan, isOrganizationPlan } from '@/ee/lib/billing/plans'
+import { isStoreOption, type StoreCreditProduct, type StoreOptionProduct } from '@/ee/lib/billing/store/catalog'
 import { STORE_WORKSPACE_COLUMNS, type StoreSubscriptionState } from '@/ee/lib/billing/store/subscription-state'
+import { isStoreSlotKind } from '@/lib/apps/slots-store'
 import { randomUuid } from '@/lib/random-uuid'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -76,16 +78,24 @@ export function planUnavailable(workspace: StoreWorkspace): Extract<StoreOfferUn
     return null
 }
 
-// The options run on a plan, whoever bills it: refused without one. A lifetime workspace buys its own on
-// the web, an organization's gets them from its organization.
-export function optionsRefusal(workspace: StoreWorkspace): Extract<StorePurchaseRefusal, 'not_sold' | 'expired'> | null {
-    if (isManaged(workspace) || workspace.is_sandbox || isLifetimePlan(workspace)) return 'not_sold'
+// The options run on a plan, whoever bills it: refused without one. A lifetime workspace buys the accounts
+// of its paid apps here and its machine and storage on the web, an organization's gets them all from its
+// organization.
+export function optionsRefusal(workspace: StoreWorkspace, kind: StoreOptionProduct['kind']): Extract<StorePurchaseRefusal, 'not_sold' | 'expired'> | null {
+    if (isManaged(workspace) || workspace.is_sandbox) return 'not_sold'
+    if (isLifetimePlan(workspace) && !(isStoreSlotKind(kind) && arePaidAppsOffered(workspace))) return 'not_sold'
     return isSubscriptionEntitled(workspace.subscription_status) ? null : 'expired'
 }
 
 // The credit an organization hands out is its own.
 export function creditRefusal(workspace: StoreWorkspace): Extract<StorePurchaseRefusal, 'not_sold'> | null {
     return isManaged(workspace) || workspace.is_sandbox ? 'not_sold' : null
+}
+
+// What the purchase of a product would be refused for. The app is only offered what passes: the store has
+// already charged by the time a purchase reaches the hub.
+export function productRefusal(workspace: StoreWorkspace, product: StoreCreditProduct | StoreOptionProduct): Extract<StorePurchaseRefusal, 'not_sold' | 'expired'> | null {
+    return isStoreOption(product) ? optionsRefusal(workspace, product.kind) : creditRefusal(workspace)
 }
 
 // Minted on the first visit of an admin and kept: every purchase from this workspace carries it,

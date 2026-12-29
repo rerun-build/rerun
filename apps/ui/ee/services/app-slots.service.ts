@@ -106,3 +106,12 @@ export function allowanceOf(state: SlotState, excludeConnectionId?: string): Con
         subscriberTrialAvailable: !state.lifetime && !state.organization && !state.storeBilled && !state.trialClaimed && !state.app?.trial_ends_at,
     })
 }
+
+// The slots subscription a lifetime workspace had set to end, when the account being connected needs it
+// to run on: the slots bought in the mobile app's store cover the accounts first, and what they cover
+// must not bill the web slot given back again. The account counts once, whether its row is open yet or not.
+export function slotsToKeep(state: SlotState, connectionId: string): Stripe.Subscription | null {
+    if (!state.lifetime || !state.subscription?.cancel_at_period_end) return null
+    const otherAccounts = state.holding.filter(connection => connection.id !== connectionId).length
+    return otherAccounts + 1 > state.storeSlots ? state.subscription : null
+}

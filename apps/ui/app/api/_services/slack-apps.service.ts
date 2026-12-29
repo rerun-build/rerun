@@ -6,7 +6,7 @@ import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { AuthorizationError, requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
 import { AppActionError, assertCanConnect, claimLoginAttempt, claimSubscriberTrial, ensureWorkspaceApp, openConnection } from '@/app/api/_services/apps.service'
-import { allowanceOf, readSlotState } from '@/ee/services/app-slots.service'
+import { allowanceOf, readSlotState, slotsToKeep } from '@/ee/services/app-slots.service'
 import { reportWorkspaceEvent } from '@/lib/apps/analytics'
 import { syncAppConnector, unbindConnection } from '@/lib/apps/bindings'
 import { updateConnection } from '@/lib/apps/connections'
@@ -254,7 +254,8 @@ async function settleSlackAuthorization(state: SlackOAuthState, code: string | n
             throw err
         }
         if (allowance === 'workspace_trial_slot' && slots.subscription) await addTrialSlot(slots.subscription, 'slack_slot', `trial-slot-${row.id}`)
-        if (slots.lifetime && slots.subscription?.cancel_at_period_end) await resumeLifetimeAddons(slots.subscription)
+        const kept = slotsToKeep(slots, row.id)
+        if (kept) await resumeLifetimeAddons(kept)
         await ensureWorkspaceApp(supabase, SLUG, state.workspaceId, trialEndsAt)
     }
 

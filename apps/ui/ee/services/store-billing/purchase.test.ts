@@ -1,4 +1,4 @@
-import { TRIAL_ACTIVE_AGENTS } from '@rerun/contracts'
+import { TRIAL_ACTIVE_AGENTS, storeProduct } from '@rerun/contracts'
 // Must stay the first import: it registers the mocks the modules imported below are bound to.
 import { DAY, NOW, adminOf, m, purchases, resetStoreMocks, row, useStoreDb, workspace } from './store-billing.harness'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -6,6 +6,7 @@ import { signAppleJws, unsignedXcodeJws } from '@/ee/test/apple-signing'
 import { TEST_ACCOUNT_TOKEN, appleConsumableTransaction, appleOption, appleTransaction } from '@/ee/test/apple-payloads'
 import { TEST_GOOGLE_ACCOUNT_TOKEN, googlePaidPurchase, googleProduct, googlePurchase } from '@/ee/test/google-payloads'
 import { recordStorePurchase } from './purchase'
+import { getStoreBilling } from './view'
 
 const at = (ms: number) => new Date(ms).toISOString()
 const apple = (transaction: object) => ({ store: 'apple' as const, jws: signAppleJws(transaction) })
@@ -164,6 +165,38 @@ describe('recordStorePurchase · the options', () => {
         expect(row(1).storage_packs).toBe(3)
     })
 
+    describe('of a lifetime workspace', () => {
+        const lifetime = { plan: 'lifetime', subscription_status: 'active' }
+        const oneStripeAccount = { status: 'active', items: { data: [{ id: 'si_1', quantity: 1, price: { id: 'price_linkedin_slot' } }] } }
+
+        it('gives it the account it paid for', async () => {
+            useStoreDb(mine(lifetime))
+            expect(await record(1, apple(appleOption('rerun.linkedin.1', {}, NOW.getTime())))).toEqual({ ok: true, productId: 'rerun.linkedin.1', kind: 'linkedin_slot' })
+            expect(purchases()).toEqual([expect.objectContaining({ workspace_id: 1, product_id: 'rerun.linkedin.1' })])
+            expect(m.retrieveStripeSubscription).not.toHaveBeenCalled()
+        })
+
+        it('keeps the accounts its add-ons subscription pays when the store level moves up', async () => {
+            useStoreDb(mine({ ...lifetime, stripe_addons_subscription_id: 'sub_addons' }))
+            m.retrieveStripeSubscription.mockResolvedValue(oneStripeAccount)
+            await record(1, apple(appleOption('rerun.linkedin.1', {}, NOW.getTime())))
+            expect(m.syncWorkspaceAppSlots).toHaveBeenLastCalledWith(expect.anything(), 1, expect.objectContaining({ linkedin_slot: 1 }), { periodAdvanced: false })
+            await record(1, apple(appleOption('rerun.linkedin.2', { transactionId: '3000000002' }, NOW.getTime())))
+            expect(m.retrieveStripeSubscription).toHaveBeenLastCalledWith('sub_addons')
+            expect(m.syncWorkspaceAppSlots).toHaveBeenLastCalledWith(expect.anything(), 1, expect.objectContaining({ linkedin_slot: 1 }), { periodAdvanced: true })
+        })
+
+        it.each([
+            ['a machine on the lifetime plan', lifetime, 'rerun.machine.medium'],
+            ['storage on the lifetime plan', lifetime, 'rerun.storage.1'],
+            ['an account on the restricted lifetime plan', { ...lifetime, plan: 'lifetime_restricted' }, 'rerun.linkedin.1'],
+        ])('refuses %s', async (_label, overrides, productId) => {
+            useStoreDb(mine(overrides))
+            expect(await record(1, apple(appleOption(productId, {}, NOW.getTime())))).toEqual({ ok: false, reason: 'not_sold' })
+            expect(purchases()).toEqual([])
+        })
+    })
+
     it('moves a Google option to the token of its new level', async () => {
         useStoreDb(workspace(1, { ...onApple, store_account_token: TEST_GOOGLE_ACCOUNT_TOKEN }))
         m.fetchGoogleSubscription.mockResolvedValueOnce(googlePaidPurchase({}, NOW.getTime(), 'rerun.whatsapp.1'))
@@ -210,6 +243,35 @@ describe('recordStorePurchase · the credit', () => {
     it('sells no credit to an organization’s workspace', async () => {
         useStoreDb(mine({ organization_id: 'org-1' }))
         expect(await record(1, apple(appleConsumableTransaction(undefined, {}, NOW.getTime())))).toEqual({ ok: false, reason: 'not_sold' })
+    })
+})
+
+// The store has charged by the time the hub answers: whatever the app is offered must be accepted.
+describe('recordStorePurchase · what getStoreBilling offers', () => {
+    const freshDb = useStoreDb
+
+    it.each([
+        ['without a plan', {}],
+        ['on a Stripe plan', onStripe],
+        ['on an App Store plan', onApple],
+        ['whose plan is over', { subscription_status: 'canceled' }],
+        ['on the lifetime plan', { plan: 'lifetime', subscription_status: 'active' }],
+        ['on the restricted lifetime plan', { plan: 'lifetime_restricted', subscription_status: 'active' }],
+        ['of an organization', { organization_id: 'org-1', subscription_status: 'active' }],
+        ['that is a sandbox', { is_sandbox: true }],
+    ])('is accepted from a workspace %s', async (_label, overrides) => {
+        vi.stubEnv('MOBILE_IOS_STORE_BILLING_BUILD', '120')
+        m.retrieveStripeSubscription.mockResolvedValue({ status: 'active', items: { data: [] } })
+        const request = new Request('https://app.rerun.build/api/v1/billing/store', { headers: { 'x-rerun-client': 'ios/1.4.0 (120)' } })
+        useStoreDb(mine(overrides))
+        const { productIds } = await getStoreBilling(request, adminOf(1), 'apple', NOW)
+        for (const productId of productIds) {
+            const kind = storeProduct(productId)!.kind
+            if (kind === 'plan') continue
+            freshDb(mine(overrides))
+            const transaction = kind === 'credit' ? appleConsumableTransaction(productId, {}, NOW.getTime()) : appleOption(productId, {}, NOW.getTime())
+            expect(await record(1, apple(transaction)), productId).toEqual({ ok: true, productId, kind })
+        }
     })
 })
 

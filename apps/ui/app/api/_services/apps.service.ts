@@ -41,7 +41,7 @@ import { readRegistry } from '@/lib/services/registry'
 import { appUrl } from '@/lib/app-url'
 import { AppError, type ErrorCode, type ErrorParams } from '@/lib/i18n/action-error'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { allowanceOf, readSlotState, type SlotState } from '@/ee/services/app-slots.service'
+import { allowanceOf, readSlotState, slotsToKeep, type SlotState } from '@/ee/services/app-slots.service'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 type Client = SupabaseClient<Database>
@@ -394,12 +394,12 @@ export async function readSlotClaim(supabase: Client, workspaceId: number, slug:
     return { state, allowance: allowanceOf(state, excludeConnectionId) }
 }
 
-// Puts a new account into its slot: its trial claimed or a trial slot added on Stripe, the slots of a
-// lifetime workspace that were set to end kept, the app active. Returns when the account's trial ends.
+// Puts a new account into its slot, billed or on trial, and turns the app on. Returns when its trial ends.
 export async function takeSlot(supabase: Client, slug: AppSlug, { state, allowance }: SlotClaim, connectionId: string, memberId: string): Promise<string | null> {
     const trialEndsAt = allowance === 'subscriber_trial' ? await claimSubscriberTrial(supabase, slug, state.workspaceId, memberId) : null
     if (allowance === 'workspace_trial_slot' && state.subscription) await addTrialSlot(state.subscription, appDefinition(slug).addonKey, `trial-slot-${connectionId}`)
-    if (state.lifetime && state.subscription?.cancel_at_period_end) await resumeLifetimeAddons(state.subscription)
+    const kept = slotsToKeep(state, connectionId)
+    if (kept) await resumeLifetimeAddons(kept)
     await ensureWorkspaceApp(supabase, slug, state.workspaceId, trialEndsAt)
     return trialEndsAt
 }

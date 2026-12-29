@@ -12,7 +12,7 @@ import { deleteAccount, submitCheckpoint } from '@/lib/apps/linkup/client'
 import { dropWakeTrigger, syncAppConnector, unbindAccount } from '@/lib/apps/bindings'
 import { createTrigger } from '@/lib/engine/client'
 import { addPaidSlot } from '@/lib/apps/stripe-slots'
-import { addAppSlot, attachAgentToConnection, detachAgentFromConnection, getAgentAppAccounts, getAppsOverview, removeAppSlot, setAgentWakeEvents, submitAppCheckpoint } from './apps.service'
+import { addAppSlot, attachAgentToConnection, detachAgentFromConnection, getAgentAppAccounts, getAppsOverview, removeAppSlot, setAgentWakeEvents, submitAppCheckpoint, takeSlot, type SlotClaim } from './apps.service'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_auth/access', () => ({ assertAgentInWorkspace: vi.fn(), actorFromContext: vi.fn(), can: vi.fn(), visibleSpaceIds: vi.fn() }))
@@ -256,6 +256,38 @@ describe('slots of a lifetime workspace', () => {
 
         await expect(removeAppSlot('linkedin')).rejects.toMatchObject({ code: 'appSlotInUse' })
         expect(removeLifetimeAddonSlot).not.toHaveBeenCalled()
+    })
+})
+
+// A web slot given back stays on the subscription until the renewal: an account connected before then
+// brings it back only when no slot bought in the mobile app's store holds that account (RER-1847).
+describe('an account connected while the slots subscription of a lifetime workspace is set to end', () => {
+    const ending = slotsSubscription('active', 1, { cancel_at_period_end: true })
+    const account = (id: string, status = 'connected') => ({ id, status, pause_reason: null })
+
+    beforeEach(() => useWorkspace({ ...LIFETIME, stripe_addons_subscription_id: 'sub_addons' }))
+
+    async function connect(state: Pick<SlotClaim['state'], 'storeSlots' | 'holding'>) {
+        const claim = { allowance: 'free_slot', state: { workspaceId: 7, lifetime: true, subscription: ending, ...state } } as unknown as SlotClaim
+        await takeSlot(supabase.client as never, 'linkedin', claim, 'conn-new', 'member-1')
+    }
+
+    it.each([
+        ['is in the holding already', [account('conn-new', 'connecting')]],
+        ['is not open yet', []],
+    ])('leaves the web slot given back when the store holds the account, whose row %s', async (_label, holding) => {
+        await connect({ storeSlots: 1, holding })
+        expect(resumeLifetimeAddons).not.toHaveBeenCalled()
+    })
+
+    it('keeps the web slot when the store sold none', async () => {
+        await connect({ storeSlots: 0, holding: [account('conn-new', 'connecting')] })
+        expect(resumeLifetimeAddons).toHaveBeenCalledExactlyOnceWith(ending)
+    })
+
+    it('keeps the web slot when the store’s are all taken by other accounts', async () => {
+        await connect({ storeSlots: 1, holding: [account('conn-old'), account('conn-new', 'connecting')] })
+        expect(resumeLifetimeAddons).toHaveBeenCalledExactlyOnceWith(ending)
     })
 })
 

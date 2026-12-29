@@ -1,6 +1,7 @@
 // Must stay the first import: it registers the mocks the modules imported below are bound to.
 import { DAY, NOW, adminOf, m, resetStoreMocks, row, useStoreDb, workspace } from './store-billing.harness'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { storeProduct } from '@rerun/contracts'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { getStoreBilling } from './view'
 
@@ -49,6 +50,32 @@ describe('getStoreBilling', () => {
         const view = await read()
         expect(view.plan).toMatchObject({ offer: 'none', reason })
         expect(view.productIds).not.toContain('rerun.pro.monthly')
+    })
+
+    const kindsSold = async () => [...new Set((await read()).productIds.map(id => storeProduct(id)?.kind))]
+
+    it('sells a lifetime workspace the accounts of its paid apps and credit, its machine and storage staying on the web', async () => {
+        useStoreDb(workspace(1, { plan: 'lifetime', subscription_status: 'active' }))
+        const kinds = await kindsSold()
+        expect(kinds).toEqual(expect.arrayContaining(['linkedin_slot', 'whatsapp_slot', 'credit']))
+        expect(kinds).not.toContain('machine')
+        expect(kinds).not.toContain('storage')
+    })
+
+    it('sells the restricted lifetime plan credit alone, it has no paid apps', async () => {
+        useStoreDb(workspace(1, { plan: 'lifetime_restricted', subscription_status: 'active' }))
+        expect(await kindsSold()).toEqual(['credit'])
+    })
+
+    it('sells no option to a workspace whose plan is over, which the purchase would refuse', async () => {
+        useStoreDb(workspace(1, { subscription_status: 'canceled', trial_ends_at: '2026-10-01T00:00:00.000Z' }))
+        expect(await kindsSold()).toEqual(['plan', 'credit'])
+    })
+
+    it('sells every option on a running plan, whoever bills it', async () => {
+        useStoreDb(workspace(1, { billing_provider: 'stripe', stripe_subscription_id: 'sub_1', subscription_status: 'active' }))
+        const kinds = await kindsSold()
+        expect(kinds).toEqual(expect.arrayContaining(['linkedin_slot', 'whatsapp_slot', 'machine', 'storage', 'credit']))
     })
 
     it('says what the store bills and what the workspace holds', async () => {

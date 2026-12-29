@@ -7,11 +7,12 @@ import type { MachineColumns } from '@/ee/lib/billing/plan-items'
 import { INCLUDED_MACHINE_SIZE, ZERO_QUANTITIES, type AddonQuantities, type MachineSize } from '@/ee/lib/billing/plans'
 import { storeOptionMachineColumns, storeOptionTotals, withStoreOptions } from '@/ee/lib/billing/store/options'
 import { machineOfItems, quantitiesFromItems, stripe } from '@/ee/lib/billing/stripe'
+import { isStoreSlotKind } from '@/lib/apps/slots-store'
 import { syncWorkspaceAppSlots } from '@/lib/apps/slots-sync'
 import { slotSubscriptionId } from '@/lib/apps/stripe-slots'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { applyMachineSize } from '@rerun/cloud/engines'
-import { STORE_SLOT_KINDS, type StoreProductKind } from '@rerun/contracts'
+import type { StoreProductKind } from '@rerun/contracts'
 import type { StoreWorkspace } from './workspace'
 
 type WorkspaceUpdate = Database['public']['Tables']['workspaces']['Update']
@@ -47,7 +48,7 @@ export function storePlanMachineColumns(workspaceId: number, now: Date): Promise
 export async function applyStoreOptionEffects(workspace: StoreWorkspace, kind: StoreProductKind, { ended }: { ended: boolean }, now: Date): Promise<void> {
     const supabase = createServiceRoleClient()
     const billed = await stripeOptions(workspace)
-    if ((STORE_SLOT_KINDS as readonly string[]).includes(kind)) {
+    if (isStoreSlotKind(kind)) {
         await syncWorkspaceAppSlots(supabase, workspace.id, billed.quantities, { periodAdvanced: ended })
         return
     }

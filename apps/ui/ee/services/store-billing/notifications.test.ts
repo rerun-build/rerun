@@ -83,6 +83,15 @@ describe('handleAppleNotification · the options and packs', () => {
         expect(m.syncWorkspaceAppSlots).toHaveBeenLastCalledWith(expect.anything(), 1, expect.anything(), { periodAdvanced: true })
     })
 
+    it('keeps the accounts a lifetime workspace pays on the web when its store option lapses (EXPIRED)', async () => {
+        useStoreDb(mine({ plan: 'lifetime', subscription_status: 'active', stripe_addons_subscription_id: 'sub_addons' }))
+        m.retrieveStripeSubscription.mockResolvedValue({ status: 'active', items: { data: [{ id: 'si_1', quantity: 1, price: { id: 'price_linkedin_slot' } }] } })
+        const option = appleOption('rerun.linkedin.1', { expiresDate: NOW.getTime() + DAY }, NOW.getTime())
+        await recordStorePurchase(adminOf(1), { store: 'apple', jws: signAppleJws(option) }, NOW)
+        expect(await notify('EXPIRED', option, 'VOLUNTARY', undefined, new Date(NOW.getTime() + 2 * DAY))).toBe('applied')
+        expect(m.syncWorkspaceAppSlots).toHaveBeenLastCalledWith(expect.anything(), 1, expect.objectContaining({ linkedin_slot: 1 }), { periodAdvanced: true })
+    })
+
     it('lets an option lapse (EXPIRED)', async () => {
         useStoreDb(mine(onPlan))
         const option = appleOption('rerun.machine.medium', { expiresDate: NOW.getTime() + DAY }, NOW.getTime())

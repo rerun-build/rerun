@@ -1,12 +1,16 @@
 // No 'server-only': the slot sync runs from Trigger.dev too.
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { STORE_SLOT_KINDS, storeProduct, type AddonKey, type StoreProduct, type StoreSlotKind } from '@rerun/contracts'
+import { STORE_SLOT_KINDS, storeProduct, type AddonKey, type StoreProduct, type StoreProductKind, type StoreSlotKind } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { selectMany } from '@/supabase/supabase-helpers'
 
 type Client = SupabaseClient<Database>
 
 const OPTION_KINDS = [...STORE_SLOT_KINDS, 'machine', 'storage'] as const
+
+export function isStoreSlotKind(kind: StoreProductKind): kind is StoreSlotKind {
+    return (STORE_SLOT_KINDS as readonly StoreProductKind[]).includes(kind)
+}
 
 // The options a workspace holds through the mobile app's store (App Store, Google Play), whoever
 // bills its plan: a row of store_purchases still in its period and never refunded. A self-hosted

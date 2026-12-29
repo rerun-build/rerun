@@ -16,8 +16,10 @@ import { addCoworkerToSlack, connectSlackWorkspace, finishSlackAuthorization, re
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 // The state of the paid slots lives under ee/, which this public test does not import: its mocks are held here.
-const slots = vi.hoisted(() => ({ readSlotState: vi.fn(), allowanceOf: vi.fn() }))
+const slots = vi.hoisted(() => ({ readSlotState: vi.fn(), allowanceOf: vi.fn(), slotsToKeep: vi.fn() }))
 vi.mock('@/ee/services/app-slots.service', () => slots)
+const lifetimeAddons = vi.hoisted(() => ({ resumeLifetimeAddons: vi.fn() }))
+vi.mock('@/ee/services/lifetime-addons.service', () => lifetimeAddons)
 vi.mock('@/app/api/_auth/permissions', () => ({ assertPermissionOnAgent: vi.fn() }))
 vi.mock('@/app/api/_auth/ownership', () => ({ AuthorizationError: class AuthorizationError extends Error {}, requireWorkspaceContext: vi.fn() }))
 vi.mock('@/app/api/_services/apps.service', async importOriginal => ({
@@ -32,7 +34,6 @@ vi.mock('@/app/api/_services/services.service', () => ({ installService: vi.fn(a
 vi.mock('@/lib/apps/bindings', () => ({ syncAppConnector: vi.fn(async () => 1), unbindConnection: vi.fn() }))
 vi.mock('@/lib/apps/analytics', () => ({ reportWorkspaceEvent: vi.fn() }))
 vi.mock('@/lib/apps/stripe-slots', () => ({ addTrialSlot: vi.fn() }))
-vi.mock('@/ee/services/lifetime-addons.service', () => ({ resumeLifetimeAddons: vi.fn() }))
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: vi.fn(async () => ({ name: 'Rerun' })), workspaceStableUrl: vi.fn(async () => null) }))
 vi.mock('@/lib/apps/slack/icon-request', () => ({ requestSlackIcon: vi.fn() }))
 vi.mock('@/lib/apps/slack/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/apps/slack/client')>()), createApp: vi.fn(), exchangeOAuthCode: vi.fn(), revokeToken: vi.fn(async () => {}), updateApp: vi.fn() }))
@@ -61,6 +62,7 @@ beforeEach(() => {
     vi.mocked(assertPermissionOnAgent).mockImplementation(async agentId => ({ agent: { id: agentId, kind: 'coworker', engine_agent_id: 'eng-1' } }) as never)
     slots.readSlotState.mockResolvedValue({ subscription: null, lifetime: false } as never)
     slots.allowanceOf.mockReturnValue('free_slot')
+    slots.slotsToKeep.mockReturnValue(null)
     vi.mocked(freshConfigToken).mockResolvedValue('xoxe.xoxp-config')
 })
 
@@ -243,6 +245,20 @@ describe('finishSlackAuthorization', () => {
         slots.allowanceOf.mockReturnValue('buy_slot')
         await expect(finishSlackAuthorization({ state, code: 'code-1', error: null, origin: RERUN })).resolves.toMatchObject({ status: 'refused', code: 'slackSlotsTaken' })
         expect(revokeToken).toHaveBeenCalledWith('xoxb-1')
+    })
+
+    it('runs the slots subscription set to end on only when the coworker needs it', async () => {
+        const ending = { id: 'sub_addons', cancel_at_period_end: true }
+        vi.mocked(exchangeOAuthCode).mockResolvedValue(grant)
+        slots.readSlotState.mockResolvedValue({ subscription: ending, lifetime: true } as never)
+
+        await finishSlackAuthorization({ state: allowing(), code: 'code-1', error: null, origin: RERUN })
+        expect(slots.slotsToKeep).toHaveBeenCalledWith(expect.objectContaining({ subscription: ending }), 'c1')
+        expect(lifetimeAddons.resumeLifetimeAddons).not.toHaveBeenCalled()
+
+        slots.slotsToKeep.mockReturnValue(ending)
+        await finishSlackAuthorization({ state: allowing(), code: 'code-1', error: null, origin: RERUN })
+        expect(lifetimeAddons.resumeLifetimeAddons).toHaveBeenCalledExactlyOnceWith(ending)
     })
 
     it('trades the code on the address Slack came back to, the default one of an agency included', async () => {

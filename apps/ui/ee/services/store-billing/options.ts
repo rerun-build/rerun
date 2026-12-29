@@ -123,7 +123,7 @@ export async function recordOptionPurchase(workspaceId: number, product: StoreOp
     const row = found && holder && found.workspace_id !== holder.id ? null : found
     if (holder && holder.id !== workspaceId) {
         // Turned away there: the caller hears why, and the store is not told it was delivered.
-        const refusal = row ? null : optionsRefusal(holder)
+        const refusal = row ? null : optionsRefusal(holder, product.kind)
         if (refusal) return { ok: false, reason: refusal }
         await applyOptionState(holder, product, state, movedTo(found, holder), now)
         return { ok: false, reason: 'linked_elsewhere', applied: true }
@@ -132,7 +132,7 @@ export async function recordOptionPurchase(workspaceId: number, product: StoreOp
     const workspace = holder ?? (await loadStoreWorkspace({ id: workspaceId }))
     if (!workspace) return { ok: false, reason: 'not_sold' }
     if (!row) {
-        const refusal = optionsRefusal(workspace)
+        const refusal = optionsRefusal(workspace, product.kind)
         if (refusal) return { ok: false, reason: refusal }
         if (!optionRuns(state, now)) return { ok: false, reason: 'expired' }
     }
@@ -145,7 +145,7 @@ export async function applyStoreOption(product: StoreOptionProduct, state: Store
     const workspace = await optionHolder(found, state, now)
     if (!workspace) return 'unknown'
     const moved = !!found && found.workspace_id !== workspace.id
-    if ((!found || moved) && optionsRefusal(workspace)) return 'conflict'
+    if ((!found || moved) && optionsRefusal(workspace, product.kind)) return 'conflict'
     await applyOptionState(workspace, product, state, movedTo(found, workspace), now)
     return 'applied'
 }

@@ -94,7 +94,7 @@ export const storeBillingSchema = z.object({
     sold: z.boolean(),
     // An admin of a workspace that may buy: null when nothing can be bought.
     accountToken: z.uuid().nullable(),
-    // The ids the app asks its store for: every product, the plan's included only when it may be bought.
+    // The ids the app asks its store for: only what the hub would accept from this workspace.
     productIds: z.array(z.string()),
     plan: z.object({
         // `trial`: the monthly plan with its free days; `buy`: the plan without; `none`: not for sale here.

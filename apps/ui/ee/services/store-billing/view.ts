@@ -12,8 +12,8 @@ import { getWorkspaceBudget, remainingMicros } from '@/ee/services/rerunBudget.s
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany } from '@/supabase/supabase-helpers'
 import { BILLING_ENABLED } from '@rerun/cloud/billing'
-import { isStoreProvider, notSoldStoreBilling, type BillingProvider, type StoreBilling, type StoreOfferUnavailableReason, type StoreProvider } from '@rerun/contracts'
-import { creditRefusal, loadStoreWorkspace, mintAccountToken, planConflict, planUnavailable, type StoreWorkspace } from './workspace'
+import { isStoreProvider, notSoldStoreBilling, storeProduct, type BillingProvider, type StoreBilling, type StoreOfferUnavailableReason, type StoreProvider } from '@rerun/contracts'
+import { creditRefusal, loadStoreWorkspace, mintAccountToken, planConflict, planUnavailable, productRefusal, type StoreWorkspace } from './workspace'
 
 function planOfferRefusal(ctx: WorkspaceContext, workspace: StoreWorkspace, provider: StoreProvider, sold: boolean): StoreOfferUnavailableReason | null {
     if (!sold) return 'not_sold'
@@ -22,6 +22,13 @@ function planOfferRefusal(ctx: WorkspaceContext, workspace: StoreWorkspace, prov
     if (!contextCan(ctx, 'workspace.billing')) return 'member'
     if (isSubscriptionEntitled(workspace.subscription_status) && workspace.billing_provider === provider) return 'subscribed'
     return planConflict(workspace, provider, null)
+}
+
+function productIdsFor(workspace: StoreWorkspace, { withPlan }: { withPlan: boolean }): string[] {
+    return storeProductIds({ withPlan }).filter(id => {
+        const product = storeProduct(id)
+        return !!product && (product.kind === 'plan' || !productRefusal(workspace, product))
+    })
 }
 
 function billedBy(workspace: StoreWorkspace): BillingProvider | null {
@@ -65,7 +72,7 @@ export async function getStoreBilling(req: Request, ctx: WorkspaceContext, provi
         provider,
         sold,
         accountToken: buys ? (row.store_account_token ?? (await mintAccountToken(row.id))) : null,
-        productIds: sold ? storeProductIds({ withPlan: !refusal }) : [],
+        productIds: sold ? productIdsFor(row, { withPlan: !refusal }) : [],
         plan: {
             offer: refusal ? 'none' : row.trial_ends_at ? 'buy' : 'trial',
             reason: refusal,
