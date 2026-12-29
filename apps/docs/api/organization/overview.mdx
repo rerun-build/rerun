@@ -176,6 +176,30 @@ Members and invitations answer `roleId` and `roleName` next to `role`, which rea
 
 `GET /workspaces/{workspaceId}/models` reads the models of one workspace: `settings` (`null` while it follows your Models page, else `allowed`, `defaultModel` and `monthlyCapUsd`), the last 4 characters of its own key and what it spent on a key this month. `PUT /workspaces/{workspaceId}/models` changes them, an owner key only: `settings: null` puts it back on your Models page, `key` gives it its own OpenRouter key or removes it with `null`. A new default model is set on the workspace's machine first: if the machine does not answer, nothing changes and you try again. `models` on [Create a workspace](/api/organization/provision) sets them from the start. See [Models](/organizations#models).
 
+### Your own endpoint in a workspace
+
+`POST /workspaces/{workspaceId}/ai-connections` adds your own OpenAI-compatible server to one workspace, an owner key only. It shows in the workspace's AI providers as a **Custom endpoint**, under the `name` you give it.
+
+```bash
+curl https://app.rerun.build/api/organization/v1/workspaces/4211/ai-connections \
+  -H "Authorization: Bearer rko_your_key" \
+  -H "Content-Type: application/json" \
+  -d '{ "name": "Acme models", "baseUrl": "https://models.example.com/v1", "apiKey": "the-key-of-this-client" }'
+```
+
+- The workspace's machine calls the address first. One that does not answer, or refuses the key, answers `422` with the reason, and adds nothing.
+- `models` picks up to 10 models to switch on, the default one first; only that first one is tried. Without it, the first 10 your server lists are on.
+- `headers` go with every request, for a server behind a gateway.
+- Every coworker without a model of its own runs on it from then on. Send `"makeDefault": false` to leave the default as it is.
+- `isDefault: false` when you asked for the default means the connection is there but the default did not change: set it with the workspace tool [`set_default_model`](/api/tools/agents#set_default_model).
+- Each call adds a connection. After a timeout, read [`list_ai_connections`](/api/tools/agents#list_ai_connections) before you send it again.
+
+`PUT /workspaces/{workspaceId}/ai-connections/{connectionId}/key` replaces its key. The new one is stored without a call to your server: revoke the old one once a coworker answered on the new one. `DELETE /workspaces/{workspaceId}/ai-connections/{connectionId}?confirm=true` removes the connection and its key; `released` lists what went back to the workspace's default. Both only touch custom endpoints, never an account your client signed in to.
+
+<Warning>
+Create one key per client on your server. Neither the app nor the API ever shows the key, but it is stored on the workspace's machine, where a coworker that runs commands could read it. Someone who can open AI providers in the workspace can also change the address the key is sent to. With a key per client, you limit what each one spends and revoke it alone. To close AI providers to your clients, see [Access](/organizations#access).
+</Warning>
+
 ## A suspended organization
 
 While your organization is suspended, the API still reads: your workspaces, their usage, your credit. Every change answers `403` with `organization_suspended`, until the organization subscribes again. Your keys keep reading meanwhile: an owner can still revoke one in the console. See [When an organization is suspended](/organizations#when-an-organization-is-suspended).
@@ -197,6 +221,7 @@ Events are delivered, retried and signed as for a workspace, with the secret `PO
 | --- | --- |
 | Organization | [Get organization](/api/organization/reference/organization/get-organization), [Update organization brand](/api/organization/reference/organization/update-organization-brand), [list coworker images](/api/organization/reference/organization/list-coworker-images), [add](/api/organization/reference/organization/add-coworker-image), [rename](/api/organization/reference/organization/rename-coworker-image), [remove](/api/organization/reference/organization/remove-coworker-image), [set the Chief of Staff image](/api/organization/reference/organization/set-chief-of-staff-image) |
 | Workspaces | [List](/api/organization/reference/workspaces/list-workspaces), [list regions](/api/organization/reference/workspaces/list-regions), [create](/api/organization/reference/workspaces/create-workspace), [get](/api/organization/reference/workspaces/get-workspace), [update](/api/organization/reference/workspaces/update-workspace), [archive](/api/organization/reference/workspaces/archive-workspace), [restore](/api/organization/reference/workspaces/restore-workspace), [resize](/api/organization/reference/workspaces/resize-workspace), [delete](/api/organization/reference/workspaces/delete-workspace) |
+| Models | [Get](/api/organization/reference/models/get-models), [update](/api/organization/reference/models/update-models), [get those of a workspace](/api/organization/reference/models/get-workspace-models), [update them](/api/organization/reference/models/update-workspace-models), [add an AI connection](/api/organization/reference/models/add-workspace-ai-connection), [replace its key](/api/organization/reference/models/replace-workspace-ai-connection-key), [delete it](/api/organization/reference/models/delete-workspace-ai-connection) |
 | Members | [List](/api/organization/reference/members/list-workspace-members), [add](/api/organization/reference/members/add-workspace-member), [update](/api/organization/reference/members/update-workspace-member), [remove](/api/organization/reference/members/remove-workspace-member), [resend an invitation](/api/organization/reference/members/resend-workspace-invitation), [revoke an invitation](/api/organization/reference/members/revoke-workspace-invitation) |
 | Boxes | [List](/api/organization/reference/boxes/list-boxes), [create](/api/organization/reference/boxes/create-boxes), [rename](/api/organization/reference/boxes/rename-box), [delete](/api/organization/reference/boxes/delete-box), [list access](/api/organization/reference/boxes/list-box-members), [set access](/api/organization/reference/boxes/set-box-member-access) |
 | Coworkers | [List](/api/organization/reference/coworkers/list-coworkers), [get](/api/organization/reference/coworkers/get-coworker), [create](/api/organization/reference/coworkers/create-coworker), [update](/api/organization/reference/coworkers/update-coworker), [delete](/api/organization/reference/coworkers/delete-coworker) |
