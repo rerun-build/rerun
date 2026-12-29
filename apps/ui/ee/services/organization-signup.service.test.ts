@@ -232,7 +232,7 @@ describe('opening an organization on its free trial', () => {
         expect(await signup.deliverOrganizationCheckout(trialSession())).toEqual({ organizationId: opened()!.id, ownerUserId: STRANGER })
         expect(opened()).toMatchObject({ max_workspaces: 1, subscription_status: 'trialing', trial_ends_at: new Date(TRIAL_END * 1000).toISOString(), trial_card_fingerprint: 'fp_new' })
         expect(mocks.announce).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ workspaces: 12, trial: true }))
-        expect(mocks.sendEmail).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ kind: 'trialStarted', workspaces: 12, amountLabel: expect.stringContaining('177'), trialDays: 5, locale: 'fr' }))
+        expect(mocks.sendEmail).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ kind: 'trialStarted', workspaces: 12, amountLabel: expect.stringContaining('225,60'), trialDays: 5, locale: 'fr' }))
     })
 
     it('opens it once when the webhook and the browser deliver it together, and never takes it for a second trial', async () => {

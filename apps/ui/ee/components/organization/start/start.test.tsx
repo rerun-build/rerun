@@ -49,7 +49,7 @@ const { StartDoneScreen, StartDoneView, StartScreen } = await import('./StartScr
 
 mountsConsoleView()
 const input = (id: string) => document.getElementById(id) as HTMLInputElement
-// A stop of the bar reads its count, then its price: `10$15`.
+// A stop of the bar reads its count, then its price: `10$19`.
 const stop = (count: number) => buttons().find(candidate => new RegExp(`^${count}\\D`).test(candidate.textContent ?? ''))
 const slider = () => document.querySelector('[role="slider"]')!
 const submitForm = () => act(async () => (document.getElementById('white-label-start') as HTMLFormElement).requestSubmit())
@@ -90,7 +90,7 @@ describe('the white label sign-up', () => {
                     email="founder@studio.test"
                     closeHref="/"
                     payment={<div data-payment />}
-                    charge={{ todayCents: 15000, nextCents: 15000, trialEnd: null }}
+                    charge={{ todayCents: 19000, nextCents: 19000, trialEnd: null }}
                     onContinue={onContinue}
                     onAcceptTerms={onAcceptTerms}
                     onStart={onStart}
@@ -102,12 +102,12 @@ describe('the white label sign-up', () => {
 
     it('prices every workspace at the total, as the count moves', async () => {
         await start().rendered
-        expect(text()).toContain('$15')
-        expect(text()).toContain('$150')
+        expect(text()).toContain('$19')
+        expect(text()).toContain('$190')
         expect(text()).not.toContain('Talk to our team')
         await act(async () => stop(60)!.click())
         expect(slider().getAttribute('aria-valuetext')).toBe('60 workspaces')
-        expect(text()).toContain('$600')
+        expect(text()).toContain('$840')
         expect(text()).toContain('Talk to our team')
         expect(button('One workspace more')!.disabled).toBe(true)
         await act(async () => button('One workspace less')!.click())
@@ -128,7 +128,7 @@ describe('the white label sign-up', () => {
         vi.useFakeTimers()
         await start().rendered
         expect(text()).toContain('nordlys-studio.rerun.work')
-        expect(text()).toContain('You save $50 a month')
+        expect(text()).toContain('You save $10 a month')
         expect(text()).toContain('Our clients think we built it.')
         expect(text()).toContain('Founder · Lane Studio')
         await act(async () => type(input('white-label-name'), 'Atelier Bleu'))
@@ -159,7 +159,7 @@ describe('the white label sign-up', () => {
         expect(text()).toContain('nordlys.rerun.work · 10 workspaces')
         expect(text()).toContain('Cancel anytime')
         expect(text()).toContain('No charge today')
-        expect(text()).toMatch(/Free until .+, then \$150 a month\./)
+        expect(text()).toMatch(/Free until .+, then \$190 a month\./)
         expect(ctas('Start my free trial').every(candidate => candidate.disabled)).toBe(true)
 
         await tickTerms()
@@ -176,7 +176,7 @@ describe('the white label sign-up', () => {
         await act(async () => vi.advanceTimersByTimeAsync(400))
         await continueToPayment()
         await tickTerms()
-        expect(text()).toContain('$150 today, then every month.')
+        expect(text()).toContain('$190 today, then every month.')
         expect(text()).toContain('Cancel anytime')
         expect(text()).not.toContain('No charge today')
         expect(ctas('Subscribe').every(candidate => candidate.disabled)).toBe(true)
@@ -246,7 +246,7 @@ describe('the white label sign-up', () => {
         await act(async () => vi.advanceTimersByTimeAsync(400))
         await continueToPayment()
         expect(ctas('Subscribe').length).toBeGreaterThan(0)
-        expect(text()).toContain('$150 today, then every month.')
+        expect(text()).toContain('$190 today, then every month.')
     })
 
     it('says a card that had its trial charged nothing, and leads to subscribing', async () => {

@@ -1,19 +1,19 @@
 // The white label's price, per client workspace and per month, read by the landing, the app and the
 // script that writes it into Stripe. Every workspace pays the price the agency's count reaches:
-// $1 less per workspace from $20 at 5 to $15 at 10, then 10 cents less per workspace down to $10 from
-// 60 on (RER-434). Billed in USD before tax, monthly only. An agency that subscribed on an older grid
-// keeps it (`tieredWorkspaceCents`).
+// 20 cents less per workspace from $20 at 5 to $19 at 10, then 10 cents less per workspace down to $14
+// from 60 on, so each stop of the slider is $1 below the one before (RER-1833). Billed in USD before
+// tax, monthly only. An agency that subscribed on an older grid keeps it (`tieredWorkspaceCents`).
 export const WHITE_LABEL_MIN_WORKSPACES = 5
 
 // Bought alone up to here; beyond it, the agency talks to the team first.
 export const WHITE_LABEL_SELF_SERVE_MAX = 60
 
 const FROM_CENTS = 2000
-const FIRST_STEP_CENTS = 100
+const FIRST_STEP_CENTS = 20
 const BREAK_AT = 10
 const BREAK_CENTS = FROM_CENTS - (BREAK_AT - WHITE_LABEL_MIN_WORKSPACES) * FIRST_STEP_CENTS
 const SECOND_STEP_CENTS = 10
-const FLOOR_CENTS = 1000
+const FLOOR_CENTS = 1400
 
 // The rule in words' numbers, for the copy that tells it (the landing's FAQ and calculator).
 export const WHITE_LABEL_PRICE_RULE = {

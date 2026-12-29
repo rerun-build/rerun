@@ -365,7 +365,7 @@ describe('changing how many workspaces it pays for', () => {
 
     it('quotes a raise with what Stripe charges now, and a cut with the next month', async () => {
         mocks.stripe.invoices.createPreview.mockResolvedValue({ amount_due: 2_345, total: 2_345 })
-        expect(await billing.quoteOrganizationSeats(ctx(), 12)).toMatchObject({ direction: 'up', dueNowCents: 2_345, nextMonthlyCents: 12 * 1480 })
+        expect(await billing.quoteOrganizationSeats(ctx(), 12)).toMatchObject({ direction: 'up', dueNowCents: 2_345, nextMonthlyCents: 12 * 1880 })
         expect(await billing.quoteOrganizationSeats(ctx(), 5)).toMatchObject({ direction: 'down', dueNowCents: 0, nextMonthlyCents: 10_000 })
     })
 })
@@ -379,7 +379,7 @@ describe('the console’s Billing', () => {
     it('counts the price of every workspace at the total, and when an ended one is deleted', async () => {
         open(paidOrganization({ ended_at: '2026-12-01T00:00:00.000Z', subscription_status: 'canceled' }))
         mocks.stripe.subscriptions.retrieve.mockResolvedValue(subscription({ status: 'canceled' }))
-        expect(await billing.loadOrganizationBilling(ctx())).toMatchObject({ mode: 'stripe', status: 'ended', seats: 10, activeWorkspaces: 1, workspaceCents: 1500, monthlyCents: 15_000, deletionAt: '2027-03-01T00:00:00.000Z', heldByRerun: false })
+        expect(await billing.loadOrganizationBilling(ctx())).toMatchObject({ mode: 'stripe', status: 'ended', seats: 10, activeWorkspaces: 1, workspaceCents: 1900, monthlyCents: 19_000, deletionAt: '2027-03-01T00:00:00.000Z', heldByRerun: false })
     })
 
     it('says no amount rather than the formula when Stripe does not tell its price', async () => {
