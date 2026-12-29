@@ -1,6 +1,7 @@
 'use client'
 
 import { getServiceDetailsAction, installServiceAction, markServiceAuthorizedAction, resetServiceConnectionAction } from '@/app/api/_actions/services.actions'
+import { attachVaultEntryAction } from '@/app/api/_actions/vault.actions'
 import { createContext, useContext } from 'react'
 
 export type ServiceSetupDriver = {
@@ -8,6 +9,7 @@ export type ServiceSetupDriver = {
     install: typeof installServiceAction
     markAuthorized: typeof markServiceAuthorizedAction
     reset: typeof resetServiceConnectionAction
+    attachVault: typeof attachVaultEntryAction
 }
 
 const SERVER_DRIVER: ServiceSetupDriver = {
@@ -15,6 +17,7 @@ const SERVER_DRIVER: ServiceSetupDriver = {
     install: installServiceAction,
     markAuthorized: markServiceAuthorizedAction,
     reset: resetServiceConnectionAction,
+    attachVault: attachVaultEntryAction,
 }
 
 const ServiceSetupDriverContext = createContext<ServiceSetupDriver>(SERVER_DRIVER)

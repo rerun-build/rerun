@@ -3,8 +3,8 @@
 import { GlassStatus } from '@rerun/ui/primitives'
 import { useErrorText } from '@/hooks/useErrorText'
 import { coworkerReachableAction, getCatalogServicesBySlugsAction, getServiceAlternativesAction, getServiceDetailsAction } from '@/app/api/_actions/services.actions'
-import { attachVaultEntryAction, coworkerVaultAction } from '@/app/api/_actions/vault.actions'
-import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import { coworkerVaultAction } from '@/app/api/_actions/vault.actions'
+import { VaultAccountChoice } from '@/components/services/VaultAccountChoice'
 import { ServiceAlternatives } from '@/components/services/ServiceAlternatives'
 import { connectsInOneClick, ServiceConfigForm } from '@/components/services/ServiceConfigForm'
 import { ConnectionTestBadge, type ConnectionTestState } from '@/components/services/ConnectionTestSteps'
@@ -358,7 +358,7 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
         if (locked || attaching || resetting) return
         setAttaching(account.id)
         setAttachError(null)
-        const res = await attachVaultEntryAction(account.id, agentId)
+        const res = await driver.attachVault(account.id, agentId)
         setAttaching(null)
         if (!res.ok) return setAttachError(errorText(res))
         setResolved(prev => prev.map(c => (c.slug === s.slug ? { ...c, vaultAccounts: c.vaultAccounts?.filter(a => a.id !== account.id) } : c)))
@@ -368,21 +368,18 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
     }
     const vaultAccounts = s.vaultAccounts ?? []
     const attachReason = s.canAttachVault ? undefined : tVault('reasons.manageBox')
-    const fromVault = vaultAccounts.length > 0 && (
-        <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground">{t('suggestion.fromVault')}</p>
-            <div className="flex flex-wrap gap-1.5">
-                {vaultAccounts.map(account => (
-                    <TooltipDisabledReason key={account.id} reason={attachReason} className="max-w-full">
-                        <Button size="sm" className="max-w-full" disabled={locked || attaching !== null || resetting !== null || !!attachReason} onClick={() => void attachFromVault(account)}>
-                            {attaching === account.id && <Loader2Icon className="animate-spin" />}
-                            <span className="truncate">{t('suggestion.useAccount', { label: account.label })}</span>
-                        </Button>
-                    </TooltipDisabledReason>
-                ))}
-            </div>
-            {attachError && <p className="text-xs text-destructive">{attachError}</p>}
-        </div>
+    const fromVault = (secondary?: boolean) => (
+        <VaultAccountChoice
+            accounts={vaultAccounts}
+            icon={s.icon}
+            category={s.category}
+            attaching={attaching}
+            disabled={locked || resetting !== null}
+            blockedReason={attachReason}
+            error={attachError}
+            onAttach={account => void attachFromVault(account)}
+            secondary={secondary}
+        />
     )
 
     const skip = () => {
@@ -437,7 +434,7 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
                         )}
                     </div>
 
-                    {folded && fromVault}
+                    {folded && fromVault()}
 
                     {folded && computerSite && <ComputerRoute site={computerSite} paid={paid} disabled={locked || swapping !== null || attaching !== null} onPick={chooseComputer} />}
 
@@ -488,7 +485,7 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
                                 {resetError && <p className="basis-full text-xs text-destructive">{resetError}</p>}
                             </div>
                             {/* Connected through one account, the coworker may still be lent the Vault's others. */}
-                            {fromVault}
+                            {fromVault(true)}
                         </>
                     ) : (
                         !folded && <p className="text-sm text-muted-foreground">{s.notFound ? t('suggestion.notFound') : t('suggestion.skipped')}</p>

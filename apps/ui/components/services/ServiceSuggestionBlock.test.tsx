@@ -58,12 +58,14 @@ describe('ServiceSuggestionCard', () => {
         expect(text).not.toContain('Already in the Vault')
     })
 
-    it('offers the Vault accounts next to New account when the coworker has none of the app', () => {
+    it('offers the Vault accounts as one choice next to New account when the coworker has none of the app', () => {
         const text = cardText(cloudflare(null, ['Work', 'Personal']))
 
         expect(text).toContain('New account')
         expect(text).toContain('Use Work')
-        expect(text).toContain('Use Personal')
+        expect(text).toContain('Personal')
+        expect(text).not.toContain('Use Personal')
+        expect(text.match(/Use /g)).toHaveLength(1)
         expect(text).not.toContain('Cloudflare connected')
     })
 

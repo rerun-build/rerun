@@ -34,5 +34,6 @@ export function vaultSetupDriver(state: VaultSetupState, name: string): ServiceS
         // The Vault reads an entry from its own listing and resets it with its own actions.
         details: async () => null,
         reset: async () => ({ ok: false, error: 'Not available in the Vault' }),
+        attachVault: async () => ({ ok: false, error: 'Not available in the Vault' }),
     }
 }
