@@ -202,7 +202,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const uploadingRef = useRef(false)
     const [footerHeight, setFooterHeight] = useState(0)
     const thread = useThreadScroll({ history: chat.history, messageCount: chat.messages.length, focusMessageId, topInset: insets.top, footerHeight })
-    const { scroll, stick } = thread
+    const { scroll, stick, blockRef } = thread
 
     const keyboard = useKeyboardHeight()
     const keyboardRaise = useRaiseAtRest(insets.bottom)
@@ -500,7 +500,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                 <Animated.View style={[{ flex: 1, paddingBottom: LIFTS_BY_SLIDING ? insets.bottom : 0 }, lift]}>
                     <View style={{ flex: 1, justifyContent: 'flex-end' }}>
                         <ChatWallpaper />
-                        <TranscriptScrollView scrollRef={scroll} handlers={transcriptScrollProps({ thread, header: headerFold, above, liveScreen, newThread, readsAbove: chat.history === 'ready' && !loadingOlder, onContentSize: timeChatOpen })} pull={newThread} raisedAtRest={raisedAtRest} footerHeight={footerHeight} paddingTop={insets.top + headerHeight + spacing.lg} centered={empty}>
+                        <TranscriptScrollView scrollRef={scroll} handlers={transcriptScrollProps({ thread, header: headerFold, above, liveScreen, newThread, readsAbove: chat.history === 'ready' && !loadingOlder, onContentSize: timeChatOpen })} pull={newThread} raisedAtRest={raisedAtRest} footerHeight={footerHeight} overflows={thread.overflows} paddingTop={insets.top + headerHeight + spacing.lg} centered={empty}>
                             {chat.history === 'loading' && <ConversationSkeleton />}
                             {chat.history === 'error' && (
                                 <View style={{ alignItems: 'center', gap: spacing.md }}>
@@ -528,7 +528,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                                     <View key="recent" style={{ gap: spacing.xl }} onLayout={event => liveScreen.onThreadTop(event.nativeEvent.layout.y)}>
                                         {transcriptWindow.recent ? <Transcript {...transcript} from={transcriptWindow.recent.from} to={transcriptWindow.recent.to} /> : threadRows.leading.length > 0 && <Transcript {...transcript} from={0} to={0} />}
                                         {pending && !takeoverPending && (
-                                            <Animated.View key={pending.toolCallId} entering={FadeInDown.duration(280)} onLayout={event => thread.measureBlock(event.nativeEvent.layout.height)}>
+                                            <Animated.View key={pending.toolCallId} ref={blockRef} entering={FadeInDown.duration(280)} onLayout={event => thread.measureBlock(event.nativeEvent.layout.height, pending.toolCallId)}>
                                                 <HitlBlock
                                                     pending={pending}
                                                     conversation={{ sessionId: chat.sessionId, scope: isForeman ? 'foreman' : 'agent' }}
@@ -547,12 +547,12 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                                             </Animated.View>
                                         )}
                                         {liveScreen.inThread && (
-                                            <Animated.View
+                                            <Animated.View ref={takeoverPending ? blockRef : undefined}
                                                 entering={FadeInDown.duration(280)}
                                                 onLayout={event => {
                                                     const { y, height } = event.nativeEvent.layout
                                                     liveScreen.onBox({ y, height })
-                                                    if (takeoverPending) thread.measureBlock(height)
+                                                    if (takeoverPending) thread.measureBlock(height, takeoverPending.toolCallId)
                                                 }}
                                             >
                                                 <ChatScreen status={screen.status} uri={screen.uri} onMessage={screen.onMessage} attachWebView={screen.attachWebView} site={screenSite(chat.messages, takeoverPending ? (pendingTakeover(takeoverPending.input).url ?? null) : null)} takeover={takeover} onTakeControl={takeControl} />

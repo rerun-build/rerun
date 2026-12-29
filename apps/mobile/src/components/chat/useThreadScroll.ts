@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { NativeScrollEvent, ScrollViewInstance, ViewInstance } from 'react-native'
+import { useReducedMotion } from 'react-native-reanimated'
 
 import type { HistoryState } from '@/chat/useCoworkerChat'
 import { spacing } from '@/theme/tokens'
@@ -39,33 +40,86 @@ export function useThreadScroll({ history, messageCount, focusMessageId, topInse
     const belowFold = useRef(0)
     const [fold, setFold] = useState({ nearEnd: true, pastBlock: false })
     const stuck = useRef(true)
+    // The block that waits on an answer, and the one held by its top while the layout around it settles.
+    const blockRef = useRef<ViewInstance>(null)
+    const heldBlock = useRef<string | null>(null)
     const [following, setFollowing] = useState(true)
     const stick = (value: boolean) => {
+        if (value) heldBlock.current = null
         if (stuck.current === value) return
         stuck.current = value
         setFollowing(value)
     }
     const touching = useRef(false)
     const metrics = useRef({ content: 0, viewport: 0 })
+    const [overflows, setOverflows] = useState(false)
+    const measure = (next: { content: number; viewport: number }) => {
+        metrics.current = next
+        const taller = next.viewport > 0 && next.content > next.viewport + 1
+        if (taller !== overflows) setOverflows(taller)
+    }
     const scrollOffset = useRef(0)
     const focusRef = useRef<ViewInstance>(null)
     const focusedOnce = useRef(false)
     // The height of the block that waits on an answer, for the cue that points down to it.
     const [blockHeight, setBlockHeight] = useState(0)
+    const smooth = !useReducedMotion()
+    // Read when a frame runs, not when it was asked for: a block that replaces the composer shrinks the
+    // footer in the same commit, and the frame asked for by that commit would see the old one.
+    const layout = useRef({ topInset, footerHeight })
+    useLayoutEffect(() => {
+        layout.current = { topInset, footerHeight }
+    }, [topInset, footerHeight])
     const placeFold = (below: number, block: number) => {
         belowFold.current = below
         const nearEnd = below <= AT_BOTTOM
         const pastBlock = block > 0 && below > block
         if (nearEnd !== fold.nearEnd || pastBlock !== fold.pastBlock) setFold({ nearEnd, pastBlock })
     }
-    const measureBlock = (height: number) => {
+
+    // A send grows the bubble, shrinks the footer and brings the run's status in within a few frames, and
+    // a reply grows on every chunk: each restarted scroll broke the one before, so the thread jerked.
+    // What changes within a frame is followed by a single scroll, and a block that just came in takes it.
+    const followFrame = useRef<number | null>(null)
+    const followAnimated = useRef(true)
+    const arrivingBlock = useRef<{ height: number; key: string } | null>(null)
+    const arrivedKey = useRef<string | null>(null)
+    useEffect(() => () => {
+        if (followFrame.current !== null) cancelAnimationFrame(followFrame.current)
+    }, [])
+    const followNextFrame = (animated: boolean) => {
+        followAnimated.current = followFrame.current === null ? animated : followAnimated.current && animated
+        if (followFrame.current !== null) return
+        followFrame.current = requestAnimationFrame(() => {
+            followFrame.current = null
+            const arriving = arrivingBlock.current
+            arrivingBlock.current = null
+            const animated = smooth && followAnimated.current
+            if (heldBlock.current !== null) {
+                placeBlockTop(animated)
+                return
+            }
+            if (!stuck.current) return
+            if (arriving !== null) bringBlockIn(arriving.height, animated, arriving.key)
+            else scroll.current?.scrollToEnd({ animated })
+        })
+    }
+
+    // As on the web (`useArriveByTop`), a block that comes in while the thread follows its end is followed
+    // while it fits, and brought in by its top once, the first time it is taller than the room: a block
+    // that fills in after it mounts only outgrows the room later.
+    const measureBlock = (height: number, key: string) => {
         setBlockHeight(height)
         placeFold(belowFold.current, height)
+        if (heldBlock.current !== null && heldBlock.current !== key) heldBlock.current = null
+        if (height === 0 || arrivedKey.current === key || !stuck.current) return
+        arrivingBlock.current = { height, key }
+        followNextFrame(true)
     }
 
     // A field in a waiting block sits above the composer: once the keyboard is up, the block's own
     // buttons are scrolled back into view.
-    useKeyboardShown(() => stuck.current && scroll.current?.scrollToEnd({ animated: true }))
+    useKeyboardShown(() => stuck.current && scroll.current?.scrollToEnd({ animated: smooth }))
 
     // Once the transcript is laid out, the message a mention points to comes under the header, and the
     // thread stops following its end until the person scrolls back down.
@@ -78,43 +132,64 @@ export function useThreadScroll({ history, messageCount, focusMessageId, topInse
             focusedOnce.current = true
             target.measureLayout(content, (_x: number, y: number) => {
                 stick(false)
-                scroll.current?.scrollTo({ y: Math.max(0, y - topInset - FOLDED_HEADER_HEIGHT - spacing.lg), animated: true })
+                scroll.current?.scrollTo({ y: Math.max(0, y - topInset - FOLDED_HEADER_HEIGHT - spacing.lg), animated: smooth })
             })
         }, FOCUS_AFTER_MS)
         return () => clearTimeout(timer)
-    }, [focusMessageId, history, messageCount, topInset])
+    }, [focusMessageId, history, messageCount, topInset, smooth])
 
-    const followEnd = () => {
+    function followEnd(animated = smooth) {
         stick(true)
-        scroll.current?.scrollToEnd({ animated: true })
+        scroll.current?.scrollToEnd({ animated })
+    }
+
+    // The block that waits on an answer, measured where it really stands: the composer leaving, the keyboard
+    // going down and the run's status going away all move it after it came in. Brought in by its top, it is
+    // held there through those moves until the person scrolls or the thread follows its end again.
+    function placeBlockTop(animated: boolean) {
+        const block = blockRef.current
+        const content = scroll.current?.getInnerViewRef()
+        if (!block || !content) return false
+        block.measureLayout(content, (_x: number, y: number) => {
+            const top = layout.current.topInset + FOLDED_HEADER_HEIGHT + spacing.sm
+            scroll.current?.scrollTo({ y: Math.max(0, y - top), animated })
+        })
+        return true
     }
 
     // The web's `bringBlockIn`: a block taller than the room left between the header and the footer
-    // comes in by its top, so its first line is read before its buttons.
-    const jumpToBlock = () => {
-        const top = topInset + FOLDED_HEADER_HEIGHT + spacing.sm
-        const room = metrics.current.viewport - top - footerHeight
-        if (blockHeight <= room) return followEnd()
+    // comes in by its top, so its first line is read before its buttons. A block shown with the transcript
+    // a conversation opens on is already there: it comes in without a moving scroll.
+    function bringBlockIn(height: number, animated: boolean, key?: string) {
+        const { topInset: inset, footerHeight: footer } = layout.current
+        const top = inset + FOLDED_HEADER_HEIGHT + spacing.sm
+        const room = metrics.current.viewport - top - footer
+        if (height <= room) return followEnd(animated)
+        if (key) arrivedKey.current = key
         stick(false)
-        const blockBottom = metrics.current.content - footerHeight - BLUR_ABOVE_FOOTER
-        scroll.current?.scrollTo({ y: Math.max(0, blockBottom - blockHeight - top), animated: true })
+        if (placeBlockTop(animated)) {
+            if (key) heldBlock.current = key
+            return
+        }
+        const blockBottom = metrics.current.content - footer - BLUR_ABOVE_FOOTER
+        scroll.current?.scrollTo({ y: Math.max(0, blockBottom - height - top), animated })
     }
 
     const onScroll = ({ contentSize, contentOffset, layoutMeasurement }: NativeScrollEvent) => {
         scrollOffset.current = contentOffset.y
         const below = Math.max(0, contentSize.height - contentOffset.y - layoutMeasurement.height - BLUR_ABOVE_FOOTER)
-        metrics.current = { content: contentSize.height, viewport: layoutMeasurement.height }
+        measure({ content: contentSize.height, viewport: layoutMeasurement.height })
         placeFold(below, blockHeight)
         if (touching.current) stick(below <= AT_BOTTOM)
     }
 
     const onViewport = (height: number) => {
-        metrics.current = { ...metrics.current, viewport: height }
+        measure({ ...metrics.current, viewport: height })
     }
 
     const onContentHeight = (height: number) => {
-        metrics.current = { ...metrics.current, content: height }
-        if (stuck.current) scroll.current?.scrollToEnd({ animated: shownTranscript.current })
+        measure({ ...metrics.current, content: height })
+        if (stuck.current || heldBlock.current !== null) followNextFrame(shownTranscript.current)
         if (history === 'ready') shownTranscript.current = true
     }
 
@@ -126,14 +201,18 @@ export function useThreadScroll({ history, messageCount, focusMessageId, topInse
         // moment on every chunk, and the arrow must not blink through it.
         atBottom: following || fold.nearEnd,
         pastBlock: fold.pastBlock,
+        // Taller than the screen: only then does a stretch drawn above keep the place of what is on screen.
+        overflows,
         blockHeight,
         stick,
-        followEnd,
-        jumpToBlock,
+        followEnd: () => followEnd(),
+        jumpToBlock: () => bringBlockIn(blockHeight, smooth),
         measureBlock,
+        blockRef,
         onScroll,
         onDragStart: () => {
             touching.current = true
+            heldBlock.current = null
         },
         onDragEnd: (velocityY: number | undefined) => {
             if (!velocityY) touching.current = false

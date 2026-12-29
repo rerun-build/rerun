@@ -10,7 +10,9 @@ import type { usePullForNewThread } from './pull-new-thread/usePullForNewThread'
 import type { transcriptScrollProps } from './transcript-scroll'
 import { BLUR_ABOVE_FOOTER } from './useThreadScroll'
 
-// A stretch of earlier messages drawn above the one on screen leaves it where it was.
+// A stretch of earlier messages drawn above the one on screen leaves it where it was. Only once the thread
+// is taller than the screen: shorter, it sits at the bottom, and a reply that grows lifts what is above it,
+// which the anchor took back by pushing the reply down under the composer.
 const KEEP_PLACE_ABOVE = { minIndexForVisible: 0 }
 
 type TranscriptScrollViewProps = {
@@ -20,6 +22,7 @@ type TranscriptScrollViewProps = {
     // How far the keyboard raises the thread while it rests.
     raisedAtRest: number
     footerHeight: number
+    overflows: boolean
     paddingTop: number
     // The empty state sits in the middle of the screen, a transcript at its bottom.
     centered: boolean
@@ -27,7 +30,7 @@ type TranscriptScrollViewProps = {
 }
 
 // The thread of a conversation, lifted on Android by the pull that opens a new one.
-export function TranscriptScrollView({ scrollRef, handlers, pull, raisedAtRest, footerHeight, paddingTop, centered, children }: TranscriptScrollViewProps) {
+export function TranscriptScrollView({ scrollRef, handlers, pull, raisedAtRest, footerHeight, overflows, paddingTop, centered, children }: TranscriptScrollViewProps) {
     return (
         <GestureDetector gesture={pull.androidPan}>
             <Animated.View style={[StyleSheet.absoluteFill, pull.liftedStyle]}>
@@ -40,7 +43,7 @@ export function TranscriptScrollView({ scrollRef, handlers, pull, raisedAtRest, 
                     keyboardDismissMode="interactive"
                     keyboardShouldPersistTaps="handled"
                     scrollEventThrottle={64}
-                    maintainVisibleContentPosition={KEEP_PLACE_ABOVE}
+                    maintainVisibleContentPosition={overflows ? KEEP_PLACE_ABOVE : undefined}
                     {...handlers}
                     contentContainerStyle={{ flexGrow: 1, justifyContent: centered ? 'center' : 'flex-end', width: '100%', maxWidth: CHAT_COLUMN_MAX_WIDTH, alignSelf: 'center', paddingTop, paddingBottom: footerHeight + BLUR_ABOVE_FOOTER, paddingHorizontal: spacing.xl - 4 }}
                 >
