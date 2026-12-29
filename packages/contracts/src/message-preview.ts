@@ -26,7 +26,7 @@ function plainText(markdown: string): string {
             .replace(/^[ \t]*(?:[-*+]|\d+[.)])[ \t]+/gm, '')
             // A table's separator row, then its pipes.
             .replace(/^[ \t]*\|?[ \t]*:?-{2,}:?[ \t]*(?:\|[ \t]*:?-{2,}:?[ \t]*)*\|?[ \t]*$/gm, '')
-            .replace(/[ \t]*\|[ \t]*/g, ' ')
+            .replace(/\|/g, ' ')
             // Emphasis hugs its words: `2 * 3 * 4` is arithmetic, not italics.
             .replace(/(\*\*|__|~~)(\S(?:.*?\S)?)\1/g, '$2')
             .replace(/(^|[\s(])[*_](\S(?:[^*_\n]*\S)?)[*_](?=[\s).,!?:;]|$)/g, '$1$2')
