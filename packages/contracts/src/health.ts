@@ -185,6 +185,10 @@ export const ENGINE_CAPABILITY_VAULT_KEEP_SCHEME = 'vault.keepScheme'
 // attached to call that API with `api_request`. An older engine drops `api` and hands them to the shell.
 export const ENGINE_CAPABILITY_VAULT_API = 'vault.api'
 
+// `POST /vault/from-agent-keys` moves variables of a coworker into a new secret of the Vault, values
+// included, without them leaving the box.
+export const ENGINE_CAPABILITY_VAULT_FROM_AGENT_KEYS = 'vault.fromAgentKeys'
+
 // The Chief of Staff manages the Vault: its brief may carry up to 128 tools, and its request_secret
 // may hand the values to the Vault rather than to its own variables.
 export const ENGINE_CAPABILITY_FOREMAN_VAULT = 'foreman.vault'

@@ -19,6 +19,7 @@ import {
 } from '../../vault/store.js'
 import { clearVaultToken, saveVaultToken } from '../../vault/tokens.js'
 import { applyVaultChange } from '../../vault/apply.js'
+import { moveAgentKeysToVault } from '../../vault/from-agent.js'
 import { settleMissingScopes } from '../../vault/runtime.js'
 import type { LoadedVaultItem } from '../../vault/types.js'
 import { probeMcpStatuses } from '../../tools/mcp-status.js'
@@ -48,6 +49,12 @@ vaultRoutes.get('/', async c => {
 
 vaultRoutes.post('/', async c => {
     const item = await createVaultItem(await c.req.json())
+    await applyVaultChange(await vaultItemUsage(item))
+    return c.json(await toVaultSummary(item), 201)
+})
+
+vaultRoutes.post('/from-agent-keys', async c => {
+    const item = await moveAgentKeysToVault(await c.req.json())
     await applyVaultChange(await vaultItemUsage(item))
     return c.json(await toVaultSummary(item), 201)
 })

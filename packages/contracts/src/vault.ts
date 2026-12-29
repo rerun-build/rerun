@@ -240,6 +240,19 @@ export const createVaultItemSchema = z.object({
 })
 export type CreateVaultItemInput = z.input<typeof createVaultItemSchema>
 
+// A key a coworker already holds as one of its own variables becomes a secret of the Vault, on the box,
+// so its value never travels: the hub names the variables, never reads them. They leave the coworker
+// once the secret holds them.
+export const moveAgentKeysToVaultSchema = z.object({
+    agentId: z.string().min(1),
+    keys: z.array(vaultEnvKeySchema).min(1),
+    name: itemFields.name,
+    agentIds: z.array(z.string()).default([]),
+    sharedWithAll: z.boolean().default(false),
+    createdBy: z.string().nullable().default(null),
+})
+export type MoveAgentKeysToVaultInput = z.input<typeof moveAgentKeysToVaultSchema>
+
 // Everything but the kind, the attachments and the stored secrets, which have routes of their own.
 export const updateVaultItemSchema = z
     .object({
