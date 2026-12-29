@@ -1,4 +1,4 @@
-import { routineRefSchema, sourcesOfThreadOrigin, type RoutineRef, type SessionSource } from '@rerun/contracts'
+import { routineRefSchema, sourcesOfThreadOrigin, threadFolderFilterSchema, type RoutineRef, type SessionSource } from '@rerun/contracts'
 import { z } from 'zod'
 
 export const sessionHistoryFilterSchema = z.enum(['all', 'chats', 'automations', 'coworkers'])
@@ -6,7 +6,8 @@ export type SessionHistoryFilter = z.infer<typeof sessionHistoryFilterSchema>
 
 export const historyCursorSchema = z.iso.datetime({ offset: true }).optional()
 
-export const historyOptionsSchema = z.object({ routine: routineRefSchema.optional(), query: z.string().max(200).optional() }).optional()
+// `folder`: the threads of one folder, or `none` for those filed in no folder.
+export const historyOptionsSchema = z.object({ routine: routineRefSchema.optional(), query: z.string().max(200).optional(), folder: threadFolderFilterSchema.optional() }).optional()
 export type HistoryOptions = z.infer<typeof historyOptionsSchema>
 
 const AUTOMATED_SOURCES: readonly SessionSource[] = ['schedule', 'trigger']

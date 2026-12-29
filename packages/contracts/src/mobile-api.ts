@@ -44,7 +44,7 @@ import {
     kimiSignInPollSchema,
     kimiSignInStartSchema,
 } from './connection-sign-in.js'
-import { activeRunSchema, agentConversationsOverviewSchema, conversationHitSchema, conversationListQuerySchema, conversationMessageSchema, conversationPageQuerySchema, conversationPageSchema, generalThreadPageQuerySchema, generalThreadPageSchema, threadPlacesSchema, conversationDecisionSchema, conversationReplyResultSchema, conversationReplySchema, conversationSchema, forkedConversationSchema, inboxSchema, markHandledSchema, renameConversationSchema, sessionKindSchema } from './conversation.js'
+import { activeRunSchema, agentConversationsOverviewSchema, conversationHitSchema, conversationListQuerySchema, conversationMessageSchema, conversationPageQuerySchema, conversationPageSchema, conversationDecisionSchema, conversationReplyResultSchema, conversationReplySchema, conversationSchema, forkedConversationSchema, inboxSchema, markHandledSchema, renameConversationSchema, sessionKindSchema } from './conversation.js'
 import { desktopSocketRequestSchema, desktopSocketSchema, takeoverRequestSchema, takeoverResultSchema } from './desktop.js'
 import { coworkerStickerSchema, stickerIconSchema } from './coworker-look.js'
 import { savedCoworkerLookSchema, stickerIconPageQuerySchema, stickerIconPageSchema, stickerPictureSchema } from './sticker-catalog.js'
@@ -63,6 +63,7 @@ import {
     foremanTrialResultSchema,
 } from './foreman.js'
 import { hubEndpoint, hubErrorSchema, type HubEndpoint, type HubPage } from './hub-endpoint.js'
+import { threadSheetEndpoints } from './mobile-api-threads.js'
 import { workspaceVaultEndpoints } from './mobile-api-vault.js'
 import { meetingActionSchema, meetingSchema } from './meeting.js'
 import { brainMobileApi } from './mobile-api-brain.js'
@@ -339,10 +340,7 @@ export const mobileApi = {
     updateAgentKeys: hubEndpoint({ method: 'PUT', path: '/api/v1/agents/{id}/keys', body: updateAgentKeysSchema, response: agentKeysListSchema }),
     setPaidDataAlwaysAllow: hubEndpoint({ method: 'PUT', path: '/api/v1/agents/{id}/paid-data', body: paidDataAlwaysAllowSchema, response: 'none' }),
     listAgentConversations: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/conversations', query: conversationListQuerySchema, response: z.array(conversationSchema) }),
-    // The threads General hangs between its messages, a page at a time from the newest.
-    listGeneralThreads: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/threads', query: generalThreadPageQuerySchema, response: generalThreadPageSchema }),
-    // How many threads each place of the Threads sheet holds, one place per routine.
-    listThreadPlaces: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/thread-places', response: threadPlacesSchema }),
+    ...threadSheetEndpoints,
     getOpenChats: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/open-chats', response: openChatsSchema }),
     changeOpenChats: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/open-chats', body: changeOpenChatsSchema, response: openChatsSchema }),
     cancelSubRun: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/runs/{runId}/tasks/{taskId}/cancel', response: 'none' }),

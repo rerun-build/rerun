@@ -52,6 +52,7 @@ import {
     ENGINE_CAPABILITY_SCRIPT_ROUTINES,
     ENGINE_CAPABILITY_SERVICE_TARGET,
     ENGINE_CAPABILITY_SESSION_ARCHIVE,
+    ENGINE_CAPABILITY_THREAD_FOLDERS,
     ENGINE_CAPABILITY_SIDE_QUESTION,
     ENGINE_CAPABILITY_VAULT,
     ENGINE_CAPABILITY_VAULT_API,
@@ -99,6 +100,7 @@ const CAPABILITY_CHECKS = {
     supportsMessageReactions: ENGINE_CAPABILITY_MESSAGE_REACTIONS,
     supportsMessagePaging: ENGINE_CAPABILITY_MESSAGE_PAGE,
     supportsSessionArchive: ENGINE_CAPABILITY_SESSION_ARCHIVE,
+    supportsThreadFolders: ENGINE_CAPABILITY_THREAD_FOLDERS,
     supportsSideQuestion: ENGINE_CAPABILITY_SIDE_QUESTION,
     supportsForemanFiles: ENGINE_CAPABILITY_FOREMAN_FILES,
     // The box's foreman keeps memories, skills, routines and connectors of its own, and serves them.
@@ -190,6 +192,7 @@ export const {
     supportsMessageReactions,
     supportsMessagePaging,
     supportsSessionArchive,
+    supportsThreadFolders,
     supportsSideQuestion,
     supportsForemanFiles,
     supportsForemanCoworker,

@@ -3,6 +3,7 @@ import 'server-only'
 import { type TemplateConnector, parseServiceRegistryKey } from '@rerun/contracts'
 import { getAgentStats, listSchedules } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
+import { fallbackAfter } from '@/lib/fallback-after'
 import { readRegistry } from '@/lib/services/registry'
 import { loadServiceCatalog } from '@/lib/templates/catalog'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -26,15 +27,11 @@ export type CancelFlowActivity = {
 
 type AgentActivity = { runsWeek: number; runsMonth: number; schedules: number; connectorSlugs: string[] }
 
-function withTimeout<T>(promise: Promise<T>, fallback: T): Promise<T> {
-    return Promise.race([promise.catch(() => fallback), new Promise<T>(resolve => setTimeout(() => resolve(fallback), ENGINE_TIMEOUT_MS))])
-}
-
 async function readAgentActivity(conn: EngineConnection, engineAgentId: string, weekStart: number): Promise<AgentActivity> {
     const [points, schedules, registry] = await Promise.all([
-        withTimeout(getAgentStats(conn, engineAgentId, { dataset: 'runs', metric: 'count', groupBy: 'none', range: '30d' }), []),
-        withTimeout(listSchedules(conn, engineAgentId), []),
-        withTimeout(readRegistry(conn, engineAgentId), { services: {} }),
+        fallbackAfter(getAgentStats(conn, engineAgentId, { dataset: 'runs', metric: 'count', groupBy: 'none', range: '30d' }), [], ENGINE_TIMEOUT_MS),
+        fallbackAfter(listSchedules(conn, engineAgentId), [], ENGINE_TIMEOUT_MS),
+        fallbackAfter(readRegistry(conn, engineAgentId), { services: {} }, ENGINE_TIMEOUT_MS),
     ])
 
     // Daily buckets: the week is the last seven of them, the month all thirty.

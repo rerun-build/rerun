@@ -12,10 +12,10 @@ import { failure, failureOf, type ActionFailure, type ErrorCode } from '@/lib/i1
 import { historyCursorSchema, historyOptionsSchema, sessionHistoryFilterSchema, type HistoryOptions, type SessionHistoryFilter } from '@/lib/chat/history-filter'
 import type { PendingRequestPeek } from '@/lib/chat/pending-request-peek'
 import { copyToShippedForemanRow, readForemanPendingRequest } from '@/lib/foreman/conversation'
-import { listAgentThreadPlaces } from '@/app/api/_services/thread-places.service'
+import { listSessionsOfPlace, listThreadPlaces } from '@/app/api/_services/thread-folders.service'
 import { adoptEngineSession, archiveConversation, cancelSessionRuns, conversationsDeletable, conversationTakesMessageEdits, deleteConversation, deleteConversationMessage, finalizeSession, generalMessageCount, readPendingRequest, resetGeneral, restoreConversation, searchWorkspaceConversations, type ConversationHit } from '@/app/api/_services/conversation.service'
 import { renameSession } from '@/app/api/_services/conversation-rename.service'
-import { listAgentSessions, listArchivedAgentSessions } from '@/app/api/_services/session-history.service'
+import { listArchivedAgentSessions } from '@/app/api/_services/session-history.service'
 import { archiveConversations, deleteConversations, listFinishedThreads, restoreConversations, type BulkOutcome } from '@/app/api/_services/conversation-bulk.service'
 import { listAgentThreads } from '@/app/api/_services/general-threads.service'
 import { forkConversationMessage } from '@/app/api/_services/conversation-fork.service'
@@ -41,12 +41,13 @@ export async function runHeldMessageAction(sessionId: string): Promise<{ ok: tru
 }
 
 export async function listAgentSessionsAction(agentId: string, filter: SessionHistoryFilter = 'all', before?: string, options?: HistoryOptions): Promise<SessionHistoryPage> {
-    return listAgentSessions(agentId, undefined, sessionHistoryFilterSchema.parse(filter), historyCursorSchema.parse(before), historyOptionsSchema.parse(options), THREAD_PAGE_SIZE)
+    return listSessionsOfPlace(agentId, undefined, sessionHistoryFilterSchema.parse(filter), historyCursorSchema.parse(before), historyOptionsSchema.parse(options), THREAD_PAGE_SIZE)
 }
 
-// Null when the read failed: the places then show without their counts.
+// Null when the read failed: the places then show without their counts. The list files threads in
+// folders, so a filed thread is left out of its place.
 export async function listAgentThreadPlacesAction(agentId: string): Promise<ThreadPlaces | null> {
-    return listAgentThreadPlaces(agentId).catch(err => {
+    return listThreadPlaces(agentId, undefined, true).catch(err => {
         reportBestEffortFailure(err, 'thread places not read', { agentId })
         return null
     })

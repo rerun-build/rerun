@@ -4,6 +4,7 @@ import type { QuestionItem } from './chat-hitl.js'
 import { messageReactionSchema } from './message-reactions.js'
 import { usageSeedSchema } from './token-usage.js'
 import { sessionSourceSchema, type SessionSource } from './session.js'
+import { threadFolderFilterSchema } from './thread-folders.js'
 
 export const sessionStatusSchema = z.enum(['idle', 'working', 'error', 'waiting_human', 'awaiting_question', 'awaiting_approval', 'awaiting_connector', 'awaiting_ack'])
 export type SessionStatus = z.infer<typeof sessionStatusSchema>
@@ -180,6 +181,9 @@ export const generalThreadSchema = z.object({
     automationName: z.string().nullable(),
     outcome: sessionOutcomeSchema.nullable(),
     firstMessage: z.string().nullable(),
+    // Sent when the app asked for the threads of a folder or of none (`folder`): the folder it is filed
+    // in, null in none.
+    folderId: z.string().nullable().optional(),
 })
 
 // What started a thread, as the app's Threads sheet filters them.
@@ -210,6 +214,8 @@ export const isRunOf = (thread: { source: SessionSource; title: string; automati
 // first, so a routine since deleted keeps its place while it has some.
 export const threadRoutineSchema = routineRefSchema.extend({ source: z.enum(['schedule', 'trigger']), runs: z.number().int(), lastFailed: z.boolean() })
 export type ThreadRoutine = z.infer<typeof threadRoutineSchema>
+// `filed=out`: the counts leave out the threads filed in a folder; a build before folders counts them all.
+export const threadPlacesQuerySchema = z.object({ filed: z.enum(['out']).optional() })
 export const threadPlacesSchema = z.object({ chats: z.number().int(), fromCoworkers: z.number().int(), routines: z.array(threadRoutineSchema) })
 export type ThreadPlaces = z.infer<typeof threadPlacesSchema>
 
@@ -247,7 +253,9 @@ export function conversationListLimitOf(limit: string | undefined): number | und
 // `origin` keeps the threads one kind of event started; a hub older than it lists them all.
 // `routine` keeps the runs of one routine (`routineByTitle` when it is named by their title); a hub
 // older than it ignores it.
-export const generalThreadPageQuerySchema = z.object({ before: z.string().optional(), origin: threadOriginSchema.optional(), routine: z.string().max(300).optional(), routineByTitle: z.enum(['true']).optional() })
+// `folder`: the threads of one folder, or `none` for those filed in no folder; a build before folders
+// sends none and reads every thread.
+export const generalThreadPageQuerySchema = z.object({ before: z.string().optional(), origin: threadOriginSchema.optional(), routine: z.string().max(300).optional(), routineByTitle: z.enum(['true']).optional(), folder: threadFolderFilterSchema.optional() })
 
 // The newest threads first. `before` reads the next page, the threads opened at or before it: the one
 // on the edge comes back on both. Null once there is nothing older.
@@ -286,6 +294,8 @@ export type SessionHistoryEntry = {
     fromTelegram?: boolean
     // When its run, paused on a spent plan, carries on by itself.
     limitResumesAt?: string | null
+    // The folder it is filed in, null in none; absent from a list that did not ask where threads are filed.
+    folderId?: string | null
 }
 
 // `before` reads the next page: the threads updated at or before it, the one on the edge coming back

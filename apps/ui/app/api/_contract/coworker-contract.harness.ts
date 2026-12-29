@@ -54,6 +54,12 @@ const engine = vi.hoisted(() => ({
     finishTakeover: vi.fn<Engine['finishTakeover']>(),
     setBrainAgentBoxes: vi.fn<Engine['setBrainAgentBoxes']>(),
     chat: vi.fn<Engine['chat']>(),
+    supportsThreadFolders: vi.fn<Engine['supportsThreadFolders']>(),
+    listThreadFolders: vi.fn<Engine['listThreadFolders']>(),
+    createThreadFolder: vi.fn<Engine['createThreadFolder']>(),
+    renameThreadFolder: vi.fn<Engine['renameThreadFolder']>(),
+    deleteThreadFolder: vi.fn<Engine['deleteThreadFolder']>(),
+    fileConversation: vi.fn<Engine['fileConversation']>(),
 }))
 
 vi.mock('@/lib/engine/client', async importOriginal => ({ ...(await importOriginal<Engine>()), ...engine }))
@@ -230,6 +236,8 @@ export function resetCoworkerContract() {
     engine.supportsScheduleRename.mockResolvedValue(true)
     engine.supportsDesktop.mockResolvedValue(true)
     engine.supportsModelRoutes.mockResolvedValue(true)
+    engine.supportsThreadFolders.mockResolvedValue(true)
+    engine.listThreadFolders.mockResolvedValue([])
     engine.startDesktop.mockResolvedValue({ available: true, screens: [{ agentId: 'scout', viewers: 0, takeover: false, dock: true, agentDriving: false }] })
     engine.chat.mockResolvedValue(new Response('', { headers: { 'x-session-id': 'eng-kickoff', 'x-run-id': 'run_01JDKICK' } }))
     const db = database()

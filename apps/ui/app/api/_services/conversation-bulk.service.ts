@@ -8,6 +8,7 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { adoptEngineSession, archiveConversation, deleteConversation, restoreConversation } from './conversation.service'
 import { listAgentSessions } from './session-history.service'
+import { filedThreads } from './thread-folders.service'
 
 // Not done and no error: the service said no, which for these actions means General. `target` is what
 // was asked, for one that failed before it had a conversationId.
@@ -61,8 +62,9 @@ const FINISHED_THREADS_MAX = 1000
 export async function listFinishedThreads(agentId: string, filter: SessionHistoryFilter, options: HistoryOptions, days: number, actor?: Actor): Promise<SessionHistoryEntry[]> {
     const found = new Map<string, SessionHistoryEntry>()
     let before: string | null = new Date(Date.now() - days * DAY_MS).toISOString()
+    const filed = options?.folder ? await filedThreads(agentId, actor) : undefined
     while (before && found.size < FINISHED_THREADS_MAX) {
-        const page = await listAgentSessions(agentId, actor, filter, before, options, FINISHED_PAGE)
+        const page = await listAgentSessions(agentId, actor, filter, before, options, FINISHED_PAGE, filed)
         for (const entry of page.entries) if (entry.kind === 'thread' && isFinishedSessionStatus(entry.status)) found.set(entry.engineSessionId, entry)
         // The cursor is inclusive: a page of threads that all moved at the same instant would come back forever.
         before = page.before === before ? null : page.before

@@ -1,7 +1,8 @@
 import { assertAgentAccess, type Actor } from '@/app/api/_auth/access'
 import { NOT_ARCHIVED, ownerFilterOf } from '@/app/api/_services/session-history.service'
 import { routineFilter, sourcesOf } from '@/lib/chat/history-filter'
-import { routineRefOf, type ThreadPlaces, type ThreadRoutine } from '@rerun/contracts'
+import { isRunOf, routineRefOf, threadOriginOf, type ThreadPlaces, type ThreadRoutine } from '@rerun/contracts'
+import type { FiledThread } from '@/lib/chat/filed-threads'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import type { Database } from '@/app/api/database.types'
 import type { SupabaseClient } from '@supabase/supabase-js'
@@ -20,7 +21,21 @@ type Routines = Map<string, { routine: ThreadRoutine; at: string }>
 
 const keyOf = (routine: { name: string; byTitle: boolean }) => `${routine.byTitle}:${routine.name}`
 
-export async function listAgentThreadPlaces(agentId: string, actor?: Actor): Promise<ThreadPlaces> {
+// `filed`: the threads filed in a folder, which their places leave out of their counts
+// (`thread-folders.service.ts`); a routine whose every run is filed leaves the list.
+export async function listAgentThreadPlaces(agentId: string, actor?: Actor, filed: readonly FiledThread[] = []): Promise<ThreadPlaces> {
+    const places = await countThreadPlaces(agentId, actor)
+    if (filed.length === 0) return places
+    const origins = filed.map(thread => threadOriginOf(thread.source))
+    const runsOf = (routine: ThreadRoutine) => filed.filter(thread => isRunOf(thread, routine)).length
+    return {
+        chats: Math.max(0, places.chats - origins.filter(origin => origin === 'chat').length),
+        fromCoworkers: Math.max(0, places.fromCoworkers - origins.filter(origin => origin === 'coworker').length),
+        routines: places.routines.map(routine => ({ ...routine, runs: routine.runs - runsOf(routine) })).filter(routine => routine.runs > 0),
+    }
+}
+
+async function countThreadPlaces(agentId: string, actor?: Actor): Promise<ThreadPlaces> {
     const { actor: caller, agent } = await assertAgentAccess(agentId, 'use', actor)
     const owner = ownerFilterOf(agent, caller)
     if (!owner) return { chats: 0, fromCoworkers: 0, routines: [] }

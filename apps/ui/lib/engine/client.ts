@@ -57,6 +57,7 @@ export {
     supportsScriptRoutines,
     supportsServiceTarget,
     supportsSessionArchive,
+    supportsThreadFolders,
     supportsSideQuestion,
     supportsStreamedUploads,
     supportsVault,
@@ -149,6 +150,8 @@ export type { StreamUploadInput } from './client/files'
 
 export { askSideQuestion, chat, deleteSession, deleteSessionMessage, forkSessionMessage, getSession, getSessionMessagePage, getSessionMessages, listSessions, reconnectRun, setSessionArchived, setSessionMessageReaction } from './client/sessions'
 export type { SideQuestionResult } from './client/sessions'
+
+export { createThreadFolder, deleteThreadFolder, fileConversation, listThreadFolders, renameThreadFolder } from './client/thread-folders'
 
 export { clearMemories, createMemory, deleteMemory, listMemories, recallMemories, updateMemory } from './client/memories'
 
