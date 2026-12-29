@@ -267,7 +267,7 @@ data    /agents/:id/data   /shared/data
         GET /tables[?counts=1]   POST /query /execute /sources   GET|DELETE /tables/:name
         GET|POST /tables/:name/rows   PATCH /tables/:name/rows/:rowid   ...
 
-GET    /brain/pages   GET|PUT|DELETE /brain/pages/:slug   ...   GET /brain/proposals   POST /brain/seed
+GET    /brain/pages   GET|PUT|DELETE /brain/pages/:slug   ...   GET /brain/export   GET /brain/proposals   POST /brain/seed
 GET|POST /brain/skills   GET|PATCH|DELETE /brain/skills/:slug   POST /brain/skills/share
 PUT    /brain/skills/:slug/join-lock   GET /brain/skills/:slug/revisions[/:id]   POST /brain/skills/:slug/revert/:id
 GET    /desktop   POST /agents/:id/desktop/session /apps /takeover   DELETE /agents/:id/desktop/takeover

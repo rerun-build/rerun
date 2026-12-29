@@ -6,6 +6,7 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-brain-routes-'
 process.env.RERUN_API_KEY = ''
 
 const { describe, expect, it } = await import('vitest')
+const { strFromU8, unzipSync } = await import('fflate')
 const { createServer } = await import('../server.js')
 const { insertProposal, proposalFingerprint } = await import('../../brain/proposals.js')
 
@@ -201,6 +202,20 @@ describe('a page reserved to some readers, over the routes', () => {
         expect((await app.request('/brain/pages/salaries/meta', as(tom, json('PATCH', { tags: ['x'] })))).status).toBe(404)
         expect((await app.request('/brain/pages/salaries/access', as(tom, json('PUT', { access: null })))).status).toBe(404)
         expect((await app.request('/brain/pages/salaries', as(tom, { method: 'DELETE' }))).status).toBe(404)
+    })
+
+    it('leaves it out of the ZIP of the pages for whoever may not read it', async () => {
+        const exported = async (person?: typeof tom) => {
+            const res = await app.request('/brain/export', person ? as(person) : {})
+            expect(res.status).toBe(200)
+            expect(res.headers.get('content-type')).toBe('application/zip')
+            return unzipSync(new Uint8Array(await res.arrayBuffer()))
+        }
+        const forLea = await exported(lea)
+        expect(strFromU8(forLea['salaries.md'])).toBe('# Salaries\n\nSenior: 55 to 70 k.\n')
+        expect(Object.keys(await exported(tom))).not.toContain('salaries.md')
+        expect(Object.keys(await exported(tom))).toContain('pricing.md')
+        expect(Object.keys(await exported())).toContain('salaries.md')
     })
 
     it('takes its slug from whoever creates a page under it, so their app picks another one', async () => {

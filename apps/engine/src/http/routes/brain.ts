@@ -2,6 +2,7 @@ import { Hono } from 'hono'
 import { brainAgentBoxesSchema, brainPageAccessRequestSchema, type BrainPageReader, brainConfirmSectionsSchema, brainFilesMetaWriteSchema, brainItemMetaPatchSchema, brainRevertSchema, brainPageWriteSchema, brainProposalAcceptSchema, brainProposalDismissSchema, brainProposalStatusSchema, brainSearchQuerySchema, brainSeedInputSchema } from '@rerun/contracts'
 import { brainConflict, confirmSections, deletePage, getPage, getRevision, hiddenSlugs, listRevisions, readablePageFile, readablePages, revertPage, setPageAccess, setPageMeta, writePage } from '../../brain/pages.js'
 import { brainReaderOf } from '../brain-reader.js'
+import { exportPagesZip } from '../../brain/export.js'
 import { listFileMeta, setFileMeta } from '../../brain/files.js'
 import { setAgentBoxes } from '../../brain/boxes.js'
 import { acceptProposal, countOpenProposals, dismissProposal, getProposal, listProposals } from '../../brain/proposals.js'
@@ -33,6 +34,12 @@ async function assertReadable(slug: string, reader: BrainPageReader): Promise<vo
 }
 
 brainRoutes.get('/pages', async c => c.json({ pages: await readablePages(brainReaderOf(c)) }))
+
+// Under /brain rather than /brain/pages, where a page could be named "export".
+brainRoutes.get('/export', async c => {
+    const zip = await exportPagesZip(brainReaderOf(c))
+    return new Response(new Uint8Array(zip), { headers: { 'Content-Type': 'application/zip', 'Content-Disposition': 'attachment; filename="brain-pages.zip"' } })
+})
 
 // A member searching has no Box of their own, so no Box is preferred: the hub decides which Boxes they see.
 brainRoutes.get('/search', async c => {

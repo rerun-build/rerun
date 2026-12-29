@@ -103,6 +103,15 @@ export const brainPageSchema = brainPageSummarySchema.extend({
 })
 export type BrainPage = z.infer<typeof brainPageSchema>
 
+// A page as one Markdown file, the same whether it is downloaded alone or in the Brain's ZIP: its
+// title as the first heading, unless the page already opens on it.
+export function brainPageMarkdown({ title, content }: { title: string; content: string }): string {
+    const body = content.trim()
+    const heading = `# ${title.trim()}`
+    if (!title.trim() || body.split('\n', 1)[0].trim() === heading) return `${body}\n`
+    return body ? `${heading}\n\n${body}\n` : `${heading}\n`
+}
+
 export const BRAIN_SEARCH_MAX_HITS = 10
 
 // `GET /brain/search`: tags arrive comma-separated in the query string.

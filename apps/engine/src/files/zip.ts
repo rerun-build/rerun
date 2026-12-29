@@ -55,7 +55,7 @@ export async function listFolderForZip(root: string, rel: string, limits: ZipLim
 }
 
 // A ZIP date is a DOS date, which fflate refuses outside 1980-2099: such a file keeps today's date.
-function zipDate(date: Date): Date | undefined {
+export function zipDate(date: Date): Date | undefined {
     const year = date.getFullYear()
     return year >= 1980 && year <= 2099 ? date : undefined
 }

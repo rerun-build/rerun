@@ -285,6 +285,9 @@ export const ENGINE_CAPABILITY_BRAIN_SKILL_AUDIENCE = 'brain.skills.audience'
 export const ENGINE_CAPABILITY_BRAIN_PAGE_ACCESS = 'brain.pages.access'
 export const BRAIN_READER_HEADER = 'x-rerun-brain-reader'
 
+// `GET /brain/export` answers the ZIP of the pages the reader may read, one Markdown file each.
+export const ENGINE_CAPABILITY_BRAIN_EXPORT = 'brain.export'
+
 // A skill of the Brain has editors: `PUT /brain/skills/:slug/editors` answers, and the coworkers named
 // change its content with their own skill tools.
 export const ENGINE_CAPABILITY_BRAIN_SKILL_EDITORS = 'brain.skills.editors'

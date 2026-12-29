@@ -126,7 +126,7 @@ version the folder is at against the one this build takes it to.
   [`POST /agents/:id/schedules`](#post-agentsidschedules)), `brain.skills.audience` (a skill of the Brain has an
   audience), `brain.skills.editors` (a skill of the Brain has editors, see
   [`PUT /brain/skills/:slug/editors`](#put-brainskillsslugeditors)), `brain.skills.history` (a skill of the Brain keeps
-  its versions and a join lock, see [Versions of a skill of the Brain](#versions-of-a-skill-of-the-brain)), `hitl.service.target` (the Chief of Staff's `suggest_service` takes the `agentId` of the coworker
+  its versions and a join lock, see [Versions of a skill of the Brain](#versions-of-a-skill-of-the-brain)), `brain.export` (`GET /brain/export`, the ZIP of the pages, see [`GET /brain/export`](#get-brainexport)), `hitl.service.target` (the Chief of Staff's `suggest_service` takes the `agentId` of the coworker
   its card connects the apps to, the hub's id that `get_team_status` gives), `agent.backups` (an agent's
   config keeps its own `backups`, see [`PATCH /agents/:id`](#patch-agentsid)), and `desktop`
   only when the desktop packages are installed.
@@ -1850,6 +1850,13 @@ creates is filed under that coworker's Box, as the app last sent it (`PUT /brain
 ### `GET /brain/pages`
 
 `{ "pages": [ { "slug", "title", "type", "hash", "updatedAt", "updatedBy", "tags", "createdBy", "spaceId" } ] }`
+
+### `GET /brain/export`
+
+Every page as one ZIP (`application/zip`, `brain-pages.zip`): one `<slug>.md` per page, dated from its
+`updatedAt`, its title as the first heading, then its content as it is stored (tables and ```` ```mermaid ````
+diagrams kept as Markdown). With the `x-rerun-brain-reader` header (the person the hub reads for, as JSON)
+the ZIP holds only the pages that person may read; without it, every page. Capability `brain.export`.
 
 ### `GET /brain/search`
 
