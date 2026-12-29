@@ -72,7 +72,7 @@ export async function listWorkspaceInbox(ctx: WorkspaceContext, { foremanRuns }:
     const waiting: InboxItem[] = sessions.flatMap(session => {
         const detail = details[session.id]
         if (!detail?.reason) return []
-        return [{ id: session.id, sessionId: session.id, sessionIds: [session.id], agentId: addressOf(session.agent_id), agentName: namesById.get(session.agent_id) ?? 'Coworker', status: session.status as InboxItem['status'], title: detail.title, message: detail.message, updatedAt: session.updated_at, count: 1 }]
+        return [{ id: session.id, sessionId: session.id, sessionIds: [session.id], agentId: addressOf(session.agent_id), agentName: namesById.get(session.agent_id) ?? 'Coworker', status: session.status as InboxItem['status'], title: detail.title, message: detail.message, updatedAt: session.updated_at, count: 1, ...(detail.held && { held: true as const }) }]
     })
 
     // The web names a scheduled task after the engine's schedule; the hub does not reach the engine

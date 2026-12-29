@@ -1,5 +1,5 @@
 // Must stay the first import: it registers the mocks the modules imported below are bound to.
-import { AGENT, BAKERIES, ELSEWHERE, PRICING, type Row, agentInBox, engine, notifications, resetConversationsContract, sessions, state, tables, transcript } from './conversations-contract.harness'
+import { AGENT, BAKERIES, CHIEF_GRACE, DIGEST, ELSEWHERE, PRICING, type Row, agentInBox, engine, notifications, resetConversationsContract, sessions, state, tables, transcript } from './conversations-contract.harness'
 import { CONVERSATION_TITLE_MAX, mobileApi } from '@rerun/contracts'
 import { beforeEach, describe, expect, it } from 'vitest'
 
@@ -156,6 +156,50 @@ describe('a conversation in the mobile app', () => {
             expect(state.db!.writes('sessions').map(write => write.method)).toEqual(['update'])
             expect(engine.setSessionArchived).not.toHaveBeenCalled()
             expect(engine.deleteSession).not.toHaveBeenCalled()
+        })
+    })
+
+    describe('a held message run anyway', () => {
+        beforeEach(() => {
+            const rows = tableResolver(tables)
+            const db = fakeSupabase((table, calls) => {
+                if (table === 'sessions' && writeMethodOf(calls) === 'update') return { data: sessions.find(row => calls.every(call => keeps(row, call))) ?? null }
+                return rows(table, calls)
+            })
+            state.db = db
+            state.ctx = contractContext(db)
+        })
+
+        const runHeld = async (id: string) => {
+            const { POST } = await import('@/app/api/v1/conversations/[id]/held/run/route')
+            return callRoute(POST, mobileApi.runHeldMessage, { params: { id } })
+        }
+
+        it('runs it once the conversation is claimed, and names the run to follow', async () => {
+            engine.runHeldMessage.mockResolvedValue({ runId: 'run-held' })
+            expect(await expectContract(mobileApi.runHeldMessage, await runHeld(DIGEST))).toEqual({ runId: 'run-held' })
+            expect(engine.runHeldMessage).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ apiKey: 'key' }), 'scout', 'eng-digest')
+            expect(state.db?.writes('sessions')).toEqual([expect.objectContaining({ method: 'update', payload: { status: 'working' }, filters: expect.arrayContaining([expect.objectContaining({ method: 'eq', args: ['status', 'awaiting_ack'] })]) })])
+        })
+
+        it('answers null when nothing is left to run', async () => {
+            expect(await expectContract(mobileApi.runHeldMessage, await runHeld(BAKERIES))).toEqual({ runId: null })
+            expect(engine.runHeldMessage).not.toHaveBeenCalled()
+        })
+
+        it.each([
+            { status: 403, code: 'coworkerSwitchedOff' },
+            { status: 409, code: 'coworkerStillWorking' },
+        ])('says why the engine refused ($code) and keeps the message held', async ({ status, code }) => {
+            engine.runHeldMessage.mockRejectedValue(new EngineRequestError('refused', status))
+            expect(await expectContract(mobileApi.runHeldMessage, await runHeld(DIGEST), status)).toMatchObject({ code })
+            expect(state.db?.writes('sessions').map(write => write.payload)).toEqual([{ status: 'working' }, { status: 'awaiting_ack' }])
+        })
+
+        it('answers 404 for a conversation of another workspace, or one another member holds', async () => {
+            await expectContract(mobileApi.runHeldMessage, await runHeld(ELSEWHERE), 404)
+            await expectContract(mobileApi.runHeldMessage, await runHeld(CHIEF_GRACE), 404)
+            expect(engine.runHeldMessage).not.toHaveBeenCalled()
         })
     })
 

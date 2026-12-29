@@ -1,9 +1,10 @@
 // Must stay the first import: it registers the mocks the modules imported below are bound to.
-import { AGENT, BAKERIES, CHIEF, CHIEF_MINE, DIGEST, FOR_GRACE, MORNING_RUN_1, MORNING_RUN_2, PRICING, resetConversationsContract, state, unseenRuns } from './conversations-contract.harness'
+import { AGENT, BAKERIES, CHIEF, CHIEF_MINE, DIGEST, FOR_GRACE, MORNING_RUN_1, MORNING_RUN_2, PRICING, notifications, resetConversationsContract, state, tables, unseenRuns } from './conversations-contract.harness'
 import { mobileApi } from '@rerun/contracts'
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import { callRoute, expectContract } from '@/test/mobile-contract'
+import { callRoute, contractContext, expectContract } from '@/test/mobile-contract'
+import { fakeSupabase, tableResolver } from '@/test/supabase-fake'
 
 describe('a conversation in the mobile app', () => {
     beforeEach(resetConversationsContract)
@@ -35,6 +36,15 @@ describe('a conversation in the mobile app', () => {
                 ],
                 running: 1,
             })
+        })
+
+        it('says that a waiting message was held by the screening', async () => {
+            const heldDigest = notifications.map(row => (row.id === 'n-digest' ? { ...row, metadata: { toolName: 'notify_user', held: true } } : row))
+            const db = fakeSupabase(tableResolver({ ...tables, notifications: heldDigest }))
+            state.db = db
+            state.ctx = contractContext(db)
+            const { GET } = await import('@/app/api/v1/inbox/route')
+            expect(await expectContract(mobileApi.getInbox, await callRoute(GET, mobileApi.getInbox))).toMatchObject({ items: expect.arrayContaining([expect.objectContaining({ id: DIGEST, held: true })]) })
         })
 
         it('lists the mentions waiting for the caller, never one meant for someone else', async () => {

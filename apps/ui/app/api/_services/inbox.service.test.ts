@@ -140,6 +140,19 @@ describe('listWorkspaceInbox', () => {
         expect(readNotificationPrefs).toHaveBeenCalledWith('me', 7)
     })
 
+    it('tells a message the screening held from a plain heads-up', async () => {
+        callerReturning([])
+        vi.mocked(selectMany)
+            .mockResolvedValueOnce({ data: [{ id: 'a', name: 'Scout' }], error: null } as never)
+            .mockResolvedValueOnce({ data: ['held', 'plain'].map(id => ({ id: `s-${id}`, agent_id: 'a', engine_session_id: `e-${id}`, title: id, status: 'awaiting_ack', updated_at: '2026-10-22T11:00:00Z' })), error: null } as never)
+            .mockResolvedValueOnce({ data: [{ id: 'held', metadata: { toolName: 'notify_user', held: true } }, { id: 'plain', metadata: { toolName: 'notify_user' } }].map(({ id, metadata }) => ({ agent_id: 'a', engine_session_id: `e-${id}`, kind: 'info', message: id, metadata, recipients: { me: 'mine' } })), error: null } as never)
+        vi.mocked(selectCount).mockResolvedValueOnce({ data: 0, error: null } as never)
+
+        const { items } = await listWorkspaceInbox(ctx, { foremanRuns: false })
+
+        expect(items.map(item => [item.id, item.held])).toEqual([['s-held', true], ['s-plain', undefined]])
+    })
+
     it('answers empty without reading further when the workspace has no coworker', async () => {
         vi.mocked(selectMany).mockResolvedValueOnce({ data: [], error: null } as never)
 

@@ -424,6 +424,8 @@ export const mobileApi = {
     deleteConversation: hubEndpoint({ method: 'DELETE', path: '/api/v1/conversations/{id}', response: 'none', errors: { 404: hubErrorSchema, 409: hubErrorSchema } }),
     // A heads-up read, or the error the conversation stopped on once seen: it goes back to rest.
     acknowledgeConversation: hubEndpoint({ method: 'POST', path: '/api/v1/conversations/{id}/acknowledge', response: 'none' }),
+    // A message held before it ran, run anyway. Null when nothing is left to run: another member ran it or marked it read first.
+    runHeldMessage: hubEndpoint({ method: 'POST', path: '/api/v1/conversations/{id}/held/run', response: conversationReplyResultSchema, errors: { 403: hubErrorSchema, 409: hubErrorSchema } }),
     // A button under a push: 409 once the card it names is no longer the one waiting, or the coworker is still busy.
     replyToConversation: hubEndpoint({ method: 'POST', path: '/api/v1/conversations/{id}/reply', body: conversationReplySchema, response: conversationReplyResultSchema, errors: { 409: hubErrorSchema } }),
     // The buttons a row of « Needs you » answers its request with, when there is a decision to make.

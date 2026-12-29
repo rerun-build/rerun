@@ -34,6 +34,7 @@ const engine = vi.hoisted(() => ({
     supportsSessionArchive: vi.fn<typeof import('@/lib/engine/client').supportsSessionArchive>(),
     setSessionArchived: vi.fn<typeof import('@/lib/engine/client').setSessionArchived>(),
     deleteSession: vi.fn<typeof import('@/lib/engine/client').deleteSession>(),
+    runHeldMessage: vi.fn<typeof import('@/lib/engine/client').runHeldMessage>(),
 }))
 
 vi.mock('@/lib/engine/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/engine/client')>()), ...engine }))

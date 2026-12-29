@@ -381,6 +381,8 @@ export const inboxItemSchema = z.object({
     message: z.string().nullable(),
     updatedAt: z.string(),
     count: z.number(),
+    // A message the screening held: opening its conversation does not read it, it waits to be run anyway or marked read.
+    held: z.literal(true).optional(),
 })
 export type InboxItem = z.infer<typeof inboxItemSchema>
 
