@@ -1,6 +1,6 @@
 'use client'
 
-import { VAULT_ACCOUNT_LABEL_MAX } from '@rerun/contracts'
+import { VAULT_ACCOUNT_LABEL_MAX, vaultAccountNameIdeas, vaultAccountNameTaken } from '@rerun/contracts'
 import { useState, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 
@@ -34,9 +34,8 @@ export function VaultNameAccount({ app, icon, suggestion, reported, others, onSa
     const [name, setName] = useState(suggestion)
     const [saving, setSaving] = useState(false)
     const trimmed = name.trim()
-    const taken = (candidate: string) => others.some(other => other.toLowerCase() === candidate.toLowerCase())
-    const reason = !trimmed ? t('required') : taken(trimmed) ? t('taken', { app }) : blockedReason
-    const ideas = [...new Set([reported, t('work'), t('personal')].filter((idea): idea is string => !!idea && idea !== trimmed && !taken(idea)))]
+    const reason = !trimmed ? t('required') : vaultAccountNameTaken(trimmed, others) ? t('taken', { app }) : blockedReason
+    const ideas = vaultAccountNameIdeas([reported, t('work'), t('personal')], trimmed, others)
 
     const save = async () => {
         if (reason || saving) return

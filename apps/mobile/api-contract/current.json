@@ -28117,6 +28117,9 @@
                                         "canAdd": {
                                             "type": "boolean"
                                         },
+                                        "canRename": {
+                                            "type": "boolean"
+                                        },
                                         "coworkers": {
                                             "items": {
                                                 "properties": {
@@ -29526,6 +29529,56 @@
                     }
                 },
                 "x-mobile-api": "setVaultDriveScope"
+            }
+        },
+        "/api/v1/vault/{id}/name": {
+            "post": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "name": {
+                                        "maxLength": 60,
+                                        "minLength": 1,
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "name"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "renameVaultEntry"
             }
         },
         "/api/v1/vault/{id}/values": {

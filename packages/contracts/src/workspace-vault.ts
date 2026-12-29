@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { driveFolderPickSchema } from './drive-folders.js'
 import { paidAppSlugSchema } from './paid-app.js'
 import { authMethodSummarySchema } from './service.js'
-import { API_METHODS, isApiBaseUrl, VAULT_ITEM_ID_RE, vaultEnvKeySchema, vaultItemKindSchema } from './vault.js'
+import { API_METHODS, isApiBaseUrl, VAULT_ACCOUNT_LABEL_MAX, VAULT_ITEM_ID_RE, vaultEnvKeySchema, vaultItemKindSchema } from './vault.js'
 
 // The workspace's Vault as the phone's "Vault and connectors" reads it: every entry, who may use it,
 // and the catalog to add an app from. Never a secret, never a token: names, labels and states only.
@@ -60,6 +60,8 @@ export const workspaceVaultSchema = z.object({
     boxes: z.array(z.object({ id: z.string(), name: z.string() })),
     canAdd: z.boolean(),
     isAdmin: z.boolean(),
+    // The box keeps the name given to an account (RER-1666): the phone offers to name the one it connects.
+    canRename: z.boolean().optional(),
 })
 export type WorkspaceVault = z.infer<typeof workspaceVaultSchema>
 
@@ -96,6 +98,9 @@ export const addVaultServiceInputSchema = z.object({
 })
 
 export const setVaultEntryApprovalInputSchema = z.object({ askBeforeWriting: z.boolean() })
+
+// The name a person gives the account of an app, shown over the one its sign-in reported.
+export const renameVaultEntryInputSchema = z.object({ name: z.string().trim().min(1).max(VAULT_ACCOUNT_LABEL_MAX) })
 
 export const configureVaultEntryInputSchema = z.object({
     values: z.record(z.string(), z.string()),

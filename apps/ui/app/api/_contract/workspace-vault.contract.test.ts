@@ -7,7 +7,7 @@ import { callRoute, contractContext, expectContract } from '@/test/mobile-contra
 import { fakeSupabase } from '@/test/supabase-fake'
 
 // The workspace's Vault as the phone's "Vault and connectors" reads and changes it.
-const vault = vi.hoisted(() => ({ listVault: vi.fn(), deleteVaultEntry: vi.fn(), shareVaultEntry: vi.fn(), setVaultEntryCoworkers: vi.fn(), setVaultEntryAskBeforeWriting: vi.fn() }))
+const vault = vi.hoisted(() => ({ listVault: vi.fn(), deleteVaultEntry: vi.fn(), shareVaultEntry: vi.fn(), setVaultEntryCoworkers: vi.fn(), setVaultEntryAskBeforeWriting: vi.fn(), renameVaultEntry: vi.fn() }))
 const install = vi.hoisted(() => ({ vaultCatalog: vi.fn(), addVaultService: vi.fn(), reconfigureVaultService: vi.fn(), replaceSecretValues: vi.fn() }))
 const connect = vi.hoisted(() => ({ startVaultSignIn: vi.fn(), claimVaultSignIn: vi.fn() }))
 const services = vi.hoisted(() => ({ getCatalogCopy: vi.fn() }))
@@ -159,6 +159,20 @@ describe("the workspace's Vault", () => {
         const { POST } = await import('@/app/api/v1/vault/[id]/approval/route')
         await expectContract(mobileApi.setVaultEntryApproval, await callRoute(POST, mobileApi.setVaultEntryApproval, { params: { id: STRIPE }, body: { askBeforeWriting: false } }))
         expect(vault.setVaultEntryAskBeforeWriting).toHaveBeenCalledWith(STRIPE, false, expect.anything())
+    })
+
+    // RER-1666: the phone names the account it just connected, as the web's "Name this account" does.
+    it('says whether the box keeps a name, and names an account', async () => {
+        vault.listVault.mockResolvedValue({ entries: [entry({ label: '@northwind.studio' })], coworkers: [], canAdd: true, isAdmin: false, canRename: true })
+        const { GET } = await import('@/app/api/v1/vault/route')
+
+        const read = (await expectContract(mobileApi.listVault, await callRoute(GET, mobileApi.listVault))) as { canRename?: boolean; entries: { account: string | null }[] }
+        expect(read.canRename).toBe(true)
+        expect(read.entries[0].account).toBe('@northwind.studio')
+
+        const { POST } = await import('@/app/api/v1/vault/[id]/name/route')
+        await expectContract(mobileApi.renameVaultEntry, await callRoute(POST, mobileApi.renameVaultEntry, { params: { id: GMAIL }, body: { name: 'Brand account' } }))
+        expect(vault.renameVaultEntry).toHaveBeenCalledWith(GMAIL, 'Brand account', expect.anything())
     })
 
     it('says which folders a Google Drive account is held to, browses its Drive and changes them', async () => {

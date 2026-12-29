@@ -174,6 +174,17 @@ export function vaultAccountLabel(item: { label?: string; customLabel?: string }
     return item.customLabel ?? item.label
 }
 
+// "Name this account", on the web and the phone: two accounts of one app never share a name.
+export function vaultAccountNameTaken(name: string, others: readonly string[]): boolean {
+    const wanted = name.trim().toLowerCase()
+    return others.some(other => other.toLowerCase() === wanted)
+}
+
+// The names offered under the field, in order: none empty, typed already, or taken.
+export function vaultAccountNameIdeas(candidates: readonly (string | null | undefined)[], typed: string, others: readonly string[]): string[] {
+    return [...new Set(candidates.filter((idea): idea is string => !!idea && idea !== typed && !vaultAccountNameTaken(idea, others)))]
+}
+
 // `item.json`. `agentIds` are the box's own agent ids, the coworkers attached to the item. Kept as is
 // when the item is shared with everyone, so going back to a selection restores the one it had.
 export const vaultItemConfigSchema = z.object({

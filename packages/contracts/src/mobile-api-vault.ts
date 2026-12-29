@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { setVaultDriveScopeInputSchema, vaultDriveFoldersQuerySchema, vaultDriveFoldersSchema } from './drive-folders.js'
 import { hubEndpoint } from './hub-endpoint.js'
 import { connectTargetSchema, signInClaimSchema } from './service.js'
-import { addVaultApiInputSchema, addVaultMcpInputSchema, addVaultSecretInputSchema, addVaultServiceInputSchema, configureVaultEntryInputSchema, replaceVaultValuesInputSchema, setVaultEntryAccessInputSchema, setVaultEntryApprovalInputSchema, vaultAddResultSchema, vaultCatalogAppSchema, workspaceVaultSchema } from './workspace-vault.js'
+import { addVaultApiInputSchema, addVaultMcpInputSchema, addVaultSecretInputSchema, addVaultServiceInputSchema, configureVaultEntryInputSchema, renameVaultEntryInputSchema, replaceVaultValuesInputSchema, setVaultEntryAccessInputSchema, setVaultEntryApprovalInputSchema, vaultAddResultSchema, vaultCatalogAppSchema, workspaceVaultSchema } from './workspace-vault.js'
 
 // The entries of `mobileApi` for the workspace's Vault, spread there in place: same rules as the registry.
 export const workspaceVaultEndpoints = {
@@ -18,6 +18,8 @@ export const workspaceVaultEndpoints = {
     setVaultEntryAccess: hubEndpoint({ method: 'POST', path: '/api/v1/vault/{id}/coworkers', body: setVaultEntryAccessInputSchema, response: 'none' }),
     // "Ask before posting" on an entry of the Vault that has an MCP server.
     setVaultEntryApproval: hubEndpoint({ method: 'POST', path: '/api/v1/vault/{id}/approval', body: setVaultEntryApprovalInputSchema, response: 'none' }),
+    // The name a newly connected account is given, as the web's "Name this account" does (RER-1666).
+    renameVaultEntry: hubEndpoint({ method: 'POST', path: '/api/v1/vault/{id}/name', body: renameVaultEntryInputSchema, response: 'none' }),
     // The folders a Google Drive account is held to (RER-1616): browsing its Drive to choose them, and the choice.
     listVaultDriveFolders: hubEndpoint({ method: 'GET', path: '/api/v1/vault/{id}/drive/folders', query: vaultDriveFoldersQuerySchema, response: vaultDriveFoldersSchema }),
     setVaultDriveScope: hubEndpoint({ method: 'POST', path: '/api/v1/vault/{id}/drive/scope', body: setVaultDriveScopeInputSchema, response: 'none' }),

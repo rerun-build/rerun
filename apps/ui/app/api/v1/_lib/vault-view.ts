@@ -69,6 +69,7 @@ export async function toWorkspaceVault(listing: VaultListing, workspaceId: numbe
         boxes: (spaces ?? []).filter(space => boxIds.has(space.id)).map(space => ({ id: space.id, name: space.name ?? '' })),
         canAdd: listing.canAdd,
         isAdmin: listing.isAdmin,
+        canRename: listing.canRename,
     }
 }
 
