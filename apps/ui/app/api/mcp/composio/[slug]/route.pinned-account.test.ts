@@ -113,6 +113,29 @@ describe('a Composio account its sign-in never pinned', () => {
     })
 })
 
+describe('an entry the Vault lends, called without the header the engine sets', () => {
+    it('stays signed in for every coworker, since the call does not act as its account (RER-1914)', async () => {
+        coworkerEntry({ vaultItemId: 'item-1', composio: { toolkit: 'gmail', serverName: 'gmail', connectedAccountId: 'ca_shared' } })
+        composioHolds('ca_shared', composioVaultOwnUserId(WORKSPACE_ID, 'item-1'))
+
+        const error = await errorOf(await POST(request(toolCall('GMAIL_SEND_EMAIL')), context()))
+
+        expect(executeTool).not.toHaveBeenCalled()
+        expect(upsertRegistryEntry).not.toHaveBeenCalled()
+        expect(error).toMatch(/^Gmail is connected through the workspace's Vault/)
+        expect(error).not.toContain('suggest_service')
+    })
+
+    it("still acts through the coworker's own account an entry was migrated with", async () => {
+        coworkerEntry({ vaultItemId: 'item-1', composio: { toolkit: 'gmail', serverName: 'gmail', connectedAccountId: 'ca_migrated' } })
+        composioHolds('ca_migrated', composioUserId('agent-own'))
+
+        await POST(request(toolCall('GMAIL_SEND_EMAIL')), context())
+
+        expect(executeTool).toHaveBeenCalledWith('rerun', 'GMAIL_SEND_EMAIL', { userId: composioUserId('agent-own'), connectedAccountId: 'ca_migrated' }, { to: 'a@b.c' })
+    })
+})
+
 describe('the project of a pinned account', () => {
     it('is asked of Composio once for successive calls', async () => {
         coworkerEntry({ composio: { toolkit: 'gmail', serverName: 'gmail', connectedAccountId: 'ca_twice' } })

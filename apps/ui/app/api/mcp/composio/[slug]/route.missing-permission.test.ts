@@ -91,6 +91,28 @@ describe('POST /api/mcp/composio/[slug]: a connection missing a permission', () 
         expect(deleteConnectedAccount).not.toHaveBeenCalled()
     })
 
+    describe('a Vault entry migrated from the coworker, called without the header the engine sets (RER-1914)', () => {
+        beforeEach(() => {
+            vi.mocked(readRegistry).mockResolvedValue({ services: { gmail: { ...entry, vaultItemId: 'item-1', composio: { toolkit: 'gmail', serverName: 'gmail', connectedAccountId: 'ca_migrated' } } } })
+        })
+
+        it('keeps its account and its sign-in for the coworkers sharing it', async () => {
+            account('ca_migrated', composioUserId('agent-own'), ['openid'])
+
+            expect(await errorText(await POST(request(toolCall('GMAIL_LIST_THREADS')), context()))).toBe(SCOPE_INSUFFICIENT)
+            expect(deleteConnectedAccount).not.toHaveBeenCalled()
+            expect(upsertRegistryEntry).not.toHaveBeenCalled()
+        })
+
+        it('still tells the agent to do without an optional permission', async () => {
+            account('ca_migrated', composioUserId('agent-own'), [...REQUESTED, 'openid'])
+
+            expect(await errorText(await POST(request(toolCall('GMAIL_LIST_THREADS')), context()))).toBe(optional('GMAIL_LIST_THREADS'))
+            expect(deleteConnectedAccount).not.toHaveBeenCalled()
+            expect(upsertRegistryEntry).not.toHaveBeenCalled()
+        })
+    })
+
     it('never judges an account of another app the registry names', async () => {
         vi.mocked(getConnectedAccount).mockResolvedValue({ id: 'ca_partial', userId: composioUserId('agent-own'), authConfigId: 'ac_drive', status: 'ACTIVE', toolkit: 'googledrive', grantedScopes: ['openid'] })
 

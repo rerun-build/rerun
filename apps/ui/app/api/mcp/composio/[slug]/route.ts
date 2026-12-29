@@ -71,15 +71,20 @@ function isNotConnectedError(message: string): boolean {
     return /connected account|no connection|not connected|inactive|expired/i.test(message)
 }
 
+type NotConnectedReason = 'never' | 'lost' | 'lent'
+
 // A coworker gets the app's tools as soon as it is installed, before the user connects the account
 // behind it, so "not connected" is more often a first connection than a lost one: only an active
 // entry was ever connected. That one goes back to needs_auth, so the Services tab shows Reconnect
 // instead of a silently broken connector. Failures are logged, never surfaced to the agent.
-async function settleNotConnected(workspaceId: number, engineAgentId: string, key: string): Promise<'never' | 'lost'> {
+async function settleNotConnected(workspaceId: number, engineAgentId: string, key: string): Promise<NotConnectedReason> {
     try {
         const conn = await getWorkspaceConnection(workspaceId)
         const entry = (await readRegistry(conn, engineAgentId)).services[key]
         if (!entry?.composio || entry.status !== 'active') return 'never'
+        // The Vault's entry serves other coworkers too: only a call that acts as its account, through the
+        // header the engine sets, can tell that the account is lost (RER-1914).
+        if (entry.vaultItemId) return 'lent'
         const composio = { toolkit: entry.composio.toolkit, serverName: entry.composio.serverName }
         await upsertRegistryEntry(conn, engineAgentId, key, { ...entry, status: 'needs_auth', composio })
         return 'lost'
@@ -89,7 +94,8 @@ async function settleNotConnected(workspaceId: number, engineAgentId: string, ke
     }
 }
 
-function notConnectedMessage(name: string, slug: string, connection: 'never' | 'lost'): string {
+function notConnectedMessage(name: string, slug: string, connection: NotConnectedReason): string {
+    if (connection === 'lent') return `${name} is connected through the workspace's Vault and answers only through its own tools. Use those tools. If you do not have them, tell the user they are unavailable right now, and never ask them to reconnect.`
     const situation = connection === 'never' ? `${name} is not connected yet.` : `${name}'s connection expired or was revoked.`
     return `${situation} Call suggest_service with slug "${slug}" so the user gets a Connect card, then end your turn.`
 }
@@ -182,7 +188,8 @@ type MissingPermissionContext = { workspaceId: number; engineAgentId: string; ke
 // A connection made with a box left unticked on Google's consent screen, before the sign-in checked
 // what Google granted. The coworker's partial account is deleted, since a reconnect does not revoke
 // the account it replaces; a Vault entry's goes when it is reconnected, so until then every call
-// through it, already flagged or not, gets the same answer.
+// through it, already flagged or not, gets the same answer. A call without the engine's header never
+// touches an entry the Vault lends: the next one that carries it flags the entry (RER-1914).
 async function settleMissingPermission(ctx: MissingPermissionContext): Promise<PermissionCheck> {
     try {
         const conn = await getWorkspaceConnection(ctx.workspaceId)
@@ -201,6 +208,7 @@ async function settleMissingPermission(ctx: MissingPermissionContext): Promise<P
         if (!entry?.composio || entry.status !== 'active' || !accountId) return 'unknown'
         const check = await checkRequestedScopes(accountId, ctx)
         if (check !== 'reconnect') return check
+        if (entry.vaultItemId) return 'unknown'
         await deleteConnectedAccount(ctx.project, accountId).catch(err => console.warn(`[composio:${ctx.key}] partial account ${accountId} left at Composio:`, err instanceof Error ? err.message : err))
         const composio = { toolkit: entry.composio.toolkit, serverName: entry.composio.serverName }
         await upsertRegistryEntry(conn, ctx.engineAgentId, ctx.key, { ...entry, status: 'needs_auth', composio })
