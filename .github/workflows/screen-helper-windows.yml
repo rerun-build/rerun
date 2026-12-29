@@ -9,6 +9,7 @@ on:
     branches: [master, staging]
     paths:
       - apps/desktop-app/native/win/**
+      - apps/desktop-app/native/smoke-harness.mjs
       - apps/desktop-app/scripts/build-native.mjs
       - .github/workflows/screen-helper-windows.yml
   workflow_dispatch:

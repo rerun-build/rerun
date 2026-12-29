@@ -1,0 +1,26 @@
+[package]
+name = "rerun-screen-helper"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+publish = false
+
+[[bin]]
+name = "rerun-screen-helper"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = "1"
+
+# A client of the X protocol written in Rust: the helper links no libX11 nor libxcb, at build or at run time.
+[target.'cfg(target_os = "linux")'.dependencies.x11rb]
+version = "0.14"
+default-features = false
+features = ["composite", "dpms", "xinput", "xkb", "xtest"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

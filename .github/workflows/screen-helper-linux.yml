@@ -1,0 +1,50 @@
+name: Screen helper (Linux)
+
+# The native helper a coworker drives a window of a Linux desktop through (apps/desktop-app/native/linux):
+# built, linted and unit tested, then driven on an X display of the runner (Xvfb, openbox, a compositor):
+# xterm, a zenity dialog, Chrome. Like the main CI, only on pull requests to master and staging, and only
+# when they touch the helper.
+
+on:
+  pull_request:
+    branches: [master, staging]
+    paths:
+      - apps/desktop-app/native/linux/**
+      - apps/desktop-app/native/smoke-harness.mjs
+      - apps/desktop-app/scripts/build-native.mjs
+      - .github/workflows/screen-helper-linux.yml
+  workflow_dispatch:
+
+concurrency:
+  group: screen-helper-linux-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  helper:
+    if: github.repository == 'rerun-build/rerun'
+    name: Build and smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/desktop-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: rustup component add clippy
+      - run: sudo apt-get update -q && sudo apt-get install -y -q xvfb openbox xcompmgr xterm zenity x11-utils x11-xkb-utils fonts-dejavu-core
+      - run: node scripts/build-native.mjs
+        env:
+          CI: 'true'
+      - name: The helper is static, so it starts on older distributions
+        run: ldd native/linux/build/rerun-screen-helper 2>&1 | grep -Eq 'not a dynamic executable|statically linked'
+      - run: cargo clippy --release --locked -- -D warnings
+        working-directory: apps/desktop-app/native/linux
+      - run: cargo test --release --locked
+        working-directory: apps/desktop-app/native/linux
+      # A compositor, as on GNOME and KDE: windows draw off screen, which is how a covered one is captured whole.
+      - run: xvfb-run -a -s '-screen 0 1600x1000x24' sh -c 'openbox & xcompmgr & sleep 2; node native/linux/smoke.mjs'
+      # Without one, as on i3 or Xfce with compositing off: the helper keeps the window drawn on its own.
+      - run: xvfb-run -a -s '-screen 0 1600x1000x24' sh -c 'openbox & sleep 2; SMOKE_COMPOSITED=0 node native/linux/smoke.mjs'

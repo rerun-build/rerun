@@ -3,7 +3,8 @@
 //            `native/mac/build/rerun-{screen,apps}-helper`, one universal binary for both chips
 //   Windows  the Rust crate `native/win` into `native/win/build/<x64|arm64>/rerun-screen-helper.exe`,
 //            one per installer
-// Elsewhere there is nothing to build and the app offers no screen control.
+//   Linux    the Rust crate `native/linux` into `native/linux/build/rerun-screen-helper`, for the chip it
+//            builds on (the release builds x64 only)
 import { execFileSync } from 'node:child_process'
 import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
@@ -75,5 +76,26 @@ function buildWindows() {
     }
 }
 
+function buildLinux() {
+    const crate = join(root, 'native/linux')
+    const output = join(crate, 'build', 'rerun-screen-helper')
+    if (upToDate([output], [join(crate, 'src'), join(crate, 'Cargo.toml'), join(crate, 'Cargo.lock')])) return
+    if (!hasCommand('cargo')) {
+        // A release or CI build without the helper would ship a Linux app with no screen control.
+        if (process.env.CI) throw new Error('[build-native] cargo is missing: install Rust (https://rustup.rs) to build the screen helper.')
+        console.warn('[build-native] cargo is missing: the app builds without screen control. Install Rust (https://rustup.rs) to get it.')
+        return
+    }
+    // Static on musl: built on the newest Ubuntu, a glibc binary would not start on an older distribution.
+    const target = `${process.arch === 'arm64' ? 'aarch64' : 'x86_64'}-unknown-linux-musl`
+    const staticBuild = hasCommand('rustup')
+    if (staticBuild) execFileSync('rustup', ['target', 'add', target], { stdio: 'inherit' })
+    execFileSync('cargo', ['build', '--release', '--locked', ...(staticBuild ? ['--target', target] : [])], { cwd: crate, stdio: 'inherit' })
+    mkdirSync(dirname(output), { recursive: true })
+    copyFileSync(join(crate, 'target', ...(staticBuild ? [target] : []), 'release', 'rerun-screen-helper'), output)
+    console.log(`[build-native] ${output}`)
+}
+
 if (process.platform === 'darwin') buildMac()
 else if (process.platform === 'win32') buildWindows()
+else if (process.platform === 'linux') buildLinux()

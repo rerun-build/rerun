@@ -3,3 +3,5 @@ release/
 native/mac/build/
 native/win/build/
 native/win/target/
+native/linux/build/
+native/linux/target/
