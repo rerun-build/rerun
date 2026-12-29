@@ -23,7 +23,7 @@ export async function grantRerunTopup(_workspaceId: number, _micros: number): Pr
 
 export async function logRerunUsage(_params: { workspaceId: number; engineAgentId?: string | null; model: string; tier: string; inputTokens: number; outputTokens: number; costMicros: number }): Promise<void> {}
 
-export type OpenRouterUsage = { prompt_tokens?: number; completion_tokens?: number; cost?: number; cost_details?: { upstream_inference_cost?: number | null } | null }
+export type OpenRouterUsage = { prompt_tokens?: number; completion_tokens?: number; cost?: number; is_byok?: boolean; cost_details?: { upstream_inference_cost?: number | null } | null }
 
 export function meteredFetch(_onUsage: (usage: OpenRouterUsage) => void): typeof globalThis.fetch {
     return globalThis.fetch

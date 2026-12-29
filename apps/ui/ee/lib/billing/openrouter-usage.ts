@@ -3,14 +3,14 @@
 // (app/api/llm/chat/completions) and the foreman, which runs its own streamText on the hub.
 // So the asking and the reading live here, as a fetch wrapper the caller hands to its provider.
 //
-// A call served on our own provider key (BYOK) is charged twice: `cost` is then only OpenRouter's
-// fee, and what the provider billed comes apart in `cost_details.upstream_inference_cost`, which is
-// 0 or null on every other call. The cost handed to the caller is the sum, so it is what we pay
-// whichever way the call was routed.
+// A call served on our own provider key (BYOK, `is_byok`) is charged twice: `cost` is then only
+// OpenRouter's fee, and what the provider billed comes apart in `cost_details.upstream_inference_cost`,
+// so the cost handed to the caller is their sum. Any other call is paid off OpenRouter's credit, and
+// `upstream_inference_cost` then repeats `cost`: adding it would count the call twice (RER-1845).
 
 import { MICROS_PER_USD } from '@/ee/lib/billing/plans'
 
-export type OpenRouterUsage = { prompt_tokens?: number; completion_tokens?: number; cost?: number; cost_details?: { upstream_inference_cost?: number | null } | null }
+export type OpenRouterUsage = { prompt_tokens?: number; completion_tokens?: number; cost?: number; is_byok?: boolean; cost_details?: { upstream_inference_cost?: number | null } | null }
 
 // `billedMicros` turns what a call cost us into what the caller is billed for it. Given, the usage
 // handed on carries that billed cost, so a box shows what came off its credit; `onUsage` still gets
@@ -24,7 +24,9 @@ function readUsage(value: unknown): OpenRouterUsage | null {
     const u = usage as OpenRouterUsage
     if (typeof u.cost !== 'number') return null
     const upstream = u.cost_details?.upstream_inference_cost
-    return typeof upstream === 'number' ? { ...u, cost: u.cost + upstream } : u
+    if (typeof upstream !== 'number') return u
+    const servedOnOurKey = u.is_byok ?? upstream !== u.cost
+    return servedOnOurKey ? { ...u, cost: u.cost + upstream } : u
 }
 
 function withUsageAsked(body: BodyInit | null | undefined): BodyInit | null | undefined {

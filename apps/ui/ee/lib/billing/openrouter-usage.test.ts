@@ -35,7 +35,7 @@ describe('meteredFetch', () => {
     })
 
     it('adds what the provider billed on our own key to the fee OpenRouter charged', async () => {
-        const usage = { prompt_tokens: 10, completion_tokens: 2, cost: 0.0001, cost_details: { upstream_inference_cost: 0.002 } }
+        const usage = { prompt_tokens: 10, completion_tokens: 2, cost: 0.0001, is_byok: true, cost_details: { upstream_inference_cost: 0.002 } }
         vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ choices: [], usage }))
         const onUsage = vi.fn()
 
@@ -54,10 +54,56 @@ describe('meteredFetch', () => {
         expect(onUsage).toHaveBeenCalledWith(usage)
     })
 
+    // Off our key, OpenRouter repeats what it charged as the provider bill: counting both doubled the debit.
+    it('counts a call that did not run on our own key once', async () => {
+        const usage = { prompt_tokens: 10, completion_tokens: 2, cost: 0.002, is_byok: false, cost_details: { upstream_inference_cost: 0.002 } }
+        vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ choices: [], usage }))
+        const onUsage = vi.fn()
+
+        await meteredFetch(onUsage)('https://openrouter.test', { method: 'POST', body: '{}' })
+
+        expect(onUsage.mock.calls[0]?.[0].cost).toBeCloseTo(0.002, 10)
+    })
+
+    it('counts a streamed call that did not run on our own key once', async () => {
+        const frames = [
+            `data: ${JSON.stringify({ choices: [{ delta: { content: 'hi' } }] })}\n\n`,
+            `data: ${JSON.stringify({ choices: [], usage: { prompt_tokens: 10, completion_tokens: 2, cost: 0.002, is_byok: false, cost_details: { upstream_inference_cost: 0.002 } } })}\n\n`,
+            'data: [DONE]\n\n',
+        ]
+        vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response(frames.join(''), { status: 200, headers: { 'content-type': 'text/event-stream' } }))
+        const onUsage = vi.fn()
+
+        const res = await meteredFetch(onUsage)('https://openrouter.test', { method: 'POST', body: '{}' })
+
+        expect(await res.text()).toBe(frames.join(''))
+        expect(onUsage.mock.calls[0]?.[0].cost).toBeCloseTo(0.002, 10)
+    })
+
+    it('counts the two amounts once when OpenRouter does not say how the call was routed and they are equal', async () => {
+        const usage = { prompt_tokens: 10, completion_tokens: 2, cost: 0.002, cost_details: { upstream_inference_cost: 0.002 } }
+        vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ choices: [], usage }))
+        const onUsage = vi.fn()
+
+        await meteredFetch(onUsage)('https://openrouter.test', { method: 'POST', body: '{}' })
+
+        expect(onUsage.mock.calls[0]?.[0].cost).toBeCloseTo(0.002, 10)
+    })
+
+    it('adds the provider bill when OpenRouter does not say how the call was routed and the amounts differ', async () => {
+        const usage = { prompt_tokens: 10, completion_tokens: 2, cost: 0.0001, cost_details: { upstream_inference_cost: 0.002 } }
+        vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ choices: [], usage }))
+        const onUsage = vi.fn()
+
+        await meteredFetch(onUsage)('https://openrouter.test', { method: 'POST', body: '{}' })
+
+        expect(onUsage.mock.calls[0]?.[0].cost).toBeCloseTo(0.0021, 10)
+    })
+
     it('adds the provider bill read off the last frame of a stream', async () => {
         const frames = [
             `data: ${JSON.stringify({ choices: [{ delta: { content: 'hi' } }] })}\n\n`,
-            `data: ${JSON.stringify({ choices: [], usage: { prompt_tokens: 10, completion_tokens: 2, cost: 0.0001, cost_details: { upstream_inference_cost: 0.002 } } })}\n\n`,
+            `data: ${JSON.stringify({ choices: [], usage: { prompt_tokens: 10, completion_tokens: 2, cost: 0.0001, is_byok: true, cost_details: { upstream_inference_cost: 0.002 } } })}\n\n`,
             'data: [DONE]\n\n',
         ]
         vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response(frames.join(''), { status: 200, headers: { 'content-type': 'text/event-stream' } }))
@@ -84,12 +130,23 @@ describe('meteredFetch', () => {
         })
 
         it('folds the provider bill into the billed cost, so nothing adds it twice', async () => {
-            const usage = { prompt_tokens: 10, completion_tokens: 2, cost: 0.0004, cost_details: { upstream_inference_cost: 0.0036 } }
+            const usage = { prompt_tokens: 10, completion_tokens: 2, cost: 0.0004, is_byok: true, cost_details: { upstream_inference_cost: 0.0036 } }
             vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ choices: [], usage }))
 
             const res = await meteredFetch(() => {}, { billedMicros: byOneAndAQuarter })('https://openrouter.test', { method: 'POST', body: '{}' })
 
             expect((await res.json()).usage).toEqual({ ...usage, cost: 0.005, cost_details: { upstream_inference_cost: null } })
+        })
+
+        it('bills a call that did not run on our own key on its cost alone', async () => {
+            const usage = { prompt_tokens: 10, completion_tokens: 2, cost: 0.002, is_byok: false, cost_details: { upstream_inference_cost: 0.002 } }
+            vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ choices: [], usage }))
+            const onUsage = vi.fn()
+
+            const res = await meteredFetch(onUsage, { billedMicros: byOneAndAQuarter })('https://openrouter.test', { method: 'POST', body: '{}' })
+
+            expect((await res.json()).usage).toEqual({ ...usage, cost: 0.0025, cost_details: { upstream_inference_cost: null } })
+            expect(onUsage.mock.calls[0]?.[0].cost).toBeCloseTo(0.002, 10)
         })
 
         it('rewrites only the usage frame of a stream, cut anywhere, its last line without a newline', async () => {
