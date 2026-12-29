@@ -307,6 +307,16 @@ If you started Rerun without running the check, `RERUN_ENGINE_API_KEY` is still 
 
 The engine migrates its data-dir on start. When a release adds database migrations, apply them too: `npx supabase db push` for a project on supabase.com, the same command with `--yes --db-url` and the address from [Install](#2-set-up-supabase) for open source Supabase, or `npx supabase migration up` for the local stack.
 
+Up to the end of December 2026, the files attached to Chief of Staff conversations were kept in a `foreman-files` Storage bucket. They now live in the Chief of Staff's folder on the workspace's server. To bring the older ones along, run once, from a checkout where `pnpm install` ran, on the machine that runs `docker compose`. The script reaches the engine compose started on `RERUN_ENGINE_PORT`, and a server you paired at its `engine_host`:
+
+```bash
+cd apps/ui
+../engine/node_modules/.bin/tsx --env-file=../../.env scripts/foreman-files-to-engine.ts           # what it would do
+../engine/node_modules/.bin/tsx --env-file=../../.env scripts/foreman-files-to-engine.ts --purge   # copy, then delete the bucket
+```
+
+`--purge` deletes nothing until every file of a workspace with a server is on that server. The files of a workspace with no server go with the bucket.
+
 <Note>
   The values starting with `NEXT_PUBLIC_` are baked into the app when it is built. So is `ADMIN_EMAILS`. After changing one, rebuild with `docker compose up -d --build`. Other values only need `docker compose up -d`.
 </Note>

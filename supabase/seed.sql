@@ -831,7 +831,6 @@ insert into storage.buckets (id, name, public) values
 ('changelog-images', 'changelog-images', true),
 ('coworker-images', 'coworker-images', true),
 ('expert-photos', 'expert-photos', true),
-('foreman-files', 'foreman-files', false),
 ('landing-media', 'landing-media', true),
 ('organization-icons', 'organization-icons', true),
 ('published', 'published', false),
