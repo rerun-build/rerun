@@ -8,26 +8,6 @@ import { agentKeysListSchema, createCoworkerSchema, createdCoworkerSchema, updat
 import { accountDeletionStatusSchema, appSessionSchema, backupCodeRequestSchema, deleteAccountRequestSchema, emailCodePreparedSchema, emailCodeRequestSchema, passkeyAloneSignInRequestSchema, passkeyOptionsSchema, passkeySignInRequestSchema, phoneCodeRequestSchema, phoneCodeSentSchema, phoneSignInRequestSchema, raisedSessionSchema, signInRefusalSchema } from './app-auth.js'
 import { agentViewSchema, boardAgentSchema, boxSchema, coworkerEmailViewSchema, workspaceSummarySchema } from './board.js'
 import { coworkerAddressAvailabilitySchema, coworkerAddressQuerySchema } from './coworker-address.js'
-import { brainConfirmSectionsSchema, brainItemMetaPatchSchema, brainPageResponseSchema, brainProposalResponseSchema, brainProposalsListSchema, brainRevertRequestSchema, brainRevisionContentSchema } from './brain.js'
-import {
-    brainOverviewSchema,
-    brainPageSaveSchema,
-    brainProposalDecisionSchema,
-    brainPublishedListSchema,
-    brainSeedRequestSchema,
-    brainSkillAudienceRequestSchema,
-    brainSkillShareRequestSchema,
-    brainSkillsViewSchema,
-    brainSkillViewSchema,
-    brainSkillWriteSchema,
-    shareableSkillsSchema,
-    sharedFilesQuerySchema,
-    sharedFilesSchema,
-    sharedTableQuerySchema,
-    sharedTablesSchema,
-} from './brain-app.js'
-import { brainAccessDirectorySchema, brainPageAccessRequestSchema } from './brain-access.js'
-import { brainSkillJoinLockUpdateSchema, brainSkillRevisionContentSchema, brainSkillRevisionsListSchema, brainSkillUpdateSchema } from './skill.js'
 import { clientConfigSchema } from './client.js'
 import { machineHealthViewSchema, machineSaturationViewSchema } from './health.js'
 import { planNudgeRecordSchema, planNudgeStateSchema } from './plan-nudge.js'
@@ -70,7 +50,7 @@ import { coworkerStickerSchema, stickerIconSchema } from './coworker-look.js'
 import { savedCoworkerLookSchema, stickerIconPageQuerySchema, stickerIconPageSchema, stickerPictureSchema } from './sticker-catalog.js'
 import { coworkerFilesSchema } from './file.js'
 import { libraryTemplateSummarySchema, templateInstallOutcomeSchema, templateInstallRequestSchema } from './template-library.js'
-import { coworkerTableQuerySchema, coworkerTableSchema, engineDbRowsSchema } from './engine-data.js'
+import { coworkerTableQuerySchema, coworkerTableSchema } from './engine-data.js'
 import {
     checkinPointsResponseSchema,
     foremanEngineConversationSchema,
@@ -85,6 +65,7 @@ import {
 import { hubEndpoint, hubErrorSchema, type HubEndpoint, type HubPage } from './hub-endpoint.js'
 import { workspaceVaultEndpoints } from './mobile-api-vault.js'
 import { meetingActionSchema, meetingSchema } from './meeting.js'
+import { brainMobileApi } from './mobile-api-brain.js'
 import { devicePushRequestSchema, devicePushSchema, deviceTokenSchema, meSchema, memberProfileSchema } from './me.js'
 import { inboxMentionSchema, mentionMemberSchema } from './member-mentions.js'
 import { messageFeedbackDetailsRequestSchema, messageFeedbackEntrySchema, messageFeedbackRateRequestSchema, messageFeedbackScopeSchema } from './message-feedback.js'
@@ -458,36 +439,7 @@ export const mobileApi = {
     updateMessageFeedback: hubEndpoint({ method: 'PATCH', path: '/api/v1/feedback/{id}', body: messageFeedbackDetailsRequestSchema, response: 'none' }),
     clearMessageFeedback: hubEndpoint({ method: 'DELETE', path: '/api/v1/feedback/{id}', response: 'none' }),
     searchConversations: hubEndpoint({ method: 'GET', path: '/api/v1/conversations/search', query: conversationSearchQuerySchema, response: z.array(conversationHitSchema) }),
-    revertBrainPage: hubEndpoint({ method: 'POST', path: '/api/v1/brain/pages/{slug}/revert', body: brainRevertRequestSchema, response: 'none', errors: { 409: hubErrorSchema } }),
-
-    // The Brain screen: the web's Brain, read and written through the same actions.
-    getBrain: hubEndpoint({ method: 'GET', path: '/api/v1/brain', response: brainOverviewSchema }),
-    seedBrain: hubEndpoint({ method: 'POST', path: '/api/v1/brain/seed', body: brainSeedRequestSchema, response: 'none', errors: { 400: hubErrorSchema } }),
-    getBrainPage: hubEndpoint({ method: 'GET', path: '/api/v1/brain/pages/{slug}', response: brainPageResponseSchema, errors: { 404: hubErrorSchema } }),
-    saveBrainPage: hubEndpoint({ method: 'PUT', path: '/api/v1/brain/pages/{slug}', body: brainPageSaveSchema, response: brainPageResponseSchema, errors: { 409: hubErrorSchema } }),
-    deleteBrainPage: hubEndpoint({ method: 'DELETE', path: '/api/v1/brain/pages/{slug}', response: 'none' }),
-    setBrainPageMeta: hubEndpoint({ method: 'PATCH', path: '/api/v1/brain/pages/{slug}/meta', body: brainItemMetaPatchSchema, response: brainPageResponseSchema }),
-    setBrainPageAccess: hubEndpoint({ method: 'PUT', path: '/api/v1/brain/pages/{slug}/access', body: brainPageAccessRequestSchema, response: brainPageResponseSchema, errors: { 400: hubErrorSchema } }),
-    getBrainAccessDirectory: hubEndpoint({ method: 'GET', path: '/api/v1/brain/access-directory', response: brainAccessDirectorySchema }),
-    confirmBrainSections: hubEndpoint({ method: 'POST', path: '/api/v1/brain/pages/{slug}/confirm', body: brainConfirmSectionsSchema, response: brainPageResponseSchema }),
-    getBrainRevision: hubEndpoint({ method: 'GET', path: '/api/v1/brain/pages/{slug}/revisions/{revisionId}', response: brainRevisionContentSchema, errors: { 404: hubErrorSchema } }),
-    listBrainProposals: hubEndpoint({ method: 'GET', path: '/api/v1/brain/proposals', response: brainProposalsListSchema }),
-    decideBrainProposal: hubEndpoint({ method: 'POST', path: '/api/v1/brain/proposals/{id}', body: brainProposalDecisionSchema, response: brainProposalResponseSchema }),
-    listBrainPublished: hubEndpoint({ method: 'GET', path: '/api/v1/brain/published', response: brainPublishedListSchema }),
-    listBrainSkills: hubEndpoint({ method: 'GET', path: '/api/v1/brain/skills', response: brainSkillsViewSchema }),
-    createBrainSkill: hubEndpoint({ method: 'POST', path: '/api/v1/brain/skills', body: brainSkillWriteSchema, response: brainSkillViewSchema }),
-    updateBrainSkill: hubEndpoint({ method: 'PATCH', path: '/api/v1/brain/skills/{slug}', body: brainSkillUpdateSchema, response: brainSkillViewSchema }),
-    deleteBrainSkill: hubEndpoint({ method: 'DELETE', path: '/api/v1/brain/skills/{slug}', response: 'none' }),
-    setBrainSkillAudience: hubEndpoint({ method: 'PUT', path: '/api/v1/brain/skills/{slug}/audience', body: brainSkillAudienceRequestSchema, response: brainSkillViewSchema }),
-    setBrainSkillJoinLock: hubEndpoint({ method: 'PUT', path: '/api/v1/brain/skills/{slug}/join-lock', body: brainSkillJoinLockUpdateSchema, response: brainSkillViewSchema }),
-    listBrainSkillRevisions: hubEndpoint({ method: 'GET', path: '/api/v1/brain/skills/{slug}/revisions', response: brainSkillRevisionsListSchema, errors: { 404: hubErrorSchema } }),
-    getBrainSkillRevision: hubEndpoint({ method: 'GET', path: '/api/v1/brain/skills/{slug}/revisions/{revisionId}', response: brainSkillRevisionContentSchema, errors: { 404: hubErrorSchema } }),
-    revertBrainSkill: hubEndpoint({ method: 'POST', path: '/api/v1/brain/skills/{slug}/revert', body: brainRevertRequestSchema, response: brainSkillViewSchema, errors: { 409: hubErrorSchema } }),
-    listShareableSkills: hubEndpoint({ method: 'GET', path: '/api/v1/brain/shareable-skills', response: shareableSkillsSchema }),
-    shareSkillToBrain: hubEndpoint({ method: 'POST', path: '/api/v1/brain/skill-shares', body: brainSkillShareRequestSchema, response: brainSkillViewSchema }),
-    listSharedFiles: hubEndpoint({ method: 'GET', path: '/api/v1/brain/files', query: sharedFilesQuerySchema, response: sharedFilesSchema }),
-    listSharedTables: hubEndpoint({ method: 'GET', path: '/api/v1/brain/tables', response: sharedTablesSchema }),
-    readSharedTable: hubEndpoint({ method: 'GET', path: '/api/v1/brain/tables/{table}', query: sharedTableQuerySchema, response: engineDbRowsSchema, errors: { 404: hubErrorSchema } }),
+    ...brainMobileApi,
 
     getInbox: hubEndpoint({ method: 'GET', path: '/api/v1/inbox', response: inboxSchema }),
     // The teammates' mentions waiting for the caller, which the inbox lists among what needs them.

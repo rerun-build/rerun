@@ -33,6 +33,8 @@ const engine = vi.hoisted(() => ({
     setBrainPageMeta: vi.fn<typeof import('@/lib/engine/client').setBrainPageMeta>(),
     setBrainPageAccess: vi.fn<typeof import('@/lib/engine/client').setBrainPageAccess>(),
     supportsBrainPageAccess: vi.fn<typeof import('@/lib/engine/client').supportsBrainPageAccess>(),
+    supportsBrainExport: vi.fn<typeof import('@/lib/engine/client').supportsBrainExport>(),
+    fetchBrainExport: vi.fn<typeof import('@/lib/engine/client').fetchBrainExport>(),
     deleteBrainPage: vi.fn<typeof import('@/lib/engine/client').deleteBrainPage>(),
     confirmBrainSections: vi.fn<typeof import('@/lib/engine/client').confirmBrainSections>(),
     readBrainRevision: vi.fn<typeof import('@/lib/engine/client').readBrainRevision>(),
@@ -63,6 +65,7 @@ const agents: Row<'agents'>[] = [{ id: 'agent-scout', name: 'Scout', handle: 'sc
 const spaces: Row<'spaces'>[] = [{ id: 'space-sales', workspace_id: 7, name: 'Sales', visibility: 'workspace', sidebar_order: 0, created_at: '2026-11-02T09:00:00.000Z' }]
 const engine_pool: Row<'engine_pool'>[] = [{ id: 'pool-1', engine_host: 'box-001.rerun.internal', engine_api_key: 'key', provider_server_id: 'srv-1', claimed_by_workspace_id: 7 }]
 
+const zip = new Uint8Array([0x50, 0x4b, 0x05, 0x06])
 const summary: BrainPageSummary = { slug: 'voice', title: 'Voice', type: 'voice', hash: 'h-1', updatedAt: '2026-12-10T09:00:00.000Z', updatedBy: 'agent:scout', tags: [], createdBy: 'seed', spaceId: null, access: null }
 const page: BrainPage = { ...summary, tags: [], content: '## Tone\nWarm and plain.', sources: [], unconfirmed: ['Tone'], links: [], backlinks: [{ slug: 'offering', title: 'Offering' }] }
 const revision: BrainRevision = { id: 'rev-1', slug: 'voice', title: 'Voice', hash: 'h-0', author: 'seed', proposalId: null, createdAt: '2026-12-01T09:00:00.000Z' }
@@ -114,6 +117,8 @@ beforeEach(() => {
     engine.writeBrainPage.mockResolvedValue({ page, revisions: [revision] })
     engine.setBrainPageMeta.mockResolvedValue({ page, revisions: [revision] })
     engine.supportsBrainPageAccess.mockResolvedValue(true)
+    engine.supportsBrainExport.mockResolvedValue(true)
+    engine.fetchBrainExport.mockImplementation(async () => new Response(zip, { headers: { 'Content-Type': 'application/zip' } }))
     engine.setBrainPageAccess.mockImplementation(async (_conn, _slug, access) => ({ page: { ...page, access }, revisions: [revision] }))
     engine.deleteBrainPage.mockResolvedValue()
     engine.confirmBrainSections.mockResolvedValue({ page: { ...page, unconfirmed: [] }, revisions: [revision] })
@@ -175,6 +180,18 @@ describe('the Brain of the app', { timeout: 30_000 }, () => {
         engine.supportsBrainPageAccess.mockResolvedValue(false)
         const { PUT } = await import('@/app/api/v1/brain/pages/[slug]/access/route')
         await expectContract(mobileApi.setBrainPageAccess, await callRoute(PUT, mobileApi.setBrainPageAccess, { params: { slug: 'voice' }, body: { access: null } }), 400)
+    })
+
+    it('downloads the pages as a ZIP built for the person as its reader', async () => {
+        const { GET } = await import('@/app/api/v1/brain/export/route')
+        expect(await expectContract(mobileApi.exportBrainPages, await callRoute(GET, mobileApi.exportBrainPages))).toEqual(zip)
+        expect(engine.fetchBrainExport).toHaveBeenCalledWith(expect.objectContaining({ brainReader: expect.objectContaining({ id: expect.any(String) }) }), expect.anything())
+    })
+
+    it('says the machine must be updated before it downloads the pages', async () => {
+        engine.supportsBrainExport.mockResolvedValue(false)
+        const { GET } = await import('@/app/api/v1/brain/export/route')
+        expect(await expectContract(mobileApi.exportBrainPages, await callRoute(GET, mobileApi.exportBrainPages), 409)).toMatchObject({ code: 'brainExportEngineOutdated' })
     })
 
     it('answers 409 when the page moved since it was read', async () => {

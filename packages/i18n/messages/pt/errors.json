@@ -170,6 +170,7 @@
     "messageEditEngineOutdated": "Atualize a máquina deste workspace para editar ou excluir mensagens.",
     "messageForkEngineOutdated": "Atualize a máquina deste workspace para bifurcar mensagens.",
     "messageReactionsEngineOutdated": "Atualize a máquina deste workspace para reagir às mensagens.",
+    "brainExportEngineOutdated": "Atualize a máquina deste workspace para baixar as páginas.",
     "messageEditRunInFlight": "Espere a resposta terminar, ou interrompa-a, antes de alterar uma mensagem.",
     "saveFeedbackFailed": "Não foi possível salvar seu feedback",
     "feedbackNotFound": "Feedback não encontrado",

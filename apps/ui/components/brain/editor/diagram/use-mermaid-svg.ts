@@ -50,6 +50,11 @@ function configFor(dark: boolean): MermaidConfig {
 let renders = 0
 const DEBOUNCE_MS = 250
 
+// Mermaid writes the palette into the picture itself: a page printed light needs its diagrams drawn light.
+export function renderMermaidSvg(source: string, theme: 'light' | 'dark'): Promise<string> {
+    return loadRenderer().then(({ render }) => render(`brain-diagram-${++renders}`, source, configFor(theme === 'dark')))
+}
+
 type MermaidState ={ svg: string | null; error: boolean; loading: boolean }
 
 // The last diagram that drew stays on screen while its source is being typed, and an error only
@@ -64,13 +69,10 @@ export function useMermaidSvg(source: string, theme?: 'light' | 'dark'): Mermaid
         let active = true
         const timer = window.setTimeout(
             () => {
-                const id = `brain-diagram-${++renders}`
-                loadRenderer()
-                    .then(({ render }) => render(id, source, configFor(dark)))
-                    .then(
-                        svg => active && setState({ svg, error: false, loading: false }),
-                        () => active && setState(previous => ({ svg: previous.svg, error: true, loading: false })),
-                    )
+                renderMermaidSvg(source, dark ? 'dark' : 'light').then(
+                    svg => active && setState({ svg, error: false, loading: false }),
+                    () => active && setState(previous => ({ svg: previous.svg, error: true, loading: false })),
+                )
             },
             state.svg ? DEBOUNCE_MS : 0,
         )

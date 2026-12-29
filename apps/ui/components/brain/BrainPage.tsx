@@ -17,10 +17,12 @@ import { addedByOf, type BrainFiling } from '@/lib/brain/items'
 import { brainSourceLabels } from '@/lib/brain/labels'
 import { BRAIN_PAGE_ICONS } from '@/lib/brain/page-icons'
 import type { BrainPageDetail } from '@/lib/engine/client'
-import { ChevronRightIcon, CopyIcon, EllipsisIcon, HistoryIcon, Trash2Icon } from '@/lib/icons'
+import { downloadBlob } from '@/lib/files/download-blob'
+import { printHtml } from '@/lib/files/print-html'
+import { ChevronRightIcon, CopyIcon, DownloadIcon, EllipsisIcon, FileTextIcon, HistoryIcon, Trash2Icon } from '@/lib/icons'
 import { shortRelativeTime } from '@/lib/time'
 import { cn } from '@/lib/utils'
-import { latestSaves, type BrainAccessMember, type BrainItemMetaPatch, type BrainPageAccess, type BrainPage as BrainPageData, type BrainPageSummary, type BrainPageType, type BrainProposal } from '@rerun/contracts'
+import { brainPageMarkdown, latestSaves, type BrainAccessMember, type BrainItemMetaPatch, type BrainPageAccess, type BrainPage as BrainPageData, type BrainPageSummary, type BrainPageType, type BrainProposal } from '@rerun/contracts'
 import { Badge } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
@@ -95,6 +97,8 @@ export function BrainPage({ detail, pages, titles, files, proposal, filing, acce
     const [deleting, setDeleting] = useState(false)
     const [confirming, setConfirming] = useState(false)
     const editorHandle = useRef<BrainEditorHandle>(null)
+    // What the page holds now, a change not saved yet included: what a download writes.
+    const typedContent = useRef(page.content)
     const filingCrumbs = useFilingCrumbs()
     // Shown at once, then replaced by what the engine kept; put back if it refused.
     const [filed, setFiled] = useState({ tags: page.tags, spaceId: page.spaceId })
@@ -143,6 +147,7 @@ export function BrainPage({ detail, pages, titles, files, proposal, filing, acce
         setTitle(latest.title)
         setType(latest.type)
         setContent(latest.content)
+        typedContent.current = latest.content
         setEditorKey(key => key + 1)
     }
 
@@ -161,6 +166,13 @@ export function BrainPage({ detail, pages, titles, files, proposal, filing, acce
         else toast.error(errorText(result))
     }
 
+    const pageTitle = title.trim() || t('crumbs.untitled')
+    const downloadMarkdown = () => downloadBlob(new Blob([brainPageMarkdown({ title: pageTitle, content: typedContent.current })], { type: 'text/markdown;charset=utf-8' }), `${page.slug}.md`)
+    const downloadPdf = async () => {
+        const html = await editorHandle.current?.printableHtml()
+        if (html) printHtml(pageTitle, html)
+    }
+
     const status = saveLabel(autosave.status, page, locale, tPage)
 
     return (
@@ -175,7 +187,7 @@ export function BrainPage({ detail, pages, titles, files, proposal, filing, acce
                             <EllipsisIcon />
                         </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="w-48">
+                    <DropdownMenuContent align="end" className="w-auto min-w-48">
                         <DropdownMenuItem
                             onSelect={() => {
                                 void navigator.clipboard.writeText(`[[${page.slug}]]`)
@@ -186,6 +198,12 @@ export function BrainPage({ detail, pages, titles, files, proposal, filing, acce
                         </DropdownMenuItem>
                         <DropdownMenuItem onSelect={onHistory}>
                             <HistoryIcon /> {tPage('versionHistory')}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onSelect={downloadMarkdown}>
+                            <DownloadIcon /> {tPage('downloadMarkdown')}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onSelect={() => void downloadPdf()}>
+                            <FileTextIcon /> {tPage('downloadPdf')}
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem variant="destructive" onSelect={() => setConfirmingDelete(true)}>
@@ -282,7 +300,10 @@ export function BrainPage({ detail, pages, titles, files, proposal, filing, acce
                         handleRef={editorHandle}
                         onOpenPage={onOpenPage}
                         onOpenFile={onOpenFile}
-                        onChange={markdown => autosave.edit({ content: markdown })}
+                        onChange={markdown => {
+                            typedContent.current = markdown
+                            autosave.edit({ content: markdown })
+                        }}
                         onBlur={() => void autosave.flush()}
                     />
 

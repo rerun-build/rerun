@@ -170,6 +170,7 @@
     "messageEditEngineOutdated": "Обнови машината на пространството, за да редактираш или изтриваш съобщения.",
     "messageForkEngineOutdated": "Обнови машината на пространството, за да разклоняваш съобщения.",
     "messageReactionsEngineOutdated": "Обнови машината на това работно пространство, за да реагираш на съобщения.",
+    "brainExportEngineOutdated": "Обновете машината на този workspace, за да изтеглите страниците.",
     "messageEditRunInFlight": "Изчакай отговорът да приключи или го спри, преди да променяш съобщение.",
     "saveFeedbackFailed": "Мнението ти не се запази",
     "feedbackNotFound": "Мнението не е намерено",

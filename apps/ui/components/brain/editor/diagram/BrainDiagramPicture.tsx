@@ -31,7 +31,7 @@ export function BrainDiagramPicture({ source, theme, className, onSettled }: Bra
         <div className={cn('relative', className)}>
             {/* The fade writes its own inline opacity: the error dims a wrapper around it. */}
             <div className={cn('transition-opacity ease-standard duration-(--motion-fast)', state.error && 'opacity-50')}>
-                <motion.div key={state.svg.length} {...MOTION.fade} dir="ltr" className="flex justify-center p-4 [&_svg]:h-auto [&_svg]:max-w-full" dangerouslySetInnerHTML={{ __html: state.svg }} />
+                <motion.div key={state.svg.length} {...MOTION.fade} data-diagram-picture dir="ltr" className="flex justify-center p-4 [&_svg]:h-auto [&_svg]:max-w-full" dangerouslySetInnerHTML={{ __html: state.svg }} />
             </div>
             {state.error && <p className="pb-3 text-center text-xs text-destructive">{t('syntaxError')}</p>}
         </div>

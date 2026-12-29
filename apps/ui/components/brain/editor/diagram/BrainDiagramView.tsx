@@ -32,8 +32,8 @@ export function BrainDiagramView({ node, editor }: NodeViewProps) {
     const editable = editor.isEditable
     const [mode, setMode] = useState<ViewMode>(() => (source.trim() === DIAGRAM_STARTER || source.trim() === '' ? 'source' : 'diagram'))
     return (
-        <NodeViewWrapper className="group/diagram relative my-3 overflow-hidden rounded-xl bg-muted/60">
-            <div contentEditable={false} className={cn('absolute top-2 end-2 z-10 flex items-center gap-1', REVEAL, mode === 'source' && 'opacity-100')}>
+        <NodeViewWrapper data-diagram className="group/diagram relative my-3 overflow-hidden rounded-xl bg-muted/60">
+            <div contentEditable={false} className={cn('absolute top-2 end-2 z-10 flex items-center gap-1 print:hidden', REVEAL, mode === 'source' && 'opacity-100')}>
                 {editable && (
                     <Segmented
                         variant="compact"

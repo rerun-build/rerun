@@ -10,15 +10,19 @@ import type { SharedFilesTree } from '@/components/brain/useSharedFilesTree'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
+import { Spinner } from '@/components/ui/spinner'
 import { fileMetaOf, type BrainFiling } from '@/lib/brain/items'
 import { BRAIN_PAGE_ICONS } from '@/lib/brain/page-icons'
 import { isCardType } from '@/lib/brain/labels'
-import { boxOfItem, filesOfBox, humanizeTableName, pagesOfBox } from '@rerun/contracts'
+import { boxOfItem, filesOfBox, hubPath, humanizeTableName, mobileApi, pagesOfBox } from '@rerun/contracts'
 import type { EngineDbTable } from '@/lib/engine/types'
-import { BoxIcon, BrainIcon, DatabaseIcon, FileIcon, FileTextIcon, FolderIcon, GlobeIcon, InboxIcon, LayersIcon, PlusIcon, SearchIcon, Share2Icon, TableIcon, UploadIcon } from '@/lib/icons'
+import { downloadBlob } from '@/lib/files/download-blob'
+import { useErrorText } from '@/hooks/useErrorText'
+import { BoxIcon, BrainIcon, DatabaseIcon, DownloadIcon, FileIcon, FileTextIcon, FolderIcon, GlobeIcon, InboxIcon, LayersIcon, PlusIcon, SearchIcon, Share2Icon, TableIcon, UploadIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import type { BrainPageSummary, BrainSkill } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
+import { toast } from 'sonner'
 import { useMemo, useState, type Ref } from 'react'
 
 type BrainSidebarProps = {
@@ -70,9 +74,11 @@ function ProposalsBadge({ count }: { count: number }) {
 // and what agents proposed, the skills, the shared folder and the shared database.
 export function BrainSidebar({ pages, skills = NO_SKILLS, skillsAvailable = false, pagesAvailable, selection, tab, openProposals, publishedEnabled, files, tables, filing, newPageDraft, searchRef, searchOpen, onSearchOpenChange, onSelect, onImport }: BrainSidebarProps) {
     const t = useTranslations('brain.sidebar')
+    const errorText = useErrorText()
     const tCrumbs = useTranslations('brain.crumbs')
     const boxLabel = useBoxLabel()
     const [query, setQuery] = useState('')
+    const [exporting, setExporting] = useState(false)
     const everyone = pagesOfBox(null, pages, filing.boxes)
     const card = everyone.filter(page => isCardType(page.type))
     const products = everyone.filter(page => page.type === 'product')
@@ -224,10 +230,27 @@ export function BrainSidebar({ pages, skills = NO_SKILLS, skillsAvailable = fals
 
     const proposalsRow = <SidebarRow icon={InboxIcon} label={t('proposals')} active={selection?.kind === 'proposals'} onClick={() => onSelect({ kind: 'proposals' })} trailing={openProposals > 0 && <ProposalsBadge count={openProposals} />} />
     const publishedRow = publishedEnabled && <SidebarRow icon={GlobeIcon} label={t('published')} active={selection?.kind === 'published'} onClick={() => onSelect({ kind: 'published' })} />
-    const newPageAction = pagesAvailable && (
-        <Button size="icon-xs" variant="ghost" onClick={() => onSelect({ kind: 'new-page' })} aria-label={t('newPage')} title={t('newPage')}>
-            <PlusIcon />
-        </Button>
+    // Through the app's fetch, which names the tab's workspace; the pages are text, the ZIP stays small.
+    const downloadAllPages = async () => {
+        if (exporting) return
+        setExporting(true)
+        try {
+            const res = await fetch(hubPath(mobileApi.exportBrainPages, {})).catch(() => null)
+            if (res?.ok) return downloadBlob(await res.blob(), 'brain-pages.zip')
+            toast.error(errorText((await res?.json().catch(() => null)) ?? {}))
+        } finally {
+            setExporting(false)
+        }
+    }
+    const everyoneActions = pagesAvailable && (
+        <div className="flex items-center">
+            <Button size="icon-xs" variant="ghost" disabled={exporting} aria-busy={exporting} onClick={() => void downloadAllPages()} aria-label={t('downloadAllPages')} title={t('downloadAllPages')}>
+                {exporting ? <Spinner /> : <DownloadIcon />}
+            </Button>
+            <Button size="icon-xs" variant="ghost" onClick={() => onSelect({ kind: 'new-page' })} aria-label={t('newPage')} title={t('newPage')}>
+                <PlusIcon />
+            </Button>
+        </div>
     )
     const importAction = (
         <Button size="icon-xs" variant="ghost" onClick={() => onImport(null)} aria-label={t('import')} title={t('importHint')}>
@@ -328,7 +351,7 @@ export function BrainSidebar({ pages, skills = NO_SKILLS, skillsAvailable = fals
             {tab === 'pages' && (
                 <>
                     <div className="pt-1">{proposalsRow}</div>
-                    <SectionHeader label={t('everyone')} action={newPageAction} />
+                    <SectionHeader label={t('everyone')} action={everyoneActions} />
                     {companyRows}
                     {showBoxes && (
                         <>

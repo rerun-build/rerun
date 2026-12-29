@@ -35,7 +35,7 @@ import {
 } from '@rerun/contracts'
 
 import type { EngineConnection } from '../types'
-import { request } from './http'
+import { authHeaders, fetchEngine, request } from './http'
 
 // Workspace-wide pages on the box. The engine has no notion of users, so every write names its
 // author (`user:<id>`) for the history.
@@ -54,6 +54,11 @@ export async function searchBrain(conn: EngineConnection, params: { query: strin
     if (params.tags.length > 0) qs.set('tags', params.tags.join(','))
     if (params.spaceId) qs.set('spaceId', params.spaceId)
     return request(conn, `/brain/search?${qs.toString()}`, { method: 'GET' }, d => brainSearchResultSchema.parse(d))
+}
+
+// The pages the connection's reader may read, as one ZIP: the raw Response, so a route streams it on.
+export async function fetchBrainExport(conn: EngineConnection, signal?: AbortSignal): Promise<Response> {
+    return fetchEngine(`${conn.baseUrl}/brain/export`, { method: 'GET', headers: authHeaders(conn), signal })
 }
 
 export async function readBrainPage(conn: EngineConnection, slug: string): Promise<BrainPageDetail> {

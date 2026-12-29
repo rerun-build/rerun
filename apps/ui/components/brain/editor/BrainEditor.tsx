@@ -11,13 +11,15 @@ import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from 'react'
 
 import { BrainBubbleMenu } from './BrainBubbleMenu'
+import { drawDiagramsLight } from './diagram/print'
 import { brainExtensions, editorMarkdown } from './extensions'
 import { brainTableClassName } from './table'
 import { SHARED_FILE_DRAG_TYPE } from './file-link'
 import { pickerItems, slashItems, type PickerMode } from './menu-items'
 import { SuggestionMenu, suggestionMenu, type MenuState } from './suggestion-menu'
 
-export type BrainEditorHandle = { focus: (position?: 'start' | 'end') => void }
+// `printableHtml` is the page as it is drawn, for printing it light: its diagrams drawn again in the light palette.
+export type BrainEditorHandle = { focus: (position?: 'start' | 'end') => void; printableHtml: () => Promise<string | null> }
 
 type BrainEditorProps = {
     // Read once at mount: the caller remounts the editor (a new `key`) to load another version.
@@ -200,7 +202,19 @@ export function BrainEditor({ content, editable = true, pages = [], titles, file
         return () => window.removeEventListener('keydown', onKey, true)
     }, [editor])
 
-    useImperativeHandle(handleRef, () => ({ focus: position => editor?.commands.focus(position ?? 'start') }), [editor])
+    useImperativeHandle(
+        handleRef,
+        () => ({
+            focus: position => editor?.commands.focus(position ?? 'start'),
+            printableHtml: async () => {
+                if (!editor) return null
+                const copy = editor.view.dom.cloneNode(true) as HTMLElement
+                await drawDiagramsLight(copy)
+                return copy.outerHTML
+            },
+        }),
+        [editor]
+    )
 
     return (
         <div ref={containerRef} className={cn('relative', className)} data-vaul-no-drag>

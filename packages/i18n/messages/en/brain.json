@@ -55,7 +55,9 @@
         "access.label": "Property of a page of the Brain: who may read it (members, Boxes, coworkers).",
         "access.viaBox": "Next to a member or coworker already let in because a chosen Box includes them.",
         "access.restricted": "Accessible label of a lock on a page not open to the whole workspace.",
-        "access.readsAll": "Next to a member whose role runs every Box (Admin, Manager): they read every page, whatever its access."
+        "access.readsAll": "Next to a member whose role runs every Box (Admin, Manager): they read every page, whatever its access.",
+        "page.downloadPdf": "Menu entry: opens the print window of the browser, where the page is saved as a PDF.",
+        "sidebar.downloadAllPages": "Button: downloads every page of the Brain the person may read, as one ZIP of Markdown files."
     },
     "crumbs": {
         "brain": "Brain",
@@ -139,6 +141,8 @@
         "linkCopied": "Link copied",
         "linkCopiedHint": "Paste {link} in another page.",
         "copyLink": "Copy link",
+        "downloadMarkdown": "Download as Markdown",
+        "downloadPdf": "Download as PDF",
         "delete": "Delete",
         "conflict": "<b>{name}</b> changed this page while you were editing.",
         "someone": "Someone",
@@ -241,6 +245,7 @@
         "notOnBox": "Not on this box yet",
         "newPage": "New page",
         "newPageIn": "New page in {name}",
+        "downloadAllPages": "Download all pages",
         "products": "Products",
         "noTables": "No tables yet",
         "emptyFolder": "Empty folder",

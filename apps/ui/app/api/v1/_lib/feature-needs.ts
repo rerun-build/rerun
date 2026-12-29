@@ -82,6 +82,7 @@ const CALL_NEEDS: Partial<Record<MobileCall, FeatureNeed>> = {
     getBrainAccessDirectory: brain,
     confirmBrainSections: brain,
     getBrainRevision: brain,
+    exportBrainPages: brain,
     listBrainProposals: brain,
     decideBrainProposal: brain,
     listBrainPublished: brain,

@@ -65,9 +65,15 @@ A page is a document you edit in place, and it saves as you type (**Saving…**,
 - File it under a **Box** and give it **Tags** from the same properties. See [Filed by Box](#filed-by-box).
 - Choose who reads it from **Access**. See [Who reads a page](#who-reads-a-page).
 
-From the **More** menu of a page: **Copy link**, **Version history** or **Delete**. Deleting a page erases it for good, with its version history: coworkers stop reading it, and the pages linking to it lose the link. The [nightly backups](/concepts#backups) still hold it until they expire, after 7 days (4 weeks for the backup of the night from Saturday to Sunday).
+From the **More** menu of a page: **Copy link**, **Version history**, **Download as Markdown**, **Download as PDF** or **Delete**. Deleting a page erases it for good, with its version history: coworkers stop reading it, and the pages linking to it lose the link. The [nightly backups](/concepts#backups) still hold it until they expire, after 7 days (4 weeks for the backup of the night from Saturday to Sunday).
 
 If someone else changes a page while you edit it, the page says so: **Load their version** or **Keep mine**.
+
+### Download pages
+
+**Download as Markdown** saves the page as a `.md` file named after its slug: its title as the first heading, then its text as you see it, tables and diagrams kept as Markdown (a diagram stays a ```` ```mermaid ```` block, which GitHub, Obsidian or VS Code draw). **Download as PDF** opens your browser's print window on the page as it is drawn, tables and diagrams included: pick **Save as PDF**.
+
+To take every page at once, hover **Everyone** in the **Pages** tab and click the download icon: a ZIP of `.md` files, one per page. Both only hold the pages you may read (see [Who reads a page](#who-reads-a-page)).
 
 ### Diagrams
 

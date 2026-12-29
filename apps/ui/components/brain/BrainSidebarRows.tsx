@@ -98,7 +98,7 @@ export function SectionHeader({ label, action, active, onClick }: { label: strin
             ) : (
                 <span className="text-[11px] font-medium text-muted-foreground/80">{label}</span>
             )}
-            {action && <div className="opacity-0 transition-opacity group-hover/section:opacity-100 has-[[aria-expanded=true]]:opacity-100 max-sm:opacity-100">{action}</div>}
+            {action && <div className="opacity-0 transition-opacity group-hover/section:opacity-100 has-[[aria-expanded=true]]:opacity-100 has-[[aria-busy=true]]:opacity-100 max-sm:opacity-100">{action}</div>}
         </div>
     )
 }
