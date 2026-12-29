@@ -61,6 +61,12 @@ export const BASE_PLAN_SLUG = 'base'
 // template pricing service drift would mean re-minting live prices to reconcile them.
 export const TAX_BEHAVIOR = 'exclusive' as const
 
+// Software as a service for business use, the code of every product Rerun sells: outside the EU a consumer
+// pays no VAT; inside, Stripe charges the consumer's own country's rate through the OSS, and a VAT number
+// reverse-charges it. A product left without it, a line minted in a session (`price_data.product_data`)
+// included, falls on the account preset, "General - Services", taxed where the seller is (RER-1808).
+export const SAAS_TAX_CODE = 'txcd_10103001'
+
 export const MODEL_ACCESS_VALUES = ['best', 'premium', 'self_hosted'] as const
 
 export type ModelAccess = (typeof MODEL_ACCESS_VALUES)[number]

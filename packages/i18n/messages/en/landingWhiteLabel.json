@@ -3,8 +3,8 @@
         "metaTitle": "Title of the page in search results and the browser tab.",
         "yourBrand": "Stands where a company name would in the mock-ups of the app: the reader's own brand, two words at most."
     },
-    "metaTitle": "White Label AI Agents Platform for Agencies",
-    "metaDescription": "The white label AI platform for agencies: build AI agents once, deploy them to every client under your brand, and run them all from one console.",
+    "metaTitle": "White Label AI Agents: Resell Them Under Your Brand",
+    "metaDescription": "White label AI agents under your brand and domain. Build an agent once, install it in each client's workspace, and run every client from one console.",
     "hero": {
         "video": "White label AI agents under your own brand, Rerun Academy #3",
         "play": "Play the video"
@@ -310,7 +310,7 @@
             },
             "apps": {
                 "question": "Can I have my own app in the stores?",
-                "answer": "Yes, as a paid option: your own iPhone and Android app for {mobile} a year, your own desktop app for {desktop} a year, or both for {pack}. Without it, your clients install the Rerun app, which shows your name once they sign in."
+                "answer": "Yes, as a paid option: your own iPhone and Android app for {mobile} a year, your own desktop app for {desktop} a year, or both for {pack}, setup offered. Paid monthly instead, a one-time setup is billed ({setup}, or {setupDesktop} for the desktop app alone) and the apps are kept 12 months at least. Without it, your clients install the Rerun app, which shows your name once they sign in."
             },
             "isolation": {
                 "question": "Does each client get its own machine and data?",

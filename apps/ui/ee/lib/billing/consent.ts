@@ -79,7 +79,7 @@ export const LIFETIME_MACHINE_CONSENT: Pick<Stripe.Checkout.SessionCreateParams,
 // happens to their workspaces when it stops paying). Stripe records the acceptance on the session; the
 // date is the version, bumped when /white-label-terms changes materially, and copied onto the
 // organization so the version each one accepted is read without Stripe.
-export const WHITE_LABEL_TERMS_VERSION = '2026-12-15'
+export const WHITE_LABEL_TERMS_VERSION = '2026-12-28'
 
 // The renewal of an ended organization, on Stripe's own page. The sign-up is sold through the
 // app-rendered Checkout: its acknowledgement is the page's checkbox, recorded by acceptOrganizationTerms.
