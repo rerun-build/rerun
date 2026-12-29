@@ -86,6 +86,13 @@ describe('trigger files', () => {
         expect((await readTrigger(agentId, 'broken-check')).unreadableVerification).toBeUndefined()
     })
 
+    it('reads trust written by hand without a verification as off', async () => {
+        await writeTrigger(agentId, { name: 'Hand trust', body: 'Write it.' })
+        const raw = await readFile(triggerFile(agentId, 'hand-trust'), 'utf8')
+        await writeFile(triggerFile(agentId, 'hand-trust'), raw.replace(/^name: /m, 'trusted: true\nname: '))
+        expect((await readTrigger(agentId, 'hand-trust')).trusted).toBe(false)
+    })
+
     it('keeps an effort of its own across an update that names none, and writes none it was not given', async () => {
         await writeTrigger(agentId, { name: 'Stripe refund', body: 'Refund.' })
         expect(await readFile(triggerFile(agentId, 'stripe-refund'), 'utf8')).not.toContain('effort')

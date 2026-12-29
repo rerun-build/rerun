@@ -1,7 +1,7 @@
-import { createHmac } from 'node:crypto'
+import { createHmac, generateKeyPairSync, sign, type KeyObject } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import type { TriggerFireInput, TriggerVerification } from '@rerun/contracts'
-import { verifyTriggerCall } from './verify.js'
+import { JWT_MAX_LIFETIME_SECONDS, verifyTriggerCall } from './verify.js'
 
 const SECRET = 'whsec_subscribr'
 const secrets: Record<string, string> = { SUBSCRIBR_SECRET: SECRET, BIGGO_OUTGOING_TOKEN: 'mm-token' }
@@ -68,6 +68,93 @@ describe('verifyTriggerCall', () => {
     it('refuses a body without the token, with a wrong one, or that is not an object', () => {
         for (const body of [JSON.stringify({ text: 'x' }), JSON.stringify({ token: 'nope' }), JSON.stringify({ token: 42 }), '["mm-token"]', 'mm-token', '']) {
             expect(verifyTriggerCall(bodyToken, fire({ body }), secretOf), body).toEqual({ ok: false, reason: 'bad-token' })
+        }
+    })
+})
+
+const rsa = generateKeyPairSync('rsa', { modulusLength: 2048 })
+const ec = generateKeyPairSync('ec', { namedCurve: 'P-256' })
+const otherRsa = generateKeyPairSync('rsa', { modulusLength: 2048 })
+const pemOf = (key: KeyObject) => key.export({ type: 'spki', format: 'pem' }).toString()
+const NOW = new Date('2026-12-28T12:00:00Z')
+const nowSeconds = NOW.getTime() / 1000
+
+const segment = (value: unknown) => Buffer.from(JSON.stringify(value)).toString('base64url')
+
+function jwt(claims: Record<string, unknown>, { alg = 'RS256', key = rsa.privateKey, header = {} }: { alg?: string; key?: KeyObject; header?: Record<string, unknown> } = {}): string {
+    const signed = `${segment({ alg, typ: 'JWT', ...header })}.${segment(claims)}`
+    const signature = alg === 'ES256' ? sign('sha256', Buffer.from(signed), { key, dsaEncoding: 'ieee-p1363' }) : sign('sha256', Buffer.from(signed), key)
+    return `${signed}.${signature.toString('base64url')}`
+}
+
+const claims = (patch: Record<string, unknown> = {}) => ({ iss: 'n8n', aud: 'rerun', jti: 'op_1', exp: nowSeconds + 300, iat: nowSeconds, ...patch })
+const jwtSecrets: Record<string, string> = { N8N_PUBLIC_KEY: pemOf(rsa.publicKey), EC_PUBLIC_KEY: pemOf(ec.publicKey) }
+const jwtSecretOf = (name: string) => jwtSecrets[name]
+const jwtMode = (patch: Partial<Extract<TriggerVerification, { mode: 'jwt' }>> = {}): TriggerVerification => ({ mode: 'jwt', secret: 'N8N_PUBLIC_KEY', header: 'Authorization', issuer: null, audience: null, ...patch })
+const bearer = (token: string) => fire({ body: RAW, headers: { authorization: `Bearer ${token}` } })
+
+describe('verifyTriggerCall with a JWT', () => {
+    it('accepts an RS256 token and hands back its jti to claim, leaving the body as sent', () => {
+        const call = bearer(jwt(claims()))
+        expect(verifyTriggerCall(jwtMode({ issuer: 'n8n', audience: 'rerun' }), call, jwtSecretOf, NOW)).toEqual({ ok: true, fire: call, replayKey: 'jwt:op_1' })
+    })
+
+    it('accepts an ES256 token, an audience among several, and a token in a header of its own without Bearer', () => {
+        const token = jwt(claims({ aud: ['other', 'rerun'] }), { alg: 'ES256', key: ec.privateKey })
+        const call = fire({ body: RAW, headers: { 'x-operation-token': token } })
+        expect(verifyTriggerCall(jwtMode({ secret: 'EC_PUBLIC_KEY', header: 'X-Operation-Token', audience: 'rerun' }), call, jwtSecretOf, NOW).ok).toBe(true)
+    })
+
+    it('reads a PEM whose line breaks were escaped, a bare base64 key, a JWK and a JWKS by kid', () => {
+        const pem = pemOf(rsa.publicKey)
+        const bare = pem.replace(/-----[A-Z ]+-----/g, '').replace(/\s+/g, '')
+        const jwk = rsa.publicKey.export({ format: 'jwk' })
+        const jwks = JSON.stringify({ keys: [{ ...otherRsa.publicKey.export({ format: 'jwk' }), kid: 'old' }, { ...jwk, kid: 'current' }] })
+        const token = jwt(claims(), { header: { kid: 'current' } })
+        for (const value of [pem.replace(/\n/g, '\\n'), bare, JSON.stringify(jwk), jwks]) {
+            expect(verifyTriggerCall(jwtMode(), bearer(token), () => value, NOW).ok, value.slice(0, 40)).toBe(true)
+        }
+        const unknownKid = jwt(claims(), { header: { kid: 'gone' } })
+        expect(verifyTriggerCall(jwtMode(), bearer(unknownKid), () => jwks, NOW)).toEqual({ ok: false, reason: 'bad-jwt' })
+    })
+
+    it('refuses a token signed by another key, a tampered one, none, an HMAC one and a key of the wrong type', () => {
+        const good = jwt(claims())
+        const [header, , signature] = good.split('.')
+        const tampered = `${header}.${segment(claims({ jti: 'op_2' }))}.${signature}`
+        const unsigned = `${segment({ alg: 'none' })}.${segment(claims())}.`
+        const hs256 = `${segment({ alg: 'HS256' })}.${segment(claims())}.${createHmac('sha256', pemOf(rsa.publicKey)).update('x').digest('base64url')}`
+        for (const token of [jwt(claims(), { key: otherRsa.privateKey }), tampered, unsigned, hs256, 'not-a-jwt', '']) {
+            expect(verifyTriggerCall(jwtMode(), bearer(token), jwtSecretOf, NOW), token.slice(0, 30)).toEqual({ ok: false, reason: 'bad-jwt' })
+        }
+        const es256WithRsaKey = jwt(claims(), { alg: 'ES256', key: ec.privateKey })
+        expect(verifyTriggerCall(jwtMode(), bearer(es256WithRsaKey), jwtSecretOf, NOW)).toEqual({ ok: false, reason: 'bad-jwt' })
+    })
+
+    it('refuses an expired token, one without exp, one that lives too long and one not valid yet', () => {
+        expect(verifyTriggerCall(jwtMode(), bearer(jwt(claims({ exp: nowSeconds - 60 }))), jwtSecretOf, NOW)).toEqual({ ok: false, reason: 'expired-jwt' })
+        for (const patch of [{ exp: undefined }, { exp: nowSeconds + JWT_MAX_LIFETIME_SECONDS + 120 }, { nbf: nowSeconds + 120 }]) {
+            expect(verifyTriggerCall(jwtMode(), bearer(jwt(claims(patch))), jwtSecretOf, NOW), JSON.stringify(patch)).toEqual({ ok: false, reason: 'bad-jwt' })
+        }
+        expect(verifyTriggerCall(jwtMode(), bearer(jwt(claims({ exp: nowSeconds - 10 }))), jwtSecretOf, NOW).ok).toBe(true)
+    })
+
+    it('refuses a token without jti, or from another issuer or audience than the trigger names', () => {
+        for (const [patch, mode] of [
+            [{ jti: undefined }, jwtMode()],
+            [{ jti: '' }, jwtMode()],
+            [{ iss: 'someone' }, jwtMode({ issuer: 'n8n' })],
+            [{ aud: 'elsewhere' }, jwtMode({ audience: 'rerun' })],
+        ] as const) {
+            expect(verifyTriggerCall(mode, bearer(jwt(claims(patch))), jwtSecretOf, NOW), JSON.stringify(patch)).toEqual({ ok: false, reason: 'bad-jwt' })
+        }
+    })
+
+    it('refuses every call once the variable holding the key is gone or holds no key, naming the key as the cause', () => {
+        expect(verifyTriggerCall(jwtMode(), bearer(jwt(claims())), () => undefined, NOW)).toEqual({ ok: false, reason: 'missing-secret' })
+        const flattenedPem = pemOf(rsa.publicKey).replace(/\n/g, ' ')
+        for (const value of ['not a key', flattenedPem, '{}', JSON.stringify({ keys: [{ kty: 'RSA' }] })]) {
+            expect(verifyTriggerCall(jwtMode(), bearer(jwt(claims())), () => value, NOW), value.slice(0, 40)).toEqual({ ok: false, reason: 'unreadable-key' })
         }
     })
 })

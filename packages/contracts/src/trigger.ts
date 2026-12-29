@@ -26,6 +26,15 @@ export const triggerVerificationSchema = z.discriminatedUnion('mode', [
     z.object({ mode: z.literal('hmac'), secret: vaultEnvKeySchema, header: headerNameSchema, prefix: z.string().max(40).default('') }),
     // A shared token in a field of the body (JSON or form), taken out of the payload once checked.
     z.object({ mode: z.literal('body-token'), secret: vaultEnvKeySchema, field: z.string().min(1).max(100).default('token') }),
+    // A JWT signed RS256 or ES256 in a header (`Bearer ` allowed), checked against the public key the
+    // variable holds (PEM, JWK or a pasted JWKS). It must carry `exp` and a single-use `jti`.
+    z.object({
+        mode: z.literal('jwt'),
+        secret: vaultEnvKeySchema,
+        header: headerNameSchema.default('Authorization'),
+        issuer: z.string().trim().max(200).nullable().default(null),
+        audience: z.string().trim().max(200).nullable().default(null),
+    }),
 ])
 export type TriggerVerification = z.infer<typeof triggerVerificationSchema>
 
@@ -51,6 +60,10 @@ export const triggerSchema = z.object({
     // The engine sends the block of the file it could not read, so every call is refused; only that
     // it is there travels further. `false` is that answer read a second time.
     unreadableVerification: z.unknown().optional().transform(block => block !== undefined && block !== false),
+    // A verified call's own text is not screened for orders planted for the coworker; what it reads
+    // through its tools still is. It only counts with a verification, and an engine older than the
+    // field sends none: it screens every call.
+    trusted: z.boolean().default(false),
     deliveryHeader: z.string().nullable().default(null),
     // Calls whose payload renders the same key run in one conversation; null opens one per call.
     conversationKey: z.string().nullable().default(null),
@@ -75,6 +88,7 @@ export const createTriggerSchema = z.object({
     effort: reasoningEffortSchema.nullable().optional(),
     smartRoute: automationRouteSchema.nullable().optional(),
     verification: triggerVerificationSchema.nullable().optional(),
+    trusted: z.boolean().optional(),
     // The header whose value names one delivery: a delivery seen before starts no second run.
     deliveryHeader: headerNameSchema.nullable().optional(),
     conversationKey: conversationKeyTemplateSchema.nullable().optional(),
@@ -93,6 +107,7 @@ export const updateTriggerSchema = z.object({
     effort: reasoningEffortSchema.nullable().optional(),
     smartRoute: automationRouteSchema.nullable().optional(),
     verification: triggerVerificationSchema.nullable().optional(),
+    trusted: z.boolean().optional(),
     deliveryHeader: headerNameSchema.nullable().optional(),
     conversationKey: conversationKeyTemplateSchema.nullable().optional(),
 })

@@ -41,6 +41,7 @@ export {
     supportsAzure,
     supportsMicrosoft,
     supportsHeldTrigger,
+    supportsTriggerJwt,
     supportsImportKeepOff,
     supportsImportDropCommands,
     supportsMcpFileSecrets,

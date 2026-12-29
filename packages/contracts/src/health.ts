@@ -260,6 +260,10 @@ export const ENGINE_CAPABILITY_SIDE_QUESTION = 'chat.side-question'
 // older box to hold: that box would run the call.
 export const ENGINE_CAPABILITY_HELD_TRIGGER = 'triggers.hold'
 
+// A trigger may check its caller with a JWT (`verification.mode: 'jwt'`). An older box refuses the whole
+// write with a 400, so the hub tells the person to update the engine instead.
+export const ENGINE_CAPABILITY_TRIGGER_JWT = 'triggers.jwt'
+
 // `POST /agents/:id/sessions/:sid/messages/:mid/fork` opens a new conversation of the coworker on a
 // copy of that message, without a run.
 export const ENGINE_CAPABILITY_MESSAGE_FORK = 'messages.fork'

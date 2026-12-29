@@ -2239,16 +2239,19 @@ Returns the created trigger `201`, token included.
 
 ### `GET /agents/:id/triggers/:slug` · `PATCH` · `DELETE`
 
-Same shape as schedules, including the connection fallback. `PATCH` takes any subset of `{ "description"?, "body"?, "methods"?, "enabled"?, "connectionId"?, "provider"?, "model"?, "effort"?, "verification"?, "deliveryHeader"?, "conversationKey"? }`, never the name. `effort` works as on a schedule.
+Same shape as schedules, including the connection fallback. `PATCH` takes any subset of `{ "description"?, "body"?, "methods"?, "enabled"?, "connectionId"?, "provider"?, "model"?, "effort"?, "verification"?, "trusted"?, "deliveryHeader"?, "conversationKey"? }`, never the name. `effort` works as on a schedule.
 
 `verification` (`null` by default, and `null` removes it) makes the trigger check its caller, with the value of a variable of the agent's Vault, read at each call:
 
 ```json
 { "mode": "hmac", "secret": "SUBSCRIBR_WEBHOOK_SECRET", "header": "X-Subscribr-Signature", "prefix": "sha256=" }
 { "mode": "body-token", "secret": "MATTERMOST_OUTGOING_TOKEN", "field": "token" }
+{ "mode": "jwt", "secret": "N8N_PUBLIC_KEY", "header": "Authorization", "issuer": "n8n", "audience": null }
 ```
 
-`hmac` compares the HMAC-SHA256 of `body` (the UTF-8 text the app forwards, so a byte order mark or invalid UTF-8 never matches), hex or base64, with the header after `prefix`. `body-token` compares a field of a JSON or form body, then takes the field out of the payload before anything reads it. `deliveryHeader` (`null` by default) names the header that identifies a delivery: a delivery already taken in starts no second run, for 7 days (`trigger_deliveries` of the agent's `system.db`). The delivery id is not signed, so it stops the sender's retries, not a replay. Both are written to the trigger file only when set.
+`hmac` compares the HMAC-SHA256 of `body` (the UTF-8 text the app forwards, so a byte order mark or invalid UTF-8 never matches), hex or base64, with the header after `prefix`. `body-token` compares a field of a JSON or form body, then takes the field out of the payload before anything reads it. `jwt` reads a JWT from `header` (`Authorization` by default, `Bearer ` allowed) and checks its RS256 or ES256 signature with the public key the variable holds: a PEM (a Vault value is one line, so its line breaks come escaped as `\n`), its bare base64, a JWK, or a JWKS whose key is picked by the token's `kid`. Nothing is fetched from a URL. The token must carry `exp`, at most 1 hour ahead (30 seconds of clock skew either way), and a `jti` of at most 180 characters; `nbf` is honoured, and `iss` and `aud` are checked against `issuer` and `audience` when they are set. A `jti` is taken once: it is kept with the deliveries, and the same token sent again answers `404`. `deliveryHeader` (`null` by default) names the header that identifies a delivery: a delivery already taken in starts no second run, for 7 days (`trigger_deliveries` of the agent's `system.db`). The delivery id is not signed, so it stops the sender's retries, not a replay. Both are written to the trigger file only when set.
+
+`trusted` (`false` by default) skips the screening of a verified call's payload: it runs without being read for orders planted for the coworker, while what the run reads through its tools is still screened. It only holds with a `verification`: on a trigger that checks nothing beyond its URL it is read as `false`, and setting `verification` to `null` drops it. It is written to the trigger file only when true.
 
 `conversationKey` (`null` by default, and `null` removes it) runs the calls that belong to one piece of work in one conversation. It is a template of at most 200 characters with at least one `{field}`, read from the JSON body: a dotted path (`repository.full_name`), an index into a list (`pull_requests.0.number`), and `|` for the field to read when the one before it is missing.
 
@@ -2274,9 +2277,9 @@ Called by the Rerun app on behalf of an anonymous caller, never by a user direct
 
 `headers` are the caller's, lowercased, without cookies. The engine reads only the ones `verification` and `deliveryHeader` name, and never hands them to the run.
 
-Returns `202 { "runId": "...", "sessionId": "...", "triggerSlug": "..." }`. When the conversation of the call's key is busy (a run in flight, or a card waiting for a person), it answers `202 { ..., "queued": true }` at once: the run, under that `runId`, starts once the conversation is free, after the calls of the same key that came before it. A queued call lives in memory: an engine restart drops it, and so does a conversation still busy 12 hours later. Otherwise `200 { "runId": null, "sessionId": null, "triggerSlug": "...", "duplicate": true }` for a delivery already taken in.
+Returns `202 { "runId": "...", "sessionId": "...", "triggerSlug": "..." }`. When the conversation of the call's key is busy (a run in flight, or a card waiting for a person), it answers `202 { ..., "queued": true }` at once: the run, under that `runId`, starts once the conversation is free, after the calls of the same key that came before it. A queued call lives in memory: an engine restart drops it, and so does a conversation still busy 12 hours later. Otherwise `200 { "runId": null, "sessionId": null, "triggerSlug": "...", "duplicate": true }` for a delivery already taken in, and `202 { "runId": null, "sessionId": "...", "triggerSlug": "...", "held": true }` for a payload the screening held, with `"verified": true` when the trigger has a `verification` (the hub then hands the caller the conversation id).
 
-Every rejection answers **`404`** (unknown slug, unsafe slug, wrong token, disabled trigger, failed verification, unreadable verification, Vault variable missing) so an anonymous caller cannot probe which triggers exist. The one exception is a verb the trigger does not accept, which answers **`405`** with the allowed list. The token is compared in constant time, and the payload is truncated at 64 KB before it reaches the model.
+Every rejection answers **`404`** (unknown slug, unsafe slug, wrong token, disabled trigger, failed verification, a JWT sent again, unreadable verification, Vault variable missing) so an anonymous caller cannot probe which triggers exist. The one exception is a verb the trigger does not accept, which answers **`405`** with the allowed list. The token is compared in constant time, and the payload is truncated at 64 KB before it reaches the model.
 
 Agents can manage their own triggers at runtime with the `trigger_*` tools (gated by `config.tools.trigger`). `trigger_get` is the only one that returns the URL.
 

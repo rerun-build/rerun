@@ -37,6 +37,7 @@ import {
     ENGINE_CAPABILITY_AZURE,
     ENGINE_CAPABILITY_MICROSOFT,
     ENGINE_CAPABILITY_HELD_TRIGGER,
+    ENGINE_CAPABILITY_TRIGGER_JWT,
     ENGINE_CAPABILITY_IMPORT_KEEP_OFF,
     ENGINE_CAPABILITY_IMPORT_DROP_COMMANDS,
     ENGINE_CAPABILITY_MCP_FILE_SECRETS,
@@ -175,6 +176,8 @@ const CAPABILITY_CHECKS = {
     supportsCoworkerIntro: ENGINE_CAPABILITY_COWORKER_INTRO,
     // A trigger call may ask to wait for a person: an older box would run it at once.
     supportsHeldTrigger: ENGINE_CAPABILITY_HELD_TRIGGER,
+    // A trigger may check its caller with a JWT: an older box refuses the whole write.
+    supportsTriggerJwt: ENGINE_CAPABILITY_TRIGGER_JWT,
     // An imported copy may keep its routines or its webhooks off: an older box switches them all on.
     supportsImportKeepOff: ENGINE_CAPABILITY_IMPORT_KEEP_OFF,
     // A copy from a share link may leave out the MCP servers that start a command: an older box keeps them.
@@ -246,6 +249,7 @@ export const {
     supportsReadOnly,
     supportsCoworkerIntro,
     supportsHeldTrigger,
+    supportsTriggerJwt,
     supportsImportKeepOff,
     supportsImportDropCommands,
 } = capabilityChecks(CAPABILITY_CHECKS)

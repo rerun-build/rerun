@@ -18,6 +18,7 @@ const trigger: Trigger = {
     effort: null,
     smartRoute: null,
     verification: null,
+    trusted: false,
     deliveryHeader: null,
     conversationKey: null,
     body: 'Review the incoming commit.',

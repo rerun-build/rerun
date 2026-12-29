@@ -29,6 +29,8 @@ export type Trigger = {
     // A block the contract refuses, kept as written: the trigger refuses every call, and the next
     // write of the file keeps it until someone sets a verification again.
     unreadableVerification?: unknown
+    // A verified call's own text is not screened. Read as false without a verification.
+    trusted: boolean
     deliveryHeader: string | null
     // Read from each call's payload: calls that render the same key share one conversation.
     conversationKey: string | null
@@ -48,6 +50,7 @@ export type TriggerInput = {
     effort?: ReasoningEffort | null
     smartRoute?: AutomationRoute | null
     verification?: TriggerVerification | null
+    trusted?: boolean
     deliveryHeader?: string | null
     conversationKey?: string | null
 }
@@ -107,6 +110,7 @@ function toTrigger(slug: string, raw: string): Trigger {
         effort: asReasoningEffort(data.effort),
         smartRoute: asAutomationRoute(data.smartRoute),
         ...toVerification(data.verification),
+        trusted: data.trusted === true && data.verification !== undefined && data.verification !== null,
         deliveryHeader: str(data.deliveryHeader),
         conversationKey: str(data.conversationKey),
         body: body.trim(),
@@ -130,6 +134,7 @@ function serialize(trigger: Trigger): string {
         ...(trigger.effort ? { effort: trigger.effort } : {}),
         ...(trigger.smartRoute ? { smartRoute: trigger.smartRoute } : {}),
         ...(trigger.verification ? { verification: trigger.verification } : trigger.unreadableVerification !== undefined ? { verification: trigger.unreadableVerification } : {}),
+        ...(trigger.trusted ? { trusted: true } : {}),
         ...(trigger.deliveryHeader ? { deliveryHeader: trigger.deliveryHeader } : {}),
         ...(trigger.conversationKey ? { conversationKey: trigger.conversationKey } : {}),
         createdAt: trigger.createdAt,
@@ -188,6 +193,7 @@ export async function writeTrigger(agentId: string, input: TriggerInput, author?
     if (!isSafeSlug(slug)) throw new Error('trigger name must contain at least one letter or digit')
     const { trigger, created } = await withTriggerLock(agentId, slug, async () => {
         const existing = triggerExists(agentId, slug) ? await readTriggerForUpdate(agentId, slug) : null
+        const checks: Pick<Trigger, 'verification' | 'unreadableVerification'> = input.verification !== undefined ? { verification: input.verification } : { verification: existing?.verification ?? null, unreadableVerification: existing?.unreadableVerification }
         const next: Trigger = {
             slug,
             name: input.name,
@@ -204,7 +210,9 @@ export async function writeTrigger(agentId: string, input: TriggerInput, author?
             model: input.model !== undefined ? input.model : (existing?.model ?? null),
             effort: input.effort !== undefined ? input.effort : (existing?.effort ?? null),
             smartRoute: keptAutomationRoute(input, existing),
-            ...(input.verification !== undefined ? { verification: input.verification } : { verification: existing?.verification ?? null, unreadableVerification: existing?.unreadableVerification }),
+            ...checks,
+            // Trust only means something once the sender is checked: back to the URL alone, it is dropped.
+            trusted: (input.trusted ?? existing?.trusted ?? false) && (checks.verification !== null || checks.unreadableVerification !== undefined),
             deliveryHeader: input.deliveryHeader !== undefined ? input.deliveryHeader : (existing?.deliveryHeader ?? null),
             conversationKey: input.conversationKey !== undefined ? input.conversationKey : (existing?.conversationKey ?? null),
             body: input.body,

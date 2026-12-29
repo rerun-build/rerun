@@ -53,6 +53,7 @@ triggerRoutes.patch('/:slug', async c => {
         // Left to writeTrigger, which keeps what the file has: falling back on `current` here would
         // drop a block it could not read.
         verification: body.verification,
+        trusted: body.trusted,
         deliveryHeader: body.deliveryHeader,
         conversationKey: body.conversationKey,
     })
@@ -91,24 +92,38 @@ triggerRoutes.post('/:slug/fire', async c => {
     const call = checked.fire
 
     const deliveryId = trigger.deliveryHeader ? headerOf(call, trigger.deliveryHeader) : ''
-    // A redelivery answers like a success, so its sender stops retrying.
+    // A redelivery answers like a success, so its sender stops retrying. Checked before the token's
+    // `jti`: a sender retrying a call it already made sends the same token.
     if (deliveryId && !(await claimDelivery(agentId, slug, deliveryId))) return c.json({ runId: null, sessionId: null, triggerSlug: slug, duplicate: true }, 200)
+    // A token meant for one call that comes again in another delivery is a replay: refused like a bad one.
+    const { replayKey } = checked
+    if (replayKey && !(await claimDelivery(agentId, slug, replayKey))) {
+        if (deliveryId) await releaseDelivery(agentId, slug, deliveryId)
+        logger.warn({ agent: agentId, trigger: slug, reason: 'replayed-jwt' }, 'trigger call refused by its verification')
+        return c.json({ error: 'trigger not found' }, 404)
+    }
 
+    const verified = trigger.verification !== null
     try {
         const message = buildTriggerMessage(trigger, call, nowIso())
         // What the caller wrote is read for orders planted for the coworker before any model reads it;
-        // a payload read as one opens its conversation held, with no run. A member's own mail is not
-        // read: written to the coworker, it always addresses it, which the screening takes for planted.
-        const screened = fire.fromMember ? null : await screenWithHub(agent, { kind: 'trigger', source: `trigger:${slug}`, content: callerText(call).slice(0, SCREEN_MAX_CHARS) })
+        // a payload read as one opens its conversation held, with no run. Not read: a member's own mail,
+        // written to the coworker so always addressing it, which the screening takes for planted; and a
+        // call whose sender the trigger verified and trusts. What the run reads through its tools is
+        // screened either way.
+        const unscreened = fire.fromMember || trigger.trusted
+        const screened = unscreened ? null : await screenWithHub(agent, { kind: 'trigger', source: `trigger:${slug}`, content: callerText(call).slice(0, SCREEN_MAX_CHARS) })
         const holdReason = screened?.verdict === 'injection' ? 'injection' : (fire.hold ?? null)
         if (holdReason) {
             const { sessionId } = await holdTrigger(agentId, trigger, message, holdReason)
-            return c.json({ runId: null, sessionId, triggerSlug: slug, held: true }, 202)
+            // `verified` lets the hub give the ids to a caller that proved who it is.
+            return c.json({ runId: null, sessionId, triggerSlug: slug, held: true, ...(verified ? { verified: true } : {}) }, 202)
         }
         const fired = await fireTrigger(agentId, trigger, message, call)
         return c.json({ ...fired, triggerSlug: slug }, 202)
     } catch (err) {
         if (deliveryId) await releaseDelivery(agentId, slug, deliveryId)
+        if (replayKey) await releaseDelivery(agentId, slug, replayKey)
         throw err
     }
 })
