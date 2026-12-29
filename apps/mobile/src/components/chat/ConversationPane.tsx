@@ -2,7 +2,7 @@ import { FORMER_MEMBER, QUOTE_FROM_USER, approvalApproverId, appendAttachmentsRe
 import { router, useFocusEffect } from 'expo-router'
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Alert, View } from 'react-native'
-import Animated, { FadeInDown, LayoutAnimationConfig } from 'react-native-reanimated'
+import Animated, { LayoutAnimationConfig } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
@@ -43,6 +43,7 @@ import { useMemberProfiles } from '@/data/useMemberProfiles'
 import { useWorkspaceAgents } from '@/data/useWorkspaceAgents'
 import { AppText } from '@/components/ui/AppText'
 import { PillButton } from '@/components/ui/PillButton'
+import { FADE_IN, FADE_OUT, RISE_IN_BLOCK, layoutTransition } from '@/theme/motion'
 import { spacing } from '@/theme/tokens'
 
 import { attachFailureMessage, uploadAttachments, type ComposerAttachment } from './attachments'
@@ -88,7 +89,6 @@ import { usePullForNewThread } from './pull-new-thread/usePullForNewThread'
 
 // The Chief of Staff has no skill of its own: `/` is not one of its symbols.
 const FOREMAN_MENTION_TRIGGERS: readonly MentionTrigger[] = ['@', '#']
-
 export type ChatCoworker = { id: string; kind: 'coworker' | 'foreman'; name: string; role: string; status: AgentView['agent']['status'] }
 
 type ConversationPaneProps = {
@@ -510,7 +510,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                                     <PillButton label={t('retry')} variant="secondary" onPress={chat.retry} />
                                 </View>
                             )}
-                            {empty && (isForeman ? <ForemanEmptyState compact={keyboardRaise > 0} onSend={submit} onPrefill={setDraft} /> : <CoworkerEmptyState asleep={coworker.status === 'offline'} onSend={submit} />)}
+                            {empty && <Animated.View exiting={FADE_OUT}>{isForeman ? <ForemanEmptyState compact={keyboardRaise > 0} onSend={submit} onPrefill={setDraft} /> : <CoworkerEmptyState asleep={coworker.status === 'offline'} onSend={submit} />}</Animated.View>}
                             {chat.history === 'ready' && !empty && (
                                 // The transcript a conversation opens on is already there; the first bubble of a
                                 // new conversation, sent as the list appears, still rises.
@@ -525,10 +525,10 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                                             <Transcript {...transcript} from={range.from} to={range.to} />
                                         </View>
                                     ))}
-                                    <View key="recent" style={{ gap: spacing.xl }} onLayout={event => liveScreen.onThreadTop(event.nativeEvent.layout.y)}>
+                                    <Animated.View key="recent" layout={layoutTransition} style={{ gap: spacing.xl }} onLayout={event => liveScreen.onThreadTop(event.nativeEvent.layout.y)}>
                                         {transcriptWindow.recent ? <Transcript {...transcript} from={transcriptWindow.recent.from} to={transcriptWindow.recent.to} /> : threadRows.leading.length > 0 && <Transcript {...transcript} from={0} to={0} />}
                                         {pending && !takeoverPending && (
-                                            <Animated.View key={pending.toolCallId} ref={blockRef} entering={FadeInDown.duration(280)} onLayout={event => thread.measureBlock(event.nativeEvent.layout.height, pending.toolCallId)}>
+                                            <Animated.View key={pending.toolCallId} ref={blockRef} entering={RISE_IN_BLOCK} onLayout={event => thread.measureBlock(event.nativeEvent.layout.height, pending.toolCallId)}>
                                                 <HitlBlock
                                                     pending={pending}
                                                     conversation={{ sessionId: chat.sessionId, scope: isForeman ? 'foreman' : 'agent' }}
@@ -548,7 +548,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                                         )}
                                         {liveScreen.inThread && (
                                             <Animated.View ref={takeoverPending ? blockRef : undefined}
-                                                entering={FadeInDown.duration(280)}
+                                                entering={RISE_IN_BLOCK}
                                                 onLayout={event => {
                                                     const { y, height } = event.nativeEvent.layout
                                                     liveScreen.onBox({ y, height })
@@ -560,9 +560,9 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                                         )}
                                         {unknownCall && <UnknownCallBlock call={unknownCall} coworkerName={coworker.name} webUrl={webUrl} />}
                                         {limitPaused ? <LimitPauseDivider message={shownError ?? undefined} resumesAt={limitResumesAt!} onSwitchModel={errorActions.onSwitchModel} /> : shownError !== null && <ErrorCard message={shownError} onRetry={chat.retryError} {...errorActions} />}
-                                        {coworkerBelow && <RunStatus coworker={coworker} phase={phase} />}
+                                        {coworkerBelow && <Animated.View entering={FADE_IN} exiting={FADE_OUT} layout={layoutTransition}><RunStatus coworker={coworker} phase={phase} /></Animated.View>}
                                         {pullsNewThread && <NewThreadPullHint progress={newThread.progress} />}
-                                    </View>
+                                    </Animated.View>
                                 </LayoutAnimationConfig>
                             )}
                         </TranscriptScrollView>

@@ -2,13 +2,13 @@ import { plainQuoteOf, type MessageFeedbackRating, type MessageQuote } from '@re
 import * as Clipboard from 'expo-clipboard'
 import { useMemo, useState, type ReactNode } from 'react'
 import { Pressable, Share, View, type ViewStyle } from 'react-native'
-import Animated, { FadeInDown } from 'react-native-reanimated'
+import Animated from 'react-native-reanimated'
 import { useTranslations } from 'use-intl'
 
 import { AppText } from '@/components/ui/AppText'
 import { Icon, type IconName } from '@/components/ui/Icon'
 import * as Haptics from '@/lib/haptics'
-import { EASE_OUT, MOTION } from '@/theme/motion'
+import { FADE_IN, RISE_IN_BLOCK } from '@/theme/motion'
 import { BubbleInk, useBubbleFill, useBubbleInk } from '@/lib/chat-look'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing, withAlpha } from '@/theme/tokens'
@@ -59,20 +59,21 @@ function ExpandableText({ children }: { children: ReactNode }) {
     )
 }
 
-// Entering rises from below: the bubble a send just created rises into place. The list wraps
-// the messages already there in a LayoutAnimationConfig, so only a new one moves.
+// Entering rises from below: the bubble a send just created rises into place. `rises` holds it still
+// outside the run it opened: the transcript read back from the hub after a run carries the hub's ids, and
+// the bubble drawn again under its new id would rise a second time.
 // `children` takes the text's place inside the bubble: a voice message draws its player there.
 // `footer` sits under the bubble, outside the tap that brings the time up, so its buttons answer alone.
 // The tap that brings the time up lives inside the right-aligned column, so only the bubble answers it.
 // `messageId` lets the bubble be swiped to quote it; `quote` is the passage the message replies to.
-export function UserBubble({ text, media, owner = null, stamp, children, footer, messageId, quote }: { text: string; media?: ViewerItem[]; owner?: FileOwner | null; stamp?: MessageStamp; children?: ReactNode; footer?: ReactNode; messageId?: string; quote?: MessageQuote | null }) {
+export function UserBubble({ text, media, owner = null, stamp, children, footer, messageId, quote, rises = true }: { text: string; media?: ViewerItem[]; owner?: FileOwner | null; stamp?: MessageStamp; children?: ReactNode; footer?: ReactNode; messageId?: string; quote?: MessageQuote | null; rises?: boolean }) {
     const theme = useTheme()
     const bubble = useBubbleFill(theme.foreground)
     const t = useTranslations('mobileChat.messages')
     const photos = media?.filter(isImageItem) ?? []
     const files = media?.filter(item => !isImageItem(item)) ?? []
     return (
-        <Animated.View entering={FadeInDown.duration(MOTION.base).easing(EASE_OUT)} style={{ alignSelf: 'flex-end', alignItems: 'flex-end', maxWidth: '82%' }}>
+        <Animated.View entering={rises ? RISE_IN_BLOCK : undefined} style={{ alignSelf: 'flex-end', alignItems: 'flex-end', maxWidth: '82%' }}>
             <MessageTimeReveal stamp={stamp} side="right">
                 <View style={{ alignItems: 'flex-end', gap: spacing.xs }}>
                     {photos.length > 0 && (
@@ -174,7 +175,7 @@ export function AssistantMessage({ text, showActions, streaming = false, owner =
                 <AssistantBubbles text={text} streaming={streaming} owner={owner} messageId={messageId} />
             </LinkMessageScope>
             {showActions && (
-                <View style={{ flexDirection: 'row', marginLeft: -spacing.sm }}>
+                <Animated.View entering={FADE_IN} style={{ flexDirection: 'row', marginLeft: -spacing.sm }}>
                     <Action
                         symbol="copy"
                         label={t('copy')}
@@ -191,7 +192,7 @@ export function AssistantMessage({ text, showActions, streaming = false, owner =
                             <Action symbol={actions.rating === 'down' ? 'thumbs-down-fill' : 'thumbs-down'} label={t('badResponse')} selected={actions.rating === 'down'} onPress={() => rate('down')} />
                         </>
                     )}
-                </View>
+                </Animated.View>
             )}
         </View>
     )

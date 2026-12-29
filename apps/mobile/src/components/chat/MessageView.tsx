@@ -186,9 +186,9 @@ function MessageViewContent({ message, isLastAssistant, carriesCoworker = isLast
         const media: ViewerItem[] = local.length > 0 ? local : stored
         const voice = voiceOf(message)
         const quote = quoteOf(message)
-        if (voice) return <VoiceUserMessage voice={voice} owner={fileOwner} media={media.length ? media : undefined} stamp={stamp} messageId={message.id} quote={quote} />
+        if (voice) return <VoiceUserMessage voice={voice} owner={fileOwner} media={media.length ? media : undefined} stamp={stamp} messageId={message.id} quote={quote} rises={running} />
         if (!text && media.length === 0 && !quote) return null
-        return <UserBubble text={text} media={media.length ? media : undefined} owner={fileOwner} stamp={stamp} messageId={message.id} quote={quote} />
+        return <UserBubble text={text} media={media.length ? media : undefined} owner={fileOwner} stamp={stamp} messageId={message.id} quote={quote} rises={running} />
     }
 
     const blocks: Block[] = []

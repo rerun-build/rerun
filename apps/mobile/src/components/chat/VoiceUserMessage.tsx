@@ -26,10 +26,11 @@ type VoiceUserMessageProps = {
     messageId?: string
     /** The passage the recording replies to, drawn at the top of the bubble. */
     quote?: MessageQuote | null
+    rises?: boolean
 }
 
 /** A voice message the person sent: the player in the bubble, and under it Transcript and Copy, always shown on a phone. */
-export function VoiceUserMessage({ voice, owner, media, stamp, defaultTranscriptOpen = false, messageId, quote }: VoiceUserMessageProps) {
+export function VoiceUserMessage({ voice, owner, media, stamp, defaultTranscriptOpen = false, messageId, quote, rises }: VoiceUserMessageProps) {
     const playback = useVoicePlayback(voice, owner)
     const [open, setOpen] = useState(defaultTranscriptOpen)
     const t = useTranslations('mobileChat.voice')
@@ -63,7 +64,7 @@ export function VoiceUserMessage({ voice, owner, media, stamp, defaultTranscript
 
     return (
         // The transcript is what a swipe quotes: the player draws in the text's place.
-        <UserBubble text={transcript} media={media} owner={owner} stamp={stamp} footer={footer} messageId={messageId} quote={quote}>
+        <UserBubble text={transcript} media={media} owner={owner} stamp={stamp} footer={footer} messageId={messageId} quote={quote} rises={rises}>
             <VoiceMessageBubble voice={voice} playback={playback} />
         </UserBubble>
     )

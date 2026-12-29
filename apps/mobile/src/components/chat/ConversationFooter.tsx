@@ -1,13 +1,14 @@
 import type { PendingAlert } from '@rerun/contracts'
 import type { ReactNode } from 'react'
 import { View } from 'react-native'
-import Animated, { FadeInDown, FadeOutDown, SlideOutDown } from 'react-native-reanimated'
+import Animated, { SlideOutDown } from 'react-native-reanimated'
 
 import type { SideQuestionController } from '@/chat/useSideQuestion'
 import type { RoutineOffer } from '@/chat/useRoutineOffer'
 import type { SkillProposals } from '@/chat/useSkillProposals'
 import type { useQueuedMessage } from '@/chat/useQueuedMessage'
 import { CHAT_COLUMN_MAX_WIDTH } from '@/components/layout/split'
+import { MOTION, RISE_IN_BLOCK, SINK_OUT_BLOCK } from '@/theme/motion'
 import { spacing } from '@/theme/tokens'
 
 import { RoutineOfferCard } from './cards/RoutineOfferCard'
@@ -52,17 +53,17 @@ export function ConversationFooter({ onHeight, coworkerName, composerReplaced, a
     return (
         <View onLayout={event => onHeight(event.nativeEvent.layout.height)} style={{ gap: spacing.md, width: '100%', maxWidth: CHAT_COLUMN_MAX_WIDTH, alignSelf: 'center', paddingTop: composerReplaced && !alert ? 0 : spacing.sm }}>
             {alert && (
-                <Animated.View entering={FadeInDown.duration(280)} exiting={FadeOutDown.duration(280)} style={{ paddingHorizontal: spacing.md }}>
+                <Animated.View entering={RISE_IN_BLOCK} exiting={SINK_OUT_BLOCK} style={{ paddingHorizontal: spacing.md }}>
                     <AlertWidget message={alert.message} onAcknowledge={() => onAcknowledgeAlert(alert)} />
                 </Animated.View>
             )}
             {routineOffer.shown && (
-                <Animated.View entering={FadeInDown.duration(280)} exiting={FadeOutDown.duration(280)} style={{ paddingHorizontal: spacing.md }}>
+                <Animated.View entering={RISE_IN_BLOCK} exiting={SINK_OUT_BLOCK} style={{ paddingHorizontal: spacing.md }}>
                     <RoutineOfferCard coworkerName={coworkerName} shown={routineOffer.shown} onDecide={decision => void routineOffer.decide(decision)} />
                 </Animated.View>
             )}
             {skillProposals.pinned.map(proposal => (
-                <Animated.View key={proposal.id} entering={FadeInDown.duration(280)} exiting={FadeOutDown.duration(280)} style={{ paddingHorizontal: spacing.md }}>
+                <Animated.View key={proposal.id} entering={RISE_IN_BLOCK} exiting={SINK_OUT_BLOCK} style={{ paddingHorizontal: spacing.md }}>
                     <PinnedSkillProposal proposal={proposal} pending={skillProposals.pendingId === proposal.id} onDecide={skillProposals.decide} />
                 </Animated.View>
             ))}
@@ -70,12 +71,12 @@ export function ConversationFooter({ onHeight, coworkerName, composerReplaced, a
             {machineNotice}
             {replies.length > 0 && <Suggestions items={replies} onPick={onPickReply} />}
             {side.current && (
-                <Animated.View entering={FadeInDown.duration(200)} exiting={FadeOutDown.duration(200)} style={{ paddingHorizontal: spacing.md }}>
+                <Animated.View entering={RISE_IN_BLOCK} exiting={SINK_OUT_BLOCK} style={{ paddingHorizontal: spacing.md }}>
                     <SideQuestionCard side={side.current} name={coworkerName} onClose={side.close} />
                 </Animated.View>
             )}
             {waiting.length > 0 && (
-                <Animated.View entering={FadeInDown.duration(200)} exiting={FadeOutDown.duration(200)} style={{ paddingHorizontal: spacing.md }}>
+                <Animated.View entering={RISE_IN_BLOCK} exiting={SINK_OUT_BLOCK} style={{ paddingHorizontal: spacing.md }}>
                     <QueuedMessagePill items={waiting} busy={busy} pending={stopping} onSendNow={onSendQueuedNow} onRemove={queue.remove} onMove={queue.move} onClear={queue.clear} />
                 </Animated.View>
             )}
@@ -83,13 +84,13 @@ export function ConversationFooter({ onHeight, coworkerName, composerReplaced, a
                 moving: it comes back in place once a block is answered, and only leaves with a slide. */}
             {editing && <EditingBanner onCancel={onCancelEdit} />}
             {side.mode && !composerReplaced && (
-                <Animated.View entering={FadeInDown.duration(200)} exiting={FadeOutDown.duration(200)} style={{ paddingHorizontal: spacing.md }}>
+                <Animated.View entering={RISE_IN_BLOCK} exiting={SINK_OUT_BLOCK} style={{ paddingHorizontal: spacing.md }}>
                     <SideQuestionStrip name={coworkerName} onExit={side.exit} />
                 </Animated.View>
             )}
             <MentionsReadOnScreen sessionId={sessionId} shown={mentionsShown} />
             {!composerReplaced && (
-                <Animated.View exiting={SlideOutDown.duration(280)} style={{ paddingHorizontal: spacing.md }}>
+                <Animated.View exiting={SlideOutDown.duration(MOTION.base)} style={{ paddingHorizontal: spacing.md }}>
                     {composer}
                 </Animated.View>
             )}
