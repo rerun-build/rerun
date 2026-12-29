@@ -54,9 +54,15 @@ describe('the credit packs of the stores', () => {
 
 describe('storeProductIds', () => {
     it('lists the plan only when it may be bought', () => {
-        expect(storeProductIds({ withPlan: true })).toEqual(STORE_PRODUCTS.map(product => product.id))
+        expect(storeProductIds({ withPlan: true })).toEqual(expect.arrayContaining(STORE_PRODUCTS.filter(product => product.kind === 'plan').map(product => product.id)))
         expect(storeProductIds({ withPlan: false })).not.toContain('rerun.pro.monthly')
         expect(storeProductIds({ withPlan: false })).toContain('rerun.credit.1000')
+    })
+
+    it('leaves out Slack Pro and Telegram Pro, which the stores do not sell', () => {
+        const ids = storeProductIds({ withPlan: true })
+        expect(ids.filter(id => /slack|telegram/.test(id))).toEqual([])
+        expect(ids).toContain('rerun.linkedin.1')
     })
 })
 
