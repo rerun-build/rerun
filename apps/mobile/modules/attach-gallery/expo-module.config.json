@@ -1,0 +1,9 @@
+{
+    "platforms": ["apple", "android"],
+    "apple": {
+        "modules": ["AttachGalleryModule"]
+    },
+    "android": {
+        "modules": ["expo.modules.attachgallery.AttachGalleryModule"]
+    }
+}

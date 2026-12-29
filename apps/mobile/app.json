@@ -71,6 +71,14 @@
         }
       ],
       [
+        "expo-camera",
+        {
+          "cameraPermission": "Rerun uses the camera to attach a photo to a message.",
+          "microphonePermission": "Rerun uses the microphone for voice messages and calls.",
+          "barcodeScannerEnabled": false
+        }
+      ],
+      [
         "expo-local-authentication",
         {
           "faceIDPermission": "Rerun uses Face ID to unlock the app when you turn on App lock."
