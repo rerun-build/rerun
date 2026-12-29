@@ -84,6 +84,19 @@ export const VAULT_TOOL_DEFS = [
         },
     },
     {
+        name: 'set_vault_entry_approval',
+        description:
+            'Switch "Ask before posting" on or off for an app account or custom MCP server of the Vault (askBeforeWriting in list_vault). While on, every coworker holding the entry, in the chat and in its scheduled tasks and triggers alike, runs a tool of it that posts, sends, creates, changes or deletes only once a person approved that exact call on an approval card; a changed text asks again, and tools that only read go through. It holds the MCP tools of the entry only, never a browser, a shell or an app reached without MCP. The coworker needs its Request approval capability, without which those calls are refused. A secret has no MCP server and is refused, and so is a paid app account of paidAccounts (LinkedIn Pro, WhatsApp Pro), which has no such setting yet. Needs the right to change the entry (canChange in list_vault). Returns the entry as list_vault shows it.',
+        inputSchema: {
+            type: 'object',
+            properties: {
+                entryId: { type: 'string', description: 'The id of an app account or a custom MCP server, from list_vault.' },
+                askBeforeWriting: { type: 'boolean' },
+            },
+            required: ['entryId', 'askBeforeWriting'],
+        },
+    },
+    {
         name: 'delete_vault_entry',
         description:
             'Delete a Vault entry for good: every coworker that got it loses it, its credentials are erased and a Composio account behind it is disconnected. Read who loses it in list_vault first and tell the account owner. Admins only. A paid app account has its own subscription and is not deleted here: take it back from coworkers with detach_vault_entry, and end it in the Rerun app. Returns the coworkers that lost it. Requires confirm: true.',

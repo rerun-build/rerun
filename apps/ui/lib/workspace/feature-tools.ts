@@ -66,6 +66,7 @@ const TOOL_NEEDS: Readonly<Record<string, FeatureNeed>> = {
     detach_vault_entry: feature('vault'),
     share_vault_entry: feature('vault'),
     rename_vault_entry: feature('vault'),
+    set_vault_entry_approval: feature('vault'),
     delete_vault_entry: feature('vault'),
 
     list_files: feature('computer'),

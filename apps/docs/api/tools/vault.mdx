@@ -1,6 +1,6 @@
 ---
 title: "Vault"
-description: "Read the accounts, secrets and MCP servers your workspace keeps once for its coworkers, add apps and MCP servers, lend them out, rename and delete them."
+description: "Read the accounts, secrets and MCP servers your workspace keeps once for its coworkers, add apps and MCP servers, lend them out, rename them, ask before posting and delete them."
 ---
 
 The [Vault](/vault) is where your workspace keeps the accounts and keys its coworkers share: the apps you signed in to, the secrets you added, the MCP servers you registered, and the accounts of paid apps. These tools act with the access of the member who created the key, the same rules as the app: see [Who can do what](/vault#who-can-do-what).
@@ -32,6 +32,7 @@ Each entry carries:
 | `slug` | The library slug, for an app |
 | `account` | Which account it is: the name a member gave it in the Vault, else what its sign-in reported (an email, a workspace name) or `Gmail 2` for a second account |
 | `status` | `active`, `needs_auth` (waiting for a sign-in) or `needs_config` (waiting for a credential) |
+| `askBeforeWriting` | On an app or an MCP server: whether its coworkers ask before what they write through it ([Ask before posting](/vault#ask-before-posting)). Absent on a secret |
 | `sharedWithAll` | `true` when every coworker gets it, including the ones added later |
 | `coworkers` | The coworkers that get it, `id` and `name` |
 | `hiddenCoworkers` | How many more get it in Boxes the key cannot see |
@@ -128,6 +129,20 @@ Renames an app account or a secret. An app account gets a name of its own, like 
 </ParamField>
 
 A custom MCP server and a paid account are refused. Returns the entry as `list_vault` shows it.
+
+## set_vault_entry_approval
+
+Switches [Ask before posting](/vault#ask-before-posting) on or off for an app or an MCP server of the Vault. While it is on, every coworker holding the entry runs a tool of it that posts, sends, creates, changes or deletes only once a person approved that exact call on an approval card, in the chat and in its scheduled tasks and triggers alike. Tools that only read go through. Needs the right to change the entry (`canChange` in `list_vault`).
+
+<ParamField body="entryId" type="string" required>
+  The `id` of an app or an MCP server, from `list_vault`.
+</ParamField>
+
+<ParamField body="askBeforeWriting" type="boolean" required>
+  `true` to ask before posting, `false` to let the coworkers write on their own.
+</ParamField>
+
+A secret has no MCP server and is refused, and so is the `id` of a paid account (`paidAccounts`): LinkedIn Pro and WhatsApp Pro have no **Ask before posting** yet. The coworkers also need **Request approval** in their capabilities, or the calls it holds are refused. Returns the entry as `list_vault` shows it.
 
 ## delete_vault_entry
 

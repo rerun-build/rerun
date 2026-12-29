@@ -129,6 +129,7 @@ export const TOOL_ACCESS: Readonly<Record<string, ToolClass>> = {
     detach_vault_entry: destroy('vault'),
     share_vault_entry: destroy('vault'),
     rename_vault_entry: write('vault'),
+    set_vault_entry_approval: write('vault'),
     delete_vault_entry: destroy('vault'),
 }
 

@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => ({
     detachVaultEntry: vi.fn(),
     shareVaultEntry: vi.fn(),
     renameVaultEntry: vi.fn(),
+    setVaultEntryAskBeforeWriting: vi.fn(),
     deleteVaultEntry: vi.fn(),
     vaultPaidAccounts: vi.fn(),
     attachVaultPaidAccount: vi.fn(),
@@ -39,6 +40,7 @@ vi.mock('./vault.service', () => ({
     detachVaultEntry: mocks.detachVaultEntry,
     shareVaultEntry: mocks.shareVaultEntry,
     renameVaultEntry: mocks.renameVaultEntry,
+    setVaultEntryAskBeforeWriting: mocks.setVaultEntryAskBeforeWriting,
     deleteVaultEntry: mocks.deleteVaultEntry,
     VaultConflictError,
     VaultUnavailableError,
@@ -106,7 +108,7 @@ describe('list_vault', () => {
         expect(mocks.listVault).toHaveBeenCalledWith(ADMIN)
         expect(out).toEqual({
             available: true,
-            entries: [{ id: 'item-gmail', name: 'Gmail', kind: 'service', slug: 'gmail', account: 'sales@acme.test', status: 'active', sharedWithAll: false, coworkers: [{ id: 'agent-scout', name: 'Scout' }], hiddenCoworkers: 1, canChange: true }],
+            entries: [{ id: 'item-gmail', name: 'Gmail', kind: 'service', slug: 'gmail', account: 'sales@acme.test', status: 'active', askBeforeWriting: false, sharedWithAll: false, coworkers: [{ id: 'agent-scout', name: 'Scout' }], hiddenCoworkers: 1, canChange: true }],
             paidAccounts: [{ id: 'conn-1', slug: 'linkedin', name: 'LinkedIn Pro', account: 'Jane', status: 'connected', coworkers: [{ id: 'agent-closer', name: 'Closer' }] }],
             coworkers: [
                 { id: 'agent-scout', name: 'Scout', canManage: true },
@@ -254,6 +256,29 @@ describe('rename_vault_entry', () => {
         await expect(dispatchVaultTool(ADMIN, 'rename_vault_entry', { entryId: 'conn-1', name: 'Mine' })).rejects.toThrow('paid app account')
         await expect(dispatchVaultTool(ADMIN, 'rename_vault_entry', { entryId: 'item-gmail', name: 42 })).rejects.toThrow('name')
         expect(mocks.renameVaultEntry).not.toHaveBeenCalled()
+    })
+})
+
+describe('set_vault_entry_approval', () => {
+    it('switches Ask before posting and answers with the entry as list_vault shows it', async () => {
+        mocks.listVault.mockResolvedValue({ entries: [{ ...item({ mcpServers: [{ name: 'gmail', url: 'https://mcp.gmail.test', args: [], env: {}, headers: {}, askBeforeWriting: true }] }), coworkers: [SCOUT], hiddenCoworkers: 0, canChange: true }], coworkers: [], canAdd: true, isAdmin: true })
+
+        const out = await dispatchVaultTool(ADMIN, 'set_vault_entry_approval', { entryId: 'item-gmail', askBeforeWriting: true })
+
+        expect(mocks.setVaultEntryAskBeforeWriting).toHaveBeenCalledExactlyOnceWith('item-gmail', true, ADMIN)
+        expect(out).toMatchObject({ id: 'item-gmail', askBeforeWriting: true })
+    })
+
+    it('says nothing of the setting on an entry without an MCP server', async () => {
+        mocks.listVault.mockResolvedValue({ entries: [{ ...item({ kind: 'secret', slug: undefined, mcpServers: [] }), coworkers: [], hiddenCoworkers: 0, canChange: true }], coworkers: [], canAdd: true, isAdmin: true })
+        const out = (await dispatchVaultTool(ADMIN, 'list_vault', {})) as { entries: object[] }
+        expect(out.entries[0]).not.toHaveProperty('askBeforeWriting')
+    })
+
+    it('refuses a paid account id and a value that is no boolean', async () => {
+        await expect(dispatchVaultTool(ADMIN, 'set_vault_entry_approval', { entryId: 'conn-1', askBeforeWriting: true })).rejects.toThrow('paid app account')
+        await expect(dispatchVaultTool(ADMIN, 'set_vault_entry_approval', { entryId: 'item-gmail', askBeforeWriting: 'yes' })).rejects.toThrow('askBeforeWriting')
+        expect(mocks.setVaultEntryAskBeforeWriting).not.toHaveBeenCalled()
     })
 })
 
