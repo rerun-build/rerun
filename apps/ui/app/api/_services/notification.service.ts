@@ -168,13 +168,14 @@ export async function recordNotification(token: string, payload: NotificationPay
     return { ok: true }
 }
 
-// The engine sends the end of a run again when the hub did not answer in time, though the first one may
-// have landed (RER-1630). A resend carries the same timestamp, the end of a resumed run another one.
+// The engine sends the end of a run or a `notify_user` again when the hub did not answer in time, though
+// the first one may have landed (RER-1630, RER-1863). A resend carries the same timestamp and message, the
+// end of a resumed run or a second heads-up another one, even two heads-up sent in the same millisecond.
 // Two copies may already be there (a resend that crossed a slow first one): one row is enough to know.
-// A failed read records it anyway: an end twice beats an end lost.
+// A failed read records it anyway: twice beats lost.
 async function alreadyRecorded(supabase: ServiceRoleClient, workspaceId: number, payload: NotificationPayload): Promise<boolean> {
-    if (!isRunCompletion(payload.event) || !payload.runId || !payload.sessionId) return false
-    const { data, error } = await selectMany(supabase, 'notifications', ['id'] as const, { workspace_id: workspaceId, engine_session_id: payload.sessionId, engine_run_id: payload.runId, event: payload.event, notified_at: payload.timestamp }, undefined, 1)
+    if (!payload.runId || !payload.sessionId) return false
+    const { data, error } = await selectMany(supabase, 'notifications', ['id'] as const, { workspace_id: workspaceId, engine_session_id: payload.sessionId, engine_run_id: payload.runId, event: payload.event, notified_at: payload.timestamp, message: payload.message }, undefined, 1)
     if (error) console.warn('[notification] could not check an end already recorded', { run: payload.runId, code: error.code })
     return (data?.length ?? 0) > 0
 }

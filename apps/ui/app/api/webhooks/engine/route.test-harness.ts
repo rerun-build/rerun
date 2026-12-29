@@ -42,11 +42,11 @@ export const world = {
     sentToday: 1,
     authUser: {} as Record<string, unknown>,
     blockedDomain: false,
-    // The ends of runs written to `notifications`, by run, event and engine timestamp.
-    recordedRunEnds: new Set<string>(),
+    // The rows written to `notifications`, by run, event, engine timestamp and message.
+    recordedNotifications: new Set<string>(),
 }
 
-const runEndKey = (runId: unknown, event: unknown, notifiedAt: unknown) => `${runId}|${event}|${notifiedAt}`
+const recordedKey = (runId: unknown, event: unknown, notifiedAt: unknown, message: unknown) => `${runId}|${event}|${notifiedAt}|${message}`
 
 function resolve(table: string, calls: readonly SupabaseCall[]) {
     if (table === 'engine_pool') {
@@ -63,10 +63,10 @@ function resolve(table: string, calls: readonly SupabaseCall[]) {
         return { data: match ? { id: match.id, name: match.name, space_id: match.space_id, kind: match.kind } : null }
     }
     if (table === 'notifications') {
-        const inserted = calls.find(call => call.method === 'insert')?.args[0] as { engine_run_id?: unknown; event?: unknown; notified_at?: unknown } | undefined
-        if (inserted) world.recordedRunEnds.add(runEndKey(inserted.engine_run_id, inserted.event, inserted.notified_at))
+        const inserted = calls.find(call => call.method === 'insert')?.args[0] as { engine_run_id?: unknown; event?: unknown; notified_at?: unknown; message?: unknown } | undefined
+        if (inserted) world.recordedNotifications.add(recordedKey(inserted.engine_run_id, inserted.event, inserted.notified_at, inserted.message))
         if (writeMethodOf(calls)) return { data: { id: 'notification-1' } }
-        return { data: world.recordedRunEnds.has(runEndKey(eqValue(calls, 'engine_run_id'), eqValue(calls, 'event'), eqValue(calls, 'notified_at'))) ? [{ id: 'notification-1' }] : [] }
+        return { data: world.recordedNotifications.has(recordedKey(eqValue(calls, 'engine_run_id'), eqValue(calls, 'event'), eqValue(calls, 'notified_at'), eqValue(calls, 'message'))) ? [{ id: 'notification-1' }] : [] }
     }
     if (table === 'sessions' && !writeMethodOf(calls)) return { data: world.session }
     if (table === 'session_participants') return { data: world.participants.map(user_id => ({ user_id })) }
@@ -108,7 +108,7 @@ export function notification(overrides: Record<string, unknown> = {}) {
 export function openWorld(): FakeSupabase {
     // The workspace an engine key names is kept for a moment: each test starts without it.
     forgetMachine(WORKSPACE_ID)
-    Object.assign(world, { session: null, participants: [], prefsOf: Object.fromEntries(MEMBERS.map(id => [id, { version: 2, email: true }])), memberPrefsOf: {}, memberPrefsReadFails: false, incidentOpens: true, resolvedUsers: [], sentToday: 1, authUser: {}, blockedDomain: false, recordedRunEnds: new Set<string>() })
+    Object.assign(world, { session: null, participants: [], prefsOf: Object.fromEntries(MEMBERS.map(id => [id, { version: 2, email: true }])), memberPrefsOf: {}, memberPrefsReadFails: false, incidentOpens: true, resolvedUsers: [], sentToday: 1, authUser: {}, blockedDomain: false, recordedNotifications: new Set<string>() })
     const db = fakeSupabase(resolve)
     Object.assign(db.client, { auth: { admin: { getUserById: async (id: string) => ({ data: { user: { email: `${id}@acme.io`, ...world.authUser } } }) } } })
     withServiceRole(db)

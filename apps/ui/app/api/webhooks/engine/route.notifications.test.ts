@@ -483,4 +483,33 @@ describe('POST /api/webhooks/engine, notifications', () => {
 
         expect(db.writes('notifications')).toHaveLength(2)
     })
+
+    // RER-1863: a notify_user the hub took more than 5 s to record was sent again by the engine, and rang twice.
+    it('records a notify_user the engine sends twice only once', async () => {
+        const headsUp = notification({ message: 'Trip Line weekly report' })
+
+        const first = await POST(request(headsUp))
+        const writesOfTheFirst = db.calls.length
+        const second = await POST(request(headsUp))
+
+        expect([first.status, second.status]).toEqual([202, 202])
+        expect(db.writes('notifications')).toHaveLength(1)
+        expect(db.calls.slice(writesOfTheFirst).filter(call => ['insert', 'update', 'upsert', 'delete'].includes(call.method))).toEqual([])
+        expect(pushNotification).toHaveBeenCalledTimes(1)
+    })
+
+    it('records two notify_user of one run sent at two moments', async () => {
+        await POST(request(notification({ message: 'First finding', timestamp: '2026-09-30T10:00:00.000Z' })))
+        await POST(request(notification({ message: 'Second finding', timestamp: '2026-09-30T10:00:04.000Z' })))
+
+        expect(db.writes('notifications')).toHaveLength(2)
+    })
+
+    it('records two notify_user of one run sent in the same millisecond', async () => {
+        await POST(request(notification({ message: 'First finding', timestamp: '2026-09-30T10:00:00.000Z' })))
+        await POST(request(notification({ message: 'Second finding', timestamp: '2026-09-30T10:00:00.000Z' })))
+
+        expect(db.writes('notifications')).toHaveLength(2)
+        expect(pushNotification).toHaveBeenCalledTimes(2)
+    })
 })
