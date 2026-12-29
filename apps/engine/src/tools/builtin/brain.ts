@@ -236,17 +236,23 @@ function writeTool(author: string, description: string, ownBox: OwnBox, reader: 
 
 const NO_PERSON_HERE = 'No person is in this conversation, so nobody told you this fact: use brain_propose so a person reviews it.'
 
+// A routine, a webhook or the answer of a coworker the foreman called: what reached it is nobody's
+// request, so the brain stays as it is until the person confirms in the chat.
+const NOBODY_ASKED = 'No person wrote the message this run answers, so change nothing in the brain: say in your answer what you would change, and the person confirms it in the chat.'
+
 // The foreman keeps the brain with the person rather than proposing to them: it writes, removes,
 // and settles what the agents proposed, each time because the person asked for it in the chat.
 export function foremanBrainTools(ctx: RunContext): ToolSet {
     const reader = readerOf(ctx)
+    const nobodyAsked = () => (ctx.author ? null : NOBODY_ASKED)
     return {
         ...readTools(NO_BOX, reader),
         brain_write: writeTool(
             FOREMAN_BRAIN_AUTHOR,
             `Write a page of the company brain directly: it is saved at once and every coworker reads it from its next run. When the user tells you a fact about the company, asks for a change or confirms one, brain_read the page and brain_write the complete new version right away; a fact you found on your own goes to ask_user first. It files no page under a Box: file_in_box files pages and shared files under one, a new page once written. ${WRITE_PAGE_HOW}`,
             NO_BOX,
-            reader
+            reader,
+            nobodyAsked
         ),
         brain_delete: tool({
             description:
@@ -254,6 +260,8 @@ export function foremanBrainTools(ctx: RunContext): ToolSet {
             inputSchema: z.object({ slug: z.string().min(1), confirm: z.literal(true) }),
             execute: async ({ slug }) =>
                 recoverable(async () => {
+                    const refused = nobodyAsked()
+                    if (refused) return refused
                     const { current: page, hidden } = await pageFor(slug, reader)
                     if (!page || hidden) return `No page "${slug}" in the company brain.`
                     await deletePage(slug)
@@ -293,6 +301,8 @@ export function foremanBrainTools(ctx: RunContext): ToolSet {
             }),
             execute: async ({ proposalId, decision, content }) =>
                 recoverable(async () => {
+                    const refused = nobodyAsked()
+                    if (refused) return refused
                     const row = await getProposal(proposalId)
                     if (!row || (await hiddenSlugs(await reader())).has(row.slug)) return `No proposal "${proposalId}". brain_proposals lists the ones waiting.`
                     if (row.status !== 'proposed') return `This change was already ${row.status}. Nothing done.`

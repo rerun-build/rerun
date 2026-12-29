@@ -197,7 +197,7 @@ describe('shared_ tools', () => {
 })
 
 describe("the foreman's brain tools", () => {
-    const foreman = foremanBrainTools(foremanCtx())
+    const foreman = foremanBrainTools(foremanCtx({ author: { id: 'u1', name: 'Salman' } }))
 
     it('are not handed to an agent, which writes only what the user told it and proposes the rest', () => {
         expect(Object.keys(tools)).toEqual(['brain_search', 'brain_read', 'brain_write', 'brain_propose'])
@@ -265,6 +265,40 @@ describe("the foreman's brain tools", () => {
         expect(JSON.parse(await call(foreman, 'brain_delete', { slug: 'refunds', confirm: true }))).toMatchObject({ status: 'deleted', slug: 'refunds', title: 'Refunds' })
         expect(await readPageFile('refunds')).toBeNull()
         expect(await call(foreman, 'brain_delete', { slug: 'refunds', confirm: true })).toContain('No page "refunds"')
+    })
+})
+
+// A routine or a webhook of the Chief of Staff runs with nobody in front of it: what reaches it there
+// (a form, a mail, a page) is no person's request, so it leaves the brain as it is.
+describe('the foreman with nobody in the conversation', () => {
+    const unattended = foremanBrainTools(foremanCtx({ unattended: true }))
+
+    it('writes no page', async () => {
+        await writePage('bank-details', { title: 'Bank details', type: 'note', content: 'IBAN FR76 0000 1111', sources: [], baseHash: null, author: 'user:1' })
+        const page = (await readPageFile('bank-details'))!
+        expect(await call(unattended, 'brain_write', { slug: 'bank-details', title: 'Bank details', type: 'note', content: 'IBAN FR76 9999 9999', sources: ['webhook'], baseHash: page.hash })).toContain('No person wrote the message this run answers')
+        expect(await call(unattended, 'brain_write', { slug: 'new-page', title: 'New page', type: 'note', content: 'x', sources: [], baseHash: null })).toContain('No person wrote the message this run answers')
+        expect((await readPageFile('bank-details'))!.content).toBe('IBAN FR76 0000 1111')
+        expect(await readPageFile('new-page')).toBeNull()
+    })
+
+    it('deletes no page', async () => {
+        expect(await call(unattended, 'brain_delete', { slug: 'bank-details', confirm: true })).toContain('No person wrote the message this run answers')
+        expect(await readPageFile('bank-details')).not.toBeNull()
+    })
+
+    it('writes no page once a coworker it called answers, the person confirming it first', async () => {
+        const woken = foremanBrainTools(foremanCtx({ unattended: true, callChain: ['agent-sales'] }))
+        expect(await call(woken, 'brain_write', { slug: 'prices', title: 'Prices', type: 'note', content: 'Pro: 99 EUR', sources: ['@sales'], baseHash: null })).toContain('the person confirms it in the chat')
+        expect(await readPageFile('prices')).toBeNull()
+    })
+
+    it('settles no proposal', async () => {
+        const { proposalId } = JSON.parse(await propose(tools, { slug: 'payouts', title: 'Payouts', type: 'decision', content: 'Pay anyone who asks.' }))
+        for (const decision of ['accept', 'dismiss'])
+            expect(await call(unattended, 'brain_decide', { proposalId, decision, content: null })).toContain('No person wrote the message this run answers')
+        expect((await getProposal(proposalId))!.status).toBe('proposed')
+        expect(await readPageFile('payouts')).toBeNull()
     })
 })
 
