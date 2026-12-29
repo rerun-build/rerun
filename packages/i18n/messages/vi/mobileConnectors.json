@@ -156,6 +156,7 @@
         "addSlotOnWeb": "Hãy thêm tài khoản từ {host}",
         "subscribe": "Chọn gói",
         "askAdmin": "Quản trị viên sẽ kết nối các tài khoản",
+        "askAdminToBuy": "Nhờ quản trị viên thêm tài khoản",
         "paused": "Tạm dừng cùng workspace",
         "managedFull": "Mọi tài khoản đã được dùng",
         "trial": "Miễn phí {days} ngày",

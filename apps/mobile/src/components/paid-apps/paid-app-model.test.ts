@@ -1,6 +1,8 @@
-import type { PaidAppView } from '@rerun/contracts'
+import type { PaidAppView, StoreBilling } from '@rerun/contracts'
 
-import { coworkerConnectionOf, holds, lendableAccounts, nextStep, paidAppScreen, slotPurchase, telegramBotLink, waitsOnThePhone } from './paid-app-model'
+import { NOT_SOLD, SELLING } from '@/store/__fixtures__/store-billing'
+
+import { coworkerConnectionOf, holds, lendableAccounts, nextStep, paidAppScreen, slotOffer, slotPurchase, telegramBotLink, waitsOnThePhone } from './paid-app-model'
 
 const view = (over: Partial<PaidAppView> = {}): PaidAppView => ({
     app: 'linkedin',
@@ -35,6 +37,38 @@ describe('what a paid app offers next', () => {
         expect(nextStep(view({ subscribed: false }))).toBe('subscribe')
         expect(nextStep(view({ canConnect: false }))).toBe('askAdmin')
         expect(nextStep(view({ paused: true, subscribed: false }))).toBe('paused')
+    })
+})
+
+describe('where one more account is bought', () => {
+    const admin = { failed: false, canBuy: true }
+    const topLevel = (billedBy: StoreBilling['plan']['billedBy']): StoreBilling => ({ ...SELLING, plan: { ...SELLING.plan, billedBy }, options: { ...SELLING.options, linkedinSlots: 3, storeProducts: ['rerun.linkedin.3'] } })
+
+    it('opens the store where it sells a level above the one held', () => {
+        expect(slotOffer('linkedin', SELLING, admin)).toBe('store')
+        expect(slotOffer('linkedin', { ...topLevel('stripe'), options: { ...SELLING.options, linkedinSlots: 2, storeProducts: ['rerun.linkedin.2'] } }, admin)).toBe('store')
+    })
+
+    it('asks an admin of billing for whoever may not pay, whatever the store sells', () => {
+        expect(slotOffer('linkedin', SELLING, { failed: false, canBuy: false })).toBe('askAdminToBuy')
+        expect(slotOffer('linkedin', NOT_SOLD, { failed: false, canBuy: false })).toBe('askAdminToBuy')
+        expect(slotOffer('linkedin', null, { failed: false, canBuy: false })).toBe('askAdminToBuy')
+    })
+
+    it('sends to the web where the store does not sell, and waits for the hub to say so', () => {
+        expect(slotOffer('linkedin', NOT_SOLD, admin)).toBe('web')
+        expect(slotOffer('linkedin', null, admin)).toBeNull()
+        expect(slotOffer('linkedin', null, { failed: true, canBuy: true })).toBe('web')
+    })
+
+    it('sells past the store’s top level on the web, except on a plan a store bills', () => {
+        expect(slotOffer('linkedin', topLevel('stripe'), admin)).toBe('web')
+        expect(slotOffer('linkedin', topLevel(null), admin)).toBe('web')
+        expect(slotOffer('linkedin', topLevel('apple'), admin)).toBe('managedFull')
+    })
+
+    it('never sends a plan a store bills to the web, even where this phone’s store sells nothing', () => {
+        expect(slotOffer('linkedin', { ...NOT_SOLD, provider: 'google', plan: { ...NOT_SOLD.plan, billedBy: 'apple' } }, admin)).toBe('managedFull')
     })
 })
 

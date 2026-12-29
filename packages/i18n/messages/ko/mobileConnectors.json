@@ -156,6 +156,7 @@
         "addSlotOnWeb": "{host}에서 계정을 추가하세요",
         "subscribe": "요금제 선택",
         "askAdmin": "계정은 관리자가 연결해요",
+        "askAdminToBuy": "관리자에게 계정 추가를 요청하세요",
         "paused": "워크스페이스와 함께 일시 중지됨",
         "managedFull": "모든 계정이 사용 중이에요",
         "trial": "{days}일 무료",

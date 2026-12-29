@@ -1,4 +1,4 @@
-import { MACHINE_SIZES, MACHINE_SPECS, MAX_STORAGE_PACKS, STORAGE_PACK_GIB, STORE_PRODUCTS, storeProduct, yearlyDiscountPercent, type MachineSize, type PaidMachineSize, type StoreBilling, type StoreProduct, type StoreSlotKind } from '@rerun/contracts'
+import { MACHINE_SIZES, MACHINE_SPECS, MAX_STORAGE_PACKS, STORAGE_PACK_GIB, STORE_PRODUCTS, storeProduct, yearlyDiscountPercent, type MachineSize, type PaidMachineSize, type StoreBilling, type StoreProduct, type StoreProductKind, type StoreSlotKind } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
 
 import type { PlanOffers } from '@/components/billing/bits'
@@ -137,6 +137,15 @@ export function purchaseOptions(sheet: Sheet, items: Record<string, StoreItem> |
 export function defaultOption(options: PurchaseOption[]): PurchaseOption | null {
     const current = options.findIndex(option => option.current)
     return options[current + 1] ?? null
+}
+
+// The store sells to this build and the caller may buy: an admin of a workspace with something to buy.
+export function sellsHere(billing: StoreBilling | null): billing is StoreBilling & { accountToken: string } {
+    return Boolean(billing?.sold && billing.accountToken)
+}
+
+export function sellsKind(billing: StoreBilling | null, kind: StoreProductKind): boolean {
+    return sellsHere(billing) && billing.productIds.some(id => storeProduct(id)?.kind === kind)
 }
 
 // A sheet has something above what the workspace holds to sell: none once the store's top level, or

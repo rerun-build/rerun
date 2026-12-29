@@ -156,6 +156,7 @@
         "addSlotOnWeb": "Añade una cuenta desde {host}",
         "subscribe": "Elegir un plan",
         "askAdmin": "Un admin conecta las cuentas",
+        "askAdminToBuy": "Pide a un admin que añada una cuenta",
         "paused": "En pausa con el workspace",
         "managedFull": "Todas las cuentas están ocupadas",
         "trial": "Gratis durante {days} días",

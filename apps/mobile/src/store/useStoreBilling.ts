@@ -1,4 +1,4 @@
-import { storeProduct, type StoreBilling, type StoreProductKind } from '@rerun/contracts'
+import type { StoreBilling, StoreProductKind } from '@rerun/contracts'
 import { router } from 'expo-router'
 
 import { fetchStoreBilling } from '@/api/billing'
@@ -6,7 +6,7 @@ import { useCaller } from '@/auth/useCaller'
 import { useHub } from '@/data/hub-store'
 
 import { storefrontCountry } from './index'
-import { sheetSellsMore } from './offers'
+import { sellsHere, sellsKind, sheetSellsMore } from './offers'
 
 const storeBillingKey = (workspaceId: number) => `store-billing:${workspaceId}`
 
@@ -17,15 +17,6 @@ export function useStoreBilling(): { billing: StoreBilling | null; failed: boole
     const caller = useCaller()
     const { value, failed, reload } = useHub(caller ? storeBillingKey(caller.workspaceId) : null, async () => fetchStoreBilling(caller!, await storefrontCountry()))
     return { billing: value, failed: failed && !value, reload }
-}
-
-// The store sells to this build and the caller may buy: an admin of a workspace with something to buy.
-export function sellsHere(billing: StoreBilling | null): billing is StoreBilling & { accountToken: string } {
-    return Boolean(billing?.sold && billing.accountToken)
-}
-
-export function sellsKind(billing: StoreBilling | null, kind: StoreProductKind): boolean {
-    return sellsHere(billing) && billing.productIds.some(id => storeProduct(id)?.kind === kind)
 }
 
 type PurchaseSheetKind = 'credit' | 'machine' | 'storage'

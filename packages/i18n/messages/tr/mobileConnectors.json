@@ -156,6 +156,7 @@
         "addSlotOnWeb": "{host} üzerinden hesap ekleyin",
         "subscribe": "Plan seçin",
         "askAdmin": "Hesapları bir yönetici bağlar",
+        "askAdminToBuy": "Bir yöneticiden hesap eklemesini isteyin",
         "paused": "Alanla birlikte duraklatıldı",
         "managedFull": "Tüm hesaplar dolu",
         "trial": "{days} gün ücretsiz",

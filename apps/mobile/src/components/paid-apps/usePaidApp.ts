@@ -13,7 +13,9 @@ export function usePaidApp(app: PaidAppSlug) {
     const caller = useCaller()
     const [view, setView] = useState<PaidAppView | null>(null)
     const [failure, setFailure] = useState<string | null>(null)
+    const [reading, setReading] = useState(false)
     const alive = useRef(true)
+    const latestRead = useRef(0)
 
     useEffect(() => {
         alive.current = true
@@ -24,6 +26,8 @@ export function usePaidApp(app: PaidAppSlug) {
 
     const reload = useCallback(async (): Promise<PaidAppView | null> => {
         if (!caller) return null
+        const turn = ++latestRead.current
+        setReading(true)
         try {
             const read = await readPaidApp(caller, app)
             if (alive.current) {
@@ -34,6 +38,8 @@ export function usePaidApp(app: PaidAppSlug) {
         } catch (err) {
             if (alive.current) setFailure(messageOf(err) ?? '')
             return null
+        } finally {
+            if (alive.current && turn === latestRead.current) setReading(false)
         }
     }, [caller, app])
 
@@ -43,7 +49,7 @@ export function usePaidApp(app: PaidAppSlug) {
         }, [reload])
     )
 
-    return { caller, view, failure, reload }
+    return { caller, view, failure, reading, reload }
 }
 
 // Asks `poll` every `everyMs` while `active`, until it answers false or `forMs` runs out.

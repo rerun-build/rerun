@@ -5,7 +5,8 @@ import { planDates } from '@/components/billing/bits'
 import { openWebApp } from '@/components/billing/PaywallScreen'
 import { ADDONS, SubscriptionScreen, type SubscriptionAddon, type SubscriptionView } from '@/components/billing/SubscriptionScreen'
 import { storefront } from '@/store'
-import { sellsHere, sellsKind, useUpgrade } from '@/store/useStoreBilling'
+import { sellsHere, sellsKind } from '@/store/offers'
+import { useUpgrade } from '@/store/useStoreBilling'
 import { useStorePurchase } from '@/store/useStorePurchase'
 
 // Every subscription of the store: Restore brings back any of them.

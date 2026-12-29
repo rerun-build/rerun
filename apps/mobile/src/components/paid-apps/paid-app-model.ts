@@ -1,5 +1,7 @@
-import { PAID_APP_SLUGS, type PaidAppConnection, type PaidAppSlug, type PaidAppView } from '@rerun/contracts'
+import { isStoreProvider, PAID_APP_SLUGS, type PaidAppConnection, type PaidAppSlug, type PaidAppView, type StoreBilling, type StoreSlotKind } from '@rerun/contracts'
 import type { Href } from 'expo-router'
+
+import { sellsKind, sheetSellsMore } from '@/store/offers'
 
 // What the main button of a paid app does: connect an account into the slot waiting for it, buy one in
 // the store, take the plan first, or nothing (a member who does not connect, a paused machine, an
@@ -12,6 +14,20 @@ export function nextStep(view: PaidAppView): PaidAppStep {
     if (!view.canConnect) return 'askAdmin'
     if (view.allowance !== 'buy_slot') return 'connect'
     return view.managed ? 'managedFull' : 'buy'
+}
+
+// Where a workspace whose accounts are all taken gets one more: this phone's store, the web, an admin of
+// billing, or nowhere on a plan a store bills (the web adds none to it) once this phone's store has no more
+// to sell: its top level is held, or it does not sell the app here.
+// Null while the hub has not said what the store sells.
+export type SlotOffer = 'store' | 'web' | 'askAdminToBuy' | 'managedFull'
+
+export function slotOffer(app: PaidAppSlug, billing: StoreBilling | null, { failed, canBuy }: { failed: boolean; canBuy: boolean }): SlotOffer | null {
+    if (!canBuy) return 'askAdminToBuy'
+    if (!billing) return failed ? 'web' : null
+    const kind: StoreSlotKind = `${app}_slot`
+    if (sellsKind(billing, kind) && sheetSellsMore({ kind: 'slot', app: kind }, billing)) return 'store'
+    return isStoreProvider(billing.plan.billedBy) ? 'managedFull' : 'web'
 }
 
 // The store's sheet for one more account: it opens on the level above the one the workspace holds.

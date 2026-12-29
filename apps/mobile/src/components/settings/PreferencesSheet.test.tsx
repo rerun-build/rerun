@@ -23,7 +23,7 @@ jest.mock('@/data/useBrand', () => ({ useLegalUrl: () => null }))
 let mockCoworkerDomain: { sharedDomain: string; domain: { domain: string; status: 'pending' | 'verified' | 'error'; problem: null } | null; coworkers: [] } | null = null
 jest.mock('@/components/settings/email/useCoworkerDomain', () => ({ useCoworkerDomain: () => mockCoworkerDomain }))
 jest.mock('@/data/useMentionComputers', () => ({ useMentionComputers: () => null, useCanLinkComputers: () => false }))
-jest.mock('@/store/useStoreBilling', () => ({ useStoreBilling: () => ({ billing: null, failed: false, reload: async () => null }), sellsHere: () => false }))
+jest.mock('@/store/useStoreBilling', () => ({ useStoreBilling: () => ({ billing: null, failed: false, reload: async () => null }) }))
 jest.mock('@/notifications/usePushPermission', () => ({ usePushPermission: () => ({ status: 'granted', on: true }) }))
 jest.mock('@/call/call-prefs', () => ({ useCallPrefs: () => ({ voices: {} }) }))
 jest.mock('@/components/festive/holiday-theme', () => ({ useHolidaySeason: () => false, useHolidayThemeChoice: () => [false, () => {}] }))

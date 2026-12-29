@@ -156,6 +156,7 @@
         "addSlotOnWeb": "请从 {host} 添加账号",
         "subscribe": "选择方案",
         "askAdmin": "由管理员连接账号",
+        "askAdminToBuy": "请管理员添加账号",
         "paused": "随工作区一起暂停",
         "managedFull": "所有账号均已被占用",
         "trial": "免费 {days} 天",

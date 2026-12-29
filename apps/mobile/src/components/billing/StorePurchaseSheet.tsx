@@ -5,8 +5,7 @@ import { useTranslations } from 'use-intl'
 import { useWebCheckout } from '@/components/billing/PaywallScreen'
 import { PurchaseSheet, type PurchaseKind } from '@/components/billing/PurchaseSheet'
 import { webHost } from '@/config/environment'
-import { defaultOption, purchaseOptions, webHeld } from '@/store/offers'
-import { sellsKind } from '@/store/useStoreBilling'
+import { defaultOption, purchaseOptions, sellsKind, webHeld } from '@/store/offers'
 import { useStorePurchase } from '@/store/useStorePurchase'
 
 const SLOT_ADDONS: Record<StoreSlotKind, 'linkedin' | 'whatsapp' | 'slack' | 'telegram'> = { linkedin_slot: 'linkedin', whatsapp_slot: 'whatsapp', slack_slot: 'slack', telegram_slot: 'telegram' }

@@ -1,5 +1,5 @@
 import type { PaidAppView, StoreBilling } from '@rerun/contracts'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native'
 import { router } from 'expo-router'
 
 import { checkPaidAppSignIn, lendPaidAppAccount, linkWhatsapp, readPaidApp, signInToLinkedin } from '@/api/paid-apps'
@@ -8,19 +8,28 @@ import { NOT_SOLD, SELLING } from '@/store/__fixtures__/store-billing'
 
 import { PaidAppScreen } from './PaidAppScreen'
 
-jest.mock('expo-router', () => ({ router: { back: jest.fn(), push: jest.fn(), setParams: jest.fn() }, useFocusEffect: (effect: () => void) => jest.requireActual('react').useEffect(effect, [effect]) }))
+// Runs the screen's focus effect again, as when the store's sheet closes over it.
+let mockFocus: () => void = () => {}
+jest.mock('expo-router', () => ({
+    router: { back: jest.fn(), push: jest.fn(), setParams: jest.fn() },
+    useFocusEffect: (effect: () => void) => {
+        mockFocus = effect
+        jest.requireActual('react').useEffect(effect, [effect])
+    },
+}))
 jest.mock('react-native-safe-area-context', () => jest.requireActual('react-native-safe-area-context/jest/mock').default)
 jest.mock('expo-image', () => ({ Image: () => null }))
 jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn() }))
 jest.mock('expo-clipboard', () => ({ setStringAsync: jest.fn() }))
 jest.mock('expo-localization', () => ({ getLocales: () => [{ regionCode: 'FR', languageTag: 'fr-FR' }] }))
 jest.mock('@/lib/haptics', () => ({ notificationAsync: jest.fn(), NotificationFeedbackType: { Success: 'success' } }))
-jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ session: { access_token: 't' }, me: { workspace: { id: 7 } } }) }))
+jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ session: { access_token: 't' }, me: { workspace: { id: 7 } } }), useCan: () => mockCanBuy }))
 jest.mock('@/components/connectors/door-actions', () => ({ useDoorCoworker: (id: string | null) => (id ? { id, kind: 'coworker', name: 'Scout', status: 'idle' } : null) }))
 jest.mock('@/components/ui/system-dialogs', () => ({ showActionSheet: jest.fn() }))
 let mockStoreBilling: StoreBilling | null = null
 let mockStoreFailed = false
-jest.mock('@/store/useStoreBilling', () => ({ ...jest.requireActual('@/store/useStoreBilling'), useStoreBilling: () => ({ billing: mockStoreBilling, failed: mockStoreFailed, reload: jest.fn() }) }))
+let mockCanBuy = true
+jest.mock('@/store/useStoreBilling', () => ({ useStoreBilling: () => ({ billing: mockStoreBilling, failed: mockStoreFailed, reload: jest.fn() }) }))
 jest.mock('@/data/useWorkspaceAgents', () => ({
     useWorkspaceAgents: () => [
         { id: 'a1', name: 'Scout', disabledAt: null },
@@ -53,6 +62,7 @@ describe('a paid app on the phone', () => {
         jest.clearAllMocks()
         mockStoreBilling = SELLING
         mockStoreFailed = false
+        mockCanBuy = true
     })
 
     it('sends a workspace whose accounts are all taken to the store, on the next level', async () => {
@@ -83,6 +93,42 @@ describe('a paid app on the phone', () => {
         mockStoreFailed = true
         await render(<PaidAppScreen app="linkedin" agentId="a1" icon={null} onClose={jest.fn()} />)
         expect(await screen.findByText('Add an account on rerun.build')).toBeTruthy()
+    })
+
+    it('offers to connect the account just bought, with nothing to buy twice while it reads again', async () => {
+        let answer: (read: PaidAppView) => void = () => {}
+        jest.mocked(readPaidApp).mockResolvedValueOnce(view({ allowance: 'buy_slot' })).mockReturnValueOnce(new Promise(resolve => (answer = resolve)))
+        await render(<PaidAppScreen app="linkedin" agentId="a1" icon={null} onClose={jest.fn()} />)
+        await fireEvent.press(await screen.findByLabelText('Add an account'))
+        expect(router.push).toHaveBeenCalledTimes(1)
+
+        await act(async () => mockFocus())
+        await fireEvent.press(screen.getByLabelText('Add an account'))
+        expect(router.push).toHaveBeenCalledTimes(1)
+
+        await act(async () => answer(view({ allowance: 'free_slot' })))
+        expect(await screen.findByLabelText('Connect an account')).toBeTruthy()
+        expect(screen.queryByLabelText('Add an account')).toBeNull()
+    })
+
+    it('offers to read again, never to buy again, when the accounts could not be read after a purchase', async () => {
+        jest.mocked(readPaidApp).mockResolvedValueOnce(view({ allowance: 'buy_slot' })).mockRejectedValueOnce(new Error('Offline')).mockResolvedValueOnce(view({ allowance: 'free_slot' }))
+        await render(<PaidAppScreen app="linkedin" agentId="a1" icon={null} onClose={jest.fn()} />)
+        await screen.findByLabelText('Add an account')
+        await act(async () => mockFocus())
+        expect(await screen.findByText('Offline')).toBeTruthy()
+        expect(screen.queryByLabelText('Add an account')).toBeNull()
+        await fireEvent.press(screen.getByLabelText('Retry'))
+        expect(await screen.findByLabelText('Connect an account')).toBeTruthy()
+    })
+
+    it('tells whoever connects accounts without paying for them to ask an admin', async () => {
+        mockCanBuy = false
+        jest.mocked(readPaidApp).mockResolvedValue(view({ allowance: 'buy_slot' }))
+        await render(<PaidAppScreen app="linkedin" agentId="a1" icon={null} onClose={jest.fn()} />)
+        expect(await screen.findByText('Ask an admin to add an account')).toBeTruthy()
+        expect(screen.queryByLabelText('Add an account')).toBeNull()
+        expect(screen.queryByText('Add an account on rerun.build')).toBeNull()
     })
 
     it("signs in to LinkedIn, types the code it sent, and lends the account to the coworker", async () => {

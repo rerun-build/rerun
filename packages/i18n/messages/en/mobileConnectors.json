@@ -156,6 +156,7 @@
         "addSlotOnWeb": "Add an account on {host}",
         "subscribe": "Choose a plan",
         "askAdmin": "An admin connects the accounts",
+        "askAdminToBuy": "Ask an admin to add an account",
         "paused": "Paused with the workspace",
         "managedFull": "Every account is taken",
         "trial": "Free for {days} days",
@@ -261,6 +262,7 @@
         "post": "{count, plural, one {# credit} other {# credits}} per post"
     },
     "_context": {
+        "paidApp.askAdminToBuy": "Every paid account slot of the app is used, and this person may connect accounts but not pay for a new slot. Shown instead of the Add an account button.",
         "paidApp.addSlotOnWeb": "{host} is the web address of the Rerun server the app is connected to (rerun.build, or a self-hosted one). Shown instead of the Add an account button when the phone store does not sell accounts.",
         "naming.work": "A suggested name for a connected account, such as a work Gmail. One short word.",
         "naming.personal": "A suggested name for a connected account, such as a personal Gmail. One short word.",

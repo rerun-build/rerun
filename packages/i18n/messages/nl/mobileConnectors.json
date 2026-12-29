@@ -156,6 +156,7 @@
         "addSlotOnWeb": "Voeg een account toe via {host}",
         "subscribe": "Kies een abonnement",
         "askAdmin": "Een beheerder koppelt de accounts",
+        "askAdminToBuy": "Vraag een beheerder om een account",
         "paused": "Gepauzeerd met de workspace",
         "managedFull": "Alle accounts zijn in gebruik",
         "trial": "{days} dagen gratis",

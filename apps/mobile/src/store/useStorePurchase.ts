@@ -11,9 +11,10 @@ import type { PurchaseStatus } from '@/components/billing/bits'
 import * as Haptics from '@/lib/haptics'
 
 import { storeConnection, storefront as defaultStorefront, storefrontCountry, type StoreListener } from './index'
+import { sellsHere } from './offers'
 import { purchaseAnalytics, type PurchaseSurface } from './purchase-analytics'
 import type { StoreItem, StoreTransaction, Storefront } from './types'
-import { sellsHere, useStoreBilling } from './useStoreBilling'
+import { useStoreBilling } from './useStoreBilling'
 
 type PurchasedProduct = Extract<StorePurchaseResult, { ok: true }>
 

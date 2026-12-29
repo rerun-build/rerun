@@ -25,6 +25,7 @@ import {
     type PaidAppView,
 } from '@/api/paid-apps'
 import { ApiError } from '@/api/client'
+import { useCan } from '@/auth/AuthProvider'
 import { ConnectorLogo } from '@/components/connectors/ConnectorLogo'
 import { useDoorCoworker } from '@/components/connectors/door-actions'
 import { AppText } from '@/components/ui/AppText'
@@ -38,11 +39,11 @@ import { webHost } from '@/config/environment'
 import { useWorkspaceAgents } from '@/data/useWorkspaceAgents'
 import * as Haptics from '@/lib/haptics'
 import { useStableCallback } from '@/lib/use-stable-callback'
-import { sellsKind, useStoreBilling } from '@/store/useStoreBilling'
+import { useStoreBilling } from '@/store/useStoreBilling'
 import { FADE_IN, layoutTransition } from '@/theme/motion'
 import { spacing } from '@/theme/tokens'
 
-import { coworkerConnectionOf, holds, isCoworkerApp, lendableAccounts, nextStep, slotPurchase, telegramBotLink, waitsOnThePhone } from './paid-app-model'
+import { coworkerConnectionOf, holds, isCoworkerApp, lendableAccounts, nextStep, slotOffer, slotPurchase, telegramBotLink, waitsOnThePhone } from './paid-app-model'
 import { ApprovalStep, PaidAppCodeStep, LinkedinForm, PairingStep, WhatsappForm } from './PaidAppSignIn'
 import { SlackAllowStep, SlackTokenStep } from './SlackSteps'
 import { TelegramOpenButton, TelegramTokenStep } from './TelegramSteps'
@@ -88,7 +89,7 @@ export function PaidAppScreen({ app, agentId, icon, onClose }: PaidAppScreenProp
     const insets = useSafeAreaInsets()
     const coworker = useDoorCoworker(agentId)
     const agents = useWorkspaceAgents()
-    const { caller, view, failure: loadFailure, reload } = usePaidApp(app)
+    const { caller, view, failure: loadFailure, reading, reload } = usePaidApp(app)
     const [step, setStep] = useState<Step>(ACCOUNTS)
     const [busy, setBusy] = useState<string | null>(null)
     const [failure, setFailure] = useState<string | null>(null)
@@ -241,6 +242,9 @@ export function PaidAppScreen({ app, agentId, icon, onClose }: PaidAppScreenProp
                     setStep({ kind: 'botToken', agent: { id: picked.id, name: picked.name } })
                 }}
                 busy={busy}
+                reading={reading}
+                readFailure={loadFailure}
+                onReload={() => void reload()}
                 onConnect={() => startConnect()}
                 onSlack={addToSlack}
                 onReconnect={connection => startConnect(connection.id)}
@@ -369,6 +373,9 @@ type AccountsProps = {
     coworkerName: string
     coworkers: BoardAgent[]
     busy: string | null
+    reading: boolean
+    readFailure: string | null
+    onReload: () => void
     onConnect: () => void
     onPickCoworker: (coworker: BoardAgent) => void
     onSlack: () => void
@@ -378,9 +385,10 @@ type AccountsProps = {
     onDisconnect: (connection: PaidAppConnection) => void
 }
 
-function Accounts({ view, agentId, coworkerName, coworkers, busy, onConnect, onPickCoworker, onSlack, onReconnect, onRouting, onToggle, onDisconnect }: AccountsProps) {
+function Accounts({ view, agentId, coworkerName, coworkers, busy, reading, readFailure, onReload, onConnect, onPickCoworker, onSlack, onReconnect, onRouting, onToggle, onDisconnect }: AccountsProps) {
     const t = useTranslations('mobileConnectors.paidApp')
     const { billing, failed: billingFailed } = useStoreBilling()
+    const canBuy = useCan('workspace.billing')
     const next = nextStep(view)
     const lendable = agentId ? lendableAccounts(view) : view.connections
     const own = agentId && isCoworkerApp(view.app) ? coworkerConnectionOf(view, agentId) : null
@@ -404,10 +412,13 @@ function Accounts({ view, agentId, coworkerName, coworkers, busy, onConnect, onP
         }
         if (view.app === 'telegram' && own?.status === 'needs_reconnect' && view.canConnect) return <Button label={t('telegram.newToken')} size="lg" onPress={() => onReconnect(own)} disabled={busy !== null} />
         if (next === 'buy') {
-            // Where the store sells no account, its sheet would wait for prices that never come (RER-1811).
-            if (sellsKind(billing, `${view.app}_slot`)) return <Button label={t('addSlot')} size="lg" symbol="user-plus" onPress={() => router.push(slotPurchase(view.app))} />
-            if (billing === null && !billingFailed) return null
-            return <Hint text={t('addSlotOnWeb', { host: webHost })} />
+            const offer = slotOffer(view.app, billing, { failed: billingFailed, canBuy })
+            if (offer === null) return null
+            if (offer === 'web') return <Hint text={t('addSlotOnWeb', { host: webHost })} />
+            if (offer !== 'store') return <Hint text={t(offer)} />
+            // Back from the store, this view predates the purchase: a second one is not sold on it.
+            if (readFailure !== null && !reading) return <FailureLine text={readFailure || t('loadFailed')} onRetry={onReload} />
+            return <Button label={t('addSlot')} size="lg" symbol="user-plus" loading={reading} disabled={reading} onPress={() => router.push(slotPurchase(view.app))} />
         }
         if (next === 'subscribe') return <Button label={t('subscribe')} size="lg" onPress={() => router.push('/paywall')} />
         if (next !== 'connect') return <Hint text={t(next)} />
