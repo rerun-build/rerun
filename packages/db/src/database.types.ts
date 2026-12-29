@@ -5772,6 +5772,7 @@ export type Database = {
           rerun_used_micros: number
           rewind_share: Json | null
           rewind_share_slug: string | null
+          session_replays: boolean
           storage_packs: number
           store_account_token: string | null
           store_environment: string | null
@@ -5840,6 +5841,7 @@ export type Database = {
           rerun_used_micros?: number
           rewind_share?: Json | null
           rewind_share_slug?: string | null
+          session_replays?: boolean
           storage_packs?: number
           store_account_token?: string | null
           store_environment?: string | null
@@ -5908,6 +5910,7 @@ export type Database = {
           rerun_used_micros?: number
           rewind_share?: Json | null
           rewind_share_slug?: string | null
+          session_replays?: boolean
           storage_packs?: number
           store_account_token?: string | null
           store_environment?: string | null

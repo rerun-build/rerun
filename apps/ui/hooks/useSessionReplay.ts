@@ -7,10 +7,13 @@ import { loadSessionReplaysAction } from '@/app/api/_actions/workspace.actions'
 import { drawnReplay } from '@/lib/analytics'
 
 // Has the recorder follow the workspace this tab is in, not the one the page was drawn for: a tab pinned
-// to another workspace, or a sign-in that went on without a page load, asks for its own answer.
-export function useSessionReplay(workspace: { id: number; organization_id: string | null } | null) {
+// to another workspace, or a sign-in that went on without a page load, asks for its own answer. Turned off
+// by its admins, it stops at once; turned back on in an organization's workspace, it starts again on the
+// next page load, which reads the organization's part too.
+export function useSessionReplay(workspace: { id: number; organization_id: string | null; session_replays: boolean } | null) {
     const workspaceId = workspace?.id ?? null
     const organizationId = workspace?.organization_id ?? null
+    const ownReplays = workspace?.session_replays ?? true
 
     useEffect(() => {
         const drawn = drawnReplay()
@@ -19,6 +22,7 @@ export function useSessionReplay(workspace: { id: number; organization_id: strin
             if (drawn.workspaceId === null || !drawn.on) setSessionReplay(false)
             return
         }
+        if (!ownReplays) return setSessionReplay(false)
         if (!organizationId) return setSessionReplay(true)
         if (workspaceId === drawn.workspaceId) return setSessionReplay(drawn.on)
 
@@ -32,5 +36,5 @@ export function useSessionReplay(workspace: { id: number; organization_id: strin
         return () => {
             current = false
         }
-    }, [workspaceId, organizationId])
+    }, [workspaceId, organizationId, ownReplays])
 }

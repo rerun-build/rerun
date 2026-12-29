@@ -242,6 +242,7 @@ export const WORKSPACE = {
     organization_id: null,
     billing_provider: 'stripe',
     subscription_cancel_at: null,
+    session_replays: true,
 } as const
 
 export const USER = {

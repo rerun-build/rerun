@@ -9,17 +9,17 @@ vi.mock('@/app/api/_actions/workspace.actions', () => ({ loadSessionReplaysActio
 
 const { useSessionReplay } = await import('./useSessionReplay')
 
-type Workspace = { id: number; organization_id: string | null } | null
+type Workspace = { id: number; organization_id: string | null; session_replays?: boolean } | null
 
 let root: Root
 
-function Probe({ workspace }: { workspace: Workspace }) {
+function Probe({ workspace }: { workspace: Parameters<typeof useSessionReplay>[0] }) {
     useSessionReplay(workspace)
     return null
 }
 
 async function render(workspace: Workspace) {
-    await act(async () => root.render(createElement(Probe, { workspace })))
+    await act(async () => root.render(createElement(Probe, { workspace: workspace && { session_replays: true, ...workspace } })))
 }
 
 function drawn(workspaceId: number | null, on = true) {
@@ -75,6 +75,24 @@ describe('the recorder of the tab', () => {
         mocks.loadSessionReplaysAction.mockRejectedValue(new Error('offline'))
         await render({ id: 7, organization_id: 'org' })
         expect(mocks.setSessionReplay).not.toHaveBeenCalledWith(true)
+    })
+
+    it('stops at once when the admins of a workspace turn it off, and starts again when they turn it on', async () => {
+        drawn(7)
+        await render({ id: 7, organization_id: null })
+        expect(lastReplay()).toBe(true)
+        await render({ id: 7, organization_id: null, session_replays: false })
+        expect(lastReplay()).toBe(false)
+        await render({ id: 7, organization_id: null })
+        expect(lastReplay()).toBe(true)
+        expect(mocks.loadSessionReplaysAction).not.toHaveBeenCalled()
+    })
+
+    it('stops in a workspace of an organization its admins turned off, without asking', async () => {
+        drawn(3)
+        await render({ id: 7, organization_id: 'org', session_replays: false })
+        expect(mocks.setSessionReplay.mock.calls.map(([on]) => on)).toEqual([false])
+        expect(mocks.loadSessionReplaysAction).not.toHaveBeenCalled()
     })
 
     it('holds the recorder of a page drawn signed out until the workspace is known', async () => {
