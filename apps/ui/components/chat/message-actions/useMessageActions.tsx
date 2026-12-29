@@ -17,6 +17,7 @@ import { isTypingTarget } from '@/lib/typing-target'
 
 import { InlineMessageEditor } from './InlineMessageEditor'
 import { messageActionItems } from './message-action-items'
+import { revealSelectedMessage } from './revealSelectedMessage'
 import { SelectableMessage } from './SelectableMessage'
 import { hasQuotableSelection } from '@/components/chat/quote/QuoteSelectionPill'
 import { LiveReadingChip } from '@/components/voice/ReadingAloud'
@@ -321,7 +322,10 @@ export function useMessageActions({ active, agentId, agentName, sessionId, messa
             setSelectedId(messageId)
             if (!messageId) return
             stopFollowing()
-            requestAnimationFrame(() => rowOf(rootRef.current, messageId)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }))
+            requestAnimationFrame(() => {
+                const row = rowOf(rootRef.current, messageId)
+                if (row) revealSelectedMessage(row)
+            })
         },
         [rootRef, stopFollowing]
     )

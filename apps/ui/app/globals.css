@@ -280,7 +280,7 @@ html:not(.dark) .credits-bar-glow {
 /* The bar of a chat message that was just let go: it fades while folding its height away, so the
    thread closes up over the same 200ms instead of jumping once the bar is gone. */
 @keyframes message-bar-fold {
-  from { opacity: 1; transform: scale(1); max-height: 2.5rem; margin-top: 0.25rem; }
+  from { opacity: 1; transform: scale(1); max-height: var(--message-bar-height); margin-top: 0.25rem; }
   to { opacity: 0; transform: scale(0.97); max-height: 0; margin-top: 0; padding-block: 0; border-width: 0; }
 }
 

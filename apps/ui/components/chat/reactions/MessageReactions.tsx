@@ -38,11 +38,11 @@ export function MessageReactionChips({ chips, isUser, onToggle }: { chips: reado
 export function QuickReactions({ chips, onReact }: { chips: readonly ReactionChip[]; onReact: (emoji: string) => void }) {
     const t = useTranslations('chat.reactions')
     return (
-        <div className="flex items-center">
+        <div className="flex items-center border-b border-border p-1">
             {QUICK_REACTIONS.map(({ emoji, key }) => {
                 const mine = chips.some(chip => chip.emoji === emoji && chip.mine)
                 return (
-                    <button key={key} type="button" aria-pressed={mine} aria-label={t(`names.${key}`)} onClick={() => onReact(emoji)} className={cn('flex size-7 items-center justify-center rounded-md text-base hover:bg-accent/40 ease-standard duration-(--motion-fast)', mine && 'bg-accent')}>
+                    <button key={key} type="button" aria-pressed={mine} aria-label={t(`names.${key}`)} onClick={() => onReact(emoji)} className={cn('flex size-8 items-center justify-center rounded-md text-base hover:bg-accent/40 ease-standard duration-(--motion-fast)', mine && 'bg-accent')}>
                         {emoji}
                     </button>
                 )
