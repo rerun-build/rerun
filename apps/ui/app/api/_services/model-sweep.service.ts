@@ -8,19 +8,35 @@ import type { Database } from '@/app/api/database.types'
 import { findWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
 import { listConnections, patchConnection, retireModels, supportsModelCatalog } from '@/lib/engine/client'
 import { aiModelKey, type AiModelRow } from '@/lib/engine/model-discovery'
-import { catalogPatchFor, cliListedModels, cliSeenRows, renamedModelPins, retirementsFor } from '@/lib/engine/model-sweep'
+import { catalogPatchFor, cliListedModels, cliSeenRows, codeSeenRows, renamedModelPins, retirementsFor, type CodeModelRow } from '@/lib/engine/model-sweep'
 import { selectAll, selectMany } from '@/supabase/supabase-helpers'
 
 import { readAiModels, writeAiModels } from './model-discovery.service'
 
 type Client = SupabaseClient<Database>
 type MemberUpdate = Database['public']['Tables']['workspace_members']['Update']
+type CodeModelInsert = Database['public']['Tables']['code_models']['Insert']
 
 // A box restored from an archive weeks later still names what retired meanwhile.
 const RETIREMENTS_KEPT_DAYS = 90
 const ENGINES_AT_ONCE = 4
 
-export type ModelSweep = { engines: number; failed: number; connectionsUpdated: number; agentsMoved: number; cliModelsSeen: number; reported: number }
+export type ModelSweep = { engines: number; failed: number; connectionsUpdated: number; agentsMoved: number; cliModelsSeen: number; codeModelsSeen: number; reported: number }
+
+const CODE_MODEL_COLUMNS = ['provider', 'model_id', 'baseline', 'first_seen_at'] as const
+
+// The models of the code's catalogue the sweep has dated, the ones this release adds included: written
+// before the engines are swept, so today's sweep already switches them on.
+async function datedCodeModels(supabase: Client, discovered: readonly AiModelRow[], at: string): Promise<{ rows: CodeModelRow[]; seen: number }> {
+    const { data, error } = await selectAll(supabase, 'code_models', CODE_MODEL_COLUMNS, {})
+    if (error) throw new Error(`code_models: ${error.message}`)
+    const seen = codeSeenRows(data, discovered, at)
+    if (seen.length) {
+        const { error: write } = await supabase.from('code_models').upsert<CodeModelInsert>(seen, { onConflict: 'provider,model_id', ignoreDuplicates: true })
+        if (write) throw new Error(`code_models: ${write.message}`)
+    }
+    return { rows: [...data, ...seen], seen: seen.length }
+}
 
 const retirementsOf = (rows: readonly AiModelRow[], now: number): ModelRetirement[] =>
     rows.flatMap(row => (row.retired_at && row.successor_id && now - Date.parse(row.retired_at) < RETIREMENTS_KEPT_DAYS * DAY_MS ? [{ provider: row.provider as Provider, from: row.model_id, to: row.successor_id }] : []))
@@ -41,19 +57,20 @@ async function sweepMemberPins(supabase: Client, workspaceId: number, providerOf
 }
 
 // Every claimed engine of the fleet, once a day after the discovery: its connections take the models
-// discovered since and their windows, the pins of a retired model move to its successor, and what the
-// subscriptions' CLIs list for its accounts is kept for the catalogue. One engine that fails leaves the
-// others going; tomorrow's sweep tries it again.
+// discovered since and their windows, and the ones a release added to the code; the pins of a retired
+// model move to its successor, and what the subscriptions' CLIs list for its accounts is kept for the
+// catalogue. One engine that fails leaves the others going; tomorrow's sweep tries it again.
 export async function sweepModels(supabase: Client, { outages = [] }: { outages?: string[] } = {}, now = Date.now()): Promise<ModelSweep> {
     const rows = await readAiModels(supabase)
     const retirements = retirementsOf(rows, now)
     const bootstrapAt = bootstrapOf(rows, now)
     const at = new Date(now).toISOString()
+    const code = await datedCodeModels(supabase, rows, at)
     const { data: boxes, error } = await selectAll(supabase, 'engine_pool', ['claimed_by_workspace_id'] as const, { status: 'claimed', claimed_by_workspace_id: { notNull: true } })
     if (error) throw new Error(error.message)
     const workspaceIds = [...new Set(boxes.map(box => box.claimed_by_workspace_id).filter((id): id is number => id !== null))]
 
-    const sweep: ModelSweep = { engines: 0, failed: 0, connectionsUpdated: 0, agentsMoved: 0, cliModelsSeen: 0, reported: 0 }
+    const sweep: ModelSweep = { engines: 0, failed: 0, connectionsUpdated: 0, agentsMoved: 0, cliModelsSeen: 0, codeModelsSeen: code.seen, reported: 0 }
     const moved = new Map<string, number>()
     const listed = new Map<string, { provider: string; modelId: string }>()
 
@@ -67,7 +84,7 @@ export async function sweepModels(supabase: Client, { outages = [] }: { outages?
             sweep.engines++
             for (const model of cliListedModels(list.connections)) listed.set(aiModelKey(model.provider, model.modelId), model)
             for (const connection of list.connections) {
-                const patch = catalogPatchFor(connection, rows, bootstrapAt, at)
+                const patch = catalogPatchFor(connection, rows, bootstrapAt, at, code.rows)
                 if (!patch) continue
                 await patchConnection(engine.conn, connection.id, patch)
                 sweep.connectionsUpdated++

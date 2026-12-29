@@ -9,7 +9,9 @@ import { COPILOT_DEFAULT_MODEL, COPILOT_TONES } from './microsoft.js'
 // What a freshly created connection offers before anyone curates it, and what the boot migration
 // seeds an imported credential with. The engine needs these ids without depending on the UI, so
 // they live here; `ENGINE_MODEL_CATALOG` in the UI carries the labels and power ratings for the
-// same ids and a test keeps the two lists equal.
+// same ids and a test keeps the two lists equal. An id added here is switched on, at the end of the
+// list, for the connections of its provider already there by the hub's next daily sweep (RER-1632): no
+// data-dir step.
 export const DEFAULT_CONNECTION_MODELS: Record<z.infer<typeof providerSchema>, string[]> = {
     // A connection's first model is what it runs when none is named. On a subscription that is one
     // step below the top tier: not every plan includes the top model, and a box that adopts it on

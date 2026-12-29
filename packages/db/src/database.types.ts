@@ -921,6 +921,27 @@ export type Database = {
         }
         Relationships: []
       }
+      code_models: {
+        Row: {
+          baseline: boolean
+          first_seen_at: string
+          model_id: string
+          provider: string
+        }
+        Insert: {
+          baseline?: boolean
+          first_seen_at?: string
+          model_id: string
+          provider: string
+        }
+        Update: {
+          baseline?: boolean
+          first_seen_at?: string
+          model_id?: string
+          provider?: string
+        }
+        Relationships: []
+      }
       connector_requests: {
         Row: {
           agent_id: string | null

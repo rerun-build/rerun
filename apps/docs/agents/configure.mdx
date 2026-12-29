@@ -91,6 +91,8 @@ Every morning, Rerun reads the public model lists of [models.dev](https://models
 
 A model of a subscription (Claude, ChatGPT, Grok, Google AI, Kimi Code) arrives with the version of that provider's tool that brings it. Rerun moves those tools to their latest versions after testing them on real accounts, and your machine runs them after its next update. A model your plan does not include stays greyed, with the reason when you point at it.
 
+A model an update of Rerun adds, on a subscription or an API key, is switched on the next morning on every connection you had already made, at the end of its list, so you never have to tick it. One you switch off stays off.
+
 When a provider stops serving a model, and both lists have dropped it for 3 days in a row, Rerun moves everything that ran on it to its successor: the coworkers and the Chief of Staff, their backups and routes, their routines and triggers, the workspace default, and the models you pinned. The successor is the one Rerun names for it, else the newest model of the same line (a newer GPT Sol for a GPT Sol), else the newest of the same name (another GPT), else the provider's first model. When more than 3 models of one provider vanish at once, Rerun reads it as a fault in the lists and moves nothing that day: if they are still missing two weeks later, they move then.
 
 A model too new for Rerun to know its context window runs with the window its provider lists, or 128,000 tokens when none is listed, so a long conversation is still summarized before it overflows.
