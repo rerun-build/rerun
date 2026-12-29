@@ -342,6 +342,20 @@ html[data-chat-text-size="large"] [data-chat-text] {
   --chat-text-scale: calc(16 / 14);
 }
 
+/* The Chat width of the same tab (CHAT_WIDTH_ATTRIBUTE): the cap of a framed chat's column, its
+   composer and its thread, read through --chat-column. */
+:root {
+  --chat-column-preference: 48rem;
+}
+
+html[data-chat-width="wide"] {
+  --chat-column-preference: 64rem;
+}
+
+html[data-chat-width="full"] {
+  --chat-column-preference: 100%;
+}
+
 [data-streamdown="heading-1"] {
   font-size: calc(1.5rem * var(--chat-text-scale, 1));
   line-height: calc(2rem * var(--chat-text-scale, 1));

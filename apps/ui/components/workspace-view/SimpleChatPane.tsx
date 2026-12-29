@@ -116,10 +116,10 @@ function ChatPaneSkeleton() {
             </div>
             <div className={cn('flex min-h-0 flex-1 flex-col', SHELL_SURFACE)}>
                 <div className="min-h-0 flex-1 overflow-hidden">
-                    <SkeletonChat className="mx-auto w-full max-w-[48rem] p-4" />
+                    <SkeletonChat className="mx-auto w-full max-w-[calc(var(--chat-column-preference)_+_1.5rem)] px-3 py-4" />
                 </div>
                 <div className="px-3 pb-3 md:px-4 md:pb-4">
-                    <div className="mx-auto flex max-w-[48rem] flex-col gap-3 rounded-[calc(var(--shell-radius)+0.125rem)] bg-shell-composer p-2.5 shadow-shell-composer">
+                    <div className="mx-auto flex max-w-(--chat-column-preference) flex-col gap-3 rounded-[calc(var(--shell-radius)+0.125rem)] bg-shell-composer p-2.5 shadow-shell-composer">
                         <Skeleton className="h-3.5 w-48" />
                         <div className="flex items-center justify-between pt-6">
                             <Skeleton className="h-6 w-28 rounded-md" />

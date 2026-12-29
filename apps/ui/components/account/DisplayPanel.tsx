@@ -14,13 +14,15 @@ import { setAppFont, useAppFont } from '@/lib/app-font'
 import { APP_FONTS } from '@/lib/app-font-keys'
 import { setLinkTarget, useLinkTarget } from '@/lib/browser/link-target'
 import { setChatTextSize, useChatTextSize } from '@/lib/chat/chat-text-size'
+import { setChatWidth, useChatWidth } from '@/lib/chat/chat-width'
+import { CHAT_WIDTHS } from '@/lib/chat/chat-width-keys'
 import { setContextGauge, useContextGauge } from '@/lib/chat/context-gauge'
 import { isDesktopShell } from '@/lib/desktop-shell/client'
 import { CHAT_TEXT_SIZES } from '@/lib/chat/chat-text-size-keys'
 import { ENTER_KEY_MODES, setEnterKey, useEnterKey } from '@/lib/chat/enter-key'
-import { CornerDownLeftIcon, ExternalLinkIcon, GaugeIcon, SunMoonIcon, TextSizeIcon, TypeIcon } from '@/lib/icons'
+import { CornerDownLeftIcon, ExternalLinkIcon, GaugeIcon, Maximize2Icon, SunMoonIcon, TextSizeIcon, TypeIcon } from '@/lib/icons'
 
-const OPTION_LABEL = { small: 'small', default: 'default', large: 'large' } as const
+const OPTION_LABEL = { small: 'small', default: 'default', large: 'large', wide: 'wide', full: 'full' } as const
 const ENTER_KEY_LABEL = { send: 'enterKeySend', newline: 'enterKeyNewLine' } as const
 const FONT_LABEL = { default: 'fontDefault', system: 'fontSystem', serif: 'fontSerif' } as const
 // Each option is written in the font it picks.
@@ -30,6 +32,7 @@ const FONT_PREVIEW = { default: 'font-default', system: 'font-[system-ui]', seri
 export function DisplayPanel() {
     const t = useTranslations('account.display')
     const size = useChatTextSize()
+    const width = useChatWidth()
     const font = useAppFont()
     const enterKey = useEnterKey()
     const contextGauge = useContextGauge()
@@ -60,6 +63,13 @@ export function DisplayPanel() {
                         title={t('chatTextSize')}
                         description={t('chatTextSizeHint')}
                         actions={<Segmented variant="compact" label={t('chatTextSize')} value={size} onChange={setChatTextSize} options={CHAT_TEXT_SIZES.map(value => ({ value, label: t(OPTION_LABEL[value]) }))} />}
+                    />
+                    {/* Under md the chat already takes the whole screen. */}
+                    <PanelRow
+                        icon={Maximize2Icon}
+                        title={t('chatWidth')}
+                        className="max-md:hidden"
+                        actions={<Segmented variant="compact" label={t('chatWidth')} value={width} onChange={setChatWidth} options={CHAT_WIDTHS.map(value => ({ value, label: t(OPTION_LABEL[value]) }))} />}
                     />
                     <PanelRow
                         icon={CornerDownLeftIcon}

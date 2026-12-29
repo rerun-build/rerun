@@ -332,7 +332,7 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
     )
 
     return (
-        <div className="flex h-full flex-col [--chat-column:48rem] **:data-[slot=chat-footer]:border-t-0">
+        <div className="flex h-full flex-col [--chat-column:var(--chat-column-preference)] **:data-[slot=chat-footer]:border-t-0">
             <div className={cn('flex min-h-12 shrink-0 items-center gap-1 px-2', onFrame && 'relative z-10 items-end [--accent:var(--shell-hover)] *:not-data-[slot=tabs]:mb-1.5')}>
                 {headerStart}
                 <div data-slot="tabs" className="min-w-0 flex-1">

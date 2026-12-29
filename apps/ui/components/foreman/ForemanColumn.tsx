@@ -467,7 +467,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                         ? 'end-0 md:inset-x-0 md:overflow-hidden md:rounded-xl md:border md:border-border md:shadow-2xl'
                         : pinned
                           ? // On the Simple view's frame, as a coworker's chat is (SimpleChatPane): its tabs on the frame, the conversation in a surface raised under them.
-                            'end-0 [--chat-column:48rem] md:w-(--foreman-dock-track) md:[--background:var(--shell-frame)]'
+                            'end-0 [--chat-column:var(--chat-column-preference)] md:w-(--foreman-dock-track) md:[--background:var(--shell-frame)]'
                           : cn(
                                 'md:w-[calc(var(--foreman-dock-track)-8px)] md:overflow-hidden md:rounded-3xl md:border md:border-border md:shadow',
                                 dockSide === 'left' ? 'start-0' : 'end-0'
