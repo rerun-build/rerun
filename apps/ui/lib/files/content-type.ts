@@ -28,6 +28,7 @@ const INLINE_CONTENT_TYPES: Record<string, string> = {
     mp4: 'video/mp4',
     mov: 'video/quicktime',
     m4v: 'video/x-m4v',
+    '3gp': 'video/3gpp',
     pdf: 'application/pdf',
 }
 

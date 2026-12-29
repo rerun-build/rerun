@@ -31,18 +31,23 @@ export function MediaViewerHost() {
     const insets = useSafeAreaInsets()
     const pane = usePaneInsets()
     const caller = useCaller()
-    const [index, setIndex] = useState(0)
+    const [index, setIndex] = useState(state?.index ?? 0)
     const [zoomed, setZoomed] = useState(false)
     const [drag, setDrag] = useState(0)
     const pager = useRef<ScrollViewInstance>(null)
     const items = state?.items ?? []
 
-    useEffect(() => {
-        if (!state) return
-        setIndex(state.index)
-        setZoomed(false)
-        setDrag(0)
-    }, [state])
+    // Set while rendering, not in an effect: a page rendered once as the one on screen builds its player
+    // and starts streaming, and the first page would be, before an effect moved to the item opened.
+    const [openedState, setOpenedState] = useState(state)
+    if (state !== openedState) {
+        setOpenedState(state)
+        if (state) {
+            setIndex(state.index)
+            setZoomed(false)
+            setDrag(0)
+        }
+    }
 
     // A window that resizes (an iPad in Split View, an iPhone Duo folding) keeps the item on screen.
     useEffect(() => {
@@ -93,7 +98,7 @@ export function MediaViewerHost() {
                         isImageItem(item) ? (
                             <ZoomableImage key={`${at}:${item.url}`} uri={item.url} headers={headersFor(item.url)} active={at === index} onZoomChange={setZoomed} onDismiss={closeViewer} onDrag={setDrag} />
                         ) : (
-                            <FilePage key={`${at}:${item.url}`} url={item.url} name={item.name} active={at === index} nearby={Math.abs(at - index) <= 1} load={() => localCopy(item)} />
+                            <FilePage key={`${at}:${item.url}`} url={item.url} name={item.name} headers={headersFor(item.url)} active={at === index} nearby={Math.abs(at - index) <= 1} load={() => localCopy(item)} />
                         )
                     )}
                 </ScrollView>

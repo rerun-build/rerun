@@ -47,11 +47,12 @@ export function fileHeadersFor(caller: Caller | null, url: string): Record<strin
     return isHubFileUrl(url) ? fileHeaders(caller) : undefined
 }
 
-// A file fetched once into the cache and read from there, for what has to play or seek locally: the
-// engine streams a file whole, with no ranges. A web address never sees the person's token, whoever
-// the caller is. The viewer fetches every file of a message at once, several in the same millisecond:
-// each download gets a folder of its own. A download task, not File.downloadFileAsync: on Android the
-// latter gives up after 10 s without a byte, where a slow file or a stalling network still delivers.
+// A whole file fetched into the cache and read from there, for what needs it on the phone: the share
+// sheet, a voice note, a page the web view draws, a video whose stream failed. A video or an audio file
+// in the viewer streams from its address first, by byte ranges. A web address never sees the person's
+// token, whoever the caller is. Several downloads can start in the same millisecond: each gets a folder
+// of its own. A download task, not File.downloadFileAsync: on Android the latter gives up after 10 s
+// without a byte, where a slow file or a stalling network still delivers.
 let downloads = 0
 
 export async function cachedFile(caller: Caller | null, url: string, name: string): Promise<string> {

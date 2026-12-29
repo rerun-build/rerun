@@ -23,6 +23,7 @@ describe('rawFileHeaders', () => {
         expect(rawFileHeaders('shared/photo.JPG')).toMatchObject({ 'Content-Type': 'image/jpeg', 'Content-Disposition': "inline; filename*=UTF-8''photo.JPG" })
         expect(rawFileHeaders('voice.webm')['Content-Type']).toBe('audio/webm')
         expect(rawFileHeaders('clip.mp4')['Content-Disposition']).toMatch(/^inline/)
+        expect(rawFileHeaders('gallery/clip.3gp')).toMatchObject({ 'Content-Type': 'video/3gpp', 'Content-Disposition': "inline; filename*=UTF-8''clip.3gp" })
         expect(rawFileHeaders('deck.pdf')['Content-Type']).toBe('application/pdf')
         expect(rawFileHeaders('deck.pdf')['Content-Security-Policy']).toBeUndefined()
     })

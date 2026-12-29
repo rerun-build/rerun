@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react-native'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native'
 import { Platform } from 'react-native'
 
 import { FilePage } from '@/components/viewer/FilePage'
@@ -17,24 +17,32 @@ jest.mock('expo-file-system', () => ({
     },
 }))
 
-let mockPlayerStatus: { status: string; error?: { message: string } } = { status: 'readyToPlay' }
+type MockStatus = { status: string; error?: { message: string } }
+let mockPlayerStatus: MockStatus = { status: 'readyToPlay' }
+let mockStatusOf: (source: unknown) => MockStatus = () => mockPlayerStatus
+let mockPlayerSource: unknown = null
 jest.mock('expo-video', () => {
     const { View: MockView } = jest.requireActual('react-native')
     return {
-        useVideoPlayer: () => ({
-            play: jest.fn(),
-            pause: jest.fn(),
-            addListener: (_event: string, listener: (payload: typeof mockPlayerStatus) => void) => {
-                const timer = setTimeout(() => listener(mockPlayerStatus))
-                return { remove: () => clearTimeout(timer) }
-            },
-        }),
+        useVideoPlayer: (source: unknown) => {
+            mockPlayerSource = source
+            return {
+                play: jest.fn(),
+                pause: jest.fn(),
+                addListener: (_event: string, listener: (payload: MockStatus) => void) => {
+                    const timer = setTimeout(() => listener(mockStatusOf(source)))
+                    return { remove: () => clearTimeout(timer) }
+                },
+            }
+        },
         VideoView: () => <MockView testID="video-view" />,
     }
 })
 
 beforeEach(() => {
     mockPlayerStatus = { status: 'readyToPlay' }
+    mockStatusOf = () => mockPlayerStatus
+    mockPlayerSource = null
 })
 
 const NO_PREVIEW = 'No preview for this file. Share it to open it in another app.'
@@ -59,6 +67,53 @@ describe('FilePage', () => {
         expect(await screen.findByTestId('video-view')).toBeTruthy()
         expect(screen.queryByText(NO_PREVIEW)).toBeNull()
         expect(screen.queryByTestId('web-view')).toBeNull()
+    })
+
+    it('streams a video from its address instead of downloading it whole first', async () => {
+        const load = jest.fn(() => new Promise<string>(() => {}))
+        const headers = { Authorization: 'Bearer token' }
+        await render(<FilePage url="https://hub/api/files/raw?path=cut.mp4" name="cut.mp4" headers={headers} active nearby load={load} />)
+        expect(await screen.findByTestId('video-view')).toBeTruthy()
+        expect(mockPlayerSource).toEqual({ uri: 'https://hub/api/files/raw?path=cut.mp4', headers })
+        expect(load).not.toHaveBeenCalled()
+    })
+
+    it('builds the player of a neighbouring video only once it has come on screen', async () => {
+        const url = 'https://hub/api/files/raw?path=next.mp4'
+        const page = await render(<FilePage url={url} name="next.mp4" active={false} nearby load={() => new Promise<string>(() => {})} />)
+        await act(async () => {})
+        expect(screen.queryByTestId('video-view')).toBeNull()
+        expect(mockPlayerSource).toBeNull()
+        await page.rerender(<FilePage url={url} name="next.mp4" active nearby load={() => new Promise<string>(() => {})} />)
+        expect(await screen.findByTestId('video-view')).toBeTruthy()
+        expect(mockPlayerSource).toEqual({ uri: url, headers: undefined })
+        await page.rerender(<FilePage url={url} name="next.mp4" active={false} nearby load={() => new Promise<string>(() => {})} />)
+        expect(screen.getByTestId('video-view')).toBeTruthy()
+        await page.rerender(<FilePage url={url} name="next.mp4" active={false} nearby={false} load={() => new Promise<string>(() => {})} />)
+        await page.rerender(<FilePage url={url} name="next.mp4" active={false} nearby load={() => new Promise<string>(() => {})} />)
+        expect(screen.queryByTestId('video-view')).toBeNull()
+    })
+
+    it('plays a copy downloaded whole when the stream fails', async () => {
+        mockStatusOf = source => (String((source as { uri: string }).uri).startsWith('file:') ? { status: 'readyToPlay' } : { status: 'error', error: { message: 'HTTP 401' } })
+        const load = jest.fn(() => Promise.resolve('file:///cache/cut.mp4'))
+        await render(<FilePage url="https://hub/api/files/raw?path=cut.mp4" name="cut.mp4" active nearby load={load} />)
+        await waitFor(() => expect(mockPlayerSource).toEqual({ uri: 'file:///cache/cut.mp4' }))
+        await act(async () => {})
+        expect(load).toHaveBeenCalledTimes(1)
+        expect(screen.getByTestId('video-view')).toBeTruthy()
+        expect(screen.queryByText(NO_PREVIEW)).toBeNull()
+    })
+
+    it('downloads nothing for a page far from the screen, and once it comes near', async () => {
+        const load = jest.fn(() => Promise.resolve('file:///cache/board.html'))
+        const page = await render(<FilePage url="https://hub/board.html" name="board.html" active={false} nearby={false} load={load} />)
+        await act(async () => {})
+        expect(load).not.toHaveBeenCalled()
+        await page.rerender(<FilePage url="https://hub/board.html" name="board.html" active={false} nearby load={load} />)
+        await page.rerender(<FilePage url="https://hub/board.html" name="board.html" active nearby load={load} />)
+        await act(async () => {})
+        expect(load).toHaveBeenCalledTimes(1)
     })
 
     it('builds no player for a video far from the page on screen', async () => {
@@ -90,17 +145,18 @@ describe('FilePage', () => {
     })
 
     it('says a download that failed failed, instead of claiming the file has no preview', async () => {
+        mockStatusOf = source => ((source as { uri: string }).uri.startsWith('https') ? { status: 'error', error: { message: 'stream refused' } } : mockPlayerStatus)
         await render(<FilePage url="https://hub/clip.mp4" name="clip.mp4" active nearby load={() => Promise.reject(new Error('timeout'))} />)
         expect(await screen.findByText(DOWNLOAD_FAILED)).toBeTruthy()
         expect(screen.getByRole('button', { name: 'Try again' })).toBeTruthy()
         expect(screen.queryByText(NO_PREVIEW)).toBeNull()
     })
 
-    it('downloads the file again from Try again, then plays it', async () => {
-        const load = jest.fn().mockRejectedValueOnce(new Error('timeout')).mockResolvedValueOnce('file:///cache/clip.mp4')
-        await render(<FilePage url="https://hub/clip.mp4" name="clip.mp4" active nearby load={load} />)
+    it('downloads the file again from Try again, then shows it', async () => {
+        const load = jest.fn().mockRejectedValueOnce(new Error('timeout')).mockResolvedValueOnce('file:///cache/report.html')
+        await render(<FilePage url="https://hub/report.html" name="report.html" active nearby load={load} />)
         await fireEvent.press(await screen.findByRole('button', { name: 'Try again' }))
-        expect(await screen.findByTestId('video-view')).toBeTruthy()
+        expect(await screen.findByText('file:///cache/report.html')).toBeTruthy()
         expect(load).toHaveBeenCalledTimes(2)
         expect(screen.queryByText(DOWNLOAD_FAILED)).toBeNull()
     })
