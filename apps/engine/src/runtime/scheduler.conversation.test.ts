@@ -66,7 +66,7 @@ vi.mock('./headless-run.js', () => ({
 
 const { afterEach, beforeEach, describe, expect, it } = await import('vitest')
 const { fireSchedule } = await import('./scheduler.js')
-const { claimSession, releaseSession, sessionClaim } = await import('./run-control.js')
+const { claimSession, releaseSession, sessionClaim, unregisterRunAbort } = await import('./run-control.js')
 type Schedule = import('../schedules/loader.js').Schedule
 
 function followUp(extra: Partial<Schedule> = {}): Schedule {
@@ -93,7 +93,7 @@ beforeEach(() => {
 afterEach(async () => {
     for (const run of state.runs.splice(0)) {
         run.finish({ kind: 'done' })
-        releaseSession(run.runId)
+        unregisterRunAbort(run.runId)
     }
     releaseSession('chat-turn')
     await flush()

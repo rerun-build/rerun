@@ -34,7 +34,7 @@ vi.mock('../agents/availability.js', () => ({ automationModel: async () => ({ pr
 vi.mock('../tools/builtin/computer.js', () => ({ offersComputer: () => false }))
 vi.mock('../agents/loader.js', () => ({ listAgentIdsOnDisk: async () => Object.keys(state.agents) }))
 vi.mock('../agents/registry.js', () => ({ getAgent: async (id: string) => state.agents[id] }))
-vi.mock('../schedules/loader.js', () => ({ listSchedules: async (agentId: string) => state.schedules[agentId] ?? [], markFired: async () => {}, deleteFiredOneOff: async () => true, setScheduleEnabled: state.setScheduleEnabled }))
+vi.mock('../schedules/loader.js', () => ({ listSchedules: async (agentId: string) => state.schedules[agentId] ?? [], readSchedule: async (agentId: string, slug: string) => (state.schedules[agentId] as Array<{ slug: string }>).find(entry => entry.slug === slug), markFired: async () => {}, deleteFiredOneOff: async () => true, setScheduleEnabled: state.setScheduleEnabled }))
 vi.mock('../schedules/cron.js', () => ({ isDue: (schedule: { slug: string }) => state.due.has(schedule.slug), dueAt: () => null }))
 vi.mock('./headless-run.js', () => ({
     startHeadlessRun: async (_agent: unknown, _sessionId: string, _message: string, _override: unknown, trigger: { slug: string }) => {

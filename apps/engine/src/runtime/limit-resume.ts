@@ -1,5 +1,6 @@
 import type { ModelOverride } from '../agents/providers.js'
 import { getAgent } from '../agents/registry.js'
+import type { LoadedAgent } from '../agents/types.js'
 import { planLimitsReaderOf } from '../connections/plan-limit-readers.js'
 import { planLimitLatchEndsAt } from '../connections/plan-limits.js'
 import { findConnection } from '../connections/registry.js'
@@ -8,6 +9,7 @@ import { getRun } from '../db/repos/runs.js'
 import { deleteLimitResume, listDueLimitResumes, saveLimitResume, type LimitResumeReason, type LimitResumeRow } from '../db/repos/limit-resumes.js'
 import { getSession, isArchived } from '../db/repos/sessions.js'
 import { settledWithin } from '../lib/abort.js'
+import { conversationInUse, HttpError } from '../lib/errors.js'
 import { newId } from '../lib/ids.js'
 import { logger } from '../lib/logger.js'
 import { offersComputer } from '../tools/builtin/computer.js'
@@ -15,7 +17,7 @@ import type { RunTrigger } from './context.js'
 import type { startHeadlessRun } from './headless-run.js'
 import { CUSTOM_RETRY, RUN_ERROR_CODES } from '@rerun/contracts'
 import { emitRunTerminal } from './run-events.js'
-import { agentHasLiveRun, claimSession, releaseSession, sessionClaim } from './run-control.js'
+import { agentHasLiveRun, claimRoutine, claimSession, releaseRunClaims, routineClaim, routineStarting, sessionClaim, type StartedRun } from './run-control.js'
 
 // A run on a spent subscription with no backup free waits for the plan to come back instead of
 // failing, and carries on by itself once it has. A plan that stays out this long ends it after all.
@@ -118,23 +120,30 @@ async function resume(agentId: string, row: LimitResumeRow, start: typeof startH
     }
     if (sessionClaim(row.sessionId)) return
     const agent = await getAgent(agentId)
-    // Like a schedule: a coworker's screen is taken by its first run to act on it.
-    if (agentHasLiveRun(agentId) && offersComputer(agent.config)) return
     const runId = newId()
+    // Like a schedule: a coworker's screen is taken by its first run to act on it.
+    if ((agentHasLiveRun(agentId) || routineStarting(agentId, runId)) && offersComputer(agent.config)) return
+    // Its routine may be running its next occurrence: the paused one waits for a tick after it.
+    if (trigger.source === 'schedule' && routineClaim(agentId, trigger.slug)) return
     if (claimSession(row.sessionId, runId)) return
+    const started = carryOn(agent, row, trigger, runId, start)
+    if (trigger.source === 'schedule') claimRoutine(trigger.slug, { agentId, runId, script: false, started })
     try {
-        // The row is the lock: one a message lifted, or another pass resumed, since it was read stays lifted.
-        if (!(await deleteLimitResume(agentId, row.sessionId))) {
-            releaseSession(runId)
-            return
-        }
-        const override = row.overrideJson ? (JSON.parse(row.overrideJson) as ModelOverride) : undefined
-        await start(agent, row.sessionId, '', override, trigger, { runId, resume: { pausedSince: row.pausedSince } })
-        logger.info({ agent: agentId, session: row.sessionId, run: runId, pausedRun: row.runId, reason: row.reason }, row.reason === 'transient' ? 'paused run resumed, trying the endpoint again' : 'paused run resumed after the plan reset')
+        await started
     } catch (err) {
-        releaseSession(runId)
+        releaseRunClaims(runId)
+        if (err instanceof HttpError && err.code === 'conversation_busy') return
         throw err
     }
+}
+
+async function carryOn(agent: LoadedAgent, row: LimitResumeRow, trigger: RunTrigger, runId: string, start: typeof startHeadlessRun): Promise<StartedRun> {
+    // The row is the lock: one a message lifted, or another pass resumed, since it was read stays lifted.
+    if (!(await deleteLimitResume(agent.id, row.sessionId))) throw conversationInUse()
+    const override = row.overrideJson ? (JSON.parse(row.overrideJson) as ModelOverride) : undefined
+    await start(agent, row.sessionId, '', override, trigger, { runId, resume: { pausedSince: row.pausedSince } })
+    logger.info({ agent: agent.id, session: row.sessionId, run: runId, pausedRun: row.runId, reason: row.reason }, row.reason === 'transient' ? 'paused run resumed, trying the endpoint again' : 'paused run resumed after the plan reset')
+    return { runId, sessionId: row.sessionId }
 }
 
 // The paused run told the hub it carries on: it now ends for good, so the conversation shows what stopped it.

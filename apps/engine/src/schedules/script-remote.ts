@@ -11,7 +11,7 @@ import { jobContext, type JobContext } from '../remote/job-wake.js'
 import { computerRefusal, coworkerView } from '../remote/policy.js'
 import { listComputerViews, liveConnection } from '../remote/registry.js'
 import { getComputer } from '../remote/store.js'
-import { registerRunAbort, setRunCancel, unregisterRunAbort } from '../runtime/run-control.js'
+import { claimRoutine, registerRunAbort, setRunCancel, unregisterRunAbort } from '../runtime/run-control.js'
 import { findComputer } from '../tools/builtin/remote-common.js'
 import { readSchedule } from './loader.js'
 import { failure, keepTail, SCRIPT_OUTPUT_MAX_CHARS, settleAndAnnounce, timeoutLabel, type CommandResult } from './script-result.js'
@@ -165,6 +165,7 @@ export async function resumeScriptJobs(now = Date.now()): Promise<number> {
             const timeoutSec = schedule?.script?.timeoutSec ?? SCRIPT_DEFAULT_TIMEOUT_SEC
             const handle = (await getComputer(open.computerId))?.handle ?? 'computer'
             const { signal } = registerRunAbort(run.id, agentId, { script: true })
+            claimRoutine(slug, { agentId, runId: run.id, script: true, started: Promise.resolve({ runId: run.id, sessionId: SCRIPT_RUN_SESSION_ID }) })
             const settled = new Promise<CommandResult>(settle => watched.set(run.id, { computerId: open.computerId, handle, jobId: open.id, timeoutSec, stoppedBy: null, settle }))
                 .then(result => settleAndAnnounce(agentId, run.id, { slug, name: schedule?.name ?? open.label ?? slug, script: schedule?.script ?? null }, result))
                 .catch(err => logger.error({ agent: agentId, runId: run.id, err }, 'resumed script job could not be settled'))

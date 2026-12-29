@@ -125,12 +125,12 @@ async function runOnWorkspaceMachine(agent: LoadedAgent, command: string, script
 // No model, no conversation: the command runs as it is and its run keeps the exit code and the end of
 // what it printed. Stamped before the launch for the same reason as a coworker's routine. The run is
 // live like any other: an update of the engine waits for it, and a cancel stops it.
-export async function fireScript(agent: LoadedAgent, schedule: Schedule, opts?: { markFired?: boolean }): Promise<{ runId: string; settled: Promise<void> }> {
+export async function fireScript(agent: LoadedAgent, schedule: Schedule, opts?: { markFired?: boolean; runId?: string }): Promise<{ runId: string; settled: Promise<void> }> {
     const script = schedule.script ?? scheduleScriptSchema.parse({})
     const stamped = opts?.markFired !== false
     const firedAt = nowIso()
     if (stamped) await markFired(agent.id, schedule.slug, firedAt)
-    const run = await startScriptRun(agent.id, schedule.slug)
+    const run = await startScriptRun(agent.id, schedule.slug, opts?.runId)
     bestEffort(sendNotification({ event: 'agent.run.started', kind: 'info', agentId: agent.id, sessionId: null, runId: run.id, message: 'schedule', metadata: { starter: { kind: 'schedule', id: schedule.slug }, script: true }, source: 'schedule', title: schedule.name }), 'script routine start notification failed', { agent: agent.id, run: run.id })
     const { signal } = registerRunAbort(run.id, agent.id, { script: true })
     logger.info({ agent: agent.id, schedule: schedule.slug, runId: run.id, runsOn: script.runsOn ?? 'workspace' }, 'script routine fired')

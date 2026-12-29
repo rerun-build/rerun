@@ -502,7 +502,7 @@ How it works (`src/runtime/scheduler.ts`):
 - `startScheduler()` is launched from `rerun run` (once the data-dir is ready) and ticks every 30 seconds.
 - Each tick lists every agent on disk, loads its schedules, and asks `isDue(schedule, now)` (`src/schedules/cron.ts`, backed by [`croner`](https://www.npmjs.com/package/croner)).
 - For each due task it starts a **fresh session** (`schedule: <slug>`) and calls the same `runAgent` used by the HTTP routes, so the run is recorded in the `runs` table. Continuity across fires comes from the agent's memory, not the session.
-- Before the run starts it writes `lastRunAt` back into the file and disables one-shots: a fire is at most once, so a run that fails is not retried on the next tick. An in-memory guard prevents the same task from overlapping itself.
+- Before the run starts it writes `lastRunAt` back into the file and disables one-shots: a fire is at most once, so a run that fails is not retried on the next tick. An in-memory claim, taken before the start and given back when the run ends, keeps the same task from overlapping itself: a start that outlasts a tick, a manual run, a paused run that carries on and a script still out on a linked computer after a restart all hold it. An occurrence due meanwhile stays due and runs once, on the first tick after that run.
 - A one-shot whose run ends `done` deletes its file, unless the file was edited during the run. One that failed, was cancelled or ended on a human-in-the-loop card stays, disabled, with its outcome. A manual `POST /agents/:id/schedules/:slug/run` never deletes anything.
 - `rerun restore-finalize` marks the tasks an archived data-dir slept through as just fired, so a restore does not fire them all at once.
 

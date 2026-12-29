@@ -129,6 +129,12 @@ export async function runCommand(): Promise<void> {
         outcome => outcome === 'updated' && logger.info({ kimi: KIMI_VERSION }, 'kimi CLI moved to its pin'),
         err => logger.warn({ err, kimi: KIMI_VERSION }, 'kimi CLI not moved to its pin'),
     )
+    // Before the scheduler: a routine whose script is still out on its computer is not started beside it.
+    if (remoteComputersEnabled()) {
+        startJobWakes({ settleScript: settleScriptJob })
+        onRemoteConnect(stopOverdueScriptJobs)
+        await resumeScriptJobs().catch(err => logger.warn({ err }, 'script jobs not resumed'))
+    }
     let stopScheduler = () => {}
     if (secrets.state === 'locked') {
         onSecretsUnlocked(async () => {
@@ -143,11 +149,6 @@ export async function runCommand(): Promise<void> {
     // Also what gives its key to a box of the pool linked after it started, and to a server that
     // pairs after it started.
     const stopAskingForKeys = keepAskingForDataKeys()
-    if (remoteComputersEnabled()) {
-        startJobWakes({ settleScript: settleScriptJob })
-        onRemoteConnect(stopOverdueScriptJobs)
-        await resumeScriptJobs().catch(err => logger.warn({ err }, 'script jobs not resumed'))
-    }
     void resumeMeetings().catch(err => logger.warn({ err }, 'meetings not resumed'))
     const { RERUN_PORT, RERUN_HOST, RERUN_API_KEY } = env()
     // Node closes any request that takes more than 5 minutes, which a 100 MB upload on a slow link

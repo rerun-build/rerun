@@ -31,7 +31,7 @@ const { writeAgentConfig } = await import('../agents/config-write.js')
 const { agentDir } = await import('../config/paths.js')
 const { failInterruptedRuns, getRun, startScriptRun } = await import('../db/repos/runs.js')
 const { recordRemoteJob } = await import('../db/repos/remote-jobs.js')
-const { abortRun, activeRunCount } = await import('../runtime/run-control.js')
+const { abortRun, activeRunCount, routineClaim } = await import('../runtime/run-control.js')
 const { computerRefusal } = await import('../remote/policy.js')
 const { jobResult, resumeScriptJobs, runOnComputer, settleScriptJob, stopOverdueScriptJobs, SCRIPT_STOP_GRACE_MS } = await import('./script-remote.js')
 const { writeSchedule } = await import('./loader.js')
@@ -275,6 +275,8 @@ describe('a job still out on its computer when the engine restarts', () => {
         const started = Date.parse(run.startedAt)
         expect(await resumeScriptJobs(started + 40_000)).toBe(1)
         expect(activeRunCount()).toBe(1)
+        // Its next occurrence waits for it, as for any run of the routine.
+        expect(routineClaim(id, 'backup')?.runId).toBe(run.id)
 
         await vi.advanceTimersByTimeAsync(19_000)
         expect(calls).toEqual([])
@@ -286,6 +288,7 @@ describe('a job still out on its computer when the engine restarts', () => {
         await settleScriptJob({ agentId: id, sessionId: '', runId: run.id }, job({ id: 'j31', state: 'stopped', exitCode: null }), connection as never)
         await vi.waitFor(async () => expect(await getRun(id, run.id)).toMatchObject({ status: 'error', exitCode: 124, error: 'Stopped after 1 min' }))
         await vi.waitFor(() => expect(activeRunCount()).toBe(0))
+        expect(routineClaim(id, 'backup')).toBeNull()
         expect(sent.filter(payload => payload.event === 'agent.schedule.completed')).toHaveLength(1)
     })
 

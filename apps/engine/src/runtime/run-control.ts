@@ -1,4 +1,5 @@
 import type { ModelMessage } from 'ai'
+import { logger } from '../lib/logger.js'
 
 // `chain`: the coworkers whose calls started the run (see `CalledBy`), so deleting one stops it too.
 type RunHandle = { controller: AbortController; agentId: string; script: boolean; chain: string[]; cancel?: () => Promise<void>; progress?: () => ModelMessage[] }
@@ -29,6 +30,51 @@ type SessionClaim = { runId: string; claimedAt: number; authorId?: string }
 
 const sessionClaims = new Map<string, SessionClaim>()
 const claimedSessions = new Map<string, string>()
+
+// One run per routine, whether its schedule, Run now or the end of a pause starts it. Claimed before the
+// first await of a start, so a tick that comes while the start drags on finds the routine taken, and
+// given back with the run (RER-1869).
+export type StartedRun = { runId: string; sessionId: string }
+type RoutineClaim = { agentId: string; runId: string; script: boolean; started: Promise<StartedRun> }
+
+const routineClaims = new Map<string, RoutineClaim>()
+
+const SLOW_START_MS = 30_000
+
+const routineKey = (agentId: string, slug: string) => `${agentId}/${slug}`
+
+export function claimRoutine(slug: string, claim: RoutineClaim): boolean {
+    const key = routineKey(claim.agentId, slug)
+    if (routineClaims.has(key)) return false
+    routineClaims.set(key, claim)
+    warnOfSlowStart(key, slug, claim)
+    return true
+}
+
+// A start that hangs keeps its routine, and the screen of its coworker, from every later tick: said while
+// it lasts, since one that never ends would leave no trace.
+function warnOfSlowStart(key: string, slug: string, claim: RoutineClaim): void {
+    const timer = setTimeout(() => {
+        if (routineClaims.get(key) === claim) logger.warn({ agent: claim.agentId, schedule: slug, runId: claim.runId }, 'routine still starting')
+    }, SLOW_START_MS)
+    timer.unref()
+    const settled = () => clearTimeout(timer)
+    claim.started.then(settled, settled)
+}
+
+export function routineClaim(agentId: string, slug: string): RoutineClaim | null {
+    return routineClaims.get(routineKey(agentId, slug)) ?? null
+}
+
+export function releaseRoutine(runId: string): void {
+    for (const [key, claim] of routineClaims) if (claim.runId === runId) routineClaims.delete(key)
+}
+
+// A routine on its way to a run of the coworker, which `agentHasLiveRun` only sees once it registers.
+export function routineStarting(agentId: string, exceptRunId: string): boolean {
+    for (const claim of routineClaims.values()) if (claim.agentId === agentId && !claim.script && claim.runId !== exceptRunId && !controllers.has(claim.runId)) return true
+    return false
+}
 
 // `script`: the run of a script routine. It is live like any other, so an update of the engine waits
 // for it and a cancel finds it, but it runs no model and drives no screen: its coworker stays free.
@@ -63,7 +109,12 @@ export function liveTurnOf(sessionId: string): ModelMessage[] {
 
 export function unregisterRunAbort(runId: string): void {
     controllers.delete(runId)
+    releaseRunClaims(runId)
+}
+
+export function releaseRunClaims(runId: string): void {
     releaseSession(runId)
+    releaseRoutine(runId)
 }
 
 export function claimSession(sessionId: string, runId: string, authorId?: string): string | null {
@@ -115,7 +166,7 @@ export function abortRun(runId: string): Promise<void> | null {
     // Closes the run for good: writes its terminal row, tells the hub, and tears the provider
     // process down. Without it a provider that ignores the abort keeps the conversation "working".
     const stored = handle.cancel?.() ?? Promise.resolve()
-    return stored.catch(() => {}).then(() => releaseSession(runId))
+    return stored.catch(() => {}).then(() => releaseRunClaims(runId))
 }
 
 // Every run of the coworker and every run its calls started on other coworkers, a dispatched call

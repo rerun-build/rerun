@@ -89,7 +89,7 @@ Fires a scheduled task immediately, without waiting for its cron.
 
 It works on a disabled task, does not enable it, and does not touch its last-run date. That makes it safe for testing an instruction before putting the task live.
 
-Returns a `runId`. Read the outcome with [`get_run`](/api/tools/runs#get_run).
+Returns a `runId`. Read the outcome with [`get_run`](/api/tools/runs#get_run). A task never runs twice at the same time: while a run of it is going, that run's `runId` comes back and nothing else starts.
 
 ## delete_schedule
 

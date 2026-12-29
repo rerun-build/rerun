@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { abortAgentRuns, abortRun, activeRunCount, agentHasLiveRun, claimSession, liveCallerOf, markAgentLeaving, registerRunAbort, releaseSession, sessionClaim, sessionClaimCount, setRunCancel, unregisterRunAbort } from './run-control.js'
+import { abortAgentRuns, abortRun, activeRunCount, agentHasLiveRun, claimRoutine, claimSession, liveCallerOf, markAgentLeaving, registerRunAbort, releaseSession, routineClaim, routineStarting, sessionClaim, sessionClaimCount, setRunCancel, unregisterRunAbort } from './run-control.js'
 
 describe('abortRun', () => {
     it('returns null for a run it never registered', () => {
@@ -242,5 +242,40 @@ describe('liveCallerOf', () => {
         expect(liveCallerOf('agent-script')).toBeNull()
         unregisterRunAbort('run-person')
         unregisterRunAbort('run-script')
+    })
+})
+
+describe('claimRoutine', () => {
+    const claim = (runId: string, script = false) => ({ agentId: 'agent-r', runId, script, started: new Promise<never>(() => {}) })
+
+    it('lets one run of a routine through, and the next once that run has ended', () => {
+        expect(claimRoutine('digest', claim('routine-1'))).toBe(true)
+        expect(claimRoutine('digest', claim('routine-2'))).toBe(false)
+        expect(claimRoutine('inbox', claim('routine-3'))).toBe(true)
+
+        unregisterRunAbort('routine-1')
+        expect(claimRoutine('digest', claim('routine-2'))).toBe(true)
+        unregisterRunAbort('routine-2')
+        unregisterRunAbort('routine-3')
+    })
+
+    it('is freed by a stop, even while the start of the run hangs', async () => {
+        claimRoutine('digest', claim('routine-4'))
+        registerRunAbort('routine-4', 'agent-r')
+        await abortRun('routine-4')
+        expect(routineClaim('agent-r', 'digest')).toBeNull()
+    })
+
+    it('counts as starting until its run registers, a script and the run that asks aside', () => {
+        claimRoutine('digest', claim('routine-5'))
+        expect(routineStarting('agent-r', 'other')).toBe(true)
+        expect(routineStarting('agent-r', 'routine-5')).toBe(false)
+        registerRunAbort('routine-5', 'agent-r')
+        expect(routineStarting('agent-r', 'other')).toBe(false)
+        unregisterRunAbort('routine-5')
+
+        claimRoutine('sync', claim('routine-6', true))
+        expect(routineStarting('agent-r', 'other')).toBe(false)
+        unregisterRunAbort('routine-6')
     })
 })

@@ -76,6 +76,12 @@ vi.mock('../schedules/loader.js', () => ({
         if (list instanceof Error) throw list
         return list
     },
+    readSchedule: async (agentId: string, slug: string) => {
+        const list = state.schedules[agentId]
+        const found = Array.isArray(list) ? list.find(entry => (entry as { slug: string }).slug === slug) : undefined
+        if (!found) throw new Error(`no schedule ${slug}`)
+        return found
+    },
     markFired: state.markFired,
     deleteFiredOneOff: state.deleteFiredOneOff,
 }))
@@ -94,7 +100,7 @@ vi.mock('./notify.js', () => ({
 vi.mock('./headless-run.js', async () => {
     const { registerRunAbort, unregisterRunAbort } = await import('./run-control.js')
     return {
-        startHeadlessRun: async (agent: { id: string }, sessionId: string, message: string, override: unknown, trigger: unknown) => {
+        startHeadlessRun: async (agent: { id: string }, sessionId: string, message: string, override: unknown, trigger: unknown, opts: { runId?: string } = {}) => {
             if (state.launchError) {
                 const err = state.launchError
                 state.launchError = null
@@ -102,14 +108,14 @@ vi.mock('./headless-run.js', async () => {
             }
             let finish!: (o: Outcome) => void
             const settled = new Promise<Outcome>(r => (finish = r))
-            const runId = `run-${state.runs.length + 1}`
+            const runId = opts.runId ?? `run-${state.runs.length + 1}`
             // The real run registers itself before `startHeadlessRun` hands back, and unregisters
             // itself as it settles.
             if (state.liveRuns) {
                 registerRunAbort(runId, agent.id)
                 state.liveRunIds.push(runId)
-                void settled.finally(() => unregisterRunAbort(runId))
             }
+            void settled.finally(() => unregisterRunAbort(runId))
             state.runs.push({ agentId: agent.id, sessionId, message, override, trigger, runId, finish })
             return { runId, settled }
         },
@@ -248,6 +254,8 @@ describe('fireSchedule', () => {
         state.connectionId = 'other-sub'
         await fireSchedule('on', schedule('other-connection'))
         expect(state.runs).toHaveLength(1)
+        state.runs[0].finish({ kind: 'done' })
+        await flush()
 
         state.connectionId = 'claude-sub'
         vi.useFakeTimers({ now: now + 31 * 60_000, toFake: ['Date'] })
@@ -368,14 +376,6 @@ describe('fireSchedule', () => {
         const second = await fireSchedule('on', schedule('once', { cron: null, runAt: '2026-10-01T00:00:00.000Z' }))
         expect(second.runId).not.toBe(first.runId)
         expect(logger.warn).toHaveBeenCalledWith(expect.objectContaining({ schedule: 'once', err: expect.objectContaining({ message: 'disk gone' }) }), 'one-off schedule delete failed')
-    })
-
-    it('does not collapse two calls racing before the first run has started', async () => {
-        const [a, b] = await Promise.all([fireSchedule('on', schedule('race')), fireSchedule('on', schedule('race'))])
-
-        // Looks wrong: the in-flight entry is only set after startHeadlessRun resolves, so concurrent callers both fire.
-        expect(a.runId).not.toBe(b.runId)
-        expect(state.runs).toHaveLength(2)
     })
 })
 
