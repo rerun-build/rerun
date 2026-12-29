@@ -13,7 +13,7 @@ import { deleteAgent, renameAgent, setAgentLook } from '@/app/api/_services/agen
 import { adoptEngineSession } from '@/app/api/_services/conversation.service'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { patchNotificationPrefs, readNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
-import { agentDataBase, deleteSchedule, deleteTrigger, EngineRequestError, engineRefusal, getAgent, getSchedule, getTrigger, listFiles, listSchedules, listSkillSummaries, listTriggers, readDbTableRows, runScheduleNow, SPACE_DATA_BASE, supportsScheduleRename, updateSchedule, updateTrigger } from '@/lib/engine/client'
+import { agentDataBase, deleteSchedule, deleteTrigger, EngineRequestError, engineRefusal, getAgent, getSchedule, getTrigger, listFiles, listSchedules, listSkillSummaries, listTriggers, readDbTableRows, runScheduleNow, SPACE_DATA_BASE, supportsScheduleRename, supportsScheduleWeeks, updateSchedule, updateTrigger } from '@/lib/engine/client'
 import { isSetupPending } from '@/lib/engine/setup-pending'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { translatorFor } from '@/lib/i18n/server-translator'
@@ -92,10 +92,10 @@ export async function getCoworkerRoutine(ctx: WorkspaceContext, agentId: string,
     const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actorFromContext(ctx))
     if (kind === 'trigger') {
         const trigger = await onRoutine(() => getTrigger(conn, engineAgentId, slug))
-        return { ...triggerView(trigger), cron: null, everyWeeks: null, body: trigger.body, script: false, canRename: false }
+        return { ...triggerView(trigger), cron: null, everyWeeks: null, weeksFrom: null, body: trigger.body, script: false, canRename: false }
     }
     const [schedule, canRename] = await Promise.all([onRoutine(() => getSchedule(conn, engineAgentId, slug)), supportsScheduleRename(conn)])
-    return { ...scheduleView(schedule, await cronLabeler(ctx, [schedule])), cron: schedule.cron, everyWeeks: schedule.everyWeeks ?? null, body: schedule.kind === 'script' ? '' : schedule.body, script: schedule.kind === 'script', canRename }
+    return { ...scheduleView(schedule, await cronLabeler(ctx, [schedule])), cron: schedule.cron, everyWeeks: schedule.everyWeeks ?? null, weeksFrom: schedule.weeksFrom ?? null, body: schedule.kind === 'script' ? '' : schedule.body, script: schedule.kind === 'script', canRename }
 }
 
 // A box that predates renaming drops the unknown field and still answers 200.
@@ -103,12 +103,12 @@ export function renameDropped(sent: string | undefined, saved: { name: string })
     return sent !== undefined && saved.name !== sent.trim()
 }
 
-export async function updateCoworkerRoutine(ctx: WorkspaceContext, agentId: string, kind: RoutineKind, slug: string, { enabled, name, cron, body }: UpdateRoutineInput): Promise<void> {
+export async function updateCoworkerRoutine(ctx: WorkspaceContext, agentId: string, kind: RoutineKind, slug: string, { enabled, name, cron, runAt, everyWeeks, body }: UpdateRoutineInput): Promise<void> {
     await assertRoutineKindOpen(ctx, kind)
     const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit', actorFromContext(ctx))
     if (kind === 'trigger') {
         // A trigger's name is set where it is created: the engine renames none.
-        if (cron !== undefined || name !== undefined) throw new ApiError(400, refusal('updateScheduleFailed'))
+        if ([name, cron, runAt, everyWeeks].some(value => value !== undefined)) throw new ApiError(400, refusal('updateScheduleFailed'))
         await onRoutine(() => updateTrigger(conn, engineAgentId, slug, { enabled, body }))
         return
     }
@@ -117,7 +117,9 @@ export async function updateCoworkerRoutine(ctx: WorkspaceContext, agentId: stri
         // A script's body is its command: the phone never rewrites it.
         if (current.kind === 'script') throw new ApiError(400, refusal('updateScheduleFailed'))
     }
-    const schedule = await onRoutine(() => updateSchedule(conn, engineAgentId, slug, { enabled, name, body, ...(cron !== undefined && { cron, runAt: undefined }) }))
+    // An engine that predates routines every N weeks would drop the cadence and run it every week.
+    if ((everyWeeks ?? 1) > 1 && !(await supportsScheduleWeeks(conn))) throw new ApiError(409, refusal('everyWeeksRoutineNeedsUpdate'))
+    const schedule = await onRoutine(() => updateSchedule(conn, engineAgentId, slug, { enabled, name, body, cron, runAt, everyWeeks }))
     if (renameDropped(name, schedule)) throw new ApiError(409, refusal('renameRoutineNeedsUpdate'))
 }
 

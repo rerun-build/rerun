@@ -45,6 +45,7 @@ const engine = vi.hoisted(() => ({
     deleteSchedule: vi.fn<Engine['deleteSchedule']>(),
     deleteTrigger: vi.fn<Engine['deleteTrigger']>(),
     supportsScheduleRename: vi.fn<Engine['supportsScheduleRename']>(),
+    supportsScheduleWeeks: vi.fn<Engine['supportsScheduleWeeks']>(),
     listSkillSummaries: vi.fn<Engine['listSkillSummaries']>(),
     cancelSubRun: vi.fn<Engine['cancelSubRun']>(),
     supportsDesktop: vi.fn<Engine['supportsDesktop']>(),
@@ -234,6 +235,7 @@ export function resetCoworkerContract() {
     engine.deleteSchedule.mockResolvedValue()
     engine.deleteTrigger.mockResolvedValue()
     engine.supportsScheduleRename.mockResolvedValue(true)
+    engine.supportsScheduleWeeks.mockResolvedValue(true)
     engine.supportsDesktop.mockResolvedValue(true)
     engine.supportsModelRoutes.mockResolvedValue(true)
     engine.supportsThreadFolders.mockResolvedValue(true)

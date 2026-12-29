@@ -203,6 +203,25 @@ describe('a coworker in the mobile app', () => {
             expect(engine.updateSchedule).toHaveBeenCalledWith(expect.anything(), 'scout', 'weekly-leads', body)
         })
 
+        it('gives a scheduled task a date, or a rhythm every few weeks', async () => {
+            engine.updateSchedule.mockResolvedValue(schedules[0])
+            const { PATCH } = await import('@/app/api/v1/agents/[id]/routines/[kind]/[slug]/route')
+            for (const body of [{ runAt: '2027-01-04T14:00:00.000Z' }, { cron: '0 9 * * 1,3', everyWeeks: 2 }]) {
+                expect(await expectContract(mobileApi.setAgentRoutineEnabled, await callRoute(PATCH, mobileApi.setAgentRoutineEnabled, { params: { id: SCOUT, kind: 'schedule', slug: 'weekly-leads' }, body }))).toBeUndefined()
+                expect(engine.updateSchedule).toHaveBeenLastCalledWith(expect.anything(), 'scout', 'weekly-leads', body)
+            }
+        })
+
+        it('refuses weeks to an engine that would run them every week, and a time to a trigger', async () => {
+            engine.supportsScheduleWeeks.mockResolvedValue(false)
+            const { PATCH } = await import('@/app/api/v1/agents/[id]/routines/[kind]/[slug]/route')
+            const weeks = await callRoute(PATCH, mobileApi.setAgentRoutineEnabled, { params: { id: SCOUT, kind: 'schedule', slug: 'weekly-leads' }, body: { cron: '0 9 * * 1', everyWeeks: 2 } })
+            expect(weeks.status).toBe(409)
+            expect(engine.updateSchedule).not.toHaveBeenCalled()
+            const trigger = await callRoute(PATCH, mobileApi.setAgentRoutineEnabled, { params: { id: SCOUT, kind: 'trigger', slug: 'new-lead' }, body: { runAt: '2027-01-04T14:00:00.000Z' } })
+            expect(trigger.status).toBe(400)
+        })
+
         it('deletes a scheduled task', async () => {
             const { DELETE } = await import('@/app/api/v1/agents/[id]/routines/[kind]/[slug]/route')
             expect(await expectContract(mobileApi.deleteAgentRoutine, await callRoute(DELETE, mobileApi.deleteAgentRoutine, { params: { id: SCOUT, kind: 'schedule', slug: 'weekly-leads' } }))).toBeUndefined()
