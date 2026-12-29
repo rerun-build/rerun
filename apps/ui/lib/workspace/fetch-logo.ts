@@ -1,7 +1,7 @@
 import { readCapped } from '@rerun/contracts'
 import { fetchPublic } from '@/lib/net/public-fetch'
 
-import { failure, type ActionFailure } from '@/lib/i18n/action-error'
+import { AppError, failure, type ActionFailure } from '@/lib/i18n/action-error'
 
 import { LOGO_MAX_BYTES } from './logo-input'
 
@@ -30,12 +30,18 @@ export async function fetchLogoBytes(url: string): Promise<FetchedLogo> {
 }
 
 // sharp draws an SVG at its own declared size, often a 24px viewBox, and the resize that follows
-// never enlarges: the logo would be stored as a smudge. So a vector is drawn at the density that
-// lands it on the target size first.
+// never enlarges: the logo would be stored as a smudge. So a vector is drawn at the target size first,
+// by a resize, which sharp hands to the drawing itself. Never by `density`: sharp counts it twice on a size
+// in mm, pt or inches, and a small logo then passes its pixel limit.
 export async function rasterizeVectorLogo(bytes: Uint8Array, targetSize: number): Promise<Uint8Array> {
+    return drawAtSize(bytes, targetSize).catch(() => {
+        throw new AppError('imageUnreadable')
+    })
+}
+
+async function drawAtSize(bytes: Uint8Array, targetSize: number): Promise<Uint8Array> {
     const { default: sharp } = await import('sharp')
     const { format, width, height } = await sharp(bytes).metadata()
     if (format !== 'svg' || !width || !height) return bytes
-    const density = Math.min(2400, Math.ceil((72 * targetSize) / Math.max(width, height)))
-    return new Uint8Array(await sharp(bytes, { density }).png().toBuffer())
+    return new Uint8Array(await sharp(bytes).resize(targetSize, targetSize, { fit: 'inside' }).png().toBuffer())
 }

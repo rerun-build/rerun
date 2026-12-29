@@ -16,7 +16,7 @@ import { MoonIcon, PlusIcon, SunIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 import { Browser } from '../Browser'
-import { BRAND_ICON_ACCEPT, readIcon, type IconProblem } from '../input'
+import { BRAND_IMAGE_ACCEPT, readIcon, type IconProblem } from '../input'
 import { AppPreview } from '../preview/AppPreview'
 import { AuthPreview } from '../preview/AuthPreview'
 import { PhonePreview } from '../preview/PhonePreview'
@@ -56,7 +56,7 @@ export function BrandLogoField({ look }: { look: BrandLook }) {
     const problem = look.iconProblem
     return (
         <Field label={t('logo')} error={problem ? tBrand(`iconProblems.${problem.kind}`, { width: problem.width, height: problem.height }) : undefined}>
-            <FileDropzone onFiles={files => void look.pickIcon(files[0])} accept={BRAND_ICON_ACCEPT} overlayLabel="">
+            <FileDropzone onFiles={files => void look.pickIcon(files[0])} accept={BRAND_IMAGE_ACCEPT} overlayLabel="">
                 {({ inputId }) => (
                     <label htmlFor={inputId} className="group flex w-fit cursor-pointer items-center gap-4 text-sm font-medium">
                         {look.icon ? (

@@ -54,14 +54,14 @@ export function brandProblems(fields: BrandFields): Partial<Record<keyof BrandFi
     return problems
 }
 
-export const BRAND_ICON_ACCEPT = 'image/png,image/jpeg,image/webp'
+export const BRAND_IMAGE_ACCEPT = 'image/png,image/jpeg,image/webp'
 export const BRAND_ICON_MIN = 512
 
 export type IconProblem = { kind: 'type' | 'notSquare' | 'tooSmall' | 'tooLarge' | 'unreadable'; width: number; height: number }
 
 export function iconProblem(file: { type: string; size: number }, width: number, height: number): IconProblem | null {
     const problem = (kind: IconProblem['kind']) => ({ kind, width, height })
-    if (!BRAND_ICON_ACCEPT.split(',').includes(file.type)) return problem('type')
+    if (!BRAND_IMAGE_ACCEPT.split(',').includes(file.type)) return problem('type')
     if (file.size > LOGO_MAX_BYTES) return problem('tooLarge')
     if (width !== height) return problem('notSquare')
     if (width < BRAND_ICON_MIN) return problem('tooSmall')
@@ -81,6 +81,6 @@ export async function readIcon(file: File): Promise<IconProblem | null> {
 
 // A coworker image is cut to its centred square by the server: only its kind and its weight matter.
 export function coworkerImageProblem(file: { type: string; size: number }): 'type' | 'tooLarge' | null {
-    if (!BRAND_ICON_ACCEPT.split(',').includes(file.type)) return 'type'
+    if (!BRAND_IMAGE_ACCEPT.split(',').includes(file.type)) return 'type'
     return file.size > LOGO_MAX_BYTES ? 'tooLarge' : null
 }

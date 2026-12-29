@@ -2,10 +2,11 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { COWORKER_IMAGE_LIMIT, parseCoworkerImageLibrary, type OrganizationCoworkerImage } from '@rerun/contracts'
 
 import type { Database } from '@/app/api/database.types'
-import { BRAND_ICON_ACCEPT } from '@/ee/components/organization/input'
+import { BRAND_IMAGE_ACCEPT } from '@/ee/components/organization/input'
 import { AppError } from '@/lib/i18n/action-error'
 import { uploadPublicImage, type ImageFile } from '@/lib/images/upload'
-import { LOGO_MAX_BYTES } from '@/lib/workspace/logo-input'
+import { rasterizeVectorLogo } from '@/lib/workspace/fetch-logo'
+import { LOGO_ACCEPT, LOGO_MAX_BYTES } from '@/lib/workspace/logo-input'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
@@ -33,7 +34,8 @@ export function isHostedOrganizationImage(supabase: Client, organizationId: stri
 
 // Cut to its centred square and stored in the organization's folder of the public bucket.
 export async function hostCoworkerImage(supabase: Client, organizationId: string, folder: string, image: ImageFile): Promise<string> {
-    await checkImage(image)
+    checkFile(image, BRAND_IMAGE_ACCEPT)
+    await checkImage(image.bytes)
     return uploadPublicImage(supabase, image.bytes, BUCKET, `${organizationId}/${folder}`, { maxSize: SIDE, crop: 'square' })
 }
 
@@ -41,13 +43,19 @@ export async function hostCoworkerImage(supabase: Client, organizationId: string
 export async function hostOrganizationImage(supabase: Client, organizationId: string, folder: OrganizationImageFolder, image: ImageFile): Promise<string> {
     const side = BRAND_PICTURE_SIDE[folder]
     if (!side) return hostCoworkerImage(supabase, organizationId, folder, image)
-    await checkImage(image)
-    return uploadPublicImage(supabase, image.bytes, BUCKET, `${organizationId}/${folder}`, { maxSize: side })
+    const isLogo = folder === 'wordmark'
+    checkFile(image, isLogo ? LOGO_ACCEPT : BRAND_IMAGE_ACCEPT)
+    const bytes = isLogo ? await rasterizeVectorLogo(image.bytes, side) : image.bytes
+    await checkImage(bytes)
+    return uploadPublicImage(supabase, bytes, BUCKET, `${organizationId}/${folder}`, { maxSize: side })
 }
 
-async function checkImage({ bytes, type }: ImageFile): Promise<void> {
-    if (!BRAND_ICON_ACCEPT.split(',').includes(type)) throw new AppError('chooseImage')
+function checkFile({ bytes, type }: ImageFile, accept: string): void {
+    if (!accept.split(',').includes(type)) throw new AppError('chooseImage')
     if (bytes.byteLength > LOGO_MAX_BYTES) throw new AppError('imageTooLarge', { max: LOGO_MAX_BYTES / (1024 * 1024) })
+}
+
+async function checkImage(bytes: Uint8Array): Promise<void> {
     const { default: sharp } = await import('sharp')
     const read = await sharp(Buffer.from(bytes))
         .metadata()

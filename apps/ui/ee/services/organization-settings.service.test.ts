@@ -1,3 +1,4 @@
+import sharp from 'sharp'
 import { describe, expect, it, vi } from 'vitest'
 
 import { NORDLYS, organizationContext, organizationRow, organizationWorld } from '@/ee/test/organization-world'
@@ -7,7 +8,7 @@ vi.mock('@/ee/services/organization-coworker-images.service', () => ({
     isHostedOrganizationImage: (_supabase: unknown, organizationId: string, folder: string, url: string) => url.startsWith(`https://cdn.test/${organizationId}/${folder}/`),
 }))
 
-const { brandSettingsOf, updateOrganizationBrand } = await import('./organization-settings.service')
+const { brandSettingsOf, hostIcon, updateOrganizationBrand } = await import('./organization-settings.service')
 
 const HOSTED_LIGHT = `https://cdn.test/${NORDLYS}/wordmark/light.webp`
 const HOSTED_HALF = `https://cdn.test/${NORDLYS}/sign-in/half.webp`
@@ -52,5 +53,34 @@ describe('the full logo and the sign-in half of a brand', () => {
         await expect(save({ wordmarkLight: 'https://elsewhere.test/logo.png' })).rejects.toThrow()
         await expect(save({ signInImage: `https://cdn.test/${NORDLYS}/library/a.webp` })).rejects.toThrow()
         await expect(save({ signInPanel: 'video' })).rejects.toThrow()
+    })
+})
+
+describe('the icon of a brand', () => {
+    const vector = (attributes: string) => new File([`<svg xmlns="http://www.w3.org/2000/svg" ${attributes}><rect width="100%" height="100%" fill="red"/></svg>`], 'logo.svg', { type: 'image/svg+xml' })
+
+    async function host(file: File) {
+        const upload = vi.fn<(path: string, bytes: Uint8Array, options: { contentType: string }) => Promise<{ error: null }>>(async () => ({ error: null }))
+        const bucket = { upload, getPublicUrl: (path: string) => ({ data: { publicUrl: `https://cdn.test/${path}` } }) }
+        const url = await hostIcon({ storage: { createBucket: async () => ({}), from: () => bucket } } as never, NORDLYS, file)
+        const [, bytes, { contentType }] = upload.mock.calls[0]
+        return { url, contentType, ...(await sharp(bytes).metadata()) }
+    }
+
+    it.each(['width="24" height="24"', 'width="120.5" height="120.5"', 'viewBox="0 0 24 24"'])('keeps a vector (%s) as a PNG of 512 px, never as it came', async attributes => {
+        const icon = await host(vector(attributes))
+        expect(icon).toMatchObject({ contentType: 'image/png', format: 'png', width: 512, height: 512 })
+        expect(icon.url).toMatch(/\.png$/)
+    })
+
+    it('refuses a vector that is not square, or that does not read', async () => {
+        await expect(host(vector('width="48" height="24"'))).rejects.toMatchObject({ code: 'brandIconNotSquare' })
+        await expect(host(new File(['<svg'], 'logo.svg', { type: 'image/svg+xml' }))).rejects.toMatchObject({ code: 'imageUnreadable' })
+    })
+
+    it('still refuses a small PNG and another format', async () => {
+        const png = await sharp({ create: { width: 64, height: 64, channels: 3, background: 'red' } }).png().toBuffer()
+        await expect(host(new File([new Uint8Array(png)], 'logo.png', { type: 'image/png' }))).rejects.toMatchObject({ code: 'brandIconTooSmall' })
+        await expect(host(new File(['gif'], 'logo.gif', { type: 'image/gif' }))).rejects.toMatchObject({ code: 'chooseImage' })
     })
 })

@@ -11,7 +11,7 @@ import { FileDropzone } from '@/components/ui/file-dropzone'
 import { ImageIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
-import { BRAND_ICON_ACCEPT } from './input'
+import { BRAND_IMAGE_ACCEPT } from './input'
 
 type SignInPanelFieldProps = {
     panel: SignInPanel
@@ -79,7 +79,7 @@ export function SignInPanelField({ panel, imageUrl, color, disabled, onChange, o
 function ImageDrop({ url, disabled, onFile, className }: { url: string | null; disabled?: boolean; onFile: (file: File) => void; className?: string }) {
     const t = useTranslations('organization.brand.signIn')
     return (
-        <FileDropzone onFiles={files => onFile(files[0])} accept={BRAND_ICON_ACCEPT} disabled={disabled} overlayLabel="" className={className}>
+        <FileDropzone onFiles={files => onFile(files[0])} accept={BRAND_IMAGE_ACCEPT} disabled={disabled} overlayLabel="" className={className}>
             {({ inputId }) => (
                 <label htmlFor={inputId} className={cn('group relative flex size-full items-center justify-center overflow-hidden rounded-xl bg-muted ring-1 ring-border', disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer')}>
                     {url && <img src={url} alt="" className="absolute inset-0 size-full object-cover" />}

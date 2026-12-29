@@ -5,14 +5,15 @@ import { COWORKER_IMAGE_LIMIT, normalizeHex, parseCoworkerImageLibrary, SIGN_IN_
 import { z } from 'zod'
 
 import type { Database } from '@/app/api/database.types'
-import { BRAND_ICON_ACCEPT, BRAND_ICON_MIN, brandProblems } from '@/ee/components/organization/input'
+import { BRAND_ICON_MIN, brandProblems } from '@/ee/components/organization/input'
 import type { BrandFields } from '@/ee/components/organization/types'
 import { forgetOrganizationBrands } from '@/ee/services/organization-brand.service'
 import { readOrganization, type OrganizationContext, type OrganizationRow } from '@/ee/services/organization-context.service'
 import { isHostedOrganizationImage, type OrganizationImageFolder } from '@/ee/services/organization-coworker-images.service'
 import { AppError } from '@/lib/i18n/action-error'
 import { randomUuid } from '@/lib/random-uuid'
-import { LOGO_MAX_BYTES } from '@/lib/workspace/logo-input'
+import { rasterizeVectorLogo } from '@/lib/workspace/fetch-logo'
+import { LOGO_ACCEPT, LOGO_MAX_BYTES } from '@/lib/workspace/logo-input'
 
 type OrganizationUpdate = Database['public']['Tables']['organizations']['Update']
 
@@ -138,9 +139,9 @@ export async function saveOrganizationBrand({ supabase, organization }: Organiza
 // `folder`: the organization's id, or `start/<userId>` for the icon an agency picks before its organization
 // exists, which the organization keeps where it is once opened.
 export async function hostIcon(supabase: SupabaseClient<Database>, folder: string, file: File): Promise<string> {
-    if (!BRAND_ICON_ACCEPT.split(',').includes(file.type)) throw new AppError('chooseImage')
+    if (!LOGO_ACCEPT.split(',').includes(file.type)) throw new AppError('chooseImage')
     if (file.size > LOGO_MAX_BYTES) throw new AppError('imageTooLarge', { max: LOGO_MAX_BYTES / (1024 * 1024) })
-    const bytes = await drawIcon(new Uint8Array(await file.arrayBuffer()))
+    const bytes = await drawIcon(await rasterizeVectorLogo(new Uint8Array(await file.arrayBuffer()), BRAND_ICON_MIN))
 
     await supabase.storage.createBucket(ICON_BUCKET, { public: true }).catch(() => {})
     const path = `${folder}/${createHash('sha256').update(bytes).digest('hex').slice(0, 32)}.png`

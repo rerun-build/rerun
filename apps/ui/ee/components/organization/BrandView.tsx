@@ -22,7 +22,7 @@ import { UnsavedChangesBar } from '@rerun/ui/forms'
 import { Segmented } from '@rerun/ui/primitives'
 
 import { CoworkerImages } from './CoworkerImages'
-import { BRAND_ICON_ACCEPT, BRAND_NAME_REFUSED, brandProblems, coworkerImageProblem, readIcon, type IconProblem } from './input'
+import { BRAND_IMAGE_ACCEPT, BRAND_NAME_REFUSED, brandProblems, coworkerImageProblem, readIcon, type IconProblem } from './input'
 import { Heading, Page, Section } from './parts'
 import { PreviewCompare } from './PreviewCompare'
 import { SignInPanelField } from './SignInPanelField'
@@ -261,7 +261,7 @@ export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, chief
                         <Section title={t('identity')}>
                             <fieldset disabled={blocked} className="space-y-5 pt-4">
                                 <Field label={t('icon')} helperText={t('iconHint')} error={iconProblem ? t(`iconProblems.${iconProblem.kind}`, { width: iconProblem.width, height: iconProblem.height }) : undefined}>
-                                    <FileDropzone onFiles={files => pickIcon(files[0])} accept={BRAND_ICON_ACCEPT} disabled={blocked} overlayLabel="">
+                                    <FileDropzone onFiles={files => pickIcon(files[0])} accept={BRAND_IMAGE_ACCEPT} disabled={blocked} overlayLabel="">
                                         {({ inputId }) => (
                                             <label htmlFor={inputId} className={cn('group flex w-fit items-center gap-4 text-sm font-medium', blocked ? 'cursor-not-allowed opacity-50' : 'cursor-pointer')}>
                                                 <SquareLogo name={draft.name || saved.name} iconUrl={shownIcon} className="size-16 rounded-2xl" />

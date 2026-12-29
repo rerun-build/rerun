@@ -148,9 +148,7 @@ async function brandIconFile(icon: { url: string } | { data: string; contentType
     if ('data' in icon) return new File([Buffer.from(icon.data, 'base64')], 'icon', { type: icon.contentType })
     const fetched = await fetchLogoBytes(icon.url)
     if (!fetched.ok) throw new AppError(fetched.code ?? 'noLogoFound', fetched.params)
-    const bytes = await rasterizeVectorLogo(fetched.bytes, BRAND_ICON_MIN).catch(() => {
-        throw new AppError('imageUnreadable')
-    })
+    const bytes = await rasterizeVectorLogo(fetched.bytes, BRAND_ICON_MIN)
     const { default: sharp } = await import('sharp')
     const format = (await sharp(bytes).metadata().catch(() => null))?.format
     return new File([Buffer.from(bytes)], 'icon', { type: format ? `image/${format}` : 'application/octet-stream' })

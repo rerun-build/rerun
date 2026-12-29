@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input'
 import { ImagesIcon, PlusIcon, Trash2Icon, UploadIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
-import { BRAND_ICON_ACCEPT } from './input'
+import { BRAND_IMAGE_ACCEPT } from './input'
 import { Section } from './parts'
 
 // An image of Rerun's base library or one the agency uploaded: both can be renamed and removed.
@@ -40,7 +40,7 @@ export function CoworkerImages(props: CoworkerImagesProps) {
 function AddButton({ disabled, onAdd }: Pick<CoworkerImagesProps, 'disabled' | 'onAdd'>) {
     const t = useTranslations('organization.brand.images')
     return (
-        <FileDropzone onFiles={onAdd} accept={BRAND_ICON_ACCEPT} multiple disabled={disabled} overlayLabel="">
+        <FileDropzone onFiles={onAdd} accept={BRAND_IMAGE_ACCEPT} multiple disabled={disabled} overlayLabel="">
             {({ inputId }) => (
                 <Button asChild variant="outline" size="sm" disabled={disabled}>
                     <label htmlFor={inputId} className={cn(!disabled && 'cursor-pointer')}>
@@ -56,7 +56,7 @@ function AddButton({ disabled, onAdd }: Pick<CoworkerImagesProps, 'disabled' | '
 function EmptyDrop({ disabled, onAdd, className }: Pick<CoworkerImagesProps, 'disabled' | 'onAdd'> & { className?: string }) {
     const t = useTranslations('organization.brand.images')
     return (
-        <FileDropzone onFiles={onAdd} accept={BRAND_ICON_ACCEPT} multiple disabled={disabled} overlayLabel={t('drop')}>
+        <FileDropzone onFiles={onAdd} accept={BRAND_IMAGE_ACCEPT} multiple disabled={disabled} overlayLabel={t('drop')}>
             {({ inputId, dragOver }) => (
                 <label
                     htmlFor={inputId}
@@ -100,7 +100,7 @@ function Library({ images, disabled, problem, onAdd, onRename, onRemove }: Cowor
             {images.length === 0 ? (
                 <EmptyDrop disabled={disabled} onAdd={onAdd} className="mt-4" />
             ) : (
-                <FileDropzone onFiles={onAdd} accept={BRAND_ICON_ACCEPT} multiple disabled={disabled} overlayLabel={t('drop')} className="mt-4 rounded-xl">
+                <FileDropzone onFiles={onAdd} accept={BRAND_IMAGE_ACCEPT} multiple disabled={disabled} overlayLabel={t('drop')} className="mt-4 rounded-xl">
                     <ul className="grid grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] gap-x-3 gap-y-4">
                         {images.map(image => (
                             <li key={image.id} className="group relative flex min-w-0 flex-col gap-1.5">
@@ -122,7 +122,7 @@ function ChiefOfStaffImage({ chiefOfStaffImageUrl, disabled, onChiefOfStaffImage
     const t = useTranslations('organization.brand.images')
     return (
         <Section title={t('chiefOfStaff')}>
-            <FileDropzone onFiles={files => onChiefOfStaffImage(files[0])} accept={BRAND_ICON_ACCEPT} disabled={disabled} overlayLabel="">
+            <FileDropzone onFiles={files => onChiefOfStaffImage(files[0])} accept={BRAND_IMAGE_ACCEPT} disabled={disabled} overlayLabel="">
                 {({ inputId }) => (
                     <div className="flex items-center gap-4 pt-4">
                         <label htmlFor={inputId} className={cn('shrink-0 rounded-full', !disabled && 'cursor-pointer')}>
