@@ -1,6 +1,6 @@
 import { SIDE_QUESTION_COMMAND, type SkillSummary } from '@rerun/contracts'
 import { type ReactNode, type Ref, useEffect, useEffectEvent, useImperativeHandle, useRef, useState } from 'react'
-import { StyleSheet, Text, TextInput, View, type TextInputInstance } from 'react-native'
+import { Platform, StyleSheet, Text, TextInput, View, type TextInputInstance } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import { addHardwareReturnListener, addPasteImagesListener } from '@/chat/composer-paste'
@@ -66,6 +66,19 @@ type ComposerProps = {
 
 const SIDE_QUESTION_PREFIX = new RegExp(`^/${SIDE_QUESTION_COMMAND}\\s`)
 
+// The tap on Send makes iOS apply the correction waiting on the last word: the whole text, corrected,
+// comes back in the same instant, after the send emptied the draft, and would fill it again (RER-1825).
+// Gboard sends no such echo, so Android takes every change as typed.
+const AUTOCORRECT_ECHO_MS = 300
+const KEYBOARD_ECHOES_SENT_TEXT = Platform.OS === 'ios'
+
+// The correction may split the last word or expand a text replacement ("omw"), so only what comes before it is
+// compared. A one-word message leaves nothing to compare: only the echo comes back before the emptied field is drawn.
+function isAutocorrectEcho(sent: string, text: string, stillShown: boolean): boolean {
+    const beforeLastWord = sent.trimEnd().replace(/\S+$/, '')
+    return beforeLastWord ? text.startsWith(beforeLastWord) : stillShown
+}
+
 // A pill at rest, a card once in use (focused, holding text or attachments, or listening).
 export function Composer({ value, onChangeText, attachments = [], onAttachmentsChange = () => {}, onSend, onStop, running, sending = false, placeholder, model, onOpenModel, modelOf, context, canAttach = true, voice, skills = [], mentionAgents = [], mentionComputers = [], mentionPeople = null, triggers = MENTION_TRIGGERS, autoFocus, side, sendDisabled = false, header, ref }: ComposerProps) {
     noteRender('Composer')
@@ -100,7 +113,16 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
         pendingCaret.current = null
     }, [value])
 
+    const lastSent = useRef<{ text: string; at: number } | null>(null)
+    const send = () => {
+        if (KEYBOARD_ECHOES_SENT_TEXT) lastSent.current = { text: value, at: Date.now() }
+        onSend()
+    }
+
     const changeText = (text: string) => {
+        const sent = lastSent.current
+        lastSent.current = null
+        if (sent && Date.now() - sent.at < AUTOCORRECT_ECHO_MS && isAutocorrectEcho(sent.text, text, value === sent.text)) return
         if (side && !side.mode && SIDE_QUESTION_PREFIX.test(text)) {
             side.enter()
             onChangeText(text.replace(SIDE_QUESTION_PREFIX, ''))
@@ -142,7 +164,7 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
     const onHardwareReturn = useEffectEvent(() => {
         const first = mention ? suggestions.find(pickable) : undefined
         if (first) pickMention(first)
-        else if (canSend && !sending) onSend()
+        else if (canSend && !sending) send()
     })
     useEffect(() => {
         if (!focused) return
@@ -161,7 +183,7 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
     // As on the web: with nothing to send the mic is the main action, or stop while a turn runs (a question
     // on the side can still be spoken beside it); once there is something to send, send takes over and the
     // mic steps back (or out, for text).
-    const sendButton = <RoundButton symbol="arrow-up" label={t('send')} tone="primary" busy={sending} onPress={() => onSend()} />
+    const sendButton = <RoundButton symbol="arrow-up" label={t('send')} tone="primary" busy={sending} onPress={send} />
     const actions = running ? (
         canSend ? (
             <>

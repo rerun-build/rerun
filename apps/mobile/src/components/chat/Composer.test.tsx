@@ -105,6 +105,75 @@ describeOnIos('the composer field height', () => {
     })
 })
 
+// The tap on Send makes iOS apply the correction waiting on the last word: the text it writes back into
+// the field, after the send emptied it, must not come back as a draft to send twice (RER-1825).
+describeOnIos('the correction iOS applies after a send', () => {
+    afterEach(() => {
+        jest.restoreAllMocks()
+        mockComposerModule.listeners.clear()
+    })
+
+    // As measured on iOS: the corrected text comes back in the same instant as the send, before the
+    // emptied draft is drawn. Text the person types comes once the field is empty (`emptied`).
+    const sendThenType = async (sent: string, written: string, { via = 'button', afterMs = 0, emptied = false }: { via?: 'button' | 'return'; afterMs?: number; emptied?: boolean } = {}) => {
+        const onSend = jest.fn()
+        const onChangeText = jest.fn()
+        const composer = (value: string) => <Composer value={value} onChangeText={onChangeText} onSend={onSend} onStop={() => {}} running={false} placeholder="Message Pulse" />
+        const now = jest.spyOn(Date, 'now').mockReturnValue(1_000_000)
+        const { rerender } = await render(composer(sent))
+        if (via === 'button') await fireEvent.press(screen.getByLabelText('Send'))
+        else {
+            await fireEvent(screen.getByTestId('composer-input'), 'focus')
+            pressHardwareReturn()
+        }
+        if (emptied) await rerender(composer(''))
+        now.mockReturnValue(1_000_000 + afterMs)
+        await fireEvent.changeText(screen.getByTestId('composer-input'), written)
+        return { onSend, onChangeText }
+    }
+
+    it.each([
+        ['Are you able to connect to my mac', 'Are you able to connect to my Mac'],
+        ['I think teh', 'I think the'],
+        ['ok dont', "ok don't"],
+        ['I think alot', 'I think a lot'],
+        ['see you omw', 'see you On my way!'],
+        ['teh', 'the'],
+    ])('keeps the field empty when "%s" comes back as "%s"', async (sent, corrected) => {
+        const { onSend, onChangeText } = await sendThenType(sent, corrected)
+        expect(onSend).toHaveBeenCalledTimes(1)
+        expect(onChangeText).not.toHaveBeenCalled()
+    })
+
+    it('does the same after a hardware Return', async () => {
+        const { onSend, onChangeText } = await sendThenType('Are you able to connect to my mac', 'Are you able to connect to my Mac', { via: 'return' })
+        expect(onSend).toHaveBeenCalledTimes(1)
+        expect(onChangeText).not.toHaveBeenCalled()
+    })
+
+    it('keeps what the person types right after sending', async () => {
+        const { onChangeText } = await sendThenType('Are you able to connect to my mac', 'T', { emptied: true })
+        expect(onChangeText).toHaveBeenCalledWith('T')
+    })
+
+    it('drops only the first change after a send, then takes the typing again', async () => {
+        const { onChangeText } = await sendThenType('I think teh', 'I think the', { emptied: true })
+        expect(onChangeText).not.toHaveBeenCalled()
+        await fireEvent.changeText(screen.getByTestId('composer-input'), 'I think the plan')
+        expect(onChangeText).toHaveBeenCalledWith('I think the plan')
+    })
+
+    it('keeps the same text typed again once the moment has passed', async () => {
+        const { onChangeText } = await sendThenType('I think teh', 'I think the', { afterMs: 1500 })
+        expect(onChangeText).toHaveBeenCalledWith('I think the')
+    })
+
+    it.each(['button', 'return'] as const)('keeps the first letter typed right after a one-word message sent with the %s', async via => {
+        const { onChangeText } = await sendThenType('ok', 'g', { via, afterMs: 100, emptied: true })
+        expect(onChangeText).toHaveBeenCalledWith('g')
+    })
+})
+
 describeOnIos('Composer mention menu', () => {
     const renderComposer = async (value: string, props: Partial<ComponentProps<typeof Composer>> = {}) => {
         await render(<Composer value={value} onChangeText={() => {}} onSend={() => {}} onStop={() => {}} running={false} placeholder="Message Pulse" mentionAgents={[{ id: 'pulse', name: 'Pulse', handle: 'pulse' }]} skills={[]} {...props} />)
