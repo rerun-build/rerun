@@ -51,7 +51,7 @@ export function useCall(agentId: string, name: string) {
         session.connect({
             send: text => void chat.send(text),
             stop: () => void chat.stop(),
-            speech: (text, previous) => (caller && started && hubVoice ? speechSource(caller, started, hubVoice, locale, text, previous) : null),
+            speech: (text, previous) => (caller && started && hubVoice ? speechSource(caller, started, hubVoice, locale, text, previous, 'call') : null),
         })
     })
 

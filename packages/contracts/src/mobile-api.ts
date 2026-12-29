@@ -214,9 +214,15 @@ export const endedCallSchema = z.object({ closed: z.boolean() })
 
 export const SPEAK_MAX_CHARS = 600
 
-// One sentence of a call, read out loud. `voice` is an id of CALL_VOICES, `lang` the app's locale,
-// `prev` what the voice said just before, so the sentence keeps its intonation.
-export const speakQuerySchema = z.object({ token: z.string().optional(), text: z.string().min(1).max(SPEAK_MAX_CHARS), voice: z.string(), lang: z.string(), prev: z.string().optional() })
+// Why a sentence is read out loud: a call, a reply asked for, a reply read as it arrives, a voice tried
+// in the settings.
+export const SPEAK_REASONS = ['call', 'read', 'auto_read', 'preview'] as const
+export type SpeakReason = (typeof SPEAK_REASONS)[number]
+
+// One sentence of a call or of a reply, read out loud. `voice` is an id of CALL_VOICES, `lang` the
+// app's locale, `prev` what the voice said just before, so the sentence keeps its intonation. `src`
+// counts what the voice costs; a build older than it sends none.
+export const speakQuerySchema = z.object({ token: z.string().optional(), text: z.string().min(1).max(SPEAK_MAX_CHARS), voice: z.string(), lang: z.string(), prev: z.string().optional(), src: z.enum(SPEAK_REASONS).optional() })
 
 const accountDeletionRefusalSchema = z.looseObject({ error: z.string(), reason: z.string().optional(), blockers: z.array(z.object({ workspaceId: z.number(), name: z.string() })).optional() })
 

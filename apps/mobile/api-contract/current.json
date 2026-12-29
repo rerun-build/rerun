@@ -30032,6 +30032,20 @@
                         "schema": {
                             "type": "string"
                         }
+                    },
+                    {
+                        "in": "query",
+                        "name": "src",
+                        "required": false,
+                        "schema": {
+                            "enum": [
+                                "call",
+                                "read",
+                                "auto_read",
+                                "preview"
+                            ],
+                            "type": "string"
+                        }
                     }
                 ],
                 "responses": {

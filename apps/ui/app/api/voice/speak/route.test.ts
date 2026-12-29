@@ -1,6 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('@/lib/voice/call-token', () => ({ callTokenValid: () => true }))
+vi.mock('@/lib/voice/call-token', () => ({ readCallToken: () => ({ workspaceId: 7, agentId: 'agent-scout', callId: 'call-1' }) }))
+
+const captured = vi.hoisted(() => vi.fn(async () => {}))
+vi.mock('@rerun/analytics/server', () => ({ captureServer: captured }))
 
 const upstream = vi.hoisted(() => vi.fn<typeof import('@/lib/ai/speak').speechStream>())
 vi.mock('@/lib/ai/speak', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/ai/speak')>()), speechAvailable: () => true, speechStream: upstream }))
@@ -33,9 +36,23 @@ const tick = () => new Promise(resolve => setTimeout(resolve, 0))
 
 beforeEach(() => {
     upstream.mockReset()
+    captured.mockClear()
 })
 
 describe('GET /api/voice/speak', () => {
+    it('counts the characters of a sentence once it streamed whole, for the call that asked', async () => {
+        upstream.mockResolvedValue(audio())
+        expect(await heard(await ask('The figures are in.'))).toBe('3 bytes')
+        expect(captured).toHaveBeenCalledTimes(1)
+        expect(captured).toHaveBeenCalledWith('workspace:7', 'voice_synthesized', { characters: 19, source: 'call', voice: 'en-hope', model: 'eleven_flash_v2_5', call_id: 'call-1' }, { workspaceId: 7, anonymous: true })
+    })
+
+    it('counts nothing for a sentence that failed', async () => {
+        upstream.mockRejectedValue(new SpeechFailure(401, 'invalid key'))
+        expect(await heard(await ask('Nobody pays for this one.'))).toBe('Speech failed')
+        expect(captured).not.toHaveBeenCalled()
+    })
+
     it('asks ElevenLabs again for a sentence whose last generation failed', async () => {
         upstream.mockRejectedValueOnce(new Error('Speech failed (500)')).mockResolvedValue(audio())
         expect(await heard(await ask('The report is ready.'))).toBe('Speech failed')

@@ -7,7 +7,7 @@ import { memberActor, workspaceActor, type Actor } from '@/app/api/_auth/access'
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import { getExistingSession, resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { startCoworkerTurn } from '@/app/api/_services/mcp-account/coworker-turn'
-import { SPEAK_CONTEXT_CHARS, SPEECH_TIMEOUT_MS, speechStream, withSpeechSlot } from '@/lib/ai/speak'
+import { countSpeech, SPEAK_CONTEXT_CHARS, SPEECH_TIMEOUT_MS, speechStream, withSpeechSlot } from '@/lib/ai/speak'
 import { audioFormatOf } from '@/lib/apps/attachments'
 import { transcribeAudio } from '@/lib/ai/transcribe'
 import { cancelRun } from '@/lib/engine/client'
@@ -203,7 +203,7 @@ class SpokenAnswer {
     constructor(
         private readonly call: ApiCall,
         private readonly send: Send,
-        private readonly signal: AbortSignal,
+        private readonly signal: AbortSignal
     ) {}
 
     say(piece: string): void {
@@ -231,6 +231,7 @@ class SpokenAnswer {
                     if (done) break
                     this.send('audio', { index, data: Buffer.from(value).toString('base64') })
                 }
+                countSpeech({ workspaceId: this.call.workspaceId, source: 'api', callId: this.call.callId }, text, voice)
             })
         } catch (err) {
             if (this.signal.aborted) return

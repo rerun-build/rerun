@@ -15,7 +15,7 @@ const member = vi.hoisted(() => vi.fn(async (): Promise<unknown> => ({ kind: 'us
 vi.mock('@/app/api/_services/mcp-account/coworker-turn', () => ({ startCoworkerTurn: coworkerTurn }))
 vi.mock('@/lib/foreman/member-turn', () => ({ startForemanTurnAsMember: foremanTurn }))
 vi.mock('@/lib/ai/transcribe', () => ({ transcribeAudio: transcribe }))
-vi.mock('@/lib/ai/speak', () => ({ SPEAK_CONTEXT_CHARS: 300, SPEECH_TIMEOUT_MS: 20_000, speechStream: speech, withSpeechSlot: (run: () => Promise<unknown>) => run() }))
+vi.mock('@/lib/ai/speak', () => ({ countSpeech: () => {}, SPEAK_CONTEXT_CHARS: 300, SPEECH_TIMEOUT_MS: 20_000, speechStream: speech, withSpeechSlot: (run: () => Promise<unknown>) => run() }))
 vi.mock('@/lib/engine/client', () => ({ cancelRun: cancel }))
 vi.mock('@/lib/engine/client/sessions', () => ({ endCall }))
 vi.mock('@/lib/mcp/api-keys', () => ({ apiKeyStillActive: keyActive }))

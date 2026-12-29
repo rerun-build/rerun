@@ -483,8 +483,16 @@ export interface AnalyticsEventMap {
     // A voice call from the mobile app, once it hangs up: how long it lasted, how many turns the caller
     // spoke, and the median wait from the end of their sentence to the first sound of the answer, the
     // latency people feel (null when no answer was heard). `voice`: ElevenLabs or the phone's own.
-    call_ended: { seconds: number; turns: number; median_reply_ms: number | null; voice: 'hub' | 'phone'; foreman: boolean }
+    // `browser`: a call of the web or desktop app read by the browser's own voice.
+    call_ended: { seconds: number; turns: number; median_reply_ms: number | null; voice: 'hub' | 'phone' | 'browser'; foreman: boolean }
+    // A sentence ElevenLabs read out loud for the hub, once it streamed to its end: what the voice costs,
+    // which bills by the character. `source`: a call, a reply read on demand or by itself, a voice tried
+    // in the settings, the REST API's call; `unknown` from an app build too old to say.
+    voice_synthesized: { characters: number; source: SpeechSource; voice: string; model: string; call_id: string | null }
 }
+
+export const SPEECH_SOURCES = ['call', 'read', 'auto_read', 'preview', 'api', 'unknown'] as const
+export type SpeechSource = (typeof SPEECH_SOURCES)[number]
 
 export type EventName = keyof AnalyticsEventMap
 

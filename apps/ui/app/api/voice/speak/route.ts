@@ -1,6 +1,6 @@
 import { requireWorkspaceId } from '@/app/api/_auth/ownership'
-import { SPEAK_CONTEXT_CHARS, SPEECH_TIMEOUT_MS, SpeechFailure, speechAvailable, speechStream, withSpeechSlot } from '@/lib/ai/speak'
-import { callTokenValid } from '@/lib/voice/call-token'
+import { countSpeech, SPEAK_CONTEXT_CHARS, SPEECH_TIMEOUT_MS, SpeechFailure, speechAvailable, speechStream, withSpeechSlot, type SpeechUse } from '@/lib/ai/speak'
+import { readCallToken } from '@/lib/voice/call-token'
 import { callSpeechLanguage, callVoiceById, speakQuerySchema } from '@rerun/contracts'
 
 export const runtime = 'nodejs'
@@ -15,19 +15,22 @@ function forget(key: string, clip: Clip): void {
     if (clips.get(key) === clip) clips.delete(key)
 }
 
-async function callerAllowed(token: string | undefined): Promise<boolean> {
-    if (callTokenValid(token)) return true
+// The workspace that asks for the sentence: the one its call was signed for, else the session's. A
+// sentence without `src` comes from a build older than it, which only ever read calls.
+async function speechUseOf(token: string | undefined, src: SpeechUse['source'] | undefined): Promise<SpeechUse | null> {
+    const call = readCallToken(token)
+    if (call) return { workspaceId: call.workspaceId, source: src ?? 'call', callId: call.callId }
     try {
-        await requireWorkspaceId()
-        return true
+        return { workspaceId: await requireWorkspaceId(), source: src ?? 'unknown', callId: null }
     } catch {
-        return false
+        return null
     }
 }
 
 export async function GET(request: Request) {
     const parsed = speakQuerySchema.safeParse(Object.fromEntries(new URL(request.url).searchParams))
-    if (!(await callerAllowed(parsed.data?.token))) return Response.json({ error: 'Unauthorized' }, { status: 401 })
+    const use = await speechUseOf(parsed.data?.token, parsed.data?.src)
+    if (!use) return Response.json({ error: 'Unauthorized' }, { status: 401 })
     if (!parsed.success) return Response.json({ error: 'Missing or too long text' }, { status: 400 })
     const { text, lang, prev } = parsed.data
     const voice = callVoiceById(parsed.data.voice)
@@ -39,7 +42,7 @@ export async function GET(request: Request) {
     const key = [voice.id, language, previous ?? '', text].join('|')
     let clip = clips.get(key)
     if (!clip) {
-        const fresh = generate(key, text, voice, language, previous)
+        const fresh = generate(key, text, voice, language, previous, use)
         clips.set(key, fresh)
         setTimeout(() => forget(key, fresh), CLIP_KEEP_MS).unref?.()
         clip = fresh
@@ -59,7 +62,7 @@ export async function GET(request: Request) {
     return new Response(body, { headers: { 'Content-Type': 'audio/mpeg', 'Cache-Control': 'no-store' } })
 }
 
-function generate(key: string, text: string, voice: NonNullable<ReturnType<typeof callVoiceById>>, language: string, previous: string | null): Clip {
+function generate(key: string, text: string, voice: NonNullable<ReturnType<typeof callVoiceById>>, language: string, previous: string | null, use: SpeechUse): Clip {
     const clip: Clip = { chunks: [], done: false, failed: false, waiters: [] }
     const wake = () => clip.waiters.splice(0).forEach(resolve => resolve())
     void (async () => {
@@ -73,6 +76,7 @@ function generate(key: string, text: string, voice: NonNullable<ReturnType<typeo
                     wake()
                 }
             })
+            countSpeech(use, text, voice)
         } catch (err) {
             console.warn('[voice] speech failed', err instanceof Error ? err.message : err)
             clip.failed = true

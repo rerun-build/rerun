@@ -16,11 +16,13 @@ export function mintCallToken(call: { workspaceId: number; agentId: string; call
     }
 }
 
-export function callTokenValid(raw: string | null | undefined): boolean {
-    if (!raw) return false
+// The call a token signs, or null for one missing, forged or expired.
+export function readCallToken(raw: string | null | undefined): { workspaceId: number; agentId: string; callId: string } | null {
+    if (!raw) return null
     try {
-        return open<CallClaims>(raw, 'call token').kind === 'call'
+        const claims = open<CallClaims>(raw, 'call token')
+        return claims.kind === 'call' ? { workspaceId: claims.ws, agentId: claims.agentId, callId: claims.callId } : null
     } catch {
-        return false
+        return null
     }
 }

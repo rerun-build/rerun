@@ -1,3 +1,5 @@
+import { captureServer } from '@rerun/analytics/server'
+import type { SpeechSource } from '@rerun/analytics'
 import { sleep, type CallVoice } from '@rerun/contracts'
 
 // What a coworker says on a call, read out loud by ElevenLabs. The hub only speaks when it holds a
@@ -69,4 +71,14 @@ export async function speechStream(text: string, voice: CallVoice, language: str
         if (!ELEVENLABS_BUSY.has(res.status) || attempt >= ELEVENLABS_ATTEMPTS) throw new SpeechFailure(res.status, detail)
         await sleep(ELEVENLABS_RETRY_MS * attempt)
     }
+}
+
+// Who a sentence was read for, to count what the voice costs.
+export type SpeechUse = { workspaceId: number; source: SpeechSource; callId: string | null }
+
+// ElevenLabs bills each character of the text it reads, never the `previous_text` it is given: counted
+// once a sentence streamed to its end, for the team's numbers of what the voice costs.
+export function countSpeech(use: SpeechUse, text: string, voice: CallVoice): void {
+    const properties = { characters: text.length, source: use.source, voice: voice.id, model: ELEVENLABS_MODEL, call_id: use.callId }
+    captureServer(`workspace:${use.workspaceId}`, 'voice_synthesized', properties, { workspaceId: use.workspaceId, anonymous: true }).catch((err: unknown) => console.warn('[voice] speech not counted', err instanceof Error ? err.message : err))
 }

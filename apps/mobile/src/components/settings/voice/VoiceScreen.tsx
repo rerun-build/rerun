@@ -38,7 +38,7 @@ export function VoiceScreen() {
         await setAudioModeAsync({ playsInSilentMode: true, allowsRecording: false }).catch(() => {})
         const onPhone = () => Speech.speak(t('previewPhone'), { language: locale })
         if (!voice || !session || !me) return onPhone()
-        const player = createAudioPlayer(speechSource({ accessToken: session.access_token, workspaceId: me.workspace.id }, { token: null, speech: true }, voice, locale, t('preview', { name: voice.name }), null))
+        const player = createAudioPlayer(speechSource({ accessToken: session.access_token, workspaceId: me.workspace.id }, { token: null, speech: true }, voice, locale, t('preview', { name: voice.name }), null, 'preview'))
         playing.current = player
         // A hub without a voice of its own never plays the clip: the phone's voice, the one its calls use.
         stall.current = setTimeout(() => {

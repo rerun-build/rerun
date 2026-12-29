@@ -60,12 +60,13 @@ function workspaceOf(properties: object, workspaceId: number | undefined): numbe
 }
 
 // The `workspace` group is what lets PostHog count per workspace rather than per person: taken from
-// `workspaceId`, or from the event's own `workspace_id`.
+// `workspaceId`, or from the event's own `workspace_id`. `anonymous`: an event of the workspace with
+// no person behind it, which makes no person profile out of its distinct id.
 export async function captureServer<E extends EventName>(
     distinctId: string,
     event: E,
     properties: AnalyticsEventMap[E],
-    opts?: { uuid?: string; timestamp?: Date; workspaceId?: number },
+    opts?: { uuid?: string; timestamp?: Date; workspaceId?: number; anonymous?: boolean },
 ) {
     const ph = getClient()
     if (!ph) return
@@ -73,7 +74,7 @@ export async function captureServer<E extends EventName>(
     ph.capture({
         distinctId,
         event,
-        properties,
+        properties: opts?.anonymous ? { ...properties, $process_person_profile: false } : properties,
         uuid: opts?.uuid,
         timestamp: opts?.timestamp,
         ...(workspaceId !== undefined && { groups: { [WORKSPACE_GROUP]: String(workspaceId) } }),
