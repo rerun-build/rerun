@@ -318,6 +318,11 @@
             "empty": "Нет совпадений",
             "clear": "Сбросить"
         },
+        "createBar": {
+            "cancel": "Отмена",
+            "missing": "Ещё нужно: {fields}",
+            "ready": "Готово к созданию"
+        },
         "unsavedChanges": {
             "unsaved": "Несохранённые изменения",
             "discard": "Отменить",

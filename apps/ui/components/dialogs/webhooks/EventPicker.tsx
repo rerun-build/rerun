@@ -50,7 +50,7 @@ export function EventPicker({ selected, onChange, disabled = false }: { selected
                 <span className="text-xs text-muted-foreground">{t('selectedCount', { count: selected.length, total: WEBHOOK_EVENT_TYPES.length })}</span>
                 <label className={cn('ms-auto flex h-8 w-full items-center gap-2 px-2.5 @md:w-52', surface)}>
                     <SearchIcon className="size-4 shrink-0 opacity-40" />
-                    <input value={query} onChange={event => setQuery(event.target.value)} placeholder={t('search')} aria-label={t('search')} className="h-full w-full bg-transparent text-sm outline-hidden placeholder:text-muted-foreground" />
+                    <input value={query} onChange={event => setQuery(event.target.value)} onKeyDown={event => event.key === 'Enter' && event.preventDefault()} placeholder={t('search')} aria-label={t('search')} className="h-full w-full bg-transparent text-sm outline-hidden placeholder:text-muted-foreground" />
                 </label>
             </div>
 

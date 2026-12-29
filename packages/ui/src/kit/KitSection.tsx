@@ -41,5 +41,5 @@ export function KitNote({ children }: { children: ReactNode }) {
 
 export function KitGrid({ cols = 3, className, children }: { cols?: 1 | 2 | 3 | 4; className?: string; children: ReactNode }) {
     const columns = { 1: '', 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-2 lg:grid-cols-3', 4: 'sm:grid-cols-2 lg:grid-cols-4' }[cols]
-    return <div className={cn('grid gap-4', columns, className)}>{children}</div>
+    return <div className={cn('grid grid-cols-1 gap-4', columns, className)}>{children}</div>
 }

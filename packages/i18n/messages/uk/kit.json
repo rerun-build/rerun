@@ -318,6 +318,11 @@
             "empty": "Немає збігів",
             "clear": "Очистити"
         },
+        "createBar": {
+            "cancel": "Скасувати",
+            "missing": "Ще потрібно: {fields}",
+            "ready": "Готово до створення"
+        },
         "unsavedChanges": {
             "unsaved": "Незбережені зміни",
             "discard": "Скасувати",

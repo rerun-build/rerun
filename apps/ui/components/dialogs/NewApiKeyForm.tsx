@@ -1,17 +1,13 @@
 'use client'
 
-import { Button } from '@/components/ui/button'
-import { DialogFooter } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
-import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { accessOf, CUSTOM_KEY_START, grantsNothing, KeyAccessPicker, type KeyAccessType } from './KeyAccessPicker'
-import { Loader2Icon } from '@/lib/icons'
 import type { ApiKeyAccess, ToolAccess } from '@/lib/mcp/key-access'
-import { ScrollFade } from '@rerun/ui/primitives'
+import { CreateBar } from '@rerun/ui/forms'
 import { useTranslations } from 'next-intl'
 import { useId, useState } from 'react'
 
-export function NewApiKeyForm({ disabledReason, onCreate }: { disabledReason?: string; onCreate: (name: string, access: ApiKeyAccess) => Promise<void> }) {
+export function NewApiKeyForm({ disabledReason, onCancel, onCreate }: { disabledReason?: string; onCancel: () => void; onCreate: (name: string, access: ApiKeyAccess) => Promise<void> }) {
     const t = useTranslations('dialogs.apiKeys')
     const [name, setName] = useState('')
     const [type, setType] = useState<KeyAccessType>('read_only')
@@ -31,28 +27,19 @@ export function NewApiKeyForm({ disabledReason, onCreate }: { disabledReason?: s
 
     return (
         <form
-            className="flex min-h-0 flex-1 flex-col gap-4"
+            className="flex flex-1 flex-col"
             onSubmit={event => {
                 event.preventDefault()
                 create()
             }}
         >
-            <ScrollFade className="-mx-1 min-h-0 flex-1 px-1 py-1">
-                <div className="space-y-4">
-                    <Input id={nameId} label={t('newKey.name')} placeholder={t('newKey.namePlaceholder')} value={name} onChange={event => setName(event.target.value)} autoFocus />
+            <div className="flex flex-col gap-4 p-4">
+                <Input id={nameId} label={t('newKey.name')} placeholder={t('newKey.namePlaceholder')} value={name} onChange={event => setName(event.target.value)} autoFocus />
 
-                    <KeyAccessPicker type={type} onTypeChange={setType} levels={levels} onLevelsChange={setLevels} />
-                </div>
-            </ScrollFade>
+                <KeyAccessPicker type={type} onTypeChange={setType} levels={levels} onLevelsChange={setLevels} />
+            </div>
 
-            <DialogFooter>
-                <TooltipDisabledReason reason={reason}>
-                    <Button type="submit" disabled={blocked}>
-                        {creating && <Loader2Icon className="animate-spin" />}
-                        {t('newKey.create')}
-                    </Button>
-                </TooltipDisabledReason>
-            </DialogFooter>
+            <CreateBar missing={name.trim() ? [] : [t('newKey.name')]} disabledReason={reason} creating={creating} createLabel={t('newKey.create')} onCancel={onCancel} />
         </form>
     )
 }

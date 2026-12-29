@@ -318,6 +318,11 @@
             "empty": "没有匹配项",
             "clear": "清除"
         },
+        "createBar": {
+            "cancel": "取消",
+            "missing": "还需填写：{fields}",
+            "ready": "可以创建了"
+        },
         "unsavedChanges": {
             "unsaved": "未保存的更改",
             "discard": "放弃",

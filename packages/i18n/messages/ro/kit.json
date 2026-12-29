@@ -318,6 +318,11 @@
             "empty": "Nicio potrivire",
             "clear": "Ștergeți"
         },
+        "createBar": {
+            "cancel": "Anulați",
+            "missing": "Mai lipsește: {fields}",
+            "ready": "Gata de creare"
+        },
         "unsavedChanges": {
             "unsaved": "Modificări nesalvate",
             "discard": "Renunțați",

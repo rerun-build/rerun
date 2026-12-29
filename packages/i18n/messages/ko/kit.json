@@ -318,6 +318,11 @@
             "empty": "일치 항목 없음",
             "clear": "지우기"
         },
+        "createBar": {
+            "cancel": "취소",
+            "missing": "추가 입력 필요: {fields}",
+            "ready": "만들 준비 완료"
+        },
         "unsavedChanges": {
             "unsaved": "저장되지 않은 변경 사항",
             "discard": "취소",

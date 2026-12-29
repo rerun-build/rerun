@@ -318,6 +318,11 @@
             "empty": "Nessuna corrispondenza",
             "clear": "Cancella"
         },
+        "createBar": {
+            "cancel": "Annulla",
+            "missing": "Manca ancora: {fields}",
+            "ready": "Pronto per la creazione"
+        },
         "unsavedChanges": {
             "unsaved": "Modifiche non salvate",
             "discard": "Annulla",

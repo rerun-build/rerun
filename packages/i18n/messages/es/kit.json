@@ -318,6 +318,11 @@
             "empty": "Sin coincidencias",
             "clear": "Borrar"
         },
+        "createBar": {
+            "cancel": "Cancelar",
+            "missing": "Falta: {fields}",
+            "ready": "Todo listo para crear"
+        },
         "unsavedChanges": {
             "unsaved": "Cambios sin guardar",
             "discard": "Descartar",

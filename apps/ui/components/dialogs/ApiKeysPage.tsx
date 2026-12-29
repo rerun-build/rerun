@@ -85,9 +85,7 @@ export function ApiKeysPage() {
         <>
             <PanelSteps stepKey={page} depth={page === 'new' ? 1 : 0}>
                 {page === 'new' ? (
-                    <div className="p-4">
-                        <NewApiKeyForm disabledReason={adminReason} onCreate={create} />
-                    </div>
+                    <NewApiKeyForm disabledReason={adminReason} onCancel={() => setPage('list')} onCreate={create} />
                 ) : (
                     <div className="flex min-w-0 flex-col gap-6 p-4">
                         {loading ? (

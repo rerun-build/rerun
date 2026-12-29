@@ -155,7 +155,7 @@ export function WebhooksPage() {
     return (
         <>
             <PanelSteps stepKey={page.key} depth={depth}>
-                {/* The detail lays out its own padding: its unsaved changes bar floats across the whole page. */}
+                {/* A form lays out its own padding: its bar floats across the whole page. */}
                 {page.key === 'detail' && detail ? (
                     <WebhookDetailPage
                         key={detail.id}
@@ -176,11 +176,11 @@ export function WebhooksPage() {
                             return null
                         }}
                     />
+                ) : page.key === 'new' ? (
+                    <NewWebhookForm onCancel={backToList} onCreate={create} />
                 ) : (
                     <div className="flex min-w-0 flex-col gap-6 p-4">
-                        {page.key === 'new' ? (
-                            <NewWebhookForm onCancel={backToList} onCreate={create} />
-                        ) : page.key === 'detail' ? (
+                        {page.key === 'detail' ? (
                             <WebhookListSkeleton rows={4} />
                         ) : (
                             <PanelSection

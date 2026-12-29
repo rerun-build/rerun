@@ -318,6 +318,11 @@
             "empty": "Geen resultaat",
             "clear": "Wissen"
         },
+        "createBar": {
+            "cancel": "Annuleren",
+            "missing": "Nog nodig: {fields}",
+            "ready": "Klaar om te maken"
+        },
         "unsavedChanges": {
             "unsaved": "Niet-opgeslagen wijzigingen",
             "discard": "Verwerpen",

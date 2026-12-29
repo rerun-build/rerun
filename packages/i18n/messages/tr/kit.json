@@ -318,6 +318,11 @@
             "empty": "Eşleşme yok",
             "clear": "Temizle"
         },
+        "createBar": {
+            "cancel": "İptal",
+            "missing": "Eksik: {fields}",
+            "ready": "Oluşturmaya hazır"
+        },
         "unsavedChanges": {
             "unsaved": "Kaydedilmemiş değişiklikler",
             "discard": "Vazgeç",

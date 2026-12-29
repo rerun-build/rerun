@@ -318,6 +318,11 @@
             "empty": "沒有符合的項目",
             "clear": "清除"
         },
+        "createBar": {
+            "cancel": "取消",
+            "missing": "尚需填寫：{fields}",
+            "ready": "可以建立了"
+        },
         "unsavedChanges": {
             "unsaved": "未儲存的變更",
             "discard": "捨棄",

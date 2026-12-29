@@ -318,6 +318,11 @@
             "empty": "لا تطابق",
             "clear": "مسح"
         },
+        "createBar": {
+            "cancel": "إلغاء",
+            "missing": "لا يزال مطلوبًا: {fields}",
+            "ready": "جاهز للإنشاء"
+        },
         "unsavedChanges": {
             "unsaved": "تغييرات غير محفوظة",
             "discard": "تجاهل",

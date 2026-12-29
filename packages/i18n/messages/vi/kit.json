@@ -318,6 +318,11 @@
             "empty": "Không có kết quả khớp",
             "clear": "Xóa"
         },
+        "createBar": {
+            "cancel": "Hủy",
+            "missing": "Còn thiếu: {fields}",
+            "ready": "Sẵn sàng tạo"
+        },
         "unsavedChanges": {
             "unsaved": "Thay đổi chưa lưu",
             "discard": "Hủy",

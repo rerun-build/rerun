@@ -68,7 +68,7 @@ export function KitStage({
     // letting it spill out of a clipped box. A scaled box also has to carry its own centring, since
     // the flex parent measures it before the zoom applies.
     const body = (
-        <div key={run} style={resolvedScale === 1 ? undefined : ({ zoom: resolvedScale } as CSSProperties)} className={bare ? 'size-full' : 'm-auto w-fit'}>
+        <div key={run} style={resolvedScale === 1 ? undefined : ({ zoom: resolvedScale } as CSSProperties)} className={bare ? 'size-full' : 'm-auto w-fit max-w-full'}>
             {children}
         </div>
     )

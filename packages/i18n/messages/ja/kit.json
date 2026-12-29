@@ -318,6 +318,11 @@
             "empty": "一致なし",
             "clear": "クリア"
         },
+        "createBar": {
+            "cancel": "キャンセル",
+            "missing": "未入力：{fields}",
+            "ready": "作成できます"
+        },
         "unsavedChanges": {
             "unsaved": "未保存の変更",
             "discard": "破棄",

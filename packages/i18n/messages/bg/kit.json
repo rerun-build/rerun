@@ -318,6 +318,11 @@
             "empty": "Няма съвпадение",
             "clear": "Изчистване"
         },
+        "createBar": {
+            "cancel": "Отказ",
+            "missing": "Още е нужно: {fields}",
+            "ready": "Готово за създаване"
+        },
         "unsavedChanges": {
             "unsaved": "Незапазени промени",
             "discard": "Отхвърляне",

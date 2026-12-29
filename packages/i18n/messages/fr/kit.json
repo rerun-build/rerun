@@ -318,6 +318,11 @@
             "empty": "Aucun résultat",
             "clear": "Effacer"
         },
+        "createBar": {
+            "cancel": "Annuler",
+            "missing": "Il manque : {fields}",
+            "ready": "Prêt à créer"
+        },
         "unsavedChanges": {
             "unsaved": "Non enregistré",
             "discard": "Annuler",

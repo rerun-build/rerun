@@ -101,8 +101,8 @@ export function SettingsPageFrame({ entry, subPage, compact = false, children }:
             {/* The page left goes before the next one comes: its cleanup clears what it told the header, which would wipe what the new page told it. */}
             <AnimatePresence mode="wait" initial={false}>
                 <motion.div key={entry.id} {...MOTION.fade} className="flex min-h-0 min-w-0 flex-1 flex-col">
-                    <ScrollFade scrollRef={scrollRef} className="min-h-0 flex-1">
-                        <div className={cn('flex flex-col pb-[max(1.5rem,env(safe-area-inset-bottom))]', !compact && 'px-2 lg:px-4', PAGE_COLUMN)}>{children}</div>
+                    <ScrollFade scrollRef={scrollRef} className="min-h-0 flex-1" contentClassName="flex min-h-full flex-col">
+                        <div className={cn('flex flex-1 flex-col pb-[max(1.5rem,env(safe-area-inset-bottom))] [--page-end:max(0px,1.5rem-env(safe-area-inset-bottom))]', !compact && 'px-2 lg:px-4', PAGE_COLUMN)}>{children}</div>
                     </ScrollFade>
                 </motion.div>
             </AnimatePresence>
@@ -111,9 +111,10 @@ export function SettingsPageFrame({ entry, subPage, compact = false, children }:
 }
 
 // Several panels on one page (the profile and the ways to sign in), each across the page under its own title.
+// A section is not the end of the page: the bar of its form has no page padding to cross.
 export function SettingsPageSection({ ref, title, tone = 'default', children }: { ref?: Ref<HTMLElement>; title?: string; tone?: 'default' | 'destructive'; children: ReactNode }) {
     return (
-        <section ref={ref} className="border-b last:border-b-0">
+        <section ref={ref} className="border-b [--page-end:0px] last:border-b-0">
             {title && <h3 className={cn('px-4 pt-5 text-sm font-medium', tone === 'destructive' ? 'text-destructive' : 'text-foreground')}>{title}</h3>}
             {children}
         </section>

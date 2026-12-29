@@ -318,6 +318,11 @@
             "empty": "אין התאמה",
             "clear": "ניקוי"
         },
+        "createBar": {
+            "cancel": "ביטול",
+            "missing": "עדיין חסר: {fields}",
+            "ready": "מוכן ליצירה"
+        },
         "unsavedChanges": {
             "unsaved": "שינויים שלא נשמרו",
             "discard": "לבטל",

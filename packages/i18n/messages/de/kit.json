@@ -318,6 +318,11 @@
             "empty": "Kein Treffer",
             "clear": "Zurücksetzen"
         },
+        "createBar": {
+            "cancel": "Abbrechen",
+            "missing": "Noch nötig: {fields}",
+            "ready": "Bereit zum Erstellen"
+        },
         "unsavedChanges": {
             "unsaved": "Ungespeicherte Änderungen",
             "discard": "Verwerfen",
