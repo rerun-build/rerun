@@ -315,5 +315,3 @@ export function useFileUploads({ target, concurrency = 3, nameFor, onFileDone, o
 
     return { items, byId, active, totalProgress, enqueue, cancel, cancelAll, retry, clearFinished, waitForAll }
 }
-
-export type FileUploads = ReturnType<typeof useFileUploads>

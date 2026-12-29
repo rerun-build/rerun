@@ -56,7 +56,7 @@ export type CreationRequest =
 
 // Where a creation goes: placed by hand on the 3D grid, or put by the server in a Box of the list. A
 // workspace with no board at all (an organization's) has its first Box made by the server too.
-export type CreationFrame = 'board' | 'list' | { boxesOnly: number }
+type CreationFrame = 'board' | 'list' | { boxesOnly: number }
 
 type PendingOpenSession = { agentId: string; sessionId: string; runId: string | null; title?: string; messageId?: string }
 

@@ -15,7 +15,6 @@
         "foreman.line": "Line under the Chief of Staff's name at the top of the list of coworkers: it invites the person to ask it anything.",
         "foreman.card": "Tooltip and accessible name of the button at the end of the Chief of Staff's chat bar that opens the column beside it (its name and the workspace's routines). The same button opens a coworker's card: keep the wording of chat.card. {named} is yes once the workspace gave its Chief of Staff (the workspace's AI assistant) a name of its own, {name}; otherwise the default wording is used.",
         "line.you": "Line under a coworker's name: the last message of its latest conversation, written by the person reading. {message} is that message, cut to one line.",
-        "details.close": "Accessible name of the veil behind the coworker's card when it lies over the chat on a narrow window: clicking it closes the card.",
         "details.label": "Accessible name of the column showing a coworker's card. {name} is the coworker's name.",
         "phone.section": "Accessible name of a collapsible Box header in the phone's list: the Box's name and how many coworkers it holds.",
         "phone.byBox": "Option of the phone's list: the coworkers grouped by Box (a group of coworkers) rather than by recency.",

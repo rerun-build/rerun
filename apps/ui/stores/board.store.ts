@@ -7,7 +7,7 @@ import { createPlacementSlice, placementInitialState } from './board/placement.s
 import type { BoardState } from './board/shared'
 
 export { refuseGesture } from './board/shared'
-export { placementLabel, type CreationFrame, type CreationRequest, type PendingAgentDraft, type PlacementQueue } from './board/placement.slice'
+export { placementLabel, type PendingAgentDraft, type PlacementQueue } from './board/placement.slice'
 
 // What reset() puts back on a workspace switch. The camera's counters and the creation frame stay
 // out of it, each slice says why.

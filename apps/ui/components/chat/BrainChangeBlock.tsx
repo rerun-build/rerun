@@ -11,8 +11,6 @@ import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 
-export { brainChangeOf, type BrainChange, type BrainChangeStatus } from '@rerun/contracts'
-
 // What the Rerun agent leaves in its conversation when it changed the company brain itself, the
 // counterpart of an agent's proposal row: here the change has already landed.
 export function BrainChangeBlock({ change }: { change: BrainChange }) {

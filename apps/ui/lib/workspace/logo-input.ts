@@ -7,7 +7,6 @@ export const LOGO_ACCEPT = 'image/png,image/jpeg,image/svg+xml,image/webp'
 export const LOGO_MAX_BYTES = 8 * 1024 * 1024
 
 export const NO_LOGO_FOUND = 'No logo found at this address'
-export const LOGO_TOO_LARGE = 'Image is too large (max 8MB).'
 
 const IMAGE_PATH = /\.(png|jpe?g|svg|webp|gif|ico)$/i
 

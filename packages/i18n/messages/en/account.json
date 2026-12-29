@@ -7,7 +7,6 @@
         "delete.consequences.signIn.title": "Heading of what happens to sign-in once the account is deleted.",
         "delete.submit": "Button that opens the final confirmation.",
         "signIn.linkError.failed": "Toast after linking a sign-in provider to the account failed. {provider} is Google or Apple.",
-        "security.hint": "Help line of the Security tab when no second step is set up.",
         "security.passkeys.used": "Under a passkey's name. {added} is a short date (\"Nov 12\"), {used} a time in words (\"3 days ago\", \"yesterday\").",
         "security.sessions.device.browserOn": "A signed-in session. {browser} is a browser brand (Chrome, Safari), {os} a system (macOS, Windows).",
         "security.sessions.device.desktopOn": "{brand} is the product name, {os} a system (macOS, Windows).",

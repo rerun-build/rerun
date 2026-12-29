@@ -123,5 +123,3 @@ export function useMessageFeedback(sessionId: string | null, scope: MessageFeedb
 
     return { ratingOf, rate: offered ? rate : undefined }
 }
-
-export type MessageFeedback = ReturnType<typeof useMessageFeedback>

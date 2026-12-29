@@ -1,8 +1,8 @@
 import type { AgentConfig, AgentSetup, ForemanBrief, PromptCacheTtl, Provider } from '@rerun/contracts'
 import type { RunModel } from './availability.js'
 
-export { mcpServerSchema, toolsSchema, selfImprovementSchema, agentSetupSchema, agentConfigSchema, verbositySchema, MCP_SERVER_NAME_RE } from '@rerun/contracts'
-export type { McpServer, AgentConfig, AgentSetup, Verbosity } from '@rerun/contracts'
+export { mcpServerSchema, agentConfigSchema, verbositySchema, MCP_SERVER_NAME_RE } from '@rerun/contracts'
+export type { McpServer, AgentConfig, AgentSetup } from '@rerun/contracts'
 
 export type AgentKeepOff = Pick<AgentSetup, 'keepSchedulesOff' | 'keepTriggersOff'>
 

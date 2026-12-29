@@ -94,6 +94,12 @@ export function contextOf(tree) {
     return tree[CONTEXT_KEY] && typeof tree[CONTEXT_KEY] === 'object' ? tree[CONTEXT_KEY] : {}
 }
 
+/** The notes whose string left the source, or never was there: a key or a group of keys they no longer name. */
+export function orphanNotes(tree) {
+    const keys = Object.keys(flatten(tree))
+    return Object.keys(contextOf(tree)).filter(note => !keys.some(key => key === note || key.startsWith(`${note}.`)))
+}
+
 export function hashOf(text) {
     return createHash('sha256').update(text).digest('hex').slice(0, 12)
 }

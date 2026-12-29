@@ -43,6 +43,12 @@ describe('buildManagedAuthorizeUrl', () => {
         expect(url.searchParams.has('scope')).toBe(false)
         expect(url.searchParams.get('config_id')).toBe('42')
     })
+
+    it('adds to the query the authorization endpoint already carries', () => {
+        const url = new URL(buildManagedAuthorizeUrl({ ...CFG, authorizationEndpoint: 'https://typeform.example/oauth/authorize?tenant=acme' }, 'cid', CTX, 'chal', 'st'))
+        expect(url.searchParams.get('tenant')).toBe('acme')
+        expect(url.searchParams.get('client_id')).toBe('cid')
+    })
 })
 
 describe('exchangeManagedCode', () => {

@@ -8,6 +8,7 @@ import { OgReadyMarker } from '@/components/og/OgReadyMarker'
 import { RewindLooks } from '@/components/rewind/RewindLooks'
 import { RewindShareCard } from '@/components/rewind/RewindShareCard'
 import { workspaceBrand } from '@/lib/brand/workspace'
+import { firstValue, renderSearchParams, type RenderSearch } from '@/lib/og/render-search'
 import { isRewindCardFormat, readSignedRewindCard, REWIND_CARD_SIZE, type RewindCardFormat } from '@/lib/rewind/card'
 import { rewindPalettesFor } from '@/lib/rewind/palettes'
 import type { Locale } from '@rerun/i18n'
@@ -21,23 +22,19 @@ export const metadata: Metadata = {
 
 export const dynamic = 'force-dynamic'
 
-type Search = { [key: string]: string | string[] | undefined }
-
-const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value)
-
-async function cardOf(search: Search): Promise<{ workspaceId: number; format: RewindCardFormat; locale: Locale | null; year: Awaited<ReturnType<typeof readPublicRewind>> } | null> {
-    const slug = first(search.slug)
-    const format = first(search.format)
+async function cardOf(search: RenderSearch): Promise<{ workspaceId: number; format: RewindCardFormat; locale: Locale | null; year: Awaited<ReturnType<typeof readPublicRewind>> } | null> {
+    const slug = firstValue(search.slug)
+    const format = firstValue(search.format)
     if (slug && isRewindCardFormat(format)) {
         const shared = await readSharedRewind(slug)
         return shared && { workspaceId: shared.workspaceId, format, locale: null, year: shared.year }
     }
-    const params = new URLSearchParams(Object.entries(search).flatMap(([key, value]) => (first(value) === undefined ? [] : [[key, first(value)!]])))
+    const params = renderSearchParams(search)
     const signed = readSignedRewindCard(params)
     return signed && { ...signed, year: await readPublicRewind(signed.workspaceId) }
 }
 
-export default async function RewindRenderPage({ searchParams }: { searchParams: Promise<Search> }) {
+export default async function RewindRenderPage({ searchParams }: { searchParams: Promise<RenderSearch> }) {
     const card = await cardOf(await searchParams)
     if (!card?.year) notFound()
     const brand = await workspaceBrand(card.workspaceId)

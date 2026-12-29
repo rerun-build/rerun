@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { OgReadyMarker } from '@/components/og/OgReadyMarker'
 import { TemplateCardStage } from '@/components/templates/TemplateCardStage'
+import { firstValue, type RenderSearch } from '@/lib/og/render-search'
 import { CARD_BACKGROUND, CARD_HEIGHT, CARD_MAX_ZOOM, CARD_THEME, CARD_THEMES, CARD_WIDTH, type CardTheme } from '@/lib/og/size'
 import { agentsFromRow, connectorsFromRow } from '@/lib/templates/document'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -20,24 +21,20 @@ export const dynamic = 'force-dynamic'
 
 const RENDER_COLUMNS = ['agents', 'connectors'] as const
 
-type Search = { [key: string]: string | string[] | undefined }
-
-const first = (raw: string | string[] | undefined) => (Array.isArray(raw) ? raw[0] : raw)
-
 // Knobs rather than constants so the admin lab can sweep them without a redeploy. Out-of-range and
 // unparseable values fall back rather than throw: this page is fed by a URL, not by a form.
-function readMaxZoom(raw: string | string[] | undefined): number {
-    const value = Number(first(raw))
+function readMaxZoom(raw: RenderSearch[string]): number {
+    const value = Number(firstValue(raw))
     if (!Number.isFinite(value) || value < 0.3 || value > 8) return CARD_MAX_ZOOM
     return value
 }
 
-function readTheme(raw: string | string[] | undefined): CardTheme {
-    const value = first(raw)
+function readTheme(raw: RenderSearch[string]): CardTheme {
+    const value = firstValue(raw)
     return CARD_THEMES.find(theme => theme === value) ?? CARD_THEME
 }
 
-export default async function TemplateCardRenderPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<Search> }) {
+export default async function TemplateCardRenderPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<RenderSearch> }) {
     const [{ slug }, search] = await Promise.all([params, searchParams])
 
     const supabase = createServiceRoleClient()

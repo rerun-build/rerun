@@ -1,5 +1,6 @@
 import type { OrganizationTemplateReach, OrganizationTemplateReachKind } from '@rerun/contracts'
 
+import type { DomainStatus } from '@/ee/lib/organizations/domain-state'
 import type { OrganizationMachineState, OrganizationWorkspaceStatus } from '@/ee/lib/organizations/workspace-state'
 import type { OrganizationCoworker } from '@/ee/services/organization-workspaces.service'
 import type { CreditMovement as OrganizationCreditMovement } from '@/ee/services/organization-credit.service'
@@ -56,8 +57,6 @@ type MachineState = OrganizationMachineState | 'stopped'
 export type ConsoleMachine = { state: MachineState; disk: { usedMb: number; totalMb: number } | null }
 
 export type BrandFields = { name: string; color: string; supportEmail: string; docsUrl: string; termsUrl: string; privacyUrl: string; billingUrl: string }
-
-export type DomainStatus = 'pending' | 'active' | 'error'
 
 export type ConsoleDomain = { id: string; hostname: string; status: DomainStatus; error: string | null; records: DnsRecord[]; lastCheckedAt: string | null }
 

@@ -10,6 +10,7 @@ import { signTokenRequest } from '@rerun/contracts'
 import type { McpTokenBundle } from '@/lib/engine/client'
 import { AppError } from '@/lib/i18n/action-error'
 import type { ManagedOAuthConfig, ManagedProvider } from '@/lib/managed/types'
+import { withQuery } from '@/lib/net/with-query'
 import { openContext, sealContext } from '@/lib/oauth/context-cookie'
 import type { HostReturn } from '@/lib/oauth/host-sign-in'
 import { requestOrigin } from '@/lib/request-host'
@@ -58,7 +59,7 @@ export function buildManagedAuthorizeUrl(cfg: ManagedOAuthConfig, clientId: stri
         ...(cfg.scopes.length ? { scope: cfg.scopes.join(' ') } : {}),
         ...(cfg.authorizeParams ?? {}),
     })
-    return `${cfg.authorizationEndpoint}?${params.toString()}`
+    return withQuery(cfg.authorizationEndpoint, params)
 }
 
 export type ManagedToken = { accessToken: string; refreshToken?: string; expiresAt?: number; scope?: string }

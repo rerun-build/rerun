@@ -25,6 +25,7 @@
 import { AppError } from '@/lib/i18n/action-error'
 import { DEFAULT_PROTOCOL_VERSION } from '@/lib/mcp/hub-rpc'
 import { assertPublicUrl, fetchPublic, hostReach } from '@/lib/net/public-fetch'
+import { withQuery } from '@/lib/net/with-query'
 import { openContext, sealContext } from '@/lib/oauth/context-cookie'
 import type { HostReturn } from '@/lib/oauth/host-sign-in'
 import { requestOrigin } from '@/lib/request-host'
@@ -509,7 +510,7 @@ export function buildAuthorizeUrl(metadata: DiscoveredMetadata & Pick<SignInEndp
     })
     const scope = metadata.scopesSupported?.join(' ')
     if (scope) params.set('scope', scope)
-    return `${metadata.authorizationEndpoint}?${params.toString()}`
+    return withQuery(metadata.authorizationEndpoint, params)
 }
 
 export type ExchangedToken = { accessToken: string; refreshToken?: string; expiresAt?: number; scope?: string }

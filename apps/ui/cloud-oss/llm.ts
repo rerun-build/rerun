@@ -4,6 +4,7 @@ import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.se
 import { notInRegionAnswer, readChatRequest } from '@/lib/ai/openrouter'
 import { forwardMeetingTranscription, readMeetingTranscriptionRequest } from '@/lib/meetings/transcription'
 import { RERUN_TIER_REASONING, RERUN_UPSTREAM_MODELS } from '@/lib/engine/constants'
+import { bearerToken } from '@/lib/secure-compare'
 import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
 
 const ANTHROPIC_PROVIDER = { provider: { order: ['anthropic'] } }
@@ -13,8 +14,7 @@ const ANTHROPIC_PROVIDER = { provider: { order: ['anthropic'] } }
 // so the key never serves anybody else.
 // The workspace whose box it is, null for a box the app does not know.
 async function knownBox(req: Request): Promise<number | null> {
-    const header = req.headers.get('authorization') ?? ''
-    const token = header.startsWith('Bearer ') ? header.slice(7) : ''
+    const token = bearerToken(req)
     return token ? ((await authenticateEngineToken(token))?.workspaceId ?? null) : null
 }
 

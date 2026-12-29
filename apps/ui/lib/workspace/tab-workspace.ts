@@ -1,3 +1,5 @@
+import { withQuery } from '@/lib/net/with-query'
+
 import { LAST_WORKSPACE_COOKIE, readWorkspaceId } from './host-workspace'
 import { WORKSPACE_HEADER, WORKSPACE_PARAM } from './workspace-header'
 
@@ -71,7 +73,7 @@ export function readLastHostWorkspace(): number | null {
 export function withTabWorkspace(url: string): string {
     const workspaceId = readTabWorkspace()
     if (workspaceId === null) return url
-    return `${url}${url.includes('?') ? '&' : '?'}${WORKSPACE_PARAM}=${workspaceId}`
+    return withQuery(url, new URLSearchParams({ [WORKSPACE_PARAM]: String(workspaceId) }))
 }
 
 function isSameOrigin(input: RequestInfo | URL) {

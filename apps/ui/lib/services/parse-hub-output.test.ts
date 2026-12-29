@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseHubOutput } from './parse-hub-output'
+import { parseHubOutput } from '@rerun/contracts'
 
 const payload = { kind: 'table', table: 'contacts' }
 

@@ -2,8 +2,8 @@
 // `pnpm i18n:check`: the English page titles are in headline case, every page title and meta
 // description fits in a search result in every language, the copy of rerun.build keeps the length of
 // its English, and every pack has every key of the English source, carries its placeholders, was
-// translated from the source as it reads today, and has no key the source dropped. No network: the CI
-// runs it, `pnpm i18n:translate` is what fixes what it reports.
+// translated from the source as it reads today, and has no key the source dropped. No `_context` note
+// outlives its string. No network: the CI runs it, `pnpm i18n:translate` is what fixes what it reports.
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { rerunProblem } from './i18n/brand.mjs'
@@ -20,6 +20,7 @@ import {
     MESSAGES_DIR,
     metaLengthProblem,
     namespaces,
+    orphanNotes,
     problemsOf,
     readGlossary,
     readLock,
@@ -42,6 +43,7 @@ for (const locale of [SOURCE_LOCALE, ...targetLocales()]) {
 }
 
 for (const ns of namespaces(SOURCE_LOCALE)) {
+    for (const note of orphanNotes(readNamespace(SOURCE_LOCALE, ns))) errors.push(`${SOURCE_LOCALE}: ${ns}._context["${note}"] explains a string that is not there, delete the note`)
     for (const [key, source] of Object.entries(sourceStrings(ns))) {
         for (const problem of problemsOf({ key: `${ns}.${key}`, source, translation: source, locale: SOURCE_LOCALE, glossary }).filter(problem => problem.includes('dash'))) warnings.push(`${SOURCE_LOCALE}: ${problem} (kept: English copy is not rewritten by the check)`)
         const lowercased = isPageTitleKey(`${ns}.${key}`) ? headlineCaseProblems(source) : []

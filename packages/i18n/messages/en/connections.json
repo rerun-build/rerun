@@ -137,7 +137,6 @@
         "creditBackManaged": "once more are added"
     },
     "_context": {
-        "panel.groups.included": "Heading of the group of AI sources that come with the Rerun plan (the Rerun credit).",
         "panel.default.change": "Button that opens the picker to change the workspace default model.",
         "panel.default.via": "{source} is the name of the connection the default model runs through.",
         "panel.default.stopped": "{source} is the name of the broken connection.",
@@ -148,8 +147,6 @@
         "planLimits.used": "{percent} is a percentage already formatted, such as 42%.",
         "planLimits.usedWithReset": "{percent} is a percentage already formatted. {reset} says when the limit resets, already localized.",
         "meter.planLimit": "Accessible label of a progress bar. {name} is the name of a plan window, such as 5-hour or Weekly.",
-        "models.count": "How many of the models of this connection the coworkers can use, for example 3 of 8.",
-        "opencode.count": "How many models of this catalog are switched on, for example 3 of 8 on.",
         "opencode.free": "Badge beside an OpenCode model: its tokens cost nothing, the provider serves it for free.",
         "remove.fallBack.agents": "{agents} is a comma-separated list of coworker names.",
         "remove.fallBack.both": "{agents} is a comma-separated list of coworker names.",
@@ -210,7 +207,6 @@
         "sources.guide.opencode.step3": "Markdown, one numbered step of a guide shown under the API key field. Keep the [link](url), the **bold** and the `code` marks as they are. The bold text is the label of a button in the provider's own console, which is in English: keep it in English.",
         "sources.creditBackManaged": "Completes the sentence \"Credits used up, back ...\" of the mobile app.",
         "sources.pitch.grok.title": "SuperGrok is the name of xAI's paid Grok plan: keep it as it is.",
-        "panel.pitch.plans": "{tools} is a list of the coding tools whose plans connect, joined with \"or\" in the reader's language: \"Claude Code, Codex or Grok Build\".",
         "grok.plans": "Grok Build is xAI's coding agent, SuperGrok a paid Grok plan: product names, keep them as they are.",
         "sources.pitch.antigravity.title": "Google AI Pro and Google AI Ultra are the names of Google's paid AI plans: keep them as they are.",
         "sources.windows.groupFiveHour": "{label} names a group of models that share a limit, e.g. 'Claude and GPT'. The window lasts 5 hours.",

@@ -1,6 +1,7 @@
 import { after } from 'next/server'
 import { openRouterApiBase, PROMPT_CACHE_TTL_HEADER, promptCacheTtlOf, RERUN_BUDGET_ERROR_CODE, rerunTierOf, withAnthropicCacheBreakpoints, type AiRegion, type CatalogEntry, type PromptCacheTtl } from '@rerun/contracts'
 import { notInRegionAnswer, readChatRequest } from '@/lib/ai/openrouter'
+import { bearerToken } from '@/lib/secure-compare'
 import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
 import { RERUN_TIER_REASONING, RERUN_UPSTREAM_MODELS } from '@/lib/engine/constants'
 import { MICROS_PER_USD } from '@/ee/lib/billing/plans'
@@ -41,8 +42,7 @@ export async function workspaceModelKey(workspaceId: number): Promise<string | n
 }
 
 export async function POST(req: Request) {
-    const header = req.headers.get('authorization') ?? ''
-    const token = header.startsWith('Bearer ') ? header.slice(7) : ''
+    const token = bearerToken(req)
     if (!token) return Response.json({ error: 'Unauthorized' }, { status: 401 })
 
     // Only a box the hub knows gets its body read.

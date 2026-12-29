@@ -19,8 +19,6 @@
         "pricing.card.included.brand": "<b></b> is shown in bold.",
         "pricing.card.included.library": "<b></b> is shown in bold.",
         "pricing.card.included.clients": "<b></b> is shown in bold.",
-        "hero.sound": "Pill over the muted hero video; a click anywhere on the video turns the sound on.",
-        "hero.mute": "Same pill once the sound is on; a click anywhere on the video turns it off.",
         "pricing.card.orTalk": "Small link under the main button, to book a call with the founders instead.",
         "hero.tail": "Second line of the H1, read as one sentence with the first: \"White label AI Agents platform for agencies.\" Keep the word for platform.",
         "pricing.card.included.control": "<b></b> is shown in bold.",

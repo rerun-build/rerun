@@ -29,4 +29,4 @@ export function summarizePendingHitl(kind: HitlKind, input: Record<string, unkno
     return { ...ICONS[kind], label: pendingHitlLabel(kind, input, t) }
 }
 
-export { scrollCueOf, type ScrollCue } from '@rerun/contracts'
+export { scrollCueOf } from '@rerun/contracts'

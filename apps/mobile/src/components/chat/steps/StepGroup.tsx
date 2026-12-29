@@ -26,8 +26,6 @@ export type StepStatus = 'done' | 'error' | 'running'
 
 export type StepItem = { key: string; symbol: IconName; node: ReactNode; status: StepStatus; runningLabel?: string; act?: CoworkerAct }
 
-export type ToolState = 'input-streaming' | 'input-available' | 'output-available' | 'output-error' | 'output-denied' | 'approval-requested' | 'approval-responded'
-
 const MAX_STACKED = 4
 const STACKED_SIZE = 20
 const ROW_HEIGHT = 32

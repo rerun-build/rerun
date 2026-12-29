@@ -16,7 +16,7 @@ const QUOTA_NOUNS: Record<QuotaAction, string> = {
     upload: 'Slack file upload',
 }
 
-export const { quotaLimits, quotaClaim, quotaNotice, quotaPace } = defineQuotas<QuotaAction>({
+export const { quotaClaim, quotaNotice, quotaPace } = defineQuotas<QuotaAction>({
     envPrefix: 'SLACK_QUOTA',
     limits: DEFAULT_QUOTAS,
     nouns: QUOTA_NOUNS,

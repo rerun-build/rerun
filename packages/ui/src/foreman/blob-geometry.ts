@@ -48,8 +48,3 @@ export function blobPath(config: BlobSample) {
     }
     return `${d} Z`
 }
-
-/** Moves `current` toward `target` at constant speed whatever the screen's frame rate. */
-export function approach(current: number, target: number, dt: number, rate = 3.2) {
-    return current + (target - current) * (1 - Math.exp(-dt * rate))
-}

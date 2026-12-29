@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { displayWidth, ENGLISH_ONLY_NAMESPACES, headlineCaseProblems, isPageTitleKey, lengthProblem, maxLengthOf, metaLengthProblem, namespaces, renderedLength, targetLocales, translatedNamespaces } from './catalog.mjs'
+import { displayWidth, ENGLISH_ONLY_NAMESPACES, headlineCaseProblems, isPageTitleKey, lengthProblem, maxLengthOf, metaLengthProblem, namespaces, orphanNotes, renderedLength, targetLocales, translatedNamespaces } from './catalog.mjs'
 
 describe('headlineCaseProblems', () => {
     it('accepts a headline-case title', () => {
@@ -148,5 +148,19 @@ describe('translatedNamespaces', () => {
 
     it('names only namespaces of the English source', () => {
         for (const ns of ENGLISH_ONLY_NAMESPACES) expect(namespaces()).toContain(ns)
+    })
+})
+
+describe('orphanNotes', () => {
+    it('names the notes whose string left the source, and keeps those of a key or of a group of keys', () => {
+        const tree = {
+            _context: { 'composer.placeholder': 'Empty input.', composer: 'The chat input.', 'composer.gone': 'Removed.', compose: 'Not a group.' },
+            composer: { placeholder: 'Message' },
+        }
+        expect(orphanNotes(tree)).toEqual(['composer.gone', 'compose'])
+    })
+
+    it('finds none without notes', () => {
+        expect(orphanNotes({ title: 'Home' })).toEqual([])
     })
 })

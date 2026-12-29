@@ -11,7 +11,7 @@ import { workspaceBrand } from '@/lib/brand/workspace'
 import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
-export { displayNameOf, readProfile, type UserProfile } from '@/lib/auth/user-profile'
+export { displayNameOf, readProfile } from '@/lib/auth/user-profile'
 
 // `timezone`: the zone of the device the message was written from (requestTimeZone), so the Chief of
 // Staff knows the hour of this member's day.
