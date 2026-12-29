@@ -31,7 +31,7 @@ export function WorkspaceRolesView({ onCreate, ...matrix }: WorkspaceRolesViewPr
 
     useSettingsSubPage(
         opened
-            ? { key: `roles:${opened.id}`, icon: UserCogIcon, title: copy.name(opened), description: copy.summary(opened), onBack: () => setOpenedId(null), backLabel: t('title') }
+            ? { key: `roles:${opened.id}`, icon: UserCogIcon, title: copy.name(opened), description: copy.summary(opened), onBack: () => setOpenedId(null) }
             : {
                   key: 'roles',
                   description: t('description'),

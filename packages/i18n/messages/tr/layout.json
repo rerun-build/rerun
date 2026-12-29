@@ -303,7 +303,7 @@
     "settings": {
         "title": "Ayarlar",
         "workspaceSettings": "Çalışma alanı ayarları",
-        "eyebrow": "Çalışma alanı ayarları · {group}",
+        "breadcrumb": "Gezinme yolu",
         "back": "Uygulamaya dön",
         "escKey": "Esc",
         "scopes": {

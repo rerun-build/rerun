@@ -90,7 +90,8 @@ export function LifetimeTiles({
     const stepKey = success ? 'success' : view
     const onPage = !success && view !== 'home'
     const depth = (view === 'home' ? 0 : PARENT[view] ? 2 : 1) + (success ? 1 : 0)
-    const header = onPage ? { ...pageHeader, key: stepKey, onBack: back } : { icon: CreditCardIcon, title: tPages('home.title'), description: t('lifetime.overview.deal'), key: stepKey }
+    const trail = onPage && PARENT[view] ? [{ label: tPages('billing'), onClick: () => setView('home') }, { label: pageHeader.backLabel ?? pageHeader.title, onClick: back }] : undefined
+    const header = onPage ? { ...pageHeader, key: stepKey, onBack: back, trail } : { icon: CreditCardIcon, title: tPages('home.title'), description: t('lifetime.overview.deal'), key: stepKey }
 
     const body = success ? (
         <SuccessPanel

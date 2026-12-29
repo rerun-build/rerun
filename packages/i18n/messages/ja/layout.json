@@ -303,7 +303,7 @@
     "settings": {
         "title": "設定",
         "workspaceSettings": "ワークスペースの設定",
-        "eyebrow": "ワークスペースの設定 · {group}",
+        "breadcrumb": "パンくずリスト",
         "back": "アプリに戻る",
         "escKey": "Esc",
         "scopes": {

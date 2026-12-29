@@ -303,7 +303,7 @@
     "settings": {
         "title": "Ajustes",
         "workspaceSettings": "Ajustes del workspace",
-        "eyebrow": "Ajustes del workspace · {group}",
+        "breadcrumb": "Ruta de navegación",
         "back": "Volver a la app",
         "escKey": "Esc",
         "scopes": {

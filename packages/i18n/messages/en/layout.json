@@ -1,6 +1,7 @@
 {
     "_context": {
         "signIn": "Button for an anonymous visitor to sign in.",
+        "settings.breadcrumb": "Accessible name of the path above the title of a settings page (Workspace settings › Team), read by screen readers.",
         "mobileApp.appStore": "Button opening the app's page on Apple's store: the store's own name, usually left as is.",
         "mobileApp.playStore": "Button opening the app's page on Google's store: the store's own name, usually left as is.",
         "paused.savedUntil": "{date} is a short date (\"Nov 12\").",
@@ -364,7 +365,7 @@
     "settings": {
         "title": "Settings",
         "workspaceSettings": "Workspace settings",
-        "eyebrow": "Workspace settings · {group}",
+        "breadcrumb": "Breadcrumb",
         "back": "Back to app",
         "escKey": "Esc",
         "scopes": {

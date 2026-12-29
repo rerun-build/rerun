@@ -303,7 +303,7 @@
     "settings": {
         "title": "Setări",
         "workspaceSettings": "Setările spațiului de lucru",
-        "eyebrow": "Setările spațiului de lucru · {group}",
+        "breadcrumb": "Cale de navigare",
         "back": "Înapoi la aplicație",
         "escKey": "Esc",
         "scopes": {

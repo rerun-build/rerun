@@ -12,9 +12,8 @@ export type SettingsSubPage = {
     description?: string
     actions?: ReactNode
     onBack?: () => void
-    backLabel?: string
-    // How deep the step is under the page's first screen, for a step reached from another step.
-    depth?: number
+    // The way down to this step for a step reached from another step, from the page's first screen: each one goes back to it.
+    trail?: { label: string; onClick: () => void }[]
 }
 
 // A step is named by its `title` even without `onBack`: the last step of a flow has no way back.
@@ -29,6 +28,7 @@ export const SettingsSubPageProvider = SettingsSubPageContext.Provider
 export function useSettingsSubPage(page: SettingsSubPage | null) {
     const report = useContext(SettingsSubPageContext)
     const sync = useEffectEvent(() => report(page))
-    useEffect(() => sync(), [page?.key, page?.title, page?.description, page?.backLabel, page?.depth])
+    const trailLabels = page?.trail?.map(crumb => crumb.label).join('\n')
+    useEffect(() => sync(), [page?.key, page?.title, page?.description, trailLabels])
     useEffect(() => () => report(null), [report])
 }

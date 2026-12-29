@@ -303,7 +303,7 @@
     "settings": {
         "title": "Cài đặt",
         "workspaceSettings": "Cài đặt workspace",
-        "eyebrow": "Cài đặt workspace · {group}",
+        "breadcrumb": "Đường dẫn điều hướng",
         "back": "Quay lại ứng dụng",
         "escKey": "Esc",
         "scopes": {

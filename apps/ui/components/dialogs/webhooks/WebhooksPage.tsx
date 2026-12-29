@@ -149,7 +149,6 @@ export function WebhooksPage() {
                   title: page.key === 'new' ? t('new.title') : (detail?.name ?? t('title')),
                   description: page.key === 'new' ? t('new.description') : (detail?.url ?? ''),
                   onBack: backToList,
-                  backLabel: t('title'),
               }
     )
 

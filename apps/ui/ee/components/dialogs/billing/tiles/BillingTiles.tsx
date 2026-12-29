@@ -145,15 +145,23 @@ export function BillingTiles({ state, initialView = 'home', onChanged }: { state
         view === 'cancel' && cancelFrom === 'plan' ? { ...viewHeader, backLabel: planHeader.title } : view === 'card' && cardFrom === 'machine' ? { ...viewHeader, backLabel: machineHeader.title } : viewHeader
     const stepKey = success ? 'success' : view
     const depth = success ? depthOf(view, 0, cancelFrom) + 1 : depthOf(view, cancelHeader?.depth ?? 0, cancelFrom)
+    // A page two pages down names the way to it in the header of Settings, each page of it a way back.
+    const billingCrumb = { label: t('tiles.pages.billing'), onClick: () => go('home') }
+    const trail =
+        success || depthOf(view, 0, cancelFrom) < 2
+            ? undefined
+            : view === 'cancelFlow'
+              ? [billingCrumb, ...(cancelFrom === 'plan' ? [{ label: planHeader.title, onClick: () => go('plan') }] : []), { label: pageHeader.title, onClick: () => go('cancel') }]
+              : [billingCrumb, { label: pageHeader.backLabel ?? pageHeader.title, onClick: back }]
     // The cancellation's steps bring their own header; until the first one is read, the page's.
     const header: Header & { key: string; onBack?: () => void } =
         success || view === 'home'
             ? { ...homeHeader, key: stepKey }
             : view === 'cancelFlow'
               ? cancelHeader
-                  ? { ...cancelHeader, key: `cancel:${cancelHeader.key}`, backLabel: pageHeader.title }
-                  : { ...pageHeader, icon: <Skeleton className="size-10 rounded-lg" />, key: 'cancel:loading', onBack: () => go('cancel') }
-              : { ...pageHeader, key: stepKey, onBack: back }
+                  ? { ...cancelHeader, key: `cancel:${cancelHeader.key}`, backLabel: pageHeader.title, trail }
+                  : { ...pageHeader, icon: <Skeleton className="size-10 rounded-lg" />, key: 'cancel:loading', onBack: () => go('cancel'), trail }
+              : { ...pageHeader, key: stepKey, onBack: back, trail }
 
     const props: PanelProps = { state, data, go, onBack: back, onDone: done }
     const body = success ? (

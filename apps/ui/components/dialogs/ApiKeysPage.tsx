@@ -53,7 +53,7 @@ export function ApiKeysPage() {
         void refresh()
     }, [refresh])
 
-    useSettingsSubPage(page === 'new' ? { key: 'new', icon: KeyIcon, title: t('newKey.title'), description: t('newKey.description'), onBack: () => setPage('list'), backLabel: t('title') } : null)
+    useSettingsSubPage(page === 'new' ? { key: 'new', icon: KeyIcon, title: t('newKey.title'), description: t('newKey.description'), onBack: () => setPage('list') } : null)
 
     const create = async (name: string, access: ApiKeyAccess) => {
         const result = await createApiKeyAction(name, access)

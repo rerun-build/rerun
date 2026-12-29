@@ -303,7 +303,7 @@
     "settings": {
         "title": "설정",
         "workspaceSettings": "워크스페이스 설정",
-        "eyebrow": "워크스페이스 설정 · {group}",
+        "breadcrumb": "탐색 경로",
         "back": "앱으로 돌아가기",
         "escKey": "Esc",
         "scopes": {

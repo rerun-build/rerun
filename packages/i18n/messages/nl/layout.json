@@ -303,7 +303,7 @@
     "settings": {
         "title": "Instellingen",
         "workspaceSettings": "Workspace-instellingen",
-        "eyebrow": "Workspace-instellingen · {group}",
+        "breadcrumb": "Kruimelpad",
         "back": "Terug naar de app",
         "escKey": "Esc",
         "scopes": {

@@ -303,7 +303,7 @@
     "settings": {
         "title": "设置",
         "workspaceSettings": "工作区设置",
-        "eyebrow": "工作区设置 · {group}",
+        "breadcrumb": "面包屑导航",
         "back": "返回应用",
         "escKey": "Esc",
         "scopes": {

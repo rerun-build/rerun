@@ -69,7 +69,6 @@ export function WorkspaceMembersView(props: WorkspaceMembersViewProps) {
                   title: t('boxes.title', { person: openedName }),
                   description: opened.member.email ?? undefined,
                   onBack: onCloseMember,
-                  backLabel: t('title'),
               }
             : { key: 'list', description: managed ? t('descriptionManaged') : t('description') }
     )

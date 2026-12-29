@@ -303,7 +303,7 @@
     "settings": {
         "title": "الإعدادات",
         "workspaceSettings": "إعدادات مساحة العمل",
-        "eyebrow": "إعدادات مساحة العمل · {group}",
+        "breadcrumb": "مسار التنقل",
         "back": "العودة إلى التطبيق",
         "escKey": "Esc",
         "scopes": {

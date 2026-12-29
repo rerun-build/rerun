@@ -303,7 +303,7 @@
     "settings": {
         "title": "הגדרות",
         "workspaceSettings": "הגדרות סביבת העבודה",
-        "eyebrow": "הגדרות סביבת העבודה · {group}",
+        "breadcrumb": "נתיב ניווט",
         "back": "חזרה לאפליקציה",
         "escKey": "Esc",
         "scopes": {

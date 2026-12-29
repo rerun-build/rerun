@@ -303,7 +303,7 @@
     "settings": {
         "title": "Настройки",
         "workspaceSettings": "Настройки пространства",
-        "eyebrow": "Настройки пространства · {group}",
+        "breadcrumb": "Навигационная цепочка",
         "back": "Назад в приложение",
         "escKey": "Esc",
         "scopes": {

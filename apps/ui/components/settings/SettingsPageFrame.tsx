@@ -3,52 +3,78 @@
 import type { SettingsEntry } from '@/components/settings/settings-entry'
 import { isSettingsStep, type SettingsSubPage } from '@/components/settings/settings-sub-page'
 import { useSettingsText } from '@/components/settings/SettingsNav'
-import { ArrowLeftIcon } from '@/lib/icons'
+import { ChevronRightIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { MOTION } from '@rerun/ui/motion'
 import { Icon, ScrollFade } from '@rerun/ui/primitives'
 import { AnimatePresence, motion } from 'motion/react'
 import { isValidElement, useLayoutEffect, useRef, type ReactNode, type Ref } from 'react'
 
-// Where the page sits, above its title: "Workspace settings · Team", or "My account".
-function useEyebrow(entry: SettingsEntry) {
+type Crumb = { label: string; onClick?: () => void }
+
+// Where the page sits, above its title: "Workspace settings › Team", or "My account". On a step, the way
+// back follows, each page of it answering a click: the page itself, or the `trail` of a deeper step. A step
+// with no way back (the end of a flow) only says where the page sits. On a phone, a step drops the place:
+// the bar above already goes back to the list, and the path has to fit.
+function useCrumbs(entry: SettingsEntry, step: SettingsSubPage | null, compact: boolean): Crumb[] {
     const { t, scopeTitle, groupTitle } = useSettingsText()
-    if (entry.scope === 'account') return scopeTitle('account')
     const group = groupTitle(entry.group)
-    return entry.group === 'workspace' || !group ? t('workspaceSettings') : t('eyebrow', { group })
+    const place: Crumb[] = entry.scope === 'account' ? [{ label: scopeTitle('account') }] : [{ label: t('workspaceSettings') }, ...(entry.group === 'workspace' || !group ? [] : [{ label: group }])]
+    if (!step?.onBack) return place
+    const prefix = compact ? [] : place
+    return step.trail ? [...prefix, ...step.trail] : [...prefix, { label: entry.label, onClick: step.onBack }]
 }
 
-function StepIcon({ icon }: { icon: NonNullable<SettingsSubPage['icon']> }) {
-    return isValidElement(icon) ? icon : <Icon size="md" icon={icon as SettingsEntry['icon']} />
+function Breadcrumb({ crumbs, motionKey }: { crumbs: Crumb[]; motionKey: string }) {
+    const { t } = useSettingsText()
+    return (
+        <AnimatePresence mode="popLayout" initial={false}>
+            <motion.nav key={motionKey} {...MOTION.fade} aria-label={t('breadcrumb')} className="min-w-0">
+                <ol className="flex min-w-0 items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                    {crumbs.map((crumb, index) => (
+                        <li key={`${index}:${crumb.label}`} className="flex min-w-0 items-center gap-1.5">
+                            {index > 0 && <ChevronRightIcon className="size-3 shrink-0 opacity-60 rtl:rotate-180" />}
+                            {crumb.onClick ? (
+                                <button
+                                    type="button"
+                                    onClick={crumb.onClick}
+                                    className="relative -mx-1.5 -my-0.5 truncate rounded-md px-1.5 py-0.5 transition-colors duration-(--motion-fast) ease-standard before:absolute before:inset-x-0 before:-inset-y-2 before:content-[''] hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground focus-visible:outline-none"
+                                >
+                                    {crumb.label}
+                                </button>
+                            ) : (
+                                <span className="truncate">{crumb.label}</span>
+                            )}
+                        </li>
+                    ))}
+                </ol>
+            </motion.nav>
+        </AnimatePresence>
+    )
 }
 
 // One centred column for every page, title included: going from one page to the next moves nothing sideways.
 const PAGE_COLUMN = 'mx-auto w-full max-w-5xl'
 
 function PageHeader({ entry, subPage, compact }: { entry: SettingsEntry; subPage: SettingsSubPage | null; compact: boolean }) {
-    const eyebrow = useEyebrow(entry)
     const step = isSettingsStep(subPage) ? subPage : null
+    const crumbs = useCrumbs(entry, step, compact)
+    const headerKey = step ? `${entry.id}:${step.key}` : entry.id
     const title = step?.title ?? entry.label
     const description = step ? step.description : (subPage?.description ?? entry.description)
     const icon = step?.icon ?? entry.icon
 
     return (
         <header className={cn('flex shrink-0 flex-col gap-3', compact ? 'px-4 pt-2 pb-2' : 'px-6 pt-6 pb-3 lg:px-8 lg:pt-8', PAGE_COLUMN)}>
-            {step?.onBack && (
-                <button type="button" onClick={step.onBack} className="-ms-2 flex h-8 items-center gap-2 self-start rounded-lg px-2 text-sm text-muted-foreground transition-colors duration-(--motion-fast) ease-standard hover:bg-accent hover:text-foreground">
-                    <ArrowLeftIcon className="size-4 shrink-0 rtl:rotate-180" />
-                    <span className="truncate">{step.backLabel ?? entry.label}</span>
-                </button>
-            )}
-            <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
+            <Breadcrumb crumbs={crumbs} motionKey={headerKey} />
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
                 <AnimatePresence mode="popLayout" initial={false}>
-                    <motion.div key={step ? `${entry.id}:${step.key}` : entry.id} {...MOTION.fade} className="flex min-w-0 flex-1 basis-64 items-start gap-3.5">
-                        {!compact && <StepIcon icon={icon} />}
-                        <span className="min-w-0 flex-1">
-                            {!step && <span className="mb-0.5 block truncate text-xs font-medium text-muted-foreground">{eyebrow}</span>}
-                            <h1 className={cn('font-semibold tracking-tight text-balance text-foreground', compact ? 'text-xl' : 'text-2xl')}>{title}</h1>
-                            {description && <p className="mt-1 text-sm text-pretty text-muted-foreground">{description}</p>}
-                        </span>
+                    <motion.div key={headerKey} {...MOTION.fade} className="flex min-w-0 flex-1 basis-64 items-center gap-3.5">
+                        {!compact && (isValidElement(icon) ? icon : <Icon size="md" icon={icon as SettingsEntry['icon']} />)}
+                        <div className="flex min-w-0 flex-1 flex-col">
+                            <h1 className={cn('font-semibold tracking-tight text-balance text-foreground', compact ? 'text-xl' : 'text-2xl leading-tight')}>{title}</h1>
+                            {description && <p className="text-sm text-pretty text-muted-foreground">{description}</p>}
+                        </div>
                     </motion.div>
                 </AnimatePresence>
                 {subPage?.actions && <div className="flex shrink-0 items-center gap-2">{subPage.actions}</div>}
@@ -58,9 +84,9 @@ function PageHeader({ entry, subPage, compact }: { entry: SettingsEntry; subPage
 }
 
 /**
- * A page of Settings: its icon, where it sits, its big title and line, its actions on the right, then
- * the page itself. A step inside the page (`subPage` with `onBack`) takes the title, with the way back
- * above it.
+ * A page of Settings: where it sits, its icon, its big title and line, its actions on the right, then
+ * the page itself. A step inside the page (`subPage` with `onBack`) takes the title, and the path above
+ * it goes back.
  */
 export function SettingsPageFrame({ entry, subPage, compact = false, children }: { entry: SettingsEntry; subPage: SettingsSubPage | null; compact?: boolean; children: ReactNode }) {
     const scrollRef = useRef<HTMLDivElement>(null)
