@@ -1,11 +1,8 @@
 import { MAX_UPLOAD_FILE_BYTES } from '@rerun/contracts'
 
 import { ApiError } from '@/api/client'
-import { uploadChatFile } from '@/api/uploads'
 
-import { attachFailureMessage, fitAttachments, imageAttachment, isImage, libraryAttachment, MAX_ATTACHMENTS, uploadAttachments, type ComposerAttachment } from './attachments'
-
-jest.mock('@/api/uploads', () => ({ uploadChatFile: jest.fn() }))
+import { attachFailureMessage, fitAttachments, galleryAttachment, imageAttachment, isImage, libraryAttachment, MAX_ATTACHMENTS, patchAttachment, type ComposerAttachment } from './attachments'
 
 const file = (name: string, size?: number): ComposerAttachment => ({ uri: `file:///${name}`, name, mimeType: 'application/pdf', size })
 
@@ -50,18 +47,21 @@ describe('libraryAttachment', () => {
     })
 })
 
-describe('uploadAttachments', () => {
-    it('sends the files one after the other, each once the one before has arrived, and names them in order', async () => {
-        const arrivals: ((path: string) => void)[] = []
-        jest.mocked(uploadChatFile).mockImplementation(() => new Promise<string>(resolve => arrivals.push(resolve)))
-        const sent = uploadAttachments({ accessToken: 'jwt', workspaceId: 7 }, 'agent-1', [file('a.mp4'), file('b.mp4')])
-        await Promise.resolve()
-        expect(uploadChatFile).toHaveBeenCalledTimes(1)
-        arrivals[0]('chat-uploads/a.mp4')
-        await new Promise(resolve => setTimeout(resolve, 0))
-        expect(uploadChatFile).toHaveBeenCalledTimes(2)
-        arrivals[1]('chat-uploads/b.mp4')
-        await expect(sent).resolves.toMatchObject({ paths: ['chat-uploads/a.mp4', 'chat-uploads/b.mp4'] })
+describe('patchAttachment', () => {
+    const photo = galleryAttachment({ id: 'photo-1', video: false })
+
+    it('changes the file it names, a photo of the gallery by its identifier while it has no file yet', () => {
+        expect(patchAttachment([file('a.pdf'), photo], 'photo-1', { uri: 'file:///1.jpg' })).toEqual([file('a.pdf'), { ...photo, uri: 'file:///1.jpg' }])
+        expect(patchAttachment([file('a.pdf'), photo], 'file:///a.pdf', null)).toEqual([photo])
+    })
+
+    it('leaves the list as it is when the file is gone, so nothing draws again', () => {
+        const list = [photo]
+        expect(patchAttachment(list, 'file:///a.pdf', { loading: false })).toBe(list)
+    })
+
+    it('does not mistake two photos not read yet for the same one', () => {
+        expect(fitAttachments([photo], [galleryAttachment({ id: 'photo-2', video: false }), photo]).attachments.map(attachment => attachment.id)).toEqual(['photo-1', 'photo-2'])
     })
 })
 

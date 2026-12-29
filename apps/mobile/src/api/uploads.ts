@@ -36,17 +36,17 @@ const jsonOf = (body: string): unknown => {
 }
 
 // Streamed from the disk by the native side: an attachment weighs up to 100 MB, too much to hold in memory.
-async function postFile<E extends UploadEndpoint>(caller: Caller, endpoint: E, query: HubQueryValues, file: File): Promise<HubResponse<E>> {
-    const { status, body } = await file.upload(uploadUrl(endpoint, query), { headers: uploadHeaders(caller), sessionType: 'foreground' })
+async function postFile<E extends UploadEndpoint>(caller: Caller, endpoint: E, query: HubQueryValues, file: File, signal?: AbortSignal): Promise<HubResponse<E>> {
+    const { status, body } = await file.upload(uploadUrl(endpoint, query), { headers: uploadHeaders(caller), sessionType: 'foreground', signal })
     return uploadAnswer(endpoint, status, jsonOf(body))
 }
 
 // A photo, a video or a file goes to the coworker's own folder on its machine, under chat-uploads like
 // the web's, and the message names its path.
-export async function uploadChatFile(caller: Caller, agentId: string, uri: string, fileName: string): Promise<string> {
+export async function uploadChatFile(caller: Caller, agentId: string, uri: string, fileName: string, signal?: AbortSignal): Promise<string> {
     const file = new File(uri)
     const name = uniqueAttachmentName(fileName, randomToken())
-    const { path } = await postFile(caller, mobileApi.uploadAgentFile, { agentId, name, size: String(file.size), dir: CHAT_ATTACHMENTS_DIR }, file)
+    const { path } = await postFile(caller, mobileApi.uploadAgentFile, { agentId, name, size: String(file.size), dir: CHAT_ATTACHMENTS_DIR }, file, signal)
     return path
 }
 

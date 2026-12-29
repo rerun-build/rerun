@@ -12,10 +12,11 @@ import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing } from '@/theme/tokens'
 
 import { AttachmentStrip } from '../AttachmentStrip'
-import { attachFailureMessage, imageAttachment, oneAfterAnother, type ComposerAttachment } from '../attachments'
+import { attachFailureMessage, attachmentKey, imageAttachment, patchAttachment, type ComposerAttachment } from '../attachments'
 import { AttachMenu, RoundButton } from '../ComposerControls'
 import { Markdown } from '../Markdown'
 import { useAttachmentPicker } from '../useAttachmentPicker'
+import { useAttachmentTransfers } from '../useAttachmentTransfers'
 import { useVoiceMessage, type VoiceSender } from '../useVoiceMessage'
 import { VoiceRecorderBar } from '../VoiceRecorderBar'
 import { HitlAction, HitlCard, HitlIcon } from './HitlCard'
@@ -119,6 +120,12 @@ export function QuestionWidget({ pending, onAnswer, onDismiss, upload, transcrib
 
     const picker = useAttachmentPicker(answerAt(index).files, files => setAnswers(withAnswer(index, { ...answerAt(index), files })))
 
+    const transfers = useAttachmentTransfers(
+        answers.flatMap(answer => answer.files),
+        (key, change) => setAnswers(current => current.map(answer => ({ ...answer, files: patchAttachment(answer.files, key, change) }))),
+        upload
+    )
+
     const voice: VoiceSender | undefined = transcribe
         ? {
               transcribe,
@@ -141,7 +148,9 @@ export function QuestionWidget({ pending, onAnswer, onDismiss, upload, transcrib
         sent.current = true
         setSending(true)
         try {
-            const paths = upload ? await oneAfterAnother(next, answer => oneAfterAnother(answer.files, upload)) : next.map(() => [])
+            const paths: string[][] = []
+            for (const answer of next) paths.push((await transfers.settle(answer.files)).map(arrived => arrived.path))
+            transfers.handOver()
             onAnswer(serializeAnswers(questions.map((item, at) => ({ question: item.question, answers: [...(next[at]?.picked ?? []), next[at]?.typed.trim() ?? ''], attachments: paths[at] }))))
         } catch (error) {
             sent.current = false
@@ -244,7 +253,7 @@ export function QuestionWidget({ pending, onAnswer, onDismiss, upload, transcrib
                                     {t('question.selectAll')}
                                 </AppText>
                             )}
-                            {answer.files.length > 0 && <AttachmentStrip attachments={answer.files} onRemove={uri => setAnswers(withAnswer(at, { ...answer, files: answer.files.filter(file => file.uri !== uri) }))} />}
+                            {answer.files.length > 0 && <AttachmentStrip attachments={answer.files} onRemove={key => setAnswers(withAnswer(at, { ...answer, files: answer.files.filter(file => attachmentKey(file) !== key) }))} />}
                             {step.options.length === 0 ? (
                                 <View style={{ flexDirection: 'row' }}>{input(t('question.typeAnswer'))}</View>
                             ) : (

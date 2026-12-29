@@ -1,7 +1,7 @@
 import { hitlVersionOf, type AuthorProfile, type HitlKind, type PendingHitl } from '@rerun/contracts'
 import type { ReactNode } from 'react'
 
-import type { ComposerAttachment } from '../attachments'
+import type { UploadAttachment } from '../useAttachmentTransfers'
 
 // 'resolving': the coworker's setting is not known yet, so the card is drawn neither way.
 export type AwaitedApprover = AuthorProfile | 'resolving' | null
@@ -23,7 +23,7 @@ export type HitlWidgetProps = {
     awaitedApprover?: AwaitedApprover
     // What an answer can carry on top of its text. The composer owns both while it is on screen; a
     // widget that takes its place has to be handed them, or it draws neither button.
-    upload?: (attachment: ComposerAttachment) => Promise<string>
+    upload?: UploadAttachment
     transcribe?: (uri: string) => Promise<string>
 }
 

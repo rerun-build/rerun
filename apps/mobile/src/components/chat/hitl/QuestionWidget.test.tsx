@@ -131,7 +131,7 @@ describe('QuestionWidget', () => {
         await waitFor(() => expect(screen.getByText('skill.zip')).toBeTruthy())
         await fireEvent.press(screen.getByLabelText('Send'))
         await waitFor(() => expect(onAnswer).toHaveBeenCalledWith('Here are my answers:\n\n**Which folder?**\nAttached: skill.zip\n\n[Attachments added to your workspace: chat-uploads/mtr4k52x-lBg1lF-skill.zip]'))
-        expect(upload).toHaveBeenCalledWith(expect.objectContaining({ name: 'skill.zip' }))
+        expect(upload).toHaveBeenCalledWith(expect.objectContaining({ name: 'skill.zip' }), expect.any(AbortSignal))
     })
 
     describe('a screenshot pasted into the answer field', () => {
@@ -145,7 +145,7 @@ describe('QuestionWidget', () => {
             expect(screen.getByLabelText('pasted-1.jpg')).toBeTruthy()
             await fireEvent.press(screen.getByLabelText('Send'))
             await waitFor(() => expect(onAnswer).toHaveBeenCalledWith(expect.stringContaining('chat-uploads/mtr4k52x-pasted-1.jpg')))
-            expect(upload).toHaveBeenCalledWith(expect.objectContaining({ uri: 'file:///cache/composer-paste/pasted-1.jpg', mimeType: 'image/jpeg' }))
+            expect(upload).toHaveBeenCalledWith(expect.objectContaining({ uri: 'file:///cache/composer-paste/pasted-1.jpg', mimeType: 'image/jpeg' }), expect.any(AbortSignal))
         })
 
         it('sits under the id the native paste looks for', async () => {

@@ -7,9 +7,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
 import { cancelSubRun } from '@/api/chat'
-import type { Caller } from '@/api/client'
 import { modelChip } from '@/api/models'
-import { transcribeRecording, uploadVoiceRecording } from '@/api/uploads'
+import { transcribeRecording, uploadChatFile, uploadVoiceRecording } from '@/api/uploads'
 import { useAuth } from '@/auth/AuthProvider'
 import { useCaller } from '@/auth/useCaller'
 import { setPendingDesktopOpen } from '@/desktop/pending-open'
@@ -47,7 +46,7 @@ import { PillButton } from '@/components/ui/PillButton'
 import { FADE_OUT } from '@/theme/motion'
 import { spacing } from '@/theme/tokens'
 
-import { attachFailureMessage, uploadAttachments, type ComposerAttachment } from './attachments'
+import { attachFailureMessage, filePartsOf } from './attachments'
 import { FOLDED_HEADER_HEIGHT, useChatHeaderHeight } from './ChatHeader'
 import { ChatWallpaper } from './ChatWallpaper'
 import { useChatHeaderFold } from './ChatHeaderFold'
@@ -63,6 +62,7 @@ import { ConversationTranscript } from './ConversationTranscript'
 import { CoworkerEmptyState, ForemanEmptyState } from './EmptyStates'
 import { routeModelKey } from './origins/RunOrigins'
 import type { StartedBy } from './origins/StartedByBanner'
+import { useComposerAttachments } from './useAttachmentTransfers'
 import type { VoiceSender } from './useVoiceMessage'
 import { LinkAuthorScope } from './link-origin'
 import { PendingHitlPill } from './hitl/PendingHitlPill'
@@ -194,7 +194,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const [draft, setDraft, keptDraft] = useConversationDraft(me?.workspace.id, coworker.id, chat.sessionId ?? (threadFeed ? 'general' : 'new'))
     const composer = useRef<ComposerHandle>(null)
     const machine = useChatMachineGate()
-    const [attachments, setAttachments] = useState<ComposerAttachment[]>([])
+    const { attachments, setAttachments, settle, clear, upload } = useComposerAttachments(caller ? (file, signal) => uploadChatFile(caller, coworker.id, file.uri, file.name, signal) : undefined)
     const [uploading, setUploading] = useState(false)
     // A tap lands before the re-render that marks the files as on their way: the ref holds them back at once.
     const uploadingRef = useRef(false)
@@ -333,13 +333,15 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
         composer.current?.focus()
     }
 
-    // Photos go to the coworker's folder first; the message then names their paths, as on the web, and
-    // shows them from the phone until the transcript comes back.
-    const sendWithAttachments = async (caller: Caller, text: string) => {
-        const { paths, files } = await uploadAttachments(caller, coworker.id, attachments)
-        setAttachments([])
+    // The message names the paths of its files, as on the web, and shows them from the phone until the
+    // transcript comes back.
+    const sendWithAttachments = async (text: string) => {
+        const arrived = await settle()
+        clear()
+        if (!text && arrived.length === 0) return
         setQuote(null)
-        send(prependQuote(appendAttachmentsRef(text, buildAttachmentsRef(paths)), quote), files)
+        if (arrived.length === 0) return void send(prependQuote(text, quote))
+        send(prependQuote(appendAttachmentsRef(text, buildAttachmentsRef(arrived.map(({ path }) => path))), quote), filePartsOf(arrived.map(({ file }) => file)))
     }
 
     const submit = async (text: string) => {
@@ -368,7 +370,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
         uploadingRef.current = true
         setUploading(true)
         try {
-            await sendWithAttachments(caller, message)
+            await sendWithAttachments(message)
             setDraft('')
         } catch (error) {
             Alert.alert(t('attachFailed'), attachFailureMessage(error))
@@ -390,12 +392,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                 send: async text => {
                     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
                     askForPushOnce(caller).catch(() => {})
-                    if (attachments.length === 0) {
-                        setQuote(null)
-                        send(prependQuote(text, quote))
-                        return
-                    }
-                    await sendWithAttachments(caller, text)
+                    await sendWithAttachments(text)
                 },
             }
 
@@ -505,7 +502,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                                 <ConversationTranscript
                                     chat={chat} coworker={coworker} transcript={transcript} shown={transcriptWindow} loadingOlder={loadingOlder}
                                     thread={thread} liveScreen={liveScreen} takeover={takeover} takeoverPending={takeoverPending} onTakeControl={takeControl}
-                                    pending={pending} awaitedApprover={awaitedApprover} unknownCall={unknownCall} webUrl={webUrl} caller={caller} canAttach={canAttach}
+                                    pending={pending} awaitedApprover={awaitedApprover} unknownCall={unknownCall} webUrl={webUrl} caller={caller} upload={canAttach ? upload : undefined}
                                     onAnswer={(text, toolCallId) => send(text, undefined, isForeman ? undefined : toolCallId)}
                                     onDismiss={toolCallId => {
                                         setDismissedCallId(toolCallId)

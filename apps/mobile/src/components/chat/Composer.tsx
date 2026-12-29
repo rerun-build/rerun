@@ -13,7 +13,7 @@ import { fonts, radius, spacing } from '@/theme/tokens'
 import type { Model } from '@/types/model'
 
 import { AttachmentStrip } from './AttachmentStrip'
-import { imageAttachment, type ComposerAttachment } from './attachments'
+import { attachmentKey, imageAttachment, type ComposerAttachment } from './attachments'
 import { AttachMenu, CONTROL, ModelChip, RoundButton } from './ComposerControls'
 import { MentionSuggestions } from './MentionSuggestions'
 import { insertAtCaret, insertMention, insertTrigger, MENTION_TRIGGERS, mentionItems, mentionQueryAt, pickable, type MentionAgent, type MentionComputer, type MentionItem, type MentionPeople, type MentionTrigger } from './mentions'
@@ -218,7 +218,7 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
             <View style={{ borderRadius: card ? radius.xl : radius.pill, borderCurve: 'continuous', paddingHorizontal: expanded ? spacing.md : spacing.sm, paddingTop: header ? spacing.md - 2 : expanded ? spacing.md : spacing.sm, paddingBottom: spacing.sm, gap: spacing.sm }}>
                 <GlassSurface key={theme.scheme} testID="composer-glass" pointerEvents="none" colorScheme={theme.scheme} glassEffectStyle={glass} style={[StyleSheet.absoluteFill, { borderRadius: card ? radius.xl : radius.pill, borderCurve: 'continuous' }]} />
                 {header && <View style={{ paddingHorizontal: expanded ? 0 : spacing.xs }}>{header}</View>}
-                {expanded && attachments.length > 0 && <AttachmentStrip attachments={attachments} onRemove={uri => onAttachmentsChange(attachments.filter(attachment => attachment.uri !== uri))} />}
+                {expanded && attachments.length > 0 && <AttachmentStrip attachments={attachments} onRemove={key => onAttachmentsChange(attachments.filter(attachment => attachmentKey(attachment) !== key))} />}
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
                     {!expanded && canAttach && <AttachMenu onPhotos={pickPhotos} onCamera={takePhoto} onFiles={pickFiles} skills={skills ?? []} onSkill={pickSkill} commands={{ triggers, onPick: pickCommand }} onSide={onSide} />}
                     {recorder.status === 'idle' ? (

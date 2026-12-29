@@ -4,7 +4,7 @@ import { View } from 'react-native'
 import Animated, { LayoutAnimationConfig } from 'react-native-reanimated'
 
 import type { Caller } from '@/api/client'
-import { transcribeRecording, uploadChatFile } from '@/api/uploads'
+import { transcribeRecording } from '@/api/uploads'
 import type { useCoworkerChat } from '@/chat/useCoworkerChat'
 import { FADE_IN, FADE_OUT, RISE_IN_BLOCK, layoutTransition } from '@/theme/motion'
 import { spacing } from '@/theme/tokens'
@@ -21,6 +21,7 @@ import { ChatScreen } from './screen/ChatScreen'
 import type { useScreenInThread } from './screen/useScreenInThread'
 import { Transcript } from './Transcript'
 import type { useTranscriptWindow } from './transcript-window'
+import type { UploadAttachment } from './useAttachmentTransfers'
 import type { useThreadScroll } from './useThreadScroll'
 
 type ConversationTranscriptProps = {
@@ -40,7 +41,8 @@ type ConversationTranscriptProps = {
     unknownCall: ComponentProps<typeof UnknownCallBlock>['call'] | null
     webUrl: string
     caller: Caller | null
-    canAttach: boolean
+    // Undefined where the machine takes no file.
+    upload: UploadAttachment | undefined
     onAnswer: (text: string, toolCallId: string) => void
     onDismiss: (toolCallId: string) => void
     shownError: string | null
@@ -56,7 +58,7 @@ type ConversationTranscriptProps = {
 // live screen, the error and the run's status.
 // The transcript a conversation opens on is already there; the first bubble of a new conversation, sent as
 // the list appears, still rises.
-export function ConversationTranscript({ chat, coworker, transcript, shown, loadingOlder, thread, liveScreen, takeover, takeoverPending, onTakeControl, pending, awaitedApprover, unknownCall, webUrl, caller, canAttach, onAnswer, onDismiss, shownError, pausedUntil, errorActions, phase, newThreadPull }: ConversationTranscriptProps) {
+export function ConversationTranscript({ chat, coworker, transcript, shown, loadingOlder, thread, liveScreen, takeover, takeoverPending, onTakeControl, pending, awaitedApprover, unknownCall, webUrl, caller, upload, onAnswer, onDismiss, shownError, pausedUntil, errorActions, phase, newThreadPull }: ConversationTranscriptProps) {
     const { blockRef, measureBlock } = thread
     return (
         <LayoutAnimationConfig skipEntering={!chat.busy}>
@@ -81,7 +83,7 @@ export function ConversationTranscript({ chat, coworker, transcript, shown, load
                             coworkerName={coworker.name}
                             webUrl={webUrl}
                             awaitedApprover={awaitedApprover}
-                            upload={canAttach && caller ? attachment => uploadChatFile(caller, coworker.id, attachment.uri, attachment.name) : undefined}
+                            upload={upload}
                             transcribe={caller ? uri => transcribeRecording(caller, uri) : undefined}
                             onAnswer={text => onAnswer(text, pending.toolCallId)}
                             onDismiss={() => onDismiss(pending.toolCallId)}
